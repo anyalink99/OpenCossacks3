@@ -1,44 +1,45 @@
 # cossacks-deep
 
-Private deep-RE notes for Cossacks 3 engine internals.
+Закрытое рабочее пространство для глубокого reverse-engineering движка
+Cossacks 3.
 
-## DO NOT publish
+## Не для публикации
 
-This repo contains decompilations of `cossacks.exe` and derived analyses.
-Cossacks 3 is closed-source proprietary software owned by GSC Game World.
-Publishing decompiled code can trigger DMCA. Keep this local.
+Здесь лежат декомпиляции из `cossacks.exe` и производные от них заметки.
+Cossacks 3 — закрытый коммерческий продукт компании GSC Game World.
+Публикация декомпилированного кода даёт повод для DMCA. Всё держим локально.
 
-The public companion repo (`c:/projects/other/cossacks`) only contains
-observable behavior, formulas, and analyses of the open scripts in
-`data/scripts/`. Anything that requires reading the binary lives here.
+Публичный компаньон (`c:/projects/other/cossacks`) содержит только
+наблюдаемое поведение, формулы и анализы открытых скриптов из
+`data/scripts/`. Всё, что требует чтения бинаря, живёт здесь.
 
-## Layout
+## Структура
 
 ```
-decompiled/           Raw Ghidra decompilations grouped by subsystem.
-                      Format: <name>.c with Pascal-style signature in
-                      header comment and the decompiler output below.
-                      Source of truth — re-export from Ghidra when stale.
+decompiled/   Сырые декомпиляции из Ghidra, сгруппированы по подсистемам.
+              Формат: <name>.c с pascal-сигнатурой в шапке и кодом из
+              декомпилятора ниже. Это источник истины — переэкспортировать
+              из Ghidra, когда устареет.
 
-findings/             Hand-written analyses synthesized from
-                      decompilations. Each .md focuses on one mechanism
-                      (rng_implementation.md, server_sync_internals.md, ...).
-                      Cross-links to decompiled/ for evidence.
+findings/     Рукописные разборы, синтезированные из декомпиляций. Один
+              .md на одну тему (rng_implementation.md,
+              engine_overview.md и т. д.). Ссылаются на decompiled/
+              как на доказательную базу.
 
-tooling/              Ghidra scripts and headless launchers used to
-                      produce the decompilations. Single source of truth
-                      — copies that live in C:\Users\stasi\ghidra_scripts\
-                      and C:\re\ghidra\Ghidra\Features\Base\ghidra_scripts\
-                      are mirrors of these.
+tooling/      Скрипты Ghidra и launcher'ы headless-режима, которыми мы
+              получаем декомпиляции. Единый источник истины — копии в
+              `C:\Users\stasi\ghidra_scripts\` и
+              `C:\re\ghidra\Ghidra\Features\Base\ghidra_scripts\` —
+              это мирроры.
 ```
 
-## Ghidra projects
+## Проекты Ghidra
 
-- **Live** `C:\re\projects\cossacks` — the user's interactive copy
-  (open via `C:\re\ghidra\ghidraRun.bat`).
-- **Read-only mirror** `C:\re\projects_ro\cossacks` — for headless
-  scripts triggered by Claude when the live project is GUI-locked.
-  Re-sync after any naming/struct edits in the live project:
+- **Живой** `C:\re\projects\cossacks` — интерактивная копия пользователя
+  (открывается через `C:\re\ghidra\ghidraRun.bat`).
+- **Read-only mirror** `C:\re\projects_ro\cossacks` — для headless-скриптов
+  Claude, когда живой проект заблокирован GUI.
+  Пересинхронизировать после переименований/правок структур в живом:
 
   ```
   rm -rf C:/re/projects_ro/*
@@ -46,13 +47,20 @@ tooling/              Ghidra scripts and headless launchers used to
   rm -f C:/re/projects_ro/*.lock C:/re/projects_ro/*.lock~
   ```
 
-## Workflow
+## Поток работы
 
-1. Claude identifies a target (function or subsystem worth understanding).
-2. `tooling/run_decompile.bat` (or direct headless invocation) writes
+1. Claude выбирает цель (функция или подсистема, которую нужно понять).
+2. `tooling/run_decompile.bat` (или прямой headless-вызов) пишет
    `decompiled/<area>/<func>.c`.
-3. Claude reads the decompilations, writes/updates `findings/<topic>.md`,
-   commits.
-4. Behavioral conclusions that are safe to share get distilled into the
-   public companion repo's `internals/engine/<topic>.md` — no raw
-   decompiled code, just the formulas/state-machines/sequences.
+3. Claude читает декомпиляции, пишет/обновляет `findings/<topic>.md`,
+   коммитит.
+4. Поведенческие выводы, которые безопасно опубликовать, перегоняются
+   в публичный репо в `internals/engine/<topic>.md` — без сырого
+   декомпилированного кода, только формулы, FSM, последовательности.
+
+## Язык
+
+Все документы — **на русском**. Технические термины (RTTI, vtable, RVA,
+LCG, xref) остаются как есть. Имена функций и адреса — латиницей и
+шестнадцатеричные. См. также `findings/decompilation_handbook.md` про
+стиль и соглашения.
