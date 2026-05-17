@@ -9,13 +9,11 @@
 
 /* DWS-native: procedure SetRandomKey(key: Integer) */
 
-void SetRandomKey(void)
+void __stdcall SetRandomKey(int key)
 
 {
-  int in_stack_00000004;
-  
-  DAT_009048d4 = in_stack_00000004;
-  DAT_009048d8 = in_stack_00000004 >> 0x1f;
+  DAT_009048d4 = key;
+  DAT_009048d8 = key >> 0x1f;
   return;
 }
 

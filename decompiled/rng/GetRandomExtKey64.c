@@ -3,17 +3,18 @@
 // signature: DWS-native: procedure GetRandomExtKey64(var key0: Integer; var key1: Integer)
 // body_size: 30
 // callers:   (none)
-// callees:   FUN_008484d0
+// callees:   _System_UnpackInt64
 // ----------------------------------------------------------------------
 
 
 /* DWS-native: procedure GetRandomExtKey64(var key0: Integer; var key1: Integer) */
 
-void GetRandomExtKey64(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-                      undefined4 param_5)
+void __stdcall GetRandomExtKey64(int *key0,int *key1)
 
 {
-  FUN_008484d0(param_4,param_5,param_3,DAT_009048d4,DAT_009048d8);
+  undefined4 in_ECX;
+  
+  _System_UnpackInt64(key0,key1,in_ECX,DAT_009048d4,DAT_009048d8);
   return;
 }
 

@@ -54,8 +54,11 @@ derived/                 канонические машинные артефа�
 |---|---|
 | `AnnotateCossacksNative.py` | Pass 1: расставляет labels на signature-строки в .rdata |
 | `AnnotateCossacksNativeP2.py` | Pass 2: через xref'ы переименовывает реальный код функций |
+| `CleanupDWSNatives.py` | Cleanup: для 4856 DWS native ставит `__stdcall`, типы и имена параметров, тип возврата — превращает декомпиляции из шума в читаемый C |
+| `NameKnownAnonymous.py` | Назначает осмысленные имена анонимным `FUN_xxxxxxxx`, которые мы опознали (GetGameManager, `_System_Random`, RTL Int64-хелперы) |
 | `ExportDWSFunctions.py` | Выгружает `derived/named_functions.json` |
 | `DecompileByName.py` | Batch-декомпиляция по списку имён в `decomp/` |
+| `ListCallingConventions.py` | Утилита-проба: показывает доступные calling convention'ы в проекте |
 | `run_decompile.bat` | Headless-launcher для DecompileByName.py против `_ro` мирора |
 | `snapshot_ghidra.bat` | Снимок живого Ghidra-проекта в `C:/re/snapshots/` (вне репо) |
 | `sample_request.txt` | Пример формата request-файла для DecompileByName.py |
@@ -138,19 +141,22 @@ cp C:/projects/other/cossacks-deep/tooling/*.py C:/re/ghidra/Ghidra/Features/Bas
 
 ## Восстановление с нуля
 
-Если потерян живой Ghidra-проект (`C:\re\projects\`), а снапшота нет:
+Если потерян живой Ghidra-проект (`C:\re\projects\`), а снапшота нет.
+Прогоняется через headless по очереди (закрыть Ghidra GUI):
 
-1. Открыть Ghidra, создать новый проект в `C:\re\projects\`.
-2. Import `C:\Program Files (x86)\Steam\steamapps\common\Cossacks 3\cossacks.exe`.
-3. Auto-analyze (~3 минуты).
-4. Run `tooling/AnnotateCossacksNativeP2.py` через Script Manager. Берёт
-   `derived/dws_native_signatures.json` из публичного репо, именует все
-   4856 функций.
-5. Save проект.
-6. Опционально — `tooling/ExportDWSFunctions.py` обновит
+1. Создать пустой проект в `C:\re\projects\`, импортировать
+   `cossacks.exe`, auto-analyze (~3 мин). Можно вручную через GUI,
+   можно через `analyzeHeadless ... -import`.
+2. `tooling/AnnotateCossacksNativeP2.py` — именует 4854 / 4856 DWS native
+   через паттерн регистрации MOV ECX/EDX.
+3. `tooling/CleanupDWSNatives.py` — выставляет `__stdcall`, типы и имена
+   параметров, тип возврата.
+4. `tooling/NameKnownAnonymous.py` — именует 6 анонимных функций
+   (GetGameManager + RTL Int64 хелперы + `_System_Random`).
+5. `tooling/ExportDWSFunctions.py` — пересобирает
    `derived/named_functions.json`.
 
-Полный цикл — 5 минут на быстрой машине.
+Полный цикл — ≈5 минут. Подробности и журнал — в `findings/cleanup_log.md`.
 
 ## Язык
 

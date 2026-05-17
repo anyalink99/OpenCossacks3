@@ -3,23 +3,21 @@
 // signature: DWS-native: procedure SetGlobalMapGeneratorRandomKey(const randkey0, randkey1: Integer)
 // body_size: 46
 // callers:   (none)
-// callees:   FUN_00705944, FUN_008484ac
+// callees:   GetGameManager, _System_PackInt64
 // ----------------------------------------------------------------------
 
 
 /* DWS-native: procedure SetGlobalMapGeneratorRandomKey(const randkey0, randkey1: Integer) */
 
-void SetGlobalMapGeneratorRandomKey(void)
+void __stdcall SetGlobalMapGeneratorRandomKey(int randkey0,int randkey1)
 
 {
   undefined4 uVar1;
   int iVar2;
   undefined4 extraout_EDX;
-  undefined4 in_stack_00000004;
-  undefined4 in_stack_00000008;
   
-  uVar1 = FUN_008484ac(in_stack_00000004,in_stack_00000008);
-  iVar2 = FUN_00705944();
+  uVar1 = _System_PackInt64(randkey0,randkey1);
+  iVar2 = GetGameManager();
   iVar2 = *(int *)(*(int *)(iVar2 + 0x4c) + 0x1b0);
   *(undefined4 *)(iVar2 + 0x108) = uVar1;
   *(undefined4 *)(iVar2 + 0x10c) = extraout_EDX;

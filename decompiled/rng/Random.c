@@ -3,16 +3,18 @@
 // signature: DWS-native: function Random: Float
 // body_size: 15
 // callers:   (none)
-// callees:   FUN_00403a28
+// callees:   _System_Random
 // ----------------------------------------------------------------------
 
 
 /* DWS-native: function Random: Float */
 
-void Random(void)
+float __stdcall Random(void)
 
 {
-  FUN_00403a28();
-  return;
+  float fVar1;
+  
+  fVar1 = (float)_System_Random();
+  return fVar1;
 }
 

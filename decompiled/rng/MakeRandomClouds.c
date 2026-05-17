@@ -3,18 +3,18 @@
 // signature: DWS-native: procedure MakeRandomClouds
 // body_size: 22
 // callers:   (none)
-// callees:   FUN_00591534, FUN_00705944, FUN_00705e08
+// callees:   FUN_00591534, FUN_00705e08, GetGameManager
 // ----------------------------------------------------------------------
 
 
 /* DWS-native: procedure MakeRandomClouds */
 
-void MakeRandomClouds(void)
+void __stdcall MakeRandomClouds(void)
 
 {
   int iVar1;
   
-  FUN_00705944();
+  GetGameManager();
   iVar1 = FUN_00705e08();
   FUN_00591534(*(undefined4 *)(iVar1 + 0xb4));
   return;

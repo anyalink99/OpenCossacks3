@@ -3,22 +3,23 @@
 // signature: DWS-native: function RandomExt(): Float
 // body_size: 75
 // callers:   (none)
-// callees:   FUN_00406718, FUN_004067b8
+// callees:   _System_Add64, _System_Mul64
 // ----------------------------------------------------------------------
 
 
 /* DWS-native: function RandomExt(): Float */
 
-void RandomExt(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+float __stdcall RandomExt(void)
 
 {
   uint uVar1;
+  undefined4 in_ECX;
   int extraout_EDX;
   undefined4 extraout_EDX_00;
   
-  uVar1 = FUN_00406718(0xfc0d,0,param_3,DAT_009048d4,DAT_009048d8);
-  DAT_009048d4 = FUN_004067b8(uVar1 + 0x3c6ef35f,extraout_EDX + (uint)(0xc3910ca0 < uVar1));
+  uVar1 = _System_Mul64(0xfc0d,0,in_ECX,DAT_009048d4,DAT_009048d8);
+  DAT_009048d4 = (float)_System_Add64(uVar1 + 0x3c6ef35f,extraout_EDX + (uint)(0xc3910ca0 < uVar1));
   DAT_009048d8 = extraout_EDX_00;
-  return;
+  return DAT_009048d4;
 }
 

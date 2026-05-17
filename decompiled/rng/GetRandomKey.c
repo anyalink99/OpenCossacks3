@@ -9,7 +9,7 @@
 
 /* DWS-native: function GetRandomKey: Integer */
 
-undefined4 GetRandomKey(void)
+int __stdcall GetRandomKey(void)
 
 {
   return DAT_009048d4;

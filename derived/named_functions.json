@@ -2,6 +2,41 @@
   "total_functions": 21059, 
   "functions": [
     {
+      "plate": "anonymous-named: Delphi RTL 64-bit addition helper. Takes (a_low, a_high), returns 64-bit sum in EDX:EAX with carry propagation.", 
+      "body_size": 122, 
+      "name": "_System_Add64", 
+      "addr": "004067b8", 
+      "n_callers": 9
+    }, 
+    {
+      "plate": "anonymous-named: Delphi RTL 64-bit multiplication helper (System unit). Takes (mul_low, mul_high, ?, a_low, a_high), returns 64-bit product in EDX:EAX.", 
+      "body_size": 35, 
+      "name": "_System_Mul64", 
+      "addr": "00406718", 
+      "n_callers": 12
+    }, 
+    {
+      "plate": "anonymous-named: Delphi RTL helper for packing two 32-bit halves into an Int64 in EDX:EAX (low + high -> Int64).", 
+      "body_size": 34, 
+      "name": "_System_PackInt64", 
+      "addr": "008484ac", 
+      "n_callers": 8
+    }, 
+    {
+      "plate": "anonymous-named: Delphi RTL System._Random \u00e2\u0080\u0094 the 32-bit LCG that mutates the global RandSeed (DAT_009048d4/d8) and returns a Float in [0, 1). Wrapped by DWS-native `Random`.", 
+      "body_size": 39, 
+      "name": "_System_Random", 
+      "addr": "00403a28", 
+      "n_callers": 34
+    }, 
+    {
+      "plate": "anonymous-named: Delphi RTL helper for unpacking an Int64 in EDX:EAX into two 32-bit halves stored via var-pointer arguments.", 
+      "body_size": 17, 
+      "name": "_System_UnpackInt64", 
+      "addr": "008484d0", 
+      "n_callers": 5
+    }, 
+    {
       "plate": "DWS-native: function Abs(const val: Float): Float", 
       "body_size": 21, 
       "name": "Abs", 
@@ -7448,6 +7483,13 @@
       "name": "GetFXAAEnable", 
       "addr": "006afb94", 
       "n_callers": 0
+    }, 
+    {
+      "plate": "anonymous-named: Singleton getter \u00e2\u0080\u0094 returns pointer to root GameManager struct. Called as first step in dozens of native functions that lean into global engine state.", 
+      "body_size": 39, 
+      "name": "GetGameManager", 
+      "addr": "00705944", 
+      "n_callers": 4159
     }, 
     {
       "plate": "DWS-native: function GetGameManagerPickingMode: String", 
@@ -39293,6 +39335,6 @@
       "n_callers": 1
     }
   ], 
-  "named_functions": 5613, 
-  "anonymous_functions": 15446
+  "named_functions": 5619, 
+  "anonymous_functions": 15440
 }
