@@ -4,70 +4,64 @@
 // =============================================================== //
 //
 // Table of contents:
-//   GetPlayerArmyDirectPathToArmy                                @ 006972e8  body=70, callers=0
-//   GetPlayerArmyDirectPathToEnemyArmy                           @ 00697a14  body=42, callers=0
-//   GetPlayerArmyDirectionByHandle                               @ 00696b1c  body=83, callers=0
-//   GetPlayerArmyDirectionToArmyByHandle                         @ 0069673c  body=286, callers=0
-//   GetPlayerArmyDirectionToEnemyArmyByHandle                    @ 00697914  body=242, callers=0
-//   GetPlayerArmyDirectionToGroupByHandle                        @ 00696868  body=356, callers=0
-//   GetPlayerArmyDistAndDirToArmyByHandle                        @ 00697808  body=115, callers=0
-//   GetPlayerArmyDistAndDirToEnemyArmyByHandle                   @ 00697b6c  body=90, callers=0
-//   GetPlayerArmyDistToEnemyArmyByHandle                         @ 0069787c  body=99, callers=0
-//   GetPlayerArmyDistanceByHandle                                @ 00696434  body=82, callers=0
-//   GetPlayerArmyDistanceToPointByHandle                         @ 006985f0  body=57, callers=0
-//   GetPlayerArmyFloatValueByHandle                              @ 00696e00  body=163, callers=0
-//   GetPlayerArmyFloatValueIndByHandle                           @ 00697194  body=151, callers=0
-//   GetPlayerArmyFrontCenterByHandle                             @ 006974e0  body=92, callers=0
-//   GetPlayerArmyFrontCenterDirToArmyByHandle                    @ 0069753c  body=277, callers=0
-//   GetPlayerArmyFrontCenterDirToEnemyArmyByHandle               @ 00697a78  body=229, callers=0
-//   GetPlayerArmyFrontCenterDistToArmyByHandle                   @ 0069748c  body=82, callers=0
-//   GetPlayerArmyFrontCenterDistToEnemyArmyByHandle              @ 00697a40  body=54, callers=0
-//   GetPlayerArmyHeightByHandle                                  @ 00696aac  body=109, callers=0
-//   GetPlayerArmyIndexOfNameByHandle                             @ 00696540  body=111, callers=0
-//   GetPlayerArmyIntValueByHandle                                @ 00696cb0  body=152, callers=0
-//   GetPlayerArmyIntValueIndByHandle                             @ 00697064  body=136, callers=0
-//   GetPlayerArmyNameOfIndex                                     @ 006965c0  body=98, callers=0
-//   GetPlayerArmyPositionByHandle                                @ 006969d0  body=105, callers=0
-//   GetPlayerArmyRelativeQuarterByHandle                         @ 00696488  body=80, callers=0
-//   GetPlayerArmyRelativeQuarterToEnemyArmyByHandle              @ 006978e0  body=52, callers=0
-//   GetPlayerArmyRelativeQuarterToGroupByHandle                  @ 006964d8  body=102, callers=0
-//   GetPlayerArmyStackCountByHandle                              @ 00699e7c  body=77, callers=0
-//   GetPlayerArmyStackKeyValueByHandle                           @ 00699ecc  body=179, callers=0
-//   GetPlayerArmyStretchPosByHandle                              @ 00697c34  body=106, callers=0
-//   GetPlayerArmyStretchPosDistAndDirToArmy                      @ 00697ca0  body=82, callers=0
-//   GetPlayerArmyStretchPosDistAndDirToEnemyArmy                 @ 00697cf4  body=90, callers=0
-//   GetPlayerArmyTagByHandle                                     @ 00699e18  body=100, callers=0
-//   GetPlayerArmyValueByHandle                                   @ 00696b70  body=139, callers=0
-//   GetPlayerArmyValueIndByHandle                                @ 00697000  body=98, callers=0
-//   GetPlayerArmyValueIndExistedByHandle                         @ 00698764  body=83, callers=0
-//   GetPlayerArmyValueKeyExistedByHandle                         @ 006987b8  body=83, callers=0
-//   GetPlayerArmyWidthByHandle                                   @ 00696a3c  body=109, callers=0
-//   PlayerArmyCheckLinePointToPoint                              @ 00697e88  body=130, callers=0
-//   PlayerArmyCheckLineToEnemyArmy                               @ 00697d6c  body=159, callers=0
-//   PlayerArmyCheckLineToPoint                                   @ 00697e0c  body=124, callers=0
-//   PlayerArmyGroupSideLeftRight                                 @ 00698060  body=207, callers=0
-//   PlayerArmySetNameByHandle                                    @ 00697788  body=114, callers=0
-//   PlayerArmyTestLineToEnemyArmy                                @ 00697f0c  body=183, callers=0
-//   PlayerArmyTestLineToPoint                                    @ 00697fc4  body=154, callers=0
-//   SetPlayerArmyFloatValueByHandle                              @ 00696eb8  body=165, callers=0
-//   SetPlayerArmyFloatValueIndByHandle                           @ 00697240  body=150, callers=0
-//   SetPlayerArmyIntValueByHandle                                @ 00696d5c  body=149, callers=0
-//   SetPlayerArmyIntValueIndByHandle                             @ 006970fc  body=134, callers=0
-//   SetPlayerArmyStretchPosByHandle                              @ 00697bc8  body=107, callers=0
-//   SetPlayerArmyTagByHandle                                     @ 00699d98  body=113, callers=0
-//   SetPlayerArmyValueByHandle                                   @ 00696c0c  body=147, callers=0
-//   SetPlayerArmyValueIndByHandle                                @ 00696f6c  body=131, callers=0
+//   GetPlayerArmyDirectPathToArmy                                @ 006972e8  body=70, c=0/3
+//   GetPlayerArmyDirectPathToEnemyArmy                           @ 00697a14  body=42, c=0/3
+//   GetPlayerArmyDirectionByHandle                               @ 00696b1c  body=83, c=0/3
+//   GetPlayerArmyDirectionToArmyByHandle                         @ 0069673c  body=286, c=0/9
+//   GetPlayerArmyDirectionToEnemyArmyByHandle                    @ 00697914  body=242, c=0/9
+//   GetPlayerArmyDirectionToGroupByHandle                        @ 00696868  body=356, c=0/13
+//   GetPlayerArmyDistAndDirToArmyByHandle                        @ 00697808  body=115, c=0/3
+//   GetPlayerArmyDistAndDirToEnemyArmyByHandle                   @ 00697b6c  body=90, c=0/3
+//   GetPlayerArmyDistToEnemyArmyByHandle                         @ 0069787c  body=99, c=0/4
+//   GetPlayerArmyDistanceByHandle                                @ 00696434  body=82, c=0/3
+//   GetPlayerArmyDistanceToPointByHandle                         @ 006985f0  body=57, c=0/3
+//   GetPlayerArmyFloatValueByHandle                              @ 00696e00  body=163, c=0/7
+//   GetPlayerArmyFloatValueIndByHandle                           @ 00697194  body=151, c=0/6
+//   GetPlayerArmyFrontCenterByHandle                             @ 006974e0  body=92, c=0/3
+//   GetPlayerArmyFrontCenterDirToArmyByHandle                    @ 0069753c  body=277, c=0/9
+//   GetPlayerArmyFrontCenterDirToEnemyArmyByHandle               @ 00697a78  body=229, c=0/9
+//   GetPlayerArmyFrontCenterDistToArmyByHandle                   @ 0069748c  body=82, c=0/3
+//   GetPlayerArmyFrontCenterDistToEnemyArmyByHandle              @ 00697a40  body=54, c=0/3
+//   GetPlayerArmyHeightByHandle                                  @ 00696aac  body=109, c=0/5
+//   GetPlayerArmyIndexOfNameByHandle                             @ 00696540  body=111, c=0/5
+//   GetPlayerArmyIntValueByHandle                                @ 00696cb0  body=152, c=0/7
+//   GetPlayerArmyIntValueIndByHandle                             @ 00697064  body=136, c=0/6
+//   GetPlayerArmyNameOfIndex                                     @ 006965c0  body=98, c=0/5
+//   GetPlayerArmyPositionByHandle                                @ 006969d0  body=105, c=0/4
+//   GetPlayerArmyRelativeQuarterByHandle                         @ 00696488  body=80, c=0/3
+//   GetPlayerArmyRelativeQuarterToEnemyArmyByHandle              @ 006978e0  body=52, c=0/3
+//   GetPlayerArmyRelativeQuarterToGroupByHandle                  @ 006964d8  body=102, c=0/4
+//   GetPlayerArmyStackCountByHandle                              @ 00699e7c  body=77, c=0/4
+//   GetPlayerArmyStackKeyValueByHandle                           @ 00699ecc  body=179, c=0/8
+//   GetPlayerArmyStretchPosByHandle                              @ 00697c34  body=106, c=0/3
+//   GetPlayerArmyStretchPosDistAndDirToArmy                      @ 00697ca0  body=82, c=0/3
+//   GetPlayerArmyStretchPosDistAndDirToEnemyArmy                 @ 00697cf4  body=90, c=0/3
+//   GetPlayerArmyTagByHandle                                     @ 00699e18  body=100, c=0/5
+//   GetPlayerArmyValueByHandle                                   @ 00696b70  body=139, c=0/6
+//   GetPlayerArmyValueIndByHandle                                @ 00697000  body=98, c=0/5
+//   GetPlayerArmyValueIndExistedByHandle                         @ 00698764  body=83, c=0/4
+//   GetPlayerArmyValueKeyExistedByHandle                         @ 006987b8  body=83, c=0/4
+//   GetPlayerArmyWidthByHandle                                   @ 00696a3c  body=109, c=0/5
+//   PlayerArmyCheckLinePointToPoint                              @ 00697e88  body=130, c=0/5
+//   PlayerArmyCheckLineToEnemyArmy                               @ 00697d6c  body=159, c=0/6
+//   PlayerArmyCheckLineToPoint                                   @ 00697e0c  body=124, c=0/6
+//   PlayerArmyGroupSideLeftRight                                 @ 00698060  body=207, c=0/8
+//   PlayerArmySetNameByHandle                                    @ 00697788  body=114, c=0/6
+//   PlayerArmyTestLineToEnemyArmy                                @ 00697f0c  body=183, c=0/6
+//   PlayerArmyTestLineToPoint                                    @ 00697fc4  body=154, c=0/6
+//   SetPlayerArmyFloatValueByHandle                              @ 00696eb8  body=165, c=0/7
+//   SetPlayerArmyFloatValueIndByHandle                           @ 00697240  body=150, c=0/6
+//   SetPlayerArmyIntValueByHandle                                @ 00696d5c  body=149, c=0/7
+//   SetPlayerArmyIntValueIndByHandle                             @ 006970fc  body=134, c=0/6
+//   SetPlayerArmyStretchPosByHandle                              @ 00697bc8  body=107, c=0/3
+//   SetPlayerArmyTagByHandle                                     @ 00699d98  body=113, c=0/6
+//   SetPlayerArmyValueByHandle                                   @ 00696c0c  body=147, c=0/6
+//   SetPlayerArmyValueIndByHandle                                @ 00696f6c  body=131, c=0/6
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      006972e8
-// name:      GetPlayerArmyDirectPathToArmy
-// signature: DWS-native: function GetPlayerArmyDirectPathToArmy(plhandle: Integer; armyindex: Integer; toplhandle: Integer; toarmyindex: Integer): Boolean
-// body_size: 70
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_0078d494, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerArmyDirectPathToArmy  @006972e8  body=70  c=0/3 ---
+//   callees: FUN_00706180, FUN_0078d494, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerArmyDirectPathToArmy(plhandle: Integer; armyindex: Integer;
@@ -96,14 +90,8 @@ GetPlayerArmyDirectPathToArmy(int plhandle,int armyindex,int toplhandle,int toar
 }
 
 
-// ====================================================================== //
-// addr:      00697a14
-// name:      GetPlayerArmyDirectPathToEnemyArmy
-// signature: DWS-native: function GetPlayerArmyDirectPathToEnemyArmy(plhandle: Integer; armyindex: Integer; enemyarmyindex: Integer): Boolean
-// body_size: 42
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_0078d52c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerArmyDirectPathToEnemyArmy  @00697a14  body=42  c=0/3 ---
+//   callees: FUN_00706180, FUN_0078d52c, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerArmyDirectPathToEnemyArmy(plhandle: Integer; armyindex: Integer;
@@ -128,14 +116,8 @@ bool __stdcall GetPlayerArmyDirectPathToEnemyArmy(int plhandle,int armyindex,int
 }
 
 
-// ====================================================================== //
-// addr:      00696b1c
-// name:      GetPlayerArmyDirectionByHandle
-// signature: DWS-native: procedure GetPlayerArmyDirectionByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; var dirx: Float; var diry: Float)
-// body_size: 83
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_0078a03c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerArmyDirectionByHandle  @00696b1c  body=83  c=0/3 ---
+//   callees: FUN_00706180, FUN_0078a03c, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetPlayerArmyDirectionByHandle(plhandle: Integer; armyindex: Integer;
@@ -168,14 +150,8 @@ GetPlayerArmyDirectionByHandle(int plhandle,int armyindex,bool enemyarmy,float *
 }
 
 
-// ====================================================================== //
-// addr:      0069673c
-// name:      GetPlayerArmyDirectionToArmyByHandle
-// signature: DWS-native: procedure GetPlayerArmyDirectionToArmyByHandle(plhandle: Integer; armyindex: Integer; toplhandle: Integer; toarmyindex: Integer; var dirx: Float; var diry: Float; var angle: Float)
-// body_size: 286
-// callers (0): (none)
-// callees (9): FUN_004a2504, FUN_004a31fc, FUN_004a328c, FUN_004a6520, FUN_0050dbf0, FUN_00706180, FUN_00789cdc, FUN_0078a03c, ... +1 more
-// ====================================================================== //
+// --- GetPlayerArmyDirectionToArmyByHandle  @0069673c  body=286  c=0/9 ---
+//   callees: FUN_004a2504, FUN_004a31fc, FUN_004a328c, FUN_004a6520, FUN_0050dbf0, FUN_00706180, FUN_00789cdc, FUN_0078a03c, ... +1 more
 
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -238,14 +214,8 @@ GetPlayerArmyDirectionToArmyByHandle
 }
 
 
-// ====================================================================== //
-// addr:      00697914
-// name:      GetPlayerArmyDirectionToEnemyArmyByHandle
-// signature: DWS-native: procedure GetPlayerArmyDirectionToEnemyArmyByHandle(plhandle: Integer; armyindex: Integer; enemyarmyindex: Integer; var dirx: Float; var diry: Float; var angle: Float)
-// body_size: 242
-// callers (0): (none)
-// callees (9): FUN_004a2504, FUN_004a31fc, FUN_004a328c, FUN_004a6520, FUN_0050dbf0, FUN_00706180, FUN_00789cdc, FUN_0078a03c, ... +1 more
-// ====================================================================== //
+// --- GetPlayerArmyDirectionToEnemyArmyByHandle  @00697914  body=242  c=0/9 ---
+//   callees: FUN_004a2504, FUN_004a31fc, FUN_004a328c, FUN_004a6520, FUN_0050dbf0, FUN_00706180, FUN_00789cdc, FUN_0078a03c, ... +1 more
 
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -301,14 +271,8 @@ GetPlayerArmyDirectionToEnemyArmyByHandle
 }
 
 
-// ====================================================================== //
-// addr:      00696868
-// name:      GetPlayerArmyDirectionToGroupByHandle
-// signature: DWS-native: procedure GetPlayerArmyDirectionToGroupByHandle(plhandle: Integer; armyindex: Integer; togrhandle: Integer; enemyarmy: Boolean; var dirx: Float; var diry: Float; var angle: Float)
-// body_size: 356
-// callers (0): (none)
-// callees (13): FUN_004a23f8, FUN_004a2504, FUN_004a328c, FUN_004a35d4, FUN_004a6520, FUN_0050dbf0, FUN_007060d8, FUN_00706180, ... +5 more
-// ====================================================================== //
+// --- GetPlayerArmyDirectionToGroupByHandle  @00696868  body=356  c=0/13 ---
+//   callees: FUN_004a23f8, FUN_004a2504, FUN_004a328c, FUN_004a35d4, FUN_004a6520, FUN_0050dbf0, FUN_007060d8, FUN_00706180, ... +5 more
 
 
 /* DWS-native: procedure GetPlayerArmyDirectionToGroupByHandle(plhandle: Integer; armyindex:
@@ -387,14 +351,8 @@ GetPlayerArmyDirectionToGroupByHandle
 }
 
 
-// ====================================================================== //
-// addr:      00697808
-// name:      GetPlayerArmyDistAndDirToArmyByHandle
-// signature: DWS-native: procedure GetPlayerArmyDistAndDirToArmyByHandle(plhandle: Integer; armyindex: Integer; toplhandle: Integer; toarmyindex: Integer; var dist: Float; var dirx: Float; var diry: Float)
-// body_size: 115
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_0078c694, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerArmyDistAndDirToArmyByHandle  @00697808  body=115  c=0/3 ---
+//   callees: FUN_00706180, FUN_0078c694, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetPlayerArmyDistAndDirToArmyByHandle(plhandle: Integer; armyindex:
@@ -431,14 +389,8 @@ GetPlayerArmyDistAndDirToArmyByHandle
 }
 
 
-// ====================================================================== //
-// addr:      00697b6c
-// name:      GetPlayerArmyDistAndDirToEnemyArmyByHandle
-// signature: DWS-native: procedure GetPlayerArmyDistAndDirToEnemyArmyByHandle(plhandle: Integer; armyindex: Integer; enemyarmyindex: Integer; var dist: Float; var dirx: Float; var diry: Float)
-// body_size: 90
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_0078c888, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerArmyDistAndDirToEnemyArmyByHandle  @00697b6c  body=90  c=0/3 ---
+//   callees: FUN_00706180, FUN_0078c888, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetPlayerArmyDistAndDirToEnemyArmyByHandle(plhandle: Integer; armyindex:
@@ -470,14 +422,8 @@ GetPlayerArmyDistAndDirToEnemyArmyByHandle
 }
 
 
-// ====================================================================== //
-// addr:      0069787c
-// name:      GetPlayerArmyDistToEnemyArmyByHandle
-// signature: DWS-native: function GetPlayerArmyDistToEnemyArmyByHandle(plhandle: Integer; armyindex: Integer; enemyarmyindex: Integer): Float
-// body_size: 99
-// callers (0): (none)
-// callees (4): FUN_00706180, FUN_0078a03c, FUN_0078c60c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerArmyDistToEnemyArmyByHandle  @0069787c  body=99  c=0/4 ---
+//   callees: FUN_00706180, FUN_0078a03c, FUN_0078c60c, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerArmyDistToEnemyArmyByHandle(plhandle: Integer; armyindex: Integer;
@@ -511,14 +457,8 @@ float __stdcall GetPlayerArmyDistToEnemyArmyByHandle(int plhandle,int armyindex,
 }
 
 
-// ====================================================================== //
-// addr:      00696434
-// name:      GetPlayerArmyDistanceByHandle
-// signature: DWS-native: function GetPlayerArmyDistanceByHandle(plhandle: Integer; armyindex: Integer; toplhandle: Integer; toarmyindex: Integer): Float
-// body_size: 82
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_0078c578, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerArmyDistanceByHandle  @00696434  body=82  c=0/3 ---
+//   callees: FUN_00706180, FUN_0078c578, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerArmyDistanceByHandle(plhandle: Integer; armyindex: Integer;
@@ -547,14 +487,8 @@ GetPlayerArmyDistanceByHandle(int plhandle,int armyindex,int toplhandle,int toar
 }
 
 
-// ====================================================================== //
-// addr:      006985f0
-// name:      GetPlayerArmyDistanceToPointByHandle
-// signature: DWS-native: function GetPlayerArmyDistanceToPointByHandle(plhandle: Integer; armyindex: Integer; px, pz: Float): Float
-// body_size: 57
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_0078c510, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerArmyDistanceToPointByHandle  @006985f0  body=57  c=0/3 ---
+//   callees: FUN_00706180, FUN_0078c510, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerArmyDistanceToPointByHandle(plhandle: Integer; armyindex: Integer;
@@ -579,14 +513,8 @@ float __stdcall GetPlayerArmyDistanceToPointByHandle(int plhandle,int armyindex,
 }
 
 
-// ====================================================================== //
-// addr:      00696e00
-// name:      GetPlayerArmyFloatValueByHandle
-// signature: DWS-native: function GetPlayerArmyFloatValueByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; const name: String): Float
-// body_size: 163
-// callers (0): (none)
-// callees (7): FUN_00405424, FUN_00405498, FUN_00706180, FUN_0078a03c, FUN_008653e4, FUN_0089a5d4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerArmyFloatValueByHandle  @00696e00  body=163  c=0/7 ---
+//   callees: FUN_00405424, FUN_00405498, FUN_00706180, FUN_0078a03c, FUN_008653e4, FUN_0089a5d4, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerArmyFloatValueByHandle(plhandle: Integer; armyindex: Integer;
@@ -643,14 +571,8 @@ GetPlayerArmyFloatValueByHandle(int plhandle,int armyindex,bool enemyarmy,char *
 }
 
 
-// ====================================================================== //
-// addr:      00697194
-// name:      GetPlayerArmyFloatValueIndByHandle
-// signature: DWS-native: function GetPlayerArmyFloatValueIndByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; index: Integer): Float
-// body_size: 151
-// callers (0): (none)
-// callees (6): FUN_00405400, FUN_00706180, FUN_0078a03c, FUN_008653ac, FUN_0089a5d4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerArmyFloatValueIndByHandle  @00697194  body=151  c=0/6 ---
+//   callees: FUN_00405400, FUN_00706180, FUN_0078a03c, FUN_008653ac, FUN_0089a5d4, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerArmyFloatValueIndByHandle(plhandle: Integer; armyindex: Integer;
@@ -703,14 +625,8 @@ GetPlayerArmyFloatValueIndByHandle(int plhandle,int armyindex,bool enemyarmy,int
 }
 
 
-// ====================================================================== //
-// addr:      006974e0
-// name:      GetPlayerArmyFrontCenterByHandle
-// signature: DWS-native: procedure GetPlayerArmyFrontCenterByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; var posx: Float; var posz: Float)
-// body_size: 92
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_0078a03c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerArmyFrontCenterByHandle  @006974e0  body=92  c=0/3 ---
+//   callees: FUN_00706180, FUN_0078a03c, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetPlayerArmyFrontCenterByHandle(plhandle: Integer; armyindex: Integer;
@@ -743,14 +659,8 @@ GetPlayerArmyFrontCenterByHandle(int plhandle,int armyindex,bool enemyarmy,float
 }
 
 
-// ====================================================================== //
-// addr:      0069753c
-// name:      GetPlayerArmyFrontCenterDirToArmyByHandle
-// signature: DWS-native: procedure GetPlayerArmyFrontCenterDirToArmyByHandle(plhandle: Integer; armyindex: Integer; toplhandle: Integer; toarmyindex: Integer; var dirx: Float; var diry: Float; var angle: Float)
-// body_size: 277
-// callers (0): (none)
-// callees (9): FUN_004a2504, FUN_004a31fc, FUN_004a328c, FUN_004a6520, FUN_0050dbf0, FUN_00706180, FUN_00789cdc, FUN_0078a03c, ... +1 more
-// ====================================================================== //
+// --- GetPlayerArmyFrontCenterDirToArmyByHandle  @0069753c  body=277  c=0/9 ---
+//   callees: FUN_004a2504, FUN_004a31fc, FUN_004a328c, FUN_004a6520, FUN_0050dbf0, FUN_00706180, FUN_00789cdc, FUN_0078a03c, ... +1 more
 
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -812,14 +722,8 @@ GetPlayerArmyFrontCenterDirToArmyByHandle
 }
 
 
-// ====================================================================== //
-// addr:      00697a78
-// name:      GetPlayerArmyFrontCenterDirToEnemyArmyByHandle
-// signature: DWS-native: procedure GetPlayerArmyFrontCenterDirToEnemyArmyByHandle(plhandle: Integer; armyindex: Integer; enemyarmyindex: Integer; var dirx: Float; var diry: Float; var angle: Float)
-// body_size: 229
-// callers (0): (none)
-// callees (9): FUN_004a2504, FUN_004a31fc, FUN_004a328c, FUN_004a6520, FUN_0050dbf0, FUN_00706180, FUN_00789cdc, FUN_0078a03c, ... +1 more
-// ====================================================================== //
+// --- GetPlayerArmyFrontCenterDirToEnemyArmyByHandle  @00697a78  body=229  c=0/9 ---
+//   callees: FUN_004a2504, FUN_004a31fc, FUN_004a328c, FUN_004a6520, FUN_0050dbf0, FUN_00706180, FUN_00789cdc, FUN_0078a03c, ... +1 more
 
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -874,14 +778,8 @@ GetPlayerArmyFrontCenterDirToEnemyArmyByHandle
 }
 
 
-// ====================================================================== //
-// addr:      0069748c
-// name:      GetPlayerArmyFrontCenterDistToArmyByHandle
-// signature: DWS-native: function GetPlayerArmyFrontCenterDistToArmyByHandle(plhandle: Integer; armyindex: Integer; toplhandle: Integer; toarmyindex: Integer): Float
-// body_size: 82
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_0078ce5c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerArmyFrontCenterDistToArmyByHandle  @0069748c  body=82  c=0/3 ---
+//   callees: FUN_00706180, FUN_0078ce5c, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerArmyFrontCenterDistToArmyByHandle(plhandle: Integer; armyindex:
@@ -911,14 +809,8 @@ GetPlayerArmyFrontCenterDistToArmyByHandle
 }
 
 
-// ====================================================================== //
-// addr:      00697a40
-// name:      GetPlayerArmyFrontCenterDistToEnemyArmyByHandle
-// signature: DWS-native: function GetPlayerArmyFrontCenterDistToEnemyArmyByHandle(plhandle: Integer; armyindex: Integer; enemyarmyindex: Integer): Float
-// body_size: 54
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_0078ced4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerArmyFrontCenterDistToEnemyArmyByHandle  @00697a40  body=54  c=0/3 ---
+//   callees: FUN_00706180, FUN_0078ced4, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerArmyFrontCenterDistToEnemyArmyByHandle(plhandle: Integer;
@@ -944,14 +836,8 @@ GetPlayerArmyFrontCenterDistToEnemyArmyByHandle(int plhandle,int armyindex,int e
 }
 
 
-// ====================================================================== //
-// addr:      00696aac
-// name:      GetPlayerArmyHeightByHandle
-// signature: DWS-native: function GetPlayerArmyHeightByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean): Float
-// body_size: 109
-// callers (0): (none)
-// callees (5): FUN_004a2504, FUN_004a31fc, FUN_00706180, FUN_0078a03c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerArmyHeightByHandle  @00696aac  body=109  c=0/5 ---
+//   callees: FUN_004a2504, FUN_004a31fc, FUN_00706180, FUN_0078a03c, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerArmyHeightByHandle(plhandle: Integer; armyindex: Integer;
@@ -989,14 +875,8 @@ float __stdcall GetPlayerArmyHeightByHandle(int plhandle,int armyindex,bool enem
 }
 
 
-// ====================================================================== //
-// addr:      00696540
-// name:      GetPlayerArmyIndexOfNameByHandle
-// signature: DWS-native: function GetPlayerArmyIndexOfNameByHandle(plhandle: Integer; const name: String; enemyarmy: Boolean): Integer
-// body_size: 111
-// callers (0): (none)
-// callees (5): FUN_00405400, FUN_00405498, FUN_00706180, FUN_0078a37c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerArmyIndexOfNameByHandle  @00696540  body=111  c=0/5 ---
+//   callees: FUN_00405400, FUN_00405498, FUN_00706180, FUN_0078a37c, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerArmyIndexOfNameByHandle(plhandle: Integer; const name: String;
@@ -1039,14 +919,8 @@ int __stdcall GetPlayerArmyIndexOfNameByHandle(int plhandle,char *name,bool enem
 }
 
 
-// ====================================================================== //
-// addr:      00696cb0
-// name:      GetPlayerArmyIntValueByHandle
-// signature: DWS-native: function GetPlayerArmyIntValueByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; const name: String): Integer
-// body_size: 152
-// callers (0): (none)
-// callees (7): FUN_00405424, FUN_00405498, FUN_0040c9b4, FUN_00706180, FUN_0078a03c, FUN_008653e4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerArmyIntValueByHandle  @00696cb0  body=152  c=0/7 ---
+//   callees: FUN_00405424, FUN_00405498, FUN_0040c9b4, FUN_00706180, FUN_0078a03c, FUN_008653e4, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerArmyIntValueByHandle(plhandle: Integer; armyindex: Integer;
@@ -1094,14 +968,8 @@ int __stdcall GetPlayerArmyIntValueByHandle(int plhandle,int armyindex,bool enem
 }
 
 
-// ====================================================================== //
-// addr:      00697064
-// name:      GetPlayerArmyIntValueIndByHandle
-// signature: DWS-native: function GetPlayerArmyIntValueIndByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; index: Integer): Integer
-// body_size: 136
-// callers (0): (none)
-// callees (6): FUN_00405400, FUN_0040c9b4, FUN_00706180, FUN_0078a03c, FUN_008653ac, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerArmyIntValueIndByHandle  @00697064  body=136  c=0/6 ---
+//   callees: FUN_00405400, FUN_0040c9b4, FUN_00706180, FUN_0078a03c, FUN_008653ac, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerArmyIntValueIndByHandle(plhandle: Integer; armyindex: Integer;
@@ -1146,14 +1014,8 @@ int __stdcall GetPlayerArmyIntValueIndByHandle(int plhandle,int armyindex,bool e
 }
 
 
-// ====================================================================== //
-// addr:      006965c0
-// name:      GetPlayerArmyNameOfIndex
-// signature: DWS-native: function GetPlayerArmyNameOfIndex(plhandle, armyindex: Integer; enemyarmy: Boolean): String
-// body_size: 98
-// callers (0): (none)
-// callees (5): FUN_00405400, FUN_00405454, FUN_00706180, FUN_0078a03c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerArmyNameOfIndex  @006965c0  body=98  c=0/5 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_00706180, FUN_0078a03c, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerArmyNameOfIndex(plhandle, armyindex: Integer; enemyarmy: Boolean):
@@ -1191,14 +1053,8 @@ char * __stdcall GetPlayerArmyNameOfIndex(int plhandle,int armyindex,bool enemya
 }
 
 
-// ====================================================================== //
-// addr:      006969d0
-// name:      GetPlayerArmyPositionByHandle
-// signature: DWS-native: procedure GetPlayerArmyPositionByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; var posx: Float; var posy: Float)
-// body_size: 105
-// callers (0): (none)
-// callees (4): FUN_00706180, FUN_00789cdc, FUN_0078a03c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerArmyPositionByHandle  @006969d0  body=105  c=0/4 ---
+//   callees: FUN_00706180, FUN_00789cdc, FUN_0078a03c, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetPlayerArmyPositionByHandle(plhandle: Integer; armyindex: Integer;
@@ -1234,14 +1090,8 @@ GetPlayerArmyPositionByHandle(int plhandle,int armyindex,bool enemyarmy,float *p
 }
 
 
-// ====================================================================== //
-// addr:      00696488
-// name:      GetPlayerArmyRelativeQuarterByHandle
-// signature: DWS-native: function GetPlayerArmyRelativeQuarterByHandle(plhandle: Integer; armyindex: Integer; toplhandle: Integer; toarmyindex: Integer; fov: Float): Integer
-// body_size: 80
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_0078cf48, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerArmyRelativeQuarterByHandle  @00696488  body=80  c=0/3 ---
+//   callees: FUN_00706180, FUN_0078cf48, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerArmyRelativeQuarterByHandle(plhandle: Integer; armyindex: Integer;
@@ -1272,14 +1122,8 @@ GetPlayerArmyRelativeQuarterByHandle
 }
 
 
-// ====================================================================== //
-// addr:      006978e0
-// name:      GetPlayerArmyRelativeQuarterToEnemyArmyByHandle
-// signature: DWS-native: function GetPlayerArmyRelativeQuarterToEnemyArmyByHandle(plhandle: Integer; armyindex: Integer; enemyarmyindex: Integer; fov: Float): Integer
-// body_size: 52
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_0078d2a4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerArmyRelativeQuarterToEnemyArmyByHandle  @006978e0  body=52  c=0/3 ---
+//   callees: FUN_00706180, FUN_0078d2a4, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerArmyRelativeQuarterToEnemyArmyByHandle(plhandle: Integer;
@@ -1307,14 +1151,8 @@ GetPlayerArmyRelativeQuarterToEnemyArmyByHandle
 }
 
 
-// ====================================================================== //
-// addr:      006964d8
-// name:      GetPlayerArmyRelativeQuarterToGroupByHandle
-// signature: DWS-native: function GetPlayerArmyRelativeQuarterToGroupByHandle(plhandle: Integer; armyindex: Integer; togrhandle: Integer; fov: Float; enemyarmy: Boolean): Integer
-// body_size: 102
-// callers (0): (none)
-// callees (4): FUN_007060d8, FUN_00706180, FUN_0078d138, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerArmyRelativeQuarterToGroupByHandle  @006964d8  body=102  c=0/4 ---
+//   callees: FUN_007060d8, FUN_00706180, FUN_0078d138, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerArmyRelativeQuarterToGroupByHandle(plhandle: Integer; armyindex:
@@ -1349,14 +1187,8 @@ GetPlayerArmyRelativeQuarterToGroupByHandle
 }
 
 
-// ====================================================================== //
-// addr:      00699e7c
-// name:      GetPlayerArmyStackCountByHandle
-// signature: DWS-native: function GetPlayerArmyStackCountByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean): Integer
-// body_size: 77
-// callers (0): (none)
-// callees (4): FUN_00706180, FUN_0078a03c, FUN_00865328, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerArmyStackCountByHandle  @00699e7c  body=77  c=0/4 ---
+//   callees: FUN_00706180, FUN_0078a03c, FUN_00865328, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerArmyStackCountByHandle(plhandle: Integer; armyindex: Integer;
@@ -1391,14 +1223,8 @@ int __stdcall GetPlayerArmyStackCountByHandle(int plhandle,int armyindex,bool en
 }
 
 
-// ====================================================================== //
-// addr:      00699ecc
-// name:      GetPlayerArmyStackKeyValueByHandle
-// signature: DWS-native: procedure GetPlayerArmyStackKeyValueByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; stackindex: Integer; var key: String; var value: String)
-// body_size: 179
-// callers (0): (none)
-// callees (8): FUN_00405424, FUN_00405454, FUN_00706180, FUN_0078a03c, FUN_00865374, FUN_008653ac, FUN_00866100, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerArmyStackKeyValueByHandle  @00699ecc  body=179  c=0/8 ---
+//   callees: FUN_00405424, FUN_00405454, FUN_00706180, FUN_0078a03c, FUN_00865374, FUN_008653ac, FUN_00866100, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetPlayerArmyStackKeyValueByHandle(plhandle: Integer; armyindex: Integer;
@@ -1454,14 +1280,8 @@ GetPlayerArmyStackKeyValueByHandle
 }
 
 
-// ====================================================================== //
-// addr:      00697c34
-// name:      GetPlayerArmyStretchPosByHandle
-// signature: DWS-native: procedure GetPlayerArmyStretchPosByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; var posx: Float; var posz: Float)
-// body_size: 106
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_0078a03c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerArmyStretchPosByHandle  @00697c34  body=106  c=0/3 ---
+//   callees: FUN_00706180, FUN_0078a03c, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetPlayerArmyStretchPosByHandle(plhandle: Integer; armyindex: Integer;
@@ -1494,14 +1314,8 @@ GetPlayerArmyStretchPosByHandle(int plhandle,int armyindex,bool enemyarmy,float 
 }
 
 
-// ====================================================================== //
-// addr:      00697ca0
-// name:      GetPlayerArmyStretchPosDistAndDirToArmy
-// signature: DWS-native: procedure GetPlayerArmyStretchPosDistAndDirToArmy(plhandle: Integer; armyindex: Integer; toplhandle: Integer; toarmyindex: Integer; dist: Float; dirx: Float; diry: Float)
-// body_size: 82
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_0078ca78, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerArmyStretchPosDistAndDirToArmy  @00697ca0  body=82  c=0/3 ---
+//   callees: FUN_00706180, FUN_0078ca78, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetPlayerArmyStretchPosDistAndDirToArmy(plhandle: Integer; armyindex:
@@ -1529,14 +1343,8 @@ GetPlayerArmyStretchPosDistAndDirToArmy
 }
 
 
-// ====================================================================== //
-// addr:      00697cf4
-// name:      GetPlayerArmyStretchPosDistAndDirToEnemyArmy
-// signature: DWS-native: procedure GetPlayerArmyStretchPosDistAndDirToEnemyArmy(plhandle: Integer; armyindex: Integer; enemyarmyindex: Integer; var dist: Float; var dirx: Float; var diry: Float)
-// body_size: 90
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_0078cc6c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerArmyStretchPosDistAndDirToEnemyArmy  @00697cf4  body=90  c=0/3 ---
+//   callees: FUN_00706180, FUN_0078cc6c, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetPlayerArmyStretchPosDistAndDirToEnemyArmy(plhandle: Integer; armyindex:
@@ -1568,14 +1376,8 @@ GetPlayerArmyStretchPosDistAndDirToEnemyArmy
 }
 
 
-// ====================================================================== //
-// addr:      00699e18
-// name:      GetPlayerArmyTagByHandle
-// signature: DWS-native: function GetPlayerArmyTagByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean): String
-// body_size: 100
-// callers (0): (none)
-// callees (5): FUN_00405400, FUN_00405454, FUN_00706180, FUN_0078a03c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerArmyTagByHandle  @00699e18  body=100  c=0/5 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_00706180, FUN_0078a03c, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerArmyTagByHandle(plhandle: Integer; armyindex: Integer; enemyarmy:
@@ -1613,14 +1415,8 @@ char * __stdcall GetPlayerArmyTagByHandle(int plhandle,int armyindex,bool enemya
 }
 
 
-// ====================================================================== //
-// addr:      00696b70
-// name:      GetPlayerArmyValueByHandle
-// signature: DWS-native: function GetPlayerArmyValueByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; const name: String): String
-// body_size: 139
-// callers (0): (none)
-// callees (6): FUN_00405400, FUN_00405498, FUN_00706180, FUN_0078a03c, FUN_008653e4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerArmyValueByHandle  @00696b70  body=139  c=0/6 ---
+//   callees: FUN_00405400, FUN_00405498, FUN_00706180, FUN_0078a03c, FUN_008653e4, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerArmyValueByHandle(plhandle: Integer; armyindex: Integer; enemyarmy:
@@ -1671,14 +1467,8 @@ char * __stdcall GetPlayerArmyValueByHandle(int plhandle,int armyindex,bool enem
 }
 
 
-// ====================================================================== //
-// addr:      00697000
-// name:      GetPlayerArmyValueIndByHandle
-// signature: DWS-native: function GetPlayerArmyValueIndByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; index: Integer): String
-// body_size: 98
-// callers (0): (none)
-// callees (5): FUN_00405400, FUN_00706180, FUN_0078a03c, FUN_008653ac, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerArmyValueIndByHandle  @00697000  body=98  c=0/5 ---
+//   callees: FUN_00405400, FUN_00706180, FUN_0078a03c, FUN_008653ac, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerArmyValueIndByHandle(plhandle: Integer; armyindex: Integer;
@@ -1712,14 +1502,8 @@ char * __stdcall GetPlayerArmyValueIndByHandle(int plhandle,int armyindex,bool e
 }
 
 
-// ====================================================================== //
-// addr:      00698764
-// name:      GetPlayerArmyValueIndExistedByHandle
-// signature: DWS-native: function GetPlayerArmyValueIndExistedByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; index: Integer): Boolean
-// body_size: 83
-// callers (0): (none)
-// callees (4): FUN_00706180, FUN_0078a03c, FUN_00866100, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerArmyValueIndExistedByHandle  @00698764  body=83  c=0/4 ---
+//   callees: FUN_00706180, FUN_0078a03c, FUN_00866100, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerArmyValueIndExistedByHandle(plhandle: Integer; armyindex: Integer;
@@ -1752,14 +1536,8 @@ GetPlayerArmyValueIndExistedByHandle(int plhandle,int armyindex,bool enemyarmy,i
 }
 
 
-// ====================================================================== //
-// addr:      006987b8
-// name:      GetPlayerArmyValueKeyExistedByHandle
-// signature: DWS-native: function GetPlayerArmyValueKeyExistedByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; const key: String): Boolean
-// body_size: 83
-// callers (0): (none)
-// callees (4): FUN_00706180, FUN_0078a03c, FUN_008660e8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerArmyValueKeyExistedByHandle  @006987b8  body=83  c=0/4 ---
+//   callees: FUN_00706180, FUN_0078a03c, FUN_008660e8, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerArmyValueKeyExistedByHandle(plhandle: Integer; armyindex: Integer;
@@ -1792,14 +1570,8 @@ GetPlayerArmyValueKeyExistedByHandle(int plhandle,int armyindex,bool enemyarmy,c
 }
 
 
-// ====================================================================== //
-// addr:      00696a3c
-// name:      GetPlayerArmyWidthByHandle
-// signature: DWS-native: function GetPlayerArmyWidthByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean): Float
-// body_size: 109
-// callers (0): (none)
-// callees (5): FUN_004a2504, FUN_004a31fc, FUN_00706180, FUN_0078a03c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerArmyWidthByHandle  @00696a3c  body=109  c=0/5 ---
+//   callees: FUN_004a2504, FUN_004a31fc, FUN_00706180, FUN_0078a03c, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerArmyWidthByHandle(plhandle: Integer; armyindex: Integer; enemyarmy:
@@ -1837,14 +1609,8 @@ float __stdcall GetPlayerArmyWidthByHandle(int plhandle,int armyindex,bool enemy
 }
 
 
-// ====================================================================== //
-// addr:      00697e88
-// name:      PlayerArmyCheckLinePointToPoint
-// signature: DWS-native: function PlayerArmyCheckLinePointToPoint(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; x1,y1, x2,y2: Float): boolean
-// body_size: 130
-// callers (0): (none)
-// callees (5): FUN_00706180, FUN_0078a03c, FUN_007b55d0, FUN_0089df30, GetDMScriptRoot
-// ====================================================================== //
+// --- PlayerArmyCheckLinePointToPoint  @00697e88  body=130  c=0/5 ---
+//   callees: FUN_00706180, FUN_0078a03c, FUN_007b55d0, FUN_0089df30, GetDMScriptRoot
 
 
 /* DWS-native: function PlayerArmyCheckLinePointToPoint(plhandle: Integer; armyindex: Integer;
@@ -1890,14 +1656,8 @@ PlayerArmyCheckLinePointToPoint
 }
 
 
-// ====================================================================== //
-// addr:      00697d6c
-// name:      PlayerArmyCheckLineToEnemyArmy
-// signature: DWS-native: function PlayerArmyCheckLineToEnemyArmy(plhandle: Integer; armyindex: Integer; enemyarmyindex: Integer): boolean
-// body_size: 159
-// callers (0): (none)
-// callees (6): FUN_00706180, FUN_00789cdc, FUN_0078a03c, FUN_007b55d0, FUN_0089df30, GetDMScriptRoot
-// ====================================================================== //
+// --- PlayerArmyCheckLineToEnemyArmy  @00697d6c  body=159  c=0/6 ---
+//   callees: FUN_00706180, FUN_00789cdc, FUN_0078a03c, FUN_007b55d0, FUN_0089df30, GetDMScriptRoot
 
 
 /* DWS-native: function PlayerArmyCheckLineToEnemyArmy(plhandle: Integer; armyindex: Integer;
@@ -1943,14 +1703,8 @@ bool __stdcall PlayerArmyCheckLineToEnemyArmy(int plhandle,int armyindex,int ene
 }
 
 
-// ====================================================================== //
-// addr:      00697e0c
-// name:      PlayerArmyCheckLineToPoint
-// signature: DWS-native: function PlayerArmyCheckLineToPoint(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; x,y: Float): boolean
-// body_size: 124
-// callers (0): (none)
-// callees (6): FUN_00706180, FUN_00789cdc, FUN_0078a03c, FUN_007b55d0, FUN_0089df30, GetDMScriptRoot
-// ====================================================================== //
+// --- PlayerArmyCheckLineToPoint  @00697e0c  body=124  c=0/6 ---
+//   callees: FUN_00706180, FUN_00789cdc, FUN_0078a03c, FUN_007b55d0, FUN_0089df30, GetDMScriptRoot
 
 
 /* DWS-native: function PlayerArmyCheckLineToPoint(plhandle: Integer; armyindex: Integer; enemyarmy:
@@ -1992,14 +1746,8 @@ bool __stdcall PlayerArmyCheckLineToPoint(int plhandle,int armyindex,bool enemya
 }
 
 
-// ====================================================================== //
-// addr:      00698060
-// name:      PlayerArmyGroupSideLeftRight
-// signature: DWS-native: function PlayerArmyGroupSideLeftRight(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; groupindex: integer): integer
-// body_size: 207
-// callers (0): (none)
-// callees (8): FUN_004a2504, FUN_004a2a60, FUN_004a328c, FUN_00706180, FUN_00789cdc, FUN_0078a03c, FUN_0089df30, GetDMScriptRoot
-// ====================================================================== //
+// --- PlayerArmyGroupSideLeftRight  @00698060  body=207  c=0/8 ---
+//   callees: FUN_004a2504, FUN_004a2a60, FUN_004a328c, FUN_00706180, FUN_00789cdc, FUN_0078a03c, FUN_0089df30, GetDMScriptRoot
 
 
 /* DWS-native: function PlayerArmyGroupSideLeftRight(plhandle: Integer; armyindex: Integer;
@@ -2057,14 +1805,8 @@ int __stdcall PlayerArmyGroupSideLeftRight(int plhandle,int armyindex,bool enemy
 }
 
 
-// ====================================================================== //
-// addr:      00697788
-// name:      PlayerArmySetNameByHandle
-// signature: DWS-native: procedure PlayerArmySetNameByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; name: string)
-// body_size: 114
-// callers (0): (none)
-// callees (6): FUN_00405400, FUN_00405454, FUN_004058b0, FUN_00706180, FUN_0078a03c, GetDMScriptRoot
-// ====================================================================== //
+// --- PlayerArmySetNameByHandle  @00697788  body=114  c=0/6 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_004058b0, FUN_00706180, FUN_0078a03c, GetDMScriptRoot
 
 
 /* DWS-native: procedure PlayerArmySetNameByHandle(plhandle: Integer; armyindex: Integer; enemyarmy:
@@ -2109,14 +1851,8 @@ void __stdcall PlayerArmySetNameByHandle(int plhandle,int armyindex,bool enemyar
 }
 
 
-// ====================================================================== //
-// addr:      00697f0c
-// name:      PlayerArmyTestLineToEnemyArmy
-// signature: DWS-native: function PlayerArmyTestLineToEnemyArmy(plhandle: Integer; armyindex: Integer; enemyarmyindex: Integer; var resx, resy: Float): boolean
-// body_size: 183
-// callers (0): (none)
-// callees (6): FUN_00706180, FUN_00789cdc, FUN_0078a03c, FUN_007b59f8, FUN_0089df30, GetDMScriptRoot
-// ====================================================================== //
+// --- PlayerArmyTestLineToEnemyArmy  @00697f0c  body=183  c=0/6 ---
+//   callees: FUN_00706180, FUN_00789cdc, FUN_0078a03c, FUN_007b59f8, FUN_0089df30, GetDMScriptRoot
 
 
 /* DWS-native: function PlayerArmyTestLineToEnemyArmy(plhandle: Integer; armyindex: Integer;
@@ -2169,14 +1905,8 @@ PlayerArmyTestLineToEnemyArmy(int plhandle,int armyindex,int enemyarmyindex,floa
 }
 
 
-// ====================================================================== //
-// addr:      00697fc4
-// name:      PlayerArmyTestLineToPoint
-// signature: DWS-native: function PlayerArmyTestLineToPoint(plhandle: Integer; armyindex: Integer; x, y: Float; var resx, resy: Float): boolean
-// body_size: 154
-// callers (0): (none)
-// callees (6): FUN_004a2188, FUN_00706180, FUN_0078a03c, FUN_007b59f8, FUN_0089df30, GetDMScriptRoot
-// ====================================================================== //
+// --- PlayerArmyTestLineToPoint  @00697fc4  body=154  c=0/6 ---
+//   callees: FUN_004a2188, FUN_00706180, FUN_0078a03c, FUN_007b59f8, FUN_0089df30, GetDMScriptRoot
 
 
 /* DWS-native: function PlayerArmyTestLineToPoint(plhandle: Integer; armyindex: Integer; x, y:
@@ -2225,14 +1955,8 @@ PlayerArmyTestLineToPoint(int plhandle,int armyindex,float x,float y,float *resx
 }
 
 
-// ====================================================================== //
-// addr:      00696eb8
-// name:      SetPlayerArmyFloatValueByHandle
-// signature: DWS-native: procedure SetPlayerArmyFloatValueByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; const name: String; value: Float)
-// body_size: 165
-// callers (0): (none)
-// callees (7): FUN_00405400, FUN_00405498, FUN_00706180, FUN_0078a03c, FUN_00865458, FUN_0089a60c, GetDMScriptRoot
-// ====================================================================== //
+// --- SetPlayerArmyFloatValueByHandle  @00696eb8  body=165  c=0/7 ---
+//   callees: FUN_00405400, FUN_00405498, FUN_00706180, FUN_0078a03c, FUN_00865458, FUN_0089a60c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetPlayerArmyFloatValueByHandle(plhandle: Integer; armyindex: Integer;
@@ -2290,14 +2014,8 @@ SetPlayerArmyFloatValueByHandle(int plhandle,int armyindex,bool enemyarmy,char *
 }
 
 
-// ====================================================================== //
-// addr:      00697240
-// name:      SetPlayerArmyFloatValueIndByHandle
-// signature: DWS-native: procedure SetPlayerArmyFloatValueIndByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; index: Integer; value: Float)
-// body_size: 150
-// callers (0): (none)
-// callees (6): FUN_00405400, FUN_00706180, FUN_0078a03c, FUN_00865418, FUN_0089a60c, GetDMScriptRoot
-// ====================================================================== //
+// --- SetPlayerArmyFloatValueIndByHandle  @00697240  body=150  c=0/6 ---
+//   callees: FUN_00405400, FUN_00706180, FUN_0078a03c, FUN_00865418, FUN_0089a60c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetPlayerArmyFloatValueIndByHandle(plhandle: Integer; armyindex: Integer;
@@ -2350,14 +2068,8 @@ SetPlayerArmyFloatValueIndByHandle(int plhandle,int armyindex,bool enemyarmy,int
 }
 
 
-// ====================================================================== //
-// addr:      00696d5c
-// name:      SetPlayerArmyIntValueByHandle
-// signature: DWS-native: procedure SetPlayerArmyIntValueByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; const name: String; value: Integer)
-// body_size: 149
-// callers (0): (none)
-// callees (7): FUN_00405424, FUN_00405498, FUN_0040c758, FUN_00706180, FUN_0078a03c, FUN_00865458, GetDMScriptRoot
-// ====================================================================== //
+// --- SetPlayerArmyIntValueByHandle  @00696d5c  body=149  c=0/7 ---
+//   callees: FUN_00405424, FUN_00405498, FUN_0040c758, FUN_00706180, FUN_0078a03c, FUN_00865458, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetPlayerArmyIntValueByHandle(plhandle: Integer; armyindex: Integer;
@@ -2406,14 +2118,8 @@ SetPlayerArmyIntValueByHandle(int plhandle,int armyindex,bool enemyarmy,char *na
 }
 
 
-// ====================================================================== //
-// addr:      006970fc
-// name:      SetPlayerArmyIntValueIndByHandle
-// signature: DWS-native: procedure SetPlayerArmyIntValueIndByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; index: Integer; value: Integer)
-// body_size: 134
-// callers (0): (none)
-// callees (6): FUN_00405400, FUN_0040c758, FUN_00706180, FUN_0078a03c, FUN_00865418, GetDMScriptRoot
-// ====================================================================== //
+// --- SetPlayerArmyIntValueIndByHandle  @006970fc  body=134  c=0/6 ---
+//   callees: FUN_00405400, FUN_0040c758, FUN_00706180, FUN_0078a03c, FUN_00865418, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetPlayerArmyIntValueIndByHandle(plhandle: Integer; armyindex: Integer;
@@ -2459,14 +2165,8 @@ SetPlayerArmyIntValueIndByHandle(int plhandle,int armyindex,bool enemyarmy,int i
 }
 
 
-// ====================================================================== //
-// addr:      00697bc8
-// name:      SetPlayerArmyStretchPosByHandle
-// signature: DWS-native: procedure SetPlayerArmyStretchPosByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; posx: Float; posz: Float)
-// body_size: 107
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_0078a03c, GetDMScriptRoot
-// ====================================================================== //
+// --- SetPlayerArmyStretchPosByHandle  @00697bc8  body=107  c=0/3 ---
+//   callees: FUN_00706180, FUN_0078a03c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetPlayerArmyStretchPosByHandle(plhandle: Integer; armyindex: Integer;
@@ -2498,14 +2198,8 @@ SetPlayerArmyStretchPosByHandle(int plhandle,int armyindex,bool enemyarmy,float 
 }
 
 
-// ====================================================================== //
-// addr:      00699d98
-// name:      SetPlayerArmyTagByHandle
-// signature: DWS-native: procedure SetPlayerArmyTagByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; ctag: String)
-// body_size: 113
-// callers (0): (none)
-// callees (6): FUN_00405400, FUN_00405454, FUN_004058b0, FUN_00706180, FUN_0078a03c, GetDMScriptRoot
-// ====================================================================== //
+// --- SetPlayerArmyTagByHandle  @00699d98  body=113  c=0/6 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_004058b0, FUN_00706180, FUN_0078a03c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetPlayerArmyTagByHandle(plhandle: Integer; armyindex: Integer; enemyarmy:
@@ -2548,14 +2242,8 @@ void __stdcall SetPlayerArmyTagByHandle(int plhandle,int armyindex,bool enemyarm
 }
 
 
-// ====================================================================== //
-// addr:      00696c0c
-// name:      SetPlayerArmyValueByHandle
-// signature: DWS-native: procedure SetPlayerArmyValueByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; const name: String; const value: String)
-// body_size: 147
-// callers (0): (none)
-// callees (6): FUN_00405424, FUN_00405498, FUN_00706180, FUN_0078a03c, FUN_00865458, GetDMScriptRoot
-// ====================================================================== //
+// --- SetPlayerArmyValueByHandle  @00696c0c  body=147  c=0/6 ---
+//   callees: FUN_00405424, FUN_00405498, FUN_00706180, FUN_0078a03c, FUN_00865458, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetPlayerArmyValueByHandle(plhandle: Integer; armyindex: Integer;
@@ -2604,14 +2292,8 @@ SetPlayerArmyValueByHandle(int plhandle,int armyindex,bool enemyarmy,char *name,
 }
 
 
-// ====================================================================== //
-// addr:      00696f6c
-// name:      SetPlayerArmyValueIndByHandle
-// signature: DWS-native: procedure SetPlayerArmyValueIndByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; index: Integer; const value: String)
-// body_size: 131
-// callers (0): (none)
-// callees (6): FUN_00405400, FUN_00405498, FUN_00706180, FUN_0078a03c, FUN_00865418, GetDMScriptRoot
-// ====================================================================== //
+// --- SetPlayerArmyValueIndByHandle  @00696f6c  body=131  c=0/6 ---
+//   callees: FUN_00405400, FUN_00405498, FUN_00706180, FUN_0078a03c, FUN_00865418, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetPlayerArmyValueIndByHandle(plhandle: Integer; armyindex: Integer;

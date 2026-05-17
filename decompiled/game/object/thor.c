@@ -4,31 +4,25 @@
 // =============================================================== //
 //
 // Table of contents:
-//   GameObjectThorFXCore                                         @ 0065696c  body=90, callers=0
-//   GameObjectThorFXCoreBlendingMode                             @ 00656b98  body=113, callers=0
-//   GameObjectThorFXCoreColor                                    @ 006568d8  body=147, callers=0
-//   GameObjectThorFXGlow                                         @ 006569c8  body=90, callers=0
-//   GameObjectThorFXGlowBlendingMode                             @ 00656c0c  body=113, callers=0
-//   GameObjectThorFXGlowSizeByHandle                             @ 006566f8  body=90, callers=0
-//   GameObjectThorFXInnerColor                                   @ 006567b0  body=147, callers=0
-//   GameObjectThorFXOnCalcPointState                             @ 00656b38  body=95, callers=0
-//   GameObjectThorFXOuterColor                                   @ 00656844  body=147, callers=0
-//   GameObjectThorFXTargetByHandle                               @ 00656674  body=131, callers=0
-//   GameObjectThorFXVibrate                                      @ 00656754  body=90, callers=0
-//   GameObjectThorFXWildness                                     @ 00656a24  body=90, callers=0
-//   GameObjectThorFXZTest                                        @ 00656adc  body=90, callers=0
-//   GameObjectThorFXZWrite                                       @ 00656a80  body=90, callers=0
+//   GameObjectThorFXCore                                         @ 0065696c  body=90, c=0/4
+//   GameObjectThorFXCoreBlendingMode                             @ 00656b98  body=113, c=0/5
+//   GameObjectThorFXCoreColor                                    @ 006568d8  body=147, c=0/5
+//   GameObjectThorFXGlow                                         @ 006569c8  body=90, c=0/4
+//   GameObjectThorFXGlowBlendingMode                             @ 00656c0c  body=113, c=0/5
+//   GameObjectThorFXGlowSizeByHandle                             @ 006566f8  body=90, c=0/4
+//   GameObjectThorFXInnerColor                                   @ 006567b0  body=147, c=0/5
+//   GameObjectThorFXOnCalcPointState                             @ 00656b38  body=95, c=0/5
+//   GameObjectThorFXOuterColor                                   @ 00656844  body=147, c=0/5
+//   GameObjectThorFXTargetByHandle                               @ 00656674  body=131, c=0/5
+//   GameObjectThorFXVibrate                                      @ 00656754  body=90, c=0/4
+//   GameObjectThorFXWildness                                     @ 00656a24  body=90, c=0/4
+//   GameObjectThorFXZTest                                        @ 00656adc  body=90, c=0/4
+//   GameObjectThorFXZWrite                                       @ 00656a80  body=90, c=0/4
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      0065696c
-// name:      GameObjectThorFXCore
-// signature: DWS-native: function GameObjectThorFXCore(const gohnd: Integer; const managername, key: String; const core: Boolean): Integer
-// body_size: 90
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_00706090, FUN_007609a4, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectThorFXCore  @0065696c  body=90  c=0/4 ---
+//   callees: FUN_0040470c, FUN_00706090, FUN_007609a4, GetDMScriptRoot
 
 
 /* DWS-native: function GameObjectThorFXCore(const gohnd: Integer; const managername, key: String;
@@ -58,14 +52,8 @@ int __stdcall GameObjectThorFXCore(int gohnd,char *managername,char *key,bool co
 }
 
 
-// ====================================================================== //
-// addr:      00656b98
-// name:      GameObjectThorFXCoreBlendingMode
-// signature: DWS-native: function GameObjectThorFXCoreBlendingMode(const gohnd: Integer; const managername, key: String; const coreblendingmode: String): Integer
-// body_size: 113
-// callers (0): (none)
-// callees (5): FUN_0040470c, FUN_00706090, FUN_007609a4, FUN_00895358, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectThorFXCoreBlendingMode  @00656b98  body=113  c=0/5 ---
+//   callees: FUN_0040470c, FUN_00706090, FUN_007609a4, FUN_00895358, GetDMScriptRoot
 
 
 /* DWS-native: function GameObjectThorFXCoreBlendingMode(const gohnd: Integer; const managername,
@@ -98,14 +86,8 @@ GameObjectThorFXCoreBlendingMode(int gohnd,char *managername,char *key,char *cor
 }
 
 
-// ====================================================================== //
-// addr:      006568d8
-// name:      GameObjectThorFXCoreColor
-// signature: DWS-native: function GameObjectThorFXCoreColor(const gohnd: Integer; const managername, key: String; const r, g, b, a: Float): Integer
-// body_size: 147
-// callers (0): (none)
-// callees (5): FUN_0040470c, FUN_004e9a9c, FUN_00706090, FUN_007609a4, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectThorFXCoreColor  @006568d8  body=147  c=0/5 ---
+//   callees: FUN_0040470c, FUN_004e9a9c, FUN_00706090, FUN_007609a4, GetDMScriptRoot
 
 
 /* DWS-native: function GameObjectThorFXCoreColor(const gohnd: Integer; const managername, key:
@@ -139,14 +121,8 @@ GameObjectThorFXCoreColor(int gohnd,char *managername,char *key,float r,float g,
 }
 
 
-// ====================================================================== //
-// addr:      006569c8
-// name:      GameObjectThorFXGlow
-// signature: DWS-native: function GameObjectThorFXGlow(const gohnd: Integer; const managername, key: String; const glow: Boolean): Integer
-// body_size: 90
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_00706090, FUN_007609a4, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectThorFXGlow  @006569c8  body=90  c=0/4 ---
+//   callees: FUN_0040470c, FUN_00706090, FUN_007609a4, GetDMScriptRoot
 
 
 /* DWS-native: function GameObjectThorFXGlow(const gohnd: Integer; const managername, key: String;
@@ -176,14 +152,8 @@ int __stdcall GameObjectThorFXGlow(int gohnd,char *managername,char *key,bool gl
 }
 
 
-// ====================================================================== //
-// addr:      00656c0c
-// name:      GameObjectThorFXGlowBlendingMode
-// signature: DWS-native: function GameObjectThorFXGlowBlendingMode(const gohnd: Integer; const managername, key: String; const glowblendingmode: String): Integer
-// body_size: 113
-// callers (0): (none)
-// callees (5): FUN_0040470c, FUN_00706090, FUN_007609a4, FUN_00895358, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectThorFXGlowBlendingMode  @00656c0c  body=113  c=0/5 ---
+//   callees: FUN_0040470c, FUN_00706090, FUN_007609a4, FUN_00895358, GetDMScriptRoot
 
 
 /* DWS-native: function GameObjectThorFXGlowBlendingMode(const gohnd: Integer; const managername,
@@ -216,14 +186,8 @@ GameObjectThorFXGlowBlendingMode(int gohnd,char *managername,char *key,char *glo
 }
 
 
-// ====================================================================== //
-// addr:      006566f8
-// name:      GameObjectThorFXGlowSizeByHandle
-// signature: DWS-native: function GameObjectThorFXGlowSizeByHandle(const gohnd: Integer; const managername, key: String; const glowsize: Float): Integer
-// body_size: 90
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_00706090, FUN_007609a4, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectThorFXGlowSizeByHandle  @006566f8  body=90  c=0/4 ---
+//   callees: FUN_0040470c, FUN_00706090, FUN_007609a4, GetDMScriptRoot
 
 
 /* DWS-native: function GameObjectThorFXGlowSizeByHandle(const gohnd: Integer; const managername,
@@ -253,14 +217,8 @@ int __stdcall GameObjectThorFXGlowSizeByHandle(int gohnd,char *managername,char 
 }
 
 
-// ====================================================================== //
-// addr:      006567b0
-// name:      GameObjectThorFXInnerColor
-// signature: DWS-native: function GameObjectThorFXInnerColor(const gohnd: Integer; const managername, key: String; const r, g, b, a: Float): Integer
-// body_size: 147
-// callers (0): (none)
-// callees (5): FUN_0040470c, FUN_004e9a9c, FUN_00706090, FUN_007609a4, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectThorFXInnerColor  @006567b0  body=147  c=0/5 ---
+//   callees: FUN_0040470c, FUN_004e9a9c, FUN_00706090, FUN_007609a4, GetDMScriptRoot
 
 
 /* DWS-native: function GameObjectThorFXInnerColor(const gohnd: Integer; const managername, key:
@@ -294,14 +252,8 @@ GameObjectThorFXInnerColor(int gohnd,char *managername,char *key,float r,float g
 }
 
 
-// ====================================================================== //
-// addr:      00656b38
-// name:      GameObjectThorFXOnCalcPointState
-// signature: DWS-native: function GameObjectThorFXOnCalcPointState(const gohnd: Integer; const managername, key: String; const oncalcpointstate: String): Integer
-// body_size: 95
-// callers (0): (none)
-// callees (5): FUN_0040470c, FUN_00405454, FUN_00706090, FUN_007609a4, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectThorFXOnCalcPointState  @00656b38  body=95  c=0/5 ---
+//   callees: FUN_0040470c, FUN_00405454, FUN_00706090, FUN_007609a4, GetDMScriptRoot
 
 
 /* DWS-native: function GameObjectThorFXOnCalcPointState(const gohnd: Integer; const managername,
@@ -332,14 +284,8 @@ GameObjectThorFXOnCalcPointState(int gohnd,char *managername,char *key,char *onc
 }
 
 
-// ====================================================================== //
-// addr:      00656844
-// name:      GameObjectThorFXOuterColor
-// signature: DWS-native: function GameObjectThorFXOuterColor(const gohnd: Integer; const managername, key: String; const r, g, b, a: Float): Integer
-// body_size: 147
-// callers (0): (none)
-// callees (5): FUN_0040470c, FUN_004e9a9c, FUN_00706090, FUN_007609a4, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectThorFXOuterColor  @00656844  body=147  c=0/5 ---
+//   callees: FUN_0040470c, FUN_004e9a9c, FUN_00706090, FUN_007609a4, GetDMScriptRoot
 
 
 /* DWS-native: function GameObjectThorFXOuterColor(const gohnd: Integer; const managername, key:
@@ -373,14 +319,8 @@ GameObjectThorFXOuterColor(int gohnd,char *managername,char *key,float r,float g
 }
 
 
-// ====================================================================== //
-// addr:      00656674
-// name:      GameObjectThorFXTargetByHandle
-// signature: DWS-native: function GameObjectThorFXTargetByHandle(const gohnd: Integer; const managername, key: String; const x, y, z: Float): Integer
-// body_size: 131
-// callers (0): (none)
-// callees (5): FUN_0040470c, FUN_00706090, FUN_007609a4, FUN_00890d34, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectThorFXTargetByHandle  @00656674  body=131  c=0/5 ---
+//   callees: FUN_0040470c, FUN_00706090, FUN_007609a4, FUN_00890d34, GetDMScriptRoot
 
 
 /* DWS-native: function GameObjectThorFXTargetByHandle(const gohnd: Integer; const managername, key:
@@ -413,14 +353,8 @@ GameObjectThorFXTargetByHandle(int gohnd,char *managername,char *key,float x,flo
 }
 
 
-// ====================================================================== //
-// addr:      00656754
-// name:      GameObjectThorFXVibrate
-// signature: DWS-native: function GameObjectThorFXVibrate(const gohnd: Integer; const managername, key: String; const vibrate: Float): Integer
-// body_size: 90
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_00706090, FUN_007609a4, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectThorFXVibrate  @00656754  body=90  c=0/4 ---
+//   callees: FUN_0040470c, FUN_00706090, FUN_007609a4, GetDMScriptRoot
 
 
 /* DWS-native: function GameObjectThorFXVibrate(const gohnd: Integer; const managername, key:
@@ -450,14 +384,8 @@ int __stdcall GameObjectThorFXVibrate(int gohnd,char *managername,char *key,floa
 }
 
 
-// ====================================================================== //
-// addr:      00656a24
-// name:      GameObjectThorFXWildness
-// signature: DWS-native: function GameObjectThorFXWildness(const gohnd: Integer; const managername, key: String; const wildness: Float): Integer
-// body_size: 90
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_00706090, FUN_007609a4, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectThorFXWildness  @00656a24  body=90  c=0/4 ---
+//   callees: FUN_0040470c, FUN_00706090, FUN_007609a4, GetDMScriptRoot
 
 
 /* DWS-native: function GameObjectThorFXWildness(const gohnd: Integer; const managername, key:
@@ -487,14 +415,8 @@ int __stdcall GameObjectThorFXWildness(int gohnd,char *managername,char *key,flo
 }
 
 
-// ====================================================================== //
-// addr:      00656adc
-// name:      GameObjectThorFXZTest
-// signature: DWS-native: function GameObjectThorFXZTest(const gohnd: Integer; const managername, key: String; const ztest: Boolean): Integer
-// body_size: 90
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_00706090, FUN_007609a4, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectThorFXZTest  @00656adc  body=90  c=0/4 ---
+//   callees: FUN_0040470c, FUN_00706090, FUN_007609a4, GetDMScriptRoot
 
 
 /* DWS-native: function GameObjectThorFXZTest(const gohnd: Integer; const managername, key: String;
@@ -524,14 +446,8 @@ int __stdcall GameObjectThorFXZTest(int gohnd,char *managername,char *key,bool z
 }
 
 
-// ====================================================================== //
-// addr:      00656a80
-// name:      GameObjectThorFXZWrite
-// signature: DWS-native: function GameObjectThorFXZWrite(const gohnd: Integer; const managername, key: String; const zwrite: Boolean): Integer
-// body_size: 90
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_00706090, FUN_007609a4, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectThorFXZWrite  @00656a80  body=90  c=0/4 ---
+//   callees: FUN_0040470c, FUN_00706090, FUN_007609a4, GetDMScriptRoot
 
 
 /* DWS-native: function GameObjectThorFXZWrite(const gohnd: Integer; const managername, key: String;

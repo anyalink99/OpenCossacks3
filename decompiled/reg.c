@@ -4,27 +4,21 @@
 // =============================================================== //
 //
 // Table of contents:
-//   RegExprCreate                                                @ 0060fb84  body=35, callers=0
-//   RegExprExec                                                  @ 0060fbfc  body=47, callers=0
-//   RegExprExecNext                                              @ 0060fc6c  body=44, callers=0
-//   RegExprExecPos                                               @ 0060fc2c  body=61, callers=0
-//   RegExprExpression                                            @ 0060fbd0  body=43, callers=0
-//   RegExprFree                                                  @ 0060fba8  body=40, callers=0
-//   RegExprMatch                                                 @ 0060fd24  body=59, callers=0
-//   RegExprMatchCount                                            @ 0060fc98  body=44, callers=0
-//   RegExprMatchLen                                              @ 0060fcf4  body=47, callers=0
-//   RegExprMatchPos                                              @ 0060fcc4  body=47, callers=0
+//   RegExprCreate                                                @ 0060fb84  body=35, c=0/2
+//   RegExprExec                                                  @ 0060fbfc  body=47, c=0/2
+//   RegExprExecNext                                              @ 0060fc6c  body=44, c=0/2
+//   RegExprExecPos                                               @ 0060fc2c  body=61, c=0/3
+//   RegExprExpression                                            @ 0060fbd0  body=43, c=0/2
+//   RegExprFree                                                  @ 0060fba8  body=40, c=0/2
+//   RegExprMatch                                                 @ 0060fd24  body=59, c=0/3
+//   RegExprMatchCount                                            @ 0060fc98  body=44, c=0/2
+//   RegExprMatchLen                                              @ 0060fcf4  body=47, c=0/2
+//   RegExprMatchPos                                              @ 0060fcc4  body=47, c=0/2
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      0060fb84
-// name:      RegExprCreate
-// signature: DWS-native: function RegExprCreate(const expression: String): Integer
-// body_size: 35
-// callers (0): (none)
-// callees (2): FUN_004ab874, FUN_004ab9ec
-// ====================================================================== //
+// --- RegExprCreate  @0060fb84  body=35  c=0/2 ---
+//   callees: FUN_004ab874, FUN_004ab9ec
 
 
 /* DWS-native: function RegExprCreate(const expression: String): Integer */
@@ -40,14 +34,8 @@ int __stdcall RegExprCreate(char *expression)
 }
 
 
-// ====================================================================== //
-// addr:      0060fbfc
-// name:      RegExprExec
-// signature: DWS-native: function RegExprExec(const reghnd: Integer; const input: String): Boolean
-// body_size: 47
-// callers (0): (none)
-// callees (2): FUN_0040470c, FUN_004aebfc
-// ====================================================================== //
+// --- RegExprExec  @0060fbfc  body=47  c=0/2 ---
+//   callees: FUN_0040470c, FUN_004aebfc
 
 
 /* DWS-native: function RegExprExec(const reghnd: Integer; const input: String): Boolean */
@@ -66,14 +54,8 @@ bool __stdcall RegExprExec(int reghnd,char *input)
 }
 
 
-// ====================================================================== //
-// addr:      0060fc6c
-// name:      RegExprExecNext
-// signature: DWS-native: function RegExprExecNext(const reghnd: Integer): Boolean
-// body_size: 44
-// callers (0): (none)
-// callees (2): FUN_0040470c, FUN_004aeda0
-// ====================================================================== //
+// --- RegExprExecNext  @0060fc6c  body=44  c=0/2 ---
+//   callees: FUN_0040470c, FUN_004aeda0
 
 
 /* DWS-native: function RegExprExecNext(const reghnd: Integer): Boolean */
@@ -92,14 +74,8 @@ bool __stdcall RegExprExecNext(int reghnd)
 }
 
 
-// ====================================================================== //
-// addr:      0060fc2c
-// name:      RegExprExecPos
-// signature: DWS-native: function RegExprExecPos(const reghnd: Integer; const input: String; offset: Integer): Boolean
-// body_size: 61
-// callers (0): (none)
-// callees (3): FUN_0040470c, FUN_004aede0, FUN_004aede8
-// ====================================================================== //
+// --- RegExprExecPos  @0060fc2c  body=61  c=0/3 ---
+//   callees: FUN_0040470c, FUN_004aede0, FUN_004aede8
 
 
 /* DWS-native: function RegExprExecPos(const reghnd: Integer; const input: String; offset: Integer):
@@ -120,14 +96,8 @@ bool __stdcall RegExprExecPos(int reghnd,char *input,int offset)
 }
 
 
-// ====================================================================== //
-// addr:      0060fbd0
-// name:      RegExprExpression
-// signature: DWS-native: procedure RegExprExpression(const reghnd: Integer; const expression: String)
-// body_size: 43
-// callers (0): (none)
-// callees (2): FUN_0040470c, FUN_004ab9ec
-// ====================================================================== //
+// --- RegExprExpression  @0060fbd0  body=43  c=0/2 ---
+//   callees: FUN_0040470c, FUN_004ab9ec
 
 
 /* DWS-native: procedure RegExprExpression(const reghnd: Integer; const expression: String) */
@@ -147,14 +117,8 @@ void __stdcall RegExprExpression(int reghnd,char *expression)
 }
 
 
-// ====================================================================== //
-// addr:      0060fba8
-// name:      RegExprFree
-// signature: DWS-native: procedure RegExprFree(const reghnd: Integer)
-// body_size: 40
-// callers (0): (none)
-// callees (2): FUN_00404574, FUN_0040470c
-// ====================================================================== //
+// --- RegExprFree  @0060fba8  body=40  c=0/2 ---
+//   callees: FUN_00404574, FUN_0040470c
 
 
 /* DWS-native: procedure RegExprFree(const reghnd: Integer) */
@@ -174,14 +138,8 @@ void __stdcall RegExprFree(int reghnd)
 }
 
 
-// ====================================================================== //
-// addr:      0060fd24
-// name:      RegExprMatch
-// signature: DWS-native: function RegExprMatch(const reghnd, idx: Integer): String
-// body_size: 59
-// callers (0): (none)
-// callees (3): FUN_0040470c, FUN_00405400, FUN_004abb24
-// ====================================================================== //
+// --- RegExprMatch  @0060fd24  body=59  c=0/3 ---
+//   callees: FUN_0040470c, FUN_00405400, FUN_004abb24
 
 
 /* DWS-native: function RegExprMatch(const reghnd, idx: Integer): String */
@@ -202,14 +160,8 @@ char * __stdcall RegExprMatch(int reghnd,int idx)
 }
 
 
-// ====================================================================== //
-// addr:      0060fc98
-// name:      RegExprMatchCount
-// signature: DWS-native: function RegExprMatchCount(const reghnd: Integer): Integer
-// body_size: 44
-// callers (0): (none)
-// callees (2): FUN_0040470c, FUN_004aba94
-// ====================================================================== //
+// --- RegExprMatchCount  @0060fc98  body=44  c=0/2 ---
+//   callees: FUN_0040470c, FUN_004aba94
 
 
 /* DWS-native: function RegExprMatchCount(const reghnd: Integer): Integer */
@@ -228,14 +180,8 @@ int __stdcall RegExprMatchCount(int reghnd)
 }
 
 
-// ====================================================================== //
-// addr:      0060fcf4
-// name:      RegExprMatchLen
-// signature: DWS-native: function RegExprMatchLen(const reghnd, idx: Integer): Integer
-// body_size: 47
-// callers (0): (none)
-// callees (2): FUN_0040470c, FUN_004abaf4
-// ====================================================================== //
+// --- RegExprMatchLen  @0060fcf4  body=47  c=0/2 ---
+//   callees: FUN_0040470c, FUN_004abaf4
 
 
 /* DWS-native: function RegExprMatchLen(const reghnd, idx: Integer): Integer */
@@ -254,14 +200,8 @@ int __stdcall RegExprMatchLen(int reghnd,int idx)
 }
 
 
-// ====================================================================== //
-// addr:      0060fcc4
-// name:      RegExprMatchPos
-// signature: DWS-native: function RegExprMatchPos(const reghnd, idx: Integer): Integer
-// body_size: 47
-// callers (0): (none)
-// callees (2): FUN_0040470c, FUN_004abac0
-// ====================================================================== //
+// --- RegExprMatchPos  @0060fcc4  body=47  c=0/2 ---
+//   callees: FUN_0040470c, FUN_004abac0
 
 
 /* DWS-native: function RegExprMatchPos(const reghnd, idx: Integer): Integer */

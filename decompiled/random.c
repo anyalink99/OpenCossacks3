@@ -4,25 +4,19 @@
 // =============================================================== //
 //
 // Table of contents:
-//   GetRandomExtKey64                                            @ 0060f6bc  body=30, callers=0
-//   GetRandomKey                                                 @ 0060f69c  body=6, callers=0
-//   MakeRandomClouds                                             @ 0060398c  body=22, callers=0
-//   Random                                                       @ 0060e47c  body=15, callers=0
-//   RandomExt                                                    @ 0060f64c  body=75, callers=0
-//   RandomHeightTerrain                                          @ 006b3120  body=53, callers=0
-//   SetRandomExtKey64                                            @ 0060f6dc  body=30, callers=0
-//   SetRandomKey                                                 @ 0060f6a4  body=23, callers=0
+//   GetRandomExtKey64                                            @ 0060f6bc  body=30, c=0/1
+//   GetRandomKey                                                 @ 0060f69c  body=6, c=0/0
+//   MakeRandomClouds                                             @ 0060398c  body=22, c=0/3
+//   Random                                                       @ 0060e47c  body=15, c=0/1
+//   RandomExt                                                    @ 0060f64c  body=75, c=0/2
+//   RandomHeightTerrain                                          @ 006b3120  body=53, c=0/3
+//   SetRandomExtKey64                                            @ 0060f6dc  body=30, c=0/1
+//   SetRandomKey                                                 @ 0060f6a4  body=23, c=0/0
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      0060f6bc
-// name:      GetRandomExtKey64
-// signature: DWS-native: procedure GetRandomExtKey64(var key0: Integer; var key1: Integer)
-// body_size: 30
-// callers (0): (none)
-// callees (1): _System_UnpackInt64
-// ====================================================================== //
+// --- GetRandomExtKey64  @0060f6bc  body=30  c=0/1 ---
+//   callees: _System_UnpackInt64
 
 
 /* DWS-native: procedure GetRandomExtKey64(var key0: Integer; var key1: Integer) */
@@ -37,14 +31,7 @@ void __stdcall GetRandomExtKey64(int *key0,int *key1)
 }
 
 
-// ====================================================================== //
-// addr:      0060f69c
-// name:      GetRandomKey
-// signature: DWS-native: function GetRandomKey: Integer
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetRandomKey  @0060f69c  body=6  c=0/0 ---
 
 
 /* DWS-native: function GetRandomKey: Integer */
@@ -56,14 +43,8 @@ int __stdcall GetRandomKey(void)
 }
 
 
-// ====================================================================== //
-// addr:      0060398c
-// name:      MakeRandomClouds
-// signature: DWS-native: procedure MakeRandomClouds
-// body_size: 22
-// callers (0): (none)
-// callees (3): FUN_00591534, FUN_00705e08, GetDMScriptRoot
-// ====================================================================== //
+// --- MakeRandomClouds  @0060398c  body=22  c=0/3 ---
+//   callees: FUN_00591534, FUN_00705e08, GetDMScriptRoot
 
 
 /* DWS-native: procedure MakeRandomClouds */
@@ -80,14 +61,8 @@ void __stdcall MakeRandomClouds(void)
 }
 
 
-// ====================================================================== //
-// addr:      0060e47c
-// name:      Random
-// signature: DWS-native: function Random: Float
-// body_size: 15
-// callers (0): (none)
-// callees (1): _System_Random
-// ====================================================================== //
+// --- Random  @0060e47c  body=15  c=0/1 ---
+//   callees: _System_Random
 
 
 /* DWS-native: function Random: Float */
@@ -102,14 +77,8 @@ float __stdcall Random(void)
 }
 
 
-// ====================================================================== //
-// addr:      0060f64c
-// name:      RandomExt
-// signature: DWS-native: function RandomExt(): Float
-// body_size: 75
-// callers (0): (none)
-// callees (2): _System_Add64, _System_Mul64
-// ====================================================================== //
+// --- RandomExt  @0060f64c  body=75  c=0/2 ---
+//   callees: _System_Add64, _System_Mul64
 
 
 /* DWS-native: function RandomExt(): Float */
@@ -129,14 +98,8 @@ float __stdcall RandomExt(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b3120
-// name:      RandomHeightTerrain
-// signature: DWS-native: procedure RandomHeightTerrain(const x, y: Integer; const round: Boolean; const mb: Integer; const delta: Float)
-// body_size: 53
-// callers (0): (none)
-// callees (3): FUN_007101f8, FUN_0080f978, GetDMScriptRoot
-// ====================================================================== //
+// --- RandomHeightTerrain  @006b3120  body=53  c=0/3 ---
+//   callees: FUN_007101f8, FUN_0080f978, GetDMScriptRoot
 
 
 /* DWS-native: procedure RandomHeightTerrain(const x, y: Integer; const round: Boolean; const mb:
@@ -162,14 +125,8 @@ void __stdcall RandomHeightTerrain(int x,int y,bool round,int mb,float delta)
 }
 
 
-// ====================================================================== //
-// addr:      0060f6dc
-// name:      SetRandomExtKey64
-// signature: DWS-native: procedure SetRandomExtKey64(const key0, key1: Integer)
-// body_size: 30
-// callers (0): (none)
-// callees (1): _System_PackInt64
-// ====================================================================== //
+// --- SetRandomExtKey64  @0060f6dc  body=30  c=0/1 ---
+//   callees: _System_PackInt64
 
 
 /* DWS-native: procedure SetRandomExtKey64(const key0, key1: Integer) */
@@ -185,14 +142,7 @@ void __stdcall SetRandomExtKey64(int key0,int key1)
 }
 
 
-// ====================================================================== //
-// addr:      0060f6a4
-// name:      SetRandomKey
-// signature: DWS-native: procedure SetRandomKey(key: Integer)
-// body_size: 23
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SetRandomKey  @0060f6a4  body=23  c=0/0 ---
 
 
 /* DWS-native: procedure SetRandomKey(key: Integer) */

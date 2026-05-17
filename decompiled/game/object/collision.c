@@ -4,32 +4,26 @@
 // =============================================================== //
 //
 // Table of contents:
-//   GetGameObjectCollisionDetectionByHandle                      @ 0064d8a4  body=37, callers=0
-//   GetGameObjectCollisionExecAsFuncByHandle                     @ 0064d520  body=45, callers=0
-//   GetGameObjectCollisionInertiaByHandle                        @ 00651eec  body=34, callers=0
-//   GetGameObjectCollisionMaskHeightByHandle                     @ 00657188  body=61, callers=0
-//   GetGameObjectCollisionMaskReflectByHandle                    @ 00657224  body=61, callers=0
-//   GetGameObjectCollisionMaskValueByHandle                      @ 006571c8  body=91, callers=0
-//   GetGameObjectCollisionMaskWidthByHandle                      @ 00657148  body=61, callers=0
-//   GetGameObjectCollisionPriorityByHandle                       @ 0065539c  body=33, callers=0
-//   GetGameObjectCollisionRadiusByHandle                         @ 0064d6e8  body=45, callers=0
-//   SetGameObjectCollisionDetectionByHandle                      @ 0064d8cc  body=38, callers=0
-//   SetGameObjectCollisionExecAsFuncByHandle                     @ 0064d550  body=32, callers=0
-//   SetGameObjectCollisionInertiaByHandle                        @ 00651f10  body=32, callers=0
-//   SetGameObjectCollisionMaskReflectByHandle                    @ 00657264  body=60, callers=0
-//   SetGameObjectCollisionPriorityByHandle                       @ 0065537c  body=32, callers=0
-//   SetGameObjectCollisionRadiusByHandle                         @ 0064d9e4  body=32, callers=0
+//   GetGameObjectCollisionDetectionByHandle                      @ 0064d8a4  body=37, c=0/2
+//   GetGameObjectCollisionExecAsFuncByHandle                     @ 0064d520  body=45, c=0/3
+//   GetGameObjectCollisionInertiaByHandle                        @ 00651eec  body=34, c=0/2
+//   GetGameObjectCollisionMaskHeightByHandle                     @ 00657188  body=61, c=0/2
+//   GetGameObjectCollisionMaskReflectByHandle                    @ 00657224  body=61, c=0/2
+//   GetGameObjectCollisionMaskValueByHandle                      @ 006571c8  body=91, c=0/3
+//   GetGameObjectCollisionMaskWidthByHandle                      @ 00657148  body=61, c=0/2
+//   GetGameObjectCollisionPriorityByHandle                       @ 0065539c  body=33, c=0/3
+//   GetGameObjectCollisionRadiusByHandle                         @ 0064d6e8  body=45, c=0/3
+//   SetGameObjectCollisionDetectionByHandle                      @ 0064d8cc  body=38, c=0/3
+//   SetGameObjectCollisionExecAsFuncByHandle                     @ 0064d550  body=32, c=0/3
+//   SetGameObjectCollisionInertiaByHandle                        @ 00651f10  body=32, c=0/3
+//   SetGameObjectCollisionMaskReflectByHandle                    @ 00657264  body=60, c=0/2
+//   SetGameObjectCollisionPriorityByHandle                       @ 0065537c  body=32, c=0/3
+//   SetGameObjectCollisionRadiusByHandle                         @ 0064d9e4  body=32, c=0/3
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      0064d8a4
-// name:      GetGameObjectCollisionDetectionByHandle
-// signature: DWS-native: function GetGameObjectCollisionDetectionByHandle(gohandle: Integer): Boolean
-// body_size: 37
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectCollisionDetectionByHandle  @0064d8a4  body=37  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectCollisionDetectionByHandle(gohandle: Integer): Boolean */
@@ -53,14 +47,8 @@ bool __stdcall GetGameObjectCollisionDetectionByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      0064d520
-// name:      GetGameObjectCollisionExecAsFuncByHandle
-// signature: DWS-native: function GetGameObjectCollisionExecAsFuncByHandle(hnd: integer): boolean
-// body_size: 45
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_007ce4fc, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectCollisionExecAsFuncByHandle  @0064d520  body=45  c=0/3 ---
+//   callees: FUN_00706090, FUN_007ce4fc, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectCollisionExecAsFuncByHandle(hnd: integer): boolean */
@@ -81,14 +69,8 @@ bool __stdcall GetGameObjectCollisionExecAsFuncByHandle(int hnd)
 }
 
 
-// ====================================================================== //
-// addr:      00651eec
-// name:      GetGameObjectCollisionInertiaByHandle
-// signature: DWS-native: function GetGameObjectCollisionInertiaByHandle(const gohandle: Integer): Boolean
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectCollisionInertiaByHandle  @00651eec  body=34  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectCollisionInertiaByHandle(const gohandle: Integer): Boolean */
@@ -112,14 +94,8 @@ bool __stdcall GetGameObjectCollisionInertiaByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      00657188
-// name:      GetGameObjectCollisionMaskHeightByHandle
-// signature: DWS-native: function GetGameObjectCollisionMaskHeightByHandle(const gohnd: Integer): Integer
-// body_size: 61
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectCollisionMaskHeightByHandle  @00657188  body=61  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectCollisionMaskHeightByHandle(const gohnd: Integer): Integer */
@@ -143,14 +119,8 @@ int __stdcall GetGameObjectCollisionMaskHeightByHandle(int gohnd)
 }
 
 
-// ====================================================================== //
-// addr:      00657224
-// name:      GetGameObjectCollisionMaskReflectByHandle
-// signature: DWS-native: function GetGameObjectCollisionMaskReflectByHandle(const gohnd: Integer): Boolean
-// body_size: 61
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectCollisionMaskReflectByHandle  @00657224  body=61  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectCollisionMaskReflectByHandle(const gohnd: Integer): Boolean */
@@ -175,14 +145,8 @@ bool __stdcall GetGameObjectCollisionMaskReflectByHandle(int gohnd)
 }
 
 
-// ====================================================================== //
-// addr:      006571c8
-// name:      GetGameObjectCollisionMaskValueByHandle
-// signature: DWS-native: function GetGameObjectCollisionMaskValueByHandle(const gohnd, row, col: Integer): Boolean
-// body_size: 91
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_0084a130, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectCollisionMaskValueByHandle  @006571c8  body=91  c=0/3 ---
+//   callees: FUN_00706090, FUN_0084a130, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectCollisionMaskValueByHandle(const gohnd, row, col: Integer):
@@ -214,14 +178,8 @@ bool __stdcall GetGameObjectCollisionMaskValueByHandle(int gohnd,int row,int col
 }
 
 
-// ====================================================================== //
-// addr:      00657148
-// name:      GetGameObjectCollisionMaskWidthByHandle
-// signature: DWS-native: function GetGameObjectCollisionMaskWidthByHandle(const gohnd: Integer): Integer
-// body_size: 61
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectCollisionMaskWidthByHandle  @00657148  body=61  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectCollisionMaskWidthByHandle(const gohnd: Integer): Integer */
@@ -245,14 +203,8 @@ int __stdcall GetGameObjectCollisionMaskWidthByHandle(int gohnd)
 }
 
 
-// ====================================================================== //
-// addr:      0065539c
-// name:      GetGameObjectCollisionPriorityByHandle
-// signature: DWS-native: function GetGameObjectCollisionPriorityByHandle(gohandle: Integer): Integer
-// body_size: 33
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_007cfea4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectCollisionPriorityByHandle  @0065539c  body=33  c=0/3 ---
+//   callees: FUN_00706090, FUN_007cfea4, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectCollisionPriorityByHandle(gohandle: Integer): Integer */
@@ -275,14 +227,8 @@ int __stdcall GetGameObjectCollisionPriorityByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      0064d6e8
-// name:      GetGameObjectCollisionRadiusByHandle
-// signature: DWS-native: function GetGameObjectCollisionRadiusByHandle(gohandle: Integer): Float
-// body_size: 45
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_007cdacc, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectCollisionRadiusByHandle  @0064d6e8  body=45  c=0/3 ---
+//   callees: FUN_00706090, FUN_007cdacc, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectCollisionRadiusByHandle(gohandle: Integer): Float */
@@ -306,14 +252,8 @@ float __stdcall GetGameObjectCollisionRadiusByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      0064d8cc
-// name:      SetGameObjectCollisionDetectionByHandle
-// signature: DWS-native: procedure SetGameObjectCollisionDetectionByHandle(gohandle: Integer; collisiondetection: Boolean)
-// body_size: 38
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_0081fdcc, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectCollisionDetectionByHandle  @0064d8cc  body=38  c=0/3 ---
+//   callees: FUN_00706090, FUN_0081fdcc, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectCollisionDetectionByHandle(gohandle: Integer;
@@ -334,14 +274,8 @@ void __stdcall SetGameObjectCollisionDetectionByHandle(int gohandle,bool collisi
 }
 
 
-// ====================================================================== //
-// addr:      0064d550
-// name:      SetGameObjectCollisionExecAsFuncByHandle
-// signature: DWS-native: procedure SetGameObjectCollisionExecAsFuncByHandle(hnd: integer; val: boolean)
-// body_size: 32
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_007ce50c, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectCollisionExecAsFuncByHandle  @0064d550  body=32  c=0/3 ---
+//   callees: FUN_00706090, FUN_007ce50c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectCollisionExecAsFuncByHandle(hnd: integer; val: boolean) */
@@ -361,14 +295,8 @@ void __stdcall SetGameObjectCollisionExecAsFuncByHandle(int hnd,bool val)
 }
 
 
-// ====================================================================== //
-// addr:      00651f10
-// name:      SetGameObjectCollisionInertiaByHandle
-// signature: DWS-native: procedure SetGameObjectCollisionInertiaByHandle(const gohandle: Integer; collisioninertia: Boolean)
-// body_size: 32
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_007cfa24, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectCollisionInertiaByHandle  @00651f10  body=32  c=0/3 ---
+//   callees: FUN_00706090, FUN_007cfa24, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectCollisionInertiaByHandle(const gohandle: Integer;
@@ -389,14 +317,8 @@ void __stdcall SetGameObjectCollisionInertiaByHandle(int gohandle,bool collision
 }
 
 
-// ====================================================================== //
-// addr:      00657264
-// name:      SetGameObjectCollisionMaskReflectByHandle
-// signature: DWS-native: procedure SetGameObjectCollisionMaskReflectByHandle(const gohnd: Integer; val: Boolean)
-// body_size: 60
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectCollisionMaskReflectByHandle  @00657264  body=60  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectCollisionMaskReflectByHandle(const gohnd: Integer; val:
@@ -418,14 +340,8 @@ void __stdcall SetGameObjectCollisionMaskReflectByHandle(int gohnd,bool val)
 }
 
 
-// ====================================================================== //
-// addr:      0065537c
-// name:      SetGameObjectCollisionPriorityByHandle
-// signature: DWS-native: procedure SetGameObjectCollisionPriorityByHandle(gohandle: Integer; aprior: Integer)
-// body_size: 32
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_007cfebc, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectCollisionPriorityByHandle  @0065537c  body=32  c=0/3 ---
+//   callees: FUN_00706090, FUN_007cfebc, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectCollisionPriorityByHandle(gohandle: Integer; aprior: Integer)
@@ -446,14 +362,8 @@ void __stdcall SetGameObjectCollisionPriorityByHandle(int gohandle,int aprior)
 }
 
 
-// ====================================================================== //
-// addr:      0064d9e4
-// name:      SetGameObjectCollisionRadiusByHandle
-// signature: DWS-native: procedure SetGameObjectCollisionRadiusByHandle(gohandle: Integer; r: Float)
-// body_size: 32
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_007cdaf8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectCollisionRadiusByHandle  @0064d9e4  body=32  c=0/3 ---
+//   callees: FUN_00706090, FUN_007cdaf8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectCollisionRadiusByHandle(gohandle: Integer; r: Float) */

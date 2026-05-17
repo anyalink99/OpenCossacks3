@@ -4,35 +4,29 @@
 // =============================================================== //
 //
 // Table of contents:
-//   EffectClear                                                  @ 006ddf5c  body=51, callers=0
-//   EffectClearRequested                                         @ 006ddf90  body=101, callers=0
-//   EffectCreate                                                 @ 006dddd4  body=157, callers=0
-//   EffectCreateWithKey                                          @ 006dde74  body=230, callers=0
-//   EffectFireFXInit                                             @ 006e047c  body=33, callers=0
-//   EffectFireFXIsotropicExplosion                               @ 006e04a0  body=66, callers=0
-//   EffectFireFXRingExplosion                                    @ 006e04e4  body=117, callers=0
-//   EffectHighlightGetOrCreate                                   @ 006e06f0  body=264, callers=0
-//   EffectHighlightRemove                                        @ 006e0808  body=175, callers=0
-//   EffectSourcePFXBurst                                         @ 006e0398  body=37, callers=0
-//   EffectSourcePFXIsotropicExplosion                            @ 006e03c0  body=43, callers=0
-//   EffectSourcePFXRingExplosion                                 @ 006e03ec  body=43, callers=0
-//   EffectSourcePFXRingExplosionXY                               @ 006e0418  body=97, callers=0
-//   GetEffectByClassName                                         @ 006ddff8  body=94, callers=0
-//   GetEffectByIndex                                             @ 006de0bc  body=86, callers=0
-//   GetEffectByKey                                               @ 006de058  body=98, callers=0
-//   GetEffectCount                                               @ 006de114  body=53, callers=0
-//   IsEffect                                                     @ 006de55c  body=33, callers=0
+//   EffectClear                                                  @ 006ddf5c  body=51, c=0/5
+//   EffectClearRequested                                         @ 006ddf90  body=101, c=0/7
+//   EffectCreate                                                 @ 006dddd4  body=157, c=0/7
+//   EffectCreateWithKey                                          @ 006dde74  body=230, c=0/9
+//   EffectFireFXInit                                             @ 006e047c  body=33, c=0/2
+//   EffectFireFXIsotropicExplosion                               @ 006e04a0  body=66, c=0/2
+//   EffectFireFXRingExplosion                                    @ 006e04e4  body=117, c=0/3
+//   EffectHighlightGetOrCreate                                   @ 006e06f0  body=264, c=0/11
+//   EffectHighlightRemove                                        @ 006e0808  body=175, c=0/10
+//   EffectSourcePFXBurst                                         @ 006e0398  body=37, c=0/2
+//   EffectSourcePFXIsotropicExplosion                            @ 006e03c0  body=43, c=0/2
+//   EffectSourcePFXRingExplosion                                 @ 006e03ec  body=43, c=0/2
+//   EffectSourcePFXRingExplosionXY                               @ 006e0418  body=97, c=0/3
+//   GetEffectByClassName                                         @ 006ddff8  body=94, c=0/7
+//   GetEffectByIndex                                             @ 006de0bc  body=86, c=0/5
+//   GetEffectByKey                                               @ 006de058  body=98, c=0/6
+//   GetEffectCount                                               @ 006de114  body=53, c=0/4
+//   IsEffect                                                     @ 006de55c  body=33, c=0/1
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      006ddf5c
-// name:      EffectClear
-// signature: DWS-native: procedure EffectClear(gohnd: Integer)
-// body_size: 51
-// callers (0): (none)
-// callees (5): FUN_004c4b00, FUN_004cc430, FUN_004cc458, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- EffectClear  @006ddf5c  body=51  c=0/5 ---
+//   callees: FUN_004c4b00, FUN_004cc430, FUN_004cc458, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure EffectClear(gohnd: Integer) */
@@ -57,14 +51,8 @@ void __stdcall EffectClear(int gohnd)
 }
 
 
-// ====================================================================== //
-// addr:      006ddf90
-// name:      EffectClearRequested
-// signature: DWS-native: procedure EffectClearRequested(gohnd: Integer)
-// body_size: 101
-// callers (0): (none)
-// callees (7): FUN_004cc430, FUN_004cc458, FUN_004ccca0, FUN_00706090, FUN_00710238, FUN_00828728, GetDMScriptRoot
-// ====================================================================== //
+// --- EffectClearRequested  @006ddf90  body=101  c=0/7 ---
+//   callees: FUN_004cc430, FUN_004cc458, FUN_004ccca0, FUN_00706090, FUN_00710238, FUN_00828728, GetDMScriptRoot
 
 
 /* DWS-native: procedure EffectClearRequested(gohnd: Integer) */
@@ -102,14 +90,8 @@ void __stdcall EffectClearRequested(int gohnd)
 }
 
 
-// ====================================================================== //
-// addr:      006dddd4
-// name:      EffectCreate
-// signature: DWS-native: function EffectCreate(gohnd: Integer; const classname: String; uniq: Boolean; usecurrentparser: Boolean): Integer
-// body_size: 157
-// callers (0): (none)
-// callees (7): FUN_004c4254, FUN_004c4a74, FUN_004c4a80, FUN_004cc430, FUN_00706090, GetDMScriptRoot, thunk_FUN_004047b0
-// ====================================================================== //
+// --- EffectCreate  @006dddd4  body=157  c=0/7 ---
+//   callees: FUN_004c4254, FUN_004c4a74, FUN_004c4a80, FUN_004cc430, FUN_00706090, GetDMScriptRoot, thunk_FUN_004047b0
 
 
 /* DWS-native: function EffectCreate(gohnd: Integer; const classname: String; uniq: Boolean;
@@ -159,14 +141,8 @@ int __stdcall EffectCreate(int gohnd,char *classname,bool uniq,bool usecurrentpa
 }
 
 
-// ====================================================================== //
-// addr:      006dde74
-// name:      EffectCreateWithKey
-// signature: DWS-native: function EffectCreateWithKey(gohnd: Integer; const classname, key: String; usecurrentparser: Boolean): Integer
-// body_size: 230
-// callers (0): (none)
-// callees (9): FUN_004c4254, FUN_004c4a74, FUN_004c4a80, FUN_004c4c38, FUN_004cc430, FUN_004ccca0, FUN_00706090, GetDMScriptRoot, ... +1 more
-// ====================================================================== //
+// --- EffectCreateWithKey  @006dde74  body=230  c=0/9 ---
+//   callees: FUN_004c4254, FUN_004c4a74, FUN_004c4a80, FUN_004c4c38, FUN_004cc430, FUN_004ccca0, FUN_00706090, GetDMScriptRoot, ... +1 more
 
 
 /* DWS-native: function EffectCreateWithKey(gohnd: Integer; const classname, key: String;
@@ -228,14 +204,8 @@ int __stdcall EffectCreateWithKey(int gohnd,char *classname,char *key,bool usecu
 }
 
 
-// ====================================================================== //
-// addr:      006e047c
-// name:      EffectFireFXInit
-// signature: DWS-native: procedure EffectFireFXInit(const effect: Integer)
-// body_size: 33
-// callers (0): (none)
-// callees (2): FUN_006d875c, FUN_00885940
-// ====================================================================== //
+// --- EffectFireFXInit  @006e047c  body=33  c=0/2 ---
+//   callees: FUN_006d875c, FUN_00885940
 
 
 /* DWS-native: procedure EffectFireFXInit(const effect: Integer) */
@@ -253,14 +223,8 @@ void __stdcall EffectFireFXInit(int effect)
 }
 
 
-// ====================================================================== //
-// addr:      006e04a0
-// name:      EffectFireFXIsotropicExplosion
-// signature: DWS-native: procedure EffectFireFXIsotropicExplosion(const effect: Integer; mininitialspeed, maxinitialspeed, lifeboostfactor: Float; nbparticles: Integer)
-// body_size: 66
-// callers (0): (none)
-// callees (2): FUN_006d875c, FUN_00885958
-// ====================================================================== //
+// --- EffectFireFXIsotropicExplosion  @006e04a0  body=66  c=0/2 ---
+//   callees: FUN_006d875c, FUN_00885958
 
 
 /* DWS-native: procedure EffectFireFXIsotropicExplosion(const effect: Integer; mininitialspeed,
@@ -284,14 +248,8 @@ EffectFireFXIsotropicExplosion
 }
 
 
-// ====================================================================== //
-// addr:      006e04e4
-// name:      EffectFireFXRingExplosion
-// signature: DWS-native: procedure EffectFireFXRingExplosion(const effect: Integer; mininitialspeed, maxinitialspeed, lifeboostfactor: Float; ringxvectorx, ringxvectory, ringxvectorz, ringyvectorx, ringyvectory, ringyvectorz: Float; nbparticles: Integer)
-// body_size: 117
-// callers (0): (none)
-// callees (3): FUN_004a2144, FUN_006d875c, FUN_00885ae4
-// ====================================================================== //
+// --- EffectFireFXRingExplosion  @006e04e4  body=117  c=0/3 ---
+//   callees: FUN_004a2144, FUN_006d875c, FUN_00885ae4
 
 
 /* DWS-native: procedure EffectFireFXRingExplosion(const effect: Integer; mininitialspeed,
@@ -323,14 +281,8 @@ EffectFireFXRingExplosion
 }
 
 
-// ====================================================================== //
-// addr:      006e06f0
-// name:      EffectHighlightGetOrCreate
-// signature: DWS-native: function EffectHighlightGetOrCreate(hnd: Integer; key: String; visible: Boolean; mat: String): Integer
-// body_size: 264
-// callers (0): (none)
-// callees (11): FUN_00405400, FUN_004058b0, FUN_004c4a74, FUN_004c4a80, FUN_004c4c38, FUN_004cc430, FUN_004ccca0, FUN_006d8050, ... +3 more
-// ====================================================================== //
+// --- EffectHighlightGetOrCreate  @006e06f0  body=264  c=0/11 ---
+//   callees: FUN_00405400, FUN_004058b0, FUN_004c4a74, FUN_004c4a80, FUN_004c4c38, FUN_004cc430, FUN_004ccca0, FUN_006d8050, ... +3 more
 
 
 /* DWS-native: function EffectHighlightGetOrCreate(hnd: Integer; key: String; visible: Boolean; mat:
@@ -405,14 +357,8 @@ int __stdcall EffectHighlightGetOrCreate(int hnd,char *key,bool visible,char *ma
 }
 
 
-// ====================================================================== //
-// addr:      006e0808
-// name:      EffectHighlightRemove
-// signature: DWS-native: procedure EffectHighlightRemove(hnd: Integer; key: String)
-// body_size: 175
-// callers (0): (none)
-// callees (10): FUN_00405400, FUN_004058b0, FUN_004c4ba0, FUN_004c4c38, FUN_004cc430, FUN_004ccca0, FUN_005d9eb0, FUN_00706090, ... +2 more
-// ====================================================================== //
+// --- EffectHighlightRemove  @006e0808  body=175  c=0/10 ---
+//   callees: FUN_00405400, FUN_004058b0, FUN_004c4ba0, FUN_004c4c38, FUN_004cc430, FUN_004ccca0, FUN_005d9eb0, FUN_00706090, ... +2 more
 
 
 /* DWS-native: procedure EffectHighlightRemove(hnd: Integer; key: String) */
@@ -467,14 +413,8 @@ void __stdcall EffectHighlightRemove(int hnd,char *key)
 }
 
 
-// ====================================================================== //
-// addr:      006e0398
-// name:      EffectSourcePFXBurst
-// signature: DWS-native: procedure EffectSourcePFXBurst(const effect: Integer; time: Float; nb: Integer)
-// body_size: 37
-// callers (0): (none)
-// callees (2): FUN_006d8714, FUN_0088a3f4
-// ====================================================================== //
+// --- EffectSourcePFXBurst  @006e0398  body=37  c=0/2 ---
+//   callees: FUN_006d8714, FUN_0088a3f4
 
 
 /* DWS-native: procedure EffectSourcePFXBurst(const effect: Integer; time: Float; nb: Integer) */
@@ -493,14 +433,8 @@ void __stdcall EffectSourcePFXBurst(int effect,float time,int nb)
 }
 
 
-// ====================================================================== //
-// addr:      006e03c0
-// name:      EffectSourcePFXIsotropicExplosion
-// signature: DWS-native: procedure EffectSourcePFXIsotropicExplosion(const effect: Integer; time: Float; mininitialspeed, maxinitialspeed: Float; nbparticles: Integer)
-// body_size: 43
-// callers (0): (none)
-// callees (2): FUN_006d8714, FUN_0088a56c
-// ====================================================================== //
+// --- EffectSourcePFXIsotropicExplosion  @006e03c0  body=43  c=0/2 ---
+//   callees: FUN_006d8714, FUN_0088a56c
 
 
 /* DWS-native: procedure EffectSourcePFXIsotropicExplosion(const effect: Integer; time: Float;
@@ -522,14 +456,8 @@ EffectSourcePFXIsotropicExplosion
 }
 
 
-// ====================================================================== //
-// addr:      006e03ec
-// name:      EffectSourcePFXRingExplosion
-// signature: DWS-native: procedure EffectSourcePFXRingExplosion(const effect: Integer; time: Float; mininitialspeed, maxinitialspeed: Float; nbparticles: Integer)
-// body_size: 43
-// callers (0): (none)
-// callees (2): FUN_006d8714, FUN_0088a694
-// ====================================================================== //
+// --- EffectSourcePFXRingExplosion  @006e03ec  body=43  c=0/2 ---
+//   callees: FUN_006d8714, FUN_0088a694
 
 
 /* DWS-native: procedure EffectSourcePFXRingExplosion(const effect: Integer; time: Float;
@@ -551,14 +479,8 @@ EffectSourcePFXRingExplosion
 }
 
 
-// ====================================================================== //
-// addr:      006e0418
-// name:      EffectSourcePFXRingExplosionXY
-// signature: DWS-native: procedure EffectSourcePFXRingExplosionXY(const effect: Integer; time: Float; mininitialspeed, maxinitialspeed: Float; ringxvectorx, ringxvectory, ringxvectorz, ringyvectorx, ringyvectory, ringyvectorz: Float; nbparticles: Integer)
-// body_size: 97
-// callers (0): (none)
-// callees (3): FUN_004a2144, FUN_006d8714, FUN_0088a82c
-// ====================================================================== //
+// --- EffectSourcePFXRingExplosionXY  @006e0418  body=97  c=0/3 ---
+//   callees: FUN_004a2144, FUN_006d8714, FUN_0088a82c
 
 
 /* DWS-native: procedure EffectSourcePFXRingExplosionXY(const effect: Integer; time: Float;
@@ -588,14 +510,8 @@ EffectSourcePFXRingExplosionXY
 }
 
 
-// ====================================================================== //
-// addr:      006ddff8
-// name:      GetEffectByClassName
-// signature: DWS-native: function GetEffectByClassName(gohnd: Integer; const classname: String): Integer
-// body_size: 94
-// callers (0): (none)
-// callees (7): FUN_004c4254, FUN_004c4ba0, FUN_004cc430, FUN_004cc458, FUN_00706090, GetDMScriptRoot, thunk_FUN_004047b0
-// ====================================================================== //
+// --- GetEffectByClassName  @006ddff8  body=94  c=0/7 ---
+//   callees: FUN_004c4254, FUN_004c4ba0, FUN_004cc430, FUN_004cc458, FUN_00706090, GetDMScriptRoot, thunk_FUN_004047b0
 
 
 /* DWS-native: function GetEffectByClassName(gohnd: Integer; const classname: String): Integer */
@@ -629,14 +545,8 @@ int __stdcall GetEffectByClassName(int gohnd,char *classname)
 }
 
 
-// ====================================================================== //
-// addr:      006de0bc
-// name:      GetEffectByIndex
-// signature: DWS-native: function GetEffectByIndex(gohnd: Integer; const index: Integer): Integer
-// body_size: 86
-// callers (0): (none)
-// callees (5): FUN_004cc430, FUN_004cc458, FUN_004ccca0, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetEffectByIndex  @006de0bc  body=86  c=0/5 ---
+//   callees: FUN_004cc430, FUN_004cc458, FUN_004ccca0, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetEffectByIndex(gohnd: Integer; const index: Integer): Integer */
@@ -665,14 +575,8 @@ int __stdcall GetEffectByIndex(int gohnd,int index)
 }
 
 
-// ====================================================================== //
-// addr:      006de058
-// name:      GetEffectByKey
-// signature: DWS-native: function GetEffectByKey(gohnd: Integer; const key: String): Integer
-// body_size: 98
-// callers (0): (none)
-// callees (6): FUN_004c4bf0, FUN_004cc430, FUN_004cc458, FUN_004ccca0, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetEffectByKey  @006de058  body=98  c=0/6 ---
+//   callees: FUN_004c4bf0, FUN_004cc430, FUN_004cc458, FUN_004ccca0, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetEffectByKey(gohnd: Integer; const key: String): Integer */
@@ -704,14 +608,8 @@ int __stdcall GetEffectByKey(int gohnd,char *key)
 }
 
 
-// ====================================================================== //
-// addr:      006de114
-// name:      GetEffectCount
-// signature: DWS-native: function GetEffectCount(gohnd: Integer): Integer
-// body_size: 53
-// callers (0): (none)
-// callees (4): FUN_004cc430, FUN_004cc458, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetEffectCount  @006de114  body=53  c=0/4 ---
+//   callees: FUN_004cc430, FUN_004cc458, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetEffectCount(gohnd: Integer): Integer */
@@ -733,14 +631,8 @@ int __stdcall GetEffectCount(int gohnd)
 }
 
 
-// ====================================================================== //
-// addr:      006de55c
-// name:      IsEffect
-// signature: DWS-native: function IsEffect(handle: Integer): Boolean
-// body_size: 33
-// callers (0): (none)
-// callees (1): FUN_006d8834
-// ====================================================================== //
+// --- IsEffect  @006de55c  body=33  c=0/1 ---
+//   callees: FUN_006d8834
 
 
 /* DWS-native: function IsEffect(handle: Integer): Boolean */

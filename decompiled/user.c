@@ -4,83 +4,77 @@
 // =============================================================== //
 //
 // Table of contents:
-//   DeleteUserStretchGroupByGroupHandle                          @ 006ab734  body=122, callers=0
-//   GetUserBoolValue                                             @ 006c751c  body=32, callers=0
-//   GetUserBoolValueInd                                          @ 006c763c  body=32, callers=0
-//   GetUserFloatValue                                            @ 006c74f0  body=41, callers=0
-//   GetUserFloatValueInd                                         @ 006c75ec  body=41, callers=0
-//   GetUserIntValue                                              @ 006c74ac  body=32, callers=0
-//   GetUserIntValueInd                                           @ 006c75a8  body=32, callers=0
-//   GetUserProfileCustomsRoot                                    @ 006c85a0  body=23, callers=0
-//   GetUserProfileStateMachineHandle                             @ 006c85b8  body=18, callers=0
-//   GetUserStretchGroupByIndex                                   @ 006ab5fc  body=81, callers=0
-//   GetUserStretchGroupsCount                                    @ 006ab5e4  body=23, callers=0
-//   GetUserStretchIntCoordByIndex                                @ 006ab69c  body=151, callers=0
-//   GetUserStretchIntGameObjectHandleByIndex                     @ 006ab650  body=76, callers=0
-//   GetUserValue                                                 @ 006c7464  body=35, callers=0
-//   GetUserValueInd                                              @ 006c7584  body=35, callers=0
-//   SetUserBoolValue                                             @ 006c753c  body=35, callers=0
-//   SetUserBoolValueInd                                          @ 006c765c  body=35, callers=0
-//   SetUserFloatValue                                            @ 006c74cc  body=35, callers=0
-//   SetUserFloatValueInd                                         @ 006c7618  body=35, callers=0
-//   SetUserIntValue                                              @ 006c7488  body=35, callers=0
-//   SetUserIntValueInd                                           @ 006c75c8  body=35, callers=0
-//   SetUserProfileCustomsRoot                                    @ 006c858c  body=20, callers=0
-//   SetUserValue                                                 @ 006c7440  body=35, callers=0
-//   SetUserValueInd                                              @ 006c7560  body=35, callers=0
-//   UserCreateProfile                                            @ 006c7700  body=63, callers=0
-//   UserDeleteProfile                                            @ 006c77e4  body=63, callers=0
-//   UserExecuteState                                             @ 006c7680  body=112, callers=0
-//   UserGetProfileCustomByIndex                                  @ 006c8410  body=32, callers=0
-//   UserGetProfileCustomDateByIndex                              @ 006c849c  body=122, callers=0
-//   UserGetProfileCustomFilePathByIndex                          @ 006c8430  body=93, callers=0
-//   UserGetProfileCustomsCount                                   @ 006c83fc  body=20, callers=0
-//   UserGetProfileFileNameByIndex                                @ 006c80bc  body=124, callers=0
-//   UserGetProfileName                                           @ 006c807c  body=32, callers=0
-//   UserGetProfileNameByIndex                                    @ 006c809c  body=32, callers=0
-//   UserGetProfileReplayByIndex                                  @ 006c82d0  body=32, callers=0
-//   UserGetProfileReplayDateByIndex                              @ 006c835c  body=122, callers=0
-//   UserGetProfileReplayFilePathByIndex                          @ 006c82f0  body=93, callers=0
-//   UserGetProfileReplaysCount                                   @ 006c82bc  body=20, callers=0
-//   UserGetProfileSaveByIndex                                    @ 006c8190  body=32, callers=0
-//   UserGetProfileSaveDateByIndex                                @ 006c821c  body=122, callers=0
-//   UserGetProfileSaveFilePathByIndex                            @ 006c81b0  body=93, callers=0
-//   UserGetProfileSavesCount                                     @ 006c817c  body=20, callers=0
-//   UserGetProfilesCount                                         @ 006c8168  body=20, callers=0
-//   UserProfileCustomIndex                                       @ 006c805c  body=29, callers=0
-//   UserProfileDeleteCustom                                      @ 006c7fdc  body=101, callers=0
-//   UserProfileDeleteMap                                         @ 006c7b08  body=101, callers=0
-//   UserProfileDeleteReplay                                      @ 006c7d00  body=101, callers=0
-//   UserProfileLoadCustom                                        @ 006c7da0  body=104, callers=0
-//   UserProfileLoadMap                                           @ 006c78cc  body=104, callers=0
-//   UserProfileLoadReplay                                        @ 006c7ba8  body=104, callers=0
-//   UserProfileRefreshCustomsList                                @ 006c8564  body=20, callers=0
-//   UserProfileRefreshProfilesList                               @ 006c8578  body=20, callers=0
-//   UserProfileRefreshReplaysList                                @ 006c8550  body=20, callers=0
-//   UserProfileRefreshSavesList                                  @ 006c853c  body=20, callers=0
-//   UserProfileReplayIndex                                       @ 006c7d80  body=29, callers=0
-//   UserProfileSaveCustom                                        @ 006c7e14  body=199, callers=0
-//   UserProfileSaveCustomExt                                     @ 006c7ef8  body=200, callers=0
-//   UserProfileSaveMap                                           @ 006c7940  body=199, callers=0
-//   UserProfileSaveMapExt                                        @ 006c7a24  body=200, callers=0
-//   UserProfileSaveMapIndex                                      @ 006c7b88  body=29, callers=0
-//   UserProfileSaveReplay                                        @ 006c7c1c  body=202, callers=0
-//   UserRenameProfile                                            @ 006c7798  body=63, callers=0
-//   UserSaveProfile                                              @ 006c7830  body=62, callers=0
-//   UserSaveProfileExt                                           @ 006c787c  body=66, callers=0
-//   UserSelectProfile                                            @ 006c774c  body=63, callers=0
-//   UserStretchGroupsCopyToTemporary                             @ 006ab7b0  body=23, callers=0
+//   DeleteUserStretchGroupByGroupHandle                          @ 006ab734  body=122, c=0/4
+//   GetUserBoolValue                                             @ 006c751c  body=32, c=0/2
+//   GetUserBoolValueInd                                          @ 006c763c  body=32, c=0/2
+//   GetUserFloatValue                                            @ 006c74f0  body=41, c=0/2
+//   GetUserFloatValueInd                                         @ 006c75ec  body=41, c=0/2
+//   GetUserIntValue                                              @ 006c74ac  body=32, c=0/2
+//   GetUserIntValueInd                                           @ 006c75a8  body=32, c=0/2
+//   GetUserProfileCustomsRoot                                    @ 006c85a0  body=23, c=0/1
+//   GetUserProfileStateMachineHandle                             @ 006c85b8  body=18, c=0/1
+//   GetUserStretchGroupByIndex                                   @ 006ab5fc  body=81, c=0/4
+//   GetUserStretchGroupsCount                                    @ 006ab5e4  body=23, c=0/2
+//   GetUserStretchIntCoordByIndex                                @ 006ab69c  body=151, c=0/3
+//   GetUserStretchIntGameObjectHandleByIndex                     @ 006ab650  body=76, c=0/3
+//   GetUserValue                                                 @ 006c7464  body=35, c=0/2
+//   GetUserValueInd                                              @ 006c7584  body=35, c=0/2
+//   SetUserBoolValue                                             @ 006c753c  body=35, c=0/2
+//   SetUserBoolValueInd                                          @ 006c765c  body=35, c=0/2
+//   SetUserFloatValue                                            @ 006c74cc  body=35, c=0/2
+//   SetUserFloatValueInd                                         @ 006c7618  body=35, c=0/2
+//   SetUserIntValue                                              @ 006c7488  body=35, c=0/2
+//   SetUserIntValueInd                                           @ 006c75c8  body=35, c=0/2
+//   SetUserProfileCustomsRoot                                    @ 006c858c  body=20, c=0/1
+//   SetUserValue                                                 @ 006c7440  body=35, c=0/2
+//   SetUserValueInd                                              @ 006c7560  body=35, c=0/2
+//   UserCreateProfile                                            @ 006c7700  body=63, c=0/2
+//   UserDeleteProfile                                            @ 006c77e4  body=63, c=0/2
+//   UserExecuteState                                             @ 006c7680  body=112, c=0/4
+//   UserGetProfileCustomByIndex                                  @ 006c8410  body=32, c=0/2
+//   UserGetProfileCustomDateByIndex                              @ 006c849c  body=122, c=0/7
+//   UserGetProfileCustomFilePathByIndex                          @ 006c8430  body=93, c=0/4
+//   UserGetProfileCustomsCount                                   @ 006c83fc  body=20, c=0/2
+//   UserGetProfileFileNameByIndex                                @ 006c80bc  body=124, c=0/5
+//   UserGetProfileName                                           @ 006c807c  body=32, c=0/2
+//   UserGetProfileNameByIndex                                    @ 006c809c  body=32, c=0/2
+//   UserGetProfileReplayByIndex                                  @ 006c82d0  body=32, c=0/2
+//   UserGetProfileReplayDateByIndex                              @ 006c835c  body=122, c=0/7
+//   UserGetProfileReplayFilePathByIndex                          @ 006c82f0  body=93, c=0/4
+//   UserGetProfileReplaysCount                                   @ 006c82bc  body=20, c=0/2
+//   UserGetProfileSaveByIndex                                    @ 006c8190  body=32, c=0/2
+//   UserGetProfileSaveDateByIndex                                @ 006c821c  body=122, c=0/7
+//   UserGetProfileSaveFilePathByIndex                            @ 006c81b0  body=93, c=0/4
+//   UserGetProfileSavesCount                                     @ 006c817c  body=20, c=0/2
+//   UserGetProfilesCount                                         @ 006c8168  body=20, c=0/2
+//   UserProfileCustomIndex                                       @ 006c805c  body=29, c=0/2
+//   UserProfileDeleteCustom                                      @ 006c7fdc  body=101, c=0/4
+//   UserProfileDeleteMap                                         @ 006c7b08  body=101, c=0/4
+//   UserProfileDeleteReplay                                      @ 006c7d00  body=101, c=0/4
+//   UserProfileLoadCustom                                        @ 006c7da0  body=104, c=0/4
+//   UserProfileLoadMap                                           @ 006c78cc  body=104, c=0/4
+//   UserProfileLoadReplay                                        @ 006c7ba8  body=104, c=0/4
+//   UserProfileRefreshCustomsList                                @ 006c8564  body=20, c=0/2
+//   UserProfileRefreshProfilesList                               @ 006c8578  body=20, c=0/2
+//   UserProfileRefreshReplaysList                                @ 006c8550  body=20, c=0/2
+//   UserProfileRefreshSavesList                                  @ 006c853c  body=20, c=0/2
+//   UserProfileReplayIndex                                       @ 006c7d80  body=29, c=0/2
+//   UserProfileSaveCustom                                        @ 006c7e14  body=199, c=0/8
+//   UserProfileSaveCustomExt                                     @ 006c7ef8  body=200, c=0/8
+//   UserProfileSaveMap                                           @ 006c7940  body=199, c=0/8
+//   UserProfileSaveMapExt                                        @ 006c7a24  body=200, c=0/8
+//   UserProfileSaveMapIndex                                      @ 006c7b88  body=29, c=0/2
+//   UserProfileSaveReplay                                        @ 006c7c1c  body=202, c=0/8
+//   UserRenameProfile                                            @ 006c7798  body=63, c=0/2
+//   UserSaveProfile                                              @ 006c7830  body=62, c=0/2
+//   UserSaveProfileExt                                           @ 006c787c  body=66, c=0/2
+//   UserSelectProfile                                            @ 006c774c  body=63, c=0/2
+//   UserStretchGroupsCopyToTemporary                             @ 006ab7b0  body=23, c=0/2
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      006ab734
-// name:      DeleteUserStretchGroupByGroupHandle
-// signature: DWS-native: procedure DeleteUserStretchGroupByGroupHandle(grhandle: Integer)
-// body_size: 122
-// callers (0): (none)
-// callees (4): FUN_007060d8, FUN_0079af38, FUN_0079af6c, GetDMScriptRoot
-// ====================================================================== //
+// --- DeleteUserStretchGroupByGroupHandle  @006ab734  body=122  c=0/4 ---
+//   callees: FUN_007060d8, FUN_0079af38, FUN_0079af6c, GetDMScriptRoot
 
 
 /* DWS-native: procedure DeleteUserStretchGroupByGroupHandle(grhandle: Integer) */
@@ -121,14 +115,8 @@ void __stdcall DeleteUserStretchGroupByGroupHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      006c751c
-// name:      GetUserBoolValue
-// signature: DWS-native: function GetUserBoolValue(const key: String): Boolean
-// body_size: 32
-// callers (0): (none)
-// callees (2): FUN_0086414c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetUserBoolValue  @006c751c  body=32  c=0/2 ---
+//   callees: FUN_0086414c, GetDMScriptRoot
 
 
 /* DWS-native: function GetUserBoolValue(const key: String): Boolean */
@@ -145,14 +133,8 @@ bool __stdcall GetUserBoolValue(char *key)
 }
 
 
-// ====================================================================== //
-// addr:      006c763c
-// name:      GetUserBoolValueInd
-// signature: DWS-native: function GetUserBoolValueInd(index: Integer): Boolean
-// body_size: 32
-// callers (0): (none)
-// callees (2): FUN_008643a8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetUserBoolValueInd  @006c763c  body=32  c=0/2 ---
+//   callees: FUN_008643a8, GetDMScriptRoot
 
 
 /* DWS-native: function GetUserBoolValueInd(index: Integer): Boolean */
@@ -169,14 +151,8 @@ bool __stdcall GetUserBoolValueInd(int index)
 }
 
 
-// ====================================================================== //
-// addr:      006c74f0
-// name:      GetUserFloatValue
-// signature: DWS-native: function GetUserFloatValue(const key: String): Float
-// body_size: 41
-// callers (0): (none)
-// callees (2): FUN_00863fdc, GetDMScriptRoot
-// ====================================================================== //
+// --- GetUserFloatValue  @006c74f0  body=41  c=0/2 ---
+//   callees: FUN_00863fdc, GetDMScriptRoot
 
 
 /* DWS-native: function GetUserFloatValue(const key: String): Float */
@@ -193,14 +169,8 @@ float __stdcall GetUserFloatValue(char *key)
 }
 
 
-// ====================================================================== //
-// addr:      006c75ec
-// name:      GetUserFloatValueInd
-// signature: DWS-native: function GetUserFloatValueInd(index: Integer): Float
-// body_size: 41
-// callers (0): (none)
-// callees (2): FUN_00864238, GetDMScriptRoot
-// ====================================================================== //
+// --- GetUserFloatValueInd  @006c75ec  body=41  c=0/2 ---
+//   callees: FUN_00864238, GetDMScriptRoot
 
 
 /* DWS-native: function GetUserFloatValueInd(index: Integer): Float */
@@ -217,14 +187,8 @@ float __stdcall GetUserFloatValueInd(int index)
 }
 
 
-// ====================================================================== //
-// addr:      006c74ac
-// name:      GetUserIntValue
-// signature: DWS-native: function GetUserIntValue(const key: String): Integer
-// body_size: 32
-// callers (0): (none)
-// callees (2): FUN_0086409c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetUserIntValue  @006c74ac  body=32  c=0/2 ---
+//   callees: FUN_0086409c, GetDMScriptRoot
 
 
 /* DWS-native: function GetUserIntValue(const key: String): Integer */
@@ -240,14 +204,8 @@ int __stdcall GetUserIntValue(char *key)
 }
 
 
-// ====================================================================== //
-// addr:      006c75a8
-// name:      GetUserIntValueInd
-// signature: DWS-native: function GetUserIntValueInd(index: Integer): Integer
-// body_size: 32
-// callers (0): (none)
-// callees (2): FUN_008642f8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetUserIntValueInd  @006c75a8  body=32  c=0/2 ---
+//   callees: FUN_008642f8, GetDMScriptRoot
 
 
 /* DWS-native: function GetUserIntValueInd(index: Integer): Integer */
@@ -263,14 +221,8 @@ int __stdcall GetUserIntValueInd(int index)
 }
 
 
-// ====================================================================== //
-// addr:      006c85a0
-// name:      GetUserProfileCustomsRoot
-// signature: DWS-native: function GetUserProfileCustomsRoot: String
-// body_size: 23
-// callers (0): (none)
-// callees (1): FUN_00405454
-// ====================================================================== //
+// --- GetUserProfileCustomsRoot  @006c85a0  body=23  c=0/1 ---
+//   callees: FUN_00405454
 
 
 /* DWS-native: function GetUserProfileCustomsRoot: String */
@@ -286,14 +238,8 @@ char * __stdcall GetUserProfileCustomsRoot(void)
 }
 
 
-// ====================================================================== //
-// addr:      006c85b8
-// name:      GetUserProfileStateMachineHandle
-// signature: DWS-native: function GetUserProfileStateMachineHandle: Integer
-// body_size: 18
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- GetUserProfileStateMachineHandle  @006c85b8  body=18  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function GetUserProfileStateMachineHandle: Integer */
@@ -308,14 +254,8 @@ int __stdcall GetUserProfileStateMachineHandle(void)
 }
 
 
-// ====================================================================== //
-// addr:      006ab5fc
-// name:      GetUserStretchGroupByIndex
-// signature: DWS-native: function GetUserStretchGroupByIndex(index: integer): Integer
-// body_size: 81
-// callers (0): (none)
-// callees (4): FUN_0079ac88, FUN_0079af6c, FUN_007b03c0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetUserStretchGroupByIndex  @006ab5fc  body=81  c=0/4 ---
+//   callees: FUN_0079ac88, FUN_0079af6c, FUN_007b03c0, GetDMScriptRoot
 
 
 /* DWS-native: function GetUserStretchGroupByIndex(index: integer): Integer */
@@ -340,14 +280,8 @@ int __stdcall GetUserStretchGroupByIndex(int index)
 }
 
 
-// ====================================================================== //
-// addr:      006ab5e4
-// name:      GetUserStretchGroupsCount
-// signature: DWS-native: function GetUserStretchGroupsCount: Integer
-// body_size: 23
-// callers (0): (none)
-// callees (2): FUN_0079af6c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetUserStretchGroupsCount  @006ab5e4  body=23  c=0/2 ---
+//   callees: FUN_0079af6c, GetDMScriptRoot
 
 
 /* DWS-native: function GetUserStretchGroupsCount: Integer */
@@ -363,14 +297,8 @@ int __stdcall GetUserStretchGroupsCount(void)
 }
 
 
-// ====================================================================== //
-// addr:      006ab69c
-// name:      GetUserStretchIntCoordByIndex
-// signature: DWS-native: procedure GetUserStretchIntCoordByIndex(index: integer; var x,y,z: Float)
-// body_size: 151
-// callers (0): (none)
-// callees (3): FUN_0079ac88, FUN_0079af6c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetUserStretchIntCoordByIndex  @006ab69c  body=151  c=0/3 ---
+//   callees: FUN_0079ac88, FUN_0079af6c, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetUserStretchIntCoordByIndex(index: integer; var x,y,z: Float) */
@@ -402,14 +330,8 @@ void __stdcall GetUserStretchIntCoordByIndex(int index,float *x,float y,float z)
 }
 
 
-// ====================================================================== //
-// addr:      006ab650
-// name:      GetUserStretchIntGameObjectHandleByIndex
-// signature: DWS-native: function GetUserStretchIntGameObjectHandleByIndex(index: integer): Integer
-// body_size: 76
-// callers (0): (none)
-// callees (3): FUN_0079ac88, FUN_0079af6c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetUserStretchIntGameObjectHandleByIndex  @006ab650  body=76  c=0/3 ---
+//   callees: FUN_0079ac88, FUN_0079af6c, GetDMScriptRoot
 
 
 /* DWS-native: function GetUserStretchIntGameObjectHandleByIndex(index: integer): Integer */
@@ -433,14 +355,8 @@ int __stdcall GetUserStretchIntGameObjectHandleByIndex(int index)
 }
 
 
-// ====================================================================== //
-// addr:      006c7464
-// name:      GetUserValue
-// signature: DWS-native: function GetUserValue(const key: String): String
-// body_size: 35
-// callers (0): (none)
-// callees (2): FUN_00863fb4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetUserValue  @006c7464  body=35  c=0/2 ---
+//   callees: FUN_00863fb4, GetDMScriptRoot
 
 
 /* DWS-native: function GetUserValue(const key: String): String */
@@ -459,14 +375,8 @@ char * __stdcall GetUserValue(char *key)
 }
 
 
-// ====================================================================== //
-// addr:      006c7584
-// name:      GetUserValueInd
-// signature: DWS-native: function GetUserValueInd(index: Integer): String
-// body_size: 35
-// callers (0): (none)
-// callees (2): FUN_00864210, GetDMScriptRoot
-// ====================================================================== //
+// --- GetUserValueInd  @006c7584  body=35  c=0/2 ---
+//   callees: FUN_00864210, GetDMScriptRoot
 
 
 /* DWS-native: function GetUserValueInd(index: Integer): String */
@@ -485,14 +395,8 @@ char * __stdcall GetUserValueInd(int index)
 }
 
 
-// ====================================================================== //
-// addr:      006c753c
-// name:      SetUserBoolValue
-// signature: DWS-native: procedure SetUserBoolValue(const key: String; value: Boolean)
-// body_size: 35
-// callers (0): (none)
-// callees (2): FUN_008641d8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetUserBoolValue  @006c753c  body=35  c=0/2 ---
+//   callees: FUN_008641d8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetUserBoolValue(const key: String; value: Boolean) */
@@ -508,14 +412,8 @@ void __stdcall SetUserBoolValue(char *key,bool value)
 }
 
 
-// ====================================================================== //
-// addr:      006c765c
-// name:      SetUserBoolValueInd
-// signature: DWS-native: procedure SetUserBoolValueInd(index: Integer; value: Boolean)
-// body_size: 35
-// callers (0): (none)
-// callees (2): FUN_0086444c, GetDMScriptRoot
-// ====================================================================== //
+// --- SetUserBoolValueInd  @006c765c  body=35  c=0/2 ---
+//   callees: FUN_0086444c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetUserBoolValueInd(index: Integer; value: Boolean) */
@@ -531,14 +429,8 @@ void __stdcall SetUserBoolValueInd(int index,bool value)
 }
 
 
-// ====================================================================== //
-// addr:      006c74cc
-// name:      SetUserFloatValue
-// signature: DWS-native: procedure SetUserFloatValue(const key: String; value: Float)
-// body_size: 35
-// callers (0): (none)
-// callees (2): FUN_00864040, GetDMScriptRoot
-// ====================================================================== //
+// --- SetUserFloatValue  @006c74cc  body=35  c=0/2 ---
+//   callees: FUN_00864040, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetUserFloatValue(const key: String; value: Float) */
@@ -556,14 +448,8 @@ void __stdcall SetUserFloatValue(char *key,float value)
 }
 
 
-// ====================================================================== //
-// addr:      006c7618
-// name:      SetUserFloatValueInd
-// signature: DWS-native: procedure SetUserFloatValueInd(index: Integer; value: Float)
-// body_size: 35
-// callers (0): (none)
-// callees (2): FUN_0086429c, GetDMScriptRoot
-// ====================================================================== //
+// --- SetUserFloatValueInd  @006c7618  body=35  c=0/2 ---
+//   callees: FUN_0086429c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetUserFloatValueInd(index: Integer; value: Float) */
@@ -581,14 +467,8 @@ void __stdcall SetUserFloatValueInd(int index,float value)
 }
 
 
-// ====================================================================== //
-// addr:      006c7488
-// name:      SetUserIntValue
-// signature: DWS-native: procedure SetUserIntValue(const key: String; value: Integer)
-// body_size: 35
-// callers (0): (none)
-// callees (2): FUN_008640f4, GetDMScriptRoot
-// ====================================================================== //
+// --- SetUserIntValue  @006c7488  body=35  c=0/2 ---
+//   callees: FUN_008640f4, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetUserIntValue(const key: String; value: Integer) */
@@ -604,14 +484,8 @@ void __stdcall SetUserIntValue(char *key,int value)
 }
 
 
-// ====================================================================== //
-// addr:      006c75c8
-// name:      SetUserIntValueInd
-// signature: DWS-native: procedure SetUserIntValueInd(index: Integer; value: Integer)
-// body_size: 35
-// callers (0): (none)
-// callees (2): FUN_00864350, GetDMScriptRoot
-// ====================================================================== //
+// --- SetUserIntValueInd  @006c75c8  body=35  c=0/2 ---
+//   callees: FUN_00864350, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetUserIntValueInd(index: Integer; value: Integer) */
@@ -627,14 +501,8 @@ void __stdcall SetUserIntValueInd(int index,int value)
 }
 
 
-// ====================================================================== //
-// addr:      006c858c
-// name:      SetUserProfileCustomsRoot
-// signature: DWS-native: procedure SetUserProfileCustomsRoot(const customsroot: String)
-// body_size: 20
-// callers (0): (none)
-// callees (1): FUN_00405454
-// ====================================================================== //
+// --- SetUserProfileCustomsRoot  @006c858c  body=20  c=0/1 ---
+//   callees: FUN_00405454
 
 
 /* DWS-native: procedure SetUserProfileCustomsRoot(const customsroot: String) */
@@ -647,14 +515,8 @@ void __stdcall SetUserProfileCustomsRoot(char *customsroot)
 }
 
 
-// ====================================================================== //
-// addr:      006c7440
-// name:      SetUserValue
-// signature: DWS-native: procedure SetUserValue(const key: String; const value: String)
-// body_size: 35
-// callers (0): (none)
-// callees (2): FUN_00863fd0, GetDMScriptRoot
-// ====================================================================== //
+// --- SetUserValue  @006c7440  body=35  c=0/2 ---
+//   callees: FUN_00863fd0, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetUserValue(const key: String; const value: String) */
@@ -670,14 +532,8 @@ void __stdcall SetUserValue(char *key,char *value)
 }
 
 
-// ====================================================================== //
-// addr:      006c7560
-// name:      SetUserValueInd
-// signature: DWS-native: procedure SetUserValueInd(index: Integer; const value: String)
-// body_size: 35
-// callers (0): (none)
-// callees (2): FUN_0086422c, GetDMScriptRoot
-// ====================================================================== //
+// --- SetUserValueInd  @006c7560  body=35  c=0/2 ---
+//   callees: FUN_0086422c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetUserValueInd(index: Integer; const value: String) */
@@ -693,14 +549,8 @@ void __stdcall SetUserValueInd(int index,char *value)
 }
 
 
-// ====================================================================== //
-// addr:      006c7700
-// name:      UserCreateProfile
-// signature: DWS-native: function UserCreateProfile(const aname: String): Boolean
-// body_size: 63
-// callers (0): (none)
-// callees (2): FUN_00737548, GetDMScriptRoot
-// ====================================================================== //
+// --- UserCreateProfile  @006c7700  body=63  c=0/2 ---
+//   callees: FUN_00737548, GetDMScriptRoot
 
 
 /* DWS-native: function UserCreateProfile(const aname: String): Boolean */
@@ -726,14 +576,8 @@ bool __stdcall UserCreateProfile(char *aname)
 }
 
 
-// ====================================================================== //
-// addr:      006c77e4
-// name:      UserDeleteProfile
-// signature: DWS-native: function UserDeleteProfile(const aname: String): Boolean
-// body_size: 63
-// callers (0): (none)
-// callees (2): FUN_007377e4, GetDMScriptRoot
-// ====================================================================== //
+// --- UserDeleteProfile  @006c77e4  body=63  c=0/2 ---
+//   callees: FUN_007377e4, GetDMScriptRoot
 
 
 /* DWS-native: function UserDeleteProfile(const aname: String): Boolean */
@@ -759,14 +603,8 @@ bool __stdcall UserDeleteProfile(char *aname)
 }
 
 
-// ====================================================================== //
-// addr:      006c7680
-// name:      UserExecuteState
-// signature: DWS-native: procedure UserExecuteState(const state: String)
-// body_size: 112
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_00405498, FUN_008638e0, GetDMScriptRoot
-// ====================================================================== //
+// --- UserExecuteState  @006c7680  body=112  c=0/4 ---
+//   callees: FUN_00405400, FUN_00405498, FUN_008638e0, GetDMScriptRoot
 
 
 /* DWS-native: procedure UserExecuteState(const state: String) */
@@ -804,14 +642,8 @@ void __stdcall UserExecuteState(char *state)
 }
 
 
-// ====================================================================== //
-// addr:      006c8410
-// name:      UserGetProfileCustomByIndex
-// signature: DWS-native: function UserGetProfileCustomByIndex(aindex: Integer): String
-// body_size: 32
-// callers (0): (none)
-// callees (2): FUN_00737ef4, GetDMScriptRoot
-// ====================================================================== //
+// --- UserGetProfileCustomByIndex  @006c8410  body=32  c=0/2 ---
+//   callees: FUN_00737ef4, GetDMScriptRoot
 
 
 /* DWS-native: function UserGetProfileCustomByIndex(aindex: Integer): String */
@@ -830,14 +662,8 @@ char * __stdcall UserGetProfileCustomByIndex(int aindex)
 }
 
 
-// ====================================================================== //
-// addr:      006c849c
-// name:      UserGetProfileCustomDateByIndex
-// signature: DWS-native: function UserGetProfileCustomDateByIndex(aindex: Integer): String
-// body_size: 122
-// callers (0): (none)
-// callees (7): FUN_00405424, FUN_0040ce48, FUN_0040d560, FUN_0040fc98, FUN_00737ef4, FUN_00738908, GetDMScriptRoot
-// ====================================================================== //
+// --- UserGetProfileCustomDateByIndex  @006c849c  body=122  c=0/7 ---
+//   callees: FUN_00405424, FUN_0040ce48, FUN_0040d560, FUN_0040fc98, FUN_00737ef4, FUN_00738908, GetDMScriptRoot
 
 
 /* DWS-native: function UserGetProfileCustomDateByIndex(aindex: Integer): String */
@@ -879,14 +705,8 @@ char * __stdcall UserGetProfileCustomDateByIndex(int aindex)
 }
 
 
-// ====================================================================== //
-// addr:      006c8430
-// name:      UserGetProfileCustomFilePathByIndex
-// signature: DWS-native: function UserGetProfileCustomFilePathByIndex(aindex: Integer): String
-// body_size: 93
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_00737ef4, FUN_00738908, GetDMScriptRoot
-// ====================================================================== //
+// --- UserGetProfileCustomFilePathByIndex  @006c8430  body=93  c=0/4 ---
+//   callees: FUN_00405400, FUN_00737ef4, FUN_00738908, GetDMScriptRoot
 
 
 /* DWS-native: function UserGetProfileCustomFilePathByIndex(aindex: Integer): String */
@@ -924,14 +744,8 @@ char * __stdcall UserGetProfileCustomFilePathByIndex(int aindex)
 }
 
 
-// ====================================================================== //
-// addr:      006c83fc
-// name:      UserGetProfileCustomsCount
-// signature: DWS-native: function UserGetProfileCustomsCount: Integer
-// body_size: 20
-// callers (0): (none)
-// callees (2): FUN_00737e3c, GetDMScriptRoot
-// ====================================================================== //
+// --- UserGetProfileCustomsCount  @006c83fc  body=20  c=0/2 ---
+//   callees: FUN_00737e3c, GetDMScriptRoot
 
 
 /* DWS-native: function UserGetProfileCustomsCount: Integer */
@@ -947,14 +761,8 @@ int __stdcall UserGetProfileCustomsCount(void)
 }
 
 
-// ====================================================================== //
-// addr:      006c80bc
-// name:      UserGetProfileFileNameByIndex
-// signature: DWS-native: function UserGetProfileFileNameByIndex(aindex: Integer): String
-// body_size: 124
-// callers (0): (none)
-// callees (5): FUN_00405424, FUN_00405780, FUN_00737498, FUN_007384ac, GetDMScriptRoot
-// ====================================================================== //
+// --- UserGetProfileFileNameByIndex  @006c80bc  body=124  c=0/5 ---
+//   callees: FUN_00405424, FUN_00405780, FUN_00737498, FUN_007384ac, GetDMScriptRoot
 
 
 /* DWS-native: function UserGetProfileFileNameByIndex(aindex: Integer): String */
@@ -992,14 +800,8 @@ char * __stdcall UserGetProfileFileNameByIndex(int aindex)
 }
 
 
-// ====================================================================== //
-// addr:      006c807c
-// name:      UserGetProfileName
-// signature: DWS-native: function UserGetProfileName: String
-// body_size: 32
-// callers (0): (none)
-// callees (2): FUN_00405454, GetDMScriptRoot
-// ====================================================================== //
+// --- UserGetProfileName  @006c807c  body=32  c=0/2 ---
+//   callees: FUN_00405454, GetDMScriptRoot
 
 
 /* DWS-native: function UserGetProfileName: String */
@@ -1018,14 +820,8 @@ char * __stdcall UserGetProfileName(void)
 }
 
 
-// ====================================================================== //
-// addr:      006c809c
-// name:      UserGetProfileNameByIndex
-// signature: DWS-native: function UserGetProfileNameByIndex(aindex: Integer): String
-// body_size: 32
-// callers (0): (none)
-// callees (2): FUN_007384ac, GetDMScriptRoot
-// ====================================================================== //
+// --- UserGetProfileNameByIndex  @006c809c  body=32  c=0/2 ---
+//   callees: FUN_007384ac, GetDMScriptRoot
 
 
 /* DWS-native: function UserGetProfileNameByIndex(aindex: Integer): String */
@@ -1044,14 +840,8 @@ char * __stdcall UserGetProfileNameByIndex(int aindex)
 }
 
 
-// ====================================================================== //
-// addr:      006c82d0
-// name:      UserGetProfileReplayByIndex
-// signature: DWS-native: function UserGetProfileReplayByIndex(aindex: Integer): String
-// body_size: 32
-// callers (0): (none)
-// callees (2): FUN_00737d78, GetDMScriptRoot
-// ====================================================================== //
+// --- UserGetProfileReplayByIndex  @006c82d0  body=32  c=0/2 ---
+//   callees: FUN_00737d78, GetDMScriptRoot
 
 
 /* DWS-native: function UserGetProfileReplayByIndex(aindex: Integer): String */
@@ -1070,14 +860,8 @@ char * __stdcall UserGetProfileReplayByIndex(int aindex)
 }
 
 
-// ====================================================================== //
-// addr:      006c835c
-// name:      UserGetProfileReplayDateByIndex
-// signature: DWS-native: function UserGetProfileReplayDateByIndex(aindex: Integer): String
-// body_size: 122
-// callers (0): (none)
-// callees (7): FUN_00405424, FUN_0040ce48, FUN_0040d560, FUN_0040fc98, FUN_00737d78, FUN_00738834, GetDMScriptRoot
-// ====================================================================== //
+// --- UserGetProfileReplayDateByIndex  @006c835c  body=122  c=0/7 ---
+//   callees: FUN_00405424, FUN_0040ce48, FUN_0040d560, FUN_0040fc98, FUN_00737d78, FUN_00738834, GetDMScriptRoot
 
 
 /* DWS-native: function UserGetProfileReplayDateByIndex(aindex: Integer): String */
@@ -1119,14 +903,8 @@ char * __stdcall UserGetProfileReplayDateByIndex(int aindex)
 }
 
 
-// ====================================================================== //
-// addr:      006c82f0
-// name:      UserGetProfileReplayFilePathByIndex
-// signature: DWS-native: function UserGetProfileReplayFilePathByIndex(aindex: Integer): String
-// body_size: 93
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_00737d78, FUN_00738834, GetDMScriptRoot
-// ====================================================================== //
+// --- UserGetProfileReplayFilePathByIndex  @006c82f0  body=93  c=0/4 ---
+//   callees: FUN_00405400, FUN_00737d78, FUN_00738834, GetDMScriptRoot
 
 
 /* DWS-native: function UserGetProfileReplayFilePathByIndex(aindex: Integer): String */
@@ -1164,14 +942,8 @@ char * __stdcall UserGetProfileReplayFilePathByIndex(int aindex)
 }
 
 
-// ====================================================================== //
-// addr:      006c82bc
-// name:      UserGetProfileReplaysCount
-// signature: DWS-native: function UserGetProfileReplaysCount: Integer
-// body_size: 20
-// callers (0): (none)
-// callees (2): FUN_00737cc0, GetDMScriptRoot
-// ====================================================================== //
+// --- UserGetProfileReplaysCount  @006c82bc  body=20  c=0/2 ---
+//   callees: FUN_00737cc0, GetDMScriptRoot
 
 
 /* DWS-native: function UserGetProfileReplaysCount: Integer */
@@ -1187,14 +959,8 @@ int __stdcall UserGetProfileReplaysCount(void)
 }
 
 
-// ====================================================================== //
-// addr:      006c8190
-// name:      UserGetProfileSaveByIndex
-// signature: DWS-native: function UserGetProfileSaveByIndex(aindex: Integer): String
-// body_size: 32
-// callers (0): (none)
-// callees (2): FUN_00737fb8, GetDMScriptRoot
-// ====================================================================== //
+// --- UserGetProfileSaveByIndex  @006c8190  body=32  c=0/2 ---
+//   callees: FUN_00737fb8, GetDMScriptRoot
 
 
 /* DWS-native: function UserGetProfileSaveByIndex(aindex: Integer): String */
@@ -1213,14 +979,8 @@ char * __stdcall UserGetProfileSaveByIndex(int aindex)
 }
 
 
-// ====================================================================== //
-// addr:      006c821c
-// name:      UserGetProfileSaveDateByIndex
-// signature: DWS-native: function UserGetProfileSaveDateByIndex(aindex: Integer): String
-// body_size: 122
-// callers (0): (none)
-// callees (7): FUN_00405424, FUN_0040ce48, FUN_0040d560, FUN_0040fc98, FUN_00737fb8, FUN_00738764, GetDMScriptRoot
-// ====================================================================== //
+// --- UserGetProfileSaveDateByIndex  @006c821c  body=122  c=0/7 ---
+//   callees: FUN_00405424, FUN_0040ce48, FUN_0040d560, FUN_0040fc98, FUN_00737fb8, FUN_00738764, GetDMScriptRoot
 
 
 /* DWS-native: function UserGetProfileSaveDateByIndex(aindex: Integer): String */
@@ -1262,14 +1022,8 @@ char * __stdcall UserGetProfileSaveDateByIndex(int aindex)
 }
 
 
-// ====================================================================== //
-// addr:      006c81b0
-// name:      UserGetProfileSaveFilePathByIndex
-// signature: DWS-native: function UserGetProfileSaveFilePathByIndex(aindex: Integer): String
-// body_size: 93
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_00737fb8, FUN_00738764, GetDMScriptRoot
-// ====================================================================== //
+// --- UserGetProfileSaveFilePathByIndex  @006c81b0  body=93  c=0/4 ---
+//   callees: FUN_00405400, FUN_00737fb8, FUN_00738764, GetDMScriptRoot
 
 
 /* DWS-native: function UserGetProfileSaveFilePathByIndex(aindex: Integer): String */
@@ -1307,14 +1061,8 @@ char * __stdcall UserGetProfileSaveFilePathByIndex(int aindex)
 }
 
 
-// ====================================================================== //
-// addr:      006c817c
-// name:      UserGetProfileSavesCount
-// signature: DWS-native: function UserGetProfileSavesCount: Integer
-// body_size: 20
-// callers (0): (none)
-// callees (2): FUN_00738128, GetDMScriptRoot
-// ====================================================================== //
+// --- UserGetProfileSavesCount  @006c817c  body=20  c=0/2 ---
+//   callees: FUN_00738128, GetDMScriptRoot
 
 
 /* DWS-native: function UserGetProfileSavesCount: Integer */
@@ -1330,14 +1078,8 @@ int __stdcall UserGetProfileSavesCount(void)
 }
 
 
-// ====================================================================== //
-// addr:      006c8168
-// name:      UserGetProfilesCount
-// signature: DWS-native: function UserGetProfilesCount: Integer
-// body_size: 20
-// callers (0): (none)
-// callees (2): FUN_00738538, GetDMScriptRoot
-// ====================================================================== //
+// --- UserGetProfilesCount  @006c8168  body=20  c=0/2 ---
+//   callees: FUN_00738538, GetDMScriptRoot
 
 
 /* DWS-native: function UserGetProfilesCount: Integer */
@@ -1353,14 +1095,8 @@ int __stdcall UserGetProfilesCount(void)
 }
 
 
-// ====================================================================== //
-// addr:      006c805c
-// name:      UserProfileCustomIndex
-// signature: DWS-native: function UserProfileCustomIndex(const aname: String): Integer
-// body_size: 29
-// callers (0): (none)
-// callees (2): FUN_00737e48, GetDMScriptRoot
-// ====================================================================== //
+// --- UserProfileCustomIndex  @006c805c  body=29  c=0/2 ---
+//   callees: FUN_00737e48, GetDMScriptRoot
 
 
 /* DWS-native: function UserProfileCustomIndex(const aname: String): Integer */
@@ -1376,14 +1112,8 @@ int __stdcall UserProfileCustomIndex(char *aname)
 }
 
 
-// ====================================================================== //
-// addr:      006c7fdc
-// name:      UserProfileDeleteCustom
-// signature: DWS-native: procedure UserProfileDeleteCustom(const aname: String)
-// body_size: 101
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_0040cfe0, FUN_00738908, GetDMScriptRoot
-// ====================================================================== //
+// --- UserProfileDeleteCustom  @006c7fdc  body=101  c=0/4 ---
+//   callees: FUN_00405400, FUN_0040cfe0, FUN_00738908, GetDMScriptRoot
 
 
 /* DWS-native: procedure UserProfileDeleteCustom(const aname: String) */
@@ -1424,14 +1154,8 @@ void __stdcall UserProfileDeleteCustom(char *aname)
 }
 
 
-// ====================================================================== //
-// addr:      006c7b08
-// name:      UserProfileDeleteMap
-// signature: DWS-native: procedure UserProfileDeleteMap(const aname: String)
-// body_size: 101
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_0040cfe0, FUN_00738764, GetDMScriptRoot
-// ====================================================================== //
+// --- UserProfileDeleteMap  @006c7b08  body=101  c=0/4 ---
+//   callees: FUN_00405400, FUN_0040cfe0, FUN_00738764, GetDMScriptRoot
 
 
 /* DWS-native: procedure UserProfileDeleteMap(const aname: String) */
@@ -1472,14 +1196,8 @@ void __stdcall UserProfileDeleteMap(char *aname)
 }
 
 
-// ====================================================================== //
-// addr:      006c7d00
-// name:      UserProfileDeleteReplay
-// signature: DWS-native: procedure UserProfileDeleteReplay(const aname: String)
-// body_size: 101
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_0040cfe0, FUN_00738834, GetDMScriptRoot
-// ====================================================================== //
+// --- UserProfileDeleteReplay  @006c7d00  body=101  c=0/4 ---
+//   callees: FUN_00405400, FUN_0040cfe0, FUN_00738834, GetDMScriptRoot
 
 
 /* DWS-native: procedure UserProfileDeleteReplay(const aname: String) */
@@ -1520,14 +1238,8 @@ void __stdcall UserProfileDeleteReplay(char *aname)
 }
 
 
-// ====================================================================== //
-// addr:      006c7da0
-// name:      UserProfileLoadCustom
-// signature: DWS-native: procedure UserProfileLoadCustom(const aname: String)
-// body_size: 104
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_00405454, FUN_00738908, GetDMScriptRoot
-// ====================================================================== //
+// --- UserProfileLoadCustom  @006c7da0  body=104  c=0/4 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_00738908, GetDMScriptRoot
 
 
 /* DWS-native: procedure UserProfileLoadCustom(const aname: String) */
@@ -1565,14 +1277,8 @@ void __stdcall UserProfileLoadCustom(char *aname)
 }
 
 
-// ====================================================================== //
-// addr:      006c78cc
-// name:      UserProfileLoadMap
-// signature: DWS-native: procedure UserProfileLoadMap(const aname: String)
-// body_size: 104
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_00405454, FUN_00738764, GetDMScriptRoot
-// ====================================================================== //
+// --- UserProfileLoadMap  @006c78cc  body=104  c=0/4 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_00738764, GetDMScriptRoot
 
 
 /* DWS-native: procedure UserProfileLoadMap(const aname: String) */
@@ -1610,14 +1316,8 @@ void __stdcall UserProfileLoadMap(char *aname)
 }
 
 
-// ====================================================================== //
-// addr:      006c7ba8
-// name:      UserProfileLoadReplay
-// signature: DWS-native: procedure UserProfileLoadReplay(const aname: String)
-// body_size: 104
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_00405454, FUN_00738834, GetDMScriptRoot
-// ====================================================================== //
+// --- UserProfileLoadReplay  @006c7ba8  body=104  c=0/4 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_00738834, GetDMScriptRoot
 
 
 /* DWS-native: procedure UserProfileLoadReplay(const aname: String) */
@@ -1655,14 +1355,8 @@ void __stdcall UserProfileLoadReplay(char *aname)
 }
 
 
-// ====================================================================== //
-// addr:      006c8564
-// name:      UserProfileRefreshCustomsList
-// signature: DWS-native: procedure UserProfileRefreshCustomsList
-// body_size: 20
-// callers (0): (none)
-// callees (2): FUN_00738390, GetDMScriptRoot
-// ====================================================================== //
+// --- UserProfileRefreshCustomsList  @006c8564  body=20  c=0/2 ---
+//   callees: FUN_00738390, GetDMScriptRoot
 
 
 /* DWS-native: procedure UserProfileRefreshCustomsList */
@@ -1678,14 +1372,8 @@ void __stdcall UserProfileRefreshCustomsList(void)
 }
 
 
-// ====================================================================== //
-// addr:      006c8578
-// name:      UserProfileRefreshProfilesList
-// signature: DWS-native: procedure UserProfileRefreshProfilesList
-// body_size: 20
-// callers (0): (none)
-// callees (2): FUN_00738544, GetDMScriptRoot
-// ====================================================================== //
+// --- UserProfileRefreshProfilesList  @006c8578  body=20  c=0/2 ---
+//   callees: FUN_00738544, GetDMScriptRoot
 
 
 /* DWS-native: procedure UserProfileRefreshProfilesList */
@@ -1701,14 +1389,8 @@ void __stdcall UserProfileRefreshProfilesList(void)
 }
 
 
-// ====================================================================== //
-// addr:      006c8550
-// name:      UserProfileRefreshReplaysList
-// signature: DWS-native: procedure UserProfileRefreshReplaysList
-// body_size: 20
-// callers (0): (none)
-// callees (2): FUN_00738260, GetDMScriptRoot
-// ====================================================================== //
+// --- UserProfileRefreshReplaysList  @006c8550  body=20  c=0/2 ---
+//   callees: FUN_00738260, GetDMScriptRoot
 
 
 /* DWS-native: procedure UserProfileRefreshReplaysList */
@@ -1724,14 +1406,8 @@ void __stdcall UserProfileRefreshReplaysList(void)
 }
 
 
-// ====================================================================== //
-// addr:      006c853c
-// name:      UserProfileRefreshSavesList
-// signature: DWS-native: procedure UserProfileRefreshSavesList
-// body_size: 20
-// callers (0): (none)
-// callees (2): FUN_00738134, GetDMScriptRoot
-// ====================================================================== //
+// --- UserProfileRefreshSavesList  @006c853c  body=20  c=0/2 ---
+//   callees: FUN_00738134, GetDMScriptRoot
 
 
 /* DWS-native: procedure UserProfileRefreshSavesList */
@@ -1747,14 +1423,8 @@ void __stdcall UserProfileRefreshSavesList(void)
 }
 
 
-// ====================================================================== //
-// addr:      006c7d80
-// name:      UserProfileReplayIndex
-// signature: DWS-native: function UserProfileReplayIndex(const aname: String): Integer
-// body_size: 29
-// callers (0): (none)
-// callees (2): FUN_00737ccc, GetDMScriptRoot
-// ====================================================================== //
+// --- UserProfileReplayIndex  @006c7d80  body=29  c=0/2 ---
+//   callees: FUN_00737ccc, GetDMScriptRoot
 
 
 /* DWS-native: function UserProfileReplayIndex(const aname: String): Integer */
@@ -1770,14 +1440,8 @@ int __stdcall UserProfileReplayIndex(char *aname)
 }
 
 
-// ====================================================================== //
-// addr:      006c7e14
-// name:      UserProfileSaveCustom
-// signature: DWS-native: procedure UserProfileSaveCustom(const aname: String)
-// body_size: 199
-// callers (0): (none)
-// callees (8): FUN_00405424, FUN_0040d0a4, FUN_004c322c, FUN_0071228c, FUN_00712e88, FUN_00738390, FUN_00738908, GetDMScriptRoot
-// ====================================================================== //
+// --- UserProfileSaveCustom  @006c7e14  body=199  c=0/8 ---
+//   callees: FUN_00405424, FUN_0040d0a4, FUN_004c322c, FUN_0071228c, FUN_00712e88, FUN_00738390, FUN_00738908, GetDMScriptRoot
 
 
 /* DWS-native: procedure UserProfileSaveCustom(const aname: String) */
@@ -1833,14 +1497,8 @@ void __stdcall UserProfileSaveCustom(char *aname)
 }
 
 
-// ====================================================================== //
-// addr:      006c7ef8
-// name:      UserProfileSaveCustomExt
-// signature: DWS-native: procedure UserProfileSaveCustomExt(const filename: String; hidegui: Boolean)
-// body_size: 200
-// callers (0): (none)
-// callees (8): FUN_00405424, FUN_0040d0a4, FUN_004c322c, FUN_0071228c, FUN_00712e88, FUN_00738390, FUN_00738908, GetDMScriptRoot
-// ====================================================================== //
+// --- UserProfileSaveCustomExt  @006c7ef8  body=200  c=0/8 ---
+//   callees: FUN_00405424, FUN_0040d0a4, FUN_004c322c, FUN_0071228c, FUN_00712e88, FUN_00738390, FUN_00738908, GetDMScriptRoot
 
 
 /* DWS-native: procedure UserProfileSaveCustomExt(const filename: String; hidegui: Boolean) */
@@ -1896,14 +1554,8 @@ void __stdcall UserProfileSaveCustomExt(char *filename,bool hidegui)
 }
 
 
-// ====================================================================== //
-// addr:      006c7940
-// name:      UserProfileSaveMap
-// signature: DWS-native: procedure UserProfileSaveMap(const aname: String)
-// body_size: 199
-// callers (0): (none)
-// callees (8): FUN_00405424, FUN_0040d0a4, FUN_004c322c, FUN_0071228c, FUN_00712e88, FUN_00738134, FUN_00738764, GetDMScriptRoot
-// ====================================================================== //
+// --- UserProfileSaveMap  @006c7940  body=199  c=0/8 ---
+//   callees: FUN_00405424, FUN_0040d0a4, FUN_004c322c, FUN_0071228c, FUN_00712e88, FUN_00738134, FUN_00738764, GetDMScriptRoot
 
 
 /* DWS-native: procedure UserProfileSaveMap(const aname: String) */
@@ -1959,14 +1611,8 @@ void __stdcall UserProfileSaveMap(char *aname)
 }
 
 
-// ====================================================================== //
-// addr:      006c7a24
-// name:      UserProfileSaveMapExt
-// signature: DWS-native: procedure UserProfileSaveMapExt(const filename: String; const hidegui: Boolean)
-// body_size: 200
-// callers (0): (none)
-// callees (8): FUN_00405424, FUN_0040d0a4, FUN_004c322c, FUN_0071228c, FUN_00712e88, FUN_00738134, FUN_00738764, GetDMScriptRoot
-// ====================================================================== //
+// --- UserProfileSaveMapExt  @006c7a24  body=200  c=0/8 ---
+//   callees: FUN_00405424, FUN_0040d0a4, FUN_004c322c, FUN_0071228c, FUN_00712e88, FUN_00738134, FUN_00738764, GetDMScriptRoot
 
 
 /* DWS-native: procedure UserProfileSaveMapExt(const filename: String; const hidegui: Boolean) */
@@ -2022,14 +1668,8 @@ void __stdcall UserProfileSaveMapExt(char *filename,bool hidegui)
 }
 
 
-// ====================================================================== //
-// addr:      006c7b88
-// name:      UserProfileSaveMapIndex
-// signature: DWS-native: function UserProfileSaveMapIndex(const aname: String): Integer
-// body_size: 29
-// callers (0): (none)
-// callees (2): FUN_0073807c, GetDMScriptRoot
-// ====================================================================== //
+// --- UserProfileSaveMapIndex  @006c7b88  body=29  c=0/2 ---
+//   callees: FUN_0073807c, GetDMScriptRoot
 
 
 /* DWS-native: function UserProfileSaveMapIndex(const aname: String): Integer */
@@ -2045,14 +1685,8 @@ int __stdcall UserProfileSaveMapIndex(char *aname)
 }
 
 
-// ====================================================================== //
-// addr:      006c7c1c
-// name:      UserProfileSaveReplay
-// signature: DWS-native: procedure UserProfileSaveReplay(const aname: String; const sorignmap: String)
-// body_size: 202
-// callers (0): (none)
-// callees (8): FUN_00405424, FUN_0040d0a4, FUN_004c322c, FUN_00712e88, FUN_007145d4, FUN_00738260, FUN_00738834, GetDMScriptRoot
-// ====================================================================== //
+// --- UserProfileSaveReplay  @006c7c1c  body=202  c=0/8 ---
+//   callees: FUN_00405424, FUN_0040d0a4, FUN_004c322c, FUN_00712e88, FUN_007145d4, FUN_00738260, FUN_00738834, GetDMScriptRoot
 
 
 /* DWS-native: procedure UserProfileSaveReplay(const aname: String; const sorignmap: String) */
@@ -2108,14 +1742,8 @@ void __stdcall UserProfileSaveReplay(char *aname,char *sorignmap)
 }
 
 
-// ====================================================================== //
-// addr:      006c7798
-// name:      UserRenameProfile
-// signature: DWS-native: function UserRenameProfile(const aname: String): Boolean
-// body_size: 63
-// callers (0): (none)
-// callees (2): FUN_00737844, GetDMScriptRoot
-// ====================================================================== //
+// --- UserRenameProfile  @006c7798  body=63  c=0/2 ---
+//   callees: FUN_00737844, GetDMScriptRoot
 
 
 /* DWS-native: function UserRenameProfile(const aname: String): Boolean */
@@ -2141,14 +1769,8 @@ bool __stdcall UserRenameProfile(char *aname)
 }
 
 
-// ====================================================================== //
-// addr:      006c7830
-// name:      UserSaveProfile
-// signature: DWS-native: function UserSaveProfile: Boolean
-// body_size: 62
-// callers (0): (none)
-// callees (2): FUN_007375ec, GetDMScriptRoot
-// ====================================================================== //
+// --- UserSaveProfile  @006c7830  body=62  c=0/2 ---
+//   callees: FUN_007375ec, GetDMScriptRoot
 
 
 /* DWS-native: function UserSaveProfile: Boolean */
@@ -2173,14 +1795,8 @@ bool __stdcall UserSaveProfile(void)
 }
 
 
-// ====================================================================== //
-// addr:      006c787c
-// name:      UserSaveProfileExt
-// signature: DWS-native: function UserSaveProfileExt(const engine, data: boolean): Boolean
-// body_size: 66
-// callers (0): (none)
-// callees (2): FUN_007375ec, GetDMScriptRoot
-// ====================================================================== //
+// --- UserSaveProfileExt  @006c787c  body=66  c=0/2 ---
+//   callees: FUN_007375ec, GetDMScriptRoot
 
 
 /* DWS-native: function UserSaveProfileExt(const engine, data: boolean): Boolean */
@@ -2205,14 +1821,8 @@ bool __stdcall UserSaveProfileExt(bool engine,bool data)
 }
 
 
-// ====================================================================== //
-// addr:      006c774c
-// name:      UserSelectProfile
-// signature: DWS-native: function UserSelectProfile(const aname: String): Boolean
-// body_size: 63
-// callers (0): (none)
-// callees (2): FUN_0073791c, GetDMScriptRoot
-// ====================================================================== //
+// --- UserSelectProfile  @006c774c  body=63  c=0/2 ---
+//   callees: FUN_0073791c, GetDMScriptRoot
 
 
 /* DWS-native: function UserSelectProfile(const aname: String): Boolean */
@@ -2238,14 +1848,8 @@ bool __stdcall UserSelectProfile(char *aname)
 }
 
 
-// ====================================================================== //
-// addr:      006ab7b0
-// name:      UserStretchGroupsCopyToTemporary
-// signature: DWS-native: procedure UserStretchGroupsCopyToTemporary()
-// body_size: 23
-// callers (0): (none)
-// callees (2): FUN_0079b074, GetDMScriptRoot
-// ====================================================================== //
+// --- UserStretchGroupsCopyToTemporary  @006ab7b0  body=23  c=0/2 ---
+//   callees: FUN_0079b074, GetDMScriptRoot
 
 
 /* DWS-native: procedure UserStretchGroupsCopyToTemporary() */

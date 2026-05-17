@@ -4,34 +4,28 @@
 // =============================================================== //
 //
 // Table of contents:
-//   GetTerrainBordersEnabled                                     @ 006af8fc  body=26, callers=0
-//   GetTerrainBordersStep                                        @ 006af864  body=34, callers=0
-//   GetTerrainBordersVisible                                     @ 006b3910  body=23, callers=0
-//   GetTerrainColorData                                          @ 006b3484  body=339, callers=0
-//   GetTerrainColorMode                                          @ 006b3428  body=41, callers=0
-//   GetTerrainRayCastPrecison                                    @ 006b39f4  body=28, callers=0
-//   GetTerrainVisible                                            @ 006b39bc  body=23, callers=0
-//   SetTerrainBordersEnabled                                     @ 006af8d8  body=34, callers=0
-//   SetTerrainBordersStep                                        @ 006af840  body=34, callers=0
-//   SetTerrainBordersVisible                                     @ 006b38ec  body=34, callers=0
-//   SetTerrainColorData                                          @ 006b35d8  body=327, callers=0
-//   SetTerrainColorMode                                          @ 006b3454  body=45, callers=0
-//   SetTerrainRayCastPrecison                                    @ 006b39d4  body=29, callers=0
-//   SetTerrainVisible                                            @ 006b3928  body=146, callers=0
-//   TerrainBordersNormalize                                      @ 006af8bc  body=25, callers=0
-//   TerrainBordersSmooth                                         @ 006af888  body=49, callers=0
-//   TerrainUpdate                                                @ 006b3720  body=138, callers=0
+//   GetTerrainBordersEnabled                                     @ 006af8fc  body=26, c=0/2
+//   GetTerrainBordersStep                                        @ 006af864  body=34, c=0/2
+//   GetTerrainBordersVisible                                     @ 006b3910  body=23, c=0/2
+//   GetTerrainColorData                                          @ 006b3484  body=339, c=0/4
+//   GetTerrainColorMode                                          @ 006b3428  body=41, c=0/2
+//   GetTerrainRayCastPrecison                                    @ 006b39f4  body=28, c=0/2
+//   GetTerrainVisible                                            @ 006b39bc  body=23, c=0/2
+//   SetTerrainBordersEnabled                                     @ 006af8d8  body=34, c=0/3
+//   SetTerrainBordersStep                                        @ 006af840  body=34, c=0/3
+//   SetTerrainBordersVisible                                     @ 006b38ec  body=34, c=0/2
+//   SetTerrainColorData                                          @ 006b35d8  body=327, c=0/5
+//   SetTerrainColorMode                                          @ 006b3454  body=45, c=0/3
+//   SetTerrainRayCastPrecison                                    @ 006b39d4  body=29, c=0/2
+//   SetTerrainVisible                                            @ 006b3928  body=146, c=0/2
+//   TerrainBordersNormalize                                      @ 006af8bc  body=25, c=0/3
+//   TerrainBordersSmooth                                         @ 006af888  body=49, c=0/4
+//   TerrainUpdate                                                @ 006b3720  body=138, c=0/4
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      006af8fc
-// name:      GetTerrainBordersEnabled
-// signature: DWS-native: function GetTerrainBordersEnabled: Boolean
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_007101f8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetTerrainBordersEnabled  @006af8fc  body=26  c=0/2 ---
+//   callees: FUN_007101f8, GetDMScriptRoot
 
 
 /* DWS-native: function GetTerrainBordersEnabled: Boolean */
@@ -47,14 +41,8 @@ bool __stdcall GetTerrainBordersEnabled(void)
 }
 
 
-// ====================================================================== //
-// addr:      006af864
-// name:      GetTerrainBordersStep
-// signature: DWS-native: function GetTerrainBordersStep: Float
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_007101f8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetTerrainBordersStep  @006af864  body=34  c=0/2 ---
+//   callees: FUN_007101f8, GetDMScriptRoot
 
 
 /* DWS-native: function GetTerrainBordersStep: Float */
@@ -70,14 +58,8 @@ float __stdcall GetTerrainBordersStep(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b3910
-// name:      GetTerrainBordersVisible
-// signature: DWS-native: function GetTerrainBordersVisible: Boolean
-// body_size: 23
-// callers (0): (none)
-// callees (2): FUN_007101f8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetTerrainBordersVisible  @006b3910  body=23  c=0/2 ---
+//   callees: FUN_007101f8, GetDMScriptRoot
 
 
 /* DWS-native: function GetTerrainBordersVisible: Boolean */
@@ -93,14 +75,8 @@ bool __stdcall GetTerrainBordersVisible(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b3484
-// name:      GetTerrainColorData
-// signature: DWS-native: procedure GetTerrainColorData(const x, y: Integer; var r: Float; var g: Float; var b: Float; var a: Float)
-// body_size: 339
-// callers (0): (none)
-// callees (4): FUN_004a6b30, FUN_007101f8, FUN_0082ebc0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetTerrainColorData  @006b3484  body=339  c=0/4 ---
+//   callees: FUN_004a6b30, FUN_007101f8, FUN_0082ebc0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetTerrainColorData(const x, y: Integer; var r: Float; var g: Float; var b:
@@ -157,14 +133,8 @@ void __stdcall GetTerrainColorData(int x,int y,float *r,float *g,float *b,float 
 }
 
 
-// ====================================================================== //
-// addr:      006b3428
-// name:      GetTerrainColorMode
-// signature: DWS-native: function GetTerrainColorMode: Integer
-// body_size: 41
-// callers (0): (none)
-// callees (2): FUN_007101f8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetTerrainColorMode  @006b3428  body=41  c=0/2 ---
+//   callees: FUN_007101f8, GetDMScriptRoot
 
 
 /* DWS-native: function GetTerrainColorMode: Integer */
@@ -184,14 +154,8 @@ int __stdcall GetTerrainColorMode(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b39f4
-// name:      GetTerrainRayCastPrecison
-// signature: DWS-native: function GetTerrainRayCastPrecison: Float
-// body_size: 28
-// callers (0): (none)
-// callees (2): FUN_007101f8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetTerrainRayCastPrecison  @006b39f4  body=28  c=0/2 ---
+//   callees: FUN_007101f8, GetDMScriptRoot
 
 
 /* DWS-native: function GetTerrainRayCastPrecison: Float */
@@ -207,14 +171,8 @@ float __stdcall GetTerrainRayCastPrecison(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b39bc
-// name:      GetTerrainVisible
-// signature: DWS-native: function GetTerrainVisible: Boolean
-// body_size: 23
-// callers (0): (none)
-// callees (2): FUN_007101f8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetTerrainVisible  @006b39bc  body=23  c=0/2 ---
+//   callees: FUN_007101f8, GetDMScriptRoot
 
 
 /* DWS-native: function GetTerrainVisible: Boolean */
@@ -230,14 +188,8 @@ bool __stdcall GetTerrainVisible(void)
 }
 
 
-// ====================================================================== //
-// addr:      006af8d8
-// name:      SetTerrainBordersEnabled
-// signature: DWS-native: procedure SetTerrainBordersEnabled(enabled: Boolean)
-// body_size: 34
-// callers (0): (none)
-// callees (3): FUN_007101f8, FUN_007790e4, GetDMScriptRoot
-// ====================================================================== //
+// --- SetTerrainBordersEnabled  @006af8d8  body=34  c=0/3 ---
+//   callees: FUN_007101f8, FUN_007790e4, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetTerrainBordersEnabled(enabled: Boolean) */
@@ -254,14 +206,8 @@ void __stdcall SetTerrainBordersEnabled(bool enabled)
 }
 
 
-// ====================================================================== //
-// addr:      006af840
-// name:      SetTerrainBordersStep
-// signature: DWS-native: procedure SetTerrainBordersStep(step: Float)
-// body_size: 34
-// callers (0): (none)
-// callees (3): FUN_007101f8, FUN_007790bc, GetDMScriptRoot
-// ====================================================================== //
+// --- SetTerrainBordersStep  @006af840  body=34  c=0/3 ---
+//   callees: FUN_007101f8, FUN_007790bc, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetTerrainBordersStep(step: Float) */
@@ -282,14 +228,8 @@ void __stdcall SetTerrainBordersStep(float step)
 }
 
 
-// ====================================================================== //
-// addr:      006b38ec
-// name:      SetTerrainBordersVisible
-// signature: DWS-native: procedure SetTerrainBordersVisible(const val: Boolean)
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_007101f8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetTerrainBordersVisible  @006b38ec  body=34  c=0/2 ---
+//   callees: FUN_007101f8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetTerrainBordersVisible(const val: Boolean) */
@@ -306,14 +246,8 @@ void __stdcall SetTerrainBordersVisible(bool val)
 }
 
 
-// ====================================================================== //
-// addr:      006b35d8
-// name:      SetTerrainColorData
-// signature: DWS-native: procedure SetTerrainColorData(const x, y: Integer; const r, g, b, a: Float)
-// body_size: 327
-// callers (0): (none)
-// callees (5): FUN_004a225c, FUN_004a6b30, FUN_007101f8, FUN_0082ec0c, GetDMScriptRoot
-// ====================================================================== //
+// --- SetTerrainColorData  @006b35d8  body=327  c=0/5 ---
+//   callees: FUN_004a225c, FUN_004a6b30, FUN_007101f8, FUN_0082ec0c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetTerrainColorData(const x, y: Integer; const r, g, b, a: Float) */
@@ -363,14 +297,8 @@ void __stdcall SetTerrainColorData(int x,int y,float r,float g,float b,float a)
 }
 
 
-// ====================================================================== //
-// addr:      006b3454
-// name:      SetTerrainColorMode
-// signature: DWS-native: procedure SetTerrainColorMode(const mode: Integer)
-// body_size: 45
-// callers (0): (none)
-// callees (3): FUN_007101f8, FUN_00818690, GetDMScriptRoot
-// ====================================================================== //
+// --- SetTerrainColorMode  @006b3454  body=45  c=0/3 ---
+//   callees: FUN_007101f8, FUN_00818690, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetTerrainColorMode(const mode: Integer) */
@@ -390,14 +318,8 @@ void __stdcall SetTerrainColorMode(int mode)
 }
 
 
-// ====================================================================== //
-// addr:      006b39d4
-// name:      SetTerrainRayCastPrecison
-// signature: DWS-native: procedure SetTerrainRayCastPrecison(const val: Float)
-// body_size: 29
-// callers (0): (none)
-// callees (2): FUN_007101f8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetTerrainRayCastPrecison  @006b39d4  body=29  c=0/2 ---
+//   callees: FUN_007101f8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetTerrainRayCastPrecison(const val: Float) */
@@ -414,14 +336,8 @@ void __stdcall SetTerrainRayCastPrecison(float val)
 }
 
 
-// ====================================================================== //
-// addr:      006b3928
-// name:      SetTerrainVisible
-// signature: DWS-native: procedure SetTerrainVisible(const val: Boolean)
-// body_size: 146
-// callers (0): (none)
-// callees (2): FUN_007101f8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetTerrainVisible  @006b3928  body=146  c=0/2 ---
+//   callees: FUN_007101f8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetTerrainVisible(const val: Boolean) */
@@ -454,14 +370,8 @@ void __stdcall SetTerrainVisible(bool val)
 }
 
 
-// ====================================================================== //
-// addr:      006af8bc
-// name:      TerrainBordersNormalize
-// signature: DWS-native: procedure TerrainBordersNormalize
-// body_size: 25
-// callers (0): (none)
-// callees (3): FUN_007101f8, FUN_007893c8, GetDMScriptRoot
-// ====================================================================== //
+// --- TerrainBordersNormalize  @006af8bc  body=25  c=0/3 ---
+//   callees: FUN_007101f8, FUN_007893c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure TerrainBordersNormalize */
@@ -478,14 +388,8 @@ void __stdcall TerrainBordersNormalize(void)
 }
 
 
-// ====================================================================== //
-// addr:      006af888
-// name:      TerrainBordersSmooth
-// signature: DWS-native: procedure TerrainBordersSmooth
-// body_size: 49
-// callers (0): (none)
-// callees (4): FUN_007101f8, FUN_0077aa2c, FUN_0077b6e4, GetDMScriptRoot
-// ====================================================================== //
+// --- TerrainBordersSmooth  @006af888  body=49  c=0/4 ---
+//   callees: FUN_007101f8, FUN_0077aa2c, FUN_0077b6e4, GetDMScriptRoot
 
 
 /* DWS-native: procedure TerrainBordersSmooth */
@@ -505,14 +409,8 @@ void __stdcall TerrainBordersSmooth(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b3720
-// name:      TerrainUpdate
-// signature: DWS-native: procedure TerrainUpdate(const terrainupdate, horizontexture: Boolean)
-// body_size: 138
-// callers (0): (none)
-// callees (4): FUN_007101f0, FUN_00778268, FUN_0080d024, GetDMScriptRoot
-// ====================================================================== //
+// --- TerrainUpdate  @006b3720  body=138  c=0/4 ---
+//   callees: FUN_007101f0, FUN_00778268, FUN_0080d024, GetDMScriptRoot
 
 
 /* DWS-native: procedure TerrainUpdate(const terrainupdate, horizontexture: Boolean) */

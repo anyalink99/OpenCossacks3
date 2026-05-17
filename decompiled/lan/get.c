@@ -4,37 +4,31 @@
 // =============================================================== //
 //
 // Table of contents:
-//   LanGetClientHostByIndex                                      @ 00685554  body=96, callers=0
-//   LanGetClientIDByIndex                                        @ 00685504  body=79, callers=0
-//   LanGetClientIndexByID                                        @ 00685664  body=72, callers=0
-//   LanGetClientNameByIndex                                      @ 006855b4  body=96, callers=0
-//   LanGetClientPlayerNameByIndex                                @ 006856ac  body=96, callers=0
-//   LanGetClientSpecByIndex                                      @ 00685614  body=79, callers=0
-//   LanGetClientsCount                                           @ 006854dc  body=37, callers=0
-//   LanGetCustErrCode                                            @ 00686510  body=18, callers=0
-//   LanGetCustErrEvent                                           @ 006864e0  body=18, callers=0
-//   LanGetCustErrHandler                                         @ 006864cc  body=18, callers=0
-//   LanGetNoDelayOption                                          @ 0068649c  body=18, callers=0
-//   LanGetOptimizedMinMaxFloat                                   @ 006865a0  body=51, callers=0
-//   LanGetOptimizedMinMaxFloatDef                                @ 006865f0  body=31, callers=0
-//   LanGetOptimizedPackage                                       @ 00686540  body=18, callers=0
-//   LanGetOptimizedPackageDef                                    @ 00686568  body=8, callers=0
-//   LanGetParserID                                               @ 006857b8  body=15, callers=0
-//   LanGetSendDataThreadCount                                    @ 00685bd0  body=23, callers=0
-//   LanGetSendDataThreadEnabled                                  @ 00685c08  body=18, callers=0
-//   LanGetServerInfoToParser                                     @ 00685428  body=143, callers=0
-//   LanGetServersListToParser                                    @ 006841e4  body=106, callers=0
+//   LanGetClientHostByIndex                                      @ 00685554  body=96, c=0/5
+//   LanGetClientIDByIndex                                        @ 00685504  body=79, c=0/3
+//   LanGetClientIndexByID                                        @ 00685664  body=72, c=0/3
+//   LanGetClientNameByIndex                                      @ 006855b4  body=96, c=0/5
+//   LanGetClientPlayerNameByIndex                                @ 006856ac  body=96, c=0/5
+//   LanGetClientSpecByIndex                                      @ 00685614  body=79, c=0/3
+//   LanGetClientsCount                                           @ 006854dc  body=37, c=0/2
+//   LanGetCustErrCode                                            @ 00686510  body=18, c=0/1
+//   LanGetCustErrEvent                                           @ 006864e0  body=18, c=0/1
+//   LanGetCustErrHandler                                         @ 006864cc  body=18, c=0/1
+//   LanGetNoDelayOption                                          @ 0068649c  body=18, c=0/1
+//   LanGetOptimizedMinMaxFloat                                   @ 006865a0  body=51, c=0/1
+//   LanGetOptimizedMinMaxFloatDef                                @ 006865f0  body=31, c=0/0
+//   LanGetOptimizedPackage                                       @ 00686540  body=18, c=0/1
+//   LanGetOptimizedPackageDef                                    @ 00686568  body=8, c=0/0
+//   LanGetParserID                                               @ 006857b8  body=15, c=0/1
+//   LanGetSendDataThreadCount                                    @ 00685bd0  body=23, c=0/2
+//   LanGetSendDataThreadEnabled                                  @ 00685c08  body=18, c=0/1
+//   LanGetServerInfoToParser                                     @ 00685428  body=143, c=0/4
+//   LanGetServersListToParser                                    @ 006841e4  body=106, c=0/6
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      00685554
-// name:      LanGetClientHostByIndex
-// signature: DWS-native: function LanGetClientHostByIndex(aindex: Integer): String
-// body_size: 96
-// callers (0): (none)
-// callees (5): FUN_00405400, FUN_00405454, FUN_005baae0, FUN_005bab34, GetDMScriptRoot
-// ====================================================================== //
+// --- LanGetClientHostByIndex  @00685554  body=96  c=0/5 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_005baae0, FUN_005bab34, GetDMScriptRoot
 
 
 /* DWS-native: function LanGetClientHostByIndex(aindex: Integer): String */
@@ -64,14 +58,8 @@ LAB_006855a7:
 }
 
 
-// ====================================================================== //
-// addr:      00685504
-// name:      LanGetClientIDByIndex
-// signature: DWS-native: function LanGetClientIDByIndex(aindex: Integer): Integer
-// body_size: 79
-// callers (0): (none)
-// callees (3): FUN_005baae0, FUN_005bab34, GetDMScriptRoot
-// ====================================================================== //
+// --- LanGetClientIDByIndex  @00685504  body=79  c=0/3 ---
+//   callees: FUN_005baae0, FUN_005bab34, GetDMScriptRoot
 
 
 /* DWS-native: function LanGetClientIDByIndex(aindex: Integer): Integer */
@@ -98,14 +86,8 @@ int __stdcall LanGetClientIDByIndex(int aindex)
 }
 
 
-// ====================================================================== //
-// addr:      00685664
-// name:      LanGetClientIndexByID
-// signature: DWS-native: function LanGetClientIndexByID(aid: Integer): Integer
-// body_size: 72
-// callers (0): (none)
-// callees (3): FUN_005baae0, FUN_005bab34, GetDMScriptRoot
-// ====================================================================== //
+// --- LanGetClientIndexByID  @00685664  body=72  c=0/3 ---
+//   callees: FUN_005baae0, FUN_005bab34, GetDMScriptRoot
 
 
 /* DWS-native: function LanGetClientIndexByID(aid: Integer): Integer */
@@ -133,14 +115,8 @@ int __stdcall LanGetClientIndexByID(int aid)
 }
 
 
-// ====================================================================== //
-// addr:      006855b4
-// name:      LanGetClientNameByIndex
-// signature: DWS-native: function LanGetClientNameByIndex(aindex: Integer): String
-// body_size: 96
-// callers (0): (none)
-// callees (5): FUN_00405400, FUN_00405454, FUN_005baae0, FUN_005bab34, GetDMScriptRoot
-// ====================================================================== //
+// --- LanGetClientNameByIndex  @006855b4  body=96  c=0/5 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_005baae0, FUN_005bab34, GetDMScriptRoot
 
 
 /* DWS-native: function LanGetClientNameByIndex(aindex: Integer): String */
@@ -170,14 +146,8 @@ LAB_00685607:
 }
 
 
-// ====================================================================== //
-// addr:      006856ac
-// name:      LanGetClientPlayerNameByIndex
-// signature: DWS-native: function LanGetClientPlayerNameByIndex(aindex: Integer): String
-// body_size: 96
-// callers (0): (none)
-// callees (5): FUN_00405400, FUN_00405454, FUN_005baae0, FUN_005bab34, GetDMScriptRoot
-// ====================================================================== //
+// --- LanGetClientPlayerNameByIndex  @006856ac  body=96  c=0/5 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_005baae0, FUN_005bab34, GetDMScriptRoot
 
 
 /* DWS-native: function LanGetClientPlayerNameByIndex(aindex: Integer): String */
@@ -207,14 +177,8 @@ LAB_006856ff:
 }
 
 
-// ====================================================================== //
-// addr:      00685614
-// name:      LanGetClientSpecByIndex
-// signature: DWS-native: function LanGetClientSpecByIndex(aindex: Integer): Boolean
-// body_size: 79
-// callers (0): (none)
-// callees (3): FUN_005baae0, FUN_005bab34, GetDMScriptRoot
-// ====================================================================== //
+// --- LanGetClientSpecByIndex  @00685614  body=79  c=0/3 ---
+//   callees: FUN_005baae0, FUN_005bab34, GetDMScriptRoot
 
 
 /* DWS-native: function LanGetClientSpecByIndex(aindex: Integer): Boolean */
@@ -241,14 +205,8 @@ bool __stdcall LanGetClientSpecByIndex(int aindex)
 }
 
 
-// ====================================================================== //
-// addr:      006854dc
-// name:      LanGetClientsCount
-// signature: DWS-native: function LanGetClientsCount: Integer
-// body_size: 37
-// callers (0): (none)
-// callees (2): FUN_005bab34, GetDMScriptRoot
-// ====================================================================== //
+// --- LanGetClientsCount  @006854dc  body=37  c=0/2 ---
+//   callees: FUN_005bab34, GetDMScriptRoot
 
 
 /* DWS-native: function LanGetClientsCount: Integer */
@@ -268,14 +226,8 @@ int __stdcall LanGetClientsCount(void)
 }
 
 
-// ====================================================================== //
-// addr:      00686510
-// name:      LanGetCustErrCode
-// signature: DWS-native: function LanGetCustErrCode: integer
-// body_size: 18
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- LanGetCustErrCode  @00686510  body=18  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function LanGetCustErrCode: integer */
@@ -290,14 +242,8 @@ int __stdcall LanGetCustErrCode(void)
 }
 
 
-// ====================================================================== //
-// addr:      006864e0
-// name:      LanGetCustErrEvent
-// signature: DWS-native: function LanGetCustErrEvent: integer
-// body_size: 18
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- LanGetCustErrEvent  @006864e0  body=18  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function LanGetCustErrEvent: integer */
@@ -312,14 +258,8 @@ int __stdcall LanGetCustErrEvent(void)
 }
 
 
-// ====================================================================== //
-// addr:      006864cc
-// name:      LanGetCustErrHandler
-// signature: DWS-native: function LanGetCustErrHandler: boolean
-// body_size: 18
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- LanGetCustErrHandler  @006864cc  body=18  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function LanGetCustErrHandler: boolean */
@@ -334,14 +274,8 @@ bool __stdcall LanGetCustErrHandler(void)
 }
 
 
-// ====================================================================== //
-// addr:      0068649c
-// name:      LanGetNoDelayOption
-// signature: DWS-native: function LanGetNoDelayOption: boolean
-// body_size: 18
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- LanGetNoDelayOption  @0068649c  body=18  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function LanGetNoDelayOption: boolean */
@@ -356,14 +290,8 @@ bool __stdcall LanGetNoDelayOption(void)
 }
 
 
-// ====================================================================== //
-// addr:      006865a0
-// name:      LanGetOptimizedMinMaxFloat
-// signature: DWS-native: procedure LanGetOptimizedMinMaxFloat(var min, max: float)
-// body_size: 51
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- LanGetOptimizedMinMaxFloat  @006865a0  body=51  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: procedure LanGetOptimizedMinMaxFloat(var min, max: float) */
@@ -381,14 +309,7 @@ void __stdcall LanGetOptimizedMinMaxFloat(float *min,float max)
 }
 
 
-// ====================================================================== //
-// addr:      006865f0
-// name:      LanGetOptimizedMinMaxFloatDef
-// signature: DWS-native: procedure LanGetOptimizedMinMaxFloatDef(var min, max: float)
-// body_size: 31
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- LanGetOptimizedMinMaxFloatDef  @006865f0  body=31  c=0/0 ---
 
 
 /* DWS-native: procedure LanGetOptimizedMinMaxFloatDef(var min, max: float) */
@@ -402,14 +323,8 @@ void __stdcall LanGetOptimizedMinMaxFloatDef(float *min,float max)
 }
 
 
-// ====================================================================== //
-// addr:      00686540
-// name:      LanGetOptimizedPackage
-// signature: DWS-native: function LanGetOptimizedPackage: integer
-// body_size: 18
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- LanGetOptimizedPackage  @00686540  body=18  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function LanGetOptimizedPackage: integer */
@@ -424,14 +339,7 @@ int __stdcall LanGetOptimizedPackage(void)
 }
 
 
-// ====================================================================== //
-// addr:      00686568
-// name:      LanGetOptimizedPackageDef
-// signature: DWS-native: function LanGetOptimizedPackageDef: integer
-// body_size: 8
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- LanGetOptimizedPackageDef  @00686568  body=8  c=0/0 ---
 
 
 /* DWS-native: function LanGetOptimizedPackageDef: integer */
@@ -443,14 +351,8 @@ int __stdcall LanGetOptimizedPackageDef(void)
 }
 
 
-// ====================================================================== //
-// addr:      006857b8
-// name:      LanGetParserID
-// signature: DWS-native: function LanGetParserID: Integer
-// body_size: 15
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- LanGetParserID  @006857b8  body=15  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function LanGetParserID: Integer */
@@ -465,14 +367,8 @@ int __stdcall LanGetParserID(void)
 }
 
 
-// ====================================================================== //
-// addr:      00685bd0
-// name:      LanGetSendDataThreadCount
-// signature: DWS-native: function LanGetSendDataThreadCount: Integer
-// body_size: 23
-// callers (0): (none)
-// callees (2): FUN_005bb308, GetDMScriptRoot
-// ====================================================================== //
+// --- LanGetSendDataThreadCount  @00685bd0  body=23  c=0/2 ---
+//   callees: FUN_005bb308, GetDMScriptRoot
 
 
 /* DWS-native: function LanGetSendDataThreadCount: Integer */
@@ -488,14 +384,8 @@ int __stdcall LanGetSendDataThreadCount(void)
 }
 
 
-// ====================================================================== //
-// addr:      00685c08
-// name:      LanGetSendDataThreadEnabled
-// signature: DWS-native: function LanGetSendDataThreadEnabled: Boolean
-// body_size: 18
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- LanGetSendDataThreadEnabled  @00685c08  body=18  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function LanGetSendDataThreadEnabled: Boolean */
@@ -510,14 +400,8 @@ bool __stdcall LanGetSendDataThreadEnabled(void)
 }
 
 
-// ====================================================================== //
-// addr:      00685428
-// name:      LanGetServerInfoToParser
-// signature: DWS-native: function LanGetServerInfoToParser(aip: Integer; aparserhandle: Integer): Boolean
-// body_size: 143
-// callers (0): (none)
-// callees (4): FUN_005baab0, FUN_0070643c, FUN_00895878, GetDMScriptRoot
-// ====================================================================== //
+// --- LanGetServerInfoToParser  @00685428  body=143  c=0/4 ---
+//   callees: FUN_005baab0, FUN_0070643c, FUN_00895878, GetDMScriptRoot
 
 
 /* DWS-native: function LanGetServerInfoToParser(aip: Integer; aparserhandle: Integer): Boolean */
@@ -557,14 +441,8 @@ bool __stdcall LanGetServerInfoToParser(int aip,int aparserhandle)
 }
 
 
-// ====================================================================== //
-// addr:      006841e4
-// name:      LanGetServersListToParser
-// signature: DWS-native: procedure LanGetServersListToParser(aparserhandle: Integer)
-// body_size: 106
-// callers (0): (none)
-// callees (6): FUN_005baa84, FUN_005baaa8, FUN_0070643c, FUN_00895430, FUN_00895878, GetDMScriptRoot
-// ====================================================================== //
+// --- LanGetServersListToParser  @006841e4  body=106  c=0/6 ---
+//   callees: FUN_005baa84, FUN_005baaa8, FUN_0070643c, FUN_00895430, FUN_00895878, GetDMScriptRoot
 
 
 /* DWS-native: procedure LanGetServersListToParser(aparserhandle: Integer) */

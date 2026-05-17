@@ -4,48 +4,42 @@
 // =============================================================== //
 //
 // Table of contents:
-//   ParserGetActiveParserHandle                                  @ 006eb19c  body=9, callers=0
-//   ParserGetBoolValueByIndex                                    @ 006eae04  body=68, callers=0
-//   ParserGetBoolValueByIndexByHandle                            @ 006eafe4  body=66, callers=0
-//   ParserGetBoolValueByKey                                      @ 006eaad4  body=40, callers=0
-//   ParserGetBoolValueByKeyByHandle                              @ 006eac38  body=44, callers=0
-//   ParserGetCountByHandle                                       @ 006eb028  body=39, callers=0
-//   ParserGetCountByIndex                                        @ 006eb084  body=76, callers=0
-//   ParserGetCountByKey                                          @ 006eb050  body=51, callers=0
-//   ParserGetFilesInRoot                                         @ 006ea590  body=188, callers=0
-//   ParserGetFloatValueByIndex                                   @ 006eadb4  body=80, callers=0
-//   ParserGetFloatValueByIndexByHandle                           @ 006eaf94  body=78, callers=0
-//   ParserGetFloatValueByKey                                     @ 006eaaa0  body=52, callers=0
-//   ParserGetFloatValueByKeyByHandle                             @ 006eac00  body=56, callers=0
-//   ParserGetFullKeyName                                         @ 006eb168  body=51, callers=0
-//   ParserGetIndexOf                                             @ 006eb3cc  body=50, callers=0
-//   ParserGetIntValueByIndex                                     @ 006ead70  body=68, callers=0
-//   ParserGetIntValueByIndexByHandle                             @ 006eaf50  body=66, callers=0
-//   ParserGetIntValueByKey                                       @ 006eaa78  body=40, callers=0
-//   ParserGetIntValueByKeyByHandle                               @ 006eabd4  body=44, callers=0
-//   ParserGetKeyIndex                                            @ 006eb104  body=99, callers=0
-//   ParserGetKeyName                                             @ 006eb0d0  body=52, callers=0
-//   ParserGetMaxIntNameOfKey                                     @ 006eb1a8  body=89, callers=0
-//   ParserGetParent                                              @ 006eb400  body=35, callers=0
-//   ParserGetValueByIndex                                        @ 006eac64  body=91, callers=0
-//   ParserGetValueByIndexByHandle                                @ 006eae48  body=89, callers=0
-//   ParserGetValueByKey                                          @ 006ea9a8  body=59, callers=0
-//   ParserGetValueByKeyByHandle                                  @ 006eaafc  body=63, callers=0
-//   ParserGetWideValueByIndex                                    @ 006eacc0  body=159, callers=0
-//   ParserGetWideValueByIndexByHandle                            @ 006eaea4  body=156, callers=0
-//   ParserGetWideValueByKey                                      @ 006ea9e4  body=133, callers=0
-//   ParserGetWideValueByKeyByHandle                              @ 006eab3c  body=136, callers=0
+//   ParserGetActiveParserHandle                                  @ 006eb19c  body=9, c=0/1
+//   ParserGetBoolValueByIndex                                    @ 006eae04  body=68, c=0/4
+//   ParserGetBoolValueByIndexByHandle                            @ 006eafe4  body=66, c=0/5
+//   ParserGetBoolValueByKey                                      @ 006eaad4  body=40, c=0/2
+//   ParserGetBoolValueByKeyByHandle                              @ 006eac38  body=44, c=0/3
+//   ParserGetCountByHandle                                       @ 006eb028  body=39, c=0/3
+//   ParserGetCountByIndex                                        @ 006eb084  body=76, c=0/3
+//   ParserGetCountByKey                                          @ 006eb050  body=51, c=0/3
+//   ParserGetFilesInRoot                                         @ 006ea590  body=188, c=0/8
+//   ParserGetFloatValueByIndex                                   @ 006eadb4  body=80, c=0/4
+//   ParserGetFloatValueByIndexByHandle                           @ 006eaf94  body=78, c=0/5
+//   ParserGetFloatValueByKey                                     @ 006eaaa0  body=52, c=0/2
+//   ParserGetFloatValueByKeyByHandle                             @ 006eac00  body=56, c=0/3
+//   ParserGetFullKeyName                                         @ 006eb168  body=51, c=0/4
+//   ParserGetIndexOf                                             @ 006eb3cc  body=50, c=0/3
+//   ParserGetIntValueByIndex                                     @ 006ead70  body=68, c=0/4
+//   ParserGetIntValueByIndexByHandle                             @ 006eaf50  body=66, c=0/5
+//   ParserGetIntValueByKey                                       @ 006eaa78  body=40, c=0/2
+//   ParserGetIntValueByKeyByHandle                               @ 006eabd4  body=44, c=0/3
+//   ParserGetKeyIndex                                            @ 006eb104  body=99, c=0/6
+//   ParserGetKeyName                                             @ 006eb0d0  body=52, c=0/4
+//   ParserGetMaxIntNameOfKey                                     @ 006eb1a8  body=89, c=0/6
+//   ParserGetParent                                              @ 006eb400  body=35, c=0/2
+//   ParserGetValueByIndex                                        @ 006eac64  body=91, c=0/4
+//   ParserGetValueByIndexByHandle                                @ 006eae48  body=89, c=0/5
+//   ParserGetValueByKey                                          @ 006ea9a8  body=59, c=0/3
+//   ParserGetValueByKeyByHandle                                  @ 006eaafc  body=63, c=0/4
+//   ParserGetWideValueByIndex                                    @ 006eacc0  body=159, c=0/7
+//   ParserGetWideValueByIndexByHandle                            @ 006eaea4  body=156, c=0/8
+//   ParserGetWideValueByKey                                      @ 006ea9e4  body=133, c=0/5
+//   ParserGetWideValueByKeyByHandle                              @ 006eab3c  body=136, c=0/6
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      006eb19c
-// name:      ParserGetActiveParserHandle
-// signature: DWS-native: function ParserGetActiveParserHandle: Integer
-// body_size: 9
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- ParserGetActiveParserHandle  @006eb19c  body=9  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function ParserGetActiveParserHandle: Integer */
@@ -60,14 +54,8 @@ int __stdcall ParserGetActiveParserHandle(void)
 }
 
 
-// ====================================================================== //
-// addr:      006eae04
-// name:      ParserGetBoolValueByIndex
-// signature: DWS-native: function ParserGetBoolValueByIndex(index: Integer): Boolean
-// body_size: 68
-// callers (0): (none)
-// callees (4): FUN_0089554c, FUN_008959b0, FUN_00895d5c, GetDMScriptRoot
-// ====================================================================== //
+// --- ParserGetBoolValueByIndex  @006eae04  body=68  c=0/4 ---
+//   callees: FUN_0089554c, FUN_008959b0, FUN_00895d5c, GetDMScriptRoot
 
 
 /* DWS-native: function ParserGetBoolValueByIndex(index: Integer): Boolean */
@@ -93,14 +81,8 @@ bool __stdcall ParserGetBoolValueByIndex(int index)
 }
 
 
-// ====================================================================== //
-// addr:      006eafe4
-// name:      ParserGetBoolValueByIndexByHandle
-// signature: DWS-native: function ParserGetBoolValueByIndexByHandle(parser, index: Integer): Boolean
-// body_size: 66
-// callers (0): (none)
-// callees (5): FUN_0070643c, FUN_0089554c, FUN_008959b0, FUN_00895d5c, GetDMScriptRoot
-// ====================================================================== //
+// --- ParserGetBoolValueByIndexByHandle  @006eafe4  body=66  c=0/5 ---
+//   callees: FUN_0070643c, FUN_0089554c, FUN_008959b0, FUN_00895d5c, GetDMScriptRoot
 
 
 /* DWS-native: function ParserGetBoolValueByIndexByHandle(parser, index: Integer): Boolean */
@@ -123,14 +105,8 @@ bool __stdcall ParserGetBoolValueByIndexByHandle(int parser,int index)
 }
 
 
-// ====================================================================== //
-// addr:      006eaad4
-// name:      ParserGetBoolValueByKey
-// signature: DWS-native: function ParserGetBoolValueByKey(const akey: String): Boolean
-// body_size: 40
-// callers (0): (none)
-// callees (2): FUN_008967b4, GetDMScriptRoot
-// ====================================================================== //
+// --- ParserGetBoolValueByKey  @006eaad4  body=40  c=0/2 ---
+//   callees: FUN_008967b4, GetDMScriptRoot
 
 
 /* DWS-native: function ParserGetBoolValueByKey(const akey: String): Boolean */
@@ -153,14 +129,8 @@ bool __stdcall ParserGetBoolValueByKey(char *akey)
 }
 
 
-// ====================================================================== //
-// addr:      006eac38
-// name:      ParserGetBoolValueByKeyByHandle
-// signature: DWS-native: function ParserGetBoolValueByKeyByHandle(aparser: Integer; const akey: String): Boolean
-// body_size: 44
-// callers (0): (none)
-// callees (3): FUN_0070643c, FUN_008967b4, GetDMScriptRoot
-// ====================================================================== //
+// --- ParserGetBoolValueByKeyByHandle  @006eac38  body=44  c=0/3 ---
+//   callees: FUN_0070643c, FUN_008967b4, GetDMScriptRoot
 
 
 /* DWS-native: function ParserGetBoolValueByKeyByHandle(aparser: Integer; const akey: String):
@@ -185,14 +155,8 @@ bool __stdcall ParserGetBoolValueByKeyByHandle(int aparser,char *akey)
 }
 
 
-// ====================================================================== //
-// addr:      006eb028
-// name:      ParserGetCountByHandle
-// signature: DWS-native: function ParserGetCountByHandle(handle: Integer): Integer
-// body_size: 39
-// callers (0): (none)
-// callees (3): FUN_0070643c, FUN_008959b0, GetDMScriptRoot
-// ====================================================================== //
+// --- ParserGetCountByHandle  @006eb028  body=39  c=0/3 ---
+//   callees: FUN_0070643c, FUN_008959b0, GetDMScriptRoot
 
 
 /* DWS-native: function ParserGetCountByHandle(handle: Integer): Integer */
@@ -215,14 +179,8 @@ int __stdcall ParserGetCountByHandle(int handle)
 }
 
 
-// ====================================================================== //
-// addr:      006eb084
-// name:      ParserGetCountByIndex
-// signature: DWS-native: function ParserGetCountByIndex(index: Integer): Integer
-// body_size: 76
-// callers (0): (none)
-// callees (3): FUN_008959b0, FUN_00895d5c, GetDMScriptRoot
-// ====================================================================== //
+// --- ParserGetCountByIndex  @006eb084  body=76  c=0/3 ---
+//   callees: FUN_008959b0, FUN_00895d5c, GetDMScriptRoot
 
 
 /* DWS-native: function ParserGetCountByIndex(index: Integer): Integer */
@@ -250,14 +208,8 @@ int __stdcall ParserGetCountByIndex(int index)
 }
 
 
-// ====================================================================== //
-// addr:      006eb050
-// name:      ParserGetCountByKey
-// signature: DWS-native: function ParserGetCountByKey(const akey: String): Integer
-// body_size: 51
-// callers (0): (none)
-// callees (3): FUN_008959b0, FUN_008959f8, GetDMScriptRoot
-// ====================================================================== //
+// --- ParserGetCountByKey  @006eb050  body=51  c=0/3 ---
+//   callees: FUN_008959b0, FUN_008959f8, GetDMScriptRoot
 
 
 /* DWS-native: function ParserGetCountByKey(const akey: String): Integer */
@@ -285,14 +237,8 @@ int __stdcall ParserGetCountByKey(char *akey)
 }
 
 
-// ====================================================================== //
-// addr:      006ea590
-// name:      ParserGetFilesInRoot
-// signature: DWS-native: function ParserGetFilesInRoot(const aroot: String): Boolean
-// body_size: 188
-// callers (0): (none)
-// callees (8): FUN_00404544, FUN_00404574, FUN_00405424, FUN_0040c758, FUN_0070adac, FUN_00895878, FUN_008971c4, GetDMScriptRoot
-// ====================================================================== //
+// --- ParserGetFilesInRoot  @006ea590  body=188  c=0/8 ---
+//   callees: FUN_00404544, FUN_00404574, FUN_00405424, FUN_0040c758, FUN_0070adac, FUN_00895878, FUN_008971c4, GetDMScriptRoot
 
 
 /* DWS-native: function ParserGetFilesInRoot(const aroot: String): Boolean */
@@ -354,14 +300,8 @@ bool __stdcall ParserGetFilesInRoot(char *aroot)
 }
 
 
-// ====================================================================== //
-// addr:      006eadb4
-// name:      ParserGetFloatValueByIndex
-// signature: DWS-native: function ParserGetFloatValueByIndex(index: Integer): Float
-// body_size: 80
-// callers (0): (none)
-// callees (4): FUN_008955a0, FUN_008959b0, FUN_00895d5c, GetDMScriptRoot
-// ====================================================================== //
+// --- ParserGetFloatValueByIndex  @006eadb4  body=80  c=0/4 ---
+//   callees: FUN_008955a0, FUN_008959b0, FUN_00895d5c, GetDMScriptRoot
 
 
 /* DWS-native: function ParserGetFloatValueByIndex(index: Integer): Float */
@@ -387,14 +327,8 @@ float __stdcall ParserGetFloatValueByIndex(int index)
 }
 
 
-// ====================================================================== //
-// addr:      006eaf94
-// name:      ParserGetFloatValueByIndexByHandle
-// signature: DWS-native: function ParserGetFloatValueByIndexByHandle(parser, index: Integer): Float
-// body_size: 78
-// callers (0): (none)
-// callees (5): FUN_0070643c, FUN_008955a0, FUN_008959b0, FUN_00895d5c, GetDMScriptRoot
-// ====================================================================== //
+// --- ParserGetFloatValueByIndexByHandle  @006eaf94  body=78  c=0/5 ---
+//   callees: FUN_0070643c, FUN_008955a0, FUN_008959b0, FUN_00895d5c, GetDMScriptRoot
 
 
 /* DWS-native: function ParserGetFloatValueByIndexByHandle(parser, index: Integer): Float */
@@ -417,14 +351,8 @@ float __stdcall ParserGetFloatValueByIndexByHandle(int parser,int index)
 }
 
 
-// ====================================================================== //
-// addr:      006eaaa0
-// name:      ParserGetFloatValueByKey
-// signature: DWS-native: function ParserGetFloatValueByKey(const akey: String): Float
-// body_size: 52
-// callers (0): (none)
-// callees (2): FUN_00896b1c, GetDMScriptRoot
-// ====================================================================== //
+// --- ParserGetFloatValueByKey  @006eaaa0  body=52  c=0/2 ---
+//   callees: FUN_00896b1c, GetDMScriptRoot
 
 
 /* DWS-native: function ParserGetFloatValueByKey(const akey: String): Float */
@@ -447,14 +375,8 @@ float __stdcall ParserGetFloatValueByKey(char *akey)
 }
 
 
-// ====================================================================== //
-// addr:      006eac00
-// name:      ParserGetFloatValueByKeyByHandle
-// signature: DWS-native: function ParserGetFloatValueByKeyByHandle(aparser: Integer; const akey: String): Float
-// body_size: 56
-// callers (0): (none)
-// callees (3): FUN_0070643c, FUN_00896b1c, GetDMScriptRoot
-// ====================================================================== //
+// --- ParserGetFloatValueByKeyByHandle  @006eac00  body=56  c=0/3 ---
+//   callees: FUN_0070643c, FUN_00896b1c, GetDMScriptRoot
 
 
 /* DWS-native: function ParserGetFloatValueByKeyByHandle(aparser: Integer; const akey: String):
@@ -479,14 +401,8 @@ float __stdcall ParserGetFloatValueByKeyByHandle(int aparser,char *akey)
 }
 
 
-// ====================================================================== //
-// addr:      006eb168
-// name:      ParserGetFullKeyName
-// signature: DWS-native: function ParserGetFullKeyName(aparser: Integer): String
-// body_size: 51
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_0070643c, FUN_00895d70, GetDMScriptRoot
-// ====================================================================== //
+// --- ParserGetFullKeyName  @006eb168  body=51  c=0/4 ---
+//   callees: FUN_00405400, FUN_0070643c, FUN_00895d70, GetDMScriptRoot
 
 
 /* DWS-native: function ParserGetFullKeyName(aparser: Integer): String */
@@ -511,14 +427,8 @@ char * __stdcall ParserGetFullKeyName(int aparser)
 }
 
 
-// ====================================================================== //
-// addr:      006eb3cc
-// name:      ParserGetIndexOf
-// signature: DWS-native: function ParserGetIndexOf(aparser: Integer): Integer
-// body_size: 50
-// callers (0): (none)
-// callees (3): FUN_0070643c, FUN_00898470, GetDMScriptRoot
-// ====================================================================== //
+// --- ParserGetIndexOf  @006eb3cc  body=50  c=0/3 ---
+//   callees: FUN_0070643c, FUN_00898470, GetDMScriptRoot
 
 
 /* DWS-native: function ParserGetIndexOf(aparser: Integer): Integer */
@@ -541,14 +451,8 @@ int __stdcall ParserGetIndexOf(int aparser)
 }
 
 
-// ====================================================================== //
-// addr:      006ead70
-// name:      ParserGetIntValueByIndex
-// signature: DWS-native: function ParserGetIntValueByIndex(index: Integer): Integer
-// body_size: 68
-// callers (0): (none)
-// callees (4): FUN_00895594, FUN_008959b0, FUN_00895d5c, GetDMScriptRoot
-// ====================================================================== //
+// --- ParserGetIntValueByIndex  @006ead70  body=68  c=0/4 ---
+//   callees: FUN_00895594, FUN_008959b0, FUN_00895d5c, GetDMScriptRoot
 
 
 /* DWS-native: function ParserGetIntValueByIndex(index: Integer): Integer */
@@ -573,14 +477,8 @@ int __stdcall ParserGetIntValueByIndex(int index)
 }
 
 
-// ====================================================================== //
-// addr:      006eaf50
-// name:      ParserGetIntValueByIndexByHandle
-// signature: DWS-native: function ParserGetIntValueByIndexByHandle(parser, index: Integer): Integer
-// body_size: 66
-// callers (0): (none)
-// callees (5): FUN_0070643c, FUN_00895594, FUN_008959b0, FUN_00895d5c, GetDMScriptRoot
-// ====================================================================== //
+// --- ParserGetIntValueByIndexByHandle  @006eaf50  body=66  c=0/5 ---
+//   callees: FUN_0070643c, FUN_00895594, FUN_008959b0, FUN_00895d5c, GetDMScriptRoot
 
 
 /* DWS-native: function ParserGetIntValueByIndexByHandle(parser, index: Integer): Integer */
@@ -602,14 +500,8 @@ int __stdcall ParserGetIntValueByIndexByHandle(int parser,int index)
 }
 
 
-// ====================================================================== //
-// addr:      006eaa78
-// name:      ParserGetIntValueByKey
-// signature: DWS-native: function ParserGetIntValueByKey(const akey: String): Integer
-// body_size: 40
-// callers (0): (none)
-// callees (2): FUN_00896a8c, GetDMScriptRoot
-// ====================================================================== //
+// --- ParserGetIntValueByKey  @006eaa78  body=40  c=0/2 ---
+//   callees: FUN_00896a8c, GetDMScriptRoot
 
 
 /* DWS-native: function ParserGetIntValueByKey(const akey: String): Integer */
@@ -631,14 +523,8 @@ int __stdcall ParserGetIntValueByKey(char *akey)
 }
 
 
-// ====================================================================== //
-// addr:      006eabd4
-// name:      ParserGetIntValueByKeyByHandle
-// signature: DWS-native: function ParserGetIntValueByKeyByHandle(aparser: Integer; const akey: String): Integer
-// body_size: 44
-// callers (0): (none)
-// callees (3): FUN_0070643c, FUN_00896a8c, GetDMScriptRoot
-// ====================================================================== //
+// --- ParserGetIntValueByKeyByHandle  @006eabd4  body=44  c=0/3 ---
+//   callees: FUN_0070643c, FUN_00896a8c, GetDMScriptRoot
 
 
 /* DWS-native: function ParserGetIntValueByKeyByHandle(aparser: Integer; const akey: String):
@@ -662,14 +548,8 @@ int __stdcall ParserGetIntValueByKeyByHandle(int aparser,char *akey)
 }
 
 
-// ====================================================================== //
-// addr:      006eb104
-// name:      ParserGetKeyIndex
-// signature: DWS-native: function ParserGetKeyIndex(aparser: Integer; aIndex: Integer): String
-// body_size: 99
-// callers (0): (none)
-// callees (6): FUN_00405400, FUN_00405454, FUN_0070643c, FUN_008959b0, FUN_00895d5c, GetDMScriptRoot
-// ====================================================================== //
+// --- ParserGetKeyIndex  @006eb104  body=99  c=0/6 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_0070643c, FUN_008959b0, FUN_00895d5c, GetDMScriptRoot
 
 
 /* DWS-native: function ParserGetKeyIndex(aparser: Integer; aIndex: Integer): String */
@@ -702,14 +582,8 @@ LAB_006eb159:
 }
 
 
-// ====================================================================== //
-// addr:      006eb0d0
-// name:      ParserGetKeyName
-// signature: DWS-native: function ParserGetKeyName(aparser: Integer): String
-// body_size: 52
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_00405454, FUN_0070643c, GetDMScriptRoot
-// ====================================================================== //
+// --- ParserGetKeyName  @006eb0d0  body=52  c=0/4 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_0070643c, GetDMScriptRoot
 
 
 /* DWS-native: function ParserGetKeyName(aparser: Integer): String */
@@ -734,14 +608,8 @@ char * __stdcall ParserGetKeyName(int aparser)
 }
 
 
-// ====================================================================== //
-// addr:      006eb1a8
-// name:      ParserGetMaxIntNameOfKey
-// signature: DWS-native: function ParserGetMaxIntNameOfKey(aparser: Integer): Integer
-// body_size: 89
-// callers (0): (none)
-// callees (6): FUN_0040c9b4, FUN_0043a1f4, FUN_0070643c, FUN_008959b0, FUN_00895d5c, GetDMScriptRoot
-// ====================================================================== //
+// --- ParserGetMaxIntNameOfKey  @006eb1a8  body=89  c=0/6 ---
+//   callees: FUN_0040c9b4, FUN_0043a1f4, FUN_0070643c, FUN_008959b0, FUN_00895d5c, GetDMScriptRoot
 
 
 /* DWS-native: function ParserGetMaxIntNameOfKey(aparser: Integer): Integer */
@@ -773,14 +641,8 @@ int __stdcall ParserGetMaxIntNameOfKey(int aparser)
 }
 
 
-// ====================================================================== //
-// addr:      006eb400
-// name:      ParserGetParent
-// signature: DWS-native: function ParserGetParent(aparser: Integer): Integer
-// body_size: 35
-// callers (0): (none)
-// callees (2): FUN_0070643c, GetDMScriptRoot
-// ====================================================================== //
+// --- ParserGetParent  @006eb400  body=35  c=0/2 ---
+//   callees: FUN_0070643c, GetDMScriptRoot
 
 
 /* DWS-native: function ParserGetParent(aparser: Integer): Integer */
@@ -803,14 +665,8 @@ int __stdcall ParserGetParent(int aparser)
 }
 
 
-// ====================================================================== //
-// addr:      006eac64
-// name:      ParserGetValueByIndex
-// signature: DWS-native: function ParserGetValueByIndex(index: Integer): String
-// body_size: 91
-// callers (0): (none)
-// callees (4): FUN_00405454, FUN_008959b0, FUN_00895d5c, GetDMScriptRoot
-// ====================================================================== //
+// --- ParserGetValueByIndex  @006eac64  body=91  c=0/4 ---
+//   callees: FUN_00405454, FUN_008959b0, FUN_00895d5c, GetDMScriptRoot
 
 
 /* DWS-native: function ParserGetValueByIndex(index: Integer): String */
@@ -838,14 +694,8 @@ char * __stdcall ParserGetValueByIndex(int index)
 }
 
 
-// ====================================================================== //
-// addr:      006eae48
-// name:      ParserGetValueByIndexByHandle
-// signature: DWS-native: function ParserGetValueByIndexByHandle(parser, index: Integer): String
-// body_size: 89
-// callers (0): (none)
-// callees (5): FUN_00405454, FUN_0070643c, FUN_008959b0, FUN_00895d5c, GetDMScriptRoot
-// ====================================================================== //
+// --- ParserGetValueByIndexByHandle  @006eae48  body=89  c=0/5 ---
+//   callees: FUN_00405454, FUN_0070643c, FUN_008959b0, FUN_00895d5c, GetDMScriptRoot
 
 
 /* DWS-native: function ParserGetValueByIndexByHandle(parser, index: Integer): String */
@@ -871,14 +721,8 @@ char * __stdcall ParserGetValueByIndexByHandle(int parser,int index)
 }
 
 
-// ====================================================================== //
-// addr:      006ea9a8
-// name:      ParserGetValueByKey
-// signature: DWS-native: function ParserGetValueByKey(const akey: String): String
-// body_size: 59
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00896bac, GetDMScriptRoot
-// ====================================================================== //
+// --- ParserGetValueByKey  @006ea9a8  body=59  c=0/3 ---
+//   callees: FUN_00405454, FUN_00896bac, GetDMScriptRoot
 
 
 /* DWS-native: function ParserGetValueByKey(const akey: String): String */
@@ -902,14 +746,8 @@ char * __stdcall ParserGetValueByKey(char *akey)
 }
 
 
-// ====================================================================== //
-// addr:      006eaafc
-// name:      ParserGetValueByKeyByHandle
-// signature: DWS-native: function ParserGetValueByKeyByHandle(aparser: Integer; const akey: String): String
-// body_size: 63
-// callers (0): (none)
-// callees (4): FUN_00405454, FUN_0070643c, FUN_00896bac, GetDMScriptRoot
-// ====================================================================== //
+// --- ParserGetValueByKeyByHandle  @006eaafc  body=63  c=0/4 ---
+//   callees: FUN_00405454, FUN_0070643c, FUN_00896bac, GetDMScriptRoot
 
 
 /* DWS-native: function ParserGetValueByKeyByHandle(aparser: Integer; const akey: String): String */
@@ -934,14 +772,8 @@ char * __stdcall ParserGetValueByKeyByHandle(int aparser,char *akey)
 }
 
 
-// ====================================================================== //
-// addr:      006eacc0
-// name:      ParserGetWideValueByIndex
-// signature: DWS-native: procedure ParserGetWideValueByIndex(index: Integer; avaluearg: Integer)
-// body_size: 159
-// callers (0): (none)
-// callees (7): FUN_00405b48, FUN_00405b84, FUN_004a6e54, FUN_008955ec, FUN_008959b0, FUN_00895d5c, GetDMScriptRoot
-// ====================================================================== //
+// --- ParserGetWideValueByIndex  @006eacc0  body=159  c=0/7 ---
+//   callees: FUN_00405b48, FUN_00405b84, FUN_004a6e54, FUN_008955ec, FUN_008959b0, FUN_00895d5c, GetDMScriptRoot
 
 
 /* DWS-native: procedure ParserGetWideValueByIndex(index: Integer; avaluearg: Integer) */
@@ -988,14 +820,8 @@ LAB_006ead49:
 }
 
 
-// ====================================================================== //
-// addr:      006eaea4
-// name:      ParserGetWideValueByIndexByHandle
-// signature: DWS-native: procedure ParserGetWideValueByIndexByHandle(parser, index: Integer; ValueArg: Integer)
-// body_size: 156
-// callers (0): (none)
-// callees (8): FUN_00405b48, FUN_00405b84, FUN_004a6e54, FUN_0070643c, FUN_008955ec, FUN_008959b0, FUN_00895d5c, GetDMScriptRoot
-// ====================================================================== //
+// --- ParserGetWideValueByIndexByHandle  @006eaea4  body=156  c=0/8 ---
+//   callees: FUN_00405b48, FUN_00405b84, FUN_004a6e54, FUN_0070643c, FUN_008955ec, FUN_008959b0, FUN_00895d5c, GetDMScriptRoot
 
 
 /* DWS-native: procedure ParserGetWideValueByIndexByHandle(parser, index: Integer; ValueArg:
@@ -1042,14 +868,8 @@ LAB_006eaf2a:
 }
 
 
-// ====================================================================== //
-// addr:      006ea9e4
-// name:      ParserGetWideValueByKey
-// signature: DWS-native: procedure ParserGetWideValueByKey(const akey: String; avaluearg: Integer)
-// body_size: 133
-// callers (0): (none)
-// callees (5): FUN_00405b48, FUN_00405b84, FUN_004a6e54, FUN_00896c48, GetDMScriptRoot
-// ====================================================================== //
+// --- ParserGetWideValueByKey  @006ea9e4  body=133  c=0/5 ---
+//   callees: FUN_00405b48, FUN_00405b84, FUN_004a6e54, FUN_00896c48, GetDMScriptRoot
 
 
 /* DWS-native: procedure ParserGetWideValueByKey(const akey: String; avaluearg: Integer) */
@@ -1093,14 +913,8 @@ void __stdcall ParserGetWideValueByKey(char *akey,int avaluearg)
 }
 
 
-// ====================================================================== //
-// addr:      006eab3c
-// name:      ParserGetWideValueByKeyByHandle
-// signature: DWS-native: procedure ParserGetWideValueByKeyByHandle(aparser: Integer; const akey: String; avaluearg: Integer)
-// body_size: 136
-// callers (0): (none)
-// callees (6): FUN_00405b48, FUN_00405b84, FUN_004a6e54, FUN_0070643c, FUN_00896c48, GetDMScriptRoot
-// ====================================================================== //
+// --- ParserGetWideValueByKeyByHandle  @006eab3c  body=136  c=0/6 ---
+//   callees: FUN_00405b48, FUN_00405b84, FUN_004a6e54, FUN_0070643c, FUN_00896c48, GetDMScriptRoot
 
 
 /* DWS-native: procedure ParserGetWideValueByKeyByHandle(aparser: Integer; const akey: String;

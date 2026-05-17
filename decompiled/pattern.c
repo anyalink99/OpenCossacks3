@@ -4,28 +4,22 @@
 // =============================================================== //
 //
 // Table of contents:
-//   GetPatternInvMaskStand                                       @ 006b2f24  body=61, callers=0
-//   GetPatternMapValue                                           @ 006b2f64  body=53, callers=0
-//   GetPatternMaskHeight                                         @ 006b2dd4  body=58, callers=0
-//   GetPatternMaskStand                                          @ 006b2ee4  body=61, callers=0
-//   GetPatternMaskValue                                          @ 006b2e10  body=66, callers=0
-//   GetPatternMaskWidth                                          @ 006b2d98  body=58, callers=0
-//   GetPatternOffsetX                                            @ 006b2e54  body=72, callers=0
-//   GetPatternOffsetZ                                            @ 006b2e9c  body=72, callers=0
-//   GetPatternPlayerName                                         @ 006b80dc  body=50, callers=0
-//   ResetPatternMap                                              @ 006b2f9c  body=113, callers=0
-//   SetPatternPlayerName                                         @ 006b8110  body=77, callers=0
+//   GetPatternInvMaskStand                                       @ 006b2f24  body=61, c=0/2
+//   GetPatternMapValue                                           @ 006b2f64  body=53, c=0/2
+//   GetPatternMaskHeight                                         @ 006b2dd4  body=58, c=0/2
+//   GetPatternMaskStand                                          @ 006b2ee4  body=61, c=0/2
+//   GetPatternMaskValue                                          @ 006b2e10  body=66, c=0/3
+//   GetPatternMaskWidth                                          @ 006b2d98  body=58, c=0/2
+//   GetPatternOffsetX                                            @ 006b2e54  body=72, c=0/2
+//   GetPatternOffsetZ                                            @ 006b2e9c  body=72, c=0/2
+//   GetPatternPlayerName                                         @ 006b80dc  body=50, c=0/3
+//   ResetPatternMap                                              @ 006b2f9c  body=113, c=0/2
+//   SetPatternPlayerName                                         @ 006b8110  body=77, c=0/4
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      006b2f24
-// name:      GetPatternInvMaskStand
-// signature: DWS-native: function GetPatternInvMaskStand(const patternname: String): Boolean
-// body_size: 61
-// callers (0): (none)
-// callees (2): FUN_0075d11c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPatternInvMaskStand  @006b2f24  body=61  c=0/2 ---
+//   callees: FUN_0075d11c, GetDMScriptRoot
 
 
 /* DWS-native: function GetPatternInvMaskStand(const patternname: String): Boolean */
@@ -55,14 +49,8 @@ bool __stdcall GetPatternInvMaskStand(char *patternname)
 }
 
 
-// ====================================================================== //
-// addr:      006b2f64
-// name:      GetPatternMapValue
-// signature: DWS-native: function GetPatternMapValue(const i, j: Integer): Boolean
-// body_size: 53
-// callers (0): (none)
-// callees (2): FUN_00764dd4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPatternMapValue  @006b2f64  body=53  c=0/2 ---
+//   callees: FUN_00764dd4, GetDMScriptRoot
 
 
 /* DWS-native: function GetPatternMapValue(const i, j: Integer): Boolean */
@@ -86,14 +74,8 @@ bool __stdcall GetPatternMapValue(int i,int j)
 }
 
 
-// ====================================================================== //
-// addr:      006b2dd4
-// name:      GetPatternMaskHeight
-// signature: DWS-native: function GetPatternMaskHeight(const patternname: String): Integer
-// body_size: 58
-// callers (0): (none)
-// callees (2): FUN_0075d11c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPatternMaskHeight  @006b2dd4  body=58  c=0/2 ---
+//   callees: FUN_0075d11c, GetDMScriptRoot
 
 
 /* DWS-native: function GetPatternMaskHeight(const patternname: String): Integer */
@@ -122,14 +104,8 @@ int __stdcall GetPatternMaskHeight(char *patternname)
 }
 
 
-// ====================================================================== //
-// addr:      006b2ee4
-// name:      GetPatternMaskStand
-// signature: DWS-native: function GetPatternMaskStand(const patternname: String): Boolean
-// body_size: 61
-// callers (0): (none)
-// callees (2): FUN_0075d11c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPatternMaskStand  @006b2ee4  body=61  c=0/2 ---
+//   callees: FUN_0075d11c, GetDMScriptRoot
 
 
 /* DWS-native: function GetPatternMaskStand(const patternname: String): Boolean */
@@ -159,14 +135,8 @@ bool __stdcall GetPatternMaskStand(char *patternname)
 }
 
 
-// ====================================================================== //
-// addr:      006b2e10
-// name:      GetPatternMaskValue
-// signature: DWS-native: function GetPatternMaskValue(const patternname: String; i, j: Integer): Boolean
-// body_size: 66
-// callers (0): (none)
-// callees (3): FUN_00755b88, FUN_0075d11c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPatternMaskValue  @006b2e10  body=66  c=0/3 ---
+//   callees: FUN_00755b88, FUN_0075d11c, GetDMScriptRoot
 
 
 /* DWS-native: function GetPatternMaskValue(const patternname: String; i, j: Integer): Boolean */
@@ -196,14 +166,8 @@ bool __stdcall GetPatternMaskValue(char *patternname,int i,int j)
 }
 
 
-// ====================================================================== //
-// addr:      006b2d98
-// name:      GetPatternMaskWidth
-// signature: DWS-native: function GetPatternMaskWidth(const patternname: String): Integer
-// body_size: 58
-// callers (0): (none)
-// callees (2): FUN_0075d11c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPatternMaskWidth  @006b2d98  body=58  c=0/2 ---
+//   callees: FUN_0075d11c, GetDMScriptRoot
 
 
 /* DWS-native: function GetPatternMaskWidth(const patternname: String): Integer */
@@ -232,14 +196,8 @@ int __stdcall GetPatternMaskWidth(char *patternname)
 }
 
 
-// ====================================================================== //
-// addr:      006b2e54
-// name:      GetPatternOffsetX
-// signature: DWS-native: function GetPatternOffsetX(const patternname: String): Float
-// body_size: 72
-// callers (0): (none)
-// callees (2): FUN_0075d11c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPatternOffsetX  @006b2e54  body=72  c=0/2 ---
+//   callees: FUN_0075d11c, GetDMScriptRoot
 
 
 /* DWS-native: function GetPatternOffsetX(const patternname: String): Float */
@@ -269,14 +227,8 @@ float __stdcall GetPatternOffsetX(char *patternname)
 }
 
 
-// ====================================================================== //
-// addr:      006b2e9c
-// name:      GetPatternOffsetZ
-// signature: DWS-native: function GetPatternOffsetZ(const patternname: String): Float
-// body_size: 72
-// callers (0): (none)
-// callees (2): FUN_0075d11c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPatternOffsetZ  @006b2e9c  body=72  c=0/2 ---
+//   callees: FUN_0075d11c, GetDMScriptRoot
 
 
 /* DWS-native: function GetPatternOffsetZ(const patternname: String): Float */
@@ -306,14 +258,8 @@ float __stdcall GetPatternOffsetZ(char *patternname)
 }
 
 
-// ====================================================================== //
-// addr:      006b80dc
-// name:      GetPatternPlayerName
-// signature: DWS-native: function GetPatternPlayerName: String
-// body_size: 50
-// callers (0): (none)
-// callees (3): FUN_00405400, FUN_00405454, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPatternPlayerName  @006b80dc  body=50  c=0/3 ---
+//   callees: FUN_00405400, FUN_00405454, GetDMScriptRoot
 
 
 /* DWS-native: function GetPatternPlayerName: String */
@@ -337,14 +283,8 @@ char * __stdcall GetPatternPlayerName(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b2f9c
-// name:      ResetPatternMap
-// signature: DWS-native: procedure ResetPatternMap(const val: Boolean)
-// body_size: 113
-// callers (0): (none)
-// callees (2): FUN_00764e04, GetDMScriptRoot
-// ====================================================================== //
+// --- ResetPatternMap  @006b2f9c  body=113  c=0/2 ---
+//   callees: FUN_00764e04, GetDMScriptRoot
 
 
 /* DWS-native: procedure ResetPatternMap(const val: Boolean) */
@@ -384,14 +324,8 @@ void __stdcall ResetPatternMap(bool val)
 }
 
 
-// ====================================================================== //
-// addr:      006b8110
-// name:      SetPatternPlayerName
-// signature: DWS-native: procedure SetPatternPlayerName(name: String)
-// body_size: 77
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_00405454, FUN_004058b0, GetDMScriptRoot
-// ====================================================================== //
+// --- SetPatternPlayerName  @006b8110  body=77  c=0/4 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_004058b0, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetPatternPlayerName(name: String) */

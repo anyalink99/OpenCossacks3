@@ -4,25 +4,19 @@
 // =============================================================== //
 //
 // Table of contents:
-//   AddNewDecalByLibName                                         @ 006b3fc0  body=171, callers=0
-//   AddNewElementByClassNameParent                               @ 00674318  body=61, callers=0
-//   AddNewElementContainer                                       @ 006742b4  body=63, callers=0
-//   AddNewElementLayer                                           @ 00674358  body=83, callers=0
-//   AddNewElementParent                                          @ 00674274  body=61, callers=0
-//   AddNewElementTop                                             @ 00674250  body=35, callers=0
-//   AddNewElementTopByClassName                                  @ 006742f4  body=35, callers=0
-//   NewMap                                                       @ 0068b72c  body=73, callers=0
+//   AddNewDecalByLibName                                         @ 006b3fc0  body=171, c=0/9
+//   AddNewElementByClassNameParent                               @ 00674318  body=61, c=0/4
+//   AddNewElementContainer                                       @ 006742b4  body=63, c=0/3
+//   AddNewElementLayer                                           @ 00674358  body=83, c=0/5
+//   AddNewElementParent                                          @ 00674274  body=61, c=0/4
+//   AddNewElementTop                                             @ 00674250  body=35, c=0/3
+//   AddNewElementTopByClassName                                  @ 006742f4  body=35, c=0/3
+//   NewMap                                                       @ 0068b72c  body=73, c=0/1
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      006b3fc0
-// name:      AddNewDecalByLibName
-// signature: DWS-native: function AddNewDecalByLibName(const parenthnd: Integer; const x, z, texrollangle: Float; const libdecalname, decalname: String): Integer
-// body_size: 171
-// callers (0): (none)
-// callees (9): FUN_00405454, FUN_004a2144, FUN_00706090, FUN_00710220, FUN_0080a294, FUN_0080c5d0, FUN_0080c680, FUN_00890d00, ... +1 more
-// ====================================================================== //
+// --- AddNewDecalByLibName  @006b3fc0  body=171  c=0/9 ---
+//   callees: FUN_00405454, FUN_004a2144, FUN_00706090, FUN_00710220, FUN_0080a294, FUN_0080c5d0, FUN_0080c680, FUN_00890d00, ... +1 more
 
 
 /* DWS-native: function AddNewDecalByLibName(const parenthnd: Integer; const x, z, texrollangle:
@@ -69,14 +63,8 @@ AddNewDecalByLibName
 }
 
 
-// ====================================================================== //
-// addr:      00674318
-// name:      AddNewElementByClassNameParent
-// signature: DWS-native: function AddNewElementByClassNameParent(const elementname: String; const classname: String; tag: Integer; parent: Integer): Integer
-// body_size: 61
-// callers (0): (none)
-// callees (4): FUN_007061c8, FUN_00710248, FUN_0076fa18, GetDMScriptRoot
-// ====================================================================== //
+// --- AddNewElementByClassNameParent  @00674318  body=61  c=0/4 ---
+//   callees: FUN_007061c8, FUN_00710248, FUN_0076fa18, GetDMScriptRoot
 
 
 /* DWS-native: function AddNewElementByClassNameParent(const elementname: String; const classname:
@@ -103,14 +91,8 @@ int __stdcall AddNewElementByClassNameParent(char *elementname,char *classname,i
 }
 
 
-// ====================================================================== //
-// addr:      006742b4
-// name:      AddNewElementContainer
-// signature: DWS-native: function AddNewElementContainer(const elementname: String; parent: Integer): Integer
-// body_size: 63
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- AddNewElementContainer  @006742b4  body=63  c=0/3 ---
+//   callees: FUN_00405454, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function AddNewElementContainer(const elementname: String; parent: Integer): Integer
@@ -136,14 +118,8 @@ int __stdcall AddNewElementContainer(char *elementname,int parent)
 }
 
 
-// ====================================================================== //
-// addr:      00674358
-// name:      AddNewElementLayer
-// signature: DWS-native: function AddNewElementLayer(index: Integer; const buttonname: String): Integer
-// body_size: 83
-// callers (0): (none)
-// callees (5): FUN_0040470c, FUN_007061c8, FUN_00710248, FUN_0076fc88, GetDMScriptRoot
-// ====================================================================== //
+// --- AddNewElementLayer  @00674358  body=83  c=0/5 ---
+//   callees: FUN_0040470c, FUN_007061c8, FUN_00710248, FUN_0076fc88, GetDMScriptRoot
 
 
 /* DWS-native: function AddNewElementLayer(index: Integer; const buttonname: String): Integer */
@@ -174,14 +150,8 @@ int __stdcall AddNewElementLayer(int index,char *buttonname)
 }
 
 
-// ====================================================================== //
-// addr:      00674274
-// name:      AddNewElementParent
-// signature: DWS-native: function AddNewElementParent(const buttonname: String; const elementname: String; tag: Integer; parent: Integer): Integer
-// body_size: 61
-// callers (0): (none)
-// callees (4): FUN_007061c8, FUN_00710248, FUN_0076f918, GetDMScriptRoot
-// ====================================================================== //
+// --- AddNewElementParent  @00674274  body=61  c=0/4 ---
+//   callees: FUN_007061c8, FUN_00710248, FUN_0076f918, GetDMScriptRoot
 
 
 /* DWS-native: function AddNewElementParent(const buttonname: String; const elementname: String;
@@ -208,14 +178,8 @@ int __stdcall AddNewElementParent(char *buttonname,char *elementname,int tag,int
 }
 
 
-// ====================================================================== //
-// addr:      00674250
-// name:      AddNewElementTop
-// signature: DWS-native: function AddNewElementTop(const buttonname: String; const elementname: String; tag: Integer): Integer
-// body_size: 35
-// callers (0): (none)
-// callees (3): FUN_00710248, FUN_0076f8fc, GetDMScriptRoot
-// ====================================================================== //
+// --- AddNewElementTop  @00674250  body=35  c=0/3 ---
+//   callees: FUN_00710248, FUN_0076f8fc, GetDMScriptRoot
 
 
 /* DWS-native: function AddNewElementTop(const buttonname: String; const elementname: String; tag:
@@ -234,14 +198,8 @@ int __stdcall AddNewElementTop(char *buttonname,char *elementname,int tag)
 }
 
 
-// ====================================================================== //
-// addr:      006742f4
-// name:      AddNewElementTopByClassName
-// signature: DWS-native: function AddNewElementTopByClassName(const elementname: String; const classname: String; tag: Integer): Integer
-// body_size: 35
-// callers (0): (none)
-// callees (3): FUN_00710248, FUN_0076f9fc, GetDMScriptRoot
-// ====================================================================== //
+// --- AddNewElementTopByClassName  @006742f4  body=35  c=0/3 ---
+//   callees: FUN_00710248, FUN_0076f9fc, GetDMScriptRoot
 
 
 /* DWS-native: function AddNewElementTopByClassName(const elementname: String; const classname:
@@ -260,14 +218,8 @@ int __stdcall AddNewElementTopByClassName(char *elementname,char *classname,int 
 }
 
 
-// ====================================================================== //
-// addr:      0068b72c
-// name:      NewMap
-// signature: DWS-native: procedure NewMap(const awidth, aheight, atilebrush: Integer)
-// body_size: 73
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- NewMap  @0068b72c  body=73  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: procedure NewMap(const awidth, aheight, atilebrush: Integer) */

@@ -4,25 +4,19 @@
 // =============================================================== //
 //
 // Table of contents:
-//   GetGUIScrollBarAutoScrollSpeed                               @ 00678354  body=66, callers=0
-//   GetGUIScrollBarPosition                                      @ 006782d8  body=68, callers=0
-//   GetGUIScrollEnabled                                          @ 00678490  body=55, callers=0
-//   GetGUIScrollWindowScrollerVisible                            @ 006786b0  body=119, callers=0
-//   SetGUIScrollBarAutoScrollSpeed                               @ 0067831c  body=54, callers=0
-//   SetGUIScrollBarPosition                                      @ 006782a0  body=55, callers=0
-//   SetGUIScrollButtonSource                                     @ 00677f98  body=458, callers=0
-//   SetGUIScrollEnabled                                          @ 00678458  body=54, callers=0
+//   GetGUIScrollBarAutoScrollSpeed                               @ 00678354  body=66, c=0/3
+//   GetGUIScrollBarPosition                                      @ 006782d8  body=68, c=0/4
+//   GetGUIScrollEnabled                                          @ 00678490  body=55, c=0/3
+//   GetGUIScrollWindowScrollerVisible                            @ 006786b0  body=119, c=0/3
+//   SetGUIScrollBarAutoScrollSpeed                               @ 0067831c  body=54, c=0/3
+//   SetGUIScrollBarPosition                                      @ 006782a0  body=55, c=0/4
+//   SetGUIScrollButtonSource                                     @ 00677f98  body=458, c=0/8
+//   SetGUIScrollEnabled                                          @ 00678458  body=54, c=0/3
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      00678354
-// name:      GetGUIScrollBarAutoScrollSpeed
-// signature: DWS-native: function GetGUIScrollBarAutoScrollSpeed(index: Integer): Float
-// body_size: 66
-// callers (0): (none)
-// callees (3): FUN_0040470c, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIScrollBarAutoScrollSpeed  @00678354  body=66  c=0/3 ---
+//   callees: FUN_0040470c, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIScrollBarAutoScrollSpeed(index: Integer): Float */
@@ -43,14 +37,8 @@ float __stdcall GetGUIScrollBarAutoScrollSpeed(int index)
 }
 
 
-// ====================================================================== //
-// addr:      006782d8
-// name:      GetGUIScrollBarPosition
-// signature: DWS-native: function GetGUIScrollBarPosition(index: Integer): Float
-// body_size: 68
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_005a8c14, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIScrollBarPosition  @006782d8  body=68  c=0/4 ---
+//   callees: FUN_0040470c, FUN_005a8c14, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIScrollBarPosition(index: Integer): Float */
@@ -73,14 +61,8 @@ float __stdcall GetGUIScrollBarPosition(int index)
 }
 
 
-// ====================================================================== //
-// addr:      00678490
-// name:      GetGUIScrollEnabled
-// signature: DWS-native: function GetGUIScrollEnabled(index: Integer): Boolean
-// body_size: 55
-// callers (0): (none)
-// callees (3): FUN_0040470c, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIScrollEnabled  @00678490  body=55  c=0/3 ---
+//   callees: FUN_0040470c, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIScrollEnabled(index: Integer): Boolean */
@@ -101,14 +83,8 @@ bool __stdcall GetGUIScrollEnabled(int index)
 }
 
 
-// ====================================================================== //
-// addr:      006786b0
-// name:      GetGUIScrollWindowScrollerVisible
-// signature: DWS-native: function GetGUIScrollWindowScrollerVisible(index: Integer; byhoriz: Boolean): Boolean
-// body_size: 119
-// callers (0): (none)
-// callees (3): FUN_0040470c, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIScrollWindowScrollerVisible  @006786b0  body=119  c=0/3 ---
+//   callees: FUN_0040470c, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIScrollWindowScrollerVisible(index: Integer; byhoriz: Boolean): Boolean
@@ -139,14 +115,8 @@ bool __stdcall GetGUIScrollWindowScrollerVisible(int index,bool byhoriz)
 }
 
 
-// ====================================================================== //
-// addr:      0067831c
-// name:      SetGUIScrollBarAutoScrollSpeed
-// signature: DWS-native: procedure SetGUIScrollBarAutoScrollSpeed(index: Integer; aspeed: Float)
-// body_size: 54
-// callers (0): (none)
-// callees (3): FUN_0040470c, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIScrollBarAutoScrollSpeed  @0067831c  body=54  c=0/3 ---
+//   callees: FUN_0040470c, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIScrollBarAutoScrollSpeed(index: Integer; aspeed: Float) */
@@ -170,14 +140,8 @@ void __stdcall SetGUIScrollBarAutoScrollSpeed(int index,float aspeed)
 }
 
 
-// ====================================================================== //
-// addr:      006782a0
-// name:      SetGUIScrollBarPosition
-// signature: DWS-native: procedure SetGUIScrollBarPosition(index: Integer; apos: Float)
-// body_size: 55
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_005a8c70, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIScrollBarPosition  @006782a0  body=55  c=0/4 ---
+//   callees: FUN_0040470c, FUN_005a8c70, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIScrollBarPosition(index: Integer; apos: Float) */
@@ -201,14 +165,8 @@ void __stdcall SetGUIScrollBarPosition(int index,float apos)
 }
 
 
-// ====================================================================== //
-// addr:      00677f98
-// name:      SetGUIScrollButtonSource
-// signature: DWS-native: procedure SetGUIScrollButtonSource(index: Integer; buttonid: Integer; const source: String; autoalign: Boolean)
-// body_size: 458
-// callers (0): (none)
-// callees (8): FUN_0040470c, FUN_0057e6a0, FUN_005a8a1c, FUN_005a8ac4, FUN_005a8b6c, FUN_007061c8, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIScrollButtonSource  @00677f98  body=458  c=0/8 ---
+//   callees: FUN_0040470c, FUN_0057e6a0, FUN_005a8a1c, FUN_005a8ac4, FUN_005a8b6c, FUN_007061c8, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIScrollButtonSource(index: Integer; buttonid: Integer; const source:
@@ -319,14 +277,8 @@ void __stdcall SetGUIScrollButtonSource(int index,int buttonid,char *source,bool
 }
 
 
-// ====================================================================== //
-// addr:      00678458
-// name:      SetGUIScrollEnabled
-// signature: DWS-native: procedure SetGUIScrollEnabled(index: Integer; enabled: Boolean)
-// body_size: 54
-// callers (0): (none)
-// callees (3): FUN_0040470c, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIScrollEnabled  @00678458  body=54  c=0/3 ---
+//   callees: FUN_0040470c, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIScrollEnabled(index: Integer; enabled: Boolean) */

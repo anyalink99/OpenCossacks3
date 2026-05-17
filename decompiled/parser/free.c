@@ -4,25 +4,19 @@
 // =============================================================== //
 //
 // Table of contents:
-//   ParserFree                                                   @ 006e9cd0  body=58, callers=0
-//   ParserFreeAll                                                @ 006e9d4c  body=24, callers=0
-//   ParserFreeByHandle                                           @ 006e9d0c  body=61, callers=0
-//   ParserFreeCurrentStateMachine                                @ 006e9fd4  body=17, callers=0
-//   ParserFreeGameObject                                         @ 006e9fe8  body=43, callers=0
-//   ParserFreeGroup                                              @ 006ea014  body=35, callers=0
-//   ParserFreePlayer                                             @ 006ea038  body=35, callers=0
-//   ParserFreeStateMachineByHandle                               @ 006ea0a8  body=18, callers=0
+//   ParserFree                                                   @ 006e9cd0  body=58, c=0/3
+//   ParserFreeAll                                                @ 006e9d4c  body=24, c=0/2
+//   ParserFreeByHandle                                           @ 006e9d0c  body=61, c=0/3
+//   ParserFreeCurrentStateMachine                                @ 006e9fd4  body=17, c=0/2
+//   ParserFreeGameObject                                         @ 006e9fe8  body=43, c=0/4
+//   ParserFreeGroup                                              @ 006ea014  body=35, c=0/3
+//   ParserFreePlayer                                             @ 006ea038  body=35, c=0/3
+//   ParserFreeStateMachineByHandle                               @ 006ea0a8  body=18, c=0/1
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      006e9cd0
-// name:      ParserFree
-// signature: DWS-native: procedure ParserFree(const aparser: String)
-// body_size: 58
-// callers (0): (none)
-// callees (3): FUN_00404574, FUN_008959f8, GetDMScriptRoot
-// ====================================================================== //
+// --- ParserFree  @006e9cd0  body=58  c=0/3 ---
+//   callees: FUN_00404574, FUN_008959f8, GetDMScriptRoot
 
 
 /* DWS-native: procedure ParserFree(const aparser: String) */
@@ -47,14 +41,8 @@ void __stdcall ParserFree(char *aparser)
 }
 
 
-// ====================================================================== //
-// addr:      006e9d4c
-// name:      ParserFreeAll
-// signature: DWS-native: procedure ParserFreeAll
-// body_size: 24
-// callers (0): (none)
-// callees (2): FUN_00895878, GetDMScriptRoot
-// ====================================================================== //
+// --- ParserFreeAll  @006e9d4c  body=24  c=0/2 ---
+//   callees: FUN_00895878, GetDMScriptRoot
 
 
 /* DWS-native: procedure ParserFreeAll */
@@ -72,14 +60,8 @@ void __stdcall ParserFreeAll(void)
 }
 
 
-// ====================================================================== //
-// addr:      006e9d0c
-// name:      ParserFreeByHandle
-// signature: DWS-native: procedure ParserFreeByHandle(const aparser: Integer)
-// body_size: 61
-// callers (0): (none)
-// callees (3): FUN_00404574, FUN_0070643c, GetDMScriptRoot
-// ====================================================================== //
+// --- ParserFreeByHandle  @006e9d0c  body=61  c=0/3 ---
+//   callees: FUN_00404574, FUN_0070643c, GetDMScriptRoot
 
 
 /* DWS-native: procedure ParserFreeByHandle(const aparser: Integer) */
@@ -104,14 +86,8 @@ void __stdcall ParserFreeByHandle(int aparser)
 }
 
 
-// ====================================================================== //
-// addr:      006e9fd4
-// name:      ParserFreeCurrentStateMachine
-// signature: DWS-native: procedure ParserFreeCurrentStateMachine
-// body_size: 17
-// callers (0): (none)
-// callees (2): FUN_00866140, GetDMScriptRoot
-// ====================================================================== //
+// --- ParserFreeCurrentStateMachine  @006e9fd4  body=17  c=0/2 ---
+//   callees: FUN_00866140, GetDMScriptRoot
 
 
 /* DWS-native: procedure ParserFreeCurrentStateMachine */
@@ -127,14 +103,8 @@ void __stdcall ParserFreeCurrentStateMachine(void)
 }
 
 
-// ====================================================================== //
-// addr:      006e9fe8
-// name:      ParserFreeGameObject
-// signature: DWS-native: procedure ParserFreeGameObject(const gohandle: Integer)
-// body_size: 43
-// callers (0): (none)
-// callees (4): FUN_00706090, FUN_007c32ec, FUN_00866140, GetDMScriptRoot
-// ====================================================================== //
+// --- ParserFreeGameObject  @006e9fe8  body=43  c=0/4 ---
+//   callees: FUN_00706090, FUN_007c32ec, FUN_00866140, GetDMScriptRoot
 
 
 /* DWS-native: procedure ParserFreeGameObject(const gohandle: Integer) */
@@ -155,14 +125,8 @@ void __stdcall ParserFreeGameObject(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      006ea014
-// name:      ParserFreeGroup
-// signature: DWS-native: procedure ParserFreeGroup(const grhandle: Integer)
-// body_size: 35
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_00866140, GetDMScriptRoot
-// ====================================================================== //
+// --- ParserFreeGroup  @006ea014  body=35  c=0/3 ---
+//   callees: FUN_007060d8, FUN_00866140, GetDMScriptRoot
 
 
 /* DWS-native: procedure ParserFreeGroup(const grhandle: Integer) */
@@ -182,14 +146,8 @@ void __stdcall ParserFreeGroup(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      006ea038
-// name:      ParserFreePlayer
-// signature: DWS-native: procedure ParserFreePlayer(const plhandle: Integer)
-// body_size: 35
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_00866140, GetDMScriptRoot
-// ====================================================================== //
+// --- ParserFreePlayer  @006ea038  body=35  c=0/3 ---
+//   callees: FUN_00706180, FUN_00866140, GetDMScriptRoot
 
 
 /* DWS-native: procedure ParserFreePlayer(const plhandle: Integer) */
@@ -209,14 +167,8 @@ void __stdcall ParserFreePlayer(int plhandle)
 }
 
 
-// ====================================================================== //
-// addr:      006ea0a8
-// name:      ParserFreeStateMachineByHandle
-// signature: DWS-native: procedure ParserFreeStateMachineByHandle(const handle: Integer)
-// body_size: 18
-// callers (0): (none)
-// callees (1): FUN_00866140
-// ====================================================================== //
+// --- ParserFreeStateMachineByHandle  @006ea0a8  body=18  c=0/1 ---
+//   callees: FUN_00866140
 
 
 /* DWS-native: procedure ParserFreeStateMachineByHandle(const handle: Integer) */

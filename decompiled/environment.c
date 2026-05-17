@@ -4,25 +4,19 @@
 // =============================================================== //
 //
 // Table of contents:
-//   EnvironmentGetSkyDomeMaterial                                @ 006aeed8  body=43, callers=0
-//   EnvironmentLoadLensFlareFromFile                             @ 006aee94  body=28, callers=0
-//   EnvironmentSetFogDensity                                     @ 006aef04  body=35, callers=0
-//   EnvironmentSetSkyDomeMaterial                                @ 006aeeb0  body=40, callers=0
-//   GetEnvironmentActive                                         @ 00602d78  body=35, callers=0
-//   GetEnvironmentVisible                                        @ 00602d2c  body=35, callers=0
-//   SetEnvironmentActive                                         @ 00602d50  body=40, callers=0
-//   SetEnvironmentVisible                                        @ 00602d04  body=40, callers=0
+//   EnvironmentGetSkyDomeMaterial                                @ 006aeed8  body=43, c=0/3
+//   EnvironmentLoadLensFlareFromFile                             @ 006aee94  body=28, c=0/3
+//   EnvironmentSetFogDensity                                     @ 006aef04  body=35, c=0/2
+//   EnvironmentSetSkyDomeMaterial                                @ 006aeeb0  body=40, c=0/3
+//   GetEnvironmentActive                                         @ 00602d78  body=35, c=0/2
+//   GetEnvironmentVisible                                        @ 00602d2c  body=35, c=0/2
+//   SetEnvironmentActive                                         @ 00602d50  body=40, c=0/2
+//   SetEnvironmentVisible                                        @ 00602d04  body=40, c=0/2
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      006aeed8
-// name:      EnvironmentGetSkyDomeMaterial
-// signature: DWS-native: function  EnvironmentGetSkyDomeMaterial: String
-// body_size: 43
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710228, GetDMScriptRoot
-// ====================================================================== //
+// --- EnvironmentGetSkyDomeMaterial  @006aeed8  body=43  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710228, GetDMScriptRoot
 
 
 /* DWS-native: function  EnvironmentGetSkyDomeMaterial: String */
@@ -42,14 +36,8 @@ char * __stdcall EnvironmentGetSkyDomeMaterial(void)
 }
 
 
-// ====================================================================== //
-// addr:      006aee94
-// name:      EnvironmentLoadLensFlareFromFile
-// signature: DWS-native: procedure EnvironmentLoadLensFlareFromFile(const afile: String)
-// body_size: 28
-// callers (0): (none)
-// callees (3): FUN_0059ea68, FUN_00710228, GetDMScriptRoot
-// ====================================================================== //
+// --- EnvironmentLoadLensFlareFromFile  @006aee94  body=28  c=0/3 ---
+//   callees: FUN_0059ea68, FUN_00710228, GetDMScriptRoot
 
 
 /* DWS-native: procedure EnvironmentLoadLensFlareFromFile(const afile: String) */
@@ -67,14 +55,8 @@ void __stdcall EnvironmentLoadLensFlareFromFile(char *afile)
 }
 
 
-// ====================================================================== //
-// addr:      006aef04
-// name:      EnvironmentSetFogDensity
-// signature: DWS-native: procedure EnvironmentSetFogDensity(avalue: Float)
-// body_size: 35
-// callers (0): (none)
-// callees (2): FUN_00710228, GetDMScriptRoot
-// ====================================================================== //
+// --- EnvironmentSetFogDensity  @006aef04  body=35  c=0/2 ---
+//   callees: FUN_00710228, GetDMScriptRoot
 
 
 /* DWS-native: procedure EnvironmentSetFogDensity(avalue: Float) */
@@ -91,14 +73,8 @@ void __stdcall EnvironmentSetFogDensity(float avalue)
 }
 
 
-// ====================================================================== //
-// addr:      006aeeb0
-// name:      EnvironmentSetSkyDomeMaterial
-// signature: DWS-native: procedure EnvironmentSetSkyDomeMaterial(const amatname: String)
-// body_size: 40
-// callers (0): (none)
-// callees (3): FUN_004ef2c0, FUN_00710228, GetDMScriptRoot
-// ====================================================================== //
+// --- EnvironmentSetSkyDomeMaterial  @006aeeb0  body=40  c=0/3 ---
+//   callees: FUN_004ef2c0, FUN_00710228, GetDMScriptRoot
 
 
 /* DWS-native: procedure EnvironmentSetSkyDomeMaterial(const amatname: String) */
@@ -115,14 +91,8 @@ void __stdcall EnvironmentSetSkyDomeMaterial(char *amatname)
 }
 
 
-// ====================================================================== //
-// addr:      00602d78
-// name:      GetEnvironmentActive
-// signature: DWS-native: function GetEnvironmentActive(): Boolean
-// body_size: 35
-// callers (0): (none)
-// callees (2): FUN_00705e08, GetDMScriptRoot
-// ====================================================================== //
+// --- GetEnvironmentActive  @00602d78  body=35  c=0/2 ---
+//   callees: FUN_00705e08, GetDMScriptRoot
 
 
 /* DWS-native: function GetEnvironmentActive(): Boolean */
@@ -144,14 +114,8 @@ bool __stdcall GetEnvironmentActive(void)
 }
 
 
-// ====================================================================== //
-// addr:      00602d2c
-// name:      GetEnvironmentVisible
-// signature: DWS-native: function GetEnvironmentVisible(): Boolean
-// body_size: 35
-// callers (0): (none)
-// callees (2): FUN_00705e08, GetDMScriptRoot
-// ====================================================================== //
+// --- GetEnvironmentVisible  @00602d2c  body=35  c=0/2 ---
+//   callees: FUN_00705e08, GetDMScriptRoot
 
 
 /* DWS-native: function GetEnvironmentVisible(): Boolean */
@@ -173,14 +137,8 @@ bool __stdcall GetEnvironmentVisible(void)
 }
 
 
-// ====================================================================== //
-// addr:      00602d50
-// name:      SetEnvironmentActive
-// signature: DWS-native: procedure SetEnvironmentActive(active: boolean)
-// body_size: 40
-// callers (0): (none)
-// callees (2): FUN_00705e08, GetDMScriptRoot
-// ====================================================================== //
+// --- SetEnvironmentActive  @00602d50  body=40  c=0/2 ---
+//   callees: FUN_00705e08, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetEnvironmentActive(active: boolean) */
@@ -201,14 +159,8 @@ void __stdcall SetEnvironmentActive(bool active)
 }
 
 
-// ====================================================================== //
-// addr:      00602d04
-// name:      SetEnvironmentVisible
-// signature: DWS-native: procedure SetEnvironmentVisible(visible: boolean)
-// body_size: 40
-// callers (0): (none)
-// callees (2): FUN_00705e08, GetDMScriptRoot
-// ====================================================================== //
+// --- SetEnvironmentVisible  @00602d04  body=40  c=0/2 ---
+//   callees: FUN_00705e08, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetEnvironmentVisible(visible: boolean) */

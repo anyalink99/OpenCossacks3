@@ -4,27 +4,20 @@
 // =============================================================== //
 //
 // Table of contents:
-//   GetPtrBoolean                                                @ 006c44b8  body=10, callers=0
-//   GetPtrByte                                                   @ 006c44d0  body=10, callers=0
-//   GetPtrChar                                                   @ 006c44dc  body=10, callers=0
-//   GetPtrFloat                                                  @ 006c44a0  body=10, callers=0
-//   GetPtrFunction                                               @ 006c4450  body=43, callers=0
-//   GetPtrGlobal                                                 @ 006c447c  body=23, callers=0
-//   GetPtrInteger                                                @ 006c4494  body=10, callers=0
-//   GetPtrPointer                                                @ 006c44c4  body=10, callers=0
-//   GetPtrString                                                 @ 006c44ac  body=10, callers=0
-//   GetPtrWord                                                   @ 006c44e8  body=10, callers=0
+//   GetPtrBoolean                                                @ 006c44b8  body=10, c=0/0
+//   GetPtrByte                                                   @ 006c44d0  body=10, c=0/0
+//   GetPtrChar                                                   @ 006c44dc  body=10, c=0/0
+//   GetPtrFloat                                                  @ 006c44a0  body=10, c=0/0
+//   GetPtrFunction                                               @ 006c4450  body=43, c=0/2
+//   GetPtrGlobal                                                 @ 006c447c  body=23, c=0/2
+//   GetPtrInteger                                                @ 006c4494  body=10, c=0/0
+//   GetPtrPointer                                                @ 006c44c4  body=10, c=0/0
+//   GetPtrString                                                 @ 006c44ac  body=10, c=0/0
+//   GetPtrWord                                                   @ 006c44e8  body=10, c=0/0
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      006c44b8
-// name:      GetPtrBoolean
-// signature: DWS-native: function GetPtrBoolean(var v: Boolean): Pointer
-// body_size: 10
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetPtrBoolean  @006c44b8  body=10  c=0/0 ---
 
 
 /* DWS-native: function GetPtrBoolean(var v: Boolean): Pointer */
@@ -36,14 +29,7 @@ undefined * __stdcall GetPtrBoolean(bool *v)
 }
 
 
-// ====================================================================== //
-// addr:      006c44d0
-// name:      GetPtrByte
-// signature: DWS-native: function GetPtrByte(var v: Byte): Pointer
-// body_size: 10
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetPtrByte  @006c44d0  body=10  c=0/0 ---
 
 
 /* DWS-native: function GetPtrByte(var v: Byte): Pointer */
@@ -55,14 +41,7 @@ undefined * __stdcall GetPtrByte(byte *v)
 }
 
 
-// ====================================================================== //
-// addr:      006c44dc
-// name:      GetPtrChar
-// signature: DWS-native: function GetPtrChar(var v: Char): Pointer
-// body_size: 10
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetPtrChar  @006c44dc  body=10  c=0/0 ---
 
 
 /* DWS-native: function GetPtrChar(var v: Char): Pointer */
@@ -74,14 +53,7 @@ undefined * __stdcall GetPtrChar(int *v)
 }
 
 
-// ====================================================================== //
-// addr:      006c44a0
-// name:      GetPtrFloat
-// signature: DWS-native: function GetPtrFloat(var v: Float): Pointer
-// body_size: 10
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetPtrFloat  @006c44a0  body=10  c=0/0 ---
 
 
 /* DWS-native: function GetPtrFloat(var v: Float): Pointer */
@@ -93,14 +65,8 @@ undefined * __stdcall GetPtrFloat(float *v)
 }
 
 
-// ====================================================================== //
-// addr:      006c4450
-// name:      GetPtrFunction
-// signature: DWS-native: function GetPtrFunction(const func: String): Pointer
-// body_size: 43
-// callers (0): (none)
-// callees (2): FUN_0070e9fc, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPtrFunction  @006c4450  body=43  c=0/2 ---
+//   callees: FUN_0070e9fc, GetDMScriptRoot
 
 
 /* DWS-native: function GetPtrFunction(const func: String): Pointer */
@@ -129,14 +95,8 @@ undefined * __stdcall GetPtrFunction(char *func)
 }
 
 
-// ====================================================================== //
-// addr:      006c447c
-// name:      GetPtrGlobal
-// signature: DWS-native: function GetPtrGlobal(const keyclass, keyvar: String): Pointer
-// body_size: 23
-// callers (0): (none)
-// callees (2): FUN_0070ab9c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPtrGlobal  @006c447c  body=23  c=0/2 ---
+//   callees: FUN_0070ab9c, GetDMScriptRoot
 
 
 /* DWS-native: function GetPtrGlobal(const keyclass, keyvar: String): Pointer */
@@ -153,14 +113,7 @@ undefined * __stdcall GetPtrGlobal(char *keyclass,char *keyvar)
 }
 
 
-// ====================================================================== //
-// addr:      006c4494
-// name:      GetPtrInteger
-// signature: DWS-native: function GetPtrInteger(var v: Integer): Pointer
-// body_size: 10
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetPtrInteger  @006c4494  body=10  c=0/0 ---
 
 
 /* DWS-native: function GetPtrInteger(var v: Integer): Pointer */
@@ -172,14 +125,7 @@ undefined * __stdcall GetPtrInteger(int *v)
 }
 
 
-// ====================================================================== //
-// addr:      006c44c4
-// name:      GetPtrPointer
-// signature: DWS-native: function GetPtrPointer(var v: Pointer): Pointer
-// body_size: 10
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetPtrPointer  @006c44c4  body=10  c=0/0 ---
 
 
 /* DWS-native: function GetPtrPointer(var v: Pointer): Pointer */
@@ -191,14 +137,7 @@ undefined * __stdcall GetPtrPointer(undefined **v)
 }
 
 
-// ====================================================================== //
-// addr:      006c44ac
-// name:      GetPtrString
-// signature: DWS-native: function GetPtrString(var v: String): Pointer
-// body_size: 10
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetPtrString  @006c44ac  body=10  c=0/0 ---
 
 
 /* DWS-native: function GetPtrString(var v: String): Pointer */
@@ -210,14 +149,7 @@ undefined * __stdcall GetPtrString(char **v)
 }
 
 
-// ====================================================================== //
-// addr:      006c44e8
-// name:      GetPtrWord
-// signature: DWS-native: function GetPtrWord(var v: Word): Pointer
-// body_size: 10
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetPtrWord  @006c44e8  body=10  c=0/0 ---
 
 
 /* DWS-native: function GetPtrWord(var v: Word): Pointer */

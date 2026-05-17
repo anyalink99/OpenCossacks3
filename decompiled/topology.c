@@ -4,79 +4,73 @@
 // =============================================================== //
 //
 // Table of contents:
-//   IsTopologyExist                                              @ 006b64a8  body=22, callers=0
-//   TopologyAddPathGameObjectByHandle                            @ 006b64c0  body=72, callers=0
-//   TopologyAddPathGroupByHandle                                 @ 006b6534  body=72, callers=0
-//   TopologyBuild                                                @ 006b6670  body=43, callers=0
-//   TopologyClearPathGameObjects                                 @ 006b6508  body=43, callers=0
-//   TopologyClearPathGroups                                      @ 006b657c  body=43, callers=0
-//   TopologyCreate                                               @ 006b6460  body=71, callers=0
-//   TopologyGetBufferSize                                        @ 006b6b34  body=44, callers=0
-//   TopologyGetBypassMap                                         @ 006b6a68  body=119, callers=0
-//   TopologyGetConnectionRadius                                  @ 006b6b94  body=44, callers=0
-//   TopologyGetDistValue                                         @ 006b7884  body=146, callers=0
-//   TopologyGetMaxZoneSize                                       @ 006b6818  body=44, callers=0
-//   TopologyGetPath                                              @ 006b65a8  body=43, callers=0
-//   TopologyGetPathAroundCollision                               @ 006b7bb8  body=127, callers=0
-//   TopologyGetPathDistance                                      @ 006b6ae0  body=82, callers=0
-//   TopologyGetPathExt                                           @ 006b65d4  body=144, callers=0
-//   TopologyGetPathPriority                                      @ 006b69a0  body=45, callers=0
-//   TopologyGetPathQuadTree                                      @ 006b68dc  body=45, callers=0
-//   TopologyGetPathToZone                                        @ 006b79fc  body=125, callers=0
-//   TopologyGetPosSearchRadius                                   @ 006b6a04  body=45, callers=0
-//   TopologyGetPositionInRegion                                  @ 006b782c  body=85, callers=0
-//   TopologyGetTopologyPriority                                  @ 006b6940  body=44, callers=0
-//   TopologyGetTopologyQuadTree                                  @ 006b6878  body=45, callers=0
-//   TopologyGetWeightPathFromZone                                @ 006b7b10  body=104, callers=0
-//   TopologyGetZoneBufferByIndex                                 @ 006b7048  body=129, callers=0
-//   TopologyGetZoneCenterByIndex                                 @ 006b6d18  body=175, callers=0
-//   TopologyGetZoneCheckedByIndex                                @ 006b7624  body=129, callers=0
-//   TopologyGetZoneConnectionByIndex                             @ 006b7154  body=210, callers=0
-//   TopologyGetZoneConnectionDistByIndex                         @ 006b7228  body=211, callers=0
-//   TopologyGetZoneConnectionsCountByIndex                       @ 006b70cc  body=135, callers=0
-//   TopologyGetZoneExtents                                       @ 006b7564  body=190, callers=0
-//   TopologyGetZoneIndex                                         @ 006b6bf4  body=144, callers=0
-//   TopologyGetZoneIndexByArrayIndices                           @ 006b6c88  body=92, callers=0
-//   TopologyGetZoneNeedPathByIndex                               @ 006b7460  body=129, callers=0
-//   TopologyGetZoneNeighbourByIndex                              @ 006b7384  body=217, callers=0
-//   TopologyGetZoneNeighboursCountByIndex                        @ 006b72fc  body=135, callers=0
-//   TopologyGetZoneRegionByIndex                                 @ 006b7728  body=130, callers=0
-//   TopologyGetZoneSize                                          @ 006b67b8  body=44, callers=0
-//   TopologyGetZoneTrackPointCoordsByIndex                       @ 006b6e50  body=236, callers=0
-//   TopologyGetZoneTrackPointsCountByIndex                       @ 006b6dc8  body=135, callers=0
-//   TopologyGetZoneWeightByIndex                                 @ 006b6f3c  body=138, callers=0
-//   TopologyGetZonesCount                                        @ 006b6ce4  body=50, callers=0
-//   TopologyGetZonesGraphDist                                    @ 006b7b78  body=64, callers=0
-//   TopologyGetZonesPath                                         @ 006b791c  body=221, callers=0
-//   TopologyGetZonesWeightPath                                   @ 006b7a7c  body=147, callers=0
-//   TopologyLoadFromFile                                         @ 006b7c7c  body=52, callers=0
-//   TopologyRecalcAllQuadTrees                                   @ 006b669c  body=55, callers=0
-//   TopologySaveToFile                                           @ 006b7c48  body=52, callers=0
-//   TopologySetBufferSize                                        @ 006b6b60  body=52, callers=0
-//   TopologySetConnectionRadius                                  @ 006b6bc0  body=52, callers=0
-//   TopologySetMaxZoneSize                                       @ 006b6844  body=50, callers=0
-//   TopologySetPathPriority                                      @ 006b69d0  body=52, callers=0
-//   TopologySetPathQuadTree                                      @ 006b690c  body=50, callers=0
-//   TopologySetPosSearchRadius                                   @ 006b6a34  body=50, callers=0
-//   TopologySetTopologyPriority                                  @ 006b696c  body=52, callers=0
-//   TopologySetTopologyQuadTree                                  @ 006b68a8  body=50, callers=0
-//   TopologySetZoneCheckedByIndex                                @ 006b76a8  body=128, callers=0
-//   TopologySetZoneNeedPathByIndex                               @ 006b74e4  body=128, callers=0
-//   TopologySetZoneRegionByIndex                                 @ 006b77ac  body=128, callers=0
-//   TopologySetZoneSize                                          @ 006b67e4  body=50, callers=0
-//   TopologySetZoneWeightByIndex                                 @ 006b6fc8  body=128, callers=0
-//   TopologyUpdate                                               @ 006b66d4  body=224, callers=0
+//   IsTopologyExist                                              @ 006b64a8  body=22, c=0/1
+//   TopologyAddPathGameObjectByHandle                            @ 006b64c0  body=72, c=0/3
+//   TopologyAddPathGroupByHandle                                 @ 006b6534  body=72, c=0/3
+//   TopologyBuild                                                @ 006b6670  body=43, c=0/2
+//   TopologyClearPathGameObjects                                 @ 006b6508  body=43, c=0/2
+//   TopologyClearPathGroups                                      @ 006b657c  body=43, c=0/2
+//   TopologyCreate                                               @ 006b6460  body=71, c=0/2
+//   TopologyGetBufferSize                                        @ 006b6b34  body=44, c=0/1
+//   TopologyGetBypassMap                                         @ 006b6a68  body=119, c=0/1
+//   TopologyGetConnectionRadius                                  @ 006b6b94  body=44, c=0/1
+//   TopologyGetDistValue                                         @ 006b7884  body=146, c=0/3
+//   TopologyGetMaxZoneSize                                       @ 006b6818  body=44, c=0/1
+//   TopologyGetPath                                              @ 006b65a8  body=43, c=0/2
+//   TopologyGetPathAroundCollision                               @ 006b7bb8  body=127, c=0/3
+//   TopologyGetPathDistance                                      @ 006b6ae0  body=82, c=0/2
+//   TopologyGetPathExt                                           @ 006b65d4  body=144, c=0/6
+//   TopologyGetPathPriority                                      @ 006b69a0  body=45, c=0/1
+//   TopologyGetPathQuadTree                                      @ 006b68dc  body=45, c=0/1
+//   TopologyGetPathToZone                                        @ 006b79fc  body=125, c=0/4
+//   TopologyGetPosSearchRadius                                   @ 006b6a04  body=45, c=0/1
+//   TopologyGetPositionInRegion                                  @ 006b782c  body=85, c=0/2
+//   TopologyGetTopologyPriority                                  @ 006b6940  body=44, c=0/1
+//   TopologyGetTopologyQuadTree                                  @ 006b6878  body=45, c=0/1
+//   TopologyGetWeightPathFromZone                                @ 006b7b10  body=104, c=0/4
+//   TopologyGetZoneBufferByIndex                                 @ 006b7048  body=129, c=0/3
+//   TopologyGetZoneCenterByIndex                                 @ 006b6d18  body=175, c=0/3
+//   TopologyGetZoneCheckedByIndex                                @ 006b7624  body=129, c=0/3
+//   TopologyGetZoneConnectionByIndex                             @ 006b7154  body=210, c=0/3
+//   TopologyGetZoneConnectionDistByIndex                         @ 006b7228  body=211, c=0/3
+//   TopologyGetZoneConnectionsCountByIndex                       @ 006b70cc  body=135, c=0/3
+//   TopologyGetZoneExtents                                       @ 006b7564  body=190, c=0/3
+//   TopologyGetZoneIndex                                         @ 006b6bf4  body=144, c=0/3
+//   TopologyGetZoneIndexByArrayIndices                           @ 006b6c88  body=92, c=0/2
+//   TopologyGetZoneNeedPathByIndex                               @ 006b7460  body=129, c=0/3
+//   TopologyGetZoneNeighbourByIndex                              @ 006b7384  body=217, c=0/3
+//   TopologyGetZoneNeighboursCountByIndex                        @ 006b72fc  body=135, c=0/3
+//   TopologyGetZoneRegionByIndex                                 @ 006b7728  body=130, c=0/3
+//   TopologyGetZoneSize                                          @ 006b67b8  body=44, c=0/1
+//   TopologyGetZoneTrackPointCoordsByIndex                       @ 006b6e50  body=236, c=0/3
+//   TopologyGetZoneTrackPointsCountByIndex                       @ 006b6dc8  body=135, c=0/3
+//   TopologyGetZoneWeightByIndex                                 @ 006b6f3c  body=138, c=0/3
+//   TopologyGetZonesCount                                        @ 006b6ce4  body=50, c=0/2
+//   TopologyGetZonesGraphDist                                    @ 006b7b78  body=64, c=0/2
+//   TopologyGetZonesPath                                         @ 006b791c  body=221, c=0/4
+//   TopologyGetZonesWeightPath                                   @ 006b7a7c  body=147, c=0/4
+//   TopologyLoadFromFile                                         @ 006b7c7c  body=52, c=0/2
+//   TopologyRecalcAllQuadTrees                                   @ 006b669c  body=55, c=0/2
+//   TopologySaveToFile                                           @ 006b7c48  body=52, c=0/2
+//   TopologySetBufferSize                                        @ 006b6b60  body=52, c=0/2
+//   TopologySetConnectionRadius                                  @ 006b6bc0  body=52, c=0/2
+//   TopologySetMaxZoneSize                                       @ 006b6844  body=50, c=0/1
+//   TopologySetPathPriority                                      @ 006b69d0  body=52, c=0/2
+//   TopologySetPathQuadTree                                      @ 006b690c  body=50, c=0/1
+//   TopologySetPosSearchRadius                                   @ 006b6a34  body=50, c=0/1
+//   TopologySetTopologyPriority                                  @ 006b696c  body=52, c=0/2
+//   TopologySetTopologyQuadTree                                  @ 006b68a8  body=50, c=0/1
+//   TopologySetZoneCheckedByIndex                                @ 006b76a8  body=128, c=0/3
+//   TopologySetZoneNeedPathByIndex                               @ 006b74e4  body=128, c=0/3
+//   TopologySetZoneRegionByIndex                                 @ 006b77ac  body=128, c=0/3
+//   TopologySetZoneSize                                          @ 006b67e4  body=50, c=0/1
+//   TopologySetZoneWeightByIndex                                 @ 006b6fc8  body=128, c=0/3
+//   TopologyUpdate                                               @ 006b66d4  body=224, c=0/3
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      006b64a8
-// name:      IsTopologyExist
-// signature: DWS-native: function IsTopologyExist: Boolean
-// body_size: 22
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- IsTopologyExist  @006b64a8  body=22  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function IsTopologyExist: Boolean */
@@ -91,14 +85,8 @@ bool __stdcall IsTopologyExist(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b64c0
-// name:      TopologyAddPathGameObjectByHandle
-// signature: DWS-native: procedure TopologyAddPathGameObjectByHandle(gohandle: Integer)
-// body_size: 72
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_007dc60c, GetDMScriptRoot
-// ====================================================================== //
+// --- TopologyAddPathGameObjectByHandle  @006b64c0  body=72  c=0/3 ---
+//   callees: FUN_00706090, FUN_007dc60c, GetDMScriptRoot
 
 
 /* DWS-native: procedure TopologyAddPathGameObjectByHandle(gohandle: Integer) */
@@ -124,14 +112,8 @@ void __stdcall TopologyAddPathGameObjectByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      006b6534
-// name:      TopologyAddPathGroupByHandle
-// signature: DWS-native: procedure TopologyAddPathGroupByHandle(grhandle: Integer)
-// body_size: 72
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007dc63c, GetDMScriptRoot
-// ====================================================================== //
+// --- TopologyAddPathGroupByHandle  @006b6534  body=72  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007dc63c, GetDMScriptRoot
 
 
 /* DWS-native: procedure TopologyAddPathGroupByHandle(grhandle: Integer) */
@@ -157,14 +139,8 @@ void __stdcall TopologyAddPathGroupByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      006b6670
-// name:      TopologyBuild
-// signature: DWS-native: procedure TopologyBuild
-// body_size: 43
-// callers (0): (none)
-// callees (2): FUN_007dcbc0, GetDMScriptRoot
-// ====================================================================== //
+// --- TopologyBuild  @006b6670  body=43  c=0/2 ---
+//   callees: FUN_007dcbc0, GetDMScriptRoot
 
 
 /* DWS-native: procedure TopologyBuild */
@@ -183,14 +159,8 @@ void __stdcall TopologyBuild(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b6508
-// name:      TopologyClearPathGameObjects
-// signature: DWS-native: procedure TopologyClearPathGameObjects
-// body_size: 43
-// callers (0): (none)
-// callees (2): FUN_007dc630, GetDMScriptRoot
-// ====================================================================== //
+// --- TopologyClearPathGameObjects  @006b6508  body=43  c=0/2 ---
+//   callees: FUN_007dc630, GetDMScriptRoot
 
 
 /* DWS-native: procedure TopologyClearPathGameObjects */
@@ -209,14 +179,8 @@ void __stdcall TopologyClearPathGameObjects(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b657c
-// name:      TopologyClearPathGroups
-// signature: DWS-native: procedure TopologyClearPathGroups
-// body_size: 43
-// callers (0): (none)
-// callees (2): FUN_007dc660, GetDMScriptRoot
-// ====================================================================== //
+// --- TopologyClearPathGroups  @006b657c  body=43  c=0/2 ---
+//   callees: FUN_007dc660, GetDMScriptRoot
 
 
 /* DWS-native: procedure TopologyClearPathGroups */
@@ -235,14 +199,8 @@ void __stdcall TopologyClearPathGroups(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b6460
-// name:      TopologyCreate
-// signature: DWS-native: procedure TopologyCreate
-// body_size: 71
-// callers (0): (none)
-// callees (2): FUN_007dad44, GetDMScriptRoot
-// ====================================================================== //
+// --- TopologyCreate  @006b6460  body=71  c=0/2 ---
+//   callees: FUN_007dad44, GetDMScriptRoot
 
 
 /* DWS-native: procedure TopologyCreate */
@@ -270,14 +228,8 @@ void __stdcall TopologyCreate(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b6b34
-// name:      TopologyGetBufferSize
-// signature: DWS-native: function TopologyGetBufferSize: Integer
-// body_size: 44
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- TopologyGetBufferSize  @006b6b34  body=44  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function TopologyGetBufferSize: Integer */
@@ -296,14 +248,8 @@ int __stdcall TopologyGetBufferSize(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b6a68
-// name:      TopologyGetBypassMap
-// signature: DWS-native: procedure TopologyGetBypassMap(i, j: Integer; var index, val: Integer)
-// body_size: 119
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- TopologyGetBypassMap  @006b6a68  body=119  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: procedure TopologyGetBypassMap(i, j: Integer; var index, val: Integer) */
@@ -332,14 +278,8 @@ void __stdcall TopologyGetBypassMap(int i,int j,int *index,int val)
 }
 
 
-// ====================================================================== //
-// addr:      006b6b94
-// name:      TopologyGetConnectionRadius
-// signature: DWS-native: function TopologyGetConnectionRadius: Integer
-// body_size: 44
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- TopologyGetConnectionRadius  @006b6b94  body=44  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function TopologyGetConnectionRadius: Integer */
@@ -358,14 +298,8 @@ int __stdcall TopologyGetConnectionRadius(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b7884
-// name:      TopologyGetDistValue
-// signature: DWS-native: function TopologyGetDistValue(x, y: Float): Integer
-// body_size: 146
-// callers (0): (none)
-// callees (3): FUN_004a6aa0, FUN_007db03c, GetDMScriptRoot
-// ====================================================================== //
+// --- TopologyGetDistValue  @006b7884  body=146  c=0/3 ---
+//   callees: FUN_004a6aa0, FUN_007db03c, GetDMScriptRoot
 
 
 /* DWS-native: function TopologyGetDistValue(x, y: Float): Integer */
@@ -393,14 +327,8 @@ int __stdcall TopologyGetDistValue(float x,float y)
 }
 
 
-// ====================================================================== //
-// addr:      006b6818
-// name:      TopologyGetMaxZoneSize
-// signature: DWS-native: function TopologyGetMaxZoneSize: Integer
-// body_size: 44
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- TopologyGetMaxZoneSize  @006b6818  body=44  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function TopologyGetMaxZoneSize: Integer */
@@ -419,14 +347,8 @@ int __stdcall TopologyGetMaxZoneSize(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b65a8
-// name:      TopologyGetPath
-// signature: DWS-native: procedure TopologyGetPath
-// body_size: 43
-// callers (0): (none)
-// callees (2): FUN_007e0d7c, GetDMScriptRoot
-// ====================================================================== //
+// --- TopologyGetPath  @006b65a8  body=43  c=0/2 ---
+//   callees: FUN_007e0d7c, GetDMScriptRoot
 
 
 /* DWS-native: procedure TopologyGetPath */
@@ -445,14 +367,8 @@ void __stdcall TopologyGetPath(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b7bb8
-// name:      TopologyGetPathAroundCollision
-// signature: DWS-native: procedure TopologyGetPathAroundCollision(xStart, yStart, xEnd, yEnd: Float)
-// body_size: 127
-// callers (0): (none)
-// callees (3): FUN_00406e7c, FUN_007dfe14, GetDMScriptRoot
-// ====================================================================== //
+// --- TopologyGetPathAroundCollision  @006b7bb8  body=127  c=0/3 ---
+//   callees: FUN_00406e7c, FUN_007dfe14, GetDMScriptRoot
 
 
 /* DWS-native: procedure TopologyGetPathAroundCollision(xStart, yStart, xEnd, yEnd: Float) */
@@ -492,14 +408,8 @@ void __stdcall TopologyGetPathAroundCollision(float xStart,float yStart,float xE
 }
 
 
-// ====================================================================== //
-// addr:      006b6ae0
-// name:      TopologyGetPathDistance
-// signature: DWS-native: function TopologyGetPathDistance(stx, sty, endx, endy: Float; birregular: Boolean): Float
-// body_size: 82
-// callers (0): (none)
-// callees (2): FUN_007e3680, GetDMScriptRoot
-// ====================================================================== //
+// --- TopologyGetPathDistance  @006b6ae0  body=82  c=0/2 ---
+//   callees: FUN_007e3680, GetDMScriptRoot
 
 
 /* DWS-native: function TopologyGetPathDistance(stx, sty, endx, endy: Float; birregular: Boolean):
@@ -523,14 +433,8 @@ float __stdcall TopologyGetPathDistance(float stx,float sty,float endx,float end
 }
 
 
-// ====================================================================== //
-// addr:      006b65d4
-// name:      TopologyGetPathExt
-// signature: DWS-native: procedure TopologyGetPathExt(quadtree, prior: Integer; tpo: String)
-// body_size: 144
-// callers (0): (none)
-// callees (6): FUN_00405400, FUN_004058b0, FUN_007db0c0, FUN_007e0d8c, FUN_00895358, GetDMScriptRoot
-// ====================================================================== //
+// --- TopologyGetPathExt  @006b65d4  body=144  c=0/6 ---
+//   callees: FUN_00405400, FUN_004058b0, FUN_007db0c0, FUN_007e0d8c, FUN_00895358, GetDMScriptRoot
 
 
 /* DWS-native: procedure TopologyGetPathExt(quadtree, prior: Integer; tpo: String) */
@@ -571,14 +475,8 @@ void __stdcall TopologyGetPathExt(int quadtree,int prior,char *tpo)
 }
 
 
-// ====================================================================== //
-// addr:      006b69a0
-// name:      TopologyGetPathPriority
-// signature: DWS-native: function TopologyGetPathPriority: Integer
-// body_size: 45
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- TopologyGetPathPriority  @006b69a0  body=45  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function TopologyGetPathPriority: Integer */
@@ -597,14 +495,8 @@ int __stdcall TopologyGetPathPriority(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b68dc
-// name:      TopologyGetPathQuadTree
-// signature: DWS-native: function TopologyGetPathQuadTree: Integer
-// body_size: 45
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- TopologyGetPathQuadTree  @006b68dc  body=45  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function TopologyGetPathQuadTree: Integer */
@@ -623,14 +515,8 @@ int __stdcall TopologyGetPathQuadTree(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b79fc
-// name:      TopologyGetPathToZone
-// signature: DWS-native: procedure TopologyGetPathToZone(zone: Integer)
-// body_size: 125
-// callers (0): (none)
-// callees (4): FUN_00406b7c, FUN_004a6b30, FUN_007e0854, GetDMScriptRoot
-// ====================================================================== //
+// --- TopologyGetPathToZone  @006b79fc  body=125  c=0/4 ---
+//   callees: FUN_00406b7c, FUN_004a6b30, FUN_007e0854, GetDMScriptRoot
 
 
 /* DWS-native: procedure TopologyGetPathToZone(zone: Integer) */
@@ -657,14 +543,8 @@ void __stdcall TopologyGetPathToZone(int zone)
 }
 
 
-// ====================================================================== //
-// addr:      006b6a04
-// name:      TopologyGetPosSearchRadius
-// signature: DWS-native: function TopologyGetPosSearchRadius: Integer
-// body_size: 45
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- TopologyGetPosSearchRadius  @006b6a04  body=45  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function TopologyGetPosSearchRadius: Integer */
@@ -683,14 +563,8 @@ int __stdcall TopologyGetPosSearchRadius(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b782c
-// name:      TopologyGetPositionInRegion
-// signature: DWS-native: function TopologyGetPositionInRegion(x, y : Float; region, rad : Integer; var resX, resY : Float) : Boolean
-// body_size: 85
-// callers (0): (none)
-// callees (2): FUN_007dc8e0, GetDMScriptRoot
-// ====================================================================== //
+// --- TopologyGetPositionInRegion  @006b782c  body=85  c=0/2 ---
+//   callees: FUN_007dc8e0, GetDMScriptRoot
 
 
 /* DWS-native: function TopologyGetPositionInRegion(x, y : Float; region, rad : Integer; var resX,
@@ -719,14 +593,8 @@ TopologyGetPositionInRegion(float x,float y,int region,int rad,float *resX,float
 }
 
 
-// ====================================================================== //
-// addr:      006b6940
-// name:      TopologyGetTopologyPriority
-// signature: DWS-native: function TopologyGetTopologyPriority: Integer
-// body_size: 44
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- TopologyGetTopologyPriority  @006b6940  body=44  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function TopologyGetTopologyPriority: Integer */
@@ -745,14 +613,8 @@ int __stdcall TopologyGetTopologyPriority(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b6878
-// name:      TopologyGetTopologyQuadTree
-// signature: DWS-native: function TopologyGetTopologyQuadTree: Integer
-// body_size: 45
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- TopologyGetTopologyQuadTree  @006b6878  body=45  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function TopologyGetTopologyQuadTree: Integer */
@@ -771,14 +633,8 @@ int __stdcall TopologyGetTopologyQuadTree(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b7b10
-// name:      TopologyGetWeightPathFromZone
-// signature: DWS-native: function TopologyGetWeightPathFromZone(zone: Integer; onlyNearest: Boolean): Integer
-// body_size: 104
-// callers (0): (none)
-// callees (4): FUN_00406b7c, FUN_0050fba0, FUN_007e04c4, GetDMScriptRoot
-// ====================================================================== //
+// --- TopologyGetWeightPathFromZone  @006b7b10  body=104  c=0/4 ---
+//   callees: FUN_00406b7c, FUN_0050fba0, FUN_007e04c4, GetDMScriptRoot
 
 
 /* DWS-native: function TopologyGetWeightPathFromZone(zone: Integer; onlyNearest: Boolean): Integer
@@ -810,14 +666,8 @@ int __stdcall TopologyGetWeightPathFromZone(int zone,bool onlyNearest)
 }
 
 
-// ====================================================================== //
-// addr:      006b7048
-// name:      TopologyGetZoneBufferByIndex
-// signature: DWS-native: function TopologyGetZoneBufferByIndex(ind: Integer): Pointer
-// body_size: 129
-// callers (0): (none)
-// callees (3): FUN_00406b7c, FUN_004a6b30, GetDMScriptRoot
-// ====================================================================== //
+// --- TopologyGetZoneBufferByIndex  @006b7048  body=129  c=0/3 ---
+//   callees: FUN_00406b7c, FUN_004a6b30, GetDMScriptRoot
 
 
 /* DWS-native: function TopologyGetZoneBufferByIndex(ind: Integer): Pointer */
@@ -845,14 +695,8 @@ undefined * __stdcall TopologyGetZoneBufferByIndex(int ind)
 }
 
 
-// ====================================================================== //
-// addr:      006b6d18
-// name:      TopologyGetZoneCenterByIndex
-// signature: DWS-native: procedure TopologyGetZoneCenterByIndex(ind: Integer; var x, y: Float)
-// body_size: 175
-// callers (0): (none)
-// callees (3): FUN_00406b7c, FUN_004a6b30, GetDMScriptRoot
-// ====================================================================== //
+// --- TopologyGetZoneCenterByIndex  @006b6d18  body=175  c=0/3 ---
+//   callees: FUN_00406b7c, FUN_004a6b30, GetDMScriptRoot
 
 
 /* DWS-native: procedure TopologyGetZoneCenterByIndex(ind: Integer; var x, y: Float) */
@@ -887,14 +731,8 @@ void __stdcall TopologyGetZoneCenterByIndex(int ind,float *x,float y)
 }
 
 
-// ====================================================================== //
-// addr:      006b7624
-// name:      TopologyGetZoneCheckedByIndex
-// signature: DWS-native: function TopologyGetZoneCheckedByIndex(ind: Integer): Boolean
-// body_size: 129
-// callers (0): (none)
-// callees (3): FUN_00406b7c, FUN_004a6b30, GetDMScriptRoot
-// ====================================================================== //
+// --- TopologyGetZoneCheckedByIndex  @006b7624  body=129  c=0/3 ---
+//   callees: FUN_00406b7c, FUN_004a6b30, GetDMScriptRoot
 
 
 /* DWS-native: function TopologyGetZoneCheckedByIndex(ind: Integer): Boolean */
@@ -922,14 +760,8 @@ bool __stdcall TopologyGetZoneCheckedByIndex(int ind)
 }
 
 
-// ====================================================================== //
-// addr:      006b7154
-// name:      TopologyGetZoneConnectionByIndex
-// signature: DWS-native: function TopologyGetZoneConnectionByIndex(zone, ind: Integer): Integer
-// body_size: 210
-// callers (0): (none)
-// callees (3): FUN_00406b7c, FUN_004a6b30, GetDMScriptRoot
-// ====================================================================== //
+// --- TopologyGetZoneConnectionByIndex  @006b7154  body=210  c=0/3 ---
+//   callees: FUN_00406b7c, FUN_004a6b30, GetDMScriptRoot
 
 
 /* DWS-native: function TopologyGetZoneConnectionByIndex(zone, ind: Integer): Integer */
@@ -964,14 +796,8 @@ int __stdcall TopologyGetZoneConnectionByIndex(int zone,int ind)
 }
 
 
-// ====================================================================== //
-// addr:      006b7228
-// name:      TopologyGetZoneConnectionDistByIndex
-// signature: DWS-native: function TopologyGetZoneConnectionDistByIndex(zone, ind: Integer): Integer
-// body_size: 211
-// callers (0): (none)
-// callees (3): FUN_00406b7c, FUN_004a6b30, GetDMScriptRoot
-// ====================================================================== //
+// --- TopologyGetZoneConnectionDistByIndex  @006b7228  body=211  c=0/3 ---
+//   callees: FUN_00406b7c, FUN_004a6b30, GetDMScriptRoot
 
 
 /* DWS-native: function TopologyGetZoneConnectionDistByIndex(zone, ind: Integer): Integer */
@@ -1006,14 +832,8 @@ int __stdcall TopologyGetZoneConnectionDistByIndex(int zone,int ind)
 }
 
 
-// ====================================================================== //
-// addr:      006b70cc
-// name:      TopologyGetZoneConnectionsCountByIndex
-// signature: DWS-native: function TopologyGetZoneConnectionsCountByIndex(zone: Integer): Integer
-// body_size: 135
-// callers (0): (none)
-// callees (3): FUN_00406b7c, FUN_004a6b30, GetDMScriptRoot
-// ====================================================================== //
+// --- TopologyGetZoneConnectionsCountByIndex  @006b70cc  body=135  c=0/3 ---
+//   callees: FUN_00406b7c, FUN_004a6b30, GetDMScriptRoot
 
 
 /* DWS-native: function TopologyGetZoneConnectionsCountByIndex(zone: Integer): Integer */
@@ -1043,14 +863,8 @@ int __stdcall TopologyGetZoneConnectionsCountByIndex(int zone)
 }
 
 
-// ====================================================================== //
-// addr:      006b7564
-// name:      TopologyGetZoneExtents
-// signature: DWS-native: procedure TopologyGetZoneExtents(zone: Integer; var imin, jmin, imax, jmax: Integer)
-// body_size: 190
-// callers (0): (none)
-// callees (3): FUN_00406b7c, FUN_004a6b30, GetDMScriptRoot
-// ====================================================================== //
+// --- TopologyGetZoneExtents  @006b7564  body=190  c=0/3 ---
+//   callees: FUN_00406b7c, FUN_004a6b30, GetDMScriptRoot
 
 
 /* DWS-native: procedure TopologyGetZoneExtents(zone: Integer; var imin, jmin, imax, jmax: Integer)
@@ -1087,14 +901,8 @@ void __stdcall TopologyGetZoneExtents(int zone,int *imin,int jmin,int imax,int j
 }
 
 
-// ====================================================================== //
-// addr:      006b6bf4
-// name:      TopologyGetZoneIndex
-// signature: DWS-native: function TopologyGetZoneIndex(x, y: Float): Integer
-// body_size: 144
-// callers (0): (none)
-// callees (3): FUN_004a6aa0, FUN_007dafb8, GetDMScriptRoot
-// ====================================================================== //
+// --- TopologyGetZoneIndex  @006b6bf4  body=144  c=0/3 ---
+//   callees: FUN_004a6aa0, FUN_007dafb8, GetDMScriptRoot
 
 
 /* DWS-native: function TopologyGetZoneIndex(x, y: Float): Integer */
@@ -1121,14 +929,8 @@ int __stdcall TopologyGetZoneIndex(float x,float y)
 }
 
 
-// ====================================================================== //
-// addr:      006b6c88
-// name:      TopologyGetZoneIndexByArrayIndices
-// signature: DWS-native: function TopologyGetZoneIndexByArrayIndices(i, j: Integer): Integer
-// body_size: 92
-// callers (0): (none)
-// callees (2): FUN_007dafb8, GetDMScriptRoot
-// ====================================================================== //
+// --- TopologyGetZoneIndexByArrayIndices  @006b6c88  body=92  c=0/2 ---
+//   callees: FUN_007dafb8, GetDMScriptRoot
 
 
 /* DWS-native: function TopologyGetZoneIndexByArrayIndices(i, j: Integer): Integer */
@@ -1154,14 +956,8 @@ int __stdcall TopologyGetZoneIndexByArrayIndices(int i,int j)
 }
 
 
-// ====================================================================== //
-// addr:      006b7460
-// name:      TopologyGetZoneNeedPathByIndex
-// signature: DWS-native: function TopologyGetZoneNeedPathByIndex(zone: Integer): Boolean
-// body_size: 129
-// callers (0): (none)
-// callees (3): FUN_00406b7c, FUN_004a6b30, GetDMScriptRoot
-// ====================================================================== //
+// --- TopologyGetZoneNeedPathByIndex  @006b7460  body=129  c=0/3 ---
+//   callees: FUN_00406b7c, FUN_004a6b30, GetDMScriptRoot
 
 
 /* DWS-native: function TopologyGetZoneNeedPathByIndex(zone: Integer): Boolean */
@@ -1189,14 +985,8 @@ bool __stdcall TopologyGetZoneNeedPathByIndex(int zone)
 }
 
 
-// ====================================================================== //
-// addr:      006b7384
-// name:      TopologyGetZoneNeighbourByIndex
-// signature: DWS-native: function TopologyGetZoneNeighbourByIndex(zone, ind: Integer): Integer
-// body_size: 217
-// callers (0): (none)
-// callees (3): FUN_00406b7c, FUN_004a6b30, GetDMScriptRoot
-// ====================================================================== //
+// --- TopologyGetZoneNeighbourByIndex  @006b7384  body=217  c=0/3 ---
+//   callees: FUN_00406b7c, FUN_004a6b30, GetDMScriptRoot
 
 
 /* DWS-native: function TopologyGetZoneNeighbourByIndex(zone, ind: Integer): Integer */
@@ -1231,14 +1021,8 @@ int __stdcall TopologyGetZoneNeighbourByIndex(int zone,int ind)
 }
 
 
-// ====================================================================== //
-// addr:      006b72fc
-// name:      TopologyGetZoneNeighboursCountByIndex
-// signature: DWS-native: function TopologyGetZoneNeighboursCountByIndex(zone: Integer): Integer
-// body_size: 135
-// callers (0): (none)
-// callees (3): FUN_00406b7c, FUN_004a6b30, GetDMScriptRoot
-// ====================================================================== //
+// --- TopologyGetZoneNeighboursCountByIndex  @006b72fc  body=135  c=0/3 ---
+//   callees: FUN_00406b7c, FUN_004a6b30, GetDMScriptRoot
 
 
 /* DWS-native: function TopologyGetZoneNeighboursCountByIndex(zone: Integer): Integer */
@@ -1268,14 +1052,8 @@ int __stdcall TopologyGetZoneNeighboursCountByIndex(int zone)
 }
 
 
-// ====================================================================== //
-// addr:      006b7728
-// name:      TopologyGetZoneRegionByIndex
-// signature: DWS-native: function TopologyGetZoneRegionByIndex(ind: Integer): Integer
-// body_size: 130
-// callers (0): (none)
-// callees (3): FUN_00406b7c, FUN_004a6b30, GetDMScriptRoot
-// ====================================================================== //
+// --- TopologyGetZoneRegionByIndex  @006b7728  body=130  c=0/3 ---
+//   callees: FUN_00406b7c, FUN_004a6b30, GetDMScriptRoot
 
 
 /* DWS-native: function TopologyGetZoneRegionByIndex(ind: Integer): Integer */
@@ -1302,14 +1080,8 @@ int __stdcall TopologyGetZoneRegionByIndex(int ind)
 }
 
 
-// ====================================================================== //
-// addr:      006b67b8
-// name:      TopologyGetZoneSize
-// signature: DWS-native: function TopologyGetZoneSize: Integer
-// body_size: 44
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- TopologyGetZoneSize  @006b67b8  body=44  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function TopologyGetZoneSize: Integer */
@@ -1328,14 +1100,8 @@ int __stdcall TopologyGetZoneSize(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b6e50
-// name:      TopologyGetZoneTrackPointCoordsByIndex
-// signature: DWS-native: procedure TopologyGetZoneTrackPointCoordsByIndex(tzind, tpind: Integer; var x, y: Float)
-// body_size: 236
-// callers (0): (none)
-// callees (3): FUN_00406b7c, FUN_004a6b30, GetDMScriptRoot
-// ====================================================================== //
+// --- TopologyGetZoneTrackPointCoordsByIndex  @006b6e50  body=236  c=0/3 ---
+//   callees: FUN_00406b7c, FUN_004a6b30, GetDMScriptRoot
 
 
 /* DWS-native: procedure TopologyGetZoneTrackPointCoordsByIndex(tzind, tpind: Integer; var x, y:
@@ -1376,14 +1142,8 @@ void __stdcall TopologyGetZoneTrackPointCoordsByIndex(int tzind,int tpind,float 
 }
 
 
-// ====================================================================== //
-// addr:      006b6dc8
-// name:      TopologyGetZoneTrackPointsCountByIndex
-// signature: DWS-native: function TopologyGetZoneTrackPointsCountByIndex(ind: Integer): Integer
-// body_size: 135
-// callers (0): (none)
-// callees (3): FUN_00406b7c, FUN_004a6b30, GetDMScriptRoot
-// ====================================================================== //
+// --- TopologyGetZoneTrackPointsCountByIndex  @006b6dc8  body=135  c=0/3 ---
+//   callees: FUN_00406b7c, FUN_004a6b30, GetDMScriptRoot
 
 
 /* DWS-native: function TopologyGetZoneTrackPointsCountByIndex(ind: Integer): Integer */
@@ -1413,14 +1173,8 @@ int __stdcall TopologyGetZoneTrackPointsCountByIndex(int ind)
 }
 
 
-// ====================================================================== //
-// addr:      006b6f3c
-// name:      TopologyGetZoneWeightByIndex
-// signature: DWS-native: function TopologyGetZoneWeightByIndex(ind: Integer): Float
-// body_size: 138
-// callers (0): (none)
-// callees (3): FUN_00406b7c, FUN_004a6b30, GetDMScriptRoot
-// ====================================================================== //
+// --- TopologyGetZoneWeightByIndex  @006b6f3c  body=138  c=0/3 ---
+//   callees: FUN_00406b7c, FUN_004a6b30, GetDMScriptRoot
 
 
 /* DWS-native: function TopologyGetZoneWeightByIndex(ind: Integer): Float */
@@ -1454,14 +1208,8 @@ float __stdcall TopologyGetZoneWeightByIndex(int ind)
 }
 
 
-// ====================================================================== //
-// addr:      006b6ce4
-// name:      TopologyGetZonesCount
-// signature: DWS-native: function TopologyGetZonesCount: Integer
-// body_size: 50
-// callers (0): (none)
-// callees (2): FUN_00406b7c, GetDMScriptRoot
-// ====================================================================== //
+// --- TopologyGetZonesCount  @006b6ce4  body=50  c=0/2 ---
+//   callees: FUN_00406b7c, GetDMScriptRoot
 
 
 /* DWS-native: function TopologyGetZonesCount: Integer */
@@ -1483,14 +1231,8 @@ int __stdcall TopologyGetZonesCount(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b7b78
-// name:      TopologyGetZonesGraphDist
-// signature: DWS-native: function TopologyGetZonesGraphDist(stind, endind, maxdist: Integer): Integer
-// body_size: 64
-// callers (0): (none)
-// callees (2): FUN_007e34dc, GetDMScriptRoot
-// ====================================================================== //
+// --- TopologyGetZonesGraphDist  @006b7b78  body=64  c=0/2 ---
+//   callees: FUN_007e34dc, GetDMScriptRoot
 
 
 /* DWS-native: function TopologyGetZonesGraphDist(stind, endind, maxdist: Integer): Integer */
@@ -1514,14 +1256,8 @@ int __stdcall TopologyGetZonesGraphDist(int stind,int endind,int maxdist)
 }
 
 
-// ====================================================================== //
-// addr:      006b791c
-// name:      TopologyGetZonesPath
-// signature: DWS-native: function TopologyGetZonesPath(stind, endind: Integer): Boolean
-// body_size: 221
-// callers (0): (none)
-// callees (4): FUN_00406b7c, FUN_004a6b30, FUN_007e0854, GetDMScriptRoot
-// ====================================================================== //
+// --- TopologyGetZonesPath  @006b791c  body=221  c=0/4 ---
+//   callees: FUN_00406b7c, FUN_004a6b30, FUN_007e0854, GetDMScriptRoot
 
 
 /* DWS-native: function TopologyGetZonesPath(stind, endind: Integer): Boolean */
@@ -1566,14 +1302,8 @@ bool __stdcall TopologyGetZonesPath(int stind,int endind)
 }
 
 
-// ====================================================================== //
-// addr:      006b7a7c
-// name:      TopologyGetZonesWeightPath
-// signature: DWS-native: function TopologyGetZonesWeightPath(stind, endind: Integer): Boolean
-// body_size: 147
-// callers (0): (none)
-// callees (4): FUN_00406b7c, FUN_0050fba0, FUN_007e0810, GetDMScriptRoot
-// ====================================================================== //
+// --- TopologyGetZonesWeightPath  @006b7a7c  body=147  c=0/4 ---
+//   callees: FUN_00406b7c, FUN_0050fba0, FUN_007e0810, GetDMScriptRoot
 
 
 /* DWS-native: function TopologyGetZonesWeightPath(stind, endind: Integer): Boolean */
@@ -1612,14 +1342,8 @@ bool __stdcall TopologyGetZonesWeightPath(int stind,int endind)
 }
 
 
-// ====================================================================== //
-// addr:      006b7c7c
-// name:      TopologyLoadFromFile
-// signature: DWS-native: procedure TopologyLoadFromFile(const filename: String)
-// body_size: 52
-// callers (0): (none)
-// callees (2): FUN_007e3c94, GetDMScriptRoot
-// ====================================================================== //
+// --- TopologyLoadFromFile  @006b7c7c  body=52  c=0/2 ---
+//   callees: FUN_007e3c94, GetDMScriptRoot
 
 
 /* DWS-native: procedure TopologyLoadFromFile(const filename: String) */
@@ -1639,14 +1363,8 @@ void __stdcall TopologyLoadFromFile(char *filename)
 }
 
 
-// ====================================================================== //
-// addr:      006b669c
-// name:      TopologyRecalcAllQuadTrees
-// signature: DWS-native: procedure TopologyRecalcAllQuadTrees
-// body_size: 55
-// callers (0): (none)
-// callees (2): FUN_007d9bf4, GetDMScriptRoot
-// ====================================================================== //
+// --- TopologyRecalcAllQuadTrees  @006b669c  body=55  c=0/2 ---
+//   callees: FUN_007d9bf4, GetDMScriptRoot
 
 
 /* DWS-native: procedure TopologyRecalcAllQuadTrees */
@@ -1667,14 +1385,8 @@ void __stdcall TopologyRecalcAllQuadTrees(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b7c48
-// name:      TopologySaveToFile
-// signature: DWS-native: procedure TopologySaveToFile(const filename: String)
-// body_size: 52
-// callers (0): (none)
-// callees (2): FUN_007e3920, GetDMScriptRoot
-// ====================================================================== //
+// --- TopologySaveToFile  @006b7c48  body=52  c=0/2 ---
+//   callees: FUN_007e3920, GetDMScriptRoot
 
 
 /* DWS-native: procedure TopologySaveToFile(const filename: String) */
@@ -1694,14 +1406,8 @@ void __stdcall TopologySaveToFile(char *filename)
 }
 
 
-// ====================================================================== //
-// addr:      006b6b60
-// name:      TopologySetBufferSize
-// signature: DWS-native: procedure TopologySetBufferSize(val: Integer)
-// body_size: 52
-// callers (0): (none)
-// callees (2): FUN_007db120, GetDMScriptRoot
-// ====================================================================== //
+// --- TopologySetBufferSize  @006b6b60  body=52  c=0/2 ---
+//   callees: FUN_007db120, GetDMScriptRoot
 
 
 /* DWS-native: procedure TopologySetBufferSize(val: Integer) */
@@ -1720,14 +1426,8 @@ void __stdcall TopologySetBufferSize(int val)
 }
 
 
-// ====================================================================== //
-// addr:      006b6bc0
-// name:      TopologySetConnectionRadius
-// signature: DWS-native: procedure TopologySetConnectionRadius(val: Integer)
-// body_size: 52
-// callers (0): (none)
-// callees (2): FUN_007db17c, GetDMScriptRoot
-// ====================================================================== //
+// --- TopologySetConnectionRadius  @006b6bc0  body=52  c=0/2 ---
+//   callees: FUN_007db17c, GetDMScriptRoot
 
 
 /* DWS-native: procedure TopologySetConnectionRadius(val: Integer) */
@@ -1746,14 +1446,8 @@ void __stdcall TopologySetConnectionRadius(int val)
 }
 
 
-// ====================================================================== //
-// addr:      006b6844
-// name:      TopologySetMaxZoneSize
-// signature: DWS-native: procedure TopologySetMaxZoneSize(val: Integer)
-// body_size: 50
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- TopologySetMaxZoneSize  @006b6844  body=50  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: procedure TopologySetMaxZoneSize(val: Integer) */
@@ -1772,14 +1466,8 @@ void __stdcall TopologySetMaxZoneSize(int val)
 }
 
 
-// ====================================================================== //
-// addr:      006b69d0
-// name:      TopologySetPathPriority
-// signature: DWS-native: procedure TopologySetPathPriority(val: Integer)
-// body_size: 52
-// callers (0): (none)
-// callees (2): FUN_007db0f8, GetDMScriptRoot
-// ====================================================================== //
+// --- TopologySetPathPriority  @006b69d0  body=52  c=0/2 ---
+//   callees: FUN_007db0f8, GetDMScriptRoot
 
 
 /* DWS-native: procedure TopologySetPathPriority(val: Integer) */
@@ -1798,14 +1486,8 @@ void __stdcall TopologySetPathPriority(int val)
 }
 
 
-// ====================================================================== //
-// addr:      006b690c
-// name:      TopologySetPathQuadTree
-// signature: DWS-native: procedure TopologySetPathQuadTree(val: Integer)
-// body_size: 50
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- TopologySetPathQuadTree  @006b690c  body=50  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: procedure TopologySetPathQuadTree(val: Integer) */
@@ -1824,14 +1506,8 @@ void __stdcall TopologySetPathQuadTree(int val)
 }
 
 
-// ====================================================================== //
-// addr:      006b6a34
-// name:      TopologySetPosSearchRadius
-// signature: DWS-native: procedure TopologySetPosSearchRadius(val: Integer)
-// body_size: 50
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- TopologySetPosSearchRadius  @006b6a34  body=50  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: procedure TopologySetPosSearchRadius(val: Integer) */
@@ -1850,14 +1526,8 @@ void __stdcall TopologySetPosSearchRadius(int val)
 }
 
 
-// ====================================================================== //
-// addr:      006b696c
-// name:      TopologySetTopologyPriority
-// signature: DWS-native: procedure TopologySetTopologyPriority(val: Integer)
-// body_size: 52
-// callers (0): (none)
-// callees (2): FUN_007db0d0, GetDMScriptRoot
-// ====================================================================== //
+// --- TopologySetTopologyPriority  @006b696c  body=52  c=0/2 ---
+//   callees: FUN_007db0d0, GetDMScriptRoot
 
 
 /* DWS-native: procedure TopologySetTopologyPriority(val: Integer) */
@@ -1876,14 +1546,8 @@ void __stdcall TopologySetTopologyPriority(int val)
 }
 
 
-// ====================================================================== //
-// addr:      006b68a8
-// name:      TopologySetTopologyQuadTree
-// signature: DWS-native: procedure TopologySetTopologyQuadTree(val: Integer)
-// body_size: 50
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- TopologySetTopologyQuadTree  @006b68a8  body=50  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: procedure TopologySetTopologyQuadTree(val: Integer) */
@@ -1902,14 +1566,8 @@ void __stdcall TopologySetTopologyQuadTree(int val)
 }
 
 
-// ====================================================================== //
-// addr:      006b76a8
-// name:      TopologySetZoneCheckedByIndex
-// signature: DWS-native: procedure TopologySetZoneCheckedByIndex(ind: Integer; val: Boolean)
-// body_size: 128
-// callers (0): (none)
-// callees (3): FUN_00406b7c, FUN_004a6b30, GetDMScriptRoot
-// ====================================================================== //
+// --- TopologySetZoneCheckedByIndex  @006b76a8  body=128  c=0/3 ---
+//   callees: FUN_00406b7c, FUN_004a6b30, GetDMScriptRoot
 
 
 /* DWS-native: procedure TopologySetZoneCheckedByIndex(ind: Integer; val: Boolean) */
@@ -1936,14 +1594,8 @@ void __stdcall TopologySetZoneCheckedByIndex(int ind,bool val)
 }
 
 
-// ====================================================================== //
-// addr:      006b74e4
-// name:      TopologySetZoneNeedPathByIndex
-// signature: DWS-native: procedure TopologySetZoneNeedPathByIndex(zone: Integer; needpath: Boolean)
-// body_size: 128
-// callers (0): (none)
-// callees (3): FUN_00406b7c, FUN_004a6b30, GetDMScriptRoot
-// ====================================================================== //
+// --- TopologySetZoneNeedPathByIndex  @006b74e4  body=128  c=0/3 ---
+//   callees: FUN_00406b7c, FUN_004a6b30, GetDMScriptRoot
 
 
 /* DWS-native: procedure TopologySetZoneNeedPathByIndex(zone: Integer; needpath: Boolean) */
@@ -1970,14 +1622,8 @@ void __stdcall TopologySetZoneNeedPathByIndex(int zone,bool needpath)
 }
 
 
-// ====================================================================== //
-// addr:      006b77ac
-// name:      TopologySetZoneRegionByIndex
-// signature: DWS-native: procedure TopologySetZoneRegionByIndex(ind: Integer; val: Integer)
-// body_size: 128
-// callers (0): (none)
-// callees (3): FUN_00406b7c, FUN_004a6b30, GetDMScriptRoot
-// ====================================================================== //
+// --- TopologySetZoneRegionByIndex  @006b77ac  body=128  c=0/3 ---
+//   callees: FUN_00406b7c, FUN_004a6b30, GetDMScriptRoot
 
 
 /* DWS-native: procedure TopologySetZoneRegionByIndex(ind: Integer; val: Integer) */
@@ -2004,14 +1650,8 @@ void __stdcall TopologySetZoneRegionByIndex(int ind,int val)
 }
 
 
-// ====================================================================== //
-// addr:      006b67e4
-// name:      TopologySetZoneSize
-// signature: DWS-native: procedure TopologySetZoneSize(val: Integer)
-// body_size: 50
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- TopologySetZoneSize  @006b67e4  body=50  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: procedure TopologySetZoneSize(val: Integer) */
@@ -2030,14 +1670,8 @@ void __stdcall TopologySetZoneSize(int val)
 }
 
 
-// ====================================================================== //
-// addr:      006b6fc8
-// name:      TopologySetZoneWeightByIndex
-// signature: DWS-native: procedure TopologySetZoneWeightByIndex(ind: Integer; val: Float)
-// body_size: 128
-// callers (0): (none)
-// callees (3): FUN_00406b7c, FUN_004a6b30, GetDMScriptRoot
-// ====================================================================== //
+// --- TopologySetZoneWeightByIndex  @006b6fc8  body=128  c=0/3 ---
+//   callees: FUN_00406b7c, FUN_004a6b30, GetDMScriptRoot
 
 
 /* DWS-native: procedure TopologySetZoneWeightByIndex(ind: Integer; val: Float) */
@@ -2064,14 +1698,8 @@ void __stdcall TopologySetZoneWeightByIndex(int ind,float val)
 }
 
 
-// ====================================================================== //
-// addr:      006b66d4
-// name:      TopologyUpdate
-// signature: DWS-native: procedure TopologyUpdate(minx, miny, maxx, maxy: Float)
-// body_size: 224
-// callers (0): (none)
-// callees (3): FUN_004a6aa0, FUN_007de2c0, GetDMScriptRoot
-// ====================================================================== //
+// --- TopologyUpdate  @006b66d4  body=224  c=0/3 ---
+//   callees: FUN_004a6aa0, FUN_007de2c0, GetDMScriptRoot
 
 
 /* DWS-native: procedure TopologyUpdate(minx, miny, maxx, maxy: Float) */

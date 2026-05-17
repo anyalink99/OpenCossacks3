@@ -4,524 +4,518 @@
 // =============================================================== //
 //
 // Table of contents:
-//   ASAPCadencerCount                                            @ 006b3d24  body=6, callers=0
-//   Abs                                                          @ 0060e224  body=21, callers=0
-//   AddObjectToDestroyList                                       @ 006b4660  body=28, callers=0
-//   AddProcAddress                                               @ 00611844  body=114, callers=0
-//   AmbientThreadListImportFile                                  @ 006bb36c  body=84, callers=0
-//   ApplicationInvalidate                                        @ 006b4688  body=87, callers=0
-//   ApplicationProcessMessages                                   @ 006b46e0  body=14, callers=0
-//   ArcCos                                                       @ 0060e384  body=24, callers=0
-//   ArcSin                                                       @ 0060e36c  body=24, callers=0
-//   ArcTan                                                       @ 0060e39c  body=23, callers=0
-//   ArgumentsToSerialTypes                                       @ 006c5710  body=40, callers=0
-//   AssignTrackPointFromParent                                   @ 00651534  body=29, callers=0
-//   Assigned                                                     @ 006c4650  body=14, callers=0
-//   AttachGUIElementToElement                                    @ 006749f8  body=61, callers=0
-//   AutoScanAIRegionEvadePortal                                  @ 006a9744  body=1405, callers=0
-//   BeginPlayingCurrentScenario                                  @ 006acb8c  body=60, callers=0
-//   BoolToStr                                                    @ 0060e154  body=20, callers=0
-//   BreakConnectionsByTrackNodes                                 @ 0068a880  body=37, callers=0
-//   BreakWallByGOHandle                                          @ 006b23ec  body=106, callers=0
-//   CalcGroupUnitsMinMaxDistanceByHandle                         @ 006657a0  body=256, callers=0
-//   CalcThrowBehaviourDirection                                  @ 006de8c0  body=75, callers=0
-//   CanSupportOldDpiAwareness                                    @ 006116e4  body=15, callers=0
-//   CanSupportPerMonitorDpi                                      @ 006116d4  body=15, callers=0
-//   Ceil                                                         @ 0060e1fc  body=15, callers=0
-//   Chr                                                          @ 0060e080  body=10, callers=0
-//   Clamp                                                        @ 0060e3b4  body=30, callers=0
-//   ClampInt                                                     @ 0060e3d4  body=21, callers=0
-//   CleanRecordManager                                           @ 006aee68  body=17, callers=0
-//   CleanSerialTypes                                             @ 006c5704  body=11, callers=0
-//   ClearEditManagerPickedObjects                                @ 006a9204  body=34, callers=0
-//   ClearFriendPlayersByHandle                                   @ 006982d0  body=29, callers=0
-//   ClearVariables                                               @ 006c39b8  body=17, callers=0
-//   CloseQuery                                                   @ 006ac310  body=16, callers=0
-//   ConnectTrackNodesByHandle                                    @ 0068a7bc  body=82, callers=0
-//   ConsoleClear                                                 @ 00705b68  body=92, callers=0
-//   ConsoleRead                                                  @ 00705af8  body=36, callers=0
-//   ConsoleReadln                                                @ 00705b1c  body=62, callers=0
-//   ConsoleWrite                                                 @ 00705a24  body=78, callers=0
-//   ConsoleWriteToFile                                           @ 00705bc4  body=67, callers=0
-//   ConsoleWriteln                                               @ 00705a80  body=94, callers=0
-//   ConstructorTypeBase                                          @ 006c54b8  body=23, callers=0
-//   CopyFileStream                                               @ 0060faa0  body=144, callers=0
-//   Cos                                                          @ 0060e33c  body=24, callers=0
-//   CreateFunction                                               @ 006118c4  body=78, callers=0
-//   CreateGroup                                                  @ 00660c88  body=80, callers=0
-//   CreatePlayer                                                 @ 00694a88  body=87, callers=0
-//   CreatePoolGameObjectHandle                                   @ 00654e0c  body=247, callers=0
-//   CreateSnapShot                                               @ 0067afcc  body=514, callers=0
-//   CreateSnapShotExt                                            @ 0067b298  body=573, callers=0
-//   CreateTypeBase                                               @ 006c547c  body=32, callers=0
-//   DScriptAssignDataTypeBase                                    @ 006c5638  body=35, callers=0
-//   DScriptGetgDbgString0                                        @ 0060f2f8  body=23, callers=0
-//   DScriptIsSameTypeBase                                        @ 006c561c  body=27, callers=0
-//   DScriptSetgDbgString0                                        @ 0060f2b0  body=60, callers=0
-//   DateTimeFormat                                               @ 0060eab8  body=33, callers=0
-//   DateTimeNow                                                  @ 0060ea98  body=30, callers=0
-//   Dec                                                          @ 0060e2c4  body=15, callers=0
-//   DefaultSystemCodePage                                        @ 0060f24c  body=6, callers=0
-//   DelFOWObjects                                                @ 006b8344  body=43, callers=0
-//   DeleteVariableByIndex                                        @ 006c3364  body=26, callers=0
-//   DestroyDecalByHandle                                         @ 006b382c  body=31, callers=0
-//   DestroyEditManagerPickedObjects                              @ 006acc60  body=23, callers=0
-//   DestroyGUIChildren                                           @ 0067498c  body=105, callers=0
-//   DestroyGUIElement                                            @ 0067495c  body=48, callers=0
-//   DestroyGameManagerPickedObjects                              @ 006acc78  body=23, callers=0
-//   DestroyPFXManager                                            @ 006debb4  body=41, callers=0
-//   DestroyTypeBase                                              @ 006c549c  body=25, callers=0
-//   DestructorTypeBase                                           @ 006c54d0  body=23, callers=0
-//   EmulateGUIShortcut                                           @ 00676904  body=28, callers=0
-//   EndPlayingCurrentScenario                                    @ 006acbc8  body=60, callers=0
-//   ErrorLog                                                     @ 0060dc58  body=52, callers=0
-//   EvaluateCode                                                 @ 006c4a0c  body=20, callers=0
-//   EvaluateCodeThread                                           @ 006c4a34  body=20, callers=0
-//   EvaluateFile                                                 @ 006c4a20  body=20, callers=0
-//   EvaluateFileThread                                           @ 006c4a48  body=20, callers=0
-//   ExchangePlayerIndex                                          @ 00694b98  body=29, callers=0
-//   ExecuteState                                                 @ 006c3174  body=23, callers=0
-//   Exp                                                          @ 0060e464  body=24, callers=0
-//   ExportCameras                                                @ 006afa1c  body=78, callers=0
-//   ExportTextCameras                                            @ 006afabc  body=52, callers=0
-//   ExprotSnapShotFromCurrentMap                                 @ 006aea38  body=110, callers=0
-//   ExtractFileExt                                               @ 0060ea50  body=18, callers=0
-//   ExtractFileName                                              @ 0060e9f4  body=90, callers=0
-//   ExtractFilePath                                              @ 0060ea64  body=18, callers=0
-//   FastClearPlayers                                             @ 00699f90  body=32, callers=0
-//   FillMem                                                      @ 006c460c  body=58, callers=0
-//   FindUniqIdByGameObject                                       @ 006b37ac  body=26, callers=0
-//   FloatToStr                                                   @ 0060e168  body=25, callers=0
-//   Floor                                                        @ 0060e1ec  body=15, callers=0
-//   FormatColorTagCount                                          @ 0067d908  body=15, callers=0
-//   FormatColorToHex3                                            @ 0067d9a8  body=42, callers=0
-//   FormatColorToHex4                                            @ 0067d9d4  body=43, callers=0
-//   FormatGetJustTextWithoutTags                                 @ 0067d918  body=61, callers=0
-//   FormatHexToColor3                                            @ 0067da00  body=105, callers=0
-//   FormatHexToColor4                                            @ 0067da7c  body=118, callers=0
-//   FormatIsHexString                                            @ 0067d960  body=58, callers=0
-//   FormatPosToTextPos                                           @ 0067d4c8  body=18, callers=0
-//   FormatRefCount                                               @ 0067d5ec  body=15, callers=0
-//   FormatRefData                                                @ 0067d5fc  body=29, callers=0
-//   FormatStyleTagCount                                          @ 0067d8f8  body=15, callers=0
-//   FormatTagCount                                               @ 0067d88c  body=61, callers=0
-//   FormatTagCountData                                           @ 0067d8d8  body=29, callers=0
-//   FormatTagData                                                @ 0067d740  body=33, callers=0
-//   FrameCount                                                   @ 006b46f0  body=17, callers=0
-//   FramesPerSecond                                              @ 006b3d48  body=44, callers=0
-//   FramesPerSecondText                                          @ 006b3d74  body=53, callers=0
-//   FreeLibrary                                                  @ 00401380  body=6, callers=1
-//   FreeLibrary                                                  @ 00401380  body=6, callers=1
-//   FreeLibrary                                                  @ 00401380  body=6, callers=1
-//   FreeMem                                                      @ 006c4584  body=49, callers=0
-//   FreeToPoolGameObjectHandle                                   @ 00654f24  body=257, callers=0
-//   FreeToPoolGameObjectTimeoutHandle                            @ 00655058  body=52, callers=0
-//   GObjDoProcFrndsStLog2                                        @ 006543d8  body=677, callers=0
-//   GenerateMapNeeded                                            @ 006ab83c  body=476, callers=0
-//   GenerateMapNeededExt                                         @ 006aba18  body=463, callers=0
-//   GenerateMapNeededExtBorder                                   @ 006abbe8  body=468, callers=0
-//   GenerateMapRandKey                                           @ 006ac244  body=31, callers=0
-//   GetAbsSoundManagerListenerAsObject                           @ 006bbee0  body=43, callers=0
-//   GetActiveTrackNodeListIndex                                  @ 0068b018  body=21, callers=0
-//   GetAngleToPosition                                           @ 0060e924  body=189, callers=0
-//   GetAngleViaDirectionByHandle                                 @ 0066223c  body=45, callers=0
-//   GetAntiAliasing                                              @ 006afcd8  body=72, callers=0
-//   GetAppParamCom                                               @ 006b8730  body=73, callers=0
-//   GetAppParamDef                                               @ 006b87ac  body=74, callers=0
-//   GetAppParamExist                                             @ 006b8728  body=6, callers=0
-//   GetAppParamVal                                               @ 006b8788  body=35, callers=0
-//   GetAppSaveDirectoryPath                                      @ 006b4734  body=15, callers=0
-//   GetApplicationFileName                                       @ 0061121c  body=22, callers=0
-//   GetArrowAngle                                                @ 006a9fc8  body=75, callers=0
-//   GetAvailableResolutionsToActiveParser                        @ 006aeac0  body=595, callers=0
-//   GetBehavioursCanAdd                                          @ 006dd5a0  body=74, callers=0
-//   GetBlendToLightPattern                                       @ 00603a6c  body=56, callers=0
-//   GetBlendToLightPatternInterval                               @ 00603a1c  body=35, callers=0
-//   GetBoolValueByIndex                                          @ 006c3330  body=23, callers=0
-//   GetBoolValueByName                                           @ 006c3254  body=23, callers=0
-//   GetBuildVersion                                              @ 0060eadc  body=29, callers=0
-//   GetCastlePlayerBounds                                        @ 00698b8c  body=600, callers=0
-//   GetCastlePlayerOuterBarbakanHandle                           @ 00698de8  body=1199, callers=0
-//   GetCirclesCountAroundCircle                                  @ 0060eb34  body=18, callers=0
-//   GetClimaticZoneIndexByParams                                 @ 006b189c  body=48, callers=0
-//   GetClipCursor                                                @ 006b881c  body=15, callers=0
-//   GetCoreVersion                                               @ 0060eb1c  body=6, callers=0
-//   GetDEPExcepted                                               @ 00611268  body=8, callers=0
-//   GetDOFEnable                                                 @ 006afafc  body=34, callers=0
-//   GetDateTimeManagerEnabled                                    @ 006af9b4  body=9, callers=0
-//   GetDay                                                       @ 006a90d4  body=36, callers=0
-//   GetDecalsInArea                                              @ 006b1b1c  body=202, callers=0
-//   GetDelimiterStringByIndex                                    @ 0060f62c  body=29, callers=0
-//   GetDelimiterStringCount                                      @ 0060f614  body=21, callers=0
-//   GetDetectClassInstance                                       @ 0060fdc8  body=25, callers=0
-//   GetDetectClassName                                           @ 0060fd7c  body=76, callers=0
-//   GetDisplayMode                                               @ 006aee3c  body=42, callers=0
-//   GetEffectsCanAdd                                             @ 006dd5ec  body=74, callers=0
-//   GetFOWLOSData                                                @ 006b8524  body=54, callers=0
-//   GetFXAAEnable                                                @ 006afb94  body=34, callers=0
-//   GetFloatValueByIndex                                         @ 006c32c0  body=32, callers=0
-//   GetFloatValueByName                                          @ 006c31c4  body=32, callers=0
-//   GetFogEnable                                                 @ 006b4744  body=23, callers=0
-//   GetFormatFontFamilyCount                                     @ 0067d220  body=53, callers=0
-//   GetFormatFontFamilyIndexByStyle                              @ 0067d2e8  body=54, callers=0
-//   GetFormatFontFamilyNameByIndex                               @ 0067d258  body=69, callers=0
-//   GetFormatFontFamilyNameByStyle                               @ 0067d320  body=69, callers=0
-//   GetFormatFontFamilyStyleByIndex                              @ 0067d2a0  body=69, callers=0
-//   GetFormatMap                                                 @ 006b6438  body=15, callers=0
-//   GetFriendPlayerHandleByIndex                                 @ 00694fd8  body=99, callers=0
-//   GetGRHandleByIndex                                           @ 00660ee8  body=75, callers=0
-//   GetGRHandleByPlayerHandleByIndex                             @ 00660f34  body=70, callers=0
-//   GetGUPProgressBarFullScreen                                  @ 00676510  body=26, callers=0
-//   GetGlobalMapGeneratorRandomKey                               @ 006ac2b4  body=44, callers=0
-//   GetGroupsListCount                                           @ 00664cc8  body=12, callers=0
-//   GetGroupsListGroupHandleByIndex                              @ 00664cd4  body=53, callers=0
-//   GetGroupsListInArea                                          @ 00664c44  body=126, callers=0
-//   GetHandleEditManagerPickedObjects                            @ 006b7d54  body=134, callers=0
-//   GetHandleGameManagerPickedObjects                            @ 006b7df4  body=134, callers=0
-//   GetHardwareCPUInfo                                           @ 006108d0  body=102, callers=0
-//   GetHardwareRAMInfo                                           @ 00610938  body=122, callers=0
-//   GetHeightData                                                @ 006b31c4  body=313, callers=0
-//   GetHighlightRenderSettings                                   @ 006e055c  body=214, callers=0
-//   GetHour                                                      @ 006a9120  body=36, callers=0
-//   GetIndexByName                                               @ 006c3380  body=26, callers=0
-//   GetIndexOfObjectByBaseName                                   @ 006aa814  body=48, callers=0
-//   GetIntValueByIndex                                           @ 006c32fc  body=23, callers=0
-//   GetIntValueByName                                            @ 006c3200  body=23, callers=0
-//   GetInvertAngleViaDirectionByHandle                           @ 0066226c  body=47, callers=0
-//   GetIsFriendPlayers                                           @ 00694cb8  body=82, callers=0
-//   GetIsFriendPlayersByHandle                                   @ 00694d0c  body=72, callers=0
-//   GetKeyCodeByName                                             @ 00675484  body=23, callers=1
-//   GetKeyNameByCode                                             @ 0067549c  body=24, callers=0
-//   GetLastCreateSnapShotFileName                                @ 0067b5a0  body=21, callers=0
-//   GetLastOSError                                               @ 0061173c  body=6, callers=0
-//   GetLayerTrackNodesCount                                      @ 0068a93c  body=37, callers=0
-//   GetLensFlareAngle                                            @ 00603844  body=46, callers=0
-//   GetLensFlareFileName                                         @ 00603928  body=45, callers=0
-//   GetLensFlareZOffset                                          @ 0060389c  body=46, callers=0
-//   GetLightPatternID                                            @ 00603acc  body=101, callers=0
-//   GetLightPatternsCount                                        @ 00603aa4  body=37, callers=0
-//   GetMem                                                       @ 006c450c  body=50, callers=0
-//   GetMeshNameOfObjectByIndex                                   @ 006aa844  body=111, callers=0
-//   GetMeshUseableOfObjectByIndex                                @ 006aa8b4  body=95, callers=0
-//   GetMinMaxGridCols                                            @ 006637e4  body=45, callers=0
-//   GetMiniMapFrustumVisible                                     @ 00674f38  body=26, callers=0
-//   GetMinute                                                    @ 006a916c  body=36, callers=0
-//   GetMonitorDPIFromPoint                                       @ 0061171c  body=32, callers=0
-//   GetMonth                                                     @ 006a9088  body=36, callers=0
-//   GetNameByIndex                                               @ 006c339c  body=26, callers=0
-//   GetNearestTrackNodeHandle                                    @ 0068ad64  body=43, callers=0
-//   GetOGLTextureLODBias                                         @ 006b4be4  body=16, callers=0
-//   GetOSErrorMessage                                            @ 00611744  body=18, callers=0
-//   GetObjectBasedVisibilityCulling                              @ 006b38d4  body=24, callers=0
-//   GetObjectClassNameByHandle                                   @ 0060de5c  body=68, callers=0
-//   GetOrAddPlayerProgressSectionByInterval                      @ 0069a4f8  body=40, callers=0
-//   GetOrCreateBehaviourInertia                                  @ 006de934  body=33, callers=0
-//   GetOrCreatePFXManager                                        @ 006deac8  body=84, callers=0
-//   GetOrCreateTrackNodeList                                     @ 0068afac  body=62, callers=0
-//   GetPerfLanRecv                                               @ 006b89b0  body=43, callers=0
-//   GetPerfLanSend                                               @ 006b8984  body=43, callers=0
-//   GetPerfProgress                                              @ 006b8958  body=43, callers=0
-//   GetPerfRender                                                @ 006b892c  body=43, callers=0
-//   GetPerfTotal                                                 @ 006b8900  body=43, callers=0
-//   GetPerformanceView                                           @ 006b3dac  body=115, callers=0
-//   GetPickPosition                                              @ 006ac65c  body=67, callers=0
-//   GetPointDecalDistance                                        @ 006b22f0  body=248, callers=0
-//   GetPosSoundManagerListenerAsObject                           @ 006bbe50  body=97, callers=0
-//   GetPresetByParams                                            @ 006b1c8c  body=71, callers=0
-//   GetPrimaryMonitorDPI                                         @ 006116fc  body=6, callers=0
-//   GetProcAddress                                               @ 004013b0  body=6, callers=1
-//   GetProcAddress                                               @ 004013b0  body=6, callers=1
-//   GetProcAddress                                               @ 004013b0  body=6, callers=1
-//   GetProcessDEPEnabled                                         @ 00611260  body=8, callers=0
-//   GetProcessID                                                 @ 00611278  body=256, callers=0
-//   GetProcessMemoryInfo                                         @ 006116c0  body=18, callers=0
-//   GetProgressMaxDisabled                                       @ 0069a6c0  body=17, callers=0
-//   GetProgressPlayersPerformance                                @ 0069a688  body=26, callers=0
-//   GetProgressPlayersPriority                                   @ 0069a658  body=19, callers=0
-//   GetProgressPlayersThread                                     @ 0069a62c  body=16, callers=0
-//   GetProgressingPauseMode                                      @ 006acca8  body=14, callers=0
-//   GetRaceNameByIndex                                           @ 006aa624  body=60, callers=0
-//   GetRadiusBoxOfObjectByIndex                                  @ 006aa6cc  body=239, callers=0
-//   GetRayCastIntersectGameObject                                @ 006aaed8  body=166, callers=0
-//   GetRayCastIntersectGameObjectFromMouseRay                    @ 006aadd4  body=257, callers=0
-//   GetRealTime                                                  @ 006ac864  body=15, callers=0
-//   GetRegisterGUIShortcut                                       @ 0067682c  body=68, callers=0
-//   GetRiverMapValue                                             @ 006b2284  body=105, callers=0
-//   GetSSAOEnable                                                @ 006afb48  body=34, callers=0
-//   GetSeasonType                                                @ 006ac874  body=39, callers=0
-//   GetSecond                                                    @ 006a91b8  body=36, callers=0
-//   GetSkyDomeActive                                             @ 0060355c  body=46, callers=0
-//   GetSkyDomeVisible                                            @ 006034f8  body=46, callers=0
-//   GetStreamSizeTypeBase                                        @ 006c5554  body=35, callers=0
-//   GetSystemDEPPolicy                                           @ 00611258  body=8, callers=0
-//   GetTagObjectByStateMachine                                   @ 006c545c  body=31, callers=0
-//   GetTextureFilteringQuality                                   @ 006afc8c  body=75, callers=0
-//   GetTileIndex                                                 @ 006b1d0c  body=66, callers=0
-//   GetTileName                                                  @ 006b1d84  body=113, callers=0
-//   GetTimeSpeedFactor                                           @ 006ac638  body=34, callers=0
-//   GetTotalTime                                                 @ 006ac778  body=122, callers=0
-//   GetTriangleArea                                              @ 0060fa4c  body=81, callers=0
-//   GetTriangleCircleCenter                                      @ 0060f998  body=36, callers=0
-//   GetTriangleCircleCenterTouchSides                            @ 0060f9bc  body=36, callers=0
-//   GetTypeBaseByTypeName                                        @ 006c5510  body=65, callers=0
-//   GetTypeNameByTypeBase                                        @ 006c54e8  body=40, callers=0
-//   GetUseableMaterialNameOfObjectByIndex                        @ 006aa994  body=178, callers=0
-//   GetVSyncMode                                                 @ 006afd58  body=76, callers=0
-//   GetValidGameObjectHandle                                     @ 006c3234  body=30, callers=0
-//   GetValueByIndex                                              @ 006c3288  body=26, callers=0
-//   GetValueByName                                               @ 006c318c  body=26, callers=0
-//   GetValueExistedByIndex                                       @ 006c39cc  body=23, callers=0
-//   GetValueExistedByName                                        @ 006c39e4  body=23, callers=0
-//   GetVarsCount                                                 @ 006c33ec  body=14, callers=0
-//   GetViewerHeight                                              @ 006aa3cc  body=31, callers=0
-//   GetViewerWidth                                               @ 006aa3ac  body=31, callers=0
-//   GetVirtualProtectFails                                       @ 00611270  body=8, callers=0
-//   GetVisibilityCulling                                         @ 006b3884  body=24, callers=0
-//   GetVisibleAtDesignTimeOfObjectByIndex                        @ 006aaa48  body=95, callers=0
-//   GetWallCollidedCount                                         @ 00655450  body=132, callers=0
-//   GetWallCount                                                 @ 006b2484  body=36, callers=0
-//   GetWallExtentsByIndex                                        @ 006b24a8  body=202, callers=0
-//   GetWallMaxCollidedCount                                      @ 006554e4  body=150, callers=0
-//   GetWallNearestPoint                                          @ 006b25e0  body=213, callers=0
-//   GetWallNearestPointAndIndex                                  @ 006b26b8  body=231, callers=0
-//   GetWin32VideoControllerInfo                                  @ 006109b4  body=972, callers=0
-//   GetWindowMonitorDPI                                          @ 00611704  body=22, callers=0
-//   GetYear                                                      @ 006a903c  body=36, callers=0
-//   HTTPGetData                                                  @ 00686690  body=63, callers=0
-//   HTTPGetPars                                                  @ 006866dc  body=135, callers=0
-//   ImportCameras                                                @ 006af9c0  body=79, callers=0
-//   ImportSnapShotToCurrentMap                                   @ 006ae9e4  body=72, callers=0
-//   ImportTextCameras                                            @ 006afa78  body=55, callers=0
-//   Inc                                                          @ 0060e2b4  body=15, callers=0
-//   IndexOfLocaleTableList                                       @ 006ae81c  body=32, callers=0
-//   IndexOfLocaleTableListByFile                                 @ 006ae83c  body=32, callers=0
-//   InsertCameraTrackPoint                                       @ 005ff910  body=141, callers=0
-//   Int64ToStr                                                   @ 0060e0e0  body=48, callers=0
-//   IntToStr                                                     @ 0060e140  body=18, callers=0
-//   IsAppInDEPExceptionList                                      @ 00611250  body=8, callers=0
-//   IsChildInCircle                                              @ 006b1bec  body=88, callers=0
-//   IsDelimiterCharExists                                        @ 0060f600  body=18, callers=0
-//   IsElementByHandle                                            @ 0060de40  body=25, callers=0
-//   IsEngine                                                     @ 006b4680  body=3, callers=0
-//   IsExistsGameObjectProperty                                   @ 00699fb0  body=65, callers=0
-//   IsFunctionExists                                             @ 00611920  body=173, callers=2
-//   IsInRange                                                    @ 0060e3ec  body=35, callers=0
-//   IsInRangeInt                                                 @ 0060e410  body=26, callers=0
-//   IsKeyDown                                                    @ 00675438  body=21, callers=0
-//   IsKeyDownByName                                              @ 00675468  body=28, callers=0
-//   IsPlayingCurrentScenarioImmediately                          @ 006acc54  body=9, callers=0
-//   IsPointInHex                                                 @ 0060f9e0  body=108, callers=0
-//   IsPointInsideCastle                                          @ 006b27a0  body=67, callers=0
-//   IsPositionInMapWorld                                         @ 006ac6a0  body=175, callers=0
-//   IsProcessesExist                                             @ 006113a8  body=381, callers=0
-//   IsSegmentWallsIntersect                                      @ 006b2574  body=106, callers=0
-//   IsWindows81OrLater                                           @ 006116f4  body=6, callers=0
-//   KeyPressed                                                   @ 00675450  body=24, callers=0
-//   LastFrameTime                                                @ 006b4704  body=26, callers=0
-//   LensFlareDataListClear                                       @ 00603b84  body=40, callers=0
-//   Lerp                                                         @ 0060e2d4  body=30, callers=0
-//   Ln                                                           @ 0060e448  body=25, callers=0
-//   LoadImageToMaterial                                          @ 0067b66c  body=118, callers=0
-//   LoadLibrary                                                  @ 00611758  body=55, callers=0
-//   LoadPatterns                                                 @ 006b27e4  body=46, callers=0
-//   LoadSerialFromParser                                         @ 006c5764  body=43, callers=0
-//   LoadStreamTypeBase                                           @ 006c55a0  body=39, callers=0
-//   LockThreadAcquire                                            @ 006c4a5c  body=30, callers=0
-//   LockThreadRelease                                            @ 006c4a7c  body=31, callers=0
-//   LowerTerrain                                                 @ 006b307c  body=53, callers=0
-//   MathCeil                                                     @ 0060e20c  body=22, callers=0
-//   Max                                                          @ 0060e23c  body=19, callers=0
-//   MaxFloat                                                     @ 0060e264  body=37, callers=0
-//   MergeStreamTypeBase                                          @ 006c55c8  body=47, callers=0
-//   Min                                                          @ 0060e250  body=19, callers=0
-//   MinFloat                                                     @ 0060e28c  body=37, callers=0
-//   MoveMem                                                      @ 006c45c0  body=66, callers=0
-//   NeedRestartGUI                                               @ 0067b730  body=19, callers=0
-//   OctreeRayCastIntersect                                       @ 006550b8  body=151, callers=0
-//   OctreeRayCastIntersectChildren                               @ 00655150  body=151, callers=0
-//   OneSideConnectTrackNodesByHandle                             @ 0068a810  body=82, callers=0
-//   OpenURL                                                      @ 006b882c  body=73, callers=0
-//   Ord                                                          @ 0060e08c  body=29, callers=0
-//   PaintTerrain                                                 @ 006b3158  body=107, callers=0
-//   PlateauTerrain                                               @ 006b30b4  body=54, callers=0
-//   PlayCurrentScenarioImmediately                               @ 006acc04  body=78, callers=0
-//   PointInSector                                                @ 0060e850  body=95, callers=0
-//   PointLineClosestPoint                                        @ 0060e8b4  body=109, callers=0
-//   PointerToAddr                                                @ 006c4500  body=10, callers=0
-//   Pow                                                          @ 0060e42c  body=27, callers=0
-//   PreloadAmbientThread                                         @ 006bc9f8  body=154, callers=0
-//   PrepareSpaceChildren                                         @ 006b2464  body=30, callers=0
-//   ProcessesToParserStruct                                      @ 00611554  body=293, callers=0
-//   PutDecalByName                                               @ 006b37e4  body=70, callers=0
-//   RaiseTerrain                                                 @ 006b3044  body=53, callers=0
-//   RayCastHeight                                                @ 006afda4  body=34, callers=0
-//   RayCastTerrain                                               @ 006afdc8  body=180, callers=0
-//   RayCastWater                                                 @ 006afe80  body=73, callers=0
-//   ReadBoolean                                                  @ 006100c8  body=57, callers=0
-//   ReadBuffer                                                   @ 006101cc  body=57, callers=0
-//   ReadByte                                                     @ 00610188  body=57, callers=0
-//   ReadFloat                                                    @ 00610084  body=57, callers=0
-//   ReadInteger                                                  @ 00610040  body=57, callers=0
-//   ReadString                                                   @ 0061010c  body=96, callers=0
-//   ReallocMem                                                   @ 006c4548  body=48, callers=0
-//   ReflectTrackNodeConnections                                  @ 0068a864  body=28, callers=0
-//   RefreshFileList                                              @ 006c4a9c  body=20, callers=0
-//   RegenerateMapNeeded                                          @ 006ac234  body=16, callers=0
-//   RegisterGUIShortcut                                          @ 006767c0  body=58, callers=0
-//   RegisterGUIShortcutIgnoreShift                               @ 0067689c  body=56, callers=0
-//   ReloadGUILoadProgressBar                                     @ 0067652c  body=114, callers=0
-//   ReloadGUISaveProgressBar                                     @ 006765a8  body=114, callers=0
-//   ReloadGameObjectBaseName                                     @ 0064826c  body=321, callers=0
-//   ReloadGameObjectLodActorByHandle                             @ 0064bc24  body=27, callers=0
-//   ReloadGameObjectProperties                                   @ 00648194  body=214, callers=0
-//   ReloadProjectNeeded                                          @ 006b8e6c  body=16, callers=0
-//   RemoveFunction                                               @ 006119e0  body=209, callers=0
-//   RemoveGUIChildren                                            @ 006748e4  body=119, callers=0
-//   RemoveGUIElement                                             @ 006748a4  body=63, callers=0
-//   RemoveGUIMiniMapPrimitive                                    @ 00676264  body=60, callers=0
-//   RemoveGroupByHandle                                          @ 00660df4  body=31, callers=0
-//   RenameFileStream                                             @ 0060fb70  body=18, callers=0
-//   RequestAmbientThread                                         @ 006bca94  body=93, callers=0
-//   ResetBlendToLightPattern                                     @ 00603b60  body=34, callers=0
-//   ResetPerformanceMonitor                                      @ 006b4720  body=17, callers=0
-//   RestartApplication                                           @ 006ac360  body=24, callers=0
-//   RestartApplicationParam                                      @ 006ac378  body=43, callers=0
-//   Round                                                        @ 0060e1cc  body=15, callers=0
-//   SafeErrorLog                                                 @ 0060daa4  body=62, callers=0
-//   SafeLog                                                      @ 0060da0c  body=62, callers=0
-//   SafeLogClose                                                 @ 0060dbc0  body=16, callers=0
-//   SafeLogEx                                                    @ 0060da58  body=62, callers=0
-//   SafeLogOpen                                                  @ 0060db3c  body=85, callers=0
-//   SafeTimeLog                                                  @ 0060daf0  body=62, callers=0
-//   SafeTrace                                                    @ 0060da04  body=7, callers=0
-//   SameText                                                     @ 0060dea0  body=18, callers=0
-//   SaveClassToFile                                              @ 006c565c  body=100, callers=0
-//   SavePresetStatsToBMP                                         @ 0060f7f8  body=415, callers=0
-//   SaveSerialToParser                                           @ 006c5738  body=43, callers=0
-//   SaveStreamTypeBase                                           @ 006c5578  body=39, callers=0
-//   ScreenToWorldRayCast                                         @ 006aabd4  body=343, callers=0
-//   SeekBoolean                                                  @ 00610298  body=55, callers=0
-//   SeekBuffer                                                   @ 0061035c  body=59, callers=0
-//   SeekByte                                                     @ 00610318  body=55, callers=0
-//   SeekFloat                                                    @ 00610254  body=55, callers=0
-//   SeekInteger                                                  @ 00610210  body=55, callers=0
-//   SeekStreamTypeBase                                           @ 006c55f8  body=35, callers=0
-//   SeekString                                                   @ 006102dc  body=49, callers=0
-//   SerializedToSerialTypes                                      @ 006c56f0  body=20, callers=0
-//   SetAbsSoundManagerListenerAsObject                           @ 006bbf0c  body=93, callers=0
-//   SetActiveTrackNodeList                                       @ 0068afec  body=42, callers=0
-//   SetAllFormationLogicsMaxWidth                                @ 00698924  body=159, callers=0
-//   SetAntiAliasing                                              @ 006afc54  body=53, callers=0
-//   SetBlendToLightPattern                                       @ 00603a40  body=43, callers=0
-//   SetBlendToLightPatternInterval                               @ 006039f0  body=41, callers=0
-//   SetBoolValueByIndex                                          @ 006c3348  body=26, callers=0
-//   SetBoolValueByName                                           @ 006c326c  body=26, callers=0
-//   SetClipCursor                                                @ 006b8804  body=23, callers=0
-//   SetDOFEnable                                                 @ 006afb20  body=40, callers=0
-//   SetDateTimeManagerEnabled                                    @ 006af9a0  body=18, callers=0
-//   SetDay                                                       @ 006a90f8  body=40, callers=0
-//   SetDisplayMode                                               @ 006aedfc  body=63, callers=0
-//   SetFXAAEnable                                                @ 006afbb8  body=40, callers=0
-//   SetFloatValueByIndex                                         @ 006c32e0  body=26, callers=0
-//   SetFloatValueByName                                          @ 006c31e4  body=26, callers=0
-//   SetFogEnable                                                 @ 006b475c  body=31, callers=0
-//   SetFormatMap                                                 @ 006b6448  body=24, callers=0
-//   SetFullAmbientSoundVolume                                    @ 006bcb54  body=107, callers=0
-//   SetFullScreenMode                                            @ 006aedc4  body=29, callers=0
-//   SetGUPProgressBarFullScreen                                  @ 006764ec  body=35, callers=0
-//   SetGlobalMapGeneratorRandomKey                               @ 006ac2e0  body=46, callers=0
-//   SetHeightData                                                @ 006b3300  body=296, callers=0
-//   SetHighlightRenderSettings                                   @ 006e0634  body=186, callers=0
-//   SetHour                                                      @ 006a9144  body=40, callers=0
-//   SetIntValueByIndex                                           @ 006c3314  body=26, callers=0
-//   SetIntValueByName                                            @ 006c3218  body=26, callers=0
-//   SetLensFlareAngle                                            @ 0060381c  body=40, callers=0
-//   SetLensFlareFileName                                         @ 006038cc  body=79, callers=0
-//   SetLensFlareZOffset                                          @ 00603874  body=40, callers=0
-//   SetLightPattern                                              @ 006039c4  body=43, callers=0
-//   SetLightPatternByIndex                                       @ 00603b34  body=43, callers=0
-//   SetMinMaxGridCols                                            @ 006637bc  body=39, callers=0
-//   SetMiniMapFrustumVisible                                     @ 00674f54  body=35, callers=0
-//   SetMinimapTextureToMaterial                                  @ 0067b6f4  body=32, callers=0
-//   SetMinute                                                    @ 006a9190  body=40, callers=0
-//   SetMonth                                                     @ 006a90ac  body=40, callers=0
-//   SetNameByIndex                                               @ 006c33b8  body=26, callers=0
-//   SetOGLTextureLODBias                                         @ 006b4bf4  body=17, callers=0
-//   SetObjectBasedVisibilityCulling                              @ 006b389c  body=55, callers=0
-//   SetPerformanceView                                           @ 006b3e20  body=38, callers=0
-//   SetPickedObjectsTargetPosition                               @ 006ab7c8  body=69, callers=0
-//   SetPosSoundManagerListenerAsObject                           @ 006bbeb4  body=43, callers=0
-//   SetProgressMaxDisabled                                       @ 0069a6a4  body=26, callers=0
-//   SetProgressPlayersPriority                                   @ 0069a66c  body=25, callers=0
-//   SetProgressPlayersThread                                     @ 0069a63c  body=25, callers=0
-//   SetProgressingPauseMode                                      @ 006acc90  body=23, callers=0
-//   SetSSAOEnable                                                @ 006afb6c  body=40, callers=0
-//   SetSeasonType                                                @ 006ac89c  body=103, callers=0
-//   SetSecond                                                    @ 006a91dc  body=40, callers=0
-//   SetSkyDomeActive                                             @ 00603528  body=51, callers=0
-//   SetSkyDomeVisible                                            @ 006034c4  body=51, callers=0
-//   SetTextureFilteringQuality                                   @ 006afbe0  body=116, callers=0
-//   SetTileIndex                                                 @ 006b1d50  body=52, callers=0
-//   SetTimeSpeedFactor                                           @ 006ac604  body=48, callers=0
-//   SetVSyncMode                                                 @ 006afd20  body=56, callers=0
-//   SetValueByIndex                                              @ 006c32a4  body=26, callers=0
-//   SetValueByName                                               @ 006c31a8  body=26, callers=0
-//   SetVarsCount                                                 @ 006c33d4  body=23, callers=0
-//   SetVisibilityCulling                                         @ 006b384c  body=55, callers=0
-//   SetYear                                                      @ 006a9060  body=40, callers=0
-//   SetupThrowBehaviourSpeed                                     @ 006de920  body=19, callers=0
-//   Sin                                                          @ 0060e324  body=24, callers=0
-//   SizeFile                                                     @ 0060fe60  body=63, callers=0
-//   SizeOfSerialTypes                                            @ 006c5790  body=60, callers=0
-//   Sleep                                                        @ 0040842c  body=6, callers=6
-//   Sleep                                                        @ 0040842c  body=6, callers=6
-//   Sleep                                                        @ 0040842c  body=6, callers=6
-//   SmoothTerrain                                                @ 006b30ec  body=50, callers=0
-//   Sqr                                                          @ 0060e30c  body=22, callers=0
-//   Sqrt                                                         @ 0060e2f4  body=21, callers=0
-//   StandPattern                                                 @ 006b28d8  body=88, callers=0
-//   StandPatternAdv                                              @ 006b2930  body=525, callers=0
-//   StandPatternWithAngle                                        @ 006b2878  body=94, callers=0
-//   StandPatternWithAngleAdv                                     @ 006b2b60  body=531, callers=0
-//   SubStr                                                       @ 0060dff4  body=25, callers=0
-//   SwitchApplication                                            @ 006ac320  body=56, callers=0
-//   SwitchTo                                                     @ 006c315c  body=23, callers=0
-//   Tan                                                          @ 0060e354  body=24, callers=0
-//   TimeLog                                                      @ 0060dc98  body=52, callers=0
-//   TimeLogReset                                                 @ 0060dd58  body=6, callers=0
-//   Trace                                                        @ 0060dbd0  body=7, callers=0
-//   TraceLineQuadTree                                            @ 006b7f88  body=133, callers=0
-//   TraceLineQuadTreeExt                                         @ 006b8010  body=202, callers=0
-//   Trunc                                                        @ 0060e1dc  body=15, callers=0
-//   UInt64ToStr                                                  @ 0060e110  body=48, callers=0
-//   UIntToStr                                                    @ 0060e0ac  body=49, callers=0
-//   UnloadAmbientThread                                          @ 006bcaf4  body=96, callers=0
-//   UnloadPatterns                                               @ 006b2814  body=46, callers=0
-//   UnlockUpdating                                               @ 006b3d2c  body=25, callers=0
-//   UnregisterGUIAllShortcuts                                    @ 006768f0  body=19, callers=0
-//   UnregisterGUIShortcut                                        @ 006768d4  body=28, callers=0
-//   ViewerBufferInvalidate                                       @ 006b3a68  body=62, callers=0
-//   ViewerBufferRender                                           @ 006b3a10  body=64, callers=0
-//   ViewerBufferUpdate                                           @ 006b3ac0  body=62, callers=0
-//   WindowsRegistryReadString                                    @ 00611234  body=25, callers=0
-//   WorldAddQuadTree                                             @ 006b7cb0  body=123, callers=0
-//   WriteBoolean                                                 @ 0060ff34  body=57, callers=0
-//   WriteBuffer                                                  @ 0060fffc  body=55, callers=0
-//   WriteByte                                                    @ 0060ffb8  body=57, callers=0
-//   WriteFloat                                                   @ 0060fef0  body=57, callers=0
-//   WriteInteger                                                 @ 0060feac  body=57, callers=0
-//   WriteString                                                  @ 0060ff78  body=52, callers=0
+//   ASAPCadencerCount                                            @ 006b3d24  body=6, c=0/1
+//   Abs                                                          @ 0060e224  body=21, c=0/0
+//   AddObjectToDestroyList                                       @ 006b4660  body=28, c=0/3
+//   AddProcAddress                                               @ 00611844  body=114, c=0/4
+//   AmbientThreadListImportFile                                  @ 006bb36c  body=84, c=0/8
+//   ApplicationInvalidate                                        @ 006b4688  body=87, c=0/5
+//   ApplicationProcessMessages                                   @ 006b46e0  body=14, c=0/2
+//   ArcCos                                                       @ 0060e384  body=24, c=0/1
+//   ArcSin                                                       @ 0060e36c  body=24, c=0/1
+//   ArcTan                                                       @ 0060e39c  body=23, c=0/0
+//   ArgumentsToSerialTypes                                       @ 006c5710  body=40, c=0/3
+//   AssignTrackPointFromParent                                   @ 00651534  body=29, c=0/3
+//   Assigned                                                     @ 006c4650  body=14, c=0/0
+//   AttachGUIElementToElement                                    @ 006749f8  body=61, c=0/2
+//   AutoScanAIRegionEvadePortal                                  @ 006a9744  body=1405, c=0/12
+//   BeginPlayingCurrentScenario                                  @ 006acb8c  body=60, c=0/4
+//   BoolToStr                                                    @ 0060e154  body=20, c=0/1
+//   BreakConnectionsByTrackNodes                                 @ 0068a880  body=37, c=0/3
+//   BreakWallByGOHandle                                          @ 006b23ec  body=106, c=0/5
+//   CalcGroupUnitsMinMaxDistanceByHandle                         @ 006657a0  body=256, c=0/4
+//   CalcThrowBehaviourDirection                                  @ 006de8c0  body=75, c=0/1
+//   CanSupportOldDpiAwareness                                    @ 006116e4  body=15, c=0/1
+//   CanSupportPerMonitorDpi                                      @ 006116d4  body=15, c=0/1
+//   Ceil                                                         @ 0060e1fc  body=15, c=0/1
+//   Chr                                                          @ 0060e080  body=10, c=0/0
+//   Clamp                                                        @ 0060e3b4  body=30, c=0/1
+//   ClampInt                                                     @ 0060e3d4  body=21, c=0/1
+//   CleanRecordManager                                           @ 006aee68  body=17, c=0/2
+//   CleanSerialTypes                                             @ 006c5704  body=11, c=0/2
+//   ClearEditManagerPickedObjects                                @ 006a9204  body=34, c=0/1
+//   ClearFriendPlayersByHandle                                   @ 006982d0  body=29, c=0/3
+//   ClearVariables                                               @ 006c39b8  body=17, c=0/2
+//   CloseQuery                                                   @ 006ac310  body=16, c=0/1
+//   ConnectTrackNodesByHandle                                    @ 0068a7bc  body=82, c=0/4
+//   ConsoleClear                                                 @ 00705b68  body=92, c=0/6
+//   ConsoleRead                                                  @ 00705af8  body=36, c=0/2
+//   ConsoleReadln                                                @ 00705b1c  body=62, c=0/3
+//   ConsoleWrite                                                 @ 00705a24  body=78, c=0/5
+//   ConsoleWriteToFile                                           @ 00705bc4  body=67, c=0/3
+//   ConsoleWriteln                                               @ 00705a80  body=94, c=0/5
+//   ConstructorTypeBase                                          @ 006c54b8  body=23, c=0/2
+//   CopyFileStream                                               @ 0060faa0  body=144, c=0/5
+//   Cos                                                          @ 0060e33c  body=24, c=0/1
+//   CreateFunction                                               @ 006118c4  body=78, c=0/2
+//   CreateGroup                                                  @ 00660c88  body=80, c=0/6
+//   CreatePlayer                                                 @ 00694a88  body=87, c=0/8
+//   CreatePoolGameObjectHandle                                   @ 00654e0c  body=247, c=0/15
+//   CreateSnapShot                                               @ 0067afcc  body=514, c=0/16
+//   CreateSnapShotExt                                            @ 0067b298  body=573, c=0/17
+//   CreateTypeBase                                               @ 006c547c  body=32, c=0/2
+//   DScriptAssignDataTypeBase                                    @ 006c5638  body=35, c=0/2
+//   DScriptGetgDbgString0                                        @ 0060f2f8  body=23, c=0/1
+//   DScriptIsSameTypeBase                                        @ 006c561c  body=27, c=0/2
+//   DScriptSetgDbgString0                                        @ 0060f2b0  body=60, c=0/3
+//   DateTimeFormat                                               @ 0060eab8  body=33, c=0/2
+//   DateTimeNow                                                  @ 0060ea98  body=30, c=0/2
+//   Dec                                                          @ 0060e2c4  body=15, c=0/0
+//   DefaultSystemCodePage                                        @ 0060f24c  body=6, c=0/1
+//   DelFOWObjects                                                @ 006b8344  body=43, c=0/3
+//   DeleteVariableByIndex                                        @ 006c3364  body=26, c=0/2
+//   DestroyDecalByHandle                                         @ 006b382c  body=31, c=0/2
+//   DestroyEditManagerPickedObjects                              @ 006acc60  body=23, c=0/2
+//   DestroyGUIChildren                                           @ 0067498c  body=105, c=0/5
+//   DestroyGUIElement                                            @ 0067495c  body=48, c=0/2
+//   DestroyGameManagerPickedObjects                              @ 006acc78  body=23, c=0/2
+//   DestroyPFXManager                                            @ 006debb4  body=41, c=0/3
+//   DestroyTypeBase                                              @ 006c549c  body=25, c=0/2
+//   DestructorTypeBase                                           @ 006c54d0  body=23, c=0/2
+//   EmulateGUIShortcut                                           @ 00676904  body=28, c=0/3
+//   EndPlayingCurrentScenario                                    @ 006acbc8  body=60, c=0/4
+//   ErrorLog                                                     @ 0060dc58  body=52, c=0/2
+//   EvaluateCode                                                 @ 006c4a0c  body=20, c=0/2
+//   EvaluateCodeThread                                           @ 006c4a34  body=20, c=0/2
+//   EvaluateFile                                                 @ 006c4a20  body=20, c=0/2
+//   EvaluateFileThread                                           @ 006c4a48  body=20, c=0/2
+//   ExchangePlayerIndex                                          @ 00694b98  body=29, c=0/2
+//   ExecuteState                                                 @ 006c3174  body=23, c=0/2
+//   Exp                                                          @ 0060e464  body=24, c=0/1
+//   ExportCameras                                                @ 006afa1c  body=78, c=0/5
+//   ExportTextCameras                                            @ 006afabc  body=52, c=0/3
+//   ExprotSnapShotFromCurrentMap                                 @ 006aea38  body=110, c=0/4
+//   ExtractFileExt                                               @ 0060ea50  body=18, c=0/1
+//   ExtractFileName                                              @ 0060e9f4  body=90, c=0/3
+//   ExtractFilePath                                              @ 0060ea64  body=18, c=0/1
+//   FastClearPlayers                                             @ 00699f90  body=32, c=0/2
+//   FillMem                                                      @ 006c460c  body=58, c=0/1
+//   FindUniqIdByGameObject                                       @ 006b37ac  body=26, c=0/2
+//   FloatToStr                                                   @ 0060e168  body=25, c=0/1
+//   Floor                                                        @ 0060e1ec  body=15, c=0/1
+//   FormatColorTagCount                                          @ 0067d908  body=15, c=0/1
+//   FormatColorToHex3                                            @ 0067d9a8  body=42, c=0/2
+//   FormatColorToHex4                                            @ 0067d9d4  body=43, c=0/2
+//   FormatGetJustTextWithoutTags                                 @ 0067d918  body=61, c=0/3
+//   FormatHexToColor3                                            @ 0067da00  body=105, c=0/4
+//   FormatHexToColor4                                            @ 0067da7c  body=118, c=0/4
+//   FormatIsHexString                                            @ 0067d960  body=58, c=0/3
+//   FormatPosToTextPos                                           @ 0067d4c8  body=18, c=0/1
+//   FormatRefCount                                               @ 0067d5ec  body=15, c=0/1
+//   FormatRefData                                                @ 0067d5fc  body=29, c=0/1
+//   FormatStyleTagCount                                          @ 0067d8f8  body=15, c=0/1
+//   FormatTagCount                                               @ 0067d88c  body=61, c=0/3
+//   FormatTagCountData                                           @ 0067d8d8  body=29, c=0/1
+//   FormatTagData                                                @ 0067d740  body=33, c=0/1
+//   FrameCount                                                   @ 006b46f0  body=17, c=0/2
+//   FramesPerSecond                                              @ 006b3d48  body=44, c=0/2
+//   FramesPerSecondText                                          @ 006b3d74  body=53, c=0/3
+//   FreeLibrary                                                  @ 00401380  body=6, c=1/0
+//   FreeLibrary                                                  @ 00401380  body=6, c=1/0
+//   FreeLibrary                                                  @ 00401380  body=6, c=1/0
+//   FreeMem                                                      @ 006c4584  body=49, c=0/1
+//   FreeToPoolGameObjectHandle                                   @ 00654f24  body=257, c=0/15
+//   FreeToPoolGameObjectTimeoutHandle                            @ 00655058  body=52, c=0/4
+//   GObjDoProcFrndsStLog2                                        @ 006543d8  body=677, c=0/20
+//   GenerateMapNeeded                                            @ 006ab83c  body=476, c=0/4
+//   GenerateMapNeededExt                                         @ 006aba18  body=463, c=0/4
+//   GenerateMapNeededExtBorder                                   @ 006abbe8  body=468, c=0/3
+//   GenerateMapRandKey                                           @ 006ac244  body=31, c=0/2
+//   GetAbsSoundManagerListenerAsObject                           @ 006bbee0  body=43, c=0/2
+//   GetActiveTrackNodeListIndex                                  @ 0068b018  body=21, c=0/1
+//   GetAngleToPosition                                           @ 0060e924  body=189, c=0/7
+//   GetAngleViaDirectionByHandle                                 @ 0066223c  body=45, c=0/3
+//   GetAntiAliasing                                              @ 006afcd8  body=72, c=0/3
+//   GetAppParamCom                                               @ 006b8730  body=73, c=0/3
+//   GetAppParamDef                                               @ 006b87ac  body=74, c=0/3
+//   GetAppParamExist                                             @ 006b8728  body=6, c=0/1
+//   GetAppParamVal                                               @ 006b8788  body=35, c=0/1
+//   GetAppSaveDirectoryPath                                      @ 006b4734  body=15, c=0/1
+//   GetApplicationFileName                                       @ 0061121c  body=22, c=0/1
+//   GetArrowAngle                                                @ 006a9fc8  body=75, c=0/1
+//   GetAvailableResolutionsToActiveParser                        @ 006aeac0  body=595, c=0/9
+//   GetBehavioursCanAdd                                          @ 006dd5a0  body=74, c=0/4
+//   GetBlendToLightPattern                                       @ 00603a6c  body=56, c=0/3
+//   GetBlendToLightPatternInterval                               @ 00603a1c  body=35, c=0/1
+//   GetBoolValueByIndex                                          @ 006c3330  body=23, c=0/2
+//   GetBoolValueByName                                           @ 006c3254  body=23, c=0/2
+//   GetBuildVersion                                              @ 0060eadc  body=29, c=0/2
+//   GetCastlePlayerBounds                                        @ 00698b8c  body=600, c=0/8
+//   GetCastlePlayerOuterBarbakanHandle                           @ 00698de8  body=1199, c=0/20
+//   GetCirclesCountAroundCircle                                  @ 0060eb34  body=18, c=0/1
+//   GetClimaticZoneIndexByParams                                 @ 006b189c  body=48, c=0/2
+//   GetClipCursor                                                @ 006b881c  body=15, c=0/1
+//   GetCoreVersion                                               @ 0060eb1c  body=6, c=0/0
+//   GetDEPExcepted                                               @ 00611268  body=8, c=0/0
+//   GetDOFEnable                                                 @ 006afafc  body=34, c=0/2
+//   GetDateTimeManagerEnabled                                    @ 006af9b4  body=9, c=0/1
+//   GetDay                                                       @ 006a90d4  body=36, c=0/3
+//   GetDecalsInArea                                              @ 006b1b1c  body=202, c=0/6
+//   GetDelimiterStringByIndex                                    @ 0060f62c  body=29, c=0/1
+//   GetDelimiterStringCount                                      @ 0060f614  body=21, c=0/1
+//   GetDetectClassInstance                                       @ 0060fdc8  body=25, c=0/2
+//   GetDetectClassName                                           @ 0060fd7c  body=76, c=0/5
+//   GetDisplayMode                                               @ 006aee3c  body=42, c=0/2
+//   GetEffectsCanAdd                                             @ 006dd5ec  body=74, c=0/4
+//   GetFOWLOSData                                                @ 006b8524  body=54, c=0/3
+//   GetFXAAEnable                                                @ 006afb94  body=34, c=0/2
+//   GetFloatValueByIndex                                         @ 006c32c0  body=32, c=0/2
+//   GetFloatValueByName                                          @ 006c31c4  body=32, c=0/2
+//   GetFogEnable                                                 @ 006b4744  body=23, c=0/2
+//   GetFormatFontFamilyCount                                     @ 0067d220  body=53, c=0/4
+//   GetFormatFontFamilyIndexByStyle                              @ 0067d2e8  body=54, c=0/4
+//   GetFormatFontFamilyNameByIndex                               @ 0067d258  body=69, c=0/5
+//   GetFormatFontFamilyNameByStyle                               @ 0067d320  body=69, c=0/5
+//   GetFormatFontFamilyStyleByIndex                              @ 0067d2a0  body=69, c=0/5
+//   GetFormatMap                                                 @ 006b6438  body=15, c=0/1
+//   GetFriendPlayerHandleByIndex                                 @ 00694fd8  body=99, c=0/6
+//   GetGRHandleByIndex                                           @ 00660ee8  body=75, c=0/5
+//   GetGRHandleByPlayerHandleByIndex                             @ 00660f34  body=70, c=0/5
+//   GetGUPProgressBarFullScreen                                  @ 00676510  body=26, c=0/2
+//   GetGlobalMapGeneratorRandomKey                               @ 006ac2b4  body=44, c=0/2
+//   GetGroupsListCount                                           @ 00664cc8  body=12, c=0/1
+//   GetGroupsListGroupHandleByIndex                              @ 00664cd4  body=53, c=0/3
+//   GetGroupsListInArea                                          @ 00664c44  body=126, c=0/3
+//   GetHandleEditManagerPickedObjects                            @ 006b7d54  body=134, c=0/4
+//   GetHandleGameManagerPickedObjects                            @ 006b7df4  body=134, c=0/4
+//   GetHardwareCPUInfo                                           @ 006108d0  body=102, c=0/1
+//   GetHardwareRAMInfo                                           @ 00610938  body=122, c=0/2
+//   GetHeightData                                                @ 006b31c4  body=313, c=0/4
+//   GetHighlightRenderSettings                                   @ 006e055c  body=214, c=0/2
+//   GetHour                                                      @ 006a9120  body=36, c=0/3
+//   GetIndexByName                                               @ 006c3380  body=26, c=0/2
+//   GetIndexOfObjectByBaseName                                   @ 006aa814  body=48, c=0/4
+//   GetIntValueByIndex                                           @ 006c32fc  body=23, c=0/2
+//   GetIntValueByName                                            @ 006c3200  body=23, c=0/2
+//   GetInvertAngleViaDirectionByHandle                           @ 0066226c  body=47, c=0/3
+//   GetIsFriendPlayers                                           @ 00694cb8  body=82, c=0/4
+//   GetIsFriendPlayersByHandle                                   @ 00694d0c  body=72, c=0/4
+//   GetKeyCodeByName                                             @ 00675484  body=23, c=1/1
+//   GetKeyNameByCode                                             @ 0067549c  body=24, c=0/1
+//   GetLastCreateSnapShotFileName                                @ 0067b5a0  body=21, c=0/1
+//   GetLastOSError                                               @ 0061173c  body=6, c=0/1
+//   GetLayerTrackNodesCount                                      @ 0068a93c  body=37, c=0/3
+//   GetLensFlareAngle                                            @ 00603844  body=46, c=0/2
+//   GetLensFlareFileName                                         @ 00603928  body=45, c=0/3
+//   GetLensFlareZOffset                                          @ 0060389c  body=46, c=0/2
+//   GetLightPatternID                                            @ 00603acc  body=101, c=0/5
+//   GetLightPatternsCount                                        @ 00603aa4  body=37, c=0/2
+//   GetMem                                                       @ 006c450c  body=50, c=0/1
+//   GetMeshNameOfObjectByIndex                                   @ 006aa844  body=111, c=0/8
+//   GetMeshUseableOfObjectByIndex                                @ 006aa8b4  body=95, c=0/6
+//   GetMinMaxGridCols                                            @ 006637e4  body=45, c=0/2
+//   GetMiniMapFrustumVisible                                     @ 00674f38  body=26, c=0/2
+//   GetMinute                                                    @ 006a916c  body=36, c=0/3
+//   GetMonitorDPIFromPoint                                       @ 0061171c  body=32, c=0/1
+//   GetMonth                                                     @ 006a9088  body=36, c=0/3
+//   GetNameByIndex                                               @ 006c339c  body=26, c=0/2
+//   GetNearestTrackNodeHandle                                    @ 0068ad64  body=43, c=0/3
+//   GetOGLTextureLODBias                                         @ 006b4be4  body=16, c=0/0
+//   GetOSErrorMessage                                            @ 00611744  body=18, c=0/1
+//   GetObjectBasedVisibilityCulling                              @ 006b38d4  body=24, c=0/2
+//   GetObjectClassNameByHandle                                   @ 0060de5c  body=68, c=0/3
+//   GetOrAddPlayerProgressSectionByInterval                      @ 0069a4f8  body=40, c=0/3
+//   GetOrCreateBehaviourInertia                                  @ 006de934  body=33, c=0/3
+//   GetOrCreatePFXManager                                        @ 006deac8  body=84, c=0/5
+//   GetOrCreateTrackNodeList                                     @ 0068afac  body=62, c=0/3
+//   GetPerfLanRecv                                               @ 006b89b0  body=43, c=0/3
+//   GetPerfLanSend                                               @ 006b8984  body=43, c=0/3
+//   GetPerfProgress                                              @ 006b8958  body=43, c=0/3
+//   GetPerfRender                                                @ 006b892c  body=43, c=0/3
+//   GetPerfTotal                                                 @ 006b8900  body=43, c=0/3
+//   GetPerformanceView                                           @ 006b3dac  body=115, c=0/2
+//   GetPickPosition                                              @ 006ac65c  body=67, c=0/1
+//   GetPointDecalDistance                                        @ 006b22f0  body=248, c=0/11
+//   GetPosSoundManagerListenerAsObject                           @ 006bbe50  body=97, c=0/2
+//   GetPresetByParams                                            @ 006b1c8c  body=71, c=0/3
+//   GetPrimaryMonitorDPI                                         @ 006116fc  body=6, c=0/1
+//   GetProcAddress                                               @ 004013b0  body=6, c=1/0
+//   GetProcAddress                                               @ 004013b0  body=6, c=1/0
+//   GetProcAddress                                               @ 004013b0  body=6, c=1/0
+//   GetProcessDEPEnabled                                         @ 00611260  body=8, c=0/0
+//   GetProcessID                                                 @ 00611278  body=256, c=0/8
+//   GetProcessMemoryInfo                                         @ 006116c0  body=18, c=0/1
+//   GetProgressMaxDisabled                                       @ 0069a6c0  body=17, c=0/2
+//   GetProgressPlayersPerformance                                @ 0069a688  body=26, c=0/2
+//   GetProgressPlayersPriority                                   @ 0069a658  body=19, c=0/3
+//   GetProgressPlayersThread                                     @ 0069a62c  body=16, c=0/3
+//   GetProgressingPauseMode                                      @ 006acca8  body=14, c=0/2
+//   GetRaceNameByIndex                                           @ 006aa624  body=60, c=0/5
+//   GetRadiusBoxOfObjectByIndex                                  @ 006aa6cc  body=239, c=0/7
+//   GetRayCastIntersectGameObject                                @ 006aaed8  body=166, c=0/2
+//   GetRayCastIntersectGameObjectFromMouseRay                    @ 006aadd4  body=257, c=0/9
+//   GetRealTime                                                  @ 006ac864  body=15, c=0/1
+//   GetRegisterGUIShortcut                                       @ 0067682c  body=68, c=0/4
+//   GetRiverMapValue                                             @ 006b2284  body=105, c=0/2
+//   GetSSAOEnable                                                @ 006afb48  body=34, c=0/2
+//   GetSeasonType                                                @ 006ac874  body=39, c=0/1
+//   GetSecond                                                    @ 006a91b8  body=36, c=0/3
+//   GetSkyDomeActive                                             @ 0060355c  body=46, c=0/2
+//   GetSkyDomeVisible                                            @ 006034f8  body=46, c=0/2
+//   GetStreamSizeTypeBase                                        @ 006c5554  body=35, c=0/2
+//   GetSystemDEPPolicy                                           @ 00611258  body=8, c=0/0
+//   GetTagObjectByStateMachine                                   @ 006c545c  body=31, c=0/2
+//   GetTextureFilteringQuality                                   @ 006afc8c  body=75, c=0/3
+//   GetTileIndex                                                 @ 006b1d0c  body=66, c=0/3
+//   GetTileName                                                  @ 006b1d84  body=113, c=0/7
+//   GetTimeSpeedFactor                                           @ 006ac638  body=34, c=0/3
+//   GetTotalTime                                                 @ 006ac778  body=122, c=0/3
+//   GetTriangleArea                                              @ 0060fa4c  body=81, c=0/2
+//   GetTriangleCircleCenter                                      @ 0060f998  body=36, c=0/1
+//   GetTriangleCircleCenterTouchSides                            @ 0060f9bc  body=36, c=0/1
+//   GetTypeBaseByTypeName                                        @ 006c5510  body=65, c=0/2
+//   GetTypeNameByTypeBase                                        @ 006c54e8  body=40, c=0/2
+//   GetUseableMaterialNameOfObjectByIndex                        @ 006aa994  body=178, c=0/8
+//   GetVSyncMode                                                 @ 006afd58  body=76, c=0/3
+//   GetValidGameObjectHandle                                     @ 006c3234  body=30, c=0/2
+//   GetValueByIndex                                              @ 006c3288  body=26, c=0/2
+//   GetValueByName                                               @ 006c318c  body=26, c=0/2
+//   GetValueExistedByIndex                                       @ 006c39cc  body=23, c=0/2
+//   GetValueExistedByName                                        @ 006c39e4  body=23, c=0/2
+//   GetVarsCount                                                 @ 006c33ec  body=14, c=0/2
+//   GetViewerHeight                                              @ 006aa3cc  body=31, c=0/2
+//   GetViewerWidth                                               @ 006aa3ac  body=31, c=0/2
+//   GetVirtualProtectFails                                       @ 00611270  body=8, c=0/0
+//   GetVisibilityCulling                                         @ 006b3884  body=24, c=0/2
+//   GetVisibleAtDesignTimeOfObjectByIndex                        @ 006aaa48  body=95, c=0/5
+//   GetWallCollidedCount                                         @ 00655450  body=132, c=0/6
+//   GetWallCount                                                 @ 006b2484  body=36, c=0/1
+//   GetWallExtentsByIndex                                        @ 006b24a8  body=202, c=0/3
+//   GetWallMaxCollidedCount                                      @ 006554e4  body=150, c=0/8
+//   GetWallNearestPoint                                          @ 006b25e0  body=213, c=0/5
+//   GetWallNearestPointAndIndex                                  @ 006b26b8  body=231, c=0/5
+//   GetWin32VideoControllerInfo                                  @ 006109b4  body=972, c=0/12
+//   GetWindowMonitorDPI                                          @ 00611704  body=22, c=0/3
+//   GetYear                                                      @ 006a903c  body=36, c=0/3
+//   HTTPGetData                                                  @ 00686690  body=63, c=0/1
+//   HTTPGetPars                                                  @ 006866dc  body=135, c=0/4
+//   ImportCameras                                                @ 006af9c0  body=79, c=0/5
+//   ImportSnapShotToCurrentMap                                   @ 006ae9e4  body=72, c=0/2
+//   ImportTextCameras                                            @ 006afa78  body=55, c=0/3
+//   Inc                                                          @ 0060e2b4  body=15, c=0/0
+//   IndexOfLocaleTableList                                       @ 006ae81c  body=32, c=0/2
+//   IndexOfLocaleTableListByFile                                 @ 006ae83c  body=32, c=0/2
+//   InsertCameraTrackPoint                                       @ 005ff910  body=141, c=0/5
+//   Int64ToStr                                                   @ 0060e0e0  body=48, c=0/2
+//   IntToStr                                                     @ 0060e140  body=18, c=0/1
+//   IsAppInDEPExceptionList                                      @ 00611250  body=8, c=0/0
+//   IsChildInCircle                                              @ 006b1bec  body=88, c=0/4
+//   IsDelimiterCharExists                                        @ 0060f600  body=18, c=0/1
+//   IsElementByHandle                                            @ 0060de40  body=25, c=0/2
+//   IsEngine                                                     @ 006b4680  body=3, c=0/0
+//   IsExistsGameObjectProperty                                   @ 00699fb0  body=65, c=0/4
+//   IsFunctionExists                                             @ 00611920  body=173, c=2/10
+//   IsInRange                                                    @ 0060e3ec  body=35, c=0/0
+//   IsInRangeInt                                                 @ 0060e410  body=26, c=0/0
+//   IsKeyDown                                                    @ 00675438  body=21, c=0/1
+//   IsKeyDownByName                                              @ 00675468  body=28, c=0/2
+//   IsPlayingCurrentScenarioImmediately                          @ 006acc54  body=9, c=0/1
+//   IsPointInHex                                                 @ 0060f9e0  body=108, c=0/1
+//   IsPointInsideCastle                                          @ 006b27a0  body=67, c=0/3
+//   IsPositionInMapWorld                                         @ 006ac6a0  body=175, c=0/2
+//   IsProcessesExist                                             @ 006113a8  body=381, c=0/11
+//   IsSegmentWallsIntersect                                      @ 006b2574  body=106, c=0/3
+//   IsWindows81OrLater                                           @ 006116f4  body=6, c=0/1
+//   KeyPressed                                                   @ 00675450  body=24, c=0/1
+//   LastFrameTime                                                @ 006b4704  body=26, c=0/2
+//   LensFlareDataListClear                                       @ 00603b84  body=40, c=0/2
+//   Lerp                                                         @ 0060e2d4  body=30, c=0/1
+//   Ln                                                           @ 0060e448  body=25, c=0/0
+//   LoadImageToMaterial                                          @ 0067b66c  body=118, c=0/6
+//   LoadLibrary                                                  @ 00611758  body=55, c=0/2
+//   LoadPatterns                                                 @ 006b27e4  body=46, c=0/2
+//   LoadSerialFromParser                                         @ 006c5764  body=43, c=0/3
+//   LoadStreamTypeBase                                           @ 006c55a0  body=39, c=0/2
+//   LockThreadAcquire                                            @ 006c4a5c  body=30, c=0/1
+//   LockThreadRelease                                            @ 006c4a7c  body=31, c=0/1
+//   LowerTerrain                                                 @ 006b307c  body=53, c=0/3
+//   MathCeil                                                     @ 0060e20c  body=22, c=0/1
+//   Max                                                          @ 0060e23c  body=19, c=0/0
+//   MaxFloat                                                     @ 0060e264  body=37, c=0/0
+//   MergeStreamTypeBase                                          @ 006c55c8  body=47, c=0/2
+//   Min                                                          @ 0060e250  body=19, c=0/0
+//   MinFloat                                                     @ 0060e28c  body=37, c=0/0
+//   MoveMem                                                      @ 006c45c0  body=66, c=0/1
+//   NeedRestartGUI                                               @ 0067b730  body=19, c=0/3
+//   OctreeRayCastIntersect                                       @ 006550b8  body=151, c=0/4
+//   OctreeRayCastIntersectChildren                               @ 00655150  body=151, c=0/4
+//   OneSideConnectTrackNodesByHandle                             @ 0068a810  body=82, c=0/4
+//   OpenURL                                                      @ 006b882c  body=73, c=0/2
+//   Ord                                                          @ 0060e08c  body=29, c=0/1
+//   PaintTerrain                                                 @ 006b3158  body=107, c=0/3
+//   PlateauTerrain                                               @ 006b30b4  body=54, c=0/3
+//   PlayCurrentScenarioImmediately                               @ 006acc04  body=78, c=0/4
+//   PointInSector                                                @ 0060e850  body=95, c=0/0
+//   PointLineClosestPoint                                        @ 0060e8b4  body=109, c=0/2
+//   PointerToAddr                                                @ 006c4500  body=10, c=0/0
+//   Pow                                                          @ 0060e42c  body=27, c=0/1
+//   PreloadAmbientThread                                         @ 006bc9f8  body=154, c=0/6
+//   PrepareSpaceChildren                                         @ 006b2464  body=30, c=0/3
+//   ProcessesToParserStruct                                      @ 00611554  body=293, c=0/9
+//   PutDecalByName                                               @ 006b37e4  body=70, c=0/5
+//   RaiseTerrain                                                 @ 006b3044  body=53, c=0/3
+//   RayCastHeight                                                @ 006afda4  body=34, c=0/2
+//   RayCastTerrain                                               @ 006afdc8  body=180, c=0/5
+//   RayCastWater                                                 @ 006afe80  body=73, c=0/3
+//   ReadBoolean                                                  @ 006100c8  body=57, c=0/0
+//   ReadBuffer                                                   @ 006101cc  body=57, c=0/0
+//   ReadByte                                                     @ 00610188  body=57, c=0/0
+//   ReadFloat                                                    @ 00610084  body=57, c=0/0
+//   ReadInteger                                                  @ 00610040  body=57, c=0/0
+//   ReadString                                                   @ 0061010c  body=96, c=0/3
+//   ReallocMem                                                   @ 006c4548  body=48, c=0/1
+//   ReflectTrackNodeConnections                                  @ 0068a864  body=28, c=0/3
+//   RefreshFileList                                              @ 006c4a9c  body=20, c=0/2
+//   RegenerateMapNeeded                                          @ 006ac234  body=16, c=0/1
+//   RegisterGUIShortcut                                          @ 006767c0  body=58, c=0/4
+//   RegisterGUIShortcutIgnoreShift                               @ 0067689c  body=56, c=0/4
+//   ReloadGUILoadProgressBar                                     @ 0067652c  body=114, c=0/4
+//   ReloadGUISaveProgressBar                                     @ 006765a8  body=114, c=0/4
+//   ReloadGameObjectBaseName                                     @ 0064826c  body=321, c=0/19
+//   ReloadGameObjectLodActorByHandle                             @ 0064bc24  body=27, c=0/3
+//   ReloadGameObjectProperties                                   @ 00648194  body=214, c=0/14
+//   ReloadProjectNeeded                                          @ 006b8e6c  body=16, c=0/1
+//   RemoveFunction                                               @ 006119e0  body=209, c=0/11
+//   RemoveGUIChildren                                            @ 006748e4  body=119, c=0/7
+//   RemoveGUIElement                                             @ 006748a4  body=63, c=0/4
+//   RemoveGUIMiniMapPrimitive                                    @ 00676264  body=60, c=0/4
+//   RemoveGroupByHandle                                          @ 00660df4  body=31, c=0/2
+//   RenameFileStream                                             @ 0060fb70  body=18, c=0/1
+//   RequestAmbientThread                                         @ 006bca94  body=93, c=0/5
+//   ResetBlendToLightPattern                                     @ 00603b60  body=34, c=0/2
+//   ResetPerformanceMonitor                                      @ 006b4720  body=17, c=0/2
+//   RestartApplication                                           @ 006ac360  body=24, c=0/1
+//   RestartApplicationParam                                      @ 006ac378  body=43, c=0/2
+//   Round                                                        @ 0060e1cc  body=15, c=0/1
+//   SafeErrorLog                                                 @ 0060daa4  body=62, c=0/3
+//   SafeLog                                                      @ 0060da0c  body=62, c=0/3
+//   SafeLogClose                                                 @ 0060dbc0  body=16, c=0/2
+//   SafeLogEx                                                    @ 0060da58  body=62, c=0/3
+//   SafeLogOpen                                                  @ 0060db3c  body=85, c=0/4
+//   SafeTimeLog                                                  @ 0060daf0  body=62, c=0/3
+//   SafeTrace                                                    @ 0060da04  body=7, c=0/0
+//   SameText                                                     @ 0060dea0  body=18, c=0/1
+//   SaveClassToFile                                              @ 006c565c  body=100, c=0/7
+//   SavePresetStatsToBMP                                         @ 0060f7f8  body=415, c=0/9
+//   SaveSerialToParser                                           @ 006c5738  body=43, c=0/3
+//   SaveStreamTypeBase                                           @ 006c5578  body=39, c=0/2
+//   ScreenToWorldRayCast                                         @ 006aabd4  body=343, c=0/13
+//   SeekBoolean                                                  @ 00610298  body=55, c=0/0
+//   SeekBuffer                                                   @ 0061035c  body=59, c=0/0
+//   SeekByte                                                     @ 00610318  body=55, c=0/0
+//   SeekFloat                                                    @ 00610254  body=55, c=0/0
+//   SeekInteger                                                  @ 00610210  body=55, c=0/0
+//   SeekStreamTypeBase                                           @ 006c55f8  body=35, c=0/2
+//   SeekString                                                   @ 006102dc  body=49, c=0/1
+//   SerializedToSerialTypes                                      @ 006c56f0  body=20, c=0/2
+//   SetAbsSoundManagerListenerAsObject                           @ 006bbf0c  body=93, c=0/4
+//   SetActiveTrackNodeList                                       @ 0068afec  body=42, c=0/1
+//   SetAllFormationLogicsMaxWidth                                @ 00698924  body=159, c=0/2
+//   SetAntiAliasing                                              @ 006afc54  body=53, c=0/3
+//   SetBlendToLightPattern                                       @ 00603a40  body=43, c=0/2
+//   SetBlendToLightPatternInterval                               @ 006039f0  body=41, c=0/1
+//   SetBoolValueByIndex                                          @ 006c3348  body=26, c=0/2
+//   SetBoolValueByName                                           @ 006c326c  body=26, c=0/2
+//   SetClipCursor                                                @ 006b8804  body=23, c=0/2
+//   SetDOFEnable                                                 @ 006afb20  body=40, c=0/2
+//   SetDateTimeManagerEnabled                                    @ 006af9a0  body=18, c=0/1
+//   SetDay                                                       @ 006a90f8  body=40, c=0/3
+//   SetDisplayMode                                               @ 006aedfc  body=63, c=0/3
+//   SetFXAAEnable                                                @ 006afbb8  body=40, c=0/2
+//   SetFloatValueByIndex                                         @ 006c32e0  body=26, c=0/2
+//   SetFloatValueByName                                          @ 006c31e4  body=26, c=0/2
+//   SetFogEnable                                                 @ 006b475c  body=31, c=0/3
+//   SetFormatMap                                                 @ 006b6448  body=24, c=0/1
+//   SetFullAmbientSoundVolume                                    @ 006bcb54  body=107, c=0/7
+//   SetFullScreenMode                                            @ 006aedc4  body=29, c=0/2
+//   SetGUPProgressBarFullScreen                                  @ 006764ec  body=35, c=0/2
+//   SetGlobalMapGeneratorRandomKey                               @ 006ac2e0  body=46, c=0/2
+//   SetHeightData                                                @ 006b3300  body=296, c=0/4
+//   SetHighlightRenderSettings                                   @ 006e0634  body=186, c=0/3
+//   SetHour                                                      @ 006a9144  body=40, c=0/3
+//   SetIntValueByIndex                                           @ 006c3314  body=26, c=0/2
+//   SetIntValueByName                                            @ 006c3218  body=26, c=0/2
+//   SetLensFlareAngle                                            @ 0060381c  body=40, c=0/2
+//   SetLensFlareFileName                                         @ 006038cc  body=79, c=0/5
+//   SetLensFlareZOffset                                          @ 00603874  body=40, c=0/2
+//   SetLightPattern                                              @ 006039c4  body=43, c=0/2
+//   SetLightPatternByIndex                                       @ 00603b34  body=43, c=0/2
+//   SetMinMaxGridCols                                            @ 006637bc  body=39, c=0/2
+//   SetMiniMapFrustumVisible                                     @ 00674f54  body=35, c=0/2
+//   SetMinimapTextureToMaterial                                  @ 0067b6f4  body=32, c=0/3
+//   SetMinute                                                    @ 006a9190  body=40, c=0/3
+//   SetMonth                                                     @ 006a90ac  body=40, c=0/3
+//   SetNameByIndex                                               @ 006c33b8  body=26, c=0/2
+//   SetOGLTextureLODBias                                         @ 006b4bf4  body=17, c=0/0
+//   SetObjectBasedVisibilityCulling                              @ 006b389c  body=55, c=0/3
+//   SetPerformanceView                                           @ 006b3e20  body=38, c=0/2
+//   SetPickedObjectsTargetPosition                               @ 006ab7c8  body=69, c=0/2
+//   SetPosSoundManagerListenerAsObject                           @ 006bbeb4  body=43, c=0/3
+//   SetProgressMaxDisabled                                       @ 0069a6a4  body=26, c=0/2
+//   SetProgressPlayersPriority                                   @ 0069a66c  body=25, c=0/3
+//   SetProgressPlayersThread                                     @ 0069a63c  body=25, c=0/3
+//   SetProgressingPauseMode                                      @ 006acc90  body=23, c=0/2
+//   SetSSAOEnable                                                @ 006afb6c  body=40, c=0/2
+//   SetSeasonType                                                @ 006ac89c  body=103, c=0/3
+//   SetSecond                                                    @ 006a91dc  body=40, c=0/3
+//   SetSkyDomeActive                                             @ 00603528  body=51, c=0/2
+//   SetSkyDomeVisible                                            @ 006034c4  body=51, c=0/2
+//   SetTextureFilteringQuality                                   @ 006afbe0  body=116, c=0/5
+//   SetTileIndex                                                 @ 006b1d50  body=52, c=0/3
+//   SetTimeSpeedFactor                                           @ 006ac604  body=48, c=0/3
+//   SetVSyncMode                                                 @ 006afd20  body=56, c=0/3
+//   SetValueByIndex                                              @ 006c32a4  body=26, c=0/2
+//   SetValueByName                                               @ 006c31a8  body=26, c=0/2
+//   SetVarsCount                                                 @ 006c33d4  body=23, c=0/2
+//   SetVisibilityCulling                                         @ 006b384c  body=55, c=0/3
+//   SetYear                                                      @ 006a9060  body=40, c=0/3
+//   SetupThrowBehaviourSpeed                                     @ 006de920  body=19, c=0/1
+//   Sin                                                          @ 0060e324  body=24, c=0/1
+//   SizeFile                                                     @ 0060fe60  body=63, c=0/0
+//   SizeOfSerialTypes                                            @ 006c5790  body=60, c=0/3
+//   Sleep                                                        @ 0040842c  body=6, c=6/0
+//   Sleep                                                        @ 0040842c  body=6, c=6/0
+//   Sleep                                                        @ 0040842c  body=6, c=6/0
+//   SmoothTerrain                                                @ 006b30ec  body=50, c=0/3
+//   Sqr                                                          @ 0060e30c  body=22, c=0/0
+//   Sqrt                                                         @ 0060e2f4  body=21, c=0/0
+//   StandPattern                                                 @ 006b28d8  body=88, c=0/4
+//   StandPatternAdv                                              @ 006b2930  body=525, c=0/19
+//   StandPatternWithAngle                                        @ 006b2878  body=94, c=0/4
+//   StandPatternWithAngleAdv                                     @ 006b2b60  body=531, c=0/19
+//   SubStr                                                       @ 0060dff4  body=25, c=0/1
+//   SwitchApplication                                            @ 006ac320  body=56, c=0/3
+//   SwitchTo                                                     @ 006c315c  body=23, c=0/2
+//   Tan                                                          @ 0060e354  body=24, c=0/1
+//   TimeLog                                                      @ 0060dc98  body=52, c=0/2
+//   TimeLogReset                                                 @ 0060dd58  body=6, c=0/1
+//   Trace                                                        @ 0060dbd0  body=7, c=0/0
+//   TraceLineQuadTree                                            @ 006b7f88  body=133, c=0/5
+//   TraceLineQuadTreeExt                                         @ 006b8010  body=202, c=0/5
+//   Trunc                                                        @ 0060e1dc  body=15, c=0/1
+//   UInt64ToStr                                                  @ 0060e110  body=48, c=0/2
+//   UIntToStr                                                    @ 0060e0ac  body=49, c=0/2
+//   UnloadAmbientThread                                          @ 006bcaf4  body=96, c=0/6
+//   UnloadPatterns                                               @ 006b2814  body=46, c=0/2
+//   UnlockUpdating                                               @ 006b3d2c  body=25, c=0/2
+//   UnregisterGUIAllShortcuts                                    @ 006768f0  body=19, c=0/3
+//   UnregisterGUIShortcut                                        @ 006768d4  body=28, c=0/3
+//   ViewerBufferInvalidate                                       @ 006b3a68  body=62, c=0/2
+//   ViewerBufferRender                                           @ 006b3a10  body=64, c=0/2
+//   ViewerBufferUpdate                                           @ 006b3ac0  body=62, c=0/2
+//   WindowsRegistryReadString                                    @ 00611234  body=25, c=0/1
+//   WorldAddQuadTree                                             @ 006b7cb0  body=123, c=0/6
+//   WriteBoolean                                                 @ 0060ff34  body=57, c=0/0
+//   WriteBuffer                                                  @ 0060fffc  body=55, c=0/0
+//   WriteByte                                                    @ 0060ffb8  body=57, c=0/0
+//   WriteFloat                                                   @ 0060fef0  body=57, c=0/0
+//   WriteInteger                                                 @ 0060feac  body=57, c=0/0
+//   WriteString                                                  @ 0060ff78  body=52, c=0/1
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      006b3d24
-// name:      ASAPCadencerCount
-// signature: DWS-native: function ASAPCadencerCount: Integer
-// body_size: 6
-// callers (0): (none)
-// callees (1): FUN_0050a70c
-// ====================================================================== //
+// --- ASAPCadencerCount  @006b3d24  body=6  c=0/1 ---
+//   callees: FUN_0050a70c
 
 
 /* DWS-native: function ASAPCadencerCount: Integer */
@@ -536,14 +530,7 @@ int __stdcall ASAPCadencerCount(void)
 }
 
 
-// ====================================================================== //
-// addr:      0060e224
-// name:      Abs
-// signature: DWS-native: function Abs(const val: Float): Float
-// body_size: 21
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- Abs  @0060e224  body=21  c=0/0 ---
 
 
 /* DWS-native: function Abs(const val: Float): Float */
@@ -557,14 +544,8 @@ float __stdcall Abs(float val)
 }
 
 
-// ====================================================================== //
-// addr:      006b4660
-// name:      AddObjectToDestroyList
-// signature: DWS-native: procedure AddObjectToDestroyList(handle: Integer)
-// body_size: 28
-// callers (0): (none)
-// callees (3): FUN_00710238, FUN_00828728, GetDMScriptRoot
-// ====================================================================== //
+// --- AddObjectToDestroyList  @006b4660  body=28  c=0/3 ---
+//   callees: FUN_00710238, FUN_00828728, GetDMScriptRoot
 
 
 /* DWS-native: procedure AddObjectToDestroyList(handle: Integer) */
@@ -582,14 +563,8 @@ void __stdcall AddObjectToDestroyList(int handle)
 }
 
 
-// ====================================================================== //
-// addr:      00611844
-// name:      AddProcAddress
-// signature: DWS-native: function AddProcAddress(handle: integer; const funcname, funcargsdesc: string): boolean
-// body_size: 114
-// callers (0): (none)
-// callees (4): FUN_004058c0, GetDMScriptRoot, GetProcAddress, IsFunctionExists
-// ====================================================================== //
+// --- AddProcAddress  @00611844  body=114  c=0/4 ---
+//   callees: FUN_004058c0, GetDMScriptRoot, GetProcAddress, IsFunctionExists
 
 
 /* DWS-native: function AddProcAddress(handle: integer; const funcname, funcargsdesc: string):
@@ -639,14 +614,8 @@ bool __stdcall AddProcAddress(int handle,char *funcname,char *funcargsdesc)
 }
 
 
-// ====================================================================== //
-// addr:      006bb36c
-// name:      AmbientThreadListImportFile
-// signature: DWS-native: procedure AmbientThreadListImportFile(const afromfile: String)
-// body_size: 84
-// callers (0): (none)
-// callees (8): FUN_00404574, FUN_007102a4, FUN_008363f4, FUN_008986c0, FUN_0089909c, FUN_008990a4, FUN_008990cc, GetDMScriptRoot
-// ====================================================================== //
+// --- AmbientThreadListImportFile  @006bb36c  body=84  c=0/8 ---
+//   callees: FUN_00404574, FUN_007102a4, FUN_008363f4, FUN_008986c0, FUN_0089909c, FUN_008990a4, FUN_008990cc, GetDMScriptRoot
 
 
 /* DWS-native: procedure AmbientThreadListImportFile(const afromfile: String) */
@@ -676,14 +645,8 @@ void __stdcall AmbientThreadListImportFile(char *afromfile)
 }
 
 
-// ====================================================================== //
-// addr:      006b4688
-// name:      ApplicationInvalidate
-// signature: DWS-native: function ApplicationInvalidate(const framespersecond: Float): Boolean
-// body_size: 87
-// callers (0): (none)
-// callees (5): FUN_0050b090, FUN_0057d060, FUN_0057d10c, FUN_0057d1ec, GetDMScriptRoot
-// ====================================================================== //
+// --- ApplicationInvalidate  @006b4688  body=87  c=0/5 ---
+//   callees: FUN_0050b090, FUN_0057d060, FUN_0057d10c, FUN_0057d1ec, GetDMScriptRoot
 
 
 /* DWS-native: function ApplicationInvalidate(const framespersecond: Float): Boolean */
@@ -710,14 +673,8 @@ bool __stdcall ApplicationInvalidate(float framespersecond)
 }
 
 
-// ====================================================================== //
-// addr:      006b46e0
-// name:      ApplicationProcessMessages
-// signature: DWS-native: procedure ApplicationProcessMessages
-// body_size: 14
-// callers (0): (none)
-// callees (2): FUN_00718044, GetDMScriptRoot
-// ====================================================================== //
+// --- ApplicationProcessMessages  @006b46e0  body=14  c=0/2 ---
+//   callees: FUN_00718044, GetDMScriptRoot
 
 
 /* DWS-native: procedure ApplicationProcessMessages */
@@ -733,14 +690,8 @@ void __stdcall ApplicationProcessMessages(void)
 }
 
 
-// ====================================================================== //
-// addr:      0060e384
-// name:      ArcCos
-// signature: DWS-native: function ArcCos(const val: Float): Float
-// body_size: 24
-// callers (0): (none)
-// callees (1): FUN_004a67b8
-// ====================================================================== //
+// --- ArcCos  @0060e384  body=24  c=0/1 ---
+//   callees: FUN_004a67b8
 
 
 /* DWS-native: function ArcCos(const val: Float): Float */
@@ -755,14 +706,8 @@ float __stdcall ArcCos(float val)
 }
 
 
-// ====================================================================== //
-// addr:      0060e36c
-// name:      ArcSin
-// signature: DWS-native: function ArcSin(const val: Float): Float
-// body_size: 24
-// callers (0): (none)
-// callees (1): FUN_004a6810
-// ====================================================================== //
+// --- ArcSin  @0060e36c  body=24  c=0/1 ---
+//   callees: FUN_004a6810
 
 
 /* DWS-native: function ArcSin(const val: Float): Float */
@@ -777,14 +722,7 @@ float __stdcall ArcSin(float val)
 }
 
 
-// ====================================================================== //
-// addr:      0060e39c
-// name:      ArcTan
-// signature: DWS-native: function ArcTan(const val: Float): Float
-// body_size: 23
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- ArcTan  @0060e39c  body=23  c=0/0 ---
 
 
 /* DWS-native: function ArcTan(const val: Float): Float */
@@ -799,14 +737,8 @@ float __stdcall ArcTan(float val)
 }
 
 
-// ====================================================================== //
-// addr:      006c5710
-// name:      ArgumentsToSerialTypes
-// signature: DWS-native: procedure ArgumentsToSerialTypes(const smhnd: Integer)
-// body_size: 40
-// callers (0): (none)
-// callees (3): FUN_00706000, FUN_0070be60, GetDMScriptRoot
-// ====================================================================== //
+// --- ArgumentsToSerialTypes  @006c5710  body=40  c=0/3 ---
+//   callees: FUN_00706000, FUN_0070be60, GetDMScriptRoot
 
 
 /* DWS-native: procedure ArgumentsToSerialTypes(const smhnd: Integer) */
@@ -827,14 +759,8 @@ void __stdcall ArgumentsToSerialTypes(int smhnd)
 }
 
 
-// ====================================================================== //
-// addr:      00651534
-// name:      AssignTrackPointFromParent
-// signature: DWS-native: procedure AssignTrackPointFromParent(const gohandle: Integer)
-// body_size: 29
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_007cf89c, GetDMScriptRoot
-// ====================================================================== //
+// --- AssignTrackPointFromParent  @00651534  body=29  c=0/3 ---
+//   callees: FUN_00706090, FUN_007cf89c, GetDMScriptRoot
 
 
 /* DWS-native: procedure AssignTrackPointFromParent(const gohandle: Integer) */
@@ -854,14 +780,7 @@ void __stdcall AssignTrackPointFromParent(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      006c4650
-// name:      Assigned
-// signature: DWS-native: function Assigned(const p: Pointer): Boolean
-// body_size: 14
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- Assigned  @006c4650  body=14  c=0/0 ---
 
 
 /* DWS-native: function Assigned(const p: Pointer): Boolean */
@@ -873,14 +792,8 @@ bool __stdcall Assigned(undefined *p)
 }
 
 
-// ====================================================================== //
-// addr:      006749f8
-// name:      AttachGUIElementToElement
-// signature: DWS-native: procedure AttachGUIElementToElement(aindex: Integer; aattachto: Integer)
-// body_size: 61
-// callers (0): (none)
-// callees (2): FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- AttachGUIElementToElement  @006749f8  body=61  c=0/2 ---
+//   callees: FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure AttachGUIElementToElement(aindex: Integer; aattachto: Integer) */
@@ -903,14 +816,8 @@ void __stdcall AttachGUIElementToElement(int aindex,int aattachto)
 }
 
 
-// ====================================================================== //
-// addr:      006a9744
-// name:      AutoScanAIRegionEvadePortal
-// signature: DWS-native: function AutoScanAIRegionEvadePortal(const sonnotify: String): Integer
-// body_size: 1405
-// callers (0): (none)
-// callees (12): FUN_00405454, FUN_00406d50, FUN_00406e7c, FUN_006a9360, FUN_006a94e0, FUN_006a9644, FUN_006a96bc, FUN_00705de0, ... +4 more
-// ====================================================================== //
+// --- AutoScanAIRegionEvadePortal  @006a9744  body=1405  c=0/12 ---
+//   callees: FUN_00405454, FUN_00406d50, FUN_00406e7c, FUN_006a9360, FUN_006a94e0, FUN_006a9644, FUN_006a96bc, FUN_00705de0, ... +4 more
 
 
 /* DWS-native: function AutoScanAIRegionEvadePortal(const sonnotify: String): Integer */
@@ -1134,14 +1041,8 @@ int __stdcall AutoScanAIRegionEvadePortal(char *sonnotify)
 }
 
 
-// ====================================================================== //
-// addr:      006acb8c
-// name:      BeginPlayingCurrentScenario
-// signature: DWS-native: procedure BeginPlayingCurrentScenario()
-// body_size: 60
-// callers (0): (none)
-// callees (4): FUN_007a4a74, FUN_007a4b94, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- BeginPlayingCurrentScenario  @006acb8c  body=60  c=0/4 ---
+//   callees: FUN_007a4a74, FUN_007a4b94, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: procedure BeginPlayingCurrentScenario() */
@@ -1168,14 +1069,8 @@ void __stdcall BeginPlayingCurrentScenario(void)
 }
 
 
-// ====================================================================== //
-// addr:      0060e154
-// name:      BoolToStr
-// signature: DWS-native: function BoolToStr(val: Boolean): String
-// body_size: 20
-// callers (0): (none)
-// callees (1): FUN_0040cbfc
-// ====================================================================== //
+// --- BoolToStr  @0060e154  body=20  c=0/1 ---
+//   callees: FUN_0040cbfc
 
 
 /* DWS-native: function BoolToStr(val: Boolean): String */
@@ -1192,14 +1087,8 @@ char * __stdcall BoolToStr(bool val)
 }
 
 
-// ====================================================================== //
-// addr:      0068a880
-// name:      BreakConnectionsByTrackNodes
-// signature: DWS-native: procedure BreakConnectionsByTrackNodes(dist: Float)
-// body_size: 37
-// callers (0): (none)
-// callees (3): FUN_007e4ff8, FUN_007e5fa8, GetDMScriptRoot
-// ====================================================================== //
+// --- BreakConnectionsByTrackNodes  @0068a880  body=37  c=0/3 ---
+//   callees: FUN_007e4ff8, FUN_007e5fa8, GetDMScriptRoot
 
 
 /* DWS-native: procedure BreakConnectionsByTrackNodes(dist: Float) */
@@ -1219,14 +1108,8 @@ void __stdcall BreakConnectionsByTrackNodes(float dist)
 }
 
 
-// ====================================================================== //
-// addr:      006b23ec
-// name:      BreakWallByGOHandle
-// signature: DWS-native: procedure BreakWallByGOHandle(const gohandle: Integer)
-// body_size: 106
-// callers (0): (none)
-// callees (5): FUN_00405400, FUN_00706090, FUN_00747a50, FUN_007c7d48, GetDMScriptRoot
-// ====================================================================== //
+// --- BreakWallByGOHandle  @006b23ec  body=106  c=0/5 ---
+//   callees: FUN_00405400, FUN_00706090, FUN_00747a50, FUN_007c7d48, GetDMScriptRoot
 
 
 /* DWS-native: procedure BreakWallByGOHandle(const gohandle: Integer) */
@@ -1268,14 +1151,8 @@ void __stdcall BreakWallByGOHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      006657a0
-// name:      CalcGroupUnitsMinMaxDistanceByHandle
-// signature: DWS-native: procedure CalcGroupUnitsMinMaxDistanceByHandle(grhandle: Integer; var amin, amax: Float)
-// body_size: 256
-// callers (0): (none)
-// callees (4): FUN_007060d8, FUN_007b1d58, FUN_007b1f4c, GetDMScriptRoot
-// ====================================================================== //
+// --- CalcGroupUnitsMinMaxDistanceByHandle  @006657a0  body=256  c=0/4 ---
+//   callees: FUN_007060d8, FUN_007b1d58, FUN_007b1f4c, GetDMScriptRoot
 
 
 /* DWS-native: procedure CalcGroupUnitsMinMaxDistanceByHandle(grhandle: Integer; var amin, amax:
@@ -1334,14 +1211,8 @@ void __stdcall CalcGroupUnitsMinMaxDistanceByHandle(int grhandle,float *amin,flo
 }
 
 
-// ====================================================================== //
-// addr:      006de8c0
-// name:      CalcThrowBehaviourDirection
-// signature: DWS-native: procedure CalcThrowBehaviourDirection(behaviour: Integer; var x, y, z: Float)
-// body_size: 75
-// callers (0): (none)
-// callees (1): FUN_0062404c
-// ====================================================================== //
+// --- CalcThrowBehaviourDirection  @006de8c0  body=75  c=0/1 ---
+//   callees: FUN_0062404c
 
 
 /* DWS-native: procedure CalcThrowBehaviourDirection(behaviour: Integer; var x, y, z: Float) */
@@ -1364,14 +1235,8 @@ void __stdcall CalcThrowBehaviourDirection(int behaviour,float *x,float y,float 
 }
 
 
-// ====================================================================== //
-// addr:      006116e4
-// name:      CanSupportOldDpiAwareness
-// signature: DWS-native: function CanSupportOldDpiAwareness(autoenable: boolean): boolean
-// body_size: 15
-// callers (0): (none)
-// callees (1): FUN_00607e5c
-// ====================================================================== //
+// --- CanSupportOldDpiAwareness  @006116e4  body=15  c=0/1 ---
+//   callees: FUN_00607e5c
 
 
 /* DWS-native: function CanSupportOldDpiAwareness(autoenable: boolean): boolean */
@@ -1386,14 +1251,8 @@ bool __stdcall CanSupportOldDpiAwareness(bool autoenable)
 }
 
 
-// ====================================================================== //
-// addr:      006116d4
-// name:      CanSupportPerMonitorDpi
-// signature: DWS-native: function CanSupportPerMonitorDpi(autoenable: boolean): boolean
-// body_size: 15
-// callers (0): (none)
-// callees (1): FUN_00607e30
-// ====================================================================== //
+// --- CanSupportPerMonitorDpi  @006116d4  body=15  c=0/1 ---
+//   callees: FUN_00607e30
 
 
 /* DWS-native: function CanSupportPerMonitorDpi(autoenable: boolean): boolean */
@@ -1408,14 +1267,8 @@ bool __stdcall CanSupportPerMonitorDpi(bool autoenable)
 }
 
 
-// ====================================================================== //
-// addr:      0060e1fc
-// name:      Ceil
-// signature: DWS-native: function Ceil(const val: Float): Integer
-// body_size: 15
-// callers (0): (none)
-// callees (1): FUN_004a6a6c
-// ====================================================================== //
+// --- Ceil  @0060e1fc  body=15  c=0/1 ---
+//   callees: FUN_004a6a6c
 
 
 /* DWS-native: function Ceil(const val: Float): Integer */
@@ -1430,14 +1283,7 @@ int __stdcall Ceil(float val)
 }
 
 
-// ====================================================================== //
-// addr:      0060e080
-// name:      Chr
-// signature: DWS-native: function Chr(const val: Byte): Char
-// body_size: 10
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- Chr  @0060e080  body=10  c=0/0 ---
 
 
 /* DWS-native: function Chr(const val: Byte): Char */
@@ -1451,14 +1297,8 @@ int __stdcall Chr(byte val)
 }
 
 
-// ====================================================================== //
-// addr:      0060e3b4
-// name:      Clamp
-// signature: DWS-native: function Clamp(const val, min, max: Float): Float
-// body_size: 30
-// callers (0): (none)
-// callees (1): FUN_004a6e64
-// ====================================================================== //
+// --- Clamp  @0060e3b4  body=30  c=0/1 ---
+//   callees: FUN_004a6e64
 
 
 /* DWS-native: function Clamp(const val, min, max: Float): Float */
@@ -1473,14 +1313,8 @@ float __stdcall Clamp(float val,float min,float max)
 }
 
 
-// ====================================================================== //
-// addr:      0060e3d4
-// name:      ClampInt
-// signature: DWS-native: function ClampInt(const val, min, max: Integer): Integer
-// body_size: 21
-// callers (0): (none)
-// callees (1): FUN_004a6e54
-// ====================================================================== //
+// --- ClampInt  @0060e3d4  body=21  c=0/1 ---
+//   callees: FUN_004a6e54
 
 
 /* DWS-native: function ClampInt(const val, min, max: Integer): Integer */
@@ -1495,14 +1329,8 @@ int __stdcall ClampInt(int val,int min,int max)
 }
 
 
-// ====================================================================== //
-// addr:      006aee68
-// name:      CleanRecordManager
-// signature: DWS-native: procedure CleanRecordManager
-// body_size: 17
-// callers (0): (none)
-// callees (2): FUN_00735bf0, GetDMScriptRoot
-// ====================================================================== //
+// --- CleanRecordManager  @006aee68  body=17  c=0/2 ---
+//   callees: FUN_00735bf0, GetDMScriptRoot
 
 
 /* DWS-native: procedure CleanRecordManager */
@@ -1518,14 +1346,8 @@ void __stdcall CleanRecordManager(void)
 }
 
 
-// ====================================================================== //
-// addr:      006c5704
-// name:      CleanSerialTypes
-// signature: DWS-native: procedure CleanSerialTypes
-// body_size: 11
-// callers (0): (none)
-// callees (2): FUN_0070aea0, GetDMScriptRoot
-// ====================================================================== //
+// --- CleanSerialTypes  @006c5704  body=11  c=0/2 ---
+//   callees: FUN_0070aea0, GetDMScriptRoot
 
 
 /* DWS-native: procedure CleanSerialTypes */
@@ -1539,14 +1361,8 @@ void __stdcall CleanSerialTypes(void)
 }
 
 
-// ====================================================================== //
-// addr:      006a9204
-// name:      ClearEditManagerPickedObjects
-// signature: DWS-native: procedure ClearEditManagerPickedObjects()
-// body_size: 34
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- ClearEditManagerPickedObjects  @006a9204  body=34  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: procedure ClearEditManagerPickedObjects() */
@@ -1565,14 +1381,8 @@ void __stdcall ClearEditManagerPickedObjects(void)
 }
 
 
-// ====================================================================== //
-// addr:      006982d0
-// name:      ClearFriendPlayersByHandle
-// signature: DWS-native: procedure ClearFriendPlayersByHandle(plhandle: Integer)
-// body_size: 29
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_0078eb38, GetDMScriptRoot
-// ====================================================================== //
+// --- ClearFriendPlayersByHandle  @006982d0  body=29  c=0/3 ---
+//   callees: FUN_00706180, FUN_0078eb38, GetDMScriptRoot
 
 
 /* DWS-native: procedure ClearFriendPlayersByHandle(plhandle: Integer) */
@@ -1592,14 +1402,8 @@ void __stdcall ClearFriendPlayersByHandle(int plhandle)
 }
 
 
-// ====================================================================== //
-// addr:      006c39b8
-// name:      ClearVariables
-// signature: DWS-native: procedure ClearVariables()
-// body_size: 17
-// callers (0): (none)
-// callees (2): FUN_00865314, GetDMScriptRoot
-// ====================================================================== //
+// --- ClearVariables  @006c39b8  body=17  c=0/2 ---
+//   callees: FUN_00865314, GetDMScriptRoot
 
 
 /* DWS-native: procedure ClearVariables() */
@@ -1615,14 +1419,8 @@ void __stdcall ClearVariables(void)
 }
 
 
-// ====================================================================== //
-// addr:      006ac310
-// name:      CloseQuery
-// signature: DWS-native: procedure CloseQuery()
-// body_size: 16
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- CloseQuery  @006ac310  body=16  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: procedure CloseQuery() */
@@ -1638,14 +1436,8 @@ void __stdcall CloseQuery(void)
 }
 
 
-// ====================================================================== //
-// addr:      0068a7bc
-// name:      ConnectTrackNodesByHandle
-// signature: DWS-native: procedure ConnectTrackNodesByHandle(const tnhandle1, tnhandle2 : Integer)
-// body_size: 82
-// callers (0): (none)
-// callees (4): FUN_007063ac, FUN_007e5c58, FUN_007e5fa8, GetDMScriptRoot
-// ====================================================================== //
+// --- ConnectTrackNodesByHandle  @0068a7bc  body=82  c=0/4 ---
+//   callees: FUN_007063ac, FUN_007e5c58, FUN_007e5fa8, GetDMScriptRoot
 
 
 /* DWS-native: procedure ConnectTrackNodesByHandle(const tnhandle1, tnhandle2 : Integer) */
@@ -1672,14 +1464,8 @@ void __stdcall ConnectTrackNodesByHandle(int tnhandle1,int tnhandle2)
 }
 
 
-// ====================================================================== //
-// addr:      00705b68
-// name:      ConsoleClear
-// signature: DWS-native: procedure ConsoleClear
-// body_size: 92
-// callers (0): (none)
-// callees (6): FUN_00403e68, FUN_00405400, FUN_00405adc, GetConsoleScreenBufferInfo, GetStdHandle, SetConsoleCursorPosition
-// ====================================================================== //
+// --- ConsoleClear  @00705b68  body=92  c=0/6 ---
+//   callees: FUN_00403e68, FUN_00405400, FUN_00405adc, GetConsoleScreenBufferInfo, GetStdHandle, SetConsoleCursorPosition
 
 
 /* DWS-native: procedure ConsoleClear */
@@ -1707,14 +1493,8 @@ void __stdcall ConsoleClear(void)
 }
 
 
-// ====================================================================== //
-// addr:      00705af8
-// name:      ConsoleRead
-// signature: DWS-native: function ConsoleRead: String
-// body_size: 36
-// callers (0): (none)
-// callees (2): FUN_00403b84, FUN_004056c8
-// ====================================================================== //
+// --- ConsoleRead  @00705af8  body=36  c=0/2 ---
+//   callees: FUN_00403b84, FUN_004056c8
 
 
 /* DWS-native: function ConsoleRead: String */
@@ -1731,14 +1511,8 @@ char * __stdcall ConsoleRead(void)
 }
 
 
-// ====================================================================== //
-// addr:      00705b1c
-// name:      ConsoleReadln
-// signature: DWS-native: function ConsoleReadln: String
-// body_size: 62
-// callers (0): (none)
-// callees (3): FUN_00403b84, FUN_00403bf0, FUN_00405780
-// ====================================================================== //
+// --- ConsoleReadln  @00705b1c  body=62  c=0/3 ---
+//   callees: FUN_00403b84, FUN_00403bf0, FUN_00405780
 
 
 /* DWS-native: function ConsoleReadln: String */
@@ -1758,14 +1532,8 @@ char * __stdcall ConsoleReadln(void)
 }
 
 
-// ====================================================================== //
-// addr:      00705a24
-// name:      ConsoleWrite
-// signature: DWS-native: procedure ConsoleWrite(val: String)
-// body_size: 78
-// callers (0): (none)
-// callees (5): FUN_0040383c, FUN_00405400, FUN_004056c8, FUN_004058b0, FUN_00405adc
-// ====================================================================== //
+// --- ConsoleWrite  @00705a24  body=78  c=0/5 ---
+//   callees: FUN_0040383c, FUN_00405400, FUN_004056c8, FUN_004058b0, FUN_00405adc
 
 
 /* DWS-native: procedure ConsoleWrite(val: String) */
@@ -1797,14 +1565,8 @@ void __stdcall ConsoleWrite(char *val)
 }
 
 
-// ====================================================================== //
-// addr:      00705bc4
-// name:      ConsoleWriteToFile
-// signature: DWS-native: procedure ConsoleWriteToFile(filename: String)
-// body_size: 67
-// callers (0): (none)
-// callees (3): FUN_00405400, FUN_004058b0, FUN_0089a704
-// ====================================================================== //
+// --- ConsoleWriteToFile  @00705bc4  body=67  c=0/3 ---
+//   callees: FUN_00405400, FUN_004058b0, FUN_0089a704
 
 
 /* DWS-native: procedure ConsoleWriteToFile(filename: String) */
@@ -1837,14 +1599,8 @@ void __stdcall ConsoleWriteToFile(char *filename)
 }
 
 
-// ====================================================================== //
-// addr:      00705a80
-// name:      ConsoleWriteln
-// signature: DWS-native: procedure ConsoleWriteln(val: String)
-// body_size: 94
-// callers (0): (none)
-// callees (5): FUN_00403e68, FUN_00405400, FUN_00405780, FUN_004058b0, FUN_00405adc
-// ====================================================================== //
+// --- ConsoleWriteln  @00705a80  body=94  c=0/5 ---
+//   callees: FUN_00403e68, FUN_00405400, FUN_00405780, FUN_004058b0, FUN_00405adc
 
 
 /* DWS-native: procedure ConsoleWriteln(val: String) */
@@ -1874,14 +1630,8 @@ void __stdcall ConsoleWriteln(char *val)
 }
 
 
-// ====================================================================== //
-// addr:      006c54b8
-// name:      ConstructorTypeBase
-// signature: DWS-native: procedure ConstructorTypeBase(const typ, addr: Pointer)
-// body_size: 23
-// callers (0): (none)
-// callees (2): FUN_0070d704, GetDMScriptRoot
-// ====================================================================== //
+// --- ConstructorTypeBase  @006c54b8  body=23  c=0/2 ---
+//   callees: FUN_0070d704, GetDMScriptRoot
 
 
 /* DWS-native: procedure ConstructorTypeBase(const typ, addr: Pointer) */
@@ -1897,14 +1647,8 @@ void __stdcall ConstructorTypeBase(undefined *typ,undefined *addr)
 }
 
 
-// ====================================================================== //
-// addr:      0060faa0
-// name:      CopyFileStream
-// signature: DWS-native: procedure CopyFileStream(const srcfilename, dstfilename: String)
-// body_size: 144
-// callers (0): (none)
-// callees (5): FUN_00404574, FUN_00405424, FUN_00427f00, FUN_0042817c, FUN_004a17e8
-// ====================================================================== //
+// --- CopyFileStream  @0060faa0  body=144  c=0/5 ---
+//   callees: FUN_00404574, FUN_00405424, FUN_00427f00, FUN_0042817c, FUN_004a17e8
 
 
 /* DWS-native: procedure CopyFileStream(const srcfilename, dstfilename: String) */
@@ -1948,14 +1692,8 @@ void __stdcall CopyFileStream(char *srcfilename,char *dstfilename)
 }
 
 
-// ====================================================================== //
-// addr:      0060e33c
-// name:      Cos
-// signature: DWS-native: function Cos(const val: Float): Float
-// body_size: 24
-// callers (0): (none)
-// callees (1): FUN_00403404
-// ====================================================================== //
+// --- Cos  @0060e33c  body=24  c=0/1 ---
+//   callees: FUN_00403404
 
 
 /* DWS-native: function Cos(const val: Float): Float */
@@ -1970,14 +1708,8 @@ float __stdcall Cos(float val)
 }
 
 
-// ====================================================================== //
-// addr:      006118c4
-// name:      CreateFunction
-// signature: DWS-native: function CreateFunction(const funcargsdesc: string; const addr: pointer): boolean
-// body_size: 78
-// callers (0): (none)
-// callees (2): GetDMScriptRoot, IsFunctionExists
-// ====================================================================== //
+// --- CreateFunction  @006118c4  body=78  c=0/2 ---
+//   callees: GetDMScriptRoot, IsFunctionExists
 
 
 /* DWS-native: function CreateFunction(const funcargsdesc: string; const addr: pointer): boolean */
@@ -2013,14 +1745,8 @@ bool __stdcall CreateFunction(char *funcargsdesc,undefined *addr)
 }
 
 
-// ====================================================================== //
-// addr:      00660c88
-// name:      CreateGroup
-// signature: DWS-native: function CreateGroup(const playername: String; const groupname: String): Integer
-// body_size: 80
-// callers (0): (none)
-// callees (6): FUN_00405454, FUN_0078ee04, FUN_0078f90c, FUN_007b03c0, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- CreateGroup  @00660c88  body=80  c=0/6 ---
+//   callees: FUN_00405454, FUN_0078ee04, FUN_0078f90c, FUN_007b03c0, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: function CreateGroup(const playername: String; const groupname: String): Integer */
@@ -2052,14 +1778,8 @@ int __stdcall CreateGroup(char *playername,char *groupname)
 }
 
 
-// ====================================================================== //
-// addr:      00694a88
-// name:      CreatePlayer
-// signature: DWS-native: function CreatePlayer(const playername, racename, controlmode: String): Integer
-// body_size: 87
-// callers (0): (none)
-// callees (8): FUN_00405454, FUN_00572df0, FUN_00710068, FUN_0078e320, FUN_0078e444, FUN_0078fe38, FUN_00846de4, GetDMScriptRoot
-// ====================================================================== //
+// --- CreatePlayer  @00694a88  body=87  c=0/8 ---
+//   callees: FUN_00405454, FUN_00572df0, FUN_00710068, FUN_0078e320, FUN_0078e444, FUN_0078fe38, FUN_00846de4, GetDMScriptRoot
 
 
 /* DWS-native: function CreatePlayer(const playername, racename, controlmode: String): Integer */
@@ -2084,14 +1804,8 @@ int __stdcall CreatePlayer(char *playername,char *racename,char *controlmode)
 }
 
 
-// ====================================================================== //
-// addr:      00654e0c
-// name:      CreatePoolGameObjectHandle
-// signature: DWS-native: function CreatePoolGameObjectHandle(const racename: String; const basename: String; positionx: Float; positiony: Float; positionz: Float): Integer
-// body_size: 247
-// callers (0): (none)
-// callees (15): FUN_00405454, FUN_00572df0, FUN_00710068, FUN_0078e320, FUN_0078e444, FUN_0078ec3c, FUN_0078f90c, FUN_0078fe38, ... +7 more
-// ====================================================================== //
+// --- CreatePoolGameObjectHandle  @00654e0c  body=247  c=0/15 ---
+//   callees: FUN_00405454, FUN_00572df0, FUN_00710068, FUN_0078e320, FUN_0078e444, FUN_0078ec3c, FUN_0078f90c, FUN_0078fe38, ... +7 more
 
 
 /* DWS-native: function CreatePoolGameObjectHandle(const racename: String; const basename: String;
@@ -2141,14 +1855,8 @@ CreatePoolGameObjectHandle
 }
 
 
-// ====================================================================== //
-// addr:      0067afcc
-// name:      CreateSnapShot
-// signature: DWS-native: procedure CreateSnapShot(ashowgui: Boolean)
-// body_size: 514
-// callers (0): (none)
-// callees (16): FUN_00404574, FUN_00405454, FUN_004055e8, FUN_0040570c, FUN_00405780, FUN_0040d0a4, FUN_0040f008, FUN_0040fc98, ... +8 more
-// ====================================================================== //
+// --- CreateSnapShot  @0067afcc  body=514  c=0/16 ---
+//   callees: FUN_00404574, FUN_00405454, FUN_004055e8, FUN_0040570c, FUN_00405780, FUN_0040d0a4, FUN_0040f008, FUN_0040fc98, ... +8 more
 
 
 /* DWS-native: procedure CreateSnapShot(ashowgui: Boolean) */
@@ -2261,14 +1969,8 @@ void __stdcall CreateSnapShot(bool ashowgui)
 }
 
 
-// ====================================================================== //
-// addr:      0067b298
-// name:      CreateSnapShotExt
-// signature: DWS-native: procedure CreateSnapShotExt(const showgui: Boolean; const filename: String; const w, h: Integer)
-// body_size: 573
-// callers (0): (none)
-// callees (17): FUN_00404574, FUN_00405454, FUN_00405498, FUN_004055e8, FUN_0040570c, FUN_00405780, FUN_0040d0a4, FUN_0040f008, ... +9 more
-// ====================================================================== //
+// --- CreateSnapShotExt  @0067b298  body=573  c=0/17 ---
+//   callees: FUN_00404574, FUN_00405454, FUN_00405498, FUN_004055e8, FUN_0040570c, FUN_00405780, FUN_0040d0a4, FUN_0040f008, ... +9 more
 
 
 /* DWS-native: procedure CreateSnapShotExt(const showgui: Boolean; const filename: String; const w,
@@ -2380,14 +2082,8 @@ void __stdcall CreateSnapShotExt(bool showgui,char *filename,int w,int h)
 }
 
 
-// ====================================================================== //
-// addr:      006c547c
-// name:      CreateTypeBase
-// signature: DWS-native: function CreateTypeBase(const typ: Pointer): Pointer
-// body_size: 32
-// callers (0): (none)
-// callees (2): FUN_0070da80, GetDMScriptRoot
-// ====================================================================== //
+// --- CreateTypeBase  @006c547c  body=32  c=0/2 ---
+//   callees: FUN_0070da80, GetDMScriptRoot
 
 
 /* DWS-native: function CreateTypeBase(const typ: Pointer): Pointer */
@@ -2408,14 +2104,8 @@ undefined * __stdcall CreateTypeBase(undefined *typ)
 }
 
 
-// ====================================================================== //
-// addr:      006c5638
-// name:      DScriptAssignDataTypeBase
-// signature: DWS-native: procedure DScriptAssignDataTypeBase(const typsrc, typdst, addrsrc, addrdst: Pointer; const compared: Boolean)
-// body_size: 35
-// callers (0): (none)
-// callees (2): FUN_0070d4d4, GetDMScriptRoot
-// ====================================================================== //
+// --- DScriptAssignDataTypeBase  @006c5638  body=35  c=0/2 ---
+//   callees: FUN_0070d4d4, GetDMScriptRoot
 
 
 /* DWS-native: procedure DScriptAssignDataTypeBase(const typsrc, typdst, addrsrc, addrdst: Pointer;
@@ -2436,14 +2126,8 @@ DScriptAssignDataTypeBase
 }
 
 
-// ====================================================================== //
-// addr:      0060f2f8
-// name:      DScriptGetgDbgString0
-// signature: DWS-native: function DScriptGetgDbgString0: String
-// body_size: 23
-// callers (0): (none)
-// callees (1): FUN_00405454
-// ====================================================================== //
+// --- DScriptGetgDbgString0  @0060f2f8  body=23  c=0/1 ---
+//   callees: FUN_00405454
 
 
 /* DWS-native: function DScriptGetgDbgString0: String */
@@ -2459,14 +2143,8 @@ char * __stdcall DScriptGetgDbgString0(void)
 }
 
 
-// ====================================================================== //
-// addr:      006c561c
-// name:      DScriptIsSameTypeBase
-// signature: DWS-native: function DScriptIsSameTypeBase(const typ1, typ2: Pointer; const compared: Boolean): Boolean
-// body_size: 27
-// callers (0): (none)
-// callees (2): FUN_0070d3c4, GetDMScriptRoot
-// ====================================================================== //
+// --- DScriptIsSameTypeBase  @006c561c  body=27  c=0/2 ---
+//   callees: FUN_0070d3c4, GetDMScriptRoot
 
 
 /* DWS-native: function DScriptIsSameTypeBase(const typ1, typ2: Pointer; const compared: Boolean):
@@ -2486,14 +2164,8 @@ bool __stdcall DScriptIsSameTypeBase(undefined *typ1,undefined *typ2,bool compar
 }
 
 
-// ====================================================================== //
-// addr:      0060f2b0
-// name:      DScriptSetgDbgString0
-// signature: DWS-native: procedure DScriptSetgDbgString0(arg: String)
-// body_size: 60
-// callers (0): (none)
-// callees (3): FUN_00405400, FUN_00405454, FUN_004058b0
-// ====================================================================== //
+// --- DScriptSetgDbgString0  @0060f2b0  body=60  c=0/3 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_004058b0
 
 
 /* DWS-native: procedure DScriptSetgDbgString0(arg: String) */
@@ -2523,14 +2195,8 @@ void __stdcall DScriptSetgDbgString0(char *arg)
 }
 
 
-// ====================================================================== //
-// addr:      0060eab8
-// name:      DateTimeFormat
-// signature: DWS-native: function DateTimeFormat(const format: String; const datetime: Integer): String
-// body_size: 33
-// callers (0): (none)
-// callees (2): FUN_0040d560, FUN_0040fc98
-// ====================================================================== //
+// --- DateTimeFormat  @0060eab8  body=33  c=0/2 ---
+//   callees: FUN_0040d560, FUN_0040fc98
 
 
 /* DWS-native: function DateTimeFormat(const format: String; const datetime: Integer): String */
@@ -2549,14 +2215,8 @@ char * __stdcall DateTimeFormat(char *format,int datetime)
 }
 
 
-// ====================================================================== //
-// addr:      0060ea98
-// name:      DateTimeNow
-// signature: DWS-native: function DateTimeNow(const format: String): String
-// body_size: 30
-// callers (0): (none)
-// callees (2): FUN_0040f008, FUN_0040fc98
-// ====================================================================== //
+// --- DateTimeNow  @0060ea98  body=30  c=0/2 ---
+//   callees: FUN_0040f008, FUN_0040fc98
 
 
 /* DWS-native: function DateTimeNow(const format: String): String */
@@ -2575,14 +2235,7 @@ char * __stdcall DateTimeNow(char *format)
 }
 
 
-// ====================================================================== //
-// addr:      0060e2c4
-// name:      Dec
-// signature: DWS-native: procedure Dec(var a: Integer; b: Integer)
-// body_size: 15
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- Dec  @0060e2c4  body=15  c=0/0 ---
 
 
 /* DWS-native: procedure Dec(var a: Integer; b: Integer) */
@@ -2595,14 +2248,8 @@ void __stdcall Dec(int *a,int b)
 }
 
 
-// ====================================================================== //
-// addr:      0060f24c
-// name:      DefaultSystemCodePage
-// signature: DWS-native: function DefaultSystemCodePage: Integer
-// body_size: 6
-// callers (0): (none)
-// callees (1): FUN_0053df84
-// ====================================================================== //
+// --- DefaultSystemCodePage  @0060f24c  body=6  c=0/1 ---
+//   callees: FUN_0053df84
 
 
 /* DWS-native: function DefaultSystemCodePage: Integer */
@@ -2617,14 +2264,8 @@ int __stdcall DefaultSystemCodePage(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b8344
-// name:      DelFOWObjects
-// signature: DWS-native: procedure DelFOWObjects(hnd: Integer)
-// body_size: 43
-// callers (0): (none)
-// callees (3): FUN_007101f0, FUN_0089e038, GetDMScriptRoot
-// ====================================================================== //
+// --- DelFOWObjects  @006b8344  body=43  c=0/3 ---
+//   callees: FUN_007101f0, FUN_0089e038, GetDMScriptRoot
 
 
 /* DWS-native: procedure DelFOWObjects(hnd: Integer) */
@@ -2641,14 +2282,8 @@ void __stdcall DelFOWObjects(int hnd)
 }
 
 
-// ====================================================================== //
-// addr:      006c3364
-// name:      DeleteVariableByIndex
-// signature: DWS-native: procedure DeleteVariableByIndex(index: Integer)
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_0086581c, GetDMScriptRoot
-// ====================================================================== //
+// --- DeleteVariableByIndex  @006c3364  body=26  c=0/2 ---
+//   callees: FUN_0086581c, GetDMScriptRoot
 
 
 /* DWS-native: procedure DeleteVariableByIndex(index: Integer) */
@@ -2664,14 +2299,8 @@ void __stdcall DeleteVariableByIndex(int index)
 }
 
 
-// ====================================================================== //
-// addr:      006b382c
-// name:      DestroyDecalByHandle
-// signature: DWS-native: procedure DestroyDecalByHandle(const dhandle: Integer)
-// body_size: 31
-// callers (0): (none)
-// callees (2): FUN_00706364, GetDMScriptRoot
-// ====================================================================== //
+// --- DestroyDecalByHandle  @006b382c  body=31  c=0/2 ---
+//   callees: FUN_00706364, GetDMScriptRoot
 
 
 /* DWS-native: procedure DestroyDecalByHandle(const dhandle: Integer) */
@@ -2691,14 +2320,8 @@ void __stdcall DestroyDecalByHandle(int dhandle)
 }
 
 
-// ====================================================================== //
-// addr:      006acc60
-// name:      DestroyEditManagerPickedObjects
-// signature: DWS-native: procedure DestroyEditManagerPickedObjects()
-// body_size: 23
-// callers (0): (none)
-// callees (2): FUN_0075e49c, GetDMScriptRoot
-// ====================================================================== //
+// --- DestroyEditManagerPickedObjects  @006acc60  body=23  c=0/2 ---
+//   callees: FUN_0075e49c, GetDMScriptRoot
 
 
 /* DWS-native: procedure DestroyEditManagerPickedObjects() */
@@ -2714,14 +2337,8 @@ void __stdcall DestroyEditManagerPickedObjects(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067498c
-// name:      DestroyGUIChildren
-// signature: DWS-native: procedure DestroyGUIChildren(index: Integer)
-// body_size: 105
-// callers (0): (none)
-// callees (5): FUN_0040470c, FUN_004c9d70, FUN_004c9d90, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- DestroyGUIChildren  @0067498c  body=105  c=0/5 ---
+//   callees: FUN_0040470c, FUN_004c9d70, FUN_004c9d90, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure DestroyGUIChildren(index: Integer) */
@@ -2757,14 +2374,8 @@ void __stdcall DestroyGUIChildren(int index)
 }
 
 
-// ====================================================================== //
-// addr:      0067495c
-// name:      DestroyGUIElement
-// signature: DWS-native: procedure DestroyGUIElement(index: Integer)
-// body_size: 48
-// callers (0): (none)
-// callees (2): FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- DestroyGUIElement  @0067495c  body=48  c=0/2 ---
+//   callees: FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure DestroyGUIElement(index: Integer) */
@@ -2786,14 +2397,8 @@ void __stdcall DestroyGUIElement(int index)
 }
 
 
-// ====================================================================== //
-// addr:      006acc78
-// name:      DestroyGameManagerPickedObjects
-// signature: DWS-native: procedure DestroyGameManagerPickedObjects()
-// body_size: 23
-// callers (0): (none)
-// callees (2): FUN_0075e49c, GetDMScriptRoot
-// ====================================================================== //
+// --- DestroyGameManagerPickedObjects  @006acc78  body=23  c=0/2 ---
+//   callees: FUN_0075e49c, GetDMScriptRoot
 
 
 /* DWS-native: procedure DestroyGameManagerPickedObjects() */
@@ -2809,14 +2414,8 @@ void __stdcall DestroyGameManagerPickedObjects(void)
 }
 
 
-// ====================================================================== //
-// addr:      006debb4
-// name:      DestroyPFXManager
-// signature: DWS-native: procedure DestroyPFXManager(const managername: String)
-// body_size: 41
-// callers (0): (none)
-// callees (3): FUN_00404574, FUN_0076046c, GetDMScriptRoot
-// ====================================================================== //
+// --- DestroyPFXManager  @006debb4  body=41  c=0/3 ---
+//   callees: FUN_00404574, FUN_0076046c, GetDMScriptRoot
 
 
 /* DWS-native: procedure DestroyPFXManager(const managername: String) */
@@ -2835,14 +2434,8 @@ void __stdcall DestroyPFXManager(char *managername)
 }
 
 
-// ====================================================================== //
-// addr:      006c549c
-// name:      DestroyTypeBase
-// signature: DWS-native: procedure DestroyTypeBase(const typ: Pointer; var addr: Pointer)
-// body_size: 25
-// callers (0): (none)
-// callees (2): FUN_0070dad0, GetDMScriptRoot
-// ====================================================================== //
+// --- DestroyTypeBase  @006c549c  body=25  c=0/2 ---
+//   callees: FUN_0070dad0, GetDMScriptRoot
 
 
 /* DWS-native: procedure DestroyTypeBase(const typ: Pointer; var addr: Pointer) */
@@ -2860,14 +2453,8 @@ void __stdcall DestroyTypeBase(undefined *typ,undefined **addr)
 }
 
 
-// ====================================================================== //
-// addr:      006c54d0
-// name:      DestructorTypeBase
-// signature: DWS-native: procedure DestructorTypeBase(const typ, addr: Pointer)
-// body_size: 23
-// callers (0): (none)
-// callees (2): FUN_0070d8d4, GetDMScriptRoot
-// ====================================================================== //
+// --- DestructorTypeBase  @006c54d0  body=23  c=0/2 ---
+//   callees: FUN_0070d8d4, GetDMScriptRoot
 
 
 /* DWS-native: procedure DestructorTypeBase(const typ, addr: Pointer) */
@@ -2883,14 +2470,8 @@ void __stdcall DestructorTypeBase(undefined *typ,undefined *addr)
 }
 
 
-// ====================================================================== //
-// addr:      00676904
-// name:      EmulateGUIShortcut
-// signature: DWS-native: procedure EmulateGUIShortcut(const name: String)
-// body_size: 28
-// callers (0): (none)
-// callees (3): FUN_00710248, FUN_007703e8, GetDMScriptRoot
-// ====================================================================== //
+// --- EmulateGUIShortcut  @00676904  body=28  c=0/3 ---
+//   callees: FUN_00710248, FUN_007703e8, GetDMScriptRoot
 
 
 /* DWS-native: procedure EmulateGUIShortcut(const name: String) */
@@ -2908,14 +2489,8 @@ void __stdcall EmulateGUIShortcut(char *name)
 }
 
 
-// ====================================================================== //
-// addr:      006acbc8
-// name:      EndPlayingCurrentScenario
-// signature: DWS-native: procedure EndPlayingCurrentScenario()
-// body_size: 60
-// callers (0): (none)
-// callees (4): FUN_007a4a88, FUN_007a4b94, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- EndPlayingCurrentScenario  @006acbc8  body=60  c=0/4 ---
+//   callees: FUN_007a4a88, FUN_007a4b94, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: procedure EndPlayingCurrentScenario() */
@@ -2942,14 +2517,8 @@ void __stdcall EndPlayingCurrentScenario(void)
 }
 
 
-// ====================================================================== //
-// addr:      0060dc58
-// name:      ErrorLog
-// signature: DWS-native: procedure ErrorLog(const msg: String)
-// body_size: 52
-// callers (0): (none)
-// callees (2): FUN_00405400, FUN_008cea24
-// ====================================================================== //
+// --- ErrorLog  @0060dc58  body=52  c=0/2 ---
+//   callees: FUN_00405400, FUN_008cea24
 
 
 /* DWS-native: procedure ErrorLog(const msg: String) */
@@ -2979,14 +2548,8 @@ void __stdcall ErrorLog(char *msg)
 }
 
 
-// ====================================================================== //
-// addr:      006c4a0c
-// name:      EvaluateCode
-// signature: DWS-native: procedure EvaluateCode(const code: String)
-// body_size: 20
-// callers (0): (none)
-// callees (2): FUN_0070ac7c, GetDMScriptRoot
-// ====================================================================== //
+// --- EvaluateCode  @006c4a0c  body=20  c=0/2 ---
+//   callees: FUN_0070ac7c, GetDMScriptRoot
 
 
 /* DWS-native: procedure EvaluateCode(const code: String) */
@@ -3002,14 +2565,8 @@ void __stdcall EvaluateCode(char *code)
 }
 
 
-// ====================================================================== //
-// addr:      006c4a34
-// name:      EvaluateCodeThread
-// signature: DWS-native: function EvaluateCodeThread(const code: String): Boolean
-// body_size: 20
-// callers (0): (none)
-// callees (2): FUN_0070ad00, GetDMScriptRoot
-// ====================================================================== //
+// --- EvaluateCodeThread  @006c4a34  body=20  c=0/2 ---
+//   callees: FUN_0070ad00, GetDMScriptRoot
 
 
 /* DWS-native: function EvaluateCodeThread(const code: String): Boolean */
@@ -3026,14 +2583,8 @@ bool __stdcall EvaluateCodeThread(char *code)
 }
 
 
-// ====================================================================== //
-// addr:      006c4a20
-// name:      EvaluateFile
-// signature: DWS-native: function EvaluateFile(const filename: String): Boolean
-// body_size: 20
-// callers (0): (none)
-// callees (2): FUN_0070aca0, GetDMScriptRoot
-// ====================================================================== //
+// --- EvaluateFile  @006c4a20  body=20  c=0/2 ---
+//   callees: FUN_0070aca0, GetDMScriptRoot
 
 
 /* DWS-native: function EvaluateFile(const filename: String): Boolean */
@@ -3050,14 +2601,8 @@ bool __stdcall EvaluateFile(char *filename)
 }
 
 
-// ====================================================================== //
-// addr:      006c4a48
-// name:      EvaluateFileThread
-// signature: DWS-native: function EvaluateFileThread(const filename: String): Boolean
-// body_size: 20
-// callers (0): (none)
-// callees (2): FUN_0070ad40, GetDMScriptRoot
-// ====================================================================== //
+// --- EvaluateFileThread  @006c4a48  body=20  c=0/2 ---
+//   callees: FUN_0070ad40, GetDMScriptRoot
 
 
 /* DWS-native: function EvaluateFileThread(const filename: String): Boolean */
@@ -3074,14 +2619,8 @@ bool __stdcall EvaluateFileThread(char *filename)
 }
 
 
-// ====================================================================== //
-// addr:      00694b98
-// name:      ExchangePlayerIndex
-// signature: DWS-native: procedure ExchangePlayerIndex(const index1, index2: Integer)
-// body_size: 29
-// callers (0): (none)
-// callees (2): FUN_0078fe14, GetDMScriptRoot
-// ====================================================================== //
+// --- ExchangePlayerIndex  @00694b98  body=29  c=0/2 ---
+//   callees: FUN_0078fe14, GetDMScriptRoot
 
 
 /* DWS-native: procedure ExchangePlayerIndex(const index1, index2: Integer) */
@@ -3097,14 +2636,8 @@ void __stdcall ExchangePlayerIndex(int index1,int index2)
 }
 
 
-// ====================================================================== //
-// addr:      006c3174
-// name:      ExecuteState
-// signature: DWS-native: procedure ExecuteState(const state: String)
-// body_size: 23
-// callers (0): (none)
-// callees (2): FUN_008638e0, GetDMScriptRoot
-// ====================================================================== //
+// --- ExecuteState  @006c3174  body=23  c=0/2 ---
+//   callees: FUN_008638e0, GetDMScriptRoot
 
 
 /* DWS-native: procedure ExecuteState(const state: String) */
@@ -3120,14 +2653,8 @@ void __stdcall ExecuteState(char *state)
 }
 
 
-// ====================================================================== //
-// addr:      0060e464
-// name:      Exp
-// signature: DWS-native: function Exp(const val: Float): Float
-// body_size: 24
-// callers (0): (none)
-// callees (1): FUN_00403414
-// ====================================================================== //
+// --- Exp  @0060e464  body=24  c=0/1 ---
+//   callees: FUN_00403414
 
 
 /* DWS-native: function Exp(const val: Float): Float */
@@ -3142,14 +2669,8 @@ float __stdcall Exp(float val)
 }
 
 
-// ====================================================================== //
-// addr:      006afa1c
-// name:      ExportCameras
-// signature: DWS-native: procedure ExportCameras(const filename: String)
-// body_size: 78
-// callers (0): (none)
-// callees (5): FUN_00404574, FUN_004c32fc, FUN_00710270, FUN_007aa644, GetDMScriptRoot
-// ====================================================================== //
+// --- ExportCameras  @006afa1c  body=78  c=0/5 ---
+//   callees: FUN_00404574, FUN_004c32fc, FUN_00710270, FUN_007aa644, GetDMScriptRoot
 
 
 /* DWS-native: procedure ExportCameras(const filename: String) */
@@ -3184,14 +2705,8 @@ void __stdcall ExportCameras(char *filename)
 }
 
 
-// ====================================================================== //
-// addr:      006afabc
-// name:      ExportTextCameras
-// signature: DWS-native: procedure ExportTextCameras(const filename: String)
-// body_size: 52
-// callers (0): (none)
-// callees (3): FUN_00710270, FUN_007aa988, GetDMScriptRoot
-// ====================================================================== //
+// --- ExportTextCameras  @006afabc  body=52  c=0/3 ---
+//   callees: FUN_00710270, FUN_007aa988, GetDMScriptRoot
 
 
 /* DWS-native: procedure ExportTextCameras(const filename: String) */
@@ -3218,14 +2733,8 @@ void __stdcall ExportTextCameras(char *filename)
 }
 
 
-// ====================================================================== //
-// addr:      006aea38
-// name:      ExprotSnapShotFromCurrentMap
-// signature: DWS-native: procedure ExprotSnapShotFromCurrentMap(const sfile: String)
-// body_size: 110
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_0040d0a4, FUN_004c322c, GetDMScriptRoot
-// ====================================================================== //
+// --- ExprotSnapShotFromCurrentMap  @006aea38  body=110  c=0/4 ---
+//   callees: FUN_00405400, FUN_0040d0a4, FUN_004c322c, GetDMScriptRoot
 
 
 /* DWS-native: procedure ExprotSnapShotFromCurrentMap(const sfile: String) */
@@ -3269,14 +2778,8 @@ void __stdcall ExprotSnapShotFromCurrentMap(char *sfile)
 }
 
 
-// ====================================================================== //
-// addr:      0060ea50
-// name:      ExtractFileExt
-// signature: DWS-native: function ExtractFileExt(const afile: String): String
-// body_size: 18
-// callers (0): (none)
-// callees (1): FUN_0040d1f8
-// ====================================================================== //
+// --- ExtractFileExt  @0060ea50  body=18  c=0/1 ---
+//   callees: FUN_0040d1f8
 
 
 /* DWS-native: function ExtractFileExt(const afile: String): String */
@@ -3292,14 +2795,8 @@ char * __stdcall ExtractFileExt(char *afile)
 }
 
 
-// ====================================================================== //
-// addr:      0060e9f4
-// name:      ExtractFileName
-// signature: DWS-native: function ExtractFileName(const afile: String): String
-// body_size: 90
-// callers (0): (none)
-// callees (3): FUN_004056c0, FUN_00405960, FUN_00846810
-// ====================================================================== //
+// --- ExtractFileName  @0060e9f4  body=90  c=0/3 ---
+//   callees: FUN_004056c0, FUN_00405960, FUN_00846810
 
 
 /* DWS-native: function ExtractFileName(const afile: String): String */
@@ -3341,14 +2838,8 @@ char * __stdcall ExtractFileName(char *afile)
 }
 
 
-// ====================================================================== //
-// addr:      0060ea64
-// name:      ExtractFilePath
-// signature: DWS-native: function ExtractFilePath(const afile: String): String
-// body_size: 18
-// callers (0): (none)
-// callees (1): FUN_0040d0a4
-// ====================================================================== //
+// --- ExtractFilePath  @0060ea64  body=18  c=0/1 ---
+//   callees: FUN_0040d0a4
 
 
 /* DWS-native: function ExtractFilePath(const afile: String): String */
@@ -3364,14 +2855,8 @@ char * __stdcall ExtractFilePath(char *afile)
 }
 
 
-// ====================================================================== //
-// addr:      00699f90
-// name:      FastClearPlayers
-// signature: DWS-native: procedure FastClearPlayers(const pathdatathreadsafeclean: Boolean)
-// body_size: 32
-// callers (0): (none)
-// callees (2): FUN_007d75b8, GetDMScriptRoot
-// ====================================================================== //
+// --- FastClearPlayers  @00699f90  body=32  c=0/2 ---
+//   callees: FUN_007d75b8, GetDMScriptRoot
 
 
 /* DWS-native: procedure FastClearPlayers(const pathdatathreadsafeclean: Boolean) */
@@ -3389,14 +2874,8 @@ void __stdcall FastClearPlayers(bool pathdatathreadsafeclean)
 }
 
 
-// ====================================================================== //
-// addr:      006c460c
-// name:      FillMem
-// signature: DWS-native: procedure FillMem(var p: Pointer; size, val: Integer)
-// body_size: 58
-// callers (0): (none)
-// callees (1): FUN_004039ec
-// ====================================================================== //
+// --- FillMem  @006c460c  body=58  c=0/1 ---
+//   callees: FUN_004039ec
 
 
 /* DWS-native: procedure FillMem(var p: Pointer; size, val: Integer) */
@@ -3421,14 +2900,8 @@ void __stdcall FillMem(undefined **p,int size,int val)
 }
 
 
-// ====================================================================== //
-// addr:      006b37ac
-// name:      FindUniqIdByGameObject
-// signature: DWS-native: function FindUniqIdByGameObject(const gohnd: Integer): Integer
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_0078fa0c, GetDMScriptRoot
-// ====================================================================== //
+// --- FindUniqIdByGameObject  @006b37ac  body=26  c=0/2 ---
+//   callees: FUN_0078fa0c, GetDMScriptRoot
 
 
 /* DWS-native: function FindUniqIdByGameObject(const gohnd: Integer): Integer */
@@ -3444,14 +2917,8 @@ int __stdcall FindUniqIdByGameObject(int gohnd)
 }
 
 
-// ====================================================================== //
-// addr:      0060e168
-// name:      FloatToStr
-// signature: DWS-native: function FloatToStr(val: Float): String
-// body_size: 25
-// callers (0): (none)
-// callees (1): FUN_0089a60c
-// ====================================================================== //
+// --- FloatToStr  @0060e168  body=25  c=0/1 ---
+//   callees: FUN_0089a60c
 
 
 /* DWS-native: function FloatToStr(val: Float): String */
@@ -3469,14 +2936,8 @@ char * __stdcall FloatToStr(float val)
 }
 
 
-// ====================================================================== //
-// addr:      0060e1ec
-// name:      Floor
-// signature: DWS-native: function Floor(const val: Float): Integer
-// body_size: 15
-// callers (0): (none)
-// callees (1): FUN_004a6aa0
-// ====================================================================== //
+// --- Floor  @0060e1ec  body=15  c=0/1 ---
+//   callees: FUN_004a6aa0
 
 
 /* DWS-native: function Floor(const val: Float): Integer */
@@ -3491,14 +2952,8 @@ int __stdcall Floor(float val)
 }
 
 
-// ====================================================================== //
-// addr:      0067d908
-// name:      FormatColorTagCount
-// signature: DWS-native: function FormatColorTagCount(const val: String): Integer
-// body_size: 15
-// callers (0): (none)
-// callees (1): FUN_0053bd60
-// ====================================================================== //
+// --- FormatColorTagCount  @0067d908  body=15  c=0/1 ---
+//   callees: FUN_0053bd60
 
 
 /* DWS-native: function FormatColorTagCount(const val: String): Integer */
@@ -3513,14 +2968,8 @@ int __stdcall FormatColorTagCount(char *val)
 }
 
 
-// ====================================================================== //
-// addr:      0067d9a8
-// name:      FormatColorToHex3
-// signature: DWS-native: function FormatColorToHex3(c0, c1, c2: Float): String
-// body_size: 42
-// callers (0): (none)
-// callees (2): FUN_004a21e8, FUN_0089aa14
-// ====================================================================== //
+// --- FormatColorToHex3  @0067d9a8  body=42  c=0/2 ---
+//   callees: FUN_004a21e8, FUN_0089aa14
 
 
 /* DWS-native: function FormatColorToHex3(c0, c1, c2: Float): String */
@@ -3540,14 +2989,8 @@ char * __stdcall FormatColorToHex3(float c0,float c1,float c2)
 }
 
 
-// ====================================================================== //
-// addr:      0067d9d4
-// name:      FormatColorToHex4
-// signature: DWS-native: function FormatColorToHex4(c0, c1, c2, c3: Float): String
-// body_size: 43
-// callers (0): (none)
-// callees (2): FUN_004a21e8, FUN_0089aa14
-// ====================================================================== //
+// --- FormatColorToHex4  @0067d9d4  body=43  c=0/2 ---
+//   callees: FUN_004a21e8, FUN_0089aa14
 
 
 /* DWS-native: function FormatColorToHex4(c0, c1, c2, c3: Float): String */
@@ -3567,14 +3010,8 @@ char * __stdcall FormatColorToHex4(float c0,float c1,float c2,float c3)
 }
 
 
-// ====================================================================== //
-// addr:      0067d918
-// name:      FormatGetJustTextWithoutTags
-// signature: DWS-native: function FormatGetJustTextWithoutTags(const val: String; tag: String): String
-// body_size: 61
-// callers (0): (none)
-// callees (3): FUN_00405400, FUN_004058b0, FUN_0053bd6c
-// ====================================================================== //
+// --- FormatGetJustTextWithoutTags  @0067d918  body=61  c=0/3 ---
+//   callees: FUN_00405400, FUN_004058b0, FUN_0053bd6c
 
 
 /* DWS-native: function FormatGetJustTextWithoutTags(const val: String; tag: String): String */
@@ -3606,14 +3043,8 @@ char * __stdcall FormatGetJustTextWithoutTags(char *val,char *tag)
 }
 
 
-// ====================================================================== //
-// addr:      0067da00
-// name:      FormatHexToColor3
-// signature: DWS-native: procedure FormatHexToColor3(hex: String; var c0, c1, c2: Float)
-// body_size: 105
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_004058b0, FUN_004a2144, FUN_0089ab14
-// ====================================================================== //
+// --- FormatHexToColor3  @0067da00  body=105  c=0/4 ---
+//   callees: FUN_00405400, FUN_004058b0, FUN_004a2144, FUN_0089ab14
 
 
 /* DWS-native: procedure FormatHexToColor3(hex: String; var c0, c1, c2: Float) */
@@ -3657,14 +3088,8 @@ void __stdcall FormatHexToColor3(char *hex,float *c0,float c1,float c2)
 }
 
 
-// ====================================================================== //
-// addr:      0067da7c
-// name:      FormatHexToColor4
-// signature: DWS-native: procedure FormatHexToColor4(hex: String; var c0, c1, c2, c3: Float)
-// body_size: 118
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_004058b0, FUN_004a21e8, FUN_0089acb0
-// ====================================================================== //
+// --- FormatHexToColor4  @0067da7c  body=118  c=0/4 ---
+//   callees: FUN_00405400, FUN_004058b0, FUN_004a21e8, FUN_0089acb0
 
 
 /* DWS-native: procedure FormatHexToColor4(hex: String; var c0, c1, c2, c3: Float) */
@@ -3710,14 +3135,8 @@ void __stdcall FormatHexToColor4(char *hex,float *c0,float c1,float c2,float c3)
 }
 
 
-// ====================================================================== //
-// addr:      0067d960
-// name:      FormatIsHexString
-// signature: DWS-native: function FormatIsHexString(hex: String): Boolean
-// body_size: 58
-// callers (0): (none)
-// callees (3): FUN_00405400, FUN_004058b0, FUN_0089a8e8
-// ====================================================================== //
+// --- FormatIsHexString  @0067d960  body=58  c=0/3 ---
+//   callees: FUN_00405400, FUN_004058b0, FUN_0089a8e8
 
 
 /* DWS-native: function FormatIsHexString(hex: String): Boolean */
@@ -3748,14 +3167,8 @@ bool __stdcall FormatIsHexString(char *hex)
 }
 
 
-// ====================================================================== //
-// addr:      0067d4c8
-// name:      FormatPosToTextPos
-// signature: DWS-native: function FormatPosToTextPos(const val: String; const pos: Integer): Integer
-// body_size: 18
-// callers (0): (none)
-// callees (1): FUN_0053b478
-// ====================================================================== //
+// --- FormatPosToTextPos  @0067d4c8  body=18  c=0/1 ---
+//   callees: FUN_0053b478
 
 
 /* DWS-native: function FormatPosToTextPos(const val: String; const pos: Integer): Integer */
@@ -3770,14 +3183,8 @@ int __stdcall FormatPosToTextPos(char *val,int pos)
 }
 
 
-// ====================================================================== //
-// addr:      0067d5ec
-// name:      FormatRefCount
-// signature: DWS-native: function FormatRefCount(const val: String): Integer
-// body_size: 15
-// callers (0): (none)
-// callees (1): FUN_0053b598
-// ====================================================================== //
+// --- FormatRefCount  @0067d5ec  body=15  c=0/1 ---
+//   callees: FUN_0053b598
 
 
 /* DWS-native: function FormatRefCount(const val: String): Integer */
@@ -3792,14 +3199,8 @@ int __stdcall FormatRefCount(char *val)
 }
 
 
-// ====================================================================== //
-// addr:      0067d5fc
-// name:      FormatRefData
-// signature: DWS-native: function FormatRefData(const val: String; const refind: Integer; var refpos: Integer; var refarg, refval: String): Boolean
-// body_size: 29
-// callers (0): (none)
-// callees (1): FUN_0053b674
-// ====================================================================== //
+// --- FormatRefData  @0067d5fc  body=29  c=0/1 ---
+//   callees: FUN_0053b674
 
 
 /* DWS-native: function FormatRefData(const val: String; const refind: Integer; var refpos: Integer;
@@ -3815,14 +3216,8 @@ bool __stdcall FormatRefData(char *val,int refind,int *refpos,char **refarg,char
 }
 
 
-// ====================================================================== //
-// addr:      0067d8f8
-// name:      FormatStyleTagCount
-// signature: DWS-native: function FormatStyleTagCount(const val: String): Integer
-// body_size: 15
-// callers (0): (none)
-// callees (1): FUN_0053bd54
-// ====================================================================== //
+// --- FormatStyleTagCount  @0067d8f8  body=15  c=0/1 ---
+//   callees: FUN_0053bd54
 
 
 /* DWS-native: function FormatStyleTagCount(const val: String): Integer */
@@ -3837,14 +3232,8 @@ int __stdcall FormatStyleTagCount(char *val)
 }
 
 
-// ====================================================================== //
-// addr:      0067d88c
-// name:      FormatTagCount
-// signature: DWS-native: function FormatTagCount(const val: String; tag: String): Integer
-// body_size: 61
-// callers (0): (none)
-// callees (3): FUN_00405400, FUN_004058b0, FUN_0053baac
-// ====================================================================== //
+// --- FormatTagCount  @0067d88c  body=61  c=0/3 ---
+//   callees: FUN_00405400, FUN_004058b0, FUN_0053baac
 
 
 /* DWS-native: function FormatTagCount(const val: String; tag: String): Integer */
@@ -3875,14 +3264,8 @@ int __stdcall FormatTagCount(char *val,char *tag)
 }
 
 
-// ====================================================================== //
-// addr:      0067d8d8
-// name:      FormatTagCountData
-// signature: DWS-native: function FormatTagCountData(const val: String; var color, style, refer: Integer; var justtext: String): Integer
-// body_size: 29
-// callers (0): (none)
-// callees (1): FUN_0053bba4
-// ====================================================================== //
+// --- FormatTagCountData  @0067d8d8  body=29  c=0/1 ---
+//   callees: FUN_0053bba4
 
 
 /* DWS-native: function FormatTagCountData(const val: String; var color, style, refer: Integer; var
@@ -3898,14 +3281,8 @@ int __stdcall FormatTagCountData(char *val,int *color,int style,int refer,char *
 }
 
 
-// ====================================================================== //
-// addr:      0067d740
-// name:      FormatTagData
-// signature: DWS-native: function FormatTagData(const val: String; const tagind: Integer; var tag: String; var tagpos, taglen: Integer; var tagarg: String): Boolean
-// body_size: 33
-// callers (0): (none)
-// callees (1): FUN_0053b874
-// ====================================================================== //
+// --- FormatTagData  @0067d740  body=33  c=0/1 ---
+//   callees: FUN_0053b874
 
 
 /* DWS-native: function FormatTagData(const val: String; const tagind: Integer; var tag: String; var
@@ -3921,14 +3298,8 @@ bool __stdcall FormatTagData(char *val,int tagind,char **tag,int *tagpos,int tag
 }
 
 
-// ====================================================================== //
-// addr:      006b46f0
-// name:      FrameCount
-// signature: DWS-native: function FrameCount: Integer
-// body_size: 17
-// callers (0): (none)
-// callees (2): FUN_0057d080, GetDMScriptRoot
-// ====================================================================== //
+// --- FrameCount  @006b46f0  body=17  c=0/2 ---
+//   callees: FUN_0057d080, GetDMScriptRoot
 
 
 /* DWS-native: function FrameCount: Integer */
@@ -3944,14 +3315,8 @@ int __stdcall FrameCount(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b3d48
-// name:      FramesPerSecond
-// signature: DWS-native: function FramesPerSecond: Float
-// body_size: 44
-// callers (0): (none)
-// callees (2): FUN_0057d10c, GetDMScriptRoot
-// ====================================================================== //
+// --- FramesPerSecond  @006b3d48  body=44  c=0/2 ---
+//   callees: FUN_0057d10c, GetDMScriptRoot
 
 
 /* DWS-native: function FramesPerSecond: Float */
@@ -3974,14 +3339,8 @@ float __stdcall FramesPerSecond(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b3d74
-// name:      FramesPerSecondText
-// signature: DWS-native: function FramesPerSecondText(decimals: Integer): String
-// body_size: 53
-// callers (0): (none)
-// callees (3): FUN_00405400, FUN_0057d15c, GetDMScriptRoot
-// ====================================================================== //
+// --- FramesPerSecondText  @006b3d74  body=53  c=0/3 ---
+//   callees: FUN_00405400, FUN_0057d15c, GetDMScriptRoot
 
 
 /* DWS-native: function FramesPerSecondText(decimals: Integer): String */
@@ -4006,14 +3365,8 @@ char * __stdcall FramesPerSecondText(int decimals)
 }
 
 
-// ====================================================================== //
-// addr:      00401380
-// name:      FreeLibrary
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00405264
-// callees (0): (none)
-// ====================================================================== //
+// --- FreeLibrary  @00401380  body=6  c=1/0 ---
+//   callers: FUN_00405264
 
 
 bool __stdcall FreeLibrary(int handle)
@@ -4028,14 +3381,8 @@ bool __stdcall FreeLibrary(int handle)
 }
 
 
-// ====================================================================== //
-// addr:      00401380
-// name:      FreeLibrary
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00405264
-// callees (0): (none)
-// ====================================================================== //
+// --- FreeLibrary  @00401380  body=6  c=1/0 ---
+//   callers: FUN_00405264
 
 
 bool __stdcall FreeLibrary(int handle)
@@ -4050,14 +3397,8 @@ bool __stdcall FreeLibrary(int handle)
 }
 
 
-// ====================================================================== //
-// addr:      00401380
-// name:      FreeLibrary
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00405264
-// callees (0): (none)
-// ====================================================================== //
+// --- FreeLibrary  @00401380  body=6  c=1/0 ---
+//   callers: FUN_00405264
 
 
 bool __stdcall FreeLibrary(int handle)
@@ -4072,14 +3413,8 @@ bool __stdcall FreeLibrary(int handle)
 }
 
 
-// ====================================================================== //
-// addr:      006c4584
-// name:      FreeMem
-// signature: DWS-native: procedure FreeMem(const p: Pointer)
-// body_size: 49
-// callers (0): (none)
-// callees (1): FUN_00402eac
-// ====================================================================== //
+// --- FreeMem  @006c4584  body=49  c=0/1 ---
+//   callees: FUN_00402eac
 
 
 /* DWS-native: procedure FreeMem(const p: Pointer) */
@@ -4104,14 +3439,8 @@ void __stdcall FreeMem(undefined *p)
 }
 
 
-// ====================================================================== //
-// addr:      00654f24
-// name:      FreeToPoolGameObjectHandle
-// signature: DWS-native: procedure FreeToPoolGameObjectHandle(gohandle: Integer)
-// body_size: 257
-// callers (0): (none)
-// callees (15): FUN_00405424, FUN_00405454, FUN_00572df0, FUN_00706090, FUN_00710068, FUN_0078e320, FUN_0078e444, FUN_0078ee04, ... +7 more
-// ====================================================================== //
+// --- FreeToPoolGameObjectHandle  @00654f24  body=257  c=0/15 ---
+//   callees: FUN_00405424, FUN_00405454, FUN_00572df0, FUN_00706090, FUN_00710068, FUN_0078e320, FUN_0078e444, FUN_0078ee04, ... +7 more
 
 
 /* DWS-native: procedure FreeToPoolGameObjectHandle(gohandle: Integer) */
@@ -4175,14 +3504,8 @@ void __stdcall FreeToPoolGameObjectHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      00655058
-// name:      FreeToPoolGameObjectTimeoutHandle
-// signature: DWS-native: procedure FreeToPoolGameObjectTimeoutHandle(gohandle: Integer; Timeout: Float)
-// body_size: 52
-// callers (0): (none)
-// callees (4): FUN_004c4a80, FUN_004cc3e4, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- FreeToPoolGameObjectTimeoutHandle  @00655058  body=52  c=0/4 ---
+//   callees: FUN_004c4a80, FUN_004cc3e4, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure FreeToPoolGameObjectTimeoutHandle(gohandle: Integer; Timeout: Float) */
@@ -4204,14 +3527,8 @@ void __stdcall FreeToPoolGameObjectTimeoutHandle(int gohandle,float Timeout)
 }
 
 
-// ====================================================================== //
-// addr:      006543d8
-// name:      GObjDoProcFrndsStLog2
-// signature: DWS-native: procedure GObjDoProcFrndsStLog2(const gohandle: Integer; ffov, fcoltag_equal: Integer; fisendpind_equal: Boolean; fcountcolobjs_greater, frelquart_notequal, fgrstackindtodecv, fcoltagtoset: Integer; fexecstendpind_true, fexecstendpind_false: String)
-// body_size: 677
-// callers (0): (none)
-// callees (20): FUN_00405424, FUN_004058b0, FUN_0040be30, FUN_006542cc, FUN_00706090, FUN_0078eb78, FUN_007c32ec, FUN_007c7eac, ... +12 more
-// ====================================================================== //
+// --- GObjDoProcFrndsStLog2  @006543d8  body=677  c=0/20 ---
+//   callees: FUN_00405424, FUN_004058b0, FUN_0040be30, FUN_006542cc, FUN_00706090, FUN_0078eb78, FUN_007c32ec, FUN_007c7eac, ... +12 more
 
 
 /* DWS-native: procedure GObjDoProcFrndsStLog2(const gohandle: Integer; ffov, fcoltag_equal:
@@ -4354,14 +3671,8 @@ LAB_0065464b:
 }
 
 
-// ====================================================================== //
-// addr:      006ab83c
-// name:      GenerateMapNeeded
-// signature: DWS-native: procedure GenerateMapNeeded(const filename, zonename, presetname: String; const w, h, c, k0, k1, seasind, watind: Integer; const mapinffile, trigfile, sndvolfile, ambsndfile, inimachfile, inimachstate, guifile, guistate, lightname: String)
-// body_size: 476
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_00405454, GetDMScriptRoot, _System_PackInt64
-// ====================================================================== //
+// --- GenerateMapNeeded  @006ab83c  body=476  c=0/4 ---
+//   callees: FUN_00405400, FUN_00405454, GetDMScriptRoot, _System_PackInt64
 
 
 /* DWS-native: procedure GenerateMapNeeded(const filename, zonename, presetname: String; const w, h,
@@ -4434,14 +3745,8 @@ GenerateMapNeeded(char *filename,char *zonename,char *presetname,int w,int h,int
 }
 
 
-// ====================================================================== //
-// addr:      006aba18
-// name:      GenerateMapNeededExt
-// signature: DWS-native: procedure GenerateMapNeededExt(const filename, zonename, presetname: String; const w,h,c,k0,k1,setind,seasind,watind: Integer; const mapinffile, trigfile, sndvolfile, ambsndfile, inimachfile, inimachstate, guifile, guistate, lightname, casttype: String)
-// body_size: 463
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_00405454, GetDMScriptRoot, _System_PackInt64
-// ====================================================================== //
+// --- GenerateMapNeededExt  @006aba18  body=463  c=0/4 ---
+//   callees: FUN_00405400, FUN_00405454, GetDMScriptRoot, _System_PackInt64
 
 
 /* DWS-native: procedure GenerateMapNeededExt(const filename, zonename, presetname: String; const
@@ -4513,14 +3818,8 @@ GenerateMapNeededExt
 }
 
 
-// ====================================================================== //
-// addr:      006abbe8
-// name:      GenerateMapNeededExtBorder
-// signature: DWS-native: procedure GenerateMapNeededExtBorder(filename,zonename,presetname:String;w,h,c,k0,k1,setind,seasind,watind:Integer;mapinffile,trigfile,sndvolfile,ambsndfile,inimachfile,inimachstate,guifile,guistate,lightname,casttype,poststate:String; border: Boolean)
-// body_size: 468
-// callers (0): (none)
-// callees (3): FUN_00405454, GetDMScriptRoot, _System_PackInt64
-// ====================================================================== //
+// --- GenerateMapNeededExtBorder  @006abbe8  body=468  c=0/3 ---
+//   callees: FUN_00405454, GetDMScriptRoot, _System_PackInt64
 
 
 /* DWS-native: procedure
@@ -4592,14 +3891,8 @@ GenerateMapNeededExtBorder
 }
 
 
-// ====================================================================== //
-// addr:      006ac244
-// name:      GenerateMapRandKey
-// signature: DWS-native: procedure GenerateMapRandKey(var randkey0: Integer; var randkey1: Integer)
-// body_size: 31
-// callers (0): (none)
-// callees (2): FUN_00403a0c, _System_UnpackInt64
-// ====================================================================== //
+// --- GenerateMapRandKey  @006ac244  body=31  c=0/2 ---
+//   callees: FUN_00403a0c, _System_UnpackInt64
 
 
 /* DWS-native: procedure GenerateMapRandKey(var randkey0: Integer; var randkey1: Integer) */
@@ -4616,14 +3909,8 @@ void __stdcall GenerateMapRandKey(int *randkey0,int *randkey1)
 }
 
 
-// ====================================================================== //
-// addr:      006bbee0
-// name:      GetAbsSoundManagerListenerAsObject
-// signature: DWS-native: function GetAbsSoundManagerListenerAsObject : Boolean
-// body_size: 43
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetAbsSoundManagerListenerAsObject  @006bbee0  body=43  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: function GetAbsSoundManagerListenerAsObject : Boolean */
@@ -4643,14 +3930,8 @@ bool __stdcall GetAbsSoundManagerListenerAsObject(void)
 }
 
 
-// ====================================================================== //
-// addr:      0068b018
-// name:      GetActiveTrackNodeListIndex
-// signature: DWS-native: function GetActiveTrackNodeListIndex : Integer
-// body_size: 21
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- GetActiveTrackNodeListIndex  @0068b018  body=21  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function GetActiveTrackNodeListIndex : Integer */
@@ -4665,14 +3946,8 @@ int __stdcall GetActiveTrackNodeListIndex(void)
 }
 
 
-// ====================================================================== //
-// addr:      0060e924
-// name:      GetAngleToPosition
-// signature: DWS-native: function GetAngleToPosition(const x, y, z, tx, ty, tz, nulldirx, nulldiry, nulldirz: Float): Float
-// body_size: 189
-// callers (0): (none)
-// callees (7): FUN_004a2144, FUN_004a2504, FUN_004a2a60, FUN_004a3308, FUN_004a3528, FUN_004a6520, FUN_004a67b8
-// ====================================================================== //
+// --- GetAngleToPosition  @0060e924  body=189  c=0/7 ---
+//   callees: FUN_004a2144, FUN_004a2504, FUN_004a2a60, FUN_004a3308, FUN_004a3528, FUN_004a6520, FUN_004a67b8
 
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -4719,14 +3994,8 @@ GetAngleToPosition(float x,float y,float z,float tx,float ty,float tz,float null
 }
 
 
-// ====================================================================== //
-// addr:      0066223c
-// name:      GetAngleViaDirectionByHandle
-// signature: DWS-native: function GetAngleViaDirectionByHandle(grhandle: Integer): Float
-// body_size: 45
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007b45d0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetAngleViaDirectionByHandle  @0066223c  body=45  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007b45d0, GetDMScriptRoot
 
 
 /* DWS-native: function GetAngleViaDirectionByHandle(grhandle: Integer): Float */
@@ -4750,14 +4019,8 @@ float __stdcall GetAngleViaDirectionByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      006afcd8
-// name:      GetAntiAliasing
-// signature: DWS-native: function GetAntiAliasing: String
-// body_size: 72
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00717998, GetDMScriptRoot
-// ====================================================================== //
+// --- GetAntiAliasing  @006afcd8  body=72  c=0/3 ---
+//   callees: FUN_00405454, FUN_00717998, GetDMScriptRoot
 
 
 /* DWS-native: function GetAntiAliasing: String */
@@ -4784,14 +4047,8 @@ char * __stdcall GetAntiAliasing(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b8730
-// name:      GetAppParamCom
-// signature: DWS-native: function GetAppParamCom(cmd: String; first: Integer): Integer
-// body_size: 73
-// callers (0): (none)
-// callees (3): FUN_00405400, FUN_004058b0, FUN_0089b520
-// ====================================================================== //
+// --- GetAppParamCom  @006b8730  body=73  c=0/3 ---
+//   callees: FUN_00405400, FUN_004058b0, FUN_0089b520
 
 
 /* DWS-native: function GetAppParamCom(cmd: String; first: Integer): Integer */
@@ -4826,14 +4083,8 @@ int __stdcall GetAppParamCom(char *cmd,int first)
 }
 
 
-// ====================================================================== //
-// addr:      006b87ac
-// name:      GetAppParamDef
-// signature: DWS-native: function GetAppParamDef(cmd, def: String): String
-// body_size: 74
-// callers (0): (none)
-// callees (3): FUN_00405424, FUN_004058b0, FUN_0089b5fc
-// ====================================================================== //
+// --- GetAppParamDef  @006b87ac  body=74  c=0/3 ---
+//   callees: FUN_00405424, FUN_004058b0, FUN_0089b5fc
 
 
 /* DWS-native: function GetAppParamDef(cmd, def: String): String */
@@ -4867,14 +4118,8 @@ char * __stdcall GetAppParamDef(char *cmd,char *def)
 }
 
 
-// ====================================================================== //
-// addr:      006b8728
-// name:      GetAppParamExist
-// signature: DWS-native: function GetAppParamExist: Boolean
-// body_size: 6
-// callers (0): (none)
-// callees (1): FUN_0089b514
-// ====================================================================== //
+// --- GetAppParamExist  @006b8728  body=6  c=0/1 ---
+//   callees: FUN_0089b514
 
 
 /* DWS-native: function GetAppParamExist: Boolean */
@@ -4889,14 +4134,8 @@ bool __stdcall GetAppParamExist(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b8788
-// name:      GetAppParamVal
-// signature: DWS-native: function GetAppParamVal(ind: Integer; offset: Integer): String
-// body_size: 35
-// callers (0): (none)
-// callees (1): FUN_0089b5e4
-// ====================================================================== //
+// --- GetAppParamVal  @006b8788  body=35  c=0/1 ---
+//   callees: FUN_0089b5e4
 
 
 /* DWS-native: function GetAppParamVal(ind: Integer; offset: Integer): String */
@@ -4915,14 +4154,8 @@ char * __stdcall GetAppParamVal(int ind,int offset)
 }
 
 
-// ====================================================================== //
-// addr:      006b4734
-// name:      GetAppSaveDirectoryPath
-// signature: DWS-native: function GetAppSaveDirectoryPath: String
-// body_size: 15
-// callers (0): (none)
-// callees (1): FUN_00891ee0
-// ====================================================================== //
+// --- GetAppSaveDirectoryPath  @006b4734  body=15  c=0/1 ---
+//   callees: FUN_00891ee0
 
 
 /* DWS-native: function GetAppSaveDirectoryPath: String */
@@ -4938,14 +4171,8 @@ char * __stdcall GetAppSaveDirectoryPath(void)
 }
 
 
-// ====================================================================== //
-// addr:      0061121c
-// name:      GetApplicationFileName
-// signature: DWS-native: function GetApplicationFileName: string
-// body_size: 22
-// callers (0): (none)
-// callees (1): FUN_0047cf44
-// ====================================================================== //
+// --- GetApplicationFileName  @0061121c  body=22  c=0/1 ---
+//   callees: FUN_0047cf44
 
 
 /* DWS-native: function GetApplicationFileName: string */
@@ -4961,14 +4188,8 @@ char * __stdcall GetApplicationFileName(void)
 }
 
 
-// ====================================================================== //
-// addr:      006a9fc8
-// name:      GetArrowAngle
-// signature: DWS-native: function GetArrowAngle(startpositionx: Float; startpositiony: Float; startpositionz: Float; targetcoordsx: Float; targetcoordsy: Float; targetcoordsz: Float; speed: Float): Float
-// body_size: 75
-// callers (0): (none)
-// callees (1): FUN_00847314
-// ====================================================================== //
+// --- GetArrowAngle  @006a9fc8  body=75  c=0/1 ---
+//   callees: FUN_00847314
 
 
 /* DWS-native: function GetArrowAngle(startpositionx: Float; startpositiony: Float; startpositionz:
@@ -4999,14 +4220,8 @@ GetArrowAngle(float startpositionx,float startpositiony,float startpositionz,flo
 }
 
 
-// ====================================================================== //
-// addr:      006aeac0
-// name:      GetAvailableResolutionsToActiveParser
-// signature: DWS-native: function GetAvailableResolutionsToActiveParser(awide: Boolean; aminwidth, aminheight: Integer): Boolean
-// body_size: 595
-// callers (0): (none)
-// callees (9): FUN_0047a1c4, FUN_0047a1d0, FUN_0057a700, FUN_00895430, FUN_00895878, FUN_00896e90, FUN_008970b0, FUN_008971c4, ... +1 more
-// ====================================================================== //
+// --- GetAvailableResolutionsToActiveParser  @006aeac0  body=595  c=0/9 ---
+//   callees: FUN_0047a1c4, FUN_0047a1d0, FUN_0057a700, FUN_00895430, FUN_00895878, FUN_00896e90, FUN_008970b0, FUN_008971c4, ... +1 more
 
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -5081,14 +4296,8 @@ LAB_006aec2b:
 }
 
 
-// ====================================================================== //
-// addr:      006dd5a0
-// name:      GetBehavioursCanAdd
-// signature: DWS-native: function GetBehavioursCanAdd(objhnd: Integer; const classname: String): Boolean
-// body_size: 74
-// callers (0): (none)
-// callees (4): FUN_004c4254, FUN_004cc3e4, FUN_006d890c, thunk_FUN_004047b0
-// ====================================================================== //
+// --- GetBehavioursCanAdd  @006dd5a0  body=74  c=0/4 ---
+//   callees: FUN_004c4254, FUN_004cc3e4, FUN_006d890c, thunk_FUN_004047b0
 
 
 /* DWS-native: function GetBehavioursCanAdd(objhnd: Integer; const classname: String): Boolean */
@@ -5114,14 +4323,8 @@ bool __stdcall GetBehavioursCanAdd(int objhnd,char *classname)
 }
 
 
-// ====================================================================== //
-// addr:      00603a6c
-// name:      GetBlendToLightPattern
-// signature: DWS-native: function GetBlendToLightPattern : String
-// body_size: 56
-// callers (0): (none)
-// callees (3): FUN_00405400, FUN_007eb6a4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetBlendToLightPattern  @00603a6c  body=56  c=0/3 ---
+//   callees: FUN_00405400, FUN_007eb6a4, GetDMScriptRoot
 
 
 /* DWS-native: function GetBlendToLightPattern : String */
@@ -5146,14 +4349,8 @@ char * __stdcall GetBlendToLightPattern(void)
 }
 
 
-// ====================================================================== //
-// addr:      00603a1c
-// name:      GetBlendToLightPatternInterval
-// signature: DWS-native: function GetBlendToLightPatternInterval : Integer
-// body_size: 35
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- GetBlendToLightPatternInterval  @00603a1c  body=35  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function GetBlendToLightPatternInterval : Integer */
@@ -5172,14 +4369,8 @@ int __stdcall GetBlendToLightPatternInterval(void)
 }
 
 
-// ====================================================================== //
-// addr:      006c3330
-// name:      GetBoolValueByIndex
-// signature: DWS-native: function GetBoolValueByIndex(index: Integer): Boolean
-// body_size: 23
-// callers (0): (none)
-// callees (2): FUN_008643a8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetBoolValueByIndex  @006c3330  body=23  c=0/2 ---
+//   callees: FUN_008643a8, GetDMScriptRoot
 
 
 /* DWS-native: function GetBoolValueByIndex(index: Integer): Boolean */
@@ -5196,14 +4387,8 @@ bool __stdcall GetBoolValueByIndex(int index)
 }
 
 
-// ====================================================================== //
-// addr:      006c3254
-// name:      GetBoolValueByName
-// signature: DWS-native: function GetBoolValueByName(const name: String): Boolean
-// body_size: 23
-// callers (0): (none)
-// callees (2): FUN_0086414c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetBoolValueByName  @006c3254  body=23  c=0/2 ---
+//   callees: FUN_0086414c, GetDMScriptRoot
 
 
 /* DWS-native: function GetBoolValueByName(const name: String): Boolean */
@@ -5220,14 +4405,8 @@ bool __stdcall GetBoolValueByName(char *name)
 }
 
 
-// ====================================================================== //
-// addr:      0060eadc
-// name:      GetBuildVersion
-// signature: DWS-native: function GetBuildVersion: String
-// body_size: 29
-// callers (0): (none)
-// callees (2): FUN_00405454, GetDMScriptRoot
-// ====================================================================== //
+// --- GetBuildVersion  @0060eadc  body=29  c=0/2 ---
+//   callees: FUN_00405454, GetDMScriptRoot
 
 
 /* DWS-native: function GetBuildVersion: String */
@@ -5245,14 +4424,8 @@ char * __stdcall GetBuildVersion(void)
 }
 
 
-// ====================================================================== //
-// addr:      00698b8c
-// name:      GetCastlePlayerBounds
-// signature: DWS-native: procedure GetCastlePlayerBounds(plhandle: Integer; var minx, maxx, miny, maxy: Float)
-// body_size: 600
-// callers (0): (none)
-// callees (8): FUN_0040580c, FUN_00425ddc, FUN_004ca7dc, FUN_00706180, FUN_00749cec, FUN_0074a2b8, FUN_0078e3f4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCastlePlayerBounds  @00698b8c  body=600  c=0/8 ---
+//   callees: FUN_0040580c, FUN_00425ddc, FUN_004ca7dc, FUN_00706180, FUN_00749cec, FUN_0074a2b8, FUN_0078e3f4, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetCastlePlayerBounds(plhandle: Integer; var minx, maxx, miny, maxy: Float)
@@ -5375,14 +4548,8 @@ void __stdcall GetCastlePlayerBounds(int plhandle,float *minx,float maxx,float m
 }
 
 
-// ====================================================================== //
-// addr:      00698de8
-// name:      GetCastlePlayerOuterBarbakanHandle
-// signature: DWS-native: function GetCastlePlayerOuterBarbakanHandle(plhandle: Integer): Integer
-// body_size: 1199
-// callers (0): (none)
-// callees (20): FUN_0040580c, FUN_00425ddc, FUN_004a215c, FUN_004a2188, FUN_004a2338, FUN_004a2504, FUN_004a328c, FUN_004a359c, ... +12 more
-// ====================================================================== //
+// --- GetCastlePlayerOuterBarbakanHandle  @00698de8  body=1199  c=0/20 ---
+//   callees: FUN_0040580c, FUN_00425ddc, FUN_004a215c, FUN_004a2188, FUN_004a2338, FUN_004a2504, FUN_004a328c, FUN_004a359c, ... +12 more
 
 
 /* DWS-native: function GetCastlePlayerOuterBarbakanHandle(plhandle: Integer): Integer */
@@ -5609,14 +4776,8 @@ int __stdcall GetCastlePlayerOuterBarbakanHandle(int plhandle)
 }
 
 
-// ====================================================================== //
-// addr:      0060eb34
-// name:      GetCirclesCountAroundCircle
-// signature: DWS-native: function GetCirclesCountAroundCircle(const insideradius, outsideradius: Float): Integer
-// body_size: 18
-// callers (0): (none)
-// callees (1): FUN_005106b4
-// ====================================================================== //
+// --- GetCirclesCountAroundCircle  @0060eb34  body=18  c=0/1 ---
+//   callees: FUN_005106b4
 
 
 /* DWS-native: function GetCirclesCountAroundCircle(const insideradius, outsideradius: Float):
@@ -5632,14 +4793,8 @@ int __stdcall GetCirclesCountAroundCircle(float insideradius,float outsideradius
 }
 
 
-// ====================================================================== //
-// addr:      006b189c
-// name:      GetClimaticZoneIndexByParams
-// signature: DWS-native: function GetClimaticZoneIndexByParams(const tile: Integer): Integer
-// body_size: 48
-// callers (0): (none)
-// callees (2): FUN_00731c38, GetDMScriptRoot
-// ====================================================================== //
+// --- GetClimaticZoneIndexByParams  @006b189c  body=48  c=0/2 ---
+//   callees: FUN_00731c38, GetDMScriptRoot
 
 
 /* DWS-native: function GetClimaticZoneIndexByParams(const tile: Integer): Integer */
@@ -5661,14 +4816,8 @@ int __stdcall GetClimaticZoneIndexByParams(int tile)
 }
 
 
-// ====================================================================== //
-// addr:      006b881c
-// name:      GetClipCursor
-// signature: DWS-native: function GetClipCursor: boolean
-// body_size: 15
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- GetClipCursor  @006b881c  body=15  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function GetClipCursor: boolean */
@@ -5683,14 +4832,7 @@ bool __stdcall GetClipCursor(void)
 }
 
 
-// ====================================================================== //
-// addr:      0060eb1c
-// name:      GetCoreVersion
-// signature: DWS-native: function GetCoreVersion: Integer
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetCoreVersion  @0060eb1c  body=6  c=0/0 ---
 
 
 /* DWS-native: function GetCoreVersion: Integer */
@@ -5702,14 +4844,7 @@ int __stdcall GetCoreVersion(void)
 }
 
 
-// ====================================================================== //
-// addr:      00611268
-// name:      GetDEPExcepted
-// signature: DWS-native: function GetDEPExcepted: boolean
-// body_size: 8
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetDEPExcepted  @00611268  body=8  c=0/0 ---
 
 
 /* DWS-native: function GetDEPExcepted: boolean */
@@ -5721,14 +4856,8 @@ bool __stdcall GetDEPExcepted(void)
 }
 
 
-// ====================================================================== //
-// addr:      006afafc
-// name:      GetDOFEnable
-// signature: DWS-native: function GetDOFEnable(): Boolean
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetDOFEnable  @006afafc  body=34  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: function GetDOFEnable(): Boolean */
@@ -5748,14 +4877,8 @@ bool __stdcall GetDOFEnable(void)
 }
 
 
-// ====================================================================== //
-// addr:      006af9b4
-// name:      GetDateTimeManagerEnabled
-// signature: DWS-native: function GetDateTimeManagerEnabled: Boolean
-// body_size: 9
-// callers (0): (none)
-// callees (1): FUN_00872ce4
-// ====================================================================== //
+// --- GetDateTimeManagerEnabled  @006af9b4  body=9  c=0/1 ---
+//   callees: FUN_00872ce4
 
 
 /* DWS-native: function GetDateTimeManagerEnabled: Boolean */
@@ -5770,14 +4893,8 @@ bool __stdcall GetDateTimeManagerEnabled(void)
 }
 
 
-// ====================================================================== //
-// addr:      006a90d4
-// name:      GetDay
-// signature: DWS-native: function GetDay(): Integer
-// body_size: 36
-// callers (0): (none)
-// callees (3): FUN_00705db4, FUN_00872ed4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetDay  @006a90d4  body=36  c=0/3 ---
+//   callees: FUN_00705db4, FUN_00872ed4, GetDMScriptRoot
 
 
 /* DWS-native: function GetDay(): Integer */
@@ -5800,14 +4917,8 @@ int __stdcall GetDay(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b1b1c
-// name:      GetDecalsInArea
-// signature: DWS-native: procedure GetDecalsInArea(const x, y: Integer; const rad: Float)
-// body_size: 202
-// callers (0): (none)
-// callees (6): FUN_0040470c, FUN_00710238, FUN_008231c0, FUN_0089de54, FUN_0089df30, GetDMScriptRoot
-// ====================================================================== //
+// --- GetDecalsInArea  @006b1b1c  body=202  c=0/6 ---
+//   callees: FUN_0040470c, FUN_00710238, FUN_008231c0, FUN_0089de54, FUN_0089df30, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetDecalsInArea(const x, y: Integer; const rad: Float) */
@@ -5862,14 +4973,8 @@ LAB_006b1bbd:
 }
 
 
-// ====================================================================== //
-// addr:      0060f62c
-// name:      GetDelimiterStringByIndex
-// signature: DWS-native: function GetDelimiterStringByIndex(const value: String; const delimiter, quotechar: Char; index: Integer): String
-// body_size: 29
-// callers (0): (none)
-// callees (1): FUN_0089b0b8
-// ====================================================================== //
+// --- GetDelimiterStringByIndex  @0060f62c  body=29  c=0/1 ---
+//   callees: FUN_0089b0b8
 
 
 /* DWS-native: function GetDelimiterStringByIndex(const value: String; const delimiter, quotechar:
@@ -5885,14 +4990,8 @@ char * __stdcall GetDelimiterStringByIndex(char *value,int delimiter,int quotech
 }
 
 
-// ====================================================================== //
-// addr:      0060f614
-// name:      GetDelimiterStringCount
-// signature: DWS-native: function GetDelimiterStringCount(const value: String; const delimiter, quotechar: Char): Integer
-// body_size: 21
-// callers (0): (none)
-// callees (1): FUN_0089afc0
-// ====================================================================== //
+// --- GetDelimiterStringCount  @0060f614  body=21  c=0/1 ---
+//   callees: FUN_0089afc0
 
 
 /* DWS-native: function GetDelimiterStringCount(const value: String; const delimiter, quotechar:
@@ -5908,14 +5007,8 @@ int __stdcall GetDelimiterStringCount(char *value,int delimiter,int quotechar)
 }
 
 
-// ====================================================================== //
-// addr:      0060fdc8
-// name:      GetDetectClassInstance
-// signature: DWS-native: function GetDetectClassInstance(const hnd: Integer): Boolean
-// body_size: 25
-// callers (0): (none)
-// callees (2): FUN_007064cc, GetDMScriptRoot
-// ====================================================================== //
+// --- GetDetectClassInstance  @0060fdc8  body=25  c=0/2 ---
+//   callees: FUN_007064cc, GetDMScriptRoot
 
 
 /* DWS-native: function GetDetectClassInstance(const hnd: Integer): Boolean */
@@ -5932,14 +5025,8 @@ bool __stdcall GetDetectClassInstance(int hnd)
 }
 
 
-// ====================================================================== //
-// addr:      0060fd7c
-// name:      GetDetectClassName
-// signature: DWS-native: function GetDetectClassName(const hnd: Integer): String
-// body_size: 76
-// callers (0): (none)
-// callees (5): FUN_004044c4, FUN_00405400, FUN_00405664, FUN_007064cc, GetDMScriptRoot
-// ====================================================================== //
+// --- GetDetectClassName  @0060fd7c  body=76  c=0/5 ---
+//   callees: FUN_004044c4, FUN_00405400, FUN_00405664, FUN_007064cc, GetDMScriptRoot
 
 
 /* DWS-native: function GetDetectClassName(const hnd: Integer): String */
@@ -5966,14 +5053,8 @@ char * __stdcall GetDetectClassName(int hnd)
 }
 
 
-// ====================================================================== //
-// addr:      006aee3c
-// name:      GetDisplayMode
-// signature: DWS-native: function GetDisplayMode: String
-// body_size: 42
-// callers (0): (none)
-// callees (2): FUN_00405454, GetDMScriptRoot
-// ====================================================================== //
+// --- GetDisplayMode  @006aee3c  body=42  c=0/2 ---
+//   callees: FUN_00405454, GetDMScriptRoot
 
 
 /* DWS-native: function GetDisplayMode: String */
@@ -5995,14 +5076,8 @@ char * __stdcall GetDisplayMode(void)
 }
 
 
-// ====================================================================== //
-// addr:      006dd5ec
-// name:      GetEffectsCanAdd
-// signature: DWS-native: function GetEffectsCanAdd(objhnd: Integer; const classname: String): Boolean
-// body_size: 74
-// callers (0): (none)
-// callees (4): FUN_004c4254, FUN_004cc430, FUN_006d890c, thunk_FUN_004047b0
-// ====================================================================== //
+// --- GetEffectsCanAdd  @006dd5ec  body=74  c=0/4 ---
+//   callees: FUN_004c4254, FUN_004cc430, FUN_006d890c, thunk_FUN_004047b0
 
 
 /* DWS-native: function GetEffectsCanAdd(objhnd: Integer; const classname: String): Boolean */
@@ -6028,14 +5103,8 @@ bool __stdcall GetEffectsCanAdd(int objhnd,char *classname)
 }
 
 
-// ====================================================================== //
-// addr:      006b8524
-// name:      GetFOWLOSData
-// signature: DWS-native: function GetFOWLOSData(x, z: Float): Integer
-// body_size: 54
-// callers (0): (none)
-// callees (3): FUN_007101f0, FUN_00762324, GetDMScriptRoot
-// ====================================================================== //
+// --- GetFOWLOSData  @006b8524  body=54  c=0/3 ---
+//   callees: FUN_007101f0, FUN_00762324, GetDMScriptRoot
 
 
 /* DWS-native: function GetFOWLOSData(x, z: Float): Integer */
@@ -6063,14 +5132,8 @@ int __stdcall GetFOWLOSData(float x,float z)
 }
 
 
-// ====================================================================== //
-// addr:      006afb94
-// name:      GetFXAAEnable
-// signature: DWS-native: function GetFXAAEnable(): Boolean
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetFXAAEnable  @006afb94  body=34  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: function GetFXAAEnable(): Boolean */
@@ -6090,14 +5153,8 @@ bool __stdcall GetFXAAEnable(void)
 }
 
 
-// ====================================================================== //
-// addr:      006c32c0
-// name:      GetFloatValueByIndex
-// signature: DWS-native: function GetFloatValueByIndex(index: Integer): Float
-// body_size: 32
-// callers (0): (none)
-// callees (2): FUN_00864238, GetDMScriptRoot
-// ====================================================================== //
+// --- GetFloatValueByIndex  @006c32c0  body=32  c=0/2 ---
+//   callees: FUN_00864238, GetDMScriptRoot
 
 
 /* DWS-native: function GetFloatValueByIndex(index: Integer): Float */
@@ -6114,14 +5171,8 @@ float __stdcall GetFloatValueByIndex(int index)
 }
 
 
-// ====================================================================== //
-// addr:      006c31c4
-// name:      GetFloatValueByName
-// signature: DWS-native: function GetFloatValueByName(const name: String): Float
-// body_size: 32
-// callers (0): (none)
-// callees (2): FUN_00863fdc, GetDMScriptRoot
-// ====================================================================== //
+// --- GetFloatValueByName  @006c31c4  body=32  c=0/2 ---
+//   callees: FUN_00863fdc, GetDMScriptRoot
 
 
 /* DWS-native: function GetFloatValueByName(const name: String): Float */
@@ -6138,14 +5189,8 @@ float __stdcall GetFloatValueByName(char *name)
 }
 
 
-// ====================================================================== //
-// addr:      006b4744
-// name:      GetFogEnable
-// signature: DWS-native: function GetFogEnable: Boolean
-// body_size: 23
-// callers (0): (none)
-// callees (2): FUN_0057c968, GetDMScriptRoot
-// ====================================================================== //
+// --- GetFogEnable  @006b4744  body=23  c=0/2 ---
+//   callees: FUN_0057c968, GetDMScriptRoot
 
 
 /* DWS-native: function GetFogEnable: Boolean */
@@ -6161,14 +5206,8 @@ bool __stdcall GetFogEnable(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067d220
-// name:      GetFormatFontFamilyCount
-// signature: DWS-native: function GetFormatFontFamilyCount(const fontname: String): Integer
-// body_size: 53
-// callers (0): (none)
-// callees (4): FUN_0053c20c, FUN_005a4734, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetFormatFontFamilyCount  @0067d220  body=53  c=0/4 ---
+//   callees: FUN_0053c20c, FUN_005a4734, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GetFormatFontFamilyCount(const fontname: String): Integer */
@@ -6191,14 +5230,8 @@ int __stdcall GetFormatFontFamilyCount(char *fontname)
 }
 
 
-// ====================================================================== //
-// addr:      0067d2e8
-// name:      GetFormatFontFamilyIndexByStyle
-// signature: DWS-native: function GetFormatFontFamilyIndexByStyle(const fontname: String; const style: String): Integer
-// body_size: 54
-// callers (0): (none)
-// callees (4): FUN_0053d0f0, FUN_005a4734, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetFormatFontFamilyIndexByStyle  @0067d2e8  body=54  c=0/4 ---
+//   callees: FUN_0053d0f0, FUN_005a4734, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GetFormatFontFamilyIndexByStyle(const fontname: String; const style:
@@ -6222,14 +5255,8 @@ int __stdcall GetFormatFontFamilyIndexByStyle(char *fontname,char *style)
 }
 
 
-// ====================================================================== //
-// addr:      0067d258
-// name:      GetFormatFontFamilyNameByIndex
-// signature: DWS-native: function GetFormatFontFamilyNameByIndex(const fontname: String; const idx: Integer): String
-// body_size: 69
-// callers (0): (none)
-// callees (5): FUN_00405400, FUN_0053cff8, FUN_005a4734, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetFormatFontFamilyNameByIndex  @0067d258  body=69  c=0/5 ---
+//   callees: FUN_00405400, FUN_0053cff8, FUN_005a4734, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GetFormatFontFamilyNameByIndex(const fontname: String; const idx: Integer):
@@ -6255,14 +5282,8 @@ char * __stdcall GetFormatFontFamilyNameByIndex(char *fontname,int idx)
 }
 
 
-// ====================================================================== //
-// addr:      0067d320
-// name:      GetFormatFontFamilyNameByStyle
-// signature: DWS-native: function GetFormatFontFamilyNameByStyle(const fontname: String; const style: String): String
-// body_size: 69
-// callers (0): (none)
-// callees (5): FUN_00405400, FUN_0053d13c, FUN_005a4734, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetFormatFontFamilyNameByStyle  @0067d320  body=69  c=0/5 ---
+//   callees: FUN_00405400, FUN_0053d13c, FUN_005a4734, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GetFormatFontFamilyNameByStyle(const fontname: String; const style: String):
@@ -6288,14 +5309,8 @@ char * __stdcall GetFormatFontFamilyNameByStyle(char *fontname,char *style)
 }
 
 
-// ====================================================================== //
-// addr:      0067d2a0
-// name:      GetFormatFontFamilyStyleByIndex
-// signature: DWS-native: function GetFormatFontFamilyStyleByIndex(const fontname: String; const idx: Integer): String
-// body_size: 69
-// callers (0): (none)
-// callees (5): FUN_00405400, FUN_0053d040, FUN_005a4734, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetFormatFontFamilyStyleByIndex  @0067d2a0  body=69  c=0/5 ---
+//   callees: FUN_00405400, FUN_0053d040, FUN_005a4734, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GetFormatFontFamilyStyleByIndex(const fontname: String; const idx: Integer):
@@ -6321,14 +5336,8 @@ char * __stdcall GetFormatFontFamilyStyleByIndex(char *fontname,int idx)
 }
 
 
-// ====================================================================== //
-// addr:      006b6438
-// name:      GetFormatMap
-// signature: DWS-native: function GetFormatMap: Integer
-// body_size: 15
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- GetFormatMap  @006b6438  body=15  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function GetFormatMap: Integer */
@@ -6343,14 +5352,8 @@ int __stdcall GetFormatMap(void)
 }
 
 
-// ====================================================================== //
-// addr:      00694fd8
-// name:      GetFriendPlayerHandleByIndex
-// signature: DWS-native: function GetFriendPlayerHandleByIndex(playerhandle: Integer; index: Integer): Integer
-// body_size: 99
-// callers (0): (none)
-// callees (6): FUN_00706180, FUN_0078e380, FUN_0078eb70, FUN_0078f90c, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- GetFriendPlayerHandleByIndex  @00694fd8  body=99  c=0/6 ---
+//   callees: FUN_00706180, FUN_0078e380, FUN_0078eb70, FUN_0078f90c, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: function GetFriendPlayerHandleByIndex(playerhandle: Integer; index: Integer): Integer
@@ -6386,14 +5389,8 @@ int __stdcall GetFriendPlayerHandleByIndex(int playerhandle,int index)
 }
 
 
-// ====================================================================== //
-// addr:      00660ee8
-// name:      GetGRHandleByIndex
-// signature: DWS-native: function GetGRHandleByIndex(const playername: String; groupindex: Integer): Integer
-// body_size: 75
-// callers (0): (none)
-// callees (5): FUN_0078f90c, FUN_007b03c0, FUN_007c00f0, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- GetGRHandleByIndex  @00660ee8  body=75  c=0/5 ---
+//   callees: FUN_0078f90c, FUN_007b03c0, FUN_007c00f0, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: function GetGRHandleByIndex(const playername: String; groupindex: Integer): Integer
@@ -6431,14 +5428,8 @@ int __stdcall GetGRHandleByIndex(char *playername,int groupindex)
 }
 
 
-// ====================================================================== //
-// addr:      00660f34
-// name:      GetGRHandleByPlayerHandleByIndex
-// signature: DWS-native: function GetGRHandleByPlayerHandleByIndex(playerhandle: Integer; groupindex: Integer): Integer
-// body_size: 70
-// callers (0): (none)
-// callees (5): FUN_00706180, FUN_007b03c0, FUN_007c00f0, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- GetGRHandleByPlayerHandleByIndex  @00660f34  body=70  c=0/5 ---
+//   callees: FUN_00706180, FUN_007b03c0, FUN_007c00f0, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: function GetGRHandleByPlayerHandleByIndex(playerhandle: Integer; groupindex:
@@ -6475,14 +5466,8 @@ int __stdcall GetGRHandleByPlayerHandleByIndex(int playerhandle,int groupindex)
 }
 
 
-// ====================================================================== //
-// addr:      00676510
-// name:      GetGUPProgressBarFullScreen
-// signature: DWS-native: function GetGUPProgressBarFullScreen(): Boolean
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUPProgressBarFullScreen  @00676510  body=26  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUPProgressBarFullScreen(): Boolean */
@@ -6498,14 +5483,8 @@ bool __stdcall GetGUPProgressBarFullScreen(void)
 }
 
 
-// ====================================================================== //
-// addr:      006ac2b4
-// name:      GetGlobalMapGeneratorRandomKey
-// signature: DWS-native: procedure GetGlobalMapGeneratorRandomKey(var randkey0: Integer; var randkey1: Integer)
-// body_size: 44
-// callers (0): (none)
-// callees (2): GetDMScriptRoot, _System_UnpackInt64
-// ====================================================================== //
+// --- GetGlobalMapGeneratorRandomKey  @006ac2b4  body=44  c=0/2 ---
+//   callees: GetDMScriptRoot, _System_UnpackInt64
 
 
 /* DWS-native: procedure GetGlobalMapGeneratorRandomKey(var randkey0: Integer; var randkey1:
@@ -6525,14 +5504,8 @@ void __stdcall GetGlobalMapGeneratorRandomKey(int *randkey0,int *randkey1)
 }
 
 
-// ====================================================================== //
-// addr:      00664cc8
-// name:      GetGroupsListCount
-// signature: DWS-native: function GetGroupsListCount: Integer
-// body_size: 12
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupsListCount  @00664cc8  body=12  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupsListCount: Integer */
@@ -6547,14 +5520,8 @@ int __stdcall GetGroupsListCount(void)
 }
 
 
-// ====================================================================== //
-// addr:      00664cd4
-// name:      GetGroupsListGroupHandleByIndex
-// signature: DWS-native: function GetGroupsListGroupHandleByIndex(aindex: Integer): Integer
-// body_size: 53
-// callers (0): (none)
-// callees (3): FUN_007b03c0, FUN_0089df30, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupsListGroupHandleByIndex  @00664cd4  body=53  c=0/3 ---
+//   callees: FUN_007b03c0, FUN_0089df30, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupsListGroupHandleByIndex(aindex: Integer): Integer */
@@ -6575,14 +5542,8 @@ int __stdcall GetGroupsListGroupHandleByIndex(int aindex)
 }
 
 
-// ====================================================================== //
-// addr:      00664c44
-// name:      GetGroupsListInArea
-// signature: DWS-native: procedure GetGroupsListInArea(x: Float; y: Float; width: Float; height: Float)
-// body_size: 126
-// callers (0): (none)
-// callees (3): FUN_00710238, FUN_00823ca4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupsListInArea  @00664c44  body=126  c=0/3 ---
+//   callees: FUN_00710238, FUN_00823ca4, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetGroupsListInArea(x: Float; y: Float; width: Float; height: Float) */
@@ -6611,14 +5572,8 @@ void __stdcall GetGroupsListInArea(float x,float y,float width,float height)
 }
 
 
-// ====================================================================== //
-// addr:      006b7d54
-// name:      GetHandleEditManagerPickedObjects
-// signature: DWS-native: function GetHandleEditManagerPickedObjects(const index: Integer): Integer
-// body_size: 134
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_0075df14, FUN_007b03c0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetHandleEditManagerPickedObjects  @006b7d54  body=134  c=0/4 ---
+//   callees: FUN_0040470c, FUN_0075df14, FUN_007b03c0, GetDMScriptRoot
 
 
 /* DWS-native: function GetHandleEditManagerPickedObjects(const index: Integer): Integer */
@@ -6649,14 +5604,8 @@ int __stdcall GetHandleEditManagerPickedObjects(int index)
 }
 
 
-// ====================================================================== //
-// addr:      006b7df4
-// name:      GetHandleGameManagerPickedObjects
-// signature: DWS-native: function GetHandleGameManagerPickedObjects(const index: Integer): Integer
-// body_size: 134
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_0075df14, FUN_007b03c0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetHandleGameManagerPickedObjects  @006b7df4  body=134  c=0/4 ---
+//   callees: FUN_0040470c, FUN_0075df14, FUN_007b03c0, GetDMScriptRoot
 
 
 /* DWS-native: function GetHandleGameManagerPickedObjects(const index: Integer): Integer */
@@ -6687,14 +5636,8 @@ int __stdcall GetHandleGameManagerPickedObjects(int index)
 }
 
 
-// ====================================================================== //
-// addr:      006108d0
-// name:      GetHardwareCPUInfo
-// signature: DWS-native: procedure GetHardwareCPUInfo(var cpuvendor: string; var mmx, sse, sse2, sse3, sse4, htt, amdmmx, _3dnow, _3dnow2: boolean; var numlogproc, numcores, maxmhz, curmhz: integer)
-// body_size: 102
-// callers (0): (none)
-// callees (1): FUN_00607a04
-// ====================================================================== //
+// --- GetHardwareCPUInfo  @006108d0  body=102  c=0/1 ---
+//   callees: FUN_00607a04
 
 
 /* DWS-native: procedure GetHardwareCPUInfo(var cpuvendor: string; var mmx, sse, sse2, sse3, sse4,
@@ -6729,14 +5672,8 @@ GetHardwareCPUInfo(char **cpuvendor,bool *mmx,bool sse,bool sse2,bool sse3,bool 
 }
 
 
-// ====================================================================== //
-// addr:      00610938
-// name:      GetHardwareRAMInfo
-// signature: DWS-native: procedure GetHardwareRAMInfo(var totalphys, availphys, totalvirt, availvirt: integer)
-// body_size: 122
-// callers (0): (none)
-// callees (2): FUN_0040673c, FUN_00607b60
-// ====================================================================== //
+// --- GetHardwareRAMInfo  @00610938  body=122  c=0/2 ---
+//   callees: FUN_0040673c, FUN_00607b60
 
 
 /* DWS-native: procedure GetHardwareRAMInfo(var totalphys, availphys, totalvirt, availvirt: integer)
@@ -6769,14 +5706,8 @@ void __stdcall GetHardwareRAMInfo(int *totalphys,int availphys,int totalvirt,int
 }
 
 
-// ====================================================================== //
-// addr:      006b31c4
-// name:      GetHeightData
-// signature: DWS-native: function GetHeightData(const x, y: Integer): Float
-// body_size: 313
-// callers (0): (none)
-// callees (4): FUN_004a6b30, FUN_007101f8, FUN_0082edcc, GetDMScriptRoot
-// ====================================================================== //
+// --- GetHeightData  @006b31c4  body=313  c=0/4 ---
+//   callees: FUN_004a6b30, FUN_007101f8, FUN_0082edcc, GetDMScriptRoot
 
 
 /* DWS-native: function GetHeightData(const x, y: Integer): Float */
@@ -6825,14 +5756,8 @@ float __stdcall GetHeightData(int x,int y)
 }
 
 
-// ====================================================================== //
-// addr:      006e055c
-// name:      GetHighlightRenderSettings
-// signature: DWS-native: procedure GetHighlightRenderSettings(var size, dirx, diry, dirz: Float; var texs: Integer; var scaling, visible: Boolean)
-// body_size: 214
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetHighlightRenderSettings  @006e055c  body=214  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetHighlightRenderSettings(var size, dirx, diry, dirz: Float; var texs:
@@ -6871,14 +5796,8 @@ GetHighlightRenderSettings
 }
 
 
-// ====================================================================== //
-// addr:      006a9120
-// name:      GetHour
-// signature: DWS-native: function GetHour(): Integer
-// body_size: 36
-// callers (0): (none)
-// callees (3): FUN_00705db4, FUN_00872ee0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetHour  @006a9120  body=36  c=0/3 ---
+//   callees: FUN_00705db4, FUN_00872ee0, GetDMScriptRoot
 
 
 /* DWS-native: function GetHour(): Integer */
@@ -6901,14 +5820,8 @@ int __stdcall GetHour(void)
 }
 
 
-// ====================================================================== //
-// addr:      006c3380
-// name:      GetIndexByName
-// signature: DWS-native: function GetIndexByName(const name: String): Integer
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_00865338, GetDMScriptRoot
-// ====================================================================== //
+// --- GetIndexByName  @006c3380  body=26  c=0/2 ---
+//   callees: FUN_00865338, GetDMScriptRoot
 
 
 /* DWS-native: function GetIndexByName(const name: String): Integer */
@@ -6924,14 +5837,8 @@ int __stdcall GetIndexByName(char *name)
 }
 
 
-// ====================================================================== //
-// addr:      006aa814
-// name:      GetIndexOfObjectByBaseName
-// signature: DWS-native: function GetIndexOfObjectByBaseName(const racename: String; const basename: String): Integer
-// body_size: 48
-// callers (0): (none)
-// callees (4): FUN_00572df0, FUN_00573f18, FUN_00710068, GetDMScriptRoot
-// ====================================================================== //
+// --- GetIndexOfObjectByBaseName  @006aa814  body=48  c=0/4 ---
+//   callees: FUN_00572df0, FUN_00573f18, FUN_00710068, GetDMScriptRoot
 
 
 /* DWS-native: function GetIndexOfObjectByBaseName(const racename: String; const basename: String):
@@ -6956,14 +5863,8 @@ int __stdcall GetIndexOfObjectByBaseName(char *racename,char *basename)
 }
 
 
-// ====================================================================== //
-// addr:      006c32fc
-// name:      GetIntValueByIndex
-// signature: DWS-native: function GetIntValueByIndex(index: Integer): Integer
-// body_size: 23
-// callers (0): (none)
-// callees (2): FUN_008642f8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetIntValueByIndex  @006c32fc  body=23  c=0/2 ---
+//   callees: FUN_008642f8, GetDMScriptRoot
 
 
 /* DWS-native: function GetIntValueByIndex(index: Integer): Integer */
@@ -6979,14 +5880,8 @@ int __stdcall GetIntValueByIndex(int index)
 }
 
 
-// ====================================================================== //
-// addr:      006c3200
-// name:      GetIntValueByName
-// signature: DWS-native: function GetIntValueByName(const name: String): Integer
-// body_size: 23
-// callers (0): (none)
-// callees (2): FUN_0086409c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetIntValueByName  @006c3200  body=23  c=0/2 ---
+//   callees: FUN_0086409c, GetDMScriptRoot
 
 
 /* DWS-native: function GetIntValueByName(const name: String): Integer */
@@ -7002,14 +5897,8 @@ int __stdcall GetIntValueByName(char *name)
 }
 
 
-// ====================================================================== //
-// addr:      0066226c
-// name:      GetInvertAngleViaDirectionByHandle
-// signature: DWS-native: function GetInvertAngleViaDirectionByHandle(grhandle: Integer): Float
-// body_size: 47
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007b4644, GetDMScriptRoot
-// ====================================================================== //
+// --- GetInvertAngleViaDirectionByHandle  @0066226c  body=47  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007b4644, GetDMScriptRoot
 
 
 /* DWS-native: function GetInvertAngleViaDirectionByHandle(grhandle: Integer): Float */
@@ -7033,14 +5922,8 @@ float __stdcall GetInvertAngleViaDirectionByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00694cb8
-// name:      GetIsFriendPlayers
-// signature: DWS-native: function GetIsFriendPlayers(const playername1: String; const playername2: String): Boolean
-// body_size: 82
-// callers (0): (none)
-// callees (4): FUN_0078eb78, FUN_0078f90c, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- GetIsFriendPlayers  @00694cb8  body=82  c=0/4 ---
+//   callees: FUN_0078eb78, FUN_0078f90c, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: function GetIsFriendPlayers(const playername1: String; const playername2: String):
@@ -7071,14 +5954,8 @@ bool __stdcall GetIsFriendPlayers(char *playername1,char *playername2)
 }
 
 
-// ====================================================================== //
-// addr:      00694d0c
-// name:      GetIsFriendPlayersByHandle
-// signature: DWS-native: function GetIsFriendPlayersByHandle(playerhandle1: Integer; playerhandle2: Integer): Boolean
-// body_size: 72
-// callers (0): (none)
-// callees (4): FUN_00706180, FUN_0078eb78, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- GetIsFriendPlayersByHandle  @00694d0c  body=72  c=0/4 ---
+//   callees: FUN_00706180, FUN_0078eb78, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: function GetIsFriendPlayersByHandle(playerhandle1: Integer; playerhandle2: Integer):
@@ -7107,14 +5984,9 @@ bool __stdcall GetIsFriendPlayersByHandle(int playerhandle1,int playerhandle2)
 }
 
 
-// ====================================================================== //
-// addr:      00675484
-// name:      GetKeyCodeByName
-// signature: DWS-native: function GetKeyCodeByName(const sname: String): Integer
-// body_size: 23
-// callers (1): IsKeyDownByName
-// callees (1): FUN_005a2340
-// ====================================================================== //
+// --- GetKeyCodeByName  @00675484  body=23  c=1/1 ---
+//   callees: FUN_005a2340
+//   callers: IsKeyDownByName
 
 
 /* DWS-native: function GetKeyCodeByName(const sname: String): Integer */
@@ -7129,14 +6001,8 @@ int __stdcall GetKeyCodeByName(char *sname)
 }
 
 
-// ====================================================================== //
-// addr:      0067549c
-// name:      GetKeyNameByCode
-// signature: DWS-native: function GetKeyNameByCode(code: Integer): String
-// body_size: 24
-// callers (0): (none)
-// callees (1): FUN_005a2544
-// ====================================================================== //
+// --- GetKeyNameByCode  @0067549c  body=24  c=0/1 ---
+//   callees: FUN_005a2544
 
 
 /* DWS-native: function GetKeyNameByCode(code: Integer): String */
@@ -7152,14 +6018,8 @@ char * __stdcall GetKeyNameByCode(int code)
 }
 
 
-// ====================================================================== //
-// addr:      0067b5a0
-// name:      GetLastCreateSnapShotFileName
-// signature: DWS-native: function GetLastCreateSnapShotFileName: String
-// body_size: 21
-// callers (0): (none)
-// callees (1): FUN_00405454
-// ====================================================================== //
+// --- GetLastCreateSnapShotFileName  @0067b5a0  body=21  c=0/1 ---
+//   callees: FUN_00405454
 
 
 /* DWS-native: function GetLastCreateSnapShotFileName: String */
@@ -7175,14 +6035,8 @@ char * __stdcall GetLastCreateSnapShotFileName(void)
 }
 
 
-// ====================================================================== //
-// addr:      0061173c
-// name:      GetLastOSError
-// signature: DWS-native: function GetLastOSError: integer
-// body_size: 6
-// callers (0): (none)
-// callees (1): GetLastError
-// ====================================================================== //
+// --- GetLastOSError  @0061173c  body=6  c=0/1 ---
+//   callees: GetLastError
 
 
 /* DWS-native: function GetLastOSError: integer */
@@ -7197,14 +6051,8 @@ int __stdcall GetLastOSError(void)
 }
 
 
-// ====================================================================== //
-// addr:      0068a93c
-// name:      GetLayerTrackNodesCount
-// signature: DWS-native: function GetLayerTrackNodesCount(const layer : Integer) : Integer
-// body_size: 37
-// callers (0): (none)
-// callees (3): FUN_007e5ce4, FUN_007e5fa8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetLayerTrackNodesCount  @0068a93c  body=37  c=0/3 ---
+//   callees: FUN_007e5ce4, FUN_007e5fa8, GetDMScriptRoot
 
 
 /* DWS-native: function GetLayerTrackNodesCount(const layer : Integer) : Integer */
@@ -7223,14 +6071,8 @@ int __stdcall GetLayerTrackNodesCount(int layer)
 }
 
 
-// ====================================================================== //
-// addr:      00603844
-// name:      GetLensFlareAngle
-// signature: DWS-native: function GetLensFlareAngle : Float
-// body_size: 46
-// callers (0): (none)
-// callees (2): FUN_00705e08, GetDMScriptRoot
-// ====================================================================== //
+// --- GetLensFlareAngle  @00603844  body=46  c=0/2 ---
+//   callees: FUN_00705e08, GetDMScriptRoot
 
 
 /* DWS-native: function GetLensFlareAngle : Float */
@@ -7255,14 +6097,8 @@ float __stdcall GetLensFlareAngle(void)
 }
 
 
-// ====================================================================== //
-// addr:      00603928
-// name:      GetLensFlareFileName
-// signature: DWS-native: function GetLensFlareFileName : String
-// body_size: 45
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00705e08, GetDMScriptRoot
-// ====================================================================== //
+// --- GetLensFlareFileName  @00603928  body=45  c=0/3 ---
+//   callees: FUN_00405454, FUN_00705e08, GetDMScriptRoot
 
 
 /* DWS-native: function GetLensFlareFileName : String */
@@ -7286,14 +6122,8 @@ char * __stdcall GetLensFlareFileName(void)
 }
 
 
-// ====================================================================== //
-// addr:      0060389c
-// name:      GetLensFlareZOffset
-// signature: DWS-native: function GetLensFlareZOffset : Float
-// body_size: 46
-// callers (0): (none)
-// callees (2): FUN_00705e08, GetDMScriptRoot
-// ====================================================================== //
+// --- GetLensFlareZOffset  @0060389c  body=46  c=0/2 ---
+//   callees: FUN_00705e08, GetDMScriptRoot
 
 
 /* DWS-native: function GetLensFlareZOffset : Float */
@@ -7318,14 +6148,8 @@ float __stdcall GetLensFlareZOffset(void)
 }
 
 
-// ====================================================================== //
-// addr:      00603acc
-// name:      GetLightPatternID
-// signature: DWS-native: function GetLightPatternID(index : Integer) : String
-// body_size: 101
-// callers (0): (none)
-// callees (5): FUN_00405400, FUN_00405454, FUN_00425ddc, FUN_007e9e34, GetDMScriptRoot
-// ====================================================================== //
+// --- GetLightPatternID  @00603acc  body=101  c=0/5 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_00425ddc, FUN_007e9e34, GetDMScriptRoot
 
 
 /* DWS-native: function GetLightPatternID(index : Integer) : String */
@@ -7354,14 +6178,8 @@ char * __stdcall GetLightPatternID(int index)
 }
 
 
-// ====================================================================== //
-// addr:      00603aa4
-// name:      GetLightPatternsCount
-// signature: DWS-native: function GetLightPatternsCount : Integer
-// body_size: 37
-// callers (0): (none)
-// callees (2): FUN_00425ddc, GetDMScriptRoot
-// ====================================================================== //
+// --- GetLightPatternsCount  @00603aa4  body=37  c=0/2 ---
+//   callees: FUN_00425ddc, GetDMScriptRoot
 
 
 /* DWS-native: function GetLightPatternsCount : Integer */
@@ -7381,14 +6199,8 @@ int __stdcall GetLightPatternsCount(void)
 }
 
 
-// ====================================================================== //
-// addr:      006c450c
-// name:      GetMem
-// signature: DWS-native: procedure GetMem(var p: Pointer; size: Integer)
-// body_size: 50
-// callers (0): (none)
-// callees (1): FUN_00402e7c
-// ====================================================================== //
+// --- GetMem  @006c450c  body=50  c=0/1 ---
+//   callees: FUN_00402e7c
 
 
 /* DWS-native: procedure GetMem(var p: Pointer; size: Integer) */
@@ -7413,14 +6225,8 @@ void __stdcall GetMem(undefined **p,int size)
 }
 
 
-// ====================================================================== //
-// addr:      006aa844
-// name:      GetMeshNameOfObjectByIndex
-// signature: DWS-native: function GetMeshNameOfObjectByIndex(const racename: String; index: Integer; indexmesh: Integer): String
-// body_size: 111
-// callers (0): (none)
-// callees (8): FUN_00405400, FUN_00405454, FUN_005658f4, FUN_00572adc, FUN_00572df0, FUN_00573a00, FUN_00710068, GetDMScriptRoot
-// ====================================================================== //
+// --- GetMeshNameOfObjectByIndex  @006aa844  body=111  c=0/8 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_005658f4, FUN_00572adc, FUN_00572df0, FUN_00573a00, FUN_00710068, GetDMScriptRoot
 
 
 /* DWS-native: function GetMeshNameOfObjectByIndex(const racename: String; index: Integer;
@@ -7459,14 +6265,8 @@ char * __stdcall GetMeshNameOfObjectByIndex(char *racename,int index,int indexme
 }
 
 
-// ====================================================================== //
-// addr:      006aa8b4
-// name:      GetMeshUseableOfObjectByIndex
-// signature: DWS-native: function GetMeshUseableOfObjectByIndex(const racename: String; index: Integer; indexmesh: Integer): Boolean
-// body_size: 95
-// callers (0): (none)
-// callees (6): FUN_00572adc, FUN_00572df0, FUN_00573ad8, FUN_00710068, FUN_0083e290, GetDMScriptRoot
-// ====================================================================== //
+// --- GetMeshUseableOfObjectByIndex  @006aa8b4  body=95  c=0/6 ---
+//   callees: FUN_00572adc, FUN_00572df0, FUN_00573ad8, FUN_00710068, FUN_0083e290, GetDMScriptRoot
 
 
 /* DWS-native: function GetMeshUseableOfObjectByIndex(const racename: String; index: Integer;
@@ -7501,14 +6301,8 @@ bool __stdcall GetMeshUseableOfObjectByIndex(char *racename,int index,int indexm
 }
 
 
-// ====================================================================== //
-// addr:      006637e4
-// name:      GetMinMaxGridCols
-// signature: DWS-native: procedure GetMinMaxGridCols(grhandle: Integer; var mincol: Integer; var maxcol: Integer)
-// body_size: 45
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetMinMaxGridCols  @006637e4  body=45  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetMinMaxGridCols(grhandle: Integer; var mincol: Integer; var maxcol:
@@ -7531,14 +6325,8 @@ void __stdcall GetMinMaxGridCols(int grhandle,int *mincol,int *maxcol)
 }
 
 
-// ====================================================================== //
-// addr:      00674f38
-// name:      GetMiniMapFrustumVisible
-// signature: DWS-native: function GetMiniMapFrustumVisible(): Boolean
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetMiniMapFrustumVisible  @00674f38  body=26  c=0/2 ---
+//   callees: FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GetMiniMapFrustumVisible(): Boolean */
@@ -7554,14 +6342,8 @@ bool __stdcall GetMiniMapFrustumVisible(void)
 }
 
 
-// ====================================================================== //
-// addr:      006a916c
-// name:      GetMinute
-// signature: DWS-native: function GetMinute(): Integer
-// body_size: 36
-// callers (0): (none)
-// callees (3): FUN_00705db4, FUN_00872eec, GetDMScriptRoot
-// ====================================================================== //
+// --- GetMinute  @006a916c  body=36  c=0/3 ---
+//   callees: FUN_00705db4, FUN_00872eec, GetDMScriptRoot
 
 
 /* DWS-native: function GetMinute(): Integer */
@@ -7584,14 +6366,8 @@ int __stdcall GetMinute(void)
 }
 
 
-// ====================================================================== //
-// addr:      0061171c
-// name:      GetMonitorDPIFromPoint
-// signature: DWS-native: function GetMonitorDPIFromPoint(screenx, screeny: integer): integer
-// body_size: 32
-// callers (0): (none)
-// callees (1): FUN_00608080
-// ====================================================================== //
+// --- GetMonitorDPIFromPoint  @0061171c  body=32  c=0/1 ---
+//   callees: FUN_00608080
 
 
 /* DWS-native: function GetMonitorDPIFromPoint(screenx, screeny: integer): integer */
@@ -7610,14 +6386,8 @@ int __stdcall GetMonitorDPIFromPoint(int screenx,int screeny)
 }
 
 
-// ====================================================================== //
-// addr:      006a9088
-// name:      GetMonth
-// signature: DWS-native: function GetMonth(): Integer
-// body_size: 36
-// callers (0): (none)
-// callees (3): FUN_00705db4, FUN_00872ec8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetMonth  @006a9088  body=36  c=0/3 ---
+//   callees: FUN_00705db4, FUN_00872ec8, GetDMScriptRoot
 
 
 /* DWS-native: function GetMonth(): Integer */
@@ -7640,14 +6410,8 @@ int __stdcall GetMonth(void)
 }
 
 
-// ====================================================================== //
-// addr:      006c339c
-// name:      GetNameByIndex
-// signature: DWS-native: function GetNameByIndex(index: Integer): String
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_00864484, GetDMScriptRoot
-// ====================================================================== //
+// --- GetNameByIndex  @006c339c  body=26  c=0/2 ---
+//   callees: FUN_00864484, GetDMScriptRoot
 
 
 /* DWS-native: function GetNameByIndex(index: Integer): String */
@@ -7665,14 +6429,8 @@ char * __stdcall GetNameByIndex(int index)
 }
 
 
-// ====================================================================== //
-// addr:      0068ad64
-// name:      GetNearestTrackNodeHandle
-// signature: DWS-native: function GetNearestTrackNodeHandle(const x, y : Float; layer : Integer) : Integer
-// body_size: 43
-// callers (0): (none)
-// callees (3): FUN_007e5890, FUN_007e5fa8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetNearestTrackNodeHandle  @0068ad64  body=43  c=0/3 ---
+//   callees: FUN_007e5890, FUN_007e5fa8, GetDMScriptRoot
 
 
 /* DWS-native: function GetNearestTrackNodeHandle(const x, y : Float; layer : Integer) : Integer */
@@ -7692,14 +6450,7 @@ int __stdcall GetNearestTrackNodeHandle(float x,float y,int layer)
 }
 
 
-// ====================================================================== //
-// addr:      006b4be4
-// name:      GetOGLTextureLODBias
-// signature: DWS-native: function GetOGLTextureLODBias: Float
-// body_size: 16
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetOGLTextureLODBias  @006b4be4  body=16  c=0/0 ---
 
 
 /* DWS-native: function GetOGLTextureLODBias: Float */
@@ -7711,14 +6462,8 @@ float __stdcall GetOGLTextureLODBias(void)
 }
 
 
-// ====================================================================== //
-// addr:      00611744
-// name:      GetOSErrorMessage
-// signature: DWS-native: function GetOSErrorMessage(code: integer): string
-// body_size: 18
-// callers (0): (none)
-// callees (1): FUN_00410598
-// ====================================================================== //
+// --- GetOSErrorMessage  @00611744  body=18  c=0/1 ---
+//   callees: FUN_00410598
 
 
 /* DWS-native: function GetOSErrorMessage(code: integer): string */
@@ -7734,14 +6479,8 @@ char * __stdcall GetOSErrorMessage(int code)
 }
 
 
-// ====================================================================== //
-// addr:      006b38d4
-// name:      GetObjectBasedVisibilityCulling
-// signature: DWS-native: function GetObjectBasedVisibilityCulling: Boolean
-// body_size: 24
-// callers (0): (none)
-// callees (2): FUN_00710238, GetDMScriptRoot
-// ====================================================================== //
+// --- GetObjectBasedVisibilityCulling  @006b38d4  body=24  c=0/2 ---
+//   callees: FUN_00710238, GetDMScriptRoot
 
 
 /* DWS-native: function GetObjectBasedVisibilityCulling: Boolean */
@@ -7757,14 +6496,8 @@ bool __stdcall GetObjectBasedVisibilityCulling(void)
 }
 
 
-// ====================================================================== //
-// addr:      0060de5c
-// name:      GetObjectClassNameByHandle
-// signature: DWS-native: function GetObjectClassNameByHandle(ahandle: Integer): String
-// body_size: 68
-// callers (0): (none)
-// callees (3): FUN_004044c4, FUN_00405400, FUN_00405664
-// ====================================================================== //
+// --- GetObjectClassNameByHandle  @0060de5c  body=68  c=0/3 ---
+//   callees: FUN_004044c4, FUN_00405400, FUN_00405664
 
 
 /* DWS-native: function GetObjectClassNameByHandle(ahandle: Integer): String */
@@ -7787,14 +6520,8 @@ char * __stdcall GetObjectClassNameByHandle(int ahandle)
 }
 
 
-// ====================================================================== //
-// addr:      0069a4f8
-// name:      GetOrAddPlayerProgressSectionByInterval
-// signature: DWS-native: function GetOrAddPlayerProgressSectionByInterval(plhnd, psinterval: Integer): Integer
-// body_size: 40
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_0078dd40, GetDMScriptRoot
-// ====================================================================== //
+// --- GetOrAddPlayerProgressSectionByInterval  @0069a4f8  body=40  c=0/3 ---
+//   callees: FUN_00706180, FUN_0078dd40, GetDMScriptRoot
 
 
 /* DWS-native: function GetOrAddPlayerProgressSectionByInterval(plhnd, psinterval: Integer): Integer
@@ -7818,14 +6545,8 @@ int __stdcall GetOrAddPlayerProgressSectionByInterval(int plhnd,int psinterval)
 }
 
 
-// ====================================================================== //
-// addr:      006de934
-// name:      GetOrCreateBehaviourInertia
-// signature: DWS-native: function GetOrCreateBehaviourInertia(gohnd: Integer): Integer
-// body_size: 33
-// callers (0): (none)
-// callees (3): FUN_005f1648, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetOrCreateBehaviourInertia  @006de934  body=33  c=0/3 ---
+//   callees: FUN_005f1648, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetOrCreateBehaviourInertia(gohnd: Integer): Integer */
@@ -7848,14 +6569,8 @@ int __stdcall GetOrCreateBehaviourInertia(int gohnd)
 }
 
 
-// ====================================================================== //
-// addr:      006deac8
-// name:      GetOrCreatePFXManager
-// signature: DWS-native: function GetOrCreatePFXManager(const managername: String): Integer
-// body_size: 84
-// callers (0): (none)
-// callees (5): FUN_00425a7c, FUN_00760338, FUN_0076046c, FUN_0076088c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetOrCreatePFXManager  @006deac8  body=84  c=0/5 ---
+//   callees: FUN_00425a7c, FUN_00760338, FUN_0076046c, FUN_0076088c, GetDMScriptRoot
 
 
 /* DWS-native: function GetOrCreatePFXManager(const managername: String): Integer */
@@ -7877,14 +6592,8 @@ int __stdcall GetOrCreatePFXManager(char *managername)
 }
 
 
-// ====================================================================== //
-// addr:      0068afac
-// name:      GetOrCreateTrackNodeList
-// signature: DWS-native: function GetOrCreateTrackNodeList(index : Integer) : Integer
-// body_size: 62
-// callers (0): (none)
-// callees (3): FUN_007e5f5c, FUN_007e5f80, GetDMScriptRoot
-// ====================================================================== //
+// --- GetOrCreateTrackNodeList  @0068afac  body=62  c=0/3 ---
+//   callees: FUN_007e5f5c, FUN_007e5f80, GetDMScriptRoot
 
 
 /* DWS-native: function GetOrCreateTrackNodeList(index : Integer) : Integer */
@@ -7908,14 +6617,8 @@ int __stdcall GetOrCreateTrackNodeList(int index)
 }
 
 
-// ====================================================================== //
-// addr:      006b89b0
-// name:      GetPerfLanRecv
-// signature: DWS-native: function GetPerfLanRecv(index: integer): Float
-// body_size: 43
-// callers (0): (none)
-// callees (3): FUN_005bbcc0, FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPerfLanRecv  @006b89b0  body=43  c=0/3 ---
+//   callees: FUN_005bbcc0, FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: function GetPerfLanRecv(index: integer): Float */
@@ -7933,14 +6636,8 @@ float __stdcall GetPerfLanRecv(int index)
 }
 
 
-// ====================================================================== //
-// addr:      006b8984
-// name:      GetPerfLanSend
-// signature: DWS-native: function GetPerfLanSend(index: integer): Float
-// body_size: 43
-// callers (0): (none)
-// callees (3): FUN_005bbcc0, FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPerfLanSend  @006b8984  body=43  c=0/3 ---
+//   callees: FUN_005bbcc0, FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: function GetPerfLanSend(index: integer): Float */
@@ -7958,14 +6655,8 @@ float __stdcall GetPerfLanSend(int index)
 }
 
 
-// ====================================================================== //
-// addr:      006b8958
-// name:      GetPerfProgress
-// signature: DWS-native: function GetPerfProgress(index: integer): Float
-// body_size: 43
-// callers (0): (none)
-// callees (3): FUN_005bbcc0, FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPerfProgress  @006b8958  body=43  c=0/3 ---
+//   callees: FUN_005bbcc0, FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: function GetPerfProgress(index: integer): Float */
@@ -7983,14 +6674,8 @@ float __stdcall GetPerfProgress(int index)
 }
 
 
-// ====================================================================== //
-// addr:      006b892c
-// name:      GetPerfRender
-// signature: DWS-native: function GetPerfRender(index: integer): Float
-// body_size: 43
-// callers (0): (none)
-// callees (3): FUN_005bbcc0, FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPerfRender  @006b892c  body=43  c=0/3 ---
+//   callees: FUN_005bbcc0, FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: function GetPerfRender(index: integer): Float */
@@ -8008,14 +6693,8 @@ float __stdcall GetPerfRender(int index)
 }
 
 
-// ====================================================================== //
-// addr:      006b8900
-// name:      GetPerfTotal
-// signature: DWS-native: function GetPerfTotal(index: integer): Float
-// body_size: 43
-// callers (0): (none)
-// callees (3): FUN_005bbcc0, FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPerfTotal  @006b8900  body=43  c=0/3 ---
+//   callees: FUN_005bbcc0, FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: function GetPerfTotal(index: integer): Float */
@@ -8033,14 +6712,8 @@ float __stdcall GetPerfTotal(int index)
 }
 
 
-// ====================================================================== //
-// addr:      006b3dac
-// name:      GetPerformanceView
-// signature: DWS-native: procedure GetPerformanceView(var atotal, arender, aprogress, alansend, alanrecv: Boolean)
-// body_size: 115
-// callers (0): (none)
-// callees (2): FUN_007101ec, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPerformanceView  @006b3dac  body=115  c=0/2 ---
+//   callees: FUN_007101ec, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetPerformanceView(var atotal, arender, aprogress, alansend, alanrecv:
@@ -8078,14 +6751,8 @@ GetPerformanceView(bool *atotal,bool arender,bool aprogress,bool alansend,bool a
 }
 
 
-// ====================================================================== //
-// addr:      006ac65c
-// name:      GetPickPosition
-// signature: DWS-native: procedure GetPickPosition(var x: Float; var y: Float; var z: Float)
-// body_size: 67
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- GetPickPosition  @006ac65c  body=67  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: procedure GetPickPosition(var x: Float; var y: Float; var z: Float) */
@@ -8105,14 +6772,8 @@ void __stdcall GetPickPosition(float *x,float *y,float *z)
 }
 
 
-// ====================================================================== //
-// addr:      006b22f0
-// name:      GetPointDecalDistance
-// signature: DWS-native: function GetPointDecalDistance(const dhandle: Integer; const x, y: Float): Float
-// body_size: 248
-// callers (0): (none)
-// callees (11): FUN_004a2144, FUN_004a2338, FUN_004a2504, FUN_004a368c, FUN_004a3c30, FUN_004a5ad4, FUN_004a64e4, FUN_00706364, ... +3 more
-// ====================================================================== //
+// --- GetPointDecalDistance  @006b22f0  body=248  c=0/11 ---
+//   callees: FUN_004a2144, FUN_004a2338, FUN_004a2504, FUN_004a368c, FUN_004a3c30, FUN_004a5ad4, FUN_004a64e4, FUN_00706364, ... +3 more
 
 
 /* DWS-native: function GetPointDecalDistance(const dhandle: Integer; const x, y: Float): Float */
@@ -8153,14 +6814,8 @@ float __stdcall GetPointDecalDistance(int dhandle,float x,float y)
 }
 
 
-// ====================================================================== //
-// addr:      006bbe50
-// name:      GetPosSoundManagerListenerAsObject
-// signature: DWS-native: procedure GetPosSoundManagerListenerAsObject(var x : Float; var y : Float; var z : Float)
-// body_size: 97
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPosSoundManagerListenerAsObject  @006bbe50  body=97  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetPosSoundManagerListenerAsObject(var x : Float; var y : Float; var z :
@@ -8184,14 +6839,8 @@ void __stdcall GetPosSoundManagerListenerAsObject(float *x,float *y,float *z)
 }
 
 
-// ====================================================================== //
-// addr:      006b1c8c
-// name:      GetPresetByParams
-// signature: DWS-native: function GetPresetByParams(const zoneindex: Integer; const minheight, maxheight, angle: Float): Integer
-// body_size: 71
-// callers (0): (none)
-// callees (3): FUN_007319c0, FUN_00731b48, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPresetByParams  @006b1c8c  body=71  c=0/3 ---
+//   callees: FUN_007319c0, FUN_00731b48, GetDMScriptRoot
 
 
 /* DWS-native: function GetPresetByParams(const zoneindex: Integer; const minheight, maxheight,
@@ -8221,14 +6870,8 @@ int __stdcall GetPresetByParams(int zoneindex,float minheight,float maxheight,fl
 }
 
 
-// ====================================================================== //
-// addr:      006116fc
-// name:      GetPrimaryMonitorDPI
-// signature: DWS-native: function GetPrimaryMonitorDPI: integer
-// body_size: 6
-// callers (0): (none)
-// callees (1): FUN_00607ec4
-// ====================================================================== //
+// --- GetPrimaryMonitorDPI  @006116fc  body=6  c=0/1 ---
+//   callees: FUN_00607ec4
 
 
 /* DWS-native: function GetPrimaryMonitorDPI: integer */
@@ -8243,14 +6886,8 @@ int __stdcall GetPrimaryMonitorDPI(void)
 }
 
 
-// ====================================================================== //
-// addr:      004013b0
-// name:      GetProcAddress
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00406fd8
-// callees (0): (none)
-// ====================================================================== //
+// --- GetProcAddress  @004013b0  body=6  c=1/0 ---
+//   callers: FUN_00406fd8
 
 
 bool __stdcall GetProcAddress(int handle,char *funcname,undefined **addr)
@@ -8265,14 +6902,8 @@ bool __stdcall GetProcAddress(int handle,char *funcname,undefined **addr)
 }
 
 
-// ====================================================================== //
-// addr:      004013b0
-// name:      GetProcAddress
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00406fd8
-// callees (0): (none)
-// ====================================================================== //
+// --- GetProcAddress  @004013b0  body=6  c=1/0 ---
+//   callers: FUN_00406fd8
 
 
 bool __stdcall GetProcAddress(int handle,char *funcname,undefined **addr)
@@ -8287,14 +6918,8 @@ bool __stdcall GetProcAddress(int handle,char *funcname,undefined **addr)
 }
 
 
-// ====================================================================== //
-// addr:      004013b0
-// name:      GetProcAddress
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00406fd8
-// callees (0): (none)
-// ====================================================================== //
+// --- GetProcAddress  @004013b0  body=6  c=1/0 ---
+//   callers: FUN_00406fd8
 
 
 bool __stdcall GetProcAddress(int handle,char *funcname,undefined **addr)
@@ -8309,14 +6934,7 @@ bool __stdcall GetProcAddress(int handle,char *funcname,undefined **addr)
 }
 
 
-// ====================================================================== //
-// addr:      00611260
-// name:      GetProcessDEPEnabled
-// signature: DWS-native: function GetProcessDEPEnabled: boolean
-// body_size: 8
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetProcessDEPEnabled  @00611260  body=8  c=0/0 ---
 
 
 /* DWS-native: function GetProcessDEPEnabled: boolean */
@@ -8328,14 +6946,8 @@ bool __stdcall GetProcessDEPEnabled(void)
 }
 
 
-// ====================================================================== //
-// addr:      00611278
-// name:      GetProcessID
-// signature: DWS-native: function GetProcessID(const processname: string; var processid: integer): boolean
-// body_size: 256
-// callers (0): (none)
-// callees (8): CloseHandle, FUN_00404e00, FUN_00405400, FUN_00405670, FUN_0040bf2c, FUN_0060624c, FUN_0060626c, FUN_0060628c
-// ====================================================================== //
+// --- GetProcessID  @00611278  body=256  c=0/8 ---
+//   callees: CloseHandle, FUN_00404e00, FUN_00405400, FUN_00405670, FUN_0040bf2c, FUN_0060624c, FUN_0060626c, FUN_0060628c
 
 
 /* DWS-native: function GetProcessID(const processname: string; var processid: integer): boolean */
@@ -8410,14 +7022,8 @@ bool __stdcall GetProcessID(char *processname,int *processid)
 }
 
 
-// ====================================================================== //
-// addr:      006116c0
-// name:      GetProcessMemoryInfo
-// signature: DWS-native: function GetProcessMemoryInfo: integer
-// body_size: 18
-// callers (0): (none)
-// callees (1): FUN_008921b4
-// ====================================================================== //
+// --- GetProcessMemoryInfo  @006116c0  body=18  c=0/1 ---
+//   callees: FUN_008921b4
 
 
 /* DWS-native: function GetProcessMemoryInfo: integer */
@@ -8435,14 +7041,8 @@ int __stdcall GetProcessMemoryInfo(void)
 }
 
 
-// ====================================================================== //
-// addr:      0069a6c0
-// name:      GetProgressMaxDisabled
-// signature: DWS-native: function GetProgressMaxDisabled: Boolean
-// body_size: 17
-// callers (0): (none)
-// callees (2): GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- GetProgressMaxDisabled  @0069a6c0  body=17  c=0/2 ---
+//   callees: GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: function GetProgressMaxDisabled: Boolean */
@@ -8458,14 +7058,8 @@ bool __stdcall GetProgressMaxDisabled(void)
 }
 
 
-// ====================================================================== //
-// addr:      0069a688
-// name:      GetProgressPlayersPerformance
-// signature: DWS-native: function GetProgressPlayersPerformance: Float
-// body_size: 26
-// callers (0): (none)
-// callees (2): GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- GetProgressPlayersPerformance  @0069a688  body=26  c=0/2 ---
+//   callees: GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: function GetProgressPlayersPerformance: Float */
@@ -8481,14 +7075,8 @@ float __stdcall GetProgressPlayersPerformance(void)
 }
 
 
-// ====================================================================== //
-// addr:      0069a658
-// name:      GetProgressPlayersPriority
-// signature: DWS-native: function GetProgressPlayersPriority: Integer
-// body_size: 19
-// callers (0): (none)
-// callees (3): FUN_0078fad4, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- GetProgressPlayersPriority  @0069a658  body=19  c=0/3 ---
+//   callees: FUN_0078fad4, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: function GetProgressPlayersPriority: Integer */
@@ -8505,14 +7093,8 @@ int __stdcall GetProgressPlayersPriority(void)
 }
 
 
-// ====================================================================== //
-// addr:      0069a62c
-// name:      GetProgressPlayersThread
-// signature: DWS-native: function GetProgressPlayersThread: Boolean
-// body_size: 16
-// callers (0): (none)
-// callees (3): FUN_0078fac8, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- GetProgressPlayersThread  @0069a62c  body=16  c=0/3 ---
+//   callees: FUN_0078fac8, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: function GetProgressPlayersThread: Boolean */
@@ -8529,14 +7111,8 @@ bool __stdcall GetProgressPlayersThread(void)
 }
 
 
-// ====================================================================== //
-// addr:      006acca8
-// name:      GetProgressingPauseMode
-// signature: DWS-native: function GetProgressingPauseMode:Boolean
-// body_size: 14
-// callers (0): (none)
-// callees (2): FUN_007175c0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetProgressingPauseMode  @006acca8  body=14  c=0/2 ---
+//   callees: FUN_007175c0, GetDMScriptRoot
 
 
 /* DWS-native: function GetProgressingPauseMode:Boolean */
@@ -8553,14 +7129,8 @@ bool __stdcall GetProgressingPauseMode(void)
 }
 
 
-// ====================================================================== //
-// addr:      006aa624
-// name:      GetRaceNameByIndex
-// signature: DWS-native: function GetRaceNameByIndex(index: Integer): String
-// body_size: 60
-// callers (0): (none)
-// callees (5): FUN_00405400, FUN_00405454, FUN_00572ddc, FUN_00710068, GetDMScriptRoot
-// ====================================================================== //
+// --- GetRaceNameByIndex  @006aa624  body=60  c=0/5 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_00572ddc, FUN_00710068, GetDMScriptRoot
 
 
 /* DWS-native: function GetRaceNameByIndex(index: Integer): String */
@@ -8586,14 +7156,8 @@ char * __stdcall GetRaceNameByIndex(int index)
 }
 
 
-// ====================================================================== //
-// addr:      006aa6cc
-// name:      GetRadiusBoxOfObjectByIndex
-// signature: DWS-native: function GetRadiusBoxOfObjectByIndex(const racename: String; index: Integer): Float
-// body_size: 239
-// callers (0): (none)
-// callees (7): FUN_004a6d7c, FUN_00572adc, FUN_00572df0, FUN_00573a00, FUN_00573ad8, FUN_00710068, GetDMScriptRoot
-// ====================================================================== //
+// --- GetRadiusBoxOfObjectByIndex  @006aa6cc  body=239  c=0/7 ---
+//   callees: FUN_004a6d7c, FUN_00572adc, FUN_00572df0, FUN_00573a00, FUN_00573ad8, FUN_00710068, GetDMScriptRoot
 
 
 /* DWS-native: function GetRadiusBoxOfObjectByIndex(const racename: String; index: Integer): Float
@@ -8647,14 +7211,8 @@ float __stdcall GetRadiusBoxOfObjectByIndex(char *racename,int index)
 }
 
 
-// ====================================================================== //
-// addr:      006aaed8
-// name:      GetRayCastIntersectGameObject
-// signature: DWS-native: function GetRayCastIntersectGameObject(start_x, start_y, start_z: Float; end_x, end_y, end_z: Float; var int_x, int_y, int_z: Float): Integer
-// body_size: 166
-// callers (0): (none)
-// callees (2): FUN_0073fa38, GetDMScriptRoot
-// ====================================================================== //
+// --- GetRayCastIntersectGameObject  @006aaed8  body=166  c=0/2 ---
+//   callees: FUN_0073fa38, GetDMScriptRoot
 
 
 /* DWS-native: function GetRayCastIntersectGameObject(start_x, start_y, start_z: Float; end_x,
@@ -8715,14 +7273,8 @@ GetRayCastIntersectGameObject
 }
 
 
-// ====================================================================== //
-// addr:      006aadd4
-// name:      GetRayCastIntersectGameObjectFromMouseRay
-// signature: DWS-native: function GetRayCastIntersectGameObjectFromMouseRay(): Integer
-// body_size: 257
-// callers (0): (none)
-// callees (9): FUN_004a215c, FUN_004a27a4, FUN_004ca428, FUN_004d1b94, FUN_00510528, FUN_0057c968, FUN_00710280, FUN_0073fa38, ... +1 more
-// ====================================================================== //
+// --- GetRayCastIntersectGameObjectFromMouseRay  @006aadd4  body=257  c=0/9 ---
+//   callees: FUN_004a215c, FUN_004a27a4, FUN_004ca428, FUN_004d1b94, FUN_00510528, FUN_0057c968, FUN_00710280, FUN_0073fa38, ... +1 more
 
 
 /* DWS-native: function GetRayCastIntersectGameObjectFromMouseRay(): Integer */
@@ -8788,14 +7340,8 @@ int __stdcall GetRayCastIntersectGameObjectFromMouseRay(void)
 }
 
 
-// ====================================================================== //
-// addr:      006ac864
-// name:      GetRealTime
-// signature: DWS-native: function GetRealTime(): Float
-// body_size: 15
-// callers (0): (none)
-// callees (1): FUN_0040eff4
-// ====================================================================== //
+// --- GetRealTime  @006ac864  body=15  c=0/1 ---
+//   callees: FUN_0040eff4
 
 
 /* DWS-native: function GetRealTime(): Float */
@@ -8810,14 +7356,8 @@ float __stdcall GetRealTime(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067682c
-// name:      GetRegisterGUIShortcut
-// signature: DWS-native: function GetRegisterGUIShortcut(const name: String): String
-// body_size: 68
-// callers (0): (none)
-// callees (4): FUN_00405454, FUN_00710248, FUN_00770440, GetDMScriptRoot
-// ====================================================================== //
+// --- GetRegisterGUIShortcut  @0067682c  body=68  c=0/4 ---
+//   callees: FUN_00405454, FUN_00710248, FUN_00770440, GetDMScriptRoot
 
 
 /* DWS-native: function GetRegisterGUIShortcut(const name: String): String */
@@ -8843,14 +7383,8 @@ char * __stdcall GetRegisterGUIShortcut(char *name)
 }
 
 
-// ====================================================================== //
-// addr:      006b2284
-// name:      GetRiverMapValue
-// signature: DWS-native: function GetRiverMapValue(const i, j: Integer): Boolean
-// body_size: 105
-// callers (0): (none)
-// callees (2): FUN_0071b8dc, GetDMScriptRoot
-// ====================================================================== //
+// --- GetRiverMapValue  @006b2284  body=105  c=0/2 ---
+//   callees: FUN_0071b8dc, GetDMScriptRoot
 
 
 /* DWS-native: function GetRiverMapValue(const i, j: Integer): Boolean */
@@ -8874,14 +7408,8 @@ bool __stdcall GetRiverMapValue(int i,int j)
 }
 
 
-// ====================================================================== //
-// addr:      006afb48
-// name:      GetSSAOEnable
-// signature: DWS-native: function GetSSAOEnable(): Boolean
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetSSAOEnable  @006afb48  body=34  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: function GetSSAOEnable(): Boolean */
@@ -8901,14 +7429,8 @@ bool __stdcall GetSSAOEnable(void)
 }
 
 
-// ====================================================================== //
-// addr:      006ac874
-// name:      GetSeasonType
-// signature: DWS-native: function GetSeasonType(): Integer
-// body_size: 39
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- GetSeasonType  @006ac874  body=39  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function GetSeasonType(): Integer */
@@ -8927,14 +7449,8 @@ int __stdcall GetSeasonType(void)
 }
 
 
-// ====================================================================== //
-// addr:      006a91b8
-// name:      GetSecond
-// signature: DWS-native: function GetSecond(): Integer
-// body_size: 36
-// callers (0): (none)
-// callees (3): FUN_00705db4, FUN_00872ef8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetSecond  @006a91b8  body=36  c=0/3 ---
+//   callees: FUN_00705db4, FUN_00872ef8, GetDMScriptRoot
 
 
 /* DWS-native: function GetSecond(): Integer */
@@ -8957,14 +7473,8 @@ int __stdcall GetSecond(void)
 }
 
 
-// ====================================================================== //
-// addr:      0060355c
-// name:      GetSkyDomeActive
-// signature: DWS-native: function GetSkyDomeActive(): Boolean
-// body_size: 46
-// callers (0): (none)
-// callees (2): FUN_00705e08, GetDMScriptRoot
-// ====================================================================== //
+// --- GetSkyDomeActive  @0060355c  body=46  c=0/2 ---
+//   callees: FUN_00705e08, GetDMScriptRoot
 
 
 /* DWS-native: function GetSkyDomeActive(): Boolean */
@@ -8986,14 +7496,8 @@ bool __stdcall GetSkyDomeActive(void)
 }
 
 
-// ====================================================================== //
-// addr:      006034f8
-// name:      GetSkyDomeVisible
-// signature: DWS-native: function GetSkyDomeVisible(): Boolean
-// body_size: 46
-// callers (0): (none)
-// callees (2): FUN_00705e08, GetDMScriptRoot
-// ====================================================================== //
+// --- GetSkyDomeVisible  @006034f8  body=46  c=0/2 ---
+//   callees: FUN_00705e08, GetDMScriptRoot
 
 
 /* DWS-native: function GetSkyDomeVisible(): Boolean */
@@ -9015,14 +7519,8 @@ bool __stdcall GetSkyDomeVisible(void)
 }
 
 
-// ====================================================================== //
-// addr:      006c5554
-// name:      GetStreamSizeTypeBase
-// signature: DWS-native: function GetStreamSizeTypeBase(const typ, addr: Pointer; const nam: String; const sm: Integer; useproc: boolean): Integer
-// body_size: 35
-// callers (0): (none)
-// callees (2): FUN_0070b220, GetDMScriptRoot
-// ====================================================================== //
+// --- GetStreamSizeTypeBase  @006c5554  body=35  c=0/2 ---
+//   callees: FUN_0070b220, GetDMScriptRoot
 
 
 /* DWS-native: function GetStreamSizeTypeBase(const typ, addr: Pointer; const nam: String; const sm:
@@ -9042,14 +7540,7 @@ int __stdcall GetStreamSizeTypeBase(undefined *typ,undefined *addr,char *nam,int
 }
 
 
-// ====================================================================== //
-// addr:      00611258
-// name:      GetSystemDEPPolicy
-// signature: DWS-native: function GetSystemDEPPolicy: integer
-// body_size: 8
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetSystemDEPPolicy  @00611258  body=8  c=0/0 ---
 
 
 /* DWS-native: function GetSystemDEPPolicy: integer */
@@ -9061,14 +7552,8 @@ int __stdcall GetSystemDEPPolicy(void)
 }
 
 
-// ====================================================================== //
-// addr:      006c545c
-// name:      GetTagObjectByStateMachine
-// signature: DWS-native: function GetTagObjectByStateMachine(const smhnd: Integer): Integer
-// body_size: 31
-// callers (0): (none)
-// callees (2): FUN_00706000, GetDMScriptRoot
-// ====================================================================== //
+// --- GetTagObjectByStateMachine  @006c545c  body=31  c=0/2 ---
+//   callees: FUN_00706000, GetDMScriptRoot
 
 
 /* DWS-native: function GetTagObjectByStateMachine(const smhnd: Integer): Integer */
@@ -9091,14 +7576,8 @@ int __stdcall GetTagObjectByStateMachine(int smhnd)
 }
 
 
-// ====================================================================== //
-// addr:      006afc8c
-// name:      GetTextureFilteringQuality
-// signature: DWS-native: function GetTextureFilteringQuality: String
-// body_size: 75
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_0057d3a0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetTextureFilteringQuality  @006afc8c  body=75  c=0/3 ---
+//   callees: FUN_00405454, FUN_0057d3a0, GetDMScriptRoot
 
 
 /* DWS-native: function GetTextureFilteringQuality: String */
@@ -9125,14 +7604,8 @@ char * __stdcall GetTextureFilteringQuality(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b1d0c
-// name:      GetTileIndex
-// signature: DWS-native: function GetTileIndex(const i, j: Integer): Integer
-// body_size: 66
-// callers (0): (none)
-// callees (3): FUN_007101f8, FUN_0082ec5c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetTileIndex  @006b1d0c  body=66  c=0/3 ---
+//   callees: FUN_007101f8, FUN_0082ec5c, GetDMScriptRoot
 
 
 /* DWS-native: function GetTileIndex(const i, j: Integer): Integer */
@@ -9160,14 +7633,8 @@ int __stdcall GetTileIndex(int i,int j)
 }
 
 
-// ====================================================================== //
-// addr:      006b1d84
-// name:      GetTileName
-// signature: DWS-native: function GetTileName(const i, j: Integer): String
-// body_size: 113
-// callers (0): (none)
-// callees (7): FUN_00405400, FUN_00405454, FUN_00576e34, FUN_007101f8, FUN_0082e2f4, FUN_0082ec5c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetTileName  @006b1d84  body=113  c=0/7 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_00576e34, FUN_007101f8, FUN_0082e2f4, FUN_0082ec5c, GetDMScriptRoot
 
 
 /* DWS-native: function GetTileName(const i, j: Integer): String */
@@ -9200,14 +7667,8 @@ char * __stdcall GetTileName(int i,int j)
 }
 
 
-// ====================================================================== //
-// addr:      006ac638
-// name:      GetTimeSpeedFactor
-// signature: DWS-native: function GetTimeSpeedFactor(): Float
-// body_size: 34
-// callers (0): (none)
-// callees (3): FUN_00710228, FUN_00872e90, GetDMScriptRoot
-// ====================================================================== //
+// --- GetTimeSpeedFactor  @006ac638  body=34  c=0/3 ---
+//   callees: FUN_00710228, FUN_00872e90, GetDMScriptRoot
 
 
 /* DWS-native: function GetTimeSpeedFactor(): Float */
@@ -9225,14 +7686,8 @@ float __stdcall GetTimeSpeedFactor(void)
 }
 
 
-// ====================================================================== //
-// addr:      006ac778
-// name:      GetTotalTime
-// signature: DWS-native: function GetTotalTime(): Float
-// body_size: 122
-// callers (0): (none)
-// callees (3): FUN_00872ce4, FUN_00872e1c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetTotalTime  @006ac778  body=122  c=0/3 ---
+//   callees: FUN_00872ce4, FUN_00872e1c, GetDMScriptRoot
 
 
 /* DWS-native: function GetTotalTime(): Float */
@@ -9263,14 +7718,8 @@ float __stdcall GetTotalTime(void)
 }
 
 
-// ====================================================================== //
-// addr:      0060fa4c
-// name:      GetTriangleArea
-// signature: DWS-native: function GetTriangleArea(const x0, y0, x1, y1, x2, y2: Float): Float
-// body_size: 81
-// callers (0): (none)
-// callees (2): FUN_004a2144, FUN_004a6d20
-// ====================================================================== //
+// --- GetTriangleArea  @0060fa4c  body=81  c=0/2 ---
+//   callees: FUN_004a2144, FUN_004a6d20
 
 
 /* DWS-native: function GetTriangleArea(const x0, y0, x1, y1, x2, y2: Float): Float */
@@ -9293,14 +7742,8 @@ float __stdcall GetTriangleArea(float x0,float y0,float x1,float y1,float x2,flo
 }
 
 
-// ====================================================================== //
-// addr:      0060f998
-// name:      GetTriangleCircleCenter
-// signature: DWS-native: function GetTriangleCircleCenter(const x1, y1, x2, y2, x3, y3: Float; var xc, yc: Float): Boolean
-// body_size: 36
-// callers (0): (none)
-// callees (1): FUN_00510c60
-// ====================================================================== //
+// --- GetTriangleCircleCenter  @0060f998  body=36  c=0/1 ---
+//   callees: FUN_00510c60
 
 
 /* DWS-native: function GetTriangleCircleCenter(const x1, y1, x2, y2, x3, y3: Float; var xc, yc:
@@ -9318,14 +7761,8 @@ GetTriangleCircleCenter(float x1,float y1,float x2,float y2,float x3,float y3,fl
 }
 
 
-// ====================================================================== //
-// addr:      0060f9bc
-// name:      GetTriangleCircleCenterTouchSides
-// signature: DWS-native: function GetTriangleCircleCenterTouchSides(const x1, y1, x2, y2, x3, y3: Float; var xc, yc: Float): Boolean
-// body_size: 36
-// callers (0): (none)
-// callees (1): FUN_00510d6c
-// ====================================================================== //
+// --- GetTriangleCircleCenterTouchSides  @0060f9bc  body=36  c=0/1 ---
+//   callees: FUN_00510d6c
 
 
 /* DWS-native: function GetTriangleCircleCenterTouchSides(const x1, y1, x2, y2, x3, y3: Float; var
@@ -9344,14 +7781,8 @@ GetTriangleCircleCenterTouchSides
 }
 
 
-// ====================================================================== //
-// addr:      006c5510
-// name:      GetTypeBaseByTypeName
-// signature: DWS-native: function GetTypeBaseByTypeName(const typnam: String; const findinserialtypes: Boolean): Pointer
-// body_size: 65
-// callers (0): (none)
-// callees (2): FUN_0051fcb0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetTypeBaseByTypeName  @006c5510  body=65  c=0/2 ---
+//   callees: FUN_0051fcb0, GetDMScriptRoot
 
 
 /* DWS-native: function GetTypeBaseByTypeName(const typnam: String; const findinserialtypes:
@@ -9382,14 +7813,8 @@ undefined * __stdcall GetTypeBaseByTypeName(char *typnam,bool findinserialtypes)
 }
 
 
-// ====================================================================== //
-// addr:      006c54e8
-// name:      GetTypeNameByTypeBase
-// signature: DWS-native: function GetTypeNameByTypeBase(const typ: Pointer): String
-// body_size: 40
-// callers (0): (none)
-// callees (2): FUN_00405400, FUN_00405454
-// ====================================================================== //
+// --- GetTypeNameByTypeBase  @006c54e8  body=40  c=0/2 ---
+//   callees: FUN_00405400, FUN_00405454
 
 
 /* DWS-native: function GetTypeNameByTypeBase(const typ: Pointer): String */
@@ -9410,14 +7835,8 @@ char * __stdcall GetTypeNameByTypeBase(undefined *typ)
 }
 
 
-// ====================================================================== //
-// addr:      006aa994
-// name:      GetUseableMaterialNameOfObjectByIndex
-// signature: DWS-native: function GetUseableMaterialNameOfObjectByIndex(const racename: String; index: Integer; indexmesh: Integer; indexmaterial: Integer): String
-// body_size: 178
-// callers (0): (none)
-// callees (8): FUN_00405400, FUN_00572adc, FUN_00572df0, FUN_00573ad8, FUN_00710068, FUN_0083e724, FUN_0083f060, GetDMScriptRoot
-// ====================================================================== //
+// --- GetUseableMaterialNameOfObjectByIndex  @006aa994  body=178  c=0/8 ---
+//   callees: FUN_00405400, FUN_00572adc, FUN_00572df0, FUN_00573ad8, FUN_00710068, FUN_0083e724, FUN_0083f060, GetDMScriptRoot
 
 
 /* DWS-native: function GetUseableMaterialNameOfObjectByIndex(const racename: String; index:
@@ -9467,14 +7886,8 @@ GetUseableMaterialNameOfObjectByIndex(char *racename,int index,int indexmesh,int
 }
 
 
-// ====================================================================== //
-// addr:      006afd58
-// name:      GetVSyncMode
-// signature: DWS-native: function GetVSyncMode: String
-// body_size: 76
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_0057c9ec, GetDMScriptRoot
-// ====================================================================== //
+// --- GetVSyncMode  @006afd58  body=76  c=0/3 ---
+//   callees: FUN_00405454, FUN_0057c9ec, GetDMScriptRoot
 
 
 /* DWS-native: function GetVSyncMode: String */
@@ -9501,14 +7914,8 @@ char * __stdcall GetVSyncMode(void)
 }
 
 
-// ====================================================================== //
-// addr:      006c3234
-// name:      GetValidGameObjectHandle
-// signature: DWS-native: function GetValidGameObjectHandle(gohandle: Integer): Boolean
-// body_size: 30
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetValidGameObjectHandle  @006c3234  body=30  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetValidGameObjectHandle(gohandle: Integer): Boolean */
@@ -9525,14 +7932,8 @@ bool __stdcall GetValidGameObjectHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      006c3288
-// name:      GetValueByIndex
-// signature: DWS-native: function GetValueByIndex(index: Integer): String
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_00864210, GetDMScriptRoot
-// ====================================================================== //
+// --- GetValueByIndex  @006c3288  body=26  c=0/2 ---
+//   callees: FUN_00864210, GetDMScriptRoot
 
 
 /* DWS-native: function GetValueByIndex(index: Integer): String */
@@ -9550,14 +7951,8 @@ char * __stdcall GetValueByIndex(int index)
 }
 
 
-// ====================================================================== //
-// addr:      006c318c
-// name:      GetValueByName
-// signature: DWS-native: function GetValueByName(const name: String): String
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_00863fb4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetValueByName  @006c318c  body=26  c=0/2 ---
+//   callees: FUN_00863fb4, GetDMScriptRoot
 
 
 /* DWS-native: function GetValueByName(const name: String): String */
@@ -9575,14 +7970,8 @@ char * __stdcall GetValueByName(char *name)
 }
 
 
-// ====================================================================== //
-// addr:      006c39cc
-// name:      GetValueExistedByIndex
-// signature: DWS-native: function GetValueExistedByIndex(index: Integer): Boolean
-// body_size: 23
-// callers (0): (none)
-// callees (2): FUN_00864524, GetDMScriptRoot
-// ====================================================================== //
+// --- GetValueExistedByIndex  @006c39cc  body=23  c=0/2 ---
+//   callees: FUN_00864524, GetDMScriptRoot
 
 
 /* DWS-native: function GetValueExistedByIndex(index: Integer): Boolean */
@@ -9599,14 +7988,8 @@ bool __stdcall GetValueExistedByIndex(int index)
 }
 
 
-// ====================================================================== //
-// addr:      006c39e4
-// name:      GetValueExistedByName
-// signature: DWS-native: function GetValueExistedByName(const name: String): Boolean
-// body_size: 23
-// callers (0): (none)
-// callees (2): FUN_0086450c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetValueExistedByName  @006c39e4  body=23  c=0/2 ---
+//   callees: FUN_0086450c, GetDMScriptRoot
 
 
 /* DWS-native: function GetValueExistedByName(const name: String): Boolean */
@@ -9623,14 +8006,8 @@ bool __stdcall GetValueExistedByName(char *name)
 }
 
 
-// ====================================================================== //
-// addr:      006c33ec
-// name:      GetVarsCount
-// signature: DWS-native: function GetVarsCount(): Integer
-// body_size: 14
-// callers (0): (none)
-// callees (2): FUN_008644ac, GetDMScriptRoot
-// ====================================================================== //
+// --- GetVarsCount  @006c33ec  body=14  c=0/2 ---
+//   callees: FUN_008644ac, GetDMScriptRoot
 
 
 /* DWS-native: function GetVarsCount(): Integer */
@@ -9646,14 +8023,8 @@ int __stdcall GetVarsCount(void)
 }
 
 
-// ====================================================================== //
-// addr:      006aa3cc
-// name:      GetViewerHeight
-// signature: DWS-native: function GetViewerHeight(): Integer
-// body_size: 31
-// callers (0): (none)
-// callees (2): FUN_0057cdf4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetViewerHeight  @006aa3cc  body=31  c=0/2 ---
+//   callees: FUN_0057cdf4, GetDMScriptRoot
 
 
 /* DWS-native: function GetViewerHeight(): Integer */
@@ -9673,14 +8044,8 @@ int __stdcall GetViewerHeight(void)
 }
 
 
-// ====================================================================== //
-// addr:      006aa3ac
-// name:      GetViewerWidth
-// signature: DWS-native: function GetViewerWidth(): Integer
-// body_size: 31
-// callers (0): (none)
-// callees (2): FUN_0057cd90, GetDMScriptRoot
-// ====================================================================== //
+// --- GetViewerWidth  @006aa3ac  body=31  c=0/2 ---
+//   callees: FUN_0057cd90, GetDMScriptRoot
 
 
 /* DWS-native: function GetViewerWidth(): Integer */
@@ -9700,14 +8065,7 @@ int __stdcall GetViewerWidth(void)
 }
 
 
-// ====================================================================== //
-// addr:      00611270
-// name:      GetVirtualProtectFails
-// signature: DWS-native: function GetVirtualProtectFails: integer
-// body_size: 8
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetVirtualProtectFails  @00611270  body=8  c=0/0 ---
 
 
 /* DWS-native: function GetVirtualProtectFails: integer */
@@ -9719,14 +8077,8 @@ int __stdcall GetVirtualProtectFails(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b3884
-// name:      GetVisibilityCulling
-// signature: DWS-native: function GetVisibilityCulling: Boolean
-// body_size: 24
-// callers (0): (none)
-// callees (2): FUN_00710238, GetDMScriptRoot
-// ====================================================================== //
+// --- GetVisibilityCulling  @006b3884  body=24  c=0/2 ---
+//   callees: FUN_00710238, GetDMScriptRoot
 
 
 /* DWS-native: function GetVisibilityCulling: Boolean */
@@ -9742,14 +8094,8 @@ bool __stdcall GetVisibilityCulling(void)
 }
 
 
-// ====================================================================== //
-// addr:      006aaa48
-// name:      GetVisibleAtDesignTimeOfObjectByIndex
-// signature: DWS-native: function GetVisibleAtDesignTimeOfObjectByIndex(const racename: String; index: Integer): Boolean
-// body_size: 95
-// callers (0): (none)
-// callees (5): FUN_00572adc, FUN_00572df0, FUN_00573ad8, FUN_00710068, GetDMScriptRoot
-// ====================================================================== //
+// --- GetVisibleAtDesignTimeOfObjectByIndex  @006aaa48  body=95  c=0/5 ---
+//   callees: FUN_00572adc, FUN_00572df0, FUN_00573ad8, FUN_00710068, GetDMScriptRoot
 
 
 /* DWS-native: function GetVisibleAtDesignTimeOfObjectByIndex(const racename: String; index:
@@ -9787,14 +8133,8 @@ bool __stdcall GetVisibleAtDesignTimeOfObjectByIndex(char *racename,int index)
 }
 
 
-// ====================================================================== //
-// addr:      00655450
-// name:      GetWallCollidedCount
-// signature: DWS-native: function GetWallCollidedCount(gohandle: Integer): Integer
-// body_size: 132
-// callers (0): (none)
-// callees (6): FUN_00405400, FUN_00706090, FUN_00747558, FUN_007481e0, FUN_007c7d48, GetDMScriptRoot
-// ====================================================================== //
+// --- GetWallCollidedCount  @00655450  body=132  c=0/6 ---
+//   callees: FUN_00405400, FUN_00706090, FUN_00747558, FUN_007481e0, FUN_007c7d48, GetDMScriptRoot
 
 
 /* DWS-native: function GetWallCollidedCount(gohandle: Integer): Integer */
@@ -9838,14 +8178,8 @@ int __stdcall GetWallCollidedCount(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      006b2484
-// name:      GetWallCount
-// signature: DWS-native: function GetWallCount: Integer
-// body_size: 36
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- GetWallCount  @006b2484  body=36  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function GetWallCount: Integer */
@@ -9865,14 +8199,8 @@ int __stdcall GetWallCount(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b24a8
-// name:      GetWallExtentsByIndex
-// signature: DWS-native: function GetWallExtentsByIndex(wallindex: Integer; var leftx, leftz, rightx, rightz: Float): Boolean
-// body_size: 202
-// callers (0): (none)
-// callees (3): FUN_004a6b30, FUN_0089df30, GetDMScriptRoot
-// ====================================================================== //
+// --- GetWallExtentsByIndex  @006b24a8  body=202  c=0/3 ---
+//   callees: FUN_004a6b30, FUN_0089df30, GetDMScriptRoot
 
 
 /* DWS-native: function GetWallExtentsByIndex(wallindex: Integer; var leftx, leftz, rightx, rightz:
@@ -9913,14 +8241,8 @@ GetWallExtentsByIndex(int wallindex,float *leftx,float leftz,float rightx,float 
 }
 
 
-// ====================================================================== //
-// addr:      006554e4
-// name:      GetWallMaxCollidedCount
-// signature: DWS-native: function GetWallMaxCollidedCount(gohandle: Integer): Integer
-// body_size: 150
-// callers (0): (none)
-// callees (8): FUN_00405400, FUN_00706090, FUN_00747558, FUN_007481e0, FUN_0074b05c, FUN_0074b068, FUN_007c7d48, GetDMScriptRoot
-// ====================================================================== //
+// --- GetWallMaxCollidedCount  @006554e4  body=150  c=0/8 ---
+//   callees: FUN_00405400, FUN_00706090, FUN_00747558, FUN_007481e0, FUN_0074b05c, FUN_0074b068, FUN_007c7d48, GetDMScriptRoot
 
 
 /* DWS-native: function GetWallMaxCollidedCount(gohandle: Integer): Integer */
@@ -9968,14 +8290,8 @@ int __stdcall GetWallMaxCollidedCount(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      006b25e0
-// name:      GetWallNearestPoint
-// signature: DWS-native: procedure GetWallNearestPoint(const posx, posy: Float; var resx, resy: Float)
-// body_size: 213
-// callers (0): (none)
-// callees (5): FUN_004a2144, FUN_004a3910, FUN_004a5a20, FUN_0089df30, GetDMScriptRoot
-// ====================================================================== //
+// --- GetWallNearestPoint  @006b25e0  body=213  c=0/5 ---
+//   callees: FUN_004a2144, FUN_004a3910, FUN_004a5a20, FUN_0089df30, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetWallNearestPoint(const posx, posy: Float; var resx, resy: Float) */
@@ -10049,14 +8365,8 @@ void __stdcall GetWallNearestPoint(float posx,float posy,float *resx,float resy)
 }
 
 
-// ====================================================================== //
-// addr:      006b26b8
-// name:      GetWallNearestPointAndIndex
-// signature: DWS-native: procedure GetWallNearestPointAndIndex(const posx, posy: Float; var resx, resy: Float; var index: Integer)
-// body_size: 231
-// callers (0): (none)
-// callees (5): FUN_004a2144, FUN_004a3910, FUN_004a5a20, FUN_0089df30, GetDMScriptRoot
-// ====================================================================== //
+// --- GetWallNearestPointAndIndex  @006b26b8  body=231  c=0/5 ---
+//   callees: FUN_004a2144, FUN_004a3910, FUN_004a5a20, FUN_0089df30, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetWallNearestPointAndIndex(const posx, posy: Float; var resx, resy: Float;
@@ -10133,14 +8443,8 @@ void __stdcall GetWallNearestPointAndIndex(float posx,float posy,float *resx,flo
 }
 
 
-// ====================================================================== //
-// addr:      006109b4
-// name:      GetWin32VideoControllerInfo
-// signature: DWS-native: procedure GetWin32VideoControllerInfo(const parser: integer)
-// body_size: 972
-// callers (0): (none)
-// callees (12): CoInitialize, CoUninitialize, FUN_00407660, FUN_00419b08, FUN_0041d16c, FUN_0041de58, FUN_0041e294, FUN_0041e37c, ... +4 more
-// ====================================================================== //
+// --- GetWin32VideoControllerInfo  @006109b4  body=972  c=0/12 ---
+//   callees: CoInitialize, CoUninitialize, FUN_00407660, FUN_00419b08, FUN_0041d16c, FUN_0041de58, FUN_0041e294, FUN_0041e37c, ... +4 more
 
 
 /* DWS-native: procedure GetWin32VideoControllerInfo(const parser: integer) */
@@ -10371,14 +8675,8 @@ void __stdcall GetWin32VideoControllerInfo(int parser)
 }
 
 
-// ====================================================================== //
-// addr:      00611704
-// name:      GetWindowMonitorDPI
-// signature: DWS-native: function GetWindowMonitorDPI: integer
-// body_size: 22
-// callers (0): (none)
-// callees (3): FUN_0057c5b4, FUN_00607f10, GetDMScriptRoot
-// ====================================================================== //
+// --- GetWindowMonitorDPI  @00611704  body=22  c=0/3 ---
+//   callees: FUN_0057c5b4, FUN_00607f10, GetDMScriptRoot
 
 
 /* DWS-native: function GetWindowMonitorDPI: integer */
@@ -10395,14 +8693,8 @@ int __stdcall GetWindowMonitorDPI(void)
 }
 
 
-// ====================================================================== //
-// addr:      006a903c
-// name:      GetYear
-// signature: DWS-native: function GetYear(): Integer
-// body_size: 36
-// callers (0): (none)
-// callees (3): FUN_00705db4, FUN_00872ebc, GetDMScriptRoot
-// ====================================================================== //
+// --- GetYear  @006a903c  body=36  c=0/3 ---
+//   callees: FUN_00705db4, FUN_00872ebc, GetDMScriptRoot
 
 
 /* DWS-native: function GetYear(): Integer */
@@ -10425,14 +8717,8 @@ int __stdcall GetYear(void)
 }
 
 
-// ====================================================================== //
-// addr:      00686690
-// name:      HTTPGetData
-// signature: DWS-native: function HTTPGetData(const url: string; const conntimeout, recvtimeout, sendtimeout, maxfilesize: integer): string
-// body_size: 63
-// callers (0): (none)
-// callees (1): FUN_0067e180
-// ====================================================================== //
+// --- HTTPGetData  @00686690  body=63  c=0/1 ---
+//   callees: FUN_0067e180
 
 
 /* DWS-native: function HTTPGetData(const url: string; const conntimeout, recvtimeout, sendtimeout,
@@ -10457,14 +8743,8 @@ HTTPGetData(char *url,int conntimeout,int recvtimeout,int sendtimeout,int maxfil
 }
 
 
-// ====================================================================== //
-// addr:      006866dc
-// name:      HTTPGetPars
-// signature: DWS-native: procedure HTTPGetPars(parser: Integer; const url: string; const conntimeout, recvtimeout, sendtimeout, maxfilesize: integer)
-// body_size: 135
-// callers (0): (none)
-// callees (4): FUN_00404574, FUN_0042861c, FUN_0067e180, FUN_008983a4
-// ====================================================================== //
+// --- HTTPGetPars  @006866dc  body=135  c=0/4 ---
+//   callees: FUN_00404574, FUN_0042861c, FUN_0067e180, FUN_008983a4
 
 
 /* DWS-native: procedure HTTPGetPars(parser: Integer; const url: string; const conntimeout,
@@ -10520,14 +8800,8 @@ HTTPGetPars(int parser,char *url,int conntimeout,int recvtimeout,int sendtimeout
 }
 
 
-// ====================================================================== //
-// addr:      006af9c0
-// name:      ImportCameras
-// signature: DWS-native: procedure ImportCameras(const filename: String; clear: Boolean)
-// body_size: 79
-// callers (0): (none)
-// callees (5): FUN_00404574, FUN_004c32fc, FUN_00710270, FUN_007aa8ac, GetDMScriptRoot
-// ====================================================================== //
+// --- ImportCameras  @006af9c0  body=79  c=0/5 ---
+//   callees: FUN_00404574, FUN_004c32fc, FUN_00710270, FUN_007aa8ac, GetDMScriptRoot
 
 
 /* DWS-native: procedure ImportCameras(const filename: String; clear: Boolean) */
@@ -10562,14 +8836,8 @@ void __stdcall ImportCameras(char *filename,bool clear)
 }
 
 
-// ====================================================================== //
-// addr:      006ae9e4
-// name:      ImportSnapShotToCurrentMap
-// signature: DWS-native: procedure ImportSnapShotToCurrentMap(const sfile: String)
-// body_size: 72
-// callers (0): (none)
-// callees (2): FUN_004c3618, GetDMScriptRoot
-// ====================================================================== //
+// --- ImportSnapShotToCurrentMap  @006ae9e4  body=72  c=0/2 ---
+//   callees: FUN_004c3618, GetDMScriptRoot
 
 
 /* DWS-native: procedure ImportSnapShotToCurrentMap(const sfile: String) */
@@ -10600,14 +8868,8 @@ void __stdcall ImportSnapShotToCurrentMap(char *sfile)
 }
 
 
-// ====================================================================== //
-// addr:      006afa78
-// name:      ImportTextCameras
-// signature: DWS-native: procedure ImportTextCameras(const filename: String; clear: Boolean)
-// body_size: 55
-// callers (0): (none)
-// callees (3): FUN_00710270, FUN_007aa9d0, GetDMScriptRoot
-// ====================================================================== //
+// --- ImportTextCameras  @006afa78  body=55  c=0/3 ---
+//   callees: FUN_00710270, FUN_007aa9d0, GetDMScriptRoot
 
 
 /* DWS-native: procedure ImportTextCameras(const filename: String; clear: Boolean) */
@@ -10634,14 +8896,7 @@ void __stdcall ImportTextCameras(char *filename,bool clear)
 }
 
 
-// ====================================================================== //
-// addr:      0060e2b4
-// name:      Inc
-// signature: DWS-native: procedure Inc(var a: Integer; b: Integer)
-// body_size: 15
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- Inc  @0060e2b4  body=15  c=0/0 ---
 
 
 /* DWS-native: procedure Inc(var a: Integer; b: Integer) */
@@ -10654,14 +8909,8 @@ void __stdcall Inc(int *a,int b)
 }
 
 
-// ====================================================================== //
-// addr:      006ae81c
-// name:      IndexOfLocaleTableList
-// signature: DWS-native: function IndexOfLocaleTableList(const id: String): Integer
-// body_size: 32
-// callers (0): (none)
-// callees (2): FUN_005de0d0, GetDMScriptRoot
-// ====================================================================== //
+// --- IndexOfLocaleTableList  @006ae81c  body=32  c=0/2 ---
+//   callees: FUN_005de0d0, GetDMScriptRoot
 
 
 /* DWS-native: function IndexOfLocaleTableList(const id: String): Integer */
@@ -10677,14 +8926,8 @@ int __stdcall IndexOfLocaleTableList(char *id)
 }
 
 
-// ====================================================================== //
-// addr:      006ae83c
-// name:      IndexOfLocaleTableListByFile
-// signature: DWS-native: function IndexOfLocaleTableListByFile(const filename: String): Integer
-// body_size: 32
-// callers (0): (none)
-// callees (2): FUN_005de124, GetDMScriptRoot
-// ====================================================================== //
+// --- IndexOfLocaleTableListByFile  @006ae83c  body=32  c=0/2 ---
+//   callees: FUN_005de124, GetDMScriptRoot
 
 
 /* DWS-native: function IndexOfLocaleTableListByFile(const filename: String): Integer */
@@ -10700,14 +8943,8 @@ int __stdcall IndexOfLocaleTableListByFile(char *filename)
 }
 
 
-// ====================================================================== //
-// addr:      005ff910
-// name:      InsertCameraTrackPoint
-// signature: DWS-native: procedure InsertCameraTrackPoint(const name: String; index: Integer; targetx: Float; targety: Float; targetz: Float; eyex: Float; eyey: Float; eyez: Float)
-// body_size: 141
-// callers (0): (none)
-// callees (5): FUN_0059954c, FUN_005999b0, FUN_00705df4, FUN_00890d34, GetDMScriptRoot
-// ====================================================================== //
+// --- InsertCameraTrackPoint  @005ff910  body=141  c=0/5 ---
+//   callees: FUN_0059954c, FUN_005999b0, FUN_00705df4, FUN_00890d34, GetDMScriptRoot
 
 
 /* DWS-native: procedure InsertCameraTrackPoint(const name: String; index: Integer; targetx: Float;
@@ -10746,14 +8983,8 @@ InsertCameraTrackPoint
 }
 
 
-// ====================================================================== //
-// addr:      0060e0e0
-// name:      Int64ToStr
-// signature: DWS-native: function Int64ToStr(const n: pointer): string
-// body_size: 48
-// callers (0): (none)
-// callees (2): FUN_00405664, FUN_00406934
-// ====================================================================== //
+// --- Int64ToStr  @0060e0e0  body=48  c=0/2 ---
+//   callees: FUN_00405664, FUN_00406934
 
 
 /* DWS-native: function Int64ToStr(const n: pointer): string */
@@ -10773,14 +9004,8 @@ char * __stdcall Int64ToStr(undefined *n)
 }
 
 
-// ====================================================================== //
-// addr:      0060e140
-// name:      IntToStr
-// signature: DWS-native: function IntToStr(val: Integer): String
-// body_size: 18
-// callers (0): (none)
-// callees (1): FUN_0040c758
-// ====================================================================== //
+// --- IntToStr  @0060e140  body=18  c=0/1 ---
+//   callees: FUN_0040c758
 
 
 /* DWS-native: function IntToStr(val: Integer): String */
@@ -10796,14 +9021,7 @@ char * __stdcall IntToStr(int val)
 }
 
 
-// ====================================================================== //
-// addr:      00611250
-// name:      IsAppInDEPExceptionList
-// signature: DWS-native: function IsAppInDEPExceptionList: boolean
-// body_size: 8
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- IsAppInDEPExceptionList  @00611250  body=8  c=0/0 ---
 
 
 /* DWS-native: function IsAppInDEPExceptionList: boolean */
@@ -10815,14 +9033,8 @@ bool __stdcall IsAppInDEPExceptionList(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b1bec
-// name:      IsChildInCircle
-// signature: DWS-native: function IsChildInCircle(const centerx, centery, radius: Float; const playername, basename: String): Boolean
-// body_size: 88
-// callers (0): (none)
-// callees (4): FUN_00710238, FUN_0078f90c, FUN_00824da0, GetDMScriptRoot
-// ====================================================================== //
+// --- IsChildInCircle  @006b1bec  body=88  c=0/4 ---
+//   callees: FUN_00710238, FUN_0078f90c, FUN_00824da0, GetDMScriptRoot
 
 
 /* DWS-native: function IsChildInCircle(const centerx, centery, radius: Float; const playername,
@@ -10850,14 +9062,8 @@ IsChildInCircle(float centerx,float centery,float radius,char *playername,char *
 }
 
 
-// ====================================================================== //
-// addr:      0060f600
-// name:      IsDelimiterCharExists
-// signature: DWS-native: function IsDelimiterCharExists(const value: String; const delimiter: Char): Boolean
-// body_size: 18
-// callers (0): (none)
-// callees (1): FUN_0089af80
-// ====================================================================== //
+// --- IsDelimiterCharExists  @0060f600  body=18  c=0/1 ---
+//   callees: FUN_0089af80
 
 
 /* DWS-native: function IsDelimiterCharExists(const value: String; const delimiter: Char): Boolean
@@ -10873,14 +9079,8 @@ bool __stdcall IsDelimiterCharExists(char *value,int delimiter)
 }
 
 
-// ====================================================================== //
-// addr:      0060de40
-// name:      IsElementByHandle
-// signature: DWS-native: function IsElementByHandle(index: Integer): Boolean
-// body_size: 25
-// callers (0): (none)
-// callees (2): FUN_00706270, GetDMScriptRoot
-// ====================================================================== //
+// --- IsElementByHandle  @0060de40  body=25  c=0/2 ---
+//   callees: FUN_00706270, GetDMScriptRoot
 
 
 /* DWS-native: function IsElementByHandle(index: Integer): Boolean */
@@ -10897,14 +9097,7 @@ bool __stdcall IsElementByHandle(int index)
 }
 
 
-// ====================================================================== //
-// addr:      006b4680
-// name:      IsEngine
-// signature: DWS-native: function IsEngine: Boolean
-// body_size: 3
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- IsEngine  @006b4680  body=3  c=0/0 ---
 
 
 /* DWS-native: function IsEngine: Boolean */
@@ -10916,14 +9109,8 @@ bool __stdcall IsEngine(void)
 }
 
 
-// ====================================================================== //
-// addr:      00699fb0
-// name:      IsExistsGameObjectProperty
-// signature: DWS-native: function IsExistsGameObjectProperty(const racename: String; const basename: String): Boolean
-// body_size: 65
-// callers (0): (none)
-// callees (4): FUN_00572df0, FUN_00573f58, FUN_00710068, GetDMScriptRoot
-// ====================================================================== //
+// --- IsExistsGameObjectProperty  @00699fb0  body=65  c=0/4 ---
+//   callees: FUN_00572df0, FUN_00573f58, FUN_00710068, GetDMScriptRoot
 
 
 /* DWS-native: function IsExistsGameObjectProperty(const racename: String; const basename: String):
@@ -10954,14 +9141,9 @@ bool __stdcall IsExistsGameObjectProperty(char *racename,char *basename)
 }
 
 
-// ====================================================================== //
-// addr:      00611920
-// name:      IsFunctionExists
-// signature: DWS-native: function IsFunctionExists(const funcargsdesc: string): boolean
-// body_size: 173
-// callers (2): AddProcAddress, CreateFunction
-// callees (10): FUN_00404574, FUN_00405400, FUN_00405498, FUN_00517364, FUN_00517400, FUN_00517c98, FUN_00517db4, FUN_00519134, ... +2 more
-// ====================================================================== //
+// --- IsFunctionExists  @00611920  body=173  c=2/10 ---
+//   callees: FUN_00404574, FUN_00405400, FUN_00405498, FUN_00517364, FUN_00517400, FUN_00517c98, FUN_00517db4, FUN_00519134, ... +2 more
+//   callers: AddProcAddress, CreateFunction
 
 
 /* DWS-native: function IsFunctionExists(const funcargsdesc: string): boolean */
@@ -11010,14 +9192,7 @@ bool __stdcall IsFunctionExists(char *funcargsdesc)
 }
 
 
-// ====================================================================== //
-// addr:      0060e3ec
-// name:      IsInRange
-// signature: DWS-native: function IsInRange(const val, min, max: Float): Boolean
-// body_size: 35
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- IsInRange  @0060e3ec  body=35  c=0/0 ---
 
 
 /* DWS-native: function IsInRange(const val, min, max: Float): Boolean */
@@ -11037,14 +9212,7 @@ bool __stdcall IsInRange(float val,float min,float max)
 }
 
 
-// ====================================================================== //
-// addr:      0060e410
-// name:      IsInRangeInt
-// signature: DWS-native: function IsInRangeInt(const val, min, max: Integer): Boolean
-// body_size: 26
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- IsInRangeInt  @0060e410  body=26  c=0/0 ---
 
 
 /* DWS-native: function IsInRangeInt(const val, min, max: Integer): Boolean */
@@ -11064,14 +9232,8 @@ bool __stdcall IsInRangeInt(int val,int min,int max)
 }
 
 
-// ====================================================================== //
-// addr:      00675438
-// name:      IsKeyDown
-// signature: DWS-native: function IsKeyDown(vk: Integer): Boolean
-// body_size: 21
-// callers (0): (none)
-// callees (1): FUN_005a22a4
-// ====================================================================== //
+// --- IsKeyDown  @00675438  body=21  c=0/1 ---
+//   callees: FUN_005a22a4
 
 
 /* DWS-native: function IsKeyDown(vk: Integer): Boolean */
@@ -11086,14 +9248,8 @@ bool __stdcall IsKeyDown(int vk)
 }
 
 
-// ====================================================================== //
-// addr:      00675468
-// name:      IsKeyDownByName
-// signature: DWS-native: function IsKeyDownByName(const sname: String): Boolean
-// body_size: 28
-// callers (0): (none)
-// callees (2): FUN_005a22a4, GetKeyCodeByName
-// ====================================================================== //
+// --- IsKeyDownByName  @00675468  body=28  c=0/2 ---
+//   callees: FUN_005a22a4, GetKeyCodeByName
 
 
 /* DWS-native: function IsKeyDownByName(const sname: String): Boolean */
@@ -11110,14 +9266,8 @@ bool __stdcall IsKeyDownByName(char *sname)
 }
 
 
-// ====================================================================== //
-// addr:      006acc54
-// name:      IsPlayingCurrentScenarioImmediately
-// signature: DWS-native: function IsPlayingCurrentScenarioImmediately(): Boolean
-// body_size: 9
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- IsPlayingCurrentScenarioImmediately  @006acc54  body=9  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function IsPlayingCurrentScenarioImmediately(): Boolean */
@@ -11132,14 +9282,8 @@ bool __stdcall IsPlayingCurrentScenarioImmediately(void)
 }
 
 
-// ====================================================================== //
-// addr:      0060f9e0
-// name:      IsPointInHex
-// signature: DWS-native: function IsPointInHex(const px, py, x0, y0, x1, y1, x2, y2, x3, y3, x4, y4, x5, y5: Float): Boolean
-// body_size: 108
-// callers (0): (none)
-// callees (1): FUN_004a6ef0
-// ====================================================================== //
+// --- IsPointInHex  @0060f9e0  body=108  c=0/1 ---
+//   callees: FUN_004a6ef0
 
 
 /* DWS-native: function IsPointInHex(const px, py, x0, y0, x1, y1, x2, y2, x3, y3, x4, y4, x5, y5:
@@ -11181,14 +9325,8 @@ IsPointInHex(float px,float py,float x0,float y0,float x1,float y1,float x2,floa
 }
 
 
-// ====================================================================== //
-// addr:      006b27a0
-// name:      IsPointInsideCastle
-// signature: DWS-native: function IsPointInsideCastle(const posx, posy: Float): Boolean
-// body_size: 67
-// callers (0): (none)
-// callees (3): FUN_004a2144, FUN_0074797c, GetDMScriptRoot
-// ====================================================================== //
+// --- IsPointInsideCastle  @006b27a0  body=67  c=0/3 ---
+//   callees: FUN_004a2144, FUN_0074797c, GetDMScriptRoot
 
 
 /* DWS-native: function IsPointInsideCastle(const posx, posy: Float): Boolean */
@@ -11212,14 +9350,8 @@ bool __stdcall IsPointInsideCastle(float posx,float posy)
 }
 
 
-// ====================================================================== //
-// addr:      006ac6a0
-// name:      IsPositionInMapWorld
-// signature: DWS-native: function IsPositionInMapWorld(x: Float; y: Float; z: Float): Boolean
-// body_size: 175
-// callers (0): (none)
-// callees (2): FUN_007101f8, GetDMScriptRoot
-// ====================================================================== //
+// --- IsPositionInMapWorld  @006ac6a0  body=175  c=0/2 ---
+//   callees: FUN_007101f8, GetDMScriptRoot
 
 
 /* DWS-native: function IsPositionInMapWorld(x: Float; y: Float; z: Float): Boolean */
@@ -11258,14 +9390,8 @@ bool __stdcall IsPositionInMapWorld(float x,float y,float z)
 }
 
 
-// ====================================================================== //
-// addr:      006113a8
-// name:      IsProcessesExist
-// signature: DWS-native: function IsProcessesExist(const processes, delimiter: string; usage: integer): boolean
-// body_size: 381
-// callers (0): (none)
-// callees (11): CloseHandle, FUN_00404e00, FUN_00405400, FUN_00405498, FUN_00405670, FUN_0040bf2c, FUN_0060624c, FUN_0060626c, ... +3 more
-// ====================================================================== //
+// --- IsProcessesExist  @006113a8  body=381  c=0/11 ---
+//   callees: CloseHandle, FUN_00404e00, FUN_00405400, FUN_00405498, FUN_00405670, FUN_0040bf2c, FUN_0060624c, FUN_0060626c, ... +3 more
 
 
 /* DWS-native: function IsProcessesExist(const processes, delimiter: string; usage: integer):
@@ -11374,14 +9500,8 @@ LAB_006114bf:
 }
 
 
-// ====================================================================== //
-// addr:      006b2574
-// name:      IsSegmentWallsIntersect
-// signature: DWS-native: function IsSegmentWallsIntersect(const x0, y0, x1, y1: Float; var xres, yres: Float): Boolean
-// body_size: 106
-// callers (0): (none)
-// callees (3): FUN_004a2144, FUN_00747610, GetDMScriptRoot
-// ====================================================================== //
+// --- IsSegmentWallsIntersect  @006b2574  body=106  c=0/3 ---
+//   callees: FUN_004a2144, FUN_00747610, GetDMScriptRoot
 
 
 /* DWS-native: function IsSegmentWallsIntersect(const x0, y0, x1, y1: Float; var xres, yres: Float):
@@ -11413,14 +9533,8 @@ bool __stdcall IsSegmentWallsIntersect(float x0,float y0,float x1,float y1,float
 }
 
 
-// ====================================================================== //
-// addr:      006116f4
-// name:      IsWindows81OrLater
-// signature: DWS-native: function IsWindows81OrLater: boolean
-// body_size: 6
-// callers (0): (none)
-// callees (1): FUN_00607e84
-// ====================================================================== //
+// --- IsWindows81OrLater  @006116f4  body=6  c=0/1 ---
+//   callees: FUN_00607e84
 
 
 /* DWS-native: function IsWindows81OrLater: boolean */
@@ -11435,14 +9549,8 @@ bool __stdcall IsWindows81OrLater(void)
 }
 
 
-// ====================================================================== //
-// addr:      00675450
-// name:      KeyPressed
-// signature: DWS-native: function KeyPressed(minvkcode: Integer): Integer
-// body_size: 24
-// callers (0): (none)
-// callees (1): FUN_005a2374
-// ====================================================================== //
+// --- KeyPressed  @00675450  body=24  c=0/1 ---
+//   callees: FUN_005a2374
 
 
 /* DWS-native: function KeyPressed(minvkcode: Integer): Integer */
@@ -11457,14 +9565,8 @@ int __stdcall KeyPressed(int minvkcode)
 }
 
 
-// ====================================================================== //
-// addr:      006b4704
-// name:      LastFrameTime
-// signature: DWS-native: function LastFrameTime: Float
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_0057d0bc, GetDMScriptRoot
-// ====================================================================== //
+// --- LastFrameTime  @006b4704  body=26  c=0/2 ---
+//   callees: FUN_0057d0bc, GetDMScriptRoot
 
 
 /* DWS-native: function LastFrameTime: Float */
@@ -11481,14 +9583,8 @@ float __stdcall LastFrameTime(void)
 }
 
 
-// ====================================================================== //
-// addr:      00603b84
-// name:      LensFlareDataListClear
-// signature: DWS-native: procedure LensFlareDataListClear
-// body_size: 40
-// callers (0): (none)
-// callees (2): FUN_007e89f0, GetDMScriptRoot
-// ====================================================================== //
+// --- LensFlareDataListClear  @00603b84  body=40  c=0/2 ---
+//   callees: FUN_007e89f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure LensFlareDataListClear */
@@ -11508,14 +9604,8 @@ void __stdcall LensFlareDataListClear(void)
 }
 
 
-// ====================================================================== //
-// addr:      0060e2d4
-// name:      Lerp
-// signature: DWS-native: function Lerp(const a, b, t: Float): Float
-// body_size: 30
-// callers (0): (none)
-// callees (1): FUN_004a2b6c
-// ====================================================================== //
+// --- Lerp  @0060e2d4  body=30  c=0/1 ---
+//   callees: FUN_004a2b6c
 
 
 /* DWS-native: function Lerp(const a, b, t: Float): Float */
@@ -11530,14 +9620,7 @@ float __stdcall Lerp(float a,float b,float t)
 }
 
 
-// ====================================================================== //
-// addr:      0060e448
-// name:      Ln
-// signature: DWS-native: function Ln(const val: Float): Float
-// body_size: 25
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- Ln  @0060e448  body=25  c=0/0 ---
 
 
 /* DWS-native: function Ln(const val: Float): Float */
@@ -11551,14 +9634,8 @@ float __stdcall Ln(float val)
 }
 
 
-// ====================================================================== //
-// addr:      0067b66c
-// name:      LoadImageToMaterial
-// signature: DWS-native: function LoadImageToMaterial(const simagefile: String; const smaterial: String): Boolean
-// body_size: 118
-// callers (0): (none)
-// callees (6): FUN_00404574, FUN_00434d58, FUN_004e659c, FUN_00710248, FUN_00770a50, GetDMScriptRoot
-// ====================================================================== //
+// --- LoadImageToMaterial  @0067b66c  body=118  c=0/6 ---
+//   callees: FUN_00404574, FUN_00434d58, FUN_004e659c, FUN_00710248, FUN_00770a50, GetDMScriptRoot
 
 
 /* DWS-native: function LoadImageToMaterial(const simagefile: String; const smaterial: String):
@@ -11601,14 +9678,8 @@ bool __stdcall LoadImageToMaterial(char *simagefile,char *smaterial)
 }
 
 
-// ====================================================================== //
-// addr:      00611758
-// name:      LoadLibrary
-// signature: DWS-native: function LoadLibrary(const libname: string): integer
-// body_size: 55
-// callers (0): (none)
-// callees (2): FUN_004058c0, LoadLibraryA
-// ====================================================================== //
+// --- LoadLibrary  @00611758  body=55  c=0/2 ---
+//   callees: FUN_004058c0, LoadLibraryA
 
 
 /* DWS-native: function LoadLibrary(const libname: string): integer */
@@ -11634,14 +9705,8 @@ int __stdcall LoadLibrary(char *libname)
 }
 
 
-// ====================================================================== //
-// addr:      006b27e4
-// name:      LoadPatterns
-// signature: DWS-native: procedure LoadPatterns(const binload, objload: Boolean)
-// body_size: 46
-// callers (0): (none)
-// callees (2): FUN_0075d81c, GetDMScriptRoot
-// ====================================================================== //
+// --- LoadPatterns  @006b27e4  body=46  c=0/2 ---
+//   callees: FUN_0075d81c, GetDMScriptRoot
 
 
 /* DWS-native: procedure LoadPatterns(const binload, objload: Boolean) */
@@ -11660,14 +9725,8 @@ void __stdcall LoadPatterns(bool binload,bool objload)
 }
 
 
-// ====================================================================== //
-// addr:      006c5764
-// name:      LoadSerialFromParser
-// signature: DWS-native: procedure LoadSerialFromParser(const parserhnd: Integer; clean: Boolean)
-// body_size: 43
-// callers (0): (none)
-// callees (3): FUN_0070643c, FUN_0070c4b4, GetDMScriptRoot
-// ====================================================================== //
+// --- LoadSerialFromParser  @006c5764  body=43  c=0/3 ---
+//   callees: FUN_0070643c, FUN_0070c4b4, GetDMScriptRoot
 
 
 /* DWS-native: procedure LoadSerialFromParser(const parserhnd: Integer; clean: Boolean) */
@@ -11688,14 +9747,8 @@ void __stdcall LoadSerialFromParser(int parserhnd,bool clean)
 }
 
 
-// ====================================================================== //
-// addr:      006c55a0
-// name:      LoadStreamTypeBase
-// signature: DWS-native: procedure LoadStreamTypeBase(const fs: Integer; const typ, addr: Pointer; const nam: String; const sm: Integer; useproc: boolean)
-// body_size: 39
-// callers (0): (none)
-// callees (2): FUN_0070bb04, GetDMScriptRoot
-// ====================================================================== //
+// --- LoadStreamTypeBase  @006c55a0  body=39  c=0/2 ---
+//   callees: FUN_0070bb04, GetDMScriptRoot
 
 
 /* DWS-native: procedure LoadStreamTypeBase(const fs: Integer; const typ, addr: Pointer; const nam:
@@ -11715,14 +9768,8 @@ LoadStreamTypeBase(int fs,undefined *typ,undefined *addr,char *nam,int sm,bool u
 }
 
 
-// ====================================================================== //
-// addr:      006c4a5c
-// name:      LockThreadAcquire
-// signature: DWS-native: procedure LockThreadAcquire
-// body_size: 30
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- LockThreadAcquire  @006c4a5c  body=30  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: procedure LockThreadAcquire */
@@ -11741,14 +9788,8 @@ void __stdcall LockThreadAcquire(void)
 }
 
 
-// ====================================================================== //
-// addr:      006c4a7c
-// name:      LockThreadRelease
-// signature: DWS-native: procedure LockThreadRelease
-// body_size: 31
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- LockThreadRelease  @006c4a7c  body=31  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: procedure LockThreadRelease */
@@ -11767,14 +9808,8 @@ void __stdcall LockThreadRelease(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b307c
-// name:      LowerTerrain
-// signature: DWS-native: procedure LowerTerrain(const x, y: Integer; const round: Boolean; const mb: Integer; const delta: Float)
-// body_size: 53
-// callers (0): (none)
-// callees (3): FUN_007101f8, FUN_0080f5dc, GetDMScriptRoot
-// ====================================================================== //
+// --- LowerTerrain  @006b307c  body=53  c=0/3 ---
+//   callees: FUN_007101f8, FUN_0080f5dc, GetDMScriptRoot
 
 
 /* DWS-native: procedure LowerTerrain(const x, y: Integer; const round: Boolean; const mb: Integer;
@@ -11800,14 +9835,8 @@ void __stdcall LowerTerrain(int x,int y,bool round,int mb,float delta)
 }
 
 
-// ====================================================================== //
-// addr:      0060e20c
-// name:      MathCeil
-// signature: DWS-native: function MathCeil(const val: Float): Integer
-// body_size: 22
-// callers (0): (none)
-// callees (1): FUN_00439fbc
-// ====================================================================== //
+// --- MathCeil  @0060e20c  body=22  c=0/1 ---
+//   callees: FUN_00439fbc
 
 
 /* DWS-native: function MathCeil(const val: Float): Integer */
@@ -11822,14 +9851,7 @@ int __stdcall MathCeil(float val)
 }
 
 
-// ====================================================================== //
-// addr:      0060e23c
-// name:      Max
-// signature: DWS-native: function Max(const a, b: Integer): Integer
-// body_size: 19
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- Max  @0060e23c  body=19  c=0/0 ---
 
 
 /* DWS-native: function Max(const a, b: Integer): Integer */
@@ -11844,14 +9866,7 @@ int __stdcall Max(int a,int b)
 }
 
 
-// ====================================================================== //
-// addr:      0060e264
-// name:      MaxFloat
-// signature: DWS-native: function MaxFloat(const a, b: Float): Float
-// body_size: 37
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- MaxFloat  @0060e264  body=37  c=0/0 ---
 
 
 /* DWS-native: function MaxFloat(const a, b: Float): Float */
@@ -11866,14 +9881,8 @@ float __stdcall MaxFloat(float a,float b)
 }
 
 
-// ====================================================================== //
-// addr:      006c55c8
-// name:      MergeStreamTypeBase
-// signature: DWS-native: procedure MergeStreamTypeBase(const fs: Integer; const typdst, addr: Pointer; const nam: String; const sm: Integer; useproc: boolean; const typsrc: Pointer; const compared: boolean)
-// body_size: 47
-// callers (0): (none)
-// callees (2): FUN_0070b54c, GetDMScriptRoot
-// ====================================================================== //
+// --- MergeStreamTypeBase  @006c55c8  body=47  c=0/2 ---
+//   callees: FUN_0070b54c, GetDMScriptRoot
 
 
 /* DWS-native: procedure MergeStreamTypeBase(const fs: Integer; const typdst, addr: Pointer; const
@@ -11897,14 +9906,7 @@ MergeStreamTypeBase(int fs,undefined *typdst,undefined *addr,char *nam,int sm,bo
 }
 
 
-// ====================================================================== //
-// addr:      0060e250
-// name:      Min
-// signature: DWS-native: function Min(const a, b: Integer): Integer
-// body_size: 19
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- Min  @0060e250  body=19  c=0/0 ---
 
 
 /* DWS-native: function Min(const a, b: Integer): Integer */
@@ -11919,14 +9921,7 @@ int __stdcall Min(int a,int b)
 }
 
 
-// ====================================================================== //
-// addr:      0060e28c
-// name:      MinFloat
-// signature: DWS-native: function MinFloat(const a, b: Float): Float
-// body_size: 37
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- MinFloat  @0060e28c  body=37  c=0/0 ---
 
 
 /* DWS-native: function MinFloat(const a, b: Float): Float */
@@ -11941,14 +9936,8 @@ float __stdcall MinFloat(float a,float b)
 }
 
 
-// ====================================================================== //
-// addr:      006c45c0
-// name:      MoveMem
-// signature: DWS-native: procedure MoveMem(const source: Pointer; var dest: Pointer; count: Integer)
-// body_size: 66
-// callers (0): (none)
-// callees (1): FUN_00403104
-// ====================================================================== //
+// --- MoveMem  @006c45c0  body=66  c=0/1 ---
+//   callees: FUN_00403104
 
 
 /* DWS-native: procedure MoveMem(const source: Pointer; var dest: Pointer; count: Integer) */
@@ -11973,14 +9962,8 @@ void __stdcall MoveMem(undefined *source,undefined **dest,int count)
 }
 
 
-// ====================================================================== //
-// addr:      0067b730
-// name:      NeedRestartGUI
-// signature: DWS-native: procedure NeedRestartGUI
-// body_size: 19
-// callers (0): (none)
-// callees (3): FUN_00710248, FUN_0076c710, GetDMScriptRoot
-// ====================================================================== //
+// --- NeedRestartGUI  @0067b730  body=19  c=0/3 ---
+//   callees: FUN_00710248, FUN_0076c710, GetDMScriptRoot
 
 
 /* DWS-native: procedure NeedRestartGUI */
@@ -11997,14 +9980,8 @@ void __stdcall NeedRestartGUI(void)
 }
 
 
-// ====================================================================== //
-// addr:      006550b8
-// name:      OctreeRayCastIntersect
-// signature: DWS-native: function OctreeRayCastIntersect(gohandle: Integer; rs_x, rs_y, rs_z: Float; dir_x, dir_y, dir_z: Float; var p_x, p_y, p_z: Float; var n_x, n_y, n_z: Float): Boolean
-// body_size: 151
-// callers (0): (none)
-// callees (4): FUN_004a21e8, FUN_00706090, FUN_007cd1e0, GetDMScriptRoot
-// ====================================================================== //
+// --- OctreeRayCastIntersect  @006550b8  body=151  c=0/4 ---
+//   callees: FUN_004a21e8, FUN_00706090, FUN_007cd1e0, GetDMScriptRoot
 
 
 /* DWS-native: function OctreeRayCastIntersect(gohandle: Integer; rs_x, rs_y, rs_z: Float; dir_x,
@@ -12049,14 +10026,8 @@ OctreeRayCastIntersect
 }
 
 
-// ====================================================================== //
-// addr:      00655150
-// name:      OctreeRayCastIntersectChildren
-// signature: DWS-native: function OctreeRayCastIntersectChildren(gohandle: Integer; rs_x, rs_y, rs_z: Float; dir_x, dir_y, dir_z: Float; var p_x, p_y, p_z: Float; var n_x, n_y, n_z: Float): Boolean
-// body_size: 151
-// callers (0): (none)
-// callees (4): FUN_004a21e8, FUN_00706090, FUN_007cd1fc, GetDMScriptRoot
-// ====================================================================== //
+// --- OctreeRayCastIntersectChildren  @00655150  body=151  c=0/4 ---
+//   callees: FUN_004a21e8, FUN_00706090, FUN_007cd1fc, GetDMScriptRoot
 
 
 /* DWS-native: function OctreeRayCastIntersectChildren(gohandle: Integer; rs_x, rs_y, rs_z: Float;
@@ -12101,14 +10072,8 @@ OctreeRayCastIntersectChildren
 }
 
 
-// ====================================================================== //
-// addr:      0068a810
-// name:      OneSideConnectTrackNodesByHandle
-// signature: DWS-native: procedure OneSideConnectTrackNodesByHandle(const tnhandle1, tnhandle2 : Integer)
-// body_size: 82
-// callers (0): (none)
-// callees (4): FUN_007063ac, FUN_007e5cb0, FUN_007e5fa8, GetDMScriptRoot
-// ====================================================================== //
+// --- OneSideConnectTrackNodesByHandle  @0068a810  body=82  c=0/4 ---
+//   callees: FUN_007063ac, FUN_007e5cb0, FUN_007e5fa8, GetDMScriptRoot
 
 
 /* DWS-native: procedure OneSideConnectTrackNodesByHandle(const tnhandle1, tnhandle2 : Integer) */
@@ -12135,14 +10100,8 @@ void __stdcall OneSideConnectTrackNodesByHandle(int tnhandle1,int tnhandle2)
 }
 
 
-// ====================================================================== //
-// addr:      006b882c
-// name:      OpenURL
-// signature: DWS-native: procedure OpenURL(const url: string)
-// body_size: 73
-// callers (0): (none)
-// callees (2): FUN_004058c0, ShellExecuteA
-// ====================================================================== //
+// --- OpenURL  @006b882c  body=73  c=0/2 ---
+//   callees: FUN_004058c0, ShellExecuteA
 
 
 /* DWS-native: procedure OpenURL(const url: string) */
@@ -12174,14 +10133,8 @@ void __stdcall OpenURL(char *url)
 }
 
 
-// ====================================================================== //
-// addr:      0060e08c
-// name:      Ord
-// signature: DWS-native: function Ord(const val: String): Byte
-// body_size: 29
-// callers (0): (none)
-// callees (1): FUN_004056c0
-// ====================================================================== //
+// --- Ord  @0060e08c  body=29  c=0/1 ---
+//   callees: FUN_004056c0
 
 
 /* DWS-native: function Ord(const val: String): Byte */
@@ -12203,14 +10156,8 @@ byte __stdcall Ord(char *val)
 }
 
 
-// ====================================================================== //
-// addr:      006b3158
-// name:      PaintTerrain
-// signature: DWS-native: procedure PaintTerrain(const x, y: Float; const tilebrush, cliffbrush, waterbrush: Integer; const ramp: Boolean; const cliffapply, level, size: Integer; const round, reproduce: Boolean)
-// body_size: 107
-// callers (0): (none)
-// callees (3): FUN_007101f8, FUN_0080ef04, GetDMScriptRoot
-// ====================================================================== //
+// --- PaintTerrain  @006b3158  body=107  c=0/3 ---
+//   callees: FUN_007101f8, FUN_0080ef04, GetDMScriptRoot
 
 
 /* DWS-native: procedure PaintTerrain(const x, y: Float; const tilebrush, cliffbrush, waterbrush:
@@ -12251,14 +10198,8 @@ PaintTerrain(float x,float y,int tilebrush,int cliffbrush,int waterbrush,bool ra
 }
 
 
-// ====================================================================== //
-// addr:      006b30b4
-// name:      PlateauTerrain
-// signature: DWS-native: procedure PlateauTerrain(const x, y: Integer; const round: Boolean; const mb: Integer; const reproduce: Boolean)
-// body_size: 54
-// callers (0): (none)
-// callees (3): FUN_007101f8, FUN_0080f710, GetDMScriptRoot
-// ====================================================================== //
+// --- PlateauTerrain  @006b30b4  body=54  c=0/3 ---
+//   callees: FUN_007101f8, FUN_0080f710, GetDMScriptRoot
 
 
 /* DWS-native: procedure PlateauTerrain(const x, y: Integer; const round: Boolean; const mb:
@@ -12286,14 +10227,8 @@ void __stdcall PlateauTerrain(int x,int y,bool round,int mb,bool reproduce)
 }
 
 
-// ====================================================================== //
-// addr:      006acc04
-// name:      PlayCurrentScenarioImmediately
-// signature: DWS-native: procedure PlayCurrentScenarioImmediately()
-// body_size: 78
-// callers (0): (none)
-// callees (4): FUN_007a4a90, FUN_007a4b94, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- PlayCurrentScenarioImmediately  @006acc04  body=78  c=0/4 ---
+//   callees: FUN_007a4a90, FUN_007a4b94, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: procedure PlayCurrentScenarioImmediately() */
@@ -12324,14 +10259,7 @@ void __stdcall PlayCurrentScenarioImmediately(void)
 }
 
 
-// ====================================================================== //
-// addr:      0060e850
-// name:      PointInSector
-// signature: DWS-native: function PointInSector(cx, cy: Float; sx1, sy1: Float; sx2, sy2: Float; px, py: Float): Boolean
-// body_size: 95
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- PointInSector  @0060e850  body=95  c=0/0 ---
 
 
 /* DWS-native: function PointInSector(cx, cy: Float; sx1, sy1: Float; sx2, sy2: Float; px, py:
@@ -12354,14 +10282,8 @@ PointInSector(float cx,float cy,float sx1,float sy1,float sx2,float sy2,float px
 }
 
 
-// ====================================================================== //
-// addr:      0060e8b4
-// name:      PointLineClosestPoint
-// signature: DWS-native: procedure PointLineClosestPoint(const px, py, pz, lpx, ply, lpz, ldx, ldy, ldz: Float; var x, y, z: Float)
-// body_size: 109
-// callers (0): (none)
-// callees (2): FUN_004a2144, FUN_004a597c
-// ====================================================================== //
+// --- PointLineClosestPoint  @0060e8b4  body=109  c=0/2 ---
+//   callees: FUN_004a2144, FUN_004a597c
 
 
 /* DWS-native: procedure PointLineClosestPoint(const px, py, pz, lpx, ply, lpz, ldx, ldy, ldz:
@@ -12399,14 +10321,7 @@ PointLineClosestPoint
 }
 
 
-// ====================================================================== //
-// addr:      006c4500
-// name:      PointerToAddr
-// signature: DWS-native: function PointerToAddr(const p: Pointer): Integer
-// body_size: 10
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- PointerToAddr  @006c4500  body=10  c=0/0 ---
 
 
 /* DWS-native: function PointerToAddr(const p: Pointer): Integer */
@@ -12418,14 +10333,8 @@ int __stdcall PointerToAddr(undefined *p)
 }
 
 
-// ====================================================================== //
-// addr:      0060e42c
-// name:      Pow
-// signature: DWS-native: function Pow(const base, exponent: Float): Float
-// body_size: 27
-// callers (0): (none)
-// callees (1): FUN_004a6410
-// ====================================================================== //
+// --- Pow  @0060e42c  body=27  c=0/1 ---
+//   callees: FUN_004a6410
 
 
 /* DWS-native: function Pow(const base, exponent: Float): Float */
@@ -12440,14 +10349,8 @@ float __stdcall Pow(float base,float exponent)
 }
 
 
-// ====================================================================== //
-// addr:      006bc9f8
-// name:      PreloadAmbientThread
-// signature: DWS-native: function PreloadAmbientThread(thread: Integer): Boolean
-// body_size: 154
-// callers (0): (none)
-// callees (6): FUN_00425ddc, FUN_00514d0c, FUN_007102a4, FUN_00834e0c, FUN_008351cc, GetDMScriptRoot
-// ====================================================================== //
+// --- PreloadAmbientThread  @006bc9f8  body=154  c=0/6 ---
+//   callees: FUN_00425ddc, FUN_00514d0c, FUN_007102a4, FUN_00834e0c, FUN_008351cc, GetDMScriptRoot
 
 
 /* DWS-native: function PreloadAmbientThread(thread: Integer): Boolean */
@@ -12495,14 +10398,8 @@ bool __stdcall PreloadAmbientThread(int thread)
 }
 
 
-// ====================================================================== //
-// addr:      006b2464
-// name:      PrepareSpaceChildren
-// signature: DWS-native: procedure PrepareSpaceChildren
-// body_size: 30
-// callers (0): (none)
-// callees (3): FUN_00710238, FUN_00828254, GetDMScriptRoot
-// ====================================================================== //
+// --- PrepareSpaceChildren  @006b2464  body=30  c=0/3 ---
+//   callees: FUN_00710238, FUN_00828254, GetDMScriptRoot
 
 
 /* DWS-native: procedure PrepareSpaceChildren */
@@ -12522,14 +10419,8 @@ void __stdcall PrepareSpaceChildren(void)
 }
 
 
-// ====================================================================== //
-// addr:      00611554
-// name:      ProcessesToParserStruct
-// signature: DWS-native: procedure ProcessesToParserStruct(const parser: integer)
-// body_size: 293
-// callers (0): (none)
-// callees (9): CloseHandle, FUN_00404e00, FUN_00405400, FUN_00405454, FUN_0040ddf8, FUN_0060624c, FUN_0060626c, FUN_0060628c, ... +1 more
-// ====================================================================== //
+// --- ProcessesToParserStruct  @00611554  body=293  c=0/9 ---
+//   callees: CloseHandle, FUN_00404e00, FUN_00405400, FUN_00405454, FUN_0040ddf8, FUN_0060624c, FUN_0060626c, FUN_0060628c, ... +1 more
 
 
 /* DWS-native: procedure ProcessesToParserStruct(const parser: integer) */
@@ -12603,14 +10494,8 @@ void __stdcall ProcessesToParserStruct(int parser)
 }
 
 
-// ====================================================================== //
-// addr:      006b37e4
-// name:      PutDecalByName
-// signature: DWS-native: function PutDecalByName(const x, y: Float; const decalname: String): Integer
-// body_size: 70
-// callers (0): (none)
-// callees (5): FUN_004a2144, FUN_00710220, FUN_0080c680, FUN_00890d00, GetDMScriptRoot
-// ====================================================================== //
+// --- PutDecalByName  @006b37e4  body=70  c=0/5 ---
+//   callees: FUN_004a2144, FUN_00710220, FUN_0080c680, FUN_00890d00, GetDMScriptRoot
 
 
 /* DWS-native: function PutDecalByName(const x, y: Float; const decalname: String): Integer */
@@ -12633,14 +10518,8 @@ int __stdcall PutDecalByName(float x,float y,char *decalname)
 }
 
 
-// ====================================================================== //
-// addr:      006b3044
-// name:      RaiseTerrain
-// signature: DWS-native: procedure RaiseTerrain(const x, y: Integer; const round: Boolean; const mb: Integer; const delta: Float)
-// body_size: 53
-// callers (0): (none)
-// callees (3): FUN_007101f8, FUN_0080f4a8, GetDMScriptRoot
-// ====================================================================== //
+// --- RaiseTerrain  @006b3044  body=53  c=0/3 ---
+//   callees: FUN_007101f8, FUN_0080f4a8, GetDMScriptRoot
 
 
 /* DWS-native: procedure RaiseTerrain(const x, y: Integer; const round: Boolean; const mb: Integer;
@@ -12666,14 +10545,8 @@ void __stdcall RaiseTerrain(int x,int y,bool round,int mb,float delta)
 }
 
 
-// ====================================================================== //
-// addr:      006afda4
-// name:      RayCastHeight
-// signature: DWS-native: function RayCastHeight(x, y: Float): Float
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_007175f0, GetDMScriptRoot
-// ====================================================================== //
+// --- RayCastHeight  @006afda4  body=34  c=0/2 ---
+//   callees: FUN_007175f0, GetDMScriptRoot
 
 
 /* DWS-native: function RayCastHeight(x, y: Float): Float */
@@ -12691,14 +10564,8 @@ float __stdcall RayCastHeight(float x,float y)
 }
 
 
-// ====================================================================== //
-// addr:      006afdc8
-// name:      RayCastTerrain
-// signature: DWS-native: function RayCastTerrain(x1, y1, z1, x2, y2, z2: Float; var xres, yres, zres: Float): Boolean
-// body_size: 180
-// callers (0): (none)
-// callees (5): FUN_004a21e8, FUN_004a257c, FUN_004a3224, FUN_007101f8, GetDMScriptRoot
-// ====================================================================== //
+// --- RayCastTerrain  @006afdc8  body=180  c=0/5 ---
+//   callees: FUN_004a21e8, FUN_004a257c, FUN_004a3224, FUN_007101f8, GetDMScriptRoot
 
 
 /* DWS-native: function RayCastTerrain(x1, y1, z1, x2, y2, z2: Float; var xres, yres, zres: Float):
@@ -12748,14 +10615,8 @@ RayCastTerrain(float x1,float y1,float z1,float x2,float y2,float z2,float *xres
 }
 
 
-// ====================================================================== //
-// addr:      006afe80
-// name:      RayCastWater
-// signature: DWS-native: function RayCastWater(x, y: Float; var h: Float): Boolean
-// body_size: 73
-// callers (0): (none)
-// callees (3): FUN_007101f8, FUN_00811f68, GetDMScriptRoot
-// ====================================================================== //
+// --- RayCastWater  @006afe80  body=73  c=0/3 ---
+//   callees: FUN_007101f8, FUN_00811f68, GetDMScriptRoot
 
 
 /* DWS-native: function RayCastWater(x, y: Float; var h: Float): Boolean */
@@ -12779,14 +10640,7 @@ bool __stdcall RayCastWater(float x,float y,float *h)
 }
 
 
-// ====================================================================== //
-// addr:      006100c8
-// name:      ReadBoolean
-// signature: DWS-native: procedure ReadBoolean(const fs: Integer; var val: Boolean)
-// body_size: 57
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- ReadBoolean  @006100c8  body=57  c=0/0 ---
 
 
 /* DWS-native: procedure ReadBoolean(const fs: Integer; var val: Boolean) */
@@ -12811,14 +10665,7 @@ void __stdcall ReadBoolean(int fs,bool *val)
 }
 
 
-// ====================================================================== //
-// addr:      006101cc
-// name:      ReadBuffer
-// signature: DWS-native: procedure ReadBuffer(const fs: Integer; var val: Pointer; const size: Integer)
-// body_size: 57
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- ReadBuffer  @006101cc  body=57  c=0/0 ---
 
 
 /* DWS-native: procedure ReadBuffer(const fs: Integer; var val: Pointer; const size: Integer) */
@@ -12843,14 +10690,7 @@ void __stdcall ReadBuffer(int fs,undefined **val,int size)
 }
 
 
-// ====================================================================== //
-// addr:      00610188
-// name:      ReadByte
-// signature: DWS-native: procedure ReadByte(const fs: Integer; var val: Byte)
-// body_size: 57
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- ReadByte  @00610188  body=57  c=0/0 ---
 
 
 /* DWS-native: procedure ReadByte(const fs: Integer; var val: Byte) */
@@ -12875,14 +10715,7 @@ void __stdcall ReadByte(int fs,byte *val)
 }
 
 
-// ====================================================================== //
-// addr:      00610084
-// name:      ReadFloat
-// signature: DWS-native: procedure ReadFloat(const fs: Integer; var val: Float)
-// body_size: 57
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- ReadFloat  @00610084  body=57  c=0/0 ---
 
 
 /* DWS-native: procedure ReadFloat(const fs: Integer; var val: Float) */
@@ -12907,14 +10740,7 @@ void __stdcall ReadFloat(int fs,float *val)
 }
 
 
-// ====================================================================== //
-// addr:      00610040
-// name:      ReadInteger
-// signature: DWS-native: procedure ReadInteger(const fs: Integer; var val: Integer)
-// body_size: 57
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- ReadInteger  @00610040  body=57  c=0/0 ---
 
 
 /* DWS-native: procedure ReadInteger(const fs: Integer; var val: Integer) */
@@ -12939,14 +10765,8 @@ void __stdcall ReadInteger(int fs,int *val)
 }
 
 
-// ====================================================================== //
-// addr:      0061010c
-// name:      ReadString
-// signature: DWS-native: procedure ReadString(const fs: Integer; var val: String)
-// body_size: 96
-// callers (0): (none)
-// callees (3): FUN_00405400, FUN_00405454, FUN_00846a44
-// ====================================================================== //
+// --- ReadString  @0061010c  body=96  c=0/3 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_00846a44
 
 
 /* DWS-native: procedure ReadString(const fs: Integer; var val: String) */
@@ -12994,14 +10814,8 @@ void __stdcall ReadString(int fs,char **val)
 }
 
 
-// ====================================================================== //
-// addr:      006c4548
-// name:      ReallocMem
-// signature: DWS-native: procedure ReallocMem(var p: Pointer; size: Integer)
-// body_size: 48
-// callers (0): (none)
-// callees (1): FUN_00402ecc
-// ====================================================================== //
+// --- ReallocMem  @006c4548  body=48  c=0/1 ---
+//   callees: FUN_00402ecc
 
 
 /* DWS-native: procedure ReallocMem(var p: Pointer; size: Integer) */
@@ -13024,14 +10838,8 @@ void __stdcall ReallocMem(undefined **p,int size)
 }
 
 
-// ====================================================================== //
-// addr:      0068a864
-// name:      ReflectTrackNodeConnections
-// signature: DWS-native: procedure ReflectTrackNodeConnections
-// body_size: 28
-// callers (0): (none)
-// callees (3): FUN_007e4f34, FUN_007e5fa8, GetDMScriptRoot
-// ====================================================================== //
+// --- ReflectTrackNodeConnections  @0068a864  body=28  c=0/3 ---
+//   callees: FUN_007e4f34, FUN_007e5fa8, GetDMScriptRoot
 
 
 /* DWS-native: procedure ReflectTrackNodeConnections */
@@ -13048,14 +10856,8 @@ void __stdcall ReflectTrackNodeConnections(void)
 }
 
 
-// ====================================================================== //
-// addr:      006c4a9c
-// name:      RefreshFileList
-// signature: DWS-native: function RefreshFileList(const path: String): Integer
-// body_size: 20
-// callers (0): (none)
-// callees (2): FUN_0070ada0, GetDMScriptRoot
-// ====================================================================== //
+// --- RefreshFileList  @006c4a9c  body=20  c=0/2 ---
+//   callees: FUN_0070ada0, GetDMScriptRoot
 
 
 /* DWS-native: function RefreshFileList(const path: String): Integer */
@@ -13072,14 +10874,8 @@ int __stdcall RefreshFileList(char *path)
 }
 
 
-// ====================================================================== //
-// addr:      006ac234
-// name:      RegenerateMapNeeded
-// signature: DWS-native: procedure RegenerateMapNeeded()
-// body_size: 16
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- RegenerateMapNeeded  @006ac234  body=16  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: procedure RegenerateMapNeeded() */
@@ -13095,14 +10891,8 @@ void __stdcall RegenerateMapNeeded(void)
 }
 
 
-// ====================================================================== //
-// addr:      006767c0
-// name:      RegisterGUIShortcut
-// signature: DWS-native: procedure RegisterGUIShortcut(bignorefocus: Boolean; const name: String; const shortcut: String; const presstype: String; const executestate: String; tag: Integer)
-// body_size: 58
-// callers (0): (none)
-// callees (4): FUN_00710248, FUN_0076b750, FUN_007701f0, GetDMScriptRoot
-// ====================================================================== //
+// --- RegisterGUIShortcut  @006767c0  body=58  c=0/4 ---
+//   callees: FUN_00710248, FUN_0076b750, FUN_007701f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure RegisterGUIShortcut(bignorefocus: Boolean; const name: String; const
@@ -13128,14 +10918,8 @@ RegisterGUIShortcut(bool bignorefocus,char *name,char *shortcut,char *presstype,
 }
 
 
-// ====================================================================== //
-// addr:      0067689c
-// name:      RegisterGUIShortcutIgnoreShift
-// signature: DWS-native: procedure RegisterGUIShortcutIgnoreShift(bignorefocus: Boolean; const name: String; const shortcut: String; const signoreshift: String; const presstype: String; const executestate: String; tag: Integer)
-// body_size: 56
-// callers (0): (none)
-// callees (4): FUN_00710248, FUN_0076b750, FUN_007701f0, GetDMScriptRoot
-// ====================================================================== //
+// --- RegisterGUIShortcutIgnoreShift  @0067689c  body=56  c=0/4 ---
+//   callees: FUN_00710248, FUN_0076b750, FUN_007701f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure RegisterGUIShortcutIgnoreShift(bignorefocus: Boolean; const name: String;
@@ -13162,14 +10946,8 @@ RegisterGUIShortcutIgnoreShift
 }
 
 
-// ====================================================================== //
-// addr:      0067652c
-// name:      ReloadGUILoadProgressBar
-// signature: DWS-native: procedure ReloadGUILoadProgressBar()
-// body_size: 114
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_005dcbec, FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- ReloadGUILoadProgressBar  @0067652c  body=114  c=0/4 ---
+//   callees: FUN_00405400, FUN_005dcbec, FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure ReloadGUILoadProgressBar() */
@@ -13208,14 +10986,8 @@ void __stdcall ReloadGUILoadProgressBar(void)
 }
 
 
-// ====================================================================== //
-// addr:      006765a8
-// name:      ReloadGUISaveProgressBar
-// signature: DWS-native: procedure ReloadGUISaveProgressBar()
-// body_size: 114
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_005dcbec, FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- ReloadGUISaveProgressBar  @006765a8  body=114  c=0/4 ---
+//   callees: FUN_00405400, FUN_005dcbec, FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure ReloadGUISaveProgressBar() */
@@ -13254,14 +11026,8 @@ void __stdcall ReloadGUISaveProgressBar(void)
 }
 
 
-// ====================================================================== //
-// addr:      0064826c
-// name:      ReloadGameObjectBaseName
-// signature: DWS-native: procedure ReloadGameObjectBaseName(gohandle: Integer; const aracename, anewbase: String)
-// body_size: 321
-// callers (0): (none)
-// callees (19): FUN_004c4b00, FUN_004cc3e4, FUN_004cc40c, FUN_004cc430, FUN_004cc458, FUN_00572df0, FUN_00573a00, FUN_00573ad8, ... +11 more
-// ====================================================================== //
+// --- ReloadGameObjectBaseName  @0064826c  body=321  c=0/19 ---
+//   callees: FUN_004c4b00, FUN_004cc3e4, FUN_004cc40c, FUN_004cc430, FUN_004cc458, FUN_00572df0, FUN_00573a00, FUN_00573ad8, ... +11 more
 
 
 /* DWS-native: procedure ReloadGameObjectBaseName(gohandle: Integer; const aracename, anewbase:
@@ -13352,14 +11118,8 @@ void __stdcall ReloadGameObjectBaseName(int gohandle,char *aracename,char *anewb
 }
 
 
-// ====================================================================== //
-// addr:      0064bc24
-// name:      ReloadGameObjectLodActorByHandle
-// signature: DWS-native: procedure ReloadGameObjectLodActorByHandle(gohandle: Integer; const asubfrom, asubnew: String)
-// body_size: 27
-// callers (0): (none)
-// callees (3): FUN_0064bb60, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- ReloadGameObjectLodActorByHandle  @0064bc24  body=27  c=0/3 ---
+//   callees: FUN_0064bb60, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure ReloadGameObjectLodActorByHandle(gohandle: Integer; const asubfrom,
@@ -13377,14 +11137,8 @@ void __stdcall ReloadGameObjectLodActorByHandle(int gohandle,char *asubfrom,char
 }
 
 
-// ====================================================================== //
-// addr:      00648194
-// name:      ReloadGameObjectProperties
-// signature: DWS-native: procedure ReloadGameObjectProperties(gohandle: Integer; const aracename, anewbase: String)
-// body_size: 214
-// callers (0): (none)
-// callees (14): FUN_004c4b00, FUN_004cc3e4, FUN_004cc40c, FUN_004cc430, FUN_004cc458, FUN_00572df0, FUN_00573ad8, FUN_00573f58, ... +6 more
-// ====================================================================== //
+// --- ReloadGameObjectProperties  @00648194  body=214  c=0/14 ---
+//   callees: FUN_004c4b00, FUN_004cc3e4, FUN_004cc40c, FUN_004cc430, FUN_004cc458, FUN_00572df0, FUN_00573ad8, FUN_00573f58, ... +6 more
 
 
 /* DWS-native: procedure ReloadGameObjectProperties(gohandle: Integer; const aracename, anewbase:
@@ -13447,14 +11201,8 @@ void __stdcall ReloadGameObjectProperties(int gohandle,char *aracename,char *ane
 }
 
 
-// ====================================================================== //
-// addr:      006b8e6c
-// name:      ReloadProjectNeeded
-// signature: DWS-native: procedure ReloadProjectNeeded()
-// body_size: 16
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- ReloadProjectNeeded  @006b8e6c  body=16  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: procedure ReloadProjectNeeded() */
@@ -13470,14 +11218,8 @@ void __stdcall ReloadProjectNeeded(void)
 }
 
 
-// ====================================================================== //
-// addr:      006119e0
-// name:      RemoveFunction
-// signature: DWS-native: function RemoveFunction(const funcargsdesc: string): boolean
-// body_size: 209
-// callers (0): (none)
-// callees (11): FUN_00404574, FUN_00405400, FUN_00405498, FUN_00517364, FUN_00517400, FUN_00517c98, FUN_00517db4, FUN_00519134, ... +3 more
-// ====================================================================== //
+// --- RemoveFunction  @006119e0  body=209  c=0/11 ---
+//   callees: FUN_00404574, FUN_00405400, FUN_00405498, FUN_00517364, FUN_00517400, FUN_00517c98, FUN_00517db4, FUN_00519134, ... +3 more
 
 
 /* DWS-native: function RemoveFunction(const funcargsdesc: string): boolean */
@@ -13537,14 +11279,8 @@ bool __stdcall RemoveFunction(char *funcargsdesc)
 }
 
 
-// ====================================================================== //
-// addr:      006748e4
-// name:      RemoveGUIChildren
-// signature: DWS-native: procedure RemoveGUIChildren(index: Integer)
-// body_size: 119
-// callers (0): (none)
-// callees (7): FUN_0040470c, FUN_004c9d70, FUN_004c9d90, FUN_007061c8, FUN_00710248, FUN_00770bb8, GetDMScriptRoot
-// ====================================================================== //
+// --- RemoveGUIChildren  @006748e4  body=119  c=0/7 ---
+//   callees: FUN_0040470c, FUN_004c9d70, FUN_004c9d90, FUN_007061c8, FUN_00710248, FUN_00770bb8, GetDMScriptRoot
 
 
 /* DWS-native: procedure RemoveGUIChildren(index: Integer) */
@@ -13584,14 +11320,8 @@ void __stdcall RemoveGUIChildren(int index)
 }
 
 
-// ====================================================================== //
-// addr:      006748a4
-// name:      RemoveGUIElement
-// signature: DWS-native: procedure RemoveGUIElement(index: Integer)
-// body_size: 63
-// callers (0): (none)
-// callees (4): FUN_007061c8, FUN_00710248, FUN_00770bb8, GetDMScriptRoot
-// ====================================================================== //
+// --- RemoveGUIElement  @006748a4  body=63  c=0/4 ---
+//   callees: FUN_007061c8, FUN_00710248, FUN_00770bb8, GetDMScriptRoot
 
 
 /* DWS-native: procedure RemoveGUIElement(index: Integer) */
@@ -13616,14 +11346,8 @@ void __stdcall RemoveGUIElement(int index)
 }
 
 
-// ====================================================================== //
-// addr:      00676264
-// name:      RemoveGUIMiniMapPrimitive
-// signature: DWS-native: procedure RemoveGUIMiniMapPrimitive(index: Integer)
-// body_size: 60
-// callers (0): (none)
-// callees (4): FUN_00710248, FUN_007745b0, FUN_007745dc, GetDMScriptRoot
-// ====================================================================== //
+// --- RemoveGUIMiniMapPrimitive  @00676264  body=60  c=0/4 ---
+//   callees: FUN_00710248, FUN_007745b0, FUN_007745dc, GetDMScriptRoot
 
 
 /* DWS-native: procedure RemoveGUIMiniMapPrimitive(index: Integer) */
@@ -13644,14 +11368,8 @@ void __stdcall RemoveGUIMiniMapPrimitive(int index)
 }
 
 
-// ====================================================================== //
-// addr:      00660df4
-// name:      RemoveGroupByHandle
-// signature: DWS-native: procedure RemoveGroupByHandle(grhandle: Integer)
-// body_size: 31
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- RemoveGroupByHandle  @00660df4  body=31  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: procedure RemoveGroupByHandle(grhandle: Integer) */
@@ -13671,14 +11389,8 @@ void __stdcall RemoveGroupByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      0060fb70
-// name:      RenameFileStream
-// signature: DWS-native: procedure RenameFileStream(const oldfilename, newfilename: String)
-// body_size: 18
-// callers (0): (none)
-// callees (1): FUN_0040cff8
-// ====================================================================== //
+// --- RenameFileStream  @0060fb70  body=18  c=0/1 ---
+//   callees: FUN_0040cff8
 
 
 /* DWS-native: procedure RenameFileStream(const oldfilename, newfilename: String) */
@@ -13691,14 +11403,8 @@ void __stdcall RenameFileStream(char *oldfilename,char *newfilename)
 }
 
 
-// ====================================================================== //
-// addr:      006bca94
-// name:      RequestAmbientThread
-// signature: DWS-native: function RequestAmbientThread(thread: Integer): Boolean
-// body_size: 93
-// callers (0): (none)
-// callees (5): FUN_00425ddc, FUN_00514d0c, FUN_007102a4, FUN_00834e0c, GetDMScriptRoot
-// ====================================================================== //
+// --- RequestAmbientThread  @006bca94  body=93  c=0/5 ---
+//   callees: FUN_00425ddc, FUN_00514d0c, FUN_007102a4, FUN_00834e0c, GetDMScriptRoot
 
 
 /* DWS-native: function RequestAmbientThread(thread: Integer): Boolean */
@@ -13736,14 +11442,8 @@ bool __stdcall RequestAmbientThread(int thread)
 }
 
 
-// ====================================================================== //
-// addr:      00603b60
-// name:      ResetBlendToLightPattern
-// signature: DWS-native: procedure ResetBlendToLightPattern
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_007eb658, GetDMScriptRoot
-// ====================================================================== //
+// --- ResetBlendToLightPattern  @00603b60  body=34  c=0/2 ---
+//   callees: FUN_007eb658, GetDMScriptRoot
 
 
 /* DWS-native: procedure ResetBlendToLightPattern */
@@ -13762,14 +11462,8 @@ void __stdcall ResetBlendToLightPattern(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b4720
-// name:      ResetPerformanceMonitor
-// signature: DWS-native: procedure ResetPerformanceMonitor
-// body_size: 17
-// callers (0): (none)
-// callees (2): FUN_0057d1b8, GetDMScriptRoot
-// ====================================================================== //
+// --- ResetPerformanceMonitor  @006b4720  body=17  c=0/2 ---
+//   callees: FUN_0057d1b8, GetDMScriptRoot
 
 
 /* DWS-native: procedure ResetPerformanceMonitor */
@@ -13785,14 +11479,8 @@ void __stdcall ResetPerformanceMonitor(void)
 }
 
 
-// ====================================================================== //
-// addr:      006ac360
-// name:      RestartApplication
-// signature: DWS-native: procedure RestartApplication
-// body_size: 24
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- RestartApplication  @006ac360  body=24  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: procedure RestartApplication */
@@ -13809,14 +11497,8 @@ void __stdcall RestartApplication(void)
 }
 
 
-// ====================================================================== //
-// addr:      006ac378
-// name:      RestartApplicationParam
-// signature: DWS-native: procedure RestartApplicationParam(const param: string)
-// body_size: 43
-// callers (0): (none)
-// callees (2): FUN_00405454, GetDMScriptRoot
-// ====================================================================== //
+// --- RestartApplicationParam  @006ac378  body=43  c=0/2 ---
+//   callees: FUN_00405454, GetDMScriptRoot
 
 
 /* DWS-native: procedure RestartApplicationParam(const param: string) */
@@ -13834,14 +11516,8 @@ void __stdcall RestartApplicationParam(char *param)
 }
 
 
-// ====================================================================== //
-// addr:      0060e1cc
-// name:      Round
-// signature: DWS-native: function Round(const val: Float): Integer
-// body_size: 15
-// callers (0): (none)
-// callees (1): FUN_004a6a5c
-// ====================================================================== //
+// --- Round  @0060e1cc  body=15  c=0/1 ---
+//   callees: FUN_004a6a5c
 
 
 /* DWS-native: function Round(const val: Float): Integer */
@@ -13856,14 +11532,8 @@ int __stdcall Round(float val)
 }
 
 
-// ====================================================================== //
-// addr:      0060daa4
-// name:      SafeErrorLog
-// signature: DWS-native: procedure SafeErrorLog(const msg: String)
-// body_size: 62
-// callers (0): (none)
-// callees (3): FUN_00405400, FUN_00891628, FUN_008cea24
-// ====================================================================== //
+// --- SafeErrorLog  @0060daa4  body=62  c=0/3 ---
+//   callees: FUN_00405400, FUN_00891628, FUN_008cea24
 
 
 /* DWS-native: procedure SafeErrorLog(const msg: String) */
@@ -13894,14 +11564,8 @@ void __stdcall SafeErrorLog(char *msg)
 }
 
 
-// ====================================================================== //
-// addr:      0060da0c
-// name:      SafeLog
-// signature: DWS-native: procedure SafeLog(const msg: String)
-// body_size: 62
-// callers (0): (none)
-// callees (3): FUN_00405400, FUN_00891628, FUN_008ce9bc
-// ====================================================================== //
+// --- SafeLog  @0060da0c  body=62  c=0/3 ---
+//   callees: FUN_00405400, FUN_00891628, FUN_008ce9bc
 
 
 /* DWS-native: procedure SafeLog(const msg: String) */
@@ -13932,14 +11596,8 @@ void __stdcall SafeLog(char *msg)
 }
 
 
-// ====================================================================== //
-// addr:      0060dbc0
-// name:      SafeLogClose
-// signature: DWS-native: procedure SafeLogClose()
-// body_size: 16
-// callers (0): (none)
-// callees (2): FUN_00891628, FUN_008ce6cc
-// ====================================================================== //
+// --- SafeLogClose  @0060dbc0  body=16  c=0/2 ---
+//   callees: FUN_00891628, FUN_008ce6cc
 
 
 /* DWS-native: procedure SafeLogClose() */
@@ -13953,14 +11611,8 @@ void __stdcall SafeLogClose(void)
 }
 
 
-// ====================================================================== //
-// addr:      0060da58
-// name:      SafeLogEx
-// signature: DWS-native: procedure SafeLogEx(const msg: String)
-// body_size: 62
-// callers (0): (none)
-// callees (3): FUN_00405400, FUN_00891628, FUN_008ce9a4
-// ====================================================================== //
+// --- SafeLogEx  @0060da58  body=62  c=0/3 ---
+//   callees: FUN_00405400, FUN_00891628, FUN_008ce9a4
 
 
 /* DWS-native: procedure SafeLogEx(const msg: String) */
@@ -13991,14 +11643,8 @@ void __stdcall SafeLogEx(char *msg)
 }
 
 
-// ====================================================================== //
-// addr:      0060db3c
-// name:      SafeLogOpen
-// signature: DWS-native: procedure SafeLogOpen(const msg: String)
-// body_size: 85
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_00405780, FUN_00891628, FUN_008ce5ec
-// ====================================================================== //
+// --- SafeLogOpen  @0060db3c  body=85  c=0/4 ---
+//   callees: FUN_00405400, FUN_00405780, FUN_00891628, FUN_008ce5ec
 
 
 /* DWS-native: procedure SafeLogOpen(const msg: String) */
@@ -14031,14 +11677,8 @@ void __stdcall SafeLogOpen(char *msg)
 }
 
 
-// ====================================================================== //
-// addr:      0060daf0
-// name:      SafeTimeLog
-// signature: DWS-native: procedure SafeTimeLog(const msg: String)
-// body_size: 62
-// callers (0): (none)
-// callees (3): FUN_00405400, FUN_00891628, FUN_008cea8c
-// ====================================================================== //
+// --- SafeTimeLog  @0060daf0  body=62  c=0/3 ---
+//   callees: FUN_00405400, FUN_00891628, FUN_008cea8c
 
 
 /* DWS-native: procedure SafeTimeLog(const msg: String) */
@@ -14069,14 +11709,7 @@ void __stdcall SafeTimeLog(char *msg)
 }
 
 
-// ====================================================================== //
-// addr:      0060da04
-// name:      SafeTrace
-// signature: DWS-native: procedure SafeTrace(const msg: String)
-// body_size: 7
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SafeTrace  @0060da04  body=7  c=0/0 ---
 
 
 /* DWS-native: procedure SafeTrace(const msg: String) */
@@ -14088,14 +11721,8 @@ void __stdcall SafeTrace(char *msg)
 }
 
 
-// ====================================================================== //
-// addr:      0060dea0
-// name:      SameText
-// signature: DWS-native: function SameText(const s1: String; const s2: String): Boolean
-// body_size: 18
-// callers (0): (none)
-// callees (1): FUN_0040be30
-// ====================================================================== //
+// --- SameText  @0060dea0  body=18  c=0/1 ---
+//   callees: FUN_0040be30
 
 
 /* DWS-native: function SameText(const s1: String; const s2: String): Boolean */
@@ -14110,14 +11737,8 @@ bool __stdcall SameText(char *s1,char *s2)
 }
 
 
-// ====================================================================== //
-// addr:      006c565c
-// name:      SaveClassToFile
-// signature: DWS-native: procedure SaveClassToFile(const filename, classname: String)
-// body_size: 100
-// callers (0): (none)
-// callees (7): FUN_00404574, FUN_0051fcb0, FUN_0070c2b4, FUN_008986c0, FUN_0089940c, FUN_00899dbc, GetDMScriptRoot
-// ====================================================================== //
+// --- SaveClassToFile  @006c565c  body=100  c=0/7 ---
+//   callees: FUN_00404574, FUN_0051fcb0, FUN_0070c2b4, FUN_008986c0, FUN_0089940c, FUN_00899dbc, GetDMScriptRoot
 
 
 /* DWS-native: procedure SaveClassToFile(const filename, classname: String) */
@@ -14144,14 +11765,8 @@ void __stdcall SaveClassToFile(char *filename,char *classname)
 }
 
 
-// ====================================================================== //
-// addr:      0060f7f8
-// name:      SavePresetStatsToBMP
-// signature: DWS-native: procedure SavePresetStatsToBMP(const amapfilename, abmpfilename: String)
-// body_size: 415
-// callers (0): (none)
-// callees (9): FUN_00404574, FUN_00432be8, FUN_00437030, FUN_00437600, FUN_004c32fc, FUN_004c3618, FUN_00730d6c, FUN_00731360, ... +1 more
-// ====================================================================== //
+// --- SavePresetStatsToBMP  @0060f7f8  body=415  c=0/9 ---
+//   callees: FUN_00404574, FUN_00432be8, FUN_00437030, FUN_00437600, FUN_004c32fc, FUN_004c3618, FUN_00730d6c, FUN_00731360, ... +1 more
 
 
 /* DWS-native: procedure SavePresetStatsToBMP(const amapfilename, abmpfilename: String) */
@@ -14238,14 +11853,8 @@ void __stdcall SavePresetStatsToBMP(char *amapfilename,char *abmpfilename)
 }
 
 
-// ====================================================================== //
-// addr:      006c5738
-// name:      SaveSerialToParser
-// signature: DWS-native: procedure SaveSerialToParser(const parserhnd: Integer; clean: Boolean)
-// body_size: 43
-// callers (0): (none)
-// callees (3): FUN_0070643c, FUN_0070c6b4, GetDMScriptRoot
-// ====================================================================== //
+// --- SaveSerialToParser  @006c5738  body=43  c=0/3 ---
+//   callees: FUN_0070643c, FUN_0070c6b4, GetDMScriptRoot
 
 
 /* DWS-native: procedure SaveSerialToParser(const parserhnd: Integer; clean: Boolean) */
@@ -14266,14 +11875,8 @@ void __stdcall SaveSerialToParser(int parserhnd,bool clean)
 }
 
 
-// ====================================================================== //
-// addr:      006c5578
-// name:      SaveStreamTypeBase
-// signature: DWS-native: procedure SaveStreamTypeBase(const fs: Integer; const typ, addr: Pointer; const nam: String; const sm: Integer; useproc: boolean)
-// body_size: 39
-// callers (0): (none)
-// callees (2): FUN_0070b3b4, GetDMScriptRoot
-// ====================================================================== //
+// --- SaveStreamTypeBase  @006c5578  body=39  c=0/2 ---
+//   callees: FUN_0070b3b4, GetDMScriptRoot
 
 
 /* DWS-native: procedure SaveStreamTypeBase(const fs: Integer; const typ, addr: Pointer; const nam:
@@ -14293,14 +11896,8 @@ SaveStreamTypeBase(int fs,undefined *typ,undefined *addr,char *nam,int sm,bool u
 }
 
 
-// ====================================================================== //
-// addr:      006aabd4
-// name:      ScreenToWorldRayCast
-// signature: DWS-native: procedure ScreenToWorldRayCast(ascreenx, ascreeny: Integer; var arayx, arayy, arayz: Float)
-// body_size: 343
-// callers (0): (none)
-// callees (13): FUN_004a215c, FUN_004a21c8, FUN_004a238c, FUN_004a257c, FUN_004a29e8, FUN_004a3418, FUN_004a36cc, FUN_004ca428, ... +5 more
-// ====================================================================== //
+// --- ScreenToWorldRayCast  @006aabd4  body=343  c=0/13 ---
+//   callees: FUN_004a215c, FUN_004a21c8, FUN_004a238c, FUN_004a257c, FUN_004a29e8, FUN_004a3418, FUN_004a36cc, FUN_004ca428, ... +5 more
 
 
 /* DWS-native: procedure ScreenToWorldRayCast(ascreenx, ascreeny: Integer; var arayx, arayy, arayz:
@@ -14375,14 +11972,7 @@ void __stdcall ScreenToWorldRayCast(int ascreenx,int ascreeny,float *arayx,float
 }
 
 
-// ====================================================================== //
-// addr:      00610298
-// name:      SeekBoolean
-// signature: DWS-native: procedure SeekBoolean(const fs: Integer)
-// body_size: 55
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SeekBoolean  @00610298  body=55  c=0/0 ---
 
 
 /* DWS-native: procedure SeekBoolean(const fs: Integer) */
@@ -14407,14 +11997,7 @@ void __stdcall SeekBoolean(int fs)
 }
 
 
-// ====================================================================== //
-// addr:      0061035c
-// name:      SeekBuffer
-// signature: DWS-native: procedure SeekBuffer(const fs, size: Integer)
-// body_size: 59
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SeekBuffer  @0061035c  body=59  c=0/0 ---
 
 
 /* DWS-native: procedure SeekBuffer(const fs, size: Integer) */
@@ -14440,14 +12023,7 @@ void __stdcall SeekBuffer(int fs,int size)
 }
 
 
-// ====================================================================== //
-// addr:      00610318
-// name:      SeekByte
-// signature: DWS-native: procedure SeekByte(const fs: Integer)
-// body_size: 55
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SeekByte  @00610318  body=55  c=0/0 ---
 
 
 /* DWS-native: procedure SeekByte(const fs: Integer) */
@@ -14472,14 +12048,7 @@ void __stdcall SeekByte(int fs)
 }
 
 
-// ====================================================================== //
-// addr:      00610254
-// name:      SeekFloat
-// signature: DWS-native: procedure SeekFloat(const fs: Integer)
-// body_size: 55
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SeekFloat  @00610254  body=55  c=0/0 ---
 
 
 /* DWS-native: procedure SeekFloat(const fs: Integer) */
@@ -14504,14 +12073,7 @@ void __stdcall SeekFloat(int fs)
 }
 
 
-// ====================================================================== //
-// addr:      00610210
-// name:      SeekInteger
-// signature: DWS-native: procedure SeekInteger(const fs: Integer)
-// body_size: 55
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SeekInteger  @00610210  body=55  c=0/0 ---
 
 
 /* DWS-native: procedure SeekInteger(const fs: Integer) */
@@ -14536,14 +12098,8 @@ void __stdcall SeekInteger(int fs)
 }
 
 
-// ====================================================================== //
-// addr:      006c55f8
-// name:      SeekStreamTypeBase
-// signature: DWS-native: procedure SeekStreamTypeBase(const fs: Integer; const typ: Pointer; const nam: String; const sm: Integer; useproc: boolean)
-// body_size: 35
-// callers (0): (none)
-// callees (2): FUN_0070b52c, GetDMScriptRoot
-// ====================================================================== //
+// --- SeekStreamTypeBase  @006c55f8  body=35  c=0/2 ---
+//   callees: FUN_0070b52c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SeekStreamTypeBase(const fs: Integer; const typ: Pointer; const nam:
@@ -14562,14 +12118,8 @@ void __stdcall SeekStreamTypeBase(int fs,undefined *typ,char *nam,int sm,bool us
 }
 
 
-// ====================================================================== //
-// addr:      006102dc
-// name:      SeekString
-// signature: DWS-native: procedure SeekString(const fs: Integer)
-// body_size: 49
-// callers (0): (none)
-// callees (1): FUN_008469a8
-// ====================================================================== //
+// --- SeekString  @006102dc  body=49  c=0/1 ---
+//   callees: FUN_008469a8
 
 
 /* DWS-native: procedure SeekString(const fs: Integer) */
@@ -14594,14 +12144,8 @@ void __stdcall SeekString(int fs)
 }
 
 
-// ====================================================================== //
-// addr:      006c56f0
-// name:      SerializedToSerialTypes
-// signature: DWS-native: procedure SerializedToSerialTypes(const clean: Boolean)
-// body_size: 20
-// callers (0): (none)
-// callees (2): FUN_0070bf48, GetDMScriptRoot
-// ====================================================================== //
+// --- SerializedToSerialTypes  @006c56f0  body=20  c=0/2 ---
+//   callees: FUN_0070bf48, GetDMScriptRoot
 
 
 /* DWS-native: procedure SerializedToSerialTypes(const clean: Boolean) */
@@ -14617,14 +12161,8 @@ void __stdcall SerializedToSerialTypes(bool clean)
 }
 
 
-// ====================================================================== //
-// addr:      006bbf0c
-// name:      SetAbsSoundManagerListenerAsObject
-// signature: DWS-native: procedure SetAbsSoundManagerListenerAsObject(const val : Boolean)
-// body_size: 93
-// callers (0): (none)
-// callees (4): FUN_004cb720, FUN_007101f0, FUN_00710280, GetDMScriptRoot
-// ====================================================================== //
+// --- SetAbsSoundManagerListenerAsObject  @006bbf0c  body=93  c=0/4 ---
+//   callees: FUN_004cb720, FUN_007101f0, FUN_00710280, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetAbsSoundManagerListenerAsObject(const val : Boolean) */
@@ -14653,14 +12191,8 @@ void __stdcall SetAbsSoundManagerListenerAsObject(bool val)
 }
 
 
-// ====================================================================== //
-// addr:      0068afec
-// name:      SetActiveTrackNodeList
-// signature: DWS-native: procedure SetActiveTrackNodeList(index : Integer)
-// body_size: 42
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- SetActiveTrackNodeList  @0068afec  body=42  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: procedure SetActiveTrackNodeList(index : Integer) */
@@ -14679,14 +12211,8 @@ void __stdcall SetActiveTrackNodeList(int index)
 }
 
 
-// ====================================================================== //
-// addr:      00698924
-// name:      SetAllFormationLogicsMaxWidth
-// signature: DWS-native: procedure SetAllFormationLogicsMaxWidth(cmaxwidth: Float)
-// body_size: 159
-// callers (0): (none)
-// callees (2): GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- SetAllFormationLogicsMaxWidth  @00698924  body=159  c=0/2 ---
+//   callees: GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: procedure SetAllFormationLogicsMaxWidth(cmaxwidth: Float) */
@@ -14724,14 +12250,8 @@ void __stdcall SetAllFormationLogicsMaxWidth(float cmaxwidth)
 }
 
 
-// ====================================================================== //
-// addr:      006afc54
-// name:      SetAntiAliasing
-// signature: DWS-native: procedure SetAntiAliasing(const val: String)
-// body_size: 53
-// callers (0): (none)
-// callees (3): FUN_00717968, FUN_00895358, GetDMScriptRoot
-// ====================================================================== //
+// --- SetAntiAliasing  @006afc54  body=53  c=0/3 ---
+//   callees: FUN_00717968, FUN_00895358, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetAntiAliasing(const val: String) */
@@ -14752,14 +12272,8 @@ void __stdcall SetAntiAliasing(char *val)
 }
 
 
-// ====================================================================== //
-// addr:      00603a40
-// name:      SetBlendToLightPattern
-// signature: DWS-native: procedure SetBlendToLightPattern(const id : String)
-// body_size: 43
-// callers (0): (none)
-// callees (2): FUN_007ea618, GetDMScriptRoot
-// ====================================================================== //
+// --- SetBlendToLightPattern  @00603a40  body=43  c=0/2 ---
+//   callees: FUN_007ea618, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetBlendToLightPattern(const id : String) */
@@ -14778,14 +12292,8 @@ void __stdcall SetBlendToLightPattern(char *id)
 }
 
 
-// ====================================================================== //
-// addr:      006039f0
-// name:      SetBlendToLightPatternInterval
-// signature: DWS-native: procedure SetBlendToLightPatternInterval(interval : Integer)
-// body_size: 41
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- SetBlendToLightPatternInterval  @006039f0  body=41  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: procedure SetBlendToLightPatternInterval(interval : Integer) */
@@ -14804,14 +12312,8 @@ void __stdcall SetBlendToLightPatternInterval(int interval)
 }
 
 
-// ====================================================================== //
-// addr:      006c3348
-// name:      SetBoolValueByIndex
-// signature: DWS-native: procedure SetBoolValueByIndex(index: Integer; value: Boolean)
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_0086444c, GetDMScriptRoot
-// ====================================================================== //
+// --- SetBoolValueByIndex  @006c3348  body=26  c=0/2 ---
+//   callees: FUN_0086444c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetBoolValueByIndex(index: Integer; value: Boolean) */
@@ -14827,14 +12329,8 @@ void __stdcall SetBoolValueByIndex(int index,bool value)
 }
 
 
-// ====================================================================== //
-// addr:      006c326c
-// name:      SetBoolValueByName
-// signature: DWS-native: procedure SetBoolValueByName(const name: String; value: Boolean)
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_008641d8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetBoolValueByName  @006c326c  body=26  c=0/2 ---
+//   callees: FUN_008641d8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetBoolValueByName(const name: String; value: Boolean) */
@@ -14850,14 +12346,8 @@ void __stdcall SetBoolValueByName(char *name,bool value)
 }
 
 
-// ====================================================================== //
-// addr:      006b8804
-// name:      SetClipCursor
-// signature: DWS-native: procedure SetClipCursor(const val: boolean)
-// body_size: 23
-// callers (0): (none)
-// callees (2): FUN_00717a64, GetDMScriptRoot
-// ====================================================================== //
+// --- SetClipCursor  @006b8804  body=23  c=0/2 ---
+//   callees: FUN_00717a64, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetClipCursor(const val: boolean) */
@@ -14873,14 +12363,8 @@ void __stdcall SetClipCursor(bool val)
 }
 
 
-// ====================================================================== //
-// addr:      006afb20
-// name:      SetDOFEnable
-// signature: DWS-native: procedure SetDOFEnable(const val: Boolean)
-// body_size: 40
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- SetDOFEnable  @006afb20  body=40  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetDOFEnable(const val: Boolean) */
@@ -14900,14 +12384,8 @@ void __stdcall SetDOFEnable(bool val)
 }
 
 
-// ====================================================================== //
-// addr:      006af9a0
-// name:      SetDateTimeManagerEnabled
-// signature: DWS-native: procedure SetDateTimeManagerEnabled(enabled: Boolean)
-// body_size: 18
-// callers (0): (none)
-// callees (1): FUN_00872ce4
-// ====================================================================== //
+// --- SetDateTimeManagerEnabled  @006af9a0  body=18  c=0/1 ---
+//   callees: FUN_00872ce4
 
 
 /* DWS-native: procedure SetDateTimeManagerEnabled(enabled: Boolean) */
@@ -14923,14 +12401,8 @@ void __stdcall SetDateTimeManagerEnabled(bool enabled)
 }
 
 
-// ====================================================================== //
-// addr:      006a90f8
-// name:      SetDay
-// signature: DWS-native: procedure SetDay(day: Integer)
-// body_size: 40
-// callers (0): (none)
-// callees (3): FUN_00705db4, FUN_0087302c, GetDMScriptRoot
-// ====================================================================== //
+// --- SetDay  @006a90f8  body=40  c=0/3 ---
+//   callees: FUN_00705db4, FUN_0087302c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetDay(day: Integer) */
@@ -14952,14 +12424,8 @@ void __stdcall SetDay(int day)
 }
 
 
-// ====================================================================== //
-// addr:      006aedfc
-// name:      SetDisplayMode
-// signature: DWS-native: procedure SetDisplayMode(const mode: String)
-// body_size: 63
-// callers (0): (none)
-// callees (3): FUN_00717b9c, FUN_00895358, GetDMScriptRoot
-// ====================================================================== //
+// --- SetDisplayMode  @006aedfc  body=63  c=0/3 ---
+//   callees: FUN_00717b9c, FUN_00895358, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetDisplayMode(const mode: String) */
@@ -14979,14 +12445,8 @@ void __stdcall SetDisplayMode(char *mode)
 }
 
 
-// ====================================================================== //
-// addr:      006afbb8
-// name:      SetFXAAEnable
-// signature: DWS-native: procedure SetFXAAEnable(const val: Boolean)
-// body_size: 40
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- SetFXAAEnable  @006afbb8  body=40  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetFXAAEnable(const val: Boolean) */
@@ -15006,14 +12466,8 @@ void __stdcall SetFXAAEnable(bool val)
 }
 
 
-// ====================================================================== //
-// addr:      006c32e0
-// name:      SetFloatValueByIndex
-// signature: DWS-native: procedure SetFloatValueByIndex(index: Integer; value: Float)
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_0086429c, GetDMScriptRoot
-// ====================================================================== //
+// --- SetFloatValueByIndex  @006c32e0  body=26  c=0/2 ---
+//   callees: FUN_0086429c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetFloatValueByIndex(index: Integer; value: Float) */
@@ -15030,14 +12484,8 @@ void __stdcall SetFloatValueByIndex(int index,float value)
 }
 
 
-// ====================================================================== //
-// addr:      006c31e4
-// name:      SetFloatValueByName
-// signature: DWS-native: procedure SetFloatValueByName(const name: String; value: Float)
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_00864040, GetDMScriptRoot
-// ====================================================================== //
+// --- SetFloatValueByName  @006c31e4  body=26  c=0/2 ---
+//   callees: FUN_00864040, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetFloatValueByName(const name: String; value: Float) */
@@ -15054,14 +12502,8 @@ void __stdcall SetFloatValueByName(char *name,float value)
 }
 
 
-// ====================================================================== //
-// addr:      006b475c
-// name:      SetFogEnable
-// signature: DWS-native: procedure SetFogEnable(const val: Boolean)
-// body_size: 31
-// callers (0): (none)
-// callees (3): FUN_004d286c, FUN_0057c968, GetDMScriptRoot
-// ====================================================================== //
+// --- SetFogEnable  @006b475c  body=31  c=0/3 ---
+//   callees: FUN_004d286c, FUN_0057c968, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetFogEnable(const val: Boolean) */
@@ -15079,14 +12521,8 @@ void __stdcall SetFogEnable(bool val)
 }
 
 
-// ====================================================================== //
-// addr:      006b6448
-// name:      SetFormatMap
-// signature: DWS-native: procedure SetFormatMap(val: Integer)
-// body_size: 24
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- SetFormatMap  @006b6448  body=24  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: procedure SetFormatMap(val: Integer) */
@@ -15102,14 +12538,8 @@ void __stdcall SetFormatMap(int val)
 }
 
 
-// ====================================================================== //
-// addr:      006bcb54
-// name:      SetFullAmbientSoundVolume
-// signature: DWS-native: procedure SetFullAmbientSoundVolume(value: Float)
-// body_size: 107
-// callers (0): (none)
-// callees (7): FUN_00425ddc, FUN_007102a4, FUN_00834bfc, FUN_00834e0c, FUN_00836280, FUN_008364a4, GetDMScriptRoot
-// ====================================================================== //
+// --- SetFullAmbientSoundVolume  @006bcb54  body=107  c=0/7 ---
+//   callees: FUN_00425ddc, FUN_007102a4, FUN_00834bfc, FUN_00834e0c, FUN_00836280, FUN_008364a4, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetFullAmbientSoundVolume(value: Float) */
@@ -15151,14 +12581,8 @@ void __stdcall SetFullAmbientSoundVolume(float value)
 }
 
 
-// ====================================================================== //
-// addr:      006aedc4
-// name:      SetFullScreenMode
-// signature: DWS-native: procedure SetFullScreenMode(const amode: integer);
-// body_size: 29
-// callers (0): (none)
-// callees (2): FUN_0057b1c4, GetDMScriptRoot
-// ====================================================================== //
+// --- SetFullScreenMode  @006aedc4  body=29  c=0/2 ---
+//   callees: FUN_0057b1c4, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetFullScreenMode(const amode: integer); */
@@ -15174,14 +12598,8 @@ void __stdcall SetFullScreenMode(int amode)
 }
 
 
-// ====================================================================== //
-// addr:      006764ec
-// name:      SetGUPProgressBarFullScreen
-// signature: DWS-native: procedure SetGUPProgressBarFullScreen(value: Boolean)
-// body_size: 35
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUPProgressBarFullScreen  @006764ec  body=35  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUPProgressBarFullScreen(value: Boolean) */
@@ -15198,14 +12616,8 @@ void __stdcall SetGUPProgressBarFullScreen(bool value)
 }
 
 
-// ====================================================================== //
-// addr:      006ac2e0
-// name:      SetGlobalMapGeneratorRandomKey
-// signature: DWS-native: procedure SetGlobalMapGeneratorRandomKey(const randkey0, randkey1: Integer)
-// body_size: 46
-// callers (0): (none)
-// callees (2): GetDMScriptRoot, _System_PackInt64
-// ====================================================================== //
+// --- SetGlobalMapGeneratorRandomKey  @006ac2e0  body=46  c=0/2 ---
+//   callees: GetDMScriptRoot, _System_PackInt64
 
 
 /* DWS-native: procedure SetGlobalMapGeneratorRandomKey(const randkey0, randkey1: Integer) */
@@ -15226,14 +12638,8 @@ void __stdcall SetGlobalMapGeneratorRandomKey(int randkey0,int randkey1)
 }
 
 
-// ====================================================================== //
-// addr:      006b3300
-// name:      SetHeightData
-// signature: DWS-native: procedure SetHeightData(const x, y: Integer; const cheightvalue: Float)
-// body_size: 296
-// callers (0): (none)
-// callees (4): FUN_004a6b30, FUN_007101f8, FUN_0082ee04, GetDMScriptRoot
-// ====================================================================== //
+// --- SetHeightData  @006b3300  body=296  c=0/4 ---
+//   callees: FUN_004a6b30, FUN_007101f8, FUN_0082ee04, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetHeightData(const x, y: Integer; const cheightvalue: Float) */
@@ -15279,14 +12685,8 @@ void __stdcall SetHeightData(int x,int y,float cheightvalue)
 }
 
 
-// ====================================================================== //
-// addr:      006e0634
-// name:      SetHighlightRenderSettings
-// signature: DWS-native: procedure SetHighlightRenderSettings(const size, dirx, diry, dirz: Float; texs: Integer; scaling, visible: Boolean)
-// body_size: 186
-// callers (0): (none)
-// callees (3): FUN_004a2144, FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- SetHighlightRenderSettings  @006e0634  body=186  c=0/3 ---
+//   callees: FUN_004a2144, FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetHighlightRenderSettings(const size, dirx, diry, dirz: Float; texs:
@@ -15325,14 +12725,8 @@ SetHighlightRenderSettings
 }
 
 
-// ====================================================================== //
-// addr:      006a9144
-// name:      SetHour
-// signature: DWS-native: procedure SetHour(hour: Integer)
-// body_size: 40
-// callers (0): (none)
-// callees (3): FUN_00705db4, FUN_008730c0, GetDMScriptRoot
-// ====================================================================== //
+// --- SetHour  @006a9144  body=40  c=0/3 ---
+//   callees: FUN_00705db4, FUN_008730c0, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetHour(hour: Integer) */
@@ -15354,14 +12748,8 @@ void __stdcall SetHour(int hour)
 }
 
 
-// ====================================================================== //
-// addr:      006c3314
-// name:      SetIntValueByIndex
-// signature: DWS-native: procedure SetIntValueByIndex(index: Integer; value: Integer)
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_00864350, GetDMScriptRoot
-// ====================================================================== //
+// --- SetIntValueByIndex  @006c3314  body=26  c=0/2 ---
+//   callees: FUN_00864350, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetIntValueByIndex(index: Integer; value: Integer) */
@@ -15377,14 +12765,8 @@ void __stdcall SetIntValueByIndex(int index,int value)
 }
 
 
-// ====================================================================== //
-// addr:      006c3218
-// name:      SetIntValueByName
-// signature: DWS-native: procedure SetIntValueByName(const name: String; value: Integer)
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_008640f4, GetDMScriptRoot
-// ====================================================================== //
+// --- SetIntValueByName  @006c3218  body=26  c=0/2 ---
+//   callees: FUN_008640f4, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetIntValueByName(const name: String; value: Integer) */
@@ -15400,14 +12782,8 @@ void __stdcall SetIntValueByName(char *name,int value)
 }
 
 
-// ====================================================================== //
-// addr:      0060381c
-// name:      SetLensFlareAngle
-// signature: DWS-native: procedure SetLensFlareAngle(angle : Float)
-// body_size: 40
-// callers (0): (none)
-// callees (2): FUN_00705e08, GetDMScriptRoot
-// ====================================================================== //
+// --- SetLensFlareAngle  @0060381c  body=40  c=0/2 ---
+//   callees: FUN_00705e08, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetLensFlareAngle(angle : Float) */
@@ -15428,14 +12804,8 @@ void __stdcall SetLensFlareAngle(float angle)
 }
 
 
-// ====================================================================== //
-// addr:      006038cc
-// name:      SetLensFlareFileName
-// signature: DWS-native: procedure SetLensFlareFileName(filename : String)
-// body_size: 79
-// callers (0): (none)
-// callees (5): FUN_00405400, FUN_004058b0, FUN_0059ea68, FUN_00705e08, GetDMScriptRoot
-// ====================================================================== //
+// --- SetLensFlareFileName  @006038cc  body=79  c=0/5 ---
+//   callees: FUN_00405400, FUN_004058b0, FUN_0059ea68, FUN_00705e08, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetLensFlareFileName(filename : String) */
@@ -15473,14 +12843,8 @@ void __stdcall SetLensFlareFileName(char *filename)
 }
 
 
-// ====================================================================== //
-// addr:      00603874
-// name:      SetLensFlareZOffset
-// signature: DWS-native: procedure SetLensFlareZOffset(zoffset : Float)
-// body_size: 40
-// callers (0): (none)
-// callees (2): FUN_00705e08, GetDMScriptRoot
-// ====================================================================== //
+// --- SetLensFlareZOffset  @00603874  body=40  c=0/2 ---
+//   callees: FUN_00705e08, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetLensFlareZOffset(zoffset : Float) */
@@ -15501,14 +12865,8 @@ void __stdcall SetLensFlareZOffset(float zoffset)
 }
 
 
-// ====================================================================== //
-// addr:      006039c4
-// name:      SetLightPattern
-// signature: DWS-native: procedure SetLightPattern(const id : String)
-// body_size: 43
-// callers (0): (none)
-// callees (2): FUN_007e9f78, GetDMScriptRoot
-// ====================================================================== //
+// --- SetLightPattern  @006039c4  body=43  c=0/2 ---
+//   callees: FUN_007e9f78, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetLightPattern(const id : String) */
@@ -15527,14 +12885,8 @@ void __stdcall SetLightPattern(char *id)
 }
 
 
-// ====================================================================== //
-// addr:      00603b34
-// name:      SetLightPatternByIndex
-// signature: DWS-native: procedure SetLightPatternByIndex(index : Integer)
-// body_size: 43
-// callers (0): (none)
-// callees (2): FUN_007e9f94, GetDMScriptRoot
-// ====================================================================== //
+// --- SetLightPatternByIndex  @00603b34  body=43  c=0/2 ---
+//   callees: FUN_007e9f94, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetLightPatternByIndex(index : Integer) */
@@ -15553,14 +12905,8 @@ void __stdcall SetLightPatternByIndex(int index)
 }
 
 
-// ====================================================================== //
-// addr:      006637bc
-// name:      SetMinMaxGridCols
-// signature: DWS-native: procedure SetMinMaxGridCols(grhandle: Integer; mincol: Integer; maxcol: Integer)
-// body_size: 39
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetMinMaxGridCols  @006637bc  body=39  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetMinMaxGridCols(grhandle: Integer; mincol: Integer; maxcol: Integer) */
@@ -15582,14 +12928,8 @@ void __stdcall SetMinMaxGridCols(int grhandle,int mincol,int maxcol)
 }
 
 
-// ====================================================================== //
-// addr:      00674f54
-// name:      SetMiniMapFrustumVisible
-// signature: DWS-native: procedure SetMiniMapFrustumVisible(frustumvisible: Boolean)
-// body_size: 35
-// callers (0): (none)
-// callees (2): FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- SetMiniMapFrustumVisible  @00674f54  body=35  c=0/2 ---
+//   callees: FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetMiniMapFrustumVisible(frustumvisible: Boolean) */
@@ -15606,14 +12946,8 @@ void __stdcall SetMiniMapFrustumVisible(bool frustumvisible)
 }
 
 
-// ====================================================================== //
-// addr:      0067b6f4
-// name:      SetMinimapTextureToMaterial
-// signature: DWS-native: function SetMinimapTextureToMaterial(const material: String): Boolean
-// body_size: 32
-// callers (0): (none)
-// callees (3): FUN_00710248, FUN_00770af0, GetDMScriptRoot
-// ====================================================================== //
+// --- SetMinimapTextureToMaterial  @0067b6f4  body=32  c=0/3 ---
+//   callees: FUN_00710248, FUN_00770af0, GetDMScriptRoot
 
 
 /* DWS-native: function SetMinimapTextureToMaterial(const material: String): Boolean */
@@ -15632,14 +12966,8 @@ bool __stdcall SetMinimapTextureToMaterial(char *material)
 }
 
 
-// ====================================================================== //
-// addr:      006a9190
-// name:      SetMinute
-// signature: DWS-native: procedure SetMinute(minute: Integer)
-// body_size: 40
-// callers (0): (none)
-// callees (3): FUN_00705db4, FUN_00873150, GetDMScriptRoot
-// ====================================================================== //
+// --- SetMinute  @006a9190  body=40  c=0/3 ---
+//   callees: FUN_00705db4, FUN_00873150, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetMinute(minute: Integer) */
@@ -15661,14 +12989,8 @@ void __stdcall SetMinute(int minute)
 }
 
 
-// ====================================================================== //
-// addr:      006a90ac
-// name:      SetMonth
-// signature: DWS-native: procedure SetMonth(month: Integer)
-// body_size: 40
-// callers (0): (none)
-// callees (3): FUN_00705db4, FUN_00872f98, GetDMScriptRoot
-// ====================================================================== //
+// --- SetMonth  @006a90ac  body=40  c=0/3 ---
+//   callees: FUN_00705db4, FUN_00872f98, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetMonth(month: Integer) */
@@ -15690,14 +13012,8 @@ void __stdcall SetMonth(int month)
 }
 
 
-// ====================================================================== //
-// addr:      006c33b8
-// name:      SetNameByIndex
-// signature: DWS-native: procedure SetNameByIndex(index: Integer; const name: String)
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_008644a0, GetDMScriptRoot
-// ====================================================================== //
+// --- SetNameByIndex  @006c33b8  body=26  c=0/2 ---
+//   callees: FUN_008644a0, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetNameByIndex(index: Integer; const name: String) */
@@ -15713,14 +13029,7 @@ void __stdcall SetNameByIndex(int index,char *name)
 }
 
 
-// ====================================================================== //
-// addr:      006b4bf4
-// name:      SetOGLTextureLODBias
-// signature: DWS-native: procedure SetOGLTextureLODBias(bias: Float)
-// body_size: 17
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SetOGLTextureLODBias  @006b4bf4  body=17  c=0/0 ---
 
 
 /* DWS-native: procedure SetOGLTextureLODBias(bias: Float) */
@@ -15733,14 +13042,8 @@ void __stdcall SetOGLTextureLODBias(float bias)
 }
 
 
-// ====================================================================== //
-// addr:      006b389c
-// name:      SetObjectBasedVisibilityCulling
-// signature: DWS-native: procedure SetObjectBasedVisibilityCulling(const val: Boolean)
-// body_size: 55
-// callers (0): (none)
-// callees (3): FUN_00710238, FUN_00822024, GetDMScriptRoot
-// ====================================================================== //
+// --- SetObjectBasedVisibilityCulling  @006b389c  body=55  c=0/3 ---
+//   callees: FUN_00710238, FUN_00822024, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetObjectBasedVisibilityCulling(const val: Boolean) */
@@ -15765,14 +13068,8 @@ void __stdcall SetObjectBasedVisibilityCulling(bool val)
 }
 
 
-// ====================================================================== //
-// addr:      006b3e20
-// name:      SetPerformanceView
-// signature: DWS-native: procedure SetPerformanceView(atotal, arender, aprogress, alansend, alanrecv: Boolean)
-// body_size: 38
-// callers (0): (none)
-// callees (2): FUN_00717d8c, GetDMScriptRoot
-// ====================================================================== //
+// --- SetPerformanceView  @006b3e20  body=38  c=0/2 ---
+//   callees: FUN_00717d8c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetPerformanceView(atotal, arender, aprogress, alansend, alanrecv: Boolean)
@@ -15796,14 +13093,8 @@ SetPerformanceView(bool atotal,bool arender,bool aprogress,bool alansend,bool al
 }
 
 
-// ====================================================================== //
-// addr:      006ab7c8
-// name:      SetPickedObjectsTargetPosition
-// signature: DWS-native: procedure SetPickedObjectsTargetPosition(x: Float; y: Float; z: Float)
-// body_size: 69
-// callers (0): (none)
-// callees (2): FUN_005f2a70, GetDMScriptRoot
-// ====================================================================== //
+// --- SetPickedObjectsTargetPosition  @006ab7c8  body=69  c=0/2 ---
+//   callees: FUN_005f2a70, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetPickedObjectsTargetPosition(x: Float; y: Float; z: Float) */
@@ -15829,14 +13120,8 @@ void __stdcall SetPickedObjectsTargetPosition(float x,float y,float z)
 }
 
 
-// ====================================================================== //
-// addr:      006bbeb4
-// name:      SetPosSoundManagerListenerAsObject
-// signature: DWS-native: procedure SetPosSoundManagerListenerAsObject(const x, y, z : Float)
-// body_size: 43
-// callers (0): (none)
-// callees (3): FUN_007101f0, FUN_00890ca4, GetDMScriptRoot
-// ====================================================================== //
+// --- SetPosSoundManagerListenerAsObject  @006bbeb4  body=43  c=0/3 ---
+//   callees: FUN_007101f0, FUN_00890ca4, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetPosSoundManagerListenerAsObject(const x, y, z : Float) */
@@ -15858,14 +13143,8 @@ void __stdcall SetPosSoundManagerListenerAsObject(float x,float y,float z)
 }
 
 
-// ====================================================================== //
-// addr:      0069a6a4
-// name:      SetProgressMaxDisabled
-// signature: DWS-native: procedure SetProgressMaxDisabled(const v: Boolean)
-// body_size: 26
-// callers (0): (none)
-// callees (2): GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- SetProgressMaxDisabled  @0069a6a4  body=26  c=0/2 ---
+//   callees: GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: procedure SetProgressMaxDisabled(const v: Boolean) */
@@ -15882,14 +13161,8 @@ void __stdcall SetProgressMaxDisabled(bool v)
 }
 
 
-// ====================================================================== //
-// addr:      0069a66c
-// name:      SetProgressPlayersPriority
-// signature: DWS-native: procedure SetProgressPlayersPriority(const v: Integer)
-// body_size: 25
-// callers (0): (none)
-// callees (3): FUN_0078faec, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- SetProgressPlayersPriority  @0069a66c  body=25  c=0/3 ---
+//   callees: FUN_0078faec, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: procedure SetProgressPlayersPriority(const v: Integer) */
@@ -15906,14 +13179,8 @@ void __stdcall SetProgressPlayersPriority(int v)
 }
 
 
-// ====================================================================== //
-// addr:      0069a63c
-// name:      SetProgressPlayersThread
-// signature: DWS-native: procedure SetProgressPlayersThread(const v: Boolean)
-// body_size: 25
-// callers (0): (none)
-// callees (3): FUN_0078fab8, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- SetProgressPlayersThread  @0069a63c  body=25  c=0/3 ---
+//   callees: FUN_0078fab8, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: procedure SetProgressPlayersThread(const v: Boolean) */
@@ -15930,14 +13197,8 @@ void __stdcall SetProgressPlayersThread(bool v)
 }
 
 
-// ====================================================================== //
-// addr:      006acc90
-// name:      SetProgressingPauseMode
-// signature: DWS-native: procedure SetProgressingPauseMode(value: Boolean)
-// body_size: 23
-// callers (0): (none)
-// callees (2): FUN_007175d0, GetDMScriptRoot
-// ====================================================================== //
+// --- SetProgressingPauseMode  @006acc90  body=23  c=0/2 ---
+//   callees: FUN_007175d0, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetProgressingPauseMode(value: Boolean) */
@@ -15953,14 +13214,8 @@ void __stdcall SetProgressingPauseMode(bool value)
 }
 
 
-// ====================================================================== //
-// addr:      006afb6c
-// name:      SetSSAOEnable
-// signature: DWS-native: procedure SetSSAOEnable(const val: Boolean)
-// body_size: 40
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- SetSSAOEnable  @006afb6c  body=40  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetSSAOEnable(const val: Boolean) */
@@ -15980,14 +13235,8 @@ void __stdcall SetSSAOEnable(bool val)
 }
 
 
-// ====================================================================== //
-// addr:      006ac89c
-// name:      SetSeasonType
-// signature: DWS-native: procedure SetSeasonType(index: integer)
-// body_size: 103
-// callers (0): (none)
-// callees (3): FUN_00576e08, FUN_00739268, GetDMScriptRoot
-// ====================================================================== //
+// --- SetSeasonType  @006ac89c  body=103  c=0/3 ---
+//   callees: FUN_00576e08, FUN_00739268, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetSeasonType(index: integer) */
@@ -16014,14 +13263,8 @@ void __stdcall SetSeasonType(int index)
 }
 
 
-// ====================================================================== //
-// addr:      006a91dc
-// name:      SetSecond
-// signature: DWS-native: procedure SetSecond(second: Integer)
-// body_size: 40
-// callers (0): (none)
-// callees (3): FUN_00705db4, FUN_008731e0, GetDMScriptRoot
-// ====================================================================== //
+// --- SetSecond  @006a91dc  body=40  c=0/3 ---
+//   callees: FUN_00705db4, FUN_008731e0, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetSecond(second: Integer) */
@@ -16043,14 +13286,8 @@ void __stdcall SetSecond(int second)
 }
 
 
-// ====================================================================== //
-// addr:      00603528
-// name:      SetSkyDomeActive
-// signature: DWS-native: procedure SetSkyDomeActive(active: boolean)
-// body_size: 51
-// callers (0): (none)
-// callees (2): FUN_00705e08, GetDMScriptRoot
-// ====================================================================== //
+// --- SetSkyDomeActive  @00603528  body=51  c=0/2 ---
+//   callees: FUN_00705e08, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetSkyDomeActive(active: boolean) */
@@ -16071,14 +13308,8 @@ void __stdcall SetSkyDomeActive(bool active)
 }
 
 
-// ====================================================================== //
-// addr:      006034c4
-// name:      SetSkyDomeVisible
-// signature: DWS-native: procedure SetSkyDomeVisible(visible: boolean)
-// body_size: 51
-// callers (0): (none)
-// callees (2): FUN_00705e08, GetDMScriptRoot
-// ====================================================================== //
+// --- SetSkyDomeVisible  @006034c4  body=51  c=0/2 ---
+//   callees: FUN_00705e08, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetSkyDomeVisible(visible: boolean) */
@@ -16099,14 +13330,8 @@ void __stdcall SetSkyDomeVisible(bool visible)
 }
 
 
-// ====================================================================== //
-// addr:      006afbe0
-// name:      SetTextureFilteringQuality
-// signature: DWS-native: procedure SetTextureFilteringQuality(const val: String)
-// body_size: 116
-// callers (0): (none)
-// callees (5): FUN_0057d328, FUN_0057d3a0, FUN_00754088, FUN_00895358, GetDMScriptRoot
-// ====================================================================== //
+// --- SetTextureFilteringQuality  @006afbe0  body=116  c=0/5 ---
+//   callees: FUN_0057d328, FUN_0057d3a0, FUN_00754088, FUN_00895358, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetTextureFilteringQuality(const val: String) */
@@ -16137,14 +13362,8 @@ void __stdcall SetTextureFilteringQuality(char *val)
 }
 
 
-// ====================================================================== //
-// addr:      006b1d50
-// name:      SetTileIndex
-// signature: DWS-native: procedure SetTileIndex(const i, j, tile: Integer)
-// body_size: 52
-// callers (0): (none)
-// callees (3): FUN_007101f8, FUN_008326b8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetTileIndex  @006b1d50  body=52  c=0/3 ---
+//   callees: FUN_007101f8, FUN_008326b8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetTileIndex(const i, j, tile: Integer) */
@@ -16166,14 +13385,8 @@ void __stdcall SetTileIndex(int i,int j,int tile)
 }
 
 
-// ====================================================================== //
-// addr:      006ac604
-// name:      SetTimeSpeedFactor
-// signature: DWS-native: procedure SetTimeSpeedFactor(factor: Float)
-// body_size: 48
-// callers (0): (none)
-// callees (3): FUN_00710228, FUN_00872e6c, GetDMScriptRoot
-// ====================================================================== //
+// --- SetTimeSpeedFactor  @006ac604  body=48  c=0/3 ---
+//   callees: FUN_00710228, FUN_00872e6c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetTimeSpeedFactor(factor: Float) */
@@ -16196,14 +13409,8 @@ void __stdcall SetTimeSpeedFactor(float factor)
 }
 
 
-// ====================================================================== //
-// addr:      006afd20
-// name:      SetVSyncMode
-// signature: DWS-native: procedure SetVSyncMode(const val: String)
-// body_size: 56
-// callers (0): (none)
-// callees (3): FUN_0057c9f4, FUN_00895358, GetDMScriptRoot
-// ====================================================================== //
+// --- SetVSyncMode  @006afd20  body=56  c=0/3 ---
+//   callees: FUN_0057c9f4, FUN_00895358, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetVSyncMode(const val: String) */
@@ -16224,14 +13431,8 @@ void __stdcall SetVSyncMode(char *val)
 }
 
 
-// ====================================================================== //
-// addr:      006c32a4
-// name:      SetValueByIndex
-// signature: DWS-native: procedure SetValueByIndex(index: Integer; const value: String)
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_0086422c, GetDMScriptRoot
-// ====================================================================== //
+// --- SetValueByIndex  @006c32a4  body=26  c=0/2 ---
+//   callees: FUN_0086422c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetValueByIndex(index: Integer; const value: String) */
@@ -16247,14 +13448,8 @@ void __stdcall SetValueByIndex(int index,char *value)
 }
 
 
-// ====================================================================== //
-// addr:      006c31a8
-// name:      SetValueByName
-// signature: DWS-native: procedure SetValueByName(const name: String; const value: String)
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_00863fd0, GetDMScriptRoot
-// ====================================================================== //
+// --- SetValueByName  @006c31a8  body=26  c=0/2 ---
+//   callees: FUN_00863fd0, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetValueByName(const name: String; const value: String) */
@@ -16270,14 +13465,8 @@ void __stdcall SetValueByName(char *name,char *value)
 }
 
 
-// ====================================================================== //
-// addr:      006c33d4
-// name:      SetVarsCount
-// signature: DWS-native: procedure SetVarsCount(count: Integer)
-// body_size: 23
-// callers (0): (none)
-// callees (2): FUN_008644b8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetVarsCount  @006c33d4  body=23  c=0/2 ---
+//   callees: FUN_008644b8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetVarsCount(count: Integer) */
@@ -16293,14 +13482,8 @@ void __stdcall SetVarsCount(int count)
 }
 
 
-// ====================================================================== //
-// addr:      006b384c
-// name:      SetVisibilityCulling
-// signature: DWS-native: procedure SetVisibilityCulling(const val: Boolean)
-// body_size: 55
-// callers (0): (none)
-// callees (3): FUN_00710238, FUN_00822024, GetDMScriptRoot
-// ====================================================================== //
+// --- SetVisibilityCulling  @006b384c  body=55  c=0/3 ---
+//   callees: FUN_00710238, FUN_00822024, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetVisibilityCulling(const val: Boolean) */
@@ -16325,14 +13508,8 @@ void __stdcall SetVisibilityCulling(bool val)
 }
 
 
-// ====================================================================== //
-// addr:      006a9060
-// name:      SetYear
-// signature: DWS-native: procedure SetYear(year: Integer)
-// body_size: 40
-// callers (0): (none)
-// callees (3): FUN_00705db4, FUN_00872f04, GetDMScriptRoot
-// ====================================================================== //
+// --- SetYear  @006a9060  body=40  c=0/3 ---
+//   callees: FUN_00705db4, FUN_00872f04, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetYear(year: Integer) */
@@ -16354,14 +13531,8 @@ void __stdcall SetYear(int year)
 }
 
 
-// ====================================================================== //
-// addr:      006de920
-// name:      SetupThrowBehaviourSpeed
-// signature: DWS-native: procedure SetupThrowBehaviourSpeed(behaviour: Integer)
-// body_size: 19
-// callers (0): (none)
-// callees (1): FUN_0062415c
-// ====================================================================== //
+// --- SetupThrowBehaviourSpeed  @006de920  body=19  c=0/1 ---
+//   callees: FUN_0062415c
 
 
 /* DWS-native: procedure SetupThrowBehaviourSpeed(behaviour: Integer) */
@@ -16376,14 +13547,8 @@ void __stdcall SetupThrowBehaviourSpeed(int behaviour)
 }
 
 
-// ====================================================================== //
-// addr:      0060e324
-// name:      Sin
-// signature: DWS-native: function Sin(const val: Float): Float
-// body_size: 24
-// callers (0): (none)
-// callees (1): FUN_0040342c
-// ====================================================================== //
+// --- Sin  @0060e324  body=24  c=0/1 ---
+//   callees: FUN_0040342c
 
 
 /* DWS-native: function Sin(const val: Float): Float */
@@ -16398,14 +13563,7 @@ float __stdcall Sin(float val)
 }
 
 
-// ====================================================================== //
-// addr:      0060fe60
-// name:      SizeFile
-// signature: DWS-native: function SizeFile(const fs: Integer): Integer
-// body_size: 63
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SizeFile  @0060fe60  body=63  c=0/0 ---
 
 
 /* DWS-native: function SizeFile(const fs: Integer): Integer */
@@ -16432,14 +13590,8 @@ int __stdcall SizeFile(int fs)
 }
 
 
-// ====================================================================== //
-// addr:      006c5790
-// name:      SizeOfSerialTypes
-// signature: DWS-native: function SizeOfSerialTypes: Integer
-// body_size: 60
-// callers (0): (none)
-// callees (3): FUN_0052012c, FUN_0070afa0, GetDMScriptRoot
-// ====================================================================== //
+// --- SizeOfSerialTypes  @006c5790  body=60  c=0/3 ---
+//   callees: FUN_0052012c, FUN_0070afa0, GetDMScriptRoot
 
 
 /* DWS-native: function SizeOfSerialTypes: Integer */
@@ -16472,14 +13624,8 @@ int __stdcall SizeOfSerialTypes(void)
 }
 
 
-// ====================================================================== //
-// addr:      0040842c
-// name:      Sleep
-// signature: (none)
-// body_size: 6
-// callers (6): FUN_004095f4, FUN_004097b0, FUN_00409a38, FUN_00409d48, FUN_0046eed4, FUN_00891628
-// callees (0): (none)
-// ====================================================================== //
+// --- Sleep  @0040842c  body=6  c=6/0 ---
+//   callers: FUN_004095f4, FUN_004097b0, FUN_00409a38, FUN_00409d48, FUN_0046eed4, FUN_00891628
 
 
 void __stdcall Sleep(int milisecvalue)
@@ -16492,14 +13638,8 @@ void __stdcall Sleep(int milisecvalue)
 }
 
 
-// ====================================================================== //
-// addr:      0040842c
-// name:      Sleep
-// signature: (none)
-// body_size: 6
-// callers (6): FUN_004095f4, FUN_004097b0, FUN_00409a38, FUN_00409d48, FUN_0046eed4, FUN_00891628
-// callees (0): (none)
-// ====================================================================== //
+// --- Sleep  @0040842c  body=6  c=6/0 ---
+//   callers: FUN_004095f4, FUN_004097b0, FUN_00409a38, FUN_00409d48, FUN_0046eed4, FUN_00891628
 
 
 void __stdcall Sleep(int milisecvalue)
@@ -16512,14 +13652,8 @@ void __stdcall Sleep(int milisecvalue)
 }
 
 
-// ====================================================================== //
-// addr:      0040842c
-// name:      Sleep
-// signature: (none)
-// body_size: 6
-// callers (6): FUN_004095f4, FUN_004097b0, FUN_00409a38, FUN_00409d48, FUN_0046eed4, FUN_00891628
-// callees (0): (none)
-// ====================================================================== //
+// --- Sleep  @0040842c  body=6  c=6/0 ---
+//   callers: FUN_004095f4, FUN_004097b0, FUN_00409a38, FUN_00409d48, FUN_0046eed4, FUN_00891628
 
 
 void __stdcall Sleep(int milisecvalue)
@@ -16532,14 +13666,8 @@ void __stdcall Sleep(int milisecvalue)
 }
 
 
-// ====================================================================== //
-// addr:      006b30ec
-// name:      SmoothTerrain
-// signature: DWS-native: procedure SmoothTerrain(const x, y: Integer; const round: Boolean; const mb: Integer)
-// body_size: 50
-// callers (0): (none)
-// callees (3): FUN_007101f8, FUN_0080f848, GetDMScriptRoot
-// ====================================================================== //
+// --- SmoothTerrain  @006b30ec  body=50  c=0/3 ---
+//   callees: FUN_007101f8, FUN_0080f848, GetDMScriptRoot
 
 
 /* DWS-native: procedure SmoothTerrain(const x, y: Integer; const round: Boolean; const mb: Integer)
@@ -16565,14 +13693,7 @@ void __stdcall SmoothTerrain(int x,int y,bool round,int mb)
 }
 
 
-// ====================================================================== //
-// addr:      0060e30c
-// name:      Sqr
-// signature: DWS-native: function Sqr(const val: Float): Float
-// body_size: 22
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- Sqr  @0060e30c  body=22  c=0/0 ---
 
 
 /* DWS-native: function Sqr(const val: Float): Float */
@@ -16586,14 +13707,7 @@ float __stdcall Sqr(float val)
 }
 
 
-// ====================================================================== //
-// addr:      0060e2f4
-// name:      Sqrt
-// signature: DWS-native: function Sqrt(const val: Float): Float
-// body_size: 21
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- Sqrt  @0060e2f4  body=21  c=0/0 ---
 
 
 /* DWS-native: function Sqrt(const val: Float): Float */
@@ -16607,14 +13721,8 @@ float __stdcall Sqrt(float val)
 }
 
 
-// ====================================================================== //
-// addr:      006b28d8
-// name:      StandPattern
-// signature: DWS-native: procedure StandPattern(const plhandle: Integer; const patternname: String; const standx, standz, rotangle: Float)
-// body_size: 88
-// callers (0): (none)
-// callees (4): FUN_00706180, FUN_0075c228, FUN_0075d11c, GetDMScriptRoot
-// ====================================================================== //
+// --- StandPattern  @006b28d8  body=88  c=0/4 ---
+//   callees: FUN_00706180, FUN_0075c228, FUN_0075d11c, GetDMScriptRoot
 
 
 /* DWS-native: procedure StandPattern(const plhandle: Integer; const patternname: String; const
@@ -16642,14 +13750,8 @@ void __stdcall StandPattern(int plhandle,char *patternname,float standx,float st
 }
 
 
-// ====================================================================== //
-// addr:      006b2930
-// name:      StandPatternAdv
-// signature: DWS-native: function StandPatternAdv(const plhandle: Integer; const patternname: String; const standx, standz, rotangle: Float; makegr, movetopar: Boolean; grname, parbase: String; parind: Integer): Integer
-// body_size: 525
-// callers (0): (none)
-// callees (19): FUN_00405400, FUN_00405424, FUN_00405454, FUN_00405498, FUN_0040570c, FUN_004058b0, FUN_0040be30, FUN_0040c758, ... +11 more
-// ====================================================================== //
+// --- StandPatternAdv  @006b2930  body=525  c=0/19 ---
+//   callees: FUN_00405400, FUN_00405424, FUN_00405454, FUN_00405498, FUN_0040570c, FUN_004058b0, FUN_0040be30, FUN_0040c758, ... +11 more
 
 
 /* DWS-native: function StandPatternAdv(const plhandle: Integer; const patternname: String; const
@@ -16783,14 +13885,8 @@ StandPatternAdv(int plhandle,char *patternname,float standx,float standz,float r
 }
 
 
-// ====================================================================== //
-// addr:      006b2878
-// name:      StandPatternWithAngle
-// signature: DWS-native: procedure StandPatternWithAngle(const plhandle: Integer; const patternname: String; const standx, standz, rotangle, minangle, maxangle: Float)
-// body_size: 94
-// callers (0): (none)
-// callees (4): FUN_00706180, FUN_00755f30, FUN_0075d11c, GetDMScriptRoot
-// ====================================================================== //
+// --- StandPatternWithAngle  @006b2878  body=94  c=0/4 ---
+//   callees: FUN_00706180, FUN_00755f30, FUN_0075d11c, GetDMScriptRoot
 
 
 /* DWS-native: procedure StandPatternWithAngle(const plhandle: Integer; const patternname: String;
@@ -16821,14 +13917,8 @@ StandPatternWithAngle
 }
 
 
-// ====================================================================== //
-// addr:      006b2b60
-// name:      StandPatternWithAngleAdv
-// signature: DWS-native: function StandPatternWithAngleAdv(const plhandle: Integer; const patternname: String; const standx, standz, rotangle, minangle, maxangle: Float; makegr, movetopar: Boolean; grname, parbase: String; parind: Integer): Integer
-// body_size: 531
-// callers (0): (none)
-// callees (19): FUN_00405400, FUN_00405424, FUN_00405454, FUN_00405498, FUN_0040570c, FUN_004058b0, FUN_0040be30, FUN_0040c758, ... +11 more
-// ====================================================================== //
+// --- StandPatternWithAngleAdv  @006b2b60  body=531  c=0/19 ---
+//   callees: FUN_00405400, FUN_00405424, FUN_00405454, FUN_00405498, FUN_0040570c, FUN_004058b0, FUN_0040be30, FUN_0040c758, ... +11 more
 
 
 /* DWS-native: function StandPatternWithAngleAdv(const plhandle: Integer; const patternname: String;
@@ -16963,14 +14053,8 @@ StandPatternWithAngleAdv
 }
 
 
-// ====================================================================== //
-// addr:      0060dff4
-// name:      SubStr
-// signature: DWS-native: function SubStr(const source: String; aindex, acount: Integer): String
-// body_size: 25
-// callers (0): (none)
-// callees (1): FUN_00405920
-// ====================================================================== //
+// --- SubStr  @0060dff4  body=25  c=0/1 ---
+//   callees: FUN_00405920
 
 
 /* DWS-native: function SubStr(const source: String; aindex, acount: Integer): String */
@@ -16986,14 +14070,8 @@ char * __stdcall SubStr(char *source,int aindex,int acount)
 }
 
 
-// ====================================================================== //
-// addr:      006ac320
-// name:      SwitchApplication
-// signature: DWS-native: procedure SwitchApplication(const app: String; const params: String)
-// body_size: 56
-// callers (0): (none)
-// callees (3): FUN_004058c0, GetDMScriptRoot, ShellExecuteA
-// ====================================================================== //
+// --- SwitchApplication  @006ac320  body=56  c=0/3 ---
+//   callees: FUN_004058c0, GetDMScriptRoot, ShellExecuteA
 
 
 /* DWS-native: procedure SwitchApplication(const app: String; const params: String) */
@@ -17018,14 +14096,8 @@ void __stdcall SwitchApplication(char *app,char *params)
 }
 
 
-// ====================================================================== //
-// addr:      006c315c
-// name:      SwitchTo
-// signature: DWS-native: procedure SwitchTo(const state: String)
-// body_size: 23
-// callers (0): (none)
-// callees (2): FUN_00863a38, GetDMScriptRoot
-// ====================================================================== //
+// --- SwitchTo  @006c315c  body=23  c=0/2 ---
+//   callees: FUN_00863a38, GetDMScriptRoot
 
 
 /* DWS-native: procedure SwitchTo(const state: String) */
@@ -17041,14 +14113,8 @@ void __stdcall SwitchTo(char *state)
 }
 
 
-// ====================================================================== //
-// addr:      0060e354
-// name:      Tan
-// signature: DWS-native: function Tan(const val: Float): Float
-// body_size: 24
-// callers (0): (none)
-// callees (1): FUN_004a6924
-// ====================================================================== //
+// --- Tan  @0060e354  body=24  c=0/1 ---
+//   callees: FUN_004a6924
 
 
 /* DWS-native: function Tan(const val: Float): Float */
@@ -17063,14 +14129,8 @@ float __stdcall Tan(float val)
 }
 
 
-// ====================================================================== //
-// addr:      0060dc98
-// name:      TimeLog
-// signature: DWS-native: procedure TimeLog(const msg: String)
-// body_size: 52
-// callers (0): (none)
-// callees (2): FUN_00405400, FUN_008cea8c
-// ====================================================================== //
+// --- TimeLog  @0060dc98  body=52  c=0/2 ---
+//   callees: FUN_00405400, FUN_008cea8c
 
 
 /* DWS-native: procedure TimeLog(const msg: String) */
@@ -17100,14 +14160,8 @@ void __stdcall TimeLog(char *msg)
 }
 
 
-// ====================================================================== //
-// addr:      0060dd58
-// name:      TimeLogReset
-// signature: DWS-native: procedure TimeLogReset()
-// body_size: 6
-// callers (0): (none)
-// callees (1): FUN_008ce448
-// ====================================================================== //
+// --- TimeLogReset  @0060dd58  body=6  c=0/1 ---
+//   callees: FUN_008ce448
 
 
 /* DWS-native: procedure TimeLogReset() */
@@ -17120,14 +14174,7 @@ void __stdcall TimeLogReset(void)
 }
 
 
-// ====================================================================== //
-// addr:      0060dbd0
-// name:      Trace
-// signature: DWS-native: procedure Trace(const msg: String)
-// body_size: 7
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- Trace  @0060dbd0  body=7  c=0/0 ---
 
 
 /* DWS-native: procedure Trace(const msg: String) */
@@ -17139,14 +14186,8 @@ void __stdcall Trace(char *msg)
 }
 
 
-// ====================================================================== //
-// addr:      006b7f88
-// name:      TraceLineQuadTree
-// signature: DWS-native: function TraceLineQuadTree(stx, stz, endx, endz: Float; prior, quadtree: Integer): Boolean
-// body_size: 133
-// callers (0): (none)
-// callees (5): FUN_00406b7c, FUN_004a2144, FUN_0050fba0, FUN_0084d05c, GetDMScriptRoot
-// ====================================================================== //
+// --- TraceLineQuadTree  @006b7f88  body=133  c=0/5 ---
+//   callees: FUN_00406b7c, FUN_004a2144, FUN_0050fba0, FUN_0084d05c, GetDMScriptRoot
 
 
 /* DWS-native: function TraceLineQuadTree(stx, stz, endx, endz: Float; prior, quadtree: Integer):
@@ -17182,14 +14223,8 @@ bool __stdcall TraceLineQuadTree(float stx,float stz,float endx,float endz,int p
 }
 
 
-// ====================================================================== //
-// addr:      006b8010
-// name:      TraceLineQuadTreeExt
-// signature: DWS-native: function TraceLineQuadTreeExt(stx, stz, endx, endz: Float; prior, quadtree: Integer; var resnearx, resnearz, resfarx, resfarz: Float): Boolean
-// body_size: 202
-// callers (0): (none)
-// callees (5): FUN_00406b7c, FUN_004a2144, FUN_0050fba0, FUN_0084c63c, GetDMScriptRoot
-// ====================================================================== //
+// --- TraceLineQuadTreeExt  @006b8010  body=202  c=0/5 ---
+//   callees: FUN_00406b7c, FUN_004a2144, FUN_0050fba0, FUN_0084c63c, GetDMScriptRoot
 
 
 /* DWS-native: function TraceLineQuadTreeExt(stx, stz, endx, endz: Float; prior, quadtree: Integer;
@@ -17241,14 +14276,8 @@ TraceLineQuadTreeExt
 }
 
 
-// ====================================================================== //
-// addr:      0060e1dc
-// name:      Trunc
-// signature: DWS-native: function Trunc(const val: Float): Integer
-// body_size: 15
-// callers (0): (none)
-// callees (1): FUN_004a698c
-// ====================================================================== //
+// --- Trunc  @0060e1dc  body=15  c=0/1 ---
+//   callees: FUN_004a698c
 
 
 /* DWS-native: function Trunc(const val: Float): Integer */
@@ -17263,14 +14292,8 @@ int __stdcall Trunc(float val)
 }
 
 
-// ====================================================================== //
-// addr:      0060e110
-// name:      UInt64ToStr
-// signature: DWS-native: function UInt64ToStr(const n: pointer): string
-// body_size: 48
-// callers (0): (none)
-// callees (2): FUN_00405664, FUN_00406934
-// ====================================================================== //
+// --- UInt64ToStr  @0060e110  body=48  c=0/2 ---
+//   callees: FUN_00405664, FUN_00406934
 
 
 /* DWS-native: function UInt64ToStr(const n: pointer): string */
@@ -17290,14 +14313,8 @@ char * __stdcall UInt64ToStr(undefined *n)
 }
 
 
-// ====================================================================== //
-// addr:      0060e0ac
-// name:      UIntToStr
-// signature: DWS-native: function UIntToStr(const n: pointer): string
-// body_size: 49
-// callers (0): (none)
-// callees (2): FUN_00405664, FUN_00406934
-// ====================================================================== //
+// --- UIntToStr  @0060e0ac  body=49  c=0/2 ---
+//   callees: FUN_00405664, FUN_00406934
 
 
 /* DWS-native: function UIntToStr(const n: pointer): string */
@@ -17316,14 +14333,8 @@ char * __stdcall UIntToStr(undefined *n)
 }
 
 
-// ====================================================================== //
-// addr:      006bcaf4
-// name:      UnloadAmbientThread
-// signature: DWS-native: function UnloadAmbientThread(thread: Integer): Boolean
-// body_size: 96
-// callers (0): (none)
-// callees (6): FUN_00425ddc, FUN_00514c80, FUN_00514d0c, FUN_007102a4, FUN_00834e0c, GetDMScriptRoot
-// ====================================================================== //
+// --- UnloadAmbientThread  @006bcaf4  body=96  c=0/6 ---
+//   callees: FUN_00425ddc, FUN_00514c80, FUN_00514d0c, FUN_007102a4, FUN_00834e0c, GetDMScriptRoot
 
 
 /* DWS-native: function UnloadAmbientThread(thread: Integer): Boolean */
@@ -17361,14 +14372,8 @@ bool __stdcall UnloadAmbientThread(int thread)
 }
 
 
-// ====================================================================== //
-// addr:      006b2814
-// name:      UnloadPatterns
-// signature: DWS-native: procedure UnloadPatterns(const binunload, objunload: Boolean)
-// body_size: 46
-// callers (0): (none)
-// callees (2): FUN_0075dbc4, GetDMScriptRoot
-// ====================================================================== //
+// --- UnloadPatterns  @006b2814  body=46  c=0/2 ---
+//   callees: FUN_0075dbc4, GetDMScriptRoot
 
 
 /* DWS-native: procedure UnloadPatterns(const binunload, objunload: Boolean) */
@@ -17388,14 +14393,8 @@ void __stdcall UnloadPatterns(bool binunload,bool objunload)
 }
 
 
-// ====================================================================== //
-// addr:      006b3d2c
-// name:      UnlockUpdating
-// signature: DWS-native: procedure UnlockUpdating
-// body_size: 25
-// callers (0): (none)
-// callees (2): FUN_0071749c, GetDMScriptRoot
-// ====================================================================== //
+// --- UnlockUpdating  @006b3d2c  body=25  c=0/2 ---
+//   callees: FUN_0071749c, GetDMScriptRoot
 
 
 /* DWS-native: procedure UnlockUpdating */
@@ -17414,14 +14413,8 @@ void __stdcall UnlockUpdating(void)
 }
 
 
-// ====================================================================== //
-// addr:      006768f0
-// name:      UnregisterGUIAllShortcuts
-// signature: DWS-native: procedure UnregisterGUIAllShortcuts()
-// body_size: 19
-// callers (0): (none)
-// callees (3): FUN_00710248, FUN_007703d4, GetDMScriptRoot
-// ====================================================================== //
+// --- UnregisterGUIAllShortcuts  @006768f0  body=19  c=0/3 ---
+//   callees: FUN_00710248, FUN_007703d4, GetDMScriptRoot
 
 
 /* DWS-native: procedure UnregisterGUIAllShortcuts() */
@@ -17438,14 +14431,8 @@ void __stdcall UnregisterGUIAllShortcuts(void)
 }
 
 
-// ====================================================================== //
-// addr:      006768d4
-// name:      UnregisterGUIShortcut
-// signature: DWS-native: procedure UnregisterGUIShortcut(const name: String)
-// body_size: 28
-// callers (0): (none)
-// callees (3): FUN_00710248, FUN_00770330, GetDMScriptRoot
-// ====================================================================== //
+// --- UnregisterGUIShortcut  @006768d4  body=28  c=0/3 ---
+//   callees: FUN_00710248, FUN_00770330, GetDMScriptRoot
 
 
 /* DWS-native: procedure UnregisterGUIShortcut(const name: String) */
@@ -17463,14 +14450,8 @@ void __stdcall UnregisterGUIShortcut(char *name)
 }
 
 
-// ====================================================================== //
-// addr:      006b3a68
-// name:      ViewerBufferInvalidate
-// signature: DWS-native: procedure ViewerBufferInvalidate
-// body_size: 62
-// callers (0): (none)
-// callees (2): FUN_0057d060, GetDMScriptRoot
-// ====================================================================== //
+// --- ViewerBufferInvalidate  @006b3a68  body=62  c=0/2 ---
+//   callees: FUN_0057d060, GetDMScriptRoot
 
 
 /* DWS-native: procedure ViewerBufferInvalidate */
@@ -17498,14 +14479,8 @@ void __stdcall ViewerBufferInvalidate(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b3a10
-// name:      ViewerBufferRender
-// signature: DWS-native: procedure ViewerBufferRender
-// body_size: 64
-// callers (0): (none)
-// callees (2): FUN_0057d3b0, GetDMScriptRoot
-// ====================================================================== //
+// --- ViewerBufferRender  @006b3a10  body=64  c=0/2 ---
+//   callees: FUN_0057d3b0, GetDMScriptRoot
 
 
 /* DWS-native: procedure ViewerBufferRender */
@@ -17533,14 +14508,8 @@ void __stdcall ViewerBufferRender(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b3ac0
-// name:      ViewerBufferUpdate
-// signature: DWS-native: procedure ViewerBufferUpdate
-// body_size: 62
-// callers (0): (none)
-// callees (2): FUN_0057d2f4, GetDMScriptRoot
-// ====================================================================== //
+// --- ViewerBufferUpdate  @006b3ac0  body=62  c=0/2 ---
+//   callees: FUN_0057d2f4, GetDMScriptRoot
 
 
 /* DWS-native: procedure ViewerBufferUpdate */
@@ -17568,14 +14537,8 @@ void __stdcall ViewerBufferUpdate(void)
 }
 
 
-// ====================================================================== //
-// addr:      00611234
-// name:      WindowsRegistryReadString
-// signature: DWS-native: function WindowsRegistryReadString(root: integer; const key, name: string): string
-// body_size: 25
-// callers (0): (none)
-// callees (1): FUN_006078e8
-// ====================================================================== //
+// --- WindowsRegistryReadString  @00611234  body=25  c=0/1 ---
+//   callees: FUN_006078e8
 
 
 /* DWS-native: function WindowsRegistryReadString(root: integer; const key, name: string): string */
@@ -17591,14 +14554,8 @@ char * __stdcall WindowsRegistryReadString(int root,char *key,char *name)
 }
 
 
-// ====================================================================== //
-// addr:      006b7cb0
-// name:      WorldAddQuadTree
-// signature: DWS-native: procedure WorldAddQuadTree(prior : Integer; testoption : String)
-// body_size: 123
-// callers (0): (none)
-// callees (6): FUN_00405400, FUN_004058b0, FUN_00406224, FUN_007d9c20, FUN_008472fc, GetDMScriptRoot
-// ====================================================================== //
+// --- WorldAddQuadTree  @006b7cb0  body=123  c=0/6 ---
+//   callees: FUN_00405400, FUN_004058b0, FUN_00406224, FUN_007d9c20, FUN_008472fc, GetDMScriptRoot
 
 
 /* DWS-native: procedure WorldAddQuadTree(prior : Integer; testoption : String) */
@@ -17646,14 +14603,7 @@ void __stdcall WorldAddQuadTree(int prior,char *testoption)
 }
 
 
-// ====================================================================== //
-// addr:      0060ff34
-// name:      WriteBoolean
-// signature: DWS-native: procedure WriteBoolean(const fs: Integer; const val: Boolean)
-// body_size: 57
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- WriteBoolean  @0060ff34  body=57  c=0/0 ---
 
 
 /* DWS-native: procedure WriteBoolean(const fs: Integer; const val: Boolean) */
@@ -17678,14 +14628,7 @@ void __stdcall WriteBoolean(int fs,bool val)
 }
 
 
-// ====================================================================== //
-// addr:      0060fffc
-// name:      WriteBuffer
-// signature: DWS-native: procedure WriteBuffer(const fs: Integer; const val: Pointer; const size: Integer)
-// body_size: 55
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- WriteBuffer  @0060fffc  body=55  c=0/0 ---
 
 
 /* DWS-native: procedure WriteBuffer(const fs: Integer; const val: Pointer; const size: Integer) */
@@ -17710,14 +14653,7 @@ void __stdcall WriteBuffer(int fs,undefined *val,int size)
 }
 
 
-// ====================================================================== //
-// addr:      0060ffb8
-// name:      WriteByte
-// signature: DWS-native: procedure WriteByte(const fs: Integer; const val: Byte)
-// body_size: 57
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- WriteByte  @0060ffb8  body=57  c=0/0 ---
 
 
 /* DWS-native: procedure WriteByte(const fs: Integer; const val: Byte) */
@@ -17742,14 +14678,7 @@ void __stdcall WriteByte(int fs,byte val)
 }
 
 
-// ====================================================================== //
-// addr:      0060fef0
-// name:      WriteFloat
-// signature: DWS-native: procedure WriteFloat(const fs: Integer; const val: Float)
-// body_size: 57
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- WriteFloat  @0060fef0  body=57  c=0/0 ---
 
 
 /* DWS-native: procedure WriteFloat(const fs: Integer; const val: Float) */
@@ -17774,14 +14703,7 @@ void __stdcall WriteFloat(int fs,float val)
 }
 
 
-// ====================================================================== //
-// addr:      0060feac
-// name:      WriteInteger
-// signature: DWS-native: procedure WriteInteger(const fs: Integer; const val: Integer)
-// body_size: 57
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- WriteInteger  @0060feac  body=57  c=0/0 ---
 
 
 /* DWS-native: procedure WriteInteger(const fs: Integer; const val: Integer) */
@@ -17806,14 +14728,8 @@ void __stdcall WriteInteger(int fs,int val)
 }
 
 
-// ====================================================================== //
-// addr:      0060ff78
-// name:      WriteString
-// signature: DWS-native: procedure WriteString(const fs: Integer; const val: String)
-// body_size: 52
-// callers (0): (none)
-// callees (1): FUN_00846a88
-// ====================================================================== //
+// --- WriteString  @0060ff78  body=52  c=0/1 ---
+//   callees: FUN_00846a88
 
 
 /* DWS-native: procedure WriteString(const fs: Integer; const val: String) */

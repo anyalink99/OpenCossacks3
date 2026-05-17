@@ -4,65 +4,59 @@
 // =============================================================== //
 //
 // Table of contents:
-//   GameObjectPFXClearByHandle                                   @ 0064b530  body=40, callers=0
-//   GameObjectPFXCreateByHandle                                  @ 0064b168  body=59, callers=0
-//   GameObjectPFXDeleteByHandle                                  @ 0064b558  body=59, callers=0
-//   GameObjectPFXDisabledIfOwnerInvisibleByHandle                @ 0064e424  body=84, callers=0
-//   GameObjectPFXDispersionModeByHandle                          @ 0064b480  body=91, callers=0
-//   GameObjectPFXEffectScaleByHandle                             @ 0064e4c4  body=88, callers=0
-//   GameObjectPFXEnabledByHandle                                 @ 0064b4dc  body=84, callers=0
-//   GameObjectPFXExpNumbParticlesByHandle                        @ 00650eb4  body=84, callers=0
-//   GameObjectPFXInitialPositionByHandle                         @ 0064b278  body=127, callers=0
-//   GameObjectPFXInitialVelocityByHandle                         @ 0064b1a4  body=127, callers=0
-//   GameObjectPFXIsCreatedHandle                                 @ 0064e9c4  body=337, callers=0
-//   GameObjectPFXMaxExpInitSpeedByHandle                         @ 00650e60  body=84, callers=0
-//   GameObjectPFXMinExpInitSpeedByHandle                         @ 00650e0c  body=84, callers=0
-//   GameObjectPFXParticleIntervalByHandle                        @ 0064b3cc  body=88, callers=0
-//   GameObjectPFXPositionDispersionByHandle                      @ 0064b2f8  body=84, callers=0
-//   GameObjectPFXPositionDispersionRangeByHandle                 @ 0064b34c  body=127, callers=0
-//   GameObjectPFXProgressModeByHandle                            @ 00650db0  body=91, callers=0
-//   GameObjectPFXRotationDispersionByHandle                      @ 0064e51c  body=84, callers=0
-//   GameObjectPFXScaleByHandle                                   @ 0064e788  body=277, callers=0
-//   GameObjectPFXSetLifeTimeByHandle                             @ 0064ed44  body=84, callers=0
-//   GameObjectPFXSleepTimeByHandle                               @ 00650f08  body=84, callers=0
-//   GameObjectPFXSrcLibCreateByHandle                            @ 0064e74c  body=59, callers=0
-//   GameObjectPFXVelocityDispersionByHandle                      @ 0064b224  body=84, callers=0
-//   GameObjectPFXVelocityModeByHandle                            @ 0064b424  body=91, callers=0
-//   MyGameObjectPFXClear                                         @ 0064b994  body=35, callers=0
-//   MyGameObjectPFXCreate                                        @ 0064b594  body=62, callers=0
-//   MyGameObjectPFXDelete                                        @ 0064b9b8  body=62, callers=0
-//   MyGameObjectPFXDisabledIfOwnerInvisible                      @ 0064e570  body=89, callers=0
-//   MyGameObjectPFXDispersionMode                                @ 0064b8d8  body=96, callers=0
-//   MyGameObjectPFXEffectScale                                   @ 0064e5cc  body=93, callers=0
-//   MyGameObjectPFXEnabled                                       @ 0064b938  body=89, callers=0
-//   MyGameObjectPFXExpNumbParticles                              @ 00651090  body=99, callers=0
-//   MyGameObjectPFXInitialPosition                               @ 0064b6b4  body=132, callers=0
-//   MyGameObjectPFXInitialVelocity                               @ 0064b5d4  body=132, callers=0
-//   MyGameObjectPFXIsCreated                                     @ 0064eb18  body=405, callers=0
-//   MyGameObjectPFXMaxExpInitSpeed                               @ 0065102c  body=99, callers=0
-//   MyGameObjectPFXMinExpInitSpeed                               @ 00650fc8  body=99, callers=0
-//   MyGameObjectPFXParticleInterval                              @ 0064b818  body=93, callers=0
-//   MyGameObjectPFXPositionDispersion                            @ 0064b738  body=89, callers=0
-//   MyGameObjectPFXPositionDispersionRange                       @ 0064b794  body=132, callers=0
-//   MyGameObjectPFXProgressMode                                  @ 00650f5c  body=106, callers=0
-//   MyGameObjectPFXRotationDispersion                            @ 0064e62c  body=89, callers=0
-//   MyGameObjectPFXScale                                         @ 0064e8a4  body=282, callers=0
-//   MyGameObjectPFXSetLifeTime                                   @ 0064ece8  body=89, callers=0
-//   MyGameObjectPFXSleepTime                                     @ 006510f4  body=99, callers=0
-//   MyGameObjectPFXSrcLibCreate                                  @ 0064e70c  body=62, callers=0
-//   MyGameObjectPFXVelocityDispersion                            @ 0064b658  body=89, callers=0
-//   MyGameObjectPFXVelocityMode                                  @ 0064b878  body=96, callers=0
+//   GameObjectPFXClearByHandle                                   @ 0064b530  body=40, c=0/4
+//   GameObjectPFXCreateByHandle                                  @ 0064b168  body=59, c=0/3
+//   GameObjectPFXDeleteByHandle                                  @ 0064b558  body=59, c=0/3
+//   GameObjectPFXDisabledIfOwnerInvisibleByHandle                @ 0064e424  body=84, c=0/4
+//   GameObjectPFXDispersionModeByHandle                          @ 0064b480  body=91, c=0/5
+//   GameObjectPFXEffectScaleByHandle                             @ 0064e4c4  body=88, c=0/5
+//   GameObjectPFXEnabledByHandle                                 @ 0064b4dc  body=84, c=0/4
+//   GameObjectPFXExpNumbParticlesByHandle                        @ 00650eb4  body=84, c=0/4
+//   GameObjectPFXInitialPositionByHandle                         @ 0064b278  body=127, c=0/5
+//   GameObjectPFXInitialVelocityByHandle                         @ 0064b1a4  body=127, c=0/5
+//   GameObjectPFXIsCreatedHandle                                 @ 0064e9c4  body=337, c=0/13
+//   GameObjectPFXMaxExpInitSpeedByHandle                         @ 00650e60  body=84, c=0/4
+//   GameObjectPFXMinExpInitSpeedByHandle                         @ 00650e0c  body=84, c=0/4
+//   GameObjectPFXParticleIntervalByHandle                        @ 0064b3cc  body=88, c=0/5
+//   GameObjectPFXPositionDispersionByHandle                      @ 0064b2f8  body=84, c=0/4
+//   GameObjectPFXPositionDispersionRangeByHandle                 @ 0064b34c  body=127, c=0/5
+//   GameObjectPFXProgressModeByHandle                            @ 00650db0  body=91, c=0/5
+//   GameObjectPFXRotationDispersionByHandle                      @ 0064e51c  body=84, c=0/4
+//   GameObjectPFXScaleByHandle                                   @ 0064e788  body=277, c=0/5
+//   GameObjectPFXSetLifeTimeByHandle                             @ 0064ed44  body=84, c=0/4
+//   GameObjectPFXSleepTimeByHandle                               @ 00650f08  body=84, c=0/4
+//   GameObjectPFXSrcLibCreateByHandle                            @ 0064e74c  body=59, c=0/3
+//   GameObjectPFXVelocityDispersionByHandle                      @ 0064b224  body=84, c=0/4
+//   GameObjectPFXVelocityModeByHandle                            @ 0064b424  body=91, c=0/5
+//   MyGameObjectPFXClear                                         @ 0064b994  body=35, c=0/5
+//   MyGameObjectPFXCreate                                        @ 0064b594  body=62, c=0/4
+//   MyGameObjectPFXDelete                                        @ 0064b9b8  body=62, c=0/4
+//   MyGameObjectPFXDisabledIfOwnerInvisible                      @ 0064e570  body=89, c=0/5
+//   MyGameObjectPFXDispersionMode                                @ 0064b8d8  body=96, c=0/6
+//   MyGameObjectPFXEffectScale                                   @ 0064e5cc  body=93, c=0/6
+//   MyGameObjectPFXEnabled                                       @ 0064b938  body=89, c=0/5
+//   MyGameObjectPFXExpNumbParticles                              @ 00651090  body=99, c=0/5
+//   MyGameObjectPFXInitialPosition                               @ 0064b6b4  body=132, c=0/6
+//   MyGameObjectPFXInitialVelocity                               @ 0064b5d4  body=132, c=0/6
+//   MyGameObjectPFXIsCreated                                     @ 0064eb18  body=405, c=0/14
+//   MyGameObjectPFXMaxExpInitSpeed                               @ 0065102c  body=99, c=0/5
+//   MyGameObjectPFXMinExpInitSpeed                               @ 00650fc8  body=99, c=0/5
+//   MyGameObjectPFXParticleInterval                              @ 0064b818  body=93, c=0/6
+//   MyGameObjectPFXPositionDispersion                            @ 0064b738  body=89, c=0/5
+//   MyGameObjectPFXPositionDispersionRange                       @ 0064b794  body=132, c=0/6
+//   MyGameObjectPFXProgressMode                                  @ 00650f5c  body=106, c=0/6
+//   MyGameObjectPFXRotationDispersion                            @ 0064e62c  body=89, c=0/5
+//   MyGameObjectPFXScale                                         @ 0064e8a4  body=282, c=0/6
+//   MyGameObjectPFXSetLifeTime                                   @ 0064ece8  body=89, c=0/5
+//   MyGameObjectPFXSleepTime                                     @ 006510f4  body=99, c=0/5
+//   MyGameObjectPFXSrcLibCreate                                  @ 0064e70c  body=62, c=0/4
+//   MyGameObjectPFXVelocityDispersion                            @ 0064b658  body=89, c=0/5
+//   MyGameObjectPFXVelocityMode                                  @ 0064b878  body=96, c=0/6
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      0064b530
-// name:      GameObjectPFXClearByHandle
-// signature: DWS-native: procedure GameObjectPFXClearByHandle(gohandle: Integer)
-// body_size: 40
-// callers (0): (none)
-// callees (4): FUN_004c4b00, FUN_004cc430, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectPFXClearByHandle  @0064b530  body=40  c=0/4 ---
+//   callees: FUN_004c4b00, FUN_004cc430, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure GameObjectPFXClearByHandle(gohandle: Integer) */
@@ -83,14 +77,8 @@ void __stdcall GameObjectPFXClearByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      0064b168
-// name:      GameObjectPFXCreateByHandle
-// signature: DWS-native: procedure GameObjectPFXCreateByHandle(gohandle: Integer; const managername: String; const key: String)
-// body_size: 59
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_007609a4, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectPFXCreateByHandle  @0064b168  body=59  c=0/3 ---
+//   callees: FUN_00706090, FUN_007609a4, GetDMScriptRoot
 
 
 /* DWS-native: procedure GameObjectPFXCreateByHandle(gohandle: Integer; const managername: String;
@@ -114,14 +102,8 @@ void __stdcall GameObjectPFXCreateByHandle(int gohandle,char *managername,char *
 }
 
 
-// ====================================================================== //
-// addr:      0064b558
-// name:      GameObjectPFXDeleteByHandle
-// signature: DWS-native: procedure GameObjectPFXDeleteByHandle(gohandle: Integer; const managername: String; const key: String)
-// body_size: 59
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_00760b5c, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectPFXDeleteByHandle  @0064b558  body=59  c=0/3 ---
+//   callees: FUN_00706090, FUN_00760b5c, GetDMScriptRoot
 
 
 /* DWS-native: procedure GameObjectPFXDeleteByHandle(gohandle: Integer; const managername: String;
@@ -145,14 +127,8 @@ void __stdcall GameObjectPFXDeleteByHandle(int gohandle,char *managername,char *
 }
 
 
-// ====================================================================== //
-// addr:      0064e424
-// name:      GameObjectPFXDisabledIfOwnerInvisibleByHandle
-// signature: DWS-native: procedure GameObjectPFXDisabledIfOwnerInvisibleByHandle(gohandle: Integer; const managername: String; const key: String; disabledifownerinvisible: Boolean)
-// body_size: 84
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_00706090, FUN_007609a4, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectPFXDisabledIfOwnerInvisibleByHandle  @0064e424  body=84  c=0/4 ---
+//   callees: FUN_0040470c, FUN_00706090, FUN_007609a4, GetDMScriptRoot
 
 
 /* DWS-native: procedure GameObjectPFXDisabledIfOwnerInvisibleByHandle(gohandle: Integer; const
@@ -183,14 +159,8 @@ GameObjectPFXDisabledIfOwnerInvisibleByHandle
 }
 
 
-// ====================================================================== //
-// addr:      0064b480
-// name:      GameObjectPFXDispersionModeByHandle
-// signature: DWS-native: procedure GameObjectPFXDispersionModeByHandle(gohandle: Integer; const managername: String; const key: String; const dispersionmode: String)
-// body_size: 91
-// callers (0): (none)
-// callees (5): FUN_0040470c, FUN_00706090, FUN_007609a4, FUN_00888aec, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectPFXDispersionModeByHandle  @0064b480  body=91  c=0/5 ---
+//   callees: FUN_0040470c, FUN_00706090, FUN_007609a4, FUN_00888aec, GetDMScriptRoot
 
 
 /* DWS-native: procedure GameObjectPFXDispersionModeByHandle(gohandle: Integer; const managername:
@@ -222,14 +192,8 @@ GameObjectPFXDispersionModeByHandle(int gohandle,char *managername,char *key,cha
 }
 
 
-// ====================================================================== //
-// addr:      0064e4c4
-// name:      GameObjectPFXEffectScaleByHandle
-// signature: DWS-native: procedure GameObjectPFXEffectScaleByHandle(gohandle: Integer; const managername: String; const key: String; effectscale: Float)
-// body_size: 88
-// callers (0): (none)
-// callees (5): FUN_0040470c, FUN_00706090, FUN_007609a4, FUN_00889384, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectPFXEffectScaleByHandle  @0064e4c4  body=88  c=0/5 ---
+//   callees: FUN_0040470c, FUN_00706090, FUN_007609a4, FUN_00889384, GetDMScriptRoot
 
 
 /* DWS-native: procedure GameObjectPFXEffectScaleByHandle(gohandle: Integer; const managername:
@@ -259,14 +223,8 @@ GameObjectPFXEffectScaleByHandle(int gohandle,char *managername,char *key,float 
 }
 
 
-// ====================================================================== //
-// addr:      0064b4dc
-// name:      GameObjectPFXEnabledByHandle
-// signature: DWS-native: procedure GameObjectPFXEnabledByHandle(gohandle: Integer; const managername: String; const key: String; enabled: Boolean)
-// body_size: 84
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_00706090, FUN_007609a4, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectPFXEnabledByHandle  @0064b4dc  body=84  c=0/4 ---
+//   callees: FUN_0040470c, FUN_00706090, FUN_007609a4, GetDMScriptRoot
 
 
 /* DWS-native: procedure GameObjectPFXEnabledByHandle(gohandle: Integer; const managername: String;
@@ -295,14 +253,8 @@ void __stdcall GameObjectPFXEnabledByHandle(int gohandle,char *managername,char 
 }
 
 
-// ====================================================================== //
-// addr:      00650eb4
-// name:      GameObjectPFXExpNumbParticlesByHandle
-// signature: DWS-native: procedure GameObjectPFXExpNumbParticlesByHandle(gohandle: Integer; const managername: String; const key: String; const expnumbparticles: Integer)
-// body_size: 84
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_00706090, FUN_007609a4, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectPFXExpNumbParticlesByHandle  @00650eb4  body=84  c=0/4 ---
+//   callees: FUN_0040470c, FUN_00706090, FUN_007609a4, GetDMScriptRoot
 
 
 /* DWS-native: procedure GameObjectPFXExpNumbParticlesByHandle(gohandle: Integer; const managername:
@@ -332,14 +284,8 @@ GameObjectPFXExpNumbParticlesByHandle(int gohandle,char *managername,char *key,i
 }
 
 
-// ====================================================================== //
-// addr:      0064b278
-// name:      GameObjectPFXInitialPositionByHandle
-// signature: DWS-native: procedure GameObjectPFXInitialPositionByHandle(gohandle: Integer; const managername: String; const key: String; initialpositionx: Float; initialpositiony: Float; initialpositionz: Float)
-// body_size: 127
-// callers (0): (none)
-// callees (5): FUN_0040470c, FUN_00706090, FUN_007609a4, FUN_00890d34, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectPFXInitialPositionByHandle  @0064b278  body=127  c=0/5 ---
+//   callees: FUN_0040470c, FUN_00706090, FUN_007609a4, FUN_00890d34, GetDMScriptRoot
 
 
 /* DWS-native: procedure GameObjectPFXInitialPositionByHandle(gohandle: Integer; const managername:
@@ -374,14 +320,8 @@ GameObjectPFXInitialPositionByHandle
 }
 
 
-// ====================================================================== //
-// addr:      0064b1a4
-// name:      GameObjectPFXInitialVelocityByHandle
-// signature: DWS-native: procedure GameObjectPFXInitialVelocityByHandle(gohandle: Integer; const managername: String; const key: String; initialvelocityx: Float; initialvelocityy: Float; initialvelocityz: Float)
-// body_size: 127
-// callers (0): (none)
-// callees (5): FUN_0040470c, FUN_00706090, FUN_007609a4, FUN_00890d34, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectPFXInitialVelocityByHandle  @0064b1a4  body=127  c=0/5 ---
+//   callees: FUN_0040470c, FUN_00706090, FUN_007609a4, FUN_00890d34, GetDMScriptRoot
 
 
 /* DWS-native: procedure GameObjectPFXInitialVelocityByHandle(gohandle: Integer; const managername:
@@ -416,14 +356,8 @@ GameObjectPFXInitialVelocityByHandle
 }
 
 
-// ====================================================================== //
-// addr:      0064e9c4
-// name:      GameObjectPFXIsCreatedHandle
-// signature: DWS-native: function GameObjectPFXIsCreatedHandle(gohandle: Integer; const managername: String; const key: String): Boolean
-// body_size: 337
-// callers (0): (none)
-// callees (13): FUN_00706090, FUN_0075f3c0, FUN_0076046c, FUN_007f8710, FUN_007fe3a8, FUN_0080184c, FUN_00805484, FUN_00879928, ... +5 more
-// ====================================================================== //
+// --- GameObjectPFXIsCreatedHandle  @0064e9c4  body=337  c=0/13 ---
+//   callees: FUN_00706090, FUN_0075f3c0, FUN_0076046c, FUN_007f8710, FUN_007fe3a8, FUN_0080184c, FUN_00805484, FUN_00879928, ... +5 more
 
 
 /* DWS-native: function GameObjectPFXIsCreatedHandle(gohandle: Integer; const managername: String;
@@ -513,14 +447,8 @@ bool __stdcall GameObjectPFXIsCreatedHandle(int gohandle,char *managername,char 
 }
 
 
-// ====================================================================== //
-// addr:      00650e60
-// name:      GameObjectPFXMaxExpInitSpeedByHandle
-// signature: DWS-native: procedure GameObjectPFXMaxExpInitSpeedByHandle(gohandle: Integer; const managername: String; const key: String; const maxexpinitspeed: Float)
-// body_size: 84
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_00706090, FUN_007609a4, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectPFXMaxExpInitSpeedByHandle  @00650e60  body=84  c=0/4 ---
+//   callees: FUN_0040470c, FUN_00706090, FUN_007609a4, GetDMScriptRoot
 
 
 /* DWS-native: procedure GameObjectPFXMaxExpInitSpeedByHandle(gohandle: Integer; const managername:
@@ -550,14 +478,8 @@ GameObjectPFXMaxExpInitSpeedByHandle(int gohandle,char *managername,char *key,fl
 }
 
 
-// ====================================================================== //
-// addr:      00650e0c
-// name:      GameObjectPFXMinExpInitSpeedByHandle
-// signature: DWS-native: procedure GameObjectPFXMinExpInitSpeedByHandle(gohandle: Integer; const managername: String; const key: String; const minexpinitspeed: Float)
-// body_size: 84
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_00706090, FUN_007609a4, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectPFXMinExpInitSpeedByHandle  @00650e0c  body=84  c=0/4 ---
+//   callees: FUN_0040470c, FUN_00706090, FUN_007609a4, GetDMScriptRoot
 
 
 /* DWS-native: procedure GameObjectPFXMinExpInitSpeedByHandle(gohandle: Integer; const managername:
@@ -587,14 +509,8 @@ GameObjectPFXMinExpInitSpeedByHandle(int gohandle,char *managername,char *key,fl
 }
 
 
-// ====================================================================== //
-// addr:      0064b3cc
-// name:      GameObjectPFXParticleIntervalByHandle
-// signature: DWS-native: procedure GameObjectPFXParticleIntervalByHandle(gohandle: Integer; const managername: String; const key: String; particleinterval: Float)
-// body_size: 88
-// callers (0): (none)
-// callees (5): FUN_0040470c, FUN_00706090, FUN_007609a4, FUN_0088a21c, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectPFXParticleIntervalByHandle  @0064b3cc  body=88  c=0/5 ---
+//   callees: FUN_0040470c, FUN_00706090, FUN_007609a4, FUN_0088a21c, GetDMScriptRoot
 
 
 /* DWS-native: procedure GameObjectPFXParticleIntervalByHandle(gohandle: Integer; const managername:
@@ -625,14 +541,8 @@ GameObjectPFXParticleIntervalByHandle
 }
 
 
-// ====================================================================== //
-// addr:      0064b2f8
-// name:      GameObjectPFXPositionDispersionByHandle
-// signature: DWS-native: procedure GameObjectPFXPositionDispersionByHandle(gohandle: Integer; const managername: String; const key: String; positiondispersion: Float)
-// body_size: 84
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_00706090, FUN_007609a4, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectPFXPositionDispersionByHandle  @0064b2f8  body=84  c=0/4 ---
+//   callees: FUN_0040470c, FUN_00706090, FUN_007609a4, GetDMScriptRoot
 
 
 /* DWS-native: procedure GameObjectPFXPositionDispersionByHandle(gohandle: Integer; const
@@ -663,14 +573,8 @@ GameObjectPFXPositionDispersionByHandle
 }
 
 
-// ====================================================================== //
-// addr:      0064b34c
-// name:      GameObjectPFXPositionDispersionRangeByHandle
-// signature: DWS-native: procedure GameObjectPFXPositionDispersionRangeByHandle(gohandle: Integer; const managername: String; const key: String; positiondispersionrangex: Float; positiondispersionrangey: Float; positiondispersionrangez: Float)
-// body_size: 127
-// callers (0): (none)
-// callees (5): FUN_0040470c, FUN_00706090, FUN_007609a4, FUN_00890d34, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectPFXPositionDispersionRangeByHandle  @0064b34c  body=127  c=0/5 ---
+//   callees: FUN_0040470c, FUN_00706090, FUN_007609a4, FUN_00890d34, GetDMScriptRoot
 
 
 /* DWS-native: procedure GameObjectPFXPositionDispersionRangeByHandle(gohandle: Integer; const
@@ -705,14 +609,8 @@ GameObjectPFXPositionDispersionRangeByHandle
 }
 
 
-// ====================================================================== //
-// addr:      00650db0
-// name:      GameObjectPFXProgressModeByHandle
-// signature: DWS-native: procedure GameObjectPFXProgressModeByHandle(gohandle: Integer; const managername: String; const key: String; const progressmode: String)
-// body_size: 91
-// callers (0): (none)
-// callees (5): FUN_0040470c, FUN_00706090, FUN_007609a4, FUN_00888b3c, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectPFXProgressModeByHandle  @00650db0  body=91  c=0/5 ---
+//   callees: FUN_0040470c, FUN_00706090, FUN_007609a4, FUN_00888b3c, GetDMScriptRoot
 
 
 /* DWS-native: procedure GameObjectPFXProgressModeByHandle(gohandle: Integer; const managername:
@@ -744,14 +642,8 @@ GameObjectPFXProgressModeByHandle(int gohandle,char *managername,char *key,char 
 }
 
 
-// ====================================================================== //
-// addr:      0064e51c
-// name:      GameObjectPFXRotationDispersionByHandle
-// signature: DWS-native: procedure GameObjectPFXRotationDispersionByHandle(gohandle: Integer; const managername: String; const key: String; rotationdispersion: Float)
-// body_size: 84
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_00706090, FUN_007609a4, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectPFXRotationDispersionByHandle  @0064e51c  body=84  c=0/4 ---
+//   callees: FUN_0040470c, FUN_00706090, FUN_007609a4, GetDMScriptRoot
 
 
 /* DWS-native: procedure GameObjectPFXRotationDispersionByHandle(gohandle: Integer; const
@@ -782,14 +674,8 @@ GameObjectPFXRotationDispersionByHandle
 }
 
 
-// ====================================================================== //
-// addr:      0064e788
-// name:      GameObjectPFXScaleByHandle
-// signature: DWS-native: procedure GameObjectPFXScaleByHandle(gohandle: Integer; const managername: String; const key: String; x: Float; y: Float; z: Float)
-// body_size: 277
-// callers (0): (none)
-// callees (5): FUN_0040470c, FUN_00706090, FUN_007609a4, FUN_00890d34, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectPFXScaleByHandle  @0064e788  body=277  c=0/5 ---
+//   callees: FUN_0040470c, FUN_00706090, FUN_007609a4, FUN_00890d34, GetDMScriptRoot
 
 
 /* DWS-native: procedure GameObjectPFXScaleByHandle(gohandle: Integer; const managername: String;
@@ -831,14 +717,8 @@ GameObjectPFXScaleByHandle(int gohandle,char *managername,char *key,float x,floa
 }
 
 
-// ====================================================================== //
-// addr:      0064ed44
-// name:      GameObjectPFXSetLifeTimeByHandle
-// signature: DWS-native: procedure GameObjectPFXSetLifeTimeByHandle(gohandle: Integer; const managername: String; const key: String; lifetime: Float)
-// body_size: 84
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_00706090, FUN_007609a4, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectPFXSetLifeTimeByHandle  @0064ed44  body=84  c=0/4 ---
+//   callees: FUN_0040470c, FUN_00706090, FUN_007609a4, GetDMScriptRoot
 
 
 /* DWS-native: procedure GameObjectPFXSetLifeTimeByHandle(gohandle: Integer; const managername:
@@ -868,14 +748,8 @@ GameObjectPFXSetLifeTimeByHandle(int gohandle,char *managername,char *key,float 
 }
 
 
-// ====================================================================== //
-// addr:      00650f08
-// name:      GameObjectPFXSleepTimeByHandle
-// signature: DWS-native: procedure GameObjectPFXSleepTimeByHandle(gohandle: Integer; const managername: String; const key: String; const sleeptime: Float)
-// body_size: 84
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_00706090, FUN_007609a4, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectPFXSleepTimeByHandle  @00650f08  body=84  c=0/4 ---
+//   callees: FUN_0040470c, FUN_00706090, FUN_007609a4, GetDMScriptRoot
 
 
 /* DWS-native: procedure GameObjectPFXSleepTimeByHandle(gohandle: Integer; const managername:
@@ -905,14 +779,8 @@ GameObjectPFXSleepTimeByHandle(int gohandle,char *managername,char *key,float sl
 }
 
 
-// ====================================================================== //
-// addr:      0064e74c
-// name:      GameObjectPFXSrcLibCreateByHandle
-// signature: DWS-native: procedure GameObjectPFXSrcLibCreateByHandle(gohandle: Integer; const libsourcename: String; const key: String)
-// body_size: 59
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_00761bf8, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectPFXSrcLibCreateByHandle  @0064e74c  body=59  c=0/3 ---
+//   callees: FUN_00706090, FUN_00761bf8, GetDMScriptRoot
 
 
 /* DWS-native: procedure GameObjectPFXSrcLibCreateByHandle(gohandle: Integer; const libsourcename:
@@ -936,14 +804,8 @@ void __stdcall GameObjectPFXSrcLibCreateByHandle(int gohandle,char *libsourcenam
 }
 
 
-// ====================================================================== //
-// addr:      0064b224
-// name:      GameObjectPFXVelocityDispersionByHandle
-// signature: DWS-native: procedure GameObjectPFXVelocityDispersionByHandle(gohandle: Integer; const managername: String; const key: String; velocitydispersion: Float)
-// body_size: 84
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_00706090, FUN_007609a4, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectPFXVelocityDispersionByHandle  @0064b224  body=84  c=0/4 ---
+//   callees: FUN_0040470c, FUN_00706090, FUN_007609a4, GetDMScriptRoot
 
 
 /* DWS-native: procedure GameObjectPFXVelocityDispersionByHandle(gohandle: Integer; const
@@ -974,14 +836,8 @@ GameObjectPFXVelocityDispersionByHandle
 }
 
 
-// ====================================================================== //
-// addr:      0064b424
-// name:      GameObjectPFXVelocityModeByHandle
-// signature: DWS-native: procedure GameObjectPFXVelocityModeByHandle(gohandle: Integer; const managername: String; const key: String; const velocitymode: String)
-// body_size: 91
-// callers (0): (none)
-// callees (5): FUN_0040470c, FUN_00706090, FUN_007609a4, FUN_00888a9c, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectPFXVelocityModeByHandle  @0064b424  body=91  c=0/5 ---
+//   callees: FUN_0040470c, FUN_00706090, FUN_007609a4, FUN_00888a9c, GetDMScriptRoot
 
 
 /* DWS-native: procedure GameObjectPFXVelocityModeByHandle(gohandle: Integer; const managername:
@@ -1013,14 +869,8 @@ GameObjectPFXVelocityModeByHandle(int gohandle,char *managername,char *key,char 
 }
 
 
-// ====================================================================== //
-// addr:      0064b994
-// name:      MyGameObjectPFXClear
-// signature: DWS-native: procedure MyGameObjectPFXClear()
-// body_size: 35
-// callers (0): (none)
-// callees (5): FUN_004c4b00, FUN_004cc430, FUN_00705d38, FUN_00705d48, GetDMScriptRoot
-// ====================================================================== //
+// --- MyGameObjectPFXClear  @0064b994  body=35  c=0/5 ---
+//   callees: FUN_004c4b00, FUN_004cc430, FUN_00705d38, FUN_00705d48, GetDMScriptRoot
 
 
 /* DWS-native: procedure MyGameObjectPFXClear() */
@@ -1042,14 +892,8 @@ void __stdcall MyGameObjectPFXClear(void)
 }
 
 
-// ====================================================================== //
-// addr:      0064b594
-// name:      MyGameObjectPFXCreate
-// signature: DWS-native: procedure MyGameObjectPFXCreate(const managername: String; const key: String)
-// body_size: 62
-// callers (0): (none)
-// callees (4): FUN_00705d38, FUN_00705d48, FUN_007609a4, GetDMScriptRoot
-// ====================================================================== //
+// --- MyGameObjectPFXCreate  @0064b594  body=62  c=0/4 ---
+//   callees: FUN_00705d38, FUN_00705d48, FUN_007609a4, GetDMScriptRoot
 
 
 /* DWS-native: procedure MyGameObjectPFXCreate(const managername: String; const key: String) */
@@ -1074,14 +918,8 @@ void __stdcall MyGameObjectPFXCreate(char *managername,char *key)
 }
 
 
-// ====================================================================== //
-// addr:      0064b9b8
-// name:      MyGameObjectPFXDelete
-// signature: DWS-native: procedure MyGameObjectPFXDelete(const managername: String; const key: String)
-// body_size: 62
-// callers (0): (none)
-// callees (4): FUN_00705d38, FUN_00705d48, FUN_00760b5c, GetDMScriptRoot
-// ====================================================================== //
+// --- MyGameObjectPFXDelete  @0064b9b8  body=62  c=0/4 ---
+//   callees: FUN_00705d38, FUN_00705d48, FUN_00760b5c, GetDMScriptRoot
 
 
 /* DWS-native: procedure MyGameObjectPFXDelete(const managername: String; const key: String) */
@@ -1106,14 +944,8 @@ void __stdcall MyGameObjectPFXDelete(char *managername,char *key)
 }
 
 
-// ====================================================================== //
-// addr:      0064e570
-// name:      MyGameObjectPFXDisabledIfOwnerInvisible
-// signature: DWS-native: procedure MyGameObjectPFXDisabledIfOwnerInvisible(const managername: String; const key: String; disabledifownerinvisible: Boolean)
-// body_size: 89
-// callers (0): (none)
-// callees (5): FUN_0040470c, FUN_00705d38, FUN_00705d48, FUN_007609a4, GetDMScriptRoot
-// ====================================================================== //
+// --- MyGameObjectPFXDisabledIfOwnerInvisible  @0064e570  body=89  c=0/5 ---
+//   callees: FUN_0040470c, FUN_00705d38, FUN_00705d48, FUN_007609a4, GetDMScriptRoot
 
 
 /* DWS-native: procedure MyGameObjectPFXDisabledIfOwnerInvisible(const managername: String; const
@@ -1144,14 +976,8 @@ MyGameObjectPFXDisabledIfOwnerInvisible(char *managername,char *key,bool disable
 }
 
 
-// ====================================================================== //
-// addr:      0064b8d8
-// name:      MyGameObjectPFXDispersionMode
-// signature: DWS-native: procedure MyGameObjectPFXDispersionMode(const managername: String; const key: String; const dispersionmode: String)
-// body_size: 96
-// callers (0): (none)
-// callees (6): FUN_0040470c, FUN_00705d38, FUN_00705d48, FUN_007609a4, FUN_00888aec, GetDMScriptRoot
-// ====================================================================== //
+// --- MyGameObjectPFXDispersionMode  @0064b8d8  body=96  c=0/6 ---
+//   callees: FUN_0040470c, FUN_00705d38, FUN_00705d48, FUN_007609a4, FUN_00888aec, GetDMScriptRoot
 
 
 /* DWS-native: procedure MyGameObjectPFXDispersionMode(const managername: String; const key: String;
@@ -1183,14 +1009,8 @@ void __stdcall MyGameObjectPFXDispersionMode(char *managername,char *key,char *d
 }
 
 
-// ====================================================================== //
-// addr:      0064e5cc
-// name:      MyGameObjectPFXEffectScale
-// signature: DWS-native: procedure MyGameObjectPFXEffectScale(const managername: String; const key: String; effectscale: Float)
-// body_size: 93
-// callers (0): (none)
-// callees (6): FUN_0040470c, FUN_00705d38, FUN_00705d48, FUN_007609a4, FUN_00889384, GetDMScriptRoot
-// ====================================================================== //
+// --- MyGameObjectPFXEffectScale  @0064e5cc  body=93  c=0/6 ---
+//   callees: FUN_0040470c, FUN_00705d38, FUN_00705d48, FUN_007609a4, FUN_00889384, GetDMScriptRoot
 
 
 /* DWS-native: procedure MyGameObjectPFXEffectScale(const managername: String; const key: String;
@@ -1220,14 +1040,8 @@ void __stdcall MyGameObjectPFXEffectScale(char *managername,char *key,float effe
 }
 
 
-// ====================================================================== //
-// addr:      0064b938
-// name:      MyGameObjectPFXEnabled
-// signature: DWS-native: procedure MyGameObjectPFXEnabled(const managername: String; const key: String; enabled: Boolean)
-// body_size: 89
-// callers (0): (none)
-// callees (5): FUN_0040470c, FUN_00705d38, FUN_00705d48, FUN_007609a4, GetDMScriptRoot
-// ====================================================================== //
+// --- MyGameObjectPFXEnabled  @0064b938  body=89  c=0/5 ---
+//   callees: FUN_0040470c, FUN_00705d38, FUN_00705d48, FUN_007609a4, GetDMScriptRoot
 
 
 /* DWS-native: procedure MyGameObjectPFXEnabled(const managername: String; const key: String;
@@ -1257,14 +1071,8 @@ void __stdcall MyGameObjectPFXEnabled(char *managername,char *key,bool enabled)
 }
 
 
-// ====================================================================== //
-// addr:      00651090
-// name:      MyGameObjectPFXExpNumbParticles
-// signature: DWS-native: procedure MyGameObjectPFXExpNumbParticles(const managername: String; const key: String; const expnumbparticles: Integer)
-// body_size: 99
-// callers (0): (none)
-// callees (5): FUN_0040470c, FUN_00705d38, FUN_00705d48, FUN_007609a4, GetDMScriptRoot
-// ====================================================================== //
+// --- MyGameObjectPFXExpNumbParticles  @00651090  body=99  c=0/5 ---
+//   callees: FUN_0040470c, FUN_00705d38, FUN_00705d48, FUN_007609a4, GetDMScriptRoot
 
 
 /* DWS-native: procedure MyGameObjectPFXExpNumbParticles(const managername: String; const key:
@@ -1299,14 +1107,8 @@ void __stdcall MyGameObjectPFXExpNumbParticles(char *managername,char *key,int e
 }
 
 
-// ====================================================================== //
-// addr:      0064b6b4
-// name:      MyGameObjectPFXInitialPosition
-// signature: DWS-native: procedure MyGameObjectPFXInitialPosition(const managername: String; const key: String; initialpositionx: Float; initialpositiony: Float; initialpositionz: Float)
-// body_size: 132
-// callers (0): (none)
-// callees (6): FUN_0040470c, FUN_00705d38, FUN_00705d48, FUN_007609a4, FUN_00890d34, GetDMScriptRoot
-// ====================================================================== //
+// --- MyGameObjectPFXInitialPosition  @0064b6b4  body=132  c=0/6 ---
+//   callees: FUN_0040470c, FUN_00705d38, FUN_00705d48, FUN_007609a4, FUN_00890d34, GetDMScriptRoot
 
 
 /* DWS-native: procedure MyGameObjectPFXInitialPosition(const managername: String; const key:
@@ -1341,14 +1143,8 @@ MyGameObjectPFXInitialPosition
 }
 
 
-// ====================================================================== //
-// addr:      0064b5d4
-// name:      MyGameObjectPFXInitialVelocity
-// signature: DWS-native: procedure MyGameObjectPFXInitialVelocity(const managername: String; const key: String; initialvelocityx: Float; initialvelocityy: Float; initialvelocityz: Float)
-// body_size: 132
-// callers (0): (none)
-// callees (6): FUN_0040470c, FUN_00705d38, FUN_00705d48, FUN_007609a4, FUN_00890d34, GetDMScriptRoot
-// ====================================================================== //
+// --- MyGameObjectPFXInitialVelocity  @0064b5d4  body=132  c=0/6 ---
+//   callees: FUN_0040470c, FUN_00705d38, FUN_00705d48, FUN_007609a4, FUN_00890d34, GetDMScriptRoot
 
 
 /* DWS-native: procedure MyGameObjectPFXInitialVelocity(const managername: String; const key:
@@ -1383,14 +1179,8 @@ MyGameObjectPFXInitialVelocity
 }
 
 
-// ====================================================================== //
-// addr:      0064eb18
-// name:      MyGameObjectPFXIsCreated
-// signature: DWS-native: function MyGameObjectPFXIsCreated(const managername: String; const key: String): Boolean
-// body_size: 405
-// callers (0): (none)
-// callees (14): FUN_00705d38, FUN_00705d48, FUN_0075f3c0, FUN_0076046c, FUN_007f8710, FUN_007fe3a8, FUN_0080184c, FUN_00805484, ... +6 more
-// ====================================================================== //
+// --- MyGameObjectPFXIsCreated  @0064eb18  body=405  c=0/14 ---
+//   callees: FUN_00705d38, FUN_00705d48, FUN_0075f3c0, FUN_0076046c, FUN_007f8710, FUN_007fe3a8, FUN_0080184c, FUN_00805484, ... +6 more
 
 
 /* DWS-native: function MyGameObjectPFXIsCreated(const managername: String; const key: String):
@@ -1497,14 +1287,8 @@ bool __stdcall MyGameObjectPFXIsCreated(char *managername,char *key)
 }
 
 
-// ====================================================================== //
-// addr:      0065102c
-// name:      MyGameObjectPFXMaxExpInitSpeed
-// signature: DWS-native: procedure MyGameObjectPFXMaxExpInitSpeed(const managername: String; const key: String; const maxexpinitspeed: Float)
-// body_size: 99
-// callers (0): (none)
-// callees (5): FUN_0040470c, FUN_00705d38, FUN_00705d48, FUN_007609a4, GetDMScriptRoot
-// ====================================================================== //
+// --- MyGameObjectPFXMaxExpInitSpeed  @0065102c  body=99  c=0/5 ---
+//   callees: FUN_0040470c, FUN_00705d38, FUN_00705d48, FUN_007609a4, GetDMScriptRoot
 
 
 /* DWS-native: procedure MyGameObjectPFXMaxExpInitSpeed(const managername: String; const key:
@@ -1539,14 +1323,8 @@ void __stdcall MyGameObjectPFXMaxExpInitSpeed(char *managername,char *key,float 
 }
 
 
-// ====================================================================== //
-// addr:      00650fc8
-// name:      MyGameObjectPFXMinExpInitSpeed
-// signature: DWS-native: procedure MyGameObjectPFXMinExpInitSpeed(const managername: String; const key: String; const minexpinitspeed: Float)
-// body_size: 99
-// callers (0): (none)
-// callees (5): FUN_0040470c, FUN_00705d38, FUN_00705d48, FUN_007609a4, GetDMScriptRoot
-// ====================================================================== //
+// --- MyGameObjectPFXMinExpInitSpeed  @00650fc8  body=99  c=0/5 ---
+//   callees: FUN_0040470c, FUN_00705d38, FUN_00705d48, FUN_007609a4, GetDMScriptRoot
 
 
 /* DWS-native: procedure MyGameObjectPFXMinExpInitSpeed(const managername: String; const key:
@@ -1581,14 +1359,8 @@ void __stdcall MyGameObjectPFXMinExpInitSpeed(char *managername,char *key,float 
 }
 
 
-// ====================================================================== //
-// addr:      0064b818
-// name:      MyGameObjectPFXParticleInterval
-// signature: DWS-native: procedure MyGameObjectPFXParticleInterval(const managername: String; const key: String; particleinterval: Float)
-// body_size: 93
-// callers (0): (none)
-// callees (6): FUN_0040470c, FUN_00705d38, FUN_00705d48, FUN_007609a4, FUN_0088a21c, GetDMScriptRoot
-// ====================================================================== //
+// --- MyGameObjectPFXParticleInterval  @0064b818  body=93  c=0/6 ---
+//   callees: FUN_0040470c, FUN_00705d38, FUN_00705d48, FUN_007609a4, FUN_0088a21c, GetDMScriptRoot
 
 
 /* DWS-native: procedure MyGameObjectPFXParticleInterval(const managername: String; const key:
@@ -1618,14 +1390,8 @@ void __stdcall MyGameObjectPFXParticleInterval(char *managername,char *key,float
 }
 
 
-// ====================================================================== //
-// addr:      0064b738
-// name:      MyGameObjectPFXPositionDispersion
-// signature: DWS-native: procedure MyGameObjectPFXPositionDispersion(const managername: String; const key: String; positiondispersion: Float)
-// body_size: 89
-// callers (0): (none)
-// callees (5): FUN_0040470c, FUN_00705d38, FUN_00705d48, FUN_007609a4, GetDMScriptRoot
-// ====================================================================== //
+// --- MyGameObjectPFXPositionDispersion  @0064b738  body=89  c=0/5 ---
+//   callees: FUN_0040470c, FUN_00705d38, FUN_00705d48, FUN_007609a4, GetDMScriptRoot
 
 
 /* DWS-native: procedure MyGameObjectPFXPositionDispersion(const managername: String; const key:
@@ -1656,14 +1422,8 @@ MyGameObjectPFXPositionDispersion(char *managername,char *key,float positiondisp
 }
 
 
-// ====================================================================== //
-// addr:      0064b794
-// name:      MyGameObjectPFXPositionDispersionRange
-// signature: DWS-native: procedure MyGameObjectPFXPositionDispersionRange(const managername: String; const key: String; positiondispersionrangex: Float; positiondispersionrangey: Float; positiondispersionrangez: Float)
-// body_size: 132
-// callers (0): (none)
-// callees (6): FUN_0040470c, FUN_00705d38, FUN_00705d48, FUN_007609a4, FUN_00890d34, GetDMScriptRoot
-// ====================================================================== //
+// --- MyGameObjectPFXPositionDispersionRange  @0064b794  body=132  c=0/6 ---
+//   callees: FUN_0040470c, FUN_00705d38, FUN_00705d48, FUN_007609a4, FUN_00890d34, GetDMScriptRoot
 
 
 /* DWS-native: procedure MyGameObjectPFXPositionDispersionRange(const managername: String; const
@@ -1699,14 +1459,8 @@ MyGameObjectPFXPositionDispersionRange
 }
 
 
-// ====================================================================== //
-// addr:      00650f5c
-// name:      MyGameObjectPFXProgressMode
-// signature: DWS-native: procedure MyGameObjectPFXProgressMode(const managername: String; const key: String; const progressmode: String)
-// body_size: 106
-// callers (0): (none)
-// callees (6): FUN_0040470c, FUN_00705d38, FUN_00705d48, FUN_007609a4, FUN_00888b3c, GetDMScriptRoot
-// ====================================================================== //
+// --- MyGameObjectPFXProgressMode  @00650f5c  body=106  c=0/6 ---
+//   callees: FUN_0040470c, FUN_00705d38, FUN_00705d48, FUN_007609a4, FUN_00888b3c, GetDMScriptRoot
 
 
 /* DWS-native: procedure MyGameObjectPFXProgressMode(const managername: String; const key: String;
@@ -1743,14 +1497,8 @@ void __stdcall MyGameObjectPFXProgressMode(char *managername,char *key,char *pro
 }
 
 
-// ====================================================================== //
-// addr:      0064e62c
-// name:      MyGameObjectPFXRotationDispersion
-// signature: DWS-native: procedure MyGameObjectPFXRotationDispersion(const managername: String; const key: String; rotationdispersion: Float)
-// body_size: 89
-// callers (0): (none)
-// callees (5): FUN_0040470c, FUN_00705d38, FUN_00705d48, FUN_007609a4, GetDMScriptRoot
-// ====================================================================== //
+// --- MyGameObjectPFXRotationDispersion  @0064e62c  body=89  c=0/5 ---
+//   callees: FUN_0040470c, FUN_00705d38, FUN_00705d48, FUN_007609a4, GetDMScriptRoot
 
 
 /* DWS-native: procedure MyGameObjectPFXRotationDispersion(const managername: String; const key:
@@ -1781,14 +1529,8 @@ MyGameObjectPFXRotationDispersion(char *managername,char *key,float rotationdisp
 }
 
 
-// ====================================================================== //
-// addr:      0064e8a4
-// name:      MyGameObjectPFXScale
-// signature: DWS-native: procedure MyGameObjectPFXScale(const managername: String; const key: String; x: Float; y: Float; z: Float)
-// body_size: 282
-// callers (0): (none)
-// callees (6): FUN_0040470c, FUN_00705d38, FUN_00705d48, FUN_007609a4, FUN_00890d34, GetDMScriptRoot
-// ====================================================================== //
+// --- MyGameObjectPFXScale  @0064e8a4  body=282  c=0/6 ---
+//   callees: FUN_0040470c, FUN_00705d38, FUN_00705d48, FUN_007609a4, FUN_00890d34, GetDMScriptRoot
 
 
 /* DWS-native: procedure MyGameObjectPFXScale(const managername: String; const key: String; x:
@@ -1831,14 +1573,8 @@ void __stdcall MyGameObjectPFXScale(char *managername,char *key,float x,float y,
 }
 
 
-// ====================================================================== //
-// addr:      0064ece8
-// name:      MyGameObjectPFXSetLifeTime
-// signature: DWS-native: procedure MyGameObjectPFXSetLifeTime(const managername: String; const key: String; lifetime: Float)
-// body_size: 89
-// callers (0): (none)
-// callees (5): FUN_0040470c, FUN_00705d38, FUN_00705d48, FUN_007609a4, GetDMScriptRoot
-// ====================================================================== //
+// --- MyGameObjectPFXSetLifeTime  @0064ece8  body=89  c=0/5 ---
+//   callees: FUN_0040470c, FUN_00705d38, FUN_00705d48, FUN_007609a4, GetDMScriptRoot
 
 
 /* DWS-native: procedure MyGameObjectPFXSetLifeTime(const managername: String; const key: String;
@@ -1868,14 +1604,8 @@ void __stdcall MyGameObjectPFXSetLifeTime(char *managername,char *key,float life
 }
 
 
-// ====================================================================== //
-// addr:      006510f4
-// name:      MyGameObjectPFXSleepTime
-// signature: DWS-native: procedure MyGameObjectPFXSleepTime(const managername: String; const key: String; const sleeptime: Float)
-// body_size: 99
-// callers (0): (none)
-// callees (5): FUN_0040470c, FUN_00705d38, FUN_00705d48, FUN_007609a4, GetDMScriptRoot
-// ====================================================================== //
+// --- MyGameObjectPFXSleepTime  @006510f4  body=99  c=0/5 ---
+//   callees: FUN_0040470c, FUN_00705d38, FUN_00705d48, FUN_007609a4, GetDMScriptRoot
 
 
 /* DWS-native: procedure MyGameObjectPFXSleepTime(const managername: String; const key: String;
@@ -1910,14 +1640,8 @@ void __stdcall MyGameObjectPFXSleepTime(char *managername,char *key,float sleept
 }
 
 
-// ====================================================================== //
-// addr:      0064e70c
-// name:      MyGameObjectPFXSrcLibCreate
-// signature: DWS-native: procedure MyGameObjectPFXSrcLibCreate(const libsourcename: String; const key: String)
-// body_size: 62
-// callers (0): (none)
-// callees (4): FUN_00705d38, FUN_00705d48, FUN_00761bf8, GetDMScriptRoot
-// ====================================================================== //
+// --- MyGameObjectPFXSrcLibCreate  @0064e70c  body=62  c=0/4 ---
+//   callees: FUN_00705d38, FUN_00705d48, FUN_00761bf8, GetDMScriptRoot
 
 
 /* DWS-native: procedure MyGameObjectPFXSrcLibCreate(const libsourcename: String; const key: String)
@@ -1943,14 +1667,8 @@ void __stdcall MyGameObjectPFXSrcLibCreate(char *libsourcename,char *key)
 }
 
 
-// ====================================================================== //
-// addr:      0064b658
-// name:      MyGameObjectPFXVelocityDispersion
-// signature: DWS-native: procedure MyGameObjectPFXVelocityDispersion(const managername: String; const key: String; velocitydispersion: Float)
-// body_size: 89
-// callers (0): (none)
-// callees (5): FUN_0040470c, FUN_00705d38, FUN_00705d48, FUN_007609a4, GetDMScriptRoot
-// ====================================================================== //
+// --- MyGameObjectPFXVelocityDispersion  @0064b658  body=89  c=0/5 ---
+//   callees: FUN_0040470c, FUN_00705d38, FUN_00705d48, FUN_007609a4, GetDMScriptRoot
 
 
 /* DWS-native: procedure MyGameObjectPFXVelocityDispersion(const managername: String; const key:
@@ -1981,14 +1699,8 @@ MyGameObjectPFXVelocityDispersion(char *managername,char *key,float velocitydisp
 }
 
 
-// ====================================================================== //
-// addr:      0064b878
-// name:      MyGameObjectPFXVelocityMode
-// signature: DWS-native: procedure MyGameObjectPFXVelocityMode(const managername: String; const key: String; const velocitymode: String)
-// body_size: 96
-// callers (0): (none)
-// callees (6): FUN_0040470c, FUN_00705d38, FUN_00705d48, FUN_007609a4, FUN_00888a9c, GetDMScriptRoot
-// ====================================================================== //
+// --- MyGameObjectPFXVelocityMode  @0064b878  body=96  c=0/6 ---
+//   callees: FUN_0040470c, FUN_00705d38, FUN_00705d48, FUN_007609a4, FUN_00888a9c, GetDMScriptRoot
 
 
 /* DWS-native: procedure MyGameObjectPFXVelocityMode(const managername: String; const key: String;

@@ -4,25 +4,19 @@
 // =============================================================== //
 //
 // Table of contents:
-//   GetGameObjectUniform1fByHandle                               @ 00651948  body=95, callers=0
-//   GetGameObjectUniform3fByHandle                               @ 00651a8c  body=135, callers=0
-//   GetGameObjectUniform4fByHandle                               @ 00651bfc  body=137, callers=0
-//   SetGameObjectUniform1f                                       @ 00651554  body=187, callers=0
-//   SetGameObjectUniform1fByHandle                               @ 0065188c  body=187, callers=0
-//   SetGameObjectUniform3fByHandle                               @ 006519a8  body=225, callers=0
-//   SetGameObjectUniform4f                                       @ 006516dc  body=207, callers=0
-//   SetGameObjectUniform4fByHandle                               @ 00651b14  body=231, callers=0
+//   GetGameObjectUniform1fByHandle                               @ 00651948  body=95, c=0/5
+//   GetGameObjectUniform3fByHandle                               @ 00651a8c  body=135, c=0/5
+//   GetGameObjectUniform4fByHandle                               @ 00651bfc  body=137, c=0/5
+//   SetGameObjectUniform1f                                       @ 00651554  body=187, c=0/7
+//   SetGameObjectUniform1fByHandle                               @ 0065188c  body=187, c=0/7
+//   SetGameObjectUniform3fByHandle                               @ 006519a8  body=225, c=0/8
+//   SetGameObjectUniform4f                                       @ 006516dc  body=207, c=0/8
+//   SetGameObjectUniform4fByHandle                               @ 00651b14  body=231, c=0/8
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      00651948
-// name:      GetGameObjectUniform1fByHandle
-// signature: DWS-native: function GetGameObjectUniform1fByHandle(hnd, ind: Integer): Float
-// body_size: 95
-// callers (0): (none)
-// callees (5): FUN_00706090, FUN_00858de4, FUN_008590e0, FUN_00859110, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectUniform1fByHandle  @00651948  body=95  c=0/5 ---
+//   callees: FUN_00706090, FUN_00858de4, FUN_008590e0, FUN_00859110, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectUniform1fByHandle(hnd, ind: Integer): Float */
@@ -47,14 +41,8 @@ float __stdcall GetGameObjectUniform1fByHandle(int hnd,int ind)
 }
 
 
-// ====================================================================== //
-// addr:      00651a8c
-// name:      GetGameObjectUniform3fByHandle
-// signature: DWS-native: procedure GetGameObjectUniform3fByHandle(hnd, ind: Integer; var x, y, z: Float)
-// body_size: 135
-// callers (0): (none)
-// callees (5): FUN_00706090, FUN_00858df0, FUN_008590e0, FUN_00859110, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectUniform3fByHandle  @00651a8c  body=135  c=0/5 ---
+//   callees: FUN_00706090, FUN_00858df0, FUN_008590e0, FUN_00859110, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetGameObjectUniform3fByHandle(hnd, ind: Integer; var x, y, z: Float) */
@@ -90,14 +78,8 @@ LAB_00651af3:
 }
 
 
-// ====================================================================== //
-// addr:      00651bfc
-// name:      GetGameObjectUniform4fByHandle
-// signature: DWS-native: procedure GetGameObjectUniform4fByHandle(hnd, ind: Integer; var x, y, z, w: Float)
-// body_size: 137
-// callers (0): (none)
-// callees (5): FUN_00706090, FUN_00858e04, FUN_008590e0, FUN_00859110, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectUniform4fByHandle  @00651bfc  body=137  c=0/5 ---
+//   callees: FUN_00706090, FUN_00858e04, FUN_008590e0, FUN_00859110, GetDMScriptRoot
 
 
 /* WARNING: Type propagation algorithm not settling */
@@ -144,14 +126,8 @@ LAB_00651c5c:
 }
 
 
-// ====================================================================== //
-// addr:      00651554
-// name:      SetGameObjectUniform1f
-// signature: DWS-native: procedure SetGameObjectUniform1f(const gohandle, i: Integer; f: Float; children: Boolean)
-// body_size: 187
-// callers (0): (none)
-// callees (7): FUN_004c9d70, FUN_004c9d90, FUN_00706090, FUN_00858db0, FUN_008590e0, FUN_00859110, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectUniform1f  @00651554  body=187  c=0/7 ---
+//   callees: FUN_004c9d70, FUN_004c9d90, FUN_00706090, FUN_00858db0, FUN_008590e0, FUN_00859110, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectUniform1f(const gohandle, i: Integer; f: Float; children:
@@ -201,14 +177,8 @@ void __stdcall SetGameObjectUniform1f(int gohandle,int i,float f,bool children)
 }
 
 
-// ====================================================================== //
-// addr:      0065188c
-// name:      SetGameObjectUniform1fByHandle
-// signature: DWS-native: procedure SetGameObjectUniform1fByHandle(hnd, ind: Integer; f: Float; children: Boolean)
-// body_size: 187
-// callers (0): (none)
-// callees (7): FUN_004c9d70, FUN_004c9d90, FUN_00706090, FUN_00858db0, FUN_008590e0, FUN_00859110, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectUniform1fByHandle  @0065188c  body=187  c=0/7 ---
+//   callees: FUN_004c9d70, FUN_004c9d90, FUN_00706090, FUN_00858db0, FUN_008590e0, FUN_00859110, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectUniform1fByHandle(hnd, ind: Integer; f: Float; children:
@@ -258,14 +228,8 @@ void __stdcall SetGameObjectUniform1fByHandle(int hnd,int ind,float f,bool child
 }
 
 
-// ====================================================================== //
-// addr:      006519a8
-// name:      SetGameObjectUniform3fByHandle
-// signature: DWS-native: procedure SetGameObjectUniform3fByHandle(hnd, ind: Integer; x, y, z: Float; children: Boolean)
-// body_size: 225
-// callers (0): (none)
-// callees (8): FUN_004a2144, FUN_004c9d70, FUN_004c9d90, FUN_00706090, FUN_00858dc0, FUN_008590e0, FUN_00859110, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectUniform3fByHandle  @006519a8  body=225  c=0/8 ---
+//   callees: FUN_004a2144, FUN_004c9d70, FUN_004c9d90, FUN_00706090, FUN_00858dc0, FUN_008590e0, FUN_00859110, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectUniform3fByHandle(hnd, ind: Integer; x, y, z: Float; children:
@@ -318,14 +282,8 @@ void __stdcall SetGameObjectUniform3fByHandle(int hnd,int ind,float x,float y,fl
 }
 
 
-// ====================================================================== //
-// addr:      006516dc
-// name:      SetGameObjectUniform4f
-// signature: DWS-native: procedure SetGameObjectUniform4f(const gohandle, i: Integer; x, y, z, w: Float; children: Boolean)
-// body_size: 207
-// callers (0): (none)
-// callees (8): FUN_004a21e8, FUN_004c9d70, FUN_004c9d90, FUN_00706090, FUN_00858dd4, FUN_008590e0, FUN_00859110, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectUniform4f  @006516dc  body=207  c=0/8 ---
+//   callees: FUN_004a21e8, FUN_004c9d70, FUN_004c9d90, FUN_00706090, FUN_00858dd4, FUN_008590e0, FUN_00859110, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectUniform4f(const gohandle, i: Integer; x, y, z, w: Float;
@@ -378,14 +336,8 @@ SetGameObjectUniform4f(int gohandle,int i,float x,float y,float z,float w,bool c
 }
 
 
-// ====================================================================== //
-// addr:      00651b14
-// name:      SetGameObjectUniform4fByHandle
-// signature: DWS-native: procedure SetGameObjectUniform4fByHandle(hnd, ind: Integer; x, y, z, w: Float; children: Boolean)
-// body_size: 231
-// callers (0): (none)
-// callees (8): FUN_004a21e8, FUN_004c9d70, FUN_004c9d90, FUN_00706090, FUN_00858dd4, FUN_008590e0, FUN_00859110, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectUniform4fByHandle  @00651b14  body=231  c=0/8 ---
+//   callees: FUN_004a21e8, FUN_004c9d70, FUN_004c9d90, FUN_00706090, FUN_00858dd4, FUN_008590e0, FUN_00859110, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectUniform4fByHandle(hnd, ind: Integer; x, y, z, w: Float;

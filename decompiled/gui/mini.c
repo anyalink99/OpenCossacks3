@@ -4,58 +4,52 @@
 // =============================================================== //
 //
 // Table of contents:
-//   CreateGUIMiniMapPrimitive                                    @ 006760a0  body=46, callers=0
-//   GUIMiniMapExcludePlayersAdd                                  @ 0067dee0  body=169, callers=0
-//   GUIMiniMapExcludePlayersClear                                @ 0067dec0  body=31, callers=0
-//   GUIMiniMapIncludePlayersAdd                                  @ 0067dfb8  body=169, callers=0
-//   GUIMiniMapIncludePlayersClear                                @ 0067df98  body=31, callers=0
-//   GUIMiniMapLoadCustomMaterialFromTextFile                     @ 00674d6c  body=34, callers=0
-//   GUIMiniMapLoadCustomTextureFromImageFile                     @ 00674d90  body=34, callers=0
-//   GUIMiniMapPrimitivesClear                                    @ 00676248  body=25, callers=0
-//   GUIMiniMapSaveToBitmap                                       @ 00674d08  body=34, callers=0
-//   GUIMiniMapUpdate                                             @ 00674be4  body=27, callers=0
-//   GetGUIMiniMapHAlign                                          @ 00674ddc  body=40, callers=0
-//   GetGUIMiniMapHeight                                          @ 00674c24  body=34, callers=0
-//   GetGUIMiniMapLayer                                           @ 0067e070  body=25, callers=0
-//   GetGUIMiniMapPositionX                                       @ 00674e5c  body=34, callers=0
-//   GetGUIMiniMapPositionY                                       @ 00674e80  body=34, callers=0
-//   GetGUIMiniMapPositionZ                                       @ 00674ea4  body=34, callers=0
-//   GetGUIMiniMapPrimitiveIndexOfTag                             @ 0067631c  body=90, callers=0
-//   GetGUIMiniMapPrimitiveTag                                    @ 006762a0  body=45, callers=0
-//   GetGUIMiniMapPrimitiveVisible                                @ 006762d0  body=45, callers=0
-//   GetGUIMiniMapPrimitivesCount                                 @ 00676300  body=25, callers=0
-//   GetGUIMiniMapTextureHeight                                   @ 00674cec  body=26, callers=0
-//   GetGUIMiniMapTextureWidth                                    @ 00674cd0  body=26, callers=0
-//   GetGUIMiniMapUseCustomMaterial                               @ 00674d2c  body=26, callers=0
-//   GetGUIMiniMapVAlign                                          @ 00674db4  body=40, callers=0
-//   GetGUIMiniMapVisible                                         @ 00674a38  body=23, callers=0
-//   GetGUIMiniMapWidth                                           @ 00674c00  body=34, callers=0
-//   SetGUIMiniMapHAlign                                          @ 00674e30  body=44, callers=0
-//   SetGUIMiniMapHeight                                          @ 00674c6c  body=34, callers=0
-//   SetGUIMiniMapLayer                                           @ 0067e08c  body=34, callers=0
-//   SetGUIMiniMapPosition                                        @ 00674ec8  body=109, callers=0
-//   SetGUIMiniMapPrimitiveBlink                                  @ 006761c4  body=82, callers=0
-//   SetGUIMiniMapPrimitiveDirection                              @ 00676104  body=49, callers=0
-//   SetGUIMiniMapPrimitiveName                                   @ 00676164  body=93, callers=0
-//   SetGUIMiniMapPrimitivePosition                               @ 006760d0  body=49, callers=0
-//   SetGUIMiniMapPrimitiveTag                                    @ 00676138  body=44, callers=0
-//   SetGUIMiniMapPrimitiveVisible                                @ 0067621c  body=44, callers=0
-//   SetGUIMiniMapTextureSize                                     @ 00674c90  body=61, callers=0
-//   SetGUIMiniMapUseCustomMaterial                               @ 00674d48  body=35, callers=0
-//   SetGUIMiniMapVAlign                                          @ 00674e04  body=44, callers=0
-//   SetGUIMiniMapVisible                                         @ 00674a50  body=34, callers=0
-//   SetGUIMiniMapWidth                                           @ 00674c48  body=34, callers=0
+//   CreateGUIMiniMapPrimitive                                    @ 006760a0  body=46, c=0/3
+//   GUIMiniMapExcludePlayersAdd                                  @ 0067dee0  body=169, c=0/5
+//   GUIMiniMapExcludePlayersClear                                @ 0067dec0  body=31, c=0/2
+//   GUIMiniMapIncludePlayersAdd                                  @ 0067dfb8  body=169, c=0/5
+//   GUIMiniMapIncludePlayersClear                                @ 0067df98  body=31, c=0/2
+//   GUIMiniMapLoadCustomMaterialFromTextFile                     @ 00674d6c  body=34, c=0/3
+//   GUIMiniMapLoadCustomTextureFromImageFile                     @ 00674d90  body=34, c=0/3
+//   GUIMiniMapPrimitivesClear                                    @ 00676248  body=25, c=0/3
+//   GUIMiniMapSaveToBitmap                                       @ 00674d08  body=34, c=0/3
+//   GUIMiniMapUpdate                                             @ 00674be4  body=27, c=0/2
+//   GetGUIMiniMapHAlign                                          @ 00674ddc  body=40, c=0/3
+//   GetGUIMiniMapHeight                                          @ 00674c24  body=34, c=0/2
+//   GetGUIMiniMapLayer                                           @ 0067e070  body=25, c=0/3
+//   GetGUIMiniMapPositionX                                       @ 00674e5c  body=34, c=0/2
+//   GetGUIMiniMapPositionY                                       @ 00674e80  body=34, c=0/2
+//   GetGUIMiniMapPositionZ                                       @ 00674ea4  body=34, c=0/2
+//   GetGUIMiniMapPrimitiveIndexOfTag                             @ 0067631c  body=90, c=0/4
+//   GetGUIMiniMapPrimitiveTag                                    @ 006762a0  body=45, c=0/3
+//   GetGUIMiniMapPrimitiveVisible                                @ 006762d0  body=45, c=0/3
+//   GetGUIMiniMapPrimitivesCount                                 @ 00676300  body=25, c=0/3
+//   GetGUIMiniMapTextureHeight                                   @ 00674cec  body=26, c=0/2
+//   GetGUIMiniMapTextureWidth                                    @ 00674cd0  body=26, c=0/2
+//   GetGUIMiniMapUseCustomMaterial                               @ 00674d2c  body=26, c=0/2
+//   GetGUIMiniMapVAlign                                          @ 00674db4  body=40, c=0/3
+//   GetGUIMiniMapVisible                                         @ 00674a38  body=23, c=0/2
+//   GetGUIMiniMapWidth                                           @ 00674c00  body=34, c=0/2
+//   SetGUIMiniMapHAlign                                          @ 00674e30  body=44, c=0/3
+//   SetGUIMiniMapHeight                                          @ 00674c6c  body=34, c=0/3
+//   SetGUIMiniMapLayer                                           @ 0067e08c  body=34, c=0/3
+//   SetGUIMiniMapPosition                                        @ 00674ec8  body=109, c=0/3
+//   SetGUIMiniMapPrimitiveBlink                                  @ 006761c4  body=82, c=0/5
+//   SetGUIMiniMapPrimitiveDirection                              @ 00676104  body=49, c=0/4
+//   SetGUIMiniMapPrimitiveName                                   @ 00676164  body=93, c=0/5
+//   SetGUIMiniMapPrimitivePosition                               @ 006760d0  body=49, c=0/4
+//   SetGUIMiniMapPrimitiveTag                                    @ 00676138  body=44, c=0/3
+//   SetGUIMiniMapPrimitiveVisible                                @ 0067621c  body=44, c=0/3
+//   SetGUIMiniMapTextureSize                                     @ 00674c90  body=61, c=0/4
+//   SetGUIMiniMapUseCustomMaterial                               @ 00674d48  body=35, c=0/2
+//   SetGUIMiniMapVAlign                                          @ 00674e04  body=44, c=0/3
+//   SetGUIMiniMapVisible                                         @ 00674a50  body=34, c=0/2
+//   SetGUIMiniMapWidth                                           @ 00674c48  body=34, c=0/3
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      006760a0
-// name:      CreateGUIMiniMapPrimitive
-// signature: DWS-native: function CreateGUIMiniMapPrimitive(const name: String): Integer
-// body_size: 46
-// callers (0): (none)
-// callees (3): FUN_00710248, FUN_007744cc, GetDMScriptRoot
-// ====================================================================== //
+// --- CreateGUIMiniMapPrimitive  @006760a0  body=46  c=0/3 ---
+//   callees: FUN_00710248, FUN_007744cc, GetDMScriptRoot
 
 
 /* DWS-native: function CreateGUIMiniMapPrimitive(const name: String): Integer */
@@ -78,14 +72,8 @@ int __stdcall CreateGUIMiniMapPrimitive(char *name)
 }
 
 
-// ====================================================================== //
-// addr:      0067dee0
-// name:      GUIMiniMapExcludePlayersAdd
-// signature: DWS-native: procedure GUIMiniMapExcludePlayersAdd(const playername: String)
-// body_size: 169
-// callers (0): (none)
-// callees (5): FUN_00405424, FUN_0040bd3c, FUN_0040c138, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIMiniMapExcludePlayersAdd  @0067dee0  body=169  c=0/5 ---
+//   callees: FUN_00405424, FUN_0040bd3c, FUN_0040c138, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIMiniMapExcludePlayersAdd(const playername: String) */
@@ -139,14 +127,8 @@ void __stdcall GUIMiniMapExcludePlayersAdd(char *playername)
 }
 
 
-// ====================================================================== //
-// addr:      0067dec0
-// name:      GUIMiniMapExcludePlayersClear
-// signature: DWS-native: procedure GUIMiniMapExcludePlayersClear
-// body_size: 31
-// callers (0): (none)
-// callees (2): FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIMiniMapExcludePlayersClear  @0067dec0  body=31  c=0/2 ---
+//   callees: FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIMiniMapExcludePlayersClear */
@@ -163,14 +145,8 @@ void __stdcall GUIMiniMapExcludePlayersClear(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067dfb8
-// name:      GUIMiniMapIncludePlayersAdd
-// signature: DWS-native: procedure GUIMiniMapIncludePlayersAdd(const playername: String)
-// body_size: 169
-// callers (0): (none)
-// callees (5): FUN_00405424, FUN_0040bd3c, FUN_0040c138, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIMiniMapIncludePlayersAdd  @0067dfb8  body=169  c=0/5 ---
+//   callees: FUN_00405424, FUN_0040bd3c, FUN_0040c138, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIMiniMapIncludePlayersAdd(const playername: String) */
@@ -224,14 +200,8 @@ void __stdcall GUIMiniMapIncludePlayersAdd(char *playername)
 }
 
 
-// ====================================================================== //
-// addr:      0067df98
-// name:      GUIMiniMapIncludePlayersClear
-// signature: DWS-native: procedure GUIMiniMapIncludePlayersClear
-// body_size: 31
-// callers (0): (none)
-// callees (2): FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIMiniMapIncludePlayersClear  @0067df98  body=31  c=0/2 ---
+//   callees: FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIMiniMapIncludePlayersClear */
@@ -248,14 +218,8 @@ void __stdcall GUIMiniMapIncludePlayersClear(void)
 }
 
 
-// ====================================================================== //
-// addr:      00674d6c
-// name:      GUIMiniMapLoadCustomMaterialFromTextFile
-// signature: DWS-native: procedure GUIMiniMapLoadCustomMaterialFromTextFile(const filename: String)
-// body_size: 34
-// callers (0): (none)
-// callees (3): FUN_00710248, FUN_00775cb0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIMiniMapLoadCustomMaterialFromTextFile  @00674d6c  body=34  c=0/3 ---
+//   callees: FUN_00710248, FUN_00775cb0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIMiniMapLoadCustomMaterialFromTextFile(const filename: String) */
@@ -272,14 +236,8 @@ void __stdcall GUIMiniMapLoadCustomMaterialFromTextFile(char *filename)
 }
 
 
-// ====================================================================== //
-// addr:      00674d90
-// name:      GUIMiniMapLoadCustomTextureFromImageFile
-// signature: DWS-native: procedure GUIMiniMapLoadCustomTextureFromImageFile(const filename: String)
-// body_size: 34
-// callers (0): (none)
-// callees (3): FUN_00710248, FUN_00775d28, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIMiniMapLoadCustomTextureFromImageFile  @00674d90  body=34  c=0/3 ---
+//   callees: FUN_00710248, FUN_00775d28, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIMiniMapLoadCustomTextureFromImageFile(const filename: String) */
@@ -296,14 +254,8 @@ void __stdcall GUIMiniMapLoadCustomTextureFromImageFile(char *filename)
 }
 
 
-// ====================================================================== //
-// addr:      00676248
-// name:      GUIMiniMapPrimitivesClear
-// signature: DWS-native: procedure GUIMiniMapPrimitivesClear()
-// body_size: 25
-// callers (0): (none)
-// callees (3): FUN_00710248, FUN_00774594, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIMiniMapPrimitivesClear  @00676248  body=25  c=0/3 ---
+//   callees: FUN_00710248, FUN_00774594, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIMiniMapPrimitivesClear() */
@@ -320,14 +272,8 @@ void __stdcall GUIMiniMapPrimitivesClear(void)
 }
 
 
-// ====================================================================== //
-// addr:      00674d08
-// name:      GUIMiniMapSaveToBitmap
-// signature: DWS-native: procedure GUIMiniMapSaveToBitmap(const filename: String)
-// body_size: 34
-// callers (0): (none)
-// callees (3): FUN_00710248, FUN_00773fd0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIMiniMapSaveToBitmap  @00674d08  body=34  c=0/3 ---
+//   callees: FUN_00710248, FUN_00773fd0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIMiniMapSaveToBitmap(const filename: String) */
@@ -344,14 +290,8 @@ void __stdcall GUIMiniMapSaveToBitmap(char *filename)
 }
 
 
-// ====================================================================== //
-// addr:      00674be4
-// name:      GUIMiniMapUpdate
-// signature: DWS-native: procedure GUIMiniMapUpdate()
-// body_size: 27
-// callers (0): (none)
-// callees (2): FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIMiniMapUpdate  @00674be4  body=27  c=0/2 ---
+//   callees: FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIMiniMapUpdate() */
@@ -368,14 +308,8 @@ void __stdcall GUIMiniMapUpdate(void)
 }
 
 
-// ====================================================================== //
-// addr:      00674ddc
-// name:      GetGUIMiniMapHAlign
-// signature: DWS-native: function GetGUIMiniMapHAlign(): String
-// body_size: 40
-// callers (0): (none)
-// callees (3): FUN_00710248, FUN_00846f04, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIMiniMapHAlign  @00674ddc  body=40  c=0/3 ---
+//   callees: FUN_00710248, FUN_00846f04, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIMiniMapHAlign(): String */
@@ -396,14 +330,8 @@ char * __stdcall GetGUIMiniMapHAlign(void)
 }
 
 
-// ====================================================================== //
-// addr:      00674c24
-// name:      GetGUIMiniMapHeight
-// signature: DWS-native: function GetGUIMiniMapHeight(): Float
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIMiniMapHeight  @00674c24  body=34  c=0/2 ---
+//   callees: FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIMiniMapHeight(): Float */
@@ -419,14 +347,8 @@ float __stdcall GetGUIMiniMapHeight(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067e070
-// name:      GetGUIMiniMapLayer
-// signature: DWS-native: function GetGUIMiniMapLayer: Integer
-// body_size: 25
-// callers (0): (none)
-// callees (3): FUN_004cb730, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIMiniMapLayer  @0067e070  body=25  c=0/3 ---
+//   callees: FUN_004cb730, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIMiniMapLayer: Integer */
@@ -443,14 +365,8 @@ int __stdcall GetGUIMiniMapLayer(void)
 }
 
 
-// ====================================================================== //
-// addr:      00674e5c
-// name:      GetGUIMiniMapPositionX
-// signature: DWS-native: function GetGUIMiniMapPositionX(): Float
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIMiniMapPositionX  @00674e5c  body=34  c=0/2 ---
+//   callees: FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIMiniMapPositionX(): Float */
@@ -466,14 +382,8 @@ float __stdcall GetGUIMiniMapPositionX(void)
 }
 
 
-// ====================================================================== //
-// addr:      00674e80
-// name:      GetGUIMiniMapPositionY
-// signature: DWS-native: function GetGUIMiniMapPositionY(): Float
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIMiniMapPositionY  @00674e80  body=34  c=0/2 ---
+//   callees: FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIMiniMapPositionY(): Float */
@@ -489,14 +399,8 @@ float __stdcall GetGUIMiniMapPositionY(void)
 }
 
 
-// ====================================================================== //
-// addr:      00674ea4
-// name:      GetGUIMiniMapPositionZ
-// signature: DWS-native: function GetGUIMiniMapPositionZ(): Float
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIMiniMapPositionZ  @00674ea4  body=34  c=0/2 ---
+//   callees: FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIMiniMapPositionZ(): Float */
@@ -512,14 +416,8 @@ float __stdcall GetGUIMiniMapPositionZ(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067631c
-// name:      GetGUIMiniMapPrimitiveIndexOfTag
-// signature: DWS-native: function GetGUIMiniMapPrimitiveIndexOfTag(atag: Integer): Integer
-// body_size: 90
-// callers (0): (none)
-// callees (4): FUN_00710248, FUN_007745b0, FUN_007745d0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIMiniMapPrimitiveIndexOfTag  @0067631c  body=90  c=0/4 ---
+//   callees: FUN_00710248, FUN_007745b0, FUN_007745d0, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIMiniMapPrimitiveIndexOfTag(atag: Integer): Integer */
@@ -551,14 +449,8 @@ int __stdcall GetGUIMiniMapPrimitiveIndexOfTag(int atag)
 }
 
 
-// ====================================================================== //
-// addr:      006762a0
-// name:      GetGUIMiniMapPrimitiveTag
-// signature: DWS-native: function GetGUIMiniMapPrimitiveTag(index: Integer): Integer
-// body_size: 45
-// callers (0): (none)
-// callees (3): FUN_00710248, FUN_007745b0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIMiniMapPrimitiveTag  @006762a0  body=45  c=0/3 ---
+//   callees: FUN_00710248, FUN_007745b0, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIMiniMapPrimitiveTag(index: Integer): Integer */
@@ -581,14 +473,8 @@ int __stdcall GetGUIMiniMapPrimitiveTag(int index)
 }
 
 
-// ====================================================================== //
-// addr:      006762d0
-// name:      GetGUIMiniMapPrimitiveVisible
-// signature: DWS-native: function GetGUIMiniMapPrimitiveVisible(index: Integer): Boolean
-// body_size: 45
-// callers (0): (none)
-// callees (3): FUN_00710248, FUN_007745b0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIMiniMapPrimitiveVisible  @006762d0  body=45  c=0/3 ---
+//   callees: FUN_00710248, FUN_007745b0, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIMiniMapPrimitiveVisible(index: Integer): Boolean */
@@ -612,14 +498,8 @@ bool __stdcall GetGUIMiniMapPrimitiveVisible(int index)
 }
 
 
-// ====================================================================== //
-// addr:      00676300
-// name:      GetGUIMiniMapPrimitivesCount
-// signature: DWS-native: function GetGUIMiniMapPrimitivesCount(): Integer
-// body_size: 25
-// callers (0): (none)
-// callees (3): FUN_00710248, FUN_007745d0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIMiniMapPrimitivesCount  @00676300  body=25  c=0/3 ---
+//   callees: FUN_00710248, FUN_007745d0, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIMiniMapPrimitivesCount(): Integer */
@@ -636,14 +516,8 @@ int __stdcall GetGUIMiniMapPrimitivesCount(void)
 }
 
 
-// ====================================================================== //
-// addr:      00674cec
-// name:      GetGUIMiniMapTextureHeight
-// signature: DWS-native: function GetGUIMiniMapTextureHeight(): Integer
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIMiniMapTextureHeight  @00674cec  body=26  c=0/2 ---
+//   callees: FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIMiniMapTextureHeight(): Integer */
@@ -659,14 +533,8 @@ int __stdcall GetGUIMiniMapTextureHeight(void)
 }
 
 
-// ====================================================================== //
-// addr:      00674cd0
-// name:      GetGUIMiniMapTextureWidth
-// signature: DWS-native: function GetGUIMiniMapTextureWidth(): Integer
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIMiniMapTextureWidth  @00674cd0  body=26  c=0/2 ---
+//   callees: FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIMiniMapTextureWidth(): Integer */
@@ -682,14 +550,8 @@ int __stdcall GetGUIMiniMapTextureWidth(void)
 }
 
 
-// ====================================================================== //
-// addr:      00674d2c
-// name:      GetGUIMiniMapUseCustomMaterial
-// signature: DWS-native: function GetGUIMiniMapUseCustomMaterial: Boolean
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIMiniMapUseCustomMaterial  @00674d2c  body=26  c=0/2 ---
+//   callees: FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIMiniMapUseCustomMaterial: Boolean */
@@ -705,14 +567,8 @@ bool __stdcall GetGUIMiniMapUseCustomMaterial(void)
 }
 
 
-// ====================================================================== //
-// addr:      00674db4
-// name:      GetGUIMiniMapVAlign
-// signature: DWS-native: function GetGUIMiniMapVAlign(): String
-// body_size: 40
-// callers (0): (none)
-// callees (3): FUN_00710248, FUN_00846ecc, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIMiniMapVAlign  @00674db4  body=40  c=0/3 ---
+//   callees: FUN_00710248, FUN_00846ecc, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIMiniMapVAlign(): String */
@@ -733,14 +589,8 @@ char * __stdcall GetGUIMiniMapVAlign(void)
 }
 
 
-// ====================================================================== //
-// addr:      00674a38
-// name:      GetGUIMiniMapVisible
-// signature: DWS-native: function GetGUIMiniMapVisible(): Boolean
-// body_size: 23
-// callers (0): (none)
-// callees (2): FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIMiniMapVisible  @00674a38  body=23  c=0/2 ---
+//   callees: FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIMiniMapVisible(): Boolean */
@@ -756,14 +606,8 @@ bool __stdcall GetGUIMiniMapVisible(void)
 }
 
 
-// ====================================================================== //
-// addr:      00674c00
-// name:      GetGUIMiniMapWidth
-// signature: DWS-native: function GetGUIMiniMapWidth(): Float
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIMiniMapWidth  @00674c00  body=34  c=0/2 ---
+//   callees: FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIMiniMapWidth(): Float */
@@ -779,14 +623,8 @@ float __stdcall GetGUIMiniMapWidth(void)
 }
 
 
-// ====================================================================== //
-// addr:      00674e30
-// name:      SetGUIMiniMapHAlign
-// signature: DWS-native: procedure SetGUIMiniMapHAlign(const halign: String)
-// body_size: 44
-// callers (0): (none)
-// callees (3): FUN_00710248, FUN_00846f24, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIMiniMapHAlign  @00674e30  body=44  c=0/3 ---
+//   callees: FUN_00710248, FUN_00846f24, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIMiniMapHAlign(const halign: String) */
@@ -805,14 +643,8 @@ void __stdcall SetGUIMiniMapHAlign(char *halign)
 }
 
 
-// ====================================================================== //
-// addr:      00674c6c
-// name:      SetGUIMiniMapHeight
-// signature: DWS-native: procedure SetGUIMiniMapHeight(height: Float)
-// body_size: 34
-// callers (0): (none)
-// callees (3): FUN_00710248, FUN_00876b9c, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIMiniMapHeight  @00674c6c  body=34  c=0/3 ---
+//   callees: FUN_00710248, FUN_00876b9c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIMiniMapHeight(height: Float) */
@@ -833,14 +665,8 @@ void __stdcall SetGUIMiniMapHeight(float height)
 }
 
 
-// ====================================================================== //
-// addr:      0067e08c
-// name:      SetGUIMiniMapLayer
-// signature: DWS-native: procedure SetGUIMiniMapLayer(i: Integer)
-// body_size: 34
-// callers (0): (none)
-// callees (3): FUN_004cb748, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIMiniMapLayer  @0067e08c  body=34  c=0/3 ---
+//   callees: FUN_004cb748, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIMiniMapLayer(i: Integer) */
@@ -857,14 +683,8 @@ void __stdcall SetGUIMiniMapLayer(int i)
 }
 
 
-// ====================================================================== //
-// addr:      00674ec8
-// name:      SetGUIMiniMapPosition
-// signature: DWS-native: procedure SetGUIMiniMapPosition(x: Float; y: Float; z: Float)
-// body_size: 109
-// callers (0): (none)
-// callees (3): FUN_00710248, FUN_00890d34, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIMiniMapPosition  @00674ec8  body=109  c=0/3 ---
+//   callees: FUN_00710248, FUN_00890d34, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIMiniMapPosition(x: Float; y: Float; z: Float) */
@@ -890,14 +710,8 @@ void __stdcall SetGUIMiniMapPosition(float x,float y,float z)
 }
 
 
-// ====================================================================== //
-// addr:      006761c4
-// name:      SetGUIMiniMapPrimitiveBlink
-// signature: DWS-native: procedure SetGUIMiniMapPrimitiveBlink(index: Integer; ainterval: Float; acount: Integer)
-// body_size: 82
-// callers (0): (none)
-// callees (5): FUN_00710248, FUN_007745b0, FUN_0077648c, FUN_007764b8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIMiniMapPrimitiveBlink  @006761c4  body=82  c=0/5 ---
+//   callees: FUN_00710248, FUN_007745b0, FUN_0077648c, FUN_007764b8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIMiniMapPrimitiveBlink(index: Integer; ainterval: Float; acount:
@@ -924,14 +738,8 @@ void __stdcall SetGUIMiniMapPrimitiveBlink(int index,float ainterval,int acount)
 }
 
 
-// ====================================================================== //
-// addr:      00676104
-// name:      SetGUIMiniMapPrimitiveDirection
-// signature: DWS-native: procedure SetGUIMiniMapPrimitiveDirection(index: Integer; x: Float; y: Float)
-// body_size: 49
-// callers (0): (none)
-// callees (4): FUN_00710248, FUN_007745b0, FUN_00776478, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIMiniMapPrimitiveDirection  @00676104  body=49  c=0/4 ---
+//   callees: FUN_00710248, FUN_007745b0, FUN_00776478, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIMiniMapPrimitiveDirection(index: Integer; x: Float; y: Float) */
@@ -951,14 +759,8 @@ void __stdcall SetGUIMiniMapPrimitiveDirection(int index,float x,float y)
 }
 
 
-// ====================================================================== //
-// addr:      00676164
-// name:      SetGUIMiniMapPrimitiveName
-// signature: DWS-native: procedure SetGUIMiniMapPrimitiveName(index: Integer; const aname: String)
-// body_size: 93
-// callers (0): (none)
-// callees (5): FUN_00425a7c, FUN_005a1f74, FUN_00710248, FUN_007745b0, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIMiniMapPrimitiveName  @00676164  body=93  c=0/5 ---
+//   callees: FUN_00425a7c, FUN_005a1f74, FUN_00710248, FUN_007745b0, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIMiniMapPrimitiveName(index: Integer; const aname: String) */
@@ -986,14 +788,8 @@ void __stdcall SetGUIMiniMapPrimitiveName(int index,char *aname)
 }
 
 
-// ====================================================================== //
-// addr:      006760d0
-// name:      SetGUIMiniMapPrimitivePosition
-// signature: DWS-native: procedure SetGUIMiniMapPrimitivePosition(index: Integer; x: Float; y: Float)
-// body_size: 49
-// callers (0): (none)
-// callees (4): FUN_00710248, FUN_007745b0, FUN_00776464, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIMiniMapPrimitivePosition  @006760d0  body=49  c=0/4 ---
+//   callees: FUN_00710248, FUN_007745b0, FUN_00776464, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIMiniMapPrimitivePosition(index: Integer; x: Float; y: Float) */
@@ -1013,14 +809,8 @@ void __stdcall SetGUIMiniMapPrimitivePosition(int index,float x,float y)
 }
 
 
-// ====================================================================== //
-// addr:      00676138
-// name:      SetGUIMiniMapPrimitiveTag
-// signature: DWS-native: procedure SetGUIMiniMapPrimitiveTag(index: Integer; tag: Integer)
-// body_size: 44
-// callers (0): (none)
-// callees (3): FUN_00710248, FUN_007745b0, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIMiniMapPrimitiveTag  @00676138  body=44  c=0/3 ---
+//   callees: FUN_00710248, FUN_007745b0, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIMiniMapPrimitiveTag(index: Integer; tag: Integer) */
@@ -1040,14 +830,8 @@ void __stdcall SetGUIMiniMapPrimitiveTag(int index,int tag)
 }
 
 
-// ====================================================================== //
-// addr:      0067621c
-// name:      SetGUIMiniMapPrimitiveVisible
-// signature: DWS-native: procedure SetGUIMiniMapPrimitiveVisible(index: Integer; vis: Boolean)
-// body_size: 44
-// callers (0): (none)
-// callees (3): FUN_00710248, FUN_007745b0, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIMiniMapPrimitiveVisible  @0067621c  body=44  c=0/3 ---
+//   callees: FUN_00710248, FUN_007745b0, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIMiniMapPrimitiveVisible(index: Integer; vis: Boolean) */
@@ -1067,14 +851,8 @@ void __stdcall SetGUIMiniMapPrimitiveVisible(int index,bool vis)
 }
 
 
-// ====================================================================== //
-// addr:      00674c90
-// name:      SetGUIMiniMapTextureSize
-// signature: DWS-native: procedure SetGUIMiniMapTextureSize(width, height: Integer)
-// body_size: 61
-// callers (0): (none)
-// callees (4): FUN_00710248, FUN_00774020, FUN_0077402c, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIMiniMapTextureSize  @00674c90  body=61  c=0/4 ---
+//   callees: FUN_00710248, FUN_00774020, FUN_0077402c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIMiniMapTextureSize(width, height: Integer) */
@@ -1094,14 +872,8 @@ void __stdcall SetGUIMiniMapTextureSize(int width,int height)
 }
 
 
-// ====================================================================== //
-// addr:      00674d48
-// name:      SetGUIMiniMapUseCustomMaterial
-// signature: DWS-native: procedure SetGUIMiniMapUseCustomMaterial(const val: Boolean)
-// body_size: 35
-// callers (0): (none)
-// callees (2): FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIMiniMapUseCustomMaterial  @00674d48  body=35  c=0/2 ---
+//   callees: FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIMiniMapUseCustomMaterial(const val: Boolean) */
@@ -1118,14 +890,8 @@ void __stdcall SetGUIMiniMapUseCustomMaterial(bool val)
 }
 
 
-// ====================================================================== //
-// addr:      00674e04
-// name:      SetGUIMiniMapVAlign
-// signature: DWS-native: procedure SetGUIMiniMapVAlign(const valign: String)
-// body_size: 44
-// callers (0): (none)
-// callees (3): FUN_00710248, FUN_00846eec, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIMiniMapVAlign  @00674e04  body=44  c=0/3 ---
+//   callees: FUN_00710248, FUN_00846eec, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIMiniMapVAlign(const valign: String) */
@@ -1144,14 +910,8 @@ void __stdcall SetGUIMiniMapVAlign(char *valign)
 }
 
 
-// ====================================================================== //
-// addr:      00674a50
-// name:      SetGUIMiniMapVisible
-// signature: DWS-native: procedure SetGUIMiniMapVisible(visible: Boolean)
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIMiniMapVisible  @00674a50  body=34  c=0/2 ---
+//   callees: FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIMiniMapVisible(visible: Boolean) */
@@ -1168,14 +928,8 @@ void __stdcall SetGUIMiniMapVisible(bool visible)
 }
 
 
-// ====================================================================== //
-// addr:      00674c48
-// name:      SetGUIMiniMapWidth
-// signature: DWS-native: procedure SetGUIMiniMapWidth(width: Float)
-// body_size: 34
-// callers (0): (none)
-// callees (3): FUN_00710248, FUN_00876b7c, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIMiniMapWidth  @00674c48  body=34  c=0/3 ---
+//   callees: FUN_00710248, FUN_00876b7c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIMiniMapWidth(width: Float) */

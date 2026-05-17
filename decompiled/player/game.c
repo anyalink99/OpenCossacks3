@@ -4,25 +4,19 @@
 // =============================================================== //
 //
 // Table of contents:
-//   ClearPlayerGameObjectsByHandle                               @ 00699ccc  body=29, callers=0
-//   CreatePlayerGameObject                                       @ 00694790  body=132, callers=0
-//   CreatePlayerGameObject2                                      @ 00694bb8  body=152, callers=0
-//   CreatePlayerGameObjectHandle                                 @ 00694d9c  body=113, callers=0
-//   CreatePlayerGameObjectHandleByHandle                         @ 00694e10  body=88, callers=0
-//   GetPlayerGameObjectsCountByHandle                            @ 00696294  body=51, callers=0
-//   PlayerGameObjectByBaseNameSwitchToState                      @ 00694698  body=174, callers=0
-//   PlayerGameObjectsSwitchToState                               @ 00694638  body=93, callers=0
+//   ClearPlayerGameObjectsByHandle                               @ 00699ccc  body=29, c=0/3
+//   CreatePlayerGameObject                                       @ 00694790  body=132, c=0/6
+//   CreatePlayerGameObject2                                      @ 00694bb8  body=152, c=0/8
+//   CreatePlayerGameObjectHandle                                 @ 00694d9c  body=113, c=0/4
+//   CreatePlayerGameObjectHandleByHandle                         @ 00694e10  body=88, c=0/3
+//   GetPlayerGameObjectsCountByHandle                            @ 00696294  body=51, c=0/4
+//   PlayerGameObjectByBaseNameSwitchToState                      @ 00694698  body=174, c=0/10
+//   PlayerGameObjectsSwitchToState                               @ 00694638  body=93, c=0/6
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      00699ccc
-// name:      ClearPlayerGameObjectsByHandle
-// signature: DWS-native: procedure ClearPlayerGameObjectsByHandle(plhandle: Integer)
-// body_size: 29
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_0078edbc, GetDMScriptRoot
-// ====================================================================== //
+// --- ClearPlayerGameObjectsByHandle  @00699ccc  body=29  c=0/3 ---
+//   callees: FUN_00706180, FUN_0078edbc, GetDMScriptRoot
 
 
 /* DWS-native: procedure ClearPlayerGameObjectsByHandle(plhandle: Integer) */
@@ -42,14 +36,8 @@ void __stdcall ClearPlayerGameObjectsByHandle(int plhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00694790
-// name:      CreatePlayerGameObject
-// signature: DWS-native: function CreatePlayerGameObject(const playername: String; const racename: String; const basename: String; positionx: Float; positiony: Float; positionz: Float): String
-// body_size: 132
-// callers (0): (none)
-// callees (6): FUN_00405400, FUN_0078ec3c, FUN_0078f90c, FUN_007c7d48, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- CreatePlayerGameObject  @00694790  body=132  c=0/6 ---
+//   callees: FUN_00405400, FUN_0078ec3c, FUN_0078f90c, FUN_007c7d48, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: function CreatePlayerGameObject(const playername: String; const racename: String;
@@ -91,14 +79,8 @@ CreatePlayerGameObject
 }
 
 
-// ====================================================================== //
-// addr:      00694bb8
-// name:      CreatePlayerGameObject2
-// signature: DWS-native: function CreatePlayerGameObject2(const playername: String; const racename: String; const basename: String; const meshname: String; const materialname: String; positionx: Float; positiony: Float; positionz: Float): String
-// body_size: 152
-// callers (0): (none)
-// callees (8): FUN_00405400, FUN_0078ec3c, FUN_0078f90c, FUN_007c7470, FUN_007c7cbc, FUN_007c7d48, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- CreatePlayerGameObject2  @00694bb8  body=152  c=0/8 ---
+//   callees: FUN_00405400, FUN_0078ec3c, FUN_0078f90c, FUN_007c7470, FUN_007c7cbc, FUN_007c7d48, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: function CreatePlayerGameObject2(const playername: String; const racename: String;
@@ -143,14 +125,8 @@ CreatePlayerGameObject2
 }
 
 
-// ====================================================================== //
-// addr:      00694d9c
-// name:      CreatePlayerGameObjectHandle
-// signature: DWS-native: function CreatePlayerGameObjectHandle(const playername: String; const racename: String; const basename: String; positionx: Float; positiony: Float; positionz: Float): Integer
-// body_size: 113
-// callers (0): (none)
-// callees (4): FUN_0078ec3c, FUN_0078f90c, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- CreatePlayerGameObjectHandle  @00694d9c  body=113  c=0/4 ---
+//   callees: FUN_0078ec3c, FUN_0078f90c, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: function CreatePlayerGameObjectHandle(const playername: String; const racename:
@@ -193,14 +169,8 @@ CreatePlayerGameObjectHandle
 }
 
 
-// ====================================================================== //
-// addr:      00694e10
-// name:      CreatePlayerGameObjectHandleByHandle
-// signature: DWS-native: function CreatePlayerGameObjectHandleByHandle(const playerhandle: Integer; const racename: String; const basename: String; positionx: Float; positiony: Float; positionz: Float): Integer
-// body_size: 88
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_0078ec3c, GetDMScriptRoot
-// ====================================================================== //
+// --- CreatePlayerGameObjectHandleByHandle  @00694e10  body=88  c=0/3 ---
+//   callees: FUN_00706180, FUN_0078ec3c, GetDMScriptRoot
 
 
 /* DWS-native: function CreatePlayerGameObjectHandleByHandle(const playerhandle: Integer; const
@@ -236,14 +206,8 @@ CreatePlayerGameObjectHandleByHandle
 }
 
 
-// ====================================================================== //
-// addr:      00696294
-// name:      GetPlayerGameObjectsCountByHandle
-// signature: DWS-native: function GetPlayerGameObjectsCountByHandle(playerhandle: Integer): Integer
-// body_size: 51
-// callers (0): (none)
-// callees (4): FUN_00706180, FUN_0078edec, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- GetPlayerGameObjectsCountByHandle  @00696294  body=51  c=0/4 ---
+//   callees: FUN_00706180, FUN_0078edec, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: function GetPlayerGameObjectsCountByHandle(playerhandle: Integer): Integer */
@@ -269,14 +233,8 @@ int __stdcall GetPlayerGameObjectsCountByHandle(int playerhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00694698
-// name:      PlayerGameObjectByBaseNameSwitchToState
-// signature: DWS-native: procedure PlayerGameObjectByBaseNameSwitchToState(const playername: String; const basename: String; const statename: String)
-// body_size: 174
-// callers (0): (none)
-// callees (10): FUN_00405424, FUN_00405498, FUN_0040be30, FUN_0078e3e8, FUN_0078edec, FUN_0078f90c, FUN_007c7db8, FUN_007ca2fc, ... +2 more
-// ====================================================================== //
+// --- PlayerGameObjectByBaseNameSwitchToState  @00694698  body=174  c=0/10 ---
+//   callees: FUN_00405424, FUN_00405498, FUN_0040be30, FUN_0078e3e8, FUN_0078edec, FUN_0078f90c, FUN_007c7db8, FUN_007ca2fc, ... +2 more
 
 
 /* DWS-native: procedure PlayerGameObjectByBaseNameSwitchToState(const playername: String; const
@@ -342,14 +300,8 @@ PlayerGameObjectByBaseNameSwitchToState(char *playername,char *basename,char *st
 }
 
 
-// ====================================================================== //
-// addr:      00694638
-// name:      PlayerGameObjectsSwitchToState
-// signature: DWS-native: procedure PlayerGameObjectsSwitchToState(const playername: String; const statename: String)
-// body_size: 93
-// callers (0): (none)
-// callees (6): FUN_0078e3e8, FUN_0078edec, FUN_0078f90c, FUN_007ca2fc, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- PlayerGameObjectsSwitchToState  @00694638  body=93  c=0/6 ---
+//   callees: FUN_0078e3e8, FUN_0078edec, FUN_0078f90c, FUN_007ca2fc, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: procedure PlayerGameObjectsSwitchToState(const playername: String; const statename:

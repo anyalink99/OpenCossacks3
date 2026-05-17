@@ -4,40 +4,34 @@
 // =============================================================== //
 //
 // Table of contents:
-//   QueryMachineGetCustomOnAfterLoad                             @ 006e612c  body=28, callers=0
-//   QueryMachineGetCustomOnBeforeSave                            @ 006e6164  body=28, callers=0
-//   QueryMachineGetCustomOnInitial                               @ 006e60f4  body=28, callers=0
-//   QueryMachineGetCustomQueriesHandle                           @ 006e61ac  body=14, callers=0
-//   QueryMachineGetExecutedEvent                                 @ 006e6020  body=41, callers=0
-//   QueryMachineGetExecutedHandle                                @ 006e600c  body=17, callers=0
-//   QueryMachineGetOnAfterLoad                                   @ 006e6084  body=28, callers=0
-//   QueryMachineGetOnBeforeSave                                  @ 006e60bc  body=28, callers=0
-//   QueryMachineGetOnInitial                                     @ 006e604c  body=28, callers=0
-//   QueryMachineGetQueriesHandle                                 @ 006e619c  body=14, callers=0
-//   QueryMachineGetQuestOnAfterBattle                            @ 006e79cc  body=31, callers=0
-//   QueryMachineGetQuestOnAfterLoad                              @ 006e78ec  body=28, callers=0
-//   QueryMachineGetQuestOnBeforeBattle                           @ 006e7a0c  body=31, callers=0
-//   QueryMachineGetQuestOnBeforeSave                             @ 006e7924  body=28, callers=0
-//   QueryMachineGetQuestOnChangeArmy                             @ 006e7a4c  body=31, callers=0
-//   QueryMachineGetQuestOnChangeInventory                        @ 006e7a8c  body=31, callers=0
-//   QueryMachineGetQuestOnCollideObject                          @ 006e7acc  body=31, callers=0
-//   QueryMachineGetQuestOnInitial                                @ 006e78b4  body=28, callers=0
-//   QueryMachineGetQuestOnProgress                               @ 006e796c  body=28, callers=0
-//   QueryMachineGetQuestOnUncollideObject                        @ 006e7b0c  body=31, callers=0
-//   QueryMachineGetQuestProgressInterval                         @ 006e79a4  body=14, callers=0
-//   QueryMachineGetQuestQueriesHandle                            @ 006e795c  body=14, callers=0
-//   QueryMachineGetStateMachineHandle                            @ 006e5f24  body=14, callers=0
+//   QueryMachineGetCustomOnAfterLoad                             @ 006e612c  body=28, c=0/3
+//   QueryMachineGetCustomOnBeforeSave                            @ 006e6164  body=28, c=0/3
+//   QueryMachineGetCustomOnInitial                               @ 006e60f4  body=28, c=0/3
+//   QueryMachineGetCustomQueriesHandle                           @ 006e61ac  body=14, c=0/2
+//   QueryMachineGetExecutedEvent                                 @ 006e6020  body=41, c=0/3
+//   QueryMachineGetExecutedHandle                                @ 006e600c  body=17, c=0/2
+//   QueryMachineGetOnAfterLoad                                   @ 006e6084  body=28, c=0/3
+//   QueryMachineGetOnBeforeSave                                  @ 006e60bc  body=28, c=0/3
+//   QueryMachineGetOnInitial                                     @ 006e604c  body=28, c=0/3
+//   QueryMachineGetQueriesHandle                                 @ 006e619c  body=14, c=0/2
+//   QueryMachineGetQuestOnAfterBattle                            @ 006e79cc  body=31, c=0/3
+//   QueryMachineGetQuestOnAfterLoad                              @ 006e78ec  body=28, c=0/3
+//   QueryMachineGetQuestOnBeforeBattle                           @ 006e7a0c  body=31, c=0/3
+//   QueryMachineGetQuestOnBeforeSave                             @ 006e7924  body=28, c=0/3
+//   QueryMachineGetQuestOnChangeArmy                             @ 006e7a4c  body=31, c=0/3
+//   QueryMachineGetQuestOnChangeInventory                        @ 006e7a8c  body=31, c=0/3
+//   QueryMachineGetQuestOnCollideObject                          @ 006e7acc  body=31, c=0/3
+//   QueryMachineGetQuestOnInitial                                @ 006e78b4  body=28, c=0/3
+//   QueryMachineGetQuestOnProgress                               @ 006e796c  body=28, c=0/3
+//   QueryMachineGetQuestOnUncollideObject                        @ 006e7b0c  body=31, c=0/3
+//   QueryMachineGetQuestProgressInterval                         @ 006e79a4  body=14, c=0/2
+//   QueryMachineGetQuestQueriesHandle                            @ 006e795c  body=14, c=0/2
+//   QueryMachineGetStateMachineHandle                            @ 006e5f24  body=14, c=0/2
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      006e612c
-// name:      QueryMachineGetCustomOnAfterLoad
-// signature: DWS-native: function QueryMachineGetCustomOnAfterLoad : String
-// body_size: 28
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00705e48, GetDMScriptRoot
-// ====================================================================== //
+// --- QueryMachineGetCustomOnAfterLoad  @006e612c  body=28  c=0/3 ---
+//   callees: FUN_00405454, FUN_00705e48, GetDMScriptRoot
 
 
 /* DWS-native: function QueryMachineGetCustomOnAfterLoad : String */
@@ -56,14 +50,8 @@ char * __stdcall QueryMachineGetCustomOnAfterLoad(void)
 }
 
 
-// ====================================================================== //
-// addr:      006e6164
-// name:      QueryMachineGetCustomOnBeforeSave
-// signature: DWS-native: function QueryMachineGetCustomOnBeforeSave : String
-// body_size: 28
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00705e48, GetDMScriptRoot
-// ====================================================================== //
+// --- QueryMachineGetCustomOnBeforeSave  @006e6164  body=28  c=0/3 ---
+//   callees: FUN_00405454, FUN_00705e48, GetDMScriptRoot
 
 
 /* DWS-native: function QueryMachineGetCustomOnBeforeSave : String */
@@ -82,14 +70,8 @@ char * __stdcall QueryMachineGetCustomOnBeforeSave(void)
 }
 
 
-// ====================================================================== //
-// addr:      006e60f4
-// name:      QueryMachineGetCustomOnInitial
-// signature: DWS-native: function QueryMachineGetCustomOnInitial : String
-// body_size: 28
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00705e48, GetDMScriptRoot
-// ====================================================================== //
+// --- QueryMachineGetCustomOnInitial  @006e60f4  body=28  c=0/3 ---
+//   callees: FUN_00405454, FUN_00705e48, GetDMScriptRoot
 
 
 /* DWS-native: function QueryMachineGetCustomOnInitial : String */
@@ -108,14 +90,8 @@ char * __stdcall QueryMachineGetCustomOnInitial(void)
 }
 
 
-// ====================================================================== //
-// addr:      006e61ac
-// name:      QueryMachineGetCustomQueriesHandle
-// signature: DWS-native: function QueryMachineGetCustomQueriesHandle : Integer
-// body_size: 14
-// callers (0): (none)
-// callees (2): FUN_00705e48, GetDMScriptRoot
-// ====================================================================== //
+// --- QueryMachineGetCustomQueriesHandle  @006e61ac  body=14  c=0/2 ---
+//   callees: FUN_00705e48, GetDMScriptRoot
 
 
 /* DWS-native: function QueryMachineGetCustomQueriesHandle : Integer */
@@ -131,14 +107,8 @@ int __stdcall QueryMachineGetCustomQueriesHandle(void)
 }
 
 
-// ====================================================================== //
-// addr:      006e6020
-// name:      QueryMachineGetExecutedEvent
-// signature: DWS-native: function QueryMachineGetExecutedEvent : String
-// body_size: 41
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00705e48, GetDMScriptRoot
-// ====================================================================== //
+// --- QueryMachineGetExecutedEvent  @006e6020  body=41  c=0/3 ---
+//   callees: FUN_00405454, FUN_00705e48, GetDMScriptRoot
 
 
 /* DWS-native: function QueryMachineGetExecutedEvent : String */
@@ -160,14 +130,8 @@ char * __stdcall QueryMachineGetExecutedEvent(void)
 }
 
 
-// ====================================================================== //
-// addr:      006e600c
-// name:      QueryMachineGetExecutedHandle
-// signature: DWS-native: function QueryMachineGetExecutedHandle : Integer
-// body_size: 17
-// callers (0): (none)
-// callees (2): FUN_00705e48, GetDMScriptRoot
-// ====================================================================== //
+// --- QueryMachineGetExecutedHandle  @006e600c  body=17  c=0/2 ---
+//   callees: FUN_00705e48, GetDMScriptRoot
 
 
 /* DWS-native: function QueryMachineGetExecutedHandle : Integer */
@@ -183,14 +147,8 @@ int __stdcall QueryMachineGetExecutedHandle(void)
 }
 
 
-// ====================================================================== //
-// addr:      006e6084
-// name:      QueryMachineGetOnAfterLoad
-// signature: DWS-native: function QueryMachineGetOnAfterLoad : String
-// body_size: 28
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00705e48, GetDMScriptRoot
-// ====================================================================== //
+// --- QueryMachineGetOnAfterLoad  @006e6084  body=28  c=0/3 ---
+//   callees: FUN_00405454, FUN_00705e48, GetDMScriptRoot
 
 
 /* DWS-native: function QueryMachineGetOnAfterLoad : String */
@@ -209,14 +167,8 @@ char * __stdcall QueryMachineGetOnAfterLoad(void)
 }
 
 
-// ====================================================================== //
-// addr:      006e60bc
-// name:      QueryMachineGetOnBeforeSave
-// signature: DWS-native: function QueryMachineGetOnBeforeSave : String
-// body_size: 28
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00705e48, GetDMScriptRoot
-// ====================================================================== //
+// --- QueryMachineGetOnBeforeSave  @006e60bc  body=28  c=0/3 ---
+//   callees: FUN_00405454, FUN_00705e48, GetDMScriptRoot
 
 
 /* DWS-native: function QueryMachineGetOnBeforeSave : String */
@@ -235,14 +187,8 @@ char * __stdcall QueryMachineGetOnBeforeSave(void)
 }
 
 
-// ====================================================================== //
-// addr:      006e604c
-// name:      QueryMachineGetOnInitial
-// signature: DWS-native: function QueryMachineGetOnInitial : String
-// body_size: 28
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00705e48, GetDMScriptRoot
-// ====================================================================== //
+// --- QueryMachineGetOnInitial  @006e604c  body=28  c=0/3 ---
+//   callees: FUN_00405454, FUN_00705e48, GetDMScriptRoot
 
 
 /* DWS-native: function QueryMachineGetOnInitial : String */
@@ -261,14 +207,8 @@ char * __stdcall QueryMachineGetOnInitial(void)
 }
 
 
-// ====================================================================== //
-// addr:      006e619c
-// name:      QueryMachineGetQueriesHandle
-// signature: DWS-native: function QueryMachineGetQueriesHandle : Integer
-// body_size: 14
-// callers (0): (none)
-// callees (2): FUN_00705e48, GetDMScriptRoot
-// ====================================================================== //
+// --- QueryMachineGetQueriesHandle  @006e619c  body=14  c=0/2 ---
+//   callees: FUN_00705e48, GetDMScriptRoot
 
 
 /* DWS-native: function QueryMachineGetQueriesHandle : Integer */
@@ -284,14 +224,8 @@ int __stdcall QueryMachineGetQueriesHandle(void)
 }
 
 
-// ====================================================================== //
-// addr:      006e79cc
-// name:      QueryMachineGetQuestOnAfterBattle
-// signature: DWS-native: function QueryMachineGetQuestOnAfterBattle : String
-// body_size: 31
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00705e48, GetDMScriptRoot
-// ====================================================================== //
+// --- QueryMachineGetQuestOnAfterBattle  @006e79cc  body=31  c=0/3 ---
+//   callees: FUN_00405454, FUN_00705e48, GetDMScriptRoot
 
 
 /* DWS-native: function QueryMachineGetQuestOnAfterBattle : String */
@@ -310,14 +244,8 @@ char * __stdcall QueryMachineGetQuestOnAfterBattle(void)
 }
 
 
-// ====================================================================== //
-// addr:      006e78ec
-// name:      QueryMachineGetQuestOnAfterLoad
-// signature: DWS-native: function QueryMachineGetQuestOnAfterLoad : String
-// body_size: 28
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00705e48, GetDMScriptRoot
-// ====================================================================== //
+// --- QueryMachineGetQuestOnAfterLoad  @006e78ec  body=28  c=0/3 ---
+//   callees: FUN_00405454, FUN_00705e48, GetDMScriptRoot
 
 
 /* DWS-native: function QueryMachineGetQuestOnAfterLoad : String */
@@ -336,14 +264,8 @@ char * __stdcall QueryMachineGetQuestOnAfterLoad(void)
 }
 
 
-// ====================================================================== //
-// addr:      006e7a0c
-// name:      QueryMachineGetQuestOnBeforeBattle
-// signature: DWS-native: function QueryMachineGetQuestOnBeforeBattle : String
-// body_size: 31
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00705e48, GetDMScriptRoot
-// ====================================================================== //
+// --- QueryMachineGetQuestOnBeforeBattle  @006e7a0c  body=31  c=0/3 ---
+//   callees: FUN_00405454, FUN_00705e48, GetDMScriptRoot
 
 
 /* DWS-native: function QueryMachineGetQuestOnBeforeBattle : String */
@@ -362,14 +284,8 @@ char * __stdcall QueryMachineGetQuestOnBeforeBattle(void)
 }
 
 
-// ====================================================================== //
-// addr:      006e7924
-// name:      QueryMachineGetQuestOnBeforeSave
-// signature: DWS-native: function QueryMachineGetQuestOnBeforeSave : String
-// body_size: 28
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00705e48, GetDMScriptRoot
-// ====================================================================== //
+// --- QueryMachineGetQuestOnBeforeSave  @006e7924  body=28  c=0/3 ---
+//   callees: FUN_00405454, FUN_00705e48, GetDMScriptRoot
 
 
 /* DWS-native: function QueryMachineGetQuestOnBeforeSave : String */
@@ -388,14 +304,8 @@ char * __stdcall QueryMachineGetQuestOnBeforeSave(void)
 }
 
 
-// ====================================================================== //
-// addr:      006e7a4c
-// name:      QueryMachineGetQuestOnChangeArmy
-// signature: DWS-native: function QueryMachineGetQuestOnChangeArmy : String
-// body_size: 31
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00705e48, GetDMScriptRoot
-// ====================================================================== //
+// --- QueryMachineGetQuestOnChangeArmy  @006e7a4c  body=31  c=0/3 ---
+//   callees: FUN_00405454, FUN_00705e48, GetDMScriptRoot
 
 
 /* DWS-native: function QueryMachineGetQuestOnChangeArmy : String */
@@ -414,14 +324,8 @@ char * __stdcall QueryMachineGetQuestOnChangeArmy(void)
 }
 
 
-// ====================================================================== //
-// addr:      006e7a8c
-// name:      QueryMachineGetQuestOnChangeInventory
-// signature: DWS-native: function QueryMachineGetQuestOnChangeInventory : String
-// body_size: 31
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00705e48, GetDMScriptRoot
-// ====================================================================== //
+// --- QueryMachineGetQuestOnChangeInventory  @006e7a8c  body=31  c=0/3 ---
+//   callees: FUN_00405454, FUN_00705e48, GetDMScriptRoot
 
 
 /* DWS-native: function QueryMachineGetQuestOnChangeInventory : String */
@@ -440,14 +344,8 @@ char * __stdcall QueryMachineGetQuestOnChangeInventory(void)
 }
 
 
-// ====================================================================== //
-// addr:      006e7acc
-// name:      QueryMachineGetQuestOnCollideObject
-// signature: DWS-native: function QueryMachineGetQuestOnCollideObject : String
-// body_size: 31
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00705e48, GetDMScriptRoot
-// ====================================================================== //
+// --- QueryMachineGetQuestOnCollideObject  @006e7acc  body=31  c=0/3 ---
+//   callees: FUN_00405454, FUN_00705e48, GetDMScriptRoot
 
 
 /* DWS-native: function QueryMachineGetQuestOnCollideObject : String */
@@ -466,14 +364,8 @@ char * __stdcall QueryMachineGetQuestOnCollideObject(void)
 }
 
 
-// ====================================================================== //
-// addr:      006e78b4
-// name:      QueryMachineGetQuestOnInitial
-// signature: DWS-native: function QueryMachineGetQuestOnInitial : String
-// body_size: 28
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00705e48, GetDMScriptRoot
-// ====================================================================== //
+// --- QueryMachineGetQuestOnInitial  @006e78b4  body=28  c=0/3 ---
+//   callees: FUN_00405454, FUN_00705e48, GetDMScriptRoot
 
 
 /* DWS-native: function QueryMachineGetQuestOnInitial : String */
@@ -492,14 +384,8 @@ char * __stdcall QueryMachineGetQuestOnInitial(void)
 }
 
 
-// ====================================================================== //
-// addr:      006e796c
-// name:      QueryMachineGetQuestOnProgress
-// signature: DWS-native: function QueryMachineGetQuestOnProgress : String
-// body_size: 28
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00705e48, GetDMScriptRoot
-// ====================================================================== //
+// --- QueryMachineGetQuestOnProgress  @006e796c  body=28  c=0/3 ---
+//   callees: FUN_00405454, FUN_00705e48, GetDMScriptRoot
 
 
 /* DWS-native: function QueryMachineGetQuestOnProgress : String */
@@ -518,14 +404,8 @@ char * __stdcall QueryMachineGetQuestOnProgress(void)
 }
 
 
-// ====================================================================== //
-// addr:      006e7b0c
-// name:      QueryMachineGetQuestOnUncollideObject
-// signature: DWS-native: function QueryMachineGetQuestOnUncollideObject : String
-// body_size: 31
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00705e48, GetDMScriptRoot
-// ====================================================================== //
+// --- QueryMachineGetQuestOnUncollideObject  @006e7b0c  body=31  c=0/3 ---
+//   callees: FUN_00405454, FUN_00705e48, GetDMScriptRoot
 
 
 /* DWS-native: function QueryMachineGetQuestOnUncollideObject : String */
@@ -544,14 +424,8 @@ char * __stdcall QueryMachineGetQuestOnUncollideObject(void)
 }
 
 
-// ====================================================================== //
-// addr:      006e79a4
-// name:      QueryMachineGetQuestProgressInterval
-// signature: DWS-native: function QueryMachineGetQuestProgressInterval : Integer
-// body_size: 14
-// callers (0): (none)
-// callees (2): FUN_00705e48, GetDMScriptRoot
-// ====================================================================== //
+// --- QueryMachineGetQuestProgressInterval  @006e79a4  body=14  c=0/2 ---
+//   callees: FUN_00705e48, GetDMScriptRoot
 
 
 /* DWS-native: function QueryMachineGetQuestProgressInterval : Integer */
@@ -567,14 +441,8 @@ int __stdcall QueryMachineGetQuestProgressInterval(void)
 }
 
 
-// ====================================================================== //
-// addr:      006e795c
-// name:      QueryMachineGetQuestQueriesHandle
-// signature: DWS-native: function QueryMachineGetQuestQueriesHandle : Integer
-// body_size: 14
-// callers (0): (none)
-// callees (2): FUN_00705e48, GetDMScriptRoot
-// ====================================================================== //
+// --- QueryMachineGetQuestQueriesHandle  @006e795c  body=14  c=0/2 ---
+//   callees: FUN_00705e48, GetDMScriptRoot
 
 
 /* DWS-native: function QueryMachineGetQuestQueriesHandle : Integer */
@@ -590,14 +458,8 @@ int __stdcall QueryMachineGetQuestQueriesHandle(void)
 }
 
 
-// ====================================================================== //
-// addr:      006e5f24
-// name:      QueryMachineGetStateMachineHandle
-// signature: DWS-native: function QueryMachineGetStateMachineHandle : Integer
-// body_size: 14
-// callers (0): (none)
-// callees (2): FUN_00705e48, GetDMScriptRoot
-// ====================================================================== //
+// --- QueryMachineGetStateMachineHandle  @006e5f24  body=14  c=0/2 ---
+//   callees: FUN_00705e48, GetDMScriptRoot
 
 
 /* DWS-native: function QueryMachineGetStateMachineHandle : Integer */

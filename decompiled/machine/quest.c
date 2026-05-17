@@ -4,27 +4,21 @@
 // =============================================================== //
 //
 // Table of contents:
-//   QueryMachineQuestLoadFromParserFile                          @ 006e77e8  body=25, callers=0
-//   QueryMachineQuestQueriesClear                                @ 006e7894  body=16, callers=0
-//   QueryMachineQuestQueriesCount                                @ 006e78a4  body=16, callers=0
-//   QueryMachineQuestQueryAddNew                                 @ 006e7878  body=25, callers=0
-//   QueryMachineQuestQueryCreate                                 @ 006e785c  body=25, callers=0
-//   QueryMachineQuestQueryDelete                                 @ 006e7830  body=25, callers=0
-//   QueryMachineQuestQueryDeleteLast                             @ 006e784c  body=16, callers=0
-//   QueryMachineQuestQueryGet                                    @ 006e7814  body=25, callers=0
-//   QueryMachineQuestQueryLast                                   @ 006e7804  body=16, callers=0
-//   QueryMachineQuestSaveToParserFile                            @ 006e77cc  body=25, callers=0
+//   QueryMachineQuestLoadFromParserFile                          @ 006e77e8  body=25, c=0/3
+//   QueryMachineQuestQueriesClear                                @ 006e7894  body=16, c=0/3
+//   QueryMachineQuestQueriesCount                                @ 006e78a4  body=16, c=0/3
+//   QueryMachineQuestQueryAddNew                                 @ 006e7878  body=25, c=0/3
+//   QueryMachineQuestQueryCreate                                 @ 006e785c  body=25, c=0/3
+//   QueryMachineQuestQueryDelete                                 @ 006e7830  body=25, c=0/3
+//   QueryMachineQuestQueryDeleteLast                             @ 006e784c  body=16, c=0/3
+//   QueryMachineQuestQueryGet                                    @ 006e7814  body=25, c=0/3
+//   QueryMachineQuestQueryLast                                   @ 006e7804  body=16, c=0/3
+//   QueryMachineQuestSaveToParserFile                            @ 006e77cc  body=25, c=0/3
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      006e77e8
-// name:      QueryMachineQuestLoadFromParserFile
-// signature: DWS-native: procedure QueryMachineQuestLoadFromParserFile(const filename : String)
-// body_size: 25
-// callers (0): (none)
-// callees (3): FUN_005e3d34, FUN_00705e48, GetDMScriptRoot
-// ====================================================================== //
+// --- QueryMachineQuestLoadFromParserFile  @006e77e8  body=25  c=0/3 ---
+//   callees: FUN_005e3d34, FUN_00705e48, GetDMScriptRoot
 
 
 /* DWS-native: procedure QueryMachineQuestLoadFromParserFile(const filename : String) */
@@ -41,14 +35,8 @@ void __stdcall QueryMachineQuestLoadFromParserFile(char *filename)
 }
 
 
-// ====================================================================== //
-// addr:      006e7894
-// name:      QueryMachineQuestQueriesClear
-// signature: DWS-native: procedure QueryMachineQuestQueriesClear
-// body_size: 16
-// callers (0): (none)
-// callees (3): FUN_005e3a54, FUN_00705e48, GetDMScriptRoot
-// ====================================================================== //
+// --- QueryMachineQuestQueriesClear  @006e7894  body=16  c=0/3 ---
+//   callees: FUN_005e3a54, FUN_00705e48, GetDMScriptRoot
 
 
 /* DWS-native: procedure QueryMachineQuestQueriesClear */
@@ -63,14 +51,8 @@ void __stdcall QueryMachineQuestQueriesClear(void)
 }
 
 
-// ====================================================================== //
-// addr:      006e78a4
-// name:      QueryMachineQuestQueriesCount
-// signature: DWS-native: function QueryMachineQuestQueriesCount : Integer
-// body_size: 16
-// callers (0): (none)
-// callees (3): FUN_005e3a60, FUN_00705e48, GetDMScriptRoot
-// ====================================================================== //
+// --- QueryMachineQuestQueriesCount  @006e78a4  body=16  c=0/3 ---
+//   callees: FUN_005e3a60, FUN_00705e48, GetDMScriptRoot
 
 
 /* DWS-native: function QueryMachineQuestQueriesCount : Integer */
@@ -87,14 +69,8 @@ int __stdcall QueryMachineQuestQueriesCount(void)
 }
 
 
-// ====================================================================== //
-// addr:      006e7878
-// name:      QueryMachineQuestQueryAddNew
-// signature: DWS-native: function QueryMachineQuestQueryAddNew(const id : String) : Integer
-// body_size: 25
-// callers (0): (none)
-// callees (3): FUN_005e3a24, FUN_00705e48, GetDMScriptRoot
-// ====================================================================== //
+// --- QueryMachineQuestQueryAddNew  @006e7878  body=25  c=0/3 ---
+//   callees: FUN_005e3a24, FUN_00705e48, GetDMScriptRoot
 
 
 /* DWS-native: function QueryMachineQuestQueryAddNew(const id : String) : Integer */
@@ -112,14 +88,8 @@ int __stdcall QueryMachineQuestQueryAddNew(char *id)
 }
 
 
-// ====================================================================== //
-// addr:      006e785c
-// name:      QueryMachineQuestQueryCreate
-// signature: DWS-native: function QueryMachineQuestQueryCreate(const id : String) : Integer
-// body_size: 25
-// callers (0): (none)
-// callees (3): FUN_005e39ec, FUN_00705e48, GetDMScriptRoot
-// ====================================================================== //
+// --- QueryMachineQuestQueryCreate  @006e785c  body=25  c=0/3 ---
+//   callees: FUN_005e39ec, FUN_00705e48, GetDMScriptRoot
 
 
 /* DWS-native: function QueryMachineQuestQueryCreate(const id : String) : Integer */
@@ -137,14 +107,8 @@ int __stdcall QueryMachineQuestQueryCreate(char *id)
 }
 
 
-// ====================================================================== //
-// addr:      006e7830
-// name:      QueryMachineQuestQueryDelete
-// signature: DWS-native: procedure QueryMachineQuestQueryDelete(const id : String)
-// body_size: 25
-// callers (0): (none)
-// callees (3): FUN_005e39a4, FUN_00705e48, GetDMScriptRoot
-// ====================================================================== //
+// --- QueryMachineQuestQueryDelete  @006e7830  body=25  c=0/3 ---
+//   callees: FUN_005e39a4, FUN_00705e48, GetDMScriptRoot
 
 
 /* DWS-native: procedure QueryMachineQuestQueryDelete(const id : String) */
@@ -161,14 +125,8 @@ void __stdcall QueryMachineQuestQueryDelete(char *id)
 }
 
 
-// ====================================================================== //
-// addr:      006e784c
-// name:      QueryMachineQuestQueryDeleteLast
-// signature: DWS-native: procedure QueryMachineQuestQueryDeleteLast
-// body_size: 16
-// callers (0): (none)
-// callees (3): FUN_005e39c4, FUN_00705e48, GetDMScriptRoot
-// ====================================================================== //
+// --- QueryMachineQuestQueryDeleteLast  @006e784c  body=16  c=0/3 ---
+//   callees: FUN_005e39c4, FUN_00705e48, GetDMScriptRoot
 
 
 /* DWS-native: procedure QueryMachineQuestQueryDeleteLast */
@@ -183,14 +141,8 @@ void __stdcall QueryMachineQuestQueryDeleteLast(void)
 }
 
 
-// ====================================================================== //
-// addr:      006e7814
-// name:      QueryMachineQuestQueryGet
-// signature: DWS-native: function QueryMachineQuestQueryGet(const id : String) : Integer
-// body_size: 25
-// callers (0): (none)
-// callees (3): FUN_005e3998, FUN_00705e48, GetDMScriptRoot
-// ====================================================================== //
+// --- QueryMachineQuestQueryGet  @006e7814  body=25  c=0/3 ---
+//   callees: FUN_005e3998, FUN_00705e48, GetDMScriptRoot
 
 
 /* DWS-native: function QueryMachineQuestQueryGet(const id : String) : Integer */
@@ -208,14 +160,8 @@ int __stdcall QueryMachineQuestQueryGet(char *id)
 }
 
 
-// ====================================================================== //
-// addr:      006e7804
-// name:      QueryMachineQuestQueryLast
-// signature: DWS-native: function QueryMachineQuestQueryLast : Integer
-// body_size: 16
-// callers (0): (none)
-// callees (3): FUN_005e3978, FUN_00705e48, GetDMScriptRoot
-// ====================================================================== //
+// --- QueryMachineQuestQueryLast  @006e7804  body=16  c=0/3 ---
+//   callees: FUN_005e3978, FUN_00705e48, GetDMScriptRoot
 
 
 /* DWS-native: function QueryMachineQuestQueryLast : Integer */
@@ -232,14 +178,8 @@ int __stdcall QueryMachineQuestQueryLast(void)
 }
 
 
-// ====================================================================== //
-// addr:      006e77cc
-// name:      QueryMachineQuestSaveToParserFile
-// signature: DWS-native: procedure QueryMachineQuestSaveToParserFile(const filename : String)
-// body_size: 25
-// callers (0): (none)
-// callees (3): FUN_005e3a6c, FUN_00705e48, GetDMScriptRoot
-// ====================================================================== //
+// --- QueryMachineQuestSaveToParserFile  @006e77cc  body=25  c=0/3 ---
+//   callees: FUN_005e3a6c, FUN_00705e48, GetDMScriptRoot
 
 
 /* DWS-native: procedure QueryMachineQuestSaveToParserFile(const filename : String) */

@@ -4,59 +4,53 @@
 // =============================================================== //
 //
 // Table of contents:
-//   AddGUIListBoxTabProperty                                     @ 0067a65c  body=135, callers=0
-//   DeleteGUIListBoxTab                                          @ 0067a6e4  body=82, callers=0
-//   GUIListBoxAddItem                                            @ 00679828  body=85, callers=0
-//   GUIListBoxAddWideItem                                        @ 00679880  body=111, callers=0
-//   GUIListBoxClear                                              @ 0067974c  body=79, callers=0
-//   GUIListBoxClearSilent                                        @ 0067979c  body=138, callers=0
-//   GUIListBoxDeleteItem                                         @ 006799c0  body=82, callers=0
-//   GUIListBoxDeleteItemSilent                                   @ 00679a14  body=141, callers=0
-//   GUIListBoxInsertItem                                         @ 006798f0  body=89, callers=0
-//   GUIListBoxInsertWideItem                                     @ 0067994c  body=115, callers=0
-//   GetGUIListBoxComboBoxHandle                                  @ 0067a28c  body=78, callers=0
-//   GetGUIListBoxItemIndex                                       @ 00679ef0  body=83, callers=0
-//   GetGUIListBoxItemIndexOfTag                                  @ 0067a010  body=87, callers=0
-//   GetGUIListBoxItemIndexOfValue                                @ 00679f44  body=87, callers=0
-//   GetGUIListBoxItemIndexOfWideValue                            @ 00679f9c  body=113, callers=0
-//   GetGUIListBoxItemTag                                         @ 00679cf0  body=86, callers=0
-//   GetGUIListBoxItemValue                                       @ 00679b6c  body=106, callers=0
-//   GetGUIListBoxItemWideValue                                   @ 00679bd8  body=177, callers=0
-//   GetGUIListBoxItemsCount                                      @ 006796f8  body=83, callers=0
-//   GetGUIListBoxItemsToActiveParser                             @ 0067a448  body=231, callers=0
-//   GetGUIListBoxRowHeight                                       @ 0067a138  body=85, callers=0
-//   GetGUIListBoxScrollerHandle                                  @ 0067a2dc  body=82, callers=0
-//   GetGUIListBoxTabProperty                                     @ 0067a5ac  body=173, callers=0
-//   GetGUIListBoxTabsCount                                       @ 0067a558  body=83, callers=0
-//   GetGUIListBoxTopIndex                                        @ 00679d9c  body=82, callers=0
-//   GetGUIListBoxVisibleRows                                     @ 0067a1e4  body=85, callers=0
-//   GetGUIListBoxWideMode                                        @ 00679524  body=82, callers=0
-//   SetGUIListBoxItemIndex                                       @ 00679df0  body=110, callers=0
-//   SetGUIListBoxItemIndexSilent                                 @ 00679e60  body=141, callers=0
-//   SetGUIListBoxItemTag                                         @ 00679c98  body=85, callers=0
-//   SetGUIListBoxItemValue                                       @ 00679aa4  body=85, callers=0
-//   SetGUIListBoxItemWideValue                                   @ 00679afc  body=111, callers=0
-//   SetGUIListBoxItemsFromActiveParser                           @ 0067a38c  body=174, callers=0
-//   SetGUIListBoxMouseTrack                                      @ 0067a330  body=81, callers=0
-//   SetGUIListBoxMouseTrackFontColor                             @ 00679684  body=114, callers=0
-//   SetGUIListBoxMouseTrackMaterialName                          @ 0067962c  body=86, callers=0
-//   SetGUIListBoxRowHeight                                       @ 0067a0e4  body=82, callers=0
-//   SetGUIListBoxScrollerMaterialName                            @ 006795d0  body=89, callers=0
-//   SetGUIListBoxSelectedMaterialName                            @ 00679578  body=86, callers=0
-//   SetGUIListBoxTopIndex                                        @ 00679d48  body=82, callers=0
-//   SetGUIListBoxVisibleRows                                     @ 0067a190  body=82, callers=0
-//   SetGUIListBoxWideMode                                        @ 006794d0  body=82, callers=0
+//   AddGUIListBoxTabProperty                                     @ 0067a65c  body=135, c=0/6
+//   DeleteGUIListBoxTab                                          @ 0067a6e4  body=82, c=0/4
+//   GUIListBoxAddItem                                            @ 00679828  body=85, c=0/4
+//   GUIListBoxAddWideItem                                        @ 00679880  body=111, c=0/5
+//   GUIListBoxClear                                              @ 0067974c  body=79, c=0/4
+//   GUIListBoxClearSilent                                        @ 0067979c  body=138, c=0/4
+//   GUIListBoxDeleteItem                                         @ 006799c0  body=82, c=0/4
+//   GUIListBoxDeleteItemSilent                                   @ 00679a14  body=141, c=0/4
+//   GUIListBoxInsertItem                                         @ 006798f0  body=89, c=0/4
+//   GUIListBoxInsertWideItem                                     @ 0067994c  body=115, c=0/5
+//   GetGUIListBoxComboBoxHandle                                  @ 0067a28c  body=78, c=0/3
+//   GetGUIListBoxItemIndex                                       @ 00679ef0  body=83, c=0/3
+//   GetGUIListBoxItemIndexOfTag                                  @ 0067a010  body=87, c=0/4
+//   GetGUIListBoxItemIndexOfValue                                @ 00679f44  body=87, c=0/4
+//   GetGUIListBoxItemIndexOfWideValue                            @ 00679f9c  body=113, c=0/5
+//   GetGUIListBoxItemTag                                         @ 00679cf0  body=86, c=0/4
+//   GetGUIListBoxItemValue                                       @ 00679b6c  body=106, c=0/5
+//   GetGUIListBoxItemWideValue                                   @ 00679bd8  body=177, c=0/7
+//   GetGUIListBoxItemsCount                                      @ 006796f8  body=83, c=0/4
+//   GetGUIListBoxItemsToActiveParser                             @ 0067a448  body=231, c=0/11
+//   GetGUIListBoxRowHeight                                       @ 0067a138  body=85, c=0/3
+//   GetGUIListBoxScrollerHandle                                  @ 0067a2dc  body=82, c=0/3
+//   GetGUIListBoxTabProperty                                     @ 0067a5ac  body=173, c=0/4
+//   GetGUIListBoxTabsCount                                       @ 0067a558  body=83, c=0/4
+//   GetGUIListBoxTopIndex                                        @ 00679d9c  body=82, c=0/3
+//   GetGUIListBoxVisibleRows                                     @ 0067a1e4  body=85, c=0/3
+//   GetGUIListBoxWideMode                                        @ 00679524  body=82, c=0/3
+//   SetGUIListBoxItemIndex                                       @ 00679df0  body=110, c=0/6
+//   SetGUIListBoxItemIndexSilent                                 @ 00679e60  body=141, c=0/4
+//   SetGUIListBoxItemTag                                         @ 00679c98  body=85, c=0/4
+//   SetGUIListBoxItemValue                                       @ 00679aa4  body=85, c=0/4
+//   SetGUIListBoxItemWideValue                                   @ 00679afc  body=111, c=0/5
+//   SetGUIListBoxItemsFromActiveParser                           @ 0067a38c  body=174, c=0/8
+//   SetGUIListBoxMouseTrack                                      @ 0067a330  body=81, c=0/3
+//   SetGUIListBoxMouseTrackFontColor                             @ 00679684  body=114, c=0/4
+//   SetGUIListBoxMouseTrackMaterialName                          @ 0067962c  body=86, c=0/4
+//   SetGUIListBoxRowHeight                                       @ 0067a0e4  body=82, c=0/4
+//   SetGUIListBoxScrollerMaterialName                            @ 006795d0  body=89, c=0/3
+//   SetGUIListBoxSelectedMaterialName                            @ 00679578  body=86, c=0/4
+//   SetGUIListBoxTopIndex                                        @ 00679d48  body=82, c=0/4
+//   SetGUIListBoxVisibleRows                                     @ 0067a190  body=82, c=0/4
+//   SetGUIListBoxWideMode                                        @ 006794d0  body=82, c=0/4
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      0067a65c
-// name:      AddGUIListBoxTabProperty
-// signature: DWS-native: procedure AddGUIListBoxTabProperty(index: Integer; cr, cb, cg, ca: Float; width: Integer; const atabstyle: String)
-// body_size: 135
-// callers (0): (none)
-// callees (6): FUN_0040470c, FUN_004a21e8, FUN_005f606c, FUN_007061c8, FUN_00895358, GetDMScriptRoot
-// ====================================================================== //
+// --- AddGUIListBoxTabProperty  @0067a65c  body=135  c=0/6 ---
+//   callees: FUN_0040470c, FUN_004a21e8, FUN_005f606c, FUN_007061c8, FUN_00895358, GetDMScriptRoot
 
 
 /* DWS-native: procedure AddGUIListBoxTabProperty(index: Integer; cr, cb, cg, ca: Float; width:
@@ -91,14 +85,8 @@ AddGUIListBoxTabProperty(int index,float cr,float cb,float cg,float ca,int width
 }
 
 
-// ====================================================================== //
-// addr:      0067a6e4
-// name:      DeleteGUIListBoxTab
-// signature: DWS-native: procedure DeleteGUIListBoxTab(index: Integer; atabindex: Integer)
-// body_size: 82
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_005f6134, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- DeleteGUIListBoxTab  @0067a6e4  body=82  c=0/4 ---
+//   callees: FUN_0040470c, FUN_005f6134, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure DeleteGUIListBoxTab(index: Integer; atabindex: Integer) */
@@ -128,14 +116,8 @@ void __stdcall DeleteGUIListBoxTab(int index,int atabindex)
 }
 
 
-// ====================================================================== //
-// addr:      00679828
-// name:      GUIListBoxAddItem
-// signature: DWS-native: procedure GUIListBoxAddItem(index: Integer; const avalue: String; atag: Integer)
-// body_size: 85
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_005f5728, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIListBoxAddItem  @00679828  body=85  c=0/4 ---
+//   callees: FUN_0040470c, FUN_005f5728, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIListBoxAddItem(index: Integer; const avalue: String; atag: Integer) */
@@ -165,14 +147,8 @@ void __stdcall GUIListBoxAddItem(int index,char *avalue,int atag)
 }
 
 
-// ====================================================================== //
-// addr:      00679880
-// name:      GUIListBoxAddWideItem
-// signature: DWS-native: procedure GUIListBoxAddWideItem(index: Integer; arg: Integer; atag: Integer)
-// body_size: 111
-// callers (0): (none)
-// callees (5): FUN_0040470c, FUN_004a6e54, FUN_005f57b8, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIListBoxAddWideItem  @00679880  body=111  c=0/5 ---
+//   callees: FUN_0040470c, FUN_004a6e54, FUN_005f57b8, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIListBoxAddWideItem(index: Integer; arg: Integer; atag: Integer) */
@@ -204,14 +180,8 @@ void __stdcall GUIListBoxAddWideItem(int index,int arg,int atag)
 }
 
 
-// ====================================================================== //
-// addr:      0067974c
-// name:      GUIListBoxClear
-// signature: DWS-native: procedure GUIListBoxClear(index: Integer)
-// body_size: 79
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_005f5848, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIListBoxClear  @0067974c  body=79  c=0/4 ---
+//   callees: FUN_0040470c, FUN_005f5848, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIListBoxClear(index: Integer) */
@@ -241,14 +211,8 @@ void __stdcall GUIListBoxClear(int index)
 }
 
 
-// ====================================================================== //
-// addr:      0067979c
-// name:      GUIListBoxClearSilent
-// signature: DWS-native: procedure GUIListBoxClearSilent(index: Integer)
-// body_size: 138
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_005f5848, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIListBoxClearSilent  @0067979c  body=138  c=0/4 ---
+//   callees: FUN_0040470c, FUN_005f5848, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIListBoxClearSilent(index: Integer) */
@@ -285,14 +249,8 @@ void __stdcall GUIListBoxClearSilent(int index)
 }
 
 
-// ====================================================================== //
-// addr:      006799c0
-// name:      GUIListBoxDeleteItem
-// signature: DWS-native: procedure GUIListBoxDeleteItem(index: Integer; aitemindex: Integer)
-// body_size: 82
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_005f5898, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIListBoxDeleteItem  @006799c0  body=82  c=0/4 ---
+//   callees: FUN_0040470c, FUN_005f5898, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIListBoxDeleteItem(index: Integer; aitemindex: Integer) */
@@ -322,14 +280,8 @@ void __stdcall GUIListBoxDeleteItem(int index,int aitemindex)
 }
 
 
-// ====================================================================== //
-// addr:      00679a14
-// name:      GUIListBoxDeleteItemSilent
-// signature: DWS-native: procedure GUIListBoxDeleteItemSilent(index: Integer; aitemindex: Integer)
-// body_size: 141
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_005f5898, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIListBoxDeleteItemSilent  @00679a14  body=141  c=0/4 ---
+//   callees: FUN_0040470c, FUN_005f5898, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIListBoxDeleteItemSilent(index: Integer; aitemindex: Integer) */
@@ -366,14 +318,8 @@ void __stdcall GUIListBoxDeleteItemSilent(int index,int aitemindex)
 }
 
 
-// ====================================================================== //
-// addr:      006798f0
-// name:      GUIListBoxInsertItem
-// signature: DWS-native: procedure GUIListBoxInsertItem(index: Integer; aitemindex: Integer; const avalue: String; atag: Integer)
-// body_size: 89
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_005f5b08, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIListBoxInsertItem  @006798f0  body=89  c=0/4 ---
+//   callees: FUN_0040470c, FUN_005f5b08, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIListBoxInsertItem(index: Integer; aitemindex: Integer; const avalue:
@@ -404,14 +350,8 @@ void __stdcall GUIListBoxInsertItem(int index,int aitemindex,char *avalue,int at
 }
 
 
-// ====================================================================== //
-// addr:      0067994c
-// name:      GUIListBoxInsertWideItem
-// signature: DWS-native: procedure GUIListBoxInsertWideItem(index: Integer; aitemindex: Integer; arg: Integer; atag: Integer)
-// body_size: 115
-// callers (0): (none)
-// callees (5): FUN_0040470c, FUN_004a6e54, FUN_005f5bd8, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIListBoxInsertWideItem  @0067994c  body=115  c=0/5 ---
+//   callees: FUN_0040470c, FUN_004a6e54, FUN_005f5bd8, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIListBoxInsertWideItem(index: Integer; aitemindex: Integer; arg: Integer;
@@ -444,14 +384,8 @@ void __stdcall GUIListBoxInsertWideItem(int index,int aitemindex,int arg,int ata
 }
 
 
-// ====================================================================== //
-// addr:      0067a28c
-// name:      GetGUIListBoxComboBoxHandle
-// signature: DWS-native: function GetGUIListBoxComboBoxHandle(index: Integer): Integer
-// body_size: 78
-// callers (0): (none)
-// callees (3): FUN_0040470c, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIListBoxComboBoxHandle  @0067a28c  body=78  c=0/3 ---
+//   callees: FUN_0040470c, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIListBoxComboBoxHandle(index: Integer): Integer */
@@ -475,14 +409,8 @@ int __stdcall GetGUIListBoxComboBoxHandle(int index)
 }
 
 
-// ====================================================================== //
-// addr:      00679ef0
-// name:      GetGUIListBoxItemIndex
-// signature: DWS-native: function GetGUIListBoxItemIndex(index: Integer): Integer
-// body_size: 83
-// callers (0): (none)
-// callees (3): FUN_0040470c, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIListBoxItemIndex  @00679ef0  body=83  c=0/3 ---
+//   callees: FUN_0040470c, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIListBoxItemIndex(index: Integer): Integer */
@@ -506,14 +434,8 @@ int __stdcall GetGUIListBoxItemIndex(int index)
 }
 
 
-// ====================================================================== //
-// addr:      0067a010
-// name:      GetGUIListBoxItemIndexOfTag
-// signature: DWS-native: function GetGUIListBoxItemIndexOfTag(index: Integer; atag: Integer): Integer
-// body_size: 87
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_005f5d90, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIListBoxItemIndexOfTag  @0067a010  body=87  c=0/4 ---
+//   callees: FUN_0040470c, FUN_005f5d90, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIListBoxItemIndexOfTag(index: Integer; atag: Integer): Integer */
@@ -538,14 +460,8 @@ int __stdcall GetGUIListBoxItemIndexOfTag(int index,int atag)
 }
 
 
-// ====================================================================== //
-// addr:      00679f44
-// name:      GetGUIListBoxItemIndexOfValue
-// signature: DWS-native: function GetGUIListBoxItemIndexOfValue(index: Integer; const avalue: String): Integer
-// body_size: 87
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_005f5ca8, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIListBoxItemIndexOfValue  @00679f44  body=87  c=0/4 ---
+//   callees: FUN_0040470c, FUN_005f5ca8, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIListBoxItemIndexOfValue(index: Integer; const avalue: String): Integer
@@ -571,14 +487,8 @@ int __stdcall GetGUIListBoxItemIndexOfValue(int index,char *avalue)
 }
 
 
-// ====================================================================== //
-// addr:      00679f9c
-// name:      GetGUIListBoxItemIndexOfWideValue
-// signature: DWS-native: function GetGUIListBoxItemIndexOfWideValue(index: Integer; arg: Integer): Integer
-// body_size: 113
-// callers (0): (none)
-// callees (5): FUN_0040470c, FUN_004a6e54, FUN_005f5d1c, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIListBoxItemIndexOfWideValue  @00679f9c  body=113  c=0/5 ---
+//   callees: FUN_0040470c, FUN_004a6e54, FUN_005f5d1c, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIListBoxItemIndexOfWideValue(index: Integer; arg: Integer): Integer */
@@ -605,14 +515,8 @@ int __stdcall GetGUIListBoxItemIndexOfWideValue(int index,int arg)
 }
 
 
-// ====================================================================== //
-// addr:      00679cf0
-// name:      GetGUIListBoxItemTag
-// signature: DWS-native: function GetGUIListBoxItemTag(index: Integer; aitemindex: Integer): Integer
-// body_size: 86
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_005f5aa0, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIListBoxItemTag  @00679cf0  body=86  c=0/4 ---
+//   callees: FUN_0040470c, FUN_005f5aa0, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIListBoxItemTag(index: Integer; aitemindex: Integer): Integer */
@@ -637,14 +541,8 @@ int __stdcall GetGUIListBoxItemTag(int index,int aitemindex)
 }
 
 
-// ====================================================================== //
-// addr:      00679b6c
-// name:      GetGUIListBoxItemValue
-// signature: DWS-native: function GetGUIListBoxItemValue(index: Integer; aitemindex: Integer): String
-// body_size: 106
-// callers (0): (none)
-// callees (5): FUN_0040470c, FUN_00405454, FUN_005f5968, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIListBoxItemValue  @00679b6c  body=106  c=0/5 ---
+//   callees: FUN_0040470c, FUN_00405454, FUN_005f5968, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIListBoxItemValue(index: Integer; aitemindex: Integer): String */
@@ -672,14 +570,8 @@ char * __stdcall GetGUIListBoxItemValue(int index,int aitemindex)
 }
 
 
-// ====================================================================== //
-// addr:      00679bd8
-// name:      GetGUIListBoxItemWideValue
-// signature: DWS-native: procedure GetGUIListBoxItemWideValue(index: Integer; aitemindex: Integer; arg: Integer)
-// body_size: 177
-// callers (0): (none)
-// callees (7): FUN_0040470c, FUN_00405b48, FUN_00405b84, FUN_004a6e54, FUN_005f5a04, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIListBoxItemWideValue  @00679bd8  body=177  c=0/7 ---
+//   callees: FUN_0040470c, FUN_00405b48, FUN_00405b84, FUN_004a6e54, FUN_005f5a04, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetGUIListBoxItemWideValue(index: Integer; aitemindex: Integer; arg:
@@ -732,14 +624,8 @@ LAB_00679c73:
 }
 
 
-// ====================================================================== //
-// addr:      006796f8
-// name:      GetGUIListBoxItemsCount
-// signature: DWS-native: function GetGUIListBoxItemsCount(index: Integer): Integer
-// body_size: 83
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_005f5ae4, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIListBoxItemsCount  @006796f8  body=83  c=0/4 ---
+//   callees: FUN_0040470c, FUN_005f5ae4, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIListBoxItemsCount(index: Integer): Integer */
@@ -764,14 +650,8 @@ int __stdcall GetGUIListBoxItemsCount(int index)
 }
 
 
-// ====================================================================== //
-// addr:      0067a448
-// name:      GetGUIListBoxItemsToActiveParser
-// signature: DWS-native: procedure GetGUIListBoxItemsToActiveParser(index: Integer)
-// body_size: 231
-// callers (0): (none)
-// callees (11): FUN_0040470c, FUN_00405400, FUN_00405454, FUN_005f5968, FUN_005f5aa0, FUN_005f5ae4, FUN_007061c8, FUN_00895430, ... +3 more
-// ====================================================================== //
+// --- GetGUIListBoxItemsToActiveParser  @0067a448  body=231  c=0/11 ---
+//   callees: FUN_0040470c, FUN_00405400, FUN_00405454, FUN_005f5968, FUN_005f5aa0, FUN_005f5ae4, FUN_007061c8, FUN_00895430, ... +3 more
 
 
 /* DWS-native: procedure GetGUIListBoxItemsToActiveParser(index: Integer) */
@@ -839,14 +719,8 @@ void __stdcall GetGUIListBoxItemsToActiveParser(int index)
 }
 
 
-// ====================================================================== //
-// addr:      0067a138
-// name:      GetGUIListBoxRowHeight
-// signature: DWS-native: function GetGUIListBoxRowHeight(index: Integer): Integer
-// body_size: 85
-// callers (0): (none)
-// callees (3): FUN_0040470c, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIListBoxRowHeight  @0067a138  body=85  c=0/3 ---
+//   callees: FUN_0040470c, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIListBoxRowHeight(index: Integer): Integer */
@@ -870,14 +744,8 @@ int __stdcall GetGUIListBoxRowHeight(int index)
 }
 
 
-// ====================================================================== //
-// addr:      0067a2dc
-// name:      GetGUIListBoxScrollerHandle
-// signature: DWS-native: function GetGUIListBoxScrollerHandle(index: Integer): Integer
-// body_size: 82
-// callers (0): (none)
-// callees (3): FUN_0040470c, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIListBoxScrollerHandle  @0067a2dc  body=82  c=0/3 ---
+//   callees: FUN_0040470c, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIListBoxScrollerHandle(index: Integer): Integer */
@@ -901,14 +769,8 @@ int __stdcall GetGUIListBoxScrollerHandle(int index)
 }
 
 
-// ====================================================================== //
-// addr:      0067a5ac
-// name:      GetGUIListBoxTabProperty
-// signature: DWS-native: procedure GetGUIListBoxTabProperty(index: Integer; atabindex: Integer; var cr, cb, cg, ca: Float; var width: Integer)
-// body_size: 173
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_005f6178, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIListBoxTabProperty  @0067a5ac  body=173  c=0/4 ---
+//   callees: FUN_0040470c, FUN_005f6178, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetGUIListBoxTabProperty(index: Integer; atabindex: Integer; var cr, cb,
@@ -957,14 +819,8 @@ LAB_0067a605:
 }
 
 
-// ====================================================================== //
-// addr:      0067a558
-// name:      GetGUIListBoxTabsCount
-// signature: DWS-native: function GetGUIListBoxTabsCount(index: Integer): Integer
-// body_size: 83
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_005f616c, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIListBoxTabsCount  @0067a558  body=83  c=0/4 ---
+//   callees: FUN_0040470c, FUN_005f616c, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIListBoxTabsCount(index: Integer): Integer */
@@ -989,14 +845,8 @@ int __stdcall GetGUIListBoxTabsCount(int index)
 }
 
 
-// ====================================================================== //
-// addr:      00679d9c
-// name:      GetGUIListBoxTopIndex
-// signature: DWS-native: function GetGUIListBoxTopIndex(index: Integer): Integer
-// body_size: 82
-// callers (0): (none)
-// callees (3): FUN_0040470c, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIListBoxTopIndex  @00679d9c  body=82  c=0/3 ---
+//   callees: FUN_0040470c, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIListBoxTopIndex(index: Integer): Integer */
@@ -1020,14 +870,8 @@ int __stdcall GetGUIListBoxTopIndex(int index)
 }
 
 
-// ====================================================================== //
-// addr:      0067a1e4
-// name:      GetGUIListBoxVisibleRows
-// signature: DWS-native: function GetGUIListBoxVisibleRows(index: Integer): Integer
-// body_size: 85
-// callers (0): (none)
-// callees (3): FUN_0040470c, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIListBoxVisibleRows  @0067a1e4  body=85  c=0/3 ---
+//   callees: FUN_0040470c, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIListBoxVisibleRows(index: Integer): Integer */
@@ -1051,14 +895,8 @@ int __stdcall GetGUIListBoxVisibleRows(int index)
 }
 
 
-// ====================================================================== //
-// addr:      00679524
-// name:      GetGUIListBoxWideMode
-// signature: DWS-native: function GetGUIListBoxWideMode(index: Integer): Boolean
-// body_size: 82
-// callers (0): (none)
-// callees (3): FUN_0040470c, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIListBoxWideMode  @00679524  body=82  c=0/3 ---
+//   callees: FUN_0040470c, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIListBoxWideMode(index: Integer): Boolean */
@@ -1082,14 +920,8 @@ bool __stdcall GetGUIListBoxWideMode(int index)
 }
 
 
-// ====================================================================== //
-// addr:      00679df0
-// name:      SetGUIListBoxItemIndex
-// signature: DWS-native: procedure SetGUIListBoxItemIndex(index: Integer; aitemindex: Integer)
-// body_size: 110
-// callers (0): (none)
-// callees (6): FUN_0040470c, FUN_005f56b8, FUN_005f629c, FUN_007061c8, FUN_00867da4, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIListBoxItemIndex  @00679df0  body=110  c=0/6 ---
+//   callees: FUN_0040470c, FUN_005f56b8, FUN_005f629c, FUN_007061c8, FUN_00867da4, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIListBoxItemIndex(index: Integer; aitemindex: Integer) */
@@ -1123,14 +955,8 @@ void __stdcall SetGUIListBoxItemIndex(int index,int aitemindex)
 }
 
 
-// ====================================================================== //
-// addr:      00679e60
-// name:      SetGUIListBoxItemIndexSilent
-// signature: DWS-native: procedure SetGUIListBoxItemIndexSilent(index: Integer; aitemindex: Integer)
-// body_size: 141
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_005f56b8, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIListBoxItemIndexSilent  @00679e60  body=141  c=0/4 ---
+//   callees: FUN_0040470c, FUN_005f56b8, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIListBoxItemIndexSilent(index: Integer; aitemindex: Integer) */
@@ -1167,14 +993,8 @@ void __stdcall SetGUIListBoxItemIndexSilent(int index,int aitemindex)
 }
 
 
-// ====================================================================== //
-// addr:      00679c98
-// name:      SetGUIListBoxItemTag
-// signature: DWS-native: procedure SetGUIListBoxItemTag(index: Integer; aitemindex: Integer; aitemtag: Integer)
-// body_size: 85
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_005f5ebc, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIListBoxItemTag  @00679c98  body=85  c=0/4 ---
+//   callees: FUN_0040470c, FUN_005f5ebc, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIListBoxItemTag(index: Integer; aitemindex: Integer; aitemtag:
@@ -1205,14 +1025,8 @@ void __stdcall SetGUIListBoxItemTag(int index,int aitemindex,int aitemtag)
 }
 
 
-// ====================================================================== //
-// addr:      00679aa4
-// name:      SetGUIListBoxItemValue
-// signature: DWS-native: procedure SetGUIListBoxItemValue(index: Integer; aitemindex: Integer; const aitemvalue: String)
-// body_size: 85
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_005f5db4, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIListBoxItemValue  @00679aa4  body=85  c=0/4 ---
+//   callees: FUN_0040470c, FUN_005f5db4, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIListBoxItemValue(index: Integer; aitemindex: Integer; const
@@ -1243,14 +1057,8 @@ void __stdcall SetGUIListBoxItemValue(int index,int aitemindex,char *aitemvalue)
 }
 
 
-// ====================================================================== //
-// addr:      00679afc
-// name:      SetGUIListBoxItemWideValue
-// signature: DWS-native: procedure SetGUIListBoxItemWideValue(index: Integer; aitemindex: Integer; arg: Integer)
-// body_size: 111
-// callers (0): (none)
-// callees (5): FUN_0040470c, FUN_004a6e54, FUN_005f5e38, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIListBoxItemWideValue  @00679afc  body=111  c=0/5 ---
+//   callees: FUN_0040470c, FUN_004a6e54, FUN_005f5e38, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIListBoxItemWideValue(index: Integer; aitemindex: Integer; arg:
@@ -1283,14 +1091,8 @@ void __stdcall SetGUIListBoxItemWideValue(int index,int aitemindex,int arg)
 }
 
 
-// ====================================================================== //
-// addr:      0067a38c
-// name:      SetGUIListBoxItemsFromActiveParser
-// signature: DWS-native: procedure SetGUIListBoxItemsFromActiveParser(index: Integer)
-// body_size: 174
-// callers (0): (none)
-// callees (8): FUN_0040470c, FUN_005f5728, FUN_005f5848, FUN_007061c8, FUN_008959b0, FUN_00895d5c, FUN_00896a8c, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIListBoxItemsFromActiveParser  @0067a38c  body=174  c=0/8 ---
+//   callees: FUN_0040470c, FUN_005f5728, FUN_005f5848, FUN_007061c8, FUN_008959b0, FUN_00895d5c, FUN_00896a8c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIListBoxItemsFromActiveParser(index: Integer) */
@@ -1339,14 +1141,8 @@ void __stdcall SetGUIListBoxItemsFromActiveParser(int index)
 }
 
 
-// ====================================================================== //
-// addr:      0067a330
-// name:      SetGUIListBoxMouseTrack
-// signature: DWS-native: procedure SetGUIListBoxMouseTrack(index: Integer; atrack: Integer)
-// body_size: 81
-// callers (0): (none)
-// callees (3): FUN_0040470c, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIListBoxMouseTrack  @0067a330  body=81  c=0/3 ---
+//   callees: FUN_0040470c, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIListBoxMouseTrack(index: Integer; atrack: Integer) */
@@ -1376,14 +1172,8 @@ void __stdcall SetGUIListBoxMouseTrack(int index,int atrack)
 }
 
 
-// ====================================================================== //
-// addr:      00679684
-// name:      SetGUIListBoxMouseTrackFontColor
-// signature: DWS-native: procedure SetGUIListBoxMouseTrackFontColor(index: Integer; r: Float; g: Float; b: Float; a: Float)
-// body_size: 114
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_004a21e8, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIListBoxMouseTrackFontColor  @00679684  body=114  c=0/4 ---
+//   callees: FUN_0040470c, FUN_004a21e8, FUN_007061c8, GetDMScriptRoot
 
 
 /* WARNING: Type propagation algorithm not settling */
@@ -1430,14 +1220,8 @@ void __stdcall SetGUIListBoxMouseTrackFontColor(int index,float r,float g,float 
 }
 
 
-// ====================================================================== //
-// addr:      0067962c
-// name:      SetGUIListBoxMouseTrackMaterialName
-// signature: DWS-native: procedure SetGUIListBoxMouseTrackMaterialName(index: Integer; const amaterial: String)
-// body_size: 86
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_004ef2c0, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIListBoxMouseTrackMaterialName  @0067962c  body=86  c=0/4 ---
+//   callees: FUN_0040470c, FUN_004ef2c0, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIListBoxMouseTrackMaterialName(index: Integer; const amaterial:
@@ -1468,14 +1252,8 @@ void __stdcall SetGUIListBoxMouseTrackMaterialName(int index,char *amaterial)
 }
 
 
-// ====================================================================== //
-// addr:      0067a0e4
-// name:      SetGUIListBoxRowHeight
-// signature: DWS-native: procedure SetGUIListBoxRowHeight(index: Integer; arowheight: Integer)
-// body_size: 82
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_005f565c, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIListBoxRowHeight  @0067a0e4  body=82  c=0/4 ---
+//   callees: FUN_0040470c, FUN_005f565c, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIListBoxRowHeight(index: Integer; arowheight: Integer) */
@@ -1505,14 +1283,8 @@ void __stdcall SetGUIListBoxRowHeight(int index,int arowheight)
 }
 
 
-// ====================================================================== //
-// addr:      006795d0
-// name:      SetGUIListBoxScrollerMaterialName
-// signature: DWS-native: procedure SetGUIListBoxScrollerMaterialName(index: Integer; const amaterial: String)
-// body_size: 89
-// callers (0): (none)
-// callees (3): FUN_0040470c, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIListBoxScrollerMaterialName  @006795d0  body=89  c=0/3 ---
+//   callees: FUN_0040470c, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIListBoxScrollerMaterialName(index: Integer; const amaterial: String)
@@ -1543,14 +1315,8 @@ void __stdcall SetGUIListBoxScrollerMaterialName(int index,char *amaterial)
 }
 
 
-// ====================================================================== //
-// addr:      00679578
-// name:      SetGUIListBoxSelectedMaterialName
-// signature: DWS-native: procedure SetGUIListBoxSelectedMaterialName(index: Integer; const amaterial: String)
-// body_size: 86
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_004ef2c0, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIListBoxSelectedMaterialName  @00679578  body=86  c=0/4 ---
+//   callees: FUN_0040470c, FUN_004ef2c0, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIListBoxSelectedMaterialName(index: Integer; const amaterial: String)
@@ -1581,14 +1347,8 @@ void __stdcall SetGUIListBoxSelectedMaterialName(int index,char *amaterial)
 }
 
 
-// ====================================================================== //
-// addr:      00679d48
-// name:      SetGUIListBoxTopIndex
-// signature: DWS-native: procedure SetGUIListBoxTopIndex(index: Integer; aitemindex: Integer)
-// body_size: 82
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_005f5674, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIListBoxTopIndex  @00679d48  body=82  c=0/4 ---
+//   callees: FUN_0040470c, FUN_005f5674, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIListBoxTopIndex(index: Integer; aitemindex: Integer) */
@@ -1618,14 +1378,8 @@ void __stdcall SetGUIListBoxTopIndex(int index,int aitemindex)
 }
 
 
-// ====================================================================== //
-// addr:      0067a190
-// name:      SetGUIListBoxVisibleRows
-// signature: DWS-native: procedure SetGUIListBoxVisibleRows(index: Integer; avisiblerows: Integer)
-// body_size: 82
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_005f5608, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIListBoxVisibleRows  @0067a190  body=82  c=0/4 ---
+//   callees: FUN_0040470c, FUN_005f5608, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIListBoxVisibleRows(index: Integer; avisiblerows: Integer) */
@@ -1655,14 +1409,8 @@ void __stdcall SetGUIListBoxVisibleRows(int index,int avisiblerows)
 }
 
 
-// ====================================================================== //
-// addr:      006794d0
-// name:      SetGUIListBoxWideMode
-// signature: DWS-native: procedure SetGUIListBoxWideMode(index: Integer; amode: Boolean)
-// body_size: 82
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_005f5f04, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIListBoxWideMode  @006794d0  body=82  c=0/4 ---
+//   callees: FUN_0040470c, FUN_005f5f04, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIListBoxWideMode(index: Integer; amode: Boolean) */

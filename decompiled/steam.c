@@ -4,40 +4,34 @@
 // =============================================================== //
 //
 // Table of contents:
-//   IsSteamAPPLoaded                                             @ 006f89c4  body=6, callers=0
-//   SteamAPPClearAchievements                                    @ 006f89ec  body=21, callers=0
-//   SteamAPPInit                                                 @ 006f89cc  body=6, callers=0
-//   SteamAPPLoad                                                 @ 006f896c  body=63, callers=0
-//   SteamAPPTriggerAchievements                                  @ 006f89d4  body=21, callers=0
-//   SteamAPPUnload                                               @ 006f89bc  body=6, callers=0
-//   SteamGetWorkshopAutoupdate                                   @ 006fb040  body=29, callers=0
-//   SteamGetWorkshopCreate                                       @ 006fb0b0  body=44, callers=0
-//   SteamGetWorkshopHandle                                       @ 006fb108  body=24, callers=0
-//   SteamGetWorkshopNumsloaded                                   @ 006fb080  body=24, callers=0
-//   SteamGetWorkshopNumsubscribed                                @ 006fb098  body=24, callers=0
-//   SteamGetWorkshopUpdBytesDone                                 @ 006fb138  body=77, callers=0
-//   SteamGetWorkshopUpdBytesTotal                                @ 006fb198  body=77, callers=0
-//   SteamGetWorkshopUpdStatus                                    @ 006fb120  body=24, callers=0
-//   SteamGetWorkshopUpload                                       @ 006fb0dc  body=44, callers=0
-//   SteamIsWorkshopDownloading                                   @ 006fae74  body=29, callers=0
-//   SteamIsWorkshopPrepared                                      @ 006fae54  body=29, callers=0
-//   SteamIsWorkshopUploading                                     @ 006fae94  body=29, callers=0
-//   SteamLoadWorkshopItems                                       @ 006faf48  body=47, callers=0
-//   SteamPrepareWorkshop                                         @ 006faeb4  body=146, callers=0
-//   SteamSetWorkshopAutoupdate                                   @ 006fb060  body=30, callers=0
-//   SteamSyncWorkshopItems                                       @ 006fb008  body=56, callers=0
-//   SteamWorkshopCallback                                        @ 006faf78  body=143, callers=0
+//   IsSteamAPPLoaded                                             @ 006f89c4  body=6, c=0/1
+//   SteamAPPClearAchievements                                    @ 006f89ec  body=21, c=0/1
+//   SteamAPPInit                                                 @ 006f89cc  body=6, c=0/1
+//   SteamAPPLoad                                                 @ 006f896c  body=63, c=0/4
+//   SteamAPPTriggerAchievements                                  @ 006f89d4  body=21, c=0/1
+//   SteamAPPUnload                                               @ 006f89bc  body=6, c=0/1
+//   SteamGetWorkshopAutoupdate                                   @ 006fb040  body=29, c=0/1
+//   SteamGetWorkshopCreate                                       @ 006fb0b0  body=44, c=0/2
+//   SteamGetWorkshopHandle                                       @ 006fb108  body=24, c=0/1
+//   SteamGetWorkshopNumsloaded                                   @ 006fb080  body=24, c=0/1
+//   SteamGetWorkshopNumsubscribed                                @ 006fb098  body=24, c=0/1
+//   SteamGetWorkshopUpdBytesDone                                 @ 006fb138  body=77, c=0/2
+//   SteamGetWorkshopUpdBytesTotal                                @ 006fb198  body=77, c=0/2
+//   SteamGetWorkshopUpdStatus                                    @ 006fb120  body=24, c=0/1
+//   SteamGetWorkshopUpload                                       @ 006fb0dc  body=44, c=0/2
+//   SteamIsWorkshopDownloading                                   @ 006fae74  body=29, c=0/2
+//   SteamIsWorkshopPrepared                                      @ 006fae54  body=29, c=0/2
+//   SteamIsWorkshopUploading                                     @ 006fae94  body=29, c=0/2
+//   SteamLoadWorkshopItems                                       @ 006faf48  body=47, c=0/4
+//   SteamPrepareWorkshop                                         @ 006faeb4  body=146, c=0/6
+//   SteamSetWorkshopAutoupdate                                   @ 006fb060  body=30, c=0/1
+//   SteamSyncWorkshopItems                                       @ 006fb008  body=56, c=0/4
+//   SteamWorkshopCallback                                        @ 006faf78  body=143, c=0/5
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      006f89c4
-// name:      IsSteamAPPLoaded
-// signature: DWS-native: function IsSteamAPPLoaded: boolean
-// body_size: 6
-// callers (0): (none)
-// callees (1): FUN_006ece58
-// ====================================================================== //
+// --- IsSteamAPPLoaded  @006f89c4  body=6  c=0/1 ---
+//   callees: FUN_006ece58
 
 
 /* DWS-native: function IsSteamAPPLoaded: boolean */
@@ -52,14 +46,8 @@ bool __stdcall IsSteamAPPLoaded(void)
 }
 
 
-// ====================================================================== //
-// addr:      006f89ec
-// name:      SteamAPPClearAchievements
-// signature: DWS-native: function SteamAPPClearAchievements(const list: string; const delimiter, quote: char): integer
-// body_size: 21
-// callers (0): (none)
-// callees (1): FUN_006ecff8
-// ====================================================================== //
+// --- SteamAPPClearAchievements  @006f89ec  body=21  c=0/1 ---
+//   callees: FUN_006ecff8
 
 
 /* DWS-native: function SteamAPPClearAchievements(const list: string; const delimiter, quote: char):
@@ -75,14 +63,8 @@ int __stdcall SteamAPPClearAchievements(char *list,int delimiter,int quote)
 }
 
 
-// ====================================================================== //
-// addr:      006f89cc
-// name:      SteamAPPInit
-// signature: DWS-native: function SteamAPPInit: integer
-// body_size: 6
-// callers (0): (none)
-// callees (1): FUN_006ece64
-// ====================================================================== //
+// --- SteamAPPInit  @006f89cc  body=6  c=0/1 ---
+//   callees: FUN_006ece64
 
 
 /* DWS-native: function SteamAPPInit: integer */
@@ -97,14 +79,8 @@ int __stdcall SteamAPPInit(void)
 }
 
 
-// ====================================================================== //
-// addr:      006f896c
-// name:      SteamAPPLoad
-// signature: DWS-native: function SteamAPPLoad(libname: string): boolean
-// body_size: 63
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_004058b0, FUN_004058c0, FUN_006ecca0
-// ====================================================================== //
+// --- SteamAPPLoad  @006f896c  body=63  c=0/4 ---
+//   callees: FUN_00405400, FUN_004058b0, FUN_004058c0, FUN_006ecca0
 
 
 /* DWS-native: function SteamAPPLoad(libname: string): boolean */
@@ -136,14 +112,8 @@ bool __stdcall SteamAPPLoad(char *libname)
 }
 
 
-// ====================================================================== //
-// addr:      006f89d4
-// name:      SteamAPPTriggerAchievements
-// signature: DWS-native: function SteamAPPTriggerAchievements(const list: string; const delimiter, quote: char): integer
-// body_size: 21
-// callers (0): (none)
-// callees (1): FUN_006eceb8
-// ====================================================================== //
+// --- SteamAPPTriggerAchievements  @006f89d4  body=21  c=0/1 ---
+//   callees: FUN_006eceb8
 
 
 /* DWS-native: function SteamAPPTriggerAchievements(const list: string; const delimiter, quote:
@@ -159,14 +129,8 @@ int __stdcall SteamAPPTriggerAchievements(char *list,int delimiter,int quote)
 }
 
 
-// ====================================================================== //
-// addr:      006f89bc
-// name:      SteamAPPUnload
-// signature: DWS-native: procedure SteamAPPUnload
-// body_size: 6
-// callers (0): (none)
-// callees (1): FUN_006ece00
-// ====================================================================== //
+// --- SteamAPPUnload  @006f89bc  body=6  c=0/1 ---
+//   callees: FUN_006ece00
 
 
 /* DWS-native: procedure SteamAPPUnload */
@@ -179,14 +143,8 @@ void __stdcall SteamAPPUnload(void)
 }
 
 
-// ====================================================================== //
-// addr:      006fb040
-// name:      SteamGetWorkshopAutoupdate
-// signature: DWS-native: function SteamGetWorkshopAutoupdate: boolean
-// body_size: 29
-// callers (0): (none)
-// callees (1): FUN_00703bfc
-// ====================================================================== //
+// --- SteamGetWorkshopAutoupdate  @006fb040  body=29  c=0/1 ---
+//   callees: FUN_00703bfc
 
 
 /* DWS-native: function SteamGetWorkshopAutoupdate: boolean */
@@ -207,14 +165,8 @@ bool __stdcall SteamGetWorkshopAutoupdate(void)
 }
 
 
-// ====================================================================== //
-// addr:      006fb0b0
-// name:      SteamGetWorkshopCreate
-// signature: DWS-native: function SteamGetWorkshopCreate: integer
-// body_size: 44
-// callers (0): (none)
-// callees (2): FUN_00703bfc, FUN_0089316c
-// ====================================================================== //
+// --- SteamGetWorkshopCreate  @006fb0b0  body=44  c=0/2 ---
+//   callees: FUN_00703bfc, FUN_0089316c
 
 
 /* DWS-native: function SteamGetWorkshopCreate: integer */
@@ -237,14 +189,8 @@ int __stdcall SteamGetWorkshopCreate(void)
 }
 
 
-// ====================================================================== //
-// addr:      006fb108
-// name:      SteamGetWorkshopHandle
-// signature: DWS-native: function SteamGetWorkshopHandle: integer
-// body_size: 24
-// callers (0): (none)
-// callees (1): FUN_00703bfc
-// ====================================================================== //
+// --- SteamGetWorkshopHandle  @006fb108  body=24  c=0/1 ---
+//   callees: FUN_00703bfc
 
 
 /* DWS-native: function SteamGetWorkshopHandle: integer */
@@ -263,14 +209,8 @@ int __stdcall SteamGetWorkshopHandle(void)
 }
 
 
-// ====================================================================== //
-// addr:      006fb080
-// name:      SteamGetWorkshopNumsloaded
-// signature: DWS-native: function SteamGetWorkshopNumsloaded: integer
-// body_size: 24
-// callers (0): (none)
-// callees (1): FUN_00703bfc
-// ====================================================================== //
+// --- SteamGetWorkshopNumsloaded  @006fb080  body=24  c=0/1 ---
+//   callees: FUN_00703bfc
 
 
 /* DWS-native: function SteamGetWorkshopNumsloaded: integer */
@@ -289,14 +229,8 @@ int __stdcall SteamGetWorkshopNumsloaded(void)
 }
 
 
-// ====================================================================== //
-// addr:      006fb098
-// name:      SteamGetWorkshopNumsubscribed
-// signature: DWS-native: function SteamGetWorkshopNumsubscribed: integer
-// body_size: 24
-// callers (0): (none)
-// callees (1): FUN_00703bfc
-// ====================================================================== //
+// --- SteamGetWorkshopNumsubscribed  @006fb098  body=24  c=0/1 ---
+//   callees: FUN_00703bfc
 
 
 /* DWS-native: function SteamGetWorkshopNumsubscribed: integer */
@@ -315,14 +249,8 @@ int __stdcall SteamGetWorkshopNumsubscribed(void)
 }
 
 
-// ====================================================================== //
-// addr:      006fb138
-// name:      SteamGetWorkshopUpdBytesDone
-// signature: DWS-native: function SteamGetWorkshopUpdBytesDone: integer
-// body_size: 77
-// callers (0): (none)
-// callees (2): FUN_004a6a5c, FUN_00703bfc
-// ====================================================================== //
+// --- SteamGetWorkshopUpdBytesDone  @006fb138  body=77  c=0/2 ---
+//   callees: FUN_004a6a5c, FUN_00703bfc
 
 
 /* DWS-native: function SteamGetWorkshopUpdBytesDone: integer */
@@ -342,14 +270,8 @@ int __stdcall SteamGetWorkshopUpdBytesDone(void)
 }
 
 
-// ====================================================================== //
-// addr:      006fb198
-// name:      SteamGetWorkshopUpdBytesTotal
-// signature: DWS-native: function SteamGetWorkshopUpdBytesTotal: integer
-// body_size: 77
-// callers (0): (none)
-// callees (2): FUN_004a6a5c, FUN_00703bfc
-// ====================================================================== //
+// --- SteamGetWorkshopUpdBytesTotal  @006fb198  body=77  c=0/2 ---
+//   callees: FUN_004a6a5c, FUN_00703bfc
 
 
 /* DWS-native: function SteamGetWorkshopUpdBytesTotal: integer */
@@ -369,14 +291,8 @@ int __stdcall SteamGetWorkshopUpdBytesTotal(void)
 }
 
 
-// ====================================================================== //
-// addr:      006fb120
-// name:      SteamGetWorkshopUpdStatus
-// signature: DWS-native: function SteamGetWorkshopUpdStatus: integer
-// body_size: 24
-// callers (0): (none)
-// callees (1): FUN_00703bfc
-// ====================================================================== //
+// --- SteamGetWorkshopUpdStatus  @006fb120  body=24  c=0/1 ---
+//   callees: FUN_00703bfc
 
 
 /* DWS-native: function SteamGetWorkshopUpdStatus: integer */
@@ -395,14 +311,8 @@ int __stdcall SteamGetWorkshopUpdStatus(void)
 }
 
 
-// ====================================================================== //
-// addr:      006fb0dc
-// name:      SteamGetWorkshopUpload
-// signature: DWS-native: function SteamGetWorkshopUpload: integer
-// body_size: 44
-// callers (0): (none)
-// callees (2): FUN_00703bfc, FUN_0089316c
-// ====================================================================== //
+// --- SteamGetWorkshopUpload  @006fb0dc  body=44  c=0/2 ---
+//   callees: FUN_00703bfc, FUN_0089316c
 
 
 /* DWS-native: function SteamGetWorkshopUpload: integer */
@@ -425,14 +335,8 @@ int __stdcall SteamGetWorkshopUpload(void)
 }
 
 
-// ====================================================================== //
-// addr:      006fae74
-// name:      SteamIsWorkshopDownloading
-// signature: DWS-native: function SteamIsWorkshopDownloading: boolean
-// body_size: 29
-// callers (0): (none)
-// callees (2): FUN_00703bfc, FUN_007047b4
-// ====================================================================== //
+// --- SteamIsWorkshopDownloading  @006fae74  body=29  c=0/2 ---
+//   callees: FUN_00703bfc, FUN_007047b4
 
 
 /* DWS-native: function SteamIsWorkshopDownloading: boolean */
@@ -455,14 +359,8 @@ bool __stdcall SteamIsWorkshopDownloading(void)
 }
 
 
-// ====================================================================== //
-// addr:      006fae54
-// name:      SteamIsWorkshopPrepared
-// signature: DWS-native: function SteamIsWorkshopPrepared: boolean
-// body_size: 29
-// callers (0): (none)
-// callees (2): FUN_00703bfc, FUN_007047ac
-// ====================================================================== //
+// --- SteamIsWorkshopPrepared  @006fae54  body=29  c=0/2 ---
+//   callees: FUN_00703bfc, FUN_007047ac
 
 
 /* DWS-native: function SteamIsWorkshopPrepared: boolean */
@@ -485,14 +383,8 @@ bool __stdcall SteamIsWorkshopPrepared(void)
 }
 
 
-// ====================================================================== //
-// addr:      006fae94
-// name:      SteamIsWorkshopUploading
-// signature: DWS-native: function SteamIsWorkshopUploading: boolean
-// body_size: 29
-// callers (0): (none)
-// callees (2): FUN_00703bfc, FUN_007047c4
-// ====================================================================== //
+// --- SteamIsWorkshopUploading  @006fae94  body=29  c=0/2 ---
+//   callees: FUN_00703bfc, FUN_007047c4
 
 
 /* DWS-native: function SteamIsWorkshopUploading: boolean */
@@ -515,14 +407,8 @@ bool __stdcall SteamIsWorkshopUploading(void)
 }
 
 
-// ====================================================================== //
-// addr:      006faf48
-// name:      SteamLoadWorkshopItems
-// signature: DWS-native: function SteamLoadWorkshopItems: integer
-// body_size: 47
-// callers (0): (none)
-// callees (4): FUN_00703be8, FUN_00703bfc, FUN_007047ac, FUN_00704e80
-// ====================================================================== //
+// --- SteamLoadWorkshopItems  @006faf48  body=47  c=0/4 ---
+//   callees: FUN_00703be8, FUN_00703bfc, FUN_007047ac, FUN_00704e80
 
 
 /* DWS-native: function SteamLoadWorkshopItems: integer */
@@ -550,14 +436,8 @@ int __stdcall SteamLoadWorkshopItems(void)
 }
 
 
-// ====================================================================== //
-// addr:      006faeb4
-// name:      SteamPrepareWorkshop
-// signature: DWS-native: function SteamPrepareWorkshop(const loading, autoupdate: boolean): boolean
-// body_size: 146
-// callers (0): (none)
-// callees (6): FUN_00703be8, FUN_00703bfc, FUN_00703c04, FUN_007047ac, FUN_007047dc, FUN_00704e80
-// ====================================================================== //
+// --- SteamPrepareWorkshop  @006faeb4  body=146  c=0/6 ---
+//   callees: FUN_00703be8, FUN_00703bfc, FUN_00703c04, FUN_007047ac, FUN_007047dc, FUN_00704e80
 
 
 /* DWS-native: function SteamPrepareWorkshop(const loading, autoupdate: boolean): boolean */
@@ -609,14 +489,8 @@ bool __stdcall SteamPrepareWorkshop(bool loading,bool autoupdate)
 }
 
 
-// ====================================================================== //
-// addr:      006fb060
-// name:      SteamSetWorkshopAutoupdate
-// signature: DWS-native: procedure SteamSetWorkshopAutoupdate(const val: boolean)
-// body_size: 30
-// callers (0): (none)
-// callees (1): FUN_00703bfc
-// ====================================================================== //
+// --- SteamSetWorkshopAutoupdate  @006fb060  body=30  c=0/1 ---
+//   callees: FUN_00703bfc
 
 
 /* DWS-native: procedure SteamSetWorkshopAutoupdate(const val: boolean) */
@@ -635,14 +509,8 @@ void __stdcall SteamSetWorkshopAutoupdate(bool val)
 }
 
 
-// ====================================================================== //
-// addr:      006fb008
-// name:      SteamSyncWorkshopItems
-// signature: DWS-native: function SteamSyncWorkshopItems(const parser: integer): integer
-// body_size: 56
-// callers (0): (none)
-// callees (4): FUN_00703be8, FUN_00703bfc, FUN_007047ac, FUN_007053b8
-// ====================================================================== //
+// --- SteamSyncWorkshopItems  @006fb008  body=56  c=0/4 ---
+//   callees: FUN_00703be8, FUN_00703bfc, FUN_007047ac, FUN_007053b8
 
 
 /* DWS-native: function SteamSyncWorkshopItems(const parser: integer): integer */
@@ -668,14 +536,8 @@ int __stdcall SteamSyncWorkshopItems(int parser)
 }
 
 
-// ====================================================================== //
-// addr:      006faf78
-// name:      SteamWorkshopCallback
-// signature: DWS-native: procedure SteamWorkshopCallback(const smhnd: integer; const onrequestugcdetails, oncreateitem, onsubmititemupdate, ongetitemupdateprogress, onworkshopautoupdate: string)
-// body_size: 143
-// callers (0): (none)
-// callees (5): FUN_00405454, FUN_00703be8, FUN_00703bfc, FUN_00706000, GetDMScriptRoot
-// ====================================================================== //
+// --- SteamWorkshopCallback  @006faf78  body=143  c=0/5 ---
+//   callees: FUN_00405454, FUN_00703be8, FUN_00703bfc, FUN_00706000, GetDMScriptRoot
 
 
 /* DWS-native: procedure SteamWorkshopCallback(const smhnd: integer; const onrequestugcdetails,

@@ -4,26 +4,20 @@
 // =============================================================== //
 //
 // Table of contents:
-//   GUIClearAllPlayersGroupDataViewerSelection                   @ 0067904c  body=25, callers=0
-//   GUIClearDataViewerZones                                      @ 0067bb9c  body=31, callers=0
-//   GUIClearDelayStates                                          @ 0067c9ec  body=19, callers=0
-//   GUIClearElements                                             @ 00674194  body=19, callers=0
-//   GUIClearGroupDataViewer                                      @ 00678ef4  body=31, callers=0
-//   GUIClearGroupDataViewerCurrentSelection                      @ 00679068  body=59, callers=0
-//   GUIClearGroupDataViewerFixed                                 @ 00678ed4  body=31, callers=0
-//   GUIClearGroupDataViewerZones                                 @ 00678ff8  body=31, callers=0
-//   GUIClearPlayerDataViewerZones                                @ 0067b8fc  body=31, callers=0
+//   GUIClearAllPlayersGroupDataViewerSelection                   @ 0067904c  body=25, c=0/3
+//   GUIClearDataViewerZones                                      @ 0067bb9c  body=31, c=0/3
+//   GUIClearDelayStates                                          @ 0067c9ec  body=19, c=0/3
+//   GUIClearElements                                             @ 00674194  body=19, c=0/3
+//   GUIClearGroupDataViewer                                      @ 00678ef4  body=31, c=0/3
+//   GUIClearGroupDataViewerCurrentSelection                      @ 00679068  body=59, c=0/3
+//   GUIClearGroupDataViewerFixed                                 @ 00678ed4  body=31, c=0/3
+//   GUIClearGroupDataViewerZones                                 @ 00678ff8  body=31, c=0/3
+//   GUIClearPlayerDataViewerZones                                @ 0067b8fc  body=31, c=0/3
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      0067904c
-// name:      GUIClearAllPlayersGroupDataViewerSelection
-// signature: DWS-native: procedure GUIClearAllPlayersGroupDataViewerSelection
-// body_size: 25
-// callers (0): (none)
-// callees (3): FUN_005d84a8, FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIClearAllPlayersGroupDataViewerSelection  @0067904c  body=25  c=0/3 ---
+//   callees: FUN_005d84a8, FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIClearAllPlayersGroupDataViewerSelection */
@@ -40,14 +34,8 @@ void __stdcall GUIClearAllPlayersGroupDataViewerSelection(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067bb9c
-// name:      GUIClearDataViewerZones
-// signature: DWS-native: procedure GUIClearDataViewerZones
-// body_size: 31
-// callers (0): (none)
-// callees (3): FUN_00425d38, FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIClearDataViewerZones  @0067bb9c  body=31  c=0/3 ---
+//   callees: FUN_00425d38, FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIClearDataViewerZones */
@@ -64,14 +52,8 @@ void __stdcall GUIClearDataViewerZones(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067c9ec
-// name:      GUIClearDelayStates
-// signature: DWS-native: procedure GUIClearDelayStates
-// body_size: 19
-// callers (0): (none)
-// callees (3): FUN_00710248, FUN_00770dd0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIClearDelayStates  @0067c9ec  body=19  c=0/3 ---
+//   callees: FUN_00710248, FUN_00770dd0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIClearDelayStates */
@@ -88,14 +70,8 @@ void __stdcall GUIClearDelayStates(void)
 }
 
 
-// ====================================================================== //
-// addr:      00674194
-// name:      GUIClearElements
-// signature: DWS-native: procedure GUIClearElements()
-// body_size: 19
-// callers (0): (none)
-// callees (3): FUN_00710248, FUN_0076fd10, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIClearElements  @00674194  body=19  c=0/3 ---
+//   callees: FUN_00710248, FUN_0076fd10, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIClearElements() */
@@ -112,14 +88,8 @@ void __stdcall GUIClearElements(void)
 }
 
 
-// ====================================================================== //
-// addr:      00678ef4
-// name:      GUIClearGroupDataViewer
-// signature: DWS-native: procedure GUIClearGroupDataViewer()
-// body_size: 31
-// callers (0): (none)
-// callees (3): FUN_00425d38, FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIClearGroupDataViewer  @00678ef4  body=31  c=0/3 ---
+//   callees: FUN_00425d38, FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIClearGroupDataViewer() */
@@ -136,14 +106,8 @@ void __stdcall GUIClearGroupDataViewer(void)
 }
 
 
-// ====================================================================== //
-// addr:      00679068
-// name:      GUIClearGroupDataViewerCurrentSelection
-// signature: DWS-native: procedure GUIClearGroupDataViewerCurrentSelection
-// body_size: 59
-// callers (0): (none)
-// callees (3): FUN_005d89b8, FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIClearGroupDataViewerCurrentSelection  @00679068  body=59  c=0/3 ---
+//   callees: FUN_005d89b8, FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIClearGroupDataViewerCurrentSelection */
@@ -164,14 +128,8 @@ void __stdcall GUIClearGroupDataViewerCurrentSelection(void)
 }
 
 
-// ====================================================================== //
-// addr:      00678ed4
-// name:      GUIClearGroupDataViewerFixed
-// signature: DWS-native: procedure GUIClearGroupDataViewerFixed
-// body_size: 31
-// callers (0): (none)
-// callees (3): FUN_00425d38, FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIClearGroupDataViewerFixed  @00678ed4  body=31  c=0/3 ---
+//   callees: FUN_00425d38, FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIClearGroupDataViewerFixed */
@@ -188,14 +146,8 @@ void __stdcall GUIClearGroupDataViewerFixed(void)
 }
 
 
-// ====================================================================== //
-// addr:      00678ff8
-// name:      GUIClearGroupDataViewerZones
-// signature: DWS-native: procedure GUIClearGroupDataViewerZones
-// body_size: 31
-// callers (0): (none)
-// callees (3): FUN_00425d38, FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIClearGroupDataViewerZones  @00678ff8  body=31  c=0/3 ---
+//   callees: FUN_00425d38, FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIClearGroupDataViewerZones */
@@ -212,14 +164,8 @@ void __stdcall GUIClearGroupDataViewerZones(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067b8fc
-// name:      GUIClearPlayerDataViewerZones
-// signature: DWS-native: procedure GUIClearPlayerDataViewerZones
-// body_size: 31
-// callers (0): (none)
-// callees (3): FUN_00425d38, FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIClearPlayerDataViewerZones  @0067b8fc  body=31  c=0/3 ---
+//   callees: FUN_00425d38, FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIClearPlayerDataViewerZones */

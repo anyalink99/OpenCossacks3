@@ -4,89 +4,83 @@
 // =============================================================== //
 //
 // Table of contents:
-//   AddEditorControl                                             @ 005fb29c  body=32, callers=0
-//   AddEditorControlValue                                        @ 005fb2d4  body=24, callers=0
-//   AddEditorFormInput                                           @ 005fb194  body=27, callers=0
-//   EditorBrushAddTargetObject                                   @ 005fb828  body=31, callers=0
-//   EditorBrushClearTargetObjects                                @ 005fb810  body=22, callers=0
-//   EditorBrushGetMode                                           @ 005fb688  body=24, callers=0
-//   EditorBrushGetShowBoundingBox                                @ 005fb750  body=23, callers=0
-//   EditorBrushGetShowCustAABBinSP                               @ 005fb788  body=23, callers=0
-//   EditorBrushGetShowGroupTransform                             @ 005fb6e0  body=23, callers=0
-//   EditorBrushGetShowTerrainBrush                               @ 005fb7c0  body=23, callers=0
-//   EditorBrushGetShowTrackPoints                                @ 005fb7f8  body=23, callers=0
-//   EditorBrushGetShowWorldTransform                             @ 005fb718  body=23, callers=0
-//   EditorBrushGetVisible                                        @ 005fb654  body=20, callers=0
-//   EditorBrushIndexOfTargetObject                               @ 005fb868  body=31, callers=0
-//   EditorBrushRemoveTargetObject                                @ 005fb848  body=31, callers=0
-//   EditorBrushSetMode                                           @ 005fb6a0  body=32, callers=0
-//   EditorBrushSetShowBoundingBox                                @ 005fb730  body=32, callers=0
-//   EditorBrushSetShowCustAABBinSP                               @ 005fb768  body=32, callers=0
-//   EditorBrushSetShowGroupTransform                             @ 005fb6c0  body=32, callers=0
-//   EditorBrushSetShowTerrainBrush                               @ 005fb7a0  body=32, callers=0
-//   EditorBrushSetShowTrackPoints                                @ 005fb7d8  body=32, callers=0
-//   EditorBrushSetShowWorldTransform                             @ 005fb6f8  body=32, callers=0
-//   EditorBrushSetVisible                                        @ 005fb668  body=31, callers=0
-//   EditorExecuteMenu                                            @ 005fad04  body=9, callers=0
-//   EditorExecuteShortCut                                        @ 005faf68  body=532, callers=0
-//   EditorFormClear                                              @ 005fb1b0  body=45, callers=0
-//   EditorFormExecute                                            @ 005fb25c  body=11, callers=0
-//   EditorGetCaptureMode                                         @ 005fb384  body=1, callers=0
-//   EditorGetWorldViewerCollisionColor                           @ 005fb4d4  body=127, callers=0
-//   EditorGetWorldViewerCollisionOffset                          @ 005fb444  body=34, callers=0
-//   EditorGetWorldViewerCollisionVisible                         @ 005fb3c4  body=26, callers=0
-//   EditorGetWorldViewerTopologyColor                            @ 005fb594  body=127, callers=0
-//   EditorGetWorldViewerTopologyOffset                           @ 005fb48c  body=34, callers=0
-//   EditorGetWorldViewerTopologyVisible                          @ 005fb404  body=26, callers=0
-//   EditorGetWorldViewerVisible                                  @ 005fb388  body=23, callers=0
-//   EditorKeyboardType                                           @ 005faf54  body=17, callers=0
-//   EditorLoadMap                                                @ 005fad10  body=7, callers=0
-//   EditorMouseMove                                              @ 005fade0  body=29, callers=0
-//   EditorMousePress                                             @ 005fae00  body=337, callers=0
-//   EditorPlayerArmiesExportToFile                               @ 005fada8  body=40, callers=0
-//   EditorPlayerArmiesImportFromFile                             @ 005fad80  body=40, callers=0
-//   EditorPlayerExportToFile                                     @ 005fad58  body=37, callers=0
-//   EditorPlayerImportFromFile                                   @ 005fad24  body=50, callers=0
-//   EditorProfManagerCreateProfiler                              @ 005fb324  body=20, callers=0
-//   EditorProfManagerDestroyProfiler                             @ 005fb338  body=25, callers=0
-//   EditorProfManagerGetProfilerHandleByName                     @ 005fb310  body=20, callers=0
-//   EditorProfManagerShowReport                                  @ 005fb304  body=11, callers=0
-//   EditorProfManagerStart                                       @ 005fb2ec  body=11, callers=0
-//   EditorProfManagerStop                                        @ 005fb2f8  body=11, callers=0
-//   EditorProfilerBegin                                          @ 005fb354  body=19, callers=0
-//   EditorProfilerEnd                                            @ 005fb368  body=19, callers=0
-//   EditorRegisterMenu                                           @ 005fadd0  body=7, callers=0
-//   EditorSaveMap                                                @ 005fad18  body=1, callers=0
-//   EditorSaveMapAs                                              @ 005fad1c  body=7, callers=0
-//   EditorSetWindowSize                                          @ 005fb888  body=7, callers=0
-//   EditorSetWorldViewerCollisionColor                           @ 005fb554  body=61, callers=0
-//   EditorSetWorldViewerCollisionOffset                          @ 005fb468  body=34, callers=0
-//   EditorSetWorldViewerCollisionVisible                         @ 005fb3e0  body=35, callers=0
-//   EditorSetWorldViewerTopologyColor                            @ 005fb614  body=61, callers=0
-//   EditorSetWorldViewerTopologyOffset                           @ 005fb4b0  body=34, callers=0
-//   EditorSetWorldViewerTopologyVisible                          @ 005fb420  body=35, callers=0
-//   EditorSetWorldViewerVisible                                  @ 005fb3a0  body=34, callers=0
-//   EditorShowMessage                                            @ 005fb18c  body=7, callers=0
-//   EditorStartCapture                                           @ 005fb37c  body=1, callers=0
-//   EditorStopCapture                                            @ 005fb380  body=1, callers=0
-//   EditorUnRegisterMenu                                         @ 005fadd8  body=7, callers=0
-//   GetEditorFormValue                                           @ 005fb268  body=23, callers=0
-//   IsEditor                                                     @ 006b467c  body=3, callers=0
-//   IsEditorAIX                                                  @ 006b4684  body=3, callers=0
-//   SetEditorControlValue                                        @ 005fb2bc  body=24, callers=0
-//   SetEditorCurrentControl                                      @ 005fb280  body=25, callers=0
-//   SetEditorFormButtonNames                                     @ 005fb1fc  body=95, callers=1
+//   AddEditorControl                                             @ 005fb29c  body=32, c=0/2
+//   AddEditorControlValue                                        @ 005fb2d4  body=24, c=0/2
+//   AddEditorFormInput                                           @ 005fb194  body=27, c=0/2
+//   EditorBrushAddTargetObject                                   @ 005fb828  body=31, c=0/3
+//   EditorBrushClearTargetObjects                                @ 005fb810  body=22, c=0/3
+//   EditorBrushGetMode                                           @ 005fb688  body=24, c=0/2
+//   EditorBrushGetShowBoundingBox                                @ 005fb750  body=23, c=0/2
+//   EditorBrushGetShowCustAABBinSP                               @ 005fb788  body=23, c=0/2
+//   EditorBrushGetShowGroupTransform                             @ 005fb6e0  body=23, c=0/2
+//   EditorBrushGetShowTerrainBrush                               @ 005fb7c0  body=23, c=0/2
+//   EditorBrushGetShowTrackPoints                                @ 005fb7f8  body=23, c=0/2
+//   EditorBrushGetShowWorldTransform                             @ 005fb718  body=23, c=0/2
+//   EditorBrushGetVisible                                        @ 005fb654  body=20, c=0/2
+//   EditorBrushIndexOfTargetObject                               @ 005fb868  body=31, c=0/3
+//   EditorBrushRemoveTargetObject                                @ 005fb848  body=31, c=0/3
+//   EditorBrushSetMode                                           @ 005fb6a0  body=32, c=0/2
+//   EditorBrushSetShowBoundingBox                                @ 005fb730  body=32, c=0/2
+//   EditorBrushSetShowCustAABBinSP                               @ 005fb768  body=32, c=0/2
+//   EditorBrushSetShowGroupTransform                             @ 005fb6c0  body=32, c=0/2
+//   EditorBrushSetShowTerrainBrush                               @ 005fb7a0  body=32, c=0/2
+//   EditorBrushSetShowTrackPoints                                @ 005fb7d8  body=32, c=0/2
+//   EditorBrushSetShowWorldTransform                             @ 005fb6f8  body=32, c=0/2
+//   EditorBrushSetVisible                                        @ 005fb668  body=31, c=0/2
+//   EditorExecuteMenu                                            @ 005fad04  body=9, c=0/0
+//   EditorExecuteShortCut                                        @ 005faf68  body=532, c=0/6
+//   EditorFormClear                                              @ 005fb1b0  body=45, c=0/4
+//   EditorFormExecute                                            @ 005fb25c  body=11, c=0/2
+//   EditorGetCaptureMode                                         @ 005fb384  body=1, c=0/0
+//   EditorGetWorldViewerCollisionColor                           @ 005fb4d4  body=127, c=0/2
+//   EditorGetWorldViewerCollisionOffset                          @ 005fb444  body=34, c=0/2
+//   EditorGetWorldViewerCollisionVisible                         @ 005fb3c4  body=26, c=0/2
+//   EditorGetWorldViewerTopologyColor                            @ 005fb594  body=127, c=0/2
+//   EditorGetWorldViewerTopologyOffset                           @ 005fb48c  body=34, c=0/2
+//   EditorGetWorldViewerTopologyVisible                          @ 005fb404  body=26, c=0/2
+//   EditorGetWorldViewerVisible                                  @ 005fb388  body=23, c=0/2
+//   EditorKeyboardType                                           @ 005faf54  body=17, c=0/1
+//   EditorLoadMap                                                @ 005fad10  body=7, c=0/0
+//   EditorMouseMove                                              @ 005fade0  body=29, c=0/1
+//   EditorMousePress                                             @ 005fae00  body=337, c=0/5
+//   EditorPlayerArmiesExportToFile                               @ 005fada8  body=40, c=0/4
+//   EditorPlayerArmiesImportFromFile                             @ 005fad80  body=40, c=0/4
+//   EditorPlayerExportToFile                                     @ 005fad58  body=37, c=0/4
+//   EditorPlayerImportFromFile                                   @ 005fad24  body=50, c=0/5
+//   EditorProfManagerCreateProfiler                              @ 005fb324  body=20, c=0/2
+//   EditorProfManagerDestroyProfiler                             @ 005fb338  body=25, c=0/3
+//   EditorProfManagerGetProfilerHandleByName                     @ 005fb310  body=20, c=0/2
+//   EditorProfManagerShowReport                                  @ 005fb304  body=11, c=0/2
+//   EditorProfManagerStart                                       @ 005fb2ec  body=11, c=0/2
+//   EditorProfManagerStop                                        @ 005fb2f8  body=11, c=0/2
+//   EditorProfilerBegin                                          @ 005fb354  body=19, c=0/1
+//   EditorProfilerEnd                                            @ 005fb368  body=19, c=0/1
+//   EditorRegisterMenu                                           @ 005fadd0  body=7, c=0/0
+//   EditorSaveMap                                                @ 005fad18  body=1, c=0/0
+//   EditorSaveMapAs                                              @ 005fad1c  body=7, c=0/0
+//   EditorSetWindowSize                                          @ 005fb888  body=7, c=0/0
+//   EditorSetWorldViewerCollisionColor                           @ 005fb554  body=61, c=0/4
+//   EditorSetWorldViewerCollisionOffset                          @ 005fb468  body=34, c=0/3
+//   EditorSetWorldViewerCollisionVisible                         @ 005fb3e0  body=35, c=0/2
+//   EditorSetWorldViewerTopologyColor                            @ 005fb614  body=61, c=0/4
+//   EditorSetWorldViewerTopologyOffset                           @ 005fb4b0  body=34, c=0/3
+//   EditorSetWorldViewerTopologyVisible                          @ 005fb420  body=35, c=0/2
+//   EditorSetWorldViewerVisible                                  @ 005fb3a0  body=34, c=0/2
+//   EditorShowMessage                                            @ 005fb18c  body=7, c=0/0
+//   EditorStartCapture                                           @ 005fb37c  body=1, c=0/0
+//   EditorStopCapture                                            @ 005fb380  body=1, c=0/0
+//   EditorUnRegisterMenu                                         @ 005fadd8  body=7, c=0/0
+//   GetEditorFormValue                                           @ 005fb268  body=23, c=0/2
+//   IsEditor                                                     @ 006b467c  body=3, c=0/0
+//   IsEditorAIX                                                  @ 006b4684  body=3, c=0/0
+//   SetEditorControlValue                                        @ 005fb2bc  body=24, c=0/2
+//   SetEditorCurrentControl                                      @ 005fb280  body=25, c=0/2
+//   SetEditorFormButtonNames                                     @ 005fb1fc  body=95, c=1/3
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      005fb29c
-// name:      AddEditorControl
-// signature: DWS-native: function AddEditorControl(const skey: String; const slabel: String; const sclass: String): Boolean
-// body_size: 32
-// callers (0): (none)
-// callees (2): FUN_005fa86c, FUN_005face0
-// ====================================================================== //
+// --- AddEditorControl  @005fb29c  body=32  c=0/2 ---
+//   callees: FUN_005fa86c, FUN_005face0
 
 
 /* DWS-native: function AddEditorControl(const skey: String; const slabel: String; const sclass:
@@ -104,14 +98,8 @@ bool __stdcall AddEditorControl(char *skey,char *slabel,char *sclass)
 }
 
 
-// ====================================================================== //
-// addr:      005fb2d4
-// name:      AddEditorControlValue
-// signature: DWS-native: function AddEditorControlValue(const svalue: String): Boolean
-// body_size: 24
-// callers (0): (none)
-// callees (2): FUN_005fab9c, FUN_005face0
-// ====================================================================== //
+// --- AddEditorControlValue  @005fb2d4  body=24  c=0/2 ---
+//   callees: FUN_005fab9c, FUN_005face0
 
 
 /* DWS-native: function AddEditorControlValue(const svalue: String): Boolean */
@@ -125,14 +113,8 @@ bool __stdcall AddEditorControlValue(char *svalue)
 }
 
 
-// ====================================================================== //
-// addr:      005fb194
-// name:      AddEditorFormInput
-// signature: DWS-native: procedure AddEditorFormInput(const skey: String; const slabel: String; const sdefault: String)
-// body_size: 27
-// callers (0): (none)
-// callees (2): FUN_005fa5d8, FUN_005face0
-// ====================================================================== //
+// --- AddEditorFormInput  @005fb194  body=27  c=0/2 ---
+//   callees: FUN_005fa5d8, FUN_005face0
 
 
 /* DWS-native: procedure AddEditorFormInput(const skey: String; const slabel: String; const
@@ -149,14 +131,8 @@ void __stdcall AddEditorFormInput(char *skey,char *slabel,char *sdefault)
 }
 
 
-// ====================================================================== //
-// addr:      005fb828
-// name:      EditorBrushAddTargetObject
-// signature: DWS-native: procedure EditorBrushAddTargetObject(const hnd: Integer)
-// body_size: 31
-// callers (0): (none)
-// callees (3): FUN_0073e6c4, FUN_00743da8, GetDMScriptRoot
-// ====================================================================== //
+// --- EditorBrushAddTargetObject  @005fb828  body=31  c=0/3 ---
+//   callees: FUN_0073e6c4, FUN_00743da8, GetDMScriptRoot
 
 
 /* DWS-native: procedure EditorBrushAddTargetObject(const hnd: Integer) */
@@ -174,14 +150,8 @@ void __stdcall EditorBrushAddTargetObject(int hnd)
 }
 
 
-// ====================================================================== //
-// addr:      005fb810
-// name:      EditorBrushClearTargetObjects
-// signature: DWS-native: procedure EditorBrushClearTargetObjects
-// body_size: 22
-// callers (0): (none)
-// callees (3): FUN_0073e6c4, FUN_00743d9c, GetDMScriptRoot
-// ====================================================================== //
+// --- EditorBrushClearTargetObjects  @005fb810  body=22  c=0/3 ---
+//   callees: FUN_0073e6c4, FUN_00743d9c, GetDMScriptRoot
 
 
 /* DWS-native: procedure EditorBrushClearTargetObjects */
@@ -198,14 +168,8 @@ void __stdcall EditorBrushClearTargetObjects(void)
 }
 
 
-// ====================================================================== //
-// addr:      005fb688
-// name:      EditorBrushGetMode
-// signature: DWS-native: function EditorBrushGetMode: Integer
-// body_size: 24
-// callers (0): (none)
-// callees (2): FUN_0073e6c4, GetDMScriptRoot
-// ====================================================================== //
+// --- EditorBrushGetMode  @005fb688  body=24  c=0/2 ---
+//   callees: FUN_0073e6c4, GetDMScriptRoot
 
 
 /* DWS-native: function EditorBrushGetMode: Integer */
@@ -221,14 +185,8 @@ int __stdcall EditorBrushGetMode(void)
 }
 
 
-// ====================================================================== //
-// addr:      005fb750
-// name:      EditorBrushGetShowBoundingBox
-// signature: DWS-native: function EditorBrushGetShowBoundingBox: Boolean
-// body_size: 23
-// callers (0): (none)
-// callees (2): FUN_0073e6c4, GetDMScriptRoot
-// ====================================================================== //
+// --- EditorBrushGetShowBoundingBox  @005fb750  body=23  c=0/2 ---
+//   callees: FUN_0073e6c4, GetDMScriptRoot
 
 
 /* DWS-native: function EditorBrushGetShowBoundingBox: Boolean */
@@ -244,14 +202,8 @@ bool __stdcall EditorBrushGetShowBoundingBox(void)
 }
 
 
-// ====================================================================== //
-// addr:      005fb788
-// name:      EditorBrushGetShowCustAABBinSP
-// signature: DWS-native: function EditorBrushGetShowCustAABBinSP: Boolean
-// body_size: 23
-// callers (0): (none)
-// callees (2): FUN_0073e6c4, GetDMScriptRoot
-// ====================================================================== //
+// --- EditorBrushGetShowCustAABBinSP  @005fb788  body=23  c=0/2 ---
+//   callees: FUN_0073e6c4, GetDMScriptRoot
 
 
 /* DWS-native: function EditorBrushGetShowCustAABBinSP: Boolean */
@@ -267,14 +219,8 @@ bool __stdcall EditorBrushGetShowCustAABBinSP(void)
 }
 
 
-// ====================================================================== //
-// addr:      005fb6e0
-// name:      EditorBrushGetShowGroupTransform
-// signature: DWS-native: function EditorBrushGetShowGroupTransform: Boolean
-// body_size: 23
-// callers (0): (none)
-// callees (2): FUN_0073e6c4, GetDMScriptRoot
-// ====================================================================== //
+// --- EditorBrushGetShowGroupTransform  @005fb6e0  body=23  c=0/2 ---
+//   callees: FUN_0073e6c4, GetDMScriptRoot
 
 
 /* DWS-native: function EditorBrushGetShowGroupTransform: Boolean */
@@ -290,14 +236,8 @@ bool __stdcall EditorBrushGetShowGroupTransform(void)
 }
 
 
-// ====================================================================== //
-// addr:      005fb7c0
-// name:      EditorBrushGetShowTerrainBrush
-// signature: DWS-native: function EditorBrushGetShowTerrainBrush: Boolean
-// body_size: 23
-// callers (0): (none)
-// callees (2): FUN_0073e6c4, GetDMScriptRoot
-// ====================================================================== //
+// --- EditorBrushGetShowTerrainBrush  @005fb7c0  body=23  c=0/2 ---
+//   callees: FUN_0073e6c4, GetDMScriptRoot
 
 
 /* DWS-native: function EditorBrushGetShowTerrainBrush: Boolean */
@@ -313,14 +253,8 @@ bool __stdcall EditorBrushGetShowTerrainBrush(void)
 }
 
 
-// ====================================================================== //
-// addr:      005fb7f8
-// name:      EditorBrushGetShowTrackPoints
-// signature: DWS-native: function EditorBrushGetShowTrackPoints: Boolean
-// body_size: 23
-// callers (0): (none)
-// callees (2): FUN_0073e6c4, GetDMScriptRoot
-// ====================================================================== //
+// --- EditorBrushGetShowTrackPoints  @005fb7f8  body=23  c=0/2 ---
+//   callees: FUN_0073e6c4, GetDMScriptRoot
 
 
 /* DWS-native: function EditorBrushGetShowTrackPoints: Boolean */
@@ -336,14 +270,8 @@ bool __stdcall EditorBrushGetShowTrackPoints(void)
 }
 
 
-// ====================================================================== //
-// addr:      005fb718
-// name:      EditorBrushGetShowWorldTransform
-// signature: DWS-native: function EditorBrushGetShowWorldTransform: Boolean
-// body_size: 23
-// callers (0): (none)
-// callees (2): FUN_0073e6c4, GetDMScriptRoot
-// ====================================================================== //
+// --- EditorBrushGetShowWorldTransform  @005fb718  body=23  c=0/2 ---
+//   callees: FUN_0073e6c4, GetDMScriptRoot
 
 
 /* DWS-native: function EditorBrushGetShowWorldTransform: Boolean */
@@ -359,14 +287,8 @@ bool __stdcall EditorBrushGetShowWorldTransform(void)
 }
 
 
-// ====================================================================== //
-// addr:      005fb654
-// name:      EditorBrushGetVisible
-// signature: DWS-native: function EditorBrushGetVisible: Boolean
-// body_size: 20
-// callers (0): (none)
-// callees (2): FUN_0073e6c4, GetDMScriptRoot
-// ====================================================================== //
+// --- EditorBrushGetVisible  @005fb654  body=20  c=0/2 ---
+//   callees: FUN_0073e6c4, GetDMScriptRoot
 
 
 /* DWS-native: function EditorBrushGetVisible: Boolean */
@@ -382,14 +304,8 @@ bool __stdcall EditorBrushGetVisible(void)
 }
 
 
-// ====================================================================== //
-// addr:      005fb868
-// name:      EditorBrushIndexOfTargetObject
-// signature: DWS-native: function EditorBrushIndexOfTargetObject(const hnd: Integer): Integer
-// body_size: 31
-// callers (0): (none)
-// callees (3): FUN_0073e6c4, FUN_00743de8, GetDMScriptRoot
-// ====================================================================== //
+// --- EditorBrushIndexOfTargetObject  @005fb868  body=31  c=0/3 ---
+//   callees: FUN_0073e6c4, FUN_00743de8, GetDMScriptRoot
 
 
 /* DWS-native: function EditorBrushIndexOfTargetObject(const hnd: Integer): Integer */
@@ -407,14 +323,8 @@ int __stdcall EditorBrushIndexOfTargetObject(int hnd)
 }
 
 
-// ====================================================================== //
-// addr:      005fb848
-// name:      EditorBrushRemoveTargetObject
-// signature: DWS-native: procedure EditorBrushRemoveTargetObject(const hnd: Integer)
-// body_size: 31
-// callers (0): (none)
-// callees (3): FUN_0073e6c4, FUN_00743e6c, GetDMScriptRoot
-// ====================================================================== //
+// --- EditorBrushRemoveTargetObject  @005fb848  body=31  c=0/3 ---
+//   callees: FUN_0073e6c4, FUN_00743e6c, GetDMScriptRoot
 
 
 /* DWS-native: procedure EditorBrushRemoveTargetObject(const hnd: Integer) */
@@ -432,14 +342,8 @@ void __stdcall EditorBrushRemoveTargetObject(int hnd)
 }
 
 
-// ====================================================================== //
-// addr:      005fb6a0
-// name:      EditorBrushSetMode
-// signature: DWS-native: procedure EditorBrushSetMode(const val: Integer)
-// body_size: 32
-// callers (0): (none)
-// callees (2): FUN_0073e6c4, GetDMScriptRoot
-// ====================================================================== //
+// --- EditorBrushSetMode  @005fb6a0  body=32  c=0/2 ---
+//   callees: FUN_0073e6c4, GetDMScriptRoot
 
 
 /* DWS-native: procedure EditorBrushSetMode(const val: Integer) */
@@ -456,14 +360,8 @@ void __stdcall EditorBrushSetMode(int val)
 }
 
 
-// ====================================================================== //
-// addr:      005fb730
-// name:      EditorBrushSetShowBoundingBox
-// signature: DWS-native: procedure EditorBrushSetShowBoundingBox(const val: Boolean)
-// body_size: 32
-// callers (0): (none)
-// callees (2): FUN_0073e6c4, GetDMScriptRoot
-// ====================================================================== //
+// --- EditorBrushSetShowBoundingBox  @005fb730  body=32  c=0/2 ---
+//   callees: FUN_0073e6c4, GetDMScriptRoot
 
 
 /* DWS-native: procedure EditorBrushSetShowBoundingBox(const val: Boolean) */
@@ -480,14 +378,8 @@ void __stdcall EditorBrushSetShowBoundingBox(bool val)
 }
 
 
-// ====================================================================== //
-// addr:      005fb768
-// name:      EditorBrushSetShowCustAABBinSP
-// signature: DWS-native: procedure EditorBrushSetShowCustAABBinSP(const val: Boolean)
-// body_size: 32
-// callers (0): (none)
-// callees (2): FUN_0073e6c4, GetDMScriptRoot
-// ====================================================================== //
+// --- EditorBrushSetShowCustAABBinSP  @005fb768  body=32  c=0/2 ---
+//   callees: FUN_0073e6c4, GetDMScriptRoot
 
 
 /* DWS-native: procedure EditorBrushSetShowCustAABBinSP(const val: Boolean) */
@@ -504,14 +396,8 @@ void __stdcall EditorBrushSetShowCustAABBinSP(bool val)
 }
 
 
-// ====================================================================== //
-// addr:      005fb6c0
-// name:      EditorBrushSetShowGroupTransform
-// signature: DWS-native: procedure EditorBrushSetShowGroupTransform(const val: Boolean)
-// body_size: 32
-// callers (0): (none)
-// callees (2): FUN_0073e6c4, GetDMScriptRoot
-// ====================================================================== //
+// --- EditorBrushSetShowGroupTransform  @005fb6c0  body=32  c=0/2 ---
+//   callees: FUN_0073e6c4, GetDMScriptRoot
 
 
 /* DWS-native: procedure EditorBrushSetShowGroupTransform(const val: Boolean) */
@@ -528,14 +414,8 @@ void __stdcall EditorBrushSetShowGroupTransform(bool val)
 }
 
 
-// ====================================================================== //
-// addr:      005fb7a0
-// name:      EditorBrushSetShowTerrainBrush
-// signature: DWS-native: procedure EditorBrushSetShowTerrainBrush(const val: Boolean)
-// body_size: 32
-// callers (0): (none)
-// callees (2): FUN_0073e6c4, GetDMScriptRoot
-// ====================================================================== //
+// --- EditorBrushSetShowTerrainBrush  @005fb7a0  body=32  c=0/2 ---
+//   callees: FUN_0073e6c4, GetDMScriptRoot
 
 
 /* DWS-native: procedure EditorBrushSetShowTerrainBrush(const val: Boolean) */
@@ -552,14 +432,8 @@ void __stdcall EditorBrushSetShowTerrainBrush(bool val)
 }
 
 
-// ====================================================================== //
-// addr:      005fb7d8
-// name:      EditorBrushSetShowTrackPoints
-// signature: DWS-native: procedure EditorBrushSetShowTrackPoints(const val: Boolean)
-// body_size: 32
-// callers (0): (none)
-// callees (2): FUN_0073e6c4, GetDMScriptRoot
-// ====================================================================== //
+// --- EditorBrushSetShowTrackPoints  @005fb7d8  body=32  c=0/2 ---
+//   callees: FUN_0073e6c4, GetDMScriptRoot
 
 
 /* DWS-native: procedure EditorBrushSetShowTrackPoints(const val: Boolean) */
@@ -576,14 +450,8 @@ void __stdcall EditorBrushSetShowTrackPoints(bool val)
 }
 
 
-// ====================================================================== //
-// addr:      005fb6f8
-// name:      EditorBrushSetShowWorldTransform
-// signature: DWS-native: procedure EditorBrushSetShowWorldTransform(const val: Boolean)
-// body_size: 32
-// callers (0): (none)
-// callees (2): FUN_0073e6c4, GetDMScriptRoot
-// ====================================================================== //
+// --- EditorBrushSetShowWorldTransform  @005fb6f8  body=32  c=0/2 ---
+//   callees: FUN_0073e6c4, GetDMScriptRoot
 
 
 /* DWS-native: procedure EditorBrushSetShowWorldTransform(const val: Boolean) */
@@ -600,14 +468,8 @@ void __stdcall EditorBrushSetShowWorldTransform(bool val)
 }
 
 
-// ====================================================================== //
-// addr:      005fb668
-// name:      EditorBrushSetVisible
-// signature: DWS-native: procedure EditorBrushSetVisible(const val: Boolean)
-// body_size: 31
-// callers (0): (none)
-// callees (2): FUN_0073e6c4, GetDMScriptRoot
-// ====================================================================== //
+// --- EditorBrushSetVisible  @005fb668  body=31  c=0/2 ---
+//   callees: FUN_0073e6c4, GetDMScriptRoot
 
 
 /* DWS-native: procedure EditorBrushSetVisible(const val: Boolean) */
@@ -625,14 +487,7 @@ void __stdcall EditorBrushSetVisible(bool val)
 }
 
 
-// ====================================================================== //
-// addr:      005fad04
-// name:      EditorExecuteMenu
-// signature: DWS-native: function EditorExecuteMenu(const smenu: String):Boolean
-// body_size: 9
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- EditorExecuteMenu  @005fad04  body=9  c=0/0 ---
 
 
 /* DWS-native: function EditorExecuteMenu(const smenu: String):Boolean */
@@ -644,14 +499,8 @@ bool __stdcall EditorExecuteMenu(char *smenu)
 }
 
 
-// ====================================================================== //
-// addr:      005faf68
-// name:      EditorExecuteShortCut
-// signature: DWS-native: procedure EditorExecuteShortCut(const sshortcut: String)
-// body_size: 532
-// callers (0): (none)
-// callees (6): FUN_00405400, FUN_004055e8, FUN_005a2340, FUN_005a261c, MapVirtualKeyA, keybd_event
-// ====================================================================== //
+// --- EditorExecuteShortCut  @005faf68  body=532  c=0/6 ---
+//   callees: FUN_00405400, FUN_004055e8, FUN_005a2340, FUN_005a261c, MapVirtualKeyA, keybd_event
 
 
 /* DWS-native: procedure EditorExecuteShortCut(const sshortcut: String) */
@@ -772,14 +621,8 @@ void __stdcall EditorExecuteShortCut(char *sshortcut)
 }
 
 
-// ====================================================================== //
-// addr:      005fb1b0
-// name:      EditorFormClear
-// signature: DWS-native: procedure EditorFormClear(const scaption: String)
-// body_size: 45
-// callers (0): (none)
-// callees (4): FUN_0048bb64, FUN_005fa69c, FUN_005face0, SetEditorFormButtonNames
-// ====================================================================== //
+// --- EditorFormClear  @005fb1b0  body=45  c=0/4 ---
+//   callees: FUN_0048bb64, FUN_005fa69c, FUN_005face0, SetEditorFormButtonNames
 
 
 /* DWS-native: procedure EditorFormClear(const scaption: String) */
@@ -798,14 +641,8 @@ void __stdcall EditorFormClear(char *scaption)
 }
 
 
-// ====================================================================== //
-// addr:      005fb25c
-// name:      EditorFormExecute
-// signature: DWS-native: function EditorFormExecute: Boolean
-// body_size: 11
-// callers (0): (none)
-// callees (2): FUN_005fa6c8, FUN_005face0
-// ====================================================================== //
+// --- EditorFormExecute  @005fb25c  body=11  c=0/2 ---
+//   callees: FUN_005fa6c8, FUN_005face0
 
 
 /* DWS-native: function EditorFormExecute: Boolean */
@@ -821,14 +658,7 @@ bool __stdcall EditorFormExecute(void)
 }
 
 
-// ====================================================================== //
-// addr:      005fb384
-// name:      EditorGetCaptureMode
-// signature: DWS-native: function EditorGetCaptureMode : Integer
-// body_size: 1
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- EditorGetCaptureMode  @005fb384  body=1  c=0/0 ---
 
 
 /* DWS-native: function EditorGetCaptureMode : Integer */
@@ -842,14 +672,8 @@ int __stdcall EditorGetCaptureMode(void)
 }
 
 
-// ====================================================================== //
-// addr:      005fb4d4
-// name:      EditorGetWorldViewerCollisionColor
-// signature: DWS-native: procedure EditorGetWorldViewerCollisionColor(var r, g, b, a: Float)
-// body_size: 127
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- EditorGetWorldViewerCollisionColor  @005fb4d4  body=127  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure EditorGetWorldViewerCollisionColor(var r, g, b, a: Float) */
@@ -875,14 +699,8 @@ void __stdcall EditorGetWorldViewerCollisionColor(float *r,float g,float b,float
 }
 
 
-// ====================================================================== //
-// addr:      005fb444
-// name:      EditorGetWorldViewerCollisionOffset
-// signature: DWS-native: function EditorGetWorldViewerCollisionOffset: Float
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- EditorGetWorldViewerCollisionOffset  @005fb444  body=34  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: function EditorGetWorldViewerCollisionOffset: Float */
@@ -898,14 +716,8 @@ float __stdcall EditorGetWorldViewerCollisionOffset(void)
 }
 
 
-// ====================================================================== //
-// addr:      005fb3c4
-// name:      EditorGetWorldViewerCollisionVisible
-// signature: DWS-native: function EditorGetWorldViewerCollisionVisible: Boolean
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- EditorGetWorldViewerCollisionVisible  @005fb3c4  body=26  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: function EditorGetWorldViewerCollisionVisible: Boolean */
@@ -921,14 +733,8 @@ bool __stdcall EditorGetWorldViewerCollisionVisible(void)
 }
 
 
-// ====================================================================== //
-// addr:      005fb594
-// name:      EditorGetWorldViewerTopologyColor
-// signature: DWS-native: procedure EditorGetWorldViewerTopologyColor(var r, g, b, a: Float)
-// body_size: 127
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- EditorGetWorldViewerTopologyColor  @005fb594  body=127  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure EditorGetWorldViewerTopologyColor(var r, g, b, a: Float) */
@@ -954,14 +760,8 @@ void __stdcall EditorGetWorldViewerTopologyColor(float *r,float g,float b,float 
 }
 
 
-// ====================================================================== //
-// addr:      005fb48c
-// name:      EditorGetWorldViewerTopologyOffset
-// signature: DWS-native: function EditorGetWorldViewerTopologyOffset: Float
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- EditorGetWorldViewerTopologyOffset  @005fb48c  body=34  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: function EditorGetWorldViewerTopologyOffset: Float */
@@ -977,14 +777,8 @@ float __stdcall EditorGetWorldViewerTopologyOffset(void)
 }
 
 
-// ====================================================================== //
-// addr:      005fb404
-// name:      EditorGetWorldViewerTopologyVisible
-// signature: DWS-native: function EditorGetWorldViewerTopologyVisible: Boolean
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- EditorGetWorldViewerTopologyVisible  @005fb404  body=26  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: function EditorGetWorldViewerTopologyVisible: Boolean */
@@ -1000,14 +794,8 @@ bool __stdcall EditorGetWorldViewerTopologyVisible(void)
 }
 
 
-// ====================================================================== //
-// addr:      005fb388
-// name:      EditorGetWorldViewerVisible
-// signature: DWS-native: function EditorGetWorldViewerVisible: Boolean
-// body_size: 23
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- EditorGetWorldViewerVisible  @005fb388  body=23  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: function EditorGetWorldViewerVisible: Boolean */
@@ -1023,14 +811,8 @@ bool __stdcall EditorGetWorldViewerVisible(void)
 }
 
 
-// ====================================================================== //
-// addr:      005faf54
-// name:      EditorKeyboardType
-// signature: DWS-native: procedure EditorKeyboardType(const avalue: String)
-// body_size: 17
-// callers (0): (none)
-// callees (1): FUN_005f9f3c
-// ====================================================================== //
+// --- EditorKeyboardType  @005faf54  body=17  c=0/1 ---
+//   callees: FUN_005f9f3c
 
 
 /* DWS-native: procedure EditorKeyboardType(const avalue: String) */
@@ -1043,14 +825,7 @@ void __stdcall EditorKeyboardType(char *avalue)
 }
 
 
-// ====================================================================== //
-// addr:      005fad10
-// name:      EditorLoadMap
-// signature: DWS-native: procedure EditorLoadMap(const sMap: String)
-// body_size: 7
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- EditorLoadMap  @005fad10  body=7  c=0/0 ---
 
 
 /* DWS-native: procedure EditorLoadMap(const sMap: String) */
@@ -1062,14 +837,8 @@ void __stdcall EditorLoadMap(char *sMap)
 }
 
 
-// ====================================================================== //
-// addr:      005fade0
-// name:      EditorMouseMove
-// signature: DWS-native: procedure EditorMouseMove(x, y: Integer)
-// body_size: 29
-// callers (0): (none)
-// callees (1): mouse_event
-// ====================================================================== //
+// --- EditorMouseMove  @005fade0  body=29  c=0/1 ---
+//   callees: mouse_event
 
 
 /* DWS-native: procedure EditorMouseMove(x, y: Integer) */
@@ -1082,14 +851,8 @@ void __stdcall EditorMouseMove(int x,int y)
 }
 
 
-// ====================================================================== //
-// addr:      005fae00
-// name:      EditorMousePress
-// signature: DWS-native: procedure EditorMousePress(btn: Integer; press: Integer)
-// body_size: 337
-// callers (0): (none)
-// callees (5): FUN_0047a1c4, FUN_0047a1d0, FUN_00496c34, FUN_004a6a5c, mouse_event
-// ====================================================================== //
+// --- EditorMousePress  @005fae00  body=337  c=0/5 ---
+//   callees: FUN_0047a1c4, FUN_0047a1d0, FUN_00496c34, FUN_004a6a5c, mouse_event
 
 
 /* DWS-native: procedure EditorMousePress(btn: Integer; press: Integer) */
@@ -1135,14 +898,8 @@ void __stdcall EditorMousePress(int btn,int press)
 }
 
 
-// ====================================================================== //
-// addr:      005fada8
-// name:      EditorPlayerArmiesExportToFile
-// signature: DWS-native: procedure EditorPlayerArmiesExportToFile(const cplayername, cfilename : String)
-// body_size: 40
-// callers (0): (none)
-// callees (4): FUN_0078a1bc, FUN_0078f90c, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- EditorPlayerArmiesExportToFile  @005fada8  body=40  c=0/4 ---
+//   callees: FUN_0078a1bc, FUN_0078f90c, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: procedure EditorPlayerArmiesExportToFile(const cplayername, cfilename : String) */
@@ -1163,14 +920,8 @@ void __stdcall EditorPlayerArmiesExportToFile(char *cplayername,char *cfilename)
 }
 
 
-// ====================================================================== //
-// addr:      005fad80
-// name:      EditorPlayerArmiesImportFromFile
-// signature: DWS-native: procedure EditorPlayerArmiesImportFromFile(const cplayername, cfilename : String)
-// body_size: 40
-// callers (0): (none)
-// callees (4): FUN_0078a21c, FUN_0078f90c, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- EditorPlayerArmiesImportFromFile  @005fad80  body=40  c=0/4 ---
+//   callees: FUN_0078a21c, FUN_0078f90c, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: procedure EditorPlayerArmiesImportFromFile(const cplayername, cfilename : String) */
@@ -1191,14 +942,8 @@ void __stdcall EditorPlayerArmiesImportFromFile(char *cplayername,char *cfilenam
 }
 
 
-// ====================================================================== //
-// addr:      005fad58
-// name:      EditorPlayerExportToFile
-// signature: DWS-native: procedure EditorPlayerExportToFile(const cplayername, cfilename : String)
-// body_size: 37
-// callers (0): (none)
-// callees (4): FUN_0078eec4, FUN_0078f90c, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- EditorPlayerExportToFile  @005fad58  body=37  c=0/4 ---
+//   callees: FUN_0078eec4, FUN_0078f90c, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: procedure EditorPlayerExportToFile(const cplayername, cfilename : String) */
@@ -1219,14 +964,8 @@ void __stdcall EditorPlayerExportToFile(char *cplayername,char *cfilename)
 }
 
 
-// ====================================================================== //
-// addr:      005fad24
-// name:      EditorPlayerImportFromFile
-// signature: DWS-native: procedure EditorPlayerImportFromFile(const cplayername, cfilename : String)
-// body_size: 50
-// callers (0): (none)
-// callees (5): FUN_0078edbc, FUN_0078ef14, FUN_0078f90c, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- EditorPlayerImportFromFile  @005fad24  body=50  c=0/5 ---
+//   callees: FUN_0078edbc, FUN_0078ef14, FUN_0078f90c, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: procedure EditorPlayerImportFromFile(const cplayername, cfilename : String) */
@@ -1248,14 +987,8 @@ void __stdcall EditorPlayerImportFromFile(char *cplayername,char *cfilename)
 }
 
 
-// ====================================================================== //
-// addr:      005fb324
-// name:      EditorProfManagerCreateProfiler
-// signature: DWS-native: function EditorProfManagerCreateProfiler(const sname: String): Integer
-// body_size: 20
-// callers (0): (none)
-// callees (2): FUN_005f0a7c, FUN_005f0cc0
-// ====================================================================== //
+// --- EditorProfManagerCreateProfiler  @005fb324  body=20  c=0/2 ---
+//   callees: FUN_005f0a7c, FUN_005f0cc0
 
 
 /* DWS-native: function EditorProfManagerCreateProfiler(const sname: String): Integer */
@@ -1272,14 +1005,8 @@ int __stdcall EditorProfManagerCreateProfiler(char *sname)
 }
 
 
-// ====================================================================== //
-// addr:      005fb338
-// name:      EditorProfManagerDestroyProfiler
-// signature: DWS-native: procedure EditorProfManagerDestroyProfiler(const sname: String)
-// body_size: 25
-// callers (0): (none)
-// callees (3): FUN_00404574, FUN_005f0a7c, FUN_005f0d28
-// ====================================================================== //
+// --- EditorProfManagerDestroyProfiler  @005fb338  body=25  c=0/3 ---
+//   callees: FUN_00404574, FUN_005f0a7c, FUN_005f0d28
 
 
 /* DWS-native: procedure EditorProfManagerDestroyProfiler(const sname: String) */
@@ -1296,14 +1023,8 @@ void __stdcall EditorProfManagerDestroyProfiler(char *sname)
 }
 
 
-// ====================================================================== //
-// addr:      005fb310
-// name:      EditorProfManagerGetProfilerHandleByName
-// signature: DWS-native: function EditorProfManagerGetProfilerHandleByName(const sname: String): Integer
-// body_size: 20
-// callers (0): (none)
-// callees (2): FUN_005f0a7c, FUN_005f0d28
-// ====================================================================== //
+// --- EditorProfManagerGetProfilerHandleByName  @005fb310  body=20  c=0/2 ---
+//   callees: FUN_005f0a7c, FUN_005f0d28
 
 
 /* DWS-native: function EditorProfManagerGetProfilerHandleByName(const sname: String): Integer */
@@ -1320,14 +1041,8 @@ int __stdcall EditorProfManagerGetProfilerHandleByName(char *sname)
 }
 
 
-// ====================================================================== //
-// addr:      005fb304
-// name:      EditorProfManagerShowReport
-// signature: DWS-native: procedure EditorProfManagerShowReport
-// body_size: 11
-// callers (0): (none)
-// callees (2): FUN_005f0a7c, FUN_005f0da0
-// ====================================================================== //
+// --- EditorProfManagerShowReport  @005fb304  body=11  c=0/2 ---
+//   callees: FUN_005f0a7c, FUN_005f0da0
 
 
 /* DWS-native: procedure EditorProfManagerShowReport */
@@ -1341,14 +1056,8 @@ void __stdcall EditorProfManagerShowReport(void)
 }
 
 
-// ====================================================================== //
-// addr:      005fb2ec
-// name:      EditorProfManagerStart
-// signature: DWS-native: procedure EditorProfManagerStart
-// body_size: 11
-// callers (0): (none)
-// callees (2): FUN_005f0a7c, FUN_005f1210
-// ====================================================================== //
+// --- EditorProfManagerStart  @005fb2ec  body=11  c=0/2 ---
+//   callees: FUN_005f0a7c, FUN_005f1210
 
 
 /* DWS-native: procedure EditorProfManagerStart */
@@ -1362,14 +1071,8 @@ void __stdcall EditorProfManagerStart(void)
 }
 
 
-// ====================================================================== //
-// addr:      005fb2f8
-// name:      EditorProfManagerStop
-// signature: DWS-native: procedure EditorProfManagerStop
-// body_size: 11
-// callers (0): (none)
-// callees (2): FUN_005f0a7c, FUN_005f1244
-// ====================================================================== //
+// --- EditorProfManagerStop  @005fb2f8  body=11  c=0/2 ---
+//   callees: FUN_005f0a7c, FUN_005f1244
 
 
 /* DWS-native: procedure EditorProfManagerStop */
@@ -1383,14 +1086,8 @@ void __stdcall EditorProfManagerStop(void)
 }
 
 
-// ====================================================================== //
-// addr:      005fb354
-// name:      EditorProfilerBegin
-// signature: DWS-native: procedure EditorProfilerBegin(profhandle: Integer)
-// body_size: 19
-// callers (0): (none)
-// callees (1): FUN_005f0a9c
-// ====================================================================== //
+// --- EditorProfilerBegin  @005fb354  body=19  c=0/1 ---
+//   callees: FUN_005f0a9c
 
 
 /* DWS-native: procedure EditorProfilerBegin(profhandle: Integer) */
@@ -1405,14 +1102,8 @@ void __stdcall EditorProfilerBegin(int profhandle)
 }
 
 
-// ====================================================================== //
-// addr:      005fb368
-// name:      EditorProfilerEnd
-// signature: DWS-native: procedure EditorProfilerEnd(profhandle: Integer)
-// body_size: 19
-// callers (0): (none)
-// callees (1): FUN_005f0ab0
-// ====================================================================== //
+// --- EditorProfilerEnd  @005fb368  body=19  c=0/1 ---
+//   callees: FUN_005f0ab0
 
 
 /* DWS-native: procedure EditorProfilerEnd(profhandle: Integer) */
@@ -1427,14 +1118,7 @@ void __stdcall EditorProfilerEnd(int profhandle)
 }
 
 
-// ====================================================================== //
-// addr:      005fadd0
-// name:      EditorRegisterMenu
-// signature: DWS-native: procedure EditorRegisterMenu(const smenu: String; const sstate: String; const sshortcut: String)
-// body_size: 7
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- EditorRegisterMenu  @005fadd0  body=7  c=0/0 ---
 
 
 /* DWS-native: procedure EditorRegisterMenu(const smenu: String; const sstate: String; const
@@ -1447,14 +1131,7 @@ void __stdcall EditorRegisterMenu(char *smenu,char *sstate,char *sshortcut)
 }
 
 
-// ====================================================================== //
-// addr:      005fad18
-// name:      EditorSaveMap
-// signature: DWS-native: procedure EditorSaveMap
-// body_size: 1
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- EditorSaveMap  @005fad18  body=1  c=0/0 ---
 
 
 /* DWS-native: procedure EditorSaveMap */
@@ -1466,14 +1143,7 @@ void __stdcall EditorSaveMap(void)
 }
 
 
-// ====================================================================== //
-// addr:      005fad1c
-// name:      EditorSaveMapAs
-// signature: DWS-native: procedure EditorSaveMapAs(const map : String)
-// body_size: 7
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- EditorSaveMapAs  @005fad1c  body=7  c=0/0 ---
 
 
 /* DWS-native: procedure EditorSaveMapAs(const map : String) */
@@ -1485,14 +1155,7 @@ void __stdcall EditorSaveMapAs(char *map)
 }
 
 
-// ====================================================================== //
-// addr:      005fb888
-// name:      EditorSetWindowSize
-// signature: DWS-native: procedure EditorSetWindowSize(left, top, width, height: Integer)
-// body_size: 7
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- EditorSetWindowSize  @005fb888  body=7  c=0/0 ---
 
 
 /* DWS-native: procedure EditorSetWindowSize(left, top, width, height: Integer) */
@@ -1504,14 +1167,8 @@ void __stdcall EditorSetWindowSize(int left,int top,int width,int height)
 }
 
 
-// ====================================================================== //
-// addr:      005fb554
-// name:      EditorSetWorldViewerCollisionColor
-// signature: DWS-native: procedure EditorSetWorldViewerCollisionColor(r, g, b, a: Float)
-// body_size: 61
-// callers (0): (none)
-// callees (4): FUN_004a21e8, FUN_007101f0, FUN_00777604, GetDMScriptRoot
-// ====================================================================== //
+// --- EditorSetWorldViewerCollisionColor  @005fb554  body=61  c=0/4 ---
+//   callees: FUN_004a21e8, FUN_007101f0, FUN_00777604, GetDMScriptRoot
 
 
 /* DWS-native: procedure EditorSetWorldViewerCollisionColor(r, g, b, a: Float) */
@@ -1534,14 +1191,8 @@ void __stdcall EditorSetWorldViewerCollisionColor(float r,float g,float b,float 
 }
 
 
-// ====================================================================== //
-// addr:      005fb468
-// name:      EditorSetWorldViewerCollisionOffset
-// signature: DWS-native: procedure EditorSetWorldViewerCollisionOffset(val: Float)
-// body_size: 34
-// callers (0): (none)
-// callees (3): FUN_007101f0, FUN_007775f4, GetDMScriptRoot
-// ====================================================================== //
+// --- EditorSetWorldViewerCollisionOffset  @005fb468  body=34  c=0/3 ---
+//   callees: FUN_007101f0, FUN_007775f4, GetDMScriptRoot
 
 
 /* DWS-native: procedure EditorSetWorldViewerCollisionOffset(val: Float) */
@@ -1562,14 +1213,8 @@ void __stdcall EditorSetWorldViewerCollisionOffset(float val)
 }
 
 
-// ====================================================================== //
-// addr:      005fb3e0
-// name:      EditorSetWorldViewerCollisionVisible
-// signature: DWS-native: procedure EditorSetWorldViewerCollisionVisible(val: Boolean)
-// body_size: 35
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- EditorSetWorldViewerCollisionVisible  @005fb3e0  body=35  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure EditorSetWorldViewerCollisionVisible(val: Boolean) */
@@ -1586,14 +1231,8 @@ void __stdcall EditorSetWorldViewerCollisionVisible(bool val)
 }
 
 
-// ====================================================================== //
-// addr:      005fb614
-// name:      EditorSetWorldViewerTopologyColor
-// signature: DWS-native: procedure EditorSetWorldViewerTopologyColor(r, g, b, a: Float)
-// body_size: 61
-// callers (0): (none)
-// callees (4): FUN_004a21e8, FUN_007101f0, FUN_00777634, GetDMScriptRoot
-// ====================================================================== //
+// --- EditorSetWorldViewerTopologyColor  @005fb614  body=61  c=0/4 ---
+//   callees: FUN_004a21e8, FUN_007101f0, FUN_00777634, GetDMScriptRoot
 
 
 /* DWS-native: procedure EditorSetWorldViewerTopologyColor(r, g, b, a: Float) */
@@ -1616,14 +1255,8 @@ void __stdcall EditorSetWorldViewerTopologyColor(float r,float g,float b,float a
 }
 
 
-// ====================================================================== //
-// addr:      005fb4b0
-// name:      EditorSetWorldViewerTopologyOffset
-// signature: DWS-native: procedure EditorSetWorldViewerTopologyOffset(val: Float)
-// body_size: 34
-// callers (0): (none)
-// callees (3): FUN_007101f0, FUN_00777624, GetDMScriptRoot
-// ====================================================================== //
+// --- EditorSetWorldViewerTopologyOffset  @005fb4b0  body=34  c=0/3 ---
+//   callees: FUN_007101f0, FUN_00777624, GetDMScriptRoot
 
 
 /* DWS-native: procedure EditorSetWorldViewerTopologyOffset(val: Float) */
@@ -1644,14 +1277,8 @@ void __stdcall EditorSetWorldViewerTopologyOffset(float val)
 }
 
 
-// ====================================================================== //
-// addr:      005fb420
-// name:      EditorSetWorldViewerTopologyVisible
-// signature: DWS-native: procedure EditorSetWorldViewerTopologyVisible(val: Boolean)
-// body_size: 35
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- EditorSetWorldViewerTopologyVisible  @005fb420  body=35  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure EditorSetWorldViewerTopologyVisible(val: Boolean) */
@@ -1668,14 +1295,8 @@ void __stdcall EditorSetWorldViewerTopologyVisible(bool val)
 }
 
 
-// ====================================================================== //
-// addr:      005fb3a0
-// name:      EditorSetWorldViewerVisible
-// signature: DWS-native: procedure EditorSetWorldViewerVisible(val: Boolean)
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- EditorSetWorldViewerVisible  @005fb3a0  body=34  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure EditorSetWorldViewerVisible(val: Boolean) */
@@ -1692,14 +1313,7 @@ void __stdcall EditorSetWorldViewerVisible(bool val)
 }
 
 
-// ====================================================================== //
-// addr:      005fb18c
-// name:      EditorShowMessage
-// signature: DWS-native: procedure EditorShowMessage(const smsg: String)
-// body_size: 7
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- EditorShowMessage  @005fb18c  body=7  c=0/0 ---
 
 
 /* DWS-native: procedure EditorShowMessage(const smsg: String) */
@@ -1711,14 +1325,7 @@ void __stdcall EditorShowMessage(char *smsg)
 }
 
 
-// ====================================================================== //
-// addr:      005fb37c
-// name:      EditorStartCapture
-// signature: DWS-native: procedure EditorStartCapture
-// body_size: 1
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- EditorStartCapture  @005fb37c  body=1  c=0/0 ---
 
 
 /* DWS-native: procedure EditorStartCapture */
@@ -1730,14 +1337,7 @@ void __stdcall EditorStartCapture(void)
 }
 
 
-// ====================================================================== //
-// addr:      005fb380
-// name:      EditorStopCapture
-// signature: DWS-native: procedure EditorStopCapture
-// body_size: 1
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- EditorStopCapture  @005fb380  body=1  c=0/0 ---
 
 
 /* DWS-native: procedure EditorStopCapture */
@@ -1749,14 +1349,7 @@ void __stdcall EditorStopCapture(void)
 }
 
 
-// ====================================================================== //
-// addr:      005fadd8
-// name:      EditorUnRegisterMenu
-// signature: DWS-native: procedure EditorUnRegisterMenu(const smenu: String)
-// body_size: 7
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- EditorUnRegisterMenu  @005fadd8  body=7  c=0/0 ---
 
 
 /* DWS-native: procedure EditorUnRegisterMenu(const smenu: String) */
@@ -1768,14 +1361,8 @@ void __stdcall EditorUnRegisterMenu(char *smenu)
 }
 
 
-// ====================================================================== //
-// addr:      005fb268
-// name:      GetEditorFormValue
-// signature: DWS-native: function GetEditorFormValue(const skey: String): String
-// body_size: 23
-// callers (0): (none)
-// callees (2): FUN_005fa61c, FUN_005face0
-// ====================================================================== //
+// --- GetEditorFormValue  @005fb268  body=23  c=0/2 ---
+//   callees: FUN_005fa61c, FUN_005face0
 
 
 /* DWS-native: function GetEditorFormValue(const skey: String): String */
@@ -1793,14 +1380,7 @@ char * __stdcall GetEditorFormValue(char *skey)
 }
 
 
-// ====================================================================== //
-// addr:      006b467c
-// name:      IsEditor
-// signature: DWS-native: function IsEditor: Boolean
-// body_size: 3
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- IsEditor  @006b467c  body=3  c=0/0 ---
 
 
 /* DWS-native: function IsEditor: Boolean */
@@ -1812,14 +1392,7 @@ bool __stdcall IsEditor(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b4684
-// name:      IsEditorAIX
-// signature: DWS-native: function IsEditorAIX: Boolean
-// body_size: 3
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- IsEditorAIX  @006b4684  body=3  c=0/0 ---
 
 
 /* DWS-native: function IsEditorAIX: Boolean */
@@ -1831,14 +1404,8 @@ bool __stdcall IsEditorAIX(void)
 }
 
 
-// ====================================================================== //
-// addr:      005fb2bc
-// name:      SetEditorControlValue
-// signature: DWS-native: function SetEditorControlValue(const svalue: String): Boolean
-// body_size: 24
-// callers (0): (none)
-// callees (2): FUN_005fac50, FUN_005face0
-// ====================================================================== //
+// --- SetEditorControlValue  @005fb2bc  body=24  c=0/2 ---
+//   callees: FUN_005fac50, FUN_005face0
 
 
 /* DWS-native: function SetEditorControlValue(const svalue: String): Boolean */
@@ -1852,14 +1419,8 @@ bool __stdcall SetEditorControlValue(char *svalue)
 }
 
 
-// ====================================================================== //
-// addr:      005fb280
-// name:      SetEditorCurrentControl
-// signature: DWS-native: function SetEditorCurrentControl(const skey: String): Boolean
-// body_size: 25
-// callers (0): (none)
-// callees (2): FUN_005fac34, FUN_005face0
-// ====================================================================== //
+// --- SetEditorCurrentControl  @005fb280  body=25  c=0/2 ---
+//   callees: FUN_005fac34, FUN_005face0
 
 
 /* DWS-native: function SetEditorCurrentControl(const skey: String): Boolean */
@@ -1876,14 +1437,9 @@ bool __stdcall SetEditorCurrentControl(char *skey)
 }
 
 
-// ====================================================================== //
-// addr:      005fb1fc
-// name:      SetEditorFormButtonNames
-// signature: DWS-native: procedure SetEditorFormButtonNames(const sok, scancel: String)
-// body_size: 95
-// callers (1): EditorFormClear
-// callees (3): FUN_0048ba54, FUN_0048bb64, FUN_005face0
-// ====================================================================== //
+// --- SetEditorFormButtonNames  @005fb1fc  body=95  c=1/3 ---
+//   callees: FUN_0048ba54, FUN_0048bb64, FUN_005face0
+//   callers: EditorFormClear
 
 
 /* DWS-native: procedure SetEditorFormButtonNames(const sok, scancel: String) */

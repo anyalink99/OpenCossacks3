@@ -4,38 +4,32 @@
 // =============================================================== //
 //
 // Table of contents:
-//   ClearGameManagerPickedObjects                                @ 006aadb0  body=34, callers=0
-//   DoGameManagerSelectionRebuildGUI                             @ 006b7f74  body=17, callers=0
-//   GameManagerBeginSelection                                    @ 006ae584  body=17, callers=0
-//   GameManagerCancelBrush                                       @ 006ae460  body=51, callers=0
-//   GameManagerCancelSelection                                   @ 006ae55c  body=19, callers=0
-//   GameManagerEndSelection                                      @ 006ae598  body=17, callers=0
-//   GameManagerIsBrushMode                                       @ 006ae4c4  body=50, callers=1
-//   GameManagerIsSelectionMode                                   @ 006ae570  body=19, callers=0
-//   GameManagerIsStretchBrushMode                                @ 006ae494  body=48, callers=0
-//   GameManagerStartBrush                                        @ 006ae4f8  body=35, callers=0
-//   GameManagerStartSelection                                    @ 006ae538  body=33, callers=0
-//   GetGameManagerPickingMode                                    @ 006ae5ac  body=32, callers=0
-//   GetGameManagerRestrictSelection                              @ 006ae5cc  body=18, callers=0
-//   GetGameManagerSelectionRebuildGUICommands                    @ 006b7f60  body=18, callers=0
-//   GetGameManagerSelectionSettings                              @ 006b7edc  body=104, callers=0
-//   GetGameManagerSelectionUseStep                               @ 006ae5fc  body=26, callers=0
-//   SetGameManagerRestrictSelection                              @ 006ae5e0  body=27, callers=0
-//   SetGameManagerSelectionRebuildGUICommands                    @ 006b7f44  body=27, callers=0
-//   SetGameManagerSelectionSettings                              @ 006b7e7c  body=96, callers=0
-//   SetGameManagerSelectionUseStep                               @ 006ae618  body=35, callers=0
-//   SetGameManagerStretchTargetMode                              @ 006ae51c  body=26, callers=0
+//   ClearGameManagerPickedObjects                                @ 006aadb0  body=34, c=0/1
+//   DoGameManagerSelectionRebuildGUI                             @ 006b7f74  body=17, c=0/2
+//   GameManagerBeginSelection                                    @ 006ae584  body=17, c=0/2
+//   GameManagerCancelBrush                                       @ 006ae460  body=51, c=0/5
+//   GameManagerCancelSelection                                   @ 006ae55c  body=19, c=0/2
+//   GameManagerEndSelection                                      @ 006ae598  body=17, c=0/2
+//   GameManagerIsBrushMode                                       @ 006ae4c4  body=50, c=1/2
+//   GameManagerIsSelectionMode                                   @ 006ae570  body=19, c=0/2
+//   GameManagerIsStretchBrushMode                                @ 006ae494  body=48, c=0/3
+//   GameManagerStartBrush                                        @ 006ae4f8  body=35, c=0/3
+//   GameManagerStartSelection                                    @ 006ae538  body=33, c=0/3
+//   GetGameManagerPickingMode                                    @ 006ae5ac  body=32, c=0/2
+//   GetGameManagerRestrictSelection                              @ 006ae5cc  body=18, c=0/1
+//   GetGameManagerSelectionRebuildGUICommands                    @ 006b7f60  body=18, c=0/1
+//   GetGameManagerSelectionSettings                              @ 006b7edc  body=104, c=0/1
+//   GetGameManagerSelectionUseStep                               @ 006ae5fc  body=26, c=0/2
+//   SetGameManagerRestrictSelection                              @ 006ae5e0  body=27, c=0/1
+//   SetGameManagerSelectionRebuildGUICommands                    @ 006b7f44  body=27, c=0/1
+//   SetGameManagerSelectionSettings                              @ 006b7e7c  body=96, c=0/1
+//   SetGameManagerSelectionUseStep                               @ 006ae618  body=35, c=0/2
+//   SetGameManagerStretchTargetMode                              @ 006ae51c  body=26, c=0/2
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      006aadb0
-// name:      ClearGameManagerPickedObjects
-// signature: DWS-native: procedure ClearGameManagerPickedObjects()
-// body_size: 34
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- ClearGameManagerPickedObjects  @006aadb0  body=34  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: procedure ClearGameManagerPickedObjects() */
@@ -54,14 +48,8 @@ void __stdcall ClearGameManagerPickedObjects(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b7f74
-// name:      DoGameManagerSelectionRebuildGUI
-// signature: DWS-native: procedure DoGameManagerSelectionRebuildGUI()
-// body_size: 17
-// callers (0): (none)
-// callees (2): FUN_00741c90, GetDMScriptRoot
-// ====================================================================== //
+// --- DoGameManagerSelectionRebuildGUI  @006b7f74  body=17  c=0/2 ---
+//   callees: FUN_00741c90, GetDMScriptRoot
 
 
 /* DWS-native: procedure DoGameManagerSelectionRebuildGUI() */
@@ -77,14 +65,8 @@ void __stdcall DoGameManagerSelectionRebuildGUI(void)
 }
 
 
-// ====================================================================== //
-// addr:      006ae584
-// name:      GameManagerBeginSelection
-// signature: DWS-native: procedure GameManagerBeginSelection
-// body_size: 17
-// callers (0): (none)
-// callees (2): FUN_007425e0, GetDMScriptRoot
-// ====================================================================== //
+// --- GameManagerBeginSelection  @006ae584  body=17  c=0/2 ---
+//   callees: FUN_007425e0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GameManagerBeginSelection */
@@ -100,14 +82,8 @@ void __stdcall GameManagerBeginSelection(void)
 }
 
 
-// ====================================================================== //
-// addr:      006ae460
-// name:      GameManagerCancelBrush
-// signature: DWS-native: procedure GameManagerCancelBrush
-// body_size: 51
-// callers (0): (none)
-// callees (5): FUN_00742070, FUN_00742890, FUN_00795ccc, GameManagerIsBrushMode, GetDMScriptRoot
-// ====================================================================== //
+// --- GameManagerCancelBrush  @006ae460  body=51  c=0/5 ---
+//   callees: FUN_00742070, FUN_00742890, FUN_00795ccc, GameManagerIsBrushMode, GetDMScriptRoot
 
 
 /* DWS-native: procedure GameManagerCancelBrush */
@@ -131,14 +107,8 @@ void __stdcall GameManagerCancelBrush(void)
 }
 
 
-// ====================================================================== //
-// addr:      006ae55c
-// name:      GameManagerCancelSelection
-// signature: DWS-native: procedure GameManagerCancelSelection
-// body_size: 19
-// callers (0): (none)
-// callees (2): FUN_00742628, GetDMScriptRoot
-// ====================================================================== //
+// --- GameManagerCancelSelection  @006ae55c  body=19  c=0/2 ---
+//   callees: FUN_00742628, GetDMScriptRoot
 
 
 /* DWS-native: procedure GameManagerCancelSelection */
@@ -154,14 +124,8 @@ void __stdcall GameManagerCancelSelection(void)
 }
 
 
-// ====================================================================== //
-// addr:      006ae598
-// name:      GameManagerEndSelection
-// signature: DWS-native: procedure GameManagerEndSelection
-// body_size: 17
-// callers (0): (none)
-// callees (2): FUN_00742600, GetDMScriptRoot
-// ====================================================================== //
+// --- GameManagerEndSelection  @006ae598  body=17  c=0/2 ---
+//   callees: FUN_00742600, GetDMScriptRoot
 
 
 /* DWS-native: procedure GameManagerEndSelection */
@@ -177,14 +141,9 @@ void __stdcall GameManagerEndSelection(void)
 }
 
 
-// ====================================================================== //
-// addr:      006ae4c4
-// name:      GameManagerIsBrushMode
-// signature: DWS-native: function GameManagerIsBrushMode:Boolean
-// body_size: 50
-// callers (1): GameManagerCancelBrush
-// callees (2): FUN_007415a0, GetDMScriptRoot
-// ====================================================================== //
+// --- GameManagerIsBrushMode  @006ae4c4  body=50  c=1/2 ---
+//   callees: FUN_007415a0, GetDMScriptRoot
+//   callers: GameManagerCancelBrush
 
 
 /* DWS-native: function GameManagerIsBrushMode:Boolean */
@@ -208,14 +167,8 @@ bool __stdcall GameManagerIsBrushMode(void)
 }
 
 
-// ====================================================================== //
-// addr:      006ae570
-// name:      GameManagerIsSelectionMode
-// signature: DWS-native: function GameManagerIsSelectionMode:Boolean
-// body_size: 19
-// callers (0): (none)
-// callees (2): FUN_007415a0, GetDMScriptRoot
-// ====================================================================== //
+// --- GameManagerIsSelectionMode  @006ae570  body=19  c=0/2 ---
+//   callees: FUN_007415a0, GetDMScriptRoot
 
 
 /* DWS-native: function GameManagerIsSelectionMode:Boolean */
@@ -232,14 +185,8 @@ bool __stdcall GameManagerIsSelectionMode(void)
 }
 
 
-// ====================================================================== //
-// addr:      006ae494
-// name:      GameManagerIsStretchBrushMode
-// signature: DWS-native: function GameManagerIsStretchBrushMode:Boolean
-// body_size: 48
-// callers (0): (none)
-// callees (3): FUN_007415a0, FUN_00742a48, GetDMScriptRoot
-// ====================================================================== //
+// --- GameManagerIsStretchBrushMode  @006ae494  body=48  c=0/3 ---
+//   callees: FUN_007415a0, FUN_00742a48, GetDMScriptRoot
 
 
 /* DWS-native: function GameManagerIsStretchBrushMode:Boolean */
@@ -263,14 +210,8 @@ bool __stdcall GameManagerIsStretchBrushMode(void)
 }
 
 
-// ====================================================================== //
-// addr:      006ae4f8
-// name:      GameManagerStartBrush
-// signature: DWS-native: procedure GameManagerStartBrush
-// body_size: 35
-// callers (0): (none)
-// callees (3): FUN_00742688, FUN_00742a2c, GetDMScriptRoot
-// ====================================================================== //
+// --- GameManagerStartBrush  @006ae4f8  body=35  c=0/3 ---
+//   callees: FUN_00742688, FUN_00742a2c, GetDMScriptRoot
 
 
 /* DWS-native: procedure GameManagerStartBrush */
@@ -288,14 +229,8 @@ void __stdcall GameManagerStartBrush(void)
 }
 
 
-// ====================================================================== //
-// addr:      006ae538
-// name:      GameManagerStartSelection
-// signature: DWS-native: procedure GameManagerStartSelection(const smode: String)
-// body_size: 33
-// callers (0): (none)
-// callees (3): FUN_00742518, FUN_00846f5c, GetDMScriptRoot
-// ====================================================================== //
+// --- GameManagerStartSelection  @006ae538  body=33  c=0/3 ---
+//   callees: FUN_00742518, FUN_00846f5c, GetDMScriptRoot
 
 
 /* DWS-native: procedure GameManagerStartSelection(const smode: String) */
@@ -313,14 +248,8 @@ void __stdcall GameManagerStartSelection(char *smode)
 }
 
 
-// ====================================================================== //
-// addr:      006ae5ac
-// name:      GetGameManagerPickingMode
-// signature: DWS-native: function GetGameManagerPickingMode: String
-// body_size: 32
-// callers (0): (none)
-// callees (2): FUN_00846f3c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameManagerPickingMode  @006ae5ac  body=32  c=0/2 ---
+//   callees: FUN_00846f3c, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameManagerPickingMode: String */
@@ -340,14 +269,8 @@ char * __stdcall GetGameManagerPickingMode(void)
 }
 
 
-// ====================================================================== //
-// addr:      006ae5cc
-// name:      GetGameManagerRestrictSelection
-// signature: DWS-native: function GetGameManagerRestrictSelection(): boolean
-// body_size: 18
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameManagerRestrictSelection  @006ae5cc  body=18  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function GetGameManagerRestrictSelection(): boolean */
@@ -362,14 +285,8 @@ bool __stdcall GetGameManagerRestrictSelection(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b7f60
-// name:      GetGameManagerSelectionRebuildGUICommands
-// signature: DWS-native: function GetGameManagerSelectionRebuildGUICommands(): Boolean
-// body_size: 18
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameManagerSelectionRebuildGUICommands  @006b7f60  body=18  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function GetGameManagerSelectionRebuildGUICommands(): Boolean */
@@ -384,14 +301,8 @@ bool __stdcall GetGameManagerSelectionRebuildGUICommands(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b7edc
-// name:      GetGameManagerSelectionSettings
-// signature: DWS-native: procedure GetGameManagerSelectionSettings(var pickgroups, pickgamemanagerplayer, pickplayableObject, pickfrustum: Boolean)
-// body_size: 104
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameManagerSelectionSettings  @006b7edc  body=104  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: procedure GetGameManagerSelectionSettings(var pickgroups, pickgamemanagerplayer,
@@ -421,14 +332,8 @@ GetGameManagerSelectionSettings
 }
 
 
-// ====================================================================== //
-// addr:      006ae5fc
-// name:      GetGameManagerSelectionUseStep
-// signature: DWS-native: function GetGameManagerSelectionUseStep(): boolean
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameManagerSelectionUseStep  @006ae5fc  body=26  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameManagerSelectionUseStep(): boolean */
@@ -444,14 +349,8 @@ bool __stdcall GetGameManagerSelectionUseStep(void)
 }
 
 
-// ====================================================================== //
-// addr:      006ae5e0
-// name:      SetGameManagerRestrictSelection
-// signature: DWS-native: procedure SetGameManagerRestrictSelection(value: boolean)
-// body_size: 27
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameManagerRestrictSelection  @006ae5e0  body=27  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameManagerRestrictSelection(value: boolean) */
@@ -467,14 +366,8 @@ void __stdcall SetGameManagerRestrictSelection(bool value)
 }
 
 
-// ====================================================================== //
-// addr:      006b7f44
-// name:      SetGameManagerSelectionRebuildGUICommands
-// signature: DWS-native: procedure SetGameManagerSelectionRebuildGUICommands(const rebuild: Boolean)
-// body_size: 27
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameManagerSelectionRebuildGUICommands  @006b7f44  body=27  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameManagerSelectionRebuildGUICommands(const rebuild: Boolean) */
@@ -490,14 +383,8 @@ void __stdcall SetGameManagerSelectionRebuildGUICommands(bool rebuild)
 }
 
 
-// ====================================================================== //
-// addr:      006b7e7c
-// name:      SetGameManagerSelectionSettings
-// signature: DWS-native: procedure SetGameManagerSelectionSettings(const pickgroups, pickgamemanagerplayer, pickplayableObject, pickfrustum: Boolean)
-// body_size: 96
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameManagerSelectionSettings  @006b7e7c  body=96  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameManagerSelectionSettings(const pickgroups, pickgamemanagerplayer,
@@ -523,14 +410,8 @@ SetGameManagerSelectionSettings
 }
 
 
-// ====================================================================== //
-// addr:      006ae618
-// name:      SetGameManagerSelectionUseStep
-// signature: DWS-native: procedure SetGameManagerSelectionUseStep(value: boolean)
-// body_size: 35
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameManagerSelectionUseStep  @006ae618  body=35  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameManagerSelectionUseStep(value: boolean) */
@@ -547,14 +428,8 @@ void __stdcall SetGameManagerSelectionUseStep(bool value)
 }
 
 
-// ====================================================================== //
-// addr:      006ae51c
-// name:      SetGameManagerStretchTargetMode
-// signature: DWS-native: procedure SetGameManagerStretchTargetMode(btargetmode: Boolean)
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_00742a2c, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameManagerStretchTargetMode  @006ae51c  body=26  c=0/2 ---
+//   callees: FUN_00742a2c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameManagerStretchTargetMode(btargetmode: Boolean) */

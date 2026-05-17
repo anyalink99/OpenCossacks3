@@ -4,32 +4,26 @@
 // =============================================================== //
 //
 // Table of contents:
-//   GetGameObjectStatesTagByHandle                               @ 0064f044  body=34, callers=0
-//   GetGameObjectStatesTagForceUpdateByHandle                    @ 0064f0d8  body=38, callers=0
-//   GetGameObjectStatesTagUpdateRECByHandle                      @ 0064f360  body=38, callers=0
-//   GetGameObjectStatesTagUpdateSTAByHandle                      @ 0064f278  body=38, callers=0
-//   GetGameObjectStatesTagUpdateSTOByHandle                      @ 0064f190  body=38, callers=0
-//   GetGameObjectStatesTagUpdateSTPByHandle                      @ 0064f204  body=38, callers=0
-//   GetGameObjectStatesTagUpdateTSByHandle                       @ 0064f2ec  body=38, callers=0
-//   SetGameObjectStatesTagByHandle                               @ 0064efb4  body=32, callers=0
-//   SetGameObjectStatesTagDirectByHandle                         @ 0064effc  body=33, callers=0
-//   SetGameObjectStatesTagForceUpdateByHandle                    @ 0064f13c  body=45, callers=0
-//   SetGameObjectStatesTagUpdateRECByHandle                      @ 0064f388  body=72, callers=0
-//   SetGameObjectStatesTagUpdateSTAByHandle                      @ 0064f2a0  body=72, callers=0
-//   SetGameObjectStatesTagUpdateSTOByHandle                      @ 0064f1b8  body=72, callers=0
-//   SetGameObjectStatesTagUpdateSTPByHandle                      @ 0064f22c  body=72, callers=0
-//   SetGameObjectStatesTagUpdateTSByHandle                       @ 0064f314  body=72, callers=0
+//   GetGameObjectStatesTagByHandle                               @ 0064f044  body=34, c=0/2
+//   GetGameObjectStatesTagForceUpdateByHandle                    @ 0064f0d8  body=38, c=0/2
+//   GetGameObjectStatesTagUpdateRECByHandle                      @ 0064f360  body=38, c=0/2
+//   GetGameObjectStatesTagUpdateSTAByHandle                      @ 0064f278  body=38, c=0/2
+//   GetGameObjectStatesTagUpdateSTOByHandle                      @ 0064f190  body=38, c=0/2
+//   GetGameObjectStatesTagUpdateSTPByHandle                      @ 0064f204  body=38, c=0/2
+//   GetGameObjectStatesTagUpdateTSByHandle                       @ 0064f2ec  body=38, c=0/2
+//   SetGameObjectStatesTagByHandle                               @ 0064efb4  body=32, c=0/3
+//   SetGameObjectStatesTagDirectByHandle                         @ 0064effc  body=33, c=0/2
+//   SetGameObjectStatesTagForceUpdateByHandle                    @ 0064f13c  body=45, c=0/2
+//   SetGameObjectStatesTagUpdateRECByHandle                      @ 0064f388  body=72, c=0/2
+//   SetGameObjectStatesTagUpdateSTAByHandle                      @ 0064f2a0  body=72, c=0/2
+//   SetGameObjectStatesTagUpdateSTOByHandle                      @ 0064f1b8  body=72, c=0/2
+//   SetGameObjectStatesTagUpdateSTPByHandle                      @ 0064f22c  body=72, c=0/2
+//   SetGameObjectStatesTagUpdateTSByHandle                       @ 0064f314  body=72, c=0/2
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      0064f044
-// name:      GetGameObjectStatesTagByHandle
-// signature: DWS-native: function GetGameObjectStatesTagByHandle(gohandle: Integer): Integer
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectStatesTagByHandle  @0064f044  body=34  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectStatesTagByHandle(gohandle: Integer): Integer */
@@ -52,14 +46,8 @@ int __stdcall GetGameObjectStatesTagByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      0064f0d8
-// name:      GetGameObjectStatesTagForceUpdateByHandle
-// signature: DWS-native: function GetGameObjectStatesTagForceUpdateByHandle(gohandle: Integer): Boolean
-// body_size: 38
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectStatesTagForceUpdateByHandle  @0064f0d8  body=38  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectStatesTagForceUpdateByHandle(gohandle: Integer): Boolean */
@@ -83,14 +71,8 @@ bool __stdcall GetGameObjectStatesTagForceUpdateByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      0064f360
-// name:      GetGameObjectStatesTagUpdateRECByHandle
-// signature: DWS-native: function GetGameObjectStatesTagUpdateRECByHandle(const gohnd: Integer): Boolean
-// body_size: 38
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectStatesTagUpdateRECByHandle  @0064f360  body=38  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectStatesTagUpdateRECByHandle(const gohnd: Integer): Boolean */
@@ -114,14 +96,8 @@ bool __stdcall GetGameObjectStatesTagUpdateRECByHandle(int gohnd)
 }
 
 
-// ====================================================================== //
-// addr:      0064f278
-// name:      GetGameObjectStatesTagUpdateSTAByHandle
-// signature: DWS-native: function GetGameObjectStatesTagUpdateSTAByHandle(const gohnd: Integer): Boolean
-// body_size: 38
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectStatesTagUpdateSTAByHandle  @0064f278  body=38  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectStatesTagUpdateSTAByHandle(const gohnd: Integer): Boolean */
@@ -145,14 +121,8 @@ bool __stdcall GetGameObjectStatesTagUpdateSTAByHandle(int gohnd)
 }
 
 
-// ====================================================================== //
-// addr:      0064f190
-// name:      GetGameObjectStatesTagUpdateSTOByHandle
-// signature: DWS-native: function GetGameObjectStatesTagUpdateSTOByHandle(const gohnd: Integer): Boolean
-// body_size: 38
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectStatesTagUpdateSTOByHandle  @0064f190  body=38  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectStatesTagUpdateSTOByHandle(const gohnd: Integer): Boolean */
@@ -176,14 +146,8 @@ bool __stdcall GetGameObjectStatesTagUpdateSTOByHandle(int gohnd)
 }
 
 
-// ====================================================================== //
-// addr:      0064f204
-// name:      GetGameObjectStatesTagUpdateSTPByHandle
-// signature: DWS-native: function GetGameObjectStatesTagUpdateSTPByHandle(const gohnd: Integer): Boolean
-// body_size: 38
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectStatesTagUpdateSTPByHandle  @0064f204  body=38  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectStatesTagUpdateSTPByHandle(const gohnd: Integer): Boolean */
@@ -207,14 +171,8 @@ bool __stdcall GetGameObjectStatesTagUpdateSTPByHandle(int gohnd)
 }
 
 
-// ====================================================================== //
-// addr:      0064f2ec
-// name:      GetGameObjectStatesTagUpdateTSByHandle
-// signature: DWS-native: function GetGameObjectStatesTagUpdateTSByHandle(const gohnd: Integer): Boolean
-// body_size: 38
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectStatesTagUpdateTSByHandle  @0064f2ec  body=38  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectStatesTagUpdateTSByHandle(const gohnd: Integer): Boolean */
@@ -238,14 +196,8 @@ bool __stdcall GetGameObjectStatesTagUpdateTSByHandle(int gohnd)
 }
 
 
-// ====================================================================== //
-// addr:      0064efb4
-// name:      SetGameObjectStatesTagByHandle
-// signature: DWS-native: procedure SetGameObjectStatesTagByHandle(gohandle: Integer; astatestag: Integer)
-// body_size: 32
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_007cee7c, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectStatesTagByHandle  @0064efb4  body=32  c=0/3 ---
+//   callees: FUN_00706090, FUN_007cee7c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectStatesTagByHandle(gohandle: Integer; astatestag: Integer) */
@@ -265,14 +217,8 @@ void __stdcall SetGameObjectStatesTagByHandle(int gohandle,int astatestag)
 }
 
 
-// ====================================================================== //
-// addr:      0064effc
-// name:      SetGameObjectStatesTagDirectByHandle
-// signature: DWS-native: procedure SetGameObjectStatesTagDirectByHandle(gohnd, statestag: Integer)
-// body_size: 33
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectStatesTagDirectByHandle  @0064effc  body=33  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectStatesTagDirectByHandle(gohnd, statestag: Integer) */
@@ -292,14 +238,8 @@ void __stdcall SetGameObjectStatesTagDirectByHandle(int gohnd,int statestag)
 }
 
 
-// ====================================================================== //
-// addr:      0064f13c
-// name:      SetGameObjectStatesTagForceUpdateByHandle
-// signature: DWS-native: procedure SetGameObjectStatesTagForceUpdateByHandle(gohandle: Integer)
-// body_size: 45
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectStatesTagForceUpdateByHandle  @0064f13c  body=45  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectStatesTagForceUpdateByHandle(gohandle: Integer) */
@@ -319,14 +259,8 @@ void __stdcall SetGameObjectStatesTagForceUpdateByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      0064f388
-// name:      SetGameObjectStatesTagUpdateRECByHandle
-// signature: DWS-native: procedure SetGameObjectStatesTagUpdateRECByHandle(const gohnd: Integer; const val: Boolean)
-// body_size: 72
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectStatesTagUpdateRECByHandle  @0064f388  body=72  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectStatesTagUpdateRECByHandle(const gohnd: Integer; const val:
@@ -352,14 +286,8 @@ void __stdcall SetGameObjectStatesTagUpdateRECByHandle(int gohnd,bool val)
 }
 
 
-// ====================================================================== //
-// addr:      0064f2a0
-// name:      SetGameObjectStatesTagUpdateSTAByHandle
-// signature: DWS-native: procedure SetGameObjectStatesTagUpdateSTAByHandle(const gohnd: Integer; const val: Boolean)
-// body_size: 72
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectStatesTagUpdateSTAByHandle  @0064f2a0  body=72  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectStatesTagUpdateSTAByHandle(const gohnd: Integer; const val:
@@ -385,14 +313,8 @@ void __stdcall SetGameObjectStatesTagUpdateSTAByHandle(int gohnd,bool val)
 }
 
 
-// ====================================================================== //
-// addr:      0064f1b8
-// name:      SetGameObjectStatesTagUpdateSTOByHandle
-// signature: DWS-native: procedure SetGameObjectStatesTagUpdateSTOByHandle(const gohnd: Integer; const val: Boolean)
-// body_size: 72
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectStatesTagUpdateSTOByHandle  @0064f1b8  body=72  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectStatesTagUpdateSTOByHandle(const gohnd: Integer; const val:
@@ -418,14 +340,8 @@ void __stdcall SetGameObjectStatesTagUpdateSTOByHandle(int gohnd,bool val)
 }
 
 
-// ====================================================================== //
-// addr:      0064f22c
-// name:      SetGameObjectStatesTagUpdateSTPByHandle
-// signature: DWS-native: procedure SetGameObjectStatesTagUpdateSTPByHandle(const gohnd: Integer; const val: Boolean)
-// body_size: 72
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectStatesTagUpdateSTPByHandle  @0064f22c  body=72  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectStatesTagUpdateSTPByHandle(const gohnd: Integer; const val:
@@ -451,14 +367,8 @@ void __stdcall SetGameObjectStatesTagUpdateSTPByHandle(int gohnd,bool val)
 }
 
 
-// ====================================================================== //
-// addr:      0064f314
-// name:      SetGameObjectStatesTagUpdateTSByHandle
-// signature: DWS-native: procedure SetGameObjectStatesTagUpdateTSByHandle(const gohnd: Integer; const val: Boolean)
-// body_size: 72
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectStatesTagUpdateTSByHandle  @0064f314  body=72  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectStatesTagUpdateTSByHandle(const gohnd: Integer; const val:

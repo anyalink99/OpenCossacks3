@@ -4,28 +4,22 @@
 // =============================================================== //
 //
 // Table of contents:
-//   GetParticleCubeActiveByIndex                                 @ 006037dc  body=64, callers=0
-//   GetParticleCubeActiveByName                                  @ 00603614  body=66, callers=0
-//   GetParticleCubeIndexByName                                   @ 006036e0  body=59, callers=0
-//   GetParticleCubeNameByIndex                                   @ 0060368c  body=83, callers=0
-//   GetParticleCubeVisbleByIndex                                 @ 0060375c  body=63, callers=0
-//   GetParticleCubeVisbleByName                                  @ 006035cc  body=63, callers=0
-//   GetParticleCubesCount                                        @ 00603658  body=49, callers=0
-//   SetParticleCubeActiveByIndex                                 @ 0060379c  body=63, callers=0
-//   SetParticleCubeActiveByName                                  @ 0060360c  body=7, callers=0
-//   SetParticleCubeVisbleByIndex                                 @ 0060371c  body=62, callers=0
-//   SetParticleCubeVisbleByName                                  @ 0060358c  body=62, callers=0
+//   GetParticleCubeActiveByIndex                                 @ 006037dc  body=64, c=0/3
+//   GetParticleCubeActiveByName                                  @ 00603614  body=66, c=0/3
+//   GetParticleCubeIndexByName                                   @ 006036e0  body=59, c=0/3
+//   GetParticleCubeNameByIndex                                   @ 0060368c  body=83, c=0/5
+//   GetParticleCubeVisbleByIndex                                 @ 0060375c  body=63, c=0/3
+//   GetParticleCubeVisbleByName                                  @ 006035cc  body=63, c=0/3
+//   GetParticleCubesCount                                        @ 00603658  body=49, c=0/3
+//   SetParticleCubeActiveByIndex                                 @ 0060379c  body=63, c=0/3
+//   SetParticleCubeActiveByName                                  @ 0060360c  body=7, c=0/0
+//   SetParticleCubeVisbleByIndex                                 @ 0060371c  body=62, c=0/3
+//   SetParticleCubeVisbleByName                                  @ 0060358c  body=62, c=0/3
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      006037dc
-// name:      GetParticleCubeActiveByIndex
-// signature: DWS-native: function GetParticleCubeActiveByIndex(index: Integer): Boolean
-// body_size: 64
-// callers (0): (none)
-// callees (3): FUN_00596db0, FUN_00705e08, GetDMScriptRoot
-// ====================================================================== //
+// --- GetParticleCubeActiveByIndex  @006037dc  body=64  c=0/3 ---
+//   callees: FUN_00596db0, FUN_00705e08, GetDMScriptRoot
 
 
 /* DWS-native: function GetParticleCubeActiveByIndex(index: Integer): Boolean */
@@ -50,14 +44,8 @@ bool __stdcall GetParticleCubeActiveByIndex(int index)
 }
 
 
-// ====================================================================== //
-// addr:      00603614
-// name:      GetParticleCubeActiveByName
-// signature: DWS-native: function GetParticleCubeActiveByName(const name: String): Boolean
-// body_size: 66
-// callers (0): (none)
-// callees (3): FUN_00596e48, FUN_00705e08, GetDMScriptRoot
-// ====================================================================== //
+// --- GetParticleCubeActiveByName  @00603614  body=66  c=0/3 ---
+//   callees: FUN_00596e48, FUN_00705e08, GetDMScriptRoot
 
 
 /* DWS-native: function GetParticleCubeActiveByName(const name: String): Boolean */
@@ -83,14 +71,8 @@ bool __stdcall GetParticleCubeActiveByName(char *name)
 }
 
 
-// ====================================================================== //
-// addr:      006036e0
-// name:      GetParticleCubeIndexByName
-// signature: DWS-native: function GetParticleCubeIndexByName(const name: String): Integer
-// body_size: 59
-// callers (0): (none)
-// callees (3): FUN_00596dc4, FUN_00705e08, GetDMScriptRoot
-// ====================================================================== //
+// --- GetParticleCubeIndexByName  @006036e0  body=59  c=0/3 ---
+//   callees: FUN_00596dc4, FUN_00705e08, GetDMScriptRoot
 
 
 /* DWS-native: function GetParticleCubeIndexByName(const name: String): Integer */
@@ -113,14 +95,8 @@ int __stdcall GetParticleCubeIndexByName(char *name)
 }
 
 
-// ====================================================================== //
-// addr:      0060368c
-// name:      GetParticleCubeNameByIndex
-// signature: DWS-native: function GetParticleCubeNameByIndex(index: Integer): String
-// body_size: 83
-// callers (0): (none)
-// callees (5): FUN_00405400, FUN_00405454, FUN_00596db0, FUN_00705e08, GetDMScriptRoot
-// ====================================================================== //
+// --- GetParticleCubeNameByIndex  @0060368c  body=83  c=0/5 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_00596db0, FUN_00705e08, GetDMScriptRoot
 
 
 /* DWS-native: function GetParticleCubeNameByIndex(index: Integer): String */
@@ -148,14 +124,8 @@ char * __stdcall GetParticleCubeNameByIndex(int index)
 }
 
 
-// ====================================================================== //
-// addr:      0060375c
-// name:      GetParticleCubeVisbleByIndex
-// signature: DWS-native: function GetParticleCubeVisbleByIndex(index: Integer): Boolean
-// body_size: 63
-// callers (0): (none)
-// callees (3): FUN_00596db0, FUN_00705e08, GetDMScriptRoot
-// ====================================================================== //
+// --- GetParticleCubeVisbleByIndex  @0060375c  body=63  c=0/3 ---
+//   callees: FUN_00596db0, FUN_00705e08, GetDMScriptRoot
 
 
 /* DWS-native: function GetParticleCubeVisbleByIndex(index: Integer): Boolean */
@@ -181,14 +151,8 @@ bool __stdcall GetParticleCubeVisbleByIndex(int index)
 }
 
 
-// ====================================================================== //
-// addr:      006035cc
-// name:      GetParticleCubeVisbleByName
-// signature: DWS-native: function GetParticleCubeVisbleByName(const name: String): Boolean
-// body_size: 63
-// callers (0): (none)
-// callees (3): FUN_00596e48, FUN_00705e08, GetDMScriptRoot
-// ====================================================================== //
+// --- GetParticleCubeVisbleByName  @006035cc  body=63  c=0/3 ---
+//   callees: FUN_00596e48, FUN_00705e08, GetDMScriptRoot
 
 
 /* DWS-native: function GetParticleCubeVisbleByName(const name: String): Boolean */
@@ -214,14 +178,8 @@ bool __stdcall GetParticleCubeVisbleByName(char *name)
 }
 
 
-// ====================================================================== //
-// addr:      00603658
-// name:      GetParticleCubesCount
-// signature: DWS-native: function GetParticleCubesCount(): Integer
-// body_size: 49
-// callers (0): (none)
-// callees (3): FUN_00596ed4, FUN_00705e08, GetDMScriptRoot
-// ====================================================================== //
+// --- GetParticleCubesCount  @00603658  body=49  c=0/3 ---
+//   callees: FUN_00596ed4, FUN_00705e08, GetDMScriptRoot
 
 
 /* DWS-native: function GetParticleCubesCount(): Integer */
@@ -244,14 +202,8 @@ int __stdcall GetParticleCubesCount(void)
 }
 
 
-// ====================================================================== //
-// addr:      0060379c
-// name:      SetParticleCubeActiveByIndex
-// signature: DWS-native: procedure SetParticleCubeActiveByIndex(index: Integer; active: boolean)
-// body_size: 63
-// callers (0): (none)
-// callees (3): FUN_00596db0, FUN_00705e08, GetDMScriptRoot
-// ====================================================================== //
+// --- SetParticleCubeActiveByIndex  @0060379c  body=63  c=0/3 ---
+//   callees: FUN_00596db0, FUN_00705e08, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetParticleCubeActiveByIndex(index: Integer; active: boolean) */
@@ -275,14 +227,7 @@ void __stdcall SetParticleCubeActiveByIndex(int index,bool active)
 }
 
 
-// ====================================================================== //
-// addr:      0060360c
-// name:      SetParticleCubeActiveByName
-// signature: DWS-native: procedure SetParticleCubeActiveByName(const name: String; active: boolean)
-// body_size: 7
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SetParticleCubeActiveByName  @0060360c  body=7  c=0/0 ---
 
 
 /* DWS-native: procedure SetParticleCubeActiveByName(const name: String; active: boolean) */
@@ -294,14 +239,8 @@ void __stdcall SetParticleCubeActiveByName(char *name,bool active)
 }
 
 
-// ====================================================================== //
-// addr:      0060371c
-// name:      SetParticleCubeVisbleByIndex
-// signature: DWS-native: procedure SetParticleCubeVisbleByIndex(index: Integer; visible: boolean)
-// body_size: 62
-// callers (0): (none)
-// callees (3): FUN_00596db0, FUN_00705e08, GetDMScriptRoot
-// ====================================================================== //
+// --- SetParticleCubeVisbleByIndex  @0060371c  body=62  c=0/3 ---
+//   callees: FUN_00596db0, FUN_00705e08, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetParticleCubeVisbleByIndex(index: Integer; visible: boolean) */
@@ -326,14 +265,8 @@ void __stdcall SetParticleCubeVisbleByIndex(int index,bool visible)
 }
 
 
-// ====================================================================== //
-// addr:      0060358c
-// name:      SetParticleCubeVisbleByName
-// signature: DWS-native: procedure SetParticleCubeVisbleByName(const name: String; visible: boolean)
-// body_size: 62
-// callers (0): (none)
-// callees (3): FUN_00596e48, FUN_00705e08, GetDMScriptRoot
-// ====================================================================== //
+// --- SetParticleCubeVisbleByName  @0060358c  body=62  c=0/3 ---
+//   callees: FUN_00596e48, FUN_00705e08, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetParticleCubeVisbleByName(const name: String; visible: boolean) */

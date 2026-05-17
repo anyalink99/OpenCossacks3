@@ -28,7 +28,11 @@ from ghidra.util.task import ConsoleTaskMonitor
 CATEGORIES_PATH = r"C:\projects\other\cossacks-deep\derived\function_categories.json"
 DECOMPILED_ROOT = r"C:\projects\other\cossacks-deep\decompiled"
 
-DIVIDER = b"// ====================================================================== //\n"
+# Header format per function (compact — 1 separator line + 1-2 meta lines):
+#   // --- <name>  @0xADDR  body=N  c=NIN/NOUT ---
+#   //   callees: a, b, c   (only if any)
+#   // (function body follows directly from Ghidra, including its own /* sig */ comment)
+SEPARATOR_CHAR = "-"
 
 
 def main():
@@ -124,20 +128,23 @@ def main():
             if n_callees > 8:
                 callee_names.append("... +{} more".format(n_callees - 8))
 
-            toc_lines.append("//   {:<60s} @ {}  body={}, callers={}".format(
-                name[:60], str(entry), body_size, n_callers))
+            toc_lines.append("//   {:<60s} @ {}  body={}, c={}/{}".format(
+                name[:60], str(entry), body_size, n_callers, n_callees))
+
+            # Compact header: single banner line + optional callees line.
+            # Plate (DWS sig) is already embedded as /* ... */ in the decompiled body.
+            banner = "// --- {}  @{}  body={}  c={}/{} ---".format(
+                name, str(entry), body_size, n_callers, n_callees)
 
             block = []
-            block.append(DIVIDER)
-            block.append(("// addr:      " + str(entry) + "\n").encode("utf-8"))
-            block.append(("// name:      " + name + "\n").encode("utf-8"))
-            block.append(("// signature: " + (plate or "(none)").replace("\n", " ")[:300] + "\n").encode("utf-8"))
-            block.append(("// body_size: " + str(body_size) + "\n").encode("utf-8"))
-            block.append(("// callers ({}): ".format(n_callers) +
-                          (", ".join(caller_names) if caller_names else "(none)") + "\n").encode("utf-8"))
-            block.append(("// callees ({}): ".format(n_callees) +
-                          (", ".join(callee_names) if callee_names else "(none)") + "\n").encode("utf-8"))
-            block.append(DIVIDER)
+            block.append((banner + "\n").encode("utf-8"))
+            if callee_names:
+                block.append(("//   callees: " + ", ".join(callee_names) + "\n").encode("utf-8"))
+            if n_callers > 0 and n_callers <= 8:
+                block.append(("//   callers: " + ", ".join(caller_names) + "\n").encode("utf-8"))
+            elif n_callers > 8:
+                block.append(("//   callers: " + ", ".join(caller_names[:4]) +
+                              ", ... +{} more".format(n_callers - 4) + "\n").encode("utf-8"))
             block.append(b"\n")
             block.append(code.encode("utf-8"))
             block.append(b"\n")

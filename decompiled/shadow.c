@@ -4,29 +4,23 @@
 // =============================================================== //
 //
 // Table of contents:
-//   GetShadowEnabled                                             @ 006ac400  body=34, callers=0
-//   GetShadowMapAddHeight                                        @ 006ac4f0  body=34, callers=0
-//   GetShadowMapLightDepth                                       @ 006ac538  body=34, callers=0
-//   GetShadowMapPolygonOffset                                    @ 006ac580  body=67, callers=0
-//   GetShadowMapScaleHeight                                      @ 006ac4a8  body=34, callers=0
-//   GetShadowMapSize                                             @ 006ac44c  body=26, callers=0
-//   SetShadowEnabled                                             @ 006ac424  body=39, callers=0
-//   SetShadowMapAddHeight                                        @ 006ac514  body=35, callers=0
-//   SetShadowMapLightDepth                                       @ 006ac55c  body=35, callers=0
-//   SetShadowMapPolygonOffset                                    @ 006ac5c4  body=63, callers=0
-//   SetShadowMapScaleHeight                                      @ 006ac4cc  body=35, callers=0
-//   SetShadowMapSize                                             @ 006ac468  body=64, callers=0
+//   GetShadowEnabled                                             @ 006ac400  body=34, c=0/2
+//   GetShadowMapAddHeight                                        @ 006ac4f0  body=34, c=0/2
+//   GetShadowMapLightDepth                                       @ 006ac538  body=34, c=0/2
+//   GetShadowMapPolygonOffset                                    @ 006ac580  body=67, c=0/2
+//   GetShadowMapScaleHeight                                      @ 006ac4a8  body=34, c=0/2
+//   GetShadowMapSize                                             @ 006ac44c  body=26, c=0/2
+//   SetShadowEnabled                                             @ 006ac424  body=39, c=0/3
+//   SetShadowMapAddHeight                                        @ 006ac514  body=35, c=0/2
+//   SetShadowMapLightDepth                                       @ 006ac55c  body=35, c=0/2
+//   SetShadowMapPolygonOffset                                    @ 006ac5c4  body=63, c=0/2
+//   SetShadowMapScaleHeight                                      @ 006ac4cc  body=35, c=0/2
+//   SetShadowMapSize                                             @ 006ac468  body=64, c=0/4
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      006ac400
-// name:      GetShadowEnabled
-// signature: DWS-native: function GetShadowEnabled(): Boolean
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetShadowEnabled  @006ac400  body=34  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: function GetShadowEnabled(): Boolean */
@@ -46,14 +40,8 @@ bool __stdcall GetShadowEnabled(void)
 }
 
 
-// ====================================================================== //
-// addr:      006ac4f0
-// name:      GetShadowMapAddHeight
-// signature: DWS-native: function GetShadowMapAddHeight(): Float
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetShadowMapAddHeight  @006ac4f0  body=34  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: function GetShadowMapAddHeight(): Float */
@@ -69,14 +57,8 @@ float __stdcall GetShadowMapAddHeight(void)
 }
 
 
-// ====================================================================== //
-// addr:      006ac538
-// name:      GetShadowMapLightDepth
-// signature: DWS-native: function GetShadowMapLightDepth(): Float
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetShadowMapLightDepth  @006ac538  body=34  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: function GetShadowMapLightDepth(): Float */
@@ -92,14 +74,8 @@ float __stdcall GetShadowMapLightDepth(void)
 }
 
 
-// ====================================================================== //
-// addr:      006ac580
-// name:      GetShadowMapPolygonOffset
-// signature: DWS-native: procedure GetShadowMapPolygonOffset(var scale, bias: Float)
-// body_size: 67
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetShadowMapPolygonOffset  @006ac580  body=67  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetShadowMapPolygonOffset(var scale, bias: Float) */
@@ -119,14 +95,8 @@ void __stdcall GetShadowMapPolygonOffset(float *scale,float bias)
 }
 
 
-// ====================================================================== //
-// addr:      006ac4a8
-// name:      GetShadowMapScaleHeight
-// signature: DWS-native: function GetShadowMapScaleHeight(): Float
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetShadowMapScaleHeight  @006ac4a8  body=34  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: function GetShadowMapScaleHeight(): Float */
@@ -142,14 +112,8 @@ float __stdcall GetShadowMapScaleHeight(void)
 }
 
 
-// ====================================================================== //
-// addr:      006ac44c
-// name:      GetShadowMapSize
-// signature: DWS-native: function GetShadowMapSize(): Integer
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetShadowMapSize  @006ac44c  body=26  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: function GetShadowMapSize(): Integer */
@@ -165,14 +129,8 @@ int __stdcall GetShadowMapSize(void)
 }
 
 
-// ====================================================================== //
-// addr:      006ac424
-// name:      SetShadowEnabled
-// signature: DWS-native: procedure SetShadowEnabled(enabled: Boolean)
-// body_size: 39
-// callers (0): (none)
-// callees (3): FUN_005dc58c, FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- SetShadowEnabled  @006ac424  body=39  c=0/3 ---
+//   callees: FUN_005dc58c, FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetShadowEnabled(enabled: Boolean) */
@@ -193,14 +151,8 @@ void __stdcall SetShadowEnabled(bool enabled)
 }
 
 
-// ====================================================================== //
-// addr:      006ac514
-// name:      SetShadowMapAddHeight
-// signature: DWS-native: procedure SetShadowMapAddHeight(val: Float)
-// body_size: 35
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- SetShadowMapAddHeight  @006ac514  body=35  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetShadowMapAddHeight(val: Float) */
@@ -217,14 +169,8 @@ void __stdcall SetShadowMapAddHeight(float val)
 }
 
 
-// ====================================================================== //
-// addr:      006ac55c
-// name:      SetShadowMapLightDepth
-// signature: DWS-native: procedure SetShadowMapLightDepth(val: Float)
-// body_size: 35
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- SetShadowMapLightDepth  @006ac55c  body=35  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetShadowMapLightDepth(val: Float) */
@@ -241,14 +187,8 @@ void __stdcall SetShadowMapLightDepth(float val)
 }
 
 
-// ====================================================================== //
-// addr:      006ac5c4
-// name:      SetShadowMapPolygonOffset
-// signature: DWS-native: procedure SetShadowMapPolygonOffset(scale, bias: Float)
-// body_size: 63
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- SetShadowMapPolygonOffset  @006ac5c4  body=63  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetShadowMapPolygonOffset(scale, bias: Float) */
@@ -268,14 +208,8 @@ void __stdcall SetShadowMapPolygonOffset(float scale,float bias)
 }
 
 
-// ====================================================================== //
-// addr:      006ac4cc
-// name:      SetShadowMapScaleHeight
-// signature: DWS-native: procedure SetShadowMapScaleHeight(val: Float)
-// body_size: 35
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- SetShadowMapScaleHeight  @006ac4cc  body=35  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetShadowMapScaleHeight(val: Float) */
@@ -292,14 +226,8 @@ void __stdcall SetShadowMapScaleHeight(float val)
 }
 
 
-// ====================================================================== //
-// addr:      006ac468
-// name:      SetShadowMapSize
-// signature: DWS-native: procedure SetShadowMapSize(size: Integer)
-// body_size: 64
-// callers (0): (none)
-// callees (4): FUN_007101f0, FUN_0081c438, FUN_0081c4a8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetShadowMapSize  @006ac468  body=64  c=0/4 ---
+//   callees: FUN_007101f0, FUN_0081c438, FUN_0081c4a8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetShadowMapSize(size: Integer) */

@@ -4,39 +4,33 @@
 // =============================================================== //
 //
 // Table of contents:
-//   GetAirActive                                                 @ 0060322c  body=43, callers=0
-//   GetAirWeather                                                @ 00602dd0  body=44, callers=0
-//   GetAirWeatherIntervalTarget                                  @ 00602e90  body=44, callers=0
-//   GetAirWeatherRandom                                          @ 00602ef0  body=43, callers=0
-//   GetAirWeatherRandomEnd                                       @ 00602fb0  body=44, callers=0
-//   GetAirWeatherRandomStart                                     @ 00602f50  body=44, callers=0
-//   GetAirWeatherTarget                                          @ 00602e30  body=44, callers=0
-//   GetAirWindIntervalTarget                                     @ 00603170  body=44, callers=0
-//   GetAirWindRandom                                             @ 006031d0  body=43, callers=0
-//   GetAirWindVector                                             @ 00603028  body=98, callers=0
-//   GetAirWindVectorTarget                                       @ 006030d8  body=98, callers=0
-//   SetAirActive                                                 @ 006031fc  body=48, callers=0
-//   SetAirWeather                                                @ 00602d9c  body=51, callers=0
-//   SetAirWeatherIntervalTarget                                  @ 00602e5c  body=51, callers=0
-//   SetAirWeatherRandom                                          @ 00602ebc  body=50, callers=0
-//   SetAirWeatherRandomEnd                                       @ 00602f7c  body=51, callers=0
-//   SetAirWeatherRandomStart                                     @ 00602f1c  body=51, callers=0
-//   SetAirWeatherTarget                                          @ 00602dfc  body=51, callers=0
-//   SetAirWindIntervalTarget                                     @ 0060313c  body=51, callers=0
-//   SetAirWindRandom                                             @ 0060319c  body=50, callers=0
-//   SetAirWindVector                                             @ 00602fdc  body=73, callers=0
-//   SetAirWindVectorTarget                                       @ 0060308c  body=73, callers=0
+//   GetAirActive                                                 @ 0060322c  body=43, c=0/2
+//   GetAirWeather                                                @ 00602dd0  body=44, c=0/2
+//   GetAirWeatherIntervalTarget                                  @ 00602e90  body=44, c=0/2
+//   GetAirWeatherRandom                                          @ 00602ef0  body=43, c=0/2
+//   GetAirWeatherRandomEnd                                       @ 00602fb0  body=44, c=0/2
+//   GetAirWeatherRandomStart                                     @ 00602f50  body=44, c=0/2
+//   GetAirWeatherTarget                                          @ 00602e30  body=44, c=0/2
+//   GetAirWindIntervalTarget                                     @ 00603170  body=44, c=0/2
+//   GetAirWindRandom                                             @ 006031d0  body=43, c=0/2
+//   GetAirWindVector                                             @ 00603028  body=98, c=0/2
+//   GetAirWindVectorTarget                                       @ 006030d8  body=98, c=0/2
+//   SetAirActive                                                 @ 006031fc  body=48, c=0/2
+//   SetAirWeather                                                @ 00602d9c  body=51, c=0/3
+//   SetAirWeatherIntervalTarget                                  @ 00602e5c  body=51, c=0/3
+//   SetAirWeatherRandom                                          @ 00602ebc  body=50, c=0/3
+//   SetAirWeatherRandomEnd                                       @ 00602f7c  body=51, c=0/3
+//   SetAirWeatherRandomStart                                     @ 00602f1c  body=51, c=0/3
+//   SetAirWeatherTarget                                          @ 00602dfc  body=51, c=0/3
+//   SetAirWindIntervalTarget                                     @ 0060313c  body=51, c=0/3
+//   SetAirWindRandom                                             @ 0060319c  body=50, c=0/3
+//   SetAirWindVector                                             @ 00602fdc  body=73, c=0/3
+//   SetAirWindVectorTarget                                       @ 0060308c  body=73, c=0/3
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      0060322c
-// name:      GetAirActive
-// signature: DWS-native: function GetAirActive(): boolean
-// body_size: 43
-// callers (0): (none)
-// callees (2): FUN_00705e08, GetDMScriptRoot
-// ====================================================================== //
+// --- GetAirActive  @0060322c  body=43  c=0/2 ---
+//   callees: FUN_00705e08, GetDMScriptRoot
 
 
 /* DWS-native: function GetAirActive(): boolean */
@@ -58,14 +52,8 @@ bool __stdcall GetAirActive(void)
 }
 
 
-// ====================================================================== //
-// addr:      00602dd0
-// name:      GetAirWeather
-// signature: DWS-native: function GetAirWeather(): Integer
-// body_size: 44
-// callers (0): (none)
-// callees (2): FUN_00705e08, GetDMScriptRoot
-// ====================================================================== //
+// --- GetAirWeather  @00602dd0  body=44  c=0/2 ---
+//   callees: FUN_00705e08, GetDMScriptRoot
 
 
 /* DWS-native: function GetAirWeather(): Integer */
@@ -87,14 +75,8 @@ int __stdcall GetAirWeather(void)
 }
 
 
-// ====================================================================== //
-// addr:      00602e90
-// name:      GetAirWeatherIntervalTarget
-// signature: DWS-native: function GetAirWeatherIntervalTarget(): integer
-// body_size: 44
-// callers (0): (none)
-// callees (2): FUN_00705e08, GetDMScriptRoot
-// ====================================================================== //
+// --- GetAirWeatherIntervalTarget  @00602e90  body=44  c=0/2 ---
+//   callees: FUN_00705e08, GetDMScriptRoot
 
 
 /* DWS-native: function GetAirWeatherIntervalTarget(): integer */
@@ -116,14 +98,8 @@ int __stdcall GetAirWeatherIntervalTarget(void)
 }
 
 
-// ====================================================================== //
-// addr:      00602ef0
-// name:      GetAirWeatherRandom
-// signature: DWS-native: function GetAirWeatherRandom(): boolean
-// body_size: 43
-// callers (0): (none)
-// callees (2): FUN_00705e08, GetDMScriptRoot
-// ====================================================================== //
+// --- GetAirWeatherRandom  @00602ef0  body=43  c=0/2 ---
+//   callees: FUN_00705e08, GetDMScriptRoot
 
 
 /* DWS-native: function GetAirWeatherRandom(): boolean */
@@ -145,14 +121,8 @@ bool __stdcall GetAirWeatherRandom(void)
 }
 
 
-// ====================================================================== //
-// addr:      00602fb0
-// name:      GetAirWeatherRandomEnd
-// signature: DWS-native: function GetAirWeatherRandomEnd : Integer
-// body_size: 44
-// callers (0): (none)
-// callees (2): FUN_00705e08, GetDMScriptRoot
-// ====================================================================== //
+// --- GetAirWeatherRandomEnd  @00602fb0  body=44  c=0/2 ---
+//   callees: FUN_00705e08, GetDMScriptRoot
 
 
 /* DWS-native: function GetAirWeatherRandomEnd : Integer */
@@ -174,14 +144,8 @@ int __stdcall GetAirWeatherRandomEnd(void)
 }
 
 
-// ====================================================================== //
-// addr:      00602f50
-// name:      GetAirWeatherRandomStart
-// signature: DWS-native: function GetAirWeatherRandomStart : Integer
-// body_size: 44
-// callers (0): (none)
-// callees (2): FUN_00705e08, GetDMScriptRoot
-// ====================================================================== //
+// --- GetAirWeatherRandomStart  @00602f50  body=44  c=0/2 ---
+//   callees: FUN_00705e08, GetDMScriptRoot
 
 
 /* DWS-native: function GetAirWeatherRandomStart : Integer */
@@ -203,14 +167,8 @@ int __stdcall GetAirWeatherRandomStart(void)
 }
 
 
-// ====================================================================== //
-// addr:      00602e30
-// name:      GetAirWeatherTarget
-// signature: DWS-native: function GetAirWeatherTarget(): Integer
-// body_size: 44
-// callers (0): (none)
-// callees (2): FUN_00705e08, GetDMScriptRoot
-// ====================================================================== //
+// --- GetAirWeatherTarget  @00602e30  body=44  c=0/2 ---
+//   callees: FUN_00705e08, GetDMScriptRoot
 
 
 /* DWS-native: function GetAirWeatherTarget(): Integer */
@@ -232,14 +190,8 @@ int __stdcall GetAirWeatherTarget(void)
 }
 
 
-// ====================================================================== //
-// addr:      00603170
-// name:      GetAirWindIntervalTarget
-// signature: DWS-native: function GetAirWindIntervalTarget(): integer
-// body_size: 44
-// callers (0): (none)
-// callees (2): FUN_00705e08, GetDMScriptRoot
-// ====================================================================== //
+// --- GetAirWindIntervalTarget  @00603170  body=44  c=0/2 ---
+//   callees: FUN_00705e08, GetDMScriptRoot
 
 
 /* DWS-native: function GetAirWindIntervalTarget(): integer */
@@ -261,14 +213,8 @@ int __stdcall GetAirWindIntervalTarget(void)
 }
 
 
-// ====================================================================== //
-// addr:      006031d0
-// name:      GetAirWindRandom
-// signature: DWS-native: function GetAirWindRandom(): boolean
-// body_size: 43
-// callers (0): (none)
-// callees (2): FUN_00705e08, GetDMScriptRoot
-// ====================================================================== //
+// --- GetAirWindRandom  @006031d0  body=43  c=0/2 ---
+//   callees: FUN_00705e08, GetDMScriptRoot
 
 
 /* DWS-native: function GetAirWindRandom(): boolean */
@@ -290,14 +236,8 @@ bool __stdcall GetAirWindRandom(void)
 }
 
 
-// ====================================================================== //
-// addr:      00603028
-// name:      GetAirWindVector
-// signature: DWS-native: procedure GetAirWindVector(var x, y, z: Float)
-// body_size: 98
-// callers (0): (none)
-// callees (2): FUN_00705e08, GetDMScriptRoot
-// ====================================================================== //
+// --- GetAirWindVector  @00603028  body=98  c=0/2 ---
+//   callees: FUN_00705e08, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetAirWindVector(var x, y, z: Float) */
@@ -324,14 +264,8 @@ void __stdcall GetAirWindVector(float *x,float y,float z)
 }
 
 
-// ====================================================================== //
-// addr:      006030d8
-// name:      GetAirWindVectorTarget
-// signature: DWS-native: procedure GetAirWindVectorTarget(var x, y, z: Float)
-// body_size: 98
-// callers (0): (none)
-// callees (2): FUN_00705e08, GetDMScriptRoot
-// ====================================================================== //
+// --- GetAirWindVectorTarget  @006030d8  body=98  c=0/2 ---
+//   callees: FUN_00705e08, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetAirWindVectorTarget(var x, y, z: Float) */
@@ -358,14 +292,8 @@ void __stdcall GetAirWindVectorTarget(float *x,float y,float z)
 }
 
 
-// ====================================================================== //
-// addr:      006031fc
-// name:      SetAirActive
-// signature: DWS-native: procedure SetAirActive(active: boolean)
-// body_size: 48
-// callers (0): (none)
-// callees (2): FUN_00705e08, GetDMScriptRoot
-// ====================================================================== //
+// --- SetAirActive  @006031fc  body=48  c=0/2 ---
+//   callees: FUN_00705e08, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetAirActive(active: boolean) */
@@ -386,14 +314,8 @@ void __stdcall SetAirActive(bool active)
 }
 
 
-// ====================================================================== //
-// addr:      00602d9c
-// name:      SetAirWeather
-// signature: DWS-native: procedure SetAirWeather(weather: Integer)
-// body_size: 51
-// callers (0): (none)
-// callees (3): FUN_0058ead0, FUN_00705e08, GetDMScriptRoot
-// ====================================================================== //
+// --- SetAirWeather  @00602d9c  body=51  c=0/3 ---
+//   callees: FUN_0058ead0, FUN_00705e08, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetAirWeather(weather: Integer) */
@@ -414,14 +336,8 @@ void __stdcall SetAirWeather(int weather)
 }
 
 
-// ====================================================================== //
-// addr:      00602e5c
-// name:      SetAirWeatherIntervalTarget
-// signature: DWS-native: procedure SetAirWeatherIntervalTarget(weatherintervaltarget: integer)
-// body_size: 51
-// callers (0): (none)
-// callees (3): FUN_0058eb90, FUN_00705e08, GetDMScriptRoot
-// ====================================================================== //
+// --- SetAirWeatherIntervalTarget  @00602e5c  body=51  c=0/3 ---
+//   callees: FUN_0058eb90, FUN_00705e08, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetAirWeatherIntervalTarget(weatherintervaltarget: integer) */
@@ -442,14 +358,8 @@ void __stdcall SetAirWeatherIntervalTarget(int weatherintervaltarget)
 }
 
 
-// ====================================================================== //
-// addr:      00602ebc
-// name:      SetAirWeatherRandom
-// signature: DWS-native: procedure SetAirWeatherRandom(weatherrandom: boolean)
-// body_size: 50
-// callers (0): (none)
-// callees (3): FUN_0058ebfc, FUN_00705e08, GetDMScriptRoot
-// ====================================================================== //
+// --- SetAirWeatherRandom  @00602ebc  body=50  c=0/3 ---
+//   callees: FUN_0058ebfc, FUN_00705e08, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetAirWeatherRandom(weatherrandom: boolean) */
@@ -470,14 +380,8 @@ void __stdcall SetAirWeatherRandom(bool weatherrandom)
 }
 
 
-// ====================================================================== //
-// addr:      00602f7c
-// name:      SetAirWeatherRandomEnd
-// signature: DWS-native: procedure SetAirWeatherRandomEnd(weatherrandomend: integer)
-// body_size: 51
-// callers (0): (none)
-// callees (3): FUN_0058ec08, FUN_00705e08, GetDMScriptRoot
-// ====================================================================== //
+// --- SetAirWeatherRandomEnd  @00602f7c  body=51  c=0/3 ---
+//   callees: FUN_0058ec08, FUN_00705e08, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetAirWeatherRandomEnd(weatherrandomend: integer) */
@@ -498,14 +402,8 @@ void __stdcall SetAirWeatherRandomEnd(int weatherrandomend)
 }
 
 
-// ====================================================================== //
-// addr:      00602f1c
-// name:      SetAirWeatherRandomStart
-// signature: DWS-native: procedure SetAirWeatherRandomStart(weatherrandomstart: integer)
-// body_size: 51
-// callers (0): (none)
-// callees (3): FUN_0058ec00, FUN_00705e08, GetDMScriptRoot
-// ====================================================================== //
+// --- SetAirWeatherRandomStart  @00602f1c  body=51  c=0/3 ---
+//   callees: FUN_0058ec00, FUN_00705e08, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetAirWeatherRandomStart(weatherrandomstart: integer) */
@@ -526,14 +424,8 @@ void __stdcall SetAirWeatherRandomStart(int weatherrandomstart)
 }
 
 
-// ====================================================================== //
-// addr:      00602dfc
-// name:      SetAirWeatherTarget
-// signature: DWS-native: procedure SetAirWeatherTarget(weathertarget: Integer)
-// body_size: 51
-// callers (0): (none)
-// callees (3): FUN_0058eb00, FUN_00705e08, GetDMScriptRoot
-// ====================================================================== //
+// --- SetAirWeatherTarget  @00602dfc  body=51  c=0/3 ---
+//   callees: FUN_0058eb00, FUN_00705e08, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetAirWeatherTarget(weathertarget: Integer) */
@@ -554,14 +446,8 @@ void __stdcall SetAirWeatherTarget(int weathertarget)
 }
 
 
-// ====================================================================== //
-// addr:      0060313c
-// name:      SetAirWindIntervalTarget
-// signature: DWS-native: procedure SetAirWindIntervalTarget(windintervaltarget: integer)
-// body_size: 51
-// callers (0): (none)
-// callees (3): FUN_0058ec94, FUN_00705e08, GetDMScriptRoot
-// ====================================================================== //
+// --- SetAirWindIntervalTarget  @0060313c  body=51  c=0/3 ---
+//   callees: FUN_0058ec94, FUN_00705e08, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetAirWindIntervalTarget(windintervaltarget: integer) */
@@ -582,14 +468,8 @@ void __stdcall SetAirWindIntervalTarget(int windintervaltarget)
 }
 
 
-// ====================================================================== //
-// addr:      0060319c
-// name:      SetAirWindRandom
-// signature: DWS-native: procedure SetAirWindRandom(windrandom: boolean)
-// body_size: 50
-// callers (0): (none)
-// callees (3): FUN_0058ed04, FUN_00705e08, GetDMScriptRoot
-// ====================================================================== //
+// --- SetAirWindRandom  @0060319c  body=50  c=0/3 ---
+//   callees: FUN_0058ed04, FUN_00705e08, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetAirWindRandom(windrandom: boolean) */
@@ -610,14 +490,8 @@ void __stdcall SetAirWindRandom(bool windrandom)
 }
 
 
-// ====================================================================== //
-// addr:      00602fdc
-// name:      SetAirWindVector
-// signature: DWS-native: procedure SetAirWindVector(x: Float; y: Float; z: Float)
-// body_size: 73
-// callers (0): (none)
-// callees (3): FUN_0058ec10, FUN_00705e08, GetDMScriptRoot
-// ====================================================================== //
+// --- SetAirWindVector  @00602fdc  body=73  c=0/3 ---
+//   callees: FUN_0058ec10, FUN_00705e08, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetAirWindVector(x: Float; y: Float; z: Float) */
@@ -644,14 +518,8 @@ void __stdcall SetAirWindVector(float x,float y,float z)
 }
 
 
-// ====================================================================== //
-// addr:      0060308c
-// name:      SetAirWindVectorTarget
-// signature: DWS-native: procedure SetAirWindVectorTarget(x: Float; y: Float; z: Float)
-// body_size: 73
-// callers (0): (none)
-// callees (3): FUN_0058ec20, FUN_00705e08, GetDMScriptRoot
-// ====================================================================== //
+// --- SetAirWindVectorTarget  @0060308c  body=73  c=0/3 ---
+//   callees: FUN_0058ec20, FUN_00705e08, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetAirWindVectorTarget(x: Float; y: Float; z: Float) */

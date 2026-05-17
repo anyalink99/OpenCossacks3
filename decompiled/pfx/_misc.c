@@ -4,31 +4,25 @@
 // =============================================================== //
 //
 // Table of contents:
-//   GetPFXAnimatedSpriteFXManagerExisted                         @ 006df8c0  body=32, callers=0
-//   GetPFXAtmosphereFXManagerExisted                             @ 006df880  body=32, callers=0
-//   GetPFXFountainFXManagerExisted                               @ 006df840  body=32, callers=0
-//   GetPFXManagerExisted                                         @ 006deaa0  body=37, callers=0
-//   GetPFXManagerType                                            @ 006deb1c  body=80, callers=0
-//   GetPFXSpriteFXManagerExisted                                 @ 006df8a0  body=32, callers=0
-//   GetPFXThorFXManagerExisted                                   @ 006df8e0  body=32, callers=0
-//   GetPFXThorFXManagerMaxPoints                                 @ 006df900  body=61, callers=0
-//   GetPFXTracerFXManagerExisted                                 @ 006df820  body=32, callers=0
-//   GetPFXTrailFXManagerExisted                                  @ 006df860  body=32, callers=0
-//   LoadPFXManagerFromParser                                     @ 006dec20  body=61, callers=0
-//   SavePFXManagerToParser                                       @ 006debe0  body=61, callers=0
-//   SetPFXManagerType                                            @ 006deb6c  body=69, callers=0
-//   SetPFXThorFXManagerMaxPoints                                 @ 006df940  body=62, callers=0
+//   GetPFXAnimatedSpriteFXManagerExisted                         @ 006df8c0  body=32, c=0/2
+//   GetPFXAtmosphereFXManagerExisted                             @ 006df880  body=32, c=0/2
+//   GetPFXFountainFXManagerExisted                               @ 006df840  body=32, c=0/2
+//   GetPFXManagerExisted                                         @ 006deaa0  body=37, c=0/2
+//   GetPFXManagerType                                            @ 006deb1c  body=80, c=0/5
+//   GetPFXSpriteFXManagerExisted                                 @ 006df8a0  body=32, c=0/2
+//   GetPFXThorFXManagerExisted                                   @ 006df8e0  body=32, c=0/2
+//   GetPFXThorFXManagerMaxPoints                                 @ 006df900  body=61, c=0/3
+//   GetPFXTracerFXManagerExisted                                 @ 006df820  body=32, c=0/2
+//   GetPFXTrailFXManagerExisted                                  @ 006df860  body=32, c=0/2
+//   LoadPFXManagerFromParser                                     @ 006dec20  body=61, c=0/4
+//   SavePFXManagerToParser                                       @ 006debe0  body=61, c=0/4
+//   SetPFXManagerType                                            @ 006deb6c  body=69, c=0/4
+//   SetPFXThorFXManagerMaxPoints                                 @ 006df940  body=62, c=0/4
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      006df8c0
-// name:      GetPFXAnimatedSpriteFXManagerExisted
-// signature: DWS-native: function GetPFXAnimatedSpriteFXManagerExisted(const managername: String): Boolean
-// body_size: 32
-// callers (0): (none)
-// callees (2): FUN_00760984, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPFXAnimatedSpriteFXManagerExisted  @006df8c0  body=32  c=0/2 ---
+//   callees: FUN_00760984, GetDMScriptRoot
 
 
 /* DWS-native: function GetPFXAnimatedSpriteFXManagerExisted(const managername: String): Boolean */
@@ -45,14 +39,8 @@ bool __stdcall GetPFXAnimatedSpriteFXManagerExisted(char *managername)
 }
 
 
-// ====================================================================== //
-// addr:      006df880
-// name:      GetPFXAtmosphereFXManagerExisted
-// signature: DWS-native: function GetPFXAtmosphereFXManagerExisted(const managername: String): Boolean
-// body_size: 32
-// callers (0): (none)
-// callees (2): FUN_00760944, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPFXAtmosphereFXManagerExisted  @006df880  body=32  c=0/2 ---
+//   callees: FUN_00760944, GetDMScriptRoot
 
 
 /* DWS-native: function GetPFXAtmosphereFXManagerExisted(const managername: String): Boolean */
@@ -69,14 +57,8 @@ bool __stdcall GetPFXAtmosphereFXManagerExisted(char *managername)
 }
 
 
-// ====================================================================== //
-// addr:      006df840
-// name:      GetPFXFountainFXManagerExisted
-// signature: DWS-native: function GetPFXFountainFXManagerExisted(const managername: String): Boolean
-// body_size: 32
-// callers (0): (none)
-// callees (2): FUN_00760904, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPFXFountainFXManagerExisted  @006df840  body=32  c=0/2 ---
+//   callees: FUN_00760904, GetDMScriptRoot
 
 
 /* DWS-native: function GetPFXFountainFXManagerExisted(const managername: String): Boolean */
@@ -93,14 +75,8 @@ bool __stdcall GetPFXFountainFXManagerExisted(char *managername)
 }
 
 
-// ====================================================================== //
-// addr:      006deaa0
-// name:      GetPFXManagerExisted
-// signature: DWS-native: function GetPFXManagerExisted(const managername: String): Boolean
-// body_size: 37
-// callers (0): (none)
-// callees (2): FUN_0076046c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPFXManagerExisted  @006deaa0  body=37  c=0/2 ---
+//   callees: FUN_0076046c, GetDMScriptRoot
 
 
 /* DWS-native: function GetPFXManagerExisted(const managername: String): Boolean */
@@ -116,14 +92,8 @@ bool __stdcall GetPFXManagerExisted(char *managername)
 }
 
 
-// ====================================================================== //
-// addr:      006deb1c
-// name:      GetPFXManagerType
-// signature: DWS-native: function GetPFXManagerType(const managername: String): String
-// body_size: 80
-// callers (0): (none)
-// callees (5): FUN_00405400, FUN_00405454, FUN_0075f3c0, FUN_0076046c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPFXManagerType  @006deb1c  body=80  c=0/5 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_0075f3c0, FUN_0076046c, GetDMScriptRoot
 
 
 /* DWS-native: function GetPFXManagerType(const managername: String): String */
@@ -151,14 +121,8 @@ char * __stdcall GetPFXManagerType(char *managername)
 }
 
 
-// ====================================================================== //
-// addr:      006df8a0
-// name:      GetPFXSpriteFXManagerExisted
-// signature: DWS-native: function GetPFXSpriteFXManagerExisted(const managername: String): Boolean
-// body_size: 32
-// callers (0): (none)
-// callees (2): FUN_00760964, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPFXSpriteFXManagerExisted  @006df8a0  body=32  c=0/2 ---
+//   callees: FUN_00760964, GetDMScriptRoot
 
 
 /* DWS-native: function GetPFXSpriteFXManagerExisted(const managername: String): Boolean */
@@ -175,14 +139,8 @@ bool __stdcall GetPFXSpriteFXManagerExisted(char *managername)
 }
 
 
-// ====================================================================== //
-// addr:      006df8e0
-// name:      GetPFXThorFXManagerExisted
-// signature: DWS-native: function GetPFXThorFXManagerExisted(const managername: String): Boolean
-// body_size: 32
-// callers (0): (none)
-// callees (2): FUN_007608e4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPFXThorFXManagerExisted  @006df8e0  body=32  c=0/2 ---
+//   callees: FUN_007608e4, GetDMScriptRoot
 
 
 /* DWS-native: function GetPFXThorFXManagerExisted(const managername: String): Boolean */
@@ -199,14 +157,8 @@ bool __stdcall GetPFXThorFXManagerExisted(char *managername)
 }
 
 
-// ====================================================================== //
-// addr:      006df900
-// name:      GetPFXThorFXManagerMaxPoints
-// signature: DWS-native: function GetPFXThorFXManagerMaxPoints(const managername: String): Integer
-// body_size: 61
-// callers (0): (none)
-// callees (3): FUN_0075f3c0, FUN_0076046c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPFXThorFXManagerMaxPoints  @006df900  body=61  c=0/3 ---
+//   callees: FUN_0075f3c0, FUN_0076046c, GetDMScriptRoot
 
 
 /* DWS-native: function GetPFXThorFXManagerMaxPoints(const managername: String): Integer */
@@ -226,14 +178,8 @@ int __stdcall GetPFXThorFXManagerMaxPoints(char *managername)
 }
 
 
-// ====================================================================== //
-// addr:      006df820
-// name:      GetPFXTracerFXManagerExisted
-// signature: DWS-native: function GetPFXTracerFXManagerExisted(const managername: String): Boolean
-// body_size: 32
-// callers (0): (none)
-// callees (2): FUN_007608c4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPFXTracerFXManagerExisted  @006df820  body=32  c=0/2 ---
+//   callees: FUN_007608c4, GetDMScriptRoot
 
 
 /* DWS-native: function GetPFXTracerFXManagerExisted(const managername: String): Boolean */
@@ -250,14 +196,8 @@ bool __stdcall GetPFXTracerFXManagerExisted(char *managername)
 }
 
 
-// ====================================================================== //
-// addr:      006df860
-// name:      GetPFXTrailFXManagerExisted
-// signature: DWS-native: function GetPFXTrailFXManagerExisted(const managername: String): Boolean
-// body_size: 32
-// callers (0): (none)
-// callees (2): FUN_00760924, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPFXTrailFXManagerExisted  @006df860  body=32  c=0/2 ---
+//   callees: FUN_00760924, GetDMScriptRoot
 
 
 /* DWS-native: function GetPFXTrailFXManagerExisted(const managername: String): Boolean */
@@ -274,14 +214,8 @@ bool __stdcall GetPFXTrailFXManagerExisted(char *managername)
 }
 
 
-// ====================================================================== //
-// addr:      006dec20
-// name:      LoadPFXManagerFromParser
-// signature: DWS-native: procedure LoadPFXManagerFromParser(const managername: String; const parser: Integer)
-// body_size: 61
-// callers (0): (none)
-// callees (4): FUN_006d88c4, FUN_0075fee0, FUN_0076046c, GetDMScriptRoot
-// ====================================================================== //
+// --- LoadPFXManagerFromParser  @006dec20  body=61  c=0/4 ---
+//   callees: FUN_006d88c4, FUN_0075fee0, FUN_0076046c, GetDMScriptRoot
 
 
 /* DWS-native: procedure LoadPFXManagerFromParser(const managername: String; const parser: Integer)
@@ -303,14 +237,8 @@ void __stdcall LoadPFXManagerFromParser(char *managername,int parser)
 }
 
 
-// ====================================================================== //
-// addr:      006debe0
-// name:      SavePFXManagerToParser
-// signature: DWS-native: procedure SavePFXManagerToParser(const managername: String; const parser: Integer)
-// body_size: 61
-// callers (0): (none)
-// callees (4): FUN_006d88c4, FUN_00760124, FUN_0076046c, GetDMScriptRoot
-// ====================================================================== //
+// --- SavePFXManagerToParser  @006debe0  body=61  c=0/4 ---
+//   callees: FUN_006d88c4, FUN_00760124, FUN_0076046c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SavePFXManagerToParser(const managername: String; const parser: Integer) */
@@ -331,14 +259,8 @@ void __stdcall SavePFXManagerToParser(char *managername,int parser)
 }
 
 
-// ====================================================================== //
-// addr:      006deb6c
-// name:      SetPFXManagerType
-// signature: DWS-native: procedure SetPFXManagerType(const managername, pfxtype: String)
-// body_size: 69
-// callers (0): (none)
-// callees (4): FUN_0075f490, FUN_0076046c, FUN_00895358, GetDMScriptRoot
-// ====================================================================== //
+// --- SetPFXManagerType  @006deb6c  body=69  c=0/4 ---
+//   callees: FUN_0075f490, FUN_0076046c, FUN_00895358, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetPFXManagerType(const managername, pfxtype: String) */
@@ -359,14 +281,8 @@ void __stdcall SetPFXManagerType(char *managername,char *pfxtype)
 }
 
 
-// ====================================================================== //
-// addr:      006df940
-// name:      SetPFXThorFXManagerMaxPoints
-// signature: DWS-native: procedure SetPFXThorFXManagerMaxPoints(const managername: String; const val: Integer)
-// body_size: 62
-// callers (0): (none)
-// callees (4): FUN_0075f3c0, FUN_0076046c, FUN_0087e6a4, GetDMScriptRoot
-// ====================================================================== //
+// --- SetPFXThorFXManagerMaxPoints  @006df940  body=62  c=0/4 ---
+//   callees: FUN_0075f3c0, FUN_0076046c, FUN_0087e6a4, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetPFXThorFXManagerMaxPoints(const managername: String; const val: Integer)

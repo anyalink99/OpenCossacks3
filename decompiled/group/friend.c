@@ -4,26 +4,20 @@
 // =============================================================== //
 //
 // Table of contents:
-//   GetGroupFriendCountInQuarterByHandle                         @ 00664384  body=39, callers=0
-//   GetGroupFriendGRHandleInAreaByHandle                         @ 00663934  body=222, callers=0
-//   GetGroupFriendGroupBetweenGroupByHandle                      @ 00663ee0  body=71, callers=0
-//   GetGroupFriendGroupBetweenGroupInMyFOVByHandle               @ 00663f70  body=74, callers=0
-//   GetGroupFriendGroupBetweenGroupLineByHandle                  @ 00663f28  body=71, callers=0
-//   GetGroupFriendGroupDataDistByHandle                          @ 00663d88  body=48, callers=0
-//   GetGroupFriendGroupDataHandleByHandle                        @ 00663d58  body=47, callers=0
-//   GetGroupFriendGroupDataHisRQByHandle                         @ 00663de8  body=45, callers=0
-//   GetGroupFriendGroupDataMyRQByHandle                          @ 00663db8  body=45, callers=0
+//   GetGroupFriendCountInQuarterByHandle                         @ 00664384  body=39, c=0/3
+//   GetGroupFriendGRHandleInAreaByHandle                         @ 00663934  body=222, c=0/9
+//   GetGroupFriendGroupBetweenGroupByHandle                      @ 00663ee0  body=71, c=0/4
+//   GetGroupFriendGroupBetweenGroupInMyFOVByHandle               @ 00663f70  body=74, c=0/4
+//   GetGroupFriendGroupBetweenGroupLineByHandle                  @ 00663f28  body=71, c=0/4
+//   GetGroupFriendGroupDataDistByHandle                          @ 00663d88  body=48, c=0/3
+//   GetGroupFriendGroupDataHandleByHandle                        @ 00663d58  body=47, c=0/4
+//   GetGroupFriendGroupDataHisRQByHandle                         @ 00663de8  body=45, c=0/3
+//   GetGroupFriendGroupDataMyRQByHandle                          @ 00663db8  body=45, c=0/3
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      00664384
-// name:      GetGroupFriendCountInQuarterByHandle
-// signature: DWS-native: function GetGroupFriendCountInQuarterByHandle(grhandle: Integer; dist: Float; rq: Integer): Integer
-// body_size: 39
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007b26f4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupFriendCountInQuarterByHandle  @00664384  body=39  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007b26f4, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupFriendCountInQuarterByHandle(grhandle: Integer; dist: Float; rq:
@@ -48,14 +42,8 @@ int __stdcall GetGroupFriendCountInQuarterByHandle(int grhandle,float dist,int r
 }
 
 
-// ====================================================================== //
-// addr:      00663934
-// name:      GetGroupFriendGRHandleInAreaByHandle
-// signature: DWS-native: function GetGroupFriendGRHandleInAreaByHandle(grhandle: Integer; x: Float; y: Float; width: Float; height: Float): Integer
-// body_size: 222
-// callers (0): (none)
-// callees (9): FUN_0040470c, FUN_007060d8, FUN_0078eb78, FUN_007b03c0, FUN_007b049c, FUN_007bdf28, FUN_007bdf54, FUN_007bdf6c, ... +1 more
-// ====================================================================== //
+// --- GetGroupFriendGRHandleInAreaByHandle  @00663934  body=222  c=0/9 ---
+//   callees: FUN_0040470c, FUN_007060d8, FUN_0078eb78, FUN_007b03c0, FUN_007b049c, FUN_007bdf28, FUN_007bdf54, FUN_007bdf6c, ... +1 more
 
 
 /* DWS-native: function GetGroupFriendGRHandleInAreaByHandle(grhandle: Integer; x: Float; y: Float;
@@ -109,14 +97,8 @@ LAB_006639e6:
 }
 
 
-// ====================================================================== //
-// addr:      00663ee0
-// name:      GetGroupFriendGroupBetweenGroupByHandle
-// signature: DWS-native: function GetGroupFriendGroupBetweenGroupByHandle(grhandle: Integer; togrhandle: Integer): Integer
-// body_size: 71
-// callers (0): (none)
-// callees (4): FUN_007060d8, FUN_007b03c0, FUN_007b2bb8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupFriendGroupBetweenGroupByHandle  @00663ee0  body=71  c=0/4 ---
+//   callees: FUN_007060d8, FUN_007b03c0, FUN_007b2bb8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupFriendGroupBetweenGroupByHandle(grhandle: Integer; togrhandle:
@@ -149,14 +131,8 @@ int __stdcall GetGroupFriendGroupBetweenGroupByHandle(int grhandle,int togrhandl
 }
 
 
-// ====================================================================== //
-// addr:      00663f70
-// name:      GetGroupFriendGroupBetweenGroupInMyFOVByHandle
-// signature: DWS-native: function GetGroupFriendGroupBetweenGroupInMyFOVByHandle(grhandle: Integer; togrhandle: Integer; aFOV: Float): Integer
-// body_size: 74
-// callers (0): (none)
-// callees (4): FUN_007060d8, FUN_007b03c0, FUN_007b3010, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupFriendGroupBetweenGroupInMyFOVByHandle  @00663f70  body=74  c=0/4 ---
+//   callees: FUN_007060d8, FUN_007b03c0, FUN_007b3010, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupFriendGroupBetweenGroupInMyFOVByHandle(grhandle: Integer;
@@ -190,14 +166,8 @@ int __stdcall GetGroupFriendGroupBetweenGroupInMyFOVByHandle(int grhandle,int to
 }
 
 
-// ====================================================================== //
-// addr:      00663f28
-// name:      GetGroupFriendGroupBetweenGroupLineByHandle
-// signature: DWS-native: function GetGroupFriendGroupBetweenGroupLineByHandle(grhandle: Integer; togrhandle: Integer): Integer
-// body_size: 71
-// callers (0): (none)
-// callees (4): FUN_007060d8, FUN_007b03c0, FUN_007b2eb4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupFriendGroupBetweenGroupLineByHandle  @00663f28  body=71  c=0/4 ---
+//   callees: FUN_007060d8, FUN_007b03c0, FUN_007b2eb4, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupFriendGroupBetweenGroupLineByHandle(grhandle: Integer; togrhandle:
@@ -230,14 +200,8 @@ int __stdcall GetGroupFriendGroupBetweenGroupLineByHandle(int grhandle,int togrh
 }
 
 
-// ====================================================================== //
-// addr:      00663d88
-// name:      GetGroupFriendGroupDataDistByHandle
-// signature: DWS-native: function GetGroupFriendGroupDataDistByHandle(grhandle: Integer; index: Integer): Float
-// body_size: 48
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007b25ac, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupFriendGroupDataDistByHandle  @00663d88  body=48  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007b25ac, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupFriendGroupDataDistByHandle(grhandle: Integer; index: Integer):
@@ -262,14 +226,8 @@ float __stdcall GetGroupFriendGroupDataDistByHandle(int grhandle,int index)
 }
 
 
-// ====================================================================== //
-// addr:      00663d58
-// name:      GetGroupFriendGroupDataHandleByHandle
-// signature: DWS-native: function GetGroupFriendGroupDataHandleByHandle(grhandle: Integer; index: Integer): Integer
-// body_size: 47
-// callers (0): (none)
-// callees (4): FUN_007060d8, FUN_007b03c0, FUN_007b257c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupFriendGroupDataHandleByHandle  @00663d58  body=47  c=0/4 ---
+//   callees: FUN_007060d8, FUN_007b03c0, FUN_007b257c, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupFriendGroupDataHandleByHandle(grhandle: Integer; index: Integer):
@@ -294,14 +252,8 @@ int __stdcall GetGroupFriendGroupDataHandleByHandle(int grhandle,int index)
 }
 
 
-// ====================================================================== //
-// addr:      00663de8
-// name:      GetGroupFriendGroupDataHisRQByHandle
-// signature: DWS-native: function GetGroupFriendGroupDataHisRQByHandle(grhandle: Integer; index: Integer): Integer
-// body_size: 45
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007b2610, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupFriendGroupDataHisRQByHandle  @00663de8  body=45  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007b2610, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupFriendGroupDataHisRQByHandle(grhandle: Integer; index: Integer):
@@ -327,14 +279,8 @@ int __stdcall GetGroupFriendGroupDataHisRQByHandle(int grhandle,int index)
 }
 
 
-// ====================================================================== //
-// addr:      00663db8
-// name:      GetGroupFriendGroupDataMyRQByHandle
-// signature: DWS-native: function GetGroupFriendGroupDataMyRQByHandle(grhandle: Integer; index: Integer): Integer
-// body_size: 45
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007b25e4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupFriendGroupDataMyRQByHandle  @00663db8  body=45  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007b25e4, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupFriendGroupDataMyRQByHandle(grhandle: Integer; index: Integer):

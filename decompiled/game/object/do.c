@@ -4,26 +4,20 @@
 // =============================================================== //
 //
 // Table of contents:
-//   GameObjectDoFastFrmAnimProgressChildrenByHandle              @ 0064fff8  body=62, callers=0
-//   GameObjectDoProcessFriendsStateLogic1                        @ 0065405c  body=605, callers=0
-//   GameObjectDoProgressByHandle                                 @ 00657080  body=62, callers=0
-//   GameObjectDoProgressDeltaByHandle                            @ 006570c0  body=82, callers=0
-//   GameObjectDoRayCastNormalize                                 @ 00650ad8  body=47, callers=0
-//   GameObjectDoRayCastTerrainByHandle                           @ 006506e0  body=38, callers=0
-//   GetGameObjectDoFindEnemyStateLogic0                          @ 006547ac  body=165, callers=0
-//   GetGameObjectDoProcessFriendsStateLogic0                     @ 00653f48  body=274, callers=0
-//   GetGameObjectDoProcessFriendsStateLogic3                     @ 00654690  body=284, callers=0
+//   GameObjectDoFastFrmAnimProgressChildrenByHandle              @ 0064fff8  body=62, c=0/4
+//   GameObjectDoProcessFriendsStateLogic1                        @ 0065405c  body=605, c=0/18
+//   GameObjectDoProgressByHandle                                 @ 00657080  body=62, c=0/3
+//   GameObjectDoProgressDeltaByHandle                            @ 006570c0  body=82, c=0/3
+//   GameObjectDoRayCastNormalize                                 @ 00650ad8  body=47, c=0/4
+//   GameObjectDoRayCastTerrainByHandle                           @ 006506e0  body=38, c=0/3
+//   GetGameObjectDoFindEnemyStateLogic0                          @ 006547ac  body=165, c=0/8
+//   GetGameObjectDoProcessFriendsStateLogic0                     @ 00653f48  body=274, c=0/9
+//   GetGameObjectDoProcessFriendsStateLogic3                     @ 00654690  body=284, c=0/9
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      0064fff8
-// name:      GameObjectDoFastFrmAnimProgressChildrenByHandle
-// signature: DWS-native: procedure GameObjectDoFastFrmAnimProgressChildrenByHandle(gohandle: Integer)
-// body_size: 62
-// callers (0): (none)
-// callees (4): FUN_0050b6d4, FUN_00706090, FUN_007c4ea4, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectDoFastFrmAnimProgressChildrenByHandle  @0064fff8  body=62  c=0/4 ---
+//   callees: FUN_0050b6d4, FUN_00706090, FUN_007c4ea4, GetDMScriptRoot
 
 
 /* DWS-native: procedure GameObjectDoFastFrmAnimProgressChildrenByHandle(gohandle: Integer) */
@@ -47,14 +41,8 @@ void __stdcall GameObjectDoFastFrmAnimProgressChildrenByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      0065405c
-// name:      GameObjectDoProcessFriendsStateLogic1
-// signature: DWS-native: procedure GameObjectDoProcessFriendsStateLogic1(const gohandle, ffov, fcoltag_equal, fcountcolobjs_greater, fgroupstackindextoincval, fcoltagtoset: Integer; const fexecutestate: String; fhisrelquart_equal, fmyrelq_equal: Integer)
-// body_size: 605
-// callers (0): (none)
-// callees (18): FUN_00405400, FUN_0040be30, FUN_00706090, FUN_0078eb78, FUN_007c32ec, FUN_007c7eac, FUN_007ca4f8, FUN_007cc808, ... +10 more
-// ====================================================================== //
+// --- GameObjectDoProcessFriendsStateLogic1  @0065405c  body=605  c=0/18 ---
+//   callees: FUN_00405400, FUN_0040be30, FUN_00706090, FUN_0078eb78, FUN_007c32ec, FUN_007c7eac, FUN_007ca4f8, FUN_007cc808, ... +10 more
 
 
 /* DWS-native: procedure GameObjectDoProcessFriendsStateLogic1(const gohandle, ffov, fcoltag_equal,
@@ -161,14 +149,8 @@ GameObjectDoProcessFriendsStateLogic1
 }
 
 
-// ====================================================================== //
-// addr:      00657080
-// name:      GameObjectDoProgressByHandle
-// signature: DWS-native: procedure GameObjectDoProgressByHandle(const gohnd: Integer)
-// body_size: 62
-// callers (0): (none)
-// callees (3): FUN_0050b6d4, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectDoProgressByHandle  @00657080  body=62  c=0/3 ---
+//   callees: FUN_0050b6d4, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure GameObjectDoProgressByHandle(const gohnd: Integer) */
@@ -192,14 +174,8 @@ void __stdcall GameObjectDoProgressByHandle(int gohnd)
 }
 
 
-// ====================================================================== //
-// addr:      006570c0
-// name:      GameObjectDoProgressDeltaByHandle
-// signature: DWS-native: procedure GameObjectDoProgressDeltaByHandle(const gohnd: Integer; delta: Float)
-// body_size: 82
-// callers (0): (none)
-// callees (3): FUN_0050b6d4, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectDoProgressDeltaByHandle  @006570c0  body=82  c=0/3 ---
+//   callees: FUN_0050b6d4, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure GameObjectDoProgressDeltaByHandle(const gohnd: Integer; delta: Float) */
@@ -226,14 +202,8 @@ void __stdcall GameObjectDoProgressDeltaByHandle(int gohnd,float delta)
 }
 
 
-// ====================================================================== //
-// addr:      00650ad8
-// name:      GameObjectDoRayCastNormalize
-// signature: DWS-native: procedure GameObjectDoRayCastNormalize(gohandle: Integer; const useanimation: Boolean)
-// body_size: 47
-// callers (0): (none)
-// callees (4): FUN_00706090, FUN_007c772c, FUN_007cef80, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectDoRayCastNormalize  @00650ad8  body=47  c=0/4 ---
+//   callees: FUN_00706090, FUN_007c772c, FUN_007cef80, GetDMScriptRoot
 
 
 /* DWS-native: procedure GameObjectDoRayCastNormalize(gohandle: Integer; const useanimation:
@@ -255,14 +225,8 @@ void __stdcall GameObjectDoRayCastNormalize(int gohandle,bool useanimation)
 }
 
 
-// ====================================================================== //
-// addr:      006506e0
-// name:      GameObjectDoRayCastTerrainByHandle
-// signature: DWS-native: procedure GameObjectDoRayCastTerrainByHandle(gohandle: Integer)
-// body_size: 38
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_007cba68, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectDoRayCastTerrainByHandle  @006506e0  body=38  c=0/3 ---
+//   callees: FUN_00706090, FUN_007cba68, GetDMScriptRoot
 
 
 /* DWS-native: procedure GameObjectDoRayCastTerrainByHandle(gohandle: Integer) */
@@ -283,14 +247,8 @@ void __stdcall GameObjectDoRayCastTerrainByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      006547ac
-// name:      GetGameObjectDoFindEnemyStateLogic0
-// signature: DWS-native: function GetGameObjectDoFindEnemyStateLogic0(const gohandle: Integer; fgameobjectstackindex, fgameobjectstackval_notequal, fgameobjectstackval_equal, fcstatestagstatemove_and, fcenummovewalk_lequal: Integer): Integer
-// body_size: 165
-// callers (0): (none)
-// callees (8): FUN_00706090, FUN_0078ebd8, FUN_007c32ec, FUN_007c7eac, FUN_007ce3c0, FUN_007ce3cc, FUN_008642f8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectDoFindEnemyStateLogic0  @006547ac  body=165  c=0/8 ---
+//   callees: FUN_00706090, FUN_0078ebd8, FUN_007c32ec, FUN_007c7eac, FUN_007ce3c0, FUN_007ce3cc, FUN_008642f8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectDoFindEnemyStateLogic0(const gohandle: Integer;
@@ -342,14 +300,8 @@ GetGameObjectDoFindEnemyStateLogic0
 }
 
 
-// ====================================================================== //
-// addr:      00653f48
-// name:      GetGameObjectDoProcessFriendsStateLogic0
-// signature: DWS-native: function GetGameObjectDoProcessFriendsStateLogic0(const gohandle, ffov, fmycountcollidedobjects_greater, fhiscollidedtag_equal, fhiscollidedtag_gequal: Integer; fhisisendpointindex_equal: Boolean; fhisrelativequarter_notequal: Integer): Boolean
-// body_size: 274
-// callers (0): (none)
-// callees (9): FUN_00706090, FUN_0078eb78, FUN_007c7eac, FUN_007cc808, FUN_007ce3c0, FUN_007ce3cc, FUN_007d1824, FUN_007d5d0c, ... +1 more
-// ====================================================================== //
+// --- GetGameObjectDoProcessFriendsStateLogic0  @00653f48  body=274  c=0/9 ---
+//   callees: FUN_00706090, FUN_0078eb78, FUN_007c7eac, FUN_007cc808, FUN_007ce3c0, FUN_007ce3cc, FUN_007d1824, FUN_007d5d0c, ... +1 more
 
 
 /* DWS-native: function GetGameObjectDoProcessFriendsStateLogic0(const gohandle, ffov,
@@ -408,14 +360,8 @@ GetGameObjectDoProcessFriendsStateLogic0
 }
 
 
-// ====================================================================== //
-// addr:      00654690
-// name:      GetGameObjectDoProcessFriendsStateLogic3
-// signature: DWS-native: function GetGameObjectDoProcessFriendsStateLogic3(const myhandle, gohandle: Integer; ffov, fcountcolobjs_greater: Integer; fisendpind_equal: Boolean; frelquart_notequal: Integer): Integer
-// body_size: 284
-// callers (0): (none)
-// callees (9): FUN_00706090, FUN_0078eb78, FUN_007c7eac, FUN_007cc808, FUN_007ce3c0, FUN_007ce3cc, FUN_007d1824, FUN_007d5d0c, ... +1 more
-// ====================================================================== //
+// --- GetGameObjectDoProcessFriendsStateLogic3  @00654690  body=284  c=0/9 ---
+//   callees: FUN_00706090, FUN_0078eb78, FUN_007c7eac, FUN_007cc808, FUN_007ce3c0, FUN_007ce3cc, FUN_007d1824, FUN_007d5d0c, ... +1 more
 
 
 /* DWS-native: function GetGameObjectDoProcessFriendsStateLogic3(const myhandle, gohandle: Integer;

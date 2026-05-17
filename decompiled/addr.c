@@ -4,28 +4,21 @@
 // =============================================================== //
 //
 // Table of contents:
-//   AddrToPointer                                                @ 006c44f4  body=10, callers=0
-//   GetAddrBoolean                                               @ 006c4414  body=10, callers=0
-//   GetAddrByte                                                  @ 006c442c  body=10, callers=0
-//   GetAddrChar                                                  @ 006c4438  body=10, callers=0
-//   GetAddrFloat                                                 @ 006c43fc  body=10, callers=0
-//   GetAddrFunction                                              @ 006c43ac  body=43, callers=0
-//   GetAddrGlobal                                                @ 006c43d8  body=23, callers=0
-//   GetAddrInteger                                               @ 006c43f0  body=10, callers=0
-//   GetAddrPointer                                               @ 006c4420  body=10, callers=0
-//   GetAddrString                                                @ 006c4408  body=10, callers=0
-//   GetAddrWord                                                  @ 006c4444  body=10, callers=0
+//   AddrToPointer                                                @ 006c44f4  body=10, c=0/0
+//   GetAddrBoolean                                               @ 006c4414  body=10, c=0/0
+//   GetAddrByte                                                  @ 006c442c  body=10, c=0/0
+//   GetAddrChar                                                  @ 006c4438  body=10, c=0/0
+//   GetAddrFloat                                                 @ 006c43fc  body=10, c=0/0
+//   GetAddrFunction                                              @ 006c43ac  body=43, c=0/2
+//   GetAddrGlobal                                                @ 006c43d8  body=23, c=0/2
+//   GetAddrInteger                                               @ 006c43f0  body=10, c=0/0
+//   GetAddrPointer                                               @ 006c4420  body=10, c=0/0
+//   GetAddrString                                                @ 006c4408  body=10, c=0/0
+//   GetAddrWord                                                  @ 006c4444  body=10, c=0/0
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      006c44f4
-// name:      AddrToPointer
-// signature: DWS-native: function AddrToPointer(const addr: Integer): Pointer
-// body_size: 10
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- AddrToPointer  @006c44f4  body=10  c=0/0 ---
 
 
 /* DWS-native: function AddrToPointer(const addr: Integer): Pointer */
@@ -37,14 +30,7 @@ undefined * __stdcall AddrToPointer(int addr)
 }
 
 
-// ====================================================================== //
-// addr:      006c4414
-// name:      GetAddrBoolean
-// signature: DWS-native: function GetAddrBoolean(var v: Boolean): Integer
-// body_size: 10
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetAddrBoolean  @006c4414  body=10  c=0/0 ---
 
 
 /* DWS-native: function GetAddrBoolean(var v: Boolean): Integer */
@@ -56,14 +42,7 @@ int __stdcall GetAddrBoolean(bool *v)
 }
 
 
-// ====================================================================== //
-// addr:      006c442c
-// name:      GetAddrByte
-// signature: DWS-native: function GetAddrByte(var v: Byte): Integer
-// body_size: 10
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetAddrByte  @006c442c  body=10  c=0/0 ---
 
 
 /* DWS-native: function GetAddrByte(var v: Byte): Integer */
@@ -75,14 +54,7 @@ int __stdcall GetAddrByte(byte *v)
 }
 
 
-// ====================================================================== //
-// addr:      006c4438
-// name:      GetAddrChar
-// signature: DWS-native: function GetAddrChar(var v: Char): Integer
-// body_size: 10
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetAddrChar  @006c4438  body=10  c=0/0 ---
 
 
 /* DWS-native: function GetAddrChar(var v: Char): Integer */
@@ -94,14 +66,7 @@ int __stdcall GetAddrChar(int *v)
 }
 
 
-// ====================================================================== //
-// addr:      006c43fc
-// name:      GetAddrFloat
-// signature: DWS-native: function GetAddrFloat(var v: Float): Integer
-// body_size: 10
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetAddrFloat  @006c43fc  body=10  c=0/0 ---
 
 
 /* DWS-native: function GetAddrFloat(var v: Float): Integer */
@@ -113,14 +78,8 @@ int __stdcall GetAddrFloat(float *v)
 }
 
 
-// ====================================================================== //
-// addr:      006c43ac
-// name:      GetAddrFunction
-// signature: DWS-native: function GetAddrFunction(const func: String): Integer
-// body_size: 43
-// callers (0): (none)
-// callees (2): FUN_0070e9fc, GetDMScriptRoot
-// ====================================================================== //
+// --- GetAddrFunction  @006c43ac  body=43  c=0/2 ---
+//   callees: FUN_0070e9fc, GetDMScriptRoot
 
 
 /* DWS-native: function GetAddrFunction(const func: String): Integer */
@@ -148,14 +107,8 @@ int __stdcall GetAddrFunction(char *func)
 }
 
 
-// ====================================================================== //
-// addr:      006c43d8
-// name:      GetAddrGlobal
-// signature: DWS-native: function GetAddrGlobal(const keyclass, keyvar: String): Integer
-// body_size: 23
-// callers (0): (none)
-// callees (2): FUN_0070aaf0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetAddrGlobal  @006c43d8  body=23  c=0/2 ---
+//   callees: FUN_0070aaf0, GetDMScriptRoot
 
 
 /* DWS-native: function GetAddrGlobal(const keyclass, keyvar: String): Integer */
@@ -172,14 +125,7 @@ int __stdcall GetAddrGlobal(char *keyclass,char *keyvar)
 }
 
 
-// ====================================================================== //
-// addr:      006c43f0
-// name:      GetAddrInteger
-// signature: DWS-native: function GetAddrInteger(var v: Integer): Integer
-// body_size: 10
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetAddrInteger  @006c43f0  body=10  c=0/0 ---
 
 
 /* DWS-native: function GetAddrInteger(var v: Integer): Integer */
@@ -191,14 +137,7 @@ int __stdcall GetAddrInteger(int *v)
 }
 
 
-// ====================================================================== //
-// addr:      006c4420
-// name:      GetAddrPointer
-// signature: DWS-native: function GetAddrPointer(var v: Pointer): Integer
-// body_size: 10
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetAddrPointer  @006c4420  body=10  c=0/0 ---
 
 
 /* DWS-native: function GetAddrPointer(var v: Pointer): Integer */
@@ -210,14 +149,7 @@ int __stdcall GetAddrPointer(undefined **v)
 }
 
 
-// ====================================================================== //
-// addr:      006c4408
-// name:      GetAddrString
-// signature: DWS-native: function GetAddrString(var v: String): Integer
-// body_size: 10
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetAddrString  @006c4408  body=10  c=0/0 ---
 
 
 /* DWS-native: function GetAddrString(var v: String): Integer */
@@ -229,14 +161,7 @@ int __stdcall GetAddrString(char **v)
 }
 
 
-// ====================================================================== //
-// addr:      006c4444
-// name:      GetAddrWord
-// signature: DWS-native: function GetAddrWord(var v: Word): Integer
-// body_size: 10
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetAddrWord  @006c4444  body=10  c=0/0 ---
 
 
 /* DWS-native: function GetAddrWord(var v: Word): Integer */

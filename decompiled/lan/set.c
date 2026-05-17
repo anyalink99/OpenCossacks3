@@ -4,33 +4,27 @@
 // =============================================================== //
 //
 // Table of contents:
-//   LanSetClientPlayerNameByIndex                                @ 0068570c  body=83, callers=0
-//   LanSetCustErrCode                                            @ 006864f4  body=27, callers=0
-//   LanSetCustErrHandler                                         @ 006864b0  body=27, callers=0
-//   LanSetMyCDKey                                                @ 00684150  body=31, callers=0
-//   LanSetMyCountry                                              @ 00684170  body=31, callers=0
-//   LanSetMyEmail                                                @ 00684130  body=31, callers=0
-//   LanSetMyNick                                                 @ 00684114  body=26, callers=0
-//   LanSetMyPassword                                             @ 00684190  body=31, callers=0
-//   LanSetMyProfInfo                                             @ 006841b0  body=31, callers=0
-//   LanSetNoDelayOption                                          @ 00686480  body=26, callers=0
-//   LanSetOptimizedMinMaxFloat                                   @ 00686570  body=47, callers=0
-//   LanSetOptimizedMinMaxFloatDef                                @ 006865d4  body=27, callers=0
-//   LanSetOptimizedPackage                                       @ 00686524  body=27, callers=0
-//   LanSetOptimizedPackageDef                                    @ 00686554  body=17, callers=0
-//   LanSetSendDataThreadDeltaPriority                            @ 00685be8  body=30, callers=0
-//   LanSetSendDataThreadEnabled                                  @ 00685c1c  body=27, callers=0
+//   LanSetClientPlayerNameByIndex                                @ 0068570c  body=83, c=0/4
+//   LanSetCustErrCode                                            @ 006864f4  body=27, c=0/1
+//   LanSetCustErrHandler                                         @ 006864b0  body=27, c=0/1
+//   LanSetMyCDKey                                                @ 00684150  body=31, c=0/2
+//   LanSetMyCountry                                              @ 00684170  body=31, c=0/2
+//   LanSetMyEmail                                                @ 00684130  body=31, c=0/2
+//   LanSetMyNick                                                 @ 00684114  body=26, c=0/2
+//   LanSetMyPassword                                             @ 00684190  body=31, c=0/2
+//   LanSetMyProfInfo                                             @ 006841b0  body=31, c=0/2
+//   LanSetNoDelayOption                                          @ 00686480  body=26, c=0/2
+//   LanSetOptimizedMinMaxFloat                                   @ 00686570  body=47, c=0/1
+//   LanSetOptimizedMinMaxFloatDef                                @ 006865d4  body=27, c=0/0
+//   LanSetOptimizedPackage                                       @ 00686524  body=27, c=0/1
+//   LanSetOptimizedPackageDef                                    @ 00686554  body=17, c=0/0
+//   LanSetSendDataThreadDeltaPriority                            @ 00685be8  body=30, c=0/1
+//   LanSetSendDataThreadEnabled                                  @ 00685c1c  body=27, c=0/1
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      0068570c
-// name:      LanSetClientPlayerNameByIndex
-// signature: DWS-native: procedure LanSetClientPlayerNameByIndex(aindex: Integer; const aname: String)
-// body_size: 83
-// callers (0): (none)
-// callees (4): FUN_00405454, FUN_005baae0, FUN_005bab34, GetDMScriptRoot
-// ====================================================================== //
+// --- LanSetClientPlayerNameByIndex  @0068570c  body=83  c=0/4 ---
+//   callees: FUN_00405454, FUN_005baae0, FUN_005bab34, GetDMScriptRoot
 
 
 /* DWS-native: procedure LanSetClientPlayerNameByIndex(aindex: Integer; const aname: String) */
@@ -58,14 +52,8 @@ void __stdcall LanSetClientPlayerNameByIndex(int aindex,char *aname)
 }
 
 
-// ====================================================================== //
-// addr:      006864f4
-// name:      LanSetCustErrCode
-// signature: DWS-native: procedure LanSetCustErrCode(val: integer)
-// body_size: 27
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- LanSetCustErrCode  @006864f4  body=27  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: procedure LanSetCustErrCode(val: integer) */
@@ -81,14 +69,8 @@ void __stdcall LanSetCustErrCode(int val)
 }
 
 
-// ====================================================================== //
-// addr:      006864b0
-// name:      LanSetCustErrHandler
-// signature: DWS-native: procedure LanSetCustErrHandler(val: boolean)
-// body_size: 27
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- LanSetCustErrHandler  @006864b0  body=27  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: procedure LanSetCustErrHandler(val: boolean) */
@@ -104,14 +86,8 @@ void __stdcall LanSetCustErrHandler(bool val)
 }
 
 
-// ====================================================================== //
-// addr:      00684150
-// name:      LanSetMyCDKey
-// signature: DWS-native: procedure LanSetMyCDKey(const akey: String)
-// body_size: 31
-// callers (0): (none)
-// callees (2): FUN_00405454, GetDMScriptRoot
-// ====================================================================== //
+// --- LanSetMyCDKey  @00684150  body=31  c=0/2 ---
+//   callees: FUN_00405454, GetDMScriptRoot
 
 
 /* DWS-native: procedure LanSetMyCDKey(const akey: String) */
@@ -127,14 +103,8 @@ void __stdcall LanSetMyCDKey(char *akey)
 }
 
 
-// ====================================================================== //
-// addr:      00684170
-// name:      LanSetMyCountry
-// signature: DWS-native: procedure LanSetMyCountry(const acountry: String)
-// body_size: 31
-// callers (0): (none)
-// callees (2): FUN_00405454, GetDMScriptRoot
-// ====================================================================== //
+// --- LanSetMyCountry  @00684170  body=31  c=0/2 ---
+//   callees: FUN_00405454, GetDMScriptRoot
 
 
 /* DWS-native: procedure LanSetMyCountry(const acountry: String) */
@@ -150,14 +120,8 @@ void __stdcall LanSetMyCountry(char *acountry)
 }
 
 
-// ====================================================================== //
-// addr:      00684130
-// name:      LanSetMyEmail
-// signature: DWS-native: procedure LanSetMyEmail(const aemail: String)
-// body_size: 31
-// callers (0): (none)
-// callees (2): FUN_00405454, GetDMScriptRoot
-// ====================================================================== //
+// --- LanSetMyEmail  @00684130  body=31  c=0/2 ---
+//   callees: FUN_00405454, GetDMScriptRoot
 
 
 /* DWS-native: procedure LanSetMyEmail(const aemail: String) */
@@ -173,14 +137,8 @@ void __stdcall LanSetMyEmail(char *aemail)
 }
 
 
-// ====================================================================== //
-// addr:      00684114
-// name:      LanSetMyNick
-// signature: DWS-native: procedure LanSetMyNick(const anick: String)
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_005b72c8, GetDMScriptRoot
-// ====================================================================== //
+// --- LanSetMyNick  @00684114  body=26  c=0/2 ---
+//   callees: FUN_005b72c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure LanSetMyNick(const anick: String) */
@@ -196,14 +154,8 @@ void __stdcall LanSetMyNick(char *anick)
 }
 
 
-// ====================================================================== //
-// addr:      00684190
-// name:      LanSetMyPassword
-// signature: DWS-native: procedure LanSetMyPassword(const apassword: String)
-// body_size: 31
-// callers (0): (none)
-// callees (2): FUN_00405454, GetDMScriptRoot
-// ====================================================================== //
+// --- LanSetMyPassword  @00684190  body=31  c=0/2 ---
+//   callees: FUN_00405454, GetDMScriptRoot
 
 
 /* DWS-native: procedure LanSetMyPassword(const apassword: String) */
@@ -219,14 +171,8 @@ void __stdcall LanSetMyPassword(char *apassword)
 }
 
 
-// ====================================================================== //
-// addr:      006841b0
-// name:      LanSetMyProfInfo
-// signature: DWS-native: procedure LanSetMyProfInfo(const ainfo: String)
-// body_size: 31
-// callers (0): (none)
-// callees (2): FUN_00405454, GetDMScriptRoot
-// ====================================================================== //
+// --- LanSetMyProfInfo  @006841b0  body=31  c=0/2 ---
+//   callees: FUN_00405454, GetDMScriptRoot
 
 
 /* DWS-native: procedure LanSetMyProfInfo(const ainfo: String) */
@@ -242,14 +188,8 @@ void __stdcall LanSetMyProfInfo(char *ainfo)
 }
 
 
-// ====================================================================== //
-// addr:      00686480
-// name:      LanSetNoDelayOption
-// signature: DWS-native: procedure LanSetNoDelayOption(opt: boolean)
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_005ba098, GetDMScriptRoot
-// ====================================================================== //
+// --- LanSetNoDelayOption  @00686480  body=26  c=0/2 ---
+//   callees: FUN_005ba098, GetDMScriptRoot
 
 
 /* DWS-native: procedure LanSetNoDelayOption(opt: boolean) */
@@ -265,14 +205,8 @@ void __stdcall LanSetNoDelayOption(bool opt)
 }
 
 
-// ====================================================================== //
-// addr:      00686570
-// name:      LanSetOptimizedMinMaxFloat
-// signature: DWS-native: procedure LanSetOptimizedMinMaxFloat(min, max: float)
-// body_size: 47
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- LanSetOptimizedMinMaxFloat  @00686570  body=47  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: procedure LanSetOptimizedMinMaxFloat(min, max: float) */
@@ -290,14 +224,7 @@ void __stdcall LanSetOptimizedMinMaxFloat(float min,float max)
 }
 
 
-// ====================================================================== //
-// addr:      006865d4
-// name:      LanSetOptimizedMinMaxFloatDef
-// signature: DWS-native: procedure LanSetOptimizedMinMaxFloatDef(min, max: float)
-// body_size: 27
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- LanSetOptimizedMinMaxFloatDef  @006865d4  body=27  c=0/0 ---
 
 
 /* DWS-native: procedure LanSetOptimizedMinMaxFloatDef(min, max: float) */
@@ -311,14 +238,8 @@ void __stdcall LanSetOptimizedMinMaxFloatDef(float min,float max)
 }
 
 
-// ====================================================================== //
-// addr:      00686524
-// name:      LanSetOptimizedPackage
-// signature: DWS-native: procedure LanSetOptimizedPackage(val: integer)
-// body_size: 27
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- LanSetOptimizedPackage  @00686524  body=27  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: procedure LanSetOptimizedPackage(val: integer) */
@@ -334,14 +255,7 @@ void __stdcall LanSetOptimizedPackage(int val)
 }
 
 
-// ====================================================================== //
-// addr:      00686554
-// name:      LanSetOptimizedPackageDef
-// signature: DWS-native: procedure LanSetOptimizedPackageDef(val: integer)
-// body_size: 17
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- LanSetOptimizedPackageDef  @00686554  body=17  c=0/0 ---
 
 
 /* DWS-native: procedure LanSetOptimizedPackageDef(val: integer) */
@@ -354,14 +268,8 @@ void __stdcall LanSetOptimizedPackageDef(int val)
 }
 
 
-// ====================================================================== //
-// addr:      00685be8
-// name:      LanSetSendDataThreadDeltaPriority
-// signature: DWS-native: procedure LanSetSendDataThreadDeltaPriority(const deltapriority: Integer)
-// body_size: 30
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- LanSetSendDataThreadDeltaPriority  @00685be8  body=30  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: procedure LanSetSendDataThreadDeltaPriority(const deltapriority: Integer) */
@@ -377,14 +285,8 @@ void __stdcall LanSetSendDataThreadDeltaPriority(int deltapriority)
 }
 
 
-// ====================================================================== //
-// addr:      00685c1c
-// name:      LanSetSendDataThreadEnabled
-// signature: DWS-native: procedure LanSetSendDataThreadEnabled(const threadsenabled: Boolean)
-// body_size: 27
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- LanSetSendDataThreadEnabled  @00685c1c  body=27  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: procedure LanSetSendDataThreadEnabled(const threadsenabled: Boolean) */

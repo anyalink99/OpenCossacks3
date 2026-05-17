@@ -4,25 +4,19 @@
 // =============================================================== //
 //
 // Table of contents:
-//   GetGroupExtPointsAngle                                       @ 00664fb4  body=45, callers=0
-//   GetGroupExtPointsBuild                                       @ 00664f30  body=34, callers=0
-//   GetGroupExtPointsMaxDist                                     @ 00664f84  body=45, callers=0
-//   GetGroupExtPointsMinDist                                     @ 00664f54  body=45, callers=0
-//   SetGroupExtPointsAngle                                       @ 00664f0c  body=33, callers=0
-//   SetGroupExtPointsBuild                                       @ 00664ea0  body=33, callers=0
-//   SetGroupExtPointsMaxDist                                     @ 00664ee8  body=33, callers=0
-//   SetGroupExtPointsMinDist                                     @ 00664ec4  body=33, callers=0
+//   GetGroupExtPointsAngle                                       @ 00664fb4  body=45, c=0/2
+//   GetGroupExtPointsBuild                                       @ 00664f30  body=34, c=0/2
+//   GetGroupExtPointsMaxDist                                     @ 00664f84  body=45, c=0/2
+//   GetGroupExtPointsMinDist                                     @ 00664f54  body=45, c=0/2
+//   SetGroupExtPointsAngle                                       @ 00664f0c  body=33, c=0/2
+//   SetGroupExtPointsBuild                                       @ 00664ea0  body=33, c=0/2
+//   SetGroupExtPointsMaxDist                                     @ 00664ee8  body=33, c=0/2
+//   SetGroupExtPointsMinDist                                     @ 00664ec4  body=33, c=0/2
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      00664fb4
-// name:      GetGroupExtPointsAngle
-// signature: DWS-native: function GetGroupExtPointsAngle(grhandle: Integer): Float)
-// body_size: 45
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupExtPointsAngle  @00664fb4  body=45  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupExtPointsAngle(grhandle: Integer): Float) */
@@ -45,14 +39,8 @@ int __stdcall GetGroupExtPointsAngle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00664f30
-// name:      GetGroupExtPointsBuild
-// signature: DWS-native: function GetGroupExtPointsBuild(grhandle: Integer): Boolean)
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupExtPointsBuild  @00664f30  body=34  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupExtPointsBuild(grhandle: Integer): Boolean) */
@@ -75,14 +63,8 @@ int __stdcall GetGroupExtPointsBuild(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00664f84
-// name:      GetGroupExtPointsMaxDist
-// signature: DWS-native: function GetGroupExtPointsMaxDist(grhandle: Integer): Float)
-// body_size: 45
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupExtPointsMaxDist  @00664f84  body=45  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupExtPointsMaxDist(grhandle: Integer): Float) */
@@ -105,14 +87,8 @@ int __stdcall GetGroupExtPointsMaxDist(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00664f54
-// name:      GetGroupExtPointsMinDist
-// signature: DWS-native: function GetGroupExtPointsMinDist(grhandle: Integer): Float)
-// body_size: 45
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupExtPointsMinDist  @00664f54  body=45  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupExtPointsMinDist(grhandle: Integer): Float) */
@@ -135,14 +111,8 @@ int __stdcall GetGroupExtPointsMinDist(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00664f0c
-// name:      SetGroupExtPointsAngle
-// signature: DWS-native: procedure SetGroupExtPointsAngle(grhandle: Integer; avalue: Float)
-// body_size: 33
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupExtPointsAngle  @00664f0c  body=33  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupExtPointsAngle(grhandle: Integer; avalue: Float) */
@@ -162,14 +132,8 @@ void __stdcall SetGroupExtPointsAngle(int grhandle,float avalue)
 }
 
 
-// ====================================================================== //
-// addr:      00664ea0
-// name:      SetGroupExtPointsBuild
-// signature: DWS-native: procedure SetGroupExtPointsBuild(grhandle: Integer; avalue: Boolean)
-// body_size: 33
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupExtPointsBuild  @00664ea0  body=33  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupExtPointsBuild(grhandle: Integer; avalue: Boolean) */
@@ -189,14 +153,8 @@ void __stdcall SetGroupExtPointsBuild(int grhandle,bool avalue)
 }
 
 
-// ====================================================================== //
-// addr:      00664ee8
-// name:      SetGroupExtPointsMaxDist
-// signature: DWS-native: procedure SetGroupExtPointsMaxDist(grhandle: Integer; avalue: Float)
-// body_size: 33
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupExtPointsMaxDist  @00664ee8  body=33  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupExtPointsMaxDist(grhandle: Integer; avalue: Float) */
@@ -216,14 +174,8 @@ void __stdcall SetGroupExtPointsMaxDist(int grhandle,float avalue)
 }
 
 
-// ====================================================================== //
-// addr:      00664ec4
-// name:      SetGroupExtPointsMinDist
-// signature: DWS-native: procedure SetGroupExtPointsMinDist(grhandle: Integer; avalue: Float)
-// body_size: 33
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupExtPointsMinDist  @00664ec4  body=33  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupExtPointsMinDist(grhandle: Integer; avalue: Float) */

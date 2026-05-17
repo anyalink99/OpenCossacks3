@@ -4,48 +4,42 @@
 // =============================================================== //
 //
 // Table of contents:
-//   GetGameObjectOnStateArrowTargetReachedByHandle               @ 0064a7d8  body=48, callers=0
-//   GetGameObjectOnStateCollectingPointReachedByHandle           @ 0064ccc0  body=58, callers=0
-//   GetGameObjectOnStateDestroyByHandle                          @ 00655a34  body=72, callers=0
-//   GetGameObjectOnStateDirectionReachedByHandle                 @ 0064a704  body=61, callers=0
-//   GetGameObjectOnStateDistanceToPointByHandle                  @ 0064a004  body=58, callers=0
-//   GetGameObjectOnStateEndCyclesReachedByHandle                 @ 00649e5c  body=58, callers=0
-//   GetGameObjectOnStateEndFrameReachedByHandle                  @ 0064969c  body=55, callers=0
-//   GetGameObjectOnStateEndPointReachedByHandle                  @ 006498f0  body=58, callers=0
-//   GetGameObjectOnStateFBEndCyclesReachedByHandle               @ 0064c65c  body=58, callers=0
-//   GetGameObjectOnStateFrameChangedByHandle                     @ 006495e0  body=55, callers=0
-//   GetGameObjectOnStateObservationTargetReachedByHandle         @ 0064ada8  body=48, callers=0
-//   GetGameObjectOnStatePointChangedByHandle                     @ 00649814  body=58, callers=0
-//   GetGameObjectOnStateStartCyclesReachedByHandle               @ 00649f30  body=58, callers=0
-//   GetGameObjectOnStateStartFrameReachedByHandle                @ 00649758  body=55, callers=0
-//   GetGameObjectOnStateStartPointReachedByHandle                @ 006499c4  body=58, callers=0
-//   SetGameObjectOnStateArrowTargetReachedByHandle               @ 0064a7a8  body=47, callers=0
-//   SetGameObjectOnStateCollectingPointReachedByHandle           @ 0064ccfc  body=38, callers=0
-//   SetGameObjectOnStateDestroyByHandle                          @ 00655a7c  body=59, callers=0
-//   SetGameObjectOnStateDirectionReachedByHandle                 @ 0064a744  body=47, callers=0
-//   SetGameObjectOnStateDistanceToPointByHandle                  @ 0064a040  body=57, callers=0
-//   SetGameObjectOnStateEndCyclesReachedByHandle                 @ 00649e98  body=38, callers=0
-//   SetGameObjectOnStateEndFrameReachedByHandle                  @ 006496d4  body=32, callers=0
-//   SetGameObjectOnStateEndPointReachedByHandle                  @ 0064992c  body=38, callers=0
-//   SetGameObjectOnStateFBEndCyclesReachedByHandle               @ 0064c634  body=38, callers=0
-//   SetGameObjectOnStateFollowTargetMoveAway                     @ 00647c50  body=47, callers=0
-//   SetGameObjectOnStateFrameChangedByHandle                     @ 00649618  body=32, callers=0
-//   SetGameObjectOnStateObservationTargetReachedByHandle         @ 0064ad78  body=47, callers=0
-//   SetGameObjectOnStatePointChangedByHandle                     @ 00649850  body=45, callers=0
-//   SetGameObjectOnStateStartCyclesReachedByHandle               @ 00649f6c  body=38, callers=0
-//   SetGameObjectOnStateStartFrameReachedByHandle                @ 00649790  body=32, callers=0
-//   SetGameObjectOnStateStartPointReachedByHandle                @ 00649a00  body=45, callers=0
+//   GetGameObjectOnStateArrowTargetReachedByHandle               @ 0064a7d8  body=48, c=0/3
+//   GetGameObjectOnStateCollectingPointReachedByHandle           @ 0064ccc0  body=58, c=0/4
+//   GetGameObjectOnStateDestroyByHandle                          @ 00655a34  body=72, c=0/5
+//   GetGameObjectOnStateDirectionReachedByHandle                 @ 0064a704  body=61, c=0/4
+//   GetGameObjectOnStateDistanceToPointByHandle                  @ 0064a004  body=58, c=0/4
+//   GetGameObjectOnStateEndCyclesReachedByHandle                 @ 00649e5c  body=58, c=0/4
+//   GetGameObjectOnStateEndFrameReachedByHandle                  @ 0064969c  body=55, c=0/4
+//   GetGameObjectOnStateEndPointReachedByHandle                  @ 006498f0  body=58, c=0/4
+//   GetGameObjectOnStateFBEndCyclesReachedByHandle               @ 0064c65c  body=58, c=0/4
+//   GetGameObjectOnStateFrameChangedByHandle                     @ 006495e0  body=55, c=0/4
+//   GetGameObjectOnStateObservationTargetReachedByHandle         @ 0064ada8  body=48, c=0/3
+//   GetGameObjectOnStatePointChangedByHandle                     @ 00649814  body=58, c=0/4
+//   GetGameObjectOnStateStartCyclesReachedByHandle               @ 00649f30  body=58, c=0/4
+//   GetGameObjectOnStateStartFrameReachedByHandle                @ 00649758  body=55, c=0/4
+//   GetGameObjectOnStateStartPointReachedByHandle                @ 006499c4  body=58, c=0/4
+//   SetGameObjectOnStateArrowTargetReachedByHandle               @ 0064a7a8  body=47, c=0/3
+//   SetGameObjectOnStateCollectingPointReachedByHandle           @ 0064ccfc  body=38, c=0/3
+//   SetGameObjectOnStateDestroyByHandle                          @ 00655a7c  body=59, c=0/4
+//   SetGameObjectOnStateDirectionReachedByHandle                 @ 0064a744  body=47, c=0/3
+//   SetGameObjectOnStateDistanceToPointByHandle                  @ 0064a040  body=57, c=0/3
+//   SetGameObjectOnStateEndCyclesReachedByHandle                 @ 00649e98  body=38, c=0/3
+//   SetGameObjectOnStateEndFrameReachedByHandle                  @ 006496d4  body=32, c=0/3
+//   SetGameObjectOnStateEndPointReachedByHandle                  @ 0064992c  body=38, c=0/3
+//   SetGameObjectOnStateFBEndCyclesReachedByHandle               @ 0064c634  body=38, c=0/3
+//   SetGameObjectOnStateFollowTargetMoveAway                     @ 00647c50  body=47, c=0/3
+//   SetGameObjectOnStateFrameChangedByHandle                     @ 00649618  body=32, c=0/3
+//   SetGameObjectOnStateObservationTargetReachedByHandle         @ 0064ad78  body=47, c=0/3
+//   SetGameObjectOnStatePointChangedByHandle                     @ 00649850  body=45, c=0/3
+//   SetGameObjectOnStateStartCyclesReachedByHandle               @ 00649f6c  body=38, c=0/3
+//   SetGameObjectOnStateStartFrameReachedByHandle                @ 00649790  body=32, c=0/3
+//   SetGameObjectOnStateStartPointReachedByHandle                @ 00649a00  body=45, c=0/3
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      0064a7d8
-// name:      GetGameObjectOnStateArrowTargetReachedByHandle
-// signature: DWS-native: function GetGameObjectOnStateArrowTargetReachedByHandle(gohandle: Integer): String
-// body_size: 48
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectOnStateArrowTargetReachedByHandle  @0064a7d8  body=48  c=0/3 ---
+//   callees: FUN_00405454, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectOnStateArrowTargetReachedByHandle(gohandle: Integer): String */
@@ -68,14 +62,8 @@ char * __stdcall GetGameObjectOnStateArrowTargetReachedByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      0064ccc0
-// name:      GetGameObjectOnStateCollectingPointReachedByHandle
-// signature: DWS-native: function GetGameObjectOnStateCollectingPointReachedByHandle(gohandle: Integer): String
-// body_size: 58
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_00405454, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectOnStateCollectingPointReachedByHandle  @0064ccc0  body=58  c=0/4 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectOnStateCollectingPointReachedByHandle(gohandle: Integer):
@@ -101,14 +89,8 @@ char * __stdcall GetGameObjectOnStateCollectingPointReachedByHandle(int gohandle
 }
 
 
-// ====================================================================== //
-// addr:      00655a34
-// name:      GetGameObjectOnStateDestroyByHandle
-// signature: DWS-native: function GetGameObjectOnStateDestroyByHandle(const gohandle: Integer): String
-// body_size: 72
-// callers (0): (none)
-// callees (5): FUN_00405400, FUN_00405454, FUN_00706090, FUN_007c330c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectOnStateDestroyByHandle  @00655a34  body=72  c=0/5 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_00706090, FUN_007c330c, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectOnStateDestroyByHandle(const gohandle: Integer): String */
@@ -134,14 +116,8 @@ char * __stdcall GetGameObjectOnStateDestroyByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      0064a704
-// name:      GetGameObjectOnStateDirectionReachedByHandle
-// signature: DWS-native: function GetGameObjectOnStateDirectionReachedByHandle(gohandle: Integer): String
-// body_size: 61
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_00405454, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectOnStateDirectionReachedByHandle  @0064a704  body=61  c=0/4 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectOnStateDirectionReachedByHandle(gohandle: Integer): String */
@@ -166,14 +142,8 @@ char * __stdcall GetGameObjectOnStateDirectionReachedByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      0064a004
-// name:      GetGameObjectOnStateDistanceToPointByHandle
-// signature: DWS-native: function GetGameObjectOnStateDistanceToPointByHandle(gohandle: Integer): String
-// body_size: 58
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_00405454, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectOnStateDistanceToPointByHandle  @0064a004  body=58  c=0/4 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectOnStateDistanceToPointByHandle(gohandle: Integer): String */
@@ -198,14 +168,8 @@ char * __stdcall GetGameObjectOnStateDistanceToPointByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      00649e5c
-// name:      GetGameObjectOnStateEndCyclesReachedByHandle
-// signature: DWS-native: function GetGameObjectOnStateEndCyclesReachedByHandle(gohandle: Integer): String
-// body_size: 58
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_00405454, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectOnStateEndCyclesReachedByHandle  @00649e5c  body=58  c=0/4 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectOnStateEndCyclesReachedByHandle(gohandle: Integer): String */
@@ -230,14 +194,8 @@ char * __stdcall GetGameObjectOnStateEndCyclesReachedByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      0064969c
-// name:      GetGameObjectOnStateEndFrameReachedByHandle
-// signature: DWS-native: function GetGameObjectOnStateEndFrameReachedByHandle(gohandle: Integer): String
-// body_size: 55
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_00405454, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectOnStateEndFrameReachedByHandle  @0064969c  body=55  c=0/4 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectOnStateEndFrameReachedByHandle(gohandle: Integer): String */
@@ -262,14 +220,8 @@ char * __stdcall GetGameObjectOnStateEndFrameReachedByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      006498f0
-// name:      GetGameObjectOnStateEndPointReachedByHandle
-// signature: DWS-native: function GetGameObjectOnStateEndPointReachedByHandle(gohandle: Integer): String
-// body_size: 58
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_00405454, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectOnStateEndPointReachedByHandle  @006498f0  body=58  c=0/4 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectOnStateEndPointReachedByHandle(gohandle: Integer): String */
@@ -294,14 +246,8 @@ char * __stdcall GetGameObjectOnStateEndPointReachedByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      0064c65c
-// name:      GetGameObjectOnStateFBEndCyclesReachedByHandle
-// signature: DWS-native: function GetGameObjectOnStateFBEndCyclesReachedByHandle(gohandle: Integer): String
-// body_size: 58
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_00405454, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectOnStateFBEndCyclesReachedByHandle  @0064c65c  body=58  c=0/4 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectOnStateFBEndCyclesReachedByHandle(gohandle: Integer): String */
@@ -326,14 +272,8 @@ char * __stdcall GetGameObjectOnStateFBEndCyclesReachedByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      006495e0
-// name:      GetGameObjectOnStateFrameChangedByHandle
-// signature: DWS-native: function GetGameObjectOnStateFrameChangedByHandle(gohandle: Integer): String
-// body_size: 55
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_00405454, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectOnStateFrameChangedByHandle  @006495e0  body=55  c=0/4 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectOnStateFrameChangedByHandle(gohandle: Integer): String */
@@ -358,14 +298,8 @@ char * __stdcall GetGameObjectOnStateFrameChangedByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      0064ada8
-// name:      GetGameObjectOnStateObservationTargetReachedByHandle
-// signature: DWS-native: function GetGameObjectOnStateObservationTargetReachedByHandle(gohandle: Integer): String
-// body_size: 48
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectOnStateObservationTargetReachedByHandle  @0064ada8  body=48  c=0/3 ---
+//   callees: FUN_00405454, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectOnStateObservationTargetReachedByHandle(gohandle: Integer):
@@ -389,14 +323,8 @@ char * __stdcall GetGameObjectOnStateObservationTargetReachedByHandle(int gohand
 }
 
 
-// ====================================================================== //
-// addr:      00649814
-// name:      GetGameObjectOnStatePointChangedByHandle
-// signature: DWS-native: function GetGameObjectOnStatePointChangedByHandle(gohandle: Integer): String
-// body_size: 58
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_00405454, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectOnStatePointChangedByHandle  @00649814  body=58  c=0/4 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectOnStatePointChangedByHandle(gohandle: Integer): String */
@@ -421,14 +349,8 @@ char * __stdcall GetGameObjectOnStatePointChangedByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      00649f30
-// name:      GetGameObjectOnStateStartCyclesReachedByHandle
-// signature: DWS-native: function GetGameObjectOnStateStartCyclesReachedByHandle(gohandle: Integer): String
-// body_size: 58
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_00405454, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectOnStateStartCyclesReachedByHandle  @00649f30  body=58  c=0/4 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectOnStateStartCyclesReachedByHandle(gohandle: Integer): String */
@@ -453,14 +375,8 @@ char * __stdcall GetGameObjectOnStateStartCyclesReachedByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      00649758
-// name:      GetGameObjectOnStateStartFrameReachedByHandle
-// signature: DWS-native: function GetGameObjectOnStateStartFrameReachedByHandle(gohandle: Integer): String
-// body_size: 55
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_00405454, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectOnStateStartFrameReachedByHandle  @00649758  body=55  c=0/4 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectOnStateStartFrameReachedByHandle(gohandle: Integer): String */
@@ -485,14 +401,8 @@ char * __stdcall GetGameObjectOnStateStartFrameReachedByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      006499c4
-// name:      GetGameObjectOnStateStartPointReachedByHandle
-// signature: DWS-native: function GetGameObjectOnStateStartPointReachedByHandle(gohandle: Integer): String
-// body_size: 58
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_00405454, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectOnStateStartPointReachedByHandle  @006499c4  body=58  c=0/4 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectOnStateStartPointReachedByHandle(gohandle: Integer): String */
@@ -517,14 +427,8 @@ char * __stdcall GetGameObjectOnStateStartPointReachedByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      0064a7a8
-// name:      SetGameObjectOnStateArrowTargetReachedByHandle
-// signature: DWS-native: procedure SetGameObjectOnStateArrowTargetReachedByHandle(gohandle: Integer; const state: String)
-// body_size: 47
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectOnStateArrowTargetReachedByHandle  @0064a7a8  body=47  c=0/3 ---
+//   callees: FUN_00405454, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectOnStateArrowTargetReachedByHandle(gohandle: Integer; const
@@ -545,14 +449,8 @@ void __stdcall SetGameObjectOnStateArrowTargetReachedByHandle(int gohandle,char 
 }
 
 
-// ====================================================================== //
-// addr:      0064ccfc
-// name:      SetGameObjectOnStateCollectingPointReachedByHandle
-// signature: DWS-native: procedure SetGameObjectOnStateCollectingPointReachedByHandle(gohandle: Integer; const state: String)
-// body_size: 38
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_007d208c, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectOnStateCollectingPointReachedByHandle  @0064ccfc  body=38  c=0/3 ---
+//   callees: FUN_00706090, FUN_007d208c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectOnStateCollectingPointReachedByHandle(gohandle: Integer; const
@@ -573,14 +471,8 @@ void __stdcall SetGameObjectOnStateCollectingPointReachedByHandle(int gohandle,c
 }
 
 
-// ====================================================================== //
-// addr:      00655a7c
-// name:      SetGameObjectOnStateDestroyByHandle
-// signature: DWS-native: procedure SetGameObjectOnStateDestroyByHandle(const gohandle: Integer; const state: String)
-// body_size: 59
-// callers (0): (none)
-// callees (4): FUN_00405454, FUN_00706090, FUN_007c330c, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectOnStateDestroyByHandle  @00655a7c  body=59  c=0/4 ---
+//   callees: FUN_00405454, FUN_00706090, FUN_007c330c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectOnStateDestroyByHandle(const gohandle: Integer; const state:
@@ -605,14 +497,8 @@ void __stdcall SetGameObjectOnStateDestroyByHandle(int gohandle,char *state)
 }
 
 
-// ====================================================================== //
-// addr:      0064a744
-// name:      SetGameObjectOnStateDirectionReachedByHandle
-// signature: DWS-native: procedure SetGameObjectOnStateDirectionReachedByHandle(gohandle: Integer; const state: String)
-// body_size: 47
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectOnStateDirectionReachedByHandle  @0064a744  body=47  c=0/3 ---
+//   callees: FUN_00405454, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectOnStateDirectionReachedByHandle(gohandle: Integer; const
@@ -633,14 +519,8 @@ void __stdcall SetGameObjectOnStateDirectionReachedByHandle(int gohandle,char *s
 }
 
 
-// ====================================================================== //
-// addr:      0064a040
-// name:      SetGameObjectOnStateDistanceToPointByHandle
-// signature: DWS-native: procedure SetGameObjectOnStateDistanceToPointByHandle(gohandle: Integer; const state: String; distance: Float)
-// body_size: 57
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectOnStateDistanceToPointByHandle  @0064a040  body=57  c=0/3 ---
+//   callees: FUN_00405454, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectOnStateDistanceToPointByHandle(gohandle: Integer; const state:
@@ -662,14 +542,8 @@ void __stdcall SetGameObjectOnStateDistanceToPointByHandle(int gohandle,char *st
 }
 
 
-// ====================================================================== //
-// addr:      00649e98
-// name:      SetGameObjectOnStateEndCyclesReachedByHandle
-// signature: DWS-native: procedure SetGameObjectOnStateEndCyclesReachedByHandle(gohandle: Integer; const state: String)
-// body_size: 38
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_0086f3f8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectOnStateEndCyclesReachedByHandle  @00649e98  body=38  c=0/3 ---
+//   callees: FUN_00706090, FUN_0086f3f8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectOnStateEndCyclesReachedByHandle(gohandle: Integer; const
@@ -690,14 +564,8 @@ void __stdcall SetGameObjectOnStateEndCyclesReachedByHandle(int gohandle,char *s
 }
 
 
-// ====================================================================== //
-// addr:      006496d4
-// name:      SetGameObjectOnStateEndFrameReachedByHandle
-// signature: DWS-native: procedure SetGameObjectOnStateEndFrameReachedByHandle(gohandle: Integer; const state: String)
-// body_size: 32
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_007d05a4, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectOnStateEndFrameReachedByHandle  @006496d4  body=32  c=0/3 ---
+//   callees: FUN_00706090, FUN_007d05a4, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectOnStateEndFrameReachedByHandle(gohandle: Integer; const state:
@@ -718,14 +586,8 @@ void __stdcall SetGameObjectOnStateEndFrameReachedByHandle(int gohandle,char *st
 }
 
 
-// ====================================================================== //
-// addr:      0064992c
-// name:      SetGameObjectOnStateEndPointReachedByHandle
-// signature: DWS-native: procedure SetGameObjectOnStateEndPointReachedByHandle(gohandle: Integer; const state: String)
-// body_size: 38
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_007d2070, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectOnStateEndPointReachedByHandle  @0064992c  body=38  c=0/3 ---
+//   callees: FUN_00706090, FUN_007d2070, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectOnStateEndPointReachedByHandle(gohandle: Integer; const state:
@@ -746,14 +608,8 @@ void __stdcall SetGameObjectOnStateEndPointReachedByHandle(int gohandle,char *st
 }
 
 
-// ====================================================================== //
-// addr:      0064c634
-// name:      SetGameObjectOnStateFBEndCyclesReachedByHandle
-// signature: DWS-native: procedure SetGameObjectOnStateFBEndCyclesReachedByHandle(gohandle: Integer; const state: String)
-// body_size: 38
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_0086f448, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectOnStateFBEndCyclesReachedByHandle  @0064c634  body=38  c=0/3 ---
+//   callees: FUN_00706090, FUN_0086f448, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectOnStateFBEndCyclesReachedByHandle(gohandle: Integer; const
@@ -774,14 +630,8 @@ void __stdcall SetGameObjectOnStateFBEndCyclesReachedByHandle(int gohandle,char 
 }
 
 
-// ====================================================================== //
-// addr:      00647c50
-// name:      SetGameObjectOnStateFollowTargetMoveAway
-// signature: DWS-native: procedure SetGameObjectOnStateFollowTargetMoveAway(gohandle: Integer; const aevent: String)
-// body_size: 47
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectOnStateFollowTargetMoveAway  @00647c50  body=47  c=0/3 ---
+//   callees: FUN_00405454, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectOnStateFollowTargetMoveAway(gohandle: Integer; const aevent:
@@ -802,14 +652,8 @@ void __stdcall SetGameObjectOnStateFollowTargetMoveAway(int gohandle,char *aeven
 }
 
 
-// ====================================================================== //
-// addr:      00649618
-// name:      SetGameObjectOnStateFrameChangedByHandle
-// signature: DWS-native: procedure SetGameObjectOnStateFrameChangedByHandle(gohandle: Integer; const state: String)
-// body_size: 32
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_007d0570, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectOnStateFrameChangedByHandle  @00649618  body=32  c=0/3 ---
+//   callees: FUN_00706090, FUN_007d0570, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectOnStateFrameChangedByHandle(gohandle: Integer; const state:
@@ -830,14 +674,8 @@ void __stdcall SetGameObjectOnStateFrameChangedByHandle(int gohandle,char *state
 }
 
 
-// ====================================================================== //
-// addr:      0064ad78
-// name:      SetGameObjectOnStateObservationTargetReachedByHandle
-// signature: DWS-native: procedure SetGameObjectOnStateObservationTargetReachedByHandle(gohandle: Integer; const state: String)
-// body_size: 47
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectOnStateObservationTargetReachedByHandle  @0064ad78  body=47  c=0/3 ---
+//   callees: FUN_00405454, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectOnStateObservationTargetReachedByHandle(gohandle: Integer;
@@ -858,14 +696,8 @@ void __stdcall SetGameObjectOnStateObservationTargetReachedByHandle(int gohandle
 }
 
 
-// ====================================================================== //
-// addr:      00649850
-// name:      SetGameObjectOnStatePointChangedByHandle
-// signature: DWS-native: procedure SetGameObjectOnStatePointChangedByHandle(gohandle: Integer; const state: String)
-// body_size: 45
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectOnStatePointChangedByHandle  @00649850  body=45  c=0/3 ---
+//   callees: FUN_00405454, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectOnStatePointChangedByHandle(gohandle: Integer; const state:
@@ -886,14 +718,8 @@ void __stdcall SetGameObjectOnStatePointChangedByHandle(int gohandle,char *state
 }
 
 
-// ====================================================================== //
-// addr:      00649f6c
-// name:      SetGameObjectOnStateStartCyclesReachedByHandle
-// signature: DWS-native: procedure SetGameObjectOnStateStartCyclesReachedByHandle(gohandle: Integer; const state: String)
-// body_size: 38
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_0086f420, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectOnStateStartCyclesReachedByHandle  @00649f6c  body=38  c=0/3 ---
+//   callees: FUN_00706090, FUN_0086f420, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectOnStateStartCyclesReachedByHandle(gohandle: Integer; const
@@ -914,14 +740,8 @@ void __stdcall SetGameObjectOnStateStartCyclesReachedByHandle(int gohandle,char 
 }
 
 
-// ====================================================================== //
-// addr:      00649790
-// name:      SetGameObjectOnStateStartFrameReachedByHandle
-// signature: DWS-native: procedure SetGameObjectOnStateStartFrameReachedByHandle(gohandle: Integer; const state: String)
-// body_size: 32
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_007d05d8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectOnStateStartFrameReachedByHandle  @00649790  body=32  c=0/3 ---
+//   callees: FUN_00706090, FUN_007d05d8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectOnStateStartFrameReachedByHandle(gohandle: Integer; const
@@ -942,14 +762,8 @@ void __stdcall SetGameObjectOnStateStartFrameReachedByHandle(int gohandle,char *
 }
 
 
-// ====================================================================== //
-// addr:      00649a00
-// name:      SetGameObjectOnStateStartPointReachedByHandle
-// signature: DWS-native: procedure SetGameObjectOnStateStartPointReachedByHandle(gohandle: Integer; const state: String)
-// body_size: 45
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectOnStateStartPointReachedByHandle  @00649a00  body=45  c=0/3 ---
+//   callees: FUN_00405454, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectOnStateStartPointReachedByHandle(gohandle: Integer; const

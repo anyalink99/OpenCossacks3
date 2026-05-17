@@ -4,36 +4,29 @@
 // =============================================================== //
 //
 // Table of contents:
-//   GetgDbgBool0                                                 @ 0060f2a8  body=8, callers=0
-//   GetgDbgBool1                                                 @ 0060f364  body=8, callers=0
-//   GetgDbgBool2                                                 @ 0060f420  body=8, callers=0
-//   GetgDbgBool3                                                 @ 0060f4dc  body=8, callers=0
-//   GetgDbgBool4                                                 @ 0060f598  body=8, callers=0
-//   GetgDbgFloat0                                                @ 0060f284  body=16, callers=0
-//   GetgDbgFloat1                                                @ 0060f340  body=16, callers=0
-//   GetgDbgFloat2                                                @ 0060f3fc  body=16, callers=0
-//   GetgDbgFloat3                                                @ 0060f4b8  body=16, callers=0
-//   GetgDbgFloat4                                                @ 0060f574  body=16, callers=0
-//   GetgDbgInt0                                                  @ 0060f268  body=8, callers=0
-//   GetgDbgInt1                                                  @ 0060f324  body=8, callers=0
-//   GetgDbgInt2                                                  @ 0060f3e0  body=8, callers=0
-//   GetgDbgInt3                                                  @ 0060f49c  body=8, callers=0
-//   GetgDbgInt4                                                  @ 0060f558  body=8, callers=0
-//   GetgDbgString1                                               @ 0060f3b4  body=23, callers=0
-//   GetgDbgString2                                               @ 0060f470  body=23, callers=0
-//   GetgDbgString3                                               @ 0060f52c  body=23, callers=0
-//   GetgDbgString4                                               @ 0060f5e8  body=23, callers=0
+//   GetgDbgBool0                                                 @ 0060f2a8  body=8, c=0/0
+//   GetgDbgBool1                                                 @ 0060f364  body=8, c=0/0
+//   GetgDbgBool2                                                 @ 0060f420  body=8, c=0/0
+//   GetgDbgBool3                                                 @ 0060f4dc  body=8, c=0/0
+//   GetgDbgBool4                                                 @ 0060f598  body=8, c=0/0
+//   GetgDbgFloat0                                                @ 0060f284  body=16, c=0/0
+//   GetgDbgFloat1                                                @ 0060f340  body=16, c=0/0
+//   GetgDbgFloat2                                                @ 0060f3fc  body=16, c=0/0
+//   GetgDbgFloat3                                                @ 0060f4b8  body=16, c=0/0
+//   GetgDbgFloat4                                                @ 0060f574  body=16, c=0/0
+//   GetgDbgInt0                                                  @ 0060f268  body=8, c=0/0
+//   GetgDbgInt1                                                  @ 0060f324  body=8, c=0/0
+//   GetgDbgInt2                                                  @ 0060f3e0  body=8, c=0/0
+//   GetgDbgInt3                                                  @ 0060f49c  body=8, c=0/0
+//   GetgDbgInt4                                                  @ 0060f558  body=8, c=0/0
+//   GetgDbgString1                                               @ 0060f3b4  body=23, c=0/1
+//   GetgDbgString2                                               @ 0060f470  body=23, c=0/1
+//   GetgDbgString3                                               @ 0060f52c  body=23, c=0/1
+//   GetgDbgString4                                               @ 0060f5e8  body=23, c=0/1
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      0060f2a8
-// name:      GetgDbgBool0
-// signature: DWS-native: function GetgDbgBool0: Boolean
-// body_size: 8
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetgDbgBool0  @0060f2a8  body=8  c=0/0 ---
 
 
 /* DWS-native: function GetgDbgBool0: Boolean */
@@ -45,14 +38,7 @@ bool __stdcall GetgDbgBool0(void)
 }
 
 
-// ====================================================================== //
-// addr:      0060f364
-// name:      GetgDbgBool1
-// signature: DWS-native: function GetgDbgBool1: Boolean
-// body_size: 8
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetgDbgBool1  @0060f364  body=8  c=0/0 ---
 
 
 /* DWS-native: function GetgDbgBool1: Boolean */
@@ -64,14 +50,7 @@ bool __stdcall GetgDbgBool1(void)
 }
 
 
-// ====================================================================== //
-// addr:      0060f420
-// name:      GetgDbgBool2
-// signature: DWS-native: function GetgDbgBool2: Boolean
-// body_size: 8
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetgDbgBool2  @0060f420  body=8  c=0/0 ---
 
 
 /* DWS-native: function GetgDbgBool2: Boolean */
@@ -83,14 +62,7 @@ bool __stdcall GetgDbgBool2(void)
 }
 
 
-// ====================================================================== //
-// addr:      0060f4dc
-// name:      GetgDbgBool3
-// signature: DWS-native: function GetgDbgBool3: Boolean
-// body_size: 8
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetgDbgBool3  @0060f4dc  body=8  c=0/0 ---
 
 
 /* DWS-native: function GetgDbgBool3: Boolean */
@@ -102,14 +74,7 @@ bool __stdcall GetgDbgBool3(void)
 }
 
 
-// ====================================================================== //
-// addr:      0060f598
-// name:      GetgDbgBool4
-// signature: DWS-native: function GetgDbgBool4: Boolean
-// body_size: 8
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetgDbgBool4  @0060f598  body=8  c=0/0 ---
 
 
 /* DWS-native: function GetgDbgBool4: Boolean */
@@ -121,14 +86,7 @@ bool __stdcall GetgDbgBool4(void)
 }
 
 
-// ====================================================================== //
-// addr:      0060f284
-// name:      GetgDbgFloat0
-// signature: DWS-native: function GetgDbgFloat0: Float
-// body_size: 16
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetgDbgFloat0  @0060f284  body=16  c=0/0 ---
 
 
 /* DWS-native: function GetgDbgFloat0: Float */
@@ -140,14 +98,7 @@ float __stdcall GetgDbgFloat0(void)
 }
 
 
-// ====================================================================== //
-// addr:      0060f340
-// name:      GetgDbgFloat1
-// signature: DWS-native: function GetgDbgFloat1: Float
-// body_size: 16
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetgDbgFloat1  @0060f340  body=16  c=0/0 ---
 
 
 /* DWS-native: function GetgDbgFloat1: Float */
@@ -159,14 +110,7 @@ float __stdcall GetgDbgFloat1(void)
 }
 
 
-// ====================================================================== //
-// addr:      0060f3fc
-// name:      GetgDbgFloat2
-// signature: DWS-native: function GetgDbgFloat2: Float
-// body_size: 16
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetgDbgFloat2  @0060f3fc  body=16  c=0/0 ---
 
 
 /* DWS-native: function GetgDbgFloat2: Float */
@@ -178,14 +122,7 @@ float __stdcall GetgDbgFloat2(void)
 }
 
 
-// ====================================================================== //
-// addr:      0060f4b8
-// name:      GetgDbgFloat3
-// signature: DWS-native: function GetgDbgFloat3: Float
-// body_size: 16
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetgDbgFloat3  @0060f4b8  body=16  c=0/0 ---
 
 
 /* DWS-native: function GetgDbgFloat3: Float */
@@ -197,14 +134,7 @@ float __stdcall GetgDbgFloat3(void)
 }
 
 
-// ====================================================================== //
-// addr:      0060f574
-// name:      GetgDbgFloat4
-// signature: DWS-native: function GetgDbgFloat4: Float
-// body_size: 16
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetgDbgFloat4  @0060f574  body=16  c=0/0 ---
 
 
 /* DWS-native: function GetgDbgFloat4: Float */
@@ -216,14 +146,7 @@ float __stdcall GetgDbgFloat4(void)
 }
 
 
-// ====================================================================== //
-// addr:      0060f268
-// name:      GetgDbgInt0
-// signature: DWS-native: function GetgDbgInt0: Integer
-// body_size: 8
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetgDbgInt0  @0060f268  body=8  c=0/0 ---
 
 
 /* DWS-native: function GetgDbgInt0: Integer */
@@ -235,14 +158,7 @@ int __stdcall GetgDbgInt0(void)
 }
 
 
-// ====================================================================== //
-// addr:      0060f324
-// name:      GetgDbgInt1
-// signature: DWS-native: function GetgDbgInt1: Integer
-// body_size: 8
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetgDbgInt1  @0060f324  body=8  c=0/0 ---
 
 
 /* DWS-native: function GetgDbgInt1: Integer */
@@ -254,14 +170,7 @@ int __stdcall GetgDbgInt1(void)
 }
 
 
-// ====================================================================== //
-// addr:      0060f3e0
-// name:      GetgDbgInt2
-// signature: DWS-native: function GetgDbgInt2: Integer
-// body_size: 8
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetgDbgInt2  @0060f3e0  body=8  c=0/0 ---
 
 
 /* DWS-native: function GetgDbgInt2: Integer */
@@ -273,14 +182,7 @@ int __stdcall GetgDbgInt2(void)
 }
 
 
-// ====================================================================== //
-// addr:      0060f49c
-// name:      GetgDbgInt3
-// signature: DWS-native: function GetgDbgInt3: Integer
-// body_size: 8
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetgDbgInt3  @0060f49c  body=8  c=0/0 ---
 
 
 /* DWS-native: function GetgDbgInt3: Integer */
@@ -292,14 +194,7 @@ int __stdcall GetgDbgInt3(void)
 }
 
 
-// ====================================================================== //
-// addr:      0060f558
-// name:      GetgDbgInt4
-// signature: DWS-native: function GetgDbgInt4: Integer
-// body_size: 8
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetgDbgInt4  @0060f558  body=8  c=0/0 ---
 
 
 /* DWS-native: function GetgDbgInt4: Integer */
@@ -311,14 +206,8 @@ int __stdcall GetgDbgInt4(void)
 }
 
 
-// ====================================================================== //
-// addr:      0060f3b4
-// name:      GetgDbgString1
-// signature: DWS-native: function GetgDbgString1: String
-// body_size: 23
-// callers (0): (none)
-// callees (1): FUN_00405454
-// ====================================================================== //
+// --- GetgDbgString1  @0060f3b4  body=23  c=0/1 ---
+//   callees: FUN_00405454
 
 
 /* DWS-native: function GetgDbgString1: String */
@@ -334,14 +223,8 @@ char * __stdcall GetgDbgString1(void)
 }
 
 
-// ====================================================================== //
-// addr:      0060f470
-// name:      GetgDbgString2
-// signature: DWS-native: function GetgDbgString2: String
-// body_size: 23
-// callers (0): (none)
-// callees (1): FUN_00405454
-// ====================================================================== //
+// --- GetgDbgString2  @0060f470  body=23  c=0/1 ---
+//   callees: FUN_00405454
 
 
 /* DWS-native: function GetgDbgString2: String */
@@ -357,14 +240,8 @@ char * __stdcall GetgDbgString2(void)
 }
 
 
-// ====================================================================== //
-// addr:      0060f52c
-// name:      GetgDbgString3
-// signature: DWS-native: function GetgDbgString3: String
-// body_size: 23
-// callers (0): (none)
-// callees (1): FUN_00405454
-// ====================================================================== //
+// --- GetgDbgString3  @0060f52c  body=23  c=0/1 ---
+//   callees: FUN_00405454
 
 
 /* DWS-native: function GetgDbgString3: String */
@@ -380,14 +257,8 @@ char * __stdcall GetgDbgString3(void)
 }
 
 
-// ====================================================================== //
-// addr:      0060f5e8
-// name:      GetgDbgString4
-// signature: DWS-native: function GetgDbgString4: String
-// body_size: 23
-// callers (0): (none)
-// callees (1): FUN_00405454
-// ====================================================================== //
+// --- GetgDbgString4  @0060f5e8  body=23  c=0/1 ---
+//   callees: FUN_00405454
 
 
 /* DWS-native: function GetgDbgString4: String */

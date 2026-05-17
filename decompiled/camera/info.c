@@ -4,35 +4,29 @@
 // =============================================================== //
 //
 // Table of contents:
-//   AddCameraInfo                                                @ 005ffe40  body=60, callers=0
-//   CameraInfoAssignFromCamera                                   @ 00600450  body=183, callers=0
-//   CameraInfoLoadToCurrentView                                  @ 00600390  body=192, callers=0
-//   CameraInfoLoadWithProperties                                 @ 00600094  body=331, callers=0
-//   CameraInfoNormalizeToElastic                                 @ 005fffac  body=114, callers=0
-//   CameraInfoNormalizeToFreeRotation                            @ 00600020  body=114, callers=0
-//   CameraInfoReadDepthOfView                                    @ 006008f0  body=126, callers=0
-//   CameraInfoReadProperties                                     @ 006002dc  body=180, callers=0
-//   CameraInfoSaveFromCurrentView                                @ 005ffee0  body=202, callers=0
-//   CameraInfoSaveWithProperties                                 @ 006001e0  body=250, callers=0
-//   CameraInfoWriteDepthOfView                                   @ 00600970  body=118, callers=0
-//   DeleteCameraInfo                                             @ 00600508  body=106, callers=0
-//   GetCameraInfoCount                                           @ 005ffe7c  body=17, callers=0
-//   GetCameraInfoNameByIndex                                     @ 005ffe90  body=77, callers=0
-//   GetCameraInfoSmoothingChange                                 @ 006005f4  body=20, callers=0
-//   GetCameraInfoSmoothingTime                                   @ 006005d8  body=28, callers=0
-//   SetCameraInfoSmoothingChange                                 @ 006005b8  body=29, callers=0
-//   SetCameraInfoSmoothingTime                                   @ 00600580  body=51, callers=0
+//   AddCameraInfo                                                @ 005ffe40  body=60, c=0/4
+//   CameraInfoAssignFromCamera                                   @ 00600450  body=183, c=0/6
+//   CameraInfoLoadToCurrentView                                  @ 00600390  body=192, c=0/6
+//   CameraInfoLoadWithProperties                                 @ 00600094  body=331, c=0/7
+//   CameraInfoNormalizeToElastic                                 @ 005fffac  body=114, c=0/6
+//   CameraInfoNormalizeToFreeRotation                            @ 00600020  body=114, c=0/6
+//   CameraInfoReadDepthOfView                                    @ 006008f0  body=126, c=0/5
+//   CameraInfoReadProperties                                     @ 006002dc  body=180, c=0/5
+//   CameraInfoSaveFromCurrentView                                @ 005ffee0  body=202, c=0/6
+//   CameraInfoSaveWithProperties                                 @ 006001e0  body=250, c=0/8
+//   CameraInfoWriteDepthOfView                                   @ 00600970  body=118, c=0/5
+//   DeleteCameraInfo                                             @ 00600508  body=106, c=0/6
+//   GetCameraInfoCount                                           @ 005ffe7c  body=17, c=0/2
+//   GetCameraInfoNameByIndex                                     @ 005ffe90  body=77, c=0/5
+//   GetCameraInfoSmoothingChange                                 @ 006005f4  body=20, c=0/2
+//   GetCameraInfoSmoothingTime                                   @ 006005d8  body=28, c=0/2
+//   SetCameraInfoSmoothingChange                                 @ 006005b8  body=29, c=0/2
+//   SetCameraInfoSmoothingTime                                   @ 00600580  body=51, c=0/2
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      005ffe40
-// name:      AddCameraInfo
-// signature: DWS-native: procedure AddCameraInfo(const cameraname: String)
-// body_size: 60
-// callers (0): (none)
-// callees (4): FUN_0040569c, FUN_00710270, FUN_007aa0ec, GetDMScriptRoot
-// ====================================================================== //
+// --- AddCameraInfo  @005ffe40  body=60  c=0/4 ---
+//   callees: FUN_0040569c, FUN_00710270, FUN_007aa0ec, GetDMScriptRoot
 
 
 /* DWS-native: procedure AddCameraInfo(const cameraname: String) */
@@ -52,14 +46,8 @@ void __stdcall AddCameraInfo(char *cameraname)
 }
 
 
-// ====================================================================== //
-// addr:      00600450
-// name:      CameraInfoAssignFromCamera
-// signature: DWS-native: procedure CameraInfoAssignFromCamera(const cameraname, fromcameraname: String)
-// body_size: 183
-// callers (0): (none)
-// callees (6): FUN_0040569c, FUN_00710270, FUN_007aa044, FUN_007aa1b8, FUN_007aa1cc, GetDMScriptRoot
-// ====================================================================== //
+// --- CameraInfoAssignFromCamera  @00600450  body=183  c=0/6 ---
+//   callees: FUN_0040569c, FUN_00710270, FUN_007aa044, FUN_007aa1b8, FUN_007aa1cc, GetDMScriptRoot
 
 
 /* DWS-native: procedure CameraInfoAssignFromCamera(const cameraname, fromcameraname: String) */
@@ -98,14 +86,8 @@ void __stdcall CameraInfoAssignFromCamera(char *cameraname,char *fromcameraname)
 }
 
 
-// ====================================================================== //
-// addr:      00600390
-// name:      CameraInfoLoadToCurrentView
-// signature: DWS-native: procedure CameraInfoLoadToCurrentView(const cameraname: String)
-// body_size: 192
-// callers (0): (none)
-// callees (6): FUN_0040569c, FUN_00710270, FUN_007aa044, FUN_007aa1b8, FUN_007aa23c, GetDMScriptRoot
-// ====================================================================== //
+// --- CameraInfoLoadToCurrentView  @00600390  body=192  c=0/6 ---
+//   callees: FUN_0040569c, FUN_00710270, FUN_007aa044, FUN_007aa1b8, FUN_007aa23c, GetDMScriptRoot
 
 
 /* DWS-native: procedure CameraInfoLoadToCurrentView(const cameraname: String) */
@@ -147,14 +129,8 @@ void __stdcall CameraInfoLoadToCurrentView(char *cameraname)
 }
 
 
-// ====================================================================== //
-// addr:      00600094
-// name:      CameraInfoLoadWithProperties
-// signature: DWS-native: function CameraInfoLoadWithProperties(tx: Float; ty: Float; tz: Float; cx: Float; cy: Float; cz: Float): Boolean
-// body_size: 331
-// callers (0): (none)
-// callees (7): FUN_004a2188, FUN_004a2504, FUN_00710270, FUN_00710280, FUN_007a5d44, FUN_00890d00, GetDMScriptRoot
-// ====================================================================== //
+// --- CameraInfoLoadWithProperties  @00600094  body=331  c=0/7 ---
+//   callees: FUN_004a2188, FUN_004a2504, FUN_00710270, FUN_00710280, FUN_007a5d44, FUN_00890d00, GetDMScriptRoot
 
 
 /* DWS-native: function CameraInfoLoadWithProperties(tx: Float; ty: Float; tz: Float; cx: Float; cy:
@@ -223,14 +199,8 @@ bool __stdcall CameraInfoLoadWithProperties(float tx,float ty,float tz,float cx,
 }
 
 
-// ====================================================================== //
-// addr:      005fffac
-// name:      CameraInfoNormalizeToElastic
-// signature: DWS-native: procedure CameraInfoNormalizeToElastic(const cameraname: String)
-// body_size: 114
-// callers (0): (none)
-// callees (6): FUN_0040569c, FUN_00710270, FUN_007aa044, FUN_007aa1b8, FUN_007aeb98, GetDMScriptRoot
-// ====================================================================== //
+// --- CameraInfoNormalizeToElastic  @005fffac  body=114  c=0/6 ---
+//   callees: FUN_0040569c, FUN_00710270, FUN_007aa044, FUN_007aa1b8, FUN_007aeb98, GetDMScriptRoot
 
 
 /* DWS-native: procedure CameraInfoNormalizeToElastic(const cameraname: String) */
@@ -259,14 +229,8 @@ void __stdcall CameraInfoNormalizeToElastic(char *cameraname)
 }
 
 
-// ====================================================================== //
-// addr:      00600020
-// name:      CameraInfoNormalizeToFreeRotation
-// signature: DWS-native: procedure CameraInfoNormalizeToFreeRotation(const cameraname: String)
-// body_size: 114
-// callers (0): (none)
-// callees (6): FUN_0040569c, FUN_00710270, FUN_007aa044, FUN_007aa1b8, FUN_007aedfc, GetDMScriptRoot
-// ====================================================================== //
+// --- CameraInfoNormalizeToFreeRotation  @00600020  body=114  c=0/6 ---
+//   callees: FUN_0040569c, FUN_00710270, FUN_007aa044, FUN_007aa1b8, FUN_007aedfc, GetDMScriptRoot
 
 
 /* DWS-native: procedure CameraInfoNormalizeToFreeRotation(const cameraname: String) */
@@ -295,14 +259,8 @@ void __stdcall CameraInfoNormalizeToFreeRotation(char *cameraname)
 }
 
 
-// ====================================================================== //
-// addr:      006008f0
-// name:      CameraInfoReadDepthOfView
-// signature: DWS-native: function CameraInfoReadDepthOfView(const cameraname: String) : Float
-// body_size: 126
-// callers (0): (none)
-// callees (5): FUN_0040569c, FUN_00710270, FUN_007aa044, FUN_007aa198, GetDMScriptRoot
-// ====================================================================== //
+// --- CameraInfoReadDepthOfView  @006008f0  body=126  c=0/5 ---
+//   callees: FUN_0040569c, FUN_00710270, FUN_007aa044, FUN_007aa198, GetDMScriptRoot
 
 
 /* DWS-native: function CameraInfoReadDepthOfView(const cameraname: String) : Float */
@@ -332,14 +290,8 @@ float __stdcall CameraInfoReadDepthOfView(char *cameraname)
 }
 
 
-// ====================================================================== //
-// addr:      006002dc
-// name:      CameraInfoReadProperties
-// signature: DWS-native: function CameraInfoReadProperties(const cameraname: String; var tx, ty, tz, cx, cy, cz: Float): Boolean
-// body_size: 180
-// callers (0): (none)
-// callees (5): FUN_0040569c, FUN_00710270, FUN_007aa044, FUN_007aa198, GetDMScriptRoot
-// ====================================================================== //
+// --- CameraInfoReadProperties  @006002dc  body=180  c=0/5 ---
+//   callees: FUN_0040569c, FUN_00710270, FUN_007aa044, FUN_007aa198, GetDMScriptRoot
 
 
 /* DWS-native: function CameraInfoReadProperties(const cameraname: String; var tx, ty, tz, cx, cy,
@@ -374,14 +326,8 @@ CameraInfoReadProperties(char *cameraname,float *tx,float ty,float tz,float cx,f
 }
 
 
-// ====================================================================== //
-// addr:      005ffee0
-// name:      CameraInfoSaveFromCurrentView
-// signature: DWS-native: procedure CameraInfoSaveFromCurrentView(const cameraname: String)
-// body_size: 202
-// callers (0): (none)
-// callees (6): FUN_0040569c, FUN_00710270, FUN_007a95e8, FUN_007aa044, FUN_007aa1b8, GetDMScriptRoot
-// ====================================================================== //
+// --- CameraInfoSaveFromCurrentView  @005ffee0  body=202  c=0/6 ---
+//   callees: FUN_0040569c, FUN_00710270, FUN_007a95e8, FUN_007aa044, FUN_007aa1b8, GetDMScriptRoot
 
 
 /* DWS-native: procedure CameraInfoSaveFromCurrentView(const cameraname: String) */
@@ -422,14 +368,8 @@ void __stdcall CameraInfoSaveFromCurrentView(char *cameraname)
 }
 
 
-// ====================================================================== //
-// addr:      006001e0
-// name:      CameraInfoSaveWithProperties
-// signature: DWS-native: function CameraInfoSaveWithProperties(const cameraname: String; tx: Float; ty: Float; tz: Float; cx: Float; cy: Float; cz: Float): Boolean
-// body_size: 250
-// callers (0): (none)
-// callees (8): FUN_0040569c, FUN_004a2188, FUN_004a2504, FUN_00710270, FUN_007a95e8, FUN_007aa044, FUN_007aa198, GetDMScriptRoot
-// ====================================================================== //
+// --- CameraInfoSaveWithProperties  @006001e0  body=250  c=0/8 ---
+//   callees: FUN_0040569c, FUN_004a2188, FUN_004a2504, FUN_00710270, FUN_007a95e8, FUN_007aa044, FUN_007aa198, GetDMScriptRoot
 
 
 /* DWS-native: function CameraInfoSaveWithProperties(const cameraname: String; tx: Float; ty: Float;
@@ -485,14 +425,8 @@ CameraInfoSaveWithProperties(char *cameraname,float tx,float ty,float tz,float c
 }
 
 
-// ====================================================================== //
-// addr:      00600970
-// name:      CameraInfoWriteDepthOfView
-// signature: DWS-native: procedure CameraInfoWriteDepthOfView(const cameraname: String; const d : Float)
-// body_size: 118
-// callers (0): (none)
-// callees (5): FUN_0040569c, FUN_00710270, FUN_007aa044, FUN_007aa198, GetDMScriptRoot
-// ====================================================================== //
+// --- CameraInfoWriteDepthOfView  @00600970  body=118  c=0/5 ---
+//   callees: FUN_0040569c, FUN_00710270, FUN_007aa044, FUN_007aa198, GetDMScriptRoot
 
 
 /* DWS-native: procedure CameraInfoWriteDepthOfView(const cameraname: String; const d : Float) */
@@ -519,14 +453,8 @@ void __stdcall CameraInfoWriteDepthOfView(char *cameraname,float d)
 }
 
 
-// ====================================================================== //
-// addr:      00600508
-// name:      DeleteCameraInfo
-// signature: DWS-native: procedure DeleteCameraInfo(const cameraname: String)
-// body_size: 106
-// callers (0): (none)
-// callees (6): FUN_00405400, FUN_00405498, FUN_0040569c, FUN_00710270, FUN_007aa178, GetDMScriptRoot
-// ====================================================================== //
+// --- DeleteCameraInfo  @00600508  body=106  c=0/6 ---
+//   callees: FUN_00405400, FUN_00405498, FUN_0040569c, FUN_00710270, FUN_007aa178, GetDMScriptRoot
 
 
 /* DWS-native: procedure DeleteCameraInfo(const cameraname: String) */
@@ -563,14 +491,8 @@ void __stdcall DeleteCameraInfo(char *cameraname)
 }
 
 
-// ====================================================================== //
-// addr:      005ffe7c
-// name:      GetCameraInfoCount
-// signature: DWS-native: function GetCameraInfoCount: Integer
-// body_size: 17
-// callers (0): (none)
-// callees (2): FUN_00710270, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCameraInfoCount  @005ffe7c  body=17  c=0/2 ---
+//   callees: FUN_00710270, GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraInfoCount: Integer */
@@ -586,14 +508,8 @@ int __stdcall GetCameraInfoCount(void)
 }
 
 
-// ====================================================================== //
-// addr:      005ffe90
-// name:      GetCameraInfoNameByIndex
-// signature: DWS-native: function GetCameraInfoNameByIndex(const index : Integer) : String
-// body_size: 77
-// callers (0): (none)
-// callees (5): FUN_00405400, FUN_00405664, FUN_00710270, FUN_007aa1b8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCameraInfoNameByIndex  @005ffe90  body=77  c=0/5 ---
+//   callees: FUN_00405400, FUN_00405664, FUN_00710270, FUN_007aa1b8, GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraInfoNameByIndex(const index : Integer) : String */
@@ -622,14 +538,8 @@ char * __stdcall GetCameraInfoNameByIndex(int index)
 }
 
 
-// ====================================================================== //
-// addr:      006005f4
-// name:      GetCameraInfoSmoothingChange
-// signature: DWS-native: function GetCameraInfoSmoothingChange(): Boolean
-// body_size: 20
-// callers (0): (none)
-// callees (2): FUN_00710270, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCameraInfoSmoothingChange  @006005f4  body=20  c=0/2 ---
+//   callees: FUN_00710270, GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraInfoSmoothingChange(): Boolean */
@@ -645,14 +555,8 @@ bool __stdcall GetCameraInfoSmoothingChange(void)
 }
 
 
-// ====================================================================== //
-// addr:      006005d8
-// name:      GetCameraInfoSmoothingTime
-// signature: DWS-native: function GetCameraInfoSmoothingTime(): Float
-// body_size: 28
-// callers (0): (none)
-// callees (2): FUN_00710270, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCameraInfoSmoothingTime  @006005d8  body=28  c=0/2 ---
+//   callees: FUN_00710270, GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraInfoSmoothingTime(): Float */
@@ -668,14 +572,8 @@ float __stdcall GetCameraInfoSmoothingTime(void)
 }
 
 
-// ====================================================================== //
-// addr:      006005b8
-// name:      SetCameraInfoSmoothingChange
-// signature: DWS-native: procedure SetCameraInfoSmoothingChange(change: Boolean)
-// body_size: 29
-// callers (0): (none)
-// callees (2): FUN_00710270, GetDMScriptRoot
-// ====================================================================== //
+// --- SetCameraInfoSmoothingChange  @006005b8  body=29  c=0/2 ---
+//   callees: FUN_00710270, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraInfoSmoothingChange(change: Boolean) */
@@ -692,14 +590,8 @@ void __stdcall SetCameraInfoSmoothingChange(bool change)
 }
 
 
-// ====================================================================== //
-// addr:      00600580
-// name:      SetCameraInfoSmoothingTime
-// signature: DWS-native: procedure SetCameraInfoSmoothingTime(time: Float)
-// body_size: 51
-// callers (0): (none)
-// callees (2): FUN_00710270, GetDMScriptRoot
-// ====================================================================== //
+// --- SetCameraInfoSmoothingTime  @00600580  body=51  c=0/2 ---
+//   callees: FUN_00710270, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraInfoSmoothingTime(time: Float) */

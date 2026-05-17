@@ -4,22 +4,16 @@
 // =============================================================== //
 //
 // Table of contents:
-//   _System_Add64                                                @ 004067b8  body=122, callers=9
-//   _System_Mul64                                                @ 00406718  body=35, callers=12
-//   _System_PackInt64                                            @ 008484ac  body=34, callers=8
-//   _System_Random                                               @ 00403a28  body=39, callers=34
-//   _System_UnpackInt64                                          @ 008484d0  body=17, callers=5
+//   _System_Add64                                                @ 004067b8  body=122, c=9/0
+//   _System_Mul64                                                @ 00406718  body=35, c=12/0
+//   _System_PackInt64                                            @ 008484ac  body=34, c=8/0
+//   _System_Random                                               @ 00403a28  body=39, c=34/0
+//   _System_UnpackInt64                                          @ 008484d0  body=17, c=5/0
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      004067b8
-// name:      _System_Add64
-// signature: anonymous-named: Delphi RTL 64-bit addition helper. Takes (a_low, a_high), returns 64-bit sum in EDX:EAX with carry propagation.
-// body_size: 122
-// callers (9): FUN_00406874, FUN_0041eb9c, FUN_007281bc, FUN_0072d2b8, FUN_0078ee24, FUN_00809634, FUN_0086df8c, FUN_0086dfd4, ... +1 more
-// callees (0): (none)
-// ====================================================================== //
+// --- _System_Add64  @004067b8  body=122  c=9/0 ---
+//   callers: FUN_00406874, FUN_0041eb9c, FUN_007281bc, FUN_0072d2b8, ... +5 more
 
 
 /* anonymous-named: Delphi RTL 64-bit addition helper. Takes (a_low, a_high), returns 64-bit sum in
@@ -80,14 +74,8 @@ uint _System_Add64(uint a_lo,uint a_hi)
 }
 
 
-// ====================================================================== //
-// addr:      00406718
-// name:      _System_Mul64
-// signature: anonymous-named: Delphi RTL 64-bit multiplication helper (System unit). Takes (mul_low, mul_high, ?, a_low, a_high), returns 64-bit product in EDX:EAX.
-// body_size: 35
-// callers (12): FUN_00406950, FUN_0041eb9c, FUN_004d1898, FUN_004d224c, FUN_004d24d8, FUN_007281bc, FUN_0072d2b8, FUN_0078ee24, ... +4 more
-// callees (0): (none)
-// ====================================================================== //
+// --- _System_Mul64  @00406718  body=35  c=12/0 ---
+//   callers: FUN_00406950, FUN_0041eb9c, FUN_004d1898, FUN_004d224c, ... +8 more
 
 
 /* anonymous-named: Delphi RTL 64-bit multiplication helper (System unit). Takes (mul_low, mul_high,
@@ -100,14 +88,8 @@ int _System_Mul64(int mul_lo,int mul_hi,int _unused_ecx,int a_lo,int a_hi)
 }
 
 
-// ====================================================================== //
-// addr:      008484ac
-// name:      _System_PackInt64
-// signature: anonymous-named: Delphi RTL helper for packing two 32-bit halves into an Int64 in EDX:EAX (low + high -> Int64).
-// body_size: 34
-// callers (8): DecalSetManagerBuildConnections64, GenerateMapNeeded, GenerateMapNeededExt, GenerateMapNeededExtBorder, SetGlobalMapGeneratorRandomKey, SetMapGeneratorRandomKey, SetMapNeeded, SetRandomExtKey64
-// callees (0): (none)
-// ====================================================================== //
+// --- _System_PackInt64  @008484ac  body=34  c=8/0 ---
+//   callers: DecalSetManagerBuildConnections64, GenerateMapNeeded, GenerateMapNeededExt, GenerateMapNeededExtBorder, SetGlobalMapGeneratorRandomKey, SetMapGeneratorRandomKey, SetMapNeeded, SetRandomExtKey64
 
 
 /* anonymous-named: Delphi RTL helper for packing two 32-bit halves into an Int64 in EDX:EAX (low +
@@ -120,14 +102,8 @@ int _System_PackInt64(int lo,int hi)
 }
 
 
-// ====================================================================== //
-// addr:      00403a28
-// name:      _System_Random
-// signature: anonymous-named: Delphi RTL System._Random â the 32-bit LCG that mutates the global RandSeed (DAT_009048d4/d8) and returns a Float in [0, 1). Wrapped by DWS-native `Random`.
-// body_size: 39
-// callers (34): FUN_0050b918, FUN_00580c40, FUN_00581080, FUN_00582914, FUN_0058b6ac, FUN_00591534, FUN_0059c000, FUN_0072d2b8, ... +26 more
-// callees (0): (none)
-// ====================================================================== //
+// --- _System_Random  @00403a28  body=39  c=34/0 ---
+//   callers: FUN_0050b918, FUN_00580c40, FUN_00581080, FUN_00582914, ... +30 more
 
 
 /* anonymous-named: Delphi RTL System._Random â the 32-bit LCG that mutates the global RandSeed
@@ -143,14 +119,8 @@ undefined4 _System_Random(void)
 }
 
 
-// ====================================================================== //
-// addr:      008484d0
-// name:      _System_UnpackInt64
-// signature: anonymous-named: Delphi RTL helper for unpacking an Int64 in EDX:EAX into two 32-bit halves stored via var-pointer arguments.
-// body_size: 17
-// callers (5): GenerateMapRandKey, GetGlobalMapGeneratorRandomKey, GetMapGeneratorRandomKey, GetMapNeeded, GetRandomExtKey64
-// callees (0): (none)
-// ====================================================================== //
+// --- _System_UnpackInt64  @008484d0  body=17  c=5/0 ---
+//   callers: GenerateMapRandKey, GetGlobalMapGeneratorRandomKey, GetMapGeneratorRandomKey, GetMapNeeded, GetRandomExtKey64
 
 
 /* anonymous-named: Delphi RTL helper for unpacking an Int64 in EDX:EAX into two 32-bit halves

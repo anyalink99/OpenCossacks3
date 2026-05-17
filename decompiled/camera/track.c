@@ -4,41 +4,35 @@
 // =============================================================== //
 //
 // Table of contents:
-//   AddCameraTrack                                               @ 005ff850  body=50, callers=0
-//   AddCameraTrackPoint                                          @ 005ff884  body=138, callers=0
-//   CameraTrackClear                                             @ 005ff1d0  body=44, callers=0
-//   CameraTrackListClear                                         @ 005ff1b0  body=30, callers=0
-//   DeleteCameraTrack                                            @ 005ff1fc  body=39, callers=0
-//   DeleteCameraTrackPointByIndex                                @ 005ff224  body=47, callers=0
-//   GetCameraTrackIndexByName                                    @ 005ff294  body=61, callers=0
-//   GetCameraTrackListCount                                      @ 005ff18c  body=36, callers=0
-//   GetCameraTrackListEnable                                     @ 005ff08c  body=31, callers=0
-//   GetCameraTrackMovementMode                                   @ 005ff128  body=65, callers=0
-//   GetCameraTrackNameByIndex                                    @ 005ff254  body=63, callers=0
-//   GetCameraTrackSmooth                                         @ 005ffb30  body=54, callers=0
-//   GetCameraTrackSmoothLocalMoveTime                            @ 005ffba8  body=64, callers=0
-//   GetCameraTrackSmoothMoveTime                                 @ 005ffb68  body=64, callers=0
-//   SetCameraTrackAccelerationFactor                             @ 005ff9a0  body=45, callers=0
-//   SetCameraTrackListEnable                                     @ 005ff060  body=43, callers=0
-//   SetCameraTrackMovementMode                                   @ 005ff0ac  body=108, callers=0
-//   SetCameraTrackSmooth                                         @ 005ffafc  body=51, callers=0
-//   SetCameraTrackSmoothLocalMoveStep                            @ 005ffac8  body=49, callers=0
-//   SetCameraTrackSmoothLocalMoveStepInterval                    @ 005ffa98  body=45, callers=0
-//   SetCameraTrackSmoothLocalMoveTime                            @ 005ffa64  body=51, callers=0
-//   SetCameraTrackSmoothMoveStep                                 @ 005ffa00  body=45, callers=0
-//   SetCameraTrackSmoothMoveStepInterval                         @ 005ff9d0  body=45, callers=0
-//   SetCameraTrackSmoothMoveTime                                 @ 005ffa30  body=51, callers=0
+//   AddCameraTrack                                               @ 005ff850  body=50, c=0/4
+//   AddCameraTrackPoint                                          @ 005ff884  body=138, c=0/5
+//   CameraTrackClear                                             @ 005ff1d0  body=44, c=0/4
+//   CameraTrackListClear                                         @ 005ff1b0  body=30, c=0/3
+//   DeleteCameraTrack                                            @ 005ff1fc  body=39, c=0/3
+//   DeleteCameraTrackPointByIndex                                @ 005ff224  body=47, c=0/4
+//   GetCameraTrackIndexByName                                    @ 005ff294  body=61, c=0/4
+//   GetCameraTrackListCount                                      @ 005ff18c  body=36, c=0/3
+//   GetCameraTrackListEnable                                     @ 005ff08c  body=31, c=0/2
+//   GetCameraTrackMovementMode                                   @ 005ff128  body=65, c=0/6
+//   GetCameraTrackNameByIndex                                    @ 005ff254  body=63, c=0/5
+//   GetCameraTrackSmooth                                         @ 005ffb30  body=54, c=0/3
+//   GetCameraTrackSmoothLocalMoveTime                            @ 005ffba8  body=64, c=0/4
+//   GetCameraTrackSmoothMoveTime                                 @ 005ffb68  body=64, c=0/4
+//   SetCameraTrackAccelerationFactor                             @ 005ff9a0  body=45, c=0/3
+//   SetCameraTrackListEnable                                     @ 005ff060  body=43, c=0/3
+//   SetCameraTrackMovementMode                                   @ 005ff0ac  body=108, c=0/7
+//   SetCameraTrackSmooth                                         @ 005ffafc  body=51, c=0/4
+//   SetCameraTrackSmoothLocalMoveStep                            @ 005ffac8  body=49, c=0/3
+//   SetCameraTrackSmoothLocalMoveStepInterval                    @ 005ffa98  body=45, c=0/3
+//   SetCameraTrackSmoothLocalMoveTime                            @ 005ffa64  body=51, c=0/4
+//   SetCameraTrackSmoothMoveStep                                 @ 005ffa00  body=45, c=0/3
+//   SetCameraTrackSmoothMoveStepInterval                         @ 005ff9d0  body=45, c=0/3
+//   SetCameraTrackSmoothMoveTime                                 @ 005ffa30  body=51, c=0/4
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      005ff850
-// name:      AddCameraTrack
-// signature: DWS-native: function AddCameraTrack(): Integer
-// body_size: 50
-// callers (0): (none)
-// callees (4): FUN_00599930, FUN_00599b04, FUN_00705df4, GetDMScriptRoot
-// ====================================================================== //
+// --- AddCameraTrack  @005ff850  body=50  c=0/4 ---
+//   callees: FUN_00599930, FUN_00599b04, FUN_00705df4, GetDMScriptRoot
 
 
 /* DWS-native: function AddCameraTrack(): Integer */
@@ -63,14 +57,8 @@ int __stdcall AddCameraTrack(void)
 }
 
 
-// ====================================================================== //
-// addr:      005ff884
-// name:      AddCameraTrackPoint
-// signature: DWS-native: procedure AddCameraTrackPoint(const name: String; targetx: Float; targety: Float; targetz: Float; eyex: Float; eyey: Float; eyez: Float)
-// body_size: 138
-// callers (0): (none)
-// callees (5): FUN_00599494, FUN_005999b0, FUN_00705df4, FUN_00890d34, GetDMScriptRoot
-// ====================================================================== //
+// --- AddCameraTrackPoint  @005ff884  body=138  c=0/5 ---
+//   callees: FUN_00599494, FUN_005999b0, FUN_00705df4, FUN_00890d34, GetDMScriptRoot
 
 
 /* DWS-native: procedure AddCameraTrackPoint(const name: String; targetx: Float; targety: Float;
@@ -108,14 +96,8 @@ AddCameraTrackPoint(char *name,float targetx,float targety,float targetz,float e
 }
 
 
-// ====================================================================== //
-// addr:      005ff1d0
-// name:      CameraTrackClear
-// signature: DWS-native: procedure CameraTrackClear(const name: String)
-// body_size: 44
-// callers (0): (none)
-// callees (4): FUN_00599514, FUN_005999b0, FUN_00705df4, GetDMScriptRoot
-// ====================================================================== //
+// --- CameraTrackClear  @005ff1d0  body=44  c=0/4 ---
+//   callees: FUN_00599514, FUN_005999b0, FUN_00705df4, GetDMScriptRoot
 
 
 /* DWS-native: procedure CameraTrackClear(const name: String) */
@@ -138,14 +120,8 @@ void __stdcall CameraTrackClear(char *name)
 }
 
 
-// ====================================================================== //
-// addr:      005ff1b0
-// name:      CameraTrackListClear
-// signature: DWS-native: procedure CameraTrackListClear()
-// body_size: 30
-// callers (0): (none)
-// callees (3): FUN_00599acc, FUN_00705df4, GetDMScriptRoot
-// ====================================================================== //
+// --- CameraTrackListClear  @005ff1b0  body=30  c=0/3 ---
+//   callees: FUN_00599acc, FUN_00705df4, GetDMScriptRoot
 
 
 /* DWS-native: procedure CameraTrackListClear() */
@@ -166,14 +142,8 @@ void __stdcall CameraTrackListClear(void)
 }
 
 
-// ====================================================================== //
-// addr:      005ff1fc
-// name:      DeleteCameraTrack
-// signature: DWS-native: procedure DeleteCameraTrack(index: Integer)
-// body_size: 39
-// callers (0): (none)
-// callees (3): FUN_00599954, FUN_00705df4, GetDMScriptRoot
-// ====================================================================== //
+// --- DeleteCameraTrack  @005ff1fc  body=39  c=0/3 ---
+//   callees: FUN_00599954, FUN_00705df4, GetDMScriptRoot
 
 
 /* DWS-native: procedure DeleteCameraTrack(index: Integer) */
@@ -195,14 +165,8 @@ void __stdcall DeleteCameraTrack(int index)
 }
 
 
-// ====================================================================== //
-// addr:      005ff224
-// name:      DeleteCameraTrackPointByIndex
-// signature: DWS-native: procedure DeleteCameraTrackPointByIndex(const name: String; index: Integer)
-// body_size: 47
-// callers (0): (none)
-// callees (4): FUN_005994e0, FUN_005999b0, FUN_00705df4, GetDMScriptRoot
-// ====================================================================== //
+// --- DeleteCameraTrackPointByIndex  @005ff224  body=47  c=0/4 ---
+//   callees: FUN_005994e0, FUN_005999b0, FUN_00705df4, GetDMScriptRoot
 
 
 /* DWS-native: procedure DeleteCameraTrackPointByIndex(const name: String; index: Integer) */
@@ -225,14 +189,8 @@ void __stdcall DeleteCameraTrackPointByIndex(char *name,int index)
 }
 
 
-// ====================================================================== //
-// addr:      005ff294
-// name:      GetCameraTrackIndexByName
-// signature: DWS-native: function GetCameraTrackIndexByName(const name: String): Integer
-// body_size: 61
-// callers (0): (none)
-// callees (4): FUN_005999b0, FUN_00599ac0, FUN_00705df4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCameraTrackIndexByName  @005ff294  body=61  c=0/4 ---
+//   callees: FUN_005999b0, FUN_00599ac0, FUN_00705df4, GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraTrackIndexByName(const name: String): Integer */
@@ -261,14 +219,8 @@ int __stdcall GetCameraTrackIndexByName(char *name)
 }
 
 
-// ====================================================================== //
-// addr:      005ff18c
-// name:      GetCameraTrackListCount
-// signature: DWS-native: function GetCameraTrackListCount(): Integer
-// body_size: 36
-// callers (0): (none)
-// callees (3): FUN_00599b04, FUN_00705df4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCameraTrackListCount  @005ff18c  body=36  c=0/3 ---
+//   callees: FUN_00599b04, FUN_00705df4, GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraTrackListCount(): Integer */
@@ -290,14 +242,8 @@ int __stdcall GetCameraTrackListCount(void)
 }
 
 
-// ====================================================================== //
-// addr:      005ff08c
-// name:      GetCameraTrackListEnable
-// signature: DWS-native: function GetCameraTrackListEnable(): Boolean
-// body_size: 31
-// callers (0): (none)
-// callees (2): FUN_00705df4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCameraTrackListEnable  @005ff08c  body=31  c=0/2 ---
+//   callees: FUN_00705df4, GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraTrackListEnable(): Boolean */
@@ -318,14 +264,8 @@ bool __stdcall GetCameraTrackListEnable(void)
 }
 
 
-// ====================================================================== //
-// addr:      005ff128
-// name:      GetCameraTrackMovementMode
-// signature: DWS-native: function GetCameraTrackMovementMode(const name: String): String
-// body_size: 65
-// callers (0): (none)
-// callees (6): FUN_00405400, FUN_00597f88, FUN_005999b0, FUN_00705df4, FUN_0084707c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCameraTrackMovementMode  @005ff128  body=65  c=0/6 ---
+//   callees: FUN_00405400, FUN_00597f88, FUN_005999b0, FUN_00705df4, FUN_0084707c, GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraTrackMovementMode(const name: String): String */
@@ -354,14 +294,8 @@ char * __stdcall GetCameraTrackMovementMode(char *name)
 }
 
 
-// ====================================================================== //
-// addr:      005ff254
-// name:      GetCameraTrackNameByIndex
-// signature: DWS-native: function GetCameraTrackNameByIndex(index: Integer): String
-// body_size: 63
-// callers (0): (none)
-// callees (5): FUN_00405400, FUN_00405454, FUN_00599988, FUN_00705df4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCameraTrackNameByIndex  @005ff254  body=63  c=0/5 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_00599988, FUN_00705df4, GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraTrackNameByIndex(index: Integer): String */
@@ -389,14 +323,8 @@ char * __stdcall GetCameraTrackNameByIndex(int index)
 }
 
 
-// ====================================================================== //
-// addr:      005ffb30
-// name:      GetCameraTrackSmooth
-// signature: DWS-native: function GetCameraTrackSmooth(const name: String): Boolean
-// body_size: 54
-// callers (0): (none)
-// callees (3): FUN_005999b0, FUN_00705df4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCameraTrackSmooth  @005ffb30  body=54  c=0/3 ---
+//   callees: FUN_005999b0, FUN_00705df4, GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraTrackSmooth(const name: String): Boolean */
@@ -425,14 +353,8 @@ bool __stdcall GetCameraTrackSmooth(char *name)
 }
 
 
-// ====================================================================== //
-// addr:      005ffba8
-// name:      GetCameraTrackSmoothLocalMoveTime
-// signature: DWS-native: function GetCameraTrackSmoothLocalMoveTime(const name: String): Float
-// body_size: 64
-// callers (0): (none)
-// callees (4): FUN_00598804, FUN_005999b0, FUN_00705df4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCameraTrackSmoothLocalMoveTime  @005ffba8  body=64  c=0/4 ---
+//   callees: FUN_00598804, FUN_005999b0, FUN_00705df4, GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraTrackSmoothLocalMoveTime(const name: String): Float */
@@ -462,14 +384,8 @@ float __stdcall GetCameraTrackSmoothLocalMoveTime(char *name)
 }
 
 
-// ====================================================================== //
-// addr:      005ffb68
-// name:      GetCameraTrackSmoothMoveTime
-// signature: DWS-native: function GetCameraTrackSmoothMoveTime(const name: String): Float
-// body_size: 64
-// callers (0): (none)
-// callees (4): FUN_00598740, FUN_005999b0, FUN_00705df4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCameraTrackSmoothMoveTime  @005ffb68  body=64  c=0/4 ---
+//   callees: FUN_00598740, FUN_005999b0, FUN_00705df4, GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraTrackSmoothMoveTime(const name: String): Float */
@@ -499,14 +415,8 @@ float __stdcall GetCameraTrackSmoothMoveTime(char *name)
 }
 
 
-// ====================================================================== //
-// addr:      005ff9a0
-// name:      SetCameraTrackAccelerationFactor
-// signature: DWS-native: procedure SetCameraTrackAccelerationFactor(const name: String; accelerationfactor: Float)
-// body_size: 45
-// callers (0): (none)
-// callees (3): FUN_005999b0, FUN_00705df4, GetDMScriptRoot
-// ====================================================================== //
+// --- SetCameraTrackAccelerationFactor  @005ff9a0  body=45  c=0/3 ---
+//   callees: FUN_005999b0, FUN_00705df4, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraTrackAccelerationFactor(const name: String; accelerationfactor:
@@ -530,14 +440,8 @@ void __stdcall SetCameraTrackAccelerationFactor(char *name,float accelerationfac
 }
 
 
-// ====================================================================== //
-// addr:      005ff060
-// name:      SetCameraTrackListEnable
-// signature: DWS-native: procedure SetCameraTrackListEnable(enable: Boolean)
-// body_size: 43
-// callers (0): (none)
-// callees (3): FUN_00599900, FUN_00705df4, GetDMScriptRoot
-// ====================================================================== //
+// --- SetCameraTrackListEnable  @005ff060  body=43  c=0/3 ---
+//   callees: FUN_00599900, FUN_00705df4, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraTrackListEnable(enable: Boolean) */
@@ -559,14 +463,8 @@ void __stdcall SetCameraTrackListEnable(bool enable)
 }
 
 
-// ====================================================================== //
-// addr:      005ff0ac
-// name:      SetCameraTrackMovementMode
-// signature: DWS-native: procedure SetCameraTrackMovementMode(const name: String; const movementmode: String)
-// body_size: 108
-// callers (0): (none)
-// callees (7): FUN_00405400, FUN_00405498, FUN_00597f8c, FUN_005999b0, FUN_00705df4, FUN_0084709c, GetDMScriptRoot
-// ====================================================================== //
+// --- SetCameraTrackMovementMode  @005ff0ac  body=108  c=0/7 ---
+//   callees: FUN_00405400, FUN_00405498, FUN_00597f8c, FUN_005999b0, FUN_00705df4, FUN_0084709c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraTrackMovementMode(const name: String; const movementmode: String)
@@ -610,14 +508,8 @@ void __stdcall SetCameraTrackMovementMode(char *name,char *movementmode)
 }
 
 
-// ====================================================================== //
-// addr:      005ffafc
-// name:      SetCameraTrackSmooth
-// signature: DWS-native: procedure SetCameraTrackSmooth(const name: String; smooth: Boolean)
-// body_size: 51
-// callers (0): (none)
-// callees (4): FUN_00597fa4, FUN_005999b0, FUN_00705df4, GetDMScriptRoot
-// ====================================================================== //
+// --- SetCameraTrackSmooth  @005ffafc  body=51  c=0/4 ---
+//   callees: FUN_00597fa4, FUN_005999b0, FUN_00705df4, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraTrackSmooth(const name: String; smooth: Boolean) */
@@ -642,14 +534,8 @@ void __stdcall SetCameraTrackSmooth(char *name,bool smooth)
 }
 
 
-// ====================================================================== //
-// addr:      005ffac8
-// name:      SetCameraTrackSmoothLocalMoveStep
-// signature: DWS-native: procedure SetCameraTrackSmoothLocalMoveStep(const name: String; smoothlocalmovestep: Float)
-// body_size: 49
-// callers (0): (none)
-// callees (3): FUN_005999b0, FUN_00705df4, GetDMScriptRoot
-// ====================================================================== //
+// --- SetCameraTrackSmoothLocalMoveStep  @005ffac8  body=49  c=0/3 ---
+//   callees: FUN_005999b0, FUN_00705df4, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraTrackSmoothLocalMoveStep(const name: String; smoothlocalmovestep:
@@ -675,14 +561,8 @@ void __stdcall SetCameraTrackSmoothLocalMoveStep(char *name,float smoothlocalmov
 }
 
 
-// ====================================================================== //
-// addr:      005ffa98
-// name:      SetCameraTrackSmoothLocalMoveStepInterval
-// signature: DWS-native: procedure SetCameraTrackSmoothLocalMoveStepInterval(const name: String; smoothlocalmovestepinterval: Integer)
-// body_size: 45
-// callers (0): (none)
-// callees (3): FUN_005999b0, FUN_00705df4, GetDMScriptRoot
-// ====================================================================== //
+// --- SetCameraTrackSmoothLocalMoveStepInterval  @005ffa98  body=45  c=0/3 ---
+//   callees: FUN_005999b0, FUN_00705df4, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraTrackSmoothLocalMoveStepInterval(const name: String;
@@ -706,14 +586,8 @@ void __stdcall SetCameraTrackSmoothLocalMoveStepInterval(char *name,int smoothlo
 }
 
 
-// ====================================================================== //
-// addr:      005ffa64
-// name:      SetCameraTrackSmoothLocalMoveTime
-// signature: DWS-native: procedure SetCameraTrackSmoothLocalMoveTime(const name: String; time: Float)
-// body_size: 51
-// callers (0): (none)
-// callees (4): FUN_0059879c, FUN_005999b0, FUN_00705df4, GetDMScriptRoot
-// ====================================================================== //
+// --- SetCameraTrackSmoothLocalMoveTime  @005ffa64  body=51  c=0/4 ---
+//   callees: FUN_0059879c, FUN_005999b0, FUN_00705df4, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraTrackSmoothLocalMoveTime(const name: String; time: Float) */
@@ -738,14 +612,8 @@ void __stdcall SetCameraTrackSmoothLocalMoveTime(char *name,float time)
 }
 
 
-// ====================================================================== //
-// addr:      005ffa00
-// name:      SetCameraTrackSmoothMoveStep
-// signature: DWS-native: procedure SetCameraTrackSmoothMoveStep(const name: String; smoothmovestep: Float)
-// body_size: 45
-// callers (0): (none)
-// callees (3): FUN_005999b0, FUN_00705df4, GetDMScriptRoot
-// ====================================================================== //
+// --- SetCameraTrackSmoothMoveStep  @005ffa00  body=45  c=0/3 ---
+//   callees: FUN_005999b0, FUN_00705df4, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraTrackSmoothMoveStep(const name: String; smoothmovestep: Float) */
@@ -768,14 +636,8 @@ void __stdcall SetCameraTrackSmoothMoveStep(char *name,float smoothmovestep)
 }
 
 
-// ====================================================================== //
-// addr:      005ff9d0
-// name:      SetCameraTrackSmoothMoveStepInterval
-// signature: DWS-native: procedure SetCameraTrackSmoothMoveStepInterval(const name: String; smoothmovestepinterval: Integer)
-// body_size: 45
-// callers (0): (none)
-// callees (3): FUN_005999b0, FUN_00705df4, GetDMScriptRoot
-// ====================================================================== //
+// --- SetCameraTrackSmoothMoveStepInterval  @005ff9d0  body=45  c=0/3 ---
+//   callees: FUN_005999b0, FUN_00705df4, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraTrackSmoothMoveStepInterval(const name: String;
@@ -799,14 +661,8 @@ void __stdcall SetCameraTrackSmoothMoveStepInterval(char *name,int smoothmoveste
 }
 
 
-// ====================================================================== //
-// addr:      005ffa30
-// name:      SetCameraTrackSmoothMoveTime
-// signature: DWS-native: procedure SetCameraTrackSmoothMoveTime(const name: String; time: Float)
-// body_size: 51
-// callers (0): (none)
-// callees (4): FUN_005986d8, FUN_005999b0, FUN_00705df4, GetDMScriptRoot
-// ====================================================================== //
+// --- SetCameraTrackSmoothMoveTime  @005ffa30  body=51  c=0/4 ---
+//   callees: FUN_005986d8, FUN_005999b0, FUN_00705df4, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraTrackSmoothMoveTime(const name: String; time: Float) */

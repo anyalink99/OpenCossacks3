@@ -4,32 +4,25 @@
 // =============================================================== //
 //
 // Table of contents:
-//   SteamwrapIsAPICallCompleted                                  @ 006f90b8  body=45, callers=0
-//   SteamwrapIsAppInstalled                                      @ 006facbc  body=35, callers=0
-//   SteamwrapIsBehindNAT                                         @ 006f9758  body=23, callers=0
-//   SteamwrapIsCybercafe                                         @ 006faa04  body=23, callers=0
-//   SteamwrapIsDlcInstalled                                      @ 006faac0  body=35, callers=0
-//   SteamwrapIsLoaded                                            @ 006f8bb0  body=6, callers=0
-//   SteamwrapIsLoggedOn                                          @ 006f9324  body=23, callers=0
-//   SteamwrapIsLowViolence                                       @ 006fa9ec  body=23, callers=0
-//   SteamwrapIsOverlayEnabled                                    @ 006f9188  body=23, callers=0
-//   SteamwrapIsSteamRunning                                      @ 006f8bb8  body=19, callers=0
-//   SteamwrapIsSteamRunningInVR                                  @ 006f92f4  body=23, callers=0
-//   SteamwrapIsSubscribed                                        @ 006fa9d4  body=23, callers=0
-//   SteamwrapIsSubscribedApp                                     @ 006faa9c  body=35, callers=0
-//   SteamwrapIsSubscribedFromFreeWeekend                         @ 006fab08  body=23, callers=0
-//   SteamwrapIsVACBanned                                         @ 006faa1c  body=23, callers=0
+//   SteamwrapIsAPICallCompleted                                  @ 006f90b8  body=45, c=0/0
+//   SteamwrapIsAppInstalled                                      @ 006facbc  body=35, c=0/0
+//   SteamwrapIsBehindNAT                                         @ 006f9758  body=23, c=0/0
+//   SteamwrapIsCybercafe                                         @ 006faa04  body=23, c=0/0
+//   SteamwrapIsDlcInstalled                                      @ 006faac0  body=35, c=0/0
+//   SteamwrapIsLoaded                                            @ 006f8bb0  body=6, c=0/1
+//   SteamwrapIsLoggedOn                                          @ 006f9324  body=23, c=0/0
+//   SteamwrapIsLowViolence                                       @ 006fa9ec  body=23, c=0/0
+//   SteamwrapIsOverlayEnabled                                    @ 006f9188  body=23, c=0/0
+//   SteamwrapIsSteamRunning                                      @ 006f8bb8  body=19, c=0/0
+//   SteamwrapIsSteamRunningInVR                                  @ 006f92f4  body=23, c=0/0
+//   SteamwrapIsSubscribed                                        @ 006fa9d4  body=23, c=0/0
+//   SteamwrapIsSubscribedApp                                     @ 006faa9c  body=35, c=0/0
+//   SteamwrapIsSubscribedFromFreeWeekend                         @ 006fab08  body=23, c=0/0
+//   SteamwrapIsVACBanned                                         @ 006faa1c  body=23, c=0/0
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      006f90b8
-// name:      SteamwrapIsAPICallCompleted
-// signature: DWS-native: function SteamwrapIsAPICallCompleted(const steamapicall: pointer; var failed: boolean): boolean
-// body_size: 45
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SteamwrapIsAPICallCompleted  @006f90b8  body=45  c=0/0 ---
 
 
 /* DWS-native: function SteamwrapIsAPICallCompleted(const steamapicall: pointer; var failed:
@@ -50,14 +43,7 @@ bool __stdcall SteamwrapIsAPICallCompleted(undefined *steamapicall,bool *failed)
 }
 
 
-// ====================================================================== //
-// addr:      006facbc
-// name:      SteamwrapIsAppInstalled
-// signature: DWS-native: function SteamwrapIsAppInstalled(appid: integer): boolean
-// body_size: 35
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SteamwrapIsAppInstalled  @006facbc  body=35  c=0/0 ---
 
 
 /* DWS-native: function SteamwrapIsAppInstalled(appid: integer): boolean */
@@ -77,14 +63,7 @@ bool __stdcall SteamwrapIsAppInstalled(int appid)
 }
 
 
-// ====================================================================== //
-// addr:      006f9758
-// name:      SteamwrapIsBehindNAT
-// signature: DWS-native: function SteamwrapIsBehindNAT: boolean
-// body_size: 23
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SteamwrapIsBehindNAT  @006f9758  body=23  c=0/0 ---
 
 
 /* DWS-native: function SteamwrapIsBehindNAT: boolean */
@@ -102,14 +81,7 @@ bool __stdcall SteamwrapIsBehindNAT(void)
 }
 
 
-// ====================================================================== //
-// addr:      006faa04
-// name:      SteamwrapIsCybercafe
-// signature: DWS-native: function SteamwrapIsCybercafe: boolean
-// body_size: 23
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SteamwrapIsCybercafe  @006faa04  body=23  c=0/0 ---
 
 
 /* DWS-native: function SteamwrapIsCybercafe: boolean */
@@ -127,14 +99,7 @@ bool __stdcall SteamwrapIsCybercafe(void)
 }
 
 
-// ====================================================================== //
-// addr:      006faac0
-// name:      SteamwrapIsDlcInstalled
-// signature: DWS-native: function SteamwrapIsDlcInstalled(appid: integer): boolean
-// body_size: 35
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SteamwrapIsDlcInstalled  @006faac0  body=35  c=0/0 ---
 
 
 /* DWS-native: function SteamwrapIsDlcInstalled(appid: integer): boolean */
@@ -154,14 +119,8 @@ bool __stdcall SteamwrapIsDlcInstalled(int appid)
 }
 
 
-// ====================================================================== //
-// addr:      006f8bb0
-// name:      SteamwrapIsLoaded
-// signature: DWS-native: function SteamwrapIsLoaded: boolean
-// body_size: 6
-// callers (0): (none)
-// callees (1): FUN_006f415c
-// ====================================================================== //
+// --- SteamwrapIsLoaded  @006f8bb0  body=6  c=0/1 ---
+//   callees: FUN_006f415c
 
 
 /* DWS-native: function SteamwrapIsLoaded: boolean */
@@ -176,14 +135,7 @@ bool __stdcall SteamwrapIsLoaded(void)
 }
 
 
-// ====================================================================== //
-// addr:      006f9324
-// name:      SteamwrapIsLoggedOn
-// signature: DWS-native: function SteamwrapIsLoggedOn: boolean
-// body_size: 23
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SteamwrapIsLoggedOn  @006f9324  body=23  c=0/0 ---
 
 
 /* DWS-native: function SteamwrapIsLoggedOn: boolean */
@@ -201,14 +153,7 @@ bool __stdcall SteamwrapIsLoggedOn(void)
 }
 
 
-// ====================================================================== //
-// addr:      006fa9ec
-// name:      SteamwrapIsLowViolence
-// signature: DWS-native: function SteamwrapIsLowViolence: boolean
-// body_size: 23
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SteamwrapIsLowViolence  @006fa9ec  body=23  c=0/0 ---
 
 
 /* DWS-native: function SteamwrapIsLowViolence: boolean */
@@ -226,14 +171,7 @@ bool __stdcall SteamwrapIsLowViolence(void)
 }
 
 
-// ====================================================================== //
-// addr:      006f9188
-// name:      SteamwrapIsOverlayEnabled
-// signature: DWS-native: function SteamwrapIsOverlayEnabled: boolean
-// body_size: 23
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SteamwrapIsOverlayEnabled  @006f9188  body=23  c=0/0 ---
 
 
 /* DWS-native: function SteamwrapIsOverlayEnabled: boolean */
@@ -251,14 +189,7 @@ bool __stdcall SteamwrapIsOverlayEnabled(void)
 }
 
 
-// ====================================================================== //
-// addr:      006f8bb8
-// name:      SteamwrapIsSteamRunning
-// signature: DWS-native: function SteamwrapIsSteamRunning: boolean
-// body_size: 19
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SteamwrapIsSteamRunning  @006f8bb8  body=19  c=0/0 ---
 
 
 /* DWS-native: function SteamwrapIsSteamRunning: boolean */
@@ -273,14 +204,7 @@ bool __stdcall SteamwrapIsSteamRunning(void)
 }
 
 
-// ====================================================================== //
-// addr:      006f92f4
-// name:      SteamwrapIsSteamRunningInVR
-// signature: DWS-native: function SteamwrapIsSteamRunningInVR: boolean
-// body_size: 23
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SteamwrapIsSteamRunningInVR  @006f92f4  body=23  c=0/0 ---
 
 
 /* DWS-native: function SteamwrapIsSteamRunningInVR: boolean */
@@ -298,14 +222,7 @@ bool __stdcall SteamwrapIsSteamRunningInVR(void)
 }
 
 
-// ====================================================================== //
-// addr:      006fa9d4
-// name:      SteamwrapIsSubscribed
-// signature: DWS-native: function SteamwrapIsSubscribed: boolean
-// body_size: 23
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SteamwrapIsSubscribed  @006fa9d4  body=23  c=0/0 ---
 
 
 /* DWS-native: function SteamwrapIsSubscribed: boolean */
@@ -323,14 +240,7 @@ bool __stdcall SteamwrapIsSubscribed(void)
 }
 
 
-// ====================================================================== //
-// addr:      006faa9c
-// name:      SteamwrapIsSubscribedApp
-// signature: DWS-native: function SteamwrapIsSubscribedApp(appid: integer): boolean
-// body_size: 35
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SteamwrapIsSubscribedApp  @006faa9c  body=35  c=0/0 ---
 
 
 /* DWS-native: function SteamwrapIsSubscribedApp(appid: integer): boolean */
@@ -350,14 +260,7 @@ bool __stdcall SteamwrapIsSubscribedApp(int appid)
 }
 
 
-// ====================================================================== //
-// addr:      006fab08
-// name:      SteamwrapIsSubscribedFromFreeWeekend
-// signature: DWS-native: function SteamwrapIsSubscribedFromFreeWeekend: boolean
-// body_size: 23
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SteamwrapIsSubscribedFromFreeWeekend  @006fab08  body=23  c=0/0 ---
 
 
 /* DWS-native: function SteamwrapIsSubscribedFromFreeWeekend: boolean */
@@ -375,14 +278,7 @@ bool __stdcall SteamwrapIsSubscribedFromFreeWeekend(void)
 }
 
 
-// ====================================================================== //
-// addr:      006faa1c
-// name:      SteamwrapIsVACBanned
-// signature: DWS-native: function SteamwrapIsVACBanned: boolean
-// body_size: 23
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SteamwrapIsVACBanned  @006faa1c  body=23  c=0/0 ---
 
 
 /* DWS-native: function SteamwrapIsVACBanned: boolean */

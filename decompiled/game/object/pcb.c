@@ -4,26 +4,20 @@
 // =============================================================== //
 //
 // Table of contents:
-//   GameObjectPCBAddPOByHandle                                   @ 00650bb8  body=91, callers=0
-//   GameObjectPCBClearPOByHandle                                 @ 00650c90  body=57, callers=0
-//   GameObjectPCBCountPOByHandle                                 @ 00650ccc  body=61, callers=0
-//   GameObjectPCBDeletePOByHandle                                @ 00650c14  body=60, callers=0
-//   GameObjectPCBGetPOByHandle                                   @ 00650d68  body=70, callers=0
-//   GameObjectPCBIndexOfPOByHandle                               @ 00650d0c  body=91, callers=0
-//   GameObjectPCBRemovePOByHandle                                @ 00650c50  body=64, callers=0
-//   GetGameObjectPCBFullProgressByHandle                         @ 00650b7c  body=59, callers=0
-//   SetGameObjectPCBFullProgressByHandle                         @ 00650b40  body=58, callers=0
+//   GameObjectPCBAddPOByHandle                                   @ 00650bb8  body=91, c=0/5
+//   GameObjectPCBClearPOByHandle                                 @ 00650c90  body=57, c=0/5
+//   GameObjectPCBCountPOByHandle                                 @ 00650ccc  body=61, c=0/5
+//   GameObjectPCBDeletePOByHandle                                @ 00650c14  body=60, c=0/5
+//   GameObjectPCBGetPOByHandle                                   @ 00650d68  body=70, c=0/5
+//   GameObjectPCBIndexOfPOByHandle                               @ 00650d0c  body=91, c=0/5
+//   GameObjectPCBRemovePOByHandle                                @ 00650c50  body=64, c=0/5
+//   GetGameObjectPCBFullProgressByHandle                         @ 00650b7c  body=59, c=0/4
+//   SetGameObjectPCBFullProgressByHandle                         @ 00650b40  body=58, c=0/4
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      00650bb8
-// name:      GameObjectPCBAddPOByHandle
-// signature: DWS-native: function GameObjectPCBAddPOByHandle(gohandle: Integer; const go: Integer): Integer
-// body_size: 91
-// callers (0): (none)
-// callees (5): FUN_004c4a80, FUN_004cc3e4, FUN_00614ea0, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectPCBAddPOByHandle  @00650bb8  body=91  c=0/5 ---
+//   callees: FUN_004c4a80, FUN_004cc3e4, FUN_00614ea0, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GameObjectPCBAddPOByHandle(gohandle: Integer; const go: Integer): Integer */
@@ -54,14 +48,8 @@ int __stdcall GameObjectPCBAddPOByHandle(int gohandle,int go)
 }
 
 
-// ====================================================================== //
-// addr:      00650c90
-// name:      GameObjectPCBClearPOByHandle
-// signature: DWS-native: procedure GameObjectPCBClearPOByHandle(gohandle: Integer)
-// body_size: 57
-// callers (0): (none)
-// callees (5): FUN_004c4a80, FUN_004cc3e4, FUN_00614ec4, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectPCBClearPOByHandle  @00650c90  body=57  c=0/5 ---
+//   callees: FUN_004c4a80, FUN_004cc3e4, FUN_00614ec4, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure GameObjectPCBClearPOByHandle(gohandle: Integer) */
@@ -87,14 +75,8 @@ void __stdcall GameObjectPCBClearPOByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      00650ccc
-// name:      GameObjectPCBCountPOByHandle
-// signature: DWS-native: function GameObjectPCBCountPOByHandle(gohandle: Integer): Integer
-// body_size: 61
-// callers (0): (none)
-// callees (5): FUN_004c4a80, FUN_004cc3e4, FUN_00614ed0, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectPCBCountPOByHandle  @00650ccc  body=61  c=0/5 ---
+//   callees: FUN_004c4a80, FUN_004cc3e4, FUN_00614ed0, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GameObjectPCBCountPOByHandle(gohandle: Integer): Integer */
@@ -123,14 +105,8 @@ int __stdcall GameObjectPCBCountPOByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      00650c14
-// name:      GameObjectPCBDeletePOByHandle
-// signature: DWS-native: procedure GameObjectPCBDeletePOByHandle(gohandle: Integer; const index: Integer)
-// body_size: 60
-// callers (0): (none)
-// callees (5): FUN_004c4a80, FUN_004cc3e4, FUN_00614eac, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectPCBDeletePOByHandle  @00650c14  body=60  c=0/5 ---
+//   callees: FUN_004c4a80, FUN_004cc3e4, FUN_00614eac, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure GameObjectPCBDeletePOByHandle(gohandle: Integer; const index: Integer) */
@@ -156,14 +132,8 @@ void __stdcall GameObjectPCBDeletePOByHandle(int gohandle,int index)
 }
 
 
-// ====================================================================== //
-// addr:      00650d68
-// name:      GameObjectPCBGetPOByHandle
-// signature: DWS-native: function GameObjectPCBGetPOByHandle(gohandle: Integer; const index: integer): Integer
-// body_size: 70
-// callers (0): (none)
-// callees (5): FUN_004c4a80, FUN_004cc3e4, FUN_006148cc, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectPCBGetPOByHandle  @00650d68  body=70  c=0/5 ---
+//   callees: FUN_004c4a80, FUN_004cc3e4, FUN_006148cc, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GameObjectPCBGetPOByHandle(gohandle: Integer; const index: integer): Integer
@@ -193,14 +163,8 @@ int __stdcall GameObjectPCBGetPOByHandle(int gohandle,int index)
 }
 
 
-// ====================================================================== //
-// addr:      00650d0c
-// name:      GameObjectPCBIndexOfPOByHandle
-// signature: DWS-native: function GameObjectPCBIndexOfPOByHandle(gohandle: Integer; const go: Integer): Integer
-// body_size: 91
-// callers (0): (none)
-// callees (5): FUN_004c4a80, FUN_004cc3e4, FUN_00614ed8, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectPCBIndexOfPOByHandle  @00650d0c  body=91  c=0/5 ---
+//   callees: FUN_004c4a80, FUN_004cc3e4, FUN_00614ed8, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GameObjectPCBIndexOfPOByHandle(gohandle: Integer; const go: Integer):
@@ -232,14 +196,8 @@ int __stdcall GameObjectPCBIndexOfPOByHandle(int gohandle,int go)
 }
 
 
-// ====================================================================== //
-// addr:      00650c50
-// name:      GameObjectPCBRemovePOByHandle
-// signature: DWS-native: function GameObjectPCBRemovePOByHandle(gohandle: Integer; const go: Integer): Integer
-// body_size: 64
-// callers (0): (none)
-// callees (5): FUN_004c4a80, FUN_004cc3e4, FUN_00614eb8, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectPCBRemovePOByHandle  @00650c50  body=64  c=0/5 ---
+//   callees: FUN_004c4a80, FUN_004cc3e4, FUN_00614eb8, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GameObjectPCBRemovePOByHandle(gohandle: Integer; const go: Integer): Integer
@@ -267,14 +225,8 @@ int __stdcall GameObjectPCBRemovePOByHandle(int gohandle,int go)
 }
 
 
-// ====================================================================== //
-// addr:      00650b7c
-// name:      GetGameObjectPCBFullProgressByHandle
-// signature: DWS-native: function GetGameObjectPCBFullProgressByHandle(gohandle: Integer): Boolean
-// body_size: 59
-// callers (0): (none)
-// callees (4): FUN_004c4a80, FUN_004cc3e4, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectPCBFullProgressByHandle  @00650b7c  body=59  c=0/4 ---
+//   callees: FUN_004c4a80, FUN_004cc3e4, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectPCBFullProgressByHandle(gohandle: Integer): Boolean */
@@ -304,14 +256,8 @@ bool __stdcall GetGameObjectPCBFullProgressByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      00650b40
-// name:      SetGameObjectPCBFullProgressByHandle
-// signature: DWS-native: procedure SetGameObjectPCBFullProgressByHandle(gohandle: Integer; const fullprogress: Boolean)
-// body_size: 58
-// callers (0): (none)
-// callees (4): FUN_004c4a80, FUN_004cc3e4, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectPCBFullProgressByHandle  @00650b40  body=58  c=0/4 ---
+//   callees: FUN_004c4a80, FUN_004cc3e4, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectPCBFullProgressByHandle(gohandle: Integer; const fullprogress:

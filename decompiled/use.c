@@ -4,29 +4,23 @@
 // =============================================================== //
 //
 // Table of contents:
-//   GetUseMultithreadedMode                                      @ 006b88f0  body=15, callers=0
-//   GetUseProgressControlThread                                  @ 006b88c8  body=15, callers=0
-//   GetUseProgressPlayersThread                                  @ 006b88a0  body=15, callers=0
-//   GetUseSoundManagerListenerAsCamera                           @ 006bbd3c  body=42, callers=0
-//   GetUseSoundManagerListenerAsObject                           @ 006bbdc4  body=46, callers=0
-//   GetUseZLib                                                   @ 006b6410  body=15, callers=0
-//   SetUseMultithreadedMode                                      @ 006b88d8  body=23, callers=0
-//   SetUseProgressControlThread                                  @ 006b88b0  body=23, callers=0
-//   SetUseProgressPlayersThread                                  @ 006b8888  body=23, callers=0
-//   SetUseSoundManagerListenerAsCamera                           @ 006bbd68  body=89, callers=0
-//   SetUseSoundManagerListenerAsObject                           @ 006bbdf4  body=89, callers=0
-//   SetUseZLib                                                   @ 006b6420  body=24, callers=0
+//   GetUseMultithreadedMode                                      @ 006b88f0  body=15, c=0/1
+//   GetUseProgressControlThread                                  @ 006b88c8  body=15, c=0/1
+//   GetUseProgressPlayersThread                                  @ 006b88a0  body=15, c=0/1
+//   GetUseSoundManagerListenerAsCamera                           @ 006bbd3c  body=42, c=0/3
+//   GetUseSoundManagerListenerAsObject                           @ 006bbdc4  body=46, c=0/3
+//   GetUseZLib                                                   @ 006b6410  body=15, c=0/1
+//   SetUseMultithreadedMode                                      @ 006b88d8  body=23, c=0/2
+//   SetUseProgressControlThread                                  @ 006b88b0  body=23, c=0/2
+//   SetUseProgressPlayersThread                                  @ 006b8888  body=23, c=0/2
+//   SetUseSoundManagerListenerAsCamera                           @ 006bbd68  body=89, c=0/4
+//   SetUseSoundManagerListenerAsObject                           @ 006bbdf4  body=89, c=0/4
+//   SetUseZLib                                                   @ 006b6420  body=24, c=0/1
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      006b88f0
-// name:      GetUseMultithreadedMode
-// signature: DWS-native: function GetUseMultithreadedMode: boolean
-// body_size: 15
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- GetUseMultithreadedMode  @006b88f0  body=15  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function GetUseMultithreadedMode: boolean */
@@ -41,14 +35,8 @@ bool __stdcall GetUseMultithreadedMode(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b88c8
-// name:      GetUseProgressControlThread
-// signature: DWS-native: function GetUseProgressControlThread: boolean
-// body_size: 15
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- GetUseProgressControlThread  @006b88c8  body=15  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function GetUseProgressControlThread: boolean */
@@ -63,14 +51,8 @@ bool __stdcall GetUseProgressControlThread(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b88a0
-// name:      GetUseProgressPlayersThread
-// signature: DWS-native: function GetUseProgressPlayersThread: boolean
-// body_size: 15
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- GetUseProgressPlayersThread  @006b88a0  body=15  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function GetUseProgressPlayersThread: boolean */
@@ -85,14 +67,8 @@ bool __stdcall GetUseProgressPlayersThread(void)
 }
 
 
-// ====================================================================== //
-// addr:      006bbd3c
-// name:      GetUseSoundManagerListenerAsCamera
-// signature: DWS-native: function GetUseSoundManagerListenerAsCamera : Boolean
-// body_size: 42
-// callers (0): (none)
-// callees (3): FUN_00710280, FUN_00835268, GetDMScriptRoot
-// ====================================================================== //
+// --- GetUseSoundManagerListenerAsCamera  @006bbd3c  body=42  c=0/3 ---
+//   callees: FUN_00710280, FUN_00835268, GetDMScriptRoot
 
 
 /* DWS-native: function GetUseSoundManagerListenerAsCamera : Boolean */
@@ -111,14 +87,8 @@ bool __stdcall GetUseSoundManagerListenerAsCamera(void)
 }
 
 
-// ====================================================================== //
-// addr:      006bbdc4
-// name:      GetUseSoundManagerListenerAsObject
-// signature: DWS-native: function GetUseSoundManagerListenerAsObject : Boolean
-// body_size: 46
-// callers (0): (none)
-// callees (3): FUN_007101f0, FUN_00835268, GetDMScriptRoot
-// ====================================================================== //
+// --- GetUseSoundManagerListenerAsObject  @006bbdc4  body=46  c=0/3 ---
+//   callees: FUN_007101f0, FUN_00835268, GetDMScriptRoot
 
 
 /* DWS-native: function GetUseSoundManagerListenerAsObject : Boolean */
@@ -137,14 +107,8 @@ bool __stdcall GetUseSoundManagerListenerAsObject(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b6410
-// name:      GetUseZLib
-// signature: DWS-native: function GetUseZLib: Boolean
-// body_size: 15
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- GetUseZLib  @006b6410  body=15  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function GetUseZLib: Boolean */
@@ -159,14 +123,8 @@ bool __stdcall GetUseZLib(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b88d8
-// name:      SetUseMultithreadedMode
-// signature: DWS-native: procedure SetUseMultithreadedMode(const val: boolean)
-// body_size: 23
-// callers (0): (none)
-// callees (2): FUN_00717ab0, GetDMScriptRoot
-// ====================================================================== //
+// --- SetUseMultithreadedMode  @006b88d8  body=23  c=0/2 ---
+//   callees: FUN_00717ab0, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetUseMultithreadedMode(const val: boolean) */
@@ -182,14 +140,8 @@ void __stdcall SetUseMultithreadedMode(bool val)
 }
 
 
-// ====================================================================== //
-// addr:      006b88b0
-// name:      SetUseProgressControlThread
-// signature: DWS-native: procedure SetUseProgressControlThread(const val: boolean)
-// body_size: 23
-// callers (0): (none)
-// callees (2): FUN_00717ae8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetUseProgressControlThread  @006b88b0  body=23  c=0/2 ---
+//   callees: FUN_00717ae8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetUseProgressControlThread(const val: boolean) */
@@ -205,14 +157,8 @@ void __stdcall SetUseProgressControlThread(bool val)
 }
 
 
-// ====================================================================== //
-// addr:      006b8888
-// name:      SetUseProgressPlayersThread
-// signature: DWS-native: procedure SetUseProgressPlayersThread(const val: boolean)
-// body_size: 23
-// callers (0): (none)
-// callees (2): FUN_00717abc, GetDMScriptRoot
-// ====================================================================== //
+// --- SetUseProgressPlayersThread  @006b8888  body=23  c=0/2 ---
+//   callees: FUN_00717abc, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetUseProgressPlayersThread(const val: boolean) */
@@ -228,14 +174,8 @@ void __stdcall SetUseProgressPlayersThread(bool val)
 }
 
 
-// ====================================================================== //
-// addr:      006bbd68
-// name:      SetUseSoundManagerListenerAsCamera
-// signature: DWS-native: procedure SetUseSoundManagerListenerAsCamera(const val : Boolean)
-// body_size: 89
-// callers (0): (none)
-// callees (4): FUN_007101f0, FUN_00710280, FUN_0083524c, GetDMScriptRoot
-// ====================================================================== //
+// --- SetUseSoundManagerListenerAsCamera  @006bbd68  body=89  c=0/4 ---
+//   callees: FUN_007101f0, FUN_00710280, FUN_0083524c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetUseSoundManagerListenerAsCamera(const val : Boolean) */
@@ -263,14 +203,8 @@ void __stdcall SetUseSoundManagerListenerAsCamera(bool val)
 }
 
 
-// ====================================================================== //
-// addr:      006bbdf4
-// name:      SetUseSoundManagerListenerAsObject
-// signature: DWS-native: procedure SetUseSoundManagerListenerAsObject(const val : Boolean)
-// body_size: 89
-// callers (0): (none)
-// callees (4): FUN_007101f0, FUN_00710280, FUN_0083524c, GetDMScriptRoot
-// ====================================================================== //
+// --- SetUseSoundManagerListenerAsObject  @006bbdf4  body=89  c=0/4 ---
+//   callees: FUN_007101f0, FUN_00710280, FUN_0083524c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetUseSoundManagerListenerAsObject(const val : Boolean) */
@@ -298,14 +232,8 @@ void __stdcall SetUseSoundManagerListenerAsObject(bool val)
 }
 
 
-// ====================================================================== //
-// addr:      006b6420
-// name:      SetUseZLib
-// signature: DWS-native: procedure SetUseZLib(val: Boolean)
-// body_size: 24
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- SetUseZLib  @006b6420  body=24  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: procedure SetUseZLib(val: Boolean) */

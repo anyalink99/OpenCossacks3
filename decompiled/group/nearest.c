@@ -4,25 +4,19 @@
 // =============================================================== //
 //
 // Table of contents:
-//   GetGroupNearestEnemyIndexInDistByHandle                      @ 0066444c  body=37, callers=0
-//   GetGroupNearestEnemyIndexInFrontByHandle                     @ 0066450c  body=37, callers=0
-//   GetGroupNearestEnemyIndexInMyFrontByHandle                   @ 00664828  body=37, callers=0
-//   GetGroupNearestEnemyIndexInQuarterByHandle                   @ 006643fc  body=40, callers=0
-//   GetGroupNearestFriendIndexInDistByHandle                     @ 00664424  body=37, callers=0
-//   GetGroupNearestFriendIndexInQuarterByHandle                  @ 006643d4  body=40, callers=0
-//   GetGroupNearestGameObjectByHandle                            @ 0066120c  body=62, callers=0
-//   GetGroupNearestObjectsByHandle                               @ 006621d0  body=42, callers=0
+//   GetGroupNearestEnemyIndexInDistByHandle                      @ 0066444c  body=37, c=0/3
+//   GetGroupNearestEnemyIndexInFrontByHandle                     @ 0066450c  body=37, c=0/3
+//   GetGroupNearestEnemyIndexInMyFrontByHandle                   @ 00664828  body=37, c=0/3
+//   GetGroupNearestEnemyIndexInQuarterByHandle                   @ 006643fc  body=40, c=0/3
+//   GetGroupNearestFriendIndexInDistByHandle                     @ 00664424  body=37, c=0/3
+//   GetGroupNearestFriendIndexInQuarterByHandle                  @ 006643d4  body=40, c=0/3
+//   GetGroupNearestGameObjectByHandle                            @ 0066120c  body=62, c=0/4
+//   GetGroupNearestObjectsByHandle                               @ 006621d0  body=42, c=0/3
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      0066444c
-// name:      GetGroupNearestEnemyIndexInDistByHandle
-// signature: DWS-native: function GetGroupNearestEnemyIndexInDistByHandle(grhandle: Integer; dist: Float): Integer
-// body_size: 37
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007b2910, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupNearestEnemyIndexInDistByHandle  @0066444c  body=37  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007b2910, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupNearestEnemyIndexInDistByHandle(grhandle: Integer; dist: Float):
@@ -46,14 +40,8 @@ int __stdcall GetGroupNearestEnemyIndexInDistByHandle(int grhandle,float dist)
 }
 
 
-// ====================================================================== //
-// addr:      0066450c
-// name:      GetGroupNearestEnemyIndexInFrontByHandle
-// signature: DWS-native: function GetGroupNearestEnemyIndexInFrontByHandle(grhandle: Integer; dist: Float): Integer
-// body_size: 37
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007b2ab4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupNearestEnemyIndexInFrontByHandle  @0066450c  body=37  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007b2ab4, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupNearestEnemyIndexInFrontByHandle(grhandle: Integer; dist: Float):
@@ -77,14 +65,8 @@ int __stdcall GetGroupNearestEnemyIndexInFrontByHandle(int grhandle,float dist)
 }
 
 
-// ====================================================================== //
-// addr:      00664828
-// name:      GetGroupNearestEnemyIndexInMyFrontByHandle
-// signature: DWS-native: function GetGroupNearestEnemyIndexInMyFrontByHandle(grhandle: Integer; dist: Float): Integer
-// body_size: 37
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007b2b38, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupNearestEnemyIndexInMyFrontByHandle  @00664828  body=37  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007b2b38, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupNearestEnemyIndexInMyFrontByHandle(grhandle: Integer; dist: Float):
@@ -108,14 +90,8 @@ int __stdcall GetGroupNearestEnemyIndexInMyFrontByHandle(int grhandle,float dist
 }
 
 
-// ====================================================================== //
-// addr:      006643fc
-// name:      GetGroupNearestEnemyIndexInQuarterByHandle
-// signature: DWS-native: function GetGroupNearestEnemyIndexInQuarterByHandle(grhandle: Integer; dist: Float; rq: Integer): Integer
-// body_size: 40
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007b2824, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupNearestEnemyIndexInQuarterByHandle  @006643fc  body=40  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007b2824, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupNearestEnemyIndexInQuarterByHandle(grhandle: Integer; dist: Float;
@@ -140,14 +116,8 @@ int __stdcall GetGroupNearestEnemyIndexInQuarterByHandle(int grhandle,float dist
 }
 
 
-// ====================================================================== //
-// addr:      00664424
-// name:      GetGroupNearestFriendIndexInDistByHandle
-// signature: DWS-native: function GetGroupNearestFriendIndexInDistByHandle(grhandle: Integer; dist: Float): Integer
-// body_size: 37
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007b28a4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupNearestFriendIndexInDistByHandle  @00664424  body=37  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007b28a4, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupNearestFriendIndexInDistByHandle(grhandle: Integer; dist: Float):
@@ -171,14 +141,8 @@ int __stdcall GetGroupNearestFriendIndexInDistByHandle(int grhandle,float dist)
 }
 
 
-// ====================================================================== //
-// addr:      006643d4
-// name:      GetGroupNearestFriendIndexInQuarterByHandle
-// signature: DWS-native: function GetGroupNearestFriendIndexInQuarterByHandle(grhandle: Integer; dist: Float; rq: Integer): Integer
-// body_size: 40
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007b27a4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupNearestFriendIndexInQuarterByHandle  @006643d4  body=40  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007b27a4, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupNearestFriendIndexInQuarterByHandle(grhandle: Integer; dist: Float;
@@ -203,14 +167,8 @@ int __stdcall GetGroupNearestFriendIndexInQuarterByHandle(int grhandle,float dis
 }
 
 
-// ====================================================================== //
-// addr:      0066120c
-// name:      GetGroupNearestGameObjectByHandle
-// signature: DWS-native: function GetGroupNearestGameObjectByHandle(gohandle: Integer; resgrhandle: Integer): Integer
-// body_size: 62
-// callers (0): (none)
-// callees (4): FUN_00706090, FUN_007060d8, FUN_007be14c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupNearestGameObjectByHandle  @0066120c  body=62  c=0/4 ---
+//   callees: FUN_00706090, FUN_007060d8, FUN_007be14c, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupNearestGameObjectByHandle(gohandle: Integer; resgrhandle: Integer):
@@ -240,14 +198,8 @@ int __stdcall GetGroupNearestGameObjectByHandle(int gohandle,int resgrhandle)
 }
 
 
-// ====================================================================== //
-// addr:      006621d0
-// name:      GetGroupNearestObjectsByHandle
-// signature: DWS-native: function GetGroupNearestObjectsByHandle(grhandle: Integer; index: Integer): Integer
-// body_size: 42
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007bdf28, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupNearestObjectsByHandle  @006621d0  body=42  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007bdf28, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupNearestObjectsByHandle(grhandle: Integer; index: Integer): Integer

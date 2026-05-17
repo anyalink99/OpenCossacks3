@@ -4,28 +4,22 @@
 // =============================================================== //
 //
 // Table of contents:
-//   VectorAngle                                                  @ 0060e48c  body=88, callers=0
-//   VectorCross                                                  @ 0060e524  body=84, callers=0
-//   VectorDistance                                               @ 0060e578  body=64, callers=0
-//   VectorDot                                                    @ 0060e4e4  body=64, callers=0
-//   VectorLength                                                 @ 0060e5b8  body=30, callers=0
-//   VectorNormalize                                              @ 0060e77c  body=107, callers=0
-//   VectorReflect                                                @ 0060e7f4  body=89, callers=0
-//   VectorRotateAxis                                             @ 0060e704  body=120, callers=0
-//   VectorRotateX                                                @ 0060e5d8  body=100, callers=0
-//   VectorRotateY                                                @ 0060e63c  body=100, callers=0
-//   VectorRotateZ                                                @ 0060e6a0  body=100, callers=0
+//   VectorAngle                                                  @ 0060e48c  body=88, c=0/4
+//   VectorCross                                                  @ 0060e524  body=84, c=0/2
+//   VectorDistance                                               @ 0060e578  body=64, c=0/2
+//   VectorDot                                                    @ 0060e4e4  body=64, c=0/2
+//   VectorLength                                                 @ 0060e5b8  body=30, c=0/1
+//   VectorNormalize                                              @ 0060e77c  body=107, c=0/2
+//   VectorReflect                                                @ 0060e7f4  body=89, c=0/2
+//   VectorRotateAxis                                             @ 0060e704  body=120, c=0/3
+//   VectorRotateX                                                @ 0060e5d8  body=100, c=0/3
+//   VectorRotateY                                                @ 0060e63c  body=100, c=0/3
+//   VectorRotateZ                                                @ 0060e6a0  body=100, c=0/3
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      0060e48c
-// name:      VectorAngle
-// signature: DWS-native: function VectorAngle(x1, y1, z1: Float; x2, y2, z2: Float): Float
-// body_size: 88
-// callers (0): (none)
-// callees (4): FUN_004a2144, FUN_004a3528, FUN_004a6520, FUN_004a67b8
-// ====================================================================== //
+// --- VectorAngle  @0060e48c  body=88  c=0/4 ---
+//   callees: FUN_004a2144, FUN_004a3528, FUN_004a6520, FUN_004a67b8
 
 
 /* DWS-native: function VectorAngle(x1, y1, z1: Float; x2, y2, z2: Float): Float */
@@ -48,14 +42,8 @@ float __stdcall VectorAngle(float x1,float y1,float z1,float x2,float y2,float z
 }
 
 
-// ====================================================================== //
-// addr:      0060e524
-// name:      VectorCross
-// signature: DWS-native: procedure VectorCross(x1, y1, z1: Float; x2, y2, z2: Float; var rx, ry, rz: Float)
-// body_size: 84
-// callers (0): (none)
-// callees (2): FUN_004a2144, FUN_004a2a60
-// ====================================================================== //
+// --- VectorCross  @0060e524  body=84  c=0/2 ---
+//   callees: FUN_004a2144, FUN_004a2a60
 
 
 /* DWS-native: procedure VectorCross(x1, y1, z1: Float; x2, y2, z2: Float; var rx, ry, rz: Float) */
@@ -82,14 +70,8 @@ VectorCross(float x1,float y1,float z1,float x2,float y2,float z2,float *rx,floa
 }
 
 
-// ====================================================================== //
-// addr:      0060e578
-// name:      VectorDistance
-// signature: DWS-native: function VectorDistance(x1, y1, z1: Float; x2, y2, z2: Float): Float
-// body_size: 64
-// callers (0): (none)
-// callees (2): FUN_004a2144, FUN_004a3910
-// ====================================================================== //
+// --- VectorDistance  @0060e578  body=64  c=0/2 ---
+//   callees: FUN_004a2144, FUN_004a3910
 
 
 /* DWS-native: function VectorDistance(x1, y1, z1: Float; x2, y2, z2: Float): Float */
@@ -110,14 +92,8 @@ float __stdcall VectorDistance(float x1,float y1,float z1,float x2,float y2,floa
 }
 
 
-// ====================================================================== //
-// addr:      0060e4e4
-// name:      VectorDot
-// signature: DWS-native: function VectorDot(x1, y1, z1: Float; x2, y2, z2: Float): Float
-// body_size: 64
-// callers (0): (none)
-// callees (2): FUN_004a2144, FUN_004a29d0
-// ====================================================================== //
+// --- VectorDot  @0060e4e4  body=64  c=0/2 ---
+//   callees: FUN_004a2144, FUN_004a29d0
 
 
 /* DWS-native: function VectorDot(x1, y1, z1: Float; x2, y2, z2: Float): Float */
@@ -138,14 +114,8 @@ float __stdcall VectorDot(float x1,float y1,float z1,float x2,float y2,float z2)
 }
 
 
-// ====================================================================== //
-// addr:      0060e5b8
-// name:      VectorLength
-// signature: DWS-native: function VectorLength(x1, y1, z1: Float): Float
-// body_size: 30
-// callers (0): (none)
-// callees (1): FUN_004a31e0
-// ====================================================================== //
+// --- VectorLength  @0060e5b8  body=30  c=0/1 ---
+//   callees: FUN_004a31e0
 
 
 /* DWS-native: function VectorLength(x1, y1, z1: Float): Float */
@@ -160,14 +130,8 @@ float __stdcall VectorLength(float x1,float y1,float z1)
 }
 
 
-// ====================================================================== //
-// addr:      0060e77c
-// name:      VectorNormalize
-// signature: DWS-native: procedure VectorNormalize(var x, y, z: Float)
-// body_size: 107
-// callers (0): (none)
-// callees (2): FUN_004a3264, FUN_004a3308
-// ====================================================================== //
+// --- VectorNormalize  @0060e77c  body=107  c=0/2 ---
+//   callees: FUN_004a3264, FUN_004a3308
 
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -201,14 +165,8 @@ void __stdcall VectorNormalize(float *x,float y,float z)
 }
 
 
-// ====================================================================== //
-// addr:      0060e7f4
-// name:      VectorReflect
-// signature: DWS-native: procedure VectorReflect(var vx, vy, vz: Float; nx, ny, nz: Float)
-// body_size: 89
-// callers (0): (none)
-// callees (2): FUN_004a2144, FUN_004a3a10
-// ====================================================================== //
+// --- VectorReflect  @0060e7f4  body=89  c=0/2 ---
+//   callees: FUN_004a2144, FUN_004a3a10
 
 
 /* DWS-native: procedure VectorReflect(var vx, vy, vz: Float; nx, ny, nz: Float) */
@@ -236,14 +194,8 @@ void __stdcall VectorReflect(float *vx,float vy,float vz,float nx,float ny,float
 }
 
 
-// ====================================================================== //
-// addr:      0060e704
-// name:      VectorRotateAxis
-// signature: DWS-native: procedure VectorRotateAxis(var x, y, z: Float; axisx, axisy, axisz: Float; angle: Float)
-// body_size: 120
-// callers (0): (none)
-// callees (3): FUN_004a2144, FUN_004a3b34, FUN_004a64e4
-// ====================================================================== //
+// --- VectorRotateAxis  @0060e704  body=120  c=0/3 ---
+//   callees: FUN_004a2144, FUN_004a3b34, FUN_004a64e4
 
 
 /* DWS-native: procedure VectorRotateAxis(var x, y, z: Float; axisx, axisy, axisz: Float; angle:
@@ -273,14 +225,8 @@ VectorRotateAxis(float *x,float y,float z,float axisx,float axisy,float axisz,fl
 }
 
 
-// ====================================================================== //
-// addr:      0060e5d8
-// name:      VectorRotateX
-// signature: DWS-native: procedure VectorRotateX(var x1, y1, z1: Float; angle: Float)
-// body_size: 100
-// callers (0): (none)
-// callees (3): FUN_004a2144, FUN_004a3be4, FUN_004a64e4
-// ====================================================================== //
+// --- VectorRotateX  @0060e5d8  body=100  c=0/3 ---
+//   callees: FUN_004a2144, FUN_004a3be4, FUN_004a64e4
 
 
 /* DWS-native: procedure VectorRotateX(var x1, y1, z1: Float; angle: Float) */
@@ -307,14 +253,8 @@ void __stdcall VectorRotateX(float *x1,float y1,float z1,float angle)
 }
 
 
-// ====================================================================== //
-// addr:      0060e63c
-// name:      VectorRotateY
-// signature: DWS-native: procedure VectorRotateY(var x1, y1, z1: Float; angle: Float)
-// body_size: 100
-// callers (0): (none)
-// callees (3): FUN_004a2144, FUN_004a3c30, FUN_004a64e4
-// ====================================================================== //
+// --- VectorRotateY  @0060e63c  body=100  c=0/3 ---
+//   callees: FUN_004a2144, FUN_004a3c30, FUN_004a64e4
 
 
 /* DWS-native: procedure VectorRotateY(var x1, y1, z1: Float; angle: Float) */
@@ -341,14 +281,8 @@ void __stdcall VectorRotateY(float *x1,float y1,float z1,float angle)
 }
 
 
-// ====================================================================== //
-// addr:      0060e6a0
-// name:      VectorRotateZ
-// signature: DWS-native: procedure VectorRotateZ(var x1, y1, z1: Float; angle: Float)
-// body_size: 100
-// callers (0): (none)
-// callees (3): FUN_004a2144, FUN_004a3cc8, FUN_004a64e4
-// ====================================================================== //
+// --- VectorRotateZ  @0060e6a0  body=100  c=0/3 ---
+//   callees: FUN_004a2144, FUN_004a3cc8, FUN_004a64e4
 
 
 /* DWS-native: procedure VectorRotateZ(var x1, y1, z1: Float; angle: Float) */

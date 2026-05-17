@@ -4,34 +4,28 @@
 // =============================================================== //
 //
 // Table of contents:
-//   BaseObjectBehaviourClear                                     @ 006ddbec  body=46, callers=0
-//   BaseObjectBehaviourCreate                                    @ 006dda3c  body=171, callers=0
-//   BaseObjectBehaviourCreateWithKey                             @ 006ddae8  body=260, callers=0
-//   BaseObjectBehavioursAssign                                   @ 006ddc1c  body=60, callers=0
-//   BaseObjectEffectClear                                        @ 006de2c8  body=46, callers=0
-//   BaseObjectEffectCreate                                       @ 006de14c  body=152, callers=0
-//   BaseObjectEffectCreateWithKey                                @ 006de1e4  body=225, callers=0
-//   BaseObjectEffectsAssign                                      @ 006ddc58  body=60, callers=0
-//   GetBaseNameOfObjectByIndex                                   @ 006aa68c  body=62, callers=0
-//   GetBaseObjectBehaviourByClassName                            @ 006ddc94  body=89, callers=0
-//   GetBaseObjectBehaviourByIndex                                @ 006ddd50  body=81, callers=0
-//   GetBaseObjectBehaviourByKey                                  @ 006ddcf0  body=93, callers=0
-//   GetBaseObjectBehaviourCount                                  @ 006ddda4  body=48, callers=0
-//   GetBaseObjectEffectByClassName                               @ 006de2f8  body=89, callers=0
-//   GetBaseObjectEffectByIndex                                   @ 006de3b4  body=81, callers=0
-//   GetBaseObjectEffectByKey                                     @ 006de354  body=93, callers=0
-//   GetBaseObjectEffectCount                                     @ 006de408  body=48, callers=0
+//   BaseObjectBehaviourClear                                     @ 006ddbec  body=46, c=0/4
+//   BaseObjectBehaviourCreate                                    @ 006dda3c  body=171, c=0/8
+//   BaseObjectBehaviourCreateWithKey                             @ 006ddae8  body=260, c=0/10
+//   BaseObjectBehavioursAssign                                   @ 006ddc1c  body=60, c=0/2
+//   BaseObjectEffectClear                                        @ 006de2c8  body=46, c=0/4
+//   BaseObjectEffectCreate                                       @ 006de14c  body=152, c=0/7
+//   BaseObjectEffectCreateWithKey                                @ 006de1e4  body=225, c=0/9
+//   BaseObjectEffectsAssign                                      @ 006ddc58  body=60, c=0/2
+//   GetBaseNameOfObjectByIndex                                   @ 006aa68c  body=62, c=0/5
+//   GetBaseObjectBehaviourByClassName                            @ 006ddc94  body=89, c=0/6
+//   GetBaseObjectBehaviourByIndex                                @ 006ddd50  body=81, c=0/4
+//   GetBaseObjectBehaviourByKey                                  @ 006ddcf0  body=93, c=0/5
+//   GetBaseObjectBehaviourCount                                  @ 006ddda4  body=48, c=0/3
+//   GetBaseObjectEffectByClassName                               @ 006de2f8  body=89, c=0/6
+//   GetBaseObjectEffectByIndex                                   @ 006de3b4  body=81, c=0/4
+//   GetBaseObjectEffectByKey                                     @ 006de354  body=93, c=0/5
+//   GetBaseObjectEffectCount                                     @ 006de408  body=48, c=0/3
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      006ddbec
-// name:      BaseObjectBehaviourClear
-// signature: DWS-native: procedure BaseObjectBehaviourClear(const objhnd: Integer)
-// body_size: 46
-// callers (0): (none)
-// callees (4): FUN_004c4b00, FUN_004cc3e4, FUN_004cc40c, FUN_006d890c
-// ====================================================================== //
+// --- BaseObjectBehaviourClear  @006ddbec  body=46  c=0/4 ---
+//   callees: FUN_004c4b00, FUN_004cc3e4, FUN_004cc40c, FUN_006d890c
 
 
 /* DWS-native: procedure BaseObjectBehaviourClear(const objhnd: Integer) */
@@ -54,14 +48,8 @@ void __stdcall BaseObjectBehaviourClear(int objhnd)
 }
 
 
-// ====================================================================== //
-// addr:      006dda3c
-// name:      BaseObjectBehaviourCreate
-// signature: DWS-native: function BaseObjectBehaviourCreate(const objhnd: Integer; const classname: String; uniq: Boolean; usecurrentparser: Boolean): Integer
-// body_size: 171
-// callers (0): (none)
-// callees (8): FUN_0040470c, FUN_004c4254, FUN_004c4a80, FUN_004c4ba0, FUN_004cc3e4, FUN_006d890c, GetDMScriptRoot, thunk_FUN_004047b0
-// ====================================================================== //
+// --- BaseObjectBehaviourCreate  @006dda3c  body=171  c=0/8 ---
+//   callees: FUN_0040470c, FUN_004c4254, FUN_004c4a80, FUN_004c4ba0, FUN_004cc3e4, FUN_006d890c, GetDMScriptRoot, thunk_FUN_004047b0
 
 
 /* DWS-native: function BaseObjectBehaviourCreate(const objhnd: Integer; const classname: String;
@@ -107,14 +95,8 @@ int __stdcall BaseObjectBehaviourCreate(int objhnd,char *classname,bool uniq,boo
 }
 
 
-// ====================================================================== //
-// addr:      006ddae8
-// name:      BaseObjectBehaviourCreateWithKey
-// signature: DWS-native: function BaseObjectBehaviourCreateWithKey(const objhnd: Integer; const classname, key: String; usecurrentparser: Boolean): Integer
-// body_size: 260
-// callers (0): (none)
-// callees (10): FUN_0040470c, FUN_004c4254, FUN_004c4a74, FUN_004c4a80, FUN_004c4c38, FUN_004cc3e4, FUN_004cc8bc, FUN_006d890c, ... +2 more
-// ====================================================================== //
+// --- BaseObjectBehaviourCreateWithKey  @006ddae8  body=260  c=0/10 ---
+//   callees: FUN_0040470c, FUN_004c4254, FUN_004c4a74, FUN_004c4a80, FUN_004c4c38, FUN_004cc3e4, FUN_004cc8bc, FUN_006d890c, ... +2 more
 
 
 /* DWS-native: function BaseObjectBehaviourCreateWithKey(const objhnd: Integer; const classname,
@@ -182,14 +164,8 @@ BaseObjectBehaviourCreateWithKey(int objhnd,char *classname,char *key,bool usecu
 }
 
 
-// ====================================================================== //
-// addr:      006ddc1c
-// name:      BaseObjectBehavioursAssign
-// signature: DWS-native: procedure BaseObjectBehavioursAssign(const srchnd, dsthnd: Integer)
-// body_size: 60
-// callers (0): (none)
-// callees (2): FUN_004cc3e4, FUN_006d890c
-// ====================================================================== //
+// --- BaseObjectBehavioursAssign  @006ddc1c  body=60  c=0/2 ---
+//   callees: FUN_004cc3e4, FUN_006d890c
 
 
 /* DWS-native: procedure BaseObjectBehavioursAssign(const srchnd, dsthnd: Integer) */
@@ -213,14 +189,8 @@ void __stdcall BaseObjectBehavioursAssign(int srchnd,int dsthnd)
 }
 
 
-// ====================================================================== //
-// addr:      006de2c8
-// name:      BaseObjectEffectClear
-// signature: DWS-native: procedure BaseObjectEffectClear(objhnd: Integer)
-// body_size: 46
-// callers (0): (none)
-// callees (4): FUN_004c4b00, FUN_004cc430, FUN_004cc458, FUN_006d890c
-// ====================================================================== //
+// --- BaseObjectEffectClear  @006de2c8  body=46  c=0/4 ---
+//   callees: FUN_004c4b00, FUN_004cc430, FUN_004cc458, FUN_006d890c
 
 
 /* DWS-native: procedure BaseObjectEffectClear(objhnd: Integer) */
@@ -243,14 +213,8 @@ void __stdcall BaseObjectEffectClear(int objhnd)
 }
 
 
-// ====================================================================== //
-// addr:      006de14c
-// name:      BaseObjectEffectCreate
-// signature: DWS-native: function BaseObjectEffectCreate(objhnd: Integer; const classname: String; uniq: Boolean; usecurrentparser: Boolean): Integer
-// body_size: 152
-// callers (0): (none)
-// callees (7): FUN_004c4254, FUN_004c4a74, FUN_004c4a80, FUN_004cc430, FUN_006d890c, GetDMScriptRoot, thunk_FUN_004047b0
-// ====================================================================== //
+// --- BaseObjectEffectCreate  @006de14c  body=152  c=0/7 ---
+//   callees: FUN_004c4254, FUN_004c4a74, FUN_004c4a80, FUN_004cc430, FUN_006d890c, GetDMScriptRoot, thunk_FUN_004047b0
 
 
 /* DWS-native: function BaseObjectEffectCreate(objhnd: Integer; const classname: String; uniq:
@@ -299,14 +263,8 @@ int __stdcall BaseObjectEffectCreate(int objhnd,char *classname,bool uniq,bool u
 }
 
 
-// ====================================================================== //
-// addr:      006de1e4
-// name:      BaseObjectEffectCreateWithKey
-// signature: DWS-native: function BaseObjectEffectCreateWithKey(objhnd: Integer; const classname, key: String; usecurrentparser: Boolean): Integer
-// body_size: 225
-// callers (0): (none)
-// callees (9): FUN_004c4254, FUN_004c4a74, FUN_004c4a80, FUN_004c4c38, FUN_004cc430, FUN_004ccca0, FUN_006d890c, GetDMScriptRoot, ... +1 more
-// ====================================================================== //
+// --- BaseObjectEffectCreateWithKey  @006de1e4  body=225  c=0/9 ---
+//   callees: FUN_004c4254, FUN_004c4a74, FUN_004c4a80, FUN_004c4c38, FUN_004cc430, FUN_004ccca0, FUN_006d890c, GetDMScriptRoot, ... +1 more
 
 
 /* DWS-native: function BaseObjectEffectCreateWithKey(objhnd: Integer; const classname, key: String;
@@ -368,14 +326,8 @@ BaseObjectEffectCreateWithKey(int objhnd,char *classname,char *key,bool usecurre
 }
 
 
-// ====================================================================== //
-// addr:      006ddc58
-// name:      BaseObjectEffectsAssign
-// signature: DWS-native: procedure BaseObjectEffectsAssign(const srchnd, dsthnd: Integer)
-// body_size: 60
-// callers (0): (none)
-// callees (2): FUN_004cc430, FUN_006d890c
-// ====================================================================== //
+// --- BaseObjectEffectsAssign  @006ddc58  body=60  c=0/2 ---
+//   callees: FUN_004cc430, FUN_006d890c
 
 
 /* DWS-native: procedure BaseObjectEffectsAssign(const srchnd, dsthnd: Integer) */
@@ -399,14 +351,8 @@ void __stdcall BaseObjectEffectsAssign(int srchnd,int dsthnd)
 }
 
 
-// ====================================================================== //
-// addr:      006aa68c
-// name:      GetBaseNameOfObjectByIndex
-// signature: DWS-native: function GetBaseNameOfObjectByIndex(const racename: String; index: Integer): String
-// body_size: 62
-// callers (0): (none)
-// callees (5): FUN_00405400, FUN_00572aac, FUN_00572df0, FUN_00710068, GetDMScriptRoot
-// ====================================================================== //
+// --- GetBaseNameOfObjectByIndex  @006aa68c  body=62  c=0/5 ---
+//   callees: FUN_00405400, FUN_00572aac, FUN_00572df0, FUN_00710068, GetDMScriptRoot
 
 
 /* DWS-native: function GetBaseNameOfObjectByIndex(const racename: String; index: Integer): String
@@ -433,14 +379,8 @@ char * __stdcall GetBaseNameOfObjectByIndex(char *racename,int index)
 }
 
 
-// ====================================================================== //
-// addr:      006ddc94
-// name:      GetBaseObjectBehaviourByClassName
-// signature: DWS-native: function GetBaseObjectBehaviourByClassName(const objhnd: Integer; const classname: String): Integer
-// body_size: 89
-// callers (0): (none)
-// callees (6): FUN_004c4254, FUN_004c4ba0, FUN_004cc3e4, FUN_004cc40c, FUN_006d890c, thunk_FUN_004047b0
-// ====================================================================== //
+// --- GetBaseObjectBehaviourByClassName  @006ddc94  body=89  c=0/6 ---
+//   callees: FUN_004c4254, FUN_004c4ba0, FUN_004cc3e4, FUN_004cc40c, FUN_006d890c, thunk_FUN_004047b0
 
 
 /* DWS-native: function GetBaseObjectBehaviourByClassName(const objhnd: Integer; const classname:
@@ -474,14 +414,8 @@ int __stdcall GetBaseObjectBehaviourByClassName(int objhnd,char *classname)
 }
 
 
-// ====================================================================== //
-// addr:      006ddd50
-// name:      GetBaseObjectBehaviourByIndex
-// signature: DWS-native: function GetBaseObjectBehaviourByIndex(const objhnd: Integer; const index: Integer): Integer
-// body_size: 81
-// callers (0): (none)
-// callees (4): FUN_004cc3e4, FUN_004cc40c, FUN_004cc8bc, FUN_006d890c
-// ====================================================================== //
+// --- GetBaseObjectBehaviourByIndex  @006ddd50  body=81  c=0/4 ---
+//   callees: FUN_004cc3e4, FUN_004cc40c, FUN_004cc8bc, FUN_006d890c
 
 
 /* DWS-native: function GetBaseObjectBehaviourByIndex(const objhnd: Integer; const index: Integer):
@@ -510,14 +444,8 @@ int __stdcall GetBaseObjectBehaviourByIndex(int objhnd,int index)
 }
 
 
-// ====================================================================== //
-// addr:      006ddcf0
-// name:      GetBaseObjectBehaviourByKey
-// signature: DWS-native: function GetBaseObjectBehaviourByKey(const objhnd: Integer; const key: String): Integer
-// body_size: 93
-// callers (0): (none)
-// callees (5): FUN_004c4bf0, FUN_004cc3e4, FUN_004cc40c, FUN_004cc8bc, FUN_006d890c
-// ====================================================================== //
+// --- GetBaseObjectBehaviourByKey  @006ddcf0  body=93  c=0/5 ---
+//   callees: FUN_004c4bf0, FUN_004cc3e4, FUN_004cc40c, FUN_004cc8bc, FUN_006d890c
 
 
 /* DWS-native: function GetBaseObjectBehaviourByKey(const objhnd: Integer; const key: String):
@@ -549,14 +477,8 @@ int __stdcall GetBaseObjectBehaviourByKey(int objhnd,char *key)
 }
 
 
-// ====================================================================== //
-// addr:      006ddda4
-// name:      GetBaseObjectBehaviourCount
-// signature: DWS-native: function GetBaseObjectBehaviourCount(const objhnd: Integer): Integer
-// body_size: 48
-// callers (0): (none)
-// callees (3): FUN_004cc3e4, FUN_004cc40c, FUN_006d890c
-// ====================================================================== //
+// --- GetBaseObjectBehaviourCount  @006ddda4  body=48  c=0/3 ---
+//   callees: FUN_004cc3e4, FUN_004cc40c, FUN_006d890c
 
 
 /* DWS-native: function GetBaseObjectBehaviourCount(const objhnd: Integer): Integer */
@@ -576,14 +498,8 @@ int __stdcall GetBaseObjectBehaviourCount(int objhnd)
 }
 
 
-// ====================================================================== //
-// addr:      006de2f8
-// name:      GetBaseObjectEffectByClassName
-// signature: DWS-native: function GetBaseObjectEffectByClassName(objhnd: Integer; const classname: String): Integer
-// body_size: 89
-// callers (0): (none)
-// callees (6): FUN_004c4254, FUN_004c4ba0, FUN_004cc430, FUN_004cc458, FUN_006d890c, thunk_FUN_004047b0
-// ====================================================================== //
+// --- GetBaseObjectEffectByClassName  @006de2f8  body=89  c=0/6 ---
+//   callees: FUN_004c4254, FUN_004c4ba0, FUN_004cc430, FUN_004cc458, FUN_006d890c, thunk_FUN_004047b0
 
 
 /* DWS-native: function GetBaseObjectEffectByClassName(objhnd: Integer; const classname: String):
@@ -617,14 +533,8 @@ int __stdcall GetBaseObjectEffectByClassName(int objhnd,char *classname)
 }
 
 
-// ====================================================================== //
-// addr:      006de3b4
-// name:      GetBaseObjectEffectByIndex
-// signature: DWS-native: function GetBaseObjectEffectByIndex(objhnd: Integer; const index: Integer): Integer
-// body_size: 81
-// callers (0): (none)
-// callees (4): FUN_004cc430, FUN_004cc458, FUN_004ccca0, FUN_006d890c
-// ====================================================================== //
+// --- GetBaseObjectEffectByIndex  @006de3b4  body=81  c=0/4 ---
+//   callees: FUN_004cc430, FUN_004cc458, FUN_004ccca0, FUN_006d890c
 
 
 /* DWS-native: function GetBaseObjectEffectByIndex(objhnd: Integer; const index: Integer): Integer
@@ -653,14 +563,8 @@ int __stdcall GetBaseObjectEffectByIndex(int objhnd,int index)
 }
 
 
-// ====================================================================== //
-// addr:      006de354
-// name:      GetBaseObjectEffectByKey
-// signature: DWS-native: function GetBaseObjectEffectByKey(objhnd: Integer; const key: String): Integer
-// body_size: 93
-// callers (0): (none)
-// callees (5): FUN_004c4bf0, FUN_004cc430, FUN_004cc458, FUN_004ccca0, FUN_006d890c
-// ====================================================================== //
+// --- GetBaseObjectEffectByKey  @006de354  body=93  c=0/5 ---
+//   callees: FUN_004c4bf0, FUN_004cc430, FUN_004cc458, FUN_004ccca0, FUN_006d890c
 
 
 /* DWS-native: function GetBaseObjectEffectByKey(objhnd: Integer; const key: String): Integer */
@@ -691,14 +595,8 @@ int __stdcall GetBaseObjectEffectByKey(int objhnd,char *key)
 }
 
 
-// ====================================================================== //
-// addr:      006de408
-// name:      GetBaseObjectEffectCount
-// signature: DWS-native: function GetBaseObjectEffectCount(objhnd: Integer): Integer
-// body_size: 48
-// callers (0): (none)
-// callees (3): FUN_004cc430, FUN_004cc458, FUN_006d890c
-// ====================================================================== //
+// --- GetBaseObjectEffectCount  @006de408  body=48  c=0/3 ---
+//   callees: FUN_004cc430, FUN_004cc458, FUN_006d890c
 
 
 /* DWS-native: function GetBaseObjectEffectCount(objhnd: Integer): Integer */

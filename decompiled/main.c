@@ -4,25 +4,19 @@
 // =============================================================== //
 //
 // Table of contents:
-//   GetMainCameraMoveToTarget                                    @ 005ff400  body=20, callers=0
-//   GetMainCameraMoveToTargetSpeed                               @ 005ff434  body=28, callers=0
-//   SetMainCameraMoveToTarget                                    @ 005ff3e4  body=28, callers=0
-//   SetMainCameraMoveToTargetSpeed                               @ 005ff414  body=29, callers=0
-//   SetMainCameraMoveToTargetXZ                                  @ 005ff39c  body=71, callers=0
-//   SetMainCameraPositionXZ                                      @ 005ff368  body=49, callers=0
-//   SetMainCameraRotateToTargetDir                               @ 005ff348  body=29, callers=0
-//   SetMainCameraRotateXYZ                                       @ 005ff300  body=69, callers=0
+//   GetMainCameraMoveToTarget                                    @ 005ff400  body=20, c=0/2
+//   GetMainCameraMoveToTargetSpeed                               @ 005ff434  body=28, c=0/2
+//   SetMainCameraMoveToTarget                                    @ 005ff3e4  body=28, c=0/3
+//   SetMainCameraMoveToTargetSpeed                               @ 005ff414  body=29, c=0/2
+//   SetMainCameraMoveToTargetXZ                                  @ 005ff39c  body=71, c=0/3
+//   SetMainCameraPositionXZ                                      @ 005ff368  body=49, c=0/4
+//   SetMainCameraRotateToTargetDir                               @ 005ff348  body=29, c=0/2
+//   SetMainCameraRotateXYZ                                       @ 005ff300  body=69, c=0/3
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      005ff400
-// name:      GetMainCameraMoveToTarget
-// signature: DWS-native: function GetMainCameraMoveToTarget: Boolean
-// body_size: 20
-// callers (0): (none)
-// callees (2): FUN_00710280, GetDMScriptRoot
-// ====================================================================== //
+// --- GetMainCameraMoveToTarget  @005ff400  body=20  c=0/2 ---
+//   callees: FUN_00710280, GetDMScriptRoot
 
 
 /* DWS-native: function GetMainCameraMoveToTarget: Boolean */
@@ -38,14 +32,8 @@ bool __stdcall GetMainCameraMoveToTarget(void)
 }
 
 
-// ====================================================================== //
-// addr:      005ff434
-// name:      GetMainCameraMoveToTargetSpeed
-// signature: DWS-native: function GetMainCameraMoveToTargetSpeed: Float
-// body_size: 28
-// callers (0): (none)
-// callees (2): FUN_00710280, GetDMScriptRoot
-// ====================================================================== //
+// --- GetMainCameraMoveToTargetSpeed  @005ff434  body=28  c=0/2 ---
+//   callees: FUN_00710280, GetDMScriptRoot
 
 
 /* DWS-native: function GetMainCameraMoveToTargetSpeed: Float */
@@ -61,14 +49,8 @@ float __stdcall GetMainCameraMoveToTargetSpeed(void)
 }
 
 
-// ====================================================================== //
-// addr:      005ff3e4
-// name:      SetMainCameraMoveToTarget
-// signature: DWS-native: procedure SetMainCameraMoveToTarget(val: Boolean)
-// body_size: 28
-// callers (0): (none)
-// callees (3): FUN_00710280, FUN_007a60b8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetMainCameraMoveToTarget  @005ff3e4  body=28  c=0/3 ---
+//   callees: FUN_00710280, FUN_007a60b8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetMainCameraMoveToTarget(val: Boolean) */
@@ -86,14 +68,8 @@ void __stdcall SetMainCameraMoveToTarget(bool val)
 }
 
 
-// ====================================================================== //
-// addr:      005ff414
-// name:      SetMainCameraMoveToTargetSpeed
-// signature: DWS-native: procedure SetMainCameraMoveToTargetSpeed(val: Float)
-// body_size: 29
-// callers (0): (none)
-// callees (2): FUN_00710280, GetDMScriptRoot
-// ====================================================================== //
+// --- SetMainCameraMoveToTargetSpeed  @005ff414  body=29  c=0/2 ---
+//   callees: FUN_00710280, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetMainCameraMoveToTargetSpeed(val: Float) */
@@ -110,14 +86,8 @@ void __stdcall SetMainCameraMoveToTargetSpeed(float val)
 }
 
 
-// ====================================================================== //
-// addr:      005ff39c
-// name:      SetMainCameraMoveToTargetXZ
-// signature: DWS-native: procedure SetMainCameraMoveToTargetXZ(x: Float; z: Float)
-// body_size: 71
-// callers (0): (none)
-// callees (3): FUN_00710280, FUN_007a60b8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetMainCameraMoveToTargetXZ  @005ff39c  body=71  c=0/3 ---
+//   callees: FUN_00710280, FUN_007a60b8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetMainCameraMoveToTargetXZ(x: Float; z: Float) */
@@ -141,14 +111,8 @@ void __stdcall SetMainCameraMoveToTargetXZ(float x,float z)
 }
 
 
-// ====================================================================== //
-// addr:      005ff368
-// name:      SetMainCameraPositionXZ
-// signature: DWS-native: procedure SetMainCameraPositionXZ(x: Float; z: Float)
-// body_size: 49
-// callers (0): (none)
-// callees (4): FUN_00710280, FUN_007a5c08, FUN_007a5c30, GetDMScriptRoot
-// ====================================================================== //
+// --- SetMainCameraPositionXZ  @005ff368  body=49  c=0/4 ---
+//   callees: FUN_00710280, FUN_007a5c08, FUN_007a5c30, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetMainCameraPositionXZ(x: Float; z: Float) */
@@ -172,14 +136,8 @@ void __stdcall SetMainCameraPositionXZ(float x,float z)
 }
 
 
-// ====================================================================== //
-// addr:      005ff348
-// name:      SetMainCameraRotateToTargetDir
-// signature: DWS-native: procedure SetMainCameraRotateToTargetDir(rotatetotargetdir: Boolean)
-// body_size: 29
-// callers (0): (none)
-// callees (2): FUN_00710280, GetDMScriptRoot
-// ====================================================================== //
+// --- SetMainCameraRotateToTargetDir  @005ff348  body=29  c=0/2 ---
+//   callees: FUN_00710280, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetMainCameraRotateToTargetDir(rotatetotargetdir: Boolean) */
@@ -196,14 +154,8 @@ void __stdcall SetMainCameraRotateToTargetDir(bool rotatetotargetdir)
 }
 
 
-// ====================================================================== //
-// addr:      005ff300
-// name:      SetMainCameraRotateXYZ
-// signature: DWS-native: procedure SetMainCameraRotateXYZ(x: Float; y: Float; z: Float)
-// body_size: 69
-// callers (0): (none)
-// callees (3): FUN_004a2188, FUN_00710280, GetDMScriptRoot
-// ====================================================================== //
+// --- SetMainCameraRotateXYZ  @005ff300  body=69  c=0/3 ---
+//   callees: FUN_004a2188, FUN_00710280, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetMainCameraRotateXYZ(x: Float; y: Float; z: Float) */

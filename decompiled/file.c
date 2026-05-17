@@ -4,30 +4,24 @@
 // =============================================================== //
 //
 // Table of contents:
-//   CloseFile                                                    @ 0060fe24  body=49, callers=0
-//   CloseFileStream                                              @ 0060f780  body=35, callers=0
-//   DeleteFileStream                                             @ 0060fb40  body=15, callers=0
-//   FileAge                                                      @ 0060ea88  body=15, callers=0
-//   FileStreamReadInteger                                        @ 0060f7d0  body=39, callers=0
-//   FileStreamWriteInteger                                       @ 0060f7a4  body=41, callers=0
-//   GetFileListNameByIndex                                       @ 006c4ab0  body=64, callers=0
-//   IsFileExists                                                 @ 0060ea78  body=15, callers=0
-//   MoveFileStream                                               @ 0060fb50  body=32, callers=0
-//   OpenFileRead                                                 @ 0060fde4  body=40, callers=0
-//   OpenFileStreamForRead                                        @ 0060f6fc  body=70, callers=0
-//   OpenFileStreamForWrite                                       @ 0060f744  body=57, callers=0
-//   OpenFileWrite                                                @ 0060fe0c  body=21, callers=0
+//   CloseFile                                                    @ 0060fe24  body=49, c=0/1
+//   CloseFileStream                                              @ 0060f780  body=35, c=0/2
+//   DeleteFileStream                                             @ 0060fb40  body=15, c=0/1
+//   FileAge                                                      @ 0060ea88  body=15, c=0/1
+//   FileStreamReadInteger                                        @ 0060f7d0  body=39, c=0/1
+//   FileStreamWriteInteger                                       @ 0060f7a4  body=41, c=0/1
+//   GetFileListNameByIndex                                       @ 006c4ab0  body=64, c=0/2
+//   IsFileExists                                                 @ 0060ea78  body=15, c=0/1
+//   MoveFileStream                                               @ 0060fb50  body=32, c=0/2
+//   OpenFileRead                                                 @ 0060fde4  body=40, c=0/2
+//   OpenFileStreamForRead                                        @ 0060f6fc  body=70, c=0/4
+//   OpenFileStreamForWrite                                       @ 0060f744  body=57, c=0/3
+//   OpenFileWrite                                                @ 0060fe0c  body=21, c=0/1
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      0060fe24
-// name:      CloseFile
-// signature: DWS-native: procedure CloseFile(const fs: Integer)
-// body_size: 49
-// callers (0): (none)
-// callees (1): FUN_00404574
-// ====================================================================== //
+// --- CloseFile  @0060fe24  body=49  c=0/1 ---
+//   callees: FUN_00404574
 
 
 /* DWS-native: procedure CloseFile(const fs: Integer) */
@@ -52,14 +46,8 @@ void __stdcall CloseFile(int fs)
 }
 
 
-// ====================================================================== //
-// addr:      0060f780
-// name:      CloseFileStream
-// signature: DWS-native: procedure CloseFileStream
-// body_size: 35
-// callers (0): (none)
-// callees (2): FUN_00404574, GetDMScriptRoot
-// ====================================================================== //
+// --- CloseFileStream  @0060f780  body=35  c=0/2 ---
+//   callees: FUN_00404574, GetDMScriptRoot
 
 
 /* DWS-native: procedure CloseFileStream */
@@ -80,14 +68,8 @@ void __stdcall CloseFileStream(void)
 }
 
 
-// ====================================================================== //
-// addr:      0060fb40
-// name:      DeleteFileStream
-// signature: DWS-native: procedure DeleteFileStream(const filename: String)
-// body_size: 15
-// callers (0): (none)
-// callees (1): FUN_0040cfe0
-// ====================================================================== //
+// --- DeleteFileStream  @0060fb40  body=15  c=0/1 ---
+//   callees: FUN_0040cfe0
 
 
 /* DWS-native: procedure DeleteFileStream(const filename: String) */
@@ -100,14 +82,8 @@ void __stdcall DeleteFileStream(char *filename)
 }
 
 
-// ====================================================================== //
-// addr:      0060ea88
-// name:      FileAge
-// signature: DWS-native: function FileAge(const filename: String): Integer
-// body_size: 15
-// callers (0): (none)
-// callees (1): FUN_0040ce48
-// ====================================================================== //
+// --- FileAge  @0060ea88  body=15  c=0/1 ---
+//   callees: FUN_0040ce48
 
 
 /* DWS-native: function FileAge(const filename: String): Integer */
@@ -122,14 +98,8 @@ int __stdcall FileAge(char *filename)
 }
 
 
-// ====================================================================== //
-// addr:      0060f7d0
-// name:      FileStreamReadInteger
-// signature: DWS-native: function FileStreamReadInteger: Integer
-// body_size: 39
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- FileStreamReadInteger  @0060f7d0  body=39  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function FileStreamReadInteger: Integer */
@@ -149,14 +119,8 @@ int __stdcall FileStreamReadInteger(void)
 }
 
 
-// ====================================================================== //
-// addr:      0060f7a4
-// name:      FileStreamWriteInteger
-// signature: DWS-native: procedure FileStreamWriteInteger(const avalue: Integer)
-// body_size: 41
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- FileStreamWriteInteger  @0060f7a4  body=41  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: procedure FileStreamWriteInteger(const avalue: Integer) */
@@ -175,14 +139,8 @@ void __stdcall FileStreamWriteInteger(int avalue)
 }
 
 
-// ====================================================================== //
-// addr:      006c4ab0
-// name:      GetFileListNameByIndex
-// signature: DWS-native: function GetFileListNameByIndex(const index: Integer): String
-// body_size: 64
-// callers (0): (none)
-// callees (2): FUN_00405400, GetDMScriptRoot
-// ====================================================================== //
+// --- GetFileListNameByIndex  @006c4ab0  body=64  c=0/2 ---
+//   callees: FUN_00405400, GetDMScriptRoot
 
 
 /* DWS-native: function GetFileListNameByIndex(const index: Integer): String */
@@ -209,14 +167,8 @@ char * __stdcall GetFileListNameByIndex(int index)
 }
 
 
-// ====================================================================== //
-// addr:      0060ea78
-// name:      IsFileExists
-// signature: DWS-native: function IsFileExists(const afile: String): Boolean
-// body_size: 15
-// callers (0): (none)
-// callees (1): FUN_004c3618
-// ====================================================================== //
+// --- IsFileExists  @0060ea78  body=15  c=0/1 ---
+//   callees: FUN_004c3618
 
 
 /* DWS-native: function IsFileExists(const afile: String): Boolean */
@@ -231,14 +183,8 @@ bool __stdcall IsFileExists(char *afile)
 }
 
 
-// ====================================================================== //
-// addr:      0060fb50
-// name:      MoveFileStream
-// signature: DWS-native: procedure MoveFileStream(const srcfilename, dstfilename: String)
-// body_size: 32
-// callers (0): (none)
-// callees (2): FUN_004058c0, MoveFileExA
-// ====================================================================== //
+// --- MoveFileStream  @0060fb50  body=32  c=0/2 ---
+//   callees: FUN_004058c0, MoveFileExA
 
 
 /* DWS-native: procedure MoveFileStream(const srcfilename, dstfilename: String) */
@@ -258,14 +204,8 @@ void __stdcall MoveFileStream(char *srcfilename,char *dstfilename)
 }
 
 
-// ====================================================================== //
-// addr:      0060fde4
-// name:      OpenFileRead
-// signature: DWS-native: function OpenFileRead(const filename: String): Integer
-// body_size: 40
-// callers (0): (none)
-// callees (2): FUN_004c32fc, FUN_004c3618
-// ====================================================================== //
+// --- OpenFileRead  @0060fde4  body=40  c=0/2 ---
+//   callees: FUN_004c32fc, FUN_004c3618
 
 
 /* DWS-native: function OpenFileRead(const filename: String): Integer */
@@ -287,14 +227,8 @@ int __stdcall OpenFileRead(char *filename)
 }
 
 
-// ====================================================================== //
-// addr:      0060f6fc
-// name:      OpenFileStreamForRead
-// signature: DWS-native: procedure OpenFileStreamForRead(const afilename: String)
-// body_size: 70
-// callers (0): (none)
-// callees (4): FUN_00404574, FUN_004c32fc, FUN_004c3618, GetDMScriptRoot
-// ====================================================================== //
+// --- OpenFileStreamForRead  @0060f6fc  body=70  c=0/4 ---
+//   callees: FUN_00404574, FUN_004c32fc, FUN_004c3618, GetDMScriptRoot
 
 
 /* DWS-native: procedure OpenFileStreamForRead(const afilename: String) */
@@ -321,14 +255,8 @@ void __stdcall OpenFileStreamForRead(char *afilename)
 }
 
 
-// ====================================================================== //
-// addr:      0060f744
-// name:      OpenFileStreamForWrite
-// signature: DWS-native: procedure OpenFileStreamForWrite(const afilename: String)
-// body_size: 57
-// callers (0): (none)
-// callees (3): FUN_00404574, FUN_004c32fc, GetDMScriptRoot
-// ====================================================================== //
+// --- OpenFileStreamForWrite  @0060f744  body=57  c=0/3 ---
+//   callees: FUN_00404574, FUN_004c32fc, GetDMScriptRoot
 
 
 /* DWS-native: procedure OpenFileStreamForWrite(const afilename: String) */
@@ -351,14 +279,8 @@ void __stdcall OpenFileStreamForWrite(char *afilename)
 }
 
 
-// ====================================================================== //
-// addr:      0060fe0c
-// name:      OpenFileWrite
-// signature: DWS-native: function OpenFileWrite(const filename: String): Integer
-// body_size: 21
-// callers (0): (none)
-// callees (1): FUN_004c32fc
-// ====================================================================== //
+// --- OpenFileWrite  @0060fe0c  body=21  c=0/1 ---
+//   callees: FUN_004c32fc
 
 
 /* DWS-native: function OpenFileWrite(const filename: String): Integer */

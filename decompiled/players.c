@@ -4,35 +4,29 @@
 // =============================================================== //
 //
 // Table of contents:
-//   ClearPlayers                                                 @ 00694c50  body=17, callers=0
-//   GetPlayersDistKoef                                           @ 00697390  body=36, callers=0
-//   GetPlayersGlobalStateMachineEnabled                          @ 00698460  body=31, callers=0
-//   GetPlayersInitialArmyDist                                    @ 0069734c  body=36, callers=0
-//   GetPlayersLogicPointMaxAngle                                 @ 00698150  body=25, callers=0
-//   GetPlayersLogicPointMaxDistance                              @ 00697d50  body=25, callers=0
-//   GetPlayersSLogicFrmPoint                                     @ 0069884c  body=70, callers=0
-//   GetPlayersStretchLogicLinesWallMode                          @ 00699304  body=34, callers=0
-//   GetPlayersStretchTransferDist                                @ 00699350  body=42, callers=0
-//   SetPlayersDistKoef                                           @ 006973b4  body=30, callers=0
-//   SetPlayersGlobalStateMachineEnabled                          @ 00698480  body=30, callers=0
-//   SetPlayersInitialArmyDist                                    @ 00697370  body=30, callers=0
-//   SetPlayersLogicPointMaxAngle                                 @ 0069816c  body=26, callers=0
-//   SetPlayersLogicPointMaxDistance                              @ 00698134  body=26, callers=0
-//   SetPlayersSLogicFrmPoint                                     @ 0069880c  body=64, callers=0
-//   SetPlayersStretchBrushesMinDistance                          @ 006960c0  body=267, callers=0
-//   SetPlayersStretchLogicLinesWallMode                          @ 00699328  body=40, callers=0
-//   SetPlayersStretchTransferDist                                @ 0069937c  body=42, callers=0
+//   ClearPlayers                                                 @ 00694c50  body=17, c=0/2
+//   GetPlayersDistKoef                                           @ 00697390  body=36, c=0/2
+//   GetPlayersGlobalStateMachineEnabled                          @ 00698460  body=31, c=0/2
+//   GetPlayersInitialArmyDist                                    @ 0069734c  body=36, c=0/2
+//   GetPlayersLogicPointMaxAngle                                 @ 00698150  body=25, c=0/2
+//   GetPlayersLogicPointMaxDistance                              @ 00697d50  body=25, c=0/2
+//   GetPlayersSLogicFrmPoint                                     @ 0069884c  body=70, c=0/2
+//   GetPlayersStretchLogicLinesWallMode                          @ 00699304  body=34, c=0/2
+//   GetPlayersStretchTransferDist                                @ 00699350  body=42, c=0/3
+//   SetPlayersDistKoef                                           @ 006973b4  body=30, c=0/2
+//   SetPlayersGlobalStateMachineEnabled                          @ 00698480  body=30, c=0/2
+//   SetPlayersInitialArmyDist                                    @ 00697370  body=30, c=0/2
+//   SetPlayersLogicPointMaxAngle                                 @ 0069816c  body=26, c=0/2
+//   SetPlayersLogicPointMaxDistance                              @ 00698134  body=26, c=0/2
+//   SetPlayersSLogicFrmPoint                                     @ 0069880c  body=64, c=0/2
+//   SetPlayersStretchBrushesMinDistance                          @ 006960c0  body=267, c=0/1
+//   SetPlayersStretchLogicLinesWallMode                          @ 00699328  body=40, c=0/2
+//   SetPlayersStretchTransferDist                                @ 0069937c  body=42, c=0/3
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      00694c50
-// name:      ClearPlayers
-// signature: DWS-native: procedure ClearPlayers()
-// body_size: 17
-// callers (0): (none)
-// callees (2): FUN_0078ffb0, GetDMScriptRoot
-// ====================================================================== //
+// --- ClearPlayers  @00694c50  body=17  c=0/2 ---
+//   callees: FUN_0078ffb0, GetDMScriptRoot
 
 
 /* DWS-native: procedure ClearPlayers() */
@@ -48,14 +42,8 @@ void __stdcall ClearPlayers(void)
 }
 
 
-// ====================================================================== //
-// addr:      00697390
-// name:      GetPlayersDistKoef
-// signature: DWS-native: function GetPlayersDistKoef(): Float
-// body_size: 36
-// callers (0): (none)
-// callees (2): GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- GetPlayersDistKoef  @00697390  body=36  c=0/2 ---
+//   callees: GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: function GetPlayersDistKoef(): Float */
@@ -78,14 +66,8 @@ float __stdcall GetPlayersDistKoef(void)
 }
 
 
-// ====================================================================== //
-// addr:      00698460
-// name:      GetPlayersGlobalStateMachineEnabled
-// signature: DWS-native: function GetPlayersGlobalStateMachineEnabled(plhandle: Integer): Boolean
-// body_size: 31
-// callers (0): (none)
-// callees (2): FUN_00706180, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayersGlobalStateMachineEnabled  @00698460  body=31  c=0/2 ---
+//   callees: FUN_00706180, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayersGlobalStateMachineEnabled(plhandle: Integer): Boolean */
@@ -109,14 +91,8 @@ bool __stdcall GetPlayersGlobalStateMachineEnabled(int plhandle)
 }
 
 
-// ====================================================================== //
-// addr:      0069734c
-// name:      GetPlayersInitialArmyDist
-// signature: DWS-native: function GetPlayersInitialArmyDist(): Float
-// body_size: 36
-// callers (0): (none)
-// callees (2): GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- GetPlayersInitialArmyDist  @0069734c  body=36  c=0/2 ---
+//   callees: GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: function GetPlayersInitialArmyDist(): Float */
@@ -139,14 +115,8 @@ float __stdcall GetPlayersInitialArmyDist(void)
 }
 
 
-// ====================================================================== //
-// addr:      00698150
-// name:      GetPlayersLogicPointMaxAngle
-// signature: DWS-native: function GetPlayersLogicPointMaxAngle: Float
-// body_size: 25
-// callers (0): (none)
-// callees (2): GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- GetPlayersLogicPointMaxAngle  @00698150  body=25  c=0/2 ---
+//   callees: GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: function GetPlayersLogicPointMaxAngle: Float */
@@ -162,14 +132,8 @@ float __stdcall GetPlayersLogicPointMaxAngle(void)
 }
 
 
-// ====================================================================== //
-// addr:      00697d50
-// name:      GetPlayersLogicPointMaxDistance
-// signature: DWS-native: function GetPlayersLogicPointMaxDistance: Float
-// body_size: 25
-// callers (0): (none)
-// callees (2): GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- GetPlayersLogicPointMaxDistance  @00697d50  body=25  c=0/2 ---
+//   callees: GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: function GetPlayersLogicPointMaxDistance: Float */
@@ -185,14 +149,8 @@ float __stdcall GetPlayersLogicPointMaxDistance(void)
 }
 
 
-// ====================================================================== //
-// addr:      0069884c
-// name:      GetPlayersSLogicFrmPoint
-// signature: DWS-native: procedure GetPlayersSLogicFrmPoint(var mindistance: Float; var maxdistance: Float; var maxangle: Float)
-// body_size: 70
-// callers (0): (none)
-// callees (2): GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- GetPlayersSLogicFrmPoint  @0069884c  body=70  c=0/2 ---
+//   callees: GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: procedure GetPlayersSLogicFrmPoint(var mindistance: Float; var maxdistance: Float;
@@ -216,14 +174,8 @@ void __stdcall GetPlayersSLogicFrmPoint(float *mindistance,float *maxdistance,fl
 }
 
 
-// ====================================================================== //
-// addr:      00699304
-// name:      GetPlayersStretchLogicLinesWallMode
-// signature: DWS-native: function GetPlayersStretchLogicLinesWallMode: Boolean
-// body_size: 34
-// callers (0): (none)
-// callees (2): GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- GetPlayersStretchLogicLinesWallMode  @00699304  body=34  c=0/2 ---
+//   callees: GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: function GetPlayersStretchLogicLinesWallMode: Boolean */
@@ -244,14 +196,8 @@ bool __stdcall GetPlayersStretchLogicLinesWallMode(void)
 }
 
 
-// ====================================================================== //
-// addr:      00699350
-// name:      GetPlayersStretchTransferDist
-// signature: DWS-native: function GetPlayersStretchTransferDist: Float
-// body_size: 42
-// callers (0): (none)
-// callees (3): FUN_0079abd4, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- GetPlayersStretchTransferDist  @00699350  body=42  c=0/3 ---
+//   callees: FUN_0079abd4, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: function GetPlayersStretchTransferDist: Float */
@@ -274,14 +220,8 @@ float __stdcall GetPlayersStretchTransferDist(void)
 }
 
 
-// ====================================================================== //
-// addr:      006973b4
-// name:      SetPlayersDistKoef
-// signature: DWS-native: procedure SetPlayersDistKoef(value: Float)
-// body_size: 30
-// callers (0): (none)
-// callees (2): GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- SetPlayersDistKoef  @006973b4  body=30  c=0/2 ---
+//   callees: GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: procedure SetPlayersDistKoef(value: Float) */
@@ -300,14 +240,8 @@ void __stdcall SetPlayersDistKoef(float value)
 }
 
 
-// ====================================================================== //
-// addr:      00698480
-// name:      SetPlayersGlobalStateMachineEnabled
-// signature: DWS-native: procedure SetPlayersGlobalStateMachineEnabled(plhandle: Integer; enabled: boolean)
-// body_size: 30
-// callers (0): (none)
-// callees (2): FUN_00706180, GetDMScriptRoot
-// ====================================================================== //
+// --- SetPlayersGlobalStateMachineEnabled  @00698480  body=30  c=0/2 ---
+//   callees: FUN_00706180, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetPlayersGlobalStateMachineEnabled(plhandle: Integer; enabled: boolean) */
@@ -327,14 +261,8 @@ void __stdcall SetPlayersGlobalStateMachineEnabled(int plhandle,bool enabled)
 }
 
 
-// ====================================================================== //
-// addr:      00697370
-// name:      SetPlayersInitialArmyDist
-// signature: DWS-native: procedure SetPlayersInitialArmyDist(value: Float)
-// body_size: 30
-// callers (0): (none)
-// callees (2): GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- SetPlayersInitialArmyDist  @00697370  body=30  c=0/2 ---
+//   callees: GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: procedure SetPlayersInitialArmyDist(value: Float) */
@@ -353,14 +281,8 @@ void __stdcall SetPlayersInitialArmyDist(float value)
 }
 
 
-// ====================================================================== //
-// addr:      0069816c
-// name:      SetPlayersLogicPointMaxAngle
-// signature: DWS-native: procedure SetPlayersLogicPointMaxAngle(amaxangle: Float)
-// body_size: 26
-// callers (0): (none)
-// callees (2): GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- SetPlayersLogicPointMaxAngle  @0069816c  body=26  c=0/2 ---
+//   callees: GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: procedure SetPlayersLogicPointMaxAngle(amaxangle: Float) */
@@ -377,14 +299,8 @@ void __stdcall SetPlayersLogicPointMaxAngle(float amaxangle)
 }
 
 
-// ====================================================================== //
-// addr:      00698134
-// name:      SetPlayersLogicPointMaxDistance
-// signature: DWS-native: procedure SetPlayersLogicPointMaxDistance(amaxdistance: Float)
-// body_size: 26
-// callers (0): (none)
-// callees (2): GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- SetPlayersLogicPointMaxDistance  @00698134  body=26  c=0/2 ---
+//   callees: GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: procedure SetPlayersLogicPointMaxDistance(amaxdistance: Float) */
@@ -401,14 +317,8 @@ void __stdcall SetPlayersLogicPointMaxDistance(float amaxdistance)
 }
 
 
-// ====================================================================== //
-// addr:      0069880c
-// name:      SetPlayersSLogicFrmPoint
-// signature: DWS-native: procedure SetPlayersSLogicFrmPoint(mindistance, maxdistance, maxangle: Float)
-// body_size: 64
-// callers (0): (none)
-// callees (2): GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- SetPlayersSLogicFrmPoint  @0069880c  body=64  c=0/2 ---
+//   callees: GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: procedure SetPlayersSLogicFrmPoint(mindistance, maxdistance, maxangle: Float) */
@@ -431,14 +341,8 @@ void __stdcall SetPlayersSLogicFrmPoint(float mindistance,float maxdistance,floa
 }
 
 
-// ====================================================================== //
-// addr:      006960c0
-// name:      SetPlayersStretchBrushesMinDistance
-// signature: DWS-native: procedure SetPlayersStretchBrushesMinDistance(mindistance: Float)
-// body_size: 267
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- SetPlayersStretchBrushesMinDistance  @006960c0  body=267  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: procedure SetPlayersStretchBrushesMinDistance(mindistance: Float) */
@@ -478,14 +382,8 @@ void __stdcall SetPlayersStretchBrushesMinDistance(float mindistance)
 }
 
 
-// ====================================================================== //
-// addr:      00699328
-// name:      SetPlayersStretchLogicLinesWallMode
-// signature: DWS-native: procedure SetPlayersStretchLogicLinesWallMode(awallmode: Boolean)
-// body_size: 40
-// callers (0): (none)
-// callees (2): GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- SetPlayersStretchLogicLinesWallMode  @00699328  body=40  c=0/2 ---
+//   callees: GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: procedure SetPlayersStretchLogicLinesWallMode(awallmode: Boolean) */
@@ -506,14 +404,8 @@ void __stdcall SetPlayersStretchLogicLinesWallMode(bool awallmode)
 }
 
 
-// ====================================================================== //
-// addr:      0069937c
-// name:      SetPlayersStretchTransferDist
-// signature: DWS-native: procedure SetPlayersStretchTransferDist(adist: Float)
-// body_size: 42
-// callers (0): (none)
-// callees (3): FUN_0079abe4, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- SetPlayersStretchTransferDist  @0069937c  body=42  c=0/3 ---
+//   callees: FUN_0079abe4, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: procedure SetPlayersStretchTransferDist(adist: Float) */

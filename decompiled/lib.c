@@ -4,60 +4,54 @@
 // =============================================================== //
 //
 // Table of contents:
-//   GetLibActorDistanceMaxByHandle                               @ 006b50b8  body=45, callers=0
-//   GetLibActorDynamicUniformsCountByHandle                      @ 006b570c  body=48, callers=0
-//   GetLibActorDynamicUniformsDataByHandleByIndex                @ 006b573c  body=226, callers=0
-//   GetLibActorHandleByLibActorName                              @ 006b4c08  body=84, callers=0
-//   GetLibActorImpCoronasAddByHandleByIndex                      @ 006b5efc  body=104, callers=0
-//   GetLibActorImpCoronasCountByHandleByIndex                    @ 006b5f64  body=88, callers=0
-//   GetLibActorImpCoronasDataByHandleByIndex                     @ 006b5fbc  body=137, callers=0
-//   GetLibActorImpDataByHndByInd                                 @ 006b5a70  body=315, callers=0
-//   GetLibActorLODActorCollectionCountByHandle                   @ 006b58e4  body=33, callers=0
-//   GetLibActorLODActorCollectionCountLODByHandleByIndex         @ 006b61f8  body=66, callers=0
-//   GetLibActorLODActorCollectionDistanceMaxByHandleByIndex      @ 006b62b0  body=113, callers=0
-//   GetLibActorLODActorCollectionDistanceMinByHandleByIndex      @ 006b623c  body=113, callers=0
-//   GetLibActorLODActorCollectionImposterSamplesPerAxisByHandleB @ 006b6198  body=94, callers=0
-//   GetLibActorLODActorCollectionImposterTextureFillRatioByHandl @ 006b60d4  body=100, callers=0
-//   GetLibActorLODActorCollectionImposterTextureSizeByHandleByIn @ 006b6138  body=94, callers=0
-//   GetLibActorLODActorCollectionImpostoredByHandleByIndex       @ 006b5908  body=64, callers=0
-//   GetLibActorMeshPoolDataByHandle                              @ 006b5108  body=81, callers=0
-//   GetLibActorShaderLODDataByHandleByIndex                      @ 006b5468  body=137, callers=0
-//   GetLibActorShaderLODListCountByHandle                        @ 006b5440  body=39, callers=0
-//   GetLibActorShaderLODListDataByHandle                         @ 006b5290  body=58, callers=0
-//   GetLibMaterialShaderTexExCount                               @ 006577d4  body=48, callers=0
-//   GetLibMaterialTextureFormat                                  @ 00657804  body=44, callers=0
-//   LibActorDestroyImposterHandlesByHandle                       @ 006b5074  body=29, callers=0
-//   LibActorDynamicUniformsAddByHandle                           @ 006b56c8  body=65, callers=0
-//   LibActorDynamicUniformsClearByHandle                         @ 006b569c  body=44, callers=0
-//   LibActorGetMeshPoolDistIMByHandle                            @ 006b5034  body=29, callers=0
-//   LibActorLoadByHandle                                         @ 006b4e80  body=330, callers=0
-//   LibActorPrepareDistanceMaxByHandle                           @ 006b5054  body=29, callers=0
-//   LibActorReloadByHandle                                       @ 006b4c6c  body=278, callers=0
-//   LibActorRequestPoolsByHandle                                 @ 006b4d84  body=250, callers=0
-//   LibActorSaveByHandle                                         @ 006b4fdc  body=75, callers=0
-//   LibActorShaderLODListAddByHandle                             @ 006b5408  body=56, callers=0
-//   LibActorShaderLODListCalcMinMaxByHandle                      @ 006b5094  body=35, callers=0
-//   LibActorShaderLODListClearByHandle                           @ 006b53e4  body=35, callers=0
-//   SetLibActorDistanceMaxByHandle                               @ 006b50e8  body=32, callers=0
-//   SetLibActorDynamicUniformsDataByHandleByIndex                @ 006b5820  body=194, callers=0
-//   SetLibActorImpCoronasDataByHandleByIndex                     @ 006b6048  body=137, callers=0
-//   SetLibActorImpDataByHndByInd                                 @ 006b5bac  body=829, callers=0
-//   SetLibActorLODActorCollectionDistanceMinMaxByHandleByIndex   @ 006b6324  body=113, callers=0
-//   SetLibActorLODActorCollectionImpostoredByHandleByIndex       @ 006b5948  body=296, callers=0
-//   SetLibActorMeshPoolDataByHandle                              @ 006b515c  body=307, callers=0
-//   SetLibActorShaderLODDataByHandleByIndex                      @ 006b54f4  body=424, callers=0
-//   SetLibActorShaderLODListDataByHandle                         @ 006b52cc  body=279, callers=0
+//   GetLibActorDistanceMaxByHandle                               @ 006b50b8  body=45, c=0/2
+//   GetLibActorDynamicUniformsCountByHandle                      @ 006b570c  body=48, c=0/3
+//   GetLibActorDynamicUniformsDataByHandleByIndex                @ 006b573c  body=226, c=0/4
+//   GetLibActorHandleByLibActorName                              @ 006b4c08  body=84, c=0/4
+//   GetLibActorImpCoronasAddByHandleByIndex                      @ 006b5efc  body=104, c=0/6
+//   GetLibActorImpCoronasCountByHandleByIndex                    @ 006b5f64  body=88, c=0/5
+//   GetLibActorImpCoronasDataByHandleByIndex                     @ 006b5fbc  body=137, c=0/6
+//   GetLibActorImpDataByHndByInd                                 @ 006b5a70  body=315, c=0/4
+//   GetLibActorLODActorCollectionCountByHandle                   @ 006b58e4  body=33, c=0/3
+//   GetLibActorLODActorCollectionCountLODByHandleByIndex         @ 006b61f8  body=66, c=0/5
+//   GetLibActorLODActorCollectionDistanceMaxByHandleByIndex      @ 006b62b0  body=113, c=0/6
+//   GetLibActorLODActorCollectionDistanceMinByHandleByIndex      @ 006b623c  body=113, c=0/6
+//   GetLibActorLODActorCollectionImposterSamplesPerAxisByHandleB @ 006b6198  body=94, c=0/4
+//   GetLibActorLODActorCollectionImposterTextureFillRatioByHandl @ 006b60d4  body=100, c=0/5
+//   GetLibActorLODActorCollectionImposterTextureSizeByHandleByIn @ 006b6138  body=94, c=0/4
+//   GetLibActorLODActorCollectionImpostoredByHandleByIndex       @ 006b5908  body=64, c=0/4
+//   GetLibActorMeshPoolDataByHandle                              @ 006b5108  body=81, c=0/2
+//   GetLibActorShaderLODDataByHandleByIndex                      @ 006b5468  body=137, c=0/4
+//   GetLibActorShaderLODListCountByHandle                        @ 006b5440  body=39, c=0/3
+//   GetLibActorShaderLODListDataByHandle                         @ 006b5290  body=58, c=0/2
+//   GetLibMaterialShaderTexExCount                               @ 006577d4  body=48, c=0/3
+//   GetLibMaterialTextureFormat                                  @ 00657804  body=44, c=0/3
+//   LibActorDestroyImposterHandlesByHandle                       @ 006b5074  body=29, c=0/3
+//   LibActorDynamicUniformsAddByHandle                           @ 006b56c8  body=65, c=0/4
+//   LibActorDynamicUniformsClearByHandle                         @ 006b569c  body=44, c=0/3
+//   LibActorGetMeshPoolDistIMByHandle                            @ 006b5034  body=29, c=0/3
+//   LibActorLoadByHandle                                         @ 006b4e80  body=330, c=0/13
+//   LibActorPrepareDistanceMaxByHandle                           @ 006b5054  body=29, c=0/3
+//   LibActorReloadByHandle                                       @ 006b4c6c  body=278, c=0/10
+//   LibActorRequestPoolsByHandle                                 @ 006b4d84  body=250, c=0/8
+//   LibActorSaveByHandle                                         @ 006b4fdc  body=75, c=0/4
+//   LibActorShaderLODListAddByHandle                             @ 006b5408  body=56, c=0/4
+//   LibActorShaderLODListCalcMinMaxByHandle                      @ 006b5094  body=35, c=0/3
+//   LibActorShaderLODListClearByHandle                           @ 006b53e4  body=35, c=0/3
+//   SetLibActorDistanceMaxByHandle                               @ 006b50e8  body=32, c=0/3
+//   SetLibActorDynamicUniformsDataByHandleByIndex                @ 006b5820  body=194, c=0/5
+//   SetLibActorImpCoronasDataByHandleByIndex                     @ 006b6048  body=137, c=0/8
+//   SetLibActorImpDataByHndByInd                                 @ 006b5bac  body=829, c=0/18
+//   SetLibActorLODActorCollectionDistanceMinMaxByHandleByIndex   @ 006b6324  body=113, c=0/8
+//   SetLibActorLODActorCollectionImpostoredByHandleByIndex       @ 006b5948  body=296, c=0/11
+//   SetLibActorMeshPoolDataByHandle                              @ 006b515c  body=307, c=0/11
+//   SetLibActorShaderLODDataByHandleByIndex                      @ 006b54f4  body=424, c=0/16
+//   SetLibActorShaderLODListDataByHandle                         @ 006b52cc  body=279, c=0/9
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      006b50b8
-// name:      GetLibActorDistanceMaxByHandle
-// signature: DWS-native: function GetLibActorDistanceMaxByHandle(libactorhandle: Integer): Float
-// body_size: 45
-// callers (0): (none)
-// callees (2): FUN_007063f4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetLibActorDistanceMaxByHandle  @006b50b8  body=45  c=0/2 ---
+//   callees: FUN_007063f4, GetDMScriptRoot
 
 
 /* DWS-native: function GetLibActorDistanceMaxByHandle(libactorhandle: Integer): Float */
@@ -81,14 +75,8 @@ float __stdcall GetLibActorDistanceMaxByHandle(int libactorhandle)
 }
 
 
-// ====================================================================== //
-// addr:      006b570c
-// name:      GetLibActorDynamicUniformsCountByHandle
-// signature: DWS-native: function GetLibActorDynamicUniformsCountByHandle(libactorhandle: Integer): Integer
-// body_size: 48
-// callers (0): (none)
-// callees (3): FUN_007063f4, FUN_00859110, GetDMScriptRoot
-// ====================================================================== //
+// --- GetLibActorDynamicUniformsCountByHandle  @006b570c  body=48  c=0/3 ---
+//   callees: FUN_007063f4, FUN_00859110, GetDMScriptRoot
 
 
 /* DWS-native: function GetLibActorDynamicUniformsCountByHandle(libactorhandle: Integer): Integer */
@@ -111,14 +99,8 @@ int __stdcall GetLibActorDynamicUniformsCountByHandle(int libactorhandle)
 }
 
 
-// ====================================================================== //
-// addr:      006b573c
-// name:      GetLibActorDynamicUniformsDataByHandleByIndex
-// signature: DWS-native: procedure GetLibActorDynamicUniformsDataByHandleByIndex(libactorhandle, dynuniind: Integer; var ui: Integer; var uv0x, uv0y, uv0z, uv0w, uv1x, uv1y, uv1z, uv1w, uv2x, uv2y, uv2z, uv2w, uv3x, uv3y, uv3z, uv3w: Float)
-// body_size: 226
-// callers (0): (none)
-// callees (4): FUN_007063f4, FUN_008590e0, FUN_00859110, GetDMScriptRoot
-// ====================================================================== //
+// --- GetLibActorDynamicUniformsDataByHandleByIndex  @006b573c  body=226  c=0/4 ---
+//   callees: FUN_007063f4, FUN_008590e0, FUN_00859110, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetLibActorDynamicUniformsDataByHandleByIndex(libactorhandle, dynuniind:
@@ -165,14 +147,8 @@ GetLibActorDynamicUniformsDataByHandleByIndex
 }
 
 
-// ====================================================================== //
-// addr:      006b4c08
-// name:      GetLibActorHandleByLibActorName
-// signature: DWS-native: function GetLibActorHandleByLibActorName(libactorname: String): Integer
-// body_size: 84
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_004058b0, FUN_00567e5c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetLibActorHandleByLibActorName  @006b4c08  body=84  c=0/4 ---
+//   callees: FUN_00405400, FUN_004058b0, FUN_00567e5c, GetDMScriptRoot
 
 
 /* DWS-native: function GetLibActorHandleByLibActorName(libactorname: String): Integer */
@@ -204,14 +180,8 @@ int __stdcall GetLibActorHandleByLibActorName(char *libactorname)
 }
 
 
-// ====================================================================== //
-// addr:      006b5efc
-// name:      GetLibActorImpCoronasAddByHandleByIndex
-// signature: DWS-native: function GetLibActorImpCoronasAddByHandleByIndex(libactorhandle, lodactorcollectionindex: Integer): Integer
-// body_size: 104
-// callers (0): (none)
-// callees (6): FUN_00425ddc, FUN_0055e65c, FUN_0056554c, FUN_005658f4, FUN_007063f4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetLibActorImpCoronasAddByHandleByIndex  @006b5efc  body=104  c=0/6 ---
+//   callees: FUN_00425ddc, FUN_0055e65c, FUN_0056554c, FUN_005658f4, FUN_007063f4, GetDMScriptRoot
 
 
 /* DWS-native: function GetLibActorImpCoronasAddByHandleByIndex(libactorhandle,
@@ -241,14 +211,8 @@ GetLibActorImpCoronasAddByHandleByIndex(int libactorhandle,int lodactorcollectio
 }
 
 
-// ====================================================================== //
-// addr:      006b5f64
-// name:      GetLibActorImpCoronasCountByHandleByIndex
-// signature: DWS-native: function GetLibActorImpCoronasCountByHandleByIndex(libactorhandle, lodactorcollectionindex: Integer): Integer
-// body_size: 88
-// callers (0): (none)
-// callees (5): FUN_00425ddc, FUN_0056554c, FUN_005658f4, FUN_007063f4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetLibActorImpCoronasCountByHandleByIndex  @006b5f64  body=88  c=0/5 ---
+//   callees: FUN_00425ddc, FUN_0056554c, FUN_005658f4, FUN_007063f4, GetDMScriptRoot
 
 
 /* DWS-native: function GetLibActorImpCoronasCountByHandleByIndex(libactorhandle,
@@ -277,14 +241,8 @@ GetLibActorImpCoronasCountByHandleByIndex(int libactorhandle,int lodactorcollect
 }
 
 
-// ====================================================================== //
-// addr:      006b5fbc
-// name:      GetLibActorImpCoronasDataByHandleByIndex
-// signature: DWS-native: procedure GetLibActorImpCoronasDataByHandleByIndex(libactorhandle, lodactorcollectionindex, coronasindex: Integer; var elevation: Float; var samples: Integer)
-// body_size: 137
-// callers (0): (none)
-// callees (6): FUN_00425ddc, FUN_0055e6ac, FUN_0056554c, FUN_005658f4, FUN_007063f4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetLibActorImpCoronasDataByHandleByIndex  @006b5fbc  body=137  c=0/6 ---
+//   callees: FUN_00425ddc, FUN_0055e6ac, FUN_0056554c, FUN_005658f4, FUN_007063f4, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetLibActorImpCoronasDataByHandleByIndex(libactorhandle,
@@ -322,14 +280,8 @@ GetLibActorImpCoronasDataByHandleByIndex
 }
 
 
-// ====================================================================== //
-// addr:      006b5a70
-// name:      GetLibActorImpDataByHndByInd
-// signature: DWS-native: procedure GetLibActorImpDataByHndByInd(hnd,ind: Integer; var fr,smpsz,light,ref,comp,magf,minf: Integer; var imblend,imalpha,impers,imrot: Boolean; var smpratbias,smpalpscale, bckr,bckg,bckb,bcka, boffx,boffy,boffz, alptresh, mindist: Float)
-// body_size: 315
-// callers (0): (none)
-// callees (4): FUN_0056554c, FUN_005658f4, FUN_007063f4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetLibActorImpDataByHndByInd  @006b5a70  body=315  c=0/4 ---
+//   callees: FUN_0056554c, FUN_005658f4, FUN_007063f4, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetLibActorImpDataByHndByInd(hnd,ind: Integer; var
@@ -390,14 +342,8 @@ GetLibActorImpDataByHndByInd
 }
 
 
-// ====================================================================== //
-// addr:      006b58e4
-// name:      GetLibActorLODActorCollectionCountByHandle
-// signature: DWS-native: function GetLibActorLODActorCollectionCountByHandle(libactorhandle: Integer): Integer
-// body_size: 33
-// callers (0): (none)
-// callees (3): FUN_0056554c, FUN_007063f4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetLibActorLODActorCollectionCountByHandle  @006b58e4  body=33  c=0/3 ---
+//   callees: FUN_0056554c, FUN_007063f4, GetDMScriptRoot
 
 
 /* DWS-native: function GetLibActorLODActorCollectionCountByHandle(libactorhandle: Integer): Integer
@@ -421,14 +367,8 @@ int __stdcall GetLibActorLODActorCollectionCountByHandle(int libactorhandle)
 }
 
 
-// ====================================================================== //
-// addr:      006b61f8
-// name:      GetLibActorLODActorCollectionCountLODByHandleByIndex
-// signature: DWS-native: function GetLibActorLODActorCollectionCountLODByHandleByIndex(libactorhandle, lodactorcollectionindex: Integer): Integer
-// body_size: 66
-// callers (0): (none)
-// callees (5): FUN_00562434, FUN_0056554c, FUN_005658f4, FUN_007063f4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetLibActorLODActorCollectionCountLODByHandleByIndex  @006b61f8  body=66  c=0/5 ---
+//   callees: FUN_00562434, FUN_0056554c, FUN_005658f4, FUN_007063f4, GetDMScriptRoot
 
 
 /* DWS-native: function GetLibActorLODActorCollectionCountLODByHandleByIndex(libactorhandle,
@@ -454,14 +394,8 @@ GetLibActorLODActorCollectionCountLODByHandleByIndex(int libactorhandle,int loda
 }
 
 
-// ====================================================================== //
-// addr:      006b62b0
-// name:      GetLibActorLODActorCollectionDistanceMaxByHandleByIndex
-// signature: DWS-native: function GetLibActorLODActorCollectionDistanceMaxByHandleByIndex(libactorhandle, lodactorcollectionindex, lodindex: Integer): Float
-// body_size: 113
-// callers (0): (none)
-// callees (6): FUN_0056233c, FUN_00562434, FUN_0056554c, FUN_005658f4, FUN_007063f4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetLibActorLODActorCollectionDistanceMaxByHandleByIndex  @006b62b0  body=113  c=0/6 ---
+//   callees: FUN_0056233c, FUN_00562434, FUN_0056554c, FUN_005658f4, FUN_007063f4, GetDMScriptRoot
 
 
 /* DWS-native: function GetLibActorLODActorCollectionDistanceMaxByHandleByIndex(libactorhandle,
@@ -491,14 +425,8 @@ GetLibActorLODActorCollectionDistanceMaxByHandleByIndex
 }
 
 
-// ====================================================================== //
-// addr:      006b623c
-// name:      GetLibActorLODActorCollectionDistanceMinByHandleByIndex
-// signature: DWS-native: function GetLibActorLODActorCollectionDistanceMinByHandleByIndex(libactorhandle, lodactorcollectionindex, lodindex: Integer): Float
-// body_size: 113
-// callers (0): (none)
-// callees (6): FUN_0056233c, FUN_00562434, FUN_0056554c, FUN_005658f4, FUN_007063f4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetLibActorLODActorCollectionDistanceMinByHandleByIndex  @006b623c  body=113  c=0/6 ---
+//   callees: FUN_0056233c, FUN_00562434, FUN_0056554c, FUN_005658f4, FUN_007063f4, GetDMScriptRoot
 
 
 /* DWS-native: function GetLibActorLODActorCollectionDistanceMinByHandleByIndex(libactorhandle,
@@ -528,14 +456,8 @@ GetLibActorLODActorCollectionDistanceMinByHandleByIndex
 }
 
 
-// ====================================================================== //
-// addr:      006b6198
-// name:      GetLibActorLODActorCollectionImposterSamplesPerAxisByHandleByIndex
-// signature: DWS-native: procedure GetLibActorLODActorCollectionImposterSamplesPerAxisByHandleByIndex(libactorhandle, lodactorcollectionindex: Integer; var x: Integer; var y: Integer)
-// body_size: 94
-// callers (0): (none)
-// callees (4): FUN_0056554c, FUN_005658f4, FUN_007063f4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetLibActorLODActorCollectionImposterSamplesPerAxisByHandleByIndex  @006b6198  body=94  c=0/4 ---
+//   callees: FUN_0056554c, FUN_005658f4, FUN_007063f4, GetDMScriptRoot
 
 
 /* DWS-native: procedure
@@ -568,14 +490,8 @@ GetLibActorLODActorCollectionImposterSamplesPerAxisByHandleByIndex
 }
 
 
-// ====================================================================== //
-// addr:      006b60d4
-// name:      GetLibActorLODActorCollectionImposterTextureFillRatioByHandleByIndex
-// signature: DWS-native: function GetLibActorLODActorCollectionImposterTextureFillRatioByHandleByIndex(libactorhandle, lodactorcollectionindex: Integer): Float
-// body_size: 100
-// callers (0): (none)
-// callees (5): FUN_0055ff18, FUN_0056554c, FUN_005658f4, FUN_007063f4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetLibActorLODActorCollectionImposterTextureFillRatioByHandleByIndex  @006b60d4  body=100  c=0/5 ---
+//   callees: FUN_0055ff18, FUN_0056554c, FUN_005658f4, FUN_007063f4, GetDMScriptRoot
 
 
 /* DWS-native: function
@@ -607,14 +523,8 @@ GetLibActorLODActorCollectionImposterTextureFillRatioByHandleByIndex
 }
 
 
-// ====================================================================== //
-// addr:      006b6138
-// name:      GetLibActorLODActorCollectionImposterTextureSizeByHandleByIndex
-// signature: DWS-native: procedure GetLibActorLODActorCollectionImposterTextureSizeByHandleByIndex(libactorhandle, lodactorcollectionindex: Integer; var x: Integer; var y: Integer)
-// body_size: 94
-// callers (0): (none)
-// callees (4): FUN_0056554c, FUN_005658f4, FUN_007063f4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetLibActorLODActorCollectionImposterTextureSizeByHandleByIndex  @006b6138  body=94  c=0/4 ---
+//   callees: FUN_0056554c, FUN_005658f4, FUN_007063f4, GetDMScriptRoot
 
 
 /* DWS-native: procedure
@@ -647,14 +557,8 @@ GetLibActorLODActorCollectionImposterTextureSizeByHandleByIndex
 }
 
 
-// ====================================================================== //
-// addr:      006b5908
-// name:      GetLibActorLODActorCollectionImpostoredByHandleByIndex
-// signature: DWS-native: function GetLibActorLODActorCollectionImpostoredByHandleByIndex(libactorhandle, lodactorcollectionindex: Integer): Boolean
-// body_size: 64
-// callers (0): (none)
-// callees (4): FUN_0056554c, FUN_005658f4, FUN_007063f4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetLibActorLODActorCollectionImpostoredByHandleByIndex  @006b5908  body=64  c=0/4 ---
+//   callees: FUN_0056554c, FUN_005658f4, FUN_007063f4, GetDMScriptRoot
 
 
 /* DWS-native: function GetLibActorLODActorCollectionImpostoredByHandleByIndex(libactorhandle,
@@ -680,14 +584,8 @@ GetLibActorLODActorCollectionImpostoredByHandleByIndex
 }
 
 
-// ====================================================================== //
-// addr:      006b5108
-// name:      GetLibActorMeshPoolDataByHandle
-// signature: DWS-native: procedure GetLibActorMeshPoolDataByHandle(libactorhandle: Integer; var pooled: Boolean; var childpooled: Integer; var poolmindist: Float; var poolmaxdist: Float; var childpoolmaxdist: Float)
-// body_size: 81
-// callers (0): (none)
-// callees (2): FUN_007063f4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetLibActorMeshPoolDataByHandle  @006b5108  body=81  c=0/2 ---
+//   callees: FUN_007063f4, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetLibActorMeshPoolDataByHandle(libactorhandle: Integer; var pooled:
@@ -716,14 +614,8 @@ GetLibActorMeshPoolDataByHandle
 }
 
 
-// ====================================================================== //
-// addr:      006b5468
-// name:      GetLibActorShaderLODDataByHandleByIndex
-// signature: DWS-native: procedure GetLibActorShaderLODDataByHandleByIndex(libactorhnd, shaderlodlistind: Integer; var shaderid, shaderidnobones, shaderidim: Integer; var matdisableinimmode, norenderinimmode: Boolean; var mindist, maxdist, mindistim, maxdistim: Float)
-// body_size: 137
-// callers (0): (none)
-// callees (4): FUN_00546b1c, FUN_00546b4c, FUN_007063f4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetLibActorShaderLODDataByHandleByIndex  @006b5468  body=137  c=0/4 ---
+//   callees: FUN_00546b1c, FUN_00546b4c, FUN_007063f4, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetLibActorShaderLODDataByHandleByIndex(libactorhnd, shaderlodlistind:
@@ -763,14 +655,8 @@ GetLibActorShaderLODDataByHandleByIndex
 }
 
 
-// ====================================================================== //
-// addr:      006b5440
-// name:      GetLibActorShaderLODListCountByHandle
-// signature: DWS-native: function GetLibActorShaderLODListCountByHandle(libactorhandle: Integer): Integer
-// body_size: 39
-// callers (0): (none)
-// callees (3): FUN_00546b4c, FUN_007063f4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetLibActorShaderLODListCountByHandle  @006b5440  body=39  c=0/3 ---
+//   callees: FUN_00546b4c, FUN_007063f4, GetDMScriptRoot
 
 
 /* DWS-native: function GetLibActorShaderLODListCountByHandle(libactorhandle: Integer): Integer */
@@ -793,14 +679,8 @@ int __stdcall GetLibActorShaderLODListCountByHandle(int libactorhandle)
 }
 
 
-// ====================================================================== //
-// addr:      006b5290
-// name:      GetLibActorShaderLODListDataByHandle
-// signature: DWS-native: procedure GetLibActorShaderLODListDataByHandle(libactorhandle: Integer; var enabled: Boolean; var childpooled: Integer; var childpoolmax: Float)
-// body_size: 58
-// callers (0): (none)
-// callees (2): FUN_007063f4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetLibActorShaderLODListDataByHandle  @006b5290  body=58  c=0/2 ---
+//   callees: FUN_007063f4, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetLibActorShaderLODListDataByHandle(libactorhandle: Integer; var enabled:
@@ -826,14 +706,8 @@ GetLibActorShaderLODListDataByHandle
 }
 
 
-// ====================================================================== //
-// addr:      006577d4
-// name:      GetLibMaterialShaderTexExCount
-// signature: DWS-native: function GetLibMaterialShaderTexExCount(const mathnd: Integer): Integer
-// body_size: 48
-// callers (0): (none)
-// callees (3): FUN_004eec64, FUN_00706484, GetDMScriptRoot
-// ====================================================================== //
+// --- GetLibMaterialShaderTexExCount  @006577d4  body=48  c=0/3 ---
+//   callees: FUN_004eec64, FUN_00706484, GetDMScriptRoot
 
 
 /* DWS-native: function GetLibMaterialShaderTexExCount(const mathnd: Integer): Integer */
@@ -856,14 +730,8 @@ int __stdcall GetLibMaterialShaderTexExCount(int mathnd)
 }
 
 
-// ====================================================================== //
-// addr:      00657804
-// name:      GetLibMaterialTextureFormat
-// signature: DWS-native: function GetLibMaterialTextureFormat(const mathnd: Integer): Integer
-// body_size: 44
-// callers (0): (none)
-// callees (3): FUN_004ef158, FUN_00706484, GetDMScriptRoot
-// ====================================================================== //
+// --- GetLibMaterialTextureFormat  @00657804  body=44  c=0/3 ---
+//   callees: FUN_004ef158, FUN_00706484, GetDMScriptRoot
 
 
 /* DWS-native: function GetLibMaterialTextureFormat(const mathnd: Integer): Integer */
@@ -888,14 +756,8 @@ int __stdcall GetLibMaterialTextureFormat(int mathnd)
 }
 
 
-// ====================================================================== //
-// addr:      006b5074
-// name:      LibActorDestroyImposterHandlesByHandle
-// signature: DWS-native: procedure LibActorDestroyImposterHandlesByHandle(libactorhandle: Integer)
-// body_size: 29
-// callers (0): (none)
-// callees (3): FUN_005673d0, FUN_007063f4, GetDMScriptRoot
-// ====================================================================== //
+// --- LibActorDestroyImposterHandlesByHandle  @006b5074  body=29  c=0/3 ---
+//   callees: FUN_005673d0, FUN_007063f4, GetDMScriptRoot
 
 
 /* DWS-native: procedure LibActorDestroyImposterHandlesByHandle(libactorhandle: Integer) */
@@ -915,14 +777,8 @@ void __stdcall LibActorDestroyImposterHandlesByHandle(int libactorhandle)
 }
 
 
-// ====================================================================== //
-// addr:      006b56c8
-// name:      LibActorDynamicUniformsAddByHandle
-// signature: DWS-native: function LibActorDynamicUniformsAddByHandle(libactorhandle: Integer): Integer
-// body_size: 65
-// callers (0): (none)
-// callees (4): FUN_007063f4, FUN_008590ec, FUN_00859110, GetDMScriptRoot
-// ====================================================================== //
+// --- LibActorDynamicUniformsAddByHandle  @006b56c8  body=65  c=0/4 ---
+//   callees: FUN_007063f4, FUN_008590ec, FUN_00859110, GetDMScriptRoot
 
 
 /* DWS-native: function LibActorDynamicUniformsAddByHandle(libactorhandle: Integer): Integer */
@@ -947,14 +803,8 @@ int __stdcall LibActorDynamicUniformsAddByHandle(int libactorhandle)
 }
 
 
-// ====================================================================== //
-// addr:      006b569c
-// name:      LibActorDynamicUniformsClearByHandle
-// signature: DWS-native: procedure LibActorDynamicUniformsClearByHandle(libactorhandle: Integer)
-// body_size: 44
-// callers (0): (none)
-// callees (3): FUN_007063f4, FUN_008590d4, GetDMScriptRoot
-// ====================================================================== //
+// --- LibActorDynamicUniformsClearByHandle  @006b569c  body=44  c=0/3 ---
+//   callees: FUN_007063f4, FUN_008590d4, GetDMScriptRoot
 
 
 /* DWS-native: procedure LibActorDynamicUniformsClearByHandle(libactorhandle: Integer) */
@@ -974,14 +824,8 @@ void __stdcall LibActorDynamicUniformsClearByHandle(int libactorhandle)
 }
 
 
-// ====================================================================== //
-// addr:      006b5034
-// name:      LibActorGetMeshPoolDistIMByHandle
-// signature: DWS-native: procedure LibActorGetMeshPoolDistIMByHandle(libactorhandle: Integer)
-// body_size: 29
-// callers (0): (none)
-// callees (3): FUN_00567064, FUN_007063f4, GetDMScriptRoot
-// ====================================================================== //
+// --- LibActorGetMeshPoolDistIMByHandle  @006b5034  body=29  c=0/3 ---
+//   callees: FUN_00567064, FUN_007063f4, GetDMScriptRoot
 
 
 /* DWS-native: procedure LibActorGetMeshPoolDistIMByHandle(libactorhandle: Integer) */
@@ -1001,14 +845,8 @@ void __stdcall LibActorGetMeshPoolDistIMByHandle(int libactorhandle)
 }
 
 
-// ====================================================================== //
-// addr:      006b4e80
-// name:      LibActorLoadByHandle
-// signature: DWS-native: procedure LibActorLoadByHandle(libactorhandle: Integer; filename: String)
-// body_size: 330
-// callers (0): (none)
-// callees (13): FUN_00405400, FUN_004058b0, FUN_00567ac4, FUN_00567db0, FUN_00567e0c, FUN_007063f4, FUN_0078e3e8, FUN_0078edec, ... +5 more
-// ====================================================================== //
+// --- LibActorLoadByHandle  @006b4e80  body=330  c=0/13 ---
+//   callees: FUN_00405400, FUN_004058b0, FUN_00567ac4, FUN_00567db0, FUN_00567e0c, FUN_007063f4, FUN_0078e3e8, FUN_0078edec, ... +5 more
 
 
 /* DWS-native: procedure LibActorLoadByHandle(libactorhandle: Integer; filename: String) */
@@ -1097,14 +935,8 @@ void __stdcall LibActorLoadByHandle(int libactorhandle,char *filename)
 }
 
 
-// ====================================================================== //
-// addr:      006b5054
-// name:      LibActorPrepareDistanceMaxByHandle
-// signature: DWS-native: procedure LibActorPrepareDistanceMaxByHandle(libactorhandle: Integer)
-// body_size: 29
-// callers (0): (none)
-// callees (3): FUN_00567430, FUN_007063f4, GetDMScriptRoot
-// ====================================================================== //
+// --- LibActorPrepareDistanceMaxByHandle  @006b5054  body=29  c=0/3 ---
+//   callees: FUN_00567430, FUN_007063f4, GetDMScriptRoot
 
 
 /* DWS-native: procedure LibActorPrepareDistanceMaxByHandle(libactorhandle: Integer) */
@@ -1124,14 +956,8 @@ void __stdcall LibActorPrepareDistanceMaxByHandle(int libactorhandle)
 }
 
 
-// ====================================================================== //
-// addr:      006b4c6c
-// name:      LibActorReloadByHandle
-// signature: DWS-native: procedure LibActorReloadByHandle(libactorhandle: Integer)
-// body_size: 278
-// callers (0): (none)
-// callees (10): FUN_00567db0, FUN_00567e0c, FUN_007063f4, FUN_0078e3e8, FUN_0078edec, FUN_0078f8e4, FUN_0078fff4, FUN_007cedec, ... +2 more
-// ====================================================================== //
+// --- LibActorReloadByHandle  @006b4c6c  body=278  c=0/10 ---
+//   callees: FUN_00567db0, FUN_00567e0c, FUN_007063f4, FUN_0078e3e8, FUN_0078edec, FUN_0078f8e4, FUN_0078fff4, FUN_007cedec, ... +2 more
 
 
 /* DWS-native: procedure LibActorReloadByHandle(libactorhandle: Integer) */
@@ -1203,14 +1029,8 @@ void __stdcall LibActorReloadByHandle(int libactorhandle)
 }
 
 
-// ====================================================================== //
-// addr:      006b4d84
-// name:      LibActorRequestPoolsByHandle
-// signature: DWS-native: procedure LibActorRequestPoolsByHandle(libactorhandle: Integer)
-// body_size: 250
-// callers (0): (none)
-// callees (8): FUN_007063f4, FUN_0078e3e8, FUN_0078edec, FUN_0078f8e4, FUN_0078fff4, FUN_007cedec, FUN_007cee34, GetDMScriptRoot
-// ====================================================================== //
+// --- LibActorRequestPoolsByHandle  @006b4d84  body=250  c=0/8 ---
+//   callees: FUN_007063f4, FUN_0078e3e8, FUN_0078edec, FUN_0078f8e4, FUN_0078fff4, FUN_007cedec, FUN_007cee34, GetDMScriptRoot
 
 
 /* DWS-native: procedure LibActorRequestPoolsByHandle(libactorhandle: Integer) */
@@ -1280,14 +1100,8 @@ void __stdcall LibActorRequestPoolsByHandle(int libactorhandle)
 }
 
 
-// ====================================================================== //
-// addr:      006b4fdc
-// name:      LibActorSaveByHandle
-// signature: DWS-native: procedure LibActorSaveByHandle(libactorhandle: Integer; filename: String)
-// body_size: 75
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_004058b0, FUN_007063f4, GetDMScriptRoot
-// ====================================================================== //
+// --- LibActorSaveByHandle  @006b4fdc  body=75  c=0/4 ---
+//   callees: FUN_00405400, FUN_004058b0, FUN_007063f4, GetDMScriptRoot
 
 
 /* DWS-native: procedure LibActorSaveByHandle(libactorhandle: Integer; filename: String) */
@@ -1323,14 +1137,8 @@ void __stdcall LibActorSaveByHandle(int libactorhandle,char *filename)
 }
 
 
-// ====================================================================== //
-// addr:      006b5408
-// name:      LibActorShaderLODListAddByHandle
-// signature: DWS-native: function LibActorShaderLODListAddByHandle(libactorhandle: Integer): Integer
-// body_size: 56
-// callers (0): (none)
-// callees (4): FUN_00546b28, FUN_00546b4c, FUN_007063f4, GetDMScriptRoot
-// ====================================================================== //
+// --- LibActorShaderLODListAddByHandle  @006b5408  body=56  c=0/4 ---
+//   callees: FUN_00546b28, FUN_00546b4c, FUN_007063f4, GetDMScriptRoot
 
 
 /* DWS-native: function LibActorShaderLODListAddByHandle(libactorhandle: Integer): Integer */
@@ -1355,14 +1163,8 @@ int __stdcall LibActorShaderLODListAddByHandle(int libactorhandle)
 }
 
 
-// ====================================================================== //
-// addr:      006b5094
-// name:      LibActorShaderLODListCalcMinMaxByHandle
-// signature: DWS-native: procedure LibActorShaderLODListCalcMinMaxByHandle(libactorhandle: Integer; var min, max, minim, maxim: Float)
-// body_size: 35
-// callers (0): (none)
-// callees (3): FUN_00546c34, FUN_007063f4, GetDMScriptRoot
-// ====================================================================== //
+// --- LibActorShaderLODListCalcMinMaxByHandle  @006b5094  body=35  c=0/3 ---
+//   callees: FUN_00546c34, FUN_007063f4, GetDMScriptRoot
 
 
 /* DWS-native: procedure LibActorShaderLODListCalcMinMaxByHandle(libactorhandle: Integer; var min,
@@ -1385,14 +1187,8 @@ LibActorShaderLODListCalcMinMaxByHandle
 }
 
 
-// ====================================================================== //
-// addr:      006b53e4
-// name:      LibActorShaderLODListClearByHandle
-// signature: DWS-native: procedure LibActorShaderLODListClearByHandle(libactorhandle: Integer)
-// body_size: 35
-// callers (0): (none)
-// callees (3): FUN_00546b10, FUN_007063f4, GetDMScriptRoot
-// ====================================================================== //
+// --- LibActorShaderLODListClearByHandle  @006b53e4  body=35  c=0/3 ---
+//   callees: FUN_00546b10, FUN_007063f4, GetDMScriptRoot
 
 
 /* DWS-native: procedure LibActorShaderLODListClearByHandle(libactorhandle: Integer) */
@@ -1412,14 +1208,8 @@ void __stdcall LibActorShaderLODListClearByHandle(int libactorhandle)
 }
 
 
-// ====================================================================== //
-// addr:      006b50e8
-// name:      SetLibActorDistanceMaxByHandle
-// signature: DWS-native: procedure SetLibActorDistanceMaxByHandle(libactorhandle: Integer; distmax: Float)
-// body_size: 32
-// callers (0): (none)
-// callees (3): FUN_00565834, FUN_007063f4, GetDMScriptRoot
-// ====================================================================== //
+// --- SetLibActorDistanceMaxByHandle  @006b50e8  body=32  c=0/3 ---
+//   callees: FUN_00565834, FUN_007063f4, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetLibActorDistanceMaxByHandle(libactorhandle: Integer; distmax: Float) */
@@ -1439,14 +1229,8 @@ void __stdcall SetLibActorDistanceMaxByHandle(int libactorhandle,float distmax)
 }
 
 
-// ====================================================================== //
-// addr:      006b5820
-// name:      SetLibActorDynamicUniformsDataByHandleByIndex
-// signature: DWS-native: procedure SetLibActorDynamicUniformsDataByHandleByIndex(libactorhandle, dynuniind: Integer; ui: Integer; uv0x, uv0y, uv0z, uv0w, uv1x, uv1y, uv1z, uv1w, uv2x, uv2y, uv2z, uv2w, uv3x, uv3y, uv3z, uv3w: Float)
-// body_size: 194
-// callers (0): (none)
-// callees (5): FUN_004a225c, FUN_007063f4, FUN_008590e0, FUN_00859110, GetDMScriptRoot
-// ====================================================================== //
+// --- SetLibActorDynamicUniformsDataByHandleByIndex  @006b5820  body=194  c=0/5 ---
+//   callees: FUN_004a225c, FUN_007063f4, FUN_008590e0, FUN_00859110, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetLibActorDynamicUniformsDataByHandleByIndex(libactorhandle, dynuniind:
@@ -1496,14 +1280,8 @@ SetLibActorDynamicUniformsDataByHandleByIndex
 }
 
 
-// ====================================================================== //
-// addr:      006b6048
-// name:      SetLibActorImpCoronasDataByHandleByIndex
-// signature: DWS-native: procedure SetLibActorImpCoronasDataByHandleByIndex(libactorhandle, lodactorcollectionindex, coronasindex: Integer; elevation: Float; samples: Integer)
-// body_size: 137
-// callers (0): (none)
-// callees (8): FUN_00425ddc, FUN_0055e5b4, FUN_0055e5e0, FUN_0055e6ac, FUN_0056554c, FUN_005658f4, FUN_007063f4, GetDMScriptRoot
-// ====================================================================== //
+// --- SetLibActorImpCoronasDataByHandleByIndex  @006b6048  body=137  c=0/8 ---
+//   callees: FUN_00425ddc, FUN_0055e5b4, FUN_0055e5e0, FUN_0055e6ac, FUN_0056554c, FUN_005658f4, FUN_007063f4, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetLibActorImpCoronasDataByHandleByIndex(libactorhandle,
@@ -1543,14 +1321,8 @@ SetLibActorImpCoronasDataByHandleByIndex
 }
 
 
-// ====================================================================== //
-// addr:      006b5bac
-// name:      SetLibActorImpDataByHndByInd
-// signature: DWS-native: procedure SetLibActorImpDataByHndByInd(hnd,ind: Integer; fr,smpsz,light,ref,comp,magf,minf: Integer; imblend,imalpha,impers,imrot: Boolean; smpratbias,smpalpscale, bckr,bckg,bckb,bcka, boffx,boffy,boffz, alptresh, mindist: Float)
-// body_size: 829
-// callers (0): (none)
-// callees (18): FUN_004e9a9c, FUN_0055e198, FUN_0055e218, FUN_0055e228, FUN_0055f2b0, FUN_0055f2e8, FUN_0055f35c, FUN_0056554c, ... +10 more
-// ====================================================================== //
+// --- SetLibActorImpDataByHndByInd  @006b5bac  body=829  c=0/18 ---
+//   callees: FUN_004e9a9c, FUN_0055e198, FUN_0055e218, FUN_0055e228, FUN_0055f2b0, FUN_0055f2e8, FUN_0055f35c, FUN_0056554c, ... +10 more
 
 
 /* DWS-native: procedure SetLibActorImpDataByHndByInd(hnd,ind: Integer;
@@ -1682,14 +1454,8 @@ SetLibActorImpDataByHndByInd
 }
 
 
-// ====================================================================== //
-// addr:      006b6324
-// name:      SetLibActorLODActorCollectionDistanceMinMaxByHandleByIndex
-// signature: DWS-native: procedure SetLibActorLODActorCollectionDistanceMinMaxByHandleByIndex(libactorhandle, lodactorcollectionindex, lodindex: Integer; min, max: Float)
-// body_size: 113
-// callers (0): (none)
-// callees (8): FUN_00560bd8, FUN_00560c00, FUN_0056233c, FUN_00562434, FUN_0056554c, FUN_005658f4, FUN_007063f4, GetDMScriptRoot
-// ====================================================================== //
+// --- SetLibActorLODActorCollectionDistanceMinMaxByHandleByIndex  @006b6324  body=113  c=0/8 ---
+//   callees: FUN_00560bd8, FUN_00560c00, FUN_0056233c, FUN_00562434, FUN_0056554c, FUN_005658f4, FUN_007063f4, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetLibActorLODActorCollectionDistanceMinMaxByHandleByIndex(libactorhandle,
@@ -1727,14 +1493,8 @@ SetLibActorLODActorCollectionDistanceMinMaxByHandleByIndex
 }
 
 
-// ====================================================================== //
-// addr:      006b5948
-// name:      SetLibActorLODActorCollectionImpostoredByHandleByIndex
-// signature: DWS-native: procedure SetLibActorLODActorCollectionImpostoredByHandleByIndex(libactorhandle, lodactorcollectionindex: Integer; impostored: Boolean)
-// body_size: 296
-// callers (0): (none)
-// callees (11): FUN_00562988, FUN_0056554c, FUN_005658f4, FUN_007063f4, FUN_0078e3e8, FUN_0078edec, FUN_0078f8e4, FUN_0078fff4, ... +3 more
-// ====================================================================== //
+// --- SetLibActorLODActorCollectionImpostoredByHandleByIndex  @006b5948  body=296  c=0/11 ---
+//   callees: FUN_00562988, FUN_0056554c, FUN_005658f4, FUN_007063f4, FUN_0078e3e8, FUN_0078edec, FUN_0078f8e4, FUN_0078fff4, ... +3 more
 
 
 /* DWS-native: procedure SetLibActorLODActorCollectionImpostoredByHandleByIndex(libactorhandle,
@@ -1812,14 +1572,8 @@ SetLibActorLODActorCollectionImpostoredByHandleByIndex
 }
 
 
-// ====================================================================== //
-// addr:      006b515c
-// name:      SetLibActorMeshPoolDataByHandle
-// signature: DWS-native: procedure SetLibActorMeshPoolDataByHandle(libactorhandle: Integer; pooled: Boolean; childpooled: Integer; poolmindist, poolmaxdist, childpoolmaxdist: Float)
-// body_size: 307
-// callers (0): (none)
-// callees (11): FUN_00565864, FUN_00565894, FUN_005658c4, FUN_007063f4, FUN_0078e3e8, FUN_0078edec, FUN_0078f8e4, FUN_0078fff4, ... +3 more
-// ====================================================================== //
+// --- SetLibActorMeshPoolDataByHandle  @006b515c  body=307  c=0/11 ---
+//   callees: FUN_00565864, FUN_00565894, FUN_005658c4, FUN_007063f4, FUN_0078e3e8, FUN_0078edec, FUN_0078f8e4, FUN_0078fff4, ... +3 more
 
 
 /* DWS-native: procedure SetLibActorMeshPoolDataByHandle(libactorhandle: Integer; pooled: Boolean;
@@ -1898,14 +1652,8 @@ SetLibActorMeshPoolDataByHandle
 }
 
 
-// ====================================================================== //
-// addr:      006b54f4
-// name:      SetLibActorShaderLODDataByHandleByIndex
-// signature: DWS-native: procedure SetLibActorShaderLODDataByHandleByIndex(libactorhnd, shaderlodlistind: Integer; var shaderid, shaderidnobones, shaderidim: Integer; var matdisableinimmode, norenderinimmode: Boolean; var mindist, maxdist, mindistim, maxdistim: Float)
-// body_size: 424
-// callers (0): (none)
-// callees (16): FUN_00546540, FUN_00546568, FUN_00546590, FUN_005465b8, FUN_00546b1c, FUN_00546b4c, FUN_00546c34, FUN_00565834, ... +8 more
-// ====================================================================== //
+// --- SetLibActorShaderLODDataByHandleByIndex  @006b54f4  body=424  c=0/16 ---
+//   callees: FUN_00546540, FUN_00546568, FUN_00546590, FUN_005465b8, FUN_00546b1c, FUN_00546b4c, FUN_00546c34, FUN_00565834, ... +8 more
 
 
 /* DWS-native: procedure SetLibActorShaderLODDataByHandleByIndex(libactorhnd, shaderlodlistind:
@@ -1997,14 +1745,8 @@ SetLibActorShaderLODDataByHandleByIndex
 }
 
 
-// ====================================================================== //
-// addr:      006b52cc
-// name:      SetLibActorShaderLODListDataByHandle
-// signature: DWS-native: procedure SetLibActorShaderLODListDataByHandle(libactorhandle: Integer; enabled: Boolean; childpooled: Integer; childpoolmax: Float)
-// body_size: 279
-// callers (0): (none)
-// callees (9): FUN_005469b4, FUN_007063f4, FUN_0078e3e8, FUN_0078edec, FUN_0078f8e4, FUN_0078fff4, FUN_007cedec, FUN_007cee34, ... +1 more
-// ====================================================================== //
+// --- SetLibActorShaderLODListDataByHandle  @006b52cc  body=279  c=0/9 ---
+//   callees: FUN_005469b4, FUN_007063f4, FUN_0078e3e8, FUN_0078edec, FUN_0078f8e4, FUN_0078fff4, FUN_007cedec, FUN_007cee34, ... +1 more
 
 
 /* DWS-native: procedure SetLibActorShaderLODListDataByHandle(libactorhandle: Integer; enabled:

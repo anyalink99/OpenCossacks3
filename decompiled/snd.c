@@ -4,88 +4,82 @@
 // =============================================================== //
 //
 // Table of contents:
-//   AddSndAmbientThreadSound                                     @ 006bb510  body=31, callers=0
-//   GetSndAmbientThreadCurrentRange                              @ 006bb774  body=25, callers=0
-//   GetSndAmbientThreadHandleByName                              @ 006bb4e4  body=43, callers=0
-//   GetSndAmbientThreadLoop                                      @ 006bb650  body=21, callers=0
-//   GetSndAmbientThreadMute                                      @ 006bb620  body=21, callers=0
-//   GetSndAmbientThreadPause                                     @ 006bb5f0  body=21, callers=0
-//   GetSndAmbientThreadPriority                                  @ 006bb5c0  body=21, callers=0
-//   GetSndAmbientThreadRanges                                    @ 006bb754  body=30, callers=0
-//   GetSndAmbientThreadSetPlaying                                @ 006bb4d0  body=19, callers=0
-//   GetSndAmbientThreadSoundDelay                                @ 006bb6e8  body=32, callers=0
-//   GetSndAmbientThreadSoundFrequency                            @ 006bb6b8  body=21, callers=0
-//   GetSndAmbientThreadSoundHandleByIndex                        @ 006bb550  body=31, callers=0
-//   GetSndAmbientThreadSoundHandleByName                         @ 006bb530  body=31, callers=0
-//   GetSndAmbientThreadSoundVolume                               @ 006bb680  body=32, callers=0
-//   GetSndAmbientThreadUseRanges                                 @ 006bb720  body=21, callers=0
-//   GetSndSoundConeOutsideVolume                                 @ 006bbcb0  body=35, callers=0
-//   GetSndSoundFrequency                                         @ 006bb914  body=24, callers=0
-//   GetSndSoundGroup                                             @ 006bbad4  body=24, callers=0
-//   GetSndSoundInsideConeAngle                                   @ 006bbc30  body=35, callers=0
-//   GetSndSoundKillSndOutRad                                     @ 006bbcf0  body=24, callers=0
-//   GetSndSoundLoop                                              @ 006bba6c  body=28, callers=0
-//   GetSndSoundMaxDist                                           @ 006bbbf0  body=35, callers=0
-//   GetSndSoundMaxRadius                                         @ 006bbb70  body=35, callers=0
-//   GetSndSoundMinDist                                           @ 006bbbb0  body=35, callers=0
-//   GetSndSoundMute                                              @ 006bb9f4  body=21, callers=0
-//   GetSndSoundOutsideConeAngle                                  @ 006bbc70  body=35, callers=0
-//   GetSndSoundPause                                             @ 006bba24  body=21, callers=0
-//   GetSndSoundPlaying                                           @ 006bb9dc  body=23, callers=0
-//   GetSndSoundPriority                                          @ 006bbaa4  body=24, callers=0
-//   GetSndSoundRadius                                            @ 006bbb4c  body=35, callers=0
-//   GetSndSoundRandomOffset                                      @ 006bbd24  body=24, callers=0
-//   GetSndSoundSourceName                                        @ 006bb964  body=43, callers=0
-//   GetSndSoundVolume                                            @ 006bb8d4  body=35, callers=0
-//   SetSndAmbientThreadActiveSoundByName                         @ 006bb570  body=54, callers=0
-//   SetSndAmbientThreadCurrentRange                              @ 006bb790  body=20, callers=0
-//   SetSndAmbientThreadLoop                                      @ 006bb638  body=22, callers=0
-//   SetSndAmbientThreadMute                                      @ 006bb608  body=22, callers=0
-//   SetSndAmbientThreadPause                                     @ 006bb5d8  body=22, callers=0
-//   SetSndAmbientThreadPriority                                  @ 006bb5a8  body=22, callers=0
-//   SetSndAmbientThreadRanges                                    @ 006bb738  body=26, callers=0
-//   SetSndAmbientThreadResetCurrentDelay                         @ 006bb7bc  body=19, callers=0
-//   SetSndAmbientThreadSetPlaying                                @ 006bb3c0  body=26, callers=0
-//   SetSndAmbientThreadSetPlayingFade                            @ 006bb3dc  body=78, callers=0
-//   SetSndAmbientThreadSetPlayingFade2                           @ 006bb430  body=156, callers=0
-//   SetSndAmbientThreadSoundDelay                                @ 006bb6d0  body=22, callers=0
-//   SetSndAmbientThreadSoundFrequency                            @ 006bb6a0  body=22, callers=0
-//   SetSndAmbientThreadSoundVolume                               @ 006bb668  body=22, callers=0
-//   SetSndAmbientThreadUseRanges                                 @ 006bb708  body=22, callers=0
-//   SetSndSoundConeOutsideVolume                                 @ 006bbc94  body=25, callers=0
-//   SetSndSoundFadePlaying                                       @ 006bb990  body=46, callers=0
-//   SetSndSoundFrequency                                         @ 006bb8f8  body=25, callers=0
-//   SetSndSoundGroup                                             @ 006bbabc  body=23, callers=0
-//   SetSndSoundInsideConeAngle                                   @ 006bbc14  body=25, callers=0
-//   SetSndSoundKillSndOutRad                                     @ 006bbcd4  body=25, callers=0
-//   SetSndSoundLoop                                              @ 006bba3c  body=48, callers=0
-//   SetSndSoundMaxDist                                           @ 006bbbd4  body=25, callers=0
-//   SetSndSoundMaxRadius                                         @ 006bbb08  body=25, callers=0
-//   SetSndSoundMinDist                                           @ 006bbb94  body=25, callers=0
-//   SetSndSoundMute                                              @ 006bb7a4  body=22, callers=0
-//   SetSndSoundOutsideConeAngle                                  @ 006bbc54  body=25, callers=0
-//   SetSndSoundPause                                             @ 006bba0c  body=22, callers=0
-//   SetSndSoundPlaying                                           @ 006bb9c0  body=26, callers=0
-//   SetSndSoundPriority                                          @ 006bba88  body=25, callers=0
-//   SetSndSoundRadius                                            @ 006bbaec  body=25, callers=0
-//   SetSndSoundRadiuses                                          @ 006bbb24  body=38, callers=0
-//   SetSndSoundRandomOffset                                      @ 006bbd08  body=25, callers=0
-//   SetSndSoundSourceName                                        @ 006bb92c  body=53, callers=0
-//   SetSndSoundVolume                                            @ 006bb8b8  body=25, callers=0
-//   SndGetOrCreateAmbientThread                                  @ 006bb324  body=71, callers=0
-//   SndGetOrCreateSound                                          @ 006bb7d0  body=129, callers=0
-//   SndRemoveSound                                               @ 006bb854  body=98, callers=0
+//   AddSndAmbientThreadSound                                     @ 006bb510  body=31, c=0/1
+//   GetSndAmbientThreadCurrentRange                              @ 006bb774  body=25, c=0/0
+//   GetSndAmbientThreadHandleByName                              @ 006bb4e4  body=43, c=0/3
+//   GetSndAmbientThreadLoop                                      @ 006bb650  body=21, c=0/0
+//   GetSndAmbientThreadMute                                      @ 006bb620  body=21, c=0/0
+//   GetSndAmbientThreadPause                                     @ 006bb5f0  body=21, c=0/0
+//   GetSndAmbientThreadPriority                                  @ 006bb5c0  body=21, c=0/0
+//   GetSndAmbientThreadRanges                                    @ 006bb754  body=30, c=0/0
+//   GetSndAmbientThreadSetPlaying                                @ 006bb4d0  body=19, c=0/0
+//   GetSndAmbientThreadSoundDelay                                @ 006bb6e8  body=32, c=0/0
+//   GetSndAmbientThreadSoundFrequency                            @ 006bb6b8  body=21, c=0/0
+//   GetSndAmbientThreadSoundHandleByIndex                        @ 006bb550  body=31, c=0/1
+//   GetSndAmbientThreadSoundHandleByName                         @ 006bb530  body=31, c=0/1
+//   GetSndAmbientThreadSoundVolume                               @ 006bb680  body=32, c=0/0
+//   GetSndAmbientThreadUseRanges                                 @ 006bb720  body=21, c=0/0
+//   GetSndSoundConeOutsideVolume                                 @ 006bbcb0  body=35, c=0/0
+//   GetSndSoundFrequency                                         @ 006bb914  body=24, c=0/0
+//   GetSndSoundGroup                                             @ 006bbad4  body=24, c=0/0
+//   GetSndSoundInsideConeAngle                                   @ 006bbc30  body=35, c=0/0
+//   GetSndSoundKillSndOutRad                                     @ 006bbcf0  body=24, c=0/0
+//   GetSndSoundLoop                                              @ 006bba6c  body=28, c=0/0
+//   GetSndSoundMaxDist                                           @ 006bbbf0  body=35, c=0/0
+//   GetSndSoundMaxRadius                                         @ 006bbb70  body=35, c=0/0
+//   GetSndSoundMinDist                                           @ 006bbbb0  body=35, c=0/0
+//   GetSndSoundMute                                              @ 006bb9f4  body=21, c=0/0
+//   GetSndSoundOutsideConeAngle                                  @ 006bbc70  body=35, c=0/0
+//   GetSndSoundPause                                             @ 006bba24  body=21, c=0/0
+//   GetSndSoundPlaying                                           @ 006bb9dc  body=23, c=0/1
+//   GetSndSoundPriority                                          @ 006bbaa4  body=24, c=0/0
+//   GetSndSoundRadius                                            @ 006bbb4c  body=35, c=0/0
+//   GetSndSoundRandomOffset                                      @ 006bbd24  body=24, c=0/0
+//   GetSndSoundSourceName                                        @ 006bb964  body=43, c=0/2
+//   GetSndSoundVolume                                            @ 006bb8d4  body=35, c=0/0
+//   SetSndAmbientThreadActiveSoundByName                         @ 006bb570  body=54, c=0/2
+//   SetSndAmbientThreadCurrentRange                              @ 006bb790  body=20, c=0/0
+//   SetSndAmbientThreadLoop                                      @ 006bb638  body=22, c=0/1
+//   SetSndAmbientThreadMute                                      @ 006bb608  body=22, c=0/1
+//   SetSndAmbientThreadPause                                     @ 006bb5d8  body=22, c=0/1
+//   SetSndAmbientThreadPriority                                  @ 006bb5a8  body=22, c=0/1
+//   SetSndAmbientThreadRanges                                    @ 006bb738  body=26, c=0/0
+//   SetSndAmbientThreadResetCurrentDelay                         @ 006bb7bc  body=19, c=0/1
+//   SetSndAmbientThreadSetPlaying                                @ 006bb3c0  body=26, c=0/1
+//   SetSndAmbientThreadSetPlayingFade                            @ 006bb3dc  body=78, c=0/2
+//   SetSndAmbientThreadSetPlayingFade2                           @ 006bb430  body=156, c=0/4
+//   SetSndAmbientThreadSoundDelay                                @ 006bb6d0  body=22, c=0/1
+//   SetSndAmbientThreadSoundFrequency                            @ 006bb6a0  body=22, c=0/1
+//   SetSndAmbientThreadSoundVolume                               @ 006bb668  body=22, c=0/1
+//   SetSndAmbientThreadUseRanges                                 @ 006bb708  body=22, c=0/1
+//   SetSndSoundConeOutsideVolume                                 @ 006bbc94  body=25, c=0/1
+//   SetSndSoundFadePlaying                                       @ 006bb990  body=46, c=0/1
+//   SetSndSoundFrequency                                         @ 006bb8f8  body=25, c=0/1
+//   SetSndSoundGroup                                             @ 006bbabc  body=23, c=0/0
+//   SetSndSoundInsideConeAngle                                   @ 006bbc14  body=25, c=0/1
+//   SetSndSoundKillSndOutRad                                     @ 006bbcd4  body=25, c=0/1
+//   SetSndSoundLoop                                              @ 006bba3c  body=48, c=0/1
+//   SetSndSoundMaxDist                                           @ 006bbbd4  body=25, c=0/1
+//   SetSndSoundMaxRadius                                         @ 006bbb08  body=25, c=0/1
+//   SetSndSoundMinDist                                           @ 006bbb94  body=25, c=0/1
+//   SetSndSoundMute                                              @ 006bb7a4  body=22, c=0/1
+//   SetSndSoundOutsideConeAngle                                  @ 006bbc54  body=25, c=0/1
+//   SetSndSoundPause                                             @ 006bba0c  body=22, c=0/1
+//   SetSndSoundPlaying                                           @ 006bb9c0  body=26, c=0/1
+//   SetSndSoundPriority                                          @ 006bba88  body=25, c=0/1
+//   SetSndSoundRadius                                            @ 006bbaec  body=25, c=0/1
+//   SetSndSoundRadiuses                                          @ 006bbb24  body=38, c=0/2
+//   SetSndSoundRandomOffset                                      @ 006bbd08  body=25, c=0/1
+//   SetSndSoundSourceName                                        @ 006bb92c  body=53, c=0/2
+//   SetSndSoundVolume                                            @ 006bb8b8  body=25, c=0/1
+//   SndGetOrCreateAmbientThread                                  @ 006bb324  body=71, c=0/4
+//   SndGetOrCreateSound                                          @ 006bb7d0  body=129, c=0/6
+//   SndRemoveSound                                               @ 006bb854  body=98, c=0/4
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      006bb510
-// name:      AddSndAmbientThreadSound
-// signature: DWS-native: function AddSndAmbientThreadSound(const name: String; thread: Integer): Integer
-// body_size: 31
-// callers (0): (none)
-// callees (1): FUN_00834f70
-// ====================================================================== //
+// --- AddSndAmbientThreadSound  @006bb510  body=31  c=0/1 ---
+//   callees: FUN_00834f70
 
 
 /* DWS-native: function AddSndAmbientThreadSound(const name: String; thread: Integer): Integer */
@@ -105,14 +99,7 @@ int __stdcall AddSndAmbientThreadSound(char *name,int thread)
 }
 
 
-// ====================================================================== //
-// addr:      006bb774
-// name:      GetSndAmbientThreadCurrentRange
-// signature: DWS-native: function GetSndAmbientThreadCurrentRange(thread: Integer): Integer
-// body_size: 25
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetSndAmbientThreadCurrentRange  @006bb774  body=25  c=0/0 ---
 
 
 /* DWS-native: function GetSndAmbientThreadCurrentRange(thread: Integer): Integer */
@@ -132,14 +119,8 @@ int __stdcall GetSndAmbientThreadCurrentRange(int thread)
 }
 
 
-// ====================================================================== //
-// addr:      006bb4e4
-// name:      GetSndAmbientThreadHandleByName
-// signature: DWS-native: function GetSndAmbientThreadHandleByName(const name: String): Integer
-// body_size: 43
-// callers (0): (none)
-// callees (3): FUN_007102a4, FUN_00836294, GetDMScriptRoot
-// ====================================================================== //
+// --- GetSndAmbientThreadHandleByName  @006bb4e4  body=43  c=0/3 ---
+//   callees: FUN_007102a4, FUN_00836294, GetDMScriptRoot
 
 
 /* DWS-native: function GetSndAmbientThreadHandleByName(const name: String): Integer */
@@ -163,14 +144,7 @@ int __stdcall GetSndAmbientThreadHandleByName(char *name)
 }
 
 
-// ====================================================================== //
-// addr:      006bb650
-// name:      GetSndAmbientThreadLoop
-// signature: DWS-native: function GetSndAmbientThreadLoop(thread: Integer): Boolean
-// body_size: 21
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetSndAmbientThreadLoop  @006bb650  body=21  c=0/0 ---
 
 
 /* DWS-native: function GetSndAmbientThreadLoop(thread: Integer): Boolean */
@@ -190,14 +164,7 @@ bool __stdcall GetSndAmbientThreadLoop(int thread)
 }
 
 
-// ====================================================================== //
-// addr:      006bb620
-// name:      GetSndAmbientThreadMute
-// signature: DWS-native: function GetSndAmbientThreadMute(thread: Integer): Boolean
-// body_size: 21
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetSndAmbientThreadMute  @006bb620  body=21  c=0/0 ---
 
 
 /* DWS-native: function GetSndAmbientThreadMute(thread: Integer): Boolean */
@@ -217,14 +184,7 @@ bool __stdcall GetSndAmbientThreadMute(int thread)
 }
 
 
-// ====================================================================== //
-// addr:      006bb5f0
-// name:      GetSndAmbientThreadPause
-// signature: DWS-native: function GetSndAmbientThreadPause(thread: Integer): Boolean
-// body_size: 21
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetSndAmbientThreadPause  @006bb5f0  body=21  c=0/0 ---
 
 
 /* DWS-native: function GetSndAmbientThreadPause(thread: Integer): Boolean */
@@ -244,14 +204,7 @@ bool __stdcall GetSndAmbientThreadPause(int thread)
 }
 
 
-// ====================================================================== //
-// addr:      006bb5c0
-// name:      GetSndAmbientThreadPriority
-// signature: DWS-native: function GetSndAmbientThreadPriority(thread: Integer): Integer
-// body_size: 21
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetSndAmbientThreadPriority  @006bb5c0  body=21  c=0/0 ---
 
 
 /* DWS-native: function GetSndAmbientThreadPriority(thread: Integer): Integer */
@@ -271,14 +224,7 @@ int __stdcall GetSndAmbientThreadPriority(int thread)
 }
 
 
-// ====================================================================== //
-// addr:      006bb754
-// name:      GetSndAmbientThreadRanges
-// signature: DWS-native: procedure GetSndAmbientThreadRanges(thread: Integer; var low: Float; var high: Float)
-// body_size: 30
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetSndAmbientThreadRanges  @006bb754  body=30  c=0/0 ---
 
 
 /* DWS-native: procedure GetSndAmbientThreadRanges(thread: Integer; var low: Float; var high: Float)
@@ -295,14 +241,7 @@ void __stdcall GetSndAmbientThreadRanges(int thread,float *low,float *high)
 }
 
 
-// ====================================================================== //
-// addr:      006bb4d0
-// name:      GetSndAmbientThreadSetPlaying
-// signature: DWS-native: function GetSndAmbientThreadSetPlaying(thread: Integer): Boolean
-// body_size: 19
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetSndAmbientThreadSetPlaying  @006bb4d0  body=19  c=0/0 ---
 
 
 /* DWS-native: function GetSndAmbientThreadSetPlaying(thread: Integer): Boolean */
@@ -319,14 +258,7 @@ bool __stdcall GetSndAmbientThreadSetPlaying(int thread)
 }
 
 
-// ====================================================================== //
-// addr:      006bb6e8
-// name:      GetSndAmbientThreadSoundDelay
-// signature: DWS-native: function GetSndAmbientThreadSoundDelay(threadsound: Integer): Float
-// body_size: 32
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetSndAmbientThreadSoundDelay  @006bb6e8  body=32  c=0/0 ---
 
 
 /* DWS-native: function GetSndAmbientThreadSoundDelay(threadsound: Integer): Float */
@@ -346,14 +278,7 @@ float __stdcall GetSndAmbientThreadSoundDelay(int threadsound)
 }
 
 
-// ====================================================================== //
-// addr:      006bb6b8
-// name:      GetSndAmbientThreadSoundFrequency
-// signature: DWS-native: function GetSndAmbientThreadSoundFrequency(threadsound: Integer): Integer
-// body_size: 21
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetSndAmbientThreadSoundFrequency  @006bb6b8  body=21  c=0/0 ---
 
 
 /* DWS-native: function GetSndAmbientThreadSoundFrequency(threadsound: Integer): Integer */
@@ -373,14 +298,8 @@ int __stdcall GetSndAmbientThreadSoundFrequency(int threadsound)
 }
 
 
-// ====================================================================== //
-// addr:      006bb550
-// name:      GetSndAmbientThreadSoundHandleByIndex
-// signature: DWS-native: function GetSndAmbientThreadSoundHandleByIndex(index: Integer; thread: Integer): Integer
-// body_size: 31
-// callers (0): (none)
-// callees (1): FUN_00834e0c
-// ====================================================================== //
+// --- GetSndAmbientThreadSoundHandleByIndex  @006bb550  body=31  c=0/1 ---
+//   callees: FUN_00834e0c
 
 
 /* DWS-native: function GetSndAmbientThreadSoundHandleByIndex(index: Integer; thread: Integer):
@@ -401,14 +320,8 @@ int __stdcall GetSndAmbientThreadSoundHandleByIndex(int index,int thread)
 }
 
 
-// ====================================================================== //
-// addr:      006bb530
-// name:      GetSndAmbientThreadSoundHandleByName
-// signature: DWS-native: function GetSndAmbientThreadSoundHandleByName(const name: String; thread: Integer): Integer
-// body_size: 31
-// callers (0): (none)
-// callees (1): FUN_00834e34
-// ====================================================================== //
+// --- GetSndAmbientThreadSoundHandleByName  @006bb530  body=31  c=0/1 ---
+//   callees: FUN_00834e34
 
 
 /* DWS-native: function GetSndAmbientThreadSoundHandleByName(const name: String; thread: Integer):
@@ -429,14 +342,7 @@ int __stdcall GetSndAmbientThreadSoundHandleByName(char *name,int thread)
 }
 
 
-// ====================================================================== //
-// addr:      006bb680
-// name:      GetSndAmbientThreadSoundVolume
-// signature: DWS-native: function GetSndAmbientThreadSoundVolume(threadsound: Integer): Float
-// body_size: 32
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetSndAmbientThreadSoundVolume  @006bb680  body=32  c=0/0 ---
 
 
 /* DWS-native: function GetSndAmbientThreadSoundVolume(threadsound: Integer): Float */
@@ -456,14 +362,7 @@ float __stdcall GetSndAmbientThreadSoundVolume(int threadsound)
 }
 
 
-// ====================================================================== //
-// addr:      006bb720
-// name:      GetSndAmbientThreadUseRanges
-// signature: DWS-native: function GetSndAmbientThreadUseRanges(thread: Integer): Boolean
-// body_size: 21
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetSndAmbientThreadUseRanges  @006bb720  body=21  c=0/0 ---
 
 
 /* DWS-native: function GetSndAmbientThreadUseRanges(thread: Integer): Boolean */
@@ -483,14 +382,7 @@ bool __stdcall GetSndAmbientThreadUseRanges(int thread)
 }
 
 
-// ====================================================================== //
-// addr:      006bbcb0
-// name:      GetSndSoundConeOutsideVolume
-// signature: DWS-native: function GetSndSoundConeOutsideVolume(sound: Integer): Float
-// body_size: 35
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetSndSoundConeOutsideVolume  @006bbcb0  body=35  c=0/0 ---
 
 
 /* DWS-native: function GetSndSoundConeOutsideVolume(sound: Integer): Float */
@@ -510,14 +402,7 @@ float __stdcall GetSndSoundConeOutsideVolume(int sound)
 }
 
 
-// ====================================================================== //
-// addr:      006bb914
-// name:      GetSndSoundFrequency
-// signature: DWS-native: function GetSndSoundFrequency(sound: Integer): Integer
-// body_size: 24
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetSndSoundFrequency  @006bb914  body=24  c=0/0 ---
 
 
 /* DWS-native: function GetSndSoundFrequency(sound: Integer): Integer */
@@ -537,14 +422,7 @@ int __stdcall GetSndSoundFrequency(int sound)
 }
 
 
-// ====================================================================== //
-// addr:      006bbad4
-// name:      GetSndSoundGroup
-// signature: DWS-native: function GetSndSoundGroup(sound: Integer): Integer
-// body_size: 24
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetSndSoundGroup  @006bbad4  body=24  c=0/0 ---
 
 
 /* DWS-native: function GetSndSoundGroup(sound: Integer): Integer */
@@ -564,14 +442,7 @@ int __stdcall GetSndSoundGroup(int sound)
 }
 
 
-// ====================================================================== //
-// addr:      006bbc30
-// name:      GetSndSoundInsideConeAngle
-// signature: DWS-native: function GetSndSoundInsideConeAngle(sound: Integer): Float
-// body_size: 35
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetSndSoundInsideConeAngle  @006bbc30  body=35  c=0/0 ---
 
 
 /* DWS-native: function GetSndSoundInsideConeAngle(sound: Integer): Float */
@@ -591,14 +462,7 @@ float __stdcall GetSndSoundInsideConeAngle(int sound)
 }
 
 
-// ====================================================================== //
-// addr:      006bbcf0
-// name:      GetSndSoundKillSndOutRad
-// signature: DWS-native: function GetSndSoundKillSndOutRad(sound: Integer): Boolean
-// body_size: 24
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetSndSoundKillSndOutRad  @006bbcf0  body=24  c=0/0 ---
 
 
 /* DWS-native: function GetSndSoundKillSndOutRad(sound: Integer): Boolean */
@@ -618,14 +482,7 @@ bool __stdcall GetSndSoundKillSndOutRad(int sound)
 }
 
 
-// ====================================================================== //
-// addr:      006bba6c
-// name:      GetSndSoundLoop
-// signature: DWS-native: function GetSndSoundLoop(sound: Integer): Boolean
-// body_size: 28
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetSndSoundLoop  @006bba6c  body=28  c=0/0 ---
 
 
 /* DWS-native: function GetSndSoundLoop(sound: Integer): Boolean */
@@ -645,14 +502,7 @@ bool __stdcall GetSndSoundLoop(int sound)
 }
 
 
-// ====================================================================== //
-// addr:      006bbbf0
-// name:      GetSndSoundMaxDist
-// signature: DWS-native: function GetSndSoundMaxDist(sound: Integer): Float
-// body_size: 35
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetSndSoundMaxDist  @006bbbf0  body=35  c=0/0 ---
 
 
 /* DWS-native: function GetSndSoundMaxDist(sound: Integer): Float */
@@ -672,14 +522,7 @@ float __stdcall GetSndSoundMaxDist(int sound)
 }
 
 
-// ====================================================================== //
-// addr:      006bbb70
-// name:      GetSndSoundMaxRadius
-// signature: DWS-native: function GetSndSoundMaxRadius(sound: Integer): Float
-// body_size: 35
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetSndSoundMaxRadius  @006bbb70  body=35  c=0/0 ---
 
 
 /* DWS-native: function GetSndSoundMaxRadius(sound: Integer): Float */
@@ -699,14 +542,7 @@ float __stdcall GetSndSoundMaxRadius(int sound)
 }
 
 
-// ====================================================================== //
-// addr:      006bbbb0
-// name:      GetSndSoundMinDist
-// signature: DWS-native: function GetSndSoundMinDist(sound: Integer): Float
-// body_size: 35
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetSndSoundMinDist  @006bbbb0  body=35  c=0/0 ---
 
 
 /* DWS-native: function GetSndSoundMinDist(sound: Integer): Float */
@@ -726,14 +562,7 @@ float __stdcall GetSndSoundMinDist(int sound)
 }
 
 
-// ====================================================================== //
-// addr:      006bb9f4
-// name:      GetSndSoundMute
-// signature: DWS-native: function GetSndSoundMute(sound: Integer): Boolean
-// body_size: 21
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetSndSoundMute  @006bb9f4  body=21  c=0/0 ---
 
 
 /* DWS-native: function GetSndSoundMute(sound: Integer): Boolean */
@@ -753,14 +582,7 @@ bool __stdcall GetSndSoundMute(int sound)
 }
 
 
-// ====================================================================== //
-// addr:      006bbc70
-// name:      GetSndSoundOutsideConeAngle
-// signature: DWS-native: function GetSndSoundOutsideConeAngle(sound: Integer): Float
-// body_size: 35
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetSndSoundOutsideConeAngle  @006bbc70  body=35  c=0/0 ---
 
 
 /* DWS-native: function GetSndSoundOutsideConeAngle(sound: Integer): Float */
@@ -780,14 +602,7 @@ float __stdcall GetSndSoundOutsideConeAngle(int sound)
 }
 
 
-// ====================================================================== //
-// addr:      006bba24
-// name:      GetSndSoundPause
-// signature: DWS-native: function GetSndSoundPause(sound: Integer): Boolean
-// body_size: 21
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetSndSoundPause  @006bba24  body=21  c=0/0 ---
 
 
 /* DWS-native: function GetSndSoundPause(sound: Integer): Boolean */
@@ -807,14 +622,8 @@ bool __stdcall GetSndSoundPause(int sound)
 }
 
 
-// ====================================================================== //
-// addr:      006bb9dc
-// name:      GetSndSoundPlaying
-// signature: DWS-native: function GetSndSoundPlaying(sound: Integer): Boolean
-// body_size: 23
-// callers (0): (none)
-// callees (1): FUN_00516980
-// ====================================================================== //
+// --- GetSndSoundPlaying  @006bb9dc  body=23  c=0/1 ---
+//   callees: FUN_00516980
 
 
 /* DWS-native: function GetSndSoundPlaying(sound: Integer): Boolean */
@@ -834,14 +643,7 @@ bool __stdcall GetSndSoundPlaying(int sound)
 }
 
 
-// ====================================================================== //
-// addr:      006bbaa4
-// name:      GetSndSoundPriority
-// signature: DWS-native: function GetSndSoundPriority(sound: Integer): Integer
-// body_size: 24
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetSndSoundPriority  @006bbaa4  body=24  c=0/0 ---
 
 
 /* DWS-native: function GetSndSoundPriority(sound: Integer): Integer */
@@ -861,14 +663,7 @@ int __stdcall GetSndSoundPriority(int sound)
 }
 
 
-// ====================================================================== //
-// addr:      006bbb4c
-// name:      GetSndSoundRadius
-// signature: DWS-native: function GetSndSoundRadius(sound: Integer): Float
-// body_size: 35
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetSndSoundRadius  @006bbb4c  body=35  c=0/0 ---
 
 
 /* DWS-native: function GetSndSoundRadius(sound: Integer): Float */
@@ -888,14 +683,7 @@ float __stdcall GetSndSoundRadius(int sound)
 }
 
 
-// ====================================================================== //
-// addr:      006bbd24
-// name:      GetSndSoundRandomOffset
-// signature: DWS-native: function GetSndSoundRandomOffset(sound: Integer): Integer
-// body_size: 24
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetSndSoundRandomOffset  @006bbd24  body=24  c=0/0 ---
 
 
 /* DWS-native: function GetSndSoundRandomOffset(sound: Integer): Integer */
@@ -915,14 +703,8 @@ int __stdcall GetSndSoundRandomOffset(int sound)
 }
 
 
-// ====================================================================== //
-// addr:      006bb964
-// name:      GetSndSoundSourceName
-// signature: DWS-native: function GetSndSoundSourceName(sound: Integer): String
-// body_size: 43
-// callers (0): (none)
-// callees (2): FUN_00405400, FUN_00405454
-// ====================================================================== //
+// --- GetSndSoundSourceName  @006bb964  body=43  c=0/2 ---
+//   callees: FUN_00405400, FUN_00405454
 
 
 /* DWS-native: function GetSndSoundSourceName(sound: Integer): String */
@@ -943,14 +725,7 @@ char * __stdcall GetSndSoundSourceName(int sound)
 }
 
 
-// ====================================================================== //
-// addr:      006bb8d4
-// name:      GetSndSoundVolume
-// signature: DWS-native: function GetSndSoundVolume(sound: Integer): Float
-// body_size: 35
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetSndSoundVolume  @006bb8d4  body=35  c=0/0 ---
 
 
 /* DWS-native: function GetSndSoundVolume(sound: Integer): Float */
@@ -970,14 +745,8 @@ float __stdcall GetSndSoundVolume(int sound)
 }
 
 
-// ====================================================================== //
-// addr:      006bb570
-// name:      SetSndAmbientThreadActiveSoundByName
-// signature: DWS-native: function SetSndAmbientThreadActiveSoundByName(const name: String; thread: Integer): Boolean
-// body_size: 54
-// callers (0): (none)
-// callees (2): FUN_00834e34, FUN_00835f0c
-// ====================================================================== //
+// --- SetSndAmbientThreadActiveSoundByName  @006bb570  body=54  c=0/2 ---
+//   callees: FUN_00834e34, FUN_00835f0c
 
 
 /* DWS-native: function SetSndAmbientThreadActiveSoundByName(const name: String; thread: Integer):
@@ -1006,14 +775,7 @@ bool __stdcall SetSndAmbientThreadActiveSoundByName(char *name,int thread)
 }
 
 
-// ====================================================================== //
-// addr:      006bb790
-// name:      SetSndAmbientThreadCurrentRange
-// signature: DWS-native: procedure SetSndAmbientThreadCurrentRange(thread: Integer; arange: Integer)
-// body_size: 20
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SetSndAmbientThreadCurrentRange  @006bb790  body=20  c=0/0 ---
 
 
 /* DWS-native: procedure SetSndAmbientThreadCurrentRange(thread: Integer; arange: Integer) */
@@ -1028,14 +790,8 @@ void __stdcall SetSndAmbientThreadCurrentRange(int thread,int arange)
 }
 
 
-// ====================================================================== //
-// addr:      006bb638
-// name:      SetSndAmbientThreadLoop
-// signature: DWS-native: procedure SetSndAmbientThreadLoop(value: Boolean; thread: Integer)
-// body_size: 22
-// callers (0): (none)
-// callees (1): FUN_00835d28
-// ====================================================================== //
+// --- SetSndAmbientThreadLoop  @006bb638  body=22  c=0/1 ---
+//   callees: FUN_00835d28
 
 
 /* DWS-native: procedure SetSndAmbientThreadLoop(value: Boolean; thread: Integer) */
@@ -1050,14 +806,8 @@ void __stdcall SetSndAmbientThreadLoop(bool value,int thread)
 }
 
 
-// ====================================================================== //
-// addr:      006bb608
-// name:      SetSndAmbientThreadMute
-// signature: DWS-native: procedure SetSndAmbientThreadMute(value: Boolean; thread: Integer)
-// body_size: 22
-// callers (0): (none)
-// callees (1): FUN_00835d10
-// ====================================================================== //
+// --- SetSndAmbientThreadMute  @006bb608  body=22  c=0/1 ---
+//   callees: FUN_00835d10
 
 
 /* DWS-native: procedure SetSndAmbientThreadMute(value: Boolean; thread: Integer) */
@@ -1072,14 +822,8 @@ void __stdcall SetSndAmbientThreadMute(bool value,int thread)
 }
 
 
-// ====================================================================== //
-// addr:      006bb5d8
-// name:      SetSndAmbientThreadPause
-// signature: DWS-native: procedure SetSndAmbientThreadPause(value: Boolean; thread: Integer)
-// body_size: 22
-// callers (0): (none)
-// callees (1): FUN_00835d9c
-// ====================================================================== //
+// --- SetSndAmbientThreadPause  @006bb5d8  body=22  c=0/1 ---
+//   callees: FUN_00835d9c
 
 
 /* DWS-native: procedure SetSndAmbientThreadPause(value: Boolean; thread: Integer) */
@@ -1094,14 +838,8 @@ void __stdcall SetSndAmbientThreadPause(bool value,int thread)
 }
 
 
-// ====================================================================== //
-// addr:      006bb5a8
-// name:      SetSndAmbientThreadPriority
-// signature: DWS-native: procedure SetSndAmbientThreadPriority(value: Integer; thread: Integer)
-// body_size: 22
-// callers (0): (none)
-// callees (1): FUN_00835db4
-// ====================================================================== //
+// --- SetSndAmbientThreadPriority  @006bb5a8  body=22  c=0/1 ---
+//   callees: FUN_00835db4
 
 
 /* DWS-native: procedure SetSndAmbientThreadPriority(value: Integer; thread: Integer) */
@@ -1116,14 +854,7 @@ void __stdcall SetSndAmbientThreadPriority(int value,int thread)
 }
 
 
-// ====================================================================== //
-// addr:      006bb738
-// name:      SetSndAmbientThreadRanges
-// signature: DWS-native: procedure SetSndAmbientThreadRanges(thread: Integer; low: Float; high: Float)
-// body_size: 26
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SetSndAmbientThreadRanges  @006bb738  body=26  c=0/0 ---
 
 
 /* DWS-native: procedure SetSndAmbientThreadRanges(thread: Integer; low: Float; high: Float) */
@@ -1139,14 +870,8 @@ void __stdcall SetSndAmbientThreadRanges(int thread,float low,float high)
 }
 
 
-// ====================================================================== //
-// addr:      006bb7bc
-// name:      SetSndAmbientThreadResetCurrentDelay
-// signature: DWS-native: procedure SetSndAmbientThreadResetCurrentDelay(thread: Integer)
-// body_size: 19
-// callers (0): (none)
-// callees (1): FUN_00836aec
-// ====================================================================== //
+// --- SetSndAmbientThreadResetCurrentDelay  @006bb7bc  body=19  c=0/1 ---
+//   callees: FUN_00836aec
 
 
 /* DWS-native: procedure SetSndAmbientThreadResetCurrentDelay(thread: Integer) */
@@ -1161,14 +886,8 @@ void __stdcall SetSndAmbientThreadResetCurrentDelay(int thread)
 }
 
 
-// ====================================================================== //
-// addr:      006bb3c0
-// name:      SetSndAmbientThreadSetPlaying
-// signature: DWS-native: procedure SetSndAmbientThreadSetPlaying(value: Boolean; thread: Integer)
-// body_size: 26
-// callers (0): (none)
-// callees (1): FUN_008364d0
-// ====================================================================== //
+// --- SetSndAmbientThreadSetPlaying  @006bb3c0  body=26  c=0/1 ---
+//   callees: FUN_008364d0
 
 
 /* DWS-native: procedure SetSndAmbientThreadSetPlaying(value: Boolean; thread: Integer) */
@@ -1183,14 +902,8 @@ void __stdcall SetSndAmbientThreadSetPlaying(bool value,int thread)
 }
 
 
-// ====================================================================== //
-// addr:      006bb3dc
-// name:      SetSndAmbientThreadSetPlayingFade
-// signature: DWS-native: procedure SetSndAmbientThreadSetPlayingFade(thread: Integer; playing: Boolean; fadetime: Float)
-// body_size: 78
-// callers (0): (none)
-// callees (2): FUN_008364d0, GetDMScriptRoot
-// ====================================================================== //
+// --- SetSndAmbientThreadSetPlayingFade  @006bb3dc  body=78  c=0/2 ---
+//   callees: FUN_008364d0, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetSndAmbientThreadSetPlayingFade(thread: Integer; playing: Boolean;
@@ -1214,14 +927,8 @@ void __stdcall SetSndAmbientThreadSetPlayingFade(int thread,bool playing,float f
 }
 
 
-// ====================================================================== //
-// addr:      006bb430
-// name:      SetSndAmbientThreadSetPlayingFade2
-// signature: DWS-native: procedure SetSndAmbientThreadSetPlayingFade2(thread: Integer; fadein: Float; const fadewith: String; fadeout: Float)
-// body_size: 156
-// callers (0): (none)
-// callees (4): FUN_007102a4, FUN_00836294, FUN_008364d0, GetDMScriptRoot
-// ====================================================================== //
+// --- SetSndAmbientThreadSetPlayingFade2  @006bb430  body=156  c=0/4 ---
+//   callees: FUN_007102a4, FUN_00836294, FUN_008364d0, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetSndAmbientThreadSetPlayingFade2(thread: Integer; fadein: Float; const
@@ -1260,14 +967,8 @@ SetSndAmbientThreadSetPlayingFade2(int thread,float fadein,char *fadewith,float 
 }
 
 
-// ====================================================================== //
-// addr:      006bb6d0
-// name:      SetSndAmbientThreadSoundDelay
-// signature: DWS-native: procedure SetSndAmbientThreadSoundDelay(value: Float; threadsound: Integer)
-// body_size: 22
-// callers (0): (none)
-// callees (1): FUN_00834b68
-// ====================================================================== //
+// --- SetSndAmbientThreadSoundDelay  @006bb6d0  body=22  c=0/1 ---
+//   callees: FUN_00834b68
 
 
 /* DWS-native: procedure SetSndAmbientThreadSoundDelay(value: Float; threadsound: Integer) */
@@ -1282,14 +983,8 @@ void __stdcall SetSndAmbientThreadSoundDelay(float value,int threadsound)
 }
 
 
-// ====================================================================== //
-// addr:      006bb6a0
-// name:      SetSndAmbientThreadSoundFrequency
-// signature: DWS-native: procedure SetSndAmbientThreadSoundFrequency(value: Integer; threadsound: Integer)
-// body_size: 22
-// callers (0): (none)
-// callees (1): FUN_00834bac
-// ====================================================================== //
+// --- SetSndAmbientThreadSoundFrequency  @006bb6a0  body=22  c=0/1 ---
+//   callees: FUN_00834bac
 
 
 /* DWS-native: procedure SetSndAmbientThreadSoundFrequency(value: Integer; threadsound: Integer) */
@@ -1304,14 +999,8 @@ void __stdcall SetSndAmbientThreadSoundFrequency(int value,int threadsound)
 }
 
 
-// ====================================================================== //
-// addr:      006bb668
-// name:      SetSndAmbientThreadSoundVolume
-// signature: DWS-native: procedure SetSndAmbientThreadSoundVolume(value: Float; threadsound: Integer)
-// body_size: 22
-// callers (0): (none)
-// callees (1): FUN_00834bfc
-// ====================================================================== //
+// --- SetSndAmbientThreadSoundVolume  @006bb668  body=22  c=0/1 ---
+//   callees: FUN_00834bfc
 
 
 /* DWS-native: procedure SetSndAmbientThreadSoundVolume(value: Float; threadsound: Integer) */
@@ -1326,14 +1015,8 @@ void __stdcall SetSndAmbientThreadSoundVolume(float value,int threadsound)
 }
 
 
-// ====================================================================== //
-// addr:      006bb708
-// name:      SetSndAmbientThreadUseRanges
-// signature: DWS-native: procedure SetSndAmbientThreadUseRanges(thread: Integer; use: Boolean)
-// body_size: 22
-// callers (0): (none)
-// callees (1): FUN_00836ac4
-// ====================================================================== //
+// --- SetSndAmbientThreadUseRanges  @006bb708  body=22  c=0/1 ---
+//   callees: FUN_00836ac4
 
 
 /* DWS-native: procedure SetSndAmbientThreadUseRanges(thread: Integer; use: Boolean) */
@@ -1348,14 +1031,8 @@ void __stdcall SetSndAmbientThreadUseRanges(int thread,bool use)
 }
 
 
-// ====================================================================== //
-// addr:      006bbc94
-// name:      SetSndSoundConeOutsideVolume
-// signature: DWS-native: procedure SetSndSoundConeOutsideVolume(value: Float; sound: Integer)
-// body_size: 25
-// callers (0): (none)
-// callees (1): FUN_0051530c
-// ====================================================================== //
+// --- SetSndSoundConeOutsideVolume  @006bbc94  body=25  c=0/1 ---
+//   callees: FUN_0051530c
 
 
 /* DWS-native: procedure SetSndSoundConeOutsideVolume(value: Float; sound: Integer) */
@@ -1373,14 +1050,8 @@ void __stdcall SetSndSoundConeOutsideVolume(float value,int sound)
 }
 
 
-// ====================================================================== //
-// addr:      006bb990
-// name:      SetSndSoundFadePlaying
-// signature: DWS-native: procedure SetSndSoundFadePlaying(fadein: Boolean; fadetime: Float; sound: Integer)
-// body_size: 46
-// callers (0): (none)
-// callees (1): FUN_00516b70
-// ====================================================================== //
+// --- SetSndSoundFadePlaying  @006bb990  body=46  c=0/1 ---
+//   callees: FUN_00516b70
 
 
 /* DWS-native: procedure SetSndSoundFadePlaying(fadein: Boolean; fadetime: Float; sound: Integer) */
@@ -1400,14 +1071,8 @@ void __stdcall SetSndSoundFadePlaying(bool fadein,float fadetime,int sound)
 }
 
 
-// ====================================================================== //
-// addr:      006bb8f8
-// name:      SetSndSoundFrequency
-// signature: DWS-native: procedure SetSndSoundFrequency(value: Integer; sound: Integer)
-// body_size: 25
-// callers (0): (none)
-// callees (1): FUN_005153d0
-// ====================================================================== //
+// --- SetSndSoundFrequency  @006bb8f8  body=25  c=0/1 ---
+//   callees: FUN_005153d0
 
 
 /* DWS-native: procedure SetSndSoundFrequency(value: Integer; sound: Integer) */
@@ -1422,14 +1087,7 @@ void __stdcall SetSndSoundFrequency(int value,int sound)
 }
 
 
-// ====================================================================== //
-// addr:      006bbabc
-// name:      SetSndSoundGroup
-// signature: DWS-native: procedure SetSndSoundGroup(value: Integer; sound: Integer)
-// body_size: 23
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SetSndSoundGroup  @006bbabc  body=23  c=0/0 ---
 
 
 /* DWS-native: procedure SetSndSoundGroup(value: Integer; sound: Integer) */
@@ -1444,14 +1102,8 @@ void __stdcall SetSndSoundGroup(int value,int sound)
 }
 
 
-// ====================================================================== //
-// addr:      006bbc14
-// name:      SetSndSoundInsideConeAngle
-// signature: DWS-native: procedure SetSndSoundInsideConeAngle(value: Float; sound: Integer)
-// body_size: 25
-// callers (0): (none)
-// callees (1): FUN_005152ac
-// ====================================================================== //
+// --- SetSndSoundInsideConeAngle  @006bbc14  body=25  c=0/1 ---
+//   callees: FUN_005152ac
 
 
 /* DWS-native: procedure SetSndSoundInsideConeAngle(value: Float; sound: Integer) */
@@ -1469,14 +1121,8 @@ void __stdcall SetSndSoundInsideConeAngle(float value,int sound)
 }
 
 
-// ====================================================================== //
-// addr:      006bbcd4
-// name:      SetSndSoundKillSndOutRad
-// signature: DWS-native: procedure SetSndSoundKillSndOutRad(value: Boolean; sound: Integer)
-// body_size: 25
-// callers (0): (none)
-// callees (1): FUN_00515e20
-// ====================================================================== //
+// --- SetSndSoundKillSndOutRad  @006bbcd4  body=25  c=0/1 ---
+//   callees: FUN_00515e20
 
 
 /* DWS-native: procedure SetSndSoundKillSndOutRad(value: Boolean; sound: Integer) */
@@ -1491,14 +1137,8 @@ void __stdcall SetSndSoundKillSndOutRad(bool value,int sound)
 }
 
 
-// ====================================================================== //
-// addr:      006bba3c
-// name:      SetSndSoundLoop
-// signature: DWS-native: procedure SetSndSoundLoop(value: Boolean; sound: Integer)
-// body_size: 48
-// callers (0): (none)
-// callees (1): FUN_005153bc
-// ====================================================================== //
+// --- SetSndSoundLoop  @006bba3c  body=48  c=0/1 ---
+//   callees: FUN_005153bc
 
 
 /* DWS-native: procedure SetSndSoundLoop(value: Boolean; sound: Integer) */
@@ -1518,14 +1158,8 @@ void __stdcall SetSndSoundLoop(bool value,int sound)
 }
 
 
-// ====================================================================== //
-// addr:      006bbbd4
-// name:      SetSndSoundMaxDist
-// signature: DWS-native: procedure SetSndSoundMaxDist(value: Float; sound: Integer)
-// body_size: 25
-// callers (0): (none)
-// callees (1): FUN_00515284
-// ====================================================================== //
+// --- SetSndSoundMaxDist  @006bbbd4  body=25  c=0/1 ---
+//   callees: FUN_00515284
 
 
 /* DWS-native: procedure SetSndSoundMaxDist(value: Float; sound: Integer) */
@@ -1543,14 +1177,8 @@ void __stdcall SetSndSoundMaxDist(float value,int sound)
 }
 
 
-// ====================================================================== //
-// addr:      006bbb08
-// name:      SetSndSoundMaxRadius
-// signature: DWS-native: procedure SetSndSoundMaxRadius(maxradius: Float; sound: Integer)
-// body_size: 25
-// callers (0): (none)
-// callees (1): FUN_0051541c
-// ====================================================================== //
+// --- SetSndSoundMaxRadius  @006bbb08  body=25  c=0/1 ---
+//   callees: FUN_0051541c
 
 
 /* DWS-native: procedure SetSndSoundMaxRadius(maxradius: Float; sound: Integer) */
@@ -1568,14 +1196,8 @@ void __stdcall SetSndSoundMaxRadius(float maxradius,int sound)
 }
 
 
-// ====================================================================== //
-// addr:      006bbb94
-// name:      SetSndSoundMinDist
-// signature: DWS-native: procedure SetSndSoundMinDist(value: Float; sound: Integer)
-// body_size: 25
-// callers (0): (none)
-// callees (1): FUN_0051525c
-// ====================================================================== //
+// --- SetSndSoundMinDist  @006bbb94  body=25  c=0/1 ---
+//   callees: FUN_0051525c
 
 
 /* DWS-native: procedure SetSndSoundMinDist(value: Float; sound: Integer) */
@@ -1593,14 +1215,8 @@ void __stdcall SetSndSoundMinDist(float value,int sound)
 }
 
 
-// ====================================================================== //
-// addr:      006bb7a4
-// name:      SetSndSoundMute
-// signature: DWS-native: procedure SetSndSoundMute(value: Boolean; sound: Integer)
-// body_size: 22
-// callers (0): (none)
-// callees (1): FUN_00516c54
-// ====================================================================== //
+// --- SetSndSoundMute  @006bb7a4  body=22  c=0/1 ---
+//   callees: FUN_00516c54
 
 
 /* DWS-native: procedure SetSndSoundMute(value: Boolean; sound: Integer) */
@@ -1615,14 +1231,8 @@ void __stdcall SetSndSoundMute(bool value,int sound)
 }
 
 
-// ====================================================================== //
-// addr:      006bbc54
-// name:      SetSndSoundOutsideConeAngle
-// signature: DWS-native: procedure SetSndSoundOutsideConeAngle(value: Float; sound: Integer)
-// body_size: 25
-// callers (0): (none)
-// callees (1): FUN_005152dc
-// ====================================================================== //
+// --- SetSndSoundOutsideConeAngle  @006bbc54  body=25  c=0/1 ---
+//   callees: FUN_005152dc
 
 
 /* DWS-native: procedure SetSndSoundOutsideConeAngle(value: Float; sound: Integer) */
@@ -1640,14 +1250,8 @@ void __stdcall SetSndSoundOutsideConeAngle(float value,int sound)
 }
 
 
-// ====================================================================== //
-// addr:      006bba0c
-// name:      SetSndSoundPause
-// signature: DWS-native: procedure SetSndSoundPause(value: Boolean; sound: Integer)
-// body_size: 22
-// callers (0): (none)
-// callees (1): FUN_00516c78
-// ====================================================================== //
+// --- SetSndSoundPause  @006bba0c  body=22  c=0/1 ---
+//   callees: FUN_00516c78
 
 
 /* DWS-native: procedure SetSndSoundPause(value: Boolean; sound: Integer) */
@@ -1662,14 +1266,8 @@ void __stdcall SetSndSoundPause(bool value,int sound)
 }
 
 
-// ====================================================================== //
-// addr:      006bb9c0
-// name:      SetSndSoundPlaying
-// signature: DWS-native: procedure SetSndSoundPlaying(value: Boolean; sound: Integer)
-// body_size: 26
-// callers (0): (none)
-// callees (1): FUN_00516b70
-// ====================================================================== //
+// --- SetSndSoundPlaying  @006bb9c0  body=26  c=0/1 ---
+//   callees: FUN_00516b70
 
 
 /* DWS-native: procedure SetSndSoundPlaying(value: Boolean; sound: Integer) */
@@ -1684,14 +1282,8 @@ void __stdcall SetSndSoundPlaying(bool value,int sound)
 }
 
 
-// ====================================================================== //
-// addr:      006bba88
-// name:      SetSndSoundPriority
-// signature: DWS-native: procedure SetSndSoundPriority(value: Integer; sound: Integer)
-// body_size: 25
-// callers (0): (none)
-// callees (1): FUN_0051521c
-// ====================================================================== //
+// --- SetSndSoundPriority  @006bba88  body=25  c=0/1 ---
+//   callees: FUN_0051521c
 
 
 /* DWS-native: procedure SetSndSoundPriority(value: Integer; sound: Integer) */
@@ -1706,14 +1298,8 @@ void __stdcall SetSndSoundPriority(int value,int sound)
 }
 
 
-// ====================================================================== //
-// addr:      006bbaec
-// name:      SetSndSoundRadius
-// signature: DWS-native: procedure SetSndSoundRadius(value: Float; sound: Integer)
-// body_size: 25
-// callers (0): (none)
-// callees (1): FUN_005153e4
-// ====================================================================== //
+// --- SetSndSoundRadius  @006bbaec  body=25  c=0/1 ---
+//   callees: FUN_005153e4
 
 
 /* DWS-native: procedure SetSndSoundRadius(value: Float; sound: Integer) */
@@ -1731,14 +1317,8 @@ void __stdcall SetSndSoundRadius(float value,int sound)
 }
 
 
-// ====================================================================== //
-// addr:      006bbb24
-// name:      SetSndSoundRadiuses
-// signature: DWS-native: procedure SetSndSoundRadiuses(rmaxvolume: Float; radius: Float; sound: Integer)
-// body_size: 38
-// callers (0): (none)
-// callees (2): FUN_005153e4, FUN_0051541c
-// ====================================================================== //
+// --- SetSndSoundRadiuses  @006bbb24  body=38  c=0/2 ---
+//   callees: FUN_005153e4, FUN_0051541c
 
 
 /* DWS-native: procedure SetSndSoundRadiuses(rmaxvolume: Float; radius: Float; sound: Integer) */
@@ -1759,14 +1339,8 @@ void __stdcall SetSndSoundRadiuses(float rmaxvolume,float radius,int sound)
 }
 
 
-// ====================================================================== //
-// addr:      006bbd08
-// name:      SetSndSoundRandomOffset
-// signature: DWS-native: procedure SetSndSoundRandomOffset(value: Integer; sound: Integer)
-// body_size: 25
-// callers (0): (none)
-// callees (1): FUN_00515e24
-// ====================================================================== //
+// --- SetSndSoundRandomOffset  @006bbd08  body=25  c=0/1 ---
+//   callees: FUN_00515e24
 
 
 /* DWS-native: procedure SetSndSoundRandomOffset(value: Integer; sound: Integer) */
@@ -1781,14 +1355,8 @@ void __stdcall SetSndSoundRandomOffset(int value,int sound)
 }
 
 
-// ====================================================================== //
-// addr:      006bb92c
-// name:      SetSndSoundSourceName
-// signature: DWS-native: procedure SetSndSoundSourceName(const value: String; sound: Integer)
-// body_size: 53
-// callers (0): (none)
-// callees (2): FUN_005151e8, FUN_00515390
-// ====================================================================== //
+// --- SetSndSoundSourceName  @006bb92c  body=53  c=0/2 ---
+//   callees: FUN_005151e8, FUN_00515390
 
 
 /* DWS-native: procedure SetSndSoundSourceName(const value: String; sound: Integer) */
@@ -1809,14 +1377,8 @@ void __stdcall SetSndSoundSourceName(char *value,int sound)
 }
 
 
-// ====================================================================== //
-// addr:      006bb8b8
-// name:      SetSndSoundVolume
-// signature: DWS-native: procedure SetSndSoundVolume(value: Float; sound: Integer)
-// body_size: 25
-// callers (0): (none)
-// callees (1): FUN_00515230
-// ====================================================================== //
+// --- SetSndSoundVolume  @006bb8b8  body=25  c=0/1 ---
+//   callees: FUN_00515230
 
 
 /* DWS-native: procedure SetSndSoundVolume(value: Float; sound: Integer) */
@@ -1834,14 +1396,8 @@ void __stdcall SetSndSoundVolume(float value,int sound)
 }
 
 
-// ====================================================================== //
-// addr:      006bb324
-// name:      SndGetOrCreateAmbientThread
-// signature: DWS-native: function SndGetOrCreateAmbientThread(const name: String): Integer
-// body_size: 71
-// callers (0): (none)
-// callees (4): FUN_007102a4, FUN_008360e0, FUN_00836294, GetDMScriptRoot
-// ====================================================================== //
+// --- SndGetOrCreateAmbientThread  @006bb324  body=71  c=0/4 ---
+//   callees: FUN_007102a4, FUN_008360e0, FUN_00836294, GetDMScriptRoot
 
 
 /* DWS-native: function SndGetOrCreateAmbientThread(const name: String): Integer */
@@ -1870,14 +1426,8 @@ int __stdcall SndGetOrCreateAmbientThread(char *name)
 }
 
 
-// ====================================================================== //
-// addr:      006bb7d0
-// name:      SndGetOrCreateSound
-// signature: DWS-native: function SndGetOrCreateSound(emittertag: Integer; const libraryname: String; owner: Integer): Integer
-// body_size: 129
-// callers (0): (none)
-// callees (6): FUN_0040470c, FUN_005149b0, FUN_005151e8, FUN_0051535c, FUN_00862030, GetDMScriptRoot
-// ====================================================================== //
+// --- SndGetOrCreateSound  @006bb7d0  body=129  c=0/6 ---
+//   callees: FUN_0040470c, FUN_005149b0, FUN_005151e8, FUN_0051535c, FUN_00862030, GetDMScriptRoot
 
 
 /* DWS-native: function SndGetOrCreateSound(emittertag: Integer; const libraryname: String; owner:
@@ -1912,14 +1462,8 @@ int __stdcall SndGetOrCreateSound(int emittertag,char *libraryname,int owner)
 }
 
 
-// ====================================================================== //
-// addr:      006bb854
-// name:      SndRemoveSound
-// signature: DWS-native: function SndRemoveSound(emittertag: Integer; owner: Integer): Integer
-// body_size: 98
-// callers (0): (none)
-// callees (4): FUN_00404574, FUN_004c4ab0, FUN_004cc3e4, FUN_004cc8bc
-// ====================================================================== //
+// --- SndRemoveSound  @006bb854  body=98  c=0/4 ---
+//   callees: FUN_00404574, FUN_004c4ab0, FUN_004cc3e4, FUN_004cc8bc
 
 
 /* DWS-native: function SndRemoveSound(emittertag: Integer; owner: Integer): Integer */

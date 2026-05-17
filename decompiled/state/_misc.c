@@ -4,30 +4,24 @@
 // =============================================================== //
 //
 // Table of contents:
-//   GetStateOwnerStateMachineHandle                              @ 006c52b4  body=39, callers=0
-//   SetStateOnCameraDistance                                     @ 0067b768  body=33, callers=0
-//   SetStateOnCameraRotate                                       @ 0067b744  body=33, callers=0
-//   StateDirectExecuteByHnd                                      @ 006c4dd0  body=54, callers=0
-//   StateDirectExecuteTagByHnd                                   @ 006c4e08  body=57, callers=0
-//   StateExecuteByHnd                                            @ 006c4d5c  body=54, callers=0
-//   StateExecuteTagByHnd                                         @ 006c4d94  body=57, callers=0
-//   StateGetArgDataByInd                                         @ 006c51c4  body=106, callers=0
-//   StateGetArgIndByKey                                          @ 006c5030  body=39, callers=0
-//   StateGetArgInfoByInd                                         @ 006c50e8  body=218, callers=0
-//   StateGetArgKeyByInd                                          @ 006c5058  body=141, callers=0
-//   StateGetArgsCount                                            @ 006c500c  body=33, callers=0
-//   StateSetArgDataByInd                                         @ 006c5230  body=129, callers=0
+//   GetStateOwnerStateMachineHandle                              @ 006c52b4  body=39, c=0/3
+//   SetStateOnCameraDistance                                     @ 0067b768  body=33, c=0/3
+//   SetStateOnCameraRotate                                       @ 0067b744  body=33, c=0/3
+//   StateDirectExecuteByHnd                                      @ 006c4dd0  body=54, c=0/3
+//   StateDirectExecuteTagByHnd                                   @ 006c4e08  body=57, c=0/3
+//   StateExecuteByHnd                                            @ 006c4d5c  body=54, c=0/3
+//   StateExecuteTagByHnd                                         @ 006c4d94  body=57, c=0/3
+//   StateGetArgDataByInd                                         @ 006c51c4  body=106, c=0/5
+//   StateGetArgIndByKey                                          @ 006c5030  body=39, c=0/3
+//   StateGetArgInfoByInd                                         @ 006c50e8  body=218, c=0/7
+//   StateGetArgKeyByInd                                          @ 006c5058  body=141, c=0/7
+//   StateGetArgsCount                                            @ 006c500c  body=33, c=0/3
+//   StateSetArgDataByInd                                         @ 006c5230  body=129, c=0/7
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      006c52b4
-// name:      GetStateOwnerStateMachineHandle
-// signature: DWS-native: function GetStateOwnerStateMachineHandle(const statehnd: Integer): Integer
-// body_size: 39
-// callers (0): (none)
-// callees (3): FUN_00706048, FUN_008647a0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetStateOwnerStateMachineHandle  @006c52b4  body=39  c=0/3 ---
+//   callees: FUN_00706048, FUN_008647a0, GetDMScriptRoot
 
 
 /* DWS-native: function GetStateOwnerStateMachineHandle(const statehnd: Integer): Integer */
@@ -50,14 +44,8 @@ int __stdcall GetStateOwnerStateMachineHandle(int statehnd)
 }
 
 
-// ====================================================================== //
-// addr:      0067b768
-// name:      SetStateOnCameraDistance
-// signature: DWS-native: procedure SetStateOnCameraDistance(const state: String)
-// body_size: 33
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- SetStateOnCameraDistance  @0067b768  body=33  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetStateOnCameraDistance(const state: String) */
@@ -74,14 +62,8 @@ void __stdcall SetStateOnCameraDistance(char *state)
 }
 
 
-// ====================================================================== //
-// addr:      0067b744
-// name:      SetStateOnCameraRotate
-// signature: DWS-native: procedure SetStateOnCameraRotate(const state: String)
-// body_size: 33
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- SetStateOnCameraRotate  @0067b744  body=33  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetStateOnCameraRotate(const state: String) */
@@ -98,14 +80,8 @@ void __stdcall SetStateOnCameraRotate(char *state)
 }
 
 
-// ====================================================================== //
-// addr:      006c4dd0
-// name:      StateDirectExecuteByHnd
-// signature: DWS-native: procedure StateDirectExecuteByHnd(const smhnd, statehnd: Integer)
-// body_size: 54
-// callers (0): (none)
-// callees (3): FUN_00706000, FUN_00706048, GetDMScriptRoot
-// ====================================================================== //
+// --- StateDirectExecuteByHnd  @006c4dd0  body=54  c=0/3 ---
+//   callees: FUN_00706000, FUN_00706048, GetDMScriptRoot
 
 
 /* DWS-native: procedure StateDirectExecuteByHnd(const smhnd, statehnd: Integer) */
@@ -130,14 +106,8 @@ void __stdcall StateDirectExecuteByHnd(int smhnd,int statehnd)
 }
 
 
-// ====================================================================== //
-// addr:      006c4e08
-// name:      StateDirectExecuteTagByHnd
-// signature: DWS-native: procedure StateDirectExecuteTagByHnd(const smhnd, statehnd, taghandle: Integer)
-// body_size: 57
-// callers (0): (none)
-// callees (3): FUN_00706000, FUN_00706048, GetDMScriptRoot
-// ====================================================================== //
+// --- StateDirectExecuteTagByHnd  @006c4e08  body=57  c=0/3 ---
+//   callees: FUN_00706000, FUN_00706048, GetDMScriptRoot
 
 
 /* DWS-native: procedure StateDirectExecuteTagByHnd(const smhnd, statehnd, taghandle: Integer) */
@@ -162,14 +132,8 @@ void __stdcall StateDirectExecuteTagByHnd(int smhnd,int statehnd,int taghandle)
 }
 
 
-// ====================================================================== //
-// addr:      006c4d5c
-// name:      StateExecuteByHnd
-// signature: DWS-native: procedure StateExecuteByHnd(const smhnd, statehnd: Integer)
-// body_size: 54
-// callers (0): (none)
-// callees (3): FUN_00706000, FUN_00706048, GetDMScriptRoot
-// ====================================================================== //
+// --- StateExecuteByHnd  @006c4d5c  body=54  c=0/3 ---
+//   callees: FUN_00706000, FUN_00706048, GetDMScriptRoot
 
 
 /* DWS-native: procedure StateExecuteByHnd(const smhnd, statehnd: Integer) */
@@ -194,14 +158,8 @@ void __stdcall StateExecuteByHnd(int smhnd,int statehnd)
 }
 
 
-// ====================================================================== //
-// addr:      006c4d94
-// name:      StateExecuteTagByHnd
-// signature: DWS-native: procedure StateExecuteTagByHnd(const smhnd, statehnd, taghandle: Integer)
-// body_size: 57
-// callers (0): (none)
-// callees (3): FUN_00706000, FUN_00706048, GetDMScriptRoot
-// ====================================================================== //
+// --- StateExecuteTagByHnd  @006c4d94  body=57  c=0/3 ---
+//   callees: FUN_00706000, FUN_00706048, GetDMScriptRoot
 
 
 /* DWS-native: procedure StateExecuteTagByHnd(const smhnd, statehnd, taghandle: Integer) */
@@ -226,14 +184,8 @@ void __stdcall StateExecuteTagByHnd(int smhnd,int statehnd,int taghandle)
 }
 
 
-// ====================================================================== //
-// addr:      006c51c4
-// name:      StateGetArgDataByInd
-// signature: DWS-native: function StateGetArgDataByInd(const smhnd, statehnd, argind: Integer): Pointer
-// body_size: 106
-// callers (0): (none)
-// callees (5): FUN_004aa618, FUN_00706000, FUN_00706048, FUN_00866b98, GetDMScriptRoot
-// ====================================================================== //
+// --- StateGetArgDataByInd  @006c51c4  body=106  c=0/5 ---
+//   callees: FUN_004aa618, FUN_00706000, FUN_00706048, FUN_00866b98, GetDMScriptRoot
 
 
 /* DWS-native: function StateGetArgDataByInd(const smhnd, statehnd, argind: Integer): Pointer */
@@ -267,14 +219,8 @@ undefined * __stdcall StateGetArgDataByInd(int smhnd,int statehnd,int argind)
 }
 
 
-// ====================================================================== //
-// addr:      006c5030
-// name:      StateGetArgIndByKey
-// signature: DWS-native: function StateGetArgIndByKey(const statehnd: Integer; const key: String; const size: Integer): Integer
-// body_size: 39
-// callers (0): (none)
-// callees (3): FUN_00706048, FUN_008651f4, GetDMScriptRoot
-// ====================================================================== //
+// --- StateGetArgIndByKey  @006c5030  body=39  c=0/3 ---
+//   callees: FUN_00706048, FUN_008651f4, GetDMScriptRoot
 
 
 /* DWS-native: function StateGetArgIndByKey(const statehnd: Integer; const key: String; const size:
@@ -298,14 +244,8 @@ int __stdcall StateGetArgIndByKey(int statehnd,char *key,int size)
 }
 
 
-// ====================================================================== //
-// addr:      006c50e8
-// name:      StateGetArgInfoByInd
-// signature: DWS-native: procedure StateGetArgInfoByInd(const statehnd, argind: Integer; var key: String; var size: Integer; var typ: String; var enbl: Boolean)
-// body_size: 218
-// callers (0): (none)
-// callees (7): FUN_00405400, FUN_00405454, FUN_004aa618, FUN_00706048, FUN_008647a0, FUN_00866d3c, GetDMScriptRoot
-// ====================================================================== //
+// --- StateGetArgInfoByInd  @006c50e8  body=218  c=0/7 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_004aa618, FUN_00706048, FUN_008647a0, FUN_00866d3c, GetDMScriptRoot
 
 
 /* DWS-native: procedure StateGetArgInfoByInd(const statehnd, argind: Integer; var key: String; var
@@ -349,14 +289,8 @@ StateGetArgInfoByInd(int statehnd,int argind,char **key,int *size,char **typ,boo
 }
 
 
-// ====================================================================== //
-// addr:      006c5058
-// name:      StateGetArgKeyByInd
-// signature: DWS-native: function StateGetArgKeyByInd(const statehnd, argind: Integer): String
-// body_size: 141
-// callers (0): (none)
-// callees (7): FUN_00405400, FUN_00405454, FUN_004aa618, FUN_00706048, FUN_008647a0, FUN_00866d3c, GetDMScriptRoot
-// ====================================================================== //
+// --- StateGetArgKeyByInd  @006c5058  body=141  c=0/7 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_004aa618, FUN_00706048, FUN_008647a0, FUN_00866d3c, GetDMScriptRoot
 
 
 /* DWS-native: function StateGetArgKeyByInd(const statehnd, argind: Integer): String */
@@ -391,14 +325,8 @@ char * __stdcall StateGetArgKeyByInd(int statehnd,int argind)
 }
 
 
-// ====================================================================== //
-// addr:      006c500c
-// name:      StateGetArgsCount
-// signature: DWS-native: function StateGetArgsCount(const statehnd: Integer): Integer
-// body_size: 33
-// callers (0): (none)
-// callees (3): FUN_00706048, FUN_008650d0, GetDMScriptRoot
-// ====================================================================== //
+// --- StateGetArgsCount  @006c500c  body=33  c=0/3 ---
+//   callees: FUN_00706048, FUN_008650d0, GetDMScriptRoot
 
 
 /* DWS-native: function StateGetArgsCount(const statehnd: Integer): Integer */
@@ -421,14 +349,8 @@ int __stdcall StateGetArgsCount(int statehnd)
 }
 
 
-// ====================================================================== //
-// addr:      006c5230
-// name:      StateSetArgDataByInd
-// signature: DWS-native: procedure StateSetArgDataByInd(const smhnd, statehnd, argind: Integer; data: Pointer)
-// body_size: 129
-// callers (0): (none)
-// callees (7): FUN_00403104, FUN_004aa618, FUN_00706000, FUN_00706048, FUN_00866bb4, FUN_00866d3c, GetDMScriptRoot
-// ====================================================================== //
+// --- StateSetArgDataByInd  @006c5230  body=129  c=0/7 ---
+//   callees: FUN_00403104, FUN_004aa618, FUN_00706000, FUN_00706048, FUN_00866bb4, FUN_00866d3c, GetDMScriptRoot
 
 
 /* DWS-native: procedure StateSetArgDataByInd(const smhnd, statehnd, argind: Integer; data: Pointer)

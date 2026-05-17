@@ -4,110 +4,104 @@
 // =============================================================== //
 //
 // Table of contents:
-//   AddPlayerEnemyPlayerByHandle                                 @ 006981d0  body=54, callers=0
-//   AddPlayerFriendPlayerByHandle                                @ 00698208  body=54, callers=0
-//   CreatePlayerFirst                                            @ 00694ae0  body=87, callers=0
-//   CreatePlayerInsert                                           @ 00694b38  body=94, callers=0
-//   DeletePlayerByHandle                                         @ 00698188  body=70, callers=0
-//   DeletePlayerEnemyPlayerByHandle                              @ 00698240  body=54, callers=0
-//   DeletePlayerFriendPlayerByHandle                             @ 00698278  body=54, callers=0
-//   GetPlayerArmiesCalcNeededByHandle                            @ 00697458  body=52, callers=0
-//   GetPlayerArmiesCountByHandle                                 @ 00696624  body=52, callers=0
-//   GetPlayerBoolValueByHandle                                   @ 006942f4  body=39, callers=0
-//   GetPlayerBoolValueIndByHandle                                @ 00694450  body=39, callers=0
-//   GetPlayerControlMode                                         @ 006944fc  body=77, callers=0
-//   GetPlayerControlModeByHandle                                 @ 00694590  body=54, callers=0
-//   GetPlayerControlModeByIndex                                  @ 006948d4  body=75, callers=0
-//   GetPlayerControlModeIntByHandle                              @ 006945f8  body=32, callers=0
-//   GetPlayerCountOfEnemyPlayers                                 @ 00694ea0  body=38, callers=0
-//   GetPlayerCountOfEnemyPlayersByHandle                         @ 00694ec8  body=51, callers=0
-//   GetPlayerCountOfFriendPlayersByHandle                        @ 00694fb4  body=33, callers=0
-//   GetPlayerCountOfGameObjects                                  @ 00694758  body=56, callers=0
-//   GetPlayerCountOfGroupsByHandle                               @ 00699d60  body=54, callers=0
-//   GetPlayerCountOfGroupsByName                                 @ 00699cec  body=102, callers=0
-//   GetPlayerCubeRandomValue                                     @ 00696258  body=57, callers=0
-//   GetPlayerCurrentPlHandle                                     @ 00697330  body=28, callers=0
-//   GetPlayerEnabled                                             @ 00694108  body=56, callers=0
-//   GetPlayerEnemyArmyDistanceToPointByHandle                    @ 0069862c  body=57, callers=0
-//   GetPlayerFirstCubeByHandle                                   @ 006961f8  body=47, callers=0
-//   GetPlayerFloatValueByHandle                                  @ 006942c0  body=49, callers=0
-//   GetPlayerFloatValueIndByHandle                               @ 006943f4  body=51, callers=0
-//   GetPlayerGRHandleInArmyByHandle                              @ 00696690  body=84, callers=0
-//   GetPlayerGlobalAfterLoadStateName                            @ 0069a144  body=52, callers=0
-//   GetPlayerGlobalBeforeSaveStateName                           @ 0069a0b4  body=52, callers=0
-//   GetPlayerGrHandle                                            @ 006973d4  body=36, callers=0
-//   GetPlayerGrHandleByHandle                                    @ 006973f8  body=48, callers=0
-//   GetPlayerGroupsAfterLoadStateName                            @ 0069a264  body=52, callers=0
-//   GetPlayerGroupsBeforeSaveStateName                           @ 0069a1d4  body=52, callers=0
-//   GetPlayerGroupsCountInArmyByHandle                           @ 00696658  body=55, callers=0
-//   GetPlayerHandleByIndex                                       @ 006948a0  body=49, callers=0
-//   GetPlayerHandleByName                                        @ 0069503c  body=25, callers=0
-//   GetPlayerHandleInterfaceIO                                   @ 00694a08  body=35, callers=0
-//   GetPlayerIndexByHandle                                       @ 006962fc  body=38, callers=0
-//   GetPlayerIndexInterfaceIO                                    @ 00694a2c  body=41, callers=0
-//   GetPlayerIntValueByHandle                                    @ 00694270  body=39, callers=0
-//   GetPlayerIntValueIndByHandle                                 @ 006943a4  body=39, callers=0
-//   GetPlayerNameByControlMode                                   @ 00694944  body=126, callers=0
-//   GetPlayerNameByHandle                                        @ 006962c8  body=50, callers=0
-//   GetPlayerNameByIndex                                         @ 00694814  body=75, callers=0
-//   GetPlayerNameInterfaceIO                                     @ 006949c4  body=68, callers=0
-//   GetPlayerRaceIndexByHandle                                   @ 0069834c  body=36, callers=0
-//   GetPlayerRaceNameByHandle                                    @ 006982f0  body=55, callers=0
-//   GetPlayerRaceTagByHandle                                     @ 00698328  body=34, callers=0
-//   GetPlayerSecondCubeByHandle                                  @ 00696228  body=47, callers=0
-//   GetPlayerStateMachineHandle                                  @ 006c5324  body=31, callers=0
-//   GetPlayerStatic                                              @ 00694178  body=54, callers=0
-//   GetPlayerValueByHandle                                       @ 00694210  body=53, callers=0
-//   GetPlayerValueIndByHandle                                    @ 0069436c  body=55, callers=0
-//   IsPlayerByHandle                                             @ 0060de24  body=25, callers=0
-//   PlayerAddArmyByHandle                                        @ 006976a8  body=78, callers=0
-//   PlayerAddGroupToArmyByHandle                                 @ 006976f8  body=142, callers=0
-//   PlayerCalcGroupsInArmiesByHandle                             @ 00696324  body=48, callers=0
-//   PlayerCalcRectangleInArmyByHandle                            @ 00696388  body=55, callers=0
-//   PlayerCalcRectangleInArmyExtByHandle                         @ 006963f8  body=57, callers=0
-//   PlayerCalcRectanglesInArmiesByHandle                         @ 00696354  body=52, callers=0
-//   PlayerCalcRectanglesInArmiesExtByHandle                      @ 006963c0  body=54, callers=0
-//   PlayerCastCubes2d6ByHandle                                   @ 006961cc  body=43, callers=0
-//   PlayerExecuteStateByHandle                                   @ 006944a0  body=80, callers=0
-//   PlayerGetArmySegmentDistanceByHandle                         @ 006993a8  body=147, callers=0
-//   PlayerMoveToPlayerByHandle                                   @ 00698668  body=251, callers=0
-//   PlayerRemoveArmyByHandle                                     @ 00697660  body=71, callers=0
-//   PlayerRemoveGroupFromArmyByHandle                            @ 006966e4  body=86, callers=0
-//   PlayerSaveCurrentArmiesRectanglesByHandle                    @ 00697428  body=48, callers=0
-//   PlayerSwitchToByHandle                                       @ 006ac904  body=32, callers=0
-//   SetPlayerBoolValueByHandle                                   @ 0069431c  body=38, callers=0
-//   SetPlayerBoolValueIndByHandle                                @ 00694478  body=38, callers=0
-//   SetPlayerControlMode                                         @ 0069454c  body=68, callers=0
-//   SetPlayerControlModeByHandle                                 @ 006945c8  body=45, callers=0
-//   SetPlayerControlModeIntByHandle                              @ 00694618  body=32, callers=0
-//   SetPlayerEnabled                                             @ 00694140  body=53, callers=0
-//   SetPlayerFloatValueByHandle                                  @ 00694298  body=38, callers=0
-//   SetPlayerFloatValueIndByHandle                               @ 00694428  body=38, callers=0
-//   SetPlayerGlobalAfterLoadStateName                            @ 0069a178  body=78, callers=0
-//   SetPlayerGlobalBeforeSaveStateName                           @ 0069a0e8  body=78, callers=0
-//   SetPlayerGroupsAfterLoadStateName                            @ 0069a298  body=78, callers=0
-//   SetPlayerGroupsBeforeSaveStateName                           @ 0069a208  body=78, callers=0
-//   SetPlayerHandleInterfaceIO                                   @ 00694a58  body=46, callers=0
-//   SetPlayerIntValueByHandle                                    @ 00694248  body=38, callers=0
-//   SetPlayerIntValueIndByHandle                                 @ 006943cc  body=38, callers=0
-//   SetPlayerNameByIndex                                         @ 00694860  body=62, callers=0
-//   SetPlayerRaceIndexByHandle                                   @ 006983f8  body=101, callers=0
-//   SetPlayerRaceNameByHandle                                    @ 00698370  body=67, callers=0
-//   SetPlayerRaceTagByHandle                                     @ 006983b4  body=67, callers=0
-//   SetPlayerStatic                                              @ 006941b0  body=53, callers=0
-//   SetPlayerValueByHandle                                       @ 006941e8  body=38, callers=0
-//   SetPlayerValueIndByHandle                                    @ 00694344  body=38, callers=0
+//   AddPlayerEnemyPlayerByHandle                                 @ 006981d0  body=54, c=0/3
+//   AddPlayerFriendPlayerByHandle                                @ 00698208  body=54, c=0/3
+//   CreatePlayerFirst                                            @ 00694ae0  body=87, c=0/8
+//   CreatePlayerInsert                                           @ 00694b38  body=94, c=0/8
+//   DeletePlayerByHandle                                         @ 00698188  body=70, c=0/5
+//   DeletePlayerEnemyPlayerByHandle                              @ 00698240  body=54, c=0/3
+//   DeletePlayerFriendPlayerByHandle                             @ 00698278  body=54, c=0/3
+//   GetPlayerArmiesCalcNeededByHandle                            @ 00697458  body=52, c=0/3
+//   GetPlayerArmiesCountByHandle                                 @ 00696624  body=52, c=0/3
+//   GetPlayerBoolValueByHandle                                   @ 006942f4  body=39, c=0/3
+//   GetPlayerBoolValueIndByHandle                                @ 00694450  body=39, c=0/3
+//   GetPlayerControlMode                                         @ 006944fc  body=77, c=0/4
+//   GetPlayerControlModeByHandle                                 @ 00694590  body=54, c=0/3
+//   GetPlayerControlModeByIndex                                  @ 006948d4  body=75, c=0/5
+//   GetPlayerControlModeIntByHandle                              @ 006945f8  body=32, c=0/2
+//   GetPlayerCountOfEnemyPlayers                                 @ 00694ea0  body=38, c=0/4
+//   GetPlayerCountOfEnemyPlayersByHandle                         @ 00694ec8  body=51, c=0/4
+//   GetPlayerCountOfFriendPlayersByHandle                        @ 00694fb4  body=33, c=0/3
+//   GetPlayerCountOfGameObjects                                  @ 00694758  body=56, c=0/4
+//   GetPlayerCountOfGroupsByHandle                               @ 00699d60  body=54, c=0/4
+//   GetPlayerCountOfGroupsByName                                 @ 00699cec  body=102, c=0/6
+//   GetPlayerCubeRandomValue                                     @ 00696258  body=57, c=0/4
+//   GetPlayerCurrentPlHandle                                     @ 00697330  body=28, c=0/3
+//   GetPlayerEnabled                                             @ 00694108  body=56, c=0/4
+//   GetPlayerEnemyArmyDistanceToPointByHandle                    @ 0069862c  body=57, c=0/3
+//   GetPlayerFirstCubeByHandle                                   @ 006961f8  body=47, c=0/3
+//   GetPlayerFloatValueByHandle                                  @ 006942c0  body=49, c=0/3
+//   GetPlayerFloatValueIndByHandle                               @ 006943f4  body=51, c=0/3
+//   GetPlayerGRHandleInArmyByHandle                              @ 00696690  body=84, c=0/4
+//   GetPlayerGlobalAfterLoadStateName                            @ 0069a144  body=52, c=0/4
+//   GetPlayerGlobalBeforeSaveStateName                           @ 0069a0b4  body=52, c=0/4
+//   GetPlayerGrHandle                                            @ 006973d4  body=36, c=0/3
+//   GetPlayerGrHandleByHandle                                    @ 006973f8  body=48, c=0/4
+//   GetPlayerGroupsAfterLoadStateName                            @ 0069a264  body=52, c=0/4
+//   GetPlayerGroupsBeforeSaveStateName                           @ 0069a1d4  body=52, c=0/4
+//   GetPlayerGroupsCountInArmyByHandle                           @ 00696658  body=55, c=0/3
+//   GetPlayerHandleByIndex                                       @ 006948a0  body=49, c=0/3
+//   GetPlayerHandleByName                                        @ 0069503c  body=25, c=0/3
+//   GetPlayerHandleInterfaceIO                                   @ 00694a08  body=35, c=0/1
+//   GetPlayerIndexByHandle                                       @ 006962fc  body=38, c=0/3
+//   GetPlayerIndexInterfaceIO                                    @ 00694a2c  body=41, c=0/2
+//   GetPlayerIntValueByHandle                                    @ 00694270  body=39, c=0/3
+//   GetPlayerIntValueIndByHandle                                 @ 006943a4  body=39, c=0/3
+//   GetPlayerNameByControlMode                                   @ 00694944  body=126, c=0/7
+//   GetPlayerNameByHandle                                        @ 006962c8  body=50, c=0/4
+//   GetPlayerNameByIndex                                         @ 00694814  body=75, c=0/5
+//   GetPlayerNameInterfaceIO                                     @ 006949c4  body=68, c=0/3
+//   GetPlayerRaceIndexByHandle                                   @ 0069834c  body=36, c=0/3
+//   GetPlayerRaceNameByHandle                                    @ 006982f0  body=55, c=0/4
+//   GetPlayerRaceTagByHandle                                     @ 00698328  body=34, c=0/2
+//   GetPlayerSecondCubeByHandle                                  @ 00696228  body=47, c=0/3
+//   GetPlayerStateMachineHandle                                  @ 006c5324  body=31, c=0/2
+//   GetPlayerStatic                                              @ 00694178  body=54, c=0/3
+//   GetPlayerValueByHandle                                       @ 00694210  body=53, c=0/4
+//   GetPlayerValueIndByHandle                                    @ 0069436c  body=55, c=0/4
+//   IsPlayerByHandle                                             @ 0060de24  body=25, c=0/2
+//   PlayerAddArmyByHandle                                        @ 006976a8  body=78, c=0/4
+//   PlayerAddGroupToArmyByHandle                                 @ 006976f8  body=142, c=0/6
+//   PlayerCalcGroupsInArmiesByHandle                             @ 00696324  body=48, c=0/4
+//   PlayerCalcRectangleInArmyByHandle                            @ 00696388  body=55, c=0/3
+//   PlayerCalcRectangleInArmyExtByHandle                         @ 006963f8  body=57, c=0/3
+//   PlayerCalcRectanglesInArmiesByHandle                         @ 00696354  body=52, c=0/3
+//   PlayerCalcRectanglesInArmiesExtByHandle                      @ 006963c0  body=54, c=0/3
+//   PlayerCastCubes2d6ByHandle                                   @ 006961cc  body=43, c=0/4
+//   PlayerExecuteStateByHandle                                   @ 006944a0  body=80, c=0/5
+//   PlayerGetArmySegmentDistanceByHandle                         @ 006993a8  body=147, c=0/7
+//   PlayerMoveToPlayerByHandle                                   @ 00698668  body=251, c=0/10
+//   PlayerRemoveArmyByHandle                                     @ 00697660  body=71, c=0/4
+//   PlayerRemoveGroupFromArmyByHandle                            @ 006966e4  body=86, c=0/4
+//   PlayerSaveCurrentArmiesRectanglesByHandle                    @ 00697428  body=48, c=0/3
+//   PlayerSwitchToByHandle                                       @ 006ac904  body=32, c=0/3
+//   SetPlayerBoolValueByHandle                                   @ 0069431c  body=38, c=0/3
+//   SetPlayerBoolValueIndByHandle                                @ 00694478  body=38, c=0/3
+//   SetPlayerControlMode                                         @ 0069454c  body=68, c=0/5
+//   SetPlayerControlModeByHandle                                 @ 006945c8  body=45, c=0/4
+//   SetPlayerControlModeIntByHandle                              @ 00694618  body=32, c=0/3
+//   SetPlayerEnabled                                             @ 00694140  body=53, c=0/3
+//   SetPlayerFloatValueByHandle                                  @ 00694298  body=38, c=0/3
+//   SetPlayerFloatValueIndByHandle                               @ 00694428  body=38, c=0/3
+//   SetPlayerGlobalAfterLoadStateName                            @ 0069a178  body=78, c=0/5
+//   SetPlayerGlobalBeforeSaveStateName                           @ 0069a0e8  body=78, c=0/5
+//   SetPlayerGroupsAfterLoadStateName                            @ 0069a298  body=78, c=0/5
+//   SetPlayerGroupsBeforeSaveStateName                           @ 0069a208  body=78, c=0/5
+//   SetPlayerHandleInterfaceIO                                   @ 00694a58  body=46, c=0/3
+//   SetPlayerIntValueByHandle                                    @ 00694248  body=38, c=0/3
+//   SetPlayerIntValueIndByHandle                                 @ 006943cc  body=38, c=0/3
+//   SetPlayerNameByIndex                                         @ 00694860  body=62, c=0/4
+//   SetPlayerRaceIndexByHandle                                   @ 006983f8  body=101, c=0/6
+//   SetPlayerRaceNameByHandle                                    @ 00698370  body=67, c=0/5
+//   SetPlayerRaceTagByHandle                                     @ 006983b4  body=67, c=0/5
+//   SetPlayerStatic                                              @ 006941b0  body=53, c=0/3
+//   SetPlayerValueByHandle                                       @ 006941e8  body=38, c=0/3
+//   SetPlayerValueIndByHandle                                    @ 00694344  body=38, c=0/3
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      006981d0
-// name:      AddPlayerEnemyPlayerByHandle
-// signature: DWS-native: procedure AddPlayerEnemyPlayerByHandle(plhandle, enemyplhandle: Integer)
-// body_size: 54
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_0078eba4, GetDMScriptRoot
-// ====================================================================== //
+// --- AddPlayerEnemyPlayerByHandle  @006981d0  body=54  c=0/3 ---
+//   callees: FUN_00706180, FUN_0078eba4, GetDMScriptRoot
 
 
 /* DWS-native: procedure AddPlayerEnemyPlayerByHandle(plhandle, enemyplhandle: Integer) */
@@ -130,14 +124,8 @@ void __stdcall AddPlayerEnemyPlayerByHandle(int plhandle,int enemyplhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00698208
-// name:      AddPlayerFriendPlayerByHandle
-// signature: DWS-native: procedure AddPlayerFriendPlayerByHandle(plhandle, friendplhandle: Integer)
-// body_size: 54
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_0078eb44, GetDMScriptRoot
-// ====================================================================== //
+// --- AddPlayerFriendPlayerByHandle  @00698208  body=54  c=0/3 ---
+//   callees: FUN_00706180, FUN_0078eb44, GetDMScriptRoot
 
 
 /* DWS-native: procedure AddPlayerFriendPlayerByHandle(plhandle, friendplhandle: Integer) */
@@ -160,14 +148,8 @@ void __stdcall AddPlayerFriendPlayerByHandle(int plhandle,int friendplhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00694ae0
-// name:      CreatePlayerFirst
-// signature: DWS-native: function CreatePlayerFirst(const playername, racename, controlmode: String): Integer
-// body_size: 87
-// callers (0): (none)
-// callees (8): FUN_00405454, FUN_00572df0, FUN_00710068, FUN_0078e320, FUN_0078e444, FUN_0078fe5c, FUN_00846de4, GetDMScriptRoot
-// ====================================================================== //
+// --- CreatePlayerFirst  @00694ae0  body=87  c=0/8 ---
+//   callees: FUN_00405454, FUN_00572df0, FUN_00710068, FUN_0078e320, FUN_0078e444, FUN_0078fe5c, FUN_00846de4, GetDMScriptRoot
 
 
 /* DWS-native: function CreatePlayerFirst(const playername, racename, controlmode: String): Integer
@@ -193,14 +175,8 @@ int __stdcall CreatePlayerFirst(char *playername,char *racename,char *controlmod
 }
 
 
-// ====================================================================== //
-// addr:      00694b38
-// name:      CreatePlayerInsert
-// signature: DWS-native: function CreatePlayerInsert(const playername, racename, controlmode: String; const index: Integer): Integer
-// body_size: 94
-// callers (0): (none)
-// callees (8): FUN_00405454, FUN_00572df0, FUN_00710068, FUN_0078e320, FUN_0078e444, FUN_0078fe84, FUN_00846de4, GetDMScriptRoot
-// ====================================================================== //
+// --- CreatePlayerInsert  @00694b38  body=94  c=0/8 ---
+//   callees: FUN_00405454, FUN_00572df0, FUN_00710068, FUN_0078e320, FUN_0078e444, FUN_0078fe84, FUN_00846de4, GetDMScriptRoot
 
 
 /* DWS-native: function CreatePlayerInsert(const playername, racename, controlmode: String; const
@@ -228,14 +204,8 @@ int __stdcall CreatePlayerInsert(char *playername,char *racename,char *controlmo
 }
 
 
-// ====================================================================== //
-// addr:      00698188
-// name:      DeletePlayerByHandle
-// signature: DWS-native: procedure DeletePlayerByHandle(plhandle: Integer)
-// body_size: 70
-// callers (0): (none)
-// callees (5): FUN_005d8460, FUN_00706180, FUN_007101f0, FUN_0078ff98, GetDMScriptRoot
-// ====================================================================== //
+// --- DeletePlayerByHandle  @00698188  body=70  c=0/5 ---
+//   callees: FUN_005d8460, FUN_00706180, FUN_007101f0, FUN_0078ff98, GetDMScriptRoot
 
 
 /* DWS-native: procedure DeletePlayerByHandle(plhandle: Integer) */
@@ -260,14 +230,8 @@ void __stdcall DeletePlayerByHandle(int plhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00698240
-// name:      DeletePlayerEnemyPlayerByHandle
-// signature: DWS-native: procedure DeletePlayerEnemyPlayerByHandle(plhandle, enemyplhandle: Integer)
-// body_size: 54
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_0078ebc4, GetDMScriptRoot
-// ====================================================================== //
+// --- DeletePlayerEnemyPlayerByHandle  @00698240  body=54  c=0/3 ---
+//   callees: FUN_00706180, FUN_0078ebc4, GetDMScriptRoot
 
 
 /* DWS-native: procedure DeletePlayerEnemyPlayerByHandle(plhandle, enemyplhandle: Integer) */
@@ -290,14 +254,8 @@ void __stdcall DeletePlayerEnemyPlayerByHandle(int plhandle,int enemyplhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00698278
-// name:      DeletePlayerFriendPlayerByHandle
-// signature: DWS-native: procedure DeletePlayerFriendPlayerByHandle(plhandle, friendplhandle: Integer)
-// body_size: 54
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_0078eb64, GetDMScriptRoot
-// ====================================================================== //
+// --- DeletePlayerFriendPlayerByHandle  @00698278  body=54  c=0/3 ---
+//   callees: FUN_00706180, FUN_0078eb64, GetDMScriptRoot
 
 
 /* DWS-native: procedure DeletePlayerFriendPlayerByHandle(plhandle, friendplhandle: Integer) */
@@ -320,14 +278,8 @@ void __stdcall DeletePlayerFriendPlayerByHandle(int plhandle,int friendplhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00697458
-// name:      GetPlayerArmiesCalcNeededByHandle
-// signature: DWS-native: function GetPlayerArmiesCalcNeededByHandle(plhandle: Integer; enemyarmies: Boolean): Boolean
-// body_size: 52
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_0078d808, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerArmiesCalcNeededByHandle  @00697458  body=52  c=0/3 ---
+//   callees: FUN_00706180, FUN_0078d808, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerArmiesCalcNeededByHandle(plhandle: Integer; enemyarmies: Boolean):
@@ -355,14 +307,8 @@ bool __stdcall GetPlayerArmiesCalcNeededByHandle(int plhandle,bool enemyarmies)
 }
 
 
-// ====================================================================== //
-// addr:      00696624
-// name:      GetPlayerArmiesCountByHandle
-// signature: DWS-native: function GetPlayerArmiesCountByHandle(plhandle: Integer; enemyarmies: Boolean): Integer
-// body_size: 52
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_0078a374, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerArmiesCountByHandle  @00696624  body=52  c=0/3 ---
+//   callees: FUN_00706180, FUN_0078a374, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerArmiesCountByHandle(plhandle: Integer; enemyarmies: Boolean):
@@ -389,14 +335,8 @@ int __stdcall GetPlayerArmiesCountByHandle(int plhandle,bool enemyarmies)
 }
 
 
-// ====================================================================== //
-// addr:      006942f4
-// name:      GetPlayerBoolValueByHandle
-// signature: DWS-native: function GetPlayerBoolValueByHandle(plhandle: Integer; const key: String): Boolean
-// body_size: 39
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_0086414c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerBoolValueByHandle  @006942f4  body=39  c=0/3 ---
+//   callees: FUN_00706180, FUN_0086414c, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerBoolValueByHandle(plhandle: Integer; const key: String): Boolean */
@@ -420,14 +360,8 @@ bool __stdcall GetPlayerBoolValueByHandle(int plhandle,char *key)
 }
 
 
-// ====================================================================== //
-// addr:      00694450
-// name:      GetPlayerBoolValueIndByHandle
-// signature: DWS-native: function GetPlayerBoolValueIndByHandle(plhandle: Integer; index: Integer): Boolean
-// body_size: 39
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_008643a8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerBoolValueIndByHandle  @00694450  body=39  c=0/3 ---
+//   callees: FUN_00706180, FUN_008643a8, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerBoolValueIndByHandle(plhandle: Integer; index: Integer): Boolean */
@@ -451,14 +385,8 @@ bool __stdcall GetPlayerBoolValueIndByHandle(int plhandle,int index)
 }
 
 
-// ====================================================================== //
-// addr:      006944fc
-// name:      GetPlayerControlMode
-// signature: DWS-native: function GetPlayerControlMode(const playername: String): String
-// body_size: 77
-// callers (0): (none)
-// callees (4): FUN_0078f90c, FUN_00846dc4, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- GetPlayerControlMode  @006944fc  body=77  c=0/4 ---
+//   callees: FUN_0078f90c, FUN_00846dc4, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: function GetPlayerControlMode(const playername: String): String */
@@ -491,14 +419,8 @@ char * __stdcall GetPlayerControlMode(char *playername)
 }
 
 
-// ====================================================================== //
-// addr:      00694590
-// name:      GetPlayerControlModeByHandle
-// signature: DWS-native: function GetPlayerControlModeByHandle(plhandle: Integer): String
-// body_size: 54
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_00846dc4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerControlModeByHandle  @00694590  body=54  c=0/3 ---
+//   callees: FUN_00706180, FUN_00846dc4, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerControlModeByHandle(plhandle: Integer): String */
@@ -523,14 +445,8 @@ char * __stdcall GetPlayerControlModeByHandle(int plhandle)
 }
 
 
-// ====================================================================== //
-// addr:      006948d4
-// name:      GetPlayerControlModeByIndex
-// signature: DWS-native: function GetPlayerControlModeByIndex(playerindex: Integer): String
-// body_size: 75
-// callers (0): (none)
-// callees (5): FUN_00405400, FUN_0078f8e4, FUN_00846dc4, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- GetPlayerControlModeByIndex  @006948d4  body=75  c=0/5 ---
+//   callees: FUN_00405400, FUN_0078f8e4, FUN_00846dc4, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: function GetPlayerControlModeByIndex(playerindex: Integer): String */
@@ -563,14 +479,8 @@ char * __stdcall GetPlayerControlModeByIndex(int playerindex)
 }
 
 
-// ====================================================================== //
-// addr:      006945f8
-// name:      GetPlayerControlModeIntByHandle
-// signature: DWS-native: function GetPlayerControlModeIntByHandle(plhandle: Integer): Integer
-// body_size: 32
-// callers (0): (none)
-// callees (2): FUN_00706180, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerControlModeIntByHandle  @006945f8  body=32  c=0/2 ---
+//   callees: FUN_00706180, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerControlModeIntByHandle(plhandle: Integer): Integer */
@@ -594,14 +504,8 @@ int __stdcall GetPlayerControlModeIntByHandle(int plhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00694ea0
-// name:      GetPlayerCountOfEnemyPlayers
-// signature: DWS-native: function GetPlayerCountOfEnemyPlayers(const playername: String): Integer
-// body_size: 38
-// callers (0): (none)
-// callees (4): FUN_0078ebd0, FUN_0078f90c, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- GetPlayerCountOfEnemyPlayers  @00694ea0  body=38  c=0/4 ---
+//   callees: FUN_0078ebd0, FUN_0078f90c, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: function GetPlayerCountOfEnemyPlayers(const playername: String): Integer */
@@ -625,14 +529,8 @@ int __stdcall GetPlayerCountOfEnemyPlayers(char *playername)
 }
 
 
-// ====================================================================== //
-// addr:      00694ec8
-// name:      GetPlayerCountOfEnemyPlayersByHandle
-// signature: DWS-native: function GetPlayerCountOfEnemyPlayersByHandle(playerhandle: Integer): Integer
-// body_size: 51
-// callers (0): (none)
-// callees (4): FUN_00706180, FUN_0078ebd0, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- GetPlayerCountOfEnemyPlayersByHandle  @00694ec8  body=51  c=0/4 ---
+//   callees: FUN_00706180, FUN_0078ebd0, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: function GetPlayerCountOfEnemyPlayersByHandle(playerhandle: Integer): Integer */
@@ -658,14 +556,8 @@ int __stdcall GetPlayerCountOfEnemyPlayersByHandle(int playerhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00694fb4
-// name:      GetPlayerCountOfFriendPlayersByHandle
-// signature: DWS-native: function GetPlayerCountOfFriendPlayersByHandle(playerhandle: Integer): Integer
-// body_size: 33
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_0078eb70, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerCountOfFriendPlayersByHandle  @00694fb4  body=33  c=0/3 ---
+//   callees: FUN_00706180, FUN_0078eb70, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerCountOfFriendPlayersByHandle(playerhandle: Integer): Integer */
@@ -688,14 +580,8 @@ int __stdcall GetPlayerCountOfFriendPlayersByHandle(int playerhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00694758
-// name:      GetPlayerCountOfGameObjects
-// signature: DWS-native: function GetPlayerCountOfGameObjects(const playername: String): Integer
-// body_size: 56
-// callers (0): (none)
-// callees (4): FUN_0078edec, FUN_0078f90c, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- GetPlayerCountOfGameObjects  @00694758  body=56  c=0/4 ---
+//   callees: FUN_0078edec, FUN_0078f90c, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: function GetPlayerCountOfGameObjects(const playername: String): Integer */
@@ -726,14 +612,8 @@ int __stdcall GetPlayerCountOfGameObjects(char *playername)
 }
 
 
-// ====================================================================== //
-// addr:      00699d60
-// name:      GetPlayerCountOfGroupsByHandle
-// signature: DWS-native: function GetPlayerCountOfGroupsByHandle(plhandle: Integer): Integer
-// body_size: 54
-// callers (0): (none)
-// callees (4): FUN_00425ddc, FUN_00706180, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- GetPlayerCountOfGroupsByHandle  @00699d60  body=54  c=0/4 ---
+//   callees: FUN_00425ddc, FUN_00706180, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: function GetPlayerCountOfGroupsByHandle(plhandle: Integer): Integer */
@@ -763,14 +643,8 @@ int __stdcall GetPlayerCountOfGroupsByHandle(int plhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00699cec
-// name:      GetPlayerCountOfGroupsByName
-// signature: DWS-native: function GetPlayerCountOfGroupsByName(plname: String): Integer
-// body_size: 102
-// callers (0): (none)
-// callees (6): FUN_00405400, FUN_004058b0, FUN_00425ddc, FUN_0078f90c, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- GetPlayerCountOfGroupsByName  @00699cec  body=102  c=0/6 ---
+//   callees: FUN_00405400, FUN_004058b0, FUN_00425ddc, FUN_0078f90c, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: function GetPlayerCountOfGroupsByName(plname: String): Integer */
@@ -811,14 +685,8 @@ int __stdcall GetPlayerCountOfGroupsByName(char *plname)
 }
 
 
-// ====================================================================== //
-// addr:      00696258
-// name:      GetPlayerCubeRandomValue
-// signature: DWS-native: function GetPlayerCubeRandomValue(playerhandle: Integer): Float
-// body_size: 57
-// callers (0): (none)
-// callees (4): FUN_00706180, FUN_0078e2bc, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- GetPlayerCubeRandomValue  @00696258  body=57  c=0/4 ---
+//   callees: FUN_00706180, FUN_0078e2bc, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: function GetPlayerCubeRandomValue(playerhandle: Integer): Float */
@@ -845,14 +713,8 @@ float __stdcall GetPlayerCubeRandomValue(int playerhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00697330
-// name:      GetPlayerCurrentPlHandle
-// signature: DWS-native: function GetPlayerCurrentPlHandle(): Integer
-// body_size: 28
-// callers (0): (none)
-// callees (3): FUN_00705d38, FUN_00705d90, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerCurrentPlHandle  @00697330  body=28  c=0/3 ---
+//   callees: FUN_00705d38, FUN_00705d90, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerCurrentPlHandle(): Integer */
@@ -874,14 +736,8 @@ int __stdcall GetPlayerCurrentPlHandle(void)
 }
 
 
-// ====================================================================== //
-// addr:      00694108
-// name:      GetPlayerEnabled
-// signature: DWS-native: function GetPlayerEnabled(const playername: String): Boolean
-// body_size: 56
-// callers (0): (none)
-// callees (4): FUN_0078e2f8, FUN_0078f90c, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- GetPlayerEnabled  @00694108  body=56  c=0/4 ---
+//   callees: FUN_0078e2f8, FUN_0078f90c, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: function GetPlayerEnabled(const playername: String): Boolean */
@@ -913,14 +769,8 @@ bool __stdcall GetPlayerEnabled(char *playername)
 }
 
 
-// ====================================================================== //
-// addr:      0069862c
-// name:      GetPlayerEnemyArmyDistanceToPointByHandle
-// signature: DWS-native: function GetPlayerEnemyArmyDistanceToPointByHandle(plhandle: Integer; armyindex: Integer; px, pz: Float): Float
-// body_size: 57
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_0078c510, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerEnemyArmyDistanceToPointByHandle  @0069862c  body=57  c=0/3 ---
+//   callees: FUN_00706180, FUN_0078c510, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerEnemyArmyDistanceToPointByHandle(plhandle: Integer; armyindex:
@@ -946,14 +796,8 @@ GetPlayerEnemyArmyDistanceToPointByHandle(int plhandle,int armyindex,float px,fl
 }
 
 
-// ====================================================================== //
-// addr:      006961f8
-// name:      GetPlayerFirstCubeByHandle
-// signature: DWS-native: function GetPlayerFirstCubeByHandle(playerhandle: Integer): Integer
-// body_size: 47
-// callers (0): (none)
-// callees (3): FUN_00706180, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- GetPlayerFirstCubeByHandle  @006961f8  body=47  c=0/3 ---
+//   callees: FUN_00706180, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: function GetPlayerFirstCubeByHandle(playerhandle: Integer): Integer */
@@ -979,14 +823,8 @@ int __stdcall GetPlayerFirstCubeByHandle(int playerhandle)
 }
 
 
-// ====================================================================== //
-// addr:      006942c0
-// name:      GetPlayerFloatValueByHandle
-// signature: DWS-native: function GetPlayerFloatValueByHandle(plhandle: Integer; const key: String): Float
-// body_size: 49
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_00863fdc, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerFloatValueByHandle  @006942c0  body=49  c=0/3 ---
+//   callees: FUN_00706180, FUN_00863fdc, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerFloatValueByHandle(plhandle: Integer; const key: String): Float */
@@ -1008,14 +846,8 @@ float __stdcall GetPlayerFloatValueByHandle(int plhandle,char *key)
 }
 
 
-// ====================================================================== //
-// addr:      006943f4
-// name:      GetPlayerFloatValueIndByHandle
-// signature: DWS-native: function GetPlayerFloatValueIndByHandle(plhandle: Integer; index: Integer): Float
-// body_size: 51
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_00864238, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerFloatValueIndByHandle  @006943f4  body=51  c=0/3 ---
+//   callees: FUN_00706180, FUN_00864238, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerFloatValueIndByHandle(plhandle: Integer; index: Integer): Float */
@@ -1039,14 +871,8 @@ float __stdcall GetPlayerFloatValueIndByHandle(int plhandle,int index)
 }
 
 
-// ====================================================================== //
-// addr:      00696690
-// name:      GetPlayerGRHandleInArmyByHandle
-// signature: DWS-native: function GetPlayerGRHandleInArmyByHandle(plhandle: Integer; armyindex: Integer; groupindex: Integer; enemyarmy: Boolean): Integer
-// body_size: 84
-// callers (0): (none)
-// callees (4): FUN_00706180, FUN_0078a3f4, FUN_007b03c0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerGRHandleInArmyByHandle  @00696690  body=84  c=0/4 ---
+//   callees: FUN_00706180, FUN_0078a3f4, FUN_007b03c0, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerGRHandleInArmyByHandle(plhandle: Integer; armyindex: Integer;
@@ -1076,14 +902,8 @@ GetPlayerGRHandleInArmyByHandle(int plhandle,int armyindex,int groupindex,bool e
 }
 
 
-// ====================================================================== //
-// addr:      0069a144
-// name:      GetPlayerGlobalAfterLoadStateName
-// signature: DWS-native: function GetPlayerGlobalAfterLoadStateName(plhnd: Integer): String
-// body_size: 52
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_00405454, FUN_00706180, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerGlobalAfterLoadStateName  @0069a144  body=52  c=0/4 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_00706180, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerGlobalAfterLoadStateName(plhnd: Integer): String */
@@ -1108,14 +928,8 @@ char * __stdcall GetPlayerGlobalAfterLoadStateName(int plhnd)
 }
 
 
-// ====================================================================== //
-// addr:      0069a0b4
-// name:      GetPlayerGlobalBeforeSaveStateName
-// signature: DWS-native: function GetPlayerGlobalBeforeSaveStateName(plhnd: Integer): String
-// body_size: 52
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_00405454, FUN_00706180, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerGlobalBeforeSaveStateName  @0069a0b4  body=52  c=0/4 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_00706180, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerGlobalBeforeSaveStateName(plhnd: Integer): String */
@@ -1140,14 +954,8 @@ char * __stdcall GetPlayerGlobalBeforeSaveStateName(int plhnd)
 }
 
 
-// ====================================================================== //
-// addr:      006973d4
-// name:      GetPlayerGrHandle
-// signature: DWS-native: function GetPlayerGrHandle(const playername: String; const groupname: String): Integer
-// body_size: 36
-// callers (0): (none)
-// callees (3): FUN_00705ea4, FUN_007b03c0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerGrHandle  @006973d4  body=36  c=0/3 ---
+//   callees: FUN_00705ea4, FUN_007b03c0, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerGrHandle(const playername: String; const groupname: String):
@@ -1171,14 +979,8 @@ int __stdcall GetPlayerGrHandle(char *playername,char *groupname)
 }
 
 
-// ====================================================================== //
-// addr:      006973f8
-// name:      GetPlayerGrHandleByHandle
-// signature: DWS-native: function GetPlayerGrHandleByHandle(const playerhandle: Integer; const groupname: String): Integer
-// body_size: 48
-// callers (0): (none)
-// callees (4): FUN_00706180, FUN_007b03c0, FUN_007c0104, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerGrHandleByHandle  @006973f8  body=48  c=0/4 ---
+//   callees: FUN_00706180, FUN_007b03c0, FUN_007c0104, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerGrHandleByHandle(const playerhandle: Integer; const groupname:
@@ -1203,14 +1005,8 @@ int __stdcall GetPlayerGrHandleByHandle(int playerhandle,char *groupname)
 }
 
 
-// ====================================================================== //
-// addr:      0069a264
-// name:      GetPlayerGroupsAfterLoadStateName
-// signature: DWS-native: function GetPlayerGroupsAfterLoadStateName(plhnd: Integer): String
-// body_size: 52
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_00405454, FUN_00706180, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerGroupsAfterLoadStateName  @0069a264  body=52  c=0/4 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_00706180, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerGroupsAfterLoadStateName(plhnd: Integer): String */
@@ -1235,14 +1031,8 @@ char * __stdcall GetPlayerGroupsAfterLoadStateName(int plhnd)
 }
 
 
-// ====================================================================== //
-// addr:      0069a1d4
-// name:      GetPlayerGroupsBeforeSaveStateName
-// signature: DWS-native: function GetPlayerGroupsBeforeSaveStateName(plhnd: Integer): String
-// body_size: 52
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_00405454, FUN_00706180, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerGroupsBeforeSaveStateName  @0069a1d4  body=52  c=0/4 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_00706180, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerGroupsBeforeSaveStateName(plhnd: Integer): String */
@@ -1267,14 +1057,8 @@ char * __stdcall GetPlayerGroupsBeforeSaveStateName(int plhnd)
 }
 
 
-// ====================================================================== //
-// addr:      00696658
-// name:      GetPlayerGroupsCountInArmyByHandle
-// signature: DWS-native: function GetPlayerGroupsCountInArmyByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean): Integer
-// body_size: 55
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_0078a3c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerGroupsCountInArmyByHandle  @00696658  body=55  c=0/3 ---
+//   callees: FUN_00706180, FUN_0078a3c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerGroupsCountInArmyByHandle(plhandle: Integer; armyindex: Integer;
@@ -1301,14 +1085,8 @@ int __stdcall GetPlayerGroupsCountInArmyByHandle(int plhandle,int armyindex,bool
 }
 
 
-// ====================================================================== //
-// addr:      006948a0
-// name:      GetPlayerHandleByIndex
-// signature: DWS-native: function GetPlayerHandleByIndex(playerindex: Integer): Integer
-// body_size: 49
-// callers (0): (none)
-// callees (3): FUN_0078f8e4, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- GetPlayerHandleByIndex  @006948a0  body=49  c=0/3 ---
+//   callees: FUN_0078f8e4, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: function GetPlayerHandleByIndex(playerindex: Integer): Integer */
@@ -1336,14 +1114,8 @@ int __stdcall GetPlayerHandleByIndex(int playerindex)
 }
 
 
-// ====================================================================== //
-// addr:      0069503c
-// name:      GetPlayerHandleByName
-// signature: DWS-native: function GetPlayerHandleByName(const playername: String): Integer
-// body_size: 25
-// callers (0): (none)
-// callees (3): FUN_0078f90c, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- GetPlayerHandleByName  @0069503c  body=25  c=0/3 ---
+//   callees: FUN_0078f90c, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: function GetPlayerHandleByName(const playername: String): Integer */
@@ -1361,14 +1133,8 @@ int __stdcall GetPlayerHandleByName(char *playername)
 }
 
 
-// ====================================================================== //
-// addr:      00694a08
-// name:      GetPlayerHandleInterfaceIO
-// signature: DWS-native: function GetPlayerHandleInterfaceIO(): Integer
-// body_size: 35
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerHandleInterfaceIO  @00694a08  body=35  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerHandleInterfaceIO(): Integer */
@@ -1387,14 +1153,8 @@ int __stdcall GetPlayerHandleInterfaceIO(void)
 }
 
 
-// ====================================================================== //
-// addr:      006962fc
-// name:      GetPlayerIndexByHandle
-// signature: DWS-native: function GetPlayerIndexByHandle(plhandle: Integer): Integer
-// body_size: 38
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_0078e2b0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerIndexByHandle  @006962fc  body=38  c=0/3 ---
+//   callees: FUN_00706180, FUN_0078e2b0, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerIndexByHandle(plhandle: Integer): Integer */
@@ -1416,14 +1176,8 @@ int __stdcall GetPlayerIndexByHandle(int plhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00694a2c
-// name:      GetPlayerIndexInterfaceIO
-// signature: DWS-native: function GetPlayerIndexInterfaceIO(): Integer
-// body_size: 41
-// callers (0): (none)
-// callees (2): FUN_0078e2b0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerIndexInterfaceIO  @00694a2c  body=41  c=0/2 ---
+//   callees: FUN_0078e2b0, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerIndexInterfaceIO(): Integer */
@@ -1443,14 +1197,8 @@ int __stdcall GetPlayerIndexInterfaceIO(void)
 }
 
 
-// ====================================================================== //
-// addr:      00694270
-// name:      GetPlayerIntValueByHandle
-// signature: DWS-native: function GetPlayerIntValueByHandle(plhandle: Integer; const key: String): Integer
-// body_size: 39
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_0086409c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerIntValueByHandle  @00694270  body=39  c=0/3 ---
+//   callees: FUN_00706180, FUN_0086409c, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerIntValueByHandle(plhandle: Integer; const key: String): Integer */
@@ -1473,14 +1221,8 @@ int __stdcall GetPlayerIntValueByHandle(int plhandle,char *key)
 }
 
 
-// ====================================================================== //
-// addr:      006943a4
-// name:      GetPlayerIntValueIndByHandle
-// signature: DWS-native: function GetPlayerIntValueIndByHandle(plhandle: Integer; index: Integer): Integer
-// body_size: 39
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_008642f8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerIntValueIndByHandle  @006943a4  body=39  c=0/3 ---
+//   callees: FUN_00706180, FUN_008642f8, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerIntValueIndByHandle(plhandle: Integer; index: Integer): Integer */
@@ -1503,14 +1245,8 @@ int __stdcall GetPlayerIntValueIndByHandle(int plhandle,int index)
 }
 
 
-// ====================================================================== //
-// addr:      00694944
-// name:      GetPlayerNameByControlMode
-// signature: DWS-native: function GetPlayerNameByControlMode(const controlmode: String): String
-// body_size: 126
-// callers (0): (none)
-// callees (7): FUN_00405400, FUN_00405454, FUN_0078f8e4, FUN_0078fff4, FUN_00846de4, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- GetPlayerNameByControlMode  @00694944  body=126  c=0/7 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_0078f8e4, FUN_0078fff4, FUN_00846de4, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: function GetPlayerNameByControlMode(const controlmode: String): String */
@@ -1557,14 +1293,8 @@ char * __stdcall GetPlayerNameByControlMode(char *controlmode)
 }
 
 
-// ====================================================================== //
-// addr:      006962c8
-// name:      GetPlayerNameByHandle
-// signature: DWS-native: function GetPlayerNameByHandle(plhandle: Integer): String
-// body_size: 50
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_00405454, FUN_00706180, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerNameByHandle  @006962c8  body=50  c=0/4 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_00706180, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerNameByHandle(plhandle: Integer): String */
@@ -1588,14 +1318,8 @@ char * __stdcall GetPlayerNameByHandle(int plhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00694814
-// name:      GetPlayerNameByIndex
-// signature: DWS-native: function GetPlayerNameByIndex(playerindex: Integer): String
-// body_size: 75
-// callers (0): (none)
-// callees (5): FUN_00405400, FUN_00405454, FUN_0078f8e4, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- GetPlayerNameByIndex  @00694814  body=75  c=0/5 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_0078f8e4, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: function GetPlayerNameByIndex(playerindex: Integer): String */
@@ -1628,14 +1352,8 @@ char * __stdcall GetPlayerNameByIndex(int playerindex)
 }
 
 
-// ====================================================================== //
-// addr:      006949c4
-// name:      GetPlayerNameInterfaceIO
-// signature: DWS-native: function GetPlayerNameInterfaceIO(): String
-// body_size: 68
-// callers (0): (none)
-// callees (3): FUN_00405400, FUN_00405454, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerNameInterfaceIO  @006949c4  body=68  c=0/3 ---
+//   callees: FUN_00405400, FUN_00405454, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerNameInterfaceIO(): String */
@@ -1662,14 +1380,8 @@ char * __stdcall GetPlayerNameInterfaceIO(void)
 }
 
 
-// ====================================================================== //
-// addr:      0069834c
-// name:      GetPlayerRaceIndexByHandle
-// signature: DWS-native: function GetPlayerRaceIndexByHandle(plhnd: Integer): Integer
-// body_size: 36
-// callers (0): (none)
-// callees (3): FUN_00425a7c, FUN_00706180, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerRaceIndexByHandle  @0069834c  body=36  c=0/3 ---
+//   callees: FUN_00425a7c, FUN_00706180, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerRaceIndexByHandle(plhnd: Integer): Integer */
@@ -1692,14 +1404,8 @@ int __stdcall GetPlayerRaceIndexByHandle(int plhnd)
 }
 
 
-// ====================================================================== //
-// addr:      006982f0
-// name:      GetPlayerRaceNameByHandle
-// signature: DWS-native: function GetPlayerRaceNameByHandle(plhandle: Integer): String
-// body_size: 55
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_00405454, FUN_00706180, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerRaceNameByHandle  @006982f0  body=55  c=0/4 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_00706180, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerRaceNameByHandle(plhandle: Integer): String */
@@ -1724,14 +1430,8 @@ char * __stdcall GetPlayerRaceNameByHandle(int plhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00698328
-// name:      GetPlayerRaceTagByHandle
-// signature: DWS-native: function GetPlayerRaceTagByHandle(plhandle: Integer): Integer
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_00706180, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerRaceTagByHandle  @00698328  body=34  c=0/2 ---
+//   callees: FUN_00706180, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerRaceTagByHandle(plhandle: Integer): Integer */
@@ -1754,14 +1454,8 @@ int __stdcall GetPlayerRaceTagByHandle(int plhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00696228
-// name:      GetPlayerSecondCubeByHandle
-// signature: DWS-native: function GetPlayerSecondCubeByHandle(playerhandle: Integer): Integer
-// body_size: 47
-// callers (0): (none)
-// callees (3): FUN_00706180, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- GetPlayerSecondCubeByHandle  @00696228  body=47  c=0/3 ---
+//   callees: FUN_00706180, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: function GetPlayerSecondCubeByHandle(playerhandle: Integer): Integer */
@@ -1787,14 +1481,8 @@ int __stdcall GetPlayerSecondCubeByHandle(int playerhandle)
 }
 
 
-// ====================================================================== //
-// addr:      006c5324
-// name:      GetPlayerStateMachineHandle
-// signature: DWS-native: function GetPlayerStateMachineHandle(const plhnd: Integer): Integer
-// body_size: 31
-// callers (0): (none)
-// callees (2): FUN_00706180, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerStateMachineHandle  @006c5324  body=31  c=0/2 ---
+//   callees: FUN_00706180, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerStateMachineHandle(const plhnd: Integer): Integer */
@@ -1817,14 +1505,8 @@ int __stdcall GetPlayerStateMachineHandle(int plhnd)
 }
 
 
-// ====================================================================== //
-// addr:      00694178
-// name:      GetPlayerStatic
-// signature: DWS-native: function GetPlayerStatic(const playername: String): Boolean
-// body_size: 54
-// callers (0): (none)
-// callees (3): FUN_0078f90c, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- GetPlayerStatic  @00694178  body=54  c=0/3 ---
+//   callees: FUN_0078f90c, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: function GetPlayerStatic(const playername: String): Boolean */
@@ -1856,14 +1538,8 @@ bool __stdcall GetPlayerStatic(char *playername)
 }
 
 
-// ====================================================================== //
-// addr:      00694210
-// name:      GetPlayerValueByHandle
-// signature: DWS-native: function GetPlayerValueByHandle(plhandle: Integer; const key: String): String
-// body_size: 53
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_00706180, FUN_00863fb4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerValueByHandle  @00694210  body=53  c=0/4 ---
+//   callees: FUN_00405400, FUN_00706180, FUN_00863fb4, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerValueByHandle(plhandle: Integer; const key: String): String */
@@ -1886,14 +1562,8 @@ char * __stdcall GetPlayerValueByHandle(int plhandle,char *key)
 }
 
 
-// ====================================================================== //
-// addr:      0069436c
-// name:      GetPlayerValueIndByHandle
-// signature: DWS-native: function GetPlayerValueIndByHandle(plhandle: Integer; index: Integer): String
-// body_size: 55
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_00706180, FUN_00864210, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerValueIndByHandle  @0069436c  body=55  c=0/4 ---
+//   callees: FUN_00405400, FUN_00706180, FUN_00864210, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerValueIndByHandle(plhandle: Integer; index: Integer): String */
@@ -1918,14 +1588,8 @@ char * __stdcall GetPlayerValueIndByHandle(int plhandle,int index)
 }
 
 
-// ====================================================================== //
-// addr:      0060de24
-// name:      IsPlayerByHandle
-// signature: DWS-native: function IsPlayerByHandle(plhandle: Integer): Boolean
-// body_size: 25
-// callers (0): (none)
-// callees (2): FUN_00706180, GetDMScriptRoot
-// ====================================================================== //
+// --- IsPlayerByHandle  @0060de24  body=25  c=0/2 ---
+//   callees: FUN_00706180, GetDMScriptRoot
 
 
 /* DWS-native: function IsPlayerByHandle(plhandle: Integer): Boolean */
@@ -1942,14 +1606,8 @@ bool __stdcall IsPlayerByHandle(int plhandle)
 }
 
 
-// ====================================================================== //
-// addr:      006976a8
-// name:      PlayerAddArmyByHandle
-// signature: DWS-native: function PlayerAddArmyByHandle(plhandle: Integer; enemyarmy: Boolean): integer
-// body_size: 78
-// callers (0): (none)
-// callees (4): FUN_00706180, FUN_0078a27c, FUN_0078a374, GetDMScriptRoot
-// ====================================================================== //
+// --- PlayerAddArmyByHandle  @006976a8  body=78  c=0/4 ---
+//   callees: FUN_00706180, FUN_0078a27c, FUN_0078a374, GetDMScriptRoot
 
 
 /* DWS-native: function PlayerAddArmyByHandle(plhandle: Integer; enemyarmy: Boolean): integer */
@@ -1979,14 +1637,8 @@ int __stdcall PlayerAddArmyByHandle(int plhandle,bool enemyarmy)
 }
 
 
-// ====================================================================== //
-// addr:      006976f8
-// name:      PlayerAddGroupToArmyByHandle
-// signature: DWS-native: function PlayerAddGroupToArmyByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; grouphandle: integer): integer
-// body_size: 142
-// callers (0): (none)
-// callees (6): FUN_007060d8, FUN_00706180, FUN_0078a03c, FUN_0089dd90, FUN_0089df38, GetDMScriptRoot
-// ====================================================================== //
+// --- PlayerAddGroupToArmyByHandle  @006976f8  body=142  c=0/6 ---
+//   callees: FUN_007060d8, FUN_00706180, FUN_0078a03c, FUN_0089dd90, FUN_0089df38, GetDMScriptRoot
 
 
 /* DWS-native: function PlayerAddGroupToArmyByHandle(plhandle: Integer; armyindex: Integer;
@@ -2030,14 +1682,8 @@ PlayerAddGroupToArmyByHandle(int plhandle,int armyindex,bool enemyarmy,int group
 }
 
 
-// ====================================================================== //
-// addr:      00696324
-// name:      PlayerCalcGroupsInArmiesByHandle
-// signature: DWS-native: procedure PlayerCalcGroupsInArmiesByHandle(plhandle: Integer; enemyarmies: Boolean)
-// body_size: 48
-// callers (0): (none)
-// callees (4): FUN_00706180, FUN_0078a43c, FUN_0078ac34, GetDMScriptRoot
-// ====================================================================== //
+// --- PlayerCalcGroupsInArmiesByHandle  @00696324  body=48  c=0/4 ---
+//   callees: FUN_00706180, FUN_0078a43c, FUN_0078ac34, GetDMScriptRoot
 
 
 /* DWS-native: procedure PlayerCalcGroupsInArmiesByHandle(plhandle: Integer; enemyarmies: Boolean)
@@ -2063,14 +1709,8 @@ void __stdcall PlayerCalcGroupsInArmiesByHandle(int plhandle,bool enemyarmies)
 }
 
 
-// ====================================================================== //
-// addr:      00696388
-// name:      PlayerCalcRectangleInArmyByHandle
-// signature: DWS-native: procedure PlayerCalcRectangleInArmyByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean)
-// body_size: 55
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_0078b8a8, GetDMScriptRoot
-// ====================================================================== //
+// --- PlayerCalcRectangleInArmyByHandle  @00696388  body=55  c=0/3 ---
+//   callees: FUN_00706180, FUN_0078b8a8, GetDMScriptRoot
 
 
 /* DWS-native: procedure PlayerCalcRectangleInArmyByHandle(plhandle: Integer; armyindex: Integer;
@@ -2096,14 +1736,8 @@ void __stdcall PlayerCalcRectangleInArmyByHandle(int plhandle,int armyindex,bool
 }
 
 
-// ====================================================================== //
-// addr:      006963f8
-// name:      PlayerCalcRectangleInArmyExtByHandle
-// signature: DWS-native: procedure PlayerCalcRectangleInArmyExtByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; usedirection: Boolean)
-// body_size: 57
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_0078b8a8, GetDMScriptRoot
-// ====================================================================== //
+// --- PlayerCalcRectangleInArmyExtByHandle  @006963f8  body=57  c=0/3 ---
+//   callees: FUN_00706180, FUN_0078b8a8, GetDMScriptRoot
 
 
 /* DWS-native: procedure PlayerCalcRectangleInArmyExtByHandle(plhandle: Integer; armyindex: Integer;
@@ -2130,14 +1764,8 @@ PlayerCalcRectangleInArmyExtByHandle(int plhandle,int armyindex,bool enemyarmy,b
 }
 
 
-// ====================================================================== //
-// addr:      00696354
-// name:      PlayerCalcRectanglesInArmiesByHandle
-// signature: DWS-native: procedure PlayerCalcRectanglesInArmiesByHandle(plhandle: Integer; enemyarmies: Boolean)
-// body_size: 52
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_0078ac04, GetDMScriptRoot
-// ====================================================================== //
+// --- PlayerCalcRectanglesInArmiesByHandle  @00696354  body=52  c=0/3 ---
+//   callees: FUN_00706180, FUN_0078ac04, GetDMScriptRoot
 
 
 /* DWS-native: procedure PlayerCalcRectanglesInArmiesByHandle(plhandle: Integer; enemyarmies:
@@ -2163,14 +1791,8 @@ void __stdcall PlayerCalcRectanglesInArmiesByHandle(int plhandle,bool enemyarmie
 }
 
 
-// ====================================================================== //
-// addr:      006963c0
-// name:      PlayerCalcRectanglesInArmiesExtByHandle
-// signature: DWS-native: procedure PlayerCalcRectanglesInArmiesExtByHandle(plhandle: Integer; enemyarmies: Boolean; usedirection: Boolean)
-// body_size: 54
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_0078ac04, GetDMScriptRoot
-// ====================================================================== //
+// --- PlayerCalcRectanglesInArmiesExtByHandle  @006963c0  body=54  c=0/3 ---
+//   callees: FUN_00706180, FUN_0078ac04, GetDMScriptRoot
 
 
 /* DWS-native: procedure PlayerCalcRectanglesInArmiesExtByHandle(plhandle: Integer; enemyarmies:
@@ -2197,14 +1819,8 @@ PlayerCalcRectanglesInArmiesExtByHandle(int plhandle,bool enemyarmies,bool usedi
 }
 
 
-// ====================================================================== //
-// addr:      006961cc
-// name:      PlayerCastCubes2d6ByHandle
-// signature: DWS-native: procedure PlayerCastCubes2d6ByHandle(playerhandle: Integer)
-// body_size: 43
-// callers (0): (none)
-// callees (4): FUN_00706180, FUN_0078ee74, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- PlayerCastCubes2d6ByHandle  @006961cc  body=43  c=0/4 ---
+//   callees: FUN_00706180, FUN_0078ee74, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: procedure PlayerCastCubes2d6ByHandle(playerhandle: Integer) */
@@ -2228,14 +1844,8 @@ void __stdcall PlayerCastCubes2d6ByHandle(int playerhandle)
 }
 
 
-// ====================================================================== //
-// addr:      006944a0
-// name:      PlayerExecuteStateByHandle
-// signature: DWS-native: procedure PlayerExecuteStateByHandle(plhandle: Integer; const state: String)
-// body_size: 80
-// callers (0): (none)
-// callees (5): FUN_00405400, FUN_00405498, FUN_00706180, FUN_008638e0, GetDMScriptRoot
-// ====================================================================== //
+// --- PlayerExecuteStateByHandle  @006944a0  body=80  c=0/5 ---
+//   callees: FUN_00405400, FUN_00405498, FUN_00706180, FUN_008638e0, GetDMScriptRoot
 
 
 /* DWS-native: procedure PlayerExecuteStateByHandle(plhandle: Integer; const state: String) */
@@ -2272,14 +1882,8 @@ void __stdcall PlayerExecuteStateByHandle(int plhandle,char *state)
 }
 
 
-// ====================================================================== //
-// addr:      006993a8
-// name:      PlayerGetArmySegmentDistanceByHandle
-// signature: DWS-native: function PlayerGetArmySegmentDistanceByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; x1, z1, x2, z2: Float): Float
-// body_size: 147
-// callers (0): (none)
-// callees (7): FUN_004a2144, FUN_004a6b30, FUN_00510324, FUN_00706180, FUN_0078a03c, FUN_0078a374, GetDMScriptRoot
-// ====================================================================== //
+// --- PlayerGetArmySegmentDistanceByHandle  @006993a8  body=147  c=0/7 ---
+//   callees: FUN_004a2144, FUN_004a6b30, FUN_00510324, FUN_00706180, FUN_0078a03c, FUN_0078a374, GetDMScriptRoot
 
 
 /* DWS-native: function PlayerGetArmySegmentDistanceByHandle(plhandle: Integer; armyindex: Integer;
@@ -2315,14 +1919,8 @@ PlayerGetArmySegmentDistanceByHandle
 }
 
 
-// ====================================================================== //
-// addr:      00698668
-// name:      PlayerMoveToPlayerByHandle
-// signature: DWS-native: procedure PlayerMoveToPlayerByHandle(plhandle, toplhandle: Integer)
-// body_size: 251
-// callers (0): (none)
-// callees (10): FUN_00706180, FUN_0078ac04, FUN_0078ac34, FUN_0078d5c8, FUN_0078ebd8, FUN_0078f770, FUN_0078f8e4, FUN_0078fff4, ... +2 more
-// ====================================================================== //
+// --- PlayerMoveToPlayerByHandle  @00698668  body=251  c=0/10 ---
+//   callees: FUN_00706180, FUN_0078ac04, FUN_0078ac34, FUN_0078d5c8, FUN_0078ebd8, FUN_0078f770, FUN_0078f8e4, FUN_0078fff4, ... +2 more
 
 
 /* DWS-native: procedure PlayerMoveToPlayerByHandle(plhandle, toplhandle: Integer) */
@@ -2385,14 +1983,8 @@ LAB_00698704:
 }
 
 
-// ====================================================================== //
-// addr:      00697660
-// name:      PlayerRemoveArmyByHandle
-// signature: DWS-native: procedure PlayerRemoveArmyByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean)
-// body_size: 71
-// callers (0): (none)
-// callees (4): FUN_00706180, FUN_0078a304, FUN_0078a374, GetDMScriptRoot
-// ====================================================================== //
+// --- PlayerRemoveArmyByHandle  @00697660  body=71  c=0/4 ---
+//   callees: FUN_00706180, FUN_0078a304, FUN_0078a374, GetDMScriptRoot
 
 
 /* DWS-native: procedure PlayerRemoveArmyByHandle(plhandle: Integer; armyindex: Integer; enemyarmy:
@@ -2422,14 +2014,8 @@ void __stdcall PlayerRemoveArmyByHandle(int plhandle,int armyindex,bool enemyarm
 }
 
 
-// ====================================================================== //
-// addr:      006966e4
-// name:      PlayerRemoveGroupFromArmyByHandle
-// signature: DWS-native: procedure PlayerRemoveGroupFromArmyByHandle(plhandle: Integer; armyindex: Integer; groupindex: Integer; enemyarmy: Boolean)
-// body_size: 86
-// callers (0): (none)
-// callees (4): FUN_00706180, FUN_0078a03c, FUN_0089de54, GetDMScriptRoot
-// ====================================================================== //
+// --- PlayerRemoveGroupFromArmyByHandle  @006966e4  body=86  c=0/4 ---
+//   callees: FUN_00706180, FUN_0078a03c, FUN_0089de54, GetDMScriptRoot
 
 
 /* DWS-native: procedure PlayerRemoveGroupFromArmyByHandle(plhandle: Integer; armyindex: Integer;
@@ -2458,14 +2044,8 @@ PlayerRemoveGroupFromArmyByHandle(int plhandle,int armyindex,int groupindex,bool
 }
 
 
-// ====================================================================== //
-// addr:      00697428
-// name:      PlayerSaveCurrentArmiesRectanglesByHandle
-// signature: DWS-native: procedure PlayerSaveCurrentArmiesRectanglesByHandle(plhandle: Integer; enemyarmies: Boolean)
-// body_size: 48
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_0078d5c8, GetDMScriptRoot
-// ====================================================================== //
+// --- PlayerSaveCurrentArmiesRectanglesByHandle  @00697428  body=48  c=0/3 ---
+//   callees: FUN_00706180, FUN_0078d5c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure PlayerSaveCurrentArmiesRectanglesByHandle(plhandle: Integer; enemyarmies:
@@ -2491,14 +2071,8 @@ void __stdcall PlayerSaveCurrentArmiesRectanglesByHandle(int plhandle,bool enemy
 }
 
 
-// ====================================================================== //
-// addr:      006ac904
-// name:      PlayerSwitchToByHandle
-// signature: DWS-native: procedure PlayerSwitchToByHandle(plhandle: Integer; const state: String)
-// body_size: 32
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_0078f664, GetDMScriptRoot
-// ====================================================================== //
+// --- PlayerSwitchToByHandle  @006ac904  body=32  c=0/3 ---
+//   callees: FUN_00706180, FUN_0078f664, GetDMScriptRoot
 
 
 /* DWS-native: procedure PlayerSwitchToByHandle(plhandle: Integer; const state: String) */
@@ -2518,14 +2092,8 @@ void __stdcall PlayerSwitchToByHandle(int plhandle,char *state)
 }
 
 
-// ====================================================================== //
-// addr:      0069431c
-// name:      SetPlayerBoolValueByHandle
-// signature: DWS-native: procedure SetPlayerBoolValueByHandle(plhandle: Integer; const key: String; value: Boolean)
-// body_size: 38
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_008641d8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetPlayerBoolValueByHandle  @0069431c  body=38  c=0/3 ---
+//   callees: FUN_00706180, FUN_008641d8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetPlayerBoolValueByHandle(plhandle: Integer; const key: String; value:
@@ -2546,14 +2114,8 @@ void __stdcall SetPlayerBoolValueByHandle(int plhandle,char *key,bool value)
 }
 
 
-// ====================================================================== //
-// addr:      00694478
-// name:      SetPlayerBoolValueIndByHandle
-// signature: DWS-native: procedure SetPlayerBoolValueIndByHandle(plhandle: Integer; index: Integer; value: Boolean)
-// body_size: 38
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_0086444c, GetDMScriptRoot
-// ====================================================================== //
+// --- SetPlayerBoolValueIndByHandle  @00694478  body=38  c=0/3 ---
+//   callees: FUN_00706180, FUN_0086444c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetPlayerBoolValueIndByHandle(plhandle: Integer; index: Integer; value:
@@ -2574,14 +2136,8 @@ void __stdcall SetPlayerBoolValueIndByHandle(int plhandle,int index,bool value)
 }
 
 
-// ====================================================================== //
-// addr:      0069454c
-// name:      SetPlayerControlMode
-// signature: DWS-native: procedure SetPlayerControlMode(const playername: String; const controlmode: String)
-// body_size: 68
-// callers (0): (none)
-// callees (5): FUN_0078e444, FUN_0078f90c, FUN_00846de4, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- SetPlayerControlMode  @0069454c  body=68  c=0/5 ---
+//   callees: FUN_0078e444, FUN_0078f90c, FUN_00846de4, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: procedure SetPlayerControlMode(const playername: String; const controlmode: String)
@@ -2611,14 +2167,8 @@ void __stdcall SetPlayerControlMode(char *playername,char *controlmode)
 }
 
 
-// ====================================================================== //
-// addr:      006945c8
-// name:      SetPlayerControlModeByHandle
-// signature: DWS-native: procedure SetPlayerControlModeByHandle(plhandle: Integer; const controlmode: String)
-// body_size: 45
-// callers (0): (none)
-// callees (4): FUN_00706180, FUN_0078e444, FUN_00846de4, GetDMScriptRoot
-// ====================================================================== //
+// --- SetPlayerControlModeByHandle  @006945c8  body=45  c=0/4 ---
+//   callees: FUN_00706180, FUN_0078e444, FUN_00846de4, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetPlayerControlModeByHandle(plhandle: Integer; const controlmode: String)
@@ -2640,14 +2190,8 @@ void __stdcall SetPlayerControlModeByHandle(int plhandle,char *controlmode)
 }
 
 
-// ====================================================================== //
-// addr:      00694618
-// name:      SetPlayerControlModeIntByHandle
-// signature: DWS-native: procedure SetPlayerControlModeIntByHandle(plhandle: Integer; controlmode: Integer)
-// body_size: 32
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_0078e444, GetDMScriptRoot
-// ====================================================================== //
+// --- SetPlayerControlModeIntByHandle  @00694618  body=32  c=0/3 ---
+//   callees: FUN_00706180, FUN_0078e444, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetPlayerControlModeIntByHandle(plhandle: Integer; controlmode: Integer) */
@@ -2667,14 +2211,8 @@ void __stdcall SetPlayerControlModeIntByHandle(int plhandle,int controlmode)
 }
 
 
-// ====================================================================== //
-// addr:      00694140
-// name:      SetPlayerEnabled
-// signature: DWS-native: procedure SetPlayerEnabled(const playername: String; enabled: Boolean)
-// body_size: 53
-// callers (0): (none)
-// callees (3): FUN_0078f90c, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- SetPlayerEnabled  @00694140  body=53  c=0/3 ---
+//   callees: FUN_0078f90c, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: procedure SetPlayerEnabled(const playername: String; enabled: Boolean) */
@@ -2702,14 +2240,8 @@ void __stdcall SetPlayerEnabled(char *playername,bool enabled)
 }
 
 
-// ====================================================================== //
-// addr:      00694298
-// name:      SetPlayerFloatValueByHandle
-// signature: DWS-native: procedure SetPlayerFloatValueByHandle(plhandle: Integer; const key: String; value: Float)
-// body_size: 38
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_00864040, GetDMScriptRoot
-// ====================================================================== //
+// --- SetPlayerFloatValueByHandle  @00694298  body=38  c=0/3 ---
+//   callees: FUN_00706180, FUN_00864040, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetPlayerFloatValueByHandle(plhandle: Integer; const key: String; value:
@@ -2731,14 +2263,8 @@ void __stdcall SetPlayerFloatValueByHandle(int plhandle,char *key,float value)
 }
 
 
-// ====================================================================== //
-// addr:      00694428
-// name:      SetPlayerFloatValueIndByHandle
-// signature: DWS-native: procedure SetPlayerFloatValueIndByHandle(plhandle: Integer; index: Integer; value: Float)
-// body_size: 38
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_0086429c, GetDMScriptRoot
-// ====================================================================== //
+// --- SetPlayerFloatValueIndByHandle  @00694428  body=38  c=0/3 ---
+//   callees: FUN_00706180, FUN_0086429c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetPlayerFloatValueIndByHandle(plhandle: Integer; index: Integer; value:
@@ -2760,14 +2286,8 @@ void __stdcall SetPlayerFloatValueIndByHandle(int plhandle,int index,float value
 }
 
 
-// ====================================================================== //
-// addr:      0069a178
-// name:      SetPlayerGlobalAfterLoadStateName
-// signature: DWS-native: procedure SetPlayerGlobalAfterLoadStateName(plhnd: Integer; state: String)
-// body_size: 78
-// callers (0): (none)
-// callees (5): FUN_00405400, FUN_00405454, FUN_004058b0, FUN_00706180, GetDMScriptRoot
-// ====================================================================== //
+// --- SetPlayerGlobalAfterLoadStateName  @0069a178  body=78  c=0/5 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_004058b0, FUN_00706180, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetPlayerGlobalAfterLoadStateName(plhnd: Integer; state: String) */
@@ -2803,14 +2323,8 @@ void __stdcall SetPlayerGlobalAfterLoadStateName(int plhnd,char *state)
 }
 
 
-// ====================================================================== //
-// addr:      0069a0e8
-// name:      SetPlayerGlobalBeforeSaveStateName
-// signature: DWS-native: procedure SetPlayerGlobalBeforeSaveStateName(plhnd: Integer; state: String)
-// body_size: 78
-// callers (0): (none)
-// callees (5): FUN_00405400, FUN_00405454, FUN_004058b0, FUN_00706180, GetDMScriptRoot
-// ====================================================================== //
+// --- SetPlayerGlobalBeforeSaveStateName  @0069a0e8  body=78  c=0/5 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_004058b0, FUN_00706180, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetPlayerGlobalBeforeSaveStateName(plhnd: Integer; state: String) */
@@ -2846,14 +2360,8 @@ void __stdcall SetPlayerGlobalBeforeSaveStateName(int plhnd,char *state)
 }
 
 
-// ====================================================================== //
-// addr:      0069a298
-// name:      SetPlayerGroupsAfterLoadStateName
-// signature: DWS-native: procedure SetPlayerGroupsAfterLoadStateName(plhnd: Integer; state: String)
-// body_size: 78
-// callers (0): (none)
-// callees (5): FUN_00405400, FUN_00405454, FUN_004058b0, FUN_00706180, GetDMScriptRoot
-// ====================================================================== //
+// --- SetPlayerGroupsAfterLoadStateName  @0069a298  body=78  c=0/5 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_004058b0, FUN_00706180, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetPlayerGroupsAfterLoadStateName(plhnd: Integer; state: String) */
@@ -2889,14 +2397,8 @@ void __stdcall SetPlayerGroupsAfterLoadStateName(int plhnd,char *state)
 }
 
 
-// ====================================================================== //
-// addr:      0069a208
-// name:      SetPlayerGroupsBeforeSaveStateName
-// signature: DWS-native: procedure SetPlayerGroupsBeforeSaveStateName(plhnd: Integer; state: String)
-// body_size: 78
-// callers (0): (none)
-// callees (5): FUN_00405400, FUN_00405454, FUN_004058b0, FUN_00706180, GetDMScriptRoot
-// ====================================================================== //
+// --- SetPlayerGroupsBeforeSaveStateName  @0069a208  body=78  c=0/5 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_004058b0, FUN_00706180, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetPlayerGroupsBeforeSaveStateName(plhnd: Integer; state: String) */
@@ -2932,14 +2434,8 @@ void __stdcall SetPlayerGroupsBeforeSaveStateName(int plhnd,char *state)
 }
 
 
-// ====================================================================== //
-// addr:      00694a58
-// name:      SetPlayerHandleInterfaceIO
-// signature: DWS-native: procedure SetPlayerHandleInterfaceIO(const plhandle: Integer)
-// body_size: 46
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_007408e4, GetDMScriptRoot
-// ====================================================================== //
+// --- SetPlayerHandleInterfaceIO  @00694a58  body=46  c=0/3 ---
+//   callees: FUN_00706180, FUN_007408e4, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetPlayerHandleInterfaceIO(const plhandle: Integer) */
@@ -2961,14 +2457,8 @@ void __stdcall SetPlayerHandleInterfaceIO(int plhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00694248
-// name:      SetPlayerIntValueByHandle
-// signature: DWS-native: procedure SetPlayerIntValueByHandle(plhandle: Integer; const key: String; value: Integer)
-// body_size: 38
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_008640f4, GetDMScriptRoot
-// ====================================================================== //
+// --- SetPlayerIntValueByHandle  @00694248  body=38  c=0/3 ---
+//   callees: FUN_00706180, FUN_008640f4, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetPlayerIntValueByHandle(plhandle: Integer; const key: String; value:
@@ -2989,14 +2479,8 @@ void __stdcall SetPlayerIntValueByHandle(int plhandle,char *key,int value)
 }
 
 
-// ====================================================================== //
-// addr:      006943cc
-// name:      SetPlayerIntValueIndByHandle
-// signature: DWS-native: procedure SetPlayerIntValueIndByHandle(plhandle: Integer; index: Integer; value: Integer)
-// body_size: 38
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_00864350, GetDMScriptRoot
-// ====================================================================== //
+// --- SetPlayerIntValueIndByHandle  @006943cc  body=38  c=0/3 ---
+//   callees: FUN_00706180, FUN_00864350, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetPlayerIntValueIndByHandle(plhandle: Integer; index: Integer; value:
@@ -3017,14 +2501,8 @@ void __stdcall SetPlayerIntValueIndByHandle(int plhandle,int index,int value)
 }
 
 
-// ====================================================================== //
-// addr:      00694860
-// name:      SetPlayerNameByIndex
-// signature: DWS-native: procedure SetPlayerNameByIndex(playerindex: Integer; const newplayername: String)
-// body_size: 62
-// callers (0): (none)
-// callees (4): FUN_00405454, FUN_0078f8e4, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- SetPlayerNameByIndex  @00694860  body=62  c=0/4 ---
+//   callees: FUN_00405454, FUN_0078f8e4, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: procedure SetPlayerNameByIndex(playerindex: Integer; const newplayername: String) */
@@ -3052,14 +2530,8 @@ void __stdcall SetPlayerNameByIndex(int playerindex,char *newplayername)
 }
 
 
-// ====================================================================== //
-// addr:      006983f8
-// name:      SetPlayerRaceIndexByHandle
-// signature: DWS-native: procedure SetPlayerRaceIndexByHandle(const plhnd, raceindex: Integer)
-// body_size: 101
-// callers (0): (none)
-// callees (6): FUN_00425ddc, FUN_00572ddc, FUN_00706180, FUN_00710068, FUN_0078e320, GetDMScriptRoot
-// ====================================================================== //
+// --- SetPlayerRaceIndexByHandle  @006983f8  body=101  c=0/6 ---
+//   callees: FUN_00425ddc, FUN_00572ddc, FUN_00706180, FUN_00710068, FUN_0078e320, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetPlayerRaceIndexByHandle(const plhnd, raceindex: Integer) */
@@ -3096,14 +2568,8 @@ LAB_00698445:
 }
 
 
-// ====================================================================== //
-// addr:      00698370
-// name:      SetPlayerRaceNameByHandle
-// signature: DWS-native: procedure SetPlayerRaceNameByHandle(const plhnd: Integer; const racename: String)
-// body_size: 67
-// callers (0): (none)
-// callees (5): FUN_00572df0, FUN_00706180, FUN_00710068, FUN_0078e320, GetDMScriptRoot
-// ====================================================================== //
+// --- SetPlayerRaceNameByHandle  @00698370  body=67  c=0/5 ---
+//   callees: FUN_00572df0, FUN_00706180, FUN_00710068, FUN_0078e320, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetPlayerRaceNameByHandle(const plhnd: Integer; const racename: String) */
@@ -3129,14 +2595,8 @@ void __stdcall SetPlayerRaceNameByHandle(int plhnd,char *racename)
 }
 
 
-// ====================================================================== //
-// addr:      006983b4
-// name:      SetPlayerRaceTagByHandle
-// signature: DWS-native: procedure SetPlayerRaceTagByHandle(const plhnd, racetag: Integer)
-// body_size: 67
-// callers (0): (none)
-// callees (5): FUN_00572dd4, FUN_00706180, FUN_00710068, FUN_0078e320, GetDMScriptRoot
-// ====================================================================== //
+// --- SetPlayerRaceTagByHandle  @006983b4  body=67  c=0/5 ---
+//   callees: FUN_00572dd4, FUN_00706180, FUN_00710068, FUN_0078e320, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetPlayerRaceTagByHandle(const plhnd, racetag: Integer) */
@@ -3162,14 +2622,8 @@ void __stdcall SetPlayerRaceTagByHandle(int plhnd,int racetag)
 }
 
 
-// ====================================================================== //
-// addr:      006941b0
-// name:      SetPlayerStatic
-// signature: DWS-native: procedure SetPlayerStatic(const playername: String; Static: Boolean)
-// body_size: 53
-// callers (0): (none)
-// callees (3): FUN_0078f90c, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- SetPlayerStatic  @006941b0  body=53  c=0/3 ---
+//   callees: FUN_0078f90c, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: procedure SetPlayerStatic(const playername: String; Static: Boolean) */
@@ -3197,14 +2651,8 @@ void __stdcall SetPlayerStatic(char *playername,bool Static)
 }
 
 
-// ====================================================================== //
-// addr:      006941e8
-// name:      SetPlayerValueByHandle
-// signature: DWS-native: procedure SetPlayerValueByHandle(plhandle: Integer; const key: String; const value: String)
-// body_size: 38
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_00863fd0, GetDMScriptRoot
-// ====================================================================== //
+// --- SetPlayerValueByHandle  @006941e8  body=38  c=0/3 ---
+//   callees: FUN_00706180, FUN_00863fd0, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetPlayerValueByHandle(plhandle: Integer; const key: String; const value:
@@ -3225,14 +2673,8 @@ void __stdcall SetPlayerValueByHandle(int plhandle,char *key,char *value)
 }
 
 
-// ====================================================================== //
-// addr:      00694344
-// name:      SetPlayerValueIndByHandle
-// signature: DWS-native: procedure SetPlayerValueIndByHandle(plhandle: Integer; index: Integer; const value: String)
-// body_size: 38
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_0086422c, GetDMScriptRoot
-// ====================================================================== //
+// --- SetPlayerValueIndByHandle  @00694344  body=38  c=0/3 ---
+//   callees: FUN_00706180, FUN_0086422c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetPlayerValueIndByHandle(plhandle: Integer; index: Integer; const value:

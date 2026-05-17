@@ -4,52 +4,46 @@
 // =============================================================== //
 //
 // Table of contents:
-//   AddPlayerStretchBrushGroupHandle                             @ 006950c8  body=66, callers=0
-//   ApplyPlayerStretchBrush                                      @ 00695168  body=75, callers=0
-//   ClearPlayerStretchBrushGroups                                @ 00695148  body=32, callers=0
-//   GetPlayerStretchBrushAdditiveMode                            @ 006954d4  body=34, callers=0
-//   GetPlayerStretchBrushCompleted                               @ 00695270  body=34, callers=0
-//   GetPlayerStretchBrushGroupCols                               @ 006952b8  body=37, callers=0
-//   GetPlayerStretchBrushGroupHandleByIndex                      @ 00695228  body=72, callers=0
-//   GetPlayerStretchBrushGroupRows                               @ 006952e0  body=36, callers=0
-//   GetPlayerStretchBrushGroupTargetAngle                        @ 00695304  body=45, callers=0
-//   GetPlayerStretchBrushGroupTargetPositionX                    @ 00695334  body=47, callers=0
-//   GetPlayerStretchBrushGroupTargetPositionY                    @ 00695364  body=47, callers=0
-//   GetPlayerStretchBrushGroupWallMode                           @ 0069548c  body=34, callers=0
-//   GetPlayerStretchBrushGroupsCount                             @ 00695294  body=36, callers=0
-//   GetPlayerStretchBrushRestrictLTPoint                         @ 00698578  body=60, callers=0
-//   GetPlayerStretchBrushRestrictMode                            @ 006984c4  body=34, callers=0
-//   GetPlayerStretchBrushRestrictRBPoint                         @ 006985b4  body=60, callers=0
-//   GetPlayerStretchBrushRowsCount                               @ 0069507c  body=36, callers=0
-//   GetPlayerStretchBrushUseOffset                               @ 006988c8  body=61, callers=0
-//   GetPlayerStretchLogicLinesGO                                 @ 0069929c  body=44, callers=0
-//   PlayerStretchBrushRayTrace                                   @ 006951f8  body=47, callers=0
-//   ProcessPlayerStretchBrushLogicLines                          @ 00695f74  body=200, callers=0
-//   SetPlayerStretchBrushAdditiveMode                            @ 006954b0  body=33, callers=0
-//   SetPlayerStretchBrushCompleted                               @ 006951d4  body=33, callers=0
-//   SetPlayerStretchBrushGroupCols                               @ 00695394  body=33, callers=0
-//   SetPlayerStretchBrushGroupHandle                             @ 0069510c  body=60, callers=0
-//   SetPlayerStretchBrushGroupTargetAngle                        @ 006953b8  body=96, callers=0
-//   SetPlayerStretchBrushGroupTargetPosition                     @ 0069541c  body=76, callers=0
-//   SetPlayerStretchBrushGroupWallMode                           @ 00695468  body=33, callers=0
-//   SetPlayerStretchBrushRestrictLTPoint                         @ 006984e8  body=70, callers=0
-//   SetPlayerStretchBrushRestrictMode                            @ 006984a0  body=33, callers=0
-//   SetPlayerStretchBrushRestrictRBPoint                         @ 00698530  body=70, callers=0
-//   SetPlayerStretchBrushRowPriority                             @ 006950a0  body=38, callers=0
-//   SetPlayerStretchBrushRowsCount                               @ 00695058  body=35, callers=0
-//   SetPlayerStretchBrushUseOffset                               @ 00698894  body=51, callers=0
-//   SetPlayerStretchLogicLinesGO                                 @ 006992c8  body=57, callers=0
+//   AddPlayerStretchBrushGroupHandle                             @ 006950c8  body=66, c=0/4
+//   ApplyPlayerStretchBrush                                      @ 00695168  body=75, c=0/5
+//   ClearPlayerStretchBrushGroups                                @ 00695148  body=32, c=0/2
+//   GetPlayerStretchBrushAdditiveMode                            @ 006954d4  body=34, c=0/2
+//   GetPlayerStretchBrushCompleted                               @ 00695270  body=34, c=0/2
+//   GetPlayerStretchBrushGroupCols                               @ 006952b8  body=37, c=0/2
+//   GetPlayerStretchBrushGroupHandleByIndex                      @ 00695228  body=72, c=0/5
+//   GetPlayerStretchBrushGroupRows                               @ 006952e0  body=36, c=0/3
+//   GetPlayerStretchBrushGroupTargetAngle                        @ 00695304  body=45, c=0/2
+//   GetPlayerStretchBrushGroupTargetPositionX                    @ 00695334  body=47, c=0/2
+//   GetPlayerStretchBrushGroupTargetPositionY                    @ 00695364  body=47, c=0/2
+//   GetPlayerStretchBrushGroupWallMode                           @ 0069548c  body=34, c=0/2
+//   GetPlayerStretchBrushGroupsCount                             @ 00695294  body=36, c=0/3
+//   GetPlayerStretchBrushRestrictLTPoint                         @ 00698578  body=60, c=0/2
+//   GetPlayerStretchBrushRestrictMode                            @ 006984c4  body=34, c=0/2
+//   GetPlayerStretchBrushRestrictRBPoint                         @ 006985b4  body=60, c=0/2
+//   GetPlayerStretchBrushRowsCount                               @ 0069507c  body=36, c=0/3
+//   GetPlayerStretchBrushUseOffset                               @ 006988c8  body=61, c=0/2
+//   GetPlayerStretchLogicLinesGO                                 @ 0069929c  body=44, c=0/3
+//   PlayerStretchBrushRayTrace                                   @ 006951f8  body=47, c=0/3
+//   ProcessPlayerStretchBrushLogicLines                          @ 00695f74  body=200, c=0/6
+//   SetPlayerStretchBrushAdditiveMode                            @ 006954b0  body=33, c=0/2
+//   SetPlayerStretchBrushCompleted                               @ 006951d4  body=33, c=0/2
+//   SetPlayerStretchBrushGroupCols                               @ 00695394  body=33, c=0/2
+//   SetPlayerStretchBrushGroupHandle                             @ 0069510c  body=60, c=0/3
+//   SetPlayerStretchBrushGroupTargetAngle                        @ 006953b8  body=96, c=0/3
+//   SetPlayerStretchBrushGroupTargetPosition                     @ 0069541c  body=76, c=0/3
+//   SetPlayerStretchBrushGroupWallMode                           @ 00695468  body=33, c=0/2
+//   SetPlayerStretchBrushRestrictLTPoint                         @ 006984e8  body=70, c=0/3
+//   SetPlayerStretchBrushRestrictMode                            @ 006984a0  body=33, c=0/2
+//   SetPlayerStretchBrushRestrictRBPoint                         @ 00698530  body=70, c=0/3
+//   SetPlayerStretchBrushRowPriority                             @ 006950a0  body=38, c=0/3
+//   SetPlayerStretchBrushRowsCount                               @ 00695058  body=35, c=0/3
+//   SetPlayerStretchBrushUseOffset                               @ 00698894  body=51, c=0/2
+//   SetPlayerStretchLogicLinesGO                                 @ 006992c8  body=57, c=0/4
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      006950c8
-// name:      AddPlayerStretchBrushGroupHandle
-// signature: DWS-native: procedure AddPlayerStretchBrushGroupHandle(grhandle: Integer)
-// body_size: 66
-// callers (0): (none)
-// callees (4): FUN_007060d8, FUN_0079b014, FUN_007b049c, GetDMScriptRoot
-// ====================================================================== //
+// --- AddPlayerStretchBrushGroupHandle  @006950c8  body=66  c=0/4 ---
+//   callees: FUN_007060d8, FUN_0079b014, FUN_007b049c, GetDMScriptRoot
 
 
 /* DWS-native: procedure AddPlayerStretchBrushGroupHandle(grhandle: Integer) */
@@ -75,14 +69,8 @@ void __stdcall AddPlayerStretchBrushGroupHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00695168
-// name:      ApplyPlayerStretchBrush
-// signature: DWS-native: procedure ApplyPlayerStretchBrush(plhandle: Integer)
-// body_size: 75
-// callers (0): (none)
-// callees (5): FUN_00706180, FUN_0079af38, FUN_0079af6c, FUN_007b50b8, GetDMScriptRoot
-// ====================================================================== //
+// --- ApplyPlayerStretchBrush  @00695168  body=75  c=0/5 ---
+//   callees: FUN_00706180, FUN_0079af38, FUN_0079af6c, FUN_007b50b8, GetDMScriptRoot
 
 
 /* DWS-native: procedure ApplyPlayerStretchBrush(plhandle: Integer) */
@@ -111,14 +99,8 @@ void __stdcall ApplyPlayerStretchBrush(int plhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00695148
-// name:      ClearPlayerStretchBrushGroups
-// signature: DWS-native: procedure ClearPlayerStretchBrushGroups(plhandle: Integer)
-// body_size: 32
-// callers (0): (none)
-// callees (2): FUN_00706180, GetDMScriptRoot
-// ====================================================================== //
+// --- ClearPlayerStretchBrushGroups  @00695148  body=32  c=0/2 ---
+//   callees: FUN_00706180, GetDMScriptRoot
 
 
 /* DWS-native: procedure ClearPlayerStretchBrushGroups(plhandle: Integer) */
@@ -138,14 +120,8 @@ void __stdcall ClearPlayerStretchBrushGroups(int plhandle)
 }
 
 
-// ====================================================================== //
-// addr:      006954d4
-// name:      GetPlayerStretchBrushAdditiveMode
-// signature: DWS-native: function GetPlayerStretchBrushAdditiveMode(plhandle: Integer): Boolean
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_00706180, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerStretchBrushAdditiveMode  @006954d4  body=34  c=0/2 ---
+//   callees: FUN_00706180, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerStretchBrushAdditiveMode(plhandle: Integer): Boolean */
@@ -169,14 +145,8 @@ bool __stdcall GetPlayerStretchBrushAdditiveMode(int plhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00695270
-// name:      GetPlayerStretchBrushCompleted
-// signature: DWS-native: function GetPlayerStretchBrushCompleted(plhandle: Integer): Boolean
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_00706180, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerStretchBrushCompleted  @00695270  body=34  c=0/2 ---
+//   callees: FUN_00706180, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerStretchBrushCompleted(plhandle: Integer): Boolean */
@@ -200,14 +170,8 @@ bool __stdcall GetPlayerStretchBrushCompleted(int plhandle)
 }
 
 
-// ====================================================================== //
-// addr:      006952b8
-// name:      GetPlayerStretchBrushGroupCols
-// signature: DWS-native: function GetPlayerStretchBrushGroupCols(grhandle: Integer): Integer
-// body_size: 37
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerStretchBrushGroupCols  @006952b8  body=37  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerStretchBrushGroupCols(grhandle: Integer): Integer */
@@ -230,14 +194,8 @@ int __stdcall GetPlayerStretchBrushGroupCols(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00695228
-// name:      GetPlayerStretchBrushGroupHandleByIndex
-// signature: DWS-native: function GetPlayerStretchBrushGroupHandleByIndex(plhandle: Integer; index: Integer): Integer
-// body_size: 72
-// callers (0): (none)
-// callees (5): FUN_00706180, FUN_0079af38, FUN_0079af6c, FUN_007b03c0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerStretchBrushGroupHandleByIndex  @00695228  body=72  c=0/5 ---
+//   callees: FUN_00706180, FUN_0079af38, FUN_0079af6c, FUN_007b03c0, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerStretchBrushGroupHandleByIndex(plhandle: Integer; index: Integer):
@@ -262,14 +220,8 @@ int __stdcall GetPlayerStretchBrushGroupHandleByIndex(int plhandle,int index)
 }
 
 
-// ====================================================================== //
-// addr:      006952e0
-// name:      GetPlayerStretchBrushGroupRows
-// signature: DWS-native: function GetPlayerStretchBrushGroupRows(grhandle: Integer): Integer
-// body_size: 36
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007b4f2c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerStretchBrushGroupRows  @006952e0  body=36  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007b4f2c, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerStretchBrushGroupRows(grhandle: Integer): Integer */
@@ -292,14 +244,8 @@ int __stdcall GetPlayerStretchBrushGroupRows(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00695304
-// name:      GetPlayerStretchBrushGroupTargetAngle
-// signature: DWS-native: function GetPlayerStretchBrushGroupTargetAngle(grhandle: Integer): Float
-// body_size: 45
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerStretchBrushGroupTargetAngle  @00695304  body=45  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerStretchBrushGroupTargetAngle(grhandle: Integer): Float */
@@ -323,14 +269,8 @@ float __stdcall GetPlayerStretchBrushGroupTargetAngle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00695334
-// name:      GetPlayerStretchBrushGroupTargetPositionX
-// signature: DWS-native: function GetPlayerStretchBrushGroupTargetPositionX(grhandle: Integer): Float
-// body_size: 47
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerStretchBrushGroupTargetPositionX  @00695334  body=47  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerStretchBrushGroupTargetPositionX(grhandle: Integer): Float */
@@ -354,14 +294,8 @@ float __stdcall GetPlayerStretchBrushGroupTargetPositionX(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00695364
-// name:      GetPlayerStretchBrushGroupTargetPositionY
-// signature: DWS-native: function GetPlayerStretchBrushGroupTargetPositionY(grhandle: Integer): Float
-// body_size: 47
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerStretchBrushGroupTargetPositionY  @00695364  body=47  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerStretchBrushGroupTargetPositionY(grhandle: Integer): Float */
@@ -385,14 +319,8 @@ float __stdcall GetPlayerStretchBrushGroupTargetPositionY(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      0069548c
-// name:      GetPlayerStretchBrushGroupWallMode
-// signature: DWS-native: function GetPlayerStretchBrushGroupWallMode(grhandle: Integer): Boolean
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerStretchBrushGroupWallMode  @0069548c  body=34  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerStretchBrushGroupWallMode(grhandle: Integer): Boolean */
@@ -416,14 +344,8 @@ bool __stdcall GetPlayerStretchBrushGroupWallMode(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00695294
-// name:      GetPlayerStretchBrushGroupsCount
-// signature: DWS-native: function GetPlayerStretchBrushGroupsCount(plhandle: Integer): Integer
-// body_size: 36
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_0079af6c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerStretchBrushGroupsCount  @00695294  body=36  c=0/3 ---
+//   callees: FUN_00706180, FUN_0079af6c, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerStretchBrushGroupsCount(plhandle: Integer): Integer */
@@ -446,14 +368,8 @@ int __stdcall GetPlayerStretchBrushGroupsCount(int plhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00698578
-// name:      GetPlayerStretchBrushRestrictLTPoint
-// signature: DWS-native: procedure GetPlayerStretchBrushRestrictLTPoint(plhandle: Integer; var ltpointx: Float; var ltpointy: Float)
-// body_size: 60
-// callers (0): (none)
-// callees (2): FUN_00706180, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerStretchBrushRestrictLTPoint  @00698578  body=60  c=0/2 ---
+//   callees: FUN_00706180, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetPlayerStretchBrushRestrictLTPoint(plhandle: Integer; var ltpointx:
@@ -479,14 +395,8 @@ void __stdcall GetPlayerStretchBrushRestrictLTPoint(int plhandle,float *ltpointx
 }
 
 
-// ====================================================================== //
-// addr:      006984c4
-// name:      GetPlayerStretchBrushRestrictMode
-// signature: DWS-native: function GetPlayerStretchBrushRestrictMode(plhandle: Integer): Boolean
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_00706180, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerStretchBrushRestrictMode  @006984c4  body=34  c=0/2 ---
+//   callees: FUN_00706180, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerStretchBrushRestrictMode(plhandle: Integer): Boolean */
@@ -510,14 +420,8 @@ bool __stdcall GetPlayerStretchBrushRestrictMode(int plhandle)
 }
 
 
-// ====================================================================== //
-// addr:      006985b4
-// name:      GetPlayerStretchBrushRestrictRBPoint
-// signature: DWS-native: procedure GetPlayerStretchBrushRestrictRBPoint(plhandle: Integer; var rbpointx: Float; var rbpointy: Float)
-// body_size: 60
-// callers (0): (none)
-// callees (2): FUN_00706180, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerStretchBrushRestrictRBPoint  @006985b4  body=60  c=0/2 ---
+//   callees: FUN_00706180, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetPlayerStretchBrushRestrictRBPoint(plhandle: Integer; var rbpointx:
@@ -543,14 +447,8 @@ void __stdcall GetPlayerStretchBrushRestrictRBPoint(int plhandle,float *rbpointx
 }
 
 
-// ====================================================================== //
-// addr:      0069507c
-// name:      GetPlayerStretchBrushRowsCount
-// signature: DWS-native: function GetPlayerStretchBrushRowsCount(plhandle: Integer): Integer
-// body_size: 36
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_0079afac, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerStretchBrushRowsCount  @0069507c  body=36  c=0/3 ---
+//   callees: FUN_00706180, FUN_0079afac, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerStretchBrushRowsCount(plhandle: Integer): Integer */
@@ -573,14 +471,8 @@ int __stdcall GetPlayerStretchBrushRowsCount(int plhandle)
 }
 
 
-// ====================================================================== //
-// addr:      006988c8
-// name:      GetPlayerStretchBrushUseOffset
-// signature: DWS-native: procedure GetPlayerStretchBrushUseOffset(plhandle: Integer; var useoffset: Boolean; var offsetx: Float; var offsety: Float; var offsetz: Float)
-// body_size: 61
-// callers (0): (none)
-// callees (2): FUN_00706180, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerStretchBrushUseOffset  @006988c8  body=61  c=0/2 ---
+//   callees: FUN_00706180, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetPlayerStretchBrushUseOffset(plhandle: Integer; var useoffset: Boolean;
@@ -607,14 +499,8 @@ GetPlayerStretchBrushUseOffset
 }
 
 
-// ====================================================================== //
-// addr:      0069929c
-// name:      GetPlayerStretchLogicLinesGO
-// signature: DWS-native: function GetPlayerStretchLogicLinesGO(plhandle: Integer): Integer
-// body_size: 44
-// callers (0): (none)
-// callees (3): FUN_00706180, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- GetPlayerStretchLogicLinesGO  @0069929c  body=44  c=0/3 ---
+//   callees: FUN_00706180, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: function GetPlayerStretchLogicLinesGO(plhandle: Integer): Integer */
@@ -639,14 +525,8 @@ int __stdcall GetPlayerStretchLogicLinesGO(int plhandle)
 }
 
 
-// ====================================================================== //
-// addr:      006951f8
-// name:      PlayerStretchBrushRayTrace
-// signature: DWS-native: procedure PlayerStretchBrushRayTrace(plhandle: Integer)
-// body_size: 47
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_0073fc60, GetDMScriptRoot
-// ====================================================================== //
+// --- PlayerStretchBrushRayTrace  @006951f8  body=47  c=0/3 ---
+//   callees: FUN_00706180, FUN_0073fc60, GetDMScriptRoot
 
 
 /* DWS-native: procedure PlayerStretchBrushRayTrace(plhandle: Integer) */
@@ -668,14 +548,8 @@ void __stdcall PlayerStretchBrushRayTrace(int plhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00695f74
-// name:      ProcessPlayerStretchBrushLogicLines
-// signature: DWS-native: function ProcessPlayerStretchBrushLogicLines(plhandle: Integer; fromx: Float; fromy: Float; tox: Float; toy: Float): Boolean
-// body_size: 200
-// callers (0): (none)
-// callees (6): FUN_004a2144, FUN_00706180, FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- ProcessPlayerStretchBrushLogicLines  @00695f74  body=200  c=0/6 ---
+//   callees: FUN_004a2144, FUN_00706180, FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: function ProcessPlayerStretchBrushLogicLines(plhandle: Integer; fromx: Float; fromy:
@@ -722,14 +596,8 @@ ProcessPlayerStretchBrushLogicLines(int plhandle,float fromx,float fromy,float t
 }
 
 
-// ====================================================================== //
-// addr:      006954b0
-// name:      SetPlayerStretchBrushAdditiveMode
-// signature: DWS-native: procedure SetPlayerStretchBrushAdditiveMode(plhandle: Integer; aval: Boolean)
-// body_size: 33
-// callers (0): (none)
-// callees (2): FUN_00706180, GetDMScriptRoot
-// ====================================================================== //
+// --- SetPlayerStretchBrushAdditiveMode  @006954b0  body=33  c=0/2 ---
+//   callees: FUN_00706180, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetPlayerStretchBrushAdditiveMode(plhandle: Integer; aval: Boolean) */
@@ -749,14 +617,8 @@ void __stdcall SetPlayerStretchBrushAdditiveMode(int plhandle,bool aval)
 }
 
 
-// ====================================================================== //
-// addr:      006951d4
-// name:      SetPlayerStretchBrushCompleted
-// signature: DWS-native: procedure SetPlayerStretchBrushCompleted(plhandle: Integer; value: Boolean)
-// body_size: 33
-// callers (0): (none)
-// callees (2): FUN_00706180, GetDMScriptRoot
-// ====================================================================== //
+// --- SetPlayerStretchBrushCompleted  @006951d4  body=33  c=0/2 ---
+//   callees: FUN_00706180, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetPlayerStretchBrushCompleted(plhandle: Integer; value: Boolean) */
@@ -776,14 +638,8 @@ void __stdcall SetPlayerStretchBrushCompleted(int plhandle,bool value)
 }
 
 
-// ====================================================================== //
-// addr:      00695394
-// name:      SetPlayerStretchBrushGroupCols
-// signature: DWS-native: procedure SetPlayerStretchBrushGroupCols(grhandle: Integer; cols: Integer)
-// body_size: 33
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetPlayerStretchBrushGroupCols  @00695394  body=33  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetPlayerStretchBrushGroupCols(grhandle: Integer; cols: Integer) */
@@ -803,14 +659,8 @@ void __stdcall SetPlayerStretchBrushGroupCols(int grhandle,int cols)
 }
 
 
-// ====================================================================== //
-// addr:      0069510c
-// name:      SetPlayerStretchBrushGroupHandle
-// signature: DWS-native: procedure SetPlayerStretchBrushGroupHandle(grhandle: Integer)
-// body_size: 60
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007b049c, GetDMScriptRoot
-// ====================================================================== //
+// --- SetPlayerStretchBrushGroupHandle  @0069510c  body=60  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007b049c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetPlayerStretchBrushGroupHandle(grhandle: Integer) */
@@ -834,14 +684,8 @@ void __stdcall SetPlayerStretchBrushGroupHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      006953b8
-// name:      SetPlayerStretchBrushGroupTargetAngle
-// signature: DWS-native: procedure SetPlayerStretchBrushGroupTargetAngle(grhandle: Integer; angle: Float)
-// body_size: 96
-// callers (0): (none)
-// callees (3): FUN_00510464, FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetPlayerStretchBrushGroupTargetAngle  @006953b8  body=96  c=0/3 ---
+//   callees: FUN_00510464, FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetPlayerStretchBrushGroupTargetAngle(grhandle: Integer; angle: Float) */
@@ -868,14 +712,8 @@ void __stdcall SetPlayerStretchBrushGroupTargetAngle(int grhandle,float angle)
 }
 
 
-// ====================================================================== //
-// addr:      0069541c
-// name:      SetPlayerStretchBrushGroupTargetPosition
-// signature: DWS-native: procedure SetPlayerStretchBrushGroupTargetPosition(grhandle: Integer; x: Float; z: Float)
-// body_size: 76
-// callers (0): (none)
-// callees (3): FUN_004a2144, FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetPlayerStretchBrushGroupTargetPosition  @0069541c  body=76  c=0/3 ---
+//   callees: FUN_004a2144, FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetPlayerStretchBrushGroupTargetPosition(grhandle: Integer; x: Float; z:
@@ -902,14 +740,8 @@ void __stdcall SetPlayerStretchBrushGroupTargetPosition(int grhandle,float x,flo
 }
 
 
-// ====================================================================== //
-// addr:      00695468
-// name:      SetPlayerStretchBrushGroupWallMode
-// signature: DWS-native: procedure SetPlayerStretchBrushGroupWallMode(grhandle: Integer; aval: Boolean)
-// body_size: 33
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetPlayerStretchBrushGroupWallMode  @00695468  body=33  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetPlayerStretchBrushGroupWallMode(grhandle: Integer; aval: Boolean) */
@@ -929,14 +761,8 @@ void __stdcall SetPlayerStretchBrushGroupWallMode(int grhandle,bool aval)
 }
 
 
-// ====================================================================== //
-// addr:      006984e8
-// name:      SetPlayerStretchBrushRestrictLTPoint
-// signature: DWS-native: procedure SetPlayerStretchBrushRestrictLTPoint(plhandle: Integer; ltpointx, ltpointy: Float)
-// body_size: 70
-// callers (0): (none)
-// callees (3): FUN_004a2188, FUN_00706180, GetDMScriptRoot
-// ====================================================================== //
+// --- SetPlayerStretchBrushRestrictLTPoint  @006984e8  body=70  c=0/3 ---
+//   callees: FUN_004a2188, FUN_00706180, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetPlayerStretchBrushRestrictLTPoint(plhandle: Integer; ltpointx, ltpointy:
@@ -964,14 +790,8 @@ void __stdcall SetPlayerStretchBrushRestrictLTPoint(int plhandle,float ltpointx,
 }
 
 
-// ====================================================================== //
-// addr:      006984a0
-// name:      SetPlayerStretchBrushRestrictMode
-// signature: DWS-native: procedure SetPlayerStretchBrushRestrictMode(plhandle: Integer; value: Boolean)
-// body_size: 33
-// callers (0): (none)
-// callees (2): FUN_00706180, GetDMScriptRoot
-// ====================================================================== //
+// --- SetPlayerStretchBrushRestrictMode  @006984a0  body=33  c=0/2 ---
+//   callees: FUN_00706180, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetPlayerStretchBrushRestrictMode(plhandle: Integer; value: Boolean) */
@@ -991,14 +811,8 @@ void __stdcall SetPlayerStretchBrushRestrictMode(int plhandle,bool value)
 }
 
 
-// ====================================================================== //
-// addr:      00698530
-// name:      SetPlayerStretchBrushRestrictRBPoint
-// signature: DWS-native: procedure SetPlayerStretchBrushRestrictRBPoint(plhandle: Integer; rbpointx, rbpointy: Float)
-// body_size: 70
-// callers (0): (none)
-// callees (3): FUN_004a2188, FUN_00706180, GetDMScriptRoot
-// ====================================================================== //
+// --- SetPlayerStretchBrushRestrictRBPoint  @00698530  body=70  c=0/3 ---
+//   callees: FUN_004a2188, FUN_00706180, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetPlayerStretchBrushRestrictRBPoint(plhandle: Integer; rbpointx, rbpointy:
@@ -1026,14 +840,8 @@ void __stdcall SetPlayerStretchBrushRestrictRBPoint(int plhandle,float rbpointx,
 }
 
 
-// ====================================================================== //
-// addr:      006950a0
-// name:      SetPlayerStretchBrushRowPriority
-// signature: DWS-native: procedure SetPlayerStretchBrushRowPriority(plhandle: Integer; row: Integer; priority: Integer)
-// body_size: 38
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_0079aff4, GetDMScriptRoot
-// ====================================================================== //
+// --- SetPlayerStretchBrushRowPriority  @006950a0  body=38  c=0/3 ---
+//   callees: FUN_00706180, FUN_0079aff4, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetPlayerStretchBrushRowPriority(plhandle: Integer; row: Integer; priority:
@@ -1054,14 +862,8 @@ void __stdcall SetPlayerStretchBrushRowPriority(int plhandle,int row,int priorit
 }
 
 
-// ====================================================================== //
-// addr:      00695058
-// name:      SetPlayerStretchBrushRowsCount
-// signature: DWS-native: procedure SetPlayerStretchBrushRowsCount(plhandle: Integer; count: Integer)
-// body_size: 35
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_0079afbc, GetDMScriptRoot
-// ====================================================================== //
+// --- SetPlayerStretchBrushRowsCount  @00695058  body=35  c=0/3 ---
+//   callees: FUN_00706180, FUN_0079afbc, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetPlayerStretchBrushRowsCount(plhandle: Integer; count: Integer) */
@@ -1081,14 +883,8 @@ void __stdcall SetPlayerStretchBrushRowsCount(int plhandle,int count)
 }
 
 
-// ====================================================================== //
-// addr:      00698894
-// name:      SetPlayerStretchBrushUseOffset
-// signature: DWS-native: procedure SetPlayerStretchBrushUseOffset(plhandle: Integer; useoffset: Boolean; offsetx, offsety, offsetz: Float)
-// body_size: 51
-// callers (0): (none)
-// callees (2): FUN_00706180, GetDMScriptRoot
-// ====================================================================== //
+// --- SetPlayerStretchBrushUseOffset  @00698894  body=51  c=0/2 ---
+//   callees: FUN_00706180, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetPlayerStretchBrushUseOffset(plhandle: Integer; useoffset: Boolean;
@@ -1115,14 +911,8 @@ SetPlayerStretchBrushUseOffset
 }
 
 
-// ====================================================================== //
-// addr:      006992c8
-// name:      SetPlayerStretchLogicLinesGO
-// signature: DWS-native: procedure SetPlayerStretchLogicLinesGO(plhandle: Integer; gohandle: Integer)
-// body_size: 57
-// callers (0): (none)
-// callees (4): FUN_00706090, FUN_00706180, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- SetPlayerStretchLogicLinesGO  @006992c8  body=57  c=0/4 ---
+//   callees: FUN_00706090, FUN_00706180, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: procedure SetPlayerStretchLogicLinesGO(plhandle: Integer; gohandle: Integer) */

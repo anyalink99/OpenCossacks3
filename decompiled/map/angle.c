@@ -4,26 +4,20 @@
 // =============================================================== //
 //
 // Table of contents:
-//   GetMapAngleCollisionTagByAngle                               @ 0068b418  body=41, callers=0
-//   GetMapAngleCollisionTagByIndex                               @ 0068b3ac  body=65, callers=0
-//   GetMapAngleCollisionTagExists                                @ 0068b3f0  body=37, callers=0
-//   MapAngleCollisionTagAdd                                      @ 0068b348  body=60, callers=0
-//   MapAngleCollisionTagClear                                    @ 0068b310  body=28, callers=0
-//   MapAngleCollisionTagCount                                    @ 0068b32c  body=28, callers=0
-//   MapAngleCollisionTagDelete                                   @ 0068b384  body=37, callers=0
-//   MapAngleCollisionTagLoadFromFile                             @ 0068b444  body=37, callers=0
-//   MapAngleCollisionTagSaveToFile                               @ 0068b46c  body=37, callers=0
+//   GetMapAngleCollisionTagByAngle                               @ 0068b418  body=41, c=0/3
+//   GetMapAngleCollisionTagByIndex                               @ 0068b3ac  body=65, c=0/3
+//   GetMapAngleCollisionTagExists                                @ 0068b3f0  body=37, c=0/3
+//   MapAngleCollisionTagAdd                                      @ 0068b348  body=60, c=0/3
+//   MapAngleCollisionTagClear                                    @ 0068b310  body=28, c=0/3
+//   MapAngleCollisionTagCount                                    @ 0068b32c  body=28, c=0/3
+//   MapAngleCollisionTagDelete                                   @ 0068b384  body=37, c=0/3
+//   MapAngleCollisionTagLoadFromFile                             @ 0068b444  body=37, c=0/3
+//   MapAngleCollisionTagSaveToFile                               @ 0068b46c  body=37, c=0/2
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      0068b418
-// name:      GetMapAngleCollisionTagByAngle
-// signature: DWS-native: function GetMapAngleCollisionTagByAngle(angle : Float) : Integer
-// body_size: 41
-// callers (0): (none)
-// callees (3): FUN_005dd594, FUN_00739c20, GetDMScriptRoot
-// ====================================================================== //
+// --- GetMapAngleCollisionTagByAngle  @0068b418  body=41  c=0/3 ---
+//   callees: FUN_005dd594, FUN_00739c20, GetDMScriptRoot
 
 
 /* DWS-native: function GetMapAngleCollisionTagByAngle(angle : Float) : Integer */
@@ -46,14 +40,8 @@ int __stdcall GetMapAngleCollisionTagByAngle(float angle)
 }
 
 
-// ====================================================================== //
-// addr:      0068b3ac
-// name:      GetMapAngleCollisionTagByIndex
-// signature: DWS-native: procedure GetMapAngleCollisionTagByIndex(index : Integer; var startangle : Float; var endangle : Float; var tag : Integer)
-// body_size: 65
-// callers (0): (none)
-// callees (3): FUN_005dd52c, FUN_00739c20, GetDMScriptRoot
-// ====================================================================== //
+// --- GetMapAngleCollisionTagByIndex  @0068b3ac  body=65  c=0/3 ---
+//   callees: FUN_005dd52c, FUN_00739c20, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetMapAngleCollisionTagByIndex(index : Integer; var startangle : Float; var
@@ -76,14 +64,8 @@ void __stdcall GetMapAngleCollisionTagByIndex(int index,float *startangle,float 
 }
 
 
-// ====================================================================== //
-// addr:      0068b3f0
-// name:      GetMapAngleCollisionTagExists
-// signature: DWS-native: function GetMapAngleCollisionTagExists(tag : Integer) : Boolean
-// body_size: 37
-// callers (0): (none)
-// callees (3): FUN_005dd554, FUN_00739c20, GetDMScriptRoot
-// ====================================================================== //
+// --- GetMapAngleCollisionTagExists  @0068b3f0  body=37  c=0/3 ---
+//   callees: FUN_005dd554, FUN_00739c20, GetDMScriptRoot
 
 
 /* DWS-native: function GetMapAngleCollisionTagExists(tag : Integer) : Boolean */
@@ -101,14 +83,8 @@ bool __stdcall GetMapAngleCollisionTagExists(int tag)
 }
 
 
-// ====================================================================== //
-// addr:      0068b348
-// name:      MapAngleCollisionTagAdd
-// signature: DWS-native: function MapAngleCollisionTagAdd(startangle, endangle : Float; tag : Integer) : Integer
-// body_size: 60
-// callers (0): (none)
-// callees (3): FUN_005dd4fc, FUN_00739c20, GetDMScriptRoot
-// ====================================================================== //
+// --- MapAngleCollisionTagAdd  @0068b348  body=60  c=0/3 ---
+//   callees: FUN_005dd4fc, FUN_00739c20, GetDMScriptRoot
 
 
 /* DWS-native: function MapAngleCollisionTagAdd(startangle, endangle : Float; tag : Integer) :
@@ -132,14 +108,8 @@ int __stdcall MapAngleCollisionTagAdd(float startangle,float endangle,int tag)
 }
 
 
-// ====================================================================== //
-// addr:      0068b310
-// name:      MapAngleCollisionTagClear
-// signature: DWS-native: procedure MapAngleCollisionTagClear
-// body_size: 28
-// callers (0): (none)
-// callees (3): FUN_00425d38, FUN_00739c20, GetDMScriptRoot
-// ====================================================================== //
+// --- MapAngleCollisionTagClear  @0068b310  body=28  c=0/3 ---
+//   callees: FUN_00425d38, FUN_00739c20, GetDMScriptRoot
 
 
 /* DWS-native: procedure MapAngleCollisionTagClear */
@@ -156,14 +126,8 @@ void __stdcall MapAngleCollisionTagClear(void)
 }
 
 
-// ====================================================================== //
-// addr:      0068b32c
-// name:      MapAngleCollisionTagCount
-// signature: DWS-native: function MapAngleCollisionTagCount : Integer
-// body_size: 28
-// callers (0): (none)
-// callees (3): FUN_00425ddc, FUN_00739c20, GetDMScriptRoot
-// ====================================================================== //
+// --- MapAngleCollisionTagCount  @0068b32c  body=28  c=0/3 ---
+//   callees: FUN_00425ddc, FUN_00739c20, GetDMScriptRoot
 
 
 /* DWS-native: function MapAngleCollisionTagCount : Integer */
@@ -180,14 +144,8 @@ int __stdcall MapAngleCollisionTagCount(void)
 }
 
 
-// ====================================================================== //
-// addr:      0068b384
-// name:      MapAngleCollisionTagDelete
-// signature: DWS-native: procedure MapAngleCollisionTagDelete(index : Integer)
-// body_size: 37
-// callers (0): (none)
-// callees (3): FUN_005dd508, FUN_00739c20, GetDMScriptRoot
-// ====================================================================== //
+// --- MapAngleCollisionTagDelete  @0068b384  body=37  c=0/3 ---
+//   callees: FUN_005dd508, FUN_00739c20, GetDMScriptRoot
 
 
 /* DWS-native: procedure MapAngleCollisionTagDelete(index : Integer) */
@@ -204,14 +162,8 @@ void __stdcall MapAngleCollisionTagDelete(int index)
 }
 
 
-// ====================================================================== //
-// addr:      0068b444
-// name:      MapAngleCollisionTagLoadFromFile
-// signature: DWS-native: procedure MapAngleCollisionTagLoadFromFile(const filename : String)
-// body_size: 37
-// callers (0): (none)
-// callees (3): FUN_005dd5fc, FUN_00739c20, GetDMScriptRoot
-// ====================================================================== //
+// --- MapAngleCollisionTagLoadFromFile  @0068b444  body=37  c=0/3 ---
+//   callees: FUN_005dd5fc, FUN_00739c20, GetDMScriptRoot
 
 
 /* DWS-native: procedure MapAngleCollisionTagLoadFromFile(const filename : String) */
@@ -228,14 +180,8 @@ void __stdcall MapAngleCollisionTagLoadFromFile(char *filename)
 }
 
 
-// ====================================================================== //
-// addr:      0068b46c
-// name:      MapAngleCollisionTagSaveToFile
-// signature: DWS-native: procedure MapAngleCollisionTagSaveToFile(const filename : String)
-// body_size: 37
-// callers (0): (none)
-// callees (2): FUN_00739c20, GetDMScriptRoot
-// ====================================================================== //
+// --- MapAngleCollisionTagSaveToFile  @0068b46c  body=37  c=0/2 ---
+//   callees: FUN_00739c20, GetDMScriptRoot
 
 
 /* DWS-native: procedure MapAngleCollisionTagSaveToFile(const filename : String) */

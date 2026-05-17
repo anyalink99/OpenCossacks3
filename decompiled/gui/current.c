@@ -4,28 +4,22 @@
 // =============================================================== //
 //
 // Table of contents:
-//   GUICurrentGroupDataViewerSelectionApplyProperties            @ 006791ac  body=59, callers=0
-//   GUICurrentGroupDataViewerSelectionBorderAngleStep            @ 006793c0  body=66, callers=0
-//   GUICurrentGroupDataViewerSelectionBorderColorInside          @ 00679270  body=99, callers=0
-//   GUICurrentGroupDataViewerSelectionBorderColorOutside         @ 006792d4  body=99, callers=0
-//   GUICurrentGroupDataViewerSelectionBorderOffset               @ 0067937c  body=66, callers=0
-//   GUICurrentGroupDataViewerSelectionBorderRayCastEnabled       @ 0067922c  body=66, callers=0
-//   GUICurrentGroupDataViewerSelectionBorderSize                 @ 00679338  body=66, callers=0
-//   GUICurrentGroupDataViewerSelectionBorderTouchEmptyLength     @ 00679448  body=66, callers=0
-//   GUICurrentGroupDataViewerSelectionBorderTouchEnabled         @ 0067948c  body=66, callers=0
-//   GUICurrentGroupDataViewerSelectionBorderTouchLength          @ 00679404  body=66, callers=0
-//   GetGUICurrentMouseCoord                                      @ 006787b8  body=42, callers=0
+//   GUICurrentGroupDataViewerSelectionApplyProperties            @ 006791ac  body=59, c=0/3
+//   GUICurrentGroupDataViewerSelectionBorderAngleStep            @ 006793c0  body=66, c=0/2
+//   GUICurrentGroupDataViewerSelectionBorderColorInside          @ 00679270  body=99, c=0/3
+//   GUICurrentGroupDataViewerSelectionBorderColorOutside         @ 006792d4  body=99, c=0/3
+//   GUICurrentGroupDataViewerSelectionBorderOffset               @ 0067937c  body=66, c=0/2
+//   GUICurrentGroupDataViewerSelectionBorderRayCastEnabled       @ 0067922c  body=66, c=0/2
+//   GUICurrentGroupDataViewerSelectionBorderSize                 @ 00679338  body=66, c=0/2
+//   GUICurrentGroupDataViewerSelectionBorderTouchEmptyLength     @ 00679448  body=66, c=0/2
+//   GUICurrentGroupDataViewerSelectionBorderTouchEnabled         @ 0067948c  body=66, c=0/2
+//   GUICurrentGroupDataViewerSelectionBorderTouchLength          @ 00679404  body=66, c=0/2
+//   GetGUICurrentMouseCoord                                      @ 006787b8  body=42, c=0/2
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      006791ac
-// name:      GUICurrentGroupDataViewerSelectionApplyProperties
-// signature: DWS-native: procedure GUICurrentGroupDataViewerSelectionApplyProperties
-// body_size: 59
-// callers (0): (none)
-// callees (3): FUN_005d89c4, FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUICurrentGroupDataViewerSelectionApplyProperties  @006791ac  body=59  c=0/3 ---
+//   callees: FUN_005d89c4, FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUICurrentGroupDataViewerSelectionApplyProperties */
@@ -46,14 +40,8 @@ void __stdcall GUICurrentGroupDataViewerSelectionApplyProperties(void)
 }
 
 
-// ====================================================================== //
-// addr:      006793c0
-// name:      GUICurrentGroupDataViewerSelectionBorderAngleStep
-// signature: DWS-native: procedure GUICurrentGroupDataViewerSelectionBorderAngleStep(aanglestep: Float)
-// body_size: 66
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUICurrentGroupDataViewerSelectionBorderAngleStep  @006793c0  body=66  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUICurrentGroupDataViewerSelectionBorderAngleStep(aanglestep: Float) */
@@ -74,14 +62,8 @@ void __stdcall GUICurrentGroupDataViewerSelectionBorderAngleStep(float aangleste
 }
 
 
-// ====================================================================== //
-// addr:      00679270
-// name:      GUICurrentGroupDataViewerSelectionBorderColorInside
-// signature: DWS-native: procedure GUICurrentGroupDataViewerSelectionBorderColorInside(r: Float; g: Float; b: Float; a: Float)
-// body_size: 99
-// callers (0): (none)
-// callees (3): FUN_004a21e8, FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUICurrentGroupDataViewerSelectionBorderColorInside  @00679270  body=99  c=0/3 ---
+//   callees: FUN_004a21e8, FUN_007101f0, GetDMScriptRoot
 
 
 /* WARNING: Type propagation algorithm not settling */
@@ -122,14 +104,8 @@ void __stdcall GUICurrentGroupDataViewerSelectionBorderColorInside(float r,float
 }
 
 
-// ====================================================================== //
-// addr:      006792d4
-// name:      GUICurrentGroupDataViewerSelectionBorderColorOutside
-// signature: DWS-native: procedure GUICurrentGroupDataViewerSelectionBorderColorOutside(r: Float; g: Float; b: Float; a: Float)
-// body_size: 99
-// callers (0): (none)
-// callees (3): FUN_004a21e8, FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUICurrentGroupDataViewerSelectionBorderColorOutside  @006792d4  body=99  c=0/3 ---
+//   callees: FUN_004a21e8, FUN_007101f0, GetDMScriptRoot
 
 
 /* WARNING: Type propagation algorithm not settling */
@@ -170,14 +146,8 @@ void __stdcall GUICurrentGroupDataViewerSelectionBorderColorOutside(float r,floa
 }
 
 
-// ====================================================================== //
-// addr:      0067937c
-// name:      GUICurrentGroupDataViewerSelectionBorderOffset
-// signature: DWS-native: procedure GUICurrentGroupDataViewerSelectionBorderOffset(aoffset: Float)
-// body_size: 66
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUICurrentGroupDataViewerSelectionBorderOffset  @0067937c  body=66  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUICurrentGroupDataViewerSelectionBorderOffset(aoffset: Float) */
@@ -198,14 +168,8 @@ void __stdcall GUICurrentGroupDataViewerSelectionBorderOffset(float aoffset)
 }
 
 
-// ====================================================================== //
-// addr:      0067922c
-// name:      GUICurrentGroupDataViewerSelectionBorderRayCastEnabled
-// signature: DWS-native: procedure GUICurrentGroupDataViewerSelectionBorderRayCastEnabled(araycastenabled: boolean)
-// body_size: 66
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUICurrentGroupDataViewerSelectionBorderRayCastEnabled  @0067922c  body=66  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUICurrentGroupDataViewerSelectionBorderRayCastEnabled(araycastenabled:
@@ -227,14 +191,8 @@ void __stdcall GUICurrentGroupDataViewerSelectionBorderRayCastEnabled(bool arayc
 }
 
 
-// ====================================================================== //
-// addr:      00679338
-// name:      GUICurrentGroupDataViewerSelectionBorderSize
-// signature: DWS-native: procedure GUICurrentGroupDataViewerSelectionBorderSize(asize: Float)
-// body_size: 66
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUICurrentGroupDataViewerSelectionBorderSize  @00679338  body=66  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUICurrentGroupDataViewerSelectionBorderSize(asize: Float) */
@@ -255,14 +213,8 @@ void __stdcall GUICurrentGroupDataViewerSelectionBorderSize(float asize)
 }
 
 
-// ====================================================================== //
-// addr:      00679448
-// name:      GUICurrentGroupDataViewerSelectionBorderTouchEmptyLength
-// signature: DWS-native: procedure GUICurrentGroupDataViewerSelectionBorderTouchEmptyLength(atouchemptylength: Float)
-// body_size: 66
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUICurrentGroupDataViewerSelectionBorderTouchEmptyLength  @00679448  body=66  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUICurrentGroupDataViewerSelectionBorderTouchEmptyLength(atouchemptylength:
@@ -284,14 +236,8 @@ void __stdcall GUICurrentGroupDataViewerSelectionBorderTouchEmptyLength(float at
 }
 
 
-// ====================================================================== //
-// addr:      0067948c
-// name:      GUICurrentGroupDataViewerSelectionBorderTouchEnabled
-// signature: DWS-native: procedure GUICurrentGroupDataViewerSelectionBorderTouchEnabled(atouchenabled: boolean)
-// body_size: 66
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUICurrentGroupDataViewerSelectionBorderTouchEnabled  @0067948c  body=66  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUICurrentGroupDataViewerSelectionBorderTouchEnabled(atouchenabled:
@@ -313,14 +259,8 @@ void __stdcall GUICurrentGroupDataViewerSelectionBorderTouchEnabled(bool atouche
 }
 
 
-// ====================================================================== //
-// addr:      00679404
-// name:      GUICurrentGroupDataViewerSelectionBorderTouchLength
-// signature: DWS-native: procedure GUICurrentGroupDataViewerSelectionBorderTouchLength(atouchlength: Float)
-// body_size: 66
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUICurrentGroupDataViewerSelectionBorderTouchLength  @00679404  body=66  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUICurrentGroupDataViewerSelectionBorderTouchLength(atouchlength: Float) */
@@ -341,14 +281,8 @@ void __stdcall GUICurrentGroupDataViewerSelectionBorderTouchLength(float atouchl
 }
 
 
-// ====================================================================== //
-// addr:      006787b8
-// name:      GetGUICurrentMouseCoord
-// signature: DWS-native: procedure GetGUICurrentMouseCoord(var ax, ay: Integer)
-// body_size: 42
-// callers (0): (none)
-// callees (2): FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUICurrentMouseCoord  @006787b8  body=42  c=0/2 ---
+//   callees: FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetGUICurrentMouseCoord(var ax, ay: Integer) */

@@ -4,30 +4,24 @@
 // =============================================================== //
 //
 // Table of contents:
-//   ProcessPlayerSLogicFrmAntiCover                              @ 00695f38  body=59, callers=0
-//   ProcessPlayerSLogicFrmClassicAttack                          @ 006955f0  body=245, callers=0
-//   ProcessPlayerSLogicFrmClassicDefence                         @ 006954f8  body=245, callers=0
-//   ProcessPlayerSLogicFrmDeepAttack                             @ 006957e0  body=245, callers=0
-//   ProcessPlayerSLogicFrmDeepDefence                            @ 006956e8  body=245, callers=0
-//   ProcessPlayerSLogicFrmLeftFlankAttack                        @ 00695bc0  body=245, callers=0
-//   ProcessPlayerSLogicFrmLeftFlankDefence                       @ 00695ac8  body=245, callers=0
-//   ProcessPlayerSLogicFrmLine                                   @ 00695cb8  body=245, callers=0
-//   ProcessPlayerSLogicFrmPoint                                  @ 00695db0  body=245, callers=0
-//   ProcessPlayerSLogicFrmPointDot                               @ 00695ea8  body=141, callers=0
-//   ProcessPlayerSLogicFrmRightFlankAttack                       @ 006959d0  body=245, callers=0
-//   ProcessPlayerSLogicFrmRightFlankDefence                      @ 006958d8  body=245, callers=0
-//   ProcessPlayerSLogicFrmRotate                                 @ 0069603c  body=129, callers=0
+//   ProcessPlayerSLogicFrmAntiCover                              @ 00695f38  body=59, c=0/3
+//   ProcessPlayerSLogicFrmClassicAttack                          @ 006955f0  body=245, c=0/6
+//   ProcessPlayerSLogicFrmClassicDefence                         @ 006954f8  body=245, c=0/6
+//   ProcessPlayerSLogicFrmDeepAttack                             @ 006957e0  body=245, c=0/6
+//   ProcessPlayerSLogicFrmDeepDefence                            @ 006956e8  body=245, c=0/6
+//   ProcessPlayerSLogicFrmLeftFlankAttack                        @ 00695bc0  body=245, c=0/6
+//   ProcessPlayerSLogicFrmLeftFlankDefence                       @ 00695ac8  body=245, c=0/6
+//   ProcessPlayerSLogicFrmLine                                   @ 00695cb8  body=245, c=0/6
+//   ProcessPlayerSLogicFrmPoint                                  @ 00695db0  body=245, c=0/6
+//   ProcessPlayerSLogicFrmPointDot                               @ 00695ea8  body=141, c=0/6
+//   ProcessPlayerSLogicFrmRightFlankAttack                       @ 006959d0  body=245, c=0/6
+//   ProcessPlayerSLogicFrmRightFlankDefence                      @ 006958d8  body=245, c=0/6
+//   ProcessPlayerSLogicFrmRotate                                 @ 0069603c  body=129, c=0/5
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      00695f38
-// name:      ProcessPlayerSLogicFrmAntiCover
-// signature: DWS-native: function ProcessPlayerSLogicFrmAntiCover(plhandle: Integer): Boolean
-// body_size: 59
-// callers (0): (none)
-// callees (3): FUN_00706180, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- ProcessPlayerSLogicFrmAntiCover  @00695f38  body=59  c=0/3 ---
+//   callees: FUN_00706180, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: function ProcessPlayerSLogicFrmAntiCover(plhandle: Integer): Boolean */
@@ -56,14 +50,8 @@ bool __stdcall ProcessPlayerSLogicFrmAntiCover(int plhandle)
 }
 
 
-// ====================================================================== //
-// addr:      006955f0
-// name:      ProcessPlayerSLogicFrmClassicAttack
-// signature: DWS-native: function ProcessPlayerSLogicFrmClassicAttack(plhandle: Integer; posx: Float; posy: Float; usedirection: Boolean; dirx: Float; diry: Float): Boolean
-// body_size: 245
-// callers (0): (none)
-// callees (6): FUN_004a2144, FUN_00706180, FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- ProcessPlayerSLogicFrmClassicAttack  @006955f0  body=245  c=0/6 ---
+//   callees: FUN_004a2144, FUN_00706180, FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: function ProcessPlayerSLogicFrmClassicAttack(plhandle: Integer; posx: Float; posy:
@@ -123,14 +111,8 @@ ProcessPlayerSLogicFrmClassicAttack
 }
 
 
-// ====================================================================== //
-// addr:      006954f8
-// name:      ProcessPlayerSLogicFrmClassicDefence
-// signature: DWS-native: function ProcessPlayerSLogicFrmClassicDefence(plhandle: Integer; posx: Float; posy: Float; usedirection: Boolean; dirx: Float; diry: Float): Boolean
-// body_size: 245
-// callers (0): (none)
-// callees (6): FUN_004a2144, FUN_00706180, FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- ProcessPlayerSLogicFrmClassicDefence  @006954f8  body=245  c=0/6 ---
+//   callees: FUN_004a2144, FUN_00706180, FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: function ProcessPlayerSLogicFrmClassicDefence(plhandle: Integer; posx: Float; posy:
@@ -190,14 +172,8 @@ ProcessPlayerSLogicFrmClassicDefence
 }
 
 
-// ====================================================================== //
-// addr:      006957e0
-// name:      ProcessPlayerSLogicFrmDeepAttack
-// signature: DWS-native: function ProcessPlayerSLogicFrmDeepAttack(plhandle: Integer; posx: Float; posy: Float; usedirection: Boolean; dirx: Float; diry: Float): Boolean
-// body_size: 245
-// callers (0): (none)
-// callees (6): FUN_004a2144, FUN_00706180, FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- ProcessPlayerSLogicFrmDeepAttack  @006957e0  body=245  c=0/6 ---
+//   callees: FUN_004a2144, FUN_00706180, FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: function ProcessPlayerSLogicFrmDeepAttack(plhandle: Integer; posx: Float; posy:
@@ -257,14 +233,8 @@ ProcessPlayerSLogicFrmDeepAttack
 }
 
 
-// ====================================================================== //
-// addr:      006956e8
-// name:      ProcessPlayerSLogicFrmDeepDefence
-// signature: DWS-native: function ProcessPlayerSLogicFrmDeepDefence(plhandle: Integer; posx: Float; posy: Float; usedirection: Boolean; dirx: Float; diry: Float): Boolean
-// body_size: 245
-// callers (0): (none)
-// callees (6): FUN_004a2144, FUN_00706180, FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- ProcessPlayerSLogicFrmDeepDefence  @006956e8  body=245  c=0/6 ---
+//   callees: FUN_004a2144, FUN_00706180, FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: function ProcessPlayerSLogicFrmDeepDefence(plhandle: Integer; posx: Float; posy:
@@ -324,14 +294,8 @@ ProcessPlayerSLogicFrmDeepDefence
 }
 
 
-// ====================================================================== //
-// addr:      00695bc0
-// name:      ProcessPlayerSLogicFrmLeftFlankAttack
-// signature: DWS-native: function ProcessPlayerSLogicFrmLeftFlankAttack(plhandle: Integer; posx: Float; posy: Float; usedirection: Boolean; dirx: Float; diry: Float): Boolean
-// body_size: 245
-// callers (0): (none)
-// callees (6): FUN_004a2144, FUN_00706180, FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- ProcessPlayerSLogicFrmLeftFlankAttack  @00695bc0  body=245  c=0/6 ---
+//   callees: FUN_004a2144, FUN_00706180, FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: function ProcessPlayerSLogicFrmLeftFlankAttack(plhandle: Integer; posx: Float; posy:
@@ -391,14 +355,8 @@ ProcessPlayerSLogicFrmLeftFlankAttack
 }
 
 
-// ====================================================================== //
-// addr:      00695ac8
-// name:      ProcessPlayerSLogicFrmLeftFlankDefence
-// signature: DWS-native: function ProcessPlayerSLogicFrmLeftFlankDefence(plhandle: Integer; posx: Float; posy: Float; usedirection: Boolean; dirx: Float; diry: Float): Boolean
-// body_size: 245
-// callers (0): (none)
-// callees (6): FUN_004a2144, FUN_00706180, FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- ProcessPlayerSLogicFrmLeftFlankDefence  @00695ac8  body=245  c=0/6 ---
+//   callees: FUN_004a2144, FUN_00706180, FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: function ProcessPlayerSLogicFrmLeftFlankDefence(plhandle: Integer; posx: Float; posy:
@@ -458,14 +416,8 @@ ProcessPlayerSLogicFrmLeftFlankDefence
 }
 
 
-// ====================================================================== //
-// addr:      00695cb8
-// name:      ProcessPlayerSLogicFrmLine
-// signature: DWS-native: function ProcessPlayerSLogicFrmLine(plhandle: Integer; posx: Float; posy: Float; usedirection: Boolean; dirx: Float; diry: Float): Boolean
-// body_size: 245
-// callers (0): (none)
-// callees (6): FUN_004a2144, FUN_00706180, FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- ProcessPlayerSLogicFrmLine  @00695cb8  body=245  c=0/6 ---
+//   callees: FUN_004a2144, FUN_00706180, FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: function ProcessPlayerSLogicFrmLine(plhandle: Integer; posx: Float; posy: Float;
@@ -525,14 +477,8 @@ ProcessPlayerSLogicFrmLine
 }
 
 
-// ====================================================================== //
-// addr:      00695db0
-// name:      ProcessPlayerSLogicFrmPoint
-// signature: DWS-native: function ProcessPlayerSLogicFrmPoint(plhandle: Integer; posx: Float; posy: Float; usedirection: Boolean; dirx: Float; diry: Float): Boolean
-// body_size: 245
-// callers (0): (none)
-// callees (6): FUN_004a2144, FUN_00706180, FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- ProcessPlayerSLogicFrmPoint  @00695db0  body=245  c=0/6 ---
+//   callees: FUN_004a2144, FUN_00706180, FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: function ProcessPlayerSLogicFrmPoint(plhandle: Integer; posx: Float; posy: Float;
@@ -592,14 +538,8 @@ ProcessPlayerSLogicFrmPoint
 }
 
 
-// ====================================================================== //
-// addr:      00695ea8
-// name:      ProcessPlayerSLogicFrmPointDot
-// signature: DWS-native: function ProcessPlayerSLogicFrmPointDot(plhandle: Integer; posx: Float; posy: Float): Boolean
-// body_size: 141
-// callers (0): (none)
-// callees (6): FUN_004a2144, FUN_00706180, FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- ProcessPlayerSLogicFrmPointDot  @00695ea8  body=141  c=0/6 ---
+//   callees: FUN_004a2144, FUN_00706180, FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: function ProcessPlayerSLogicFrmPointDot(plhandle: Integer; posx: Float; posy: Float):
@@ -641,14 +581,8 @@ bool __stdcall ProcessPlayerSLogicFrmPointDot(int plhandle,float posx,float posy
 }
 
 
-// ====================================================================== //
-// addr:      006959d0
-// name:      ProcessPlayerSLogicFrmRightFlankAttack
-// signature: DWS-native: function ProcessPlayerSLogicFrmRightFlankAttack(plhandle: Integer; posx: Float; posy: Float; usedirection: Boolean; dirx: Float; diry: Float): Boolean
-// body_size: 245
-// callers (0): (none)
-// callees (6): FUN_004a2144, FUN_00706180, FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- ProcessPlayerSLogicFrmRightFlankAttack  @006959d0  body=245  c=0/6 ---
+//   callees: FUN_004a2144, FUN_00706180, FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: function ProcessPlayerSLogicFrmRightFlankAttack(plhandle: Integer; posx: Float; posy:
@@ -708,14 +642,8 @@ ProcessPlayerSLogicFrmRightFlankAttack
 }
 
 
-// ====================================================================== //
-// addr:      006958d8
-// name:      ProcessPlayerSLogicFrmRightFlankDefence
-// signature: DWS-native: function ProcessPlayerSLogicFrmRightFlankDefence(plhandle: Integer; posx: Float; posy: Float; usedirection: Boolean; dirx: Float; diry: Float): Boolean
-// body_size: 245
-// callers (0): (none)
-// callees (6): FUN_004a2144, FUN_00706180, FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- ProcessPlayerSLogicFrmRightFlankDefence  @006958d8  body=245  c=0/6 ---
+//   callees: FUN_004a2144, FUN_00706180, FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: function ProcessPlayerSLogicFrmRightFlankDefence(plhandle: Integer; posx: Float;
@@ -775,14 +703,8 @@ ProcessPlayerSLogicFrmRightFlankDefence
 }
 
 
-// ====================================================================== //
-// addr:      0069603c
-// name:      ProcessPlayerSLogicFrmRotate
-// signature: DWS-native: procedure ProcessPlayerSLogicFrmRotate(plhandle: Integer; posx: Float; posy: Float; dirx: Float; diry: Float; changepos: Boolean)
-// body_size: 129
-// callers (0): (none)
-// callees (5): FUN_004a2144, FUN_00706180, FUN_007a1bb0, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- ProcessPlayerSLogicFrmRotate  @0069603c  body=129  c=0/5 ---
+//   callees: FUN_004a2144, FUN_00706180, FUN_007a1bb0, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: procedure ProcessPlayerSLogicFrmRotate(plhandle: Integer; posx: Float; posy: Float;

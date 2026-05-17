@@ -4,25 +4,19 @@
 // =============================================================== //
 //
 // Table of contents:
-//   GetGameObjectBVRayCastIntersectEnabledByHandle               @ 00655d94  body=35, callers=0
-//   GetGameObjectBVTestEnabledByHandle                           @ 00655308  body=33, callers=0
-//   GetGameObjectBVTestShpereRadiusByHandle                      @ 0065534c  body=45, callers=0
-//   GetGameObjectBVUseTrackNodeByHandle                          @ 00655dfc  body=58, callers=0
-//   SetGameObjectBVRayCastIntersectEnabledByHandle               @ 00655db8  body=68, callers=0
-//   SetGameObjectBVTestEnabledByHandle                           @ 006552e8  body=32, callers=0
-//   SetGameObjectBVTestShpereRadiusByHandle                      @ 0065532c  body=32, callers=0
-//   SetGameObjectBVUseTrackNodeByHandle                          @ 00655e38  body=57, callers=0
+//   GetGameObjectBVRayCastIntersectEnabledByHandle               @ 00655d94  body=35, c=0/3
+//   GetGameObjectBVTestEnabledByHandle                           @ 00655308  body=33, c=0/3
+//   GetGameObjectBVTestShpereRadiusByHandle                      @ 0065534c  body=45, c=0/3
+//   GetGameObjectBVUseTrackNodeByHandle                          @ 00655dfc  body=58, c=0/3
+//   SetGameObjectBVRayCastIntersectEnabledByHandle               @ 00655db8  body=68, c=0/3
+//   SetGameObjectBVTestEnabledByHandle                           @ 006552e8  body=32, c=0/3
+//   SetGameObjectBVTestShpereRadiusByHandle                      @ 0065532c  body=32, c=0/3
+//   SetGameObjectBVUseTrackNodeByHandle                          @ 00655e38  body=57, c=0/3
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      00655d94
-// name:      GetGameObjectBVRayCastIntersectEnabledByHandle
-// signature: DWS-native: function GetGameObjectBVRayCastIntersectEnabledByHandle(const gohandle: Integer): Boolean
-// body_size: 35
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_007cd02c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectBVRayCastIntersectEnabledByHandle  @00655d94  body=35  c=0/3 ---
+//   callees: FUN_00706090, FUN_007cd02c, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectBVRayCastIntersectEnabledByHandle(const gohandle: Integer):
@@ -44,14 +38,8 @@ bool __stdcall GetGameObjectBVRayCastIntersectEnabledByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      00655308
-// name:      GetGameObjectBVTestEnabledByHandle
-// signature: DWS-native: function GetGameObjectBVTestEnabledByHandle(gohandle: Integer): Boolean
-// body_size: 33
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_007cd0d0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectBVTestEnabledByHandle  @00655308  body=33  c=0/3 ---
+//   callees: FUN_00706090, FUN_007cd0d0, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectBVTestEnabledByHandle(gohandle: Integer): Boolean */
@@ -75,14 +63,8 @@ bool __stdcall GetGameObjectBVTestEnabledByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      0065534c
-// name:      GetGameObjectBVTestShpereRadiusByHandle
-// signature: DWS-native: function GetGameObjectBVTestShpereRadiusByHandle(gohandle: Integer): Float
-// body_size: 45
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_007cd104, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectBVTestShpereRadiusByHandle  @0065534c  body=45  c=0/3 ---
+//   callees: FUN_00706090, FUN_007cd104, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectBVTestShpereRadiusByHandle(gohandle: Integer): Float */
@@ -106,14 +88,8 @@ float __stdcall GetGameObjectBVTestShpereRadiusByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      00655dfc
-// name:      GetGameObjectBVUseTrackNodeByHandle
-// signature: DWS-native: function GetGameObjectBVUseTrackNodeByHandle(const gohandle: Integer): Boolean
-// body_size: 58
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_007cd02c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectBVUseTrackNodeByHandle  @00655dfc  body=58  c=0/3 ---
+//   callees: FUN_00706090, FUN_007cd02c, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectBVUseTrackNodeByHandle(const gohandle: Integer): Boolean */
@@ -134,14 +110,8 @@ bool __stdcall GetGameObjectBVUseTrackNodeByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      00655db8
-// name:      SetGameObjectBVRayCastIntersectEnabledByHandle
-// signature: DWS-native: procedure SetGameObjectBVRayCastIntersectEnabledByHandle(const gohandle: Integer; const cenabled: Boolean)
-// body_size: 68
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_00846754, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectBVRayCastIntersectEnabledByHandle  @00655db8  body=68  c=0/3 ---
+//   callees: FUN_00706090, FUN_00846754, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectBVRayCastIntersectEnabledByHandle(const gohandle: Integer;
@@ -166,14 +136,8 @@ void __stdcall SetGameObjectBVRayCastIntersectEnabledByHandle(int gohandle,bool 
 }
 
 
-// ====================================================================== //
-// addr:      006552e8
-// name:      SetGameObjectBVTestEnabledByHandle
-// signature: DWS-native: procedure SetGameObjectBVTestEnabledByHandle(gohandle: Integer; val: Boolean)
-// body_size: 32
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_007cd140, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectBVTestEnabledByHandle  @006552e8  body=32  c=0/3 ---
+//   callees: FUN_00706090, FUN_007cd140, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectBVTestEnabledByHandle(gohandle: Integer; val: Boolean) */
@@ -193,14 +157,8 @@ void __stdcall SetGameObjectBVTestEnabledByHandle(int gohandle,bool val)
 }
 
 
-// ====================================================================== //
-// addr:      0065532c
-// name:      SetGameObjectBVTestShpereRadiusByHandle
-// signature: DWS-native: procedure SetGameObjectBVTestShpereRadiusByHandle(gohandle: Integer; val: Float)
-// body_size: 32
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_007cd170, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectBVTestShpereRadiusByHandle  @0065532c  body=32  c=0/3 ---
+//   callees: FUN_00706090, FUN_007cd170, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectBVTestShpereRadiusByHandle(gohandle: Integer; val: Float) */
@@ -220,14 +178,8 @@ void __stdcall SetGameObjectBVTestShpereRadiusByHandle(int gohandle,float val)
 }
 
 
-// ====================================================================== //
-// addr:      00655e38
-// name:      SetGameObjectBVUseTrackNodeByHandle
-// signature: DWS-native: procedure SetGameObjectBVUseTrackNodeByHandle(const gohandle: Integer; const cbvusetracknode: Boolean)
-// body_size: 57
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_007cd02c, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectBVUseTrackNodeByHandle  @00655e38  body=57  c=0/3 ---
+//   callees: FUN_00706090, FUN_007cd02c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectBVUseTrackNodeByHandle(const gohandle: Integer; const

@@ -4,85 +4,79 @@
 // =============================================================== //
 //
 // Table of contents:
-//   GetCameraAbsoluteBackwardDirection                           @ 005ff500  body=62, callers=0
-//   GetCameraAbsoluteForwardDirection                            @ 005ff4c8  body=53, callers=0
-//   GetCameraAbsoluteHeightByXZ                                  @ 005ff810  body=64, callers=0
-//   GetCameraAbsoluteLeftDirection                               @ 005ff450  body=53, callers=0
-//   GetCameraAbsolutePosition                                    @ 005ff540  body=83, callers=0
-//   GetCameraAbsoluteRightDirection                              @ 005ff488  body=62, callers=0
-//   GetCameraAutoRayCast                                         @ 005ffe1c  body=34, callers=0
-//   GetCameraBounded                                             @ 00600774  body=20, callers=0
-//   GetCameraControlMode                                         @ 005fefe0  body=32, callers=0
-//   GetCameraControlMouseWheelDistance                           @ 005ff04c  body=18, callers=0
-//   GetCameraControlMouseWheelRotate                             @ 005ff038  body=18, callers=0
-//   GetCameraCurrentTrackIndex                                   @ 005ff16c  body=31, callers=0
-//   GetCameraDepthOfView                                         @ 006009e8  body=28, callers=0
-//   GetCameraDistToGroups                                        @ 00600738  body=28, callers=0
-//   GetCameraDistanceToTargetObject                              @ 00600854  body=48, callers=0
-//   GetCameraDynamicDOF                                          @ 00600a20  body=20, callers=0
-//   GetCameraDynamicFocalLength                                  @ 00600884  body=20, callers=0
-//   GetCameraExist                                               @ 006007fc  body=65, callers=0
-//   GetCameraFieldOfViewByFocalLength                            @ 00600f28  body=86, callers=0
-//   GetCameraFocalLengthByFieldOfView                            @ 00600f8c  body=58, callers=0
-//   GetCameraFocalLengthInfo                                     @ 00600ddc  body=79, callers=0
-//   GetCameraFreeRotationInfo                                    @ 00600d20  body=109, callers=0
-//   GetCameraFreeRotationMode                                    @ 00600840  body=20, callers=0
-//   GetCameraFrustumQuadrangle                                   @ 00600e98  body=144, callers=0
-//   GetCameraHandle                                              @ 00600fcc  body=14, callers=0
-//   GetCameraHeightTarget                                        @ 006007a4  body=28, callers=0
-//   GetCameraMarkObjectHandle                                    @ 005ffdd0  body=33, callers=0
-//   GetCameraMouseDistanceSpeed                                  @ 00600ff0  body=26, callers=0
-//   GetCameraMouseRotateFactor                                   @ 00601028  body=26, callers=0
-//   GetCameraMoveSpeedToMark                                     @ 005ffc10  body=46, callers=0
-//   GetCameraMoveToMarkObject                                    @ 005ffd2c  body=34, callers=0
-//   GetCameraPosition                                            @ 005ff594  body=49, callers=0
-//   GetCameraProgressEnable                                      @ 005fefa8  body=20, callers=0
-//   GetCameraPropertieFileName                                   @ 006007dc  body=32, callers=0
-//   GetCameraRelativeMarkQuarter                                 @ 005ffcc8  body=58, callers=0
-//   GetCameraRestrictInfo                                        @ 00600c2c  body=117, callers=0
-//   GetCameraSceneScale                                          @ 00600e60  body=55, callers=0
-//   GetCameraTargetHandle                                        @ 00600fdc  body=20, callers=0
-//   GetCameraTargetPosition                                      @ 005ff5c8  body=55, callers=0
-//   GetCameraTurnSpeedToMark                                     @ 005ffc68  body=46, callers=0
-//   GetCameraTurnToMarkObject                                    @ 005ffd78  body=34, callers=0
-//   IsCameraMoveToPosition                                       @ 006006b4  body=20, callers=0
-//   SetCameraAutoRayCast                                         @ 005ffdf4  body=40, callers=0
-//   SetCameraBounded                                             @ 00600788  body=28, callers=0
-//   SetCameraControlMode                                         @ 005fefbc  body=33, callers=0
-//   SetCameraControlMouseWheelDistance                           @ 005ff01c  body=27, callers=0
-//   SetCameraControlMouseWheelRotate                             @ 005ff000  body=27, callers=0
-//   SetCameraCurrentTrackIndex                                   @ 005ff2d4  body=43, callers=0
-//   SetCameraDepthOfView                                         @ 00600a04  body=28, callers=0
-//   SetCameraDistToGroups                                        @ 00600754  body=29, callers=0
-//   SetCameraDynamicDOF                                          @ 00600a34  body=29, callers=0
-//   SetCameraDynamicFocalLength                                  @ 00600898  body=29, callers=0
-//   SetCameraEventDistance                                       @ 006010ec  body=26, callers=0
-//   SetCameraEventWheelDelta                                     @ 00601060  body=139, callers=0
-//   SetCameraFocalLengthInfo                                     @ 00600d90  body=73, callers=0
-//   SetCameraFreeRotationInfo                                    @ 00600ca4  body=122, callers=0
-//   SetCameraMarkObjectByHandle                                  @ 005ffd9c  body=51, callers=0
-//   SetCameraMouseDistanceSpeed                                  @ 0060100c  body=26, callers=0
-//   SetCameraMouseRotateFactor                                   @ 00601044  body=26, callers=0
-//   SetCameraMoveSpeedToMark                                     @ 005ffbe8  body=40, callers=0
-//   SetCameraMoveToMarkObject                                    @ 005ffd04  body=39, callers=0
-//   SetCameraProgressEnable                                      @ 005fef88  body=29, callers=0
-//   SetCameraPropertiesFromFile                                  @ 006007c0  body=26, callers=0
-//   SetCameraRelativeMarkQuarter                                 @ 005ffc98  body=46, callers=0
-//   SetCameraRestrictInfo                                        @ 00600bb4  body=120, callers=0
-//   SetCameraSceneScale                                          @ 00600e2c  body=49, callers=0
-//   SetCameraTurnSpeedToMark                                     @ 005ffc40  body=40, callers=0
-//   SetCameraTurnToMarkObject                                    @ 005ffd50  body=39, callers=0
+//   GetCameraAbsoluteBackwardDirection                           @ 005ff500  body=62, c=0/2
+//   GetCameraAbsoluteForwardDirection                            @ 005ff4c8  body=53, c=0/2
+//   GetCameraAbsoluteHeightByXZ                                  @ 005ff810  body=64, c=0/3
+//   GetCameraAbsoluteLeftDirection                               @ 005ff450  body=53, c=0/2
+//   GetCameraAbsolutePosition                                    @ 005ff540  body=83, c=0/3
+//   GetCameraAbsoluteRightDirection                              @ 005ff488  body=62, c=0/2
+//   GetCameraAutoRayCast                                         @ 005ffe1c  body=34, c=0/2
+//   GetCameraBounded                                             @ 00600774  body=20, c=0/2
+//   GetCameraControlMode                                         @ 005fefe0  body=32, c=0/2
+//   GetCameraControlMouseWheelDistance                           @ 005ff04c  body=18, c=0/1
+//   GetCameraControlMouseWheelRotate                             @ 005ff038  body=18, c=0/1
+//   GetCameraCurrentTrackIndex                                   @ 005ff16c  body=31, c=0/2
+//   GetCameraDepthOfView                                         @ 006009e8  body=28, c=0/2
+//   GetCameraDistToGroups                                        @ 00600738  body=28, c=0/2
+//   GetCameraDistanceToTargetObject                              @ 00600854  body=48, c=0/4
+//   GetCameraDynamicDOF                                          @ 00600a20  body=20, c=0/2
+//   GetCameraDynamicFocalLength                                  @ 00600884  body=20, c=0/2
+//   GetCameraExist                                               @ 006007fc  body=65, c=0/4
+//   GetCameraFieldOfViewByFocalLength                            @ 00600f28  body=86, c=0/2
+//   GetCameraFocalLengthByFieldOfView                            @ 00600f8c  body=58, c=0/2
+//   GetCameraFocalLengthInfo                                     @ 00600ddc  body=79, c=0/2
+//   GetCameraFreeRotationInfo                                    @ 00600d20  body=109, c=0/2
+//   GetCameraFreeRotationMode                                    @ 00600840  body=20, c=0/2
+//   GetCameraFrustumQuadrangle                                   @ 00600e98  body=144, c=0/2
+//   GetCameraHandle                                              @ 00600fcc  body=14, c=0/2
+//   GetCameraHeightTarget                                        @ 006007a4  body=28, c=0/2
+//   GetCameraMarkObjectHandle                                    @ 005ffdd0  body=33, c=0/3
+//   GetCameraMouseDistanceSpeed                                  @ 00600ff0  body=26, c=0/1
+//   GetCameraMouseRotateFactor                                   @ 00601028  body=26, c=0/1
+//   GetCameraMoveSpeedToMark                                     @ 005ffc10  body=46, c=0/2
+//   GetCameraMoveToMarkObject                                    @ 005ffd2c  body=34, c=0/2
+//   GetCameraPosition                                            @ 005ff594  body=49, c=0/2
+//   GetCameraProgressEnable                                      @ 005fefa8  body=20, c=0/2
+//   GetCameraPropertieFileName                                   @ 006007dc  body=32, c=0/2
+//   GetCameraRelativeMarkQuarter                                 @ 005ffcc8  body=58, c=0/4
+//   GetCameraRestrictInfo                                        @ 00600c2c  body=117, c=0/2
+//   GetCameraSceneScale                                          @ 00600e60  body=55, c=0/2
+//   GetCameraTargetHandle                                        @ 00600fdc  body=20, c=0/2
+//   GetCameraTargetPosition                                      @ 005ff5c8  body=55, c=0/2
+//   GetCameraTurnSpeedToMark                                     @ 005ffc68  body=46, c=0/2
+//   GetCameraTurnToMarkObject                                    @ 005ffd78  body=34, c=0/2
+//   IsCameraMoveToPosition                                       @ 006006b4  body=20, c=0/2
+//   SetCameraAutoRayCast                                         @ 005ffdf4  body=40, c=0/2
+//   SetCameraBounded                                             @ 00600788  body=28, c=0/3
+//   SetCameraControlMode                                         @ 005fefbc  body=33, c=0/3
+//   SetCameraControlMouseWheelDistance                           @ 005ff01c  body=27, c=0/1
+//   SetCameraControlMouseWheelRotate                             @ 005ff000  body=27, c=0/1
+//   SetCameraCurrentTrackIndex                                   @ 005ff2d4  body=43, c=0/3
+//   SetCameraDepthOfView                                         @ 00600a04  body=28, c=0/3
+//   SetCameraDistToGroups                                        @ 00600754  body=29, c=0/2
+//   SetCameraDynamicDOF                                          @ 00600a34  body=29, c=0/2
+//   SetCameraDynamicFocalLength                                  @ 00600898  body=29, c=0/2
+//   SetCameraEventDistance                                       @ 006010ec  body=26, c=0/2
+//   SetCameraEventWheelDelta                                     @ 00601060  body=139, c=0/3
+//   SetCameraFocalLengthInfo                                     @ 00600d90  body=73, c=0/2
+//   SetCameraFreeRotationInfo                                    @ 00600ca4  body=122, c=0/2
+//   SetCameraMarkObjectByHandle                                  @ 005ffd9c  body=51, c=0/4
+//   SetCameraMouseDistanceSpeed                                  @ 0060100c  body=26, c=0/2
+//   SetCameraMouseRotateFactor                                   @ 00601044  body=26, c=0/2
+//   SetCameraMoveSpeedToMark                                     @ 005ffbe8  body=40, c=0/2
+//   SetCameraMoveToMarkObject                                    @ 005ffd04  body=39, c=0/3
+//   SetCameraProgressEnable                                      @ 005fef88  body=29, c=0/2
+//   SetCameraPropertiesFromFile                                  @ 006007c0  body=26, c=0/2
+//   SetCameraRelativeMarkQuarter                                 @ 005ffc98  body=46, c=0/4
+//   SetCameraRestrictInfo                                        @ 00600bb4  body=120, c=0/3
+//   SetCameraSceneScale                                          @ 00600e2c  body=49, c=0/4
+//   SetCameraTurnSpeedToMark                                     @ 005ffc40  body=40, c=0/2
+//   SetCameraTurnToMarkObject                                    @ 005ffd50  body=39, c=0/3
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      005ff500
-// name:      GetCameraAbsoluteBackwardDirection
-// signature: DWS-native: procedure GetCameraAbsoluteBackwardDirection(var x: Float; var y: Float; var z: Float)
-// body_size: 62
-// callers (0): (none)
-// callees (2): FUN_00710280, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCameraAbsoluteBackwardDirection  @005ff500  body=62  c=0/2 ---
+//   callees: FUN_00710280, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetCameraAbsoluteBackwardDirection(var x: Float; var y: Float; var z:
@@ -102,14 +96,8 @@ void __stdcall GetCameraAbsoluteBackwardDirection(float *x,float *y,float *z)
 }
 
 
-// ====================================================================== //
-// addr:      005ff4c8
-// name:      GetCameraAbsoluteForwardDirection
-// signature: DWS-native: procedure GetCameraAbsoluteForwardDirection(var x: Float; var y: Float; var z: Float)
-// body_size: 53
-// callers (0): (none)
-// callees (2): FUN_00710280, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCameraAbsoluteForwardDirection  @005ff4c8  body=53  c=0/2 ---
+//   callees: FUN_00710280, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetCameraAbsoluteForwardDirection(var x: Float; var y: Float; var z: Float)
@@ -129,14 +117,8 @@ void __stdcall GetCameraAbsoluteForwardDirection(float *x,float *y,float *z)
 }
 
 
-// ====================================================================== //
-// addr:      005ff810
-// name:      GetCameraAbsoluteHeightByXZ
-// signature: DWS-native: function GetCameraAbsoluteHeightByXZ(x: Float; z: Float): Float
-// body_size: 64
-// callers (0): (none)
-// callees (3): FUN_007101f8, FUN_0080ffe0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCameraAbsoluteHeightByXZ  @005ff810  body=64  c=0/3 ---
+//   callees: FUN_007101f8, FUN_0080ffe0, GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraAbsoluteHeightByXZ(x: Float; z: Float): Float */
@@ -157,14 +139,8 @@ float __stdcall GetCameraAbsoluteHeightByXZ(float x,float z)
 }
 
 
-// ====================================================================== //
-// addr:      005ff450
-// name:      GetCameraAbsoluteLeftDirection
-// signature: DWS-native: procedure GetCameraAbsoluteLeftDirection(var x: Float; var y: Float; var z: Float)
-// body_size: 53
-// callers (0): (none)
-// callees (2): FUN_00710280, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCameraAbsoluteLeftDirection  @005ff450  body=53  c=0/2 ---
+//   callees: FUN_00710280, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetCameraAbsoluteLeftDirection(var x: Float; var y: Float; var z: Float) */
@@ -183,14 +159,8 @@ void __stdcall GetCameraAbsoluteLeftDirection(float *x,float *y,float *z)
 }
 
 
-// ====================================================================== //
-// addr:      005ff540
-// name:      GetCameraAbsolutePosition
-// signature: DWS-native: procedure GetCameraAbsolutePosition(var x: Float; var y: Float; var z: Float)
-// body_size: 83
-// callers (0): (none)
-// callees (3): FUN_004ca428, FUN_00710280, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCameraAbsolutePosition  @005ff540  body=83  c=0/3 ---
+//   callees: FUN_004ca428, FUN_00710280, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetCameraAbsolutePosition(var x: Float; var y: Float; var z: Float) */
@@ -216,14 +186,8 @@ void __stdcall GetCameraAbsolutePosition(float *x,float *y,float *z)
 }
 
 
-// ====================================================================== //
-// addr:      005ff488
-// name:      GetCameraAbsoluteRightDirection
-// signature: DWS-native: procedure GetCameraAbsoluteRightDirection(var x: Float; var y: Float; var z: Float)
-// body_size: 62
-// callers (0): (none)
-// callees (2): FUN_00710280, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCameraAbsoluteRightDirection  @005ff488  body=62  c=0/2 ---
+//   callees: FUN_00710280, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetCameraAbsoluteRightDirection(var x: Float; var y: Float; var z: Float)
@@ -243,14 +207,8 @@ void __stdcall GetCameraAbsoluteRightDirection(float *x,float *y,float *z)
 }
 
 
-// ====================================================================== //
-// addr:      005ffe1c
-// name:      GetCameraAutoRayCast
-// signature: DWS-native: function GetCameraAutoRayCast(): Boolean
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_00710280, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCameraAutoRayCast  @005ffe1c  body=34  c=0/2 ---
+//   callees: FUN_00710280, GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraAutoRayCast(): Boolean */
@@ -270,14 +228,8 @@ bool __stdcall GetCameraAutoRayCast(void)
 }
 
 
-// ====================================================================== //
-// addr:      00600774
-// name:      GetCameraBounded
-// signature: DWS-native: function GetCameraBounded(): Boolean
-// body_size: 20
-// callers (0): (none)
-// callees (2): FUN_00710280, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCameraBounded  @00600774  body=20  c=0/2 ---
+//   callees: FUN_00710280, GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraBounded(): Boolean */
@@ -293,14 +245,8 @@ bool __stdcall GetCameraBounded(void)
 }
 
 
-// ====================================================================== //
-// addr:      005fefe0
-// name:      GetCameraControlMode
-// signature: DWS-native: function GetCameraControlMode(): String
-// body_size: 32
-// callers (0): (none)
-// callees (2): FUN_008471dc, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCameraControlMode  @005fefe0  body=32  c=0/2 ---
+//   callees: FUN_008471dc, GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraControlMode(): String */
@@ -320,14 +266,8 @@ char * __stdcall GetCameraControlMode(void)
 }
 
 
-// ====================================================================== //
-// addr:      005ff04c
-// name:      GetCameraControlMouseWheelDistance
-// signature: DWS-native: function GetCameraControlMouseWheelDistance : Boolean
-// body_size: 18
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- GetCameraControlMouseWheelDistance  @005ff04c  body=18  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraControlMouseWheelDistance : Boolean */
@@ -342,14 +282,8 @@ bool __stdcall GetCameraControlMouseWheelDistance(void)
 }
 
 
-// ====================================================================== //
-// addr:      005ff038
-// name:      GetCameraControlMouseWheelRotate
-// signature: DWS-native: function GetCameraControlMouseWheelRotate : Boolean
-// body_size: 18
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- GetCameraControlMouseWheelRotate  @005ff038  body=18  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraControlMouseWheelRotate : Boolean */
@@ -364,14 +298,8 @@ bool __stdcall GetCameraControlMouseWheelRotate(void)
 }
 
 
-// ====================================================================== //
-// addr:      005ff16c
-// name:      GetCameraCurrentTrackIndex
-// signature: DWS-native: function GetCameraCurrentTrackIndex(): Integer
-// body_size: 31
-// callers (0): (none)
-// callees (2): FUN_00705df4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCameraCurrentTrackIndex  @005ff16c  body=31  c=0/2 ---
+//   callees: FUN_00705df4, GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraCurrentTrackIndex(): Integer */
@@ -392,14 +320,8 @@ int __stdcall GetCameraCurrentTrackIndex(void)
 }
 
 
-// ====================================================================== //
-// addr:      006009e8
-// name:      GetCameraDepthOfView
-// signature: DWS-native: function GetCameraDepthOfView() : Float
-// body_size: 28
-// callers (0): (none)
-// callees (2): FUN_00710280, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCameraDepthOfView  @006009e8  body=28  c=0/2 ---
+//   callees: FUN_00710280, GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraDepthOfView() : Float */
@@ -415,14 +337,8 @@ float __stdcall GetCameraDepthOfView(void)
 }
 
 
-// ====================================================================== //
-// addr:      00600738
-// name:      GetCameraDistToGroups
-// signature: DWS-native: function GetCameraDistToGroups(): Float
-// body_size: 28
-// callers (0): (none)
-// callees (2): FUN_00710270, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCameraDistToGroups  @00600738  body=28  c=0/2 ---
+//   callees: FUN_00710270, GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraDistToGroups(): Float */
@@ -438,14 +354,8 @@ float __stdcall GetCameraDistToGroups(void)
 }
 
 
-// ====================================================================== //
-// addr:      00600854
-// name:      GetCameraDistanceToTargetObject
-// signature: DWS-native: function GetCameraDistanceToTargetObject() : Float
-// body_size: 48
-// callers (0): (none)
-// callees (4): FUN_004a31fc, FUN_00710280, FUN_00890d28, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCameraDistanceToTargetObject  @00600854  body=48  c=0/4 ---
+//   callees: FUN_004a31fc, FUN_00710280, FUN_00890d28, GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraDistanceToTargetObject() : Float */
@@ -465,14 +375,8 @@ float __stdcall GetCameraDistanceToTargetObject(void)
 }
 
 
-// ====================================================================== //
-// addr:      00600a20
-// name:      GetCameraDynamicDOF
-// signature: DWS-native: function GetCameraDynamicDOF() : Boolean
-// body_size: 20
-// callers (0): (none)
-// callees (2): FUN_00710280, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCameraDynamicDOF  @00600a20  body=20  c=0/2 ---
+//   callees: FUN_00710280, GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraDynamicDOF() : Boolean */
@@ -488,14 +392,8 @@ bool __stdcall GetCameraDynamicDOF(void)
 }
 
 
-// ====================================================================== //
-// addr:      00600884
-// name:      GetCameraDynamicFocalLength
-// signature: DWS-native: function GetCameraDynamicFocalLength() : Boolean
-// body_size: 20
-// callers (0): (none)
-// callees (2): FUN_00710280, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCameraDynamicFocalLength  @00600884  body=20  c=0/2 ---
+//   callees: FUN_00710280, GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraDynamicFocalLength() : Boolean */
@@ -511,14 +409,8 @@ bool __stdcall GetCameraDynamicFocalLength(void)
 }
 
 
-// ====================================================================== //
-// addr:      006007fc
-// name:      GetCameraExist
-// signature: DWS-native: function GetCameraExist(const cameraname: String) : boolean
-// body_size: 65
-// callers (0): (none)
-// callees (4): FUN_0040569c, FUN_00710270, FUN_007aa044, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCameraExist  @006007fc  body=65  c=0/4 ---
+//   callees: FUN_0040569c, FUN_00710270, FUN_007aa044, GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraExist(const cameraname: String) : boolean */
@@ -538,14 +430,8 @@ bool __stdcall GetCameraExist(char *cameraname)
 }
 
 
-// ====================================================================== //
-// addr:      00600f28
-// name:      GetCameraFieldOfViewByFocalLength
-// signature: DWS-native: function GetCameraFieldOfViewByFocalLength(const focallength, viewportdimension : Float) : Float
-// body_size: 86
-// callers (0): (none)
-// callees (2): FUN_004a64f4, FUN_004a6828
-// ====================================================================== //
+// --- GetCameraFieldOfViewByFocalLength  @00600f28  body=86  c=0/2 ---
+//   callees: FUN_004a64f4, FUN_004a6828
 
 
 /* DWS-native: function GetCameraFieldOfViewByFocalLength(const focallength, viewportdimension :
@@ -567,14 +453,8 @@ float __stdcall GetCameraFieldOfViewByFocalLength(float focallength,float viewpo
 }
 
 
-// ====================================================================== //
-// addr:      00600f8c
-// name:      GetCameraFocalLengthByFieldOfView
-// signature: DWS-native: function GetCameraFocalLengthByFieldOfView(const fieldofview, viewportdimension : Float) : Float
-// body_size: 58
-// callers (0): (none)
-// callees (2): FUN_004a64b8, FUN_004a6914
-// ====================================================================== //
+// --- GetCameraFocalLengthByFieldOfView  @00600f8c  body=58  c=0/2 ---
+//   callees: FUN_004a64b8, FUN_004a6914
 
 
 /* DWS-native: function GetCameraFocalLengthByFieldOfView(const fieldofview, viewportdimension :
@@ -591,14 +471,8 @@ float __stdcall GetCameraFocalLengthByFieldOfView(float fieldofview,float viewpo
 }
 
 
-// ====================================================================== //
-// addr:      00600ddc
-// name:      GetCameraFocalLengthInfo
-// signature: DWS-native: procedure GetCameraFocalLengthInfo(var minfocallength : Float; var maxfocallength : Float; var focallengthpower : Float)
-// body_size: 79
-// callers (0): (none)
-// callees (2): FUN_00710280, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCameraFocalLengthInfo  @00600ddc  body=79  c=0/2 ---
+//   callees: FUN_00710280, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetCameraFocalLengthInfo(var minfocallength : Float; var maxfocallength :
@@ -623,14 +497,8 @@ GetCameraFocalLengthInfo(float *minfocallength,float *maxfocallength,float *foca
 }
 
 
-// ====================================================================== //
-// addr:      00600d20
-// name:      GetCameraFreeRotationInfo
-// signature: DWS-native: procedure GetCameraFreeRotationInfo(var minheightminangle:Float;var minheightmaxangle:Float;var maxheightminangle:Float;var maxheightmaxangle:Float;var anglelerppower:Float;var MinDistToTarget:Float;var MaxDistToTarget:Float;var maxheightlerpfactor:Float)
-// body_size: 109
-// callers (0): (none)
-// callees (2): FUN_00710280, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCameraFreeRotationInfo  @00600d20  body=109  c=0/2 ---
+//   callees: FUN_00710280, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetCameraFreeRotationInfo(var minheightminangle:Float;var
@@ -681,14 +549,8 @@ GetCameraFreeRotationInfo
 }
 
 
-// ====================================================================== //
-// addr:      00600840
-// name:      GetCameraFreeRotationMode
-// signature: DWS-native: function GetCameraFreeRotationMode() : Boolean
-// body_size: 20
-// callers (0): (none)
-// callees (2): FUN_00710280, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCameraFreeRotationMode  @00600840  body=20  c=0/2 ---
+//   callees: FUN_00710280, GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraFreeRotationMode() : Boolean */
@@ -704,14 +566,8 @@ bool __stdcall GetCameraFreeRotationMode(void)
 }
 
 
-// ====================================================================== //
-// addr:      00600e98
-// name:      GetCameraFrustumQuadrangle
-// signature: DWS-native: procedure GetCameraFrustumQuadrangle(var x0 : Float; var y0 : Float; var z0 : Float; var x1 : Float; var y1 : Float; var z1 : Float; var x2 : Float; var y2 : Float; var z2 : Float; var x3 : Float; var y3 : Float; var z3 : Float)
-// body_size: 144
-// callers (0): (none)
-// callees (2): FUN_00710238, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCameraFrustumQuadrangle  @00600e98  body=144  c=0/2 ---
+//   callees: FUN_00710238, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetCameraFrustumQuadrangle(var x0 : Float; var y0 : Float; var z0 : Float;
@@ -768,14 +624,8 @@ GetCameraFrustumQuadrangle
 }
 
 
-// ====================================================================== //
-// addr:      00600fcc
-// name:      GetCameraHandle
-// signature: DWS-native: function GetCameraHandle : Integer
-// body_size: 14
-// callers (0): (none)
-// callees (2): FUN_00710280, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCameraHandle  @00600fcc  body=14  c=0/2 ---
+//   callees: FUN_00710280, GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraHandle : Integer */
@@ -791,14 +641,8 @@ int __stdcall GetCameraHandle(void)
 }
 
 
-// ====================================================================== //
-// addr:      006007a4
-// name:      GetCameraHeightTarget
-// signature: DWS-native: function GetCameraHeightTarget : Float
-// body_size: 28
-// callers (0): (none)
-// callees (2): FUN_00710280, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCameraHeightTarget  @006007a4  body=28  c=0/2 ---
+//   callees: FUN_00710280, GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraHeightTarget : Float */
@@ -814,14 +658,8 @@ float __stdcall GetCameraHeightTarget(void)
 }
 
 
-// ====================================================================== //
-// addr:      005ffdd0
-// name:      GetCameraMarkObjectHandle
-// signature: DWS-native: function GetCameraMarkObjectHandle(): integer
-// body_size: 33
-// callers (0): (none)
-// callees (3): FUN_00710280, FUN_007a8e94, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCameraMarkObjectHandle  @005ffdd0  body=33  c=0/3 ---
+//   callees: FUN_00710280, FUN_007a8e94, GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraMarkObjectHandle(): integer */
@@ -842,14 +680,8 @@ int __stdcall GetCameraMarkObjectHandle(void)
 }
 
 
-// ====================================================================== //
-// addr:      00600ff0
-// name:      GetCameraMouseDistanceSpeed
-// signature: DWS-native: function GetCameraMouseDistanceSpeed : Float
-// body_size: 26
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- GetCameraMouseDistanceSpeed  @00600ff0  body=26  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraMouseDistanceSpeed : Float */
@@ -864,14 +696,8 @@ float __stdcall GetCameraMouseDistanceSpeed(void)
 }
 
 
-// ====================================================================== //
-// addr:      00601028
-// name:      GetCameraMouseRotateFactor
-// signature: DWS-native: function GetCameraMouseRotateFactor : Float
-// body_size: 26
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- GetCameraMouseRotateFactor  @00601028  body=26  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraMouseRotateFactor : Float */
@@ -886,14 +712,8 @@ float __stdcall GetCameraMouseRotateFactor(void)
 }
 
 
-// ====================================================================== //
-// addr:      005ffc10
-// name:      GetCameraMoveSpeedToMark
-// signature: DWS-native: function GetCameraMoveSpeedToMark(): Float
-// body_size: 46
-// callers (0): (none)
-// callees (2): FUN_00710280, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCameraMoveSpeedToMark  @005ffc10  body=46  c=0/2 ---
+//   callees: FUN_00710280, GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraMoveSpeedToMark(): Float */
@@ -917,14 +737,8 @@ float __stdcall GetCameraMoveSpeedToMark(void)
 }
 
 
-// ====================================================================== //
-// addr:      005ffd2c
-// name:      GetCameraMoveToMarkObject
-// signature: DWS-native: function GetCameraMoveToMarkObject(): Boolean
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_00710280, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCameraMoveToMarkObject  @005ffd2c  body=34  c=0/2 ---
+//   callees: FUN_00710280, GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraMoveToMarkObject(): Boolean */
@@ -944,14 +758,8 @@ bool __stdcall GetCameraMoveToMarkObject(void)
 }
 
 
-// ====================================================================== //
-// addr:      005ff594
-// name:      GetCameraPosition
-// signature: DWS-native: procedure GetCameraPosition(var x: Float; var y: Float; var z: Float)
-// body_size: 49
-// callers (0): (none)
-// callees (2): FUN_00710280, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCameraPosition  @005ff594  body=49  c=0/2 ---
+//   callees: FUN_00710280, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetCameraPosition(var x: Float; var y: Float; var z: Float) */
@@ -971,14 +779,8 @@ void __stdcall GetCameraPosition(float *x,float *y,float *z)
 }
 
 
-// ====================================================================== //
-// addr:      005fefa8
-// name:      GetCameraProgressEnable
-// signature: DWS-native: function GetCameraProgressEnable(): Boolean
-// body_size: 20
-// callers (0): (none)
-// callees (2): FUN_00710280, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCameraProgressEnable  @005fefa8  body=20  c=0/2 ---
+//   callees: FUN_00710280, GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraProgressEnable(): Boolean */
@@ -994,14 +796,8 @@ bool __stdcall GetCameraProgressEnable(void)
 }
 
 
-// ====================================================================== //
-// addr:      006007dc
-// name:      GetCameraPropertieFileName
-// signature: DWS-native: function GetCameraPropertieFileName: String
-// body_size: 32
-// callers (0): (none)
-// callees (2): FUN_00405454, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCameraPropertieFileName  @006007dc  body=32  c=0/2 ---
+//   callees: FUN_00405454, GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraPropertieFileName: String */
@@ -1020,14 +816,8 @@ char * __stdcall GetCameraPropertieFileName(void)
 }
 
 
-// ====================================================================== //
-// addr:      005ffcc8
-// name:      GetCameraRelativeMarkQuarter
-// signature: DWS-native: function GetCameraRelativeMarkQuarter(): String
-// body_size: 58
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_00710280, FUN_00847184, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCameraRelativeMarkQuarter  @005ffcc8  body=58  c=0/4 ---
+//   callees: FUN_00405400, FUN_00710280, FUN_00847184, GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraRelativeMarkQuarter(): String */
@@ -1052,14 +842,8 @@ char * __stdcall GetCameraRelativeMarkQuarter(void)
 }
 
 
-// ====================================================================== //
-// addr:      00600c2c
-// name:      GetCameraRestrictInfo
-// signature: DWS-native: procedure GetCameraRestrictInfo(var leftx : Float; var rightx : Float; var forwardy : Float; var backwardy : Float; var heighttargetmin : Float; var sphereheight : Float; var sphereheightmin : Float; var spherelength : Float; var spherelengthmin : Float)
-// body_size: 117
-// callers (0): (none)
-// callees (2): FUN_00710280, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCameraRestrictInfo  @00600c2c  body=117  c=0/2 ---
+//   callees: FUN_00710280, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetCameraRestrictInfo(var leftx : Float; var rightx : Float; var forwardy :
@@ -1110,14 +894,8 @@ GetCameraRestrictInfo
 }
 
 
-// ====================================================================== //
-// addr:      00600e60
-// name:      GetCameraSceneScale
-// signature: DWS-native: procedure GetCameraSceneScale(var scenescalex : Float; var scenescaley : Float)
-// body_size: 55
-// callers (0): (none)
-// callees (2): FUN_00710280, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCameraSceneScale  @00600e60  body=55  c=0/2 ---
+//   callees: FUN_00710280, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetCameraSceneScale(var scenescalex : Float; var scenescaley : Float) */
@@ -1137,14 +915,8 @@ void __stdcall GetCameraSceneScale(float *scenescalex,float *scenescaley)
 }
 
 
-// ====================================================================== //
-// addr:      00600fdc
-// name:      GetCameraTargetHandle
-// signature: DWS-native: function GetCameraTargetHandle : Integer
-// body_size: 20
-// callers (0): (none)
-// callees (2): FUN_00710280, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCameraTargetHandle  @00600fdc  body=20  c=0/2 ---
+//   callees: FUN_00710280, GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraTargetHandle : Integer */
@@ -1160,14 +932,8 @@ int __stdcall GetCameraTargetHandle(void)
 }
 
 
-// ====================================================================== //
-// addr:      005ff5c8
-// name:      GetCameraTargetPosition
-// signature: DWS-native: procedure GetCameraTargetPosition(var x: Float; var y: Float; var z: Float)
-// body_size: 55
-// callers (0): (none)
-// callees (2): FUN_00710280, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCameraTargetPosition  @005ff5c8  body=55  c=0/2 ---
+//   callees: FUN_00710280, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetCameraTargetPosition(var x: Float; var y: Float; var z: Float) */
@@ -1187,14 +953,8 @@ void __stdcall GetCameraTargetPosition(float *x,float *y,float *z)
 }
 
 
-// ====================================================================== //
-// addr:      005ffc68
-// name:      GetCameraTurnSpeedToMark
-// signature: DWS-native: function GetCameraTurnSpeedToMark(): Float
-// body_size: 46
-// callers (0): (none)
-// callees (2): FUN_00710280, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCameraTurnSpeedToMark  @005ffc68  body=46  c=0/2 ---
+//   callees: FUN_00710280, GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraTurnSpeedToMark(): Float */
@@ -1218,14 +978,8 @@ float __stdcall GetCameraTurnSpeedToMark(void)
 }
 
 
-// ====================================================================== //
-// addr:      005ffd78
-// name:      GetCameraTurnToMarkObject
-// signature: DWS-native: function GetCameraTurnToMarkObject(): Boolean
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_00710280, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCameraTurnToMarkObject  @005ffd78  body=34  c=0/2 ---
+//   callees: FUN_00710280, GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraTurnToMarkObject(): Boolean */
@@ -1245,14 +999,8 @@ bool __stdcall GetCameraTurnToMarkObject(void)
 }
 
 
-// ====================================================================== //
-// addr:      006006b4
-// name:      IsCameraMoveToPosition
-// signature: DWS-native: function IsCameraMoveToPosition(): Boolean
-// body_size: 20
-// callers (0): (none)
-// callees (2): FUN_00710280, GetDMScriptRoot
-// ====================================================================== //
+// --- IsCameraMoveToPosition  @006006b4  body=20  c=0/2 ---
+//   callees: FUN_00710280, GetDMScriptRoot
 
 
 /* DWS-native: function IsCameraMoveToPosition(): Boolean */
@@ -1268,14 +1016,8 @@ bool __stdcall IsCameraMoveToPosition(void)
 }
 
 
-// ====================================================================== //
-// addr:      005ffdf4
-// name:      SetCameraAutoRayCast
-// signature: DWS-native: procedure SetCameraAutoRayCast(autoraycast: Boolean)
-// body_size: 40
-// callers (0): (none)
-// callees (2): FUN_00710280, GetDMScriptRoot
-// ====================================================================== //
+// --- SetCameraAutoRayCast  @005ffdf4  body=40  c=0/2 ---
+//   callees: FUN_00710280, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraAutoRayCast(autoraycast: Boolean) */
@@ -1295,14 +1037,8 @@ void __stdcall SetCameraAutoRayCast(bool autoraycast)
 }
 
 
-// ====================================================================== //
-// addr:      00600788
-// name:      SetCameraBounded
-// signature: DWS-native: procedure SetCameraBounded(bounded: Boolean)
-// body_size: 28
-// callers (0): (none)
-// callees (3): FUN_00710280, FUN_007a93ec, GetDMScriptRoot
-// ====================================================================== //
+// --- SetCameraBounded  @00600788  body=28  c=0/3 ---
+//   callees: FUN_00710280, FUN_007a93ec, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraBounded(bounded: Boolean) */
@@ -1320,14 +1056,8 @@ void __stdcall SetCameraBounded(bool bounded)
 }
 
 
-// ====================================================================== //
-// addr:      005fefbc
-// name:      SetCameraControlMode
-// signature: DWS-native: procedure SetCameraControlMode(const cameracontrolmode: String)
-// body_size: 33
-// callers (0): (none)
-// callees (3): FUN_007424c0, FUN_008471fc, GetDMScriptRoot
-// ====================================================================== //
+// --- SetCameraControlMode  @005fefbc  body=33  c=0/3 ---
+//   callees: FUN_007424c0, FUN_008471fc, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraControlMode(const cameracontrolmode: String) */
@@ -1345,14 +1075,8 @@ void __stdcall SetCameraControlMode(char *cameracontrolmode)
 }
 
 
-// ====================================================================== //
-// addr:      005ff01c
-// name:      SetCameraControlMouseWheelDistance
-// signature: DWS-native: procedure SetCameraControlMouseWheelDistance(val : Boolean)
-// body_size: 27
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- SetCameraControlMouseWheelDistance  @005ff01c  body=27  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraControlMouseWheelDistance(val : Boolean) */
@@ -1368,14 +1092,8 @@ void __stdcall SetCameraControlMouseWheelDistance(bool val)
 }
 
 
-// ====================================================================== //
-// addr:      005ff000
-// name:      SetCameraControlMouseWheelRotate
-// signature: DWS-native: procedure SetCameraControlMouseWheelRotate(val : Boolean)
-// body_size: 27
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- SetCameraControlMouseWheelRotate  @005ff000  body=27  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraControlMouseWheelRotate(val : Boolean) */
@@ -1391,14 +1109,8 @@ void __stdcall SetCameraControlMouseWheelRotate(bool val)
 }
 
 
-// ====================================================================== //
-// addr:      005ff2d4
-// name:      SetCameraCurrentTrackIndex
-// signature: DWS-native: procedure SetCameraCurrentTrackIndex(currenttrackindex: Integer)
-// body_size: 43
-// callers (0): (none)
-// callees (3): FUN_00599890, FUN_00705df4, GetDMScriptRoot
-// ====================================================================== //
+// --- SetCameraCurrentTrackIndex  @005ff2d4  body=43  c=0/3 ---
+//   callees: FUN_00599890, FUN_00705df4, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraCurrentTrackIndex(currenttrackindex: Integer) */
@@ -1420,14 +1132,8 @@ void __stdcall SetCameraCurrentTrackIndex(int currenttrackindex)
 }
 
 
-// ====================================================================== //
-// addr:      00600a04
-// name:      SetCameraDepthOfView
-// signature: DWS-native: procedure SetCameraDepthOfView(const d : Float)
-// body_size: 28
-// callers (0): (none)
-// callees (3): FUN_004ce890, FUN_00710280, GetDMScriptRoot
-// ====================================================================== //
+// --- SetCameraDepthOfView  @00600a04  body=28  c=0/3 ---
+//   callees: FUN_004ce890, FUN_00710280, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraDepthOfView(const d : Float) */
@@ -1446,14 +1152,8 @@ void __stdcall SetCameraDepthOfView(float d)
 }
 
 
-// ====================================================================== //
-// addr:      00600754
-// name:      SetCameraDistToGroups
-// signature: DWS-native: procedure SetCameraDistToGroups(disttogroups: Float)
-// body_size: 29
-// callers (0): (none)
-// callees (2): FUN_00710270, GetDMScriptRoot
-// ====================================================================== //
+// --- SetCameraDistToGroups  @00600754  body=29  c=0/2 ---
+//   callees: FUN_00710270, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraDistToGroups(disttogroups: Float) */
@@ -1470,14 +1170,8 @@ void __stdcall SetCameraDistToGroups(float disttogroups)
 }
 
 
-// ====================================================================== //
-// addr:      00600a34
-// name:      SetCameraDynamicDOF
-// signature: DWS-native: procedure SetCameraDynamicDOF(const dynamicdof : Boolean)
-// body_size: 29
-// callers (0): (none)
-// callees (2): FUN_00710280, GetDMScriptRoot
-// ====================================================================== //
+// --- SetCameraDynamicDOF  @00600a34  body=29  c=0/2 ---
+//   callees: FUN_00710280, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraDynamicDOF(const dynamicdof : Boolean) */
@@ -1494,14 +1188,8 @@ void __stdcall SetCameraDynamicDOF(bool dynamicdof)
 }
 
 
-// ====================================================================== //
-// addr:      00600898
-// name:      SetCameraDynamicFocalLength
-// signature: DWS-native: procedure SetCameraDynamicFocalLength(adynamicfocallength : Boolean)
-// body_size: 29
-// callers (0): (none)
-// callees (2): FUN_00710280, GetDMScriptRoot
-// ====================================================================== //
+// --- SetCameraDynamicFocalLength  @00600898  body=29  c=0/2 ---
+//   callees: FUN_00710280, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraDynamicFocalLength(adynamicfocallength : Boolean) */
@@ -1518,14 +1206,8 @@ void __stdcall SetCameraDynamicFocalLength(bool adynamicfocallength)
 }
 
 
-// ====================================================================== //
-// addr:      006010ec
-// name:      SetCameraEventDistance
-// signature: DWS-native: procedure SetCameraEventDistance(const dist : Float)
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_007414f0, GetDMScriptRoot
-// ====================================================================== //
+// --- SetCameraEventDistance  @006010ec  body=26  c=0/2 ---
+//   callees: FUN_007414f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraEventDistance(const dist : Float) */
@@ -1543,14 +1225,8 @@ void __stdcall SetCameraEventDistance(float dist)
 }
 
 
-// ====================================================================== //
-// addr:      00601060
-// name:      SetCameraEventWheelDelta
-// signature: DWS-native: procedure SetCameraEventWheelDelta(const wheeldelta : Integer)
-// body_size: 139
-// callers (0): (none)
-// callees (3): FUN_00710280, FUN_007414f0, GetDMScriptRoot
-// ====================================================================== //
+// --- SetCameraEventWheelDelta  @00601060  body=139  c=0/3 ---
+//   callees: FUN_00710280, FUN_007414f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraEventWheelDelta(const wheeldelta : Integer) */
@@ -1589,14 +1265,8 @@ void __stdcall SetCameraEventWheelDelta(int wheeldelta)
 }
 
 
-// ====================================================================== //
-// addr:      00600d90
-// name:      SetCameraFocalLengthInfo
-// signature: DWS-native: procedure SetCameraFocalLengthInfo(const minfocallength, maxfocallength, focallengthpower : Float)
-// body_size: 73
-// callers (0): (none)
-// callees (2): FUN_00710280, GetDMScriptRoot
-// ====================================================================== //
+// --- SetCameraFocalLengthInfo  @00600d90  body=73  c=0/2 ---
+//   callees: FUN_00710280, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraFocalLengthInfo(const minfocallength, maxfocallength,
@@ -1621,14 +1291,8 @@ SetCameraFocalLengthInfo(float minfocallength,float maxfocallength,float focalle
 }
 
 
-// ====================================================================== //
-// addr:      00600ca4
-// name:      SetCameraFreeRotationInfo
-// signature: DWS-native: procedure SetCameraFreeRotationInfo(const minheightminangle, minheightmaxangle, maxheightminangle, maxheightmaxangle, anglelerppower, mindisttotargetobject, maxdisttotargetobject, maxheightlerpfactor : Float)
-// body_size: 122
-// callers (0): (none)
-// callees (2): FUN_00710280, GetDMScriptRoot
-// ====================================================================== //
+// --- SetCameraFreeRotationInfo  @00600ca4  body=122  c=0/2 ---
+//   callees: FUN_00710280, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraFreeRotationInfo(const minheightminangle, minheightmaxangle,
@@ -1687,14 +1351,8 @@ SetCameraFreeRotationInfo
 }
 
 
-// ====================================================================== //
-// addr:      005ffd9c
-// name:      SetCameraMarkObjectByHandle
-// signature: DWS-native: procedure SetCameraMarkObjectByHandle(gohandle: integer)
-// body_size: 51
-// callers (0): (none)
-// callees (4): FUN_00706090, FUN_00710280, FUN_007a8de8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetCameraMarkObjectByHandle  @005ffd9c  body=51  c=0/4 ---
+//   callees: FUN_00706090, FUN_00710280, FUN_007a8de8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraMarkObjectByHandle(gohandle: integer) */
@@ -1718,14 +1376,8 @@ void __stdcall SetCameraMarkObjectByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      0060100c
-// name:      SetCameraMouseDistanceSpeed
-// signature: DWS-native: procedure SetCameraMouseDistanceSpeed(const val : Float)
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_00742aa0, GetDMScriptRoot
-// ====================================================================== //
+// --- SetCameraMouseDistanceSpeed  @0060100c  body=26  c=0/2 ---
+//   callees: FUN_00742aa0, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraMouseDistanceSpeed(const val : Float) */
@@ -1743,14 +1395,8 @@ void __stdcall SetCameraMouseDistanceSpeed(float val)
 }
 
 
-// ====================================================================== //
-// addr:      00601044
-// name:      SetCameraMouseRotateFactor
-// signature: DWS-native: procedure SetCameraMouseRotateFactor(const val : Float)
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_00742ab0, GetDMScriptRoot
-// ====================================================================== //
+// --- SetCameraMouseRotateFactor  @00601044  body=26  c=0/2 ---
+//   callees: FUN_00742ab0, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraMouseRotateFactor(const val : Float) */
@@ -1768,14 +1414,8 @@ void __stdcall SetCameraMouseRotateFactor(float val)
 }
 
 
-// ====================================================================== //
-// addr:      005ffbe8
-// name:      SetCameraMoveSpeedToMark
-// signature: DWS-native: procedure SetCameraMoveSpeedToMark(movespeedtomark: Float)
-// body_size: 40
-// callers (0): (none)
-// callees (2): FUN_00710280, GetDMScriptRoot
-// ====================================================================== //
+// --- SetCameraMoveSpeedToMark  @005ffbe8  body=40  c=0/2 ---
+//   callees: FUN_00710280, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraMoveSpeedToMark(movespeedtomark: Float) */
@@ -1795,14 +1435,8 @@ void __stdcall SetCameraMoveSpeedToMark(float movespeedtomark)
 }
 
 
-// ====================================================================== //
-// addr:      005ffd04
-// name:      SetCameraMoveToMarkObject
-// signature: DWS-native: procedure SetCameraMoveToMarkObject(movetomarkobject: Boolean)
-// body_size: 39
-// callers (0): (none)
-// callees (3): FUN_00710280, FUN_007a8c14, GetDMScriptRoot
-// ====================================================================== //
+// --- SetCameraMoveToMarkObject  @005ffd04  body=39  c=0/3 ---
+//   callees: FUN_00710280, FUN_007a8c14, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraMoveToMarkObject(movetomarkobject: Boolean) */
@@ -1823,14 +1457,8 @@ void __stdcall SetCameraMoveToMarkObject(bool movetomarkobject)
 }
 
 
-// ====================================================================== //
-// addr:      005fef88
-// name:      SetCameraProgressEnable
-// signature: DWS-native: procedure SetCameraProgressEnable(bval: Boolean)
-// body_size: 29
-// callers (0): (none)
-// callees (2): FUN_00710280, GetDMScriptRoot
-// ====================================================================== //
+// --- SetCameraProgressEnable  @005fef88  body=29  c=0/2 ---
+//   callees: FUN_00710280, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraProgressEnable(bval: Boolean) */
@@ -1847,14 +1475,8 @@ void __stdcall SetCameraProgressEnable(bool bval)
 }
 
 
-// ====================================================================== //
-// addr:      006007c0
-// name:      SetCameraPropertiesFromFile
-// signature: DWS-native: procedure SetCameraPropertiesFromFile(const sfilename: String)
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_00753b38, GetDMScriptRoot
-// ====================================================================== //
+// --- SetCameraPropertiesFromFile  @006007c0  body=26  c=0/2 ---
+//   callees: FUN_00753b38, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraPropertiesFromFile(const sfilename: String) */
@@ -1870,14 +1492,8 @@ void __stdcall SetCameraPropertiesFromFile(char *sfilename)
 }
 
 
-// ====================================================================== //
-// addr:      005ffc98
-// name:      SetCameraRelativeMarkQuarter
-// signature: DWS-native: procedure SetCameraRelativeMarkQuarter(const relativemarkquarter: String)
-// body_size: 46
-// callers (0): (none)
-// callees (4): FUN_00710280, FUN_007a8c0c, FUN_008471a4, GetDMScriptRoot
-// ====================================================================== //
+// --- SetCameraRelativeMarkQuarter  @005ffc98  body=46  c=0/4 ---
+//   callees: FUN_00710280, FUN_007a8c0c, FUN_008471a4, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraRelativeMarkQuarter(const relativemarkquarter: String) */
@@ -1900,14 +1516,8 @@ void __stdcall SetCameraRelativeMarkQuarter(char *relativemarkquarter)
 }
 
 
-// ====================================================================== //
-// addr:      00600bb4
-// name:      SetCameraRestrictInfo
-// signature: DWS-native: procedure SetCameraRestrictInfo(const leftx, rightx, forwardy, backwardy, heighttargetmin, sphereheight, sphereheightmin, spherelength, spherelengthmin : Float)
-// body_size: 120
-// callers (0): (none)
-// callees (3): FUN_00710280, FUN_007ab648, GetDMScriptRoot
-// ====================================================================== //
+// --- SetCameraRestrictInfo  @00600bb4  body=120  c=0/3 ---
+//   callees: FUN_00710280, FUN_007ab648, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraRestrictInfo(const leftx, rightx, forwardy, backwardy,
@@ -1961,14 +1571,8 @@ SetCameraRestrictInfo
 }
 
 
-// ====================================================================== //
-// addr:      00600e2c
-// name:      SetCameraSceneScale
-// signature: DWS-native: procedure SetCameraSceneScale(const scenescalex, scenescaley : Float)
-// body_size: 49
-// callers (0): (none)
-// callees (4): FUN_004ce9f4, FUN_004cea30, FUN_00710280, GetDMScriptRoot
-// ====================================================================== //
+// --- SetCameraSceneScale  @00600e2c  body=49  c=0/4 ---
+//   callees: FUN_004ce9f4, FUN_004cea30, FUN_00710280, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraSceneScale(const scenescalex, scenescaley : Float) */
@@ -1992,14 +1596,8 @@ void __stdcall SetCameraSceneScale(float scenescalex,float scenescaley)
 }
 
 
-// ====================================================================== //
-// addr:      005ffc40
-// name:      SetCameraTurnSpeedToMark
-// signature: DWS-native: procedure SetCameraTurnSpeedToMark(turnspeedtomark: Float)
-// body_size: 40
-// callers (0): (none)
-// callees (2): FUN_00710280, GetDMScriptRoot
-// ====================================================================== //
+// --- SetCameraTurnSpeedToMark  @005ffc40  body=40  c=0/2 ---
+//   callees: FUN_00710280, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraTurnSpeedToMark(turnspeedtomark: Float) */
@@ -2019,14 +1617,8 @@ void __stdcall SetCameraTurnSpeedToMark(float turnspeedtomark)
 }
 
 
-// ====================================================================== //
-// addr:      005ffd50
-// name:      SetCameraTurnToMarkObject
-// signature: DWS-native: procedure SetCameraTurnToMarkObject(turntomarkobject: Boolean)
-// body_size: 39
-// callers (0): (none)
-// callees (3): FUN_00710280, FUN_007a8d6c, GetDMScriptRoot
-// ====================================================================== //
+// --- SetCameraTurnToMarkObject  @005ffd50  body=39  c=0/3 ---
+//   callees: FUN_00710280, FUN_007a8d6c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraTurnToMarkObject(turntomarkobject: Boolean) */

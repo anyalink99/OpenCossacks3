@@ -4,55 +4,49 @@
 // =============================================================== //
 //
 // Table of contents:
-//   AddTrackNode                                                 @ 0068a5e8  body=51, callers=0
-//   AddTrackNodeCheckPos                                         @ 0068a61c  body=53, callers=0
-//   ClearTrackNodeList                                           @ 0068a5c0  body=37, callers=0
-//   DeleteTrackNodeByIndex                                       @ 0068ae98  body=37, callers=0
-//   GetTrackNodeCount                                            @ 0068a654  body=26, callers=0
-//   GetTrackNodeDistFactorByHandle                               @ 0068adfc  body=66, callers=0
-//   GetTrackNodeEnabledByHandle                                  @ 0068ad90  body=53, callers=0
-//   GetTrackNodeHandleByGOHandle                                 @ 0068a76c  body=80, callers=0
-//   GetTrackNodeHandleByIndex                                    @ 0068a670  body=61, callers=0
-//   GetTrackNodeHandleByLayerByIndex                             @ 0068a964  body=40, callers=0
-//   GetTrackNodeHandleByPosition                                 @ 0068a6b0  body=61, callers=0
-//   GetTrackNodeIndexByHandle                                    @ 0068aec0  body=54, callers=0
-//   GetTrackNodeIndexByName                                      @ 0068aef8  body=49, callers=0
-//   GetTrackNodeLayerByHandle                                    @ 0068a9e4  body=31, callers=0
-//   GetTrackNodeNameByHandle                                     @ 0068ac4c  body=74, callers=0
-//   GetTrackNodeNameByIndex                                      @ 0068af2c  body=69, callers=0
-//   GetTrackNodeNeighbourHandleByHandleByIndex                   @ 0068a8cc  body=43, callers=0
-//   GetTrackNodeNeighboursCountByHandle                          @ 0068a8a8  body=34, callers=0
-//   GetTrackNodePathByHandle                                     @ 0068a98c  body=88, callers=0
-//   GetTrackNodePathLength                                       @ 0068ae74  body=34, callers=0
-//   GetTrackNodePositionByHandle                                 @ 0068a8f8  body=68, callers=0
-//   GetTrackNodePositionByIndex                                  @ 0068a6f0  body=121, callers=0
-//   GetTrackNodeTPByIndex                                        @ 0068acf8  body=108, callers=0
-//   GetTrackNodeTPCount                                          @ 0068acd8  body=29, callers=0
-//   GetTrackNodesConnectedByHandle                               @ 0068aa98  body=107, callers=0
-//   GetTrackNodesCountByGroup                                    @ 0068ab04  body=37, callers=0
-//   GetTrackPointAddTraceDist                                    @ 0065764c  body=16, callers=0
-//   SetTrackNodeBoundedByHandle                                  @ 0068ab2c  body=52, callers=0
-//   SetTrackNodeBoundingDirectionByHandle                        @ 0068abbc  body=90, callers=0
-//   SetTrackNodeBoundingPositionByHandle                         @ 0068ab60  body=90, callers=0
-//   SetTrackNodeDistFactorByHandle                               @ 0068ae40  body=52, callers=0
-//   SetTrackNodeEnabledByHandle                                  @ 0068adc8  body=52, callers=0
-//   SetTrackNodeFOVByHandle                                      @ 0068ac18  body=52, callers=0
-//   SetTrackNodeNameByHandle                                     @ 0068ac98  body=61, callers=0
-//   SetTrackNodeNameByIndex                                      @ 0068af74  body=56, callers=0
-//   SetTrackNodePositionByHandle                                 @ 0068aa04  body=60, callers=0
-//   SetTrackPointAddTraceDist                                    @ 0065765c  body=17, callers=0
-//   TrackNodePathExistByHandle                                   @ 0068aa40  body=86, callers=0
+//   AddTrackNode                                                 @ 0068a5e8  body=51, c=0/3
+//   AddTrackNodeCheckPos                                         @ 0068a61c  body=53, c=0/3
+//   ClearTrackNodeList                                           @ 0068a5c0  body=37, c=0/3
+//   DeleteTrackNodeByIndex                                       @ 0068ae98  body=37, c=0/3
+//   GetTrackNodeCount                                            @ 0068a654  body=26, c=0/2
+//   GetTrackNodeDistFactorByHandle                               @ 0068adfc  body=66, c=0/3
+//   GetTrackNodeEnabledByHandle                                  @ 0068ad90  body=53, c=0/3
+//   GetTrackNodeHandleByGOHandle                                 @ 0068a76c  body=80, c=0/5
+//   GetTrackNodeHandleByIndex                                    @ 0068a670  body=61, c=0/3
+//   GetTrackNodeHandleByLayerByIndex                             @ 0068a964  body=40, c=0/3
+//   GetTrackNodeHandleByPosition                                 @ 0068a6b0  body=61, c=0/4
+//   GetTrackNodeIndexByHandle                                    @ 0068aec0  body=54, c=0/3
+//   GetTrackNodeIndexByName                                      @ 0068aef8  body=49, c=0/3
+//   GetTrackNodeLayerByHandle                                    @ 0068a9e4  body=31, c=0/2
+//   GetTrackNodeNameByHandle                                     @ 0068ac4c  body=74, c=0/5
+//   GetTrackNodeNameByIndex                                      @ 0068af2c  body=69, c=0/5
+//   GetTrackNodeNeighbourHandleByHandleByIndex                   @ 0068a8cc  body=43, c=0/3
+//   GetTrackNodeNeighboursCountByHandle                          @ 0068a8a8  body=34, c=0/2
+//   GetTrackNodePathByHandle                                     @ 0068a98c  body=88, c=0/4
+//   GetTrackNodePathLength                                       @ 0068ae74  body=34, c=0/2
+//   GetTrackNodePositionByHandle                                 @ 0068a8f8  body=68, c=0/2
+//   GetTrackNodePositionByIndex                                  @ 0068a6f0  body=121, c=0/3
+//   GetTrackNodeTPByIndex                                        @ 0068acf8  body=108, c=0/3
+//   GetTrackNodeTPCount                                          @ 0068acd8  body=29, c=0/2
+//   GetTrackNodesConnectedByHandle                               @ 0068aa98  body=107, c=0/4
+//   GetTrackNodesCountByGroup                                    @ 0068ab04  body=37, c=0/3
+//   GetTrackPointAddTraceDist                                    @ 0065764c  body=16, c=0/0
+//   SetTrackNodeBoundedByHandle                                  @ 0068ab2c  body=52, c=0/3
+//   SetTrackNodeBoundingDirectionByHandle                        @ 0068abbc  body=90, c=0/4
+//   SetTrackNodeBoundingPositionByHandle                         @ 0068ab60  body=90, c=0/4
+//   SetTrackNodeDistFactorByHandle                               @ 0068ae40  body=52, c=0/3
+//   SetTrackNodeEnabledByHandle                                  @ 0068adc8  body=52, c=0/3
+//   SetTrackNodeFOVByHandle                                      @ 0068ac18  body=52, c=0/3
+//   SetTrackNodeNameByHandle                                     @ 0068ac98  body=61, c=0/4
+//   SetTrackNodeNameByIndex                                      @ 0068af74  body=56, c=0/4
+//   SetTrackNodePositionByHandle                                 @ 0068aa04  body=60, c=0/4
+//   SetTrackPointAddTraceDist                                    @ 0065765c  body=17, c=0/0
+//   TrackNodePathExistByHandle                                   @ 0068aa40  body=86, c=0/4
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      0068a5e8
-// name:      AddTrackNode
-// signature: DWS-native: function AddTrackNode(const group: String; const x, y, z : Float; const alayer : Integer) : Integer
-// body_size: 51
-// callers (0): (none)
-// callees (3): FUN_007e4ba4, FUN_007e5fa8, GetDMScriptRoot
-// ====================================================================== //
+// --- AddTrackNode  @0068a5e8  body=51  c=0/3 ---
+//   callees: FUN_007e4ba4, FUN_007e5fa8, GetDMScriptRoot
 
 
 /* DWS-native: function AddTrackNode(const group: String; const x, y, z : Float; const alayer :
@@ -74,14 +68,8 @@ int __stdcall AddTrackNode(char *group,float x,float y,float z,int alayer)
 }
 
 
-// ====================================================================== //
-// addr:      0068a61c
-// name:      AddTrackNodeCheckPos
-// signature: DWS-native: function AddTrackNodeCheckPos(const group: String; const x, y, z : Float; const alayer : Integer; const checkpos : Boolean) : Integer
-// body_size: 53
-// callers (0): (none)
-// callees (3): FUN_007e4ba4, FUN_007e5fa8, GetDMScriptRoot
-// ====================================================================== //
+// --- AddTrackNodeCheckPos  @0068a61c  body=53  c=0/3 ---
+//   callees: FUN_007e4ba4, FUN_007e5fa8, GetDMScriptRoot
 
 
 /* DWS-native: function AddTrackNodeCheckPos(const group: String; const x, y, z : Float; const
@@ -103,14 +91,8 @@ int __stdcall AddTrackNodeCheckPos(char *group,float x,float y,float z,int alaye
 }
 
 
-// ====================================================================== //
-// addr:      0068a5c0
-// name:      ClearTrackNodeList
-// signature: DWS-native: procedure ClearTrackNodeList(const group: String)
-// body_size: 37
-// callers (0): (none)
-// callees (3): FUN_007e5220, FUN_007e5fa8, GetDMScriptRoot
-// ====================================================================== //
+// --- ClearTrackNodeList  @0068a5c0  body=37  c=0/3 ---
+//   callees: FUN_007e5220, FUN_007e5fa8, GetDMScriptRoot
 
 
 /* DWS-native: procedure ClearTrackNodeList(const group: String) */
@@ -129,14 +111,8 @@ void __stdcall ClearTrackNodeList(char *group)
 }
 
 
-// ====================================================================== //
-// addr:      0068ae98
-// name:      DeleteTrackNodeByIndex
-// signature: DWS-native: procedure DeleteTrackNodeByIndex(const index : Integer)
-// body_size: 37
-// callers (0): (none)
-// callees (3): FUN_007e4a64, FUN_007e5fa8, GetDMScriptRoot
-// ====================================================================== //
+// --- DeleteTrackNodeByIndex  @0068ae98  body=37  c=0/3 ---
+//   callees: FUN_007e4a64, FUN_007e5fa8, GetDMScriptRoot
 
 
 /* DWS-native: procedure DeleteTrackNodeByIndex(const index : Integer) */
@@ -155,14 +131,8 @@ void __stdcall DeleteTrackNodeByIndex(int index)
 }
 
 
-// ====================================================================== //
-// addr:      0068a654
-// name:      GetTrackNodeCount
-// signature: DWS-native: function GetTrackNodeCount : Integer
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_007e5fa8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetTrackNodeCount  @0068a654  body=26  c=0/2 ---
+//   callees: FUN_007e5fa8, GetDMScriptRoot
 
 
 /* DWS-native: function GetTrackNodeCount : Integer */
@@ -179,14 +149,8 @@ int __stdcall GetTrackNodeCount(void)
 }
 
 
-// ====================================================================== //
-// addr:      0068adfc
-// name:      GetTrackNodeDistFactorByHandle
-// signature: DWS-native: function GetTrackNodeDistFactorByHandle(const tnhandle : Integer) : Float
-// body_size: 66
-// callers (0): (none)
-// callees (3): FUN_007063ac, FUN_007e5fa8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetTrackNodeDistFactorByHandle  @0068adfc  body=66  c=0/3 ---
+//   callees: FUN_007063ac, FUN_007e5fa8, GetDMScriptRoot
 
 
 /* DWS-native: function GetTrackNodeDistFactorByHandle(const tnhandle : Integer) : Float */
@@ -212,14 +176,8 @@ float __stdcall GetTrackNodeDistFactorByHandle(int tnhandle)
 }
 
 
-// ====================================================================== //
-// addr:      0068ad90
-// name:      GetTrackNodeEnabledByHandle
-// signature: DWS-native: function GetTrackNodeEnabledByHandle(const tnhandle : Integer) : Boolean
-// body_size: 53
-// callers (0): (none)
-// callees (3): FUN_007063ac, FUN_007e5fa8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetTrackNodeEnabledByHandle  @0068ad90  body=53  c=0/3 ---
+//   callees: FUN_007063ac, FUN_007e5fa8, GetDMScriptRoot
 
 
 /* DWS-native: function GetTrackNodeEnabledByHandle(const tnhandle : Integer) : Boolean */
@@ -245,14 +203,8 @@ bool __stdcall GetTrackNodeEnabledByHandle(int tnhandle)
 }
 
 
-// ====================================================================== //
-// addr:      0068a76c
-// name:      GetTrackNodeHandleByGOHandle
-// signature: DWS-native: function GetTrackNodeHandleByGOHandle(const gohandle : Integer) : Integer
-// body_size: 80
-// callers (0): (none)
-// callees (5): FUN_00706090, FUN_007e4d2c, FUN_007e5fa8, FUN_00890d28, GetDMScriptRoot
-// ====================================================================== //
+// --- GetTrackNodeHandleByGOHandle  @0068a76c  body=80  c=0/5 ---
+//   callees: FUN_00706090, FUN_007e4d2c, FUN_007e5fa8, FUN_00890d28, GetDMScriptRoot
 
 
 /* DWS-native: function GetTrackNodeHandleByGOHandle(const gohandle : Integer) : Integer */
@@ -278,14 +230,8 @@ int __stdcall GetTrackNodeHandleByGOHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      0068a670
-// name:      GetTrackNodeHandleByIndex
-// signature: DWS-native: function GetTrackNodeHandleByIndex(const index : Integer) : Integer
-// body_size: 61
-// callers (0): (none)
-// callees (3): FUN_007e4a40, FUN_007e5fa8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetTrackNodeHandleByIndex  @0068a670  body=61  c=0/3 ---
+//   callees: FUN_007e4a40, FUN_007e5fa8, GetDMScriptRoot
 
 
 /* DWS-native: function GetTrackNodeHandleByIndex(const index : Integer) : Integer */
@@ -308,14 +254,8 @@ int __stdcall GetTrackNodeHandleByIndex(int index)
 }
 
 
-// ====================================================================== //
-// addr:      0068a964
-// name:      GetTrackNodeHandleByLayerByIndex
-// signature: DWS-native: function GetTrackNodeHandleByLayerByIndex(const layer, index : Integer) : Integer
-// body_size: 40
-// callers (0): (none)
-// callees (3): FUN_007e5d1c, FUN_007e5fa8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetTrackNodeHandleByLayerByIndex  @0068a964  body=40  c=0/3 ---
+//   callees: FUN_007e5d1c, FUN_007e5fa8, GetDMScriptRoot
 
 
 /* DWS-native: function GetTrackNodeHandleByLayerByIndex(const layer, index : Integer) : Integer */
@@ -334,14 +274,8 @@ int __stdcall GetTrackNodeHandleByLayerByIndex(int layer,int index)
 }
 
 
-// ====================================================================== //
-// addr:      0068a6b0
-// name:      GetTrackNodeHandleByPosition
-// signature: DWS-native: function GetTrackNodeHandleByPosition(const x, y, z : Float) : Integer
-// body_size: 61
-// callers (0): (none)
-// callees (4): FUN_004a2144, FUN_007e4d2c, FUN_007e5fa8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetTrackNodeHandleByPosition  @0068a6b0  body=61  c=0/4 ---
+//   callees: FUN_004a2144, FUN_007e4d2c, FUN_007e5fa8, GetDMScriptRoot
 
 
 /* DWS-native: function GetTrackNodeHandleByPosition(const x, y, z : Float) : Integer */
@@ -366,14 +300,8 @@ int __stdcall GetTrackNodeHandleByPosition(float x,float y,float z)
 }
 
 
-// ====================================================================== //
-// addr:      0068aec0
-// name:      GetTrackNodeIndexByHandle
-// signature: DWS-native: function GetTrackNodeIndexByHandle(const tnhandle : Integer) : Integer
-// body_size: 54
-// callers (0): (none)
-// callees (3): FUN_007063ac, FUN_007e5fa8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetTrackNodeIndexByHandle  @0068aec0  body=54  c=0/3 ---
+//   callees: FUN_007063ac, FUN_007e5fa8, GetDMScriptRoot
 
 
 /* DWS-native: function GetTrackNodeIndexByHandle(const tnhandle : Integer) : Integer */
@@ -398,14 +326,8 @@ int __stdcall GetTrackNodeIndexByHandle(int tnhandle)
 }
 
 
-// ====================================================================== //
-// addr:      0068aef8
-// name:      GetTrackNodeIndexByName
-// signature: DWS-native: function GetTrackNodeIndexByName(const name : String) : Integer
-// body_size: 49
-// callers (0): (none)
-// callees (3): FUN_007e4ca8, FUN_007e5fa8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetTrackNodeIndexByName  @0068aef8  body=49  c=0/3 ---
+//   callees: FUN_007e4ca8, FUN_007e5fa8, GetDMScriptRoot
 
 
 /* DWS-native: function GetTrackNodeIndexByName(const name : String) : Integer */
@@ -430,14 +352,8 @@ int __stdcall GetTrackNodeIndexByName(char *name)
 }
 
 
-// ====================================================================== //
-// addr:      0068a9e4
-// name:      GetTrackNodeLayerByHandle
-// signature: DWS-native: function GetTrackNodeLayerByHandle(const tnhandle: Integer) : Integer
-// body_size: 31
-// callers (0): (none)
-// callees (2): FUN_007063ac, GetDMScriptRoot
-// ====================================================================== //
+// --- GetTrackNodeLayerByHandle  @0068a9e4  body=31  c=0/2 ---
+//   callees: FUN_007063ac, GetDMScriptRoot
 
 
 /* DWS-native: function GetTrackNodeLayerByHandle(const tnhandle: Integer) : Integer */
@@ -460,14 +376,8 @@ int __stdcall GetTrackNodeLayerByHandle(int tnhandle)
 }
 
 
-// ====================================================================== //
-// addr:      0068ac4c
-// name:      GetTrackNodeNameByHandle
-// signature: DWS-native: function GetTrackNodeNameByHandle(const tnhandle : Integer) : String
-// body_size: 74
-// callers (0): (none)
-// callees (5): FUN_00405400, FUN_00405454, FUN_007063ac, FUN_007e5fa8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetTrackNodeNameByHandle  @0068ac4c  body=74  c=0/5 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_007063ac, FUN_007e5fa8, GetDMScriptRoot
 
 
 /* DWS-native: function GetTrackNodeNameByHandle(const tnhandle : Integer) : String */
@@ -494,14 +404,8 @@ char * __stdcall GetTrackNodeNameByHandle(int tnhandle)
 }
 
 
-// ====================================================================== //
-// addr:      0068af2c
-// name:      GetTrackNodeNameByIndex
-// signature: DWS-native: function GetTrackNodeNameByIndex(const index : Integer) : String
-// body_size: 69
-// callers (0): (none)
-// callees (5): FUN_00405400, FUN_00405454, FUN_007e4a40, FUN_007e5fa8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetTrackNodeNameByIndex  @0068af2c  body=69  c=0/5 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_007e4a40, FUN_007e5fa8, GetDMScriptRoot
 
 
 /* DWS-native: function GetTrackNodeNameByIndex(const index : Integer) : String */
@@ -528,14 +432,8 @@ char * __stdcall GetTrackNodeNameByIndex(int index)
 }
 
 
-// ====================================================================== //
-// addr:      0068a8cc
-// name:      GetTrackNodeNeighbourHandleByHandleByIndex
-// signature: DWS-native: function GetTrackNodeNeighbourHandleByHandleByIndex(const tnhandle, index : Integer) : Integer
-// body_size: 43
-// callers (0): (none)
-// callees (3): FUN_00424d50, FUN_007063ac, GetDMScriptRoot
-// ====================================================================== //
+// --- GetTrackNodeNeighbourHandleByHandleByIndex  @0068a8cc  body=43  c=0/3 ---
+//   callees: FUN_00424d50, FUN_007063ac, GetDMScriptRoot
 
 
 /* DWS-native: function GetTrackNodeNeighbourHandleByHandleByIndex(const tnhandle, index : Integer)
@@ -559,14 +457,8 @@ int __stdcall GetTrackNodeNeighbourHandleByHandleByIndex(int tnhandle,int index)
 }
 
 
-// ====================================================================== //
-// addr:      0068a8a8
-// name:      GetTrackNodeNeighboursCountByHandle
-// signature: DWS-native: function GetTrackNodeNeighboursCountByHandle(const tnhandle : Integer) : Integer
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_007063ac, GetDMScriptRoot
-// ====================================================================== //
+// --- GetTrackNodeNeighboursCountByHandle  @0068a8a8  body=34  c=0/2 ---
+//   callees: FUN_007063ac, GetDMScriptRoot
 
 
 /* DWS-native: function GetTrackNodeNeighboursCountByHandle(const tnhandle : Integer) : Integer */
@@ -589,14 +481,8 @@ int __stdcall GetTrackNodeNeighboursCountByHandle(int tnhandle)
 }
 
 
-// ====================================================================== //
-// addr:      0068a98c
-// name:      GetTrackNodePathByHandle
-// signature: DWS-native: function GetTrackNodePathByHandle(const tnhandle1, tnhandle2 : Integer) : Boolean
-// body_size: 88
-// callers (0): (none)
-// callees (4): FUN_007063ac, FUN_007e56bc, FUN_007e5fa8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetTrackNodePathByHandle  @0068a98c  body=88  c=0/4 ---
+//   callees: FUN_007063ac, FUN_007e56bc, FUN_007e5fa8, GetDMScriptRoot
 
 
 /* DWS-native: function GetTrackNodePathByHandle(const tnhandle1, tnhandle2 : Integer) : Boolean */
@@ -627,14 +513,8 @@ bool __stdcall GetTrackNodePathByHandle(int tnhandle1,int tnhandle2)
 }
 
 
-// ====================================================================== //
-// addr:      0068ae74
-// name:      GetTrackNodePathLength
-// signature: DWS-native: function GetTrackNodePathLength : Float
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_007e5fa8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetTrackNodePathLength  @0068ae74  body=34  c=0/2 ---
+//   callees: FUN_007e5fa8, GetDMScriptRoot
 
 
 /* DWS-native: function GetTrackNodePathLength : Float */
@@ -651,14 +531,8 @@ float __stdcall GetTrackNodePathLength(void)
 }
 
 
-// ====================================================================== //
-// addr:      0068a8f8
-// name:      GetTrackNodePositionByHandle
-// signature: DWS-native: procedure GetTrackNodePositionByHandle(const tnhandle : Integer; var x, y, z : Float)
-// body_size: 68
-// callers (0): (none)
-// callees (2): FUN_007063ac, GetDMScriptRoot
-// ====================================================================== //
+// --- GetTrackNodePositionByHandle  @0068a8f8  body=68  c=0/2 ---
+//   callees: FUN_007063ac, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetTrackNodePositionByHandle(const tnhandle : Integer; var x, y, z : Float)
@@ -686,14 +560,8 @@ void __stdcall GetTrackNodePositionByHandle(int tnhandle,float *x,float y,float 
 }
 
 
-// ====================================================================== //
-// addr:      0068a6f0
-// name:      GetTrackNodePositionByIndex
-// signature: DWS-native: procedure GetTrackNodePositionByIndex(const index : Integer; var x, y, z : Float)
-// body_size: 121
-// callers (0): (none)
-// callees (3): FUN_007e4a40, FUN_007e5fa8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetTrackNodePositionByIndex  @0068a6f0  body=121  c=0/3 ---
+//   callees: FUN_007e4a40, FUN_007e5fa8, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetTrackNodePositionByIndex(const index : Integer; var x, y, z : Float) */
@@ -724,14 +592,8 @@ void __stdcall GetTrackNodePositionByIndex(int index,float *x,float y,float z)
 }
 
 
-// ====================================================================== //
-// addr:      0068acf8
-// name:      GetTrackNodeTPByIndex
-// signature: DWS-native: procedure GetTrackNodeTPByIndex(const tpIndex : Integer; var x, y : Float)
-// body_size: 108
-// callers (0): (none)
-// callees (3): FUN_004a9d98, FUN_007e5fa8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetTrackNodeTPByIndex  @0068acf8  body=108  c=0/3 ---
+//   callees: FUN_004a9d98, FUN_007e5fa8, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetTrackNodeTPByIndex(const tpIndex : Integer; var x, y : Float) */
@@ -760,14 +622,8 @@ void __stdcall GetTrackNodeTPByIndex(int tpIndex,float *x,float y)
 }
 
 
-// ====================================================================== //
-// addr:      0068acd8
-// name:      GetTrackNodeTPCount
-// signature: DWS-native: function GetTrackNodeTPCount : Integer
-// body_size: 29
-// callers (0): (none)
-// callees (2): FUN_007e5fa8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetTrackNodeTPCount  @0068acd8  body=29  c=0/2 ---
+//   callees: FUN_007e5fa8, GetDMScriptRoot
 
 
 /* DWS-native: function GetTrackNodeTPCount : Integer */
@@ -784,14 +640,8 @@ int __stdcall GetTrackNodeTPCount(void)
 }
 
 
-// ====================================================================== //
-// addr:      0068aa98
-// name:      GetTrackNodesConnectedByHandle
-// signature: DWS-native: function GetTrackNodesConnectedByHandle(const tnhandle1, tnhandle2 : Integer) : Boolean
-// body_size: 107
-// callers (0): (none)
-// callees (4): FUN_00424dac, FUN_007063ac, FUN_007e5fa8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetTrackNodesConnectedByHandle  @0068aa98  body=107  c=0/4 ---
+//   callees: FUN_00424dac, FUN_007063ac, FUN_007e5fa8, GetDMScriptRoot
 
 
 /* DWS-native: function GetTrackNodesConnectedByHandle(const tnhandle1, tnhandle2 : Integer) :
@@ -827,14 +677,8 @@ bool __stdcall GetTrackNodesConnectedByHandle(int tnhandle1,int tnhandle2)
 }
 
 
-// ====================================================================== //
-// addr:      0068ab04
-// name:      GetTrackNodesCountByGroup
-// signature: DWS-native: function GetTrackNodesCountByGroup(const agroup : String) : Integer
-// body_size: 37
-// callers (0): (none)
-// callees (3): FUN_007e5e24, FUN_007e5fa8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetTrackNodesCountByGroup  @0068ab04  body=37  c=0/3 ---
+//   callees: FUN_007e5e24, FUN_007e5fa8, GetDMScriptRoot
 
 
 /* DWS-native: function GetTrackNodesCountByGroup(const agroup : String) : Integer */
@@ -853,14 +697,7 @@ int __stdcall GetTrackNodesCountByGroup(char *agroup)
 }
 
 
-// ====================================================================== //
-// addr:      0065764c
-// name:      GetTrackPointAddTraceDist
-// signature: DWS-native: function GetTrackPointAddTraceDist: Float
-// body_size: 16
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetTrackPointAddTraceDist  @0065764c  body=16  c=0/0 ---
 
 
 /* DWS-native: function GetTrackPointAddTraceDist: Float */
@@ -872,14 +709,8 @@ float __stdcall GetTrackPointAddTraceDist(void)
 }
 
 
-// ====================================================================== //
-// addr:      0068ab2c
-// name:      SetTrackNodeBoundedByHandle
-// signature: DWS-native: procedure SetTrackNodeBoundedByHandle(const tnhandle : Integer; const cbounded : Boolean)
-// body_size: 52
-// callers (0): (none)
-// callees (3): FUN_007063ac, FUN_007e5fa8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetTrackNodeBoundedByHandle  @0068ab2c  body=52  c=0/3 ---
+//   callees: FUN_007063ac, FUN_007e5fa8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetTrackNodeBoundedByHandle(const tnhandle : Integer; const cbounded :
@@ -902,14 +733,8 @@ void __stdcall SetTrackNodeBoundedByHandle(int tnhandle,bool cbounded)
 }
 
 
-// ====================================================================== //
-// addr:      0068abbc
-// name:      SetTrackNodeBoundingDirectionByHandle
-// signature: DWS-native: procedure SetTrackNodeBoundingDirectionByHandle(const tnhandle : Integer; const dirx, diry, dirz : Float)
-// body_size: 90
-// callers (0): (none)
-// callees (4): FUN_004a2144, FUN_007063ac, FUN_007e5fa8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetTrackNodeBoundingDirectionByHandle  @0068abbc  body=90  c=0/4 ---
+//   callees: FUN_004a2144, FUN_007063ac, FUN_007e5fa8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetTrackNodeBoundingDirectionByHandle(const tnhandle : Integer; const dirx,
@@ -938,14 +763,8 @@ void __stdcall SetTrackNodeBoundingDirectionByHandle(int tnhandle,float dirx,flo
 }
 
 
-// ====================================================================== //
-// addr:      0068ab60
-// name:      SetTrackNodeBoundingPositionByHandle
-// signature: DWS-native: procedure SetTrackNodeBoundingPositionByHandle(const tnhandle : Integer; const posx, posy, posz : Float)
-// body_size: 90
-// callers (0): (none)
-// callees (4): FUN_004a2144, FUN_007063ac, FUN_007e5fa8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetTrackNodeBoundingPositionByHandle  @0068ab60  body=90  c=0/4 ---
+//   callees: FUN_004a2144, FUN_007063ac, FUN_007e5fa8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetTrackNodeBoundingPositionByHandle(const tnhandle : Integer; const posx,
@@ -974,14 +793,8 @@ void __stdcall SetTrackNodeBoundingPositionByHandle(int tnhandle,float posx,floa
 }
 
 
-// ====================================================================== //
-// addr:      0068ae40
-// name:      SetTrackNodeDistFactorByHandle
-// signature: DWS-native: procedure SetTrackNodeDistFactorByHandle(const tnhandle : Integer; const adistfactor : Float)
-// body_size: 52
-// callers (0): (none)
-// callees (3): FUN_007063ac, FUN_007e5fa8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetTrackNodeDistFactorByHandle  @0068ae40  body=52  c=0/3 ---
+//   callees: FUN_007063ac, FUN_007e5fa8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetTrackNodeDistFactorByHandle(const tnhandle : Integer; const adistfactor
@@ -1004,14 +817,8 @@ void __stdcall SetTrackNodeDistFactorByHandle(int tnhandle,float adistfactor)
 }
 
 
-// ====================================================================== //
-// addr:      0068adc8
-// name:      SetTrackNodeEnabledByHandle
-// signature: DWS-native: procedure SetTrackNodeEnabledByHandle(const tnhandle : Integer; const aenabled : Boolean)
-// body_size: 52
-// callers (0): (none)
-// callees (3): FUN_007063ac, FUN_007e5fa8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetTrackNodeEnabledByHandle  @0068adc8  body=52  c=0/3 ---
+//   callees: FUN_007063ac, FUN_007e5fa8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetTrackNodeEnabledByHandle(const tnhandle : Integer; const aenabled :
@@ -1034,14 +841,8 @@ void __stdcall SetTrackNodeEnabledByHandle(int tnhandle,bool aenabled)
 }
 
 
-// ====================================================================== //
-// addr:      0068ac18
-// name:      SetTrackNodeFOVByHandle
-// signature: DWS-native: procedure SetTrackNodeFOVByHandle(const tnhandle : Integer; const fov : Float)
-// body_size: 52
-// callers (0): (none)
-// callees (3): FUN_007063ac, FUN_007e5fa8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetTrackNodeFOVByHandle  @0068ac18  body=52  c=0/3 ---
+//   callees: FUN_007063ac, FUN_007e5fa8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetTrackNodeFOVByHandle(const tnhandle : Integer; const fov : Float) */
@@ -1063,14 +864,8 @@ void __stdcall SetTrackNodeFOVByHandle(int tnhandle,float fov)
 }
 
 
-// ====================================================================== //
-// addr:      0068ac98
-// name:      SetTrackNodeNameByHandle
-// signature: DWS-native: procedure SetTrackNodeNameByHandle(const tnhandle : Integer; const aname : String)
-// body_size: 61
-// callers (0): (none)
-// callees (4): FUN_00405454, FUN_007063ac, FUN_007e5fa8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetTrackNodeNameByHandle  @0068ac98  body=61  c=0/4 ---
+//   callees: FUN_00405454, FUN_007063ac, FUN_007e5fa8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetTrackNodeNameByHandle(const tnhandle : Integer; const aname : String) */
@@ -1092,14 +887,8 @@ void __stdcall SetTrackNodeNameByHandle(int tnhandle,char *aname)
 }
 
 
-// ====================================================================== //
-// addr:      0068af74
-// name:      SetTrackNodeNameByIndex
-// signature: DWS-native: procedure SetTrackNodeNameByIndex(const index : Integer; const name : String)
-// body_size: 56
-// callers (0): (none)
-// callees (4): FUN_00405454, FUN_007e4a40, FUN_007e5fa8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetTrackNodeNameByIndex  @0068af74  body=56  c=0/4 ---
+//   callees: FUN_00405454, FUN_007e4a40, FUN_007e5fa8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetTrackNodeNameByIndex(const index : Integer; const name : String) */
@@ -1121,14 +910,8 @@ void __stdcall SetTrackNodeNameByIndex(int index,char *name)
 }
 
 
-// ====================================================================== //
-// addr:      0068aa04
-// name:      SetTrackNodePositionByHandle
-// signature: DWS-native: procedure SetTrackNodePositionByHandle(const tnhandle : Integer; x, y, z : Float)
-// body_size: 60
-// callers (0): (none)
-// callees (4): FUN_004a2144, FUN_007063ac, FUN_007e4758, GetDMScriptRoot
-// ====================================================================== //
+// --- SetTrackNodePositionByHandle  @0068aa04  body=60  c=0/4 ---
+//   callees: FUN_004a2144, FUN_007063ac, FUN_007e4758, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetTrackNodePositionByHandle(const tnhandle : Integer; x, y, z : Float) */
@@ -1150,14 +933,7 @@ void __stdcall SetTrackNodePositionByHandle(int tnhandle,float x,float y,float z
 }
 
 
-// ====================================================================== //
-// addr:      0065765c
-// name:      SetTrackPointAddTraceDist
-// signature: DWS-native: procedure SetTrackPointAddTraceDist(dist: Float)
-// body_size: 17
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SetTrackPointAddTraceDist  @0065765c  body=17  c=0/0 ---
 
 
 /* DWS-native: procedure SetTrackPointAddTraceDist(dist: Float) */
@@ -1170,14 +946,8 @@ void __stdcall SetTrackPointAddTraceDist(float dist)
 }
 
 
-// ====================================================================== //
-// addr:      0068aa40
-// name:      TrackNodePathExistByHandle
-// signature: DWS-native: function TrackNodePathExistByHandle(const tnhandle1, tnhandle2 : Integer) : Boolean
-// body_size: 86
-// callers (0): (none)
-// callees (4): FUN_007063ac, FUN_007e56fc, FUN_007e5fa8, GetDMScriptRoot
-// ====================================================================== //
+// --- TrackNodePathExistByHandle  @0068aa40  body=86  c=0/4 ---
+//   callees: FUN_007063ac, FUN_007e56fc, FUN_007e5fa8, GetDMScriptRoot
 
 
 /* DWS-native: function TrackNodePathExistByHandle(const tnhandle1, tnhandle2 : Integer) : Boolean

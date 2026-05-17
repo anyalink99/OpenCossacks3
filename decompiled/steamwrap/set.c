@@ -4,26 +4,20 @@
 // =============================================================== //
 //
 // Table of contents:
-//   SteamwrapSetAchievement                                      @ 006f9ae8  body=83, callers=0
-//   SteamwrapSetCallbacksAddr                                    @ 006f8d18  body=41, callers=0
-//   SteamwrapSetCallbacksFunc                                    @ 006f8d44  body=45, callers=0
-//   SteamwrapSetMiniDumpComment                                  @ 006f8c30  body=36, callers=0
-//   SteamwrapSetOverlayNotificationPosition                      @ 006f9098  body=31, callers=0
-//   SteamwrapSetProgressCallbacks                                @ 006f8e20  body=38, callers=0
-//   SteamwrapSetStatFloat                                        @ 006f99a8  body=89, callers=0
-//   SteamwrapSetStatInt32                                        @ 006f9940  body=89, callers=0
-//   SteamwrapSetWarningMessageHook                               @ 006f9168  body=31, callers=0
+//   SteamwrapSetAchievement                                      @ 006f9ae8  body=83, c=0/3
+//   SteamwrapSetCallbacksAddr                                    @ 006f8d18  body=41, c=0/2
+//   SteamwrapSetCallbacksFunc                                    @ 006f8d44  body=45, c=0/2
+//   SteamwrapSetMiniDumpComment                                  @ 006f8c30  body=36, c=0/1
+//   SteamwrapSetOverlayNotificationPosition                      @ 006f9098  body=31, c=0/0
+//   SteamwrapSetProgressCallbacks                                @ 006f8e20  body=38, c=0/2
+//   SteamwrapSetStatFloat                                        @ 006f99a8  body=89, c=0/3
+//   SteamwrapSetStatInt32                                        @ 006f9940  body=89, c=0/3
+//   SteamwrapSetWarningMessageHook                               @ 006f9168  body=31, c=0/0
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      006f9ae8
-// name:      SteamwrapSetAchievement
-// signature: DWS-native: function SteamwrapSetAchievement(name: string): boolean
-// body_size: 83
-// callers (0): (none)
-// callees (3): FUN_00405400, FUN_004058b0, thunk_FUN_004058cc
-// ====================================================================== //
+// --- SteamwrapSetAchievement  @006f9ae8  body=83  c=0/3 ---
+//   callees: FUN_00405400, FUN_004058b0, thunk_FUN_004058cc
 
 
 /* DWS-native: function SteamwrapSetAchievement(name: string): boolean */
@@ -58,14 +52,8 @@ bool __stdcall SteamwrapSetAchievement(char *name)
 }
 
 
-// ====================================================================== //
-// addr:      006f8d18
-// name:      SteamwrapSetCallbacksAddr
-// signature: DWS-native: procedure SteamwrapSetCallbacksAddr(index, addr: integer)
-// body_size: 41
-// callers (0): (none)
-// callees (2): FUN_006f415c, FUN_007046a8
-// ====================================================================== //
+// --- SteamwrapSetCallbacksAddr  @006f8d18  body=41  c=0/2 ---
+//   callees: FUN_006f415c, FUN_007046a8
 
 
 /* DWS-native: procedure SteamwrapSetCallbacksAddr(index, addr: integer) */
@@ -83,14 +71,8 @@ void __stdcall SteamwrapSetCallbacksAddr(int index,int addr)
 }
 
 
-// ====================================================================== //
-// addr:      006f8d44
-// name:      SteamwrapSetCallbacksFunc
-// signature: DWS-native: function SteamwrapSetCallbacksFunc(index: integer; const func: string): boolean
-// body_size: 45
-// callers (0): (none)
-// callees (2): FUN_006f415c, FUN_007046b0
-// ====================================================================== //
+// --- SteamwrapSetCallbacksFunc  @006f8d44  body=45  c=0/2 ---
+//   callees: FUN_006f415c, FUN_007046b0
 
 
 /* DWS-native: function SteamwrapSetCallbacksFunc(index: integer; const func: string): boolean */
@@ -112,14 +94,8 @@ bool __stdcall SteamwrapSetCallbacksFunc(int index,char *func)
 }
 
 
-// ====================================================================== //
-// addr:      006f8c30
-// name:      SteamwrapSetMiniDumpComment
-// signature: DWS-native: procedure SteamwrapSetMiniDumpComment(const msg: string)
-// body_size: 36
-// callers (0): (none)
-// callees (1): FUN_004058c0
-// ====================================================================== //
+// --- SteamwrapSetMiniDumpComment  @006f8c30  body=36  c=0/1 ---
+//   callees: FUN_004058c0
 
 
 /* DWS-native: procedure SteamwrapSetMiniDumpComment(const msg: string) */
@@ -135,14 +111,7 @@ void __stdcall SteamwrapSetMiniDumpComment(char *msg)
 }
 
 
-// ====================================================================== //
-// addr:      006f9098
-// name:      SteamwrapSetOverlayNotificationPosition
-// signature: DWS-native: procedure SteamwrapSetOverlayNotificationPosition(notificationposition: integer)
-// body_size: 31
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SteamwrapSetOverlayNotificationPosition  @006f9098  body=31  c=0/0 ---
 
 
 /* DWS-native: procedure SteamwrapSetOverlayNotificationPosition(notificationposition: integer) */
@@ -157,14 +126,8 @@ void __stdcall SteamwrapSetOverlayNotificationPosition(int notificationposition)
 }
 
 
-// ====================================================================== //
-// addr:      006f8e20
-// name:      SteamwrapSetProgressCallbacks
-// signature: DWS-native: procedure SteamwrapSetProgressCallbacks(const val: string)
-// body_size: 38
-// callers (0): (none)
-// callees (2): FUN_006f415c, FUN_00703cd0
-// ====================================================================== //
+// --- SteamwrapSetProgressCallbacks  @006f8e20  body=38  c=0/2 ---
+//   callees: FUN_006f415c, FUN_00703cd0
 
 
 /* DWS-native: procedure SteamwrapSetProgressCallbacks(const val: string) */
@@ -182,14 +145,8 @@ void __stdcall SteamwrapSetProgressCallbacks(char *val)
 }
 
 
-// ====================================================================== //
-// addr:      006f99a8
-// name:      SteamwrapSetStatFloat
-// signature: DWS-native: function SteamwrapSetStatFloat(name: string; data: float): boolean
-// body_size: 89
-// callers (0): (none)
-// callees (3): FUN_00405400, FUN_004058b0, thunk_FUN_004058cc
-// ====================================================================== //
+// --- SteamwrapSetStatFloat  @006f99a8  body=89  c=0/3 ---
+//   callees: FUN_00405400, FUN_004058b0, thunk_FUN_004058cc
 
 
 /* DWS-native: function SteamwrapSetStatFloat(name: string; data: float): boolean */
@@ -224,14 +181,8 @@ bool __stdcall SteamwrapSetStatFloat(char *name,float data)
 }
 
 
-// ====================================================================== //
-// addr:      006f9940
-// name:      SteamwrapSetStatInt32
-// signature: DWS-native: function SteamwrapSetStatInt32(name: string; data: integer): boolean
-// body_size: 89
-// callers (0): (none)
-// callees (3): FUN_00405400, FUN_004058b0, thunk_FUN_004058cc
-// ====================================================================== //
+// --- SteamwrapSetStatInt32  @006f9940  body=89  c=0/3 ---
+//   callees: FUN_00405400, FUN_004058b0, thunk_FUN_004058cc
 
 
 /* DWS-native: function SteamwrapSetStatInt32(name: string; data: integer): boolean */
@@ -266,14 +217,7 @@ bool __stdcall SteamwrapSetStatInt32(char *name,int data)
 }
 
 
-// ====================================================================== //
-// addr:      006f9168
-// name:      SteamwrapSetWarningMessageHook
-// signature: DWS-native: procedure SteamwrapSetWarningMessageHook(fn: pointer)
-// body_size: 31
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SteamwrapSetWarningMessageHook  @006f9168  body=31  c=0/0 ---
 
 
 /* DWS-native: procedure SteamwrapSetWarningMessageHook(fn: pointer) */

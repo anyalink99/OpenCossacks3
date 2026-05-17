@@ -4,32 +4,26 @@
 // =============================================================== //
 //
 // Table of contents:
-//   GameObjectRayCast                                            @ 006aaaa8  body=65, callers=0
-//   GameObjectRayCastByRadius                                    @ 006aaaec  body=68, callers=0
-//   GameObjectRayCastMouseRay                                    @ 006aab30  body=163, callers=0
-//   GetGameObjectRayCastAABBByHandle                             @ 00652244  body=296, callers=0
-//   GetGameObjectRayCastByIndex                                  @ 006aad74  body=48, callers=0
-//   GetGameObjectRayCastCount                                    @ 006aada4  body=12, callers=0
-//   GetGameObjectRayCastCustAABBByHandle                         @ 0065236c  body=175, callers=0
-//   GetGameObjectRayCastIntersectEnabledByHandle                 @ 00651f30  body=33, callers=0
-//   GetGameObjectRayCastNormalizeFrameChangedByHandle            @ 00650a88  body=39, callers=0
-//   GetGameObjectRayCastNotifyStateByHandle                      @ 00652800  body=83, callers=0
-//   GetGameObjectRayCastUsingTLFByHandle                         @ 00652740  body=66, callers=0
-//   SetGameObjectRayCastIntersectEnabledByHandle                 @ 00651f54  body=65, callers=0
-//   SetGameObjectRayCastNormalizeFrameChangedByHandle            @ 006509e8  body=62, callers=0
-//   SetGameObjectRayCastNotifyStateByHandle                      @ 00652854  body=108, callers=0
-//   SetGameObjectRayCastUsingTLFByHandle                         @ 00652784  body=124, callers=0
+//   GameObjectRayCast                                            @ 006aaaa8  body=65, c=0/3
+//   GameObjectRayCastByRadius                                    @ 006aaaec  body=68, c=0/3
+//   GameObjectRayCastMouseRay                                    @ 006aab30  body=163, c=0/7
+//   GetGameObjectRayCastAABBByHandle                             @ 00652244  body=296, c=0/13
+//   GetGameObjectRayCastByIndex                                  @ 006aad74  body=48, c=0/2
+//   GetGameObjectRayCastCount                                    @ 006aada4  body=12, c=0/1
+//   GetGameObjectRayCastCustAABBByHandle                         @ 0065236c  body=175, c=0/7
+//   GetGameObjectRayCastIntersectEnabledByHandle                 @ 00651f30  body=33, c=0/3
+//   GetGameObjectRayCastNormalizeFrameChangedByHandle            @ 00650a88  body=39, c=0/2
+//   GetGameObjectRayCastNotifyStateByHandle                      @ 00652800  body=83, c=0/5
+//   GetGameObjectRayCastUsingTLFByHandle                         @ 00652740  body=66, c=0/3
+//   SetGameObjectRayCastIntersectEnabledByHandle                 @ 00651f54  body=65, c=0/3
+//   SetGameObjectRayCastNormalizeFrameChangedByHandle            @ 006509e8  body=62, c=0/2
+//   SetGameObjectRayCastNotifyStateByHandle                      @ 00652854  body=108, c=0/6
+//   SetGameObjectRayCastUsingTLFByHandle                         @ 00652784  body=124, c=0/3
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      006aaaa8
-// name:      GameObjectRayCast
-// signature: DWS-native: function GameObjectRayCast(x: Float; z: Float): Integer
-// body_size: 65
-// callers (0): (none)
-// callees (3): FUN_00710238, FUN_008233f4, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectRayCast  @006aaaa8  body=65  c=0/3 ---
+//   callees: FUN_00710238, FUN_008233f4, GetDMScriptRoot
 
 
 /* DWS-native: function GameObjectRayCast(x: Float; z: Float): Integer */
@@ -52,14 +46,8 @@ int __stdcall GameObjectRayCast(float x,float z)
 }
 
 
-// ====================================================================== //
-// addr:      006aaaec
-// name:      GameObjectRayCastByRadius
-// signature: DWS-native: function GameObjectRayCastByRadius(x, y, radius: Float): Integer
-// body_size: 68
-// callers (0): (none)
-// callees (3): FUN_00710238, FUN_008231c0, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectRayCastByRadius  @006aaaec  body=68  c=0/3 ---
+//   callees: FUN_00710238, FUN_008231c0, GetDMScriptRoot
 
 
 /* DWS-native: function GameObjectRayCastByRadius(x, y, radius: Float): Integer */
@@ -82,14 +70,8 @@ int __stdcall GameObjectRayCastByRadius(float x,float y,float radius)
 }
 
 
-// ====================================================================== //
-// addr:      006aab30
-// name:      GameObjectRayCastMouseRay
-// signature: DWS-native: function GameObjectRayCastMouseRay: Integer
-// body_size: 163
-// callers (0): (none)
-// callees (7): FUN_004a215c, FUN_004ca428, FUN_00710238, FUN_00710280, FUN_00717620, FUN_0082176c, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectRayCastMouseRay  @006aab30  body=163  c=0/7 ---
+//   callees: FUN_004a215c, FUN_004ca428, FUN_00710238, FUN_00710280, FUN_00717620, FUN_0082176c, GetDMScriptRoot
 
 
 /* DWS-native: function GameObjectRayCastMouseRay: Integer */
@@ -129,14 +111,8 @@ int __stdcall GameObjectRayCastMouseRay(void)
 }
 
 
-// ====================================================================== //
-// addr:      00652244
-// name:      GetGameObjectRayCastAABBByHandle
-// signature: DWS-native: function GetGameObjectRayCastAABBByHandle(const gohnd: Integer; x1, y1, z1, x2, y2, z2: Float): Boolean
-// body_size: 296
-// callers (0): (none)
-// callees (13): FUN_0040470c, FUN_004a2144, FUN_004c4f10, FUN_004c5390, FUN_004c5798, FUN_004ca134, FUN_005624f4, FUN_005658f4, ... +5 more
-// ====================================================================== //
+// --- GetGameObjectRayCastAABBByHandle  @00652244  body=296  c=0/13 ---
+//   callees: FUN_0040470c, FUN_004a2144, FUN_004c4f10, FUN_004c5390, FUN_004c5798, FUN_004ca134, FUN_005624f4, FUN_005658f4, ... +5 more
 
 
 /* DWS-native: function GetGameObjectRayCastAABBByHandle(const gohnd: Integer; x1, y1, z1, x2, y2,
@@ -198,14 +174,8 @@ GetGameObjectRayCastAABBByHandle(int gohnd,float x1,float y1,float z1,float x2,f
 }
 
 
-// ====================================================================== //
-// addr:      006aad74
-// name:      GetGameObjectRayCastByIndex
-// signature: DWS-native: function GetGameObjectRayCastByIndex(index: Integer): Integer
-// body_size: 48
-// callers (0): (none)
-// callees (2): FUN_0089df30, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectRayCastByIndex  @006aad74  body=48  c=0/2 ---
+//   callees: FUN_0089df30, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectRayCastByIndex(index: Integer): Integer */
@@ -224,14 +194,8 @@ int __stdcall GetGameObjectRayCastByIndex(int index)
 }
 
 
-// ====================================================================== //
-// addr:      006aada4
-// name:      GetGameObjectRayCastCount
-// signature: DWS-native: function GetGameObjectRayCastCount(): Integer
-// body_size: 12
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectRayCastCount  @006aada4  body=12  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectRayCastCount(): Integer */
@@ -246,14 +210,8 @@ int __stdcall GetGameObjectRayCastCount(void)
 }
 
 
-// ====================================================================== //
-// addr:      0065236c
-// name:      GetGameObjectRayCastCustAABBByHandle
-// signature: DWS-native: function GetGameObjectRayCastCustAABBByHandle(const hnd: Integer; x1, y1, z1, x2, y2, z2, minx, miny, minz, maxx, maxy, maxz: Float): Boolean
-// body_size: 175
-// callers (0): (none)
-// callees (7): FUN_004a2144, FUN_004c4f10, FUN_004c5390, FUN_004c5798, FUN_004ca134, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectRayCastCustAABBByHandle  @0065236c  body=175  c=0/7 ---
+//   callees: FUN_004a2144, FUN_004c4f10, FUN_004c5390, FUN_004c5798, FUN_004ca134, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectRayCastCustAABBByHandle(const hnd: Integer; x1, y1, z1, x2, y2,
@@ -302,14 +260,8 @@ GetGameObjectRayCastCustAABBByHandle
 }
 
 
-// ====================================================================== //
-// addr:      00651f30
-// name:      GetGameObjectRayCastIntersectEnabledByHandle
-// signature: DWS-native: function GetGameObjectRayCastIntersectEnabledByHandle(const gohnd: Integer): Boolean
-// body_size: 33
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_007ccff8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectRayCastIntersectEnabledByHandle  @00651f30  body=33  c=0/3 ---
+//   callees: FUN_00706090, FUN_007ccff8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectRayCastIntersectEnabledByHandle(const gohnd: Integer): Boolean
@@ -334,14 +286,8 @@ bool __stdcall GetGameObjectRayCastIntersectEnabledByHandle(int gohnd)
 }
 
 
-// ====================================================================== //
-// addr:      00650a88
-// name:      GetGameObjectRayCastNormalizeFrameChangedByHandle
-// signature: DWS-native: function GetGameObjectRayCastNormalizeFrameChangedByHandle(gohandle: Integer): Boolean
-// body_size: 39
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectRayCastNormalizeFrameChangedByHandle  @00650a88  body=39  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectRayCastNormalizeFrameChangedByHandle(gohandle: Integer):
@@ -366,14 +312,8 @@ bool __stdcall GetGameObjectRayCastNormalizeFrameChangedByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      00652800
-// name:      GetGameObjectRayCastNotifyStateByHandle
-// signature: DWS-native: function GetGameObjectRayCastNotifyStateByHandle(const gohnd: Integer): String
-// body_size: 83
-// callers (0): (none)
-// callees (5): FUN_00405400, FUN_00405454, FUN_00706090, FUN_00846754, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectRayCastNotifyStateByHandle  @00652800  body=83  c=0/5 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_00706090, FUN_00846754, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectRayCastNotifyStateByHandle(const gohnd: Integer): String */
@@ -401,14 +341,8 @@ char * __stdcall GetGameObjectRayCastNotifyStateByHandle(int gohnd)
 }
 
 
-// ====================================================================== //
-// addr:      00652740
-// name:      GetGameObjectRayCastUsingTLFByHandle
-// signature: DWS-native: function GetGameObjectRayCastUsingTLFByHandle(const gohnd: Integer): Boolean
-// body_size: 66
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_00846754, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectRayCastUsingTLFByHandle  @00652740  body=66  c=0/3 ---
+//   callees: FUN_00706090, FUN_00846754, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectRayCastUsingTLFByHandle(const gohnd: Integer): Boolean */
@@ -431,14 +365,8 @@ bool __stdcall GetGameObjectRayCastUsingTLFByHandle(int gohnd)
 }
 
 
-// ====================================================================== //
-// addr:      00651f54
-// name:      SetGameObjectRayCastIntersectEnabledByHandle
-// signature: DWS-native: procedure SetGameObjectRayCastIntersectEnabledByHandle(const gohnd: Integer; val: Boolean)
-// body_size: 65
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_00846754, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectRayCastIntersectEnabledByHandle  @00651f54  body=65  c=0/3 ---
+//   callees: FUN_00706090, FUN_00846754, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectRayCastIntersectEnabledByHandle(const gohnd: Integer; val:
@@ -463,14 +391,8 @@ void __stdcall SetGameObjectRayCastIntersectEnabledByHandle(int gohnd,bool val)
 }
 
 
-// ====================================================================== //
-// addr:      006509e8
-// name:      SetGameObjectRayCastNormalizeFrameChangedByHandle
-// signature: DWS-native: procedure SetGameObjectRayCastNormalizeFrameChangedByHandle(gohandle: Integer; mode: Boolean)
-// body_size: 62
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectRayCastNormalizeFrameChangedByHandle  @006509e8  body=62  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectRayCastNormalizeFrameChangedByHandle(gohandle: Integer; mode:
@@ -498,14 +420,8 @@ void __stdcall SetGameObjectRayCastNormalizeFrameChangedByHandle(int gohandle,bo
 }
 
 
-// ====================================================================== //
-// addr:      00652854
-// name:      SetGameObjectRayCastNotifyStateByHandle
-// signature: DWS-native: procedure SetGameObjectRayCastNotifyStateByHandle(const gohnd: Integer; val: String)
-// body_size: 108
-// callers (0): (none)
-// callees (6): FUN_00405400, FUN_00405454, FUN_004058b0, FUN_00706090, FUN_00846754, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectRayCastNotifyStateByHandle  @00652854  body=108  c=0/6 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_004058b0, FUN_00706090, FUN_00846754, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectRayCastNotifyStateByHandle(const gohnd: Integer; val: String)
@@ -546,14 +462,8 @@ void __stdcall SetGameObjectRayCastNotifyStateByHandle(int gohnd,char *val)
 }
 
 
-// ====================================================================== //
-// addr:      00652784
-// name:      SetGameObjectRayCastUsingTLFByHandle
-// signature: DWS-native: procedure SetGameObjectRayCastUsingTLFByHandle(const gohnd: Integer; val: Boolean)
-// body_size: 124
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_00846754, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectRayCastUsingTLFByHandle  @00652784  body=124  c=0/3 ---
+//   callees: FUN_00706090, FUN_00846754, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectRayCastUsingTLFByHandle(const gohnd: Integer; val: Boolean) */

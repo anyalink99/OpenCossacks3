@@ -4,26 +4,20 @@
 // =============================================================== //
 //
 // Table of contents:
-//   DlcLibGetFileExist                                           @ 006b8e40  body=41, callers=0
-//   DlcLibraryGetCount                                           @ 006b8ccc  body=16, callers=0
-//   DlcLibraryGetCountOfFiles                                    @ 006b8ca0  body=14, callers=0
-//   DlcLibraryGetDatFile                                         @ 006b8c80  body=29, callers=0
-//   DlcLibraryGetData                                            @ 006b8cdc  body=340, callers=0
-//   DlcLibraryGetFileExists                                      @ 006b8cb0  body=25, callers=0
-//   DlcLibraryGetIniFile                                         @ 006b8c40  body=29, callers=0
-//   DlcLibraryGetParser                                          @ 006b8c24  body=28, callers=0
-//   DlcLibraryGetRootDir                                         @ 006b8c60  body=29, callers=0
+//   DlcLibGetFileExist                                           @ 006b8e40  body=41, c=0/2
+//   DlcLibraryGetCount                                           @ 006b8ccc  body=16, c=0/1
+//   DlcLibraryGetCountOfFiles                                    @ 006b8ca0  body=14, c=0/0
+//   DlcLibraryGetDatFile                                         @ 006b8c80  body=29, c=0/1
+//   DlcLibraryGetData                                            @ 006b8cdc  body=340, c=0/8
+//   DlcLibraryGetFileExists                                      @ 006b8cb0  body=25, c=0/1
+//   DlcLibraryGetIniFile                                         @ 006b8c40  body=29, c=0/1
+//   DlcLibraryGetParser                                          @ 006b8c24  body=28, c=0/1
+//   DlcLibraryGetRootDir                                         @ 006b8c60  body=29, c=0/1
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      006b8e40
-// name:      DlcLibGetFileExist
-// signature: DWS-native: function DlcLibGetFileExist(libind: integer; const f: string): boolean
-// body_size: 41
-// callers (0): (none)
-// callees (2): FUN_00892a9c, FUN_008933a4
-// ====================================================================== //
+// --- DlcLibGetFileExist  @006b8e40  body=41  c=0/2 ---
+//   callees: FUN_00892a9c, FUN_008933a4
 
 
 /* DWS-native: function DlcLibGetFileExist(libind: integer; const f: string): boolean */
@@ -45,14 +39,8 @@ bool __stdcall DlcLibGetFileExist(int libind,char *f)
 }
 
 
-// ====================================================================== //
-// addr:      006b8ccc
-// name:      DlcLibraryGetCount
-// signature: DWS-native: function DlcLibraryGetCount: integer
-// body_size: 16
-// callers (0): (none)
-// callees (1): FUN_0089339c
-// ====================================================================== //
+// --- DlcLibraryGetCount  @006b8ccc  body=16  c=0/1 ---
+//   callees: FUN_0089339c
 
 
 /* DWS-native: function DlcLibraryGetCount: integer */
@@ -67,14 +55,7 @@ int __stdcall DlcLibraryGetCount(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b8ca0
-// name:      DlcLibraryGetCountOfFiles
-// signature: DWS-native: function DlcLibraryGetCountOfFiles: integer
-// body_size: 14
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- DlcLibraryGetCountOfFiles  @006b8ca0  body=14  c=0/0 ---
 
 
 /* DWS-native: function DlcLibraryGetCountOfFiles: integer */
@@ -86,14 +67,8 @@ int __stdcall DlcLibraryGetCountOfFiles(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b8c80
-// name:      DlcLibraryGetDatFile
-// signature: DWS-native: function DlcLibraryGetDatFile: string
-// body_size: 29
-// callers (0): (none)
-// callees (1): FUN_00405454
-// ====================================================================== //
+// --- DlcLibraryGetDatFile  @006b8c80  body=29  c=0/1 ---
+//   callees: FUN_00405454
 
 
 /* DWS-native: function DlcLibraryGetDatFile: string */
@@ -110,14 +85,8 @@ char * __stdcall DlcLibraryGetDatFile(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b8cdc
-// name:      DlcLibraryGetData
-// signature: DWS-native: procedure DlcLibraryGetData(libind: integer; var tag, dir, last, tit, ownid, desc, tags, url, note: string; var numf, vis: integer; var dis, acc, ban, root: boolean)
-// body_size: 340
-// callers (0): (none)
-// callees (8): FUN_00405424, FUN_00405454, FUN_0040c928, FUN_004266cc, FUN_00892900, FUN_00892978, FUN_00893154, FUN_008933a4
-// ====================================================================== //
+// --- DlcLibraryGetData  @006b8cdc  body=340  c=0/8 ---
+//   callees: FUN_00405424, FUN_00405454, FUN_0040c928, FUN_004266cc, FUN_00892900, FUN_00892978, FUN_00893154, FUN_008933a4
 
 
 /* DWS-native: procedure DlcLibraryGetData(libind: integer; var tag, dir, last, tit, ownid, desc,
@@ -199,14 +168,8 @@ DlcLibraryGetData(int libind,char **tag,char *dir,char *last,char *tit,char *own
 }
 
 
-// ====================================================================== //
-// addr:      006b8cb0
-// name:      DlcLibraryGetFileExists
-// signature: DWS-native: function DlcLibraryGetFileExists(const f: string): boolean
-// body_size: 25
-// callers (0): (none)
-// callees (1): FUN_008941a4
-// ====================================================================== //
+// --- DlcLibraryGetFileExists  @006b8cb0  body=25  c=0/1 ---
+//   callees: FUN_008941a4
 
 
 /* DWS-native: function DlcLibraryGetFileExists(const f: string): boolean */
@@ -221,14 +184,8 @@ bool __stdcall DlcLibraryGetFileExists(char *f)
 }
 
 
-// ====================================================================== //
-// addr:      006b8c40
-// name:      DlcLibraryGetIniFile
-// signature: DWS-native: function DlcLibraryGetIniFile: string
-// body_size: 29
-// callers (0): (none)
-// callees (1): FUN_00405454
-// ====================================================================== //
+// --- DlcLibraryGetIniFile  @006b8c40  body=29  c=0/1 ---
+//   callees: FUN_00405454
 
 
 /* DWS-native: function DlcLibraryGetIniFile: string */
@@ -245,14 +202,8 @@ char * __stdcall DlcLibraryGetIniFile(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b8c24
-// name:      DlcLibraryGetParser
-// signature: DWS-native: procedure DlcLibraryGetParser(const parser: integer; full: boolean)
-// body_size: 28
-// callers (0): (none)
-// callees (1): FUN_00893aa0
-// ====================================================================== //
+// --- DlcLibraryGetParser  @006b8c24  body=28  c=0/1 ---
+//   callees: FUN_00893aa0
 
 
 /* DWS-native: procedure DlcLibraryGetParser(const parser: integer; full: boolean) */
@@ -265,14 +216,8 @@ void __stdcall DlcLibraryGetParser(int parser,bool full)
 }
 
 
-// ====================================================================== //
-// addr:      006b8c60
-// name:      DlcLibraryGetRootDir
-// signature: DWS-native: function DlcLibraryGetRootDir: string
-// body_size: 29
-// callers (0): (none)
-// callees (1): FUN_00405454
-// ====================================================================== //
+// --- DlcLibraryGetRootDir  @006b8c60  body=29  c=0/1 ---
+//   callees: FUN_00405454
 
 
 /* DWS-native: function DlcLibraryGetRootDir: string */

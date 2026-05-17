@@ -4,203 +4,197 @@
 // =============================================================== //
 //
 // Table of contents:
-//   ApplyGroupStretchBrush                                       @ 006951b4  body=29, callers=0
-//   CreateGroupByPlHandle                                        @ 00660cd8  body=57, callers=0
-//   DoGroupProcLogic0                                            @ 0066592c  body=279, callers=0
-//   GetGroupActionsCount                                         @ 006652e0  body=33, callers=0
-//   GetGroupAdditingModeByHandle                                 @ 006647e0  body=34, callers=0
-//   GetGroupAlignmentToFlagmanByHandle                           @ 006656c4  body=34, callers=0
-//   GetGroupArmyIndexByHandle                                    @ 00664a18  body=35, callers=0
-//   GetGroupBVRayCastIntersectedByHandle                         @ 00665a54  body=34, callers=0
-//   GetGroupBaseReflectedByHandle                                @ 00662984  body=34, callers=0
-//   GetGroupBetweenCoordsHandle                                  @ 00664098  body=89, callers=0
-//   GetGroupBoolValueByHandle                                    @ 00662ab4  body=39, callers=0
-//   GetGroupBoolValueIndByHandle                                 @ 00662bfc  body=41, callers=0
-//   GetGroupCCDirToPosByHandle                                   @ 00664900  body=34, callers=0
-//   GetGroupCenterDirectionByHandle                              @ 00664990  body=70, callers=0
-//   GetGroupCheckLineToGroup                                     @ 00664bac  body=61, callers=0
-//   GetGroupCircularBuildedByHandle                              @ 00662960  body=34, callers=0
-//   GetGroupCircularByHandle                                     @ 0066293c  body=34, callers=0
-//   GetGroupCollectingIndexByHandle                              @ 00665708  body=37, callers=0
-//   GetGroupCollectingPointsMinAngleByHandle                     @ 006624ac  body=38, callers=0
-//   GetGroupCollisionPriorityByHandle                            @ 0066261c  body=37, callers=0
-//   GetGroupComeToGroupByHandle                                  @ 00664850  body=85, callers=0
-//   GetGroupComeToGroupNoTestByHandle                            @ 006648a8  body=85, callers=0
-//   GetGroupControlModeIntByHandle                               @ 00665900  body=43, callers=0
-//   GetGroupCountGameObjectsByHandle                             @ 00660da4  body=33, callers=0
-//   GetGroupCountNearestObjectsByHandle                          @ 00662160  body=33, callers=0
-//   GetGroupCountOfEnemyGroupByHandle                            @ 00663c30  body=33, callers=0
-//   GetGroupCountOfFriendGroupByHandle                           @ 00663d34  body=33, callers=0
-//   GetGroupCurrentGRHandle                                      @ 006610ec  body=33, callers=0
-//   GetGroupCurrentGroupName                                     @ 006610b4  body=55, callers=0
-//   GetGroupCurrentPlayerName                                    @ 00661078  body=60, callers=0
-//   GetGroupCurrentStateByHandle                                 @ 00660c30  body=52, callers=0
-//   GetGroupDefragBalanceModes                                   @ 006646a8  body=66, callers=0
-//   GetGroupDefragHoleModes                                      @ 00664664  body=66, callers=0
-//   GetGroupDelayExecuteStateNameByHandle                        @ 00665a78  body=67, callers=0
-//   GetGroupDirectPathToGroup                                    @ 00663e5c  body=58, callers=0
-//   GetGroupDirectVisibleGroupByHandle                           @ 00664b6c  body=64, callers=0
-//   GetGroupEnabledByHandle                                      @ 00660bf0  body=31, callers=0
-//   GetGroupEndPointsCount                                       @ 00665620  body=125, callers=0
-//   GetGroupEnemyCountInQuarterByHandle                          @ 006643ac  body=39, callers=0
-//   GetGroupEnemyGRHandleInAreaByHandle                          @ 00663860  body=211, callers=0
-//   GetGroupEnemyGroupDataDistByHandle                           @ 00663c84  body=48, callers=0
-//   GetGroupEnemyGroupDataHandleByHandle                         @ 00663c54  body=47, callers=0
-//   GetGroupEnemyGroupDataHisRQByHandle                          @ 00663ce4  body=45, callers=0
-//   GetGroupEnemyGroupDataMyRQByHandle                           @ 00663cb4  body=45, callers=0
-//   GetGroupEvadeFromGroupByHandle                               @ 0066477c  body=100, callers=0
-//   GetGroupExistEnemyInDistByHandle                             @ 00664498  body=36, callers=0
-//   GetGroupExistEnemyInQuarterByHandle                          @ 006644e4  body=39, callers=0
-//   GetGroupExistFriendInDistByHandle                            @ 00664474  body=36, callers=0
-//   GetGroupExistFriendInQuarterByHandle                         @ 006644bc  body=39, callers=0
-//   GetGroupFastDistanceToGroupByHandle                          @ 00663e98  body=72, callers=0
-//   GetGroupFinalReflectedByHandle                               @ 006629a8  body=34, callers=0
-//   GetGroupFlagmanHandleByHandle                                @ 00664c20  body=34, callers=0
-//   GetGroupFloatValueByHandle                                   @ 00662104  body=51, callers=0
-//   GetGroupFloatValueIndByHandle                                @ 00662ba8  body=44, callers=0
-//   GetGroupGOHandleByGOIndexByHandle                            @ 00660dc8  body=42, callers=0
-//   GetGroupGridChangedByHandle                                  @ 006641f4  body=36, callers=0
-//   GetGroupIDByHandle                                           @ 00665c00  body=31, callers=0
-//   GetGroupInFrontOfGroupByHandle                               @ 00664348  body=58, callers=0
-//   GetGroupIndexByHandle                                        @ 0066383c  body=33, callers=0
-//   GetGroupIntValueByHandle                                     @ 00662068  body=39, callers=0
-//   GetGroupIntValueIndByHandle                                  @ 00662b58  body=39, callers=0
-//   GetGroupIntersectionKoefByHandle                             @ 00664d0c  body=45, callers=0
-//   GetGroupIsTrackMode                                          @ 00665164  body=44, callers=0
-//   GetGroupKeyNameIndByHandle                                   @ 00662c50  body=42, callers=0
-//   GetGroupMakeCollectingPointsByHandle                         @ 00662464  body=34, callers=0
-//   GetGroupMaxHoleHorizontal                                    @ 006646ec  body=36, callers=0
-//   GetGroupMaxHoleVertical                                      @ 00664710  body=36, callers=0
-//   GetGroupMaxUnbalanceHorizontal                               @ 00664734  body=36, callers=0
-//   GetGroupMaxUnbalanceVertical                                 @ 00664758  body=36, callers=0
-//   GetGroupMinDistHandleToEnemyGroupByHandle                    @ 00664148  body=44, callers=0
-//   GetGroupMinDistHandleToFriendGroupByHandle                   @ 006641c8  body=44, callers=0
-//   GetGroupMinDistIndexToEnemyGroupByHandle                     @ 006640f4  body=34, callers=0
-//   GetGroupMinDistIndexToFriendGroupByHandle                    @ 00664174  body=34, callers=0
-//   GetGroupMinDistToEnemyGroupByHandle                          @ 00664118  body=45, callers=0
-//   GetGroupMinDistToFriendGroupByHandle                         @ 00664198  body=45, callers=0
-//   GetGroupMovementGameObjectsCountByHandle                     @ 00664948  body=34, callers=0
-//   GetGroupNameByHandle                                         @ 00663724  body=52, callers=0
-//   GetGroupNameByIndex                                          @ 00660e88  body=94, callers=0
-//   GetGroupNoRebuildCmdsByHandle                                @ 00665c6c  body=34, callers=0
-//   GetGroupPlayerHandleByHandle                                 @ 00662a8c  body=39, callers=0
-//   GetGroupPositionChangedByHandle                              @ 0066496c  body=34, callers=0
-//   GetGroupPriorityByHandle                                     @ 006628f8  body=31, callers=0
-//   GetGroupRelativeQuarterExtByHandle                           @ 00662a14  body=68, callers=0
-//   GetGroupRelativeQuarterPointExtByHandle                      @ 00662a58  body=51, callers=0
-//   GetGroupRetreatVector                                        @ 00665260  body=94, callers=0
-//   GetGroupSTArrowAngleByHandle                                 @ 00662864  body=45, callers=0
-//   GetGroupSTOHandleByHandle                                    @ 00662768  body=66, callers=0
-//   GetGroupSTOTypeByHandle                                      @ 0066280c  body=87, callers=0
-//   GetGroupSmoothPointsEndByHandle                              @ 00662540  body=34, callers=0
-//   GetGroupSmoothPointsStartByHandle                            @ 006624f8  body=34, callers=0
-//   GetGroupStateCollectingCounterByHandle                       @ 006628b4  body=35, callers=0
-//   GetGroupStateMachineHandle                                   @ 006c5304  body=31, callers=0
-//   GetGroupStateTargetPositionXByHandle                         @ 00661110  body=38, callers=0
-//   GetGroupStateTargetPositionYByHandle                         @ 00661138  body=38, callers=0
-//   GetGroupStateTargetPositionZByHandle                         @ 00661160  body=38, callers=0
-//   GetGroupStretchBrushMatName                                  @ 00664af4  body=117, callers=0
-//   GetGroupStretchBrushTrackMode                                @ 00664fe4  body=34, callers=0
-//   GetGroupStretchFactorByHandle                                @ 006625d0  body=38, callers=0
-//   GetGroupStringTagByHandle                                    @ 00663758  body=55, callers=0
-//   GetGroupTagByHandle                                          @ 006629cc  body=35, callers=0
-//   GetGroupTagControlByHandle                                   @ 006649f8  body=31, callers=0
-//   GetGroupTestPriorityOptionByHandle                           @ 006626bc  body=68, callers=0
-//   GetGroupTrackTargetProp                                      @ 00665190  body=207, callers=0
-//   GetGroupUncollidedPositionByHandle                           @ 00662700  body=104, callers=0
-//   GetGroupUnitsMinMaxDistanceByHandle                          @ 00665730  body=111, callers=0
-//   GetGroupUseArrowAngleByHandle                                @ 00662588  body=34, callers=0
-//   GetGroupValueByHandle                                        @ 006611b0  body=55, callers=0
-//   GetGroupValueIndByHandle                                     @ 00662b2c  body=42, callers=0
-//   GetGroupVarsCountByHandle                                    @ 00662e00  body=36, callers=0
-//   GetGroupVisibleByHandle                                      @ 00663e38  body=34, callers=0
-//   GroupActionsClear                                            @ 00665324  body=29, callers=0
-//   GroupAddGameObjectByHandle                                   @ 00660d14  body=54, callers=0
-//   GroupAddTrackPosition                                        @ 00665008  body=29, callers=0
-//   GroupApplyByHandle                                           @ 00661608  body=29, callers=0
-//   GroupApplyExtByHandle                                        @ 00661ec4  body=29, callers=0
-//   GroupCalcCentralDirectionByHandle                            @ 006658c0  body=29, callers=0
-//   GroupCalcCentralPositionAndDirection                         @ 006658e0  body=29, callers=0
-//   GroupCalcCentralPositionByHandle                             @ 00661c0c  body=29, callers=0
-//   GroupCalcEnemyGroupDataByHandle                              @ 00663c10  body=32, callers=0
-//   GroupCalcFriendGroupDataByHandle                             @ 00663d14  body=32, callers=0
-//   GroupCancelDelayExecuteStateByHandle                         @ 00665b58  body=29, callers=0
-//   GroupClearGameObjectsByHandle                                @ 00660d84  body=29, callers=0
-//   GroupClearNearestObjectsByHandle                             @ 00662184  body=29, callers=0
-//   GroupClearTrackPosition                                      @ 00665028  body=29, callers=0
-//   GroupDelayExecuteStateByHandle                               @ 00665abc  body=138, callers=0
-//   GroupDeleteTrackByIndex                                      @ 00665144  body=32, callers=0
-//   GroupExecuteStateByHandle                                    @ 0066124c  body=82, callers=0
-//   GroupExecuteStateForCirclesByHandle                          @ 00664d60  body=304, callers=0
-//   GroupFastCalcCentralPositionByHandle                         @ 00661ff8  body=29, callers=0
-//   GroupHeightReflectByHandle                                   @ 00665be0  body=32, callers=0
-//   GroupInvertTurnPositionToGroupByHandle                       @ 00663b0c  body=133, callers=0
-//   GroupRebuildCmds                                             @ 006652c0  body=29, callers=0
-//   GroupRemoveGameObjectByHandle                                @ 00660d4c  body=54, callers=0
-//   GroupResetLastTimeFastCalcCentralPosition                    @ 006658a0  body=29, callers=0
-//   GroupSwitchToByHandle                                        @ 00660c64  body=35, callers=0
-//   GroupTurnPositionToGroupByHandle                             @ 00663b94  body=122, callers=0
-//   GroupTurnToGroupByHandle                                     @ 00661d0c  body=50, callers=0
-//   GroupWidthReflectByHandle                                    @ 00665bc0  body=32, callers=0
-//   IsGroupByHandle                                              @ 0060de08  body=25, callers=0
-//   SetGroupAdditingModeByHandle                                 @ 00664804  body=33, callers=0
-//   SetGroupAlignmentToFlagmanByHandle                           @ 006656a0  body=33, callers=0
-//   SetGroupBoolValueByHandle                                    @ 00662adc  body=38, callers=0
-//   SetGroupBoolValueIndByHandle                                 @ 00662c28  body=38, callers=0
-//   SetGroupCCDirToPosByHandle                                   @ 00664924  body=33, callers=0
-//   SetGroupCancelCollectingByHandle                             @ 00664a3c  body=29, callers=0
-//   SetGroupCircularByHandle                                     @ 00662918  body=33, callers=0
-//   SetGroupCollectingIndexByHandle                              @ 006656e8  body=32, callers=0
-//   SetGroupCollectingPointsMinAngleByHandle                     @ 00662488  body=33, callers=0
-//   SetGroupCollidedStateNameByHandle                            @ 00662ca4  body=111, callers=0
-//   SetGroupCollisionDetectionByHandle                           @ 00663a14  body=78, callers=0
-//   SetGroupCollisionPriorityByHandle                            @ 006625f8  body=36, callers=0
-//   SetGroupCollisionStateNamesByHandle                          @ 00662da4  body=89, callers=0
-//   SetGroupEnabledByHandle                                      @ 00660c10  body=30, callers=0
-//   SetGroupFlagmanHandleByHandle                                @ 00664bec  body=50, callers=0
-//   SetGroupFloatValueByHandle                                   @ 00662138  body=38, callers=0
-//   SetGroupFloatValueIndByHandle                                @ 00662bd4  body=38, callers=0
-//   SetGroupHDefragBalanceMode                                   @ 006645cc  body=69, callers=0
-//   SetGroupHDefragHoleMode                                      @ 00664534  body=69, callers=0
-//   SetGroupIntValueByHandle                                     @ 00662090  body=38, callers=0
-//   SetGroupIntValueIndByHandle                                  @ 00662b80  body=38, callers=0
-//   SetGroupIntersectionKoefByHandle                             @ 00664d3c  body=33, callers=0
-//   SetGroupKeyNameIndByHandle                                   @ 00662c7c  body=38, callers=0
-//   SetGroupMakeCollectingPointsByHandle                         @ 00662440  body=33, callers=0
-//   SetGroupNameByHandle                                         @ 00663814  body=39, callers=0
-//   SetGroupNoRebuildCmdsByHandle                                @ 00665c48  body=33, callers=0
-//   SetGroupOnStateCollectingPointReachedByHandle                @ 00664a5c  body=42, callers=0
-//   SetGroupPriorityByHandle                                     @ 006628d8  body=30, callers=0
-//   SetGroupSTArrowAngleByHandle                                 @ 00662894  body=32, callers=0
-//   SetGroupSTOHandleByHandle                                    @ 006627ac  body=96, callers=0
-//   SetGroupSmoothPointsEndByHandle                              @ 0066251c  body=33, callers=0
-//   SetGroupSmoothPointsStartByHandle                            @ 006624d4  body=33, callers=0
-//   SetGroupStateTargetPositionByHandle                          @ 006620b8  body=73, callers=0
-//   SetGroupStretchBrushMatName                                  @ 00664a88  body=107, callers=0
-//   SetGroupStretchFactorByHandle                                @ 006625ac  body=33, callers=0
-//   SetGroupStringTagByHandle                                    @ 00663790  body=42, callers=0
-//   SetGroupTagByHandle                                          @ 006629f0  body=33, callers=0
-//   SetGroupTagControlByHandle                                   @ 006649d8  body=30, callers=0
-//   SetGroupTestPriorityOptionByHandle                           @ 00662644  body=105, callers=0
-//   SetGroupUncollidedStateNameByHandle                          @ 00662d24  body=111, callers=0
-//   SetGroupUseArrowAngleByHandle                                @ 00662564  body=33, callers=0
-//   SetGroupVDefragBalanceMode                                   @ 00664618  body=69, callers=0
-//   SetGroupVDefragHoleMode                                      @ 00664580  body=69, callers=0
-//   SetGroupValueByHandle                                        @ 00661188  body=38, callers=0
-//   SetGroupValueIndByHandle                                     @ 00662b04  body=38, callers=0
-//   SetGroupVarsCountByHandle                                    @ 00662e24  body=35, callers=0
-//   SetGroupVisibleByHandle                                      @ 00663e18  body=32, callers=0
+//   ApplyGroupStretchBrush                                       @ 006951b4  body=29, c=0/3
+//   CreateGroupByPlHandle                                        @ 00660cd8  body=57, c=0/5
+//   DoGroupProcLogic0                                            @ 0066592c  body=279, c=0/9
+//   GetGroupActionsCount                                         @ 006652e0  body=33, c=0/3
+//   GetGroupAdditingModeByHandle                                 @ 006647e0  body=34, c=0/2
+//   GetGroupAlignmentToFlagmanByHandle                           @ 006656c4  body=34, c=0/2
+//   GetGroupArmyIndexByHandle                                    @ 00664a18  body=35, c=0/2
+//   GetGroupBVRayCastIntersectedByHandle                         @ 00665a54  body=34, c=0/2
+//   GetGroupBaseReflectedByHandle                                @ 00662984  body=34, c=0/2
+//   GetGroupBetweenCoordsHandle                                  @ 00664098  body=89, c=0/5
+//   GetGroupBoolValueByHandle                                    @ 00662ab4  body=39, c=0/3
+//   GetGroupBoolValueIndByHandle                                 @ 00662bfc  body=41, c=0/3
+//   GetGroupCCDirToPosByHandle                                   @ 00664900  body=34, c=0/2
+//   GetGroupCenterDirectionByHandle                              @ 00664990  body=70, c=0/2
+//   GetGroupCheckLineToGroup                                     @ 00664bac  body=61, c=0/3
+//   GetGroupCircularBuildedByHandle                              @ 00662960  body=34, c=0/2
+//   GetGroupCircularByHandle                                     @ 0066293c  body=34, c=0/2
+//   GetGroupCollectingIndexByHandle                              @ 00665708  body=37, c=0/2
+//   GetGroupCollectingPointsMinAngleByHandle                     @ 006624ac  body=38, c=0/2
+//   GetGroupCollisionPriorityByHandle                            @ 0066261c  body=37, c=0/2
+//   GetGroupComeToGroupByHandle                                  @ 00664850  body=85, c=0/3
+//   GetGroupComeToGroupNoTestByHandle                            @ 006648a8  body=85, c=0/3
+//   GetGroupControlModeIntByHandle                               @ 00665900  body=43, c=0/3
+//   GetGroupCountGameObjectsByHandle                             @ 00660da4  body=33, c=0/3
+//   GetGroupCountNearestObjectsByHandle                          @ 00662160  body=33, c=0/3
+//   GetGroupCountOfEnemyGroupByHandle                            @ 00663c30  body=33, c=0/3
+//   GetGroupCountOfFriendGroupByHandle                           @ 00663d34  body=33, c=0/3
+//   GetGroupCurrentGRHandle                                      @ 006610ec  body=33, c=0/4
+//   GetGroupCurrentGroupName                                     @ 006610b4  body=55, c=0/5
+//   GetGroupCurrentPlayerName                                    @ 00661078  body=60, c=0/6
+//   GetGroupCurrentStateByHandle                                 @ 00660c30  body=52, c=0/4
+//   GetGroupDefragBalanceModes                                   @ 006646a8  body=66, c=0/2
+//   GetGroupDefragHoleModes                                      @ 00664664  body=66, c=0/2
+//   GetGroupDelayExecuteStateNameByHandle                        @ 00665a78  body=67, c=0/4
+//   GetGroupDirectPathToGroup                                    @ 00663e5c  body=58, c=0/3
+//   GetGroupDirectVisibleGroupByHandle                           @ 00664b6c  body=64, c=0/3
+//   GetGroupEnabledByHandle                                      @ 00660bf0  body=31, c=0/2
+//   GetGroupEndPointsCount                                       @ 00665620  body=125, c=0/6
+//   GetGroupEnemyCountInQuarterByHandle                          @ 006643ac  body=39, c=0/3
+//   GetGroupEnemyGRHandleInAreaByHandle                          @ 00663860  body=211, c=0/9
+//   GetGroupEnemyGroupDataDistByHandle                           @ 00663c84  body=48, c=0/3
+//   GetGroupEnemyGroupDataHandleByHandle                         @ 00663c54  body=47, c=0/4
+//   GetGroupEnemyGroupDataHisRQByHandle                          @ 00663ce4  body=45, c=0/3
+//   GetGroupEnemyGroupDataMyRQByHandle                           @ 00663cb4  body=45, c=0/3
+//   GetGroupEvadeFromGroupByHandle                               @ 0066477c  body=100, c=0/3
+//   GetGroupExistEnemyInDistByHandle                             @ 00664498  body=36, c=0/3
+//   GetGroupExistEnemyInQuarterByHandle                          @ 006644e4  body=39, c=0/3
+//   GetGroupExistFriendInDistByHandle                            @ 00664474  body=36, c=0/3
+//   GetGroupExistFriendInQuarterByHandle                         @ 006644bc  body=39, c=0/3
+//   GetGroupFastDistanceToGroupByHandle                          @ 00663e98  body=72, c=0/3
+//   GetGroupFinalReflectedByHandle                               @ 006629a8  body=34, c=0/2
+//   GetGroupFlagmanHandleByHandle                                @ 00664c20  body=34, c=0/2
+//   GetGroupFloatValueByHandle                                   @ 00662104  body=51, c=0/3
+//   GetGroupFloatValueIndByHandle                                @ 00662ba8  body=44, c=0/3
+//   GetGroupGOHandleByGOIndexByHandle                            @ 00660dc8  body=42, c=0/3
+//   GetGroupGridChangedByHandle                                  @ 006641f4  body=36, c=0/3
+//   GetGroupIDByHandle                                           @ 00665c00  body=31, c=0/2
+//   GetGroupInFrontOfGroupByHandle                               @ 00664348  body=58, c=0/3
+//   GetGroupIndexByHandle                                        @ 0066383c  body=33, c=0/3
+//   GetGroupIntValueByHandle                                     @ 00662068  body=39, c=0/3
+//   GetGroupIntValueIndByHandle                                  @ 00662b58  body=39, c=0/3
+//   GetGroupIntersectionKoefByHandle                             @ 00664d0c  body=45, c=0/2
+//   GetGroupIsTrackMode                                          @ 00665164  body=44, c=0/3
+//   GetGroupKeyNameIndByHandle                                   @ 00662c50  body=42, c=0/3
+//   GetGroupMakeCollectingPointsByHandle                         @ 00662464  body=34, c=0/2
+//   GetGroupMaxHoleHorizontal                                    @ 006646ec  body=36, c=0/3
+//   GetGroupMaxHoleVertical                                      @ 00664710  body=36, c=0/3
+//   GetGroupMaxUnbalanceHorizontal                               @ 00664734  body=36, c=0/3
+//   GetGroupMaxUnbalanceVertical                                 @ 00664758  body=36, c=0/3
+//   GetGroupMinDistHandleToEnemyGroupByHandle                    @ 00664148  body=44, c=0/4
+//   GetGroupMinDistHandleToFriendGroupByHandle                   @ 006641c8  body=44, c=0/4
+//   GetGroupMinDistIndexToEnemyGroupByHandle                     @ 006640f4  body=34, c=0/2
+//   GetGroupMinDistIndexToFriendGroupByHandle                    @ 00664174  body=34, c=0/2
+//   GetGroupMinDistToEnemyGroupByHandle                          @ 00664118  body=45, c=0/3
+//   GetGroupMinDistToFriendGroupByHandle                         @ 00664198  body=45, c=0/3
+//   GetGroupMovementGameObjectsCountByHandle                     @ 00664948  body=34, c=0/2
+//   GetGroupNameByHandle                                         @ 00663724  body=52, c=0/4
+//   GetGroupNameByIndex                                          @ 00660e88  body=94, c=0/6
+//   GetGroupNoRebuildCmdsByHandle                                @ 00665c6c  body=34, c=0/2
+//   GetGroupPlayerHandleByHandle                                 @ 00662a8c  body=39, c=0/3
+//   GetGroupPositionChangedByHandle                              @ 0066496c  body=34, c=0/2
+//   GetGroupPriorityByHandle                                     @ 006628f8  body=31, c=0/2
+//   GetGroupRelativeQuarterExtByHandle                           @ 00662a14  body=68, c=0/3
+//   GetGroupRelativeQuarterPointExtByHandle                      @ 00662a58  body=51, c=0/3
+//   GetGroupRetreatVector                                        @ 00665260  body=94, c=0/3
+//   GetGroupSTArrowAngleByHandle                                 @ 00662864  body=45, c=0/2
+//   GetGroupSTOHandleByHandle                                    @ 00662768  body=66, c=0/4
+//   GetGroupSTOTypeByHandle                                      @ 0066280c  body=87, c=0/3
+//   GetGroupSmoothPointsEndByHandle                              @ 00662540  body=34, c=0/2
+//   GetGroupSmoothPointsStartByHandle                            @ 006624f8  body=34, c=0/2
+//   GetGroupStateCollectingCounterByHandle                       @ 006628b4  body=35, c=0/2
+//   GetGroupStateMachineHandle                                   @ 006c5304  body=31, c=0/2
+//   GetGroupStateTargetPositionXByHandle                         @ 00661110  body=38, c=0/2
+//   GetGroupStateTargetPositionYByHandle                         @ 00661138  body=38, c=0/2
+//   GetGroupStateTargetPositionZByHandle                         @ 00661160  body=38, c=0/2
+//   GetGroupStretchBrushMatName                                  @ 00664af4  body=117, c=0/5
+//   GetGroupStretchBrushTrackMode                                @ 00664fe4  body=34, c=0/2
+//   GetGroupStretchFactorByHandle                                @ 006625d0  body=38, c=0/2
+//   GetGroupStringTagByHandle                                    @ 00663758  body=55, c=0/4
+//   GetGroupTagByHandle                                          @ 006629cc  body=35, c=0/2
+//   GetGroupTagControlByHandle                                   @ 006649f8  body=31, c=0/2
+//   GetGroupTestPriorityOptionByHandle                           @ 006626bc  body=68, c=0/4
+//   GetGroupTrackTargetProp                                      @ 00665190  body=207, c=0/8
+//   GetGroupUncollidedPositionByHandle                           @ 00662700  body=104, c=0/4
+//   GetGroupUnitsMinMaxDistanceByHandle                          @ 00665730  body=111, c=0/2
+//   GetGroupUseArrowAngleByHandle                                @ 00662588  body=34, c=0/2
+//   GetGroupValueByHandle                                        @ 006611b0  body=55, c=0/4
+//   GetGroupValueIndByHandle                                     @ 00662b2c  body=42, c=0/3
+//   GetGroupVarsCountByHandle                                    @ 00662e00  body=36, c=0/3
+//   GetGroupVisibleByHandle                                      @ 00663e38  body=34, c=0/2
+//   GroupActionsClear                                            @ 00665324  body=29, c=0/3
+//   GroupAddGameObjectByHandle                                   @ 00660d14  body=54, c=0/4
+//   GroupAddTrackPosition                                        @ 00665008  body=29, c=0/3
+//   GroupApplyByHandle                                           @ 00661608  body=29, c=0/3
+//   GroupApplyExtByHandle                                        @ 00661ec4  body=29, c=0/3
+//   GroupCalcCentralDirectionByHandle                            @ 006658c0  body=29, c=0/3
+//   GroupCalcCentralPositionAndDirection                         @ 006658e0  body=29, c=0/3
+//   GroupCalcCentralPositionByHandle                             @ 00661c0c  body=29, c=0/3
+//   GroupCalcEnemyGroupDataByHandle                              @ 00663c10  body=32, c=0/3
+//   GroupCalcFriendGroupDataByHandle                             @ 00663d14  body=32, c=0/3
+//   GroupCancelDelayExecuteStateByHandle                         @ 00665b58  body=29, c=0/3
+//   GroupClearGameObjectsByHandle                                @ 00660d84  body=29, c=0/3
+//   GroupClearNearestObjectsByHandle                             @ 00662184  body=29, c=0/3
+//   GroupClearTrackPosition                                      @ 00665028  body=29, c=0/3
+//   GroupDelayExecuteStateByHandle                               @ 00665abc  body=138, c=0/6
+//   GroupDeleteTrackByIndex                                      @ 00665144  body=32, c=0/3
+//   GroupExecuteStateByHandle                                    @ 0066124c  body=82, c=0/5
+//   GroupExecuteStateForCirclesByHandle                          @ 00664d60  body=304, c=0/13
+//   GroupFastCalcCentralPositionByHandle                         @ 00661ff8  body=29, c=0/3
+//   GroupHeightReflectByHandle                                   @ 00665be0  body=32, c=0/3
+//   GroupInvertTurnPositionToGroupByHandle                       @ 00663b0c  body=133, c=0/6
+//   GroupRebuildCmds                                             @ 006652c0  body=29, c=0/3
+//   GroupRemoveGameObjectByHandle                                @ 00660d4c  body=54, c=0/4
+//   GroupResetLastTimeFastCalcCentralPosition                    @ 006658a0  body=29, c=0/3
+//   GroupSwitchToByHandle                                        @ 00660c64  body=35, c=0/3
+//   GroupTurnPositionToGroupByHandle                             @ 00663b94  body=122, c=0/5
+//   GroupTurnToGroupByHandle                                     @ 00661d0c  body=50, c=0/3
+//   GroupWidthReflectByHandle                                    @ 00665bc0  body=32, c=0/3
+//   IsGroupByHandle                                              @ 0060de08  body=25, c=0/2
+//   SetGroupAdditingModeByHandle                                 @ 00664804  body=33, c=0/2
+//   SetGroupAlignmentToFlagmanByHandle                           @ 006656a0  body=33, c=0/2
+//   SetGroupBoolValueByHandle                                    @ 00662adc  body=38, c=0/3
+//   SetGroupBoolValueIndByHandle                                 @ 00662c28  body=38, c=0/3
+//   SetGroupCCDirToPosByHandle                                   @ 00664924  body=33, c=0/2
+//   SetGroupCancelCollectingByHandle                             @ 00664a3c  body=29, c=0/3
+//   SetGroupCircularByHandle                                     @ 00662918  body=33, c=0/2
+//   SetGroupCollectingIndexByHandle                              @ 006656e8  body=32, c=0/3
+//   SetGroupCollectingPointsMinAngleByHandle                     @ 00662488  body=33, c=0/2
+//   SetGroupCollidedStateNameByHandle                            @ 00662ca4  body=111, c=0/7
+//   SetGroupCollisionDetectionByHandle                           @ 00663a14  body=78, c=0/5
+//   SetGroupCollisionPriorityByHandle                            @ 006625f8  body=36, c=0/2
+//   SetGroupCollisionStateNamesByHandle                          @ 00662da4  body=89, c=0/6
+//   SetGroupEnabledByHandle                                      @ 00660c10  body=30, c=0/2
+//   SetGroupFlagmanHandleByHandle                                @ 00664bec  body=50, c=0/4
+//   SetGroupFloatValueByHandle                                   @ 00662138  body=38, c=0/3
+//   SetGroupFloatValueIndByHandle                                @ 00662bd4  body=38, c=0/3
+//   SetGroupHDefragBalanceMode                                   @ 006645cc  body=69, c=0/2
+//   SetGroupHDefragHoleMode                                      @ 00664534  body=69, c=0/2
+//   SetGroupIntValueByHandle                                     @ 00662090  body=38, c=0/3
+//   SetGroupIntValueIndByHandle                                  @ 00662b80  body=38, c=0/3
+//   SetGroupIntersectionKoefByHandle                             @ 00664d3c  body=33, c=0/2
+//   SetGroupKeyNameIndByHandle                                   @ 00662c7c  body=38, c=0/3
+//   SetGroupMakeCollectingPointsByHandle                         @ 00662440  body=33, c=0/2
+//   SetGroupNameByHandle                                         @ 00663814  body=39, c=0/3
+//   SetGroupNoRebuildCmdsByHandle                                @ 00665c48  body=33, c=0/2
+//   SetGroupOnStateCollectingPointReachedByHandle                @ 00664a5c  body=42, c=0/3
+//   SetGroupPriorityByHandle                                     @ 006628d8  body=30, c=0/2
+//   SetGroupSTArrowAngleByHandle                                 @ 00662894  body=32, c=0/3
+//   SetGroupSTOHandleByHandle                                    @ 006627ac  body=96, c=0/4
+//   SetGroupSmoothPointsEndByHandle                              @ 0066251c  body=33, c=0/2
+//   SetGroupSmoothPointsStartByHandle                            @ 006624d4  body=33, c=0/2
+//   SetGroupStateTargetPositionByHandle                          @ 006620b8  body=73, c=0/3
+//   SetGroupStretchBrushMatName                                  @ 00664a88  body=107, c=0/4
+//   SetGroupStretchFactorByHandle                                @ 006625ac  body=33, c=0/2
+//   SetGroupStringTagByHandle                                    @ 00663790  body=42, c=0/3
+//   SetGroupTagByHandle                                          @ 006629f0  body=33, c=0/2
+//   SetGroupTagControlByHandle                                   @ 006649d8  body=30, c=0/2
+//   SetGroupTestPriorityOptionByHandle                           @ 00662644  body=105, c=0/5
+//   SetGroupUncollidedStateNameByHandle                          @ 00662d24  body=111, c=0/7
+//   SetGroupUseArrowAngleByHandle                                @ 00662564  body=33, c=0/2
+//   SetGroupVDefragBalanceMode                                   @ 00664618  body=69, c=0/2
+//   SetGroupVDefragHoleMode                                      @ 00664580  body=69, c=0/2
+//   SetGroupValueByHandle                                        @ 00661188  body=38, c=0/3
+//   SetGroupValueIndByHandle                                     @ 00662b04  body=38, c=0/3
+//   SetGroupVarsCountByHandle                                    @ 00662e24  body=35, c=0/3
+//   SetGroupVisibleByHandle                                      @ 00663e18  body=32, c=0/3
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      006951b4
-// name:      ApplyGroupStretchBrush
-// signature: DWS-native: procedure ApplyGroupStretchBrush(grhandle: Integer)
-// body_size: 29
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007b50b8, GetDMScriptRoot
-// ====================================================================== //
+// --- ApplyGroupStretchBrush  @006951b4  body=29  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007b50b8, GetDMScriptRoot
 
 
 /* DWS-native: procedure ApplyGroupStretchBrush(grhandle: Integer) */
@@ -220,14 +214,8 @@ void __stdcall ApplyGroupStretchBrush(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00660cd8
-// name:      CreateGroupByPlHandle
-// signature: DWS-native: function CreateGroupByPlHandle(const playerhandle: Integer; const groupname: String): Integer
-// body_size: 57
-// callers (0): (none)
-// callees (5): FUN_00405454, FUN_00706180, FUN_0078ee04, FUN_007b03c0, GetDMScriptRoot
-// ====================================================================== //
+// --- CreateGroupByPlHandle  @00660cd8  body=57  c=0/5 ---
+//   callees: FUN_00405454, FUN_00706180, FUN_0078ee04, FUN_007b03c0, GetDMScriptRoot
 
 
 /* DWS-native: function CreateGroupByPlHandle(const playerhandle: Integer; const groupname: String):
@@ -252,14 +240,8 @@ int __stdcall CreateGroupByPlHandle(int playerhandle,char *groupname)
 }
 
 
-// ====================================================================== //
-// addr:      0066592c
-// name:      DoGroupProcLogic0
-// signature: DWS-native: procedure DoGroupProcLogic0(grhandle, grattackhandle: Integer; const state: String)
-// body_size: 279
-// callers (0): (none)
-// callees (9): FUN_00405400, FUN_0040be30, FUN_007060d8, FUN_007b1d58, FUN_007b1f4c, FUN_007ca4f8, FUN_00863c3c, FUN_00863e74, ... +1 more
-// ====================================================================== //
+// --- DoGroupProcLogic0  @0066592c  body=279  c=0/9 ---
+//   callees: FUN_00405400, FUN_0040be30, FUN_007060d8, FUN_007b1d58, FUN_007b1f4c, FUN_007ca4f8, FUN_00863c3c, FUN_00863e74, ... +1 more
 
 
 /* DWS-native: procedure DoGroupProcLogic0(grhandle, grattackhandle: Integer; const state: String)
@@ -331,14 +313,8 @@ void __stdcall DoGroupProcLogic0(int grhandle,int grattackhandle,char *state)
 }
 
 
-// ====================================================================== //
-// addr:      006652e0
-// name:      GetGroupActionsCount
-// signature: DWS-native: function GetGroupActionsCount(grhandle: Integer):Integer
-// body_size: 33
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007b5190, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupActionsCount  @006652e0  body=33  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007b5190, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupActionsCount(grhandle: Integer):Integer */
@@ -361,14 +337,8 @@ int __stdcall GetGroupActionsCount(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      006647e0
-// name:      GetGroupAdditingModeByHandle
-// signature: DWS-native: function GetGroupAdditingModeByHandle(grhandle: Integer): Boolean
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupAdditingModeByHandle  @006647e0  body=34  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupAdditingModeByHandle(grhandle: Integer): Boolean */
@@ -389,14 +359,8 @@ bool __stdcall GetGroupAdditingModeByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      006656c4
-// name:      GetGroupAlignmentToFlagmanByHandle
-// signature: DWS-native: function GetGroupAlignmentToFlagmanByHandle(grhandle: Integer): Boolean
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupAlignmentToFlagmanByHandle  @006656c4  body=34  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupAlignmentToFlagmanByHandle(grhandle: Integer): Boolean */
@@ -420,14 +384,8 @@ bool __stdcall GetGroupAlignmentToFlagmanByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00664a18
-// name:      GetGroupArmyIndexByHandle
-// signature: DWS-native: function GetGroupArmyIndexByHandle(grhandle: Integer): Integer
-// body_size: 35
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupArmyIndexByHandle  @00664a18  body=35  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupArmyIndexByHandle(grhandle: Integer): Integer */
@@ -450,14 +408,8 @@ int __stdcall GetGroupArmyIndexByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00665a54
-// name:      GetGroupBVRayCastIntersectedByHandle
-// signature: DWS-native: function GetGroupBVRayCastIntersectedByHandle(grhandle: Integer): Integer
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupBVRayCastIntersectedByHandle  @00665a54  body=34  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupBVRayCastIntersectedByHandle(grhandle: Integer): Integer */
@@ -480,14 +432,8 @@ int __stdcall GetGroupBVRayCastIntersectedByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00662984
-// name:      GetGroupBaseReflectedByHandle
-// signature: DWS-native: function GetGroupBaseReflectedByHandle(grhandle: integer): Boolean
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupBaseReflectedByHandle  @00662984  body=34  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupBaseReflectedByHandle(grhandle: integer): Boolean */
@@ -511,14 +457,8 @@ bool __stdcall GetGroupBaseReflectedByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00664098
-// name:      GetGroupBetweenCoordsHandle
-// signature: DWS-native: function GetGroupBetweenCoordsHandle(grhandle: Integer; startx, startz, endx, endz: Float): Integer
-// body_size: 89
-// callers (0): (none)
-// callees (5): FUN_004a2144, FUN_007060d8, FUN_007b03c0, FUN_007b372c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupBetweenCoordsHandle  @00664098  body=89  c=0/5 ---
+//   callees: FUN_004a2144, FUN_007060d8, FUN_007b03c0, FUN_007b372c, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupBetweenCoordsHandle(grhandle: Integer; startx, startz, endx, endz:
@@ -548,14 +488,8 @@ GetGroupBetweenCoordsHandle(int grhandle,float startx,float startz,float endx,fl
 }
 
 
-// ====================================================================== //
-// addr:      00662ab4
-// name:      GetGroupBoolValueByHandle
-// signature: DWS-native: function GetGroupBoolValueByHandle(grhandle: Integer; const key: String): Boolean
-// body_size: 39
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_0086414c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupBoolValueByHandle  @00662ab4  body=39  c=0/3 ---
+//   callees: FUN_007060d8, FUN_0086414c, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupBoolValueByHandle(grhandle: Integer; const key: String): Boolean */
@@ -579,14 +513,8 @@ bool __stdcall GetGroupBoolValueByHandle(int grhandle,char *key)
 }
 
 
-// ====================================================================== //
-// addr:      00662bfc
-// name:      GetGroupBoolValueIndByHandle
-// signature: DWS-native: function GetGroupBoolValueIndByHandle(grhandle: Integer; index: Integer): Boolean
-// body_size: 41
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_008643a8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupBoolValueIndByHandle  @00662bfc  body=41  c=0/3 ---
+//   callees: FUN_007060d8, FUN_008643a8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupBoolValueIndByHandle(grhandle: Integer; index: Integer): Boolean */
@@ -607,14 +535,8 @@ bool __stdcall GetGroupBoolValueIndByHandle(int grhandle,int index)
 }
 
 
-// ====================================================================== //
-// addr:      00664900
-// name:      GetGroupCCDirToPosByHandle
-// signature: DWS-native: function GetGroupCCDirToPosByHandle(grhandle: Integer): Boolean
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupCCDirToPosByHandle  @00664900  body=34  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupCCDirToPosByHandle(grhandle: Integer): Boolean */
@@ -638,14 +560,8 @@ bool __stdcall GetGroupCCDirToPosByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00664990
-// name:      GetGroupCenterDirectionByHandle
-// signature: DWS-native: procedure GetGroupCenterDirectionByHandle(grhandle: Integer; var x: Float; var y: Float; var z: Float)
-// body_size: 70
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupCenterDirectionByHandle  @00664990  body=70  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetGroupCenterDirectionByHandle(grhandle: Integer; var x: Float; var y:
@@ -673,14 +589,8 @@ void __stdcall GetGroupCenterDirectionByHandle(int grhandle,float *x,float *y,fl
 }
 
 
-// ====================================================================== //
-// addr:      00664bac
-// name:      GetGroupCheckLineToGroup
-// signature: DWS-native: function GetGroupCheckLineToGroup(grhandle1: Integer; grhandle2: Integer; priority: integer): Boolean
-// body_size: 61
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007b658c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupCheckLineToGroup  @00664bac  body=61  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007b658c, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupCheckLineToGroup(grhandle1: Integer; grhandle2: Integer; priority:
@@ -708,14 +618,8 @@ bool __stdcall GetGroupCheckLineToGroup(int grhandle1,int grhandle2,int priority
 }
 
 
-// ====================================================================== //
-// addr:      00662960
-// name:      GetGroupCircularBuildedByHandle
-// signature: DWS-native: function GetGroupCircularBuildedByHandle(grhandle: integer): Boolean
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupCircularBuildedByHandle  @00662960  body=34  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupCircularBuildedByHandle(grhandle: integer): Boolean */
@@ -739,14 +643,8 @@ bool __stdcall GetGroupCircularBuildedByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      0066293c
-// name:      GetGroupCircularByHandle
-// signature: DWS-native: function GetGroupCircularByHandle(grhandle: integer): Boolean
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupCircularByHandle  @0066293c  body=34  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupCircularByHandle(grhandle: integer): Boolean */
@@ -770,14 +668,8 @@ bool __stdcall GetGroupCircularByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00665708
-// name:      GetGroupCollectingIndexByHandle
-// signature: DWS-native: function GetGroupCollectingIndexByHandle(grhandle: Integer): Integer
-// body_size: 37
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupCollectingIndexByHandle  @00665708  body=37  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupCollectingIndexByHandle(grhandle: Integer): Integer */
@@ -800,14 +692,8 @@ int __stdcall GetGroupCollectingIndexByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      006624ac
-// name:      GetGroupCollectingPointsMinAngleByHandle
-// signature: DWS-native: function GetGroupCollectingPointsMinAngleByHandle(grhandle: Integer): Float
-// body_size: 38
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupCollectingPointsMinAngleByHandle  @006624ac  body=38  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupCollectingPointsMinAngleByHandle(grhandle: Integer): Float */
@@ -829,14 +715,8 @@ float __stdcall GetGroupCollectingPointsMinAngleByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      0066261c
-// name:      GetGroupCollisionPriorityByHandle
-// signature: DWS-native: function GetGroupCollisionPriorityByHandle(grhandle: Integer): Integer
-// body_size: 37
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupCollisionPriorityByHandle  @0066261c  body=37  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupCollisionPriorityByHandle(grhandle: Integer): Integer */
@@ -857,14 +737,8 @@ int __stdcall GetGroupCollisionPriorityByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00664850
-// name:      GetGroupComeToGroupByHandle
-// signature: DWS-native: procedure GetGroupComeToGroupByHandle(grhandle: Integer; togrhandle: Integer; maxcomedist: Float; var x: Float; var z: Float)
-// body_size: 85
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007b472c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupComeToGroupByHandle  @00664850  body=85  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007b472c, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetGroupComeToGroupByHandle(grhandle: Integer; togrhandle: Integer;
@@ -893,14 +767,8 @@ GetGroupComeToGroupByHandle(int grhandle,int togrhandle,float maxcomedist,float 
 }
 
 
-// ====================================================================== //
-// addr:      006648a8
-// name:      GetGroupComeToGroupNoTestByHandle
-// signature: DWS-native: procedure GetGroupComeToGroupNoTestByHandle(grhandle: Integer; togrhandle: Integer; maxcomedist: Float; var x: Float; var z: Float)
-// body_size: 85
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007b46c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupComeToGroupNoTestByHandle  @006648a8  body=85  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007b46c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetGroupComeToGroupNoTestByHandle(grhandle: Integer; togrhandle: Integer;
@@ -929,14 +797,8 @@ GetGroupComeToGroupNoTestByHandle(int grhandle,int togrhandle,float maxcomedist,
 }
 
 
-// ====================================================================== //
-// addr:      00665900
-// name:      GetGroupControlModeIntByHandle
-// signature: DWS-native: function GetGroupControlModeIntByHandle(grhandle: Integer): Integer
-// body_size: 43
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007b049c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupControlModeIntByHandle  @00665900  body=43  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007b049c, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupControlModeIntByHandle(grhandle: Integer): Integer */
@@ -961,14 +823,8 @@ int __stdcall GetGroupControlModeIntByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00660da4
-// name:      GetGroupCountGameObjectsByHandle
-// signature: DWS-native: function GetGroupCountGameObjectsByHandle(grhandle: Integer): Integer
-// body_size: 33
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007b1f4c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupCountGameObjectsByHandle  @00660da4  body=33  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007b1f4c, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupCountGameObjectsByHandle(grhandle: Integer): Integer */
@@ -991,14 +847,8 @@ int __stdcall GetGroupCountGameObjectsByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00662160
-// name:      GetGroupCountNearestObjectsByHandle
-// signature: DWS-native: function GetGroupCountNearestObjectsByHandle(grhandle: Integer): Integer
-// body_size: 33
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007bdf54, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupCountNearestObjectsByHandle  @00662160  body=33  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007bdf54, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupCountNearestObjectsByHandle(grhandle: Integer): Integer */
@@ -1021,14 +871,8 @@ int __stdcall GetGroupCountNearestObjectsByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00663c30
-// name:      GetGroupCountOfEnemyGroupByHandle
-// signature: DWS-native: function GetGroupCountOfEnemyGroupByHandle(grhandle: Integer): Integer
-// body_size: 33
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007b2288, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupCountOfEnemyGroupByHandle  @00663c30  body=33  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007b2288, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupCountOfEnemyGroupByHandle(grhandle: Integer): Integer */
@@ -1051,14 +895,8 @@ int __stdcall GetGroupCountOfEnemyGroupByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00663d34
-// name:      GetGroupCountOfFriendGroupByHandle
-// signature: DWS-native: function GetGroupCountOfFriendGroupByHandle(grhandle: Integer): Integer
-// body_size: 33
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007b2568, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupCountOfFriendGroupByHandle  @00663d34  body=33  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007b2568, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupCountOfFriendGroupByHandle(grhandle: Integer): Integer */
@@ -1081,14 +919,8 @@ int __stdcall GetGroupCountOfFriendGroupByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      006610ec
-// name:      GetGroupCurrentGRHandle
-// signature: DWS-native: function GetGroupCurrentGRHandle(): Integer
-// body_size: 33
-// callers (0): (none)
-// callees (4): FUN_00705d38, FUN_00705d6c, FUN_007b03c0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupCurrentGRHandle  @006610ec  body=33  c=0/4 ---
+//   callees: FUN_00705d38, FUN_00705d6c, FUN_007b03c0, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupCurrentGRHandle(): Integer */
@@ -1111,14 +943,8 @@ int __stdcall GetGroupCurrentGRHandle(void)
 }
 
 
-// ====================================================================== //
-// addr:      006610b4
-// name:      GetGroupCurrentGroupName
-// signature: DWS-native: function GetGroupCurrentGroupName(): String
-// body_size: 55
-// callers (0): (none)
-// callees (5): FUN_00405400, FUN_00405454, FUN_00705d38, FUN_00705d6c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupCurrentGroupName  @006610b4  body=55  c=0/5 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_00705d38, FUN_00705d6c, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupCurrentGroupName(): String */
@@ -1145,14 +971,8 @@ char * __stdcall GetGroupCurrentGroupName(void)
 }
 
 
-// ====================================================================== //
-// addr:      00661078
-// name:      GetGroupCurrentPlayerName
-// signature: DWS-native: function GetGroupCurrentPlayerName(): String
-// body_size: 60
-// callers (0): (none)
-// callees (6): FUN_00405400, FUN_00405454, FUN_00705d38, FUN_00705d6c, FUN_007b049c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupCurrentPlayerName  @00661078  body=60  c=0/6 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_00705d38, FUN_00705d6c, FUN_007b049c, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupCurrentPlayerName(): String */
@@ -1180,14 +1000,8 @@ char * __stdcall GetGroupCurrentPlayerName(void)
 }
 
 
-// ====================================================================== //
-// addr:      00660c30
-// name:      GetGroupCurrentStateByHandle
-// signature: DWS-native: function GetGroupCurrentStateByHandle(grhandle: Integer): String
-// body_size: 52
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_007060d8, FUN_00863b2c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupCurrentStateByHandle  @00660c30  body=52  c=0/4 ---
+//   callees: FUN_00405400, FUN_007060d8, FUN_00863b2c, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupCurrentStateByHandle(grhandle: Integer): String */
@@ -1212,14 +1026,8 @@ char * __stdcall GetGroupCurrentStateByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      006646a8
-// name:      GetGroupDefragBalanceModes
-// signature: DWS-native: procedure GetGroupDefragBalanceModes(grhandle: Integer; var h: Boolean; var v: Boolean)
-// body_size: 66
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupDefragBalanceModes  @006646a8  body=66  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetGroupDefragBalanceModes(grhandle: Integer; var h: Boolean; var v:
@@ -1245,14 +1053,8 @@ void __stdcall GetGroupDefragBalanceModes(int grhandle,bool *h,bool *v)
 }
 
 
-// ====================================================================== //
-// addr:      00664664
-// name:      GetGroupDefragHoleModes
-// signature: DWS-native: procedure GetGroupDefragHoleModes(grhandle: Integer; var h: Boolean; var v: Boolean)
-// body_size: 66
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupDefragHoleModes  @00664664  body=66  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetGroupDefragHoleModes(grhandle: Integer; var h: Boolean; var v: Boolean)
@@ -1278,14 +1080,8 @@ void __stdcall GetGroupDefragHoleModes(int grhandle,bool *h,bool *v)
 }
 
 
-// ====================================================================== //
-// addr:      00665a78
-// name:      GetGroupDelayExecuteStateNameByHandle
-// signature: DWS-native: function GetGroupDelayExecuteStateNameByHandle(grhandle: Integer): String
-// body_size: 67
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_007060d8, FUN_00863e74, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupDelayExecuteStateNameByHandle  @00665a78  body=67  c=0/4 ---
+//   callees: FUN_00405400, FUN_007060d8, FUN_00863e74, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupDelayExecuteStateNameByHandle(grhandle: Integer): String */
@@ -1311,14 +1107,8 @@ char * __stdcall GetGroupDelayExecuteStateNameByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00663e5c
-// name:      GetGroupDirectPathToGroup
-// signature: DWS-native: function GetGroupDirectPathToGroup(grhandle: Integer; togrhandle: Integer): Boolean
-// body_size: 58
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007b44bc, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupDirectPathToGroup  @00663e5c  body=58  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007b44bc, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupDirectPathToGroup(grhandle: Integer; togrhandle: Integer): Boolean
@@ -1346,14 +1136,8 @@ bool __stdcall GetGroupDirectPathToGroup(int grhandle,int togrhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00664b6c
-// name:      GetGroupDirectVisibleGroupByHandle
-// signature: DWS-native: function GetGroupDirectVisibleGroupByHandle(grhandle1: Integer; grhandle2: Integer; offset: Float; priority: integer): Boolean
-// body_size: 64
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007b63e4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupDirectVisibleGroupByHandle  @00664b6c  body=64  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007b63e4, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupDirectVisibleGroupByHandle(grhandle1: Integer; grhandle2: Integer;
@@ -1382,14 +1166,8 @@ GetGroupDirectVisibleGroupByHandle(int grhandle1,int grhandle2,float offset,int 
 }
 
 
-// ====================================================================== //
-// addr:      00660bf0
-// name:      GetGroupEnabledByHandle
-// signature: DWS-native: function GetGroupEnabledByHandle(grhandle: Integer): Boolean
-// body_size: 31
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupEnabledByHandle  @00660bf0  body=31  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupEnabledByHandle(grhandle: Integer): Boolean */
@@ -1413,14 +1191,8 @@ bool __stdcall GetGroupEnabledByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00665620
-// name:      GetGroupEndPointsCount
-// signature: DWS-native: function GetGroupEndPointsCount(grhandle: Integer): Integer
-// body_size: 125
-// callers (0): (none)
-// callees (6): FUN_007060d8, FUN_007b1d58, FUN_007b1f4c, FUN_007d1824, FUN_007d1cf8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupEndPointsCount  @00665620  body=125  c=0/6 ---
+//   callees: FUN_007060d8, FUN_007b1d58, FUN_007b1f4c, FUN_007d1824, FUN_007d1cf8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupEndPointsCount(grhandle: Integer): Integer */
@@ -1462,14 +1234,8 @@ int __stdcall GetGroupEndPointsCount(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      006643ac
-// name:      GetGroupEnemyCountInQuarterByHandle
-// signature: DWS-native: function GetGroupEnemyCountInQuarterByHandle(grhandle: Integer; dist: Float; rq: Integer): Integer
-// body_size: 39
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007b274c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupEnemyCountInQuarterByHandle  @006643ac  body=39  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007b274c, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupEnemyCountInQuarterByHandle(grhandle: Integer; dist: Float; rq:
@@ -1494,14 +1260,8 @@ int __stdcall GetGroupEnemyCountInQuarterByHandle(int grhandle,float dist,int rq
 }
 
 
-// ====================================================================== //
-// addr:      00663860
-// name:      GetGroupEnemyGRHandleInAreaByHandle
-// signature: DWS-native: function GetGroupEnemyGRHandleInAreaByHandle(grhandle: Integer; x: Float; y: Float; width: Float; height: Float): Integer
-// body_size: 211
-// callers (0): (none)
-// callees (9): FUN_0040470c, FUN_007060d8, FUN_0078ebd8, FUN_007b03c0, FUN_007b049c, FUN_007bdf28, FUN_007bdf54, FUN_007bdf6c, ... +1 more
-// ====================================================================== //
+// --- GetGroupEnemyGRHandleInAreaByHandle  @00663860  body=211  c=0/9 ---
+//   callees: FUN_0040470c, FUN_007060d8, FUN_0078ebd8, FUN_007b03c0, FUN_007b049c, FUN_007bdf28, FUN_007bdf54, FUN_007bdf6c, ... +1 more
 
 
 /* DWS-native: function GetGroupEnemyGRHandleInAreaByHandle(grhandle: Integer; x: Float; y: Float;
@@ -1550,14 +1310,8 @@ GetGroupEnemyGRHandleInAreaByHandle(int grhandle,float x,float y,float width,flo
 }
 
 
-// ====================================================================== //
-// addr:      00663c84
-// name:      GetGroupEnemyGroupDataDistByHandle
-// signature: DWS-native: function GetGroupEnemyGroupDataDistByHandle(grhandle: Integer; index: Integer): Float
-// body_size: 48
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007b22c4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupEnemyGroupDataDistByHandle  @00663c84  body=48  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007b22c4, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupEnemyGroupDataDistByHandle(grhandle: Integer; index: Integer): Float
@@ -1582,14 +1336,8 @@ float __stdcall GetGroupEnemyGroupDataDistByHandle(int grhandle,int index)
 }
 
 
-// ====================================================================== //
-// addr:      00663c54
-// name:      GetGroupEnemyGroupDataHandleByHandle
-// signature: DWS-native: function GetGroupEnemyGroupDataHandleByHandle(grhandle: Integer; index: Integer): Integer
-// body_size: 47
-// callers (0): (none)
-// callees (4): FUN_007060d8, FUN_007b03c0, FUN_007b229c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupEnemyGroupDataHandleByHandle  @00663c54  body=47  c=0/4 ---
+//   callees: FUN_007060d8, FUN_007b03c0, FUN_007b229c, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupEnemyGroupDataHandleByHandle(grhandle: Integer; index: Integer):
@@ -1614,14 +1362,8 @@ int __stdcall GetGroupEnemyGroupDataHandleByHandle(int grhandle,int index)
 }
 
 
-// ====================================================================== //
-// addr:      00663ce4
-// name:      GetGroupEnemyGroupDataHisRQByHandle
-// signature: DWS-native: function GetGroupEnemyGroupDataHisRQByHandle(grhandle: Integer; index: Integer): Integer
-// body_size: 45
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007b2328, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupEnemyGroupDataHisRQByHandle  @00663ce4  body=45  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007b2328, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupEnemyGroupDataHisRQByHandle(grhandle: Integer; index: Integer):
@@ -1647,14 +1389,8 @@ int __stdcall GetGroupEnemyGroupDataHisRQByHandle(int grhandle,int index)
 }
 
 
-// ====================================================================== //
-// addr:      00663cb4
-// name:      GetGroupEnemyGroupDataMyRQByHandle
-// signature: DWS-native: function GetGroupEnemyGroupDataMyRQByHandle(grhandle: Integer; index: Integer): Integer
-// body_size: 45
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007b22fc, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupEnemyGroupDataMyRQByHandle  @00663cb4  body=45  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007b22fc, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupEnemyGroupDataMyRQByHandle(grhandle: Integer; index: Integer):
@@ -1680,14 +1416,8 @@ int __stdcall GetGroupEnemyGroupDataMyRQByHandle(int grhandle,int index)
 }
 
 
-// ====================================================================== //
-// addr:      0066477c
-// name:      GetGroupEvadeFromGroupByHandle
-// signature: DWS-native: procedure GetGroupEvadeFromGroupByHandle(grhandle: Integer; fromgrhandle: Integer; maxevadedist: Float; var x: Float; var z: Float)
-// body_size: 100
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007b4788, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupEvadeFromGroupByHandle  @0066477c  body=100  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007b4788, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetGroupEvadeFromGroupByHandle(grhandle: Integer; fromgrhandle: Integer;
@@ -1720,14 +1450,8 @@ GetGroupEvadeFromGroupByHandle(int grhandle,int fromgrhandle,float maxevadedist,
 }
 
 
-// ====================================================================== //
-// addr:      00664498
-// name:      GetGroupExistEnemyInDistByHandle
-// signature: DWS-native: function GetGroupExistEnemyInDistByHandle(grhandle: Integer; dist: Float): Boolean
-// body_size: 36
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007b29c0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupExistEnemyInDistByHandle  @00664498  body=36  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007b29c0, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupExistEnemyInDistByHandle(grhandle: Integer; dist: Float): Boolean */
@@ -1751,14 +1475,8 @@ bool __stdcall GetGroupExistEnemyInDistByHandle(int grhandle,float dist)
 }
 
 
-// ====================================================================== //
-// addr:      006644e4
-// name:      GetGroupExistEnemyInQuarterByHandle
-// signature: DWS-native: function GetGroupExistEnemyInQuarterByHandle(grhandle: Integer; dist: Float; rq: Integer): Boolean
-// body_size: 39
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007b2a5c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupExistEnemyInQuarterByHandle  @006644e4  body=39  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007b2a5c, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupExistEnemyInQuarterByHandle(grhandle: Integer; dist: Float; rq:
@@ -1784,14 +1502,8 @@ bool __stdcall GetGroupExistEnemyInQuarterByHandle(int grhandle,float dist,int r
 }
 
 
-// ====================================================================== //
-// addr:      00664474
-// name:      GetGroupExistFriendInDistByHandle
-// signature: DWS-native: function GetGroupExistFriendInDistByHandle(grhandle: Integer; dist: Float): Boolean
-// body_size: 36
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007b297c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupExistFriendInDistByHandle  @00664474  body=36  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007b297c, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupExistFriendInDistByHandle(grhandle: Integer; dist: Float): Boolean
@@ -1816,14 +1528,8 @@ bool __stdcall GetGroupExistFriendInDistByHandle(int grhandle,float dist)
 }
 
 
-// ====================================================================== //
-// addr:      006644bc
-// name:      GetGroupExistFriendInQuarterByHandle
-// signature: DWS-native: function GetGroupExistFriendInQuarterByHandle(grhandle: Integer; dist: Float; rq: Integer): Boolean
-// body_size: 39
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007b2a04, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupExistFriendInQuarterByHandle  @006644bc  body=39  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007b2a04, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupExistFriendInQuarterByHandle(grhandle: Integer; dist: Float; rq:
@@ -1849,14 +1555,8 @@ bool __stdcall GetGroupExistFriendInQuarterByHandle(int grhandle,float dist,int 
 }
 
 
-// ====================================================================== //
-// addr:      00663e98
-// name:      GetGroupFastDistanceToGroupByHandle
-// signature: DWS-native: function GetGroupFastDistanceToGroupByHandle(grhandle: Integer; togrhandle: Integer): Float
-// body_size: 72
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007beb14, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupFastDistanceToGroupByHandle  @00663e98  body=72  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007beb14, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupFastDistanceToGroupByHandle(grhandle: Integer; togrhandle: Integer):
@@ -1880,14 +1580,8 @@ float __stdcall GetGroupFastDistanceToGroupByHandle(int grhandle,int togrhandle)
 }
 
 
-// ====================================================================== //
-// addr:      006629a8
-// name:      GetGroupFinalReflectedByHandle
-// signature: DWS-native: function GetGroupFinalReflectedByHandle(grhandle: integer): Boolean
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupFinalReflectedByHandle  @006629a8  body=34  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupFinalReflectedByHandle(grhandle: integer): Boolean */
@@ -1911,14 +1605,8 @@ bool __stdcall GetGroupFinalReflectedByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00664c20
-// name:      GetGroupFlagmanHandleByHandle
-// signature: DWS-native: function GetGroupFlagmanHandleByHandle(grhandle: Integer): Integer
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupFlagmanHandleByHandle  @00664c20  body=34  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupFlagmanHandleByHandle(grhandle: Integer): Integer */
@@ -1941,14 +1629,8 @@ int __stdcall GetGroupFlagmanHandleByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00662104
-// name:      GetGroupFloatValueByHandle
-// signature: DWS-native: function GetGroupFloatValueByHandle(grhandle: Integer; const key: String): Float
-// body_size: 51
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_00863fdc, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupFloatValueByHandle  @00662104  body=51  c=0/3 ---
+//   callees: FUN_007060d8, FUN_00863fdc, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupFloatValueByHandle(grhandle: Integer; const key: String): Float */
@@ -1972,14 +1654,8 @@ float __stdcall GetGroupFloatValueByHandle(int grhandle,char *key)
 }
 
 
-// ====================================================================== //
-// addr:      00662ba8
-// name:      GetGroupFloatValueIndByHandle
-// signature: DWS-native: function GetGroupFloatValueIndByHandle(grhandle: Integer; index: Integer): Float
-// body_size: 44
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_00864238, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupFloatValueIndByHandle  @00662ba8  body=44  c=0/3 ---
+//   callees: FUN_007060d8, FUN_00864238, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupFloatValueIndByHandle(grhandle: Integer; index: Integer): Float */
@@ -2001,14 +1677,8 @@ float __stdcall GetGroupFloatValueIndByHandle(int grhandle,int index)
 }
 
 
-// ====================================================================== //
-// addr:      00660dc8
-// name:      GetGroupGOHandleByGOIndexByHandle
-// signature: DWS-native: function GetGroupGOHandleByGOIndexByHandle(grhandle: Integer; gameobjectindex: Integer): Integer
-// body_size: 42
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007b1d58, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupGOHandleByGOIndexByHandle  @00660dc8  body=42  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007b1d58, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupGOHandleByGOIndexByHandle(grhandle: Integer; gameobjectindex:
@@ -2035,14 +1705,8 @@ int __stdcall GetGroupGOHandleByGOIndexByHandle(int grhandle,int gameobjectindex
 }
 
 
-// ====================================================================== //
-// addr:      006641f4
-// name:      GetGroupGridChangedByHandle
-// signature: DWS-native: function GetGroupGridChangedByHandle(grhandle: Integer): Boolean
-// body_size: 36
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007c256c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupGridChangedByHandle  @006641f4  body=36  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007c256c, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupGridChangedByHandle(grhandle: Integer): Boolean */
@@ -2066,14 +1730,8 @@ bool __stdcall GetGroupGridChangedByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00665c00
-// name:      GetGroupIDByHandle
-// signature: DWS-native: function GetGroupIDByHandle(grhandle: Integer): Integer
-// body_size: 31
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupIDByHandle  @00665c00  body=31  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupIDByHandle(grhandle: Integer): Integer */
@@ -2096,14 +1754,8 @@ int __stdcall GetGroupIDByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00664348
-// name:      GetGroupInFrontOfGroupByHandle
-// signature: DWS-native: function GetGroupInFrontOfGroupByHandle(grhandle: Integer; togrhandle: Integer): Boolean
-// body_size: 58
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007b493c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupInFrontOfGroupByHandle  @00664348  body=58  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007b493c, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupInFrontOfGroupByHandle(grhandle: Integer; togrhandle: Integer):
@@ -2131,14 +1783,8 @@ bool __stdcall GetGroupInFrontOfGroupByHandle(int grhandle,int togrhandle)
 }
 
 
-// ====================================================================== //
-// addr:      0066383c
-// name:      GetGroupIndexByHandle
-// signature: DWS-native: function GetGroupIndexByHandle(grhandle: Integer): Integer
-// body_size: 33
-// callers (0): (none)
-// callees (3): FUN_00425a7c, FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupIndexByHandle  @0066383c  body=33  c=0/3 ---
+//   callees: FUN_00425a7c, FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupIndexByHandle(grhandle: Integer): Integer */
@@ -2161,14 +1807,8 @@ int __stdcall GetGroupIndexByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00662068
-// name:      GetGroupIntValueByHandle
-// signature: DWS-native: function GetGroupIntValueByHandle(grhandle: Integer; const key: String): Integer
-// body_size: 39
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_0086409c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupIntValueByHandle  @00662068  body=39  c=0/3 ---
+//   callees: FUN_007060d8, FUN_0086409c, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupIntValueByHandle(grhandle: Integer; const key: String): Integer */
@@ -2191,14 +1831,8 @@ int __stdcall GetGroupIntValueByHandle(int grhandle,char *key)
 }
 
 
-// ====================================================================== //
-// addr:      00662b58
-// name:      GetGroupIntValueIndByHandle
-// signature: DWS-native: function GetGroupIntValueIndByHandle(grhandle: Integer; index: Integer): Integer
-// body_size: 39
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_008642f8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupIntValueIndByHandle  @00662b58  body=39  c=0/3 ---
+//   callees: FUN_007060d8, FUN_008642f8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupIntValueIndByHandle(grhandle: Integer; index: Integer): Integer */
@@ -2221,14 +1855,8 @@ int __stdcall GetGroupIntValueIndByHandle(int grhandle,int index)
 }
 
 
-// ====================================================================== //
-// addr:      00664d0c
-// name:      GetGroupIntersectionKoefByHandle
-// signature: DWS-native: function GetGroupIntersectionKoefByHandle(grhandle: Integer): Float
-// body_size: 45
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupIntersectionKoefByHandle  @00664d0c  body=45  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupIntersectionKoefByHandle(grhandle: Integer): Float */
@@ -2252,14 +1880,8 @@ float __stdcall GetGroupIntersectionKoefByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00665164
-// name:      GetGroupIsTrackMode
-// signature: DWS-native: function GetGroupIsTrackMode(grhandle: Integer): Boolean
-// body_size: 44
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007b5424, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupIsTrackMode  @00665164  body=44  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007b5424, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupIsTrackMode(grhandle: Integer): Boolean */
@@ -2284,14 +1906,8 @@ bool __stdcall GetGroupIsTrackMode(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00662c50
-// name:      GetGroupKeyNameIndByHandle
-// signature: DWS-native: function GetGroupKeyNameIndByHandle(grhandle: Integer; index: Integer): String
-// body_size: 42
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_00864484, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupKeyNameIndByHandle  @00662c50  body=42  c=0/3 ---
+//   callees: FUN_007060d8, FUN_00864484, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupKeyNameIndByHandle(grhandle: Integer; index: Integer): String */
@@ -2314,14 +1930,8 @@ char * __stdcall GetGroupKeyNameIndByHandle(int grhandle,int index)
 }
 
 
-// ====================================================================== //
-// addr:      00662464
-// name:      GetGroupMakeCollectingPointsByHandle
-// signature: DWS-native: function GetGroupMakeCollectingPointsByHandle(grhandle: Integer): Boolean
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupMakeCollectingPointsByHandle  @00662464  body=34  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupMakeCollectingPointsByHandle(grhandle: Integer): Boolean */
@@ -2342,14 +1952,8 @@ bool __stdcall GetGroupMakeCollectingPointsByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      006646ec
-// name:      GetGroupMaxHoleHorizontal
-// signature: DWS-native: function GetGroupMaxHoleHorizontal(grhandle: Integer): Integer
-// body_size: 36
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007c2dbc, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupMaxHoleHorizontal  @006646ec  body=36  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007c2dbc, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupMaxHoleHorizontal(grhandle: Integer): Integer */
@@ -2372,14 +1976,8 @@ int __stdcall GetGroupMaxHoleHorizontal(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00664710
-// name:      GetGroupMaxHoleVertical
-// signature: DWS-native: function GetGroupMaxHoleVertical(grhandle: Integer): Integer
-// body_size: 36
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007c2ebc, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupMaxHoleVertical  @00664710  body=36  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007c2ebc, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupMaxHoleVertical(grhandle: Integer): Integer */
@@ -2402,14 +2000,8 @@ int __stdcall GetGroupMaxHoleVertical(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00664734
-// name:      GetGroupMaxUnbalanceHorizontal
-// signature: DWS-native: function GetGroupMaxUnbalanceHorizontal(grhandle: Integer): Integer
-// body_size: 36
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007c2fbc, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupMaxUnbalanceHorizontal  @00664734  body=36  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007c2fbc, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupMaxUnbalanceHorizontal(grhandle: Integer): Integer */
@@ -2432,14 +2024,8 @@ int __stdcall GetGroupMaxUnbalanceHorizontal(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00664758
-// name:      GetGroupMaxUnbalanceVertical
-// signature: DWS-native: function GetGroupMaxUnbalanceVertical(grhandle: Integer): Integer
-// body_size: 36
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007c2fe0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupMaxUnbalanceVertical  @00664758  body=36  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007c2fe0, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupMaxUnbalanceVertical(grhandle: Integer): Integer */
@@ -2462,14 +2048,8 @@ int __stdcall GetGroupMaxUnbalanceVertical(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00664148
-// name:      GetGroupMinDistHandleToEnemyGroupByHandle
-// signature: DWS-native: function GetGroupMinDistHandleToEnemyGroupByHandle(grhandle: Integer): Integer
-// body_size: 44
-// callers (0): (none)
-// callees (4): FUN_007060d8, FUN_007b03c0, FUN_007b26a4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupMinDistHandleToEnemyGroupByHandle  @00664148  body=44  c=0/4 ---
+//   callees: FUN_007060d8, FUN_007b03c0, FUN_007b26a4, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupMinDistHandleToEnemyGroupByHandle(grhandle: Integer): Integer */
@@ -2493,14 +2073,8 @@ int __stdcall GetGroupMinDistHandleToEnemyGroupByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      006641c8
-// name:      GetGroupMinDistHandleToFriendGroupByHandle
-// signature: DWS-native: function GetGroupMinDistHandleToFriendGroupByHandle(grhandle: Integer): Integer
-// body_size: 44
-// callers (0): (none)
-// callees (4): FUN_007060d8, FUN_007b03c0, FUN_007b26cc, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupMinDistHandleToFriendGroupByHandle  @006641c8  body=44  c=0/4 ---
+//   callees: FUN_007060d8, FUN_007b03c0, FUN_007b26cc, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupMinDistHandleToFriendGroupByHandle(grhandle: Integer): Integer */
@@ -2524,14 +2098,8 @@ int __stdcall GetGroupMinDistHandleToFriendGroupByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      006640f4
-// name:      GetGroupMinDistIndexToEnemyGroupByHandle
-// signature: DWS-native: function GetGroupMinDistIndexToEnemyGroupByHandle(grhandle: Integer): Integer
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupMinDistIndexToEnemyGroupByHandle  @006640f4  body=34  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupMinDistIndexToEnemyGroupByHandle(grhandle: Integer): Integer */
@@ -2554,14 +2122,8 @@ int __stdcall GetGroupMinDistIndexToEnemyGroupByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00664174
-// name:      GetGroupMinDistIndexToFriendGroupByHandle
-// signature: DWS-native: function GetGroupMinDistIndexToFriendGroupByHandle(grhandle: Integer): Integer
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupMinDistIndexToFriendGroupByHandle  @00664174  body=34  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupMinDistIndexToFriendGroupByHandle(grhandle: Integer): Integer */
@@ -2584,14 +2146,8 @@ int __stdcall GetGroupMinDistIndexToFriendGroupByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00664118
-// name:      GetGroupMinDistToEnemyGroupByHandle
-// signature: DWS-native: function GetGroupMinDistToEnemyGroupByHandle(grhandle: Integer): Float
-// body_size: 45
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007b263c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupMinDistToEnemyGroupByHandle  @00664118  body=45  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007b263c, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupMinDistToEnemyGroupByHandle(grhandle: Integer): Float */
@@ -2615,14 +2171,8 @@ float __stdcall GetGroupMinDistToEnemyGroupByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00664198
-// name:      GetGroupMinDistToFriendGroupByHandle
-// signature: DWS-native: function GetGroupMinDistToFriendGroupByHandle(grhandle: Integer): Float
-// body_size: 45
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007b2670, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupMinDistToFriendGroupByHandle  @00664198  body=45  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007b2670, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupMinDistToFriendGroupByHandle(grhandle: Integer): Float */
@@ -2646,14 +2196,8 @@ float __stdcall GetGroupMinDistToFriendGroupByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00664948
-// name:      GetGroupMovementGameObjectsCountByHandle
-// signature: DWS-native: function GetGroupMovementGameObjectsCountByHandle(grhandle: Integer): Integer
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupMovementGameObjectsCountByHandle  @00664948  body=34  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupMovementGameObjectsCountByHandle(grhandle: Integer): Integer */
@@ -2676,14 +2220,8 @@ int __stdcall GetGroupMovementGameObjectsCountByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00663724
-// name:      GetGroupNameByHandle
-// signature: DWS-native: function GetGroupNameByHandle(grhandle: Integer): String
-// body_size: 52
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_00405454, FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupNameByHandle  @00663724  body=52  c=0/4 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupNameByHandle(grhandle: Integer): String */
@@ -2708,14 +2246,8 @@ char * __stdcall GetGroupNameByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00660e88
-// name:      GetGroupNameByIndex
-// signature: DWS-native: function GetGroupNameByIndex(const playername: String; groupindex: Integer): String
-// body_size: 94
-// callers (0): (none)
-// callees (6): FUN_00405400, FUN_00405454, FUN_0078f90c, FUN_007c00f0, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- GetGroupNameByIndex  @00660e88  body=94  c=0/6 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_0078f90c, FUN_007c00f0, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: function GetGroupNameByIndex(const playername: String; groupindex: Integer): String
@@ -2755,14 +2287,8 @@ char * __stdcall GetGroupNameByIndex(char *playername,int groupindex)
 }
 
 
-// ====================================================================== //
-// addr:      00665c6c
-// name:      GetGroupNoRebuildCmdsByHandle
-// signature: DWS-native: function GetGroupNoRebuildCmdsByHandle(grhandle: Integer): Boolean
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupNoRebuildCmdsByHandle  @00665c6c  body=34  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupNoRebuildCmdsByHandle(grhandle: Integer): Boolean */
@@ -2786,14 +2312,8 @@ bool __stdcall GetGroupNoRebuildCmdsByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00662a8c
-// name:      GetGroupPlayerHandleByHandle
-// signature: DWS-native: function GetGroupPlayerHandleByHandle(grhandle: integer): integer
-// body_size: 39
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007b049c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupPlayerHandleByHandle  @00662a8c  body=39  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007b049c, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupPlayerHandleByHandle(grhandle: integer): integer */
@@ -2816,14 +2336,8 @@ int __stdcall GetGroupPlayerHandleByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      0066496c
-// name:      GetGroupPositionChangedByHandle
-// signature: DWS-native: function GetGroupPositionChangedByHandle(grhandle: Integer): Boolean
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupPositionChangedByHandle  @0066496c  body=34  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupPositionChangedByHandle(grhandle: Integer): Boolean */
@@ -2847,14 +2361,8 @@ bool __stdcall GetGroupPositionChangedByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      006628f8
-// name:      GetGroupPriorityByHandle
-// signature: DWS-native: function GetGroupPriorityByHandle(grhandle: Integer): Integer
-// body_size: 31
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupPriorityByHandle  @006628f8  body=31  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupPriorityByHandle(grhandle: Integer): Integer */
@@ -2877,14 +2385,8 @@ int __stdcall GetGroupPriorityByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00662a14
-// name:      GetGroupRelativeQuarterExtByHandle
-// signature: DWS-native: function GetGroupRelativeQuarterExtByHandle(grhandle1: integer; grhandle2: integer; fov: Float): integer
-// body_size: 68
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007bf904, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupRelativeQuarterExtByHandle  @00662a14  body=68  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007bf904, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupRelativeQuarterExtByHandle(grhandle1: integer; grhandle2: integer;
@@ -2914,14 +2416,8 @@ int __stdcall GetGroupRelativeQuarterExtByHandle(int grhandle1,int grhandle2,flo
 }
 
 
-// ====================================================================== //
-// addr:      00662a58
-// name:      GetGroupRelativeQuarterPointExtByHandle
-// signature: DWS-native: function GetGroupRelativeQuarterPointExtByHandle(grhandle: integer; x: Float; y: Float; fov: Float): integer
-// body_size: 51
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007bf7f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupRelativeQuarterPointExtByHandle  @00662a58  body=51  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007bf7f0, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupRelativeQuarterPointExtByHandle(grhandle: integer; x: Float; y:
@@ -2947,14 +2443,8 @@ int __stdcall GetGroupRelativeQuarterPointExtByHandle(int grhandle,float x,float
 }
 
 
-// ====================================================================== //
-// addr:      00665260
-// name:      GetGroupRetreatVector
-// signature: DWS-native: procedure GetGroupRetreatVector(grhandle: Integer; radius, retreatdistance: Float; var x,y,z: Float)
-// body_size: 94
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007bfa38, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupRetreatVector  @00665260  body=94  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007bfa38, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetGroupRetreatVector(grhandle: Integer; radius, retreatdistance: Float;
@@ -2988,14 +2478,8 @@ GetGroupRetreatVector(int grhandle,float radius,float retreatdistance,float *x,f
 }
 
 
-// ====================================================================== //
-// addr:      00662864
-// name:      GetGroupSTArrowAngleByHandle
-// signature: DWS-native: function GetGroupSTArrowAngleByHandle(grhandle: Integer): Float
-// body_size: 45
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupSTArrowAngleByHandle  @00662864  body=45  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupSTArrowAngleByHandle(grhandle: Integer): Float */
@@ -3019,14 +2503,8 @@ float __stdcall GetGroupSTArrowAngleByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00662768
-// name:      GetGroupSTOHandleByHandle
-// signature: DWS-native: function GetGroupSTOHandleByHandle(grhandle: Integer): Integer
-// body_size: 66
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_007060d8, FUN_007b03c0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupSTOHandleByHandle  @00662768  body=66  c=0/4 ---
+//   callees: FUN_0040470c, FUN_007060d8, FUN_007b03c0, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupSTOHandleByHandle(grhandle: Integer): Integer */
@@ -3057,14 +2535,8 @@ int __stdcall GetGroupSTOHandleByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      0066280c
-// name:      GetGroupSTOTypeByHandle
-// signature: DWS-native: function GetGroupSTOTypeByHandle(grhandle: Integer): Integer
-// body_size: 87
-// callers (0): (none)
-// callees (3): FUN_0040470c, FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupSTOTypeByHandle  @0066280c  body=87  c=0/3 ---
+//   callees: FUN_0040470c, FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupSTOTypeByHandle(grhandle: Integer): Integer */
@@ -3101,14 +2573,8 @@ int __stdcall GetGroupSTOTypeByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00662540
-// name:      GetGroupSmoothPointsEndByHandle
-// signature: DWS-native: function GetGroupSmoothPointsEndByHandle(grhandle: Integer): Boolean
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupSmoothPointsEndByHandle  @00662540  body=34  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupSmoothPointsEndByHandle(grhandle: Integer): Boolean */
@@ -3129,14 +2595,8 @@ bool __stdcall GetGroupSmoothPointsEndByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      006624f8
-// name:      GetGroupSmoothPointsStartByHandle
-// signature: DWS-native: function GetGroupSmoothPointsStartByHandle(grhandle: Integer): Boolean
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupSmoothPointsStartByHandle  @006624f8  body=34  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupSmoothPointsStartByHandle(grhandle: Integer): Boolean */
@@ -3157,14 +2617,8 @@ bool __stdcall GetGroupSmoothPointsStartByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      006628b4
-// name:      GetGroupStateCollectingCounterByHandle
-// signature: DWS-native: function GetGroupStateCollectingCounterByHandle(grhandle: integer): Integer
-// body_size: 35
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupStateCollectingCounterByHandle  @006628b4  body=35  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupStateCollectingCounterByHandle(grhandle: integer): Integer */
@@ -3187,14 +2641,8 @@ int __stdcall GetGroupStateCollectingCounterByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      006c5304
-// name:      GetGroupStateMachineHandle
-// signature: DWS-native: function GetGroupStateMachineHandle(const grhnd: Integer): Integer
-// body_size: 31
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupStateMachineHandle  @006c5304  body=31  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupStateMachineHandle(const grhnd: Integer): Integer */
@@ -3217,14 +2665,8 @@ int __stdcall GetGroupStateMachineHandle(int grhnd)
 }
 
 
-// ====================================================================== //
-// addr:      00661110
-// name:      GetGroupStateTargetPositionXByHandle
-// signature: DWS-native: function GetGroupStateTargetPositionXByHandle(grhandle: Integer): Float
-// body_size: 38
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupStateTargetPositionXByHandle  @00661110  body=38  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupStateTargetPositionXByHandle(grhandle: Integer): Float */
@@ -3246,14 +2688,8 @@ float __stdcall GetGroupStateTargetPositionXByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00661138
-// name:      GetGroupStateTargetPositionYByHandle
-// signature: DWS-native: function GetGroupStateTargetPositionYByHandle(grhandle: Integer): Float
-// body_size: 38
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupStateTargetPositionYByHandle  @00661138  body=38  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupStateTargetPositionYByHandle(grhandle: Integer): Float */
@@ -3275,14 +2711,8 @@ float __stdcall GetGroupStateTargetPositionYByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00661160
-// name:      GetGroupStateTargetPositionZByHandle
-// signature: DWS-native: function GetGroupStateTargetPositionZByHandle(grhandle: Integer): Float
-// body_size: 38
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupStateTargetPositionZByHandle  @00661160  body=38  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupStateTargetPositionZByHandle(grhandle: Integer): Float */
@@ -3304,14 +2734,8 @@ float __stdcall GetGroupStateTargetPositionZByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00664af4
-// name:      GetGroupStretchBrushMatName
-// signature: DWS-native: function GetGroupStretchBrushMatName(grhandle: Integer): String
-// body_size: 117
-// callers (0): (none)
-// callees (5): FUN_00405400, FUN_007060d8, FUN_007101f0, FUN_00870ab8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupStretchBrushMatName  @00664af4  body=117  c=0/5 ---
+//   callees: FUN_00405400, FUN_007060d8, FUN_007101f0, FUN_00870ab8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupStretchBrushMatName(grhandle: Integer): String */
@@ -3347,14 +2771,8 @@ char * __stdcall GetGroupStretchBrushMatName(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00664fe4
-// name:      GetGroupStretchBrushTrackMode
-// signature: DWS-native: function GetGroupStretchBrushTrackMode(grhandle: Integer): Boolean
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupStretchBrushTrackMode  @00664fe4  body=34  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupStretchBrushTrackMode(grhandle: Integer): Boolean */
@@ -3378,14 +2796,8 @@ bool __stdcall GetGroupStretchBrushTrackMode(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      006625d0
-// name:      GetGroupStretchFactorByHandle
-// signature: DWS-native: function GetGroupStretchFactorByHandle(grhandle: Integer): Float
-// body_size: 38
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupStretchFactorByHandle  @006625d0  body=38  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupStretchFactorByHandle(grhandle: Integer): Float */
@@ -3407,14 +2819,8 @@ float __stdcall GetGroupStretchFactorByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00663758
-// name:      GetGroupStringTagByHandle
-// signature: DWS-native: function GetGroupStringTagByHandle(grhandle: Integer): String
-// body_size: 55
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_00405454, FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupStringTagByHandle  @00663758  body=55  c=0/4 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupStringTagByHandle(grhandle: Integer): String */
@@ -3439,14 +2845,8 @@ char * __stdcall GetGroupStringTagByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      006629cc
-// name:      GetGroupTagByHandle
-// signature: DWS-native: function GetGroupTagByHandle(grhandle: Integer): Integer
-// body_size: 35
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupTagByHandle  @006629cc  body=35  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupTagByHandle(grhandle: Integer): Integer */
@@ -3469,14 +2869,8 @@ int __stdcall GetGroupTagByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      006649f8
-// name:      GetGroupTagControlByHandle
-// signature: DWS-native: function GetGroupTagControlByHandle(grhandle: Integer): Integer
-// body_size: 31
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupTagControlByHandle  @006649f8  body=31  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupTagControlByHandle(grhandle: Integer): Integer */
@@ -3497,14 +2891,8 @@ int __stdcall GetGroupTagControlByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      006626bc
-// name:      GetGroupTestPriorityOptionByHandle
-// signature: DWS-native: function GetGroupTestPriorityOptionByHandle(grhandle: Integer): String
-// body_size: 68
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_00405454, FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupTestPriorityOptionByHandle  @006626bc  body=68  c=0/4 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupTestPriorityOptionByHandle(grhandle: Integer): String */
@@ -3531,14 +2919,8 @@ char * __stdcall GetGroupTestPriorityOptionByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00665190
-// name:      GetGroupTrackTargetProp
-// signature: DWS-native: procedure GetGroupTrackTargetProp(grhandle: Integer; var ax, az: Float; var aangle: Float; var acols: Integer)
-// body_size: 207
-// callers (0): (none)
-// callees (8): FUN_004a3564, FUN_00510bbc, FUN_007060d8, FUN_007b52ec, FUN_007b5364, FUN_007b53c0, FUN_007b5424, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupTrackTargetProp  @00665190  body=207  c=0/8 ---
+//   callees: FUN_004a3564, FUN_00510bbc, FUN_007060d8, FUN_007b52ec, FUN_007b5364, FUN_007b53c0, FUN_007b5424, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetGroupTrackTargetProp(grhandle: Integer; var ax, az: Float; var aangle:
@@ -3588,14 +2970,8 @@ void __stdcall GetGroupTrackTargetProp(int grhandle,float *ax,float az,float *aa
 }
 
 
-// ====================================================================== //
-// addr:      00662700
-// name:      GetGroupUncollidedPositionByHandle
-// signature: DWS-native: function GetGroupUncollidedPositionByHandle(grhandle: Integer; x: Float; y: Float; rad: Integer; var resx: Float; var resy: Float): Boolean
-// body_size: 104
-// callers (0): (none)
-// callees (4): FUN_004a2144, FUN_007060d8, FUN_0084a5a4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupUncollidedPositionByHandle  @00662700  body=104  c=0/4 ---
+//   callees: FUN_004a2144, FUN_007060d8, FUN_0084a5a4, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupUncollidedPositionByHandle(grhandle: Integer; x: Float; y: Float;
@@ -3629,14 +3005,8 @@ GetGroupUncollidedPositionByHandle(int grhandle,float x,float y,int rad,float *r
 }
 
 
-// ====================================================================== //
-// addr:      00665730
-// name:      GetGroupUnitsMinMaxDistanceByHandle
-// signature: DWS-native: function GetGroupUnitsMinMaxDistanceByHandle(grhandle: Integer; var amin, amax: Float): Boolean
-// body_size: 111
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupUnitsMinMaxDistanceByHandle  @00665730  body=111  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupUnitsMinMaxDistanceByHandle(grhandle: Integer; var amin, amax:
@@ -3665,14 +3035,8 @@ bool __stdcall GetGroupUnitsMinMaxDistanceByHandle(int grhandle,float *amin,floa
 }
 
 
-// ====================================================================== //
-// addr:      00662588
-// name:      GetGroupUseArrowAngleByHandle
-// signature: DWS-native: function GetGroupUseArrowAngleByHandle(grhandle: Integer): Boolean
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupUseArrowAngleByHandle  @00662588  body=34  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupUseArrowAngleByHandle(grhandle: Integer): Boolean */
@@ -3693,14 +3057,8 @@ bool __stdcall GetGroupUseArrowAngleByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      006611b0
-// name:      GetGroupValueByHandle
-// signature: DWS-native: function GetGroupValueByHandle(grhandle: Integer; const key: String): String
-// body_size: 55
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_007060d8, FUN_00863fb4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupValueByHandle  @006611b0  body=55  c=0/4 ---
+//   callees: FUN_00405400, FUN_007060d8, FUN_00863fb4, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupValueByHandle(grhandle: Integer; const key: String): String */
@@ -3725,14 +3083,8 @@ char * __stdcall GetGroupValueByHandle(int grhandle,char *key)
 }
 
 
-// ====================================================================== //
-// addr:      00662b2c
-// name:      GetGroupValueIndByHandle
-// signature: DWS-native: function GetGroupValueIndByHandle(grhandle: Integer; index: Integer): String
-// body_size: 42
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_00864210, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupValueIndByHandle  @00662b2c  body=42  c=0/3 ---
+//   callees: FUN_007060d8, FUN_00864210, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupValueIndByHandle(grhandle: Integer; index: Integer): String */
@@ -3755,14 +3107,8 @@ char * __stdcall GetGroupValueIndByHandle(int grhandle,int index)
 }
 
 
-// ====================================================================== //
-// addr:      00662e00
-// name:      GetGroupVarsCountByHandle
-// signature: DWS-native: function GetGroupVarsCountByHandle(grhandle: Integer): Integer
-// body_size: 36
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_008644ac, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupVarsCountByHandle  @00662e00  body=36  c=0/3 ---
+//   callees: FUN_007060d8, FUN_008644ac, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupVarsCountByHandle(grhandle: Integer): Integer */
@@ -3785,14 +3131,8 @@ int __stdcall GetGroupVarsCountByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00663e38
-// name:      GetGroupVisibleByHandle
-// signature: DWS-native: function GetGroupVisibleByHandle(grhandle: Integer): Boolean
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupVisibleByHandle  @00663e38  body=34  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupVisibleByHandle(grhandle: Integer): Boolean */
@@ -3816,14 +3156,8 @@ bool __stdcall GetGroupVisibleByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00665324
-// name:      GroupActionsClear
-// signature: DWS-native: procedure GroupActionsClear(grhandle: Integer)
-// body_size: 29
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007b5210, GetDMScriptRoot
-// ====================================================================== //
+// --- GroupActionsClear  @00665324  body=29  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007b5210, GetDMScriptRoot
 
 
 /* DWS-native: procedure GroupActionsClear(grhandle: Integer) */
@@ -3843,14 +3177,8 @@ void __stdcall GroupActionsClear(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00660d14
-// name:      GroupAddGameObjectByHandle
-// signature: DWS-native: procedure GroupAddGameObjectByHandle(grhandle: Integer; gohandle: Integer)
-// body_size: 54
-// callers (0): (none)
-// callees (4): FUN_00706090, FUN_007060d8, FUN_007b1d74, GetDMScriptRoot
-// ====================================================================== //
+// --- GroupAddGameObjectByHandle  @00660d14  body=54  c=0/4 ---
+//   callees: FUN_00706090, FUN_007060d8, FUN_007b1d74, GetDMScriptRoot
 
 
 /* DWS-native: procedure GroupAddGameObjectByHandle(grhandle: Integer; gohandle: Integer) */
@@ -3873,14 +3201,8 @@ void __stdcall GroupAddGameObjectByHandle(int grhandle,int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      00665008
-// name:      GroupAddTrackPosition
-// signature: DWS-native: procedure GroupAddTrackPosition(grhandle: Integer)
-// body_size: 29
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007b521c, GetDMScriptRoot
-// ====================================================================== //
+// --- GroupAddTrackPosition  @00665008  body=29  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007b521c, GetDMScriptRoot
 
 
 /* DWS-native: procedure GroupAddTrackPosition(grhandle: Integer) */
@@ -3900,14 +3222,8 @@ void __stdcall GroupAddTrackPosition(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00661608
-// name:      GroupApplyByHandle
-// signature: DWS-native: procedure GroupApplyByHandle(grhandle: Integer)
-// body_size: 29
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007b65fc, GetDMScriptRoot
-// ====================================================================== //
+// --- GroupApplyByHandle  @00661608  body=29  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007b65fc, GetDMScriptRoot
 
 
 /* DWS-native: procedure GroupApplyByHandle(grhandle: Integer) */
@@ -3927,14 +3243,8 @@ void __stdcall GroupApplyByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00661ec4
-// name:      GroupApplyExtByHandle
-// signature: DWS-native: procedure GroupApplyExtByHandle(grhandle: Integer)
-// body_size: 29
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007b7264, GetDMScriptRoot
-// ====================================================================== //
+// --- GroupApplyExtByHandle  @00661ec4  body=29  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007b7264, GetDMScriptRoot
 
 
 /* DWS-native: procedure GroupApplyExtByHandle(grhandle: Integer) */
@@ -3954,14 +3264,8 @@ void __stdcall GroupApplyExtByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      006658c0
-// name:      GroupCalcCentralDirectionByHandle
-// signature: DWS-native: procedure GroupCalcCentralDirectionByHandle(grhandle: Integer)
-// body_size: 29
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007b3958, GetDMScriptRoot
-// ====================================================================== //
+// --- GroupCalcCentralDirectionByHandle  @006658c0  body=29  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007b3958, GetDMScriptRoot
 
 
 /* DWS-native: procedure GroupCalcCentralDirectionByHandle(grhandle: Integer) */
@@ -3981,14 +3285,8 @@ void __stdcall GroupCalcCentralDirectionByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      006658e0
-// name:      GroupCalcCentralPositionAndDirection
-// signature: DWS-native: procedure GroupCalcCentralPositionAndDirection(grhandle: Integer)
-// body_size: 29
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007b3a80, GetDMScriptRoot
-// ====================================================================== //
+// --- GroupCalcCentralPositionAndDirection  @006658e0  body=29  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007b3a80, GetDMScriptRoot
 
 
 /* DWS-native: procedure GroupCalcCentralPositionAndDirection(grhandle: Integer) */
@@ -4008,14 +3306,8 @@ void __stdcall GroupCalcCentralPositionAndDirection(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00661c0c
-// name:      GroupCalcCentralPositionByHandle
-// signature: DWS-native: procedure GroupCalcCentralPositionByHandle(grhandle: Integer)
-// body_size: 29
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007b39f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GroupCalcCentralPositionByHandle  @00661c0c  body=29  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007b39f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GroupCalcCentralPositionByHandle(grhandle: Integer) */
@@ -4035,14 +3327,8 @@ void __stdcall GroupCalcCentralPositionByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00663c10
-// name:      GroupCalcEnemyGroupDataByHandle
-// signature: DWS-native: procedure GroupCalcEnemyGroupDataByHandle(grhandle: Integer; maxdist: Float)
-// body_size: 32
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007b2100, GetDMScriptRoot
-// ====================================================================== //
+// --- GroupCalcEnemyGroupDataByHandle  @00663c10  body=32  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007b2100, GetDMScriptRoot
 
 
 /* DWS-native: procedure GroupCalcEnemyGroupDataByHandle(grhandle: Integer; maxdist: Float) */
@@ -4062,14 +3348,8 @@ void __stdcall GroupCalcEnemyGroupDataByHandle(int grhandle,float maxdist)
 }
 
 
-// ====================================================================== //
-// addr:      00663d14
-// name:      GroupCalcFriendGroupDataByHandle
-// signature: DWS-native: procedure GroupCalcFriendGroupDataByHandle(grhandle: Integer; maxdist: Float)
-// body_size: 32
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007b24bc, GetDMScriptRoot
-// ====================================================================== //
+// --- GroupCalcFriendGroupDataByHandle  @00663d14  body=32  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007b24bc, GetDMScriptRoot
 
 
 /* DWS-native: procedure GroupCalcFriendGroupDataByHandle(grhandle: Integer; maxdist: Float) */
@@ -4089,14 +3369,8 @@ void __stdcall GroupCalcFriendGroupDataByHandle(int grhandle,float maxdist)
 }
 
 
-// ====================================================================== //
-// addr:      00665b58
-// name:      GroupCancelDelayExecuteStateByHandle
-// signature: DWS-native: procedure GroupCancelDelayExecuteStateByHandle(grhandle: Integer)
-// body_size: 29
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007b20d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GroupCancelDelayExecuteStateByHandle  @00665b58  body=29  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007b20d8, GetDMScriptRoot
 
 
 /* DWS-native: procedure GroupCancelDelayExecuteStateByHandle(grhandle: Integer) */
@@ -4116,14 +3390,8 @@ void __stdcall GroupCancelDelayExecuteStateByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00660d84
-// name:      GroupClearGameObjectsByHandle
-// signature: DWS-native: procedure GroupClearGameObjectsByHandle(grhandle: Integer)
-// body_size: 29
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007b1f20, GetDMScriptRoot
-// ====================================================================== //
+// --- GroupClearGameObjectsByHandle  @00660d84  body=29  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007b1f20, GetDMScriptRoot
 
 
 /* DWS-native: procedure GroupClearGameObjectsByHandle(grhandle: Integer) */
@@ -4143,14 +3411,8 @@ void __stdcall GroupClearGameObjectsByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00662184
-// name:      GroupClearNearestObjectsByHandle
-// signature: DWS-native: procedure GroupClearNearestObjectsByHandle(grhandle: Integer)
-// body_size: 29
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007bdf60, GetDMScriptRoot
-// ====================================================================== //
+// --- GroupClearNearestObjectsByHandle  @00662184  body=29  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007bdf60, GetDMScriptRoot
 
 
 /* DWS-native: procedure GroupClearNearestObjectsByHandle(grhandle: Integer) */
@@ -4170,14 +3432,8 @@ void __stdcall GroupClearNearestObjectsByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00665028
-// name:      GroupClearTrackPosition
-// signature: DWS-native: procedure GroupClearTrackPosition(grhandle: Integer)
-// body_size: 29
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007b5274, GetDMScriptRoot
-// ====================================================================== //
+// --- GroupClearTrackPosition  @00665028  body=29  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007b5274, GetDMScriptRoot
 
 
 /* DWS-native: procedure GroupClearTrackPosition(grhandle: Integer) */
@@ -4197,14 +3453,8 @@ void __stdcall GroupClearTrackPosition(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00665abc
-// name:      GroupDelayExecuteStateByHandle
-// signature: DWS-native: procedure GroupDelayExecuteStateByHandle(grhandle: Integer; const state: String; ftime: Float)
-// body_size: 138
-// callers (0): (none)
-// callees (6): FUN_00405400, FUN_0040be30, FUN_007060d8, FUN_007b2058, FUN_00863e74, GetDMScriptRoot
-// ====================================================================== //
+// --- GroupDelayExecuteStateByHandle  @00665abc  body=138  c=0/6 ---
+//   callees: FUN_00405400, FUN_0040be30, FUN_007060d8, FUN_007b2058, FUN_00863e74, GetDMScriptRoot
 
 
 /* DWS-native: procedure GroupDelayExecuteStateByHandle(grhandle: Integer; const state: String;
@@ -4251,14 +3501,8 @@ void __stdcall GroupDelayExecuteStateByHandle(int grhandle,char *state,float fti
 }
 
 
-// ====================================================================== //
-// addr:      00665144
-// name:      GroupDeleteTrackByIndex
-// signature: DWS-native: procedure GroupDeleteTrackByIndex(grhandle: Integer; aindex: Integer)
-// body_size: 32
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007b529c, GetDMScriptRoot
-// ====================================================================== //
+// --- GroupDeleteTrackByIndex  @00665144  body=32  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007b529c, GetDMScriptRoot
 
 
 /* DWS-native: procedure GroupDeleteTrackByIndex(grhandle: Integer; aindex: Integer) */
@@ -4278,14 +3522,8 @@ void __stdcall GroupDeleteTrackByIndex(int grhandle,int aindex)
 }
 
 
-// ====================================================================== //
-// addr:      0066124c
-// name:      GroupExecuteStateByHandle
-// signature: DWS-native: procedure GroupExecuteStateByHandle(grhandle: Integer; const state: String)
-// body_size: 82
-// callers (0): (none)
-// callees (5): FUN_00405400, FUN_00405498, FUN_007060d8, FUN_007b1fb0, GetDMScriptRoot
-// ====================================================================== //
+// --- GroupExecuteStateByHandle  @0066124c  body=82  c=0/5 ---
+//   callees: FUN_00405400, FUN_00405498, FUN_007060d8, FUN_007b1fb0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GroupExecuteStateByHandle(grhandle: Integer; const state: String) */
@@ -4322,14 +3560,8 @@ void __stdcall GroupExecuteStateByHandle(int grhandle,char *state)
 }
 
 
-// ====================================================================== //
-// addr:      00664d60
-// name:      GroupExecuteStateForCirclesByHandle
-// signature: DWS-native: procedure GroupExecuteStateForCirclesByHandle(grhandle: Integer; const state: String)
-// body_size: 304
-// callers (0): (none)
-// callees (13): FUN_00405400, FUN_0040be30, FUN_004a6a5c, FUN_005103e0, FUN_007060d8, FUN_007b1d58, FUN_007b1f4c, FUN_007bed44, ... +5 more
-// ====================================================================== //
+// --- GroupExecuteStateForCirclesByHandle  @00664d60  body=304  c=0/13 ---
+//   callees: FUN_00405400, FUN_0040be30, FUN_004a6a5c, FUN_005103e0, FUN_007060d8, FUN_007b1d58, FUN_007b1f4c, FUN_007bed44, ... +5 more
 
 
 /* DWS-native: procedure GroupExecuteStateForCirclesByHandle(grhandle: Integer; const state: String)
@@ -4423,14 +3655,8 @@ void __stdcall GroupExecuteStateForCirclesByHandle(int grhandle,char *state)
 }
 
 
-// ====================================================================== //
-// addr:      00661ff8
-// name:      GroupFastCalcCentralPositionByHandle
-// signature: DWS-native: procedure GroupFastCalcCentralPositionByHandle(grhandle: Integer)
-// body_size: 29
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007b3c28, GetDMScriptRoot
-// ====================================================================== //
+// --- GroupFastCalcCentralPositionByHandle  @00661ff8  body=29  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007b3c28, GetDMScriptRoot
 
 
 /* DWS-native: procedure GroupFastCalcCentralPositionByHandle(grhandle: Integer) */
@@ -4450,14 +3676,8 @@ void __stdcall GroupFastCalcCentralPositionByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00665be0
-// name:      GroupHeightReflectByHandle
-// signature: DWS-native: procedure GroupHeightReflectByHandle(grhandle: Integer)
-// body_size: 32
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007c1f90, GetDMScriptRoot
-// ====================================================================== //
+// --- GroupHeightReflectByHandle  @00665be0  body=32  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007c1f90, GetDMScriptRoot
 
 
 /* DWS-native: procedure GroupHeightReflectByHandle(grhandle: Integer) */
@@ -4477,14 +3697,8 @@ void __stdcall GroupHeightReflectByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00663b0c
-// name:      GroupInvertTurnPositionToGroupByHandle
-// signature: DWS-native: procedure GroupInvertTurnPositionToGroupByHandle(grhandle: Integer; togrhandle: Integer; speed: Float; time: Float; var posx: Float; var posz: Float)
-// body_size: 133
-// callers (0): (none)
-// callees (6): FUN_004a3308, FUN_004a3564, FUN_007060d8, FUN_007b3c28, FUN_007b4520, GetDMScriptRoot
-// ====================================================================== //
+// --- GroupInvertTurnPositionToGroupByHandle  @00663b0c  body=133  c=0/6 ---
+//   callees: FUN_004a3308, FUN_004a3564, FUN_007060d8, FUN_007b3c28, FUN_007b4520, GetDMScriptRoot
 
 
 /* DWS-native: procedure GroupInvertTurnPositionToGroupByHandle(grhandle: Integer; togrhandle:
@@ -4523,14 +3737,8 @@ GroupInvertTurnPositionToGroupByHandle
 }
 
 
-// ====================================================================== //
-// addr:      006652c0
-// name:      GroupRebuildCmds
-// signature: DWS-native: procedure GroupRebuildCmds(grhandle: Integer)
-// body_size: 29
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007be054, GetDMScriptRoot
-// ====================================================================== //
+// --- GroupRebuildCmds  @006652c0  body=29  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007be054, GetDMScriptRoot
 
 
 /* DWS-native: procedure GroupRebuildCmds(grhandle: Integer) */
@@ -4550,14 +3758,8 @@ void __stdcall GroupRebuildCmds(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00660d4c
-// name:      GroupRemoveGameObjectByHandle
-// signature: DWS-native: procedure GroupRemoveGameObjectByHandle(grhandle: Integer; gohandle: Integer)
-// body_size: 54
-// callers (0): (none)
-// callees (4): FUN_00706090, FUN_007060d8, FUN_007b1ed0, GetDMScriptRoot
-// ====================================================================== //
+// --- GroupRemoveGameObjectByHandle  @00660d4c  body=54  c=0/4 ---
+//   callees: FUN_00706090, FUN_007060d8, FUN_007b1ed0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GroupRemoveGameObjectByHandle(grhandle: Integer; gohandle: Integer) */
@@ -4580,14 +3782,8 @@ void __stdcall GroupRemoveGameObjectByHandle(int grhandle,int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      006658a0
-// name:      GroupResetLastTimeFastCalcCentralPosition
-// signature: DWS-native: procedure GroupResetLastTimeFastCalcCentralPosition(grhandle: Integer)
-// body_size: 29
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007bff88, GetDMScriptRoot
-// ====================================================================== //
+// --- GroupResetLastTimeFastCalcCentralPosition  @006658a0  body=29  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007bff88, GetDMScriptRoot
 
 
 /* DWS-native: procedure GroupResetLastTimeFastCalcCentralPosition(grhandle: Integer) */
@@ -4607,14 +3803,8 @@ void __stdcall GroupResetLastTimeFastCalcCentralPosition(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00660c64
-// name:      GroupSwitchToByHandle
-// signature: DWS-native: procedure GroupSwitchToByHandle(grhandle: Integer; const state: String)
-// body_size: 35
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_00863a38, GetDMScriptRoot
-// ====================================================================== //
+// --- GroupSwitchToByHandle  @00660c64  body=35  c=0/3 ---
+//   callees: FUN_007060d8, FUN_00863a38, GetDMScriptRoot
 
 
 /* DWS-native: procedure GroupSwitchToByHandle(grhandle: Integer; const state: String) */
@@ -4634,14 +3824,8 @@ void __stdcall GroupSwitchToByHandle(int grhandle,char *state)
 }
 
 
-// ====================================================================== //
-// addr:      00663b94
-// name:      GroupTurnPositionToGroupByHandle
-// signature: DWS-native: procedure GroupTurnPositionToGroupByHandle(grhandle: Integer; togrhandle: Integer; speed: Float; time: Float; var posx: Float; var posz: Float)
-// body_size: 122
-// callers (0): (none)
-// callees (5): FUN_004a3308, FUN_007060d8, FUN_007b3c28, FUN_007b4520, GetDMScriptRoot
-// ====================================================================== //
+// --- GroupTurnPositionToGroupByHandle  @00663b94  body=122  c=0/5 ---
+//   callees: FUN_004a3308, FUN_007060d8, FUN_007b3c28, FUN_007b4520, GetDMScriptRoot
 
 
 /* DWS-native: procedure GroupTurnPositionToGroupByHandle(grhandle: Integer; togrhandle: Integer;
@@ -4678,14 +3862,8 @@ GroupTurnPositionToGroupByHandle
 }
 
 
-// ====================================================================== //
-// addr:      00661d0c
-// name:      GroupTurnToGroupByHandle
-// signature: DWS-native: procedure GroupTurnToGroupByHandle(grhandle: Integer; grhandletarget: Integer)
-// body_size: 50
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007b4578, GetDMScriptRoot
-// ====================================================================== //
+// --- GroupTurnToGroupByHandle  @00661d0c  body=50  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007b4578, GetDMScriptRoot
 
 
 /* DWS-native: procedure GroupTurnToGroupByHandle(grhandle: Integer; grhandletarget: Integer) */
@@ -4707,14 +3885,8 @@ void __stdcall GroupTurnToGroupByHandle(int grhandle,int grhandletarget)
 }
 
 
-// ====================================================================== //
-// addr:      00665bc0
-// name:      GroupWidthReflectByHandle
-// signature: DWS-native: procedure GroupWidthReflectByHandle(grhandle: Integer)
-// body_size: 32
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007c1edc, GetDMScriptRoot
-// ====================================================================== //
+// --- GroupWidthReflectByHandle  @00665bc0  body=32  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007c1edc, GetDMScriptRoot
 
 
 /* DWS-native: procedure GroupWidthReflectByHandle(grhandle: Integer) */
@@ -4734,14 +3906,8 @@ void __stdcall GroupWidthReflectByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      0060de08
-// name:      IsGroupByHandle
-// signature: DWS-native: function IsGroupByHandle(grhandle: Integer): Boolean
-// body_size: 25
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- IsGroupByHandle  @0060de08  body=25  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: function IsGroupByHandle(grhandle: Integer): Boolean */
@@ -4758,14 +3924,8 @@ bool __stdcall IsGroupByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00664804
-// name:      SetGroupAdditingModeByHandle
-// signature: DWS-native: procedure SetGroupAdditingModeByHandle(grhandle: Integer; additingmode: Boolean)
-// body_size: 33
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupAdditingModeByHandle  @00664804  body=33  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupAdditingModeByHandle(grhandle: Integer; additingmode: Boolean) */
@@ -4785,14 +3945,8 @@ void __stdcall SetGroupAdditingModeByHandle(int grhandle,bool additingmode)
 }
 
 
-// ====================================================================== //
-// addr:      006656a0
-// name:      SetGroupAlignmentToFlagmanByHandle
-// signature: DWS-native: procedure SetGroupAlignmentToFlagmanByHandle(grhandle: Integer; aenabled: Boolean)
-// body_size: 33
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupAlignmentToFlagmanByHandle  @006656a0  body=33  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupAlignmentToFlagmanByHandle(grhandle: Integer; aenabled: Boolean) */
@@ -4812,14 +3966,8 @@ void __stdcall SetGroupAlignmentToFlagmanByHandle(int grhandle,bool aenabled)
 }
 
 
-// ====================================================================== //
-// addr:      00662adc
-// name:      SetGroupBoolValueByHandle
-// signature: DWS-native: procedure SetGroupBoolValueByHandle(grhandle: Integer; const key: String; value: Boolean)
-// body_size: 38
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_008641d8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupBoolValueByHandle  @00662adc  body=38  c=0/3 ---
+//   callees: FUN_007060d8, FUN_008641d8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupBoolValueByHandle(grhandle: Integer; const key: String; value:
@@ -4840,14 +3988,8 @@ void __stdcall SetGroupBoolValueByHandle(int grhandle,char *key,bool value)
 }
 
 
-// ====================================================================== //
-// addr:      00662c28
-// name:      SetGroupBoolValueIndByHandle
-// signature: DWS-native: procedure SetGroupBoolValueIndByHandle(grhandle: Integer; index: Integer; value: Boolean)
-// body_size: 38
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_0086444c, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupBoolValueIndByHandle  @00662c28  body=38  c=0/3 ---
+//   callees: FUN_007060d8, FUN_0086444c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupBoolValueIndByHandle(grhandle: Integer; index: Integer; value:
@@ -4868,14 +4010,8 @@ void __stdcall SetGroupBoolValueIndByHandle(int grhandle,int index,bool value)
 }
 
 
-// ====================================================================== //
-// addr:      00664924
-// name:      SetGroupCCDirToPosByHandle
-// signature: DWS-native: procedure SetGroupCCDirToPosByHandle(grhandle: Integer; ccdirtopos: Boolean)
-// body_size: 33
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupCCDirToPosByHandle  @00664924  body=33  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupCCDirToPosByHandle(grhandle: Integer; ccdirtopos: Boolean) */
@@ -4895,14 +4031,8 @@ void __stdcall SetGroupCCDirToPosByHandle(int grhandle,bool ccdirtopos)
 }
 
 
-// ====================================================================== //
-// addr:      00664a3c
-// name:      SetGroupCancelCollectingByHandle
-// signature: DWS-native: procedure SetGroupCancelCollectingByHandle(grhandle: Integer)
-// body_size: 29
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007b04d4, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupCancelCollectingByHandle  @00664a3c  body=29  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007b04d4, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupCancelCollectingByHandle(grhandle: Integer) */
@@ -4922,14 +4052,8 @@ void __stdcall SetGroupCancelCollectingByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00662918
-// name:      SetGroupCircularByHandle
-// signature: DWS-native: procedure SetGroupCircularByHandle(grhandle: integer; circular: Boolean)
-// body_size: 33
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupCircularByHandle  @00662918  body=33  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupCircularByHandle(grhandle: integer; circular: Boolean) */
@@ -4949,14 +4073,8 @@ void __stdcall SetGroupCircularByHandle(int grhandle,bool circular)
 }
 
 
-// ====================================================================== //
-// addr:      006656e8
-// name:      SetGroupCollectingIndexByHandle
-// signature: DWS-native: procedure SetGroupCollectingIndexByHandle(grhandle: Integer; aindex: Integer)
-// body_size: 32
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007c02d8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupCollectingIndexByHandle  @006656e8  body=32  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007c02d8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupCollectingIndexByHandle(grhandle: Integer; aindex: Integer) */
@@ -4976,14 +4094,8 @@ void __stdcall SetGroupCollectingIndexByHandle(int grhandle,int aindex)
 }
 
 
-// ====================================================================== //
-// addr:      00662488
-// name:      SetGroupCollectingPointsMinAngleByHandle
-// signature: DWS-native: procedure SetGroupCollectingPointsMinAngleByHandle(grhandle: integer; aminangle: Float)
-// body_size: 33
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupCollectingPointsMinAngleByHandle  @00662488  body=33  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupCollectingPointsMinAngleByHandle(grhandle: integer; aminangle:
@@ -5004,14 +4116,8 @@ void __stdcall SetGroupCollectingPointsMinAngleByHandle(int grhandle,float amina
 }
 
 
-// ====================================================================== //
-// addr:      00662ca4
-// name:      SetGroupCollidedStateNameByHandle
-// signature: DWS-native: procedure SetGroupCollidedStateNameByHandle(grhandle: Integer; const statename: String)
-// body_size: 111
-// callers (0): (none)
-// callees (7): FUN_00405400, FUN_00405498, FUN_007060d8, FUN_007b1d58, FUN_007b1f4c, FUN_007ce44c, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupCollidedStateNameByHandle  @00662ca4  body=111  c=0/7 ---
+//   callees: FUN_00405400, FUN_00405498, FUN_007060d8, FUN_007b1d58, FUN_007b1f4c, FUN_007ce44c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupCollidedStateNameByHandle(grhandle: Integer; const statename:
@@ -5058,14 +4164,8 @@ void __stdcall SetGroupCollidedStateNameByHandle(int grhandle,char *statename)
 }
 
 
-// ====================================================================== //
-// addr:      00663a14
-// name:      SetGroupCollisionDetectionByHandle
-// signature: DWS-native: procedure SetGroupCollisionDetectionByHandle(grhandle: Integer; collisiondetection: Boolean)
-// body_size: 78
-// callers (0): (none)
-// callees (5): FUN_007060d8, FUN_007b1d58, FUN_007b1f4c, FUN_0081fe20, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupCollisionDetectionByHandle  @00663a14  body=78  c=0/5 ---
+//   callees: FUN_007060d8, FUN_007b1d58, FUN_007b1f4c, FUN_0081fe20, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupCollisionDetectionByHandle(grhandle: Integer; collisiondetection:
@@ -5097,14 +4197,8 @@ void __stdcall SetGroupCollisionDetectionByHandle(int grhandle,bool collisiondet
 }
 
 
-// ====================================================================== //
-// addr:      006625f8
-// name:      SetGroupCollisionPriorityByHandle
-// signature: DWS-native: procedure SetGroupCollisionPriorityByHandle(grhandle: integer; collisionpriority: Integer)
-// body_size: 36
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupCollisionPriorityByHandle  @006625f8  body=36  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupCollisionPriorityByHandle(grhandle: integer; collisionpriority:
@@ -5125,14 +4219,8 @@ void __stdcall SetGroupCollisionPriorityByHandle(int grhandle,int collisionprior
 }
 
 
-// ====================================================================== //
-// addr:      00662da4
-// name:      SetGroupCollisionStateNamesByHandle
-// signature: DWS-native: procedure SetGroupCollisionStateNamesByHandle(grhandle: Integer; const collidedstatename: String; const uncollidedstatename: String)
-// body_size: 89
-// callers (0): (none)
-// callees (6): FUN_007060d8, FUN_007b1d58, FUN_007b1f4c, FUN_007ce44c, FUN_007ce4cc, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupCollisionStateNamesByHandle  @00662da4  body=89  c=0/6 ---
+//   callees: FUN_007060d8, FUN_007b1d58, FUN_007b1f4c, FUN_007ce44c, FUN_007ce4cc, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupCollisionStateNamesByHandle(grhandle: Integer; const
@@ -5165,14 +4253,8 @@ SetGroupCollisionStateNamesByHandle(int grhandle,char *collidedstatename,char *u
 }
 
 
-// ====================================================================== //
-// addr:      00660c10
-// name:      SetGroupEnabledByHandle
-// signature: DWS-native: procedure SetGroupEnabledByHandle(grhandle: Integer; Enabled: Boolean)
-// body_size: 30
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupEnabledByHandle  @00660c10  body=30  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupEnabledByHandle(grhandle: Integer; Enabled: Boolean) */
@@ -5192,14 +4274,8 @@ void __stdcall SetGroupEnabledByHandle(int grhandle,bool Enabled)
 }
 
 
-// ====================================================================== //
-// addr:      00664bec
-// name:      SetGroupFlagmanHandleByHandle
-// signature: DWS-native: procedure SetGroupFlagmanHandleByHandle(grhandle: Integer; gohandle: Integer)
-// body_size: 50
-// callers (0): (none)
-// callees (4): FUN_00706090, FUN_007060d8, FUN_007b1eec, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupFlagmanHandleByHandle  @00664bec  body=50  c=0/4 ---
+//   callees: FUN_00706090, FUN_007060d8, FUN_007b1eec, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupFlagmanHandleByHandle(grhandle: Integer; gohandle: Integer) */
@@ -5221,14 +4297,8 @@ void __stdcall SetGroupFlagmanHandleByHandle(int grhandle,int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      00662138
-// name:      SetGroupFloatValueByHandle
-// signature: DWS-native: procedure SetGroupFloatValueByHandle(grhandle: Integer; const key: String; value: Float)
-// body_size: 38
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_00864040, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupFloatValueByHandle  @00662138  body=38  c=0/3 ---
+//   callees: FUN_007060d8, FUN_00864040, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupFloatValueByHandle(grhandle: Integer; const key: String; value:
@@ -5250,14 +4320,8 @@ void __stdcall SetGroupFloatValueByHandle(int grhandle,char *key,float value)
 }
 
 
-// ====================================================================== //
-// addr:      00662bd4
-// name:      SetGroupFloatValueIndByHandle
-// signature: DWS-native: procedure SetGroupFloatValueIndByHandle(grhandle: Integer; index: Integer; value: Float)
-// body_size: 38
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_0086429c, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupFloatValueIndByHandle  @00662bd4  body=38  c=0/3 ---
+//   callees: FUN_007060d8, FUN_0086429c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupFloatValueIndByHandle(grhandle: Integer; index: Integer; value:
@@ -5279,14 +4343,8 @@ void __stdcall SetGroupFloatValueIndByHandle(int grhandle,int index,float value)
 }
 
 
-// ====================================================================== //
-// addr:      006645cc
-// name:      SetGroupHDefragBalanceMode
-// signature: DWS-native: procedure SetGroupHDefragBalanceMode(grhandle: Integer; mode: Boolean)
-// body_size: 69
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupHDefragBalanceMode  @006645cc  body=69  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupHDefragBalanceMode(grhandle: Integer; mode: Boolean) */
@@ -5311,14 +4369,8 @@ void __stdcall SetGroupHDefragBalanceMode(int grhandle,bool mode)
 }
 
 
-// ====================================================================== //
-// addr:      00664534
-// name:      SetGroupHDefragHoleMode
-// signature: DWS-native: procedure SetGroupHDefragHoleMode(grhandle: Integer; mode: Boolean)
-// body_size: 69
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupHDefragHoleMode  @00664534  body=69  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupHDefragHoleMode(grhandle: Integer; mode: Boolean) */
@@ -5343,14 +4395,8 @@ void __stdcall SetGroupHDefragHoleMode(int grhandle,bool mode)
 }
 
 
-// ====================================================================== //
-// addr:      00662090
-// name:      SetGroupIntValueByHandle
-// signature: DWS-native: procedure SetGroupIntValueByHandle(grhandle: Integer; const key: String; value: Integer)
-// body_size: 38
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_008640f4, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupIntValueByHandle  @00662090  body=38  c=0/3 ---
+//   callees: FUN_007060d8, FUN_008640f4, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupIntValueByHandle(grhandle: Integer; const key: String; value:
@@ -5371,14 +4417,8 @@ void __stdcall SetGroupIntValueByHandle(int grhandle,char *key,int value)
 }
 
 
-// ====================================================================== //
-// addr:      00662b80
-// name:      SetGroupIntValueIndByHandle
-// signature: DWS-native: procedure SetGroupIntValueIndByHandle(grhandle: Integer; index: Integer; value: Integer)
-// body_size: 38
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_00864350, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupIntValueIndByHandle  @00662b80  body=38  c=0/3 ---
+//   callees: FUN_007060d8, FUN_00864350, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupIntValueIndByHandle(grhandle: Integer; index: Integer; value:
@@ -5399,14 +4439,8 @@ void __stdcall SetGroupIntValueIndByHandle(int grhandle,int index,int value)
 }
 
 
-// ====================================================================== //
-// addr:      00664d3c
-// name:      SetGroupIntersectionKoefByHandle
-// signature: DWS-native: procedure SetGroupIntersectionKoefByHandle(grhandle: Integer; akoef: Float)
-// body_size: 33
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupIntersectionKoefByHandle  @00664d3c  body=33  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupIntersectionKoefByHandle(grhandle: Integer; akoef: Float) */
@@ -5426,14 +4460,8 @@ void __stdcall SetGroupIntersectionKoefByHandle(int grhandle,float akoef)
 }
 
 
-// ====================================================================== //
-// addr:      00662c7c
-// name:      SetGroupKeyNameIndByHandle
-// signature: DWS-native: procedure SetGroupKeyNameIndByHandle(grhandle: Integer; index: Integer; const name: String)
-// body_size: 38
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_008644a0, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupKeyNameIndByHandle  @00662c7c  body=38  c=0/3 ---
+//   callees: FUN_007060d8, FUN_008644a0, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupKeyNameIndByHandle(grhandle: Integer; index: Integer; const name:
@@ -5454,14 +4482,8 @@ void __stdcall SetGroupKeyNameIndByHandle(int grhandle,int index,char *name)
 }
 
 
-// ====================================================================== //
-// addr:      00662440
-// name:      SetGroupMakeCollectingPointsByHandle
-// signature: DWS-native: procedure SetGroupMakeCollectingPointsByHandle(grhandle: integer; makecollectingpoints: boolean)
-// body_size: 33
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupMakeCollectingPointsByHandle  @00662440  body=33  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupMakeCollectingPointsByHandle(grhandle: integer;
@@ -5482,14 +4504,8 @@ void __stdcall SetGroupMakeCollectingPointsByHandle(int grhandle,bool makecollec
 }
 
 
-// ====================================================================== //
-// addr:      00663814
-// name:      SetGroupNameByHandle
-// signature: DWS-native: procedure SetGroupNameByHandle(grhandle: Integer; const name: String)
-// body_size: 39
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupNameByHandle  @00663814  body=39  c=0/3 ---
+//   callees: FUN_00405454, FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupNameByHandle(grhandle: Integer; const name: String) */
@@ -5509,14 +4525,8 @@ void __stdcall SetGroupNameByHandle(int grhandle,char *name)
 }
 
 
-// ====================================================================== //
-// addr:      00665c48
-// name:      SetGroupNoRebuildCmdsByHandle
-// signature: DWS-native: procedure SetGroupNoRebuildCmdsByHandle(grhandle: Integer; val: Boolean)
-// body_size: 33
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupNoRebuildCmdsByHandle  @00665c48  body=33  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupNoRebuildCmdsByHandle(grhandle: Integer; val: Boolean) */
@@ -5536,14 +4546,8 @@ void __stdcall SetGroupNoRebuildCmdsByHandle(int grhandle,bool val)
 }
 
 
-// ====================================================================== //
-// addr:      00664a5c
-// name:      SetGroupOnStateCollectingPointReachedByHandle
-// signature: DWS-native: procedure SetGroupOnStateCollectingPointReachedByHandle(grhandle: Integer; const state: String)
-// body_size: 42
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupOnStateCollectingPointReachedByHandle  @00664a5c  body=42  c=0/3 ---
+//   callees: FUN_00405454, FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupOnStateCollectingPointReachedByHandle(grhandle: Integer; const
@@ -5564,14 +4568,8 @@ void __stdcall SetGroupOnStateCollectingPointReachedByHandle(int grhandle,char *
 }
 
 
-// ====================================================================== //
-// addr:      006628d8
-// name:      SetGroupPriorityByHandle
-// signature: DWS-native: procedure SetGroupPriorityByHandle(priority: Integer; grhandle: Integer)
-// body_size: 30
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupPriorityByHandle  @006628d8  body=30  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupPriorityByHandle(priority: Integer; grhandle: Integer) */
@@ -5591,14 +4589,8 @@ void __stdcall SetGroupPriorityByHandle(int priority,int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00662894
-// name:      SetGroupSTArrowAngleByHandle
-// signature: DWS-native: procedure SetGroupSTArrowAngleByHandle(grhandle: Integer; angle: Float)
-// body_size: 32
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007bfd1c, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupSTArrowAngleByHandle  @00662894  body=32  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007bfd1c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupSTArrowAngleByHandle(grhandle: Integer; angle: Float) */
@@ -5618,14 +4610,8 @@ void __stdcall SetGroupSTArrowAngleByHandle(int grhandle,float angle)
 }
 
 
-// ====================================================================== //
-// addr:      006627ac
-// name:      SetGroupSTOHandleByHandle
-// signature: DWS-native: procedure SetGroupSTOHandleByHandle(grhandle: Integer; stohandle: Integer)
-// body_size: 96
-// callers (0): (none)
-// callees (4): FUN_00706090, FUN_007060d8, FUN_007b1f54, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupSTOHandleByHandle  @006627ac  body=96  c=0/4 ---
+//   callees: FUN_00706090, FUN_007060d8, FUN_007b1f54, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupSTOHandleByHandle(grhandle: Integer; stohandle: Integer) */
@@ -5660,14 +4646,8 @@ void __stdcall SetGroupSTOHandleByHandle(int grhandle,int stohandle)
 }
 
 
-// ====================================================================== //
-// addr:      0066251c
-// name:      SetGroupSmoothPointsEndByHandle
-// signature: DWS-native: procedure SetGroupSmoothPointsEndByHandle(grhandle: integer; smoothpointsend: boolean)
-// body_size: 33
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupSmoothPointsEndByHandle  @0066251c  body=33  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupSmoothPointsEndByHandle(grhandle: integer; smoothpointsend:
@@ -5688,14 +4668,8 @@ void __stdcall SetGroupSmoothPointsEndByHandle(int grhandle,bool smoothpointsend
 }
 
 
-// ====================================================================== //
-// addr:      006624d4
-// name:      SetGroupSmoothPointsStartByHandle
-// signature: DWS-native: procedure SetGroupSmoothPointsStartByHandle(grhandle: integer; smoothpointsstart: boolean)
-// body_size: 33
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupSmoothPointsStartByHandle  @006624d4  body=33  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupSmoothPointsStartByHandle(grhandle: integer; smoothpointsstart:
@@ -5716,14 +4690,8 @@ void __stdcall SetGroupSmoothPointsStartByHandle(int grhandle,bool smoothpointss
 }
 
 
-// ====================================================================== //
-// addr:      006620b8
-// name:      SetGroupStateTargetPositionByHandle
-// signature: DWS-native: procedure SetGroupStateTargetPositionByHandle(grhandle: Integer; x: Float; y: Float; z: Float)
-// body_size: 73
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_00890d34, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupStateTargetPositionByHandle  @006620b8  body=73  c=0/3 ---
+//   callees: FUN_007060d8, FUN_00890d34, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupStateTargetPositionByHandle(grhandle: Integer; x: Float; y: Float;
@@ -5749,14 +4717,8 @@ void __stdcall SetGroupStateTargetPositionByHandle(int grhandle,float x,float y,
 }
 
 
-// ====================================================================== //
-// addr:      00664a88
-// name:      SetGroupStretchBrushMatName
-// signature: DWS-native: procedure SetGroupStretchBrushMatName(grhandle: Integer; const matname: String)
-// body_size: 107
-// callers (0): (none)
-// callees (4): FUN_007060d8, FUN_007101f0, FUN_00870ae0, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupStretchBrushMatName  @00664a88  body=107  c=0/4 ---
+//   callees: FUN_007060d8, FUN_007101f0, FUN_00870ae0, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupStretchBrushMatName(grhandle: Integer; const matname: String) */
@@ -5787,14 +4749,8 @@ void __stdcall SetGroupStretchBrushMatName(int grhandle,char *matname)
 }
 
 
-// ====================================================================== //
-// addr:      006625ac
-// name:      SetGroupStretchFactorByHandle
-// signature: DWS-native: procedure SetGroupStretchFactorByHandle(grhandle: integer; stretchfactor: Float)
-// body_size: 33
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupStretchFactorByHandle  @006625ac  body=33  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupStretchFactorByHandle(grhandle: integer; stretchfactor: Float) */
@@ -5814,14 +4770,8 @@ void __stdcall SetGroupStretchFactorByHandle(int grhandle,float stretchfactor)
 }
 
 
-// ====================================================================== //
-// addr:      00663790
-// name:      SetGroupStringTagByHandle
-// signature: DWS-native: procedure SetGroupStringTagByHandle(grhandle: Integer; const tag: String)
-// body_size: 42
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupStringTagByHandle  @00663790  body=42  c=0/3 ---
+//   callees: FUN_00405454, FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupStringTagByHandle(grhandle: Integer; const tag: String) */
@@ -5841,14 +4791,8 @@ void __stdcall SetGroupStringTagByHandle(int grhandle,char *tag)
 }
 
 
-// ====================================================================== //
-// addr:      006629f0
-// name:      SetGroupTagByHandle
-// signature: DWS-native: procedure SetGroupTagByHandle(grhandle: Integer; tag: Integer)
-// body_size: 33
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupTagByHandle  @006629f0  body=33  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupTagByHandle(grhandle: Integer; tag: Integer) */
@@ -5868,14 +4812,8 @@ void __stdcall SetGroupTagByHandle(int grhandle,int tag)
 }
 
 
-// ====================================================================== //
-// addr:      006649d8
-// name:      SetGroupTagControlByHandle
-// signature: DWS-native: procedure SetGroupTagControlByHandle(grhandle: Integer; tagcontrol: Integer)
-// body_size: 30
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupTagControlByHandle  @006649d8  body=30  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupTagControlByHandle(grhandle: Integer; tagcontrol: Integer) */
@@ -5895,14 +4833,8 @@ void __stdcall SetGroupTagControlByHandle(int grhandle,int tagcontrol)
 }
 
 
-// ====================================================================== //
-// addr:      00662644
-// name:      SetGroupTestPriorityOptionByHandle
-// signature: DWS-native: procedure SetGroupTestPriorityOptionByHandle(grhandle: integer; tpo: String)
-// body_size: 105
-// callers (0): (none)
-// callees (5): FUN_00405400, FUN_004058b0, FUN_007060d8, FUN_00895358, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupTestPriorityOptionByHandle  @00662644  body=105  c=0/5 ---
+//   callees: FUN_00405400, FUN_004058b0, FUN_007060d8, FUN_00895358, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupTestPriorityOptionByHandle(grhandle: integer; tpo: String) */
@@ -5940,14 +4872,8 @@ void __stdcall SetGroupTestPriorityOptionByHandle(int grhandle,char *tpo)
 }
 
 
-// ====================================================================== //
-// addr:      00662d24
-// name:      SetGroupUncollidedStateNameByHandle
-// signature: DWS-native: procedure SetGroupUncollidedStateNameByHandle(grhandle: Integer; const statename: String)
-// body_size: 111
-// callers (0): (none)
-// callees (7): FUN_00405400, FUN_00405498, FUN_007060d8, FUN_007b1d58, FUN_007b1f4c, FUN_007ce4cc, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupUncollidedStateNameByHandle  @00662d24  body=111  c=0/7 ---
+//   callees: FUN_00405400, FUN_00405498, FUN_007060d8, FUN_007b1d58, FUN_007b1f4c, FUN_007ce4cc, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupUncollidedStateNameByHandle(grhandle: Integer; const statename:
@@ -5994,14 +4920,8 @@ void __stdcall SetGroupUncollidedStateNameByHandle(int grhandle,char *statename)
 }
 
 
-// ====================================================================== //
-// addr:      00662564
-// name:      SetGroupUseArrowAngleByHandle
-// signature: DWS-native: procedure SetGroupUseArrowAngleByHandle(grhandle: integer; usearrowangle: boolean)
-// body_size: 33
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupUseArrowAngleByHandle  @00662564  body=33  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupUseArrowAngleByHandle(grhandle: integer; usearrowangle: boolean) */
@@ -6021,14 +4941,8 @@ void __stdcall SetGroupUseArrowAngleByHandle(int grhandle,bool usearrowangle)
 }
 
 
-// ====================================================================== //
-// addr:      00664618
-// name:      SetGroupVDefragBalanceMode
-// signature: DWS-native: procedure SetGroupVDefragBalanceMode(grhandle: Integer; mode: Boolean)
-// body_size: 69
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupVDefragBalanceMode  @00664618  body=69  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupVDefragBalanceMode(grhandle: Integer; mode: Boolean) */
@@ -6053,14 +4967,8 @@ void __stdcall SetGroupVDefragBalanceMode(int grhandle,bool mode)
 }
 
 
-// ====================================================================== //
-// addr:      00664580
-// name:      SetGroupVDefragHoleMode
-// signature: DWS-native: procedure SetGroupVDefragHoleMode(grhandle: Integer; mode: Boolean)
-// body_size: 69
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupVDefragHoleMode  @00664580  body=69  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupVDefragHoleMode(grhandle: Integer; mode: Boolean) */
@@ -6085,14 +4993,8 @@ void __stdcall SetGroupVDefragHoleMode(int grhandle,bool mode)
 }
 
 
-// ====================================================================== //
-// addr:      00661188
-// name:      SetGroupValueByHandle
-// signature: DWS-native: procedure SetGroupValueByHandle(grhandle: Integer; const key: String; const value: String)
-// body_size: 38
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_00863fd0, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupValueByHandle  @00661188  body=38  c=0/3 ---
+//   callees: FUN_007060d8, FUN_00863fd0, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupValueByHandle(grhandle: Integer; const key: String; const value:
@@ -6113,14 +5015,8 @@ void __stdcall SetGroupValueByHandle(int grhandle,char *key,char *value)
 }
 
 
-// ====================================================================== //
-// addr:      00662b04
-// name:      SetGroupValueIndByHandle
-// signature: DWS-native: procedure SetGroupValueIndByHandle(grhandle: Integer; index: Integer; const value: String)
-// body_size: 38
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_0086422c, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupValueIndByHandle  @00662b04  body=38  c=0/3 ---
+//   callees: FUN_007060d8, FUN_0086422c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupValueIndByHandle(grhandle: Integer; index: Integer; const value:
@@ -6141,14 +5037,8 @@ void __stdcall SetGroupValueIndByHandle(int grhandle,int index,char *value)
 }
 
 
-// ====================================================================== //
-// addr:      00662e24
-// name:      SetGroupVarsCountByHandle
-// signature: DWS-native: procedure SetGroupVarsCountByHandle(grhandle: Integer; count: Integer)
-// body_size: 35
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_008644b8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupVarsCountByHandle  @00662e24  body=35  c=0/3 ---
+//   callees: FUN_007060d8, FUN_008644b8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupVarsCountByHandle(grhandle: Integer; count: Integer) */
@@ -6168,14 +5058,8 @@ void __stdcall SetGroupVarsCountByHandle(int grhandle,int count)
 }
 
 
-// ====================================================================== //
-// addr:      00663e18
-// name:      SetGroupVisibleByHandle
-// signature: DWS-native: procedure SetGroupVisibleByHandle(grhandle: Integer; visible: Boolean)
-// body_size: 32
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007bff48, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupVisibleByHandle  @00663e18  body=32  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007bff48, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupVisibleByHandle(grhandle: Integer; visible: Boolean) */

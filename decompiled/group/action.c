@@ -4,26 +4,20 @@
 // =============================================================== //
 //
 // Table of contents:
-//   GetGroupActionBoolValueByName                                @ 006653ec  body=75, callers=0
-//   GetGroupActionFloatValueByName                               @ 00665448  body=86, callers=0
-//   GetGroupActionIntValueByName                                 @ 00665390  body=75, callers=0
-//   GetGroupActionValueByName                                    @ 00665344  body=75, callers=3
-//   GroupActionRemoveByIndex                                     @ 00665304  body=32, callers=0
-//   SetGroupActionBoolValueByName                                @ 0066556c  body=75, callers=0
-//   SetGroupActionFloatValueByName                               @ 006655c4  body=80, callers=0
-//   SetGroupActionIntValueByName                                 @ 00665514  body=73, callers=0
-//   SetGroupActionValueByName                                    @ 006654b0  body=87, callers=3
+//   GetGroupActionBoolValueByName                                @ 006653ec  body=75, c=0/3
+//   GetGroupActionFloatValueByName                               @ 00665448  body=86, c=0/3
+//   GetGroupActionIntValueByName                                 @ 00665390  body=75, c=0/3
+//   GetGroupActionValueByName                                    @ 00665344  body=75, c=3/5
+//   GroupActionRemoveByIndex                                     @ 00665304  body=32, c=0/3
+//   SetGroupActionBoolValueByName                                @ 0066556c  body=75, c=0/3
+//   SetGroupActionFloatValueByName                               @ 006655c4  body=80, c=0/3
+//   SetGroupActionIntValueByName                                 @ 00665514  body=73, c=0/3
+//   SetGroupActionValueByName                                    @ 006654b0  body=87, c=3/6
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      006653ec
-// name:      GetGroupActionBoolValueByName
-// signature: DWS-native: function GetGroupActionBoolValueByName(grhandle: Integer; aaction: Integer; const aname: String):Boolean
-// body_size: 75
-// callers (0): (none)
-// callees (3): FUN_00405400, FUN_0040cb04, GetGroupActionValueByName
-// ====================================================================== //
+// --- GetGroupActionBoolValueByName  @006653ec  body=75  c=0/3 ---
+//   callees: FUN_00405400, FUN_0040cb04, GetGroupActionValueByName
 
 
 /* DWS-native: function GetGroupActionBoolValueByName(grhandle: Integer; aaction: Integer; const
@@ -56,14 +50,8 @@ bool __stdcall GetGroupActionBoolValueByName(int grhandle,int aaction,char *anam
 }
 
 
-// ====================================================================== //
-// addr:      00665448
-// name:      GetGroupActionFloatValueByName
-// signature: DWS-native: function GetGroupActionFloatValueByName(grhandle: Integer; aaction: Integer; const aname: String):Float
-// body_size: 86
-// callers (0): (none)
-// callees (3): FUN_00405400, FUN_0089a5d4, GetGroupActionValueByName
-// ====================================================================== //
+// --- GetGroupActionFloatValueByName  @00665448  body=86  c=0/3 ---
+//   callees: FUN_00405400, FUN_0089a5d4, GetGroupActionValueByName
 
 
 /* DWS-native: function GetGroupActionFloatValueByName(grhandle: Integer; aaction: Integer; const
@@ -99,14 +87,8 @@ float __stdcall GetGroupActionFloatValueByName(int grhandle,int aaction,char *an
 }
 
 
-// ====================================================================== //
-// addr:      00665390
-// name:      GetGroupActionIntValueByName
-// signature: DWS-native: function GetGroupActionIntValueByName(grhandle: Integer; aaction: Integer; const aname: String):Integer
-// body_size: 75
-// callers (0): (none)
-// callees (3): FUN_00405400, FUN_0040c9b4, GetGroupActionValueByName
-// ====================================================================== //
+// --- GetGroupActionIntValueByName  @00665390  body=75  c=0/3 ---
+//   callees: FUN_00405400, FUN_0040c9b4, GetGroupActionValueByName
 
 
 /* DWS-native: function GetGroupActionIntValueByName(grhandle: Integer; aaction: Integer; const
@@ -139,14 +121,9 @@ int __stdcall GetGroupActionIntValueByName(int grhandle,int aaction,char *aname)
 }
 
 
-// ====================================================================== //
-// addr:      00665344
-// name:      GetGroupActionValueByName
-// signature: DWS-native: function GetGroupActionValueByName(grhandle: Integer; aaction: Integer; const aname: String):String
-// body_size: 75
-// callers (3): GetGroupActionBoolValueByName, GetGroupActionFloatValueByName, GetGroupActionIntValueByName
-// callees (5): FUN_00405400, FUN_007060d8, FUN_007b519c, FUN_008653e4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupActionValueByName  @00665344  body=75  c=3/5 ---
+//   callees: FUN_00405400, FUN_007060d8, FUN_007b519c, FUN_008653e4, GetDMScriptRoot
+//   callers: GetGroupActionBoolValueByName, GetGroupActionFloatValueByName, GetGroupActionIntValueByName
 
 
 /* DWS-native: function GetGroupActionValueByName(grhandle: Integer; aaction: Integer; const aname:
@@ -178,14 +155,8 @@ char * __stdcall GetGroupActionValueByName(int grhandle,int aaction,char *aname)
 }
 
 
-// ====================================================================== //
-// addr:      00665304
-// name:      GroupActionRemoveByIndex
-// signature: DWS-native: procedure GroupActionRemoveByIndex(grhandle: Integer; aaction: Integer)
-// body_size: 32
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007b51d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GroupActionRemoveByIndex  @00665304  body=32  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007b51d8, GetDMScriptRoot
 
 
 /* DWS-native: procedure GroupActionRemoveByIndex(grhandle: Integer; aaction: Integer) */
@@ -205,14 +176,8 @@ void __stdcall GroupActionRemoveByIndex(int grhandle,int aaction)
 }
 
 
-// ====================================================================== //
-// addr:      0066556c
-// name:      SetGroupActionBoolValueByName
-// signature: DWS-native: procedure SetGroupActionBoolValueByName(grhandle: Integer; aaction: Integer; const aname: String; avalue :Boolean)
-// body_size: 75
-// callers (0): (none)
-// callees (3): FUN_00405400, FUN_0040cbfc, SetGroupActionValueByName
-// ====================================================================== //
+// --- SetGroupActionBoolValueByName  @0066556c  body=75  c=0/3 ---
+//   callees: FUN_00405400, FUN_0040cbfc, SetGroupActionValueByName
 
 
 /* DWS-native: procedure SetGroupActionBoolValueByName(grhandle: Integer; aaction: Integer; const
@@ -240,14 +205,8 @@ void __stdcall SetGroupActionBoolValueByName(int grhandle,int aaction,char *anam
 }
 
 
-// ====================================================================== //
-// addr:      006655c4
-// name:      SetGroupActionFloatValueByName
-// signature: DWS-native: procedure SetGroupActionFloatValueByName(grhandle: Integer; aaction: Integer; const aname: String; avalue :Float)
-// body_size: 80
-// callers (0): (none)
-// callees (3): FUN_00405400, FUN_0089a60c, SetGroupActionValueByName
-// ====================================================================== //
+// --- SetGroupActionFloatValueByName  @006655c4  body=80  c=0/3 ---
+//   callees: FUN_00405400, FUN_0089a60c, SetGroupActionValueByName
 
 
 /* DWS-native: procedure SetGroupActionFloatValueByName(grhandle: Integer; aaction: Integer; const
@@ -277,14 +236,8 @@ void __stdcall SetGroupActionFloatValueByName(int grhandle,int aaction,char *ana
 }
 
 
-// ====================================================================== //
-// addr:      00665514
-// name:      SetGroupActionIntValueByName
-// signature: DWS-native: procedure SetGroupActionIntValueByName(grhandle: Integer; aaction: Integer; const aname: String; avalue :Integer)
-// body_size: 73
-// callers (0): (none)
-// callees (3): FUN_00405400, FUN_0040c758, SetGroupActionValueByName
-// ====================================================================== //
+// --- SetGroupActionIntValueByName  @00665514  body=73  c=0/3 ---
+//   callees: FUN_00405400, FUN_0040c758, SetGroupActionValueByName
 
 
 /* DWS-native: procedure SetGroupActionIntValueByName(grhandle: Integer; aaction: Integer; const
@@ -312,14 +265,9 @@ void __stdcall SetGroupActionIntValueByName(int grhandle,int aaction,char *aname
 }
 
 
-// ====================================================================== //
-// addr:      006654b0
-// name:      SetGroupActionValueByName
-// signature: DWS-native: procedure SetGroupActionValueByName(grhandle: Integer; aaction: Integer; const aname: String; avalue :String)
-// body_size: 87
-// callers (3): SetGroupActionBoolValueByName, SetGroupActionFloatValueByName, SetGroupActionIntValueByName
-// callees (6): FUN_00405400, FUN_004058b0, FUN_007060d8, FUN_007b519c, FUN_00865458, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupActionValueByName  @006654b0  body=87  c=3/6 ---
+//   callees: FUN_00405400, FUN_004058b0, FUN_007060d8, FUN_007b519c, FUN_00865458, GetDMScriptRoot
+//   callers: SetGroupActionBoolValueByName, SetGroupActionFloatValueByName, SetGroupActionIntValueByName
 
 
 /* DWS-native: procedure SetGroupActionValueByName(grhandle: Integer; aaction: Integer; const aname:

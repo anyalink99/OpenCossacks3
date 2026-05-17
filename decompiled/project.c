@@ -4,34 +4,28 @@
 // =============================================================== //
 //
 // Table of contents:
-//   GetProjectMode                                               @ 006aa3ec  body=52, callers=0
-//   GetProjectModeInt                                            @ 006aa420  body=27, callers=0
-//   GetProjectOptionAsBoolean                                    @ 006ace14  body=67, callers=0
-//   GetProjectOptionAsFloat                                      @ 006ace68  body=84, callers=0
-//   GetProjectOptionAsInteger                                    @ 006acdc0  body=68, callers=0
-//   GetProjectOptionAsString                                     @ 006ada80  body=1790, callers=3
-//   ProjectLoadDecalMaterial                                     @ 006aca88  body=43, callers=0
-//   ProjectLoadLodActor                                          @ 006ac924  body=43, callers=0
-//   ProjectLoadLodActorsAndMaterials                             @ 006ac950  body=295, callers=0
-//   ProjectLoadPFXMaterial                                       @ 006acab4  body=128, callers=0
-//   ProjectSaveOptions                                           @ 006ae450  body=14, callers=0
-//   SetProjectMode                                               @ 006aa43c  body=203, callers=0
-//   SetProjectModeInt                                            @ 006aa528  body=161, callers=0
-//   SetProjectOptionAsBoolean                                    @ 006acd0c  body=70, callers=0
-//   SetProjectOptionAsFloat                                      @ 006acd64  body=75, callers=0
-//   SetProjectOptionAsInteger                                    @ 006accb8  body=68, callers=0
-//   SetProjectOptionAsString                                     @ 006acecc  body=2275, callers=3
+//   GetProjectMode                                               @ 006aa3ec  body=52, c=0/2
+//   GetProjectModeInt                                            @ 006aa420  body=27, c=0/1
+//   GetProjectOptionAsBoolean                                    @ 006ace14  body=67, c=0/3
+//   GetProjectOptionAsFloat                                      @ 006ace68  body=84, c=0/3
+//   GetProjectOptionAsInteger                                    @ 006acdc0  body=68, c=0/3
+//   GetProjectOptionAsString                                     @ 006ada80  body=1790, c=3/20
+//   ProjectLoadDecalMaterial                                     @ 006aca88  body=43, c=0/3
+//   ProjectLoadLodActor                                          @ 006ac924  body=43, c=0/3
+//   ProjectLoadLodActorsAndMaterials                             @ 006ac950  body=295, c=0/13
+//   ProjectLoadPFXMaterial                                       @ 006acab4  body=128, c=0/5
+//   ProjectSaveOptions                                           @ 006ae450  body=14, c=0/2
+//   SetProjectMode                                               @ 006aa43c  body=203, c=0/7
+//   SetProjectModeInt                                            @ 006aa528  body=161, c=0/6
+//   SetProjectOptionAsBoolean                                    @ 006acd0c  body=70, c=0/3
+//   SetProjectOptionAsFloat                                      @ 006acd64  body=75, c=0/3
+//   SetProjectOptionAsInteger                                    @ 006accb8  body=68, c=0/3
+//   SetProjectOptionAsString                                     @ 006acecc  body=2275, c=3/39
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      006aa3ec
-// name:      GetProjectMode
-// signature: DWS-native: function GetProjectMode(): String
-// body_size: 52
-// callers (0): (none)
-// callees (2): FUN_00789b54, GetDMScriptRoot
-// ====================================================================== //
+// --- GetProjectMode  @006aa3ec  body=52  c=0/2 ---
+//   callees: FUN_00789b54, GetDMScriptRoot
 
 
 /* DWS-native: function GetProjectMode(): String */
@@ -57,14 +51,8 @@ char * __stdcall GetProjectMode(void)
 }
 
 
-// ====================================================================== //
-// addr:      006aa420
-// name:      GetProjectModeInt
-// signature: DWS-native: function GetProjectModeInt(): Integer
-// body_size: 27
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- GetProjectModeInt  @006aa420  body=27  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function GetProjectModeInt(): Integer */
@@ -83,14 +71,8 @@ int __stdcall GetProjectModeInt(void)
 }
 
 
-// ====================================================================== //
-// addr:      006ace14
-// name:      GetProjectOptionAsBoolean
-// signature: DWS-native: function GetProjectOptionAsBoolean(const aoption: String):Boolean
-// body_size: 67
-// callers (0): (none)
-// callees (3): FUN_00405400, FUN_0040cb04, GetProjectOptionAsString
-// ====================================================================== //
+// --- GetProjectOptionAsBoolean  @006ace14  body=67  c=0/3 ---
+//   callees: FUN_00405400, FUN_0040cb04, GetProjectOptionAsString
 
 
 /* DWS-native: function GetProjectOptionAsBoolean(const aoption: String):Boolean */
@@ -122,14 +104,8 @@ bool __stdcall GetProjectOptionAsBoolean(char *aoption)
 }
 
 
-// ====================================================================== //
-// addr:      006ace68
-// name:      GetProjectOptionAsFloat
-// signature: DWS-native: function GetProjectOptionAsFloat(const aoption: String):Float
-// body_size: 84
-// callers (0): (none)
-// callees (3): FUN_00405400, FUN_0089a5d4, GetProjectOptionAsString
-// ====================================================================== //
+// --- GetProjectOptionAsFloat  @006ace68  body=84  c=0/3 ---
+//   callees: FUN_00405400, FUN_0089a5d4, GetProjectOptionAsString
 
 
 /* DWS-native: function GetProjectOptionAsFloat(const aoption: String):Float */
@@ -164,14 +140,8 @@ float __stdcall GetProjectOptionAsFloat(char *aoption)
 }
 
 
-// ====================================================================== //
-// addr:      006acdc0
-// name:      GetProjectOptionAsInteger
-// signature: DWS-native: function GetProjectOptionAsInteger(const aoption: String):Integer
-// body_size: 68
-// callers (0): (none)
-// callees (3): FUN_00405400, FUN_0040c9b4, GetProjectOptionAsString
-// ====================================================================== //
+// --- GetProjectOptionAsInteger  @006acdc0  body=68  c=0/3 ---
+//   callees: FUN_00405400, FUN_0040c9b4, GetProjectOptionAsString
 
 
 /* DWS-native: function GetProjectOptionAsInteger(const aoption: String):Integer */
@@ -203,14 +173,9 @@ int __stdcall GetProjectOptionAsInteger(char *aoption)
 }
 
 
-// ====================================================================== //
-// addr:      006ada80
-// name:      GetProjectOptionAsString
-// signature: DWS-native: function GetProjectOptionAsString(const aoption: String):String
-// body_size: 1790
-// callers (3): GetProjectOptionAsBoolean, GetProjectOptionAsFloat, GetProjectOptionAsInteger
-// callees (20): FUN_00405400, FUN_00405454, FUN_0040be30, FUN_0040c758, FUN_0040cbfc, FUN_00515720, FUN_00515770, FUN_0051577c, ... +12 more
-// ====================================================================== //
+// --- GetProjectOptionAsString  @006ada80  body=1790  c=3/20 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_0040be30, FUN_0040c758, FUN_0040cbfc, FUN_00515720, FUN_00515770, FUN_0051577c, ... +12 more
+//   callers: GetProjectOptionAsBoolean, GetProjectOptionAsFloat, GetProjectOptionAsInteger
 
 
 /* DWS-native: function GetProjectOptionAsString(const aoption: String):String */
@@ -576,14 +541,8 @@ char * __stdcall GetProjectOptionAsString(char *aoption)
 }
 
 
-// ====================================================================== //
-// addr:      006aca88
-// name:      ProjectLoadDecalMaterial
-// signature: DWS-native: procedure ProjectLoadDecalMaterial(const libmat: String)
-// body_size: 43
-// callers (0): (none)
-// callees (3): FUN_004f08f8, FUN_00870b20, GetDMScriptRoot
-// ====================================================================== //
+// --- ProjectLoadDecalMaterial  @006aca88  body=43  c=0/3 ---
+//   callees: FUN_004f08f8, FUN_00870b20, GetDMScriptRoot
 
 
 /* DWS-native: procedure ProjectLoadDecalMaterial(const libmat: String) */
@@ -603,14 +562,8 @@ void __stdcall ProjectLoadDecalMaterial(char *libmat)
 }
 
 
-// ====================================================================== //
-// addr:      006ac924
-// name:      ProjectLoadLodActor
-// signature: DWS-native: procedure ProjectLoadLodActor(const lodactorname: String)
-// body_size: 43
-// callers (0): (none)
-// callees (3): FUN_00567a88, FUN_00567e5c, GetDMScriptRoot
-// ====================================================================== //
+// --- ProjectLoadLodActor  @006ac924  body=43  c=0/3 ---
+//   callees: FUN_00567a88, FUN_00567e5c, GetDMScriptRoot
 
 
 /* DWS-native: procedure ProjectLoadLodActor(const lodactorname: String) */
@@ -630,14 +583,8 @@ void __stdcall ProjectLoadLodActor(char *lodactorname)
 }
 
 
-// ====================================================================== //
-// addr:      006ac950
-// name:      ProjectLoadLodActorsAndMaterials
-// signature: DWS-native: procedure ProjectLoadLodActorsAndMaterials(const race, base: String)
-// body_size: 295
-// callers (0): (none)
-// callees (13): FUN_00405400, FUN_004f08f8, FUN_004f20b4, FUN_00572df0, FUN_00573a00, FUN_00573a88, FUN_00573ad8, FUN_00573f58, ... +5 more
-// ====================================================================== //
+// --- ProjectLoadLodActorsAndMaterials  @006ac950  body=295  c=0/13 ---
+//   callees: FUN_00405400, FUN_004f08f8, FUN_004f20b4, FUN_00572df0, FUN_00573a00, FUN_00573a88, FUN_00573ad8, FUN_00573f58, ... +5 more
 
 
 /* DWS-native: procedure ProjectLoadLodActorsAndMaterials(const race, base: String) */
@@ -718,14 +665,8 @@ void __stdcall ProjectLoadLodActorsAndMaterials(char *race,char *base)
 }
 
 
-// ====================================================================== //
-// addr:      006acab4
-// name:      ProjectLoadPFXMaterial
-// signature: DWS-native: procedure ProjectLoadPFXMaterial(const libmat: String)
-// body_size: 128
-// callers (0): (none)
-// callees (5): FUN_004f08f8, FUN_004f0be4, FUN_00870b20, FUN_008712a8, GetDMScriptRoot
-// ====================================================================== //
+// --- ProjectLoadPFXMaterial  @006acab4  body=128  c=0/5 ---
+//   callees: FUN_004f08f8, FUN_004f0be4, FUN_00870b20, FUN_008712a8, GetDMScriptRoot
 
 
 /* DWS-native: procedure ProjectLoadPFXMaterial(const libmat: String) */
@@ -765,14 +706,8 @@ void __stdcall ProjectLoadPFXMaterial(char *libmat)
 }
 
 
-// ====================================================================== //
-// addr:      006ae450
-// name:      ProjectSaveOptions
-// signature: DWS-native: procedure ProjectSaveOptions
-// body_size: 14
-// callers (0): (none)
-// callees (2): FUN_007110d0, GetDMScriptRoot
-// ====================================================================== //
+// --- ProjectSaveOptions  @006ae450  body=14  c=0/2 ---
+//   callees: FUN_007110d0, GetDMScriptRoot
 
 
 /* DWS-native: procedure ProjectSaveOptions */
@@ -788,14 +723,8 @@ void __stdcall ProjectSaveOptions(void)
 }
 
 
-// ====================================================================== //
-// addr:      006aa43c
-// name:      SetProjectMode
-// signature: DWS-native: procedure SetProjectMode(const mode: String)
-// body_size: 203
-// callers (0): (none)
-// callees (7): FUN_0040be30, FUN_007101e4, FUN_007175c0, FUN_007175d0, FUN_00740878, FUN_007907ec, GetDMScriptRoot
-// ====================================================================== //
+// --- SetProjectMode  @006aa43c  body=203  c=0/7 ---
+//   callees: FUN_0040be30, FUN_007101e4, FUN_007175c0, FUN_007175d0, FUN_00740878, FUN_007907ec, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetProjectMode(const mode: String) */
@@ -848,14 +777,8 @@ void __stdcall SetProjectMode(char *mode)
 }
 
 
-// ====================================================================== //
-// addr:      006aa528
-// name:      SetProjectModeInt
-// signature: DWS-native: procedure SetProjectModeInt(const mode: Integer)
-// body_size: 161
-// callers (0): (none)
-// callees (6): FUN_007101e4, FUN_007175c0, FUN_007175d0, FUN_00740878, FUN_007907ec, GetDMScriptRoot
-// ====================================================================== //
+// --- SetProjectModeInt  @006aa528  body=161  c=0/6 ---
+//   callees: FUN_007101e4, FUN_007175c0, FUN_007175d0, FUN_00740878, FUN_007907ec, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetProjectModeInt(const mode: Integer) */
@@ -896,14 +819,8 @@ void __stdcall SetProjectModeInt(int mode)
 }
 
 
-// ====================================================================== //
-// addr:      006acd0c
-// name:      SetProjectOptionAsBoolean
-// signature: DWS-native: function SetProjectOptionAsBoolean(const aoption: String; const avalue: Boolean): Boolean
-// body_size: 70
-// callers (0): (none)
-// callees (3): FUN_00405400, FUN_0040cbfc, SetProjectOptionAsString
-// ====================================================================== //
+// --- SetProjectOptionAsBoolean  @006acd0c  body=70  c=0/3 ---
+//   callees: FUN_00405400, FUN_0040cbfc, SetProjectOptionAsString
 
 
 /* DWS-native: function SetProjectOptionAsBoolean(const aoption: String; const avalue: Boolean):
@@ -936,14 +853,8 @@ bool __stdcall SetProjectOptionAsBoolean(char *aoption,bool avalue)
 }
 
 
-// ====================================================================== //
-// addr:      006acd64
-// name:      SetProjectOptionAsFloat
-// signature: DWS-native: function SetProjectOptionAsFloat(const aoption: String; const avalue: Float): Boolean
-// body_size: 75
-// callers (0): (none)
-// callees (3): FUN_00405400, FUN_0089a60c, SetProjectOptionAsString
-// ====================================================================== //
+// --- SetProjectOptionAsFloat  @006acd64  body=75  c=0/3 ---
+//   callees: FUN_00405400, FUN_0089a60c, SetProjectOptionAsString
 
 
 /* DWS-native: function SetProjectOptionAsFloat(const aoption: String; const avalue: Float): Boolean
@@ -977,14 +888,8 @@ bool __stdcall SetProjectOptionAsFloat(char *aoption,float avalue)
 }
 
 
-// ====================================================================== //
-// addr:      006accb8
-// name:      SetProjectOptionAsInteger
-// signature: DWS-native: function SetProjectOptionAsInteger(const aoption: String; const avalue: Integer): Boolean
-// body_size: 68
-// callers (0): (none)
-// callees (3): FUN_00405400, FUN_0040c758, SetProjectOptionAsString
-// ====================================================================== //
+// --- SetProjectOptionAsInteger  @006accb8  body=68  c=0/3 ---
+//   callees: FUN_00405400, FUN_0040c758, SetProjectOptionAsString
 
 
 /* DWS-native: function SetProjectOptionAsInteger(const aoption: String; const avalue: Integer):
@@ -1017,14 +922,9 @@ bool __stdcall SetProjectOptionAsInteger(char *aoption,int avalue)
 }
 
 
-// ====================================================================== //
-// addr:      006acecc
-// name:      SetProjectOptionAsString
-// signature: DWS-native: function SetProjectOptionAsString(const aoption: String; const avalue: String): Boolean
-// body_size: 2275
-// callers (3): SetProjectOptionAsBoolean, SetProjectOptionAsFloat, SetProjectOptionAsInteger
-// callees (39): FUN_0040be30, FUN_0040c9b4, FUN_0040cb04, FUN_0051572c, FUN_005157a0, FUN_005157e4, FUN_00515828, FUN_0051586c, ... +31 more
-// ====================================================================== //
+// --- SetProjectOptionAsString  @006acecc  body=2275  c=3/39 ---
+//   callees: FUN_0040be30, FUN_0040c9b4, FUN_0040cb04, FUN_0051572c, FUN_005157a0, FUN_005157e4, FUN_00515828, FUN_0051586c, ... +31 more
+//   callers: SetProjectOptionAsBoolean, SetProjectOptionAsFloat, SetProjectOptionAsInteger
 
 
 /* DWS-native: function SetProjectOptionAsString(const aoption: String; const avalue: String):

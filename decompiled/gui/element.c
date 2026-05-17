@@ -4,172 +4,166 @@
 // =============================================================== //
 //
 // Table of contents:
-//   FormatGetGUIElementTextPosData                               @ 0067d4dc  body=257, callers=0
-//   FormatGetGUIElementTextRefData                               @ 0067d61c  body=274, callers=0
-//   FormatGetGUIElementTextTagData                               @ 0067d764  body=278, callers=0
-//   GUIElementAddDelayTimeFree                                   @ 0067db04  body=51, callers=0
-//   GUIElementBringToFront                                       @ 00678670  body=29, callers=0
-//   GUIElementEmulatePress                                       @ 006758ac  body=48, callers=0
-//   GUIElementInternalMouseMove                                  @ 0067ca44  body=92, callers=0
-//   GUIElementIsDelayTimeFree                                    @ 0067db38  body=54, callers=0
-//   GUIElementRemoveDelayTimeFree                                @ 0067db70  body=48, callers=0
-//   GUIElementSendToBack                                         @ 00678690  body=29, callers=0
-//   GetGUIElementAbsScaled                                       @ 00674afc  body=34, callers=0
-//   GetGUIElementAlignPosition                                   @ 00674870  body=52, callers=0
-//   GetGUIElementAllowScroll                                     @ 00678430  body=38, callers=0
-//   GetGUIElementBackgroundTextureOffset                         @ 00678adc  body=113, callers=0
-//   GetGUIElementBlink                                           @ 00674b74  body=33, callers=0
-//   GetGUIElementBlinkMode                                       @ 00674bb8  body=42, callers=0
-//   GetGUIElementBoundingBox                                     @ 00675230  body=90, callers=0
-//   GetGUIElementBoundingLogicBox                                @ 0067528c  body=92, callers=0
-//   GetGUIElementButtonStyle                                     @ 00677ed8  body=80, callers=0
-//   GetGUIElementChecked                                         @ 00677f60  body=55, callers=0
-//   GetGUIElementChildrenByIndex                                 @ 00674200  body=79, callers=0
-//   GetGUIElementChildrenCount                                   @ 006741dc  body=33, callers=0
-//   GetGUIElementColor                                           @ 0067d154  body=91, callers=0
-//   GetGUIElementColorAttention                                  @ 0067cfe4  body=91, callers=0
-//   GetGUIElementColorExtraInfo                                  @ 0067d09c  body=91, callers=0
-//   GetGUIElementColorInfo                                       @ 0067d040  body=91, callers=0
-//   GetGUIElementColorWarning                                    @ 0067d0f8  body=91, callers=0
-//   GetGUIElementCursorByIndex                                   @ 006755e8  body=34, callers=0
-//   GetGUIElementCursorByName                                    @ 00675568  body=105, callers=0
-//   GetGUIElementEditMultiLineMode                               @ 00676750  body=55, callers=0
-//   GetGUIElementEnabled                                         @ 006775f4  body=68, callers=0
-//   GetGUIElementFadeStarted                                     @ 00678728  body=55, callers=0
-//   GetGUIElementFocusedByHandle                                 @ 0067889c  body=33, callers=0
-//   GetGUIElementFont                                            @ 006758dc  body=80, callers=0
-//   GetGUIElementFontHeight                                      @ 006777e0  body=106, callers=0
-//   GetGUIElementFontTextFormatRect                              @ 0067cb20  body=161, callers=0
-//   GetGUIElementFontTextRect                                    @ 00677638  body=161, callers=0
-//   GetGUIElementFontWideTextFormatRect                          @ 0067cbc4  body=243, callers=0
-//   GetGUIElementFontWideTextRect                                @ 006776dc  body=243, callers=0
-//   GetGUIElementHAlign                                          @ 0067465c  body=63, callers=0
-//   GetGUIElementHScroll                                         @ 006783d0  body=56, callers=0
-//   GetGUIElementHeight                                          @ 00674f9c  body=34, callers=0
-//   GetGUIElementHint                                            @ 00676b5c  body=89, callers=0
-//   GetGUIElementHoverEnabled                                    @ 00677e64  body=55, callers=0
-//   GetGUIElementIndexByNameParent                               @ 006743ac  body=42, callers=0
-//   GetGUIElementInstanced                                       @ 00674ab4  body=34, callers=0
-//   GetGUIElementLogicHeight                                     @ 0067502c  body=34, callers=0
-//   GetGUIElementLogicWidth                                      @ 00675008  body=34, callers=0
-//   GetGUIElementMaterial                                        @ 00677138  body=76, callers=0
-//   GetGUIElementNameByIndex                                     @ 00674400  body=63, callers=0
-//   GetGUIElementParentByIndex                                   @ 006741bc  body=31, callers=0
-//   GetGUIElementPositionX                                       @ 00674440  body=34, callers=0
-//   GetGUIElementPositionY                                       @ 00674464  body=34, callers=0
-//   GetGUIElementPressState                                      @ 00675880  body=43, callers=0
-//   GetGUIElementScale                                           @ 0067452c  body=64, callers=0
-//   GetGUIElementScaleX                                          @ 0067456c  body=47, callers=0
-//   GetGUIElementScaleY                                          @ 0067459c  body=47, callers=0
-//   GetGUIElementScrollButtonIndex                               @ 0067856c  body=138, callers=0
-//   GetGUIElementStateHoverMaterial                              @ 0067721c  body=80, callers=0
-//   GetGUIElementStateNormalMaterial                             @ 006771cc  body=80, callers=0
-//   GetGUIElementStringTag                                       @ 00676b1c  body=63, callers=0
-//   GetGUIElementTag                                             @ 00676ad0  body=31, callers=0
-//   GetGUIElementText                                            @ 00675a18  body=67, callers=0
-//   GetGUIElementTextAlign                                       @ 0067478c  body=210, callers=0
-//   GetGUIElementTextFormatted                                   @ 0067d1e8  body=55, callers=0
-//   GetGUIElementTextRect                                        @ 00675b00  body=68, callers=0
-//   GetGUIElementTileScales                                      @ 0067532c  body=69, callers=0
-//   GetGUIElementTopIndexByName                                  @ 006743d8  body=40, callers=0
-//   GetGUIElementUnderMouse                                      @ 00678828  body=19, callers=0
-//   GetGUIElementUseUserColor                                    @ 00675d24  body=55, callers=0
-//   GetGUIElementUserBlend                                       @ 00675cb8  body=51, callers=0
-//   GetGUIElementUserColor                                       @ 00675db4  body=91, callers=0
-//   GetGUIElementVAlign                                          @ 0067461c  body=63, callers=0
-//   GetGUIElementVScroll                                         @ 00678398  body=56, callers=0
-//   GetGUIElementVisible                                         @ 00674a74  body=31, callers=0
-//   GetGUIElementWideText                                        @ 00675aa0  body=95, callers=0
-//   GetGUIElementWideTextRect                                    @ 00675b44  body=142, callers=0
-//   GetGUIElementWidth                                           @ 00674f78  body=34, callers=0
-//   GetGUIElementZOrder                                          @ 00678544  body=39, callers=0
-//   SetGUIElementAbsScaled                                       @ 00674b20  body=33, callers=0
-//   SetGUIElementAlign                                           @ 006746f4  body=56, callers=0
-//   SetGUIElementAllPositionRect                                 @ 006751d0  body=96, callers=0
-//   SetGUIElementAllRect                                         @ 006750fc  body=78, callers=0
-//   SetGUIElementAllowScroll                                     @ 00678408  body=37, callers=0
-//   SetGUIElementBackgroundCornerOffset                          @ 00678a28  body=54, callers=0
-//   SetGUIElementBackgroundMaterial                              @ 00678914  body=181, callers=0
-//   SetGUIElementBackgroundSideOffset                            @ 006789f0  body=54, callers=0
-//   SetGUIElementBackgroundTextureOffset                         @ 00678a60  body=122, callers=0
-//   SetGUIElementBlink                                           @ 00674b44  body=48, callers=0
-//   SetGUIElementBlinkColor                                      @ 00675c3c  body=87, callers=0
-//   SetGUIElementBlinkMode                                       @ 00674b98  body=32, callers=0
-//   SetGUIElementButtonStyle                                     @ 00677e9c  body=59, callers=0
-//   SetGUIElementChecked                                         @ 00677f28  body=54, callers=0
-//   SetGUIElementColor                                           @ 00675be4  body=87, callers=0
-//   SetGUIElementColorAttention                                  @ 0067ce84  body=87, callers=0
-//   SetGUIElementColorExtraInfo                                  @ 0067cf34  body=87, callers=0
-//   SetGUIElementColorInfo                                       @ 0067cedc  body=87, callers=0
-//   SetGUIElementColorWarning                                    @ 0067cf8c  body=87, callers=0
-//   SetGUIElementCurrentProperty                                 @ 00677c34  body=154, callers=0
-//   SetGUIElementCursorByIndex                                   @ 00675544  body=33, callers=0
-//   SetGUIElementCursorByName                                    @ 006754e0  body=98, callers=0
-//   SetGUIElementEditChar                                        @ 0067665c  body=112, callers=0
-//   SetGUIElementEditFilter                                      @ 006766dc  body=59, callers=0
-//   SetGUIElementEditMultiLineMode                               @ 00676718  body=54, callers=0
-//   SetGUIElementEnabled                                         @ 006775ac  body=69, callers=0
-//   SetGUIElementFadeAutoDestroy                                 @ 00676030  body=54, callers=0
-//   SetGUIElementFadeCount                                       @ 00675f94  body=54, callers=0
-//   SetGUIElementFadeInEnabled                                   @ 00675e80  body=96, callers=0
-//   SetGUIElementFadeOutEnabled                                  @ 00675ee4  body=96, callers=0
-//   SetGUIElementFadeRecursiveEnabled                            @ 00675f48  body=73, callers=0
-//   SetGUIElementFadeStart                                       @ 00676068  body=55, callers=0
-//   SetGUIElementFadingTimes                                     @ 00675e10  body=105, callers=0
-//   SetGUIElementFocusedHandle                                   @ 0067885c  body=54, callers=0
-//   SetGUIElementFont                                            @ 0067592c  body=193, callers=0
-//   SetGUIElementFontHeight                                      @ 0067784c  body=105, callers=0
-//   SetGUIElementFreezeEnabled                                   @ 00675fcc  body=96, callers=0
-//   SetGUIElementHAlign                                          @ 006746c8  body=42, callers=0
-//   SetGUIElementHeight                                          @ 00674fe4  body=33, callers=0
-//   SetGUIElementHint                                            @ 00676bc0  body=42, callers=0
-//   SetGUIElementHoverEnabled                                    @ 00677bfc  body=54, callers=0
-//   SetGUIElementInstanced                                       @ 00674ad8  body=33, callers=0
-//   SetGUIElementLogicHeight                                     @ 00675074  body=35, callers=0
-//   SetGUIElementLogicPositionRect                               @ 00675188  body=72, callers=0
-//   SetGUIElementLogicRect                                       @ 006750c4  body=54, callers=0
-//   SetGUIElementLogicWidth                                      @ 00675050  body=35, callers=0
-//   SetGUIElementMaterial                                        @ 006770fc  body=58, callers=0
-//   SetGUIElementMaterialOffset                                  @ 0067726c  body=65, callers=0
-//   SetGUIElementMaxTextLength                                   @ 00676788  body=55, callers=0
-//   SetGUIElementName                                            @ 006784c8  body=42, callers=0
-//   SetGUIElementPosition                                        @ 006744d0  body=42, callers=0
-//   SetGUIElementPositionRect                                    @ 0067514c  body=60, callers=0
-//   SetGUIElementPositionX                                       @ 00674488  body=33, callers=0
-//   SetGUIElementPositionY                                       @ 006744ac  body=33, callers=0
-//   SetGUIElementPressState                                      @ 00675854  body=43, callers=0
-//   SetGUIElementRect                                            @ 00675098  body=42, callers=0
-//   SetGUIElementScale                                           @ 006744fc  body=48, callers=0
-//   SetGUIElementScaleX                                          @ 006745cc  body=37, callers=0
-//   SetGUIElementScaleY                                          @ 006745f4  body=40, callers=0
-//   SetGUIElementSelStart                                        @ 00676624  body=55, callers=0
-//   SetGUIElementStateMaterial                                   @ 00677184  body=69, callers=0
-//   SetGUIElementStringTag                                       @ 00676af0  body=42, callers=0
-//   SetGUIElementTag                                             @ 00676ab0  body=30, callers=0
-//   SetGUIElementText                                            @ 006759f0  body=39, callers=0
-//   SetGUIElementTextAlign                                       @ 0067472c  body=95, callers=0
-//   SetGUIElementTextFormatted                                   @ 0067d1b0  body=54, callers=0
-//   SetGUIElementTileScales                                      @ 006752e8  body=65, callers=0
-//   SetGUIElementUseUserColor                                    @ 00675cec  body=54, callers=0
-//   SetGUIElementUserBlend                                       @ 00675c94  body=36, callers=0
-//   SetGUIElementUserColor                                       @ 00675d5c  body=87, callers=0
-//   SetGUIElementVAlign                                          @ 0067469c  body=42, callers=0
-//   SetGUIElementVisible                                         @ 00674a94  body=32, callers=0
-//   SetGUIElementVisibleProperties                               @ 00677d14  body=242, callers=0
-//   SetGUIElementWideText                                        @ 00675a5c  body=66, callers=0
-//   SetGUIElementWidth                                           @ 00674fc0  body=33, callers=0
-//   SetGUIElementZOrder                                          @ 006784f4  body=80, callers=0
+//   FormatGetGUIElementTextPosData                               @ 0067d4dc  body=257, c=0/9
+//   FormatGetGUIElementTextRefData                               @ 0067d61c  body=274, c=0/9
+//   FormatGetGUIElementTextTagData                               @ 0067d764  body=278, c=0/9
+//   GUIElementAddDelayTimeFree                                   @ 0067db04  body=51, c=0/4
+//   GUIElementBringToFront                                       @ 00678670  body=29, c=0/3
+//   GUIElementEmulatePress                                       @ 006758ac  body=48, c=0/4
+//   GUIElementInternalMouseMove                                  @ 0067ca44  body=92, c=0/3
+//   GUIElementIsDelayTimeFree                                    @ 0067db38  body=54, c=0/4
+//   GUIElementRemoveDelayTimeFree                                @ 0067db70  body=48, c=0/4
+//   GUIElementSendToBack                                         @ 00678690  body=29, c=0/3
+//   GetGUIElementAbsScaled                                       @ 00674afc  body=34, c=0/2
+//   GetGUIElementAlignPosition                                   @ 00674870  body=52, c=0/4
+//   GetGUIElementAllowScroll                                     @ 00678430  body=38, c=0/2
+//   GetGUIElementBackgroundTextureOffset                         @ 00678adc  body=113, c=0/3
+//   GetGUIElementBlink                                           @ 00674b74  body=33, c=0/3
+//   GetGUIElementBlinkMode                                       @ 00674bb8  body=42, c=0/3
+//   GetGUIElementBoundingBox                                     @ 00675230  body=90, c=0/4
+//   GetGUIElementBoundingLogicBox                                @ 0067528c  body=92, c=0/4
+//   GetGUIElementButtonStyle                                     @ 00677ed8  body=80, c=0/5
+//   GetGUIElementChecked                                         @ 00677f60  body=55, c=0/3
+//   GetGUIElementChildrenByIndex                                 @ 00674200  body=79, c=0/4
+//   GetGUIElementChildrenCount                                   @ 006741dc  body=33, c=0/3
+//   GetGUIElementColor                                           @ 0067d154  body=91, c=0/3
+//   GetGUIElementColorAttention                                  @ 0067cfe4  body=91, c=0/3
+//   GetGUIElementColorExtraInfo                                  @ 0067d09c  body=91, c=0/3
+//   GetGUIElementColorInfo                                       @ 0067d040  body=91, c=0/3
+//   GetGUIElementColorWarning                                    @ 0067d0f8  body=91, c=0/3
+//   GetGUIElementCursorByIndex                                   @ 006755e8  body=34, c=0/2
+//   GetGUIElementCursorByName                                    @ 00675568  body=105, c=0/4
+//   GetGUIElementEditMultiLineMode                               @ 00676750  body=55, c=0/3
+//   GetGUIElementEnabled                                         @ 006775f4  body=68, c=0/3
+//   GetGUIElementFadeStarted                                     @ 00678728  body=55, c=0/3
+//   GetGUIElementFocusedByHandle                                 @ 0067889c  body=33, c=0/3
+//   GetGUIElementFont                                            @ 006758dc  body=80, c=0/4
+//   GetGUIElementFontHeight                                      @ 006777e0  body=106, c=0/6
+//   GetGUIElementFontTextFormatRect                              @ 0067cb20  body=161, c=0/8
+//   GetGUIElementFontTextRect                                    @ 00677638  body=161, c=0/8
+//   GetGUIElementFontWideTextFormatRect                          @ 0067cbc4  body=243, c=0/11
+//   GetGUIElementFontWideTextRect                                @ 006776dc  body=243, c=0/11
+//   GetGUIElementHAlign                                          @ 0067465c  body=63, c=0/4
+//   GetGUIElementHScroll                                         @ 006783d0  body=56, c=0/4
+//   GetGUIElementHeight                                          @ 00674f9c  body=34, c=0/2
+//   GetGUIElementHint                                            @ 00676b5c  body=89, c=0/3
+//   GetGUIElementHoverEnabled                                    @ 00677e64  body=55, c=0/3
+//   GetGUIElementIndexByNameParent                               @ 006743ac  body=42, c=0/3
+//   GetGUIElementInstanced                                       @ 00674ab4  body=34, c=0/2
+//   GetGUIElementLogicHeight                                     @ 0067502c  body=34, c=0/2
+//   GetGUIElementLogicWidth                                      @ 00675008  body=34, c=0/2
+//   GetGUIElementMaterial                                        @ 00677138  body=76, c=0/5
+//   GetGUIElementNameByIndex                                     @ 00674400  body=63, c=0/3
+//   GetGUIElementParentByIndex                                   @ 006741bc  body=31, c=0/2
+//   GetGUIElementPositionX                                       @ 00674440  body=34, c=0/2
+//   GetGUIElementPositionY                                       @ 00674464  body=34, c=0/2
+//   GetGUIElementPressState                                      @ 00675880  body=43, c=0/4
+//   GetGUIElementScale                                           @ 0067452c  body=64, c=0/2
+//   GetGUIElementScaleX                                          @ 0067456c  body=47, c=0/2
+//   GetGUIElementScaleY                                          @ 0067459c  body=47, c=0/2
+//   GetGUIElementScrollButtonIndex                               @ 0067856c  body=138, c=0/3
+//   GetGUIElementStateHoverMaterial                              @ 0067721c  body=80, c=0/4
+//   GetGUIElementStateNormalMaterial                             @ 006771cc  body=80, c=0/4
+//   GetGUIElementStringTag                                       @ 00676b1c  body=63, c=0/3
+//   GetGUIElementTag                                             @ 00676ad0  body=31, c=0/2
+//   GetGUIElementText                                            @ 00675a18  body=67, c=0/3
+//   GetGUIElementTextAlign                                       @ 0067478c  body=210, c=0/7
+//   GetGUIElementTextFormatted                                   @ 0067d1e8  body=55, c=0/3
+//   GetGUIElementTextRect                                        @ 00675b00  body=68, c=0/2
+//   GetGUIElementTileScales                                      @ 0067532c  body=69, c=0/3
+//   GetGUIElementTopIndexByName                                  @ 006743d8  body=40, c=0/3
+//   GetGUIElementUnderMouse                                      @ 00678828  body=19, c=0/3
+//   GetGUIElementUseUserColor                                    @ 00675d24  body=55, c=0/3
+//   GetGUIElementUserBlend                                       @ 00675cb8  body=51, c=0/2
+//   GetGUIElementUserColor                                       @ 00675db4  body=91, c=0/3
+//   GetGUIElementVAlign                                          @ 0067461c  body=63, c=0/4
+//   GetGUIElementVScroll                                         @ 00678398  body=56, c=0/3
+//   GetGUIElementVisible                                         @ 00674a74  body=31, c=0/2
+//   GetGUIElementWideText                                        @ 00675aa0  body=95, c=0/5
+//   GetGUIElementWideTextRect                                    @ 00675b44  body=142, c=0/5
+//   GetGUIElementWidth                                           @ 00674f78  body=34, c=0/2
+//   GetGUIElementZOrder                                          @ 00678544  body=39, c=0/3
+//   SetGUIElementAbsScaled                                       @ 00674b20  body=33, c=0/2
+//   SetGUIElementAlign                                           @ 006746f4  body=56, c=0/4
+//   SetGUIElementAllPositionRect                                 @ 006751d0  body=96, c=0/2
+//   SetGUIElementAllRect                                         @ 006750fc  body=78, c=0/2
+//   SetGUIElementAllowScroll                                     @ 00678408  body=37, c=0/2
+//   SetGUIElementBackgroundCornerOffset                          @ 00678a28  body=54, c=0/3
+//   SetGUIElementBackgroundMaterial                              @ 00678914  body=181, c=0/12
+//   SetGUIElementBackgroundSideOffset                            @ 006789f0  body=54, c=0/3
+//   SetGUIElementBackgroundTextureOffset                         @ 00678a60  body=122, c=0/4
+//   SetGUIElementBlink                                           @ 00674b44  body=48, c=0/4
+//   SetGUIElementBlinkColor                                      @ 00675c3c  body=87, c=0/4
+//   SetGUIElementBlinkMode                                       @ 00674b98  body=32, c=0/3
+//   SetGUIElementButtonStyle                                     @ 00677e9c  body=59, c=0/4
+//   SetGUIElementChecked                                         @ 00677f28  body=54, c=0/3
+//   SetGUIElementColor                                           @ 00675be4  body=87, c=0/4
+//   SetGUIElementColorAttention                                  @ 0067ce84  body=87, c=0/4
+//   SetGUIElementColorExtraInfo                                  @ 0067cf34  body=87, c=0/4
+//   SetGUIElementColorInfo                                       @ 0067cedc  body=87, c=0/4
+//   SetGUIElementColorWarning                                    @ 0067cf8c  body=87, c=0/4
+//   SetGUIElementCurrentProperty                                 @ 00677c34  body=154, c=0/5
+//   SetGUIElementCursorByIndex                                   @ 00675544  body=33, c=0/2
+//   SetGUIElementCursorByName                                    @ 006754e0  body=98, c=0/4
+//   SetGUIElementEditChar                                        @ 0067665c  body=112, c=0/6
+//   SetGUIElementEditFilter                                      @ 006766dc  body=59, c=0/4
+//   SetGUIElementEditMultiLineMode                               @ 00676718  body=54, c=0/3
+//   SetGUIElementEnabled                                         @ 006775ac  body=69, c=0/3
+//   SetGUIElementFadeAutoDestroy                                 @ 00676030  body=54, c=0/3
+//   SetGUIElementFadeCount                                       @ 00675f94  body=54, c=0/3
+//   SetGUIElementFadeInEnabled                                   @ 00675e80  body=96, c=0/3
+//   SetGUIElementFadeOutEnabled                                  @ 00675ee4  body=96, c=0/3
+//   SetGUIElementFadeRecursiveEnabled                            @ 00675f48  body=73, c=0/3
+//   SetGUIElementFadeStart                                       @ 00676068  body=55, c=0/4
+//   SetGUIElementFadingTimes                                     @ 00675e10  body=105, c=0/3
+//   SetGUIElementFocusedHandle                                   @ 0067885c  body=54, c=0/4
+//   SetGUIElementFont                                            @ 0067592c  body=193, c=0/8
+//   SetGUIElementFontHeight                                      @ 0067784c  body=105, c=0/6
+//   SetGUIElementFreezeEnabled                                   @ 00675fcc  body=96, c=0/3
+//   SetGUIElementHAlign                                          @ 006746c8  body=42, c=0/3
+//   SetGUIElementHeight                                          @ 00674fe4  body=33, c=0/2
+//   SetGUIElementHint                                            @ 00676bc0  body=42, c=0/3
+//   SetGUIElementHoverEnabled                                    @ 00677bfc  body=54, c=0/3
+//   SetGUIElementInstanced                                       @ 00674ad8  body=33, c=0/2
+//   SetGUIElementLogicHeight                                     @ 00675074  body=35, c=0/2
+//   SetGUIElementLogicPositionRect                               @ 00675188  body=72, c=0/2
+//   SetGUIElementLogicRect                                       @ 006750c4  body=54, c=0/2
+//   SetGUIElementLogicWidth                                      @ 00675050  body=35, c=0/2
+//   SetGUIElementMaterial                                        @ 006770fc  body=58, c=0/3
+//   SetGUIElementMaterialOffset                                  @ 0067726c  body=65, c=0/3
+//   SetGUIElementMaxTextLength                                   @ 00676788  body=55, c=0/4
+//   SetGUIElementName                                            @ 006784c8  body=42, c=0/3
+//   SetGUIElementPosition                                        @ 006744d0  body=42, c=0/2
+//   SetGUIElementPositionRect                                    @ 0067514c  body=60, c=0/2
+//   SetGUIElementPositionX                                       @ 00674488  body=33, c=0/2
+//   SetGUIElementPositionY                                       @ 006744ac  body=33, c=0/2
+//   SetGUIElementPressState                                      @ 00675854  body=43, c=0/4
+//   SetGUIElementRect                                            @ 00675098  body=42, c=0/2
+//   SetGUIElementScale                                           @ 006744fc  body=48, c=0/3
+//   SetGUIElementScaleX                                          @ 006745cc  body=37, c=0/3
+//   SetGUIElementScaleY                                          @ 006745f4  body=40, c=0/3
+//   SetGUIElementSelStart                                        @ 00676624  body=55, c=0/4
+//   SetGUIElementStateMaterial                                   @ 00677184  body=69, c=0/5
+//   SetGUIElementStringTag                                       @ 00676af0  body=42, c=0/3
+//   SetGUIElementTag                                             @ 00676ab0  body=30, c=0/2
+//   SetGUIElementText                                            @ 006759f0  body=39, c=0/2
+//   SetGUIElementTextAlign                                       @ 0067472c  body=95, c=0/5
+//   SetGUIElementTextFormatted                                   @ 0067d1b0  body=54, c=0/3
+//   SetGUIElementTileScales                                      @ 006752e8  body=65, c=0/3
+//   SetGUIElementUseUserColor                                    @ 00675cec  body=54, c=0/3
+//   SetGUIElementUserBlend                                       @ 00675c94  body=36, c=0/3
+//   SetGUIElementUserColor                                       @ 00675d5c  body=87, c=0/4
+//   SetGUIElementVAlign                                          @ 0067469c  body=42, c=0/3
+//   SetGUIElementVisible                                         @ 00674a94  body=32, c=0/2
+//   SetGUIElementVisibleProperties                               @ 00677d14  body=242, c=0/6
+//   SetGUIElementWideText                                        @ 00675a5c  body=66, c=0/3
+//   SetGUIElementWidth                                           @ 00674fc0  body=33, c=0/2
+//   SetGUIElementZOrder                                          @ 006784f4  body=80, c=0/3
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      0067d4dc
-// name:      FormatGetGUIElementTextPosData
-// signature: DWS-native: procedure FormatGetGUIElementTextPosData(index, pos: Integer; var x, y: Integer; var style: String; var r, g, b, a: Float)
-// body_size: 257
-// callers (0): (none)
-// callees (9): FUN_0040470c, FUN_00405400, FUN_00405454, FUN_0053b524, FUN_0053d040, FUN_007061c8, FUN_0086ac1c, FUN_0086ac38, ... +1 more
-// ====================================================================== //
+// --- FormatGetGUIElementTextPosData  @0067d4dc  body=257  c=0/9 ---
+//   callees: FUN_0040470c, FUN_00405400, FUN_00405454, FUN_0053b524, FUN_0053d040, FUN_007061c8, FUN_0086ac1c, FUN_0086ac38, ... +1 more
 
 
 /* DWS-native: procedure FormatGetGUIElementTextPosData(index, pos: Integer; var x, y: Integer; var
@@ -239,14 +233,8 @@ FormatGetGUIElementTextPosData
 }
 
 
-// ====================================================================== //
-// addr:      0067d61c
-// name:      FormatGetGUIElementTextRefData
-// signature: DWS-native: function FormatGetGUIElementTextRefData(index, refind: Integer; var refpos: Integer; var refarg, refval: String; var x, y: Integer; var style: String; var r, g, b, a: Float): Boolean
-// body_size: 274
-// callers (0): (none)
-// callees (9): FUN_0040470c, FUN_00405400, FUN_00405454, FUN_0053b7d8, FUN_0053d040, FUN_007061c8, FUN_0086ac1c, FUN_0086ac38, ... +1 more
-// ====================================================================== //
+// --- FormatGetGUIElementTextRefData  @0067d61c  body=274  c=0/9 ---
+//   callees: FUN_0040470c, FUN_00405400, FUN_00405454, FUN_0053b7d8, FUN_0053d040, FUN_007061c8, FUN_0086ac1c, FUN_0086ac38, ... +1 more
 
 
 /* DWS-native: function FormatGetGUIElementTextRefData(index, refind: Integer; var refpos: Integer;
@@ -315,14 +303,8 @@ FormatGetGUIElementTextRefData
 }
 
 
-// ====================================================================== //
-// addr:      0067d764
-// name:      FormatGetGUIElementTextTagData
-// signature: DWS-native: function FormatGetGUIElementTextTagData(index, tagind: Integer; var tag: String; var tagpos, taglen: Integer; var tagarg: String; var x, y: Integer; var style: String; var r, g, b, a: Float): Boolean
-// body_size: 278
-// callers (0): (none)
-// callees (9): FUN_0040470c, FUN_00405400, FUN_00405454, FUN_0053ba0c, FUN_0053d040, FUN_007061c8, FUN_0086ac1c, FUN_0086ac38, ... +1 more
-// ====================================================================== //
+// --- FormatGetGUIElementTextTagData  @0067d764  body=278  c=0/9 ---
+//   callees: FUN_0040470c, FUN_00405400, FUN_00405454, FUN_0053ba0c, FUN_0053d040, FUN_007061c8, FUN_0086ac1c, FUN_0086ac38, ... +1 more
 
 
 /* DWS-native: function FormatGetGUIElementTextTagData(index, tagind: Integer; var tag: String; var
@@ -391,14 +373,8 @@ FormatGetGUIElementTextTagData
 }
 
 
-// ====================================================================== //
-// addr:      0067db04
-// name:      GUIElementAddDelayTimeFree
-// signature: DWS-native: procedure GUIElementAddDelayTimeFree(index: Integer; time: Float)
-// body_size: 51
-// callers (0): (none)
-// callees (4): FUN_007061c8, FUN_00710248, FUN_00770c04, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIElementAddDelayTimeFree  @0067db04  body=51  c=0/4 ---
+//   callees: FUN_007061c8, FUN_00710248, FUN_00770c04, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIElementAddDelayTimeFree(index: Integer; time: Float) */
@@ -422,14 +398,8 @@ void __stdcall GUIElementAddDelayTimeFree(int index,float time)
 }
 
 
-// ====================================================================== //
-// addr:      00678670
-// name:      GUIElementBringToFront
-// signature: DWS-native: procedure GUIElementBringToFront(index: Integer)
-// body_size: 29
-// callers (0): (none)
-// callees (3): FUN_007061c8, FUN_00869cd4, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIElementBringToFront  @00678670  body=29  c=0/3 ---
+//   callees: FUN_007061c8, FUN_00869cd4, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIElementBringToFront(index: Integer) */
@@ -449,14 +419,8 @@ void __stdcall GUIElementBringToFront(int index)
 }
 
 
-// ====================================================================== //
-// addr:      006758ac
-// name:      GUIElementEmulatePress
-// signature: DWS-native: procedure GUIElementEmulatePress(index: Integer)
-// body_size: 48
-// callers (0): (none)
-// callees (4): FUN_007061c8, FUN_00710248, FUN_0076dacc, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIElementEmulatePress  @006758ac  body=48  c=0/4 ---
+//   callees: FUN_007061c8, FUN_00710248, FUN_0076dacc, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIElementEmulatePress(index: Integer) */
@@ -479,14 +443,8 @@ void __stdcall GUIElementEmulatePress(int index)
 }
 
 
-// ====================================================================== //
-// addr:      0067ca44
-// name:      GUIElementInternalMouseMove
-// signature: DWS-native: procedure GUIElementInternalMouseMove(index: Integer)
-// body_size: 92
-// callers (0): (none)
-// callees (3): FUN_007061c8, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIElementInternalMouseMove  @0067ca44  body=92  c=0/3 ---
+//   callees: FUN_007061c8, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIElementInternalMouseMove(index: Integer) */
@@ -515,14 +473,8 @@ void __stdcall GUIElementInternalMouseMove(int index)
 }
 
 
-// ====================================================================== //
-// addr:      0067db38
-// name:      GUIElementIsDelayTimeFree
-// signature: DWS-native: function GUIElementIsDelayTimeFree(index: Integer): Boolean
-// body_size: 54
-// callers (0): (none)
-// callees (4): FUN_007061c8, FUN_00710248, FUN_00770cb4, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIElementIsDelayTimeFree  @0067db38  body=54  c=0/4 ---
+//   callees: FUN_007061c8, FUN_00710248, FUN_00770cb4, GetDMScriptRoot
 
 
 /* DWS-native: function GUIElementIsDelayTimeFree(index: Integer): Boolean */
@@ -546,14 +498,8 @@ bool __stdcall GUIElementIsDelayTimeFree(int index)
 }
 
 
-// ====================================================================== //
-// addr:      0067db70
-// name:      GUIElementRemoveDelayTimeFree
-// signature: DWS-native: procedure GUIElementRemoveDelayTimeFree(index: Integer)
-// body_size: 48
-// callers (0): (none)
-// callees (4): FUN_007061c8, FUN_00710248, FUN_00770d00, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIElementRemoveDelayTimeFree  @0067db70  body=48  c=0/4 ---
+//   callees: FUN_007061c8, FUN_00710248, FUN_00770d00, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIElementRemoveDelayTimeFree(index: Integer) */
@@ -576,14 +522,8 @@ void __stdcall GUIElementRemoveDelayTimeFree(int index)
 }
 
 
-// ====================================================================== //
-// addr:      00678690
-// name:      GUIElementSendToBack
-// signature: DWS-native: procedure GUIElementSendToBack(index: Integer)
-// body_size: 29
-// callers (0): (none)
-// callees (3): FUN_007061c8, FUN_00869cf8, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIElementSendToBack  @00678690  body=29  c=0/3 ---
+//   callees: FUN_007061c8, FUN_00869cf8, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIElementSendToBack(index: Integer) */
@@ -603,14 +543,8 @@ void __stdcall GUIElementSendToBack(int index)
 }
 
 
-// ====================================================================== //
-// addr:      00674afc
-// name:      GetGUIElementAbsScaled
-// signature: DWS-native: function GetGUIElementAbsScaled(index: Integer): Boolean
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementAbsScaled  @00674afc  body=34  c=0/2 ---
+//   callees: FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIElementAbsScaled(index: Integer): Boolean */
@@ -634,14 +568,8 @@ bool __stdcall GetGUIElementAbsScaled(int index)
 }
 
 
-// ====================================================================== //
-// addr:      00674870
-// name:      GetGUIElementAlignPosition
-// signature: DWS-native: procedure GetGUIElementAlignPosition(index: Integer; var x: Integer; var y: Integer)
-// body_size: 52
-// callers (0): (none)
-// callees (4): FUN_007061c8, FUN_00868138, FUN_0086835c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementAlignPosition  @00674870  body=52  c=0/4 ---
+//   callees: FUN_007061c8, FUN_00868138, FUN_0086835c, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetGUIElementAlignPosition(index: Integer; var x: Integer; var y: Integer)
@@ -666,14 +594,8 @@ void __stdcall GetGUIElementAlignPosition(int index,int *x,int *y)
 }
 
 
-// ====================================================================== //
-// addr:      00678430
-// name:      GetGUIElementAllowScroll
-// signature: DWS-native: function GetGUIElementAllowScroll(index: Integer): Boolean
-// body_size: 38
-// callers (0): (none)
-// callees (2): FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementAllowScroll  @00678430  body=38  c=0/2 ---
+//   callees: FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIElementAllowScroll(index: Integer): Boolean */
@@ -697,14 +619,8 @@ bool __stdcall GetGUIElementAllowScroll(int index)
 }
 
 
-// ====================================================================== //
-// addr:      00678adc
-// name:      GetGUIElementBackgroundTextureOffset
-// signature: DWS-native: procedure GetGUIElementBackgroundTextureOffset(aindex: Integer; var left, right, top, bottom, tilex, tiley: Float)
-// body_size: 113
-// callers (0): (none)
-// callees (3): FUN_0040470c, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementBackgroundTextureOffset  @00678adc  body=113  c=0/3 ---
+//   callees: FUN_0040470c, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetGUIElementBackgroundTextureOffset(aindex: Integer; var left, right, top,
@@ -736,14 +652,8 @@ GetGUIElementBackgroundTextureOffset
 }
 
 
-// ====================================================================== //
-// addr:      00674b74
-// name:      GetGUIElementBlink
-// signature: DWS-native: function GetGUIElementBlink(index: Integer): Boolean
-// body_size: 33
-// callers (0): (none)
-// callees (3): FUN_007061c8, FUN_0086914c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementBlink  @00674b74  body=33  c=0/3 ---
+//   callees: FUN_007061c8, FUN_0086914c, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIElementBlink(index: Integer): Boolean */
@@ -767,14 +677,8 @@ bool __stdcall GetGUIElementBlink(int index)
 }
 
 
-// ====================================================================== //
-// addr:      00674bb8
-// name:      GetGUIElementBlinkMode
-// signature: DWS-native: function GetGUIElementBlinkMode(index: Integer): Integer
-// body_size: 42
-// callers (0): (none)
-// callees (3): FUN_007061c8, FUN_008687a4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementBlinkMode  @00674bb8  body=42  c=0/3 ---
+//   callees: FUN_007061c8, FUN_008687a4, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIElementBlinkMode(index: Integer): Integer */
@@ -799,14 +703,8 @@ int __stdcall GetGUIElementBlinkMode(int index)
 }
 
 
-// ====================================================================== //
-// addr:      00675230
-// name:      GetGUIElementBoundingBox
-// signature: DWS-native: procedure GetGUIElementBoundingBox(index: Integer; var x: Integer; var y: Integer; var width: Integer; var height: Integer)
-// body_size: 90
-// callers (0): (none)
-// callees (4): FUN_004236a8, FUN_007061c8, FUN_0086973c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementBoundingBox  @00675230  body=90  c=0/4 ---
+//   callees: FUN_004236a8, FUN_007061c8, FUN_0086973c, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetGUIElementBoundingBox(index: Integer; var x: Integer; var y: Integer;
@@ -838,14 +736,8 @@ void __stdcall GetGUIElementBoundingBox(int index,int *x,int *y,int *width,int *
 }
 
 
-// ====================================================================== //
-// addr:      0067528c
-// name:      GetGUIElementBoundingLogicBox
-// signature: DWS-native: procedure GetGUIElementBoundingLogicBox(index: Integer; var x: Integer; var y: Integer; var width: Integer; var height: Integer)
-// body_size: 92
-// callers (0): (none)
-// callees (4): FUN_004236a8, FUN_007061c8, FUN_00869804, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementBoundingLogicBox  @0067528c  body=92  c=0/4 ---
+//   callees: FUN_004236a8, FUN_007061c8, FUN_00869804, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetGUIElementBoundingLogicBox(index: Integer; var x: Integer; var y:
@@ -877,14 +769,8 @@ void __stdcall GetGUIElementBoundingLogicBox(int index,int *x,int *y,int *width,
 }
 
 
-// ====================================================================== //
-// addr:      00677ed8
-// name:      GetGUIElementButtonStyle
-// signature: DWS-native: function GetGUIElementButtonStyle(index: Integer): String
-// body_size: 80
-// callers (0): (none)
-// callees (5): FUN_0040470c, FUN_00405454, FUN_0057d968, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementButtonStyle  @00677ed8  body=80  c=0/5 ---
+//   callees: FUN_0040470c, FUN_00405454, FUN_0057d968, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIElementButtonStyle(index: Integer): String */
@@ -909,14 +795,8 @@ char * __stdcall GetGUIElementButtonStyle(int index)
 }
 
 
-// ====================================================================== //
-// addr:      00677f60
-// name:      GetGUIElementChecked
-// signature: DWS-native: function GetGUIElementChecked(index: Integer): Boolean
-// body_size: 55
-// callers (0): (none)
-// callees (3): FUN_0040470c, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementChecked  @00677f60  body=55  c=0/3 ---
+//   callees: FUN_0040470c, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIElementChecked(index: Integer): Boolean */
@@ -937,14 +817,8 @@ bool __stdcall GetGUIElementChecked(int index)
 }
 
 
-// ====================================================================== //
-// addr:      00674200
-// name:      GetGUIElementChildrenByIndex
-// signature: DWS-native: function GetGUIElementChildrenByIndex(ahandle: Integer; aindex: Integer): Integer
-// body_size: 79
-// callers (0): (none)
-// callees (4): FUN_004c9d70, FUN_004c9d90, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementChildrenByIndex  @00674200  body=79  c=0/4 ---
+//   callees: FUN_004c9d70, FUN_004c9d90, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIElementChildrenByIndex(ahandle: Integer; aindex: Integer): Integer */
@@ -974,14 +848,8 @@ LAB_00674247:
 }
 
 
-// ====================================================================== //
-// addr:      006741dc
-// name:      GetGUIElementChildrenCount
-// signature: DWS-native: function GetGUIElementChildrenCount(ahandle: Integer): Integer
-// body_size: 33
-// callers (0): (none)
-// callees (3): FUN_004c9d90, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementChildrenCount  @006741dc  body=33  c=0/3 ---
+//   callees: FUN_004c9d90, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIElementChildrenCount(ahandle: Integer): Integer */
@@ -1004,14 +872,8 @@ int __stdcall GetGUIElementChildrenCount(int ahandle)
 }
 
 
-// ====================================================================== //
-// addr:      0067d154
-// name:      GetGUIElementColor
-// signature: DWS-native: procedure GetGUIElementColor(index: Integer; var r, g, b, a: Float)
-// body_size: 91
-// callers (0): (none)
-// callees (3): FUN_0040470c, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementColor  @0067d154  body=91  c=0/3 ---
+//   callees: FUN_0040470c, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetGUIElementColor(index: Integer; var r, g, b, a: Float) */
@@ -1038,14 +900,8 @@ void __stdcall GetGUIElementColor(int index,float *r,float g,float b,float a)
 }
 
 
-// ====================================================================== //
-// addr:      0067cfe4
-// name:      GetGUIElementColorAttention
-// signature: DWS-native: procedure GetGUIElementColorAttention(index: Integer; var r, g, b, a: Float)
-// body_size: 91
-// callers (0): (none)
-// callees (3): FUN_0040470c, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementColorAttention  @0067cfe4  body=91  c=0/3 ---
+//   callees: FUN_0040470c, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetGUIElementColorAttention(index: Integer; var r, g, b, a: Float) */
@@ -1072,14 +928,8 @@ void __stdcall GetGUIElementColorAttention(int index,float *r,float g,float b,fl
 }
 
 
-// ====================================================================== //
-// addr:      0067d09c
-// name:      GetGUIElementColorExtraInfo
-// signature: DWS-native: procedure GetGUIElementColorExtraInfo(index: Integer; var r, g, b, a: Float)
-// body_size: 91
-// callers (0): (none)
-// callees (3): FUN_0040470c, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementColorExtraInfo  @0067d09c  body=91  c=0/3 ---
+//   callees: FUN_0040470c, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetGUIElementColorExtraInfo(index: Integer; var r, g, b, a: Float) */
@@ -1106,14 +956,8 @@ void __stdcall GetGUIElementColorExtraInfo(int index,float *r,float g,float b,fl
 }
 
 
-// ====================================================================== //
-// addr:      0067d040
-// name:      GetGUIElementColorInfo
-// signature: DWS-native: procedure GetGUIElementColorInfo(index: Integer; var r, g, b, a: Float)
-// body_size: 91
-// callers (0): (none)
-// callees (3): FUN_0040470c, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementColorInfo  @0067d040  body=91  c=0/3 ---
+//   callees: FUN_0040470c, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetGUIElementColorInfo(index: Integer; var r, g, b, a: Float) */
@@ -1140,14 +984,8 @@ void __stdcall GetGUIElementColorInfo(int index,float *r,float g,float b,float a
 }
 
 
-// ====================================================================== //
-// addr:      0067d0f8
-// name:      GetGUIElementColorWarning
-// signature: DWS-native: procedure GetGUIElementColorWarning(index: Integer; var r, g, b, a: Float)
-// body_size: 91
-// callers (0): (none)
-// callees (3): FUN_0040470c, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementColorWarning  @0067d0f8  body=91  c=0/3 ---
+//   callees: FUN_0040470c, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetGUIElementColorWarning(index: Integer; var r, g, b, a: Float) */
@@ -1174,14 +1012,8 @@ void __stdcall GetGUIElementColorWarning(int index,float *r,float g,float b,floa
 }
 
 
-// ====================================================================== //
-// addr:      006755e8
-// name:      GetGUIElementCursorByIndex
-// signature: DWS-native: function GetGUIElementCursorByIndex(index: Integer): Integer
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementCursorByIndex  @006755e8  body=34  c=0/2 ---
+//   callees: FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIElementCursorByIndex(index: Integer): Integer */
@@ -1204,14 +1036,8 @@ int __stdcall GetGUIElementCursorByIndex(int index)
 }
 
 
-// ====================================================================== //
-// addr:      00675568
-// name:      GetGUIElementCursorByName
-// signature: DWS-native: function GetGUIElementCursorByName(index: Integer): String
-// body_size: 105
-// callers (0): (none)
-// callees (4): FUN_00405454, FUN_005a68c0, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementCursorByName  @00675568  body=105  c=0/4 ---
+//   callees: FUN_00405454, FUN_005a68c0, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIElementCursorByName(index: Integer): String */
@@ -1245,14 +1071,8 @@ char * __stdcall GetGUIElementCursorByName(int index)
 }
 
 
-// ====================================================================== //
-// addr:      00676750
-// name:      GetGUIElementEditMultiLineMode
-// signature: DWS-native: function GetGUIElementEditMultiLineMode(index: Integer): Boolean
-// body_size: 55
-// callers (0): (none)
-// callees (3): FUN_0040470c, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementEditMultiLineMode  @00676750  body=55  c=0/3 ---
+//   callees: FUN_0040470c, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIElementEditMultiLineMode(index: Integer): Boolean */
@@ -1273,14 +1093,8 @@ bool __stdcall GetGUIElementEditMultiLineMode(int index)
 }
 
 
-// ====================================================================== //
-// addr:      006775f4
-// name:      GetGUIElementEnabled
-// signature: DWS-native: function GetGUIElementEnabled(index: Integer): Boolean
-// body_size: 68
-// callers (0): (none)
-// callees (3): FUN_0040470c, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementEnabled  @006775f4  body=68  c=0/3 ---
+//   callees: FUN_0040470c, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIElementEnabled(index: Integer): Boolean */
@@ -1306,14 +1120,8 @@ bool __stdcall GetGUIElementEnabled(int index)
 }
 
 
-// ====================================================================== //
-// addr:      00678728
-// name:      GetGUIElementFadeStarted
-// signature: DWS-native: function GetGUIElementFadeStarted(index: Integer): Boolean
-// body_size: 55
-// callers (0): (none)
-// callees (3): FUN_0040470c, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementFadeStarted  @00678728  body=55  c=0/3 ---
+//   callees: FUN_0040470c, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIElementFadeStarted(index: Integer): Boolean */
@@ -1334,14 +1142,8 @@ bool __stdcall GetGUIElementFadeStarted(int index)
 }
 
 
-// ====================================================================== //
-// addr:      0067889c
-// name:      GetGUIElementFocusedByHandle
-// signature: DWS-native: function GetGUIElementFocusedByHandle(aindex: Integer): Boolean
-// body_size: 33
-// callers (0): (none)
-// callees (3): FUN_007061c8, FUN_0086a1cc, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementFocusedByHandle  @0067889c  body=33  c=0/3 ---
+//   callees: FUN_007061c8, FUN_0086a1cc, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIElementFocusedByHandle(aindex: Integer): Boolean */
@@ -1365,14 +1167,8 @@ bool __stdcall GetGUIElementFocusedByHandle(int aindex)
 }
 
 
-// ====================================================================== //
-// addr:      006758dc
-// name:      GetGUIElementFont
-// signature: DWS-native: function GetGUIElementFont(index: Integer): String
-// body_size: 80
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_00405454, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementFont  @006758dc  body=80  c=0/4 ---
+//   callees: FUN_0040470c, FUN_00405454, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIElementFont(index: Integer): String */
@@ -1397,14 +1193,8 @@ char * __stdcall GetGUIElementFont(int index)
 }
 
 
-// ====================================================================== //
-// addr:      006777e0
-// name:      GetGUIElementFontHeight
-// signature: DWS-native: function GetGUIElementFontHeight(const fontname: String): Integer
-// body_size: 106
-// callers (0): (none)
-// callees (6): FUN_004a6a5c, FUN_005a4734, FUN_005a4e78, FUN_005a566c, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementFontHeight  @006777e0  body=106  c=0/6 ---
+//   callees: FUN_004a6a5c, FUN_005a4734, FUN_005a4e78, FUN_005a566c, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIElementFontHeight(const fontname: String): Integer */
@@ -1434,14 +1224,8 @@ int __stdcall GetGUIElementFontHeight(char *fontname)
 }
 
 
-// ====================================================================== //
-// addr:      0067cb20
-// name:      GetGUIElementFontTextFormatRect
-// signature: DWS-native: procedure GetGUIElementFontTextFormatRect(const fontname, text: String; var width: Integer; var height: Integer)
-// body_size: 161
-// callers (0): (none)
-// callees (8): FUN_004a6a5c, FUN_0053c558, FUN_0053f068, FUN_005a4734, FUN_005a4e78, FUN_005a566c, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementFontTextFormatRect  @0067cb20  body=161  c=0/8 ---
+//   callees: FUN_004a6a5c, FUN_0053c558, FUN_0053f068, FUN_005a4734, FUN_005a4e78, FUN_005a566c, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetGUIElementFontTextFormatRect(const fontname, text: String; var width:
@@ -1483,14 +1267,8 @@ void __stdcall GetGUIElementFontTextFormatRect(char *fontname,char *text,int *wi
 }
 
 
-// ====================================================================== //
-// addr:      00677638
-// name:      GetGUIElementFontTextRect
-// signature: DWS-native: procedure GetGUIElementFontTextRect(const fontname: String; const text: String; var width: Integer; var height: Integer)
-// body_size: 161
-// callers (0): (none)
-// callees (8): FUN_004a6a5c, FUN_0053c558, FUN_0053f068, FUN_005a4734, FUN_005a4e78, FUN_005a566c, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementFontTextRect  @00677638  body=161  c=0/8 ---
+//   callees: FUN_004a6a5c, FUN_0053c558, FUN_0053f068, FUN_005a4734, FUN_005a4e78, FUN_005a566c, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetGUIElementFontTextRect(const fontname: String; const text: String; var
@@ -1532,14 +1310,8 @@ void __stdcall GetGUIElementFontTextRect(char *fontname,char *text,int *width,in
 }
 
 
-// ====================================================================== //
-// addr:      0067cbc4
-// name:      GetGUIElementFontWideTextFormatRect
-// signature: DWS-native: procedure GetGUIElementFontWideTextFormatRect(const fontname: String; arg: Integer; var width: Integer; var height: Integer)
-// body_size: 243
-// callers (0): (none)
-// callees (11): FUN_00405400, FUN_00405688, FUN_004a6a5c, FUN_004a6e54, FUN_0053c558, FUN_0053eedc, FUN_005a4734, FUN_005a4e78, ... +3 more
-// ====================================================================== //
+// --- GetGUIElementFontWideTextFormatRect  @0067cbc4  body=243  c=0/11 ---
+//   callees: FUN_00405400, FUN_00405688, FUN_004a6a5c, FUN_004a6e54, FUN_0053c558, FUN_0053eedc, FUN_005a4734, FUN_005a4e78, ... +3 more
 
 
 /* DWS-native: procedure GetGUIElementFontWideTextFormatRect(const fontname: String; arg: Integer;
@@ -1603,14 +1375,8 @@ void __stdcall GetGUIElementFontWideTextFormatRect(char *fontname,int arg,int *w
 }
 
 
-// ====================================================================== //
-// addr:      006776dc
-// name:      GetGUIElementFontWideTextRect
-// signature: DWS-native: procedure GetGUIElementFontWideTextRect(const fontname: String; arg: Integer; var width: Integer; var height: Integer)
-// body_size: 243
-// callers (0): (none)
-// callees (11): FUN_00405400, FUN_00405688, FUN_004a6a5c, FUN_004a6e54, FUN_0053c558, FUN_0053eedc, FUN_005a4734, FUN_005a4e78, ... +3 more
-// ====================================================================== //
+// --- GetGUIElementFontWideTextRect  @006776dc  body=243  c=0/11 ---
+//   callees: FUN_00405400, FUN_00405688, FUN_004a6a5c, FUN_004a6e54, FUN_0053c558, FUN_0053eedc, FUN_005a4734, FUN_005a4e78, ... +3 more
 
 
 /* DWS-native: procedure GetGUIElementFontWideTextRect(const fontname: String; arg: Integer; var
@@ -1674,14 +1440,8 @@ void __stdcall GetGUIElementFontWideTextRect(char *fontname,int arg,int *width,i
 }
 
 
-// ====================================================================== //
-// addr:      0067465c
-// name:      GetGUIElementHAlign
-// signature: DWS-native: function GetGUIElementHAlign(index: Integer): String
-// body_size: 63
-// callers (0): (none)
-// callees (4): FUN_00405454, FUN_007061c8, FUN_00846f04, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementHAlign  @0067465c  body=63  c=0/4 ---
+//   callees: FUN_00405454, FUN_007061c8, FUN_00846f04, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIElementHAlign(index: Integer): String */
@@ -1706,14 +1466,8 @@ char * __stdcall GetGUIElementHAlign(int index)
 }
 
 
-// ====================================================================== //
-// addr:      006783d0
-// name:      GetGUIElementHScroll
-// signature: DWS-native: function GetGUIElementHScroll(index: Integer): Integer
-// body_size: 56
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_005a9d1c, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementHScroll  @006783d0  body=56  c=0/4 ---
+//   callees: FUN_0040470c, FUN_005a9d1c, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIElementHScroll(index: Integer): Integer */
@@ -1735,14 +1489,8 @@ int __stdcall GetGUIElementHScroll(int index)
 }
 
 
-// ====================================================================== //
-// addr:      00674f9c
-// name:      GetGUIElementHeight
-// signature: DWS-native: function GetGUIElementHeight(index: Integer): Integer
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementHeight  @00674f9c  body=34  c=0/2 ---
+//   callees: FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIElementHeight(index: Integer): Integer */
@@ -1765,14 +1513,8 @@ int __stdcall GetGUIElementHeight(int index)
 }
 
 
-// ====================================================================== //
-// addr:      00676b5c
-// name:      GetGUIElementHint
-// signature: DWS-native: function GetGUIElementHint(index: Integer): String
-// body_size: 89
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementHint  @00676b5c  body=89  c=0/3 ---
+//   callees: FUN_00405454, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIElementHint(index: Integer): String */
@@ -1805,14 +1547,8 @@ char * __stdcall GetGUIElementHint(int index)
 }
 
 
-// ====================================================================== //
-// addr:      00677e64
-// name:      GetGUIElementHoverEnabled
-// signature: DWS-native: function GetGUIElementHoverEnabled(index: Integer): Boolean
-// body_size: 55
-// callers (0): (none)
-// callees (3): FUN_0040470c, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementHoverEnabled  @00677e64  body=55  c=0/3 ---
+//   callees: FUN_0040470c, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIElementHoverEnabled(index: Integer): Boolean */
@@ -1833,14 +1569,8 @@ bool __stdcall GetGUIElementHoverEnabled(int index)
 }
 
 
-// ====================================================================== //
-// addr:      006743ac
-// name:      GetGUIElementIndexByNameParent
-// signature: DWS-native: function GetGUIElementIndexByNameParent(const elementname: String; parent: Integer): Integer
-// body_size: 42
-// callers (0): (none)
-// callees (3): FUN_007061c8, FUN_00869d10, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementIndexByNameParent  @006743ac  body=42  c=0/3 ---
+//   callees: FUN_007061c8, FUN_00869d10, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIElementIndexByNameParent(const elementname: String; parent: Integer):
@@ -1864,14 +1594,8 @@ int __stdcall GetGUIElementIndexByNameParent(char *elementname,int parent)
 }
 
 
-// ====================================================================== //
-// addr:      00674ab4
-// name:      GetGUIElementInstanced
-// signature: DWS-native: function GetGUIElementInstanced(index: Integer): Boolean
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementInstanced  @00674ab4  body=34  c=0/2 ---
+//   callees: FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIElementInstanced(index: Integer): Boolean */
@@ -1895,14 +1619,8 @@ bool __stdcall GetGUIElementInstanced(int index)
 }
 
 
-// ====================================================================== //
-// addr:      0067502c
-// name:      GetGUIElementLogicHeight
-// signature: DWS-native: function GetGUIElementLogicHeight(index: Integer): Integer
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementLogicHeight  @0067502c  body=34  c=0/2 ---
+//   callees: FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIElementLogicHeight(index: Integer): Integer */
@@ -1925,14 +1643,8 @@ int __stdcall GetGUIElementLogicHeight(int index)
 }
 
 
-// ====================================================================== //
-// addr:      00675008
-// name:      GetGUIElementLogicWidth
-// signature: DWS-native: function GetGUIElementLogicWidth(index: Integer): Integer
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementLogicWidth  @00675008  body=34  c=0/2 ---
+//   callees: FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIElementLogicWidth(index: Integer): Integer */
@@ -1955,14 +1667,8 @@ int __stdcall GetGUIElementLogicWidth(int index)
 }
 
 
-// ====================================================================== //
-// addr:      00677138
-// name:      GetGUIElementMaterial
-// signature: DWS-native: function GetGUIElementMaterial(index: Integer): String
-// body_size: 76
-// callers (0): (none)
-// callees (5): FUN_0040470c, FUN_00405454, FUN_007061c8, FUN_0086c89c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementMaterial  @00677138  body=76  c=0/5 ---
+//   callees: FUN_0040470c, FUN_00405454, FUN_007061c8, FUN_0086c89c, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIElementMaterial(index: Integer): String */
@@ -1987,14 +1693,8 @@ char * __stdcall GetGUIElementMaterial(int index)
 }
 
 
-// ====================================================================== //
-// addr:      00674400
-// name:      GetGUIElementNameByIndex
-// signature: DWS-native: function GetGUIElementNameByIndex(index: Integer): String
-// body_size: 63
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementNameByIndex  @00674400  body=63  c=0/3 ---
+//   callees: FUN_00405454, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIElementNameByIndex(index: Integer): String */
@@ -2019,14 +1719,8 @@ char * __stdcall GetGUIElementNameByIndex(int index)
 }
 
 
-// ====================================================================== //
-// addr:      006741bc
-// name:      GetGUIElementParentByIndex
-// signature: DWS-native: function GetGUIElementParentByIndex(aindex: Integer): Integer
-// body_size: 31
-// callers (0): (none)
-// callees (2): FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementParentByIndex  @006741bc  body=31  c=0/2 ---
+//   callees: FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIElementParentByIndex(aindex: Integer): Integer */
@@ -2049,14 +1743,8 @@ int __stdcall GetGUIElementParentByIndex(int aindex)
 }
 
 
-// ====================================================================== //
-// addr:      00674440
-// name:      GetGUIElementPositionX
-// signature: DWS-native: function GetGUIElementPositionX(index: Integer): Integer
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementPositionX  @00674440  body=34  c=0/2 ---
+//   callees: FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIElementPositionX(index: Integer): Integer */
@@ -2079,14 +1767,8 @@ int __stdcall GetGUIElementPositionX(int index)
 }
 
 
-// ====================================================================== //
-// addr:      00674464
-// name:      GetGUIElementPositionY
-// signature: DWS-native: function GetGUIElementPositionY(index: Integer): Integer
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementPositionY  @00674464  body=34  c=0/2 ---
+//   callees: FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIElementPositionY(index: Integer): Integer */
@@ -2109,14 +1791,8 @@ int __stdcall GetGUIElementPositionY(int index)
 }
 
 
-// ====================================================================== //
-// addr:      00675880
-// name:      GetGUIElementPressState
-// signature: DWS-native: function GetGUIElementPressState(index: Integer): String
-// body_size: 43
-// callers (0): (none)
-// callees (4): FUN_007061c8, FUN_00710248, FUN_007708e8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementPressState  @00675880  body=43  c=0/4 ---
+//   callees: FUN_007061c8, FUN_00710248, FUN_007708e8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIElementPressState(index: Integer): String */
@@ -2139,14 +1815,8 @@ char * __stdcall GetGUIElementPressState(int index)
 }
 
 
-// ====================================================================== //
-// addr:      0067452c
-// name:      GetGUIElementScale
-// signature: DWS-native: procedure GetGUIElementScale(index: Integer; var x: Float; var y: Float)
-// body_size: 64
-// callers (0): (none)
-// callees (2): FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementScale  @0067452c  body=64  c=0/2 ---
+//   callees: FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetGUIElementScale(index: Integer; var x: Float; var y: Float) */
@@ -2171,14 +1841,8 @@ void __stdcall GetGUIElementScale(int index,float *x,float *y)
 }
 
 
-// ====================================================================== //
-// addr:      0067456c
-// name:      GetGUIElementScaleX
-// signature: DWS-native: function GetGUIElementScaleX(index: Integer): Float
-// body_size: 47
-// callers (0): (none)
-// callees (2): FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementScaleX  @0067456c  body=47  c=0/2 ---
+//   callees: FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIElementScaleX(index: Integer): Float */
@@ -2202,14 +1866,8 @@ float __stdcall GetGUIElementScaleX(int index)
 }
 
 
-// ====================================================================== //
-// addr:      0067459c
-// name:      GetGUIElementScaleY
-// signature: DWS-native: function GetGUIElementScaleY(index: Integer): Float
-// body_size: 47
-// callers (0): (none)
-// callees (2): FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementScaleY  @0067459c  body=47  c=0/2 ---
+//   callees: FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIElementScaleY(index: Integer): Float */
@@ -2233,14 +1891,8 @@ float __stdcall GetGUIElementScaleY(int index)
 }
 
 
-// ====================================================================== //
-// addr:      0067856c
-// name:      GetGUIElementScrollButtonIndex
-// signature: DWS-native: function GetGUIElementScrollButtonIndex(wndindex: Integer; buttonid: Integer): Integer
-// body_size: 138
-// callers (0): (none)
-// callees (3): FUN_0040470c, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementScrollButtonIndex  @0067856c  body=138  c=0/3 ---
+//   callees: FUN_0040470c, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIElementScrollButtonIndex(wndindex: Integer; buttonid: Integer):
@@ -2306,14 +1958,8 @@ int __stdcall GetGUIElementScrollButtonIndex(int wndindex,int buttonid)
 }
 
 
-// ====================================================================== //
-// addr:      0067721c
-// name:      GetGUIElementStateHoverMaterial
-// signature: DWS-native: function GetGUIElementStateHoverMaterial(index: Integer): String
-// body_size: 80
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_00405454, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementStateHoverMaterial  @0067721c  body=80  c=0/4 ---
+//   callees: FUN_0040470c, FUN_00405454, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIElementStateHoverMaterial(index: Integer): String */
@@ -2338,14 +1984,8 @@ char * __stdcall GetGUIElementStateHoverMaterial(int index)
 }
 
 
-// ====================================================================== //
-// addr:      006771cc
-// name:      GetGUIElementStateNormalMaterial
-// signature: DWS-native: function GetGUIElementStateNormalMaterial(index: Integer): String
-// body_size: 80
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_00405454, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementStateNormalMaterial  @006771cc  body=80  c=0/4 ---
+//   callees: FUN_0040470c, FUN_00405454, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIElementStateNormalMaterial(index: Integer): String */
@@ -2370,14 +2010,8 @@ char * __stdcall GetGUIElementStateNormalMaterial(int index)
 }
 
 
-// ====================================================================== //
-// addr:      00676b1c
-// name:      GetGUIElementStringTag
-// signature: DWS-native: function GetGUIElementStringTag(index: Integer): String
-// body_size: 63
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementStringTag  @00676b1c  body=63  c=0/3 ---
+//   callees: FUN_00405454, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIElementStringTag(index: Integer): String */
@@ -2402,14 +2036,8 @@ char * __stdcall GetGUIElementStringTag(int index)
 }
 
 
-// ====================================================================== //
-// addr:      00676ad0
-// name:      GetGUIElementTag
-// signature: DWS-native: function GetGUIElementTag(index: Integer): Integer
-// body_size: 31
-// callers (0): (none)
-// callees (2): FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementTag  @00676ad0  body=31  c=0/2 ---
+//   callees: FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIElementTag(index: Integer): Integer */
@@ -2432,14 +2060,8 @@ int __stdcall GetGUIElementTag(int index)
 }
 
 
-// ====================================================================== //
-// addr:      00675a18
-// name:      GetGUIElementText
-// signature: DWS-native: function GetGUIElementText(index: Integer): String
-// body_size: 67
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementText  @00675a18  body=67  c=0/3 ---
+//   callees: FUN_00405454, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIElementText(index: Integer): String */
@@ -2464,14 +2086,8 @@ char * __stdcall GetGUIElementText(int index)
 }
 
 
-// ====================================================================== //
-// addr:      0067478c
-// name:      GetGUIElementTextAlign
-// signature: DWS-native: procedure GetGUIElementTextAlign(index: Integer; var halign: String; var valign: String; var xoffset: Integer; var yoffset: Integer)
-// body_size: 210
-// callers (0): (none)
-// callees (7): FUN_0040470c, FUN_00405424, FUN_00405454, FUN_007061c8, FUN_00846ecc, FUN_00846f04, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementTextAlign  @0067478c  body=210  c=0/7 ---
+//   callees: FUN_0040470c, FUN_00405424, FUN_00405454, FUN_007061c8, FUN_00846ecc, FUN_00846f04, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetGUIElementTextAlign(index: Integer; var halign: String; var valign:
@@ -2526,14 +2142,8 @@ LAB_00674843:
 }
 
 
-// ====================================================================== //
-// addr:      0067d1e8
-// name:      GetGUIElementTextFormatted
-// signature: DWS-native: function GetGUIElementTextFormatted(index: Integer): Boolean
-// body_size: 55
-// callers (0): (none)
-// callees (3): FUN_0040470c, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementTextFormatted  @0067d1e8  body=55  c=0/3 ---
+//   callees: FUN_0040470c, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIElementTextFormatted(index: Integer): Boolean */
@@ -2554,14 +2164,8 @@ bool __stdcall GetGUIElementTextFormatted(int index)
 }
 
 
-// ====================================================================== //
-// addr:      00675b00
-// name:      GetGUIElementTextRect
-// signature: DWS-native: function GetGUIElementTextRect(index: Integer; const text: String; var width: Integer; var height: Integer): Boolean
-// body_size: 68
-// callers (0): (none)
-// callees (2): FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementTextRect  @00675b00  body=68  c=0/2 ---
+//   callees: FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIElementTextRect(index: Integer; const text: String; var width:
@@ -2589,14 +2193,8 @@ bool __stdcall GetGUIElementTextRect(int index,char *text,int *width,int *height
 }
 
 
-// ====================================================================== //
-// addr:      0067532c
-// name:      GetGUIElementTileScales
-// signature: DWS-native: procedure GetGUIElementTileScales(index: Integer; var x: Float; var y: Float)
-// body_size: 69
-// callers (0): (none)
-// callees (3): FUN_0040470c, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementTileScales  @0067532c  body=69  c=0/3 ---
+//   callees: FUN_0040470c, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetGUIElementTileScales(index: Integer; var x: Float; var y: Float) */
@@ -2621,14 +2219,8 @@ void __stdcall GetGUIElementTileScales(int index,float *x,float *y)
 }
 
 
-// ====================================================================== //
-// addr:      006743d8
-// name:      GetGUIElementTopIndexByName
-// signature: DWS-native: function GetGUIElementTopIndexByName(const elementname: String): Integer
-// body_size: 40
-// callers (0): (none)
-// callees (3): FUN_00710248, FUN_00869d10, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementTopIndexByName  @006743d8  body=40  c=0/3 ---
+//   callees: FUN_00710248, FUN_00869d10, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIElementTopIndexByName(const elementname: String): Integer */
@@ -2648,14 +2240,8 @@ int __stdcall GetGUIElementTopIndexByName(char *elementname)
 }
 
 
-// ====================================================================== //
-// addr:      00678828
-// name:      GetGUIElementUnderMouse
-// signature: DWS-native: function GetGUIElementUnderMouse:Integer
-// body_size: 19
-// callers (0): (none)
-// callees (3): FUN_00710248, FUN_0076fe78, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementUnderMouse  @00678828  body=19  c=0/3 ---
+//   callees: FUN_00710248, FUN_0076fe78, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIElementUnderMouse:Integer */
@@ -2672,14 +2258,8 @@ int __stdcall GetGUIElementUnderMouse(void)
 }
 
 
-// ====================================================================== //
-// addr:      00675d24
-// name:      GetGUIElementUseUserColor
-// signature: DWS-native: function GetGUIElementUseUserColor(const index: Integer): Boolean
-// body_size: 55
-// callers (0): (none)
-// callees (3): FUN_0040470c, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementUseUserColor  @00675d24  body=55  c=0/3 ---
+//   callees: FUN_0040470c, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIElementUseUserColor(const index: Integer): Boolean */
@@ -2700,14 +2280,8 @@ bool __stdcall GetGUIElementUseUserColor(int index)
 }
 
 
-// ====================================================================== //
-// addr:      00675cb8
-// name:      GetGUIElementUserBlend
-// signature: DWS-native: function GetGUIElementUserBlend(index: Integer): Float
-// body_size: 51
-// callers (0): (none)
-// callees (2): FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementUserBlend  @00675cb8  body=51  c=0/2 ---
+//   callees: FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIElementUserBlend(index: Integer): Float */
@@ -2727,14 +2301,8 @@ float __stdcall GetGUIElementUserBlend(int index)
 }
 
 
-// ====================================================================== //
-// addr:      00675db4
-// name:      GetGUIElementUserColor
-// signature: DWS-native: procedure GetGUIElementUserColor(const index: Integer; var r, g, b, a: Float)
-// body_size: 91
-// callers (0): (none)
-// callees (3): FUN_0040470c, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementUserColor  @00675db4  body=91  c=0/3 ---
+//   callees: FUN_0040470c, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetGUIElementUserColor(const index: Integer; var r, g, b, a: Float) */
@@ -2761,14 +2329,8 @@ void __stdcall GetGUIElementUserColor(int index,float *r,float g,float b,float a
 }
 
 
-// ====================================================================== //
-// addr:      0067461c
-// name:      GetGUIElementVAlign
-// signature: DWS-native: function GetGUIElementVAlign(index: Integer): String
-// body_size: 63
-// callers (0): (none)
-// callees (4): FUN_00405454, FUN_007061c8, FUN_00846ecc, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementVAlign  @0067461c  body=63  c=0/4 ---
+//   callees: FUN_00405454, FUN_007061c8, FUN_00846ecc, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIElementVAlign(index: Integer): String */
@@ -2793,14 +2355,8 @@ char * __stdcall GetGUIElementVAlign(int index)
 }
 
 
-// ====================================================================== //
-// addr:      00678398
-// name:      GetGUIElementVScroll
-// signature: DWS-native: function GetGUIElementVScroll(index: Integer): Integer
-// body_size: 56
-// callers (0): (none)
-// callees (3): FUN_0040470c, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementVScroll  @00678398  body=56  c=0/3 ---
+//   callees: FUN_0040470c, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIElementVScroll(index: Integer): Integer */
@@ -2822,14 +2378,8 @@ int __stdcall GetGUIElementVScroll(int index)
 }
 
 
-// ====================================================================== //
-// addr:      00674a74
-// name:      GetGUIElementVisible
-// signature: DWS-native: function GetGUIElementVisible(index: Integer): Boolean
-// body_size: 31
-// callers (0): (none)
-// callees (2): FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementVisible  @00674a74  body=31  c=0/2 ---
+//   callees: FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIElementVisible(index: Integer): Boolean */
@@ -2853,14 +2403,8 @@ bool __stdcall GetGUIElementVisible(int index)
 }
 
 
-// ====================================================================== //
-// addr:      00675aa0
-// name:      GetGUIElementWideText
-// signature: DWS-native: procedure GetGUIElementWideText(index: Integer; atowidearg: Integer)
-// body_size: 95
-// callers (0): (none)
-// callees (5): FUN_00405b84, FUN_00405cf8, FUN_004a6e54, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementWideText  @00675aa0  body=95  c=0/5 ---
+//   callees: FUN_00405b84, FUN_00405cf8, FUN_004a6e54, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetGUIElementWideText(index: Integer; atowidearg: Integer) */
@@ -2885,14 +2429,8 @@ void __stdcall GetGUIElementWideText(int index,int atowidearg)
 }
 
 
-// ====================================================================== //
-// addr:      00675b44
-// name:      GetGUIElementWideTextRect
-// signature: DWS-native: function GetGUIElementWideTextRect(index: Integer; arg: Integer; var width: Integer; var height: Integer): Boolean
-// body_size: 142
-// callers (0): (none)
-// callees (5): FUN_00405400, FUN_00405688, FUN_004a6e54, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementWideTextRect  @00675b44  body=142  c=0/5 ---
+//   callees: FUN_00405400, FUN_00405688, FUN_004a6e54, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIElementWideTextRect(index: Integer; arg: Integer; var width: Integer;
@@ -2937,14 +2475,8 @@ bool __stdcall GetGUIElementWideTextRect(int index,int arg,int *width,int *heigh
 }
 
 
-// ====================================================================== //
-// addr:      00674f78
-// name:      GetGUIElementWidth
-// signature: DWS-native: function GetGUIElementWidth(index: Integer): Integer
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementWidth  @00674f78  body=34  c=0/2 ---
+//   callees: FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIElementWidth(index: Integer): Integer */
@@ -2967,14 +2499,8 @@ int __stdcall GetGUIElementWidth(int index)
 }
 
 
-// ====================================================================== //
-// addr:      00678544
-// name:      GetGUIElementZOrder
-// signature: DWS-native: function GetGUIElementZOrder(index: Integer): Integer
-// body_size: 39
-// callers (0): (none)
-// callees (3): FUN_004cb730, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIElementZOrder  @00678544  body=39  c=0/3 ---
+//   callees: FUN_004cb730, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIElementZOrder(index: Integer): Integer */
@@ -2997,14 +2523,8 @@ int __stdcall GetGUIElementZOrder(int index)
 }
 
 
-// ====================================================================== //
-// addr:      00674b20
-// name:      SetGUIElementAbsScaled
-// signature: DWS-native: procedure SetGUIElementAbsScaled(index: Integer; absscaled: Boolean)
-// body_size: 33
-// callers (0): (none)
-// callees (2): FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementAbsScaled  @00674b20  body=33  c=0/2 ---
+//   callees: FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementAbsScaled(index: Integer; absscaled: Boolean) */
@@ -3024,14 +2544,8 @@ void __stdcall SetGUIElementAbsScaled(int index,bool absscaled)
 }
 
 
-// ====================================================================== //
-// addr:      006746f4
-// name:      SetGUIElementAlign
-// signature: DWS-native: procedure SetGUIElementAlign(index: Integer; const halign: String; const valign: String)
-// body_size: 56
-// callers (0): (none)
-// callees (4): FUN_007061c8, FUN_00846eec, FUN_00846f24, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementAlign  @006746f4  body=56  c=0/4 ---
+//   callees: FUN_007061c8, FUN_00846eec, FUN_00846f24, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementAlign(index: Integer; const halign: String; const valign:
@@ -3056,14 +2570,8 @@ void __stdcall SetGUIElementAlign(int index,char *halign,char *valign)
 }
 
 
-// ====================================================================== //
-// addr:      006751d0
-// name:      SetGUIElementAllPositionRect
-// signature: DWS-native: procedure SetGUIElementAllPositionRect(index: Integer; x: Integer; y: Integer; width: Integer; height: Integer)
-// body_size: 96
-// callers (0): (none)
-// callees (2): FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementAllPositionRect  @006751d0  body=96  c=0/2 ---
+//   callees: FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementAllPositionRect(index: Integer; x: Integer; y: Integer; width:
@@ -3089,14 +2597,8 @@ void __stdcall SetGUIElementAllPositionRect(int index,int x,int y,int width,int 
 }
 
 
-// ====================================================================== //
-// addr:      006750fc
-// name:      SetGUIElementAllRect
-// signature: DWS-native: procedure SetGUIElementAllRect(index: Integer; width: Integer; height: Integer)
-// body_size: 78
-// callers (0): (none)
-// callees (2): FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementAllRect  @006750fc  body=78  c=0/2 ---
+//   callees: FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementAllRect(index: Integer; width: Integer; height: Integer) */
@@ -3119,14 +2621,8 @@ void __stdcall SetGUIElementAllRect(int index,int width,int height)
 }
 
 
-// ====================================================================== //
-// addr:      00678408
-// name:      SetGUIElementAllowScroll
-// signature: DWS-native: procedure SetGUIElementAllowScroll(index: Integer; allow: Boolean)
-// body_size: 37
-// callers (0): (none)
-// callees (2): FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementAllowScroll  @00678408  body=37  c=0/2 ---
+//   callees: FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementAllowScroll(index: Integer; allow: Boolean) */
@@ -3146,14 +2642,8 @@ void __stdcall SetGUIElementAllowScroll(int index,bool allow)
 }
 
 
-// ====================================================================== //
-// addr:      00678a28
-// name:      SetGUIElementBackgroundCornerOffset
-// signature: DWS-native: procedure SetGUIElementBackgroundCornerOffset(aindex: Integer; offset: Integer)
-// body_size: 54
-// callers (0): (none)
-// callees (3): FUN_0040470c, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementBackgroundCornerOffset  @00678a28  body=54  c=0/3 ---
+//   callees: FUN_0040470c, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementBackgroundCornerOffset(aindex: Integer; offset: Integer) */
@@ -3177,14 +2667,8 @@ void __stdcall SetGUIElementBackgroundCornerOffset(int aindex,int offset)
 }
 
 
-// ====================================================================== //
-// addr:      00678914
-// name:      SetGUIElementBackgroundMaterial
-// signature: DWS-native: procedure SetGUIElementBackgroundMaterial(aindex: Integer; side: Integer; const matname: String)
-// body_size: 181
-// callers (0): (none)
-// callees (12): FUN_0040470c, FUN_005f7ce8, FUN_005f7cf4, FUN_005f7d00, FUN_005f7d0c, FUN_005f7d18, FUN_005f7d24, FUN_005f7d30, ... +4 more
-// ====================================================================== //
+// --- SetGUIElementBackgroundMaterial  @00678914  body=181  c=0/12 ---
+//   callees: FUN_0040470c, FUN_005f7ce8, FUN_005f7cf4, FUN_005f7d00, FUN_005f7d0c, FUN_005f7d18, FUN_005f7d24, FUN_005f7d30, ... +4 more
 
 
 /* DWS-native: procedure SetGUIElementBackgroundMaterial(aindex: Integer; side: Integer; const
@@ -3233,14 +2717,8 @@ void __stdcall SetGUIElementBackgroundMaterial(int aindex,int side,char *matname
 }
 
 
-// ====================================================================== //
-// addr:      006789f0
-// name:      SetGUIElementBackgroundSideOffset
-// signature: DWS-native: procedure SetGUIElementBackgroundSideOffset(aindex: Integer; offset: Integer)
-// body_size: 54
-// callers (0): (none)
-// callees (3): FUN_0040470c, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementBackgroundSideOffset  @006789f0  body=54  c=0/3 ---
+//   callees: FUN_0040470c, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementBackgroundSideOffset(aindex: Integer; offset: Integer) */
@@ -3264,14 +2742,8 @@ void __stdcall SetGUIElementBackgroundSideOffset(int aindex,int offset)
 }
 
 
-// ====================================================================== //
-// addr:      00678a60
-// name:      SetGUIElementBackgroundTextureOffset
-// signature: DWS-native: procedure SetGUIElementBackgroundTextureOffset(aindex: Integer; left, right, top, bottom, tilex, tiley: Float)
-// body_size: 122
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_004a2130, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementBackgroundTextureOffset  @00678a60  body=122  c=0/4 ---
+//   callees: FUN_0040470c, FUN_004a2130, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementBackgroundTextureOffset(aindex: Integer; left, right, top,
@@ -3306,14 +2778,8 @@ SetGUIElementBackgroundTextureOffset
 }
 
 
-// ====================================================================== //
-// addr:      00674b44
-// name:      SetGUIElementBlink
-// signature: DWS-native: procedure SetGUIElementBlink(index: Integer; interval: Float; count: Integer)
-// body_size: 48
-// callers (0): (none)
-// callees (4): FUN_007061c8, FUN_008690c8, FUN_0086911c, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementBlink  @00674b44  body=48  c=0/4 ---
+//   callees: FUN_007061c8, FUN_008690c8, FUN_0086911c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementBlink(index: Integer; interval: Float; count: Integer) */
@@ -3334,14 +2800,8 @@ void __stdcall SetGUIElementBlink(int index,float interval,int count)
 }
 
 
-// ====================================================================== //
-// addr:      00675c3c
-// name:      SetGUIElementBlinkColor
-// signature: DWS-native: procedure SetGUIElementBlinkColor(index: Integer; r: Float; g: Float; b: Float; a: Float)
-// body_size: 87
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_004a21e8, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementBlinkColor  @00675c3c  body=87  c=0/4 ---
+//   callees: FUN_0040470c, FUN_004a21e8, FUN_007061c8, GetDMScriptRoot
 
 
 /* WARNING: Type propagation algorithm not settling */
@@ -3382,14 +2842,8 @@ void __stdcall SetGUIElementBlinkColor(int index,float r,float g,float b,float a
 }
 
 
-// ====================================================================== //
-// addr:      00674b98
-// name:      SetGUIElementBlinkMode
-// signature: DWS-native: procedure SetGUIElementBlinkMode(index: Integer; mode: Integer)
-// body_size: 32
-// callers (0): (none)
-// callees (3): FUN_007061c8, FUN_00868768, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementBlinkMode  @00674b98  body=32  c=0/3 ---
+//   callees: FUN_007061c8, FUN_00868768, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementBlinkMode(index: Integer; mode: Integer) */
@@ -3409,14 +2863,8 @@ void __stdcall SetGUIElementBlinkMode(int index,int mode)
 }
 
 
-// ====================================================================== //
-// addr:      00677e9c
-// name:      SetGUIElementButtonStyle
-// signature: DWS-native: procedure SetGUIElementButtonStyle(index: Integer; const astyle: String)
-// body_size: 59
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_0057d950, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementButtonStyle  @00677e9c  body=59  c=0/4 ---
+//   callees: FUN_0040470c, FUN_0057d950, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementButtonStyle(index: Integer; const astyle: String) */
@@ -3442,14 +2890,8 @@ void __stdcall SetGUIElementButtonStyle(int index,char *astyle)
 }
 
 
-// ====================================================================== //
-// addr:      00677f28
-// name:      SetGUIElementChecked
-// signature: DWS-native: procedure SetGUIElementChecked(index: Integer; const avalue: Boolean)
-// body_size: 54
-// callers (0): (none)
-// callees (3): FUN_0040470c, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementChecked  @00677f28  body=54  c=0/3 ---
+//   callees: FUN_0040470c, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementChecked(index: Integer; const avalue: Boolean) */
@@ -3473,14 +2915,8 @@ void __stdcall SetGUIElementChecked(int index,bool avalue)
 }
 
 
-// ====================================================================== //
-// addr:      00675be4
-// name:      SetGUIElementColor
-// signature: DWS-native: procedure SetGUIElementColor(index: Integer; r: Float; g: Float; b: Float; a: Float)
-// body_size: 87
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_004a21e8, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementColor  @00675be4  body=87  c=0/4 ---
+//   callees: FUN_0040470c, FUN_004a21e8, FUN_007061c8, GetDMScriptRoot
 
 
 /* WARNING: Type propagation algorithm not settling */
@@ -3521,14 +2957,8 @@ void __stdcall SetGUIElementColor(int index,float r,float g,float b,float a)
 }
 
 
-// ====================================================================== //
-// addr:      0067ce84
-// name:      SetGUIElementColorAttention
-// signature: DWS-native: procedure SetGUIElementColorAttention(index: Integer; r, g, b, a: Float)
-// body_size: 87
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_004a21e8, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementColorAttention  @0067ce84  body=87  c=0/4 ---
+//   callees: FUN_0040470c, FUN_004a21e8, FUN_007061c8, GetDMScriptRoot
 
 
 /* WARNING: Type propagation algorithm not settling */
@@ -3568,14 +2998,8 @@ void __stdcall SetGUIElementColorAttention(int index,float r,float g,float b,flo
 }
 
 
-// ====================================================================== //
-// addr:      0067cf34
-// name:      SetGUIElementColorExtraInfo
-// signature: DWS-native: procedure SetGUIElementColorExtraInfo(index: Integer; r, g, b, a: Float)
-// body_size: 87
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_004a21e8, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementColorExtraInfo  @0067cf34  body=87  c=0/4 ---
+//   callees: FUN_0040470c, FUN_004a21e8, FUN_007061c8, GetDMScriptRoot
 
 
 /* WARNING: Type propagation algorithm not settling */
@@ -3615,14 +3039,8 @@ void __stdcall SetGUIElementColorExtraInfo(int index,float r,float g,float b,flo
 }
 
 
-// ====================================================================== //
-// addr:      0067cedc
-// name:      SetGUIElementColorInfo
-// signature: DWS-native: procedure SetGUIElementColorInfo(index: Integer; r, g, b, a: Float)
-// body_size: 87
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_004a21e8, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementColorInfo  @0067cedc  body=87  c=0/4 ---
+//   callees: FUN_0040470c, FUN_004a21e8, FUN_007061c8, GetDMScriptRoot
 
 
 /* WARNING: Type propagation algorithm not settling */
@@ -3662,14 +3080,8 @@ void __stdcall SetGUIElementColorInfo(int index,float r,float g,float b,float a)
 }
 
 
-// ====================================================================== //
-// addr:      0067cf8c
-// name:      SetGUIElementColorWarning
-// signature: DWS-native: procedure SetGUIElementColorWarning(index: Integer; r, g, b, a: Float)
-// body_size: 87
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_004a21e8, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementColorWarning  @0067cf8c  body=87  c=0/4 ---
+//   callees: FUN_0040470c, FUN_004a21e8, FUN_007061c8, GetDMScriptRoot
 
 
 /* WARNING: Type propagation algorithm not settling */
@@ -3709,14 +3121,8 @@ void __stdcall SetGUIElementColorWarning(int index,float r,float g,float b,float
 }
 
 
-// ====================================================================== //
-// addr:      00677c34
-// name:      SetGUIElementCurrentProperty
-// signature: DWS-native: procedure SetGUIElementCurrentProperty(index: Integer; const sprop: String)
-// body_size: 154
-// callers (0): (none)
-// callees (5): FUN_0040470c, FUN_0040be30, FUN_0057efc4, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementCurrentProperty  @00677c34  body=154  c=0/5 ---
+//   callees: FUN_0040470c, FUN_0040be30, FUN_0057efc4, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementCurrentProperty(index: Integer; const sprop: String) */
@@ -3758,14 +3164,8 @@ void __stdcall SetGUIElementCurrentProperty(int index,char *sprop)
 }
 
 
-// ====================================================================== //
-// addr:      00675544
-// name:      SetGUIElementCursorByIndex
-// signature: DWS-native: procedure SetGUIElementCursorByIndex(index: Integer; cursor: Integer)
-// body_size: 33
-// callers (0): (none)
-// callees (2): FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementCursorByIndex  @00675544  body=33  c=0/2 ---
+//   callees: FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementCursorByIndex(index: Integer; cursor: Integer) */
@@ -3785,14 +3185,8 @@ void __stdcall SetGUIElementCursorByIndex(int index,int cursor)
 }
 
 
-// ====================================================================== //
-// addr:      006754e0
-// name:      SetGUIElementCursorByName
-// signature: DWS-native: procedure SetGUIElementCursorByName(index: Integer; const cursor: String)
-// body_size: 98
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_005a6908, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementCursorByName  @006754e0  body=98  c=0/4 ---
+//   callees: FUN_0040470c, FUN_005a6908, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementCursorByName(index: Integer; const cursor: String) */
@@ -3826,14 +3220,8 @@ void __stdcall SetGUIElementCursorByName(int index,char *cursor)
 }
 
 
-// ====================================================================== //
-// addr:      0067665c
-// name:      SetGUIElementEditChar
-// signature: DWS-native: procedure SetGUIElementEditChar(index: Integer; const editchar: String)
-// body_size: 112
-// callers (0): (none)
-// callees (6): FUN_0040470c, FUN_00405400, FUN_00405498, FUN_004056c0, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementEditChar  @0067665c  body=112  c=0/6 ---
+//   callees: FUN_0040470c, FUN_00405400, FUN_00405498, FUN_004056c0, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementEditChar(index: Integer; const editchar: String) */
@@ -3878,14 +3266,8 @@ void __stdcall SetGUIElementEditChar(int index,char *editchar)
 }
 
 
-// ====================================================================== //
-// addr:      006766dc
-// name:      SetGUIElementEditFilter
-// signature: DWS-native: procedure SetGUIElementEditFilter(index: Integer; const editchar: String)
-// body_size: 59
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_00405454, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementEditFilter  @006766dc  body=59  c=0/4 ---
+//   callees: FUN_0040470c, FUN_00405454, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementEditFilter(index: Integer; const editchar: String) */
@@ -3909,14 +3291,8 @@ void __stdcall SetGUIElementEditFilter(int index,char *editchar)
 }
 
 
-// ====================================================================== //
-// addr:      00676718
-// name:      SetGUIElementEditMultiLineMode
-// signature: DWS-native: procedure SetGUIElementEditMultiLineMode(index: Integer; amode: Boolean)
-// body_size: 54
-// callers (0): (none)
-// callees (3): FUN_0040470c, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementEditMultiLineMode  @00676718  body=54  c=0/3 ---
+//   callees: FUN_0040470c, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementEditMultiLineMode(index: Integer; amode: Boolean) */
@@ -3940,14 +3316,8 @@ void __stdcall SetGUIElementEditMultiLineMode(int index,bool amode)
 }
 
 
-// ====================================================================== //
-// addr:      006775ac
-// name:      SetGUIElementEnabled
-// signature: DWS-native: procedure SetGUIElementEnabled(index: Integer; value: Boolean)
-// body_size: 69
-// callers (0): (none)
-// callees (3): FUN_0040470c, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementEnabled  @006775ac  body=69  c=0/3 ---
+//   callees: FUN_0040470c, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementEnabled(index: Integer; value: Boolean) */
@@ -3975,14 +3345,8 @@ void __stdcall SetGUIElementEnabled(int index,bool value)
 }
 
 
-// ====================================================================== //
-// addr:      00676030
-// name:      SetGUIElementFadeAutoDestroy
-// signature: DWS-native: procedure SetGUIElementFadeAutoDestroy(index: Integer; enabled: Boolean)
-// body_size: 54
-// callers (0): (none)
-// callees (3): FUN_0040470c, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementFadeAutoDestroy  @00676030  body=54  c=0/3 ---
+//   callees: FUN_0040470c, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementFadeAutoDestroy(index: Integer; enabled: Boolean) */
@@ -4006,14 +3370,8 @@ void __stdcall SetGUIElementFadeAutoDestroy(int index,bool enabled)
 }
 
 
-// ====================================================================== //
-// addr:      00675f94
-// name:      SetGUIElementFadeCount
-// signature: DWS-native: procedure SetGUIElementFadeCount(index: Integer; acount: Integer)
-// body_size: 54
-// callers (0): (none)
-// callees (3): FUN_0040470c, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementFadeCount  @00675f94  body=54  c=0/3 ---
+//   callees: FUN_0040470c, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementFadeCount(index: Integer; acount: Integer) */
@@ -4037,14 +3395,8 @@ void __stdcall SetGUIElementFadeCount(int index,int acount)
 }
 
 
-// ====================================================================== //
-// addr:      00675e80
-// name:      SetGUIElementFadeInEnabled
-// signature: DWS-native: procedure SetGUIElementFadeInEnabled(index: Integer; enabled: Boolean)
-// body_size: 96
-// callers (0): (none)
-// callees (3): FUN_0040470c, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementFadeInEnabled  @00675e80  body=96  c=0/3 ---
+//   callees: FUN_0040470c, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementFadeInEnabled(index: Integer; enabled: Boolean) */
@@ -4073,14 +3425,8 @@ void __stdcall SetGUIElementFadeInEnabled(int index,bool enabled)
 }
 
 
-// ====================================================================== //
-// addr:      00675ee4
-// name:      SetGUIElementFadeOutEnabled
-// signature: DWS-native: procedure SetGUIElementFadeOutEnabled(index: Integer; enabled: Boolean)
-// body_size: 96
-// callers (0): (none)
-// callees (3): FUN_0040470c, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementFadeOutEnabled  @00675ee4  body=96  c=0/3 ---
+//   callees: FUN_0040470c, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementFadeOutEnabled(index: Integer; enabled: Boolean) */
@@ -4109,14 +3455,8 @@ void __stdcall SetGUIElementFadeOutEnabled(int index,bool enabled)
 }
 
 
-// ====================================================================== //
-// addr:      00675f48
-// name:      SetGUIElementFadeRecursiveEnabled
-// signature: DWS-native: procedure SetGUIElementFadeRecursiveEnabled(index: Integer; enabled: Boolean)
-// body_size: 73
-// callers (0): (none)
-// callees (3): FUN_0040470c, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementFadeRecursiveEnabled  @00675f48  body=73  c=0/3 ---
+//   callees: FUN_0040470c, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementFadeRecursiveEnabled(index: Integer; enabled: Boolean) */
@@ -4145,14 +3485,8 @@ void __stdcall SetGUIElementFadeRecursiveEnabled(int index,bool enabled)
 }
 
 
-// ====================================================================== //
-// addr:      00676068
-// name:      SetGUIElementFadeStart
-// signature: DWS-native: procedure SetGUIElementFadeStart(index: Integer; enabled: Boolean)
-// body_size: 55
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_007061c8, FUN_0086d31c, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementFadeStart  @00676068  body=55  c=0/4 ---
+//   callees: FUN_0040470c, FUN_007061c8, FUN_0086d31c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementFadeStart(index: Integer; enabled: Boolean) */
@@ -4176,14 +3510,8 @@ void __stdcall SetGUIElementFadeStart(int index,bool enabled)
 }
 
 
-// ====================================================================== //
-// addr:      00675e10
-// name:      SetGUIElementFadingTimes
-// signature: DWS-native: procedure SetGUIElementFadingTimes(index: Integer; fadetime: Float; freezetime: Float)
-// body_size: 105
-// callers (0): (none)
-// callees (3): FUN_0040470c, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementFadingTimes  @00675e10  body=105  c=0/3 ---
+//   callees: FUN_0040470c, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementFadingTimes(index: Integer; fadetime: Float; freezetime:
@@ -4213,14 +3541,8 @@ void __stdcall SetGUIElementFadingTimes(int index,float fadetime,float freezetim
 }
 
 
-// ====================================================================== //
-// addr:      0067885c
-// name:      SetGUIElementFocusedHandle
-// signature: DWS-native: procedure SetGUIElementFocusedHandle(aindex: Integer)
-// body_size: 54
-// callers (0): (none)
-// callees (4): FUN_007061c8, FUN_00867f24, FUN_0086a1d8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementFocusedHandle  @0067885c  body=54  c=0/4 ---
+//   callees: FUN_007061c8, FUN_00867f24, FUN_0086a1d8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementFocusedHandle(aindex: Integer) */
@@ -4247,14 +3569,8 @@ void __stdcall SetGUIElementFocusedHandle(int aindex)
 }
 
 
-// ====================================================================== //
-// addr:      0067592c
-// name:      SetGUIElementFont
-// signature: DWS-native: procedure SetGUIElementFont(index: Integer; const font: String)
-// body_size: 193
-// callers (0): (none)
-// callees (8): FUN_0040470c, FUN_00405454, FUN_005a4734, FUN_005a4e78, FUN_005a566c, FUN_007061c8, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementFont  @0067592c  body=193  c=0/8 ---
+//   callees: FUN_0040470c, FUN_00405454, FUN_005a4734, FUN_005a4e78, FUN_005a566c, FUN_007061c8, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementFont(index: Integer; const font: String) */
@@ -4297,14 +3613,8 @@ void __stdcall SetGUIElementFont(int index,char *font)
 }
 
 
-// ====================================================================== //
-// addr:      0067784c
-// name:      SetGUIElementFontHeight
-// signature: DWS-native: procedure SetGUIElementFontHeight(const fontname: String; const val: Integer)
-// body_size: 105
-// callers (0): (none)
-// callees (6): FUN_00540464, FUN_005a4734, FUN_005a4e78, FUN_005a566c, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementFontHeight  @0067784c  body=105  c=0/6 ---
+//   callees: FUN_00540464, FUN_005a4734, FUN_005a4e78, FUN_005a566c, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementFontHeight(const fontname: String; const val: Integer) */
@@ -4332,14 +3642,8 @@ void __stdcall SetGUIElementFontHeight(char *fontname,int val)
 }
 
 
-// ====================================================================== //
-// addr:      00675fcc
-// name:      SetGUIElementFreezeEnabled
-// signature: DWS-native: procedure SetGUIElementFreezeEnabled(index: Integer; enabled: Boolean)
-// body_size: 96
-// callers (0): (none)
-// callees (3): FUN_0040470c, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementFreezeEnabled  @00675fcc  body=96  c=0/3 ---
+//   callees: FUN_0040470c, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementFreezeEnabled(index: Integer; enabled: Boolean) */
@@ -4368,14 +3672,8 @@ void __stdcall SetGUIElementFreezeEnabled(int index,bool enabled)
 }
 
 
-// ====================================================================== //
-// addr:      006746c8
-// name:      SetGUIElementHAlign
-// signature: DWS-native: procedure SetGUIElementHAlign(index: Integer; const halign: String)
-// body_size: 42
-// callers (0): (none)
-// callees (3): FUN_007061c8, FUN_00846f24, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementHAlign  @006746c8  body=42  c=0/3 ---
+//   callees: FUN_007061c8, FUN_00846f24, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementHAlign(index: Integer; const halign: String) */
@@ -4397,14 +3695,8 @@ void __stdcall SetGUIElementHAlign(int index,char *halign)
 }
 
 
-// ====================================================================== //
-// addr:      00674fe4
-// name:      SetGUIElementHeight
-// signature: DWS-native: procedure SetGUIElementHeight(index: Integer; height: Integer)
-// body_size: 33
-// callers (0): (none)
-// callees (2): FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementHeight  @00674fe4  body=33  c=0/2 ---
+//   callees: FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementHeight(index: Integer; height: Integer) */
@@ -4424,14 +3716,8 @@ void __stdcall SetGUIElementHeight(int index,int height)
 }
 
 
-// ====================================================================== //
-// addr:      00676bc0
-// name:      SetGUIElementHint
-// signature: DWS-native: procedure SetGUIElementHint(index: Integer; const hint: String)
-// body_size: 42
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementHint  @00676bc0  body=42  c=0/3 ---
+//   callees: FUN_00405454, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementHint(index: Integer; const hint: String) */
@@ -4451,14 +3737,8 @@ void __stdcall SetGUIElementHint(int index,char *hint)
 }
 
 
-// ====================================================================== //
-// addr:      00677bfc
-// name:      SetGUIElementHoverEnabled
-// signature: DWS-native: procedure SetGUIElementHoverEnabled(index: Integer; value: Boolean)
-// body_size: 54
-// callers (0): (none)
-// callees (3): FUN_0040470c, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementHoverEnabled  @00677bfc  body=54  c=0/3 ---
+//   callees: FUN_0040470c, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementHoverEnabled(index: Integer; value: Boolean) */
@@ -4482,14 +3762,8 @@ void __stdcall SetGUIElementHoverEnabled(int index,bool value)
 }
 
 
-// ====================================================================== //
-// addr:      00674ad8
-// name:      SetGUIElementInstanced
-// signature: DWS-native: procedure SetGUIElementInstanced(index: Integer; instanced: Boolean)
-// body_size: 33
-// callers (0): (none)
-// callees (2): FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementInstanced  @00674ad8  body=33  c=0/2 ---
+//   callees: FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementInstanced(index: Integer; instanced: Boolean) */
@@ -4509,14 +3783,8 @@ void __stdcall SetGUIElementInstanced(int index,bool instanced)
 }
 
 
-// ====================================================================== //
-// addr:      00675074
-// name:      SetGUIElementLogicHeight
-// signature: DWS-native: procedure SetGUIElementLogicHeight(index: Integer; height: Integer)
-// body_size: 35
-// callers (0): (none)
-// callees (2): FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementLogicHeight  @00675074  body=35  c=0/2 ---
+//   callees: FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementLogicHeight(index: Integer; height: Integer) */
@@ -4536,14 +3804,8 @@ void __stdcall SetGUIElementLogicHeight(int index,int height)
 }
 
 
-// ====================================================================== //
-// addr:      00675188
-// name:      SetGUIElementLogicPositionRect
-// signature: DWS-native: procedure SetGUIElementLogicPositionRect(index: Integer; x: Integer; y: Integer; width: Integer; height: Integer)
-// body_size: 72
-// callers (0): (none)
-// callees (2): FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementLogicPositionRect  @00675188  body=72  c=0/2 ---
+//   callees: FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementLogicPositionRect(index: Integer; x: Integer; y: Integer;
@@ -4567,14 +3829,8 @@ void __stdcall SetGUIElementLogicPositionRect(int index,int x,int y,int width,in
 }
 
 
-// ====================================================================== //
-// addr:      006750c4
-// name:      SetGUIElementLogicRect
-// signature: DWS-native: procedure SetGUIElementLogicRect(index: Integer; width: Integer; height: Integer)
-// body_size: 54
-// callers (0): (none)
-// callees (2): FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementLogicRect  @006750c4  body=54  c=0/2 ---
+//   callees: FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementLogicRect(index: Integer; width: Integer; height: Integer) */
@@ -4595,14 +3851,8 @@ void __stdcall SetGUIElementLogicRect(int index,int width,int height)
 }
 
 
-// ====================================================================== //
-// addr:      00675050
-// name:      SetGUIElementLogicWidth
-// signature: DWS-native: procedure SetGUIElementLogicWidth(index: Integer; width: Integer)
-// body_size: 35
-// callers (0): (none)
-// callees (2): FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementLogicWidth  @00675050  body=35  c=0/2 ---
+//   callees: FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementLogicWidth(index: Integer; width: Integer) */
@@ -4622,14 +3872,8 @@ void __stdcall SetGUIElementLogicWidth(int index,int width)
 }
 
 
-// ====================================================================== //
-// addr:      006770fc
-// name:      SetGUIElementMaterial
-// signature: DWS-native: procedure SetGUIElementMaterial(index: Integer; const material: String)
-// body_size: 58
-// callers (0): (none)
-// callees (3): FUN_0040470c, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementMaterial  @006770fc  body=58  c=0/3 ---
+//   callees: FUN_0040470c, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementMaterial(index: Integer; const material: String) */
@@ -4653,14 +3897,8 @@ void __stdcall SetGUIElementMaterial(int index,char *material)
 }
 
 
-// ====================================================================== //
-// addr:      0067726c
-// name:      SetGUIElementMaterialOffset
-// signature: DWS-native: procedure SetGUIElementMaterialOffset(index: Integer; offsx, offsy: Integer)
-// body_size: 65
-// callers (0): (none)
-// callees (3): FUN_0040470c, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementMaterialOffset  @0067726c  body=65  c=0/3 ---
+//   callees: FUN_0040470c, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementMaterialOffset(index: Integer; offsx, offsy: Integer) */
@@ -4685,14 +3923,8 @@ void __stdcall SetGUIElementMaterialOffset(int index,int offsx,int offsy)
 }
 
 
-// ====================================================================== //
-// addr:      00676788
-// name:      SetGUIElementMaxTextLength
-// signature: DWS-native: procedure SetGUIElementMaxTextLength(index: Integer; maxlen: Integer)
-// body_size: 55
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_005a7acc, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementMaxTextLength  @00676788  body=55  c=0/4 ---
+//   callees: FUN_0040470c, FUN_005a7acc, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementMaxTextLength(index: Integer; maxlen: Integer) */
@@ -4716,14 +3948,8 @@ void __stdcall SetGUIElementMaxTextLength(int index,int maxlen)
 }
 
 
-// ====================================================================== //
-// addr:      006784c8
-// name:      SetGUIElementName
-// signature: DWS-native: procedure SetGUIElementName(index: Integer; const name: String)
-// body_size: 42
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementName  @006784c8  body=42  c=0/3 ---
+//   callees: FUN_00405454, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementName(index: Integer; const name: String) */
@@ -4743,14 +3969,8 @@ void __stdcall SetGUIElementName(int index,char *name)
 }
 
 
-// ====================================================================== //
-// addr:      006744d0
-// name:      SetGUIElementPosition
-// signature: DWS-native: procedure SetGUIElementPosition(index: Integer; x: Integer; y: Integer)
-// body_size: 42
-// callers (0): (none)
-// callees (2): FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementPosition  @006744d0  body=42  c=0/2 ---
+//   callees: FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementPosition(index: Integer; x: Integer; y: Integer) */
@@ -4771,14 +3991,8 @@ void __stdcall SetGUIElementPosition(int index,int x,int y)
 }
 
 
-// ====================================================================== //
-// addr:      0067514c
-// name:      SetGUIElementPositionRect
-// signature: DWS-native: procedure SetGUIElementPositionRect(index: Integer; x: Integer; y: Integer; width: Integer; height: Integer)
-// body_size: 60
-// callers (0): (none)
-// callees (2): FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementPositionRect  @0067514c  body=60  c=0/2 ---
+//   callees: FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementPositionRect(index: Integer; x: Integer; y: Integer; width:
@@ -4802,14 +4016,8 @@ void __stdcall SetGUIElementPositionRect(int index,int x,int y,int width,int hei
 }
 
 
-// ====================================================================== //
-// addr:      00674488
-// name:      SetGUIElementPositionX
-// signature: DWS-native: procedure SetGUIElementPositionX(index: Integer; x: Integer)
-// body_size: 33
-// callers (0): (none)
-// callees (2): FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementPositionX  @00674488  body=33  c=0/2 ---
+//   callees: FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementPositionX(index: Integer; x: Integer) */
@@ -4829,14 +4037,8 @@ void __stdcall SetGUIElementPositionX(int index,int x)
 }
 
 
-// ====================================================================== //
-// addr:      006744ac
-// name:      SetGUIElementPositionY
-// signature: DWS-native: procedure SetGUIElementPositionY(index: Integer; y: Integer)
-// body_size: 33
-// callers (0): (none)
-// callees (2): FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementPositionY  @006744ac  body=33  c=0/2 ---
+//   callees: FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementPositionY(index: Integer; y: Integer) */
@@ -4856,14 +4058,8 @@ void __stdcall SetGUIElementPositionY(int index,int y)
 }
 
 
-// ====================================================================== //
-// addr:      00675854
-// name:      SetGUIElementPressState
-// signature: DWS-native: procedure SetGUIElementPressState(index: Integer; const statename: String)
-// body_size: 43
-// callers (0): (none)
-// callees (4): FUN_007061c8, FUN_00710248, FUN_007708b8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementPressState  @00675854  body=43  c=0/4 ---
+//   callees: FUN_007061c8, FUN_00710248, FUN_007708b8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementPressState(index: Integer; const statename: String) */
@@ -4884,14 +4080,8 @@ void __stdcall SetGUIElementPressState(int index,char *statename)
 }
 
 
-// ====================================================================== //
-// addr:      00675098
-// name:      SetGUIElementRect
-// signature: DWS-native: procedure SetGUIElementRect(index: Integer; width: Integer; height: Integer)
-// body_size: 42
-// callers (0): (none)
-// callees (2): FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementRect  @00675098  body=42  c=0/2 ---
+//   callees: FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementRect(index: Integer; width: Integer; height: Integer) */
@@ -4912,14 +4102,8 @@ void __stdcall SetGUIElementRect(int index,int width,int height)
 }
 
 
-// ====================================================================== //
-// addr:      006744fc
-// name:      SetGUIElementScale
-// signature: DWS-native: procedure SetGUIElementScale(index: Integer; x: Float; y: Float)
-// body_size: 48
-// callers (0): (none)
-// callees (3): FUN_007061c8, FUN_00890d34, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementScale  @006744fc  body=48  c=0/3 ---
+//   callees: FUN_007061c8, FUN_00890d34, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementScale(index: Integer; x: Float; y: Float) */
@@ -4941,14 +4125,8 @@ void __stdcall SetGUIElementScale(int index,float x,float y)
 }
 
 
-// ====================================================================== //
-// addr:      006745cc
-// name:      SetGUIElementScaleX
-// signature: DWS-native: procedure SetGUIElementScaleX(index: Integer; x: Float)
-// body_size: 37
-// callers (0): (none)
-// callees (3): FUN_007061c8, FUN_00890d34, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementScaleX  @006745cc  body=37  c=0/3 ---
+//   callees: FUN_007061c8, FUN_00890d34, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementScaleX(index: Integer; x: Float) */
@@ -4969,14 +4147,8 @@ void __stdcall SetGUIElementScaleX(int index,float x)
 }
 
 
-// ====================================================================== //
-// addr:      006745f4
-// name:      SetGUIElementScaleY
-// signature: DWS-native: procedure SetGUIElementScaleY(index: Integer; y: Float)
-// body_size: 40
-// callers (0): (none)
-// callees (3): FUN_007061c8, FUN_00890d34, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementScaleY  @006745f4  body=40  c=0/3 ---
+//   callees: FUN_007061c8, FUN_00890d34, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementScaleY(index: Integer; y: Float) */
@@ -4997,14 +4169,8 @@ void __stdcall SetGUIElementScaleY(int index,float y)
 }
 
 
-// ====================================================================== //
-// addr:      00676624
-// name:      SetGUIElementSelStart
-// signature: DWS-native: procedure SetGUIElementSelStart(index: Integer; selstart: Integer)
-// body_size: 55
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_005a7a04, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementSelStart  @00676624  body=55  c=0/4 ---
+//   callees: FUN_0040470c, FUN_005a7a04, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementSelStart(index: Integer; selstart: Integer) */
@@ -5028,14 +4194,8 @@ void __stdcall SetGUIElementSelStart(int index,int selstart)
 }
 
 
-// ====================================================================== //
-// addr:      00677184
-// name:      SetGUIElementStateMaterial
-// signature: DWS-native: procedure SetGUIElementStateMaterial(index: Integer; const anormalmat, ahovermat: String)
-// body_size: 69
-// callers (0): (none)
-// callees (5): FUN_0040470c, FUN_005a7c14, FUN_005a7c44, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementStateMaterial  @00677184  body=69  c=0/5 ---
+//   callees: FUN_0040470c, FUN_005a7c14, FUN_005a7c44, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementStateMaterial(index: Integer; const anormalmat, ahovermat:
@@ -5061,14 +4221,8 @@ void __stdcall SetGUIElementStateMaterial(int index,char *anormalmat,char *ahove
 }
 
 
-// ====================================================================== //
-// addr:      00676af0
-// name:      SetGUIElementStringTag
-// signature: DWS-native: procedure SetGUIElementStringTag(index: Integer; const tag: String)
-// body_size: 42
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementStringTag  @00676af0  body=42  c=0/3 ---
+//   callees: FUN_00405454, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementStringTag(index: Integer; const tag: String) */
@@ -5088,14 +4242,8 @@ void __stdcall SetGUIElementStringTag(int index,char *tag)
 }
 
 
-// ====================================================================== //
-// addr:      00676ab0
-// name:      SetGUIElementTag
-// signature: DWS-native: procedure SetGUIElementTag(index: Integer; tag: Integer)
-// body_size: 30
-// callers (0): (none)
-// callees (2): FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementTag  @00676ab0  body=30  c=0/2 ---
+//   callees: FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementTag(index: Integer; tag: Integer) */
@@ -5115,14 +4263,8 @@ void __stdcall SetGUIElementTag(int index,int tag)
 }
 
 
-// ====================================================================== //
-// addr:      006759f0
-// name:      SetGUIElementText
-// signature: DWS-native: procedure SetGUIElementText(index: Integer; const text: String)
-// body_size: 39
-// callers (0): (none)
-// callees (2): FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementText  @006759f0  body=39  c=0/2 ---
+//   callees: FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementText(index: Integer; const text: String) */
@@ -5142,14 +4284,8 @@ void __stdcall SetGUIElementText(int index,char *text)
 }
 
 
-// ====================================================================== //
-// addr:      0067472c
-// name:      SetGUIElementTextAlign
-// signature: DWS-native: procedure SetGUIElementTextAlign(index: Integer; const halign: String; const valign: String; xoffset: Integer; yoffset: Integer)
-// body_size: 95
-// callers (0): (none)
-// callees (5): FUN_0040470c, FUN_007061c8, FUN_00846eec, FUN_00846f24, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementTextAlign  @0067472c  body=95  c=0/5 ---
+//   callees: FUN_0040470c, FUN_007061c8, FUN_00846eec, FUN_00846f24, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementTextAlign(index: Integer; const halign: String; const valign:
@@ -5180,14 +4316,8 @@ void __stdcall SetGUIElementTextAlign(int index,char *halign,char *valign,int xo
 }
 
 
-// ====================================================================== //
-// addr:      0067d1b0
-// name:      SetGUIElementTextFormatted
-// signature: DWS-native: procedure SetGUIElementTextFormatted(index: Integer; formatted: Boolean)
-// body_size: 54
-// callers (0): (none)
-// callees (3): FUN_0040470c, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementTextFormatted  @0067d1b0  body=54  c=0/3 ---
+//   callees: FUN_0040470c, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementTextFormatted(index: Integer; formatted: Boolean) */
@@ -5211,14 +4341,8 @@ void __stdcall SetGUIElementTextFormatted(int index,bool formatted)
 }
 
 
-// ====================================================================== //
-// addr:      006752e8
-// name:      SetGUIElementTileScales
-// signature: DWS-native: procedure SetGUIElementTileScales(index: Integer; x: Float; y: Float)
-// body_size: 65
-// callers (0): (none)
-// callees (3): FUN_0040470c, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementTileScales  @006752e8  body=65  c=0/3 ---
+//   callees: FUN_0040470c, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementTileScales(index: Integer; x: Float; y: Float) */
@@ -5243,14 +4367,8 @@ void __stdcall SetGUIElementTileScales(int index,float x,float y)
 }
 
 
-// ====================================================================== //
-// addr:      00675cec
-// name:      SetGUIElementUseUserColor
-// signature: DWS-native: procedure SetGUIElementUseUserColor(const index: Integer; const useusercolor: Boolean)
-// body_size: 54
-// callers (0): (none)
-// callees (3): FUN_0040470c, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementUseUserColor  @00675cec  body=54  c=0/3 ---
+//   callees: FUN_0040470c, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementUseUserColor(const index: Integer; const useusercolor:
@@ -5275,14 +4393,8 @@ void __stdcall SetGUIElementUseUserColor(int index,bool useusercolor)
 }
 
 
-// ====================================================================== //
-// addr:      00675c94
-// name:      SetGUIElementUserBlend
-// signature: DWS-native: procedure SetGUIElementUserBlend(index: Integer; aalpha: Float)
-// body_size: 36
-// callers (0): (none)
-// callees (3): FUN_007061c8, FUN_00869174, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementUserBlend  @00675c94  body=36  c=0/3 ---
+//   callees: FUN_007061c8, FUN_00869174, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementUserBlend(index: Integer; aalpha: Float) */
@@ -5302,14 +4414,8 @@ void __stdcall SetGUIElementUserBlend(int index,float aalpha)
 }
 
 
-// ====================================================================== //
-// addr:      00675d5c
-// name:      SetGUIElementUserColor
-// signature: DWS-native: procedure SetGUIElementUserColor(const index: Integer; const r, g, b, a: Float)
-// body_size: 87
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_004a21e8, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementUserColor  @00675d5c  body=87  c=0/4 ---
+//   callees: FUN_0040470c, FUN_004a21e8, FUN_007061c8, GetDMScriptRoot
 
 
 /* WARNING: Type propagation algorithm not settling */
@@ -5349,14 +4455,8 @@ void __stdcall SetGUIElementUserColor(int index,float r,float g,float b,float a)
 }
 
 
-// ====================================================================== //
-// addr:      0067469c
-// name:      SetGUIElementVAlign
-// signature: DWS-native: procedure SetGUIElementVAlign(index: Integer; const valign: String)
-// body_size: 42
-// callers (0): (none)
-// callees (3): FUN_007061c8, FUN_00846eec, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementVAlign  @0067469c  body=42  c=0/3 ---
+//   callees: FUN_007061c8, FUN_00846eec, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementVAlign(index: Integer; const valign: String) */
@@ -5378,14 +4478,8 @@ void __stdcall SetGUIElementVAlign(int index,char *valign)
 }
 
 
-// ====================================================================== //
-// addr:      00674a94
-// name:      SetGUIElementVisible
-// signature: DWS-native: procedure SetGUIElementVisible(index: Integer; visible: Boolean)
-// body_size: 32
-// callers (0): (none)
-// callees (2): FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementVisible  @00674a94  body=32  c=0/2 ---
+//   callees: FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementVisible(index: Integer; visible: Boolean) */
@@ -5405,14 +4499,8 @@ void __stdcall SetGUIElementVisible(int index,bool visible)
 }
 
 
-// ====================================================================== //
-// addr:      00677d14
-// name:      SetGUIElementVisibleProperties
-// signature: DWS-native: procedure SetGUIElementVisibleProperties(index: Integer; const visprop, matname: String; const xoffset, yoffset, textxoffset, textyoffset, cursorind: Integer; const textcolorr, textcolorg, textcolorb, textcolora: Float)
-// body_size: 242
-// callers (0): (none)
-// callees (6): FUN_0040470c, FUN_0040be30, FUN_004a225c, FUN_0057dc54, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementVisibleProperties  @00677d14  body=242  c=0/6 ---
+//   callees: FUN_0040470c, FUN_0040be30, FUN_004a225c, FUN_0057dc54, FUN_007061c8, GetDMScriptRoot
 
 
 /* WARNING: Type propagation algorithm not settling */
@@ -5491,14 +4579,8 @@ SetGUIElementVisibleProperties
 }
 
 
-// ====================================================================== //
-// addr:      00675a5c
-// name:      SetGUIElementWideText
-// signature: DWS-native: procedure SetGUIElementWideText(index: Integer; afromwidearg: Integer)
-// body_size: 66
-// callers (0): (none)
-// callees (3): FUN_004a6e54, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementWideText  @00675a5c  body=66  c=0/3 ---
+//   callees: FUN_004a6e54, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementWideText(index: Integer; afromwidearg: Integer) */
@@ -5520,14 +4602,8 @@ void __stdcall SetGUIElementWideText(int index,int afromwidearg)
 }
 
 
-// ====================================================================== //
-// addr:      00674fc0
-// name:      SetGUIElementWidth
-// signature: DWS-native: procedure SetGUIElementWidth(index: Integer; width: Integer)
-// body_size: 33
-// callers (0): (none)
-// callees (2): FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementWidth  @00674fc0  body=33  c=0/2 ---
+//   callees: FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementWidth(index: Integer; width: Integer) */
@@ -5547,14 +4623,8 @@ void __stdcall SetGUIElementWidth(int index,int width)
 }
 
 
-// ====================================================================== //
-// addr:      006784f4
-// name:      SetGUIElementZOrder
-// signature: DWS-native: procedure SetGUIElementZOrder(index: Integer; z: Integer)
-// body_size: 80
-// callers (0): (none)
-// callees (3): FUN_004c9d90, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIElementZOrder  @006784f4  body=80  c=0/3 ---
+//   callees: FUN_004c9d90, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIElementZOrder(index: Integer; z: Integer) */

@@ -4,55 +4,49 @@
 // =============================================================== //
 //
 // Table of contents:
-//   BehaviourClear                                               @ 006dd844  body=51, callers=0
-//   BehaviourClearRequested                                      @ 006dd878  body=110, callers=0
-//   BehaviourCreate                                              @ 006dd688  body=176, callers=0
-//   BehaviourCreateWithKey                                       @ 006dd738  body=265, callers=0
-//   BehaviourDestroy                                             @ 006dd66c  body=26, callers=0
-//   BehaviourInertiaApplyForce                                   @ 006de9ac  body=83, callers=0
-//   BehaviourInertiaApplyTorque                                  @ 006dea00  body=69, callers=0
-//   BehaviourInertiaApplyTranslationAcceleration                 @ 006de958  body=83, callers=0
-//   BehaviourInertiaMirrorTranslation                            @ 006dea48  body=24, callers=0
-//   BehaviourInertiaSurfaceBounce                                @ 006dea60  body=61, callers=0
-//   GetBehaviourAffineVectorProperty                             @ 006de884  body=60, callers=0
-//   GetBehaviourBaseObject                                       @ 006de538  body=34, callers=0
-//   GetBehaviourBoolProperty                                     @ 006de79c  body=31, callers=0
-//   GetBehaviourByClassName                                      @ 006dd8e8  body=94, callers=0
-//   GetBehaviourByIndex                                          @ 006dd9ac  body=86, callers=0
-//   GetBehaviourByKey                                            @ 006dd948  body=98, callers=0
-//   GetBehaviourClassName                                        @ 006de470  body=71, callers=0
-//   GetBehaviourCount                                            @ 006dda04  body=53, callers=0
-//   GetBehaviourFloatProperty                                    @ 006de7dc  body=43, callers=0
-//   GetBehaviourIndex                                            @ 006de438  body=28, callers=0
-//   GetBehaviourIntProperty                                      @ 006de7bc  body=31, callers=0
-//   GetBehaviourKey                                              @ 006de4b8  body=47, callers=0
-//   GetBehaviourPropertiesToParser                               @ 006de5a4  body=70, callers=0
-//   GetBehaviourPropertiesToParserByHandle                       @ 006de628  body=63, callers=0
-//   GetBehaviourStringProperty                                   @ 006de808  body=49, callers=0
-//   GetBehaviourUniqueItem                                       @ 006dd638  body=49, callers=0
-//   GetBehaviourVectorProperty                                   @ 006de83c  body=71, callers=0
-//   IsBehaviour                                                  @ 006de580  body=33, callers=0
-//   SetBehaviourAffineVectorProperty                             @ 006de778  body=36, callers=0
-//   SetBehaviourBoolProperty                                     @ 006de69c  body=32, callers=0
-//   SetBehaviourFloatProperty                                    @ 006de6dc  body=30, callers=0
-//   SetBehaviourIndex                                            @ 006de454  body=27, callers=0
-//   SetBehaviourIntProperty                                      @ 006de6bc  body=32, callers=0
-//   SetBehaviourKey                                              @ 006de4e8  body=67, callers=0
-//   SetBehaviourPropertiesFromParser                             @ 006de5ec  body=57, callers=0
-//   SetBehaviourPropertiesFromParserByHandle                     @ 006de668  body=50, callers=0
-//   SetBehaviourStringProperty                                   @ 006de6fc  body=71, callers=0
-//   SetBehaviourVectorProperty                                   @ 006de750  body=39, callers=0
+//   BehaviourClear                                               @ 006dd844  body=51, c=0/5
+//   BehaviourClearRequested                                      @ 006dd878  body=110, c=0/8
+//   BehaviourCreate                                              @ 006dd688  body=176, c=0/8
+//   BehaviourCreateWithKey                                       @ 006dd738  body=265, c=0/10
+//   BehaviourDestroy                                             @ 006dd66c  body=26, c=0/1
+//   BehaviourInertiaApplyForce                                   @ 006de9ac  body=83, c=0/5
+//   BehaviourInertiaApplyTorque                                  @ 006dea00  body=69, c=0/4
+//   BehaviourInertiaApplyTranslationAcceleration                 @ 006de958  body=83, c=0/5
+//   BehaviourInertiaMirrorTranslation                            @ 006dea48  body=24, c=0/2
+//   BehaviourInertiaSurfaceBounce                                @ 006dea60  body=61, c=0/3
+//   GetBehaviourAffineVectorProperty                             @ 006de884  body=60, c=0/1
+//   GetBehaviourBaseObject                                       @ 006de538  body=34, c=0/2
+//   GetBehaviourBoolProperty                                     @ 006de79c  body=31, c=0/1
+//   GetBehaviourByClassName                                      @ 006dd8e8  body=94, c=0/7
+//   GetBehaviourByIndex                                          @ 006dd9ac  body=86, c=0/5
+//   GetBehaviourByKey                                            @ 006dd948  body=98, c=0/6
+//   GetBehaviourClassName                                        @ 006de470  body=71, c=0/4
+//   GetBehaviourCount                                            @ 006dda04  body=53, c=0/4
+//   GetBehaviourFloatProperty                                    @ 006de7dc  body=43, c=0/1
+//   GetBehaviourIndex                                            @ 006de438  body=28, c=0/2
+//   GetBehaviourIntProperty                                      @ 006de7bc  body=31, c=0/1
+//   GetBehaviourKey                                              @ 006de4b8  body=47, c=0/3
+//   GetBehaviourPropertiesToParser                               @ 006de5a4  body=70, c=0/3
+//   GetBehaviourPropertiesToParserByHandle                       @ 006de628  body=63, c=0/3
+//   GetBehaviourStringProperty                                   @ 006de808  body=49, c=0/2
+//   GetBehaviourUniqueItem                                       @ 006dd638  body=49, c=0/2
+//   GetBehaviourVectorProperty                                   @ 006de83c  body=71, c=0/1
+//   IsBehaviour                                                  @ 006de580  body=33, c=0/1
+//   SetBehaviourAffineVectorProperty                             @ 006de778  body=36, c=0/1
+//   SetBehaviourBoolProperty                                     @ 006de69c  body=32, c=0/1
+//   SetBehaviourFloatProperty                                    @ 006de6dc  body=30, c=0/1
+//   SetBehaviourIndex                                            @ 006de454  body=27, c=0/2
+//   SetBehaviourIntProperty                                      @ 006de6bc  body=32, c=0/1
+//   SetBehaviourKey                                              @ 006de4e8  body=67, c=0/3
+//   SetBehaviourPropertiesFromParser                             @ 006de5ec  body=57, c=0/2
+//   SetBehaviourPropertiesFromParserByHandle                     @ 006de668  body=50, c=0/2
+//   SetBehaviourStringProperty                                   @ 006de6fc  body=71, c=0/3
+//   SetBehaviourVectorProperty                                   @ 006de750  body=39, c=0/1
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      006dd844
-// name:      BehaviourClear
-// signature: DWS-native: procedure BehaviourClear(gohnd: Integer)
-// body_size: 51
-// callers (0): (none)
-// callees (5): FUN_004c4b00, FUN_004cc3e4, FUN_004cc40c, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- BehaviourClear  @006dd844  body=51  c=0/5 ---
+//   callees: FUN_004c4b00, FUN_004cc3e4, FUN_004cc40c, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure BehaviourClear(gohnd: Integer) */
@@ -77,14 +71,8 @@ void __stdcall BehaviourClear(int gohnd)
 }
 
 
-// ====================================================================== //
-// addr:      006dd878
-// name:      BehaviourClearRequested
-// signature: DWS-native: procedure BehaviourClearRequested(gohnd: Integer)
-// body_size: 110
-// callers (0): (none)
-// callees (8): FUN_004c442c, FUN_004cc3e4, FUN_004cc40c, FUN_004cc8bc, FUN_00706090, FUN_00710238, FUN_00828728, GetDMScriptRoot
-// ====================================================================== //
+// --- BehaviourClearRequested  @006dd878  body=110  c=0/8 ---
+//   callees: FUN_004c442c, FUN_004cc3e4, FUN_004cc40c, FUN_004cc8bc, FUN_00706090, FUN_00710238, FUN_00828728, GetDMScriptRoot
 
 
 /* DWS-native: procedure BehaviourClearRequested(gohnd: Integer) */
@@ -123,14 +111,8 @@ void __stdcall BehaviourClearRequested(int gohnd)
 }
 
 
-// ====================================================================== //
-// addr:      006dd688
-// name:      BehaviourCreate
-// signature: DWS-native: function BehaviourCreate(gohnd: Integer; const classname: String; uniq: Boolean; usecurrentparser: Boolean): Integer
-// body_size: 176
-// callers (0): (none)
-// callees (8): FUN_0040470c, FUN_004c4254, FUN_004c4a80, FUN_004c4ba0, FUN_004cc3e4, FUN_00706090, GetDMScriptRoot, thunk_FUN_004047b0
-// ====================================================================== //
+// --- BehaviourCreate  @006dd688  body=176  c=0/8 ---
+//   callees: FUN_0040470c, FUN_004c4254, FUN_004c4a80, FUN_004c4ba0, FUN_004cc3e4, FUN_00706090, GetDMScriptRoot, thunk_FUN_004047b0
 
 
 /* DWS-native: function BehaviourCreate(gohnd: Integer; const classname: String; uniq: Boolean;
@@ -177,14 +159,8 @@ int __stdcall BehaviourCreate(int gohnd,char *classname,bool uniq,bool usecurren
 }
 
 
-// ====================================================================== //
-// addr:      006dd738
-// name:      BehaviourCreateWithKey
-// signature: DWS-native: function BehaviourCreateWithKey(gohnd: Integer; const classname, key: String; usecurrentparser: Boolean): Integer
-// body_size: 265
-// callers (0): (none)
-// callees (10): FUN_0040470c, FUN_004c4254, FUN_004c4a74, FUN_004c4a80, FUN_004c4c38, FUN_004cc3e4, FUN_004cc8bc, FUN_00706090, ... +2 more
-// ====================================================================== //
+// --- BehaviourCreateWithKey  @006dd738  body=265  c=0/10 ---
+//   callees: FUN_0040470c, FUN_004c4254, FUN_004c4a74, FUN_004c4a80, FUN_004c4c38, FUN_004cc3e4, FUN_004cc8bc, FUN_00706090, ... +2 more
 
 
 /* DWS-native: function BehaviourCreateWithKey(gohnd: Integer; const classname, key: String;
@@ -252,14 +228,8 @@ int __stdcall BehaviourCreateWithKey(int gohnd,char *classname,char *key,bool us
 }
 
 
-// ====================================================================== //
-// addr:      006dd66c
-// name:      BehaviourDestroy
-// signature: DWS-native: procedure BehaviourDestroy(behaviour: Integer)
-// body_size: 26
-// callers (0): (none)
-// callees (1): FUN_006d87ec
-// ====================================================================== //
+// --- BehaviourDestroy  @006dd66c  body=26  c=0/1 ---
+//   callees: FUN_006d87ec
 
 
 /* DWS-native: procedure BehaviourDestroy(behaviour: Integer) */
@@ -277,14 +247,8 @@ void __stdcall BehaviourDestroy(int behaviour)
 }
 
 
-// ====================================================================== //
-// addr:      006de9ac
-// name:      BehaviourInertiaApplyForce
-// signature: DWS-native: procedure BehaviourInertiaApplyForce(behaviour: Integer; forcex, forcey, forcez, forcew: Float)
-// body_size: 83
-// callers (0): (none)
-// callees (5): FUN_004a21e8, FUN_0050b6d4, FUN_005f2908, FUN_006d87a4, GetDMScriptRoot
-// ====================================================================== //
+// --- BehaviourInertiaApplyForce  @006de9ac  body=83  c=0/5 ---
+//   callees: FUN_004a21e8, FUN_0050b6d4, FUN_005f2908, FUN_006d87a4, GetDMScriptRoot
 
 
 /* DWS-native: procedure BehaviourInertiaApplyForce(behaviour: Integer; forcex, forcey, forcez,
@@ -312,14 +276,8 @@ BehaviourInertiaApplyForce(int behaviour,float forcex,float forcey,float forcez,
 }
 
 
-// ====================================================================== //
-// addr:      006dea00
-// name:      BehaviourInertiaApplyTorque
-// signature: DWS-native: procedure BehaviourInertiaApplyTorque(behaviour: Integer; turntorque, rolltorque, pitchtorque: Float)
-// body_size: 69
-// callers (0): (none)
-// callees (4): FUN_0050b6d4, FUN_005f295c, FUN_006d87a4, GetDMScriptRoot
-// ====================================================================== //
+// --- BehaviourInertiaApplyTorque  @006dea00  body=69  c=0/4 ---
+//   callees: FUN_0050b6d4, FUN_005f295c, FUN_006d87a4, GetDMScriptRoot
 
 
 /* DWS-native: procedure BehaviourInertiaApplyTorque(behaviour: Integer; turntorque, rolltorque,
@@ -343,14 +301,8 @@ BehaviourInertiaApplyTorque(int behaviour,float turntorque,float rolltorque,floa
 }
 
 
-// ====================================================================== //
-// addr:      006de958
-// name:      BehaviourInertiaApplyTranslationAcceleration
-// signature: DWS-native: procedure BehaviourInertiaApplyTranslationAcceleration(behaviour: Integer; accelx, accely, accelz, accelw: Float)
-// body_size: 83
-// callers (0): (none)
-// callees (5): FUN_004a21e8, FUN_0050b6d4, FUN_005f28c8, FUN_006d87a4, GetDMScriptRoot
-// ====================================================================== //
+// --- BehaviourInertiaApplyTranslationAcceleration  @006de958  body=83  c=0/5 ---
+//   callees: FUN_004a21e8, FUN_0050b6d4, FUN_005f28c8, FUN_006d87a4, GetDMScriptRoot
 
 
 /* DWS-native: procedure BehaviourInertiaApplyTranslationAcceleration(behaviour: Integer; accelx,
@@ -379,14 +331,8 @@ BehaviourInertiaApplyTranslationAcceleration
 }
 
 
-// ====================================================================== //
-// addr:      006dea48
-// name:      BehaviourInertiaMirrorTranslation
-// signature: DWS-native: procedure BehaviourInertiaMirrorTranslation(behaviour: Integer)
-// body_size: 24
-// callers (0): (none)
-// callees (2): FUN_005f29b0, FUN_006d87a4
-// ====================================================================== //
+// --- BehaviourInertiaMirrorTranslation  @006dea48  body=24  c=0/2 ---
+//   callees: FUN_005f29b0, FUN_006d87a4
 
 
 /* DWS-native: procedure BehaviourInertiaMirrorTranslation(behaviour: Integer) */
@@ -404,14 +350,8 @@ void __stdcall BehaviourInertiaMirrorTranslation(int behaviour)
 }
 
 
-// ====================================================================== //
-// addr:      006dea60
-// name:      BehaviourInertiaSurfaceBounce
-// signature: DWS-native: procedure BehaviourInertiaSurfaceBounce(behaviour: Integer; surfacenormalx, surfacenormaly, surfacenormalz, surfacenormalw, restitution: Float)
-// body_size: 61
-// callers (0): (none)
-// callees (3): FUN_004a21e8, FUN_005f29bc, FUN_006d87a4
-// ====================================================================== //
+// --- BehaviourInertiaSurfaceBounce  @006dea60  body=61  c=0/3 ---
+//   callees: FUN_004a21e8, FUN_005f29bc, FUN_006d87a4
 
 
 /* DWS-native: procedure BehaviourInertiaSurfaceBounce(behaviour: Integer; surfacenormalx,
@@ -436,14 +376,8 @@ BehaviourInertiaSurfaceBounce
 }
 
 
-// ====================================================================== //
-// addr:      006de884
-// name:      GetBehaviourAffineVectorProperty
-// signature: DWS-native: procedure GetBehaviourAffineVectorProperty(behaviour: Integer; const name: String; var x, y, z: Float)
-// body_size: 60
-// callers (0): (none)
-// callees (1): FUN_006d87ec
-// ====================================================================== //
+// --- GetBehaviourAffineVectorProperty  @006de884  body=60  c=0/1 ---
+//   callees: FUN_006d87ec
 
 
 /* DWS-native: procedure GetBehaviourAffineVectorProperty(behaviour: Integer; const name: String;
@@ -467,14 +401,8 @@ void __stdcall GetBehaviourAffineVectorProperty(int behaviour,char *name,float *
 }
 
 
-// ====================================================================== //
-// addr:      006de538
-// name:      GetBehaviourBaseObject
-// signature: DWS-native: function GetBehaviourBaseObject(behaviour: Integer): Integer
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_004cc5c8, FUN_006d87ec
-// ====================================================================== //
+// --- GetBehaviourBaseObject  @006de538  body=34  c=0/2 ---
+//   callees: FUN_004cc5c8, FUN_006d87ec
 
 
 /* DWS-native: function GetBehaviourBaseObject(behaviour: Integer): Integer */
@@ -495,14 +423,8 @@ int __stdcall GetBehaviourBaseObject(int behaviour)
 }
 
 
-// ====================================================================== //
-// addr:      006de79c
-// name:      GetBehaviourBoolProperty
-// signature: DWS-native: function GetBehaviourBoolProperty(behaviour: Integer; const name: String): Boolean
-// body_size: 31
-// callers (0): (none)
-// callees (1): FUN_006d87ec
-// ====================================================================== //
+// --- GetBehaviourBoolProperty  @006de79c  body=31  c=0/1 ---
+//   callees: FUN_006d87ec
 
 
 /* DWS-native: function GetBehaviourBoolProperty(behaviour: Integer; const name: String): Boolean */
@@ -524,14 +446,8 @@ bool __stdcall GetBehaviourBoolProperty(int behaviour,char *name)
 }
 
 
-// ====================================================================== //
-// addr:      006dd8e8
-// name:      GetBehaviourByClassName
-// signature: DWS-native: function GetBehaviourByClassName(gohnd: Integer; const classname: String): Integer
-// body_size: 94
-// callers (0): (none)
-// callees (7): FUN_004c4254, FUN_004c4ba0, FUN_004cc3e4, FUN_004cc40c, FUN_00706090, GetDMScriptRoot, thunk_FUN_004047b0
-// ====================================================================== //
+// --- GetBehaviourByClassName  @006dd8e8  body=94  c=0/7 ---
+//   callees: FUN_004c4254, FUN_004c4ba0, FUN_004cc3e4, FUN_004cc40c, FUN_00706090, GetDMScriptRoot, thunk_FUN_004047b0
 
 
 /* DWS-native: function GetBehaviourByClassName(gohnd: Integer; const classname: String): Integer */
@@ -565,14 +481,8 @@ int __stdcall GetBehaviourByClassName(int gohnd,char *classname)
 }
 
 
-// ====================================================================== //
-// addr:      006dd9ac
-// name:      GetBehaviourByIndex
-// signature: DWS-native: function GetBehaviourByIndex(gohnd: Integer; const index: Integer): Integer
-// body_size: 86
-// callers (0): (none)
-// callees (5): FUN_004cc3e4, FUN_004cc40c, FUN_004cc8bc, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetBehaviourByIndex  @006dd9ac  body=86  c=0/5 ---
+//   callees: FUN_004cc3e4, FUN_004cc40c, FUN_004cc8bc, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetBehaviourByIndex(gohnd: Integer; const index: Integer): Integer */
@@ -601,14 +511,8 @@ int __stdcall GetBehaviourByIndex(int gohnd,int index)
 }
 
 
-// ====================================================================== //
-// addr:      006dd948
-// name:      GetBehaviourByKey
-// signature: DWS-native: function GetBehaviourByKey(gohnd: Integer; const key: String): Integer
-// body_size: 98
-// callers (0): (none)
-// callees (6): FUN_004c4bf0, FUN_004cc3e4, FUN_004cc40c, FUN_004cc8bc, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetBehaviourByKey  @006dd948  body=98  c=0/6 ---
+//   callees: FUN_004c4bf0, FUN_004cc3e4, FUN_004cc40c, FUN_004cc8bc, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetBehaviourByKey(gohnd: Integer; const key: String): Integer */
@@ -640,14 +544,8 @@ int __stdcall GetBehaviourByKey(int gohnd,char *key)
 }
 
 
-// ====================================================================== //
-// addr:      006de470
-// name:      GetBehaviourClassName
-// signature: DWS-native: function GetBehaviourClassName(behaviour: Integer): String
-// body_size: 71
-// callers (0): (none)
-// callees (4): FUN_004044c4, FUN_00405400, FUN_00405664, FUN_006d87ec
-// ====================================================================== //
+// --- GetBehaviourClassName  @006de470  body=71  c=0/4 ---
+//   callees: FUN_004044c4, FUN_00405400, FUN_00405664, FUN_006d87ec
 
 
 /* DWS-native: function GetBehaviourClassName(behaviour: Integer): String */
@@ -672,14 +570,8 @@ char * __stdcall GetBehaviourClassName(int behaviour)
 }
 
 
-// ====================================================================== //
-// addr:      006dda04
-// name:      GetBehaviourCount
-// signature: DWS-native: function GetBehaviourCount(gohnd: Integer): Integer
-// body_size: 53
-// callers (0): (none)
-// callees (4): FUN_004cc3e4, FUN_004cc40c, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetBehaviourCount  @006dda04  body=53  c=0/4 ---
+//   callees: FUN_004cc3e4, FUN_004cc40c, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetBehaviourCount(gohnd: Integer): Integer */
@@ -701,14 +593,8 @@ int __stdcall GetBehaviourCount(int gohnd)
 }
 
 
-// ====================================================================== //
-// addr:      006de7dc
-// name:      GetBehaviourFloatProperty
-// signature: DWS-native: function GetBehaviourFloatProperty(behaviour: Integer; const name: String): Float
-// body_size: 43
-// callers (0): (none)
-// callees (1): FUN_006d87ec
-// ====================================================================== //
+// --- GetBehaviourFloatProperty  @006de7dc  body=43  c=0/1 ---
+//   callees: FUN_006d87ec
 
 
 /* DWS-native: function GetBehaviourFloatProperty(behaviour: Integer; const name: String): Float */
@@ -730,14 +616,8 @@ float __stdcall GetBehaviourFloatProperty(int behaviour,char *name)
 }
 
 
-// ====================================================================== //
-// addr:      006de438
-// name:      GetBehaviourIndex
-// signature: DWS-native: function GetBehaviourIndex(behaviour: Integer): Integer
-// body_size: 28
-// callers (0): (none)
-// callees (2): FUN_004c45e8, FUN_006d87ec
-// ====================================================================== //
+// --- GetBehaviourIndex  @006de438  body=28  c=0/2 ---
+//   callees: FUN_004c45e8, FUN_006d87ec
 
 
 /* DWS-native: function GetBehaviourIndex(behaviour: Integer): Integer */
@@ -758,14 +638,8 @@ int __stdcall GetBehaviourIndex(int behaviour)
 }
 
 
-// ====================================================================== //
-// addr:      006de7bc
-// name:      GetBehaviourIntProperty
-// signature: DWS-native: function GetBehaviourIntProperty(behaviour: Integer; const name: String): Integer
-// body_size: 31
-// callers (0): (none)
-// callees (1): FUN_006d87ec
-// ====================================================================== //
+// --- GetBehaviourIntProperty  @006de7bc  body=31  c=0/1 ---
+//   callees: FUN_006d87ec
 
 
 /* DWS-native: function GetBehaviourIntProperty(behaviour: Integer; const name: String): Integer */
@@ -787,14 +661,8 @@ int __stdcall GetBehaviourIntProperty(int behaviour,char *name)
 }
 
 
-// ====================================================================== //
-// addr:      006de4b8
-// name:      GetBehaviourKey
-// signature: DWS-native: function GetBehaviourKey(behaviour: Integer): String
-// body_size: 47
-// callers (0): (none)
-// callees (3): FUN_00405400, FUN_00405454, FUN_006d87ec
-// ====================================================================== //
+// --- GetBehaviourKey  @006de4b8  body=47  c=0/3 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_006d87ec
 
 
 /* DWS-native: function GetBehaviourKey(behaviour: Integer): String */
@@ -817,14 +685,8 @@ char * __stdcall GetBehaviourKey(int behaviour)
 }
 
 
-// ====================================================================== //
-// addr:      006de5a4
-// name:      GetBehaviourPropertiesToParser
-// signature: DWS-native: function GetBehaviourPropertiesToParser(behaviour: Integer): Boolean
-// body_size: 70
-// callers (0): (none)
-// callees (3): FUN_006d87ec, FUN_00895878, GetDMScriptRoot
-// ====================================================================== //
+// --- GetBehaviourPropertiesToParser  @006de5a4  body=70  c=0/3 ---
+//   callees: FUN_006d87ec, FUN_00895878, GetDMScriptRoot
 
 
 /* DWS-native: function GetBehaviourPropertiesToParser(behaviour: Integer): Boolean */
@@ -852,14 +714,8 @@ bool __stdcall GetBehaviourPropertiesToParser(int behaviour)
 }
 
 
-// ====================================================================== //
-// addr:      006de628
-// name:      GetBehaviourPropertiesToParserByHandle
-// signature: DWS-native: function GetBehaviourPropertiesToParserByHandle(behaviour, parser: Integer): Boolean
-// body_size: 63
-// callers (0): (none)
-// callees (3): FUN_006d87ec, FUN_006d88c4, FUN_00895878
-// ====================================================================== //
+// --- GetBehaviourPropertiesToParserByHandle  @006de628  body=63  c=0/3 ---
+//   callees: FUN_006d87ec, FUN_006d88c4, FUN_00895878
 
 
 /* DWS-native: function GetBehaviourPropertiesToParserByHandle(behaviour, parser: Integer): Boolean
@@ -886,14 +742,8 @@ bool __stdcall GetBehaviourPropertiesToParserByHandle(int behaviour,int parser)
 }
 
 
-// ====================================================================== //
-// addr:      006de808
-// name:      GetBehaviourStringProperty
-// signature: DWS-native: function GetBehaviourStringProperty(behaviour: Integer; const name: String): String
-// body_size: 49
-// callers (0): (none)
-// callees (2): FUN_00405400, FUN_006d87ec
-// ====================================================================== //
+// --- GetBehaviourStringProperty  @006de808  body=49  c=0/2 ---
+//   callees: FUN_00405400, FUN_006d87ec
 
 
 /* DWS-native: function GetBehaviourStringProperty(behaviour: Integer; const name: String): String
@@ -917,14 +767,8 @@ char * __stdcall GetBehaviourStringProperty(int behaviour,char *name)
 }
 
 
-// ====================================================================== //
-// addr:      006dd638
-// name:      GetBehaviourUniqueItem
-// signature: DWS-native: function GetBehaviourUniqueItem(const classname: String): Boolean
-// body_size: 49
-// callers (0): (none)
-// callees (2): FUN_004c4254, thunk_FUN_004047b0
-// ====================================================================== //
+// --- GetBehaviourUniqueItem  @006dd638  body=49  c=0/2 ---
+//   callees: FUN_004c4254, thunk_FUN_004047b0
 
 
 /* DWS-native: function GetBehaviourUniqueItem(const classname: String): Boolean */
@@ -945,14 +789,8 @@ bool __stdcall GetBehaviourUniqueItem(char *classname)
 }
 
 
-// ====================================================================== //
-// addr:      006de83c
-// name:      GetBehaviourVectorProperty
-// signature: DWS-native: procedure GetBehaviourVectorProperty(behaviour: Integer; const name: String; var x, y, z, w: Float)
-// body_size: 71
-// callers (0): (none)
-// callees (1): FUN_006d87ec
-// ====================================================================== //
+// --- GetBehaviourVectorProperty  @006de83c  body=71  c=0/1 ---
+//   callees: FUN_006d87ec
 
 
 /* DWS-native: procedure GetBehaviourVectorProperty(behaviour: Integer; const name: String; var x,
@@ -977,14 +815,8 @@ void __stdcall GetBehaviourVectorProperty(int behaviour,char *name,float *x,floa
 }
 
 
-// ====================================================================== //
-// addr:      006de580
-// name:      IsBehaviour
-// signature: DWS-native: function IsBehaviour(handle: Integer): Boolean
-// body_size: 33
-// callers (0): (none)
-// callees (1): FUN_006d887c
-// ====================================================================== //
+// --- IsBehaviour  @006de580  body=33  c=0/1 ---
+//   callees: FUN_006d887c
 
 
 /* DWS-native: function IsBehaviour(handle: Integer): Boolean */
@@ -1001,14 +833,8 @@ bool __stdcall IsBehaviour(int handle)
 }
 
 
-// ====================================================================== //
-// addr:      006de778
-// name:      SetBehaviourAffineVectorProperty
-// signature: DWS-native: procedure SetBehaviourAffineVectorProperty(behaviour: Integer; const name: String; x, y, z: Float)
-// body_size: 36
-// callers (0): (none)
-// callees (1): FUN_006d87ec
-// ====================================================================== //
+// --- SetBehaviourAffineVectorProperty  @006de778  body=36  c=0/1 ---
+//   callees: FUN_006d87ec
 
 
 /* DWS-native: procedure SetBehaviourAffineVectorProperty(behaviour: Integer; const name: String; x,
@@ -1027,14 +853,8 @@ void __stdcall SetBehaviourAffineVectorProperty(int behaviour,char *name,float x
 }
 
 
-// ====================================================================== //
-// addr:      006de69c
-// name:      SetBehaviourBoolProperty
-// signature: DWS-native: procedure SetBehaviourBoolProperty(behaviour: Integer; const name: String; value: Boolean)
-// body_size: 32
-// callers (0): (none)
-// callees (1): FUN_006d87ec
-// ====================================================================== //
+// --- SetBehaviourBoolProperty  @006de69c  body=32  c=0/1 ---
+//   callees: FUN_006d87ec
 
 
 /* DWS-native: procedure SetBehaviourBoolProperty(behaviour: Integer; const name: String; value:
@@ -1053,14 +873,8 @@ void __stdcall SetBehaviourBoolProperty(int behaviour,char *name,bool value)
 }
 
 
-// ====================================================================== //
-// addr:      006de6dc
-// name:      SetBehaviourFloatProperty
-// signature: DWS-native: procedure SetBehaviourFloatProperty(behaviour: Integer; const name: String; value: Float)
-// body_size: 30
-// callers (0): (none)
-// callees (1): FUN_006d87ec
-// ====================================================================== //
+// --- SetBehaviourFloatProperty  @006de6dc  body=30  c=0/1 ---
+//   callees: FUN_006d87ec
 
 
 /* DWS-native: procedure SetBehaviourFloatProperty(behaviour: Integer; const name: String; value:
@@ -1079,14 +893,8 @@ void __stdcall SetBehaviourFloatProperty(int behaviour,char *name,float value)
 }
 
 
-// ====================================================================== //
-// addr:      006de454
-// name:      SetBehaviourIndex
-// signature: DWS-native: procedure SetBehaviourIndex(behaviour, index: Integer)
-// body_size: 27
-// callers (0): (none)
-// callees (2): FUN_004c458c, FUN_006d87ec
-// ====================================================================== //
+// --- SetBehaviourIndex  @006de454  body=27  c=0/2 ---
+//   callees: FUN_004c458c, FUN_006d87ec
 
 
 /* DWS-native: procedure SetBehaviourIndex(behaviour, index: Integer) */
@@ -1104,14 +912,8 @@ void __stdcall SetBehaviourIndex(int behaviour,int index)
 }
 
 
-// ====================================================================== //
-// addr:      006de6bc
-// name:      SetBehaviourIntProperty
-// signature: DWS-native: procedure SetBehaviourIntProperty(behaviour: Integer; const name: String; value: Integer)
-// body_size: 32
-// callers (0): (none)
-// callees (1): FUN_006d87ec
-// ====================================================================== //
+// --- SetBehaviourIntProperty  @006de6bc  body=32  c=0/1 ---
+//   callees: FUN_006d87ec
 
 
 /* DWS-native: procedure SetBehaviourIntProperty(behaviour: Integer; const name: String; value:
@@ -1130,14 +932,8 @@ void __stdcall SetBehaviourIntProperty(int behaviour,char *name,int value)
 }
 
 
-// ====================================================================== //
-// addr:      006de4e8
-// name:      SetBehaviourKey
-// signature: DWS-native: procedure SetBehaviourKey(behaviour: Integer; key: String)
-// body_size: 67
-// callers (0): (none)
-// callees (3): FUN_00405400, FUN_004058b0, FUN_006d87ec
-// ====================================================================== //
+// --- SetBehaviourKey  @006de4e8  body=67  c=0/3 ---
+//   callees: FUN_00405400, FUN_004058b0, FUN_006d87ec
 
 
 /* DWS-native: procedure SetBehaviourKey(behaviour: Integer; key: String) */
@@ -1171,14 +967,8 @@ void __stdcall SetBehaviourKey(int behaviour,char *key)
 }
 
 
-// ====================================================================== //
-// addr:      006de5ec
-// name:      SetBehaviourPropertiesFromParser
-// signature: DWS-native: function SetBehaviourPropertiesFromParser(behaviour: Integer): Boolean
-// body_size: 57
-// callers (0): (none)
-// callees (2): FUN_006d87ec, GetDMScriptRoot
-// ====================================================================== //
+// --- SetBehaviourPropertiesFromParser  @006de5ec  body=57  c=0/2 ---
+//   callees: FUN_006d87ec, GetDMScriptRoot
 
 
 /* DWS-native: function SetBehaviourPropertiesFromParser(behaviour: Integer): Boolean */
@@ -1204,14 +994,8 @@ bool __stdcall SetBehaviourPropertiesFromParser(int behaviour)
 }
 
 
-// ====================================================================== //
-// addr:      006de668
-// name:      SetBehaviourPropertiesFromParserByHandle
-// signature: DWS-native: function SetBehaviourPropertiesFromParserByHandle(behaviour, parser: Integer): Boolean
-// body_size: 50
-// callers (0): (none)
-// callees (2): FUN_006d87ec, FUN_006d88c4
-// ====================================================================== //
+// --- SetBehaviourPropertiesFromParserByHandle  @006de668  body=50  c=0/2 ---
+//   callees: FUN_006d87ec, FUN_006d88c4
 
 
 /* DWS-native: function SetBehaviourPropertiesFromParserByHandle(behaviour, parser: Integer):
@@ -1237,14 +1021,8 @@ bool __stdcall SetBehaviourPropertiesFromParserByHandle(int behaviour,int parser
 }
 
 
-// ====================================================================== //
-// addr:      006de6fc
-// name:      SetBehaviourStringProperty
-// signature: DWS-native: procedure SetBehaviourStringProperty(behaviour: Integer; const name: String; value: String)
-// body_size: 71
-// callers (0): (none)
-// callees (3): FUN_00405400, FUN_004058b0, FUN_006d87ec
-// ====================================================================== //
+// --- SetBehaviourStringProperty  @006de6fc  body=71  c=0/3 ---
+//   callees: FUN_00405400, FUN_004058b0, FUN_006d87ec
 
 
 /* DWS-native: procedure SetBehaviourStringProperty(behaviour: Integer; const name: String; value:
@@ -1279,14 +1057,8 @@ void __stdcall SetBehaviourStringProperty(int behaviour,char *name,char *value)
 }
 
 
-// ====================================================================== //
-// addr:      006de750
-// name:      SetBehaviourVectorProperty
-// signature: DWS-native: procedure SetBehaviourVectorProperty(behaviour: Integer; const name: String; x, y, z, w: Float)
-// body_size: 39
-// callers (0): (none)
-// callees (1): FUN_006d87ec
-// ====================================================================== //
+// --- SetBehaviourVectorProperty  @006de750  body=39  c=0/1 ---
+//   callees: FUN_006d87ec
 
 
 /* DWS-native: procedure SetBehaviourVectorProperty(behaviour: Integer; const name: String; x, y, z,

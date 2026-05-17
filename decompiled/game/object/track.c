@@ -4,93 +4,87 @@
 // =============================================================== //
 //
 // Table of contents:
-//   GameObjectTrackPointAddByHandle                              @ 00646884  body=75, callers=0
-//   GameObjectTrackPointAddFollowPointByHandle                   @ 00647b98  body=64, callers=0
-//   GameObjectTrackPointClearByHandle                            @ 00646804  body=35, callers=0
-//   GameObjectTrackPointClearFollowPointsByHandle                @ 00647bd8  body=35, callers=0
-//   GameObjectTrackPointDeleteByHandle                           @ 006469f4  body=53, callers=0
-//   GameObjectTrackPointInsertByHandle                           @ 00646930  body=78, callers=0
-//   GameObjectTrackPointSetByHandle                              @ 00646980  body=116, callers=0
-//   GetGameObjectTrackPointAnimationNameMoveByHandle             @ 0064644c  body=58, callers=0
-//   GetGameObjectTrackPointAnimationNameStandByHandle            @ 00646554  body=58, callers=0
-//   GetGameObjectTrackPointCoordsByIndexByHandle                 @ 0064da04  body=113, callers=0
-//   GetGameObjectTrackPointCorrectIntervalByHandle               @ 00655ed4  body=40, callers=0
-//   GetGameObjectTrackPointCountByHandle                         @ 0064be54  body=39, callers=0
-//   GetGameObjectTrackPointCurrentPointDirectionXByHandle        @ 0064be7c  body=65, callers=0
-//   GetGameObjectTrackPointCurrentPointDirectionYByHandle        @ 0064bec0  body=63, callers=0
-//   GetGameObjectTrackPointCurrentPointDirectionZByHandle        @ 0064bf00  body=63, callers=0
-//   GetGameObjectTrackPointCurrentPointIndexByHandle             @ 0064638c  body=37, callers=0
-//   GetGameObjectTrackPointCurrentPresetByHandle                 @ 00650568  body=66, callers=0
-//   GetGameObjectTrackPointEndPointIndexByHandle                 @ 00646708  body=39, callers=0
-//   GetGameObjectTrackPointExtPoint                              @ 006506a8  body=56, callers=0
-//   GetGameObjectTrackPointExtPointEnabled                       @ 006504fc  body=37, callers=0
-//   GetGameObjectTrackPointFollowTheFlagmanPointIndexByHandle    @ 00647c24  body=41, callers=0
-//   GetGameObjectTrackPointIndexDirectionXByHandle               @ 0064bf40  body=68, callers=0
-//   GetGameObjectTrackPointIndexDirectionYByHandle               @ 0064bf84  body=66, callers=0
-//   GetGameObjectTrackPointIndexDirectionZByHandle               @ 0064bfc8  body=66, callers=0
-//   GetGameObjectTrackPointMoveStepByHandle                      @ 0064786c  body=48, callers=0
-//   GetGameObjectTrackPointMoveStepIntervalByHandle              @ 00647790  body=37, callers=0
-//   GetGameObjectTrackPointMovementModeByHandle                  @ 00646260  body=62, callers=0
-//   GetGameObjectTrackPointMovementModeIntByHandle               @ 006462cc  body=46, callers=0
-//   GetGameObjectTrackPointNewPresetByHandle                     @ 006505f0  body=66, callers=0
-//   GetGameObjectTrackPointOnStateExtPointReached                @ 006503d4  body=45, callers=0
-//   GetGameObjectTrackPointOnStatePresetSwitchReached            @ 006504a4  body=48, callers=0
-//   GetGameObjectTrackPointPresetFBAnimationByHandle             @ 00650434  body=61, callers=0
-//   GetGameObjectTrackPointRaycastArrow                          @ 00646780  body=43, callers=0
-//   GetGameObjectTrackPointSkipEpsilonByHandle                   @ 006574b8  body=51, callers=0
-//   GetGameObjectTrackPointSkipFactorByHandle                    @ 006573f8  body=51, callers=0
-//   GetGameObjectTrackPointSkipPointsByHandle                    @ 00657344  body=40, callers=0
-//   GetGameObjectTrackPointSkipQuadTreeByHandle                  @ 0065756c  body=40, callers=0
-//   GetGameObjectTrackPointStartPointIndexByHandle               @ 006466b8  body=39, callers=0
-//   GetGameObjectTrackPointTagByIndexByHandle                    @ 006575bc  body=72, callers=0
-//   GetGameObjectTrackPointTurnStepByHandle                      @ 006479c8  body=48, callers=0
-//   GetGameObjectTrackPointTurnStepIntervalByHandle              @ 0064791c  body=37, callers=0
-//   GetGameObjectTrackPointUseAnimationCyclesByHandle            @ 006465bc  body=41, callers=0
-//   GetGameObjectTrackPointVisibleByHandle                       @ 006572a0  body=37, callers=0
-//   SetGameObjectTrackPointAnimationNamesByHandle                @ 006464d4  body=62, callers=0
-//   SetGameObjectTrackPointCorrectIntervalByHandle               @ 00655efc  body=39, callers=0
-//   SetGameObjectTrackPointCurrentPointIndexByHandle             @ 006463e4  body=38, callers=0
-//   SetGameObjectTrackPointCurrentPresetByHandle                 @ 00650524  body=66, callers=0
-//   SetGameObjectTrackPointExtPoint                              @ 00650668  body=64, callers=0
-//   SetGameObjectTrackPointExtPointEnabled                       @ 006504d4  body=38, callers=0
-//   SetGameObjectTrackPointFollowAnimMove                        @ 00647b38  body=47, callers=0
-//   SetGameObjectTrackPointFollowAnimStand                       @ 00647b68  body=47, callers=0
-//   SetGameObjectTrackPointFollowAutoMovement                    @ 00647a48  body=39, callers=0
-//   SetGameObjectTrackPointFollowMaxMoveStep                     @ 00647a98  body=39, callers=0
-//   SetGameObjectTrackPointFollowMaxTurnStep                     @ 00647ae8  body=39, callers=0
-//   SetGameObjectTrackPointFollowMinMoveStep                     @ 00647a70  body=39, callers=0
-//   SetGameObjectTrackPointFollowMinTurnStep                     @ 00647ac0  body=39, callers=0
-//   SetGameObjectTrackPointFollowMoveMaxRange                    @ 00647b10  body=39, callers=0
-//   SetGameObjectTrackPointFollowTheFlagmanByHandle              @ 00647bfc  body=39, callers=0
-//   SetGameObjectTrackPointMoveStepByHandle                      @ 006478cc  body=38, callers=0
-//   SetGameObjectTrackPointMoveStepIntervalByHandle              @ 006477b8  body=36, callers=0
-//   SetGameObjectTrackPointMovementModeByHandle                  @ 00646330  body=49, callers=0
-//   SetGameObjectTrackPointNewPresetByHandle                     @ 006505ac  body=66, callers=0
-//   SetGameObjectTrackPointOnStateExtPointReached                @ 006503a4  body=45, callers=0
-//   SetGameObjectTrackPointOnStatePresetSwitchReached            @ 00650474  body=47, callers=0
-//   SetGameObjectTrackPointPresetFBAnimationByHandle             @ 00650404  body=47, callers=0
-//   SetGameObjectTrackPointPresetForceUpdate                     @ 00650634  body=50, callers=0
-//   SetGameObjectTrackPointRaycastArrow                          @ 00646730  body=75, callers=0
-//   SetGameObjectTrackPointSkipEpsilonByHandle                   @ 006574ec  body=39, callers=0
-//   SetGameObjectTrackPointSkipFactorByHandle                    @ 0065742c  body=39, callers=0
-//   SetGameObjectTrackPointSkipPointsByHandle                    @ 0065736c  body=39, callers=0
-//   SetGameObjectTrackPointSkipQuadTreeByHandle                  @ 00657594  body=39, callers=0
-//   SetGameObjectTrackPointTagByIndexByHandle                    @ 00657604  body=71, callers=0
-//   SetGameObjectTrackPointTurnStepByHandle                      @ 00647a24  body=36, callers=0
-//   SetGameObjectTrackPointTurnStepIntervalByHandle              @ 00647970  body=36, callers=0
-//   SetGameObjectTrackPointUseAnimationCyclesByHandle            @ 00646640  body=75, callers=0
-//   SetGameObjectTrackPointVisibleByHandle                       @ 006572c8  body=36, callers=0
+//   GameObjectTrackPointAddByHandle                              @ 00646884  body=75, c=0/5
+//   GameObjectTrackPointAddFollowPointByHandle                   @ 00647b98  body=64, c=0/4
+//   GameObjectTrackPointClearByHandle                            @ 00646804  body=35, c=0/3
+//   GameObjectTrackPointClearFollowPointsByHandle                @ 00647bd8  body=35, c=0/3
+//   GameObjectTrackPointDeleteByHandle                           @ 006469f4  body=53, c=0/4
+//   GameObjectTrackPointInsertByHandle                           @ 00646930  body=78, c=0/5
+//   GameObjectTrackPointSetByHandle                              @ 00646980  body=116, c=0/6
+//   GetGameObjectTrackPointAnimationNameMoveByHandle             @ 0064644c  body=58, c=0/4
+//   GetGameObjectTrackPointAnimationNameStandByHandle            @ 00646554  body=58, c=0/4
+//   GetGameObjectTrackPointCoordsByIndexByHandle                 @ 0064da04  body=113, c=0/4
+//   GetGameObjectTrackPointCorrectIntervalByHandle               @ 00655ed4  body=40, c=0/2
+//   GetGameObjectTrackPointCountByHandle                         @ 0064be54  body=39, c=0/3
+//   GetGameObjectTrackPointCurrentPointDirectionXByHandle        @ 0064be7c  body=65, c=0/3
+//   GetGameObjectTrackPointCurrentPointDirectionYByHandle        @ 0064bec0  body=63, c=0/3
+//   GetGameObjectTrackPointCurrentPointDirectionZByHandle        @ 0064bf00  body=63, c=0/3
+//   GetGameObjectTrackPointCurrentPointIndexByHandle             @ 0064638c  body=37, c=0/2
+//   GetGameObjectTrackPointCurrentPresetByHandle                 @ 00650568  body=66, c=0/3
+//   GetGameObjectTrackPointEndPointIndexByHandle                 @ 00646708  body=39, c=0/3
+//   GetGameObjectTrackPointExtPoint                              @ 006506a8  body=56, c=0/2
+//   GetGameObjectTrackPointExtPointEnabled                       @ 006504fc  body=37, c=0/2
+//   GetGameObjectTrackPointFollowTheFlagmanPointIndexByHandle    @ 00647c24  body=41, c=0/2
+//   GetGameObjectTrackPointIndexDirectionXByHandle               @ 0064bf40  body=68, c=0/3
+//   GetGameObjectTrackPointIndexDirectionYByHandle               @ 0064bf84  body=66, c=0/3
+//   GetGameObjectTrackPointIndexDirectionZByHandle               @ 0064bfc8  body=66, c=0/3
+//   GetGameObjectTrackPointMoveStepByHandle                      @ 0064786c  body=48, c=0/2
+//   GetGameObjectTrackPointMoveStepIntervalByHandle              @ 00647790  body=37, c=0/2
+//   GetGameObjectTrackPointMovementModeByHandle                  @ 00646260  body=62, c=0/4
+//   GetGameObjectTrackPointMovementModeIntByHandle               @ 006462cc  body=46, c=0/3
+//   GetGameObjectTrackPointNewPresetByHandle                     @ 006505f0  body=66, c=0/3
+//   GetGameObjectTrackPointOnStateExtPointReached                @ 006503d4  body=45, c=0/3
+//   GetGameObjectTrackPointOnStatePresetSwitchReached            @ 006504a4  body=48, c=0/3
+//   GetGameObjectTrackPointPresetFBAnimationByHandle             @ 00650434  body=61, c=0/4
+//   GetGameObjectTrackPointRaycastArrow                          @ 00646780  body=43, c=0/2
+//   GetGameObjectTrackPointSkipEpsilonByHandle                   @ 006574b8  body=51, c=0/2
+//   GetGameObjectTrackPointSkipFactorByHandle                    @ 006573f8  body=51, c=0/2
+//   GetGameObjectTrackPointSkipPointsByHandle                    @ 00657344  body=40, c=0/2
+//   GetGameObjectTrackPointSkipQuadTreeByHandle                  @ 0065756c  body=40, c=0/2
+//   GetGameObjectTrackPointStartPointIndexByHandle               @ 006466b8  body=39, c=0/3
+//   GetGameObjectTrackPointTagByIndexByHandle                    @ 006575bc  body=72, c=0/4
+//   GetGameObjectTrackPointTurnStepByHandle                      @ 006479c8  body=48, c=0/2
+//   GetGameObjectTrackPointTurnStepIntervalByHandle              @ 0064791c  body=37, c=0/2
+//   GetGameObjectTrackPointUseAnimationCyclesByHandle            @ 006465bc  body=41, c=0/2
+//   GetGameObjectTrackPointVisibleByHandle                       @ 006572a0  body=37, c=0/2
+//   SetGameObjectTrackPointAnimationNamesByHandle                @ 006464d4  body=62, c=0/3
+//   SetGameObjectTrackPointCorrectIntervalByHandle               @ 00655efc  body=39, c=0/2
+//   SetGameObjectTrackPointCurrentPointIndexByHandle             @ 006463e4  body=38, c=0/3
+//   SetGameObjectTrackPointCurrentPresetByHandle                 @ 00650524  body=66, c=0/4
+//   SetGameObjectTrackPointExtPoint                              @ 00650668  body=64, c=0/4
+//   SetGameObjectTrackPointExtPointEnabled                       @ 006504d4  body=38, c=0/3
+//   SetGameObjectTrackPointFollowAnimMove                        @ 00647b38  body=47, c=0/3
+//   SetGameObjectTrackPointFollowAnimStand                       @ 00647b68  body=47, c=0/3
+//   SetGameObjectTrackPointFollowAutoMovement                    @ 00647a48  body=39, c=0/2
+//   SetGameObjectTrackPointFollowMaxMoveStep                     @ 00647a98  body=39, c=0/2
+//   SetGameObjectTrackPointFollowMaxTurnStep                     @ 00647ae8  body=39, c=0/2
+//   SetGameObjectTrackPointFollowMinMoveStep                     @ 00647a70  body=39, c=0/2
+//   SetGameObjectTrackPointFollowMinTurnStep                     @ 00647ac0  body=39, c=0/2
+//   SetGameObjectTrackPointFollowMoveMaxRange                    @ 00647b10  body=39, c=0/2
+//   SetGameObjectTrackPointFollowTheFlagmanByHandle              @ 00647bfc  body=39, c=0/2
+//   SetGameObjectTrackPointMoveStepByHandle                      @ 006478cc  body=38, c=0/3
+//   SetGameObjectTrackPointMoveStepIntervalByHandle              @ 006477b8  body=36, c=0/2
+//   SetGameObjectTrackPointMovementModeByHandle                  @ 00646330  body=49, c=0/4
+//   SetGameObjectTrackPointNewPresetByHandle                     @ 006505ac  body=66, c=0/4
+//   SetGameObjectTrackPointOnStateExtPointReached                @ 006503a4  body=45, c=0/3
+//   SetGameObjectTrackPointOnStatePresetSwitchReached            @ 00650474  body=47, c=0/3
+//   SetGameObjectTrackPointPresetFBAnimationByHandle             @ 00650404  body=47, c=0/3
+//   SetGameObjectTrackPointPresetForceUpdate                     @ 00650634  body=50, c=0/3
+//   SetGameObjectTrackPointRaycastArrow                          @ 00646730  body=75, c=0/2
+//   SetGameObjectTrackPointSkipEpsilonByHandle                   @ 006574ec  body=39, c=0/2
+//   SetGameObjectTrackPointSkipFactorByHandle                    @ 0065742c  body=39, c=0/2
+//   SetGameObjectTrackPointSkipPointsByHandle                    @ 0065736c  body=39, c=0/2
+//   SetGameObjectTrackPointSkipQuadTreeByHandle                  @ 00657594  body=39, c=0/2
+//   SetGameObjectTrackPointTagByIndexByHandle                    @ 00657604  body=71, c=0/4
+//   SetGameObjectTrackPointTurnStepByHandle                      @ 00647a24  body=36, c=0/2
+//   SetGameObjectTrackPointTurnStepIntervalByHandle              @ 00647970  body=36, c=0/2
+//   SetGameObjectTrackPointUseAnimationCyclesByHandle            @ 00646640  body=75, c=0/2
+//   SetGameObjectTrackPointVisibleByHandle                       @ 006572c8  body=36, c=0/2
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      00646884
-// name:      GameObjectTrackPointAddByHandle
-// signature: DWS-native: procedure GameObjectTrackPointAddByHandle(gohandle: Integer; x: Float; y: Float; z: Float)
-// body_size: 75
-// callers (0): (none)
-// callees (5): FUN_004a2144, FUN_00706090, FUN_007d223c, FUN_007d5a40, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectTrackPointAddByHandle  @00646884  body=75  c=0/5 ---
+//   callees: FUN_004a2144, FUN_00706090, FUN_007d223c, FUN_007d5a40, GetDMScriptRoot
 
 
 /* DWS-native: procedure GameObjectTrackPointAddByHandle(gohandle: Integer; x: Float; y: Float; z:
@@ -114,14 +108,8 @@ void __stdcall GameObjectTrackPointAddByHandle(int gohandle,float x,float y,floa
 }
 
 
-// ====================================================================== //
-// addr:      00647b98
-// name:      GameObjectTrackPointAddFollowPointByHandle
-// signature: DWS-native: procedure GameObjectTrackPointAddFollowPointByHandle(gohandle: Integer; x, y, z: Float)
-// body_size: 64
-// callers (0): (none)
-// callees (4): FUN_004a2144, FUN_00706090, FUN_007d5d38, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectTrackPointAddFollowPointByHandle  @00647b98  body=64  c=0/4 ---
+//   callees: FUN_004a2144, FUN_00706090, FUN_007d5d38, GetDMScriptRoot
 
 
 /* DWS-native: procedure GameObjectTrackPointAddFollowPointByHandle(gohandle: Integer; x, y, z:
@@ -144,14 +132,8 @@ void __stdcall GameObjectTrackPointAddFollowPointByHandle(int gohandle,float x,f
 }
 
 
-// ====================================================================== //
-// addr:      00646804
-// name:      GameObjectTrackPointClearByHandle
-// signature: DWS-native: procedure GameObjectTrackPointClearByHandle(gohandle: Integer)
-// body_size: 35
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_007d5ac0, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectTrackPointClearByHandle  @00646804  body=35  c=0/3 ---
+//   callees: FUN_00706090, FUN_007d5ac0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GameObjectTrackPointClearByHandle(gohandle: Integer) */
@@ -171,14 +153,8 @@ void __stdcall GameObjectTrackPointClearByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      00647bd8
-// name:      GameObjectTrackPointClearFollowPointsByHandle
-// signature: DWS-native: procedure GameObjectTrackPointClearFollowPointsByHandle(gohandle: Integer)
-// body_size: 35
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_007d5dc8, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectTrackPointClearFollowPointsByHandle  @00647bd8  body=35  c=0/3 ---
+//   callees: FUN_00706090, FUN_007d5dc8, GetDMScriptRoot
 
 
 /* DWS-native: procedure GameObjectTrackPointClearFollowPointsByHandle(gohandle: Integer) */
@@ -198,14 +174,8 @@ void __stdcall GameObjectTrackPointClearFollowPointsByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      006469f4
-// name:      GameObjectTrackPointDeleteByHandle
-// signature: DWS-native: procedure GameObjectTrackPointDeleteByHandle(gohandle: Integer; ind: Integer)
-// body_size: 53
-// callers (0): (none)
-// callees (4): FUN_00706090, FUN_007d223c, FUN_007d5a8c, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectTrackPointDeleteByHandle  @006469f4  body=53  c=0/4 ---
+//   callees: FUN_00706090, FUN_007d223c, FUN_007d5a8c, GetDMScriptRoot
 
 
 /* DWS-native: procedure GameObjectTrackPointDeleteByHandle(gohandle: Integer; ind: Integer) */
@@ -226,14 +196,8 @@ void __stdcall GameObjectTrackPointDeleteByHandle(int gohandle,int ind)
 }
 
 
-// ====================================================================== //
-// addr:      00646930
-// name:      GameObjectTrackPointInsertByHandle
-// signature: DWS-native: procedure GameObjectTrackPointInsertByHandle(gohandle: Integer; ind: Integer; x: Float; y: Float; z: Float)
-// body_size: 78
-// callers (0): (none)
-// callees (5): FUN_004a2144, FUN_00706090, FUN_007d223c, FUN_007d5a50, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectTrackPointInsertByHandle  @00646930  body=78  c=0/5 ---
+//   callees: FUN_004a2144, FUN_00706090, FUN_007d223c, FUN_007d5a50, GetDMScriptRoot
 
 
 /* DWS-native: procedure GameObjectTrackPointInsertByHandle(gohandle: Integer; ind: Integer; x:
@@ -257,14 +221,8 @@ void __stdcall GameObjectTrackPointInsertByHandle(int gohandle,int ind,float x,f
 }
 
 
-// ====================================================================== //
-// addr:      00646980
-// name:      GameObjectTrackPointSetByHandle
-// signature: DWS-native: procedure GameObjectTrackPointSetByHandle(gohandle: Integer; ind: Integer; x: Float; y: Float; z: Float)
-// body_size: 116
-// callers (0): (none)
-// callees (6): FUN_004a2144, FUN_00706090, FUN_007d1e20, FUN_007d223c, FUN_007d5a2c, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectTrackPointSetByHandle  @00646980  body=116  c=0/6 ---
+//   callees: FUN_004a2144, FUN_00706090, FUN_007d1e20, FUN_007d223c, FUN_007d5a2c, GetDMScriptRoot
 
 
 /* DWS-native: procedure GameObjectTrackPointSetByHandle(gohandle: Integer; ind: Integer; x: Float;
@@ -297,14 +255,8 @@ void __stdcall GameObjectTrackPointSetByHandle(int gohandle,int ind,float x,floa
 }
 
 
-// ====================================================================== //
-// addr:      0064644c
-// name:      GetGameObjectTrackPointAnimationNameMoveByHandle
-// signature: DWS-native: function GetGameObjectTrackPointAnimationNameMoveByHandle(gohandle: Integer): String
-// body_size: 58
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_00405454, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectTrackPointAnimationNameMoveByHandle  @0064644c  body=58  c=0/4 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectTrackPointAnimationNameMoveByHandle(gohandle: Integer): String
@@ -330,14 +282,8 @@ char * __stdcall GetGameObjectTrackPointAnimationNameMoveByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      00646554
-// name:      GetGameObjectTrackPointAnimationNameStandByHandle
-// signature: DWS-native: function GetGameObjectTrackPointAnimationNameStandByHandle(gohandle: Integer): String
-// body_size: 58
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_00405454, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectTrackPointAnimationNameStandByHandle  @00646554  body=58  c=0/4 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectTrackPointAnimationNameStandByHandle(gohandle: Integer): String
@@ -363,14 +309,8 @@ char * __stdcall GetGameObjectTrackPointAnimationNameStandByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      0064da04
-// name:      GetGameObjectTrackPointCoordsByIndexByHandle
-// signature: DWS-native: procedure GetGameObjectTrackPointCoordsByIndexByHandle(gohandle: Integer; index: Integer; var x: Float; var y: Float; var z: Float)
-// body_size: 113
-// callers (0): (none)
-// callees (4): FUN_00706090, FUN_007d1e20, FUN_007d5a2c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectTrackPointCoordsByIndexByHandle  @0064da04  body=113  c=0/4 ---
+//   callees: FUN_00706090, FUN_007d1e20, FUN_007d5a2c, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetGameObjectTrackPointCoordsByIndexByHandle(gohandle: Integer; index:
@@ -403,14 +343,8 @@ GetGameObjectTrackPointCoordsByIndexByHandle(int gohandle,int index,float *x,flo
 }
 
 
-// ====================================================================== //
-// addr:      00655ed4
-// name:      GetGameObjectTrackPointCorrectIntervalByHandle
-// signature: DWS-native: function GetGameObjectTrackPointCorrectIntervalByHandle(const gohnd: Integer): Boolean
-// body_size: 40
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectTrackPointCorrectIntervalByHandle  @00655ed4  body=40  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectTrackPointCorrectIntervalByHandle(const gohnd: Integer):
@@ -435,14 +369,8 @@ bool __stdcall GetGameObjectTrackPointCorrectIntervalByHandle(int gohnd)
 }
 
 
-// ====================================================================== //
-// addr:      0064be54
-// name:      GetGameObjectTrackPointCountByHandle
-// signature: DWS-native: function GetGameObjectTrackPointCountByHandle(gohandle: Integer): Integer
-// body_size: 39
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_007d1e20, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectTrackPointCountByHandle  @0064be54  body=39  c=0/3 ---
+//   callees: FUN_00706090, FUN_007d1e20, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectTrackPointCountByHandle(gohandle: Integer): Integer */
@@ -465,14 +393,8 @@ int __stdcall GetGameObjectTrackPointCountByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      0064be7c
-// name:      GetGameObjectTrackPointCurrentPointDirectionXByHandle
-// signature: DWS-native: function GetGameObjectTrackPointCurrentPointDirectionXByHandle(gohandle: Integer): Float
-// body_size: 65
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_007d4d78, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectTrackPointCurrentPointDirectionXByHandle  @0064be7c  body=65  c=0/3 ---
+//   callees: FUN_00706090, FUN_007d4d78, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectTrackPointCurrentPointDirectionXByHandle(gohandle: Integer):
@@ -497,14 +419,8 @@ float __stdcall GetGameObjectTrackPointCurrentPointDirectionXByHandle(int gohand
 }
 
 
-// ====================================================================== //
-// addr:      0064bec0
-// name:      GetGameObjectTrackPointCurrentPointDirectionYByHandle
-// signature: DWS-native: function GetGameObjectTrackPointCurrentPointDirectionYByHandle(gohandle: Integer): Float
-// body_size: 63
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_007d4d78, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectTrackPointCurrentPointDirectionYByHandle  @0064bec0  body=63  c=0/3 ---
+//   callees: FUN_00706090, FUN_007d4d78, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectTrackPointCurrentPointDirectionYByHandle(gohandle: Integer):
@@ -530,14 +446,8 @@ float __stdcall GetGameObjectTrackPointCurrentPointDirectionYByHandle(int gohand
 }
 
 
-// ====================================================================== //
-// addr:      0064bf00
-// name:      GetGameObjectTrackPointCurrentPointDirectionZByHandle
-// signature: DWS-native: function GetGameObjectTrackPointCurrentPointDirectionZByHandle(gohandle: Integer): Float
-// body_size: 63
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_007d4d78, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectTrackPointCurrentPointDirectionZByHandle  @0064bf00  body=63  c=0/3 ---
+//   callees: FUN_00706090, FUN_007d4d78, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectTrackPointCurrentPointDirectionZByHandle(gohandle: Integer):
@@ -563,14 +473,8 @@ float __stdcall GetGameObjectTrackPointCurrentPointDirectionZByHandle(int gohand
 }
 
 
-// ====================================================================== //
-// addr:      0064638c
-// name:      GetGameObjectTrackPointCurrentPointIndexByHandle
-// signature: DWS-native: function GetGameObjectTrackPointCurrentPointIndexByHandle(gohandle: Integer): Integer
-// body_size: 37
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectTrackPointCurrentPointIndexByHandle  @0064638c  body=37  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectTrackPointCurrentPointIndexByHandle(gohandle: Integer): Integer
@@ -594,14 +498,8 @@ int __stdcall GetGameObjectTrackPointCurrentPointIndexByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      00650568
-// name:      GetGameObjectTrackPointCurrentPresetByHandle
-// signature: DWS-native: function GetGameObjectTrackPointCurrentPresetByHandle(gohandle: Integer): String
-// body_size: 66
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectTrackPointCurrentPresetByHandle  @00650568  body=66  c=0/3 ---
+//   callees: FUN_00405454, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectTrackPointCurrentPresetByHandle(gohandle: Integer): String */
@@ -625,14 +523,8 @@ char * __stdcall GetGameObjectTrackPointCurrentPresetByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      00646708
-// name:      GetGameObjectTrackPointEndPointIndexByHandle
-// signature: DWS-native: function GetGameObjectTrackPointEndPointIndexByHandle(gohandle: Integer): Integer
-// body_size: 39
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_007d1e2c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectTrackPointEndPointIndexByHandle  @00646708  body=39  c=0/3 ---
+//   callees: FUN_00706090, FUN_007d1e2c, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectTrackPointEndPointIndexByHandle(gohandle: Integer): Integer */
@@ -655,14 +547,8 @@ int __stdcall GetGameObjectTrackPointEndPointIndexByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      006506a8
-// name:      GetGameObjectTrackPointExtPoint
-// signature: DWS-native: procedure GetGameObjectTrackPointExtPoint(gohandle: Integer; var x: Float; var y: Float; var z: Float)
-// body_size: 56
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectTrackPointExtPoint  @006506a8  body=56  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetGameObjectTrackPointExtPoint(gohandle: Integer; var x: Float; var y:
@@ -686,14 +572,8 @@ void __stdcall GetGameObjectTrackPointExtPoint(int gohandle,float *x,float *y,fl
 }
 
 
-// ====================================================================== //
-// addr:      006504fc
-// name:      GetGameObjectTrackPointExtPointEnabled
-// signature: DWS-native: function GetGameObjectTrackPointExtPointEnabled(gohandle: Integer): boolean
-// body_size: 37
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectTrackPointExtPointEnabled  @006504fc  body=37  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectTrackPointExtPointEnabled(gohandle: Integer): boolean */
@@ -714,14 +594,8 @@ bool __stdcall GetGameObjectTrackPointExtPointEnabled(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      00647c24
-// name:      GetGameObjectTrackPointFollowTheFlagmanPointIndexByHandle
-// signature: DWS-native: function GetGameObjectTrackPointFollowTheFlagmanPointIndexByHandle(gohandle: Integer): Integer
-// body_size: 41
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectTrackPointFollowTheFlagmanPointIndexByHandle  @00647c24  body=41  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectTrackPointFollowTheFlagmanPointIndexByHandle(gohandle:
@@ -745,14 +619,8 @@ int __stdcall GetGameObjectTrackPointFollowTheFlagmanPointIndexByHandle(int goha
 }
 
 
-// ====================================================================== //
-// addr:      0064bf40
-// name:      GetGameObjectTrackPointIndexDirectionXByHandle
-// signature: DWS-native: function GetGameObjectTrackPointIndexDirectionXByHandle(gohandle: Integer; index: Integer): Float
-// body_size: 68
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_007d4c44, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectTrackPointIndexDirectionXByHandle  @0064bf40  body=68  c=0/3 ---
+//   callees: FUN_00706090, FUN_007d4c44, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectTrackPointIndexDirectionXByHandle(gohandle: Integer; index:
@@ -777,14 +645,8 @@ float __stdcall GetGameObjectTrackPointIndexDirectionXByHandle(int gohandle,int 
 }
 
 
-// ====================================================================== //
-// addr:      0064bf84
-// name:      GetGameObjectTrackPointIndexDirectionYByHandle
-// signature: DWS-native: function GetGameObjectTrackPointIndexDirectionYByHandle(gohandle: Integer; index: Integer): Float
-// body_size: 66
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_007d4c44, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectTrackPointIndexDirectionYByHandle  @0064bf84  body=66  c=0/3 ---
+//   callees: FUN_00706090, FUN_007d4c44, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectTrackPointIndexDirectionYByHandle(gohandle: Integer; index:
@@ -810,14 +672,8 @@ float __stdcall GetGameObjectTrackPointIndexDirectionYByHandle(int gohandle,int 
 }
 
 
-// ====================================================================== //
-// addr:      0064bfc8
-// name:      GetGameObjectTrackPointIndexDirectionZByHandle
-// signature: DWS-native: function GetGameObjectTrackPointIndexDirectionZByHandle(gohandle: Integer; index: Integer): Float
-// body_size: 66
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_007d4c44, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectTrackPointIndexDirectionZByHandle  @0064bfc8  body=66  c=0/3 ---
+//   callees: FUN_00706090, FUN_007d4c44, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectTrackPointIndexDirectionZByHandle(gohandle: Integer; index:
@@ -843,14 +699,8 @@ float __stdcall GetGameObjectTrackPointIndexDirectionZByHandle(int gohandle,int 
 }
 
 
-// ====================================================================== //
-// addr:      0064786c
-// name:      GetGameObjectTrackPointMoveStepByHandle
-// signature: DWS-native: function GetGameObjectTrackPointMoveStepByHandle(gohandle: Integer): Float
-// body_size: 48
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectTrackPointMoveStepByHandle  @0064786c  body=48  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectTrackPointMoveStepByHandle(gohandle: Integer): Float */
@@ -874,14 +724,8 @@ float __stdcall GetGameObjectTrackPointMoveStepByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      00647790
-// name:      GetGameObjectTrackPointMoveStepIntervalByHandle
-// signature: DWS-native: function GetGameObjectTrackPointMoveStepIntervalByHandle(gohandle: Integer): Integer
-// body_size: 37
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectTrackPointMoveStepIntervalByHandle  @00647790  body=37  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectTrackPointMoveStepIntervalByHandle(gohandle: Integer): Integer
@@ -905,14 +749,8 @@ int __stdcall GetGameObjectTrackPointMoveStepIntervalByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      00646260
-// name:      GetGameObjectTrackPointMovementModeByHandle
-// signature: DWS-native: function GetGameObjectTrackPointMovementModeByHandle(gohandle: Integer): String
-// body_size: 62
-// callers (0): (none)
-// callees (4): FUN_00706090, FUN_007d1cf8, FUN_0084707c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectTrackPointMovementModeByHandle  @00646260  body=62  c=0/4 ---
+//   callees: FUN_00706090, FUN_007d1cf8, FUN_0084707c, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectTrackPointMovementModeByHandle(gohandle: Integer): String */
@@ -938,14 +776,8 @@ char * __stdcall GetGameObjectTrackPointMovementModeByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      006462cc
-// name:      GetGameObjectTrackPointMovementModeIntByHandle
-// signature: DWS-native: function GetGameObjectTrackPointMovementModeIntByHandle(gohandle: Integer): Integer
-// body_size: 46
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_007d1cf8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectTrackPointMovementModeIntByHandle  @006462cc  body=46  c=0/3 ---
+//   callees: FUN_00706090, FUN_007d1cf8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectTrackPointMovementModeIntByHandle(gohandle: Integer): Integer
@@ -971,14 +803,8 @@ int __stdcall GetGameObjectTrackPointMovementModeIntByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      006505f0
-// name:      GetGameObjectTrackPointNewPresetByHandle
-// signature: DWS-native: function GetGameObjectTrackPointNewPresetByHandle(gohandle: Integer): String
-// body_size: 66
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectTrackPointNewPresetByHandle  @006505f0  body=66  c=0/3 ---
+//   callees: FUN_00405454, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectTrackPointNewPresetByHandle(gohandle: Integer): String */
@@ -1002,14 +828,8 @@ char * __stdcall GetGameObjectTrackPointNewPresetByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      006503d4
-// name:      GetGameObjectTrackPointOnStateExtPointReached
-// signature: DWS-native: function GetGameObjectTrackPointOnStateExtPointReached(gohandle: Integer): String
-// body_size: 45
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectTrackPointOnStateExtPointReached  @006503d4  body=45  c=0/3 ---
+//   callees: FUN_00405454, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectTrackPointOnStateExtPointReached(gohandle: Integer): String */
@@ -1032,14 +852,8 @@ char * __stdcall GetGameObjectTrackPointOnStateExtPointReached(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      006504a4
-// name:      GetGameObjectTrackPointOnStatePresetSwitchReached
-// signature: DWS-native: function GetGameObjectTrackPointOnStatePresetSwitchReached(gohandle: Integer): String
-// body_size: 48
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectTrackPointOnStatePresetSwitchReached  @006504a4  body=48  c=0/3 ---
+//   callees: FUN_00405454, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectTrackPointOnStatePresetSwitchReached(gohandle: Integer): String
@@ -1063,14 +877,8 @@ char * __stdcall GetGameObjectTrackPointOnStatePresetSwitchReached(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      00650434
-// name:      GetGameObjectTrackPointPresetFBAnimationByHandle
-// signature: DWS-native: function GetGameObjectTrackPointPresetFBAnimationByHandle(gohandle: Integer): String
-// body_size: 61
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_00405454, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectTrackPointPresetFBAnimationByHandle  @00650434  body=61  c=0/4 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectTrackPointPresetFBAnimationByHandle(gohandle: Integer): String
@@ -1096,14 +904,8 @@ char * __stdcall GetGameObjectTrackPointPresetFBAnimationByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      00646780
-// name:      GetGameObjectTrackPointRaycastArrow
-// signature: DWS-native: function GetGameObjectTrackPointRaycastArrow(gohandle: Integer): Boolean
-// body_size: 43
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectTrackPointRaycastArrow  @00646780  body=43  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectTrackPointRaycastArrow(gohandle: Integer): Boolean */
@@ -1127,14 +929,8 @@ bool __stdcall GetGameObjectTrackPointRaycastArrow(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      006574b8
-// name:      GetGameObjectTrackPointSkipEpsilonByHandle
-// signature: DWS-native: function GetGameObjectTrackPointSkipEpsilonByHandle(const gohnd: Integer): Float
-// body_size: 51
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectTrackPointSkipEpsilonByHandle  @006574b8  body=51  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectTrackPointSkipEpsilonByHandle(const gohnd: Integer): Float */
@@ -1158,14 +954,8 @@ float __stdcall GetGameObjectTrackPointSkipEpsilonByHandle(int gohnd)
 }
 
 
-// ====================================================================== //
-// addr:      006573f8
-// name:      GetGameObjectTrackPointSkipFactorByHandle
-// signature: DWS-native: function GetGameObjectTrackPointSkipFactorByHandle(const gohnd: Integer): Float
-// body_size: 51
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectTrackPointSkipFactorByHandle  @006573f8  body=51  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectTrackPointSkipFactorByHandle(const gohnd: Integer): Float */
@@ -1189,14 +979,8 @@ float __stdcall GetGameObjectTrackPointSkipFactorByHandle(int gohnd)
 }
 
 
-// ====================================================================== //
-// addr:      00657344
-// name:      GetGameObjectTrackPointSkipPointsByHandle
-// signature: DWS-native: function GetGameObjectTrackPointSkipPointsByHandle(const gohnd: Integer): Boolean
-// body_size: 40
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectTrackPointSkipPointsByHandle  @00657344  body=40  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectTrackPointSkipPointsByHandle(const gohnd: Integer): Boolean */
@@ -1220,14 +1004,8 @@ bool __stdcall GetGameObjectTrackPointSkipPointsByHandle(int gohnd)
 }
 
 
-// ====================================================================== //
-// addr:      0065756c
-// name:      GetGameObjectTrackPointSkipQuadTreeByHandle
-// signature: DWS-native: function GetGameObjectTrackPointSkipQuadTreeByHandle(const gohnd: Integer): Integer
-// body_size: 40
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectTrackPointSkipQuadTreeByHandle  @0065756c  body=40  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectTrackPointSkipQuadTreeByHandle(const gohnd: Integer): Integer
@@ -1251,14 +1029,8 @@ int __stdcall GetGameObjectTrackPointSkipQuadTreeByHandle(int gohnd)
 }
 
 
-// ====================================================================== //
-// addr:      006466b8
-// name:      GetGameObjectTrackPointStartPointIndexByHandle
-// signature: DWS-native: function GetGameObjectTrackPointStartPointIndexByHandle(gohandle: Integer): Integer
-// body_size: 39
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_007d1e28, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectTrackPointStartPointIndexByHandle  @006466b8  body=39  c=0/3 ---
+//   callees: FUN_00706090, FUN_007d1e28, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectTrackPointStartPointIndexByHandle(gohandle: Integer): Integer
@@ -1282,14 +1054,8 @@ int __stdcall GetGameObjectTrackPointStartPointIndexByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      006575bc
-// name:      GetGameObjectTrackPointTagByIndexByHandle
-// signature: DWS-native: function GetGameObjectTrackPointTagByIndexByHandle(const gohnd, index: Integer): Byte
-// body_size: 72
-// callers (0): (none)
-// callees (4): FUN_00706090, FUN_007d1e20, FUN_007d5a2c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectTrackPointTagByIndexByHandle  @006575bc  body=72  c=0/4 ---
+//   callees: FUN_00706090, FUN_007d1e20, FUN_007d5a2c, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectTrackPointTagByIndexByHandle(const gohnd, index: Integer): Byte
@@ -1313,14 +1079,8 @@ byte __stdcall GetGameObjectTrackPointTagByIndexByHandle(int gohnd,int index)
 }
 
 
-// ====================================================================== //
-// addr:      006479c8
-// name:      GetGameObjectTrackPointTurnStepByHandle
-// signature: DWS-native: function GetGameObjectTrackPointTurnStepByHandle(gohandle: Integer): Float
-// body_size: 48
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectTrackPointTurnStepByHandle  @006479c8  body=48  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectTrackPointTurnStepByHandle(gohandle: Integer): Float */
@@ -1344,14 +1104,8 @@ float __stdcall GetGameObjectTrackPointTurnStepByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      0064791c
-// name:      GetGameObjectTrackPointTurnStepIntervalByHandle
-// signature: DWS-native: function GetGameObjectTrackPointTurnStepIntervalByHandle(gohandle: Integer): Integer
-// body_size: 37
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectTrackPointTurnStepIntervalByHandle  @0064791c  body=37  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectTrackPointTurnStepIntervalByHandle(gohandle: Integer): Integer
@@ -1375,14 +1129,8 @@ int __stdcall GetGameObjectTrackPointTurnStepIntervalByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      006465bc
-// name:      GetGameObjectTrackPointUseAnimationCyclesByHandle
-// signature: DWS-native: function GetGameObjectTrackPointUseAnimationCyclesByHandle(gohandle: Integer): Boolean
-// body_size: 41
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectTrackPointUseAnimationCyclesByHandle  @006465bc  body=41  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectTrackPointUseAnimationCyclesByHandle(gohandle: Integer):
@@ -1407,14 +1155,8 @@ bool __stdcall GetGameObjectTrackPointUseAnimationCyclesByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      006572a0
-// name:      GetGameObjectTrackPointVisibleByHandle
-// signature: DWS-native: function GetGameObjectTrackPointVisibleByHandle(const gohnd: Integer): Boolean
-// body_size: 37
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectTrackPointVisibleByHandle  @006572a0  body=37  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectTrackPointVisibleByHandle(const gohnd: Integer): Boolean */
@@ -1438,14 +1180,8 @@ bool __stdcall GetGameObjectTrackPointVisibleByHandle(int gohnd)
 }
 
 
-// ====================================================================== //
-// addr:      006464d4
-// name:      SetGameObjectTrackPointAnimationNamesByHandle
-// signature: DWS-native: procedure SetGameObjectTrackPointAnimationNamesByHandle(gohandle: Integer; const animationnamemove: String; const animationnamestand: String)
-// body_size: 62
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectTrackPointAnimationNamesByHandle  @006464d4  body=62  c=0/3 ---
+//   callees: FUN_00405454, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectTrackPointAnimationNamesByHandle(gohandle: Integer; const
@@ -1469,14 +1205,8 @@ SetGameObjectTrackPointAnimationNamesByHandle
 }
 
 
-// ====================================================================== //
-// addr:      00655efc
-// name:      SetGameObjectTrackPointCorrectIntervalByHandle
-// signature: DWS-native: procedure SetGameObjectTrackPointCorrectIntervalByHandle(const gohnd: Integer; const val: Boolean)
-// body_size: 39
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectTrackPointCorrectIntervalByHandle  @00655efc  body=39  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectTrackPointCorrectIntervalByHandle(const gohnd: Integer; const
@@ -1497,14 +1227,8 @@ void __stdcall SetGameObjectTrackPointCorrectIntervalByHandle(int gohnd,bool val
 }
 
 
-// ====================================================================== //
-// addr:      006463e4
-// name:      SetGameObjectTrackPointCurrentPointIndexByHandle
-// signature: DWS-native: procedure SetGameObjectTrackPointCurrentPointIndexByHandle(gohandle: Integer; currentpointindex: Integer)
-// body_size: 38
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_007d1d34, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectTrackPointCurrentPointIndexByHandle  @006463e4  body=38  c=0/3 ---
+//   callees: FUN_00706090, FUN_007d1d34, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectTrackPointCurrentPointIndexByHandle(gohandle: Integer;
@@ -1525,14 +1249,8 @@ void __stdcall SetGameObjectTrackPointCurrentPointIndexByHandle(int gohandle,int
 }
 
 
-// ====================================================================== //
-// addr:      00650524
-// name:      SetGameObjectTrackPointCurrentPresetByHandle
-// signature: DWS-native: procedure SetGameObjectTrackPointCurrentPresetByHandle(gohandle: Integer; const apreset: string)
-// body_size: 66
-// callers (0): (none)
-// callees (4): FUN_00706090, FUN_007d2144, FUN_00872708, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectTrackPointCurrentPresetByHandle  @00650524  body=66  c=0/4 ---
+//   callees: FUN_00706090, FUN_007d2144, FUN_00872708, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectTrackPointCurrentPresetByHandle(gohandle: Integer; const
@@ -1556,14 +1274,8 @@ void __stdcall SetGameObjectTrackPointCurrentPresetByHandle(int gohandle,char *a
 }
 
 
-// ====================================================================== //
-// addr:      00650668
-// name:      SetGameObjectTrackPointExtPoint
-// signature: DWS-native: procedure SetGameObjectTrackPointExtPoint(gohandle: Integer; x, y, z: Float)
-// body_size: 64
-// callers (0): (none)
-// callees (4): FUN_004a2188, FUN_00706090, FUN_007d23d8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectTrackPointExtPoint  @00650668  body=64  c=0/4 ---
+//   callees: FUN_004a2188, FUN_00706090, FUN_007d23d8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectTrackPointExtPoint(gohandle: Integer; x, y, z: Float) */
@@ -1585,14 +1297,8 @@ void __stdcall SetGameObjectTrackPointExtPoint(int gohandle,float x,float y,floa
 }
 
 
-// ====================================================================== //
-// addr:      006504d4
-// name:      SetGameObjectTrackPointExtPointEnabled
-// signature: DWS-native: procedure SetGameObjectTrackPointExtPointEnabled(gohandle: Integer; enabled: boolean)
-// body_size: 38
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_007d23cc, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectTrackPointExtPointEnabled  @006504d4  body=38  c=0/3 ---
+//   callees: FUN_00706090, FUN_007d23cc, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectTrackPointExtPointEnabled(gohandle: Integer; enabled: boolean)
@@ -1613,14 +1319,8 @@ void __stdcall SetGameObjectTrackPointExtPointEnabled(int gohandle,bool enabled)
 }
 
 
-// ====================================================================== //
-// addr:      00647b38
-// name:      SetGameObjectTrackPointFollowAnimMove
-// signature: DWS-native: procedure SetGameObjectTrackPointFollowAnimMove(gohandle: Integer; const s: String)
-// body_size: 47
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectTrackPointFollowAnimMove  @00647b38  body=47  c=0/3 ---
+//   callees: FUN_00405454, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectTrackPointFollowAnimMove(gohandle: Integer; const s: String)
@@ -1641,14 +1341,8 @@ void __stdcall SetGameObjectTrackPointFollowAnimMove(int gohandle,char *s)
 }
 
 
-// ====================================================================== //
-// addr:      00647b68
-// name:      SetGameObjectTrackPointFollowAnimStand
-// signature: DWS-native: procedure SetGameObjectTrackPointFollowAnimStand(gohandle: Integer; const s: String)
-// body_size: 47
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectTrackPointFollowAnimStand  @00647b68  body=47  c=0/3 ---
+//   callees: FUN_00405454, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectTrackPointFollowAnimStand(gohandle: Integer; const s: String)
@@ -1669,14 +1363,8 @@ void __stdcall SetGameObjectTrackPointFollowAnimStand(int gohandle,char *s)
 }
 
 
-// ====================================================================== //
-// addr:      00647a48
-// name:      SetGameObjectTrackPointFollowAutoMovement
-// signature: DWS-native: procedure SetGameObjectTrackPointFollowAutoMovement(gohandle: Integer; bauto: Boolean)
-// body_size: 39
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectTrackPointFollowAutoMovement  @00647a48  body=39  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectTrackPointFollowAutoMovement(gohandle: Integer; bauto:
@@ -1697,14 +1385,8 @@ void __stdcall SetGameObjectTrackPointFollowAutoMovement(int gohandle,bool bauto
 }
 
 
-// ====================================================================== //
-// addr:      00647a98
-// name:      SetGameObjectTrackPointFollowMaxMoveStep
-// signature: DWS-native: procedure SetGameObjectTrackPointFollowMaxMoveStep(gohandle: Integer; max: Float)
-// body_size: 39
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectTrackPointFollowMaxMoveStep  @00647a98  body=39  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectTrackPointFollowMaxMoveStep(gohandle: Integer; max: Float) */
@@ -1724,14 +1406,8 @@ void __stdcall SetGameObjectTrackPointFollowMaxMoveStep(int gohandle,float max)
 }
 
 
-// ====================================================================== //
-// addr:      00647ae8
-// name:      SetGameObjectTrackPointFollowMaxTurnStep
-// signature: DWS-native: procedure SetGameObjectTrackPointFollowMaxTurnStep(gohandle: Integer; max: Float)
-// body_size: 39
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectTrackPointFollowMaxTurnStep  @00647ae8  body=39  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectTrackPointFollowMaxTurnStep(gohandle: Integer; max: Float) */
@@ -1751,14 +1427,8 @@ void __stdcall SetGameObjectTrackPointFollowMaxTurnStep(int gohandle,float max)
 }
 
 
-// ====================================================================== //
-// addr:      00647a70
-// name:      SetGameObjectTrackPointFollowMinMoveStep
-// signature: DWS-native: procedure SetGameObjectTrackPointFollowMinMoveStep(gohandle: Integer; min: Float)
-// body_size: 39
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectTrackPointFollowMinMoveStep  @00647a70  body=39  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectTrackPointFollowMinMoveStep(gohandle: Integer; min: Float) */
@@ -1778,14 +1448,8 @@ void __stdcall SetGameObjectTrackPointFollowMinMoveStep(int gohandle,float min)
 }
 
 
-// ====================================================================== //
-// addr:      00647ac0
-// name:      SetGameObjectTrackPointFollowMinTurnStep
-// signature: DWS-native: procedure SetGameObjectTrackPointFollowMinTurnStep(gohandle: Integer; min: Float)
-// body_size: 39
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectTrackPointFollowMinTurnStep  @00647ac0  body=39  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectTrackPointFollowMinTurnStep(gohandle: Integer; min: Float) */
@@ -1805,14 +1469,8 @@ void __stdcall SetGameObjectTrackPointFollowMinTurnStep(int gohandle,float min)
 }
 
 
-// ====================================================================== //
-// addr:      00647b10
-// name:      SetGameObjectTrackPointFollowMoveMaxRange
-// signature: DWS-native: procedure SetGameObjectTrackPointFollowMoveMaxRange(gohandle: Integer; range: Float)
-// body_size: 39
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectTrackPointFollowMoveMaxRange  @00647b10  body=39  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectTrackPointFollowMoveMaxRange(gohandle: Integer; range: Float)
@@ -1833,14 +1491,8 @@ void __stdcall SetGameObjectTrackPointFollowMoveMaxRange(int gohandle,float rang
 }
 
 
-// ====================================================================== //
-// addr:      00647bfc
-// name:      SetGameObjectTrackPointFollowTheFlagmanByHandle
-// signature: DWS-native: procedure SetGameObjectTrackPointFollowTheFlagmanByHandle(gohandle: Integer; aindex: Integer)
-// body_size: 39
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectTrackPointFollowTheFlagmanByHandle  @00647bfc  body=39  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectTrackPointFollowTheFlagmanByHandle(gohandle: Integer; aindex:
@@ -1861,14 +1513,8 @@ void __stdcall SetGameObjectTrackPointFollowTheFlagmanByHandle(int gohandle,int 
 }
 
 
-// ====================================================================== //
-// addr:      006478cc
-// name:      SetGameObjectTrackPointMoveStepByHandle
-// signature: DWS-native: procedure SetGameObjectTrackPointMoveStepByHandle(gohandle: Integer; movestep: Float)
-// body_size: 38
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_007d5cf4, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectTrackPointMoveStepByHandle  @006478cc  body=38  c=0/3 ---
+//   callees: FUN_00706090, FUN_007d5cf4, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectTrackPointMoveStepByHandle(gohandle: Integer; movestep: Float)
@@ -1889,14 +1535,8 @@ void __stdcall SetGameObjectTrackPointMoveStepByHandle(int gohandle,float movest
 }
 
 
-// ====================================================================== //
-// addr:      006477b8
-// name:      SetGameObjectTrackPointMoveStepIntervalByHandle
-// signature: DWS-native: procedure SetGameObjectTrackPointMoveStepIntervalByHandle(gohandle: Integer; movestepinterval: Integer)
-// body_size: 36
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectTrackPointMoveStepIntervalByHandle  @006477b8  body=36  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectTrackPointMoveStepIntervalByHandle(gohandle: Integer;
@@ -1917,14 +1557,8 @@ void __stdcall SetGameObjectTrackPointMoveStepIntervalByHandle(int gohandle,int 
 }
 
 
-// ====================================================================== //
-// addr:      00646330
-// name:      SetGameObjectTrackPointMovementModeByHandle
-// signature: DWS-native: procedure SetGameObjectTrackPointMovementModeByHandle(gohandle: Integer; const movementmode: String)
-// body_size: 49
-// callers (0): (none)
-// callees (4): FUN_00706090, FUN_007d1aa0, FUN_0084709c, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectTrackPointMovementModeByHandle  @00646330  body=49  c=0/4 ---
+//   callees: FUN_00706090, FUN_007d1aa0, FUN_0084709c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectTrackPointMovementModeByHandle(gohandle: Integer; const
@@ -1946,14 +1580,8 @@ void __stdcall SetGameObjectTrackPointMovementModeByHandle(int gohandle,char *mo
 }
 
 
-// ====================================================================== //
-// addr:      006505ac
-// name:      SetGameObjectTrackPointNewPresetByHandle
-// signature: DWS-native: procedure SetGameObjectTrackPointNewPresetByHandle(gohandle: Integer; const apreset: string)
-// body_size: 66
-// callers (0): (none)
-// callees (4): FUN_00706090, FUN_007d20f8, FUN_00872708, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectTrackPointNewPresetByHandle  @006505ac  body=66  c=0/4 ---
+//   callees: FUN_00706090, FUN_007d20f8, FUN_00872708, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectTrackPointNewPresetByHandle(gohandle: Integer; const apreset:
@@ -1977,14 +1605,8 @@ void __stdcall SetGameObjectTrackPointNewPresetByHandle(int gohandle,char *apres
 }
 
 
-// ====================================================================== //
-// addr:      006503a4
-// name:      SetGameObjectTrackPointOnStateExtPointReached
-// signature: DWS-native: procedure SetGameObjectTrackPointOnStateExtPointReached(gohandle: Integer; const state: string)
-// body_size: 45
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectTrackPointOnStateExtPointReached  @006503a4  body=45  c=0/3 ---
+//   callees: FUN_00405454, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectTrackPointOnStateExtPointReached(gohandle: Integer; const
@@ -2005,14 +1627,8 @@ void __stdcall SetGameObjectTrackPointOnStateExtPointReached(int gohandle,char *
 }
 
 
-// ====================================================================== //
-// addr:      00650474
-// name:      SetGameObjectTrackPointOnStatePresetSwitchReached
-// signature: DWS-native: procedure SetGameObjectTrackPointOnStatePresetSwitchReached(gohandle: Integer; const state: string)
-// body_size: 47
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectTrackPointOnStatePresetSwitchReached  @00650474  body=47  c=0/3 ---
+//   callees: FUN_00405454, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectTrackPointOnStatePresetSwitchReached(gohandle: Integer; const
@@ -2033,14 +1649,8 @@ void __stdcall SetGameObjectTrackPointOnStatePresetSwitchReached(int gohandle,ch
 }
 
 
-// ====================================================================== //
-// addr:      00650404
-// name:      SetGameObjectTrackPointPresetFBAnimationByHandle
-// signature: DWS-native: procedure SetGameObjectTrackPointPresetFBAnimationByHandle(gohandle: Integer; const aanim: string)
-// body_size: 47
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectTrackPointPresetFBAnimationByHandle  @00650404  body=47  c=0/3 ---
+//   callees: FUN_00405454, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectTrackPointPresetFBAnimationByHandle(gohandle: Integer; const
@@ -2061,14 +1671,8 @@ void __stdcall SetGameObjectTrackPointPresetFBAnimationByHandle(int gohandle,cha
 }
 
 
-// ====================================================================== //
-// addr:      00650634
-// name:      SetGameObjectTrackPointPresetForceUpdate
-// signature: DWS-native: procedure SetGameObjectTrackPointPresetForceUpdate(gohandle: Integer)
-// body_size: 50
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_007d4714, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectTrackPointPresetForceUpdate  @00650634  body=50  c=0/3 ---
+//   callees: FUN_00706090, FUN_007d4714, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectTrackPointPresetForceUpdate(gohandle: Integer) */
@@ -2088,14 +1692,8 @@ void __stdcall SetGameObjectTrackPointPresetForceUpdate(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      00646730
-// name:      SetGameObjectTrackPointRaycastArrow
-// signature: DWS-native: procedure SetGameObjectTrackPointRaycastArrow(gohandle: Integer; araycast: Boolean)
-// body_size: 75
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectTrackPointRaycastArrow  @00646730  body=75  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectTrackPointRaycastArrow(gohandle: Integer; araycast: Boolean)
@@ -2121,14 +1719,8 @@ void __stdcall SetGameObjectTrackPointRaycastArrow(int gohandle,bool araycast)
 }
 
 
-// ====================================================================== //
-// addr:      006574ec
-// name:      SetGameObjectTrackPointSkipEpsilonByHandle
-// signature: DWS-native: procedure SetGameObjectTrackPointSkipEpsilonByHandle(const gohnd: Integer; const val: Float)
-// body_size: 39
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectTrackPointSkipEpsilonByHandle  @006574ec  body=39  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectTrackPointSkipEpsilonByHandle(const gohnd: Integer; const val:
@@ -2149,14 +1741,8 @@ void __stdcall SetGameObjectTrackPointSkipEpsilonByHandle(int gohnd,float val)
 }
 
 
-// ====================================================================== //
-// addr:      0065742c
-// name:      SetGameObjectTrackPointSkipFactorByHandle
-// signature: DWS-native: procedure SetGameObjectTrackPointSkipFactorByHandle(const gohnd: Integer; const val: Float)
-// body_size: 39
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectTrackPointSkipFactorByHandle  @0065742c  body=39  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectTrackPointSkipFactorByHandle(const gohnd: Integer; const val:
@@ -2177,14 +1763,8 @@ void __stdcall SetGameObjectTrackPointSkipFactorByHandle(int gohnd,float val)
 }
 
 
-// ====================================================================== //
-// addr:      0065736c
-// name:      SetGameObjectTrackPointSkipPointsByHandle
-// signature: DWS-native: procedure SetGameObjectTrackPointSkipPointsByHandle(const gohnd: Integer; const val: Boolean)
-// body_size: 39
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectTrackPointSkipPointsByHandle  @0065736c  body=39  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectTrackPointSkipPointsByHandle(const gohnd: Integer; const val:
@@ -2205,14 +1785,8 @@ void __stdcall SetGameObjectTrackPointSkipPointsByHandle(int gohnd,bool val)
 }
 
 
-// ====================================================================== //
-// addr:      00657594
-// name:      SetGameObjectTrackPointSkipQuadTreeByHandle
-// signature: DWS-native: procedure SetGameObjectTrackPointSkipQuadTreeByHandle(const gohnd: Integer; const val: Integer)
-// body_size: 39
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectTrackPointSkipQuadTreeByHandle  @00657594  body=39  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectTrackPointSkipQuadTreeByHandle(const gohnd: Integer; const
@@ -2233,14 +1807,8 @@ void __stdcall SetGameObjectTrackPointSkipQuadTreeByHandle(int gohnd,int val)
 }
 
 
-// ====================================================================== //
-// addr:      00657604
-// name:      SetGameObjectTrackPointTagByIndexByHandle
-// signature: DWS-native: procedure SetGameObjectTrackPointTagByIndexByHandle(const gohnd, index: Integer; const val: Byte)
-// body_size: 71
-// callers (0): (none)
-// callees (4): FUN_00706090, FUN_007d1e20, FUN_007d5a2c, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectTrackPointTagByIndexByHandle  @00657604  body=71  c=0/4 ---
+//   callees: FUN_00706090, FUN_007d1e20, FUN_007d5a2c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectTrackPointTagByIndexByHandle(const gohnd, index: Integer;
@@ -2266,14 +1834,8 @@ void __stdcall SetGameObjectTrackPointTagByIndexByHandle(int gohnd,int index,byt
 }
 
 
-// ====================================================================== //
-// addr:      00647a24
-// name:      SetGameObjectTrackPointTurnStepByHandle
-// signature: DWS-native: procedure SetGameObjectTrackPointTurnStepByHandle(gohandle: Integer; turnstep: Float)
-// body_size: 36
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectTrackPointTurnStepByHandle  @00647a24  body=36  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectTrackPointTurnStepByHandle(gohandle: Integer; turnstep: Float)
@@ -2294,14 +1856,8 @@ void __stdcall SetGameObjectTrackPointTurnStepByHandle(int gohandle,float turnst
 }
 
 
-// ====================================================================== //
-// addr:      00647970
-// name:      SetGameObjectTrackPointTurnStepIntervalByHandle
-// signature: DWS-native: procedure SetGameObjectTrackPointTurnStepIntervalByHandle(gohandle: Integer; turnstepinterval: Integer)
-// body_size: 36
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectTrackPointTurnStepIntervalByHandle  @00647970  body=36  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectTrackPointTurnStepIntervalByHandle(gohandle: Integer;
@@ -2322,14 +1878,8 @@ void __stdcall SetGameObjectTrackPointTurnStepIntervalByHandle(int gohandle,int 
 }
 
 
-// ====================================================================== //
-// addr:      00646640
-// name:      SetGameObjectTrackPointUseAnimationCyclesByHandle
-// signature: DWS-native: procedure SetGameObjectTrackPointUseAnimationCyclesByHandle(gohandle: Integer; useanimationcycles: Boolean)
-// body_size: 75
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectTrackPointUseAnimationCyclesByHandle  @00646640  body=75  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectTrackPointUseAnimationCyclesByHandle(gohandle: Integer;
@@ -2356,14 +1906,8 @@ SetGameObjectTrackPointUseAnimationCyclesByHandle(int gohandle,bool useanimation
 }
 
 
-// ====================================================================== //
-// addr:      006572c8
-// name:      SetGameObjectTrackPointVisibleByHandle
-// signature: DWS-native: procedure SetGameObjectTrackPointVisibleByHandle(const gohnd: Integer; const val: Boolean)
-// body_size: 36
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectTrackPointVisibleByHandle  @006572c8  body=36  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectTrackPointVisibleByHandle(const gohnd: Integer; const val:

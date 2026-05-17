@@ -4,84 +4,77 @@
 // =============================================================== //
 //
 // Table of contents:
-//   SteamwrapGetAPICallFailureReason                             @ 006f90e8  body=44, callers=0
-//   SteamwrapGetAPICallResult                                    @ 006f9114  body=59, callers=0
-//   SteamwrapGetAccountIDFromSteamID                             @ 006f9400  body=23, callers=0
-//   SteamwrapGetAccountInstanceFromSteamID                       @ 006f9418  body=23, callers=0
-//   SteamwrapGetAccountTypeFromSteamID                           @ 006f9430  body=30, callers=0
-//   SteamwrapGetAchievement                                      @ 006f9a80  body=89, callers=0
-//   SteamwrapGetAchievementAchievedPercent                       @ 006fa478  body=89, callers=0
-//   SteamwrapGetAchievementAndUnlockTime                         @ 006f9bb0  body=93, callers=0
-//   SteamwrapGetAchievementDisplayAttribute                      @ 006f9c98  body=122, callers=0
-//   SteamwrapGetAchievementIcon                                  @ 006f9c34  body=83, callers=0
-//   SteamwrapGetAchievementName                                  @ 006f9da4  body=54, callers=0
-//   SteamwrapGetAppID                                            @ 006f9080  body=23, callers=0
-//   SteamwrapGetAppInstallDir                                    @ 006fac78  body=65, callers=0
-//   SteamwrapGetAppOwner                                         @ 006face0  body=71, callers=0
-//   SteamwrapGetAuthSessionTicket                                @ 006f967c  body=47, callers=0
-//   SteamwrapGetAvailableGameLanguages                           @ 006faa68  body=49, callers=0
-//   SteamwrapGetAvailableVoice                                   @ 006f95a8  body=48, callers=0
-//   SteamwrapGetCallbacksAddr                                    @ 006f8d74  body=42, callers=0
-//   SteamwrapGetCallbacksPtr                                     @ 006f8da0  body=42, callers=0
-//   SteamwrapGetConnectedUniverse                                @ 006f8f84  body=49, callers=0
-//   SteamwrapGetCurrentBatteryPower                              @ 006f9064  body=28, callers=0
-//   SteamwrapGetCurrentBetaName                                  @ 006fabe4  body=61, callers=0
-//   SteamwrapGetCurrentGameLanguage                              @ 006faa34  body=49, callers=0
-//   SteamwrapGetDLCCount                                         @ 006fab20  body=23, callers=0
-//   SteamwrapGetDLCDataByIndex                                   @ 006fab38  body=73, callers=0
-//   SteamwrapGetDownloadedLeaderboardEntry                       @ 006fa2b8  body=88, callers=0
-//   SteamwrapGetEarliestPurchaseUnixTime                         @ 006faae4  body=35, callers=0
-//   SteamwrapGetEncryptedAppTicket                               @ 006f97e4  body=47, callers=0
-//   SteamwrapGetEnteredGamepadTextInput                          @ 006f9258  body=89, callers=0
-//   SteamwrapGetEnteredGamepadTextLength                         @ 006f9240  body=23, callers=0
-//   SteamwrapGetGameBadgeLevel                                   @ 006f9814  body=41, callers=0
-//   SteamwrapGetGlobalStatDouble                                 @ 006fa598  body=108, callers=0
-//   SteamwrapGetGlobalStatHistoryDouble                          @ 006fa694  body=112, callers=0
-//   SteamwrapGetGlobalStatHistoryInt64                           @ 006fa614  body=112, callers=0
-//   SteamwrapGetGlobalStatInt64                                  @ 006fa51c  body=108, callers=0
-//   SteamwrapGetIPCCallCount                                     @ 006f9150  body=23, callers=0
-//   SteamwrapGetIPCountry                                        @ 006f8fd0  body=49, callers=0
-//   SteamwrapGetImageRGBA                                        @ 006f9034  body=47, callers=0
-//   SteamwrapGetImageSize                                        @ 006f9004  body=45, callers=0
-//   SteamwrapGetInstalledDepots                                  @ 006fac48  body=45, callers=0
-//   SteamwrapGetLaunchQueryParam                                 @ 006fad28  body=59, callers=0
-//   SteamwrapGetLeaderboardDisplayType                           @ 006fa1d8  body=54, callers=0
-//   SteamwrapGetLeaderboardEntryCount                            @ 006fa16c  body=50, callers=0
-//   SteamwrapGetLeaderboardName                                  @ 006fa120  body=75, callers=0
-//   SteamwrapGetLeaderboardSortMethod                            @ 006fa1a0  body=54, callers=0
-//   SteamwrapGetMostAchievedAchievementInfo                      @ 006fa430  body=69, callers=0
-//   SteamwrapGetNumAchievements                                  @ 006f9d8c  body=23, callers=0
-//   SteamwrapGetNumberOfCurrentPlayers                           @ 006fa3c0  body=55, callers=0
-//   SteamwrapGetPlayerSteamLevel                                 @ 006f9840  body=23, callers=0
-//   SteamwrapGetProgressCallbacks                                @ 006f8dec  body=51, callers=0
-//   SteamwrapGetSecondsSinceAppActive                            @ 006f8e48  body=23, callers=0
-//   SteamwrapGetSecondsSinceComputerActive                       @ 006f8e60  body=23, callers=0
-//   SteamwrapGetServerRealTime                                   @ 006f8fb8  body=23, callers=0
-//   SteamwrapGetStatFloat                                        @ 006f98d8  body=89, callers=0
-//   SteamwrapGetStatInt32                                        @ 006f9870  body=89, callers=0
-//   SteamwrapGetSteamID                                          @ 006f93b8  body=71, callers=0
-//   SteamwrapGetSteamIDAcc                                       @ 006f933c  body=121, callers=0
-//   SteamwrapGetSteamUILanguage                                  @ 006f92c0  body=49, callers=0
-//   SteamwrapGetSteamUser                                        @ 006f930c  body=23, callers=0
-//   SteamwrapGetUniverseFromSteamID                              @ 006f9450  body=30, callers=0
-//   SteamwrapGetUserAchievement                                  @ 006f9f14  body=105, callers=0
-//   SteamwrapGetUserAchievementAndUnlockTime                     @ 006f9f8c  body=109, callers=0
-//   SteamwrapGetUserDataFolder                                   @ 006f9540  body=61, callers=0
-//   SteamwrapGetUserStatFloat                                    @ 006f9e9c  body=105, callers=0
-//   SteamwrapGetUserStatInt32                                    @ 006f9e24  body=105, callers=0
-//   SteamwrapGetVoice                                            @ 006f95d8  body=76, callers=0
-//   SteamwrapGetVoiceOptimalSampleRate                           @ 006f9664  body=23, callers=0
+//   SteamwrapGetAPICallFailureReason                             @ 006f90e8  body=44, c=0/0
+//   SteamwrapGetAPICallResult                                    @ 006f9114  body=59, c=0/0
+//   SteamwrapGetAccountIDFromSteamID                             @ 006f9400  body=23, c=0/1
+//   SteamwrapGetAccountInstanceFromSteamID                       @ 006f9418  body=23, c=0/1
+//   SteamwrapGetAccountTypeFromSteamID                           @ 006f9430  body=30, c=0/1
+//   SteamwrapGetAchievement                                      @ 006f9a80  body=89, c=0/3
+//   SteamwrapGetAchievementAchievedPercent                       @ 006fa478  body=89, c=0/3
+//   SteamwrapGetAchievementAndUnlockTime                         @ 006f9bb0  body=93, c=0/3
+//   SteamwrapGetAchievementDisplayAttribute                      @ 006f9c98  body=122, c=0/5
+//   SteamwrapGetAchievementIcon                                  @ 006f9c34  body=83, c=0/3
+//   SteamwrapGetAchievementName                                  @ 006f9da4  body=54, c=0/2
+//   SteamwrapGetAppID                                            @ 006f9080  body=23, c=0/0
+//   SteamwrapGetAppInstallDir                                    @ 006fac78  body=65, c=0/2
+//   SteamwrapGetAppOwner                                         @ 006face0  body=71, c=0/1
+//   SteamwrapGetAuthSessionTicket                                @ 006f967c  body=47, c=0/0
+//   SteamwrapGetAvailableGameLanguages                           @ 006faa68  body=49, c=0/2
+//   SteamwrapGetAvailableVoice                                   @ 006f95a8  body=48, c=0/0
+//   SteamwrapGetCallbacksAddr                                    @ 006f8d74  body=42, c=0/2
+//   SteamwrapGetCallbacksPtr                                     @ 006f8da0  body=42, c=0/2
+//   SteamwrapGetConnectedUniverse                                @ 006f8f84  body=49, c=0/1
+//   SteamwrapGetCurrentBatteryPower                              @ 006f9064  body=28, c=0/0
+//   SteamwrapGetCurrentBetaName                                  @ 006fabe4  body=61, c=0/2
+//   SteamwrapGetCurrentGameLanguage                              @ 006faa34  body=49, c=0/2
+//   SteamwrapGetDLCCount                                         @ 006fab20  body=23, c=0/0
+//   SteamwrapGetDLCDataByIndex                                   @ 006fab38  body=73, c=0/2
+//   SteamwrapGetDownloadedLeaderboardEntry                       @ 006fa2b8  body=88, c=0/1
+//   SteamwrapGetEarliestPurchaseUnixTime                         @ 006faae4  body=35, c=0/0
+//   SteamwrapGetEncryptedAppTicket                               @ 006f97e4  body=47, c=0/0
+//   SteamwrapGetEnteredGamepadTextInput                          @ 006f9258  body=89, c=0/3
+//   SteamwrapGetEnteredGamepadTextLength                         @ 006f9240  body=23, c=0/0
+//   SteamwrapGetGameBadgeLevel                                   @ 006f9814  body=41, c=0/0
+//   SteamwrapGetGlobalStatDouble                                 @ 006fa598  body=108, c=0/4
+//   SteamwrapGetGlobalStatHistoryDouble                          @ 006fa694  body=112, c=0/4
+//   SteamwrapGetGlobalStatHistoryInt64                           @ 006fa614  body=112, c=0/4
+//   SteamwrapGetGlobalStatInt64                                  @ 006fa51c  body=108, c=0/4
+//   SteamwrapGetIPCCallCount                                     @ 006f9150  body=23, c=0/0
+//   SteamwrapGetIPCountry                                        @ 006f8fd0  body=49, c=0/2
+//   SteamwrapGetImageRGBA                                        @ 006f9034  body=47, c=0/0
+//   SteamwrapGetImageSize                                        @ 006f9004  body=45, c=0/0
+//   SteamwrapGetInstalledDepots                                  @ 006fac48  body=45, c=0/0
+//   SteamwrapGetLaunchQueryParam                                 @ 006fad28  body=59, c=0/3
+//   SteamwrapGetLeaderboardDisplayType                           @ 006fa1d8  body=54, c=0/0
+//   SteamwrapGetLeaderboardEntryCount                            @ 006fa16c  body=50, c=0/0
+//   SteamwrapGetLeaderboardName                                  @ 006fa120  body=75, c=0/2
+//   SteamwrapGetLeaderboardSortMethod                            @ 006fa1a0  body=54, c=0/0
+//   SteamwrapGetMostAchievedAchievementInfo                      @ 006fa430  body=69, c=0/2
+//   SteamwrapGetNumAchievements                                  @ 006f9d8c  body=23, c=0/0
+//   SteamwrapGetNumberOfCurrentPlayers                           @ 006fa3c0  body=55, c=0/1
+//   SteamwrapGetPlayerSteamLevel                                 @ 006f9840  body=23, c=0/0
+//   SteamwrapGetProgressCallbacks                                @ 006f8dec  body=51, c=0/3
+//   SteamwrapGetSecondsSinceAppActive                            @ 006f8e48  body=23, c=0/0
+//   SteamwrapGetSecondsSinceComputerActive                       @ 006f8e60  body=23, c=0/0
+//   SteamwrapGetServerRealTime                                   @ 006f8fb8  body=23, c=0/0
+//   SteamwrapGetStatFloat                                        @ 006f98d8  body=89, c=0/3
+//   SteamwrapGetStatInt32                                        @ 006f9870  body=89, c=0/3
+//   SteamwrapGetSteamID                                          @ 006f93b8  body=71, c=0/1
+//   SteamwrapGetSteamIDAcc                                       @ 006f933c  body=121, c=0/4
+//   SteamwrapGetSteamUILanguage                                  @ 006f92c0  body=49, c=0/2
+//   SteamwrapGetSteamUser                                        @ 006f930c  body=23, c=0/0
+//   SteamwrapGetUniverseFromSteamID                              @ 006f9450  body=30, c=0/1
+//   SteamwrapGetUserAchievement                                  @ 006f9f14  body=105, c=0/3
+//   SteamwrapGetUserAchievementAndUnlockTime                     @ 006f9f8c  body=109, c=0/3
+//   SteamwrapGetUserDataFolder                                   @ 006f9540  body=61, c=0/2
+//   SteamwrapGetUserStatFloat                                    @ 006f9e9c  body=105, c=0/3
+//   SteamwrapGetUserStatInt32                                    @ 006f9e24  body=105, c=0/3
+//   SteamwrapGetVoice                                            @ 006f95d8  body=76, c=0/0
+//   SteamwrapGetVoiceOptimalSampleRate                           @ 006f9664  body=23, c=0/0
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      006f90e8
-// name:      SteamwrapGetAPICallFailureReason
-// signature: DWS-native: function SteamwrapGetAPICallFailureReason(const steamapicall: pointer): integer
-// body_size: 44
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SteamwrapGetAPICallFailureReason  @006f90e8  body=44  c=0/0 ---
 
 
 /* DWS-native: function SteamwrapGetAPICallFailureReason(const steamapicall: pointer): integer */
@@ -103,14 +96,7 @@ int __stdcall SteamwrapGetAPICallFailureReason(undefined *steamapicall)
 }
 
 
-// ====================================================================== //
-// addr:      006f9114
-// name:      SteamwrapGetAPICallResult
-// signature: DWS-native: function SteamwrapGetAPICallResult(const steamapicall: pointer; var callback: pointer; ccallback, callbackexpected: integer; var failed: boolean): boolean
-// body_size: 59
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SteamwrapGetAPICallResult  @006f9114  body=59  c=0/0 ---
 
 
 /* DWS-native: function SteamwrapGetAPICallResult(const steamapicall: pointer; var callback:
@@ -134,14 +120,8 @@ SteamwrapGetAPICallResult
 }
 
 
-// ====================================================================== //
-// addr:      006f9400
-// name:      SteamwrapGetAccountIDFromSteamID
-// signature: DWS-native: function SteamwrapGetAccountIDFromSteamID(const steamid: pointer): integer
-// body_size: 23
-// callers (0): (none)
-// callees (1): FUN_006ecbe8
-// ====================================================================== //
+// --- SteamwrapGetAccountIDFromSteamID  @006f9400  body=23  c=0/1 ---
+//   callees: FUN_006ecbe8
 
 
 /* DWS-native: function SteamwrapGetAccountIDFromSteamID(const steamid: pointer): integer */
@@ -161,14 +141,8 @@ int __stdcall SteamwrapGetAccountIDFromSteamID(undefined *steamid)
 }
 
 
-// ====================================================================== //
-// addr:      006f9418
-// name:      SteamwrapGetAccountInstanceFromSteamID
-// signature: DWS-native: function SteamwrapGetAccountInstanceFromSteamID(const steamid: pointer): integer
-// body_size: 23
-// callers (0): (none)
-// callees (1): FUN_006ecbec
-// ====================================================================== //
+// --- SteamwrapGetAccountInstanceFromSteamID  @006f9418  body=23  c=0/1 ---
+//   callees: FUN_006ecbec
 
 
 /* DWS-native: function SteamwrapGetAccountInstanceFromSteamID(const steamid: pointer): integer */
@@ -188,14 +162,8 @@ int __stdcall SteamwrapGetAccountInstanceFromSteamID(undefined *steamid)
 }
 
 
-// ====================================================================== //
-// addr:      006f9430
-// name:      SteamwrapGetAccountTypeFromSteamID
-// signature: DWS-native: function SteamwrapGetAccountTypeFromSteamID(const steamid: pointer): integer
-// body_size: 30
-// callers (0): (none)
-// callees (1): FUN_006ecc04
-// ====================================================================== //
+// --- SteamwrapGetAccountTypeFromSteamID  @006f9430  body=30  c=0/1 ---
+//   callees: FUN_006ecc04
 
 
 /* DWS-native: function SteamwrapGetAccountTypeFromSteamID(const steamid: pointer): integer */
@@ -216,14 +184,8 @@ int __stdcall SteamwrapGetAccountTypeFromSteamID(undefined *steamid)
 }
 
 
-// ====================================================================== //
-// addr:      006f9a80
-// name:      SteamwrapGetAchievement
-// signature: DWS-native: function SteamwrapGetAchievement(name: string; var achieved: boolean): boolean
-// body_size: 89
-// callers (0): (none)
-// callees (3): FUN_00405400, FUN_004058b0, thunk_FUN_004058cc
-// ====================================================================== //
+// --- SteamwrapGetAchievement  @006f9a80  body=89  c=0/3 ---
+//   callees: FUN_00405400, FUN_004058b0, thunk_FUN_004058cc
 
 
 /* DWS-native: function SteamwrapGetAchievement(name: string; var achieved: boolean): boolean */
@@ -258,14 +220,8 @@ bool __stdcall SteamwrapGetAchievement(char *name,bool *achieved)
 }
 
 
-// ====================================================================== //
-// addr:      006fa478
-// name:      SteamwrapGetAchievementAchievedPercent
-// signature: DWS-native: function SteamwrapGetAchievementAchievedPercent(name: string; var percent: float): boolean
-// body_size: 89
-// callers (0): (none)
-// callees (3): FUN_00405400, FUN_004058b0, thunk_FUN_004058cc
-// ====================================================================== //
+// --- SteamwrapGetAchievementAchievedPercent  @006fa478  body=89  c=0/3 ---
+//   callees: FUN_00405400, FUN_004058b0, thunk_FUN_004058cc
 
 
 /* DWS-native: function SteamwrapGetAchievementAchievedPercent(name: string; var percent: float):
@@ -301,14 +257,8 @@ bool __stdcall SteamwrapGetAchievementAchievedPercent(char *name,float *percent)
 }
 
 
-// ====================================================================== //
-// addr:      006f9bb0
-// name:      SteamwrapGetAchievementAndUnlockTime
-// signature: DWS-native: function SteamwrapGetAchievementAndUnlockTime(name: string; var achieved: boolean; var unlocktime: integer): boolean
-// body_size: 93
-// callers (0): (none)
-// callees (3): FUN_00405400, FUN_004058b0, thunk_FUN_004058cc
-// ====================================================================== //
+// --- SteamwrapGetAchievementAndUnlockTime  @006f9bb0  body=93  c=0/3 ---
+//   callees: FUN_00405400, FUN_004058b0, thunk_FUN_004058cc
 
 
 /* DWS-native: function SteamwrapGetAchievementAndUnlockTime(name: string; var achieved: boolean;
@@ -344,14 +294,8 @@ bool __stdcall SteamwrapGetAchievementAndUnlockTime(char *name,bool *achieved,in
 }
 
 
-// ====================================================================== //
-// addr:      006f9c98
-// name:      SteamwrapGetAchievementDisplayAttribute
-// signature: DWS-native: function SteamwrapGetAchievementDisplayAttribute(name, key: string): string
-// body_size: 122
-// callers (0): (none)
-// callees (5): FUN_00405400, FUN_00405424, FUN_004055f8, FUN_004058b0, thunk_FUN_004058cc
-// ====================================================================== //
+// --- SteamwrapGetAchievementDisplayAttribute  @006f9c98  body=122  c=0/5 ---
+//   callees: FUN_00405400, FUN_00405424, FUN_004055f8, FUN_004058b0, thunk_FUN_004058cc
 
 
 /* DWS-native: function SteamwrapGetAchievementDisplayAttribute(name, key: string): string */
@@ -395,14 +339,8 @@ char * __stdcall SteamwrapGetAchievementDisplayAttribute(char *name,char *key)
 }
 
 
-// ====================================================================== //
-// addr:      006f9c34
-// name:      SteamwrapGetAchievementIcon
-// signature: DWS-native: function SteamwrapGetAchievementIcon(name: string): integer
-// body_size: 83
-// callers (0): (none)
-// callees (3): FUN_00405400, FUN_004058b0, thunk_FUN_004058cc
-// ====================================================================== //
+// --- SteamwrapGetAchievementIcon  @006f9c34  body=83  c=0/3 ---
+//   callees: FUN_00405400, FUN_004058b0, thunk_FUN_004058cc
 
 
 /* DWS-native: function SteamwrapGetAchievementIcon(name: string): integer */
@@ -437,14 +375,8 @@ int __stdcall SteamwrapGetAchievementIcon(char *name)
 }
 
 
-// ====================================================================== //
-// addr:      006f9da4
-// name:      SteamwrapGetAchievementName
-// signature: DWS-native: function SteamwrapGetAchievementName(achievement: integer): string
-// body_size: 54
-// callers (0): (none)
-// callees (2): FUN_00405400, FUN_004055f8
-// ====================================================================== //
+// --- SteamwrapGetAchievementName  @006f9da4  body=54  c=0/2 ---
+//   callees: FUN_00405400, FUN_004055f8
 
 
 /* DWS-native: function SteamwrapGetAchievementName(achievement: integer): string */
@@ -467,14 +399,7 @@ char * __stdcall SteamwrapGetAchievementName(int achievement)
 }
 
 
-// ====================================================================== //
-// addr:      006f9080
-// name:      SteamwrapGetAppID
-// signature: DWS-native: function SteamwrapGetAppID: integer
-// body_size: 23
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SteamwrapGetAppID  @006f9080  body=23  c=0/0 ---
 
 
 /* DWS-native: function SteamwrapGetAppID: integer */
@@ -492,14 +417,8 @@ int __stdcall SteamwrapGetAppID(void)
 }
 
 
-// ====================================================================== //
-// addr:      006fac78
-// name:      SteamwrapGetAppInstallDir
-// signature: DWS-native: function SteamwrapGetAppInstallDir(appid: integer; var folder: string; folderpbuffersize: integer): integer
-// body_size: 65
-// callers (0): (none)
-// callees (2): FUN_00405a4c, thunk_FUN_004058cc
-// ====================================================================== //
+// --- SteamwrapGetAppInstallDir  @006fac78  body=65  c=0/2 ---
+//   callees: FUN_00405a4c, thunk_FUN_004058cc
 
 
 /* DWS-native: function SteamwrapGetAppInstallDir(appid: integer; var folder: string;
@@ -522,14 +441,8 @@ int __stdcall SteamwrapGetAppInstallDir(int appid,char **folder,int folderpbuffe
 }
 
 
-// ====================================================================== //
-// addr:      006face0
-// name:      SteamwrapGetAppOwner
-// signature: DWS-native: procedure SteamwrapGetAppOwner(var steamid: pointer)
-// body_size: 71
-// callers (0): (none)
-// callees (1): FUN_00402e7c
-// ====================================================================== //
+// --- SteamwrapGetAppOwner  @006face0  body=71  c=0/1 ---
+//   callees: FUN_00402e7c
 
 
 /* DWS-native: procedure SteamwrapGetAppOwner(var steamid: pointer) */
@@ -556,14 +469,7 @@ void __stdcall SteamwrapGetAppOwner(undefined **steamid)
 }
 
 
-// ====================================================================== //
-// addr:      006f967c
-// name:      SteamwrapGetAuthSessionTicket
-// signature: DWS-native: function SteamwrapGetAuthSessionTicket(var ticket: pointer; maxticket: integer; var cticket: integer): integer
-// body_size: 47
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SteamwrapGetAuthSessionTicket  @006f967c  body=47  c=0/0 ---
 
 
 /* DWS-native: function SteamwrapGetAuthSessionTicket(var ticket: pointer; maxticket: integer; var
@@ -584,14 +490,8 @@ int __stdcall SteamwrapGetAuthSessionTicket(undefined **ticket,int maxticket,int
 }
 
 
-// ====================================================================== //
-// addr:      006faa68
-// name:      SteamwrapGetAvailableGameLanguages
-// signature: DWS-native: function SteamwrapGetAvailableGameLanguages: string
-// body_size: 49
-// callers (0): (none)
-// callees (2): FUN_00405400, FUN_004055f8
-// ====================================================================== //
+// --- SteamwrapGetAvailableGameLanguages  @006faa68  body=49  c=0/2 ---
+//   callees: FUN_00405400, FUN_004055f8
 
 
 /* DWS-native: function SteamwrapGetAvailableGameLanguages: string */
@@ -614,14 +514,7 @@ char * __stdcall SteamwrapGetAvailableGameLanguages(void)
 }
 
 
-// ====================================================================== //
-// addr:      006f95a8
-// name:      SteamwrapGetAvailableVoice
-// signature: DWS-native: function SteamwrapGetAvailableVoice(var compressed, cuncompressed: integer; uncompressedvoicedesiredsamplerate: integer): integer
-// body_size: 48
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SteamwrapGetAvailableVoice  @006f95a8  body=48  c=0/0 ---
 
 
 /* DWS-native: function SteamwrapGetAvailableVoice(var compressed, cuncompressed: integer;
@@ -644,14 +537,8 @@ SteamwrapGetAvailableVoice(int *compressed,int cuncompressed,int uncompressedvoi
 }
 
 
-// ====================================================================== //
-// addr:      006f8d74
-// name:      SteamwrapGetCallbacksAddr
-// signature: DWS-native: function SteamwrapGetCallbacksAddr(index: integer): integer
-// body_size: 42
-// callers (0): (none)
-// callees (2): FUN_006f415c, FUN_00704758
-// ====================================================================== //
+// --- SteamwrapGetCallbacksAddr  @006f8d74  body=42  c=0/2 ---
+//   callees: FUN_006f415c, FUN_00704758
 
 
 /* DWS-native: function SteamwrapGetCallbacksAddr(index: integer): integer */
@@ -673,14 +560,8 @@ int __stdcall SteamwrapGetCallbacksAddr(int index)
 }
 
 
-// ====================================================================== //
-// addr:      006f8da0
-// name:      SteamwrapGetCallbacksPtr
-// signature: DWS-native: function SteamwrapGetCallbacksPtr(index: integer): pointer
-// body_size: 42
-// callers (0): (none)
-// callees (2): FUN_006f415c, FUN_00704738
-// ====================================================================== //
+// --- SteamwrapGetCallbacksPtr  @006f8da0  body=42  c=0/2 ---
+//   callees: FUN_006f415c, FUN_00704738
 
 
 /* DWS-native: function SteamwrapGetCallbacksPtr(index: integer): pointer */
@@ -702,14 +583,8 @@ undefined * __stdcall SteamwrapGetCallbacksPtr(int index)
 }
 
 
-// ====================================================================== //
-// addr:      006f8f84
-// name:      SteamwrapGetConnectedUniverse
-// signature: DWS-native: function SteamwrapGetConnectedUniverse: string
-// body_size: 49
-// callers (0): (none)
-// callees (1): FUN_006f8e78
-// ====================================================================== //
+// --- SteamwrapGetConnectedUniverse  @006f8f84  body=49  c=0/1 ---
+//   callees: FUN_006f8e78
 
 
 /* DWS-native: function SteamwrapGetConnectedUniverse: string */
@@ -732,14 +607,7 @@ char * __stdcall SteamwrapGetConnectedUniverse(void)
 }
 
 
-// ====================================================================== //
-// addr:      006f9064
-// name:      SteamwrapGetCurrentBatteryPower
-// signature: DWS-native: function SteamwrapGetCurrentBatteryPower: integer
-// body_size: 28
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SteamwrapGetCurrentBatteryPower  @006f9064  body=28  c=0/0 ---
 
 
 /* DWS-native: function SteamwrapGetCurrentBatteryPower: integer */
@@ -757,14 +625,8 @@ int __stdcall SteamwrapGetCurrentBatteryPower(void)
 }
 
 
-// ====================================================================== //
-// addr:      006fabe4
-// name:      SteamwrapGetCurrentBetaName
-// signature: DWS-native: function SteamwrapGetCurrentBetaName(var name: string; namepbuffersize: integer): boolean
-// body_size: 61
-// callers (0): (none)
-// callees (2): FUN_00405a4c, thunk_FUN_004058cc
-// ====================================================================== //
+// --- SteamwrapGetCurrentBetaName  @006fabe4  body=61  c=0/2 ---
+//   callees: FUN_00405a4c, thunk_FUN_004058cc
 
 
 /* DWS-native: function SteamwrapGetCurrentBetaName(var name: string; namepbuffersize: integer):
@@ -787,14 +649,8 @@ bool __stdcall SteamwrapGetCurrentBetaName(char **name,int namepbuffersize)
 }
 
 
-// ====================================================================== //
-// addr:      006faa34
-// name:      SteamwrapGetCurrentGameLanguage
-// signature: DWS-native: function SteamwrapGetCurrentGameLanguage: string
-// body_size: 49
-// callers (0): (none)
-// callees (2): FUN_00405400, FUN_004055f8
-// ====================================================================== //
+// --- SteamwrapGetCurrentGameLanguage  @006faa34  body=49  c=0/2 ---
+//   callees: FUN_00405400, FUN_004055f8
 
 
 /* DWS-native: function SteamwrapGetCurrentGameLanguage: string */
@@ -817,14 +673,7 @@ char * __stdcall SteamwrapGetCurrentGameLanguage(void)
 }
 
 
-// ====================================================================== //
-// addr:      006fab20
-// name:      SteamwrapGetDLCCount
-// signature: DWS-native: function SteamwrapGetDLCCount: integer
-// body_size: 23
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SteamwrapGetDLCCount  @006fab20  body=23  c=0/0 ---
 
 
 /* DWS-native: function SteamwrapGetDLCCount: integer */
@@ -842,14 +691,8 @@ int __stdcall SteamwrapGetDLCCount(void)
 }
 
 
-// ====================================================================== //
-// addr:      006fab38
-// name:      SteamwrapGetDLCDataByIndex
-// signature: DWS-native: function SteamwrapGetDLCDataByIndex(idlc: integer; var appid: integer; var isavailable: boolean; var name: string; namepbuffersize: integer): boolean
-// body_size: 73
-// callers (0): (none)
-// callees (2): FUN_00405a4c, thunk_FUN_004058cc
-// ====================================================================== //
+// --- SteamwrapGetDLCDataByIndex  @006fab38  body=73  c=0/2 ---
+//   callees: FUN_00405a4c, thunk_FUN_004058cc
 
 
 /* DWS-native: function SteamwrapGetDLCDataByIndex(idlc: integer; var appid: integer; var
@@ -873,14 +716,8 @@ SteamwrapGetDLCDataByIndex(int idlc,int *appid,bool *isavailable,char **name,int
 }
 
 
-// ====================================================================== //
-// addr:      006fa2b8
-// name:      SteamwrapGetDownloadedLeaderboardEntry
-// signature: DWS-native: function SteamwrapGetDownloadedLeaderboardEntry(const steamleaderboardentries: pointer; index: integer; var leaderboardentry: pointer; var details: integer; detailsmax: integer): boolean
-// body_size: 88
-// callers (0): (none)
-// callees (1): FUN_00402e7c
-// ====================================================================== //
+// --- SteamwrapGetDownloadedLeaderboardEntry  @006fa2b8  body=88  c=0/1 ---
+//   callees: FUN_00402e7c
 
 
 /* DWS-native: function SteamwrapGetDownloadedLeaderboardEntry(const steamleaderboardentries:
@@ -913,14 +750,7 @@ SteamwrapGetDownloadedLeaderboardEntry
 }
 
 
-// ====================================================================== //
-// addr:      006faae4
-// name:      SteamwrapGetEarliestPurchaseUnixTime
-// signature: DWS-native: function SteamwrapGetEarliestPurchaseUnixTime(appid: integer): integer
-// body_size: 35
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SteamwrapGetEarliestPurchaseUnixTime  @006faae4  body=35  c=0/0 ---
 
 
 /* DWS-native: function SteamwrapGetEarliestPurchaseUnixTime(appid: integer): integer */
@@ -940,14 +770,7 @@ int __stdcall SteamwrapGetEarliestPurchaseUnixTime(int appid)
 }
 
 
-// ====================================================================== //
-// addr:      006f97e4
-// name:      SteamwrapGetEncryptedAppTicket
-// signature: DWS-native: function SteamwrapGetEncryptedAppTicket(var ticket: pointer; maxticket: integer; var cticket: integer): boolean
-// body_size: 47
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SteamwrapGetEncryptedAppTicket  @006f97e4  body=47  c=0/0 ---
 
 
 /* DWS-native: function SteamwrapGetEncryptedAppTicket(var ticket: pointer; maxticket: integer; var
@@ -968,14 +791,8 @@ bool __stdcall SteamwrapGetEncryptedAppTicket(undefined **ticket,int maxticket,i
 }
 
 
-// ====================================================================== //
-// addr:      006f9258
-// name:      SteamwrapGetEnteredGamepadTextInput
-// signature: DWS-native: function SteamwrapGetEnteredGamepadTextInput(text: string; ctext: integer): boolean
-// body_size: 89
-// callers (0): (none)
-// callees (3): FUN_00405400, FUN_004058b0, thunk_FUN_004058cc
-// ====================================================================== //
+// --- SteamwrapGetEnteredGamepadTextInput  @006f9258  body=89  c=0/3 ---
+//   callees: FUN_00405400, FUN_004058b0, thunk_FUN_004058cc
 
 
 /* DWS-native: function SteamwrapGetEnteredGamepadTextInput(text: string; ctext: integer): boolean
@@ -1011,14 +828,7 @@ bool __stdcall SteamwrapGetEnteredGamepadTextInput(char *text,int ctext)
 }
 
 
-// ====================================================================== //
-// addr:      006f9240
-// name:      SteamwrapGetEnteredGamepadTextLength
-// signature: DWS-native: function SteamwrapGetEnteredGamepadTextLength: integer
-// body_size: 23
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SteamwrapGetEnteredGamepadTextLength  @006f9240  body=23  c=0/0 ---
 
 
 /* DWS-native: function SteamwrapGetEnteredGamepadTextLength: integer */
@@ -1036,14 +846,7 @@ int __stdcall SteamwrapGetEnteredGamepadTextLength(void)
 }
 
 
-// ====================================================================== //
-// addr:      006f9814
-// name:      SteamwrapGetGameBadgeLevel
-// signature: DWS-native: function SteamwrapGetGameBadgeLevel(series: integer; foil: boolean): integer
-// body_size: 41
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SteamwrapGetGameBadgeLevel  @006f9814  body=41  c=0/0 ---
 
 
 /* DWS-native: function SteamwrapGetGameBadgeLevel(series: integer; foil: boolean): integer */
@@ -1063,14 +866,8 @@ int __stdcall SteamwrapGetGameBadgeLevel(int series,bool foil)
 }
 
 
-// ====================================================================== //
-// addr:      006fa598
-// name:      SteamwrapGetGlobalStatDouble
-// signature: DWS-native: function SteamwrapGetGlobalStatDouble(statname: string; var data: pointer): boolean
-// body_size: 108
-// callers (0): (none)
-// callees (4): FUN_00402e7c, FUN_00405400, FUN_004058b0, thunk_FUN_004058cc
-// ====================================================================== //
+// --- SteamwrapGetGlobalStatDouble  @006fa598  body=108  c=0/4 ---
+//   callees: FUN_00402e7c, FUN_00405400, FUN_004058b0, thunk_FUN_004058cc
 
 
 /* DWS-native: function SteamwrapGetGlobalStatDouble(statname: string; var data: pointer): boolean
@@ -1114,14 +911,8 @@ bool __stdcall SteamwrapGetGlobalStatDouble(char *statname,undefined **data)
 }
 
 
-// ====================================================================== //
-// addr:      006fa694
-// name:      SteamwrapGetGlobalStatHistoryDouble
-// signature: DWS-native: function SteamwrapGetGlobalStatHistoryDouble(statname: string; var data: pointer; cdata: integer): integer
-// body_size: 112
-// callers (0): (none)
-// callees (4): FUN_00402e7c, FUN_00405400, FUN_004058b0, thunk_FUN_004058cc
-// ====================================================================== //
+// --- SteamwrapGetGlobalStatHistoryDouble  @006fa694  body=112  c=0/4 ---
+//   callees: FUN_00402e7c, FUN_00405400, FUN_004058b0, thunk_FUN_004058cc
 
 
 /* DWS-native: function SteamwrapGetGlobalStatHistoryDouble(statname: string; var data: pointer;
@@ -1165,14 +956,8 @@ int __stdcall SteamwrapGetGlobalStatHistoryDouble(char *statname,undefined **dat
 }
 
 
-// ====================================================================== //
-// addr:      006fa614
-// name:      SteamwrapGetGlobalStatHistoryInt64
-// signature: DWS-native: function SteamwrapGetGlobalStatHistoryInt64(statname: string; var data: pointer; cdata: integer): integer
-// body_size: 112
-// callers (0): (none)
-// callees (4): FUN_00402e7c, FUN_00405400, FUN_004058b0, thunk_FUN_004058cc
-// ====================================================================== //
+// --- SteamwrapGetGlobalStatHistoryInt64  @006fa614  body=112  c=0/4 ---
+//   callees: FUN_00402e7c, FUN_00405400, FUN_004058b0, thunk_FUN_004058cc
 
 
 /* DWS-native: function SteamwrapGetGlobalStatHistoryInt64(statname: string; var data: pointer;
@@ -1216,14 +1001,8 @@ int __stdcall SteamwrapGetGlobalStatHistoryInt64(char *statname,undefined **data
 }
 
 
-// ====================================================================== //
-// addr:      006fa51c
-// name:      SteamwrapGetGlobalStatInt64
-// signature: DWS-native: function SteamwrapGetGlobalStatInt64(statname: string; var data: pointer): boolean
-// body_size: 108
-// callers (0): (none)
-// callees (4): FUN_00402e7c, FUN_00405400, FUN_004058b0, thunk_FUN_004058cc
-// ====================================================================== //
+// --- SteamwrapGetGlobalStatInt64  @006fa51c  body=108  c=0/4 ---
+//   callees: FUN_00402e7c, FUN_00405400, FUN_004058b0, thunk_FUN_004058cc
 
 
 /* DWS-native: function SteamwrapGetGlobalStatInt64(statname: string; var data: pointer): boolean */
@@ -1266,14 +1045,7 @@ bool __stdcall SteamwrapGetGlobalStatInt64(char *statname,undefined **data)
 }
 
 
-// ====================================================================== //
-// addr:      006f9150
-// name:      SteamwrapGetIPCCallCount
-// signature: DWS-native: function SteamwrapGetIPCCallCount: integer
-// body_size: 23
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SteamwrapGetIPCCallCount  @006f9150  body=23  c=0/0 ---
 
 
 /* DWS-native: function SteamwrapGetIPCCallCount: integer */
@@ -1291,14 +1063,8 @@ int __stdcall SteamwrapGetIPCCallCount(void)
 }
 
 
-// ====================================================================== //
-// addr:      006f8fd0
-// name:      SteamwrapGetIPCountry
-// signature: DWS-native: function SteamwrapGetIPCountry: string
-// body_size: 49
-// callers (0): (none)
-// callees (2): FUN_00405400, FUN_004055f8
-// ====================================================================== //
+// --- SteamwrapGetIPCountry  @006f8fd0  body=49  c=0/2 ---
+//   callees: FUN_00405400, FUN_004055f8
 
 
 /* DWS-native: function SteamwrapGetIPCountry: string */
@@ -1321,14 +1087,7 @@ char * __stdcall SteamwrapGetIPCountry(void)
 }
 
 
-// ====================================================================== //
-// addr:      006f9034
-// name:      SteamwrapGetImageRGBA
-// signature: DWS-native: function SteamwrapGetImageRGBA(image: integer; var dest: pointer; destbuffersize: integer): boolean
-// body_size: 47
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SteamwrapGetImageRGBA  @006f9034  body=47  c=0/0 ---
 
 
 /* DWS-native: function SteamwrapGetImageRGBA(image: integer; var dest: pointer; destbuffersize:
@@ -1349,14 +1108,7 @@ bool __stdcall SteamwrapGetImageRGBA(int image,undefined **dest,int destbuffersi
 }
 
 
-// ====================================================================== //
-// addr:      006f9004
-// name:      SteamwrapGetImageSize
-// signature: DWS-native: function SteamwrapGetImageSize(image: integer; var width, height: integer): boolean
-// body_size: 45
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SteamwrapGetImageSize  @006f9004  body=45  c=0/0 ---
 
 
 /* DWS-native: function SteamwrapGetImageSize(image: integer; var width, height: integer): boolean
@@ -1377,14 +1129,7 @@ bool __stdcall SteamwrapGetImageSize(int image,int *width,int height)
 }
 
 
-// ====================================================================== //
-// addr:      006fac48
-// name:      SteamwrapGetInstalledDepots
-// signature: DWS-native: function SteamwrapGetInstalledDepots(appid: integer; var depots: integer; maxdepots: integer): integer
-// body_size: 45
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SteamwrapGetInstalledDepots  @006fac48  body=45  c=0/0 ---
 
 
 /* DWS-native: function SteamwrapGetInstalledDepots(appid: integer; var depots: integer; maxdepots:
@@ -1405,14 +1150,8 @@ int __stdcall SteamwrapGetInstalledDepots(int appid,int *depots,int maxdepots)
 }
 
 
-// ====================================================================== //
-// addr:      006fad28
-// name:      SteamwrapGetLaunchQueryParam
-// signature: DWS-native: function SteamwrapGetLaunchQueryParam(var key: string): string
-// body_size: 59
-// callers (0): (none)
-// callees (3): FUN_00405400, FUN_004055f8, thunk_FUN_004058cc
-// ====================================================================== //
+// --- SteamwrapGetLaunchQueryParam  @006fad28  body=59  c=0/3 ---
+//   callees: FUN_00405400, FUN_004055f8, thunk_FUN_004058cc
 
 
 /* DWS-native: function SteamwrapGetLaunchQueryParam(var key: string): string */
@@ -1437,14 +1176,7 @@ char * __stdcall SteamwrapGetLaunchQueryParam(char **key)
 }
 
 
-// ====================================================================== //
-// addr:      006fa1d8
-// name:      SteamwrapGetLeaderboardDisplayType
-// signature: DWS-native: function SteamwrapGetLeaderboardDisplayType(const steamleaderboard: pointer): integer
-// body_size: 54
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SteamwrapGetLeaderboardDisplayType  @006fa1d8  body=54  c=0/0 ---
 
 
 /* DWS-native: function SteamwrapGetLeaderboardDisplayType(const steamleaderboard: pointer): integer
@@ -1469,14 +1201,7 @@ int __stdcall SteamwrapGetLeaderboardDisplayType(undefined *steamleaderboard)
 }
 
 
-// ====================================================================== //
-// addr:      006fa16c
-// name:      SteamwrapGetLeaderboardEntryCount
-// signature: DWS-native: function SteamwrapGetLeaderboardEntryCount(const steamleaderboard: pointer): integer
-// body_size: 50
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SteamwrapGetLeaderboardEntryCount  @006fa16c  body=50  c=0/0 ---
 
 
 /* DWS-native: function SteamwrapGetLeaderboardEntryCount(const steamleaderboard: pointer): integer
@@ -1500,14 +1225,8 @@ int __stdcall SteamwrapGetLeaderboardEntryCount(undefined *steamleaderboard)
 }
 
 
-// ====================================================================== //
-// addr:      006fa120
-// name:      SteamwrapGetLeaderboardName
-// signature: DWS-native: function SteamwrapGetLeaderboardName(const steamleaderboard: pointer): string
-// body_size: 75
-// callers (0): (none)
-// callees (2): FUN_00405400, FUN_004055f8
-// ====================================================================== //
+// --- SteamwrapGetLeaderboardName  @006fa120  body=75  c=0/2 ---
+//   callees: FUN_00405400, FUN_004055f8
 
 
 /* DWS-native: function SteamwrapGetLeaderboardName(const steamleaderboard: pointer): string */
@@ -1533,14 +1252,7 @@ char * __stdcall SteamwrapGetLeaderboardName(undefined *steamleaderboard)
 }
 
 
-// ====================================================================== //
-// addr:      006fa1a0
-// name:      SteamwrapGetLeaderboardSortMethod
-// signature: DWS-native: function SteamwrapGetLeaderboardSortMethod(const steamleaderboard: pointer): integer
-// body_size: 54
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SteamwrapGetLeaderboardSortMethod  @006fa1a0  body=54  c=0/0 ---
 
 
 /* DWS-native: function SteamwrapGetLeaderboardSortMethod(const steamleaderboard: pointer): integer
@@ -1565,14 +1277,8 @@ int __stdcall SteamwrapGetLeaderboardSortMethod(undefined *steamleaderboard)
 }
 
 
-// ====================================================================== //
-// addr:      006fa430
-// name:      SteamwrapGetMostAchievedAchievementInfo
-// signature: DWS-native: function SteamwrapGetMostAchievedAchievementInfo(var name: string; namebuflen: integer; var percent: float; var achieved: boolean): integer
-// body_size: 69
-// callers (0): (none)
-// callees (2): FUN_00405a4c, thunk_FUN_004058cc
-// ====================================================================== //
+// --- SteamwrapGetMostAchievedAchievementInfo  @006fa430  body=69  c=0/2 ---
+//   callees: FUN_00405a4c, thunk_FUN_004058cc
 
 
 /* DWS-native: function SteamwrapGetMostAchievedAchievementInfo(var name: string; namebuflen:
@@ -1596,14 +1302,7 @@ SteamwrapGetMostAchievedAchievementInfo(char **name,int namebuflen,float *percen
 }
 
 
-// ====================================================================== //
-// addr:      006f9d8c
-// name:      SteamwrapGetNumAchievements
-// signature: DWS-native: function SteamwrapGetNumAchievements: integer
-// body_size: 23
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SteamwrapGetNumAchievements  @006f9d8c  body=23  c=0/0 ---
 
 
 /* DWS-native: function SteamwrapGetNumAchievements: integer */
@@ -1621,14 +1320,8 @@ int __stdcall SteamwrapGetNumAchievements(void)
 }
 
 
-// ====================================================================== //
-// addr:      006fa3c0
-// name:      SteamwrapGetNumberOfCurrentPlayers
-// signature: DWS-native: procedure SteamwrapGetNumberOfCurrentPlayers(var steamapicall: pointer)
-// body_size: 55
-// callers (0): (none)
-// callees (1): FUN_00402e7c
-// ====================================================================== //
+// --- SteamwrapGetNumberOfCurrentPlayers  @006fa3c0  body=55  c=0/1 ---
+//   callees: FUN_00402e7c
 
 
 /* DWS-native: procedure SteamwrapGetNumberOfCurrentPlayers(var steamapicall: pointer) */
@@ -1655,14 +1348,7 @@ void __stdcall SteamwrapGetNumberOfCurrentPlayers(undefined **steamapicall)
 }
 
 
-// ====================================================================== //
-// addr:      006f9840
-// name:      SteamwrapGetPlayerSteamLevel
-// signature: DWS-native: function SteamwrapGetPlayerSteamLevel: integer
-// body_size: 23
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SteamwrapGetPlayerSteamLevel  @006f9840  body=23  c=0/0 ---
 
 
 /* DWS-native: function SteamwrapGetPlayerSteamLevel: integer */
@@ -1680,14 +1366,8 @@ int __stdcall SteamwrapGetPlayerSteamLevel(void)
 }
 
 
-// ====================================================================== //
-// addr:      006f8dec
-// name:      SteamwrapGetProgressCallbacks
-// signature: DWS-native: function SteamwrapGetProgressCallbacks: string
-// body_size: 51
-// callers (0): (none)
-// callees (3): FUN_00405400, FUN_006f415c, FUN_00703ca8
-// ====================================================================== //
+// --- SteamwrapGetProgressCallbacks  @006f8dec  body=51  c=0/3 ---
+//   callees: FUN_00405400, FUN_006f415c, FUN_00703ca8
 
 
 /* DWS-native: function SteamwrapGetProgressCallbacks: string */
@@ -1710,14 +1390,7 @@ char * __stdcall SteamwrapGetProgressCallbacks(void)
 }
 
 
-// ====================================================================== //
-// addr:      006f8e48
-// name:      SteamwrapGetSecondsSinceAppActive
-// signature: DWS-native: function SteamwrapGetSecondsSinceAppActive: integer
-// body_size: 23
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SteamwrapGetSecondsSinceAppActive  @006f8e48  body=23  c=0/0 ---
 
 
 /* DWS-native: function SteamwrapGetSecondsSinceAppActive: integer */
@@ -1735,14 +1408,7 @@ int __stdcall SteamwrapGetSecondsSinceAppActive(void)
 }
 
 
-// ====================================================================== //
-// addr:      006f8e60
-// name:      SteamwrapGetSecondsSinceComputerActive
-// signature: DWS-native: function SteamwrapGetSecondsSinceComputerActive: integer
-// body_size: 23
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SteamwrapGetSecondsSinceComputerActive  @006f8e60  body=23  c=0/0 ---
 
 
 /* DWS-native: function SteamwrapGetSecondsSinceComputerActive: integer */
@@ -1760,14 +1426,7 @@ int __stdcall SteamwrapGetSecondsSinceComputerActive(void)
 }
 
 
-// ====================================================================== //
-// addr:      006f8fb8
-// name:      SteamwrapGetServerRealTime
-// signature: DWS-native: function SteamwrapGetServerRealTime: integer
-// body_size: 23
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SteamwrapGetServerRealTime  @006f8fb8  body=23  c=0/0 ---
 
 
 /* DWS-native: function SteamwrapGetServerRealTime: integer */
@@ -1785,14 +1444,8 @@ int __stdcall SteamwrapGetServerRealTime(void)
 }
 
 
-// ====================================================================== //
-// addr:      006f98d8
-// name:      SteamwrapGetStatFloat
-// signature: DWS-native: function SteamwrapGetStatFloat(name: string; var data: float): boolean
-// body_size: 89
-// callers (0): (none)
-// callees (3): FUN_00405400, FUN_004058b0, thunk_FUN_004058cc
-// ====================================================================== //
+// --- SteamwrapGetStatFloat  @006f98d8  body=89  c=0/3 ---
+//   callees: FUN_00405400, FUN_004058b0, thunk_FUN_004058cc
 
 
 /* DWS-native: function SteamwrapGetStatFloat(name: string; var data: float): boolean */
@@ -1827,14 +1480,8 @@ bool __stdcall SteamwrapGetStatFloat(char *name,float *data)
 }
 
 
-// ====================================================================== //
-// addr:      006f9870
-// name:      SteamwrapGetStatInt32
-// signature: DWS-native: function SteamwrapGetStatInt32(name: string; var data: integer): boolean
-// body_size: 89
-// callers (0): (none)
-// callees (3): FUN_00405400, FUN_004058b0, thunk_FUN_004058cc
-// ====================================================================== //
+// --- SteamwrapGetStatInt32  @006f9870  body=89  c=0/3 ---
+//   callees: FUN_00405400, FUN_004058b0, thunk_FUN_004058cc
 
 
 /* DWS-native: function SteamwrapGetStatInt32(name: string; var data: integer): boolean */
@@ -1869,14 +1516,8 @@ bool __stdcall SteamwrapGetStatInt32(char *name,int *data)
 }
 
 
-// ====================================================================== //
-// addr:      006f93b8
-// name:      SteamwrapGetSteamID
-// signature: DWS-native: procedure SteamwrapGetSteamID(var steamid: pointer)
-// body_size: 71
-// callers (0): (none)
-// callees (1): FUN_00402e7c
-// ====================================================================== //
+// --- SteamwrapGetSteamID  @006f93b8  body=71  c=0/1 ---
+//   callees: FUN_00402e7c
 
 
 /* DWS-native: procedure SteamwrapGetSteamID(var steamid: pointer) */
@@ -1903,14 +1544,8 @@ void __stdcall SteamwrapGetSteamID(undefined **steamid)
 }
 
 
-// ====================================================================== //
-// addr:      006f933c
-// name:      SteamwrapGetSteamIDAcc
-// signature: DWS-native: procedure SteamwrapGetSteamIDAcc(var accountid, accountinstance, accounttype, universe: integer)
-// body_size: 121
-// callers (0): (none)
-// callees (4): FUN_006ecbe8, FUN_006ecbec, FUN_006ecc04, FUN_006ecc0c
-// ====================================================================== //
+// --- SteamwrapGetSteamIDAcc  @006f933c  body=121  c=0/4 ---
+//   callees: FUN_006ecbe8, FUN_006ecbec, FUN_006ecc04, FUN_006ecc0c
 
 
 /* DWS-native: procedure SteamwrapGetSteamIDAcc(var accountid, accountinstance, accounttype,
@@ -1946,14 +1581,8 @@ SteamwrapGetSteamIDAcc(int *accountid,int accountinstance,int accounttype,int un
 }
 
 
-// ====================================================================== //
-// addr:      006f92c0
-// name:      SteamwrapGetSteamUILanguage
-// signature: DWS-native: function SteamwrapGetSteamUILanguage: string
-// body_size: 49
-// callers (0): (none)
-// callees (2): FUN_00405400, FUN_004055f8
-// ====================================================================== //
+// --- SteamwrapGetSteamUILanguage  @006f92c0  body=49  c=0/2 ---
+//   callees: FUN_00405400, FUN_004055f8
 
 
 /* DWS-native: function SteamwrapGetSteamUILanguage: string */
@@ -1976,14 +1605,7 @@ char * __stdcall SteamwrapGetSteamUILanguage(void)
 }
 
 
-// ====================================================================== //
-// addr:      006f930c
-// name:      SteamwrapGetSteamUser
-// signature: DWS-native: function SteamwrapGetSteamUser: integer
-// body_size: 23
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SteamwrapGetSteamUser  @006f930c  body=23  c=0/0 ---
 
 
 /* DWS-native: function SteamwrapGetSteamUser: integer */
@@ -2001,14 +1623,8 @@ int __stdcall SteamwrapGetSteamUser(void)
 }
 
 
-// ====================================================================== //
-// addr:      006f9450
-// name:      SteamwrapGetUniverseFromSteamID
-// signature: DWS-native: function SteamwrapGetUniverseFromSteamID(const steamid: pointer): integer
-// body_size: 30
-// callers (0): (none)
-// callees (1): FUN_006ecc0c
-// ====================================================================== //
+// --- SteamwrapGetUniverseFromSteamID  @006f9450  body=30  c=0/1 ---
+//   callees: FUN_006ecc0c
 
 
 /* DWS-native: function SteamwrapGetUniverseFromSteamID(const steamid: pointer): integer */
@@ -2029,14 +1645,8 @@ int __stdcall SteamwrapGetUniverseFromSteamID(undefined *steamid)
 }
 
 
-// ====================================================================== //
-// addr:      006f9f14
-// name:      SteamwrapGetUserAchievement
-// signature: DWS-native: function SteamwrapGetUserAchievement(const steamiduser: pointer; name: string; var achieved: boolean): boolean
-// body_size: 105
-// callers (0): (none)
-// callees (3): FUN_00405400, FUN_004058b0, thunk_FUN_004058cc
-// ====================================================================== //
+// --- SteamwrapGetUserAchievement  @006f9f14  body=105  c=0/3 ---
+//   callees: FUN_00405400, FUN_004058b0, thunk_FUN_004058cc
 
 
 /* DWS-native: function SteamwrapGetUserAchievement(const steamiduser: pointer; name: string; var
@@ -2073,14 +1683,8 @@ bool __stdcall SteamwrapGetUserAchievement(undefined *steamiduser,char *name,boo
 }
 
 
-// ====================================================================== //
-// addr:      006f9f8c
-// name:      SteamwrapGetUserAchievementAndUnlockTime
-// signature: DWS-native: function SteamwrapGetUserAchievementAndUnlockTime(const steamiduser: pointer; name: string; var achieved: boolean; var unlocktime: integer): boolean
-// body_size: 109
-// callers (0): (none)
-// callees (3): FUN_00405400, FUN_004058b0, thunk_FUN_004058cc
-// ====================================================================== //
+// --- SteamwrapGetUserAchievementAndUnlockTime  @006f9f8c  body=109  c=0/3 ---
+//   callees: FUN_00405400, FUN_004058b0, thunk_FUN_004058cc
 
 
 /* DWS-native: function SteamwrapGetUserAchievementAndUnlockTime(const steamiduser: pointer; name:
@@ -2119,14 +1723,8 @@ SteamwrapGetUserAchievementAndUnlockTime
 }
 
 
-// ====================================================================== //
-// addr:      006f9540
-// name:      SteamwrapGetUserDataFolder
-// signature: DWS-native: function SteamwrapGetUserDataFolder(var buffer: string; cbuffer: integer): boolean
-// body_size: 61
-// callers (0): (none)
-// callees (2): FUN_00405a4c, thunk_FUN_004058cc
-// ====================================================================== //
+// --- SteamwrapGetUserDataFolder  @006f9540  body=61  c=0/2 ---
+//   callees: FUN_00405a4c, thunk_FUN_004058cc
 
 
 /* DWS-native: function SteamwrapGetUserDataFolder(var buffer: string; cbuffer: integer): boolean */
@@ -2148,14 +1746,8 @@ bool __stdcall SteamwrapGetUserDataFolder(char **buffer,int cbuffer)
 }
 
 
-// ====================================================================== //
-// addr:      006f9e9c
-// name:      SteamwrapGetUserStatFloat
-// signature: DWS-native: function SteamwrapGetUserStatFloat(const steamiduser: pointer; name: string; var data: float): boolean
-// body_size: 105
-// callers (0): (none)
-// callees (3): FUN_00405400, FUN_004058b0, thunk_FUN_004058cc
-// ====================================================================== //
+// --- SteamwrapGetUserStatFloat  @006f9e9c  body=105  c=0/3 ---
+//   callees: FUN_00405400, FUN_004058b0, thunk_FUN_004058cc
 
 
 /* DWS-native: function SteamwrapGetUserStatFloat(const steamiduser: pointer; name: string; var
@@ -2192,14 +1784,8 @@ bool __stdcall SteamwrapGetUserStatFloat(undefined *steamiduser,char *name,float
 }
 
 
-// ====================================================================== //
-// addr:      006f9e24
-// name:      SteamwrapGetUserStatInt32
-// signature: DWS-native: function SteamwrapGetUserStatInt32(const steamiduser: pointer; name: string; var data: integer): boolean
-// body_size: 105
-// callers (0): (none)
-// callees (3): FUN_00405400, FUN_004058b0, thunk_FUN_004058cc
-// ====================================================================== //
+// --- SteamwrapGetUserStatInt32  @006f9e24  body=105  c=0/3 ---
+//   callees: FUN_00405400, FUN_004058b0, thunk_FUN_004058cc
 
 
 /* DWS-native: function SteamwrapGetUserStatInt32(const steamiduser: pointer; name: string; var
@@ -2236,14 +1822,7 @@ bool __stdcall SteamwrapGetUserStatInt32(undefined *steamiduser,char *name,int *
 }
 
 
-// ====================================================================== //
-// addr:      006f95d8
-// name:      SteamwrapGetVoice
-// signature: DWS-native: function SteamwrapGetVoice(wantcomp: boolean; var dstbuf: pointer; cdstbufsiz: integer; var bwrt: integer; wantuncomp: boolean; var uncompdstbuf: pointer; cuncompdstbufsiz: integer; var nuncompbwrt: integer; uncompvcedessmprat: integer): integer
-// body_size: 76
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SteamwrapGetVoice  @006f95d8  body=76  c=0/0 ---
 
 
 /* DWS-native: function SteamwrapGetVoice(wantcomp: boolean; var dstbuf: pointer; cdstbufsiz:
@@ -2269,14 +1848,7 @@ SteamwrapGetVoice(bool wantcomp,undefined **dstbuf,int cdstbufsiz,int *bwrt,bool
 }
 
 
-// ====================================================================== //
-// addr:      006f9664
-// name:      SteamwrapGetVoiceOptimalSampleRate
-// signature: DWS-native: function SteamwrapGetVoiceOptimalSampleRate: integer
-// body_size: 23
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SteamwrapGetVoiceOptimalSampleRate  @006f9664  body=23  c=0/0 ---
 
 
 /* DWS-native: function SteamwrapGetVoiceOptimalSampleRate: integer */

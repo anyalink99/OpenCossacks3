@@ -4,78 +4,72 @@
 // =============================================================== //
 //
 // Table of contents:
-//   GetMapAverageAngle                                           @ 006b0c6c  body=1085, callers=0
-//   GetMapAverageHeight                                          @ 006b0268  body=610, callers=0
-//   GetMapAverageHeightInRect                                    @ 006b10ac  body=423, callers=0
-//   GetMapBoolValue                                              @ 00689a5c  body=29, callers=0
-//   GetMapBoolValueInd                                           @ 00689b64  body=29, callers=0
-//   GetMapCollisionTag                                           @ 00689c24  body=306, callers=0
-//   GetMapCollisionTagInRadius                                   @ 00689d58  body=426, callers=0
-//   GetMapCoreVersion                                            @ 0060eb24  body=15, callers=0
-//   GetMapFloatValue                                             @ 00689a34  body=38, callers=0
-//   GetMapFloatValueInd                                          @ 00689b1c  body=38, callers=0
-//   GetMapGeneratorRandomKey                                     @ 006ac264  body=38, callers=0
-//   GetMapHeight                                                 @ 006a9248  body=32, callers=0
-//   GetMapInitMachineHandle                                      @ 0068b030  body=15, callers=0
-//   GetMapIntValue                                               @ 006899f4  body=29, callers=0
-//   GetMapIntValueInd                                            @ 00689adc  body=29, callers=0
-//   GetMapMaxHeight                                              @ 006b0738  body=620, callers=0
-//   GetMapMaxHeightInRect                                        @ 006b1434  body=467, callers=0
-//   GetMapMinHeight                                              @ 006b04cc  body=620, callers=0
-//   GetMapMinHeightInRect                                        @ 006b1254  body=467, callers=0
-//   GetMapMinMaxHeight                                           @ 006b09a4  body=712, callers=0
-//   GetMapMinMaxHeightInRect                                     @ 006b1614  body=623, callers=0
-//   GetMapMostFrequentTile                                       @ 006afef4  body=868, callers=0
-//   GetMapNeeded                                                 @ 006abdbc  body=498, callers=0
-//   GetMapNextUniqId                                             @ 0068b240  body=160, callers=0
-//   GetMapUniqueId                                               @ 0068a5a0  body=29, callers=0
-//   GetMapUseUniqNullIndex                                       @ 0068b2e0  body=20, callers=0
-//   GetMapValue                                                  @ 006899b4  body=32, callers=0
-//   GetMapValueInd                                               @ 00689abc  body=32, callers=0
-//   GetMapVersion                                                @ 0060eafc  body=29, callers=0
-//   GetMapWidth                                                  @ 006a9228  body=32, callers=0
-//   LoadMapNeeded                                                @ 006ab810  body=43, callers=0
-//   LoadMapSnapShotToMaterial                                    @ 0067b5b8  body=160, callers=0
-//   MapClearStateMachine                                         @ 00689bfc  body=20, callers=0
-//   MapClearStates                                               @ 00689c10  body=20, callers=0
-//   MapDrawCollision                                             @ 00689f04  body=465, callers=0
-//   MapDrawCustomMaskCollision                                   @ 0068a0d8  body=106, callers=0
-//   MapDrawCustomMaskCollisionInGameObject                       @ 0068a144  body=318, callers=0
-//   MapExecuteState                                              @ 00689ba4  body=74, callers=0
-//   MapGenerateUniqueId                                          @ 0068a58c  body=17, callers=0
-//   MapGeneratorSmoothTerrain                                    @ 006b3010  body=50, callers=0
-//   MapGeneratorSmoothTiles                                      @ 006b2844  body=49, callers=0
-//   MapInitMachineLoadFromFile                                   @ 0068b040  body=29, callers=0
-//   MapReplaceTiles                                              @ 0068b494  body=357, callers=0
-//   MapStateAdd                                                  @ 0068a2f8  body=55, callers=0
-//   MapStateAddCodeLine                                          @ 0068a330  body=97, callers=0
-//   MapUniqIdCounter                                             @ 0068b1b8  body=20, callers=0
-//   MapUniqNullIndex                                             @ 0068b1cc  body=20, callers=0
-//   MapUniqueGOListByIndex                                       @ 0068b1f8  body=70, callers=0
-//   MapUniqueGOListCount                                         @ 0068b1e0  body=23, callers=0
-//   MapWorldUpdateTerrainData                                    @ 006aa5cc  body=50, callers=0
-//   SetMapBoolValue                                              @ 00689a7c  body=32, callers=0
-//   SetMapBoolValueInd                                           @ 00689b84  body=32, callers=0
-//   SetMapFloatValue                                             @ 00689a14  body=32, callers=0
-//   SetMapFloatValueInd                                          @ 00689b44  body=32, callers=0
-//   SetMapGeneratorRandomKey                                     @ 006ac28c  body=40, callers=0
-//   SetMapIntValue                                               @ 006899d4  body=32, callers=0
-//   SetMapIntValueInd                                            @ 00689afc  body=32, callers=0
-//   SetMapNeeded                                                 @ 006abfb0  body=632, callers=0
-//   SetMapUseUniqNullIndex                                       @ 0068b2f4  body=28, callers=0
-//   SetMapValue                                                  @ 00689994  body=32, callers=0
-//   SetMapValueInd                                               @ 00689a9c  body=32, callers=0
+//   GetMapAverageAngle                                           @ 006b0c6c  body=1085, c=0/12
+//   GetMapAverageHeight                                          @ 006b0268  body=610, c=0/5
+//   GetMapAverageHeightInRect                                    @ 006b10ac  body=423, c=0/6
+//   GetMapBoolValue                                              @ 00689a5c  body=29, c=0/2
+//   GetMapBoolValueInd                                           @ 00689b64  body=29, c=0/2
+//   GetMapCollisionTag                                           @ 00689c24  body=306, c=0/4
+//   GetMapCollisionTagInRadius                                   @ 00689d58  body=426, c=0/4
+//   GetMapCoreVersion                                            @ 0060eb24  body=15, c=0/1
+//   GetMapFloatValue                                             @ 00689a34  body=38, c=0/2
+//   GetMapFloatValueInd                                          @ 00689b1c  body=38, c=0/2
+//   GetMapGeneratorRandomKey                                     @ 006ac264  body=38, c=0/2
+//   GetMapHeight                                                 @ 006a9248  body=32, c=0/1
+//   GetMapInitMachineHandle                                      @ 0068b030  body=15, c=0/1
+//   GetMapIntValue                                               @ 006899f4  body=29, c=0/2
+//   GetMapIntValueInd                                            @ 00689adc  body=29, c=0/2
+//   GetMapMaxHeight                                              @ 006b0738  body=620, c=0/5
+//   GetMapMaxHeightInRect                                        @ 006b1434  body=467, c=0/6
+//   GetMapMinHeight                                              @ 006b04cc  body=620, c=0/5
+//   GetMapMinHeightInRect                                        @ 006b1254  body=467, c=0/6
+//   GetMapMinMaxHeight                                           @ 006b09a4  body=712, c=0/5
+//   GetMapMinMaxHeightInRect                                     @ 006b1614  body=623, c=0/6
+//   GetMapMostFrequentTile                                       @ 006afef4  body=868, c=0/13
+//   GetMapNeeded                                                 @ 006abdbc  body=498, c=0/3
+//   GetMapNextUniqId                                             @ 0068b240  body=160, c=0/3
+//   GetMapUniqueId                                               @ 0068a5a0  body=29, c=0/2
+//   GetMapUseUniqNullIndex                                       @ 0068b2e0  body=20, c=0/2
+//   GetMapValue                                                  @ 006899b4  body=32, c=0/2
+//   GetMapValueInd                                               @ 00689abc  body=32, c=0/2
+//   GetMapVersion                                                @ 0060eafc  body=29, c=0/2
+//   GetMapWidth                                                  @ 006a9228  body=32, c=0/1
+//   LoadMapNeeded                                                @ 006ab810  body=43, c=0/2
+//   LoadMapSnapShotToMaterial                                    @ 0067b5b8  body=160, c=0/8
+//   MapClearStateMachine                                         @ 00689bfc  body=20, c=0/2
+//   MapClearStates                                               @ 00689c10  body=20, c=0/2
+//   MapDrawCollision                                             @ 00689f04  body=465, c=0/5
+//   MapDrawCustomMaskCollision                                   @ 0068a0d8  body=106, c=0/5
+//   MapDrawCustomMaskCollisionInGameObject                       @ 0068a144  body=318, c=0/14
+//   MapExecuteState                                              @ 00689ba4  body=74, c=0/4
+//   MapGenerateUniqueId                                          @ 0068a58c  body=17, c=0/2
+//   MapGeneratorSmoothTerrain                                    @ 006b3010  body=50, c=0/2
+//   MapGeneratorSmoothTiles                                      @ 006b2844  body=49, c=0/4
+//   MapInitMachineLoadFromFile                                   @ 0068b040  body=29, c=0/2
+//   MapReplaceTiles                                              @ 0068b494  body=357, c=0/6
+//   MapStateAdd                                                  @ 0068a2f8  body=55, c=0/4
+//   MapStateAddCodeLine                                          @ 0068a330  body=97, c=0/5
+//   MapUniqIdCounter                                             @ 0068b1b8  body=20, c=0/2
+//   MapUniqNullIndex                                             @ 0068b1cc  body=20, c=0/2
+//   MapUniqueGOListByIndex                                       @ 0068b1f8  body=70, c=0/3
+//   MapUniqueGOListCount                                         @ 0068b1e0  body=23, c=0/2
+//   MapWorldUpdateTerrainData                                    @ 006aa5cc  body=50, c=0/2
+//   SetMapBoolValue                                              @ 00689a7c  body=32, c=0/2
+//   SetMapBoolValueInd                                           @ 00689b84  body=32, c=0/2
+//   SetMapFloatValue                                             @ 00689a14  body=32, c=0/2
+//   SetMapFloatValueInd                                          @ 00689b44  body=32, c=0/2
+//   SetMapGeneratorRandomKey                                     @ 006ac28c  body=40, c=0/2
+//   SetMapIntValue                                               @ 006899d4  body=32, c=0/2
+//   SetMapIntValueInd                                            @ 00689afc  body=32, c=0/2
+//   SetMapNeeded                                                 @ 006abfb0  body=632, c=0/5
+//   SetMapUseUniqNullIndex                                       @ 0068b2f4  body=28, c=0/3
+//   SetMapValue                                                  @ 00689994  body=32, c=0/2
+//   SetMapValueInd                                               @ 00689a9c  body=32, c=0/2
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      006b0c6c
-// name:      GetMapAverageAngle
-// signature: DWS-native: function GetMapAverageAngle(const x, y: Integer; const rad: Float): Float
-// body_size: 1085
-// callers (0): (none)
-// callees (12): FUN_00439fbc, FUN_004a2144, FUN_004a29d0, FUN_004a2a60, FUN_004a328c, FUN_004a6520, FUN_004a67b8, FUN_004a6b30, ... +4 more
-// ====================================================================== //
+// --- GetMapAverageAngle  @006b0c6c  body=1085  c=0/12 ---
+//   callees: FUN_00439fbc, FUN_004a2144, FUN_004a29d0, FUN_004a2a60, FUN_004a328c, FUN_004a6520, FUN_004a67b8, FUN_004a6b30, ... +4 more
 
 
 /* DWS-native: function GetMapAverageAngle(const x, y: Integer; const rad: Float): Float */
@@ -281,14 +275,8 @@ float __stdcall GetMapAverageAngle(int x,int y,float rad)
 }
 
 
-// ====================================================================== //
-// addr:      006b0268
-// name:      GetMapAverageHeight
-// signature: DWS-native: function GetMapAverageHeight(const x, y: Integer; const rad: Float): Float
-// body_size: 610
-// callers (0): (none)
-// callees (5): FUN_00439fbc, FUN_004a6b30, FUN_00739bf8, FUN_0082edcc, GetDMScriptRoot
-// ====================================================================== //
+// --- GetMapAverageHeight  @006b0268  body=610  c=0/5 ---
+//   callees: FUN_00439fbc, FUN_004a6b30, FUN_00739bf8, FUN_0082edcc, GetDMScriptRoot
 
 
 /* DWS-native: function GetMapAverageHeight(const x, y: Integer; const rad: Float): Float */
@@ -384,14 +372,8 @@ float __stdcall GetMapAverageHeight(int x,int y,float rad)
 }
 
 
-// ====================================================================== //
-// addr:      006b10ac
-// name:      GetMapAverageHeightInRect
-// signature: DWS-native: function GetMapAverageHeightInRect(const minx, miny, maxx, maxy: Float): Float
-// body_size: 423
-// callers (0): (none)
-// callees (6): FUN_00439fbc, FUN_004a6aa0, FUN_004a6b30, FUN_00739bf8, FUN_0082edcc, GetDMScriptRoot
-// ====================================================================== //
+// --- GetMapAverageHeightInRect  @006b10ac  body=423  c=0/6 ---
+//   callees: FUN_00439fbc, FUN_004a6aa0, FUN_004a6b30, FUN_00739bf8, FUN_0082edcc, GetDMScriptRoot
 
 
 /* DWS-native: function GetMapAverageHeightInRect(const minx, miny, maxx, maxy: Float): Float */
@@ -458,14 +440,8 @@ float __stdcall GetMapAverageHeightInRect(float minx,float miny,float maxx,float
 }
 
 
-// ====================================================================== //
-// addr:      00689a5c
-// name:      GetMapBoolValue
-// signature: DWS-native: function GetMapBoolValue(const key: String): Boolean
-// body_size: 29
-// callers (0): (none)
-// callees (2): FUN_0086414c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetMapBoolValue  @00689a5c  body=29  c=0/2 ---
+//   callees: FUN_0086414c, GetDMScriptRoot
 
 
 /* DWS-native: function GetMapBoolValue(const key: String): Boolean */
@@ -482,14 +458,8 @@ bool __stdcall GetMapBoolValue(char *key)
 }
 
 
-// ====================================================================== //
-// addr:      00689b64
-// name:      GetMapBoolValueInd
-// signature: DWS-native: function GetMapBoolValueInd(index: Integer): Boolean
-// body_size: 29
-// callers (0): (none)
-// callees (2): FUN_008643a8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetMapBoolValueInd  @00689b64  body=29  c=0/2 ---
+//   callees: FUN_008643a8, GetDMScriptRoot
 
 
 /* DWS-native: function GetMapBoolValueInd(index: Integer): Boolean */
@@ -506,14 +476,8 @@ bool __stdcall GetMapBoolValueInd(int index)
 }
 
 
-// ====================================================================== //
-// addr:      00689c24
-// name:      GetMapCollisionTag
-// signature: DWS-native: function GetMapCollisionTag(x, y : Float; buselayers: Boolean): Integer
-// body_size: 306
-// callers (0): (none)
-// callees (4): FUN_0043a1f4, FUN_007d9374, FUN_0089df30, GetDMScriptRoot
-// ====================================================================== //
+// --- GetMapCollisionTag  @00689c24  body=306  c=0/4 ---
+//   callees: FUN_0043a1f4, FUN_007d9374, FUN_0089df30, GetDMScriptRoot
 
 
 /* DWS-native: function GetMapCollisionTag(x, y : Float; buselayers: Boolean): Integer */
@@ -580,14 +544,8 @@ int __stdcall GetMapCollisionTag(float x,float y,bool buselayers)
 }
 
 
-// ====================================================================== //
-// addr:      00689d58
-// name:      GetMapCollisionTagInRadius
-// signature: DWS-native: function GetMapCollisionTagInRadius(x, y : Float; rad : Integer; buselayers: Boolean): Integer
-// body_size: 426
-// callers (0): (none)
-// callees (4): FUN_0043a1f4, FUN_007d9374, FUN_0089df30, GetDMScriptRoot
-// ====================================================================== //
+// --- GetMapCollisionTagInRadius  @00689d58  body=426  c=0/4 ---
+//   callees: FUN_0043a1f4, FUN_007d9374, FUN_0089df30, GetDMScriptRoot
 
 
 /* DWS-native: function GetMapCollisionTagInRadius(x, y : Float; rad : Integer; buselayers:
@@ -678,14 +636,8 @@ int __stdcall GetMapCollisionTagInRadius(float x,float y,int rad,bool buselayers
 }
 
 
-// ====================================================================== //
-// addr:      0060eb24
-// name:      GetMapCoreVersion
-// signature: DWS-native: function GetMapCoreVersion: Integer
-// body_size: 15
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- GetMapCoreVersion  @0060eb24  body=15  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function GetMapCoreVersion: Integer */
@@ -700,14 +652,8 @@ int __stdcall GetMapCoreVersion(void)
 }
 
 
-// ====================================================================== //
-// addr:      00689a34
-// name:      GetMapFloatValue
-// signature: DWS-native: function GetMapFloatValue(const key: String): Float
-// body_size: 38
-// callers (0): (none)
-// callees (2): FUN_00863fdc, GetDMScriptRoot
-// ====================================================================== //
+// --- GetMapFloatValue  @00689a34  body=38  c=0/2 ---
+//   callees: FUN_00863fdc, GetDMScriptRoot
 
 
 /* DWS-native: function GetMapFloatValue(const key: String): Float */
@@ -724,14 +670,8 @@ float __stdcall GetMapFloatValue(char *key)
 }
 
 
-// ====================================================================== //
-// addr:      00689b1c
-// name:      GetMapFloatValueInd
-// signature: DWS-native: function GetMapFloatValueInd(index: Integer): Float
-// body_size: 38
-// callers (0): (none)
-// callees (2): FUN_00864238, GetDMScriptRoot
-// ====================================================================== //
+// --- GetMapFloatValueInd  @00689b1c  body=38  c=0/2 ---
+//   callees: FUN_00864238, GetDMScriptRoot
 
 
 /* DWS-native: function GetMapFloatValueInd(index: Integer): Float */
@@ -749,14 +689,8 @@ float __stdcall GetMapFloatValueInd(int index)
 }
 
 
-// ====================================================================== //
-// addr:      006ac264
-// name:      GetMapGeneratorRandomKey
-// signature: DWS-native: procedure GetMapGeneratorRandomKey(var randkey0: Integer; var randkey1: Integer)
-// body_size: 38
-// callers (0): (none)
-// callees (2): GetDMScriptRoot, _System_UnpackInt64
-// ====================================================================== //
+// --- GetMapGeneratorRandomKey  @006ac264  body=38  c=0/2 ---
+//   callees: GetDMScriptRoot, _System_UnpackInt64
 
 
 /* DWS-native: procedure GetMapGeneratorRandomKey(var randkey0: Integer; var randkey1: Integer) */
@@ -774,14 +708,8 @@ void __stdcall GetMapGeneratorRandomKey(int *randkey0,int *randkey1)
 }
 
 
-// ====================================================================== //
-// addr:      006a9248
-// name:      GetMapHeight
-// signature: DWS-native: function GetMapHeight(): Integer
-// body_size: 32
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- GetMapHeight  @006a9248  body=32  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function GetMapHeight(): Integer */
@@ -800,14 +728,8 @@ int __stdcall GetMapHeight(void)
 }
 
 
-// ====================================================================== //
-// addr:      0068b030
-// name:      GetMapInitMachineHandle
-// signature: DWS-native: function GetMapInitMachineHandle : Integer
-// body_size: 15
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- GetMapInitMachineHandle  @0068b030  body=15  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function GetMapInitMachineHandle : Integer */
@@ -822,14 +744,8 @@ int __stdcall GetMapInitMachineHandle(void)
 }
 
 
-// ====================================================================== //
-// addr:      006899f4
-// name:      GetMapIntValue
-// signature: DWS-native: function GetMapIntValue(const key: String): Integer
-// body_size: 29
-// callers (0): (none)
-// callees (2): FUN_0086409c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetMapIntValue  @006899f4  body=29  c=0/2 ---
+//   callees: FUN_0086409c, GetDMScriptRoot
 
 
 /* DWS-native: function GetMapIntValue(const key: String): Integer */
@@ -845,14 +761,8 @@ int __stdcall GetMapIntValue(char *key)
 }
 
 
-// ====================================================================== //
-// addr:      00689adc
-// name:      GetMapIntValueInd
-// signature: DWS-native: function GetMapIntValueInd(index: Integer): Integer
-// body_size: 29
-// callers (0): (none)
-// callees (2): FUN_008642f8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetMapIntValueInd  @00689adc  body=29  c=0/2 ---
+//   callees: FUN_008642f8, GetDMScriptRoot
 
 
 /* DWS-native: function GetMapIntValueInd(index: Integer): Integer */
@@ -868,14 +778,8 @@ int __stdcall GetMapIntValueInd(int index)
 }
 
 
-// ====================================================================== //
-// addr:      006b0738
-// name:      GetMapMaxHeight
-// signature: DWS-native: function GetMapMaxHeight(const x, y: Integer; const rad: Float): Float
-// body_size: 620
-// callers (0): (none)
-// callees (5): FUN_00439fbc, FUN_004a6b30, FUN_00739bf8, FUN_0082edcc, GetDMScriptRoot
-// ====================================================================== //
+// --- GetMapMaxHeight  @006b0738  body=620  c=0/5 ---
+//   callees: FUN_00439fbc, FUN_004a6b30, FUN_00739bf8, FUN_0082edcc, GetDMScriptRoot
 
 
 /* DWS-native: function GetMapMaxHeight(const x, y: Integer; const rad: Float): Float */
@@ -1012,14 +916,8 @@ float __stdcall GetMapMaxHeight(int x,int y,float rad)
 }
 
 
-// ====================================================================== //
-// addr:      006b1434
-// name:      GetMapMaxHeightInRect
-// signature: DWS-native: function GetMapMaxHeightInRect(const minx, miny, maxx, maxy: Float): Float
-// body_size: 467
-// callers (0): (none)
-// callees (6): FUN_00439fbc, FUN_004a6aa0, FUN_004a6b30, FUN_00739bf8, FUN_0082edcc, GetDMScriptRoot
-// ====================================================================== //
+// --- GetMapMaxHeightInRect  @006b1434  body=467  c=0/6 ---
+//   callees: FUN_00439fbc, FUN_004a6aa0, FUN_004a6b30, FUN_00739bf8, FUN_0082edcc, GetDMScriptRoot
 
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -1145,14 +1043,8 @@ float __stdcall GetMapMaxHeightInRect(float minx,float miny,float maxx,float max
 }
 
 
-// ====================================================================== //
-// addr:      006b04cc
-// name:      GetMapMinHeight
-// signature: DWS-native: function GetMapMinHeight(const x, y: Integer; const rad: Float): Float
-// body_size: 620
-// callers (0): (none)
-// callees (5): FUN_00439fbc, FUN_004a6b30, FUN_00739bf8, FUN_0082edcc, GetDMScriptRoot
-// ====================================================================== //
+// --- GetMapMinHeight  @006b04cc  body=620  c=0/5 ---
+//   callees: FUN_00439fbc, FUN_004a6b30, FUN_00739bf8, FUN_0082edcc, GetDMScriptRoot
 
 
 /* DWS-native: function GetMapMinHeight(const x, y: Integer; const rad: Float): Float */
@@ -1287,14 +1179,8 @@ float __stdcall GetMapMinHeight(int x,int y,float rad)
 }
 
 
-// ====================================================================== //
-// addr:      006b1254
-// name:      GetMapMinHeightInRect
-// signature: DWS-native: function GetMapMinHeightInRect(const minx, miny, maxx, maxy: Float): Float
-// body_size: 467
-// callers (0): (none)
-// callees (6): FUN_00439fbc, FUN_004a6aa0, FUN_004a6b30, FUN_00739bf8, FUN_0082edcc, GetDMScriptRoot
-// ====================================================================== //
+// --- GetMapMinHeightInRect  @006b1254  body=467  c=0/6 ---
+//   callees: FUN_00439fbc, FUN_004a6aa0, FUN_004a6b30, FUN_00739bf8, FUN_0082edcc, GetDMScriptRoot
 
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -1420,14 +1306,8 @@ float __stdcall GetMapMinHeightInRect(float minx,float miny,float maxx,float max
 }
 
 
-// ====================================================================== //
-// addr:      006b09a4
-// name:      GetMapMinMaxHeight
-// signature: DWS-native: procedure GetMapMinMaxHeight(const x, y: Integer; const rad: Float; var minh, maxh: Float)
-// body_size: 712
-// callers (0): (none)
-// callees (5): FUN_00439fbc, FUN_004a6b30, FUN_00739bf8, FUN_0082edcc, GetDMScriptRoot
-// ====================================================================== //
+// --- GetMapMinMaxHeight  @006b09a4  body=712  c=0/5 ---
+//   callees: FUN_00439fbc, FUN_004a6b30, FUN_00739bf8, FUN_0082edcc, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetMapMinMaxHeight(const x, y: Integer; const rad: Float; var minh, maxh:
@@ -1570,14 +1450,8 @@ void __stdcall GetMapMinMaxHeight(int x,int y,float rad,float *minh,float maxh)
 }
 
 
-// ====================================================================== //
-// addr:      006b1614
-// name:      GetMapMinMaxHeightInRect
-// signature: DWS-native: procedure GetMapMinMaxHeightInRect(const minx, miny, maxx, maxy: Float; var minh, maxh: Float)
-// body_size: 623
-// callers (0): (none)
-// callees (6): FUN_00439fbc, FUN_004a6aa0, FUN_004a6b30, FUN_00739bf8, FUN_0082edcc, GetDMScriptRoot
-// ====================================================================== //
+// --- GetMapMinMaxHeightInRect  @006b1614  body=623  c=0/6 ---
+//   callees: FUN_00439fbc, FUN_004a6aa0, FUN_004a6b30, FUN_00739bf8, FUN_0082edcc, GetDMScriptRoot
 
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -1733,14 +1607,8 @@ GetMapMinMaxHeightInRect(float minx,float miny,float maxx,float maxy,float *minh
 }
 
 
-// ====================================================================== //
-// addr:      006afef4
-// name:      GetMapMostFrequentTile
-// signature: DWS-native: function GetMapMostFrequentTile(const x, y: Integer; const rad: Float): String
-// body_size: 868
-// callers (0): (none)
-// callees (13): FUN_00405400, FUN_00405454, FUN_00406b74, FUN_00406d50, FUN_00406e7c, FUN_00439fbc, FUN_004a6b30, FUN_00576e34, ... +5 more
-// ====================================================================== //
+// --- GetMapMostFrequentTile  @006afef4  body=868  c=0/13 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_00406b74, FUN_00406d50, FUN_00406e7c, FUN_00439fbc, FUN_004a6b30, FUN_00576e34, ... +5 more
 
 
 /* DWS-native: function GetMapMostFrequentTile(const x, y: Integer; const rad: Float): String */
@@ -1929,14 +1797,8 @@ LAB_006b023c:
 }
 
 
-// ====================================================================== //
-// addr:      006abdbc
-// name:      GetMapNeeded
-// signature: DWS-native: procedure GetMapNeeded(var filen,zonen,presetn:String;var w,h,c,k0,k1,setind,seasind,watind:Integer;var mapinffile,trigfile,sndvolfile,ambsndfile,inimachfile,inimachstate,guifile,guistate,lightname,casttype,poststate:String;var border,needed:Boolean)
-// body_size: 498
-// callers (0): (none)
-// callees (3): FUN_00405454, GetDMScriptRoot, _System_UnpackInt64
-// ====================================================================== //
+// --- GetMapNeeded  @006abdbc  body=498  c=0/3 ---
+//   callees: FUN_00405454, GetDMScriptRoot, _System_UnpackInt64
 
 
 /* DWS-native: procedure GetMapNeeded(var filen,zonen,presetn:String;var
@@ -2006,14 +1868,8 @@ GetMapNeeded(char **filen,char *zonen,char *presetn,int *w,int h,int c,int k0,in
 }
 
 
-// ====================================================================== //
-// addr:      0068b240
-// name:      GetMapNextUniqId
-// signature: DWS-native: function GetMapNextUniqId: Integer
-// body_size: 160
-// callers (0): (none)
-// callees (3): FUN_00710238, FUN_0089df30, GetDMScriptRoot
-// ====================================================================== //
+// --- GetMapNextUniqId  @0068b240  body=160  c=0/3 ---
+//   callees: FUN_00710238, FUN_0089df30, GetDMScriptRoot
 
 
 /* DWS-native: function GetMapNextUniqId: Integer */
@@ -2053,14 +1909,8 @@ int __stdcall GetMapNextUniqId(void)
 }
 
 
-// ====================================================================== //
-// addr:      0068a5a0
-// name:      GetMapUniqueId
-// signature: DWS-native: function GetMapUniqueId : String
-// body_size: 29
-// callers (0): (none)
-// callees (2): FUN_00405664, GetDMScriptRoot
-// ====================================================================== //
+// --- GetMapUniqueId  @0068a5a0  body=29  c=0/2 ---
+//   callees: FUN_00405664, GetDMScriptRoot
 
 
 /* DWS-native: function GetMapUniqueId : String */
@@ -2078,14 +1928,8 @@ char * __stdcall GetMapUniqueId(void)
 }
 
 
-// ====================================================================== //
-// addr:      0068b2e0
-// name:      GetMapUseUniqNullIndex
-// signature: DWS-native: function GetMapUseUniqNullIndex: Boolean
-// body_size: 20
-// callers (0): (none)
-// callees (2): FUN_00710238, GetDMScriptRoot
-// ====================================================================== //
+// --- GetMapUseUniqNullIndex  @0068b2e0  body=20  c=0/2 ---
+//   callees: FUN_00710238, GetDMScriptRoot
 
 
 /* DWS-native: function GetMapUseUniqNullIndex: Boolean */
@@ -2101,14 +1945,8 @@ bool __stdcall GetMapUseUniqNullIndex(void)
 }
 
 
-// ====================================================================== //
-// addr:      006899b4
-// name:      GetMapValue
-// signature: DWS-native: function GetMapValue(const key: String): String
-// body_size: 32
-// callers (0): (none)
-// callees (2): FUN_00863fb4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetMapValue  @006899b4  body=32  c=0/2 ---
+//   callees: FUN_00863fb4, GetDMScriptRoot
 
 
 /* DWS-native: function GetMapValue(const key: String): String */
@@ -2127,14 +1965,8 @@ char * __stdcall GetMapValue(char *key)
 }
 
 
-// ====================================================================== //
-// addr:      00689abc
-// name:      GetMapValueInd
-// signature: DWS-native: function GetMapValueInd(index: Integer): String
-// body_size: 32
-// callers (0): (none)
-// callees (2): FUN_00864210, GetDMScriptRoot
-// ====================================================================== //
+// --- GetMapValueInd  @00689abc  body=32  c=0/2 ---
+//   callees: FUN_00864210, GetDMScriptRoot
 
 
 /* DWS-native: function GetMapValueInd(index: Integer): String */
@@ -2153,14 +1985,8 @@ char * __stdcall GetMapValueInd(int index)
 }
 
 
-// ====================================================================== //
-// addr:      0060eafc
-// name:      GetMapVersion
-// signature: DWS-native: function GetMapVersion: String
-// body_size: 29
-// callers (0): (none)
-// callees (2): FUN_00405454, GetDMScriptRoot
-// ====================================================================== //
+// --- GetMapVersion  @0060eafc  body=29  c=0/2 ---
+//   callees: FUN_00405454, GetDMScriptRoot
 
 
 /* DWS-native: function GetMapVersion: String */
@@ -2178,14 +2004,8 @@ char * __stdcall GetMapVersion(void)
 }
 
 
-// ====================================================================== //
-// addr:      006a9228
-// name:      GetMapWidth
-// signature: DWS-native: function GetMapWidth(): Integer
-// body_size: 32
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- GetMapWidth  @006a9228  body=32  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function GetMapWidth(): Integer */
@@ -2204,14 +2024,8 @@ int __stdcall GetMapWidth(void)
 }
 
 
-// ====================================================================== //
-// addr:      006ab810
-// name:      LoadMapNeeded
-// signature: DWS-native: procedure LoadMapNeeded(const filename: String)
-// body_size: 43
-// callers (0): (none)
-// callees (2): FUN_00405454, GetDMScriptRoot
-// ====================================================================== //
+// --- LoadMapNeeded  @006ab810  body=43  c=0/2 ---
+//   callees: FUN_00405454, GetDMScriptRoot
 
 
 /* DWS-native: procedure LoadMapNeeded(const filename: String) */
@@ -2229,14 +2043,8 @@ void __stdcall LoadMapNeeded(char *filename)
 }
 
 
-// ====================================================================== //
-// addr:      0067b5b8
-// name:      LoadMapSnapShotToMaterial
-// signature: DWS-native: function LoadMapSnapShotToMaterial(const smapfile: String; const smaterial: String): Boolean
-// body_size: 160
-// callers (0): (none)
-// callees (8): FUN_00404574, FUN_00437030, FUN_004c32fc, FUN_004c3618, FUN_00710248, FUN_007144c0, FUN_00770a50, GetDMScriptRoot
-// ====================================================================== //
+// --- LoadMapSnapShotToMaterial  @0067b5b8  body=160  c=0/8 ---
+//   callees: FUN_00404574, FUN_00437030, FUN_004c32fc, FUN_004c3618, FUN_00710248, FUN_007144c0, FUN_00770a50, GetDMScriptRoot
 
 
 /* DWS-native: function LoadMapSnapShotToMaterial(const smapfile: String; const smaterial: String):
@@ -2287,14 +2095,8 @@ bool __stdcall LoadMapSnapShotToMaterial(char *smapfile,char *smaterial)
 }
 
 
-// ====================================================================== //
-// addr:      00689bfc
-// name:      MapClearStateMachine
-// signature: DWS-native: procedure MapClearStateMachine
-// body_size: 20
-// callers (0): (none)
-// callees (2): FUN_008628bc, GetDMScriptRoot
-// ====================================================================== //
+// --- MapClearStateMachine  @00689bfc  body=20  c=0/2 ---
+//   callees: FUN_008628bc, GetDMScriptRoot
 
 
 /* DWS-native: procedure MapClearStateMachine */
@@ -2310,14 +2112,8 @@ void __stdcall MapClearStateMachine(void)
 }
 
 
-// ====================================================================== //
-// addr:      00689c10
-// name:      MapClearStates
-// signature: DWS-native: procedure MapClearStates
-// body_size: 20
-// callers (0): (none)
-// callees (2): FUN_008628f4, GetDMScriptRoot
-// ====================================================================== //
+// --- MapClearStates  @00689c10  body=20  c=0/2 ---
+//   callees: FUN_008628f4, GetDMScriptRoot
 
 
 /* DWS-native: procedure MapClearStates */
@@ -2333,14 +2129,8 @@ void __stdcall MapClearStates(void)
 }
 
 
-// ====================================================================== //
-// addr:      00689f04
-// name:      MapDrawCollision
-// signature: DWS-native: procedure MapDrawCollision(x, y : Float; tag : Integer; radius : Float; round : Boolean)
-// body_size: 465
-// callers (0): (none)
-// callees (5): FUN_00403460, FUN_007d77bc, FUN_007d9374, FUN_007d95b4, GetDMScriptRoot
-// ====================================================================== //
+// --- MapDrawCollision  @00689f04  body=465  c=0/5 ---
+//   callees: FUN_00403460, FUN_007d77bc, FUN_007d9374, FUN_007d95b4, GetDMScriptRoot
 
 
 /* DWS-native: procedure MapDrawCollision(x, y : Float; tag : Integer; radius : Float; round :
@@ -2444,14 +2234,8 @@ void __stdcall MapDrawCollision(float x,float y,int tag,float radius,bool round)
 }
 
 
-// ====================================================================== //
-// addr:      0068a0d8
-// name:      MapDrawCustomMaskCollision
-// signature: DWS-native: procedure MapDrawCustomMaskCollision(x, y, angle : Float; tag : Integer)
-// body_size: 106
-// callers (0): (none)
-// callees (5): FUN_004a2144, FUN_004a64e4, FUN_007d788c, FUN_007d9374, GetDMScriptRoot
-// ====================================================================== //
+// --- MapDrawCustomMaskCollision  @0068a0d8  body=106  c=0/5 ---
+//   callees: FUN_004a2144, FUN_004a64e4, FUN_007d788c, FUN_007d9374, GetDMScriptRoot
 
 
 /* DWS-native: procedure MapDrawCustomMaskCollision(x, y, angle : Float; tag : Integer) */
@@ -2482,14 +2266,8 @@ void __stdcall MapDrawCustomMaskCollision(float x,float y,float angle,int tag)
 }
 
 
-// ====================================================================== //
-// addr:      0068a144
-// name:      MapDrawCustomMaskCollisionInGameObject
-// signature: DWS-native: procedure MapDrawCustomMaskCollisionInGameObject(gohandle: Integer; tag : Integer)
-// body_size: 318
-// callers (0): (none)
-// callees (14): FUN_004a2a60, FUN_004a3528, FUN_004a64e4, FUN_004a6520, FUN_004a67b8, FUN_004a6a5c, FUN_004a6d18, FUN_00706090, ... +6 more
-// ====================================================================== //
+// --- MapDrawCustomMaskCollisionInGameObject  @0068a144  body=318  c=0/14 ---
+//   callees: FUN_004a2a60, FUN_004a3528, FUN_004a64e4, FUN_004a6520, FUN_004a67b8, FUN_004a6a5c, FUN_004a6d18, FUN_00706090, ... +6 more
 
 
 /* DWS-native: procedure MapDrawCustomMaskCollisionInGameObject(gohandle: Integer; tag : Integer) */
@@ -2543,14 +2321,8 @@ void __stdcall MapDrawCustomMaskCollisionInGameObject(int gohandle,int tag)
 }
 
 
-// ====================================================================== //
-// addr:      00689ba4
-// name:      MapExecuteState
-// signature: DWS-native: procedure MapExecuteState(const state: String)
-// body_size: 74
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_00405498, FUN_008638e0, GetDMScriptRoot
-// ====================================================================== //
+// --- MapExecuteState  @00689ba4  body=74  c=0/4 ---
+//   callees: FUN_00405400, FUN_00405498, FUN_008638e0, GetDMScriptRoot
 
 
 /* DWS-native: procedure MapExecuteState(const state: String) */
@@ -2583,14 +2355,8 @@ void __stdcall MapExecuteState(char *state)
 }
 
 
-// ====================================================================== //
-// addr:      0068a58c
-// name:      MapGenerateUniqueId
-// signature: DWS-native: procedure MapGenerateUniqueId
-// body_size: 17
-// callers (0): (none)
-// callees (2): FUN_0073a814, GetDMScriptRoot
-// ====================================================================== //
+// --- MapGenerateUniqueId  @0068a58c  body=17  c=0/2 ---
+//   callees: FUN_0073a814, GetDMScriptRoot
 
 
 /* DWS-native: procedure MapGenerateUniqueId */
@@ -2606,14 +2372,8 @@ void __stdcall MapGenerateUniqueId(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b3010
-// name:      MapGeneratorSmoothTerrain
-// signature: DWS-native: procedure MapGeneratorSmoothTerrain(const x, y, passes: Integer; const radius: Float)
-// body_size: 50
-// callers (0): (none)
-// callees (2): FUN_00726ae8, GetDMScriptRoot
-// ====================================================================== //
+// --- MapGeneratorSmoothTerrain  @006b3010  body=50  c=0/2 ---
+//   callees: FUN_00726ae8, GetDMScriptRoot
 
 
 /* DWS-native: procedure MapGeneratorSmoothTerrain(const x, y, passes: Integer; const radius: Float)
@@ -2633,14 +2393,8 @@ void __stdcall MapGeneratorSmoothTerrain(int x,int y,int passes,float radius)
 }
 
 
-// ====================================================================== //
-// addr:      006b2844
-// name:      MapGeneratorSmoothTiles
-// signature: DWS-native: procedure MapGeneratorSmoothTiles()
-// body_size: 49
-// callers (0): (none)
-// callees (4): FUN_0071de84, FUN_0071e06c, FUN_00722610, GetDMScriptRoot
-// ====================================================================== //
+// --- MapGeneratorSmoothTiles  @006b2844  body=49  c=0/4 ---
+//   callees: FUN_0071de84, FUN_0071e06c, FUN_00722610, GetDMScriptRoot
 
 
 /* DWS-native: procedure MapGeneratorSmoothTiles() */
@@ -2663,14 +2417,8 @@ void __stdcall MapGeneratorSmoothTiles(void)
 }
 
 
-// ====================================================================== //
-// addr:      0068b040
-// name:      MapInitMachineLoadFromFile
-// signature: DWS-native: procedure MapInitMachineLoadFromFile(const val : String)
-// body_size: 29
-// callers (0): (none)
-// callees (2): FUN_00862854, GetDMScriptRoot
-// ====================================================================== //
+// --- MapInitMachineLoadFromFile  @0068b040  body=29  c=0/2 ---
+//   callees: FUN_00862854, GetDMScriptRoot
 
 
 /* DWS-native: procedure MapInitMachineLoadFromFile(const val : String) */
@@ -2686,14 +2434,8 @@ void __stdcall MapInitMachineLoadFromFile(char *val)
 }
 
 
-// ====================================================================== //
-// addr:      0068b494
-// name:      MapReplaceTiles
-// signature: DWS-native: function MapReplaceTiles(const oldtileind, newtileind : Integer; const swap : Boolean) : Integer
-// body_size: 357
-// callers (0): (none)
-// callees (6): FUN_00576e34, FUN_00739bf8, FUN_0082e3dc, FUN_0082ec5c, FUN_0082ecac, GetDMScriptRoot
-// ====================================================================== //
+// --- MapReplaceTiles  @0068b494  body=357  c=0/6 ---
+//   callees: FUN_00576e34, FUN_00739bf8, FUN_0082e3dc, FUN_0082ec5c, FUN_0082ecac, GetDMScriptRoot
 
 
 /* DWS-native: function MapReplaceTiles(const oldtileind, newtileind : Integer; const swap :
@@ -2776,14 +2518,8 @@ int __stdcall MapReplaceTiles(int oldtileind,int newtileind,bool swap)
 }
 
 
-// ====================================================================== //
-// addr:      0068a2f8
-// name:      MapStateAdd
-// signature: DWS-native: procedure MapStateAdd(const state: String)
-// body_size: 55
-// callers (0): (none)
-// callees (4): FUN_00405454, FUN_00863b5c, FUN_00864914, GetDMScriptRoot
-// ====================================================================== //
+// --- MapStateAdd  @0068a2f8  body=55  c=0/4 ---
+//   callees: FUN_00405454, FUN_00863b5c, FUN_00864914, GetDMScriptRoot
 
 
 /* DWS-native: procedure MapStateAdd(const state: String) */
@@ -2802,14 +2538,8 @@ void __stdcall MapStateAdd(char *state)
 }
 
 
-// ====================================================================== //
-// addr:      0068a330
-// name:      MapStateAddCodeLine
-// signature: DWS-native: procedure MapStateAddCodeLine(const state, codeline : String)
-// body_size: 97
-// callers (0): (none)
-// callees (5): FUN_00405454, FUN_00863b5c, FUN_00863d4c, FUN_00864914, GetDMScriptRoot
-// ====================================================================== //
+// --- MapStateAddCodeLine  @0068a330  body=97  c=0/5 ---
+//   callees: FUN_00405454, FUN_00863b5c, FUN_00863d4c, FUN_00864914, GetDMScriptRoot
 
 
 /* DWS-native: procedure MapStateAddCodeLine(const state, codeline : String) */
@@ -2833,14 +2563,8 @@ void __stdcall MapStateAddCodeLine(char *state,char *codeline)
 }
 
 
-// ====================================================================== //
-// addr:      0068b1b8
-// name:      MapUniqIdCounter
-// signature: DWS-native: function MapUniqIdCounter : Integer
-// body_size: 20
-// callers (0): (none)
-// callees (2): FUN_00710238, GetDMScriptRoot
-// ====================================================================== //
+// --- MapUniqIdCounter  @0068b1b8  body=20  c=0/2 ---
+//   callees: FUN_00710238, GetDMScriptRoot
 
 
 /* DWS-native: function MapUniqIdCounter : Integer */
@@ -2856,14 +2580,8 @@ int __stdcall MapUniqIdCounter(void)
 }
 
 
-// ====================================================================== //
-// addr:      0068b1cc
-// name:      MapUniqNullIndex
-// signature: DWS-native: function MapUniqNullIndex : Integer
-// body_size: 20
-// callers (0): (none)
-// callees (2): FUN_00710238, GetDMScriptRoot
-// ====================================================================== //
+// --- MapUniqNullIndex  @0068b1cc  body=20  c=0/2 ---
+//   callees: FUN_00710238, GetDMScriptRoot
 
 
 /* DWS-native: function MapUniqNullIndex : Integer */
@@ -2879,14 +2597,8 @@ int __stdcall MapUniqNullIndex(void)
 }
 
 
-// ====================================================================== //
-// addr:      0068b1f8
-// name:      MapUniqueGOListByIndex
-// signature: DWS-native: function MapUniqueGOListByIndex(index : Integer) : Integer
-// body_size: 70
-// callers (0): (none)
-// callees (3): FUN_00710238, FUN_0089df30, GetDMScriptRoot
-// ====================================================================== //
+// --- MapUniqueGOListByIndex  @0068b1f8  body=70  c=0/3 ---
+//   callees: FUN_00710238, FUN_0089df30, GetDMScriptRoot
 
 
 /* DWS-native: function MapUniqueGOListByIndex(index : Integer) : Integer */
@@ -2910,14 +2622,8 @@ int __stdcall MapUniqueGOListByIndex(int index)
 }
 
 
-// ====================================================================== //
-// addr:      0068b1e0
-// name:      MapUniqueGOListCount
-// signature: DWS-native: function MapUniqueGOListCount : Integer
-// body_size: 23
-// callers (0): (none)
-// callees (2): FUN_00710238, GetDMScriptRoot
-// ====================================================================== //
+// --- MapUniqueGOListCount  @0068b1e0  body=23  c=0/2 ---
+//   callees: FUN_00710238, GetDMScriptRoot
 
 
 /* DWS-native: function MapUniqueGOListCount : Integer */
@@ -2933,14 +2639,8 @@ int __stdcall MapUniqueGOListCount(void)
 }
 
 
-// ====================================================================== //
-// addr:      006aa5cc
-// name:      MapWorldUpdateTerrainData
-// signature: DWS-native: procedure MapWorldUpdateTerrainData(tag: Integer; deltaheight: Float)
-// body_size: 50
-// callers (0): (none)
-// callees (2): FUN_007d8a14, GetDMScriptRoot
-// ====================================================================== //
+// --- MapWorldUpdateTerrainData  @006aa5cc  body=50  c=0/2 ---
+//   callees: FUN_007d8a14, GetDMScriptRoot
 
 
 /* DWS-native: procedure MapWorldUpdateTerrainData(tag: Integer; deltaheight: Float) */
@@ -2962,14 +2662,8 @@ void __stdcall MapWorldUpdateTerrainData(int tag,float deltaheight)
 }
 
 
-// ====================================================================== //
-// addr:      00689a7c
-// name:      SetMapBoolValue
-// signature: DWS-native: procedure SetMapBoolValue(const key: String; value: Boolean)
-// body_size: 32
-// callers (0): (none)
-// callees (2): FUN_008641d8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetMapBoolValue  @00689a7c  body=32  c=0/2 ---
+//   callees: FUN_008641d8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetMapBoolValue(const key: String; value: Boolean) */
@@ -2985,14 +2679,8 @@ void __stdcall SetMapBoolValue(char *key,bool value)
 }
 
 
-// ====================================================================== //
-// addr:      00689b84
-// name:      SetMapBoolValueInd
-// signature: DWS-native: procedure SetMapBoolValueInd(index: Integer; value: Boolean)
-// body_size: 32
-// callers (0): (none)
-// callees (2): FUN_0086444c, GetDMScriptRoot
-// ====================================================================== //
+// --- SetMapBoolValueInd  @00689b84  body=32  c=0/2 ---
+//   callees: FUN_0086444c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetMapBoolValueInd(index: Integer; value: Boolean) */
@@ -3008,14 +2696,8 @@ void __stdcall SetMapBoolValueInd(int index,bool value)
 }
 
 
-// ====================================================================== //
-// addr:      00689a14
-// name:      SetMapFloatValue
-// signature: DWS-native: procedure SetMapFloatValue(const key: String; value: Float)
-// body_size: 32
-// callers (0): (none)
-// callees (2): FUN_00864040, GetDMScriptRoot
-// ====================================================================== //
+// --- SetMapFloatValue  @00689a14  body=32  c=0/2 ---
+//   callees: FUN_00864040, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetMapFloatValue(const key: String; value: Float) */
@@ -3033,14 +2715,8 @@ void __stdcall SetMapFloatValue(char *key,float value)
 }
 
 
-// ====================================================================== //
-// addr:      00689b44
-// name:      SetMapFloatValueInd
-// signature: DWS-native: procedure SetMapFloatValueInd(index: Integer; value: Float)
-// body_size: 32
-// callers (0): (none)
-// callees (2): FUN_0086429c, GetDMScriptRoot
-// ====================================================================== //
+// --- SetMapFloatValueInd  @00689b44  body=32  c=0/2 ---
+//   callees: FUN_0086429c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetMapFloatValueInd(index: Integer; value: Float) */
@@ -3058,14 +2734,8 @@ void __stdcall SetMapFloatValueInd(int index,float value)
 }
 
 
-// ====================================================================== //
-// addr:      006ac28c
-// name:      SetMapGeneratorRandomKey
-// signature: DWS-native: procedure SetMapGeneratorRandomKey(const randkey0, randkey1: Integer)
-// body_size: 40
-// callers (0): (none)
-// callees (2): GetDMScriptRoot, _System_PackInt64
-// ====================================================================== //
+// --- SetMapGeneratorRandomKey  @006ac28c  body=40  c=0/2 ---
+//   callees: GetDMScriptRoot, _System_PackInt64
 
 
 /* DWS-native: procedure SetMapGeneratorRandomKey(const randkey0, randkey1: Integer) */
@@ -3086,14 +2756,8 @@ void __stdcall SetMapGeneratorRandomKey(int randkey0,int randkey1)
 }
 
 
-// ====================================================================== //
-// addr:      006899d4
-// name:      SetMapIntValue
-// signature: DWS-native: procedure SetMapIntValue(const key: String; value: Integer)
-// body_size: 32
-// callers (0): (none)
-// callees (2): FUN_008640f4, GetDMScriptRoot
-// ====================================================================== //
+// --- SetMapIntValue  @006899d4  body=32  c=0/2 ---
+//   callees: FUN_008640f4, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetMapIntValue(const key: String; value: Integer) */
@@ -3109,14 +2773,8 @@ void __stdcall SetMapIntValue(char *key,int value)
 }
 
 
-// ====================================================================== //
-// addr:      00689afc
-// name:      SetMapIntValueInd
-// signature: DWS-native: procedure SetMapIntValueInd(index: Integer; value: Integer)
-// body_size: 32
-// callers (0): (none)
-// callees (2): FUN_00864350, GetDMScriptRoot
-// ====================================================================== //
+// --- SetMapIntValueInd  @00689afc  body=32  c=0/2 ---
+//   callees: FUN_00864350, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetMapIntValueInd(index: Integer; value: Integer) */
@@ -3132,14 +2790,8 @@ void __stdcall SetMapIntValueInd(int index,int value)
 }
 
 
-// ====================================================================== //
-// addr:      006abfb0
-// name:      SetMapNeeded
-// signature: DWS-native: procedure SetMapNeeded(filen,zonen,presetn:String;w,h,c,k0,k1,setind,seasind,watind:Integer;mapinffile,trigfile,sndvolfile,ambsndfile,inimachfile,inimachstate,guifile,guistate,lightname,casttype,poststate:String;border,needed:Boolean)
-// body_size: 632
-// callers (0): (none)
-// callees (5): FUN_00405424, FUN_00405454, FUN_004058b0, GetDMScriptRoot, _System_PackInt64
-// ====================================================================== //
+// --- SetMapNeeded  @006abfb0  body=632  c=0/5 ---
+//   callees: FUN_00405424, FUN_00405454, FUN_004058b0, GetDMScriptRoot, _System_PackInt64
 
 
 /* DWS-native: procedure
@@ -3254,14 +2906,8 @@ SetMapNeeded(char *filen,char *zonen,char *presetn,int w,int h,int c,int k0,int 
 }
 
 
-// ====================================================================== //
-// addr:      0068b2f4
-// name:      SetMapUseUniqNullIndex
-// signature: DWS-native: procedure SetMapUseUniqNullIndex(const val: Boolean)
-// body_size: 28
-// callers (0): (none)
-// callees (3): FUN_00710238, FUN_0082202c, GetDMScriptRoot
-// ====================================================================== //
+// --- SetMapUseUniqNullIndex  @0068b2f4  body=28  c=0/3 ---
+//   callees: FUN_00710238, FUN_0082202c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetMapUseUniqNullIndex(const val: Boolean) */
@@ -3279,14 +2925,8 @@ void __stdcall SetMapUseUniqNullIndex(bool val)
 }
 
 
-// ====================================================================== //
-// addr:      00689994
-// name:      SetMapValue
-// signature: DWS-native: procedure SetMapValue(const key: String; const value: String)
-// body_size: 32
-// callers (0): (none)
-// callees (2): FUN_00863fd0, GetDMScriptRoot
-// ====================================================================== //
+// --- SetMapValue  @00689994  body=32  c=0/2 ---
+//   callees: FUN_00863fd0, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetMapValue(const key: String; const value: String) */
@@ -3302,14 +2942,8 @@ void __stdcall SetMapValue(char *key,char *value)
 }
 
 
-// ====================================================================== //
-// addr:      00689a9c
-// name:      SetMapValueInd
-// signature: DWS-native: procedure SetMapValueInd(index: Integer; const value: String)
-// body_size: 32
-// callers (0): (none)
-// callees (2): FUN_0086422c, GetDMScriptRoot
-// ====================================================================== //
+// --- SetMapValueInd  @00689a9c  body=32  c=0/2 ---
+//   callees: FUN_0086422c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetMapValueInd(index: Integer; const value: String) */

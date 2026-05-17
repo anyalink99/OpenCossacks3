@@ -4,26 +4,20 @@
 // =============================================================== //
 //
 // Table of contents:
-//   GUIGetCursorPos                                              @ 0067de8c  body=36, callers=0
-//   GUIGetDataViewerZoneCount                                    @ 0067bb7c  body=31, callers=0
-//   GUIGetGroupDataViewerCurrentSelectionExist                   @ 0067914c  body=93, callers=0
-//   GUIGetGroupDataViewerExist                                   @ 00678da0  body=69, callers=0
-//   GUIGetGroupDataViewerFixedExist                              @ 00678e8c  body=69, callers=0
-//   GUIGetGroupDataViewerZoneExist                               @ 00678fb0  body=69, callers=0
-//   GUIGetPlayerDataViewerZoneExist                              @ 0067b8b4  body=69, callers=0
-//   GUIGetScreenHeight                                           @ 0067deb8  body=6, callers=0
-//   GUIGetScreenWidth                                            @ 0067deb0  body=6, callers=0
+//   GUIGetCursorPos                                              @ 0067de8c  body=36, c=0/1
+//   GUIGetDataViewerZoneCount                                    @ 0067bb7c  body=31, c=0/3
+//   GUIGetGroupDataViewerCurrentSelectionExist                   @ 0067914c  body=93, c=0/4
+//   GUIGetGroupDataViewerExist                                   @ 00678da0  body=69, c=0/4
+//   GUIGetGroupDataViewerFixedExist                              @ 00678e8c  body=69, c=0/4
+//   GUIGetGroupDataViewerZoneExist                               @ 00678fb0  body=69, c=0/4
+//   GUIGetPlayerDataViewerZoneExist                              @ 0067b8b4  body=69, c=0/4
+//   GUIGetScreenHeight                                           @ 0067deb8  body=6, c=0/1
+//   GUIGetScreenWidth                                            @ 0067deb0  body=6, c=0/1
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      0067de8c
-// name:      GUIGetCursorPos
-// signature: DWS-native: procedure GUIGetCursorPos(var screenx: Integer; var screeny: Integer)
-// body_size: 36
-// callers (0): (none)
-// callees (1): FUN_0057a980
-// ====================================================================== //
+// --- GUIGetCursorPos  @0067de8c  body=36  c=0/1 ---
+//   callees: FUN_0057a980
 
 
 /* DWS-native: procedure GUIGetCursorPos(var screenx: Integer; var screeny: Integer) */
@@ -41,14 +35,8 @@ void __stdcall GUIGetCursorPos(int *screenx,int *screeny)
 }
 
 
-// ====================================================================== //
-// addr:      0067bb7c
-// name:      GUIGetDataViewerZoneCount
-// signature: DWS-native: function GUIGetDataViewerZoneCount: Integer
-// body_size: 31
-// callers (0): (none)
-// callees (3): FUN_00425ddc, FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIGetDataViewerZoneCount  @0067bb7c  body=31  c=0/3 ---
+//   callees: FUN_00425ddc, FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: function GUIGetDataViewerZoneCount: Integer */
@@ -65,14 +53,8 @@ int __stdcall GUIGetDataViewerZoneCount(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067914c
-// name:      GUIGetGroupDataViewerCurrentSelectionExist
-// signature: DWS-native: function GUIGetGroupDataViewerCurrentSelectionExist(agrhandle:integer):Boolean
-// body_size: 93
-// callers (0): (none)
-// callees (4): FUN_005d89ac, FUN_007060d8, FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIGetGroupDataViewerCurrentSelectionExist  @0067914c  body=93  c=0/4 ---
+//   callees: FUN_005d89ac, FUN_007060d8, FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: function GUIGetGroupDataViewerCurrentSelectionExist(agrhandle:integer):Boolean */
@@ -98,14 +80,8 @@ bool __stdcall GUIGetGroupDataViewerCurrentSelectionExist(int agrhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00678da0
-// name:      GUIGetGroupDataViewerExist
-// signature: DWS-native: function GUIGetGroupDataViewerExist(agrhandle:integer):Boolean
-// body_size: 69
-// callers (0): (none)
-// callees (4): FUN_005d715c, FUN_007060d8, FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIGetGroupDataViewerExist  @00678da0  body=69  c=0/4 ---
+//   callees: FUN_005d715c, FUN_007060d8, FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: function GUIGetGroupDataViewerExist(agrhandle:integer):Boolean */
@@ -133,14 +109,8 @@ bool __stdcall GUIGetGroupDataViewerExist(int agrhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00678e8c
-// name:      GUIGetGroupDataViewerFixedExist
-// signature: DWS-native: function GUIGetGroupDataViewerFixedExist(agrhandle:integer):Boolean
-// body_size: 69
-// callers (0): (none)
-// callees (4): FUN_005d715c, FUN_007060d8, FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIGetGroupDataViewerFixedExist  @00678e8c  body=69  c=0/4 ---
+//   callees: FUN_005d715c, FUN_007060d8, FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: function GUIGetGroupDataViewerFixedExist(agrhandle:integer):Boolean */
@@ -168,14 +138,8 @@ bool __stdcall GUIGetGroupDataViewerFixedExist(int agrhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00678fb0
-// name:      GUIGetGroupDataViewerZoneExist
-// signature: DWS-native: function GUIGetGroupDataViewerZoneExist(agrhandle:integer):Boolean
-// body_size: 69
-// callers (0): (none)
-// callees (4): FUN_005d7808, FUN_007060d8, FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIGetGroupDataViewerZoneExist  @00678fb0  body=69  c=0/4 ---
+//   callees: FUN_005d7808, FUN_007060d8, FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: function GUIGetGroupDataViewerZoneExist(agrhandle:integer):Boolean */
@@ -203,14 +167,8 @@ bool __stdcall GUIGetGroupDataViewerZoneExist(int agrhandle)
 }
 
 
-// ====================================================================== //
-// addr:      0067b8b4
-// name:      GUIGetPlayerDataViewerZoneExist
-// signature: DWS-native: function GUIGetPlayerDataViewerZoneExist(cplhandle: Integer): Boolean
-// body_size: 69
-// callers (0): (none)
-// callees (4): FUN_005d8fd8, FUN_00706180, FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIGetPlayerDataViewerZoneExist  @0067b8b4  body=69  c=0/4 ---
+//   callees: FUN_005d8fd8, FUN_00706180, FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: function GUIGetPlayerDataViewerZoneExist(cplhandle: Integer): Boolean */
@@ -238,14 +196,8 @@ bool __stdcall GUIGetPlayerDataViewerZoneExist(int cplhandle)
 }
 
 
-// ====================================================================== //
-// addr:      0067deb8
-// name:      GUIGetScreenHeight
-// signature: DWS-native: function GUIGetScreenHeight: Integer
-// body_size: 6
-// callers (0): (none)
-// callees (1): FUN_0057a998
-// ====================================================================== //
+// --- GUIGetScreenHeight  @0067deb8  body=6  c=0/1 ---
+//   callees: FUN_0057a998
 
 
 /* DWS-native: function GUIGetScreenHeight: Integer */
@@ -260,14 +212,8 @@ int __stdcall GUIGetScreenHeight(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067deb0
-// name:      GUIGetScreenWidth
-// signature: DWS-native: function GUIGetScreenWidth: Integer
-// body_size: 6
-// callers (0): (none)
-// callees (1): FUN_0057a988
-// ====================================================================== //
+// --- GUIGetScreenWidth  @0067deb0  body=6  c=0/1 ---
+//   callees: FUN_0057a988
 
 
 /* DWS-native: function GUIGetScreenWidth: Integer */

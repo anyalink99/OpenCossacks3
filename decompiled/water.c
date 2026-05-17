@@ -4,32 +4,26 @@
 // =============================================================== //
 //
 // Table of contents:
-//   GetWater                                                     @ 006b1df8  body=587, callers=0
-//   GetWaterExt                                                  @ 006b2048  body=565, callers=0
-//   WaterFieldAdd                                                @ 00603d30  body=109, callers=0
-//   WaterFieldDelete                                             @ 00603da0  body=40, callers=0
-//   WaterFieldGetCoord                                           @ 00603e30  body=167, callers=0
-//   WaterFieldGetCount                                           @ 00603c78  body=34, callers=0
-//   WaterFieldGetIndexByName                                     @ 00603c9c  body=45, callers=0
-//   WaterFieldGetNameByIndex                                     @ 00603ccc  body=98, callers=0
-//   WaterFieldGetOffsetY                                         @ 0060405c  body=82, callers=0
-//   WaterFieldGetPosition                                        @ 00603fa8  body=98, callers=0
-//   WaterFieldSetCoord                                           @ 00603dc8  body=102, callers=0
-//   WaterFieldSetName                                            @ 00603edc  body=84, callers=0
-//   WaterFieldSetOffsetY                                         @ 0060400c  body=79, callers=0
-//   WaterFieldSetPosition                                        @ 00603f30  body=118, callers=0
-//   WaterFieldsClear                                             @ 00603c58  body=31, callers=0
+//   GetWater                                                     @ 006b1df8  body=587, c=0/6
+//   GetWaterExt                                                  @ 006b2048  body=565, c=0/6
+//   WaterFieldAdd                                                @ 00603d30  body=109, c=0/6
+//   WaterFieldDelete                                             @ 00603da0  body=40, c=0/2
+//   WaterFieldGetCoord                                           @ 00603e30  body=167, c=0/4
+//   WaterFieldGetCount                                           @ 00603c78  body=34, c=0/2
+//   WaterFieldGetIndexByName                                     @ 00603c9c  body=45, c=0/2
+//   WaterFieldGetNameByIndex                                     @ 00603ccc  body=98, c=0/5
+//   WaterFieldGetOffsetY                                         @ 0060405c  body=82, c=0/4
+//   WaterFieldGetPosition                                        @ 00603fa8  body=98, c=0/3
+//   WaterFieldSetCoord                                           @ 00603dc8  body=102, c=0/5
+//   WaterFieldSetName                                            @ 00603edc  body=84, c=0/4
+//   WaterFieldSetOffsetY                                         @ 0060400c  body=79, c=0/4
+//   WaterFieldSetPosition                                        @ 00603f30  body=118, c=0/4
+//   WaterFieldsClear                                             @ 00603c58  body=31, c=0/2
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      006b1df8
-// name:      GetWater
-// signature: DWS-native: function GetWater(const i, j: Integer): Boolean
-// body_size: 587
-// callers (0): (none)
-// callees (6): FUN_007101f8, FUN_0073b660, FUN_0073b8dc, FUN_0073b9f8, FUN_0082edcc, GetDMScriptRoot
-// ====================================================================== //
+// --- GetWater  @006b1df8  body=587  c=0/6 ---
+//   callees: FUN_007101f8, FUN_0073b660, FUN_0073b8dc, FUN_0073b9f8, FUN_0082edcc, GetDMScriptRoot
 
 
 /* DWS-native: function GetWater(const i, j: Integer): Boolean */
@@ -124,14 +118,8 @@ bool __stdcall GetWater(int i,int j)
 }
 
 
-// ====================================================================== //
-// addr:      006b2048
-// name:      GetWaterExt
-// signature: DWS-native: function GetWaterExt(const x, y: Float; var woffset: Float): Boolean
-// body_size: 565
-// callers (0): (none)
-// callees (6): FUN_007101f8, FUN_0073b660, FUN_0073b8dc, FUN_0073b9f8, FUN_0080ffe0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetWaterExt  @006b2048  body=565  c=0/6 ---
+//   callees: FUN_007101f8, FUN_0073b660, FUN_0073b8dc, FUN_0073b9f8, FUN_0080ffe0, GetDMScriptRoot
 
 
 /* DWS-native: function GetWaterExt(const x, y: Float; var woffset: Float): Boolean */
@@ -231,14 +219,8 @@ bool __stdcall GetWaterExt(float x,float y,float *woffset)
 }
 
 
-// ====================================================================== //
-// addr:      00603d30
-// name:      WaterFieldAdd
-// signature: DWS-native: function WaterFieldAdd(const name : String; const tx, tz, bx, bz, offsety : Float) : Integer
-// body_size: 109
-// callers (0): (none)
-// callees (6): FUN_00405454, FUN_0073ab50, FUN_0073b57c, FUN_0073b8dc, FUN_0073b8e4, GetDMScriptRoot
-// ====================================================================== //
+// --- WaterFieldAdd  @00603d30  body=109  c=0/6 ---
+//   callees: FUN_00405454, FUN_0073ab50, FUN_0073b57c, FUN_0073b8dc, FUN_0073b8e4, GetDMScriptRoot
 
 
 /* DWS-native: function WaterFieldAdd(const name : String; const tx, tz, bx, bz, offsety : Float) :
@@ -267,14 +249,8 @@ int __stdcall WaterFieldAdd(char *name,float tx,float tz,float bx,float bz,float
 }
 
 
-// ====================================================================== //
-// addr:      00603da0
-// name:      WaterFieldDelete
-// signature: DWS-native: procedure WaterFieldDelete(const index : Integer)
-// body_size: 40
-// callers (0): (none)
-// callees (2): FUN_0073b970, GetDMScriptRoot
-// ====================================================================== //
+// --- WaterFieldDelete  @00603da0  body=40  c=0/2 ---
+//   callees: FUN_0073b970, GetDMScriptRoot
 
 
 /* DWS-native: procedure WaterFieldDelete(const index : Integer) */
@@ -293,14 +269,8 @@ void __stdcall WaterFieldDelete(int index)
 }
 
 
-// ====================================================================== //
-// addr:      00603e30
-// name:      WaterFieldGetCoord
-// signature: DWS-native: procedure WaterFieldGetCoord(const index : Integer; var minx : Float; var minz : Float; var maxx : Float; var maxz : Float; var offsety : Float)
-// body_size: 167
-// callers (0): (none)
-// callees (4): FUN_0073ab78, FUN_0073b8dc, FUN_0073b9f8, GetDMScriptRoot
-// ====================================================================== //
+// --- WaterFieldGetCoord  @00603e30  body=167  c=0/4 ---
+//   callees: FUN_0073ab78, FUN_0073b8dc, FUN_0073b9f8, GetDMScriptRoot
 
 
 /* DWS-native: procedure WaterFieldGetCoord(const index : Integer; var minx : Float; var minz :
@@ -334,14 +304,8 @@ WaterFieldGetCoord(int index,float *minx,float *minz,float *maxx,float *maxz,flo
 }
 
 
-// ====================================================================== //
-// addr:      00603c78
-// name:      WaterFieldGetCount
-// signature: DWS-native: function WaterFieldGetCount : Integer
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_0073b8dc, GetDMScriptRoot
-// ====================================================================== //
+// --- WaterFieldGetCount  @00603c78  body=34  c=0/2 ---
+//   callees: FUN_0073b8dc, GetDMScriptRoot
 
 
 /* DWS-native: function WaterFieldGetCount : Integer */
@@ -361,14 +325,8 @@ int __stdcall WaterFieldGetCount(void)
 }
 
 
-// ====================================================================== //
-// addr:      00603c9c
-// name:      WaterFieldGetIndexByName
-// signature: DWS-native: function WaterFieldGetIndexByName(const name : String) : Integer
-// body_size: 45
-// callers (0): (none)
-// callees (2): FUN_0073b9a8, GetDMScriptRoot
-// ====================================================================== //
+// --- WaterFieldGetIndexByName  @00603c9c  body=45  c=0/2 ---
+//   callees: FUN_0073b9a8, GetDMScriptRoot
 
 
 /* DWS-native: function WaterFieldGetIndexByName(const name : String) : Integer */
@@ -390,14 +348,8 @@ int __stdcall WaterFieldGetIndexByName(char *name)
 }
 
 
-// ====================================================================== //
-// addr:      00603ccc
-// name:      WaterFieldGetNameByIndex
-// signature: DWS-native: function WaterFieldGetNameByIndex(const index : Integer) : String
-// body_size: 98
-// callers (0): (none)
-// callees (5): FUN_00405400, FUN_00405454, FUN_0073b8dc, FUN_0073b9f8, GetDMScriptRoot
-// ====================================================================== //
+// --- WaterFieldGetNameByIndex  @00603ccc  body=98  c=0/5 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_0073b8dc, FUN_0073b9f8, GetDMScriptRoot
 
 
 /* DWS-native: function WaterFieldGetNameByIndex(const index : Integer) : String */
@@ -426,14 +378,8 @@ char * __stdcall WaterFieldGetNameByIndex(int index)
 }
 
 
-// ====================================================================== //
-// addr:      0060405c
-// name:      WaterFieldGetOffsetY
-// signature: DWS-native: procedure WaterFieldGetOffsetY(const index : Integer; var offsety : Float)
-// body_size: 82
-// callers (0): (none)
-// callees (4): FUN_0073ab78, FUN_0073b8dc, FUN_0073b9f8, GetDMScriptRoot
-// ====================================================================== //
+// --- WaterFieldGetOffsetY  @0060405c  body=82  c=0/4 ---
+//   callees: FUN_0073ab78, FUN_0073b8dc, FUN_0073b9f8, GetDMScriptRoot
 
 
 /* DWS-native: procedure WaterFieldGetOffsetY(const index : Integer; var offsety : Float) */
@@ -459,14 +405,8 @@ void __stdcall WaterFieldGetOffsetY(int index,float *offsety)
 }
 
 
-// ====================================================================== //
-// addr:      00603fa8
-// name:      WaterFieldGetPosition
-// signature: DWS-native: procedure WaterFieldGetPosition(const index : Integer; var x : Float; var y : Float; var z : Float)
-// body_size: 98
-// callers (0): (none)
-// callees (3): FUN_0073b8dc, FUN_0073b9f8, GetDMScriptRoot
-// ====================================================================== //
+// --- WaterFieldGetPosition  @00603fa8  body=98  c=0/3 ---
+//   callees: FUN_0073b8dc, FUN_0073b9f8, GetDMScriptRoot
 
 
 /* DWS-native: procedure WaterFieldGetPosition(const index : Integer; var x : Float; var y : Float;
@@ -494,14 +434,8 @@ void __stdcall WaterFieldGetPosition(int index,float *x,float *y,float *z)
 }
 
 
-// ====================================================================== //
-// addr:      00603dc8
-// name:      WaterFieldSetCoord
-// signature: DWS-native: procedure WaterFieldSetCoord(const index : Integer; const tx, tz, bx, bz, offsety : Float)
-// body_size: 102
-// callers (0): (none)
-// callees (5): FUN_0073ab50, FUN_0073b57c, FUN_0073b8dc, FUN_0073b9f8, GetDMScriptRoot
-// ====================================================================== //
+// --- WaterFieldSetCoord  @00603dc8  body=102  c=0/5 ---
+//   callees: FUN_0073ab50, FUN_0073b57c, FUN_0073b8dc, FUN_0073b9f8, GetDMScriptRoot
 
 
 /* DWS-native: procedure WaterFieldSetCoord(const index : Integer; const tx, tz, bx, bz, offsety :
@@ -528,14 +462,8 @@ void __stdcall WaterFieldSetCoord(int index,float tx,float tz,float bx,float bz,
 }
 
 
-// ====================================================================== //
-// addr:      00603edc
-// name:      WaterFieldSetName
-// signature: DWS-native: procedure WaterFieldSetName(const index : Integer; const name : String)
-// body_size: 84
-// callers (0): (none)
-// callees (4): FUN_00405454, FUN_0073b8dc, FUN_0073b9f8, GetDMScriptRoot
-// ====================================================================== //
+// --- WaterFieldSetName  @00603edc  body=84  c=0/4 ---
+//   callees: FUN_00405454, FUN_0073b8dc, FUN_0073b9f8, GetDMScriptRoot
 
 
 /* DWS-native: procedure WaterFieldSetName(const index : Integer; const name : String) */
@@ -559,14 +487,8 @@ void __stdcall WaterFieldSetName(int index,char *name)
 }
 
 
-// ====================================================================== //
-// addr:      0060400c
-// name:      WaterFieldSetOffsetY
-// signature: DWS-native: procedure WaterFieldSetOffsetY(const index : Integer; const offsety : Float)
-// body_size: 79
-// callers (0): (none)
-// callees (4): FUN_0073ab50, FUN_0073b8dc, FUN_0073b9f8, GetDMScriptRoot
-// ====================================================================== //
+// --- WaterFieldSetOffsetY  @0060400c  body=79  c=0/4 ---
+//   callees: FUN_0073ab50, FUN_0073b8dc, FUN_0073b9f8, GetDMScriptRoot
 
 
 /* DWS-native: procedure WaterFieldSetOffsetY(const index : Integer; const offsety : Float) */
@@ -592,14 +514,8 @@ void __stdcall WaterFieldSetOffsetY(int index,float offsety)
 }
 
 
-// ====================================================================== //
-// addr:      00603f30
-// name:      WaterFieldSetPosition
-// signature: DWS-native: procedure WaterFieldSetPosition(const index : Integer; const x, y, z : Float)
-// body_size: 118
-// callers (0): (none)
-// callees (4): FUN_0073b8dc, FUN_0073b9f8, FUN_00890d34, GetDMScriptRoot
-// ====================================================================== //
+// --- WaterFieldSetPosition  @00603f30  body=118  c=0/4 ---
+//   callees: FUN_0073b8dc, FUN_0073b9f8, FUN_00890d34, GetDMScriptRoot
 
 
 /* DWS-native: procedure WaterFieldSetPosition(const index : Integer; const x, y, z : Float) */
@@ -628,14 +544,8 @@ void __stdcall WaterFieldSetPosition(int index,float x,float y,float z)
 }
 
 
-// ====================================================================== //
-// addr:      00603c58
-// name:      WaterFieldsClear
-// signature: DWS-native: procedure WaterFieldsClear()
-// body_size: 31
-// callers (0): (none)
-// callees (2): FUN_0073b8ac, GetDMScriptRoot
-// ====================================================================== //
+// --- WaterFieldsClear  @00603c58  body=31  c=0/2 ---
+//   callees: FUN_0073b8ac, GetDMScriptRoot
 
 
 /* DWS-native: procedure WaterFieldsClear() */

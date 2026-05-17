@@ -4,29 +4,23 @@
 // =============================================================== //
 //
 // Table of contents:
-//   CreateBitmap                                                 @ 004084d4  body=6, callers=3
-//   CreateBitmap                                                 @ 004084d4  body=6, callers=3
-//   CreateBitmapTGA                                              @ 006103b4  body=13, callers=0
-//   FreeBitmap                                                   @ 006103c4  body=49, callers=0
-//   GetBitmapFormat                                              @ 006105f0  body=64, callers=0
-//   GetBitmapPixel                                               @ 00610750  body=369, callers=0
-//   GetBitmapSize                                                @ 006104cc  body=70, callers=0
-//   LoadBitmap                                                   @ 00610400  body=52, callers=0
-//   SaveBitmap                                                   @ 00610440  body=52, callers=0
-//   SetBitmapFormat                                              @ 0061051c  body=73, callers=0
-//   SetBitmapPixel                                               @ 0061063c  body=259, callers=0
-//   SetBitmapSize                                                @ 00610480  body=66, callers=0
+//   CreateBitmap                                                 @ 004084d4  body=6, c=3/0
+//   CreateBitmap                                                 @ 004084d4  body=6, c=3/0
+//   CreateBitmapTGA                                              @ 006103b4  body=13, c=0/1
+//   FreeBitmap                                                   @ 006103c4  body=49, c=0/1
+//   GetBitmapFormat                                              @ 006105f0  body=64, c=0/2
+//   GetBitmapPixel                                               @ 00610750  body=369, c=0/9
+//   GetBitmapSize                                                @ 006104cc  body=70, c=0/0
+//   LoadBitmap                                                   @ 00610400  body=52, c=0/0
+//   SaveBitmap                                                   @ 00610440  body=52, c=0/0
+//   SetBitmapFormat                                              @ 0061051c  body=73, c=0/0
+//   SetBitmapPixel                                               @ 0061063c  body=259, c=0/6
+//   SetBitmapSize                                                @ 00610480  body=66, c=0/0
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      004084d4
-// name:      CreateBitmap
-// signature: (none)
-// body_size: 6
-// callers (3): FUN_0043305c, FUN_0043675c, FUN_00436e24
-// callees (0): (none)
-// ====================================================================== //
+// --- CreateBitmap  @004084d4  body=6  c=3/0 ---
+//   callers: FUN_0043305c, FUN_0043675c, FUN_00436e24
 
 
 int __stdcall CreateBitmap(void)
@@ -41,14 +35,8 @@ int __stdcall CreateBitmap(void)
 }
 
 
-// ====================================================================== //
-// addr:      004084d4
-// name:      CreateBitmap
-// signature: (none)
-// body_size: 6
-// callers (3): FUN_0043305c, FUN_0043675c, FUN_00436e24
-// callees (0): (none)
-// ====================================================================== //
+// --- CreateBitmap  @004084d4  body=6  c=3/0 ---
+//   callers: FUN_0043305c, FUN_0043675c, FUN_00436e24
 
 
 int __stdcall CreateBitmap(void)
@@ -63,14 +51,8 @@ int __stdcall CreateBitmap(void)
 }
 
 
-// ====================================================================== //
-// addr:      006103b4
-// name:      CreateBitmapTGA
-// signature: DWS-native: function CreateBitmapTGA: Integer
-// body_size: 13
-// callers (0): (none)
-// callees (1): FUN_00542ccc
-// ====================================================================== //
+// --- CreateBitmapTGA  @006103b4  body=13  c=0/1 ---
+//   callees: FUN_00542ccc
 
 
 /* DWS-native: function CreateBitmapTGA: Integer */
@@ -85,14 +67,8 @@ int __stdcall CreateBitmapTGA(void)
 }
 
 
-// ====================================================================== //
-// addr:      006103c4
-// name:      FreeBitmap
-// signature: DWS-native: procedure FreeBitmap(const bitmap: Integer)
-// body_size: 49
-// callers (0): (none)
-// callees (1): FUN_00404574
-// ====================================================================== //
+// --- FreeBitmap  @006103c4  body=49  c=0/1 ---
+//   callees: FUN_00404574
 
 
 /* DWS-native: procedure FreeBitmap(const bitmap: Integer) */
@@ -117,14 +93,8 @@ void __stdcall FreeBitmap(int bitmap)
 }
 
 
-// ====================================================================== //
-// addr:      006105f0
-// name:      GetBitmapFormat
-// signature: DWS-native: function GetBitmapFormat(const bitmap: Integer): Integer
-// body_size: 64
-// callers (0): (none)
-// callees (2): FUN_004376ec, FUN_008915bc
-// ====================================================================== //
+// --- GetBitmapFormat  @006105f0  body=64  c=0/2 ---
+//   callees: FUN_004376ec, FUN_008915bc
 
 
 /* DWS-native: function GetBitmapFormat(const bitmap: Integer): Integer */
@@ -153,14 +123,8 @@ int __stdcall GetBitmapFormat(int bitmap)
 }
 
 
-// ====================================================================== //
-// addr:      00610750
-// name:      GetBitmapPixel
-// signature: DWS-native: procedure GetBitmapPixel(const bitmap, x, y: Integer; var r, g, b, a: Float)
-// body_size: 369
-// callers (0): (none)
-// callees (9): FUN_00431368, FUN_00432bbc, FUN_00437600, FUN_004376ec, FUN_00437770, FUN_00891324, FUN_00891328, FUN_0089132c, ... +1 more
-// ====================================================================== //
+// --- GetBitmapPixel  @00610750  body=369  c=0/9 ---
+//   callees: FUN_00431368, FUN_00432bbc, FUN_00437600, FUN_004376ec, FUN_00437770, FUN_00891324, FUN_00891328, FUN_0089132c, ... +1 more
 
 
 /* DWS-native: procedure GetBitmapPixel(const bitmap, x, y: Integer; var r, g, b, a: Float) */
@@ -217,14 +181,7 @@ void __stdcall GetBitmapPixel(int bitmap,int x,int y,float *r,float g,float b,fl
 }
 
 
-// ====================================================================== //
-// addr:      006104cc
-// name:      GetBitmapSize
-// signature: DWS-native: procedure GetBitmapSize(const bitmap: Integer; var width, height: Integer)
-// body_size: 70
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetBitmapSize  @006104cc  body=70  c=0/0 ---
 
 
 /* DWS-native: procedure GetBitmapSize(const bitmap: Integer; var width, height: Integer) */
@@ -254,14 +211,7 @@ void __stdcall GetBitmapSize(int bitmap,int *width,int height)
 }
 
 
-// ====================================================================== //
-// addr:      00610400
-// name:      LoadBitmap
-// signature: DWS-native: procedure LoadBitmap(const bitmap: Integer; const filename: String)
-// body_size: 52
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- LoadBitmap  @00610400  body=52  c=0/0 ---
 
 
 /* DWS-native: procedure LoadBitmap(const bitmap: Integer; const filename: String) */
@@ -286,14 +236,7 @@ void __stdcall LoadBitmap(int bitmap,char *filename)
 }
 
 
-// ====================================================================== //
-// addr:      00610440
-// name:      SaveBitmap
-// signature: DWS-native: procedure SaveBitmap(const bitmap: Integer; const filename: String)
-// body_size: 52
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SaveBitmap  @00610440  body=52  c=0/0 ---
 
 
 /* DWS-native: procedure SaveBitmap(const bitmap: Integer; const filename: String) */
@@ -318,14 +261,7 @@ void __stdcall SaveBitmap(int bitmap,char *filename)
 }
 
 
-// ====================================================================== //
-// addr:      0061051c
-// name:      SetBitmapFormat
-// signature: DWS-native: procedure SetBitmapFormat(const bitmap, numbit: Integer)
-// body_size: 73
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SetBitmapFormat  @0061051c  body=73  c=0/0 ---
 
 
 /* DWS-native: procedure SetBitmapFormat(const bitmap, numbit: Integer) */
@@ -377,14 +313,8 @@ void __stdcall SetBitmapFormat(int bitmap,int numbit)
 }
 
 
-// ====================================================================== //
-// addr:      0061063c
-// name:      SetBitmapPixel
-// signature: DWS-native: procedure SetBitmapPixel(const bitmap, x, y: Integer; const r, g, b, a: Float)
-// body_size: 259
-// callers (0): (none)
-// callees (6): FUN_00432be8, FUN_00437600, FUN_004376ec, FUN_00437770, FUN_004a6a5c, FUN_008912cc
-// ====================================================================== //
+// --- SetBitmapPixel  @0061063c  body=259  c=0/6 ---
+//   callees: FUN_00432be8, FUN_00437600, FUN_004376ec, FUN_00437770, FUN_004a6a5c, FUN_008912cc
 
 
 /* DWS-native: procedure SetBitmapPixel(const bitmap, x, y: Integer; const r, g, b, a: Float) */
@@ -438,14 +368,7 @@ void __stdcall SetBitmapPixel(int bitmap,int x,int y,float r,float g,float b,flo
 }
 
 
-// ====================================================================== //
-// addr:      00610480
-// name:      SetBitmapSize
-// signature: DWS-native: procedure SetBitmapSize(const bitmap, width, height: Integer)
-// body_size: 66
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SetBitmapSize  @00610480  body=66  c=0/0 ---
 
 
 /* DWS-native: procedure SetBitmapSize(const bitmap, width, height: Integer) */

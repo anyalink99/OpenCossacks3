@@ -4,107 +4,101 @@
 // =============================================================== //
 //
 // Table of contents:
-//   IsLanPublicServerMode                                        @ 006844d8  body=17, callers=0
-//   LanPublicServerBanningAdmins                                 @ 00686a58  body=29, callers=0
-//   LanPublicServerClientsToParser                               @ 00684514  body=190, callers=0
-//   LanPublicServerCloseSession                                  @ 00684478  body=17, callers=0
-//   LanPublicServerDeleteAdmins                                  @ 00686a3c  body=26, callers=0
-//   LanPublicServerDeleteChats                                   @ 0068689c  body=26, callers=0
-//   LanPublicServerDeleteClans                                   @ 00686984  body=26, callers=0
-//   LanPublicServerDeleteFriends                                 @ 006867e4  body=26, callers=0
-//   LanPublicServerDeleteMembers                                 @ 006869e8  body=29, callers=0
-//   LanPublicServerDeleteStats                                   @ 00686b14  body=17, callers=0
-//   LanPublicServerEnter                                         @ 00684434  body=45, callers=0
-//   LanPublicServerForgotPassword                                @ 006844bc  body=26, callers=0
-//   LanPublicServerGetClientCountryByClientID                    @ 00684bd4  body=26, callers=0
-//   LanPublicServerGetClientCountryByIndex                       @ 00684b54  body=117, callers=1
-//   LanPublicServerGetClientGamesPlayedByClientID                @ 00684e4c  body=22, callers=0
-//   LanPublicServerGetClientGamesPlayedByIndex                   @ 00684dd0  body=111, callers=1
-//   LanPublicServerGetClientGamesWinByClientID                   @ 00684ee0  body=22, callers=0
-//   LanPublicServerGetClientGamesWinByIndex                      @ 00684e64  body=111, callers=1
-//   LanPublicServerGetClientIDByIndex                            @ 00684bf0  body=111, callers=0
-//   LanPublicServerGetClientIndexByClientID                      @ 00685298  body=54, callers=10
-//   LanPublicServerGetClientIndexByClientNick                    @ 006852d0  body=54, callers=0
-//   LanPublicServerGetClientInfoByClientID                       @ 00685018  body=26, callers=0
-//   LanPublicServerGetClientInfoByIndex                          @ 00684f98  body=117, callers=1
-//   LanPublicServerGetClientInfoToParserByClientID               @ 00684a9c  body=26, callers=0
-//   LanPublicServerGetClientInfoToParserByIndex                  @ 006849f8  body=153, callers=1
-//   LanPublicServerGetClientLastGamePlayedByClientID             @ 00684f7c  body=26, callers=0
-//   LanPublicServerGetClientLastGamePlayedByIndex                @ 00684ef8  body=120, callers=1
-//   LanPublicServerGetClientNickByClientID                       @ 00684b38  body=26, callers=0
-//   LanPublicServerGetClientNickByIndex                          @ 00684ab8  body=117, callers=1
-//   LanPublicServerGetClientPingtimeByClientID                   @ 006850c4  body=22, callers=0
-//   LanPublicServerGetClientPingtimeByIndex                      @ 00685034  body=129, callers=1
-//   LanPublicServerGetClientScoreByClientID                      @ 00684ce8  body=22, callers=0
-//   LanPublicServerGetClientScoreByIndex                         @ 00684c6c  body=111, callers=1
-//   LanPublicServerGetClientSocketHost                           @ 00686bb0  body=26, callers=0
-//   LanPublicServerGetClientSocketPort                           @ 00686be8  body=20, callers=0
-//   LanPublicServerGetClientSpecByClientID                       @ 00684980  body=107, callers=0
-//   LanPublicServerGetClientSpecByIndex                          @ 006848e8  body=139, callers=0
-//   LanPublicServerGetClientStatesByClientID                     @ 00684da8  body=38, callers=0
-//   LanPublicServerGetClientStatesByIndex                        @ 00684d00  body=158, callers=1
-//   LanPublicServerGetClientTeamByClientID                       @ 00684870  body=109, callers=0
-//   LanPublicServerGetClientTeamByIndex                          @ 006847d8  body=141, callers=0
-//   LanPublicServerGetClientsCount                               @ 00685240  body=43, callers=0
-//   LanPublicServerGetRegIDFrom                                  @ 00684790  body=18, callers=0
-//   LanPublicServerGetRegIDTo                                    @ 006847a4  body=18, callers=0
-//   LanPublicServerGetRegMessage                                 @ 006847b8  body=32, callers=0
-//   LanPublicServerGetSessionIndexByClientID                     @ 00685308  body=54, callers=1
-//   LanPublicServerGetSessionInfoToParserByClientID              @ 00685180  body=26, callers=0
-//   LanPublicServerGetSessionInfoToParserByIndex                 @ 006850dc  body=153, callers=1
-//   LanPublicServerGetSessions                                   @ 00686b28  body=17, callers=0
-//   LanPublicServerGetSessionsCount                              @ 0068526c  body=43, callers=0
-//   LanPublicServerInsertChats                                   @ 00686828  body=73, callers=0
-//   LanPublicServerInsertClans                                   @ 006868e0  body=69, callers=0
-//   LanPublicServerInsertMembers                                 @ 006869c8  body=29, callers=0
-//   LanPublicServerIsReconnection                                @ 00686b74  body=18, callers=0
-//   LanPublicServerLeave                                         @ 00684464  body=17, callers=0
-//   LanPublicServerLogin                                         @ 006844ec  body=17, callers=0
-//   LanPublicServerPingLock                                      @ 00686b88  body=17, callers=0
-//   LanPublicServerPingUnlock                                    @ 00686b9c  body=17, callers=0
-//   LanPublicServerProfCountry                                   @ 006851b0  body=32, callers=0
-//   LanPublicServerProfGamesPlayed                               @ 006851d0  body=18, callers=0
-//   LanPublicServerProfGamesWin                                  @ 006851e4  body=18, callers=0
-//   LanPublicServerProfInfo                                      @ 00685220  body=32, callers=0
-//   LanPublicServerProfLastGameTime                              @ 006851f8  body=38, callers=0
-//   LanPublicServerProfScore                                     @ 0068519c  body=18, callers=0
-//   LanPublicServerReconnection                                  @ 00686b3c  body=26, callers=0
-//   LanPublicServerReconnectionBySID                             @ 00686b58  body=26, callers=0
-//   LanPublicServerRegister                                      @ 00684500  body=17, callers=0
-//   LanPublicServerSelectAdmins                                  @ 00686a08  body=17, callers=0
-//   LanPublicServerSelectChats                                   @ 00686800  body=37, callers=0
-//   LanPublicServerSelectClans                                   @ 006868b8  body=37, callers=0
-//   LanPublicServerSelectFriends                                 @ 006867a4  body=29, callers=0
-//   LanPublicServerSelectMembers                                 @ 006869a0  body=37, callers=0
-//   LanPublicServerSelectStats                                   @ 00686a78  body=17, callers=0
-//   LanPublicServerSendMessage                                   @ 006846bc  body=29, callers=0
-//   LanPublicServerSendSessionMessage                            @ 006846dc  body=29, callers=0
-//   LanPublicServerSendSessionParser                             @ 006846fc  body=51, callers=0
-//   LanPublicServerSessionsToParser                              @ 006845e8  body=190, callers=0
-//   LanPublicServerSetClientSocketHost                           @ 00686bcc  body=26, callers=0
-//   LanPublicServerSetClientSocketPort                           @ 00686bfc  body=27, callers=0
-//   LanPublicServerUpdateAdmins                                  @ 00686a1c  body=29, callers=0
-//   LanPublicServerUpdateChats                                   @ 0068687c  body=29, callers=0
-//   LanPublicServerUpdateClans                                   @ 00686930  body=73, callers=0
-//   LanPublicServerUpdateClientInfo                              @ 00684730  body=26, callers=0
-//   LanPublicServerUpdateFriends                                 @ 006867c4  body=29, callers=0
-//   LanPublicServerUpdateInfo                                    @ 0068477c  body=17, callers=0
-//   LanPublicServerUpdateMySessionInfo                           @ 0068474c  body=17, callers=0
-//   LanPublicServerUpdateStats                                   @ 00686a8c  body=120, callers=0
-//   LanPublicServerUpdateTopUsers                                @ 00684760  body=26, callers=0
-//   LanPublicServerUserExist                                     @ 006844a0  body=26, callers=0
-//   LanPublicServerWrongCloseSession                             @ 0068448c  body=17, callers=0
+//   IsLanPublicServerMode                                        @ 006844d8  body=17, c=0/2
+//   LanPublicServerBanningAdmins                                 @ 00686a58  body=29, c=0/2
+//   LanPublicServerClientsToParser                               @ 00684514  body=190, c=0/8
+//   LanPublicServerCloseSession                                  @ 00684478  body=17, c=0/2
+//   LanPublicServerDeleteAdmins                                  @ 00686a3c  body=26, c=0/2
+//   LanPublicServerDeleteChats                                   @ 0068689c  body=26, c=0/2
+//   LanPublicServerDeleteClans                                   @ 00686984  body=26, c=0/2
+//   LanPublicServerDeleteFriends                                 @ 006867e4  body=26, c=0/2
+//   LanPublicServerDeleteMembers                                 @ 006869e8  body=29, c=0/2
+//   LanPublicServerDeleteStats                                   @ 00686b14  body=17, c=0/2
+//   LanPublicServerEnter                                         @ 00684434  body=45, c=0/3
+//   LanPublicServerForgotPassword                                @ 006844bc  body=26, c=0/2
+//   LanPublicServerGetClientCountryByClientID                    @ 00684bd4  body=26, c=0/2
+//   LanPublicServerGetClientCountryByIndex                       @ 00684b54  body=117, c=1/5
+//   LanPublicServerGetClientGamesPlayedByClientID                @ 00684e4c  body=22, c=0/2
+//   LanPublicServerGetClientGamesPlayedByIndex                   @ 00684dd0  body=111, c=1/3
+//   LanPublicServerGetClientGamesWinByClientID                   @ 00684ee0  body=22, c=0/2
+//   LanPublicServerGetClientGamesWinByIndex                      @ 00684e64  body=111, c=1/3
+//   LanPublicServerGetClientIDByIndex                            @ 00684bf0  body=111, c=0/3
+//   LanPublicServerGetClientIndexByClientID                      @ 00685298  body=54, c=10/3
+//   LanPublicServerGetClientIndexByClientNick                    @ 006852d0  body=54, c=0/3
+//   LanPublicServerGetClientInfoByClientID                       @ 00685018  body=26, c=0/2
+//   LanPublicServerGetClientInfoByIndex                          @ 00684f98  body=117, c=1/5
+//   LanPublicServerGetClientInfoToParserByClientID               @ 00684a9c  body=26, c=0/2
+//   LanPublicServerGetClientInfoToParserByIndex                  @ 006849f8  body=153, c=1/6
+//   LanPublicServerGetClientLastGamePlayedByClientID             @ 00684f7c  body=26, c=0/2
+//   LanPublicServerGetClientLastGamePlayedByIndex                @ 00684ef8  body=120, c=1/5
+//   LanPublicServerGetClientNickByClientID                       @ 00684b38  body=26, c=0/2
+//   LanPublicServerGetClientNickByIndex                          @ 00684ab8  body=117, c=1/5
+//   LanPublicServerGetClientPingtimeByClientID                   @ 006850c4  body=22, c=0/2
+//   LanPublicServerGetClientPingtimeByIndex                      @ 00685034  body=129, c=1/4
+//   LanPublicServerGetClientScoreByClientID                      @ 00684ce8  body=22, c=0/2
+//   LanPublicServerGetClientScoreByIndex                         @ 00684c6c  body=111, c=1/3
+//   LanPublicServerGetClientSocketHost                           @ 00686bb0  body=26, c=0/2
+//   LanPublicServerGetClientSocketPort                           @ 00686be8  body=20, c=0/2
+//   LanPublicServerGetClientSpecByClientID                       @ 00684980  body=107, c=0/3
+//   LanPublicServerGetClientSpecByIndex                          @ 006848e8  body=139, c=0/4
+//   LanPublicServerGetClientStatesByClientID                     @ 00684da8  body=38, c=0/2
+//   LanPublicServerGetClientStatesByIndex                        @ 00684d00  body=158, c=1/3
+//   LanPublicServerGetClientTeamByClientID                       @ 00684870  body=109, c=0/3
+//   LanPublicServerGetClientTeamByIndex                          @ 006847d8  body=141, c=0/4
+//   LanPublicServerGetClientsCount                               @ 00685240  body=43, c=0/3
+//   LanPublicServerGetRegIDFrom                                  @ 00684790  body=18, c=0/1
+//   LanPublicServerGetRegIDTo                                    @ 006847a4  body=18, c=0/1
+//   LanPublicServerGetRegMessage                                 @ 006847b8  body=32, c=0/2
+//   LanPublicServerGetSessionIndexByClientID                     @ 00685308  body=54, c=1/3
+//   LanPublicServerGetSessionInfoToParserByClientID              @ 00685180  body=26, c=0/2
+//   LanPublicServerGetSessionInfoToParserByIndex                 @ 006850dc  body=153, c=1/6
+//   LanPublicServerGetSessions                                   @ 00686b28  body=17, c=0/2
+//   LanPublicServerGetSessionsCount                              @ 0068526c  body=43, c=0/3
+//   LanPublicServerInsertChats                                   @ 00686828  body=73, c=0/4
+//   LanPublicServerInsertClans                                   @ 006868e0  body=69, c=0/4
+//   LanPublicServerInsertMembers                                 @ 006869c8  body=29, c=0/2
+//   LanPublicServerIsReconnection                                @ 00686b74  body=18, c=0/1
+//   LanPublicServerLeave                                         @ 00684464  body=17, c=0/2
+//   LanPublicServerLogin                                         @ 006844ec  body=17, c=0/2
+//   LanPublicServerPingLock                                      @ 00686b88  body=17, c=0/2
+//   LanPublicServerPingUnlock                                    @ 00686b9c  body=17, c=0/2
+//   LanPublicServerProfCountry                                   @ 006851b0  body=32, c=0/2
+//   LanPublicServerProfGamesPlayed                               @ 006851d0  body=18, c=0/1
+//   LanPublicServerProfGamesWin                                  @ 006851e4  body=18, c=0/1
+//   LanPublicServerProfInfo                                      @ 00685220  body=32, c=0/2
+//   LanPublicServerProfLastGameTime                              @ 006851f8  body=38, c=0/2
+//   LanPublicServerProfScore                                     @ 0068519c  body=18, c=0/1
+//   LanPublicServerReconnection                                  @ 00686b3c  body=26, c=0/2
+//   LanPublicServerReconnectionBySID                             @ 00686b58  body=26, c=0/2
+//   LanPublicServerRegister                                      @ 00684500  body=17, c=0/2
+//   LanPublicServerSelectAdmins                                  @ 00686a08  body=17, c=0/2
+//   LanPublicServerSelectChats                                   @ 00686800  body=37, c=0/2
+//   LanPublicServerSelectClans                                   @ 006868b8  body=37, c=0/2
+//   LanPublicServerSelectFriends                                 @ 006867a4  body=29, c=0/2
+//   LanPublicServerSelectMembers                                 @ 006869a0  body=37, c=0/2
+//   LanPublicServerSelectStats                                   @ 00686a78  body=17, c=0/2
+//   LanPublicServerSendMessage                                   @ 006846bc  body=29, c=0/2
+//   LanPublicServerSendSessionMessage                            @ 006846dc  body=29, c=0/2
+//   LanPublicServerSendSessionParser                             @ 006846fc  body=51, c=0/3
+//   LanPublicServerSessionsToParser                              @ 006845e8  body=190, c=0/8
+//   LanPublicServerSetClientSocketHost                           @ 00686bcc  body=26, c=0/2
+//   LanPublicServerSetClientSocketPort                           @ 00686bfc  body=27, c=0/2
+//   LanPublicServerUpdateAdmins                                  @ 00686a1c  body=29, c=0/2
+//   LanPublicServerUpdateChats                                   @ 0068687c  body=29, c=0/2
+//   LanPublicServerUpdateClans                                   @ 00686930  body=73, c=0/4
+//   LanPublicServerUpdateClientInfo                              @ 00684730  body=26, c=0/2
+//   LanPublicServerUpdateFriends                                 @ 006867c4  body=29, c=0/2
+//   LanPublicServerUpdateInfo                                    @ 0068477c  body=17, c=0/2
+//   LanPublicServerUpdateMySessionInfo                           @ 0068474c  body=17, c=0/2
+//   LanPublicServerUpdateStats                                   @ 00686a8c  body=120, c=0/6
+//   LanPublicServerUpdateTopUsers                                @ 00684760  body=26, c=0/2
+//   LanPublicServerUserExist                                     @ 006844a0  body=26, c=0/2
+//   LanPublicServerWrongCloseSession                             @ 0068448c  body=17, c=0/2
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      006844d8
-// name:      IsLanPublicServerMode
-// signature: DWS-native: function IsLanPublicServerMode: Boolean
-// body_size: 17
-// callers (0): (none)
-// callees (2): FUN_005b72c0, GetDMScriptRoot
-// ====================================================================== //
+// --- IsLanPublicServerMode  @006844d8  body=17  c=0/2 ---
+//   callees: FUN_005b72c0, GetDMScriptRoot
 
 
 /* DWS-native: function IsLanPublicServerMode: Boolean */
@@ -121,14 +115,8 @@ bool __stdcall IsLanPublicServerMode(void)
 }
 
 
-// ====================================================================== //
-// addr:      00686a58
-// name:      LanPublicServerBanningAdmins
-// signature: DWS-native: procedure LanPublicServerBanningAdmins(userid, ban: integer)
-// body_size: 29
-// callers (0): (none)
-// callees (2): FUN_005b6f4c, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerBanningAdmins  @00686a58  body=29  c=0/2 ---
+//   callees: FUN_005b6f4c, GetDMScriptRoot
 
 
 /* DWS-native: procedure LanPublicServerBanningAdmins(userid, ban: integer) */
@@ -144,14 +132,8 @@ void __stdcall LanPublicServerBanningAdmins(int userid,int ban)
 }
 
 
-// ====================================================================== //
-// addr:      00684514
-// name:      LanPublicServerClientsToParser
-// signature: DWS-native: procedure LanPublicServerClientsToParser(iparser: Integer)
-// body_size: 190
-// callers (0): (none)
-// callees (8): FUN_005b35f4, FUN_005b362c, FUN_005b3704, FUN_005b72c0, FUN_0070643c, FUN_00895430, FUN_00895878, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerClientsToParser  @00684514  body=190  c=0/8 ---
+//   callees: FUN_005b35f4, FUN_005b362c, FUN_005b3704, FUN_005b72c0, FUN_0070643c, FUN_00895430, FUN_00895878, GetDMScriptRoot
 
 
 /* DWS-native: procedure LanPublicServerClientsToParser(iparser: Integer) */
@@ -211,14 +193,8 @@ void __stdcall LanPublicServerClientsToParser(int iparser)
 }
 
 
-// ====================================================================== //
-// addr:      00684478
-// name:      LanPublicServerCloseSession
-// signature: DWS-native: procedure LanPublicServerCloseSession
-// body_size: 17
-// callers (0): (none)
-// callees (2): FUN_005b5e88, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerCloseSession  @00684478  body=17  c=0/2 ---
+//   callees: FUN_005b5e88, GetDMScriptRoot
 
 
 /* DWS-native: procedure LanPublicServerCloseSession */
@@ -234,14 +210,8 @@ void __stdcall LanPublicServerCloseSession(void)
 }
 
 
-// ====================================================================== //
-// addr:      00686a3c
-// name:      LanPublicServerDeleteAdmins
-// signature: DWS-native: procedure LanPublicServerDeleteAdmins(userid: integer)
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_005b6ed4, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerDeleteAdmins  @00686a3c  body=26  c=0/2 ---
+//   callees: FUN_005b6ed4, GetDMScriptRoot
 
 
 /* DWS-native: procedure LanPublicServerDeleteAdmins(userid: integer) */
@@ -257,14 +227,8 @@ void __stdcall LanPublicServerDeleteAdmins(int userid)
 }
 
 
-// ====================================================================== //
-// addr:      0068689c
-// name:      LanPublicServerDeleteChats
-// signature: DWS-native: procedure LanPublicServerDeleteChats(id: integer)
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_005b691c, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerDeleteChats  @0068689c  body=26  c=0/2 ---
+//   callees: FUN_005b691c, GetDMScriptRoot
 
 
 /* DWS-native: procedure LanPublicServerDeleteChats(id: integer) */
@@ -280,14 +244,8 @@ void __stdcall LanPublicServerDeleteChats(int id)
 }
 
 
-// ====================================================================== //
-// addr:      00686984
-// name:      LanPublicServerDeleteClans
-// signature: DWS-native: procedure LanPublicServerDeleteClans(id: integer)
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_005b6bb8, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerDeleteClans  @00686984  body=26  c=0/2 ---
+//   callees: FUN_005b6bb8, GetDMScriptRoot
 
 
 /* DWS-native: procedure LanPublicServerDeleteClans(id: integer) */
@@ -303,14 +261,8 @@ void __stdcall LanPublicServerDeleteClans(int id)
 }
 
 
-// ====================================================================== //
-// addr:      006867e4
-// name:      LanPublicServerDeleteFriends
-// signature: DWS-native: procedure LanPublicServerDeleteFriends(friend: integer)
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_005b66b4, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerDeleteFriends  @006867e4  body=26  c=0/2 ---
+//   callees: FUN_005b66b4, GetDMScriptRoot
 
 
 /* DWS-native: procedure LanPublicServerDeleteFriends(friend: integer) */
@@ -326,14 +278,8 @@ void __stdcall LanPublicServerDeleteFriends(int friend)
 }
 
 
-// ====================================================================== //
-// addr:      006869e8
-// name:      LanPublicServerDeleteMembers
-// signature: DWS-native: procedure LanPublicServerDeleteMembers(clanid, userid: integer)
-// body_size: 29
-// callers (0): (none)
-// callees (2): FUN_005b6d58, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerDeleteMembers  @006869e8  body=29  c=0/2 ---
+//   callees: FUN_005b6d58, GetDMScriptRoot
 
 
 /* DWS-native: procedure LanPublicServerDeleteMembers(clanid, userid: integer) */
@@ -349,14 +295,8 @@ void __stdcall LanPublicServerDeleteMembers(int clanid,int userid)
 }
 
 
-// ====================================================================== //
-// addr:      00686b14
-// name:      LanPublicServerDeleteStats
-// signature: DWS-native: procedure LanPublicServerDeleteStats()
-// body_size: 17
-// callers (0): (none)
-// callees (2): FUN_005b70c8, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerDeleteStats  @00686b14  body=17  c=0/2 ---
+//   callees: FUN_005b70c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure LanPublicServerDeleteStats() */
@@ -372,14 +312,8 @@ void __stdcall LanPublicServerDeleteStats(void)
 }
 
 
-// ====================================================================== //
-// addr:      00684434
-// name:      LanPublicServerEnter
-// signature: DWS-native: procedure LanPublicServerEnter(const ahost: String; aport: Integer)
-// body_size: 45
-// callers (0): (none)
-// callees (3): FUN_005b5cc8, FUN_005b5db8, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerEnter  @00684434  body=45  c=0/3 ---
+//   callees: FUN_005b5cc8, FUN_005b5db8, GetDMScriptRoot
 
 
 /* DWS-native: procedure LanPublicServerEnter(const ahost: String; aport: Integer) */
@@ -397,14 +331,8 @@ void __stdcall LanPublicServerEnter(char *ahost,int aport)
 }
 
 
-// ====================================================================== //
-// addr:      006844bc
-// name:      LanPublicServerForgotPassword
-// signature: DWS-native: procedure LanPublicServerForgotPassword(const semail: String)
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_005b5ff8, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerForgotPassword  @006844bc  body=26  c=0/2 ---
+//   callees: FUN_005b5ff8, GetDMScriptRoot
 
 
 /* DWS-native: procedure LanPublicServerForgotPassword(const semail: String) */
@@ -420,14 +348,8 @@ void __stdcall LanPublicServerForgotPassword(char *semail)
 }
 
 
-// ====================================================================== //
-// addr:      00684bd4
-// name:      LanPublicServerGetClientCountryByClientID
-// signature: DWS-native: function LanPublicServerGetClientCountryByClientID(aclientid: Integer): String
-// body_size: 26
-// callers (0): (none)
-// callees (2): LanPublicServerGetClientCountryByIndex, LanPublicServerGetClientIndexByClientID
-// ====================================================================== //
+// --- LanPublicServerGetClientCountryByClientID  @00684bd4  body=26  c=0/2 ---
+//   callees: LanPublicServerGetClientCountryByIndex, LanPublicServerGetClientIndexByClientID
 
 
 /* DWS-native: function LanPublicServerGetClientCountryByClientID(aclientid: Integer): String */
@@ -444,14 +366,9 @@ char * __stdcall LanPublicServerGetClientCountryByClientID(int aclientid)
 }
 
 
-// ====================================================================== //
-// addr:      00684b54
-// name:      LanPublicServerGetClientCountryByIndex
-// signature: DWS-native: function LanPublicServerGetClientCountryByIndex(aclientindex: Integer): String
-// body_size: 117
-// callers (1): LanPublicServerGetClientCountryByClientID
-// callees (5): FUN_00405400, FUN_00405454, FUN_005b35f4, FUN_005b72c0, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerGetClientCountryByIndex  @00684b54  body=117  c=1/5 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_005b35f4, FUN_005b72c0, GetDMScriptRoot
+//   callers: LanPublicServerGetClientCountryByClientID
 
 
 /* DWS-native: function LanPublicServerGetClientCountryByIndex(aclientindex: Integer): String */
@@ -492,14 +409,8 @@ char * __stdcall LanPublicServerGetClientCountryByIndex(int aclientindex)
 }
 
 
-// ====================================================================== //
-// addr:      00684e4c
-// name:      LanPublicServerGetClientGamesPlayedByClientID
-// signature: DWS-native: function LanPublicServerGetClientGamesPlayedByClientID(aclientid: Integer): Integer
-// body_size: 22
-// callers (0): (none)
-// callees (2): LanPublicServerGetClientGamesPlayedByIndex, LanPublicServerGetClientIndexByClientID
-// ====================================================================== //
+// --- LanPublicServerGetClientGamesPlayedByClientID  @00684e4c  body=22  c=0/2 ---
+//   callees: LanPublicServerGetClientGamesPlayedByIndex, LanPublicServerGetClientIndexByClientID
 
 
 /* DWS-native: function LanPublicServerGetClientGamesPlayedByClientID(aclientid: Integer): Integer
@@ -516,14 +427,9 @@ int __stdcall LanPublicServerGetClientGamesPlayedByClientID(int aclientid)
 }
 
 
-// ====================================================================== //
-// addr:      00684dd0
-// name:      LanPublicServerGetClientGamesPlayedByIndex
-// signature: DWS-native: function LanPublicServerGetClientGamesPlayedByIndex(aclientindex: Integer): Integer
-// body_size: 111
-// callers (1): LanPublicServerGetClientGamesPlayedByClientID
-// callees (3): FUN_005b35f4, FUN_005b72c0, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerGetClientGamesPlayedByIndex  @00684dd0  body=111  c=1/3 ---
+//   callees: FUN_005b35f4, FUN_005b72c0, GetDMScriptRoot
+//   callers: LanPublicServerGetClientGamesPlayedByClientID
 
 
 /* DWS-native: function LanPublicServerGetClientGamesPlayedByIndex(aclientindex: Integer): Integer
@@ -567,14 +473,8 @@ int __stdcall LanPublicServerGetClientGamesPlayedByIndex(int aclientindex)
 }
 
 
-// ====================================================================== //
-// addr:      00684ee0
-// name:      LanPublicServerGetClientGamesWinByClientID
-// signature: DWS-native: function LanPublicServerGetClientGamesWinByClientID(aclientid: Integer): Integer
-// body_size: 22
-// callers (0): (none)
-// callees (2): LanPublicServerGetClientGamesWinByIndex, LanPublicServerGetClientIndexByClientID
-// ====================================================================== //
+// --- LanPublicServerGetClientGamesWinByClientID  @00684ee0  body=22  c=0/2 ---
+//   callees: LanPublicServerGetClientGamesWinByIndex, LanPublicServerGetClientIndexByClientID
 
 
 /* DWS-native: function LanPublicServerGetClientGamesWinByClientID(aclientid: Integer): Integer */
@@ -590,14 +490,9 @@ int __stdcall LanPublicServerGetClientGamesWinByClientID(int aclientid)
 }
 
 
-// ====================================================================== //
-// addr:      00684e64
-// name:      LanPublicServerGetClientGamesWinByIndex
-// signature: DWS-native: function LanPublicServerGetClientGamesWinByIndex(aclientindex: Integer): Integer
-// body_size: 111
-// callers (1): LanPublicServerGetClientGamesWinByClientID
-// callees (3): FUN_005b35f4, FUN_005b72c0, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerGetClientGamesWinByIndex  @00684e64  body=111  c=1/3 ---
+//   callees: FUN_005b35f4, FUN_005b72c0, GetDMScriptRoot
+//   callers: LanPublicServerGetClientGamesWinByClientID
 
 
 /* DWS-native: function LanPublicServerGetClientGamesWinByIndex(aclientindex: Integer): Integer */
@@ -640,14 +535,8 @@ int __stdcall LanPublicServerGetClientGamesWinByIndex(int aclientindex)
 }
 
 
-// ====================================================================== //
-// addr:      00684bf0
-// name:      LanPublicServerGetClientIDByIndex
-// signature: DWS-native: function LanPublicServerGetClientIDByIndex(aclientindex: Integer): Integer
-// body_size: 111
-// callers (0): (none)
-// callees (3): FUN_005b35f4, FUN_005b72c0, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerGetClientIDByIndex  @00684bf0  body=111  c=0/3 ---
+//   callees: FUN_005b35f4, FUN_005b72c0, GetDMScriptRoot
 
 
 /* DWS-native: function LanPublicServerGetClientIDByIndex(aclientindex: Integer): Integer */
@@ -690,14 +579,9 @@ int __stdcall LanPublicServerGetClientIDByIndex(int aclientindex)
 }
 
 
-// ====================================================================== //
-// addr:      00685298
-// name:      LanPublicServerGetClientIndexByClientID
-// signature: DWS-native: function LanPublicServerGetClientIndexByClientID(aclientid: Integer): Integer
-// body_size: 54
-// callers (10): LanPublicServerGetClientCountryByClientID, LanPublicServerGetClientGamesPlayedByClientID, LanPublicServerGetClientGamesWinByClientID, LanPublicServerGetClientInfoByClientID, LanPublicServerGetClientInfoToParserByClientID, LanPublicServerGetClientLastGamePlayedByClientID, LanPublicServerGetClientNickByClientID, LanPublicServerGetClientPingtimeByClientID, ... +2 more
-// callees (3): FUN_005b354c, FUN_005b72c0, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerGetClientIndexByClientID  @00685298  body=54  c=10/3 ---
+//   callees: FUN_005b354c, FUN_005b72c0, GetDMScriptRoot
+//   callers: LanPublicServerGetClientCountryByClientID, LanPublicServerGetClientGamesPlayedByClientID, LanPublicServerGetClientGamesWinByClientID, LanPublicServerGetClientInfoByClientID, ... +6 more
 
 
 /* DWS-native: function LanPublicServerGetClientIndexByClientID(aclientid: Integer): Integer */
@@ -721,14 +605,8 @@ int __stdcall LanPublicServerGetClientIndexByClientID(int aclientid)
 }
 
 
-// ====================================================================== //
-// addr:      006852d0
-// name:      LanPublicServerGetClientIndexByClientNick
-// signature: DWS-native: function LanPublicServerGetClientIndexByClientNick(const anick: String): Integer
-// body_size: 54
-// callers (0): (none)
-// callees (3): FUN_005b357c, FUN_005b72c0, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerGetClientIndexByClientNick  @006852d0  body=54  c=0/3 ---
+//   callees: FUN_005b357c, FUN_005b72c0, GetDMScriptRoot
 
 
 /* DWS-native: function LanPublicServerGetClientIndexByClientNick(const anick: String): Integer */
@@ -752,14 +630,8 @@ int __stdcall LanPublicServerGetClientIndexByClientNick(char *anick)
 }
 
 
-// ====================================================================== //
-// addr:      00685018
-// name:      LanPublicServerGetClientInfoByClientID
-// signature: DWS-native: function LanPublicServerGetClientInfoByClientID(aclientid: Integer): String
-// body_size: 26
-// callers (0): (none)
-// callees (2): LanPublicServerGetClientIndexByClientID, LanPublicServerGetClientInfoByIndex
-// ====================================================================== //
+// --- LanPublicServerGetClientInfoByClientID  @00685018  body=26  c=0/2 ---
+//   callees: LanPublicServerGetClientIndexByClientID, LanPublicServerGetClientInfoByIndex
 
 
 /* DWS-native: function LanPublicServerGetClientInfoByClientID(aclientid: Integer): String */
@@ -776,14 +648,9 @@ char * __stdcall LanPublicServerGetClientInfoByClientID(int aclientid)
 }
 
 
-// ====================================================================== //
-// addr:      00684f98
-// name:      LanPublicServerGetClientInfoByIndex
-// signature: DWS-native: function LanPublicServerGetClientInfoByIndex(aclientindex: Integer): String
-// body_size: 117
-// callers (1): LanPublicServerGetClientInfoByClientID
-// callees (5): FUN_00405400, FUN_00405454, FUN_005b35f4, FUN_005b72c0, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerGetClientInfoByIndex  @00684f98  body=117  c=1/5 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_005b35f4, FUN_005b72c0, GetDMScriptRoot
+//   callers: LanPublicServerGetClientInfoByClientID
 
 
 /* DWS-native: function LanPublicServerGetClientInfoByIndex(aclientindex: Integer): String */
@@ -824,14 +691,8 @@ char * __stdcall LanPublicServerGetClientInfoByIndex(int aclientindex)
 }
 
 
-// ====================================================================== //
-// addr:      00684a9c
-// name:      LanPublicServerGetClientInfoToParserByClientID
-// signature: DWS-native: function LanPublicServerGetClientInfoToParserByClientID(aclientid: Integer; aphandle: Integer): Boolean
-// body_size: 26
-// callers (0): (none)
-// callees (2): LanPublicServerGetClientIndexByClientID, LanPublicServerGetClientInfoToParserByIndex
-// ====================================================================== //
+// --- LanPublicServerGetClientInfoToParserByClientID  @00684a9c  body=26  c=0/2 ---
+//   callees: LanPublicServerGetClientIndexByClientID, LanPublicServerGetClientInfoToParserByIndex
 
 
 /* DWS-native: function LanPublicServerGetClientInfoToParserByClientID(aclientid: Integer; aphandle:
@@ -849,14 +710,9 @@ bool __stdcall LanPublicServerGetClientInfoToParserByClientID(int aclientid,int 
 }
 
 
-// ====================================================================== //
-// addr:      006849f8
-// name:      LanPublicServerGetClientInfoToParserByIndex
-// signature: DWS-native: function LanPublicServerGetClientInfoToParserByIndex(aclientindex: Integer; aphandle: Integer): Boolean
-// body_size: 153
-// callers (1): LanPublicServerGetClientInfoToParserByClientID
-// callees (6): FUN_005b35f4, FUN_005b3704, FUN_005b72c0, FUN_0070643c, FUN_00895878, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerGetClientInfoToParserByIndex  @006849f8  body=153  c=1/6 ---
+//   callees: FUN_005b35f4, FUN_005b3704, FUN_005b72c0, FUN_0070643c, FUN_00895878, GetDMScriptRoot
+//   callers: LanPublicServerGetClientInfoToParserByClientID
 
 
 /* DWS-native: function LanPublicServerGetClientInfoToParserByIndex(aclientindex: Integer; aphandle:
@@ -909,14 +765,8 @@ bool __stdcall LanPublicServerGetClientInfoToParserByIndex(int aclientindex,int 
 }
 
 
-// ====================================================================== //
-// addr:      00684f7c
-// name:      LanPublicServerGetClientLastGamePlayedByClientID
-// signature: DWS-native: function LanPublicServerGetClientLastGamePlayedByClientID(aclientid: Integer): String
-// body_size: 26
-// callers (0): (none)
-// callees (2): LanPublicServerGetClientIndexByClientID, LanPublicServerGetClientLastGamePlayedByIndex
-// ====================================================================== //
+// --- LanPublicServerGetClientLastGamePlayedByClientID  @00684f7c  body=26  c=0/2 ---
+//   callees: LanPublicServerGetClientIndexByClientID, LanPublicServerGetClientLastGamePlayedByIndex
 
 
 /* DWS-native: function LanPublicServerGetClientLastGamePlayedByClientID(aclientid: Integer): String
@@ -934,14 +784,9 @@ char * __stdcall LanPublicServerGetClientLastGamePlayedByClientID(int aclientid)
 }
 
 
-// ====================================================================== //
-// addr:      00684ef8
-// name:      LanPublicServerGetClientLastGamePlayedByIndex
-// signature: DWS-native: function LanPublicServerGetClientLastGamePlayedByIndex(aclientindex: Integer): String
-// body_size: 120
-// callers (1): LanPublicServerGetClientLastGamePlayedByClientID
-// callees (5): FUN_00405400, FUN_0040fc6c, FUN_005b35f4, FUN_005b72c0, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerGetClientLastGamePlayedByIndex  @00684ef8  body=120  c=1/5 ---
+//   callees: FUN_00405400, FUN_0040fc6c, FUN_005b35f4, FUN_005b72c0, GetDMScriptRoot
+//   callers: LanPublicServerGetClientLastGamePlayedByClientID
 
 
 /* DWS-native: function LanPublicServerGetClientLastGamePlayedByIndex(aclientindex: Integer): String
@@ -983,14 +828,8 @@ char * __stdcall LanPublicServerGetClientLastGamePlayedByIndex(int aclientindex)
 }
 
 
-// ====================================================================== //
-// addr:      00684b38
-// name:      LanPublicServerGetClientNickByClientID
-// signature: DWS-native: function LanPublicServerGetClientNickByClientID(aclientid: Integer): String
-// body_size: 26
-// callers (0): (none)
-// callees (2): LanPublicServerGetClientIndexByClientID, LanPublicServerGetClientNickByIndex
-// ====================================================================== //
+// --- LanPublicServerGetClientNickByClientID  @00684b38  body=26  c=0/2 ---
+//   callees: LanPublicServerGetClientIndexByClientID, LanPublicServerGetClientNickByIndex
 
 
 /* DWS-native: function LanPublicServerGetClientNickByClientID(aclientid: Integer): String */
@@ -1007,14 +846,9 @@ char * __stdcall LanPublicServerGetClientNickByClientID(int aclientid)
 }
 
 
-// ====================================================================== //
-// addr:      00684ab8
-// name:      LanPublicServerGetClientNickByIndex
-// signature: DWS-native: function LanPublicServerGetClientNickByIndex(aclientindex: Integer): String
-// body_size: 117
-// callers (1): LanPublicServerGetClientNickByClientID
-// callees (5): FUN_00405400, FUN_00405454, FUN_005b35f4, FUN_005b72c0, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerGetClientNickByIndex  @00684ab8  body=117  c=1/5 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_005b35f4, FUN_005b72c0, GetDMScriptRoot
+//   callers: LanPublicServerGetClientNickByClientID
 
 
 /* DWS-native: function LanPublicServerGetClientNickByIndex(aclientindex: Integer): String */
@@ -1055,14 +889,8 @@ char * __stdcall LanPublicServerGetClientNickByIndex(int aclientindex)
 }
 
 
-// ====================================================================== //
-// addr:      006850c4
-// name:      LanPublicServerGetClientPingtimeByClientID
-// signature: DWS-native: function LanPublicServerGetClientPingtimeByClientID(aclientid: Integer): Integer
-// body_size: 22
-// callers (0): (none)
-// callees (2): LanPublicServerGetClientIndexByClientID, LanPublicServerGetClientPingtimeByIndex
-// ====================================================================== //
+// --- LanPublicServerGetClientPingtimeByClientID  @006850c4  body=22  c=0/2 ---
+//   callees: LanPublicServerGetClientIndexByClientID, LanPublicServerGetClientPingtimeByIndex
 
 
 /* DWS-native: function LanPublicServerGetClientPingtimeByClientID(aclientid: Integer): Integer */
@@ -1078,14 +906,9 @@ int __stdcall LanPublicServerGetClientPingtimeByClientID(int aclientid)
 }
 
 
-// ====================================================================== //
-// addr:      00685034
-// name:      LanPublicServerGetClientPingtimeByIndex
-// signature: DWS-native: function LanPublicServerGetClientPingtimeByIndex(aclientindex: Integer): Integer
-// body_size: 129
-// callers (1): LanPublicServerGetClientPingtimeByClientID
-// callees (4): FUN_004a6a5c, FUN_005b35f4, FUN_005b72c0, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerGetClientPingtimeByIndex  @00685034  body=129  c=1/4 ---
+//   callees: FUN_004a6a5c, FUN_005b35f4, FUN_005b72c0, GetDMScriptRoot
+//   callers: LanPublicServerGetClientPingtimeByClientID
 
 
 /* DWS-native: function LanPublicServerGetClientPingtimeByIndex(aclientindex: Integer): Integer */
@@ -1128,14 +951,8 @@ int __stdcall LanPublicServerGetClientPingtimeByIndex(int aclientindex)
 }
 
 
-// ====================================================================== //
-// addr:      00684ce8
-// name:      LanPublicServerGetClientScoreByClientID
-// signature: DWS-native: function LanPublicServerGetClientScoreByClientID(aclientid: Integer): Integer
-// body_size: 22
-// callers (0): (none)
-// callees (2): LanPublicServerGetClientIndexByClientID, LanPublicServerGetClientScoreByIndex
-// ====================================================================== //
+// --- LanPublicServerGetClientScoreByClientID  @00684ce8  body=22  c=0/2 ---
+//   callees: LanPublicServerGetClientIndexByClientID, LanPublicServerGetClientScoreByIndex
 
 
 /* DWS-native: function LanPublicServerGetClientScoreByClientID(aclientid: Integer): Integer */
@@ -1151,14 +968,9 @@ int __stdcall LanPublicServerGetClientScoreByClientID(int aclientid)
 }
 
 
-// ====================================================================== //
-// addr:      00684c6c
-// name:      LanPublicServerGetClientScoreByIndex
-// signature: DWS-native: function LanPublicServerGetClientScoreByIndex(aclientindex: Integer): Integer
-// body_size: 111
-// callers (1): LanPublicServerGetClientScoreByClientID
-// callees (3): FUN_005b35f4, FUN_005b72c0, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerGetClientScoreByIndex  @00684c6c  body=111  c=1/3 ---
+//   callees: FUN_005b35f4, FUN_005b72c0, GetDMScriptRoot
+//   callers: LanPublicServerGetClientScoreByClientID
 
 
 /* DWS-native: function LanPublicServerGetClientScoreByIndex(aclientindex: Integer): Integer */
@@ -1201,14 +1013,8 @@ int __stdcall LanPublicServerGetClientScoreByIndex(int aclientindex)
 }
 
 
-// ====================================================================== //
-// addr:      00686bb0
-// name:      LanPublicServerGetClientSocketHost
-// signature: DWS-native: function LanPublicServerGetClientSocketHost: string
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_005bb11c, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerGetClientSocketHost  @00686bb0  body=26  c=0/2 ---
+//   callees: FUN_005bb11c, GetDMScriptRoot
 
 
 /* DWS-native: function LanPublicServerGetClientSocketHost: string */
@@ -1226,14 +1032,8 @@ char * __stdcall LanPublicServerGetClientSocketHost(void)
 }
 
 
-// ====================================================================== //
-// addr:      00686be8
-// name:      LanPublicServerGetClientSocketPort
-// signature: DWS-native: function LanPublicServerGetClientSocketPort: integer
-// body_size: 20
-// callers (0): (none)
-// callees (2): FUN_005bb154, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerGetClientSocketPort  @00686be8  body=20  c=0/2 ---
+//   callees: FUN_005bb154, GetDMScriptRoot
 
 
 /* DWS-native: function LanPublicServerGetClientSocketPort: integer */
@@ -1250,14 +1050,8 @@ int __stdcall LanPublicServerGetClientSocketPort(void)
 }
 
 
-// ====================================================================== //
-// addr:      00684980
-// name:      LanPublicServerGetClientSpecByClientID
-// signature: DWS-native: function LanPublicServerGetClientSpecByClientID(aclientid: Integer): Boolean
-// body_size: 107
-// callers (0): (none)
-// callees (3): FUN_005b72c0, FUN_005bab04, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerGetClientSpecByClientID  @00684980  body=107  c=0/3 ---
+//   callees: FUN_005b72c0, FUN_005bab04, GetDMScriptRoot
 
 
 /* DWS-native: function LanPublicServerGetClientSpecByClientID(aclientid: Integer): Boolean */
@@ -1299,14 +1093,8 @@ bool __stdcall LanPublicServerGetClientSpecByClientID(int aclientid)
 }
 
 
-// ====================================================================== //
-// addr:      006848e8
-// name:      LanPublicServerGetClientSpecByIndex
-// signature: DWS-native: function LanPublicServerGetClientSpecByIndex(aclientindex: Integer): Boolean
-// body_size: 139
-// callers (0): (none)
-// callees (4): FUN_005b35f4, FUN_005b72c0, FUN_005bab04, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerGetClientSpecByIndex  @006848e8  body=139  c=0/4 ---
+//   callees: FUN_005b35f4, FUN_005b72c0, FUN_005bab04, GetDMScriptRoot
 
 
 /* DWS-native: function LanPublicServerGetClientSpecByIndex(aclientindex: Integer): Boolean */
@@ -1358,14 +1146,8 @@ bool __stdcall LanPublicServerGetClientSpecByIndex(int aclientindex)
 }
 
 
-// ====================================================================== //
-// addr:      00684da8
-// name:      LanPublicServerGetClientStatesByClientID
-// signature: DWS-native: procedure LanPublicServerGetClientStatesByClientID(aclientid: Integer; var online, session, master, played: boolean)
-// body_size: 38
-// callers (0): (none)
-// callees (2): LanPublicServerGetClientIndexByClientID, LanPublicServerGetClientStatesByIndex
-// ====================================================================== //
+// --- LanPublicServerGetClientStatesByClientID  @00684da8  body=38  c=0/2 ---
+//   callees: LanPublicServerGetClientIndexByClientID, LanPublicServerGetClientStatesByIndex
 
 
 /* DWS-native: procedure LanPublicServerGetClientStatesByClientID(aclientid: Integer; var online,
@@ -1384,14 +1166,9 @@ LanPublicServerGetClientStatesByClientID
 }
 
 
-// ====================================================================== //
-// addr:      00684d00
-// name:      LanPublicServerGetClientStatesByIndex
-// signature: DWS-native: procedure LanPublicServerGetClientStatesByIndex(aclientindex: Integer; var online, session, master, played: boolean)
-// body_size: 158
-// callers (1): LanPublicServerGetClientStatesByClientID
-// callees (3): FUN_005b35f4, FUN_005b72c0, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerGetClientStatesByIndex  @00684d00  body=158  c=1/3 ---
+//   callees: FUN_005b35f4, FUN_005b72c0, GetDMScriptRoot
+//   callers: LanPublicServerGetClientStatesByClientID
 
 
 /* DWS-native: procedure LanPublicServerGetClientStatesByIndex(aclientindex: Integer; var online,
@@ -1443,14 +1220,8 @@ LanPublicServerGetClientStatesByIndex
 }
 
 
-// ====================================================================== //
-// addr:      00684870
-// name:      LanPublicServerGetClientTeamByClientID
-// signature: DWS-native: function LanPublicServerGetClientTeamByClientID(aclientid: Integer): Integer
-// body_size: 109
-// callers (0): (none)
-// callees (3): FUN_005b72c0, FUN_005bab04, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerGetClientTeamByClientID  @00684870  body=109  c=0/3 ---
+//   callees: FUN_005b72c0, FUN_005bab04, GetDMScriptRoot
 
 
 /* DWS-native: function LanPublicServerGetClientTeamByClientID(aclientid: Integer): Integer */
@@ -1492,14 +1263,8 @@ int __stdcall LanPublicServerGetClientTeamByClientID(int aclientid)
 }
 
 
-// ====================================================================== //
-// addr:      006847d8
-// name:      LanPublicServerGetClientTeamByIndex
-// signature: DWS-native: function LanPublicServerGetClientTeamByIndex(aclientindex: Integer): Integer
-// body_size: 141
-// callers (0): (none)
-// callees (4): FUN_005b35f4, FUN_005b72c0, FUN_005bab04, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerGetClientTeamByIndex  @006847d8  body=141  c=0/4 ---
+//   callees: FUN_005b35f4, FUN_005b72c0, FUN_005bab04, GetDMScriptRoot
 
 
 /* DWS-native: function LanPublicServerGetClientTeamByIndex(aclientindex: Integer): Integer */
@@ -1551,14 +1316,8 @@ int __stdcall LanPublicServerGetClientTeamByIndex(int aclientindex)
 }
 
 
-// ====================================================================== //
-// addr:      00685240
-// name:      LanPublicServerGetClientsCount
-// signature: DWS-native: function LanPublicServerGetClientsCount: Integer
-// body_size: 43
-// callers (0): (none)
-// callees (3): FUN_005b362c, FUN_005b72c0, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerGetClientsCount  @00685240  body=43  c=0/3 ---
+//   callees: FUN_005b362c, FUN_005b72c0, GetDMScriptRoot
 
 
 /* DWS-native: function LanPublicServerGetClientsCount: Integer */
@@ -1580,14 +1339,8 @@ int __stdcall LanPublicServerGetClientsCount(void)
 }
 
 
-// ====================================================================== //
-// addr:      00684790
-// name:      LanPublicServerGetRegIDFrom
-// signature: DWS-native: function LanPublicServerGetRegIDFrom: Integer
-// body_size: 18
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerGetRegIDFrom  @00684790  body=18  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function LanPublicServerGetRegIDFrom: Integer */
@@ -1602,14 +1355,8 @@ int __stdcall LanPublicServerGetRegIDFrom(void)
 }
 
 
-// ====================================================================== //
-// addr:      006847a4
-// name:      LanPublicServerGetRegIDTo
-// signature: DWS-native: function LanPublicServerGetRegIDTo: Integer
-// body_size: 18
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerGetRegIDTo  @006847a4  body=18  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function LanPublicServerGetRegIDTo: Integer */
@@ -1624,14 +1371,8 @@ int __stdcall LanPublicServerGetRegIDTo(void)
 }
 
 
-// ====================================================================== //
-// addr:      006847b8
-// name:      LanPublicServerGetRegMessage
-// signature: DWS-native: function LanPublicServerGetRegMessage: String
-// body_size: 32
-// callers (0): (none)
-// callees (2): FUN_00405454, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerGetRegMessage  @006847b8  body=32  c=0/2 ---
+//   callees: FUN_00405454, GetDMScriptRoot
 
 
 /* DWS-native: function LanPublicServerGetRegMessage: String */
@@ -1650,14 +1391,9 @@ char * __stdcall LanPublicServerGetRegMessage(void)
 }
 
 
-// ====================================================================== //
-// addr:      00685308
-// name:      LanPublicServerGetSessionIndexByClientID
-// signature: DWS-native: function LanPublicServerGetSessionIndexByClientID(aclientid: Integer): Integer
-// body_size: 54
-// callers (1): LanPublicServerGetSessionInfoToParserByClientID
-// callees (3): FUN_005b35b8, FUN_005b72c0, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerGetSessionIndexByClientID  @00685308  body=54  c=1/3 ---
+//   callees: FUN_005b35b8, FUN_005b72c0, GetDMScriptRoot
+//   callers: LanPublicServerGetSessionInfoToParserByClientID
 
 
 /* DWS-native: function LanPublicServerGetSessionIndexByClientID(aclientid: Integer): Integer */
@@ -1681,14 +1417,8 @@ int __stdcall LanPublicServerGetSessionIndexByClientID(int aclientid)
 }
 
 
-// ====================================================================== //
-// addr:      00685180
-// name:      LanPublicServerGetSessionInfoToParserByClientID
-// signature: DWS-native: function LanPublicServerGetSessionInfoToParserByClientID(aclientid: Integer; aphandle: Integer): Boolean
-// body_size: 26
-// callers (0): (none)
-// callees (2): LanPublicServerGetSessionIndexByClientID, LanPublicServerGetSessionInfoToParserByIndex
-// ====================================================================== //
+// --- LanPublicServerGetSessionInfoToParserByClientID  @00685180  body=26  c=0/2 ---
+//   callees: LanPublicServerGetSessionIndexByClientID, LanPublicServerGetSessionInfoToParserByIndex
 
 
 /* DWS-native: function LanPublicServerGetSessionInfoToParserByClientID(aclientid: Integer;
@@ -1706,14 +1436,9 @@ bool __stdcall LanPublicServerGetSessionInfoToParserByClientID(int aclientid,int
 }
 
 
-// ====================================================================== //
-// addr:      006850dc
-// name:      LanPublicServerGetSessionInfoToParserByIndex
-// signature: DWS-native: function LanPublicServerGetSessionInfoToParserByIndex(asessionindex: Integer; aphandle: Integer): Boolean
-// body_size: 153
-// callers (1): LanPublicServerGetSessionInfoToParserByClientID
-// callees (6): FUN_005b3634, FUN_005b39c4, FUN_005b72c0, FUN_0070643c, FUN_00895878, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerGetSessionInfoToParserByIndex  @006850dc  body=153  c=1/6 ---
+//   callees: FUN_005b3634, FUN_005b39c4, FUN_005b72c0, FUN_0070643c, FUN_00895878, GetDMScriptRoot
+//   callers: LanPublicServerGetSessionInfoToParserByClientID
 
 
 /* DWS-native: function LanPublicServerGetSessionInfoToParserByIndex(asessionindex: Integer;
@@ -1766,14 +1491,8 @@ bool __stdcall LanPublicServerGetSessionInfoToParserByIndex(int asessionindex,in
 }
 
 
-// ====================================================================== //
-// addr:      00686b28
-// name:      LanPublicServerGetSessions
-// signature: DWS-native: procedure LanPublicServerGetSessions()
-// body_size: 17
-// callers (0): (none)
-// callees (2): FUN_005b7134, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerGetSessions  @00686b28  body=17  c=0/2 ---
+//   callees: FUN_005b7134, GetDMScriptRoot
 
 
 /* DWS-native: procedure LanPublicServerGetSessions() */
@@ -1789,14 +1508,8 @@ void __stdcall LanPublicServerGetSessions(void)
 }
 
 
-// ====================================================================== //
-// addr:      0068526c
-// name:      LanPublicServerGetSessionsCount
-// signature: DWS-native: function LanPublicServerGetSessionsCount: Integer
-// body_size: 43
-// callers (0): (none)
-// callees (3): FUN_005b36b4, FUN_005b72c0, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerGetSessionsCount  @0068526c  body=43  c=0/3 ---
+//   callees: FUN_005b36b4, FUN_005b72c0, GetDMScriptRoot
 
 
 /* DWS-native: function LanPublicServerGetSessionsCount: Integer */
@@ -1818,14 +1531,8 @@ int __stdcall LanPublicServerGetSessionsCount(void)
 }
 
 
-// ====================================================================== //
-// addr:      00686828
-// name:      LanPublicServerInsertChats
-// signature: DWS-native: procedure LanPublicServerInsertChats(recid, stat: integer; mess: string)
-// body_size: 73
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_004058b0, FUN_005b67cc, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerInsertChats  @00686828  body=73  c=0/4 ---
+//   callees: FUN_00405400, FUN_004058b0, FUN_005b67cc, GetDMScriptRoot
 
 
 /* DWS-native: procedure LanPublicServerInsertChats(recid, stat: integer; mess: string) */
@@ -1859,14 +1566,8 @@ void __stdcall LanPublicServerInsertChats(int recid,int stat,char *mess)
 }
 
 
-// ====================================================================== //
-// addr:      006868e0
-// name:      LanPublicServerInsertClans
-// signature: DWS-native: procedure LanPublicServerInsertClans(clname: string; status: integer)
-// body_size: 69
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_004058b0, FUN_005b6a34, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerInsertClans  @006868e0  body=69  c=0/4 ---
+//   callees: FUN_00405400, FUN_004058b0, FUN_005b6a34, GetDMScriptRoot
 
 
 /* DWS-native: procedure LanPublicServerInsertClans(clname: string; status: integer) */
@@ -1898,14 +1599,8 @@ void __stdcall LanPublicServerInsertClans(char *clname,int status)
 }
 
 
-// ====================================================================== //
-// addr:      006869c8
-// name:      LanPublicServerInsertMembers
-// signature: DWS-native: procedure LanPublicServerInsertMembers(clanid, userid: integer)
-// body_size: 29
-// callers (0): (none)
-// callees (2): FUN_005b6cd0, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerInsertMembers  @006869c8  body=29  c=0/2 ---
+//   callees: FUN_005b6cd0, GetDMScriptRoot
 
 
 /* DWS-native: procedure LanPublicServerInsertMembers(clanid, userid: integer) */
@@ -1921,14 +1616,8 @@ void __stdcall LanPublicServerInsertMembers(int clanid,int userid)
 }
 
 
-// ====================================================================== //
-// addr:      00686b74
-// name:      LanPublicServerIsReconnection
-// signature: DWS-native: function LanPublicServerIsReconnection(): boolean
-// body_size: 18
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerIsReconnection  @00686b74  body=18  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function LanPublicServerIsReconnection(): boolean */
@@ -1943,14 +1632,8 @@ bool __stdcall LanPublicServerIsReconnection(void)
 }
 
 
-// ====================================================================== //
-// addr:      00684464
-// name:      LanPublicServerLeave
-// signature: DWS-native: procedure LanPublicServerLeave
-// body_size: 17
-// callers (0): (none)
-// callees (2): FUN_005b5e20, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerLeave  @00684464  body=17  c=0/2 ---
+//   callees: FUN_005b5e20, GetDMScriptRoot
 
 
 /* DWS-native: procedure LanPublicServerLeave */
@@ -1966,14 +1649,8 @@ void __stdcall LanPublicServerLeave(void)
 }
 
 
-// ====================================================================== //
-// addr:      006844ec
-// name:      LanPublicServerLogin
-// signature: DWS-native: procedure LanPublicServerLogin
-// body_size: 17
-// callers (0): (none)
-// callees (2): FUN_005baf0c, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerLogin  @006844ec  body=17  c=0/2 ---
+//   callees: FUN_005baf0c, GetDMScriptRoot
 
 
 /* DWS-native: procedure LanPublicServerLogin */
@@ -1989,14 +1666,8 @@ void __stdcall LanPublicServerLogin(void)
 }
 
 
-// ====================================================================== //
-// addr:      00686b88
-// name:      LanPublicServerPingLock
-// signature: DWS-native: procedure LanPublicServerPingLock()
-// body_size: 17
-// callers (0): (none)
-// callees (2): FUN_005b71a0, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerPingLock  @00686b88  body=17  c=0/2 ---
+//   callees: FUN_005b71a0, GetDMScriptRoot
 
 
 /* DWS-native: procedure LanPublicServerPingLock() */
@@ -2012,14 +1683,8 @@ void __stdcall LanPublicServerPingLock(void)
 }
 
 
-// ====================================================================== //
-// addr:      00686b9c
-// name:      LanPublicServerPingUnlock
-// signature: DWS-native: procedure LanPublicServerPingUnlock()
-// body_size: 17
-// callers (0): (none)
-// callees (2): FUN_005b720c, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerPingUnlock  @00686b9c  body=17  c=0/2 ---
+//   callees: FUN_005b720c, GetDMScriptRoot
 
 
 /* DWS-native: procedure LanPublicServerPingUnlock() */
@@ -2035,14 +1700,8 @@ void __stdcall LanPublicServerPingUnlock(void)
 }
 
 
-// ====================================================================== //
-// addr:      006851b0
-// name:      LanPublicServerProfCountry
-// signature: DWS-native: function LanPublicServerProfCountry: String
-// body_size: 32
-// callers (0): (none)
-// callees (2): FUN_00405454, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerProfCountry  @006851b0  body=32  c=0/2 ---
+//   callees: FUN_00405454, GetDMScriptRoot
 
 
 /* DWS-native: function LanPublicServerProfCountry: String */
@@ -2061,14 +1720,8 @@ char * __stdcall LanPublicServerProfCountry(void)
 }
 
 
-// ====================================================================== //
-// addr:      006851d0
-// name:      LanPublicServerProfGamesPlayed
-// signature: DWS-native: function LanPublicServerProfGamesPlayed: Integer
-// body_size: 18
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerProfGamesPlayed  @006851d0  body=18  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function LanPublicServerProfGamesPlayed: Integer */
@@ -2083,14 +1736,8 @@ int __stdcall LanPublicServerProfGamesPlayed(void)
 }
 
 
-// ====================================================================== //
-// addr:      006851e4
-// name:      LanPublicServerProfGamesWin
-// signature: DWS-native: function LanPublicServerProfGamesWin: Integer
-// body_size: 18
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerProfGamesWin  @006851e4  body=18  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function LanPublicServerProfGamesWin: Integer */
@@ -2105,14 +1752,8 @@ int __stdcall LanPublicServerProfGamesWin(void)
 }
 
 
-// ====================================================================== //
-// addr:      00685220
-// name:      LanPublicServerProfInfo
-// signature: DWS-native: function LanPublicServerProfInfo: String
-// body_size: 32
-// callers (0): (none)
-// callees (2): FUN_00405454, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerProfInfo  @00685220  body=32  c=0/2 ---
+//   callees: FUN_00405454, GetDMScriptRoot
 
 
 /* DWS-native: function LanPublicServerProfInfo: String */
@@ -2131,14 +1772,8 @@ char * __stdcall LanPublicServerProfInfo(void)
 }
 
 
-// ====================================================================== //
-// addr:      006851f8
-// name:      LanPublicServerProfLastGameTime
-// signature: DWS-native: function LanPublicServerProfLastGameTime: String
-// body_size: 38
-// callers (0): (none)
-// callees (2): FUN_0040fc6c, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerProfLastGameTime  @006851f8  body=38  c=0/2 ---
+//   callees: FUN_0040fc6c, GetDMScriptRoot
 
 
 /* DWS-native: function LanPublicServerProfLastGameTime: String */
@@ -2160,14 +1795,8 @@ char * __stdcall LanPublicServerProfLastGameTime(void)
 }
 
 
-// ====================================================================== //
-// addr:      0068519c
-// name:      LanPublicServerProfScore
-// signature: DWS-native: function LanPublicServerProfScore: Integer
-// body_size: 18
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerProfScore  @0068519c  body=18  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function LanPublicServerProfScore: Integer */
@@ -2182,14 +1811,8 @@ int __stdcall LanPublicServerProfScore(void)
 }
 
 
-// ====================================================================== //
-// addr:      00686b3c
-// name:      LanPublicServerReconnection
-// signature: DWS-native: procedure LanPublicServerReconnection(masterid: integer)
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_005b5ce0, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerReconnection  @00686b3c  body=26  c=0/2 ---
+//   callees: FUN_005b5ce0, GetDMScriptRoot
 
 
 /* DWS-native: procedure LanPublicServerReconnection(masterid: integer) */
@@ -2205,14 +1828,8 @@ void __stdcall LanPublicServerReconnection(int masterid)
 }
 
 
-// ====================================================================== //
-// addr:      00686b58
-// name:      LanPublicServerReconnectionBySID
-// signature: DWS-native: procedure LanPublicServerReconnectionBySID(sid: integer)
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_005b5d4c, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerReconnectionBySID  @00686b58  body=26  c=0/2 ---
+//   callees: FUN_005b5d4c, GetDMScriptRoot
 
 
 /* DWS-native: procedure LanPublicServerReconnectionBySID(sid: integer) */
@@ -2228,14 +1845,8 @@ void __stdcall LanPublicServerReconnectionBySID(int sid)
 }
 
 
-// ====================================================================== //
-// addr:      00684500
-// name:      LanPublicServerRegister
-// signature: DWS-native: procedure LanPublicServerRegister
-// body_size: 17
-// callers (0): (none)
-// callees (2): FUN_005bafc8, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerRegister  @00684500  body=17  c=0/2 ---
+//   callees: FUN_005bafc8, GetDMScriptRoot
 
 
 /* DWS-native: procedure LanPublicServerRegister */
@@ -2251,14 +1862,8 @@ void __stdcall LanPublicServerRegister(void)
 }
 
 
-// ====================================================================== //
-// addr:      00686a08
-// name:      LanPublicServerSelectAdmins
-// signature: DWS-native: procedure LanPublicServerSelectAdmins()
-// body_size: 17
-// callers (0): (none)
-// callees (2): FUN_005b6de0, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerSelectAdmins  @00686a08  body=17  c=0/2 ---
+//   callees: FUN_005b6de0, GetDMScriptRoot
 
 
 /* DWS-native: procedure LanPublicServerSelectAdmins() */
@@ -2274,14 +1879,8 @@ void __stdcall LanPublicServerSelectAdmins(void)
 }
 
 
-// ====================================================================== //
-// addr:      00686800
-// name:      LanPublicServerSelectChats
-// signature: DWS-native: procedure LanPublicServerSelectChats(friend, limit, offset, stat: integer)
-// body_size: 37
-// callers (0): (none)
-// callees (2): FUN_005b672c, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerSelectChats  @00686800  body=37  c=0/2 ---
+//   callees: FUN_005b672c, GetDMScriptRoot
 
 
 /* DWS-native: procedure LanPublicServerSelectChats(friend, limit, offset, stat: integer) */
@@ -2297,14 +1896,8 @@ void __stdcall LanPublicServerSelectChats(int friend,int limit,int offset,int st
 }
 
 
-// ====================================================================== //
-// addr:      006868b8
-// name:      LanPublicServerSelectClans
-// signature: DWS-native: procedure LanPublicServerSelectClans(id, limit, offset, order: integer)
-// body_size: 37
-// callers (0): (none)
-// callees (2): FUN_005b6994, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerSelectClans  @006868b8  body=37  c=0/2 ---
+//   callees: FUN_005b6994, GetDMScriptRoot
 
 
 /* DWS-native: procedure LanPublicServerSelectClans(id, limit, offset, order: integer) */
@@ -2320,14 +1913,8 @@ void __stdcall LanPublicServerSelectClans(int id,int limit,int offset,int order)
 }
 
 
-// ====================================================================== //
-// addr:      006867a4
-// name:      LanPublicServerSelectFriends
-// signature: DWS-native: procedure LanPublicServerSelectFriends(limit, offset: integer)
-// body_size: 29
-// callers (0): (none)
-// callees (2): FUN_005b65a4, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerSelectFriends  @006867a4  body=29  c=0/2 ---
+//   callees: FUN_005b65a4, GetDMScriptRoot
 
 
 /* DWS-native: procedure LanPublicServerSelectFriends(limit, offset: integer) */
@@ -2343,14 +1930,8 @@ void __stdcall LanPublicServerSelectFriends(int limit,int offset)
 }
 
 
-// ====================================================================== //
-// addr:      006869a0
-// name:      LanPublicServerSelectMembers
-// signature: DWS-native: procedure LanPublicServerSelectMembers(userid, clanid, limit, offset: integer)
-// body_size: 37
-// callers (0): (none)
-// callees (2): FUN_005b6c30, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerSelectMembers  @006869a0  body=37  c=0/2 ---
+//   callees: FUN_005b6c30, GetDMScriptRoot
 
 
 /* DWS-native: procedure LanPublicServerSelectMembers(userid, clanid, limit, offset: integer) */
@@ -2366,14 +1947,8 @@ void __stdcall LanPublicServerSelectMembers(int userid,int clanid,int limit,int 
 }
 
 
-// ====================================================================== //
-// addr:      00686a78
-// name:      LanPublicServerSelectStats
-// signature: DWS-native: procedure LanPublicServerSelectStats()
-// body_size: 17
-// callers (0): (none)
-// callees (2): FUN_005b6fd4, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerSelectStats  @00686a78  body=17  c=0/2 ---
+//   callees: FUN_005b6fd4, GetDMScriptRoot
 
 
 /* DWS-native: procedure LanPublicServerSelectStats() */
@@ -2389,14 +1964,8 @@ void __stdcall LanPublicServerSelectStats(void)
 }
 
 
-// ====================================================================== //
-// addr:      006846bc
-// name:      LanPublicServerSendMessage
-// signature: DWS-native: procedure LanPublicServerSendMessage(idprivate: Integer; const smsg: String)
-// body_size: 29
-// callers (0): (none)
-// callees (2): FUN_005b6070, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerSendMessage  @006846bc  body=29  c=0/2 ---
+//   callees: FUN_005b6070, GetDMScriptRoot
 
 
 /* DWS-native: procedure LanPublicServerSendMessage(idprivate: Integer; const smsg: String) */
@@ -2412,14 +1981,8 @@ void __stdcall LanPublicServerSendMessage(int idprivate,char *smsg)
 }
 
 
-// ====================================================================== //
-// addr:      006846dc
-// name:      LanPublicServerSendSessionMessage
-// signature: DWS-native: procedure LanPublicServerSendSessionMessage(idprivate: Integer; const smsg: String)
-// body_size: 29
-// callers (0): (none)
-// callees (2): FUN_005b6114, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerSendSessionMessage  @006846dc  body=29  c=0/2 ---
+//   callees: FUN_005b6114, GetDMScriptRoot
 
 
 /* DWS-native: procedure LanPublicServerSendSessionMessage(idprivate: Integer; const smsg: String)
@@ -2436,14 +1999,8 @@ void __stdcall LanPublicServerSendSessionMessage(int idprivate,char *smsg)
 }
 
 
-// ====================================================================== //
-// addr:      006846fc
-// name:      LanPublicServerSendSessionParser
-// signature: DWS-native: procedure LanPublicServerSendSessionParser(idprivate, idparser, parserhandle: Integer)
-// body_size: 51
-// callers (0): (none)
-// callees (3): FUN_005b61b8, FUN_0070643c, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerSendSessionParser  @006846fc  body=51  c=0/3 ---
+//   callees: FUN_005b61b8, FUN_0070643c, GetDMScriptRoot
 
 
 /* DWS-native: procedure LanPublicServerSendSessionParser(idprivate, idparser, parserhandle:
@@ -2465,14 +2022,8 @@ void __stdcall LanPublicServerSendSessionParser(int idprivate,int idparser,int p
 }
 
 
-// ====================================================================== //
-// addr:      006845e8
-// name:      LanPublicServerSessionsToParser
-// signature: DWS-native: procedure LanPublicServerSessionsToParser(iparser: Integer)
-// body_size: 190
-// callers (0): (none)
-// callees (8): FUN_005b3634, FUN_005b36b4, FUN_005b39c4, FUN_005b72c0, FUN_0070643c, FUN_00895430, FUN_00895878, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerSessionsToParser  @006845e8  body=190  c=0/8 ---
+//   callees: FUN_005b3634, FUN_005b36b4, FUN_005b39c4, FUN_005b72c0, FUN_0070643c, FUN_00895430, FUN_00895878, GetDMScriptRoot
 
 
 /* DWS-native: procedure LanPublicServerSessionsToParser(iparser: Integer) */
@@ -2532,14 +2083,8 @@ void __stdcall LanPublicServerSessionsToParser(int iparser)
 }
 
 
-// ====================================================================== //
-// addr:      00686bcc
-// name:      LanPublicServerSetClientSocketHost
-// signature: DWS-native: procedure LanPublicServerSetClientSocketHost(const val: string)
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_005bb144, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerSetClientSocketHost  @00686bcc  body=26  c=0/2 ---
+//   callees: FUN_005bb144, GetDMScriptRoot
 
 
 /* DWS-native: procedure LanPublicServerSetClientSocketHost(const val: string) */
@@ -2555,14 +2100,8 @@ void __stdcall LanPublicServerSetClientSocketHost(char *val)
 }
 
 
-// ====================================================================== //
-// addr:      00686bfc
-// name:      LanPublicServerSetClientSocketPort
-// signature: DWS-native: procedure LanPublicServerSetClientSocketPort(val: integer)
-// body_size: 27
-// callers (0): (none)
-// callees (2): FUN_005bb164, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerSetClientSocketPort  @00686bfc  body=27  c=0/2 ---
+//   callees: FUN_005bb164, GetDMScriptRoot
 
 
 /* DWS-native: procedure LanPublicServerSetClientSocketPort(val: integer) */
@@ -2578,14 +2117,8 @@ void __stdcall LanPublicServerSetClientSocketPort(int val)
 }
 
 
-// ====================================================================== //
-// addr:      00686a1c
-// name:      LanPublicServerUpdateAdmins
-// signature: DWS-native: procedure LanPublicServerUpdateAdmins(userid, status: integer)
-// body_size: 29
-// callers (0): (none)
-// callees (2): FUN_005b6e4c, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerUpdateAdmins  @00686a1c  body=29  c=0/2 ---
+//   callees: FUN_005b6e4c, GetDMScriptRoot
 
 
 /* DWS-native: procedure LanPublicServerUpdateAdmins(userid, status: integer) */
@@ -2601,14 +2134,8 @@ void __stdcall LanPublicServerUpdateAdmins(int userid,int status)
 }
 
 
-// ====================================================================== //
-// addr:      0068687c
-// name:      LanPublicServerUpdateChats
-// signature: DWS-native: procedure LanPublicServerUpdateChats(id, stat: integer)
-// body_size: 29
-// callers (0): (none)
-// callees (2): FUN_005b6894, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerUpdateChats  @0068687c  body=29  c=0/2 ---
+//   callees: FUN_005b6894, GetDMScriptRoot
 
 
 /* DWS-native: procedure LanPublicServerUpdateChats(id, stat: integer) */
@@ -2624,14 +2151,8 @@ void __stdcall LanPublicServerUpdateChats(int id,int stat)
 }
 
 
-// ====================================================================== //
-// addr:      00686930
-// name:      LanPublicServerUpdateClans
-// signature: DWS-native: procedure LanPublicServerUpdateClans(id, status: integer; clname: string)
-// body_size: 73
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_004058b0, FUN_005b6af0, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerUpdateClans  @00686930  body=73  c=0/4 ---
+//   callees: FUN_00405400, FUN_004058b0, FUN_005b6af0, GetDMScriptRoot
 
 
 /* DWS-native: procedure LanPublicServerUpdateClans(id, status: integer; clname: string) */
@@ -2665,14 +2186,8 @@ void __stdcall LanPublicServerUpdateClans(int id,int status,char *clname)
 }
 
 
-// ====================================================================== //
-// addr:      00684730
-// name:      LanPublicServerUpdateClientInfo
-// signature: DWS-native: procedure LanPublicServerUpdateClientInfo(idclient: Integer)
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_005b6448, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerUpdateClientInfo  @00684730  body=26  c=0/2 ---
+//   callees: FUN_005b6448, GetDMScriptRoot
 
 
 /* DWS-native: procedure LanPublicServerUpdateClientInfo(idclient: Integer) */
@@ -2688,14 +2203,8 @@ void __stdcall LanPublicServerUpdateClientInfo(int idclient)
 }
 
 
-// ====================================================================== //
-// addr:      006867c4
-// name:      LanPublicServerUpdateFriends
-// signature: DWS-native: procedure LanPublicServerUpdateFriends(friend, status: integer)
-// body_size: 29
-// callers (0): (none)
-// callees (2): FUN_005b662c, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerUpdateFriends  @006867c4  body=29  c=0/2 ---
+//   callees: FUN_005b662c, GetDMScriptRoot
 
 
 /* DWS-native: procedure LanPublicServerUpdateFriends(friend, status: integer) */
@@ -2711,14 +2220,8 @@ void __stdcall LanPublicServerUpdateFriends(int friend,int status)
 }
 
 
-// ====================================================================== //
-// addr:      0068477c
-// name:      LanPublicServerUpdateInfo
-// signature: DWS-native: procedure LanPublicServerUpdateInfo
-// body_size: 17
-// callers (0): (none)
-// callees (2): FUN_005b63d4, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerUpdateInfo  @0068477c  body=17  c=0/2 ---
+//   callees: FUN_005b63d4, GetDMScriptRoot
 
 
 /* DWS-native: procedure LanPublicServerUpdateInfo */
@@ -2734,14 +2237,8 @@ void __stdcall LanPublicServerUpdateInfo(void)
 }
 
 
-// ====================================================================== //
-// addr:      0068474c
-// name:      LanPublicServerUpdateMySessionInfo
-// signature: DWS-native: procedure LanPublicServerUpdateMySessionInfo
-// body_size: 17
-// callers (0): (none)
-// callees (2): FUN_005b64c0, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerUpdateMySessionInfo  @0068474c  body=17  c=0/2 ---
+//   callees: FUN_005b64c0, GetDMScriptRoot
 
 
 /* DWS-native: procedure LanPublicServerUpdateMySessionInfo */
@@ -2757,14 +2254,8 @@ void __stdcall LanPublicServerUpdateMySessionInfo(void)
 }
 
 
-// ====================================================================== //
-// addr:      00686a8c
-// name:      LanPublicServerUpdateStats
-// signature: DWS-native: procedure LanPublicServerUpdateStats()
-// body_size: 120
-// callers (0): (none)
-// callees (6): FUN_005b7040, FUN_00895594, FUN_008959b0, FUN_008959f8, FUN_00895d5c, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerUpdateStats  @00686a8c  body=120  c=0/6 ---
+//   callees: FUN_005b7040, FUN_00895594, FUN_008959b0, FUN_008959f8, FUN_00895d5c, GetDMScriptRoot
 
 
 /* DWS-native: procedure LanPublicServerUpdateStats() */
@@ -2802,14 +2293,8 @@ void __stdcall LanPublicServerUpdateStats(void)
 }
 
 
-// ====================================================================== //
-// addr:      00684760
-// name:      LanPublicServerUpdateTopUsers
-// signature: DWS-native: procedure LanPublicServerUpdateTopUsers(acount: Integer)
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_005b652c, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerUpdateTopUsers  @00684760  body=26  c=0/2 ---
+//   callees: FUN_005b652c, GetDMScriptRoot
 
 
 /* DWS-native: procedure LanPublicServerUpdateTopUsers(acount: Integer) */
@@ -2825,14 +2310,8 @@ void __stdcall LanPublicServerUpdateTopUsers(int acount)
 }
 
 
-// ====================================================================== //
-// addr:      006844a0
-// name:      LanPublicServerUserExist
-// signature: DWS-native: procedure LanPublicServerUserExist(const semail: String)
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_005b5f80, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerUserExist  @006844a0  body=26  c=0/2 ---
+//   callees: FUN_005b5f80, GetDMScriptRoot
 
 
 /* DWS-native: procedure LanPublicServerUserExist(const semail: String) */
@@ -2848,14 +2327,8 @@ void __stdcall LanPublicServerUserExist(char *semail)
 }
 
 
-// ====================================================================== //
-// addr:      0068448c
-// name:      LanPublicServerWrongCloseSession
-// signature: DWS-native: procedure LanPublicServerWrongCloseSession
-// body_size: 17
-// callers (0): (none)
-// callees (2): FUN_005b5f08, GetDMScriptRoot
-// ====================================================================== //
+// --- LanPublicServerWrongCloseSession  @0068448c  body=17  c=0/2 ---
+//   callees: FUN_005b5f08, GetDMScriptRoot
 
 
 /* DWS-native: procedure LanPublicServerWrongCloseSession */

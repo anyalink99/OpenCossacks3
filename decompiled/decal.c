@@ -4,45 +4,39 @@
 // =============================================================== //
 //
 // Table of contents:
-//   DecalManagerClear                                            @ 006b464c  body=19, callers=0
-//   DecalManagerGetDecalCount                                    @ 006b4638  body=19, callers=0
-//   DecalManagerGetDecalHandleByIndex                            @ 006b461c  body=28, callers=0
-//   DecalManagerGetDecalHandleByName                             @ 006b455c  body=71, callers=0
-//   DecalManagerGetDecalHandleByNameExt                          @ 006b45b4  body=87, callers=0
-//   DecalManagerGetDecalIndexByHandle                            @ 006b4524  body=53, callers=0
-//   DecalManagerGetDecalMaxDist                                  @ 006b63d8  body=28, callers=0
-//   DecalManagerSetDecalMaxDist                                  @ 006b63f4  body=28, callers=0
-//   DecalSetManagerBuildConnections                              @ 006b3e48  body=168, callers=0
-//   DecalSetManagerBuildConnections64                            @ 006b3efc  body=183, callers=0
-//   DoDecalPositionChangedByHandle                               @ 006b44e0  body=35, callers=0
-//   DoDecalSeasonChangedByHandle                                 @ 006b4504  body=29, callers=0
-//   GetDecalDataByHandle                                         @ 006b406c  body=238, callers=0
-//   GetDecalMaterialNameByHandle                                 @ 006b1cd4  body=55, callers=0
-//   GetDecalNameByHandle                                         @ 006b42c4  body=55, callers=0
-//   GetDecalParentHndByHandle                                    @ 006b4468  body=31, callers=0
-//   GetDecalPositionByHandle                                     @ 006b435c  body=45, callers=0
-//   GetDecalTexFlipVerticalByHandle                              @ 006b4420  body=34, callers=0
-//   GetDecalTexRollAngleByHandle                                 @ 006b43d0  body=45, callers=0
-//   GetDecalVisibleByHandle                                      @ 006b6398  body=31, callers=0
-//   IsDecalInCircle                                              @ 006b1c48  body=63, callers=0
-//   SetDecalDataByHandle                                         @ 006b415c  body=344, callers=0
-//   SetDecalNameByHandle                                         @ 006b42fc  body=81, callers=0
-//   SetDecalParentHndByHandle                                    @ 006b4488  body=88, callers=0
-//   SetDecalPositionByHandle                                     @ 006b438c  body=65, callers=0
-//   SetDecalTexFlipVerticalByHandle                              @ 006b4444  body=33, callers=0
-//   SetDecalTexRollAngleByHandle                                 @ 006b4400  body=32, callers=0
-//   SetDecalVisibleByHandle                                      @ 006b63b8  body=32, callers=0
+//   DecalManagerClear                                            @ 006b464c  body=19, c=0/3
+//   DecalManagerGetDecalCount                                    @ 006b4638  body=19, c=0/3
+//   DecalManagerGetDecalHandleByIndex                            @ 006b461c  body=28, c=0/3
+//   DecalManagerGetDecalHandleByName                             @ 006b455c  body=71, c=0/5
+//   DecalManagerGetDecalHandleByNameExt                          @ 006b45b4  body=87, c=0/5
+//   DecalManagerGetDecalIndexByHandle                            @ 006b4524  body=53, c=0/4
+//   DecalManagerGetDecalMaxDist                                  @ 006b63d8  body=28, c=0/3
+//   DecalManagerSetDecalMaxDist                                  @ 006b63f4  body=28, c=0/3
+//   DecalSetManagerBuildConnections                              @ 006b3e48  body=168, c=0/6
+//   DecalSetManagerBuildConnections64                            @ 006b3efc  body=183, c=0/7
+//   DoDecalPositionChangedByHandle                               @ 006b44e0  body=35, c=0/2
+//   DoDecalSeasonChangedByHandle                                 @ 006b4504  body=29, c=0/3
+//   GetDecalDataByHandle                                         @ 006b406c  body=238, c=0/4
+//   GetDecalMaterialNameByHandle                                 @ 006b1cd4  body=55, c=0/4
+//   GetDecalNameByHandle                                         @ 006b42c4  body=55, c=0/4
+//   GetDecalParentHndByHandle                                    @ 006b4468  body=31, c=0/2
+//   GetDecalPositionByHandle                                     @ 006b435c  body=45, c=0/2
+//   GetDecalTexFlipVerticalByHandle                              @ 006b4420  body=34, c=0/2
+//   GetDecalTexRollAngleByHandle                                 @ 006b43d0  body=45, c=0/3
+//   GetDecalVisibleByHandle                                      @ 006b6398  body=31, c=0/2
+//   IsDecalInCircle                                              @ 006b1c48  body=63, c=0/3
+//   SetDecalDataByHandle                                         @ 006b415c  body=344, c=0/13
+//   SetDecalNameByHandle                                         @ 006b42fc  body=81, c=0/5
+//   SetDecalParentHndByHandle                                    @ 006b4488  body=88, c=0/3
+//   SetDecalPositionByHandle                                     @ 006b438c  body=65, c=0/4
+//   SetDecalTexFlipVerticalByHandle                              @ 006b4444  body=33, c=0/2
+//   SetDecalTexRollAngleByHandle                                 @ 006b4400  body=32, c=0/3
+//   SetDecalVisibleByHandle                                      @ 006b63b8  body=32, c=0/2
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      006b464c
-// name:      DecalManagerClear
-// signature: DWS-native: procedure DecalManagerClear
-// body_size: 19
-// callers (0): (none)
-// callees (3): FUN_00710220, FUN_0080c5c4, GetDMScriptRoot
-// ====================================================================== //
+// --- DecalManagerClear  @006b464c  body=19  c=0/3 ---
+//   callees: FUN_00710220, FUN_0080c5c4, GetDMScriptRoot
 
 
 /* DWS-native: procedure DecalManagerClear */
@@ -59,14 +53,8 @@ void __stdcall DecalManagerClear(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b4638
-// name:      DecalManagerGetDecalCount
-// signature: DWS-native: function DecalManagerGetDecalCount: Integer
-// body_size: 19
-// callers (0): (none)
-// callees (3): FUN_00710220, FUN_0080ca14, GetDMScriptRoot
-// ====================================================================== //
+// --- DecalManagerGetDecalCount  @006b4638  body=19  c=0/3 ---
+//   callees: FUN_00710220, FUN_0080ca14, GetDMScriptRoot
 
 
 /* DWS-native: function DecalManagerGetDecalCount: Integer */
@@ -83,14 +71,8 @@ int __stdcall DecalManagerGetDecalCount(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b461c
-// name:      DecalManagerGetDecalHandleByIndex
-// signature: DWS-native: function DecalManagerGetDecalHandleByIndex(decindex: Integer): Integer
-// body_size: 28
-// callers (0): (none)
-// callees (3): FUN_00710220, FUN_0080c858, GetDMScriptRoot
-// ====================================================================== //
+// --- DecalManagerGetDecalHandleByIndex  @006b461c  body=28  c=0/3 ---
+//   callees: FUN_00710220, FUN_0080c858, GetDMScriptRoot
 
 
 /* DWS-native: function DecalManagerGetDecalHandleByIndex(decindex: Integer): Integer */
@@ -108,14 +90,8 @@ int __stdcall DecalManagerGetDecalHandleByIndex(int decindex)
 }
 
 
-// ====================================================================== //
-// addr:      006b455c
-// name:      DecalManagerGetDecalHandleByName
-// signature: DWS-native: function DecalManagerGetDecalHandleByName(decname: String): Integer
-// body_size: 71
-// callers (0): (none)
-// callees (5): FUN_00405400, FUN_004058b0, FUN_00710220, FUN_0080c874, GetDMScriptRoot
-// ====================================================================== //
+// --- DecalManagerGetDecalHandleByName  @006b455c  body=71  c=0/5 ---
+//   callees: FUN_00405400, FUN_004058b0, FUN_00710220, FUN_0080c874, GetDMScriptRoot
 
 
 /* DWS-native: function DecalManagerGetDecalHandleByName(decname: String): Integer */
@@ -149,14 +125,8 @@ int __stdcall DecalManagerGetDecalHandleByName(char *decname)
 }
 
 
-// ====================================================================== //
-// addr:      006b45b4
-// name:      DecalManagerGetDecalHandleByNameExt
-// signature: DWS-native: function DecalManagerGetDecalHandleByNameExt(decname, libmatname: String): Integer
-// body_size: 87
-// callers (0): (none)
-// callees (5): FUN_00405424, FUN_004058b0, FUN_00710220, FUN_0080c904, GetDMScriptRoot
-// ====================================================================== //
+// --- DecalManagerGetDecalHandleByNameExt  @006b45b4  body=87  c=0/5 ---
+//   callees: FUN_00405424, FUN_004058b0, FUN_00710220, FUN_0080c904, GetDMScriptRoot
 
 
 /* DWS-native: function DecalManagerGetDecalHandleByNameExt(decname, libmatname: String): Integer */
@@ -192,14 +162,8 @@ int __stdcall DecalManagerGetDecalHandleByNameExt(char *decname,char *libmatname
 }
 
 
-// ====================================================================== //
-// addr:      006b4524
-// name:      DecalManagerGetDecalIndexByHandle
-// signature: DWS-native: function DecalManagerGetDecalIndexByHandle(dechnd: Integer): Integer
-// body_size: 53
-// callers (0): (none)
-// callees (4): FUN_00706364, FUN_00710220, FUN_0080c9cc, GetDMScriptRoot
-// ====================================================================== //
+// --- DecalManagerGetDecalIndexByHandle  @006b4524  body=53  c=0/4 ---
+//   callees: FUN_00706364, FUN_00710220, FUN_0080c9cc, GetDMScriptRoot
 
 
 /* DWS-native: function DecalManagerGetDecalIndexByHandle(dechnd: Integer): Integer */
@@ -225,14 +189,8 @@ int __stdcall DecalManagerGetDecalIndexByHandle(int dechnd)
 }
 
 
-// ====================================================================== //
-// addr:      006b63d8
-// name:      DecalManagerGetDecalMaxDist
-// signature: DWS-native: function DecalManagerGetDecalMaxDist: Float
-// body_size: 28
-// callers (0): (none)
-// callees (3): FUN_00710220, FUN_0080c370, GetDMScriptRoot
-// ====================================================================== //
+// --- DecalManagerGetDecalMaxDist  @006b63d8  body=28  c=0/3 ---
+//   callees: FUN_00710220, FUN_0080c370, GetDMScriptRoot
 
 
 /* DWS-native: function DecalManagerGetDecalMaxDist: Float */
@@ -250,14 +208,8 @@ float __stdcall DecalManagerGetDecalMaxDist(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b63f4
-// name:      DecalManagerSetDecalMaxDist
-// signature: DWS-native: procedure DecalManagerSetDecalMaxDist(maxdist: Float)
-// body_size: 28
-// callers (0): (none)
-// callees (3): FUN_00710220, FUN_0080c3fc, GetDMScriptRoot
-// ====================================================================== //
+// --- DecalManagerSetDecalMaxDist  @006b63f4  body=28  c=0/3 ---
+//   callees: FUN_00710220, FUN_0080c3fc, GetDMScriptRoot
 
 
 /* DWS-native: procedure DecalManagerSetDecalMaxDist(maxdist: Float) */
@@ -276,14 +228,8 @@ void __stdcall DecalManagerSetDecalMaxDist(float maxdist)
 }
 
 
-// ====================================================================== //
-// addr:      006b3e48
-// name:      DecalSetManagerBuildConnections
-// signature: DWS-native: procedure DecalSetManagerBuildConnections(decalsetname: String; switched, modifypatternmap, updatehorizontexture: Boolean; randkey: Integer)
-// body_size: 168
-// callers (0): (none)
-// callees (6): FUN_00405400, FUN_004058b0, FUN_007101f0, FUN_00778268, FUN_00808580, GetDMScriptRoot
-// ====================================================================== //
+// --- DecalSetManagerBuildConnections  @006b3e48  body=168  c=0/6 ---
+//   callees: FUN_00405400, FUN_004058b0, FUN_007101f0, FUN_00778268, FUN_00808580, GetDMScriptRoot
 
 
 /* DWS-native: procedure DecalSetManagerBuildConnections(decalsetname: String; switched,
@@ -345,14 +291,8 @@ DecalSetManagerBuildConnections
 }
 
 
-// ====================================================================== //
-// addr:      006b3efc
-// name:      DecalSetManagerBuildConnections64
-// signature: DWS-native: procedure DecalSetManagerBuildConnections64(decalsetname: String; switched, modifypatternmap, updatehorizontexture: Boolean; randkey0, randkey1: Integer)
-// body_size: 183
-// callers (0): (none)
-// callees (7): FUN_00405400, FUN_004058b0, FUN_007101f0, FUN_00778268, FUN_00808580, GetDMScriptRoot, _System_PackInt64
-// ====================================================================== //
+// --- DecalSetManagerBuildConnections64  @006b3efc  body=183  c=0/7 ---
+//   callees: FUN_00405400, FUN_004058b0, FUN_007101f0, FUN_00778268, FUN_00808580, GetDMScriptRoot, _System_PackInt64
 
 
 /* DWS-native: procedure DecalSetManagerBuildConnections64(decalsetname: String; switched,
@@ -416,14 +356,8 @@ DecalSetManagerBuildConnections64
 }
 
 
-// ====================================================================== //
-// addr:      006b44e0
-// name:      DoDecalPositionChangedByHandle
-// signature: DWS-native: procedure DoDecalPositionChangedByHandle(dechnd: Integer)
-// body_size: 35
-// callers (0): (none)
-// callees (2): FUN_00706364, GetDMScriptRoot
-// ====================================================================== //
+// --- DoDecalPositionChangedByHandle  @006b44e0  body=35  c=0/2 ---
+//   callees: FUN_00706364, GetDMScriptRoot
 
 
 /* DWS-native: procedure DoDecalPositionChangedByHandle(dechnd: Integer) */
@@ -443,14 +377,8 @@ void __stdcall DoDecalPositionChangedByHandle(int dechnd)
 }
 
 
-// ====================================================================== //
-// addr:      006b4504
-// name:      DoDecalSeasonChangedByHandle
-// signature: DWS-native: procedure DoDecalSeasonChangedByHandle(dechnd: Integer)
-// body_size: 29
-// callers (0): (none)
-// callees (3): FUN_00706364, FUN_0080b0cc, GetDMScriptRoot
-// ====================================================================== //
+// --- DoDecalSeasonChangedByHandle  @006b4504  body=29  c=0/3 ---
+//   callees: FUN_00706364, FUN_0080b0cc, GetDMScriptRoot
 
 
 /* DWS-native: procedure DoDecalSeasonChangedByHandle(dechnd: Integer) */
@@ -470,14 +398,8 @@ void __stdcall DoDecalSeasonChangedByHandle(int dechnd)
 }
 
 
-// ====================================================================== //
-// addr:      006b406c
-// name:      GetDecalDataByHandle
-// signature: DWS-native: procedure GetDecalDataByHandle(dechnd: Integer; var w, h, x, z, texoff0, texoff1, scale0, scale1, texscale0, texscale1, texang, eps: Float; var texrot, texscale, texoff, texoffrot: Boolean; var libmat, decname: String)
-// body_size: 238
-// callers (0): (none)
-// callees (4): FUN_00405454, FUN_00706364, FUN_0080a2d4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetDecalDataByHandle  @006b406c  body=238  c=0/4 ---
+//   callees: FUN_00405454, FUN_00706364, FUN_0080a2d4, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetDecalDataByHandle(dechnd: Integer; var w, h, x, z, texoff0, texoff1,
@@ -527,14 +449,8 @@ GetDecalDataByHandle
 }
 
 
-// ====================================================================== //
-// addr:      006b1cd4
-// name:      GetDecalMaterialNameByHandle
-// signature: DWS-native: function GetDecalMaterialNameByHandle(const handle: Integer): String
-// body_size: 55
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_00405454, FUN_00706364, GetDMScriptRoot
-// ====================================================================== //
+// --- GetDecalMaterialNameByHandle  @006b1cd4  body=55  c=0/4 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_00706364, GetDMScriptRoot
 
 
 /* DWS-native: function GetDecalMaterialNameByHandle(const handle: Integer): String */
@@ -559,14 +475,8 @@ char * __stdcall GetDecalMaterialNameByHandle(int handle)
 }
 
 
-// ====================================================================== //
-// addr:      006b42c4
-// name:      GetDecalNameByHandle
-// signature: DWS-native: function GetDecalNameByHandle(dechnd: Integer): String
-// body_size: 55
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_00405454, FUN_00706364, GetDMScriptRoot
-// ====================================================================== //
+// --- GetDecalNameByHandle  @006b42c4  body=55  c=0/4 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_00706364, GetDMScriptRoot
 
 
 /* DWS-native: function GetDecalNameByHandle(dechnd: Integer): String */
@@ -591,14 +501,8 @@ char * __stdcall GetDecalNameByHandle(int dechnd)
 }
 
 
-// ====================================================================== //
-// addr:      006b4468
-// name:      GetDecalParentHndByHandle
-// signature: DWS-native: function GetDecalParentHndByHandle(dechnd: Integer): Integer
-// body_size: 31
-// callers (0): (none)
-// callees (2): FUN_00706364, GetDMScriptRoot
-// ====================================================================== //
+// --- GetDecalParentHndByHandle  @006b4468  body=31  c=0/2 ---
+//   callees: FUN_00706364, GetDMScriptRoot
 
 
 /* DWS-native: function GetDecalParentHndByHandle(dechnd: Integer): Integer */
@@ -621,14 +525,8 @@ int __stdcall GetDecalParentHndByHandle(int dechnd)
 }
 
 
-// ====================================================================== //
-// addr:      006b435c
-// name:      GetDecalPositionByHandle
-// signature: DWS-native: procedure GetDecalPositionByHandle(dechnd: Integer; var x, z: Float)
-// body_size: 45
-// callers (0): (none)
-// callees (2): FUN_00706364, GetDMScriptRoot
-// ====================================================================== //
+// --- GetDecalPositionByHandle  @006b435c  body=45  c=0/2 ---
+//   callees: FUN_00706364, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetDecalPositionByHandle(dechnd: Integer; var x, z: Float) */
@@ -650,14 +548,8 @@ void __stdcall GetDecalPositionByHandle(int dechnd,float *x,float z)
 }
 
 
-// ====================================================================== //
-// addr:      006b4420
-// name:      GetDecalTexFlipVerticalByHandle
-// signature: DWS-native: function GetDecalTexFlipVerticalByHandle(dechnd: Integer): Boolean
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_00706364, GetDMScriptRoot
-// ====================================================================== //
+// --- GetDecalTexFlipVerticalByHandle  @006b4420  body=34  c=0/2 ---
+//   callees: FUN_00706364, GetDMScriptRoot
 
 
 /* DWS-native: function GetDecalTexFlipVerticalByHandle(dechnd: Integer): Boolean */
@@ -681,14 +573,8 @@ bool __stdcall GetDecalTexFlipVerticalByHandle(int dechnd)
 }
 
 
-// ====================================================================== //
-// addr:      006b43d0
-// name:      GetDecalTexRollAngleByHandle
-// signature: DWS-native: function GetDecalTexRollAngleByHandle(dechnd: Integer): Float
-// body_size: 45
-// callers (0): (none)
-// callees (3): FUN_00706364, FUN_0080a2d4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetDecalTexRollAngleByHandle  @006b43d0  body=45  c=0/3 ---
+//   callees: FUN_00706364, FUN_0080a2d4, GetDMScriptRoot
 
 
 /* DWS-native: function GetDecalTexRollAngleByHandle(dechnd: Integer): Float */
@@ -712,14 +598,8 @@ float __stdcall GetDecalTexRollAngleByHandle(int dechnd)
 }
 
 
-// ====================================================================== //
-// addr:      006b6398
-// name:      GetDecalVisibleByHandle
-// signature: DWS-native: function GetDecalVisibleByHandle(dechnd: Integer): Boolean
-// body_size: 31
-// callers (0): (none)
-// callees (2): FUN_00706364, GetDMScriptRoot
-// ====================================================================== //
+// --- GetDecalVisibleByHandle  @006b6398  body=31  c=0/2 ---
+//   callees: FUN_00706364, GetDMScriptRoot
 
 
 /* DWS-native: function GetDecalVisibleByHandle(dechnd: Integer): Boolean */
@@ -743,14 +623,8 @@ bool __stdcall GetDecalVisibleByHandle(int dechnd)
 }
 
 
-// ====================================================================== //
-// addr:      006b1c48
-// name:      IsDecalInCircle
-// signature: DWS-native: function IsDecalInCircle(const centerx, centery, radius: Float; const materialname: String): Boolean
-// body_size: 63
-// callers (0): (none)
-// callees (3): FUN_00710238, FUN_00824ff0, GetDMScriptRoot
-// ====================================================================== //
+// --- IsDecalInCircle  @006b1c48  body=63  c=0/3 ---
+//   callees: FUN_00710238, FUN_00824ff0, GetDMScriptRoot
 
 
 /* DWS-native: function IsDecalInCircle(const centerx, centery, radius: Float; const materialname:
@@ -775,14 +649,8 @@ bool __stdcall IsDecalInCircle(float centerx,float centery,float radius,char *ma
 }
 
 
-// ====================================================================== //
-// addr:      006b415c
-// name:      SetDecalDataByHandle
-// signature: DWS-native: procedure SetDecalDataByHandle(dechnd: Integer; w, h, x, z, texoff0, texoff1, scale0, scale1, texscale0, texscale1, texang, eps: Float; texrot, texscale, texoff, texoffrot: Boolean; libmat, decname: String)
-// body_size: 344
-// callers (0): (none)
-// callees (13): FUN_00405424, FUN_00405454, FUN_004058b0, FUN_004a2144, FUN_004ef2c0, FUN_00706364, FUN_0080a294, FUN_0080b208, ... +5 more
-// ====================================================================== //
+// --- SetDecalDataByHandle  @006b415c  body=344  c=0/13 ---
+//   callees: FUN_00405424, FUN_00405454, FUN_004058b0, FUN_004a2144, FUN_004ef2c0, FUN_00706364, FUN_0080a294, FUN_0080b208, ... +5 more
 
 
 /* DWS-native: procedure SetDecalDataByHandle(dechnd: Integer; w, h, x, z, texoff0, texoff1, scale0,
@@ -850,14 +718,8 @@ SetDecalDataByHandle
 }
 
 
-// ====================================================================== //
-// addr:      006b42fc
-// name:      SetDecalNameByHandle
-// signature: DWS-native: procedure SetDecalNameByHandle(dechnd: Integer; decname: String)
-// body_size: 81
-// callers (0): (none)
-// callees (5): FUN_00405400, FUN_00405454, FUN_004058b0, FUN_00706364, GetDMScriptRoot
-// ====================================================================== //
+// --- SetDecalNameByHandle  @006b42fc  body=81  c=0/5 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_004058b0, FUN_00706364, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetDecalNameByHandle(dechnd: Integer; decname: String) */
@@ -893,14 +755,8 @@ void __stdcall SetDecalNameByHandle(int dechnd,char *decname)
 }
 
 
-// ====================================================================== //
-// addr:      006b4488
-// name:      SetDecalParentHndByHandle
-// signature: DWS-native: procedure SetDecalParentHndByHandle(dechnd, parenthnd: Integer)
-// body_size: 88
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_00706364, GetDMScriptRoot
-// ====================================================================== //
+// --- SetDecalParentHndByHandle  @006b4488  body=88  c=0/3 ---
+//   callees: FUN_00706090, FUN_00706364, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetDecalParentHndByHandle(dechnd, parenthnd: Integer) */
@@ -933,14 +789,8 @@ void __stdcall SetDecalParentHndByHandle(int dechnd,int parenthnd)
 }
 
 
-// ====================================================================== //
-// addr:      006b438c
-// name:      SetDecalPositionByHandle
-// signature: DWS-native: procedure SetDecalPositionByHandle(dechnd: Integer; x, z: Float)
-// body_size: 65
-// callers (0): (none)
-// callees (4): FUN_004a2144, FUN_00706364, FUN_00890d00, GetDMScriptRoot
-// ====================================================================== //
+// --- SetDecalPositionByHandle  @006b438c  body=65  c=0/4 ---
+//   callees: FUN_004a2144, FUN_00706364, FUN_00890d00, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetDecalPositionByHandle(dechnd: Integer; x, z: Float) */
@@ -963,14 +813,8 @@ void __stdcall SetDecalPositionByHandle(int dechnd,float x,float z)
 }
 
 
-// ====================================================================== //
-// addr:      006b4444
-// name:      SetDecalTexFlipVerticalByHandle
-// signature: DWS-native: procedure SetDecalTexFlipVerticalByHandle(dechnd: Integer; texflipvertical: Boolean)
-// body_size: 33
-// callers (0): (none)
-// callees (2): FUN_00706364, GetDMScriptRoot
-// ====================================================================== //
+// --- SetDecalTexFlipVerticalByHandle  @006b4444  body=33  c=0/2 ---
+//   callees: FUN_00706364, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetDecalTexFlipVerticalByHandle(dechnd: Integer; texflipvertical: Boolean)
@@ -991,14 +835,8 @@ void __stdcall SetDecalTexFlipVerticalByHandle(int dechnd,bool texflipvertical)
 }
 
 
-// ====================================================================== //
-// addr:      006b4400
-// name:      SetDecalTexRollAngleByHandle
-// signature: DWS-native: procedure SetDecalTexRollAngleByHandle(dechnd: Integer; texrollangle: Float)
-// body_size: 32
-// callers (0): (none)
-// callees (3): FUN_00706364, FUN_0080a294, GetDMScriptRoot
-// ====================================================================== //
+// --- SetDecalTexRollAngleByHandle  @006b4400  body=32  c=0/3 ---
+//   callees: FUN_00706364, FUN_0080a294, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetDecalTexRollAngleByHandle(dechnd: Integer; texrollangle: Float) */
@@ -1018,14 +856,8 @@ void __stdcall SetDecalTexRollAngleByHandle(int dechnd,float texrollangle)
 }
 
 
-// ====================================================================== //
-// addr:      006b63b8
-// name:      SetDecalVisibleByHandle
-// signature: DWS-native: procedure SetDecalVisibleByHandle(dechnd: Integer; visible: Boolean)
-// body_size: 32
-// callers (0): (none)
-// callees (2): FUN_00706364, GetDMScriptRoot
-// ====================================================================== //
+// --- SetDecalVisibleByHandle  @006b63b8  body=32  c=0/2 ---
+//   callees: FUN_00706364, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetDecalVisibleByHandle(dechnd: Integer; visible: Boolean) */

@@ -4,34 +4,28 @@
 // =============================================================== //
 //
 // Table of contents:
-//   GUISetCurrentGroupDataViewerSelectionByPlayerHandle          @ 00679018  body=50, callers=0
-//   GUISetCursorPos                                              @ 0067de78  body=18, callers=0
-//   GUISetDataViewerZoneColor                                    @ 0067b9d8  body=117, callers=0
-//   GUISetDataViewerZoneColorExt                                 @ 0067bacc  body=123, callers=0
-//   GUISetGroupDataViewerAutoDestroy                             @ 00678d00  body=35, callers=0
-//   GUISetGroupDataViewerBlinked                                 @ 00678b98  body=35, callers=0
-//   GUISetGroupDataViewerBlinkingCount                           @ 00678bbc  body=35, callers=0
-//   GUISetGroupDataViewerBlinkingFreq                            @ 00678be0  body=35, callers=0
-//   GUISetGroupDataViewerCurrentSelectionEnabled                 @ 006791e8  body=66, callers=0
-//   GUISetGroupDataViewerFade                                    @ 00678c04  body=35, callers=0
-//   GUISetGroupDataViewerFadeCount                               @ 00678c28  body=35, callers=0
-//   GUISetGroupDataViewerFadeFreq                                @ 00678c4c  body=35, callers=0
-//   GUISetGroupDataViewerMatName                                 @ 00678b50  body=69, callers=0
-//   GUISetGroupDataViewerMaxDistance                             @ 00678cdc  body=35, callers=0
-//   GUISetGroupDataViewerMidDistance                             @ 00678cb8  body=35, callers=0
-//   GUISetGroupDataViewerMinDistance                             @ 00678c94  body=35, callers=0
-//   GUISetGroupDataViewerSize                                    @ 00678c70  body=35, callers=0
+//   GUISetCurrentGroupDataViewerSelectionByPlayerHandle          @ 00679018  body=50, c=0/4
+//   GUISetCursorPos                                              @ 0067de78  body=18, c=0/1
+//   GUISetDataViewerZoneColor                                    @ 0067b9d8  body=117, c=0/4
+//   GUISetDataViewerZoneColorExt                                 @ 0067bacc  body=123, c=0/4
+//   GUISetGroupDataViewerAutoDestroy                             @ 00678d00  body=35, c=0/2
+//   GUISetGroupDataViewerBlinked                                 @ 00678b98  body=35, c=0/2
+//   GUISetGroupDataViewerBlinkingCount                           @ 00678bbc  body=35, c=0/2
+//   GUISetGroupDataViewerBlinkingFreq                            @ 00678be0  body=35, c=0/2
+//   GUISetGroupDataViewerCurrentSelectionEnabled                 @ 006791e8  body=66, c=0/2
+//   GUISetGroupDataViewerFade                                    @ 00678c04  body=35, c=0/2
+//   GUISetGroupDataViewerFadeCount                               @ 00678c28  body=35, c=0/2
+//   GUISetGroupDataViewerFadeFreq                                @ 00678c4c  body=35, c=0/2
+//   GUISetGroupDataViewerMatName                                 @ 00678b50  body=69, c=0/3
+//   GUISetGroupDataViewerMaxDistance                             @ 00678cdc  body=35, c=0/2
+//   GUISetGroupDataViewerMidDistance                             @ 00678cb8  body=35, c=0/2
+//   GUISetGroupDataViewerMinDistance                             @ 00678c94  body=35, c=0/2
+//   GUISetGroupDataViewerSize                                    @ 00678c70  body=35, c=0/2
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      00679018
-// name:      GUISetCurrentGroupDataViewerSelectionByPlayerHandle
-// signature: DWS-native: procedure GUISetCurrentGroupDataViewerSelectionByPlayerHandle(aplhandle:integer)
-// body_size: 50
-// callers (0): (none)
-// callees (4): FUN_005d84b4, FUN_00706180, FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUISetCurrentGroupDataViewerSelectionByPlayerHandle  @00679018  body=50  c=0/4 ---
+//   callees: FUN_005d84b4, FUN_00706180, FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUISetCurrentGroupDataViewerSelectionByPlayerHandle(aplhandle:integer) */
@@ -51,14 +45,8 @@ void __stdcall GUISetCurrentGroupDataViewerSelectionByPlayerHandle(int aplhandle
 }
 
 
-// ====================================================================== //
-// addr:      0067de78
-// name:      GUISetCursorPos
-// signature: DWS-native: procedure GUISetCursorPos(screenx, screeny: Integer)
-// body_size: 18
-// callers (0): (none)
-// callees (1): FUN_0057a978
-// ====================================================================== //
+// --- GUISetCursorPos  @0067de78  body=18  c=0/1 ---
+//   callees: FUN_0057a978
 
 
 /* DWS-native: procedure GUISetCursorPos(screenx, screeny: Integer) */
@@ -71,14 +59,8 @@ void __stdcall GUISetCursorPos(int screenx,int screeny)
 }
 
 
-// ====================================================================== //
-// addr:      0067b9d8
-// name:      GUISetDataViewerZoneColor
-// signature: DWS-native: procedure GUISetDataViewerZoneColor(cindex: Integer; cinr, cing, cinb, cina, coutr, coutg, coutb, couta: Float)
-// body_size: 117
-// callers (0): (none)
-// callees (4): FUN_004a21e8, FUN_005d9008, FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUISetDataViewerZoneColor  @0067b9d8  body=117  c=0/4 ---
+//   callees: FUN_004a21e8, FUN_005d9008, FUN_007101f0, GetDMScriptRoot
 
 
 /* WARNING: Type propagation algorithm not settling */
@@ -128,14 +110,8 @@ GUISetDataViewerZoneColor
 }
 
 
-// ====================================================================== //
-// addr:      0067bacc
-// name:      GUISetDataViewerZoneColorExt
-// signature: DWS-native: procedure GUISetDataViewerZoneColorExt(cindex: Integer; csizescale, cinr, cing, cinb, cina, coutr, coutg, coutb, couta: Float)
-// body_size: 123
-// callers (0): (none)
-// callees (4): FUN_004a21e8, FUN_005d9008, FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUISetDataViewerZoneColorExt  @0067bacc  body=123  c=0/4 ---
+//   callees: FUN_004a21e8, FUN_005d9008, FUN_007101f0, GetDMScriptRoot
 
 
 /* WARNING: Type propagation algorithm not settling */
@@ -186,14 +162,8 @@ GUISetDataViewerZoneColorExt
 }
 
 
-// ====================================================================== //
-// addr:      00678d00
-// name:      GUISetGroupDataViewerAutoDestroy
-// signature: DWS-native: procedure GUISetGroupDataViewerAutoDestroy(avalue:Boolean)
-// body_size: 35
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUISetGroupDataViewerAutoDestroy  @00678d00  body=35  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUISetGroupDataViewerAutoDestroy(avalue:Boolean) */
@@ -210,14 +180,8 @@ void __stdcall GUISetGroupDataViewerAutoDestroy(bool avalue)
 }
 
 
-// ====================================================================== //
-// addr:      00678b98
-// name:      GUISetGroupDataViewerBlinked
-// signature: DWS-native: procedure GUISetGroupDataViewerBlinked(avalue:boolean)
-// body_size: 35
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUISetGroupDataViewerBlinked  @00678b98  body=35  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUISetGroupDataViewerBlinked(avalue:boolean) */
@@ -234,14 +198,8 @@ void __stdcall GUISetGroupDataViewerBlinked(bool avalue)
 }
 
 
-// ====================================================================== //
-// addr:      00678bbc
-// name:      GUISetGroupDataViewerBlinkingCount
-// signature: DWS-native: procedure GUISetGroupDataViewerBlinkingCount(avalue:integer)
-// body_size: 35
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUISetGroupDataViewerBlinkingCount  @00678bbc  body=35  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUISetGroupDataViewerBlinkingCount(avalue:integer) */
@@ -258,14 +216,8 @@ void __stdcall GUISetGroupDataViewerBlinkingCount(int avalue)
 }
 
 
-// ====================================================================== //
-// addr:      00678be0
-// name:      GUISetGroupDataViewerBlinkingFreq
-// signature: DWS-native: procedure GUISetGroupDataViewerBlinkingFreq(avalue:Float)
-// body_size: 35
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUISetGroupDataViewerBlinkingFreq  @00678be0  body=35  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUISetGroupDataViewerBlinkingFreq(avalue:Float) */
@@ -282,14 +234,8 @@ void __stdcall GUISetGroupDataViewerBlinkingFreq(float avalue)
 }
 
 
-// ====================================================================== //
-// addr:      006791e8
-// name:      GUISetGroupDataViewerCurrentSelectionEnabled
-// signature: DWS-native: procedure GUISetGroupDataViewerCurrentSelectionEnabled(avalue: Boolean)
-// body_size: 66
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUISetGroupDataViewerCurrentSelectionEnabled  @006791e8  body=66  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUISetGroupDataViewerCurrentSelectionEnabled(avalue: Boolean) */
@@ -310,14 +256,8 @@ void __stdcall GUISetGroupDataViewerCurrentSelectionEnabled(bool avalue)
 }
 
 
-// ====================================================================== //
-// addr:      00678c04
-// name:      GUISetGroupDataViewerFade
-// signature: DWS-native: procedure GUISetGroupDataViewerFade(avalue:boolean)
-// body_size: 35
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUISetGroupDataViewerFade  @00678c04  body=35  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUISetGroupDataViewerFade(avalue:boolean) */
@@ -334,14 +274,8 @@ void __stdcall GUISetGroupDataViewerFade(bool avalue)
 }
 
 
-// ====================================================================== //
-// addr:      00678c28
-// name:      GUISetGroupDataViewerFadeCount
-// signature: DWS-native: procedure GUISetGroupDataViewerFadeCount(avalue:integer)
-// body_size: 35
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUISetGroupDataViewerFadeCount  @00678c28  body=35  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUISetGroupDataViewerFadeCount(avalue:integer) */
@@ -358,14 +292,8 @@ void __stdcall GUISetGroupDataViewerFadeCount(int avalue)
 }
 
 
-// ====================================================================== //
-// addr:      00678c4c
-// name:      GUISetGroupDataViewerFadeFreq
-// signature: DWS-native: procedure GUISetGroupDataViewerFadeFreq(avalue:Float)
-// body_size: 35
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUISetGroupDataViewerFadeFreq  @00678c4c  body=35  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUISetGroupDataViewerFadeFreq(avalue:Float) */
@@ -382,14 +310,8 @@ void __stdcall GUISetGroupDataViewerFadeFreq(float avalue)
 }
 
 
-// ====================================================================== //
-// addr:      00678b50
-// name:      GUISetGroupDataViewerMatName
-// signature: DWS-native: procedure GUISetGroupDataViewerMatName(const matname:String)
-// body_size: 69
-// callers (0): (none)
-// callees (3): FUN_007101f0, FUN_00870ae0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUISetGroupDataViewerMatName  @00678b50  body=69  c=0/3 ---
+//   callees: FUN_007101f0, FUN_00870ae0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUISetGroupDataViewerMatName(const matname:String) */
@@ -410,14 +332,8 @@ void __stdcall GUISetGroupDataViewerMatName(char *matname)
 }
 
 
-// ====================================================================== //
-// addr:      00678cdc
-// name:      GUISetGroupDataViewerMaxDistance
-// signature: DWS-native: procedure GUISetGroupDataViewerMaxDistance(avalue:Float)
-// body_size: 35
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUISetGroupDataViewerMaxDistance  @00678cdc  body=35  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUISetGroupDataViewerMaxDistance(avalue:Float) */
@@ -434,14 +350,8 @@ void __stdcall GUISetGroupDataViewerMaxDistance(float avalue)
 }
 
 
-// ====================================================================== //
-// addr:      00678cb8
-// name:      GUISetGroupDataViewerMidDistance
-// signature: DWS-native: procedure GUISetGroupDataViewerMidDistance(avalue:Float)
-// body_size: 35
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUISetGroupDataViewerMidDistance  @00678cb8  body=35  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUISetGroupDataViewerMidDistance(avalue:Float) */
@@ -458,14 +368,8 @@ void __stdcall GUISetGroupDataViewerMidDistance(float avalue)
 }
 
 
-// ====================================================================== //
-// addr:      00678c94
-// name:      GUISetGroupDataViewerMinDistance
-// signature: DWS-native: procedure GUISetGroupDataViewerMinDistance(avalue:Float)
-// body_size: 35
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUISetGroupDataViewerMinDistance  @00678c94  body=35  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUISetGroupDataViewerMinDistance(avalue:Float) */
@@ -482,14 +386,8 @@ void __stdcall GUISetGroupDataViewerMinDistance(float avalue)
 }
 
 
-// ====================================================================== //
-// addr:      00678c70
-// name:      GUISetGroupDataViewerSize
-// signature: DWS-native: procedure GUISetGroupDataViewerSize(avalue:Float)
-// body_size: 35
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUISetGroupDataViewerSize  @00678c70  body=35  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUISetGroupDataViewerSize(avalue:Float) */

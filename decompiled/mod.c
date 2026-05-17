@@ -4,26 +4,20 @@
 // =============================================================== //
 //
 // Table of contents:
-//   ModLibGetFileExist                                           @ 006b8bf8  body=41, callers=0
-//   ModLibraryGetCount                                           @ 006b8a84  body=16, callers=0
-//   ModLibraryGetCountOfFiles                                    @ 006b8a58  body=14, callers=0
-//   ModLibraryGetDatFile                                         @ 006b8a38  body=29, callers=0
-//   ModLibraryGetData                                            @ 006b8a94  body=340, callers=0
-//   ModLibraryGetFileExists                                      @ 006b8a68  body=25, callers=0
-//   ModLibraryGetIniFile                                         @ 006b89f8  body=29, callers=0
-//   ModLibraryGetParser                                          @ 006b89dc  body=28, callers=0
-//   ModLibraryGetRootDir                                         @ 006b8a18  body=29, callers=0
+//   ModLibGetFileExist                                           @ 006b8bf8  body=41, c=0/2
+//   ModLibraryGetCount                                           @ 006b8a84  body=16, c=0/1
+//   ModLibraryGetCountOfFiles                                    @ 006b8a58  body=14, c=0/0
+//   ModLibraryGetDatFile                                         @ 006b8a38  body=29, c=0/1
+//   ModLibraryGetData                                            @ 006b8a94  body=340, c=0/8
+//   ModLibraryGetFileExists                                      @ 006b8a68  body=25, c=0/1
+//   ModLibraryGetIniFile                                         @ 006b89f8  body=29, c=0/1
+//   ModLibraryGetParser                                          @ 006b89dc  body=28, c=0/1
+//   ModLibraryGetRootDir                                         @ 006b8a18  body=29, c=0/1
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      006b8bf8
-// name:      ModLibGetFileExist
-// signature: DWS-native: function ModLibGetFileExist(libind: integer; const f: string): boolean
-// body_size: 41
-// callers (0): (none)
-// callees (2): FUN_00892a9c, FUN_008933a4
-// ====================================================================== //
+// --- ModLibGetFileExist  @006b8bf8  body=41  c=0/2 ---
+//   callees: FUN_00892a9c, FUN_008933a4
 
 
 /* DWS-native: function ModLibGetFileExist(libind: integer; const f: string): boolean */
@@ -45,14 +39,8 @@ bool __stdcall ModLibGetFileExist(int libind,char *f)
 }
 
 
-// ====================================================================== //
-// addr:      006b8a84
-// name:      ModLibraryGetCount
-// signature: DWS-native: function ModLibraryGetCount: integer
-// body_size: 16
-// callers (0): (none)
-// callees (1): FUN_0089339c
-// ====================================================================== //
+// --- ModLibraryGetCount  @006b8a84  body=16  c=0/1 ---
+//   callees: FUN_0089339c
 
 
 /* DWS-native: function ModLibraryGetCount: integer */
@@ -67,14 +55,7 @@ int __stdcall ModLibraryGetCount(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b8a58
-// name:      ModLibraryGetCountOfFiles
-// signature: DWS-native: function ModLibraryGetCountOfFiles: integer
-// body_size: 14
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- ModLibraryGetCountOfFiles  @006b8a58  body=14  c=0/0 ---
 
 
 /* DWS-native: function ModLibraryGetCountOfFiles: integer */
@@ -86,14 +67,8 @@ int __stdcall ModLibraryGetCountOfFiles(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b8a38
-// name:      ModLibraryGetDatFile
-// signature: DWS-native: function ModLibraryGetDatFile: string
-// body_size: 29
-// callers (0): (none)
-// callees (1): FUN_00405454
-// ====================================================================== //
+// --- ModLibraryGetDatFile  @006b8a38  body=29  c=0/1 ---
+//   callees: FUN_00405454
 
 
 /* DWS-native: function ModLibraryGetDatFile: string */
@@ -110,14 +85,8 @@ char * __stdcall ModLibraryGetDatFile(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b8a94
-// name:      ModLibraryGetData
-// signature: DWS-native: procedure ModLibraryGetData(libind: integer; var tag, dir, last, tit, ownid, desc, tags, url, note: string; var numf, vis: integer; var dis, acc, ban, root: boolean)
-// body_size: 340
-// callers (0): (none)
-// callees (8): FUN_00405424, FUN_00405454, FUN_0040c928, FUN_004266cc, FUN_00892900, FUN_00892978, FUN_00893154, FUN_008933a4
-// ====================================================================== //
+// --- ModLibraryGetData  @006b8a94  body=340  c=0/8 ---
+//   callees: FUN_00405424, FUN_00405454, FUN_0040c928, FUN_004266cc, FUN_00892900, FUN_00892978, FUN_00893154, FUN_008933a4
 
 
 /* DWS-native: procedure ModLibraryGetData(libind: integer; var tag, dir, last, tit, ownid, desc,
@@ -199,14 +168,8 @@ ModLibraryGetData(int libind,char **tag,char *dir,char *last,char *tit,char *own
 }
 
 
-// ====================================================================== //
-// addr:      006b8a68
-// name:      ModLibraryGetFileExists
-// signature: DWS-native: function ModLibraryGetFileExists(const f: string): boolean
-// body_size: 25
-// callers (0): (none)
-// callees (1): FUN_008941a4
-// ====================================================================== //
+// --- ModLibraryGetFileExists  @006b8a68  body=25  c=0/1 ---
+//   callees: FUN_008941a4
 
 
 /* DWS-native: function ModLibraryGetFileExists(const f: string): boolean */
@@ -221,14 +184,8 @@ bool __stdcall ModLibraryGetFileExists(char *f)
 }
 
 
-// ====================================================================== //
-// addr:      006b89f8
-// name:      ModLibraryGetIniFile
-// signature: DWS-native: function ModLibraryGetIniFile: string
-// body_size: 29
-// callers (0): (none)
-// callees (1): FUN_00405454
-// ====================================================================== //
+// --- ModLibraryGetIniFile  @006b89f8  body=29  c=0/1 ---
+//   callees: FUN_00405454
 
 
 /* DWS-native: function ModLibraryGetIniFile: string */
@@ -245,14 +202,8 @@ char * __stdcall ModLibraryGetIniFile(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b89dc
-// name:      ModLibraryGetParser
-// signature: DWS-native: procedure ModLibraryGetParser(const parser: integer; full: boolean)
-// body_size: 28
-// callers (0): (none)
-// callees (1): FUN_00893aa0
-// ====================================================================== //
+// --- ModLibraryGetParser  @006b89dc  body=28  c=0/1 ---
+//   callees: FUN_00893aa0
 
 
 /* DWS-native: procedure ModLibraryGetParser(const parser: integer; full: boolean) */
@@ -265,14 +216,8 @@ void __stdcall ModLibraryGetParser(int parser,bool full)
 }
 
 
-// ====================================================================== //
-// addr:      006b8a18
-// name:      ModLibraryGetRootDir
-// signature: DWS-native: function ModLibraryGetRootDir: string
-// body_size: 29
-// callers (0): (none)
-// callees (1): FUN_00405454
-// ====================================================================== //
+// --- ModLibraryGetRootDir  @006b8a18  body=29  c=0/1 ---
+//   callees: FUN_00405454
 
 
 /* DWS-native: function ModLibraryGetRootDir: string */

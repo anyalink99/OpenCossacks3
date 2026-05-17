@@ -4,25 +4,19 @@
 // =============================================================== //
 //
 // Table of contents:
-//   ClearGameObjectsUniqId                                       @ 0064ef10  body=19, callers=0
-//   GetGameObjectsBetweenGroupHandle                             @ 00653ca0  body=119, callers=0
-//   GetGameObjectsInArea                                         @ 006b18cc  body=161, callers=0
-//   GetGameObjectsInAreaByHandle                                 @ 006b1a0c  body=83, callers=0
-//   GetGameObjectsInAreaFloat                                    @ 006b1980  body=128, callers=0
-//   GetGameObjectsInRadius                                       @ 006b1a60  body=128, callers=0
-//   GetGameTime                                                  @ 006ac7f4  body=60, callers=0
-//   SetGameTime                                                  @ 006ac830  body=52, callers=0
+//   ClearGameObjectsUniqId                                       @ 0064ef10  body=19, c=0/3
+//   GetGameObjectsBetweenGroupHandle                             @ 00653ca0  body=119, c=0/5
+//   GetGameObjectsInArea                                         @ 006b18cc  body=161, c=0/6
+//   GetGameObjectsInAreaByHandle                                 @ 006b1a0c  body=83, c=0/4
+//   GetGameObjectsInAreaFloat                                    @ 006b1980  body=128, c=0/6
+//   GetGameObjectsInRadius                                       @ 006b1a60  body=128, c=0/4
+//   GetGameTime                                                  @ 006ac7f4  body=60, c=0/3
+//   SetGameTime                                                  @ 006ac830  body=52, c=0/3
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      0064ef10
-// name:      ClearGameObjectsUniqId
-// signature: DWS-native: procedure ClearGameObjectsUniqId
-// body_size: 19
-// callers (0): (none)
-// callees (3): FUN_00710238, FUN_00828630, GetDMScriptRoot
-// ====================================================================== //
+// --- ClearGameObjectsUniqId  @0064ef10  body=19  c=0/3 ---
+//   callees: FUN_00710238, FUN_00828630, GetDMScriptRoot
 
 
 /* DWS-native: procedure ClearGameObjectsUniqId */
@@ -39,14 +33,8 @@ void __stdcall ClearGameObjectsUniqId(void)
 }
 
 
-// ====================================================================== //
-// addr:      00653ca0
-// name:      GetGameObjectsBetweenGroupHandle
-// signature: DWS-native: function GetGameObjectsBetweenGroupHandle(const gohandle, targetgohandle: Integer): Integer
-// body_size: 119
-// callers (0): (none)
-// callees (5): FUN_00706090, FUN_007b03c0, FUN_007b372c, FUN_00890d28, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectsBetweenGroupHandle  @00653ca0  body=119  c=0/5 ---
+//   callees: FUN_00706090, FUN_007b03c0, FUN_007b372c, FUN_00890d28, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectsBetweenGroupHandle(const gohandle, targetgohandle: Integer):
@@ -78,14 +66,8 @@ int __stdcall GetGameObjectsBetweenGroupHandle(int gohandle,int targetgohandle)
 }
 
 
-// ====================================================================== //
-// addr:      006b18cc
-// name:      GetGameObjectsInArea
-// signature: DWS-native: procedure GetGameObjectsInArea(const x, y: Integer; const rad: Float; playername: String)
-// body_size: 161
-// callers (0): (none)
-// callees (6): FUN_00405400, FUN_004058b0, FUN_00710238, FUN_0078f90c, FUN_00823a60, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectsInArea  @006b18cc  body=161  c=0/6 ---
+//   callees: FUN_00405400, FUN_004058b0, FUN_00710238, FUN_0078f90c, FUN_00823a60, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetGameObjectsInArea(const x, y: Integer; const rad: Float; playername:
@@ -135,14 +117,8 @@ void __stdcall GetGameObjectsInArea(int x,int y,float rad,char *playername)
 }
 
 
-// ====================================================================== //
-// addr:      006b1a0c
-// name:      GetGameObjectsInAreaByHandle
-// signature: DWS-native: procedure GetGameObjectsInAreaByHandle(const x, y, rad: Float; plhnd: Integer)
-// body_size: 83
-// callers (0): (none)
-// callees (4): FUN_00706180, FUN_00710238, FUN_00823a60, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectsInAreaByHandle  @006b1a0c  body=83  c=0/4 ---
+//   callees: FUN_00706180, FUN_00710238, FUN_00823a60, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetGameObjectsInAreaByHandle(const x, y, rad: Float; plhnd: Integer) */
@@ -170,14 +146,8 @@ void __stdcall GetGameObjectsInAreaByHandle(float x,float y,float rad,int plhnd)
 }
 
 
-// ====================================================================== //
-// addr:      006b1980
-// name:      GetGameObjectsInAreaFloat
-// signature: DWS-native: procedure GetGameObjectsInAreaFloat(const x, y: Float; const rad: Float; playername: String)
-// body_size: 128
-// callers (0): (none)
-// callees (6): FUN_00405400, FUN_004058b0, FUN_00710238, FUN_0078f90c, FUN_00823a60, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectsInAreaFloat  @006b1980  body=128  c=0/6 ---
+//   callees: FUN_00405400, FUN_004058b0, FUN_00710238, FUN_0078f90c, FUN_00823a60, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetGameObjectsInAreaFloat(const x, y: Float; const rad: Float; playername:
@@ -222,14 +192,8 @@ void __stdcall GetGameObjectsInAreaFloat(float x,float y,float rad,char *playern
 }
 
 
-// ====================================================================== //
-// addr:      006b1a60
-// name:      GetGameObjectsInRadius
-// signature: DWS-native: procedure GetGameObjectsInRadius(x, y, r: Float; justcollision, justvisible: Boolean; justplayerhnd, justracetag, justsrcplayerhnd: Integer; justenemy, justfriend, justneutral, justnotenemy, justnotfriend, justnotneutral: Boolean)
-// body_size: 128
-// callers (0): (none)
-// callees (4): FUN_00706180, FUN_00710238, FUN_00823584, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectsInRadius  @006b1a60  body=128  c=0/4 ---
+//   callees: FUN_00706180, FUN_00710238, FUN_00823584, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetGameObjectsInRadius(x, y, r: Float; justcollision, justvisible: Boolean;
@@ -277,14 +241,8 @@ GetGameObjectsInRadius
 }
 
 
-// ====================================================================== //
-// addr:      006ac7f4
-// name:      GetGameTime
-// signature: DWS-native: function GetGameTime(): Float
-// body_size: 60
-// callers (0): (none)
-// callees (3): FUN_00872ce4, FUN_00872e1c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameTime  @006ac7f4  body=60  c=0/3 ---
+//   callees: FUN_00872ce4, FUN_00872e1c, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameTime(): Float */
@@ -306,14 +264,8 @@ float __stdcall GetGameTime(void)
 }
 
 
-// ====================================================================== //
-// addr:      006ac830
-// name:      SetGameTime
-// signature: DWS-native: procedure SetGameTime(val: Float)
-// body_size: 52
-// callers (0): (none)
-// callees (3): FUN_00872ce4, FUN_00872e1c, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameTime  @006ac830  body=52  c=0/3 ---
+//   callees: FUN_00872ce4, FUN_00872e1c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameTime(val: Float) */

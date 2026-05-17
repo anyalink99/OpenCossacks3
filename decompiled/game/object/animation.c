@@ -4,34 +4,28 @@
 // =============================================================== //
 //
 // Table of contents:
-//   GameObjectAnimationControllerStatesExclude                   @ 00653304  body=87, callers=0
-//   GameObjectAnimationControllerStatesInclude                   @ 006532ac  body=85, callers=0
-//   GetGameObjectAnimationControlerEnabledByHandle               @ 00646088  body=39, callers=0
-//   GetGameObjectAnimationCycleCountFrameByHandle                @ 00656330  body=181, callers=0
-//   GetGameObjectAnimationCycleIndexByName                       @ 0064ee38  body=48, callers=0
-//   GetGameObjectAnimationCycleLeftFrameByHandle                 @ 006563e8  body=290, callers=0
-//   GetGameObjectAnimationCycleNameByHandle                      @ 00646028  body=55, callers=0
-//   GetGameObjectAnimationCycleNameByIndex                       @ 0064ee68  body=102, callers=0
-//   GetGameObjectAnimationCyclesListByHandle                     @ 00656cec  body=82, callers=0
-//   GetGameObjectAnimationCyclesModeByHandle                     @ 00649d78  body=58, callers=0
-//   GetGameObjectAnimationModeByHandle                           @ 00645df8  body=58, callers=0
-//   GetGameObjectAnimationModeIntByHandle                        @ 00645e94  body=42, callers=0
-//   SetGameObjectAnimationControlerEnabledByHandle               @ 006460e0  body=38, callers=0
-//   SetGameObjectAnimationCyclesListByHandle                     @ 00656c80  body=108, callers=0
-//   SetGameObjectAnimationCyclesModeByHandle                     @ 00649db4  body=49, callers=0
-//   SetGameObjectAnimationModeByHandle                           @ 00645e64  body=45, callers=0
-//   SetGameObjectAnimationModeIntByHandle                        @ 00645ec0  body=32, callers=0
+//   GameObjectAnimationControllerStatesExclude                   @ 00653304  body=87, c=0/3
+//   GameObjectAnimationControllerStatesInclude                   @ 006532ac  body=85, c=0/3
+//   GetGameObjectAnimationControlerEnabledByHandle               @ 00646088  body=39, c=0/3
+//   GetGameObjectAnimationCycleCountFrameByHandle                @ 00656330  body=181, c=0/7
+//   GetGameObjectAnimationCycleIndexByName                       @ 0064ee38  body=48, c=0/4
+//   GetGameObjectAnimationCycleLeftFrameByHandle                 @ 006563e8  body=290, c=0/12
+//   GetGameObjectAnimationCycleNameByHandle                      @ 00646028  body=55, c=0/4
+//   GetGameObjectAnimationCycleNameByIndex                       @ 0064ee68  body=102, c=0/7
+//   GetGameObjectAnimationCyclesListByHandle                     @ 00656cec  body=82, c=0/4
+//   GetGameObjectAnimationCyclesModeByHandle                     @ 00649d78  body=58, c=0/4
+//   GetGameObjectAnimationModeByHandle                           @ 00645df8  body=58, c=0/4
+//   GetGameObjectAnimationModeIntByHandle                        @ 00645e94  body=42, c=0/3
+//   SetGameObjectAnimationControlerEnabledByHandle               @ 006460e0  body=38, c=0/3
+//   SetGameObjectAnimationCyclesListByHandle                     @ 00656c80  body=108, c=0/3
+//   SetGameObjectAnimationCyclesModeByHandle                     @ 00649db4  body=49, c=0/4
+//   SetGameObjectAnimationModeByHandle                           @ 00645e64  body=45, c=0/4
+//   SetGameObjectAnimationModeIntByHandle                        @ 00645ec0  body=32, c=0/3
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      00653304
-// name:      GameObjectAnimationControllerStatesExclude
-// signature: DWS-native: procedure GameObjectAnimationControllerStatesExclude(const gohandle, state: Integer)
-// body_size: 87
-// callers (0): (none)
-// callees (3): FUN_00403eec, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectAnimationControllerStatesExclude  @00653304  body=87  c=0/3 ---
+//   callees: FUN_00403eec, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure GameObjectAnimationControllerStatesExclude(const gohandle, state: Integer)
@@ -63,14 +57,8 @@ void __stdcall GameObjectAnimationControllerStatesExclude(int gohandle,int state
 }
 
 
-// ====================================================================== //
-// addr:      006532ac
-// name:      GameObjectAnimationControllerStatesInclude
-// signature: DWS-native: procedure GameObjectAnimationControllerStatesInclude(const gohandle, state: Integer)
-// body_size: 85
-// callers (0): (none)
-// callees (3): FUN_00403eec, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectAnimationControllerStatesInclude  @006532ac  body=85  c=0/3 ---
+//   callees: FUN_00403eec, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure GameObjectAnimationControllerStatesInclude(const gohandle, state: Integer)
@@ -102,14 +90,8 @@ void __stdcall GameObjectAnimationControllerStatesInclude(int gohandle,int state
 }
 
 
-// ====================================================================== //
-// addr:      00646088
-// name:      GetGameObjectAnimationControlerEnabledByHandle
-// signature: DWS-native: function GetGameObjectAnimationControlerEnabledByHandle(gohandle: Integer): Boolean
-// body_size: 39
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_0086ee24, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectAnimationControlerEnabledByHandle  @00646088  body=39  c=0/3 ---
+//   callees: FUN_00706090, FUN_0086ee24, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectAnimationControlerEnabledByHandle(gohandle: Integer): Boolean
@@ -134,14 +116,8 @@ bool __stdcall GetGameObjectAnimationControlerEnabledByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      00656330
-// name:      GetGameObjectAnimationCycleCountFrameByHandle
-// signature: DWS-native: function GetGameObjectAnimationCycleCountFrameByHandle(const gohandle: Integer; const name: String): Integer
-// body_size: 181
-// callers (0): (none)
-// callees (7): FUN_005515a8, FUN_00706090, FUN_007c76a8, FUN_0086e560, FUN_0086e5e4, FUN_0086eb38, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectAnimationCycleCountFrameByHandle  @00656330  body=181  c=0/7 ---
+//   callees: FUN_005515a8, FUN_00706090, FUN_007c76a8, FUN_0086e560, FUN_0086e5e4, FUN_0086eb38, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectAnimationCycleCountFrameByHandle(const gohandle: Integer; const
@@ -191,14 +167,8 @@ int __stdcall GetGameObjectAnimationCycleCountFrameByHandle(int gohandle,char *n
 }
 
 
-// ====================================================================== //
-// addr:      0064ee38
-// name:      GetGameObjectAnimationCycleIndexByName
-// signature: DWS-native: function GetGameObjectAnimationCycleIndexByName(gohandle: Integer; const animname: String): Integer
-// body_size: 48
-// callers (0): (none)
-// callees (4): FUN_00706090, FUN_007cbe5c, FUN_0086eb58, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectAnimationCycleIndexByName  @0064ee38  body=48  c=0/4 ---
+//   callees: FUN_00706090, FUN_007cbe5c, FUN_0086eb58, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectAnimationCycleIndexByName(gohandle: Integer; const animname:
@@ -223,14 +193,8 @@ int __stdcall GetGameObjectAnimationCycleIndexByName(int gohandle,char *animname
 }
 
 
-// ====================================================================== //
-// addr:      006563e8
-// name:      GetGameObjectAnimationCycleLeftFrameByHandle
-// signature: DWS-native: function GetGameObjectAnimationCycleLeftFrameByHandle(const gohandle: Integer): Integer
-// body_size: 290
-// callers (0): (none)
-// callees (12): FUN_005515a8, FUN_00706090, FUN_007c76a8, FUN_007c76ec, FUN_007c770c, FUN_007c772c, FUN_0086e560, FUN_0086e5e4, ... +4 more
-// ====================================================================== //
+// --- GetGameObjectAnimationCycleLeftFrameByHandle  @006563e8  body=290  c=0/12 ---
+//   callees: FUN_005515a8, FUN_00706090, FUN_007c76a8, FUN_007c76ec, FUN_007c770c, FUN_007c772c, FUN_0086e560, FUN_0086e5e4, ... +4 more
 
 
 /* DWS-native: function GetGameObjectAnimationCycleLeftFrameByHandle(const gohandle: Integer):
@@ -298,14 +262,8 @@ int __stdcall GetGameObjectAnimationCycleLeftFrameByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      00646028
-// name:      GetGameObjectAnimationCycleNameByHandle
-// signature: DWS-native: function GetGameObjectAnimationCycleNameByHandle(gohandle: Integer): String
-// body_size: 55
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_00706090, FUN_0086ee40, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectAnimationCycleNameByHandle  @00646028  body=55  c=0/4 ---
+//   callees: FUN_00405400, FUN_00706090, FUN_0086ee40, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectAnimationCycleNameByHandle(gohandle: Integer): String */
@@ -330,14 +288,8 @@ char * __stdcall GetGameObjectAnimationCycleNameByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      0064ee68
-// name:      GetGameObjectAnimationCycleNameByIndex
-// signature: DWS-native: function GetGameObjectAnimationCycleNameByIndex(gohandle: Integer; animindex: Integer): String
-// body_size: 102
-// callers (0): (none)
-// callees (7): FUN_00405400, FUN_00405454, FUN_00706090, FUN_007cbe5c, FUN_0086e800, FUN_0086ead0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectAnimationCycleNameByIndex  @0064ee68  body=102  c=0/7 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_00706090, FUN_007cbe5c, FUN_0086e800, FUN_0086ead0, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectAnimationCycleNameByIndex(gohandle: Integer; animindex:
@@ -369,14 +321,8 @@ char * __stdcall GetGameObjectAnimationCycleNameByIndex(int gohandle,int animind
 }
 
 
-// ====================================================================== //
-// addr:      00656cec
-// name:      GetGameObjectAnimationCyclesListByHandle
-// signature: DWS-native: function GetGameObjectAnimationCyclesListByHandle(const gohnd: Integer): String
-// body_size: 82
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_00405454, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectAnimationCyclesListByHandle  @00656cec  body=82  c=0/4 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectAnimationCyclesListByHandle(const gohnd: Integer): String */
@@ -403,14 +349,8 @@ char * __stdcall GetGameObjectAnimationCyclesListByHandle(int gohnd)
 }
 
 
-// ====================================================================== //
-// addr:      00649d78
-// name:      GetGameObjectAnimationCyclesModeByHandle
-// signature: DWS-native: function GetGameObjectAnimationCyclesModeByHandle(gohandle: Integer): String
-// body_size: 58
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_00706090, FUN_00846e74, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectAnimationCyclesModeByHandle  @00649d78  body=58  c=0/4 ---
+//   callees: FUN_00405400, FUN_00706090, FUN_00846e74, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectAnimationCyclesModeByHandle(gohandle: Integer): String */
@@ -437,14 +377,8 @@ char * __stdcall GetGameObjectAnimationCyclesModeByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      00645df8
-// name:      GetGameObjectAnimationModeByHandle
-// signature: DWS-native: function GetGameObjectAnimationModeByHandle(gohandle: Integer): String
-// body_size: 58
-// callers (0): (none)
-// callees (4): FUN_00706090, FUN_007c7784, FUN_00846e1c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectAnimationModeByHandle  @00645df8  body=58  c=0/4 ---
+//   callees: FUN_00706090, FUN_007c7784, FUN_00846e1c, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectAnimationModeByHandle(gohandle: Integer): String */
@@ -470,14 +404,8 @@ char * __stdcall GetGameObjectAnimationModeByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      00645e94
-// name:      GetGameObjectAnimationModeIntByHandle
-// signature: DWS-native: function GetGameObjectAnimationModeIntByHandle(hnd: Integer): Integer
-// body_size: 42
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_007c7784, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectAnimationModeIntByHandle  @00645e94  body=42  c=0/3 ---
+//   callees: FUN_00706090, FUN_007c7784, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectAnimationModeIntByHandle(hnd: Integer): Integer */
@@ -502,14 +430,8 @@ int __stdcall GetGameObjectAnimationModeIntByHandle(int hnd)
 }
 
 
-// ====================================================================== //
-// addr:      006460e0
-// name:      SetGameObjectAnimationControlerEnabledByHandle
-// signature: DWS-native: procedure SetGameObjectAnimationControlerEnabledByHandle(gohandle: Integer; enabled: Boolean)
-// body_size: 38
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_0086ee2c, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectAnimationControlerEnabledByHandle  @006460e0  body=38  c=0/3 ---
+//   callees: FUN_00706090, FUN_0086ee2c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectAnimationControlerEnabledByHandle(gohandle: Integer; enabled:
@@ -530,14 +452,8 @@ void __stdcall SetGameObjectAnimationControlerEnabledByHandle(int gohandle,bool 
 }
 
 
-// ====================================================================== //
-// addr:      00656c80
-// name:      SetGameObjectAnimationCyclesListByHandle
-// signature: DWS-native: procedure SetGameObjectAnimationCyclesListByHandle(const gohnd: Integer; const animcycleslibname: String)
-// body_size: 108
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_00870094, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectAnimationCyclesListByHandle  @00656c80  body=108  c=0/3 ---
+//   callees: FUN_00706090, FUN_00870094, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectAnimationCyclesListByHandle(const gohnd: Integer; const
@@ -567,14 +483,8 @@ void __stdcall SetGameObjectAnimationCyclesListByHandle(int gohnd,char *animcycl
 }
 
 
-// ====================================================================== //
-// addr:      00649db4
-// name:      SetGameObjectAnimationCyclesModeByHandle
-// signature: DWS-native: procedure SetGameObjectAnimationCyclesModeByHandle(gohandle: Integer; const animationcyclesmode: String)
-// body_size: 49
-// callers (0): (none)
-// callees (4): FUN_00706090, FUN_00846e94, FUN_0086f168, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectAnimationCyclesModeByHandle  @00649db4  body=49  c=0/4 ---
+//   callees: FUN_00706090, FUN_00846e94, FUN_0086f168, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectAnimationCyclesModeByHandle(gohandle: Integer; const
@@ -596,14 +506,8 @@ void __stdcall SetGameObjectAnimationCyclesModeByHandle(int gohandle,char *anima
 }
 
 
-// ====================================================================== //
-// addr:      00645e64
-// name:      SetGameObjectAnimationModeByHandle
-// signature: DWS-native: procedure SetGameObjectAnimationModeByHandle(gohandle: Integer; const animationmode: String)
-// body_size: 45
-// callers (0): (none)
-// callees (4): FUN_00706090, FUN_007c7794, FUN_00846e3c, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectAnimationModeByHandle  @00645e64  body=45  c=0/4 ---
+//   callees: FUN_00706090, FUN_007c7794, FUN_00846e3c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectAnimationModeByHandle(gohandle: Integer; const animationmode:
@@ -625,14 +529,8 @@ void __stdcall SetGameObjectAnimationModeByHandle(int gohandle,char *animationmo
 }
 
 
-// ====================================================================== //
-// addr:      00645ec0
-// name:      SetGameObjectAnimationModeIntByHandle
-// signature: DWS-native: procedure SetGameObjectAnimationModeIntByHandle(hnd, mode: Integer)
-// body_size: 32
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_007c7794, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectAnimationModeIntByHandle  @00645ec0  body=32  c=0/3 ---
+//   callees: FUN_00706090, FUN_007c7794, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectAnimationModeIntByHandle(hnd, mode: Integer) */

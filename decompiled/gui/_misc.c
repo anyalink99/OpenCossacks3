@@ -4,146 +4,140 @@
 // =============================================================== //
 //
 // Table of contents:
-//   GUIBaseControlClear                                          @ 0067416c  body=37, callers=0
-//   GUIBuildRestrictPlayerDataViewerZones                        @ 0067b91c  body=31, callers=0
-//   GUICountDelayStates                                          @ 0067ca00  body=19, callers=0
-//   GUIDataViewerZonePointListAdd                                @ 0067bbf0  body=61, callers=0
-//   GUIDataViewerZonePointListClear                              @ 0067bbbc  body=52, callers=0
-//   GUIDeleteDataViewerZone                                      @ 0067bb48  body=49, callers=0
-//   GUIDeleteGroupDataViewer                                     @ 00678d64  body=60, callers=0
-//   GUIDeleteGroupDataViewerCurrentSelection                     @ 006790f8  body=84, callers=0
-//   GUIDeleteGroupDataViewerFixed                                @ 00678e28  body=98, callers=0
-//   GUIDeleteGroupDataViewerZone                                 @ 00678f6c  body=65, callers=0
-//   GUIDeletePlayerDataViewerZone                                @ 0067b84c  body=101, callers=0
-//   GUIDirectCursorUpdate                                        @ 00675834  body=19, callers=0
-//   GUIEvaluateDelayStates                                       @ 0067ca30  body=19, callers=0
-//   GUIExecuteState                                              @ 00674118  body=34, callers=0
-//   GUIFindDelayState                                            @ 0067ca14  body=28, callers=0
-//   GUIFullClearGroupDataViewer                                  @ 00678f14  body=25, callers=0
-//   GUIInternalMouseEnter                                        @ 0067caa4  body=80, callers=0
-//   GUIInvalidateChildrenPositions                               @ 006788c0  body=49, callers=0
-//   GUIInvalidateParentPositions                                 @ 006788f4  body=29, callers=0
-//   GUIInvokeMouseMove                                           @ 0067c6ec  body=16, callers=0
-//   GUIIsEventAccepted                                           @ 0067dc38  body=52, callers=0
-//   GUILoadTextures                                              @ 0067c6a0  body=23, callers=0
-//   GUIMouseMove                                                 @ 0067c6fc  body=218, callers=0
-//   GUIPageControlRemovePage                                     @ 0067a780  body=55, callers=0
-//   GUIPrepareLoad                                               @ 0067c56c  body=31, callers=0
-//   GUIReloadTextures                                            @ 0067c6d0  body=26, callers=0
-//   GUIRemoveDelayState                                          @ 0067c9d0  body=28, callers=0
-//   GUIResetFonts                                                @ 0067de50  body=21, callers=0
-//   GUISetupDataViewerZone                                       @ 0067bc30  body=131, callers=0
-//   GUISetupElementFromCollection                                @ 00676990  body=61, callers=0
-//   GUISetupElementFromFile                                      @ 00676958  body=55, callers=0
-//   GUIShowCursor                                                @ 0067de68  body=15, callers=0
-//   GUIStoreElementToFile                                        @ 00676920  body=55, callers=0
-//   GUITestElementUnderMouse                                     @ 0067caf8  body=19, callers=0
-//   GUIUnloadTextures                                            @ 0067c6b8  body=23, callers=0
-//   GUIUpdateElementUnderMouse                                   @ 0067cb0c  body=19, callers=0
-//   GUIUpdateKeys                                                @ 006754b4  body=11, callers=0
-//   GUIUpdateKeysUpState                                         @ 006754c0  body=11, callers=0
-//   GetGUIAllowEvents                                            @ 00677028  body=86, callers=0
-//   GetGUIBaseControlVisible                                     @ 0067413c  body=17, callers=0
-//   GetGUIBoolValue                                              @ 00673f90  body=34, callers=0
-//   GetGUIBoolValueInd                                           @ 006740cc  body=34, callers=0
-//   GetGUIClickStretchLogicIndex                                 @ 00676dd8  body=339, callers=0
-//   GetGUIClipboardAsText                                        @ 0067e0b0  body=20, callers=0
-//   GetGUIComboBoxCurrent                                        @ 0067a384  body=6, callers=0
-//   GetGUIComboBoxDropDown                                       @ 0067a0ac  body=56, callers=0
-//   GetGUIComboBoxListBoxHandle                                  @ 0067a23c  body=78, callers=0
-//   GetGUICursorByIndex                                          @ 006756f0  body=20, callers=0
-//   GetGUICursorByName                                           @ 00675684  body=87, callers=0
-//   GetGUICursorIndexByName                                      @ 0067c58c  body=44, callers=0
-//   GetGUIDeltaTime                                              @ 0067afb4  body=24, callers=0
-//   GetGUIDirectCursorByIndex                                    @ 00675820  body=20, callers=0
-//   GetGUIDirectCursorByName                                     @ 006757b4  body=87, callers=0
-//   GetGUIFloatValue                                             @ 00673f64  body=43, callers=0
-//   GetGUIFloatValueInd                                          @ 00674078  body=43, callers=0
-//   GetGUIFocusedElementHandle                                   @ 00678894  body=6, callers=0
-//   GetGUIFontCharOffsetX                                        @ 006778b8  body=111, callers=0
-//   GetGUIFontCharWidth                                          @ 00677994  body=120, callers=0
-//   GetGUIFontCollectionFileName                                 @ 0067de14  body=32, callers=0
-//   GetGUIHintWaitDelay                                          @ 0067c650  body=28, callers=0
-//   GetGUIIntValue                                               @ 00673f18  body=34, callers=0
-//   GetGUIIntValueInd                                            @ 0067402c  body=34, callers=0
-//   GetGUIKeyDoubleDelay                                         @ 0067c614  body=28, callers=0
-//   GetGUIKeyRepeatDelay                                         @ 0067c5d8  body=28, callers=0
-//   GetGUILoadProgressBarActiveIndex                             @ 00676498  body=15, callers=0
-//   GetGUILoadProgressBarActiveName                              @ 006764a8  body=48, callers=0
-//   GetGUIMinimapUnderMouse                                      @ 0067883c  body=31, callers=0
-//   GetGUIMinimapZoom                                            @ 0067639c  body=34, callers=0
-//   GetGUIPageControlActivePage                                  @ 0067a7b8  body=56, callers=0
-//   GetGUIPageControlAddNewPage                                  @ 0067a738  body=69, callers=0
-//   GetGUIPreviousMouseCoord                                     @ 0067878c  body=42, callers=0
-//   GetGUISaveProgressBarActiveIndex                             @ 00676458  body=15, callers=0
-//   GetGUISaveProgressBarActiveName                              @ 00676468  body=48, callers=0
-//   GetGUISelectionEnable                                        @ 00675850  body=3, callers=0
-//   GetGUIShiftStateAlt                                          @ 00675400  body=26, callers=0
-//   GetGUIShiftStateCtrl                                         @ 0067541c  body=26, callers=0
-//   GetGUIShiftStateDouble                                       @ 006753c8  body=26, callers=0
-//   GetGUIShiftStateLeft                                         @ 00675374  body=26, callers=0
-//   GetGUIShiftStateMiddle                                       @ 006753ac  body=26, callers=0
-//   GetGUIShiftStateRight                                        @ 00675390  body=26, callers=0
-//   GetGUIShiftStateShift                                        @ 006753e4  body=26, callers=0
-//   GetGUITextureHeight                                          @ 0067c894  body=188, callers=0
-//   GetGUITextureWidth                                           @ 0067c7d8  body=188, callers=0
-//   GetGUIValue                                                  @ 00673ec8  body=37, callers=0
-//   GetGUIValueInd                                               @ 00674004  body=37, callers=0
-//   GetGUIVisibleStretchBrushVisualizer                          @ 00676a60  body=20, callers=0
-//   GetGUIWrappedTextByFont                                      @ 00677a40  body=157, callers=0
-//   GetGUIWrappedTextFormatByFont                                @ 0067ccc8  body=157, callers=0
-//   GetGUIWrappedWideTextByFont                                  @ 00677ae0  body=268, callers=0
-//   GetGUIWrappedWideTextFormatByFont                            @ 0067cd68  body=268, callers=0
-//   IsGUIShortcutPressed                                         @ 00676870  body=43, callers=0
-//   SetGUIAllowDrag                                              @ 00676f2c  body=72, callers=0
-//   SetGUIAllowEvents                                            @ 00676f78  body=164, callers=0
-//   SetGUIAllowMouseButtons                                      @ 00677080  body=108, callers=0
-//   SetGUIBaseControlVisible                                     @ 00674150  body=28, callers=0
-//   SetGUIBoolValue                                              @ 00673fb4  body=37, callers=0
-//   SetGUIBoolValueInd                                           @ 006740f0  body=37, callers=0
-//   SetGUICameraControl                                          @ 00678760  body=43, callers=0
-//   SetGUIClickStretchLogicByIndex                               @ 00676bec  body=444, callers=0
-//   SetGUIClipboardAsText                                        @ 0067e0c4  body=20, callers=0
-//   SetGUIComboBoxDropDown                                       @ 0067a068  body=67, callers=0
-//   SetGUICursorByIndex                                          @ 00675664  body=29, callers=0
-//   SetGUICursorByName                                           @ 0067560c  body=85, callers=0
-//   SetGUIDirectCursorByIndex                                    @ 00675780  body=51, callers=0
-//   SetGUIDirectCursorByName                                     @ 00675704  body=124, callers=0
-//   SetGUIFloatValue                                             @ 00673f3c  body=37, callers=0
-//   SetGUIFloatValueInd                                          @ 006740a4  body=37, callers=0
-//   SetGUIFontCharOffsetX                                        @ 00677928  body=105, callers=0
-//   SetGUIFontCharWidth                                          @ 00677a0c  body=52, callers=0
-//   SetGUIFontCollectionFileName                                 @ 0067de34  body=26, callers=0
-//   SetGUIHintWaitDelay                                          @ 0067c630  body=29, callers=0
-//   SetGUIIntValue                                               @ 00673ef0  body=37, callers=0
-//   SetGUIIntValueInd                                            @ 00674050  body=37, callers=0
-//   SetGUIKeyDoubleDelay                                         @ 0067c5f4  body=29, callers=0
-//   SetGUIKeyRepeatDelay                                         @ 0067c5b8  body=29, callers=0
-//   SetGUILoadProgressBarActiveIndex                             @ 006763c0  body=24, callers=0
-//   SetGUILoadProgressBarActiveName                              @ 006763d8  body=50, callers=0
-//   SetGUIMinimapZoom                                            @ 00676378  body=35, callers=0
-//   SetGUIPageControlActivePage                                  @ 0067a828  body=92, callers=0
-//   SetGUIPageControlActivePageByName                            @ 0067a7f0  body=55, callers=0
-//   SetGUIPlayerByHandle                                         @ 0067b714  body=26, callers=0
-//   SetGUISaveProgressBarActiveIndex                             @ 0067640c  body=24, callers=0
-//   SetGUISaveProgressBarActiveName                              @ 00676424  body=50, callers=0
-//   SetGUISelectionEnable                                        @ 00675848  body=7, callers=0
-//   SetGUIStretchBrushRenderAddMode                              @ 00676a90  body=32, callers=0
-//   SetGUIValue                                                  @ 00673ea0  body=37, callers=0
-//   SetGUIValueInd                                               @ 00673fdc  body=37, callers=0
-//   SetGUIVisibleStretchBrushRender                              @ 00676a74  body=27, callers=0
-//   SetGUIVisibleStretchBrushVisualizer                          @ 006769d0  body=143, callers=0
+//   GUIBaseControlClear                                          @ 0067416c  body=37, c=0/3
+//   GUIBuildRestrictPlayerDataViewerZones                        @ 0067b91c  body=31, c=0/3
+//   GUICountDelayStates                                          @ 0067ca00  body=19, c=0/3
+//   GUIDataViewerZonePointListAdd                                @ 0067bbf0  body=61, c=0/4
+//   GUIDataViewerZonePointListClear                              @ 0067bbbc  body=52, c=0/4
+//   GUIDeleteDataViewerZone                                      @ 0067bb48  body=49, c=0/4
+//   GUIDeleteGroupDataViewer                                     @ 00678d64  body=60, c=0/4
+//   GUIDeleteGroupDataViewerCurrentSelection                     @ 006790f8  body=84, c=0/4
+//   GUIDeleteGroupDataViewerFixed                                @ 00678e28  body=98, c=0/5
+//   GUIDeleteGroupDataViewerZone                                 @ 00678f6c  body=65, c=0/5
+//   GUIDeletePlayerDataViewerZone                                @ 0067b84c  body=101, c=0/5
+//   GUIDirectCursorUpdate                                        @ 00675834  body=19, c=0/3
+//   GUIEvaluateDelayStates                                       @ 0067ca30  body=19, c=0/3
+//   GUIExecuteState                                              @ 00674118  body=34, c=0/3
+//   GUIFindDelayState                                            @ 0067ca14  body=28, c=0/3
+//   GUIFullClearGroupDataViewer                                  @ 00678f14  body=25, c=0/3
+//   GUIInternalMouseEnter                                        @ 0067caa4  body=80, c=0/4
+//   GUIInvalidateChildrenPositions                               @ 006788c0  body=49, c=0/4
+//   GUIInvalidateParentPositions                                 @ 006788f4  body=29, c=0/3
+//   GUIInvokeMouseMove                                           @ 0067c6ec  body=16, c=0/1
+//   GUIIsEventAccepted                                           @ 0067dc38  body=52, c=0/4
+//   GUILoadTextures                                              @ 0067c6a0  body=23, c=0/2
+//   GUIMouseMove                                                 @ 0067c6fc  body=218, c=0/6
+//   GUIPageControlRemovePage                                     @ 0067a780  body=55, c=0/4
+//   GUIPrepareLoad                                               @ 0067c56c  body=31, c=0/3
+//   GUIReloadTextures                                            @ 0067c6d0  body=26, c=0/2
+//   GUIRemoveDelayState                                          @ 0067c9d0  body=28, c=0/3
+//   GUIResetFonts                                                @ 0067de50  body=21, c=0/3
+//   GUISetupDataViewerZone                                       @ 0067bc30  body=131, c=0/2
+//   GUISetupElementFromCollection                                @ 00676990  body=61, c=0/4
+//   GUISetupElementFromFile                                      @ 00676958  body=55, c=0/4
+//   GUIShowCursor                                                @ 0067de68  body=15, c=0/1
+//   GUIStoreElementToFile                                        @ 00676920  body=55, c=0/4
+//   GUITestElementUnderMouse                                     @ 0067caf8  body=19, c=0/3
+//   GUIUnloadTextures                                            @ 0067c6b8  body=23, c=0/2
+//   GUIUpdateElementUnderMouse                                   @ 0067cb0c  body=19, c=0/3
+//   GUIUpdateKeys                                                @ 006754b4  body=11, c=0/1
+//   GUIUpdateKeysUpState                                         @ 006754c0  body=11, c=0/1
+//   GetGUIAllowEvents                                            @ 00677028  body=86, c=0/2
+//   GetGUIBaseControlVisible                                     @ 0067413c  body=17, c=0/2
+//   GetGUIBoolValue                                              @ 00673f90  body=34, c=0/3
+//   GetGUIBoolValueInd                                           @ 006740cc  body=34, c=0/3
+//   GetGUIClickStretchLogicIndex                                 @ 00676dd8  body=339, c=0/2
+//   GetGUIClipboardAsText                                        @ 0067e0b0  body=20, c=0/2
+//   GetGUIComboBoxCurrent                                        @ 0067a384  body=6, c=0/1
+//   GetGUIComboBoxDropDown                                       @ 0067a0ac  body=56, c=0/4
+//   GetGUIComboBoxListBoxHandle                                  @ 0067a23c  body=78, c=0/3
+//   GetGUICursorByIndex                                          @ 006756f0  body=20, c=0/2
+//   GetGUICursorByName                                           @ 00675684  body=87, c=0/4
+//   GetGUICursorIndexByName                                      @ 0067c58c  body=44, c=0/2
+//   GetGUIDeltaTime                                              @ 0067afb4  body=24, c=0/1
+//   GetGUIDirectCursorByIndex                                    @ 00675820  body=20, c=0/2
+//   GetGUIDirectCursorByName                                     @ 006757b4  body=87, c=0/4
+//   GetGUIFloatValue                                             @ 00673f64  body=43, c=0/3
+//   GetGUIFloatValueInd                                          @ 00674078  body=43, c=0/3
+//   GetGUIFocusedElementHandle                                   @ 00678894  body=6, c=0/1
+//   GetGUIFontCharOffsetX                                        @ 006778b8  body=111, c=0/7
+//   GetGUIFontCharWidth                                          @ 00677994  body=120, c=0/8
+//   GetGUIFontCollectionFileName                                 @ 0067de14  body=32, c=0/2
+//   GetGUIHintWaitDelay                                          @ 0067c650  body=28, c=0/2
+//   GetGUIIntValue                                               @ 00673f18  body=34, c=0/3
+//   GetGUIIntValueInd                                            @ 0067402c  body=34, c=0/3
+//   GetGUIKeyDoubleDelay                                         @ 0067c614  body=28, c=0/2
+//   GetGUIKeyRepeatDelay                                         @ 0067c5d8  body=28, c=0/2
+//   GetGUILoadProgressBarActiveIndex                             @ 00676498  body=15, c=0/1
+//   GetGUILoadProgressBarActiveName                              @ 006764a8  body=48, c=0/2
+//   GetGUIMinimapUnderMouse                                      @ 0067883c  body=31, c=0/3
+//   GetGUIMinimapZoom                                            @ 0067639c  body=34, c=0/2
+//   GetGUIPageControlActivePage                                  @ 0067a7b8  body=56, c=0/4
+//   GetGUIPageControlAddNewPage                                  @ 0067a738  body=69, c=0/4
+//   GetGUIPreviousMouseCoord                                     @ 0067878c  body=42, c=0/2
+//   GetGUISaveProgressBarActiveIndex                             @ 00676458  body=15, c=0/1
+//   GetGUISaveProgressBarActiveName                              @ 00676468  body=48, c=0/2
+//   GetGUISelectionEnable                                        @ 00675850  body=3, c=0/0
+//   GetGUIShiftStateAlt                                          @ 00675400  body=26, c=0/1
+//   GetGUIShiftStateCtrl                                         @ 0067541c  body=26, c=0/1
+//   GetGUIShiftStateDouble                                       @ 006753c8  body=26, c=0/1
+//   GetGUIShiftStateLeft                                         @ 00675374  body=26, c=0/1
+//   GetGUIShiftStateMiddle                                       @ 006753ac  body=26, c=0/1
+//   GetGUIShiftStateRight                                        @ 00675390  body=26, c=0/1
+//   GetGUIShiftStateShift                                        @ 006753e4  body=26, c=0/1
+//   GetGUITextureHeight                                          @ 0067c894  body=188, c=0/9
+//   GetGUITextureWidth                                           @ 0067c7d8  body=188, c=0/9
+//   GetGUIValue                                                  @ 00673ec8  body=37, c=0/3
+//   GetGUIValueInd                                               @ 00674004  body=37, c=0/3
+//   GetGUIVisibleStretchBrushVisualizer                          @ 00676a60  body=20, c=0/2
+//   GetGUIWrappedTextByFont                                      @ 00677a40  body=157, c=0/8
+//   GetGUIWrappedTextFormatByFont                                @ 0067ccc8  body=157, c=0/8
+//   GetGUIWrappedWideTextByFont                                  @ 00677ae0  body=268, c=0/13
+//   GetGUIWrappedWideTextFormatByFont                            @ 0067cd68  body=268, c=0/13
+//   IsGUIShortcutPressed                                         @ 00676870  body=43, c=0/3
+//   SetGUIAllowDrag                                              @ 00676f2c  body=72, c=0/2
+//   SetGUIAllowEvents                                            @ 00676f78  body=164, c=0/2
+//   SetGUIAllowMouseButtons                                      @ 00677080  body=108, c=0/2
+//   SetGUIBaseControlVisible                                     @ 00674150  body=28, c=0/2
+//   SetGUIBoolValue                                              @ 00673fb4  body=37, c=0/3
+//   SetGUIBoolValueInd                                           @ 006740f0  body=37, c=0/3
+//   SetGUICameraControl                                          @ 00678760  body=43, c=0/3
+//   SetGUIClickStretchLogicByIndex                               @ 00676bec  body=444, c=0/3
+//   SetGUIClipboardAsText                                        @ 0067e0c4  body=20, c=0/2
+//   SetGUIComboBoxDropDown                                       @ 0067a068  body=67, c=0/5
+//   SetGUICursorByIndex                                          @ 00675664  body=29, c=0/2
+//   SetGUICursorByName                                           @ 0067560c  body=85, c=0/3
+//   SetGUIDirectCursorByIndex                                    @ 00675780  body=51, c=0/4
+//   SetGUIDirectCursorByName                                     @ 00675704  body=124, c=0/5
+//   SetGUIFloatValue                                             @ 00673f3c  body=37, c=0/3
+//   SetGUIFloatValueInd                                          @ 006740a4  body=37, c=0/3
+//   SetGUIFontCharOffsetX                                        @ 00677928  body=105, c=0/6
+//   SetGUIFontCharWidth                                          @ 00677a0c  body=52, c=0/4
+//   SetGUIFontCollectionFileName                                 @ 0067de34  body=26, c=0/2
+//   SetGUIHintWaitDelay                                          @ 0067c630  body=29, c=0/2
+//   SetGUIIntValue                                               @ 00673ef0  body=37, c=0/3
+//   SetGUIIntValueInd                                            @ 00674050  body=37, c=0/3
+//   SetGUIKeyDoubleDelay                                         @ 0067c5f4  body=29, c=0/2
+//   SetGUIKeyRepeatDelay                                         @ 0067c5b8  body=29, c=0/2
+//   SetGUILoadProgressBarActiveIndex                             @ 006763c0  body=24, c=0/1
+//   SetGUILoadProgressBarActiveName                              @ 006763d8  body=50, c=0/2
+//   SetGUIMinimapZoom                                            @ 00676378  body=35, c=0/2
+//   SetGUIPageControlActivePage                                  @ 0067a828  body=92, c=0/4
+//   SetGUIPageControlActivePageByName                            @ 0067a7f0  body=55, c=0/4
+//   SetGUIPlayerByHandle                                         @ 0067b714  body=26, c=0/2
+//   SetGUISaveProgressBarActiveIndex                             @ 0067640c  body=24, c=0/1
+//   SetGUISaveProgressBarActiveName                              @ 00676424  body=50, c=0/2
+//   SetGUISelectionEnable                                        @ 00675848  body=7, c=0/0
+//   SetGUIStretchBrushRenderAddMode                              @ 00676a90  body=32, c=0/2
+//   SetGUIValue                                                  @ 00673ea0  body=37, c=0/3
+//   SetGUIValueInd                                               @ 00673fdc  body=37, c=0/3
+//   SetGUIVisibleStretchBrushRender                              @ 00676a74  body=27, c=0/1
+//   SetGUIVisibleStretchBrushVisualizer                          @ 006769d0  body=143, c=0/8
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      0067416c
-// name:      GUIBaseControlClear
-// signature: DWS-native: procedure GUIBaseControlClear()
-// body_size: 37
-// callers (0): (none)
-// callees (3): FUN_00710248, FUN_0076fd10, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIBaseControlClear  @0067416c  body=37  c=0/3 ---
+//   callees: FUN_00710248, FUN_0076fd10, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIBaseControlClear() */
@@ -164,14 +158,8 @@ void __stdcall GUIBaseControlClear(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067b91c
-// name:      GUIBuildRestrictPlayerDataViewerZones
-// signature: DWS-native: procedure GUIBuildRestrictPlayerDataViewerZones
-// body_size: 31
-// callers (0): (none)
-// callees (3): FUN_005d957c, FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIBuildRestrictPlayerDataViewerZones  @0067b91c  body=31  c=0/3 ---
+//   callees: FUN_005d957c, FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIBuildRestrictPlayerDataViewerZones */
@@ -188,14 +176,8 @@ void __stdcall GUIBuildRestrictPlayerDataViewerZones(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067ca00
-// name:      GUICountDelayStates
-// signature: DWS-native: function GUICountDelayStates: Integer
-// body_size: 19
-// callers (0): (none)
-// callees (3): FUN_00710248, FUN_00770ddc, GetDMScriptRoot
-// ====================================================================== //
+// --- GUICountDelayStates  @0067ca00  body=19  c=0/3 ---
+//   callees: FUN_00710248, FUN_00770ddc, GetDMScriptRoot
 
 
 /* DWS-native: function GUICountDelayStates: Integer */
@@ -212,14 +194,8 @@ int __stdcall GUICountDelayStates(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067bbf0
-// name:      GUIDataViewerZonePointListAdd
-// signature: DWS-native: procedure GUIDataViewerZonePointListAdd(cindex: Integer; x, y, z: Float)
-// body_size: 61
-// callers (0): (none)
-// callees (4): FUN_004a9d04, FUN_005d9008, FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIDataViewerZonePointListAdd  @0067bbf0  body=61  c=0/4 ---
+//   callees: FUN_004a9d04, FUN_005d9008, FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIDataViewerZonePointListAdd(cindex: Integer; x, y, z: Float) */
@@ -239,14 +215,8 @@ void __stdcall GUIDataViewerZonePointListAdd(int cindex,float x,float y,float z)
 }
 
 
-// ====================================================================== //
-// addr:      0067bbbc
-// name:      GUIDataViewerZonePointListClear
-// signature: DWS-native: procedure GUIDataViewerZonePointListClear(cindex: Integer)
-// body_size: 52
-// callers (0): (none)
-// callees (4): FUN_004a96c4, FUN_005d9008, FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIDataViewerZonePointListClear  @0067bbbc  body=52  c=0/4 ---
+//   callees: FUN_004a96c4, FUN_005d9008, FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIDataViewerZonePointListClear(cindex: Integer) */
@@ -266,14 +236,8 @@ void __stdcall GUIDataViewerZonePointListClear(int cindex)
 }
 
 
-// ====================================================================== //
-// addr:      0067bb48
-// name:      GUIDeleteDataViewerZone
-// signature: DWS-native: procedure GUIDeleteDataViewerZone(cindex: Integer)
-// body_size: 49
-// callers (0): (none)
-// callees (4): FUN_00404574, FUN_005d9008, FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIDeleteDataViewerZone  @0067bb48  body=49  c=0/4 ---
+//   callees: FUN_00404574, FUN_005d9008, FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIDeleteDataViewerZone(cindex: Integer) */
@@ -293,14 +257,8 @@ void __stdcall GUIDeleteDataViewerZone(int cindex)
 }
 
 
-// ====================================================================== //
-// addr:      00678d64
-// name:      GUIDeleteGroupDataViewer
-// signature: DWS-native: procedure GUIDeleteGroupDataViewer(agrhandle:integer)
-// body_size: 60
-// callers (0): (none)
-// callees (4): FUN_005d70d0, FUN_007060d8, FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIDeleteGroupDataViewer  @00678d64  body=60  c=0/4 ---
+//   callees: FUN_005d70d0, FUN_007060d8, FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIDeleteGroupDataViewer(agrhandle:integer) */
@@ -323,14 +281,8 @@ void __stdcall GUIDeleteGroupDataViewer(int agrhandle)
 }
 
 
-// ====================================================================== //
-// addr:      006790f8
-// name:      GUIDeleteGroupDataViewerCurrentSelection
-// signature: DWS-native: procedure GUIDeleteGroupDataViewerCurrentSelection(agrhandle:integer)
-// body_size: 84
-// callers (0): (none)
-// callees (4): FUN_005d89a0, FUN_007060d8, FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIDeleteGroupDataViewerCurrentSelection  @006790f8  body=84  c=0/4 ---
+//   callees: FUN_005d89a0, FUN_007060d8, FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIDeleteGroupDataViewerCurrentSelection(agrhandle:integer) */
@@ -354,14 +306,8 @@ void __stdcall GUIDeleteGroupDataViewerCurrentSelection(int agrhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00678e28
-// name:      GUIDeleteGroupDataViewerFixed
-// signature: DWS-native: procedure GUIDeleteGroupDataViewerFixed(agrhandle:integer)
-// body_size: 98
-// callers (0): (none)
-// callees (5): FUN_004260dc, FUN_005d715c, FUN_007060d8, FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIDeleteGroupDataViewerFixed  @00678e28  body=98  c=0/5 ---
+//   callees: FUN_004260dc, FUN_005d715c, FUN_007060d8, FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIDeleteGroupDataViewerFixed(agrhandle:integer) */
@@ -389,14 +335,8 @@ void __stdcall GUIDeleteGroupDataViewerFixed(int agrhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00678f6c
-// name:      GUIDeleteGroupDataViewerZone
-// signature: DWS-native: procedure GUIDeleteGroupDataViewerZone(agrhandle:integer)
-// body_size: 65
-// callers (0): (none)
-// callees (5): FUN_00404574, FUN_005d7808, FUN_007060d8, FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIDeleteGroupDataViewerZone  @00678f6c  body=65  c=0/5 ---
+//   callees: FUN_00404574, FUN_005d7808, FUN_007060d8, FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIDeleteGroupDataViewerZone(agrhandle:integer) */
@@ -420,14 +360,8 @@ void __stdcall GUIDeleteGroupDataViewerZone(int agrhandle)
 }
 
 
-// ====================================================================== //
-// addr:      0067b84c
-// name:      GUIDeletePlayerDataViewerZone
-// signature: DWS-native: procedure GUIDeletePlayerDataViewerZone(cplhandle: Integer)
-// body_size: 101
-// callers (0): (none)
-// callees (5): FUN_00404574, FUN_005d8fd8, FUN_00706180, FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIDeletePlayerDataViewerZone  @0067b84c  body=101  c=0/5 ---
+//   callees: FUN_00404574, FUN_005d8fd8, FUN_00706180, FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIDeletePlayerDataViewerZone(cplhandle: Integer) */
@@ -456,14 +390,8 @@ void __stdcall GUIDeletePlayerDataViewerZone(int cplhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00675834
-// name:      GUIDirectCursorUpdate
-// signature: DWS-native: procedure GUIDirectCursorUpdate
-// body_size: 19
-// callers (0): (none)
-// callees (3): FUN_005a6ba0, FUN_007174b4, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIDirectCursorUpdate  @00675834  body=19  c=0/3 ---
+//   callees: FUN_005a6ba0, FUN_007174b4, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIDirectCursorUpdate */
@@ -480,14 +408,8 @@ void __stdcall GUIDirectCursorUpdate(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067ca30
-// name:      GUIEvaluateDelayStates
-// signature: DWS-native: procedure GUIEvaluateDelayStates
-// body_size: 19
-// callers (0): (none)
-// callees (3): FUN_00710248, FUN_00770df4, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIEvaluateDelayStates  @0067ca30  body=19  c=0/3 ---
+//   callees: FUN_00710248, FUN_00770df4, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIEvaluateDelayStates */
@@ -504,14 +426,8 @@ void __stdcall GUIEvaluateDelayStates(void)
 }
 
 
-// ====================================================================== //
-// addr:      00674118
-// name:      GUIExecuteState
-// signature: DWS-native: procedure GUIExecuteState(const state: String)
-// body_size: 34
-// callers (0): (none)
-// callees (3): FUN_00710248, FUN_008638e0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIExecuteState  @00674118  body=34  c=0/3 ---
+//   callees: FUN_00710248, FUN_008638e0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIExecuteState(const state: String) */
@@ -528,14 +444,8 @@ void __stdcall GUIExecuteState(char *state)
 }
 
 
-// ====================================================================== //
-// addr:      0067ca14
-// name:      GUIFindDelayState
-// signature: DWS-native: function GUIFindDelayState(const state: String): Integer
-// body_size: 28
-// callers (0): (none)
-// callees (3): FUN_00710248, FUN_00770de8, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIFindDelayState  @0067ca14  body=28  c=0/3 ---
+//   callees: FUN_00710248, FUN_00770de8, GetDMScriptRoot
 
 
 /* DWS-native: function GUIFindDelayState(const state: String): Integer */
@@ -553,14 +463,8 @@ int __stdcall GUIFindDelayState(char *state)
 }
 
 
-// ====================================================================== //
-// addr:      00678f14
-// name:      GUIFullClearGroupDataViewer
-// signature: DWS-native: procedure GUIFullClearGroupDataViewer
-// body_size: 25
-// callers (0): (none)
-// callees (3): FUN_005d8460, FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIFullClearGroupDataViewer  @00678f14  body=25  c=0/3 ---
+//   callees: FUN_005d8460, FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIFullClearGroupDataViewer */
@@ -577,14 +481,8 @@ void __stdcall GUIFullClearGroupDataViewer(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067caa4
-// name:      GUIInternalMouseEnter
-// signature: DWS-native: procedure GUIInternalMouseEnter(index: Integer)
-// body_size: 80
-// callers (0): (none)
-// callees (4): FUN_007061c8, FUN_00710248, FUN_0086aa58, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIInternalMouseEnter  @0067caa4  body=80  c=0/4 ---
+//   callees: FUN_007061c8, FUN_00710248, FUN_0086aa58, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIInternalMouseEnter(index: Integer) */
@@ -611,14 +509,8 @@ void __stdcall GUIInternalMouseEnter(int index)
 }
 
 
-// ====================================================================== //
-// addr:      006788c0
-// name:      GUIInvalidateChildrenPositions
-// signature: DWS-native: procedure GUIInvalidateChildrenPositions(aindex: Integer)
-// body_size: 49
-// callers (0): (none)
-// callees (4): FUN_007061c8, FUN_00710248, FUN_008698cc, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIInvalidateChildrenPositions  @006788c0  body=49  c=0/4 ---
+//   callees: FUN_007061c8, FUN_00710248, FUN_008698cc, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIInvalidateChildrenPositions(aindex: Integer) */
@@ -643,14 +535,8 @@ void __stdcall GUIInvalidateChildrenPositions(int aindex)
 }
 
 
-// ====================================================================== //
-// addr:      006788f4
-// name:      GUIInvalidateParentPositions
-// signature: DWS-native: procedure GUIInvalidateParentPositions(aindex: Integer)
-// body_size: 29
-// callers (0): (none)
-// callees (3): FUN_007061c8, FUN_008699dc, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIInvalidateParentPositions  @006788f4  body=29  c=0/3 ---
+//   callees: FUN_007061c8, FUN_008699dc, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIInvalidateParentPositions(aindex: Integer) */
@@ -670,14 +556,8 @@ void __stdcall GUIInvalidateParentPositions(int aindex)
 }
 
 
-// ====================================================================== //
-// addr:      0067c6ec
-// name:      GUIInvokeMouseMove
-// signature: DWS-native: procedure GUIInvokeMouseMove
-// body_size: 16
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- GUIInvokeMouseMove  @0067c6ec  body=16  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIInvokeMouseMove */
@@ -693,14 +573,8 @@ void __stdcall GUIInvokeMouseMove(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067dc38
-// name:      GUIIsEventAccepted
-// signature: DWS-native: function GUIIsEventAccepted(index: Integer): Boolean
-// body_size: 52
-// callers (0): (none)
-// callees (4): FUN_007061c8, FUN_00710248, FUN_00770fd4, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIIsEventAccepted  @0067dc38  body=52  c=0/4 ---
+//   callees: FUN_007061c8, FUN_00710248, FUN_00770fd4, GetDMScriptRoot
 
 
 /* DWS-native: function GUIIsEventAccepted(index: Integer): Boolean */
@@ -727,14 +601,8 @@ bool __stdcall GUIIsEventAccepted(int index)
 }
 
 
-// ====================================================================== //
-// addr:      0067c6a0
-// name:      GUILoadTextures
-// signature: DWS-native: procedure GUILoadTextures
-// body_size: 23
-// callers (0): (none)
-// callees (2): FUN_0087105c, GetDMScriptRoot
-// ====================================================================== //
+// --- GUILoadTextures  @0067c6a0  body=23  c=0/2 ---
+//   callees: FUN_0087105c, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUILoadTextures */
@@ -750,14 +618,8 @@ void __stdcall GUILoadTextures(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067c6fc
-// name:      GUIMouseMove
-// signature: DWS-native: procedure GUIMouseMove(x, y: Integer)
-// body_size: 218
-// callers (0): (none)
-// callees (6): FUN_00423680, FUN_0047a1c4, FUN_0047a1d0, FUN_0048b64c, FUN_004a6a5c, mouse_event
-// ====================================================================== //
+// --- GUIMouseMove  @0067c6fc  body=218  c=0/6 ---
+//   callees: FUN_00423680, FUN_0047a1c4, FUN_0047a1d0, FUN_0048b64c, FUN_004a6a5c, mouse_event
 
 
 /* DWS-native: procedure GUIMouseMove(x, y: Integer) */
@@ -783,14 +645,8 @@ void __stdcall GUIMouseMove(int x,int y)
 }
 
 
-// ====================================================================== //
-// addr:      0067a780
-// name:      GUIPageControlRemovePage
-// signature: DWS-native: procedure GUIPageControlRemovePage(aindex: Integer; const sname: String)
-// body_size: 55
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_005f6ab0, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIPageControlRemovePage  @0067a780  body=55  c=0/4 ---
+//   callees: FUN_0040470c, FUN_005f6ab0, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIPageControlRemovePage(aindex: Integer; const sname: String) */
@@ -814,14 +670,8 @@ void __stdcall GUIPageControlRemovePage(int aindex,char *sname)
 }
 
 
-// ====================================================================== //
-// addr:      0067c56c
-// name:      GUIPrepareLoad
-// signature: DWS-native: procedure GUIPrepareLoad
-// body_size: 31
-// callers (0): (none)
-// callees (3): FUN_004bfa1c, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIPrepareLoad  @0067c56c  body=31  c=0/3 ---
+//   callees: FUN_004bfa1c, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIPrepareLoad */
@@ -842,14 +692,8 @@ void __stdcall GUIPrepareLoad(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067c6d0
-// name:      GUIReloadTextures
-// signature: DWS-native: procedure GUIReloadTextures
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_004f1a18, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIReloadTextures  @0067c6d0  body=26  c=0/2 ---
+//   callees: FUN_004f1a18, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIReloadTextures */
@@ -866,14 +710,8 @@ void __stdcall GUIReloadTextures(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067c9d0
-// name:      GUIRemoveDelayState
-// signature: DWS-native: procedure GUIRemoveDelayState(const state: String)
-// body_size: 28
-// callers (0): (none)
-// callees (3): FUN_00710248, FUN_00770d94, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIRemoveDelayState  @0067c9d0  body=28  c=0/3 ---
+//   callees: FUN_00710248, FUN_00770d94, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIRemoveDelayState(const state: String) */
@@ -891,14 +729,8 @@ void __stdcall GUIRemoveDelayState(char *state)
 }
 
 
-// ====================================================================== //
-// addr:      0067de50
-// name:      GUIResetFonts
-// signature: DWS-native: procedure GUIResetFonts
-// body_size: 21
-// callers (0): (none)
-// callees (3): FUN_00710248, FUN_0076c728, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIResetFonts  @0067de50  body=21  c=0/3 ---
+//   callees: FUN_00710248, FUN_0076c728, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIResetFonts */
@@ -916,14 +748,8 @@ void __stdcall GUIResetFonts(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067bc30
-// name:      GUISetupDataViewerZone
-// signature: DWS-native: procedure GUISetupDataViewerZone(raycastenabled: Boolean; size, offset, step: Float)
-// body_size: 131
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUISetupDataViewerZone  @0067bc30  body=131  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUISetupDataViewerZone(raycastenabled: Boolean; size, offset, step: Float)
@@ -950,14 +776,8 @@ void __stdcall GUISetupDataViewerZone(bool raycastenabled,float size,float offse
 }
 
 
-// ====================================================================== //
-// addr:      00676990
-// name:      GUISetupElementFromCollection
-// signature: DWS-native: procedure GUISetupElementFromCollection(index: Integer; const itemname: String)
-// body_size: 61
-// callers (0): (none)
-// callees (4): FUN_0057e844, FUN_007061c8, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GUISetupElementFromCollection  @00676990  body=61  c=0/4 ---
+//   callees: FUN_0057e844, FUN_007061c8, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUISetupElementFromCollection(index: Integer; const itemname: String) */
@@ -980,14 +800,8 @@ void __stdcall GUISetupElementFromCollection(int index,char *itemname)
 }
 
 
-// ====================================================================== //
-// addr:      00676958
-// name:      GUISetupElementFromFile
-// signature: DWS-native: procedure GUISetupElementFromFile(index: Integer; const filename: String)
-// body_size: 55
-// callers (0): (none)
-// callees (4): FUN_007061c8, FUN_00710248, FUN_00770834, GetDMScriptRoot
-// ====================================================================== //
+// --- GUISetupElementFromFile  @00676958  body=55  c=0/4 ---
+//   callees: FUN_007061c8, FUN_00710248, FUN_00770834, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUISetupElementFromFile(index: Integer; const filename: String) */
@@ -1010,14 +824,8 @@ void __stdcall GUISetupElementFromFile(int index,char *filename)
 }
 
 
-// ====================================================================== //
-// addr:      0067de68
-// name:      GUIShowCursor
-// signature: DWS-native: procedure GUIShowCursor(show: Boolean)
-// body_size: 15
-// callers (0): (none)
-// callees (1): FUN_0057a96c
-// ====================================================================== //
+// --- GUIShowCursor  @0067de68  body=15  c=0/1 ---
+//   callees: FUN_0057a96c
 
 
 /* DWS-native: procedure GUIShowCursor(show: Boolean) */
@@ -1030,14 +838,8 @@ void __stdcall GUIShowCursor(bool show)
 }
 
 
-// ====================================================================== //
-// addr:      00676920
-// name:      GUIStoreElementToFile
-// signature: DWS-native: procedure GUIStoreElementToFile(index: Integer; const filename: String)
-// body_size: 55
-// callers (0): (none)
-// callees (4): FUN_007061c8, FUN_00710248, FUN_007707d0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIStoreElementToFile  @00676920  body=55  c=0/4 ---
+//   callees: FUN_007061c8, FUN_00710248, FUN_007707d0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIStoreElementToFile(index: Integer; const filename: String) */
@@ -1060,14 +862,8 @@ void __stdcall GUIStoreElementToFile(int index,char *filename)
 }
 
 
-// ====================================================================== //
-// addr:      0067caf8
-// name:      GUITestElementUnderMouse
-// signature: DWS-native: function GUITestElementUnderMouse: Integer
-// body_size: 19
-// callers (0): (none)
-// callees (3): FUN_00710248, FUN_0076fea0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUITestElementUnderMouse  @0067caf8  body=19  c=0/3 ---
+//   callees: FUN_00710248, FUN_0076fea0, GetDMScriptRoot
 
 
 /* DWS-native: function GUITestElementUnderMouse: Integer */
@@ -1084,14 +880,8 @@ int __stdcall GUITestElementUnderMouse(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067c6b8
-// name:      GUIUnloadTextures
-// signature: DWS-native: procedure GUIUnloadTextures
-// body_size: 23
-// callers (0): (none)
-// callees (2): FUN_008710c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIUnloadTextures  @0067c6b8  body=23  c=0/2 ---
+//   callees: FUN_008710c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIUnloadTextures */
@@ -1107,14 +897,8 @@ void __stdcall GUIUnloadTextures(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067cb0c
-// name:      GUIUpdateElementUnderMouse
-// signature: DWS-native: function GUIUpdateElementUnderMouse: Integer
-// body_size: 19
-// callers (0): (none)
-// callees (3): FUN_00710248, FUN_0076feb4, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIUpdateElementUnderMouse  @0067cb0c  body=19  c=0/3 ---
+//   callees: FUN_00710248, FUN_0076feb4, GetDMScriptRoot
 
 
 /* DWS-native: function GUIUpdateElementUnderMouse: Integer */
@@ -1131,14 +915,8 @@ int __stdcall GUIUpdateElementUnderMouse(void)
 }
 
 
-// ====================================================================== //
-// addr:      006754b4
-// name:      GUIUpdateKeys
-// signature: DWS-native: procedure GUIUpdateKeys
-// body_size: 11
-// callers (0): (none)
-// callees (1): FUN_005a23b4
-// ====================================================================== //
+// --- GUIUpdateKeys  @006754b4  body=11  c=0/1 ---
+//   callees: FUN_005a23b4
 
 
 /* DWS-native: procedure GUIUpdateKeys */
@@ -1151,14 +929,8 @@ void __stdcall GUIUpdateKeys(void)
 }
 
 
-// ====================================================================== //
-// addr:      006754c0
-// name:      GUIUpdateKeysUpState
-// signature: DWS-native: function GUIUpdateKeysUpState: Boolean
-// body_size: 11
-// callers (0): (none)
-// callees (1): FUN_005a23cc
-// ====================================================================== //
+// --- GUIUpdateKeysUpState  @006754c0  body=11  c=0/1 ---
+//   callees: FUN_005a23cc
 
 
 /* DWS-native: function GUIUpdateKeysUpState: Boolean */
@@ -1173,14 +945,8 @@ bool __stdcall GUIUpdateKeysUpState(void)
 }
 
 
-// ====================================================================== //
-// addr:      00677028
-// name:      GetGUIAllowEvents
-// signature: DWS-native: procedure GetGUIAllowEvents(index: Integer; var mouse: Boolean; var keyboard: Boolean; var focus: Boolean)
-// body_size: 86
-// callers (0): (none)
-// callees (2): FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIAllowEvents  @00677028  body=86  c=0/2 ---
+//   callees: FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetGUIAllowEvents(index: Integer; var mouse: Boolean; var keyboard:
@@ -1208,14 +974,8 @@ void __stdcall GetGUIAllowEvents(int index,bool *mouse,bool *keyboard,bool *focu
 }
 
 
-// ====================================================================== //
-// addr:      0067413c
-// name:      GetGUIBaseControlVisible
-// signature: DWS-native: function GetGUIBaseControlVisible(): Boolean
-// body_size: 17
-// callers (0): (none)
-// callees (2): FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIBaseControlVisible  @0067413c  body=17  c=0/2 ---
+//   callees: FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIBaseControlVisible(): Boolean */
@@ -1231,14 +991,8 @@ bool __stdcall GetGUIBaseControlVisible(void)
 }
 
 
-// ====================================================================== //
-// addr:      00673f90
-// name:      GetGUIBoolValue
-// signature: DWS-native: function GetGUIBoolValue(const key: String): Boolean
-// body_size: 34
-// callers (0): (none)
-// callees (3): FUN_00710248, FUN_0086414c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIBoolValue  @00673f90  body=34  c=0/3 ---
+//   callees: FUN_00710248, FUN_0086414c, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIBoolValue(const key: String): Boolean */
@@ -1256,14 +1010,8 @@ bool __stdcall GetGUIBoolValue(char *key)
 }
 
 
-// ====================================================================== //
-// addr:      006740cc
-// name:      GetGUIBoolValueInd
-// signature: DWS-native: function GetGUIBoolValueInd(index: Integer): Boolean
-// body_size: 34
-// callers (0): (none)
-// callees (3): FUN_00710248, FUN_008643a8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIBoolValueInd  @006740cc  body=34  c=0/3 ---
+//   callees: FUN_00710248, FUN_008643a8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIBoolValueInd(index: Integer): Boolean */
@@ -1281,14 +1029,8 @@ bool __stdcall GetGUIBoolValueInd(int index)
 }
 
 
-// ====================================================================== //
-// addr:      00676dd8
-// name:      GetGUIClickStretchLogicIndex
-// signature: DWS-native: function GetGUIClickStretchLogicIndex(): Integer
-// body_size: 339
-// callers (0): (none)
-// callees (2): GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- GetGUIClickStretchLogicIndex  @00676dd8  body=339  c=0/2 ---
+//   callees: GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: function GetGUIClickStretchLogicIndex(): Integer */
@@ -1381,14 +1123,8 @@ int __stdcall GetGUIClickStretchLogicIndex(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067e0b0
-// name:      GetGUIClipboardAsText
-// signature: DWS-native: function GetGUIClipboardAsText: String
-// body_size: 20
-// callers (0): (none)
-// callees (2): FUN_004462e8, FUN_004467d4
-// ====================================================================== //
+// --- GetGUIClipboardAsText  @0067e0b0  body=20  c=0/2 ---
+//   callees: FUN_004462e8, FUN_004467d4
 
 
 /* DWS-native: function GetGUIClipboardAsText: String */
@@ -1406,14 +1142,8 @@ char * __stdcall GetGUIClipboardAsText(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067a384
-// name:      GetGUIComboBoxCurrent
-// signature: DWS-native: function GetGUIComboBoxCurrent: Integer
-// body_size: 6
-// callers (0): (none)
-// callees (1): FUN_005f486c
-// ====================================================================== //
+// --- GetGUIComboBoxCurrent  @0067a384  body=6  c=0/1 ---
+//   callees: FUN_005f486c
 
 
 /* DWS-native: function GetGUIComboBoxCurrent: Integer */
@@ -1428,14 +1158,8 @@ int __stdcall GetGUIComboBoxCurrent(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067a0ac
-// name:      GetGUIComboBoxDropDown
-// signature: DWS-native: function GetGUIComboBoxDropDown(index: Integer): Boolean
-// body_size: 56
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_005f6390, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIComboBoxDropDown  @0067a0ac  body=56  c=0/4 ---
+//   callees: FUN_0040470c, FUN_005f6390, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIComboBoxDropDown(index: Integer): Boolean */
@@ -1458,14 +1182,8 @@ bool __stdcall GetGUIComboBoxDropDown(int index)
 }
 
 
-// ====================================================================== //
-// addr:      0067a23c
-// name:      GetGUIComboBoxListBoxHandle
-// signature: DWS-native: function GetGUIComboBoxListBoxHandle(index: Integer): Integer
-// body_size: 78
-// callers (0): (none)
-// callees (3): FUN_0040470c, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIComboBoxListBoxHandle  @0067a23c  body=78  c=0/3 ---
+//   callees: FUN_0040470c, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIComboBoxListBoxHandle(index: Integer): Integer */
@@ -1489,14 +1207,8 @@ int __stdcall GetGUIComboBoxListBoxHandle(int index)
 }
 
 
-// ====================================================================== //
-// addr:      006756f0
-// name:      GetGUICursorByIndex
-// signature: DWS-native: function GetGUICursorByIndex(): Integer
-// body_size: 20
-// callers (0): (none)
-// callees (2): FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUICursorByIndex  @006756f0  body=20  c=0/2 ---
+//   callees: FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUICursorByIndex(): Integer */
@@ -1512,14 +1224,8 @@ int __stdcall GetGUICursorByIndex(void)
 }
 
 
-// ====================================================================== //
-// addr:      00675684
-// name:      GetGUICursorByName
-// signature: DWS-native: function GetGUICursorByName(): String
-// body_size: 87
-// callers (0): (none)
-// callees (4): FUN_00405454, FUN_005a68c0, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUICursorByName  @00675684  body=87  c=0/4 ---
+//   callees: FUN_00405454, FUN_005a68c0, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUICursorByName(): String */
@@ -1547,14 +1253,8 @@ char * __stdcall GetGUICursorByName(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067c58c
-// name:      GetGUICursorIndexByName
-// signature: DWS-native: function GetGUICursorIndexByName(const cursor: String): Integer
-// body_size: 44
-// callers (0): (none)
-// callees (2): FUN_005a6908, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUICursorIndexByName  @0067c58c  body=44  c=0/2 ---
+//   callees: FUN_005a6908, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUICursorIndexByName(const cursor: String): Integer */
@@ -1576,14 +1276,8 @@ int __stdcall GetGUICursorIndexByName(char *cursor)
 }
 
 
-// ====================================================================== //
-// addr:      0067afb4
-// name:      GetGUIDeltaTime
-// signature: DWS-native: function  GetGUIDeltaTime:Float
-// body_size: 24
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIDeltaTime  @0067afb4  body=24  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function  GetGUIDeltaTime:Float */
@@ -1598,14 +1292,8 @@ float __stdcall GetGUIDeltaTime(void)
 }
 
 
-// ====================================================================== //
-// addr:      00675820
-// name:      GetGUIDirectCursorByIndex
-// signature: DWS-native: function GetGUIDirectCursorByIndex(): Integer
-// body_size: 20
-// callers (0): (none)
-// callees (2): FUN_007174b4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIDirectCursorByIndex  @00675820  body=20  c=0/2 ---
+//   callees: FUN_007174b4, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIDirectCursorByIndex(): Integer */
@@ -1621,14 +1309,8 @@ int __stdcall GetGUIDirectCursorByIndex(void)
 }
 
 
-// ====================================================================== //
-// addr:      006757b4
-// name:      GetGUIDirectCursorByName
-// signature: DWS-native: function GetGUIDirectCursorByName(): String
-// body_size: 87
-// callers (0): (none)
-// callees (4): FUN_00405454, FUN_005a68c0, FUN_007174b4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIDirectCursorByName  @006757b4  body=87  c=0/4 ---
+//   callees: FUN_00405454, FUN_005a68c0, FUN_007174b4, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIDirectCursorByName(): String */
@@ -1656,14 +1338,8 @@ char * __stdcall GetGUIDirectCursorByName(void)
 }
 
 
-// ====================================================================== //
-// addr:      00673f64
-// name:      GetGUIFloatValue
-// signature: DWS-native: function GetGUIFloatValue(const key: String): Float
-// body_size: 43
-// callers (0): (none)
-// callees (3): FUN_00710248, FUN_00863fdc, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIFloatValue  @00673f64  body=43  c=0/3 ---
+//   callees: FUN_00710248, FUN_00863fdc, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIFloatValue(const key: String): Float */
@@ -1681,14 +1357,8 @@ float __stdcall GetGUIFloatValue(char *key)
 }
 
 
-// ====================================================================== //
-// addr:      00674078
-// name:      GetGUIFloatValueInd
-// signature: DWS-native: function GetGUIFloatValueInd(index: Integer): Float
-// body_size: 43
-// callers (0): (none)
-// callees (3): FUN_00710248, FUN_00864238, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIFloatValueInd  @00674078  body=43  c=0/3 ---
+//   callees: FUN_00710248, FUN_00864238, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIFloatValueInd(index: Integer): Float */
@@ -1706,14 +1376,8 @@ float __stdcall GetGUIFloatValueInd(int index)
 }
 
 
-// ====================================================================== //
-// addr:      00678894
-// name:      GetGUIFocusedElementHandle
-// signature: DWS-native: function GetGUIFocusedElementHandle: Integer
-// body_size: 6
-// callers (0): (none)
-// callees (1): FUN_00867f24
-// ====================================================================== //
+// --- GetGUIFocusedElementHandle  @00678894  body=6  c=0/1 ---
+//   callees: FUN_00867f24
 
 
 /* DWS-native: function GetGUIFocusedElementHandle: Integer */
@@ -1728,14 +1392,8 @@ int __stdcall GetGUIFocusedElementHandle(void)
 }
 
 
-// ====================================================================== //
-// addr:      006778b8
-// name:      GetGUIFontCharOffsetX
-// signature: DWS-native: function GetGUIFontCharOffsetX(const fontname: String; const ch: Integer): Integer
-// body_size: 111
-// callers (0): (none)
-// callees (7): FUN_004a6a5c, FUN_0053c318, FUN_005a4734, FUN_005a4e78, FUN_005a566c, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIFontCharOffsetX  @006778b8  body=111  c=0/7 ---
+//   callees: FUN_004a6a5c, FUN_0053c318, FUN_005a4734, FUN_005a4e78, FUN_005a566c, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIFontCharOffsetX(const fontname: String; const ch: Integer): Integer */
@@ -1764,14 +1422,8 @@ int __stdcall GetGUIFontCharOffsetX(char *fontname,int ch)
 }
 
 
-// ====================================================================== //
-// addr:      00677994
-// name:      GetGUIFontCharWidth
-// signature: DWS-native: function GetGUIFontCharWidth(const fontname: String; const ch: Integer): Integer
-// body_size: 120
-// callers (0): (none)
-// callees (8): FUN_004a6a5c, FUN_0053c340, FUN_0053f5b8, FUN_005a4734, FUN_005a4e78, FUN_005a566c, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIFontCharWidth  @00677994  body=120  c=0/8 ---
+//   callees: FUN_004a6a5c, FUN_0053c340, FUN_0053f5b8, FUN_005a4734, FUN_005a4e78, FUN_005a566c, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIFontCharWidth(const fontname: String; const ch: Integer): Integer */
@@ -1802,14 +1454,8 @@ int __stdcall GetGUIFontCharWidth(char *fontname,int ch)
 }
 
 
-// ====================================================================== //
-// addr:      0067de14
-// name:      GetGUIFontCollectionFileName
-// signature: DWS-native: function GetGUIFontCollectionFileName: String
-// body_size: 32
-// callers (0): (none)
-// callees (2): FUN_00405454, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIFontCollectionFileName  @0067de14  body=32  c=0/2 ---
+//   callees: FUN_00405454, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIFontCollectionFileName: String */
@@ -1828,14 +1474,8 @@ char * __stdcall GetGUIFontCollectionFileName(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067c650
-// name:      GetGUIHintWaitDelay
-// signature: DWS-native: function GetGUIHintWaitDelay: Float
-// body_size: 28
-// callers (0): (none)
-// callees (2): FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIHintWaitDelay  @0067c650  body=28  c=0/2 ---
+//   callees: FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIHintWaitDelay: Float */
@@ -1851,14 +1491,8 @@ float __stdcall GetGUIHintWaitDelay(void)
 }
 
 
-// ====================================================================== //
-// addr:      00673f18
-// name:      GetGUIIntValue
-// signature: DWS-native: function GetGUIIntValue(const key: String): Integer
-// body_size: 34
-// callers (0): (none)
-// callees (3): FUN_00710248, FUN_0086409c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIIntValue  @00673f18  body=34  c=0/3 ---
+//   callees: FUN_00710248, FUN_0086409c, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIIntValue(const key: String): Integer */
@@ -1875,14 +1509,8 @@ int __stdcall GetGUIIntValue(char *key)
 }
 
 
-// ====================================================================== //
-// addr:      0067402c
-// name:      GetGUIIntValueInd
-// signature: DWS-native: function GetGUIIntValueInd(index: Integer): Integer
-// body_size: 34
-// callers (0): (none)
-// callees (3): FUN_00710248, FUN_008642f8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIIntValueInd  @0067402c  body=34  c=0/3 ---
+//   callees: FUN_00710248, FUN_008642f8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIIntValueInd(index: Integer): Integer */
@@ -1899,14 +1527,8 @@ int __stdcall GetGUIIntValueInd(int index)
 }
 
 
-// ====================================================================== //
-// addr:      0067c614
-// name:      GetGUIKeyDoubleDelay
-// signature: DWS-native: function GetGUIKeyDoubleDelay: Float
-// body_size: 28
-// callers (0): (none)
-// callees (2): FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIKeyDoubleDelay  @0067c614  body=28  c=0/2 ---
+//   callees: FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIKeyDoubleDelay: Float */
@@ -1922,14 +1544,8 @@ float __stdcall GetGUIKeyDoubleDelay(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067c5d8
-// name:      GetGUIKeyRepeatDelay
-// signature: DWS-native: function GetGUIKeyRepeatDelay: Float
-// body_size: 28
-// callers (0): (none)
-// callees (2): FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIKeyRepeatDelay  @0067c5d8  body=28  c=0/2 ---
+//   callees: FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIKeyRepeatDelay: Float */
@@ -1945,14 +1561,8 @@ float __stdcall GetGUIKeyRepeatDelay(void)
 }
 
 
-// ====================================================================== //
-// addr:      00676498
-// name:      GetGUILoadProgressBarActiveIndex
-// signature: DWS-native: function GetGUILoadProgressBarActiveIndex(): Integer
-// body_size: 15
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUILoadProgressBarActiveIndex  @00676498  body=15  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function GetGUILoadProgressBarActiveIndex(): Integer */
@@ -1967,14 +1577,8 @@ int __stdcall GetGUILoadProgressBarActiveIndex(void)
 }
 
 
-// ====================================================================== //
-// addr:      006764a8
-// name:      GetGUILoadProgressBarActiveName
-// signature: DWS-native: function GetGUILoadProgressBarActiveName(): String
-// body_size: 48
-// callers (0): (none)
-// callees (2): FUN_005dcc9c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUILoadProgressBarActiveName  @006764a8  body=48  c=0/2 ---
+//   callees: FUN_005dcc9c, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUILoadProgressBarActiveName(): String */
@@ -1996,14 +1600,8 @@ char * __stdcall GetGUILoadProgressBarActiveName(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067883c
-// name:      GetGUIMinimapUnderMouse
-// signature: DWS-native: function GetGUIMinimapUnderMouse:Boolean
-// body_size: 31
-// callers (0): (none)
-// callees (3): FUN_00710248, FUN_0076c7f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIMinimapUnderMouse  @0067883c  body=31  c=0/3 ---
+//   callees: FUN_00710248, FUN_0076c7f0, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIMinimapUnderMouse:Boolean */
@@ -2021,14 +1619,8 @@ bool __stdcall GetGUIMinimapUnderMouse(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067639c
-// name:      GetGUIMinimapZoom
-// signature: DWS-native: function GetGUIMinimapZoom(): Float
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIMinimapZoom  @0067639c  body=34  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIMinimapZoom(): Float */
@@ -2044,14 +1636,8 @@ float __stdcall GetGUIMinimapZoom(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067a7b8
-// name:      GetGUIPageControlActivePage
-// signature: DWS-native: function GetGUIPageControlActivePage(aindex: Integer): Integer
-// body_size: 56
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_005f6ae4, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIPageControlActivePage  @0067a7b8  body=56  c=0/4 ---
+//   callees: FUN_0040470c, FUN_005f6ae4, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIPageControlActivePage(aindex: Integer): Integer */
@@ -2073,14 +1659,8 @@ int __stdcall GetGUIPageControlActivePage(int aindex)
 }
 
 
-// ====================================================================== //
-// addr:      0067a738
-// name:      GetGUIPageControlAddNewPage
-// signature: DWS-native: function GetGUIPageControlAddNewPage(aindex: Integer; const sname: String; atag: Integer): Integer
-// body_size: 69
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_005f6a30, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIPageControlAddNewPage  @0067a738  body=69  c=0/4 ---
+//   callees: FUN_0040470c, FUN_005f6a30, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIPageControlAddNewPage(aindex: Integer; const sname: String; atag:
@@ -2107,14 +1687,8 @@ int __stdcall GetGUIPageControlAddNewPage(int aindex,char *sname,int atag)
 }
 
 
-// ====================================================================== //
-// addr:      0067878c
-// name:      GetGUIPreviousMouseCoord
-// signature: DWS-native: procedure GetGUIPreviousMouseCoord(var ax, ay: Integer)
-// body_size: 42
-// callers (0): (none)
-// callees (2): FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIPreviousMouseCoord  @0067878c  body=42  c=0/2 ---
+//   callees: FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetGUIPreviousMouseCoord(var ax, ay: Integer) */
@@ -2132,14 +1706,8 @@ void __stdcall GetGUIPreviousMouseCoord(int *ax,int ay)
 }
 
 
-// ====================================================================== //
-// addr:      00676458
-// name:      GetGUISaveProgressBarActiveIndex
-// signature: DWS-native: function GetGUISaveProgressBarActiveIndex(): Integer
-// body_size: 15
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUISaveProgressBarActiveIndex  @00676458  body=15  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function GetGUISaveProgressBarActiveIndex(): Integer */
@@ -2154,14 +1722,8 @@ int __stdcall GetGUISaveProgressBarActiveIndex(void)
 }
 
 
-// ====================================================================== //
-// addr:      00676468
-// name:      GetGUISaveProgressBarActiveName
-// signature: DWS-native: function GetGUISaveProgressBarActiveName(): String
-// body_size: 48
-// callers (0): (none)
-// callees (2): FUN_005dcc9c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUISaveProgressBarActiveName  @00676468  body=48  c=0/2 ---
+//   callees: FUN_005dcc9c, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUISaveProgressBarActiveName(): String */
@@ -2183,14 +1745,7 @@ char * __stdcall GetGUISaveProgressBarActiveName(void)
 }
 
 
-// ====================================================================== //
-// addr:      00675850
-// name:      GetGUISelectionEnable
-// signature: DWS-native: function GetGUISelectionEnable(): Boolean
-// body_size: 3
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetGUISelectionEnable  @00675850  body=3  c=0/0 ---
 
 
 /* DWS-native: function GetGUISelectionEnable(): Boolean */
@@ -2202,14 +1757,8 @@ bool __stdcall GetGUISelectionEnable(void)
 }
 
 
-// ====================================================================== //
-// addr:      00675400
-// name:      GetGUIShiftStateAlt
-// signature: DWS-native: function GetGUIShiftStateAlt(): Boolean
-// body_size: 26
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIShiftStateAlt  @00675400  body=26  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIShiftStateAlt(): Boolean */
@@ -2227,14 +1776,8 @@ bool __stdcall GetGUIShiftStateAlt(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067541c
-// name:      GetGUIShiftStateCtrl
-// signature: DWS-native: function GetGUIShiftStateCtrl(): Boolean
-// body_size: 26
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIShiftStateCtrl  @0067541c  body=26  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIShiftStateCtrl(): Boolean */
@@ -2252,14 +1795,8 @@ bool __stdcall GetGUIShiftStateCtrl(void)
 }
 
 
-// ====================================================================== //
-// addr:      006753c8
-// name:      GetGUIShiftStateDouble
-// signature: DWS-native: function GetGUIShiftStateDouble(): Boolean
-// body_size: 26
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIShiftStateDouble  @006753c8  body=26  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIShiftStateDouble(): Boolean */
@@ -2277,14 +1814,8 @@ bool __stdcall GetGUIShiftStateDouble(void)
 }
 
 
-// ====================================================================== //
-// addr:      00675374
-// name:      GetGUIShiftStateLeft
-// signature: DWS-native: function GetGUIShiftStateLeft(): Boolean
-// body_size: 26
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIShiftStateLeft  @00675374  body=26  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIShiftStateLeft(): Boolean */
@@ -2302,14 +1833,8 @@ bool __stdcall GetGUIShiftStateLeft(void)
 }
 
 
-// ====================================================================== //
-// addr:      006753ac
-// name:      GetGUIShiftStateMiddle
-// signature: DWS-native: function GetGUIShiftStateMiddle(): Boolean
-// body_size: 26
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIShiftStateMiddle  @006753ac  body=26  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIShiftStateMiddle(): Boolean */
@@ -2327,14 +1852,8 @@ bool __stdcall GetGUIShiftStateMiddle(void)
 }
 
 
-// ====================================================================== //
-// addr:      00675390
-// name:      GetGUIShiftStateRight
-// signature: DWS-native: function GetGUIShiftStateRight(): Boolean
-// body_size: 26
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIShiftStateRight  @00675390  body=26  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIShiftStateRight(): Boolean */
@@ -2352,14 +1871,8 @@ bool __stdcall GetGUIShiftStateRight(void)
 }
 
 
-// ====================================================================== //
-// addr:      006753e4
-// name:      GetGUIShiftStateShift
-// signature: DWS-native: function GetGUIShiftStateShift(): Boolean
-// body_size: 26
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIShiftStateShift  @006753e4  body=26  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIShiftStateShift(): Boolean */
@@ -2377,14 +1890,8 @@ bool __stdcall GetGUIShiftStateShift(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067c894
-// name:      GetGUITextureHeight
-// signature: DWS-native: function GetGUITextureHeight(const libmaterialname: String): Integer
-// body_size: 188
-// callers (0): (none)
-// callees (9): FUN_004a6a5c, FUN_004bfa1c, FUN_004c0464, FUN_004c04c8, FUN_004ed140, FUN_004ef158, FUN_004f0d48, FUN_00710070, ... +1 more
-// ====================================================================== //
+// --- GetGUITextureHeight  @0067c894  body=188  c=0/9 ---
+//   callees: FUN_004a6a5c, FUN_004bfa1c, FUN_004c0464, FUN_004c04c8, FUN_004ed140, FUN_004ef158, FUN_004f0d48, FUN_00710070, ... +1 more
 
 
 /* DWS-native: function GetGUITextureHeight(const libmaterialname: String): Integer */
@@ -2435,14 +1942,8 @@ LAB_0067c929:
 }
 
 
-// ====================================================================== //
-// addr:      0067c7d8
-// name:      GetGUITextureWidth
-// signature: DWS-native: function GetGUITextureWidth(const libmaterialname: String): Integer
-// body_size: 188
-// callers (0): (none)
-// callees (9): FUN_004a6a5c, FUN_004bfa1c, FUN_004c0464, FUN_004c04c8, FUN_004ed140, FUN_004ef158, FUN_004f0d48, FUN_00710070, ... +1 more
-// ====================================================================== //
+// --- GetGUITextureWidth  @0067c7d8  body=188  c=0/9 ---
+//   callees: FUN_004a6a5c, FUN_004bfa1c, FUN_004c0464, FUN_004c04c8, FUN_004ed140, FUN_004ef158, FUN_004f0d48, FUN_00710070, ... +1 more
 
 
 /* DWS-native: function GetGUITextureWidth(const libmaterialname: String): Integer */
@@ -2493,14 +1994,8 @@ LAB_0067c86d:
 }
 
 
-// ====================================================================== //
-// addr:      00673ec8
-// name:      GetGUIValue
-// signature: DWS-native: function GetGUIValue(const key: String): String
-// body_size: 37
-// callers (0): (none)
-// callees (3): FUN_00710248, FUN_00863fb4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIValue  @00673ec8  body=37  c=0/3 ---
+//   callees: FUN_00710248, FUN_00863fb4, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIValue(const key: String): String */
@@ -2519,14 +2014,8 @@ char * __stdcall GetGUIValue(char *key)
 }
 
 
-// ====================================================================== //
-// addr:      00674004
-// name:      GetGUIValueInd
-// signature: DWS-native: function GetGUIValueInd(index: Integer): String
-// body_size: 37
-// callers (0): (none)
-// callees (3): FUN_00710248, FUN_00864210, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIValueInd  @00674004  body=37  c=0/3 ---
+//   callees: FUN_00710248, FUN_00864210, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIValueInd(index: Integer): String */
@@ -2545,14 +2034,8 @@ char * __stdcall GetGUIValueInd(int index)
 }
 
 
-// ====================================================================== //
-// addr:      00676a60
-// name:      GetGUIVisibleStretchBrushVisualizer
-// signature: DWS-native: function GetGUIVisibleStretchBrushVisualizer(): Boolean
-// body_size: 20
-// callers (0): (none)
-// callees (2): FUN_00742070, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIVisibleStretchBrushVisualizer  @00676a60  body=20  c=0/2 ---
+//   callees: FUN_00742070, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIVisibleStretchBrushVisualizer(): Boolean */
@@ -2568,14 +2051,8 @@ bool __stdcall GetGUIVisibleStretchBrushVisualizer(void)
 }
 
 
-// ====================================================================== //
-// addr:      00677a40
-// name:      GetGUIWrappedTextByFont
-// signature: DWS-native: function GetGUIWrappedTextByFont(const fontname: String; const text: String; width: Integer): String
-// body_size: 157
-// callers (0): (none)
-// callees (8): FUN_00405454, FUN_0053cbac, FUN_0053f200, FUN_005a4734, FUN_005a4e78, FUN_005a566c, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIWrappedTextByFont  @00677a40  body=157  c=0/8 ---
+//   callees: FUN_00405454, FUN_0053cbac, FUN_0053f200, FUN_005a4734, FUN_005a4e78, FUN_005a566c, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIWrappedTextByFont(const fontname: String; const text: String; width:
@@ -2614,14 +2091,8 @@ char * __stdcall GetGUIWrappedTextByFont(char *fontname,char *text,int width)
 }
 
 
-// ====================================================================== //
-// addr:      0067ccc8
-// name:      GetGUIWrappedTextFormatByFont
-// signature: DWS-native: function GetGUIWrappedTextFormatByFont(const fontname, text: String; width: Integer): String
-// body_size: 157
-// callers (0): (none)
-// callees (8): FUN_00405454, FUN_0053cbac, FUN_0053f200, FUN_005a4734, FUN_005a4e78, FUN_005a566c, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIWrappedTextFormatByFont  @0067ccc8  body=157  c=0/8 ---
+//   callees: FUN_00405454, FUN_0053cbac, FUN_0053f200, FUN_005a4734, FUN_005a4e78, FUN_005a566c, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIWrappedTextFormatByFont(const fontname, text: String; width: Integer):
@@ -2660,14 +2131,8 @@ char * __stdcall GetGUIWrappedTextFormatByFont(char *fontname,char *text,int wid
 }
 
 
-// ====================================================================== //
-// addr:      00677ae0
-// name:      GetGUIWrappedWideTextByFont
-// signature: DWS-native: procedure GetGUIWrappedWideTextByFont(const fontname: String; arg: Integer; width: Integer)
-// body_size: 268
-// callers (0): (none)
-// callees (13): FUN_00405424, FUN_00405688, FUN_00405b48, FUN_00405b84, FUN_00405cf8, FUN_004a6e54, FUN_0053cbac, FUN_0053f3dc, ... +5 more
-// ====================================================================== //
+// --- GetGUIWrappedWideTextByFont  @00677ae0  body=268  c=0/13 ---
+//   callees: FUN_00405424, FUN_00405688, FUN_00405b48, FUN_00405b84, FUN_00405cf8, FUN_004a6e54, FUN_0053cbac, FUN_0053f3dc, ... +5 more
 
 
 /* DWS-native: procedure GetGUIWrappedWideTextByFont(const fontname: String; arg: Integer; width:
@@ -2733,14 +2198,8 @@ void __stdcall GetGUIWrappedWideTextByFont(char *fontname,int arg,int width)
 }
 
 
-// ====================================================================== //
-// addr:      0067cd68
-// name:      GetGUIWrappedWideTextFormatByFont
-// signature: DWS-native: procedure GetGUIWrappedWideTextFormatByFont(const fontname: String; arg, width: Integer)
-// body_size: 268
-// callers (0): (none)
-// callees (13): FUN_00405424, FUN_00405688, FUN_00405b48, FUN_00405b84, FUN_00405cf8, FUN_004a6e54, FUN_0053cbac, FUN_0053f3dc, ... +5 more
-// ====================================================================== //
+// --- GetGUIWrappedWideTextFormatByFont  @0067cd68  body=268  c=0/13 ---
+//   callees: FUN_00405424, FUN_00405688, FUN_00405b48, FUN_00405b84, FUN_00405cf8, FUN_004a6e54, FUN_0053cbac, FUN_0053f3dc, ... +5 more
 
 
 /* DWS-native: procedure GetGUIWrappedWideTextFormatByFont(const fontname: String; arg, width:
@@ -2806,14 +2265,8 @@ void __stdcall GetGUIWrappedWideTextFormatByFont(char *fontname,int arg,int widt
 }
 
 
-// ====================================================================== //
-// addr:      00676870
-// name:      IsGUIShortcutPressed
-// signature: DWS-native: function IsGUIShortcutPressed(const name: String): Boolean
-// body_size: 43
-// callers (0): (none)
-// callees (3): FUN_00710248, FUN_00770440, GetDMScriptRoot
-// ====================================================================== //
+// --- IsGUIShortcutPressed  @00676870  body=43  c=0/3 ---
+//   callees: FUN_00710248, FUN_00770440, GetDMScriptRoot
 
 
 /* DWS-native: function IsGUIShortcutPressed(const name: String): Boolean */
@@ -2838,14 +2291,8 @@ bool __stdcall IsGUIShortcutPressed(char *name)
 }
 
 
-// ====================================================================== //
-// addr:      00676f2c
-// name:      SetGUIAllowDrag
-// signature: DWS-native: procedure SetGUIAllowDrag(index: Integer; drag: Boolean)
-// body_size: 72
-// callers (0): (none)
-// callees (2): FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIAllowDrag  @00676f2c  body=72  c=0/2 ---
+//   callees: FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIAllowDrag(index: Integer; drag: Boolean) */
@@ -2870,14 +2317,8 @@ void __stdcall SetGUIAllowDrag(int index,bool drag)
 }
 
 
-// ====================================================================== //
-// addr:      00676f78
-// name:      SetGUIAllowEvents
-// signature: DWS-native: procedure SetGUIAllowEvents(index: Integer; mouse: Boolean; keyboard: Boolean; focus: Boolean)
-// body_size: 164
-// callers (0): (none)
-// callees (2): FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIAllowEvents  @00676f78  body=164  c=0/2 ---
+//   callees: FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIAllowEvents(index: Integer; mouse: Boolean; keyboard: Boolean; focus:
@@ -2915,14 +2356,8 @@ void __stdcall SetGUIAllowEvents(int index,bool mouse,bool keyboard,bool focus)
 }
 
 
-// ====================================================================== //
-// addr:      00677080
-// name:      SetGUIAllowMouseButtons
-// signature: DWS-native: procedure SetGUIAllowMouseButtons(index: Integer; btnleft, btnright, btnmiddle: Boolean)
-// body_size: 108
-// callers (0): (none)
-// callees (2): FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIAllowMouseButtons  @00677080  body=108  c=0/2 ---
+//   callees: FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIAllowMouseButtons(index: Integer; btnleft, btnright, btnmiddle:
@@ -2952,14 +2387,8 @@ void __stdcall SetGUIAllowMouseButtons(int index,bool btnleft,bool btnright,bool
 }
 
 
-// ====================================================================== //
-// addr:      00674150
-// name:      SetGUIBaseControlVisible
-// signature: DWS-native: procedure SetGUIBaseControlVisible(visible: Boolean)
-// body_size: 28
-// callers (0): (none)
-// callees (2): FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIBaseControlVisible  @00674150  body=28  c=0/2 ---
+//   callees: FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIBaseControlVisible(visible: Boolean) */
@@ -2977,14 +2406,8 @@ void __stdcall SetGUIBaseControlVisible(bool visible)
 }
 
 
-// ====================================================================== //
-// addr:      00673fb4
-// name:      SetGUIBoolValue
-// signature: DWS-native: procedure SetGUIBoolValue(const key: String; value: Boolean)
-// body_size: 37
-// callers (0): (none)
-// callees (3): FUN_00710248, FUN_008641d8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIBoolValue  @00673fb4  body=37  c=0/3 ---
+//   callees: FUN_00710248, FUN_008641d8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIBoolValue(const key: String; value: Boolean) */
@@ -3001,14 +2424,8 @@ void __stdcall SetGUIBoolValue(char *key,bool value)
 }
 
 
-// ====================================================================== //
-// addr:      006740f0
-// name:      SetGUIBoolValueInd
-// signature: DWS-native: procedure SetGUIBoolValueInd(index: Integer; value: Boolean)
-// body_size: 37
-// callers (0): (none)
-// callees (3): FUN_00710248, FUN_0086444c, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIBoolValueInd  @006740f0  body=37  c=0/3 ---
+//   callees: FUN_00710248, FUN_0086444c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIBoolValueInd(index: Integer; value: Boolean) */
@@ -3025,14 +2442,8 @@ void __stdcall SetGUIBoolValueInd(int index,bool value)
 }
 
 
-// ====================================================================== //
-// addr:      00678760
-// name:      SetGUICameraControl
-// signature: DWS-native: procedure SetGUICameraControl(index: Integer)
-// body_size: 43
-// callers (0): (none)
-// callees (3): FUN_007061c8, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUICameraControl  @00678760  body=43  c=0/3 ---
+//   callees: FUN_007061c8, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUICameraControl(index: Integer) */
@@ -3052,14 +2463,8 @@ void __stdcall SetGUICameraControl(int index)
 }
 
 
-// ====================================================================== //
-// addr:      00676bec
-// name:      SetGUIClickStretchLogicByIndex
-// signature: DWS-native: procedure SetGUIClickStretchLogicByIndex(logicindex: Integer)
-// body_size: 444
-// callers (0): (none)
-// callees (3): FUN_007424fc, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- SetGUIClickStretchLogicByIndex  @00676bec  body=444  c=0/3 ---
+//   callees: FUN_007424fc, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: procedure SetGUIClickStretchLogicByIndex(logicindex: Integer) */
@@ -3159,14 +2564,8 @@ void __stdcall SetGUIClickStretchLogicByIndex(int logicindex)
 }
 
 
-// ====================================================================== //
-// addr:      0067e0c4
-// name:      SetGUIClipboardAsText
-// signature: DWS-native: procedure SetGUIClipboardAsText(const v: String)
-// body_size: 20
-// callers (0): (none)
-// callees (2): FUN_00446368, FUN_004467d4
-// ====================================================================== //
+// --- SetGUIClipboardAsText  @0067e0c4  body=20  c=0/2 ---
+//   callees: FUN_00446368, FUN_004467d4
 
 
 /* DWS-native: procedure SetGUIClipboardAsText(const v: String) */
@@ -3182,14 +2581,8 @@ void __stdcall SetGUIClipboardAsText(char *v)
 }
 
 
-// ====================================================================== //
-// addr:      0067a068
-// name:      SetGUIComboBoxDropDown
-// signature: DWS-native: procedure SetGUIComboBoxDropDown(index: Integer; adropdown: Boolean)
-// body_size: 67
-// callers (0): (none)
-// callees (5): FUN_0040470c, FUN_005f629c, FUN_005f62c0, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIComboBoxDropDown  @0067a068  body=67  c=0/5 ---
+//   callees: FUN_0040470c, FUN_005f629c, FUN_005f62c0, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIComboBoxDropDown(index: Integer; adropdown: Boolean) */
@@ -3218,14 +2611,8 @@ void __stdcall SetGUIComboBoxDropDown(int index,bool adropdown)
 }
 
 
-// ====================================================================== //
-// addr:      00675664
-// name:      SetGUICursorByIndex
-// signature: DWS-native: procedure SetGUICursorByIndex(cursor: Integer)
-// body_size: 29
-// callers (0): (none)
-// callees (2): FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUICursorByIndex  @00675664  body=29  c=0/2 ---
+//   callees: FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUICursorByIndex(cursor: Integer) */
@@ -3242,14 +2629,8 @@ void __stdcall SetGUICursorByIndex(int cursor)
 }
 
 
-// ====================================================================== //
-// addr:      0067560c
-// name:      SetGUICursorByName
-// signature: DWS-native: procedure SetGUICursorByName(const cursor: String)
-// body_size: 85
-// callers (0): (none)
-// callees (3): FUN_005a6908, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUICursorByName  @0067560c  body=85  c=0/3 ---
+//   callees: FUN_005a6908, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUICursorByName(const cursor: String) */
@@ -3276,14 +2657,8 @@ void __stdcall SetGUICursorByName(char *cursor)
 }
 
 
-// ====================================================================== //
-// addr:      00675780
-// name:      SetGUIDirectCursorByIndex
-// signature: DWS-native: procedure SetGUIDirectCursorByIndex(value: Integer)
-// body_size: 51
-// callers (0): (none)
-// callees (4): FUN_005a6b60, FUN_00710248, FUN_007174b4, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIDirectCursorByIndex  @00675780  body=51  c=0/4 ---
+//   callees: FUN_005a6b60, FUN_00710248, FUN_007174b4, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIDirectCursorByIndex(value: Integer) */
@@ -3304,14 +2679,8 @@ void __stdcall SetGUIDirectCursorByIndex(int value)
 }
 
 
-// ====================================================================== //
-// addr:      00675704
-// name:      SetGUIDirectCursorByName
-// signature: DWS-native: procedure SetGUIDirectCursorByName(const value: String)
-// body_size: 124
-// callers (0): (none)
-// callees (5): FUN_005a6908, FUN_005a6b60, FUN_00710248, FUN_007174b4, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIDirectCursorByName  @00675704  body=124  c=0/5 ---
+//   callees: FUN_005a6908, FUN_005a6b60, FUN_00710248, FUN_007174b4, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIDirectCursorByName(const value: String) */
@@ -3346,14 +2715,8 @@ void __stdcall SetGUIDirectCursorByName(char *value)
 }
 
 
-// ====================================================================== //
-// addr:      00673f3c
-// name:      SetGUIFloatValue
-// signature: DWS-native: procedure SetGUIFloatValue(const key: String; value: Float)
-// body_size: 37
-// callers (0): (none)
-// callees (3): FUN_00710248, FUN_00864040, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIFloatValue  @00673f3c  body=37  c=0/3 ---
+//   callees: FUN_00710248, FUN_00864040, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIFloatValue(const key: String; value: Float) */
@@ -3371,14 +2734,8 @@ void __stdcall SetGUIFloatValue(char *key,float value)
 }
 
 
-// ====================================================================== //
-// addr:      006740a4
-// name:      SetGUIFloatValueInd
-// signature: DWS-native: procedure SetGUIFloatValueInd(index: Integer; value: Float)
-// body_size: 37
-// callers (0): (none)
-// callees (3): FUN_00710248, FUN_0086429c, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIFloatValueInd  @006740a4  body=37  c=0/3 ---
+//   callees: FUN_00710248, FUN_0086429c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIFloatValueInd(index: Integer; value: Float) */
@@ -3396,14 +2753,8 @@ void __stdcall SetGUIFloatValueInd(int index,float value)
 }
 
 
-// ====================================================================== //
-// addr:      00677928
-// name:      SetGUIFontCharOffsetX
-// signature: DWS-native: procedure SetGUIFontCharOffsetX(const fontname: String; const ch, val: Integer)
-// body_size: 105
-// callers (0): (none)
-// callees (6): FUN_0053c32c, FUN_005a4734, FUN_005a4e78, FUN_005a566c, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIFontCharOffsetX  @00677928  body=105  c=0/6 ---
+//   callees: FUN_0053c32c, FUN_005a4734, FUN_005a4e78, FUN_005a566c, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIFontCharOffsetX(const fontname: String; const ch, val: Integer) */
@@ -3431,14 +2782,8 @@ void __stdcall SetGUIFontCharOffsetX(char *fontname,int ch,int val)
 }
 
 
-// ====================================================================== //
-// addr:      00677a0c
-// name:      SetGUIFontCharWidth
-// signature: DWS-native: procedure SetGUIFontCharWidth(const fontname: String; const ch, val: Integer)
-// body_size: 52
-// callers (0): (none)
-// callees (4): FUN_0053c354, FUN_005a4734, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIFontCharWidth  @00677a0c  body=52  c=0/4 ---
+//   callees: FUN_0053c354, FUN_005a4734, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIFontCharWidth(const fontname: String; const ch, val: Integer) */
@@ -3458,14 +2803,8 @@ void __stdcall SetGUIFontCharWidth(char *fontname,int ch,int val)
 }
 
 
-// ====================================================================== //
-// addr:      0067de34
-// name:      SetGUIFontCollectionFileName
-// signature: DWS-native: procedure SetGUIFontCollectionFileName(const val: String)
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_00753914, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIFontCollectionFileName  @0067de34  body=26  c=0/2 ---
+//   callees: FUN_00753914, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIFontCollectionFileName(const val: String) */
@@ -3481,14 +2820,8 @@ void __stdcall SetGUIFontCollectionFileName(char *val)
 }
 
 
-// ====================================================================== //
-// addr:      0067c630
-// name:      SetGUIHintWaitDelay
-// signature: DWS-native: procedure SetGUIHintWaitDelay(const val: Float)
-// body_size: 29
-// callers (0): (none)
-// callees (2): FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIHintWaitDelay  @0067c630  body=29  c=0/2 ---
+//   callees: FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIHintWaitDelay(const val: Float) */
@@ -3505,14 +2838,8 @@ void __stdcall SetGUIHintWaitDelay(float val)
 }
 
 
-// ====================================================================== //
-// addr:      00673ef0
-// name:      SetGUIIntValue
-// signature: DWS-native: procedure SetGUIIntValue(const key: String; value: Integer)
-// body_size: 37
-// callers (0): (none)
-// callees (3): FUN_00710248, FUN_008640f4, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIIntValue  @00673ef0  body=37  c=0/3 ---
+//   callees: FUN_00710248, FUN_008640f4, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIIntValue(const key: String; value: Integer) */
@@ -3529,14 +2856,8 @@ void __stdcall SetGUIIntValue(char *key,int value)
 }
 
 
-// ====================================================================== //
-// addr:      00674050
-// name:      SetGUIIntValueInd
-// signature: DWS-native: procedure SetGUIIntValueInd(index: Integer; value: Integer)
-// body_size: 37
-// callers (0): (none)
-// callees (3): FUN_00710248, FUN_00864350, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIIntValueInd  @00674050  body=37  c=0/3 ---
+//   callees: FUN_00710248, FUN_00864350, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIIntValueInd(index: Integer; value: Integer) */
@@ -3553,14 +2874,8 @@ void __stdcall SetGUIIntValueInd(int index,int value)
 }
 
 
-// ====================================================================== //
-// addr:      0067c5f4
-// name:      SetGUIKeyDoubleDelay
-// signature: DWS-native: procedure SetGUIKeyDoubleDelay(const val: Float)
-// body_size: 29
-// callers (0): (none)
-// callees (2): FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIKeyDoubleDelay  @0067c5f4  body=29  c=0/2 ---
+//   callees: FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIKeyDoubleDelay(const val: Float) */
@@ -3577,14 +2892,8 @@ void __stdcall SetGUIKeyDoubleDelay(float val)
 }
 
 
-// ====================================================================== //
-// addr:      0067c5b8
-// name:      SetGUIKeyRepeatDelay
-// signature: DWS-native: procedure SetGUIKeyRepeatDelay(const val: Float)
-// body_size: 29
-// callers (0): (none)
-// callees (2): FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIKeyRepeatDelay  @0067c5b8  body=29  c=0/2 ---
+//   callees: FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIKeyRepeatDelay(const val: Float) */
@@ -3601,14 +2910,8 @@ void __stdcall SetGUIKeyRepeatDelay(float val)
 }
 
 
-// ====================================================================== //
-// addr:      006763c0
-// name:      SetGUILoadProgressBarActiveIndex
-// signature: DWS-native: procedure SetGUILoadProgressBarActiveIndex(index: Integer)
-// body_size: 24
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUILoadProgressBarActiveIndex  @006763c0  body=24  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUILoadProgressBarActiveIndex(index: Integer) */
@@ -3624,14 +2927,8 @@ void __stdcall SetGUILoadProgressBarActiveIndex(int index)
 }
 
 
-// ====================================================================== //
-// addr:      006763d8
-// name:      SetGUILoadProgressBarActiveName
-// signature: DWS-native: procedure SetGUILoadProgressBarActiveName(const name: String)
-// body_size: 50
-// callers (0): (none)
-// callees (2): FUN_005dcc24, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUILoadProgressBarActiveName  @006763d8  body=50  c=0/2 ---
+//   callees: FUN_005dcc24, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUILoadProgressBarActiveName(const name: String) */
@@ -3650,14 +2947,8 @@ void __stdcall SetGUILoadProgressBarActiveName(char *name)
 }
 
 
-// ====================================================================== //
-// addr:      00676378
-// name:      SetGUIMinimapZoom
-// signature: DWS-native: procedure SetGUIMinimapZoom(zoom: Float)
-// body_size: 35
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIMinimapZoom  @00676378  body=35  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIMinimapZoom(zoom: Float) */
@@ -3674,14 +2965,8 @@ void __stdcall SetGUIMinimapZoom(float zoom)
 }
 
 
-// ====================================================================== //
-// addr:      0067a828
-// name:      SetGUIPageControlActivePage
-// signature: DWS-native: procedure SetGUIPageControlActivePage(aindex: Integer; apageindex: Integer)
-// body_size: 92
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_005f6af0, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIPageControlActivePage  @0067a828  body=92  c=0/4 ---
+//   callees: FUN_0040470c, FUN_005f6af0, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIPageControlActivePage(aindex: Integer; apageindex: Integer) */
@@ -3708,14 +2993,8 @@ void __stdcall SetGUIPageControlActivePage(int aindex,int apageindex)
 }
 
 
-// ====================================================================== //
-// addr:      0067a7f0
-// name:      SetGUIPageControlActivePageByName
-// signature: DWS-native: procedure SetGUIPageControlActivePageByName(aindex: Integer; const spagename: String)
-// body_size: 55
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_005f6b10, FUN_007061c8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIPageControlActivePageByName  @0067a7f0  body=55  c=0/4 ---
+//   callees: FUN_0040470c, FUN_005f6b10, FUN_007061c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIPageControlActivePageByName(aindex: Integer; const spagename: String)
@@ -3740,14 +3019,8 @@ void __stdcall SetGUIPageControlActivePageByName(int aindex,char *spagename)
 }
 
 
-// ====================================================================== //
-// addr:      0067b714
-// name:      SetGUIPlayerByHandle
-// signature: DWS-native: procedure SetGUIPlayerByHandle(plhandle: Integer)
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_00740878, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIPlayerByHandle  @0067b714  body=26  c=0/2 ---
+//   callees: FUN_00740878, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIPlayerByHandle(plhandle: Integer) */
@@ -3763,14 +3036,8 @@ void __stdcall SetGUIPlayerByHandle(int plhandle)
 }
 
 
-// ====================================================================== //
-// addr:      0067640c
-// name:      SetGUISaveProgressBarActiveIndex
-// signature: DWS-native: procedure SetGUISaveProgressBarActiveIndex(index: Integer)
-// body_size: 24
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUISaveProgressBarActiveIndex  @0067640c  body=24  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUISaveProgressBarActiveIndex(index: Integer) */
@@ -3786,14 +3053,8 @@ void __stdcall SetGUISaveProgressBarActiveIndex(int index)
 }
 
 
-// ====================================================================== //
-// addr:      00676424
-// name:      SetGUISaveProgressBarActiveName
-// signature: DWS-native: procedure SetGUISaveProgressBarActiveName(const name: String)
-// body_size: 50
-// callers (0): (none)
-// callees (2): FUN_005dcc24, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUISaveProgressBarActiveName  @00676424  body=50  c=0/2 ---
+//   callees: FUN_005dcc24, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUISaveProgressBarActiveName(const name: String) */
@@ -3812,14 +3073,7 @@ void __stdcall SetGUISaveProgressBarActiveName(char *name)
 }
 
 
-// ====================================================================== //
-// addr:      00675848
-// name:      SetGUISelectionEnable
-// signature: DWS-native: procedure SetGUISelectionEnable(enable: Boolean)
-// body_size: 7
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SetGUISelectionEnable  @00675848  body=7  c=0/0 ---
 
 
 /* DWS-native: procedure SetGUISelectionEnable(enable: Boolean) */
@@ -3831,14 +3085,8 @@ void __stdcall SetGUISelectionEnable(bool enable)
 }
 
 
-// ====================================================================== //
-// addr:      00676a90
-// name:      SetGUIStretchBrushRenderAddMode
-// signature: DWS-native: procedure SetGUIStretchBrushRenderAddMode(bvalue: Boolean)
-// body_size: 32
-// callers (0): (none)
-// callees (2): FUN_00742070, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIStretchBrushRenderAddMode  @00676a90  body=32  c=0/2 ---
+//   callees: FUN_00742070, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIStretchBrushRenderAddMode(bvalue: Boolean) */
@@ -3855,14 +3103,8 @@ void __stdcall SetGUIStretchBrushRenderAddMode(bool bvalue)
 }
 
 
-// ====================================================================== //
-// addr:      00673ea0
-// name:      SetGUIValue
-// signature: DWS-native: procedure SetGUIValue(const key: String; const value: String)
-// body_size: 37
-// callers (0): (none)
-// callees (3): FUN_00710248, FUN_00863fd0, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIValue  @00673ea0  body=37  c=0/3 ---
+//   callees: FUN_00710248, FUN_00863fd0, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIValue(const key: String; const value: String) */
@@ -3879,14 +3121,8 @@ void __stdcall SetGUIValue(char *key,char *value)
 }
 
 
-// ====================================================================== //
-// addr:      00673fdc
-// name:      SetGUIValueInd
-// signature: DWS-native: procedure SetGUIValueInd(index: Integer; const value: String)
-// body_size: 37
-// callers (0): (none)
-// callees (3): FUN_00710248, FUN_0086422c, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIValueInd  @00673fdc  body=37  c=0/3 ---
+//   callees: FUN_00710248, FUN_0086422c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIValueInd(index: Integer; const value: String) */
@@ -3903,14 +3139,8 @@ void __stdcall SetGUIValueInd(int index,char *value)
 }
 
 
-// ====================================================================== //
-// addr:      00676a74
-// name:      SetGUIVisibleStretchBrushRender
-// signature: DWS-native: procedure SetGUIVisibleStretchBrushRender(brender: Boolean)
-// body_size: 27
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIVisibleStretchBrushRender  @00676a74  body=27  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIVisibleStretchBrushRender(brender: Boolean) */
@@ -3926,14 +3156,8 @@ void __stdcall SetGUIVisibleStretchBrushRender(bool brender)
 }
 
 
-// ====================================================================== //
-// addr:      006769d0
-// name:      SetGUIVisibleStretchBrushVisualizer
-// signature: DWS-native: procedure SetGUIVisibleStretchBrushVisualizer(plhandle: Integer; busetarget: Boolean)
-// body_size: 143
-// callers (0): (none)
-// callees (8): FUN_00706180, FUN_007415a0, FUN_00742070, FUN_00742a2c, FUN_00795ccc, FUN_00795d20, FUN_00795e18, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIVisibleStretchBrushVisualizer  @006769d0  body=143  c=0/8 ---
+//   callees: FUN_00706180, FUN_007415a0, FUN_00742070, FUN_00742a2c, FUN_00795ccc, FUN_00795d20, FUN_00795e18, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIVisibleStretchBrushVisualizer(plhandle: Integer; busetarget: Boolean)

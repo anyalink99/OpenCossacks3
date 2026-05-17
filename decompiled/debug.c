@@ -4,30 +4,24 @@
 // =============================================================== //
 //
 // Table of contents:
-//   DebugDrawAxis                                                @ 006ec668  body=155, callers=0
-//   DebugDrawBox                                                 @ 006ebe80  body=1251, callers=1
-//   DebugDrawClean                                               @ 006ebd30  body=112, callers=0
-//   DebugDrawLine                                                @ 006ebda0  body=174, callers=2
-//   DebugDrawSphere                                              @ 006ec364  body=769, callers=0
-//   DebugOGLInfo                                                 @ 006ecb74  body=40, callers=0
-//   DebugTextClean                                               @ 006ec824  body=96, callers=0
-//   DebugTextCount                                               @ 006ec884  body=23, callers=0
-//   DebugTextDelete                                              @ 006ec89c  body=58, callers=0
-//   DebugTextIndexByID                                           @ 006ecb20  body=84, callers=0
-//   DebugTextReadByIndex                                         @ 006eca04  body=282, callers=0
-//   DebugTextWrite                                               @ 006ec710  body=270, callers=0
-//   DebugTextWriteByIndex                                        @ 006ec8d8  body=287, callers=0
+//   DebugDrawAxis                                                @ 006ec668  body=155, c=0/5
+//   DebugDrawBox                                                 @ 006ebe80  body=1251, c=1/3
+//   DebugDrawClean                                               @ 006ebd30  body=112, c=0/3
+//   DebugDrawLine                                                @ 006ebda0  body=174, c=2/6
+//   DebugDrawSphere                                              @ 006ec364  body=769, c=0/3
+//   DebugOGLInfo                                                 @ 006ecb74  body=40, c=0/3
+//   DebugTextClean                                               @ 006ec824  body=96, c=0/3
+//   DebugTextCount                                               @ 006ec884  body=23, c=0/1
+//   DebugTextDelete                                              @ 006ec89c  body=58, c=0/2
+//   DebugTextIndexByID                                           @ 006ecb20  body=84, c=0/3
+//   DebugTextReadByIndex                                         @ 006eca04  body=282, c=0/8
+//   DebugTextWrite                                               @ 006ec710  body=270, c=0/13
+//   DebugTextWriteByIndex                                        @ 006ec8d8  body=287, c=0/15
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      006ec668
-// name:      DebugDrawAxis
-// signature: DWS-native: procedure DebugDrawAxis(const name: string; x, y, z, nx, ny, nz: Float; r, g, b: Float)
-// body_size: 155
-// callers (0): (none)
-// callees (5): DebugDrawBox, DebugDrawLine, FUN_004a2144, FUN_004a31fc, FUN_004a328c
-// ====================================================================== //
+// --- DebugDrawAxis  @006ec668  body=155  c=0/5 ---
+//   callees: DebugDrawBox, DebugDrawLine, FUN_004a2144, FUN_004a31fc, FUN_004a328c
 
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -56,14 +50,9 @@ DebugDrawAxis(char *name,float x,float y,float z,float nx,float ny,float nz,floa
 }
 
 
-// ====================================================================== //
-// addr:      006ebe80
-// name:      DebugDrawBox
-// signature: DWS-native: procedure DebugDrawBox(const name: string; x, y, z, size, r, g, b: Float)
-// body_size: 1251
-// callers (1): DebugDrawAxis
-// callees (3): FUN_004a2144, FUN_004a27a4, FUN_006ebe50
-// ====================================================================== //
+// --- DebugDrawBox  @006ebe80  body=1251  c=1/3 ---
+//   callees: FUN_004a2144, FUN_004a27a4, FUN_006ebe50
+//   callers: DebugDrawAxis
 
 
 /* DWS-native: procedure DebugDrawBox(const name: string; x, y, z, size, r, g, b: Float) */
@@ -171,14 +160,8 @@ void __stdcall DebugDrawBox(char *name,float x,float y,float z,float size,float 
 }
 
 
-// ====================================================================== //
-// addr:      006ebd30
-// name:      DebugDrawClean
-// signature: DWS-native: procedure DebugDrawClean(const name: string)
-// body_size: 112
-// callers (0): (none)
-// callees (3): FUN_0040be30, FUN_0089df30, FUN_0089e128
-// ====================================================================== //
+// --- DebugDrawClean  @006ebd30  body=112  c=0/3 ---
+//   callees: FUN_0040be30, FUN_0089df30, FUN_0089e128
 
 
 /* DWS-native: procedure DebugDrawClean(const name: string) */
@@ -209,14 +192,9 @@ LAB_006ebd7f:
 }
 
 
-// ====================================================================== //
-// addr:      006ebda0
-// name:      DebugDrawLine
-// signature: DWS-native: procedure DebugDrawLine(const name: string; x1, y1, z1, x2, y2, z2: Float; r, g, b: Float)
-// body_size: 174
-// callers (2): DebugDrawAxis, FUN_006ebe50
-// callees (6): FUN_00404544, FUN_00405454, FUN_006ebbe0, FUN_00883154, FUN_0089dd90, GetDMScriptRoot
-// ====================================================================== //
+// --- DebugDrawLine  @006ebda0  body=174  c=2/6 ---
+//   callees: FUN_00404544, FUN_00405454, FUN_006ebbe0, FUN_00883154, FUN_0089dd90, GetDMScriptRoot
+//   callers: DebugDrawAxis, FUN_006ebe50
 
 
 /* DWS-native: procedure DebugDrawLine(const name: string; x1, y1, z1, x2, y2, z2: Float; r, g, b:
@@ -252,14 +230,8 @@ DebugDrawLine(char *name,float x1,float y1,float z1,float x2,float y2,float z2,f
 }
 
 
-// ====================================================================== //
-// addr:      006ec364
-// name:      DebugDrawSphere
-// signature: DWS-native: procedure DebugDrawSphere(const name: string; x, y, z, radius: Float; slices, stacks: Integer; r, g, b: Float)
-// body_size: 769
-// callers (0): (none)
-// callees (3): FUN_00439f20, FUN_00439fa8, FUN_006ebe50
-// ====================================================================== //
+// --- DebugDrawSphere  @006ec364  body=769  c=0/3 ---
+//   callees: FUN_00439f20, FUN_00439fa8, FUN_006ebe50
 
 
 /* DWS-native: procedure DebugDrawSphere(const name: string; x, y, z, radius: Float; slices, stacks:
@@ -360,14 +332,8 @@ DebugDrawSphere(char *name,float x,float y,float z,float radius,int slices,int s
 }
 
 
-// ====================================================================== //
-// addr:      006ecb74
-// name:      DebugOGLInfo
-// signature: DWS-native: procedure DebugOGLInfo(var iglvendor: Integer; var iglversion: Integer; var iglrenderer: Integer)
-// body_size: 40
-// callers (0): (none)
-// callees (3): FUN_004b004c, FUN_004b016c, FUN_004b0234
-// ====================================================================== //
+// --- DebugOGLInfo  @006ecb74  body=40  c=0/3 ---
+//   callees: FUN_004b004c, FUN_004b016c, FUN_004b0234
 
 
 /* DWS-native: procedure DebugOGLInfo(var iglvendor: Integer; var iglversion: Integer; var
@@ -389,14 +355,8 @@ void __stdcall DebugOGLInfo(int *iglvendor,int *iglversion,int *iglrenderer)
 }
 
 
-// ====================================================================== //
-// addr:      006ec824
-// name:      DebugTextClean
-// signature: DWS-native: procedure DebugTextClean(const id: string)
-// body_size: 96
-// callers (0): (none)
-// callees (3): FUN_0040be30, FUN_004c9d70, FUN_004c9d90
-// ====================================================================== //
+// --- DebugTextClean  @006ec824  body=96  c=0/3 ---
+//   callees: FUN_0040be30, FUN_004c9d70, FUN_004c9d90
 
 
 /* DWS-native: procedure DebugTextClean(const id: string) */
@@ -432,14 +392,8 @@ LAB_006ec865:
 }
 
 
-// ====================================================================== //
-// addr:      006ec884
-// name:      DebugTextCount
-// signature: DWS-native: function DebugTextCount: Integer
-// body_size: 23
-// callers (0): (none)
-// callees (1): FUN_004c9d90
-// ====================================================================== //
+// --- DebugTextCount  @006ec884  body=23  c=0/1 ---
+//   callees: FUN_004c9d90
 
 
 /* DWS-native: function DebugTextCount: Integer */
@@ -457,14 +411,8 @@ int __stdcall DebugTextCount(void)
 }
 
 
-// ====================================================================== //
-// addr:      006ec89c
-// name:      DebugTextDelete
-// signature: DWS-native: procedure DebugTextDelete(const index: Integer)
-// body_size: 58
-// callers (0): (none)
-// callees (2): FUN_004c9d70, FUN_004c9d90
-// ====================================================================== //
+// --- DebugTextDelete  @006ec89c  body=58  c=0/2 ---
+//   callees: FUN_004c9d70, FUN_004c9d90
 
 
 /* DWS-native: procedure DebugTextDelete(const index: Integer) */
@@ -486,14 +434,8 @@ void __stdcall DebugTextDelete(int index)
 }
 
 
-// ====================================================================== //
-// addr:      006ecb20
-// name:      DebugTextIndexByID
-// signature: DWS-native: function DebugTextIndexByID(const id: String): Integer
-// body_size: 84
-// callers (0): (none)
-// callees (3): FUN_0040be30, FUN_004c9d70, FUN_004c9d90
-// ====================================================================== //
+// --- DebugTextIndexByID  @006ecb20  body=84  c=0/3 ---
+//   callees: FUN_0040be30, FUN_004c9d70, FUN_004c9d90
 
 
 /* DWS-native: function DebugTextIndexByID(const id: String): Integer */
@@ -523,14 +465,8 @@ int __stdcall DebugTextIndexByID(char *id)
 }
 
 
-// ====================================================================== //
-// addr:      006eca04
-// name:      DebugTextReadByIndex
-// signature: DWS-native: procedure DebugTextReadByIndex(const index: Integer; var id, font, text: string; var x, y, z, scale, r, g, b, a: Float; var align, layout: Integer)
-// body_size: 282
-// callers (0): (none)
-// callees (8): FUN_0040470c, FUN_00405400, FUN_00405454, FUN_004c9d70, FUN_004c9d90, FUN_005a4818, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- DebugTextReadByIndex  @006eca04  body=282  c=0/8 ---
+//   callees: FUN_0040470c, FUN_00405400, FUN_00405454, FUN_004c9d70, FUN_004c9d90, FUN_005a4818, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure DebugTextReadByIndex(const index: Integer; var id, font, text: string; var
@@ -584,14 +520,8 @@ DebugTextReadByIndex
 }
 
 
-// ====================================================================== //
-// addr:      006ec710
-// name:      DebugTextWrite
-// signature: DWS-native: procedure DebugTextWrite(const id, font, text: string; x, y, z, scale, r, g, b, a: Float; align, layout: Integer)
-// body_size: 270
-// callers (0): (none)
-// callees (13): FUN_004cc3b4, FUN_004cc3c0, FUN_004e9bf0, FUN_0053da24, FUN_0053da6c, FUN_0053da8c, FUN_0053da9c, FUN_005a47c0, ... +5 more
-// ====================================================================== //
+// --- DebugTextWrite  @006ec710  body=270  c=0/13 ---
+//   callees: FUN_004cc3b4, FUN_004cc3c0, FUN_004e9bf0, FUN_0053da24, FUN_0053da6c, FUN_0053da8c, FUN_0053da9c, FUN_005a47c0, ... +5 more
 
 
 /* DWS-native: procedure DebugTextWrite(const id, font, text: string; x, y, z, scale, r, g, b, a:
@@ -633,14 +563,8 @@ DebugTextWrite(char *id,char *font,char *text,float x,float y,float z,float scal
 }
 
 
-// ====================================================================== //
-// addr:      006ec8d8
-// name:      DebugTextWriteByIndex
-// signature: DWS-native: procedure DebugTextWriteByIndex(const index: Integer; id, font, text: string; x, y, z, scale, r, g, b, a: Float; align, layout: Integer)
-// body_size: 287
-// callers (0): (none)
-// callees (15): FUN_0040470c, FUN_00405424, FUN_004058b0, FUN_004c9d70, FUN_004c9d90, FUN_004e9bf0, FUN_0053da24, FUN_0053da6c, ... +7 more
-// ====================================================================== //
+// --- DebugTextWriteByIndex  @006ec8d8  body=287  c=0/15 ---
+//   callees: FUN_0040470c, FUN_00405424, FUN_004058b0, FUN_004c9d70, FUN_004c9d90, FUN_004e9bf0, FUN_0053da24, FUN_0053da6c, ... +7 more
 
 
 /* DWS-native: procedure DebugTextWriteByIndex(const index: Integer; id, font, text: string; x, y,

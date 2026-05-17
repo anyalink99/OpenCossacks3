@@ -4,87 +4,81 @@
 // =============================================================== //
 //
 // Table of contents:
-//   GUIEventAccepted                                             @ 0067dc08  body=48, callers=0
-//   GUIEventInfo                                                 @ 0067dc6c  body=44, callers=0
-//   GUIEventSender                                               @ 0067dc98  body=20, callers=0
-//   GUIEventToInherited                                          @ 0067dbd4  body=52, callers=0
-//   GUIEventToParent                                             @ 0067dba0  body=52, callers=0
-//   GetGUIEventMouseWheelDelta                                   @ 0067de00  body=20, callers=0
-//   GetGUIEventStateOnAfterFullLoadMap                           @ 0067c0a4  body=34, callers=0
-//   GetGUIEventStateOnAfterLoadMap                               @ 0067c080  body=34, callers=0
-//   GetGUIEventStateOnAfterSaveMap                               @ 0067c0ec  body=34, callers=0
-//   GetGUIEventStateOnBeforeCmdExecute                           @ 0067bf3c  body=34, callers=0
-//   GetGUIEventStateOnBeforeLoadMap                              @ 0067c05c  body=34, callers=0
-//   GetGUIEventStateOnBeforeSaveMap                              @ 0067c0c8  body=34, callers=0
-//   GetGUIEventStateOnBeginSelection                             @ 0067be88  body=34, callers=0
-//   GetGUIEventStateOnCameraDistance                             @ 0067bef4  body=34, callers=0
-//   GetGUIEventStateOnCameraRotate                               @ 0067bed0  body=34, callers=0
-//   GetGUIEventStateOnChange                                     @ 0067bff0  body=34, callers=0
-//   GetGUIEventStateOnClickGUI                                   @ 0067bd68  body=34, callers=0
-//   GetGUIEventStateOnCmdExecute                                 @ 0067bf18  body=34, callers=0
-//   GetGUIEventStateOnCreateGUI                                  @ 0067bcb4  body=34, callers=0
-//   GetGUIEventStateOnDestroyGUI                                 @ 0067bcd8  body=34, callers=0
-//   GetGUIEventStateOnEndSelection                               @ 0067beac  body=34, callers=0
-//   GetGUIEventStateOnGUIHookEvent                               @ 0067c038  body=34, callers=0
-//   GetGUIEventStateOnHintGUI                                    @ 0067be40  body=34, callers=0
-//   GetGUIEventStateOnKeyDown                                    @ 0067bfcc  body=34, callers=0
-//   GetGUIEventStateOnLanChange                                  @ 0067c014  body=34, callers=0
-//   GetGUIEventStateOnMouseDown                                  @ 0067bdf8  body=34, callers=0
-//   GetGUIEventStateOnMouseEnterGUI                              @ 0067bd8c  body=34, callers=0
-//   GetGUIEventStateOnMouseLeaveGUI                              @ 0067bdb0  body=34, callers=0
-//   GetGUIEventStateOnMouseMove                                  @ 0067bdd4  body=34, callers=0
-//   GetGUIEventStateOnMouseUp                                    @ 0067be1c  body=34, callers=0
-//   GetGUIEventStateOnMouseWheel                                 @ 0067ddb8  body=34, callers=0
-//   GetGUIEventStateOnPressGUI                                   @ 0067bd20  body=34, callers=0
-//   GetGUIEventStateOnPressMiniMap                               @ 0067bf84  body=34, callers=0
-//   GetGUIEventStateOnProcessSelection                           @ 0067be64  body=34, callers=0
-//   GetGUIEventStateOnProgressGUI                                @ 0067bf60  body=34, callers=0
-//   GetGUIEventStateOnResizeGUI                                  @ 0067bfa8  body=34, callers=0
-//   GetGUIEventStateOnUnPressGUI                                 @ 0067bd44  body=34, callers=0
-//   GetGUIEventStateOnUpdateGUI                                  @ 0067bcfc  body=34, callers=0
-//   SetGUIEventStateOnAfterFullLoadMap                           @ 0067c500  body=33, callers=0
-//   SetGUIEventStateOnAfterLoadMap                               @ 0067c4dc  body=33, callers=0
-//   SetGUIEventStateOnAfterSaveMap                               @ 0067c548  body=33, callers=0
-//   SetGUIEventStateOnBeforeCmdExecute                           @ 0067c398  body=33, callers=0
-//   SetGUIEventStateOnBeforeLoadMap                              @ 0067c4b8  body=33, callers=0
-//   SetGUIEventStateOnBeforeSaveMap                              @ 0067c524  body=33, callers=0
-//   SetGUIEventStateOnBeginSelection                             @ 0067c2e4  body=33, callers=0
-//   SetGUIEventStateOnCameraDistance                             @ 0067c350  body=33, callers=0
-//   SetGUIEventStateOnCameraRotate                               @ 0067c32c  body=33, callers=0
-//   SetGUIEventStateOnChange                                     @ 0067c44c  body=33, callers=0
-//   SetGUIEventStateOnClickGUI                                   @ 0067c1c4  body=33, callers=0
-//   SetGUIEventStateOnCmdExecute                                 @ 0067c374  body=33, callers=0
-//   SetGUIEventStateOnCreateGUI                                  @ 0067c110  body=33, callers=0
-//   SetGUIEventStateOnDestroyGUI                                 @ 0067c134  body=33, callers=0
-//   SetGUIEventStateOnEndSelection                               @ 0067c308  body=33, callers=0
-//   SetGUIEventStateOnGUIHookEvent                               @ 0067c494  body=33, callers=0
-//   SetGUIEventStateOnHintGUI                                    @ 0067c29c  body=33, callers=0
-//   SetGUIEventStateOnKeyDown                                    @ 0067c428  body=33, callers=0
-//   SetGUIEventStateOnLanChange                                  @ 0067c470  body=33, callers=0
-//   SetGUIEventStateOnMouseDown                                  @ 0067c254  body=33, callers=0
-//   SetGUIEventStateOnMouseEnterGUI                              @ 0067c1e8  body=33, callers=0
-//   SetGUIEventStateOnMouseLeaveGUI                              @ 0067c20c  body=33, callers=0
-//   SetGUIEventStateOnMouseMove                                  @ 0067c230  body=33, callers=0
-//   SetGUIEventStateOnMouseUp                                    @ 0067c278  body=33, callers=0
-//   SetGUIEventStateOnMouseWheel                                 @ 0067dddc  body=33, callers=0
-//   SetGUIEventStateOnPressGUI                                   @ 0067c17c  body=33, callers=0
-//   SetGUIEventStateOnPressMiniMap                               @ 0067c3e0  body=33, callers=0
-//   SetGUIEventStateOnProcessSelection                           @ 0067c2c0  body=33, callers=0
-//   SetGUIEventStateOnProgressGUI                                @ 0067c3bc  body=33, callers=0
-//   SetGUIEventStateOnResizeGUI                                  @ 0067c404  body=33, callers=0
-//   SetGUIEventStateOnUnPressGUI                                 @ 0067c1a0  body=33, callers=0
-//   SetGUIEventStateOnUpdateGUI                                  @ 0067c158  body=33, callers=0
+//   GUIEventAccepted                                             @ 0067dc08  body=48, c=0/4
+//   GUIEventInfo                                                 @ 0067dc6c  body=44, c=0/3
+//   GUIEventSender                                               @ 0067dc98  body=20, c=0/2
+//   GUIEventToInherited                                          @ 0067dbd4  body=52, c=0/4
+//   GUIEventToParent                                             @ 0067dba0  body=52, c=0/4
+//   GetGUIEventMouseWheelDelta                                   @ 0067de00  body=20, c=0/2
+//   GetGUIEventStateOnAfterFullLoadMap                           @ 0067c0a4  body=34, c=0/3
+//   GetGUIEventStateOnAfterLoadMap                               @ 0067c080  body=34, c=0/3
+//   GetGUIEventStateOnAfterSaveMap                               @ 0067c0ec  body=34, c=0/3
+//   GetGUIEventStateOnBeforeCmdExecute                           @ 0067bf3c  body=34, c=0/3
+//   GetGUIEventStateOnBeforeLoadMap                              @ 0067c05c  body=34, c=0/3
+//   GetGUIEventStateOnBeforeSaveMap                              @ 0067c0c8  body=34, c=0/3
+//   GetGUIEventStateOnBeginSelection                             @ 0067be88  body=34, c=0/3
+//   GetGUIEventStateOnCameraDistance                             @ 0067bef4  body=34, c=0/3
+//   GetGUIEventStateOnCameraRotate                               @ 0067bed0  body=34, c=0/3
+//   GetGUIEventStateOnChange                                     @ 0067bff0  body=34, c=0/3
+//   GetGUIEventStateOnClickGUI                                   @ 0067bd68  body=34, c=0/3
+//   GetGUIEventStateOnCmdExecute                                 @ 0067bf18  body=34, c=0/3
+//   GetGUIEventStateOnCreateGUI                                  @ 0067bcb4  body=34, c=0/3
+//   GetGUIEventStateOnDestroyGUI                                 @ 0067bcd8  body=34, c=0/3
+//   GetGUIEventStateOnEndSelection                               @ 0067beac  body=34, c=0/3
+//   GetGUIEventStateOnGUIHookEvent                               @ 0067c038  body=34, c=0/3
+//   GetGUIEventStateOnHintGUI                                    @ 0067be40  body=34, c=0/3
+//   GetGUIEventStateOnKeyDown                                    @ 0067bfcc  body=34, c=0/3
+//   GetGUIEventStateOnLanChange                                  @ 0067c014  body=34, c=0/3
+//   GetGUIEventStateOnMouseDown                                  @ 0067bdf8  body=34, c=0/3
+//   GetGUIEventStateOnMouseEnterGUI                              @ 0067bd8c  body=34, c=0/3
+//   GetGUIEventStateOnMouseLeaveGUI                              @ 0067bdb0  body=34, c=0/3
+//   GetGUIEventStateOnMouseMove                                  @ 0067bdd4  body=34, c=0/3
+//   GetGUIEventStateOnMouseUp                                    @ 0067be1c  body=34, c=0/3
+//   GetGUIEventStateOnMouseWheel                                 @ 0067ddb8  body=34, c=0/3
+//   GetGUIEventStateOnPressGUI                                   @ 0067bd20  body=34, c=0/3
+//   GetGUIEventStateOnPressMiniMap                               @ 0067bf84  body=34, c=0/3
+//   GetGUIEventStateOnProcessSelection                           @ 0067be64  body=34, c=0/3
+//   GetGUIEventStateOnProgressGUI                                @ 0067bf60  body=34, c=0/3
+//   GetGUIEventStateOnResizeGUI                                  @ 0067bfa8  body=34, c=0/3
+//   GetGUIEventStateOnUnPressGUI                                 @ 0067bd44  body=34, c=0/3
+//   GetGUIEventStateOnUpdateGUI                                  @ 0067bcfc  body=34, c=0/3
+//   SetGUIEventStateOnAfterFullLoadMap                           @ 0067c500  body=33, c=0/3
+//   SetGUIEventStateOnAfterLoadMap                               @ 0067c4dc  body=33, c=0/3
+//   SetGUIEventStateOnAfterSaveMap                               @ 0067c548  body=33, c=0/3
+//   SetGUIEventStateOnBeforeCmdExecute                           @ 0067c398  body=33, c=0/3
+//   SetGUIEventStateOnBeforeLoadMap                              @ 0067c4b8  body=33, c=0/3
+//   SetGUIEventStateOnBeforeSaveMap                              @ 0067c524  body=33, c=0/3
+//   SetGUIEventStateOnBeginSelection                             @ 0067c2e4  body=33, c=0/3
+//   SetGUIEventStateOnCameraDistance                             @ 0067c350  body=33, c=0/3
+//   SetGUIEventStateOnCameraRotate                               @ 0067c32c  body=33, c=0/3
+//   SetGUIEventStateOnChange                                     @ 0067c44c  body=33, c=0/3
+//   SetGUIEventStateOnClickGUI                                   @ 0067c1c4  body=33, c=0/3
+//   SetGUIEventStateOnCmdExecute                                 @ 0067c374  body=33, c=0/3
+//   SetGUIEventStateOnCreateGUI                                  @ 0067c110  body=33, c=0/3
+//   SetGUIEventStateOnDestroyGUI                                 @ 0067c134  body=33, c=0/3
+//   SetGUIEventStateOnEndSelection                               @ 0067c308  body=33, c=0/3
+//   SetGUIEventStateOnGUIHookEvent                               @ 0067c494  body=33, c=0/3
+//   SetGUIEventStateOnHintGUI                                    @ 0067c29c  body=33, c=0/3
+//   SetGUIEventStateOnKeyDown                                    @ 0067c428  body=33, c=0/3
+//   SetGUIEventStateOnLanChange                                  @ 0067c470  body=33, c=0/3
+//   SetGUIEventStateOnMouseDown                                  @ 0067c254  body=33, c=0/3
+//   SetGUIEventStateOnMouseEnterGUI                              @ 0067c1e8  body=33, c=0/3
+//   SetGUIEventStateOnMouseLeaveGUI                              @ 0067c20c  body=33, c=0/3
+//   SetGUIEventStateOnMouseMove                                  @ 0067c230  body=33, c=0/3
+//   SetGUIEventStateOnMouseUp                                    @ 0067c278  body=33, c=0/3
+//   SetGUIEventStateOnMouseWheel                                 @ 0067dddc  body=33, c=0/3
+//   SetGUIEventStateOnPressGUI                                   @ 0067c17c  body=33, c=0/3
+//   SetGUIEventStateOnPressMiniMap                               @ 0067c3e0  body=33, c=0/3
+//   SetGUIEventStateOnProcessSelection                           @ 0067c2c0  body=33, c=0/3
+//   SetGUIEventStateOnProgressGUI                                @ 0067c3bc  body=33, c=0/3
+//   SetGUIEventStateOnResizeGUI                                  @ 0067c404  body=33, c=0/3
+//   SetGUIEventStateOnUnPressGUI                                 @ 0067c1a0  body=33, c=0/3
+//   SetGUIEventStateOnUpdateGUI                                  @ 0067c158  body=33, c=0/3
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      0067dc08
-// name:      GUIEventAccepted
-// signature: DWS-native: procedure GUIEventAccepted(index: Integer)
-// body_size: 48
-// callers (0): (none)
-// callees (4): FUN_007061c8, FUN_00710248, FUN_00770ff0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIEventAccepted  @0067dc08  body=48  c=0/4 ---
+//   callees: FUN_007061c8, FUN_00710248, FUN_00770ff0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIEventAccepted(index: Integer) */
@@ -107,14 +101,8 @@ void __stdcall GUIEventAccepted(int index)
 }
 
 
-// ====================================================================== //
-// addr:      0067dc6c
-// name:      GUIEventInfo
-// signature: DWS-native: function GUIEventInfo: String
-// body_size: 44
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIEventInfo  @0067dc6c  body=44  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GUIEventInfo: String */
@@ -135,14 +123,8 @@ char * __stdcall GUIEventInfo(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067dc98
-// name:      GUIEventSender
-// signature: DWS-native: function GUIEventSender: Integer
-// body_size: 20
-// callers (0): (none)
-// callees (2): FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIEventSender  @0067dc98  body=20  c=0/2 ---
+//   callees: FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GUIEventSender: Integer */
@@ -158,14 +140,8 @@ int __stdcall GUIEventSender(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067dbd4
-// name:      GUIEventToInherited
-// signature: DWS-native: function GUIEventToInherited(index: Integer): Boolean
-// body_size: 52
-// callers (0): (none)
-// callees (4): FUN_007061c8, FUN_00710248, FUN_00770f4c, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIEventToInherited  @0067dbd4  body=52  c=0/4 ---
+//   callees: FUN_007061c8, FUN_00710248, FUN_00770f4c, GetDMScriptRoot
 
 
 /* DWS-native: function GUIEventToInherited(index: Integer): Boolean */
@@ -192,14 +168,8 @@ bool __stdcall GUIEventToInherited(int index)
 }
 
 
-// ====================================================================== //
-// addr:      0067dba0
-// name:      GUIEventToParent
-// signature: DWS-native: function GUIEventToParent(index: Integer): Boolean
-// body_size: 52
-// callers (0): (none)
-// callees (4): FUN_007061c8, FUN_00710248, FUN_00770ed4, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIEventToParent  @0067dba0  body=52  c=0/4 ---
+//   callees: FUN_007061c8, FUN_00710248, FUN_00770ed4, GetDMScriptRoot
 
 
 /* DWS-native: function GUIEventToParent(index: Integer): Boolean */
@@ -226,14 +196,8 @@ bool __stdcall GUIEventToParent(int index)
 }
 
 
-// ====================================================================== //
-// addr:      0067de00
-// name:      GetGUIEventMouseWheelDelta
-// signature: DWS-native: function GetGUIEventMouseWheelDelta: Integer
-// body_size: 20
-// callers (0): (none)
-// callees (2): FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIEventMouseWheelDelta  @0067de00  body=20  c=0/2 ---
+//   callees: FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIEventMouseWheelDelta: Integer */
@@ -249,14 +213,8 @@ int __stdcall GetGUIEventMouseWheelDelta(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067c0a4
-// name:      GetGUIEventStateOnAfterFullLoadMap
-// signature: DWS-native: function GetGUIEventStateOnAfterFullLoadMap: String
-// body_size: 34
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIEventStateOnAfterFullLoadMap  @0067c0a4  body=34  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIEventStateOnAfterFullLoadMap: String */
@@ -275,14 +233,8 @@ char * __stdcall GetGUIEventStateOnAfterFullLoadMap(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067c080
-// name:      GetGUIEventStateOnAfterLoadMap
-// signature: DWS-native: function GetGUIEventStateOnAfterLoadMap: String
-// body_size: 34
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIEventStateOnAfterLoadMap  @0067c080  body=34  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIEventStateOnAfterLoadMap: String */
@@ -301,14 +253,8 @@ char * __stdcall GetGUIEventStateOnAfterLoadMap(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067c0ec
-// name:      GetGUIEventStateOnAfterSaveMap
-// signature: DWS-native: function GetGUIEventStateOnAfterSaveMap: String
-// body_size: 34
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIEventStateOnAfterSaveMap  @0067c0ec  body=34  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIEventStateOnAfterSaveMap: String */
@@ -327,14 +273,8 @@ char * __stdcall GetGUIEventStateOnAfterSaveMap(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067bf3c
-// name:      GetGUIEventStateOnBeforeCmdExecute
-// signature: DWS-native: function GetGUIEventStateOnBeforeCmdExecute: String
-// body_size: 34
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIEventStateOnBeforeCmdExecute  @0067bf3c  body=34  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIEventStateOnBeforeCmdExecute: String */
@@ -353,14 +293,8 @@ char * __stdcall GetGUIEventStateOnBeforeCmdExecute(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067c05c
-// name:      GetGUIEventStateOnBeforeLoadMap
-// signature: DWS-native: function GetGUIEventStateOnBeforeLoadMap: String
-// body_size: 34
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIEventStateOnBeforeLoadMap  @0067c05c  body=34  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIEventStateOnBeforeLoadMap: String */
@@ -379,14 +313,8 @@ char * __stdcall GetGUIEventStateOnBeforeLoadMap(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067c0c8
-// name:      GetGUIEventStateOnBeforeSaveMap
-// signature: DWS-native: function GetGUIEventStateOnBeforeSaveMap: String
-// body_size: 34
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIEventStateOnBeforeSaveMap  @0067c0c8  body=34  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIEventStateOnBeforeSaveMap: String */
@@ -405,14 +333,8 @@ char * __stdcall GetGUIEventStateOnBeforeSaveMap(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067be88
-// name:      GetGUIEventStateOnBeginSelection
-// signature: DWS-native: function GetGUIEventStateOnBeginSelection: String
-// body_size: 34
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIEventStateOnBeginSelection  @0067be88  body=34  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIEventStateOnBeginSelection: String */
@@ -431,14 +353,8 @@ char * __stdcall GetGUIEventStateOnBeginSelection(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067bef4
-// name:      GetGUIEventStateOnCameraDistance
-// signature: DWS-native: function GetGUIEventStateOnCameraDistance: String
-// body_size: 34
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIEventStateOnCameraDistance  @0067bef4  body=34  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIEventStateOnCameraDistance: String */
@@ -457,14 +373,8 @@ char * __stdcall GetGUIEventStateOnCameraDistance(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067bed0
-// name:      GetGUIEventStateOnCameraRotate
-// signature: DWS-native: function GetGUIEventStateOnCameraRotate: String
-// body_size: 34
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIEventStateOnCameraRotate  @0067bed0  body=34  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIEventStateOnCameraRotate: String */
@@ -483,14 +393,8 @@ char * __stdcall GetGUIEventStateOnCameraRotate(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067bff0
-// name:      GetGUIEventStateOnChange
-// signature: DWS-native: function GetGUIEventStateOnChange: String
-// body_size: 34
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIEventStateOnChange  @0067bff0  body=34  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIEventStateOnChange: String */
@@ -509,14 +413,8 @@ char * __stdcall GetGUIEventStateOnChange(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067bd68
-// name:      GetGUIEventStateOnClickGUI
-// signature: DWS-native: function GetGUIEventStateOnClickGUI: String
-// body_size: 34
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIEventStateOnClickGUI  @0067bd68  body=34  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIEventStateOnClickGUI: String */
@@ -535,14 +433,8 @@ char * __stdcall GetGUIEventStateOnClickGUI(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067bf18
-// name:      GetGUIEventStateOnCmdExecute
-// signature: DWS-native: function GetGUIEventStateOnCmdExecute: String
-// body_size: 34
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIEventStateOnCmdExecute  @0067bf18  body=34  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIEventStateOnCmdExecute: String */
@@ -561,14 +453,8 @@ char * __stdcall GetGUIEventStateOnCmdExecute(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067bcb4
-// name:      GetGUIEventStateOnCreateGUI
-// signature: DWS-native: function GetGUIEventStateOnCreateGUI: String
-// body_size: 34
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIEventStateOnCreateGUI  @0067bcb4  body=34  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIEventStateOnCreateGUI: String */
@@ -587,14 +473,8 @@ char * __stdcall GetGUIEventStateOnCreateGUI(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067bcd8
-// name:      GetGUIEventStateOnDestroyGUI
-// signature: DWS-native: function GetGUIEventStateOnDestroyGUI: String
-// body_size: 34
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIEventStateOnDestroyGUI  @0067bcd8  body=34  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIEventStateOnDestroyGUI: String */
@@ -613,14 +493,8 @@ char * __stdcall GetGUIEventStateOnDestroyGUI(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067beac
-// name:      GetGUIEventStateOnEndSelection
-// signature: DWS-native: function GetGUIEventStateOnEndSelection: String
-// body_size: 34
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIEventStateOnEndSelection  @0067beac  body=34  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIEventStateOnEndSelection: String */
@@ -639,14 +513,8 @@ char * __stdcall GetGUIEventStateOnEndSelection(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067c038
-// name:      GetGUIEventStateOnGUIHookEvent
-// signature: DWS-native: function GetGUIEventStateOnGUIHookEvent: String
-// body_size: 34
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIEventStateOnGUIHookEvent  @0067c038  body=34  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIEventStateOnGUIHookEvent: String */
@@ -665,14 +533,8 @@ char * __stdcall GetGUIEventStateOnGUIHookEvent(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067be40
-// name:      GetGUIEventStateOnHintGUI
-// signature: DWS-native: function GetGUIEventStateOnHintGUI: String
-// body_size: 34
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIEventStateOnHintGUI  @0067be40  body=34  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIEventStateOnHintGUI: String */
@@ -691,14 +553,8 @@ char * __stdcall GetGUIEventStateOnHintGUI(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067bfcc
-// name:      GetGUIEventStateOnKeyDown
-// signature: DWS-native: function GetGUIEventStateOnKeyDown: String
-// body_size: 34
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIEventStateOnKeyDown  @0067bfcc  body=34  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIEventStateOnKeyDown: String */
@@ -717,14 +573,8 @@ char * __stdcall GetGUIEventStateOnKeyDown(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067c014
-// name:      GetGUIEventStateOnLanChange
-// signature: DWS-native: function GetGUIEventStateOnLanChange: String
-// body_size: 34
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIEventStateOnLanChange  @0067c014  body=34  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIEventStateOnLanChange: String */
@@ -743,14 +593,8 @@ char * __stdcall GetGUIEventStateOnLanChange(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067bdf8
-// name:      GetGUIEventStateOnMouseDown
-// signature: DWS-native: function GetGUIEventStateOnMouseDown: String
-// body_size: 34
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIEventStateOnMouseDown  @0067bdf8  body=34  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIEventStateOnMouseDown: String */
@@ -769,14 +613,8 @@ char * __stdcall GetGUIEventStateOnMouseDown(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067bd8c
-// name:      GetGUIEventStateOnMouseEnterGUI
-// signature: DWS-native: function GetGUIEventStateOnMouseEnterGUI: String
-// body_size: 34
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIEventStateOnMouseEnterGUI  @0067bd8c  body=34  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIEventStateOnMouseEnterGUI: String */
@@ -795,14 +633,8 @@ char * __stdcall GetGUIEventStateOnMouseEnterGUI(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067bdb0
-// name:      GetGUIEventStateOnMouseLeaveGUI
-// signature: DWS-native: function GetGUIEventStateOnMouseLeaveGUI: String
-// body_size: 34
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIEventStateOnMouseLeaveGUI  @0067bdb0  body=34  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIEventStateOnMouseLeaveGUI: String */
@@ -821,14 +653,8 @@ char * __stdcall GetGUIEventStateOnMouseLeaveGUI(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067bdd4
-// name:      GetGUIEventStateOnMouseMove
-// signature: DWS-native: function GetGUIEventStateOnMouseMove: String
-// body_size: 34
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIEventStateOnMouseMove  @0067bdd4  body=34  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIEventStateOnMouseMove: String */
@@ -847,14 +673,8 @@ char * __stdcall GetGUIEventStateOnMouseMove(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067be1c
-// name:      GetGUIEventStateOnMouseUp
-// signature: DWS-native: function GetGUIEventStateOnMouseUp: String
-// body_size: 34
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIEventStateOnMouseUp  @0067be1c  body=34  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIEventStateOnMouseUp: String */
@@ -873,14 +693,8 @@ char * __stdcall GetGUIEventStateOnMouseUp(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067ddb8
-// name:      GetGUIEventStateOnMouseWheel
-// signature: DWS-native: function GetGUIEventStateOnMouseWheel: String
-// body_size: 34
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIEventStateOnMouseWheel  @0067ddb8  body=34  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIEventStateOnMouseWheel: String */
@@ -899,14 +713,8 @@ char * __stdcall GetGUIEventStateOnMouseWheel(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067bd20
-// name:      GetGUIEventStateOnPressGUI
-// signature: DWS-native: function GetGUIEventStateOnPressGUI: String
-// body_size: 34
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIEventStateOnPressGUI  @0067bd20  body=34  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIEventStateOnPressGUI: String */
@@ -925,14 +733,8 @@ char * __stdcall GetGUIEventStateOnPressGUI(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067bf84
-// name:      GetGUIEventStateOnPressMiniMap
-// signature: DWS-native: function GetGUIEventStateOnPressMiniMap: String
-// body_size: 34
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIEventStateOnPressMiniMap  @0067bf84  body=34  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIEventStateOnPressMiniMap: String */
@@ -951,14 +753,8 @@ char * __stdcall GetGUIEventStateOnPressMiniMap(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067be64
-// name:      GetGUIEventStateOnProcessSelection
-// signature: DWS-native: function GetGUIEventStateOnProcessSelection: String
-// body_size: 34
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIEventStateOnProcessSelection  @0067be64  body=34  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIEventStateOnProcessSelection: String */
@@ -977,14 +773,8 @@ char * __stdcall GetGUIEventStateOnProcessSelection(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067bf60
-// name:      GetGUIEventStateOnProgressGUI
-// signature: DWS-native: function GetGUIEventStateOnProgressGUI: String
-// body_size: 34
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIEventStateOnProgressGUI  @0067bf60  body=34  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIEventStateOnProgressGUI: String */
@@ -1003,14 +793,8 @@ char * __stdcall GetGUIEventStateOnProgressGUI(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067bfa8
-// name:      GetGUIEventStateOnResizeGUI
-// signature: DWS-native: function GetGUIEventStateOnResizeGUI: String
-// body_size: 34
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIEventStateOnResizeGUI  @0067bfa8  body=34  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIEventStateOnResizeGUI: String */
@@ -1029,14 +813,8 @@ char * __stdcall GetGUIEventStateOnResizeGUI(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067bd44
-// name:      GetGUIEventStateOnUnPressGUI
-// signature: DWS-native: function GetGUIEventStateOnUnPressGUI: String
-// body_size: 34
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIEventStateOnUnPressGUI  @0067bd44  body=34  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIEventStateOnUnPressGUI: String */
@@ -1055,14 +833,8 @@ char * __stdcall GetGUIEventStateOnUnPressGUI(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067bcfc
-// name:      GetGUIEventStateOnUpdateGUI
-// signature: DWS-native: function GetGUIEventStateOnUpdateGUI: String
-// body_size: 34
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGUIEventStateOnUpdateGUI  @0067bcfc  body=34  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function GetGUIEventStateOnUpdateGUI: String */
@@ -1081,14 +853,8 @@ char * __stdcall GetGUIEventStateOnUpdateGUI(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067c500
-// name:      SetGUIEventStateOnAfterFullLoadMap
-// signature: DWS-native: procedure SetGUIEventStateOnAfterFullLoadMap(const aname: String)
-// body_size: 33
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIEventStateOnAfterFullLoadMap  @0067c500  body=33  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIEventStateOnAfterFullLoadMap(const aname: String) */
@@ -1105,14 +871,8 @@ void __stdcall SetGUIEventStateOnAfterFullLoadMap(char *aname)
 }
 
 
-// ====================================================================== //
-// addr:      0067c4dc
-// name:      SetGUIEventStateOnAfterLoadMap
-// signature: DWS-native: procedure SetGUIEventStateOnAfterLoadMap(const aname: String)
-// body_size: 33
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIEventStateOnAfterLoadMap  @0067c4dc  body=33  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIEventStateOnAfterLoadMap(const aname: String) */
@@ -1129,14 +889,8 @@ void __stdcall SetGUIEventStateOnAfterLoadMap(char *aname)
 }
 
 
-// ====================================================================== //
-// addr:      0067c548
-// name:      SetGUIEventStateOnAfterSaveMap
-// signature: DWS-native: procedure SetGUIEventStateOnAfterSaveMap(const aname: String)
-// body_size: 33
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIEventStateOnAfterSaveMap  @0067c548  body=33  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIEventStateOnAfterSaveMap(const aname: String) */
@@ -1153,14 +907,8 @@ void __stdcall SetGUIEventStateOnAfterSaveMap(char *aname)
 }
 
 
-// ====================================================================== //
-// addr:      0067c398
-// name:      SetGUIEventStateOnBeforeCmdExecute
-// signature: DWS-native: procedure SetGUIEventStateOnBeforeCmdExecute(const aname: String)
-// body_size: 33
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIEventStateOnBeforeCmdExecute  @0067c398  body=33  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIEventStateOnBeforeCmdExecute(const aname: String) */
@@ -1177,14 +925,8 @@ void __stdcall SetGUIEventStateOnBeforeCmdExecute(char *aname)
 }
 
 
-// ====================================================================== //
-// addr:      0067c4b8
-// name:      SetGUIEventStateOnBeforeLoadMap
-// signature: DWS-native: procedure SetGUIEventStateOnBeforeLoadMap(const aname: String)
-// body_size: 33
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIEventStateOnBeforeLoadMap  @0067c4b8  body=33  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIEventStateOnBeforeLoadMap(const aname: String) */
@@ -1201,14 +943,8 @@ void __stdcall SetGUIEventStateOnBeforeLoadMap(char *aname)
 }
 
 
-// ====================================================================== //
-// addr:      0067c524
-// name:      SetGUIEventStateOnBeforeSaveMap
-// signature: DWS-native: procedure SetGUIEventStateOnBeforeSaveMap(const aname: String)
-// body_size: 33
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIEventStateOnBeforeSaveMap  @0067c524  body=33  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIEventStateOnBeforeSaveMap(const aname: String) */
@@ -1225,14 +961,8 @@ void __stdcall SetGUIEventStateOnBeforeSaveMap(char *aname)
 }
 
 
-// ====================================================================== //
-// addr:      0067c2e4
-// name:      SetGUIEventStateOnBeginSelection
-// signature: DWS-native: procedure SetGUIEventStateOnBeginSelection(const aname: String)
-// body_size: 33
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIEventStateOnBeginSelection  @0067c2e4  body=33  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIEventStateOnBeginSelection(const aname: String) */
@@ -1249,14 +979,8 @@ void __stdcall SetGUIEventStateOnBeginSelection(char *aname)
 }
 
 
-// ====================================================================== //
-// addr:      0067c350
-// name:      SetGUIEventStateOnCameraDistance
-// signature: DWS-native: procedure SetGUIEventStateOnCameraDistance(const aname: String)
-// body_size: 33
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIEventStateOnCameraDistance  @0067c350  body=33  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIEventStateOnCameraDistance(const aname: String) */
@@ -1273,14 +997,8 @@ void __stdcall SetGUIEventStateOnCameraDistance(char *aname)
 }
 
 
-// ====================================================================== //
-// addr:      0067c32c
-// name:      SetGUIEventStateOnCameraRotate
-// signature: DWS-native: procedure SetGUIEventStateOnCameraRotate(const aname: String)
-// body_size: 33
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIEventStateOnCameraRotate  @0067c32c  body=33  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIEventStateOnCameraRotate(const aname: String) */
@@ -1297,14 +1015,8 @@ void __stdcall SetGUIEventStateOnCameraRotate(char *aname)
 }
 
 
-// ====================================================================== //
-// addr:      0067c44c
-// name:      SetGUIEventStateOnChange
-// signature: DWS-native: procedure SetGUIEventStateOnChange(const aname: String)
-// body_size: 33
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIEventStateOnChange  @0067c44c  body=33  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIEventStateOnChange(const aname: String) */
@@ -1321,14 +1033,8 @@ void __stdcall SetGUIEventStateOnChange(char *aname)
 }
 
 
-// ====================================================================== //
-// addr:      0067c1c4
-// name:      SetGUIEventStateOnClickGUI
-// signature: DWS-native: procedure SetGUIEventStateOnClickGUI(const aname: String)
-// body_size: 33
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIEventStateOnClickGUI  @0067c1c4  body=33  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIEventStateOnClickGUI(const aname: String) */
@@ -1345,14 +1051,8 @@ void __stdcall SetGUIEventStateOnClickGUI(char *aname)
 }
 
 
-// ====================================================================== //
-// addr:      0067c374
-// name:      SetGUIEventStateOnCmdExecute
-// signature: DWS-native: procedure SetGUIEventStateOnCmdExecute(const aname: String)
-// body_size: 33
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIEventStateOnCmdExecute  @0067c374  body=33  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIEventStateOnCmdExecute(const aname: String) */
@@ -1369,14 +1069,8 @@ void __stdcall SetGUIEventStateOnCmdExecute(char *aname)
 }
 
 
-// ====================================================================== //
-// addr:      0067c110
-// name:      SetGUIEventStateOnCreateGUI
-// signature: DWS-native: procedure SetGUIEventStateOnCreateGUI(const aname: String)
-// body_size: 33
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIEventStateOnCreateGUI  @0067c110  body=33  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIEventStateOnCreateGUI(const aname: String) */
@@ -1393,14 +1087,8 @@ void __stdcall SetGUIEventStateOnCreateGUI(char *aname)
 }
 
 
-// ====================================================================== //
-// addr:      0067c134
-// name:      SetGUIEventStateOnDestroyGUI
-// signature: DWS-native: procedure SetGUIEventStateOnDestroyGUI(const aname: String)
-// body_size: 33
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIEventStateOnDestroyGUI  @0067c134  body=33  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIEventStateOnDestroyGUI(const aname: String) */
@@ -1417,14 +1105,8 @@ void __stdcall SetGUIEventStateOnDestroyGUI(char *aname)
 }
 
 
-// ====================================================================== //
-// addr:      0067c308
-// name:      SetGUIEventStateOnEndSelection
-// signature: DWS-native: procedure SetGUIEventStateOnEndSelection(const aname: String)
-// body_size: 33
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIEventStateOnEndSelection  @0067c308  body=33  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIEventStateOnEndSelection(const aname: String) */
@@ -1441,14 +1123,8 @@ void __stdcall SetGUIEventStateOnEndSelection(char *aname)
 }
 
 
-// ====================================================================== //
-// addr:      0067c494
-// name:      SetGUIEventStateOnGUIHookEvent
-// signature: DWS-native: procedure SetGUIEventStateOnGUIHookEvent(const aname: String)
-// body_size: 33
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIEventStateOnGUIHookEvent  @0067c494  body=33  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIEventStateOnGUIHookEvent(const aname: String) */
@@ -1465,14 +1141,8 @@ void __stdcall SetGUIEventStateOnGUIHookEvent(char *aname)
 }
 
 
-// ====================================================================== //
-// addr:      0067c29c
-// name:      SetGUIEventStateOnHintGUI
-// signature: DWS-native: procedure SetGUIEventStateOnHintGUI(const aname: String)
-// body_size: 33
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIEventStateOnHintGUI  @0067c29c  body=33  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIEventStateOnHintGUI(const aname: String) */
@@ -1489,14 +1159,8 @@ void __stdcall SetGUIEventStateOnHintGUI(char *aname)
 }
 
 
-// ====================================================================== //
-// addr:      0067c428
-// name:      SetGUIEventStateOnKeyDown
-// signature: DWS-native: procedure SetGUIEventStateOnKeyDown(const aname: String)
-// body_size: 33
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIEventStateOnKeyDown  @0067c428  body=33  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIEventStateOnKeyDown(const aname: String) */
@@ -1513,14 +1177,8 @@ void __stdcall SetGUIEventStateOnKeyDown(char *aname)
 }
 
 
-// ====================================================================== //
-// addr:      0067c470
-// name:      SetGUIEventStateOnLanChange
-// signature: DWS-native: procedure SetGUIEventStateOnLanChange(const aname: String)
-// body_size: 33
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIEventStateOnLanChange  @0067c470  body=33  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIEventStateOnLanChange(const aname: String) */
@@ -1537,14 +1195,8 @@ void __stdcall SetGUIEventStateOnLanChange(char *aname)
 }
 
 
-// ====================================================================== //
-// addr:      0067c254
-// name:      SetGUIEventStateOnMouseDown
-// signature: DWS-native: procedure SetGUIEventStateOnMouseDown(const aname: String)
-// body_size: 33
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIEventStateOnMouseDown  @0067c254  body=33  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIEventStateOnMouseDown(const aname: String) */
@@ -1561,14 +1213,8 @@ void __stdcall SetGUIEventStateOnMouseDown(char *aname)
 }
 
 
-// ====================================================================== //
-// addr:      0067c1e8
-// name:      SetGUIEventStateOnMouseEnterGUI
-// signature: DWS-native: procedure SetGUIEventStateOnMouseEnterGUI(const aname: String)
-// body_size: 33
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIEventStateOnMouseEnterGUI  @0067c1e8  body=33  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIEventStateOnMouseEnterGUI(const aname: String) */
@@ -1585,14 +1231,8 @@ void __stdcall SetGUIEventStateOnMouseEnterGUI(char *aname)
 }
 
 
-// ====================================================================== //
-// addr:      0067c20c
-// name:      SetGUIEventStateOnMouseLeaveGUI
-// signature: DWS-native: procedure SetGUIEventStateOnMouseLeaveGUI(const aname: String)
-// body_size: 33
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIEventStateOnMouseLeaveGUI  @0067c20c  body=33  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIEventStateOnMouseLeaveGUI(const aname: String) */
@@ -1609,14 +1249,8 @@ void __stdcall SetGUIEventStateOnMouseLeaveGUI(char *aname)
 }
 
 
-// ====================================================================== //
-// addr:      0067c230
-// name:      SetGUIEventStateOnMouseMove
-// signature: DWS-native: procedure SetGUIEventStateOnMouseMove(const aname: String)
-// body_size: 33
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIEventStateOnMouseMove  @0067c230  body=33  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIEventStateOnMouseMove(const aname: String) */
@@ -1633,14 +1267,8 @@ void __stdcall SetGUIEventStateOnMouseMove(char *aname)
 }
 
 
-// ====================================================================== //
-// addr:      0067c278
-// name:      SetGUIEventStateOnMouseUp
-// signature: DWS-native: procedure SetGUIEventStateOnMouseUp(const aname: String)
-// body_size: 33
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIEventStateOnMouseUp  @0067c278  body=33  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIEventStateOnMouseUp(const aname: String) */
@@ -1657,14 +1285,8 @@ void __stdcall SetGUIEventStateOnMouseUp(char *aname)
 }
 
 
-// ====================================================================== //
-// addr:      0067dddc
-// name:      SetGUIEventStateOnMouseWheel
-// signature: DWS-native: procedure SetGUIEventStateOnMouseWheel(const state: String)
-// body_size: 33
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIEventStateOnMouseWheel  @0067dddc  body=33  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIEventStateOnMouseWheel(const state: String) */
@@ -1681,14 +1303,8 @@ void __stdcall SetGUIEventStateOnMouseWheel(char *state)
 }
 
 
-// ====================================================================== //
-// addr:      0067c17c
-// name:      SetGUIEventStateOnPressGUI
-// signature: DWS-native: procedure SetGUIEventStateOnPressGUI(const aname: String)
-// body_size: 33
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIEventStateOnPressGUI  @0067c17c  body=33  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIEventStateOnPressGUI(const aname: String) */
@@ -1705,14 +1321,8 @@ void __stdcall SetGUIEventStateOnPressGUI(char *aname)
 }
 
 
-// ====================================================================== //
-// addr:      0067c3e0
-// name:      SetGUIEventStateOnPressMiniMap
-// signature: DWS-native: procedure SetGUIEventStateOnPressMiniMap(const aname: String)
-// body_size: 33
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIEventStateOnPressMiniMap  @0067c3e0  body=33  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIEventStateOnPressMiniMap(const aname: String) */
@@ -1729,14 +1339,8 @@ void __stdcall SetGUIEventStateOnPressMiniMap(char *aname)
 }
 
 
-// ====================================================================== //
-// addr:      0067c2c0
-// name:      SetGUIEventStateOnProcessSelection
-// signature: DWS-native: procedure SetGUIEventStateOnProcessSelection(const aname: String)
-// body_size: 33
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIEventStateOnProcessSelection  @0067c2c0  body=33  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIEventStateOnProcessSelection(const aname: String) */
@@ -1753,14 +1357,8 @@ void __stdcall SetGUIEventStateOnProcessSelection(char *aname)
 }
 
 
-// ====================================================================== //
-// addr:      0067c3bc
-// name:      SetGUIEventStateOnProgressGUI
-// signature: DWS-native: procedure SetGUIEventStateOnProgressGUI(const aname: String)
-// body_size: 33
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIEventStateOnProgressGUI  @0067c3bc  body=33  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIEventStateOnProgressGUI(const aname: String) */
@@ -1777,14 +1375,8 @@ void __stdcall SetGUIEventStateOnProgressGUI(char *aname)
 }
 
 
-// ====================================================================== //
-// addr:      0067c404
-// name:      SetGUIEventStateOnResizeGUI
-// signature: DWS-native: procedure SetGUIEventStateOnResizeGUI(const aname: String)
-// body_size: 33
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIEventStateOnResizeGUI  @0067c404  body=33  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIEventStateOnResizeGUI(const aname: String) */
@@ -1801,14 +1393,8 @@ void __stdcall SetGUIEventStateOnResizeGUI(char *aname)
 }
 
 
-// ====================================================================== //
-// addr:      0067c1a0
-// name:      SetGUIEventStateOnUnPressGUI
-// signature: DWS-native: procedure SetGUIEventStateOnUnPressGUI(const aname: String)
-// body_size: 33
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIEventStateOnUnPressGUI  @0067c1a0  body=33  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIEventStateOnUnPressGUI(const aname: String) */
@@ -1825,14 +1411,8 @@ void __stdcall SetGUIEventStateOnUnPressGUI(char *aname)
 }
 
 
-// ====================================================================== //
-// addr:      0067c158
-// name:      SetGUIEventStateOnUpdateGUI
-// signature: DWS-native: procedure SetGUIEventStateOnUpdateGUI(const aname: String)
-// body_size: 33
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGUIEventStateOnUpdateGUI  @0067c158  body=33  c=0/3 ---
+//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGUIEventStateOnUpdateGUI(const aname: String) */

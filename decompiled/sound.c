@@ -4,34 +4,28 @@
 // =============================================================== //
 //
 // Table of contents:
-//   GetSoundManagerHeightFactor                                  @ 006bc5bc  body=29, callers=0
-//   GetSoundManagerListenerHandle                                @ 006bbf6c  body=20, callers=0
-//   GetSoundManagerMuteMode                                      @ 006bc414  body=290, callers=0
-//   GetSoundManagerPauseMode                                     @ 006bc10c  body=280, callers=0
-//   GetSoundManagerScaleFactor                                   @ 006bc5fc  body=29, callers=0
-//   SetSoundManagerHeightFactor                                  @ 006bc59c  body=29, callers=0
-//   SetSoundManagerMuteMode                                      @ 006bc288  body=293, callers=0
-//   SetSoundManagerPauseMode                                     @ 006bbf80  body=293, callers=0
-//   SetSoundManagerScaleFactor                                   @ 006bc5dc  body=29, callers=0
-//   SoundManagerPreloadAmbientThreads                            @ 006bc80c  body=224, callers=0
-//   SoundManagerPreloadLibrary                                   @ 006bc710  body=165, callers=0
-//   SoundManagerPreloadSource                                    @ 006bc61c  body=184, callers=0
-//   SoundManagerRequestAmbientThreads                            @ 006bc8ec  body=132, callers=0
-//   SoundManagerRequestSource                                    @ 006bcbc0  body=61, callers=0
-//   SoundManagerUnloadAmbientThreads                             @ 006bc970  body=135, callers=0
-//   SoundManagerUnloadLibrary                                    @ 006bc7b8  body=82, callers=0
-//   SoundManagerUnloadSource                                     @ 006bc6d4  body=58, callers=0
+//   GetSoundManagerHeightFactor                                  @ 006bc5bc  body=29, c=0/2
+//   GetSoundManagerListenerHandle                                @ 006bbf6c  body=20, c=0/2
+//   GetSoundManagerMuteMode                                      @ 006bc414  body=290, c=0/4
+//   GetSoundManagerPauseMode                                     @ 006bc10c  body=280, c=0/4
+//   GetSoundManagerScaleFactor                                   @ 006bc5fc  body=29, c=0/2
+//   SetSoundManagerHeightFactor                                  @ 006bc59c  body=29, c=0/2
+//   SetSoundManagerMuteMode                                      @ 006bc288  body=293, c=0/4
+//   SetSoundManagerPauseMode                                     @ 006bbf80  body=293, c=0/4
+//   SetSoundManagerScaleFactor                                   @ 006bc5dc  body=29, c=0/2
+//   SoundManagerPreloadAmbientThreads                            @ 006bc80c  body=224, c=0/8
+//   SoundManagerPreloadLibrary                                   @ 006bc710  body=165, c=0/5
+//   SoundManagerPreloadSource                                    @ 006bc61c  body=184, c=0/4
+//   SoundManagerRequestAmbientThreads                            @ 006bc8ec  body=132, c=0/7
+//   SoundManagerRequestSource                                    @ 006bcbc0  body=61, c=0/3
+//   SoundManagerUnloadAmbientThreads                             @ 006bc970  body=135, c=0/8
+//   SoundManagerUnloadLibrary                                    @ 006bc7b8  body=82, c=0/5
+//   SoundManagerUnloadSource                                     @ 006bc6d4  body=58, c=0/4
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      006bc5bc
-// name:      GetSoundManagerHeightFactor
-// signature: DWS-native: function GetSoundManagerHeightFactor: Float
-// body_size: 29
-// callers (0): (none)
-// callees (2): FUN_008353f8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetSoundManagerHeightFactor  @006bc5bc  body=29  c=0/2 ---
+//   callees: FUN_008353f8, GetDMScriptRoot
 
 
 /* DWS-native: function GetSoundManagerHeightFactor: Float */
@@ -48,14 +42,8 @@ float __stdcall GetSoundManagerHeightFactor(void)
 }
 
 
-// ====================================================================== //
-// addr:      006bbf6c
-// name:      GetSoundManagerListenerHandle
-// signature: DWS-native: function GetSoundManagerListenerHandle : Integer
-// body_size: 20
-// callers (0): (none)
-// callees (2): FUN_00835268, GetDMScriptRoot
-// ====================================================================== //
+// --- GetSoundManagerListenerHandle  @006bbf6c  body=20  c=0/2 ---
+//   callees: FUN_00835268, GetDMScriptRoot
 
 
 /* DWS-native: function GetSoundManagerListenerHandle : Integer */
@@ -71,14 +59,8 @@ int __stdcall GetSoundManagerListenerHandle(void)
 }
 
 
-// ====================================================================== //
-// addr:      006bc414
-// name:      GetSoundManagerMuteMode
-// signature: DWS-native: function GetSoundManagerMuteMode(const svolumegroup: String): Boolean
-// body_size: 290
-// callers (0): (none)
-// callees (4): FUN_0040be30, FUN_005167b8, FUN_008351cc, GetDMScriptRoot
-// ====================================================================== //
+// --- GetSoundManagerMuteMode  @006bc414  body=290  c=0/4 ---
+//   callees: FUN_0040be30, FUN_005167b8, FUN_008351cc, GetDMScriptRoot
 
 
 /* DWS-native: function GetSoundManagerMuteMode(const svolumegroup: String): Boolean */
@@ -140,14 +122,8 @@ bool __stdcall GetSoundManagerMuteMode(char *svolumegroup)
 }
 
 
-// ====================================================================== //
-// addr:      006bc10c
-// name:      GetSoundManagerPauseMode
-// signature: DWS-native: function GetSoundManagerPauseMode(const svolumegroup: String): Boolean
-// body_size: 280
-// callers (0): (none)
-// callees (4): FUN_0040be30, FUN_005167b8, FUN_008351cc, GetDMScriptRoot
-// ====================================================================== //
+// --- GetSoundManagerPauseMode  @006bc10c  body=280  c=0/4 ---
+//   callees: FUN_0040be30, FUN_005167b8, FUN_008351cc, GetDMScriptRoot
 
 
 /* DWS-native: function GetSoundManagerPauseMode(const svolumegroup: String): Boolean */
@@ -212,14 +188,8 @@ bool __stdcall GetSoundManagerPauseMode(char *svolumegroup)
 }
 
 
-// ====================================================================== //
-// addr:      006bc5fc
-// name:      GetSoundManagerScaleFactor
-// signature: DWS-native: function GetSoundManagerScaleFactor: Float
-// body_size: 29
-// callers (0): (none)
-// callees (2): FUN_00835438, GetDMScriptRoot
-// ====================================================================== //
+// --- GetSoundManagerScaleFactor  @006bc5fc  body=29  c=0/2 ---
+//   callees: FUN_00835438, GetDMScriptRoot
 
 
 /* DWS-native: function GetSoundManagerScaleFactor: Float */
@@ -236,14 +206,8 @@ float __stdcall GetSoundManagerScaleFactor(void)
 }
 
 
-// ====================================================================== //
-// addr:      006bc59c
-// name:      SetSoundManagerHeightFactor
-// signature: DWS-native: procedure SetSoundManagerHeightFactor(afactor: Float)
-// body_size: 29
-// callers (0): (none)
-// callees (2): FUN_0083541c, GetDMScriptRoot
-// ====================================================================== //
+// --- SetSoundManagerHeightFactor  @006bc59c  body=29  c=0/2 ---
+//   callees: FUN_0083541c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetSoundManagerHeightFactor(afactor: Float) */
@@ -261,14 +225,8 @@ void __stdcall SetSoundManagerHeightFactor(float afactor)
 }
 
 
-// ====================================================================== //
-// addr:      006bc288
-// name:      SetSoundManagerMuteMode
-// signature: DWS-native: procedure SetSoundManagerMuteMode(const svolumegroup: String; amute: Boolean)
-// body_size: 293
-// callers (0): (none)
-// callees (4): FUN_0040be30, FUN_005167d8, FUN_008351cc, GetDMScriptRoot
-// ====================================================================== //
+// --- SetSoundManagerMuteMode  @006bc288  body=293  c=0/4 ---
+//   callees: FUN_0040be30, FUN_005167d8, FUN_008351cc, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetSoundManagerMuteMode(const svolumegroup: String; amute: Boolean) */
@@ -332,14 +290,8 @@ void __stdcall SetSoundManagerMuteMode(char *svolumegroup,bool amute)
 }
 
 
-// ====================================================================== //
-// addr:      006bbf80
-// name:      SetSoundManagerPauseMode
-// signature: DWS-native: procedure SetSoundManagerPauseMode(const svolumegroup: String; apause: Boolean)
-// body_size: 293
-// callers (0): (none)
-// callees (4): FUN_0040be30, FUN_005167d8, FUN_008351cc, GetDMScriptRoot
-// ====================================================================== //
+// --- SetSoundManagerPauseMode  @006bbf80  body=293  c=0/4 ---
+//   callees: FUN_0040be30, FUN_005167d8, FUN_008351cc, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetSoundManagerPauseMode(const svolumegroup: String; apause: Boolean) */
@@ -403,14 +355,8 @@ void __stdcall SetSoundManagerPauseMode(char *svolumegroup,bool apause)
 }
 
 
-// ====================================================================== //
-// addr:      006bc5dc
-// name:      SetSoundManagerScaleFactor
-// signature: DWS-native: procedure SetSoundManagerScaleFactor(afactor: Float)
-// body_size: 29
-// callers (0): (none)
-// callees (2): FUN_0083545c, GetDMScriptRoot
-// ====================================================================== //
+// --- SetSoundManagerScaleFactor  @006bc5dc  body=29  c=0/2 ---
+//   callees: FUN_0083545c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetSoundManagerScaleFactor(afactor: Float) */
@@ -428,14 +374,8 @@ void __stdcall SetSoundManagerScaleFactor(float afactor)
 }
 
 
-// ====================================================================== //
-// addr:      006bc80c
-// name:      SoundManagerPreloadAmbientThreads
-// signature: DWS-native: function SoundManagerPreloadAmbientThreads: Boolean
-// body_size: 224
-// callers (0): (none)
-// callees (8): FUN_00425ddc, FUN_00514d0c, FUN_007102a4, FUN_00834e0c, FUN_008351cc, FUN_00836280, FUN_008364a4, GetDMScriptRoot
-// ====================================================================== //
+// --- SoundManagerPreloadAmbientThreads  @006bc80c  body=224  c=0/8 ---
+//   callees: FUN_00425ddc, FUN_00514d0c, FUN_007102a4, FUN_00834e0c, FUN_008351cc, FUN_00836280, FUN_008364a4, GetDMScriptRoot
 
 
 /* DWS-native: function SoundManagerPreloadAmbientThreads: Boolean */
@@ -494,14 +434,8 @@ bool __stdcall SoundManagerPreloadAmbientThreads(void)
 }
 
 
-// ====================================================================== //
-// addr:      006bc710
-// name:      SoundManagerPreloadLibrary
-// signature: DWS-native: function SoundManagerPreloadLibrary(const slibrary: String): Boolean
-// body_size: 165
-// callers (0): (none)
-// callees (5): FUN_008351cc, FUN_008618dc, FUN_00861964, FUN_00862030, GetDMScriptRoot
-// ====================================================================== //
+// --- SoundManagerPreloadLibrary  @006bc710  body=165  c=0/5 ---
+//   callees: FUN_008351cc, FUN_008618dc, FUN_00861964, FUN_00862030, GetDMScriptRoot
 
 
 /* DWS-native: function SoundManagerPreloadLibrary(const slibrary: String): Boolean */
@@ -547,14 +481,8 @@ bool __stdcall SoundManagerPreloadLibrary(char *slibrary)
 }
 
 
-// ====================================================================== //
-// addr:      006bc61c
-// name:      SoundManagerPreloadSource
-// signature: DWS-native: function SoundManagerPreloadSource(const slibrary, ssoundname: String): Boolean
-// body_size: 184
-// callers (0): (none)
-// callees (4): FUN_00514d0c, FUN_008351cc, FUN_00862030, GetDMScriptRoot
-// ====================================================================== //
+// --- SoundManagerPreloadSource  @006bc61c  body=184  c=0/4 ---
+//   callees: FUN_00514d0c, FUN_008351cc, FUN_00862030, GetDMScriptRoot
 
 
 /* DWS-native: function SoundManagerPreloadSource(const slibrary, ssoundname: String): Boolean */
@@ -596,14 +524,8 @@ bool __stdcall SoundManagerPreloadSource(char *slibrary,char *ssoundname)
 }
 
 
-// ====================================================================== //
-// addr:      006bc8ec
-// name:      SoundManagerRequestAmbientThreads
-// signature: DWS-native: function SoundManagerRequestAmbientThreads(): Boolean
-// body_size: 132
-// callers (0): (none)
-// callees (7): FUN_00425ddc, FUN_00514d0c, FUN_007102a4, FUN_00834e0c, FUN_00836280, FUN_008364a4, GetDMScriptRoot
-// ====================================================================== //
+// --- SoundManagerRequestAmbientThreads  @006bc8ec  body=132  c=0/7 ---
+//   callees: FUN_00425ddc, FUN_00514d0c, FUN_007102a4, FUN_00834e0c, FUN_00836280, FUN_008364a4, GetDMScriptRoot
 
 
 /* DWS-native: function SoundManagerRequestAmbientThreads(): Boolean */
@@ -648,14 +570,8 @@ bool __stdcall SoundManagerRequestAmbientThreads(void)
 }
 
 
-// ====================================================================== //
-// addr:      006bcbc0
-// name:      SoundManagerRequestSource
-// signature: DWS-native: function SoundManagerRequestSource(const slibrary, ssoundname: String): Boolean
-// body_size: 61
-// callers (0): (none)
-// callees (3): FUN_00514d0c, FUN_00862030, GetDMScriptRoot
-// ====================================================================== //
+// --- SoundManagerRequestSource  @006bcbc0  body=61  c=0/3 ---
+//   callees: FUN_00514d0c, FUN_00862030, GetDMScriptRoot
 
 
 /* DWS-native: function SoundManagerRequestSource(const slibrary, ssoundname: String): Boolean */
@@ -677,14 +593,8 @@ bool __stdcall SoundManagerRequestSource(char *slibrary,char *ssoundname)
 }
 
 
-// ====================================================================== //
-// addr:      006bc970
-// name:      SoundManagerUnloadAmbientThreads
-// signature: DWS-native: function SoundManagerUnloadAmbientThreads(): Boolean
-// body_size: 135
-// callers (0): (none)
-// callees (8): FUN_00425ddc, FUN_00514c80, FUN_00514d0c, FUN_007102a4, FUN_00834e0c, FUN_00836280, FUN_008364a4, GetDMScriptRoot
-// ====================================================================== //
+// --- SoundManagerUnloadAmbientThreads  @006bc970  body=135  c=0/8 ---
+//   callees: FUN_00425ddc, FUN_00514c80, FUN_00514d0c, FUN_007102a4, FUN_00834e0c, FUN_00836280, FUN_008364a4, GetDMScriptRoot
 
 
 /* DWS-native: function SoundManagerUnloadAmbientThreads(): Boolean */
@@ -729,14 +639,8 @@ bool __stdcall SoundManagerUnloadAmbientThreads(void)
 }
 
 
-// ====================================================================== //
-// addr:      006bc7b8
-// name:      SoundManagerUnloadLibrary
-// signature: DWS-native: procedure SoundManagerUnloadLibrary(const slibrary: String)
-// body_size: 82
-// callers (0): (none)
-// callees (5): FUN_00514c80, FUN_008618dc, FUN_00861964, FUN_00862030, GetDMScriptRoot
-// ====================================================================== //
+// --- SoundManagerUnloadLibrary  @006bc7b8  body=82  c=0/5 ---
+//   callees: FUN_00514c80, FUN_008618dc, FUN_00861964, FUN_00862030, GetDMScriptRoot
 
 
 /* DWS-native: procedure SoundManagerUnloadLibrary(const slibrary: String) */
@@ -767,14 +671,8 @@ void __stdcall SoundManagerUnloadLibrary(char *slibrary)
 }
 
 
-// ====================================================================== //
-// addr:      006bc6d4
-// name:      SoundManagerUnloadSource
-// signature: DWS-native: procedure SoundManagerUnloadSource(const slibrary, ssoundname: String)
-// body_size: 58
-// callers (0): (none)
-// callees (4): FUN_00514c80, FUN_00514d0c, FUN_00862030, GetDMScriptRoot
-// ====================================================================== //
+// --- SoundManagerUnloadSource  @006bc6d4  body=58  c=0/4 ---
+//   callees: FUN_00514c80, FUN_00514d0c, FUN_00862030, GetDMScriptRoot
 
 
 /* DWS-native: procedure SoundManagerUnloadSource(const slibrary, ssoundname: String) */

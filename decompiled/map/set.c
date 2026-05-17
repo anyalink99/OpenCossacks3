@@ -4,28 +4,22 @@
 // =============================================================== //
 //
 // Table of contents:
-//   MapSetCustomMaskItem                                         @ 0068a2ac  body=76, callers=0
-//   MapSetCustomMaskSize                                         @ 0068a288  body=33, callers=0
-//   MapSetInfoStructReset                                        @ 0068a53c  body=27, callers=0
-//   MapSetInfoStructStore                                        @ 0068a50c  body=27, callers=0
-//   MapSetInitState                                              @ 0068a394  body=29, callers=0
-//   MapSetLoadFullState                                          @ 0068a454  body=29, callers=0
-//   MapSetLoadState                                              @ 0068a414  body=29, callers=0
-//   MapSetSaveState                                              @ 0068a3d4  body=29, callers=0
-//   MapSetStackStore                                             @ 0068a4bc  body=24, callers=0
-//   MapSetStateMachineReset                                      @ 0068a4e4  body=24, callers=0
-//   MapSetStateMachineStore                                      @ 0068a494  body=24, callers=0
+//   MapSetCustomMaskItem                                         @ 0068a2ac  body=76, c=0/2
+//   MapSetCustomMaskSize                                         @ 0068a288  body=33, c=0/2
+//   MapSetInfoStructReset                                        @ 0068a53c  body=27, c=0/1
+//   MapSetInfoStructStore                                        @ 0068a50c  body=27, c=0/1
+//   MapSetInitState                                              @ 0068a394  body=29, c=0/2
+//   MapSetLoadFullState                                          @ 0068a454  body=29, c=0/2
+//   MapSetLoadState                                              @ 0068a414  body=29, c=0/2
+//   MapSetSaveState                                              @ 0068a3d4  body=29, c=0/2
+//   MapSetStackStore                                             @ 0068a4bc  body=24, c=0/1
+//   MapSetStateMachineReset                                      @ 0068a4e4  body=24, c=0/1
+//   MapSetStateMachineStore                                      @ 0068a494  body=24, c=0/1
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      0068a2ac
-// name:      MapSetCustomMaskItem
-// signature: DWS-native: procedure MapSetCustomMaskItem(x, y : Integer; val: Boolean)
-// body_size: 76
-// callers (0): (none)
-// callees (2): FUN_0050fba0, FUN_0084a150
-// ====================================================================== //
+// --- MapSetCustomMaskItem  @0068a2ac  body=76  c=0/2 ---
+//   callees: FUN_0050fba0, FUN_0084a150
 
 
 /* DWS-native: procedure MapSetCustomMaskItem(x, y : Integer; val: Boolean) */
@@ -46,14 +40,8 @@ void __stdcall MapSetCustomMaskItem(int x,int y,bool val)
 }
 
 
-// ====================================================================== //
-// addr:      0068a288
-// name:      MapSetCustomMaskSize
-// signature: DWS-native: procedure MapSetCustomMaskSize(w, h : Integer)
-// body_size: 33
-// callers (0): (none)
-// callees (2): FUN_0084a188, FUN_0084a1c8
-// ====================================================================== //
+// --- MapSetCustomMaskSize  @0068a288  body=33  c=0/2 ---
+//   callees: FUN_0084a188, FUN_0084a1c8
 
 
 /* DWS-native: procedure MapSetCustomMaskSize(w, h : Integer) */
@@ -67,14 +55,8 @@ void __stdcall MapSetCustomMaskSize(int w,int h)
 }
 
 
-// ====================================================================== //
-// addr:      0068a53c
-// name:      MapSetInfoStructReset
-// signature: DWS-native: procedure MapSetInfoStructReset(const val : Boolean)
-// body_size: 27
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- MapSetInfoStructReset  @0068a53c  body=27  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: procedure MapSetInfoStructReset(const val : Boolean) */
@@ -90,14 +72,8 @@ void __stdcall MapSetInfoStructReset(bool val)
 }
 
 
-// ====================================================================== //
-// addr:      0068a50c
-// name:      MapSetInfoStructStore
-// signature: DWS-native: procedure MapSetInfoStructStore(const val : Boolean)
-// body_size: 27
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- MapSetInfoStructStore  @0068a50c  body=27  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: procedure MapSetInfoStructStore(const val : Boolean) */
@@ -113,14 +89,8 @@ void __stdcall MapSetInfoStructStore(bool val)
 }
 
 
-// ====================================================================== //
-// addr:      0068a394
-// name:      MapSetInitState
-// signature: DWS-native: procedure MapSetInitState(const state: String)
-// body_size: 29
-// callers (0): (none)
-// callees (2): FUN_00405454, GetDMScriptRoot
-// ====================================================================== //
+// --- MapSetInitState  @0068a394  body=29  c=0/2 ---
+//   callees: FUN_00405454, GetDMScriptRoot
 
 
 /* DWS-native: procedure MapSetInitState(const state: String) */
@@ -136,14 +106,8 @@ void __stdcall MapSetInitState(char *state)
 }
 
 
-// ====================================================================== //
-// addr:      0068a454
-// name:      MapSetLoadFullState
-// signature: DWS-native: procedure MapSetLoadFullState(const state : String)
-// body_size: 29
-// callers (0): (none)
-// callees (2): FUN_00405454, GetDMScriptRoot
-// ====================================================================== //
+// --- MapSetLoadFullState  @0068a454  body=29  c=0/2 ---
+//   callees: FUN_00405454, GetDMScriptRoot
 
 
 /* DWS-native: procedure MapSetLoadFullState(const state : String) */
@@ -159,14 +123,8 @@ void __stdcall MapSetLoadFullState(char *state)
 }
 
 
-// ====================================================================== //
-// addr:      0068a414
-// name:      MapSetLoadState
-// signature: DWS-native: procedure MapSetLoadState(const state : String)
-// body_size: 29
-// callers (0): (none)
-// callees (2): FUN_00405454, GetDMScriptRoot
-// ====================================================================== //
+// --- MapSetLoadState  @0068a414  body=29  c=0/2 ---
+//   callees: FUN_00405454, GetDMScriptRoot
 
 
 /* DWS-native: procedure MapSetLoadState(const state : String) */
@@ -182,14 +140,8 @@ void __stdcall MapSetLoadState(char *state)
 }
 
 
-// ====================================================================== //
-// addr:      0068a3d4
-// name:      MapSetSaveState
-// signature: DWS-native: procedure MapSetSaveState(const state : String)
-// body_size: 29
-// callers (0): (none)
-// callees (2): FUN_00405454, GetDMScriptRoot
-// ====================================================================== //
+// --- MapSetSaveState  @0068a3d4  body=29  c=0/2 ---
+//   callees: FUN_00405454, GetDMScriptRoot
 
 
 /* DWS-native: procedure MapSetSaveState(const state : String) */
@@ -205,14 +157,8 @@ void __stdcall MapSetSaveState(char *state)
 }
 
 
-// ====================================================================== //
-// addr:      0068a4bc
-// name:      MapSetStackStore
-// signature: DWS-native: procedure MapSetStackStore(const val : Boolean)
-// body_size: 24
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- MapSetStackStore  @0068a4bc  body=24  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: procedure MapSetStackStore(const val : Boolean) */
@@ -228,14 +174,8 @@ void __stdcall MapSetStackStore(bool val)
 }
 
 
-// ====================================================================== //
-// addr:      0068a4e4
-// name:      MapSetStateMachineReset
-// signature: DWS-native: procedure MapSetStateMachineReset(const val : Boolean)
-// body_size: 24
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- MapSetStateMachineReset  @0068a4e4  body=24  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: procedure MapSetStateMachineReset(const val : Boolean) */
@@ -251,14 +191,8 @@ void __stdcall MapSetStateMachineReset(bool val)
 }
 
 
-// ====================================================================== //
-// addr:      0068a494
-// name:      MapSetStateMachineStore
-// signature: DWS-native: procedure MapSetStateMachineStore(const val : Boolean)
-// body_size: 24
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- MapSetStateMachineStore  @0068a494  body=24  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: procedure MapSetStateMachineStore(const val : Boolean) */

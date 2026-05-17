@@ -4,29 +4,23 @@
 // =============================================================== //
 //
 // Table of contents:
-//   GetGameObjectUseCameraCollisionByHandle                      @ 00652534  body=64, callers=0
-//   GetGameObjectUseCustAABBinSPByHandle                         @ 006524b4  body=64, callers=0
-//   GetGameObjectUseCustTransformedByHandle                      @ 00652634  body=64, callers=0
-//   GetGameObjectUseIdentityMatrix                               @ 00653754  body=33, callers=0
-//   GetGameObjectUseNoChildrenRecTransformationChanged           @ 00653798  body=33, callers=0
-//   GetGameObjectUseNoSPCullByHandle                             @ 006525b4  body=64, callers=0
-//   SetGameObjectUseCameraCollisionByHandle                      @ 00652574  body=63, callers=0
-//   SetGameObjectUseCustAABBinSPByHandle                         @ 006524f4  body=63, callers=0
-//   SetGameObjectUseCustTransformedByHandle                      @ 00652674  body=63, callers=0
-//   SetGameObjectUseIdentityMatrix                               @ 00653734  body=32, callers=0
-//   SetGameObjectUseNoChildrenRecTransformationChanged           @ 00653778  body=32, callers=0
-//   SetGameObjectUseNoSPCullByHandle                             @ 006525f4  body=63, callers=0
+//   GetGameObjectUseCameraCollisionByHandle                      @ 00652534  body=64, c=0/4
+//   GetGameObjectUseCustAABBinSPByHandle                         @ 006524b4  body=64, c=0/4
+//   GetGameObjectUseCustTransformedByHandle                      @ 00652634  body=64, c=0/4
+//   GetGameObjectUseIdentityMatrix                               @ 00653754  body=33, c=0/3
+//   GetGameObjectUseNoChildrenRecTransformationChanged           @ 00653798  body=33, c=0/3
+//   GetGameObjectUseNoSPCullByHandle                             @ 006525b4  body=64, c=0/4
+//   SetGameObjectUseCameraCollisionByHandle                      @ 00652574  body=63, c=0/4
+//   SetGameObjectUseCustAABBinSPByHandle                         @ 006524f4  body=63, c=0/4
+//   SetGameObjectUseCustTransformedByHandle                      @ 00652674  body=63, c=0/4
+//   SetGameObjectUseIdentityMatrix                               @ 00653734  body=32, c=0/3
+//   SetGameObjectUseNoChildrenRecTransformationChanged           @ 00653778  body=32, c=0/3
+//   SetGameObjectUseNoSPCullByHandle                             @ 006525f4  body=63, c=0/4
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      00652534
-// name:      GetGameObjectUseCameraCollisionByHandle
-// signature: DWS-native: function GetGameObjectUseCameraCollisionByHandle(const gohnd: Integer): Boolean
-// body_size: 64
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_00706090, FUN_0081ffe0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectUseCameraCollisionByHandle  @00652534  body=64  c=0/4 ---
+//   callees: FUN_0040470c, FUN_00706090, FUN_0081ffe0, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectUseCameraCollisionByHandle(const gohnd: Integer): Boolean */
@@ -50,14 +44,8 @@ bool __stdcall GetGameObjectUseCameraCollisionByHandle(int gohnd)
 }
 
 
-// ====================================================================== //
-// addr:      006524b4
-// name:      GetGameObjectUseCustAABBinSPByHandle
-// signature: DWS-native: function GetGameObjectUseCustAABBinSPByHandle(const gohnd: Integer): Boolean
-// body_size: 64
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_00706090, FUN_0081ffc4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectUseCustAABBinSPByHandle  @006524b4  body=64  c=0/4 ---
+//   callees: FUN_0040470c, FUN_00706090, FUN_0081ffc4, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectUseCustAABBinSPByHandle(const gohnd: Integer): Boolean */
@@ -81,14 +69,8 @@ bool __stdcall GetGameObjectUseCustAABBinSPByHandle(int gohnd)
 }
 
 
-// ====================================================================== //
-// addr:      00652634
-// name:      GetGameObjectUseCustTransformedByHandle
-// signature: DWS-native: function GetGameObjectUseCustTransformedByHandle(const gohnd: Integer): Boolean
-// body_size: 64
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_00706090, FUN_00820050, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectUseCustTransformedByHandle  @00652634  body=64  c=0/4 ---
+//   callees: FUN_0040470c, FUN_00706090, FUN_00820050, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectUseCustTransformedByHandle(const gohnd: Integer): Boolean */
@@ -112,14 +94,8 @@ bool __stdcall GetGameObjectUseCustTransformedByHandle(int gohnd)
 }
 
 
-// ====================================================================== //
-// addr:      00653754
-// name:      GetGameObjectUseIdentityMatrix
-// signature: DWS-native: function GetGameObjectUseIdentityMatrix(const gohnd: Integer): Boolean
-// body_size: 33
-// callers (0): (none)
-// callees (3): FUN_004c9de8, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectUseIdentityMatrix  @00653754  body=33  c=0/3 ---
+//   callees: FUN_004c9de8, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectUseIdentityMatrix(const gohnd: Integer): Boolean */
@@ -143,14 +119,8 @@ bool __stdcall GetGameObjectUseIdentityMatrix(int gohnd)
 }
 
 
-// ====================================================================== //
-// addr:      00653798
-// name:      GetGameObjectUseNoChildrenRecTransformationChanged
-// signature: DWS-native: function GetGameObjectUseNoChildrenRecTransformationChanged(const gohnd: Integer): Boolean
-// body_size: 33
-// callers (0): (none)
-// callees (3): FUN_004c9e30, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectUseNoChildrenRecTransformationChanged  @00653798  body=33  c=0/3 ---
+//   callees: FUN_004c9e30, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectUseNoChildrenRecTransformationChanged(const gohnd: Integer):
@@ -175,14 +145,8 @@ bool __stdcall GetGameObjectUseNoChildrenRecTransformationChanged(int gohnd)
 }
 
 
-// ====================================================================== //
-// addr:      006525b4
-// name:      GetGameObjectUseNoSPCullByHandle
-// signature: DWS-native: function GetGameObjectUseNoSPCullByHandle(const gohnd: Integer): Boolean
-// body_size: 64
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_00706090, FUN_00820028, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectUseNoSPCullByHandle  @006525b4  body=64  c=0/4 ---
+//   callees: FUN_0040470c, FUN_00706090, FUN_00820028, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectUseNoSPCullByHandle(const gohnd: Integer): Boolean */
@@ -206,14 +170,8 @@ bool __stdcall GetGameObjectUseNoSPCullByHandle(int gohnd)
 }
 
 
-// ====================================================================== //
-// addr:      00652574
-// name:      SetGameObjectUseCameraCollisionByHandle
-// signature: DWS-native: procedure SetGameObjectUseCameraCollisionByHandle(const gohnd: Integer; val: Boolean)
-// body_size: 63
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_00706090, FUN_0081ffcc, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectUseCameraCollisionByHandle  @00652574  body=63  c=0/4 ---
+//   callees: FUN_0040470c, FUN_00706090, FUN_0081ffcc, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectUseCameraCollisionByHandle(const gohnd: Integer; val: Boolean)
@@ -238,14 +196,8 @@ void __stdcall SetGameObjectUseCameraCollisionByHandle(int gohnd,bool val)
 }
 
 
-// ====================================================================== //
-// addr:      006524f4
-// name:      SetGameObjectUseCustAABBinSPByHandle
-// signature: DWS-native: procedure SetGameObjectUseCustAABBinSPByHandle(const gohnd: Integer; val: Boolean)
-// body_size: 63
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_00706090, FUN_0081ff94, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectUseCustAABBinSPByHandle  @006524f4  body=63  c=0/4 ---
+//   callees: FUN_0040470c, FUN_00706090, FUN_0081ff94, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectUseCustAABBinSPByHandle(const gohnd: Integer; val: Boolean) */
@@ -269,14 +221,8 @@ void __stdcall SetGameObjectUseCustAABBinSPByHandle(int gohnd,bool val)
 }
 
 
-// ====================================================================== //
-// addr:      00652674
-// name:      SetGameObjectUseCustTransformedByHandle
-// signature: DWS-native: procedure SetGameObjectUseCustTransformedByHandle(const gohnd: Integer; val: Boolean)
-// body_size: 63
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_00706090, FUN_00820030, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectUseCustTransformedByHandle  @00652674  body=63  c=0/4 ---
+//   callees: FUN_0040470c, FUN_00706090, FUN_00820030, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectUseCustTransformedByHandle(const gohnd: Integer; val: Boolean)
@@ -301,14 +247,8 @@ void __stdcall SetGameObjectUseCustTransformedByHandle(int gohnd,bool val)
 }
 
 
-// ====================================================================== //
-// addr:      00653734
-// name:      SetGameObjectUseIdentityMatrix
-// signature: DWS-native: procedure SetGameObjectUseIdentityMatrix(const gohnd: Integer; const val: Boolean)
-// body_size: 32
-// callers (0): (none)
-// callees (3): FUN_004c9df0, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectUseIdentityMatrix  @00653734  body=32  c=0/3 ---
+//   callees: FUN_004c9df0, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectUseIdentityMatrix(const gohnd: Integer; const val: Boolean) */
@@ -328,14 +268,8 @@ void __stdcall SetGameObjectUseIdentityMatrix(int gohnd,bool val)
 }
 
 
-// ====================================================================== //
-// addr:      00653778
-// name:      SetGameObjectUseNoChildrenRecTransformationChanged
-// signature: DWS-native: procedure SetGameObjectUseNoChildrenRecTransformationChanged(const gohnd: Integer; const val: Boolean)
-// body_size: 32
-// callers (0): (none)
-// callees (3): FUN_004c9e38, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectUseNoChildrenRecTransformationChanged  @00653778  body=32  c=0/3 ---
+//   callees: FUN_004c9e38, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectUseNoChildrenRecTransformationChanged(const gohnd: Integer;
@@ -356,14 +290,8 @@ void __stdcall SetGameObjectUseNoChildrenRecTransformationChanged(int gohnd,bool
 }
 
 
-// ====================================================================== //
-// addr:      006525f4
-// name:      SetGameObjectUseNoSPCullByHandle
-// signature: DWS-native: procedure SetGameObjectUseNoSPCullByHandle(const gohnd: Integer; val: Boolean)
-// body_size: 63
-// callers (0): (none)
-// callees (4): FUN_0040470c, FUN_00706090, FUN_0081ffe8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectUseNoSPCullByHandle  @006525f4  body=63  c=0/4 ---
+//   callees: FUN_0040470c, FUN_00706090, FUN_0081ffe8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectUseNoSPCullByHandle(const gohnd: Integer; val: Boolean) */

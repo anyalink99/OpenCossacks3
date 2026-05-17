@@ -4,42 +4,36 @@
 // =============================================================== //
 //
 // Table of contents:
-//   AddFOWObjects                                                @ 006b82e8  body=89, callers=0
-//   AddFOWPlayers                                                @ 006b8268  body=89, callers=0
-//   ClearFOWObjects                                              @ 006b8370  body=34, callers=0
-//   ClearFOWPlayers                                              @ 006b82c4  body=34, callers=0
-//   FOWBuildFull                                                 @ 006b85e4  body=25, callers=0
-//   GetFOWColor                                                  @ 006b8460  body=127, callers=0
-//   GetFOWDateTime                                               @ 006b85a4  body=26, callers=0
-//   GetFOWDefDov                                                 @ 006b8418  body=29, callers=0
-//   GetFOWDovFunc                                                @ 006b8394  body=40, callers=0
-//   GetFOWElevation                                              @ 006b8198  body=34, callers=0
-//   GetFOWEnable                                                 @ 006b8168  body=19, callers=0
-//   GetFOWFillMaxNum                                             @ 006b8584  body=29, callers=0
-//   GetFOWLerpFactor                                             @ 006b81e0  body=34, callers=0
-//   GetFOWSmooth                                                 @ 006b8600  body=127, callers=0
-//   GetFOWTextured                                               @ 006b8228  body=26, callers=0
-//   SetFOWColor                                                  @ 006b84e0  body=68, callers=0
-//   SetFOWDateTime                                               @ 006b85c0  body=35, callers=0
-//   SetFOWDefDov                                                 @ 006b8438  body=38, callers=0
-//   SetFOWDovFunc                                                @ 006b83bc  body=80, callers=0
-//   SetFOWElevation                                              @ 006b81bc  body=35, callers=0
-//   SetFOWEnable                                                 @ 006b817c  body=28, callers=0
-//   SetFOWFillMaxNum                                             @ 006b855c  body=38, callers=0
-//   SetFOWLerpFactor                                             @ 006b8204  body=35, callers=0
-//   SetFOWSmooth                                                 @ 006b8680  body=119, callers=0
-//   SetFOWTextured                                               @ 006b8244  body=35, callers=0
+//   AddFOWObjects                                                @ 006b82e8  body=89, c=0/4
+//   AddFOWPlayers                                                @ 006b8268  body=89, c=0/4
+//   ClearFOWObjects                                              @ 006b8370  body=34, c=0/2
+//   ClearFOWPlayers                                              @ 006b82c4  body=34, c=0/2
+//   FOWBuildFull                                                 @ 006b85e4  body=25, c=0/3
+//   GetFOWColor                                                  @ 006b8460  body=127, c=0/2
+//   GetFOWDateTime                                               @ 006b85a4  body=26, c=0/2
+//   GetFOWDefDov                                                 @ 006b8418  body=29, c=0/2
+//   GetFOWDovFunc                                                @ 006b8394  body=40, c=0/3
+//   GetFOWElevation                                              @ 006b8198  body=34, c=0/2
+//   GetFOWEnable                                                 @ 006b8168  body=19, c=0/3
+//   GetFOWFillMaxNum                                             @ 006b8584  body=29, c=0/2
+//   GetFOWLerpFactor                                             @ 006b81e0  body=34, c=0/2
+//   GetFOWSmooth                                                 @ 006b8600  body=127, c=0/2
+//   GetFOWTextured                                               @ 006b8228  body=26, c=0/2
+//   SetFOWColor                                                  @ 006b84e0  body=68, c=0/3
+//   SetFOWDateTime                                               @ 006b85c0  body=35, c=0/2
+//   SetFOWDefDov                                                 @ 006b8438  body=38, c=0/2
+//   SetFOWDovFunc                                                @ 006b83bc  body=80, c=0/5
+//   SetFOWElevation                                              @ 006b81bc  body=35, c=0/2
+//   SetFOWEnable                                                 @ 006b817c  body=28, c=0/3
+//   SetFOWFillMaxNum                                             @ 006b855c  body=38, c=0/2
+//   SetFOWLerpFactor                                             @ 006b8204  body=35, c=0/2
+//   SetFOWSmooth                                                 @ 006b8680  body=119, c=0/2
+//   SetFOWTextured                                               @ 006b8244  body=35, c=0/2
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      006b82e8
-// name:      AddFOWObjects
-// signature: DWS-native: procedure AddFOWObjects(hnd: Integer)
-// body_size: 89
-// callers (0): (none)
-// callees (4): FUN_007101f0, FUN_0089dd90, FUN_0089df38, GetDMScriptRoot
-// ====================================================================== //
+// --- AddFOWObjects  @006b82e8  body=89  c=0/4 ---
+//   callees: FUN_007101f0, FUN_0089dd90, FUN_0089df38, GetDMScriptRoot
 
 
 /* DWS-native: procedure AddFOWObjects(hnd: Integer) */
@@ -61,14 +55,8 @@ void __stdcall AddFOWObjects(int hnd)
 }
 
 
-// ====================================================================== //
-// addr:      006b8268
-// name:      AddFOWPlayers
-// signature: DWS-native: procedure AddFOWPlayers(hnd: Integer)
-// body_size: 89
-// callers (0): (none)
-// callees (4): FUN_007101f0, FUN_0089dd90, FUN_0089df38, GetDMScriptRoot
-// ====================================================================== //
+// --- AddFOWPlayers  @006b8268  body=89  c=0/4 ---
+//   callees: FUN_007101f0, FUN_0089dd90, FUN_0089df38, GetDMScriptRoot
 
 
 /* DWS-native: procedure AddFOWPlayers(hnd: Integer) */
@@ -90,14 +78,8 @@ void __stdcall AddFOWPlayers(int hnd)
 }
 
 
-// ====================================================================== //
-// addr:      006b8370
-// name:      ClearFOWObjects
-// signature: DWS-native: procedure ClearFOWObjects
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- ClearFOWObjects  @006b8370  body=34  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure ClearFOWObjects */
@@ -114,14 +96,8 @@ void __stdcall ClearFOWObjects(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b82c4
-// name:      ClearFOWPlayers
-// signature: DWS-native: procedure ClearFOWPlayers
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- ClearFOWPlayers  @006b82c4  body=34  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure ClearFOWPlayers */
@@ -138,14 +114,8 @@ void __stdcall ClearFOWPlayers(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b85e4
-// name:      FOWBuildFull
-// signature: DWS-native: procedure FOWBuildFull
-// body_size: 25
-// callers (0): (none)
-// callees (3): FUN_007101f0, FUN_00763070, GetDMScriptRoot
-// ====================================================================== //
+// --- FOWBuildFull  @006b85e4  body=25  c=0/3 ---
+//   callees: FUN_007101f0, FUN_00763070, GetDMScriptRoot
 
 
 /* DWS-native: procedure FOWBuildFull */
@@ -162,14 +132,8 @@ void __stdcall FOWBuildFull(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b8460
-// name:      GetFOWColor
-// signature: DWS-native: procedure GetFOWColor(var r, g, b, a: Float)
-// body_size: 127
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetFOWColor  @006b8460  body=127  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetFOWColor(var r, g, b, a: Float) */
@@ -195,14 +159,8 @@ void __stdcall GetFOWColor(float *r,float g,float b,float a)
 }
 
 
-// ====================================================================== //
-// addr:      006b85a4
-// name:      GetFOWDateTime
-// signature: DWS-native: function GetFOWDateTime: Boolean
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetFOWDateTime  @006b85a4  body=26  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: function GetFOWDateTime: Boolean */
@@ -218,14 +176,8 @@ bool __stdcall GetFOWDateTime(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b8418
-// name:      GetFOWDefDov
-// signature: DWS-native: function GetFOWDefDov: Integer
-// body_size: 29
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetFOWDefDov  @006b8418  body=29  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: function GetFOWDefDov: Integer */
@@ -241,14 +193,8 @@ int __stdcall GetFOWDefDov(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b8394
-// name:      GetFOWDovFunc
-// signature: DWS-native: function GetFOWDovFunc: String
-// body_size: 40
-// callers (0): (none)
-// callees (3): FUN_007101f0, FUN_007620c4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetFOWDovFunc  @006b8394  body=40  c=0/3 ---
+//   callees: FUN_007101f0, FUN_007620c4, GetDMScriptRoot
 
 
 /* DWS-native: function GetFOWDovFunc: String */
@@ -267,14 +213,8 @@ char * __stdcall GetFOWDovFunc(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b8198
-// name:      GetFOWElevation
-// signature: DWS-native: function GetFOWElevation: Float
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetFOWElevation  @006b8198  body=34  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: function GetFOWElevation: Float */
@@ -290,14 +230,8 @@ float __stdcall GetFOWElevation(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b8168
-// name:      GetFOWEnable
-// signature: DWS-native: function GetFOWEnable: Boolean
-// body_size: 19
-// callers (0): (none)
-// callees (3): FUN_005db29c, FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetFOWEnable  @006b8168  body=19  c=0/3 ---
+//   callees: FUN_005db29c, FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: function GetFOWEnable: Boolean */
@@ -315,14 +249,8 @@ bool __stdcall GetFOWEnable(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b8584
-// name:      GetFOWFillMaxNum
-// signature: DWS-native: function GetFOWFillMaxNum: Integer
-// body_size: 29
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetFOWFillMaxNum  @006b8584  body=29  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: function GetFOWFillMaxNum: Integer */
@@ -338,14 +266,8 @@ int __stdcall GetFOWFillMaxNum(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b81e0
-// name:      GetFOWLerpFactor
-// signature: DWS-native: function GetFOWLerpFactor: Float
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetFOWLerpFactor  @006b81e0  body=34  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: function GetFOWLerpFactor: Float */
@@ -361,14 +283,8 @@ float __stdcall GetFOWLerpFactor(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b8600
-// name:      GetFOWSmooth
-// signature: DWS-native: procedure GetFOWSmooth(var pcfsmooth: boolean; var pcffactor: float; var aasmooth: boolean; var aafactor: float)
-// body_size: 127
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetFOWSmooth  @006b8600  body=127  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetFOWSmooth(var pcfsmooth: boolean; var pcffactor: float; var aasmooth:
@@ -395,14 +311,8 @@ void __stdcall GetFOWSmooth(bool *pcfsmooth,float *pcffactor,bool *aasmooth,floa
 }
 
 
-// ====================================================================== //
-// addr:      006b8228
-// name:      GetFOWTextured
-// signature: DWS-native: function GetFOWTextured: Boolean
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetFOWTextured  @006b8228  body=26  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: function GetFOWTextured: Boolean */
@@ -418,14 +328,8 @@ bool __stdcall GetFOWTextured(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b84e0
-// name:      SetFOWColor
-// signature: DWS-native: procedure SetFOWColor(r, g, b, a: Float)
-// body_size: 68
-// callers (0): (none)
-// callees (3): FUN_004a21e8, FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- SetFOWColor  @006b84e0  body=68  c=0/3 ---
+//   callees: FUN_004a21e8, FUN_007101f0, GetDMScriptRoot
 
 
 /* WARNING: Type propagation algorithm not settling */
@@ -460,14 +364,8 @@ void __stdcall SetFOWColor(float r,float g,float b,float a)
 }
 
 
-// ====================================================================== //
-// addr:      006b85c0
-// name:      SetFOWDateTime
-// signature: DWS-native: procedure SetFOWDateTime(val: Boolean)
-// body_size: 35
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- SetFOWDateTime  @006b85c0  body=35  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetFOWDateTime(val: Boolean) */
@@ -484,14 +382,8 @@ void __stdcall SetFOWDateTime(bool val)
 }
 
 
-// ====================================================================== //
-// addr:      006b8438
-// name:      SetFOWDefDov
-// signature: DWS-native: procedure SetFOWDefDov(val: Integer)
-// body_size: 38
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- SetFOWDefDov  @006b8438  body=38  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetFOWDefDov(val: Integer) */
@@ -508,14 +400,8 @@ void __stdcall SetFOWDefDov(int val)
 }
 
 
-// ====================================================================== //
-// addr:      006b83bc
-// name:      SetFOWDovFunc
-// signature: DWS-native: procedure SetFOWDovFunc(val: String)
-// body_size: 80
-// callers (0): (none)
-// callees (5): FUN_00405400, FUN_004058b0, FUN_007101f0, FUN_007620ec, GetDMScriptRoot
-// ====================================================================== //
+// --- SetFOWDovFunc  @006b83bc  body=80  c=0/5 ---
+//   callees: FUN_00405400, FUN_004058b0, FUN_007101f0, FUN_007620ec, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetFOWDovFunc(val: String) */
@@ -548,14 +434,8 @@ void __stdcall SetFOWDovFunc(char *val)
 }
 
 
-// ====================================================================== //
-// addr:      006b81bc
-// name:      SetFOWElevation
-// signature: DWS-native: procedure SetFOWElevation(val: Float)
-// body_size: 35
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- SetFOWElevation  @006b81bc  body=35  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetFOWElevation(val: Float) */
@@ -572,14 +452,8 @@ void __stdcall SetFOWElevation(float val)
 }
 
 
-// ====================================================================== //
-// addr:      006b817c
-// name:      SetFOWEnable
-// signature: DWS-native: procedure SetFOWEnable(val: Boolean)
-// body_size: 28
-// callers (0): (none)
-// callees (3): FUN_005db2a8, FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- SetFOWEnable  @006b817c  body=28  c=0/3 ---
+//   callees: FUN_005db2a8, FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetFOWEnable(val: Boolean) */
@@ -597,14 +471,8 @@ void __stdcall SetFOWEnable(bool val)
 }
 
 
-// ====================================================================== //
-// addr:      006b855c
-// name:      SetFOWFillMaxNum
-// signature: DWS-native: procedure SetFOWFillMaxNum(val: Integer)
-// body_size: 38
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- SetFOWFillMaxNum  @006b855c  body=38  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetFOWFillMaxNum(val: Integer) */
@@ -621,14 +489,8 @@ void __stdcall SetFOWFillMaxNum(int val)
 }
 
 
-// ====================================================================== //
-// addr:      006b8204
-// name:      SetFOWLerpFactor
-// signature: DWS-native: procedure SetFOWLerpFactor(val: Float)
-// body_size: 35
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- SetFOWLerpFactor  @006b8204  body=35  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetFOWLerpFactor(val: Float) */
@@ -645,14 +507,8 @@ void __stdcall SetFOWLerpFactor(float val)
 }
 
 
-// ====================================================================== //
-// addr:      006b8680
-// name:      SetFOWSmooth
-// signature: DWS-native: procedure SetFOWSmooth(pcfsmooth: boolean; pcffactor: float; aasmooth: boolean; aafactor: float)
-// body_size: 119
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- SetFOWSmooth  @006b8680  body=119  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetFOWSmooth(pcfsmooth: boolean; pcffactor: float; aasmooth: boolean;
@@ -679,14 +535,8 @@ void __stdcall SetFOWSmooth(bool pcfsmooth,float pcffactor,bool aasmooth,float a
 }
 
 
-// ====================================================================== //
-// addr:      006b8244
-// name:      SetFOWTextured
-// signature: DWS-native: procedure SetFOWTextured(val: Boolean)
-// body_size: 35
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- SetFOWTextured  @006b8244  body=35  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetFOWTextured(val: Boolean) */

@@ -4,50 +4,44 @@
 // =============================================================== //
 //
 // Table of contents:
-//   CurrentState                                                 @ 006c3124  body=56, callers=0
-//   CurrentStateOwner                                            @ 006c3100  body=34, callers=0
-//   GetCurrentAIRegionHandle                                     @ 006aef28  body=33, callers=0
-//   GetCurrentAIRegionIncludeEvent                               @ 006a92ec  body=33, callers=0
-//   GetCurrentAIRegionName                                       @ 006a92b0  body=60, callers=0
-//   GetCurrentColorTableIndex                                    @ 00603978  body=20, callers=0
-//   GetCurrentGameMapType                                        @ 006ae9bc  body=16, callers=0
-//   GetCurrentHDRIndex                                           @ 006af940  body=26, callers=0
-//   GetCurrentMapFileName                                        @ 006ac3a4  body=80, callers=0
-//   GetCurrentMouseWorldCoord                                    @ 006787e4  body=67, callers=0
-//   GetCurrentPHDRIndex                                          @ 006af984  body=26, callers=0
-//   GetCurrentPlayerName                                         @ 00694e68  body=55, callers=0
-//   GetCurrentResolutionMode                                     @ 006aede4  body=21, callers=0
-//   GetCurrentStateFileName                                      @ 006c538c  body=87, callers=0
-//   GetCurrentStateHandle                                        @ 006c5344  body=12, callers=0
-//   GetCurrentStateIndex                                         @ 006c5380  body=12, callers=0
-//   GetCurrentStateIsUsedFile                                    @ 006c5400  body=34, callers=0
-//   GetCurrentStateMachineFileName                               @ 006c53e4  body=26, callers=0
-//   GetCurrentStateMachineHandle                                 @ 006c3fd4  body=9, callers=0
-//   GetCurrentStateName                                          @ 006c5350  body=47, callers=0
-//   GetCurrentStateUsedFileName                                  @ 006c5424  body=56, callers=0
-//   GetCurrentTime                                               @ 006ac754  body=35, callers=0
-//   GetCurrentWaterIndex                                         @ 00603c34  body=34, callers=0
-//   GetCurrentWaterName                                          @ 00603bd4  body=53, callers=0
-//   GetCurrentWaterOffset                                        @ 006039a4  body=29, callers=0
-//   SetCurrentColorTableIndex                                    @ 00603958  body=31, callers=0
-//   SetCurrentGameMapType                                        @ 006ae9cc  body=24, callers=0
-//   SetCurrentHDRIndex                                           @ 006af918  body=37, callers=0
-//   SetCurrentPHDRIndex                                          @ 006af95c  body=37, callers=0
-//   SetCurrentScenarioIndex                                      @ 006acb60  body=42, callers=0
-//   SetCurrentScenarioName                                       @ 006acb34  body=42, callers=0
-//   SetCurrentWaterIndex                                         @ 00603c0c  body=40, callers=0
-//   SetCurrentWaterName                                          @ 00603bac  body=40, callers=0
+//   CurrentState                                                 @ 006c3124  body=56, c=0/3
+//   CurrentStateOwner                                            @ 006c3100  body=34, c=0/2
+//   GetCurrentAIRegionHandle                                     @ 006aef28  body=33, c=0/2
+//   GetCurrentAIRegionIncludeEvent                               @ 006a92ec  body=33, c=0/2
+//   GetCurrentAIRegionName                                       @ 006a92b0  body=60, c=0/4
+//   GetCurrentColorTableIndex                                    @ 00603978  body=20, c=0/2
+//   GetCurrentGameMapType                                        @ 006ae9bc  body=16, c=0/1
+//   GetCurrentHDRIndex                                           @ 006af940  body=26, c=0/2
+//   GetCurrentMapFileName                                        @ 006ac3a4  body=80, c=0/4
+//   GetCurrentMouseWorldCoord                                    @ 006787e4  body=67, c=0/1
+//   GetCurrentPHDRIndex                                          @ 006af984  body=26, c=0/2
+//   GetCurrentPlayerName                                         @ 00694e68  body=55, c=0/5
+//   GetCurrentResolutionMode                                     @ 006aede4  body=21, c=0/1
+//   GetCurrentStateFileName                                      @ 006c538c  body=87, c=0/3
+//   GetCurrentStateHandle                                        @ 006c5344  body=12, c=0/1
+//   GetCurrentStateIndex                                         @ 006c5380  body=12, c=0/1
+//   GetCurrentStateIsUsedFile                                    @ 006c5400  body=34, c=0/2
+//   GetCurrentStateMachineFileName                               @ 006c53e4  body=26, c=0/2
+//   GetCurrentStateMachineHandle                                 @ 006c3fd4  body=9, c=0/1
+//   GetCurrentStateName                                          @ 006c5350  body=47, c=0/3
+//   GetCurrentStateUsedFileName                                  @ 006c5424  body=56, c=0/3
+//   GetCurrentTime                                               @ 006ac754  body=35, c=0/1
+//   GetCurrentWaterIndex                                         @ 00603c34  body=34, c=0/2
+//   GetCurrentWaterName                                          @ 00603bd4  body=53, c=0/3
+//   GetCurrentWaterOffset                                        @ 006039a4  body=29, c=0/2
+//   SetCurrentColorTableIndex                                    @ 00603958  body=31, c=0/3
+//   SetCurrentGameMapType                                        @ 006ae9cc  body=24, c=0/1
+//   SetCurrentHDRIndex                                           @ 006af918  body=37, c=0/3
+//   SetCurrentPHDRIndex                                          @ 006af95c  body=37, c=0/3
+//   SetCurrentScenarioIndex                                      @ 006acb60  body=42, c=0/3
+//   SetCurrentScenarioName                                       @ 006acb34  body=42, c=0/3
+//   SetCurrentWaterIndex                                         @ 00603c0c  body=40, c=0/2
+//   SetCurrentWaterName                                          @ 00603bac  body=40, c=0/2
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      006c3124
-// name:      CurrentState
-// signature: DWS-native: function CurrentState(): String
-// body_size: 56
-// callers (0): (none)
-// callees (3): FUN_00405400, FUN_00405454, GetDMScriptRoot
-// ====================================================================== //
+// --- CurrentState  @006c3124  body=56  c=0/3 ---
+//   callees: FUN_00405400, FUN_00405454, GetDMScriptRoot
 
 
 /* DWS-native: function CurrentState(): String */
@@ -72,14 +66,8 @@ char * __stdcall CurrentState(void)
 }
 
 
-// ====================================================================== //
-// addr:      006c3100
-// name:      CurrentStateOwner
-// signature: DWS-native: function CurrentStateOwner(): Integer
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_008647a0, GetDMScriptRoot
-// ====================================================================== //
+// --- CurrentStateOwner  @006c3100  body=34  c=0/2 ---
+//   callees: FUN_008647a0, GetDMScriptRoot
 
 
 /* DWS-native: function CurrentStateOwner(): Integer */
@@ -99,14 +87,8 @@ int __stdcall CurrentStateOwner(void)
 }
 
 
-// ====================================================================== //
-// addr:      006aef28
-// name:      GetCurrentAIRegionHandle
-// signature: DWS-native: function GetCurrentAIRegionHandle: Integer)
-// body_size: 33
-// callers (0): (none)
-// callees (2): FUN_00705de0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCurrentAIRegionHandle  @006aef28  body=33  c=0/2 ---
+//   callees: FUN_00705de0, GetDMScriptRoot
 
 
 /* DWS-native: function GetCurrentAIRegionHandle: Integer) */
@@ -127,14 +109,8 @@ int __stdcall GetCurrentAIRegionHandle(void)
 }
 
 
-// ====================================================================== //
-// addr:      006a92ec
-// name:      GetCurrentAIRegionIncludeEvent
-// signature: DWS-native: function GetCurrentAIRegionIncludeEvent:Boolean
-// body_size: 33
-// callers (0): (none)
-// callees (2): FUN_00705de0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCurrentAIRegionIncludeEvent  @006a92ec  body=33  c=0/2 ---
+//   callees: FUN_00705de0, GetDMScriptRoot
 
 
 /* DWS-native: function GetCurrentAIRegionIncludeEvent:Boolean */
@@ -155,14 +131,8 @@ bool __stdcall GetCurrentAIRegionIncludeEvent(void)
 }
 
 
-// ====================================================================== //
-// addr:      006a92b0
-// name:      GetCurrentAIRegionName
-// signature: DWS-native: function GetCurrentAIRegionName:String
-// body_size: 60
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_00405454, FUN_00705de0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCurrentAIRegionName  @006a92b0  body=60  c=0/4 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_00705de0, GetDMScriptRoot
 
 
 /* DWS-native: function GetCurrentAIRegionName:String */
@@ -188,14 +158,8 @@ char * __stdcall GetCurrentAIRegionName(void)
 }
 
 
-// ====================================================================== //
-// addr:      00603978
-// name:      GetCurrentColorTableIndex
-// signature: DWS-native: function GetCurrentColorTableIndex : Integer
-// body_size: 20
-// callers (0): (none)
-// callees (2): FUN_00705e08, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCurrentColorTableIndex  @00603978  body=20  c=0/2 ---
+//   callees: FUN_00705e08, GetDMScriptRoot
 
 
 /* DWS-native: function GetCurrentColorTableIndex : Integer */
@@ -211,14 +175,8 @@ int __stdcall GetCurrentColorTableIndex(void)
 }
 
 
-// ====================================================================== //
-// addr:      006ae9bc
-// name:      GetCurrentGameMapType
-// signature: DWS-native: function GetCurrentGameMapType: Integer
-// body_size: 16
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- GetCurrentGameMapType  @006ae9bc  body=16  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function GetCurrentGameMapType: Integer */
@@ -233,14 +191,8 @@ int __stdcall GetCurrentGameMapType(void)
 }
 
 
-// ====================================================================== //
-// addr:      006af940
-// name:      GetCurrentHDRIndex
-// signature: DWS-native: function GetCurrentHDRIndex: Integer
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCurrentHDRIndex  @006af940  body=26  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: function GetCurrentHDRIndex: Integer */
@@ -256,14 +208,8 @@ int __stdcall GetCurrentHDRIndex(void)
 }
 
 
-// ====================================================================== //
-// addr:      006ac3a4
-// name:      GetCurrentMapFileName
-// signature: DWS-native: function GetCurrentMapFileName(): String
-// body_size: 80
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_0047cf44, FUN_00846868, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCurrentMapFileName  @006ac3a4  body=80  c=0/4 ---
+//   callees: FUN_00405400, FUN_0047cf44, FUN_00846868, GetDMScriptRoot
 
 
 /* DWS-native: function GetCurrentMapFileName(): String */
@@ -300,14 +246,8 @@ char * __stdcall GetCurrentMapFileName(void)
 }
 
 
-// ====================================================================== //
-// addr:      006787e4
-// name:      GetCurrentMouseWorldCoord
-// signature: DWS-native: procedure GetCurrentMouseWorldCoord(var arayx, arayy, arayz: Float)
-// body_size: 67
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- GetCurrentMouseWorldCoord  @006787e4  body=67  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: procedure GetCurrentMouseWorldCoord(var arayx, arayy, arayz: Float) */
@@ -327,14 +267,8 @@ void __stdcall GetCurrentMouseWorldCoord(float *arayx,float arayy,float arayz)
 }
 
 
-// ====================================================================== //
-// addr:      006af984
-// name:      GetCurrentPHDRIndex
-// signature: DWS-native: function GetCurrentPHDRIndex: Integer
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCurrentPHDRIndex  @006af984  body=26  c=0/2 ---
+//   callees: FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: function GetCurrentPHDRIndex: Integer */
@@ -350,14 +284,8 @@ int __stdcall GetCurrentPHDRIndex(void)
 }
 
 
-// ====================================================================== //
-// addr:      00694e68
-// name:      GetCurrentPlayerName
-// signature: DWS-native: function GetCurrentPlayerName(): String
-// body_size: 55
-// callers (0): (none)
-// callees (5): FUN_00405400, FUN_00405454, FUN_00705d38, FUN_00705d90, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCurrentPlayerName  @00694e68  body=55  c=0/5 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_00705d38, FUN_00705d90, GetDMScriptRoot
 
 
 /* DWS-native: function GetCurrentPlayerName(): String */
@@ -384,14 +312,8 @@ char * __stdcall GetCurrentPlayerName(void)
 }
 
 
-// ====================================================================== //
-// addr:      006aede4
-// name:      GetCurrentResolutionMode
-// signature: DWS-native: function GetCurrentResolutionMode: Integer
-// body_size: 21
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- GetCurrentResolutionMode  @006aede4  body=21  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function GetCurrentResolutionMode: Integer */
@@ -406,14 +328,8 @@ int __stdcall GetCurrentResolutionMode(void)
 }
 
 
-// ====================================================================== //
-// addr:      006c538c
-// name:      GetCurrentStateFileName
-// signature: DWS-native: function GetCurrentStateFileName: String
-// body_size: 87
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00864888, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCurrentStateFileName  @006c538c  body=87  c=0/3 ---
+//   callees: FUN_00405454, FUN_00864888, GetDMScriptRoot
 
 
 /* DWS-native: function GetCurrentStateFileName: String */
@@ -443,14 +359,8 @@ char * __stdcall GetCurrentStateFileName(void)
 }
 
 
-// ====================================================================== //
-// addr:      006c5344
-// name:      GetCurrentStateHandle
-// signature: DWS-native: function GetCurrentStateHandle: Integer
-// body_size: 12
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- GetCurrentStateHandle  @006c5344  body=12  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function GetCurrentStateHandle: Integer */
@@ -465,14 +375,8 @@ int __stdcall GetCurrentStateHandle(void)
 }
 
 
-// ====================================================================== //
-// addr:      006c5380
-// name:      GetCurrentStateIndex
-// signature: DWS-native: function GetCurrentStateIndex: Integer
-// body_size: 12
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- GetCurrentStateIndex  @006c5380  body=12  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function GetCurrentStateIndex: Integer */
@@ -487,14 +391,8 @@ int __stdcall GetCurrentStateIndex(void)
 }
 
 
-// ====================================================================== //
-// addr:      006c5400
-// name:      GetCurrentStateIsUsedFile
-// signature: DWS-native: function GetCurrentStateIsUsedFile: Boolean
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_00864888, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCurrentStateIsUsedFile  @006c5400  body=34  c=0/2 ---
+//   callees: FUN_00864888, GetDMScriptRoot
 
 
 /* DWS-native: function GetCurrentStateIsUsedFile: Boolean */
@@ -515,14 +413,8 @@ bool __stdcall GetCurrentStateIsUsedFile(void)
 }
 
 
-// ====================================================================== //
-// addr:      006c53e4
-// name:      GetCurrentStateMachineFileName
-// signature: DWS-native: function GetCurrentStateMachineFileName: String
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_00405454, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCurrentStateMachineFileName  @006c53e4  body=26  c=0/2 ---
+//   callees: FUN_00405454, GetDMScriptRoot
 
 
 /* DWS-native: function GetCurrentStateMachineFileName: String */
@@ -540,14 +432,8 @@ char * __stdcall GetCurrentStateMachineFileName(void)
 }
 
 
-// ====================================================================== //
-// addr:      006c3fd4
-// name:      GetCurrentStateMachineHandle
-// signature: DWS-native: function GetCurrentStateMachineHandle(): Integer
-// body_size: 9
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- GetCurrentStateMachineHandle  @006c3fd4  body=9  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function GetCurrentStateMachineHandle(): Integer */
@@ -562,14 +448,8 @@ int __stdcall GetCurrentStateMachineHandle(void)
 }
 
 
-// ====================================================================== //
-// addr:      006c5350
-// name:      GetCurrentStateName
-// signature: DWS-native: function GetCurrentStateName: String
-// body_size: 47
-// callers (0): (none)
-// callees (3): FUN_00405400, FUN_00863b2c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCurrentStateName  @006c5350  body=47  c=0/3 ---
+//   callees: FUN_00405400, FUN_00863b2c, GetDMScriptRoot
 
 
 /* DWS-native: function GetCurrentStateName: String */
@@ -593,14 +473,8 @@ char * __stdcall GetCurrentStateName(void)
 }
 
 
-// ====================================================================== //
-// addr:      006c5424
-// name:      GetCurrentStateUsedFileName
-// signature: DWS-native: function GetCurrentStateUsedFileName: String
-// body_size: 56
-// callers (0): (none)
-// callees (3): FUN_00405400, FUN_00405454, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCurrentStateUsedFileName  @006c5424  body=56  c=0/3 ---
+//   callees: FUN_00405400, FUN_00405454, GetDMScriptRoot
 
 
 /* DWS-native: function GetCurrentStateUsedFileName: String */
@@ -625,14 +499,8 @@ char * __stdcall GetCurrentStateUsedFileName(void)
 }
 
 
-// ====================================================================== //
-// addr:      006ac754
-// name:      GetCurrentTime
-// signature: DWS-native: function GetCurrentTime(): Float
-// body_size: 35
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- GetCurrentTime  @006ac754  body=35  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function GetCurrentTime(): Float */
@@ -652,14 +520,8 @@ float __stdcall GetCurrentTime(void)
 }
 
 
-// ====================================================================== //
-// addr:      00603c34
-// name:      GetCurrentWaterIndex
-// signature: DWS-native: function GetCurrentWaterIndex : Integer
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_00851c50, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCurrentWaterIndex  @00603c34  body=34  c=0/2 ---
+//   callees: FUN_00851c50, GetDMScriptRoot
 
 
 /* DWS-native: function GetCurrentWaterIndex : Integer */
@@ -679,14 +541,8 @@ int __stdcall GetCurrentWaterIndex(void)
 }
 
 
-// ====================================================================== //
-// addr:      00603bd4
-// name:      GetCurrentWaterName
-// signature: DWS-native: function GetCurrentWaterName : String
-// body_size: 53
-// callers (0): (none)
-// callees (3): FUN_00405400, FUN_00851c0c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCurrentWaterName  @00603bd4  body=53  c=0/3 ---
+//   callees: FUN_00405400, FUN_00851c0c, GetDMScriptRoot
 
 
 /* DWS-native: function GetCurrentWaterName : String */
@@ -711,14 +567,8 @@ char * __stdcall GetCurrentWaterName(void)
 }
 
 
-// ====================================================================== //
-// addr:      006039a4
-// name:      GetCurrentWaterOffset
-// signature: DWS-native: function GetCurrentWaterOffset : Float
-// body_size: 29
-// callers (0): (none)
-// callees (2): FUN_00851cb8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCurrentWaterOffset  @006039a4  body=29  c=0/2 ---
+//   callees: FUN_00851cb8, GetDMScriptRoot
 
 
 /* DWS-native: function GetCurrentWaterOffset : Float */
@@ -735,14 +585,8 @@ float __stdcall GetCurrentWaterOffset(void)
 }
 
 
-// ====================================================================== //
-// addr:      00603958
-// name:      SetCurrentColorTableIndex
-// signature: DWS-native: procedure SetCurrentColorTableIndex(index : Integer)
-// body_size: 31
-// callers (0): (none)
-// callees (3): FUN_005883e4, FUN_00705e08, GetDMScriptRoot
-// ====================================================================== //
+// --- SetCurrentColorTableIndex  @00603958  body=31  c=0/3 ---
+//   callees: FUN_005883e4, FUN_00705e08, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCurrentColorTableIndex(index : Integer) */
@@ -759,14 +603,8 @@ void __stdcall SetCurrentColorTableIndex(int index)
 }
 
 
-// ====================================================================== //
-// addr:      006ae9cc
-// name:      SetCurrentGameMapType
-// signature: DWS-native: procedure SetCurrentGameMapType(const val: Integer)
-// body_size: 24
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- SetCurrentGameMapType  @006ae9cc  body=24  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCurrentGameMapType(const val: Integer) */
@@ -782,14 +620,8 @@ void __stdcall SetCurrentGameMapType(int val)
 }
 
 
-// ====================================================================== //
-// addr:      006af918
-// name:      SetCurrentHDRIndex
-// signature: DWS-native: procedure SetCurrentHDRIndex(hdrindex: Integer)
-// body_size: 37
-// callers (0): (none)
-// callees (3): FUN_005d61b0, FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- SetCurrentHDRIndex  @006af918  body=37  c=0/3 ---
+//   callees: FUN_005d61b0, FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCurrentHDRIndex(hdrindex: Integer) */
@@ -806,14 +638,8 @@ void __stdcall SetCurrentHDRIndex(int hdrindex)
 }
 
 
-// ====================================================================== //
-// addr:      006af95c
-// name:      SetCurrentPHDRIndex
-// signature: DWS-native: procedure SetCurrentPHDRIndex(phdrindex: Integer)
-// body_size: 37
-// callers (0): (none)
-// callees (3): FUN_005d61b0, FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- SetCurrentPHDRIndex  @006af95c  body=37  c=0/3 ---
+//   callees: FUN_005d61b0, FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCurrentPHDRIndex(phdrindex: Integer) */
@@ -830,14 +656,8 @@ void __stdcall SetCurrentPHDRIndex(int phdrindex)
 }
 
 
-// ====================================================================== //
-// addr:      006acb60
-// name:      SetCurrentScenarioIndex
-// signature: DWS-native: procedure SetCurrentScenarioIndex(index: Integer)
-// body_size: 42
-// callers (0): (none)
-// callees (3): FUN_007a4bbc, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- SetCurrentScenarioIndex  @006acb60  body=42  c=0/3 ---
+//   callees: FUN_007a4bbc, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: procedure SetCurrentScenarioIndex(index: Integer) */
@@ -858,14 +678,8 @@ void __stdcall SetCurrentScenarioIndex(int index)
 }
 
 
-// ====================================================================== //
-// addr:      006acb34
-// name:      SetCurrentScenarioName
-// signature: DWS-native: procedure SetCurrentScenarioName(const name: String)
-// body_size: 42
-// callers (0): (none)
-// callees (3): FUN_007a4c00, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- SetCurrentScenarioName  @006acb34  body=42  c=0/3 ---
+//   callees: FUN_007a4c00, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: procedure SetCurrentScenarioName(const name: String) */
@@ -886,14 +700,8 @@ void __stdcall SetCurrentScenarioName(char *name)
 }
 
 
-// ====================================================================== //
-// addr:      00603c0c
-// name:      SetCurrentWaterIndex
-// signature: DWS-native: procedure SetCurrentWaterIndex(const index : Integer)
-// body_size: 40
-// callers (0): (none)
-// callees (2): FUN_00851c5c, GetDMScriptRoot
-// ====================================================================== //
+// --- SetCurrentWaterIndex  @00603c0c  body=40  c=0/2 ---
+//   callees: FUN_00851c5c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCurrentWaterIndex(const index : Integer) */
@@ -912,14 +720,8 @@ void __stdcall SetCurrentWaterIndex(int index)
 }
 
 
-// ====================================================================== //
-// addr:      00603bac
-// name:      SetCurrentWaterName
-// signature: DWS-native: procedure SetCurrentWaterName(const name : String)
-// body_size: 40
-// callers (0): (none)
-// callees (2): FUN_00851c34, GetDMScriptRoot
-// ====================================================================== //
+// --- SetCurrentWaterName  @00603bac  body=40  c=0/2 ---
+//   callees: FUN_00851c34, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCurrentWaterName(const name : String) */

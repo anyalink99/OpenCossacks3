@@ -4,29 +4,23 @@
 // =============================================================== //
 //
 // Table of contents:
-//   SteamwrapFriendsGetFriendByIndex                             @ 006fa7ac  body=81, callers=0
-//   SteamwrapFriendsGetFriendCount                               @ 006fa788  body=35, callers=0
-//   SteamwrapFriendsGetFriendGamePlayed                          @ 006fa8b4  body=76, callers=0
-//   SteamwrapFriendsGetFriendPersonaName                         @ 006fa868  body=75, callers=0
-//   SteamwrapFriendsGetFriendPersonaNameHistory                  @ 006fa900  body=79, callers=0
-//   SteamwrapFriendsGetFriendPersonaState                        @ 006fa834  body=51, callers=0
-//   SteamwrapFriendsGetFriendRelationship                        @ 006fa800  body=51, callers=0
-//   SteamwrapFriendsGetPersonaName                               @ 006fa714  body=49, callers=0
-//   SteamwrapFriendsGetPersonaState                              @ 006fa770  body=23, callers=0
-//   SteamwrapFriendsGetPlayerNickname                            @ 006fa950  body=75, callers=0
-//   SteamwrapFriendsHasFriend                                    @ 006fa99c  body=55, callers=0
-//   SteamwrapFriendsSetPersonaName                               @ 006fa748  body=40, callers=0
+//   SteamwrapFriendsGetFriendByIndex                             @ 006fa7ac  body=81, c=0/1
+//   SteamwrapFriendsGetFriendCount                               @ 006fa788  body=35, c=0/0
+//   SteamwrapFriendsGetFriendGamePlayed                          @ 006fa8b4  body=76, c=0/1
+//   SteamwrapFriendsGetFriendPersonaName                         @ 006fa868  body=75, c=0/2
+//   SteamwrapFriendsGetFriendPersonaNameHistory                  @ 006fa900  body=79, c=0/2
+//   SteamwrapFriendsGetFriendPersonaState                        @ 006fa834  body=51, c=0/0
+//   SteamwrapFriendsGetFriendRelationship                        @ 006fa800  body=51, c=0/0
+//   SteamwrapFriendsGetPersonaName                               @ 006fa714  body=49, c=0/2
+//   SteamwrapFriendsGetPersonaState                              @ 006fa770  body=23, c=0/0
+//   SteamwrapFriendsGetPlayerNickname                            @ 006fa950  body=75, c=0/2
+//   SteamwrapFriendsHasFriend                                    @ 006fa99c  body=55, c=0/0
+//   SteamwrapFriendsSetPersonaName                               @ 006fa748  body=40, c=0/1
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      006fa7ac
-// name:      SteamwrapFriendsGetFriendByIndex
-// signature: DWS-native: procedure SteamwrapFriendsGetFriendByIndex(friendindex, friendflags: integer; var steamid: pointer)
-// body_size: 81
-// callers (0): (none)
-// callees (1): FUN_00402e7c
-// ====================================================================== //
+// --- SteamwrapFriendsGetFriendByIndex  @006fa7ac  body=81  c=0/1 ---
+//   callees: FUN_00402e7c
 
 
 /* DWS-native: procedure SteamwrapFriendsGetFriendByIndex(friendindex, friendflags: integer; var
@@ -54,14 +48,7 @@ void __stdcall SteamwrapFriendsGetFriendByIndex(int friendindex,int friendflags,
 }
 
 
-// ====================================================================== //
-// addr:      006fa788
-// name:      SteamwrapFriendsGetFriendCount
-// signature: DWS-native: function SteamwrapFriendsGetFriendCount(friendflags: integer): integer
-// body_size: 35
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SteamwrapFriendsGetFriendCount  @006fa788  body=35  c=0/0 ---
 
 
 /* DWS-native: function SteamwrapFriendsGetFriendCount(friendflags: integer): integer */
@@ -81,14 +68,8 @@ int __stdcall SteamwrapFriendsGetFriendCount(int friendflags)
 }
 
 
-// ====================================================================== //
-// addr:      006fa8b4
-// name:      SteamwrapFriendsGetFriendGamePlayed
-// signature: DWS-native: function SteamwrapFriendsGetFriendGamePlayed(const friendid: pointer; var friendgameinfo: pointer): boolean
-// body_size: 76
-// callers (0): (none)
-// callees (1): FUN_00402e7c
-// ====================================================================== //
+// --- SteamwrapFriendsGetFriendGamePlayed  @006fa8b4  body=76  c=0/1 ---
+//   callees: FUN_00402e7c
 
 
 /* DWS-native: function SteamwrapFriendsGetFriendGamePlayed(const friendid: pointer; var
@@ -119,14 +100,8 @@ bool __stdcall SteamwrapFriendsGetFriendGamePlayed(undefined *friendid,undefined
 }
 
 
-// ====================================================================== //
-// addr:      006fa868
-// name:      SteamwrapFriendsGetFriendPersonaName
-// signature: DWS-native: function SteamwrapFriendsGetFriendPersonaName(const friendid: pointer): string
-// body_size: 75
-// callers (0): (none)
-// callees (2): FUN_00405400, FUN_004055f8
-// ====================================================================== //
+// --- SteamwrapFriendsGetFriendPersonaName  @006fa868  body=75  c=0/2 ---
+//   callees: FUN_00405400, FUN_004055f8
 
 
 /* DWS-native: function SteamwrapFriendsGetFriendPersonaName(const friendid: pointer): string */
@@ -152,14 +127,8 @@ char * __stdcall SteamwrapFriendsGetFriendPersonaName(undefined *friendid)
 }
 
 
-// ====================================================================== //
-// addr:      006fa900
-// name:      SteamwrapFriendsGetFriendPersonaNameHistory
-// signature: DWS-native: function SteamwrapFriendsGetFriendPersonaNameHistory(const friendid: pointer; personanamenum: integer): string
-// body_size: 79
-// callers (0): (none)
-// callees (2): FUN_00405400, FUN_004055f8
-// ====================================================================== //
+// --- SteamwrapFriendsGetFriendPersonaNameHistory  @006fa900  body=79  c=0/2 ---
+//   callees: FUN_00405400, FUN_004055f8
 
 
 /* DWS-native: function SteamwrapFriendsGetFriendPersonaNameHistory(const friendid: pointer;
@@ -185,14 +154,7 @@ char * __stdcall SteamwrapFriendsGetFriendPersonaNameHistory(undefined *friendid
 }
 
 
-// ====================================================================== //
-// addr:      006fa834
-// name:      SteamwrapFriendsGetFriendPersonaState
-// signature: DWS-native: function SteamwrapFriendsGetFriendPersonaState(const friendid: pointer): integer
-// body_size: 51
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SteamwrapFriendsGetFriendPersonaState  @006fa834  body=51  c=0/0 ---
 
 
 /* DWS-native: function SteamwrapFriendsGetFriendPersonaState(const friendid: pointer): integer */
@@ -215,14 +177,7 @@ int __stdcall SteamwrapFriendsGetFriendPersonaState(undefined *friendid)
 }
 
 
-// ====================================================================== //
-// addr:      006fa800
-// name:      SteamwrapFriendsGetFriendRelationship
-// signature: DWS-native: function SteamwrapFriendsGetFriendRelationship(const friendid: pointer): integer
-// body_size: 51
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SteamwrapFriendsGetFriendRelationship  @006fa800  body=51  c=0/0 ---
 
 
 /* DWS-native: function SteamwrapFriendsGetFriendRelationship(const friendid: pointer): integer */
@@ -245,14 +200,8 @@ int __stdcall SteamwrapFriendsGetFriendRelationship(undefined *friendid)
 }
 
 
-// ====================================================================== //
-// addr:      006fa714
-// name:      SteamwrapFriendsGetPersonaName
-// signature: DWS-native: function SteamwrapFriendsGetPersonaName: string
-// body_size: 49
-// callers (0): (none)
-// callees (2): FUN_00405400, FUN_004055f8
-// ====================================================================== //
+// --- SteamwrapFriendsGetPersonaName  @006fa714  body=49  c=0/2 ---
+//   callees: FUN_00405400, FUN_004055f8
 
 
 /* DWS-native: function SteamwrapFriendsGetPersonaName: string */
@@ -275,14 +224,7 @@ char * __stdcall SteamwrapFriendsGetPersonaName(void)
 }
 
 
-// ====================================================================== //
-// addr:      006fa770
-// name:      SteamwrapFriendsGetPersonaState
-// signature: DWS-native: function SteamwrapFriendsGetPersonaState: integer
-// body_size: 23
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SteamwrapFriendsGetPersonaState  @006fa770  body=23  c=0/0 ---
 
 
 /* DWS-native: function SteamwrapFriendsGetPersonaState: integer */
@@ -300,14 +242,8 @@ int __stdcall SteamwrapFriendsGetPersonaState(void)
 }
 
 
-// ====================================================================== //
-// addr:      006fa950
-// name:      SteamwrapFriendsGetPlayerNickname
-// signature: DWS-native: function SteamwrapFriendsGetPlayerNickname(const playerid: pointer): string
-// body_size: 75
-// callers (0): (none)
-// callees (2): FUN_00405400, FUN_004055f8
-// ====================================================================== //
+// --- SteamwrapFriendsGetPlayerNickname  @006fa950  body=75  c=0/2 ---
+//   callees: FUN_00405400, FUN_004055f8
 
 
 /* DWS-native: function SteamwrapFriendsGetPlayerNickname(const playerid: pointer): string */
@@ -333,14 +269,7 @@ char * __stdcall SteamwrapFriendsGetPlayerNickname(undefined *playerid)
 }
 
 
-// ====================================================================== //
-// addr:      006fa99c
-// name:      SteamwrapFriendsHasFriend
-// signature: DWS-native: function SteamwrapFriendsHasFriend(const friendid: pointer; friendflags: integer): boolean
-// body_size: 55
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SteamwrapFriendsHasFriend  @006fa99c  body=55  c=0/0 ---
 
 
 /* DWS-native: function SteamwrapFriendsHasFriend(const friendid: pointer; friendflags: integer):
@@ -364,14 +293,8 @@ bool __stdcall SteamwrapFriendsHasFriend(undefined *friendid,int friendflags)
 }
 
 
-// ====================================================================== //
-// addr:      006fa748
-// name:      SteamwrapFriendsSetPersonaName
-// signature: DWS-native: function SteamwrapFriendsSetPersonaName(var name: string): integer
-// body_size: 40
-// callers (0): (none)
-// callees (1): thunk_FUN_004058cc
-// ====================================================================== //
+// --- SteamwrapFriendsSetPersonaName  @006fa748  body=40  c=0/1 ---
+//   callees: thunk_FUN_004058cc
 
 
 /* DWS-native: function SteamwrapFriendsSetPersonaName(var name: string): integer */

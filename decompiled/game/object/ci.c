@@ -4,47 +4,41 @@
 // =============================================================== //
 //
 // Table of contents:
-//   GetGameObjectCIAvoidPointMaxAngleByHandle                    @ 00651c88  body=59, callers=0
-//   GetGameObjectCIBuildExtPointsByHandle                        @ 00652c30  body=37, callers=0
-//   GetGameObjectCIDeltaStepByHandle                             @ 0065293c  body=57, callers=0
-//   GetGameObjectCIDistExtPointEpsilonByHandle                   @ 00652bc4  body=57, callers=0
-//   GetGameObjectCIEpsilonAngleByHandle                          @ 00652a80  body=57, callers=0
-//   GetGameObjectCIEpsilonMoveByHandle                           @ 00652b58  body=57, callers=0
-//   GetGameObjectCIEpsilonShiftByHandle                          @ 00652aec  body=57, callers=0
-//   GetGameObjectCIIntersectRadiusByHandle                       @ 00651d60  body=57, callers=0
-//   GetGameObjectCIMassByHandle                                  @ 00651cf4  body=57, callers=0
-//   GetGameObjectCIMaxCollideCounterByHandle                     @ 00651e2c  body=46, callers=0
-//   GetGameObjectCIMaxDistKoefByHandle                           @ 006528d0  body=57, callers=0
-//   GetGameObjectCIMaxProcessObjectByHandle                      @ 00651e8c  body=46, callers=0
-//   GetGameObjectCIMovableByHandle                               @ 00651dcc  body=46, callers=0
-//   GetGameObjectCIRotationSpeedByHandle                         @ 006529a8  body=57, callers=0
-//   GetGameObjectCIStuckAngleByHandle                            @ 00652a14  body=57, callers=0
-//   SetGameObjectCIAvoidPointMaxAngleByHandle                    @ 00651cc4  body=45, callers=0
-//   SetGameObjectCIBuildExtPointsByHandle                        @ 00652c58  body=36, callers=0
-//   SetGameObjectCIDeltaStepByHandle                             @ 00652978  body=45, callers=0
-//   SetGameObjectCIDistExtPointEpsilonByHandle                   @ 00652c00  body=45, callers=0
-//   SetGameObjectCIEpsilonAngleByHandle                          @ 00652abc  body=45, callers=0
-//   SetGameObjectCIEpsilonMoveByHandle                           @ 00652b94  body=45, callers=0
-//   SetGameObjectCIEpsilonShiftByHandle                          @ 00652b28  body=45, callers=0
-//   SetGameObjectCIIntersectRadiusByHandle                       @ 00651d9c  body=45, callers=0
-//   SetGameObjectCIMassByHandle                                  @ 00651d30  body=45, callers=0
-//   SetGameObjectCIMaxCollideCounterByHandle                     @ 00651e5c  body=45, callers=0
-//   SetGameObjectCIMaxDistKoefByHandle                           @ 0065290c  body=45, callers=0
-//   SetGameObjectCIMaxProcessObjectByHandle                      @ 00651ebc  body=45, callers=0
-//   SetGameObjectCIMovableByHandle                               @ 00651dfc  body=45, callers=0
-//   SetGameObjectCIRotationSpeedByHandle                         @ 006529e4  body=45, callers=0
-//   SetGameObjectCIStuckAngleByHandle                            @ 00652a50  body=45, callers=0
+//   GetGameObjectCIAvoidPointMaxAngleByHandle                    @ 00651c88  body=59, c=0/2
+//   GetGameObjectCIBuildExtPointsByHandle                        @ 00652c30  body=37, c=0/2
+//   GetGameObjectCIDeltaStepByHandle                             @ 0065293c  body=57, c=0/2
+//   GetGameObjectCIDistExtPointEpsilonByHandle                   @ 00652bc4  body=57, c=0/2
+//   GetGameObjectCIEpsilonAngleByHandle                          @ 00652a80  body=57, c=0/2
+//   GetGameObjectCIEpsilonMoveByHandle                           @ 00652b58  body=57, c=0/2
+//   GetGameObjectCIEpsilonShiftByHandle                          @ 00652aec  body=57, c=0/2
+//   GetGameObjectCIIntersectRadiusByHandle                       @ 00651d60  body=57, c=0/2
+//   GetGameObjectCIMassByHandle                                  @ 00651cf4  body=57, c=0/2
+//   GetGameObjectCIMaxCollideCounterByHandle                     @ 00651e2c  body=46, c=0/2
+//   GetGameObjectCIMaxDistKoefByHandle                           @ 006528d0  body=57, c=0/2
+//   GetGameObjectCIMaxProcessObjectByHandle                      @ 00651e8c  body=46, c=0/2
+//   GetGameObjectCIMovableByHandle                               @ 00651dcc  body=46, c=0/2
+//   GetGameObjectCIRotationSpeedByHandle                         @ 006529a8  body=57, c=0/2
+//   GetGameObjectCIStuckAngleByHandle                            @ 00652a14  body=57, c=0/2
+//   SetGameObjectCIAvoidPointMaxAngleByHandle                    @ 00651cc4  body=45, c=0/2
+//   SetGameObjectCIBuildExtPointsByHandle                        @ 00652c58  body=36, c=0/2
+//   SetGameObjectCIDeltaStepByHandle                             @ 00652978  body=45, c=0/2
+//   SetGameObjectCIDistExtPointEpsilonByHandle                   @ 00652c00  body=45, c=0/2
+//   SetGameObjectCIEpsilonAngleByHandle                          @ 00652abc  body=45, c=0/2
+//   SetGameObjectCIEpsilonMoveByHandle                           @ 00652b94  body=45, c=0/2
+//   SetGameObjectCIEpsilonShiftByHandle                          @ 00652b28  body=45, c=0/2
+//   SetGameObjectCIIntersectRadiusByHandle                       @ 00651d9c  body=45, c=0/2
+//   SetGameObjectCIMassByHandle                                  @ 00651d30  body=45, c=0/2
+//   SetGameObjectCIMaxCollideCounterByHandle                     @ 00651e5c  body=45, c=0/2
+//   SetGameObjectCIMaxDistKoefByHandle                           @ 0065290c  body=45, c=0/2
+//   SetGameObjectCIMaxProcessObjectByHandle                      @ 00651ebc  body=45, c=0/2
+//   SetGameObjectCIMovableByHandle                               @ 00651dfc  body=45, c=0/2
+//   SetGameObjectCIRotationSpeedByHandle                         @ 006529e4  body=45, c=0/2
+//   SetGameObjectCIStuckAngleByHandle                            @ 00652a50  body=45, c=0/2
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      00651c88
-// name:      GetGameObjectCIAvoidPointMaxAngleByHandle
-// signature: DWS-native: function GetGameObjectCIAvoidPointMaxAngleByHandle(const gohandle: Integer): Float
-// body_size: 59
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectCIAvoidPointMaxAngleByHandle  @00651c88  body=59  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectCIAvoidPointMaxAngleByHandle(const gohandle: Integer): Float */
@@ -64,14 +58,8 @@ float __stdcall GetGameObjectCIAvoidPointMaxAngleByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      00652c30
-// name:      GetGameObjectCIBuildExtPointsByHandle
-// signature: DWS-native: function GetGameObjectCIBuildExtPointsByHandle(const gohandle: Integer): Boolean
-// body_size: 37
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectCIBuildExtPointsByHandle  @00652c30  body=37  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectCIBuildExtPointsByHandle(const gohandle: Integer): Boolean */
@@ -95,14 +83,8 @@ bool __stdcall GetGameObjectCIBuildExtPointsByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      0065293c
-// name:      GetGameObjectCIDeltaStepByHandle
-// signature: DWS-native: function GetGameObjectCIDeltaStepByHandle(const gohnd: Integer): Float
-// body_size: 57
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectCIDeltaStepByHandle  @0065293c  body=57  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectCIDeltaStepByHandle(const gohnd: Integer): Float */
@@ -126,14 +108,8 @@ float __stdcall GetGameObjectCIDeltaStepByHandle(int gohnd)
 }
 
 
-// ====================================================================== //
-// addr:      00652bc4
-// name:      GetGameObjectCIDistExtPointEpsilonByHandle
-// signature: DWS-native: function GetGameObjectCIDistExtPointEpsilonByHandle(const gohnd: Integer): Float
-// body_size: 57
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectCIDistExtPointEpsilonByHandle  @00652bc4  body=57  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectCIDistExtPointEpsilonByHandle(const gohnd: Integer): Float */
@@ -157,14 +133,8 @@ float __stdcall GetGameObjectCIDistExtPointEpsilonByHandle(int gohnd)
 }
 
 
-// ====================================================================== //
-// addr:      00652a80
-// name:      GetGameObjectCIEpsilonAngleByHandle
-// signature: DWS-native: function GetGameObjectCIEpsilonAngleByHandle(const gohnd: Integer): Float
-// body_size: 57
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectCIEpsilonAngleByHandle  @00652a80  body=57  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectCIEpsilonAngleByHandle(const gohnd: Integer): Float */
@@ -188,14 +158,8 @@ float __stdcall GetGameObjectCIEpsilonAngleByHandle(int gohnd)
 }
 
 
-// ====================================================================== //
-// addr:      00652b58
-// name:      GetGameObjectCIEpsilonMoveByHandle
-// signature: DWS-native: function GetGameObjectCIEpsilonMoveByHandle(const gohnd: Integer): Float
-// body_size: 57
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectCIEpsilonMoveByHandle  @00652b58  body=57  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectCIEpsilonMoveByHandle(const gohnd: Integer): Float */
@@ -219,14 +183,8 @@ float __stdcall GetGameObjectCIEpsilonMoveByHandle(int gohnd)
 }
 
 
-// ====================================================================== //
-// addr:      00652aec
-// name:      GetGameObjectCIEpsilonShiftByHandle
-// signature: DWS-native: function GetGameObjectCIEpsilonShiftByHandle(const gohnd: Integer): Float
-// body_size: 57
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectCIEpsilonShiftByHandle  @00652aec  body=57  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectCIEpsilonShiftByHandle(const gohnd: Integer): Float */
@@ -250,14 +208,8 @@ float __stdcall GetGameObjectCIEpsilonShiftByHandle(int gohnd)
 }
 
 
-// ====================================================================== //
-// addr:      00651d60
-// name:      GetGameObjectCIIntersectRadiusByHandle
-// signature: DWS-native: function GetGameObjectCIIntersectRadiusByHandle(const gohandle: Integer): Float
-// body_size: 57
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectCIIntersectRadiusByHandle  @00651d60  body=57  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectCIIntersectRadiusByHandle(const gohandle: Integer): Float */
@@ -281,14 +233,8 @@ float __stdcall GetGameObjectCIIntersectRadiusByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      00651cf4
-// name:      GetGameObjectCIMassByHandle
-// signature: DWS-native: function GetGameObjectCIMassByHandle(const gohandle: Integer): Float
-// body_size: 57
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectCIMassByHandle  @00651cf4  body=57  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectCIMassByHandle(const gohandle: Integer): Float */
@@ -312,14 +258,8 @@ float __stdcall GetGameObjectCIMassByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      00651e2c
-// name:      GetGameObjectCIMaxCollideCounterByHandle
-// signature: DWS-native: function GetGameObjectCIMaxCollideCounterByHandle(const gohandle: Integer): Integer
-// body_size: 46
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectCIMaxCollideCounterByHandle  @00651e2c  body=46  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectCIMaxCollideCounterByHandle(const gohandle: Integer): Integer
@@ -343,14 +283,8 @@ int __stdcall GetGameObjectCIMaxCollideCounterByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      006528d0
-// name:      GetGameObjectCIMaxDistKoefByHandle
-// signature: DWS-native: function GetGameObjectCIMaxDistKoefByHandle(const gohnd: Integer): Float
-// body_size: 57
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectCIMaxDistKoefByHandle  @006528d0  body=57  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectCIMaxDistKoefByHandle(const gohnd: Integer): Float */
@@ -374,14 +308,8 @@ float __stdcall GetGameObjectCIMaxDistKoefByHandle(int gohnd)
 }
 
 
-// ====================================================================== //
-// addr:      00651e8c
-// name:      GetGameObjectCIMaxProcessObjectByHandle
-// signature: DWS-native: function GetGameObjectCIMaxProcessObjectByHandle(const hnd: Integer): Integer
-// body_size: 46
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectCIMaxProcessObjectByHandle  @00651e8c  body=46  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectCIMaxProcessObjectByHandle(const hnd: Integer): Integer */
@@ -404,14 +332,8 @@ int __stdcall GetGameObjectCIMaxProcessObjectByHandle(int hnd)
 }
 
 
-// ====================================================================== //
-// addr:      00651dcc
-// name:      GetGameObjectCIMovableByHandle
-// signature: DWS-native: function GetGameObjectCIMovableByHandle(const gohandle: Integer): Boolean
-// body_size: 46
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectCIMovableByHandle  @00651dcc  body=46  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectCIMovableByHandle(const gohandle: Integer): Boolean */
@@ -435,14 +357,8 @@ bool __stdcall GetGameObjectCIMovableByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      006529a8
-// name:      GetGameObjectCIRotationSpeedByHandle
-// signature: DWS-native: function GetGameObjectCIRotationSpeedByHandle(const gohnd: Integer): Float
-// body_size: 57
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectCIRotationSpeedByHandle  @006529a8  body=57  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectCIRotationSpeedByHandle(const gohnd: Integer): Float */
@@ -466,14 +382,8 @@ float __stdcall GetGameObjectCIRotationSpeedByHandle(int gohnd)
 }
 
 
-// ====================================================================== //
-// addr:      00652a14
-// name:      GetGameObjectCIStuckAngleByHandle
-// signature: DWS-native: function GetGameObjectCIStuckAngleByHandle(const gohnd: Integer): Float
-// body_size: 57
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectCIStuckAngleByHandle  @00652a14  body=57  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectCIStuckAngleByHandle(const gohnd: Integer): Float */
@@ -497,14 +407,8 @@ float __stdcall GetGameObjectCIStuckAngleByHandle(int gohnd)
 }
 
 
-// ====================================================================== //
-// addr:      00651cc4
-// name:      SetGameObjectCIAvoidPointMaxAngleByHandle
-// signature: DWS-native: procedure SetGameObjectCIAvoidPointMaxAngleByHandle(const gohandle: Integer; maxangle: Float)
-// body_size: 45
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectCIAvoidPointMaxAngleByHandle  @00651cc4  body=45  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectCIAvoidPointMaxAngleByHandle(const gohandle: Integer;
@@ -525,14 +429,8 @@ void __stdcall SetGameObjectCIAvoidPointMaxAngleByHandle(int gohandle,float maxa
 }
 
 
-// ====================================================================== //
-// addr:      00652c58
-// name:      SetGameObjectCIBuildExtPointsByHandle
-// signature: DWS-native: procedure SetGameObjectCIBuildExtPointsByHandle(const gohandle: Integer; build: Boolean)
-// body_size: 36
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectCIBuildExtPointsByHandle  @00652c58  body=36  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectCIBuildExtPointsByHandle(const gohandle: Integer; build:
@@ -553,14 +451,8 @@ void __stdcall SetGameObjectCIBuildExtPointsByHandle(int gohandle,bool build)
 }
 
 
-// ====================================================================== //
-// addr:      00652978
-// name:      SetGameObjectCIDeltaStepByHandle
-// signature: DWS-native: procedure SetGameObjectCIDeltaStepByHandle(const gohnd: Integer; val: Float)
-// body_size: 45
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectCIDeltaStepByHandle  @00652978  body=45  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectCIDeltaStepByHandle(const gohnd: Integer; val: Float) */
@@ -580,14 +472,8 @@ void __stdcall SetGameObjectCIDeltaStepByHandle(int gohnd,float val)
 }
 
 
-// ====================================================================== //
-// addr:      00652c00
-// name:      SetGameObjectCIDistExtPointEpsilonByHandle
-// signature: DWS-native: procedure SetGameObjectCIDistExtPointEpsilonByHandle(const gohnd: Integer; val: Float)
-// body_size: 45
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectCIDistExtPointEpsilonByHandle  @00652c00  body=45  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectCIDistExtPointEpsilonByHandle(const gohnd: Integer; val:
@@ -608,14 +494,8 @@ void __stdcall SetGameObjectCIDistExtPointEpsilonByHandle(int gohnd,float val)
 }
 
 
-// ====================================================================== //
-// addr:      00652abc
-// name:      SetGameObjectCIEpsilonAngleByHandle
-// signature: DWS-native: procedure SetGameObjectCIEpsilonAngleByHandle(const gohnd: Integer; val: Float)
-// body_size: 45
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectCIEpsilonAngleByHandle  @00652abc  body=45  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectCIEpsilonAngleByHandle(const gohnd: Integer; val: Float) */
@@ -635,14 +515,8 @@ void __stdcall SetGameObjectCIEpsilonAngleByHandle(int gohnd,float val)
 }
 
 
-// ====================================================================== //
-// addr:      00652b94
-// name:      SetGameObjectCIEpsilonMoveByHandle
-// signature: DWS-native: procedure SetGameObjectCIEpsilonMoveByHandle(const gohnd: Integer; val: Float)
-// body_size: 45
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectCIEpsilonMoveByHandle  @00652b94  body=45  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectCIEpsilonMoveByHandle(const gohnd: Integer; val: Float) */
@@ -662,14 +536,8 @@ void __stdcall SetGameObjectCIEpsilonMoveByHandle(int gohnd,float val)
 }
 
 
-// ====================================================================== //
-// addr:      00652b28
-// name:      SetGameObjectCIEpsilonShiftByHandle
-// signature: DWS-native: procedure SetGameObjectCIEpsilonShiftByHandle(const gohnd: Integer; val: Float)
-// body_size: 45
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectCIEpsilonShiftByHandle  @00652b28  body=45  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectCIEpsilonShiftByHandle(const gohnd: Integer; val: Float) */
@@ -689,14 +557,8 @@ void __stdcall SetGameObjectCIEpsilonShiftByHandle(int gohnd,float val)
 }
 
 
-// ====================================================================== //
-// addr:      00651d9c
-// name:      SetGameObjectCIIntersectRadiusByHandle
-// signature: DWS-native: procedure SetGameObjectCIIntersectRadiusByHandle(const gohandle: Integer; radius: Float)
-// body_size: 45
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectCIIntersectRadiusByHandle  @00651d9c  body=45  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectCIIntersectRadiusByHandle(const gohandle: Integer; radius:
@@ -717,14 +579,8 @@ void __stdcall SetGameObjectCIIntersectRadiusByHandle(int gohandle,float radius)
 }
 
 
-// ====================================================================== //
-// addr:      00651d30
-// name:      SetGameObjectCIMassByHandle
-// signature: DWS-native: procedure SetGameObjectCIMassByHandle(const gohandle: Integer; mass: Float)
-// body_size: 45
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectCIMassByHandle  @00651d30  body=45  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectCIMassByHandle(const gohandle: Integer; mass: Float) */
@@ -744,14 +600,8 @@ void __stdcall SetGameObjectCIMassByHandle(int gohandle,float mass)
 }
 
 
-// ====================================================================== //
-// addr:      00651e5c
-// name:      SetGameObjectCIMaxCollideCounterByHandle
-// signature: DWS-native: procedure SetGameObjectCIMaxCollideCounterByHandle(const gohandle, maxcollidecounter: Integer)
-// body_size: 45
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectCIMaxCollideCounterByHandle  @00651e5c  body=45  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectCIMaxCollideCounterByHandle(const gohandle, maxcollidecounter:
@@ -772,14 +622,8 @@ void __stdcall SetGameObjectCIMaxCollideCounterByHandle(int gohandle,int maxcoll
 }
 
 
-// ====================================================================== //
-// addr:      0065290c
-// name:      SetGameObjectCIMaxDistKoefByHandle
-// signature: DWS-native: procedure SetGameObjectCIMaxDistKoefByHandle(const gohnd: Integer; val: Float)
-// body_size: 45
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectCIMaxDistKoefByHandle  @0065290c  body=45  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectCIMaxDistKoefByHandle(const gohnd: Integer; val: Float) */
@@ -799,14 +643,8 @@ void __stdcall SetGameObjectCIMaxDistKoefByHandle(int gohnd,float val)
 }
 
 
-// ====================================================================== //
-// addr:      00651ebc
-// name:      SetGameObjectCIMaxProcessObjectByHandle
-// signature: DWS-native: procedure SetGameObjectCIMaxProcessObjectByHandle(const hnd, val: Integer)
-// body_size: 45
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectCIMaxProcessObjectByHandle  @00651ebc  body=45  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectCIMaxProcessObjectByHandle(const hnd, val: Integer) */
@@ -826,14 +664,8 @@ void __stdcall SetGameObjectCIMaxProcessObjectByHandle(int hnd,int val)
 }
 
 
-// ====================================================================== //
-// addr:      00651dfc
-// name:      SetGameObjectCIMovableByHandle
-// signature: DWS-native: procedure SetGameObjectCIMovableByHandle(const gohandle: Integer; movable: Boolean)
-// body_size: 45
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectCIMovableByHandle  @00651dfc  body=45  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectCIMovableByHandle(const gohandle: Integer; movable: Boolean)
@@ -854,14 +686,8 @@ void __stdcall SetGameObjectCIMovableByHandle(int gohandle,bool movable)
 }
 
 
-// ====================================================================== //
-// addr:      006529e4
-// name:      SetGameObjectCIRotationSpeedByHandle
-// signature: DWS-native: procedure SetGameObjectCIRotationSpeedByHandle(const gohnd: Integer; val: Float)
-// body_size: 45
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectCIRotationSpeedByHandle  @006529e4  body=45  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectCIRotationSpeedByHandle(const gohnd: Integer; val: Float) */
@@ -881,14 +707,8 @@ void __stdcall SetGameObjectCIRotationSpeedByHandle(int gohnd,float val)
 }
 
 
-// ====================================================================== //
-// addr:      00652a50
-// name:      SetGameObjectCIStuckAngleByHandle
-// signature: DWS-native: procedure SetGameObjectCIStuckAngleByHandle(const gohnd: Integer; val: Float)
-// body_size: 45
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGameObjectCIStuckAngleByHandle  @00652a50  body=45  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGameObjectCIStuckAngleByHandle(const gohnd: Integer; val: Float) */

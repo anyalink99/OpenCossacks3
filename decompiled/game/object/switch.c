@@ -4,32 +4,26 @@
 // =============================================================== //
 //
 // Table of contents:
-//   GameObjectSwitchToAnimationCyclesBlendByHandle               @ 0064f9ac  body=142, callers=0
-//   GameObjectSwitchToAnimationCyclesBlendDefaultByHandle        @ 0064fd64  body=110, callers=0
-//   GameObjectSwitchToAnimationCyclesByHandle                    @ 0064f540  body=65, callers=0
-//   GameObjectSwitchToAnimationCyclesDefaultByHandle             @ 0064f734  body=42, callers=0
-//   GameObjectSwitchToFBAnimationCyclesBlendByHandle             @ 0064fad8  body=142, callers=0
-//   GameObjectSwitchToFBAnimationCyclesBlendDefaultByHandle      @ 0064fe4c  body=110, callers=0
-//   GameObjectSwitchToFBAnimationCyclesByHandle                  @ 0064f6bc  body=65, callers=0
-//   GameObjectSwitchToFBAnimationCyclesDefaultByHandle           @ 0064f7fc  body=38, callers=0
-//   GameObjectSwitchToFrameAnimationBlendByHandle                @ 0064f89c  body=113, callers=0
-//   GameObjectSwitchToFrameAnimationByHandle                     @ 0064f4c0  body=43, callers=0
-//   GameObjectSwitchToStateByHandle                              @ 00648134  body=82, callers=0
-//   GameObjectSwitchToTreeAnimationCyclesBlendByHandle           @ 0064fc30  body=186, callers=0
-//   GameObjectSwitchToTreeAnimationCyclesBlendDefaultByHandle    @ 0064ff38  body=114, callers=0
-//   GameObjectSwitchToTreeAnimationCyclesByHandle                @ 0064f600  body=104, callers=0
-//   GameObjectSwitchToTreeAnimationCyclesDefaultByHandle         @ 0064f798  body=46, callers=0
+//   GameObjectSwitchToAnimationCyclesBlendByHandle               @ 0064f9ac  body=142, c=0/3
+//   GameObjectSwitchToAnimationCyclesBlendDefaultByHandle        @ 0064fd64  body=110, c=0/3
+//   GameObjectSwitchToAnimationCyclesByHandle                    @ 0064f540  body=65, c=0/3
+//   GameObjectSwitchToAnimationCyclesDefaultByHandle             @ 0064f734  body=42, c=0/3
+//   GameObjectSwitchToFBAnimationCyclesBlendByHandle             @ 0064fad8  body=142, c=0/3
+//   GameObjectSwitchToFBAnimationCyclesBlendDefaultByHandle      @ 0064fe4c  body=110, c=0/3
+//   GameObjectSwitchToFBAnimationCyclesByHandle                  @ 0064f6bc  body=65, c=0/3
+//   GameObjectSwitchToFBAnimationCyclesDefaultByHandle           @ 0064f7fc  body=38, c=0/3
+//   GameObjectSwitchToFrameAnimationBlendByHandle                @ 0064f89c  body=113, c=0/3
+//   GameObjectSwitchToFrameAnimationByHandle                     @ 0064f4c0  body=43, c=0/3
+//   GameObjectSwitchToStateByHandle                              @ 00648134  body=82, c=0/5
+//   GameObjectSwitchToTreeAnimationCyclesBlendByHandle           @ 0064fc30  body=186, c=0/3
+//   GameObjectSwitchToTreeAnimationCyclesBlendDefaultByHandle    @ 0064ff38  body=114, c=0/3
+//   GameObjectSwitchToTreeAnimationCyclesByHandle                @ 0064f600  body=104, c=0/3
+//   GameObjectSwitchToTreeAnimationCyclesDefaultByHandle         @ 0064f798  body=46, c=0/3
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      0064f9ac
-// name:      GameObjectSwitchToAnimationCyclesBlendByHandle
-// signature: DWS-native: procedure GameObjectSwitchToAnimationCyclesBlendByHandle(const gohnd: Integer; const name: String; const randomcycles, randomframe: Boolean; const minframeblend, maxframeblend: Integer)
-// body_size: 142
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_0086fb08, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectSwitchToAnimationCyclesBlendByHandle  @0064f9ac  body=142  c=0/3 ---
+//   callees: FUN_00706090, FUN_0086fb08, GetDMScriptRoot
 
 
 /* DWS-native: procedure GameObjectSwitchToAnimationCyclesBlendByHandle(const gohnd: Integer; const
@@ -78,14 +72,8 @@ GameObjectSwitchToAnimationCyclesBlendByHandle
 }
 
 
-// ====================================================================== //
-// addr:      0064fd64
-// name:      GameObjectSwitchToAnimationCyclesBlendDefaultByHandle
-// signature: DWS-native: procedure GameObjectSwitchToAnimationCyclesBlendDefaultByHandle(const gohnd: Integer; const name: String; const minframeblend, maxframeblend: Integer)
-// body_size: 110
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_0086fb08, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectSwitchToAnimationCyclesBlendDefaultByHandle  @0064fd64  body=110  c=0/3 ---
+//   callees: FUN_00706090, FUN_0086fb08, GetDMScriptRoot
 
 
 /* DWS-native: procedure GameObjectSwitchToAnimationCyclesBlendDefaultByHandle(const gohnd: Integer;
@@ -118,14 +106,8 @@ GameObjectSwitchToAnimationCyclesBlendDefaultByHandle
 }
 
 
-// ====================================================================== //
-// addr:      0064f540
-// name:      GameObjectSwitchToAnimationCyclesByHandle
-// signature: DWS-native: procedure GameObjectSwitchToAnimationCyclesByHandle(gohandle: Integer; const name: String; randomcycles: Boolean; randomframe: Boolean)
-// body_size: 65
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_0086fb08, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectSwitchToAnimationCyclesByHandle  @0064f540  body=65  c=0/3 ---
+//   callees: FUN_00706090, FUN_0086fb08, GetDMScriptRoot
 
 
 /* DWS-native: procedure GameObjectSwitchToAnimationCyclesByHandle(gohandle: Integer; const name:
@@ -161,14 +143,8 @@ GameObjectSwitchToAnimationCyclesByHandle
 }
 
 
-// ====================================================================== //
-// addr:      0064f734
-// name:      GameObjectSwitchToAnimationCyclesDefaultByHandle
-// signature: DWS-native: procedure GameObjectSwitchToAnimationCyclesDefaultByHandle(gohandle: Integer; const name: String)
-// body_size: 42
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_0086fb08, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectSwitchToAnimationCyclesDefaultByHandle  @0064f734  body=42  c=0/3 ---
+//   callees: FUN_00706090, FUN_0086fb08, GetDMScriptRoot
 
 
 /* DWS-native: procedure GameObjectSwitchToAnimationCyclesDefaultByHandle(gohandle: Integer; const
@@ -189,14 +165,8 @@ void __stdcall GameObjectSwitchToAnimationCyclesDefaultByHandle(int gohandle,cha
 }
 
 
-// ====================================================================== //
-// addr:      0064fad8
-// name:      GameObjectSwitchToFBAnimationCyclesBlendByHandle
-// signature: DWS-native: procedure GameObjectSwitchToFBAnimationCyclesBlendByHandle(const gohnd: Integer; const name: String; const randomcycles, randomframe: Boolean; const minframeblend, maxframeblend: Integer)
-// body_size: 142
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_0086f770, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectSwitchToFBAnimationCyclesBlendByHandle  @0064fad8  body=142  c=0/3 ---
+//   callees: FUN_00706090, FUN_0086f770, GetDMScriptRoot
 
 
 /* DWS-native: procedure GameObjectSwitchToFBAnimationCyclesBlendByHandle(const gohnd: Integer;
@@ -245,14 +215,8 @@ GameObjectSwitchToFBAnimationCyclesBlendByHandle
 }
 
 
-// ====================================================================== //
-// addr:      0064fe4c
-// name:      GameObjectSwitchToFBAnimationCyclesBlendDefaultByHandle
-// signature: DWS-native: procedure GameObjectSwitchToFBAnimationCyclesBlendDefaultByHandle(const gohnd: Integer; const name: String; const minframeblend, maxframeblend: Integer)
-// body_size: 110
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_0086f770, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectSwitchToFBAnimationCyclesBlendDefaultByHandle  @0064fe4c  body=110  c=0/3 ---
+//   callees: FUN_00706090, FUN_0086f770, GetDMScriptRoot
 
 
 /* DWS-native: procedure GameObjectSwitchToFBAnimationCyclesBlendDefaultByHandle(const gohnd:
@@ -285,14 +249,8 @@ GameObjectSwitchToFBAnimationCyclesBlendDefaultByHandle
 }
 
 
-// ====================================================================== //
-// addr:      0064f6bc
-// name:      GameObjectSwitchToFBAnimationCyclesByHandle
-// signature: DWS-native: procedure GameObjectSwitchToFBAnimationCyclesByHandle(gohandle: Integer; const name: String; randomcycles: Boolean; randomframe: Boolean)
-// body_size: 65
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_0086f770, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectSwitchToFBAnimationCyclesByHandle  @0064f6bc  body=65  c=0/3 ---
+//   callees: FUN_00706090, FUN_0086f770, GetDMScriptRoot
 
 
 /* DWS-native: procedure GameObjectSwitchToFBAnimationCyclesByHandle(gohandle: Integer; const name:
@@ -328,14 +286,8 @@ GameObjectSwitchToFBAnimationCyclesByHandle
 }
 
 
-// ====================================================================== //
-// addr:      0064f7fc
-// name:      GameObjectSwitchToFBAnimationCyclesDefaultByHandle
-// signature: DWS-native: procedure GameObjectSwitchToFBAnimationCyclesDefaultByHandle(gohandle: Integer; const name: String)
-// body_size: 38
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_0086f770, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectSwitchToFBAnimationCyclesDefaultByHandle  @0064f7fc  body=38  c=0/3 ---
+//   callees: FUN_00706090, FUN_0086f770, GetDMScriptRoot
 
 
 /* DWS-native: procedure GameObjectSwitchToFBAnimationCyclesDefaultByHandle(gohandle: Integer; const
@@ -354,14 +306,8 @@ void __stdcall GameObjectSwitchToFBAnimationCyclesDefaultByHandle(int gohandle,c
 }
 
 
-// ====================================================================== //
-// addr:      0064f89c
-// name:      GameObjectSwitchToFrameAnimationBlendByHandle
-// signature: DWS-native: procedure GameObjectSwitchToFrameAnimationBlendByHandle(const gohnd: Integer; const name: String; const randomframe, smooth: Boolean; const minframeblend, maxframeblend: Integer)
-// body_size: 113
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_0086fc3c, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectSwitchToFrameAnimationBlendByHandle  @0064f89c  body=113  c=0/3 ---
+//   callees: FUN_00706090, FUN_0086fc3c, GetDMScriptRoot
 
 
 /* DWS-native: procedure GameObjectSwitchToFrameAnimationBlendByHandle(const gohnd: Integer; const
@@ -395,14 +341,8 @@ GameObjectSwitchToFrameAnimationBlendByHandle
 }
 
 
-// ====================================================================== //
-// addr:      0064f4c0
-// name:      GameObjectSwitchToFrameAnimationByHandle
-// signature: DWS-native: procedure GameObjectSwitchToFrameAnimationByHandle(gohandle: Integer; const frameanimationname: String; randomoffsetframeanimation: Boolean)
-// body_size: 43
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_0086fc3c, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectSwitchToFrameAnimationByHandle  @0064f4c0  body=43  c=0/3 ---
+//   callees: FUN_00706090, FUN_0086fc3c, GetDMScriptRoot
 
 
 /* DWS-native: procedure GameObjectSwitchToFrameAnimationByHandle(gohandle: Integer; const
@@ -425,14 +365,8 @@ GameObjectSwitchToFrameAnimationByHandle
 }
 
 
-// ====================================================================== //
-// addr:      00648134
-// name:      GameObjectSwitchToStateByHandle
-// signature: DWS-native: procedure GameObjectSwitchToStateByHandle(gohandle: Integer; const statename: String)
-// body_size: 82
-// callers (0): (none)
-// callees (5): FUN_00405400, FUN_00405498, FUN_00706090, FUN_007ca2fc, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectSwitchToStateByHandle  @00648134  body=82  c=0/5 ---
+//   callees: FUN_00405400, FUN_00405498, FUN_00706090, FUN_007ca2fc, GetDMScriptRoot
 
 
 /* DWS-native: procedure GameObjectSwitchToStateByHandle(gohandle: Integer; const statename: String)
@@ -470,14 +404,8 @@ void __stdcall GameObjectSwitchToStateByHandle(int gohandle,char *statename)
 }
 
 
-// ====================================================================== //
-// addr:      0064fc30
-// name:      GameObjectSwitchToTreeAnimationCyclesBlendByHandle
-// signature: DWS-native: procedure GameObjectSwitchToTreeAnimationCyclesBlendByHandle(const gohnd: Integer; const name: String; const randomcycles, randomframe, randomfbcycles, randomfbframe: Boolean; const minframeblend, maxframeblend: Integer)
-// body_size: 186
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_0086f894, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectSwitchToTreeAnimationCyclesBlendByHandle  @0064fc30  body=186  c=0/3 ---
+//   callees: FUN_00706090, FUN_0086f894, GetDMScriptRoot
 
 
 /* DWS-native: procedure GameObjectSwitchToTreeAnimationCyclesBlendByHandle(const gohnd: Integer;
@@ -544,14 +472,8 @@ GameObjectSwitchToTreeAnimationCyclesBlendByHandle
 }
 
 
-// ====================================================================== //
-// addr:      0064ff38
-// name:      GameObjectSwitchToTreeAnimationCyclesBlendDefaultByHandle
-// signature: DWS-native: procedure GameObjectSwitchToTreeAnimationCyclesBlendDefaultByHandle(const gohnd: Integer; const name: String; const minframeblend, maxframeblend: Integer)
-// body_size: 114
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_0086f894, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectSwitchToTreeAnimationCyclesBlendDefaultByHandle  @0064ff38  body=114  c=0/3 ---
+//   callees: FUN_00706090, FUN_0086f894, GetDMScriptRoot
 
 
 /* DWS-native: procedure GameObjectSwitchToTreeAnimationCyclesBlendDefaultByHandle(const gohnd:
@@ -584,14 +506,8 @@ GameObjectSwitchToTreeAnimationCyclesBlendDefaultByHandle
 }
 
 
-// ====================================================================== //
-// addr:      0064f600
-// name:      GameObjectSwitchToTreeAnimationCyclesByHandle
-// signature: DWS-native: procedure GameObjectSwitchToTreeAnimationCyclesByHandle(gohandle: Integer; const name: String; randomcycles: Boolean; randomframe: Boolean; randomfbcycles: Boolean; randomfbframe: Boolean)
-// body_size: 104
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_0086f894, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectSwitchToTreeAnimationCyclesByHandle  @0064f600  body=104  c=0/3 ---
+//   callees: FUN_00706090, FUN_0086f894, GetDMScriptRoot
 
 
 /* DWS-native: procedure GameObjectSwitchToTreeAnimationCyclesByHandle(gohandle: Integer; const
@@ -646,14 +562,8 @@ GameObjectSwitchToTreeAnimationCyclesByHandle
 }
 
 
-// ====================================================================== //
-// addr:      0064f798
-// name:      GameObjectSwitchToTreeAnimationCyclesDefaultByHandle
-// signature: DWS-native: procedure GameObjectSwitchToTreeAnimationCyclesDefaultByHandle(gohandle: Integer; const name: String)
-// body_size: 46
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_0086f894, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectSwitchToTreeAnimationCyclesDefaultByHandle  @0064f798  body=46  c=0/3 ---
+//   callees: FUN_00706090, FUN_0086f894, GetDMScriptRoot
 
 
 /* DWS-native: procedure GameObjectSwitchToTreeAnimationCyclesDefaultByHandle(gohandle: Integer;

@@ -4,27 +4,21 @@
 // =============================================================== //
 //
 // Table of contents:
-//   GUIAddDataViewerZone                                         @ 0067b93c  body=36, callers=0
-//   GUIAddDataViewerZoneColor                                    @ 0067b960  body=117, callers=0
-//   GUIAddDataViewerZoneColorExt                                 @ 0067ba50  body=123, callers=0
-//   GUIAddDelayState                                             @ 0067c9ac  body=35, callers=0
-//   GUIAddGroupDataViewer                                        @ 00678d24  body=61, callers=0
-//   GUIAddGroupDataViewerCurrentSelection                        @ 006790a4  body=84, callers=0
-//   GUIAddGroupDataViewerFixed                                   @ 00678de8  body=61, callers=0
-//   GUIAddGroupDataViewerZone                                    @ 00678f30  body=60, callers=0
-//   GUIAddPlayerDataViewerZone                                   @ 0067b78c  body=60, callers=0
-//   GUIAddPlayerWithColorDataViewerZone                          @ 0067b7c8  body=131, callers=0
+//   GUIAddDataViewerZone                                         @ 0067b93c  body=36, c=0/4
+//   GUIAddDataViewerZoneColor                                    @ 0067b960  body=117, c=0/5
+//   GUIAddDataViewerZoneColorExt                                 @ 0067ba50  body=123, c=0/5
+//   GUIAddDelayState                                             @ 0067c9ac  body=35, c=0/3
+//   GUIAddGroupDataViewer                                        @ 00678d24  body=61, c=0/4
+//   GUIAddGroupDataViewerCurrentSelection                        @ 006790a4  body=84, c=0/4
+//   GUIAddGroupDataViewerFixed                                   @ 00678de8  body=61, c=0/4
+//   GUIAddGroupDataViewerZone                                    @ 00678f30  body=60, c=0/4
+//   GUIAddPlayerDataViewerZone                                   @ 0067b78c  body=60, c=0/4
+//   GUIAddPlayerWithColorDataViewerZone                          @ 0067b7c8  body=131, c=0/5
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      0067b93c
-// name:      GUIAddDataViewerZone
-// signature: DWS-native: function GUIAddDataViewerZone: Integer
-// body_size: 36
-// callers (0): (none)
-// callees (4): FUN_00425a7c, FUN_005d90bc, FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIAddDataViewerZone  @0067b93c  body=36  c=0/4 ---
+//   callees: FUN_00425a7c, FUN_005d90bc, FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: function GUIAddDataViewerZone: Integer */
@@ -42,14 +36,8 @@ int __stdcall GUIAddDataViewerZone(void)
 }
 
 
-// ====================================================================== //
-// addr:      0067b960
-// name:      GUIAddDataViewerZoneColor
-// signature: DWS-native: function GUIAddDataViewerZoneColor(cinr, cing, cinb, cina, coutr, coutg, coutb, couta: Float): Integer
-// body_size: 117
-// callers (0): (none)
-// callees (5): FUN_00425a7c, FUN_004a21e8, FUN_005d90bc, FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIAddDataViewerZoneColor  @0067b960  body=117  c=0/5 ---
+//   callees: FUN_00425a7c, FUN_004a21e8, FUN_005d90bc, FUN_007101f0, GetDMScriptRoot
 
 
 /* WARNING: Type propagation algorithm not settling */
@@ -102,14 +90,8 @@ GUIAddDataViewerZoneColor
 }
 
 
-// ====================================================================== //
-// addr:      0067ba50
-// name:      GUIAddDataViewerZoneColorExt
-// signature: DWS-native: function GUIAddDataViewerZoneColorExt(csizescale, cinr, cing, cinb, cina, coutr, coutg, coutb, couta: Float): Integer
-// body_size: 123
-// callers (0): (none)
-// callees (5): FUN_00425a7c, FUN_004a21e8, FUN_005d90bc, FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIAddDataViewerZoneColorExt  @0067ba50  body=123  c=0/5 ---
+//   callees: FUN_00425a7c, FUN_004a21e8, FUN_005d90bc, FUN_007101f0, GetDMScriptRoot
 
 
 /* WARNING: Type propagation algorithm not settling */
@@ -163,14 +145,8 @@ GUIAddDataViewerZoneColorExt
 }
 
 
-// ====================================================================== //
-// addr:      0067c9ac
-// name:      GUIAddDelayState
-// signature: DWS-native: procedure GUIAddDelayState(const state: String; unique, first: Boolean)
-// body_size: 35
-// callers (0): (none)
-// callees (3): FUN_00710248, FUN_00770d44, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIAddDelayState  @0067c9ac  body=35  c=0/3 ---
+//   callees: FUN_00710248, FUN_00770d44, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIAddDelayState(const state: String; unique, first: Boolean) */
@@ -190,14 +166,8 @@ void __stdcall GUIAddDelayState(char *state,bool unique,bool first)
 }
 
 
-// ====================================================================== //
-// addr:      00678d24
-// name:      GUIAddGroupDataViewer
-// signature: DWS-native: procedure GUIAddGroupDataViewer(agrhandle:integer)
-// body_size: 61
-// callers (0): (none)
-// callees (4): FUN_005d7064, FUN_007060d8, FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIAddGroupDataViewer  @00678d24  body=61  c=0/4 ---
+//   callees: FUN_005d7064, FUN_007060d8, FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIAddGroupDataViewer(agrhandle:integer) */
@@ -221,14 +191,8 @@ void __stdcall GUIAddGroupDataViewer(int agrhandle)
 }
 
 
-// ====================================================================== //
-// addr:      006790a4
-// name:      GUIAddGroupDataViewerCurrentSelection
-// signature: DWS-native: procedure GUIAddGroupDataViewerCurrentSelection(agrhandle:integer)
-// body_size: 84
-// callers (0): (none)
-// callees (4): FUN_005d8970, FUN_007060d8, FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIAddGroupDataViewerCurrentSelection  @006790a4  body=84  c=0/4 ---
+//   callees: FUN_005d8970, FUN_007060d8, FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIAddGroupDataViewerCurrentSelection(agrhandle:integer) */
@@ -252,14 +216,8 @@ void __stdcall GUIAddGroupDataViewerCurrentSelection(int agrhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00678de8
-// name:      GUIAddGroupDataViewerFixed
-// signature: DWS-native: procedure GUIAddGroupDataViewerFixed(agrhandle:integer)
-// body_size: 61
-// callers (0): (none)
-// callees (4): FUN_005d7064, FUN_007060d8, FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIAddGroupDataViewerFixed  @00678de8  body=61  c=0/4 ---
+//   callees: FUN_005d7064, FUN_007060d8, FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIAddGroupDataViewerFixed(agrhandle:integer) */
@@ -283,14 +241,8 @@ void __stdcall GUIAddGroupDataViewerFixed(int agrhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00678f30
-// name:      GUIAddGroupDataViewerZone
-// signature: DWS-native: procedure GUIAddGroupDataViewerZone(agrhandle:integer)
-// body_size: 60
-// callers (0): (none)
-// callees (4): FUN_005d77d0, FUN_007060d8, FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIAddGroupDataViewerZone  @00678f30  body=60  c=0/4 ---
+//   callees: FUN_005d77d0, FUN_007060d8, FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIAddGroupDataViewerZone(agrhandle:integer) */
@@ -313,14 +265,8 @@ void __stdcall GUIAddGroupDataViewerZone(int agrhandle)
 }
 
 
-// ====================================================================== //
-// addr:      0067b78c
-// name:      GUIAddPlayerDataViewerZone
-// signature: DWS-native: procedure GUIAddPlayerDataViewerZone(cplhandle: Integer)
-// body_size: 60
-// callers (0): (none)
-// callees (4): FUN_005d909c, FUN_00706180, FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIAddPlayerDataViewerZone  @0067b78c  body=60  c=0/4 ---
+//   callees: FUN_005d909c, FUN_00706180, FUN_007101f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GUIAddPlayerDataViewerZone(cplhandle: Integer) */
@@ -343,14 +289,8 @@ void __stdcall GUIAddPlayerDataViewerZone(int cplhandle)
 }
 
 
-// ====================================================================== //
-// addr:      0067b7c8
-// name:      GUIAddPlayerWithColorDataViewerZone
-// signature: DWS-native: procedure GUIAddPlayerWithColorDataViewerZone(cplhandle: Integer; cinr, cing, cinb, cina, coutr, coutg, coutb, couta: Float)
-// body_size: 131
-// callers (0): (none)
-// callees (5): FUN_004a21e8, FUN_005d909c, FUN_00706180, FUN_007101f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GUIAddPlayerWithColorDataViewerZone  @0067b7c8  body=131  c=0/5 ---
+//   callees: FUN_004a21e8, FUN_005d909c, FUN_00706180, FUN_007101f0, GetDMScriptRoot
 
 
 /* WARNING: Type propagation algorithm not settling */

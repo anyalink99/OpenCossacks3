@@ -4,36 +4,30 @@
 // =============================================================== //
 //
 // Table of contents:
-//   GetCameraElasticAbsoluteHeightByXZ                           @ 005ff7a8  body=101, callers=0
-//   GetCameraElasticDistance                                     @ 005ff600  body=28, callers=0
-//   GetCameraElasticRestrict                                     @ 00600664  body=77, callers=0
-//   GetCameraElasticTargetAngle                                  @ 0060071c  body=28, callers=0
-//   GetCameraElasticTargetDistance                               @ 006006e4  body=28, callers=0
-//   GetCameraElasticTargetObject                                 @ 005ff794  body=20, callers=0
-//   SetCameraElasticDistance                                     @ 005ff664  body=28, callers=0
-//   SetCameraElasticModesCameraRayCast                           @ 006008d4  body=28, callers=0
-//   SetCameraElasticModesTargetRayCast                           @ 006008b8  body=28, callers=0
-//   SetCameraElasticMoveDirection                                @ 005ff61c  body=72, callers=0
-//   SetCameraElasticMoveFactor                                   @ 005ff6e8  body=29, callers=0
-//   SetCameraElasticMoveTurnOff                                  @ 005ff708  body=21, callers=0
-//   SetCameraElasticRestrict                                     @ 00600608  body=90, callers=0
-//   SetCameraElasticRotateFactor                                 @ 005ff680  body=49, callers=0
-//   SetCameraElasticRotationTurnOff                              @ 005ff720  body=41, callers=0
-//   SetCameraElasticTargetAngle                                  @ 00600700  body=28, callers=0
-//   SetCameraElasticTargetDistance                               @ 006006c8  body=28, callers=0
-//   SetCameraElasticTargetObject                                 @ 005ff74c  body=70, callers=0
-//   SetCameraElasticVRotateFactor                                @ 005ff6b4  body=49, callers=0
+//   GetCameraElasticAbsoluteHeightByXZ                           @ 005ff7a8  body=101, c=0/5
+//   GetCameraElasticDistance                                     @ 005ff600  body=28, c=0/2
+//   GetCameraElasticRestrict                                     @ 00600664  body=77, c=0/2
+//   GetCameraElasticTargetAngle                                  @ 0060071c  body=28, c=0/3
+//   GetCameraElasticTargetDistance                               @ 006006e4  body=28, c=0/3
+//   GetCameraElasticTargetObject                                 @ 005ff794  body=20, c=0/2
+//   SetCameraElasticDistance                                     @ 005ff664  body=28, c=0/3
+//   SetCameraElasticModesCameraRayCast                           @ 006008d4  body=28, c=0/3
+//   SetCameraElasticModesTargetRayCast                           @ 006008b8  body=28, c=0/3
+//   SetCameraElasticMoveDirection                                @ 005ff61c  body=72, c=0/5
+//   SetCameraElasticMoveFactor                                   @ 005ff6e8  body=29, c=0/2
+//   SetCameraElasticMoveTurnOff                                  @ 005ff708  body=21, c=0/3
+//   SetCameraElasticRestrict                                     @ 00600608  body=90, c=0/3
+//   SetCameraElasticRotateFactor                                 @ 005ff680  body=49, c=0/3
+//   SetCameraElasticRotationTurnOff                              @ 005ff720  body=41, c=0/4
+//   SetCameraElasticTargetAngle                                  @ 00600700  body=28, c=0/3
+//   SetCameraElasticTargetDistance                               @ 006006c8  body=28, c=0/3
+//   SetCameraElasticTargetObject                                 @ 005ff74c  body=70, c=0/4
+//   SetCameraElasticVRotateFactor                                @ 005ff6b4  body=49, c=0/3
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      005ff7a8
-// name:      GetCameraElasticAbsoluteHeightByXZ
-// signature: DWS-native: function GetCameraElasticAbsoluteHeightByXZ(x: Float; z: Float): Float
-// body_size: 101
-// callers (0): (none)
-// callees (5): FUN_007101f8, FUN_00710280, FUN_007ac19c, FUN_0080ffe0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCameraElasticAbsoluteHeightByXZ  @005ff7a8  body=101  c=0/5 ---
+//   callees: FUN_007101f8, FUN_00710280, FUN_007ac19c, FUN_0080ffe0, GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraElasticAbsoluteHeightByXZ(x: Float; z: Float): Float */
@@ -64,14 +58,8 @@ float __stdcall GetCameraElasticAbsoluteHeightByXZ(float x,float z)
 }
 
 
-// ====================================================================== //
-// addr:      005ff600
-// name:      GetCameraElasticDistance
-// signature: DWS-native: function GetCameraElasticDistance(): Float
-// body_size: 28
-// callers (0): (none)
-// callees (2): FUN_00710280, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCameraElasticDistance  @005ff600  body=28  c=0/2 ---
+//   callees: FUN_00710280, GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraElasticDistance(): Float */
@@ -87,14 +75,8 @@ float __stdcall GetCameraElasticDistance(void)
 }
 
 
-// ====================================================================== //
-// addr:      00600664
-// name:      GetCameraElasticRestrict
-// signature: DWS-native: procedure GetCameraElasticRestrict(var leftx: Float; var topy: Float; var rightx: Float; var bottomy: Float)
-// body_size: 77
-// callers (0): (none)
-// callees (2): FUN_00710280, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCameraElasticRestrict  @00600664  body=77  c=0/2 ---
+//   callees: FUN_00710280, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetCameraElasticRestrict(var leftx: Float; var topy: Float; var rightx:
@@ -131,14 +113,8 @@ void __stdcall GetCameraElasticRestrict(float *leftx,float *topy,float *rightx,f
 }
 
 
-// ====================================================================== //
-// addr:      0060071c
-// name:      GetCameraElasticTargetAngle
-// signature: DWS-native: function GetCameraElasticTargetAngle(): Float
-// body_size: 28
-// callers (0): (none)
-// callees (3): FUN_00710280, FUN_007af0dc, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCameraElasticTargetAngle  @0060071c  body=28  c=0/3 ---
+//   callees: FUN_00710280, FUN_007af0dc, GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraElasticTargetAngle(): Float */
@@ -156,14 +132,8 @@ float __stdcall GetCameraElasticTargetAngle(void)
 }
 
 
-// ====================================================================== //
-// addr:      006006e4
-// name:      GetCameraElasticTargetDistance
-// signature: DWS-native: function GetCameraElasticTargetDistance(): Float
-// body_size: 28
-// callers (0): (none)
-// callees (3): FUN_00710280, FUN_007af120, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCameraElasticTargetDistance  @006006e4  body=28  c=0/3 ---
+//   callees: FUN_00710280, FUN_007af120, GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraElasticTargetDistance(): Float */
@@ -181,14 +151,8 @@ float __stdcall GetCameraElasticTargetDistance(void)
 }
 
 
-// ====================================================================== //
-// addr:      005ff794
-// name:      GetCameraElasticTargetObject
-// signature: DWS-native: function GetCameraElasticTargetObject(): Integer
-// body_size: 20
-// callers (0): (none)
-// callees (2): FUN_00710280, GetDMScriptRoot
-// ====================================================================== //
+// --- GetCameraElasticTargetObject  @005ff794  body=20  c=0/2 ---
+//   callees: FUN_00710280, GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraElasticTargetObject(): Integer */
@@ -204,14 +168,8 @@ int __stdcall GetCameraElasticTargetObject(void)
 }
 
 
-// ====================================================================== //
-// addr:      005ff664
-// name:      SetCameraElasticDistance
-// signature: DWS-native: procedure SetCameraElasticDistance(dist: Float)
-// body_size: 28
-// callers (0): (none)
-// callees (3): FUN_00710280, FUN_007ab56c, GetDMScriptRoot
-// ====================================================================== //
+// --- SetCameraElasticDistance  @005ff664  body=28  c=0/3 ---
+//   callees: FUN_00710280, FUN_007ab56c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraElasticDistance(dist: Float) */
@@ -230,14 +188,8 @@ void __stdcall SetCameraElasticDistance(float dist)
 }
 
 
-// ====================================================================== //
-// addr:      006008d4
-// name:      SetCameraElasticModesCameraRayCast
-// signature: DWS-native: procedure SetCameraElasticModesCameraRayCast(val : Boolean)
-// body_size: 28
-// callers (0): (none)
-// callees (3): FUN_00710280, FUN_007ae994, GetDMScriptRoot
-// ====================================================================== //
+// --- SetCameraElasticModesCameraRayCast  @006008d4  body=28  c=0/3 ---
+//   callees: FUN_00710280, FUN_007ae994, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraElasticModesCameraRayCast(val : Boolean) */
@@ -255,14 +207,8 @@ void __stdcall SetCameraElasticModesCameraRayCast(bool val)
 }
 
 
-// ====================================================================== //
-// addr:      006008b8
-// name:      SetCameraElasticModesTargetRayCast
-// signature: DWS-native: procedure SetCameraElasticModesTargetRayCast(val : Boolean)
-// body_size: 28
-// callers (0): (none)
-// callees (3): FUN_00710280, FUN_007ae9d0, GetDMScriptRoot
-// ====================================================================== //
+// --- SetCameraElasticModesTargetRayCast  @006008b8  body=28  c=0/3 ---
+//   callees: FUN_00710280, FUN_007ae9d0, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraElasticModesTargetRayCast(val : Boolean) */
@@ -280,14 +226,8 @@ void __stdcall SetCameraElasticModesTargetRayCast(bool val)
 }
 
 
-// ====================================================================== //
-// addr:      005ff61c
-// name:      SetCameraElasticMoveDirection
-// signature: DWS-native: procedure SetCameraElasticMoveDirection(x: Float; y: Float; z: Float)
-// body_size: 72
-// callers (0): (none)
-// callees (5): FUN_004a2144, FUN_00710280, FUN_007a8c3c, FUN_007aeac4, GetDMScriptRoot
-// ====================================================================== //
+// --- SetCameraElasticMoveDirection  @005ff61c  body=72  c=0/5 ---
+//   callees: FUN_004a2144, FUN_00710280, FUN_007a8c3c, FUN_007aeac4, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraElasticMoveDirection(x: Float; y: Float; z: Float) */
@@ -314,14 +254,8 @@ void __stdcall SetCameraElasticMoveDirection(float x,float y,float z)
 }
 
 
-// ====================================================================== //
-// addr:      005ff6e8
-// name:      SetCameraElasticMoveFactor
-// signature: DWS-native: procedure SetCameraElasticMoveFactor(factor: Float)
-// body_size: 29
-// callers (0): (none)
-// callees (2): FUN_00710280, GetDMScriptRoot
-// ====================================================================== //
+// --- SetCameraElasticMoveFactor  @005ff6e8  body=29  c=0/2 ---
+//   callees: FUN_00710280, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraElasticMoveFactor(factor: Float) */
@@ -338,14 +272,8 @@ void __stdcall SetCameraElasticMoveFactor(float factor)
 }
 
 
-// ====================================================================== //
-// addr:      005ff708
-// name:      SetCameraElasticMoveTurnOff
-// signature: DWS-native: procedure SetCameraElasticMoveTurnOff()
-// body_size: 21
-// callers (0): (none)
-// callees (3): FUN_00710280, FUN_007a8c3c, GetDMScriptRoot
-// ====================================================================== //
+// --- SetCameraElasticMoveTurnOff  @005ff708  body=21  c=0/3 ---
+//   callees: FUN_00710280, FUN_007a8c3c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraElasticMoveTurnOff() */
@@ -363,14 +291,8 @@ void __stdcall SetCameraElasticMoveTurnOff(void)
 }
 
 
-// ====================================================================== //
-// addr:      00600608
-// name:      SetCameraElasticRestrict
-// signature: DWS-native: procedure SetCameraElasticRestrict(leftx: Float; topy: Float; rightx: Float; bottomy: Float)
-// body_size: 90
-// callers (0): (none)
-// callees (3): FUN_00710280, FUN_007ab648, GetDMScriptRoot
-// ====================================================================== //
+// --- SetCameraElasticRestrict  @00600608  body=90  c=0/3 ---
+//   callees: FUN_00710280, FUN_007ab648, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraElasticRestrict(leftx: Float; topy: Float; rightx: Float; bottomy:
@@ -411,14 +333,8 @@ void __stdcall SetCameraElasticRestrict(float leftx,float topy,float rightx,floa
 }
 
 
-// ====================================================================== //
-// addr:      005ff680
-// name:      SetCameraElasticRotateFactor
-// signature: DWS-native: procedure SetCameraElasticRotateFactor(factor: Float)
-// body_size: 49
-// callers (0): (none)
-// callees (3): FUN_00710280, FUN_007aea4c, GetDMScriptRoot
-// ====================================================================== //
+// --- SetCameraElasticRotateFactor  @005ff680  body=49  c=0/3 ---
+//   callees: FUN_00710280, FUN_007aea4c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraElasticRotateFactor(factor: Float) */
@@ -439,14 +355,8 @@ void __stdcall SetCameraElasticRotateFactor(float factor)
 }
 
 
-// ====================================================================== //
-// addr:      005ff720
-// name:      SetCameraElasticRotationTurnOff
-// signature: DWS-native: procedure SetCameraElasticRotationTurnOff()
-// body_size: 41
-// callers (0): (none)
-// callees (4): FUN_00710280, FUN_007aea4c, FUN_007aea88, GetDMScriptRoot
-// ====================================================================== //
+// --- SetCameraElasticRotationTurnOff  @005ff720  body=41  c=0/4 ---
+//   callees: FUN_00710280, FUN_007aea4c, FUN_007aea88, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraElasticRotationTurnOff() */
@@ -467,14 +377,8 @@ void __stdcall SetCameraElasticRotationTurnOff(void)
 }
 
 
-// ====================================================================== //
-// addr:      00600700
-// name:      SetCameraElasticTargetAngle
-// signature: DWS-native: procedure SetCameraElasticTargetAngle(angle: Float)
-// body_size: 28
-// callers (0): (none)
-// callees (3): FUN_00710280, FUN_007af154, GetDMScriptRoot
-// ====================================================================== //
+// --- SetCameraElasticTargetAngle  @00600700  body=28  c=0/3 ---
+//   callees: FUN_00710280, FUN_007af154, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraElasticTargetAngle(angle: Float) */
@@ -493,14 +397,8 @@ void __stdcall SetCameraElasticTargetAngle(float angle)
 }
 
 
-// ====================================================================== //
-// addr:      006006c8
-// name:      SetCameraElasticTargetDistance
-// signature: DWS-native: procedure SetCameraElasticTargetDistance(dist: Float)
-// body_size: 28
-// callers (0): (none)
-// callees (3): FUN_00710280, FUN_007af1e8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetCameraElasticTargetDistance  @006006c8  body=28  c=0/3 ---
+//   callees: FUN_00710280, FUN_007af1e8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraElasticTargetDistance(dist: Float) */
@@ -519,14 +417,8 @@ void __stdcall SetCameraElasticTargetDistance(float dist)
 }
 
 
-// ====================================================================== //
-// addr:      005ff74c
-// name:      SetCameraElasticTargetObject
-// signature: DWS-native: procedure SetCameraElasticTargetObject(gohandle: Integer)
-// body_size: 70
-// callers (0): (none)
-// callees (4): FUN_00706090, FUN_00710280, FUN_007aef44, GetDMScriptRoot
-// ====================================================================== //
+// --- SetCameraElasticTargetObject  @005ff74c  body=70  c=0/4 ---
+//   callees: FUN_00706090, FUN_00710280, FUN_007aef44, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraElasticTargetObject(gohandle: Integer) */
@@ -554,14 +446,8 @@ void __stdcall SetCameraElasticTargetObject(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      005ff6b4
-// name:      SetCameraElasticVRotateFactor
-// signature: DWS-native: procedure SetCameraElasticVRotateFactor(factor: Float)
-// body_size: 49
-// callers (0): (none)
-// callees (3): FUN_00710280, FUN_007aea88, GetDMScriptRoot
-// ====================================================================== //
+// --- SetCameraElasticVRotateFactor  @005ff6b4  body=49  c=0/3 ---
+//   callees: FUN_00710280, FUN_007aea88, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraElasticVRotateFactor(factor: Float) */

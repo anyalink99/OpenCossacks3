@@ -4,769 +4,763 @@
 // =============================================================== //
 //
 // Table of contents:
-//   ActivateKeyboardLayout                                       @ 0040879c  body=6, callers=2
-//   AddFontResourceA                                             @ 004084ac  body=6, callers=1
-//   AdjustWindowRectEx                                           @ 004087a4  body=6, callers=0
-//   BeginPaint                                                   @ 004087b4  body=6, callers=3
-//   BitBlt                                                       @ 004084b4  body=6, callers=5
-//   BringWindowToTop                                             @ 004087bc  body=6, callers=0
-//   CLSIDFromProgID                                              @ 00421ba0  body=6, callers=1
-//   CallNextHookEx                                               @ 004087c4  body=6, callers=4
-//   CallNtPowerInformation                                       @ 006079b8  body=6, callers=1
-//   CallWindowProcA                                              @ 004087cc  body=6, callers=7
-//   CallWindowProcA                                              @ 004087cc  body=6, callers=7
-//   CallWindowProcW                                              @ 004087dc  body=6, callers=1
-//   ChangeDisplaySettingsA                                       @ 004087e4  body=6, callers=3
-//   CharLowerA                                                   @ 004087ac  body=6, callers=1
-//   CharLowerA                                                   @ 004087ac  body=6, callers=1
-//   CharLowerBuffA                                               @ 004087f4  body=6, callers=2
-//   CharNextA                                                    @ 00401348  body=6, callers=2
-//   CharNextA                                                    @ 00401348  body=6, callers=2
-//   CharToOemA                                                   @ 00408804  body=6, callers=1
-//   CharUpperA                                                   @ 0040880c  body=6, callers=0
-//   CharUpperBuffA                                               @ 00408814  body=6, callers=1
-//   CharUpperBuffA                                               @ 00408814  body=6, callers=1
-//   CharUpperBuffW                                               @ 00408824  body=6, callers=1
-//   CheckMenuItem                                                @ 0040882c  body=6, callers=1
-//   ChoosePixelFormat                                            @ 004084bc  body=6, callers=0
-//   ClientToScreen                                               @ 0040883c  body=6, callers=2
-//   ClipCursor                                                   @ 00408844  body=6, callers=1
-//   CloseClipboard                                               @ 0040884c  body=6, callers=1
-//   CloseHandle                                                  @ 004012e8  body=6, callers=2
-//   CloseHandle                                                  @ 004012e8  body=6, callers=2
-//   CoCreateInstance                                             @ 00421b88  body=6, callers=3
-//   CoInitialize                                                 @ 00421b78  body=6, callers=2
-//   CoTaskMemAlloc                                               @ 00421ba8  body=6, callers=0
-//   CoTaskMemFree                                                @ 00421bb0  body=6, callers=2
-//   CoUninitialize                                               @ 00421b80  body=6, callers=3
-//   CombineRgn                                                   @ 004084c4  body=6, callers=2
-//   CompareStringA                                               @ 0040810c  body=6, callers=4
-//   CompareStringA                                               @ 0040810c  body=6, callers=4
-//   CompareStringW                                               @ 0040811c  body=6, callers=2
-//   CopyEnhMetaFileA                                             @ 004084cc  body=6, callers=3
-//   CreateBrushIndirect                                          @ 004084dc  body=6, callers=1
-//   CreateCaret                                                  @ 00408854  body=6, callers=1
-//   CreateCompatibleBitmap                                       @ 004084e4  body=6, callers=6
-//   CreateCompatibleDC                                           @ 004084ec  body=6, callers=14
-//   CreateDIBSection                                             @ 004084f4  body=6, callers=2
-//   CreateDIBitmap                                               @ 004084fc  body=6, callers=2
-//   CreateDirectoryA                                             @ 00408124  body=6, callers=1
-//   CreateEventA                                                 @ 0040812c  body=6, callers=5
-//   CreateFileA                                                  @ 004012f0  body=6, callers=1
-//   CreateFileA                                                  @ 004012f0  body=6, callers=1
-//   CreateFileA                                                  @ 004012f0  body=6, callers=1
-//   CreateFileW                                                  @ 00408144  body=6, callers=1
-//   CreateFontIndirectA                                          @ 00408504  body=6, callers=3
-//   CreateHalftonePalette                                        @ 0040850c  body=6, callers=2
-//   CreateIcon                                                   @ 0040885c  body=6, callers=0
-//   CreateIconIndirect                                           @ 00408864  body=6, callers=1
-//   CreateMenu                                                   @ 0040886c  body=6, callers=1
-//   CreatePalette                                                @ 00408514  body=6, callers=4
-//   CreatePenIndirect                                            @ 0040851c  body=6, callers=1
-//   CreatePopupMenu                                              @ 00408874  body=6, callers=1
-//   CreateRectRgn                                                @ 00408524  body=6, callers=2
-//   CreateSolidBrush                                             @ 0040852c  body=6, callers=1
-//   CreateThread                                                 @ 00401350  body=6, callers=1
-//   CreateThread                                                 @ 00401350  body=6, callers=1
-//   CreateWindowExA                                              @ 0040900c  body=6, callers=2
-//   CreateWindowExW                                              @ 00409014  body=6, callers=1
-//   DefFrameProcA                                                @ 0040887c  body=6, callers=0
-//   DefWindowProcA                                               @ 0040888c  body=6, callers=6
-//   DefWindowProcW                                               @ 00408894  body=6, callers=1
-//   DeleteCriticalSection                                        @ 004014bc  body=6, callers=1
-//   DeleteCriticalSection                                        @ 004014bc  body=6, callers=1
-//   DeleteDC                                                     @ 00408534  body=6, callers=13
-//   DeleteEnhMetaFile                                            @ 0040853c  body=6, callers=1
-//   DeleteFileA                                                  @ 00408184  body=6, callers=1
-//   DeleteMenu                                                   @ 0040889c  body=6, callers=3
-//   DeleteObject                                                 @ 00408544  body=6, callers=16
-//   DescribePixelFormat                                          @ 0040854c  body=6, callers=1
-//   DestroyCaret                                                 @ 004088a4  body=6, callers=1
-//   DestroyCursor                                                @ 004088ac  body=6, callers=3
-//   DestroyMenu                                                  @ 004088bc  body=6, callers=1
-//   DestroyWindow                                                @ 004088c4  body=6, callers=2
-//   Direct3DCreate9                                              @ 008d1564  body=6, callers=1
-//   DispatchMessageA                                             @ 004088cc  body=6, callers=2
-//   DispatchMessageW                                             @ 004088d4  body=6, callers=1
-//   DragAcceptFiles                                              @ 0043dc14  body=6, callers=1
-//   DragFinish                                                   @ 0043dc1c  body=6, callers=0
-//   DragQueryFileA                                               @ 0043dc24  body=6, callers=0
-//   DragQueryPoint                                               @ 0043dc2c  body=6, callers=0
-//   DrawEdge                                                     @ 004088dc  body=6, callers=9
-//   DrawFocusRect                                                @ 004088e4  body=6, callers=4
-//   DrawFrameControl                                             @ 004088ec  body=6, callers=2
-//   DrawIcon                                                     @ 004088f4  body=6, callers=1
-//   DrawIconEx                                                   @ 004088fc  body=6, callers=0
-//   DrawMenuBar                                                  @ 00408904  body=6, callers=5
-//   DrawTextA                                                    @ 0040890c  body=6, callers=8
-//   DrawTextA                                                    @ 0040890c  body=6, callers=8
-//   DrawTextW                                                    @ 0040891c  body=6, callers=1
-//   EmptyClipboard                                               @ 00408924  body=6, callers=2
-//   EnableMenuItem                                               @ 0040892c  body=6, callers=2
-//   EnableScrollBar                                              @ 00408934  body=6, callers=1
-//   EnableWindow                                                 @ 0040893c  body=6, callers=2
-//   EndPaint                                                     @ 00408944  body=6, callers=3
-//   EnterCriticalSection                                         @ 004014ac  body=6, callers=6
-//   EnterCriticalSection                                         @ 004014ac  body=6, callers=6
-//   EnumCalendarInfoA                                            @ 00408194  body=6, callers=1
-//   EnumClipboardFormats                                         @ 0040894c  body=6, callers=1
-//   EnumThreadWindows                                            @ 0040895c  body=6, callers=5
-//   EnumWindows                                                  @ 00408964  body=6, callers=2
-//   EqualRect                                                    @ 0040896c  body=6, callers=1
-//   ExcludeClipRect                                              @ 00408554  body=6, callers=6
-//   ExitProcess                                                  @ 00401360  body=6, callers=1
-//   ExitThread                                                   @ 00401358  body=6, callers=1
-//   ExtCreatePen                                                 @ 0040855c  body=6, callers=1
-//   ExtFloodFill                                                 @ 00408564  body=6, callers=1
-//   ExtTextOutA                                                  @ 0040856c  body=6, callers=2
-//   ExtTextOutW                                                  @ 00408574  body=6, callers=1
-//   FileTimeToDosDateTime                                        @ 0040819c  body=6, callers=2
-//   FileTimeToLocalFileTime                                      @ 004081a4  body=6, callers=2
-//   FillRect                                                     @ 00408974  body=6, callers=6
-//   FindClose                                                    @ 00401370  body=6, callers=1
-//   FindClose                                                    @ 00401370  body=6, callers=1
-//   FindFirstFileA                                               @ 00401378  body=6, callers=1
-//   FindFirstFileA                                               @ 00401378  body=6, callers=1
-//   FindNextFileA                                                @ 004081bc  body=6, callers=2
-//   FindResourceA                                                @ 004081c4  body=6, callers=3
-//   FindWindowA                                                  @ 0040897c  body=6, callers=2
-//   FlushInstructionCache                                        @ 004081cc  body=6, callers=5
-//   FormatMessageA                                               @ 004081d4  body=6, callers=2
-//   FormatMessageA                                               @ 004081d4  body=6, callers=2
-//   FormatMessageW                                               @ 004081e4  body=6, callers=1
-//   FrameRect                                                    @ 00408984  body=6, callers=2
-//   FreeResource                                                 @ 0040820c  body=6, callers=0
-//   GdiFlush                                                     @ 0040857c  body=6, callers=1
-//   GetACP                                                       @ 00408214  body=6, callers=3
-//   GetActiveObject                                              @ 00421bc0  body=6, callers=0
-//   GetActiveWindow                                              @ 0040898c  body=6, callers=3
-//   GetAsyncKeyState                                             @ 00408994  body=6, callers=0
-//   GetBitmapBits                                                @ 00408584  body=6, callers=0
-//   GetBrushOrgEx                                                @ 0040858c  body=6, callers=0
-//   GetCPInfo                                                    @ 0040821c  body=6, callers=1
-//   GetCapture                                                   @ 0040899c  body=6, callers=11
-//   GetCharABCWidthsA                                            @ 00408594  body=6, callers=1
-//   GetCharWidthA                                                @ 0040859c  body=6, callers=1
-//   GetClassInfoA                                                @ 004089ac  body=6, callers=5
-//   GetClassInfoW                                                @ 004089b4  body=6, callers=2
-//   GetClassNameA                                                @ 004089bc  body=6, callers=0
-//   GetClassNameW                                                @ 004089c4  body=6, callers=1
-//   GetClientRect                                                @ 004089cc  body=6, callers=5
-//   GetClipBox                                                   @ 004085a4  body=6, callers=1
-//   GetClipboardData                                             @ 004089d4  body=6, callers=4
-//   GetCommandLineA                                              @ 00401388  body=6, callers=2
-//   GetComputerNameA                                             @ 00408224  body=6, callers=1
-//   GetConsoleScreenBufferInfo                                   @ 0040822c  body=6, callers=1
-//   GetCurrentPositionEx                                         @ 004085ac  body=6, callers=1
-//   GetCurrentProcess                                            @ 00408234  body=6, callers=6
-//   GetCurrentProcessId                                          @ 0040823c  body=6, callers=6
-//   GetCurrentThreadId                                           @ 00401440  body=6, callers=0
-//   GetCurrentThreadId                                           @ 00401440  body=6, callers=0
-//   GetCursor                                                    @ 004089dc  body=6, callers=2
-//   GetCursorPos                                                 @ 004089e4  body=6, callers=15
-//   GetDC                                                        @ 004089ec  body=6, callers=28
-//   GetDCEx                                                      @ 004089f4  body=6, callers=2
-//   GetDCOrgEx                                                   @ 004085b4  body=6, callers=0
-//   GetDIBColorTable                                             @ 004085bc  body=6, callers=3
-//   GetDIBits                                                    @ 004085c4  body=6, callers=2
-//   GetDateFormatA                                               @ 0040824c  body=6, callers=2
-//   GetDesktopWindow                                             @ 004089fc  body=6, callers=3
-//   GetDeviceCaps                                                @ 004085cc  body=6, callers=11
-//   GetDiskFreeSpaceA                                            @ 00408254  body=6, callers=0
-//   GetDlgItem                                                   @ 00408a04  body=6, callers=1
-//   GetDoubleClickTime                                           @ 00408a0c  body=6, callers=0
-//   GetEnhMetaFileBits                                           @ 004085d4  body=6, callers=1
-//   GetEnhMetaFileHeader                                         @ 004085dc  body=6, callers=2
-//   GetEnhMetaFilePaletteEntries                                 @ 004085e4  body=6, callers=0
-//   GetExitCodeThread                                            @ 0040825c  body=6, callers=1
-//   GetFileAttributesA                                           @ 00408264  body=6, callers=2
-//   GetFileSize                                                  @ 00401300  body=6, callers=1
-//   GetFileSize                                                  @ 00401300  body=6, callers=1
-//   GetFileType                                                  @ 004012f8  body=6, callers=1
-//   GetFileVersionInfoA                                          @ 00408494  body=6, callers=2
-//   GetFileVersionInfoSizeA                                      @ 0040849c  body=6, callers=2
-//   GetFocus                                                     @ 00408a14  body=6, callers=6
-//   GetFontLanguageInfo                                          @ 004085ec  body=6, callers=1
-//   GetForegroundWindow                                          @ 00408a1c  body=6, callers=1
-//   GetFullPathNameA                                             @ 00408274  body=6, callers=1
-//   GetFullPathNameA                                             @ 00408274  body=6, callers=1
-//   GetFullPathNameW                                             @ 00408284  body=6, callers=1
-//   GetGlyphOutlineA                                             @ 004085f4  body=6, callers=1
-//   GetGlyphOutlineW                                             @ 004085fc  body=6, callers=2
-//   GetIconInfo                                                  @ 00408a24  body=6, callers=2
-//   GetKeyNameTextA                                              @ 00408a2c  body=6, callers=1
-//   GetKeyNameTextW                                              @ 00408a34  body=6, callers=1
-//   GetKeyState                                                  @ 00408a3c  body=6, callers=7
-//   GetKeyboardLayout                                            @ 00408a44  body=6, callers=4
-//   GetKeyboardLayoutList                                        @ 00408a4c  body=6, callers=1
-//   GetKeyboardState                                             @ 00408a54  body=6, callers=3
-//   GetKeyboardType                                              @ 004043a8  body=6, callers=1
-//   GetLastActivePopup                                           @ 00408a5c  body=6, callers=2
-//   GetLastError                                                 @ 00401390  body=6, callers=2
-//   GetLastError                                                 @ 00401390  body=6, callers=2
-//   GetLocalTime                                                 @ 00408294  body=6, callers=4
-//   GetLocaleInfoA                                               @ 00401398  body=6, callers=2
-//   GetLocaleInfoA                                               @ 00401398  body=6, callers=2
-//   GetMenu                                                      @ 00408a64  body=6, callers=2
-//   GetMenuItemCount                                             @ 00408a6c  body=6, callers=3
-//   GetMenuItemID                                                @ 00408a74  body=6, callers=2
-//   GetMenuItemInfoA                                             @ 00408a7c  body=6, callers=1
-//   GetMenuItemInfoW                                             @ 00408a84  body=6, callers=2
-//   GetMenuState                                                 @ 00408a8c  body=6, callers=4
-//   GetMenuStringA                                               @ 00408a94  body=6, callers=1
-//   GetMenuStringW                                               @ 00408a9c  body=6, callers=1
-//   GetMessageTime                                               @ 00408aac  body=6, callers=0
-//   GetModuleFileNameA                                           @ 004013a0  body=6, callers=3
-//   GetModuleFileNameA                                           @ 004013a0  body=6, callers=3
-//   GetModuleFileNameA                                           @ 004013a0  body=6, callers=3
-//   GetModuleHandleA                                             @ 004013a8  body=6, callers=1
-//   GetModuleHandleA                                             @ 004013a8  body=6, callers=1
-//   GetModuleHandleA                                             @ 004013a8  body=6, callers=1
-//   GetObjectA                                                   @ 00408604  body=6, callers=13
-//   GetObjectType                                                @ 0040860c  body=6, callers=0
-//   GetPaletteEntries                                            @ 00408614  body=6, callers=4
-//   GetParent                                                    @ 00408abc  body=6, callers=7
-//   GetPixel                                                     @ 0040861c  body=6, callers=1
-//   GetPixelFormat                                               @ 00408624  body=6, callers=1
-//   GetPropA                                                     @ 00408ac4  body=6, callers=3
-//   GetRgnBox                                                    @ 0040862c  body=6, callers=1
-//   GetScrollInfo                                                @ 00408acc  body=6, callers=0
-//   GetScrollPos                                                 @ 00408ad4  body=6, callers=2
-//   GetScrollRange                                               @ 00408adc  body=6, callers=1
-//   GetStartupInfoA                                              @ 004013b8  body=6, callers=1
-//   GetStdHandle                                                 @ 00401308  body=6, callers=2
-//   GetStdHandle                                                 @ 00401308  body=6, callers=2
-//   GetStockObject                                               @ 00408634  body=6, callers=2
-//   GetStringTypeExA                                             @ 004082cc  body=6, callers=2
-//   GetSubMenu                                                   @ 00408ae4  body=6, callers=5
-//   GetSysColor                                                  @ 00408aec  body=6, callers=2
-//   GetSysColorBrush                                             @ 00408af4  body=6, callers=1
-//   GetSystemInfo                                                @ 004082d4  body=6, callers=1
-//   GetSystemMenu                                                @ 00408afc  body=6, callers=3
-//   GetSystemMetrics                                             @ 00408b04  body=6, callers=9
-//   GetSystemPaletteEntries                                      @ 0040863c  body=6, callers=1
-//   GetTempPathA                                                 @ 004082dc  body=6, callers=1
-//   GetTextExtentPoint32A                                        @ 00408644  body=6, callers=3
-//   GetTextExtentPoint32W                                        @ 0040864c  body=6, callers=1
-//   GetTextExtentPointA                                          @ 00408654  body=6, callers=1
-//   GetTextMetricsA                                              @ 0040865c  body=6, callers=2
-//   GetThreadLocale                                              @ 004013c0  body=6, callers=1
-//   GetThreadLocale                                              @ 004013c0  body=6, callers=1
-//   GetThreadPriority                                            @ 004082ec  body=6, callers=1
-//   GetTickCount                                                 @ 00401458  body=6, callers=1
-//   GetTickCount                                                 @ 00401458  body=6, callers=1
-//   GetTopWindow                                                 @ 00408b0c  body=6, callers=1
-//   GetVersion                                                   @ 00401448  body=6, callers=0
-//   GetVersion                                                   @ 00401448  body=6, callers=0
-//   GetVersionExA                                                @ 00408304  body=6, callers=1
-//   GetWinMetaFileBits                                           @ 00408664  body=6, callers=1
-//   GetWindow                                                    @ 00408ab4  body=6, callers=1
-//   GetWindow                                                    @ 00408ab4  body=6, callers=1
-//   GetWindowDC                                                  @ 00408b1c  body=6, callers=4
-//   GetWindowLongA                                               @ 00408b24  body=6, callers=31
-//   GetWindowLongW                                               @ 00408b2c  body=6, callers=2
-//   GetWindowOrgEx                                               @ 0040866c  body=6, callers=3
-//   GetWindowPlacement                                           @ 00408b34  body=6, callers=2
-//   GetWindowRect                                                @ 00408b3c  body=6, callers=14
-//   GetWindowTextA                                               @ 00408b44  body=6, callers=1
-//   GetWindowTextLengthW                                         @ 00408b54  body=6, callers=1
-//   GetWindowTextW                                               @ 00408b4c  body=6, callers=1
-//   GetWindowThreadProcessId                                     @ 00408b5c  body=6, callers=2
-//   GetWindowThreadProcessId                                     @ 00408b5c  body=6, callers=2
-//   GlobalAddAtomA                                               @ 0040830c  body=6, callers=3
-//   GlobalAlloc                                                  @ 00408314  body=6, callers=4
-//   GlobalDeleteAtom                                             @ 0040831c  body=6, callers=1
-//   GlobalFindAtomA                                              @ 00408324  body=6, callers=2
-//   GlobalFree                                                   @ 0040832c  body=6, callers=1
-//   GlobalHandle                                                 @ 0040833c  body=6, callers=2
-//   GlobalLock                                                   @ 00408334  body=6, callers=7
-//   GlobalMemoryStatus                                           @ 00408344  body=6, callers=1
-//   GlobalReAlloc                                                @ 0040834c  body=6, callers=1
-//   GlobalUnlock                                                 @ 00408354  body=6, callers=7
-//   HideCaret                                                    @ 00408b6c  body=6, callers=1
-//   HttpQueryInfoA                                               @ 0043dcb4  body=6, callers=1
-//   ImageList_Add                                                @ 0043aa74  body=6, callers=2
-//   ImageList_BeginDrag                                          @ 0043aac4  body=6, callers=1
-//   ImageList_Create                                             @ 0043aa5c  body=6, callers=2
-//   ImageList_Destroy                                            @ 0043aa64  body=6, callers=2
-//   ImageList_DragEnter                                          @ 0043aad4  body=6, callers=1
-//   ImageList_DragLeave                                          @ 0043aadc  body=6, callers=1
-//   ImageList_DragMove                                           @ 0043aae4  body=6, callers=1
-//   ImageList_DragShowNolock                                     @ 0043aaf4  body=6, callers=2
-//   ImageList_Draw                                               @ 0043aaa4  body=6, callers=3
-//   ImageList_DrawEx                                             @ 0043aab4  body=6, callers=3
-//   ImageList_EndDrag                                            @ 0043aacc  body=6, callers=1
-//   ImageList_GetBkColor                                         @ 0043aa8c  body=6, callers=1
-//   ImageList_GetDragImage                                       @ 0043aafc  body=6, callers=1
-//   ImageList_GetIconSize                                        @ 0043ab14  body=6, callers=1
-//   ImageList_GetImageCount                                      @ 0043aa6c  body=6, callers=2
-//   ImageList_Read                                               @ 0043ab04  body=6, callers=1
-//   ImageList_Remove                                             @ 0043aabc  body=6, callers=1
-//   ImageList_Replace                                            @ 0043aaac  body=6, callers=1
-//   ImageList_ReplaceIcon                                        @ 0043aa7c  body=6, callers=1
-//   ImageList_SetBkColor                                         @ 0043aa84  body=6, callers=1
-//   ImageList_SetDragCursorImage                                 @ 0043aaec  body=6, callers=1
-//   ImageList_SetIconSize                                        @ 0043ab1c  body=6, callers=0
-//   ImageList_Write                                              @ 0043ab0c  body=6, callers=0
-//   ImmGetCompositionStringA                                     @ 0043af78  body=6, callers=1
-//   ImmGetContext                                                @ 0043af68  body=6, callers=3
-//   ImmReleaseContext                                            @ 0043af70  body=6, callers=1
-//   ImmSetCompositionFontA                                       @ 0043af80  body=6, callers=1
-//   ImmSetCompositionWindow                                      @ 0043af88  body=6, callers=1
-//   InflateRect                                                  @ 00408b74  body=6, callers=8
-//   InitCommonControls                                           @ 0043a9c0  body=6, callers=1
-//   InitializeCriticalSection                                    @ 004014a4  body=6, callers=1
-//   InitializeCriticalSection                                    @ 004014a4  body=6, callers=1
-//   InsertMenuA                                                  @ 00408b7c  body=6, callers=1
-//   InsertMenuItemA                                              @ 00408b84  body=6, callers=1
-//   InterlockedDecrement                                         @ 00401438  body=6, callers=1
-//   InterlockedDecrement                                         @ 00401438  body=6, callers=1
-//   InterlockedExchange                                          @ 004081fc  body=6, callers=2
-//   InterlockedIncrement                                         @ 00401430  body=6, callers=0
-//   InterlockedIncrement                                         @ 00401430  body=6, callers=0
-//   InternetCloseHandle                                          @ 0043dcbc  body=6, callers=1
-//   InternetOpenA                                                @ 0043dcc4  body=6, callers=1
-//   InternetOpenUrlA                                             @ 0043dccc  body=6, callers=1
-//   InternetReadFile                                             @ 0043dcd4  body=6, callers=1
-//   InternetSetOptionA                                           @ 0043dcdc  body=6, callers=1
-//   IntersectClipRect                                            @ 00408674  body=6, callers=5
-//   IntersectRect                                                @ 00408b8c  body=6, callers=4
-//   InvalidateRect                                               @ 00408b94  body=6, callers=10
-//   IsCharAlphaA                                                 @ 00408b9c  body=6, callers=1
-//   IsCharAlphaNumericA                                          @ 00408ba4  body=6, callers=2
-//   IsChild                                                      @ 00408bac  body=6, callers=3
-//   IsClipboardFormatAvailable                                   @ 00408bb4  body=6, callers=1
-//   IsDialogMessageA                                             @ 00408bbc  body=6, callers=1
-//   IsDialogMessageA                                             @ 00408bbc  body=6, callers=1
-//   IsDialogMessageW                                             @ 00408bcc  body=6, callers=1
-//   IsIconic                                                     @ 00408bd4  body=6, callers=7
-//   IsRectEmpty                                                  @ 00408bdc  body=6, callers=2
-//   IsWindow                                                     @ 00408be4  body=6, callers=4
-//   IsWindowEnabled                                              @ 00408bec  body=6, callers=7
-//   IsWindowUnicode                                              @ 00408bf4  body=6, callers=12
-//   IsWindowVisible                                              @ 00408bfc  body=6, callers=12
-//   KillTimer                                                    @ 00408c0c  body=6, callers=4
-//   LeaveCriticalSection                                         @ 004014b4  body=6, callers=6
-//   LeaveCriticalSection                                         @ 004014b4  body=6, callers=6
-//   LineTo                                                       @ 0040867c  body=6, callers=1
-//   LoadBitmapA                                                  @ 00408c14  body=6, callers=2
-//   LoadCursorA                                                  @ 00408c1c  body=6, callers=4
-//   LoadCursorFromFileA                                          @ 00408c24  body=6, callers=1
-//   LoadIconA                                                    @ 00408c2c  body=6, callers=3
-//   LoadKeyboardLayoutA                                          @ 00408c34  body=6, callers=1
-//   LoadLibraryA                                                 @ 0040836c  body=6, callers=19
-//   LoadLibraryExA                                               @ 004013c8  body=6, callers=1
-//   LoadResource                                                 @ 00408374  body=6, callers=2
-//   LoadStringA                                                  @ 004013d0  body=6, callers=1
-//   LoadStringA                                                  @ 004013d0  body=6, callers=1
-//   LoadStringW                                                  @ 00408c44  body=6, callers=1
-//   LocalAlloc                                                   @ 00401484  body=6, callers=2
-//   LocalAlloc                                                   @ 00401484  body=6, callers=2
-//   LocalFree                                                    @ 0040148c  body=6, callers=1
-//   LockResource                                                 @ 0040837c  body=6, callers=2
-//   MapVirtualKeyA                                               @ 00408c4c  body=6, callers=5
-//   MapVirtualKeyW                                               @ 00408c54  body=6, callers=2
-//   MapWindowPoints                                              @ 00408c5c  body=6, callers=7
-//   MaskBlt                                                      @ 00408684  body=6, callers=1
-//   MessageBeep                                                  @ 00408c64  body=6, callers=1
-//   MessageBoxA                                                  @ 00401368  body=6, callers=1
-//   MessageBoxA                                                  @ 00401368  body=6, callers=1
-//   MessageBoxA                                                  @ 00401368  body=6, callers=1
-//   MoveFileA                                                    @ 00408384  body=6, callers=1
-//   MoveFileExA                                                  @ 0040838c  body=6, callers=1
-//   MoveToEx                                                     @ 0040868c  body=6, callers=1
-//   MsgWaitForMultipleObjects                                    @ 00408c7c  body=6, callers=1
-//   MulDiv                                                       @ 00408394  body=6, callers=14
-//   MulDiv                                                       @ 00408394  body=6, callers=14
-//   MultiByteToWideChar                                          @ 004013e8  body=6, callers=1
-//   MultiByteToWideChar                                          @ 004013e8  body=6, callers=1
-//   OemToCharA                                                   @ 00408c84  body=6, callers=1
-//   OffsetRect                                                   @ 00408c8c  body=6, callers=16
-//   OpenClipboard                                                @ 00408c94  body=6, callers=2
-//   OpenProcess                                                  @ 004083a4  body=6, callers=1
-//   PatBlt                                                       @ 00408694  body=6, callers=4
-//   PeekMessageA                                                 @ 00408c9c  body=6, callers=5
-//   PlayEnhMetaFile                                              @ 0040869c  body=6, callers=1
-//   PlaySoundA                                                   @ 00512968  body=6, callers=0
-//   PolyPolyline                                                 @ 004086a4  body=6, callers=1
-//   Polyline                                                     @ 004086ac  body=6, callers=1
-//   PostMessageA                                                 @ 00408ca4  body=6, callers=12
-//   PostMessageW                                                 @ 00408cac  body=6, callers=0
-//   PostQuitMessage                                              @ 00408cb4  body=6, callers=2
-//   ProgIDFromCLSID                                              @ 00421b98  body=6, callers=1
-//   PtInRect                                                     @ 00408cbc  body=6, callers=7
-//   QueryPerformanceCounter                                      @ 00401450  body=6, callers=1
-//   QueryPerformanceCounter                                      @ 00401450  body=6, callers=1
-//   QueryPerformanceFrequency                                    @ 004083b4  body=6, callers=1
-//   ReadFile                                                     @ 00401318  body=6, callers=1
-//   ReadFile                                                     @ 00401318  body=6, callers=1
-//   RealizePalette                                               @ 004086b4  body=6, callers=9
-//   RectVisible                                                  @ 004086bc  body=6, callers=2
-//   Rectangle                                                    @ 004086c4  body=6, callers=1
-//   RedrawWindow                                                 @ 00408cc4  body=6, callers=3
-//   RegCloseKey                                                  @ 004013f0  body=6, callers=2
-//   RegCloseKey                                                  @ 004013f0  body=6, callers=2
-//   RegCreateKeyExA                                              @ 004080cc  body=6, callers=1
-//   RegEnumKeyExA                                                @ 004080d4  body=6, callers=1
-//   RegFlushKey                                                  @ 004080dc  body=6, callers=1
-//   RegOpenKeyExA                                                @ 004013f8  body=6, callers=2
-//   RegOpenKeyExA                                                @ 004013f8  body=6, callers=2
-//   RegQueryInfoKeyA                                             @ 004080ec  body=6, callers=1
-//   RegQueryValueExA                                             @ 00401400  body=6, callers=2
-//   RegQueryValueExA                                             @ 00401400  body=6, callers=2
-//   RegSetValueExA                                               @ 004080fc  body=6, callers=1
-//   RegisterClassA                                               @ 00408ccc  body=6, callers=4
-//   RegisterClassW                                               @ 00408cd4  body=6, callers=1
-//   RegisterClipboardFormatA                                     @ 00408cdc  body=6, callers=0
-//   RegisterHotKey                                               @ 00408ce4  body=6, callers=1
-//   RegisterWindowMessageA                                       @ 00408cec  body=6, callers=4
-//   ReleaseCapture                                               @ 00408cf4  body=6, callers=4
-//   ReleaseDC                                                    @ 00408cfc  body=6, callers=30
-//   RemoveMenu                                                   @ 00408d04  body=6, callers=1
-//   RemovePropA                                                  @ 00408d0c  body=6, callers=2
-//   ResetEvent                                                   @ 004083cc  body=6, callers=3
-//   RestoreDC                                                    @ 004086cc  body=6, callers=6
-//   ResumeThread                                                 @ 004083d4  body=6, callers=1
-//   SFEncodeDT                                                   @ 00873690  body=526, callers=1
-//   SHFileOperationA                                             @ 0043dc34  body=6, callers=1
-//   SHGetSpecialFolderPathA                                      @ 0043ddbc  body=6, callers=1
-//   SafeArrayCreate                                              @ 00418888  body=6, callers=1
-//   SafeArrayGetLBound                                           @ 00418890  body=6, callers=2
-//   SafeArrayGetUBound                                           @ 00418898  body=6, callers=2
-//   SafeArrayPtrOfIndex                                          @ 004188a0  body=6, callers=2
-//   SaveDC                                                       @ 004086d4  body=6, callers=5
-//   ScreenToClient                                               @ 00408d14  body=6, callers=1
-//   ScrollWindow                                                 @ 00408d1c  body=6, callers=3
-//   ScrollWindowEx                                               @ 00408d24  body=6, callers=1
-//   SelectClipRgn                                                @ 004086dc  body=6, callers=1
-//   SelectObject                                                 @ 004086e4  body=6, callers=26
-//   SelectPalette                                                @ 004086ec  body=6, callers=10
-//   SendMessageA                                                 @ 00408d2c  body=6, callers=139
-//   SendMessageA                                                 @ 00408d2c  body=6, callers=139
-//   SendMessageW                                                 @ 00408d3c  body=6, callers=8
-//   SetActiveWindow                                              @ 00408d44  body=6, callers=3
-//   SetBkColor                                                   @ 004086f4  body=6, callers=11
-//   SetBkMode                                                    @ 004086fc  body=6, callers=2
-//   SetBrushOrgEx                                                @ 00408704  body=6, callers=0
-//   SetCapture                                                   @ 00408d4c  body=6, callers=3
-//   SetCaretPos                                                  @ 00408d54  body=6, callers=1
-//   SetClassLongA                                                @ 00408d5c  body=6, callers=1
-//   SetClipboardData                                             @ 00408d64  body=6, callers=4
-//   SetConsoleCursorPosition                                     @ 004083dc  body=6, callers=1
-//   SetCursor                                                    @ 00408d6c  body=6, callers=5
-//   SetCursorPos                                                 @ 00408d74  body=6, callers=1
-//   SetDIBColorTable                                             @ 0040870c  body=6, callers=2
-//   SetEndOfFile                                                 @ 00401328  body=6, callers=1
-//   SetEndOfFile                                                 @ 00401328  body=6, callers=1
-//   SetEnhMetaFileBits                                           @ 00408714  body=6, callers=1
-//   SetErrorMode                                                 @ 004083f4  body=6, callers=2
-//   SetEvent                                                     @ 004083fc  body=6, callers=5
-//   SetFilePointer                                               @ 00401330  body=6, callers=1
-//   SetFilePointer                                               @ 00401330  body=6, callers=1
-//   SetFocus                                                     @ 00408d7c  body=6, callers=8
-//   SetForegroundWindow                                          @ 00408d84  body=6, callers=1
-//   SetKeyboardState                                             @ 00408d8c  body=6, callers=2
-//   SetLastError                                                 @ 0040840c  body=6, callers=2
-//   SetMapMode                                                   @ 0040871c  body=6, callers=1
-//   SetMenu                                                      @ 00408d94  body=6, callers=1
-//   SetMenuItemInfoA                                             @ 00408d9c  body=6, callers=1
-//   SetMenuItemInfoW                                             @ 00408da4  body=6, callers=1
-//   SetParent                                                    @ 00408dac  body=6, callers=1
-//   SetPixel                                                     @ 00408724  body=6, callers=1
-//   SetPixelFormat                                               @ 0040872c  body=6, callers=0
-//   SetPropA                                                     @ 00408db4  body=6, callers=2
-//   SetROP2                                                      @ 00408734  body=6, callers=1
-//   SetRect                                                      @ 00408dbc  body=6, callers=2
-//   SetScrollInfo                                                @ 00408dc4  body=6, callers=1
-//   SetScrollPos                                                 @ 00408dcc  body=6, callers=1
-//   SetScrollRange                                               @ 00408dd4  body=6, callers=2
-//   SetStretchBltMode                                            @ 0040873c  body=6, callers=0
-//   SetTextCharacterExtra                                        @ 0040874c  body=6, callers=0
-//   SetTextColor                                                 @ 00408744  body=6, callers=9
-//   SetThreadLocale                                              @ 00408414  body=6, callers=1
-//   SetThreadPriority                                            @ 0040841c  body=6, callers=1
-//   SetTimer                                                     @ 00408ddc  body=6, callers=3
-//   SetViewportExtEx                                             @ 00408754  body=6, callers=1
-//   SetViewportOrgEx                                             @ 0040875c  body=6, callers=1
-//   SetWinMetaFileBits                                           @ 00408764  body=6, callers=1
-//   SetWindowExtEx                                               @ 0040876c  body=6, callers=1
-//   SetWindowLongA                                               @ 00408de4  body=6, callers=17
-//   SetWindowLongA                                               @ 00408de4  body=6, callers=17
-//   SetWindowLongW                                               @ 00408df4  body=6, callers=4
-//   SetWindowOrgEx                                               @ 00408774  body=6, callers=4
-//   SetWindowPlacement                                           @ 00408dfc  body=6, callers=1
-//   SetWindowPos                                                 @ 00408e04  body=6, callers=21
-//   SetWindowRgn                                                 @ 00408e34  body=6, callers=1
-//   SetWindowTextA                                               @ 00408e0c  body=6, callers=2
-//   SetWindowTextA                                               @ 00408e0c  body=6, callers=2
-//   SetWindowTextW                                               @ 00408e1c  body=6, callers=1
-//   SetWindowsHookExA                                            @ 00408e24  body=6, callers=4
-//   SetWindowsHookExW                                            @ 00408e2c  body=6, callers=1
-//   ShellExecuteA                                                @ 0043dc3c  body=6, callers=2
-//   ShowCaret                                                    @ 00408e3c  body=6, callers=1
-//   ShowCursor                                                   @ 00408e44  body=6, callers=3
-//   ShowOwnedPopups                                              @ 00408e4c  body=6, callers=1
-//   ShowScrollBar                                                @ 00408e54  body=6, callers=1
-//   ShowWindow                                                   @ 00408e5c  body=6, callers=7
-//   SizeofResource                                               @ 00408424  body=6, callers=1
-//   StretchBlt                                                   @ 0040877c  body=6, callers=4
-//   StringFromCLSID                                              @ 00421b90  body=6, callers=1
-//   SuspendThread                                                @ 00408434  body=6, callers=1
-//   SwapBuffers                                                  @ 00408784  body=6, callers=0
-//   SysAllocStringLen                                            @ 00401418  body=6, callers=3
-//   SysFreeString                                                @ 00401428  body=6, callers=4
-//   SysFreeString                                                @ 00401428  body=6, callers=4
-//   SysReAllocStringLen                                          @ 00401420  body=6, callers=1
-//   SystemParametersInfoA                                        @ 00408e64  body=6, callers=8
-//   TextOutA                                                     @ 0040878c  body=6, callers=1
-//   TlsGetValue                                                  @ 00407ce4  body=6, callers=1
-//   TlsSetValue                                                  @ 00407cec  body=6, callers=1
-//   ToAscii                                                      @ 00408e6c  body=6, callers=1
-//   TrackPopupMenu                                               @ 00408e74  body=6, callers=0
-//   TranslateMDISysAccel                                         @ 00408e7c  body=6, callers=1
-//   TranslateMessage                                             @ 00408e84  body=6, callers=2
-//   UnhandledExceptionFilter                                     @ 00401338  body=6, callers=2
-//   UnhookWindowsHookEx                                          @ 00408e8c  body=6, callers=5
-//   UnionRect                                                    @ 00408e94  body=6, callers=4
-//   UnrealizeObject                                              @ 00408794  body=6, callers=1
-//   UnregisterClassA                                             @ 00408e9c  body=6, callers=2
-//   UnregisterClassW                                             @ 00408ea4  body=6, callers=1
-//   UnregisterHotKey                                             @ 00408eac  body=6, callers=1
-//   UpdateWindow                                                 @ 00408eb4  body=6, callers=1
-//   ValidateRect                                                 @ 00408ebc  body=6, callers=1
-//   VariantChangeType                                            @ 0041843c  body=6, callers=0
-//   VariantClear                                                 @ 00418424  body=6, callers=2
-//   VariantCopy                                                  @ 0041842c  body=6, callers=2
-//   VariantCopyInd                                               @ 00418434  body=6, callers=1
-//   VariantInit                                                  @ 0041841c  body=6, callers=34
-//   VerQueryValueA                                               @ 004084a4  body=6, callers=2
-//   VirtualAlloc                                                 @ 00401494  body=6, callers=3
-//   VirtualAlloc                                                 @ 00401494  body=6, callers=3
-//   VirtualFree                                                  @ 0040149c  body=6, callers=5
-//   VirtualFree                                                  @ 0040149c  body=6, callers=5
-//   VirtualProtect                                               @ 0040844c  body=6, callers=3
-//   VirtualProtect                                               @ 0040844c  body=6, callers=3
-//   VirtualQuery                                                 @ 00401410  body=6, callers=1
-//   VirtualQuery                                                 @ 00401410  body=6, callers=1
-//   VkKeyScanA                                                   @ 00408ec4  body=6, callers=1
-//   VkKeyScanW                                                   @ 00408ecc  body=6, callers=1
-//   WSAAsyncGetHostByName                                        @ 005a2ff8  body=6, callers=1
-//   WSAAsyncGetServByName                                        @ 005a3000  body=6, callers=1
-//   WSAAsyncSelect                                               @ 005a2ff0  body=6, callers=1
-//   WSACancelAsyncRequest                                        @ 005a3008  body=6, callers=1
-//   WSACleanup                                                   @ 005a3020  body=6, callers=1
-//   WSAGetLastError                                              @ 005a3010  body=6, callers=4
-//   WSAStartup                                                   @ 005a3018  body=6, callers=1
-//   WaitForSingleObject                                          @ 00408464  body=6, callers=7
-//   WaitMessage                                                  @ 00408ed4  body=6, callers=1
-//   WideCharToMultiByte                                          @ 00401408  body=6, callers=1
-//   WideCharToMultiByte                                          @ 00401408  body=6, callers=1
-//   WinHelpA                                                     @ 00408edc  body=6, callers=5
-//   WindowFromDC                                                 @ 00408ee4  body=6, callers=0
-//   WindowFromPoint                                              @ 00408eec  body=6, callers=3
-//   WriteFile                                                    @ 00401340  body=6, callers=1
-//   WriteFile                                                    @ 00401340  body=6, callers=1
-//   accept                                                       @ 005a2f48  body=6, callers=1
-//   bind                                                         @ 005a2f50  body=6, callers=1
-//   closesocket                                                  @ 005a2f58  body=6, callers=1
-//   connect                                                      @ 005a2f60  body=6, callers=1
-//   entry                                                        @ 0096c310  body=5, callers=0
-//   gethostbyname                                                @ 005a2fd8  body=6, callers=1
-//   gethostname                                                  @ 005a2fe8  body=6, callers=0
-//   getpeername                                                  @ 005a2f68  body=6, callers=1
-//   getservbyname                                                @ 005a2fe0  body=6, callers=1
-//   getsockname                                                  @ 005a2f70  body=6, callers=1
-//   getsockopt                                                   @ 005a2f78  body=6, callers=1
-//   glAlphaFunc                                                  @ 004afc64  body=6, callers=1
-//   glBegin                                                      @ 004afc6c  body=6, callers=72
-//   glBindTexture                                                @ 004afb0c  body=6, callers=8
-//   glBitmap                                                     @ 004afc74  body=6, callers=1
-//   glBlendFunc                                                  @ 004afb14  body=6, callers=1
-//   glCallList                                                   @ 004afc7c  body=6, callers=24
-//   glClear                                                      @ 004afb1c  body=6, callers=6
-//   glClearColor                                                 @ 004afb24  body=6, callers=4
-//   glClipPlane                                                  @ 004afc84  body=6, callers=1
-//   glColor3f                                                    @ 004afc8c  body=6, callers=2
-//   glColor3fv                                                   @ 004afc94  body=6, callers=3
-//   glColor4f                                                    @ 004afc9c  body=6, callers=11
-//   glColor4fv                                                   @ 004afca4  body=6, callers=52
-//   glColorMask                                                  @ 004afb34  body=6, callers=6
-//   glColorMaterial                                              @ 004afcac  body=6, callers=1
-//   glColorPointer                                               @ 004afcb4  body=6, callers=2
-//   glCopyTexImage2D                                             @ 004afb3c  body=6, callers=1
-//   glCopyTexSubImage2D                                          @ 004afb44  body=6, callers=3
-//   glCullFace                                                   @ 004afb4c  body=6, callers=1
-//   glDeleteLists                                                @ 004afcbc  body=6, callers=2
-//   glDeleteTextures                                             @ 004afb54  body=6, callers=0
-//   glDepthFunc                                                  @ 004afb5c  body=6, callers=1
-//   glDepthMask                                                  @ 004afb64  body=6, callers=1
-//   glDisable                                                    @ 004afb6c  body=6, callers=20
-//   glDisableClientState                                         @ 004afcc4  body=6, callers=22
-//   glDrawArrays                                                 @ 004afb74  body=6, callers=16
-//   glDrawBuffer                                                 @ 004afb7c  body=6, callers=1
-//   glDrawElements                                               @ 004afb84  body=6, callers=13
-//   glEnable                                                     @ 004afb8c  body=6, callers=19
-//   glEnableClientState                                          @ 004afccc  body=6, callers=19
-//   glEnd                                                        @ 004afcd4  body=6, callers=72
-//   glEndList                                                    @ 004afcdc  body=6, callers=19
-//   glEvalCoord1f                                                @ 004afce4  body=6, callers=0
-//   glFinish                                                     @ 004afb94  body=6, callers=1
-//   glFogf                                                       @ 004afcec  body=6, callers=3
-//   glFogfv                                                      @ 004afcf4  body=6, callers=2
-//   glFogi                                                       @ 004afcfc  body=6, callers=2
-//   glFrontFace                                                  @ 004afb9c  body=6, callers=4
-//   glFrustum                                                    @ 004afd04  body=6, callers=4
-//   glGenLists                                                   @ 004afd0c  body=6, callers=2
-//   glGenTextures                                                @ 004afba4  body=6, callers=0
-//   glGetBooleanv                                                @ 004afbac  body=6, callers=2
-//   glGetClipPlane                                               @ 004afd14  body=6, callers=1
-//   glGetError                                                   @ 004afbb4  body=6, callers=7
-//   glGetFloatv                                                  @ 004afbbc  body=6, callers=31
-//   glGetIntegerv                                                @ 004afbc4  body=6, callers=13
-//   glGetString                                                  @ 004afbcc  body=6, callers=6
-//   glGetTexLevelParameteriv                                     @ 004afbd4  body=6, callers=1
-//   glHint                                                       @ 004afbdc  body=6, callers=6
-//   glInterleavedArrays                                          @ 004afd1c  body=6, callers=0
-//   glIsEnabled                                                  @ 004afbe4  body=6, callers=1
-//   glLightModelfv                                               @ 004afd24  body=6, callers=2
-//   glLightModeli                                                @ 004afd2c  body=6, callers=1
-//   glLightf                                                     @ 004afd34  body=6, callers=1
-//   glLightfv                                                    @ 004afd3c  body=6, callers=1
-//   glLineStipple                                                @ 004afd44  body=6, callers=2
-//   glLineWidth                                                  @ 004afbec  body=6, callers=1
-//   glLoadIdentity                                               @ 004afd4c  body=6, callers=23
-//   glLoadMatrixf                                                @ 004afd54  body=6, callers=24
-//   glLogicOp                                                    @ 004afbf4  body=6, callers=1
-//   glMap1f                                                      @ 004afd5c  body=6, callers=0
-//   glMaterialfv                                                 @ 004afd64  body=6, callers=8
-//   glMateriali                                                  @ 004afd6c  body=6, callers=4
-//   glMatrixMode                                                 @ 004afd74  body=6, callers=43
-//   glMultMatrixf                                                @ 004afd7c  body=6, callers=28
-//   glNewList                                                    @ 004afd84  body=6, callers=19
-//   glNormal3f                                                   @ 004afd8c  body=6, callers=1
-//   glNormal3fv                                                  @ 004afd94  body=6, callers=33
-//   glNormalPointer                                              @ 004afd9c  body=6, callers=15
-//   glOrtho                                                      @ 004afda4  body=6, callers=6
-//   glPixelStorei                                                @ 004afbfc  body=6, callers=1
-//   glPixelTransferf                                             @ 004afdac  body=6, callers=1
-//   glPointSize                                                  @ 004afc04  body=6, callers=1
-//   glPolygonMode                                                @ 004afc0c  body=6, callers=2
-//   glPolygonOffset                                              @ 004afc14  body=6, callers=1
-//   glPopAttrib                                                  @ 004afdb4  body=6, callers=1
-//   glPopMatrix                                                  @ 004afdbc  body=6, callers=43
-//   glPushAttrib                                                 @ 004afdc4  body=6, callers=1
-//   glPushMatrix                                                 @ 004afdcc  body=6, callers=46
-//   glRasterPos2f                                                @ 004afdd4  body=6, callers=1
-//   glReadBuffer                                                 @ 004afc1c  body=6, callers=1
-//   glReadPixels                                                 @ 004afc24  body=6, callers=5
-//   glRotated                                                    @ 004afddc  body=6, callers=0
-//   glRotatef                                                    @ 004afde4  body=6, callers=2
-//   glScalef                                                     @ 004afdec  body=6, callers=13
-//   glScissor                                                    @ 004afc2c  body=6, callers=1
-//   glShadeModel                                                 @ 004afdf4  body=6, callers=1
-//   glTexCoord2f                                                 @ 004afdfc  body=6, callers=14
-//   glTexCoord2fv                                                @ 004afe04  body=6, callers=5
-//   glTexCoord3f                                                 @ 004afe0c  body=6, callers=0
-//   glTexCoord3fv                                                @ 004afe14  body=6, callers=1
-//   glTexCoord4f                                                 @ 004afe1c  body=6, callers=0
-//   glTexCoord4fv                                                @ 004afe24  body=6, callers=0
-//   glTexCoordPointer                                            @ 004afe2c  body=6, callers=13
-//   glTexEnvf                                                    @ 004afe34  body=6, callers=1
-//   glTexEnvfv                                                   @ 004afe3c  body=6, callers=2
-//   glTexEnvi                                                    @ 004afe44  body=6, callers=6
-//   glTexGenf                                                    @ 004afe4c  body=6, callers=1
-//   glTexGenfv                                                   @ 004afe54  body=6, callers=3
-//   glTexGeni                                                    @ 004afe5c  body=6, callers=5
-//   glTexGeniv                                                   @ 004afe64  body=6, callers=2
-//   glTexImage2D                                                 @ 004afc34  body=6, callers=18
-//   glTexParameterf                                              @ 004afc3c  body=6, callers=4
-//   glTexParameterfv                                             @ 004afc44  body=6, callers=1
-//   glTexParameteri                                              @ 004afc4c  body=6, callers=14
-//   glTexSubImage2D                                              @ 004afc54  body=6, callers=1
-//   glTranslated                                                 @ 004afe6c  body=6, callers=0
-//   glTranslatef                                                 @ 004afe74  body=6, callers=18
-//   glVertex2f                                                   @ 004afe7c  body=6, callers=18
-//   glVertex2fv                                                  @ 004afe84  body=6, callers=1
-//   glVertex3f                                                   @ 004afe94  body=6, callers=22
-//   glVertex3fv                                                  @ 004afe9c  body=6, callers=35
-//   glVertex4f                                                   @ 004afea4  body=6, callers=5
-//   glVertex4fv                                                  @ 004afeac  body=6, callers=4
-//   glVertexPointer                                              @ 004afeb4  body=6, callers=17
-//   glViewport                                                   @ 004afc5c  body=6, callers=13
-//   gluBeginCurve                                                @ 004aff1c  body=6, callers=0
-//   gluBuild2DMipmaps                                            @ 004aff04  body=6, callers=3
-//   gluDeleteNurbsRenderer                                       @ 004aff14  body=6, callers=0
-//   gluEndCurve                                                  @ 004aff24  body=6, callers=0
-//   gluErrorString                                               @ 004afebc  body=6, callers=1
-//   gluGetString                                                 @ 004afec4  body=6, callers=1
-//   gluLookAt                                                    @ 004afee4  body=6, callers=3
-//   gluNewNurbsRenderer                                          @ 004aff0c  body=6, callers=0
-//   gluNurbsCurve                                                @ 004aff2c  body=6, callers=0
-//   gluNurbsProperty                                             @ 004aff34  body=6, callers=0
-//   gluOrtho2D                                                   @ 004afecc  body=6, callers=5
-//   gluPickMatrix                                                @ 004afedc  body=6, callers=1
-//   gluProject                                                   @ 004afeec  body=6, callers=3
-//   gluScaleImage                                                @ 004afefc  body=6, callers=1
-//   gluUnProject                                                 @ 004afef4  body=6, callers=1
-//   htons                                                        @ 005a2f80  body=6, callers=2
-//   inet_addr                                                    @ 005a2f88  body=6, callers=3
-//   inet_ntoa                                                    @ 005a2f90  body=6, callers=2
-//   ioctlsocket                                                  @ 005a2f98  body=6, callers=2
-//   keybd_event                                                  @ 00408ef4  body=6, callers=2
-//   listen                                                       @ 005a2fa0  body=6, callers=1
-//   lstrcmpA                                                     @ 00408484  body=6, callers=0
-//   lstrcpyA                                                     @ 0040848c  body=6, callers=0
-//   lstrcpynA                                                    @ 004013d8  body=6, callers=2
-//   lstrlenA                                                     @ 004013e0  body=6, callers=2
-//   mmioStringToFOURCCA                                          @ 00512960  body=6, callers=0
-//   mouse_event                                                  @ 00408efc  body=6, callers=3
-//   ntohs                                                        @ 005a2fa8  body=6, callers=1
-//   recv                                                         @ 005a2fb0  body=6, callers=1
-//   select                                                       @ 005a2fb8  body=6, callers=0
-//   send                                                         @ 005a2fc0  body=6, callers=2
-//   setsockopt                                                   @ 005a2fc8  body=6, callers=2
-//   socket                                                       @ 005a2fd0  body=6, callers=2
-//   thunk_FUN_00403064                                           @ 004044b0  body=7, callers=6
-//   thunk_FUN_00403490                                           @ 00422b84  body=5, callers=0
-//   thunk_FUN_00403490                                           @ 00422b84  body=5, callers=0
-//   thunk_FUN_004040c4                                           @ 004040bc  body=5, callers=2
-//   thunk_FUN_004047b0                                           @ 004047ac  body=2, callers=33
-//   thunk_FUN_004058cc                                           @ 00405910  body=5, callers=3
-//   thunk_FUN_004058cc                                           @ 00405910  body=5, callers=3
-//   thunk_FUN_00405b84                                           @ 00405ba8  body=5, callers=4
-//   thunk_FUN_00406270                                           @ 00406b94  body=5, callers=1
-//   thunk_FUN_0047af3d                                           @ 0047af38  body=2, callers=2
-//   thunk_FUN_004839c0                                           @ 004839bc  body=2, callers=11
-//   thunk_FUN_00484a1e                                           @ 00484a18  body=2, callers=1
-//   thunk_FUN_0048ee05                                           @ 0048ee00  body=2, callers=2
-//   thunk_FUN_0052f280                                           @ 0052f26c  body=2, callers=1
-//   thunk_FUN_008d3f0d                                           @ 008d3f08  body=2, callers=1
-//   thunk_FUN_008d3f59                                           @ 008d3f4c  body=2, callers=1
-//   waveOutClose                                                 @ 00512970  body=6, callers=0
-//   waveOutOpen                                                  @ 00512978  body=6, callers=1
-//   waveOutPrepareHeader                                         @ 00512980  body=6, callers=1
-//   waveOutWrite                                                 @ 00512988  body=6, callers=1
-//   wglCreateContext                                             @ 004aff44  body=6, callers=2
-//   wglDeleteContext                                             @ 004aff4c  body=6, callers=0
-//   wglGetCurrentDC                                              @ 004aff54  body=6, callers=1
-//   wglGetProcAddress                                            @ 004aff3c  body=6, callers=1
-//   wglMakeCurrent                                               @ 004aff5c  body=6, callers=1
-//   wglShareLists                                                @ 004aff64  body=6, callers=1
-//   wglUseFontBitmapsA                                           @ 004aff7c  body=6, callers=1
-//   wglUseFontBitmapsW                                           @ 004aff6c  body=6, callers=1
-//   wglUseFontOutlinesA                                          @ 004aff84  body=6, callers=1
-//   wglUseFontOutlinesW                                          @ 004aff74  body=6, callers=1
+//   ActivateKeyboardLayout                                       @ 0040879c  body=6, c=2/0
+//   AddFontResourceA                                             @ 004084ac  body=6, c=1/0
+//   AdjustWindowRectEx                                           @ 004087a4  body=6, c=0/0
+//   BeginPaint                                                   @ 004087b4  body=6, c=3/0
+//   BitBlt                                                       @ 004084b4  body=6, c=5/0
+//   BringWindowToTop                                             @ 004087bc  body=6, c=0/0
+//   CLSIDFromProgID                                              @ 00421ba0  body=6, c=1/0
+//   CallNextHookEx                                               @ 004087c4  body=6, c=4/0
+//   CallNtPowerInformation                                       @ 006079b8  body=6, c=1/0
+//   CallWindowProcA                                              @ 004087cc  body=6, c=7/0
+//   CallWindowProcA                                              @ 004087cc  body=6, c=7/0
+//   CallWindowProcW                                              @ 004087dc  body=6, c=1/0
+//   ChangeDisplaySettingsA                                       @ 004087e4  body=6, c=3/0
+//   CharLowerA                                                   @ 004087ac  body=6, c=1/0
+//   CharLowerA                                                   @ 004087ac  body=6, c=1/0
+//   CharLowerBuffA                                               @ 004087f4  body=6, c=2/0
+//   CharNextA                                                    @ 00401348  body=6, c=2/0
+//   CharNextA                                                    @ 00401348  body=6, c=2/0
+//   CharToOemA                                                   @ 00408804  body=6, c=1/0
+//   CharUpperA                                                   @ 0040880c  body=6, c=0/0
+//   CharUpperBuffA                                               @ 00408814  body=6, c=1/0
+//   CharUpperBuffA                                               @ 00408814  body=6, c=1/0
+//   CharUpperBuffW                                               @ 00408824  body=6, c=1/0
+//   CheckMenuItem                                                @ 0040882c  body=6, c=1/0
+//   ChoosePixelFormat                                            @ 004084bc  body=6, c=0/0
+//   ClientToScreen                                               @ 0040883c  body=6, c=2/0
+//   ClipCursor                                                   @ 00408844  body=6, c=1/0
+//   CloseClipboard                                               @ 0040884c  body=6, c=1/0
+//   CloseHandle                                                  @ 004012e8  body=6, c=2/0
+//   CloseHandle                                                  @ 004012e8  body=6, c=2/0
+//   CoCreateInstance                                             @ 00421b88  body=6, c=3/0
+//   CoInitialize                                                 @ 00421b78  body=6, c=2/0
+//   CoTaskMemAlloc                                               @ 00421ba8  body=6, c=0/0
+//   CoTaskMemFree                                                @ 00421bb0  body=6, c=2/0
+//   CoUninitialize                                               @ 00421b80  body=6, c=3/0
+//   CombineRgn                                                   @ 004084c4  body=6, c=2/0
+//   CompareStringA                                               @ 0040810c  body=6, c=4/0
+//   CompareStringA                                               @ 0040810c  body=6, c=4/0
+//   CompareStringW                                               @ 0040811c  body=6, c=2/0
+//   CopyEnhMetaFileA                                             @ 004084cc  body=6, c=3/0
+//   CreateBrushIndirect                                          @ 004084dc  body=6, c=1/0
+//   CreateCaret                                                  @ 00408854  body=6, c=1/0
+//   CreateCompatibleBitmap                                       @ 004084e4  body=6, c=6/0
+//   CreateCompatibleDC                                           @ 004084ec  body=6, c=14/0
+//   CreateDIBSection                                             @ 004084f4  body=6, c=2/0
+//   CreateDIBitmap                                               @ 004084fc  body=6, c=2/0
+//   CreateDirectoryA                                             @ 00408124  body=6, c=1/0
+//   CreateEventA                                                 @ 0040812c  body=6, c=5/0
+//   CreateFileA                                                  @ 004012f0  body=6, c=1/0
+//   CreateFileA                                                  @ 004012f0  body=6, c=1/0
+//   CreateFileA                                                  @ 004012f0  body=6, c=1/0
+//   CreateFileW                                                  @ 00408144  body=6, c=1/0
+//   CreateFontIndirectA                                          @ 00408504  body=6, c=3/0
+//   CreateHalftonePalette                                        @ 0040850c  body=6, c=2/0
+//   CreateIcon                                                   @ 0040885c  body=6, c=0/0
+//   CreateIconIndirect                                           @ 00408864  body=6, c=1/0
+//   CreateMenu                                                   @ 0040886c  body=6, c=1/0
+//   CreatePalette                                                @ 00408514  body=6, c=4/0
+//   CreatePenIndirect                                            @ 0040851c  body=6, c=1/0
+//   CreatePopupMenu                                              @ 00408874  body=6, c=1/0
+//   CreateRectRgn                                                @ 00408524  body=6, c=2/0
+//   CreateSolidBrush                                             @ 0040852c  body=6, c=1/0
+//   CreateThread                                                 @ 00401350  body=6, c=1/0
+//   CreateThread                                                 @ 00401350  body=6, c=1/0
+//   CreateWindowExA                                              @ 0040900c  body=6, c=2/0
+//   CreateWindowExW                                              @ 00409014  body=6, c=1/0
+//   DefFrameProcA                                                @ 0040887c  body=6, c=0/0
+//   DefWindowProcA                                               @ 0040888c  body=6, c=6/0
+//   DefWindowProcW                                               @ 00408894  body=6, c=1/0
+//   DeleteCriticalSection                                        @ 004014bc  body=6, c=1/0
+//   DeleteCriticalSection                                        @ 004014bc  body=6, c=1/0
+//   DeleteDC                                                     @ 00408534  body=6, c=13/0
+//   DeleteEnhMetaFile                                            @ 0040853c  body=6, c=1/0
+//   DeleteFileA                                                  @ 00408184  body=6, c=1/0
+//   DeleteMenu                                                   @ 0040889c  body=6, c=3/0
+//   DeleteObject                                                 @ 00408544  body=6, c=16/0
+//   DescribePixelFormat                                          @ 0040854c  body=6, c=1/0
+//   DestroyCaret                                                 @ 004088a4  body=6, c=1/0
+//   DestroyCursor                                                @ 004088ac  body=6, c=3/0
+//   DestroyMenu                                                  @ 004088bc  body=6, c=1/0
+//   DestroyWindow                                                @ 004088c4  body=6, c=2/0
+//   Direct3DCreate9                                              @ 008d1564  body=6, c=1/0
+//   DispatchMessageA                                             @ 004088cc  body=6, c=2/0
+//   DispatchMessageW                                             @ 004088d4  body=6, c=1/0
+//   DragAcceptFiles                                              @ 0043dc14  body=6, c=1/0
+//   DragFinish                                                   @ 0043dc1c  body=6, c=0/0
+//   DragQueryFileA                                               @ 0043dc24  body=6, c=0/0
+//   DragQueryPoint                                               @ 0043dc2c  body=6, c=0/0
+//   DrawEdge                                                     @ 004088dc  body=6, c=9/0
+//   DrawFocusRect                                                @ 004088e4  body=6, c=4/0
+//   DrawFrameControl                                             @ 004088ec  body=6, c=2/0
+//   DrawIcon                                                     @ 004088f4  body=6, c=1/0
+//   DrawIconEx                                                   @ 004088fc  body=6, c=0/0
+//   DrawMenuBar                                                  @ 00408904  body=6, c=5/0
+//   DrawTextA                                                    @ 0040890c  body=6, c=8/0
+//   DrawTextA                                                    @ 0040890c  body=6, c=8/0
+//   DrawTextW                                                    @ 0040891c  body=6, c=1/0
+//   EmptyClipboard                                               @ 00408924  body=6, c=2/0
+//   EnableMenuItem                                               @ 0040892c  body=6, c=2/0
+//   EnableScrollBar                                              @ 00408934  body=6, c=1/0
+//   EnableWindow                                                 @ 0040893c  body=6, c=2/0
+//   EndPaint                                                     @ 00408944  body=6, c=3/0
+//   EnterCriticalSection                                         @ 004014ac  body=6, c=6/0
+//   EnterCriticalSection                                         @ 004014ac  body=6, c=6/0
+//   EnumCalendarInfoA                                            @ 00408194  body=6, c=1/0
+//   EnumClipboardFormats                                         @ 0040894c  body=6, c=1/0
+//   EnumThreadWindows                                            @ 0040895c  body=6, c=5/0
+//   EnumWindows                                                  @ 00408964  body=6, c=2/0
+//   EqualRect                                                    @ 0040896c  body=6, c=1/0
+//   ExcludeClipRect                                              @ 00408554  body=6, c=6/0
+//   ExitProcess                                                  @ 00401360  body=6, c=1/0
+//   ExitThread                                                   @ 00401358  body=6, c=1/0
+//   ExtCreatePen                                                 @ 0040855c  body=6, c=1/0
+//   ExtFloodFill                                                 @ 00408564  body=6, c=1/0
+//   ExtTextOutA                                                  @ 0040856c  body=6, c=2/0
+//   ExtTextOutW                                                  @ 00408574  body=6, c=1/0
+//   FileTimeToDosDateTime                                        @ 0040819c  body=6, c=2/0
+//   FileTimeToLocalFileTime                                      @ 004081a4  body=6, c=2/0
+//   FillRect                                                     @ 00408974  body=6, c=6/0
+//   FindClose                                                    @ 00401370  body=6, c=1/0
+//   FindClose                                                    @ 00401370  body=6, c=1/0
+//   FindFirstFileA                                               @ 00401378  body=6, c=1/0
+//   FindFirstFileA                                               @ 00401378  body=6, c=1/0
+//   FindNextFileA                                                @ 004081bc  body=6, c=2/0
+//   FindResourceA                                                @ 004081c4  body=6, c=3/0
+//   FindWindowA                                                  @ 0040897c  body=6, c=2/0
+//   FlushInstructionCache                                        @ 004081cc  body=6, c=5/0
+//   FormatMessageA                                               @ 004081d4  body=6, c=2/0
+//   FormatMessageA                                               @ 004081d4  body=6, c=2/0
+//   FormatMessageW                                               @ 004081e4  body=6, c=1/0
+//   FrameRect                                                    @ 00408984  body=6, c=2/0
+//   FreeResource                                                 @ 0040820c  body=6, c=0/0
+//   GdiFlush                                                     @ 0040857c  body=6, c=1/0
+//   GetACP                                                       @ 00408214  body=6, c=3/0
+//   GetActiveObject                                              @ 00421bc0  body=6, c=0/0
+//   GetActiveWindow                                              @ 0040898c  body=6, c=3/0
+//   GetAsyncKeyState                                             @ 00408994  body=6, c=0/0
+//   GetBitmapBits                                                @ 00408584  body=6, c=0/0
+//   GetBrushOrgEx                                                @ 0040858c  body=6, c=0/0
+//   GetCPInfo                                                    @ 0040821c  body=6, c=1/0
+//   GetCapture                                                   @ 0040899c  body=6, c=11/0
+//   GetCharABCWidthsA                                            @ 00408594  body=6, c=1/0
+//   GetCharWidthA                                                @ 0040859c  body=6, c=1/0
+//   GetClassInfoA                                                @ 004089ac  body=6, c=5/0
+//   GetClassInfoW                                                @ 004089b4  body=6, c=2/0
+//   GetClassNameA                                                @ 004089bc  body=6, c=0/0
+//   GetClassNameW                                                @ 004089c4  body=6, c=1/0
+//   GetClientRect                                                @ 004089cc  body=6, c=5/0
+//   GetClipBox                                                   @ 004085a4  body=6, c=1/0
+//   GetClipboardData                                             @ 004089d4  body=6, c=4/0
+//   GetCommandLineA                                              @ 00401388  body=6, c=2/0
+//   GetComputerNameA                                             @ 00408224  body=6, c=1/0
+//   GetConsoleScreenBufferInfo                                   @ 0040822c  body=6, c=1/0
+//   GetCurrentPositionEx                                         @ 004085ac  body=6, c=1/0
+//   GetCurrentProcess                                            @ 00408234  body=6, c=6/0
+//   GetCurrentProcessId                                          @ 0040823c  body=6, c=6/0
+//   GetCurrentThreadId                                           @ 00401440  body=6, c=0/0
+//   GetCurrentThreadId                                           @ 00401440  body=6, c=0/0
+//   GetCursor                                                    @ 004089dc  body=6, c=2/0
+//   GetCursorPos                                                 @ 004089e4  body=6, c=15/0
+//   GetDC                                                        @ 004089ec  body=6, c=28/0
+//   GetDCEx                                                      @ 004089f4  body=6, c=2/0
+//   GetDCOrgEx                                                   @ 004085b4  body=6, c=0/0
+//   GetDIBColorTable                                             @ 004085bc  body=6, c=3/0
+//   GetDIBits                                                    @ 004085c4  body=6, c=2/0
+//   GetDateFormatA                                               @ 0040824c  body=6, c=2/0
+//   GetDesktopWindow                                             @ 004089fc  body=6, c=3/0
+//   GetDeviceCaps                                                @ 004085cc  body=6, c=11/0
+//   GetDiskFreeSpaceA                                            @ 00408254  body=6, c=0/0
+//   GetDlgItem                                                   @ 00408a04  body=6, c=1/0
+//   GetDoubleClickTime                                           @ 00408a0c  body=6, c=0/0
+//   GetEnhMetaFileBits                                           @ 004085d4  body=6, c=1/0
+//   GetEnhMetaFileHeader                                         @ 004085dc  body=6, c=2/0
+//   GetEnhMetaFilePaletteEntries                                 @ 004085e4  body=6, c=0/0
+//   GetExitCodeThread                                            @ 0040825c  body=6, c=1/0
+//   GetFileAttributesA                                           @ 00408264  body=6, c=2/0
+//   GetFileSize                                                  @ 00401300  body=6, c=1/0
+//   GetFileSize                                                  @ 00401300  body=6, c=1/0
+//   GetFileType                                                  @ 004012f8  body=6, c=1/0
+//   GetFileVersionInfoA                                          @ 00408494  body=6, c=2/0
+//   GetFileVersionInfoSizeA                                      @ 0040849c  body=6, c=2/0
+//   GetFocus                                                     @ 00408a14  body=6, c=6/0
+//   GetFontLanguageInfo                                          @ 004085ec  body=6, c=1/0
+//   GetForegroundWindow                                          @ 00408a1c  body=6, c=1/0
+//   GetFullPathNameA                                             @ 00408274  body=6, c=1/0
+//   GetFullPathNameA                                             @ 00408274  body=6, c=1/0
+//   GetFullPathNameW                                             @ 00408284  body=6, c=1/0
+//   GetGlyphOutlineA                                             @ 004085f4  body=6, c=1/0
+//   GetGlyphOutlineW                                             @ 004085fc  body=6, c=2/0
+//   GetIconInfo                                                  @ 00408a24  body=6, c=2/0
+//   GetKeyNameTextA                                              @ 00408a2c  body=6, c=1/0
+//   GetKeyNameTextW                                              @ 00408a34  body=6, c=1/0
+//   GetKeyState                                                  @ 00408a3c  body=6, c=7/0
+//   GetKeyboardLayout                                            @ 00408a44  body=6, c=4/0
+//   GetKeyboardLayoutList                                        @ 00408a4c  body=6, c=1/0
+//   GetKeyboardState                                             @ 00408a54  body=6, c=3/0
+//   GetKeyboardType                                              @ 004043a8  body=6, c=1/0
+//   GetLastActivePopup                                           @ 00408a5c  body=6, c=2/0
+//   GetLastError                                                 @ 00401390  body=6, c=2/0
+//   GetLastError                                                 @ 00401390  body=6, c=2/0
+//   GetLocalTime                                                 @ 00408294  body=6, c=4/0
+//   GetLocaleInfoA                                               @ 00401398  body=6, c=2/0
+//   GetLocaleInfoA                                               @ 00401398  body=6, c=2/0
+//   GetMenu                                                      @ 00408a64  body=6, c=2/0
+//   GetMenuItemCount                                             @ 00408a6c  body=6, c=3/0
+//   GetMenuItemID                                                @ 00408a74  body=6, c=2/0
+//   GetMenuItemInfoA                                             @ 00408a7c  body=6, c=1/0
+//   GetMenuItemInfoW                                             @ 00408a84  body=6, c=2/0
+//   GetMenuState                                                 @ 00408a8c  body=6, c=4/0
+//   GetMenuStringA                                               @ 00408a94  body=6, c=1/0
+//   GetMenuStringW                                               @ 00408a9c  body=6, c=1/0
+//   GetMessageTime                                               @ 00408aac  body=6, c=0/0
+//   GetModuleFileNameA                                           @ 004013a0  body=6, c=3/0
+//   GetModuleFileNameA                                           @ 004013a0  body=6, c=3/0
+//   GetModuleFileNameA                                           @ 004013a0  body=6, c=3/0
+//   GetModuleHandleA                                             @ 004013a8  body=6, c=1/0
+//   GetModuleHandleA                                             @ 004013a8  body=6, c=1/0
+//   GetModuleHandleA                                             @ 004013a8  body=6, c=1/0
+//   GetObjectA                                                   @ 00408604  body=6, c=13/0
+//   GetObjectType                                                @ 0040860c  body=6, c=0/0
+//   GetPaletteEntries                                            @ 00408614  body=6, c=4/0
+//   GetParent                                                    @ 00408abc  body=6, c=7/0
+//   GetPixel                                                     @ 0040861c  body=6, c=1/0
+//   GetPixelFormat                                               @ 00408624  body=6, c=1/0
+//   GetPropA                                                     @ 00408ac4  body=6, c=3/0
+//   GetRgnBox                                                    @ 0040862c  body=6, c=1/0
+//   GetScrollInfo                                                @ 00408acc  body=6, c=0/0
+//   GetScrollPos                                                 @ 00408ad4  body=6, c=2/0
+//   GetScrollRange                                               @ 00408adc  body=6, c=1/0
+//   GetStartupInfoA                                              @ 004013b8  body=6, c=1/0
+//   GetStdHandle                                                 @ 00401308  body=6, c=2/0
+//   GetStdHandle                                                 @ 00401308  body=6, c=2/0
+//   GetStockObject                                               @ 00408634  body=6, c=2/0
+//   GetStringTypeExA                                             @ 004082cc  body=6, c=2/0
+//   GetSubMenu                                                   @ 00408ae4  body=6, c=5/0
+//   GetSysColor                                                  @ 00408aec  body=6, c=2/0
+//   GetSysColorBrush                                             @ 00408af4  body=6, c=1/0
+//   GetSystemInfo                                                @ 004082d4  body=6, c=1/0
+//   GetSystemMenu                                                @ 00408afc  body=6, c=3/0
+//   GetSystemMetrics                                             @ 00408b04  body=6, c=9/0
+//   GetSystemPaletteEntries                                      @ 0040863c  body=6, c=1/0
+//   GetTempPathA                                                 @ 004082dc  body=6, c=1/0
+//   GetTextExtentPoint32A                                        @ 00408644  body=6, c=3/0
+//   GetTextExtentPoint32W                                        @ 0040864c  body=6, c=1/0
+//   GetTextExtentPointA                                          @ 00408654  body=6, c=1/0
+//   GetTextMetricsA                                              @ 0040865c  body=6, c=2/0
+//   GetThreadLocale                                              @ 004013c0  body=6, c=1/0
+//   GetThreadLocale                                              @ 004013c0  body=6, c=1/0
+//   GetThreadPriority                                            @ 004082ec  body=6, c=1/0
+//   GetTickCount                                                 @ 00401458  body=6, c=1/0
+//   GetTickCount                                                 @ 00401458  body=6, c=1/0
+//   GetTopWindow                                                 @ 00408b0c  body=6, c=1/0
+//   GetVersion                                                   @ 00401448  body=6, c=0/0
+//   GetVersion                                                   @ 00401448  body=6, c=0/0
+//   GetVersionExA                                                @ 00408304  body=6, c=1/0
+//   GetWinMetaFileBits                                           @ 00408664  body=6, c=1/0
+//   GetWindow                                                    @ 00408ab4  body=6, c=1/0
+//   GetWindow                                                    @ 00408ab4  body=6, c=1/0
+//   GetWindowDC                                                  @ 00408b1c  body=6, c=4/0
+//   GetWindowLongA                                               @ 00408b24  body=6, c=31/0
+//   GetWindowLongW                                               @ 00408b2c  body=6, c=2/0
+//   GetWindowOrgEx                                               @ 0040866c  body=6, c=3/0
+//   GetWindowPlacement                                           @ 00408b34  body=6, c=2/0
+//   GetWindowRect                                                @ 00408b3c  body=6, c=14/0
+//   GetWindowTextA                                               @ 00408b44  body=6, c=1/0
+//   GetWindowTextLengthW                                         @ 00408b54  body=6, c=1/0
+//   GetWindowTextW                                               @ 00408b4c  body=6, c=1/0
+//   GetWindowThreadProcessId                                     @ 00408b5c  body=6, c=2/0
+//   GetWindowThreadProcessId                                     @ 00408b5c  body=6, c=2/0
+//   GlobalAddAtomA                                               @ 0040830c  body=6, c=3/0
+//   GlobalAlloc                                                  @ 00408314  body=6, c=4/0
+//   GlobalDeleteAtom                                             @ 0040831c  body=6, c=1/0
+//   GlobalFindAtomA                                              @ 00408324  body=6, c=2/0
+//   GlobalFree                                                   @ 0040832c  body=6, c=1/0
+//   GlobalHandle                                                 @ 0040833c  body=6, c=2/0
+//   GlobalLock                                                   @ 00408334  body=6, c=7/0
+//   GlobalMemoryStatus                                           @ 00408344  body=6, c=1/0
+//   GlobalReAlloc                                                @ 0040834c  body=6, c=1/0
+//   GlobalUnlock                                                 @ 00408354  body=6, c=7/0
+//   HideCaret                                                    @ 00408b6c  body=6, c=1/0
+//   HttpQueryInfoA                                               @ 0043dcb4  body=6, c=1/0
+//   ImageList_Add                                                @ 0043aa74  body=6, c=2/0
+//   ImageList_BeginDrag                                          @ 0043aac4  body=6, c=1/0
+//   ImageList_Create                                             @ 0043aa5c  body=6, c=2/0
+//   ImageList_Destroy                                            @ 0043aa64  body=6, c=2/0
+//   ImageList_DragEnter                                          @ 0043aad4  body=6, c=1/0
+//   ImageList_DragLeave                                          @ 0043aadc  body=6, c=1/0
+//   ImageList_DragMove                                           @ 0043aae4  body=6, c=1/0
+//   ImageList_DragShowNolock                                     @ 0043aaf4  body=6, c=2/0
+//   ImageList_Draw                                               @ 0043aaa4  body=6, c=3/0
+//   ImageList_DrawEx                                             @ 0043aab4  body=6, c=3/0
+//   ImageList_EndDrag                                            @ 0043aacc  body=6, c=1/0
+//   ImageList_GetBkColor                                         @ 0043aa8c  body=6, c=1/0
+//   ImageList_GetDragImage                                       @ 0043aafc  body=6, c=1/0
+//   ImageList_GetIconSize                                        @ 0043ab14  body=6, c=1/0
+//   ImageList_GetImageCount                                      @ 0043aa6c  body=6, c=2/0
+//   ImageList_Read                                               @ 0043ab04  body=6, c=1/0
+//   ImageList_Remove                                             @ 0043aabc  body=6, c=1/0
+//   ImageList_Replace                                            @ 0043aaac  body=6, c=1/0
+//   ImageList_ReplaceIcon                                        @ 0043aa7c  body=6, c=1/0
+//   ImageList_SetBkColor                                         @ 0043aa84  body=6, c=1/0
+//   ImageList_SetDragCursorImage                                 @ 0043aaec  body=6, c=1/0
+//   ImageList_SetIconSize                                        @ 0043ab1c  body=6, c=0/0
+//   ImageList_Write                                              @ 0043ab0c  body=6, c=0/0
+//   ImmGetCompositionStringA                                     @ 0043af78  body=6, c=1/0
+//   ImmGetContext                                                @ 0043af68  body=6, c=3/0
+//   ImmReleaseContext                                            @ 0043af70  body=6, c=1/0
+//   ImmSetCompositionFontA                                       @ 0043af80  body=6, c=1/0
+//   ImmSetCompositionWindow                                      @ 0043af88  body=6, c=1/0
+//   InflateRect                                                  @ 00408b74  body=6, c=8/0
+//   InitCommonControls                                           @ 0043a9c0  body=6, c=1/0
+//   InitializeCriticalSection                                    @ 004014a4  body=6, c=1/0
+//   InitializeCriticalSection                                    @ 004014a4  body=6, c=1/0
+//   InsertMenuA                                                  @ 00408b7c  body=6, c=1/0
+//   InsertMenuItemA                                              @ 00408b84  body=6, c=1/0
+//   InterlockedDecrement                                         @ 00401438  body=6, c=1/0
+//   InterlockedDecrement                                         @ 00401438  body=6, c=1/0
+//   InterlockedExchange                                          @ 004081fc  body=6, c=2/0
+//   InterlockedIncrement                                         @ 00401430  body=6, c=0/0
+//   InterlockedIncrement                                         @ 00401430  body=6, c=0/0
+//   InternetCloseHandle                                          @ 0043dcbc  body=6, c=1/0
+//   InternetOpenA                                                @ 0043dcc4  body=6, c=1/0
+//   InternetOpenUrlA                                             @ 0043dccc  body=6, c=1/0
+//   InternetReadFile                                             @ 0043dcd4  body=6, c=1/0
+//   InternetSetOptionA                                           @ 0043dcdc  body=6, c=1/0
+//   IntersectClipRect                                            @ 00408674  body=6, c=5/0
+//   IntersectRect                                                @ 00408b8c  body=6, c=4/0
+//   InvalidateRect                                               @ 00408b94  body=6, c=10/0
+//   IsCharAlphaA                                                 @ 00408b9c  body=6, c=1/0
+//   IsCharAlphaNumericA                                          @ 00408ba4  body=6, c=2/0
+//   IsChild                                                      @ 00408bac  body=6, c=3/0
+//   IsClipboardFormatAvailable                                   @ 00408bb4  body=6, c=1/0
+//   IsDialogMessageA                                             @ 00408bbc  body=6, c=1/0
+//   IsDialogMessageA                                             @ 00408bbc  body=6, c=1/0
+//   IsDialogMessageW                                             @ 00408bcc  body=6, c=1/0
+//   IsIconic                                                     @ 00408bd4  body=6, c=7/0
+//   IsRectEmpty                                                  @ 00408bdc  body=6, c=2/0
+//   IsWindow                                                     @ 00408be4  body=6, c=4/0
+//   IsWindowEnabled                                              @ 00408bec  body=6, c=7/0
+//   IsWindowUnicode                                              @ 00408bf4  body=6, c=12/0
+//   IsWindowVisible                                              @ 00408bfc  body=6, c=12/0
+//   KillTimer                                                    @ 00408c0c  body=6, c=4/0
+//   LeaveCriticalSection                                         @ 004014b4  body=6, c=6/0
+//   LeaveCriticalSection                                         @ 004014b4  body=6, c=6/0
+//   LineTo                                                       @ 0040867c  body=6, c=1/0
+//   LoadBitmapA                                                  @ 00408c14  body=6, c=2/0
+//   LoadCursorA                                                  @ 00408c1c  body=6, c=4/0
+//   LoadCursorFromFileA                                          @ 00408c24  body=6, c=1/0
+//   LoadIconA                                                    @ 00408c2c  body=6, c=3/0
+//   LoadKeyboardLayoutA                                          @ 00408c34  body=6, c=1/0
+//   LoadLibraryA                                                 @ 0040836c  body=6, c=19/0
+//   LoadLibraryExA                                               @ 004013c8  body=6, c=1/0
+//   LoadResource                                                 @ 00408374  body=6, c=2/0
+//   LoadStringA                                                  @ 004013d0  body=6, c=1/0
+//   LoadStringA                                                  @ 004013d0  body=6, c=1/0
+//   LoadStringW                                                  @ 00408c44  body=6, c=1/0
+//   LocalAlloc                                                   @ 00401484  body=6, c=2/0
+//   LocalAlloc                                                   @ 00401484  body=6, c=2/0
+//   LocalFree                                                    @ 0040148c  body=6, c=1/0
+//   LockResource                                                 @ 0040837c  body=6, c=2/0
+//   MapVirtualKeyA                                               @ 00408c4c  body=6, c=5/0
+//   MapVirtualKeyW                                               @ 00408c54  body=6, c=2/0
+//   MapWindowPoints                                              @ 00408c5c  body=6, c=7/0
+//   MaskBlt                                                      @ 00408684  body=6, c=1/0
+//   MessageBeep                                                  @ 00408c64  body=6, c=1/0
+//   MessageBoxA                                                  @ 00401368  body=6, c=1/0
+//   MessageBoxA                                                  @ 00401368  body=6, c=1/0
+//   MessageBoxA                                                  @ 00401368  body=6, c=1/0
+//   MoveFileA                                                    @ 00408384  body=6, c=1/0
+//   MoveFileExA                                                  @ 0040838c  body=6, c=1/0
+//   MoveToEx                                                     @ 0040868c  body=6, c=1/0
+//   MsgWaitForMultipleObjects                                    @ 00408c7c  body=6, c=1/0
+//   MulDiv                                                       @ 00408394  body=6, c=14/0
+//   MulDiv                                                       @ 00408394  body=6, c=14/0
+//   MultiByteToWideChar                                          @ 004013e8  body=6, c=1/0
+//   MultiByteToWideChar                                          @ 004013e8  body=6, c=1/0
+//   OemToCharA                                                   @ 00408c84  body=6, c=1/0
+//   OffsetRect                                                   @ 00408c8c  body=6, c=16/0
+//   OpenClipboard                                                @ 00408c94  body=6, c=2/0
+//   OpenProcess                                                  @ 004083a4  body=6, c=1/0
+//   PatBlt                                                       @ 00408694  body=6, c=4/0
+//   PeekMessageA                                                 @ 00408c9c  body=6, c=5/0
+//   PlayEnhMetaFile                                              @ 0040869c  body=6, c=1/0
+//   PlaySoundA                                                   @ 00512968  body=6, c=0/0
+//   PolyPolyline                                                 @ 004086a4  body=6, c=1/0
+//   Polyline                                                     @ 004086ac  body=6, c=1/0
+//   PostMessageA                                                 @ 00408ca4  body=6, c=12/0
+//   PostMessageW                                                 @ 00408cac  body=6, c=0/0
+//   PostQuitMessage                                              @ 00408cb4  body=6, c=2/0
+//   ProgIDFromCLSID                                              @ 00421b98  body=6, c=1/0
+//   PtInRect                                                     @ 00408cbc  body=6, c=7/0
+//   QueryPerformanceCounter                                      @ 00401450  body=6, c=1/0
+//   QueryPerformanceCounter                                      @ 00401450  body=6, c=1/0
+//   QueryPerformanceFrequency                                    @ 004083b4  body=6, c=1/0
+//   ReadFile                                                     @ 00401318  body=6, c=1/0
+//   ReadFile                                                     @ 00401318  body=6, c=1/0
+//   RealizePalette                                               @ 004086b4  body=6, c=9/0
+//   RectVisible                                                  @ 004086bc  body=6, c=2/0
+//   Rectangle                                                    @ 004086c4  body=6, c=1/0
+//   RedrawWindow                                                 @ 00408cc4  body=6, c=3/0
+//   RegCloseKey                                                  @ 004013f0  body=6, c=2/0
+//   RegCloseKey                                                  @ 004013f0  body=6, c=2/0
+//   RegCreateKeyExA                                              @ 004080cc  body=6, c=1/0
+//   RegEnumKeyExA                                                @ 004080d4  body=6, c=1/0
+//   RegFlushKey                                                  @ 004080dc  body=6, c=1/0
+//   RegOpenKeyExA                                                @ 004013f8  body=6, c=2/0
+//   RegOpenKeyExA                                                @ 004013f8  body=6, c=2/0
+//   RegQueryInfoKeyA                                             @ 004080ec  body=6, c=1/0
+//   RegQueryValueExA                                             @ 00401400  body=6, c=2/0
+//   RegQueryValueExA                                             @ 00401400  body=6, c=2/0
+//   RegSetValueExA                                               @ 004080fc  body=6, c=1/0
+//   RegisterClassA                                               @ 00408ccc  body=6, c=4/0
+//   RegisterClassW                                               @ 00408cd4  body=6, c=1/0
+//   RegisterClipboardFormatA                                     @ 00408cdc  body=6, c=0/0
+//   RegisterHotKey                                               @ 00408ce4  body=6, c=1/0
+//   RegisterWindowMessageA                                       @ 00408cec  body=6, c=4/0
+//   ReleaseCapture                                               @ 00408cf4  body=6, c=4/0
+//   ReleaseDC                                                    @ 00408cfc  body=6, c=30/0
+//   RemoveMenu                                                   @ 00408d04  body=6, c=1/0
+//   RemovePropA                                                  @ 00408d0c  body=6, c=2/0
+//   ResetEvent                                                   @ 004083cc  body=6, c=3/0
+//   RestoreDC                                                    @ 004086cc  body=6, c=6/0
+//   ResumeThread                                                 @ 004083d4  body=6, c=1/0
+//   SFEncodeDT                                                   @ 00873690  body=526, c=1/0
+//   SHFileOperationA                                             @ 0043dc34  body=6, c=1/0
+//   SHGetSpecialFolderPathA                                      @ 0043ddbc  body=6, c=1/0
+//   SafeArrayCreate                                              @ 00418888  body=6, c=1/0
+//   SafeArrayGetLBound                                           @ 00418890  body=6, c=2/0
+//   SafeArrayGetUBound                                           @ 00418898  body=6, c=2/0
+//   SafeArrayPtrOfIndex                                          @ 004188a0  body=6, c=2/0
+//   SaveDC                                                       @ 004086d4  body=6, c=5/0
+//   ScreenToClient                                               @ 00408d14  body=6, c=1/0
+//   ScrollWindow                                                 @ 00408d1c  body=6, c=3/0
+//   ScrollWindowEx                                               @ 00408d24  body=6, c=1/0
+//   SelectClipRgn                                                @ 004086dc  body=6, c=1/0
+//   SelectObject                                                 @ 004086e4  body=6, c=26/0
+//   SelectPalette                                                @ 004086ec  body=6, c=10/0
+//   SendMessageA                                                 @ 00408d2c  body=6, c=139/0
+//   SendMessageA                                                 @ 00408d2c  body=6, c=139/0
+//   SendMessageW                                                 @ 00408d3c  body=6, c=8/0
+//   SetActiveWindow                                              @ 00408d44  body=6, c=3/0
+//   SetBkColor                                                   @ 004086f4  body=6, c=11/0
+//   SetBkMode                                                    @ 004086fc  body=6, c=2/0
+//   SetBrushOrgEx                                                @ 00408704  body=6, c=0/0
+//   SetCapture                                                   @ 00408d4c  body=6, c=3/0
+//   SetCaretPos                                                  @ 00408d54  body=6, c=1/0
+//   SetClassLongA                                                @ 00408d5c  body=6, c=1/0
+//   SetClipboardData                                             @ 00408d64  body=6, c=4/0
+//   SetConsoleCursorPosition                                     @ 004083dc  body=6, c=1/0
+//   SetCursor                                                    @ 00408d6c  body=6, c=5/0
+//   SetCursorPos                                                 @ 00408d74  body=6, c=1/0
+//   SetDIBColorTable                                             @ 0040870c  body=6, c=2/0
+//   SetEndOfFile                                                 @ 00401328  body=6, c=1/0
+//   SetEndOfFile                                                 @ 00401328  body=6, c=1/0
+//   SetEnhMetaFileBits                                           @ 00408714  body=6, c=1/0
+//   SetErrorMode                                                 @ 004083f4  body=6, c=2/0
+//   SetEvent                                                     @ 004083fc  body=6, c=5/0
+//   SetFilePointer                                               @ 00401330  body=6, c=1/0
+//   SetFilePointer                                               @ 00401330  body=6, c=1/0
+//   SetFocus                                                     @ 00408d7c  body=6, c=8/0
+//   SetForegroundWindow                                          @ 00408d84  body=6, c=1/0
+//   SetKeyboardState                                             @ 00408d8c  body=6, c=2/0
+//   SetLastError                                                 @ 0040840c  body=6, c=2/0
+//   SetMapMode                                                   @ 0040871c  body=6, c=1/0
+//   SetMenu                                                      @ 00408d94  body=6, c=1/0
+//   SetMenuItemInfoA                                             @ 00408d9c  body=6, c=1/0
+//   SetMenuItemInfoW                                             @ 00408da4  body=6, c=1/0
+//   SetParent                                                    @ 00408dac  body=6, c=1/0
+//   SetPixel                                                     @ 00408724  body=6, c=1/0
+//   SetPixelFormat                                               @ 0040872c  body=6, c=0/0
+//   SetPropA                                                     @ 00408db4  body=6, c=2/0
+//   SetROP2                                                      @ 00408734  body=6, c=1/0
+//   SetRect                                                      @ 00408dbc  body=6, c=2/0
+//   SetScrollInfo                                                @ 00408dc4  body=6, c=1/0
+//   SetScrollPos                                                 @ 00408dcc  body=6, c=1/0
+//   SetScrollRange                                               @ 00408dd4  body=6, c=2/0
+//   SetStretchBltMode                                            @ 0040873c  body=6, c=0/0
+//   SetTextCharacterExtra                                        @ 0040874c  body=6, c=0/0
+//   SetTextColor                                                 @ 00408744  body=6, c=9/0
+//   SetThreadLocale                                              @ 00408414  body=6, c=1/0
+//   SetThreadPriority                                            @ 0040841c  body=6, c=1/0
+//   SetTimer                                                     @ 00408ddc  body=6, c=3/0
+//   SetViewportExtEx                                             @ 00408754  body=6, c=1/0
+//   SetViewportOrgEx                                             @ 0040875c  body=6, c=1/0
+//   SetWinMetaFileBits                                           @ 00408764  body=6, c=1/0
+//   SetWindowExtEx                                               @ 0040876c  body=6, c=1/0
+//   SetWindowLongA                                               @ 00408de4  body=6, c=17/0
+//   SetWindowLongA                                               @ 00408de4  body=6, c=17/0
+//   SetWindowLongW                                               @ 00408df4  body=6, c=4/0
+//   SetWindowOrgEx                                               @ 00408774  body=6, c=4/0
+//   SetWindowPlacement                                           @ 00408dfc  body=6, c=1/0
+//   SetWindowPos                                                 @ 00408e04  body=6, c=21/0
+//   SetWindowRgn                                                 @ 00408e34  body=6, c=1/0
+//   SetWindowTextA                                               @ 00408e0c  body=6, c=2/0
+//   SetWindowTextA                                               @ 00408e0c  body=6, c=2/0
+//   SetWindowTextW                                               @ 00408e1c  body=6, c=1/0
+//   SetWindowsHookExA                                            @ 00408e24  body=6, c=4/0
+//   SetWindowsHookExW                                            @ 00408e2c  body=6, c=1/0
+//   ShellExecuteA                                                @ 0043dc3c  body=6, c=2/0
+//   ShowCaret                                                    @ 00408e3c  body=6, c=1/0
+//   ShowCursor                                                   @ 00408e44  body=6, c=3/0
+//   ShowOwnedPopups                                              @ 00408e4c  body=6, c=1/0
+//   ShowScrollBar                                                @ 00408e54  body=6, c=1/0
+//   ShowWindow                                                   @ 00408e5c  body=6, c=7/0
+//   SizeofResource                                               @ 00408424  body=6, c=1/0
+//   StretchBlt                                                   @ 0040877c  body=6, c=4/0
+//   StringFromCLSID                                              @ 00421b90  body=6, c=1/0
+//   SuspendThread                                                @ 00408434  body=6, c=1/0
+//   SwapBuffers                                                  @ 00408784  body=6, c=0/0
+//   SysAllocStringLen                                            @ 00401418  body=6, c=3/0
+//   SysFreeString                                                @ 00401428  body=6, c=4/0
+//   SysFreeString                                                @ 00401428  body=6, c=4/0
+//   SysReAllocStringLen                                          @ 00401420  body=6, c=1/0
+//   SystemParametersInfoA                                        @ 00408e64  body=6, c=8/0
+//   TextOutA                                                     @ 0040878c  body=6, c=1/0
+//   TlsGetValue                                                  @ 00407ce4  body=6, c=1/0
+//   TlsSetValue                                                  @ 00407cec  body=6, c=1/0
+//   ToAscii                                                      @ 00408e6c  body=6, c=1/0
+//   TrackPopupMenu                                               @ 00408e74  body=6, c=0/0
+//   TranslateMDISysAccel                                         @ 00408e7c  body=6, c=1/0
+//   TranslateMessage                                             @ 00408e84  body=6, c=2/0
+//   UnhandledExceptionFilter                                     @ 00401338  body=6, c=2/0
+//   UnhookWindowsHookEx                                          @ 00408e8c  body=6, c=5/0
+//   UnionRect                                                    @ 00408e94  body=6, c=4/0
+//   UnrealizeObject                                              @ 00408794  body=6, c=1/0
+//   UnregisterClassA                                             @ 00408e9c  body=6, c=2/0
+//   UnregisterClassW                                             @ 00408ea4  body=6, c=1/0
+//   UnregisterHotKey                                             @ 00408eac  body=6, c=1/0
+//   UpdateWindow                                                 @ 00408eb4  body=6, c=1/0
+//   ValidateRect                                                 @ 00408ebc  body=6, c=1/0
+//   VariantChangeType                                            @ 0041843c  body=6, c=0/0
+//   VariantClear                                                 @ 00418424  body=6, c=2/0
+//   VariantCopy                                                  @ 0041842c  body=6, c=2/0
+//   VariantCopyInd                                               @ 00418434  body=6, c=1/0
+//   VariantInit                                                  @ 0041841c  body=6, c=34/0
+//   VerQueryValueA                                               @ 004084a4  body=6, c=2/0
+//   VirtualAlloc                                                 @ 00401494  body=6, c=3/0
+//   VirtualAlloc                                                 @ 00401494  body=6, c=3/0
+//   VirtualFree                                                  @ 0040149c  body=6, c=5/0
+//   VirtualFree                                                  @ 0040149c  body=6, c=5/0
+//   VirtualProtect                                               @ 0040844c  body=6, c=3/0
+//   VirtualProtect                                               @ 0040844c  body=6, c=3/0
+//   VirtualQuery                                                 @ 00401410  body=6, c=1/0
+//   VirtualQuery                                                 @ 00401410  body=6, c=1/0
+//   VkKeyScanA                                                   @ 00408ec4  body=6, c=1/0
+//   VkKeyScanW                                                   @ 00408ecc  body=6, c=1/0
+//   WSAAsyncGetHostByName                                        @ 005a2ff8  body=6, c=1/0
+//   WSAAsyncGetServByName                                        @ 005a3000  body=6, c=1/0
+//   WSAAsyncSelect                                               @ 005a2ff0  body=6, c=1/0
+//   WSACancelAsyncRequest                                        @ 005a3008  body=6, c=1/0
+//   WSACleanup                                                   @ 005a3020  body=6, c=1/0
+//   WSAGetLastError                                              @ 005a3010  body=6, c=4/0
+//   WSAStartup                                                   @ 005a3018  body=6, c=1/0
+//   WaitForSingleObject                                          @ 00408464  body=6, c=7/0
+//   WaitMessage                                                  @ 00408ed4  body=6, c=1/0
+//   WideCharToMultiByte                                          @ 00401408  body=6, c=1/0
+//   WideCharToMultiByte                                          @ 00401408  body=6, c=1/0
+//   WinHelpA                                                     @ 00408edc  body=6, c=5/0
+//   WindowFromDC                                                 @ 00408ee4  body=6, c=0/0
+//   WindowFromPoint                                              @ 00408eec  body=6, c=3/0
+//   WriteFile                                                    @ 00401340  body=6, c=1/0
+//   WriteFile                                                    @ 00401340  body=6, c=1/0
+//   accept                                                       @ 005a2f48  body=6, c=1/0
+//   bind                                                         @ 005a2f50  body=6, c=1/0
+//   closesocket                                                  @ 005a2f58  body=6, c=1/0
+//   connect                                                      @ 005a2f60  body=6, c=1/0
+//   entry                                                        @ 0096c310  body=5, c=0/0
+//   gethostbyname                                                @ 005a2fd8  body=6, c=1/0
+//   gethostname                                                  @ 005a2fe8  body=6, c=0/0
+//   getpeername                                                  @ 005a2f68  body=6, c=1/0
+//   getservbyname                                                @ 005a2fe0  body=6, c=1/0
+//   getsockname                                                  @ 005a2f70  body=6, c=1/0
+//   getsockopt                                                   @ 005a2f78  body=6, c=1/0
+//   glAlphaFunc                                                  @ 004afc64  body=6, c=1/0
+//   glBegin                                                      @ 004afc6c  body=6, c=72/0
+//   glBindTexture                                                @ 004afb0c  body=6, c=8/0
+//   glBitmap                                                     @ 004afc74  body=6, c=1/0
+//   glBlendFunc                                                  @ 004afb14  body=6, c=1/0
+//   glCallList                                                   @ 004afc7c  body=6, c=24/0
+//   glClear                                                      @ 004afb1c  body=6, c=6/0
+//   glClearColor                                                 @ 004afb24  body=6, c=4/0
+//   glClipPlane                                                  @ 004afc84  body=6, c=1/0
+//   glColor3f                                                    @ 004afc8c  body=6, c=2/0
+//   glColor3fv                                                   @ 004afc94  body=6, c=3/0
+//   glColor4f                                                    @ 004afc9c  body=6, c=11/0
+//   glColor4fv                                                   @ 004afca4  body=6, c=52/0
+//   glColorMask                                                  @ 004afb34  body=6, c=6/0
+//   glColorMaterial                                              @ 004afcac  body=6, c=1/0
+//   glColorPointer                                               @ 004afcb4  body=6, c=2/0
+//   glCopyTexImage2D                                             @ 004afb3c  body=6, c=1/0
+//   glCopyTexSubImage2D                                          @ 004afb44  body=6, c=3/0
+//   glCullFace                                                   @ 004afb4c  body=6, c=1/0
+//   glDeleteLists                                                @ 004afcbc  body=6, c=2/0
+//   glDeleteTextures                                             @ 004afb54  body=6, c=0/0
+//   glDepthFunc                                                  @ 004afb5c  body=6, c=1/0
+//   glDepthMask                                                  @ 004afb64  body=6, c=1/0
+//   glDisable                                                    @ 004afb6c  body=6, c=20/0
+//   glDisableClientState                                         @ 004afcc4  body=6, c=22/0
+//   glDrawArrays                                                 @ 004afb74  body=6, c=16/0
+//   glDrawBuffer                                                 @ 004afb7c  body=6, c=1/0
+//   glDrawElements                                               @ 004afb84  body=6, c=13/0
+//   glEnable                                                     @ 004afb8c  body=6, c=19/0
+//   glEnableClientState                                          @ 004afccc  body=6, c=19/0
+//   glEnd                                                        @ 004afcd4  body=6, c=72/0
+//   glEndList                                                    @ 004afcdc  body=6, c=19/0
+//   glEvalCoord1f                                                @ 004afce4  body=6, c=0/0
+//   glFinish                                                     @ 004afb94  body=6, c=1/0
+//   glFogf                                                       @ 004afcec  body=6, c=3/0
+//   glFogfv                                                      @ 004afcf4  body=6, c=2/0
+//   glFogi                                                       @ 004afcfc  body=6, c=2/0
+//   glFrontFace                                                  @ 004afb9c  body=6, c=4/0
+//   glFrustum                                                    @ 004afd04  body=6, c=4/0
+//   glGenLists                                                   @ 004afd0c  body=6, c=2/0
+//   glGenTextures                                                @ 004afba4  body=6, c=0/0
+//   glGetBooleanv                                                @ 004afbac  body=6, c=2/0
+//   glGetClipPlane                                               @ 004afd14  body=6, c=1/0
+//   glGetError                                                   @ 004afbb4  body=6, c=7/0
+//   glGetFloatv                                                  @ 004afbbc  body=6, c=31/0
+//   glGetIntegerv                                                @ 004afbc4  body=6, c=13/0
+//   glGetString                                                  @ 004afbcc  body=6, c=6/0
+//   glGetTexLevelParameteriv                                     @ 004afbd4  body=6, c=1/0
+//   glHint                                                       @ 004afbdc  body=6, c=6/0
+//   glInterleavedArrays                                          @ 004afd1c  body=6, c=0/0
+//   glIsEnabled                                                  @ 004afbe4  body=6, c=1/0
+//   glLightModelfv                                               @ 004afd24  body=6, c=2/0
+//   glLightModeli                                                @ 004afd2c  body=6, c=1/0
+//   glLightf                                                     @ 004afd34  body=6, c=1/0
+//   glLightfv                                                    @ 004afd3c  body=6, c=1/0
+//   glLineStipple                                                @ 004afd44  body=6, c=2/0
+//   glLineWidth                                                  @ 004afbec  body=6, c=1/0
+//   glLoadIdentity                                               @ 004afd4c  body=6, c=23/0
+//   glLoadMatrixf                                                @ 004afd54  body=6, c=24/0
+//   glLogicOp                                                    @ 004afbf4  body=6, c=1/0
+//   glMap1f                                                      @ 004afd5c  body=6, c=0/0
+//   glMaterialfv                                                 @ 004afd64  body=6, c=8/0
+//   glMateriali                                                  @ 004afd6c  body=6, c=4/0
+//   glMatrixMode                                                 @ 004afd74  body=6, c=43/0
+//   glMultMatrixf                                                @ 004afd7c  body=6, c=28/0
+//   glNewList                                                    @ 004afd84  body=6, c=19/0
+//   glNormal3f                                                   @ 004afd8c  body=6, c=1/0
+//   glNormal3fv                                                  @ 004afd94  body=6, c=33/0
+//   glNormalPointer                                              @ 004afd9c  body=6, c=15/0
+//   glOrtho                                                      @ 004afda4  body=6, c=6/0
+//   glPixelStorei                                                @ 004afbfc  body=6, c=1/0
+//   glPixelTransferf                                             @ 004afdac  body=6, c=1/0
+//   glPointSize                                                  @ 004afc04  body=6, c=1/0
+//   glPolygonMode                                                @ 004afc0c  body=6, c=2/0
+//   glPolygonOffset                                              @ 004afc14  body=6, c=1/0
+//   glPopAttrib                                                  @ 004afdb4  body=6, c=1/0
+//   glPopMatrix                                                  @ 004afdbc  body=6, c=43/0
+//   glPushAttrib                                                 @ 004afdc4  body=6, c=1/0
+//   glPushMatrix                                                 @ 004afdcc  body=6, c=46/0
+//   glRasterPos2f                                                @ 004afdd4  body=6, c=1/0
+//   glReadBuffer                                                 @ 004afc1c  body=6, c=1/0
+//   glReadPixels                                                 @ 004afc24  body=6, c=5/0
+//   glRotated                                                    @ 004afddc  body=6, c=0/0
+//   glRotatef                                                    @ 004afde4  body=6, c=2/0
+//   glScalef                                                     @ 004afdec  body=6, c=13/0
+//   glScissor                                                    @ 004afc2c  body=6, c=1/0
+//   glShadeModel                                                 @ 004afdf4  body=6, c=1/0
+//   glTexCoord2f                                                 @ 004afdfc  body=6, c=14/0
+//   glTexCoord2fv                                                @ 004afe04  body=6, c=5/0
+//   glTexCoord3f                                                 @ 004afe0c  body=6, c=0/0
+//   glTexCoord3fv                                                @ 004afe14  body=6, c=1/0
+//   glTexCoord4f                                                 @ 004afe1c  body=6, c=0/0
+//   glTexCoord4fv                                                @ 004afe24  body=6, c=0/0
+//   glTexCoordPointer                                            @ 004afe2c  body=6, c=13/0
+//   glTexEnvf                                                    @ 004afe34  body=6, c=1/0
+//   glTexEnvfv                                                   @ 004afe3c  body=6, c=2/0
+//   glTexEnvi                                                    @ 004afe44  body=6, c=6/0
+//   glTexGenf                                                    @ 004afe4c  body=6, c=1/0
+//   glTexGenfv                                                   @ 004afe54  body=6, c=3/0
+//   glTexGeni                                                    @ 004afe5c  body=6, c=5/0
+//   glTexGeniv                                                   @ 004afe64  body=6, c=2/0
+//   glTexImage2D                                                 @ 004afc34  body=6, c=18/0
+//   glTexParameterf                                              @ 004afc3c  body=6, c=4/0
+//   glTexParameterfv                                             @ 004afc44  body=6, c=1/0
+//   glTexParameteri                                              @ 004afc4c  body=6, c=14/0
+//   glTexSubImage2D                                              @ 004afc54  body=6, c=1/0
+//   glTranslated                                                 @ 004afe6c  body=6, c=0/0
+//   glTranslatef                                                 @ 004afe74  body=6, c=18/0
+//   glVertex2f                                                   @ 004afe7c  body=6, c=18/0
+//   glVertex2fv                                                  @ 004afe84  body=6, c=1/0
+//   glVertex3f                                                   @ 004afe94  body=6, c=22/0
+//   glVertex3fv                                                  @ 004afe9c  body=6, c=35/0
+//   glVertex4f                                                   @ 004afea4  body=6, c=5/0
+//   glVertex4fv                                                  @ 004afeac  body=6, c=4/0
+//   glVertexPointer                                              @ 004afeb4  body=6, c=17/0
+//   glViewport                                                   @ 004afc5c  body=6, c=13/0
+//   gluBeginCurve                                                @ 004aff1c  body=6, c=0/0
+//   gluBuild2DMipmaps                                            @ 004aff04  body=6, c=3/0
+//   gluDeleteNurbsRenderer                                       @ 004aff14  body=6, c=0/0
+//   gluEndCurve                                                  @ 004aff24  body=6, c=0/0
+//   gluErrorString                                               @ 004afebc  body=6, c=1/0
+//   gluGetString                                                 @ 004afec4  body=6, c=1/0
+//   gluLookAt                                                    @ 004afee4  body=6, c=3/0
+//   gluNewNurbsRenderer                                          @ 004aff0c  body=6, c=0/0
+//   gluNurbsCurve                                                @ 004aff2c  body=6, c=0/0
+//   gluNurbsProperty                                             @ 004aff34  body=6, c=0/0
+//   gluOrtho2D                                                   @ 004afecc  body=6, c=5/0
+//   gluPickMatrix                                                @ 004afedc  body=6, c=1/0
+//   gluProject                                                   @ 004afeec  body=6, c=3/0
+//   gluScaleImage                                                @ 004afefc  body=6, c=1/0
+//   gluUnProject                                                 @ 004afef4  body=6, c=1/0
+//   htons                                                        @ 005a2f80  body=6, c=2/0
+//   inet_addr                                                    @ 005a2f88  body=6, c=3/0
+//   inet_ntoa                                                    @ 005a2f90  body=6, c=2/0
+//   ioctlsocket                                                  @ 005a2f98  body=6, c=2/0
+//   keybd_event                                                  @ 00408ef4  body=6, c=2/0
+//   listen                                                       @ 005a2fa0  body=6, c=1/0
+//   lstrcmpA                                                     @ 00408484  body=6, c=0/0
+//   lstrcpyA                                                     @ 0040848c  body=6, c=0/0
+//   lstrcpynA                                                    @ 004013d8  body=6, c=2/0
+//   lstrlenA                                                     @ 004013e0  body=6, c=2/0
+//   mmioStringToFOURCCA                                          @ 00512960  body=6, c=0/0
+//   mouse_event                                                  @ 00408efc  body=6, c=3/0
+//   ntohs                                                        @ 005a2fa8  body=6, c=1/0
+//   recv                                                         @ 005a2fb0  body=6, c=1/0
+//   select                                                       @ 005a2fb8  body=6, c=0/0
+//   send                                                         @ 005a2fc0  body=6, c=2/0
+//   setsockopt                                                   @ 005a2fc8  body=6, c=2/0
+//   socket                                                       @ 005a2fd0  body=6, c=2/0
+//   thunk_FUN_00403064                                           @ 004044b0  body=7, c=6/1
+//   thunk_FUN_00403490                                           @ 00422b84  body=5, c=0/0
+//   thunk_FUN_00403490                                           @ 00422b84  body=5, c=0/0
+//   thunk_FUN_004040c4                                           @ 004040bc  body=5, c=2/0
+//   thunk_FUN_004047b0                                           @ 004047ac  body=2, c=33/0
+//   thunk_FUN_004058cc                                           @ 00405910  body=5, c=3/0
+//   thunk_FUN_004058cc                                           @ 00405910  body=5, c=3/0
+//   thunk_FUN_00405b84                                           @ 00405ba8  body=5, c=4/0
+//   thunk_FUN_00406270                                           @ 00406b94  body=5, c=1/0
+//   thunk_FUN_0047af3d                                           @ 0047af38  body=2, c=2/0
+//   thunk_FUN_004839c0                                           @ 004839bc  body=2, c=11/0
+//   thunk_FUN_00484a1e                                           @ 00484a18  body=2, c=1/0
+//   thunk_FUN_0048ee05                                           @ 0048ee00  body=2, c=2/0
+//   thunk_FUN_0052f280                                           @ 0052f26c  body=2, c=1/0
+//   thunk_FUN_008d3f0d                                           @ 008d3f08  body=2, c=1/0
+//   thunk_FUN_008d3f59                                           @ 008d3f4c  body=2, c=1/0
+//   waveOutClose                                                 @ 00512970  body=6, c=0/0
+//   waveOutOpen                                                  @ 00512978  body=6, c=1/0
+//   waveOutPrepareHeader                                         @ 00512980  body=6, c=1/0
+//   waveOutWrite                                                 @ 00512988  body=6, c=1/0
+//   wglCreateContext                                             @ 004aff44  body=6, c=2/0
+//   wglDeleteContext                                             @ 004aff4c  body=6, c=0/0
+//   wglGetCurrentDC                                              @ 004aff54  body=6, c=1/0
+//   wglGetProcAddress                                            @ 004aff3c  body=6, c=1/0
+//   wglMakeCurrent                                               @ 004aff5c  body=6, c=1/0
+//   wglShareLists                                                @ 004aff64  body=6, c=1/0
+//   wglUseFontBitmapsA                                           @ 004aff7c  body=6, c=1/0
+//   wglUseFontBitmapsW                                           @ 004aff6c  body=6, c=1/0
+//   wglUseFontOutlinesA                                          @ 004aff84  body=6, c=1/0
+//   wglUseFontOutlinesW                                          @ 004aff74  body=6, c=1/0
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      0040879c
-// name:      ActivateKeyboardLayout
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_00490aa8, FUN_00490b94
-// callees (0): (none)
-// ====================================================================== //
+// --- ActivateKeyboardLayout  @0040879c  body=6  c=2/0 ---
+//   callers: FUN_00490aa8, FUN_00490b94
 
 
 HKL __stdcall ActivateKeyboardLayout(HKL hkl,UINT Flags)
@@ -781,14 +775,8 @@ HKL __stdcall ActivateKeyboardLayout(HKL hkl,UINT Flags)
 }
 
 
-// ====================================================================== //
-// addr:      004084ac
-// name:      AddFontResourceA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_005a5788
-// callees (0): (none)
-// ====================================================================== //
+// --- AddFontResourceA  @004084ac  body=6  c=1/0 ---
+//   callers: FUN_005a5788
 
 
 int __stdcall AddFontResourceA(LPCSTR param_1)
@@ -803,14 +791,7 @@ int __stdcall AddFontResourceA(LPCSTR param_1)
 }
 
 
-// ====================================================================== //
-// addr:      004087a4
-// name:      AdjustWindowRectEx
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- AdjustWindowRectEx  @004087a4  body=6  c=0/0 ---
 
 
 BOOL __stdcall AdjustWindowRectEx(LPRECT lpRect,DWORD dwStyle,BOOL bMenu,DWORD dwExStyle)
@@ -825,14 +806,8 @@ BOOL __stdcall AdjustWindowRectEx(LPRECT lpRect,DWORD dwStyle,BOOL bMenu,DWORD d
 }
 
 
-// ====================================================================== //
-// addr:      004087b4
-// name:      BeginPaint
-// signature: (none)
-// body_size: 6
-// callers (3): FUN_0047ba34, FUN_0048ffd8, FUN_004904b4
-// callees (0): (none)
-// ====================================================================== //
+// --- BeginPaint  @004087b4  body=6  c=3/0 ---
+//   callers: FUN_0047ba34, FUN_0048ffd8, FUN_004904b4
 
 
 HDC __stdcall BeginPaint(HWND hWnd,LPPAINTSTRUCT lpPaint)
@@ -847,14 +822,8 @@ HDC __stdcall BeginPaint(HWND hWnd,LPPAINTSTRUCT lpPaint)
 }
 
 
-// ====================================================================== //
-// addr:      004084b4
-// name:      BitBlt
-// signature: (none)
-// body_size: 6
-// callers (5): FUN_0043675c, FUN_00436e24, FUN_00447568, FUN_0047eadc, FUN_004904b4
-// callees (0): (none)
-// ====================================================================== //
+// --- BitBlt  @004084b4  body=6  c=5/0 ---
+//   callers: FUN_0043675c, FUN_00436e24, FUN_00447568, FUN_0047eadc, FUN_004904b4
 
 
 BOOL __stdcall BitBlt(HDC hdc,int x,int y,int cx,int cy,HDC hdcSrc,int x1,int y1,DWORD rop)
@@ -869,14 +838,7 @@ BOOL __stdcall BitBlt(HDC hdc,int x,int y,int cx,int cy,HDC hdcSrc,int x1,int y1
 }
 
 
-// ====================================================================== //
-// addr:      004087bc
-// name:      BringWindowToTop
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- BringWindowToTop  @004087bc  body=6  c=0/0 ---
 
 
 BOOL __stdcall BringWindowToTop(HWND hWnd)
@@ -891,14 +853,8 @@ BOOL __stdcall BringWindowToTop(HWND hWnd)
 }
 
 
-// ====================================================================== //
-// addr:      00421ba0
-// name:      CLSIDFromProgID
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_006066c8
-// callees (0): (none)
-// ====================================================================== //
+// --- CLSIDFromProgID  @00421ba0  body=6  c=1/0 ---
+//   callers: FUN_006066c8
 
 
 HRESULT __stdcall CLSIDFromProgID(LPCOLESTR lpszProgID,LPCLSID lpclsid)
@@ -913,14 +869,8 @@ HRESULT __stdcall CLSIDFromProgID(LPCOLESTR lpszProgID,LPCLSID lpclsid)
 }
 
 
-// ====================================================================== //
-// addr:      004087c4
-// name:      CallNextHookEx
-// signature: (none)
-// body_size: 6
-// callers (4): FUN_0045e434, FUN_0045e77c, FUN_0047b008, FUN_008e0a88
-// callees (0): (none)
-// ====================================================================== //
+// --- CallNextHookEx  @004087c4  body=6  c=4/0 ---
+//   callers: FUN_0045e434, FUN_0045e77c, FUN_0047b008, FUN_008e0a88
 
 
 LRESULT __stdcall CallNextHookEx(HHOOK hhk,int nCode,WPARAM wParam,LPARAM lParam)
@@ -935,14 +885,8 @@ LRESULT __stdcall CallNextHookEx(HHOOK hhk,int nCode,WPARAM wParam,LPARAM lParam
 }
 
 
-// ====================================================================== //
-// addr:      006079b8
-// name:      CallNtPowerInformation
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00607a04
-// callees (0): (none)
-// ====================================================================== //
+// --- CallNtPowerInformation  @006079b8  body=6  c=1/0 ---
+//   callers: FUN_00607a04
 
 
 void CallNtPowerInformation(void)
@@ -955,14 +899,8 @@ void CallNtPowerInformation(void)
 }
 
 
-// ====================================================================== //
-// addr:      004087cc
-// name:      CallWindowProcA
-// signature: (none)
-// body_size: 6
-// callers (7): FUN_0043ea14, FUN_0043eb20, FUN_0043ecec, FUN_0043f888, FUN_00469ffc, FUN_004761b4, FUN_0048fe9c
-// callees (0): (none)
-// ====================================================================== //
+// --- CallWindowProcA  @004087cc  body=6  c=7/0 ---
+//   callers: FUN_0043ea14, FUN_0043eb20, FUN_0043ecec, FUN_0043f888, FUN_00469ffc, FUN_004761b4, FUN_0048fe9c
 
 
 LRESULT __stdcall
@@ -978,14 +916,8 @@ CallWindowProcA(WNDPROC lpPrevWndFunc,HWND hWnd,UINT Msg,WPARAM wParam,LPARAM lP
 }
 
 
-// ====================================================================== //
-// addr:      004087cc
-// name:      CallWindowProcA
-// signature: (none)
-// body_size: 6
-// callers (7): FUN_0043ea14, FUN_0043eb20, FUN_0043ecec, FUN_0043f888, FUN_00469ffc, FUN_004761b4, FUN_0048fe9c
-// callees (0): (none)
-// ====================================================================== //
+// --- CallWindowProcA  @004087cc  body=6  c=7/0 ---
+//   callers: FUN_0043ea14, FUN_0043eb20, FUN_0043ecec, FUN_0043f888, FUN_00469ffc, FUN_004761b4, FUN_0048fe9c
 
 
 LRESULT __stdcall
@@ -1001,14 +933,8 @@ CallWindowProcA(WNDPROC lpPrevWndFunc,HWND hWnd,UINT Msg,WPARAM wParam,LPARAM lP
 }
 
 
-// ====================================================================== //
-// addr:      004087dc
-// name:      CallWindowProcW
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_008dd670
-// callees (0): (none)
-// ====================================================================== //
+// --- CallWindowProcW  @004087dc  body=6  c=1/0 ---
+//   callers: FUN_008dd670
 
 
 LRESULT __stdcall
@@ -1024,14 +950,8 @@ CallWindowProcW(WNDPROC lpPrevWndFunc,HWND hWnd,UINT Msg,WPARAM wParam,LPARAM lP
 }
 
 
-// ====================================================================== //
-// addr:      004087e4
-// name:      ChangeDisplaySettingsA
-// signature: (none)
-// body_size: 6
-// callers (3): FUN_0057a5a4, FUN_0057a890, FUN_0057a958
-// callees (0): (none)
-// ====================================================================== //
+// --- ChangeDisplaySettingsA  @004087e4  body=6  c=3/0 ---
+//   callers: FUN_0057a5a4, FUN_0057a890, FUN_0057a958
 
 
 LONG __stdcall ChangeDisplaySettingsA(DEVMODEA *lpDevMode,DWORD dwFlags)
@@ -1046,14 +966,8 @@ LONG __stdcall ChangeDisplaySettingsA(DEVMODEA *lpDevMode,DWORD dwFlags)
 }
 
 
-// ====================================================================== //
-// addr:      004087ac
-// name:      CharLowerA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0047b1e4
-// callees (0): (none)
-// ====================================================================== //
+// --- CharLowerA  @004087ac  body=6  c=1/0 ---
+//   callers: FUN_0047b1e4
 
 
 LPSTR __stdcall CharLowerA(LPSTR lpsz)
@@ -1068,14 +982,8 @@ LPSTR __stdcall CharLowerA(LPSTR lpsz)
 }
 
 
-// ====================================================================== //
-// addr:      004087ac
-// name:      CharLowerA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0047b1e4
-// callees (0): (none)
-// ====================================================================== //
+// --- CharLowerA  @004087ac  body=6  c=1/0 ---
+//   callers: FUN_0047b1e4
 
 
 LPSTR __stdcall CharLowerA(LPSTR lpsz)
@@ -1090,14 +998,8 @@ LPSTR __stdcall CharLowerA(LPSTR lpsz)
 }
 
 
-// ====================================================================== //
-// addr:      004087f4
-// name:      CharLowerBuffA
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_0040be88, FUN_008c0698
-// callees (0): (none)
-// ====================================================================== //
+// --- CharLowerBuffA  @004087f4  body=6  c=2/0 ---
+//   callers: FUN_0040be88, FUN_008c0698
 
 
 DWORD __stdcall CharLowerBuffA(LPSTR lpsz,DWORD cchLength)
@@ -1112,14 +1014,8 @@ DWORD __stdcall CharLowerBuffA(LPSTR lpsz,DWORD cchLength)
 }
 
 
-// ====================================================================== //
-// addr:      00401348
-// name:      CharNextA
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_00403144, FUN_00406fac
-// callees (0): (none)
-// ====================================================================== //
+// --- CharNextA  @00401348  body=6  c=2/0 ---
+//   callers: FUN_00403144, FUN_00406fac
 
 
 LPSTR __stdcall CharNextA(LPCSTR lpsz)
@@ -1134,14 +1030,8 @@ LPSTR __stdcall CharNextA(LPCSTR lpsz)
 }
 
 
-// ====================================================================== //
-// addr:      00401348
-// name:      CharNextA
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_00403144, FUN_00406fac
-// callees (0): (none)
-// ====================================================================== //
+// --- CharNextA  @00401348  body=6  c=2/0 ---
+//   callers: FUN_00403144, FUN_00406fac
 
 
 LPSTR __stdcall CharNextA(LPCSTR lpsz)
@@ -1156,14 +1046,8 @@ LPSTR __stdcall CharNextA(LPCSTR lpsz)
 }
 
 
-// ====================================================================== //
-// addr:      00408804
-// name:      CharToOemA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00410ce8
-// callees (0): (none)
-// ====================================================================== //
+// --- CharToOemA  @00408804  body=6  c=1/0 ---
+//   callers: FUN_00410ce8
 
 
 BOOL __stdcall CharToOemA(LPCSTR pSrc,LPSTR pDst)
@@ -1178,14 +1062,7 @@ BOOL __stdcall CharToOemA(LPCSTR pSrc,LPSTR pDst)
 }
 
 
-// ====================================================================== //
-// addr:      0040880c
-// name:      CharUpperA
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- CharUpperA  @0040880c  body=6  c=0/0 ---
 
 
 LPSTR __stdcall CharUpperA(LPSTR lpsz)
@@ -1200,14 +1077,8 @@ LPSTR __stdcall CharUpperA(LPSTR lpsz)
 }
 
 
-// ====================================================================== //
-// addr:      00408814
-// name:      CharUpperBuffA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0040be54
-// callees (0): (none)
-// ====================================================================== //
+// --- CharUpperBuffA  @00408814  body=6  c=1/0 ---
+//   callers: FUN_0040be54
 
 
 DWORD __stdcall CharUpperBuffA(LPSTR lpsz,DWORD cchLength)
@@ -1222,14 +1093,8 @@ DWORD __stdcall CharUpperBuffA(LPSTR lpsz,DWORD cchLength)
 }
 
 
-// ====================================================================== //
-// addr:      00408814
-// name:      CharUpperBuffA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0040be54
-// callees (0): (none)
-// ====================================================================== //
+// --- CharUpperBuffA  @00408814  body=6  c=1/0 ---
+//   callers: FUN_0040be54
 
 
 DWORD __stdcall CharUpperBuffA(LPSTR lpsz,DWORD cchLength)
@@ -1244,14 +1109,8 @@ DWORD __stdcall CharUpperBuffA(LPSTR lpsz,DWORD cchLength)
 }
 
 
-// ====================================================================== //
-// addr:      00408824
-// name:      CharUpperBuffW
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0040bf64
-// callees (0): (none)
-// ====================================================================== //
+// --- CharUpperBuffW  @00408824  body=6  c=1/0 ---
+//   callers: FUN_0040bf64
 
 
 DWORD __stdcall CharUpperBuffW(LPWSTR lpsz,DWORD cchLength)
@@ -1266,14 +1125,8 @@ DWORD __stdcall CharUpperBuffW(LPWSTR lpsz,DWORD cchLength)
 }
 
 
-// ====================================================================== //
-// addr:      0040882c
-// name:      CheckMenuItem
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_004832d8
-// callees (0): (none)
-// ====================================================================== //
+// --- CheckMenuItem  @0040882c  body=6  c=1/0 ---
+//   callers: FUN_004832d8
 
 
 DWORD __stdcall CheckMenuItem(HMENU hMenu,UINT uIDCheckItem,UINT uCheck)
@@ -1288,14 +1141,7 @@ DWORD __stdcall CheckMenuItem(HMENU hMenu,UINT uIDCheckItem,UINT uCheck)
 }
 
 
-// ====================================================================== //
-// addr:      004084bc
-// name:      ChoosePixelFormat
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- ChoosePixelFormat  @004084bc  body=6  c=0/0 ---
 
 
 int __stdcall ChoosePixelFormat(HDC hdc,PIXELFORMATDESCRIPTOR *ppfd)
@@ -1310,14 +1156,8 @@ int __stdcall ChoosePixelFormat(HDC hdc,PIXELFORMATDESCRIPTOR *ppfd)
 }
 
 
-// ====================================================================== //
-// addr:      0040883c
-// name:      ClientToScreen
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_0047d894, FUN_00493c98
-// callees (0): (none)
-// ====================================================================== //
+// --- ClientToScreen  @0040883c  body=6  c=2/0 ---
+//   callers: FUN_0047d894, FUN_00493c98
 
 
 BOOL __stdcall ClientToScreen(HWND hWnd,LPPOINT lpPoint)
@@ -1332,14 +1172,8 @@ BOOL __stdcall ClientToScreen(HWND hWnd,LPPOINT lpPoint)
 }
 
 
-// ====================================================================== //
-// addr:      00408844
-// name:      ClipCursor
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_007179a4
-// callees (0): (none)
-// ====================================================================== //
+// --- ClipCursor  @00408844  body=6  c=1/0 ---
+//   callers: FUN_007179a4
 
 
 BOOL __stdcall ClipCursor(RECT *lpRect)
@@ -1354,14 +1188,8 @@ BOOL __stdcall ClipCursor(RECT *lpRect)
 }
 
 
-// ====================================================================== //
-// addr:      0040884c
-// name:      CloseClipboard
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0044615c
-// callees (0): (none)
-// ====================================================================== //
+// --- CloseClipboard  @0040884c  body=6  c=1/0 ---
+//   callers: FUN_0044615c
 
 
 BOOL __stdcall CloseClipboard(void)
@@ -1376,14 +1204,8 @@ BOOL __stdcall CloseClipboard(void)
 }
 
 
-// ====================================================================== //
-// addr:      004012e8
-// name:      CloseHandle
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_004035a4, FUN_004035d4
-// callees (0): (none)
-// ====================================================================== //
+// --- CloseHandle  @004012e8  body=6  c=2/0 ---
+//   callers: FUN_004035a4, FUN_004035d4
 
 
 BOOL __stdcall CloseHandle(HANDLE hObject)
@@ -1398,14 +1220,8 @@ BOOL __stdcall CloseHandle(HANDLE hObject)
 }
 
 
-// ====================================================================== //
-// addr:      004012e8
-// name:      CloseHandle
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_004035a4, FUN_004035d4
-// callees (0): (none)
-// ====================================================================== //
+// --- CloseHandle  @004012e8  body=6  c=2/0 ---
+//   callers: FUN_004035a4, FUN_004035d4
 
 
 BOOL __stdcall CloseHandle(HANDLE hObject)
@@ -1420,14 +1236,8 @@ BOOL __stdcall CloseHandle(HANDLE hObject)
 }
 
 
-// ====================================================================== //
-// addr:      00421b88
-// name:      CoCreateInstance
-// signature: (none)
-// body_size: 6
-// callers (3): FUN_00606750, FUN_006068ec, FUN_008d1f24
-// callees (0): (none)
-// ====================================================================== //
+// --- CoCreateInstance  @00421b88  body=6  c=3/0 ---
+//   callers: FUN_00606750, FUN_006068ec, FUN_008d1f24
 
 
 HRESULT __stdcall
@@ -1443,14 +1253,8 @@ CoCreateInstance(IID *rclsid,LPUNKNOWN pUnkOuter,DWORD dwClsContext,IID *riid,LP
 }
 
 
-// ====================================================================== //
-// addr:      00421b78
-// name:      CoInitialize
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_008d1f24, GetWin32VideoControllerInfo
-// callees (0): (none)
-// ====================================================================== //
+// --- CoInitialize  @00421b78  body=6  c=2/0 ---
+//   callers: FUN_008d1f24, GetWin32VideoControllerInfo
 
 
 HRESULT __stdcall CoInitialize(LPVOID pvReserved)
@@ -1465,14 +1269,7 @@ HRESULT __stdcall CoInitialize(LPVOID pvReserved)
 }
 
 
-// ====================================================================== //
-// addr:      00421ba8
-// name:      CoTaskMemAlloc
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- CoTaskMemAlloc  @00421ba8  body=6  c=0/0 ---
 
 
 LPVOID __stdcall CoTaskMemAlloc(SIZE_T cb)
@@ -1487,14 +1284,8 @@ LPVOID __stdcall CoTaskMemAlloc(SIZE_T cb)
 }
 
 
-// ====================================================================== //
-// addr:      00421bb0
-// name:      CoTaskMemFree
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_0060669c, FUN_00606724
-// callees (0): (none)
-// ====================================================================== //
+// --- CoTaskMemFree  @00421bb0  body=6  c=2/0 ---
+//   callers: FUN_0060669c, FUN_00606724
 
 
 void __stdcall CoTaskMemFree(LPVOID pv)
@@ -1507,14 +1298,8 @@ void __stdcall CoTaskMemFree(LPVOID pv)
 }
 
 
-// ====================================================================== //
-// addr:      00421b80
-// name:      CoUninitialize
-// signature: (none)
-// body_size: 6
-// callers (3): FUN_008d1f1c, FUN_008d1f24, GetWin32VideoControllerInfo
-// callees (0): (none)
-// ====================================================================== //
+// --- CoUninitialize  @00421b80  body=6  c=3/0 ---
+//   callers: FUN_008d1f1c, FUN_008d1f24, GetWin32VideoControllerInfo
 
 
 void __stdcall CoUninitialize(void)
@@ -1527,14 +1312,8 @@ void __stdcall CoUninitialize(void)
 }
 
 
-// ====================================================================== //
-// addr:      004084c4
-// name:      CombineRgn
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_0045c998, FUN_008d3700
-// callees (0): (none)
-// ====================================================================== //
+// --- CombineRgn  @004084c4  body=6  c=2/0 ---
+//   callers: FUN_0045c998, FUN_008d3700
 
 
 int __stdcall CombineRgn(HRGN hrgnDst,HRGN hrgnSrc1,HRGN hrgnSrc2,int iMode)
@@ -1549,14 +1328,8 @@ int __stdcall CombineRgn(HRGN hrgnDst,HRGN hrgnSrc1,HRGN hrgnSrc2,int iMode)
 }
 
 
-// ====================================================================== //
-// addr:      0040810c
-// name:      CompareStringA
-// signature: (none)
-// body_size: 6
-// callers (4): FUN_0040bebc, FUN_0040bef4, FUN_0040bf44, FUN_00411cd8
-// callees (0): (none)
-// ====================================================================== //
+// --- CompareStringA  @0040810c  body=6  c=4/0 ---
+//   callers: FUN_0040bebc, FUN_0040bef4, FUN_0040bf44, FUN_00411cd8
 
 
 int __stdcall
@@ -1573,14 +1346,8 @@ CompareStringA(LCID Locale,DWORD dwCmpFlags,PCNZCH lpString1,int cchCount1,PCNZC
 }
 
 
-// ====================================================================== //
-// addr:      0040810c
-// name:      CompareStringA
-// signature: (none)
-// body_size: 6
-// callers (4): FUN_0040bebc, FUN_0040bef4, FUN_0040bf44, FUN_00411cd8
-// callees (0): (none)
-// ====================================================================== //
+// --- CompareStringA  @0040810c  body=6  c=4/0 ---
+//   callers: FUN_0040bebc, FUN_0040bef4, FUN_0040bf44, FUN_00411cd8
 
 
 int __stdcall
@@ -1597,14 +1364,8 @@ CompareStringA(LCID Locale,DWORD dwCmpFlags,PCNZCH lpString1,int cchCount1,PCNZC
 }
 
 
-// ====================================================================== //
-// addr:      0040811c
-// name:      CompareStringW
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_0040c02c, FUN_0040c0b0
-// callees (0): (none)
-// ====================================================================== //
+// --- CompareStringW  @0040811c  body=6  c=2/0 ---
+//   callers: FUN_0040c02c, FUN_0040c0b0
 
 
 int __stdcall
@@ -1621,14 +1382,8 @@ CompareStringW(LCID Locale,DWORD dwCmpFlags,PCNZWCH lpString1,int cchCount1,PCNZ
 }
 
 
-// ====================================================================== //
-// addr:      004084cc
-// name:      CopyEnhMetaFileA
-// signature: (none)
-// body_size: 6
-// callers (3): FUN_00435e40, FUN_00436118, FUN_0043619c
-// callees (0): (none)
-// ====================================================================== //
+// --- CopyEnhMetaFileA  @004084cc  body=6  c=3/0 ---
+//   callers: FUN_00435e40, FUN_00436118, FUN_0043619c
 
 
 HENHMETAFILE __stdcall CopyEnhMetaFileA(HENHMETAFILE hEnh,LPCSTR lpFileName)
@@ -1643,14 +1398,8 @@ HENHMETAFILE __stdcall CopyEnhMetaFileA(HENHMETAFILE hEnh,LPCSTR lpFileName)
 }
 
 
-// ====================================================================== //
-// addr:      004084dc
-// name:      CreateBrushIndirect
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0043206c
-// callees (0): (none)
-// ====================================================================== //
+// --- CreateBrushIndirect  @004084dc  body=6  c=1/0 ---
+//   callers: FUN_0043206c
 
 
 HBRUSH __stdcall CreateBrushIndirect(LOGBRUSH *plbrush)
@@ -1665,14 +1414,8 @@ HBRUSH __stdcall CreateBrushIndirect(LOGBRUSH *plbrush)
 }
 
 
-// ====================================================================== //
-// addr:      00408854
-// name:      CreateCaret
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_008b53d8
-// callees (0): (none)
-// ====================================================================== //
+// --- CreateCaret  @00408854  body=6  c=1/0 ---
+//   callers: FUN_008b53d8
 
 
 BOOL __stdcall CreateCaret(HWND hWnd,HBITMAP hBitmap,int nWidth,int nHeight)
@@ -1687,14 +1430,8 @@ BOOL __stdcall CreateCaret(HWND hWnd,HBITMAP hBitmap,int nWidth,int nHeight)
 }
 
 
-// ====================================================================== //
-// addr:      004084e4
-// name:      CreateCompatibleBitmap
-// signature: (none)
-// body_size: 6
-// callers (6): FUN_0043305c, FUN_004331f0, FUN_0043675c, FUN_00437d74, FUN_0047e2b4, FUN_004904b4
-// callees (0): (none)
-// ====================================================================== //
+// --- CreateCompatibleBitmap  @004084e4  body=6  c=6/0 ---
+//   callers: FUN_0043305c, FUN_004331f0, FUN_0043675c, FUN_00437d74, FUN_0047e2b4, FUN_004904b4
 
 
 HBITMAP __stdcall CreateCompatibleBitmap(HDC hdc,int cx,int cy)
@@ -1709,14 +1446,8 @@ HBITMAP __stdcall CreateCompatibleBitmap(HDC hdc,int cx,int cy)
 }
 
 
-// ====================================================================== //
-// addr:      004084ec
-// name:      CreateCompatibleDC
-// signature: (none)
-// body_size: 6
-// callers (14): FUN_004322a8, FUN_0043305c, FUN_004331f0, FUN_0043373c, FUN_00433efc, FUN_0043649c, FUN_00436654, FUN_0043675c, ... +6 more
-// callees (0): (none)
-// ====================================================================== //
+// --- CreateCompatibleDC  @004084ec  body=6  c=14/0 ---
+//   callers: FUN_004322a8, FUN_0043305c, FUN_004331f0, FUN_0043373c, ... +10 more
 
 
 HDC __stdcall CreateCompatibleDC(HDC hdc)
@@ -1731,14 +1462,8 @@ HDC __stdcall CreateCompatibleDC(HDC hdc)
 }
 
 
-// ====================================================================== //
-// addr:      004084f4
-// name:      CreateDIBSection
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_0043675c, FUN_00437d74
-// callees (0): (none)
-// ====================================================================== //
+// --- CreateDIBSection  @004084f4  body=6  c=2/0 ---
+//   callers: FUN_0043675c, FUN_00437d74
 
 
 HBITMAP __stdcall
@@ -1754,14 +1479,8 @@ CreateDIBSection(HDC hdc,BITMAPINFO *lpbmi,UINT usage,void **ppvBits,HANDLE hSec
 }
 
 
-// ====================================================================== //
-// addr:      004084fc
-// name:      CreateDIBitmap
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_00433834, FUN_00437d74
-// callees (0): (none)
-// ====================================================================== //
+// --- CreateDIBitmap  @004084fc  body=6  c=2/0 ---
+//   callers: FUN_00433834, FUN_00437d74
 
 
 HBITMAP __stdcall
@@ -1778,14 +1497,8 @@ CreateDIBitmap(HDC hdc,BITMAPINFOHEADER *pbmih,DWORD flInit,void *pjBits,BITMAPI
 }
 
 
-// ====================================================================== //
-// addr:      00408124
-// name:      CreateDirectoryA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0040d674
-// callees (0): (none)
-// ====================================================================== //
+// --- CreateDirectoryA  @00408124  body=6  c=1/0 ---
+//   callers: FUN_0040d674
 
 
 BOOL __stdcall CreateDirectoryA(LPCSTR lpPathName,LPSECURITY_ATTRIBUTES lpSecurityAttributes)
@@ -1800,14 +1513,8 @@ BOOL __stdcall CreateDirectoryA(LPCSTR lpPathName,LPSECURITY_ATTRIBUTES lpSecuri
 }
 
 
-// ====================================================================== //
-// addr:      0040812c
-// name:      CreateEventA
-// signature: (none)
-// body_size: 6
-// callers (5): FUN_00412844, FUN_0042dbb8, FUN_0042e100, FUN_0043c584, FUN_0047b04c
-// callees (0): (none)
-// ====================================================================== //
+// --- CreateEventA  @0040812c  body=6  c=5/0 ---
+//   callers: FUN_00412844, FUN_0042dbb8, FUN_0042e100, FUN_0043c584, FUN_0047b04c
 
 
 HANDLE __stdcall
@@ -1824,14 +1531,8 @@ CreateEventA(LPSECURITY_ATTRIBUTES lpEventAttributes,BOOL bManualReset,BOOL bIni
 }
 
 
-// ====================================================================== //
-// addr:      004012f0
-// name:      CreateFileA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_004035d4
-// callees (0): (none)
-// ====================================================================== //
+// --- CreateFileA  @004012f0  body=6  c=1/0 ---
+//   callers: FUN_004035d4
 
 
 HANDLE __stdcall
@@ -1850,14 +1551,8 @@ CreateFileA(LPCSTR lpFileName,DWORD dwDesiredAccess,DWORD dwShareMode,
 }
 
 
-// ====================================================================== //
-// addr:      004012f0
-// name:      CreateFileA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_004035d4
-// callees (0): (none)
-// ====================================================================== //
+// --- CreateFileA  @004012f0  body=6  c=1/0 ---
+//   callers: FUN_004035d4
 
 
 HANDLE __stdcall
@@ -1876,14 +1571,8 @@ CreateFileA(LPCSTR lpFileName,DWORD dwDesiredAccess,DWORD dwShareMode,
 }
 
 
-// ====================================================================== //
-// addr:      004012f0
-// name:      CreateFileA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_004035d4
-// callees (0): (none)
-// ====================================================================== //
+// --- CreateFileA  @004012f0  body=6  c=1/0 ---
+//   callers: FUN_004035d4
 
 
 HANDLE __stdcall
@@ -1902,14 +1591,8 @@ CreateFileA(LPCSTR lpFileName,DWORD dwDesiredAccess,DWORD dwShareMode,
 }
 
 
-// ====================================================================== //
-// addr:      00408144
-// name:      CreateFileW
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_008d3bf0
-// callees (0): (none)
-// ====================================================================== //
+// --- CreateFileW  @00408144  body=6  c=1/0 ---
+//   callers: FUN_008d3bf0
 
 
 HANDLE __stdcall
@@ -1928,14 +1611,8 @@ CreateFileW(LPCWSTR lpFileName,DWORD dwDesiredAccess,DWORD dwShareMode,
 }
 
 
-// ====================================================================== //
-// addr:      00408504
-// name:      CreateFontIndirectA
-// signature: (none)
-// body_size: 6
-// callers (3): FUN_00431860, FUN_0044001c, FUN_0047a8ac
-// callees (0): (none)
-// ====================================================================== //
+// --- CreateFontIndirectA  @00408504  body=6  c=3/0 ---
+//   callers: FUN_00431860, FUN_0044001c, FUN_0047a8ac
 
 
 HFONT __stdcall CreateFontIndirectA(LOGFONTA *lplf)
@@ -1950,14 +1627,8 @@ HFONT __stdcall CreateFontIndirectA(LOGFONTA *lplf)
 }
 
 
-// ====================================================================== //
-// addr:      0040850c
-// name:      CreateHalftonePalette
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_00437a8c, FUN_004386f4
-// callees (0): (none)
-// ====================================================================== //
+// --- CreateHalftonePalette  @0040850c  body=6  c=2/0 ---
+//   callers: FUN_00437a8c, FUN_004386f4
 
 
 HPALETTE __stdcall CreateHalftonePalette(HDC hdc)
@@ -1972,14 +1643,7 @@ HPALETTE __stdcall CreateHalftonePalette(HDC hdc)
 }
 
 
-// ====================================================================== //
-// addr:      0040885c
-// name:      CreateIcon
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- CreateIcon  @0040885c  body=6  c=0/0 ---
 
 
 HICON __stdcall
@@ -1996,14 +1660,8 @@ CreateIcon(HINSTANCE hInstance,int nWidth,int nHeight,BYTE cPlanes,BYTE cBitsPix
 }
 
 
-// ====================================================================== //
-// addr:      00408864
-// name:      CreateIconIndirect
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_005a62f0
-// callees (0): (none)
-// ====================================================================== //
+// --- CreateIconIndirect  @00408864  body=6  c=1/0 ---
+//   callers: FUN_005a62f0
 
 
 HICON __stdcall CreateIconIndirect(PICONINFO piconinfo)
@@ -2018,14 +1676,8 @@ HICON __stdcall CreateIconIndirect(PICONINFO piconinfo)
 }
 
 
-// ====================================================================== //
-// addr:      0040886c
-// name:      CreateMenu
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00481954
-// callees (0): (none)
-// ====================================================================== //
+// --- CreateMenu  @0040886c  body=6  c=1/0 ---
+//   callers: FUN_00481954
 
 
 HMENU __stdcall CreateMenu(void)
@@ -2040,14 +1692,8 @@ HMENU __stdcall CreateMenu(void)
 }
 
 
-// ====================================================================== //
-// addr:      00408514
-// name:      CreatePalette
-// signature: (none)
-// body_size: 6
-// callers (4): FUN_0043373c, FUN_00436dc0, FUN_004d3a14, FUN_00577f24
-// callees (0): (none)
-// ====================================================================== //
+// --- CreatePalette  @00408514  body=6  c=4/0 ---
+//   callers: FUN_0043373c, FUN_00436dc0, FUN_004d3a14, FUN_00577f24
 
 
 HPALETTE __stdcall CreatePalette(LOGPALETTE *plpal)
@@ -2062,14 +1708,8 @@ HPALETTE __stdcall CreatePalette(LOGPALETTE *plpal)
 }
 
 
-// ====================================================================== //
-// addr:      0040851c
-// name:      CreatePenIndirect
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00431d60
-// callees (0): (none)
-// ====================================================================== //
+// --- CreatePenIndirect  @0040851c  body=6  c=1/0 ---
+//   callers: FUN_00431d60
 
 
 HPEN __stdcall CreatePenIndirect(LOGPEN *plpen)
@@ -2084,14 +1724,8 @@ HPEN __stdcall CreatePenIndirect(LOGPEN *plpen)
 }
 
 
-// ====================================================================== //
-// addr:      00408874
-// name:      CreatePopupMenu
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00481954
-// callees (0): (none)
-// ====================================================================== //
+// --- CreatePopupMenu  @00408874  body=6  c=1/0 ---
+//   callers: FUN_00481954
 
 
 HMENU __stdcall CreatePopupMenu(void)
@@ -2106,14 +1740,8 @@ HMENU __stdcall CreatePopupMenu(void)
 }
 
 
-// ====================================================================== //
-// addr:      00408524
-// name:      CreateRectRgn
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_0045c998, FUN_008d3700
-// callees (0): (none)
-// ====================================================================== //
+// --- CreateRectRgn  @00408524  body=6  c=2/0 ---
+//   callers: FUN_0045c998, FUN_008d3700
 
 
 HRGN __stdcall CreateRectRgn(int x1,int y1,int x2,int y2)
@@ -2128,14 +1756,8 @@ HRGN __stdcall CreateRectRgn(int x1,int y1,int x2,int y2)
 }
 
 
-// ====================================================================== //
-// addr:      0040852c
-// name:      CreateSolidBrush
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00490130
-// callees (0): (none)
-// ====================================================================== //
+// --- CreateSolidBrush  @0040852c  body=6  c=1/0 ---
+//   callers: FUN_00490130
 
 
 HBRUSH __stdcall CreateSolidBrush(COLORREF color)
@@ -2150,14 +1772,8 @@ HBRUSH __stdcall CreateSolidBrush(COLORREF color)
 }
 
 
-// ====================================================================== //
-// addr:      00401350
-// name:      CreateThread
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_004053b4
-// callees (0): (none)
-// ====================================================================== //
+// --- CreateThread  @00401350  body=6  c=1/0 ---
+//   callers: FUN_004053b4
 
 
 HANDLE __stdcall
@@ -2176,14 +1792,8 @@ CreateThread(LPSECURITY_ATTRIBUTES lpThreadAttributes,SIZE_T dwStackSize,
 }
 
 
-// ====================================================================== //
-// addr:      00401350
-// name:      CreateThread
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_004053b4
-// callees (0): (none)
-// ====================================================================== //
+// --- CreateThread  @00401350  body=6  c=1/0 ---
+//   callers: FUN_004053b4
 
 
 HANDLE __stdcall
@@ -2202,14 +1812,8 @@ CreateThread(LPSECURITY_ATTRIBUTES lpThreadAttributes,SIZE_T dwStackSize,
 }
 
 
-// ====================================================================== //
-// addr:      0040900c
-// name:      CreateWindowExA
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_0040901c, FUN_004090cc
-// callees (0): (none)
-// ====================================================================== //
+// --- CreateWindowExA  @0040900c  body=6  c=2/0 ---
+//   callers: FUN_0040901c, FUN_004090cc
 
 
 HWND __stdcall
@@ -2228,14 +1832,8 @@ CreateWindowExA(DWORD dwExStyle,LPCSTR lpClassName,LPCSTR lpWindowName,DWORD dwS
 }
 
 
-// ====================================================================== //
-// addr:      00409014
-// name:      CreateWindowExW
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00409074
-// callees (0): (none)
-// ====================================================================== //
+// --- CreateWindowExW  @00409014  body=6  c=1/0 ---
+//   callers: FUN_00409074
 
 
 HWND __stdcall
@@ -2254,14 +1852,7 @@ CreateWindowExW(DWORD dwExStyle,LPCWSTR lpClassName,LPCWSTR lpWindowName,DWORD d
 }
 
 
-// ====================================================================== //
-// addr:      0040887c
-// name:      DefFrameProcA
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- DefFrameProcA  @0040887c  body=6  c=0/0 ---
 
 
 LRESULT __stdcall DefFrameProcA(HWND hWnd,HWND hWndMDIClient,UINT uMsg,WPARAM wParam,LPARAM lParam)
@@ -2276,14 +1867,8 @@ LRESULT __stdcall DefFrameProcA(HWND hWnd,HWND hWndMDIClient,UINT uMsg,WPARAM wP
 }
 
 
-// ====================================================================== //
-// addr:      0040888c
-// name:      DefWindowProcA
-// signature: (none)
-// body_size: 6
-// callers (6): FUN_004445a4, FUN_0047b9f8, FUN_0047c19c, FUN_0047c24c, FUN_004855c0, FUN_0048fd38
-// callees (0): (none)
-// ====================================================================== //
+// --- DefWindowProcA  @0040888c  body=6  c=6/0 ---
+//   callers: FUN_004445a4, FUN_0047b9f8, FUN_0047c19c, FUN_0047c24c, FUN_004855c0, FUN_0048fd38
 
 
 LRESULT __stdcall DefWindowProcA(HWND hWnd,UINT Msg,WPARAM wParam,LPARAM lParam)
@@ -2298,14 +1883,8 @@ LRESULT __stdcall DefWindowProcA(HWND hWnd,UINT Msg,WPARAM wParam,LPARAM lParam)
 }
 
 
-// ====================================================================== //
-// addr:      00408894
-// name:      DefWindowProcW
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_008e0368
-// callees (0): (none)
-// ====================================================================== //
+// --- DefWindowProcW  @00408894  body=6  c=1/0 ---
+//   callers: FUN_008e0368
 
 
 LRESULT __stdcall DefWindowProcW(HWND hWnd,UINT Msg,WPARAM wParam,LPARAM lParam)
@@ -2320,14 +1899,8 @@ LRESULT __stdcall DefWindowProcW(HWND hWnd,UINT Msg,WPARAM wParam,LPARAM lParam)
 }
 
 
-// ====================================================================== //
-// addr:      004014bc
-// name:      DeleteCriticalSection
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00401da4
-// callees (0): (none)
-// ====================================================================== //
+// --- DeleteCriticalSection  @004014bc  body=6  c=1/0 ---
+//   callers: FUN_00401da4
 
 
 void __stdcall DeleteCriticalSection(LPCRITICAL_SECTION lpCriticalSection)
@@ -2340,14 +1913,8 @@ void __stdcall DeleteCriticalSection(LPCRITICAL_SECTION lpCriticalSection)
 }
 
 
-// ====================================================================== //
-// addr:      004014bc
-// name:      DeleteCriticalSection
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00401da4
-// callees (0): (none)
-// ====================================================================== //
+// --- DeleteCriticalSection  @004014bc  body=6  c=1/0 ---
+//   callers: FUN_00401da4
 
 
 void __stdcall DeleteCriticalSection(LPCRITICAL_SECTION lpCriticalSection)
@@ -2360,14 +1927,8 @@ void __stdcall DeleteCriticalSection(LPCRITICAL_SECTION lpCriticalSection)
 }
 
 
-// ====================================================================== //
-// addr:      00408534
-// name:      DeleteDC
-// signature: (none)
-// body_size: 6
-// callers (13): FUN_004322a8, FUN_0043305c, FUN_004331f0, FUN_0043373c, FUN_00433efc, FUN_004363fc, FUN_00436654, FUN_0043675c, ... +5 more
-// callees (0): (none)
-// ====================================================================== //
+// --- DeleteDC  @00408534  body=6  c=13/0 ---
+//   callers: FUN_004322a8, FUN_0043305c, FUN_004331f0, FUN_0043373c, ... +9 more
 
 
 BOOL __stdcall DeleteDC(HDC hdc)
@@ -2382,14 +1943,8 @@ BOOL __stdcall DeleteDC(HDC hdc)
 }
 
 
-// ====================================================================== //
-// addr:      0040853c
-// name:      DeleteEnhMetaFile
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00435a1c
-// callees (0): (none)
-// ====================================================================== //
+// --- DeleteEnhMetaFile  @0040853c  body=6  c=1/0 ---
+//   callers: FUN_00435a1c
 
 
 BOOL __stdcall DeleteEnhMetaFile(HENHMETAFILE hmf)
@@ -2404,14 +1959,8 @@ BOOL __stdcall DeleteEnhMetaFile(HENHMETAFILE hmf)
 }
 
 
-// ====================================================================== //
-// addr:      00408184
-// name:      DeleteFileA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0040cfe0
-// callees (0): (none)
-// ====================================================================== //
+// --- DeleteFileA  @00408184  body=6  c=1/0 ---
+//   callers: FUN_0040cfe0
 
 
 BOOL __stdcall DeleteFileA(LPCSTR lpFileName)
@@ -2426,14 +1975,8 @@ BOOL __stdcall DeleteFileA(LPCSTR lpFileName)
 }
 
 
-// ====================================================================== //
-// addr:      0040889c
-// name:      DeleteMenu
-// signature: (none)
-// body_size: 6
-// callers (3): FUN_0043d998, FUN_00477f00, FUN_0047b500
-// callees (0): (none)
-// ====================================================================== //
+// --- DeleteMenu  @0040889c  body=6  c=3/0 ---
+//   callers: FUN_0043d998, FUN_00477f00, FUN_0047b500
 
 
 BOOL __stdcall DeleteMenu(HMENU hMenu,UINT uPosition,UINT uFlags)
@@ -2448,14 +1991,8 @@ BOOL __stdcall DeleteMenu(HMENU hMenu,UINT uPosition,UINT uFlags)
 }
 
 
-// ====================================================================== //
-// addr:      00408544
-// name:      DeleteObject
-// signature: (none)
-// body_size: 6
-// callers (16): FUN_00430a98, FUN_00430e10, FUN_004331f0, FUN_00433834, FUN_00436e24, FUN_00437580, FUN_00437a2c, FUN_00437d74, ... +8 more
-// callees (0): (none)
-// ====================================================================== //
+// --- DeleteObject  @00408544  body=6  c=16/0 ---
+//   callers: FUN_00430a98, FUN_00430e10, FUN_004331f0, FUN_00433834, ... +12 more
 
 
 BOOL __stdcall DeleteObject(HGDIOBJ ho)
@@ -2470,14 +2007,8 @@ BOOL __stdcall DeleteObject(HGDIOBJ ho)
 }
 
 
-// ====================================================================== //
-// addr:      0040854c
-// name:      DescribePixelFormat
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_005786c0
-// callees (0): (none)
-// ====================================================================== //
+// --- DescribePixelFormat  @0040854c  body=6  c=1/0 ---
+//   callers: FUN_005786c0
 
 
 int __stdcall DescribePixelFormat(HDC hdc,int iPixelFormat,UINT nBytes,LPPIXELFORMATDESCRIPTOR ppfd)
@@ -2492,14 +2023,8 @@ int __stdcall DescribePixelFormat(HDC hdc,int iPixelFormat,UINT nBytes,LPPIXELFO
 }
 
 
-// ====================================================================== //
-// addr:      004088a4
-// name:      DestroyCaret
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_008b2850
-// callees (0): (none)
-// ====================================================================== //
+// --- DestroyCaret  @004088a4  body=6  c=1/0 ---
+//   callers: FUN_008b2850
 
 
 BOOL __stdcall DestroyCaret(void)
@@ -2514,14 +2039,8 @@ BOOL __stdcall DestroyCaret(void)
 }
 
 
-// ====================================================================== //
-// addr:      004088ac
-// name:      DestroyCursor
-// signature: (none)
-// body_size: 6
-// callers (3): FUN_0047a3bc, FUN_0047a434, FUN_005a62f0
-// callees (0): (none)
-// ====================================================================== //
+// --- DestroyCursor  @004088ac  body=6  c=3/0 ---
+//   callers: FUN_0047a3bc, FUN_0047a434, FUN_005a62f0
 
 
 BOOL __stdcall DestroyCursor(HCURSOR hCursor)
@@ -2536,14 +2055,8 @@ BOOL __stdcall DestroyCursor(HCURSOR hCursor)
 }
 
 
-// ====================================================================== //
-// addr:      004088bc
-// name:      DestroyMenu
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00481824
-// callees (0): (none)
-// ====================================================================== //
+// --- DestroyMenu  @004088bc  body=6  c=1/0 ---
+//   callers: FUN_00481824
 
 
 BOOL __stdcall DestroyMenu(HMENU hMenu)
@@ -2558,14 +2071,8 @@ BOOL __stdcall DestroyMenu(HMENU hMenu)
 }
 
 
-// ====================================================================== //
-// addr:      004088c4
-// name:      DestroyWindow
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_0042f5d4, FUN_0048f718
-// callees (0): (none)
-// ====================================================================== //
+// --- DestroyWindow  @004088c4  body=6  c=2/0 ---
+//   callers: FUN_0042f5d4, FUN_0048f718
 
 
 BOOL __stdcall DestroyWindow(HWND hWnd)
@@ -2580,14 +2087,8 @@ BOOL __stdcall DestroyWindow(HWND hWnd)
 }
 
 
-// ====================================================================== //
-// addr:      008d1564
-// name:      Direct3DCreate9
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_008d156c
-// callees (0): (none)
-// ====================================================================== //
+// --- Direct3DCreate9  @008d1564  body=6  c=1/0 ---
+//   callers: FUN_008d156c
 
 
 void Direct3DCreate9(void)
@@ -2600,14 +2101,8 @@ void Direct3DCreate9(void)
 }
 
 
-// ====================================================================== //
-// addr:      004088cc
-// name:      DispatchMessageA
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_0047c630, FUN_005f9b94
-// callees (0): (none)
-// ====================================================================== //
+// --- DispatchMessageA  @004088cc  body=6  c=2/0 ---
+//   callers: FUN_0047c630, FUN_005f9b94
 
 
 LRESULT __stdcall DispatchMessageA(MSG *lpMsg)
@@ -2622,14 +2117,8 @@ LRESULT __stdcall DispatchMessageA(MSG *lpMsg)
 }
 
 
-// ====================================================================== //
-// addr:      004088d4
-// name:      DispatchMessageW
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_008e0850
-// callees (0): (none)
-// ====================================================================== //
+// --- DispatchMessageW  @004088d4  body=6  c=1/0 ---
+//   callers: FUN_008e0850
 
 
 LRESULT __stdcall DispatchMessageW(MSG *lpMsg)
@@ -2644,14 +2133,8 @@ LRESULT __stdcall DispatchMessageW(MSG *lpMsg)
 }
 
 
-// ====================================================================== //
-// addr:      0043dc14
-// name:      DragAcceptFiles
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_008b921c
-// callees (0): (none)
-// ====================================================================== //
+// --- DragAcceptFiles  @0043dc14  body=6  c=1/0 ---
+//   callers: FUN_008b921c
 
 
 void __stdcall DragAcceptFiles(HWND hWnd,BOOL fAccept)
@@ -2664,14 +2147,7 @@ void __stdcall DragAcceptFiles(HWND hWnd,BOOL fAccept)
 }
 
 
-// ====================================================================== //
-// addr:      0043dc1c
-// name:      DragFinish
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- DragFinish  @0043dc1c  body=6  c=0/0 ---
 
 
 void __stdcall DragFinish(HDROP hDrop)
@@ -2684,14 +2160,7 @@ void __stdcall DragFinish(HDROP hDrop)
 }
 
 
-// ====================================================================== //
-// addr:      0043dc24
-// name:      DragQueryFileA
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- DragQueryFileA  @0043dc24  body=6  c=0/0 ---
 
 
 UINT __stdcall DragQueryFileA(HDROP hDrop,UINT iFile,LPSTR lpszFile,UINT cch)
@@ -2706,14 +2175,7 @@ UINT __stdcall DragQueryFileA(HDROP hDrop,UINT iFile,LPSTR lpszFile,UINT cch)
 }
 
 
-// ====================================================================== //
-// addr:      0043dc2c
-// name:      DragQueryPoint
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- DragQueryPoint  @0043dc2c  body=6  c=0/0 ---
 
 
 BOOL __stdcall DragQueryPoint(HDROP hDrop,LPPOINT lppt)
@@ -2728,14 +2190,8 @@ BOOL __stdcall DragQueryPoint(HDROP hDrop,LPPOINT lppt)
 }
 
 
-// ====================================================================== //
-// addr:      004088dc
-// name:      DrawEdge
-// signature: (none)
-// body_size: 6
-// callers (9): FUN_0043d584, FUN_004482f8, FUN_0045a120, FUN_004819e4, FUN_00481c34, FUN_0048255c, FUN_00490360, FUN_0049317c, ... +1 more
-// callees (0): (none)
-// ====================================================================== //
+// --- DrawEdge  @004088dc  body=6  c=9/0 ---
+//   callers: FUN_0043d584, FUN_004482f8, FUN_0045a120, FUN_004819e4, ... +5 more
 
 
 BOOL __stdcall DrawEdge(HDC hdc,LPRECT qrc,UINT edge,UINT grfFlags)
@@ -2750,14 +2206,8 @@ BOOL __stdcall DrawEdge(HDC hdc,LPRECT qrc,UINT edge,UINT grfFlags)
 }
 
 
-// ====================================================================== //
-// addr:      004088e4
-// name:      DrawFocusRect
-// signature: (none)
-// body_size: 6
-// callers (4): FUN_0043269c, FUN_0046b3dc, FUN_0046d84c, FUN_005ea914
-// callees (0): (none)
-// ====================================================================== //
+// --- DrawFocusRect  @004088e4  body=6  c=4/0 ---
+//   callers: FUN_0043269c, FUN_0046b3dc, FUN_0046d84c, FUN_005ea914
 
 
 BOOL __stdcall DrawFocusRect(HDC hDC,RECT *lprc)
@@ -2772,14 +2222,8 @@ BOOL __stdcall DrawFocusRect(HDC hDC,RECT *lprc)
 }
 
 
-// ====================================================================== //
-// addr:      004088ec
-// name:      DrawFrameControl
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_004482f8, FUN_004954ec
-// callees (0): (none)
-// ====================================================================== //
+// --- DrawFrameControl  @004088ec  body=6  c=2/0 ---
+//   callers: FUN_004482f8, FUN_004954ec
 
 
 BOOL __stdcall DrawFrameControl(HDC param_1,LPRECT param_2,UINT param_3,UINT param_4)
@@ -2794,14 +2238,8 @@ BOOL __stdcall DrawFrameControl(HDC param_1,LPRECT param_2,UINT param_3,UINT par
 }
 
 
-// ====================================================================== //
-// addr:      004088f4
-// name:      DrawIcon
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0047ba34
-// callees (0): (none)
-// ====================================================================== //
+// --- DrawIcon  @004088f4  body=6  c=1/0 ---
+//   callers: FUN_0047ba34
 
 
 BOOL __stdcall DrawIcon(HDC hDC,int X,int Y,HICON hIcon)
@@ -2816,14 +2254,7 @@ BOOL __stdcall DrawIcon(HDC hDC,int X,int Y,HICON hIcon)
 }
 
 
-// ====================================================================== //
-// addr:      004088fc
-// name:      DrawIconEx
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- DrawIconEx  @004088fc  body=6  c=0/0 ---
 
 
 BOOL __stdcall
@@ -2840,14 +2271,8 @@ DrawIconEx(HDC hdc,int xLeft,int yTop,HICON hIcon,int cxWidth,int cyWidth,UINT i
 }
 
 
-// ====================================================================== //
-// addr:      00408904
-// name:      DrawMenuBar
-// signature: (none)
-// body_size: 6
-// callers (5): FUN_00476954, FUN_0048493c, FUN_00484ca0, FUN_004854a8, FUN_008e1874
-// callees (0): (none)
-// ====================================================================== //
+// --- DrawMenuBar  @00408904  body=6  c=5/0 ---
+//   callers: FUN_00476954, FUN_0048493c, FUN_00484ca0, FUN_004854a8, FUN_008e1874
 
 
 BOOL __stdcall DrawMenuBar(HWND hWnd)
@@ -2862,14 +2287,8 @@ BOOL __stdcall DrawMenuBar(HWND hWnd)
 }
 
 
-// ====================================================================== //
-// addr:      0040890c
-// name:      DrawTextA
-// signature: (none)
-// body_size: 6
-// callers (8): FUN_004404f4, FUN_00447ca4, FUN_00447d84, FUN_00467ba0, FUN_004680cc, FUN_004819e4, FUN_004937f0, FUN_00493bac
-// callees (0): (none)
-// ====================================================================== //
+// --- DrawTextA  @0040890c  body=6  c=8/0 ---
+//   callers: FUN_004404f4, FUN_00447ca4, FUN_00447d84, FUN_00467ba0, FUN_004680cc, FUN_004819e4, FUN_004937f0, FUN_00493bac
 
 
 int __stdcall DrawTextA(HDC hdc,LPCSTR lpchText,int cchText,LPRECT lprc,UINT format)
@@ -2884,14 +2303,8 @@ int __stdcall DrawTextA(HDC hdc,LPCSTR lpchText,int cchText,LPRECT lprc,UINT for
 }
 
 
-// ====================================================================== //
-// addr:      0040890c
-// name:      DrawTextA
-// signature: (none)
-// body_size: 6
-// callers (8): FUN_004404f4, FUN_00447ca4, FUN_00447d84, FUN_00467ba0, FUN_004680cc, FUN_004819e4, FUN_004937f0, FUN_00493bac
-// callees (0): (none)
-// ====================================================================== //
+// --- DrawTextA  @0040890c  body=6  c=8/0 ---
+//   callers: FUN_004404f4, FUN_00447ca4, FUN_00447d84, FUN_00467ba0, FUN_004680cc, FUN_004819e4, FUN_004937f0, FUN_00493bac
 
 
 int __stdcall DrawTextA(HDC hdc,LPCSTR lpchText,int cchText,LPRECT lprc,UINT format)
@@ -2906,14 +2319,8 @@ int __stdcall DrawTextA(HDC hdc,LPCSTR lpchText,int cchText,LPRECT lprc,UINT for
 }
 
 
-// ====================================================================== //
-// addr:      0040891c
-// name:      DrawTextW
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_008d3c88
-// callees (0): (none)
-// ====================================================================== //
+// --- DrawTextW  @0040891c  body=6  c=1/0 ---
+//   callers: FUN_008d3c88
 
 
 int __stdcall DrawTextW(HDC hdc,LPCWSTR lpchText,int cchText,LPRECT lprc,UINT format)
@@ -2928,14 +2335,8 @@ int __stdcall DrawTextW(HDC hdc,LPCWSTR lpchText,int cchText,LPRECT lprc,UINT fo
 }
 
 
-// ====================================================================== //
-// addr:      00408924
-// name:      EmptyClipboard
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_00440118, FUN_008ab6d8
-// callees (0): (none)
-// ====================================================================== //
+// --- EmptyClipboard  @00408924  body=6  c=2/0 ---
+//   callers: FUN_00440118, FUN_008ab6d8
 
 
 BOOL __stdcall EmptyClipboard(void)
@@ -2950,14 +2351,8 @@ BOOL __stdcall EmptyClipboard(void)
 }
 
 
-// ====================================================================== //
-// addr:      0040892c
-// name:      EnableMenuItem
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_00477f00, FUN_0048332c
-// callees (0): (none)
-// ====================================================================== //
+// --- EnableMenuItem  @0040892c  body=6  c=2/0 ---
+//   callers: FUN_00477f00, FUN_0048332c
 
 
 BOOL __stdcall EnableMenuItem(HMENU hMenu,UINT uIDEnableItem,UINT uEnable)
@@ -2972,14 +2367,8 @@ BOOL __stdcall EnableMenuItem(HMENU hMenu,UINT uIDEnableItem,UINT uEnable)
 }
 
 
-// ====================================================================== //
-// addr:      00408934
-// name:      EnableScrollBar
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_008b2024
-// callees (0): (none)
-// ====================================================================== //
+// --- EnableScrollBar  @00408934  body=6  c=1/0 ---
+//   callers: FUN_008b2024
 
 
 BOOL __stdcall EnableScrollBar(HWND hWnd,UINT wSBflags,UINT wArrows)
@@ -2994,14 +2383,8 @@ BOOL __stdcall EnableScrollBar(HWND hWnd,UINT wSBflags,UINT wArrows)
 }
 
 
-// ====================================================================== //
-// addr:      0040893c
-// name:      EnableWindow
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_0047353c, FUN_00491810
-// callees (0): (none)
-// ====================================================================== //
+// --- EnableWindow  @0040893c  body=6  c=2/0 ---
+//   callers: FUN_0047353c, FUN_00491810
 
 
 BOOL __stdcall EnableWindow(HWND hWnd,BOOL bEnable)
@@ -3016,14 +2399,8 @@ BOOL __stdcall EnableWindow(HWND hWnd,BOOL bEnable)
 }
 
 
-// ====================================================================== //
-// addr:      00408944
-// name:      EndPaint
-// signature: (none)
-// body_size: 6
-// callers (3): FUN_0047ba34, FUN_0048ffd8, FUN_004904b4
-// callees (0): (none)
-// ====================================================================== //
+// --- EndPaint  @00408944  body=6  c=3/0 ---
+//   callers: FUN_0047ba34, FUN_0048ffd8, FUN_004904b4
 
 
 BOOL __stdcall EndPaint(HWND hWnd,PAINTSTRUCT *lpPaint)
@@ -3038,14 +2415,8 @@ BOOL __stdcall EndPaint(HWND hWnd,PAINTSTRUCT *lpPaint)
 }
 
 
-// ====================================================================== //
-// addr:      004014ac
-// name:      EnterCriticalSection
-// signature: (none)
-// body_size: 6
-// callers (6): FUN_00401ccc, FUN_00401da4, FUN_00402528, FUN_004026d4, FUN_00402ab0, FUN_00402ba0
-// callees (0): (none)
-// ====================================================================== //
+// --- EnterCriticalSection  @004014ac  body=6  c=6/0 ---
+//   callers: FUN_00401ccc, FUN_00401da4, FUN_00402528, FUN_004026d4, FUN_00402ab0, FUN_00402ba0
 
 
 void __stdcall EnterCriticalSection(LPCRITICAL_SECTION lpCriticalSection)
@@ -3058,14 +2429,8 @@ void __stdcall EnterCriticalSection(LPCRITICAL_SECTION lpCriticalSection)
 }
 
 
-// ====================================================================== //
-// addr:      004014ac
-// name:      EnterCriticalSection
-// signature: (none)
-// body_size: 6
-// callers (6): FUN_00401ccc, FUN_00401da4, FUN_00402528, FUN_004026d4, FUN_00402ab0, FUN_00402ba0
-// callees (0): (none)
-// ====================================================================== //
+// --- EnterCriticalSection  @004014ac  body=6  c=6/0 ---
+//   callers: FUN_00401ccc, FUN_00401da4, FUN_00402528, FUN_004026d4, FUN_00402ab0, FUN_00402ba0
 
 
 void __stdcall EnterCriticalSection(LPCRITICAL_SECTION lpCriticalSection)
@@ -3078,14 +2443,8 @@ void __stdcall EnterCriticalSection(LPCRITICAL_SECTION lpCriticalSection)
 }
 
 
-// ====================================================================== //
-// addr:      00408194
-// name:      EnumCalendarInfoA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0041086c
-// callees (0): (none)
-// ====================================================================== //
+// --- EnumCalendarInfoA  @00408194  body=6  c=1/0 ---
+//   callers: FUN_0041086c
 
 
 BOOL __stdcall
@@ -3101,14 +2460,8 @@ EnumCalendarInfoA(CALINFO_ENUMPROCA lpCalInfoEnumProc,LCID Locale,CALID Calendar
 }
 
 
-// ====================================================================== //
-// addr:      0040894c
-// name:      EnumClipboardFormats
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0044671c
-// callees (0): (none)
-// ====================================================================== //
+// --- EnumClipboardFormats  @0040894c  body=6  c=1/0 ---
+//   callers: FUN_0044671c
 
 
 UINT __stdcall EnumClipboardFormats(UINT format)
@@ -3123,14 +2476,8 @@ UINT __stdcall EnumClipboardFormats(UINT format)
 }
 
 
-// ====================================================================== //
-// addr:      0040895c
-// name:      EnumThreadWindows
-// signature: (none)
-// body_size: 6
-// callers (5): FUN_0046ee78, FUN_00473488, FUN_004735f0, FUN_0047366c, FUN_00489480
-// callees (0): (none)
-// ====================================================================== //
+// --- EnumThreadWindows  @0040895c  body=6  c=5/0 ---
+//   callers: FUN_0046ee78, FUN_00473488, FUN_004735f0, FUN_0047366c, FUN_00489480
 
 
 BOOL __stdcall EnumThreadWindows(DWORD dwThreadId,WNDENUMPROC lpfn,LPARAM lParam)
@@ -3145,14 +2492,8 @@ BOOL __stdcall EnumThreadWindows(DWORD dwThreadId,WNDENUMPROC lpfn,LPARAM lParam
 }
 
 
-// ====================================================================== //
-// addr:      00408964
-// name:      EnumWindows
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_0046edb4, FUN_0047b780
-// callees (0): (none)
-// ====================================================================== //
+// --- EnumWindows  @00408964  body=6  c=2/0 ---
+//   callers: FUN_0046edb4, FUN_0047b780
 
 
 BOOL __stdcall EnumWindows(WNDENUMPROC lpEnumFunc,LPARAM lParam)
@@ -3167,14 +2508,8 @@ BOOL __stdcall EnumWindows(WNDENUMPROC lpEnumFunc,LPARAM lParam)
 }
 
 
-// ====================================================================== //
-// addr:      0040896c
-// name:      EqualRect
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0048bef0
-// callees (0): (none)
-// ====================================================================== //
+// --- EqualRect  @0040896c  body=6  c=1/0 ---
+//   callers: FUN_0048bef0
 
 
 BOOL __stdcall EqualRect(RECT *lprc1,RECT *lprc2)
@@ -3189,14 +2524,8 @@ BOOL __stdcall EqualRect(RECT *lprc1,RECT *lprc2)
 }
 
 
-// ====================================================================== //
-// addr:      00408554
-// name:      ExcludeClipRect
-// signature: (none)
-// body_size: 6
-// callers (6): FUN_0043d584, FUN_004525e8, FUN_004615f0, FUN_00467ba0, FUN_0048ffd8, FUN_0049317c
-// callees (0): (none)
-// ====================================================================== //
+// --- ExcludeClipRect  @00408554  body=6  c=6/0 ---
+//   callers: FUN_0043d584, FUN_004525e8, FUN_004615f0, FUN_00467ba0, FUN_0048ffd8, FUN_0049317c
 
 
 int __stdcall ExcludeClipRect(HDC hdc,int left,int top,int right,int bottom)
@@ -3211,14 +2540,8 @@ int __stdcall ExcludeClipRect(HDC hdc,int left,int top,int right,int bottom)
 }
 
 
-// ====================================================================== //
-// addr:      00401360
-// name:      ExitProcess
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00405264
-// callees (0): (none)
-// ====================================================================== //
+// --- ExitProcess  @00401360  body=6  c=1/0 ---
+//   callers: FUN_00405264
 
 
 void __stdcall ExitProcess(UINT uExitCode)
@@ -3232,14 +2555,8 @@ void __stdcall ExitProcess(UINT uExitCode)
 }
 
 
-// ====================================================================== //
-// addr:      00401358
-// name:      ExitThread
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_004053f8
-// callees (0): (none)
-// ====================================================================== //
+// --- ExitThread  @00401358  body=6  c=1/0 ---
+//   callers: FUN_004053f8
 
 
 void __stdcall ExitThread(DWORD dwExitCode)
@@ -3253,14 +2570,8 @@ void __stdcall ExitThread(DWORD dwExitCode)
 }
 
 
-// ====================================================================== //
-// addr:      0040855c
-// name:      ExtCreatePen
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_005ea69c
-// callees (0): (none)
-// ====================================================================== //
+// --- ExtCreatePen  @0040855c  body=6  c=1/0 ---
+//   callers: FUN_005ea69c
 
 
 HPEN __stdcall
@@ -3276,14 +2587,8 @@ ExtCreatePen(DWORD iPenStyle,DWORD cWidth,LOGBRUSH *plbrush,DWORD cStyle,DWORD *
 }
 
 
-// ====================================================================== //
-// addr:      00408564
-// name:      ExtFloodFill
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0043270c
-// callees (0): (none)
-// ====================================================================== //
+// --- ExtFloodFill  @00408564  body=6  c=1/0 ---
+//   callers: FUN_0043270c
 
 
 BOOL __stdcall ExtFloodFill(HDC hdc,int x,int y,COLORREF color,UINT type)
@@ -3298,14 +2603,8 @@ BOOL __stdcall ExtFloodFill(HDC hdc,int x,int y,COLORREF color,UINT type)
 }
 
 
-// ====================================================================== //
-// addr:      0040856c
-// name:      ExtTextOutA
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_00432920, FUN_004329ac
-// callees (0): (none)
-// ====================================================================== //
+// --- ExtTextOutA  @0040856c  body=6  c=2/0 ---
+//   callers: FUN_00432920, FUN_004329ac
 
 
 BOOL __stdcall
@@ -3321,14 +2620,8 @@ ExtTextOutA(HDC hdc,int x,int y,UINT options,RECT *lprect,LPCSTR lpString,UINT c
 }
 
 
-// ====================================================================== //
-// addr:      00408574
-// name:      ExtTextOutW
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_008d3f9c
-// callees (0): (none)
-// ====================================================================== //
+// --- ExtTextOutW  @00408574  body=6  c=1/0 ---
+//   callers: FUN_008d3f9c
 
 
 BOOL __stdcall
@@ -3344,14 +2637,8 @@ ExtTextOutW(HDC hdc,int x,int y,UINT options,RECT *lprect,LPCWSTR lpString,UINT 
 }
 
 
-// ====================================================================== //
-// addr:      0040819c
-// name:      FileTimeToDosDateTime
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_0040ce48, FUN_0040cee4
-// callees (0): (none)
-// ====================================================================== //
+// --- FileTimeToDosDateTime  @0040819c  body=6  c=2/0 ---
+//   callers: FUN_0040ce48, FUN_0040cee4
 
 
 BOOL __stdcall FileTimeToDosDateTime(FILETIME *lpFileTime,LPWORD lpFatDate,LPWORD lpFatTime)
@@ -3366,14 +2653,8 @@ BOOL __stdcall FileTimeToDosDateTime(FILETIME *lpFileTime,LPWORD lpFatDate,LPWOR
 }
 
 
-// ====================================================================== //
-// addr:      004081a4
-// name:      FileTimeToLocalFileTime
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_0040ce48, FUN_0040cee4
-// callees (0): (none)
-// ====================================================================== //
+// --- FileTimeToLocalFileTime  @004081a4  body=6  c=2/0 ---
+//   callers: FUN_0040ce48, FUN_0040cee4
 
 
 BOOL __stdcall FileTimeToLocalFileTime(FILETIME *lpFileTime,LPFILETIME lpLocalFileTime)
@@ -3388,14 +2669,8 @@ BOOL __stdcall FileTimeToLocalFileTime(FILETIME *lpFileTime,LPFILETIME lpLocalFi
 }
 
 
-// ====================================================================== //
-// addr:      00408974
-// name:      FillRect
-// signature: (none)
-// body_size: 6
-// callers (6): FUN_004326d0, FUN_0043675c, FUN_0043d584, FUN_004615f0, FUN_00490778, FUN_0049317c
-// callees (0): (none)
-// ====================================================================== //
+// --- FillRect  @00408974  body=6  c=6/0 ---
+//   callers: FUN_004326d0, FUN_0043675c, FUN_0043d584, FUN_004615f0, FUN_00490778, FUN_0049317c
 
 
 int __stdcall FillRect(HDC hDC,RECT *lprc,HBRUSH hbr)
@@ -3410,14 +2685,8 @@ int __stdcall FillRect(HDC hDC,RECT *lprc,HBRUSH hbr)
 }
 
 
-// ====================================================================== //
-// addr:      00401370
-// name:      FindClose
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00406fd8
-// callees (0): (none)
-// ====================================================================== //
+// --- FindClose  @00401370  body=6  c=1/0 ---
+//   callers: FUN_00406fd8
 
 
 BOOL __stdcall FindClose(HANDLE hFindFile)
@@ -3432,14 +2701,8 @@ BOOL __stdcall FindClose(HANDLE hFindFile)
 }
 
 
-// ====================================================================== //
-// addr:      00401370
-// name:      FindClose
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00406fd8
-// callees (0): (none)
-// ====================================================================== //
+// --- FindClose  @00401370  body=6  c=1/0 ---
+//   callers: FUN_00406fd8
 
 
 BOOL __stdcall FindClose(HANDLE hFindFile)
@@ -3454,14 +2717,8 @@ BOOL __stdcall FindClose(HANDLE hFindFile)
 }
 
 
-// ====================================================================== //
-// addr:      00401378
-// name:      FindFirstFileA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00406fd8
-// callees (0): (none)
-// ====================================================================== //
+// --- FindFirstFileA  @00401378  body=6  c=1/0 ---
+//   callers: FUN_00406fd8
 
 
 HANDLE __stdcall FindFirstFileA(LPCSTR lpFileName,LPWIN32_FIND_DATAA lpFindFileData)
@@ -3476,14 +2733,8 @@ HANDLE __stdcall FindFirstFileA(LPCSTR lpFileName,LPWIN32_FIND_DATAA lpFindFileD
 }
 
 
-// ====================================================================== //
-// addr:      00401378
-// name:      FindFirstFileA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00406fd8
-// callees (0): (none)
-// ====================================================================== //
+// --- FindFirstFileA  @00401378  body=6  c=1/0 ---
+//   callers: FUN_00406fd8
 
 
 HANDLE __stdcall FindFirstFileA(LPCSTR lpFileName,LPWIN32_FIND_DATAA lpFindFileData)
@@ -3498,14 +2749,8 @@ HANDLE __stdcall FindFirstFileA(LPCSTR lpFileName,LPWIN32_FIND_DATAA lpFindFileD
 }
 
 
-// ====================================================================== //
-// addr:      004081bc
-// name:      FindNextFileA
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_0040cee4, FUN_0040cfa0
-// callees (0): (none)
-// ====================================================================== //
+// --- FindNextFileA  @004081bc  body=6  c=2/0 ---
+//   callers: FUN_0040cee4, FUN_0040cfa0
 
 
 BOOL __stdcall FindNextFileA(HANDLE hFindFile,LPWIN32_FIND_DATAA lpFindFileData)
@@ -3520,14 +2765,8 @@ BOOL __stdcall FindNextFileA(HANDLE hFindFile,LPWIN32_FIND_DATAA lpFindFileData)
 }
 
 
-// ====================================================================== //
-// addr:      004081c4
-// name:      FindResourceA
-// signature: (none)
-// body_size: 6
-// callers (3): FUN_00424724, FUN_00428838, FUN_008d3d28
-// callees (0): (none)
-// ====================================================================== //
+// --- FindResourceA  @004081c4  body=6  c=3/0 ---
+//   callers: FUN_00424724, FUN_00428838, FUN_008d3d28
 
 
 HRSRC __stdcall FindResourceA(HMODULE hModule,LPCSTR lpName,LPCSTR lpType)
@@ -3542,14 +2781,8 @@ HRSRC __stdcall FindResourceA(HMODULE hModule,LPCSTR lpName,LPCSTR lpType)
 }
 
 
-// ====================================================================== //
-// addr:      0040897c
-// name:      FindWindowA
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_00409124, FUN_0057b550
-// callees (0): (none)
-// ====================================================================== //
+// --- FindWindowA  @0040897c  body=6  c=2/0 ---
+//   callers: FUN_00409124, FUN_0057b550
 
 
 HWND __stdcall FindWindowA(LPCSTR lpClassName,LPCSTR lpWindowName)
@@ -3564,14 +2797,8 @@ HWND __stdcall FindWindowA(LPCSTR lpClassName,LPCSTR lpWindowName)
 }
 
 
-// ====================================================================== //
-// addr:      004081cc
-// name:      FlushInstructionCache
-// signature: (none)
-// body_size: 6
-// callers (5): FUN_0041486c, FUN_004149f0, FUN_0051f148, FUN_0051f1a0, FUN_0051f1c0
-// callees (0): (none)
-// ====================================================================== //
+// --- FlushInstructionCache  @004081cc  body=6  c=5/0 ---
+//   callers: FUN_0041486c, FUN_004149f0, FUN_0051f148, FUN_0051f1a0, FUN_0051f1c0
 
 
 BOOL __stdcall FlushInstructionCache(HANDLE hProcess,LPCVOID lpBaseAddress,SIZE_T dwSize)
@@ -3586,14 +2813,8 @@ BOOL __stdcall FlushInstructionCache(HANDLE hProcess,LPCVOID lpBaseAddress,SIZE_
 }
 
 
-// ====================================================================== //
-// addr:      004081d4
-// name:      FormatMessageA
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_00410598, FUN_00432fa4
-// callees (0): (none)
-// ====================================================================== //
+// --- FormatMessageA  @004081d4  body=6  c=2/0 ---
+//   callers: FUN_00410598, FUN_00432fa4
 
 
 DWORD __stdcall
@@ -3610,14 +2831,8 @@ FormatMessageA(DWORD dwFlags,LPCVOID lpSource,DWORD dwMessageId,DWORD dwLanguage
 }
 
 
-// ====================================================================== //
-// addr:      004081d4
-// name:      FormatMessageA
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_00410598, FUN_00432fa4
-// callees (0): (none)
-// ====================================================================== //
+// --- FormatMessageA  @004081d4  body=6  c=2/0 ---
+//   callers: FUN_00410598, FUN_00432fa4
 
 
 DWORD __stdcall
@@ -3634,14 +2849,8 @@ FormatMessageA(DWORD dwFlags,LPCVOID lpSource,DWORD dwMessageId,DWORD dwLanguage
 }
 
 
-// ====================================================================== //
-// addr:      004081e4
-// name:      FormatMessageW
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_008e550c
-// callees (0): (none)
-// ====================================================================== //
+// --- FormatMessageW  @004081e4  body=6  c=1/0 ---
+//   callers: FUN_008e550c
 
 
 DWORD __stdcall
@@ -3658,14 +2867,8 @@ FormatMessageW(DWORD dwFlags,LPCVOID lpSource,DWORD dwMessageId,DWORD dwLanguage
 }
 
 
-// ====================================================================== //
-// addr:      00408984
-// name:      FrameRect
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_0043275c, FUN_00490130
-// callees (0): (none)
-// ====================================================================== //
+// --- FrameRect  @00408984  body=6  c=2/0 ---
+//   callers: FUN_0043275c, FUN_00490130
 
 
 int __stdcall FrameRect(HDC hDC,RECT *lprc,HBRUSH hbr)
@@ -3680,14 +2883,7 @@ int __stdcall FrameRect(HDC hDC,RECT *lprc,HBRUSH hbr)
 }
 
 
-// ====================================================================== //
-// addr:      0040820c
-// name:      FreeResource
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- FreeResource  @0040820c  body=6  c=0/0 ---
 
 
 BOOL __stdcall FreeResource(HGLOBAL hResData)
@@ -3702,14 +2898,8 @@ BOOL __stdcall FreeResource(HGLOBAL hResData)
 }
 
 
-// ====================================================================== //
-// addr:      0040857c
-// name:      GdiFlush
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00437770
-// callees (0): (none)
-// ====================================================================== //
+// --- GdiFlush  @0040857c  body=6  c=1/0 ---
+//   callers: FUN_00437770
 
 
 BOOL __stdcall GdiFlush(void)
@@ -3724,14 +2914,8 @@ BOOL __stdcall GdiFlush(void)
 }
 
 
-// ====================================================================== //
-// addr:      00408214
-// name:      GetACP
-// signature: (none)
-// body_size: 6
-// callers (3): FUN_00411e28, FUN_00414b10, FUN_008e4f58
-// callees (0): (none)
-// ====================================================================== //
+// --- GetACP  @00408214  body=6  c=3/0 ---
+//   callers: FUN_00411e28, FUN_00414b10, FUN_008e4f58
 
 
 UINT __stdcall GetACP(void)
@@ -3746,14 +2930,7 @@ UINT __stdcall GetACP(void)
 }
 
 
-// ====================================================================== //
-// addr:      00421bc0
-// name:      GetActiveObject
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetActiveObject  @00421bc0  body=6  c=0/0 ---
 
 
 HRESULT __stdcall GetActiveObject(IID *rclsid,void *pvReserved,IUnknown **ppunk)
@@ -3768,14 +2945,8 @@ HRESULT __stdcall GetActiveObject(IID *rclsid,void *pvReserved,IUnknown **ppunk)
 }
 
 
-// ====================================================================== //
-// addr:      0040898c
-// name:      GetActiveWindow
-// signature: (none)
-// body_size: 6
-// callers (3): FUN_0047366c, FUN_00479224, FUN_0047ca14
-// callees (0): (none)
-// ====================================================================== //
+// --- GetActiveWindow  @0040898c  body=6  c=3/0 ---
+//   callers: FUN_0047366c, FUN_00479224, FUN_0047ca14
 
 
 HWND __stdcall GetActiveWindow(void)
@@ -3790,14 +2961,7 @@ HWND __stdcall GetActiveWindow(void)
 }
 
 
-// ====================================================================== //
-// addr:      00408994
-// name:      GetAsyncKeyState
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetAsyncKeyState  @00408994  body=6  c=0/0 ---
 
 
 SHORT __stdcall GetAsyncKeyState(int vKey)
@@ -3812,14 +2976,7 @@ SHORT __stdcall GetAsyncKeyState(int vKey)
 }
 
 
-// ====================================================================== //
-// addr:      00408584
-// name:      GetBitmapBits
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetBitmapBits  @00408584  body=6  c=0/0 ---
 
 
 LONG __stdcall GetBitmapBits(HBITMAP hbit,LONG cb,LPVOID lpvBits)
@@ -3834,14 +2991,7 @@ LONG __stdcall GetBitmapBits(HBITMAP hbit,LONG cb,LPVOID lpvBits)
 }
 
 
-// ====================================================================== //
-// addr:      0040858c
-// name:      GetBrushOrgEx
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetBrushOrgEx  @0040858c  body=6  c=0/0 ---
 
 
 BOOL __stdcall GetBrushOrgEx(HDC hdc,LPPOINT lppt)
@@ -3856,14 +3006,8 @@ BOOL __stdcall GetBrushOrgEx(HDC hdc,LPPOINT lppt)
 }
 
 
-// ====================================================================== //
-// addr:      0040821c
-// name:      GetCPInfo
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00411e9c
-// callees (0): (none)
-// ====================================================================== //
+// --- GetCPInfo  @0040821c  body=6  c=1/0 ---
+//   callers: FUN_00411e9c
 
 
 BOOL __stdcall GetCPInfo(UINT CodePage,LPCPINFO lpCPInfo)
@@ -3878,14 +3022,8 @@ BOOL __stdcall GetCPInfo(UINT CodePage,LPCPINFO lpCPInfo)
 }
 
 
-// ====================================================================== //
-// addr:      0040899c
-// name:      GetCapture
-// signature: (none)
-// body_size: 6
-// callers (11): FUN_00458ef8, FUN_0045ddec, FUN_0045ec7c, FUN_00479224, FUN_0047c4d8, FUN_00488cb4, FUN_0048fca4, FUN_0048fd38, ... +3 more
-// callees (0): (none)
-// ====================================================================== //
+// --- GetCapture  @0040899c  body=6  c=11/0 ---
+//   callers: FUN_00458ef8, FUN_0045ddec, FUN_0045ec7c, FUN_00479224, ... +7 more
 
 
 HWND __stdcall GetCapture(void)
@@ -3900,14 +3038,8 @@ HWND __stdcall GetCapture(void)
 }
 
 
-// ====================================================================== //
-// addr:      00408594
-// name:      GetCharABCWidthsA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_008aea14
-// callees (0): (none)
-// ====================================================================== //
+// --- GetCharABCWidthsA  @00408594  body=6  c=1/0 ---
+//   callers: FUN_008aea14
 
 
 BOOL __stdcall GetCharABCWidthsA(HDC hdc,UINT wFirst,UINT wLast,LPABC lpABC)
@@ -3922,14 +3054,8 @@ BOOL __stdcall GetCharABCWidthsA(HDC hdc,UINT wFirst,UINT wLast,LPABC lpABC)
 }
 
 
-// ====================================================================== //
-// addr:      0040859c
-// name:      GetCharWidthA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_008aea14
-// callees (0): (none)
-// ====================================================================== //
+// --- GetCharWidthA  @0040859c  body=6  c=1/0 ---
+//   callers: FUN_008aea14
 
 
 BOOL __stdcall GetCharWidthA(HDC hdc,UINT iFirst,UINT iLast,LPINT lpBuffer)
@@ -3944,14 +3070,8 @@ BOOL __stdcall GetCharWidthA(HDC hdc,UINT iFirst,UINT iLast,LPINT lpBuffer)
 }
 
 
-// ====================================================================== //
-// addr:      004089ac
-// name:      GetClassInfoA
-// signature: (none)
-// body_size: 6
-// callers (5): FUN_0042f520, FUN_0047b500, FUN_0048f0dc, FUN_0048f2dc, FUN_00577da8
-// callees (0): (none)
-// ====================================================================== //
+// --- GetClassInfoA  @004089ac  body=6  c=5/0 ---
+//   callers: FUN_0042f520, FUN_0047b500, FUN_0048f0dc, FUN_0048f2dc, FUN_00577da8
 
 
 BOOL __stdcall GetClassInfoA(HINSTANCE hInstance,LPCSTR lpClassName,LPWNDCLASSA lpWndClass)
@@ -3966,14 +3086,8 @@ BOOL __stdcall GetClassInfoA(HINSTANCE hInstance,LPCSTR lpClassName,LPWNDCLASSA 
 }
 
 
-// ====================================================================== //
-// addr:      004089b4
-// name:      GetClassInfoW
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_008e38f0, FUN_008e3a88
-// callees (0): (none)
-// ====================================================================== //
+// --- GetClassInfoW  @004089b4  body=6  c=2/0 ---
+//   callers: FUN_008e38f0, FUN_008e3a88
 
 
 BOOL __stdcall GetClassInfoW(HINSTANCE hInstance,LPCWSTR lpClassName,LPWNDCLASSW lpWndClass)
@@ -3988,14 +3102,7 @@ BOOL __stdcall GetClassInfoW(HINSTANCE hInstance,LPCWSTR lpClassName,LPWNDCLASSW
 }
 
 
-// ====================================================================== //
-// addr:      004089bc
-// name:      GetClassNameA
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetClassNameA  @004089bc  body=6  c=0/0 ---
 
 
 int __stdcall GetClassNameA(HWND hWnd,LPSTR lpClassName,int nMaxCount)
@@ -4010,14 +3117,8 @@ int __stdcall GetClassNameA(HWND hWnd,LPSTR lpClassName,int nMaxCount)
 }
 
 
-// ====================================================================== //
-// addr:      004089c4
-// name:      GetClassNameW
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_008e33dc
-// callees (0): (none)
-// ====================================================================== //
+// --- GetClassNameW  @004089c4  body=6  c=1/0 ---
+//   callers: FUN_008e33dc
 
 
 int __stdcall GetClassNameW(HWND hWnd,LPWSTR lpClassName,int nMaxCount)
@@ -4032,14 +3133,8 @@ int __stdcall GetClassNameW(HWND hWnd,LPWSTR lpClassName,int nMaxCount)
 }
 
 
-// ====================================================================== //
-// addr:      004089cc
-// name:      GetClientRect
-// signature: (none)
-// body_size: 6
-// callers (5): FUN_0043d584, FUN_0043f564, FUN_004923ec, FUN_0049317c, FUN_005e9960
-// callees (0): (none)
-// ====================================================================== //
+// --- GetClientRect  @004089cc  body=6  c=5/0 ---
+//   callers: FUN_0043d584, FUN_0043f564, FUN_004923ec, FUN_0049317c, FUN_005e9960
 
 
 BOOL __stdcall GetClientRect(HWND hWnd,LPRECT lpRect)
@@ -4054,14 +3149,8 @@ BOOL __stdcall GetClientRect(HWND hWnd,LPRECT lpRect)
 }
 
 
-// ====================================================================== //
-// addr:      004085a4
-// name:      GetClipBox
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00432c30
-// callees (0): (none)
-// ====================================================================== //
+// --- GetClipBox  @004085a4  body=6  c=1/0 ---
+//   callers: FUN_00432c30
 
 
 int __stdcall GetClipBox(HDC hdc,LPRECT lprect)
@@ -4076,14 +3165,8 @@ int __stdcall GetClipBox(HDC hdc,LPRECT lprect)
 }
 
 
-// ====================================================================== //
-// addr:      004089d4
-// name:      GetClipboardData
-// signature: (none)
-// body_size: 6
-// callers (4): FUN_00436118, FUN_004462e8, FUN_00446440, FUN_004466c8
-// callees (0): (none)
-// ====================================================================== //
+// --- GetClipboardData  @004089d4  body=6  c=4/0 ---
+//   callers: FUN_00436118, FUN_004462e8, FUN_00446440, FUN_004466c8
 
 
 HANDLE __stdcall GetClipboardData(UINT uFormat)
@@ -4098,14 +3181,8 @@ HANDLE __stdcall GetClipboardData(UINT uFormat)
 }
 
 
-// ====================================================================== //
-// addr:      00401388
-// name:      GetCommandLineA
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_004032a8, FUN_00403310
-// callees (0): (none)
-// ====================================================================== //
+// --- GetCommandLineA  @00401388  body=6  c=2/0 ---
+//   callers: FUN_004032a8, FUN_00403310
 
 
 LPSTR __stdcall GetCommandLineA(void)
@@ -4120,14 +3197,8 @@ LPSTR __stdcall GetCommandLineA(void)
 }
 
 
-// ====================================================================== //
-// addr:      00408224
-// name:      GetComputerNameA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00606788
-// callees (0): (none)
-// ====================================================================== //
+// --- GetComputerNameA  @00408224  body=6  c=1/0 ---
+//   callers: FUN_00606788
 
 
 BOOL __stdcall GetComputerNameA(LPSTR lpBuffer,LPDWORD nSize)
@@ -4142,14 +3213,8 @@ BOOL __stdcall GetComputerNameA(LPSTR lpBuffer,LPDWORD nSize)
 }
 
 
-// ====================================================================== //
-// addr:      0040822c
-// name:      GetConsoleScreenBufferInfo
-// signature: (none)
-// body_size: 6
-// callers (1): ConsoleClear
-// callees (0): (none)
-// ====================================================================== //
+// --- GetConsoleScreenBufferInfo  @0040822c  body=6  c=1/0 ---
+//   callers: ConsoleClear
 
 
 BOOL __stdcall
@@ -4166,14 +3231,8 @@ GetConsoleScreenBufferInfo
 }
 
 
-// ====================================================================== //
-// addr:      004085ac
-// name:      GetCurrentPositionEx
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00432b78
-// callees (0): (none)
-// ====================================================================== //
+// --- GetCurrentPositionEx  @004085ac  body=6  c=1/0 ---
+//   callers: FUN_00432b78
 
 
 BOOL __stdcall GetCurrentPositionEx(HDC hdc,LPPOINT lppt)
@@ -4188,14 +3247,8 @@ BOOL __stdcall GetCurrentPositionEx(HDC hdc,LPPOINT lppt)
 }
 
 
-// ====================================================================== //
-// addr:      00408234
-// name:      GetCurrentProcess
-// signature: (none)
-// body_size: 6
-// callers (6): FUN_0041486c, FUN_004149f0, FUN_0051f148, FUN_0051f1a0, FUN_0051f1c0, FUN_008921b4
-// callees (0): (none)
-// ====================================================================== //
+// --- GetCurrentProcess  @00408234  body=6  c=6/0 ---
+//   callers: FUN_0041486c, FUN_004149f0, FUN_0051f148, FUN_0051f1a0, FUN_0051f1c0, FUN_008921b4
 
 
 HANDLE __stdcall GetCurrentProcess(void)
@@ -4210,14 +3263,8 @@ HANDLE __stdcall GetCurrentProcess(void)
 }
 
 
-// ====================================================================== //
-// addr:      0040823c
-// name:      GetCurrentProcessId
-// signature: (none)
-// body_size: 6
-// callers (6): FUN_00488964, FUN_00488998, FUN_00489870, FUN_00497140, FUN_00607d08, FUN_008e42dc
-// callees (0): (none)
-// ====================================================================== //
+// --- GetCurrentProcessId  @0040823c  body=6  c=6/0 ---
+//   callers: FUN_00488964, FUN_00488998, FUN_00489870, FUN_00497140, FUN_00607d08, FUN_008e42dc
 
 
 DWORD __stdcall GetCurrentProcessId(void)
@@ -4232,14 +3279,7 @@ DWORD __stdcall GetCurrentProcessId(void)
 }
 
 
-// ====================================================================== //
-// addr:      00401440
-// name:      GetCurrentThreadId
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetCurrentThreadId  @00401440  body=6  c=0/0 ---
 
 
 DWORD __stdcall GetCurrentThreadId(void)
@@ -4254,14 +3294,7 @@ DWORD __stdcall GetCurrentThreadId(void)
 }
 
 
-// ====================================================================== //
-// addr:      00401440
-// name:      GetCurrentThreadId
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetCurrentThreadId  @00401440  body=6  c=0/0 ---
 
 
 DWORD __stdcall GetCurrentThreadId(void)
@@ -4276,14 +3309,8 @@ DWORD __stdcall GetCurrentThreadId(void)
 }
 
 
-// ====================================================================== //
-// addr:      004089dc
-// name:      GetCursor
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_0047d610, FUN_00489cec
-// callees (0): (none)
-// ====================================================================== //
+// --- GetCursor  @004089dc  body=6  c=2/0 ---
+//   callers: FUN_0047d610, FUN_00489cec
 
 
 HCURSOR __stdcall GetCursor(void)
@@ -4298,14 +3325,8 @@ HCURSOR __stdcall GetCursor(void)
 }
 
 
-// ====================================================================== //
-// addr:      004089e4
-// name:      GetCursorPos
-// signature: (none)
-// body_size: 6
-// callers (15): FUN_00448730, FUN_00458ef8, FUN_0045e708, FUN_0047a7d4, FUN_0047d008, FUN_0047d44c, FUN_0047d55c, FUN_00489cec, ... +7 more
-// callees (0): (none)
-// ====================================================================== //
+// --- GetCursorPos  @004089e4  body=6  c=15/0 ---
+//   callers: FUN_00448730, FUN_00458ef8, FUN_0045e708, FUN_0047a7d4, ... +11 more
 
 
 BOOL __stdcall GetCursorPos(LPPOINT lpPoint)
@@ -4320,14 +3341,8 @@ BOOL __stdcall GetCursorPos(LPPOINT lpPoint)
 }
 
 
-// ====================================================================== //
-// addr:      004089ec
-// name:      GetDC
-// signature: (none)
-// body_size: 6
-// callers (28): FUN_0043305c, FUN_0043358c, FUN_004336a4, FUN_00433834, FUN_00433a8c, FUN_00435fd0, FUN_00436654, FUN_0043675c, ... +20 more
-// callees (0): (none)
-// ====================================================================== //
+// --- GetDC  @004089ec  body=6  c=28/0 ---
+//   callers: FUN_0043305c, FUN_0043358c, FUN_004336a4, FUN_00433834, ... +24 more
 
 
 HDC __stdcall GetDC(HWND hWnd)
@@ -4342,14 +3357,8 @@ HDC __stdcall GetDC(HWND hWnd)
 }
 
 
-// ====================================================================== //
-// addr:      004089f4
-// name:      GetDCEx
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_00444e54, FUN_00496158
-// callees (0): (none)
-// ====================================================================== //
+// --- GetDCEx  @004089f4  body=6  c=2/0 ---
+//   callers: FUN_00444e54, FUN_00496158
 
 
 HDC __stdcall GetDCEx(HWND hWnd,HRGN hrgnClip,DWORD flags)
@@ -4364,14 +3373,7 @@ HDC __stdcall GetDCEx(HWND hWnd,HRGN hrgnClip,DWORD flags)
 }
 
 
-// ====================================================================== //
-// addr:      004085b4
-// name:      GetDCOrgEx
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetDCOrgEx  @004085b4  body=6  c=0/0 ---
 
 
 BOOL __stdcall GetDCOrgEx(HDC hdc,LPPOINT lppt)
@@ -4386,14 +3388,8 @@ BOOL __stdcall GetDCOrgEx(HDC hdc,LPPOINT lppt)
 }
 
 
-// ====================================================================== //
-// addr:      004085bc
-// name:      GetDIBColorTable
-// signature: (none)
-// body_size: 6
-// callers (3): FUN_0043373c, FUN_0043675c, FUN_00438908
-// callees (0): (none)
-// ====================================================================== //
+// --- GetDIBColorTable  @004085bc  body=6  c=3/0 ---
+//   callers: FUN_0043373c, FUN_0043675c, FUN_00438908
 
 
 UINT __stdcall GetDIBColorTable(HDC hdc,UINT iStart,UINT cEntries,RGBQUAD *prgbq)
@@ -4408,14 +3404,8 @@ UINT __stdcall GetDIBColorTable(HDC hdc,UINT iStart,UINT cEntries,RGBQUAD *prgbq
 }
 
 
-// ====================================================================== //
-// addr:      004085c4
-// name:      GetDIBits
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_00433efc, FUN_0043675c
-// callees (0): (none)
-// ====================================================================== //
+// --- GetDIBits  @004085c4  body=6  c=2/0 ---
+//   callers: FUN_00433efc, FUN_0043675c
 
 
 int __stdcall
@@ -4431,14 +3421,8 @@ GetDIBits(HDC hdc,HBITMAP hbm,UINT start,UINT cLines,LPVOID lpvBits,LPBITMAPINFO
 }
 
 
-// ====================================================================== //
-// addr:      0040824c
-// name:      GetDateFormatA
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_0040f1c4, FUN_0040f330
-// callees (0): (none)
-// ====================================================================== //
+// --- GetDateFormatA  @0040824c  body=6  c=2/0 ---
+//   callers: FUN_0040f1c4, FUN_0040f330
 
 
 int __stdcall
@@ -4455,14 +3439,8 @@ GetDateFormatA(LCID Locale,DWORD dwFlags,SYSTEMTIME *lpDate,LPCSTR lpFormat,LPST
 }
 
 
-// ====================================================================== //
-// addr:      004089fc
-// name:      GetDesktopWindow
-// signature: (none)
-// body_size: 6
-// callers (3): FUN_00488e74, FUN_00489a1c, FUN_00489cec
-// callees (0): (none)
-// ====================================================================== //
+// --- GetDesktopWindow  @004089fc  body=6  c=3/0 ---
+//   callers: FUN_00488e74, FUN_00489a1c, FUN_00489cec
 
 
 HWND __stdcall GetDesktopWindow(void)
@@ -4477,14 +3455,8 @@ HWND __stdcall GetDesktopWindow(void)
 }
 
 
-// ====================================================================== //
-// addr:      004085cc
-// name:      GetDeviceCaps
-// signature: (none)
-// body_size: 6
-// callers (11): FUN_0043358c, FUN_004336a4, FUN_00433a8c, FUN_0043675c, FUN_00437a8c, FUN_004391a0, FUN_00479fa4, FUN_004d43cc, ... +3 more
-// callees (0): (none)
-// ====================================================================== //
+// --- GetDeviceCaps  @004085cc  body=6  c=11/0 ---
+//   callers: FUN_0043358c, FUN_004336a4, FUN_00433a8c, FUN_0043675c, ... +7 more
 
 
 int __stdcall GetDeviceCaps(HDC hdc,int index)
@@ -4499,14 +3471,7 @@ int __stdcall GetDeviceCaps(HDC hdc,int index)
 }
 
 
-// ====================================================================== //
-// addr:      00408254
-// name:      GetDiskFreeSpaceA
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetDiskFreeSpaceA  @00408254  body=6  c=0/0 ---
 
 
 BOOL __stdcall
@@ -4524,14 +3489,8 @@ GetDiskFreeSpaceA(LPCSTR lpRootPathName,LPDWORD lpSectorsPerCluster,LPDWORD lpBy
 }
 
 
-// ====================================================================== //
-// addr:      00408a04
-// name:      GetDlgItem
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0043f564
-// callees (0): (none)
-// ====================================================================== //
+// --- GetDlgItem  @00408a04  body=6  c=1/0 ---
+//   callers: FUN_0043f564
 
 
 HWND __stdcall GetDlgItem(HWND hDlg,int nIDDlgItem)
@@ -4546,14 +3505,7 @@ HWND __stdcall GetDlgItem(HWND hDlg,int nIDDlgItem)
 }
 
 
-// ====================================================================== //
-// addr:      00408a0c
-// name:      GetDoubleClickTime
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetDoubleClickTime  @00408a0c  body=6  c=0/0 ---
 
 
 UINT __stdcall GetDoubleClickTime(void)
@@ -4568,14 +3520,8 @@ UINT __stdcall GetDoubleClickTime(void)
 }
 
 
-// ====================================================================== //
-// addr:      004085d4
-// name:      GetEnhMetaFileBits
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00435f44
-// callees (0): (none)
-// ====================================================================== //
+// --- GetEnhMetaFileBits  @004085d4  body=6  c=1/0 ---
+//   callers: FUN_00435f44
 
 
 UINT __stdcall GetEnhMetaFileBits(HENHMETAFILE hEMF,UINT nSize,LPBYTE lpData)
@@ -4590,14 +3536,8 @@ UINT __stdcall GetEnhMetaFileBits(HENHMETAFILE hEMF,UINT nSize,LPBYTE lpData)
 }
 
 
-// ====================================================================== //
-// addr:      004085dc
-// name:      GetEnhMetaFileHeader
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_00435a1c, FUN_00436118
-// callees (0): (none)
-// ====================================================================== //
+// --- GetEnhMetaFileHeader  @004085dc  body=6  c=2/0 ---
+//   callers: FUN_00435a1c, FUN_00436118
 
 
 UINT __stdcall GetEnhMetaFileHeader(HENHMETAFILE hemf,UINT nSize,LPENHMETAHEADER lpEnhMetaHeader)
@@ -4612,14 +3552,7 @@ UINT __stdcall GetEnhMetaFileHeader(HENHMETAFILE hemf,UINT nSize,LPENHMETAHEADER
 }
 
 
-// ====================================================================== //
-// addr:      004085e4
-// name:      GetEnhMetaFilePaletteEntries
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetEnhMetaFilePaletteEntries  @004085e4  body=6  c=0/0 ---
 
 
 UINT __stdcall
@@ -4635,14 +3568,8 @@ GetEnhMetaFilePaletteEntries(HENHMETAFILE hemf,UINT nNumEntries,LPPALETTEENTRY l
 }
 
 
-// ====================================================================== //
-// addr:      0040825c
-// name:      GetExitCodeThread
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0042e31c
-// callees (0): (none)
-// ====================================================================== //
+// --- GetExitCodeThread  @0040825c  body=6  c=1/0 ---
+//   callers: FUN_0042e31c
 
 
 BOOL __stdcall GetExitCodeThread(HANDLE hThread,LPDWORD lpExitCode)
@@ -4657,14 +3584,8 @@ BOOL __stdcall GetExitCodeThread(HANDLE hThread,LPDWORD lpExitCode)
 }
 
 
-// ====================================================================== //
-// addr:      00408264
-// name:      GetFileAttributesA
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_0040cec0, FUN_004496b8
-// callees (0): (none)
-// ====================================================================== //
+// --- GetFileAttributesA  @00408264  body=6  c=2/0 ---
+//   callers: FUN_0040cec0, FUN_004496b8
 
 
 DWORD __stdcall GetFileAttributesA(LPCSTR lpFileName)
@@ -4679,14 +3600,8 @@ DWORD __stdcall GetFileAttributesA(LPCSTR lpFileName)
 }
 
 
-// ====================================================================== //
-// addr:      00401300
-// name:      GetFileSize
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_004035d4
-// callees (0): (none)
-// ====================================================================== //
+// --- GetFileSize  @00401300  body=6  c=1/0 ---
+//   callers: FUN_004035d4
 
 
 DWORD __stdcall GetFileSize(HANDLE hFile,LPDWORD lpFileSizeHigh)
@@ -4701,14 +3616,8 @@ DWORD __stdcall GetFileSize(HANDLE hFile,LPDWORD lpFileSizeHigh)
 }
 
 
-// ====================================================================== //
-// addr:      00401300
-// name:      GetFileSize
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_004035d4
-// callees (0): (none)
-// ====================================================================== //
+// --- GetFileSize  @00401300  body=6  c=1/0 ---
+//   callers: FUN_004035d4
 
 
 DWORD __stdcall GetFileSize(HANDLE hFile,LPDWORD lpFileSizeHigh)
@@ -4723,14 +3632,8 @@ DWORD __stdcall GetFileSize(HANDLE hFile,LPDWORD lpFileSizeHigh)
 }
 
 
-// ====================================================================== //
-// addr:      004012f8
-// name:      GetFileType
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_004035d4
-// callees (0): (none)
-// ====================================================================== //
+// --- GetFileType  @004012f8  body=6  c=1/0 ---
+//   callers: FUN_004035d4
 
 
 DWORD __stdcall GetFileType(HANDLE hFile)
@@ -4745,14 +3648,8 @@ DWORD __stdcall GetFileType(HANDLE hFile)
 }
 
 
-// ====================================================================== //
-// addr:      00408494
-// name:      GetFileVersionInfoA
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_00411674, FUN_00891cf0
-// callees (0): (none)
-// ====================================================================== //
+// --- GetFileVersionInfoA  @00408494  body=6  c=2/0 ---
+//   callers: FUN_00411674, FUN_00891cf0
 
 
 BOOL __stdcall GetFileVersionInfoA(LPCSTR lptstrFilename,DWORD dwHandle,DWORD dwLen,LPVOID lpData)
@@ -4767,14 +3664,8 @@ BOOL __stdcall GetFileVersionInfoA(LPCSTR lptstrFilename,DWORD dwHandle,DWORD dw
 }
 
 
-// ====================================================================== //
-// addr:      0040849c
-// name:      GetFileVersionInfoSizeA
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_00411674, FUN_00891cf0
-// callees (0): (none)
-// ====================================================================== //
+// --- GetFileVersionInfoSizeA  @0040849c  body=6  c=2/0 ---
+//   callers: FUN_00411674, FUN_00891cf0
 
 
 DWORD __stdcall GetFileVersionInfoSizeA(LPCSTR lptstrFilename,LPDWORD lpdwHandle)
@@ -4789,14 +3680,8 @@ DWORD __stdcall GetFileVersionInfoSizeA(LPCSTR lptstrFilename,LPDWORD lpdwHandle
 }
 
 
-// ====================================================================== //
-// addr:      00408a14
-// name:      GetFocus
-// signature: (none)
-// body_size: 6
-// callers (6): FUN_00452fc8, FUN_004779e4, FUN_0047ba80, FUN_004922dc, FUN_005e5f40, FUN_005ea128
-// callees (0): (none)
-// ====================================================================== //
+// --- GetFocus  @00408a14  body=6  c=6/0 ---
+//   callers: FUN_00452fc8, FUN_004779e4, FUN_0047ba80, FUN_004922dc, FUN_005e5f40, FUN_005ea128
 
 
 HWND __stdcall GetFocus(void)
@@ -4811,14 +3696,8 @@ HWND __stdcall GetFocus(void)
 }
 
 
-// ====================================================================== //
-// addr:      004085ec
-// name:      GetFontLanguageInfo
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_008a0848
-// callees (0): (none)
-// ====================================================================== //
+// --- GetFontLanguageInfo  @004085ec  body=6  c=1/0 ---
+//   callers: FUN_008a0848
 
 
 DWORD __stdcall GetFontLanguageInfo(HDC hdc)
@@ -4833,14 +3712,8 @@ DWORD __stdcall GetFontLanguageInfo(HDC hdc)
 }
 
 
-// ====================================================================== //
-// addr:      00408a1c
-// name:      GetForegroundWindow
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00490958
-// callees (0): (none)
-// ====================================================================== //
+// --- GetForegroundWindow  @00408a1c  body=6  c=1/0 ---
+//   callers: FUN_00490958
 
 
 HWND __stdcall GetForegroundWindow(void)
@@ -4855,14 +3728,8 @@ HWND __stdcall GetForegroundWindow(void)
 }
 
 
-// ====================================================================== //
-// addr:      00408274
-// name:      GetFullPathNameA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0040d240
-// callees (0): (none)
-// ====================================================================== //
+// --- GetFullPathNameA  @00408274  body=6  c=1/0 ---
+//   callers: FUN_0040d240
 
 
 DWORD __stdcall
@@ -4878,14 +3745,8 @@ GetFullPathNameA(LPCSTR lpFileName,DWORD nBufferLength,LPSTR lpBuffer,LPSTR *lpF
 }
 
 
-// ====================================================================== //
-// addr:      00408274
-// name:      GetFullPathNameA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0040d240
-// callees (0): (none)
-// ====================================================================== //
+// --- GetFullPathNameA  @00408274  body=6  c=1/0 ---
+//   callers: FUN_0040d240
 
 
 DWORD __stdcall
@@ -4901,14 +3762,8 @@ GetFullPathNameA(LPCSTR lpFileName,DWORD nBufferLength,LPSTR lpBuffer,LPSTR *lpF
 }
 
 
-// ====================================================================== //
-// addr:      00408284
-// name:      GetFullPathNameW
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_008d3ac0
-// callees (0): (none)
-// ====================================================================== //
+// --- GetFullPathNameW  @00408284  body=6  c=1/0 ---
+//   callers: FUN_008d3ac0
 
 
 DWORD __stdcall
@@ -4924,14 +3779,8 @@ GetFullPathNameW(LPCWSTR lpFileName,DWORD nBufferLength,LPWSTR lpBuffer,LPWSTR *
 }
 
 
-// ====================================================================== //
-// addr:      004085f4
-// name:      GetGlyphOutlineA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_005406d8
-// callees (0): (none)
-// ====================================================================== //
+// --- GetGlyphOutlineA  @004085f4  body=6  c=1/0 ---
+//   callers: FUN_005406d8
 
 
 DWORD __stdcall
@@ -4948,14 +3797,8 @@ GetGlyphOutlineA(HDC hdc,UINT uChar,UINT fuFormat,LPGLYPHMETRICS lpgm,DWORD cjBu
 }
 
 
-// ====================================================================== //
-// addr:      004085fc
-// name:      GetGlyphOutlineW
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_00540b9c, FUN_00540df0
-// callees (0): (none)
-// ====================================================================== //
+// --- GetGlyphOutlineW  @004085fc  body=6  c=2/0 ---
+//   callers: FUN_00540b9c, FUN_00540df0
 
 
 DWORD __stdcall
@@ -4972,14 +3815,8 @@ GetGlyphOutlineW(HDC hdc,UINT uChar,UINT fuFormat,LPGLYPHMETRICS lpgm,DWORD cjBu
 }
 
 
-// ====================================================================== //
-// addr:      00408a24
-// name:      GetIconInfo
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_00433fd0, FUN_0047d610
-// callees (0): (none)
-// ====================================================================== //
+// --- GetIconInfo  @00408a24  body=6  c=2/0 ---
+//   callers: FUN_00433fd0, FUN_0047d610
 
 
 BOOL __stdcall GetIconInfo(HICON hIcon,PICONINFO piconinfo)
@@ -4994,14 +3831,8 @@ BOOL __stdcall GetIconInfo(HICON hIcon,PICONINFO piconinfo)
 }
 
 
-// ====================================================================== //
-// addr:      00408a2c
-// name:      GetKeyNameTextA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00480a54
-// callees (0): (none)
-// ====================================================================== //
+// --- GetKeyNameTextA  @00408a2c  body=6  c=1/0 ---
+//   callers: FUN_00480a54
 
 
 int __stdcall GetKeyNameTextA(LONG lParam,LPSTR lpString,int cchSize)
@@ -5016,14 +3847,8 @@ int __stdcall GetKeyNameTextA(LONG lParam,LPSTR lpString,int cchSize)
 }
 
 
-// ====================================================================== //
-// addr:      00408a34
-// name:      GetKeyNameTextW
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_008e0d30
-// callees (0): (none)
-// ====================================================================== //
+// --- GetKeyNameTextW  @00408a34  body=6  c=1/0 ---
+//   callers: FUN_008e0d30
 
 
 int __stdcall GetKeyNameTextW(LONG lParam,LPWSTR lpString,int cchSize)
@@ -5038,14 +3863,8 @@ int __stdcall GetKeyNameTextW(LONG lParam,LPWSTR lpString,int cchSize)
 }
 
 
-// ====================================================================== //
-// addr:      00408a3c
-// name:      GetKeyState
-// signature: (none)
-// body_size: 6
-// callers (7): FUN_00452fc8, FUN_0047373c, FUN_00473790, FUN_0048965c, FUN_005a2438, FUN_005f9be0, FUN_008b888c
-// callees (0): (none)
-// ====================================================================== //
+// --- GetKeyState  @00408a3c  body=6  c=7/0 ---
+//   callers: FUN_00452fc8, FUN_0047373c, FUN_00473790, FUN_0048965c, FUN_005a2438, FUN_005f9be0, FUN_008b888c
 
 
 SHORT __stdcall GetKeyState(int nVirtKey)
@@ -5060,14 +3879,8 @@ SHORT __stdcall GetKeyState(int nVirtKey)
 }
 
 
-// ====================================================================== //
-// addr:      00408a44
-// name:      GetKeyboardLayout
-// signature: (none)
-// body_size: 6
-// callers (4): FUN_00479fa4, FUN_008e14dc, FUN_008e1874, FUN_008e4fcc
-// callees (0): (none)
-// ====================================================================== //
+// --- GetKeyboardLayout  @00408a44  body=6  c=4/0 ---
+//   callers: FUN_00479fa4, FUN_008e14dc, FUN_008e1874, FUN_008e4fcc
 
 
 HKL __stdcall GetKeyboardLayout(DWORD idThread)
@@ -5082,14 +3895,8 @@ HKL __stdcall GetKeyboardLayout(DWORD idThread)
 }
 
 
-// ====================================================================== //
-// addr:      00408a4c
-// name:      GetKeyboardLayoutList
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0047a510
-// callees (0): (none)
-// ====================================================================== //
+// --- GetKeyboardLayoutList  @00408a4c  body=6  c=1/0 ---
+//   callers: FUN_0047a510
 
 
 int __stdcall GetKeyboardLayoutList(int nBuff,HKL *lpList)
@@ -5104,14 +3911,8 @@ int __stdcall GetKeyboardLayoutList(int nBuff,HKL *lpList)
 }
 
 
-// ====================================================================== //
-// addr:      00408a54
-// name:      GetKeyboardState
-// signature: (none)
-// body_size: 6
-// callers (3): FUN_0048cdbc, FUN_005a27d0, FUN_005e608c
-// callees (0): (none)
-// ====================================================================== //
+// --- GetKeyboardState  @00408a54  body=6  c=3/0 ---
+//   callers: FUN_0048cdbc, FUN_005a27d0, FUN_005e608c
 
 
 BOOL __stdcall GetKeyboardState(PBYTE lpKeyState)
@@ -5126,14 +3927,8 @@ BOOL __stdcall GetKeyboardState(PBYTE lpKeyState)
 }
 
 
-// ====================================================================== //
-// addr:      004043a8
-// name:      GetKeyboardType
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_004043b0
-// callees (0): (none)
-// ====================================================================== //
+// --- GetKeyboardType  @004043a8  body=6  c=1/0 ---
+//   callers: FUN_004043b0
 
 
 int __stdcall GetKeyboardType(int nTypeFlag)
@@ -5148,14 +3943,8 @@ int __stdcall GetKeyboardType(int nTypeFlag)
 }
 
 
-// ====================================================================== //
-// addr:      00408a5c
-// name:      GetLastActivePopup
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_0047c34c, FUN_00490958
-// callees (0): (none)
-// ====================================================================== //
+// --- GetLastActivePopup  @00408a5c  body=6  c=2/0 ---
+//   callers: FUN_0047c34c, FUN_00490958
 
 
 HWND __stdcall GetLastActivePopup(HWND hWnd)
@@ -5170,14 +3959,8 @@ HWND __stdcall GetLastActivePopup(HWND hWnd)
 }
 
 
-// ====================================================================== //
-// addr:      00401390
-// name:      GetLastError
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_004035b4, FUN_004035d4
-// callees (0): (none)
-// ====================================================================== //
+// --- GetLastError  @00401390  body=6  c=2/0 ---
+//   callers: FUN_004035b4, FUN_004035d4
 
 
 DWORD __stdcall GetLastError(void)
@@ -5192,14 +3975,8 @@ DWORD __stdcall GetLastError(void)
 }
 
 
-// ====================================================================== //
-// addr:      00401390
-// name:      GetLastError
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_004035b4, FUN_004035d4
-// callees (0): (none)
-// ====================================================================== //
+// --- GetLastError  @00401390  body=6  c=2/0 ---
+//   callers: FUN_004035b4, FUN_004035d4
 
 
 DWORD __stdcall GetLastError(void)
@@ -5214,14 +3991,8 @@ DWORD __stdcall GetLastError(void)
 }
 
 
-// ====================================================================== //
-// addr:      00408294
-// name:      GetLocalTime
-// signature: (none)
-// body_size: 6
-// callers (4): FUN_0040efc0, FUN_0040f008, FUN_0040f058, FUN_008916c4
-// callees (0): (none)
-// ====================================================================== //
+// --- GetLocalTime  @00408294  body=6  c=4/0 ---
+//   callers: FUN_0040efc0, FUN_0040f008, FUN_0040f058, FUN_008916c4
 
 
 void __stdcall GetLocalTime(LPSYSTEMTIME lpSystemTime)
@@ -5234,14 +4005,8 @@ void __stdcall GetLocalTime(LPSYSTEMTIME lpSystemTime)
 }
 
 
-// ====================================================================== //
-// addr:      00401398
-// name:      GetLocaleInfoA
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_004071b0, FUN_00407b38
-// callees (0): (none)
-// ====================================================================== //
+// --- GetLocaleInfoA  @00401398  body=6  c=2/0 ---
+//   callers: FUN_004071b0, FUN_00407b38
 
 
 int __stdcall GetLocaleInfoA(LCID Locale,LCTYPE LCType,LPSTR lpLCData,int cchData)
@@ -5256,14 +4021,8 @@ int __stdcall GetLocaleInfoA(LCID Locale,LCTYPE LCType,LPSTR lpLCData,int cchDat
 }
 
 
-// ====================================================================== //
-// addr:      00401398
-// name:      GetLocaleInfoA
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_004071b0, FUN_00407b38
-// callees (0): (none)
-// ====================================================================== //
+// --- GetLocaleInfoA  @00401398  body=6  c=2/0 ---
+//   callers: FUN_004071b0, FUN_00407b38
 
 
 int __stdcall GetLocaleInfoA(LCID Locale,LCTYPE LCType,LPSTR lpLCData,int cchData)
@@ -5278,14 +4037,8 @@ int __stdcall GetLocaleInfoA(LCID Locale,LCTYPE LCType,LPSTR lpLCData,int cchDat
 }
 
 
-// ====================================================================== //
-// addr:      00408a64
-// name:      GetMenu
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_00476954, FUN_00476a1c
-// callees (0): (none)
-// ====================================================================== //
+// --- GetMenu  @00408a64  body=6  c=2/0 ---
+//   callers: FUN_00476954, FUN_00476a1c
 
 
 HMENU __stdcall GetMenu(HWND hWnd)
@@ -5300,14 +4053,8 @@ HMENU __stdcall GetMenu(HWND hWnd)
 }
 
 
-// ====================================================================== //
-// addr:      00408a6c
-// name:      GetMenuItemCount
-// signature: (none)
-// body_size: 6
-// callers (3): FUN_00481824, FUN_00484d5c, FUN_004851b0
-// callees (0): (none)
-// ====================================================================== //
+// --- GetMenuItemCount  @00408a6c  body=6  c=3/0 ---
+//   callers: FUN_00481824, FUN_00484d5c, FUN_004851b0
 
 
 int __stdcall GetMenuItemCount(HMENU hMenu)
@@ -5322,14 +4069,8 @@ int __stdcall GetMenuItemCount(HMENU hMenu)
 }
 
 
-// ====================================================================== //
-// addr:      00408a74
-// name:      GetMenuItemID
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_0048506c, FUN_00485328
-// callees (0): (none)
-// ====================================================================== //
+// --- GetMenuItemID  @00408a74  body=6  c=2/0 ---
+//   callers: FUN_0048506c, FUN_00485328
 
 
 UINT __stdcall GetMenuItemID(HMENU hMenu,int nPos)
@@ -5344,14 +4085,8 @@ UINT __stdcall GetMenuItemID(HMENU hMenu,int nPos)
 }
 
 
-// ====================================================================== //
-// addr:      00408a7c
-// name:      GetMenuItemInfoA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00484ca0
-// callees (0): (none)
-// ====================================================================== //
+// --- GetMenuItemInfoA  @00408a7c  body=6  c=1/0 ---
+//   callers: FUN_00484ca0
 
 
 BOOL __stdcall GetMenuItemInfoA(HMENU hmenu,UINT item,BOOL fByPosition,LPMENUITEMINFOA lpmii)
@@ -5366,14 +4101,8 @@ BOOL __stdcall GetMenuItemInfoA(HMENU hmenu,UINT item,BOOL fByPosition,LPMENUITE
 }
 
 
-// ====================================================================== //
-// addr:      00408a84
-// name:      GetMenuItemInfoW
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_008e1714, FUN_008e17e4
-// callees (0): (none)
-// ====================================================================== //
+// --- GetMenuItemInfoW  @00408a84  body=6  c=2/0 ---
+//   callers: FUN_008e1714, FUN_008e17e4
 
 
 BOOL __stdcall GetMenuItemInfoW(HMENU hmenu,UINT item,BOOL fByPosition,LPMENUITEMINFOW lpmii)
@@ -5388,14 +4117,8 @@ BOOL __stdcall GetMenuItemInfoW(HMENU hmenu,UINT item,BOOL fByPosition,LPMENUITE
 }
 
 
-// ====================================================================== //
-// addr:      00408a8c
-// name:      GetMenuState
-// signature: (none)
-// body_size: 6
-// callers (4): FUN_00481824, FUN_00484d5c, FUN_004851b0, FUN_00485328
-// callees (0): (none)
-// ====================================================================== //
+// --- GetMenuState  @00408a8c  body=6  c=4/0 ---
+//   callers: FUN_00481824, FUN_00484d5c, FUN_004851b0, FUN_00485328
 
 
 UINT __stdcall GetMenuState(HMENU hMenu,UINT uId,UINT uFlags)
@@ -5410,14 +4133,8 @@ UINT __stdcall GetMenuState(HMENU hMenu,UINT uId,UINT uFlags)
 }
 
 
-// ====================================================================== //
-// addr:      00408a94
-// name:      GetMenuStringA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00485328
-// callees (0): (none)
-// ====================================================================== //
+// --- GetMenuStringA  @00408a94  body=6  c=1/0 ---
+//   callers: FUN_00485328
 
 
 int __stdcall GetMenuStringA(HMENU hMenu,UINT uIDItem,LPSTR lpString,int cchMax,UINT flags)
@@ -5432,14 +4149,8 @@ int __stdcall GetMenuStringA(HMENU hMenu,UINT uIDItem,LPSTR lpString,int cchMax,
 }
 
 
-// ====================================================================== //
-// addr:      00408a9c
-// name:      GetMenuStringW
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_008e1770
-// callees (0): (none)
-// ====================================================================== //
+// --- GetMenuStringW  @00408a9c  body=6  c=1/0 ---
+//   callers: FUN_008e1770
 
 
 int __stdcall GetMenuStringW(HMENU hMenu,UINT uIDItem,LPWSTR lpString,int cchMax,UINT flags)
@@ -5454,14 +4165,7 @@ int __stdcall GetMenuStringW(HMENU hMenu,UINT uIDItem,LPWSTR lpString,int cchMax
 }
 
 
-// ====================================================================== //
-// addr:      00408aac
-// name:      GetMessageTime
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetMessageTime  @00408aac  body=6  c=0/0 ---
 
 
 LONG __stdcall GetMessageTime(void)
@@ -5476,14 +4180,8 @@ LONG __stdcall GetMessageTime(void)
 }
 
 
-// ====================================================================== //
-// addr:      004013a0
-// name:      GetModuleFileNameA
-// signature: (none)
-// body_size: 6
-// callers (3): FUN_00403310, FUN_00406f1c, FUN_004071b0
-// callees (0): (none)
-// ====================================================================== //
+// --- GetModuleFileNameA  @004013a0  body=6  c=3/0 ---
+//   callers: FUN_00403310, FUN_00406f1c, FUN_004071b0
 
 
 DWORD __stdcall GetModuleFileNameA(HMODULE hModule,LPSTR lpFilename,DWORD nSize)
@@ -5498,14 +4196,8 @@ DWORD __stdcall GetModuleFileNameA(HMODULE hModule,LPSTR lpFilename,DWORD nSize)
 }
 
 
-// ====================================================================== //
-// addr:      004013a0
-// name:      GetModuleFileNameA
-// signature: (none)
-// body_size: 6
-// callers (3): FUN_00403310, FUN_00406f1c, FUN_004071b0
-// callees (0): (none)
-// ====================================================================== //
+// --- GetModuleFileNameA  @004013a0  body=6  c=3/0 ---
+//   callers: FUN_00403310, FUN_00406f1c, FUN_004071b0
 
 
 DWORD __stdcall GetModuleFileNameA(HMODULE hModule,LPSTR lpFilename,DWORD nSize)
@@ -5520,14 +4212,8 @@ DWORD __stdcall GetModuleFileNameA(HMODULE hModule,LPSTR lpFilename,DWORD nSize)
 }
 
 
-// ====================================================================== //
-// addr:      004013a0
-// name:      GetModuleFileNameA
-// signature: (none)
-// body_size: 6
-// callers (3): FUN_00403310, FUN_00406f1c, FUN_004071b0
-// callees (0): (none)
-// ====================================================================== //
+// --- GetModuleFileNameA  @004013a0  body=6  c=3/0 ---
+//   callers: FUN_00403310, FUN_00406f1c, FUN_004071b0
 
 
 DWORD __stdcall GetModuleFileNameA(HMODULE hModule,LPSTR lpFilename,DWORD nSize)
@@ -5542,14 +4228,8 @@ DWORD __stdcall GetModuleFileNameA(HMODULE hModule,LPSTR lpFilename,DWORD nSize)
 }
 
 
-// ====================================================================== //
-// addr:      004013a8
-// name:      GetModuleHandleA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00406fd8
-// callees (0): (none)
-// ====================================================================== //
+// --- GetModuleHandleA  @004013a8  body=6  c=1/0 ---
+//   callers: FUN_00406fd8
 
 
 HMODULE __stdcall GetModuleHandleA(LPCSTR lpModuleName)
@@ -5564,14 +4244,8 @@ HMODULE __stdcall GetModuleHandleA(LPCSTR lpModuleName)
 }
 
 
-// ====================================================================== //
-// addr:      004013a8
-// name:      GetModuleHandleA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00406fd8
-// callees (0): (none)
-// ====================================================================== //
+// --- GetModuleHandleA  @004013a8  body=6  c=1/0 ---
+//   callers: FUN_00406fd8
 
 
 HMODULE __stdcall GetModuleHandleA(LPCSTR lpModuleName)
@@ -5586,14 +4260,8 @@ HMODULE __stdcall GetModuleHandleA(LPCSTR lpModuleName)
 }
 
 
-// ====================================================================== //
-// addr:      004013a8
-// name:      GetModuleHandleA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00406fd8
-// callees (0): (none)
-// ====================================================================== //
+// --- GetModuleHandleA  @004013a8  body=6  c=1/0 ---
+//   callers: FUN_00406fd8
 
 
 HMODULE __stdcall GetModuleHandleA(LPCSTR lpModuleName)
@@ -5608,14 +4276,8 @@ HMODULE __stdcall GetModuleHandleA(LPCSTR lpModuleName)
 }
 
 
-// ====================================================================== //
-// addr:      00408604
-// name:      GetObjectA
-// signature: (none)
-// body_size: 6
-// callers (13): FUN_004315c4, FUN_0043305c, FUN_004337e0, FUN_00433dac, FUN_0043675c, FUN_00436dc0, FUN_00436e24, FUN_00437828, ... +5 more
-// callees (0): (none)
-// ====================================================================== //
+// --- GetObjectA  @00408604  body=6  c=13/0 ---
+//   callers: FUN_004315c4, FUN_0043305c, FUN_004337e0, FUN_00433dac, ... +9 more
 
 
 int __stdcall GetObjectA(HANDLE h,int c,LPVOID pv)
@@ -5630,14 +4292,7 @@ int __stdcall GetObjectA(HANDLE h,int c,LPVOID pv)
 }
 
 
-// ====================================================================== //
-// addr:      0040860c
-// name:      GetObjectType
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetObjectType  @0040860c  body=6  c=0/0 ---
 
 
 DWORD __stdcall GetObjectType(HGDIOBJ h)
@@ -5652,14 +4307,8 @@ DWORD __stdcall GetObjectType(HGDIOBJ h)
 }
 
 
-// ====================================================================== //
-// addr:      00408614
-// name:      GetPaletteEntries
-// signature: (none)
-// body_size: 6
-// callers (4): FUN_004336a4, FUN_004337e0, FUN_00436dc0, FUN_004d3abc
-// callees (0): (none)
-// ====================================================================== //
+// --- GetPaletteEntries  @00408614  body=6  c=4/0 ---
+//   callers: FUN_004336a4, FUN_004337e0, FUN_00436dc0, FUN_004d3abc
 
 
 UINT __stdcall GetPaletteEntries(HPALETTE hpal,UINT iStart,UINT cEntries,LPPALETTEENTRY pPalEntries)
@@ -5674,14 +4323,8 @@ UINT __stdcall GetPaletteEntries(HPALETTE hpal,UINT iStart,UINT cEntries,LPPALET
 }
 
 
-// ====================================================================== //
-// addr:      00408abc
-// name:      GetParent
-// signature: (none)
-// body_size: 6
-// callers (7): FUN_0043f5b8, FUN_0047c4d8, FUN_00488dbc, FUN_004898d0, FUN_0048a384, FUN_005ea128, FUN_008e33dc
-// callees (0): (none)
-// ====================================================================== //
+// --- GetParent  @00408abc  body=6  c=7/0 ---
+//   callers: FUN_0043f5b8, FUN_0047c4d8, FUN_00488dbc, FUN_004898d0, FUN_0048a384, FUN_005ea128, FUN_008e33dc
 
 
 HWND __stdcall GetParent(HWND hWnd)
@@ -5696,14 +4339,8 @@ HWND __stdcall GetParent(HWND hWnd)
 }
 
 
-// ====================================================================== //
-// addr:      0040861c
-// name:      GetPixel
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00432bbc
-// callees (0): (none)
-// ====================================================================== //
+// --- GetPixel  @0040861c  body=6  c=1/0 ---
+//   callers: FUN_00432bbc
 
 
 COLORREF __stdcall GetPixel(HDC hdc,int x,int y)
@@ -5718,14 +4355,8 @@ COLORREF __stdcall GetPixel(HDC hdc,int x,int y)
 }
 
 
-// ====================================================================== //
-// addr:      00408624
-// name:      GetPixelFormat
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00577e14
-// callees (0): (none)
-// ====================================================================== //
+// --- GetPixelFormat  @00408624  body=6  c=1/0 ---
+//   callers: FUN_00577e14
 
 
 int __stdcall GetPixelFormat(HDC hdc)
@@ -5740,14 +4371,8 @@ int __stdcall GetPixelFormat(HDC hdc)
 }
 
 
-// ====================================================================== //
-// addr:      00408ac4
-// name:      GetPropA
-// signature: (none)
-// body_size: 6
-// callers (3): FUN_0043f888, FUN_00488998, FUN_00489870
-// callees (0): (none)
-// ====================================================================== //
+// --- GetPropA  @00408ac4  body=6  c=3/0 ---
+//   callers: FUN_0043f888, FUN_00488998, FUN_00489870
 
 
 HANDLE __stdcall GetPropA(HWND hWnd,LPCSTR lpString)
@@ -5762,14 +4387,8 @@ HANDLE __stdcall GetPropA(HWND hWnd,LPCSTR lpString)
 }
 
 
-// ====================================================================== //
-// addr:      0040862c
-// name:      GetRgnBox
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0045c998
-// callees (0): (none)
-// ====================================================================== //
+// --- GetRgnBox  @0040862c  body=6  c=1/0 ---
+//   callers: FUN_0045c998
 
 
 int __stdcall GetRgnBox(HRGN hrgn,LPRECT lprc)
@@ -5784,14 +4403,7 @@ int __stdcall GetRgnBox(HRGN hrgn,LPRECT lprc)
 }
 
 
-// ====================================================================== //
-// addr:      00408acc
-// name:      GetScrollInfo
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetScrollInfo  @00408acc  body=6  c=0/0 ---
 
 
 BOOL __stdcall GetScrollInfo(HWND hwnd,int nBar,LPSCROLLINFO lpsi)
@@ -5806,14 +4418,8 @@ BOOL __stdcall GetScrollInfo(HWND hwnd,int nBar,LPSCROLLINFO lpsi)
 }
 
 
-// ====================================================================== //
-// addr:      00408ad4
-// name:      GetScrollPos
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_00459c94, FUN_005ece08
-// callees (0): (none)
-// ====================================================================== //
+// --- GetScrollPos  @00408ad4  body=6  c=2/0 ---
+//   callers: FUN_00459c94, FUN_005ece08
 
 
 int __stdcall GetScrollPos(HWND hWnd,int nBar)
@@ -5828,14 +4434,8 @@ int __stdcall GetScrollPos(HWND hWnd,int nBar)
 }
 
 
-// ====================================================================== //
-// addr:      00408adc
-// name:      GetScrollRange
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_005ecff8
-// callees (0): (none)
-// ====================================================================== //
+// --- GetScrollRange  @00408adc  body=6  c=1/0 ---
+//   callers: FUN_005ecff8
 
 
 BOOL __stdcall GetScrollRange(HWND hWnd,int nBar,LPINT lpMinPos,LPINT lpMaxPos)
@@ -5850,14 +4450,8 @@ BOOL __stdcall GetScrollRange(HWND hWnd,int nBar,LPINT lpMinPos,LPINT lpMaxPos)
 }
 
 
-// ====================================================================== //
-// addr:      004013b8
-// name:      GetStartupInfoA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00401460
-// callees (0): (none)
-// ====================================================================== //
+// --- GetStartupInfoA  @004013b8  body=6  c=1/0 ---
+//   callers: FUN_00401460
 
 
 void __stdcall GetStartupInfoA(LPSTARTUPINFOA lpStartupInfo)
@@ -5870,14 +4464,8 @@ void __stdcall GetStartupInfoA(LPSTARTUPINFOA lpStartupInfo)
 }
 
 
-// ====================================================================== //
-// addr:      00401308
-// name:      GetStdHandle
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_004035d4, FUN_004051d8
-// callees (0): (none)
-// ====================================================================== //
+// --- GetStdHandle  @00401308  body=6  c=2/0 ---
+//   callers: FUN_004035d4, FUN_004051d8
 
 
 HANDLE __stdcall GetStdHandle(DWORD nStdHandle)
@@ -5892,14 +4480,8 @@ HANDLE __stdcall GetStdHandle(DWORD nStdHandle)
 }
 
 
-// ====================================================================== //
-// addr:      00401308
-// name:      GetStdHandle
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_004035d4, FUN_004051d8
-// callees (0): (none)
-// ====================================================================== //
+// --- GetStdHandle  @00401308  body=6  c=2/0 ---
+//   callers: FUN_004035d4, FUN_004051d8
 
 
 HANDLE __stdcall GetStdHandle(DWORD nStdHandle)
@@ -5914,14 +4496,8 @@ HANDLE __stdcall GetStdHandle(DWORD nStdHandle)
 }
 
 
-// ====================================================================== //
-// addr:      00408634
-// name:      GetStockObject
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_0046e138, FUN_0047a8ac
-// callees (0): (none)
-// ====================================================================== //
+// --- GetStockObject  @00408634  body=6  c=2/0 ---
+//   callers: FUN_0046e138, FUN_0047a8ac
 
 
 HGDIOBJ __stdcall GetStockObject(int i)
@@ -5936,14 +4512,8 @@ HGDIOBJ __stdcall GetStockObject(int i)
 }
 
 
-// ====================================================================== //
-// addr:      004082cc
-// name:      GetStringTypeExA
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_00411f14, FUN_008b32d0
-// callees (0): (none)
-// ====================================================================== //
+// --- GetStringTypeExA  @004082cc  body=6  c=2/0 ---
+//   callers: FUN_00411f14, FUN_008b32d0
 
 
 BOOL __stdcall
@@ -5959,14 +4529,8 @@ GetStringTypeExA(LCID Locale,DWORD dwInfoType,LPCSTR lpSrcStr,int cchSrc,LPWORD 
 }
 
 
-// ====================================================================== //
-// addr:      00408ae4
-// name:      GetSubMenu
-// signature: (none)
-// body_size: 6
-// callers (5): FUN_0045e434, FUN_0048506c, FUN_004850c8, FUN_00485328, FUN_004855c0
-// callees (0): (none)
-// ====================================================================== //
+// --- GetSubMenu  @00408ae4  body=6  c=5/0 ---
+//   callers: FUN_0045e434, FUN_0048506c, FUN_004850c8, FUN_00485328, FUN_004855c0
 
 
 HMENU __stdcall GetSubMenu(HMENU hMenu,int nPos)
@@ -5981,14 +4545,8 @@ HMENU __stdcall GetSubMenu(HMENU hMenu,int nPos)
 }
 
 
-// ====================================================================== //
-// addr:      00408aec
-// name:      GetSysColor
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_00431368, FUN_00891314
-// callees (0): (none)
-// ====================================================================== //
+// --- GetSysColor  @00408aec  body=6  c=2/0 ---
+//   callers: FUN_00431368, FUN_00891314
 
 
 DWORD __stdcall GetSysColor(int nIndex)
@@ -6003,14 +4561,8 @@ DWORD __stdcall GetSysColor(int nIndex)
 }
 
 
-// ====================================================================== //
-// addr:      00408af4
-// name:      GetSysColorBrush
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_004615f0
-// callees (0): (none)
-// ====================================================================== //
+// --- GetSysColorBrush  @00408af4  body=6  c=1/0 ---
+//   callers: FUN_004615f0
 
 
 HBRUSH __stdcall GetSysColorBrush(int nIndex)
@@ -6025,14 +4577,8 @@ HBRUSH __stdcall GetSysColorBrush(int nIndex)
 }
 
 
-// ====================================================================== //
-// addr:      004082d4
-// name:      GetSystemInfo
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00433534
-// callees (0): (none)
-// ====================================================================== //
+// --- GetSystemInfo  @004082d4  body=6  c=1/0 ---
+//   callers: FUN_00433534
 
 
 void __stdcall GetSystemInfo(LPSYSTEM_INFO lpSystemInfo)
@@ -6045,14 +4591,8 @@ void __stdcall GetSystemInfo(LPSYSTEM_INFO lpSystemInfo)
 }
 
 
-// ====================================================================== //
-// addr:      00408afc
-// name:      GetSystemMenu
-// signature: (none)
-// body_size: 6
-// callers (3): FUN_0043d998, FUN_00477f00, FUN_0047b500
-// callees (0): (none)
-// ====================================================================== //
+// --- GetSystemMenu  @00408afc  body=6  c=3/0 ---
+//   callers: FUN_0043d998, FUN_00477f00, FUN_0047b500
 
 
 HMENU __stdcall GetSystemMenu(HWND hWnd,BOOL bRevert)
@@ -6067,14 +4607,8 @@ HMENU __stdcall GetSystemMenu(HWND hWnd,BOOL bRevert)
 }
 
 
-// ====================================================================== //
-// addr:      00408b04
-// name:      GetSystemMetrics
-// signature: (none)
-// body_size: 6
-// callers (9): FUN_00411f14, FUN_00433a8c, FUN_00453ddc, FUN_0045e8fc, FUN_004615f0, FUN_00468d94, FUN_0046dfb8, FUN_005ed234, ... +1 more
-// callees (0): (none)
-// ====================================================================== //
+// --- GetSystemMetrics  @00408b04  body=6  c=9/0 ---
+//   callers: FUN_00411f14, FUN_00433a8c, FUN_00453ddc, FUN_0045e8fc, ... +5 more
 
 
 int __stdcall GetSystemMetrics(int nIndex)
@@ -6089,14 +4623,8 @@ int __stdcall GetSystemMetrics(int nIndex)
 }
 
 
-// ====================================================================== //
-// addr:      0040863c
-// name:      GetSystemPaletteEntries
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0043358c
-// callees (0): (none)
-// ====================================================================== //
+// --- GetSystemPaletteEntries  @0040863c  body=6  c=1/0 ---
+//   callers: FUN_0043358c
 
 
 UINT __stdcall GetSystemPaletteEntries(HDC hdc,UINT iStart,UINT cEntries,LPPALETTEENTRY pPalEntries)
@@ -6111,14 +4639,8 @@ UINT __stdcall GetSystemPaletteEntries(HDC hdc,UINT iStart,UINT cEntries,LPPALET
 }
 
 
-// ====================================================================== //
-// addr:      004082dc
-// name:      GetTempPathA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_005b0ac4
-// callees (0): (none)
-// ====================================================================== //
+// --- GetTempPathA  @004082dc  body=6  c=1/0 ---
+//   callers: FUN_005b0ac4
 
 
 DWORD __stdcall GetTempPathA(DWORD nBufferLength,LPSTR lpBuffer)
@@ -6133,14 +4655,8 @@ DWORD __stdcall GetTempPathA(DWORD nBufferLength,LPSTR lpBuffer)
 }
 
 
-// ====================================================================== //
-// addr:      00408644
-// name:      GetTextExtentPoint32A
-// signature: (none)
-// body_size: 6
-// callers (3): FUN_00432a4c, FUN_00467ba0, FUN_0046dfb8
-// callees (0): (none)
-// ====================================================================== //
+// --- GetTextExtentPoint32A  @00408644  body=6  c=3/0 ---
+//   callers: FUN_00432a4c, FUN_00467ba0, FUN_0046dfb8
 
 
 BOOL __stdcall GetTextExtentPoint32A(HDC hdc,LPCSTR lpString,int c,LPSIZE psizl)
@@ -6155,14 +4671,8 @@ BOOL __stdcall GetTextExtentPoint32A(HDC hdc,LPCSTR lpString,int c,LPSIZE psizl)
 }
 
 
-// ====================================================================== //
-// addr:      0040864c
-// name:      GetTextExtentPoint32W
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_008d4038
-// callees (0): (none)
-// ====================================================================== //
+// --- GetTextExtentPoint32W  @0040864c  body=6  c=1/0 ---
+//   callers: FUN_008d4038
 
 
 BOOL __stdcall GetTextExtentPoint32W(HDC hdc,LPCWSTR lpString,int c,LPSIZE psizl)
@@ -6177,14 +4687,8 @@ BOOL __stdcall GetTextExtentPoint32W(HDC hdc,LPCWSTR lpString,int c,LPSIZE psizl
 }
 
 
-// ====================================================================== //
-// addr:      00408654
-// name:      GetTextExtentPointA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0043fe50
-// callees (0): (none)
-// ====================================================================== //
+// --- GetTextExtentPointA  @00408654  body=6  c=1/0 ---
+//   callers: FUN_0043fe50
 
 
 BOOL __stdcall GetTextExtentPointA(HDC hdc,LPCSTR lpString,int c,LPSIZE lpsz)
@@ -6199,14 +4703,8 @@ BOOL __stdcall GetTextExtentPointA(HDC hdc,LPCSTR lpString,int c,LPSIZE lpsz)
 }
 
 
-// ====================================================================== //
-// addr:      0040865c
-// name:      GetTextMetricsA
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_004391d8, FUN_00468d94
-// callees (0): (none)
-// ====================================================================== //
+// --- GetTextMetricsA  @0040865c  body=6  c=2/0 ---
+//   callers: FUN_004391d8, FUN_00468d94
 
 
 BOOL __stdcall GetTextMetricsA(HDC hdc,LPTEXTMETRICA lptm)
@@ -6221,14 +4719,8 @@ BOOL __stdcall GetTextMetricsA(HDC hdc,LPTEXTMETRICA lptm)
 }
 
 
-// ====================================================================== //
-// addr:      004013c0
-// name:      GetThreadLocale
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_004071b0
-// callees (0): (none)
-// ====================================================================== //
+// --- GetThreadLocale  @004013c0  body=6  c=1/0 ---
+//   callers: FUN_004071b0
 
 
 LCID __stdcall GetThreadLocale(void)
@@ -6243,14 +4735,8 @@ LCID __stdcall GetThreadLocale(void)
 }
 
 
-// ====================================================================== //
-// addr:      004013c0
-// name:      GetThreadLocale
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_004071b0
-// callees (0): (none)
-// ====================================================================== //
+// --- GetThreadLocale  @004013c0  body=6  c=1/0 ---
+//   callers: FUN_004071b0
 
 
 LCID __stdcall GetThreadLocale(void)
@@ -6265,14 +4751,8 @@ LCID __stdcall GetThreadLocale(void)
 }
 
 
-// ====================================================================== //
-// addr:      004082ec
-// name:      GetThreadPriority
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0042e098
-// callees (0): (none)
-// ====================================================================== //
+// --- GetThreadPriority  @004082ec  body=6  c=1/0 ---
+//   callers: FUN_0042e098
 
 
 int __stdcall GetThreadPriority(HANDLE hThread)
@@ -6287,14 +4767,8 @@ int __stdcall GetThreadPriority(HANDLE hThread)
 }
 
 
-// ====================================================================== //
-// addr:      00401458
-// name:      GetTickCount
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_004033b8
-// callees (0): (none)
-// ====================================================================== //
+// --- GetTickCount  @00401458  body=6  c=1/0 ---
+//   callers: FUN_004033b8
 
 
 DWORD __stdcall GetTickCount(void)
@@ -6309,14 +4783,8 @@ DWORD __stdcall GetTickCount(void)
 }
 
 
-// ====================================================================== //
-// addr:      00401458
-// name:      GetTickCount
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_004033b8
-// callees (0): (none)
-// ====================================================================== //
+// --- GetTickCount  @00401458  body=6  c=1/0 ---
+//   callers: FUN_004033b8
 
 
 DWORD __stdcall GetTickCount(void)
@@ -6331,14 +4799,8 @@ DWORD __stdcall GetTickCount(void)
 }
 
 
-// ====================================================================== //
-// addr:      00408b0c
-// name:      GetTopWindow
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00488e74
-// callees (0): (none)
-// ====================================================================== //
+// --- GetTopWindow  @00408b0c  body=6  c=1/0 ---
+//   callers: FUN_00488e74
 
 
 HWND __stdcall GetTopWindow(HWND hWnd)
@@ -6353,14 +4815,7 @@ HWND __stdcall GetTopWindow(HWND hWnd)
 }
 
 
-// ====================================================================== //
-// addr:      00401448
-// name:      GetVersion
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetVersion  @00401448  body=6  c=0/0 ---
 
 
 DWORD __stdcall GetVersion(void)
@@ -6375,14 +4830,7 @@ DWORD __stdcall GetVersion(void)
 }
 
 
-// ====================================================================== //
-// addr:      00401448
-// name:      GetVersion
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetVersion  @00401448  body=6  c=0/0 ---
 
 
 DWORD __stdcall GetVersion(void)
@@ -6397,14 +4845,8 @@ DWORD __stdcall GetVersion(void)
 }
 
 
-// ====================================================================== //
-// addr:      00408304
-// name:      GetVersionExA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_004115e4
-// callees (0): (none)
-// ====================================================================== //
+// --- GetVersionExA  @00408304  body=6  c=1/0 ---
+//   callers: FUN_004115e4
 
 
 BOOL __stdcall GetVersionExA(LPOSVERSIONINFOA lpVersionInformation)
@@ -6419,14 +4861,8 @@ BOOL __stdcall GetVersionExA(LPOSVERSIONINFOA lpVersionInformation)
 }
 
 
-// ====================================================================== //
-// addr:      00408664
-// name:      GetWinMetaFileBits
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00435fd0
-// callees (0): (none)
-// ====================================================================== //
+// --- GetWinMetaFileBits  @00408664  body=6  c=1/0 ---
+//   callers: FUN_00435fd0
 
 
 UINT __stdcall
@@ -6442,14 +4878,8 @@ GetWinMetaFileBits(HENHMETAFILE hemf,UINT cbData16,LPBYTE pData16,INT iMapMode,H
 }
 
 
-// ====================================================================== //
-// addr:      00408ab4
-// name:      GetWindow
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00488e74
-// callees (0): (none)
-// ====================================================================== //
+// --- GetWindow  @00408ab4  body=6  c=1/0 ---
+//   callers: FUN_00488e74
 
 
 HWND __stdcall GetWindow(HWND hWnd,UINT uCmd)
@@ -6464,14 +4894,8 @@ HWND __stdcall GetWindow(HWND hWnd,UINT uCmd)
 }
 
 
-// ====================================================================== //
-// addr:      00408ab4
-// name:      GetWindow
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00488e74
-// callees (0): (none)
-// ====================================================================== //
+// --- GetWindow  @00408ab4  body=6  c=1/0 ---
+//   callers: FUN_00488e74
 
 
 HWND __stdcall GetWindow(HWND hWnd,UINT uCmd)
@@ -6486,14 +4910,8 @@ HWND __stdcall GetWindow(HWND hWnd,UINT uCmd)
 }
 
 
-// ====================================================================== //
-// addr:      00408b1c
-// name:      GetWindowDC
-// signature: (none)
-// body_size: 6
-// callers (4): FUN_004525e8, FUN_004615f0, FUN_004855c0, FUN_0049317c
-// callees (0): (none)
-// ====================================================================== //
+// --- GetWindowDC  @00408b1c  body=6  c=4/0 ---
+//   callers: FUN_004525e8, FUN_004615f0, FUN_004855c0, FUN_0049317c
 
 
 HDC __stdcall GetWindowDC(HWND hWnd)
@@ -6508,14 +4926,8 @@ HDC __stdcall GetWindowDC(HWND hWnd)
 }
 
 
-// ====================================================================== //
-// addr:      00408b24
-// name:      GetWindowLongA
-// signature: (none)
-// body_size: 6
-// callers (31): FUN_0042f5d4, FUN_0043ecec, FUN_004571c8, FUN_0045724c, FUN_0045b83c, FUN_0045b944, FUN_0045ba40, FUN_004615f0, ... +23 more
-// callees (0): (none)
-// ====================================================================== //
+// --- GetWindowLongA  @00408b24  body=6  c=31/0 ---
+//   callers: FUN_0042f5d4, FUN_0043ecec, FUN_004571c8, FUN_0045724c, ... +27 more
 
 
 LONG __stdcall GetWindowLongA(HWND hWnd,int nIndex)
@@ -6530,14 +4942,8 @@ LONG __stdcall GetWindowLongA(HWND hWnd,int nIndex)
 }
 
 
-// ====================================================================== //
-// addr:      00408b2c
-// name:      GetWindowLongW
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_008dd488, FUN_008e31a8
-// callees (0): (none)
-// ====================================================================== //
+// --- GetWindowLongW  @00408b2c  body=6  c=2/0 ---
+//   callers: FUN_008dd488, FUN_008e31a8
 
 
 LONG __stdcall GetWindowLongW(HWND hWnd,int nIndex)
@@ -6552,14 +4958,8 @@ LONG __stdcall GetWindowLongW(HWND hWnd,int nIndex)
 }
 
 
-// ====================================================================== //
-// addr:      0040866c
-// name:      GetWindowOrgEx
-// signature: (none)
-// body_size: 6
-// callers (3): FUN_004328f4, FUN_00488c60, FUN_0048a448
-// callees (0): (none)
-// ====================================================================== //
+// --- GetWindowOrgEx  @0040866c  body=6  c=3/0 ---
+//   callers: FUN_004328f4, FUN_00488c60, FUN_0048a448
 
 
 BOOL __stdcall GetWindowOrgEx(HDC hdc,LPPOINT lppoint)
@@ -6574,14 +4974,8 @@ BOOL __stdcall GetWindowOrgEx(HDC hdc,LPPOINT lppoint)
 }
 
 
-// ====================================================================== //
-// addr:      00408b34
-// name:      GetWindowPlacement
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_00491d10, FUN_00492634
-// callees (0): (none)
-// ====================================================================== //
+// --- GetWindowPlacement  @00408b34  body=6  c=2/0 ---
+//   callers: FUN_00491d10, FUN_00492634
 
 
 BOOL __stdcall GetWindowPlacement(HWND hWnd,WINDOWPLACEMENT *lpwndpl)
@@ -6596,14 +4990,8 @@ BOOL __stdcall GetWindowPlacement(HWND hWnd,WINDOWPLACEMENT *lpwndpl)
 }
 
 
-// ====================================================================== //
-// addr:      00408b3c
-// name:      GetWindowRect
-// signature: (none)
-// body_size: 6
-// callers (14): FUN_0043d584, FUN_0043e960, FUN_0043f564, FUN_0043fc68, FUN_0043fcd0, FUN_0045c998, FUN_004615f0, FUN_0047ca14, ... +6 more
-// callees (0): (none)
-// ====================================================================== //
+// --- GetWindowRect  @00408b3c  body=6  c=14/0 ---
+//   callers: FUN_0043d584, FUN_0043e960, FUN_0043f564, FUN_0043fc68, ... +10 more
 
 
 BOOL __stdcall GetWindowRect(HWND hWnd,LPRECT lpRect)
@@ -6618,14 +5006,8 @@ BOOL __stdcall GetWindowRect(HWND hWnd,LPRECT lpRect)
 }
 
 
-// ====================================================================== //
-// addr:      00408b44
-// name:      GetWindowTextA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0047c388
-// callees (0): (none)
-// ====================================================================== //
+// --- GetWindowTextA  @00408b44  body=6  c=1/0 ---
+//   callers: FUN_0047c388
 
 
 int __stdcall GetWindowTextA(HWND hWnd,LPSTR lpString,int nMaxCount)
@@ -6640,14 +5022,8 @@ int __stdcall GetWindowTextA(HWND hWnd,LPSTR lpString,int nMaxCount)
 }
 
 
-// ====================================================================== //
-// addr:      00408b54
-// name:      GetWindowTextLengthW
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_008e2a68
-// callees (0): (none)
-// ====================================================================== //
+// --- GetWindowTextLengthW  @00408b54  body=6  c=1/0 ---
+//   callers: FUN_008e2a68
 
 
 int __stdcall GetWindowTextLengthW(HWND hWnd)
@@ -6662,14 +5038,8 @@ int __stdcall GetWindowTextLengthW(HWND hWnd)
 }
 
 
-// ====================================================================== //
-// addr:      00408b4c
-// name:      GetWindowTextW
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_008e2a68
-// callees (0): (none)
-// ====================================================================== //
+// --- GetWindowTextW  @00408b4c  body=6  c=1/0 ---
+//   callers: FUN_008e2a68
 
 
 int __stdcall GetWindowTextW(HWND hWnd,LPWSTR lpString,int nMaxCount)
@@ -6684,14 +5054,8 @@ int __stdcall GetWindowTextW(HWND hWnd,LPWSTR lpString,int nMaxCount)
 }
 
 
-// ====================================================================== //
-// addr:      00408b5c
-// name:      GetWindowThreadProcessId
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_0046ee78, FUN_0047a7d4
-// callees (0): (none)
-// ====================================================================== //
+// --- GetWindowThreadProcessId  @00408b5c  body=6  c=2/0 ---
+//   callers: FUN_0046ee78, FUN_0047a7d4
 
 
 DWORD __stdcall GetWindowThreadProcessId(HWND hWnd,LPDWORD lpdwProcessId)
@@ -6706,14 +5070,8 @@ DWORD __stdcall GetWindowThreadProcessId(HWND hWnd,LPDWORD lpdwProcessId)
 }
 
 
-// ====================================================================== //
-// addr:      00408b5c
-// name:      GetWindowThreadProcessId
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_0046ee78, FUN_0047a7d4
-// callees (0): (none)
-// ====================================================================== //
+// --- GetWindowThreadProcessId  @00408b5c  body=6  c=2/0 ---
+//   callers: FUN_0046ee78, FUN_0047a7d4
 
 
 DWORD __stdcall GetWindowThreadProcessId(HWND hWnd,LPDWORD lpdwProcessId)
@@ -6728,14 +5086,8 @@ DWORD __stdcall GetWindowThreadProcessId(HWND hWnd,LPDWORD lpdwProcessId)
 }
 
 
-// ====================================================================== //
-// addr:      0040830c
-// name:      GlobalAddAtomA
-// signature: (none)
-// body_size: 6
-// callers (3): FUN_00440f00, FUN_00497140, FUN_008e43cc
-// callees (0): (none)
-// ====================================================================== //
+// --- GlobalAddAtomA  @0040830c  body=6  c=3/0 ---
+//   callers: FUN_00440f00, FUN_00497140, FUN_008e43cc
 
 
 ATOM __stdcall GlobalAddAtomA(LPCSTR lpString)
@@ -6750,14 +5102,8 @@ ATOM __stdcall GlobalAddAtomA(LPCSTR lpString)
 }
 
 
-// ====================================================================== //
-// addr:      00408314
-// name:      GlobalAlloc
-// signature: (none)
-// body_size: 6
-// callers (4): FUN_00408f4c, FUN_00440118, FUN_00446204, FUN_008ab6d8
-// callees (0): (none)
-// ====================================================================== //
+// --- GlobalAlloc  @00408314  body=6  c=4/0 ---
+//   callers: FUN_00408f4c, FUN_00440118, FUN_00446204, FUN_008ab6d8
 
 
 HGLOBAL __stdcall GlobalAlloc(UINT uFlags,SIZE_T dwBytes)
@@ -6772,14 +5118,8 @@ HGLOBAL __stdcall GlobalAlloc(UINT uFlags,SIZE_T dwBytes)
 }
 
 
-// ====================================================================== //
-// addr:      0040831c
-// name:      GlobalDeleteAtom
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_004970b8
-// callees (0): (none)
-// ====================================================================== //
+// --- GlobalDeleteAtom  @0040831c  body=6  c=1/0 ---
+//   callers: FUN_004970b8
 
 
 ATOM __stdcall GlobalDeleteAtom(ATOM nAtom)
@@ -6794,14 +5134,8 @@ ATOM __stdcall GlobalDeleteAtom(ATOM nAtom)
 }
 
 
-// ====================================================================== //
-// addr:      00408324
-// name:      GlobalFindAtomA
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_00488998, FUN_00489870
-// callees (0): (none)
-// ====================================================================== //
+// --- GlobalFindAtomA  @00408324  body=6  c=2/0 ---
+//   callers: FUN_00488998, FUN_00489870
 
 
 ATOM __stdcall GlobalFindAtomA(LPCSTR lpString)
@@ -6816,14 +5150,8 @@ ATOM __stdcall GlobalFindAtomA(LPCSTR lpString)
 }
 
 
-// ====================================================================== //
-// addr:      0040832c
-// name:      GlobalFree
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00408f78
-// callees (0): (none)
-// ====================================================================== //
+// --- GlobalFree  @0040832c  body=6  c=1/0 ---
+//   callers: FUN_00408f78
 
 
 HGLOBAL __stdcall GlobalFree(HGLOBAL hMem)
@@ -6838,14 +5166,8 @@ HGLOBAL __stdcall GlobalFree(HGLOBAL hMem)
 }
 
 
-// ====================================================================== //
-// addr:      0040833c
-// name:      GlobalHandle
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_00408f5c, FUN_00408f78
-// callees (0): (none)
-// ====================================================================== //
+// --- GlobalHandle  @0040833c  body=6  c=2/0 ---
+//   callers: FUN_00408f5c, FUN_00408f78
 
 
 HGLOBAL __stdcall GlobalHandle(LPCVOID pMem)
@@ -6860,14 +5182,8 @@ HGLOBAL __stdcall GlobalHandle(LPCVOID pMem)
 }
 
 
-// ====================================================================== //
-// addr:      00408334
-// name:      GlobalLock
-// signature: (none)
-// body_size: 6
-// callers (7): FUN_00408f4c, FUN_00408f5c, FUN_00440118, FUN_00446204, FUN_004462e8, FUN_008ab6d8, FUN_008afbf0
-// callees (0): (none)
-// ====================================================================== //
+// --- GlobalLock  @00408334  body=6  c=7/0 ---
+//   callers: FUN_00408f4c, FUN_00408f5c, FUN_00440118, FUN_00446204, FUN_004462e8, FUN_008ab6d8, FUN_008afbf0
 
 
 LPVOID __stdcall GlobalLock(HGLOBAL hMem)
@@ -6882,14 +5198,8 @@ LPVOID __stdcall GlobalLock(HGLOBAL hMem)
 }
 
 
-// ====================================================================== //
-// addr:      00408344
-// name:      GlobalMemoryStatus
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00607b60
-// callees (0): (none)
-// ====================================================================== //
+// --- GlobalMemoryStatus  @00408344  body=6  c=1/0 ---
+//   callers: FUN_00607b60
 
 
 void __stdcall GlobalMemoryStatus(LPMEMORYSTATUS lpBuffer)
@@ -6902,14 +5212,8 @@ void __stdcall GlobalMemoryStatus(LPMEMORYSTATUS lpBuffer)
 }
 
 
-// ====================================================================== //
-// addr:      0040834c
-// name:      GlobalReAlloc
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00408f5c
-// callees (0): (none)
-// ====================================================================== //
+// --- GlobalReAlloc  @0040834c  body=6  c=1/0 ---
+//   callers: FUN_00408f5c
 
 
 HGLOBAL __stdcall GlobalReAlloc(HGLOBAL hMem,SIZE_T dwBytes,UINT uFlags)
@@ -6924,14 +5228,8 @@ HGLOBAL __stdcall GlobalReAlloc(HGLOBAL hMem,SIZE_T dwBytes,UINT uFlags)
 }
 
 
-// ====================================================================== //
-// addr:      00408354
-// name:      GlobalUnlock
-// signature: (none)
-// body_size: 6
-// callers (7): FUN_00408f5c, FUN_00408f78, FUN_00440118, FUN_00446204, FUN_004462e8, FUN_008ab6d8, FUN_008afbf0
-// callees (0): (none)
-// ====================================================================== //
+// --- GlobalUnlock  @00408354  body=6  c=7/0 ---
+//   callers: FUN_00408f5c, FUN_00408f78, FUN_00440118, FUN_00446204, FUN_004462e8, FUN_008ab6d8, FUN_008afbf0
 
 
 BOOL __stdcall GlobalUnlock(HGLOBAL hMem)
@@ -6946,14 +5244,8 @@ BOOL __stdcall GlobalUnlock(HGLOBAL hMem)
 }
 
 
-// ====================================================================== //
-// addr:      00408b6c
-// name:      HideCaret
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_008ac924
-// callees (0): (none)
-// ====================================================================== //
+// --- HideCaret  @00408b6c  body=6  c=1/0 ---
+//   callers: FUN_008ac924
 
 
 BOOL __stdcall HideCaret(HWND hWnd)
@@ -6968,14 +5260,8 @@ BOOL __stdcall HideCaret(HWND hWnd)
 }
 
 
-// ====================================================================== //
-// addr:      0043dcb4
-// name:      HttpQueryInfoA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0067e180
-// callees (0): (none)
-// ====================================================================== //
+// --- HttpQueryInfoA  @0043dcb4  body=6  c=1/0 ---
+//   callers: FUN_0067e180
 
 
 void HttpQueryInfoA(void)
@@ -6988,14 +5274,8 @@ void HttpQueryInfoA(void)
 }
 
 
-// ====================================================================== //
-// addr:      0043aa74
-// name:      ImageList_Add
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_0047e5b0, FUN_0047e67c
-// callees (0): (none)
-// ====================================================================== //
+// --- ImageList_Add  @0043aa74  body=6  c=2/0 ---
+//   callers: FUN_0047e5b0, FUN_0047e67c
 
 
 int __stdcall ImageList_Add(HIMAGELIST himl,HBITMAP hbmImage,HBITMAP hbmMask)
@@ -7010,14 +5290,8 @@ int __stdcall ImageList_Add(HIMAGELIST himl,HBITMAP hbmImage,HBITMAP hbmMask)
 }
 
 
-// ====================================================================== //
-// addr:      0043aac4
-// name:      ImageList_BeginDrag
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00493dbc
-// callees (0): (none)
-// ====================================================================== //
+// --- ImageList_BeginDrag  @0043aac4  body=6  c=1/0 ---
+//   callers: FUN_00493dbc
 
 
 BOOL __stdcall ImageList_BeginDrag(HIMAGELIST himlTrack,int iTrack,int dxHotspot,int dyHotspot)
@@ -7032,14 +5306,8 @@ BOOL __stdcall ImageList_BeginDrag(HIMAGELIST himlTrack,int iTrack,int dxHotspot
 }
 
 
-// ====================================================================== //
-// addr:      0043aa5c
-// name:      ImageList_Create
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_0047e510, FUN_00493cf0
-// callees (0): (none)
-// ====================================================================== //
+// --- ImageList_Create  @0043aa5c  body=6  c=2/0 ---
+//   callers: FUN_0047e510, FUN_00493cf0
 
 
 HIMAGELIST __stdcall ImageList_Create(int cx,int cy,UINT flags,int cInitial,int cGrow)
@@ -7054,14 +5322,8 @@ HIMAGELIST __stdcall ImageList_Create(int cx,int cy,UINT flags,int cInitial,int 
 }
 
 
-// ====================================================================== //
-// addr:      0043aa64
-// name:      ImageList_Destroy
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_0047e4d8, FUN_00493cf0
-// callees (0): (none)
-// ====================================================================== //
+// --- ImageList_Destroy  @0043aa64  body=6  c=2/0 ---
+//   callers: FUN_0047e4d8, FUN_00493cf0
 
 
 BOOL __stdcall ImageList_Destroy(HIMAGELIST himl)
@@ -7076,14 +5338,8 @@ BOOL __stdcall ImageList_Destroy(HIMAGELIST himl)
 }
 
 
-// ====================================================================== //
-// addr:      0043aad4
-// name:      ImageList_DragEnter
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00493ea8
-// callees (0): (none)
-// ====================================================================== //
+// --- ImageList_DragEnter  @0043aad4  body=6  c=1/0 ---
+//   callers: FUN_00493ea8
 
 
 BOOL __stdcall ImageList_DragEnter(HWND hwndLock,int x,int y)
@@ -7098,14 +5354,8 @@ BOOL __stdcall ImageList_DragEnter(HWND hwndLock,int x,int y)
 }
 
 
-// ====================================================================== //
-// addr:      0043aadc
-// name:      ImageList_DragLeave
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00493f0c
-// callees (0): (none)
-// ====================================================================== //
+// --- ImageList_DragLeave  @0043aadc  body=6  c=1/0 ---
+//   callers: FUN_00493f0c
 
 
 BOOL __stdcall ImageList_DragLeave(HWND hwndLock)
@@ -7120,14 +5370,8 @@ BOOL __stdcall ImageList_DragLeave(HWND hwndLock)
 }
 
 
-// ====================================================================== //
-// addr:      0043aae4
-// name:      ImageList_DragMove
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00493f30
-// callees (0): (none)
-// ====================================================================== //
+// --- ImageList_DragMove  @0043aae4  body=6  c=1/0 ---
+//   callers: FUN_00493f30
 
 
 BOOL __stdcall ImageList_DragMove(int x,int y)
@@ -7142,14 +5386,8 @@ BOOL __stdcall ImageList_DragMove(int x,int y)
 }
 
 
-// ====================================================================== //
-// addr:      0043aaf4
-// name:      ImageList_DragShowNolock
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_00493f74, FUN_00493f8c
-// callees (0): (none)
-// ====================================================================== //
+// --- ImageList_DragShowNolock  @0043aaf4  body=6  c=2/0 ---
+//   callers: FUN_00493f74, FUN_00493f8c
 
 
 BOOL __stdcall ImageList_DragShowNolock(BOOL fShow)
@@ -7164,14 +5402,8 @@ BOOL __stdcall ImageList_DragShowNolock(BOOL fShow)
 }
 
 
-// ====================================================================== //
-// addr:      0043aaa4
-// name:      ImageList_Draw
-// signature: (none)
-// body_size: 6
-// callers (3): FUN_0045bd0c, FUN_0047e7bc, FUN_0047ed20
-// callees (0): (none)
-// ====================================================================== //
+// --- ImageList_Draw  @0043aaa4  body=6  c=3/0 ---
+//   callers: FUN_0045bd0c, FUN_0047e7bc, FUN_0047ed20
 
 
 BOOL __stdcall ImageList_Draw(HIMAGELIST himl,int i,HDC hdcDst,int x,int y,UINT fStyle)
@@ -7186,14 +5418,8 @@ BOOL __stdcall ImageList_Draw(HIMAGELIST himl,int i,HDC hdcDst,int x,int y,UINT 
 }
 
 
-// ====================================================================== //
-// addr:      0043aab4
-// name:      ImageList_DrawEx
-// signature: (none)
-// body_size: 6
-// callers (3): FUN_00447b40, FUN_0047eadc, FUN_008e5bcc
-// callees (0): (none)
-// ====================================================================== //
+// --- ImageList_DrawEx  @0043aab4  body=6  c=3/0 ---
+//   callers: FUN_00447b40, FUN_0047eadc, FUN_008e5bcc
 
 
 BOOL __stdcall
@@ -7210,14 +5436,8 @@ ImageList_DrawEx(HIMAGELIST himl,int i,HDC hdcDst,int x,int y,int dx,int dy,COLO
 }
 
 
-// ====================================================================== //
-// addr:      0043aacc
-// name:      ImageList_EndDrag
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00493fa4
-// callees (0): (none)
-// ====================================================================== //
+// --- ImageList_EndDrag  @0043aacc  body=6  c=1/0 ---
+//   callers: FUN_00493fa4
 
 
 void __stdcall ImageList_EndDrag(void)
@@ -7230,14 +5450,8 @@ void __stdcall ImageList_EndDrag(void)
 }
 
 
-// ====================================================================== //
-// addr:      0043aa8c
-// name:      ImageList_GetBkColor
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0047eab4
-// callees (0): (none)
-// ====================================================================== //
+// --- ImageList_GetBkColor  @0043aa8c  body=6  c=1/0 ---
+//   callers: FUN_0047eab4
 
 
 COLORREF __stdcall ImageList_GetBkColor(HIMAGELIST himl)
@@ -7252,14 +5466,8 @@ COLORREF __stdcall ImageList_GetBkColor(HIMAGELIST himl)
 }
 
 
-// ====================================================================== //
-// addr:      0043aafc
-// name:      ImageList_GetDragImage
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00493cf0
-// callees (0): (none)
-// ====================================================================== //
+// --- ImageList_GetDragImage  @0043aafc  body=6  c=1/0 ---
+//   callers: FUN_00493cf0
 
 
 HIMAGELIST __stdcall ImageList_GetDragImage(POINT *ppt,POINT *pptHotspot)
@@ -7274,14 +5482,8 @@ HIMAGELIST __stdcall ImageList_GetDragImage(POINT *ppt,POINT *pptHotspot)
 }
 
 
-// ====================================================================== //
-// addr:      0043ab14
-// name:      ImageList_GetIconSize
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0047e378
-// callees (0): (none)
-// ====================================================================== //
+// --- ImageList_GetIconSize  @0043ab14  body=6  c=1/0 ---
+//   callers: FUN_0047e378
 
 
 BOOL __stdcall ImageList_GetIconSize(HIMAGELIST himl,int *cx,int *cy)
@@ -7296,14 +5498,8 @@ BOOL __stdcall ImageList_GetIconSize(HIMAGELIST himl,int *cx,int *cy)
 }
 
 
-// ====================================================================== //
-// addr:      0043aa6c
-// name:      ImageList_GetImageCount
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_0047e798, FUN_0047ed20
-// callees (0): (none)
-// ====================================================================== //
+// --- ImageList_GetImageCount  @0043aa6c  body=6  c=2/0 ---
+//   callers: FUN_0047e798, FUN_0047ed20
 
 
 int __stdcall ImageList_GetImageCount(HIMAGELIST himl)
@@ -7318,14 +5514,8 @@ int __stdcall ImageList_GetImageCount(HIMAGELIST himl)
 }
 
 
-// ====================================================================== //
-// addr:      0043ab04
-// name:      ImageList_Read
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0047f61c
-// callees (0): (none)
-// ====================================================================== //
+// --- ImageList_Read  @0043ab04  body=6  c=1/0 ---
+//   callers: FUN_0047f61c
 
 
 HIMAGELIST __stdcall ImageList_Read(IStream *pstm)
@@ -7340,14 +5530,8 @@ HIMAGELIST __stdcall ImageList_Read(IStream *pstm)
 }
 
 
-// ====================================================================== //
-// addr:      0043aabc
-// name:      ImageList_Remove
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0047e9e4
-// callees (0): (none)
-// ====================================================================== //
+// --- ImageList_Remove  @0043aabc  body=6  c=1/0 ---
+//   callers: FUN_0047e9e4
 
 
 BOOL __stdcall ImageList_Remove(HIMAGELIST himl,int i)
@@ -7362,14 +5546,8 @@ BOOL __stdcall ImageList_Remove(HIMAGELIST himl,int i)
 }
 
 
-// ====================================================================== //
-// addr:      0043aaac
-// name:      ImageList_Replace
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0047e7bc
-// callees (0): (none)
-// ====================================================================== //
+// --- ImageList_Replace  @0043aaac  body=6  c=1/0 ---
+//   callers: FUN_0047e7bc
 
 
 BOOL __stdcall ImageList_Replace(HIMAGELIST himl,int i,HBITMAP hbmImage,HBITMAP hbmMask)
@@ -7384,14 +5562,8 @@ BOOL __stdcall ImageList_Replace(HIMAGELIST himl,int i,HBITMAP hbmImage,HBITMAP 
 }
 
 
-// ====================================================================== //
-// addr:      0043aa7c
-// name:      ImageList_ReplaceIcon
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0043aa94
-// callees (0): (none)
-// ====================================================================== //
+// --- ImageList_ReplaceIcon  @0043aa7c  body=6  c=1/0 ---
+//   callers: FUN_0043aa94
 
 
 int __stdcall ImageList_ReplaceIcon(HIMAGELIST himl,int i,HICON hicon)
@@ -7406,14 +5578,8 @@ int __stdcall ImageList_ReplaceIcon(HIMAGELIST himl,int i,HICON hicon)
 }
 
 
-// ====================================================================== //
-// addr:      0043aa84
-// name:      ImageList_SetBkColor
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0047ea7c
-// callees (0): (none)
-// ====================================================================== //
+// --- ImageList_SetBkColor  @0043aa84  body=6  c=1/0 ---
+//   callers: FUN_0047ea7c
 
 
 COLORREF __stdcall ImageList_SetBkColor(HIMAGELIST himl,COLORREF clrBk)
@@ -7428,14 +5594,8 @@ COLORREF __stdcall ImageList_SetBkColor(HIMAGELIST himl,COLORREF clrBk)
 }
 
 
-// ====================================================================== //
-// addr:      0043aaec
-// name:      ImageList_SetDragCursorImage
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00493cf0
-// callees (0): (none)
-// ====================================================================== //
+// --- ImageList_SetDragCursorImage  @0043aaec  body=6  c=1/0 ---
+//   callers: FUN_00493cf0
 
 
 BOOL __stdcall
@@ -7451,14 +5611,7 @@ ImageList_SetDragCursorImage(HIMAGELIST himlDrag,int iDrag,int dxHotspot,int dyH
 }
 
 
-// ====================================================================== //
-// addr:      0043ab1c
-// name:      ImageList_SetIconSize
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- ImageList_SetIconSize  @0043ab1c  body=6  c=0/0 ---
 
 
 BOOL __stdcall ImageList_SetIconSize(HIMAGELIST himl,int cx,int cy)
@@ -7473,14 +5626,7 @@ BOOL __stdcall ImageList_SetIconSize(HIMAGELIST himl,int cx,int cy)
 }
 
 
-// ====================================================================== //
-// addr:      0043ab0c
-// name:      ImageList_Write
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- ImageList_Write  @0043ab0c  body=6  c=0/0 ---
 
 
 BOOL __stdcall ImageList_Write(HIMAGELIST himl,IStream *pstm)
@@ -7495,14 +5641,8 @@ BOOL __stdcall ImageList_Write(HIMAGELIST himl,IStream *pstm)
 }
 
 
-// ====================================================================== //
-// addr:      0043af78
-// name:      ImmGetCompositionStringA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_008ac94c
-// callees (0): (none)
-// ====================================================================== //
+// --- ImmGetCompositionStringA  @0043af78  body=6  c=1/0 ---
+//   callers: FUN_008ac94c
 
 
 LONG __stdcall ImmGetCompositionStringA(HIMC param_1,DWORD param_2,LPVOID lpBuf,DWORD dwBufLen)
@@ -7517,14 +5657,8 @@ LONG __stdcall ImmGetCompositionStringA(HIMC param_1,DWORD param_2,LPVOID lpBuf,
 }
 
 
-// ====================================================================== //
-// addr:      0043af68
-// name:      ImmGetContext
-// signature: (none)
-// body_size: 6
-// callers (3): FUN_008ac94c, FUN_008aca5c, FUN_008b1f08
-// callees (0): (none)
-// ====================================================================== //
+// --- ImmGetContext  @0043af68  body=6  c=3/0 ---
+//   callers: FUN_008ac94c, FUN_008aca5c, FUN_008b1f08
 
 
 HIMC __stdcall ImmGetContext(HWND param_1)
@@ -7539,14 +5673,8 @@ HIMC __stdcall ImmGetContext(HWND param_1)
 }
 
 
-// ====================================================================== //
-// addr:      0043af70
-// name:      ImmReleaseContext
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_008aca5c
-// callees (0): (none)
-// ====================================================================== //
+// --- ImmReleaseContext  @0043af70  body=6  c=1/0 ---
+//   callers: FUN_008aca5c
 
 
 BOOL __stdcall ImmReleaseContext(HWND param_1,HIMC param_2)
@@ -7561,14 +5689,8 @@ BOOL __stdcall ImmReleaseContext(HWND param_1,HIMC param_2)
 }
 
 
-// ====================================================================== //
-// addr:      0043af80
-// name:      ImmSetCompositionFontA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_008aca5c
-// callees (0): (none)
-// ====================================================================== //
+// --- ImmSetCompositionFontA  @0043af80  body=6  c=1/0 ---
+//   callers: FUN_008aca5c
 
 
 BOOL __stdcall ImmSetCompositionFontA(HIMC param_1,LPLOGFONTA lplf)
@@ -7583,14 +5705,8 @@ BOOL __stdcall ImmSetCompositionFontA(HIMC param_1,LPLOGFONTA lplf)
 }
 
 
-// ====================================================================== //
-// addr:      0043af88
-// name:      ImmSetCompositionWindow
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_008b1f08
-// callees (0): (none)
-// ====================================================================== //
+// --- ImmSetCompositionWindow  @0043af88  body=6  c=1/0 ---
+//   callers: FUN_008b1f08
 
 
 BOOL __stdcall ImmSetCompositionWindow(HIMC param_1,LPCOMPOSITIONFORM lpCompForm)
@@ -7605,14 +5721,8 @@ BOOL __stdcall ImmSetCompositionWindow(HIMC param_1,LPCOMPOSITIONFORM lpCompForm
 }
 
 
-// ====================================================================== //
-// addr:      00408b74
-// name:      InflateRect
-// signature: (none)
-// body_size: 6
-// callers (8): FUN_00443a8c, FUN_004482f8, FUN_00453d18, FUN_004615f0, FUN_00490df8, FUN_0049222c, FUN_0049317c, FUN_008ab5b8
-// callees (0): (none)
-// ====================================================================== //
+// --- InflateRect  @00408b74  body=6  c=8/0 ---
+//   callers: FUN_00443a8c, FUN_004482f8, FUN_00453d18, FUN_004615f0, FUN_00490df8, FUN_0049222c, FUN_0049317c, FUN_008ab5b8
 
 
 BOOL __stdcall InflateRect(LPRECT lprc,int dx,int dy)
@@ -7627,14 +5737,8 @@ BOOL __stdcall InflateRect(LPRECT lprc,int dx,int dy)
 }
 
 
-// ====================================================================== //
-// addr:      0043a9c0
-// name:      InitCommonControls
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00450cd4
-// callees (0): (none)
-// ====================================================================== //
+// --- InitCommonControls  @0043a9c0  body=6  c=1/0 ---
+//   callers: FUN_00450cd4
 
 
 void __stdcall InitCommonControls(void)
@@ -7647,14 +5751,8 @@ void __stdcall InitCommonControls(void)
 }
 
 
-// ====================================================================== //
-// addr:      004014a4
-// name:      InitializeCriticalSection
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00401ccc
-// callees (0): (none)
-// ====================================================================== //
+// --- InitializeCriticalSection  @004014a4  body=6  c=1/0 ---
+//   callers: FUN_00401ccc
 
 
 void __stdcall InitializeCriticalSection(LPCRITICAL_SECTION lpCriticalSection)
@@ -7667,14 +5765,8 @@ void __stdcall InitializeCriticalSection(LPCRITICAL_SECTION lpCriticalSection)
 }
 
 
-// ====================================================================== //
-// addr:      004014a4
-// name:      InitializeCriticalSection
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00401ccc
-// callees (0): (none)
-// ====================================================================== //
+// --- InitializeCriticalSection  @004014a4  body=6  c=1/0 ---
+//   callers: FUN_00401ccc
 
 
 void __stdcall InitializeCriticalSection(LPCRITICAL_SECTION lpCriticalSection)
@@ -7687,14 +5779,8 @@ void __stdcall InitializeCriticalSection(LPCRITICAL_SECTION lpCriticalSection)
 }
 
 
-// ====================================================================== //
-// addr:      00408b7c
-// name:      InsertMenuA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00481444
-// callees (0): (none)
-// ====================================================================== //
+// --- InsertMenuA  @00408b7c  body=6  c=1/0 ---
+//   callers: FUN_00481444
 
 
 BOOL __stdcall
@@ -7710,14 +5796,8 @@ InsertMenuA(HMENU hMenu,UINT uPosition,UINT uFlags,UINT_PTR uIDNewItem,LPCSTR lp
 }
 
 
-// ====================================================================== //
-// addr:      00408b84
-// name:      InsertMenuItemA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00481444
-// callees (0): (none)
-// ====================================================================== //
+// --- InsertMenuItemA  @00408b84  body=6  c=1/0 ---
+//   callers: FUN_00481444
 
 
 BOOL __stdcall InsertMenuItemA(HMENU hmenu,UINT item,BOOL fByPosition,LPCMENUITEMINFOA lpmi)
@@ -7732,14 +5812,8 @@ BOOL __stdcall InsertMenuItemA(HMENU hmenu,UINT item,BOOL fByPosition,LPCMENUITE
 }
 
 
-// ====================================================================== //
-// addr:      00401438
-// name:      InterlockedDecrement
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00407704
-// callees (0): (none)
-// ====================================================================== //
+// --- InterlockedDecrement  @00401438  body=6  c=1/0 ---
+//   callers: FUN_00407704
 
 
 LONG __stdcall InterlockedDecrement(LONG *lpAddend)
@@ -7754,14 +5828,8 @@ LONG __stdcall InterlockedDecrement(LONG *lpAddend)
 }
 
 
-// ====================================================================== //
-// addr:      00401438
-// name:      InterlockedDecrement
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00407704
-// callees (0): (none)
-// ====================================================================== //
+// --- InterlockedDecrement  @00401438  body=6  c=1/0 ---
+//   callers: FUN_00407704
 
 
 LONG __stdcall InterlockedDecrement(LONG *lpAddend)
@@ -7776,14 +5844,8 @@ LONG __stdcall InterlockedDecrement(LONG *lpAddend)
 }
 
 
-// ====================================================================== //
-// addr:      004081fc
-// name:      InterlockedExchange
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_0042dc50, FUN_005add2c
-// callees (0): (none)
-// ====================================================================== //
+// --- InterlockedExchange  @004081fc  body=6  c=2/0 ---
+//   callers: FUN_0042dc50, FUN_005add2c
 
 
 LONG __stdcall InterlockedExchange(LONG *Target,LONG Value)
@@ -7798,14 +5860,7 @@ LONG __stdcall InterlockedExchange(LONG *Target,LONG Value)
 }
 
 
-// ====================================================================== //
-// addr:      00401430
-// name:      InterlockedIncrement
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- InterlockedIncrement  @00401430  body=6  c=0/0 ---
 
 
 LONG __stdcall InterlockedIncrement(LONG *lpAddend)
@@ -7820,14 +5875,7 @@ LONG __stdcall InterlockedIncrement(LONG *lpAddend)
 }
 
 
-// ====================================================================== //
-// addr:      00401430
-// name:      InterlockedIncrement
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- InterlockedIncrement  @00401430  body=6  c=0/0 ---
 
 
 LONG __stdcall InterlockedIncrement(LONG *lpAddend)
@@ -7842,14 +5890,8 @@ LONG __stdcall InterlockedIncrement(LONG *lpAddend)
 }
 
 
-// ====================================================================== //
-// addr:      0043dcbc
-// name:      InternetCloseHandle
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0067e180
-// callees (0): (none)
-// ====================================================================== //
+// --- InternetCloseHandle  @0043dcbc  body=6  c=1/0 ---
+//   callers: FUN_0067e180
 
 
 void InternetCloseHandle(void)
@@ -7862,14 +5904,8 @@ void InternetCloseHandle(void)
 }
 
 
-// ====================================================================== //
-// addr:      0043dcc4
-// name:      InternetOpenA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0067e180
-// callees (0): (none)
-// ====================================================================== //
+// --- InternetOpenA  @0043dcc4  body=6  c=1/0 ---
+//   callers: FUN_0067e180
 
 
 void InternetOpenA(void)
@@ -7882,14 +5918,8 @@ void InternetOpenA(void)
 }
 
 
-// ====================================================================== //
-// addr:      0043dccc
-// name:      InternetOpenUrlA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0067e180
-// callees (0): (none)
-// ====================================================================== //
+// --- InternetOpenUrlA  @0043dccc  body=6  c=1/0 ---
+//   callers: FUN_0067e180
 
 
 void InternetOpenUrlA(void)
@@ -7902,14 +5932,8 @@ void InternetOpenUrlA(void)
 }
 
 
-// ====================================================================== //
-// addr:      0043dcd4
-// name:      InternetReadFile
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0067e180
-// callees (0): (none)
-// ====================================================================== //
+// --- InternetReadFile  @0043dcd4  body=6  c=1/0 ---
+//   callers: FUN_0067e180
 
 
 void InternetReadFile(void)
@@ -7922,14 +5946,8 @@ void InternetReadFile(void)
 }
 
 
-// ====================================================================== //
-// addr:      0043dcdc
-// name:      InternetSetOptionA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0067e180
-// callees (0): (none)
-// ====================================================================== //
+// --- InternetSetOptionA  @0043dcdc  body=6  c=1/0 ---
+//   callers: FUN_0067e180
 
 
 void InternetSetOptionA(void)
@@ -7942,14 +5960,8 @@ void InternetSetOptionA(void)
 }
 
 
-// ====================================================================== //
-// addr:      00408674
-// name:      IntersectClipRect
-// signature: (none)
-// body_size: 6
-// callers (5): FUN_0043d584, FUN_0048be48, FUN_00490130, FUN_00490360, FUN_0049317c
-// callees (0): (none)
-// ====================================================================== //
+// --- IntersectClipRect  @00408674  body=6  c=5/0 ---
+//   callers: FUN_0043d584, FUN_0048be48, FUN_00490130, FUN_00490360, FUN_0049317c
 
 
 int __stdcall IntersectClipRect(HDC hdc,int left,int top,int right,int bottom)
@@ -7964,14 +5976,8 @@ int __stdcall IntersectClipRect(HDC hdc,int left,int top,int right,int bottom)
 }
 
 
-// ====================================================================== //
-// addr:      00408b8c
-// name:      IntersectRect
-// signature: (none)
-// body_size: 6
-// callers (4): FUN_00489480, FUN_0048bef0, FUN_005a730c, FUN_005e8f58
-// callees (0): (none)
-// ====================================================================== //
+// --- IntersectRect  @00408b8c  body=6  c=4/0 ---
+//   callers: FUN_00489480, FUN_0048bef0, FUN_005a730c, FUN_005e8f58
 
 
 BOOL __stdcall IntersectRect(LPRECT lprcDst,RECT *lprcSrc1,RECT *lprcSrc2)
@@ -7986,14 +5992,8 @@ BOOL __stdcall IntersectRect(LPRECT lprcDst,RECT *lprcSrc1,RECT *lprcSrc2)
 }
 
 
-// ====================================================================== //
-// addr:      00408b94
-// name:      InvalidateRect
-// signature: (none)
-// body_size: 6
-// callers (10): FUN_00457174, FUN_00459c94, FUN_00469c34, FUN_0048bf7c, FUN_00492168, FUN_0049222c, FUN_005e9960, FUN_005eb8c8, ... +2 more
-// callees (0): (none)
-// ====================================================================== //
+// --- InvalidateRect  @00408b94  body=6  c=10/0 ---
+//   callers: FUN_00457174, FUN_00459c94, FUN_00469c34, FUN_0048bf7c, ... +6 more
 
 
 BOOL __stdcall InvalidateRect(HWND hWnd,RECT *lpRect,BOOL bErase)
@@ -8008,14 +6008,8 @@ BOOL __stdcall InvalidateRect(HWND hWnd,RECT *lpRect,BOOL bErase)
 }
 
 
-// ====================================================================== //
-// addr:      00408b9c
-// name:      IsCharAlphaA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_005e6fe4
-// callees (0): (none)
-// ====================================================================== //
+// --- IsCharAlphaA  @00408b9c  body=6  c=1/0 ---
+//   callers: FUN_005e6fe4
 
 
 BOOL __stdcall IsCharAlphaA(CHAR ch)
@@ -8030,14 +6024,8 @@ BOOL __stdcall IsCharAlphaA(CHAR ch)
 }
 
 
-// ====================================================================== //
-// addr:      00408ba4
-// name:      IsCharAlphaNumericA
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_005e6fe4, FUN_008c06c4
-// callees (0): (none)
-// ====================================================================== //
+// --- IsCharAlphaNumericA  @00408ba4  body=6  c=2/0 ---
+//   callers: FUN_005e6fe4, FUN_008c06c4
 
 
 BOOL __stdcall IsCharAlphaNumericA(CHAR ch)
@@ -8052,14 +6040,8 @@ BOOL __stdcall IsCharAlphaNumericA(CHAR ch)
 }
 
 
-// ====================================================================== //
-// addr:      00408bac
-// name:      IsChild
-// signature: (none)
-// body_size: 6
-// callers (3): FUN_00452fc8, FUN_0047d330, FUN_00489618
-// callees (0): (none)
-// ====================================================================== //
+// --- IsChild  @00408bac  body=6  c=3/0 ---
+//   callers: FUN_00452fc8, FUN_0047d330, FUN_00489618
 
 
 BOOL __stdcall IsChild(HWND hWndParent,HWND hWnd)
@@ -8074,14 +6056,8 @@ BOOL __stdcall IsChild(HWND hWndParent,HWND hWnd)
 }
 
 
-// ====================================================================== //
-// addr:      00408bb4
-// name:      IsClipboardFormatAvailable
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0044679c
-// callees (0): (none)
-// ====================================================================== //
+// --- IsClipboardFormatAvailable  @00408bb4  body=6  c=1/0 ---
+//   callers: FUN_0044679c
 
 
 BOOL __stdcall IsClipboardFormatAvailable(UINT format)
@@ -8096,14 +6072,8 @@ BOOL __stdcall IsClipboardFormatAvailable(UINT format)
 }
 
 
-// ====================================================================== //
-// addr:      00408bbc
-// name:      IsDialogMessageA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0047c464
-// callees (0): (none)
-// ====================================================================== //
+// --- IsDialogMessageA  @00408bbc  body=6  c=1/0 ---
+//   callers: FUN_0047c464
 
 
 BOOL __stdcall IsDialogMessageA(HWND hDlg,LPMSG lpMsg)
@@ -8118,14 +6088,8 @@ BOOL __stdcall IsDialogMessageA(HWND hDlg,LPMSG lpMsg)
 }
 
 
-// ====================================================================== //
-// addr:      00408bbc
-// name:      IsDialogMessageA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0047c464
-// callees (0): (none)
-// ====================================================================== //
+// --- IsDialogMessageA  @00408bbc  body=6  c=1/0 ---
+//   callers: FUN_0047c464
 
 
 BOOL __stdcall IsDialogMessageA(HWND hDlg,LPMSG lpMsg)
@@ -8140,14 +6104,8 @@ BOOL __stdcall IsDialogMessageA(HWND hDlg,LPMSG lpMsg)
 }
 
 
-// ====================================================================== //
-// addr:      00408bcc
-// name:      IsDialogMessageW
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_008e05e4
-// callees (0): (none)
-// ====================================================================== //
+// --- IsDialogMessageW  @00408bcc  body=6  c=1/0 ---
+//   callers: FUN_008e05e4
 
 
 BOOL __stdcall IsDialogMessageW(HWND hDlg,LPMSG lpMsg)
@@ -8162,14 +6120,8 @@ BOOL __stdcall IsDialogMessageW(HWND hDlg,LPMSG lpMsg)
 }
 
 
-// ====================================================================== //
-// addr:      00408bd4
-// name:      IsIconic
-// signature: (none)
-// body_size: 6
-// callers (7): FUN_00478030, FUN_0047ba80, FUN_0047c19c, FUN_0047c24c, FUN_0049145c, FUN_00491d10, FUN_00492634
-// callees (0): (none)
-// ====================================================================== //
+// --- IsIconic  @00408bd4  body=6  c=7/0 ---
+//   callers: FUN_00478030, FUN_0047ba80, FUN_0047c19c, FUN_0047c24c, FUN_0049145c, FUN_00491d10, FUN_00492634
 
 
 BOOL __stdcall IsIconic(HWND hWnd)
@@ -8184,14 +6136,8 @@ BOOL __stdcall IsIconic(HWND hWnd)
 }
 
 
-// ====================================================================== //
-// addr:      00408bdc
-// name:      IsRectEmpty
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_004929dc, FUN_005e9a4c
-// callees (0): (none)
-// ====================================================================== //
+// --- IsRectEmpty  @00408bdc  body=6  c=2/0 ---
+//   callers: FUN_004929dc, FUN_005e9a4c
 
 
 BOOL __stdcall IsRectEmpty(RECT *lprc)
@@ -8206,14 +6152,8 @@ BOOL __stdcall IsRectEmpty(RECT *lprc)
 }
 
 
-// ====================================================================== //
-// addr:      00408be4
-// name:      IsWindow
-// signature: (none)
-// body_size: 6
-// callers (4): FUN_0047353c, FUN_00577c40, FUN_00577cd4, FUN_005ea128
-// callees (0): (none)
-// ====================================================================== //
+// --- IsWindow  @00408be4  body=6  c=4/0 ---
+//   callers: FUN_0047353c, FUN_00577c40, FUN_00577cd4, FUN_005ea128
 
 
 BOOL __stdcall IsWindow(HWND hWnd)
@@ -8228,14 +6168,8 @@ BOOL __stdcall IsWindow(HWND hWnd)
 }
 
 
-// ====================================================================== //
-// addr:      00408bec
-// name:      IsWindowEnabled
-// signature: (none)
-// body_size: 6
-// callers (7): FUN_0047358c, FUN_0047ba80, FUN_0047c19c, FUN_0047c24c, FUN_0047c34c, FUN_0047c5c4, FUN_0047cfa4
-// callees (0): (none)
-// ====================================================================== //
+// --- IsWindowEnabled  @00408bec  body=6  c=7/0 ---
+//   callers: FUN_0047358c, FUN_0047ba80, FUN_0047c19c, FUN_0047c24c, FUN_0047c34c, FUN_0047c5c4, FUN_0047cfa4
 
 
 BOOL __stdcall IsWindowEnabled(HWND hWnd)
@@ -8250,14 +6184,8 @@ BOOL __stdcall IsWindowEnabled(HWND hWnd)
 }
 
 
-// ====================================================================== //
-// addr:      00408bf4
-// name:      IsWindowUnicode
-// signature: (none)
-// body_size: 6
-// callers (12): FUN_008dd0d0, FUN_008dd3f8, FUN_008dd670, FUN_008dd72c, FUN_008ddd54, FUN_008de844, FUN_008dea40, FUN_008e05e4, ... +4 more
-// callees (0): (none)
-// ====================================================================== //
+// --- IsWindowUnicode  @00408bf4  body=6  c=12/0 ---
+//   callers: FUN_008dd0d0, FUN_008dd3f8, FUN_008dd670, FUN_008dd72c, ... +8 more
 
 
 BOOL __stdcall IsWindowUnicode(HWND hWnd)
@@ -8272,14 +6200,8 @@ BOOL __stdcall IsWindowUnicode(HWND hWnd)
 }
 
 
-// ====================================================================== //
-// addr:      00408bfc
-// name:      IsWindowVisible
-// signature: (none)
-// body_size: 6
-// callers (12): FUN_0047358c, FUN_0047ba80, FUN_0047c34c, FUN_0047cfa4, FUN_0047d2d4, FUN_0047d594, FUN_0048965c, FUN_00490800, ... +4 more
-// callees (0): (none)
-// ====================================================================== //
+// --- IsWindowVisible  @00408bfc  body=6  c=12/0 ---
+//   callers: FUN_0047358c, FUN_0047ba80, FUN_0047c34c, FUN_0047cfa4, ... +8 more
 
 
 BOOL __stdcall IsWindowVisible(HWND hWnd)
@@ -8294,14 +6216,8 @@ BOOL __stdcall IsWindowVisible(HWND hWnd)
 }
 
 
-// ====================================================================== //
-// addr:      00408c0c
-// name:      KillTimer
-// signature: (none)
-// body_size: 6
-// callers (4): FUN_00444618, FUN_0047d424, FUN_005edee8, FUN_005eed10
-// callees (0): (none)
-// ====================================================================== //
+// --- KillTimer  @00408c0c  body=6  c=4/0 ---
+//   callers: FUN_00444618, FUN_0047d424, FUN_005edee8, FUN_005eed10
 
 
 BOOL __stdcall KillTimer(HWND hWnd,UINT_PTR uIDEvent)
@@ -8316,14 +6232,8 @@ BOOL __stdcall KillTimer(HWND hWnd,UINT_PTR uIDEvent)
 }
 
 
-// ====================================================================== //
-// addr:      004014b4
-// name:      LeaveCriticalSection
-// signature: (none)
-// body_size: 6
-// callers (6): FUN_00401ccc, FUN_00401da4, FUN_00402528, FUN_004026d4, FUN_00402ab0, FUN_00402ba0
-// callees (0): (none)
-// ====================================================================== //
+// --- LeaveCriticalSection  @004014b4  body=6  c=6/0 ---
+//   callers: FUN_00401ccc, FUN_00401da4, FUN_00402528, FUN_004026d4, FUN_00402ab0, FUN_00402ba0
 
 
 void __stdcall LeaveCriticalSection(LPCRITICAL_SECTION lpCriticalSection)
@@ -8336,14 +6246,8 @@ void __stdcall LeaveCriticalSection(LPCRITICAL_SECTION lpCriticalSection)
 }
 
 
-// ====================================================================== //
-// addr:      004014b4
-// name:      LeaveCriticalSection
-// signature: (none)
-// body_size: 6
-// callers (6): FUN_00401ccc, FUN_00401da4, FUN_00402528, FUN_004026d4, FUN_00402ab0, FUN_00402ba0
-// callees (0): (none)
-// ====================================================================== //
+// --- LeaveCriticalSection  @004014b4  body=6  c=6/0 ---
+//   callers: FUN_00401ccc, FUN_00401da4, FUN_00402528, FUN_004026d4, FUN_00402ab0, FUN_00402ba0
 
 
 void __stdcall LeaveCriticalSection(LPCRITICAL_SECTION lpCriticalSection)
@@ -8356,14 +6260,8 @@ void __stdcall LeaveCriticalSection(LPCRITICAL_SECTION lpCriticalSection)
 }
 
 
-// ====================================================================== //
-// addr:      0040867c
-// name:      LineTo
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00432798
-// callees (0): (none)
-// ====================================================================== //
+// --- LineTo  @0040867c  body=6  c=1/0 ---
+//   callers: FUN_00432798
 
 
 BOOL __stdcall LineTo(HDC hdc,int x,int y)
@@ -8378,14 +6276,8 @@ BOOL __stdcall LineTo(HDC hdc,int x,int y)
 }
 
 
-// ====================================================================== //
-// addr:      00408c14
-// name:      LoadBitmapA
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_00481c34, FUN_0048255c
-// callees (0): (none)
-// ====================================================================== //
+// --- LoadBitmapA  @00408c14  body=6  c=2/0 ---
+//   callers: FUN_00481c34, FUN_0048255c
 
 
 HBITMAP __stdcall LoadBitmapA(HINSTANCE hInstance,LPCSTR lpBitmapName)
@@ -8400,14 +6292,8 @@ HBITMAP __stdcall LoadBitmapA(HINSTANCE hInstance,LPCSTR lpBitmapName)
 }
 
 
-// ====================================================================== //
-// addr:      00408c1c
-// name:      LoadCursorA
-// signature: (none)
-// body_size: 6
-// callers (4): FUN_0047a360, FUN_0047a3bc, FUN_0047a864, FUN_0048f1b0
-// callees (0): (none)
-// ====================================================================== //
+// --- LoadCursorA  @00408c1c  body=6  c=4/0 ---
+//   callers: FUN_0047a360, FUN_0047a3bc, FUN_0047a864, FUN_0048f1b0
 
 
 HCURSOR __stdcall LoadCursorA(HINSTANCE hInstance,LPCSTR lpCursorName)
@@ -8422,14 +6308,8 @@ HCURSOR __stdcall LoadCursorA(HINSTANCE hInstance,LPCSTR lpCursorName)
 }
 
 
-// ====================================================================== //
-// addr:      00408c24
-// name:      LoadCursorFromFileA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_005a62f0
-// callees (0): (none)
-// ====================================================================== //
+// --- LoadCursorFromFileA  @00408c24  body=6  c=1/0 ---
+//   callers: FUN_005a62f0
 
 
 HCURSOR __stdcall LoadCursorFromFileA(LPCSTR lpFileName)
@@ -8444,14 +6324,8 @@ HCURSOR __stdcall LoadCursorFromFileA(LPCSTR lpFileName)
 }
 
 
-// ====================================================================== //
-// addr:      00408c2c
-// name:      LoadIconA
-// signature: (none)
-// body_size: 6
-// callers (3): FUN_004404f4, FUN_0047b1e4, FUN_0047c180
-// callees (0): (none)
-// ====================================================================== //
+// --- LoadIconA  @00408c2c  body=6  c=3/0 ---
+//   callers: FUN_004404f4, FUN_0047b1e4, FUN_0047c180
 
 
 HICON __stdcall LoadIconA(HINSTANCE hInstance,LPCSTR lpIconName)
@@ -8466,14 +6340,8 @@ HICON __stdcall LoadIconA(HINSTANCE hInstance,LPCSTR lpIconName)
 }
 
 
-// ====================================================================== //
-// addr:      00408c34
-// name:      LoadKeyboardLayoutA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_004916d8
-// callees (0): (none)
-// ====================================================================== //
+// --- LoadKeyboardLayoutA  @00408c34  body=6  c=1/0 ---
+//   callers: FUN_004916d8
 
 
 HKL __stdcall LoadKeyboardLayoutA(LPCSTR pwszKLID,UINT Flags)
@@ -8488,14 +6356,8 @@ HKL __stdcall LoadKeyboardLayoutA(LPCSTR pwszKLID,UINT Flags)
 }
 
 
-// ====================================================================== //
-// addr:      0040836c
-// name:      LoadLibraryA
-// signature: (none)
-// body_size: 6
-// callers (19): FUN_00412c38, FUN_0043c90c, FUN_00496d44, FUN_004af0a4, FUN_004bdc04, FUN_0056af28, FUN_0056e2d4, FUN_0056f548, ... +11 more
-// callees (0): (none)
-// ====================================================================== //
+// --- LoadLibraryA  @0040836c  body=6  c=19/0 ---
+//   callers: FUN_00412c38, FUN_0043c90c, FUN_00496d44, FUN_004af0a4, ... +15 more
 
 
 HMODULE __stdcall LoadLibraryA(LPCSTR lpLibFileName)
@@ -8510,14 +6372,8 @@ HMODULE __stdcall LoadLibraryA(LPCSTR lpLibFileName)
 }
 
 
-// ====================================================================== //
-// addr:      004013c8
-// name:      LoadLibraryExA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_004071b0
-// callees (0): (none)
-// ====================================================================== //
+// --- LoadLibraryExA  @004013c8  body=6  c=1/0 ---
+//   callers: FUN_004071b0
 
 
 HMODULE __stdcall LoadLibraryExA(LPCSTR lpLibFileName,HANDLE hFile,DWORD dwFlags)
@@ -8532,14 +6388,8 @@ HMODULE __stdcall LoadLibraryExA(LPCSTR lpLibFileName,HANDLE hFile,DWORD dwFlags
 }
 
 
-// ====================================================================== //
-// addr:      00408374
-// name:      LoadResource
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_00428838, FUN_008d3d28
-// callees (0): (none)
-// ====================================================================== //
+// --- LoadResource  @00408374  body=6  c=2/0 ---
+//   callers: FUN_00428838, FUN_008d3d28
 
 
 HGLOBAL __stdcall LoadResource(HMODULE hModule,HRSRC hResInfo)
@@ -8554,14 +6404,8 @@ HGLOBAL __stdcall LoadResource(HMODULE hModule,HRSRC hResInfo)
 }
 
 
-// ====================================================================== //
-// addr:      004013d0
-// name:      LoadStringA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00407ae0
-// callees (0): (none)
-// ====================================================================== //
+// --- LoadStringA  @004013d0  body=6  c=1/0 ---
+//   callers: FUN_00407ae0
 
 
 int __stdcall LoadStringA(HINSTANCE hInstance,UINT uID,LPSTR lpBuffer,int cchBufferMax)
@@ -8576,14 +6420,8 @@ int __stdcall LoadStringA(HINSTANCE hInstance,UINT uID,LPSTR lpBuffer,int cchBuf
 }
 
 
-// ====================================================================== //
-// addr:      004013d0
-// name:      LoadStringA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00407ae0
-// callees (0): (none)
-// ====================================================================== //
+// --- LoadStringA  @004013d0  body=6  c=1/0 ---
+//   callers: FUN_00407ae0
 
 
 int __stdcall LoadStringA(HINSTANCE hInstance,UINT uID,LPSTR lpBuffer,int cchBufferMax)
@@ -8598,14 +6436,8 @@ int __stdcall LoadStringA(HINSTANCE hInstance,UINT uID,LPSTR lpBuffer,int cchBuf
 }
 
 
-// ====================================================================== //
-// addr:      00408c44
-// name:      LoadStringW
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_008d3dd8
-// callees (0): (none)
-// ====================================================================== //
+// --- LoadStringW  @00408c44  body=6  c=1/0 ---
+//   callers: FUN_008d3dd8
 
 
 int __stdcall LoadStringW(HINSTANCE hInstance,UINT uID,LPWSTR lpBuffer,int cchBufferMax)
@@ -8620,14 +6452,8 @@ int __stdcall LoadStringW(HINSTANCE hInstance,UINT uID,LPWSTR lpBuffer,int cchBu
 }
 
 
-// ====================================================================== //
-// addr:      00401484
-// name:      LocalAlloc
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_004014c4, FUN_00401ccc
-// callees (0): (none)
-// ====================================================================== //
+// --- LocalAlloc  @00401484  body=6  c=2/0 ---
+//   callers: FUN_004014c4, FUN_00401ccc
 
 
 HLOCAL __stdcall LocalAlloc(UINT uFlags,SIZE_T uBytes)
@@ -8642,14 +6468,8 @@ HLOCAL __stdcall LocalAlloc(UINT uFlags,SIZE_T uBytes)
 }
 
 
-// ====================================================================== //
-// addr:      00401484
-// name:      LocalAlloc
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_004014c4, FUN_00401ccc
-// callees (0): (none)
-// ====================================================================== //
+// --- LocalAlloc  @00401484  body=6  c=2/0 ---
+//   callers: FUN_004014c4, FUN_00401ccc
 
 
 HLOCAL __stdcall LocalAlloc(UINT uFlags,SIZE_T uBytes)
@@ -8664,14 +6484,8 @@ HLOCAL __stdcall LocalAlloc(UINT uFlags,SIZE_T uBytes)
 }
 
 
-// ====================================================================== //
-// addr:      0040148c
-// name:      LocalFree
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00401da4
-// callees (0): (none)
-// ====================================================================== //
+// --- LocalFree  @0040148c  body=6  c=1/0 ---
+//   callers: FUN_00401da4
 
 
 HLOCAL __stdcall LocalFree(HLOCAL hMem)
@@ -8686,14 +6500,8 @@ HLOCAL __stdcall LocalFree(HLOCAL hMem)
 }
 
 
-// ====================================================================== //
-// addr:      0040837c
-// name:      LockResource
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_00428838, FUN_008d3d28
-// callees (0): (none)
-// ====================================================================== //
+// --- LockResource  @0040837c  body=6  c=2/0 ---
+//   callers: FUN_00428838, FUN_008d3d28
 
 
 LPVOID __stdcall LockResource(HGLOBAL hResData)
@@ -8708,14 +6516,8 @@ LPVOID __stdcall LockResource(HGLOBAL hResData)
 }
 
 
-// ====================================================================== //
-// addr:      00408c4c
-// name:      MapVirtualKeyA
-// signature: (none)
-// body_size: 6
-// callers (5): EditorExecuteShortCut, FUN_00480a54, FUN_005a2204, FUN_005f9be0, FUN_005f9cc0
-// callees (0): (none)
-// ====================================================================== //
+// --- MapVirtualKeyA  @00408c4c  body=6  c=5/0 ---
+//   callers: EditorExecuteShortCut, FUN_00480a54, FUN_005a2204, FUN_005f9be0, FUN_005f9cc0
 
 
 UINT __stdcall MapVirtualKeyA(UINT uCode,UINT uMapType)
@@ -8730,14 +6532,8 @@ UINT __stdcall MapVirtualKeyA(UINT uCode,UINT uMapType)
 }
 
 
-// ====================================================================== //
-// addr:      00408c54
-// name:      MapVirtualKeyW
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_008e0d30, FUN_008e0d84
-// callees (0): (none)
-// ====================================================================== //
+// --- MapVirtualKeyW  @00408c54  body=6  c=2/0 ---
+//   callers: FUN_008e0d30, FUN_008e0d84
 
 
 UINT __stdcall MapVirtualKeyW(UINT uCode,UINT uMapType)
@@ -8752,14 +6548,8 @@ UINT __stdcall MapVirtualKeyW(UINT uCode,UINT uMapType)
 }
 
 
-// ====================================================================== //
-// addr:      00408c5c
-// name:      MapWindowPoints
-// signature: (none)
-// body_size: 6
-// callers (7): FUN_0043d584, FUN_0043f564, FUN_00469ffc, FUN_0048c83c, FUN_00490fb8, FUN_0049317c, FUN_005e9960
-// callees (0): (none)
-// ====================================================================== //
+// --- MapWindowPoints  @00408c5c  body=6  c=7/0 ---
+//   callers: FUN_0043d584, FUN_0043f564, FUN_00469ffc, FUN_0048c83c, FUN_00490fb8, FUN_0049317c, FUN_005e9960
 
 
 int __stdcall MapWindowPoints(HWND hWndFrom,HWND hWndTo,LPPOINT lpPoints,UINT cPoints)
@@ -8774,14 +6564,8 @@ int __stdcall MapWindowPoints(HWND hWndFrom,HWND hWndTo,LPPOINT lpPoints,UINT cP
 }
 
 
-// ====================================================================== //
-// addr:      00408684
-// name:      MaskBlt
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_004331f0
-// callees (0): (none)
-// ====================================================================== //
+// --- MaskBlt  @00408684  body=6  c=1/0 ---
+//   callers: FUN_004331f0
 
 
 BOOL __stdcall
@@ -8798,14 +6582,8 @@ MaskBlt(HDC hdcDest,int xDest,int yDest,int width,int height,HDC hdcSrc,int xSrc
 }
 
 
-// ====================================================================== //
-// addr:      00408c64
-// name:      MessageBeep
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_005e6e50
-// callees (0): (none)
-// ====================================================================== //
+// --- MessageBeep  @00408c64  body=6  c=1/0 ---
+//   callers: FUN_005e6e50
 
 
 BOOL __stdcall MessageBeep(UINT uType)
@@ -8820,14 +6598,8 @@ BOOL __stdcall MessageBeep(UINT uType)
 }
 
 
-// ====================================================================== //
-// addr:      00401368
-// name:      MessageBoxA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_004051d8
-// callees (0): (none)
-// ====================================================================== //
+// --- MessageBoxA  @00401368  body=6  c=1/0 ---
+//   callers: FUN_004051d8
 
 
 int __stdcall MessageBoxA(HWND hWnd,LPCSTR lpText,LPCSTR lpCaption,UINT uType)
@@ -8842,14 +6614,8 @@ int __stdcall MessageBoxA(HWND hWnd,LPCSTR lpText,LPCSTR lpCaption,UINT uType)
 }
 
 
-// ====================================================================== //
-// addr:      00401368
-// name:      MessageBoxA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_004051d8
-// callees (0): (none)
-// ====================================================================== //
+// --- MessageBoxA  @00401368  body=6  c=1/0 ---
+//   callers: FUN_004051d8
 
 
 int __stdcall MessageBoxA(HWND hWnd,LPCSTR lpText,LPCSTR lpCaption,UINT uType)
@@ -8864,14 +6630,8 @@ int __stdcall MessageBoxA(HWND hWnd,LPCSTR lpText,LPCSTR lpCaption,UINT uType)
 }
 
 
-// ====================================================================== //
-// addr:      00401368
-// name:      MessageBoxA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_004051d8
-// callees (0): (none)
-// ====================================================================== //
+// --- MessageBoxA  @00401368  body=6  c=1/0 ---
+//   callers: FUN_004051d8
 
 
 int __stdcall MessageBoxA(HWND hWnd,LPCSTR lpText,LPCSTR lpCaption,UINT uType)
@@ -8886,14 +6646,8 @@ int __stdcall MessageBoxA(HWND hWnd,LPCSTR lpText,LPCSTR lpCaption,UINT uType)
 }
 
 
-// ====================================================================== //
-// addr:      00408384
-// name:      MoveFileA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0040cff8
-// callees (0): (none)
-// ====================================================================== //
+// --- MoveFileA  @00408384  body=6  c=1/0 ---
+//   callers: FUN_0040cff8
 
 
 BOOL __stdcall MoveFileA(LPCSTR lpExistingFileName,LPCSTR lpNewFileName)
@@ -8908,14 +6662,8 @@ BOOL __stdcall MoveFileA(LPCSTR lpExistingFileName,LPCSTR lpNewFileName)
 }
 
 
-// ====================================================================== //
-// addr:      0040838c
-// name:      MoveFileExA
-// signature: (none)
-// body_size: 6
-// callers (1): MoveFileStream
-// callees (0): (none)
-// ====================================================================== //
+// --- MoveFileExA  @0040838c  body=6  c=1/0 ---
+//   callers: MoveFileStream
 
 
 BOOL __stdcall MoveFileExA(LPCSTR lpExistingFileName,LPCSTR lpNewFileName,DWORD dwFlags)
@@ -8930,14 +6678,8 @@ BOOL __stdcall MoveFileExA(LPCSTR lpExistingFileName,LPCSTR lpNewFileName,DWORD 
 }
 
 
-// ====================================================================== //
-// addr:      0040868c
-// name:      MoveToEx
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_004327f8
-// callees (0): (none)
-// ====================================================================== //
+// --- MoveToEx  @0040868c  body=6  c=1/0 ---
+//   callers: FUN_004327f8
 
 
 BOOL __stdcall MoveToEx(HDC hdc,int x,int y,LPPOINT lppt)
@@ -8952,14 +6694,8 @@ BOOL __stdcall MoveToEx(HDC hdc,int x,int y,LPPOINT lppt)
 }
 
 
-// ====================================================================== //
-// addr:      00408c7c
-// name:      MsgWaitForMultipleObjects
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0042e31c
-// callees (0): (none)
-// ====================================================================== //
+// --- MsgWaitForMultipleObjects  @00408c7c  body=6  c=1/0 ---
+//   callers: FUN_0042e31c
 
 
 DWORD __stdcall
@@ -8976,14 +6712,8 @@ MsgWaitForMultipleObjects
 }
 
 
-// ====================================================================== //
-// addr:      00408394
-// name:      MulDiv
-// signature: (none)
-// body_size: 6
-// callers (14): FUN_00431ad0, FUN_00431aec, FUN_00435a1c, FUN_00435fd0, FUN_0043921c, FUN_004404f4, FUN_00440bb4, FUN_00458298, ... +6 more
-// callees (0): (none)
-// ====================================================================== //
+// --- MulDiv  @00408394  body=6  c=14/0 ---
+//   callers: FUN_00431ad0, FUN_00431aec, FUN_00435a1c, FUN_00435fd0, ... +10 more
 
 
 int __stdcall MulDiv(int nNumber,int nNumerator,int nDenominator)
@@ -8998,14 +6728,8 @@ int __stdcall MulDiv(int nNumber,int nNumerator,int nDenominator)
 }
 
 
-// ====================================================================== //
-// addr:      00408394
-// name:      MulDiv
-// signature: (none)
-// body_size: 6
-// callers (14): FUN_00431ad0, FUN_00431aec, FUN_00435a1c, FUN_00435fd0, FUN_0043921c, FUN_004404f4, FUN_00440bb4, FUN_00458298, ... +6 more
-// callees (0): (none)
-// ====================================================================== //
+// --- MulDiv  @00408394  body=6  c=14/0 ---
+//   callers: FUN_00431ad0, FUN_00431aec, FUN_00435a1c, FUN_00435fd0, ... +10 more
 
 
 int __stdcall MulDiv(int nNumber,int nNumerator,int nDenominator)
@@ -9020,14 +6744,8 @@ int __stdcall MulDiv(int nNumber,int nNumerator,int nDenominator)
 }
 
 
-// ====================================================================== //
-// addr:      004013e8
-// name:      MultiByteToWideChar
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00405540
-// callees (0): (none)
-// ====================================================================== //
+// --- MultiByteToWideChar  @004013e8  body=6  c=1/0 ---
+//   callers: FUN_00405540
 
 
 int __stdcall
@@ -9045,14 +6763,8 @@ MultiByteToWideChar(UINT CodePage,DWORD dwFlags,LPCSTR lpMultiByteStr,int cbMult
 }
 
 
-// ====================================================================== //
-// addr:      004013e8
-// name:      MultiByteToWideChar
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00405540
-// callees (0): (none)
-// ====================================================================== //
+// --- MultiByteToWideChar  @004013e8  body=6  c=1/0 ---
+//   callers: FUN_00405540
 
 
 int __stdcall
@@ -9070,14 +6782,8 @@ MultiByteToWideChar(UINT CodePage,DWORD dwFlags,LPCSTR lpMultiByteStr,int cbMult
 }
 
 
-// ====================================================================== //
-// addr:      00408c84
-// name:      OemToCharA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0047b1e4
-// callees (0): (none)
-// ====================================================================== //
+// --- OemToCharA  @00408c84  body=6  c=1/0 ---
+//   callers: FUN_0047b1e4
 
 
 BOOL __stdcall OemToCharA(LPCSTR pSrc,LPSTR pDst)
@@ -9092,14 +6798,8 @@ BOOL __stdcall OemToCharA(LPCSTR pSrc,LPSTR pDst)
 }
 
 
-// ====================================================================== //
-// addr:      00408c8c
-// name:      OffsetRect
-// signature: (none)
-// body_size: 6
-// callers (16): FUN_0043d584, FUN_00443bd0, FUN_00447ca4, FUN_00447d84, FUN_004615f0, FUN_00467ba0, FUN_004680cc, FUN_0047d894, ... +8 more
-// callees (0): (none)
-// ====================================================================== //
+// --- OffsetRect  @00408c8c  body=6  c=16/0 ---
+//   callers: FUN_0043d584, FUN_00443bd0, FUN_00447ca4, FUN_00447d84, ... +12 more
 
 
 BOOL __stdcall OffsetRect(LPRECT lprc,int dx,int dy)
@@ -9114,14 +6814,8 @@ BOOL __stdcall OffsetRect(LPRECT lprc,int dx,int dy)
 }
 
 
-// ====================================================================== //
-// addr:      00408c94
-// name:      OpenClipboard
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_00440118, FUN_00446188
-// callees (0): (none)
-// ====================================================================== //
+// --- OpenClipboard  @00408c94  body=6  c=2/0 ---
+//   callers: FUN_00440118, FUN_00446188
 
 
 BOOL __stdcall OpenClipboard(HWND hWndNewOwner)
@@ -9136,14 +6830,8 @@ BOOL __stdcall OpenClipboard(HWND hWndNewOwner)
 }
 
 
-// ====================================================================== //
-// addr:      004083a4
-// name:      OpenProcess
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00607d08
-// callees (0): (none)
-// ====================================================================== //
+// --- OpenProcess  @004083a4  body=6  c=1/0 ---
+//   callers: FUN_00607d08
 
 
 HANDLE __stdcall OpenProcess(DWORD dwDesiredAccess,BOOL bInheritHandle,DWORD dwProcessId)
@@ -9158,14 +6846,8 @@ HANDLE __stdcall OpenProcess(DWORD dwDesiredAccess,BOOL bInheritHandle,DWORD dwP
 }
 
 
-// ====================================================================== //
-// addr:      00408694
-// name:      PatBlt
-// signature: (none)
-// body_size: 6
-// callers (4): FUN_0043675c, FUN_00436e24, FUN_00444ed0, FUN_0049626c
-// callees (0): (none)
-// ====================================================================== //
+// --- PatBlt  @00408694  body=6  c=4/0 ---
+//   callers: FUN_0043675c, FUN_00436e24, FUN_00444ed0, FUN_0049626c
 
 
 BOOL __stdcall PatBlt(HDC hdc,int x,int y,int w,int h,DWORD rop)
@@ -9180,14 +6862,8 @@ BOOL __stdcall PatBlt(HDC hdc,int x,int y,int w,int h,DWORD rop)
 }
 
 
-// ====================================================================== //
-// addr:      00408c9c
-// name:      PeekMessageA
-// signature: (none)
-// body_size: 6
-// callers (5): FUN_0042e31c, FUN_0046ae2c, FUN_0047c630, FUN_005e6370, FUN_005f9b94
-// callees (0): (none)
-// ====================================================================== //
+// --- PeekMessageA  @00408c9c  body=6  c=5/0 ---
+//   callers: FUN_0042e31c, FUN_0046ae2c, FUN_0047c630, FUN_005e6370, FUN_005f9b94
 
 
 BOOL __stdcall
@@ -9203,14 +6879,8 @@ PeekMessageA(LPMSG lpMsg,HWND hWnd,UINT wMsgFilterMin,UINT wMsgFilterMax,UINT wR
 }
 
 
-// ====================================================================== //
-// addr:      0040869c
-// name:      PlayEnhMetaFile
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00435678
-// callees (0): (none)
-// ====================================================================== //
+// --- PlayEnhMetaFile  @0040869c  body=6  c=1/0 ---
+//   callers: FUN_00435678
 
 
 BOOL __stdcall PlayEnhMetaFile(HDC hdc,HENHMETAFILE hmf,RECT *lprect)
@@ -9225,14 +6895,7 @@ BOOL __stdcall PlayEnhMetaFile(HDC hdc,HENHMETAFILE hmf,RECT *lprect)
 }
 
 
-// ====================================================================== //
-// addr:      00512968
-// name:      PlaySoundA
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- PlaySoundA  @00512968  body=6  c=0/0 ---
 
 
 BOOL __stdcall PlaySoundA(LPCSTR pszSound,HMODULE hmod,DWORD fdwSound)
@@ -9247,14 +6910,8 @@ BOOL __stdcall PlaySoundA(LPCSTR pszSound,HMODULE hmod,DWORD fdwSound)
 }
 
 
-// ====================================================================== //
-// addr:      004086a4
-// name:      PolyPolyline
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_005ea69c
-// callees (0): (none)
-// ====================================================================== //
+// --- PolyPolyline  @004086a4  body=6  c=1/0 ---
+//   callers: FUN_005ea69c
 
 
 BOOL __stdcall PolyPolyline(HDC hdc,POINT *apt,DWORD *asz,DWORD csz)
@@ -9269,14 +6926,8 @@ BOOL __stdcall PolyPolyline(HDC hdc,POINT *apt,DWORD *asz,DWORD csz)
 }
 
 
-// ====================================================================== //
-// addr:      004086ac
-// name:      Polyline
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00432824
-// callees (0): (none)
-// ====================================================================== //
+// --- Polyline  @004086ac  body=6  c=1/0 ---
+//   callers: FUN_00432824
 
 
 BOOL __stdcall Polyline(HDC hdc,POINT *apt,int cpt)
@@ -9291,14 +6942,8 @@ BOOL __stdcall Polyline(HDC hdc,POINT *apt,int cpt)
 }
 
 
-// ====================================================================== //
-// addr:      00408ca4
-// name:      PostMessageA
-// signature: (none)
-// body_size: 6
-// callers (12): FUN_0043fb00, FUN_0043fcd0, FUN_00443dbc, FUN_0045e434, FUN_0045f95c, FUN_00478030, FUN_00479208, FUN_0047ba80, ... +4 more
-// callees (0): (none)
-// ====================================================================== //
+// --- PostMessageA  @00408ca4  body=6  c=12/0 ---
+//   callers: FUN_0043fb00, FUN_0043fcd0, FUN_00443dbc, FUN_0045e434, ... +8 more
 
 
 BOOL __stdcall PostMessageA(HWND hWnd,UINT Msg,WPARAM wParam,LPARAM lParam)
@@ -9313,14 +6958,7 @@ BOOL __stdcall PostMessageA(HWND hWnd,UINT Msg,WPARAM wParam,LPARAM lParam)
 }
 
 
-// ====================================================================== //
-// addr:      00408cac
-// name:      PostMessageW
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- PostMessageW  @00408cac  body=6  c=0/0 ---
 
 
 BOOL __stdcall PostMessageW(HWND hWnd,UINT Msg,WPARAM wParam,LPARAM lParam)
@@ -9335,14 +6973,8 @@ BOOL __stdcall PostMessageW(HWND hWnd,UINT Msg,WPARAM wParam,LPARAM lParam)
 }
 
 
-// ====================================================================== //
-// addr:      00408cb4
-// name:      PostQuitMessage
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_0047c970, FUN_005e6370
-// callees (0): (none)
-// ====================================================================== //
+// --- PostQuitMessage  @00408cb4  body=6  c=2/0 ---
+//   callers: FUN_0047c970, FUN_005e6370
 
 
 void __stdcall PostQuitMessage(int nExitCode)
@@ -9355,14 +6987,8 @@ void __stdcall PostQuitMessage(int nExitCode)
 }
 
 
-// ====================================================================== //
-// addr:      00421b98
-// name:      ProgIDFromCLSID
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00606724
-// callees (0): (none)
-// ====================================================================== //
+// --- ProgIDFromCLSID  @00421b98  body=6  c=1/0 ---
+//   callers: FUN_00606724
 
 
 HRESULT __stdcall ProgIDFromCLSID(IID *clsid,LPOLESTR *lplpszProgID)
@@ -9377,14 +7003,8 @@ HRESULT __stdcall ProgIDFromCLSID(IID *clsid,LPOLESTR *lplpszProgID)
 }
 
 
-// ====================================================================== //
-// addr:      00408cbc
-// name:      PtInRect
-// signature: (none)
-// body_size: 6
-// callers (7): FUN_00444f84, FUN_0046d0d8, FUN_0047d44c, FUN_0048965c, FUN_0048d4d4, FUN_0048fb58, FUN_00495180
-// callees (0): (none)
-// ====================================================================== //
+// --- PtInRect  @00408cbc  body=6  c=7/0 ---
+//   callers: FUN_00444f84, FUN_0046d0d8, FUN_0047d44c, FUN_0048965c, FUN_0048d4d4, FUN_0048fb58, FUN_00495180
 
 
 BOOL __stdcall PtInRect(RECT *lprc,POINT pt)
@@ -9399,14 +7019,8 @@ BOOL __stdcall PtInRect(RECT *lprc,POINT pt)
 }
 
 
-// ====================================================================== //
-// addr:      00401450
-// name:      QueryPerformanceCounter
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_004033b8
-// callees (0): (none)
-// ====================================================================== //
+// --- QueryPerformanceCounter  @00401450  body=6  c=1/0 ---
+//   callers: FUN_004033b8
 
 
 BOOL __stdcall QueryPerformanceCounter(LARGE_INTEGER *lpPerformanceCount)
@@ -9421,14 +7035,8 @@ BOOL __stdcall QueryPerformanceCounter(LARGE_INTEGER *lpPerformanceCount)
 }
 
 
-// ====================================================================== //
-// addr:      00401450
-// name:      QueryPerformanceCounter
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_004033b8
-// callees (0): (none)
-// ====================================================================== //
+// --- QueryPerformanceCounter  @00401450  body=6  c=1/0 ---
+//   callers: FUN_004033b8
 
 
 BOOL __stdcall QueryPerformanceCounter(LARGE_INTEGER *lpPerformanceCount)
@@ -9443,14 +7051,8 @@ BOOL __stdcall QueryPerformanceCounter(LARGE_INTEGER *lpPerformanceCount)
 }
 
 
-// ====================================================================== //
-// addr:      004083b4
-// name:      QueryPerformanceFrequency
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00891638
-// callees (0): (none)
-// ====================================================================== //
+// --- QueryPerformanceFrequency  @004083b4  body=6  c=1/0 ---
+//   callers: FUN_00891638
 
 
 BOOL __stdcall QueryPerformanceFrequency(LARGE_INTEGER *lpFrequency)
@@ -9465,14 +7067,8 @@ BOOL __stdcall QueryPerformanceFrequency(LARGE_INTEGER *lpFrequency)
 }
 
 
-// ====================================================================== //
-// addr:      00401318
-// name:      ReadFile
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_004035d4
-// callees (0): (none)
-// ====================================================================== //
+// --- ReadFile  @00401318  body=6  c=1/0 ---
+//   callers: FUN_004035d4
 
 
 BOOL __stdcall
@@ -9489,14 +7085,8 @@ ReadFile(HANDLE hFile,LPVOID lpBuffer,DWORD nNumberOfBytesToRead,LPDWORD lpNumbe
 }
 
 
-// ====================================================================== //
-// addr:      00401318
-// name:      ReadFile
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_004035d4
-// callees (0): (none)
-// ====================================================================== //
+// --- ReadFile  @00401318  body=6  c=1/0 ---
+//   callers: FUN_004035d4
 
 
 BOOL __stdcall
@@ -9513,14 +7103,8 @@ ReadFile(HANDLE hFile,LPVOID lpBuffer,DWORD nNumberOfBytesToRead,LPDWORD lpNumbe
 }
 
 
-// ====================================================================== //
-// addr:      004086b4
-// name:      RealizePalette
-// signature: (none)
-// body_size: 6
-// callers (9): FUN_004331f0, FUN_00433efc, FUN_00435678, FUN_0043649c, FUN_0043675c, FUN_00436e24, FUN_00437d74, FUN_0048add8, ... +1 more
-// callees (0): (none)
-// ====================================================================== //
+// --- RealizePalette  @004086b4  body=6  c=9/0 ---
+//   callers: FUN_004331f0, FUN_00433efc, FUN_00435678, FUN_0043649c, ... +5 more
 
 
 UINT __stdcall RealizePalette(HDC hdc)
@@ -9535,14 +7119,8 @@ UINT __stdcall RealizePalette(HDC hdc)
 }
 
 
-// ====================================================================== //
-// addr:      004086bc
-// name:      RectVisible
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_00490130, FUN_005ea914
-// callees (0): (none)
-// ====================================================================== //
+// --- RectVisible  @004086bc  body=6  c=2/0 ---
+//   callers: FUN_00490130, FUN_005ea914
 
 
 BOOL __stdcall RectVisible(HDC hdc,RECT *lprect)
@@ -9557,14 +7135,8 @@ BOOL __stdcall RectVisible(HDC hdc,RECT *lprect)
 }
 
 
-// ====================================================================== //
-// addr:      004086c4
-// name:      Rectangle
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0043285c
-// callees (0): (none)
-// ====================================================================== //
+// --- Rectangle  @004086c4  body=6  c=1/0 ---
+//   callers: FUN_0043285c
 
 
 BOOL __stdcall Rectangle(HDC hdc,int left,int top,int right,int bottom)
@@ -9579,14 +7151,8 @@ BOOL __stdcall Rectangle(HDC hdc,int left,int top,int right,int bottom)
 }
 
 
-// ====================================================================== //
-// addr:      00408cc4
-// name:      RedrawWindow
-// signature: (none)
-// body_size: 6
-// callers (3): FUN_00451f78, FUN_0045c998, FUN_00479968
-// callees (0): (none)
-// ====================================================================== //
+// --- RedrawWindow  @00408cc4  body=6  c=3/0 ---
+//   callers: FUN_00451f78, FUN_0045c998, FUN_00479968
 
 
 BOOL __stdcall RedrawWindow(HWND hWnd,RECT *lprcUpdate,HRGN hrgnUpdate,UINT flags)
@@ -9601,14 +7167,8 @@ BOOL __stdcall RedrawWindow(HWND hWnd,RECT *lprcUpdate,HRGN hrgnUpdate,UINT flag
 }
 
 
-// ====================================================================== //
-// addr:      004013f0
-// name:      RegCloseKey
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_004043e0, FUN_004071b0
-// callees (0): (none)
-// ====================================================================== //
+// --- RegCloseKey  @004013f0  body=6  c=2/0 ---
+//   callers: FUN_004043e0, FUN_004071b0
 
 
 LSTATUS __stdcall RegCloseKey(HKEY hKey)
@@ -9623,14 +7183,8 @@ LSTATUS __stdcall RegCloseKey(HKEY hKey)
 }
 
 
-// ====================================================================== //
-// addr:      004013f0
-// name:      RegCloseKey
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_004043e0, FUN_004071b0
-// callees (0): (none)
-// ====================================================================== //
+// --- RegCloseKey  @004013f0  body=6  c=2/0 ---
+//   callers: FUN_004043e0, FUN_004071b0
 
 
 LSTATUS __stdcall RegCloseKey(HKEY hKey)
@@ -9645,14 +7199,8 @@ LSTATUS __stdcall RegCloseKey(HKEY hKey)
 }
 
 
-// ====================================================================== //
-// addr:      004080cc
-// name:      RegCreateKeyExA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0044a038
-// callees (0): (none)
-// ====================================================================== //
+// --- RegCreateKeyExA  @004080cc  body=6  c=1/0 ---
+//   callers: FUN_0044a038
 
 
 LSTATUS __stdcall
@@ -9671,14 +7219,8 @@ RegCreateKeyExA(HKEY hKey,LPCSTR lpSubKey,DWORD Reserved,LPSTR lpClass,DWORD dwO
 }
 
 
-// ====================================================================== //
-// addr:      004080d4
-// name:      RegEnumKeyExA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0044a37c
-// callees (0): (none)
-// ====================================================================== //
+// --- RegEnumKeyExA  @004080d4  body=6  c=1/0 ---
+//   callers: FUN_0044a37c
 
 
 LSTATUS __stdcall
@@ -9696,14 +7238,8 @@ RegEnumKeyExA(HKEY hKey,DWORD dwIndex,LPSTR lpName,LPDWORD lpcchName,LPDWORD lpR
 }
 
 
-// ====================================================================== //
-// addr:      004080dc
-// name:      RegFlushKey
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00449fa4
-// callees (0): (none)
-// ====================================================================== //
+// --- RegFlushKey  @004080dc  body=6  c=1/0 ---
+//   callers: FUN_00449fa4
 
 
 LSTATUS __stdcall RegFlushKey(HKEY hKey)
@@ -9718,14 +7254,8 @@ LSTATUS __stdcall RegFlushKey(HKEY hKey)
 }
 
 
-// ====================================================================== //
-// addr:      004013f8
-// name:      RegOpenKeyExA
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_004043e0, FUN_004071b0
-// callees (0): (none)
-// ====================================================================== //
+// --- RegOpenKeyExA  @004013f8  body=6  c=2/0 ---
+//   callers: FUN_004043e0, FUN_004071b0
 
 
 LSTATUS __stdcall
@@ -9741,14 +7271,8 @@ RegOpenKeyExA(HKEY hKey,LPCSTR lpSubKey,DWORD ulOptions,REGSAM samDesired,PHKEY 
 }
 
 
-// ====================================================================== //
-// addr:      004013f8
-// name:      RegOpenKeyExA
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_004043e0, FUN_004071b0
-// callees (0): (none)
-// ====================================================================== //
+// --- RegOpenKeyExA  @004013f8  body=6  c=2/0 ---
+//   callers: FUN_004043e0, FUN_004071b0
 
 
 LSTATUS __stdcall
@@ -9764,14 +7288,8 @@ RegOpenKeyExA(HKEY hKey,LPCSTR lpSubKey,DWORD ulOptions,REGSAM samDesired,PHKEY 
 }
 
 
-// ====================================================================== //
-// addr:      004080ec
-// name:      RegQueryInfoKeyA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0044a314
-// callees (0): (none)
-// ====================================================================== //
+// --- RegQueryInfoKeyA  @004080ec  body=6  c=1/0 ---
+//   callers: FUN_0044a314
 
 
 LSTATUS __stdcall
@@ -9792,14 +7310,8 @@ RegQueryInfoKeyA(HKEY hKey,LPSTR lpClass,LPDWORD lpcchClass,LPDWORD lpReserved,L
 }
 
 
-// ====================================================================== //
-// addr:      00401400
-// name:      RegQueryValueExA
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_004043e0, FUN_004071b0
-// callees (0): (none)
-// ====================================================================== //
+// --- RegQueryValueExA  @00401400  body=6  c=2/0 ---
+//   callers: FUN_004043e0, FUN_004071b0
 
 
 LSTATUS __stdcall
@@ -9816,14 +7328,8 @@ RegQueryValueExA(HKEY hKey,LPCSTR lpValueName,LPDWORD lpReserved,LPDWORD lpType,
 }
 
 
-// ====================================================================== //
-// addr:      00401400
-// name:      RegQueryValueExA
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_004043e0, FUN_004071b0
-// callees (0): (none)
-// ====================================================================== //
+// --- RegQueryValueExA  @00401400  body=6  c=2/0 ---
+//   callers: FUN_004043e0, FUN_004071b0
 
 
 LSTATUS __stdcall
@@ -9840,14 +7346,8 @@ RegQueryValueExA(HKEY hKey,LPCSTR lpValueName,LPDWORD lpReserved,LPDWORD lpType,
 }
 
 
-// ====================================================================== //
-// addr:      004080fc
-// name:      RegSetValueExA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0044a578
-// callees (0): (none)
-// ====================================================================== //
+// --- RegSetValueExA  @004080fc  body=6  c=1/0 ---
+//   callers: FUN_0044a578
 
 
 LSTATUS __stdcall
@@ -9863,14 +7363,8 @@ RegSetValueExA(HKEY hKey,LPCSTR lpValueName,DWORD Reserved,DWORD dwType,BYTE *lp
 }
 
 
-// ====================================================================== //
-// addr:      00408ccc
-// name:      RegisterClassA
-// signature: (none)
-// body_size: 6
-// callers (4): FUN_0042f520, FUN_0047b500, FUN_0048f2dc, FUN_00577da8
-// callees (0): (none)
-// ====================================================================== //
+// --- RegisterClassA  @00408ccc  body=6  c=4/0 ---
+//   callers: FUN_0042f520, FUN_0047b500, FUN_0048f2dc, FUN_00577da8
 
 
 ATOM __stdcall RegisterClassA(WNDCLASSA *lpWndClass)
@@ -9885,14 +7379,8 @@ ATOM __stdcall RegisterClassA(WNDCLASSA *lpWndClass)
 }
 
 
-// ====================================================================== //
-// addr:      00408cd4
-// name:      RegisterClassW
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_008e38f0
-// callees (0): (none)
-// ====================================================================== //
+// --- RegisterClassW  @00408cd4  body=6  c=1/0 ---
+//   callers: FUN_008e38f0
 
 
 ATOM __stdcall RegisterClassW(WNDCLASSW *lpWndClass)
@@ -9907,14 +7395,7 @@ ATOM __stdcall RegisterClassW(WNDCLASSW *lpWndClass)
 }
 
 
-// ====================================================================== //
-// addr:      00408cdc
-// name:      RegisterClipboardFormatA
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- RegisterClipboardFormatA  @00408cdc  body=6  c=0/0 ---
 
 
 UINT __stdcall RegisterClipboardFormatA(LPCSTR lpszFormat)
@@ -9929,14 +7410,8 @@ UINT __stdcall RegisterClipboardFormatA(LPCSTR lpszFormat)
 }
 
 
-// ====================================================================== //
-// addr:      00408ce4
-// name:      RegisterHotKey
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_008f07b0
-// callees (0): (none)
-// ====================================================================== //
+// --- RegisterHotKey  @00408ce4  body=6  c=1/0 ---
+//   callers: FUN_008f07b0
 
 
 BOOL __stdcall RegisterHotKey(HWND hWnd,int id,UINT fsModifiers,UINT vk)
@@ -9951,14 +7426,8 @@ BOOL __stdcall RegisterHotKey(HWND hWnd,int id,UINT fsModifiers,UINT vk)
 }
 
 
-// ====================================================================== //
-// addr:      00408cec
-// name:      RegisterWindowMessageA
-// signature: (none)
-// body_size: 6
-// callers (4): FUN_00409124, FUN_00440f00, FUN_00497140, FUN_008e4488
-// callees (0): (none)
-// ====================================================================== //
+// --- RegisterWindowMessageA  @00408cec  body=6  c=4/0 ---
+//   callers: FUN_00409124, FUN_00440f00, FUN_00497140, FUN_008e4488
 
 
 UINT __stdcall RegisterWindowMessageA(LPCSTR lpString)
@@ -9973,14 +7442,8 @@ UINT __stdcall RegisterWindowMessageA(LPCSTR lpString)
 }
 
 
-// ====================================================================== //
-// addr:      00408cf4
-// name:      ReleaseCapture
-// signature: (none)
-// body_size: 6
-// callers (4): FUN_00479224, FUN_00488cdc, FUN_00488f60, FUN_00496cb8
-// callees (0): (none)
-// ====================================================================== //
+// --- ReleaseCapture  @00408cf4  body=6  c=4/0 ---
+//   callers: FUN_00479224, FUN_00488cdc, FUN_00488f60, FUN_00496cb8
 
 
 BOOL __stdcall ReleaseCapture(void)
@@ -9995,14 +7458,8 @@ BOOL __stdcall ReleaseCapture(void)
 }
 
 
-// ====================================================================== //
-// addr:      00408cfc
-// name:      ReleaseDC
-// signature: (none)
-// body_size: 6
-// callers (30): FUN_0043305c, FUN_0043358c, FUN_004336a4, FUN_00433a8c, FUN_00436654, FUN_00436e24, FUN_00437a8c, FUN_00437d74, ... +22 more
-// callees (0): (none)
-// ====================================================================== //
+// --- ReleaseDC  @00408cfc  body=6  c=30/0 ---
+//   callers: FUN_0043305c, FUN_0043358c, FUN_004336a4, FUN_00433a8c, ... +26 more
 
 
 int __stdcall ReleaseDC(HWND hWnd,HDC hDC)
@@ -10017,14 +7474,8 @@ int __stdcall ReleaseDC(HWND hWnd,HDC hDC)
 }
 
 
-// ====================================================================== //
-// addr:      00408d04
-// name:      RemoveMenu
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00481824
-// callees (0): (none)
-// ====================================================================== //
+// --- RemoveMenu  @00408d04  body=6  c=1/0 ---
+//   callers: FUN_00481824
 
 
 BOOL __stdcall RemoveMenu(HMENU hMenu,UINT uPosition,UINT uFlags)
@@ -10039,14 +7490,8 @@ BOOL __stdcall RemoveMenu(HMENU hMenu,UINT uPosition,UINT uFlags)
 }
 
 
-// ====================================================================== //
-// addr:      00408d0c
-// name:      RemovePropA
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_0043f8c4, FUN_00491578
-// callees (0): (none)
-// ====================================================================== //
+// --- RemovePropA  @00408d0c  body=6  c=2/0 ---
+//   callers: FUN_0043f8c4, FUN_00491578
 
 
 HANDLE __stdcall RemovePropA(HWND hWnd,LPCSTR lpString)
@@ -10061,14 +7506,8 @@ HANDLE __stdcall RemovePropA(HWND hWnd,LPCSTR lpString)
 }
 
 
-// ====================================================================== //
-// addr:      004083cc
-// name:      ResetEvent
-// signature: (none)
-// body_size: 6
-// callers (3): FUN_00412900, FUN_0042dc04, FUN_0043c630
-// callees (0): (none)
-// ====================================================================== //
+// --- ResetEvent  @004083cc  body=6  c=3/0 ---
+//   callers: FUN_00412900, FUN_0042dc04, FUN_0043c630
 
 
 BOOL __stdcall ResetEvent(HANDLE hEvent)
@@ -10083,14 +7522,8 @@ BOOL __stdcall ResetEvent(HANDLE hEvent)
 }
 
 
-// ====================================================================== //
-// addr:      004086cc
-// name:      RestoreDC
-// signature: (none)
-// body_size: 6
-// callers (6): FUN_00459224, FUN_004855c0, FUN_0048ffd8, FUN_00490130, FUN_00490360, FUN_008a0fc0
-// callees (0): (none)
-// ====================================================================== //
+// --- RestoreDC  @004086cc  body=6  c=6/0 ---
+//   callers: FUN_00459224, FUN_004855c0, FUN_0048ffd8, FUN_00490130, FUN_00490360, FUN_008a0fc0
 
 
 BOOL __stdcall RestoreDC(HDC hdc,int nSavedDC)
@@ -10105,14 +7538,8 @@ BOOL __stdcall RestoreDC(HDC hdc,int nSavedDC)
 }
 
 
-// ====================================================================== //
-// addr:      004083d4
-// name:      ResumeThread
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0042e2ec
-// callees (0): (none)
-// ====================================================================== //
+// --- ResumeThread  @004083d4  body=6  c=1/0 ---
+//   callers: FUN_0042e2ec
 
 
 DWORD __stdcall ResumeThread(HANDLE hThread)
@@ -10127,14 +7554,8 @@ DWORD __stdcall ResumeThread(HANDLE hThread)
 }
 
 
-// ====================================================================== //
-// addr:      00873690
-// name:      SFEncodeDT
-// signature: (none)
-// body_size: 526
-// callers (1): FUN_00872de4
-// callees (0): (none)
-// ====================================================================== //
+// --- SFEncodeDT  @00873690  body=526  c=1/0 ---
+//   callers: FUN_00872de4
 
 
 void SFEncodeDT(void)
@@ -10226,14 +7647,8 @@ void SFEncodeDT(void)
 }
 
 
-// ====================================================================== //
-// addr:      0043dc34
-// name:      SHFileOperationA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_008911ac
-// callees (0): (none)
-// ====================================================================== //
+// --- SHFileOperationA  @0043dc34  body=6  c=1/0 ---
+//   callers: FUN_008911ac
 
 
 int __stdcall SHFileOperationA(LPSHFILEOPSTRUCTA lpFileOp)
@@ -10248,14 +7663,8 @@ int __stdcall SHFileOperationA(LPSHFILEOPSTRUCTA lpFileOp)
 }
 
 
-// ====================================================================== //
-// addr:      0043ddbc
-// name:      SHGetSpecialFolderPathA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00891ee0
-// callees (0): (none)
-// ====================================================================== //
+// --- SHGetSpecialFolderPathA  @0043ddbc  body=6  c=1/0 ---
+//   callers: FUN_00891ee0
 
 
 BOOL __stdcall SHGetSpecialFolderPathA(HWND hwnd,LPSTR pszPath,int csidl,BOOL fCreate)
@@ -10270,14 +7679,8 @@ BOOL __stdcall SHGetSpecialFolderPathA(HWND hwnd,LPSTR pszPath,int csidl,BOOL fC
 }
 
 
-// ====================================================================== //
-// addr:      00418888
-// name:      SafeArrayCreate
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00419c98
-// callees (0): (none)
-// ====================================================================== //
+// --- SafeArrayCreate  @00418888  body=6  c=1/0 ---
+//   callers: FUN_00419c98
 
 
 SAFEARRAY * __stdcall SafeArrayCreate(VARTYPE vt,UINT cDims,SAFEARRAYBOUND *rgsabound)
@@ -10292,14 +7695,8 @@ SAFEARRAY * __stdcall SafeArrayCreate(VARTYPE vt,UINT cDims,SAFEARRAYBOUND *rgsa
 }
 
 
-// ====================================================================== //
-// addr:      00418890
-// name:      SafeArrayGetLBound
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_004198f4, FUN_00419c98
-// callees (0): (none)
-// ====================================================================== //
+// --- SafeArrayGetLBound  @00418890  body=6  c=2/0 ---
+//   callers: FUN_004198f4, FUN_00419c98
 
 
 HRESULT __stdcall SafeArrayGetLBound(SAFEARRAY *psa,UINT nDim,LONG *plLbound)
@@ -10314,14 +7711,8 @@ HRESULT __stdcall SafeArrayGetLBound(SAFEARRAY *psa,UINT nDim,LONG *plLbound)
 }
 
 
-// ====================================================================== //
-// addr:      00418898
-// name:      SafeArrayGetUBound
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_004198f4, FUN_00419c98
-// callees (0): (none)
-// ====================================================================== //
+// --- SafeArrayGetUBound  @00418898  body=6  c=2/0 ---
+//   callers: FUN_004198f4, FUN_00419c98
 
 
 HRESULT __stdcall SafeArrayGetUBound(SAFEARRAY *psa,UINT nDim,LONG *plUbound)
@@ -10336,14 +7727,8 @@ HRESULT __stdcall SafeArrayGetUBound(SAFEARRAY *psa,UINT nDim,LONG *plUbound)
 }
 
 
-// ====================================================================== //
-// addr:      004188a0
-// name:      SafeArrayPtrOfIndex
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_004198f4, FUN_00419c98
-// callees (0): (none)
-// ====================================================================== //
+// --- SafeArrayPtrOfIndex  @004188a0  body=6  c=2/0 ---
+//   callers: FUN_004198f4, FUN_00419c98
 
 
 HRESULT __stdcall SafeArrayPtrOfIndex(SAFEARRAY *psa,LONG *rgIndices,void **ppvData)
@@ -10358,14 +7743,8 @@ HRESULT __stdcall SafeArrayPtrOfIndex(SAFEARRAY *psa,LONG *rgIndices,void **ppvD
 }
 
 
-// ====================================================================== //
-// addr:      004086d4
-// name:      SaveDC
-// signature: (none)
-// body_size: 6
-// callers (5): FUN_00459224, FUN_004855c0, FUN_0048ffd8, FUN_00490130, FUN_00490360
-// callees (0): (none)
-// ====================================================================== //
+// --- SaveDC  @004086d4  body=6  c=5/0 ---
+//   callers: FUN_00459224, FUN_004855c0, FUN_0048ffd8, FUN_00490130, FUN_00490360
 
 
 int __stdcall SaveDC(HDC hdc)
@@ -10380,14 +7759,8 @@ int __stdcall SaveDC(HDC hdc)
 }
 
 
-// ====================================================================== //
-// addr:      00408d14
-// name:      ScreenToClient
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00492634
-// callees (0): (none)
-// ====================================================================== //
+// --- ScreenToClient  @00408d14  body=6  c=1/0 ---
+//   callers: FUN_00492634
 
 
 BOOL __stdcall ScreenToClient(HWND hWnd,LPPOINT lpPoint)
@@ -10402,14 +7775,8 @@ BOOL __stdcall ScreenToClient(HWND hWnd,LPPOINT lpPoint)
 }
 
 
-// ====================================================================== //
-// addr:      00408d1c
-// name:      ScrollWindow
-// signature: (none)
-// body_size: 6
-// callers (3): FUN_00491edc, FUN_008b0ca0, FUN_008b1e1c
-// callees (0): (none)
-// ====================================================================== //
+// --- ScrollWindow  @00408d1c  body=6  c=3/0 ---
+//   callers: FUN_00491edc, FUN_008b0ca0, FUN_008b1e1c
 
 
 BOOL __stdcall ScrollWindow(HWND hWnd,int XAmount,int YAmount,RECT *lpRect,RECT *lpClipRect)
@@ -10424,14 +7791,8 @@ BOOL __stdcall ScrollWindow(HWND hWnd,int XAmount,int YAmount,RECT *lpRect,RECT 
 }
 
 
-// ====================================================================== //
-// addr:      00408d24
-// name:      ScrollWindowEx
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_005ecb30
-// callees (0): (none)
-// ====================================================================== //
+// --- ScrollWindowEx  @00408d24  body=6  c=1/0 ---
+//   callers: FUN_005ecb30
 
 
 int __stdcall
@@ -10448,14 +7809,8 @@ ScrollWindowEx(HWND hWnd,int dx,int dy,RECT *prcScroll,RECT *prcClip,HRGN hrgnUp
 }
 
 
-// ====================================================================== //
-// addr:      004086dc
-// name:      SelectClipRgn
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00467ba0
-// callees (0): (none)
-// ====================================================================== //
+// --- SelectClipRgn  @004086dc  body=6  c=1/0 ---
+//   callers: FUN_00467ba0
 
 
 int __stdcall SelectClipRgn(HDC hdc,HRGN hrgn)
@@ -10470,14 +7825,8 @@ int __stdcall SelectClipRgn(HDC hdc,HRGN hrgn)
 }
 
 
-// ====================================================================== //
-// addr:      004086e4
-// name:      SelectObject
-// signature: (none)
-// body_size: 6
-// callers (26): FUN_004322a8, FUN_00432c74, FUN_00432dc4, FUN_00432df0, FUN_00432e20, FUN_0043305c, FUN_004331f0, FUN_0043373c, ... +18 more
-// callees (0): (none)
-// ====================================================================== //
+// --- SelectObject  @004086e4  body=6  c=26/0 ---
+//   callers: FUN_004322a8, FUN_00432c74, FUN_00432dc4, FUN_00432df0, ... +22 more
 
 
 HGDIOBJ __stdcall SelectObject(HDC hdc,HGDIOBJ h)
@@ -10492,14 +7841,8 @@ HGDIOBJ __stdcall SelectObject(HDC hdc,HGDIOBJ h)
 }
 
 
-// ====================================================================== //
-// addr:      004086ec
-// name:      SelectPalette
-// signature: (none)
-// body_size: 6
-// callers (10): FUN_004331f0, FUN_00433efc, FUN_00435678, FUN_004363fc, FUN_0043649c, FUN_0043675c, FUN_00436e24, FUN_00437d74, ... +2 more
-// callees (0): (none)
-// ====================================================================== //
+// --- SelectPalette  @004086ec  body=6  c=10/0 ---
+//   callers: FUN_004331f0, FUN_00433efc, FUN_00435678, FUN_004363fc, ... +6 more
 
 
 HPALETTE __stdcall SelectPalette(HDC hdc,HPALETTE hPal,BOOL bForceBkgd)
@@ -10514,14 +7857,8 @@ HPALETTE __stdcall SelectPalette(HDC hdc,HPALETTE hPal,BOOL bForceBkgd)
 }
 
 
-// ====================================================================== //
-// addr:      00408d2c
-// name:      SendMessageA
-// signature: (none)
-// body_size: 6
-// callers (139): FUN_00409124, FUN_0043ab24, FUN_0043ab3c, FUN_0043ab58, FUN_0043ab6c, FUN_0043ab84, FUN_0043ab9c, FUN_0043abb4, ... +131 more
-// callees (0): (none)
-// ====================================================================== //
+// --- SendMessageA  @00408d2c  body=6  c=139/0 ---
+//   callers: FUN_00409124, FUN_0043ab24, FUN_0043ab3c, FUN_0043ab58, ... +135 more
 
 
 LRESULT __stdcall SendMessageA(HWND hWnd,UINT Msg,WPARAM wParam,LPARAM lParam)
@@ -10536,14 +7873,8 @@ LRESULT __stdcall SendMessageA(HWND hWnd,UINT Msg,WPARAM wParam,LPARAM lParam)
 }
 
 
-// ====================================================================== //
-// addr:      00408d2c
-// name:      SendMessageA
-// signature: (none)
-// body_size: 6
-// callers (139): FUN_00409124, FUN_0043ab24, FUN_0043ab3c, FUN_0043ab58, FUN_0043ab6c, FUN_0043ab84, FUN_0043ab9c, FUN_0043abb4, ... +131 more
-// callees (0): (none)
-// ====================================================================== //
+// --- SendMessageA  @00408d2c  body=6  c=139/0 ---
+//   callers: FUN_00409124, FUN_0043ab24, FUN_0043ab3c, FUN_0043ab58, ... +135 more
 
 
 LRESULT __stdcall SendMessageA(HWND hWnd,UINT Msg,WPARAM wParam,LPARAM lParam)
@@ -10558,14 +7889,8 @@ LRESULT __stdcall SendMessageA(HWND hWnd,UINT Msg,WPARAM wParam,LPARAM lParam)
 }
 
 
-// ====================================================================== //
-// addr:      00408d3c
-// name:      SendMessageW
-// signature: (none)
-// body_size: 6
-// callers (8): FUN_008dca24, FUN_008dd0d0, FUN_008dd3f8, FUN_008dd72c, FUN_008ddd54, FUN_008de844, FUN_008dea40, FUN_008e7604
-// callees (0): (none)
-// ====================================================================== //
+// --- SendMessageW  @00408d3c  body=6  c=8/0 ---
+//   callers: FUN_008dca24, FUN_008dd0d0, FUN_008dd3f8, FUN_008dd72c, FUN_008ddd54, FUN_008de844, FUN_008dea40, FUN_008e7604
 
 
 LRESULT __stdcall SendMessageW(HWND hWnd,UINT Msg,WPARAM wParam,LPARAM lParam)
@@ -10580,14 +7905,8 @@ LRESULT __stdcall SendMessageW(HWND hWnd,UINT Msg,WPARAM wParam,LPARAM lParam)
 }
 
 
-// ====================================================================== //
-// addr:      00408d44
-// name:      SetActiveWindow
-// signature: (none)
-// body_size: 6
-// callers (3): FUN_0047c19c, FUN_0047c24c, FUN_0047ca14
-// callees (0): (none)
-// ====================================================================== //
+// --- SetActiveWindow  @00408d44  body=6  c=3/0 ---
+//   callers: FUN_0047c19c, FUN_0047c24c, FUN_0047ca14
 
 
 HWND __stdcall SetActiveWindow(HWND hWnd)
@@ -10602,14 +7921,8 @@ HWND __stdcall SetActiveWindow(HWND hWnd)
 }
 
 
-// ====================================================================== //
-// addr:      004086f4
-// name:      SetBkColor
-// signature: (none)
-// body_size: 6
-// callers (11): FUN_004322a8, FUN_004325f0, FUN_00432e20, FUN_004331f0, FUN_0043675c, FUN_00436e24, FUN_00447568, FUN_0046a2d8, ... +3 more
-// callees (0): (none)
-// ====================================================================== //
+// --- SetBkColor  @004086f4  body=6  c=11/0 ---
+//   callers: FUN_004322a8, FUN_004325f0, FUN_00432e20, FUN_004331f0, ... +7 more
 
 
 COLORREF __stdcall SetBkColor(HDC hdc,COLORREF color)
@@ -10624,14 +7937,8 @@ COLORREF __stdcall SetBkColor(HDC hdc,COLORREF color)
 }
 
 
-// ====================================================================== //
-// addr:      004086fc
-// name:      SetBkMode
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_00432e20, FUN_0046e138
-// callees (0): (none)
-// ====================================================================== //
+// --- SetBkMode  @004086fc  body=6  c=2/0 ---
+//   callers: FUN_00432e20, FUN_0046e138
 
 
 int __stdcall SetBkMode(HDC hdc,int mode)
@@ -10646,14 +7953,7 @@ int __stdcall SetBkMode(HDC hdc,int mode)
 }
 
 
-// ====================================================================== //
-// addr:      00408704
-// name:      SetBrushOrgEx
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SetBrushOrgEx  @00408704  body=6  c=0/0 ---
 
 
 BOOL __stdcall SetBrushOrgEx(HDC hdc,int x,int y,LPPOINT lppt)
@@ -10668,14 +7968,8 @@ BOOL __stdcall SetBrushOrgEx(HDC hdc,int x,int y,LPPOINT lppt)
 }
 
 
-// ====================================================================== //
-// addr:      00408d4c
-// name:      SetCapture
-// signature: (none)
-// body_size: 6
-// callers (3): FUN_00488cdc, FUN_00488f18, FUN_00496cb8
-// callees (0): (none)
-// ====================================================================== //
+// --- SetCapture  @00408d4c  body=6  c=3/0 ---
+//   callers: FUN_00488cdc, FUN_00488f18, FUN_00496cb8
 
 
 HWND __stdcall SetCapture(HWND hWnd)
@@ -10690,14 +7984,8 @@ HWND __stdcall SetCapture(HWND hWnd)
 }
 
 
-// ====================================================================== //
-// addr:      00408d54
-// name:      SetCaretPos
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_008b1f08
-// callees (0): (none)
-// ====================================================================== //
+// --- SetCaretPos  @00408d54  body=6  c=1/0 ---
+//   callers: FUN_008b1f08
 
 
 BOOL __stdcall SetCaretPos(int X,int Y)
@@ -10712,14 +8000,8 @@ BOOL __stdcall SetCaretPos(int X,int Y)
 }
 
 
-// ====================================================================== //
-// addr:      00408d5c
-// name:      SetClassLongA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0047b500
-// callees (0): (none)
-// ====================================================================== //
+// --- SetClassLongA  @00408d5c  body=6  c=1/0 ---
+//   callers: FUN_0047b500
 
 
 DWORD __stdcall SetClassLongA(HWND hWnd,int nIndex,LONG dwNewLong)
@@ -10734,14 +8016,8 @@ DWORD __stdcall SetClassLongA(HWND hWnd,int nIndex,LONG dwNewLong)
 }
 
 
-// ====================================================================== //
-// addr:      00408d64
-// name:      SetClipboardData
-// signature: (none)
-// body_size: 6
-// callers (4): FUN_00440118, FUN_00446204, FUN_00446574, FUN_008ab6d8
-// callees (0): (none)
-// ====================================================================== //
+// --- SetClipboardData  @00408d64  body=6  c=4/0 ---
+//   callers: FUN_00440118, FUN_00446204, FUN_00446574, FUN_008ab6d8
 
 
 HANDLE __stdcall SetClipboardData(UINT uFormat,HANDLE hMem)
@@ -10756,14 +8032,8 @@ HANDLE __stdcall SetClipboardData(UINT uFormat,HANDLE hMem)
 }
 
 
-// ====================================================================== //
-// addr:      004083dc
-// name:      SetConsoleCursorPosition
-// signature: (none)
-// body_size: 6
-// callers (1): ConsoleClear
-// callees (0): (none)
-// ====================================================================== //
+// --- SetConsoleCursorPosition  @004083dc  body=6  c=1/0 ---
+//   callers: ConsoleClear
 
 
 BOOL __stdcall SetConsoleCursorPosition(HANDLE hConsoleOutput,COORD dwCursorPosition)
@@ -10778,14 +8048,8 @@ BOOL __stdcall SetConsoleCursorPosition(HANDLE hConsoleOutput,COORD dwCursorPosi
 }
 
 
-// ====================================================================== //
-// addr:      00408d6c
-// name:      SetCursor
-// signature: (none)
-// body_size: 6
-// callers (5): FUN_0047a7d4, FUN_00489a1c, FUN_0048a094, FUN_00490958, FUN_005eebc0
-// callees (0): (none)
-// ====================================================================== //
+// --- SetCursor  @00408d6c  body=6  c=5/0 ---
+//   callers: FUN_0047a7d4, FUN_00489a1c, FUN_0048a094, FUN_00490958, FUN_005eebc0
 
 
 HCURSOR __stdcall SetCursor(HCURSOR hCursor)
@@ -10800,14 +8064,8 @@ HCURSOR __stdcall SetCursor(HCURSOR hCursor)
 }
 
 
-// ====================================================================== //
-// addr:      00408d74
-// name:      SetCursorPos
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0057a978
-// callees (0): (none)
-// ====================================================================== //
+// --- SetCursorPos  @00408d74  body=6  c=1/0 ---
+//   callers: FUN_0057a978
 
 
 BOOL __stdcall SetCursorPos(int X,int Y)
@@ -10822,14 +8080,8 @@ BOOL __stdcall SetCursorPos(int X,int Y)
 }
 
 
-// ====================================================================== //
-// addr:      0040870c
-// name:      SetDIBColorTable
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_00436654, FUN_0043675c
-// callees (0): (none)
-// ====================================================================== //
+// --- SetDIBColorTable  @0040870c  body=6  c=2/0 ---
+//   callers: FUN_00436654, FUN_0043675c
 
 
 UINT __stdcall SetDIBColorTable(HDC hdc,UINT iStart,UINT cEntries,RGBQUAD *prgbq)
@@ -10844,14 +8096,8 @@ UINT __stdcall SetDIBColorTable(HDC hdc,UINT iStart,UINT cEntries,RGBQUAD *prgbq
 }
 
 
-// ====================================================================== //
-// addr:      00401328
-// name:      SetEndOfFile
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_004035d4
-// callees (0): (none)
-// ====================================================================== //
+// --- SetEndOfFile  @00401328  body=6  c=1/0 ---
+//   callers: FUN_004035d4
 
 
 BOOL __stdcall SetEndOfFile(HANDLE hFile)
@@ -10866,14 +8112,8 @@ BOOL __stdcall SetEndOfFile(HANDLE hFile)
 }
 
 
-// ====================================================================== //
-// addr:      00401328
-// name:      SetEndOfFile
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_004035d4
-// callees (0): (none)
-// ====================================================================== //
+// --- SetEndOfFile  @00401328  body=6  c=1/0 ---
+//   callers: FUN_004035d4
 
 
 BOOL __stdcall SetEndOfFile(HANDLE hFile)
@@ -10888,14 +8128,8 @@ BOOL __stdcall SetEndOfFile(HANDLE hFile)
 }
 
 
-// ====================================================================== //
-// addr:      00408714
-// name:      SetEnhMetaFileBits
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0043594c
-// callees (0): (none)
-// ====================================================================== //
+// --- SetEnhMetaFileBits  @00408714  body=6  c=1/0 ---
+//   callers: FUN_0043594c
 
 
 HENHMETAFILE __stdcall SetEnhMetaFileBits(UINT nSize,BYTE *pb)
@@ -10910,14 +8144,8 @@ HENHMETAFILE __stdcall SetEnhMetaFileBits(UINT nSize,BYTE *pb)
 }
 
 
-// ====================================================================== //
-// addr:      004083f4
-// name:      SetErrorMode
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_00412c38, FUN_00496d44
-// callees (0): (none)
-// ====================================================================== //
+// --- SetErrorMode  @004083f4  body=6  c=2/0 ---
+//   callers: FUN_00412c38, FUN_00496d44
 
 
 UINT __stdcall SetErrorMode(UINT uMode)
@@ -10932,14 +8160,8 @@ UINT __stdcall SetErrorMode(UINT uMode)
 }
 
 
-// ====================================================================== //
-// addr:      004083fc
-// name:      SetEvent
-// signature: (none)
-// body_size: 6
-// callers (5): FUN_0041290c, FUN_00412918, FUN_0042dc2c, FUN_0043c624, FUN_0047b0c0
-// callees (0): (none)
-// ====================================================================== //
+// --- SetEvent  @004083fc  body=6  c=5/0 ---
+//   callers: FUN_0041290c, FUN_00412918, FUN_0042dc2c, FUN_0043c624, FUN_0047b0c0
 
 
 BOOL __stdcall SetEvent(HANDLE hEvent)
@@ -10954,14 +8176,8 @@ BOOL __stdcall SetEvent(HANDLE hEvent)
 }
 
 
-// ====================================================================== //
-// addr:      00401330
-// name:      SetFilePointer
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_004035d4
-// callees (0): (none)
-// ====================================================================== //
+// --- SetFilePointer  @00401330  body=6  c=1/0 ---
+//   callers: FUN_004035d4
 
 
 DWORD __stdcall
@@ -10977,14 +8193,8 @@ SetFilePointer(HANDLE hFile,LONG lDistanceToMove,PLONG lpDistanceToMoveHigh,DWOR
 }
 
 
-// ====================================================================== //
-// addr:      00401330
-// name:      SetFilePointer
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_004035d4
-// callees (0): (none)
-// ====================================================================== //
+// --- SetFilePointer  @00401330  body=6  c=1/0 ---
+//   callers: FUN_004035d4
 
 
 DWORD __stdcall
@@ -11000,14 +8210,8 @@ SetFilePointer(HANDLE hFile,LONG lDistanceToMove,PLONG lpDistanceToMoveHigh,DWOR
 }
 
 
-// ====================================================================== //
-// addr:      00408d7c
-// name:      SetFocus
-// signature: (none)
-// body_size: 6
-// callers (8): FUN_004779e4, FUN_0047ba80, FUN_0047c24c, FUN_0048f8dc, FUN_004922a4, FUN_005e99e4, FUN_005e9a4c, FUN_008ad140
-// callees (0): (none)
-// ====================================================================== //
+// --- SetFocus  @00408d7c  body=6  c=8/0 ---
+//   callers: FUN_004779e4, FUN_0047ba80, FUN_0047c24c, FUN_0048f8dc, FUN_004922a4, FUN_005e99e4, FUN_005e9a4c, FUN_008ad140
 
 
 HWND __stdcall SetFocus(HWND hWnd)
@@ -11022,14 +8226,8 @@ HWND __stdcall SetFocus(HWND hWnd)
 }
 
 
-// ====================================================================== //
-// addr:      00408d84
-// name:      SetForegroundWindow
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0047c34c
-// callees (0): (none)
-// ====================================================================== //
+// --- SetForegroundWindow  @00408d84  body=6  c=1/0 ---
+//   callers: FUN_0047c34c
 
 
 BOOL __stdcall SetForegroundWindow(HWND hWnd)
@@ -11044,14 +8242,8 @@ BOOL __stdcall SetForegroundWindow(HWND hWnd)
 }
 
 
-// ====================================================================== //
-// addr:      00408d8c
-// name:      SetKeyboardState
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_005e608c, FUN_005f9be0
-// callees (0): (none)
-// ====================================================================== //
+// --- SetKeyboardState  @00408d8c  body=6  c=2/0 ---
+//   callers: FUN_005e608c, FUN_005f9be0
 
 
 BOOL __stdcall SetKeyboardState(LPBYTE lpKeyState)
@@ -11066,14 +8258,8 @@ BOOL __stdcall SetKeyboardState(LPBYTE lpKeyState)
 }
 
 
-// ====================================================================== //
-// addr:      0040840c
-// name:      SetLastError
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_0040c02c, FUN_0040c0b0
-// callees (0): (none)
-// ====================================================================== //
+// --- SetLastError  @0040840c  body=6  c=2/0 ---
+//   callers: FUN_0040c02c, FUN_0040c0b0
 
 
 void __stdcall SetLastError(DWORD dwErrCode)
@@ -11086,14 +8272,8 @@ void __stdcall SetLastError(DWORD dwErrCode)
 }
 
 
-// ====================================================================== //
-// addr:      0040871c
-// name:      SetMapMode
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_005eb774
-// callees (0): (none)
-// ====================================================================== //
+// --- SetMapMode  @0040871c  body=6  c=1/0 ---
+//   callers: FUN_005eb774
 
 
 int __stdcall SetMapMode(HDC hdc,int iMode)
@@ -11108,14 +8288,8 @@ int __stdcall SetMapMode(HDC hdc,int iMode)
 }
 
 
-// ====================================================================== //
-// addr:      00408d94
-// name:      SetMenu
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00476a1c
-// callees (0): (none)
-// ====================================================================== //
+// --- SetMenu  @00408d94  body=6  c=1/0 ---
+//   callers: FUN_00476a1c
 
 
 BOOL __stdcall SetMenu(HWND hWnd,HMENU hMenu)
@@ -11130,14 +8304,8 @@ BOOL __stdcall SetMenu(HWND hWnd,HMENU hMenu)
 }
 
 
-// ====================================================================== //
-// addr:      00408d9c
-// name:      SetMenuItemInfoA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00484ca0
-// callees (0): (none)
-// ====================================================================== //
+// --- SetMenuItemInfoA  @00408d9c  body=6  c=1/0 ---
+//   callers: FUN_00484ca0
 
 
 BOOL __stdcall SetMenuItemInfoA(HMENU hmenu,UINT item,BOOL fByPositon,LPCMENUITEMINFOA lpmii)
@@ -11152,14 +8320,8 @@ BOOL __stdcall SetMenuItemInfoA(HMENU hmenu,UINT item,BOOL fByPositon,LPCMENUITE
 }
 
 
-// ====================================================================== //
-// addr:      00408da4
-// name:      SetMenuItemInfoW
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_008e17e4
-// callees (0): (none)
-// ====================================================================== //
+// --- SetMenuItemInfoW  @00408da4  body=6  c=1/0 ---
+//   callers: FUN_008e17e4
 
 
 BOOL __stdcall SetMenuItemInfoW(HMENU hmenu,UINT item,BOOL fByPositon,LPCMENUITEMINFOW lpmii)
@@ -11174,14 +8336,8 @@ BOOL __stdcall SetMenuItemInfoW(HMENU hmenu,UINT item,BOOL fByPositon,LPCMENUITE
 }
 
 
-// ====================================================================== //
-// addr:      00408dac
-// name:      SetParent
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0048fa58
-// callees (0): (none)
-// ====================================================================== //
+// --- SetParent  @00408dac  body=6  c=1/0 ---
+//   callers: FUN_0048fa58
 
 
 HWND __stdcall SetParent(HWND hWndChild,HWND hWndNewParent)
@@ -11196,14 +8352,8 @@ HWND __stdcall SetParent(HWND hWndChild,HWND hWndNewParent)
 }
 
 
-// ====================================================================== //
-// addr:      00408724
-// name:      SetPixel
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00432be8
-// callees (0): (none)
-// ====================================================================== //
+// --- SetPixel  @00408724  body=6  c=1/0 ---
+//   callers: FUN_00432be8
 
 
 COLORREF __stdcall SetPixel(HDC hdc,int x,int y,COLORREF color)
@@ -11218,14 +8368,7 @@ COLORREF __stdcall SetPixel(HDC hdc,int x,int y,COLORREF color)
 }
 
 
-// ====================================================================== //
-// addr:      0040872c
-// name:      SetPixelFormat
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SetPixelFormat  @0040872c  body=6  c=0/0 ---
 
 
 BOOL __stdcall SetPixelFormat(HDC hdc,int format,PIXELFORMATDESCRIPTOR *ppfd)
@@ -11240,14 +8383,8 @@ BOOL __stdcall SetPixelFormat(HDC hdc,int format,PIXELFORMATDESCRIPTOR *ppfd)
 }
 
 
-// ====================================================================== //
-// addr:      00408db4
-// name:      SetPropA
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_004888ac, FUN_0048f7c4
-// callees (0): (none)
-// ====================================================================== //
+// --- SetPropA  @00408db4  body=6  c=2/0 ---
+//   callers: FUN_004888ac, FUN_0048f7c4
 
 
 BOOL __stdcall SetPropA(HWND hWnd,LPCSTR lpString,HANDLE hData)
@@ -11262,14 +8399,8 @@ BOOL __stdcall SetPropA(HWND hWnd,LPCSTR lpString,HANDLE hData)
 }
 
 
-// ====================================================================== //
-// addr:      00408734
-// name:      SetROP2
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00432df0
-// callees (0): (none)
-// ====================================================================== //
+// --- SetROP2  @00408734  body=6  c=1/0 ---
+//   callers: FUN_00432df0
 
 
 int __stdcall SetROP2(HDC hdc,int rop2)
@@ -11284,14 +8415,8 @@ int __stdcall SetROP2(HDC hdc,int rop2)
 }
 
 
-// ====================================================================== //
-// addr:      00408dbc
-// name:      SetRect
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_004404f4, FUN_00490360
-// callees (0): (none)
-// ====================================================================== //
+// --- SetRect  @00408dbc  body=6  c=2/0 ---
+//   callers: FUN_004404f4, FUN_00490360
 
 
 BOOL __stdcall SetRect(LPRECT lprc,int xLeft,int yTop,int xRight,int yBottom)
@@ -11306,14 +8431,8 @@ BOOL __stdcall SetRect(LPRECT lprc,int xLeft,int yTop,int xRight,int yBottom)
 }
 
 
-// ====================================================================== //
-// addr:      00408dc4
-// name:      SetScrollInfo
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_008b2024
-// callees (0): (none)
-// ====================================================================== //
+// --- SetScrollInfo  @00408dc4  body=6  c=1/0 ---
+//   callers: FUN_008b2024
 
 
 int __stdcall SetScrollInfo(HWND hwnd,int nBar,LPCSCROLLINFO lpsi,BOOL redraw)
@@ -11328,14 +8447,8 @@ int __stdcall SetScrollInfo(HWND hwnd,int nBar,LPCSCROLLINFO lpsi,BOOL redraw)
 }
 
 
-// ====================================================================== //
-// addr:      00408dcc
-// name:      SetScrollPos
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_005ece08
-// callees (0): (none)
-// ====================================================================== //
+// --- SetScrollPos  @00408dcc  body=6  c=1/0 ---
+//   callers: FUN_005ece08
 
 
 int __stdcall SetScrollPos(HWND hWnd,int nBar,int nPos,BOOL bRedraw)
@@ -11350,14 +8463,8 @@ int __stdcall SetScrollPos(HWND hWnd,int nBar,int nPos,BOOL bRedraw)
 }
 
 
-// ====================================================================== //
-// addr:      00408dd4
-// name:      SetScrollRange
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_005ed0e0, FUN_005ed15c
-// callees (0): (none)
-// ====================================================================== //
+// --- SetScrollRange  @00408dd4  body=6  c=2/0 ---
+//   callers: FUN_005ed0e0, FUN_005ed15c
 
 
 BOOL __stdcall SetScrollRange(HWND hWnd,int nBar,int nMinPos,int nMaxPos,BOOL bRedraw)
@@ -11372,14 +8479,7 @@ BOOL __stdcall SetScrollRange(HWND hWnd,int nBar,int nMinPos,int nMaxPos,BOOL bR
 }
 
 
-// ====================================================================== //
-// addr:      0040873c
-// name:      SetStretchBltMode
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SetStretchBltMode  @0040873c  body=6  c=0/0 ---
 
 
 int __stdcall SetStretchBltMode(HDC hdc,int mode)
@@ -11394,14 +8494,7 @@ int __stdcall SetStretchBltMode(HDC hdc,int mode)
 }
 
 
-// ====================================================================== //
-// addr:      0040874c
-// name:      SetTextCharacterExtra
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SetTextCharacterExtra  @0040874c  body=6  c=0/0 ---
 
 
 int __stdcall SetTextCharacterExtra(HDC hdc,int extra)
@@ -11416,14 +8509,8 @@ int __stdcall SetTextCharacterExtra(HDC hdc,int extra)
 }
 
 
-// ====================================================================== //
-// addr:      00408744
-// name:      SetTextColor
-// signature: (none)
-// body_size: 6
-// callers (9): FUN_004322a8, FUN_004325f0, FUN_00432dc4, FUN_004331f0, FUN_0043675c, FUN_00447568, FUN_0046a2d8, FUN_0047eadc, ... +1 more
-// callees (0): (none)
-// ====================================================================== //
+// --- SetTextColor  @00408744  body=6  c=9/0 ---
+//   callers: FUN_004322a8, FUN_004325f0, FUN_00432dc4, FUN_004331f0, ... +5 more
 
 
 COLORREF __stdcall SetTextColor(HDC hdc,COLORREF color)
@@ -11438,14 +8525,8 @@ COLORREF __stdcall SetTextColor(HDC hdc,COLORREF color)
 }
 
 
-// ====================================================================== //
-// addr:      00408414
-// name:      SetThreadLocale
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0047b934
-// callees (0): (none)
-// ====================================================================== //
+// --- SetThreadLocale  @00408414  body=6  c=1/0 ---
+//   callers: FUN_0047b934
 
 
 BOOL __stdcall SetThreadLocale(LCID Locale)
@@ -11460,14 +8541,8 @@ BOOL __stdcall SetThreadLocale(LCID Locale)
 }
 
 
-// ====================================================================== //
-// addr:      0040841c
-// name:      SetThreadPriority
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0042e0d4
-// callees (0): (none)
-// ====================================================================== //
+// --- SetThreadPriority  @0040841c  body=6  c=1/0 ---
+//   callers: FUN_0042e0d4
 
 
 BOOL __stdcall SetThreadPriority(HANDLE hThread,int nPriority)
@@ -11482,14 +8557,8 @@ BOOL __stdcall SetThreadPriority(HANDLE hThread,int nPriority)
 }
 
 
-// ====================================================================== //
-// addr:      00408ddc
-// name:      SetTimer
-// signature: (none)
-// body_size: 6
-// callers (3): FUN_00444618, FUN_0047d3e0, FUN_005ed960
-// callees (0): (none)
-// ====================================================================== //
+// --- SetTimer  @00408ddc  body=6  c=3/0 ---
+//   callers: FUN_00444618, FUN_0047d3e0, FUN_005ed960
 
 
 UINT_PTR __stdcall SetTimer(HWND hWnd,UINT_PTR nIDEvent,UINT uElapse,TIMERPROC lpTimerFunc)
@@ -11504,14 +8573,8 @@ UINT_PTR __stdcall SetTimer(HWND hWnd,UINT_PTR nIDEvent,UINT uElapse,TIMERPROC l
 }
 
 
-// ====================================================================== //
-// addr:      00408754
-// name:      SetViewportExtEx
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_005eb774
-// callees (0): (none)
-// ====================================================================== //
+// --- SetViewportExtEx  @00408754  body=6  c=1/0 ---
+//   callers: FUN_005eb774
 
 
 BOOL __stdcall SetViewportExtEx(HDC hdc,int x,int y,LPSIZE lpsz)
@@ -11526,14 +8589,8 @@ BOOL __stdcall SetViewportExtEx(HDC hdc,int x,int y,LPSIZE lpsz)
 }
 
 
-// ====================================================================== //
-// addr:      0040875c
-// name:      SetViewportOrgEx
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0048be48
-// callees (0): (none)
-// ====================================================================== //
+// --- SetViewportOrgEx  @0040875c  body=6  c=1/0 ---
+//   callers: FUN_0048be48
 
 
 BOOL __stdcall SetViewportOrgEx(HDC hdc,int x,int y,LPPOINT lppt)
@@ -11548,14 +8605,8 @@ BOOL __stdcall SetViewportOrgEx(HDC hdc,int x,int y,LPPOINT lppt)
 }
 
 
-// ====================================================================== //
-// addr:      00408764
-// name:      SetWinMetaFileBits
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00435a1c
-// callees (0): (none)
-// ====================================================================== //
+// --- SetWinMetaFileBits  @00408764  body=6  c=1/0 ---
+//   callers: FUN_00435a1c
 
 
 HENHMETAFILE __stdcall
@@ -11571,14 +8622,8 @@ SetWinMetaFileBits(UINT nSize,BYTE *lpMeta16Data,HDC hdcRef,METAFILEPICT *lpMFP)
 }
 
 
-// ====================================================================== //
-// addr:      0040876c
-// name:      SetWindowExtEx
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_005eb774
-// callees (0): (none)
-// ====================================================================== //
+// --- SetWindowExtEx  @0040876c  body=6  c=1/0 ---
+//   callers: FUN_005eb774
 
 
 BOOL __stdcall SetWindowExtEx(HDC hdc,int x,int y,LPSIZE lpsz)
@@ -11593,14 +8638,8 @@ BOOL __stdcall SetWindowExtEx(HDC hdc,int x,int y,LPSIZE lpsz)
 }
 
 
-// ====================================================================== //
-// addr:      00408de4
-// name:      SetWindowLongA
-// signature: (none)
-// body_size: 6
-// callers (17): FUN_0042f520, FUN_0043ea14, FUN_0043ecec, FUN_004571c8, FUN_0045724c, FUN_0045b83c, FUN_0045b944, FUN_0045ba40, ... +9 more
-// callees (0): (none)
-// ====================================================================== //
+// --- SetWindowLongA  @00408de4  body=6  c=17/0 ---
+//   callers: FUN_0042f520, FUN_0043ea14, FUN_0043ecec, FUN_004571c8, ... +13 more
 
 
 LONG __stdcall SetWindowLongA(HWND hWnd,int nIndex,LONG dwNewLong)
@@ -11615,14 +8654,8 @@ LONG __stdcall SetWindowLongA(HWND hWnd,int nIndex,LONG dwNewLong)
 }
 
 
-// ====================================================================== //
-// addr:      00408de4
-// name:      SetWindowLongA
-// signature: (none)
-// body_size: 6
-// callers (17): FUN_0042f520, FUN_0043ea14, FUN_0043ecec, FUN_004571c8, FUN_0045724c, FUN_0045b83c, FUN_0045b944, FUN_0045ba40, ... +9 more
-// callees (0): (none)
-// ====================================================================== //
+// --- SetWindowLongA  @00408de4  body=6  c=17/0 ---
+//   callers: FUN_0042f520, FUN_0043ea14, FUN_0043ecec, FUN_004571c8, ... +13 more
 
 
 LONG __stdcall SetWindowLongA(HWND hWnd,int nIndex,LONG dwNewLong)
@@ -11637,14 +8670,8 @@ LONG __stdcall SetWindowLongA(HWND hWnd,int nIndex,LONG dwNewLong)
 }
 
 
-// ====================================================================== //
-// addr:      00408df4
-// name:      SetWindowLongW
-// signature: (none)
-// body_size: 6
-// callers (4): FUN_008dd488, FUN_008e31a8, FUN_008e3274, FUN_008e3a88
-// callees (0): (none)
-// ====================================================================== //
+// --- SetWindowLongW  @00408df4  body=6  c=4/0 ---
+//   callers: FUN_008dd488, FUN_008e31a8, FUN_008e3274, FUN_008e3a88
 
 
 LONG __stdcall SetWindowLongW(HWND hWnd,int nIndex,LONG dwNewLong)
@@ -11659,14 +8686,8 @@ LONG __stdcall SetWindowLongW(HWND hWnd,int nIndex,LONG dwNewLong)
 }
 
 
-// ====================================================================== //
-// addr:      00408774
-// name:      SetWindowOrgEx
-// signature: (none)
-// body_size: 6
-// callers (4): FUN_004525e8, FUN_00488c60, FUN_0048a448, FUN_005eb774
-// callees (0): (none)
-// ====================================================================== //
+// --- SetWindowOrgEx  @00408774  body=6  c=4/0 ---
+//   callers: FUN_004525e8, FUN_00488c60, FUN_0048a448, FUN_005eb774
 
 
 BOOL __stdcall SetWindowOrgEx(HDC hdc,int x,int y,LPPOINT lppt)
@@ -11681,14 +8702,8 @@ BOOL __stdcall SetWindowOrgEx(HDC hdc,int x,int y,LPPOINT lppt)
 }
 
 
-// ====================================================================== //
-// addr:      00408dfc
-// name:      SetWindowPlacement
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00491d10
-// callees (0): (none)
-// ====================================================================== //
+// --- SetWindowPlacement  @00408dfc  body=6  c=1/0 ---
+//   callers: FUN_00491d10
 
 
 BOOL __stdcall SetWindowPlacement(HWND hWnd,WINDOWPLACEMENT *lpwndpl)
@@ -11703,14 +8718,8 @@ BOOL __stdcall SetWindowPlacement(HWND hWnd,WINDOWPLACEMENT *lpwndpl)
 }
 
 
-// ====================================================================== //
-// addr:      00408e04
-// name:      SetWindowPos
-// signature: (none)
-// body_size: 6
-// callers (21): FUN_0043e960, FUN_0046a734, FUN_0046d288, FUN_004733b4, FUN_00478030, FUN_0047b780, FUN_0047b898, FUN_0047c19c, ... +13 more
-// callees (0): (none)
-// ====================================================================== //
+// --- SetWindowPos  @00408e04  body=6  c=21/0 ---
+//   callers: FUN_0043e960, FUN_0046a734, FUN_0046d288, FUN_004733b4, ... +17 more
 
 
 BOOL __stdcall SetWindowPos(HWND hWnd,HWND hWndInsertAfter,int X,int Y,int cx,int cy,UINT uFlags)
@@ -11725,14 +8734,8 @@ BOOL __stdcall SetWindowPos(HWND hWnd,HWND hWndInsertAfter,int X,int Y,int cx,in
 }
 
 
-// ====================================================================== //
-// addr:      00408e34
-// name:      SetWindowRgn
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_008d3700
-// callees (0): (none)
-// ====================================================================== //
+// --- SetWindowRgn  @00408e34  body=6  c=1/0 ---
+//   callers: FUN_008d3700
 
 
 int __stdcall SetWindowRgn(HWND hWnd,HRGN hRgn,BOOL bRedraw)
@@ -11747,14 +8750,8 @@ int __stdcall SetWindowRgn(HWND hWnd,HRGN hRgn,BOOL bRedraw)
 }
 
 
-// ====================================================================== //
-// addr:      00408e0c
-// name:      SetWindowTextA
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_004689e0, FUN_0047c3d4
-// callees (0): (none)
-// ====================================================================== //
+// --- SetWindowTextA  @00408e0c  body=6  c=2/0 ---
+//   callers: FUN_004689e0, FUN_0047c3d4
 
 
 BOOL __stdcall SetWindowTextA(HWND hWnd,LPCSTR lpString)
@@ -11769,14 +8766,8 @@ BOOL __stdcall SetWindowTextA(HWND hWnd,LPCSTR lpString)
 }
 
 
-// ====================================================================== //
-// addr:      00408e0c
-// name:      SetWindowTextA
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_004689e0, FUN_0047c3d4
-// callees (0): (none)
-// ====================================================================== //
+// --- SetWindowTextA  @00408e0c  body=6  c=2/0 ---
+//   callers: FUN_004689e0, FUN_0047c3d4
 
 
 BOOL __stdcall SetWindowTextA(HWND hWnd,LPCSTR lpString)
@@ -11791,14 +8782,8 @@ BOOL __stdcall SetWindowTextA(HWND hWnd,LPCSTR lpString)
 }
 
 
-// ====================================================================== //
-// addr:      00408e1c
-// name:      SetWindowTextW
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_008d38d8
-// callees (0): (none)
-// ====================================================================== //
+// --- SetWindowTextW  @00408e1c  body=6  c=1/0 ---
+//   callers: FUN_008d38d8
 
 
 BOOL __stdcall SetWindowTextW(HWND hWnd,LPCWSTR lpString)
@@ -11813,14 +8798,8 @@ BOOL __stdcall SetWindowTextW(HWND hWnd,LPCWSTR lpString)
 }
 
 
-// ====================================================================== //
-// addr:      00408e24
-// name:      SetWindowsHookExA
-// signature: (none)
-// body_size: 6
-// callers (4): FUN_0045e708, FUN_0045e808, FUN_0047b04c, FUN_00577c40
-// callees (0): (none)
-// ====================================================================== //
+// --- SetWindowsHookExA  @00408e24  body=6  c=4/0 ---
+//   callers: FUN_0045e708, FUN_0045e808, FUN_0047b04c, FUN_00577c40
 
 
 HHOOK __stdcall SetWindowsHookExA(int idHook,HOOKPROC lpfn,HINSTANCE hmod,DWORD dwThreadId)
@@ -11835,14 +8814,8 @@ HHOOK __stdcall SetWindowsHookExA(int idHook,HOOKPROC lpfn,HINSTANCE hmod,DWORD 
 }
 
 
-// ====================================================================== //
-// addr:      00408e2c
-// name:      SetWindowsHookExW
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_008e0ae8
-// callees (0): (none)
-// ====================================================================== //
+// --- SetWindowsHookExW  @00408e2c  body=6  c=1/0 ---
+//   callers: FUN_008e0ae8
 
 
 HHOOK __stdcall SetWindowsHookExW(int idHook,HOOKPROC lpfn,HINSTANCE hmod,DWORD dwThreadId)
@@ -11857,14 +8830,8 @@ HHOOK __stdcall SetWindowsHookExW(int idHook,HOOKPROC lpfn,HINSTANCE hmod,DWORD 
 }
 
 
-// ====================================================================== //
-// addr:      0043dc3c
-// name:      ShellExecuteA
-// signature: (none)
-// body_size: 6
-// callers (2): OpenURL, SwitchApplication
-// callees (0): (none)
-// ====================================================================== //
+// --- ShellExecuteA  @0043dc3c  body=6  c=2/0 ---
+//   callers: OpenURL, SwitchApplication
 
 
 HINSTANCE __stdcall
@@ -11881,14 +8848,8 @@ ShellExecuteA(HWND hwnd,LPCSTR lpOperation,LPCSTR lpFile,LPCSTR lpParameters,LPC
 }
 
 
-// ====================================================================== //
-// addr:      00408e3c
-// name:      ShowCaret
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_008b1ed4
-// callees (0): (none)
-// ====================================================================== //
+// --- ShowCaret  @00408e3c  body=6  c=1/0 ---
+//   callers: FUN_008b1ed4
 
 
 BOOL __stdcall ShowCaret(HWND hWnd)
@@ -11903,14 +8864,8 @@ BOOL __stdcall ShowCaret(HWND hWnd)
 }
 
 
-// ====================================================================== //
-// addr:      00408e44
-// name:      ShowCursor
-// signature: (none)
-// body_size: 6
-// callers (3): FUN_00493e48, FUN_00493fa4, FUN_0057a96c
-// callees (0): (none)
-// ====================================================================== //
+// --- ShowCursor  @00408e44  body=6  c=3/0 ---
+//   callers: FUN_00493e48, FUN_00493fa4, FUN_0057a96c
 
 
 int __stdcall ShowCursor(BOOL bShow)
@@ -11925,14 +8880,8 @@ int __stdcall ShowCursor(BOOL bShow)
 }
 
 
-// ====================================================================== //
-// addr:      00408e4c
-// name:      ShowOwnedPopups
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00473400
-// callees (0): (none)
-// ====================================================================== //
+// --- ShowOwnedPopups  @00408e4c  body=6  c=1/0 ---
+//   callers: FUN_00473400
 
 
 BOOL __stdcall ShowOwnedPopups(HWND hWnd,BOOL fShow)
@@ -11947,14 +8896,8 @@ BOOL __stdcall ShowOwnedPopups(HWND hWnd,BOOL fShow)
 }
 
 
-// ====================================================================== //
-// addr:      00408e54
-// name:      ShowScrollBar
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_008b2024
-// callees (0): (none)
-// ====================================================================== //
+// --- ShowScrollBar  @00408e54  body=6  c=1/0 ---
+//   callers: FUN_008b2024
 
 
 BOOL __stdcall ShowScrollBar(HWND hWnd,int wBar,BOOL bShow)
@@ -11969,14 +8912,8 @@ BOOL __stdcall ShowScrollBar(HWND hWnd,int wBar,BOOL bShow)
 }
 
 
-// ====================================================================== //
-// addr:      00408e5c
-// name:      ShowWindow
-// signature: (none)
-// body_size: 6
-// callers (7): FUN_00476d50, FUN_0047b174, FUN_0047d594, FUN_0049399c, FUN_0057b1c4, FUN_0057b550, FUN_008f0918
-// callees (0): (none)
-// ====================================================================== //
+// --- ShowWindow  @00408e5c  body=6  c=7/0 ---
+//   callers: FUN_00476d50, FUN_0047b174, FUN_0047d594, FUN_0049399c, FUN_0057b1c4, FUN_0057b550, FUN_008f0918
 
 
 BOOL __stdcall ShowWindow(HWND hWnd,int nCmdShow)
@@ -11991,14 +8928,8 @@ BOOL __stdcall ShowWindow(HWND hWnd,int nCmdShow)
 }
 
 
-// ====================================================================== //
-// addr:      00408424
-// name:      SizeofResource
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00428838
-// callees (0): (none)
-// ====================================================================== //
+// --- SizeofResource  @00408424  body=6  c=1/0 ---
+//   callers: FUN_00428838
 
 
 DWORD __stdcall SizeofResource(HMODULE hModule,HRSRC hResInfo)
@@ -12013,14 +8944,8 @@ DWORD __stdcall SizeofResource(HMODULE hModule,HRSRC hResInfo)
 }
 
 
-// ====================================================================== //
-// addr:      0040877c
-// name:      StretchBlt
-// signature: (none)
-// body_size: 6
-// callers (4): FUN_004322a8, FUN_00432568, FUN_0043305c, FUN_004331f0
-// callees (0): (none)
-// ====================================================================== //
+// --- StretchBlt  @0040877c  body=6  c=4/0 ---
+//   callers: FUN_004322a8, FUN_00432568, FUN_0043305c, FUN_004331f0
 
 
 BOOL __stdcall
@@ -12037,14 +8962,8 @@ StretchBlt(HDC hdcDest,int xDest,int yDest,int wDest,int hDest,HDC hdcSrc,int xS
 }
 
 
-// ====================================================================== //
-// addr:      00421b90
-// name:      StringFromCLSID
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0060669c
-// callees (0): (none)
-// ====================================================================== //
+// --- StringFromCLSID  @00421b90  body=6  c=1/0 ---
+//   callers: FUN_0060669c
 
 
 HRESULT __stdcall StringFromCLSID(IID *rclsid,LPOLESTR *lplpsz)
@@ -12059,14 +8978,8 @@ HRESULT __stdcall StringFromCLSID(IID *rclsid,LPOLESTR *lplpsz)
 }
 
 
-// ====================================================================== //
-// addr:      00408434
-// name:      SuspendThread
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0042e280
-// callees (0): (none)
-// ====================================================================== //
+// --- SuspendThread  @00408434  body=6  c=1/0 ---
+//   callers: FUN_0042e280
 
 
 DWORD __stdcall SuspendThread(HANDLE hThread)
@@ -12081,14 +8994,7 @@ DWORD __stdcall SuspendThread(HANDLE hThread)
 }
 
 
-// ====================================================================== //
-// addr:      00408784
-// name:      SwapBuffers
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- SwapBuffers  @00408784  body=6  c=0/0 ---
 
 
 BOOL __stdcall SwapBuffers(HDC param_1)
@@ -12103,14 +9009,8 @@ BOOL __stdcall SwapBuffers(HDC param_1)
 }
 
 
-// ====================================================================== //
-// addr:      00401418
-// name:      SysAllocStringLen
-// signature: (none)
-// body_size: 6
-// callers (3): FUN_00405b20, FUN_00405c3c, FUN_00406134
-// callees (0): (none)
-// ====================================================================== //
+// --- SysAllocStringLen  @00401418  body=6  c=3/0 ---
+//   callers: FUN_00405b20, FUN_00405c3c, FUN_00406134
 
 
 BSTR __stdcall SysAllocStringLen(OLECHAR *strIn,UINT ui)
@@ -12125,14 +9025,8 @@ BSTR __stdcall SysAllocStringLen(OLECHAR *strIn,UINT ui)
 }
 
 
-// ====================================================================== //
-// addr:      00401428
-// name:      SysFreeString
-// signature: (none)
-// body_size: 6
-// callers (4): FUN_00405b38, FUN_00405b48, FUN_00405b60, FUN_00405c3c
-// callees (0): (none)
-// ====================================================================== //
+// --- SysFreeString  @00401428  body=6  c=4/0 ---
+//   callers: FUN_00405b38, FUN_00405b48, FUN_00405b60, FUN_00405c3c
 
 
 void __stdcall SysFreeString(BSTR bstrString)
@@ -12145,14 +9039,8 @@ void __stdcall SysFreeString(BSTR bstrString)
 }
 
 
-// ====================================================================== //
-// addr:      00401428
-// name:      SysFreeString
-// signature: (none)
-// body_size: 6
-// callers (4): FUN_00405b38, FUN_00405b48, FUN_00405b60, FUN_00405c3c
-// callees (0): (none)
-// ====================================================================== //
+// --- SysFreeString  @00401428  body=6  c=4/0 ---
+//   callers: FUN_00405b38, FUN_00405b48, FUN_00405b60, FUN_00405c3c
 
 
 void __stdcall SysFreeString(BSTR bstrString)
@@ -12165,14 +9053,8 @@ void __stdcall SysFreeString(BSTR bstrString)
 }
 
 
-// ====================================================================== //
-// addr:      00401420
-// name:      SysReAllocStringLen
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00405b84
-// callees (0): (none)
-// ====================================================================== //
+// --- SysReAllocStringLen  @00401420  body=6  c=1/0 ---
+//   callers: FUN_00405b84
 
 
 INT __stdcall SysReAllocStringLen(BSTR *pbstr,OLECHAR *psz,uint len)
@@ -12187,14 +9069,8 @@ INT __stdcall SysReAllocStringLen(BSTR *pbstr,OLECHAR *psz,uint len)
 }
 
 
-// ====================================================================== //
-// addr:      00408e64
-// name:      SystemParametersInfoA
-// signature: (none)
-// body_size: 6
-// callers (8): FUN_0044001c, FUN_0047a8ac, FUN_0047b11c, FUN_0047b14c, FUN_00483008, FUN_0049399c, FUN_00496c60, FUN_00496ce0
-// callees (0): (none)
-// ====================================================================== //
+// --- SystemParametersInfoA  @00408e64  body=6  c=8/0 ---
+//   callers: FUN_0044001c, FUN_0047a8ac, FUN_0047b11c, FUN_0047b14c, FUN_00483008, FUN_0049399c, FUN_00496c60, FUN_00496ce0
 
 
 BOOL __stdcall SystemParametersInfoA(UINT uiAction,UINT uiParam,PVOID pvParam,UINT fWinIni)
@@ -12209,14 +9085,8 @@ BOOL __stdcall SystemParametersInfoA(UINT uiAction,UINT uiParam,PVOID pvParam,UI
 }
 
 
-// ====================================================================== //
-// addr:      0040878c
-// name:      TextOutA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_008a118c
-// callees (0): (none)
-// ====================================================================== //
+// --- TextOutA  @0040878c  body=6  c=1/0 ---
+//   callers: FUN_008a118c
 
 
 BOOL __stdcall TextOutA(HDC hdc,int x,int y,LPCSTR lpString,int c)
@@ -12231,14 +9101,8 @@ BOOL __stdcall TextOutA(HDC hdc,int x,int y,LPCSTR lpString,int c)
 }
 
 
-// ====================================================================== //
-// addr:      00407ce4
-// name:      TlsGetValue
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00407d4c
-// callees (0): (none)
-// ====================================================================== //
+// --- TlsGetValue  @00407ce4  body=6  c=1/0 ---
+//   callers: FUN_00407d4c
 
 
 LPVOID __stdcall TlsGetValue(DWORD dwTlsIndex)
@@ -12253,14 +9117,8 @@ LPVOID __stdcall TlsGetValue(DWORD dwTlsIndex)
 }
 
 
-// ====================================================================== //
-// addr:      00407cec
-// name:      TlsSetValue
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00407d08
-// callees (0): (none)
-// ====================================================================== //
+// --- TlsSetValue  @00407cec  body=6  c=1/0 ---
+//   callers: FUN_00407d08
 
 
 BOOL __stdcall TlsSetValue(DWORD dwTlsIndex,LPVOID lpTlsValue)
@@ -12275,14 +9133,8 @@ BOOL __stdcall TlsSetValue(DWORD dwTlsIndex,LPVOID lpTlsValue)
 }
 
 
-// ====================================================================== //
-// addr:      00408e6c
-// name:      ToAscii
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_005a2204
-// callees (0): (none)
-// ====================================================================== //
+// --- ToAscii  @00408e6c  body=6  c=1/0 ---
+//   callers: FUN_005a2204
 
 
 int __stdcall ToAscii(UINT uVirtKey,UINT uScanCode,BYTE *lpKeyState,LPWORD lpChar,UINT uFlags)
@@ -12297,14 +9149,7 @@ int __stdcall ToAscii(UINT uVirtKey,UINT uScanCode,BYTE *lpKeyState,LPWORD lpCha
 }
 
 
-// ====================================================================== //
-// addr:      00408e74
-// name:      TrackPopupMenu
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- TrackPopupMenu  @00408e74  body=6  c=0/0 ---
 
 
 BOOL __stdcall
@@ -12320,14 +9165,8 @@ TrackPopupMenu(HMENU hMenu,UINT uFlags,int x,int y,int nReserved,HWND hWnd,RECT 
 }
 
 
-// ====================================================================== //
-// addr:      00408e7c
-// name:      TranslateMDISysAccel
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0047c488
-// callees (0): (none)
-// ====================================================================== //
+// --- TranslateMDISysAccel  @00408e7c  body=6  c=1/0 ---
+//   callers: FUN_0047c488
 
 
 BOOL __stdcall TranslateMDISysAccel(HWND hWndClient,LPMSG lpMsg)
@@ -12342,14 +9181,8 @@ BOOL __stdcall TranslateMDISysAccel(HWND hWndClient,LPMSG lpMsg)
 }
 
 
-// ====================================================================== //
-// addr:      00408e84
-// name:      TranslateMessage
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_0047c630, FUN_005f9b94
-// callees (0): (none)
-// ====================================================================== //
+// --- TranslateMessage  @00408e84  body=6  c=2/0 ---
+//   callers: FUN_0047c630, FUN_005f9b94
 
 
 BOOL __stdcall TranslateMessage(MSG *lpMsg)
@@ -12364,14 +9197,8 @@ BOOL __stdcall TranslateMessage(MSG *lpMsg)
 }
 
 
-// ====================================================================== //
-// addr:      00401338
-// name:      UnhandledExceptionFilter
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_00404a68, FUN_00404b94
-// callees (0): (none)
-// ====================================================================== //
+// --- UnhandledExceptionFilter  @00401338  body=6  c=2/0 ---
+//   callers: FUN_00404a68, FUN_00404b94
 
 
 LONG __stdcall UnhandledExceptionFilter(_EXCEPTION_POINTERS *ExceptionInfo)
@@ -12386,14 +9213,8 @@ LONG __stdcall UnhandledExceptionFilter(_EXCEPTION_POINTERS *ExceptionInfo)
 }
 
 
-// ====================================================================== //
-// addr:      00408e8c
-// name:      UnhookWindowsHookEx
-// signature: (none)
-// body_size: 6
-// callers (5): FUN_0045e740, FUN_0045e82c, FUN_0047b0c0, FUN_00577cd4, FUN_008e0b10
-// callees (0): (none)
-// ====================================================================== //
+// --- UnhookWindowsHookEx  @00408e8c  body=6  c=5/0 ---
+//   callers: FUN_0045e740, FUN_0045e82c, FUN_0047b0c0, FUN_00577cd4, FUN_008e0b10
 
 
 BOOL __stdcall UnhookWindowsHookEx(HHOOK hhk)
@@ -12408,14 +9229,8 @@ BOOL __stdcall UnhookWindowsHookEx(HHOOK hhk)
 }
 
 
-// ====================================================================== //
-// addr:      00408e94
-// name:      UnionRect
-// signature: (none)
-// body_size: 6
-// callers (4): FUN_005e8f58, FUN_008acad0, FUN_008acc50, FUN_008bb6f4
-// callees (0): (none)
-// ====================================================================== //
+// --- UnionRect  @00408e94  body=6  c=4/0 ---
+//   callers: FUN_005e8f58, FUN_008acad0, FUN_008acc50, FUN_008bb6f4
 
 
 BOOL __stdcall UnionRect(LPRECT lprcDst,RECT *lprcSrc1,RECT *lprcSrc2)
@@ -12430,14 +9245,8 @@ BOOL __stdcall UnionRect(LPRECT lprcDst,RECT *lprcSrc1,RECT *lprcSrc2)
 }
 
 
-// ====================================================================== //
-// addr:      00408794
-// name:      UnrealizeObject
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00432e20
-// callees (0): (none)
-// ====================================================================== //
+// --- UnrealizeObject  @00408794  body=6  c=1/0 ---
+//   callers: FUN_00432e20
 
 
 BOOL __stdcall UnrealizeObject(HGDIOBJ h)
@@ -12452,14 +9261,8 @@ BOOL __stdcall UnrealizeObject(HGDIOBJ h)
 }
 
 
-// ====================================================================== //
-// addr:      00408e9c
-// name:      UnregisterClassA
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_0042f520, FUN_0048f2dc
-// callees (0): (none)
-// ====================================================================== //
+// --- UnregisterClassA  @00408e9c  body=6  c=2/0 ---
+//   callers: FUN_0042f520, FUN_0048f2dc
 
 
 BOOL __stdcall UnregisterClassA(LPCSTR lpClassName,HINSTANCE hInstance)
@@ -12474,14 +9277,8 @@ BOOL __stdcall UnregisterClassA(LPCSTR lpClassName,HINSTANCE hInstance)
 }
 
 
-// ====================================================================== //
-// addr:      00408ea4
-// name:      UnregisterClassW
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_008e38f0
-// callees (0): (none)
-// ====================================================================== //
+// --- UnregisterClassW  @00408ea4  body=6  c=1/0 ---
+//   callers: FUN_008e38f0
 
 
 BOOL __stdcall UnregisterClassW(LPCWSTR lpClassName,HINSTANCE hInstance)
@@ -12496,14 +9293,8 @@ BOOL __stdcall UnregisterClassW(LPCWSTR lpClassName,HINSTANCE hInstance)
 }
 
 
-// ====================================================================== //
-// addr:      00408eac
-// name:      UnregisterHotKey
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_008f07e4
-// callees (0): (none)
-// ====================================================================== //
+// --- UnregisterHotKey  @00408eac  body=6  c=1/0 ---
+//   callers: FUN_008f07e4
 
 
 BOOL __stdcall UnregisterHotKey(HWND hWnd,int id)
@@ -12518,14 +9309,8 @@ BOOL __stdcall UnregisterHotKey(HWND hWnd,int id)
 }
 
 
-// ====================================================================== //
-// addr:      00408eb4
-// name:      UpdateWindow
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_004921f8
-// callees (0): (none)
-// ====================================================================== //
+// --- UpdateWindow  @00408eb4  body=6  c=1/0 ---
+//   callers: FUN_004921f8
 
 
 BOOL __stdcall UpdateWindow(HWND hWnd)
@@ -12540,14 +9325,8 @@ BOOL __stdcall UpdateWindow(HWND hWnd)
 }
 
 
-// ====================================================================== //
-// addr:      00408ebc
-// name:      ValidateRect
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_005e9960
-// callees (0): (none)
-// ====================================================================== //
+// --- ValidateRect  @00408ebc  body=6  c=1/0 ---
+//   callers: FUN_005e9960
 
 
 BOOL __stdcall ValidateRect(HWND hWnd,RECT *lpRect)
@@ -12562,14 +9341,7 @@ BOOL __stdcall ValidateRect(HWND hWnd,RECT *lpRect)
 }
 
 
-// ====================================================================== //
-// addr:      0041843c
-// name:      VariantChangeType
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- VariantChangeType  @0041843c  body=6  c=0/0 ---
 
 
 HRESULT __stdcall
@@ -12585,14 +9357,8 @@ VariantChangeType(VARIANTARG *pvargDest,VARIANTARG *pvarSrc,USHORT wFlags,VARTYP
 }
 
 
-// ====================================================================== //
-// addr:      00418424
-// name:      VariantClear
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_004198f4, FUN_00419a70
-// callees (0): (none)
-// ====================================================================== //
+// --- VariantClear  @00418424  body=6  c=2/0 ---
+//   callers: FUN_004198f4, FUN_00419a70
 
 
 HRESULT __stdcall VariantClear(VARIANTARG *pvarg)
@@ -12607,14 +9373,8 @@ HRESULT __stdcall VariantClear(VARIANTARG *pvarg)
 }
 
 
-// ====================================================================== //
-// addr:      0041842c
-// name:      VariantCopy
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_00419c98, FUN_00419e80
-// callees (0): (none)
-// ====================================================================== //
+// --- VariantCopy  @0041842c  body=6  c=2/0 ---
+//   callers: FUN_00419c98, FUN_00419e80
 
 
 HRESULT __stdcall VariantCopy(VARIANTARG *pvargDest,VARIANTARG *pvargSrc)
@@ -12629,14 +9389,8 @@ HRESULT __stdcall VariantCopy(VARIANTARG *pvargDest,VARIANTARG *pvargSrc)
 }
 
 
-// ====================================================================== //
-// addr:      00418434
-// name:      VariantCopyInd
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00419f70
-// callees (0): (none)
-// ====================================================================== //
+// --- VariantCopyInd  @00418434  body=6  c=1/0 ---
+//   callers: FUN_00419f70
 
 
 HRESULT __stdcall VariantCopyInd(VARIANT *pvarDest,VARIANTARG *pvargSrc)
@@ -12651,14 +9405,8 @@ HRESULT __stdcall VariantCopyInd(VARIANT *pvarDest,VARIANTARG *pvargSrc)
 }
 
 
-// ====================================================================== //
-// addr:      0041841c
-// name:      VariantInit
-// signature: (none)
-// body_size: 6
-// callers (34): FUN_00419b08, FUN_0041a1c0, FUN_0041a728, FUN_0041a764, FUN_0041a7c8, FUN_0041b06c, FUN_0041b218, FUN_0041b284, ... +26 more
-// callees (0): (none)
-// ====================================================================== //
+// --- VariantInit  @0041841c  body=6  c=34/0 ---
+//   callers: FUN_00419b08, FUN_0041a1c0, FUN_0041a728, FUN_0041a764, ... +30 more
 
 
 void __stdcall VariantInit(VARIANTARG *pvarg)
@@ -12671,14 +9419,8 @@ void __stdcall VariantInit(VARIANTARG *pvarg)
 }
 
 
-// ====================================================================== //
-// addr:      004084a4
-// name:      VerQueryValueA
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_00411674, FUN_00891cf0
-// callees (0): (none)
-// ====================================================================== //
+// --- VerQueryValueA  @004084a4  body=6  c=2/0 ---
+//   callers: FUN_00411674, FUN_00891cf0
 
 
 BOOL __stdcall VerQueryValueA(LPCVOID pBlock,LPCSTR lpSubBlock,LPVOID *lplpBuffer,PUINT puLen)
@@ -12693,14 +9435,8 @@ BOOL __stdcall VerQueryValueA(LPCVOID pBlock,LPCSTR lpSubBlock,LPVOID *lplpBuffe
 }
 
 
-// ====================================================================== //
-// addr:      00401494
-// name:      VirtualAlloc
-// signature: (none)
-// body_size: 6
-// callers (3): FUN_0040172c, FUN_00401790, FUN_004018d0
-// callees (0): (none)
-// ====================================================================== //
+// --- VirtualAlloc  @00401494  body=6  c=3/0 ---
+//   callers: FUN_0040172c, FUN_00401790, FUN_004018d0
 
 
 LPVOID __stdcall VirtualAlloc(LPVOID lpAddress,SIZE_T dwSize,DWORD flAllocationType,DWORD flProtect)
@@ -12715,14 +9451,8 @@ LPVOID __stdcall VirtualAlloc(LPVOID lpAddress,SIZE_T dwSize,DWORD flAllocationT
 }
 
 
-// ====================================================================== //
-// addr:      00401494
-// name:      VirtualAlloc
-// signature: (none)
-// body_size: 6
-// callers (3): FUN_0040172c, FUN_00401790, FUN_004018d0
-// callees (0): (none)
-// ====================================================================== //
+// --- VirtualAlloc  @00401494  body=6  c=3/0 ---
+//   callers: FUN_0040172c, FUN_00401790, FUN_004018d0
 
 
 LPVOID __stdcall VirtualAlloc(LPVOID lpAddress,SIZE_T dwSize,DWORD flAllocationType,DWORD flProtect)
@@ -12737,14 +9467,8 @@ LPVOID __stdcall VirtualAlloc(LPVOID lpAddress,SIZE_T dwSize,DWORD flAllocationT
 }
 
 
-// ====================================================================== //
-// addr:      0040149c
-// name:      VirtualFree
-// signature: (none)
-// body_size: 6
-// callers (5): FUN_0040172c, FUN_00401790, FUN_00401808, FUN_00401990, FUN_00401da4
-// callees (0): (none)
-// ====================================================================== //
+// --- VirtualFree  @0040149c  body=6  c=5/0 ---
+//   callers: FUN_0040172c, FUN_00401790, FUN_00401808, FUN_00401990, FUN_00401da4
 
 
 BOOL __stdcall VirtualFree(LPVOID lpAddress,SIZE_T dwSize,DWORD dwFreeType)
@@ -12759,14 +9483,8 @@ BOOL __stdcall VirtualFree(LPVOID lpAddress,SIZE_T dwSize,DWORD dwFreeType)
 }
 
 
-// ====================================================================== //
-// addr:      0040149c
-// name:      VirtualFree
-// signature: (none)
-// body_size: 6
-// callers (5): FUN_0040172c, FUN_00401790, FUN_00401808, FUN_00401990, FUN_00401da4
-// callees (0): (none)
-// ====================================================================== //
+// --- VirtualFree  @0040149c  body=6  c=5/0 ---
+//   callers: FUN_0040172c, FUN_00401790, FUN_00401808, FUN_00401990, FUN_00401da4
 
 
 BOOL __stdcall VirtualFree(LPVOID lpAddress,SIZE_T dwSize,DWORD dwFreeType)
@@ -12781,14 +9499,8 @@ BOOL __stdcall VirtualFree(LPVOID lpAddress,SIZE_T dwSize,DWORD dwFreeType)
 }
 
 
-// ====================================================================== //
-// addr:      0040844c
-// name:      VirtualProtect
-// signature: (none)
-// body_size: 6
-// callers (3): FUN_0041486c, FUN_004149f0, FUN_008e5060
-// callees (0): (none)
-// ====================================================================== //
+// --- VirtualProtect  @0040844c  body=6  c=3/0 ---
+//   callers: FUN_0041486c, FUN_004149f0, FUN_008e5060
 
 
 BOOL __stdcall
@@ -12804,14 +9516,8 @@ VirtualProtect(LPVOID lpAddress,SIZE_T dwSize,DWORD flNewProtect,PDWORD lpflOldP
 }
 
 
-// ====================================================================== //
-// addr:      0040844c
-// name:      VirtualProtect
-// signature: (none)
-// body_size: 6
-// callers (3): FUN_0041486c, FUN_004149f0, FUN_008e5060
-// callees (0): (none)
-// ====================================================================== //
+// --- VirtualProtect  @0040844c  body=6  c=3/0 ---
+//   callers: FUN_0041486c, FUN_004149f0, FUN_008e5060
 
 
 BOOL __stdcall
@@ -12827,14 +9533,8 @@ VirtualProtect(LPVOID lpAddress,SIZE_T dwSize,DWORD flNewProtect,PDWORD lpflOldP
 }
 
 
-// ====================================================================== //
-// addr:      00401410
-// name:      VirtualQuery
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00406eec
-// callees (0): (none)
-// ====================================================================== //
+// --- VirtualQuery  @00401410  body=6  c=1/0 ---
+//   callers: FUN_00406eec
 
 
 SIZE_T __stdcall VirtualQuery(LPCVOID lpAddress,PMEMORY_BASIC_INFORMATION lpBuffer,SIZE_T dwLength)
@@ -12849,14 +9549,8 @@ SIZE_T __stdcall VirtualQuery(LPCVOID lpAddress,PMEMORY_BASIC_INFORMATION lpBuff
 }
 
 
-// ====================================================================== //
-// addr:      00401410
-// name:      VirtualQuery
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00406eec
-// callees (0): (none)
-// ====================================================================== //
+// --- VirtualQuery  @00401410  body=6  c=1/0 ---
+//   callers: FUN_00406eec
 
 
 SIZE_T __stdcall VirtualQuery(LPCVOID lpAddress,PMEMORY_BASIC_INFORMATION lpBuffer,SIZE_T dwLength)
@@ -12871,14 +9565,8 @@ SIZE_T __stdcall VirtualQuery(LPCVOID lpAddress,PMEMORY_BASIC_INFORMATION lpBuff
 }
 
 
-// ====================================================================== //
-// addr:      00408ec4
-// name:      VkKeyScanA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_005f9f3c
-// callees (0): (none)
-// ====================================================================== //
+// --- VkKeyScanA  @00408ec4  body=6  c=1/0 ---
+//   callers: FUN_005f9f3c
 
 
 SHORT __stdcall VkKeyScanA(CHAR ch)
@@ -12893,14 +9581,8 @@ SHORT __stdcall VkKeyScanA(CHAR ch)
 }
 
 
-// ====================================================================== //
-// addr:      00408ecc
-// name:      VkKeyScanW
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_008e0d84
-// callees (0): (none)
-// ====================================================================== //
+// --- VkKeyScanW  @00408ecc  body=6  c=1/0 ---
+//   callers: FUN_008e0d84
 
 
 SHORT __stdcall VkKeyScanW(WCHAR ch)
@@ -12915,14 +9597,8 @@ SHORT __stdcall VkKeyScanW(WCHAR ch)
 }
 
 
-// ====================================================================== //
-// addr:      005a2ff8
-// name:      WSAAsyncGetHostByName
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_005ab07c
-// callees (0): (none)
-// ====================================================================== //
+// --- WSAAsyncGetHostByName  @005a2ff8  body=6  c=1/0 ---
+//   callers: FUN_005ab07c
 
 
 HANDLE __stdcall WSAAsyncGetHostByName(HWND hWnd,u_int wMsg,char *name,char *buf,int buflen)
@@ -12937,14 +9613,8 @@ HANDLE __stdcall WSAAsyncGetHostByName(HWND hWnd,u_int wMsg,char *name,char *buf
 }
 
 
-// ====================================================================== //
-// addr:      005a3000
-// name:      WSAAsyncGetServByName
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_005ab07c
-// callees (0): (none)
-// ====================================================================== //
+// --- WSAAsyncGetServByName  @005a3000  body=6  c=1/0 ---
+//   callers: FUN_005ab07c
 
 
 HANDLE __stdcall
@@ -12960,14 +9630,8 @@ WSAAsyncGetServByName(HWND hWnd,u_int wMsg,char *name,char *proto,char *buf,int 
 }
 
 
-// ====================================================================== //
-// addr:      005a2ff0
-// name:      WSAAsyncSelect
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_005ab4c0
-// callees (0): (none)
-// ====================================================================== //
+// --- WSAAsyncSelect  @005a2ff0  body=6  c=1/0 ---
+//   callers: FUN_005ab4c0
 
 
 int __stdcall WSAAsyncSelect(SOCKET s,HWND hWnd,u_int wMsg,long lEvent)
@@ -12982,14 +9646,8 @@ int __stdcall WSAAsyncSelect(SOCKET s,HWND hWnd,u_int wMsg,long lEvent)
 }
 
 
-// ====================================================================== //
-// addr:      005a3008
-// name:      WSACancelAsyncRequest
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_005aba6c
-// callees (0): (none)
-// ====================================================================== //
+// --- WSACancelAsyncRequest  @005a3008  body=6  c=1/0 ---
+//   callers: FUN_005aba6c
 
 
 int __stdcall WSACancelAsyncRequest(HANDLE hAsyncTaskHandle)
@@ -13004,14 +9662,8 @@ int __stdcall WSACancelAsyncRequest(HANDLE hAsyncTaskHandle)
 }
 
 
-// ====================================================================== //
-// addr:      005a3020
-// name:      WSACleanup
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_005aaef4
-// callees (0): (none)
-// ====================================================================== //
+// --- WSACleanup  @005a3020  body=6  c=1/0 ---
+//   callers: FUN_005aaef4
 
 
 int __stdcall WSACleanup(void)
@@ -13026,14 +9678,8 @@ int __stdcall WSACleanup(void)
 }
 
 
-// ====================================================================== //
-// addr:      005a3010
-// name:      WSAGetLastError
-// signature: (none)
-// body_size: 6
-// callers (4): FUN_005aad90, FUN_005abc28, FUN_005abdb0, FUN_005abf38
-// callees (0): (none)
-// ====================================================================== //
+// --- WSAGetLastError  @005a3010  body=6  c=4/0 ---
+//   callers: FUN_005aad90, FUN_005abc28, FUN_005abdb0, FUN_005abf38
 
 
 int __stdcall WSAGetLastError(void)
@@ -13048,14 +9694,8 @@ int __stdcall WSAGetLastError(void)
 }
 
 
-// ====================================================================== //
-// addr:      005a3018
-// name:      WSAStartup
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_005aae48
-// callees (0): (none)
-// ====================================================================== //
+// --- WSAStartup  @005a3018  body=6  c=1/0 ---
+//   callers: FUN_005aae48
 
 
 int __stdcall WSAStartup(WORD wVersionRequired,LPWSADATA lpWSAData)
@@ -13070,14 +9710,8 @@ int __stdcall WSAStartup(WORD wVersionRequired,LPWSADATA lpWSAData)
 }
 
 
-// ====================================================================== //
-// addr:      00408464
-// name:      WaitForSingleObject
-// signature: (none)
-// body_size: 6
-// callers (7): FUN_00412924, FUN_00412934, FUN_0042dc10, FUN_0042e100, FUN_0042e31c, FUN_0043c5dc, FUN_0047b0c0
-// callees (0): (none)
-// ====================================================================== //
+// --- WaitForSingleObject  @00408464  body=6  c=7/0 ---
+//   callers: FUN_00412924, FUN_00412934, FUN_0042dc10, FUN_0042e100, FUN_0042e31c, FUN_0043c5dc, FUN_0047b0c0
 
 
 DWORD __stdcall WaitForSingleObject(HANDLE hHandle,DWORD dwMilliseconds)
@@ -13092,14 +9726,8 @@ DWORD __stdcall WaitForSingleObject(HANDLE hHandle,DWORD dwMilliseconds)
 }
 
 
-// ====================================================================== //
-// addr:      00408ed4
-// name:      WaitMessage
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0047d080
-// callees (0): (none)
-// ====================================================================== //
+// --- WaitMessage  @00408ed4  body=6  c=1/0 ---
+//   callers: FUN_0047d080
 
 
 BOOL __stdcall WaitMessage(void)
@@ -13114,14 +9742,8 @@ BOOL __stdcall WaitMessage(void)
 }
 
 
-// ====================================================================== //
-// addr:      00401408
-// name:      WideCharToMultiByte
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00405520
-// callees (0): (none)
-// ====================================================================== //
+// --- WideCharToMultiByte  @00401408  body=6  c=1/0 ---
+//   callers: FUN_00405520
 
 
 int __stdcall
@@ -13140,14 +9762,8 @@ WideCharToMultiByte(UINT CodePage,DWORD dwFlags,LPCWSTR lpWideCharStr,int cchWid
 }
 
 
-// ====================================================================== //
-// addr:      00401408
-// name:      WideCharToMultiByte
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00405520
-// callees (0): (none)
-// ====================================================================== //
+// --- WideCharToMultiByte  @00401408  body=6  c=1/0 ---
+//   callers: FUN_00405520
 
 
 int __stdcall
@@ -13166,14 +9782,8 @@ WideCharToMultiByte(UINT CodePage,DWORD dwFlags,LPCWSTR lpWideCharStr,int cchWid
 }
 
 
-// ====================================================================== //
-// addr:      00408edc
-// name:      WinHelpA
-// signature: (none)
-// body_size: 6
-// callers (5): FUN_0046e760, FUN_0046e7e8, FUN_0046e934, FUN_0046e9e8, FUN_0046eed4
-// callees (0): (none)
-// ====================================================================== //
+// --- WinHelpA  @00408edc  body=6  c=5/0 ---
+//   callers: FUN_0046e760, FUN_0046e7e8, FUN_0046e934, FUN_0046e9e8, FUN_0046eed4
 
 
 BOOL __stdcall WinHelpA(HWND hWndMain,LPCSTR lpszHelp,UINT uCommand,ULONG_PTR dwData)
@@ -13188,14 +9798,7 @@ BOOL __stdcall WinHelpA(HWND hWndMain,LPCSTR lpszHelp,UINT uCommand,ULONG_PTR dw
 }
 
 
-// ====================================================================== //
-// addr:      00408ee4
-// name:      WindowFromDC
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- WindowFromDC  @00408ee4  body=6  c=0/0 ---
 
 
 HWND __stdcall WindowFromDC(HDC hDC)
@@ -13210,14 +9813,8 @@ HWND __stdcall WindowFromDC(HDC hDC)
 }
 
 
-// ====================================================================== //
-// addr:      00408eec
-// name:      WindowFromPoint
-// signature: (none)
-// body_size: 6
-// callers (3): FUN_0047a7d4, FUN_004898d0, FUN_0048a384
-// callees (0): (none)
-// ====================================================================== //
+// --- WindowFromPoint  @00408eec  body=6  c=3/0 ---
+//   callers: FUN_0047a7d4, FUN_004898d0, FUN_0048a384
 
 
 HWND __stdcall WindowFromPoint(POINT Point)
@@ -13232,14 +9829,8 @@ HWND __stdcall WindowFromPoint(POINT Point)
 }
 
 
-// ====================================================================== //
-// addr:      00401340
-// name:      WriteFile
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_004051d8
-// callees (0): (none)
-// ====================================================================== //
+// --- WriteFile  @00401340  body=6  c=1/0 ---
+//   callers: FUN_004051d8
 
 
 BOOL __stdcall
@@ -13256,14 +9847,8 @@ WriteFile(HANDLE hFile,LPCVOID lpBuffer,DWORD nNumberOfBytesToWrite,LPDWORD lpNu
 }
 
 
-// ====================================================================== //
-// addr:      00401340
-// name:      WriteFile
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_004051d8
-// callees (0): (none)
-// ====================================================================== //
+// --- WriteFile  @00401340  body=6  c=1/0 ---
+//   callers: FUN_004051d8
 
 
 BOOL __stdcall
@@ -13280,14 +9865,8 @@ WriteFile(HANDLE hFile,LPCVOID lpBuffer,DWORD nNumberOfBytesToWrite,LPDWORD lpNu
 }
 
 
-// ====================================================================== //
-// addr:      005a2f48
-// name:      accept
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_005ac690
-// callees (0): (none)
-// ====================================================================== //
+// --- accept  @005a2f48  body=6  c=1/0 ---
+//   callers: FUN_005ac690
 
 
 SOCKET __stdcall accept(SOCKET s,sockaddr *addr,int *addrlen)
@@ -13302,14 +9881,8 @@ SOCKET __stdcall accept(SOCKET s,sockaddr *addr,int *addrlen)
 }
 
 
-// ====================================================================== //
-// addr:      005a2f50
-// name:      bind
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_005ab51c
-// callees (0): (none)
-// ====================================================================== //
+// --- bind  @005a2f50  body=6  c=1/0 ---
+//   callers: FUN_005ab51c
 
 
 int __stdcall bind(SOCKET s,sockaddr *addr,int namelen)
@@ -13324,14 +9897,8 @@ int __stdcall bind(SOCKET s,sockaddr *addr,int namelen)
 }
 
 
-// ====================================================================== //
-// addr:      005a2f58
-// name:      closesocket
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_005aba6c
-// callees (0): (none)
-// ====================================================================== //
+// --- closesocket  @005a2f58  body=6  c=1/0 ---
+//   callers: FUN_005aba6c
 
 
 int __stdcall closesocket(SOCKET s)
@@ -13346,14 +9913,8 @@ int __stdcall closesocket(SOCKET s)
 }
 
 
-// ====================================================================== //
-// addr:      005a2f60
-// name:      connect
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_005ab59c
-// callees (0): (none)
-// ====================================================================== //
+// --- connect  @005a2f60  body=6  c=1/0 ---
+//   callers: FUN_005ab59c
 
 
 int __stdcall connect(SOCKET s,sockaddr *name,int namelen)
@@ -13368,14 +9929,7 @@ int __stdcall connect(SOCKET s,sockaddr *name,int namelen)
 }
 
 
-// ====================================================================== //
-// addr:      0096c310
-// name:      entry
-// signature: (none)
-// body_size: 5
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- entry  @0096c310  body=5  c=0/0 ---
 
 
 /* WARNING: Unable to track spacebase fully for stack */
@@ -13389,14 +9943,8 @@ undefined4 entry(undefined4 param_1)
 }
 
 
-// ====================================================================== //
-// addr:      005a2fd8
-// name:      gethostbyname
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_005ab73c
-// callees (0): (none)
-// ====================================================================== //
+// --- gethostbyname  @005a2fd8  body=6  c=1/0 ---
+//   callers: FUN_005ab73c
 
 
 hostent * __stdcall gethostbyname(char *name)
@@ -13411,14 +9959,7 @@ hostent * __stdcall gethostbyname(char *name)
 }
 
 
-// ====================================================================== //
-// addr:      005a2fe8
-// name:      gethostname
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- gethostname  @005a2fe8  body=6  c=0/0 ---
 
 
 int __stdcall gethostname(char *name,int namelen)
@@ -13433,14 +9974,8 @@ int __stdcall gethostname(char *name,int namelen)
 }
 
 
-// ====================================================================== //
-// addr:      005a2f68
-// name:      getpeername
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_005ab6b0
-// callees (0): (none)
-// ====================================================================== //
+// --- getpeername  @005a2f68  body=6  c=1/0 ---
+//   callers: FUN_005ab6b0
 
 
 int __stdcall getpeername(SOCKET s,sockaddr *name,int *namelen)
@@ -13455,14 +9990,8 @@ int __stdcall getpeername(SOCKET s,sockaddr *name,int *namelen)
 }
 
 
-// ====================================================================== //
-// addr:      005a2fe0
-// name:      getservbyname
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_005ab798
-// callees (0): (none)
-// ====================================================================== //
+// --- getservbyname  @005a2fe0  body=6  c=1/0 ---
+//   callers: FUN_005ab798
 
 
 servent * __stdcall getservbyname(char *name,char *proto)
@@ -13477,14 +10006,8 @@ servent * __stdcall getservbyname(char *name,char *proto)
 }
 
 
-// ====================================================================== //
-// addr:      005a2f70
-// name:      getsockname
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_005ab624
-// callees (0): (none)
-// ====================================================================== //
+// --- getsockname  @005a2f70  body=6  c=1/0 ---
+//   callers: FUN_005ab624
 
 
 int __stdcall getsockname(SOCKET s,sockaddr *name,int *namelen)
@@ -13499,14 +10022,8 @@ int __stdcall getsockname(SOCKET s,sockaddr *name,int *namelen)
 }
 
 
-// ====================================================================== //
-// addr:      005a2f78
-// name:      getsockopt
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_005ac690
-// callees (0): (none)
-// ====================================================================== //
+// --- getsockopt  @005a2f78  body=6  c=1/0 ---
+//   callers: FUN_005ac690
 
 
 int __stdcall getsockopt(SOCKET s,int level,int optname,char *optval,int *optlen)
@@ -13521,14 +10038,8 @@ int __stdcall getsockopt(SOCKET s,int level,int optname,char *optval,int *optlen
 }
 
 
-// ====================================================================== //
-// addr:      004afc64
-// name:      glAlphaFunc
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0088fb34
-// callees (0): (none)
-// ====================================================================== //
+// --- glAlphaFunc  @004afc64  body=6  c=1/0 ---
+//   callers: FUN_0088fb34
 
 
 void glAlphaFunc(void)
@@ -13541,14 +10052,8 @@ void glAlphaFunc(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afc6c
-// name:      glBegin
-// signature: (none)
-// body_size: 6
-// callers (72): FUN_004c94a8, FUN_004fc528, FUN_004fcab0, FUN_004fd314, FUN_004fe168, FUN_004ff680, FUN_004ffc78, FUN_0050057c, ... +64 more
-// callees (0): (none)
-// ====================================================================== //
+// --- glBegin  @004afc6c  body=6  c=72/0 ---
+//   callers: FUN_004c94a8, FUN_004fc528, FUN_004fcab0, FUN_004fd314, ... +68 more
 
 
 void glBegin(void)
@@ -13561,14 +10066,8 @@ void glBegin(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afb0c
-// name:      glBindTexture
-// signature: (none)
-// body_size: 6
-// callers (8): FUN_004ed0d8, FUN_0055f5b0, FUN_0081c04c, FUN_0081e438, FUN_0082f5cc, FUN_00855dc4, FUN_0088d04c, FUN_0088f8a8
-// callees (0): (none)
-// ====================================================================== //
+// --- glBindTexture  @004afb0c  body=6  c=8/0 ---
+//   callers: FUN_004ed0d8, FUN_0055f5b0, FUN_0081c04c, FUN_0081e438, FUN_0082f5cc, FUN_00855dc4, FUN_0088d04c, FUN_0088f8a8
 
 
 void glBindTexture(void)
@@ -13581,14 +10080,8 @@ void glBindTexture(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afc74
-// name:      glBitmap
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0053f830
-// callees (0): (none)
-// ====================================================================== //
+// --- glBitmap  @004afc74  body=6  c=1/0 ---
+//   callers: FUN_0053f830
 
 
 void glBitmap(void)
@@ -13601,14 +10094,8 @@ void glBitmap(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afb14
-// name:      glBlendFunc
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0088fb78
-// callees (0): (none)
-// ====================================================================== //
+// --- glBlendFunc  @004afb14  body=6  c=1/0 ---
+//   callers: FUN_0088fb78
 
 
 void glBlendFunc(void)
@@ -13621,14 +10108,8 @@ void glBlendFunc(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afc7c
-// name:      glCallList
-// signature: (none)
-// body_size: 6
-// callers (24): FUN_004cbf58, FUN_004cd11c, FUN_004ceb38, FUN_004cec00, FUN_004fd314, FUN_004fe168, FUN_00501420, FUN_005022ec, ... +16 more
-// callees (0): (none)
-// ====================================================================== //
+// --- glCallList  @004afc7c  body=6  c=24/0 ---
+//   callers: FUN_004cbf58, FUN_004cd11c, FUN_004ceb38, FUN_004cec00, ... +20 more
 
 
 void glCallList(void)
@@ -13641,14 +10122,8 @@ void glCallList(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afb1c
-// name:      glClear
-// signature: (none)
-// body_size: 6
-// callers (6): FUN_004d1fbc, FUN_0055f5b0, FUN_005d1c60, FUN_0077c264, FUN_0081e438, FUN_008575d4
-// callees (0): (none)
-// ====================================================================== //
+// --- glClear  @004afb1c  body=6  c=6/0 ---
+//   callers: FUN_004d1fbc, FUN_0055f5b0, FUN_005d1c60, FUN_0077c264, FUN_0081e438, FUN_008575d4
 
 
 void glClear(void)
@@ -13661,14 +10136,8 @@ void glClear(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afb24
-// name:      glClearColor
-// signature: (none)
-// body_size: 6
-// callers (4): FUN_004d02b4, FUN_004d10c8, FUN_004d24d8, FUN_0055f5b0
-// callees (0): (none)
-// ====================================================================== //
+// --- glClearColor  @004afb24  body=6  c=4/0 ---
+//   callers: FUN_004d02b4, FUN_004d10c8, FUN_004d24d8, FUN_0055f5b0
 
 
 void glClearColor(void)
@@ -13681,14 +10150,8 @@ void glClearColor(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afc84
-// name:      glClipPlane
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_008575d4
-// callees (0): (none)
-// ====================================================================== //
+// --- glClipPlane  @004afc84  body=6  c=1/0 ---
+//   callers: FUN_008575d4
 
 
 void glClipPlane(void)
@@ -13701,14 +10164,8 @@ void glClipPlane(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afc8c
-// name:      glColor3f
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_004c94a8, FUN_004f862c
-// callees (0): (none)
-// ====================================================================== //
+// --- glColor3f  @004afc8c  body=6  c=2/0 ---
+//   callers: FUN_004c94a8, FUN_004f862c
 
 
 void glColor3f(void)
@@ -13721,14 +10178,8 @@ void glColor3f(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afc94
-// name:      glColor3fv
-// signature: (none)
-// body_size: 6
-// callers (3): FUN_008145e4, FUN_00814770, FUN_00877478
-// callees (0): (none)
-// ====================================================================== //
+// --- glColor3fv  @004afc94  body=6  c=3/0 ---
+//   callers: FUN_008145e4, FUN_00814770, FUN_00877478
 
 
 void glColor3fv(void)
@@ -13741,14 +10192,8 @@ void glColor3fv(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afc9c
-// name:      glColor4f
-// signature: (none)
-// body_size: 6
-// callers (11): FUN_004f8814, FUN_00581c48, FUN_0058b4a8, FUN_005bb7bc, FUN_005bbf84, FUN_005d1fa4, FUN_00765f90, FUN_00776850, ... +3 more
-// callees (0): (none)
-// ====================================================================== //
+// --- glColor4f  @004afc9c  body=6  c=11/0 ---
+//   callers: FUN_004f8814, FUN_00581c48, FUN_0058b4a8, FUN_005bb7bc, ... +7 more
 
 
 void glColor4f(void)
@@ -13761,14 +10206,8 @@ void glColor4f(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afca4
-// name:      glColor4fv
-// signature: (none)
-// body_size: 6
-// callers (52): FUN_004e9dcc, FUN_004f862c, FUN_005084a8, FUN_0053d3b8, FUN_0053f830, FUN_00542170, FUN_0055ce08, FUN_0055d070, ... +44 more
-// callees (0): (none)
-// ====================================================================== //
+// --- glColor4fv  @004afca4  body=6  c=52/0 ---
+//   callers: FUN_004e9dcc, FUN_004f862c, FUN_005084a8, FUN_0053d3b8, ... +48 more
 
 
 void glColor4fv(void)
@@ -13781,14 +10220,8 @@ void glColor4fv(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afb34
-// name:      glColorMask
-// signature: (none)
-// body_size: 6
-// callers (6): FUN_004cffdc, FUN_004d02b4, FUN_005811ec, FUN_00582914, FUN_005db3fc, FUN_0081e438
-// callees (0): (none)
-// ====================================================================== //
+// --- glColorMask  @004afb34  body=6  c=6/0 ---
+//   callers: FUN_004cffdc, FUN_004d02b4, FUN_005811ec, FUN_00582914, FUN_005db3fc, FUN_0081e438
 
 
 void glColorMask(void)
@@ -13801,14 +10234,8 @@ void glColorMask(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afcac
-// name:      glColorMaterial
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0088fc8c
-// callees (0): (none)
-// ====================================================================== //
+// --- glColorMaterial  @004afcac  body=6  c=1/0 ---
+//   callers: FUN_0088fc8c
 
 
 void glColorMaterial(void)
@@ -13821,14 +10248,8 @@ void glColorMaterial(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afcb4
-// name:      glColorPointer
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_004fa3e4, FUN_00566e78
-// callees (0): (none)
-// ====================================================================== //
+// --- glColorPointer  @004afcb4  body=6  c=2/0 ---
+//   callers: FUN_004fa3e4, FUN_00566e78
 
 
 void glColorPointer(void)
@@ -13841,14 +10262,8 @@ void glColorPointer(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afb3c
-// name:      glCopyTexImage2D
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_004ed38c
-// callees (0): (none)
-// ====================================================================== //
+// --- glCopyTexImage2D  @004afb3c  body=6  c=1/0 ---
+//   callers: FUN_004ed38c
 
 
 void glCopyTexImage2D(void)
@@ -13861,14 +10276,8 @@ void glCopyTexImage2D(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afb44
-// name:      glCopyTexSubImage2D
-// signature: (none)
-// body_size: 6
-// callers (3): FUN_004d1608, FUN_0055f5b0, FUN_0081e438
-// callees (0): (none)
-// ====================================================================== //
+// --- glCopyTexSubImage2D  @004afb44  body=6  c=3/0 ---
+//   callers: FUN_004d1608, FUN_0055f5b0, FUN_0081e438
 
 
 void glCopyTexSubImage2D(void)
@@ -13881,14 +10290,8 @@ void glCopyTexSubImage2D(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afb4c
-// name:      glCullFace
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0088fc28
-// callees (0): (none)
-// ====================================================================== //
+// --- glCullFace  @004afb4c  body=6  c=1/0 ---
+//   callers: FUN_0088fc28
 
 
 void glCullFace(void)
@@ -13901,14 +10304,8 @@ void glCullFace(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afcbc
-// name:      glDeleteLists
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_004c0854, FUN_00886cf0
-// callees (0): (none)
-// ====================================================================== //
+// --- glDeleteLists  @004afcbc  body=6  c=2/0 ---
+//   callers: FUN_004c0854, FUN_00886cf0
 
 
 void glDeleteLists(void)
@@ -13921,14 +10318,7 @@ void glDeleteLists(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afb54
-// name:      glDeleteTextures
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- glDeleteTextures  @004afb54  body=6  c=0/0 ---
 
 
 void glDeleteTextures(void)
@@ -13941,14 +10331,8 @@ void glDeleteTextures(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afb5c
-// name:      glDepthFunc
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0088fb14
-// callees (0): (none)
-// ====================================================================== //
+// --- glDepthFunc  @004afb5c  body=6  c=1/0 ---
+//   callers: FUN_0088fb14
 
 
 void glDepthFunc(void)
@@ -13961,14 +10345,8 @@ void glDepthFunc(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afb64
-// name:      glDepthMask
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0088faf8
-// callees (0): (none)
-// ====================================================================== //
+// --- glDepthMask  @004afb64  body=6  c=1/0 ---
+//   callers: FUN_0088faf8
 
 
 void glDepthMask(void)
@@ -13981,14 +10359,8 @@ void glDepthMask(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afb6c
-// name:      glDisable
-// signature: (none)
-// body_size: 6
-// callers (20): FUN_004be150, FUN_004be42c, FUN_004be720, FUN_004d08bc, FUN_004d139c, FUN_004ec738, FUN_004ed028, FUN_004fa7b0, ... +12 more
-// callees (0): (none)
-// ====================================================================== //
+// --- glDisable  @004afb6c  body=6  c=20/0 ---
+//   callers: FUN_004be150, FUN_004be42c, FUN_004be720, FUN_004d08bc, ... +16 more
 
 
 void glDisable(void)
@@ -14001,14 +10373,8 @@ void glDisable(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afcc4
-// name:      glDisableClientState
-// signature: (none)
-// body_size: 6
-// callers (22): FUN_004be234, FUN_004be4bc, FUN_004be7d4, FUN_004f2cf4, FUN_004fa3e4, FUN_004fa650, FUN_004fae10, FUN_004fc528, ... +14 more
-// callees (0): (none)
-// ====================================================================== //
+// --- glDisableClientState  @004afcc4  body=6  c=22/0 ---
+//   callers: FUN_004be234, FUN_004be4bc, FUN_004be7d4, FUN_004f2cf4, ... +18 more
 
 
 void glDisableClientState(void)
@@ -14021,14 +10387,8 @@ void glDisableClientState(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afb74
-// name:      glDrawArrays
-// signature: (none)
-// body_size: 6
-// callers (16): FUN_004fae10, FUN_004fc528, FUN_004fcab0, FUN_004fd314, FUN_004fe168, FUN_004ff680, FUN_004ffc78, FUN_0050057c, ... +8 more
-// callees (0): (none)
-// ====================================================================== //
+// --- glDrawArrays  @004afb74  body=6  c=16/0 ---
+//   callers: FUN_004fae10, FUN_004fc528, FUN_004fcab0, FUN_004fd314, ... +12 more
 
 
 void glDrawArrays(void)
@@ -14041,14 +10401,8 @@ void glDrawArrays(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afb7c
-// name:      glDrawBuffer
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_004c159c
-// callees (0): (none)
-// ====================================================================== //
+// --- glDrawBuffer  @004afb7c  body=6  c=1/0 ---
+//   callers: FUN_004c159c
 
 
 void glDrawBuffer(void)
@@ -14061,14 +10415,8 @@ void glDrawBuffer(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afb84
-// name:      glDrawElements
-// signature: (none)
-// body_size: 6
-// callers (13): FUN_004fae10, FUN_004fc528, FUN_004fcab0, FUN_004fd314, FUN_004fe168, FUN_004ff680, FUN_004ffc78, FUN_0050057c, ... +5 more
-// callees (0): (none)
-// ====================================================================== //
+// --- glDrawElements  @004afb84  body=6  c=13/0 ---
+//   callers: FUN_004fae10, FUN_004fc528, FUN_004fcab0, FUN_004fd314, ... +9 more
 
 
 void glDrawElements(void)
@@ -14081,14 +10429,8 @@ void glDrawElements(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afb8c
-// name:      glEnable
-// signature: (none)
-// body_size: 6
-// callers (19): FUN_004be108, FUN_004be400, FUN_004d08bc, FUN_004d139c, FUN_004ec3f0, FUN_004ecbd8, FUN_004fa768, FUN_005811ec, ... +11 more
-// callees (0): (none)
-// ====================================================================== //
+// --- glEnable  @004afb8c  body=6  c=19/0 ---
+//   callers: FUN_004be108, FUN_004be400, FUN_004d08bc, FUN_004d139c, ... +15 more
 
 
 void glEnable(void)
@@ -14101,14 +10443,8 @@ void glEnable(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afccc
-// name:      glEnableClientState
-// signature: (none)
-// body_size: 6
-// callers (19): FUN_004be490, FUN_004f2cc0, FUN_004fa3e4, FUN_004fae10, FUN_004fc528, FUN_004fcab0, FUN_004fd314, FUN_004fe168, ... +11 more
-// callees (0): (none)
-// ====================================================================== //
+// --- glEnableClientState  @004afccc  body=6  c=19/0 ---
+//   callers: FUN_004be490, FUN_004f2cc0, FUN_004fa3e4, FUN_004fae10, ... +15 more
 
 
 void glEnableClientState(void)
@@ -14121,14 +10457,8 @@ void glEnableClientState(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afcd4
-// name:      glEnd
-// signature: (none)
-// body_size: 6
-// callers (72): FUN_004c94a8, FUN_004fc528, FUN_004fcab0, FUN_004fd314, FUN_004fe168, FUN_004ff680, FUN_004ffc78, FUN_0050057c, ... +64 more
-// callees (0): (none)
-// ====================================================================== //
+// --- glEnd  @004afcd4  body=6  c=72/0 ---
+//   callers: FUN_004c94a8, FUN_004fc528, FUN_004fcab0, FUN_004fd314, ... +68 more
 
 
 void glEnd(void)
@@ -14141,14 +10471,8 @@ void glEnd(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afcdc
-// name:      glEndList
-// signature: (none)
-// body_size: 6
-// callers (19): FUN_004c98b8, FUN_004fd314, FUN_004fe168, FUN_00501420, FUN_005022ec, FUN_005034d8, FUN_00504308, FUN_00552748, ... +11 more
-// callees (0): (none)
-// ====================================================================== //
+// --- glEndList  @004afcdc  body=6  c=19/0 ---
+//   callers: FUN_004c98b8, FUN_004fd314, FUN_004fe168, FUN_00501420, ... +15 more
 
 
 void glEndList(void)
@@ -14161,14 +10485,7 @@ void glEndList(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afce4
-// name:      glEvalCoord1f
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- glEvalCoord1f  @004afce4  body=6  c=0/0 ---
 
 
 void glEvalCoord1f(void)
@@ -14181,14 +10498,8 @@ void glEvalCoord1f(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afb94
-// name:      glFinish
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_004d224c
-// callees (0): (none)
-// ====================================================================== //
+// --- glFinish  @004afb94  body=6  c=1/0 ---
+//   callers: FUN_004d224c
 
 
 void glFinish(void)
@@ -14201,14 +10512,8 @@ void glFinish(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afcec
-// name:      glFogf
-// signature: (none)
-// body_size: 6
-// callers (3): FUN_004d0cb4, FUN_00590ed8, FUN_00590f18
-// callees (0): (none)
-// ====================================================================== //
+// --- glFogf  @004afcec  body=6  c=3/0 ---
+//   callers: FUN_004d0cb4, FUN_00590ed8, FUN_00590f18
 
 
 void glFogf(void)
@@ -14221,14 +10526,8 @@ void glFogf(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afcf4
-// name:      glFogfv
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_004d0cb4, FUN_00590ed8
-// callees (0): (none)
-// ====================================================================== //
+// --- glFogfv  @004afcf4  body=6  c=2/0 ---
+//   callers: FUN_004d0cb4, FUN_00590ed8
 
 
 void glFogfv(void)
@@ -14241,14 +10540,8 @@ void glFogfv(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afcfc
-// name:      glFogi
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_004d0cb4, FUN_00590ed8
-// callees (0): (none)
-// ====================================================================== //
+// --- glFogi  @004afcfc  body=6  c=2/0 ---
+//   callers: FUN_004d0cb4, FUN_00590ed8
 
 
 void glFogi(void)
@@ -14261,14 +10554,8 @@ void glFogi(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afb9c
-// name:      glFrontFace
-// signature: (none)
-// body_size: 6
-// callers (4): FUN_0088f970, FUN_0088f99c, FUN_0088f9b4, FUN_0088f9d4
-// callees (0): (none)
-// ====================================================================== //
+// --- glFrontFace  @004afb9c  body=6  c=4/0 ---
+//   callers: FUN_0088f970, FUN_0088f99c, FUN_0088f9b4, FUN_0088f9d4
 
 
 void glFrontFace(void)
@@ -14281,14 +10568,8 @@ void glFrontFace(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afd04
-// name:      glFrustum
-// signature: (none)
-// body_size: 6
-// callers (4): FUN_004cd334, FUN_004cd798, FUN_004cdd9c, FUN_005922d4
-// callees (0): (none)
-// ====================================================================== //
+// --- glFrustum  @004afd04  body=6  c=4/0 ---
+//   callers: FUN_004cd334, FUN_004cd798, FUN_004cdd9c, FUN_005922d4
 
 
 void glFrustum(void)
@@ -14301,14 +10582,8 @@ void glFrustum(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afd0c
-// name:      glGenLists
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_005406d8, FUN_00886cf0
-// callees (0): (none)
-// ====================================================================== //
+// --- glGenLists  @004afd0c  body=6  c=2/0 ---
+//   callers: FUN_005406d8, FUN_00886cf0
 
 
 void glGenLists(void)
@@ -14321,14 +10596,7 @@ void glGenLists(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afba4
-// name:      glGenTextures
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- glGenTextures  @004afba4  body=6  c=0/0 ---
 
 
 void glGenTextures(void)
@@ -14341,14 +10609,8 @@ void glGenTextures(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afbac
-// name:      glGetBooleanv
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_005811ec, FUN_00582914
-// callees (0): (none)
-// ====================================================================== //
+// --- glGetBooleanv  @004afbac  body=6  c=2/0 ---
+//   callers: FUN_005811ec, FUN_00582914
 
 
 void glGetBooleanv(void)
@@ -14361,14 +10623,8 @@ void glGetBooleanv(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afd14
-// name:      glGetClipPlane
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_008575d4
-// callees (0): (none)
-// ====================================================================== //
+// --- glGetClipPlane  @004afd14  body=6  c=1/0 ---
+//   callers: FUN_008575d4
 
 
 void glGetClipPlane(void)
@@ -14381,14 +10637,8 @@ void glGetClipPlane(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afbb4
-// name:      glGetError
-// signature: (none)
-// body_size: 6
-// callers (7): FUN_004b0304, FUN_004b03b8, FUN_004c116c, FUN_004c14d8, FUN_004ed38c, FUN_005406d8, FUN_00540df0
-// callees (0): (none)
-// ====================================================================== //
+// --- glGetError  @004afbb4  body=6  c=7/0 ---
+//   callers: FUN_004b0304, FUN_004b03b8, FUN_004c116c, FUN_004c14d8, FUN_004ed38c, FUN_005406d8, FUN_00540df0
 
 
 void glGetError(void)
@@ -14401,14 +10651,8 @@ void glGetError(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afbbc
-// name:      glGetFloatv
-// signature: (none)
-// body_size: 6
-// callers (31): FUN_004baab8, FUN_004ce23c, FUN_004cec00, FUN_004cffa4, FUN_004d027c, FUN_004d200c, FUN_004f862c, FUN_0053f830, ... +23 more
-// callees (0): (none)
-// ====================================================================== //
+// --- glGetFloatv  @004afbbc  body=6  c=31/0 ---
+//   callers: FUN_004baab8, FUN_004ce23c, FUN_004cec00, FUN_004cffa4, ... +27 more
 
 
 void glGetFloatv(void)
@@ -14421,14 +10665,8 @@ void glGetFloatv(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afbc4
-// name:      glGetIntegerv
-// signature: (none)
-// body_size: 6
-// callers (13): FUN_004c11d8, FUN_004c29a4, FUN_004d02b4, FUN_004d0cb4, FUN_004d13d4, FUN_004d2140, FUN_0055f5b0, FUN_0055fe04, ... +5 more
-// callees (0): (none)
-// ====================================================================== //
+// --- glGetIntegerv  @004afbc4  body=6  c=13/0 ---
+//   callers: FUN_004c11d8, FUN_004c29a4, FUN_004d02b4, FUN_004d0cb4, ... +9 more
 
 
 void glGetIntegerv(void)
@@ -14441,14 +10679,8 @@ void glGetIntegerv(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afbcc
-// name:      glGetString
-// signature: (none)
-// body_size: 6
-// callers (6): FUN_004b004c, FUN_004b016c, FUN_004b0234, FUN_004baab8, FUN_00577e14, FUN_008d2618
-// callees (0): (none)
-// ====================================================================== //
+// --- glGetString  @004afbcc  body=6  c=6/0 ---
+//   callers: FUN_004b004c, FUN_004b016c, FUN_004b0234, FUN_004baab8, FUN_00577e14, FUN_008d2618
 
 
 void glGetString(void)
@@ -14461,14 +10693,8 @@ void glGetString(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afbd4
-// name:      glGetTexLevelParameteriv
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_004ed38c
-// callees (0): (none)
-// ====================================================================== //
+// --- glGetTexLevelParameteriv  @004afbd4  body=6  c=1/0 ---
+//   callers: FUN_004ed38c
 
 
 void glGetTexLevelParameteriv(void)
@@ -14481,14 +10707,8 @@ void glGetTexLevelParameteriv(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afbdc
-// name:      glHint
-// signature: (none)
-// body_size: 6
-// callers (6): FUN_004d13d4, FUN_004ed28c, FUN_0055e024, FUN_0057853c, FUN_0088d04c, FUN_0088e474
-// callees (0): (none)
-// ====================================================================== //
+// --- glHint  @004afbdc  body=6  c=6/0 ---
+//   callers: FUN_004d13d4, FUN_004ed28c, FUN_0055e024, FUN_0057853c, FUN_0088d04c, FUN_0088e474
 
 
 void glHint(void)
@@ -14501,14 +10721,7 @@ void glHint(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afd1c
-// name:      glInterleavedArrays
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- glInterleavedArrays  @004afd1c  body=6  c=0/0 ---
 
 
 void glInterleavedArrays(void)
@@ -14521,14 +10734,8 @@ void glInterleavedArrays(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afbe4
-// name:      glIsEnabled
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_008564a0
-// callees (0): (none)
-// ====================================================================== //
+// --- glIsEnabled  @004afbe4  body=6  c=1/0 ---
+//   callers: FUN_008564a0
 
 
 void glIsEnabled(void)
@@ -14541,14 +10748,8 @@ void glIsEnabled(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afd24
-// name:      glLightModelfv
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_004d13d4, FUN_0055f5b0
-// callees (0): (none)
-// ====================================================================== //
+// --- glLightModelfv  @004afd24  body=6  c=2/0 ---
+//   callers: FUN_004d13d4, FUN_0055f5b0
 
 
 void glLightModelfv(void)
@@ -14561,14 +10762,8 @@ void glLightModelfv(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afd2c
-// name:      glLightModeli
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_004d13d4
-// callees (0): (none)
-// ====================================================================== //
+// --- glLightModeli  @004afd2c  body=6  c=1/0 ---
+//   callers: FUN_004d13d4
 
 
 void glLightModeli(void)
@@ -14581,14 +10776,8 @@ void glLightModeli(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afd34
-// name:      glLightf
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_004d08bc
-// callees (0): (none)
-// ====================================================================== //
+// --- glLightf  @004afd34  body=6  c=1/0 ---
+//   callers: FUN_004d08bc
 
 
 void glLightf(void)
@@ -14601,14 +10790,8 @@ void glLightf(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afd3c
-// name:      glLightfv
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_004d08bc
-// callees (0): (none)
-// ====================================================================== //
+// --- glLightfv  @004afd3c  body=6  c=1/0 ---
+//   callers: FUN_004d08bc
 
 
 void glLightfv(void)
@@ -14621,14 +10804,8 @@ void glLightfv(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afd44
-// name:      glLineStipple
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_0088fbe8, FUN_0088fc08
-// callees (0): (none)
-// ====================================================================== //
+// --- glLineStipple  @004afd44  body=6  c=2/0 ---
+//   callers: FUN_0088fbe8, FUN_0088fc08
 
 
 void glLineStipple(void)
@@ -14641,14 +10818,8 @@ void glLineStipple(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afbec
-// name:      glLineWidth
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0088fbc0
-// callees (0): (none)
-// ====================================================================== //
+// --- glLineWidth  @004afbec  body=6  c=1/0 ---
+//   callers: FUN_0088fbc0
 
 
 void glLineWidth(void)
@@ -14661,14 +10832,8 @@ void glLineWidth(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afd4c
-// name:      glLoadIdentity
-// signature: (none)
-// body_size: 6
-// callers (23): FUN_004ce23c, FUN_004cec00, FUN_004d200c, FUN_004ecb24, FUN_004ed028, FUN_004ee480, FUN_005116d8, FUN_0055f5b0, ... +15 more
-// callees (0): (none)
-// ====================================================================== //
+// --- glLoadIdentity  @004afd4c  body=6  c=23/0 ---
+//   callers: FUN_004ce23c, FUN_004cec00, FUN_004d200c, FUN_004ecb24, ... +19 more
 
 
 void glLoadIdentity(void)
@@ -14681,14 +10846,8 @@ void glLoadIdentity(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afd54
-// name:      glLoadMatrixf
-// signature: (none)
-// body_size: 6
-// callers (24): FUN_004ce23c, FUN_004cec00, FUN_004ec794, FUN_004ecbd8, FUN_004ee480, FUN_005116d8, FUN_005811ec, FUN_00582914, ... +16 more
-// callees (0): (none)
-// ====================================================================== //
+// --- glLoadMatrixf  @004afd54  body=6  c=24/0 ---
+//   callers: FUN_004ce23c, FUN_004cec00, FUN_004ec794, FUN_004ecbd8, ... +20 more
 
 
 void glLoadMatrixf(void)
@@ -14701,14 +10860,8 @@ void glLoadMatrixf(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afbf4
-// name:      glLogicOp
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0088fd14
-// callees (0): (none)
-// ====================================================================== //
+// --- glLogicOp  @004afbf4  body=6  c=1/0 ---
+//   callers: FUN_0088fd14
 
 
 void glLogicOp(void)
@@ -14721,14 +10874,7 @@ void glLogicOp(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afd5c
-// name:      glMap1f
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- glMap1f  @004afd5c  body=6  c=0/0 ---
 
 
 void glMap1f(void)
@@ -14741,14 +10887,8 @@ void glMap1f(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afd64
-// name:      glMaterialfv
-// signature: (none)
-// body_size: 6
-// callers (8): FUN_0088f3e8, FUN_0088f4ec, FUN_0088f5c0, FUN_0088f608, FUN_0088f650, FUN_0088f698, FUN_0088f6e0, FUN_0088f7bc
-// callees (0): (none)
-// ====================================================================== //
+// --- glMaterialfv  @004afd64  body=6  c=8/0 ---
+//   callers: FUN_0088f3e8, FUN_0088f4ec, FUN_0088f5c0, FUN_0088f608, FUN_0088f650, FUN_0088f698, FUN_0088f6e0, FUN_0088f7bc
 
 
 void glMaterialfv(void)
@@ -14761,14 +10901,8 @@ void glMaterialfv(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afd6c
-// name:      glMateriali
-// signature: (none)
-// body_size: 6
-// callers (4): FUN_0088f3e8, FUN_0088f4ec, FUN_0088f720, FUN_0088f7bc
-// callees (0): (none)
-// ====================================================================== //
+// --- glMateriali  @004afd6c  body=6  c=4/0 ---
+//   callers: FUN_0088f3e8, FUN_0088f4ec, FUN_0088f720, FUN_0088f7bc
 
 
 void glMateriali(void)
@@ -14781,14 +10915,8 @@ void glMateriali(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afd74
-// name:      glMatrixMode
-// signature: (none)
-// body_size: 6
-// callers (43): FUN_004ce23c, FUN_004d200c, FUN_004ec794, FUN_004ecb24, FUN_004ecbd8, FUN_004ed028, FUN_004ee480, FUN_004ee52c, ... +35 more
-// callees (0): (none)
-// ====================================================================== //
+// --- glMatrixMode  @004afd74  body=6  c=43/0 ---
+//   callers: FUN_004ce23c, FUN_004d200c, FUN_004ec794, FUN_004ecb24, ... +39 more
 
 
 void glMatrixMode(void)
@@ -14801,14 +10929,8 @@ void glMatrixMode(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afd7c
-// name:      glMultMatrixf
-// signature: (none)
-// body_size: 6
-// callers (28): FUN_004cbd38, FUN_004cd334, FUN_004cd798, FUN_004cdd9c, FUN_004ce23c, FUN_004cec00, FUN_004cf1bc, FUN_004d08bc, ... +20 more
-// callees (0): (none)
-// ====================================================================== //
+// --- glMultMatrixf  @004afd7c  body=6  c=28/0 ---
+//   callers: FUN_004cbd38, FUN_004cd334, FUN_004cd798, FUN_004cdd9c, ... +24 more
 
 
 void glMultMatrixf(void)
@@ -14821,14 +10943,8 @@ void glMultMatrixf(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afd84
-// name:      glNewList
-// signature: (none)
-// body_size: 6
-// callers (19): FUN_004c98b8, FUN_004fd314, FUN_004fe168, FUN_00501420, FUN_005022ec, FUN_005034d8, FUN_00504308, FUN_00552748, ... +11 more
-// callees (0): (none)
-// ====================================================================== //
+// --- glNewList  @004afd84  body=6  c=19/0 ---
+//   callers: FUN_004c98b8, FUN_004fd314, FUN_004fe168, FUN_00501420, ... +15 more
 
 
 void glNewList(void)
@@ -14841,14 +10957,8 @@ void glNewList(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afd8c
-// name:      glNormal3f
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00878740
-// callees (0): (none)
-// ====================================================================== //
+// --- glNormal3f  @004afd8c  body=6  c=1/0 ---
+//   callers: FUN_00878740
 
 
 void glNormal3f(void)
@@ -14861,14 +10971,8 @@ void glNormal3f(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afd94
-// name:      glNormal3fv
-// signature: (none)
-// body_size: 6
-// callers (33): FUN_004fc528, FUN_004fcab0, FUN_004fd314, FUN_004fe168, FUN_004ff680, FUN_004ffc78, FUN_0050057c, FUN_00500b58, ... +25 more
-// callees (0): (none)
-// ====================================================================== //
+// --- glNormal3fv  @004afd94  body=6  c=33/0 ---
+//   callers: FUN_004fc528, FUN_004fcab0, FUN_004fd314, FUN_004fe168, ... +29 more
 
 
 void glNormal3fv(void)
@@ -14881,14 +10985,8 @@ void glNormal3fv(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afd9c
-// name:      glNormalPointer
-// signature: (none)
-// body_size: 6
-// callers (15): FUN_004fa3e4, FUN_004fc528, FUN_004fcab0, FUN_004fd314, FUN_004fe168, FUN_004ff680, FUN_004ffc78, FUN_0050057c, ... +7 more
-// callees (0): (none)
-// ====================================================================== //
+// --- glNormalPointer  @004afd9c  body=6  c=15/0 ---
+//   callers: FUN_004fa3e4, FUN_004fc528, FUN_004fcab0, FUN_004fd314, ... +11 more
 
 
 void glNormalPointer(void)
@@ -14901,14 +10999,8 @@ void glNormalPointer(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afda4
-// name:      glOrtho
-// signature: (none)
-// body_size: 6
-// callers (6): FUN_004cd334, FUN_004cd798, FUN_004cdd9c, FUN_0055f5b0, FUN_005922d4, FUN_0081d88c
-// callees (0): (none)
-// ====================================================================== //
+// --- glOrtho  @004afda4  body=6  c=6/0 ---
+//   callers: FUN_004cd334, FUN_004cd798, FUN_004cdd9c, FUN_0055f5b0, FUN_005922d4, FUN_0081d88c
 
 
 void glOrtho(void)
@@ -14921,14 +11013,8 @@ void glOrtho(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afbfc
-// name:      glPixelStorei
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0088d04c
-// callees (0): (none)
-// ====================================================================== //
+// --- glPixelStorei  @004afbfc  body=6  c=1/0 ---
+//   callers: FUN_0088d04c
 
 
 void glPixelStorei(void)
@@ -14941,14 +11027,8 @@ void glPixelStorei(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afdac
-// name:      glPixelTransferf
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0055f5b0
-// callees (0): (none)
-// ====================================================================== //
+// --- glPixelTransferf  @004afdac  body=6  c=1/0 ---
+//   callers: FUN_0055f5b0
 
 
 void glPixelTransferf(void)
@@ -14961,14 +11041,8 @@ void glPixelTransferf(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afc04
-// name:      glPointSize
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0088fcec
-// callees (0): (none)
-// ====================================================================== //
+// --- glPointSize  @004afc04  body=6  c=1/0 ---
+//   callers: FUN_0088fcec
 
 
 void glPointSize(void)
@@ -14981,14 +11055,8 @@ void glPointSize(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afc0c
-// name:      glPolygonMode
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_0088f35c, FUN_0088f3c4
-// callees (0): (none)
-// ====================================================================== //
+// --- glPolygonMode  @004afc0c  body=6  c=2/0 ---
+//   callers: FUN_0088f35c, FUN_0088f3c4
 
 
 void glPolygonMode(void)
@@ -15001,14 +11069,8 @@ void glPolygonMode(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afc14
-// name:      glPolygonOffset
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0088fc48
-// callees (0): (none)
-// ====================================================================== //
+// --- glPolygonOffset  @004afc14  body=6  c=1/0 ---
+//   callers: FUN_0088fc48
 
 
 void glPolygonOffset(void)
@@ -15021,14 +11083,8 @@ void glPolygonOffset(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afdb4
-// name:      glPopAttrib
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0088ef88
-// callees (0): (none)
-// ====================================================================== //
+// --- glPopAttrib  @004afdb4  body=6  c=1/0 ---
+//   callers: FUN_0088ef88
 
 
 void glPopAttrib(void)
@@ -15041,14 +11097,8 @@ void glPopAttrib(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afdbc
-// name:      glPopMatrix
-// signature: (none)
-// body_size: 6
-// callers (43): FUN_004cbd38, FUN_004ce23c, FUN_004d08bc, FUN_004ee52c, FUN_0051111c, FUN_005116d8, FUN_0053f830, FUN_00541270, ... +35 more
-// callees (0): (none)
-// ====================================================================== //
+// --- glPopMatrix  @004afdbc  body=6  c=43/0 ---
+//   callers: FUN_004cbd38, FUN_004ce23c, FUN_004d08bc, FUN_004ee52c, ... +39 more
 
 
 void glPopMatrix(void)
@@ -15061,14 +11111,8 @@ void glPopMatrix(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afdc4
-// name:      glPushAttrib
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0088ef80
-// callees (0): (none)
-// ====================================================================== //
+// --- glPushAttrib  @004afdc4  body=6  c=1/0 ---
+//   callers: FUN_0088ef80
 
 
 void glPushAttrib(void)
@@ -15081,14 +11125,8 @@ void glPushAttrib(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afdcc
-// name:      glPushMatrix
-// signature: (none)
-// body_size: 6
-// callers (46): FUN_004cbd38, FUN_004ce23c, FUN_004cec00, FUN_004d08bc, FUN_004ee480, FUN_0051111c, FUN_005116d8, FUN_0053f830, ... +38 more
-// callees (0): (none)
-// ====================================================================== //
+// --- glPushMatrix  @004afdcc  body=6  c=46/0 ---
+//   callers: FUN_004cbd38, FUN_004ce23c, FUN_004cec00, FUN_004d08bc, ... +42 more
 
 
 void glPushMatrix(void)
@@ -15101,14 +11139,8 @@ void glPushMatrix(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afdd4
-// name:      glRasterPos2f
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0053f830
-// callees (0): (none)
-// ====================================================================== //
+// --- glRasterPos2f  @004afdd4  body=6  c=1/0 ---
+//   callers: FUN_0053f830
 
 
 void glRasterPos2f(void)
@@ -15121,14 +11153,8 @@ void glRasterPos2f(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afc1c
-// name:      glReadBuffer
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_004c15b0
-// callees (0): (none)
-// ====================================================================== //
+// --- glReadBuffer  @004afc1c  body=6  c=1/0 ---
+//   callers: FUN_004c15b0
 
 
 void glReadBuffer(void)
@@ -15141,14 +11167,8 @@ void glReadBuffer(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afc24
-// name:      glReadPixels
-// signature: (none)
-// body_size: 6
-// callers (5): FUN_004c2b68, FUN_004d1608, FUN_005811ec, FUN_00581c48, FUN_00582914
-// callees (0): (none)
-// ====================================================================== //
+// --- glReadPixels  @004afc24  body=6  c=5/0 ---
+//   callers: FUN_004c2b68, FUN_004d1608, FUN_005811ec, FUN_00581c48, FUN_00582914
 
 
 void glReadPixels(void)
@@ -15161,14 +11181,7 @@ void glReadPixels(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afddc
-// name:      glRotated
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- glRotated  @004afddc  body=6  c=0/0 ---
 
 
 void glRotated(void)
@@ -15181,14 +11194,8 @@ void glRotated(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afde4
-// name:      glRotatef
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_0053f830, FUN_005a5aa0
-// callees (0): (none)
-// ====================================================================== //
+// --- glRotatef  @004afde4  body=6  c=2/0 ---
+//   callers: FUN_0053f830, FUN_005a5aa0
 
 
 void glRotatef(void)
@@ -15201,14 +11208,8 @@ void glRotatef(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afdec
-// name:      glScalef
-// signature: (none)
-// body_size: 6
-// callers (13): FUN_004cec00, FUN_005116d8, FUN_0053f830, FUN_005a5aa0, FUN_005d1fa4, FUN_005d2234, FUN_005db3fc, FUN_00774cec, ... +5 more
-// callees (0): (none)
-// ====================================================================== //
+// --- glScalef  @004afdec  body=6  c=13/0 ---
+//   callers: FUN_004cec00, FUN_005116d8, FUN_0053f830, FUN_005a5aa0, ... +9 more
 
 
 void glScalef(void)
@@ -15221,14 +11222,8 @@ void glScalef(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afc2c
-// name:      glScissor
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0088fcb0
-// callees (0): (none)
-// ====================================================================== //
+// --- glScissor  @004afc2c  body=6  c=1/0 ---
+//   callers: FUN_0088fcb0
 
 
 void glScissor(void)
@@ -15241,14 +11236,8 @@ void glScissor(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afdf4
-// name:      glShadeModel
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_004d13d4
-// callees (0): (none)
-// ====================================================================== //
+// --- glShadeModel  @004afdf4  body=6  c=1/0 ---
+//   callers: FUN_004d13d4
 
 
 void glShadeModel(void)
@@ -15261,14 +11250,8 @@ void glShadeModel(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afdfc
-// name:      glTexCoord2f
-// signature: (none)
-// body_size: 6
-// callers (14): FUN_004be4e8, FUN_0053d3b8, FUN_0055cbd0, FUN_00582700, FUN_005827f0, FUN_00582914, FUN_005832b0, FUN_005833a0, ... +6 more
-// callees (0): (none)
-// ====================================================================== //
+// --- glTexCoord2f  @004afdfc  body=6  c=14/0 ---
+//   callers: FUN_004be4e8, FUN_0053d3b8, FUN_0055cbd0, FUN_00582700, ... +10 more
 
 
 void glTexCoord2f(void)
@@ -15281,14 +11264,8 @@ void glTexCoord2f(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afe04
-// name:      glTexCoord2fv
-// signature: (none)
-// body_size: 6
-// callers (5): FUN_0053d3b8, FUN_00558d90, FUN_0087aa58, FUN_0088d3c8, FUN_0088d440
-// callees (0): (none)
-// ====================================================================== //
+// --- glTexCoord2fv  @004afe04  body=6  c=5/0 ---
+//   callers: FUN_0053d3b8, FUN_00558d90, FUN_0087aa58, FUN_0088d3c8, FUN_0088d440
 
 
 void glTexCoord2fv(void)
@@ -15301,14 +11278,7 @@ void glTexCoord2fv(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afe0c
-// name:      glTexCoord3f
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- glTexCoord3f  @004afe0c  body=6  c=0/0 ---
 
 
 void glTexCoord3f(void)
@@ -15321,14 +11291,8 @@ void glTexCoord3f(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afe14
-// name:      glTexCoord3fv
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_004be560
-// callees (0): (none)
-// ====================================================================== //
+// --- glTexCoord3fv  @004afe14  body=6  c=1/0 ---
+//   callers: FUN_004be560
 
 
 void glTexCoord3fv(void)
@@ -15341,14 +11305,7 @@ void glTexCoord3fv(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afe1c
-// name:      glTexCoord4f
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- glTexCoord4f  @004afe1c  body=6  c=0/0 ---
 
 
 void glTexCoord4f(void)
@@ -15361,14 +11318,7 @@ void glTexCoord4f(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afe24
-// name:      glTexCoord4fv
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- glTexCoord4fv  @004afe24  body=6  c=0/0 ---
 
 
 void glTexCoord4fv(void)
@@ -15381,14 +11331,8 @@ void glTexCoord4fv(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afe2c
-// name:      glTexCoordPointer
-// signature: (none)
-// body_size: 6
-// callers (13): FUN_004be198, FUN_004be458, FUN_004be754, FUN_004fa3e4, FUN_004fcab0, FUN_004fd314, FUN_004fe168, FUN_004ffc78, ... +5 more
-// callees (0): (none)
-// ====================================================================== //
+// --- glTexCoordPointer  @004afe2c  body=6  c=13/0 ---
+//   callers: FUN_004be198, FUN_004be458, FUN_004be754, FUN_004fa3e4, ... +9 more
 
 
 void glTexCoordPointer(void)
@@ -15401,14 +11345,8 @@ void glTexCoordPointer(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afe34
-// name:      glTexEnvf
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00544be8
-// callees (0): (none)
-// ====================================================================== //
+// --- glTexEnvf  @004afe34  body=6  c=1/0 ---
+//   callers: FUN_00544be8
 
 
 void glTexEnvf(void)
@@ -15421,14 +11359,8 @@ void glTexEnvf(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afe3c
-// name:      glTexEnvfv
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_004ec794, FUN_004ecbd8
-// callees (0): (none)
-// ====================================================================== //
+// --- glTexEnvfv  @004afe3c  body=6  c=2/0 ---
+//   callers: FUN_004ec794, FUN_004ecbd8
 
 
 void glTexEnvfv(void)
@@ -15441,14 +11373,8 @@ void glTexEnvfv(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afe44
-// name:      glTexEnvi
-// signature: (none)
-// body_size: 6
-// callers (6): FUN_004ec794, FUN_004ecbd8, FUN_00506204, FUN_00545148, FUN_0055d070, FUN_0081c04c
-// callees (0): (none)
-// ====================================================================== //
+// --- glTexEnvi  @004afe44  body=6  c=6/0 ---
+//   callers: FUN_004ec794, FUN_004ecbd8, FUN_00506204, FUN_00545148, FUN_0055d070, FUN_0081c04c
 
 
 void glTexEnvi(void)
@@ -15461,14 +11387,8 @@ void glTexEnvi(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afe4c
-// name:      glTexGenf
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_004bdfc8
-// callees (0): (none)
-// ====================================================================== //
+// --- glTexGenf  @004afe4c  body=6  c=1/0 ---
+//   callers: FUN_004bdfc8
 
 
 void glTexGenf(void)
@@ -15481,14 +11401,8 @@ void glTexGenf(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afe54
-// name:      glTexGenfv
-// signature: (none)
-// body_size: 6
-// callers (3): FUN_004be364, FUN_004ec3f0, FUN_0081e7ec
-// callees (0): (none)
-// ====================================================================== //
+// --- glTexGenfv  @004afe54  body=6  c=3/0 ---
+//   callers: FUN_004be364, FUN_004ec3f0, FUN_0081e7ec
 
 
 void glTexGenfv(void)
@@ -15501,14 +11415,8 @@ void glTexGenfv(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afe5c
-// name:      glTexGeni
-// signature: (none)
-// body_size: 6
-// callers (5): FUN_004be068, FUN_004be398, FUN_004ec3f0, FUN_0081c04c, FUN_0081e7ec
-// callees (0): (none)
-// ====================================================================== //
+// --- glTexGeni  @004afe5c  body=6  c=5/0 ---
+//   callers: FUN_004be068, FUN_004be398, FUN_004ec3f0, FUN_0081c04c, FUN_0081e7ec
 
 
 void glTexGeni(void)
@@ -15521,14 +11429,8 @@ void glTexGeni(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afe64
-// name:      glTexGeniv
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_004be0b8, FUN_004be3cc
-// callees (0): (none)
-// ====================================================================== //
+// --- glTexGeniv  @004afe64  body=6  c=2/0 ---
+//   callers: FUN_004be0b8, FUN_004be3cc
 
 
 void glTexGeniv(void)
@@ -15541,14 +11443,8 @@ void glTexGeniv(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afc34
-// name:      glTexImage2D
-// signature: (none)
-// body_size: 6
-// callers (18): FUN_004c29a4, FUN_004d02b4, FUN_004d1608, FUN_0055e240, FUN_00581c48, FUN_005d2ad4, FUN_005d2b9c, FUN_005d2c68, ... +10 more
-// callees (0): (none)
-// ====================================================================== //
+// --- glTexImage2D  @004afc34  body=6  c=18/0 ---
+//   callers: FUN_004c29a4, FUN_004d02b4, FUN_004d1608, FUN_0055e240, ... +14 more
 
 
 void glTexImage2D(void)
@@ -15561,14 +11457,8 @@ void glTexImage2D(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afc3c
-// name:      glTexParameterf
-// signature: (none)
-// body_size: 6
-// callers (4): FUN_004eb910, FUN_0081c04c, FUN_0081e7ec, FUN_00826df0
-// callees (0): (none)
-// ====================================================================== //
+// --- glTexParameterf  @004afc3c  body=6  c=4/0 ---
+//   callers: FUN_004eb910, FUN_0081c04c, FUN_0081e7ec, FUN_00826df0
 
 
 void glTexParameterf(void)
@@ -15581,14 +11471,8 @@ void glTexParameterf(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afc44
-// name:      glTexParameterfv
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0081c04c
-// callees (0): (none)
-// ====================================================================== //
+// --- glTexParameterfv  @004afc44  body=6  c=1/0 ---
+//   callers: FUN_0081c04c
 
 
 void glTexParameterfv(void)
@@ -15601,14 +11485,8 @@ void glTexParameterfv(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afc4c
-// name:      glTexParameteri
-// signature: (none)
-// body_size: 6
-// callers (14): FUN_004c29a4, FUN_004d1608, FUN_004eb910, FUN_0055d070, FUN_0055e240, FUN_00581c48, FUN_005d2ad4, FUN_005d2b9c, ... +6 more
-// callees (0): (none)
-// ====================================================================== //
+// --- glTexParameteri  @004afc4c  body=6  c=14/0 ---
+//   callers: FUN_004c29a4, FUN_004d1608, FUN_004eb910, FUN_0055d070, ... +10 more
 
 
 void glTexParameteri(void)
@@ -15621,14 +11499,8 @@ void glTexParameteri(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afc54
-// name:      glTexSubImage2D
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0082f5cc
-// callees (0): (none)
-// ====================================================================== //
+// --- glTexSubImage2D  @004afc54  body=6  c=1/0 ---
+//   callers: FUN_0082f5cc
 
 
 void glTexSubImage2D(void)
@@ -15641,14 +11513,7 @@ void glTexSubImage2D(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afe6c
-// name:      glTranslated
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- glTranslated  @004afe6c  body=6  c=0/0 ---
 
 
 void glTranslated(void)
@@ -15661,14 +11526,8 @@ void glTranslated(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afe74
-// name:      glTranslatef
-// signature: (none)
-// body_size: 6
-// callers (18): FUN_004cec00, FUN_005116d8, FUN_0053f830, FUN_00541270, FUN_00541310, FUN_0055f5b0, FUN_005811ec, FUN_00581c48, ... +10 more
-// callees (0): (none)
-// ====================================================================== //
+// --- glTranslatef  @004afe74  body=6  c=18/0 ---
+//   callers: FUN_004cec00, FUN_005116d8, FUN_0053f830, FUN_00541270, ... +14 more
 
 
 void glTranslatef(void)
@@ -15681,14 +11540,8 @@ void glTranslatef(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afe7c
-// name:      glVertex2f
-// signature: (none)
-// body_size: 6
-// callers (18): FUN_0053d3b8, FUN_00580c40, FUN_00580d18, FUN_00580e18, FUN_00581080, FUN_005811ec, FUN_00581c48, FUN_005a5aa0, ... +10 more
-// callees (0): (none)
-// ====================================================================== //
+// --- glVertex2f  @004afe7c  body=6  c=18/0 ---
+//   callers: FUN_0053d3b8, FUN_00580c40, FUN_00580d18, FUN_00580e18, ... +14 more
 
 
 void glVertex2f(void)
@@ -15701,14 +11554,8 @@ void glVertex2f(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afe84
-// name:      glVertex2fv
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_005116d8
-// callees (0): (none)
-// ====================================================================== //
+// --- glVertex2fv  @004afe84  body=6  c=1/0 ---
+//   callers: FUN_005116d8
 
 
 void glVertex2fv(void)
@@ -15721,14 +11568,8 @@ void glVertex2fv(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afe94
-// name:      glVertex3f
-// signature: (none)
-// body_size: 6
-// callers (22): FUN_004c94a8, FUN_005811ec, FUN_00582700, FUN_005827f0, FUN_00582914, FUN_005832b0, FUN_005833a0, FUN_0058c2dc, ... +14 more
-// callees (0): (none)
-// ====================================================================== //
+// --- glVertex3f  @004afe94  body=6  c=22/0 ---
+//   callers: FUN_004c94a8, FUN_005811ec, FUN_00582700, FUN_005827f0, ... +18 more
 
 
 void glVertex3f(void)
@@ -15741,14 +11582,8 @@ void glVertex3f(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afe9c
-// name:      glVertex3fv
-// signature: (none)
-// body_size: 6
-// callers (35): FUN_004fc528, FUN_004fcab0, FUN_004fd314, FUN_004fe168, FUN_004ff680, FUN_004ffc78, FUN_0050057c, FUN_00500b58, ... +27 more
-// callees (0): (none)
-// ====================================================================== //
+// --- glVertex3fv  @004afe9c  body=6  c=35/0 ---
+//   callers: FUN_004fc528, FUN_004fcab0, FUN_004fd314, FUN_004fe168, ... +31 more
 
 
 void glVertex3fv(void)
@@ -15761,14 +11596,8 @@ void glVertex3fv(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afea4
-// name:      glVertex4f
-// signature: (none)
-// body_size: 6
-// callers (5): FUN_00542170, FUN_0081831c, FUN_00818428, FUN_00818920, FUN_00819e58
-// callees (0): (none)
-// ====================================================================== //
+// --- glVertex4f  @004afea4  body=6  c=5/0 ---
+//   callers: FUN_00542170, FUN_0081831c, FUN_00818428, FUN_00818920, FUN_00819e58
 
 
 void glVertex4f(void)
@@ -15781,14 +11610,8 @@ void glVertex4f(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afeac
-// name:      glVertex4fv
-// signature: (none)
-// body_size: 6
-// callers (4): FUN_0053d3b8, FUN_0058c2dc, FUN_0058c610, FUN_0058c964
-// callees (0): (none)
-// ====================================================================== //
+// --- glVertex4fv  @004afeac  body=6  c=4/0 ---
+//   callers: FUN_0053d3b8, FUN_0058c2dc, FUN_0058c610, FUN_0058c964
 
 
 void glVertex4fv(void)
@@ -15801,14 +11624,8 @@ void glVertex4fv(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afeb4
-// name:      glVertexPointer
-// signature: (none)
-// body_size: 6
-// callers (17): FUN_004fa3e4, FUN_004fae10, FUN_004fc528, FUN_004fcab0, FUN_004fd314, FUN_004fe168, FUN_004ff680, FUN_004ffc78, ... +9 more
-// callees (0): (none)
-// ====================================================================== //
+// --- glVertexPointer  @004afeb4  body=6  c=17/0 ---
+//   callers: FUN_004fa3e4, FUN_004fae10, FUN_004fc528, FUN_004fcab0, ... +13 more
 
 
 void glVertexPointer(void)
@@ -15821,14 +11638,8 @@ void glVertexPointer(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afc5c
-// name:      glViewport
-// signature: (none)
-// body_size: 6
-// callers (13): FUN_004ce23c, FUN_004d02b4, FUN_004d10c8, FUN_004d1310, FUN_004d224c, FUN_0055f5b0, FUN_005d1c60, FUN_005d1df0, ... +5 more
-// callees (0): (none)
-// ====================================================================== //
+// --- glViewport  @004afc5c  body=6  c=13/0 ---
+//   callers: FUN_004ce23c, FUN_004d02b4, FUN_004d10c8, FUN_004d1310, ... +9 more
 
 
 void glViewport(void)
@@ -15841,14 +11652,7 @@ void glViewport(void)
 }
 
 
-// ====================================================================== //
-// addr:      004aff1c
-// name:      gluBeginCurve
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- gluBeginCurve  @004aff1c  body=6  c=0/0 ---
 
 
 void gluBeginCurve(void)
@@ -15861,14 +11665,8 @@ void gluBeginCurve(void)
 }
 
 
-// ====================================================================== //
-// addr:      004aff04
-// name:      gluBuild2DMipmaps
-// signature: (none)
-// body_size: 6
-// callers (3): FUN_004c29a4, FUN_004d1608, FUN_0055e240
-// callees (0): (none)
-// ====================================================================== //
+// --- gluBuild2DMipmaps  @004aff04  body=6  c=3/0 ---
+//   callers: FUN_004c29a4, FUN_004d1608, FUN_0055e240
 
 
 void gluBuild2DMipmaps(void)
@@ -15881,14 +11679,7 @@ void gluBuild2DMipmaps(void)
 }
 
 
-// ====================================================================== //
-// addr:      004aff14
-// name:      gluDeleteNurbsRenderer
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- gluDeleteNurbsRenderer  @004aff14  body=6  c=0/0 ---
 
 
 void gluDeleteNurbsRenderer(void)
@@ -15901,14 +11692,7 @@ void gluDeleteNurbsRenderer(void)
 }
 
 
-// ====================================================================== //
-// addr:      004aff24
-// name:      gluEndCurve
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- gluEndCurve  @004aff24  body=6  c=0/0 ---
 
 
 void gluEndCurve(void)
@@ -15921,14 +11705,8 @@ void gluEndCurve(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afebc
-// name:      gluErrorString
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_004b0304
-// callees (0): (none)
-// ====================================================================== //
+// --- gluErrorString  @004afebc  body=6  c=1/0 ---
+//   callers: FUN_004b0304
 
 
 void gluErrorString(void)
@@ -15941,14 +11719,8 @@ void gluErrorString(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afec4
-// name:      gluGetString
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_004baab8
-// callees (0): (none)
-// ====================================================================== //
+// --- gluGetString  @004afec4  body=6  c=1/0 ---
+//   callers: FUN_004baab8
 
 
 void gluGetString(void)
@@ -15961,14 +11733,8 @@ void gluGetString(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afee4
-// name:      gluLookAt
-// signature: (none)
-// body_size: 6
-// callers (3): FUN_004cdbdc, FUN_0055f5b0, FUN_0081d88c
-// callees (0): (none)
-// ====================================================================== //
+// --- gluLookAt  @004afee4  body=6  c=3/0 ---
+//   callers: FUN_004cdbdc, FUN_0055f5b0, FUN_0081d88c
 
 
 void gluLookAt(void)
@@ -15981,14 +11747,7 @@ void gluLookAt(void)
 }
 
 
-// ====================================================================== //
-// addr:      004aff0c
-// name:      gluNewNurbsRenderer
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- gluNewNurbsRenderer  @004aff0c  body=6  c=0/0 ---
 
 
 void gluNewNurbsRenderer(void)
@@ -16001,14 +11760,7 @@ void gluNewNurbsRenderer(void)
 }
 
 
-// ====================================================================== //
-// addr:      004aff2c
-// name:      gluNurbsCurve
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- gluNurbsCurve  @004aff2c  body=6  c=0/0 ---
 
 
 void gluNurbsCurve(void)
@@ -16021,14 +11773,7 @@ void gluNurbsCurve(void)
 }
 
 
-// ====================================================================== //
-// addr:      004aff34
-// name:      gluNurbsProperty
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- gluNurbsProperty  @004aff34  body=6  c=0/0 ---
 
 
 void gluNurbsProperty(void)
@@ -16041,14 +11786,8 @@ void gluNurbsProperty(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afecc
-// name:      gluOrtho2D
-// signature: (none)
-// body_size: 6
-// callers (5): FUN_004cd334, FUN_004cd798, FUN_004cdd9c, FUN_00581c48, FUN_005922d4
-// callees (0): (none)
-// ====================================================================== //
+// --- gluOrtho2D  @004afecc  body=6  c=5/0 ---
+//   callers: FUN_004cd334, FUN_004cd798, FUN_004cdd9c, FUN_00581c48, FUN_005922d4
 
 
 void gluOrtho2D(void)
@@ -16061,14 +11800,8 @@ void gluOrtho2D(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afedc
-// name:      gluPickMatrix
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_004d200c
-// callees (0): (none)
-// ====================================================================== //
+// --- gluPickMatrix  @004afedc  body=6  c=1/0 ---
+//   callers: FUN_004d200c
 
 
 void gluPickMatrix(void)
@@ -16081,14 +11814,8 @@ void gluPickMatrix(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afeec
-// name:      gluProject
-// signature: (none)
-// body_size: 6
-// callers (3): FUN_004d1ddc, FUN_005811ec, FUN_00582914
-// callees (0): (none)
-// ====================================================================== //
+// --- gluProject  @004afeec  body=6  c=3/0 ---
+//   callers: FUN_004d1ddc, FUN_005811ec, FUN_00582914
 
 
 void gluProject(void)
@@ -16101,14 +11828,8 @@ void gluProject(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afefc
-// name:      gluScaleImage
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_004c29a4
-// callees (0): (none)
-// ====================================================================== //
+// --- gluScaleImage  @004afefc  body=6  c=1/0 ---
+//   callers: FUN_004c29a4
 
 
 void gluScaleImage(void)
@@ -16121,14 +11842,8 @@ void gluScaleImage(void)
 }
 
 
-// ====================================================================== //
-// addr:      004afef4
-// name:      gluUnProject
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_004d1aa0
-// callees (0): (none)
-// ====================================================================== //
+// --- gluUnProject  @004afef4  body=6  c=1/0 ---
+//   callers: FUN_004d1aa0
 
 
 void gluUnProject(void)
@@ -16141,14 +11856,8 @@ void gluUnProject(void)
 }
 
 
-// ====================================================================== //
-// addr:      005a2f80
-// name:      htons
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_005ab07c, FUN_005ab7cc
-// callees (0): (none)
-// ====================================================================== //
+// --- htons  @005a2f80  body=6  c=2/0 ---
+//   callers: FUN_005ab07c, FUN_005ab7cc
 
 
 u_short __stdcall htons(u_short hostshort)
@@ -16163,14 +11872,8 @@ u_short __stdcall htons(u_short hostshort)
 }
 
 
-// ====================================================================== //
-// addr:      005a2f88
-// name:      inet_addr
-// signature: (none)
-// body_size: 6
-// callers (3): FUN_005ab07c, FUN_005ab7cc, FUN_005b4cb0
-// callees (0): (none)
-// ====================================================================== //
+// --- inet_addr  @005a2f88  body=6  c=3/0 ---
+//   callers: FUN_005ab07c, FUN_005ab7cc, FUN_005b4cb0
 
 
 ulong __stdcall inet_addr(char *cp)
@@ -16185,14 +11888,8 @@ ulong __stdcall inet_addr(char *cp)
 }
 
 
-// ====================================================================== //
-// addr:      005a2f90
-// name:      inet_ntoa
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_005ab624, FUN_005b4cc4
-// callees (0): (none)
-// ====================================================================== //
+// --- inet_ntoa  @005a2f90  body=6  c=2/0 ---
+//   callers: FUN_005ab624, FUN_005b4cc4
 
 
 char * __stdcall inet_ntoa(in_addr in)
@@ -16207,14 +11904,8 @@ char * __stdcall inet_ntoa(in_addr in)
 }
 
 
-// ====================================================================== //
-// addr:      005a2f98
-// name:      ioctlsocket
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_005ab4c0, FUN_005abf38
-// callees (0): (none)
-// ====================================================================== //
+// --- ioctlsocket  @005a2f98  body=6  c=2/0 ---
+//   callers: FUN_005ab4c0, FUN_005abf38
 
 
 int __stdcall ioctlsocket(SOCKET s,long cmd,u_long *argp)
@@ -16229,14 +11920,8 @@ int __stdcall ioctlsocket(SOCKET s,long cmd,u_long *argp)
 }
 
 
-// ====================================================================== //
-// addr:      00408ef4
-// name:      keybd_event
-// signature: (none)
-// body_size: 6
-// callers (2): EditorExecuteShortCut, FUN_005f9b94
-// callees (0): (none)
-// ====================================================================== //
+// --- keybd_event  @00408ef4  body=6  c=2/0 ---
+//   callers: EditorExecuteShortCut, FUN_005f9b94
 
 
 void __stdcall keybd_event(BYTE bVk,BYTE bScan,DWORD dwFlags,ULONG_PTR dwExtraInfo)
@@ -16249,14 +11934,8 @@ void __stdcall keybd_event(BYTE bVk,BYTE bScan,DWORD dwFlags,ULONG_PTR dwExtraIn
 }
 
 
-// ====================================================================== //
-// addr:      005a2fa0
-// name:      listen
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_005ab51c
-// callees (0): (none)
-// ====================================================================== //
+// --- listen  @005a2fa0  body=6  c=1/0 ---
+//   callers: FUN_005ab51c
 
 
 int __stdcall listen(SOCKET s,int backlog)
@@ -16271,14 +11950,7 @@ int __stdcall listen(SOCKET s,int backlog)
 }
 
 
-// ====================================================================== //
-// addr:      00408484
-// name:      lstrcmpA
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- lstrcmpA  @00408484  body=6  c=0/0 ---
 
 
 int __stdcall lstrcmpA(LPCSTR lpString1,LPCSTR lpString2)
@@ -16293,14 +11965,7 @@ int __stdcall lstrcmpA(LPCSTR lpString1,LPCSTR lpString2)
 }
 
 
-// ====================================================================== //
-// addr:      0040848c
-// name:      lstrcpyA
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- lstrcpyA  @0040848c  body=6  c=0/0 ---
 
 
 LPSTR __stdcall lstrcpyA(LPSTR lpString1,LPCSTR lpString2)
@@ -16315,14 +11980,8 @@ LPSTR __stdcall lstrcpyA(LPSTR lpString1,LPCSTR lpString2)
 }
 
 
-// ====================================================================== //
-// addr:      004013d8
-// name:      lstrcpynA
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_00406fd8, FUN_004071b0
-// callees (0): (none)
-// ====================================================================== //
+// --- lstrcpynA  @004013d8  body=6  c=2/0 ---
+//   callers: FUN_00406fd8, FUN_004071b0
 
 
 LPSTR __stdcall lstrcpynA(LPSTR lpString1,LPCSTR lpString2,int iMaxLength)
@@ -16337,14 +11996,8 @@ LPSTR __stdcall lstrcpynA(LPSTR lpString1,LPCSTR lpString2,int iMaxLength)
 }
 
 
-// ====================================================================== //
-// addr:      004013e0
-// name:      lstrlenA
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_00406fd8, FUN_004071b0
-// callees (0): (none)
-// ====================================================================== //
+// --- lstrlenA  @004013e0  body=6  c=2/0 ---
+//   callers: FUN_00406fd8, FUN_004071b0
 
 
 int __stdcall lstrlenA(LPCSTR lpString)
@@ -16359,14 +12012,7 @@ int __stdcall lstrlenA(LPCSTR lpString)
 }
 
 
-// ====================================================================== //
-// addr:      00512960
-// name:      mmioStringToFOURCCA
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- mmioStringToFOURCCA  @00512960  body=6  c=0/0 ---
 
 
 FOURCC __stdcall mmioStringToFOURCCA(LPCSTR sz,UINT uFlags)
@@ -16381,14 +12027,8 @@ FOURCC __stdcall mmioStringToFOURCCA(LPCSTR sz,UINT uFlags)
 }
 
 
-// ====================================================================== //
-// addr:      00408efc
-// name:      mouse_event
-// signature: (none)
-// body_size: 6
-// callers (3): EditorMouseMove, EditorMousePress, GUIMouseMove
-// callees (0): (none)
-// ====================================================================== //
+// --- mouse_event  @00408efc  body=6  c=3/0 ---
+//   callers: EditorMouseMove, EditorMousePress, GUIMouseMove
 
 
 void __stdcall mouse_event(DWORD dwFlags,DWORD dx,DWORD dy,DWORD dwData,ULONG_PTR dwExtraInfo)
@@ -16401,14 +12041,8 @@ void __stdcall mouse_event(DWORD dwFlags,DWORD dx,DWORD dy,DWORD dwData,ULONG_PT
 }
 
 
-// ====================================================================== //
-// addr:      005a2fa8
-// name:      ntohs
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_005ab798
-// callees (0): (none)
-// ====================================================================== //
+// --- ntohs  @005a2fa8  body=6  c=1/0 ---
+//   callers: FUN_005ab798
 
 
 u_short __stdcall ntohs(u_short netshort)
@@ -16423,14 +12057,8 @@ u_short __stdcall ntohs(u_short netshort)
 }
 
 
-// ====================================================================== //
-// addr:      005a2fb0
-// name:      recv
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_005abf38
-// callees (0): (none)
-// ====================================================================== //
+// --- recv  @005a2fb0  body=6  c=1/0 ---
+//   callers: FUN_005abf38
 
 
 int __stdcall recv(SOCKET s,char *buf,int len,int flags)
@@ -16445,14 +12073,7 @@ int __stdcall recv(SOCKET s,char *buf,int len,int flags)
 }
 
 
-// ====================================================================== //
-// addr:      005a2fb8
-// name:      select
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- select  @005a2fb8  body=6  c=0/0 ---
 
 
 int __stdcall select(int nfds,fd_set *readfds,fd_set *writefds,fd_set *exceptfds,timeval *timeout)
@@ -16467,14 +12088,8 @@ int __stdcall select(int nfds,fd_set *readfds,fd_set *writefds,fd_set *exceptfds
 }
 
 
-// ====================================================================== //
-// addr:      005a2fc0
-// name:      send
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_005abc28, FUN_005abdb0
-// callees (0): (none)
-// ====================================================================== //
+// --- send  @005a2fc0  body=6  c=2/0 ---
+//   callers: FUN_005abc28, FUN_005abdb0
 
 
 int __stdcall send(SOCKET s,char *buf,int len,int flags)
@@ -16489,14 +12104,8 @@ int __stdcall send(SOCKET s,char *buf,int len,int flags)
 }
 
 
-// ====================================================================== //
-// addr:      005a2fc8
-// name:      setsockopt
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_005ac690, FUN_005ba0ac
-// callees (0): (none)
-// ====================================================================== //
+// --- setsockopt  @005a2fc8  body=6  c=2/0 ---
+//   callers: FUN_005ac690, FUN_005ba0ac
 
 
 int __stdcall setsockopt(SOCKET s,int level,int optname,char *optval,int optlen)
@@ -16511,14 +12120,8 @@ int __stdcall setsockopt(SOCKET s,int level,int optname,char *optval,int optlen)
 }
 
 
-// ====================================================================== //
-// addr:      005a2fd0
-// name:      socket
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_005ab864, FUN_005ab96c
-// callees (0): (none)
-// ====================================================================== //
+// --- socket  @005a2fd0  body=6  c=2/0 ---
+//   callers: FUN_005ab864, FUN_005ab96c
 
 
 SOCKET __stdcall socket(int af,int type,int protocol)
@@ -16533,14 +12136,9 @@ SOCKET __stdcall socket(int af,int type,int protocol)
 }
 
 
-// ====================================================================== //
-// addr:      004044b0
-// name:      thunk_FUN_00403064
-// signature: (none)
-// body_size: 7
-// callers (6): FUN_0041a80c, FUN_0041ac5c, FUN_0041ad0c, FUN_0041adb4, FUN_0041aeac, FUN_0041af84
-// callees (1): FUN_00403064
-// ====================================================================== //
+// --- thunk_FUN_00403064  @004044b0  body=7  c=6/1 ---
+//   callees: FUN_00403064
+//   callers: FUN_0041a80c, FUN_0041ac5c, FUN_0041ad0c, FUN_0041adb4, FUN_0041aeac, FUN_0041af84
 
 
 void thunk_FUN_00403064(void)
@@ -16551,14 +12149,7 @@ void thunk_FUN_00403064(void)
 }
 
 
-// ====================================================================== //
-// addr:      00422b84
-// name:      thunk_FUN_00403490
-// signature: (none)
-// body_size: 5
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- thunk_FUN_00403490  @00422b84  body=5  c=0/0 ---
 
 
 void thunk_FUN_00403490(void)
@@ -16572,14 +12163,7 @@ void thunk_FUN_00403490(void)
 }
 
 
-// ====================================================================== //
-// addr:      00422b84
-// name:      thunk_FUN_00403490
-// signature: (none)
-// body_size: 5
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- thunk_FUN_00403490  @00422b84  body=5  c=0/0 ---
 
 
 void thunk_FUN_00403490(void)
@@ -16593,14 +12177,8 @@ void thunk_FUN_00403490(void)
 }
 
 
-// ====================================================================== //
-// addr:      004040bc
-// name:      thunk_FUN_004040c4
-// signature: (none)
-// body_size: 5
-// callers (2): FUN_0040e75d, FUN_0040e95c
-// callees (0): (none)
-// ====================================================================== //
+// --- thunk_FUN_004040c4  @004040bc  body=5  c=2/0 ---
+//   callers: FUN_0040e75d, FUN_0040e95c
 
 
 void thunk_FUN_004040c4(void)
@@ -16610,14 +12188,8 @@ void thunk_FUN_004040c4(void)
 }
 
 
-// ====================================================================== //
-// addr:      004047ac
-// name:      thunk_FUN_004047b0
-// signature: (none)
-// body_size: 2
-// callers (33): BaseObjectBehaviourCreate, BaseObjectBehaviourCreateWithKey, BaseObjectEffectCreate, BaseObjectEffectCreateWithKey, BehaviourCreate, BehaviourCreateWithKey, EffectCreate, EffectCreateWithKey, ... +25 more
-// callees (0): (none)
-// ====================================================================== //
+// --- thunk_FUN_004047b0  @004047ac  body=2  c=33/0 ---
+//   callers: BaseObjectBehaviourCreate, BaseObjectBehaviourCreateWithKey, BaseObjectEffectCreate, BaseObjectEffectCreateWithKey, ... +29 more
 
 
 undefined4 thunk_FUN_004047b0(int param_1,int param_2)
@@ -16634,14 +12206,8 @@ undefined4 thunk_FUN_004047b0(int param_1,int param_2)
 }
 
 
-// ====================================================================== //
-// addr:      00405910
-// name:      thunk_FUN_004058cc
-// signature: (none)
-// body_size: 5
-// callers (3): FUN_00405960, FUN_0040d310, FUN_00411674
-// callees (0): (none)
-// ====================================================================== //
+// --- thunk_FUN_004058cc  @00405910  body=5  c=3/0 ---
+//   callers: FUN_00405960, FUN_0040d310, FUN_00411674
 
 
 int thunk_FUN_004058cc(int *param_1)
@@ -16672,14 +12238,8 @@ int thunk_FUN_004058cc(int *param_1)
 }
 
 
-// ====================================================================== //
-// addr:      00405910
-// name:      thunk_FUN_004058cc
-// signature: (none)
-// body_size: 5
-// callers (3): FUN_00405960, FUN_0040d310, FUN_00411674
-// callees (0): (none)
-// ====================================================================== //
+// --- thunk_FUN_004058cc  @00405910  body=5  c=3/0 ---
+//   callers: FUN_00405960, FUN_0040d310, FUN_00411674
 
 
 int thunk_FUN_004058cc(int *param_1)
@@ -16710,14 +12270,8 @@ int thunk_FUN_004058cc(int *param_1)
 }
 
 
-// ====================================================================== //
-// addr:      00405ba8
-// name:      thunk_FUN_00405b84
-// signature: (none)
-// body_size: 5
-// callers (4): FUN_0053e138, FUN_0053eedc, FUN_008df6c4, FUN_008e1ff0
-// callees (0): (none)
-// ====================================================================== //
+// --- thunk_FUN_00405b84  @00405ba8  body=5  c=4/0 ---
+//   callers: FUN_0053e138, FUN_0053eedc, FUN_008df6c4, FUN_008e1ff0
 
 
 BSTR * thunk_FUN_00405b84(BSTR *param_1,OLECHAR *param_2)
@@ -16743,14 +12297,8 @@ BSTR * thunk_FUN_00405b84(BSTR *param_1,OLECHAR *param_2)
 }
 
 
-// ====================================================================== //
-// addr:      00406b94
-// name:      thunk_FUN_00406270
-// signature: (none)
-// body_size: 5
-// callers (1): FUN_00406ba4
-// callees (0): (none)
-// ====================================================================== //
+// --- thunk_FUN_00406270  @00406b94  body=5  c=1/0 ---
+//   callers: FUN_00406ba4
 
 
 int thunk_FUN_00406270(int param_1,char *param_2,int param_3)
@@ -16842,14 +12390,8 @@ int thunk_FUN_00406270(int param_1,char *param_2,int param_3)
 }
 
 
-// ====================================================================== //
-// addr:      0047af38
-// name:      thunk_FUN_0047af3d
-// signature: (none)
-// body_size: 2
-// callers (2): FUN_0047d44c, FUN_0047d894
-// callees (0): (none)
-// ====================================================================== //
+// --- thunk_FUN_0047af3d  @0047af38  body=2  c=2/0 ---
+//   callers: FUN_0047d44c, FUN_0047d894
 
 
 int thunk_FUN_0047af3d(int param_1)
@@ -16865,14 +12407,8 @@ int thunk_FUN_0047af3d(int param_1)
 }
 
 
-// ====================================================================== //
-// addr:      004839bc
-// name:      thunk_FUN_004839c0
-// signature: (none)
-// body_size: 2
-// callers (11): FUN_0045e434, FUN_0045e8fc, FUN_00481444, FUN_004819e4, FUN_00482ea4, FUN_00482fd8, FUN_00483054, FUN_008e16c4, ... +3 more
-// callees (0): (none)
-// ====================================================================== //
+// --- thunk_FUN_004839c0  @004839bc  body=2  c=11/0 ---
+//   callers: FUN_0045e434, FUN_0045e8fc, FUN_00481444, FUN_004819e4, ... +7 more
 
 
 undefined4 thunk_FUN_004839c0(int param_1)
@@ -16888,14 +12424,8 @@ undefined4 thunk_FUN_004839c0(int param_1)
 }
 
 
-// ====================================================================== //
-// addr:      00484a18
-// name:      thunk_FUN_00484a1e
-// signature: (none)
-// body_size: 2
-// callers (1): FUN_00484a28
-// callees (0): (none)
-// ====================================================================== //
+// --- thunk_FUN_00484a1e  @00484a18  body=2  c=1/0 ---
+//   callers: FUN_00484a28
 
 
 void thunk_FUN_00484a1e(int param_1,int param_2)
@@ -16908,14 +12438,8 @@ void thunk_FUN_00484a1e(int param_1,int param_2)
 }
 
 
-// ====================================================================== //
-// addr:      0048ee00
-// name:      thunk_FUN_0048ee05
-// signature: (none)
-// body_size: 2
-// callers (2): FUN_004528b4, FUN_004776dc
-// callees (0): (none)
-// ====================================================================== //
+// --- thunk_FUN_0048ee05  @0048ee00  body=2  c=2/0 ---
+//   callers: FUN_004528b4, FUN_004776dc
 
 
 bool thunk_FUN_0048ee05(int param_1,int param_2)
@@ -16927,14 +12451,8 @@ bool thunk_FUN_0048ee05(int param_1,int param_2)
 }
 
 
-// ====================================================================== //
-// addr:      0052f26c
-// name:      thunk_FUN_0052f280
-// signature: (none)
-// body_size: 2
-// callers (1): FUN_0052fbac
-// callees (0): (none)
-// ====================================================================== //
+// --- thunk_FUN_0052f280  @0052f26c  body=2  c=1/0 ---
+//   callers: FUN_0052fbac
 
 
 void thunk_FUN_0052f280(int param_1)
@@ -16950,14 +12468,8 @@ void thunk_FUN_0052f280(int param_1)
 }
 
 
-// ====================================================================== //
-// addr:      008d3f08
-// name:      thunk_FUN_008d3f0d
-// signature: (none)
-// body_size: 2
-// callers (1): FUN_008d3ef0
-// callees (0): (none)
-// ====================================================================== //
+// --- thunk_FUN_008d3f0d  @008d3f08  body=2  c=1/0 ---
+//   callers: FUN_008d3ef0
 
 
 void thunk_FUN_008d3f0d(short *param_1)
@@ -16969,14 +12481,8 @@ void thunk_FUN_008d3f0d(short *param_1)
 }
 
 
-// ====================================================================== //
-// addr:      008d3f4c
-// name:      thunk_FUN_008d3f59
-// signature: (none)
-// body_size: 2
-// callers (1): FUN_008d3960
-// callees (0): (none)
-// ====================================================================== //
+// --- thunk_FUN_008d3f59  @008d3f4c  body=2  c=1/0 ---
+//   callers: FUN_008d3960
 
 
 short * thunk_FUN_008d3f59(short *param_1,short param_2)
@@ -16993,14 +12499,7 @@ short * thunk_FUN_008d3f59(short *param_1,short param_2)
 }
 
 
-// ====================================================================== //
-// addr:      00512970
-// name:      waveOutClose
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- waveOutClose  @00512970  body=6  c=0/0 ---
 
 
 MMRESULT __stdcall waveOutClose(HWAVEOUT hwo)
@@ -17015,14 +12514,8 @@ MMRESULT __stdcall waveOutClose(HWAVEOUT hwo)
 }
 
 
-// ====================================================================== //
-// addr:      00512978
-// name:      waveOutOpen
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00512fe8
-// callees (0): (none)
-// ====================================================================== //
+// --- waveOutOpen  @00512978  body=6  c=1/0 ---
+//   callers: FUN_00512fe8
 
 
 MMRESULT __stdcall
@@ -17039,14 +12532,8 @@ waveOutOpen(LPHWAVEOUT phwo,UINT uDeviceID,LPCWAVEFORMATEX pwfx,DWORD_PTR dwCall
 }
 
 
-// ====================================================================== //
-// addr:      00512980
-// name:      waveOutPrepareHeader
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00512fe8
-// callees (0): (none)
-// ====================================================================== //
+// --- waveOutPrepareHeader  @00512980  body=6  c=1/0 ---
+//   callers: FUN_00512fe8
 
 
 MMRESULT __stdcall waveOutPrepareHeader(HWAVEOUT hwo,LPWAVEHDR pwh,UINT cbwh)
@@ -17061,14 +12548,8 @@ MMRESULT __stdcall waveOutPrepareHeader(HWAVEOUT hwo,LPWAVEHDR pwh,UINT cbwh)
 }
 
 
-// ====================================================================== //
-// addr:      00512988
-// name:      waveOutWrite
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00512fe8
-// callees (0): (none)
-// ====================================================================== //
+// --- waveOutWrite  @00512988  body=6  c=1/0 ---
+//   callers: FUN_00512fe8
 
 
 MMRESULT __stdcall waveOutWrite(HWAVEOUT hwo,LPWAVEHDR pwh,UINT cbwh)
@@ -17083,14 +12564,8 @@ MMRESULT __stdcall waveOutWrite(HWAVEOUT hwo,LPWAVEHDR pwh,UINT cbwh)
 }
 
 
-// ====================================================================== //
-// addr:      004aff44
-// name:      wglCreateContext
-// signature: (none)
-// body_size: 6
-// callers (2): FUN_0057853c, FUN_00578c78
-// callees (0): (none)
-// ====================================================================== //
+// --- wglCreateContext  @004aff44  body=6  c=2/0 ---
+//   callers: FUN_0057853c, FUN_00578c78
 
 
 HGLRC __stdcall wglCreateContext(HDC param_1)
@@ -17105,14 +12580,7 @@ HGLRC __stdcall wglCreateContext(HDC param_1)
 }
 
 
-// ====================================================================== //
-// addr:      004aff4c
-// name:      wglDeleteContext
-// signature: (none)
-// body_size: 6
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- wglDeleteContext  @004aff4c  body=6  c=0/0 ---
 
 
 BOOL __stdcall wglDeleteContext(HGLRC param_1)
@@ -17127,14 +12595,8 @@ BOOL __stdcall wglDeleteContext(HGLRC param_1)
 }
 
 
-// ====================================================================== //
-// addr:      004aff54
-// name:      wglGetCurrentDC
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_004bd754
-// callees (0): (none)
-// ====================================================================== //
+// --- wglGetCurrentDC  @004aff54  body=6  c=1/0 ---
+//   callers: FUN_004bd754
 
 
 HDC __stdcall wglGetCurrentDC(void)
@@ -17149,14 +12611,8 @@ HDC __stdcall wglGetCurrentDC(void)
 }
 
 
-// ====================================================================== //
-// addr:      004aff3c
-// name:      wglGetProcAddress
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_004b02fc
-// callees (0): (none)
-// ====================================================================== //
+// --- wglGetProcAddress  @004aff3c  body=6  c=1/0 ---
+//   callers: FUN_004b02fc
 
 
 PROC __stdcall wglGetProcAddress(LPCSTR param_1)
@@ -17171,14 +12627,8 @@ PROC __stdcall wglGetProcAddress(LPCSTR param_1)
 }
 
 
-// ====================================================================== //
-// addr:      004aff5c
-// name:      wglMakeCurrent
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0057853c
-// callees (0): (none)
-// ====================================================================== //
+// --- wglMakeCurrent  @004aff5c  body=6  c=1/0 ---
+//   callers: FUN_0057853c
 
 
 BOOL __stdcall wglMakeCurrent(HDC param_1,HGLRC param_2)
@@ -17193,14 +12643,8 @@ BOOL __stdcall wglMakeCurrent(HDC param_1,HGLRC param_2)
 }
 
 
-// ====================================================================== //
-// addr:      004aff64
-// name:      wglShareLists
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_0057853c
-// callees (0): (none)
-// ====================================================================== //
+// --- wglShareLists  @004aff64  body=6  c=1/0 ---
+//   callers: FUN_0057853c
 
 
 BOOL __stdcall wglShareLists(HGLRC param_1,HGLRC param_2)
@@ -17215,14 +12659,8 @@ BOOL __stdcall wglShareLists(HGLRC param_1,HGLRC param_2)
 }
 
 
-// ====================================================================== //
-// addr:      004aff7c
-// name:      wglUseFontBitmapsA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_005406d8
-// callees (0): (none)
-// ====================================================================== //
+// --- wglUseFontBitmapsA  @004aff7c  body=6  c=1/0 ---
+//   callers: FUN_005406d8
 
 
 BOOL __stdcall wglUseFontBitmapsA(HDC param_1,DWORD param_2,DWORD param_3,DWORD param_4)
@@ -17237,14 +12675,8 @@ BOOL __stdcall wglUseFontBitmapsA(HDC param_1,DWORD param_2,DWORD param_3,DWORD 
 }
 
 
-// ====================================================================== //
-// addr:      004aff6c
-// name:      wglUseFontBitmapsW
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00540df0
-// callees (0): (none)
-// ====================================================================== //
+// --- wglUseFontBitmapsW  @004aff6c  body=6  c=1/0 ---
+//   callers: FUN_00540df0
 
 
 BOOL __stdcall wglUseFontBitmapsW(HDC param_1,DWORD param_2,DWORD param_3,DWORD param_4)
@@ -17259,14 +12691,8 @@ BOOL __stdcall wglUseFontBitmapsW(HDC param_1,DWORD param_2,DWORD param_3,DWORD 
 }
 
 
-// ====================================================================== //
-// addr:      004aff84
-// name:      wglUseFontOutlinesA
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_005406d8
-// callees (0): (none)
-// ====================================================================== //
+// --- wglUseFontOutlinesA  @004aff84  body=6  c=1/0 ---
+//   callers: FUN_005406d8
 
 
 BOOL __stdcall
@@ -17283,14 +12709,8 @@ wglUseFontOutlinesA(HDC param_1,DWORD param_2,DWORD param_3,DWORD param_4,FLOAT 
 }
 
 
-// ====================================================================== //
-// addr:      004aff74
-// name:      wglUseFontOutlinesW
-// signature: (none)
-// body_size: 6
-// callers (1): FUN_00540df0
-// callees (0): (none)
-// ====================================================================== //
+// --- wglUseFontOutlinesW  @004aff74  body=6  c=1/0 ---
+//   callers: FUN_00540df0
 
 
 BOOL __stdcall

@@ -4,42 +4,36 @@
 // =============================================================== //
 //
 // Table of contents:
-//   GetStretchBrushAngleByDir                                    @ 006ab12c  body=87, callers=0
-//   GetStretchBrushCollisionPriority                             @ 006ab1e0  body=47, callers=0
-//   GetStretchBrushDirByAngle                                    @ 006ab184  body=90, callers=0
-//   GetStretchBrushDirection                                     @ 006ab0e8  body=68, callers=0
-//   GetStretchBrushFadeIn                                        @ 006aaff8  body=23, callers=0
-//   GetStretchBrushFadeInTime                                    @ 006ab070  body=31, callers=0
-//   GetStretchBrushFadeTime                                      @ 006ab030  body=31, callers=0
-//   GetStretchBrushLocked                                        @ 006ab4cc  body=18, callers=0
-//   GetStretchBrushTestPriorityOption                            @ 006ab248  body=86, callers=0
-//   GetStretchBrushUseGrid                                       @ 006ab0b0  body=23, callers=0
-//   GetStretchCoord                                              @ 006aafac  body=73, callers=0
-//   GetStretchGameObject                                         @ 006aaf80  body=41, callers=0
-//   GetStretchGridValueByGroupHandle                             @ 006ab320  body=217, callers=0
-//   SetStretchBrushCollisionPriority                             @ 006ab210  body=53, callers=0
-//   SetStretchBrushFadeIn                                        @ 006ab010  body=32, callers=0
-//   SetStretchBrushFadeInTime                                    @ 006ab090  body=31, callers=0
-//   SetStretchBrushFadeTime                                      @ 006ab050  body=31, callers=0
-//   SetStretchBrushLocked                                        @ 006ab4e0  body=27, callers=0
-//   SetStretchBrushLockedEnd                                     @ 006ab540  body=67, callers=0
-//   SetStretchBrushLockedOffset                                  @ 006ab584  body=27, callers=0
-//   SetStretchBrushLockedOffsetDir                               @ 006ab5a0  body=67, callers=0
-//   SetStretchBrushLockedStart                                   @ 006ab4fc  body=67, callers=0
-//   SetStretchBrushTestPriorityOption                            @ 006ab2a0  body=115, callers=0
-//   SetStretchBrushUseGrid                                       @ 006ab0c8  body=32, callers=0
-//   SetStretchGridValueByGroupHandle                             @ 006ab3fc  body=207, callers=0
+//   GetStretchBrushAngleByDir                                    @ 006ab12c  body=87, c=0/3
+//   GetStretchBrushCollisionPriority                             @ 006ab1e0  body=47, c=0/1
+//   GetStretchBrushDirByAngle                                    @ 006ab184  body=90, c=0/2
+//   GetStretchBrushDirection                                     @ 006ab0e8  body=68, c=0/1
+//   GetStretchBrushFadeIn                                        @ 006aaff8  body=23, c=0/2
+//   GetStretchBrushFadeInTime                                    @ 006ab070  body=31, c=0/2
+//   GetStretchBrushFadeTime                                      @ 006ab030  body=31, c=0/2
+//   GetStretchBrushLocked                                        @ 006ab4cc  body=18, c=0/1
+//   GetStretchBrushTestPriorityOption                            @ 006ab248  body=86, c=0/3
+//   GetStretchBrushUseGrid                                       @ 006ab0b0  body=23, c=0/2
+//   GetStretchCoord                                              @ 006aafac  body=73, c=0/1
+//   GetStretchGameObject                                         @ 006aaf80  body=41, c=0/1
+//   GetStretchGridValueByGroupHandle                             @ 006ab320  body=217, c=0/5
+//   SetStretchBrushCollisionPriority                             @ 006ab210  body=53, c=0/1
+//   SetStretchBrushFadeIn                                        @ 006ab010  body=32, c=0/2
+//   SetStretchBrushFadeInTime                                    @ 006ab090  body=31, c=0/3
+//   SetStretchBrushFadeTime                                      @ 006ab050  body=31, c=0/3
+//   SetStretchBrushLocked                                        @ 006ab4e0  body=27, c=0/1
+//   SetStretchBrushLockedEnd                                     @ 006ab540  body=67, c=0/2
+//   SetStretchBrushLockedOffset                                  @ 006ab584  body=27, c=0/1
+//   SetStretchBrushLockedOffsetDir                               @ 006ab5a0  body=67, c=0/2
+//   SetStretchBrushLockedStart                                   @ 006ab4fc  body=67, c=0/2
+//   SetStretchBrushTestPriorityOption                            @ 006ab2a0  body=115, c=0/4
+//   SetStretchBrushUseGrid                                       @ 006ab0c8  body=32, c=0/2
+//   SetStretchGridValueByGroupHandle                             @ 006ab3fc  body=207, c=0/5
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      006ab12c
-// name:      GetStretchBrushAngleByDir
-// signature: DWS-native: function GetStretchBrushAngleByDir(dirx, diry: Float): Float
-// body_size: 87
-// callers (0): (none)
-// callees (3): FUN_004a2144, FUN_00792458, GetDMScriptRoot
-// ====================================================================== //
+// --- GetStretchBrushAngleByDir  @006ab12c  body=87  c=0/3 ---
+//   callees: FUN_004a2144, FUN_00792458, GetDMScriptRoot
 
 
 /* DWS-native: function GetStretchBrushAngleByDir(dirx, diry: Float): Float */
@@ -65,14 +59,8 @@ float __stdcall GetStretchBrushAngleByDir(float dirx,float diry)
 }
 
 
-// ====================================================================== //
-// addr:      006ab1e0
-// name:      GetStretchBrushCollisionPriority
-// signature: DWS-native: function GetStretchBrushCollisionPriority: Integer
-// body_size: 47
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- GetStretchBrushCollisionPriority  @006ab1e0  body=47  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function GetStretchBrushCollisionPriority: Integer */
@@ -92,14 +80,8 @@ int __stdcall GetStretchBrushCollisionPriority(void)
 }
 
 
-// ====================================================================== //
-// addr:      006ab184
-// name:      GetStretchBrushDirByAngle
-// signature: DWS-native: procedure GetStretchBrushDirByAngle(angle: Float; var dirx: Float; var diry: Float)
-// body_size: 90
-// callers (0): (none)
-// callees (2): FUN_007924e0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetStretchBrushDirByAngle  @006ab184  body=90  c=0/2 ---
+//   callees: FUN_007924e0, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetStretchBrushDirByAngle(angle: Float; var dirx: Float; var diry: Float)
@@ -129,14 +111,8 @@ void __stdcall GetStretchBrushDirByAngle(float angle,float *dirx,float *diry)
 }
 
 
-// ====================================================================== //
-// addr:      006ab0e8
-// name:      GetStretchBrushDirection
-// signature: DWS-native: procedure GetStretchBrushDirection(var dirx: Float; var diry: Float; var dirz: Float)
-// body_size: 68
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- GetStretchBrushDirection  @006ab0e8  body=68  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: procedure GetStretchBrushDirection(var dirx: Float; var diry: Float; var dirz: Float)
@@ -159,14 +135,8 @@ void __stdcall GetStretchBrushDirection(float *dirx,float *diry,float *dirz)
 }
 
 
-// ====================================================================== //
-// addr:      006aaff8
-// name:      GetStretchBrushFadeIn
-// signature: DWS-native: function GetStretchBrushFadeIn(): Boolean
-// body_size: 23
-// callers (0): (none)
-// callees (2): FUN_00742070, GetDMScriptRoot
-// ====================================================================== //
+// --- GetStretchBrushFadeIn  @006aaff8  body=23  c=0/2 ---
+//   callees: FUN_00742070, GetDMScriptRoot
 
 
 /* DWS-native: function GetStretchBrushFadeIn(): Boolean */
@@ -182,14 +152,8 @@ bool __stdcall GetStretchBrushFadeIn(void)
 }
 
 
-// ====================================================================== //
-// addr:      006ab070
-// name:      GetStretchBrushFadeInTime
-// signature: DWS-native: function GetStretchBrushFadeInTime(): Float
-// body_size: 31
-// callers (0): (none)
-// callees (2): FUN_00742070, GetDMScriptRoot
-// ====================================================================== //
+// --- GetStretchBrushFadeInTime  @006ab070  body=31  c=0/2 ---
+//   callees: FUN_00742070, GetDMScriptRoot
 
 
 /* DWS-native: function GetStretchBrushFadeInTime(): Float */
@@ -205,14 +169,8 @@ float __stdcall GetStretchBrushFadeInTime(void)
 }
 
 
-// ====================================================================== //
-// addr:      006ab030
-// name:      GetStretchBrushFadeTime
-// signature: DWS-native: function GetStretchBrushFadeTime(): Float
-// body_size: 31
-// callers (0): (none)
-// callees (2): FUN_00742070, GetDMScriptRoot
-// ====================================================================== //
+// --- GetStretchBrushFadeTime  @006ab030  body=31  c=0/2 ---
+//   callees: FUN_00742070, GetDMScriptRoot
 
 
 /* DWS-native: function GetStretchBrushFadeTime(): Float */
@@ -228,14 +186,8 @@ float __stdcall GetStretchBrushFadeTime(void)
 }
 
 
-// ====================================================================== //
-// addr:      006ab4cc
-// name:      GetStretchBrushLocked
-// signature: DWS-native: function GetStretchBrushLocked(): boolean
-// body_size: 18
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- GetStretchBrushLocked  @006ab4cc  body=18  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function GetStretchBrushLocked(): boolean */
@@ -250,14 +202,8 @@ bool __stdcall GetStretchBrushLocked(void)
 }
 
 
-// ====================================================================== //
-// addr:      006ab248
-// name:      GetStretchBrushTestPriorityOption
-// signature: DWS-native: function GetStretchBrushTestPriorityOption: String
-// body_size: 86
-// callers (0): (none)
-// callees (3): FUN_00405400, FUN_00405454, GetDMScriptRoot
-// ====================================================================== //
+// --- GetStretchBrushTestPriorityOption  @006ab248  body=86  c=0/3 ---
+//   callees: FUN_00405400, FUN_00405454, GetDMScriptRoot
 
 
 /* DWS-native: function GetStretchBrushTestPriorityOption: String */
@@ -286,14 +232,8 @@ char * __stdcall GetStretchBrushTestPriorityOption(void)
 }
 
 
-// ====================================================================== //
-// addr:      006ab0b0
-// name:      GetStretchBrushUseGrid
-// signature: DWS-native: function GetStretchBrushUseGrid(): Boolean
-// body_size: 23
-// callers (0): (none)
-// callees (2): FUN_00742070, GetDMScriptRoot
-// ====================================================================== //
+// --- GetStretchBrushUseGrid  @006ab0b0  body=23  c=0/2 ---
+//   callees: FUN_00742070, GetDMScriptRoot
 
 
 /* DWS-native: function GetStretchBrushUseGrid(): Boolean */
@@ -309,14 +249,8 @@ bool __stdcall GetStretchBrushUseGrid(void)
 }
 
 
-// ====================================================================== //
-// addr:      006aafac
-// name:      GetStretchCoord
-// signature: DWS-native: procedure GetStretchCoord(var x: Float; var y: Float; var z: Float)
-// body_size: 73
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- GetStretchCoord  @006aafac  body=73  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: procedure GetStretchCoord(var x: Float; var y: Float; var z: Float) */
@@ -336,14 +270,8 @@ void __stdcall GetStretchCoord(float *x,float *y,float *z)
 }
 
 
-// ====================================================================== //
-// addr:      006aaf80
-// name:      GetStretchGameObject
-// signature: DWS-native: function GetStretchGameObject: Integer
-// body_size: 41
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- GetStretchGameObject  @006aaf80  body=41  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function GetStretchGameObject: Integer */
@@ -362,14 +290,8 @@ int __stdcall GetStretchGameObject(void)
 }
 
 
-// ====================================================================== //
-// addr:      006ab320
-// name:      GetStretchGridValueByGroupHandle
-// signature: DWS-native: function GetStretchGridValueByGroupHandle(grhandle, row, col: Integer): Boolean
-// body_size: 217
-// callers (0): (none)
-// callees (5): FUN_00406b7c, FUN_007060d8, FUN_00742070, FUN_0079ac88, GetDMScriptRoot
-// ====================================================================== //
+// --- GetStretchGridValueByGroupHandle  @006ab320  body=217  c=0/5 ---
+//   callees: FUN_00406b7c, FUN_007060d8, FUN_00742070, FUN_0079ac88, GetDMScriptRoot
 
 
 /* DWS-native: function GetStretchGridValueByGroupHandle(grhandle, row, col: Integer): Boolean */
@@ -424,14 +346,8 @@ bool __stdcall GetStretchGridValueByGroupHandle(int grhandle,int row,int col)
 }
 
 
-// ====================================================================== //
-// addr:      006ab210
-// name:      SetStretchBrushCollisionPriority
-// signature: DWS-native: procedure SetStretchBrushCollisionPriority(val: Integer)
-// body_size: 53
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- SetStretchBrushCollisionPriority  @006ab210  body=53  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: procedure SetStretchBrushCollisionPriority(val: Integer) */
@@ -451,14 +367,8 @@ void __stdcall SetStretchBrushCollisionPriority(int val)
 }
 
 
-// ====================================================================== //
-// addr:      006ab010
-// name:      SetStretchBrushFadeIn
-// signature: DWS-native: procedure SetStretchBrushFadeIn(value: Boolean)
-// body_size: 32
-// callers (0): (none)
-// callees (2): FUN_00742070, GetDMScriptRoot
-// ====================================================================== //
+// --- SetStretchBrushFadeIn  @006ab010  body=32  c=0/2 ---
+//   callees: FUN_00742070, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetStretchBrushFadeIn(value: Boolean) */
@@ -475,14 +385,8 @@ void __stdcall SetStretchBrushFadeIn(bool value)
 }
 
 
-// ====================================================================== //
-// addr:      006ab090
-// name:      SetStretchBrushFadeInTime
-// signature: DWS-native: procedure SetStretchBrushFadeInTime(value: Float)
-// body_size: 31
-// callers (0): (none)
-// callees (3): FUN_00742070, FUN_00795dc0, GetDMScriptRoot
-// ====================================================================== //
+// --- SetStretchBrushFadeInTime  @006ab090  body=31  c=0/3 ---
+//   callees: FUN_00742070, FUN_00795dc0, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetStretchBrushFadeInTime(value: Float) */
@@ -501,14 +405,8 @@ void __stdcall SetStretchBrushFadeInTime(float value)
 }
 
 
-// ====================================================================== //
-// addr:      006ab050
-// name:      SetStretchBrushFadeTime
-// signature: DWS-native: procedure SetStretchBrushFadeTime(value: Float)
-// body_size: 31
-// callers (0): (none)
-// callees (3): FUN_00742070, FUN_00795d64, GetDMScriptRoot
-// ====================================================================== //
+// --- SetStretchBrushFadeTime  @006ab050  body=31  c=0/3 ---
+//   callees: FUN_00742070, FUN_00795d64, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetStretchBrushFadeTime(value: Float) */
@@ -527,14 +425,8 @@ void __stdcall SetStretchBrushFadeTime(float value)
 }
 
 
-// ====================================================================== //
-// addr:      006ab4e0
-// name:      SetStretchBrushLocked
-// signature: DWS-native: procedure SetStretchBrushLocked(value: boolean)
-// body_size: 27
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- SetStretchBrushLocked  @006ab4e0  body=27  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: procedure SetStretchBrushLocked(value: boolean) */
@@ -550,14 +442,8 @@ void __stdcall SetStretchBrushLocked(bool value)
 }
 
 
-// ====================================================================== //
-// addr:      006ab540
-// name:      SetStretchBrushLockedEnd
-// signature: DWS-native: procedure SetStretchBrushLockedEnd(endx, endy, endz: Float)
-// body_size: 67
-// callers (0): (none)
-// callees (2): FUN_004a2144, GetDMScriptRoot
-// ====================================================================== //
+// --- SetStretchBrushLockedEnd  @006ab540  body=67  c=0/2 ---
+//   callees: FUN_004a2144, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetStretchBrushLockedEnd(endx, endy, endz: Float) */
@@ -582,14 +468,8 @@ void __stdcall SetStretchBrushLockedEnd(float endx,float endy,float endz)
 }
 
 
-// ====================================================================== //
-// addr:      006ab584
-// name:      SetStretchBrushLockedOffset
-// signature: DWS-native: procedure SetStretchBrushLockedOffset(value: Float)
-// body_size: 27
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- SetStretchBrushLockedOffset  @006ab584  body=27  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: procedure SetStretchBrushLockedOffset(value: Float) */
@@ -605,14 +485,8 @@ void __stdcall SetStretchBrushLockedOffset(float value)
 }
 
 
-// ====================================================================== //
-// addr:      006ab5a0
-// name:      SetStretchBrushLockedOffsetDir
-// signature: DWS-native: procedure SetStretchBrushLockedOffsetDir(dirx, diry, dirz: Float)
-// body_size: 67
-// callers (0): (none)
-// callees (2): FUN_004a2144, GetDMScriptRoot
-// ====================================================================== //
+// --- SetStretchBrushLockedOffsetDir  @006ab5a0  body=67  c=0/2 ---
+//   callees: FUN_004a2144, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetStretchBrushLockedOffsetDir(dirx, diry, dirz: Float) */
@@ -637,14 +511,8 @@ void __stdcall SetStretchBrushLockedOffsetDir(float dirx,float diry,float dirz)
 }
 
 
-// ====================================================================== //
-// addr:      006ab4fc
-// name:      SetStretchBrushLockedStart
-// signature: DWS-native: procedure SetStretchBrushLockedStart(startx, starty, startz: Float)
-// body_size: 67
-// callers (0): (none)
-// callees (2): FUN_004a2144, GetDMScriptRoot
-// ====================================================================== //
+// --- SetStretchBrushLockedStart  @006ab4fc  body=67  c=0/2 ---
+//   callees: FUN_004a2144, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetStretchBrushLockedStart(startx, starty, startz: Float) */
@@ -669,14 +537,8 @@ void __stdcall SetStretchBrushLockedStart(float startx,float starty,float startz
 }
 
 
-// ====================================================================== //
-// addr:      006ab2a0
-// name:      SetStretchBrushTestPriorityOption
-// signature: DWS-native: procedure SetStretchBrushTestPriorityOption(val: String)
-// body_size: 115
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_004058b0, FUN_00895358, GetDMScriptRoot
-// ====================================================================== //
+// --- SetStretchBrushTestPriorityOption  @006ab2a0  body=115  c=0/4 ---
+//   callees: FUN_00405400, FUN_004058b0, FUN_00895358, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetStretchBrushTestPriorityOption(val: String) */
@@ -714,14 +576,8 @@ void __stdcall SetStretchBrushTestPriorityOption(char *val)
 }
 
 
-// ====================================================================== //
-// addr:      006ab0c8
-// name:      SetStretchBrushUseGrid
-// signature: DWS-native: procedure SetStretchBrushUseGrid(value: Boolean)
-// body_size: 32
-// callers (0): (none)
-// callees (2): FUN_00742070, GetDMScriptRoot
-// ====================================================================== //
+// --- SetStretchBrushUseGrid  @006ab0c8  body=32  c=0/2 ---
+//   callees: FUN_00742070, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetStretchBrushUseGrid(value: Boolean) */
@@ -738,14 +594,8 @@ void __stdcall SetStretchBrushUseGrid(bool value)
 }
 
 
-// ====================================================================== //
-// addr:      006ab3fc
-// name:      SetStretchGridValueByGroupHandle
-// signature: DWS-native: procedure SetStretchGridValueByGroupHandle(grhandle, row, col: Integer; val: Boolean)
-// body_size: 207
-// callers (0): (none)
-// callees (5): FUN_00406b7c, FUN_007060d8, FUN_00742070, FUN_0079ac88, GetDMScriptRoot
-// ====================================================================== //
+// --- SetStretchGridValueByGroupHandle  @006ab3fc  body=207  c=0/5 ---
+//   callees: FUN_00406b7c, FUN_007060d8, FUN_00742070, FUN_0079ac88, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetStretchGridValueByGroupHandle(grhandle, row, col: Integer; val: Boolean)

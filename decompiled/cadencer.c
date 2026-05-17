@@ -4,27 +4,21 @@
 // =============================================================== //
 //
 // Table of contents:
-//   CadencerProgress                                             @ 006b3bc8  body=62, callers=0
-//   CadencerProgressDeltaTime                                    @ 006b3b18  body=62, callers=0
-//   CadencerReset                                                @ 006b3b70  body=62, callers=0
-//   CadencerRestart                                              @ 006b3d08  body=28, callers=0
-//   GetCadencerMode                                              @ 006b3cbc  body=33, callers=0
-//   GetCadencerSleepLength                                       @ 006b3c20  body=30, callers=0
-//   GetCadencerTimeMultiplier                                    @ 006b3c64  body=44, callers=0
-//   SetCadencerMode                                              @ 006b3ce0  body=37, callers=0
-//   SetCadencerSleepLength                                       @ 006b3c40  body=35, callers=0
-//   SetCadencerTimeMultiplier                                    @ 006b3c90  body=44, callers=0
+//   CadencerProgress                                             @ 006b3bc8  body=62, c=0/2
+//   CadencerProgressDeltaTime                                    @ 006b3b18  body=62, c=0/2
+//   CadencerReset                                                @ 006b3b70  body=62, c=0/2
+//   CadencerRestart                                              @ 006b3d08  body=28, c=0/2
+//   GetCadencerMode                                              @ 006b3cbc  body=33, c=0/1
+//   GetCadencerSleepLength                                       @ 006b3c20  body=30, c=0/1
+//   GetCadencerTimeMultiplier                                    @ 006b3c64  body=44, c=0/1
+//   SetCadencerMode                                              @ 006b3ce0  body=37, c=0/2
+//   SetCadencerSleepLength                                       @ 006b3c40  body=35, c=0/1
+//   SetCadencerTimeMultiplier                                    @ 006b3c90  body=44, c=0/2
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      006b3bc8
-// name:      CadencerProgress
-// signature: DWS-native: procedure CadencerProgress
-// body_size: 62
-// callers (0): (none)
-// callees (2): FUN_0050b090, GetDMScriptRoot
-// ====================================================================== //
+// --- CadencerProgress  @006b3bc8  body=62  c=0/2 ---
+//   callees: FUN_0050b090, GetDMScriptRoot
 
 
 /* DWS-native: procedure CadencerProgress */
@@ -52,14 +46,8 @@ void __stdcall CadencerProgress(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b3b18
-// name:      CadencerProgressDeltaTime
-// signature: DWS-native: procedure CadencerProgressDeltaTime
-// body_size: 62
-// callers (0): (none)
-// callees (2): FUN_0050ae4c, GetDMScriptRoot
-// ====================================================================== //
+// --- CadencerProgressDeltaTime  @006b3b18  body=62  c=0/2 ---
+//   callees: FUN_0050ae4c, GetDMScriptRoot
 
 
 /* DWS-native: procedure CadencerProgressDeltaTime */
@@ -87,14 +75,8 @@ void __stdcall CadencerProgressDeltaTime(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b3b70
-// name:      CadencerReset
-// signature: DWS-native: procedure CadencerReset
-// body_size: 62
-// callers (0): (none)
-// callees (2): FUN_0050b6f8, GetDMScriptRoot
-// ====================================================================== //
+// --- CadencerReset  @006b3b70  body=62  c=0/2 ---
+//   callees: FUN_0050b6f8, GetDMScriptRoot
 
 
 /* DWS-native: procedure CadencerReset */
@@ -122,14 +104,8 @@ void __stdcall CadencerReset(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b3d08
-// name:      CadencerRestart
-// signature: DWS-native: procedure CadencerRestart
-// body_size: 28
-// callers (0): (none)
-// callees (2): FUN_0050b72c, GetDMScriptRoot
-// ====================================================================== //
+// --- CadencerRestart  @006b3d08  body=28  c=0/2 ---
+//   callees: FUN_0050b72c, GetDMScriptRoot
 
 
 /* DWS-native: procedure CadencerRestart */
@@ -148,14 +124,8 @@ void __stdcall CadencerRestart(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b3cbc
-// name:      GetCadencerMode
-// signature: DWS-native: function GetCadencerMode: Integer
-// body_size: 33
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- GetCadencerMode  @006b3cbc  body=33  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function GetCadencerMode: Integer */
@@ -174,14 +144,8 @@ int __stdcall GetCadencerMode(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b3c20
-// name:      GetCadencerSleepLength
-// signature: DWS-native: function GetCadencerSleepLength: Integer
-// body_size: 30
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- GetCadencerSleepLength  @006b3c20  body=30  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function GetCadencerSleepLength: Integer */
@@ -200,14 +164,8 @@ int __stdcall GetCadencerSleepLength(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b3c64
-// name:      GetCadencerTimeMultiplier
-// signature: DWS-native: function GetCadencerTimeMultiplier: Float
-// body_size: 44
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- GetCadencerTimeMultiplier  @006b3c64  body=44  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function GetCadencerTimeMultiplier: Float */
@@ -227,14 +185,8 @@ float __stdcall GetCadencerTimeMultiplier(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b3ce0
-// name:      SetCadencerMode
-// signature: DWS-native: procedure SetCadencerMode(v: Integer)
-// body_size: 37
-// callers (0): (none)
-// callees (2): FUN_0050ae20, GetDMScriptRoot
-// ====================================================================== //
+// --- SetCadencerMode  @006b3ce0  body=37  c=0/2 ---
+//   callees: FUN_0050ae20, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCadencerMode(v: Integer) */
@@ -253,14 +205,8 @@ void __stdcall SetCadencerMode(int v)
 }
 
 
-// ====================================================================== //
-// addr:      006b3c40
-// name:      SetCadencerSleepLength
-// signature: DWS-native: procedure SetCadencerSleepLength(v: Integer)
-// body_size: 35
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- SetCadencerSleepLength  @006b3c40  body=35  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCadencerSleepLength(v: Integer) */
@@ -279,14 +225,8 @@ void __stdcall SetCadencerSleepLength(int v)
 }
 
 
-// ====================================================================== //
-// addr:      006b3c90
-// name:      SetCadencerTimeMultiplier
-// signature: DWS-native: procedure SetCadencerTimeMultiplier(v: Float)
-// body_size: 44
-// callers (0): (none)
-// callees (2): FUN_0050ad44, GetDMScriptRoot
-// ====================================================================== //
+// --- SetCadencerTimeMultiplier  @006b3c90  body=44  c=0/2 ---
+//   callees: FUN_0050ad44, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCadencerTimeMultiplier(v: Float) */

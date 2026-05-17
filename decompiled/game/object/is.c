@@ -4,25 +4,19 @@
 // =============================================================== //
 //
 // Table of contents:
-//   GameObjectIsSeasonMaterialCompatible                         @ 00653990  body=280, callers=0
-//   GameObjectIsSeasonMaterialSame                               @ 00653abc  body=397, callers=0
-//   GetGameObjectIsEndPointIndexByHandle                         @ 0064d96c  body=39, callers=0
-//   GetGameObjectIsGreenPointIndexByHandle                       @ 0064dc68  body=39, callers=0
-//   GetGameObjectIsObservationRotatingEndByHandle                @ 0064d91c  body=39, callers=0
-//   GetGameObjectIsParent                                        @ 00653058  body=34, callers=0
-//   GetGameObjectIsStartPointIndexByHandle                       @ 0064dcb8  body=39, callers=0
-//   GetGameObjectIsVolumeClippedByHandle                         @ 00652d30  body=85, callers=0
+//   GameObjectIsSeasonMaterialCompatible                         @ 00653990  body=280, c=0/8
+//   GameObjectIsSeasonMaterialSame                               @ 00653abc  body=397, c=0/9
+//   GetGameObjectIsEndPointIndexByHandle                         @ 0064d96c  body=39, c=0/3
+//   GetGameObjectIsGreenPointIndexByHandle                       @ 0064dc68  body=39, c=0/3
+//   GetGameObjectIsObservationRotatingEndByHandle                @ 0064d91c  body=39, c=0/3
+//   GetGameObjectIsParent                                        @ 00653058  body=34, c=0/2
+//   GetGameObjectIsStartPointIndexByHandle                       @ 0064dcb8  body=39, c=0/3
+//   GetGameObjectIsVolumeClippedByHandle                         @ 00652d30  body=85, c=0/3
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      00653990
-// name:      GameObjectIsSeasonMaterialCompatible
-// signature: DWS-native: function GameObjectIsSeasonMaterialCompatible(const gohandle, season: Integer): Boolean
-// body_size: 280
-// callers (0): (none)
-// callees (8): FUN_00405424, FUN_00706090, FUN_007c749c, FUN_007c7ca4, FUN_007c7cd4, FUN_0083f060, FUN_00846754, GetDMScriptRoot
-// ====================================================================== //
+// --- GameObjectIsSeasonMaterialCompatible  @00653990  body=280  c=0/8 ---
+//   callees: FUN_00405424, FUN_00706090, FUN_007c749c, FUN_007c7ca4, FUN_007c7cd4, FUN_0083f060, FUN_00846754, GetDMScriptRoot
 
 
 /* DWS-native: function GameObjectIsSeasonMaterialCompatible(const gohandle, season: Integer):
@@ -89,14 +83,8 @@ bool __stdcall GameObjectIsSeasonMaterialCompatible(int gohandle,int season)
 }
 
 
-// ====================================================================== //
-// addr:      00653abc
-// name:      GameObjectIsSeasonMaterialSame
-// signature: DWS-native: function GameObjectIsSeasonMaterialSame(const gohandle: Integer): Boolean
-// body_size: 397
-// callers (0): (none)
-// callees (9): FUN_00405424, FUN_0040be30, FUN_00706090, FUN_007c749c, FUN_007c7ca4, FUN_007c7cd4, FUN_0083f060, FUN_00846754, ... +1 more
-// ====================================================================== //
+// --- GameObjectIsSeasonMaterialSame  @00653abc  body=397  c=0/9 ---
+//   callees: FUN_00405424, FUN_0040be30, FUN_00706090, FUN_007c749c, FUN_007c7ca4, FUN_007c7cd4, FUN_0083f060, FUN_00846754, ... +1 more
 
 
 /* DWS-native: function GameObjectIsSeasonMaterialSame(const gohandle: Integer): Boolean */
@@ -191,14 +179,8 @@ bool __stdcall GameObjectIsSeasonMaterialSame(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      0064d96c
-// name:      GetGameObjectIsEndPointIndexByHandle
-// signature: DWS-native: function GetGameObjectIsEndPointIndexByHandle(gohandle: Integer): Boolean
-// body_size: 39
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_007d1824, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectIsEndPointIndexByHandle  @0064d96c  body=39  c=0/3 ---
+//   callees: FUN_00706090, FUN_007d1824, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectIsEndPointIndexByHandle(gohandle: Integer): Boolean */
@@ -222,14 +204,8 @@ bool __stdcall GetGameObjectIsEndPointIndexByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      0064dc68
-// name:      GetGameObjectIsGreenPointIndexByHandle
-// signature: DWS-native: function GetGameObjectIsGreenPointIndexByHandle(gohandle: Integer): Boolean
-// body_size: 39
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_007d1968, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectIsGreenPointIndexByHandle  @0064dc68  body=39  c=0/3 ---
+//   callees: FUN_00706090, FUN_007d1968, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectIsGreenPointIndexByHandle(gohandle: Integer): Boolean */
@@ -253,14 +229,8 @@ bool __stdcall GetGameObjectIsGreenPointIndexByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      0064d91c
-// name:      GetGameObjectIsObservationRotatingEndByHandle
-// signature: DWS-native: function GetGameObjectIsObservationRotatingEndByHandle(gohandle: Integer): Boolean
-// body_size: 39
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_007d2458, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectIsObservationRotatingEndByHandle  @0064d91c  body=39  c=0/3 ---
+//   callees: FUN_00706090, FUN_007d2458, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectIsObservationRotatingEndByHandle(gohandle: Integer): Boolean */
@@ -284,14 +254,8 @@ bool __stdcall GetGameObjectIsObservationRotatingEndByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      00653058
-// name:      GetGameObjectIsParent
-// signature: DWS-native: function GetGameObjectIsParent(const gohandle: Integer): Boolean
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectIsParent  @00653058  body=34  c=0/2 ---
+//   callees: FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectIsParent(const gohandle: Integer): Boolean */
@@ -315,14 +279,8 @@ bool __stdcall GetGameObjectIsParent(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      0064dcb8
-// name:      GetGameObjectIsStartPointIndexByHandle
-// signature: DWS-native: function GetGameObjectIsStartPointIndexByHandle(gohandle: Integer): Boolean
-// body_size: 39
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_007d1a24, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectIsStartPointIndexByHandle  @0064dcb8  body=39  c=0/3 ---
+//   callees: FUN_00706090, FUN_007d1a24, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectIsStartPointIndexByHandle(gohandle: Integer): Boolean */
@@ -346,14 +304,8 @@ bool __stdcall GetGameObjectIsStartPointIndexByHandle(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      00652d30
-// name:      GetGameObjectIsVolumeClippedByHandle
-// signature: DWS-native: function GetGameObjectIsVolumeClippedByHandle(const gohandle: Integer): Boolean
-// body_size: 85
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_007101ec, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGameObjectIsVolumeClippedByHandle  @00652d30  body=85  c=0/3 ---
+//   callees: FUN_00706090, FUN_007101ec, GetDMScriptRoot
 
 
 /* DWS-native: function GetGameObjectIsVolumeClippedByHandle(const gohandle: Integer): Boolean */

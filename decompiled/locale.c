@@ -4,29 +4,23 @@
 // =============================================================== //
 //
 // Table of contents:
-//   AddLocaleTableList                                           @ 006ae798  body=63, callers=0
-//   DeleteLocaleTableList                                        @ 006ae7d8  body=66, callers=0
-//   GetLocaleTableFileName                                       @ 006ae63c  body=26, callers=0
-//   GetLocaleTableItem                                           @ 006ae6ac  body=35, callers=0
-//   GetLocaleTableListFileName                                   @ 006ae674  body=26, callers=0
-//   GetLocaleTableListItemByID                                   @ 006ae70c  body=60, callers=0
-//   GetLocaleTableListItemByIndex                                @ 006ae6d0  body=60, callers=0
-//   GetLocaleTableListUseTags                                    @ 006ae748  body=21, callers=0
-//   SaveLocaleTableList                                          @ 006ae85c  body=314, callers=0
-//   SetLocaleTableFileName                                       @ 006ae658  body=26, callers=0
-//   SetLocaleTableListFileName                                   @ 006ae690  body=26, callers=0
-//   SetLocaleTableListUseTags                                    @ 006ae760  body=30, callers=0
+//   AddLocaleTableList                                           @ 006ae798  body=63, c=0/3
+//   DeleteLocaleTableList                                        @ 006ae7d8  body=66, c=0/3
+//   GetLocaleTableFileName                                       @ 006ae63c  body=26, c=0/2
+//   GetLocaleTableItem                                           @ 006ae6ac  body=35, c=0/2
+//   GetLocaleTableListFileName                                   @ 006ae674  body=26, c=0/2
+//   GetLocaleTableListItemByID                                   @ 006ae70c  body=60, c=0/2
+//   GetLocaleTableListItemByIndex                                @ 006ae6d0  body=60, c=0/2
+//   GetLocaleTableListUseTags                                    @ 006ae748  body=21, c=0/1
+//   SaveLocaleTableList                                          @ 006ae85c  body=314, c=0/10
+//   SetLocaleTableFileName                                       @ 006ae658  body=26, c=0/2
+//   SetLocaleTableListFileName                                   @ 006ae690  body=26, c=0/2
+//   SetLocaleTableListUseTags                                    @ 006ae760  body=30, c=0/1
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      006ae798
-// name:      AddLocaleTableList
-// signature: DWS-native: function AddLocaleTableList(const id, filename: String): Integer
-// body_size: 63
-// callers (0): (none)
-// callees (3): FUN_005ddfd0, FUN_005de0bc, GetDMScriptRoot
-// ====================================================================== //
+// --- AddLocaleTableList  @006ae798  body=63  c=0/3 ---
+//   callees: FUN_005ddfd0, FUN_005de0bc, GetDMScriptRoot
 
 
 /* DWS-native: function AddLocaleTableList(const id, filename: String): Integer */
@@ -45,14 +39,8 @@ int __stdcall AddLocaleTableList(char *id,char *filename)
 }
 
 
-// ====================================================================== //
-// addr:      006ae7d8
-// name:      DeleteLocaleTableList
-// signature: DWS-native: procedure DeleteLocaleTableList(const ind: Integer)
-// body_size: 66
-// callers (0): (none)
-// callees (3): FUN_005de0b0, FUN_005de0bc, GetDMScriptRoot
-// ====================================================================== //
+// --- DeleteLocaleTableList  @006ae7d8  body=66  c=0/3 ---
+//   callees: FUN_005de0b0, FUN_005de0bc, GetDMScriptRoot
 
 
 /* DWS-native: procedure DeleteLocaleTableList(const ind: Integer) */
@@ -74,14 +62,8 @@ void __stdcall DeleteLocaleTableList(int ind)
 }
 
 
-// ====================================================================== //
-// addr:      006ae63c
-// name:      GetLocaleTableFileName
-// signature: DWS-native: function GetLocaleTableFileName: String
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_00753d44, GetDMScriptRoot
-// ====================================================================== //
+// --- GetLocaleTableFileName  @006ae63c  body=26  c=0/2 ---
+//   callees: FUN_00753d44, GetDMScriptRoot
 
 
 /* DWS-native: function GetLocaleTableFileName: String */
@@ -99,14 +81,8 @@ char * __stdcall GetLocaleTableFileName(void)
 }
 
 
-// ====================================================================== //
-// addr:      006ae6ac
-// name:      GetLocaleTableItem
-// signature: DWS-native: function GetLocaleTableItem(const skey: String): String
-// body_size: 35
-// callers (0): (none)
-// callees (2): FUN_005ddbe8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetLocaleTableItem  @006ae6ac  body=35  c=0/2 ---
+//   callees: FUN_005ddbe8, GetDMScriptRoot
 
 
 /* DWS-native: function GetLocaleTableItem(const skey: String): String */
@@ -125,14 +101,8 @@ char * __stdcall GetLocaleTableItem(char *skey)
 }
 
 
-// ====================================================================== //
-// addr:      006ae674
-// name:      GetLocaleTableListFileName
-// signature: DWS-native: function GetLocaleTableListFileName: String
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_00753ca0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetLocaleTableListFileName  @006ae674  body=26  c=0/2 ---
+//   callees: FUN_00753ca0, GetDMScriptRoot
 
 
 /* DWS-native: function GetLocaleTableListFileName: String */
@@ -150,14 +120,8 @@ char * __stdcall GetLocaleTableListFileName(void)
 }
 
 
-// ====================================================================== //
-// addr:      006ae70c
-// name:      GetLocaleTableListItemByID
-// signature: DWS-native: function GetLocaleTableListItemByID(const sid, skey: String): String
-// body_size: 60
-// callers (0): (none)
-// callees (2): FUN_005de22c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetLocaleTableListItemByID  @006ae70c  body=60  c=0/2 ---
+//   callees: FUN_005de22c, GetDMScriptRoot
 
 
 /* DWS-native: function GetLocaleTableListItemByID(const sid, skey: String): String */
@@ -180,14 +144,8 @@ char * __stdcall GetLocaleTableListItemByID(char *sid,char *skey)
 }
 
 
-// ====================================================================== //
-// addr:      006ae6d0
-// name:      GetLocaleTableListItemByIndex
-// signature: DWS-native: function GetLocaleTableListItemByIndex(const ind: Integer; const skey: String): String
-// body_size: 60
-// callers (0): (none)
-// callees (2): FUN_005de18c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetLocaleTableListItemByIndex  @006ae6d0  body=60  c=0/2 ---
+//   callees: FUN_005de18c, GetDMScriptRoot
 
 
 /* DWS-native: function GetLocaleTableListItemByIndex(const ind: Integer; const skey: String):
@@ -211,14 +169,8 @@ char * __stdcall GetLocaleTableListItemByIndex(int ind,char *skey)
 }
 
 
-// ====================================================================== //
-// addr:      006ae748
-// name:      GetLocaleTableListUseTags
-// signature: DWS-native: function GetLocaleTableListUseTags: Boolean
-// body_size: 21
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- GetLocaleTableListUseTags  @006ae748  body=21  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function GetLocaleTableListUseTags: Boolean */
@@ -233,14 +185,8 @@ bool __stdcall GetLocaleTableListUseTags(void)
 }
 
 
-// ====================================================================== //
-// addr:      006ae85c
-// name:      SaveLocaleTableList
-// signature: DWS-native: procedure SaveLocaleTableList(const ind: Integer; const filename: String)
-// body_size: 314
-// callers (0): (none)
-// callees (10): FUN_00405424, FUN_00405498, FUN_0040be30, FUN_005ddac8, FUN_005ddb8c, FUN_005dddb0, FUN_005de0bc, FUN_005de178, ... +2 more
-// ====================================================================== //
+// --- SaveLocaleTableList  @006ae85c  body=314  c=0/10 ---
+//   callees: FUN_00405424, FUN_00405498, FUN_0040be30, FUN_005ddac8, FUN_005ddb8c, FUN_005dddb0, FUN_005de0bc, FUN_005de178, ... +2 more
 
 
 /* DWS-native: procedure SaveLocaleTableList(const ind: Integer; const filename: String) */
@@ -323,14 +269,8 @@ void __stdcall SaveLocaleTableList(int ind,char *filename)
 }
 
 
-// ====================================================================== //
-// addr:      006ae658
-// name:      SetLocaleTableFileName
-// signature: DWS-native: procedure SetLocaleTableFileName(const val: String)
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_00753cbc, GetDMScriptRoot
-// ====================================================================== //
+// --- SetLocaleTableFileName  @006ae658  body=26  c=0/2 ---
+//   callees: FUN_00753cbc, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetLocaleTableFileName(const val: String) */
@@ -346,14 +286,8 @@ void __stdcall SetLocaleTableFileName(char *val)
 }
 
 
-// ====================================================================== //
-// addr:      006ae690
-// name:      SetLocaleTableListFileName
-// signature: DWS-native: procedure SetLocaleTableListFileName(const val: String)
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_00753c18, GetDMScriptRoot
-// ====================================================================== //
+// --- SetLocaleTableListFileName  @006ae690  body=26  c=0/2 ---
+//   callees: FUN_00753c18, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetLocaleTableListFileName(const val: String) */
@@ -369,14 +303,8 @@ void __stdcall SetLocaleTableListFileName(char *val)
 }
 
 
-// ====================================================================== //
-// addr:      006ae760
-// name:      SetLocaleTableListUseTags
-// signature: DWS-native: procedure SetLocaleTableListUseTags(const val: Boolean)
-// body_size: 30
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- SetLocaleTableListUseTags  @006ae760  body=30  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: procedure SetLocaleTableListUseTags(const val: Boolean) */

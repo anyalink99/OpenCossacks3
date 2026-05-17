@@ -4,33 +4,27 @@
 // =============================================================== //
 //
 // Table of contents:
-//   WideStringAdd                                                @ 0060f0a4  body=96, callers=0
-//   WideStringAssign                                             @ 0060f060  body=68, callers=0
-//   WideStringAssignString                                       @ 0060eef0  body=43, callers=0
-//   WideStringAssignStringCoded                                  @ 0060ef44  body=284, callers=0
-//   WideStringEmpty                                              @ 0060f104  body=48, callers=0
-//   WideStringLength                                             @ 0060f1f8  body=34, callers=0
-//   WideStringLoadStringLocaleTableItem                          @ 0060ebc0  body=104, callers=0
-//   WideStringLoadStringLocaleTableListItemByID                  @ 0060edac  body=110, callers=0
-//   WideStringLoadStringLocaleTableListItemByIndex               @ 0060ecb4  body=110, callers=0
-//   WideStringLoadToString                                       @ 0060ee28  body=43, callers=0
-//   WideStringLoadToStringCoded                                  @ 0060ee54  body=140, callers=0
-//   WideStringLoadWideLocaleTableItem                            @ 0060eb48  body=104, callers=0
-//   WideStringLoadWideLocaleTableListItemByID                    @ 0060ed30  body=108, callers=0
-//   WideStringLoadWideLocaleTableListItemByIndex                 @ 0060ec38  body=108, callers=0
-//   WideStringReplace                                            @ 0060f134  body=175, callers=0
-//   WideStringToString                                           @ 0060f21c  body=46, callers=0
+//   WideStringAdd                                                @ 0060f0a4  body=96, c=0/2
+//   WideStringAssign                                             @ 0060f060  body=68, c=0/2
+//   WideStringAssignString                                       @ 0060eef0  body=43, c=0/2
+//   WideStringAssignStringCoded                                  @ 0060ef44  body=284, c=0/6
+//   WideStringEmpty                                              @ 0060f104  body=48, c=0/2
+//   WideStringLength                                             @ 0060f1f8  body=34, c=0/2
+//   WideStringLoadStringLocaleTableItem                          @ 0060ebc0  body=104, c=0/5
+//   WideStringLoadStringLocaleTableListItemByID                  @ 0060edac  body=110, c=0/5
+//   WideStringLoadStringLocaleTableListItemByIndex               @ 0060ecb4  body=110, c=0/5
+//   WideStringLoadToString                                       @ 0060ee28  body=43, c=0/2
+//   WideStringLoadToStringCoded                                  @ 0060ee54  body=140, c=0/5
+//   WideStringLoadWideLocaleTableItem                            @ 0060eb48  body=104, c=0/5
+//   WideStringLoadWideLocaleTableListItemByID                    @ 0060ed30  body=108, c=0/5
+//   WideStringLoadWideLocaleTableListItemByIndex                 @ 0060ec38  body=108, c=0/5
+//   WideStringReplace                                            @ 0060f134  body=175, c=0/4
+//   WideStringToString                                           @ 0060f21c  body=46, c=0/2
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      0060f0a4
-// name:      WideStringAdd
-// signature: DWS-native: procedure WideStringAdd(argres: Integer; arg1: Integer; arg2: Integer)
-// body_size: 96
-// callers (0): (none)
-// callees (2): FUN_00405df0, FUN_004a6e54
-// ====================================================================== //
+// --- WideStringAdd  @0060f0a4  body=96  c=0/2 ---
+//   callees: FUN_00405df0, FUN_004a6e54
 
 
 /* DWS-native: procedure WideStringAdd(argres: Integer; arg1: Integer; arg2: Integer) */
@@ -51,14 +45,8 @@ void __stdcall WideStringAdd(int argres,int arg1,int arg2)
 }
 
 
-// ====================================================================== //
-// addr:      0060f060
-// name:      WideStringAssign
-// signature: DWS-native: procedure WideStringAssign(argres: Integer; arg1: Integer)
-// body_size: 68
-// callers (0): (none)
-// callees (2): FUN_00405b84, FUN_004a6e54
-// ====================================================================== //
+// --- WideStringAssign  @0060f060  body=68  c=0/2 ---
+//   callees: FUN_00405b84, FUN_004a6e54
 
 
 /* DWS-native: procedure WideStringAssign(argres: Integer; arg1: Integer) */
@@ -76,14 +64,8 @@ void __stdcall WideStringAssign(int argres,int arg1)
 }
 
 
-// ====================================================================== //
-// addr:      0060eef0
-// name:      WideStringAssignString
-// signature: DWS-native: procedure WideStringAssignString(argres: Integer; const str: String)
-// body_size: 43
-// callers (0): (none)
-// callees (2): FUN_00405cf8, FUN_004a6e54
-// ====================================================================== //
+// --- WideStringAssignString  @0060eef0  body=43  c=0/2 ---
+//   callees: FUN_00405cf8, FUN_004a6e54
 
 
 /* DWS-native: procedure WideStringAssignString(argres: Integer; const str: String) */
@@ -99,14 +81,8 @@ void __stdcall WideStringAssignString(int argres,char *str)
 }
 
 
-// ====================================================================== //
-// addr:      0060ef44
-// name:      WideStringAssignStringCoded
-// signature: DWS-native: procedure WideStringAssignStringCoded(argres: Integer; const str: String)
-// body_size: 284
-// callers (0): (none)
-// callees (6): FUN_004056c0, FUN_00405cf8, FUN_00405d84, FUN_004060ec, FUN_004a6e54, FUN_0060ef1c
-// ====================================================================== //
+// --- WideStringAssignStringCoded  @0060ef44  body=284  c=0/6 ---
+//   callees: FUN_004056c0, FUN_00405cf8, FUN_00405d84, FUN_004060ec, FUN_004a6e54, FUN_0060ef1c
 
 
 /* DWS-native: procedure WideStringAssignStringCoded(argres: Integer; const str: String) */
@@ -153,14 +129,8 @@ void __stdcall WideStringAssignStringCoded(int argres,char *str)
 }
 
 
-// ====================================================================== //
-// addr:      0060f104
-// name:      WideStringEmpty
-// signature: DWS-native: procedure WideStringEmpty(argres: Integer)
-// body_size: 48
-// callers (0): (none)
-// callees (2): FUN_00405b84, FUN_004a6e54
-// ====================================================================== //
+// --- WideStringEmpty  @0060f104  body=48  c=0/2 ---
+//   callees: FUN_00405b84, FUN_004a6e54
 
 
 /* DWS-native: procedure WideStringEmpty(argres: Integer) */
@@ -176,14 +146,8 @@ void __stdcall WideStringEmpty(int argres)
 }
 
 
-// ====================================================================== //
-// addr:      0060f1f8
-// name:      WideStringLength
-// signature: DWS-native: function WideStringLength(arg: Integer): Integer
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_00405d84, FUN_004a6e54
-// ====================================================================== //
+// --- WideStringLength  @0060f1f8  body=34  c=0/2 ---
+//   callees: FUN_00405d84, FUN_004a6e54
 
 
 /* DWS-native: function WideStringLength(arg: Integer): Integer */
@@ -199,14 +163,8 @@ int __stdcall WideStringLength(int arg)
 }
 
 
-// ====================================================================== //
-// addr:      0060ebc0
-// name:      WideStringLoadStringLocaleTableItem
-// signature: DWS-native: procedure WideStringLoadStringLocaleTableItem(argres: Integer; const skey: String)
-// body_size: 104
-// callers (0): (none)
-// callees (5): FUN_00405400, FUN_00405cf8, FUN_004a6e54, FUN_005ddbe8, GetDMScriptRoot
-// ====================================================================== //
+// --- WideStringLoadStringLocaleTableItem  @0060ebc0  body=104  c=0/5 ---
+//   callees: FUN_00405400, FUN_00405cf8, FUN_004a6e54, FUN_005ddbe8, GetDMScriptRoot
 
 
 /* DWS-native: procedure WideStringLoadStringLocaleTableItem(argres: Integer; const skey: String) */
@@ -241,14 +199,8 @@ void __stdcall WideStringLoadStringLocaleTableItem(int argres,char *skey)
 }
 
 
-// ====================================================================== //
-// addr:      0060edac
-// name:      WideStringLoadStringLocaleTableListItemByID
-// signature: DWS-native: procedure WideStringLoadStringLocaleTableListItemByID(argres: Integer; const sid, skey: String)
-// body_size: 110
-// callers (0): (none)
-// callees (5): FUN_00405400, FUN_00405cf8, FUN_004a6e54, FUN_005de22c, GetDMScriptRoot
-// ====================================================================== //
+// --- WideStringLoadStringLocaleTableListItemByID  @0060edac  body=110  c=0/5 ---
+//   callees: FUN_00405400, FUN_00405cf8, FUN_004a6e54, FUN_005de22c, GetDMScriptRoot
 
 
 /* DWS-native: procedure WideStringLoadStringLocaleTableListItemByID(argres: Integer; const sid,
@@ -288,14 +240,8 @@ void __stdcall WideStringLoadStringLocaleTableListItemByID(int argres,char *sid,
 }
 
 
-// ====================================================================== //
-// addr:      0060ecb4
-// name:      WideStringLoadStringLocaleTableListItemByIndex
-// signature: DWS-native: procedure WideStringLoadStringLocaleTableListItemByIndex(argres, ind: Integer; const skey: String)
-// body_size: 110
-// callers (0): (none)
-// callees (5): FUN_00405400, FUN_00405cf8, FUN_004a6e54, FUN_005de18c, GetDMScriptRoot
-// ====================================================================== //
+// --- WideStringLoadStringLocaleTableListItemByIndex  @0060ecb4  body=110  c=0/5 ---
+//   callees: FUN_00405400, FUN_00405cf8, FUN_004a6e54, FUN_005de18c, GetDMScriptRoot
 
 
 /* DWS-native: procedure WideStringLoadStringLocaleTableListItemByIndex(argres, ind: Integer; const
@@ -335,14 +281,8 @@ void __stdcall WideStringLoadStringLocaleTableListItemByIndex(int argres,int ind
 }
 
 
-// ====================================================================== //
-// addr:      0060ee28
-// name:      WideStringLoadToString
-// signature: DWS-native: procedure WideStringLoadToString(var str: String; argres: Integer)
-// body_size: 43
-// callers (0): (none)
-// callees (2): FUN_00405688, FUN_004a6e54
-// ====================================================================== //
+// --- WideStringLoadToString  @0060ee28  body=43  c=0/2 ---
+//   callees: FUN_00405688, FUN_004a6e54
 
 
 /* DWS-native: procedure WideStringLoadToString(var str: String; argres: Integer) */
@@ -358,14 +298,8 @@ void __stdcall WideStringLoadToString(char **str,int argres)
 }
 
 
-// ====================================================================== //
-// addr:      0060ee54
-// name:      WideStringLoadToStringCoded
-// signature: DWS-native: procedure WideStringLoadToStringCoded(var str: String; argres: Integer)
-// body_size: 140
-// callers (0): (none)
-// callees (5): FUN_00405400, FUN_004056c8, FUN_00405d84, FUN_0040c950, FUN_004a6e54
-// ====================================================================== //
+// --- WideStringLoadToStringCoded  @0060ee54  body=140  c=0/5 ---
+//   callees: FUN_00405400, FUN_004056c8, FUN_00405d84, FUN_0040c950, FUN_004a6e54
 
 
 /* DWS-native: procedure WideStringLoadToStringCoded(var str: String; argres: Integer) */
@@ -410,14 +344,8 @@ void __stdcall WideStringLoadToStringCoded(char **str,int argres)
 }
 
 
-// ====================================================================== //
-// addr:      0060eb48
-// name:      WideStringLoadWideLocaleTableItem
-// signature: DWS-native: procedure WideStringLoadWideLocaleTableItem(argres: Integer; const skey: String)
-// body_size: 104
-// callers (0): (none)
-// callees (5): FUN_00405b48, FUN_00405b84, FUN_004a6e54, FUN_005ded98, GetDMScriptRoot
-// ====================================================================== //
+// --- WideStringLoadWideLocaleTableItem  @0060eb48  body=104  c=0/5 ---
+//   callees: FUN_00405b48, FUN_00405b84, FUN_004a6e54, FUN_005ded98, GetDMScriptRoot
 
 
 /* DWS-native: procedure WideStringLoadWideLocaleTableItem(argres: Integer; const skey: String) */
@@ -452,14 +380,8 @@ void __stdcall WideStringLoadWideLocaleTableItem(int argres,char *skey)
 }
 
 
-// ====================================================================== //
-// addr:      0060ed30
-// name:      WideStringLoadWideLocaleTableListItemByID
-// signature: DWS-native: procedure WideStringLoadWideLocaleTableListItemByID(argres: Integer; const sid, skey: String)
-// body_size: 108
-// callers (0): (none)
-// callees (5): FUN_00405b48, FUN_00405b84, FUN_004a6e54, FUN_005df00c, GetDMScriptRoot
-// ====================================================================== //
+// --- WideStringLoadWideLocaleTableListItemByID  @0060ed30  body=108  c=0/5 ---
+//   callees: FUN_00405b48, FUN_00405b84, FUN_004a6e54, FUN_005df00c, GetDMScriptRoot
 
 
 /* DWS-native: procedure WideStringLoadWideLocaleTableListItemByID(argres: Integer; const sid, skey:
@@ -497,14 +419,8 @@ void __stdcall WideStringLoadWideLocaleTableListItemByID(int argres,char *sid,ch
 }
 
 
-// ====================================================================== //
-// addr:      0060ec38
-// name:      WideStringLoadWideLocaleTableListItemByIndex
-// signature: DWS-native: procedure WideStringLoadWideLocaleTableListItemByIndex(argres, ind: Integer; const skey: String)
-// body_size: 108
-// callers (0): (none)
-// callees (5): FUN_00405b48, FUN_00405b84, FUN_004a6e54, FUN_005defc0, GetDMScriptRoot
-// ====================================================================== //
+// --- WideStringLoadWideLocaleTableListItemByIndex  @0060ec38  body=108  c=0/5 ---
+//   callees: FUN_00405b48, FUN_00405b84, FUN_004a6e54, FUN_005defc0, GetDMScriptRoot
 
 
 /* DWS-native: procedure WideStringLoadWideLocaleTableListItemByIndex(argres, ind: Integer; const
@@ -542,14 +458,8 @@ void __stdcall WideStringLoadWideLocaleTableListItemByIndex(int argres,int ind,c
 }
 
 
-// ====================================================================== //
-// addr:      0060f134
-// name:      WideStringReplace
-// signature: DWS-native: procedure WideStringReplace(argres: Integer; argsource: Integer; argwhat: Integer; argwith: Integer)
-// body_size: 175
-// callers (0): (none)
-// callees (4): FUN_00405b48, FUN_00405b84, FUN_004a6e54, FUN_0053e138
-// ====================================================================== //
+// --- WideStringReplace  @0060f134  body=175  c=0/4 ---
+//   callees: FUN_00405b48, FUN_00405b84, FUN_004a6e54, FUN_0053e138
 
 
 /* DWS-native: procedure WideStringReplace(argres: Integer; argsource: Integer; argwhat: Integer;
@@ -590,14 +500,8 @@ void __stdcall WideStringReplace(int argres,int argsource,int argwhat,int argwit
 }
 
 
-// ====================================================================== //
-// addr:      0060f21c
-// name:      WideStringToString
-// signature: DWS-native: function WideStringToString(arg, codepage: Integer): String
-// body_size: 46
-// callers (0): (none)
-// callees (2): FUN_004a6e54, FUN_0053df88
-// ====================================================================== //
+// --- WideStringToString  @0060f21c  body=46  c=0/2 ---
+//   callees: FUN_004a6e54, FUN_0053df88
 
 
 /* DWS-native: function WideStringToString(arg, codepage: Integer): String */

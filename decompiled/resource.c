@@ -4,30 +4,24 @@
 // =============================================================== //
 //
 // Table of contents:
-//   GetResourceExtDDSBuffEnable                                  @ 006b86f8  body=6, callers=0
-//   GetResourceExtOSMFileEnable                                  @ 006b8710  body=6, callers=0
-//   GetResourceLODActorLibraryCount                              @ 006b4968  body=23, callers=0
-//   GetResourceLODActorLibraryLibActorHandleByIndex              @ 006b49c0  body=43, callers=0
-//   GetResourceLODActorLibraryLibActorNameByIndex                @ 006b4980  body=63, callers=0
-//   GetResourceTexturesLODBias                                   @ 006b4a00  body=223, callers=0
-//   ResourceLODActorLibraryDestroyImposterHandles                @ 006b4950  body=23, callers=0
-//   ResourceLODActorLibraryFullReload                            @ 006b4804  body=330, callers=0
-//   ResourceLODActorLibraryFullRequestPools                      @ 006b477c  body=136, callers=0
-//   ResourceTexturesReload                                       @ 006b49ec  body=19, callers=0
-//   SetResourceExtDDSBuffEnable                                  @ 006b8700  body=15, callers=0
-//   SetResourceExtOSMFileEnable                                  @ 006b8718  body=15, callers=0
-//   SetResourceTexturesLODBias                                   @ 006b4aec  body=233, callers=0
+//   GetResourceExtDDSBuffEnable                                  @ 006b86f8  body=6, c=0/1
+//   GetResourceExtOSMFileEnable                                  @ 006b8710  body=6, c=0/1
+//   GetResourceLODActorLibraryCount                              @ 006b4968  body=23, c=0/2
+//   GetResourceLODActorLibraryLibActorHandleByIndex              @ 006b49c0  body=43, c=0/2
+//   GetResourceLODActorLibraryLibActorNameByIndex                @ 006b4980  body=63, c=0/4
+//   GetResourceTexturesLODBias                                   @ 006b4a00  body=223, c=0/12
+//   ResourceLODActorLibraryDestroyImposterHandles                @ 006b4950  body=23, c=0/2
+//   ResourceLODActorLibraryFullReload                            @ 006b4804  body=330, c=0/12
+//   ResourceLODActorLibraryFullRequestPools                      @ 006b477c  body=136, c=0/7
+//   ResourceTexturesReload                                       @ 006b49ec  body=19, c=0/2
+//   SetResourceExtDDSBuffEnable                                  @ 006b8700  body=15, c=0/1
+//   SetResourceExtOSMFileEnable                                  @ 006b8718  body=15, c=0/1
+//   SetResourceTexturesLODBias                                   @ 006b4aec  body=233, c=0/14
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      006b86f8
-// name:      GetResourceExtDDSBuffEnable
-// signature: DWS-native: function GetResourceExtDDSBuffEnable: Boolean
-// body_size: 6
-// callers (0): (none)
-// callees (1): FUN_0088d8f8
-// ====================================================================== //
+// --- GetResourceExtDDSBuffEnable  @006b86f8  body=6  c=0/1 ---
+//   callees: FUN_0088d8f8
 
 
 /* DWS-native: function GetResourceExtDDSBuffEnable: Boolean */
@@ -42,14 +36,8 @@ bool __stdcall GetResourceExtDDSBuffEnable(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b8710
-// name:      GetResourceExtOSMFileEnable
-// signature: DWS-native: function GetResourceExtOSMFileEnable: Boolean
-// body_size: 6
-// callers (0): (none)
-// callees (1): FUN_00553a60
-// ====================================================================== //
+// --- GetResourceExtOSMFileEnable  @006b8710  body=6  c=0/1 ---
+//   callees: FUN_00553a60
 
 
 /* DWS-native: function GetResourceExtOSMFileEnable: Boolean */
@@ -64,14 +52,8 @@ bool __stdcall GetResourceExtOSMFileEnable(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b4968
-// name:      GetResourceLODActorLibraryCount
-// signature: DWS-native: function GetResourceLODActorLibraryCount: Integer
-// body_size: 23
-// callers (0): (none)
-// callees (2): FUN_00425ddc, GetDMScriptRoot
-// ====================================================================== //
+// --- GetResourceLODActorLibraryCount  @006b4968  body=23  c=0/2 ---
+//   callees: FUN_00425ddc, GetDMScriptRoot
 
 
 /* DWS-native: function GetResourceLODActorLibraryCount: Integer */
@@ -87,14 +69,8 @@ int __stdcall GetResourceLODActorLibraryCount(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b49c0
-// name:      GetResourceLODActorLibraryLibActorHandleByIndex
-// signature: DWS-native: function GetResourceLODActorLibraryLibActorHandleByIndex(index: integer): Integer
-// body_size: 43
-// callers (0): (none)
-// callees (2): FUN_00567e34, GetDMScriptRoot
-// ====================================================================== //
+// --- GetResourceLODActorLibraryLibActorHandleByIndex  @006b49c0  body=43  c=0/2 ---
+//   callees: FUN_00567e34, GetDMScriptRoot
 
 
 /* DWS-native: function GetResourceLODActorLibraryLibActorHandleByIndex(index: integer): Integer */
@@ -116,14 +92,8 @@ int __stdcall GetResourceLODActorLibraryLibActorHandleByIndex(int index)
 }
 
 
-// ====================================================================== //
-// addr:      006b4980
-// name:      GetResourceLODActorLibraryLibActorNameByIndex
-// signature: DWS-native: function GetResourceLODActorLibraryLibActorNameByIndex(index: integer): String
-// body_size: 63
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_00567b8c, FUN_00567e34, GetDMScriptRoot
-// ====================================================================== //
+// --- GetResourceLODActorLibraryLibActorNameByIndex  @006b4980  body=63  c=0/4 ---
+//   callees: FUN_00405400, FUN_00567b8c, FUN_00567e34, GetDMScriptRoot
 
 
 /* DWS-native: function GetResourceLODActorLibraryLibActorNameByIndex(index: integer): String */
@@ -148,14 +118,8 @@ char * __stdcall GetResourceLODActorLibraryLibActorNameByIndex(int index)
 }
 
 
-// ====================================================================== //
-// addr:      006b4a00
-// name:      GetResourceTexturesLODBias
-// signature: DWS-native: procedure GetResourceTexturesLODBias(matname, matlib: String; gohnd: Integer; var enabled: Boolean; var min, max: Float; var baselevel, maxlevel: Integer)
-// body_size: 223
-// callers (0): (none)
-// callees (12): FUN_00405424, FUN_004058b0, FUN_004ebdd0, FUN_004ebdfc, FUN_004ebe48, FUN_004ebe94, FUN_004ebeec, FUN_004ef158, ... +4 more
-// ====================================================================== //
+// --- GetResourceTexturesLODBias  @006b4a00  body=223  c=0/12 ---
+//   callees: FUN_00405424, FUN_004058b0, FUN_004ebdd0, FUN_004ebdfc, FUN_004ebe48, FUN_004ebe94, FUN_004ebeec, FUN_004ef158, ... +4 more
 
 
 /* DWS-native: procedure GetResourceTexturesLODBias(matname, matlib: String; gohnd: Integer; var
@@ -230,14 +194,8 @@ GetResourceTexturesLODBias
 }
 
 
-// ====================================================================== //
-// addr:      006b4950
-// name:      ResourceLODActorLibraryDestroyImposterHandles
-// signature: DWS-native: procedure ResourceLODActorLibraryDestroyImposterHandles
-// body_size: 23
-// callers (0): (none)
-// callees (2): FUN_005682ec, GetDMScriptRoot
-// ====================================================================== //
+// --- ResourceLODActorLibraryDestroyImposterHandles  @006b4950  body=23  c=0/2 ---
+//   callees: FUN_005682ec, GetDMScriptRoot
 
 
 /* DWS-native: procedure ResourceLODActorLibraryDestroyImposterHandles */
@@ -253,14 +211,8 @@ void __stdcall ResourceLODActorLibraryDestroyImposterHandles(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b4804
-// name:      ResourceLODActorLibraryFullReload
-// signature: DWS-native: procedure ResourceLODActorLibraryFullReload
-// body_size: 330
-// callers (0): (none)
-// callees (12): FUN_00425ddc, FUN_00567ab4, FUN_00567db0, FUN_00567e0c, FUN_00567e34, FUN_0078e3e8, FUN_0078edec, FUN_0078f8e4, ... +4 more
-// ====================================================================== //
+// --- ResourceLODActorLibraryFullReload  @006b4804  body=330  c=0/12 ---
+//   callees: FUN_00425ddc, FUN_00567ab4, FUN_00567db0, FUN_00567e0c, FUN_00567e34, FUN_0078e3e8, FUN_0078edec, FUN_0078f8e4, ... +4 more
 
 
 /* DWS-native: procedure ResourceLODActorLibraryFullReload */
@@ -346,14 +298,8 @@ void __stdcall ResourceLODActorLibraryFullReload(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b477c
-// name:      ResourceLODActorLibraryFullRequestPools
-// signature: DWS-native: procedure ResourceLODActorLibraryFullRequestPools
-// body_size: 136
-// callers (0): (none)
-// callees (7): FUN_0078e3e8, FUN_0078edec, FUN_0078f8e4, FUN_0078fff4, FUN_007ced7c, FUN_007cedb4, GetDMScriptRoot
-// ====================================================================== //
+// --- ResourceLODActorLibraryFullRequestPools  @006b477c  body=136  c=0/7 ---
+//   callees: FUN_0078e3e8, FUN_0078edec, FUN_0078f8e4, FUN_0078fff4, FUN_007ced7c, FUN_007cedb4, GetDMScriptRoot
 
 
 /* DWS-native: procedure ResourceLODActorLibraryFullRequestPools */
@@ -399,14 +345,8 @@ void __stdcall ResourceLODActorLibraryFullRequestPools(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b49ec
-// name:      ResourceTexturesReload
-// signature: DWS-native: procedure ResourceTexturesReload
-// body_size: 19
-// callers (0): (none)
-// callees (2): FUN_00754088, GetDMScriptRoot
-// ====================================================================== //
+// --- ResourceTexturesReload  @006b49ec  body=19  c=0/2 ---
+//   callees: FUN_00754088, GetDMScriptRoot
 
 
 /* DWS-native: procedure ResourceTexturesReload */
@@ -422,14 +362,8 @@ void __stdcall ResourceTexturesReload(void)
 }
 
 
-// ====================================================================== //
-// addr:      006b8700
-// name:      SetResourceExtDDSBuffEnable
-// signature: DWS-native: procedure SetResourceExtDDSBuffEnable(const val: Boolean)
-// body_size: 15
-// callers (0): (none)
-// callees (1): FUN_0088d900
-// ====================================================================== //
+// --- SetResourceExtDDSBuffEnable  @006b8700  body=15  c=0/1 ---
+//   callees: FUN_0088d900
 
 
 /* DWS-native: procedure SetResourceExtDDSBuffEnable(const val: Boolean) */
@@ -442,14 +376,8 @@ void __stdcall SetResourceExtDDSBuffEnable(bool val)
 }
 
 
-// ====================================================================== //
-// addr:      006b8718
-// name:      SetResourceExtOSMFileEnable
-// signature: DWS-native: procedure SetResourceExtOSMFileEnable(const val: Boolean)
-// body_size: 15
-// callers (0): (none)
-// callees (1): FUN_00553a68
-// ====================================================================== //
+// --- SetResourceExtOSMFileEnable  @006b8718  body=15  c=0/1 ---
+//   callees: FUN_00553a68
 
 
 /* DWS-native: procedure SetResourceExtOSMFileEnable(const val: Boolean) */
@@ -462,14 +390,8 @@ void __stdcall SetResourceExtOSMFileEnable(bool val)
 }
 
 
-// ====================================================================== //
-// addr:      006b4aec
-// name:      SetResourceTexturesLODBias
-// signature: DWS-native: procedure SetResourceTexturesLODBias(matname, matlib: String; gohnd: Integer; enabled: Boolean; min, max: Float; baselevel, maxlevel: Integer)
-// body_size: 233
-// callers (0): (none)
-// callees (14): FUN_00405424, FUN_004058b0, FUN_004ebd78, FUN_004ebdd8, FUN_004ebe24, FUN_004ebe70, FUN_004ebec8, FUN_004ed22c, ... +6 more
-// ====================================================================== //
+// --- SetResourceTexturesLODBias  @006b4aec  body=233  c=0/14 ---
+//   callees: FUN_00405424, FUN_004058b0, FUN_004ebd78, FUN_004ebdd8, FUN_004ebe24, FUN_004ebe70, FUN_004ebec8, FUN_004ed22c, ... +6 more
 
 
 /* DWS-native: procedure SetResourceTexturesLODBias(matname, matlib: String; gohnd: Integer;

@@ -4,32 +4,26 @@
 // =============================================================== //
 //
 // Table of contents:
-//   GetTriggerEnabled                                            @ 006c5dc0  body=54, callers=0
-//   GetTriggerManagerEnabled                                     @ 006c5d78  body=31, callers=0
-//   GetTriggerManagerStateMachineHandle                          @ 006c5f4c  body=54, callers=0
-//   SetTriggerEnabled                                            @ 006c5df8  body=53, callers=0
-//   SetTriggerManagerEnabled                                     @ 006c5d98  body=39, callers=0
-//   TriggerManagerAdd                                            @ 006c5e70  body=51, callers=0
-//   TriggerManagerClear                                          @ 006c5e50  body=30, callers=0
-//   TriggerManagerDoRun                                          @ 006c5e30  body=30, callers=0
-//   TriggerManagerEventAdd                                       @ 006c5ea4  body=168, callers=0
-//   TriggerManagerFromParserStruct                               @ 006c6024  body=39, callers=0
-//   TriggerManagerLoadFromBinFile                                @ 006c5fac  body=39, callers=0
-//   TriggerManagerLoadFromTextFile                               @ 006c5ffc  body=39, callers=0
-//   TriggerManagerSaveToBinFile                                  @ 006c5f84  body=39, callers=0
-//   TriggerManagerSaveToTextFile                                 @ 006c5fd4  body=39, callers=0
-//   TriggerManagerToParserStruct                                 @ 006c604c  body=39, callers=0
+//   GetTriggerEnabled                                            @ 006c5dc0  body=54, c=0/3
+//   GetTriggerManagerEnabled                                     @ 006c5d78  body=31, c=0/2
+//   GetTriggerManagerStateMachineHandle                          @ 006c5f4c  body=54, c=0/3
+//   SetTriggerEnabled                                            @ 006c5df8  body=53, c=0/3
+//   SetTriggerManagerEnabled                                     @ 006c5d98  body=39, c=0/3
+//   TriggerManagerAdd                                            @ 006c5e70  body=51, c=0/4
+//   TriggerManagerClear                                          @ 006c5e50  body=30, c=0/3
+//   TriggerManagerDoRun                                          @ 006c5e30  body=30, c=0/3
+//   TriggerManagerEventAdd                                       @ 006c5ea4  body=168, c=0/8
+//   TriggerManagerFromParserStruct                               @ 006c6024  body=39, c=0/3
+//   TriggerManagerLoadFromBinFile                                @ 006c5fac  body=39, c=0/3
+//   TriggerManagerLoadFromTextFile                               @ 006c5ffc  body=39, c=0/3
+//   TriggerManagerSaveToBinFile                                  @ 006c5f84  body=39, c=0/3
+//   TriggerManagerSaveToTextFile                                 @ 006c5fd4  body=39, c=0/3
+//   TriggerManagerToParserStruct                                 @ 006c604c  body=39, c=0/3
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      006c5dc0
-// name:      GetTriggerEnabled
-// signature: DWS-native: function GetTriggerEnabled(const name: String): Boolean
-// body_size: 54
-// callers (0): (none)
-// callees (3): FUN_00705dcc, FUN_008611b8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetTriggerEnabled  @006c5dc0  body=54  c=0/3 ---
+//   callees: FUN_00705dcc, FUN_008611b8, GetDMScriptRoot
 
 
 /* DWS-native: function GetTriggerEnabled(const name: String): Boolean */
@@ -61,14 +55,8 @@ bool __stdcall GetTriggerEnabled(char *name)
 }
 
 
-// ====================================================================== //
-// addr:      006c5d78
-// name:      GetTriggerManagerEnabled
-// signature: DWS-native: function GetTriggerManagerEnabled(): Boolean
-// body_size: 31
-// callers (0): (none)
-// callees (2): FUN_00705dcc, GetDMScriptRoot
-// ====================================================================== //
+// --- GetTriggerManagerEnabled  @006c5d78  body=31  c=0/2 ---
+//   callees: FUN_00705dcc, GetDMScriptRoot
 
 
 /* DWS-native: function GetTriggerManagerEnabled(): Boolean */
@@ -89,14 +77,8 @@ bool __stdcall GetTriggerManagerEnabled(void)
 }
 
 
-// ====================================================================== //
-// addr:      006c5f4c
-// name:      GetTriggerManagerStateMachineHandle
-// signature: DWS-native: function GetTriggerManagerStateMachineHandle(const triggername : String) : Integer
-// body_size: 54
-// callers (0): (none)
-// callees (3): FUN_00705dcc, FUN_008611b8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetTriggerManagerStateMachineHandle  @006c5f4c  body=54  c=0/3 ---
+//   callees: FUN_00705dcc, FUN_008611b8, GetDMScriptRoot
 
 
 /* DWS-native: function GetTriggerManagerStateMachineHandle(const triggername : String) : Integer */
@@ -127,14 +109,8 @@ int __stdcall GetTriggerManagerStateMachineHandle(char *triggername)
 }
 
 
-// ====================================================================== //
-// addr:      006c5df8
-// name:      SetTriggerEnabled
-// signature: DWS-native: procedure SetTriggerEnabled(const name: String; enabled: Boolean)
-// body_size: 53
-// callers (0): (none)
-// callees (3): FUN_00705dcc, FUN_008611b8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetTriggerEnabled  @006c5df8  body=53  c=0/3 ---
+//   callees: FUN_00705dcc, FUN_008611b8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetTriggerEnabled(const name: String; enabled: Boolean) */
@@ -162,14 +138,8 @@ void __stdcall SetTriggerEnabled(char *name,bool enabled)
 }
 
 
-// ====================================================================== //
-// addr:      006c5d98
-// name:      SetTriggerManagerEnabled
-// signature: DWS-native: procedure SetTriggerManagerEnabled(enabled: Boolean)
-// body_size: 39
-// callers (0): (none)
-// callees (3): FUN_00705dcc, FUN_00860f78, GetDMScriptRoot
-// ====================================================================== //
+// --- SetTriggerManagerEnabled  @006c5d98  body=39  c=0/3 ---
+//   callees: FUN_00705dcc, FUN_00860f78, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetTriggerManagerEnabled(enabled: Boolean) */
@@ -191,14 +161,8 @@ void __stdcall SetTriggerManagerEnabled(bool enabled)
 }
 
 
-// ====================================================================== //
-// addr:      006c5e70
-// name:      TriggerManagerAdd
-// signature: DWS-native: procedure TriggerManagerAdd(const name: String)
-// body_size: 51
-// callers (0): (none)
-// callees (4): FUN_00405454, FUN_00705dcc, FUN_008610e0, GetDMScriptRoot
-// ====================================================================== //
+// --- TriggerManagerAdd  @006c5e70  body=51  c=0/4 ---
+//   callees: FUN_00405454, FUN_00705dcc, FUN_008610e0, GetDMScriptRoot
 
 
 /* DWS-native: procedure TriggerManagerAdd(const name: String) */
@@ -220,14 +184,8 @@ void __stdcall TriggerManagerAdd(char *name)
 }
 
 
-// ====================================================================== //
-// addr:      006c5e50
-// name:      TriggerManagerClear
-// signature: DWS-native: procedure TriggerManagerClear
-// body_size: 30
-// callers (0): (none)
-// callees (3): FUN_00705dcc, FUN_00861204, GetDMScriptRoot
-// ====================================================================== //
+// --- TriggerManagerClear  @006c5e50  body=30  c=0/3 ---
+//   callees: FUN_00705dcc, FUN_00861204, GetDMScriptRoot
 
 
 /* DWS-native: procedure TriggerManagerClear */
@@ -248,14 +206,8 @@ void __stdcall TriggerManagerClear(void)
 }
 
 
-// ====================================================================== //
-// addr:      006c5e30
-// name:      TriggerManagerDoRun
-// signature: DWS-native: procedure TriggerManagerDoRun
-// body_size: 30
-// callers (0): (none)
-// callees (3): FUN_00705dcc, FUN_008610a4, GetDMScriptRoot
-// ====================================================================== //
+// --- TriggerManagerDoRun  @006c5e30  body=30  c=0/3 ---
+//   callees: FUN_00705dcc, FUN_008610a4, GetDMScriptRoot
 
 
 /* DWS-native: procedure TriggerManagerDoRun */
@@ -276,14 +228,8 @@ void __stdcall TriggerManagerDoRun(void)
 }
 
 
-// ====================================================================== //
-// addr:      006c5ea4
-// name:      TriggerManagerEventAdd
-// signature: DWS-native: procedure TriggerManagerEventAdd(const triggername, eventname : String; starttime, endtime, period : Float; eventtype, eventmode : Integer; const oneventstate : String; enabled : Boolean)
-// body_size: 168
-// callers (0): (none)
-// callees (8): FUN_00405454, FUN_00705dcc, FUN_00860340, FUN_00860358, FUN_00860d14, FUN_008610e0, FUN_008611b8, GetDMScriptRoot
-// ====================================================================== //
+// --- TriggerManagerEventAdd  @006c5ea4  body=168  c=0/8 ---
+//   callees: FUN_00405454, FUN_00705dcc, FUN_00860340, FUN_00860358, FUN_00860d14, FUN_008610e0, FUN_008611b8, GetDMScriptRoot
 
 
 /* DWS-native: procedure TriggerManagerEventAdd(const triggername, eventname : String; starttime,
@@ -329,14 +275,8 @@ TriggerManagerEventAdd
 }
 
 
-// ====================================================================== //
-// addr:      006c6024
-// name:      TriggerManagerFromParserStruct
-// signature: DWS-native: procedure TriggerManagerFromParserStruct(const parser : Integer)
-// body_size: 39
-// callers (0): (none)
-// callees (3): FUN_00705dcc, FUN_00861430, GetDMScriptRoot
-// ====================================================================== //
+// --- TriggerManagerFromParserStruct  @006c6024  body=39  c=0/3 ---
+//   callees: FUN_00705dcc, FUN_00861430, GetDMScriptRoot
 
 
 /* DWS-native: procedure TriggerManagerFromParserStruct(const parser : Integer) */
@@ -358,14 +298,8 @@ void __stdcall TriggerManagerFromParserStruct(int parser)
 }
 
 
-// ====================================================================== //
-// addr:      006c5fac
-// name:      TriggerManagerLoadFromBinFile
-// signature: DWS-native: procedure TriggerManagerLoadFromBinFile(const filename : String)
-// body_size: 39
-// callers (0): (none)
-// callees (3): FUN_00705dcc, FUN_00861330, GetDMScriptRoot
-// ====================================================================== //
+// --- TriggerManagerLoadFromBinFile  @006c5fac  body=39  c=0/3 ---
+//   callees: FUN_00705dcc, FUN_00861330, GetDMScriptRoot
 
 
 /* DWS-native: procedure TriggerManagerLoadFromBinFile(const filename : String) */
@@ -387,14 +321,8 @@ void __stdcall TriggerManagerLoadFromBinFile(char *filename)
 }
 
 
-// ====================================================================== //
-// addr:      006c5ffc
-// name:      TriggerManagerLoadFromTextFile
-// signature: DWS-native: procedure TriggerManagerLoadFromTextFile(const filename : String)
-// body_size: 39
-// callers (0): (none)
-// callees (3): FUN_00705dcc, FUN_008613d8, GetDMScriptRoot
-// ====================================================================== //
+// --- TriggerManagerLoadFromTextFile  @006c5ffc  body=39  c=0/3 ---
+//   callees: FUN_00705dcc, FUN_008613d8, GetDMScriptRoot
 
 
 /* DWS-native: procedure TriggerManagerLoadFromTextFile(const filename : String) */
@@ -416,14 +344,8 @@ void __stdcall TriggerManagerLoadFromTextFile(char *filename)
 }
 
 
-// ====================================================================== //
-// addr:      006c5f84
-// name:      TriggerManagerSaveToBinFile
-// signature: DWS-native: procedure TriggerManagerSaveToBinFile(const filename : String)
-// body_size: 39
-// callers (0): (none)
-// callees (3): FUN_00705dcc, FUN_008612d0, GetDMScriptRoot
-// ====================================================================== //
+// --- TriggerManagerSaveToBinFile  @006c5f84  body=39  c=0/3 ---
+//   callees: FUN_00705dcc, FUN_008612d0, GetDMScriptRoot
 
 
 /* DWS-native: procedure TriggerManagerSaveToBinFile(const filename : String) */
@@ -445,14 +367,8 @@ void __stdcall TriggerManagerSaveToBinFile(char *filename)
 }
 
 
-// ====================================================================== //
-// addr:      006c5fd4
-// name:      TriggerManagerSaveToTextFile
-// signature: DWS-native: procedure TriggerManagerSaveToTextFile(const filename : String)
-// body_size: 39
-// callers (0): (none)
-// callees (3): FUN_00705dcc, FUN_00861390, GetDMScriptRoot
-// ====================================================================== //
+// --- TriggerManagerSaveToTextFile  @006c5fd4  body=39  c=0/3 ---
+//   callees: FUN_00705dcc, FUN_00861390, GetDMScriptRoot
 
 
 /* DWS-native: procedure TriggerManagerSaveToTextFile(const filename : String) */
@@ -474,14 +390,8 @@ void __stdcall TriggerManagerSaveToTextFile(char *filename)
 }
 
 
-// ====================================================================== //
-// addr:      006c604c
-// name:      TriggerManagerToParserStruct
-// signature: DWS-native: procedure TriggerManagerToParserStruct(const parser : Integer)
-// body_size: 39
-// callers (0): (none)
-// callees (3): FUN_00705dcc, FUN_008614c8, GetDMScriptRoot
-// ====================================================================== //
+// --- TriggerManagerToParserStruct  @006c604c  body=39  c=0/3 ---
+//   callees: FUN_00705dcc, FUN_008614c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure TriggerManagerToParserStruct(const parser : Integer) */

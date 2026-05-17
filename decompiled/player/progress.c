@@ -4,38 +4,32 @@
 // =============================================================== //
 //
 // Table of contents:
-//   GetPlayerProgressOnEditByHandle                              @ 0069a034  body=31, callers=0
-//   GetPlayerProgressOnLanByHandle                               @ 00699ff4  body=31, callers=0
-//   GetPlayerProgressOnceByHandle                                @ 0069a074  body=31, callers=0
-//   GetPlayerProgressSectionAutoClear                            @ 0069a394  body=45, callers=0
-//   GetPlayerProgressSectionAutoClearInterval                    @ 0069a3e4  body=33, callers=0
-//   GetPlayerProgressSectionCount                                @ 0069a428  body=36, callers=0
-//   GetPlayerProgressSectionCountGOByIndex                       @ 0069a48c  body=66, callers=0
-//   GetPlayerProgressSectionGOHandleByIndex                      @ 0069a5e4  body=69, callers=0
-//   GetPlayerProgressSectionIndexByInterval                      @ 0069a4d0  body=40, callers=0
-//   GetPlayerProgressSectionIntervalByIndex                      @ 0069a44c  body=64, callers=0
-//   GetPlayerProgressSectionMax                                  @ 0069a2f4  body=8, callers=0
-//   GetPlayerProgressSectionMaxByHandle                          @ 0069a348  body=39, callers=0
-//   GetPlayerProgressSectionOnReachedFuncByIndex                 @ 0069a594  body=78, callers=0
-//   SetPlayerProgressOnEditByHandle                              @ 0069a054  body=30, callers=0
-//   SetPlayerProgressOnLanByHandle                               @ 0069a014  body=30, callers=0
-//   SetPlayerProgressOnceByHandle                                @ 0069a094  body=30, callers=0
-//   SetPlayerProgressSectionAutoClear                            @ 0069a3c4  body=32, callers=0
-//   SetPlayerProgressSectionAutoClearInterval                    @ 0069a408  body=32, callers=0
-//   SetPlayerProgressSectionMax                                  @ 0069a2fc  body=75, callers=0
-//   SetPlayerProgressSectionMaxByHandle                          @ 0069a370  body=33, callers=0
-//   SetPlayerProgressSectionOnReachedFuncByIndex                 @ 0069a520  body=103, callers=0
+//   GetPlayerProgressOnEditByHandle                              @ 0069a034  body=31, c=0/2
+//   GetPlayerProgressOnLanByHandle                               @ 00699ff4  body=31, c=0/2
+//   GetPlayerProgressOnceByHandle                                @ 0069a074  body=31, c=0/2
+//   GetPlayerProgressSectionAutoClear                            @ 0069a394  body=45, c=0/3
+//   GetPlayerProgressSectionAutoClearInterval                    @ 0069a3e4  body=33, c=0/3
+//   GetPlayerProgressSectionCount                                @ 0069a428  body=36, c=0/3
+//   GetPlayerProgressSectionCountGOByIndex                       @ 0069a48c  body=66, c=0/4
+//   GetPlayerProgressSectionGOHandleByIndex                      @ 0069a5e4  body=69, c=0/4
+//   GetPlayerProgressSectionIndexByInterval                      @ 0069a4d0  body=40, c=0/3
+//   GetPlayerProgressSectionIntervalByIndex                      @ 0069a44c  body=64, c=0/3
+//   GetPlayerProgressSectionMax                                  @ 0069a2f4  body=8, c=0/0
+//   GetPlayerProgressSectionMaxByHandle                          @ 0069a348  body=39, c=0/2
+//   GetPlayerProgressSectionOnReachedFuncByIndex                 @ 0069a594  body=78, c=0/5
+//   SetPlayerProgressOnEditByHandle                              @ 0069a054  body=30, c=0/2
+//   SetPlayerProgressOnLanByHandle                               @ 0069a014  body=30, c=0/2
+//   SetPlayerProgressOnceByHandle                                @ 0069a094  body=30, c=0/2
+//   SetPlayerProgressSectionAutoClear                            @ 0069a3c4  body=32, c=0/3
+//   SetPlayerProgressSectionAutoClearInterval                    @ 0069a408  body=32, c=0/3
+//   SetPlayerProgressSectionMax                                  @ 0069a2fc  body=75, c=0/4
+//   SetPlayerProgressSectionMaxByHandle                          @ 0069a370  body=33, c=0/2
+//   SetPlayerProgressSectionOnReachedFuncByIndex                 @ 0069a520  body=103, c=0/6
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      0069a034
-// name:      GetPlayerProgressOnEditByHandle
-// signature: DWS-native: function GetPlayerProgressOnEditByHandle(plhnd: Integer): Boolean
-// body_size: 31
-// callers (0): (none)
-// callees (2): FUN_00706180, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerProgressOnEditByHandle  @0069a034  body=31  c=0/2 ---
+//   callees: FUN_00706180, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerProgressOnEditByHandle(plhnd: Integer): Boolean */
@@ -59,14 +53,8 @@ bool __stdcall GetPlayerProgressOnEditByHandle(int plhnd)
 }
 
 
-// ====================================================================== //
-// addr:      00699ff4
-// name:      GetPlayerProgressOnLanByHandle
-// signature: DWS-native: function GetPlayerProgressOnLanByHandle(plhnd: Integer): Boolean
-// body_size: 31
-// callers (0): (none)
-// callees (2): FUN_00706180, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerProgressOnLanByHandle  @00699ff4  body=31  c=0/2 ---
+//   callees: FUN_00706180, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerProgressOnLanByHandle(plhnd: Integer): Boolean */
@@ -90,14 +78,8 @@ bool __stdcall GetPlayerProgressOnLanByHandle(int plhnd)
 }
 
 
-// ====================================================================== //
-// addr:      0069a074
-// name:      GetPlayerProgressOnceByHandle
-// signature: DWS-native: function GetPlayerProgressOnceByHandle(plhnd: Integer): Boolean
-// body_size: 31
-// callers (0): (none)
-// callees (2): FUN_00706180, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerProgressOnceByHandle  @0069a074  body=31  c=0/2 ---
+//   callees: FUN_00706180, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerProgressOnceByHandle(plhnd: Integer): Boolean */
@@ -121,14 +103,8 @@ bool __stdcall GetPlayerProgressOnceByHandle(int plhnd)
 }
 
 
-// ====================================================================== //
-// addr:      0069a394
-// name:      GetPlayerProgressSectionAutoClear
-// signature: DWS-native: function GetPlayerProgressSectionAutoClear(plhnd: Integer): Boolean
-// body_size: 45
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_0078e460, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerProgressSectionAutoClear  @0069a394  body=45  c=0/3 ---
+//   callees: FUN_00706180, FUN_0078e460, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerProgressSectionAutoClear(plhnd: Integer): Boolean */
@@ -149,14 +125,8 @@ bool __stdcall GetPlayerProgressSectionAutoClear(int plhnd)
 }
 
 
-// ====================================================================== //
-// addr:      0069a3e4
-// name:      GetPlayerProgressSectionAutoClearInterval
-// signature: DWS-native: function GetPlayerProgressSectionAutoClearInterval(plhnd: Integer): Integer
-// body_size: 33
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_0078e468, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerProgressSectionAutoClearInterval  @0069a3e4  body=33  c=0/3 ---
+//   callees: FUN_00706180, FUN_0078e468, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerProgressSectionAutoClearInterval(plhnd: Integer): Integer */
@@ -179,14 +149,8 @@ int __stdcall GetPlayerProgressSectionAutoClearInterval(int plhnd)
 }
 
 
-// ====================================================================== //
-// addr:      0069a428
-// name:      GetPlayerProgressSectionCount
-// signature: DWS-native: function GetPlayerProgressSectionCount(plhnd: Integer): Integer
-// body_size: 36
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_0078def8, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerProgressSectionCount  @0069a428  body=36  c=0/3 ---
+//   callees: FUN_00706180, FUN_0078def8, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerProgressSectionCount(plhnd: Integer): Integer */
@@ -209,14 +173,8 @@ int __stdcall GetPlayerProgressSectionCount(int plhnd)
 }
 
 
-// ====================================================================== //
-// addr:      0069a48c
-// name:      GetPlayerProgressSectionCountGOByIndex
-// signature: DWS-native: function GetPlayerProgressSectionCountGOByIndex(plhnd, psindex: Integer): Integer
-// body_size: 66
-// callers (0): (none)
-// callees (4): FUN_00706180, FUN_0078dbd4, FUN_0078ddfc, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerProgressSectionCountGOByIndex  @0069a48c  body=66  c=0/4 ---
+//   callees: FUN_00706180, FUN_0078dbd4, FUN_0078ddfc, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerProgressSectionCountGOByIndex(plhnd, psindex: Integer): Integer */
@@ -239,14 +197,8 @@ int __stdcall GetPlayerProgressSectionCountGOByIndex(int plhnd,int psindex)
 }
 
 
-// ====================================================================== //
-// addr:      0069a5e4
-// name:      GetPlayerProgressSectionGOHandleByIndex
-// signature: DWS-native: function GetPlayerProgressSectionGOHandleByIndex(plhnd, psindex, goindex: Integer): Integer
-// body_size: 69
-// callers (0): (none)
-// callees (4): FUN_00706180, FUN_0078d830, FUN_0078ddfc, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerProgressSectionGOHandleByIndex  @0069a5e4  body=69  c=0/4 ---
+//   callees: FUN_00706180, FUN_0078d830, FUN_0078ddfc, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerProgressSectionGOHandleByIndex(plhnd, psindex, goindex: Integer):
@@ -270,14 +222,8 @@ int __stdcall GetPlayerProgressSectionGOHandleByIndex(int plhnd,int psindex,int 
 }
 
 
-// ====================================================================== //
-// addr:      0069a4d0
-// name:      GetPlayerProgressSectionIndexByInterval
-// signature: DWS-native: function GetPlayerProgressSectionIndexByInterval(plhnd, psinterval: Integer): Integer
-// body_size: 40
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_0078de6c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerProgressSectionIndexByInterval  @0069a4d0  body=40  c=0/3 ---
+//   callees: FUN_00706180, FUN_0078de6c, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerProgressSectionIndexByInterval(plhnd, psinterval: Integer): Integer
@@ -301,14 +247,8 @@ int __stdcall GetPlayerProgressSectionIndexByInterval(int plhnd,int psinterval)
 }
 
 
-// ====================================================================== //
-// addr:      0069a44c
-// name:      GetPlayerProgressSectionIntervalByIndex
-// signature: DWS-native: function GetPlayerProgressSectionIntervalByIndex(plhnd, psindex: Integer): Integer
-// body_size: 64
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_0078ddfc, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerProgressSectionIntervalByIndex  @0069a44c  body=64  c=0/3 ---
+//   callees: FUN_00706180, FUN_0078ddfc, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerProgressSectionIntervalByIndex(plhnd, psindex: Integer): Integer */
@@ -330,14 +270,7 @@ int __stdcall GetPlayerProgressSectionIntervalByIndex(int plhnd,int psindex)
 }
 
 
-// ====================================================================== //
-// addr:      0069a2f4
-// name:      GetPlayerProgressSectionMax
-// signature: DWS-native: function GetPlayerProgressSectionMax: Integer
-// body_size: 8
-// callers (0): (none)
-// callees (0): (none)
-// ====================================================================== //
+// --- GetPlayerProgressSectionMax  @0069a2f4  body=8  c=0/0 ---
 
 
 /* DWS-native: function GetPlayerProgressSectionMax: Integer */
@@ -349,14 +282,8 @@ int __stdcall GetPlayerProgressSectionMax(void)
 }
 
 
-// ====================================================================== //
-// addr:      0069a348
-// name:      GetPlayerProgressSectionMaxByHandle
-// signature: DWS-native: function GetPlayerProgressSectionMaxByHandle(plhnd: Integer): Integer
-// body_size: 39
-// callers (0): (none)
-// callees (2): FUN_00706180, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerProgressSectionMaxByHandle  @0069a348  body=39  c=0/2 ---
+//   callees: FUN_00706180, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerProgressSectionMaxByHandle(plhnd: Integer): Integer */
@@ -379,14 +306,8 @@ int __stdcall GetPlayerProgressSectionMaxByHandle(int plhnd)
 }
 
 
-// ====================================================================== //
-// addr:      0069a594
-// name:      GetPlayerProgressSectionOnReachedFuncByIndex
-// signature: DWS-native: function GetPlayerProgressSectionOnReachedFuncByIndex(plhnd, psindex: Integer): String
-// body_size: 78
-// callers (0): (none)
-// callees (5): FUN_00405400, FUN_00706180, FUN_0078d868, FUN_0078ddfc, GetDMScriptRoot
-// ====================================================================== //
+// --- GetPlayerProgressSectionOnReachedFuncByIndex  @0069a594  body=78  c=0/5 ---
+//   callees: FUN_00405400, FUN_00706180, FUN_0078d868, FUN_0078ddfc, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerProgressSectionOnReachedFuncByIndex(plhnd, psindex: Integer):
@@ -414,14 +335,8 @@ char * __stdcall GetPlayerProgressSectionOnReachedFuncByIndex(int plhnd,int psin
 }
 
 
-// ====================================================================== //
-// addr:      0069a054
-// name:      SetPlayerProgressOnEditByHandle
-// signature: DWS-native: procedure SetPlayerProgressOnEditByHandle(plhnd: Integer; val: Boolean)
-// body_size: 30
-// callers (0): (none)
-// callees (2): FUN_00706180, GetDMScriptRoot
-// ====================================================================== //
+// --- SetPlayerProgressOnEditByHandle  @0069a054  body=30  c=0/2 ---
+//   callees: FUN_00706180, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetPlayerProgressOnEditByHandle(plhnd: Integer; val: Boolean) */
@@ -441,14 +356,8 @@ void __stdcall SetPlayerProgressOnEditByHandle(int plhnd,bool val)
 }
 
 
-// ====================================================================== //
-// addr:      0069a014
-// name:      SetPlayerProgressOnLanByHandle
-// signature: DWS-native: procedure SetPlayerProgressOnLanByHandle(plhnd: Integer; val: Boolean)
-// body_size: 30
-// callers (0): (none)
-// callees (2): FUN_00706180, GetDMScriptRoot
-// ====================================================================== //
+// --- SetPlayerProgressOnLanByHandle  @0069a014  body=30  c=0/2 ---
+//   callees: FUN_00706180, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetPlayerProgressOnLanByHandle(plhnd: Integer; val: Boolean) */
@@ -468,14 +377,8 @@ void __stdcall SetPlayerProgressOnLanByHandle(int plhnd,bool val)
 }
 
 
-// ====================================================================== //
-// addr:      0069a094
-// name:      SetPlayerProgressOnceByHandle
-// signature: DWS-native: procedure SetPlayerProgressOnceByHandle(plhnd: Integer; val: Boolean)
-// body_size: 30
-// callers (0): (none)
-// callees (2): FUN_00706180, GetDMScriptRoot
-// ====================================================================== //
+// --- SetPlayerProgressOnceByHandle  @0069a094  body=30  c=0/2 ---
+//   callees: FUN_00706180, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetPlayerProgressOnceByHandle(plhnd: Integer; val: Boolean) */
@@ -495,14 +398,8 @@ void __stdcall SetPlayerProgressOnceByHandle(int plhnd,bool val)
 }
 
 
-// ====================================================================== //
-// addr:      0069a3c4
-// name:      SetPlayerProgressSectionAutoClear
-// signature: DWS-native: procedure SetPlayerProgressSectionAutoClear(plhnd: Integer; val: Boolean)
-// body_size: 32
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_0078e450, GetDMScriptRoot
-// ====================================================================== //
+// --- SetPlayerProgressSectionAutoClear  @0069a3c4  body=32  c=0/3 ---
+//   callees: FUN_00706180, FUN_0078e450, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetPlayerProgressSectionAutoClear(plhnd: Integer; val: Boolean) */
@@ -522,14 +419,8 @@ void __stdcall SetPlayerProgressSectionAutoClear(int plhnd,bool val)
 }
 
 
-// ====================================================================== //
-// addr:      0069a408
-// name:      SetPlayerProgressSectionAutoClearInterval
-// signature: DWS-native: procedure SetPlayerProgressSectionAutoClearInterval(plhnd, val: Integer)
-// body_size: 32
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_0078e458, GetDMScriptRoot
-// ====================================================================== //
+// --- SetPlayerProgressSectionAutoClearInterval  @0069a408  body=32  c=0/3 ---
+//   callees: FUN_00706180, FUN_0078e458, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetPlayerProgressSectionAutoClearInterval(plhnd, val: Integer) */
@@ -549,14 +440,8 @@ void __stdcall SetPlayerProgressSectionAutoClearInterval(int plhnd,int val)
 }
 
 
-// ====================================================================== //
-// addr:      0069a2fc
-// name:      SetPlayerProgressSectionMax
-// signature: DWS-native: procedure SetPlayerProgressSectionMax(val: Integer)
-// body_size: 75
-// callers (0): (none)
-// callees (4): FUN_0078f8e4, FUN_0078fff4, GetDMScriptRoot, GetPlayersCollection
-// ====================================================================== //
+// --- SetPlayerProgressSectionMax  @0069a2fc  body=75  c=0/4 ---
+//   callees: FUN_0078f8e4, FUN_0078fff4, GetDMScriptRoot, GetPlayersCollection
 
 
 /* DWS-native: procedure SetPlayerProgressSectionMax(val: Integer) */
@@ -588,14 +473,8 @@ void __stdcall SetPlayerProgressSectionMax(int val)
 }
 
 
-// ====================================================================== //
-// addr:      0069a370
-// name:      SetPlayerProgressSectionMaxByHandle
-// signature: DWS-native: procedure SetPlayerProgressSectionMaxByHandle(plhnd: Integer; val: Integer)
-// body_size: 33
-// callers (0): (none)
-// callees (2): FUN_00706180, GetDMScriptRoot
-// ====================================================================== //
+// --- SetPlayerProgressSectionMaxByHandle  @0069a370  body=33  c=0/2 ---
+//   callees: FUN_00706180, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetPlayerProgressSectionMaxByHandle(plhnd: Integer; val: Integer) */
@@ -615,14 +494,8 @@ void __stdcall SetPlayerProgressSectionMaxByHandle(int plhnd,int val)
 }
 
 
-// ====================================================================== //
-// addr:      0069a520
-// name:      SetPlayerProgressSectionOnReachedFuncByIndex
-// signature: DWS-native: procedure SetPlayerProgressSectionOnReachedFuncByIndex(plhnd, psindex: Integer; psfunc: String)
-// body_size: 103
-// callers (0): (none)
-// callees (6): FUN_00405400, FUN_004058b0, FUN_00706180, FUN_0078d890, FUN_0078ddfc, GetDMScriptRoot
-// ====================================================================== //
+// --- SetPlayerProgressSectionOnReachedFuncByIndex  @0069a520  body=103  c=0/6 ---
+//   callees: FUN_00405400, FUN_004058b0, FUN_00706180, FUN_0078d890, FUN_0078ddfc, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetPlayerProgressSectionOnReachedFuncByIndex(plhnd, psindex: Integer;

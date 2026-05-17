@@ -4,34 +4,28 @@
 // =============================================================== //
 //
 // Table of contents:
-//   MachineLibrarySaveSerialsToFile                              @ 006c56c0  body=25, callers=0
-//   MachineLibraryToSerialTypes                                  @ 006c56dc  body=20, callers=0
-//   QueryMachineDestroy                                          @ 006e5e14  body=11, callers=0
-//   QueryMachineExecuteQuestOnAfterBattle                        @ 006e7b4c  body=57, callers=0
-//   QueryMachineExecuteQuestOnBeforeBattle                       @ 006e7b88  body=57, callers=0
-//   QueryMachineExecuteQuestOnChangeArmy                         @ 006e7bc4  body=57, callers=0
-//   QueryMachineExecuteQuestOnChangeInventory                    @ 006e7c00  body=57, callers=0
-//   QueryMachineExecuteQuestOnCollideObject                      @ 006e7c3c  body=57, callers=0
-//   QueryMachineExecuteQuestOnUncollideObject                    @ 006e7c78  body=57, callers=0
-//   QueryMachineExecuteState                                     @ 006e5f34  body=137, callers=0
-//   QueryMachineIsExecutedEvent                                  @ 006e5ff8  body=18, callers=0
-//   QueryMachineIsQueryHandle                                    @ 006e5fdc  body=25, callers=0
-//   QueryMachineIsResultHandle                                   @ 006e5fc0  body=25, callers=0
-//   QueryMachineLoadFromParserFile                               @ 006e5e3c  body=25, callers=0
-//   QueryMachineLoadRuntimeFromParserFile                        @ 006e5de8  body=44, callers=0
-//   QueryMachineSaveRuntimeToParserFile                          @ 006e5dbc  body=44, callers=0
-//   QueryMachineSaveToParserFile                                 @ 006e5e20  body=25, callers=0
+//   MachineLibrarySaveSerialsToFile                              @ 006c56c0  body=25, c=0/3
+//   MachineLibraryToSerialTypes                                  @ 006c56dc  body=20, c=0/2
+//   QueryMachineDestroy                                          @ 006e5e14  body=11, c=0/2
+//   QueryMachineExecuteQuestOnAfterBattle                        @ 006e7b4c  body=57, c=0/3
+//   QueryMachineExecuteQuestOnBeforeBattle                       @ 006e7b88  body=57, c=0/3
+//   QueryMachineExecuteQuestOnChangeArmy                         @ 006e7bc4  body=57, c=0/3
+//   QueryMachineExecuteQuestOnChangeInventory                    @ 006e7c00  body=57, c=0/3
+//   QueryMachineExecuteQuestOnCollideObject                      @ 006e7c3c  body=57, c=0/3
+//   QueryMachineExecuteQuestOnUncollideObject                    @ 006e7c78  body=57, c=0/3
+//   QueryMachineExecuteState                                     @ 006e5f34  body=137, c=0/6
+//   QueryMachineIsExecutedEvent                                  @ 006e5ff8  body=18, c=0/2
+//   QueryMachineIsQueryHandle                                    @ 006e5fdc  body=25, c=0/2
+//   QueryMachineIsResultHandle                                   @ 006e5fc0  body=25, c=0/2
+//   QueryMachineLoadFromParserFile                               @ 006e5e3c  body=25, c=0/3
+//   QueryMachineLoadRuntimeFromParserFile                        @ 006e5de8  body=44, c=0/3
+//   QueryMachineSaveRuntimeToParserFile                          @ 006e5dbc  body=44, c=0/3
+//   QueryMachineSaveToParserFile                                 @ 006e5e20  body=25, c=0/3
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      006c56c0
-// name:      MachineLibrarySaveSerialsToFile
-// signature: DWS-native: procedure MachineLibrarySaveSerialsToFile(const filename: String)
-// body_size: 25
-// callers (0): (none)
-// callees (3): FUN_0056ad58, FUN_00705e7c, GetDMScriptRoot
-// ====================================================================== //
+// --- MachineLibrarySaveSerialsToFile  @006c56c0  body=25  c=0/3 ---
+//   callees: FUN_0056ad58, FUN_00705e7c, GetDMScriptRoot
 
 
 /* DWS-native: procedure MachineLibrarySaveSerialsToFile(const filename: String) */
@@ -48,14 +42,8 @@ void __stdcall MachineLibrarySaveSerialsToFile(char *filename)
 }
 
 
-// ====================================================================== //
-// addr:      006c56dc
-// name:      MachineLibraryToSerialTypes
-// signature: DWS-native: procedure MachineLibraryToSerialTypes(const clean: Boolean)
-// body_size: 20
-// callers (0): (none)
-// callees (2): FUN_0070bef0, GetDMScriptRoot
-// ====================================================================== //
+// --- MachineLibraryToSerialTypes  @006c56dc  body=20  c=0/2 ---
+//   callees: FUN_0070bef0, GetDMScriptRoot
 
 
 /* DWS-native: procedure MachineLibraryToSerialTypes(const clean: Boolean) */
@@ -71,14 +59,8 @@ void __stdcall MachineLibraryToSerialTypes(bool clean)
 }
 
 
-// ====================================================================== //
-// addr:      006e5e14
-// name:      QueryMachineDestroy
-// signature: DWS-native: procedure QueryMachineDestroy
-// body_size: 11
-// callers (0): (none)
-// callees (2): FUN_00705e8c, GetDMScriptRoot
-// ====================================================================== //
+// --- QueryMachineDestroy  @006e5e14  body=11  c=0/2 ---
+//   callees: FUN_00705e8c, GetDMScriptRoot
 
 
 /* DWS-native: procedure QueryMachineDestroy */
@@ -92,14 +74,8 @@ void __stdcall QueryMachineDestroy(void)
 }
 
 
-// ====================================================================== //
-// addr:      006e7b4c
-// name:      QueryMachineExecuteQuestOnAfterBattle
-// signature: DWS-native: procedure QueryMachineExecuteQuestOnAfterBattle
-// body_size: 57
-// callers (0): (none)
-// callees (3): FUN_005e2ae0, FUN_00705e48, GetDMScriptRoot
-// ====================================================================== //
+// --- QueryMachineExecuteQuestOnAfterBattle  @006e7b4c  body=57  c=0/3 ---
+//   callees: FUN_005e2ae0, FUN_00705e48, GetDMScriptRoot
 
 
 /* DWS-native: procedure QueryMachineExecuteQuestOnAfterBattle */
@@ -127,14 +103,8 @@ void __stdcall QueryMachineExecuteQuestOnAfterBattle(void)
 }
 
 
-// ====================================================================== //
-// addr:      006e7b88
-// name:      QueryMachineExecuteQuestOnBeforeBattle
-// signature: DWS-native: procedure QueryMachineExecuteQuestOnBeforeBattle
-// body_size: 57
-// callers (0): (none)
-// callees (3): FUN_005e2ae0, FUN_00705e48, GetDMScriptRoot
-// ====================================================================== //
+// --- QueryMachineExecuteQuestOnBeforeBattle  @006e7b88  body=57  c=0/3 ---
+//   callees: FUN_005e2ae0, FUN_00705e48, GetDMScriptRoot
 
 
 /* DWS-native: procedure QueryMachineExecuteQuestOnBeforeBattle */
@@ -162,14 +132,8 @@ void __stdcall QueryMachineExecuteQuestOnBeforeBattle(void)
 }
 
 
-// ====================================================================== //
-// addr:      006e7bc4
-// name:      QueryMachineExecuteQuestOnChangeArmy
-// signature: DWS-native: procedure QueryMachineExecuteQuestOnChangeArmy
-// body_size: 57
-// callers (0): (none)
-// callees (3): FUN_005e2ae0, FUN_00705e48, GetDMScriptRoot
-// ====================================================================== //
+// --- QueryMachineExecuteQuestOnChangeArmy  @006e7bc4  body=57  c=0/3 ---
+//   callees: FUN_005e2ae0, FUN_00705e48, GetDMScriptRoot
 
 
 /* DWS-native: procedure QueryMachineExecuteQuestOnChangeArmy */
@@ -197,14 +161,8 @@ void __stdcall QueryMachineExecuteQuestOnChangeArmy(void)
 }
 
 
-// ====================================================================== //
-// addr:      006e7c00
-// name:      QueryMachineExecuteQuestOnChangeInventory
-// signature: DWS-native: procedure QueryMachineExecuteQuestOnChangeInventory
-// body_size: 57
-// callers (0): (none)
-// callees (3): FUN_005e2ae0, FUN_00705e48, GetDMScriptRoot
-// ====================================================================== //
+// --- QueryMachineExecuteQuestOnChangeInventory  @006e7c00  body=57  c=0/3 ---
+//   callees: FUN_005e2ae0, FUN_00705e48, GetDMScriptRoot
 
 
 /* DWS-native: procedure QueryMachineExecuteQuestOnChangeInventory */
@@ -232,14 +190,8 @@ void __stdcall QueryMachineExecuteQuestOnChangeInventory(void)
 }
 
 
-// ====================================================================== //
-// addr:      006e7c3c
-// name:      QueryMachineExecuteQuestOnCollideObject
-// signature: DWS-native: procedure QueryMachineExecuteQuestOnCollideObject
-// body_size: 57
-// callers (0): (none)
-// callees (3): FUN_005e2ae0, FUN_00705e48, GetDMScriptRoot
-// ====================================================================== //
+// --- QueryMachineExecuteQuestOnCollideObject  @006e7c3c  body=57  c=0/3 ---
+//   callees: FUN_005e2ae0, FUN_00705e48, GetDMScriptRoot
 
 
 /* DWS-native: procedure QueryMachineExecuteQuestOnCollideObject */
@@ -267,14 +219,8 @@ void __stdcall QueryMachineExecuteQuestOnCollideObject(void)
 }
 
 
-// ====================================================================== //
-// addr:      006e7c78
-// name:      QueryMachineExecuteQuestOnUncollideObject
-// signature: DWS-native: procedure QueryMachineExecuteQuestOnUncollideObject
-// body_size: 57
-// callers (0): (none)
-// callees (3): FUN_005e2ae0, FUN_00705e48, GetDMScriptRoot
-// ====================================================================== //
+// --- QueryMachineExecuteQuestOnUncollideObject  @006e7c78  body=57  c=0/3 ---
+//   callees: FUN_005e2ae0, FUN_00705e48, GetDMScriptRoot
 
 
 /* DWS-native: procedure QueryMachineExecuteQuestOnUncollideObject */
@@ -302,14 +248,8 @@ void __stdcall QueryMachineExecuteQuestOnUncollideObject(void)
 }
 
 
-// ====================================================================== //
-// addr:      006e5f34
-// name:      QueryMachineExecuteState
-// signature: DWS-native: procedure QueryMachineExecuteState(const state : String; const exechandle : Integer; const execevent : String)
-// body_size: 137
-// callers (0): (none)
-// callees (6): FUN_005e2ae0, FUN_00705e48, FUN_00705f70, FUN_00705fb8, FUN_00895358, GetDMScriptRoot
-// ====================================================================== //
+// --- QueryMachineExecuteState  @006e5f34  body=137  c=0/6 ---
+//   callees: FUN_005e2ae0, FUN_00705e48, FUN_00705f70, FUN_00705fb8, FUN_00895358, GetDMScriptRoot
 
 
 /* DWS-native: procedure QueryMachineExecuteState(const state : String; const exechandle : Integer;
@@ -348,14 +288,8 @@ void __stdcall QueryMachineExecuteState(char *state,int exechandle,char *execeve
 }
 
 
-// ====================================================================== //
-// addr:      006e5ff8
-// name:      QueryMachineIsExecutedEvent
-// signature: DWS-native: function QueryMachineIsExecutedEvent : Boolean
-// body_size: 18
-// callers (0): (none)
-// callees (2): FUN_00705e48, GetDMScriptRoot
-// ====================================================================== //
+// --- QueryMachineIsExecutedEvent  @006e5ff8  body=18  c=0/2 ---
+//   callees: FUN_00705e48, GetDMScriptRoot
 
 
 /* DWS-native: function QueryMachineIsExecutedEvent : Boolean */
@@ -371,14 +305,8 @@ bool __stdcall QueryMachineIsExecutedEvent(void)
 }
 
 
-// ====================================================================== //
-// addr:      006e5fdc
-// name:      QueryMachineIsQueryHandle
-// signature: DWS-native: function QueryMachineIsQueryHandle(const handle : Integer) : Boolean
-// body_size: 25
-// callers (0): (none)
-// callees (2): FUN_00705fb8, GetDMScriptRoot
-// ====================================================================== //
+// --- QueryMachineIsQueryHandle  @006e5fdc  body=25  c=0/2 ---
+//   callees: FUN_00705fb8, GetDMScriptRoot
 
 
 /* DWS-native: function QueryMachineIsQueryHandle(const handle : Integer) : Boolean */
@@ -395,14 +323,8 @@ bool __stdcall QueryMachineIsQueryHandle(int handle)
 }
 
 
-// ====================================================================== //
-// addr:      006e5fc0
-// name:      QueryMachineIsResultHandle
-// signature: DWS-native: function QueryMachineIsResultHandle(const handle : Integer) : Boolean
-// body_size: 25
-// callers (0): (none)
-// callees (2): FUN_00705f70, GetDMScriptRoot
-// ====================================================================== //
+// --- QueryMachineIsResultHandle  @006e5fc0  body=25  c=0/2 ---
+//   callees: FUN_00705f70, GetDMScriptRoot
 
 
 /* DWS-native: function QueryMachineIsResultHandle(const handle : Integer) : Boolean */
@@ -419,14 +341,8 @@ bool __stdcall QueryMachineIsResultHandle(int handle)
 }
 
 
-// ====================================================================== //
-// addr:      006e5e3c
-// name:      QueryMachineLoadFromParserFile
-// signature: DWS-native: procedure QueryMachineLoadFromParserFile(const filename : String)
-// body_size: 25
-// callers (0): (none)
-// callees (3): FUN_005e3574, FUN_00705e48, GetDMScriptRoot
-// ====================================================================== //
+// --- QueryMachineLoadFromParserFile  @006e5e3c  body=25  c=0/3 ---
+//   callees: FUN_005e3574, FUN_00705e48, GetDMScriptRoot
 
 
 /* DWS-native: procedure QueryMachineLoadFromParserFile(const filename : String) */
@@ -443,14 +359,8 @@ void __stdcall QueryMachineLoadFromParserFile(char *filename)
 }
 
 
-// ====================================================================== //
-// addr:      006e5de8
-// name:      QueryMachineLoadRuntimeFromParserFile
-// signature: DWS-native: procedure QueryMachineLoadRuntimeFromParserFile(const filename : String; states, variables, queries, custom, quest : Boolean)
-// body_size: 44
-// callers (0): (none)
-// callees (3): FUN_005e4594, FUN_00705e48, GetDMScriptRoot
-// ====================================================================== //
+// --- QueryMachineLoadRuntimeFromParserFile  @006e5de8  body=44  c=0/3 ---
+//   callees: FUN_005e4594, FUN_00705e48, GetDMScriptRoot
 
 
 /* DWS-native: procedure QueryMachineLoadRuntimeFromParserFile(const filename : String; states,
@@ -478,14 +388,8 @@ QueryMachineLoadRuntimeFromParserFile
 }
 
 
-// ====================================================================== //
-// addr:      006e5dbc
-// name:      QueryMachineSaveRuntimeToParserFile
-// signature: DWS-native: procedure QueryMachineSaveRuntimeToParserFile(const filename : String; states, variables, queries, custom, quest : Boolean)
-// body_size: 44
-// callers (0): (none)
-// callees (3): FUN_005e40e8, FUN_00705e48, GetDMScriptRoot
-// ====================================================================== //
+// --- QueryMachineSaveRuntimeToParserFile  @006e5dbc  body=44  c=0/3 ---
+//   callees: FUN_005e40e8, FUN_00705e48, GetDMScriptRoot
 
 
 /* DWS-native: procedure QueryMachineSaveRuntimeToParserFile(const filename : String; states,
@@ -513,14 +417,8 @@ QueryMachineSaveRuntimeToParserFile
 }
 
 
-// ====================================================================== //
-// addr:      006e5e20
-// name:      QueryMachineSaveToParserFile
-// signature: DWS-native: procedure QueryMachineSaveToParserFile(const filename : String)
-// body_size: 25
-// callers (0): (none)
-// callees (3): FUN_005e3518, FUN_00705e48, GetDMScriptRoot
-// ====================================================================== //
+// --- QueryMachineSaveToParserFile  @006e5e20  body=25  c=0/3 ---
+//   callees: FUN_005e3518, FUN_00705e48, GetDMScriptRoot
 
 
 /* DWS-native: procedure QueryMachineSaveToParserFile(const filename : String) */

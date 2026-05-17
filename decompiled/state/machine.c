@@ -4,91 +4,85 @@
 // =============================================================== //
 //
 // Table of contents:
-//   GetStateMachineFileName                                      @ 006c3af4  body=40, callers=0
-//   StateMachineClear                                            @ 006c3a18  body=27, callers=0
-//   StateMachineClearStates                                      @ 006c3a34  body=27, callers=0
-//   StateMachineClearVariables                                   @ 006c39fc  body=28, callers=0
-//   StateMachineCurrentState                                     @ 006c3ba8  body=61, callers=0
-//   StateMachineDeleteVariableByIndex                            @ 006c3ebc  body=35, callers=0
-//   StateMachineExecuteByInd                                     @ 006c4d3c  body=32, callers=0
-//   StateMachineExecuteState                                     @ 006c3c08  body=52, callers=0
-//   StateMachineGetArgDataByInd                                  @ 006c4f8c  body=45, callers=0
-//   StateMachineGetArgIndByKey                                   @ 006c4e70  body=49, callers=0
-//   StateMachineGetArgInfoByInd                                  @ 006c4ef8  body=147, callers=0
-//   StateMachineGetArgKeyByInd                                   @ 006c4ea4  body=82, callers=0
-//   StateMachineGetArgsCount                                     @ 006c4e44  body=42, callers=0
-//   StateMachineGetBoolValueByIndex                              @ 006c3e74  body=36, callers=0
-//   StateMachineGetBoolValueByName                               @ 006c3d34  body=36, callers=0
-//   StateMachineGetFileScript                                    @ 006c3fa0  body=52, callers=0
-//   StateMachineGetFloatValueByIndex                             @ 006c3dd8  body=48, callers=0
-//   StateMachineGetFloatValueByName                              @ 006c3c98  body=48, callers=0
-//   StateMachineGetGUISMHandle                                   @ 006c4b00  body=20, callers=0
-//   StateMachineGetGrpSMHandle                                   @ 006c4b14  body=39, callers=0
-//   StateMachineGetGrpSMHandleByRaceInd                          @ 006c4bb4  body=39, callers=0
-//   StateMachineGetIndexByName                                   @ 006c3ee0  body=41, callers=0
-//   StateMachineGetIntValueByIndex                               @ 006c3e2c  body=36, callers=0
-//   StateMachineGetIntValueByName                                @ 006c3cec  body=36, callers=0
-//   StateMachineGetMapSMHandle                                   @ 006c4af0  body=15, callers=0
-//   StateMachineGetNameByIndex                                   @ 006c3f0c  body=41, callers=0
-//   StateMachineGetObjSMHandle                                   @ 006c4b64  body=80, callers=0
-//   StateMachineGetObjSMHandleByRaceInd                          @ 006c4c04  body=93, callers=0
-//   StateMachineGetOwnerHndByHandle                              @ 006c4c64  body=31, callers=0
-//   StateMachineGetPlrSMHandle                                   @ 006c4b3c  body=39, callers=0
-//   StateMachineGetPlrSMHandleByRaceInd                          @ 006c4bdc  body=39, callers=0
-//   StateMachineGetStateHndByInd                                 @ 006c4ce4  body=42, callers=0
-//   StateMachineGetStateHndByName                                @ 006c4d10  body=42, callers=0
-//   StateMachineGetStateIndByName                                @ 006c4cbc  body=37, callers=0
-//   StateMachineGetStateNameByInd                                @ 006c4c84  body=54, callers=0
-//   StateMachineGetValueByIndex                                  @ 006c3d7c  body=54, callers=0
-//   StateMachineGetValueByName                                   @ 006c3c3c  body=54, callers=0
-//   StateMachineGetVarsCount                                     @ 006c3f7c  body=33, callers=0
-//   StateMachineGlobalCodeSize                                   @ 006c4040  body=14, callers=0
-//   StateMachineGlobalInstrSize                                  @ 006c4030  body=14, callers=0
-//   StateMachineGlobalVariablesLoadFromParser                    @ 006c4318  body=51, callers=0
-//   StateMachineGlobalVariablesLoadFromStack                     @ 006c434c  body=48, callers=0
-//   StateMachineGlobalVariablesSaveToParser                      @ 006c42e0  body=53, callers=0
-//   StateMachineGlobalVariablesSaveToStack                       @ 006c437c  body=48, callers=0
-//   StateMachineLibraryCodeMD5Checksum                           @ 006c3ff8  body=23, callers=0
-//   StateMachineLibraryCodeSize                                  @ 006c4020  body=14, callers=0
-//   StateMachineLibraryCompile                                   @ 006c4050  body=147, callers=0
-//   StateMachineLibraryFlush                                     @ 006c40e4  body=147, callers=0
-//   StateMachineLibraryGet                                       @ 006c3b1c  body=26, callers=0
-//   StateMachineLibraryGetOrAdd                                  @ 006c3b38  body=26, callers=0
-//   StateMachineLibraryGetOrAddExt                               @ 006c3b54  body=82, callers=0
-//   StateMachineLibraryInstrMD5Checksum                          @ 006c3fe0  body=23, callers=0
-//   StateMachineLibraryInstrSize                                 @ 006c4010  body=14, callers=0
-//   StateMachineLoadFromFile                                     @ 006c3ad0  body=34, callers=0
-//   StateMachineLoadGlobal                                       @ 006c4178  body=178, callers=0
-//   StateMachineRegisterUnitsToLog                               @ 006c4660  body=462, callers=0
-//   StateMachineReloadGUI                                        @ 006c48fc  body=255, callers=0
-//   StateMachineReloadGlobal                                     @ 006c422c  body=178, callers=0
-//   StateMachineReloadLibrary                                    @ 006c48e8  body=17, callers=0
-//   StateMachineReloadScript                                     @ 006c48cc  body=26, callers=0
-//   StateMachineSetArgDataByInd                                  @ 006c4fbc  body=77, callers=0
-//   StateMachineSetBoolValueByIndex                              @ 006c3e98  body=35, callers=0
-//   StateMachineSetBoolValueByName                               @ 006c3d58  body=35, callers=0
-//   StateMachineSetFloatValueByIndex                             @ 006c3e08  body=35, callers=0
-//   StateMachineSetFloatValueByName                              @ 006c3cc8  body=35, callers=0
-//   StateMachineSetIntValueByIndex                               @ 006c3e50  body=35, callers=0
-//   StateMachineSetIntValueByName                                @ 006c3d10  body=35, callers=0
-//   StateMachineSetNameByIndex                                   @ 006c3f38  body=35, callers=0
-//   StateMachineSetValueByIndex                                  @ 006c3db4  body=35, callers=0
-//   StateMachineSetValueByName                                   @ 006c3c74  body=35, callers=0
-//   StateMachineSetVarsCount                                     @ 006c3f5c  body=32, callers=0
-//   StateMachineStateAdd                                         @ 006c3a50  body=48, callers=0
-//   StateMachineStateAddCodeLine                                 @ 006c3a80  body=78, callers=0
-//   StateMachineSwitchTo                                         @ 006c3be8  body=32, callers=0
+//   GetStateMachineFileName                                      @ 006c3af4  body=40, c=0/2
+//   StateMachineClear                                            @ 006c3a18  body=27, c=0/1
+//   StateMachineClearStates                                      @ 006c3a34  body=27, c=0/1
+//   StateMachineClearVariables                                   @ 006c39fc  body=28, c=0/1
+//   StateMachineCurrentState                                     @ 006c3ba8  body=61, c=0/4
+//   StateMachineDeleteVariableByIndex                            @ 006c3ebc  body=35, c=0/3
+//   StateMachineExecuteByInd                                     @ 006c4d3c  body=32, c=0/3
+//   StateMachineExecuteState                                     @ 006c3c08  body=52, c=0/3
+//   StateMachineGetArgDataByInd                                  @ 006c4f8c  body=45, c=0/3
+//   StateMachineGetArgIndByKey                                   @ 006c4e70  body=49, c=0/3
+//   StateMachineGetArgInfoByInd                                  @ 006c4ef8  body=147, c=0/5
+//   StateMachineGetArgKeyByInd                                   @ 006c4ea4  body=82, c=0/5
+//   StateMachineGetArgsCount                                     @ 006c4e44  body=42, c=0/3
+//   StateMachineGetBoolValueByIndex                              @ 006c3e74  body=36, c=0/3
+//   StateMachineGetBoolValueByName                               @ 006c3d34  body=36, c=0/3
+//   StateMachineGetFileScript                                    @ 006c3fa0  body=52, c=0/4
+//   StateMachineGetFloatValueByIndex                             @ 006c3dd8  body=48, c=0/3
+//   StateMachineGetFloatValueByName                              @ 006c3c98  body=48, c=0/3
+//   StateMachineGetGUISMHandle                                   @ 006c4b00  body=20, c=0/2
+//   StateMachineGetGrpSMHandle                                   @ 006c4b14  body=39, c=0/3
+//   StateMachineGetGrpSMHandleByRaceInd                          @ 006c4bb4  body=39, c=0/3
+//   StateMachineGetIndexByName                                   @ 006c3ee0  body=41, c=0/3
+//   StateMachineGetIntValueByIndex                               @ 006c3e2c  body=36, c=0/3
+//   StateMachineGetIntValueByName                                @ 006c3cec  body=36, c=0/3
+//   StateMachineGetMapSMHandle                                   @ 006c4af0  body=15, c=0/1
+//   StateMachineGetNameByIndex                                   @ 006c3f0c  body=41, c=0/3
+//   StateMachineGetObjSMHandle                                   @ 006c4b64  body=80, c=0/4
+//   StateMachineGetObjSMHandleByRaceInd                          @ 006c4c04  body=93, c=0/5
+//   StateMachineGetOwnerHndByHandle                              @ 006c4c64  body=31, c=0/2
+//   StateMachineGetPlrSMHandle                                   @ 006c4b3c  body=39, c=0/3
+//   StateMachineGetPlrSMHandleByRaceInd                          @ 006c4bdc  body=39, c=0/3
+//   StateMachineGetStateHndByInd                                 @ 006c4ce4  body=42, c=0/3
+//   StateMachineGetStateHndByName                                @ 006c4d10  body=42, c=0/3
+//   StateMachineGetStateIndByName                                @ 006c4cbc  body=37, c=0/3
+//   StateMachineGetStateNameByInd                                @ 006c4c84  body=54, c=0/4
+//   StateMachineGetValueByIndex                                  @ 006c3d7c  body=54, c=0/4
+//   StateMachineGetValueByName                                   @ 006c3c3c  body=54, c=0/4
+//   StateMachineGetVarsCount                                     @ 006c3f7c  body=33, c=0/3
+//   StateMachineGlobalCodeSize                                   @ 006c4040  body=14, c=0/2
+//   StateMachineGlobalInstrSize                                  @ 006c4030  body=14, c=0/2
+//   StateMachineGlobalVariablesLoadFromParser                    @ 006c4318  body=51, c=0/3
+//   StateMachineGlobalVariablesLoadFromStack                     @ 006c434c  body=48, c=0/3
+//   StateMachineGlobalVariablesSaveToParser                      @ 006c42e0  body=53, c=0/3
+//   StateMachineGlobalVariablesSaveToStack                       @ 006c437c  body=48, c=0/3
+//   StateMachineLibraryCodeMD5Checksum                           @ 006c3ff8  body=23, c=0/2
+//   StateMachineLibraryCodeSize                                  @ 006c4020  body=14, c=0/2
+//   StateMachineLibraryCompile                                   @ 006c4050  body=147, c=0/6
+//   StateMachineLibraryFlush                                     @ 006c40e4  body=147, c=0/6
+//   StateMachineLibraryGet                                       @ 006c3b1c  body=26, c=0/2
+//   StateMachineLibraryGetOrAdd                                  @ 006c3b38  body=26, c=0/2
+//   StateMachineLibraryGetOrAddExt                               @ 006c3b54  body=82, c=0/4
+//   StateMachineLibraryInstrMD5Checksum                          @ 006c3fe0  body=23, c=0/2
+//   StateMachineLibraryInstrSize                                 @ 006c4010  body=14, c=0/2
+//   StateMachineLoadFromFile                                     @ 006c3ad0  body=34, c=0/1
+//   StateMachineLoadGlobal                                       @ 006c4178  body=178, c=0/7
+//   StateMachineRegisterUnitsToLog                               @ 006c4660  body=462, c=0/16
+//   StateMachineReloadGUI                                        @ 006c48fc  body=255, c=0/9
+//   StateMachineReloadGlobal                                     @ 006c422c  body=178, c=0/7
+//   StateMachineReloadLibrary                                    @ 006c48e8  body=17, c=0/2
+//   StateMachineReloadScript                                     @ 006c48cc  body=26, c=0/2
+//   StateMachineSetArgDataByInd                                  @ 006c4fbc  body=77, c=0/5
+//   StateMachineSetBoolValueByIndex                              @ 006c3e98  body=35, c=0/3
+//   StateMachineSetBoolValueByName                               @ 006c3d58  body=35, c=0/3
+//   StateMachineSetFloatValueByIndex                             @ 006c3e08  body=35, c=0/3
+//   StateMachineSetFloatValueByName                              @ 006c3cc8  body=35, c=0/3
+//   StateMachineSetIntValueByIndex                               @ 006c3e50  body=35, c=0/3
+//   StateMachineSetIntValueByName                                @ 006c3d10  body=35, c=0/3
+//   StateMachineSetNameByIndex                                   @ 006c3f38  body=35, c=0/3
+//   StateMachineSetValueByIndex                                  @ 006c3db4  body=35, c=0/3
+//   StateMachineSetValueByName                                   @ 006c3c74  body=35, c=0/3
+//   StateMachineSetVarsCount                                     @ 006c3f5c  body=32, c=0/3
+//   StateMachineStateAdd                                         @ 006c3a50  body=48, c=0/3
+//   StateMachineStateAddCodeLine                                 @ 006c3a80  body=78, c=0/4
+//   StateMachineSwitchTo                                         @ 006c3be8  body=32, c=0/3
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      006c3af4
-// name:      GetStateMachineFileName
-// signature: DWS-native: function GetStateMachineFileName(const handle: Integer): String
-// body_size: 40
-// callers (0): (none)
-// callees (2): FUN_00405400, FUN_00405454
-// ====================================================================== //
+// --- GetStateMachineFileName  @006c3af4  body=40  c=0/2 ---
+//   callees: FUN_00405400, FUN_00405454
 
 
 /* DWS-native: function GetStateMachineFileName(const handle: Integer): String */
@@ -109,14 +103,8 @@ char * __stdcall GetStateMachineFileName(int handle)
 }
 
 
-// ====================================================================== //
-// addr:      006c3a18
-// name:      StateMachineClear
-// signature: DWS-native: procedure StateMachineClear(const handle: Integer)
-// body_size: 27
-// callers (0): (none)
-// callees (1): FUN_008628bc
-// ====================================================================== //
+// --- StateMachineClear  @006c3a18  body=27  c=0/1 ---
+//   callees: FUN_008628bc
 
 
 /* DWS-native: procedure StateMachineClear(const handle: Integer) */
@@ -133,14 +121,8 @@ void __stdcall StateMachineClear(int handle)
 }
 
 
-// ====================================================================== //
-// addr:      006c3a34
-// name:      StateMachineClearStates
-// signature: DWS-native: procedure StateMachineClearStates(const handle: Integer)
-// body_size: 27
-// callers (0): (none)
-// callees (1): FUN_008628f4
-// ====================================================================== //
+// --- StateMachineClearStates  @006c3a34  body=27  c=0/1 ---
+//   callees: FUN_008628f4
 
 
 /* DWS-native: procedure StateMachineClearStates(const handle: Integer) */
@@ -157,14 +139,8 @@ void __stdcall StateMachineClearStates(int handle)
 }
 
 
-// ====================================================================== //
-// addr:      006c39fc
-// name:      StateMachineClearVariables
-// signature: DWS-native: procedure StateMachineClearVariables(const handle: Integer)
-// body_size: 28
-// callers (0): (none)
-// callees (1): FUN_00865314
-// ====================================================================== //
+// --- StateMachineClearVariables  @006c39fc  body=28  c=0/1 ---
+//   callees: FUN_00865314
 
 
 /* DWS-native: procedure StateMachineClearVariables(const handle: Integer) */
@@ -181,14 +157,8 @@ void __stdcall StateMachineClearVariables(int handle)
 }
 
 
-// ====================================================================== //
-// addr:      006c3ba8
-// name:      StateMachineCurrentState
-// signature: DWS-native: function StateMachineCurrentState(const handle: Integer): String
-// body_size: 61
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_00405454, FUN_00706000, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineCurrentState  @006c3ba8  body=61  c=0/4 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_00706000, GetDMScriptRoot
 
 
 /* DWS-native: function StateMachineCurrentState(const handle: Integer): String */
@@ -213,14 +183,8 @@ char * __stdcall StateMachineCurrentState(int handle)
 }
 
 
-// ====================================================================== //
-// addr:      006c3ebc
-// name:      StateMachineDeleteVariableByIndex
-// signature: DWS-native: procedure StateMachineDeleteVariableByIndex(const handle: Integer; const index: Integer)
-// body_size: 35
-// callers (0): (none)
-// callees (3): FUN_00706000, FUN_0086581c, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineDeleteVariableByIndex  @006c3ebc  body=35  c=0/3 ---
+//   callees: FUN_00706000, FUN_0086581c, GetDMScriptRoot
 
 
 /* DWS-native: procedure StateMachineDeleteVariableByIndex(const handle: Integer; const index:
@@ -241,14 +205,8 @@ void __stdcall StateMachineDeleteVariableByIndex(int handle,int index)
 }
 
 
-// ====================================================================== //
-// addr:      006c4d3c
-// name:      StateMachineExecuteByInd
-// signature: DWS-native: procedure StateMachineExecuteByInd(const smhnd, stateind: Integer)
-// body_size: 32
-// callers (0): (none)
-// callees (3): FUN_00706000, FUN_00863934, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineExecuteByInd  @006c4d3c  body=32  c=0/3 ---
+//   callees: FUN_00706000, FUN_00863934, GetDMScriptRoot
 
 
 /* DWS-native: procedure StateMachineExecuteByInd(const smhnd, stateind: Integer) */
@@ -268,14 +226,8 @@ void __stdcall StateMachineExecuteByInd(int smhnd,int stateind)
 }
 
 
-// ====================================================================== //
-// addr:      006c3c08
-// name:      StateMachineExecuteState
-// signature: DWS-native: procedure StateMachineExecuteState(const handle: Integer; const state: String; const taghandle: Integer)
-// body_size: 52
-// callers (0): (none)
-// callees (3): FUN_00706000, FUN_008638e0, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineExecuteState  @006c3c08  body=52  c=0/3 ---
+//   callees: FUN_00706000, FUN_008638e0, GetDMScriptRoot
 
 
 /* DWS-native: procedure StateMachineExecuteState(const handle: Integer; const state: String; const
@@ -299,14 +251,8 @@ void __stdcall StateMachineExecuteState(int handle,char *state,int taghandle)
 }
 
 
-// ====================================================================== //
-// addr:      006c4f8c
-// name:      StateMachineGetArgDataByInd
-// signature: DWS-native: function StateMachineGetArgDataByInd(const smhnd, argind: Integer): Pointer
-// body_size: 45
-// callers (0): (none)
-// callees (3): FUN_00706000, FUN_00866b98, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineGetArgDataByInd  @006c4f8c  body=45  c=0/3 ---
+//   callees: FUN_00706000, FUN_00866b98, GetDMScriptRoot
 
 
 /* DWS-native: function StateMachineGetArgDataByInd(const smhnd, argind: Integer): Pointer */
@@ -330,14 +276,8 @@ undefined * __stdcall StateMachineGetArgDataByInd(int smhnd,int argind)
 }
 
 
-// ====================================================================== //
-// addr:      006c4e70
-// name:      StateMachineGetArgIndByKey
-// signature: DWS-native: function StateMachineGetArgIndByKey(const smhnd: Integer; const key: String; const size: Integer): Integer
-// body_size: 49
-// callers (0): (none)
-// callees (3): FUN_00706000, FUN_00866d60, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineGetArgIndByKey  @006c4e70  body=49  c=0/3 ---
+//   callees: FUN_00706000, FUN_00866d60, GetDMScriptRoot
 
 
 /* DWS-native: function StateMachineGetArgIndByKey(const smhnd: Integer; const key: String; const
@@ -361,14 +301,8 @@ int __stdcall StateMachineGetArgIndByKey(int smhnd,char *key,int size)
 }
 
 
-// ====================================================================== //
-// addr:      006c4ef8
-// name:      StateMachineGetArgInfoByInd
-// signature: DWS-native: procedure StateMachineGetArgInfoByInd(const smhnd, argind: Integer; var key: String; var size: Integer; var typ: String; var enbl: Boolean)
-// body_size: 147
-// callers (0): (none)
-// callees (5): FUN_00405400, FUN_00405454, FUN_00706000, FUN_00866d3c, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineGetArgInfoByInd  @006c4ef8  body=147  c=0/5 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_00706000, FUN_00866d3c, GetDMScriptRoot
 
 
 /* DWS-native: procedure StateMachineGetArgInfoByInd(const smhnd, argind: Integer; var key: String;
@@ -408,14 +342,8 @@ StateMachineGetArgInfoByInd(int smhnd,int argind,char **key,int *size,char **typ
 }
 
 
-// ====================================================================== //
-// addr:      006c4ea4
-// name:      StateMachineGetArgKeyByInd
-// signature: DWS-native: function StateMachineGetArgKeyByInd(const smhnd, argind: Integer): String
-// body_size: 82
-// callers (0): (none)
-// callees (5): FUN_00405400, FUN_00405454, FUN_00706000, FUN_00866d3c, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineGetArgKeyByInd  @006c4ea4  body=82  c=0/5 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_00706000, FUN_00866d3c, GetDMScriptRoot
 
 
 /* DWS-native: function StateMachineGetArgKeyByInd(const smhnd, argind: Integer): String */
@@ -446,14 +374,8 @@ char * __stdcall StateMachineGetArgKeyByInd(int smhnd,int argind)
 }
 
 
-// ====================================================================== //
-// addr:      006c4e44
-// name:      StateMachineGetArgsCount
-// signature: DWS-native: function StateMachineGetArgsCount(const smhnd: Integer): Integer
-// body_size: 42
-// callers (0): (none)
-// callees (3): FUN_00706000, FUN_00866cf0, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineGetArgsCount  @006c4e44  body=42  c=0/3 ---
+//   callees: FUN_00706000, FUN_00866cf0, GetDMScriptRoot
 
 
 /* DWS-native: function StateMachineGetArgsCount(const smhnd: Integer): Integer */
@@ -476,14 +398,8 @@ int __stdcall StateMachineGetArgsCount(int smhnd)
 }
 
 
-// ====================================================================== //
-// addr:      006c3e74
-// name:      StateMachineGetBoolValueByIndex
-// signature: DWS-native: function StateMachineGetBoolValueByIndex(const handle: Integer; const index: Integer): Boolean
-// body_size: 36
-// callers (0): (none)
-// callees (3): FUN_00706000, FUN_008643a8, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineGetBoolValueByIndex  @006c3e74  body=36  c=0/3 ---
+//   callees: FUN_00706000, FUN_008643a8, GetDMScriptRoot
 
 
 /* DWS-native: function StateMachineGetBoolValueByIndex(const handle: Integer; const index:
@@ -508,14 +424,8 @@ bool __stdcall StateMachineGetBoolValueByIndex(int handle,int index)
 }
 
 
-// ====================================================================== //
-// addr:      006c3d34
-// name:      StateMachineGetBoolValueByName
-// signature: DWS-native: function StateMachineGetBoolValueByName(const handle: Integer; const name: String): Boolean
-// body_size: 36
-// callers (0): (none)
-// callees (3): FUN_00706000, FUN_0086414c, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineGetBoolValueByName  @006c3d34  body=36  c=0/3 ---
+//   callees: FUN_00706000, FUN_0086414c, GetDMScriptRoot
 
 
 /* DWS-native: function StateMachineGetBoolValueByName(const handle: Integer; const name: String):
@@ -540,14 +450,8 @@ bool __stdcall StateMachineGetBoolValueByName(int handle,char *name)
 }
 
 
-// ====================================================================== //
-// addr:      006c3fa0
-// name:      StateMachineGetFileScript
-// signature: DWS-native: function StateMachineGetFileScript(const handle: Integer): String
-// body_size: 52
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_00405454, FUN_00706000, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineGetFileScript  @006c3fa0  body=52  c=0/4 ---
+//   callees: FUN_00405400, FUN_00405454, FUN_00706000, GetDMScriptRoot
 
 
 /* DWS-native: function StateMachineGetFileScript(const handle: Integer): String */
@@ -572,14 +476,8 @@ char * __stdcall StateMachineGetFileScript(int handle)
 }
 
 
-// ====================================================================== //
-// addr:      006c3dd8
-// name:      StateMachineGetFloatValueByIndex
-// signature: DWS-native: function StateMachineGetFloatValueByIndex(const handle: Integer; const index: Integer): Float
-// body_size: 48
-// callers (0): (none)
-// callees (3): FUN_00706000, FUN_00864238, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineGetFloatValueByIndex  @006c3dd8  body=48  c=0/3 ---
+//   callees: FUN_00706000, FUN_00864238, GetDMScriptRoot
 
 
 /* DWS-native: function StateMachineGetFloatValueByIndex(const handle: Integer; const index:
@@ -604,14 +502,8 @@ float __stdcall StateMachineGetFloatValueByIndex(int handle,int index)
 }
 
 
-// ====================================================================== //
-// addr:      006c3c98
-// name:      StateMachineGetFloatValueByName
-// signature: DWS-native: function StateMachineGetFloatValueByName(const handle: Integer; const name: String): Float
-// body_size: 48
-// callers (0): (none)
-// callees (3): FUN_00706000, FUN_00863fdc, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineGetFloatValueByName  @006c3c98  body=48  c=0/3 ---
+//   callees: FUN_00706000, FUN_00863fdc, GetDMScriptRoot
 
 
 /* DWS-native: function StateMachineGetFloatValueByName(const handle: Integer; const name: String):
@@ -636,14 +528,8 @@ float __stdcall StateMachineGetFloatValueByName(int handle,char *name)
 }
 
 
-// ====================================================================== //
-// addr:      006c4b00
-// name:      StateMachineGetGUISMHandle
-// signature: DWS-native: function StateMachineGetGUISMHandle: Integer
-// body_size: 20
-// callers (0): (none)
-// callees (2): FUN_00710248, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineGetGUISMHandle  @006c4b00  body=20  c=0/2 ---
+//   callees: FUN_00710248, GetDMScriptRoot
 
 
 /* DWS-native: function StateMachineGetGUISMHandle: Integer */
@@ -659,14 +545,8 @@ int __stdcall StateMachineGetGUISMHandle(void)
 }
 
 
-// ====================================================================== //
-// addr:      006c4b14
-// name:      StateMachineGetGrpSMHandle
-// signature: DWS-native: function StateMachineGetGrpSMHandle(const racename: String): Integer
-// body_size: 39
-// callers (0): (none)
-// callees (3): FUN_00572df0, FUN_00710068, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineGetGrpSMHandle  @006c4b14  body=39  c=0/3 ---
+//   callees: FUN_00572df0, FUN_00710068, GetDMScriptRoot
 
 
 /* DWS-native: function StateMachineGetGrpSMHandle(const racename: String): Integer */
@@ -690,14 +570,8 @@ int __stdcall StateMachineGetGrpSMHandle(char *racename)
 }
 
 
-// ====================================================================== //
-// addr:      006c4bb4
-// name:      StateMachineGetGrpSMHandleByRaceInd
-// signature: DWS-native: function StateMachineGetGrpSMHandleByRaceInd(const raceind: Integer): Integer
-// body_size: 39
-// callers (0): (none)
-// callees (3): FUN_00572ddc, FUN_00710068, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineGetGrpSMHandleByRaceInd  @006c4bb4  body=39  c=0/3 ---
+//   callees: FUN_00572ddc, FUN_00710068, GetDMScriptRoot
 
 
 /* DWS-native: function StateMachineGetGrpSMHandleByRaceInd(const raceind: Integer): Integer */
@@ -721,14 +595,8 @@ int __stdcall StateMachineGetGrpSMHandleByRaceInd(int raceind)
 }
 
 
-// ====================================================================== //
-// addr:      006c3ee0
-// name:      StateMachineGetIndexByName
-// signature: DWS-native: function StateMachineGetIndexByName(const handle: Integer; const name: String): Integer
-// body_size: 41
-// callers (0): (none)
-// callees (3): FUN_00706000, FUN_00865338, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineGetIndexByName  @006c3ee0  body=41  c=0/3 ---
+//   callees: FUN_00706000, FUN_00865338, GetDMScriptRoot
 
 
 /* DWS-native: function StateMachineGetIndexByName(const handle: Integer; const name: String):
@@ -750,14 +618,8 @@ int __stdcall StateMachineGetIndexByName(int handle,char *name)
 }
 
 
-// ====================================================================== //
-// addr:      006c3e2c
-// name:      StateMachineGetIntValueByIndex
-// signature: DWS-native: function StateMachineGetIntValueByIndex(const handle: Integer; const index: Integer): Integer
-// body_size: 36
-// callers (0): (none)
-// callees (3): FUN_00706000, FUN_008642f8, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineGetIntValueByIndex  @006c3e2c  body=36  c=0/3 ---
+//   callees: FUN_00706000, FUN_008642f8, GetDMScriptRoot
 
 
 /* DWS-native: function StateMachineGetIntValueByIndex(const handle: Integer; const index: Integer):
@@ -781,14 +643,8 @@ int __stdcall StateMachineGetIntValueByIndex(int handle,int index)
 }
 
 
-// ====================================================================== //
-// addr:      006c3cec
-// name:      StateMachineGetIntValueByName
-// signature: DWS-native: function StateMachineGetIntValueByName(const handle: Integer; const name: String): Integer
-// body_size: 36
-// callers (0): (none)
-// callees (3): FUN_00706000, FUN_0086409c, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineGetIntValueByName  @006c3cec  body=36  c=0/3 ---
+//   callees: FUN_00706000, FUN_0086409c, GetDMScriptRoot
 
 
 /* DWS-native: function StateMachineGetIntValueByName(const handle: Integer; const name: String):
@@ -812,14 +668,8 @@ int __stdcall StateMachineGetIntValueByName(int handle,char *name)
 }
 
 
-// ====================================================================== //
-// addr:      006c4af0
-// name:      StateMachineGetMapSMHandle
-// signature: DWS-native: function StateMachineGetMapSMHandle: Integer
-// body_size: 15
-// callers (0): (none)
-// callees (1): GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineGetMapSMHandle  @006c4af0  body=15  c=0/1 ---
+//   callees: GetDMScriptRoot
 
 
 /* DWS-native: function StateMachineGetMapSMHandle: Integer */
@@ -834,14 +684,8 @@ int __stdcall StateMachineGetMapSMHandle(void)
 }
 
 
-// ====================================================================== //
-// addr:      006c3f0c
-// name:      StateMachineGetNameByIndex
-// signature: DWS-native: function StateMachineGetNameByIndex(const handle: Integer; const index: Integer): String
-// body_size: 41
-// callers (0): (none)
-// callees (3): FUN_00706000, FUN_00864484, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineGetNameByIndex  @006c3f0c  body=41  c=0/3 ---
+//   callees: FUN_00706000, FUN_00864484, GetDMScriptRoot
 
 
 /* DWS-native: function StateMachineGetNameByIndex(const handle: Integer; const index: Integer):
@@ -865,14 +709,8 @@ char * __stdcall StateMachineGetNameByIndex(int handle,int index)
 }
 
 
-// ====================================================================== //
-// addr:      006c4b64
-// name:      StateMachineGetObjSMHandle
-// signature: DWS-native: function StateMachineGetObjSMHandle(const racename, basename: String): Integer
-// body_size: 80
-// callers (0): (none)
-// callees (4): FUN_00572e40, FUN_00573ad8, FUN_00710068, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineGetObjSMHandle  @006c4b64  body=80  c=0/4 ---
+//   callees: FUN_00572e40, FUN_00573ad8, FUN_00710068, GetDMScriptRoot
 
 
 /* DWS-native: function StateMachineGetObjSMHandle(const racename, basename: String): Integer */
@@ -896,14 +734,8 @@ int __stdcall StateMachineGetObjSMHandle(char *racename,char *basename)
 }
 
 
-// ====================================================================== //
-// addr:      006c4c04
-// name:      StateMachineGetObjSMHandleByRaceInd
-// signature: DWS-native: function StateMachineGetObjSMHandleByRaceInd(const raceind: Integer; const basename: String): Integer
-// body_size: 93
-// callers (0): (none)
-// callees (5): FUN_00572b04, FUN_00572ddc, FUN_00573ad8, FUN_00710068, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineGetObjSMHandleByRaceInd  @006c4c04  body=93  c=0/5 ---
+//   callees: FUN_00572b04, FUN_00572ddc, FUN_00573ad8, FUN_00710068, GetDMScriptRoot
 
 
 /* DWS-native: function StateMachineGetObjSMHandleByRaceInd(const raceind: Integer; const basename:
@@ -929,14 +761,8 @@ int __stdcall StateMachineGetObjSMHandleByRaceInd(int raceind,char *basename)
 }
 
 
-// ====================================================================== //
-// addr:      006c4c64
-// name:      StateMachineGetOwnerHndByHandle
-// signature: DWS-native: function StateMachineGetOwnerHndByHandle(const smhnd: Integer): Integer
-// body_size: 31
-// callers (0): (none)
-// callees (2): FUN_00706000, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineGetOwnerHndByHandle  @006c4c64  body=31  c=0/2 ---
+//   callees: FUN_00706000, GetDMScriptRoot
 
 
 /* DWS-native: function StateMachineGetOwnerHndByHandle(const smhnd: Integer): Integer */
@@ -959,14 +785,8 @@ int __stdcall StateMachineGetOwnerHndByHandle(int smhnd)
 }
 
 
-// ====================================================================== //
-// addr:      006c4b3c
-// name:      StateMachineGetPlrSMHandle
-// signature: DWS-native: function StateMachineGetPlrSMHandle(const racename: String): Integer
-// body_size: 39
-// callers (0): (none)
-// callees (3): FUN_00572df0, FUN_00710068, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineGetPlrSMHandle  @006c4b3c  body=39  c=0/3 ---
+//   callees: FUN_00572df0, FUN_00710068, GetDMScriptRoot
 
 
 /* DWS-native: function StateMachineGetPlrSMHandle(const racename: String): Integer */
@@ -990,14 +810,8 @@ int __stdcall StateMachineGetPlrSMHandle(char *racename)
 }
 
 
-// ====================================================================== //
-// addr:      006c4bdc
-// name:      StateMachineGetPlrSMHandleByRaceInd
-// signature: DWS-native: function StateMachineGetPlrSMHandleByRaceInd(const raceind: Integer): Integer
-// body_size: 39
-// callers (0): (none)
-// callees (3): FUN_00572ddc, FUN_00710068, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineGetPlrSMHandleByRaceInd  @006c4bdc  body=39  c=0/3 ---
+//   callees: FUN_00572ddc, FUN_00710068, GetDMScriptRoot
 
 
 /* DWS-native: function StateMachineGetPlrSMHandleByRaceInd(const raceind: Integer): Integer */
@@ -1021,14 +835,8 @@ int __stdcall StateMachineGetPlrSMHandleByRaceInd(int raceind)
 }
 
 
-// ====================================================================== //
-// addr:      006c4ce4
-// name:      StateMachineGetStateHndByInd
-// signature: DWS-native: function StateMachineGetStateHndByInd(const smhnd, stateind: Integer): Integer
-// body_size: 42
-// callers (0): (none)
-// callees (3): FUN_00706000, FUN_00863aa0, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineGetStateHndByInd  @006c4ce4  body=42  c=0/3 ---
+//   callees: FUN_00706000, FUN_00863aa0, GetDMScriptRoot
 
 
 /* DWS-native: function StateMachineGetStateHndByInd(const smhnd, stateind: Integer): Integer */
@@ -1051,14 +859,8 @@ int __stdcall StateMachineGetStateHndByInd(int smhnd,int stateind)
 }
 
 
-// ====================================================================== //
-// addr:      006c4d10
-// name:      StateMachineGetStateHndByName
-// signature: DWS-native: function StateMachineGetStateHndByName(const smhnd: Integer; const statename: String): Integer
-// body_size: 42
-// callers (0): (none)
-// callees (3): FUN_00706000, FUN_00863d4c, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineGetStateHndByName  @006c4d10  body=42  c=0/3 ---
+//   callees: FUN_00706000, FUN_00863d4c, GetDMScriptRoot
 
 
 /* DWS-native: function StateMachineGetStateHndByName(const smhnd: Integer; const statename:
@@ -1082,14 +884,8 @@ int __stdcall StateMachineGetStateHndByName(int smhnd,char *statename)
 }
 
 
-// ====================================================================== //
-// addr:      006c4cbc
-// name:      StateMachineGetStateIndByName
-// signature: DWS-native: function StateMachineGetStateIndByName(const smhnd: Integer; const statename: String): Integer
-// body_size: 37
-// callers (0): (none)
-// callees (3): FUN_00706000, FUN_00863c3c, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineGetStateIndByName  @006c4cbc  body=37  c=0/3 ---
+//   callees: FUN_00706000, FUN_00863c3c, GetDMScriptRoot
 
 
 /* DWS-native: function StateMachineGetStateIndByName(const smhnd: Integer; const statename:
@@ -1113,14 +909,8 @@ int __stdcall StateMachineGetStateIndByName(int smhnd,char *statename)
 }
 
 
-// ====================================================================== //
-// addr:      006c4c84
-// name:      StateMachineGetStateNameByInd
-// signature: DWS-native: function StateMachineGetStateNameByInd(const smhnd, stateind: Integer): String
-// body_size: 54
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_00706000, FUN_00863e74, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineGetStateNameByInd  @006c4c84  body=54  c=0/4 ---
+//   callees: FUN_00405400, FUN_00706000, FUN_00863e74, GetDMScriptRoot
 
 
 /* DWS-native: function StateMachineGetStateNameByInd(const smhnd, stateind: Integer): String */
@@ -1145,14 +935,8 @@ char * __stdcall StateMachineGetStateNameByInd(int smhnd,int stateind)
 }
 
 
-// ====================================================================== //
-// addr:      006c3d7c
-// name:      StateMachineGetValueByIndex
-// signature: DWS-native: function StateMachineGetValueByIndex(const handle: Integer; const index: Integer): String
-// body_size: 54
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_00706000, FUN_00864210, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineGetValueByIndex  @006c3d7c  body=54  c=0/4 ---
+//   callees: FUN_00405400, FUN_00706000, FUN_00864210, GetDMScriptRoot
 
 
 /* DWS-native: function StateMachineGetValueByIndex(const handle: Integer; const index: Integer):
@@ -1178,14 +962,8 @@ char * __stdcall StateMachineGetValueByIndex(int handle,int index)
 }
 
 
-// ====================================================================== //
-// addr:      006c3c3c
-// name:      StateMachineGetValueByName
-// signature: DWS-native: function StateMachineGetValueByName(const handle: Integer; const name: String): String
-// body_size: 54
-// callers (0): (none)
-// callees (4): FUN_00405400, FUN_00706000, FUN_00863fb4, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineGetValueByName  @006c3c3c  body=54  c=0/4 ---
+//   callees: FUN_00405400, FUN_00706000, FUN_00863fb4, GetDMScriptRoot
 
 
 /* DWS-native: function StateMachineGetValueByName(const handle: Integer; const name: String):
@@ -1211,14 +989,8 @@ char * __stdcall StateMachineGetValueByName(int handle,char *name)
 }
 
 
-// ====================================================================== //
-// addr:      006c3f7c
-// name:      StateMachineGetVarsCount
-// signature: DWS-native: function StateMachineGetVarsCount(const handle: Integer): Integer
-// body_size: 33
-// callers (0): (none)
-// callees (3): FUN_00706000, FUN_008644ac, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineGetVarsCount  @006c3f7c  body=33  c=0/3 ---
+//   callees: FUN_00706000, FUN_008644ac, GetDMScriptRoot
 
 
 /* DWS-native: function StateMachineGetVarsCount(const handle: Integer): Integer */
@@ -1241,14 +1013,8 @@ int __stdcall StateMachineGetVarsCount(int handle)
 }
 
 
-// ====================================================================== //
-// addr:      006c4040
-// name:      StateMachineGlobalCodeSize
-// signature: DWS-native: function StateMachineGlobalCodeSize(): Integer
-// body_size: 14
-// callers (0): (none)
-// callees (2): FUN_0071828c, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineGlobalCodeSize  @006c4040  body=14  c=0/2 ---
+//   callees: FUN_0071828c, GetDMScriptRoot
 
 
 /* DWS-native: function StateMachineGlobalCodeSize(): Integer */
@@ -1264,14 +1030,8 @@ int __stdcall StateMachineGlobalCodeSize(void)
 }
 
 
-// ====================================================================== //
-// addr:      006c4030
-// name:      StateMachineGlobalInstrSize
-// signature: DWS-native: function StateMachineGlobalInstrSize(): Integer
-// body_size: 14
-// callers (0): (none)
-// callees (2): FUN_0071827c, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineGlobalInstrSize  @006c4030  body=14  c=0/2 ---
+//   callees: FUN_0071827c, GetDMScriptRoot
 
 
 /* DWS-native: function StateMachineGlobalInstrSize(): Integer */
@@ -1287,14 +1047,8 @@ int __stdcall StateMachineGlobalInstrSize(void)
 }
 
 
-// ====================================================================== //
-// addr:      006c4318
-// name:      StateMachineGlobalVariablesLoadFromParser
-// signature: DWS-native: procedure StateMachineGlobalVariablesLoadFromParser(const handle: Integer; const justkey: String; const excludeprivate, findkey: Boolean)
-// body_size: 51
-// callers (0): (none)
-// callees (3): FUN_0070643c, FUN_0070a708, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineGlobalVariablesLoadFromParser  @006c4318  body=51  c=0/3 ---
+//   callees: FUN_0070643c, FUN_0070a708, GetDMScriptRoot
 
 
 /* DWS-native: procedure StateMachineGlobalVariablesLoadFromParser(const handle: Integer; const
@@ -1321,14 +1075,8 @@ StateMachineGlobalVariablesLoadFromParser(int handle,char *justkey,bool excludep
 }
 
 
-// ====================================================================== //
-// addr:      006c434c
-// name:      StateMachineGlobalVariablesLoadFromStack
-// signature: DWS-native: procedure StateMachineGlobalVariablesLoadFromStack(const statemachinehandle: Integer; const keyclass, keyvar: String)
-// body_size: 48
-// callers (0): (none)
-// callees (3): FUN_00706000, FUN_0070a7f0, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineGlobalVariablesLoadFromStack  @006c434c  body=48  c=0/3 ---
+//   callees: FUN_00706000, FUN_0070a7f0, GetDMScriptRoot
 
 
 /* DWS-native: procedure StateMachineGlobalVariablesLoadFromStack(const statemachinehandle: Integer;
@@ -1351,14 +1099,8 @@ StateMachineGlobalVariablesLoadFromStack(int statemachinehandle,char *keyclass,c
 }
 
 
-// ====================================================================== //
-// addr:      006c42e0
-// name:      StateMachineGlobalVariablesSaveToParser
-// signature: DWS-native: procedure StateMachineGlobalVariablesSaveToParser(const handle: Integer; const justkey: String; const excludeprivate, addchild: Boolean)
-// body_size: 53
-// callers (0): (none)
-// callees (3): FUN_0070643c, FUN_0070a50c, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineGlobalVariablesSaveToParser  @006c42e0  body=53  c=0/3 ---
+//   callees: FUN_0070643c, FUN_0070a50c, GetDMScriptRoot
 
 
 /* DWS-native: procedure StateMachineGlobalVariablesSaveToParser(const handle: Integer; const
@@ -1387,14 +1129,8 @@ StateMachineGlobalVariablesSaveToParser(int handle,char *justkey,bool excludepri
 }
 
 
-// ====================================================================== //
-// addr:      006c437c
-// name:      StateMachineGlobalVariablesSaveToStack
-// signature: DWS-native: procedure StateMachineGlobalVariablesSaveToStack(const statemachinehandle: Integer; const keyclass, keyvar: String)
-// body_size: 48
-// callers (0): (none)
-// callees (3): FUN_00706000, FUN_0070a970, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineGlobalVariablesSaveToStack  @006c437c  body=48  c=0/3 ---
+//   callees: FUN_00706000, FUN_0070a970, GetDMScriptRoot
 
 
 /* DWS-native: procedure StateMachineGlobalVariablesSaveToStack(const statemachinehandle: Integer;
@@ -1417,14 +1153,8 @@ StateMachineGlobalVariablesSaveToStack(int statemachinehandle,char *keyclass,cha
 }
 
 
-// ====================================================================== //
-// addr:      006c3ff8
-// name:      StateMachineLibraryCodeMD5Checksum
-// signature: DWS-native: function StateMachineLibraryCodeMD5Checksum(): string
-// body_size: 23
-// callers (0): (none)
-// callees (2): FUN_00718138, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineLibraryCodeMD5Checksum  @006c3ff8  body=23  c=0/2 ---
+//   callees: FUN_00718138, GetDMScriptRoot
 
 
 /* DWS-native: function StateMachineLibraryCodeMD5Checksum(): string */
@@ -1442,14 +1172,8 @@ char * __stdcall StateMachineLibraryCodeMD5Checksum(void)
 }
 
 
-// ====================================================================== //
-// addr:      006c4020
-// name:      StateMachineLibraryCodeSize
-// signature: DWS-native: function StateMachineLibraryCodeSize(): Integer
-// body_size: 14
-// callers (0): (none)
-// callees (2): FUN_00718234, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineLibraryCodeSize  @006c4020  body=14  c=0/2 ---
+//   callees: FUN_00718234, GetDMScriptRoot
 
 
 /* DWS-native: function StateMachineLibraryCodeSize(): Integer */
@@ -1465,14 +1189,8 @@ int __stdcall StateMachineLibraryCodeSize(void)
 }
 
 
-// ====================================================================== //
-// addr:      006c4050
-// name:      StateMachineLibraryCompile
-// signature: DWS-native: procedure StateMachineLibraryCompile()
-// body_size: 147
-// callers (0): (none)
-// callees (6): FUN_0056a8a0, FUN_0056a934, FUN_00863a64, FUN_00863aa0, FUN_00863b54, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineLibraryCompile  @006c4050  body=147  c=0/6 ---
+//   callees: FUN_0056a8a0, FUN_0056a934, FUN_00863a64, FUN_00863aa0, FUN_00863b54, GetDMScriptRoot
 
 
 /* DWS-native: procedure StateMachineLibraryCompile() */
@@ -1524,14 +1242,8 @@ void __stdcall StateMachineLibraryCompile(void)
 }
 
 
-// ====================================================================== //
-// addr:      006c40e4
-// name:      StateMachineLibraryFlush
-// signature: DWS-native: procedure StateMachineLibraryFlush()
-// body_size: 147
-// callers (0): (none)
-// callees (6): FUN_0056a8a0, FUN_0056a934, FUN_008639fc, FUN_00863aa0, FUN_00863b54, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineLibraryFlush  @006c40e4  body=147  c=0/6 ---
+//   callees: FUN_0056a8a0, FUN_0056a934, FUN_008639fc, FUN_00863aa0, FUN_00863b54, GetDMScriptRoot
 
 
 /* DWS-native: procedure StateMachineLibraryFlush() */
@@ -1583,14 +1295,8 @@ void __stdcall StateMachineLibraryFlush(void)
 }
 
 
-// ====================================================================== //
-// addr:      006c3b1c
-// name:      StateMachineLibraryGet
-// signature: DWS-native: function StateMachineLibraryGet(const filename: String): Integer
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_0056a880, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineLibraryGet  @006c3b1c  body=26  c=0/2 ---
+//   callees: FUN_0056a880, GetDMScriptRoot
 
 
 /* DWS-native: function StateMachineLibraryGet(const filename: String): Integer */
@@ -1606,14 +1312,8 @@ int __stdcall StateMachineLibraryGet(char *filename)
 }
 
 
-// ====================================================================== //
-// addr:      006c3b38
-// name:      StateMachineLibraryGetOrAdd
-// signature: DWS-native: function StateMachineLibraryGetOrAdd(const filename: String): Integer
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_0056a838, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineLibraryGetOrAdd  @006c3b38  body=26  c=0/2 ---
+//   callees: FUN_0056a838, GetDMScriptRoot
 
 
 /* DWS-native: function StateMachineLibraryGetOrAdd(const filename: String): Integer */
@@ -1629,14 +1329,8 @@ int __stdcall StateMachineLibraryGetOrAdd(char *filename)
 }
 
 
-// ====================================================================== //
-// addr:      006c3b54
-// name:      StateMachineLibraryGetOrAddExt
-// signature: DWS-native: function StateMachineLibraryGetOrAddExt(const filename: String; const compile: Boolean; const compilestate: String): Integer
-// body_size: 82
-// callers (0): (none)
-// callees (4): FUN_0056a838, FUN_00863a64, FUN_00863d4c, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineLibraryGetOrAddExt  @006c3b54  body=82  c=0/4 ---
+//   callees: FUN_0056a838, FUN_00863a64, FUN_00863d4c, GetDMScriptRoot
 
 
 /* DWS-native: function StateMachineLibraryGetOrAddExt(const filename: String; const compile:
@@ -1665,14 +1359,8 @@ int __stdcall StateMachineLibraryGetOrAddExt(char *filename,bool compile,char *c
 }
 
 
-// ====================================================================== //
-// addr:      006c3fe0
-// name:      StateMachineLibraryInstrMD5Checksum
-// signature: DWS-native: function StateMachineLibraryInstrMD5Checksum(): string
-// body_size: 23
-// callers (0): (none)
-// callees (2): FUN_00718068, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineLibraryInstrMD5Checksum  @006c3fe0  body=23  c=0/2 ---
+//   callees: FUN_00718068, GetDMScriptRoot
 
 
 /* DWS-native: function StateMachineLibraryInstrMD5Checksum(): string */
@@ -1690,14 +1378,8 @@ char * __stdcall StateMachineLibraryInstrMD5Checksum(void)
 }
 
 
-// ====================================================================== //
-// addr:      006c4010
-// name:      StateMachineLibraryInstrSize
-// signature: DWS-native: function StateMachineLibraryInstrSize(): Integer
-// body_size: 14
-// callers (0): (none)
-// callees (2): FUN_007181f0, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineLibraryInstrSize  @006c4010  body=14  c=0/2 ---
+//   callees: FUN_007181f0, GetDMScriptRoot
 
 
 /* DWS-native: function StateMachineLibraryInstrSize(): Integer */
@@ -1713,14 +1395,8 @@ int __stdcall StateMachineLibraryInstrSize(void)
 }
 
 
-// ====================================================================== //
-// addr:      006c3ad0
-// name:      StateMachineLoadFromFile
-// signature: DWS-native: procedure StateMachineLoadFromFile(const handle: Integer; const filename: String)
-// body_size: 34
-// callers (0): (none)
-// callees (1): FUN_00862854
-// ====================================================================== //
+// --- StateMachineLoadFromFile  @006c3ad0  body=34  c=0/1 ---
+//   callees: FUN_00862854
 
 
 /* DWS-native: procedure StateMachineLoadFromFile(const handle: Integer; const filename: String) */
@@ -1739,14 +1415,8 @@ void __stdcall StateMachineLoadFromFile(int handle,char *filename)
 }
 
 
-// ====================================================================== //
-// addr:      006c4178
-// name:      StateMachineLoadGlobal
-// signature: DWS-native: procedure StateMachineLoadGlobal()
-// body_size: 178
-// callers (0): (none)
-// callees (7): FUN_0056a8a0, FUN_0056a934, FUN_00707ddc, FUN_008639fc, FUN_00863aa0, FUN_00863b54, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineLoadGlobal  @006c4178  body=178  c=0/7 ---
+//   callees: FUN_0056a8a0, FUN_0056a934, FUN_00707ddc, FUN_008639fc, FUN_00863aa0, FUN_00863b54, GetDMScriptRoot
 
 
 /* DWS-native: procedure StateMachineLoadGlobal() */
@@ -1804,14 +1474,8 @@ void __stdcall StateMachineLoadGlobal(void)
 }
 
 
-// ====================================================================== //
-// addr:      006c4660
-// name:      StateMachineRegisterUnitsToLog
-// signature: DWS-native: procedure StateMachineRegisterUnitsToLog(funcs, consts, vars, types: Boolean)
-// body_size: 462
-// callers (0): (none)
-// callees (16): FUN_00404574, FUN_00405424, FUN_00405780, FUN_00519424, FUN_0051944c, FUN_0051fcfc, FUN_0052008c, FUN_005200b4, ... +8 more
-// ====================================================================== //
+// --- StateMachineRegisterUnitsToLog  @006c4660  body=462  c=0/16 ---
+//   callees: FUN_00404574, FUN_00405424, FUN_00405780, FUN_00519424, FUN_0051944c, FUN_0051fcfc, FUN_0052008c, FUN_005200b4, ... +8 more
 
 
 /* DWS-native: procedure StateMachineRegisterUnitsToLog(funcs, consts, vars, types: Boolean) */
@@ -1961,14 +1625,8 @@ void __stdcall StateMachineRegisterUnitsToLog(bool funcs,bool consts,bool vars,b
 }
 
 
-// ====================================================================== //
-// addr:      006c48fc
-// name:      StateMachineReloadGUI
-// signature: DWS-native: procedure StateMachineReloadGUI
-// body_size: 255
-// callers (0): (none)
-// callees (9): FUN_00404574, FUN_00405424, FUN_00710248, FUN_0076b7cc, FUN_00862740, FUN_00862854, FUN_00863aa0, FUN_00863b54, ... +1 more
-// ====================================================================== //
+// --- StateMachineReloadGUI  @006c48fc  body=255  c=0/9 ---
+//   callees: FUN_00404574, FUN_00405424, FUN_00710248, FUN_0076b7cc, FUN_00862740, FUN_00862854, FUN_00863aa0, FUN_00863b54, ... +1 more
 
 
 /* DWS-native: procedure StateMachineReloadGUI */
@@ -2039,14 +1697,8 @@ void __stdcall StateMachineReloadGUI(void)
 }
 
 
-// ====================================================================== //
-// addr:      006c422c
-// name:      StateMachineReloadGlobal
-// signature: DWS-native: procedure StateMachineReloadGlobal()
-// body_size: 178
-// callers (0): (none)
-// callees (7): FUN_0056a8a0, FUN_0056a934, FUN_00707ddc, FUN_008639fc, FUN_00863aa0, FUN_00863b54, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineReloadGlobal  @006c422c  body=178  c=0/7 ---
+//   callees: FUN_0056a8a0, FUN_0056a934, FUN_00707ddc, FUN_008639fc, FUN_00863aa0, FUN_00863b54, GetDMScriptRoot
 
 
 /* DWS-native: procedure StateMachineReloadGlobal() */
@@ -2104,14 +1756,8 @@ void __stdcall StateMachineReloadGlobal(void)
 }
 
 
-// ====================================================================== //
-// addr:      006c48e8
-// name:      StateMachineReloadLibrary
-// signature: DWS-native: procedure StateMachineReloadLibrary
-// body_size: 17
-// callers (0): (none)
-// callees (2): FUN_0056aa68, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineReloadLibrary  @006c48e8  body=17  c=0/2 ---
+//   callees: FUN_0056aa68, GetDMScriptRoot
 
 
 /* DWS-native: procedure StateMachineReloadLibrary */
@@ -2127,14 +1773,8 @@ void __stdcall StateMachineReloadLibrary(void)
 }
 
 
-// ====================================================================== //
-// addr:      006c48cc
-// name:      StateMachineReloadScript
-// signature: DWS-native: procedure StateMachineReloadScript(const filescript: String)
-// body_size: 26
-// callers (0): (none)
-// callees (2): FUN_0056aa4c, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineReloadScript  @006c48cc  body=26  c=0/2 ---
+//   callees: FUN_0056aa4c, GetDMScriptRoot
 
 
 /* DWS-native: procedure StateMachineReloadScript(const filescript: String) */
@@ -2150,14 +1790,8 @@ void __stdcall StateMachineReloadScript(char *filescript)
 }
 
 
-// ====================================================================== //
-// addr:      006c4fbc
-// name:      StateMachineSetArgDataByInd
-// signature: DWS-native: procedure StateMachineSetArgDataByInd(const smhnd, argind: Integer; data: Pointer)
-// body_size: 77
-// callers (0): (none)
-// callees (5): FUN_00403104, FUN_00706000, FUN_00866bb4, FUN_00866d3c, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineSetArgDataByInd  @006c4fbc  body=77  c=0/5 ---
+//   callees: FUN_00403104, FUN_00706000, FUN_00866bb4, FUN_00866d3c, GetDMScriptRoot
 
 
 /* DWS-native: procedure StateMachineSetArgDataByInd(const smhnd, argind: Integer; data: Pointer) */
@@ -2182,14 +1816,8 @@ void __stdcall StateMachineSetArgDataByInd(int smhnd,int argind,undefined *data)
 }
 
 
-// ====================================================================== //
-// addr:      006c3e98
-// name:      StateMachineSetBoolValueByIndex
-// signature: DWS-native: procedure StateMachineSetBoolValueByIndex(const handle: Integer; const index: Integer; value: Boolean)
-// body_size: 35
-// callers (0): (none)
-// callees (3): FUN_00706000, FUN_0086444c, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineSetBoolValueByIndex  @006c3e98  body=35  c=0/3 ---
+//   callees: FUN_00706000, FUN_0086444c, GetDMScriptRoot
 
 
 /* DWS-native: procedure StateMachineSetBoolValueByIndex(const handle: Integer; const index:
@@ -2210,14 +1838,8 @@ void __stdcall StateMachineSetBoolValueByIndex(int handle,int index,bool value)
 }
 
 
-// ====================================================================== //
-// addr:      006c3d58
-// name:      StateMachineSetBoolValueByName
-// signature: DWS-native: procedure StateMachineSetBoolValueByName(const handle: Integer; const name: String; value: Boolean)
-// body_size: 35
-// callers (0): (none)
-// callees (3): FUN_00706000, FUN_008641d8, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineSetBoolValueByName  @006c3d58  body=35  c=0/3 ---
+//   callees: FUN_00706000, FUN_008641d8, GetDMScriptRoot
 
 
 /* DWS-native: procedure StateMachineSetBoolValueByName(const handle: Integer; const name: String;
@@ -2238,14 +1860,8 @@ void __stdcall StateMachineSetBoolValueByName(int handle,char *name,bool value)
 }
 
 
-// ====================================================================== //
-// addr:      006c3e08
-// name:      StateMachineSetFloatValueByIndex
-// signature: DWS-native: procedure StateMachineSetFloatValueByIndex(const handle: Integer; const index: Integer; value: Float)
-// body_size: 35
-// callers (0): (none)
-// callees (3): FUN_00706000, FUN_0086429c, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineSetFloatValueByIndex  @006c3e08  body=35  c=0/3 ---
+//   callees: FUN_00706000, FUN_0086429c, GetDMScriptRoot
 
 
 /* DWS-native: procedure StateMachineSetFloatValueByIndex(const handle: Integer; const index:
@@ -2267,14 +1883,8 @@ void __stdcall StateMachineSetFloatValueByIndex(int handle,int index,float value
 }
 
 
-// ====================================================================== //
-// addr:      006c3cc8
-// name:      StateMachineSetFloatValueByName
-// signature: DWS-native: procedure StateMachineSetFloatValueByName(const handle: Integer; const name: String; value: Float)
-// body_size: 35
-// callers (0): (none)
-// callees (3): FUN_00706000, FUN_00864040, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineSetFloatValueByName  @006c3cc8  body=35  c=0/3 ---
+//   callees: FUN_00706000, FUN_00864040, GetDMScriptRoot
 
 
 /* DWS-native: procedure StateMachineSetFloatValueByName(const handle: Integer; const name: String;
@@ -2296,14 +1906,8 @@ void __stdcall StateMachineSetFloatValueByName(int handle,char *name,float value
 }
 
 
-// ====================================================================== //
-// addr:      006c3e50
-// name:      StateMachineSetIntValueByIndex
-// signature: DWS-native: procedure StateMachineSetIntValueByIndex(const handle: Integer; const index: Integer; value: Integer)
-// body_size: 35
-// callers (0): (none)
-// callees (3): FUN_00706000, FUN_00864350, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineSetIntValueByIndex  @006c3e50  body=35  c=0/3 ---
+//   callees: FUN_00706000, FUN_00864350, GetDMScriptRoot
 
 
 /* DWS-native: procedure StateMachineSetIntValueByIndex(const handle: Integer; const index: Integer;
@@ -2324,14 +1928,8 @@ void __stdcall StateMachineSetIntValueByIndex(int handle,int index,int value)
 }
 
 
-// ====================================================================== //
-// addr:      006c3d10
-// name:      StateMachineSetIntValueByName
-// signature: DWS-native: procedure StateMachineSetIntValueByName(const handle: Integer; const name: String; value: Integer)
-// body_size: 35
-// callers (0): (none)
-// callees (3): FUN_00706000, FUN_008640f4, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineSetIntValueByName  @006c3d10  body=35  c=0/3 ---
+//   callees: FUN_00706000, FUN_008640f4, GetDMScriptRoot
 
 
 /* DWS-native: procedure StateMachineSetIntValueByName(const handle: Integer; const name: String;
@@ -2352,14 +1950,8 @@ void __stdcall StateMachineSetIntValueByName(int handle,char *name,int value)
 }
 
 
-// ====================================================================== //
-// addr:      006c3f38
-// name:      StateMachineSetNameByIndex
-// signature: DWS-native: procedure StateMachineSetNameByIndex(const handle: Integer; const index: Integer; const name: String)
-// body_size: 35
-// callers (0): (none)
-// callees (3): FUN_00706000, FUN_008644a0, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineSetNameByIndex  @006c3f38  body=35  c=0/3 ---
+//   callees: FUN_00706000, FUN_008644a0, GetDMScriptRoot
 
 
 /* DWS-native: procedure StateMachineSetNameByIndex(const handle: Integer; const index: Integer;
@@ -2380,14 +1972,8 @@ void __stdcall StateMachineSetNameByIndex(int handle,int index,char *name)
 }
 
 
-// ====================================================================== //
-// addr:      006c3db4
-// name:      StateMachineSetValueByIndex
-// signature: DWS-native: procedure StateMachineSetValueByIndex(const handle: Integer; const index: Integer; const value: String)
-// body_size: 35
-// callers (0): (none)
-// callees (3): FUN_00706000, FUN_0086422c, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineSetValueByIndex  @006c3db4  body=35  c=0/3 ---
+//   callees: FUN_00706000, FUN_0086422c, GetDMScriptRoot
 
 
 /* DWS-native: procedure StateMachineSetValueByIndex(const handle: Integer; const index: Integer;
@@ -2408,14 +1994,8 @@ void __stdcall StateMachineSetValueByIndex(int handle,int index,char *value)
 }
 
 
-// ====================================================================== //
-// addr:      006c3c74
-// name:      StateMachineSetValueByName
-// signature: DWS-native: procedure StateMachineSetValueByName(const handle: Integer; const name: String; const value: String)
-// body_size: 35
-// callers (0): (none)
-// callees (3): FUN_00706000, FUN_00863fd0, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineSetValueByName  @006c3c74  body=35  c=0/3 ---
+//   callees: FUN_00706000, FUN_00863fd0, GetDMScriptRoot
 
 
 /* DWS-native: procedure StateMachineSetValueByName(const handle: Integer; const name: String; const
@@ -2436,14 +2016,8 @@ void __stdcall StateMachineSetValueByName(int handle,char *name,char *value)
 }
 
 
-// ====================================================================== //
-// addr:      006c3f5c
-// name:      StateMachineSetVarsCount
-// signature: DWS-native: procedure StateMachineSetVarsCount(const handle: Integer; const count: Integer)
-// body_size: 32
-// callers (0): (none)
-// callees (3): FUN_00706000, FUN_008644b8, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineSetVarsCount  @006c3f5c  body=32  c=0/3 ---
+//   callees: FUN_00706000, FUN_008644b8, GetDMScriptRoot
 
 
 /* DWS-native: procedure StateMachineSetVarsCount(const handle: Integer; const count: Integer) */
@@ -2463,14 +2037,8 @@ void __stdcall StateMachineSetVarsCount(int handle,int count)
 }
 
 
-// ====================================================================== //
-// addr:      006c3a50
-// name:      StateMachineStateAdd
-// signature: DWS-native: procedure StateMachineStateAdd(const handle: Integer; const state: String)
-// body_size: 48
-// callers (0): (none)
-// callees (3): FUN_00405454, FUN_00863b5c, FUN_00864914
-// ====================================================================== //
+// --- StateMachineStateAdd  @006c3a50  body=48  c=0/3 ---
+//   callees: FUN_00405454, FUN_00863b5c, FUN_00864914
 
 
 /* DWS-native: procedure StateMachineStateAdd(const handle: Integer; const state: String) */
@@ -2487,14 +2055,8 @@ void __stdcall StateMachineStateAdd(int handle,char *state)
 }
 
 
-// ====================================================================== //
-// addr:      006c3a80
-// name:      StateMachineStateAddCodeLine
-// signature: DWS-native: procedure StateMachineStateAddCodeLine(const handle: Integer; const state, codeline: String)
-// body_size: 78
-// callers (0): (none)
-// callees (4): FUN_00405454, FUN_00863b5c, FUN_00863d4c, FUN_00864914
-// ====================================================================== //
+// --- StateMachineStateAddCodeLine  @006c3a80  body=78  c=0/4 ---
+//   callees: FUN_00405454, FUN_00863b5c, FUN_00863d4c, FUN_00864914
 
 
 /* DWS-native: procedure StateMachineStateAddCodeLine(const handle: Integer; const state, codeline:
@@ -2516,14 +2078,8 @@ void __stdcall StateMachineStateAddCodeLine(int handle,char *state,char *codelin
 }
 
 
-// ====================================================================== //
-// addr:      006c3be8
-// name:      StateMachineSwitchTo
-// signature: DWS-native: procedure StateMachineSwitchTo(const handle: Integer; const state: String)
-// body_size: 32
-// callers (0): (none)
-// callees (3): FUN_00706000, FUN_00863a38, GetDMScriptRoot
-// ====================================================================== //
+// --- StateMachineSwitchTo  @006c3be8  body=32  c=0/3 ---
+//   callees: FUN_00706000, FUN_00863a38, GetDMScriptRoot
 
 
 /* DWS-native: procedure StateMachineSwitchTo(const handle: Integer; const state: String) */

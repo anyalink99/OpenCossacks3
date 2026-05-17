@@ -4,36 +4,30 @@
 // =============================================================== //
 //
 // Table of contents:
-//   ParserAddChildByIndex                                        @ 006eb388  body=68, callers=0
-//   ParserClearByHandle                                          @ 006e9cac  body=35, callers=0
-//   ParserCopyFromByHandle                                       @ 006ea298  body=77, callers=0
-//   ParserCopyFromByKey                                          @ 006ea1fc  body=80, callers=0
-//   ParserCopyToByHandle                                         @ 006ea2e8  body=73, callers=0
-//   ParserCopyToByKey                                            @ 006ea24c  body=74, callers=0
-//   ParserCreate                                                 @ 006e9c60  body=74, callers=0
-//   ParserCreateCurrentStateMachine                              @ 006e9ec4  body=37, callers=0
-//   ParserCreateGameObject                                       @ 006e9eec  body=73, callers=0
-//   ParserCreateGroup                                            @ 006e9f38  body=82, callers=0
-//   ParserCreatePlayer                                           @ 006e9f8c  body=69, callers=0
-//   ParserCreateStateMachineByHandle                             @ 006ea080  body=38, callers=0
-//   ParserFindChildIndexByEqualChildKey                          @ 006eb204  body=133, callers=0
-//   ParserFindChildIndexByNotEqualChildKey                       @ 006eb29c  body=217, callers=0
-//   ParserIsValueExistsByKeyByHandle                             @ 006eb424  body=42, callers=0
-//   ParserLoadFromFile                                           @ 006ea3bc  body=156, callers=0
-//   ParserLoadFromFileByHandle                                   @ 006ea4ec  body=154, callers=0
-//   ParserSaveToFile                                             @ 006ea334  body=129, callers=0
-//   ParserSaveToFileByHandle                                     @ 006ea460  body=131, callers=0
+//   ParserAddChildByIndex                                        @ 006eb388  body=68, c=0/3
+//   ParserClearByHandle                                          @ 006e9cac  body=35, c=0/3
+//   ParserCopyFromByHandle                                       @ 006ea298  body=77, c=0/4
+//   ParserCopyFromByKey                                          @ 006ea1fc  body=80, c=0/4
+//   ParserCopyToByHandle                                         @ 006ea2e8  body=73, c=0/4
+//   ParserCopyToByKey                                            @ 006ea24c  body=74, c=0/4
+//   ParserCreate                                                 @ 006e9c60  body=74, c=0/3
+//   ParserCreateCurrentStateMachine                              @ 006e9ec4  body=37, c=0/2
+//   ParserCreateGameObject                                       @ 006e9eec  body=73, c=0/4
+//   ParserCreateGroup                                            @ 006e9f38  body=82, c=0/4
+//   ParserCreatePlayer                                           @ 006e9f8c  body=69, c=0/3
+//   ParserCreateStateMachineByHandle                             @ 006ea080  body=38, c=0/2
+//   ParserFindChildIndexByEqualChildKey                          @ 006eb204  body=133, c=0/6
+//   ParserFindChildIndexByNotEqualChildKey                       @ 006eb29c  body=217, c=0/6
+//   ParserIsValueExistsByKeyByHandle                             @ 006eb424  body=42, c=0/3
+//   ParserLoadFromFile                                           @ 006ea3bc  body=156, c=0/8
+//   ParserLoadFromFileByHandle                                   @ 006ea4ec  body=154, c=0/9
+//   ParserSaveToFile                                             @ 006ea334  body=129, c=0/6
+//   ParserSaveToFileByHandle                                     @ 006ea460  body=131, c=0/7
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      006eb388
-// name:      ParserAddChildByIndex
-// signature: DWS-native: function ParserAddChildByIndex(aparser: Integer; const achild: String): Integer
-// body_size: 68
-// callers (0): (none)
-// callees (3): FUN_0070643c, FUN_00895430, GetDMScriptRoot
-// ====================================================================== //
+// --- ParserAddChildByIndex  @006eb388  body=68  c=0/3 ---
+//   callees: FUN_0070643c, FUN_00895430, GetDMScriptRoot
 
 
 /* DWS-native: function ParserAddChildByIndex(aparser: Integer; const achild: String): Integer */
@@ -60,14 +54,8 @@ int __stdcall ParserAddChildByIndex(int aparser,char *achild)
 }
 
 
-// ====================================================================== //
-// addr:      006e9cac
-// name:      ParserClearByHandle
-// signature: DWS-native: procedure ParserClearByHandle(const aparser: Integer)
-// body_size: 35
-// callers (0): (none)
-// callees (3): FUN_0070643c, FUN_00895878, GetDMScriptRoot
-// ====================================================================== //
+// --- ParserClearByHandle  @006e9cac  body=35  c=0/3 ---
+//   callees: FUN_0070643c, FUN_00895878, GetDMScriptRoot
 
 
 /* DWS-native: procedure ParserClearByHandle(const aparser: Integer) */
@@ -87,14 +75,8 @@ void __stdcall ParserClearByHandle(int aparser)
 }
 
 
-// ====================================================================== //
-// addr:      006ea298
-// name:      ParserCopyFromByHandle
-// signature: DWS-native: function ParserCopyFromByHandle(const aparser: Integer):Boolean
-// body_size: 77
-// callers (0): (none)
-// callees (4): FUN_0070643c, FUN_00895878, FUN_00898270, GetDMScriptRoot
-// ====================================================================== //
+// --- ParserCopyFromByHandle  @006ea298  body=77  c=0/4 ---
+//   callees: FUN_0070643c, FUN_00895878, FUN_00898270, GetDMScriptRoot
 
 
 /* DWS-native: function ParserCopyFromByHandle(const aparser: Integer):Boolean */
@@ -123,14 +105,8 @@ bool __stdcall ParserCopyFromByHandle(int aparser)
 }
 
 
-// ====================================================================== //
-// addr:      006ea1fc
-// name:      ParserCopyFromByKey
-// signature: DWS-native: function ParserCopyFromByKey(const aparser: String):Boolean
-// body_size: 80
-// callers (0): (none)
-// callees (4): FUN_00895878, FUN_008959f8, FUN_00898270, GetDMScriptRoot
-// ====================================================================== //
+// --- ParserCopyFromByKey  @006ea1fc  body=80  c=0/4 ---
+//   callees: FUN_00895878, FUN_008959f8, FUN_00898270, GetDMScriptRoot
 
 
 /* DWS-native: function ParserCopyFromByKey(const aparser: String):Boolean */
@@ -159,14 +135,8 @@ bool __stdcall ParserCopyFromByKey(char *aparser)
 }
 
 
-// ====================================================================== //
-// addr:      006ea2e8
-// name:      ParserCopyToByHandle
-// signature: DWS-native: function ParserCopyToByHandle(const aparser: Integer):Boolean
-// body_size: 73
-// callers (0): (none)
-// callees (4): FUN_0070643c, FUN_00895878, FUN_00898270, GetDMScriptRoot
-// ====================================================================== //
+// --- ParserCopyToByHandle  @006ea2e8  body=73  c=0/4 ---
+//   callees: FUN_0070643c, FUN_00895878, FUN_00898270, GetDMScriptRoot
 
 
 /* DWS-native: function ParserCopyToByHandle(const aparser: Integer):Boolean */
@@ -194,14 +164,8 @@ bool __stdcall ParserCopyToByHandle(int aparser)
 }
 
 
-// ====================================================================== //
-// addr:      006ea24c
-// name:      ParserCopyToByKey
-// signature: DWS-native: function ParserCopyToByKey(const aparser: String):Boolean
-// body_size: 74
-// callers (0): (none)
-// callees (4): FUN_00895878, FUN_008959f8, FUN_00898270, GetDMScriptRoot
-// ====================================================================== //
+// --- ParserCopyToByKey  @006ea24c  body=74  c=0/4 ---
+//   callees: FUN_00895878, FUN_008959f8, FUN_00898270, GetDMScriptRoot
 
 
 /* DWS-native: function ParserCopyToByKey(const aparser: String):Boolean */
@@ -229,14 +193,8 @@ bool __stdcall ParserCopyToByKey(char *aparser)
 }
 
 
-// ====================================================================== //
-// addr:      006e9c60
-// name:      ParserCreate
-// signature: DWS-native: function ParserCreate(const aparser: String):Integer
-// body_size: 74
-// callers (0): (none)
-// callees (3): FUN_00895430, FUN_00895878, GetDMScriptRoot
-// ====================================================================== //
+// --- ParserCreate  @006e9c60  body=74  c=0/3 ---
+//   callees: FUN_00895430, FUN_00895878, GetDMScriptRoot
 
 
 /* DWS-native: function ParserCreate(const aparser: String):Integer */
@@ -264,14 +222,8 @@ int __stdcall ParserCreate(char *aparser)
 }
 
 
-// ====================================================================== //
-// addr:      006e9ec4
-// name:      ParserCreateCurrentStateMachine
-// signature: DWS-native: function ParserCreateCurrentStateMachine: Integer
-// body_size: 37
-// callers (0): (none)
-// callees (2): FUN_00866120, GetDMScriptRoot
-// ====================================================================== //
+// --- ParserCreateCurrentStateMachine  @006e9ec4  body=37  c=0/2 ---
+//   callees: FUN_00866120, GetDMScriptRoot
 
 
 /* DWS-native: function ParserCreateCurrentStateMachine: Integer */
@@ -291,14 +243,8 @@ int __stdcall ParserCreateCurrentStateMachine(void)
 }
 
 
-// ====================================================================== //
-// addr:      006e9eec
-// name:      ParserCreateGameObject
-// signature: DWS-native: function ParserCreateGameObject(const gohandle: Integer): Integer
-// body_size: 73
-// callers (0): (none)
-// callees (4): FUN_00706090, FUN_007c32ec, FUN_00866120, GetDMScriptRoot
-// ====================================================================== //
+// --- ParserCreateGameObject  @006e9eec  body=73  c=0/4 ---
+//   callees: FUN_00706090, FUN_007c32ec, FUN_00866120, GetDMScriptRoot
 
 
 /* DWS-native: function ParserCreateGameObject(const gohandle: Integer): Integer */
@@ -326,14 +272,8 @@ int __stdcall ParserCreateGameObject(int gohandle)
 }
 
 
-// ====================================================================== //
-// addr:      006e9f38
-// name:      ParserCreateGroup
-// signature: DWS-native: function ParserCreateGroup(const grhandle: Integer): Integer
-// body_size: 82
-// callers (0): (none)
-// callees (4): FUN_007060d8, FUN_00866120, FUN_00895878, GetDMScriptRoot
-// ====================================================================== //
+// --- ParserCreateGroup  @006e9f38  body=82  c=0/4 ---
+//   callees: FUN_007060d8, FUN_00866120, FUN_00895878, GetDMScriptRoot
 
 
 /* DWS-native: function ParserCreateGroup(const grhandle: Integer): Integer */
@@ -362,14 +302,8 @@ int __stdcall ParserCreateGroup(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      006e9f8c
-// name:      ParserCreatePlayer
-// signature: DWS-native: function ParserCreatePlayer(const plhandle: Integer): Integer
-// body_size: 69
-// callers (0): (none)
-// callees (3): FUN_00706180, FUN_00866120, GetDMScriptRoot
-// ====================================================================== //
+// --- ParserCreatePlayer  @006e9f8c  body=69  c=0/3 ---
+//   callees: FUN_00706180, FUN_00866120, GetDMScriptRoot
 
 
 /* DWS-native: function ParserCreatePlayer(const plhandle: Integer): Integer */
@@ -396,14 +330,8 @@ int __stdcall ParserCreatePlayer(int plhandle)
 }
 
 
-// ====================================================================== //
-// addr:      006ea080
-// name:      ParserCreateStateMachineByHandle
-// signature: DWS-native: function ParserCreateStateMachineByHandle(const handle: Integer): Integer
-// body_size: 38
-// callers (0): (none)
-// callees (2): FUN_00866120, GetDMScriptRoot
-// ====================================================================== //
+// --- ParserCreateStateMachineByHandle  @006ea080  body=38  c=0/2 ---
+//   callees: FUN_00866120, GetDMScriptRoot
 
 
 /* DWS-native: function ParserCreateStateMachineByHandle(const handle: Integer): Integer */
@@ -422,14 +350,8 @@ int __stdcall ParserCreateStateMachineByHandle(int handle)
 }
 
 
-// ====================================================================== //
-// addr:      006eb204
-// name:      ParserFindChildIndexByEqualChildKey
-// signature: DWS-native: function ParserFindChildIndexByEqualChildKey(const akey: String; const avalue: String):Integer
-// body_size: 133
-// callers (0): (none)
-// callees (6): FUN_00405400, FUN_0040be30, FUN_008959b0, FUN_00895d5c, FUN_00896bac, GetDMScriptRoot
-// ====================================================================== //
+// --- ParserFindChildIndexByEqualChildKey  @006eb204  body=133  c=0/6 ---
+//   callees: FUN_00405400, FUN_0040be30, FUN_008959b0, FUN_00895d5c, FUN_00896bac, GetDMScriptRoot
 
 
 /* DWS-native: function ParserFindChildIndexByEqualChildKey(const akey: String; const avalue:
@@ -482,14 +404,8 @@ int __stdcall ParserFindChildIndexByEqualChildKey(char *akey,char *avalue)
 }
 
 
-// ====================================================================== //
-// addr:      006eb29c
-// name:      ParserFindChildIndexByNotEqualChildKey
-// signature: DWS-native: function ParserFindChildIndexByNotEqualChildKey(const akey: String; const avalue: String):Integer
-// body_size: 217
-// callers (0): (none)
-// callees (6): FUN_00405424, FUN_0040be30, FUN_008959b0, FUN_00895d5c, FUN_00896bac, GetDMScriptRoot
-// ====================================================================== //
+// --- ParserFindChildIndexByNotEqualChildKey  @006eb29c  body=217  c=0/6 ---
+//   callees: FUN_00405424, FUN_0040be30, FUN_008959b0, FUN_00895d5c, FUN_00896bac, GetDMScriptRoot
 
 
 /* DWS-native: function ParserFindChildIndexByNotEqualChildKey(const akey: String; const avalue:
@@ -561,14 +477,8 @@ int __stdcall ParserFindChildIndexByNotEqualChildKey(char *akey,char *avalue)
 }
 
 
-// ====================================================================== //
-// addr:      006eb424
-// name:      ParserIsValueExistsByKeyByHandle
-// signature: DWS-native: function ParserIsValueExistsByKeyByHandle(aparser: Integer; const akey: String): Boolean
-// body_size: 42
-// callers (0): (none)
-// callees (3): FUN_0070643c, FUN_0089847c, GetDMScriptRoot
-// ====================================================================== //
+// --- ParserIsValueExistsByKeyByHandle  @006eb424  body=42  c=0/3 ---
+//   callees: FUN_0070643c, FUN_0089847c, GetDMScriptRoot
 
 
 /* DWS-native: function ParserIsValueExistsByKeyByHandle(aparser: Integer; const akey: String):
@@ -593,14 +503,8 @@ bool __stdcall ParserIsValueExistsByKeyByHandle(int aparser,char *akey)
 }
 
 
-// ====================================================================== //
-// addr:      006ea3bc
-// name:      ParserLoadFromFile
-// signature: DWS-native: function ParserLoadFromFile(const afilename: String): Boolean
-// body_size: 156
-// callers (0): (none)
-// callees (8): FUN_00404574, FUN_00895878, FUN_00898270, FUN_008986c0, FUN_0089909c, FUN_008990a4, FUN_008990cc, GetDMScriptRoot
-// ====================================================================== //
+// --- ParserLoadFromFile  @006ea3bc  body=156  c=0/8 ---
+//   callees: FUN_00404574, FUN_00895878, FUN_00898270, FUN_008986c0, FUN_0089909c, FUN_008990a4, FUN_008990cc, GetDMScriptRoot
 
 
 /* DWS-native: function ParserLoadFromFile(const afilename: String): Boolean */
@@ -653,14 +557,8 @@ bool __stdcall ParserLoadFromFile(char *afilename)
 }
 
 
-// ====================================================================== //
-// addr:      006ea4ec
-// name:      ParserLoadFromFileByHandle
-// signature: DWS-native: function ParserLoadFromFileByHandle(const parser: Integer; const filename: String): Boolean
-// body_size: 154
-// callers (0): (none)
-// callees (9): FUN_00404574, FUN_0070643c, FUN_00895878, FUN_00898270, FUN_008986c0, FUN_0089909c, FUN_008990a4, FUN_008990cc, ... +1 more
-// ====================================================================== //
+// --- ParserLoadFromFileByHandle  @006ea4ec  body=154  c=0/9 ---
+//   callees: FUN_00404574, FUN_0070643c, FUN_00895878, FUN_00898270, FUN_008986c0, FUN_0089909c, FUN_008990a4, FUN_008990cc, ... +1 more
 
 
 /* DWS-native: function ParserLoadFromFileByHandle(const parser: Integer; const filename: String):
@@ -708,14 +606,8 @@ bool __stdcall ParserLoadFromFileByHandle(int parser,char *filename)
 }
 
 
-// ====================================================================== //
-// addr:      006ea334
-// name:      ParserSaveToFile
-// signature: DWS-native: function ParserSaveToFile(const afilename: String): Boolean
-// body_size: 129
-// callers (0): (none)
-// callees (6): FUN_00404574, FUN_00898270, FUN_008986c0, FUN_0089940c, FUN_00899dbc, GetDMScriptRoot
-// ====================================================================== //
+// --- ParserSaveToFile  @006ea334  body=129  c=0/6 ---
+//   callees: FUN_00404574, FUN_00898270, FUN_008986c0, FUN_0089940c, FUN_00899dbc, GetDMScriptRoot
 
 
 /* DWS-native: function ParserSaveToFile(const afilename: String): Boolean */
@@ -760,14 +652,8 @@ bool __stdcall ParserSaveToFile(char *afilename)
 }
 
 
-// ====================================================================== //
-// addr:      006ea460
-// name:      ParserSaveToFileByHandle
-// signature: DWS-native: function ParserSaveToFileByHandle(const parser: Integer; const filename: String): Boolean
-// body_size: 131
-// callers (0): (none)
-// callees (7): FUN_00404574, FUN_0070643c, FUN_00898270, FUN_008986c0, FUN_0089940c, FUN_00899dbc, GetDMScriptRoot
-// ====================================================================== //
+// --- ParserSaveToFileByHandle  @006ea460  body=131  c=0/7 ---
+//   callees: FUN_00404574, FUN_0070643c, FUN_00898270, FUN_008986c0, FUN_0089940c, FUN_00899dbc, GetDMScriptRoot
 
 
 /* DWS-native: function ParserSaveToFileByHandle(const parser: Integer; const filename: String):

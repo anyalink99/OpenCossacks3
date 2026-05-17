@@ -4,55 +4,49 @@
 // =============================================================== //
 //
 // Table of contents:
-//   GetGroupGameObjectExistsByHandle                             @ 006611e8  body=36, callers=0
-//   GetGroupGameObjectHandleByGridColRow                         @ 00661e5c  body=46, callers=0
-//   GetGroupGameObjectHandleByGridColRowNearest                  @ 00661e8c  body=54, callers=0
-//   GetGroupGameObjectsGridIsGameObjectInColByHandle             @ 00661e1c  body=64, callers=0
-//   GetGroupGameObjectsGridIsGameObjectInRowByHandle             @ 00661ddc  body=64, callers=0
-//   GroupGameObjectsGridDefragmantationByHandle                  @ 006623dc  body=32, callers=0
-//   GroupGameObjectsGridDefragmantationHByHandle                 @ 00662420  body=32, callers=0
-//   GroupGameObjectsGridGetColumnsByHandle                       @ 0066155c  body=37, callers=0
-//   GroupGameObjectsGridGetCountNullCellsHandle                  @ 0066229c  body=45, callers=0
-//   GroupGameObjectsGridGetGameObjectHandlePosition              @ 006622cc  body=116, callers=0
-//   GroupGameObjectsGridGetGridFormatByHandle                    @ 006615dc  body=42, callers=0
-//   GroupGameObjectsGridGetIsDefragmentationNeededByHandle       @ 00661ee4  body=36, callers=0
-//   GroupGameObjectsGridGetIsDefragmentationNeededHByHandle      @ 006623fc  body=36, callers=0
-//   GroupGameObjectsGridGetNeedDefragmantationByHandle           @ 00661c50  body=34, callers=0
-//   GroupGameObjectsGridGetRowsByHandle                          @ 00661584  body=37, callers=0
-//   GroupGameObjectsGridInitialize                               @ 00665c20  body=38, callers=0
-//   GroupGameObjectsGridRebuildByHandle                          @ 00661628  body=32, callers=0
-//   GroupGameObjectsGridRebuildExtByHandle                       @ 00661648  body=44, callers=0
-//   GroupGameObjectsGridRebuildExtDefaultByHandle                @ 00661674  body=40, callers=0
-//   GroupGameObjectsGridSetColumnsByHandle                       @ 00661538  body=35, callers=0
-//   GroupGameObjectsGridSetGameObjectHandlePosition              @ 00662340  body=153, callers=0
-//   GroupGameObjectsGridSetGridFormatByHandle                    @ 006615ac  body=46, callers=0
-//   GroupGameObjectsGridSetNeedDefragmantationByHandle           @ 00661c2c  body=33, callers=0
-//   SetGroupGameObjectsBoolValueByHandle                         @ 006634d0  body=80, callers=0
-//   SetGroupGameObjectsBoolValueIndByHandle                      @ 00663660  body=80, callers=0
-//   SetGroupGameObjectsCurrentPointByHandle                      @ 00662e48  body=78, callers=0
-//   SetGroupGameObjectsDelayExecuteStateByHandle                 @ 0066305c  body=759, callers=0
-//   SetGroupGameObjectsExecuteStateByCollideTagByHandle          @ 00662f74  body=216, callers=0
-//   SetGroupGameObjectsExecuteStateByHandle                      @ 00662e98  body=202, callers=0
-//   SetGroupGameObjectsExecuteStateResetTrackPointByHandle       @ 006636b0  body=114, callers=0
-//   SetGroupGameObjectsFloatValueByHandle                        @ 00663480  body=80, callers=0
-//   SetGroupGameObjectsFloatValueIndByHandle                     @ 006635c0  body=80, callers=0
-//   SetGroupGameObjectsIntValueByHandle                          @ 00663430  body=80, callers=0
-//   SetGroupGameObjectsIntValueIndByHandle                       @ 00663570  body=80, callers=0
-//   SetGroupGameObjectsSwitchToStateByHandle                     @ 006633b0  body=111, callers=0
-//   SetGroupGameObjectsTrackPointClearByHandle                   @ 00663368  body=71, callers=0
-//   SetGroupGameObjectsValueByHandle                             @ 00663520  body=80, callers=0
-//   SetGroupGameObjectsValueIndByHandle                          @ 00663610  body=80, callers=0
+//   GetGroupGameObjectExistsByHandle                             @ 006611e8  body=36, c=0/3
+//   GetGroupGameObjectHandleByGridColRow                         @ 00661e5c  body=46, c=0/3
+//   GetGroupGameObjectHandleByGridColRowNearest                  @ 00661e8c  body=54, c=0/3
+//   GetGroupGameObjectsGridIsGameObjectInColByHandle             @ 00661e1c  body=64, c=0/4
+//   GetGroupGameObjectsGridIsGameObjectInRowByHandle             @ 00661ddc  body=64, c=0/4
+//   GroupGameObjectsGridDefragmantationByHandle                  @ 006623dc  body=32, c=0/3
+//   GroupGameObjectsGridDefragmantationHByHandle                 @ 00662420  body=32, c=0/3
+//   GroupGameObjectsGridGetColumnsByHandle                       @ 0066155c  body=37, c=0/2
+//   GroupGameObjectsGridGetCountNullCellsHandle                  @ 0066229c  body=45, c=0/3
+//   GroupGameObjectsGridGetGameObjectHandlePosition              @ 006622cc  body=116, c=0/3
+//   GroupGameObjectsGridGetGridFormatByHandle                    @ 006615dc  body=42, c=0/3
+//   GroupGameObjectsGridGetIsDefragmentationNeededByHandle       @ 00661ee4  body=36, c=0/3
+//   GroupGameObjectsGridGetIsDefragmentationNeededHByHandle      @ 006623fc  body=36, c=0/3
+//   GroupGameObjectsGridGetNeedDefragmantationByHandle           @ 00661c50  body=34, c=0/2
+//   GroupGameObjectsGridGetRowsByHandle                          @ 00661584  body=37, c=0/2
+//   GroupGameObjectsGridInitialize                               @ 00665c20  body=38, c=0/3
+//   GroupGameObjectsGridRebuildByHandle                          @ 00661628  body=32, c=0/3
+//   GroupGameObjectsGridRebuildExtByHandle                       @ 00661648  body=44, c=0/3
+//   GroupGameObjectsGridRebuildExtDefaultByHandle                @ 00661674  body=40, c=0/3
+//   GroupGameObjectsGridSetColumnsByHandle                       @ 00661538  body=35, c=0/3
+//   GroupGameObjectsGridSetGameObjectHandlePosition              @ 00662340  body=153, c=0/3
+//   GroupGameObjectsGridSetGridFormatByHandle                    @ 006615ac  body=46, c=0/4
+//   GroupGameObjectsGridSetNeedDefragmantationByHandle           @ 00661c2c  body=33, c=0/2
+//   SetGroupGameObjectsBoolValueByHandle                         @ 006634d0  body=80, c=0/6
+//   SetGroupGameObjectsBoolValueIndByHandle                      @ 00663660  body=80, c=0/6
+//   SetGroupGameObjectsCurrentPointByHandle                      @ 00662e48  body=78, c=0/5
+//   SetGroupGameObjectsDelayExecuteStateByHandle                 @ 0066305c  body=759, c=0/13
+//   SetGroupGameObjectsExecuteStateByCollideTagByHandle          @ 00662f74  body=216, c=0/10
+//   SetGroupGameObjectsExecuteStateByHandle                      @ 00662e98  body=202, c=0/10
+//   SetGroupGameObjectsExecuteStateResetTrackPointByHandle       @ 006636b0  body=114, c=0/7
+//   SetGroupGameObjectsFloatValueByHandle                        @ 00663480  body=80, c=0/6
+//   SetGroupGameObjectsFloatValueIndByHandle                     @ 006635c0  body=80, c=0/6
+//   SetGroupGameObjectsIntValueByHandle                          @ 00663430  body=80, c=0/6
+//   SetGroupGameObjectsIntValueIndByHandle                       @ 00663570  body=80, c=0/6
+//   SetGroupGameObjectsSwitchToStateByHandle                     @ 006633b0  body=111, c=0/7
+//   SetGroupGameObjectsTrackPointClearByHandle                   @ 00663368  body=71, c=0/5
+//   SetGroupGameObjectsValueByHandle                             @ 00663520  body=80, c=0/6
+//   SetGroupGameObjectsValueIndByHandle                          @ 00663610  body=80, c=0/6
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      006611e8
-// name:      GetGroupGameObjectExistsByHandle
-// signature: DWS-native: function GetGroupGameObjectExistsByHandle(grhandle: Integer; const basename: String): Boolean
-// body_size: 36
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007be0b4, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupGameObjectExistsByHandle  @006611e8  body=36  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007be0b4, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupGameObjectExistsByHandle(grhandle: Integer; const basename: String):
@@ -77,14 +71,8 @@ bool __stdcall GetGroupGameObjectExistsByHandle(int grhandle,char *basename)
 }
 
 
-// ====================================================================== //
-// addr:      00661e5c
-// name:      GetGroupGameObjectHandleByGridColRow
-// signature: DWS-native: function GetGroupGameObjectHandleByGridColRow(grhandle: Integer; col: Integer; row: Integer): Integer
-// body_size: 46
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007c126c, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupGameObjectHandleByGridColRow  @00661e5c  body=46  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007c126c, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupGameObjectHandleByGridColRow(grhandle: Integer; col: Integer; row:
@@ -108,14 +96,8 @@ int __stdcall GetGroupGameObjectHandleByGridColRow(int grhandle,int col,int row)
 }
 
 
-// ====================================================================== //
-// addr:      00661e8c
-// name:      GetGroupGameObjectHandleByGridColRowNearest
-// signature: DWS-native: function GetGroupGameObjectHandleByGridColRowNearest(grhandle: Integer; col: Integer; row: Integer; colnearest: Boolean; rownearest: Boolean): Integer
-// body_size: 54
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007c1290, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupGameObjectHandleByGridColRowNearest  @00661e8c  body=54  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007c1290, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupGameObjectHandleByGridColRowNearest(grhandle: Integer; col: Integer;
@@ -141,14 +123,8 @@ GetGroupGameObjectHandleByGridColRowNearest
 }
 
 
-// ====================================================================== //
-// addr:      00661e1c
-// name:      GetGroupGameObjectsGridIsGameObjectInColByHandle
-// signature: DWS-native: function GetGroupGameObjectsGridIsGameObjectInColByHandle(grhandle: Integer; gohandle: Integer; index: Integer): Boolean
-// body_size: 64
-// callers (0): (none)
-// callees (4): FUN_00706090, FUN_007060d8, FUN_007c20f0, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupGameObjectsGridIsGameObjectInColByHandle  @00661e1c  body=64  c=0/4 ---
+//   callees: FUN_00706090, FUN_007060d8, FUN_007c20f0, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupGameObjectsGridIsGameObjectInColByHandle(grhandle: Integer;
@@ -174,14 +150,8 @@ bool __stdcall GetGroupGameObjectsGridIsGameObjectInColByHandle(int grhandle,int
 }
 
 
-// ====================================================================== //
-// addr:      00661ddc
-// name:      GetGroupGameObjectsGridIsGameObjectInRowByHandle
-// signature: DWS-native: function GetGroupGameObjectsGridIsGameObjectInRowByHandle(grhandle: Integer; gohandle: Integer; index: Integer): Boolean
-// body_size: 64
-// callers (0): (none)
-// callees (4): FUN_00706090, FUN_007060d8, FUN_007c2050, GetDMScriptRoot
-// ====================================================================== //
+// --- GetGroupGameObjectsGridIsGameObjectInRowByHandle  @00661ddc  body=64  c=0/4 ---
+//   callees: FUN_00706090, FUN_007060d8, FUN_007c2050, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupGameObjectsGridIsGameObjectInRowByHandle(grhandle: Integer;
@@ -207,14 +177,8 @@ bool __stdcall GetGroupGameObjectsGridIsGameObjectInRowByHandle(int grhandle,int
 }
 
 
-// ====================================================================== //
-// addr:      006623dc
-// name:      GroupGameObjectsGridDefragmantationByHandle
-// signature: DWS-native: procedure GroupGameObjectsGridDefragmantationByHandle(grhandle: Integer)
-// body_size: 32
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007c1998, GetDMScriptRoot
-// ====================================================================== //
+// --- GroupGameObjectsGridDefragmantationByHandle  @006623dc  body=32  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007c1998, GetDMScriptRoot
 
 
 /* DWS-native: procedure GroupGameObjectsGridDefragmantationByHandle(grhandle: Integer) */
@@ -234,14 +198,8 @@ void __stdcall GroupGameObjectsGridDefragmantationByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00662420
-// name:      GroupGameObjectsGridDefragmantationHByHandle
-// signature: DWS-native: procedure GroupGameObjectsGridDefragmantationHByHandle(grhandle: Integer)
-// body_size: 32
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007c1bd8, GetDMScriptRoot
-// ====================================================================== //
+// --- GroupGameObjectsGridDefragmantationHByHandle  @00662420  body=32  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007c1bd8, GetDMScriptRoot
 
 
 /* DWS-native: procedure GroupGameObjectsGridDefragmantationHByHandle(grhandle: Integer) */
@@ -261,14 +219,8 @@ void __stdcall GroupGameObjectsGridDefragmantationHByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      0066155c
-// name:      GroupGameObjectsGridGetColumnsByHandle
-// signature: DWS-native: function GroupGameObjectsGridGetColumnsByHandle(grhandle: Integer): Integer
-// body_size: 37
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GroupGameObjectsGridGetColumnsByHandle  @0066155c  body=37  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: function GroupGameObjectsGridGetColumnsByHandle(grhandle: Integer): Integer */
@@ -291,14 +243,8 @@ int __stdcall GroupGameObjectsGridGetColumnsByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      0066229c
-// name:      GroupGameObjectsGridGetCountNullCellsHandle
-// signature: DWS-native: function GroupGameObjectsGridGetCountNullCellsHandle(grhandle: Integer): Integer
-// body_size: 45
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007b1f4c, GetDMScriptRoot
-// ====================================================================== //
+// --- GroupGameObjectsGridGetCountNullCellsHandle  @0066229c  body=45  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007b1f4c, GetDMScriptRoot
 
 
 /* DWS-native: function GroupGameObjectsGridGetCountNullCellsHandle(grhandle: Integer): Integer */
@@ -323,14 +269,8 @@ int __stdcall GroupGameObjectsGridGetCountNullCellsHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      006622cc
-// name:      GroupGameObjectsGridGetGameObjectHandlePosition
-// signature: DWS-native: function GroupGameObjectsGridGetGameObjectHandlePosition(gohandle: Integer; var col: Integer; var row: Integer): Boolean
-// body_size: 116
-// callers (0): (none)
-// callees (3): FUN_00706090, FUN_007c2190, GetDMScriptRoot
-// ====================================================================== //
+// --- GroupGameObjectsGridGetGameObjectHandlePosition  @006622cc  body=116  c=0/3 ---
+//   callees: FUN_00706090, FUN_007c2190, GetDMScriptRoot
 
 
 /* DWS-native: function GroupGameObjectsGridGetGameObjectHandlePosition(gohandle: Integer; var col:
@@ -369,14 +309,8 @@ bool __stdcall GroupGameObjectsGridGetGameObjectHandlePosition(int gohandle,int 
 }
 
 
-// ====================================================================== //
-// addr:      006615dc
-// name:      GroupGameObjectsGridGetGridFormatByHandle
-// signature: DWS-native: function GroupGameObjectsGridGetGridFormatByHandle(grhandle: Integer): String
-// body_size: 42
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_00847144, GetDMScriptRoot
-// ====================================================================== //
+// --- GroupGameObjectsGridGetGridFormatByHandle  @006615dc  body=42  c=0/3 ---
+//   callees: FUN_007060d8, FUN_00847144, GetDMScriptRoot
 
 
 /* DWS-native: function GroupGameObjectsGridGetGridFormatByHandle(grhandle: Integer): String */
@@ -401,14 +335,8 @@ char * __stdcall GroupGameObjectsGridGetGridFormatByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00661ee4
-// name:      GroupGameObjectsGridGetIsDefragmentationNeededByHandle
-// signature: DWS-native: function GroupGameObjectsGridGetIsDefragmentationNeededByHandle(grhandle: Integer): Boolean
-// body_size: 36
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007c16dc, GetDMScriptRoot
-// ====================================================================== //
+// --- GroupGameObjectsGridGetIsDefragmentationNeededByHandle  @00661ee4  body=36  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007c16dc, GetDMScriptRoot
 
 
 /* DWS-native: function GroupGameObjectsGridGetIsDefragmentationNeededByHandle(grhandle: Integer):
@@ -433,14 +361,8 @@ bool __stdcall GroupGameObjectsGridGetIsDefragmentationNeededByHandle(int grhand
 }
 
 
-// ====================================================================== //
-// addr:      006623fc
-// name:      GroupGameObjectsGridGetIsDefragmentationNeededHByHandle
-// signature: DWS-native: function GroupGameObjectsGridGetIsDefragmentationNeededHByHandle(grhandle: Integer): Boolean
-// body_size: 36
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007c17b4, GetDMScriptRoot
-// ====================================================================== //
+// --- GroupGameObjectsGridGetIsDefragmentationNeededHByHandle  @006623fc  body=36  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007c17b4, GetDMScriptRoot
 
 
 /* DWS-native: function GroupGameObjectsGridGetIsDefragmentationNeededHByHandle(grhandle: Integer):
@@ -465,14 +387,8 @@ bool __stdcall GroupGameObjectsGridGetIsDefragmentationNeededHByHandle(int grhan
 }
 
 
-// ====================================================================== //
-// addr:      00661c50
-// name:      GroupGameObjectsGridGetNeedDefragmantationByHandle
-// signature: DWS-native: function GroupGameObjectsGridGetNeedDefragmantationByHandle(grhandle: Integer): Boolean
-// body_size: 34
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GroupGameObjectsGridGetNeedDefragmantationByHandle  @00661c50  body=34  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: function GroupGameObjectsGridGetNeedDefragmantationByHandle(grhandle: Integer):
@@ -494,14 +410,8 @@ bool __stdcall GroupGameObjectsGridGetNeedDefragmantationByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00661584
-// name:      GroupGameObjectsGridGetRowsByHandle
-// signature: DWS-native: function GroupGameObjectsGridGetRowsByHandle(grhandle: Integer): Integer
-// body_size: 37
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GroupGameObjectsGridGetRowsByHandle  @00661584  body=37  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: function GroupGameObjectsGridGetRowsByHandle(grhandle: Integer): Integer */
@@ -524,14 +434,8 @@ int __stdcall GroupGameObjectsGridGetRowsByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00665c20
-// name:      GroupGameObjectsGridInitialize
-// signature: DWS-native: procedure GroupGameObjectsGridInitialize(grhandle: Integer; rows, cols: Integer)
-// body_size: 38
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007c1578, GetDMScriptRoot
-// ====================================================================== //
+// --- GroupGameObjectsGridInitialize  @00665c20  body=38  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007c1578, GetDMScriptRoot
 
 
 /* DWS-native: procedure GroupGameObjectsGridInitialize(grhandle: Integer; rows, cols: Integer) */
@@ -551,14 +455,8 @@ void __stdcall GroupGameObjectsGridInitialize(int grhandle,int rows,int cols)
 }
 
 
-// ====================================================================== //
-// addr:      00661628
-// name:      GroupGameObjectsGridRebuildByHandle
-// signature: DWS-native: procedure GroupGameObjectsGridRebuildByHandle(grhandle: Integer)
-// body_size: 32
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007c0540, GetDMScriptRoot
-// ====================================================================== //
+// --- GroupGameObjectsGridRebuildByHandle  @00661628  body=32  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007c0540, GetDMScriptRoot
 
 
 /* DWS-native: procedure GroupGameObjectsGridRebuildByHandle(grhandle: Integer) */
@@ -578,14 +476,8 @@ void __stdcall GroupGameObjectsGridRebuildByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00661648
-// name:      GroupGameObjectsGridRebuildExtByHandle
-// signature: DWS-native: procedure GroupGameObjectsGridRebuildExtByHandle(grhandle: Integer; x, y, dirx, diry: Float)
-// body_size: 44
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007c0ff8, GetDMScriptRoot
-// ====================================================================== //
+// --- GroupGameObjectsGridRebuildExtByHandle  @00661648  body=44  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007c0ff8, GetDMScriptRoot
 
 
 /* DWS-native: procedure GroupGameObjectsGridRebuildExtByHandle(grhandle: Integer; x, y, dirx, diry:
@@ -607,14 +499,8 @@ GroupGameObjectsGridRebuildExtByHandle(int grhandle,float x,float y,float dirx,f
 }
 
 
-// ====================================================================== //
-// addr:      00661674
-// name:      GroupGameObjectsGridRebuildExtDefaultByHandle
-// signature: DWS-native: procedure GroupGameObjectsGridRebuildExtDefaultByHandle(grhandle: Integer)
-// body_size: 40
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007c0ff8, GetDMScriptRoot
-// ====================================================================== //
+// --- GroupGameObjectsGridRebuildExtDefaultByHandle  @00661674  body=40  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007c0ff8, GetDMScriptRoot
 
 
 /* DWS-native: procedure GroupGameObjectsGridRebuildExtDefaultByHandle(grhandle: Integer) */
@@ -634,14 +520,8 @@ void __stdcall GroupGameObjectsGridRebuildExtDefaultByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00661538
-// name:      GroupGameObjectsGridSetColumnsByHandle
-// signature: DWS-native: procedure GroupGameObjectsGridSetColumnsByHandle(grhandle: Integer; columns: Integer)
-// body_size: 35
-// callers (0): (none)
-// callees (3): FUN_007060d8, FUN_007c2544, GetDMScriptRoot
-// ====================================================================== //
+// --- GroupGameObjectsGridSetColumnsByHandle  @00661538  body=35  c=0/3 ---
+//   callees: FUN_007060d8, FUN_007c2544, GetDMScriptRoot
 
 
 /* DWS-native: procedure GroupGameObjectsGridSetColumnsByHandle(grhandle: Integer; columns: Integer)
@@ -662,14 +542,8 @@ void __stdcall GroupGameObjectsGridSetColumnsByHandle(int grhandle,int columns)
 }
 
 
-// ====================================================================== //
-// addr:      00662340
-// name:      GroupGameObjectsGridSetGameObjectHandlePosition
-// signature: DWS-native: procedure GroupGameObjectsGridSetGameObjectHandlePosition(gohandle: Integer; const col: Integer; const row: Integer)
-// body_size: 153
-// callers (0): (none)
-// callees (3): FUN_004a6b30, FUN_00706090, GetDMScriptRoot
-// ====================================================================== //
+// --- GroupGameObjectsGridSetGameObjectHandlePosition  @00662340  body=153  c=0/3 ---
+//   callees: FUN_004a6b30, FUN_00706090, GetDMScriptRoot
 
 
 /* DWS-native: procedure GroupGameObjectsGridSetGameObjectHandlePosition(gohandle: Integer; const
@@ -698,14 +572,8 @@ void __stdcall GroupGameObjectsGridSetGameObjectHandlePosition(int gohandle,int 
 }
 
 
-// ====================================================================== //
-// addr:      006615ac
-// name:      GroupGameObjectsGridSetGridFormatByHandle
-// signature: DWS-native: procedure GroupGameObjectsGridSetGridFormatByHandle(grhandle: Integer; const gridformat: String)
-// body_size: 46
-// callers (0): (none)
-// callees (4): FUN_007060d8, FUN_007c255c, FUN_0084710c, GetDMScriptRoot
-// ====================================================================== //
+// --- GroupGameObjectsGridSetGridFormatByHandle  @006615ac  body=46  c=0/4 ---
+//   callees: FUN_007060d8, FUN_007c255c, FUN_0084710c, GetDMScriptRoot
 
 
 /* DWS-native: procedure GroupGameObjectsGridSetGridFormatByHandle(grhandle: Integer; const
@@ -727,14 +595,8 @@ void __stdcall GroupGameObjectsGridSetGridFormatByHandle(int grhandle,char *grid
 }
 
 
-// ====================================================================== //
-// addr:      00661c2c
-// name:      GroupGameObjectsGridSetNeedDefragmantationByHandle
-// signature: DWS-native: procedure GroupGameObjectsGridSetNeedDefragmantationByHandle(grhandle: Integer; needdefragmentation: Boolean)
-// body_size: 33
-// callers (0): (none)
-// callees (2): FUN_007060d8, GetDMScriptRoot
-// ====================================================================== //
+// --- GroupGameObjectsGridSetNeedDefragmantationByHandle  @00661c2c  body=33  c=0/2 ---
+//   callees: FUN_007060d8, GetDMScriptRoot
 
 
 /* DWS-native: procedure GroupGameObjectsGridSetNeedDefragmantationByHandle(grhandle: Integer;
@@ -756,14 +618,8 @@ GroupGameObjectsGridSetNeedDefragmantationByHandle(int grhandle,bool needdefragm
 }
 
 
-// ====================================================================== //
-// addr:      006634d0
-// name:      SetGroupGameObjectsBoolValueByHandle
-// signature: DWS-native: procedure SetGroupGameObjectsBoolValueByHandle(grhandle: Integer; const key: String; value: Boolean)
-// body_size: 80
-// callers (0): (none)
-// callees (6): FUN_007060d8, FUN_007b1d58, FUN_007b1f4c, FUN_007c32ec, FUN_008641d8, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupGameObjectsBoolValueByHandle  @006634d0  body=80  c=0/6 ---
+//   callees: FUN_007060d8, FUN_007b1d58, FUN_007b1f4c, FUN_007c32ec, FUN_008641d8, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupGameObjectsBoolValueByHandle(grhandle: Integer; const key: String;
@@ -794,14 +650,8 @@ void __stdcall SetGroupGameObjectsBoolValueByHandle(int grhandle,char *key,bool 
 }
 
 
-// ====================================================================== //
-// addr:      00663660
-// name:      SetGroupGameObjectsBoolValueIndByHandle
-// signature: DWS-native: procedure SetGroupGameObjectsBoolValueIndByHandle(grhandle: Integer; index: Integer; value: Boolean)
-// body_size: 80
-// callers (0): (none)
-// callees (6): FUN_007060d8, FUN_007b1d58, FUN_007b1f4c, FUN_007c32ec, FUN_0086444c, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupGameObjectsBoolValueIndByHandle  @00663660  body=80  c=0/6 ---
+//   callees: FUN_007060d8, FUN_007b1d58, FUN_007b1f4c, FUN_007c32ec, FUN_0086444c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupGameObjectsBoolValueIndByHandle(grhandle: Integer; index: Integer;
@@ -832,14 +682,8 @@ void __stdcall SetGroupGameObjectsBoolValueIndByHandle(int grhandle,int index,bo
 }
 
 
-// ====================================================================== //
-// addr:      00662e48
-// name:      SetGroupGameObjectsCurrentPointByHandle
-// signature: DWS-native: procedure SetGroupGameObjectsCurrentPointByHandle(grhandle: Integer; index: Integer)
-// body_size: 78
-// callers (0): (none)
-// callees (5): FUN_007060d8, FUN_007b1d58, FUN_007b1f4c, FUN_007d1d34, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupGameObjectsCurrentPointByHandle  @00662e48  body=78  c=0/5 ---
+//   callees: FUN_007060d8, FUN_007b1d58, FUN_007b1f4c, FUN_007d1d34, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupGameObjectsCurrentPointByHandle(grhandle: Integer; index: Integer)
@@ -870,14 +714,8 @@ void __stdcall SetGroupGameObjectsCurrentPointByHandle(int grhandle,int index)
 }
 
 
-// ====================================================================== //
-// addr:      0066305c
-// name:      SetGroupGameObjectsDelayExecuteStateByHandle
-// signature: DWS-native: procedure SetGroupGameObjectsDelayExecuteStateByHandle(grhandle: Integer; const statename: String; aoffset, anoise, ainc: Float)
-// body_size: 759
-// callers (0): (none)
-// callees (13): FUN_00405424, FUN_0040be30, FUN_007060d8, FUN_0078e2bc, FUN_0078ee24, FUN_007b049c, FUN_007b1d58, FUN_007b1f4c, ... +5 more
-// ====================================================================== //
+// --- SetGroupGameObjectsDelayExecuteStateByHandle  @0066305c  body=759  c=0/13 ---
+//   callees: FUN_00405424, FUN_0040be30, FUN_007060d8, FUN_0078e2bc, FUN_0078ee24, FUN_007b049c, FUN_007b1d58, FUN_007b1f4c, ... +5 more
 
 
 /* DWS-native: procedure SetGroupGameObjectsDelayExecuteStateByHandle(grhandle: Integer; const
@@ -1077,14 +915,8 @@ SetGroupGameObjectsDelayExecuteStateByHandle
 }
 
 
-// ====================================================================== //
-// addr:      00662f74
-// name:      SetGroupGameObjectsExecuteStateByCollideTagByHandle
-// signature: DWS-native: procedure SetGroupGameObjectsExecuteStateByCollideTagByHandle(grhandle: Integer; atag: Integer; const statename: String)
-// body_size: 216
-// callers (0): (none)
-// callees (10): FUN_00405424, FUN_00405498, FUN_0040be30, FUN_007060d8, FUN_007b1d58, FUN_007b1f4c, FUN_007ca4f8, FUN_00863c3c, ... +2 more
-// ====================================================================== //
+// --- SetGroupGameObjectsExecuteStateByCollideTagByHandle  @00662f74  body=216  c=0/10 ---
+//   callees: FUN_00405424, FUN_00405498, FUN_0040be30, FUN_007060d8, FUN_007b1d58, FUN_007b1f4c, FUN_007ca4f8, FUN_00863c3c, ... +2 more
 
 
 /* DWS-native: procedure SetGroupGameObjectsExecuteStateByCollideTagByHandle(grhandle: Integer;
@@ -1151,14 +983,8 @@ SetGroupGameObjectsExecuteStateByCollideTagByHandle(int grhandle,int atag,char *
 }
 
 
-// ====================================================================== //
-// addr:      00662e98
-// name:      SetGroupGameObjectsExecuteStateByHandle
-// signature: DWS-native: procedure SetGroupGameObjectsExecuteStateByHandle(grhandle: Integer; const statename: String)
-// body_size: 202
-// callers (0): (none)
-// callees (10): FUN_00405424, FUN_00405498, FUN_0040be30, FUN_007060d8, FUN_007b1d58, FUN_007b1f4c, FUN_007ca4f8, FUN_00863c3c, ... +2 more
-// ====================================================================== //
+// --- SetGroupGameObjectsExecuteStateByHandle  @00662e98  body=202  c=0/10 ---
+//   callees: FUN_00405424, FUN_00405498, FUN_0040be30, FUN_007060d8, FUN_007b1d58, FUN_007b1f4c, FUN_007ca4f8, FUN_00863c3c, ... +2 more
 
 
 /* DWS-native: procedure SetGroupGameObjectsExecuteStateByHandle(grhandle: Integer; const statename:
@@ -1222,14 +1048,8 @@ void __stdcall SetGroupGameObjectsExecuteStateByHandle(int grhandle,char *staten
 }
 
 
-// ====================================================================== //
-// addr:      006636b0
-// name:      SetGroupGameObjectsExecuteStateResetTrackPointByHandle
-// signature: DWS-native: procedure SetGroupGameObjectsExecuteStateResetTrackPointByHandle(grhandle: Integer; const statename: String)
-// body_size: 114
-// callers (0): (none)
-// callees (7): FUN_007060d8, FUN_007b1d58, FUN_007b1f4c, FUN_007ca310, FUN_007d1d34, FUN_007d5ac0, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupGameObjectsExecuteStateResetTrackPointByHandle  @006636b0  body=114  c=0/7 ---
+//   callees: FUN_007060d8, FUN_007b1d58, FUN_007b1f4c, FUN_007ca310, FUN_007d1d34, FUN_007d5ac0, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupGameObjectsExecuteStateResetTrackPointByHandle(grhandle: Integer;
@@ -1264,14 +1084,8 @@ void __stdcall SetGroupGameObjectsExecuteStateResetTrackPointByHandle(int grhand
 }
 
 
-// ====================================================================== //
-// addr:      00663480
-// name:      SetGroupGameObjectsFloatValueByHandle
-// signature: DWS-native: procedure SetGroupGameObjectsFloatValueByHandle(grhandle: Integer; const key: String; value: Float)
-// body_size: 80
-// callers (0): (none)
-// callees (6): FUN_007060d8, FUN_007b1d58, FUN_007b1f4c, FUN_007c32ec, FUN_00864040, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupGameObjectsFloatValueByHandle  @00663480  body=80  c=0/6 ---
+//   callees: FUN_007060d8, FUN_007b1d58, FUN_007b1f4c, FUN_007c32ec, FUN_00864040, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupGameObjectsFloatValueByHandle(grhandle: Integer; const key: String;
@@ -1308,14 +1122,8 @@ void __stdcall SetGroupGameObjectsFloatValueByHandle(int grhandle,char *key,floa
 }
 
 
-// ====================================================================== //
-// addr:      006635c0
-// name:      SetGroupGameObjectsFloatValueIndByHandle
-// signature: DWS-native: procedure SetGroupGameObjectsFloatValueIndByHandle(grhandle: Integer; index: Integer; value: Float)
-// body_size: 80
-// callers (0): (none)
-// callees (6): FUN_007060d8, FUN_007b1d58, FUN_007b1f4c, FUN_007c32ec, FUN_0086429c, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupGameObjectsFloatValueIndByHandle  @006635c0  body=80  c=0/6 ---
+//   callees: FUN_007060d8, FUN_007b1d58, FUN_007b1f4c, FUN_007c32ec, FUN_0086429c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupGameObjectsFloatValueIndByHandle(grhandle: Integer; index: Integer;
@@ -1352,14 +1160,8 @@ void __stdcall SetGroupGameObjectsFloatValueIndByHandle(int grhandle,int index,f
 }
 
 
-// ====================================================================== //
-// addr:      00663430
-// name:      SetGroupGameObjectsIntValueByHandle
-// signature: DWS-native: procedure SetGroupGameObjectsIntValueByHandle(grhandle: Integer; const key: String; value: Integer)
-// body_size: 80
-// callers (0): (none)
-// callees (6): FUN_007060d8, FUN_007b1d58, FUN_007b1f4c, FUN_007c32ec, FUN_008640f4, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupGameObjectsIntValueByHandle  @00663430  body=80  c=0/6 ---
+//   callees: FUN_007060d8, FUN_007b1d58, FUN_007b1f4c, FUN_007c32ec, FUN_008640f4, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupGameObjectsIntValueByHandle(grhandle: Integer; const key: String;
@@ -1390,14 +1192,8 @@ void __stdcall SetGroupGameObjectsIntValueByHandle(int grhandle,char *key,int va
 }
 
 
-// ====================================================================== //
-// addr:      00663570
-// name:      SetGroupGameObjectsIntValueIndByHandle
-// signature: DWS-native: procedure SetGroupGameObjectsIntValueIndByHandle(grhandle: Integer; index: Integer; value: Integer)
-// body_size: 80
-// callers (0): (none)
-// callees (6): FUN_007060d8, FUN_007b1d58, FUN_007b1f4c, FUN_007c32ec, FUN_00864350, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupGameObjectsIntValueIndByHandle  @00663570  body=80  c=0/6 ---
+//   callees: FUN_007060d8, FUN_007b1d58, FUN_007b1f4c, FUN_007c32ec, FUN_00864350, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupGameObjectsIntValueIndByHandle(grhandle: Integer; index: Integer;
@@ -1428,14 +1224,8 @@ void __stdcall SetGroupGameObjectsIntValueIndByHandle(int grhandle,int index,int
 }
 
 
-// ====================================================================== //
-// addr:      006633b0
-// name:      SetGroupGameObjectsSwitchToStateByHandle
-// signature: DWS-native: procedure SetGroupGameObjectsSwitchToStateByHandle(grhandle: Integer; const statename: String)
-// body_size: 111
-// callers (0): (none)
-// callees (7): FUN_00405400, FUN_00405498, FUN_007060d8, FUN_007b1d58, FUN_007b1f4c, FUN_007ca2fc, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupGameObjectsSwitchToStateByHandle  @006633b0  body=111  c=0/7 ---
+//   callees: FUN_00405400, FUN_00405498, FUN_007060d8, FUN_007b1d58, FUN_007b1f4c, FUN_007ca2fc, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupGameObjectsSwitchToStateByHandle(grhandle: Integer; const
@@ -1482,14 +1272,8 @@ void __stdcall SetGroupGameObjectsSwitchToStateByHandle(int grhandle,char *state
 }
 
 
-// ====================================================================== //
-// addr:      00663368
-// name:      SetGroupGameObjectsTrackPointClearByHandle
-// signature: DWS-native: procedure SetGroupGameObjectsTrackPointClearByHandle(grhandle: Integer)
-// body_size: 71
-// callers (0): (none)
-// callees (5): FUN_007060d8, FUN_007b1d58, FUN_007b1f4c, FUN_007d5ac0, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupGameObjectsTrackPointClearByHandle  @00663368  body=71  c=0/5 ---
+//   callees: FUN_007060d8, FUN_007b1d58, FUN_007b1f4c, FUN_007d5ac0, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupGameObjectsTrackPointClearByHandle(grhandle: Integer) */
@@ -1519,14 +1303,8 @@ void __stdcall SetGroupGameObjectsTrackPointClearByHandle(int grhandle)
 }
 
 
-// ====================================================================== //
-// addr:      00663520
-// name:      SetGroupGameObjectsValueByHandle
-// signature: DWS-native: procedure SetGroupGameObjectsValueByHandle(grhandle: Integer; const key: String; const value: String)
-// body_size: 80
-// callers (0): (none)
-// callees (6): FUN_007060d8, FUN_007b1d58, FUN_007b1f4c, FUN_007c32ec, FUN_00863fd0, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupGameObjectsValueByHandle  @00663520  body=80  c=0/6 ---
+//   callees: FUN_007060d8, FUN_007b1d58, FUN_007b1f4c, FUN_007c32ec, FUN_00863fd0, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupGameObjectsValueByHandle(grhandle: Integer; const key: String;
@@ -1557,14 +1335,8 @@ void __stdcall SetGroupGameObjectsValueByHandle(int grhandle,char *key,char *val
 }
 
 
-// ====================================================================== //
-// addr:      00663610
-// name:      SetGroupGameObjectsValueIndByHandle
-// signature: DWS-native: procedure SetGroupGameObjectsValueIndByHandle(grhandle: Integer; index: Integer; const value: String)
-// body_size: 80
-// callers (0): (none)
-// callees (6): FUN_007060d8, FUN_007b1d58, FUN_007b1f4c, FUN_007c32ec, FUN_0086422c, GetDMScriptRoot
-// ====================================================================== //
+// --- SetGroupGameObjectsValueIndByHandle  @00663610  body=80  c=0/6 ---
+//   callees: FUN_007060d8, FUN_007b1d58, FUN_007b1f4c, FUN_007c32ec, FUN_0086422c, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetGroupGameObjectsValueIndByHandle(grhandle: Integer; index: Integer;

@@ -4,30 +4,24 @@
 // =============================================================== //
 //
 // Table of contents:
-//   PathDataThreadCount                                          @ 0068b1a4  body=20, callers=0
-//   PathDataThreadDeltaPriority                                  @ 0068b0c4  body=29, callers=0
-//   PathDataThreadDynamicPriority                                @ 0068b0e4  body=29, callers=0
-//   PathDataThreadMaxPriority                                    @ 0068b144  body=29, callers=0
-//   PathDataThreadMinPriority                                    @ 0068b124  body=29, callers=0
-//   PathDataThreadResume                                         @ 0068b074  body=20, callers=0
-//   PathDataThreadSafeClean                                      @ 0068b0b0  body=20, callers=0
-//   PathDataThreadSleepLength                                    @ 0068b164  body=29, callers=0
-//   PathDataThreadSleepStep                                      @ 0068b184  body=29, callers=0
-//   PathDataThreadStaticPriority                                 @ 0068b104  body=29, callers=0
-//   PathDataThreadSuspend                                        @ 0068b088  body=20, callers=0
-//   PathDataThreadSuspended                                      @ 0068b09c  body=20, callers=0
-//   PathDataThreadTerminate                                      @ 0068b060  body=20, callers=0
+//   PathDataThreadCount                                          @ 0068b1a4  body=20, c=0/2
+//   PathDataThreadDeltaPriority                                  @ 0068b0c4  body=29, c=0/2
+//   PathDataThreadDynamicPriority                                @ 0068b0e4  body=29, c=0/2
+//   PathDataThreadMaxPriority                                    @ 0068b144  body=29, c=0/2
+//   PathDataThreadMinPriority                                    @ 0068b124  body=29, c=0/2
+//   PathDataThreadResume                                         @ 0068b074  body=20, c=0/2
+//   PathDataThreadSafeClean                                      @ 0068b0b0  body=20, c=0/2
+//   PathDataThreadSleepLength                                    @ 0068b164  body=29, c=0/2
+//   PathDataThreadSleepStep                                      @ 0068b184  body=29, c=0/2
+//   PathDataThreadStaticPriority                                 @ 0068b104  body=29, c=0/2
+//   PathDataThreadSuspend                                        @ 0068b088  body=20, c=0/2
+//   PathDataThreadSuspended                                      @ 0068b09c  body=20, c=0/2
+//   PathDataThreadTerminate                                      @ 0068b060  body=20, c=0/2
 //
 // =============================================================== //
 
-// ====================================================================== //
-// addr:      0068b1a4
-// name:      PathDataThreadCount
-// signature: DWS-native: function PathDataThreadCount : Integer
-// body_size: 20
-// callers (0): (none)
-// callees (2): FUN_007d761c, GetDMScriptRoot
-// ====================================================================== //
+// --- PathDataThreadCount  @0068b1a4  body=20  c=0/2 ---
+//   callees: FUN_007d761c, GetDMScriptRoot
 
 
 /* DWS-native: function PathDataThreadCount : Integer */
@@ -43,14 +37,8 @@ int __stdcall PathDataThreadCount(void)
 }
 
 
-// ====================================================================== //
-// addr:      0068b0c4
-// name:      PathDataThreadDeltaPriority
-// signature: DWS-native: procedure PathDataThreadDeltaPriority(const val : Integer)
-// body_size: 29
-// callers (0): (none)
-// callees (2): FUN_007d75c8, GetDMScriptRoot
-// ====================================================================== //
+// --- PathDataThreadDeltaPriority  @0068b0c4  body=29  c=0/2 ---
+//   callees: FUN_007d75c8, GetDMScriptRoot
 
 
 /* DWS-native: procedure PathDataThreadDeltaPriority(const val : Integer) */
@@ -66,14 +54,8 @@ void __stdcall PathDataThreadDeltaPriority(int val)
 }
 
 
-// ====================================================================== //
-// addr:      0068b0e4
-// name:      PathDataThreadDynamicPriority
-// signature: DWS-native: procedure PathDataThreadDynamicPriority(const val : Boolean)
-// body_size: 29
-// callers (0): (none)
-// callees (2): FUN_007d75d4, GetDMScriptRoot
-// ====================================================================== //
+// --- PathDataThreadDynamicPriority  @0068b0e4  body=29  c=0/2 ---
+//   callees: FUN_007d75d4, GetDMScriptRoot
 
 
 /* DWS-native: procedure PathDataThreadDynamicPriority(const val : Boolean) */
@@ -89,14 +71,8 @@ void __stdcall PathDataThreadDynamicPriority(bool val)
 }
 
 
-// ====================================================================== //
-// addr:      0068b144
-// name:      PathDataThreadMaxPriority
-// signature: DWS-native: procedure PathDataThreadMaxPriority(const val : Integer)
-// body_size: 29
-// callers (0): (none)
-// callees (2): FUN_007d75f8, GetDMScriptRoot
-// ====================================================================== //
+// --- PathDataThreadMaxPriority  @0068b144  body=29  c=0/2 ---
+//   callees: FUN_007d75f8, GetDMScriptRoot
 
 
 /* DWS-native: procedure PathDataThreadMaxPriority(const val : Integer) */
@@ -112,14 +88,8 @@ void __stdcall PathDataThreadMaxPriority(int val)
 }
 
 
-// ====================================================================== //
-// addr:      0068b124
-// name:      PathDataThreadMinPriority
-// signature: DWS-native: procedure PathDataThreadMinPriority(const val : Integer)
-// body_size: 29
-// callers (0): (none)
-// callees (2): FUN_007d75ec, GetDMScriptRoot
-// ====================================================================== //
+// --- PathDataThreadMinPriority  @0068b124  body=29  c=0/2 ---
+//   callees: FUN_007d75ec, GetDMScriptRoot
 
 
 /* DWS-native: procedure PathDataThreadMinPriority(const val : Integer) */
@@ -135,14 +105,8 @@ void __stdcall PathDataThreadMinPriority(int val)
 }
 
 
-// ====================================================================== //
-// addr:      0068b074
-// name:      PathDataThreadResume
-// signature: DWS-native: procedure PathDataThreadResume
-// body_size: 20
-// callers (0): (none)
-// callees (2): FUN_007d750c, GetDMScriptRoot
-// ====================================================================== //
+// --- PathDataThreadResume  @0068b074  body=20  c=0/2 ---
+//   callees: FUN_007d750c, GetDMScriptRoot
 
 
 /* DWS-native: procedure PathDataThreadResume */
@@ -158,14 +122,8 @@ void __stdcall PathDataThreadResume(void)
 }
 
 
-// ====================================================================== //
-// addr:      0068b0b0
-// name:      PathDataThreadSafeClean
-// signature: DWS-native: procedure PathDataThreadSafeClean
-// body_size: 20
-// callers (0): (none)
-// callees (2): FUN_007d75b8, GetDMScriptRoot
-// ====================================================================== //
+// --- PathDataThreadSafeClean  @0068b0b0  body=20  c=0/2 ---
+//   callees: FUN_007d75b8, GetDMScriptRoot
 
 
 /* DWS-native: procedure PathDataThreadSafeClean */
@@ -181,14 +139,8 @@ void __stdcall PathDataThreadSafeClean(void)
 }
 
 
-// ====================================================================== //
-// addr:      0068b164
-// name:      PathDataThreadSleepLength
-// signature: DWS-native: procedure PathDataThreadSleepLength(const val : Integer)
-// body_size: 29
-// callers (0): (none)
-// callees (2): FUN_007d7604, GetDMScriptRoot
-// ====================================================================== //
+// --- PathDataThreadSleepLength  @0068b164  body=29  c=0/2 ---
+//   callees: FUN_007d7604, GetDMScriptRoot
 
 
 /* DWS-native: procedure PathDataThreadSleepLength(const val : Integer) */
@@ -204,14 +156,8 @@ void __stdcall PathDataThreadSleepLength(int val)
 }
 
 
-// ====================================================================== //
-// addr:      0068b184
-// name:      PathDataThreadSleepStep
-// signature: DWS-native: procedure PathDataThreadSleepStep(const val : Integer)
-// body_size: 29
-// callers (0): (none)
-// callees (2): FUN_007d7610, GetDMScriptRoot
-// ====================================================================== //
+// --- PathDataThreadSleepStep  @0068b184  body=29  c=0/2 ---
+//   callees: FUN_007d7610, GetDMScriptRoot
 
 
 /* DWS-native: procedure PathDataThreadSleepStep(const val : Integer) */
@@ -227,14 +173,8 @@ void __stdcall PathDataThreadSleepStep(int val)
 }
 
 
-// ====================================================================== //
-// addr:      0068b104
-// name:      PathDataThreadStaticPriority
-// signature: DWS-native: procedure PathDataThreadStaticPriority(const val : Integer)
-// body_size: 29
-// callers (0): (none)
-// callees (2): FUN_007d75e0, GetDMScriptRoot
-// ====================================================================== //
+// --- PathDataThreadStaticPriority  @0068b104  body=29  c=0/2 ---
+//   callees: FUN_007d75e0, GetDMScriptRoot
 
 
 /* DWS-native: procedure PathDataThreadStaticPriority(const val : Integer) */
@@ -250,14 +190,8 @@ void __stdcall PathDataThreadStaticPriority(int val)
 }
 
 
-// ====================================================================== //
-// addr:      0068b088
-// name:      PathDataThreadSuspend
-// signature: DWS-native: procedure PathDataThreadSuspend
-// body_size: 20
-// callers (0): (none)
-// callees (2): FUN_007d74f4, GetDMScriptRoot
-// ====================================================================== //
+// --- PathDataThreadSuspend  @0068b088  body=20  c=0/2 ---
+//   callees: FUN_007d74f4, GetDMScriptRoot
 
 
 /* DWS-native: procedure PathDataThreadSuspend */
@@ -273,14 +207,8 @@ void __stdcall PathDataThreadSuspend(void)
 }
 
 
-// ====================================================================== //
-// addr:      0068b09c
-// name:      PathDataThreadSuspended
-// signature: DWS-native: function PathDataThreadSuspended : Boolean
-// body_size: 20
-// callers (0): (none)
-// callees (2): FUN_007d75a8, GetDMScriptRoot
-// ====================================================================== //
+// --- PathDataThreadSuspended  @0068b09c  body=20  c=0/2 ---
+//   callees: FUN_007d75a8, GetDMScriptRoot
 
 
 /* DWS-native: function PathDataThreadSuspended : Boolean */
@@ -297,14 +225,8 @@ bool __stdcall PathDataThreadSuspended(void)
 }
 
 
-// ====================================================================== //
-// addr:      0068b060
-// name:      PathDataThreadTerminate
-// signature: DWS-native: procedure PathDataThreadTerminate
-// body_size: 20
-// callers (0): (none)
-// callees (2): FUN_007d7598, GetDMScriptRoot
-// ====================================================================== //
+// --- PathDataThreadTerminate  @0068b060  body=20  c=0/2 ---
+//   callees: FUN_007d7598, GetDMScriptRoot
 
 
 /* DWS-native: procedure PathDataThreadTerminate */
