@@ -41,7 +41,8 @@ derived/                 канонические машинные артефа�
 Текущий набор:
 - `engine_overview.md` — карта движка верхнего уровня
 - `decompilation_handbook.md` — как читать декомпиляцию, идиомы Delphi/Ghidra
-- `rng_implementation.md` — первая закрытая тема
+- `rng_implementation.md` — закрытая тема: четыре независимых seed-хранилища, `Random` vs `RandomExt`, тонкости именования `SetRandomKey`
+- `cleanup_log.md` — журнал cleanup-проходов с примерами «до и после», self-correction по интерпретации RNG, план на следующие проходы
 
 ### `tooling/`
 
@@ -55,10 +56,13 @@ derived/                 канонические машинные артефа�
 | `AnnotateCossacksNative.py` | Pass 1: расставляет labels на signature-строки в .rdata |
 | `AnnotateCossacksNativeP2.py` | Pass 2: через xref'ы переименовывает реальный код функций |
 | `CleanupDWSNatives.py` | Cleanup: для 4856 DWS native ставит `__stdcall`, типы и имена параметров, тип возврата — превращает декомпиляции из шума в читаемый C |
-| `NameKnownAnonymous.py` | Назначает осмысленные имена анонимным `FUN_xxxxxxxx`, которые мы опознали (GetGameManager, `_System_Random`, RTL Int64-хелперы) |
-| `ExportDWSFunctions.py` | Выгружает `derived/named_functions.json` |
+| `NameKnownAnonymous.py` | Назначает осмысленные имена анонимным `FUN_xxxxxxxx`, которые мы опознали (`GetDMScriptRoot`, `GetPlayersCollection`, `_System_Random`, RTL Int64-хелперы). Дополнять по мере наименования новых |
+| `TypeRTLHelpers.py` | Назначает сигнатуры RTL Int64-хелперам с `__register` convention и `undefined4` return type (важно не `long long` — провоцирует Ghidra на странные cast'ы) |
+| `ResetRTLHelpers.py` | Откатывает типизацию RTL обратно к default — на случай если что-то пошло не так с TypeRTLHelpers. В стандартном workflow не нужен, оставлен для документации |
+| `ListCallingConventions.py` | Утилита-проба: показывает доступные calling convention'ы в проекте (так зафиксировали, что default для этой PE32 — `__register`) |
+| `ExportDWSFunctions.py` | Выгружает `derived/named_functions.json` — индекс именованных функций для query/поиска |
+| `ExportAnonymousCandidates.py` | Выгружает `derived/anonymous_candidates.json` — топ-500 ещё анонимных FUN_xxxxxxxx с эвристикой «callers + body_size», источник для следующих кандидатов в `NameKnownAnonymous.py` |
 | `DecompileByName.py` | Batch-декомпиляция по списку имён в `decomp/` |
-| `ListCallingConventions.py` | Утилита-проба: показывает доступные calling convention'ы в проекте |
 | `run_decompile.bat` | Headless-launcher для DecompileByName.py против `_ro` мирора |
 | `snapshot_ghidra.bat` | Снимок живого Ghidra-проекта в `C:/re/snapshots/` (вне репо) |
 | `sample_request.txt` | Пример формата request-файла для DecompileByName.py |
@@ -70,7 +74,8 @@ derived/                 канонические машинные артефа�
 
 | Файл | Размер | Источник | Зачем |
 |---|---|---|---|
-| `named_functions.json` | ~1.2 MB | `ExportDWSFunctions.py` против Ghidra-базы | Индекс всех 5613 именованных функций (имя, адрес, размер, plate-comment, callers). Я по нему фильтрую/ищу при выборе следующих целей декомпиляции. |
+| `named_functions.json` | ~1.2 MB | `ExportDWSFunctions.py` против Ghidra-базы | Индекс всех ~5620 именованных функций (имя, адрес, размер, plate-comment, callers). Я по нему фильтрую/ищу при выборе следующих целей декомпиляции. |
+| `anonymous_candidates.json` | ~150 KB | `ExportAnonymousCandidates.py` против Ghidra-базы | Топ-500 ещё анонимных `FUN_xxxxxxxx`, отсортированных по эвристике «callers + body_size». Источник кандидатов на следующие имена в `NameKnownAnonymous.py`. |
 | `cossacks_idr.map` | ~1.3 MB | IDR против `cossacks.exe` | Borland-MAP с именами RTL и WinAPI-импортов. Полезно для опознания вызовов в декомпиляции и потенциально для импорта в Ghidra. |
 
 **Не лежит здесь, потому что живёт в публичном репо:**
@@ -151,10 +156,15 @@ cp C:/projects/other/cossacks-deep/tooling/*.py C:/re/ghidra/Ghidra/Features/Bas
    через паттерн регистрации MOV ECX/EDX.
 3. `tooling/CleanupDWSNatives.py` — выставляет `__stdcall`, типы и имена
    параметров, тип возврата.
-4. `tooling/NameKnownAnonymous.py` — именует 6 анонимных функций
-   (GetGameManager + RTL Int64 хелперы + `_System_Random`).
-5. `tooling/ExportDWSFunctions.py` — пересобирает
+4. `tooling/NameKnownAnonymous.py` — именует 7 анонимных функций
+   (`GetDMScriptRoot`, `GetPlayersCollection`, RTL Int64 хелперы,
+   `_System_Random`).
+5. `tooling/TypeRTLHelpers.py` — назначает сигнатуры RTL Int64-хелперам.
+6. `tooling/ExportDWSFunctions.py` — пересобирает
    `derived/named_functions.json`.
+7. `tooling/ExportAnonymousCandidates.py` — пересобирает
+   `derived/anonymous_candidates.json` (источник кандидатов на
+   следующие наименования).
 
 Полный цикл — ≈5 минут. Подробности и журнал — в `findings/cleanup_log.md`.
 

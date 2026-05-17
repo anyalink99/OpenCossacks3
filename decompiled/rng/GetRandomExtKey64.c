@@ -12,7 +12,7 @@
 void __stdcall GetRandomExtKey64(int *key0,int *key1)
 
 {
-  undefined4 in_ECX;
+  int in_ECX;
   
   _System_UnpackInt64(key0,key1,in_ECX,DAT_009048d4,DAT_009048d8);
   return;

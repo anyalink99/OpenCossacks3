@@ -3,7 +3,7 @@
 // signature: DWS-native: function GetPlayerCubeRandomValue(playerhandle: Integer): Float
 // body_size: 57
 // callers:   (none)
-// callees:   FUN_00705dbc, FUN_00706180, FUN_0078e2bc, GetGameManager
+// callees:   FUN_00706180, FUN_0078e2bc, GetDMScriptRoot, GetPlayersCollection
 // ----------------------------------------------------------------------
 
 
@@ -16,11 +16,11 @@ float __stdcall GetPlayerCubeRandomValue(int playerhandle)
   undefined4 uVar2;
   float fVar3;
   
-  GetGameManager();
-  iVar1 = FUN_00705dbc();
+  GetDMScriptRoot();
+  iVar1 = GetPlayersCollection();
   fVar3 = 0.0;
   if (iVar1 != 0) {
-    uVar2 = GetGameManager();
+    uVar2 = GetDMScriptRoot();
     iVar1 = FUN_00706180(uVar2,playerhandle);
     fVar3 = 0.0;
     if (iVar1 != 0) {

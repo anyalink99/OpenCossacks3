@@ -1,0 +1,7505 @@
+{
+  "total_anonymous": 15439, 
+  "top_500": [
+    {
+      "n_callees": 1, 
+      "body_size": 35, 
+      "caller_sample": [
+        "GetCurrentStateName", 
+        "GetGameObjectPlayerNameByHandle", 
+        "GetGameObjectOnStateCollectingPointReachedByHandle", 
+        "FUN_005b3704", 
+        "FUN_008b972c"
+      ], 
+      "score": 1716, 
+      "name": "FUN_00405400", 
+      "addr": "00405400", 
+      "n_callers": 1708
+    }, 
+    {
+      "n_callees": 3, 
+      "body_size": 67, 
+      "caller_sample": [
+        "FUN_005f745c", 
+        "GetGameObjectOnStateCollectingPointReachedByHandle", 
+        "FUN_008ec688", 
+        "FUN_008471dc", 
+        "FUN_0040572e"
+      ], 
+      "score": 1380, 
+      "name": "FUN_00405454", 
+      "addr": "00405454", 
+      "n_callers": 1364
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 41, 
+      "caller_sample": [
+        "FUN_004fbd24", 
+        "FUN_0052250c", 
+        "FUN_0072ab24", 
+        "FUN_0044b7f0", 
+        "FUN_00890780"
+      ], 
+      "score": 780, 
+      "name": "FUN_004048ec", 
+      "addr": "004048ec", 
+      "n_callers": 770
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 33, 
+      "caller_sample": [
+        "FUN_006049ec", 
+        "FUN_00828488", 
+        "FUN_0048eec8", 
+        "FUN_008c2178", 
+        "FUN_00481c34"
+      ], 
+      "score": 747, 
+      "name": "FUN_0040470c", 
+      "addr": "0040470c", 
+      "n_callers": 739
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 14, 
+      "caller_sample": [
+        "FUN_004fbd24", 
+        "FUN_0086f530", 
+        "FUN_0084fc68", 
+        "FUN_0052250c", 
+        "FUN_00885538"
+      ], 
+      "score": 732, 
+      "name": "FUN_00404944", 
+      "addr": "00404944", 
+      "n_callers": 729
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 58, 
+      "caller_sample": [
+        "GetGameObjectUseCustTransformedByHandle", 
+        "GetGameObjectDeferredFrameBlendByHandle", 
+        "GetGameObjectIsStartPointIndexByHandle", 
+        "SetGameObjectOnStateArrowTargetReachedByHandle", 
+        "GameObjectSlideByHandle"
+      ], 
+      "score": 701, 
+      "name": "FUN_00706090", 
+      "addr": "00706090", 
+      "n_callers": 687
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 47, 
+      "caller_sample": [
+        "FUN_008d4a20", 
+        "DlcLibraryGetData", 
+        "FUN_008d6858", 
+        "FUN_008ec688", 
+        "FUN_00738908"
+      ], 
+      "score": 678, 
+      "name": "FUN_00405424", 
+      "addr": "00405424", 
+      "n_callers": 667
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 12, 
+      "caller_sample": [
+        "FUN_0086d598", 
+        "FUN_00705980", 
+        "FUN_00870bdc", 
+        "FUN_004ebf20", 
+        "FUN_004d15b8"
+      ], 
+      "score": 632, 
+      "name": "FUN_00404574", 
+      "addr": "00404574", 
+      "n_callers": 629
+    }, 
+    {
+      "n_callees": 3, 
+      "body_size": 156, 
+      "caller_sample": [
+        "SetPlayerStretchBrushGroupCols", 
+        "GUIGroupHUDCollectionDeleteGroup", 
+        "RecordSynchBeginByHandle", 
+        "SetGroupExtPointsMinDist", 
+        "SetGroupCollisionPriorityByHandle"
+      ], 
+      "score": 391, 
+      "name": "FUN_007060d8", 
+      "addr": "007060d8", 
+      "n_callers": 371
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 8, 
+      "caller_sample": [
+        "FUN_0040f1c4", 
+        "FUN_0046931c", 
+        "FUN_0040d27c", 
+        "FUN_008e4e50", 
+        "FUN_008b972c"
+      ], 
+      "score": 384, 
+      "name": "FUN_004056c0", 
+      "addr": "004056c0", 
+      "n_callers": 382
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 7, 
+      "caller_sample": [
+        "FUN_0078ac34", 
+        "FUN_0055e79c", 
+        "FUN_005d9e4c", 
+        "FUN_00605c44", 
+        "FUN_0085ff3c"
+      ], 
+      "score": 380, 
+      "name": "FUN_00425ddc", 
+      "addr": "00425ddc", 
+      "n_callers": 379
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 15, 
+      "caller_sample": [
+        "SetFOWDovFunc", 
+        "FUN_008d4a20", 
+        "FUN_0089b520", 
+        "FUN_005405f4", 
+        "FUN_008936e0"
+      ], 
+      "score": 373, 
+      "name": "FUN_004058b0", 
+      "addr": "004058b0", 
+      "n_callers": 370
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 32, 
+      "caller_sample": [
+        "FUN_0084fc68", 
+        "FUN_004a1d44", 
+        "FUN_00534a98", 
+        "FUN_00885538", 
+        "FUN_00898644"
+      ], 
+      "score": 359, 
+      "name": "FUN_00404544", 
+      "addr": "00404544", 
+      "n_callers": 351
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 35, 
+      "caller_sample": [
+        "FUN_007f9fd0", 
+        "FUN_0089b520", 
+        "FUN_008e89e4", 
+        "GroupExecuteStateForCirclesByHandle", 
+        "FUN_00737ccc"
+      ], 
+      "score": 351, 
+      "name": "FUN_0040be30", 
+      "addr": "0040be30", 
+      "n_callers": 343
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 7, 
+      "caller_sample": [
+        "FUN_0051706c", 
+        "GameObjectMyParentToChild", 
+        "FUN_0082e360", 
+        "FUN_00822338", 
+        "FUN_00617e14"
+      ], 
+      "score": 334, 
+      "name": "FUN_0089df30", 
+      "addr": "0089df30", 
+      "n_callers": 333
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 14, 
+      "caller_sample": [
+        "SetGameObjectMyAnimationCyclesMode", 
+        "SetGameObjectMyOnStateFBEndCyclesReached", 
+        "GetGameObjectMyStateTargetPositionY", 
+        "SetGameObjectMyRuleCollidedExecNl", 
+        "GetGameObjectMyTrackPointEndPointIndex"
+      ], 
+      "score": 312, 
+      "name": "FUN_00705d38", 
+      "addr": "00705d38", 
+      "n_callers": 309
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 33, 
+      "caller_sample": [
+        "SetGameObjectMyAnimationCyclesMode", 
+        "SetGameObjectMyOnStateFBEndCyclesReached", 
+        "GetGameObjectMyStateTargetPositionY", 
+        "SetGameObjectMyRuleCollidedExecNl", 
+        "GetGameObjectMyTrackPointEndPointIndex"
+      ], 
+      "score": 306, 
+      "name": "FUN_00705d48", 
+      "addr": "00705d48", 
+      "n_callers": 298
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 154, 
+      "caller_sample": [
+        "SetGUIListBoxItemTag", 
+        "GUIGroupHUDCollectionDeleteGroup", 
+        "SetGUIElementAlign", 
+        "GetGUIScrollBarPosition", 
+        "GetGUIElementTextRect"
+      ], 
+      "score": 274, 
+      "name": "FUN_007061c8", 
+      "addr": "007061c8", 
+      "n_callers": 254
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 44, 
+      "caller_sample": [
+        "FUN_005416b4", 
+        "FUN_0084d648", 
+        "FUN_005203c4", 
+        "FUN_005b53a8", 
+        "FUN_005b7be0"
+      ], 
+      "score": 270, 
+      "name": "FUN_0089dd90", 
+      "addr": "0089dd90", 
+      "n_callers": 259
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 13, 
+      "caller_sample": [
+        "GUIEvaluateDelayStates", 
+        "SetGUIEventStateOnMouseWheel", 
+        "GetMiniMapFrustumVisible", 
+        "GetGUIEventStateOnMouseEnterGUI", 
+        "RemoveGUIMiniMapPrimitive"
+      ], 
+      "score": 268, 
+      "name": "FUN_00710248", 
+      "addr": "00710248", 
+      "n_callers": 265
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 39, 
+      "caller_sample": [
+        "FUN_0047a20c", 
+        "FUN_007fe088", 
+        "FUN_008bc1c0", 
+        "FUN_005405f4", 
+        "FUN_00576fd8"
+      ], 
+      "score": 266, 
+      "name": "FUN_00424d50", 
+      "addr": "00424d50", 
+      "n_callers": 257
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 18, 
+      "caller_sample": [
+        "FUN_0046ab54", 
+        "FUN_005ecff8", 
+        "FUN_008e7604", 
+        "FUN_00476954", 
+        "FUN_00477f00"
+      ], 
+      "score": 240, 
+      "name": "FUN_00492324", 
+      "addr": "00492324", 
+      "n_callers": 236
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 58, 
+      "caller_sample": [
+        "GetPlayerStretchBrushGroupHandleByIndex", 
+        "RecordSynchBeginByHandle", 
+        "ProcessPlayerStretchBrushLogicLines", 
+        "GetPlayerGRHandleInArmyByHandle", 
+        "GetPlayerArmyDistToEnemyArmyByHandle"
+      ], 
+      "score": 234, 
+      "name": "FUN_00706180", 
+      "addr": "00706180", 
+      "n_callers": 220
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 21, 
+      "caller_sample": [
+        "FUN_00497a4c", 
+        "FUN_0048eec8", 
+        "FUN_005abdb0", 
+        "FUN_0046ae2c", 
+        "FUN_0045c514"
+      ], 
+      "score": 219, 
+      "name": "FUN_0040477c", 
+      "addr": "0040477c", 
+      "n_callers": 214
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 162, 
+      "caller_sample": [
+        "FUN_008508ec", 
+        "FUN_008974f4", 
+        "FUN_00481444", 
+        "FUN_008d6858", 
+        "FUN_0046931c"
+      ], 
+      "score": 195, 
+      "name": "FUN_0040580c", 
+      "addr": "0040580c", 
+      "n_callers": 175
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 39, 
+      "caller_sample": [
+        "FUN_004256ac", 
+        "FUN_00412540", 
+        "FUN_004bff20", 
+        "FUN_0046931c", 
+        "FUN_004bfb54"
+      ], 
+      "score": 194, 
+      "name": "FUN_00404d54", 
+      "addr": "00404d54", 
+      "n_callers": 185
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 11, 
+      "caller_sample": [
+        "FUN_00451180", 
+        "FUN_0053df88", 
+        "FUN_0040cff8", 
+        "FUN_00411ad4", 
+        "FUN_00481444"
+      ], 
+      "score": 189, 
+      "name": "FUN_004058c0", 
+      "addr": "004058c0", 
+      "n_callers": 187
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 7, 
+      "caller_sample": [
+        "GUIGetGroupDataViewerExist", 
+        "GetShadowMapPolygonOffset", 
+        "FUN_00753fec", 
+        "FUN_0073ea20", 
+        "SetHighlightRenderSettings"
+      ], 
+      "score": 189, 
+      "name": "FUN_007101f0", 
+      "addr": "007101f0", 
+      "n_callers": 188
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 41, 
+      "caller_sample": [
+        "FUN_004256ac", 
+        "FUN_00737ccc", 
+        "FUN_00481444", 
+        "FUN_0055ab14", 
+        "FUN_0040f1c4"
+      ], 
+      "score": 183, 
+      "name": "FUN_00405498", 
+      "addr": "00405498", 
+      "n_callers": 173
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 25, 
+      "caller_sample": [
+        "FUN_0073f45c", 
+        "FUN_0078b8a8", 
+        "GetAngleToPosition", 
+        "CameraInfoLoadWithProperties", 
+        "FUN_007b3010"
+      ], 
+      "score": 180, 
+      "name": "FUN_004a2504", 
+      "addr": "004a2504", 
+      "n_callers": 174
+    }, 
+    {
+      "n_callees": 11, 
+      "body_size": 326, 
+      "caller_sample": [
+        "FUN_00862fd4", 
+        "FUN_007e7560", 
+        "FUN_0057e478", 
+        "FUN_00896550", 
+        "FUN_007aaf10"
+      ], 
+      "score": 177, 
+      "name": "FUN_008959f8", 
+      "addr": "008959f8", 
+      "n_callers": 157
+    }, 
+    {
+      "n_callees": 3, 
+      "body_size": 64, 
+      "caller_sample": [
+        "FUN_005b38ac", 
+        "FUN_00730ddc", 
+        "FUN_008076b0", 
+        "FUN_00769c6c", 
+        "FUN_004eeb74"
+      ], 
+      "score": 170, 
+      "name": "FUN_0089dd0c", 
+      "addr": "0089dd0c", 
+      "n_callers": 154
+    }, 
+    {
+      "n_callees": 5, 
+      "body_size": 147, 
+      "caller_sample": [
+        "FUN_00867cdc", 
+        "FUN_005a4874", 
+        "FUN_004ea9b0", 
+        "FUN_008708fc", 
+        "CreateSnapShot"
+      ], 
+      "score": 164, 
+      "name": "FUN_004c3618", 
+      "addr": "004c3618", 
+      "n_callers": 144
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 16, 
+      "caller_sample": [
+        "FUN_00859264", 
+        "FUN_0082f5cc", 
+        "FUN_00868580", 
+        "FUN_005a730c", 
+        "FUN_007229ac"
+      ], 
+      "score": 163, 
+      "name": "FUN_004a6a5c", 
+      "addr": "004a6a5c", 
+      "n_callers": 159
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 24, 
+      "caller_sample": [
+        "FUN_0073f45c", 
+        "GameObjectMyTrackPointAdd", 
+        "PutDecalByName", 
+        "FUN_005422c0", 
+        "FUN_007c0ff8"
+      ], 
+      "score": 160, 
+      "name": "FUN_004a2144", 
+      "addr": "004a2144", 
+      "n_callers": 154
+    }, 
+    {
+      "n_callees": 6, 
+      "body_size": 127, 
+      "caller_sample": [
+        "FUN_00862fd4", 
+        "FUN_007e7560", 
+        "FUN_008700b8", 
+        "FUN_0080635c", 
+        "FUN_005e3d34"
+      ], 
+      "score": 160, 
+      "name": "FUN_00896bac", 
+      "addr": "00896bac", 
+      "n_callers": 140
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 11, 
+      "caller_sample": [
+        "FUN_004296d4", 
+        "FUN_00556650", 
+        "FUN_00577c40", 
+        "FUN_0070d8d4", 
+        "FUN_007dde58"
+      ], 
+      "score": 155, 
+      "name": "FUN_00406d50", 
+      "addr": "00406d50", 
+      "n_callers": 153
+    }, 
+    {
+      "n_callees": 3, 
+      "body_size": 82, 
+      "caller_sample": [
+        "FUN_00862fd4", 
+        "FUN_00894f34", 
+        "FUN_008700b8", 
+        "FUN_00573038", 
+        "FUN_005903f8"
+      ], 
+      "score": 155, 
+      "name": "FUN_008986c0", 
+      "addr": "008986c0", 
+      "n_callers": 135
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 7, 
+      "caller_sample": [
+        "FUN_007da370", 
+        "FUN_0071d910", 
+        "FUN_0042087c", 
+        "FUN_007dc87c", 
+        "FUN_0070d8d4"
+      ], 
+      "score": 152, 
+      "name": "FUN_00406b7c", 
+      "addr": "00406b7c", 
+      "n_callers": 151
+    }, 
+    {
+      "n_callees": 4, 
+      "body_size": 87, 
+      "caller_sample": [
+        "FUN_00451180", 
+        "FUN_00547f5c", 
+        "FUN_004bff20", 
+        "FUN_0046931c", 
+        "FUN_004bfb54"
+      ], 
+      "score": 149, 
+      "name": "FUN_00407ae0", 
+      "addr": "00407ae0", 
+      "n_callers": 129
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 7, 
+      "caller_sample": [
+        "ParserGetIntValueByIndex", 
+        "FUN_007e7560", 
+        "FUN_007aaf10", 
+        "FUN_007080a8", 
+        "FUN_0073031c"
+      ], 
+      "score": 143, 
+      "name": "FUN_008959b0", 
+      "addr": "008959b0", 
+      "n_callers": 142
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 19, 
+      "caller_sample": [
+        "ParserGetIntValueByIndex", 
+        "FUN_007e7560", 
+        "FUN_007aaf10", 
+        "FUN_007080a8", 
+        "FUN_0073031c"
+      ], 
+      "score": 141, 
+      "name": "FUN_00895d5c", 
+      "addr": "00895d5c", 
+      "n_callers": 137
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 208, 
+      "caller_sample": [
+        "FUN_00760338", 
+        "GetPFXFireFXManagerInnerColor", 
+        "FUN_00803624", 
+        "GetPFXFireFXManagerMaxParticles", 
+        "SetPFXPerlinPFXManagerZTest"
+      ], 
+      "score": 138, 
+      "name": "FUN_0075f3c0", 
+      "addr": "0075f3c0", 
+      "n_callers": 118
+    }, 
+    {
+      "n_callees": 4, 
+      "body_size": 137, 
+      "caller_sample": [
+        "FUN_00481444", 
+        "FUN_0055ab14", 
+        "FUN_00534f30", 
+        "FUN_00520d70", 
+        "FUN_00738908"
+      ], 
+      "score": 136, 
+      "name": "FUN_00405780", 
+      "addr": "00405780", 
+      "n_callers": 116
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 21, 
+      "caller_sample": [
+        "FUN_008e2bd8", 
+        "FUN_008de62c", 
+        "FUN_0053f788", 
+        "FUN_00419fd4", 
+        "FUN_0053f620"
+      ], 
+      "score": 135, 
+      "name": "FUN_00405b48", 
+      "addr": "00405b48", 
+      "n_callers": 130
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 123, 
+      "caller_sample": [
+        "FUN_007c0ff8", 
+        "FUN_007d14a0", 
+        "FUN_0078b8a8", 
+        "FUN_00832a2c", 
+        "FUN_007b3010"
+      ], 
+      "score": 134, 
+      "name": "FUN_004a328c", 
+      "addr": "004a328c", 
+      "n_callers": 114
+    }, 
+    {
+      "n_callees": 9, 
+      "body_size": 287, 
+      "caller_sample": [
+        "FUN_00509408", 
+        "FUN_00544950", 
+        "FUN_005a4874", 
+        "FUN_005e044c", 
+        "FUN_008990cc"
+      ], 
+      "score": 134, 
+      "name": "FUN_004c32fc", 
+      "addr": "004c32fc", 
+      "n_callers": 114
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 39, 
+      "caller_sample": [
+        "FUN_00862fd4", 
+        "FUN_008700b8", 
+        "FUN_00573038", 
+        "FUN_005903f8", 
+        "FUN_005e3d34"
+      ], 
+      "score": 134, 
+      "name": "FUN_008990a4", 
+      "addr": "008990a4", 
+      "n_callers": 125
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 48, 
+      "caller_sample": [
+        "FUN_008d4a20", 
+        "FUN_00737ccc", 
+        "FUN_0055ab14", 
+        "FUN_0046b1f4", 
+        "FUN_005e25bc"
+      ], 
+      "score": 133, 
+      "name": "FUN_0040570c", 
+      "addr": "0040570c", 
+      "n_callers": 121
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 51, 
+      "caller_sample": [
+        "FUN_00454c90", 
+        "FUN_00423a14", 
+        "FUN_0047b710", 
+        "FUN_005ac478", 
+        "FUN_004c41ec"
+      ], 
+      "score": 132, 
+      "name": "FUN_00424ba4", 
+      "addr": "00424ba4", 
+      "n_callers": 120
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 32, 
+      "caller_sample": [
+        "FUN_0073f45c", 
+        "FUN_007a8388", 
+        "FUN_007bfa38", 
+        "FUN_0078b8a8", 
+        "FUN_007b3010"
+      ], 
+      "score": 132, 
+      "name": "FUN_004a368c", 
+      "addr": "004a368c", 
+      "n_callers": 124
+    }, 
+    {
+      "n_callees": 5, 
+      "body_size": 122, 
+      "caller_sample": [
+        "DestroyPFXManager", 
+        "GetPFXFireFXManagerInnerColor", 
+        "FUN_00803624", 
+        "GetPFXFireFXManagerMaxParticles", 
+        "SetPFXPerlinPFXManagerZTest"
+      ], 
+      "score": 127, 
+      "name": "FUN_0076046c", 
+      "addr": "0076046c", 
+      "n_callers": 107
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 25, 
+      "caller_sample": [
+        "FUN_0073f45c", 
+        "FUN_0084b714", 
+        "FUN_0078b8a8", 
+        "FUN_007b59f8", 
+        "FUN_00802b9c"
+      ], 
+      "score": 125, 
+      "name": "FUN_004a2338", 
+      "addr": "004a2338", 
+      "n_callers": 119
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 15, 
+      "caller_sample": [
+        "FUN_004a1d44", 
+        "FUN_0047e17c", 
+        "FUN_007daef0", 
+        "FUN_00806330", 
+        "FUN_004f8490"
+      ], 
+      "score": 124, 
+      "name": "FUN_00404954", 
+      "addr": "00404954", 
+      "n_callers": 121
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 6, 
+      "caller_sample": [
+        "FUN_0047e17c", 
+        "FUN_007daef0", 
+        "FUN_00806330", 
+        "FUN_004f8490", 
+        "FUN_005e9d70"
+      ], 
+      "score": 119, 
+      "name": "FUN_0040493c", 
+      "addr": "0040493c", 
+      "n_callers": 118
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 14, 
+      "caller_sample": [
+        "DebugTextClean", 
+        "FUN_004cbf58", 
+        "FUN_005a9588", 
+        "SetGameObjectMyUniform1f", 
+        "FUN_005a9748"
+      ], 
+      "score": 117, 
+      "name": "FUN_004c9d90", 
+      "addr": "004c9d90", 
+      "n_callers": 114
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 63, 
+      "caller_sample": [
+        "FUN_00488c1c", 
+        "FUN_0053d210", 
+        "FUN_00737ccc", 
+        "FUN_0055ab14", 
+        "FUN_004f8024"
+      ], 
+      "score": 116, 
+      "name": "FUN_00405920", 
+      "addr": "00405920", 
+      "n_callers": 101
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 18, 
+      "caller_sample": [
+        "SetCameraElasticTargetObject", 
+        "GetCameraFreeRotationInfo", 
+        "SetCameraFocalLengthInfo", 
+        "GetCameraDynFogPower", 
+        "FUN_0073fd54"
+      ], 
+      "score": 116, 
+      "name": "FUN_00710280", 
+      "addr": "00710280", 
+      "n_callers": 112
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 64, 
+      "caller_sample": [
+        "FUN_0070d4d4", 
+        "FUN_00497750", 
+        "FUN_00408f38", 
+        "FUN_008a5800", 
+        "FUN_00405454"
+      ], 
+      "score": 114, 
+      "name": "FUN_00403104", 
+      "addr": "00403104", 
+      "n_callers": 98
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 11, 
+      "caller_sample": [
+        "FUN_0045bfa0", 
+        "FUN_008b921c", 
+        "FUN_0045f95c", 
+        "FUN_0045ffc4", 
+        "FUN_00456ef0"
+      ], 
+      "score": 112, 
+      "name": "FUN_00492628", 
+      "addr": "00492628", 
+      "n_callers": 110
+    }, 
+    {
+      "n_callees": 3, 
+      "body_size": 58, 
+      "caller_sample": [
+        "FUN_00495a4c", 
+        "FUN_005594b8", 
+        "FUN_008b8a6c", 
+        "FUN_0041ee40", 
+        "FUN_004bfddc"
+      ], 
+      "score": 108, 
+      "name": "FUN_00410dd4", 
+      "addr": "00410dd4", 
+      "n_callers": 94
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 49, 
+      "caller_sample": [
+        "FUN_00451f98", 
+        "FUN_004904b4", 
+        "FUN_0045bfa0", 
+        "FUN_00488c60", 
+        "FUN_0048b6d4"
+      ], 
+      "score": 108, 
+      "name": "FUN_0048ccf0", 
+      "addr": "0048ccf0", 
+      "n_callers": 96
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 71, 
+      "caller_sample": [
+        "FUN_00823a60", 
+        "FUN_0089e038", 
+        "FUN_005d89ac", 
+        "FUN_005b7be0", 
+        "FUN_0080c9cc"
+      ], 
+      "score": 106, 
+      "name": "FUN_0089df38", 
+      "addr": "0089df38", 
+      "n_callers": 89
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 27, 
+      "caller_sample": [
+        "FUN_0088c228", 
+        "FUN_00881310", 
+        "FUN_00480fcc", 
+        "FUN_008017a8", 
+        "FUN_00890f54"
+      ], 
+      "score": 104, 
+      "name": "FUN_00404730", 
+      "addr": "00404730", 
+      "n_callers": 98
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 10, 
+      "caller_sample": [
+        "FUN_007a58b4", 
+        "FUN_007de030", 
+        "FUN_00877100", 
+        "FUN_0088a394", 
+        "FUN_007a9710"
+      ], 
+      "score": 104, 
+      "name": "FUN_00890d28", 
+      "addr": "00890d28", 
+      "n_callers": 102
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 45, 
+      "caller_sample": [
+        "FUN_0042550c", 
+        "FUN_00435f44", 
+        "FUN_00427f00", 
+        "FUN_004d1608", 
+        "FUN_004ca154"
+      ], 
+      "score": 102, 
+      "name": "FUN_00402e7c", 
+      "addr": "00402e7c", 
+      "n_callers": 91
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 31, 
+      "caller_sample": [
+        "DebugTextClean", 
+        "FUN_007ccd38", 
+        "FUN_00834674", 
+        "FUN_007cfa9c", 
+        "FUN_005a9588"
+      ], 
+      "score": 102, 
+      "name": "FUN_004c9d70", 
+      "addr": "004c9d70", 
+      "n_callers": 95
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 31, 
+      "caller_sample": [
+        "FUN_0042550c", 
+        "FUN_008911ac", 
+        "FUN_0054a518", 
+        "FUN_00455588", 
+        "FUN_0089ddbc"
+      ], 
+      "score": 101, 
+      "name": "FUN_004039ec", 
+      "addr": "004039ec", 
+      "n_callers": 94
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 24, 
+      "caller_sample": [
+        "FUN_00828e3c", 
+        "GameObjectMyAddPath", 
+        "GetGameObjectAbsoluteVectorTransformByHandle", 
+        "FUN_007a68dc", 
+        "FUN_0085c8d4"
+      ], 
+      "score": 101, 
+      "name": "FUN_004a2188", 
+      "addr": "004a2188", 
+      "n_callers": 95
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 32, 
+      "caller_sample": [
+        "FUN_0042550c", 
+        "FUN_00435f44", 
+        "FUN_005ab00c", 
+        "FUN_00427f00", 
+        "FUN_004abdc4"
+      ], 
+      "score": 100, 
+      "name": "FUN_00402eac", 
+      "addr": "00402eac", 
+      "n_callers": 92
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 30, 
+      "caller_sample": [
+        "FUN_00716420", 
+        "SetGUIElementColorInfo", 
+        "EditorSetWorldViewerTopologyColor", 
+        "SetGameObjectAbsolutePositionByHandle", 
+        "FUN_007f825c"
+      ], 
+      "score": 98, 
+      "name": "FUN_004a21e8", 
+      "addr": "004a21e8", 
+      "n_callers": 91
+    }, 
+    {
+      "n_callees": 5, 
+      "body_size": 113, 
+      "caller_sample": [
+        "FUN_004f1a78", 
+        "FUN_005d570c", 
+        "FUN_007e7560", 
+        "FUN_00866878", 
+        "FUN_0085a2a0"
+      ], 
+      "score": 98, 
+      "name": "FUN_00896a8c", 
+      "addr": "00896a8c", 
+      "n_callers": 78
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 94, 
+      "caller_sample": [
+        "FUN_00870af4", 
+        "FUN_005d8460", 
+        "FUN_0080c0fc", 
+        "FUN_00835030", 
+        "FUN_005a5720"
+      ], 
+      "score": 95, 
+      "name": "FUN_00425d38", 
+      "addr": "00425d38", 
+      "n_callers": 75
+    }, 
+    {
+      "n_callees": 11, 
+      "body_size": 241, 
+      "caller_sample": [
+        "FUN_00897cc8", 
+        "FUN_00897b0c", 
+        "FUN_0050cf2c", 
+        "FUN_008614c8", 
+        "FUN_00769284"
+      ], 
+      "score": 94, 
+      "name": "FUN_00895430", 
+      "addr": "00895430", 
+      "n_callers": 74
+    }, 
+    {
+      "n_callees": 5, 
+      "body_size": 113, 
+      "caller_sample": [
+        "FUN_005d570c", 
+        "FUN_006142e4", 
+        "FUN_007e7560", 
+        "FUN_007aaf10", 
+        "FUN_0080635c"
+      ], 
+      "score": 93, 
+      "name": "FUN_00896b1c", 
+      "addr": "00896b1c", 
+      "n_callers": 73
+    }, 
+    {
+      "n_callees": 20, 
+      "body_size": 577, 
+      "caller_sample": [
+        "FUN_00862fd4", 
+        "FUN_0085b350", 
+        "FUN_008990cc", 
+        "FUN_0070816c", 
+        "FUN_00573038"
+      ], 
+      "score": 91, 
+      "name": "FUN_0089917c", 
+      "addr": "0089917c", 
+      "n_callers": 71
+    }, 
+    {
+      "n_callees": 4, 
+      "body_size": 98, 
+      "caller_sample": [
+        "FUN_0053df88", 
+        "FUN_00403144", 
+        "FUN_008a2fe4", 
+        "FUN_0040de0c", 
+        "FUN_00846a44"
+      ], 
+      "score": 90, 
+      "name": "FUN_00405a4c", 
+      "addr": "00405a4c", 
+      "n_callers": 70
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 29, 
+      "caller_sample": [
+        "FUN_0076dfb4", 
+        "StandPatternAdv", 
+        "FUN_008957bc", 
+        "FUN_004f2750", 
+        "FUN_0089f468"
+      ], 
+      "score": 90, 
+      "name": "FUN_0040c758", 
+      "addr": "0040c758", 
+      "n_callers": 83
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 76, 
+      "caller_sample": [
+        "TopologySetZoneCheckedByIndex", 
+        "FUN_00721bd8", 
+        "FUN_007d816c", 
+        "GetHeightData", 
+        "FUN_007229ac"
+      ], 
+      "score": 89, 
+      "name": "FUN_004a6b30", 
+      "addr": "004a6b30", 
+      "n_callers": 70
+    }, 
+    {
+      "n_callees": 5, 
+      "body_size": 116, 
+      "caller_sample": [
+        "FUN_005d570c", 
+        "FUN_00769228", 
+        "FUN_00862fd4", 
+        "FUN_007e7560", 
+        "FUN_0085a2a0"
+      ], 
+      "score": 89, 
+      "name": "FUN_008967b4", 
+      "addr": "008967b4", 
+      "n_callers": 69
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 68, 
+      "caller_sample": [
+        "FUN_008c5900", 
+        "FUN_0055ab14", 
+        "FUN_0089208c", 
+        "FUN_008ec688", 
+        "FUN_00520d70"
+      ], 
+      "score": 87, 
+      "name": "FUN_004056c8", 
+      "addr": "004056c8", 
+      "n_callers": 70
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 58, 
+      "caller_sample": [
+        "FUN_008cbc34", 
+        "FUN_0070d8d4", 
+        "FUN_0070cea0", 
+        "FUN_00406b9c", 
+        "FUN_00721fe8"
+      ], 
+      "score": 86, 
+      "name": "FUN_00406e7c", 
+      "addr": "00406e7c", 
+      "n_callers": 72
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 19, 
+      "caller_sample": [
+        "FUN_0088c214", 
+        "FUN_005dcc9c", 
+        "FUN_005dd594", 
+        "FUN_0072a570", 
+        "FUN_004f0dc8"
+      ], 
+      "score": 84, 
+      "name": "FUN_00425de4", 
+      "addr": "00425de4", 
+      "n_callers": 80
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 50, 
+      "caller_sample": [
+        "FUN_00792458", 
+        "FUN_007d14a0", 
+        "FUN_0078b8a8", 
+        "FUN_007a68dc", 
+        "GetAngleToPosition"
+      ], 
+      "score": 84, 
+      "name": "FUN_004a2a60", 
+      "addr": "004a2a60", 
+      "n_callers": 72
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 99, 
+      "caller_sample": [
+        "FUN_004a70fc", 
+        "FUN_007a8388", 
+        "FUN_007ac51c", 
+        "FUN_007cf588", 
+        "FUN_0084c254"
+      ], 
+      "score": 83, 
+      "name": "FUN_004a6e64", 
+      "addr": "004a6e64", 
+      "n_callers": 63
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 43, 
+      "caller_sample": [
+        "FUN_004eee8c", 
+        "FUN_007890a4", 
+        "FUN_006d4c78", 
+        "FUN_005d9a2c", 
+        "FUN_0077808c"
+      ], 
+      "score": 83, 
+      "name": "FUN_004ef158", 
+      "addr": "004ef158", 
+      "n_callers": 73
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 51, 
+      "caller_sample": [
+        "QueryMachineSetQuestOnChangeInventory", 
+        "QueryMachineExecuteQuestOnChangeInventory", 
+        "QueryMachineSetQuestOnUncollideObject", 
+        "QueryMachineGetQuestProgressInterval", 
+        "QueryMachineExecuteQuestOnBeforeBattle"
+      ], 
+      "score": 83, 
+      "name": "FUN_00705e48", 
+      "addr": "00705e48", 
+      "n_callers": 71
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 58, 
+      "caller_sample": [
+        "QueryMachineResultExecuteState", 
+        "QueryMachineResultGetVisible", 
+        "QueryMachineResultGetTable", 
+        "QueryMachineResultGetOnParser", 
+        "QueryMachineResultSetDisableResultID"
+      ], 
+      "score": 83, 
+      "name": "FUN_00705f70", 
+      "addr": "00705f70", 
+      "n_callers": 69
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 38, 
+      "caller_sample": [
+        "PlayerArmyTestLineToEnemyArmy", 
+        "FUN_00789f58", 
+        "PlayerGetArmySegmentDistanceByHandle", 
+        "GetPlayerArmyValueKeyExistedByHandle", 
+        "SetPlayerArmyFloatValueIndByHandle"
+      ], 
+      "score": 81, 
+      "name": "FUN_0078a03c", 
+      "addr": "0078a03c", 
+      "n_callers": 72
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 31, 
+      "caller_sample": [
+        "FUN_005ac478", 
+        "FUN_004c41ec", 
+        "FUN_0045b31c", 
+        "FUN_004c1d38", 
+        "FUN_008bcf40"
+      ], 
+      "score": 80, 
+      "name": "FUN_00424dac", 
+      "addr": "00424dac", 
+      "n_callers": 73
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 14, 
+      "caller_sample": [
+        "FUN_006150dc", 
+        "FUN_006d17f0", 
+        "FUN_00624398", 
+        "FUN_00615150", 
+        "FUN_004cc5d8"
+      ], 
+      "score": 79, 
+      "name": "FUN_004cc5c8", 
+      "addr": "004cc5c8", 
+      "n_callers": 76
+    }, 
+    {
+      "n_callees": 5, 
+      "body_size": 122, 
+      "caller_sample": [
+        "FUN_007130a0", 
+        "FUN_00714940", 
+        "FUN_00768c6c", 
+        "EditorPlayerExportToFile", 
+        "CreateGroup"
+      ], 
+      "score": 79, 
+      "name": "FUN_0078f90c", 
+      "addr": "0078f90c", 
+      "n_callers": 59
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 123, 
+      "caller_sample": [
+        "FUN_007be570", 
+        "FUN_005422c0", 
+        "FUN_0078b8a8", 
+        "FUN_007a68dc", 
+        "FUN_0085c8d4"
+      ], 
+      "score": 78, 
+      "name": "FUN_004a3308", 
+      "addr": "004a3308", 
+      "n_callers": 58
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 32, 
+      "caller_sample": [
+        "SetGroupGameObjectsFloatValueByHandle", 
+        "SetGroupGameObjectsIntValueIndByHandle", 
+        "SetGameObjectMyKeyNameInd", 
+        "GetGameObjectMyValueInd", 
+        "GetGameObjectValueByHandle"
+      ], 
+      "score": 78, 
+      "name": "FUN_007c32ec", 
+      "addr": "007c32ec", 
+      "n_callers": 70
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 62, 
+      "caller_sample": [
+        "GetAirWeatherIntervalTarget", 
+        "GetAirWeatherRandomEnd", 
+        "SetCurrentColorTableIndex", 
+        "GetParticleCubesCount", 
+        "GetAirWeatherRandom"
+      ], 
+      "score": 76, 
+      "name": "FUN_00705e08", 
+      "addr": "00705e08", 
+      "n_callers": 61
+    }, 
+    {
+      "n_callees": 10, 
+      "body_size": 234, 
+      "caller_sample": [
+        "FUN_00853574", 
+        "FUN_00539318", 
+        "FUN_00531938", 
+        "FUN_00898178", 
+        "FUN_00406e7c"
+      ], 
+      "score": 75, 
+      "name": "FUN_00406270", 
+      "addr": "00406270", 
+      "n_callers": 55
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 23, 
+      "caller_sample": [
+        "FUN_004d1ed8", 
+        "FUN_007cc340", 
+        "FUN_00886cf0", 
+        "FUN_0084f6e8", 
+        "FUN_004cad30"
+      ], 
+      "score": 75, 
+      "name": "FUN_004a229c", 
+      "addr": "004a229c", 
+      "n_callers": 70
+    }, 
+    {
+      "n_callees": 21, 
+      "body_size": 440, 
+      "caller_sample": [
+        "MyGameObjectPFXVelocityMode", 
+        "GameObjectPFXInitialPositionByHandle", 
+        "GameObjectPFXVelocityModeByHandle", 
+        "MyGameObjectPFXScale", 
+        "GameObjectPFXCreateByHandle"
+      ], 
+      "score": 75, 
+      "name": "FUN_007609a4", 
+      "addr": "007609a4", 
+      "n_callers": 55
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 7, 
+      "caller_sample": [
+        "FUN_00891ee0", 
+        "FUN_004f1a78", 
+        "FUN_00862fd4", 
+        "FUN_008700b8", 
+        "FUN_0085b350"
+      ], 
+      "score": 75, 
+      "name": "FUN_0089909c", 
+      "addr": "0089909c", 
+      "n_callers": 74
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 59, 
+      "caller_sample": [
+        "FUN_00596fe0", 
+        "FUN_00792458", 
+        "FUN_007d14a0", 
+        "FUN_0078b8a8", 
+        "FUN_007a68dc"
+      ], 
+      "score": 74, 
+      "name": "FUN_004a3528", 
+      "addr": "004a3528", 
+      "n_callers": 60
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 69, 
+      "caller_sample": [
+        "FUN_00714660", 
+        "FUN_008c5900", 
+        "FUN_00847e88", 
+        "FUN_00846868", 
+        "FUN_00544be8"
+      ], 
+      "score": 73, 
+      "name": "FUN_00405a04", 
+      "addr": "00405a04", 
+      "n_callers": 56
+    }, 
+    {
+      "n_callees": 3, 
+      "body_size": 96, 
+      "caller_sample": [
+        "FUN_0047c760", 
+        "FUN_007aa13c", 
+        "FUN_004c4ab0", 
+        "FUN_00599954", 
+        "FUN_00483640"
+      ], 
+      "score": 73, 
+      "name": "FUN_00424bf0", 
+      "addr": "00424bf0", 
+      "n_callers": 53
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 62, 
+      "caller_sample": [
+        "FUN_008472e4", 
+        "SetPFXPerlinPFXManagerSpritesPerTexture", 
+        "FUN_007e7560", 
+        "FUN_00846eec", 
+        "FUN_006163c0"
+      ], 
+      "score": 73, 
+      "name": "FUN_00895358", 
+      "addr": "00895358", 
+      "n_callers": 58
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 49, 
+      "caller_sample": [
+        "FUN_00808370", 
+        "FUN_0078c694", 
+        "FUN_0079c934", 
+        "FUN_007de030", 
+        "FUN_007b7d4c"
+      ], 
+      "score": 72, 
+      "name": "FUN_005103e0", 
+      "addr": "005103e0", 
+      "n_callers": 60
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 27, 
+      "caller_sample": [
+        "FUN_0073a778", 
+        "FUN_0076cbb4", 
+        "FUN_0076d0bc", 
+        "FUN_0076fefc", 
+        "FUN_0076cc74"
+      ], 
+      "score": 72, 
+      "name": "FUN_00863a38", 
+      "addr": "00863a38", 
+      "n_callers": 66
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 32, 
+      "caller_sample": [
+        "FUN_005dd2e4", 
+        "FUN_0072f8b8", 
+        "FUN_0055e65c", 
+        "FUN_005a1ff4", 
+        "FUN_00729450"
+      ], 
+      "score": 71, 
+      "name": "FUN_00425c6c", 
+      "addr": "00425c6c", 
+      "n_callers": 63
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 27, 
+      "caller_sample": [
+        "GetGameObjectAbsolutePositionByHandle", 
+        "FUN_0073f45c", 
+        "FUN_007aa23c", 
+        "FUN_0055f5b0", 
+        "FUN_0055ce08"
+      ], 
+      "score": 71, 
+      "name": "FUN_004ca428", 
+      "addr": "004ca428", 
+      "n_callers": 65
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 36, 
+      "caller_sample": [
+        "FUN_005b5f08", 
+        "FUN_005b672c", 
+        "FUN_005b62b4", 
+        "FUN_005b691c", 
+        "FUN_005bab54"
+      ], 
+      "score": 71, 
+      "name": "FUN_005b4544", 
+      "addr": "005b4544", 
+      "n_callers": 62
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 46, 
+      "caller_sample": [
+        "FUN_00565624", 
+        "FUN_0089e038", 
+        "FUN_00625144", 
+        "FUN_008238cc", 
+        "FUN_0062228c"
+      ], 
+      "score": 71, 
+      "name": "FUN_0089de54", 
+      "addr": "0089de54", 
+      "n_callers": 60
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 10, 
+      "caller_sample": [
+        "FUN_0053df88", 
+        "FUN_00405d08", 
+        "FUN_0053f788", 
+        "FUN_0040c188", 
+        "FUN_008dcb9c"
+      ], 
+      "score": 70, 
+      "name": "FUN_00405d84", 
+      "addr": "00405d84", 
+      "n_callers": 68
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 65, 
+      "caller_sample": [
+        "FUN_0070b54c", 
+        "FUN_00590a1c", 
+        "FUN_0058f034", 
+        "FUN_0083dadc", 
+        "ReadString"
+      ], 
+      "score": 70, 
+      "name": "FUN_00846a44", 
+      "addr": "00846a44", 
+      "n_callers": 54
+    }, 
+    {
+      "n_callees": 3, 
+      "body_size": 72, 
+      "caller_sample": [
+        "FUN_008c5900", 
+        "FUN_0089b520", 
+        "FUN_0046ae2c", 
+        "FUN_0040d27c", 
+        "FUN_0089208c"
+      ], 
+      "score": 69, 
+      "name": "FUN_00405960", 
+      "addr": "00405960", 
+      "n_callers": 51
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 21, 
+      "caller_sample": [
+        "FUN_007c0ff8", 
+        "FUN_0078b8a8", 
+        "FUN_007a68dc", 
+        "FUN_007b3010", 
+        "FUN_0082176c"
+      ], 
+      "score": 69, 
+      "name": "FUN_004a31fc", 
+      "addr": "004a31fc", 
+      "n_callers": 64
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 73, 
+      "caller_sample": [
+        "FUN_007bfa38", 
+        "FUN_007b3010", 
+        "GetPointDecalDistance", 
+        "FUN_007b3490", 
+        "FUN_00591534"
+      ], 
+      "score": 69, 
+      "name": "FUN_004a3c30", 
+      "addr": "004a3c30", 
+      "n_callers": 51
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 7, 
+      "caller_sample": [
+        "FUN_007bdcfc", 
+        "SetGroupGameObjectsFloatValueByHandle", 
+        "SetGroupGameObjectsIntValueIndByHandle", 
+        "FUN_0079f9fc", 
+        "GroupGameObjectsGridGetCountNullCellsHandle"
+      ], 
+      "score": 69, 
+      "name": "FUN_007b1f4c", 
+      "addr": "007b1f4c", 
+      "n_callers": 68
+    }, 
+    {
+      "n_callees": 3, 
+      "body_size": 100, 
+      "caller_sample": [
+        "FUN_00746d94", 
+        "FUN_0086fe70", 
+        "FUN_007b0e38", 
+        "FUN_0058f2c4", 
+        "FUN_007a2734"
+      ], 
+      "score": 69, 
+      "name": "FUN_00846a88", 
+      "addr": "00846a88", 
+      "n_callers": 49
+    }, 
+    {
+      "n_callees": 4, 
+      "body_size": 73, 
+      "caller_sample": [
+        "FUN_00731314", 
+        "FUN_0072fe14", 
+        "FUN_00595648", 
+        "FUN_00768d58", 
+        "FUN_00834ef4"
+      ], 
+      "score": 68, 
+      "name": "FUN_00425bd4", 
+      "addr": "00425bd4", 
+      "n_callers": 50
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 35, 
+      "caller_sample": [
+        "FUN_005b5f08", 
+        "FUN_005b672c", 
+        "FUN_005b62b4", 
+        "FUN_005b691c", 
+        "FUN_005bab54"
+      ], 
+      "score": 68, 
+      "name": "FUN_005b3d08", 
+      "addr": "005b3d08", 
+      "n_callers": 60
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 169, 
+      "caller_sample": [
+        "FUN_005b53a8", 
+        "FUN_005b5f08", 
+        "FUN_005b6448", 
+        "FUN_005b67cc", 
+        "FUN_005b6ed4"
+      ], 
+      "score": 68, 
+      "name": "FUN_005b41b8", 
+      "addr": "005b41b8", 
+      "n_callers": 48
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 51, 
+      "caller_sample": [
+        "FUN_00765af0", 
+        "FUN_0050ba58", 
+        "FUN_0081197c", 
+        "FUN_00811e70", 
+        "FUN_0080fcb4"
+      ], 
+      "score": 67, 
+      "name": "FUN_004a6aa0", 
+      "addr": "004a6aa0", 
+      "n_callers": 55
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 36, 
+      "caller_sample": [
+        "FUN_005b5f08", 
+        "FUN_005b672c", 
+        "FUN_005b62b4", 
+        "FUN_005b691c", 
+        "FUN_005bab54"
+      ], 
+      "score": 67, 
+      "name": "FUN_005b3d2c", 
+      "addr": "005b3d2c", 
+      "n_callers": 58
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 31, 
+      "caller_sample": [
+        "FUN_0078ed30", 
+        "FUN_0051610c", 
+        "FUN_00863bac", 
+        "FUN_005b7be0", 
+        "FUN_0051aa34"
+      ], 
+      "score": 67, 
+      "name": "FUN_0089e038", 
+      "addr": "0089e038", 
+      "n_callers": 60
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 14, 
+      "caller_sample": [
+        "FUN_00467ba0", 
+        "FUN_00407a90", 
+        "GetGUIElementWideText", 
+        "FUN_008d6858", 
+        "FUN_008d9168"
+      ], 
+      "score": 66, 
+      "name": "FUN_00405cf8", 
+      "addr": "00405cf8", 
+      "n_callers": 63
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 28, 
+      "caller_sample": [
+        "FUN_005d41a4", 
+        "FUN_008359f4", 
+        "FUN_005d784c", 
+        "FUN_005a1780", 
+        "FUN_005d4604"
+      ], 
+      "score": 66, 
+      "name": "FUN_004a2b6c", 
+      "addr": "004a2b6c", 
+      "n_callers": 59
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 88, 
+      "caller_sample": [
+        "FUN_004ef554", 
+        "FUN_00886cf0", 
+        "FUN_0055385c", 
+        "FUN_006d26b0", 
+        "FUN_00777fe0"
+      ], 
+      "score": 66, 
+      "name": "FUN_0088f0f0", 
+      "addr": "0088f0f0", 
+      "n_callers": 46
+    }, 
+    {
+      "n_callees": 5, 
+      "body_size": 114, 
+      "caller_sample": [
+        "FUN_00897b0c", 
+        "GetAvailableResolutionsToActiveParser", 
+        "FUN_0086a4cc", 
+        "FUN_0070816c", 
+        "FUN_008ecf98"
+      ], 
+      "score": 66, 
+      "name": "FUN_008971c4", 
+      "addr": "008971c4", 
+      "n_callers": 46
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 58, 
+      "caller_sample": [
+        "QueryMachineQuerySetStyle", 
+        "QueryMachineQueryGetKeyValue", 
+        "QueryMachineQueryGetEnable", 
+        "QueryMachineQueryDoParserExecute", 
+        "QueryMachineQuerySetOnParser"
+      ], 
+      "score": 65, 
+      "name": "FUN_00705fb8", 
+      "addr": "00705fb8", 
+      "n_callers": 51
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 16, 
+      "caller_sample": [
+        "FUN_008e2bd8", 
+        "FUN_008d6858", 
+        "FUN_008dea40", 
+        "FUN_008d7278", 
+        "FUN_008e53bc"
+      ], 
+      "score": 64, 
+      "name": "FUN_00405688", 
+      "addr": "00405688", 
+      "n_callers": 60
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 32, 
+      "caller_sample": [
+        "FUN_0078eaa0", 
+        "FUN_0077a658", 
+        "FUN_007bed44", 
+        "FUN_0076a128", 
+        "FUN_0074b1a8"
+      ], 
+      "score": 64, 
+      "name": "FUN_004a698c", 
+      "addr": "004a698c", 
+      "n_callers": 56
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 40, 
+      "caller_sample": [
+        "SetGameObjectVisualPropertiesByHandle", 
+        "FUN_004c9c34", 
+        "FUN_004c9c90", 
+        "FUN_007c46b8", 
+        "FUN_004cf1bc"
+      ], 
+      "score": 64, 
+      "name": "FUN_004cc430", 
+      "addr": "004cc430", 
+      "n_callers": 54
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 58, 
+      "caller_sample": [
+        "StateMachineGetArgIndByKey", 
+        "StateMachineSetVarsCount", 
+        "StateMachineExecuteByInd", 
+        "StateMachineSwitchTo", 
+        "StateMachineGetStateNameByInd"
+      ], 
+      "score": 64, 
+      "name": "FUN_00706000", 
+      "addr": "00706000", 
+      "n_callers": 50
+    }, 
+    {
+      "n_callees": 3, 
+      "body_size": 77, 
+      "caller_sample": [
+        "FUN_004f1a78", 
+        "FUN_005617ec", 
+        "FUN_0050cf2c", 
+        "FUN_0058ffd8", 
+        "FUN_0057e478"
+      ], 
+      "score": 64, 
+      "name": "FUN_00895f6c", 
+      "addr": "00895f6c", 
+      "n_callers": 45
+    }, 
+    {
+      "n_callees": 3, 
+      "body_size": 69, 
+      "caller_sample": [
+        "FUN_0047e128", 
+        "FUN_0050aae0", 
+        "FUN_007eff38", 
+        "FUN_00888f3c", 
+        "FUN_00879d60"
+      ], 
+      "score": 63, 
+      "name": "FUN_0042e3c0", 
+      "addr": "0042e3c0", 
+      "n_callers": 46
+    }, 
+    {
+      "n_callees": 3, 
+      "body_size": 93, 
+      "caller_sample": [
+        "FUN_0052988c", 
+        "FUN_0052b254", 
+        "FUN_0052d32c", 
+        "FUN_00529b7c", 
+        "FUN_0052d084"
+      ], 
+      "score": 63, 
+      "name": "FUN_00529208", 
+      "addr": "00529208", 
+      "n_callers": 43
+    }, 
+    {
+      "n_callees": 5, 
+      "body_size": 85, 
+      "caller_sample": [
+        "FUN_0046ae2c", 
+        "FUN_008c4924", 
+        "FUN_008a02bc", 
+        "FUN_008c68b4", 
+        "FUN_005fa3e8"
+      ], 
+      "score": 62, 
+      "name": "FUN_0048bb64", 
+      "addr": "0048bb64", 
+      "n_callers": 42
+    }, 
+    {
+      "n_callees": 5, 
+      "body_size": 237, 
+      "caller_sample": [
+        "FUN_0082f5cc", 
+        "FUN_0055dda4", 
+        "FUN_00855dc4", 
+        "FUN_00855ec4", 
+        "FUN_004eb5e4"
+      ], 
+      "score": 62, 
+      "name": "FUN_004c0710", 
+      "addr": "004c0710", 
+      "n_callers": 42
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 13, 
+      "caller_sample": [
+        "SetTerrainRayCastPrecison", 
+        "FUN_00745378", 
+        "FUN_00714940", 
+        "SetTerrainBordersVisible", 
+        "GetTerrainBordersStep"
+      ], 
+      "score": 62, 
+      "name": "FUN_007101f8", 
+      "addr": "007101f8", 
+      "n_callers": 59
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 13, 
+      "caller_sample": [
+        "MapUniqueGOListCount", 
+        "GameObjectRayCastByRadius", 
+        "EffectClearRequested", 
+        "FUN_007efb88", 
+        "GetGameObjectsInArea"
+      ], 
+      "score": 62, 
+      "name": "FUN_00710238", 
+      "addr": "00710238", 
+      "n_callers": 59
+    }, 
+    {
+      "n_callees": 7, 
+      "body_size": 151, 
+      "caller_sample": [
+        "FUN_00891ee0", 
+        "FUN_004f1a78", 
+        "FUN_005e3574", 
+        "FUN_008700b8", 
+        "FUN_005e37f8"
+      ], 
+      "score": 62, 
+      "name": "FUN_008990cc", 
+      "addr": "008990cc", 
+      "n_callers": 42
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 43, 
+      "caller_sample": [
+        "GetGUIElementWideText", 
+        "FUN_008d6858", 
+        "FUN_005dea18", 
+        "WideStringLoadWideLocaleTableListItemByID", 
+        "FUN_008d643c"
+      ], 
+      "score": 61, 
+      "name": "FUN_00405b84", 
+      "addr": "00405b84", 
+      "n_callers": 51
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 58, 
+      "caller_sample": [
+        "AIRegionDoScanObjectsByHandle", 
+        "SetAIRegionExtendsByHandle", 
+        "GetAIRegionIntervalByHandle", 
+        "GetAIRegionOnDecludeByHandle", 
+        "GetAIRegionOnProgressByHandle"
+      ], 
+      "score": 61, 
+      "name": "FUN_0070631c", 
+      "addr": "0070631c", 
+      "n_callers": 47
+    }, 
+    {
+      "n_callees": 5, 
+      "body_size": 203, 
+      "caller_sample": [
+        "FUN_0073a778", 
+        "FUN_0086f1c8", 
+        "FUN_0073a744", 
+        "SetGroupGameObjectsExecuteStateByHandle", 
+        "GameObjectFriendCollidedObjectsExecStateByHandle"
+      ], 
+      "score": 61, 
+      "name": "FUN_00863c3c", 
+      "addr": "00863c3c", 
+      "n_callers": 41
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 10, 
+      "caller_sample": [
+        "FUN_004256ac", 
+        "FUN_0042488c", 
+        "FUN_0042087c", 
+        "FUN_00769bc8", 
+        "FUN_004ed970"
+      ], 
+      "score": 60, 
+      "name": "FUN_00405664", 
+      "addr": "00405664", 
+      "n_callers": 58
+    }, 
+    {
+      "n_callees": 3, 
+      "body_size": 77, 
+      "caller_sample": [
+        "FUN_0055b0cc", 
+        "FUN_008a041c", 
+        "GUIMiniMapExcludePlayersAdd", 
+        "FUN_0089fca8", 
+        "FUN_0053becc"
+      ], 
+      "score": 60, 
+      "name": "FUN_0040c138", 
+      "addr": "0040c138", 
+      "n_callers": 41
+    }, 
+    {
+      "n_callees": 4, 
+      "body_size": 81, 
+      "caller_sample": [
+        "FUN_0053da24", 
+        "FUN_00476a1c", 
+        "FUN_004cf338", 
+        "FUN_008a47ac", 
+        "FUN_00458a40"
+      ], 
+      "score": 60, 
+      "name": "FUN_0042e490", 
+      "addr": "0042e490", 
+      "n_callers": 40
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 29, 
+      "caller_sample": [
+        "FUN_004a5d98", 
+        "FUN_0078ce5c", 
+        "FUN_0074b1a8", 
+        "FUN_00802b9c", 
+        "GetWallNearestPoint"
+      ], 
+      "score": 60, 
+      "name": "FUN_004a3910", 
+      "addr": "004a3910", 
+      "n_callers": 53
+    }, 
+    {
+      "n_callees": 5, 
+      "body_size": 283, 
+      "caller_sample": [
+        "FUN_007d0ce0", 
+        "FUN_007d0be4", 
+        "FUN_00615de0", 
+        "FUN_007bdcfc", 
+        "FUN_007cf914"
+      ], 
+      "score": 60, 
+      "name": "FUN_007cc45c", 
+      "addr": "007cc45c", 
+      "n_callers": 40
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 21, 
+      "caller_sample": [
+        "FUN_004f1a78", 
+        "FUN_0080b358", 
+        "GameObjectPFXScaleByHandle", 
+        "FUN_00590a1c", 
+        "SetGUIElementScale"
+      ], 
+      "score": 60, 
+      "name": "FUN_00890d34", 
+      "addr": "00890d34", 
+      "n_callers": 55
+    }, 
+    {
+      "n_callees": 3, 
+      "body_size": 46, 
+      "caller_sample": [
+        "FUN_0042ad34", 
+        "FUN_0044a37c", 
+        "FUN_0040f1c4", 
+        "FUN_0040de0c", 
+        "FUN_0040d240"
+      ], 
+      "score": 59, 
+      "name": "FUN_004054f0", 
+      "addr": "004054f0", 
+      "n_callers": 48
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 8, 
+      "caller_sample": [
+        "FUN_004296d4", 
+        "FUN_00556650", 
+        "FUN_006cdc90", 
+        "GetMapMostFrequentTile", 
+        "FUN_0040ca40"
+      ], 
+      "score": 59, 
+      "name": "FUN_00406b74", 
+      "addr": "00406b74", 
+      "n_callers": 57
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 133, 
+      "caller_sample": [
+        "FUN_004cdbdc", 
+        "FUN_004cb614", 
+        "FUN_00569a74", 
+        "FUN_007cc340", 
+        "FUN_007a8fdc"
+      ], 
+      "score": 59, 
+      "name": "FUN_004a3418", 
+      "addr": "004a3418", 
+      "n_callers": 39
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 72, 
+      "caller_sample": [
+        "FUN_00597658", 
+        "FUN_00703d54", 
+        "FUN_00501420", 
+        "FUN_004fc528", 
+        "FUN_00505458"
+      ], 
+      "score": 59, 
+      "name": "FUN_004a95b4", 
+      "addr": "004a95b4", 
+      "n_callers": 41
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 40, 
+      "caller_sample": [
+        "FreeToPoolGameObjectTimeoutHandle", 
+        "SetGameObjectVisualPropertiesByHandle", 
+        "GameObjectPCBAddPOByHandle", 
+        "GameObjectDestroyTLFAnimationBehaviour", 
+        "GetGameObjectCountInTLFAnimationBehaviour"
+      ], 
+      "score": 59, 
+      "name": "FUN_004cc3e4", 
+      "addr": "004cc3e4", 
+      "n_callers": 49
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 77, 
+      "caller_sample": [
+        "FUN_0078b8a8", 
+        "FUN_0078c694", 
+        "FUN_007a6e28", 
+        "FUN_007cc928", 
+        "FUN_007b7d4c"
+      ], 
+      "score": 59, 
+      "name": "FUN_0050fd4c", 
+      "addr": "0050fd4c", 
+      "n_callers": 40
+    }, 
+    {
+      "n_callees": 3, 
+      "body_size": 125, 
+      "caller_sample": [
+        "FUN_0052988c", 
+        "FUN_0052b254", 
+        "FUN_0052d32c", 
+        "FUN_00529b7c", 
+        "FUN_0052d084"
+      ], 
+      "score": 59, 
+      "name": "FUN_0052260c", 
+      "addr": "0052260c", 
+      "n_callers": 39
+    }, 
+    {
+      "n_callees": 3, 
+      "body_size": 106, 
+      "caller_sample": [
+        "FUN_005b484c", 
+        "FUN_007328e4", 
+        "FUN_00733d50", 
+        "FUN_00733124", 
+        "FUN_00732d8c"
+      ], 
+      "score": 59, 
+      "name": "FUN_005b4620", 
+      "addr": "005b4620", 
+      "n_callers": 39
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 58, 
+      "caller_sample": [
+        "ParserGetKeyName", 
+        "ParserClearByHandle", 
+        "ParserFreeByHandle", 
+        "ParserSaveToFileByHandle", 
+        "LanPublicServerClientsToParser"
+      ], 
+      "score": 59, 
+      "name": "FUN_0070643c", 
+      "addr": "0070643c", 
+      "n_callers": 45
+    }, 
+    {
+      "n_callees": 3, 
+      "body_size": 46, 
+      "caller_sample": [
+        "FUN_0076dacc", 
+        "FUN_00770160", 
+        "FUN_0076d1d0", 
+        "FUN_00770ed4", 
+        "FUN_0076d624"
+      ], 
+      "score": 59, 
+      "name": "FUN_0076c95c", 
+      "addr": "0076c95c", 
+      "n_callers": 48
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 70, 
+      "caller_sample": [
+        "FUN_00886cf0", 
+        "FUN_004ef554", 
+        "FUN_00583144", 
+        "FUN_006d26b0", 
+        "FUN_006cb7f0"
+      ], 
+      "score": 59, 
+      "name": "FUN_0088fb78", 
+      "addr": "0088fb78", 
+      "n_callers": 42
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 19, 
+      "caller_sample": [
+        "FUN_005af184", 
+        "FUN_008610e0", 
+        "FUN_005f0da0", 
+        "FUN_0057a5a4", 
+        "FUN_007128a4"
+      ], 
+      "score": 58, 
+      "name": "FUN_0040ddf8", 
+      "addr": "0040ddf8", 
+      "n_callers": 54
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 7, 
+      "caller_sample": [
+        "FUN_005ec650", 
+        "FUN_008b1e1c", 
+        "FUN_00773848", 
+        "FUN_008b3478", 
+        "FUN_00531cd0"
+      ], 
+      "score": 58, 
+      "name": "FUN_0043a1f4", 
+      "addr": "0043a1f4", 
+      "n_callers": 57
+    }, 
+    {
+      "n_callees": 5, 
+      "body_size": 107, 
+      "caller_sample": [
+        "FUN_008023a4", 
+        "FUN_00755f30", 
+        "FUN_005f7d24", 
+        "FUN_00803624", 
+        "FUN_005f7cf4"
+      ], 
+      "score": 58, 
+      "name": "FUN_004ef2c0", 
+      "addr": "004ef2c0", 
+      "n_callers": 38
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 16, 
+      "caller_sample": [
+        "FUN_007c57c4", 
+        "FUN_007ca8d8", 
+        "FUN_007ca724", 
+        "GetGameObjectDefScalePropsByHandle", 
+        "FUN_007c65a4"
+      ], 
+      "score": 58, 
+      "name": "FUN_00846754", 
+      "addr": "00846754", 
+      "n_callers": 54
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 14, 
+      "caller_sample": [
+        "FUN_006cd6bc", 
+        "SetGUIListBoxItemWideValue", 
+        "WideStringLoadToStringCoded", 
+        "ParserGetWideValueByIndexByHandle", 
+        "FUN_00802b9c"
+      ], 
+      "score": 57, 
+      "name": "FUN_004a6e54", 
+      "addr": "004a6e54", 
+      "n_callers": 54
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 78, 
+      "caller_sample": [
+        "FUN_00819e58", 
+        "FUN_0082f5cc", 
+        "FUN_00855dc4", 
+        "FUN_00501420", 
+        "FUN_004ed0d8"
+      ], 
+      "score": 57, 
+      "name": "FUN_004c06c0", 
+      "addr": "004c06c0", 
+      "n_callers": 38
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 33, 
+      "caller_sample": [
+        "FUN_006eceb8", 
+        "FUN_00625188", 
+        "ArrayAffineVectorClear", 
+        "FUN_00764ac8", 
+        "FUN_004f90a8"
+      ], 
+      "score": 56, 
+      "name": "FUN_004a96c4", 
+      "addr": "004a96c4", 
+      "n_callers": 48
+    }, 
+    {
+      "n_callees": 4, 
+      "body_size": 139, 
+      "caller_sample": [
+        "FUN_004ca410", 
+        "FUN_004cdbdc", 
+        "FUN_004ca154", 
+        "FUN_0081f1f8", 
+        "FUN_007fe088"
+      ], 
+      "score": 56, 
+      "name": "FUN_004ca154", 
+      "addr": "004ca154", 
+      "n_callers": 36
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 47, 
+      "caller_sample": [
+        "FUN_004ca444", 
+        "FUN_004f1a78", 
+        "FUN_0084f4f8", 
+        "FUN_007cf588", 
+        "FUN_007e6c28"
+      ], 
+      "score": 56, 
+      "name": "FUN_00890cd0", 
+      "addr": "00890cd0", 
+      "n_callers": 45
+    }, 
+    {
+      "n_callees": 7, 
+      "body_size": 267, 
+      "caller_sample": [
+        "FUN_00733fb0", 
+        "FUN_007c2fbc", 
+        "FUN_005b7be0", 
+        "FUN_00733124", 
+        "FUN_007c29ac"
+      ], 
+      "score": 56, 
+      "name": "FUN_008ce250", 
+      "addr": "008ce250", 
+      "n_callers": 36
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 44, 
+      "caller_sample": [
+        "FUN_004aec14", 
+        "FUN_0044a37c", 
+        "FUN_004b004c", 
+        "SteamwrapGetAchievementDisplayAttribute", 
+        "FUN_004b016c"
+      ], 
+      "score": 55, 
+      "name": "FUN_004055f8", 
+      "addr": "004055f8", 
+      "n_callers": 44
+    }, 
+    {
+      "n_callees": 3, 
+      "body_size": 107, 
+      "caller_sample": [
+        "FUN_00618b24", 
+        "FUN_004e9b14", 
+        "FUN_004c4490", 
+        "FUN_006c92a0", 
+        "FUN_007f0e10"
+      ], 
+      "score": 55, 
+      "name": "FUN_0042a020", 
+      "addr": "0042a020", 
+      "n_callers": 35
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 21, 
+      "caller_sample": [
+        "FUN_0082cf18", 
+        "VectorDot", 
+        "FUN_0078b8a8", 
+        "FUN_0085c8d4", 
+        "FUN_0079b0a0"
+      ], 
+      "score": 55, 
+      "name": "FUN_004a29d0", 
+      "addr": "004a29d0", 
+      "n_callers": 50
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 16, 
+      "caller_sample": [
+        "FUN_0082cf18", 
+        "FUN_00878740", 
+        "GetPointDecalDistance", 
+        "FUN_0087a4d4", 
+        "FUN_007d0910"
+      ], 
+      "score": 55, 
+      "name": "FUN_004a64e4", 
+      "addr": "004a64e4", 
+      "n_callers": 51
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 25, 
+      "caller_sample": [
+        "FUN_00792458", 
+        "FUN_004f33e0", 
+        "FUN_007cc6b8", 
+        "GetMapAverageAngle", 
+        "FUN_0059b13c"
+      ], 
+      "score": 55, 
+      "name": "FUN_004a67b8", 
+      "addr": "004a67b8", 
+      "n_callers": 49
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 39, 
+      "caller_sample": [
+        "FUN_00809ef8", 
+        "CreatePoolGameObjectHandle", 
+        "FUN_00598d7c", 
+        "FUN_007e9fb0", 
+        "FUN_005989a8"
+      ], 
+      "score": 55, 
+      "name": "FUN_00890d00", 
+      "addr": "00890d00", 
+      "n_callers": 46
+    }, 
+    {
+      "n_callees": 5, 
+      "body_size": 113, 
+      "caller_sample": [
+        "GetAvailableResolutionsToActiveParser", 
+        "FUN_008614c8", 
+        "FUN_00769284", 
+        "FUN_00843e64", 
+        "FUN_0054685c"
+      ], 
+      "score": 55, 
+      "name": "FUN_00896e90", 
+      "addr": "00896e90", 
+      "n_callers": 35
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 80, 
+      "caller_sample": [
+        "FUN_0089c950", 
+        "FUN_008c5900", 
+        "FUN_00847e88", 
+        "FUN_004b004c", 
+        "GUIMiniMapIncludePlayersAdd"
+      ], 
+      "score": 54, 
+      "name": "FUN_0040bd3c", 
+      "addr": "0040bd3c", 
+      "n_callers": 34
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 32, 
+      "caller_sample": [
+        "FUN_005f2c64", 
+        "FUN_00591534", 
+        "FUN_00509834", 
+        "FUN_007b39f0", 
+        "FUN_007d6968"
+      ], 
+      "score": 54, 
+      "name": "FUN_004a35d4", 
+      "addr": "004a35d4", 
+      "n_callers": 46
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 15, 
+      "caller_sample": [
+        "FUN_008242a8", 
+        "FUN_0081fa54", 
+        "FUN_004cb614", 
+        "FUN_007cae88", 
+        "FUN_00824a18"
+      ], 
+      "score": 54, 
+      "name": "FUN_004ca480", 
+      "addr": "004ca480", 
+      "n_callers": 51
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 58, 
+      "caller_sample": [
+        "LibActorShaderLODListClearByHandle", 
+        "GetLibActorMeshPoolDataByHandle", 
+        "SetLibActorImpDataByHndByInd", 
+        "GetLibActorLODActorCollectionDistanceMaxByHandleByIndex", 
+        "GetLibActorLODActorCollectionCountLODByHandleByIndex"
+      ], 
+      "score": 54, 
+      "name": "FUN_007063f4", 
+      "addr": "007063f4", 
+      "n_callers": 40
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 88, 
+      "caller_sample": [
+        "FUN_004ef554", 
+        "FUN_00886cf0", 
+        "FUN_0055385c", 
+        "FUN_00777fe0", 
+        "FUN_006cb7f0"
+      ], 
+      "score": 54, 
+      "name": "FUN_0088f148", 
+      "addr": "0088f148", 
+      "n_callers": 34
+    }, 
+    {
+      "n_callees": 4, 
+      "body_size": 90, 
+      "caller_sample": [
+        "FUN_008a58e8", 
+        "FUN_0046dc50", 
+        "FUN_00476a1c", 
+        "FUN_0048b5bc", 
+        "FUN_004f722c"
+      ], 
+      "score": 53, 
+      "name": "FUN_00410e10", 
+      "addr": "00410e10", 
+      "n_callers": 33
+    }, 
+    {
+      "n_callees": 3, 
+      "body_size": 58, 
+      "caller_sample": [
+        "FUN_00429520", 
+        "FUN_0040bc1c", 
+        "FUN_005ab07c", 
+        "FUN_005ab7cc", 
+        "FUN_00440118"
+      ], 
+      "score": 53, 
+      "name": "FUN_00410e90", 
+      "addr": "00410e90", 
+      "n_callers": 39
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 14, 
+      "caller_sample": [
+        "FUN_00707ddc", 
+        "FUN_0042ed20", 
+        "FUN_00557e9c", 
+        "FUN_0047aef4", 
+        "FUN_006056d8"
+      ], 
+      "score": 53, 
+      "name": "FUN_00412b18", 
+      "addr": "00412b18", 
+      "n_callers": 50
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 38, 
+      "caller_sample": [
+        "FUN_00534c80", 
+        "FUN_00531f34", 
+        "FUN_005325e4", 
+        "FUN_00533830", 
+        "FUN_00534bd8"
+      ], 
+      "score": 53, 
+      "name": "FUN_0052f560", 
+      "addr": "0052f560", 
+      "n_callers": 44
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 56, 
+      "caller_sample": [
+        "FUN_00716634", 
+        "FUN_00823a60", 
+        "FUN_00869330", 
+        "FUN_008242a8", 
+        "FUN_00825714"
+      ], 
+      "score": 53, 
+      "name": "FUN_0089e0f0", 
+      "addr": "0089e0f0", 
+      "n_callers": 39
+    }, 
+    {
+      "n_callees": 4, 
+      "body_size": 77, 
+      "caller_sample": [
+        "FUN_005ef60c", 
+        "FUN_004f2bf4", 
+        "FUN_007da868", 
+        "FUN_004f2e68", 
+        "FUN_008858c0"
+      ], 
+      "score": 52, 
+      "name": "FUN_00402ecc", 
+      "addr": "00402ecc", 
+      "n_callers": 33
+    }, 
+    {
+      "n_callees": 5, 
+      "body_size": 104, 
+      "caller_sample": [
+        "FUN_0047e67c", 
+        "FUN_004c25fc", 
+        "FUN_00714660", 
+        "LoadMapSnapShotToMaterial", 
+        "FUN_0047ed20"
+      ], 
+      "score": 52, 
+      "name": "FUN_00437030", 
+      "addr": "00437030", 
+      "n_callers": 32
+    }, 
+    {
+      "n_callees": 3, 
+      "body_size": 47, 
+      "caller_sample": [
+        "FUN_0046ae2c", 
+        "FUN_0089edc4", 
+        "FUN_005e5b54", 
+        "FUN_008e79a8", 
+        "FUN_00468844"
+      ], 
+      "score": 52, 
+      "name": "FUN_0048bb34", 
+      "addr": "0048bb34", 
+      "n_callers": 41
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 88, 
+      "caller_sample": [
+        "FUN_00886cf0", 
+        "FUN_00583144", 
+        "FUN_005d1fa4", 
+        "FUN_0058b4a8", 
+        "FUN_00875028"
+      ], 
+      "score": 52, 
+      "name": "FUN_0088efe8", 
+      "addr": "0088efe8", 
+      "n_callers": 32
+    }, 
+    {
+      "n_callees": 3, 
+      "body_size": 62, 
+      "caller_sample": [
+        "FUN_007375ec", 
+        "FUN_00897cc8", 
+        "LanGetServerInfoToParser", 
+        "FUN_005e1ce0", 
+        "FUN_00897b0c"
+      ], 
+      "score": 52, 
+      "name": "FUN_00895878", 
+      "addr": "00895878", 
+      "n_callers": 37
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 11, 
+      "caller_sample": [
+        "FUN_0053df88", 
+        "FUN_008e2bd8", 
+        "FUN_008dea40", 
+        "FUN_008e4e50", 
+        "FUN_008df08c"
+      ], 
+      "score": 51, 
+      "name": "FUN_00405d74", 
+      "addr": "00405d74", 
+      "n_callers": 49
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 68, 
+      "caller_sample": [
+        "FUN_007cf588", 
+        "FUN_00588638", 
+        "FUN_005d41a4", 
+        "FUN_0087a938", 
+        "FUN_006d1854"
+      ], 
+      "score": 51, 
+      "name": "FUN_004a2db0", 
+      "addr": "004a2db0", 
+      "n_callers": 34
+    }, 
+    {
+      "n_callees": 3, 
+      "body_size": 58, 
+      "caller_sample": [
+        "FUN_00819e58", 
+        "FUN_008753b8", 
+        "FUN_0081a85c", 
+        "FUN_00501420", 
+        "FUN_007827e4"
+      ], 
+      "score": 51, 
+      "name": "FUN_004c05a4", 
+      "addr": "004c05a4", 
+      "n_callers": 37
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 67, 
+      "caller_sample": [
+        "FUN_0041d084", 
+        "FUN_0042185c", 
+        "FUN_00420064", 
+        "FUN_0041ed94", 
+        "FUN_0041bd30"
+      ], 
+      "score": 50, 
+      "name": "FUN_00419f2c", 
+      "addr": "00419f2c", 
+      "n_callers": 34
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 250, 
+      "caller_sample": [
+        "FUN_004cadb4", 
+        "FUN_004a3b00", 
+        "FUN_004ca4d8", 
+        "FUN_004cdbdc", 
+        "FUN_007cf588"
+      ], 
+      "score": 50, 
+      "name": "FUN_004a4814", 
+      "addr": "004a4814", 
+      "n_callers": 30
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 16, 
+      "caller_sample": [
+        "FUN_00792458", 
+        "FUN_007d8a14", 
+        "FUN_00510bbc", 
+        "FUN_007cc6b8", 
+        "FUN_008328c0"
+      ], 
+      "score": 50, 
+      "name": "FUN_004a6520", 
+      "addr": "004a6520", 
+      "n_callers": 46
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 33, 
+      "caller_sample": [
+        "FUN_0052988c", 
+        "FUN_0052b254", 
+        "FUN_0052d32c", 
+        "FUN_00529b7c", 
+        "FUN_0052d084"
+      ], 
+      "score": 50, 
+      "name": "FUN_005290bc", 
+      "addr": "005290bc", 
+      "n_callers": 42
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 28, 
+      "caller_sample": [
+        "FUN_00531f34", 
+        "FUN_005325e4", 
+        "FUN_005304f8", 
+        "FUN_00533830", 
+        "FUN_00534bd8"
+      ], 
+      "score": 50, 
+      "name": "FUN_0052f5a8", 
+      "addr": "0052f5a8", 
+      "n_callers": 43
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 13, 
+      "caller_sample": [
+        "GetGameObjectAnimationCycleCountFrameByHandle", 
+        "FUN_007ce7f4", 
+        "FUN_007d0ce0", 
+        "SetGameObjectOrignIntervalByHandle", 
+        "SetGameObjectMyInterval"
+      ], 
+      "score": 50, 
+      "name": "FUN_007c76a8", 
+      "addr": "007c76a8", 
+      "n_callers": 47
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 83, 
+      "caller_sample": [
+        "FUN_0084b10c", 
+        "FUN_007d6968", 
+        "FUN_007e0d8c", 
+        "FUN_0084a930", 
+        "FUN_007b5d74"
+      ], 
+      "score": 50, 
+      "name": "FUN_007d9374", 
+      "addr": "007d9374", 
+      "n_callers": 30
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 53, 
+      "caller_sample": [
+        "FUN_00727504", 
+        "FUN_0081197c", 
+        "FUN_0082fc74", 
+        "GetMapAverageHeightInRect", 
+        "FUN_0082f8d0"
+      ], 
+      "score": 50, 
+      "name": "FUN_0082edcc", 
+      "addr": "0082edcc", 
+      "n_callers": 37
+    }, 
+    {
+      "n_callees": 3, 
+      "body_size": 77, 
+      "caller_sample": [
+        "FUN_005617ec", 
+        "FUN_0050cf2c", 
+        "FUN_0058ffd8", 
+        "FUN_00896550", 
+        "FUN_004cf7ec"
+      ], 
+      "score": 50, 
+      "name": "FUN_00895f10", 
+      "addr": "00895f10", 
+      "n_callers": 31
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 22, 
+      "caller_sample": [
+        "FUN_005a4270", 
+        "FUN_00591c3c", 
+        "FUN_0067e180", 
+        "FUN_00551358", 
+        "FUN_0041091c"
+      ], 
+      "score": 49, 
+      "name": "FUN_0040c9b4", 
+      "addr": "0040c9b4", 
+      "n_callers": 44
+    }, 
+    {
+      "n_callees": 8, 
+      "body_size": 899, 
+      "caller_sample": [
+        "FUN_0041f674", 
+        "FUN_0041a80c", 
+        "FUN_005323e8", 
+        "FUN_00531938", 
+        "FUN_005329c4"
+      ], 
+      "score": 49, 
+      "name": "FUN_0041a80c", 
+      "addr": "0041a80c", 
+      "n_callers": 29
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 73, 
+      "caller_sample": [
+        "FUN_0042af94", 
+        "FUN_004e9b14", 
+        "FUN_006c92a0", 
+        "FUN_007f0e10", 
+        "FUN_0042b460"
+      ], 
+      "score": 49, 
+      "name": "FUN_004294d4", 
+      "addr": "004294d4", 
+      "n_callers": 31
+    }, 
+    {
+      "n_callees": 3, 
+      "body_size": 60, 
+      "caller_sample": [
+        "GetGRHandleByPlayerHandleByIndex", 
+        "GetGRHandleByIndex", 
+        "GetPlayerGrHandle", 
+        "GetGroupSTOHandleByHandle", 
+        "GetGroupEnemyGroupDataHandleByHandle"
+      ], 
+      "score": 49, 
+      "name": "FUN_007b03c0", 
+      "addr": "007b03c0", 
+      "n_callers": 34
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 88, 
+      "caller_sample": [
+        "FUN_00583144", 
+        "FUN_008575d4", 
+        "FUN_007926d0", 
+        "FUN_0058b4a8", 
+        "FUN_00875028"
+      ], 
+      "score": 49, 
+      "name": "FUN_0088ef90", 
+      "addr": "0088ef90", 
+      "n_callers": 29
+    }, 
+    {
+      "n_callees": 3, 
+      "body_size": 77, 
+      "caller_sample": [
+        "FUN_005617ec", 
+        "FUN_0050cf2c", 
+        "FUN_004cf7ec", 
+        "FUN_00573038", 
+        "FUN_0058dec4"
+      ], 
+      "score": 49, 
+      "name": "FUN_00895dfc", 
+      "addr": "00895dfc", 
+      "n_callers": 30
+    }, 
+    {
+      "n_callees": 3, 
+      "body_size": 77, 
+      "caller_sample": [
+        "FUN_004f1a78", 
+        "FUN_005617ec", 
+        "FUN_0050cf2c", 
+        "FUN_00573038", 
+        "FUN_0058b88c"
+      ], 
+      "score": 49, 
+      "name": "FUN_00895e58", 
+      "addr": "00895e58", 
+      "n_callers": 30
+    }, 
+    {
+      "n_callees": 5, 
+      "body_size": 113, 
+      "caller_sample": [
+        "FUN_00897cc8", 
+        "GetAvailableResolutionsToActiveParser", 
+        "FUN_0054685c", 
+        "FUN_0088388c", 
+        "FUN_007f01bc"
+      ], 
+      "score": 49, 
+      "name": "FUN_008970b0", 
+      "addr": "008970b0", 
+      "n_callers": 29
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 129, 
+      "caller_sample": [
+        "FUN_008e3a88", 
+        "FUN_008d1efc", 
+        "FUN_00407940", 
+        "FUN_008e2bd8", 
+        "FUN_008d6858"
+      ], 
+      "score": 48, 
+      "name": "FUN_00405ea0", 
+      "addr": "00405ea0", 
+      "n_callers": 28
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 114, 
+      "caller_sample": [
+        "FUN_006059f8", 
+        "FUN_005ea29c", 
+        "FUN_0061ed34", 
+        "FUN_0042d538", 
+        "FUN_0042c314"
+      ], 
+      "score": 48, 
+      "name": "FUN_0042c238", 
+      "addr": "0042c238", 
+      "n_callers": 28
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 17, 
+      "caller_sample": [
+        "FUN_00823584", 
+        "FUN_00591534", 
+        "FUN_00890c98", 
+        "FUN_00890d28", 
+        "FUN_0082a748"
+      ], 
+      "score": 48, 
+      "name": "FUN_004a21a0", 
+      "addr": "004a21a0", 
+      "n_callers": 44
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 30, 
+      "caller_sample": [
+        "FUN_00553138", 
+        "FUN_0071e930", 
+        "FUN_004a9ea0", 
+        "FUN_004f75bc", 
+        "FUN_00808580"
+      ], 
+      "score": 48, 
+      "name": "FUN_004a9d98", 
+      "addr": "004a9d98", 
+      "n_callers": 41
+    }, 
+    {
+      "n_callees": 3, 
+      "body_size": 66, 
+      "caller_sample": [
+        "CreatePlayer", 
+        "SetGameObjectVisualPropertiesByHandle", 
+        "FUN_007c5958", 
+        "GetCountMeshesOfObjectByIndex", 
+        "SetPlayerRaceNameByHandle"
+      ], 
+      "score": 48, 
+      "name": "FUN_00572df0", 
+      "addr": "00572df0", 
+      "n_callers": 32
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 13, 
+      "caller_sample": [
+        "FUN_008474b8", 
+        "FUN_00816258", 
+        "FUN_0079fd94", 
+        "FUN_00510464", 
+        "FUN_007a66d0"
+      ], 
+      "score": 47, 
+      "name": "FUN_00403404", 
+      "addr": "00403404", 
+      "n_callers": 44
+    }, 
+    {
+      "n_callees": 5, 
+      "body_size": 108, 
+      "caller_sample": [
+        "FUN_00423a14", 
+        "FUN_005ab35c", 
+        "FUN_005aaef4", 
+        "FUN_005aad90", 
+        "FUN_0042de98"
+      ], 
+      "score": 47, 
+      "name": "FUN_00410ecc", 
+      "addr": "00410ecc", 
+      "n_callers": 27
+    }, 
+    {
+      "n_callees": 8, 
+      "body_size": 173, 
+      "caller_sample": [
+        "FUN_00618b24", 
+        "FUN_004c4490", 
+        "FUN_006c92a0", 
+        "FUN_008d492c", 
+        "FUN_008d4d60"
+      ], 
+      "score": 47, 
+      "name": "FUN_0042ad70", 
+      "addr": "0042ad70", 
+      "n_callers": 27
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 28, 
+      "caller_sample": [
+        "FUN_0052b254", 
+        "FUN_005304f8", 
+        "FUN_00529b7c", 
+        "FUN_00539e40", 
+        "FUN_0052a19c"
+      ], 
+      "score": 47, 
+      "name": "FUN_0051f270", 
+      "addr": "0051f270", 
+      "n_callers": 40
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 33, 
+      "caller_sample": [
+        "FUN_0041d16c", 
+        "FUN_008dd488", 
+        "FUN_008e31a8", 
+        "FUN_008d6858", 
+        "FUN_008dcaf8"
+      ], 
+      "score": 46, 
+      "name": "FUN_00405b60", 
+      "addr": "00405b60", 
+      "n_callers": 38
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 21, 
+      "caller_sample": [
+        "FUN_00460094", 
+        "FUN_0046f04c", 
+        "FUN_0042d204", 
+        "FUN_00412be4", 
+        "FUN_006068ec"
+      ], 
+      "score": 46, 
+      "name": "FUN_0040761c", 
+      "addr": "0040761c", 
+      "n_callers": 41
+    }, 
+    {
+      "n_callees": 5, 
+      "body_size": 122, 
+      "caller_sample": [
+        "FUN_0041e1a0", 
+        "FUN_0041e97c", 
+        "FUN_0041eb9c", 
+        "FUN_00419aec", 
+        "FUN_0041e11c"
+      ], 
+      "score": 46, 
+      "name": "FUN_00419a70", 
+      "addr": "00419a70", 
+      "n_callers": 26
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 60, 
+      "caller_sample": [
+        "FUN_0052c29c", 
+        "FUN_00534450", 
+        "FUN_005323e8", 
+        "FUN_00531938", 
+        "FUN_005329c4"
+      ], 
+      "score": 46, 
+      "name": "FUN_0041dfd0", 
+      "addr": "0041dfd0", 
+      "n_callers": 31
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 31, 
+      "caller_sample": [
+        "FUN_008469d8", 
+        "FUN_00556038", 
+        "FUN_00846c40", 
+        "FUN_005567f4", 
+        "FUN_004a1340"
+      ], 
+      "score": 46, 
+      "name": "FUN_00427c64", 
+      "addr": "00427c64", 
+      "n_callers": 39
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 24, 
+      "caller_sample": [
+        "FUN_005ec4a4", 
+        "FUN_008b0c14", 
+        "FUN_00473cd0", 
+        "FUN_0048b594", 
+        "FUN_005ebdbc"
+      ], 
+      "score": 46, 
+      "name": "FUN_0048b538", 
+      "addr": "0048b538", 
+      "n_callers": 40
+    }, 
+    {
+      "n_callees": 11, 
+      "body_size": 1175, 
+      "caller_sample": [
+        "FUN_007b65fc", 
+        "FUN_007b4788", 
+        "FUN_0078ac34", 
+        "FUN_007beb14", 
+        "FUN_00789cdc"
+      ], 
+      "score": 46, 
+      "name": "FUN_007b3c28", 
+      "addr": "007b3c28", 
+      "n_callers": 26
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 16, 
+      "caller_sample": [
+        "FUN_00886cf0", 
+        "FUN_006d26b0", 
+        "FUN_006cba98", 
+        "FUN_008575d4", 
+        "FUN_005d1fa4"
+      ], 
+      "score": 46, 
+      "name": "FUN_0088f0e0", 
+      "addr": "0088f0e0", 
+      "n_callers": 42
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 31, 
+      "caller_sample": [
+        "FUN_008031c8", 
+        "FUN_004c4228", 
+        "FUN_004c439c", 
+        "FUN_005410d0", 
+        "FUN_0048a428"
+      ], 
+      "score": 45, 
+      "name": "FUN_00424eec", 
+      "addr": "00424eec", 
+      "n_callers": 38
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 73, 
+      "caller_sample": [
+        "FUN_0061ed34", 
+        "FUN_0042c12c", 
+        "FUN_0042d538", 
+        "FUN_0042c314", 
+        "FUN_006ccd98"
+      ], 
+      "score": 45, 
+      "name": "FUN_0042b928", 
+      "addr": "0042b928", 
+      "n_callers": 27
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 41, 
+      "caller_sample": [
+        "FUN_007db7a8", 
+        "FUN_0071ef40", 
+        "FUN_00720054", 
+        "FUN_0071e438", 
+        "FUN_00725a68"
+      ], 
+      "score": 45, 
+      "name": "FUN_00439fec", 
+      "addr": "00439fec", 
+      "n_callers": 35
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 17, 
+      "caller_sample": [
+        "FUN_0073f45c", 
+        "GetCastlePlayerOuterBarbakanHandle", 
+        "FUN_00726488", 
+        "FUN_0073fd54", 
+        "FUN_005f3230"
+      ], 
+      "score": 45, 
+      "name": "FUN_004a215c", 
+      "addr": "004a215c", 
+      "n_callers": 41
+    }, 
+    {
+      "n_callees": 3, 
+      "body_size": 44, 
+      "caller_sample": [
+        "FUN_0052988c", 
+        "FUN_0052d32c", 
+        "FUN_00529b7c", 
+        "FUN_0052d084", 
+        "FUN_0052a19c"
+      ], 
+      "score": 45, 
+      "name": "FUN_0051b584", 
+      "addr": "0051b584", 
+      "n_callers": 34
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 26, 
+      "caller_sample": [
+        "FUN_0052b254", 
+        "FUN_00531f34", 
+        "FUN_005325e4", 
+        "FUN_00529b7c", 
+        "FUN_0052d084"
+      ], 
+      "score": 45, 
+      "name": "FUN_0051f21c", 
+      "addr": "0051f21c", 
+      "n_callers": 39
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 26, 
+      "caller_sample": [
+        "FUN_0052988c", 
+        "FUN_0052b254", 
+        "FUN_0051f98c", 
+        "FUN_00529b7c", 
+        "FUN_0052a19c"
+      ], 
+      "score": 45, 
+      "name": "FUN_0051f254", 
+      "addr": "0051f254", 
+      "n_callers": 39
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 117, 
+      "caller_sample": [
+        "FUN_0073c330", 
+        "EditorBrushIndexOfTargetObject", 
+        "EditorBrushGetShowGroupTransform", 
+        "EditorBrushSetMode", 
+        "EditorBrushGetVisible"
+      ], 
+      "score": 45, 
+      "name": "FUN_0073e6c4", 
+      "addr": "0073e6c4", 
+      "n_callers": 25
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 49, 
+      "caller_sample": [
+        "FUN_0079af74", 
+        "FUN_0079be00", 
+        "DeleteUserStretchGroupByGroupHandle", 
+        "FUN_007a11b8", 
+        "FUN_0079bdc0"
+      ], 
+      "score": 45, 
+      "name": "FUN_0079af38", 
+      "addr": "0079af38", 
+      "n_callers": 33
+    }, 
+    {
+      "n_callees": 3, 
+      "body_size": 177, 
+      "caller_sample": [
+        "FUN_00420598", 
+        "FUN_0041de58", 
+        "FUN_0041ca6c", 
+        "FUN_0041d0e8", 
+        "FUN_0041fd48"
+      ], 
+      "score": 44, 
+      "name": "FUN_004207c4", 
+      "addr": "004207c4", 
+      "n_callers": 24
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 17, 
+      "caller_sample": [
+        "FUN_0050e24c", 
+        "FUN_0050ec38", 
+        "FUN_005f2c64", 
+        "FUN_0082af2c", 
+        "FUN_0082b1f0"
+      ], 
+      "score": 44, 
+      "name": "FUN_004a21b4", 
+      "addr": "004a21b4", 
+      "n_callers": 40
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 69, 
+      "caller_sample": [
+        "FUN_004d1ed8", 
+        "FUN_00716420", 
+        "FUN_004cb614", 
+        "FUN_0056dec4", 
+        "FUN_004ce6a4"
+      ], 
+      "score": 44, 
+      "name": "FUN_004a257c", 
+      "addr": "004a257c", 
+      "n_callers": 27
+    }, 
+    {
+      "n_callees": 4, 
+      "body_size": 121, 
+      "caller_sample": [
+        "FUN_0073e82c", 
+        "FUN_00876e48", 
+        "FUN_007a8388", 
+        "FUN_007adc74", 
+        "FUN_0057588c"
+      ], 
+      "score": 44, 
+      "name": "FUN_004a6410", 
+      "addr": "004a6410", 
+      "n_callers": 24
+    }, 
+    {
+      "n_callees": 3, 
+      "body_size": 67, 
+      "caller_sample": [
+        "FUN_004f4410", 
+        "FUN_0082aab4", 
+        "FUN_007e49bc", 
+        "FUN_0071d2fc", 
+        "FUN_004f7a74"
+      ], 
+      "score": 44, 
+      "name": "FUN_004a9b84", 
+      "addr": "004a9b84", 
+      "n_callers": 28
+    }, 
+    {
+      "n_callees": 3, 
+      "body_size": 89, 
+      "caller_sample": [
+        "FUN_008017a8", 
+        "FUN_00885498", 
+        "BehaviourCreateWithKey", 
+        "FUN_007fe304", 
+        "FUN_007fe3a8"
+      ], 
+      "score": 44, 
+      "name": "FUN_004c4c38", 
+      "addr": "004c4c38", 
+      "n_callers": 24
+    }, 
+    {
+      "n_callees": 13, 
+      "body_size": 734, 
+      "caller_sample": [
+        "FUN_0052b254", 
+        "FUN_0052b00c", 
+        "FUN_0052a3e4", 
+        "FUN_0052d32c", 
+        "FUN_00529b7c"
+      ], 
+      "score": 44, 
+      "name": "FUN_0052988c", 
+      "addr": "0052988c", 
+      "n_callers": 24
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 50, 
+      "caller_sample": [
+        "FUN_00531f34", 
+        "FUN_005325e4", 
+        "FUN_00533830", 
+        "FUN_00532b6c", 
+        "FUN_00532d38"
+      ], 
+      "score": 44, 
+      "name": "FUN_00530e14", 
+      "addr": "00530e14", 
+      "n_callers": 32
+    }, 
+    {
+      "n_callees": 5, 
+      "body_size": 122, 
+      "caller_sample": [
+        "FUN_005a91c4", 
+        "GetGUIElementFontTextFormatRect", 
+        "SetGUIFontCharWidth", 
+        "GetGUIWrappedWideTextFormatByFont", 
+        "SetGUIElementFontHeight"
+      ], 
+      "score": 44, 
+      "name": "FUN_005a4734", 
+      "addr": "005a4734", 
+      "n_callers": 24
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 84, 
+      "caller_sample": [
+        "FUN_005b3f58", 
+        "FUN_005b415c", 
+        "FUN_00734df0", 
+        "FUN_005b4060", 
+        "FUN_005b3fb0"
+      ], 
+      "score": 44, 
+      "name": "FUN_005b3e84", 
+      "addr": "005b3e84", 
+      "n_callers": 24
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 39, 
+      "caller_sample": [
+        "StateMachineReloadGlobal", 
+        "FUN_00618c64", 
+        "StateMachineLibraryFlush", 
+        "FUN_00705ca0", 
+        "FUN_008c46d4"
+      ], 
+      "score": 44, 
+      "name": "FUN_00863aa0", 
+      "addr": "00863aa0", 
+      "n_callers": 35
+    }, 
+    {
+      "n_callees": 5, 
+      "body_size": 108, 
+      "caller_sample": [
+        "FUN_006143a0", 
+        "FUN_0086c5e4", 
+        "ParserSetFloatValueByKeyByHandle", 
+        "FUN_00897600", 
+        "FUN_008846e0"
+      ], 
+      "score": 44, 
+      "name": "FUN_0089713c", 
+      "addr": "0089713c", 
+      "n_callers": 24
+    }, 
+    {
+      "n_callees": 11, 
+      "body_size": 190, 
+      "caller_sample": [
+        "FUN_00769188", 
+        "FUN_007375ec", 
+        "FUN_0074f95c", 
+        "FUN_00899efc", 
+        "FUN_005dd780"
+      ], 
+      "score": 44, 
+      "name": "FUN_00899dbc", 
+      "addr": "00899dbc", 
+      "n_callers": 24
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 17, 
+      "caller_sample": [
+        "FUN_008a4de0", 
+        "FUN_004256ac", 
+        "FUN_00434858", 
+        "FUN_004f1ef4", 
+        "GetObjectClassNameByHandle"
+      ], 
+      "score": 43, 
+      "name": "FUN_004044c4", 
+      "addr": "004044c4", 
+      "n_callers": 39
+    }, 
+    {
+      "n_callees": 5, 
+      "body_size": 112, 
+      "caller_sample": [
+        "FUN_00438908", 
+        "FUN_0043285c", 
+        "FUN_00432a4c", 
+        "FUN_00432b78", 
+        "FUN_00432c54"
+      ], 
+      "score": 43, 
+      "name": "FUN_00432d28", 
+      "addr": "00432d28", 
+      "n_callers": 23
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 8, 
+      "caller_sample": [
+        "FUN_005b53a8", 
+        "FUN_005b5f08", 
+        "LanPublicServerGetClientInfoToParserByIndex", 
+        "LanPublicServerGetClientStatesByIndex", 
+        "LanPublicServerGetClientTeamByClientID"
+      ], 
+      "score": 43, 
+      "name": "FUN_005b72c0", 
+      "addr": "005b72c0", 
+      "n_callers": 41
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 18, 
+      "caller_sample": [
+        "GetAIRegionCustomNameByIndex", 
+        "GetCurrentAIRegionName", 
+        "AIRegionFromParserStruct", 
+        "GetAIRegionGroupExists2", 
+        "GetAIRegionCountOfGroups"
+      ], 
+      "score": 43, 
+      "name": "FUN_00705de0", 
+      "addr": "00705de0", 
+      "n_callers": 39
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 7, 
+      "caller_sample": [
+        "GetPlayerStretchBrushGroupsCount", 
+        "FUN_0079af74", 
+        "FUN_0079f9fc", 
+        "GetUserStretchIntGameObjectHandleByIndex", 
+        "FUN_0079be00"
+      ], 
+      "score": 43, 
+      "name": "FUN_0079af6c", 
+      "addr": "0079af6c", 
+      "n_callers": 42
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 26, 
+      "caller_sample": [
+        "SetGroupGameObjectsBoolValueIndByHandle", 
+        "FUN_007b0e38", 
+        "SetGroupGameObjectsFloatValueByHandle", 
+        "SetGroupGameObjectsIntValueIndByHandle", 
+        "SetGroupCollisionDetectionByHandle"
+      ], 
+      "score": 43, 
+      "name": "FUN_007b1d58", 
+      "addr": "007b1d58", 
+      "n_callers": 37
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 80, 
+      "caller_sample": [
+        "FUN_007d3d98", 
+        "FUN_007c37b4", 
+        "FUN_007d243c", 
+        "FUN_007d1d34", 
+        "GameObjectMyExecuteState"
+      ], 
+      "score": 43, 
+      "name": "FUN_007ca310", 
+      "addr": "007ca310", 
+      "n_callers": 23
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 80, 
+      "caller_sample": [
+        "GameObjectDoProcessFriendsStateLogic1", 
+        "FUN_0078e954", 
+        "FUN_007d3d98", 
+        "FUN_007ca388", 
+        "FUN_0083deec"
+      ], 
+      "score": 43, 
+      "name": "FUN_007ca4f8", 
+      "addr": "007ca4f8", 
+      "n_callers": 23
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 74, 
+      "caller_sample": [
+        "FUN_0080e208", 
+        "FUN_00817c30", 
+        "FUN_00815ac4", 
+        "FUN_0080f710", 
+        "FUN_0080ec30"
+      ], 
+      "score": 43, 
+      "name": "FUN_0082ed00", 
+      "addr": "0082ed00", 
+      "n_callers": 25
+    }, 
+    {
+      "n_callees": 5, 
+      "body_size": 99, 
+      "caller_sample": [
+        "FUN_007375ec", 
+        "FUN_005e1ce0", 
+        "FUN_005e1240", 
+        "FUN_00898788", 
+        "FUN_005e0ccc"
+      ], 
+      "score": 43, 
+      "name": "FUN_00898270", 
+      "addr": "00898270", 
+      "n_callers": 23
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 21, 
+      "caller_sample": [
+        "FUN_005449b8", 
+        "FUN_008a7a68", 
+        "FUN_0045f404", 
+        "FUN_006152d8", 
+        "FUN_007744cc"
+      ], 
+      "score": 42, 
+      "name": "FUN_00425a7c", 
+      "addr": "00425a7c", 
+      "n_callers": 37
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 63, 
+      "caller_sample": [
+        "FUN_005572f0", 
+        "FUN_0071d2fc", 
+        "FUN_007acaf4", 
+        "FUN_007e580c", 
+        "FUN_007e52a4"
+      ], 
+      "score": 42, 
+      "name": "FUN_004a9c10", 
+      "addr": "004a9c10", 
+      "n_callers": 27
+    }, 
+    {
+      "n_callees": 5, 
+      "body_size": 105, 
+      "caller_sample": [
+        "FUN_005f4c34", 
+        "FUN_005062d8", 
+        "FUN_004f0db4", 
+        "FUN_004f0798", 
+        "FUN_004f0304"
+      ], 
+      "score": 42, 
+      "name": "FUN_004f0d48", 
+      "addr": "004f0d48", 
+      "n_callers": 22
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 18, 
+      "caller_sample": [
+        "FUN_007dc8e0", 
+        "FUN_0059b7cc", 
+        "FUN_0083068c", 
+        "FUN_0080ec30", 
+        "FUN_007dfe14"
+      ], 
+      "score": 42, 
+      "name": "FUN_0050fba0", 
+      "addr": "0050fba0", 
+      "n_callers": 38
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 39, 
+      "caller_sample": [
+        "FUN_007130a0", 
+        "FUN_0078fffc", 
+        "FUN_00714940", 
+        "GetPlayerControlModeByIndex", 
+        "SetPlayerProgressSectionMax"
+      ], 
+      "score": 42, 
+      "name": "FUN_0078f8e4", 
+      "addr": "0078f8e4", 
+      "n_callers": 33
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 9, 
+      "caller_sample": [
+        "GroupSetPositionTrackNodesByHandle", 
+        "ConnectTrackNodesByHandle", 
+        "SetTrackNodeNameByHandle", 
+        "SetTrackNodeBoundingDirectionByHandle", 
+        "SetTrackNodeDistFactorByHandle"
+      ], 
+      "score": 42, 
+      "name": "FUN_007e5fa8", 
+      "addr": "007e5fa8", 
+      "n_callers": 40
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 30, 
+      "caller_sample": [
+        "SetGUIElementVisibleProperties", 
+        "FUN_00890c60", 
+        "FUN_007cc340", 
+        "FUN_00890c38", 
+        "FUN_0058ea3c"
+      ], 
+      "score": 41, 
+      "name": "FUN_004a225c", 
+      "addr": "004a225c", 
+      "n_callers": 34
+    }, 
+    {
+      "n_callees": 7, 
+      "body_size": 225, 
+      "caller_sample": [
+        "FUN_00531f34", 
+        "FUN_005325e4", 
+        "FUN_00533830", 
+        "FUN_0053136c", 
+        "FUN_0053066c"
+      ], 
+      "score": 41, 
+      "name": "FUN_00530d0c", 
+      "addr": "00530d0c", 
+      "n_callers": 21
+    }, 
+    {
+      "n_callees": 3, 
+      "body_size": 81, 
+      "caller_sample": [
+        "AIRegionDoClearObjects", 
+        "GetAIRegionObjectIndex", 
+        "GetAIRegionGroupExists2", 
+        "GetAIRegionCustomNameByIndex", 
+        "GetAIRegionPlayerNameByGroupIndex"
+      ], 
+      "score": 41, 
+      "name": "FUN_00768e04", 
+      "addr": "00768e04", 
+      "n_callers": 21
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 280, 
+      "caller_sample": [
+        "FUN_0084c514", 
+        "FUN_0084a930", 
+        "FUN_0084a5a4", 
+        "FUN_007d9694", 
+        "FUN_007d9960"
+      ], 
+      "score": 41, 
+      "name": "FUN_0084a7d8", 
+      "addr": "0084a7d8", 
+      "n_callers": 21
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 15, 
+      "caller_sample": [
+        "FUN_008c5900", 
+        "FUN_0041091c", 
+        "FUN_004b016c", 
+        "FUN_0046ae2c", 
+        "FUN_0042ba28"
+      ], 
+      "score": 40, 
+      "name": "FUN_004055e8", 
+      "addr": "004055e8", 
+      "n_callers": 37
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 73, 
+      "caller_sample": [
+        "FUN_0041e230", 
+        "FUN_0041d16c", 
+        "FUN_008dcaf8", 
+        "FUN_0040c188", 
+        "FUN_008e2e34"
+      ], 
+      "score": 40, 
+      "name": "FUN_00405f24", 
+      "addr": "00405f24", 
+      "n_callers": 22
+    }, 
+    {
+      "n_callees": 9, 
+      "body_size": 291, 
+      "caller_sample": [
+        "FUN_0055b0cc", 
+        "FUN_00440254", 
+        "FUN_0051bd90", 
+        "FUN_008940fc", 
+        "StrReplace"
+      ], 
+      "score": 40, 
+      "name": "FUN_00412404", 
+      "addr": "00412404", 
+      "n_callers": 20
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 38, 
+      "caller_sample": [
+        "FUN_008bb6f4", 
+        "FUN_004d14f4", 
+        "FUN_0047e2b4", 
+        "FUN_005ecb30", 
+        "FUN_0043675c"
+      ], 
+      "score": 40, 
+      "name": "FUN_004236a8", 
+      "addr": "004236a8", 
+      "n_callers": 31
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 28, 
+      "caller_sample": [
+        "FUN_008e5bcc", 
+        "FUN_005ea69c", 
+        "FUN_004328f4", 
+        "FUN_008defa4", 
+        "FUN_0043fe50"
+      ], 
+      "score": 40, 
+      "name": "FUN_00432c54", 
+      "addr": "00432c54", 
+      "n_callers": 33
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 69, 
+      "caller_sample": [
+        "FUN_00712e88", 
+        "FUN_00438908", 
+        "FUN_0047e2b4", 
+        "FUN_004377d8", 
+        "FUN_0072c250"
+      ], 
+      "score": 40, 
+      "name": "FUN_00437600", 
+      "addr": "00437600", 
+      "n_callers": 23
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 55, 
+      "caller_sample": [
+        "FUN_004ecbd8", 
+        "FUN_004cb614", 
+        "FUN_007cc340", 
+        "FUN_007a8fdc", 
+        "FUN_00815ba0"
+      ], 
+      "score": 40, 
+      "name": "FUN_004a2a94", 
+      "addr": "004a2a94", 
+      "n_callers": 27
+    }, 
+    {
+      "n_callees": 5, 
+      "body_size": 269, 
+      "caller_sample": [
+        "FUN_004cd22c", 
+        "FUN_008346c4", 
+        "FUN_004cd1d8", 
+        "FUN_00590d30", 
+        "FUN_007ed8b8"
+      ], 
+      "score": 40, 
+      "name": "FUN_004c96f4", 
+      "addr": "004c96f4", 
+      "n_callers": 20
+    }, 
+    {
+      "n_callees": 3, 
+      "body_size": 116, 
+      "caller_sample": [
+        "FUN_00870974", 
+        "FUN_00770a50", 
+        "FUN_004ec198", 
+        "FUN_008137a4", 
+        "FUN_005a62f0"
+      ], 
+      "score": 40, 
+      "name": "FUN_004ec124", 
+      "addr": "004ec124", 
+      "n_callers": 20
+    }, 
+    {
+      "n_callees": 12, 
+      "body_size": 723, 
+      "caller_sample": [
+        "FUN_004cd11c", 
+        "FUN_005d9a2c", 
+        "FUN_007f0244", 
+        "FUN_007926d0", 
+        "FUN_004f0304"
+      ], 
+      "score": 40, 
+      "name": "FUN_004ef810", 
+      "addr": "004ef810", 
+      "n_callers": 20
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 6, 
+      "caller_sample": [
+        "FUN_0052988c", 
+        "FUN_0052b254", 
+        "FUN_0052d32c", 
+        "FUN_00529b7c", 
+        "FUN_0052d084"
+      ], 
+      "score": 40, 
+      "name": "FUN_00522100", 
+      "addr": "00522100", 
+      "n_callers": 39
+    }, 
+    {
+      "n_callees": 8, 
+      "body_size": 259, 
+      "caller_sample": [
+        "FUN_005cffbc", 
+        "FUN_005cf734", 
+        "FUN_005cf89c", 
+        "FUN_005cf6bc", 
+        "FUN_005cf914"
+      ], 
+      "score": 40, 
+      "name": "FUN_005cf578", 
+      "addr": "005cf578", 
+      "n_callers": 20
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 7, 
+      "caller_sample": [
+        "GetCountUseableMaterialsOfObjectByIndex", 
+        "SetGameObjectVisualPropertiesByHandle", 
+        "GetVisibleAtDesignTimeOfObjectByIndex", 
+        "FUN_007c5238", 
+        "GetUseableMaterialNameOfObjectByIndex"
+      ], 
+      "score": 40, 
+      "name": "FUN_00710068", 
+      "addr": "00710068", 
+      "n_callers": 39
+    }, 
+    {
+      "n_callees": 3, 
+      "body_size": 59, 
+      "caller_sample": [
+        "GetWallMaxCollidedCount", 
+        "FUN_007b0e38", 
+        "GetAIRegionCustomNameByIndex", 
+        "FUN_007a8edc", 
+        "CreatePlayerGameObject"
+      ], 
+      "score": 40, 
+      "name": "FUN_007c7d48", 
+      "addr": "007c7d48", 
+      "n_callers": 26
+    }, 
+    {
+      "n_callees": 3, 
+      "body_size": 103, 
+      "caller_sample": [
+        "FUN_007075f4", 
+        "FUN_0070c374", 
+        "FUN_007367d8", 
+        "FUN_008cec54", 
+        "FUN_0070c8d0"
+      ], 
+      "score": 40, 
+      "name": "FUN_008cecb0", 
+      "addr": "008cecb0", 
+      "n_callers": 20
+    }, 
+    {
+      "n_callees": 5, 
+      "body_size": 143, 
+      "caller_sample": [
+        "FUN_0041de58", 
+        "FUN_0041a80c", 
+        "FUN_0041c550", 
+        "FUN_0041ad0c", 
+        "FUN_0041af84"
+      ], 
+      "score": 39, 
+      "name": "FUN_004192b4", 
+      "addr": "004192b4", 
+      "n_callers": 19
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 19, 
+      "caller_sample": [
+        "FUN_00607218", 
+        "FUN_0041d084", 
+        "FUN_0041e1c8", 
+        "FUN_00420964", 
+        "FUN_0041bd30"
+      ], 
+      "score": 39, 
+      "name": "FUN_00419aec", 
+      "addr": "00419aec", 
+      "n_callers": 35
+    }, 
+    {
+      "n_callees": 6, 
+      "body_size": 187, 
+      "caller_sample": [
+        "FUN_004cd11c", 
+        "FUN_005d9a2c", 
+        "FUN_007f0244", 
+        "FUN_007926d0", 
+        "FUN_00813ff0"
+      ], 
+      "score": 39, 
+      "name": "FUN_004efafc", 
+      "addr": "004efafc", 
+      "n_callers": 19
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 13, 
+      "caller_sample": [
+        "FUN_00565904", 
+        "FUN_005671b0", 
+        "SetLibActorImpCoronasDataByHandleByIndex", 
+        "GetGameObjectRayCastAABBByHandle", 
+        "FUN_0056905c"
+      ], 
+      "score": 39, 
+      "name": "FUN_005658f4", 
+      "addr": "005658f4", 
+      "n_callers": 36
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 103, 
+      "caller_sample": [
+        "FUN_005887e0", 
+        "FUN_0058a548", 
+        "FUN_00589840", 
+        "FUN_0058a9e8", 
+        "FUN_0058abc8"
+      ], 
+      "score": 39, 
+      "name": "FUN_0058486c", 
+      "addr": "0058486c", 
+      "n_callers": 19
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 262, 
+      "caller_sample": [
+        "FUN_005887e0", 
+        "FUN_0058a548", 
+        "FUN_00589840", 
+        "FUN_0058a9e8", 
+        "FUN_0058abc8"
+      ], 
+      "score": 39, 
+      "name": "FUN_005882d8", 
+      "addr": "005882d8", 
+      "n_callers": 19
+    }, 
+    {
+      "n_callees": 5, 
+      "body_size": 117, 
+      "caller_sample": [
+        "SetCameraTrackSmoothLocalMoveStepInterval", 
+        "SetCameraTrackMovementMode", 
+        "GetCameraTrackIndexByName", 
+        "GetCameraTrackSmooth", 
+        "SetCameraTrackSmoothLocalMoveStep"
+      ], 
+      "score": 39, 
+      "name": "FUN_005999b0", 
+      "addr": "005999b0", 
+      "n_callers": 19
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 18, 
+      "caller_sample": [
+        "FUN_005b53a8", 
+        "FUN_005b6448", 
+        "FUN_005b67cc", 
+        "FUN_005b6ed4", 
+        "FUN_005b652c"
+      ], 
+      "score": 39, 
+      "name": "FUN_005b4774", 
+      "addr": "005b4774", 
+      "n_callers": 35
+    }, 
+    {
+      "n_callees": 3, 
+      "body_size": 138, 
+      "caller_sample": [
+        "FUN_00827688", 
+        "FUN_006d26b0", 
+        "FUN_008139a0", 
+        "FUN_005d1efc", 
+        "FUN_007f0244"
+      ], 
+      "score": 39, 
+      "name": "FUN_0088f1b8", 
+      "addr": "0088f1b8", 
+      "n_callers": 19
+    }, 
+    {
+      "n_callees": 3, 
+      "body_size": 113, 
+      "caller_sample": [
+        "FUN_00827688", 
+        "FUN_006d26b0", 
+        "FUN_008139a0", 
+        "FUN_005d1efc", 
+        "FUN_007f0244"
+      ], 
+      "score": 39, 
+      "name": "FUN_0088f244", 
+      "addr": "0088f244", 
+      "n_callers": 19
+    }, 
+    {
+      "n_callees": 17, 
+      "body_size": 353, 
+      "caller_sample": [
+        "FUN_008dde6c", 
+        "FUN_008ddc60", 
+        "FUN_008df910", 
+        "FUN_008e7648", 
+        "FUN_008dccb0"
+      ], 
+      "score": 39, 
+      "name": "FUN_008e2a68", 
+      "addr": "008e2a68", 
+      "n_callers": 19
+    }, 
+    {
+      "n_callees": 4, 
+      "body_size": 71, 
+      "caller_sample": [
+        "FUN_0089e7e0", 
+        "FUN_008de844", 
+        "FUN_008e4d40", 
+        "FUN_0053f3dc", 
+        "FUN_0089d580"
+      ], 
+      "score": 38, 
+      "name": "FUN_004060ec", 
+      "addr": "004060ec", 
+      "n_callers": 21
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 64, 
+      "caller_sample": [
+        "FUN_00403dec", 
+        "FUN_00402fa4", 
+        "FUN_00403070", 
+        "FUN_008e503c", 
+        "FUN_004c04c8"
+      ], 
+      "score": 38, 
+      "name": "FUN_00407d4c", 
+      "addr": "00407d4c", 
+      "n_callers": 22
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 20, 
+      "caller_sample": [
+        "FUN_0089d79c", 
+        "FUN_00846c40", 
+        "FUN_00456cd0", 
+        "FUN_0089cabc", 
+        "FUN_004a1340"
+      ], 
+      "score": 38, 
+      "name": "FUN_00427c84", 
+      "addr": "00427c84", 
+      "n_callers": 33
+    }, 
+    {
+      "n_callees": 8, 
+      "body_size": 154, 
+      "caller_sample": [
+        "FUN_0053b478", 
+        "FUN_0053baac", 
+        "FUN_0053b874", 
+        "FUN_00709800", 
+        "FUN_0053cbac"
+      ], 
+      "score": 38, 
+      "name": "FUN_004ab9ec", 
+      "addr": "004ab9ec", 
+      "n_callers": 18
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 19, 
+      "caller_sample": [
+        "FUN_004cc8bc", 
+        "GameObjectDestroyTLFAnimationBehaviour", 
+        "FUN_004ccd00", 
+        "FUN_004cce50", 
+        "FUN_007ef970"
+      ], 
+      "score": 38, 
+      "name": "FUN_004c49a8", 
+      "addr": "004c49a8", 
+      "n_callers": 34
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 69, 
+      "caller_sample": [
+        "FUN_008017a8", 
+        "FUN_00885498", 
+        "FUN_007fe304", 
+        "FUN_007fe3a8", 
+        "FUN_00888a38"
+      ], 
+      "score": 38, 
+      "name": "FUN_004c4b58", 
+      "addr": "004c4b58", 
+      "n_callers": 21
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 9, 
+      "caller_sample": [
+        "FUN_00885888", 
+        "FUN_008776b8", 
+        "FUN_00880368", 
+        "FUN_0050c7bc", 
+        "FUN_007783fc"
+      ], 
+      "score": 38, 
+      "name": "FUN_004e9a90", 
+      "addr": "004e9a90", 
+      "n_callers": 36
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 18, 
+      "caller_sample": [
+        "FUN_004f0e9c", 
+        "FUN_005d9a2c", 
+        "FUN_007f0244", 
+        "FUN_005d71a0", 
+        "FUN_00815ba0"
+      ], 
+      "score": 38, 
+      "name": "FUN_004f0be4", 
+      "addr": "004f0be4", 
+      "n_callers": 34
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 7, 
+      "caller_sample": [
+        "FUN_004f9b34", 
+        "FUN_00504308", 
+        "FUN_004ff2f0", 
+        "FUN_004fae10", 
+        "FUN_006cbcf8"
+      ], 
+      "score": 38, 
+      "name": "FUN_00509074", 
+      "addr": "00509074", 
+      "n_callers": 37
+    }, 
+    {
+      "n_callees": 4, 
+      "body_size": 210, 
+      "caller_sample": [
+        "FUN_007cfafc", 
+        "GameObjectTrackPointSetByHandle", 
+        "FUN_007b7d4c", 
+        "FUN_007d1aa0", 
+        "FUN_007d6968"
+      ], 
+      "score": 38, 
+      "name": "FUN_007d223c", 
+      "addr": "007d223c", 
+      "n_callers": 18
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 12, 
+      "caller_sample": [
+        "FUN_00588b30", 
+        "FUN_0058ec94", 
+        "FUN_0058a3a0", 
+        "FUN_0058a6f0", 
+        "GetHour"
+      ], 
+      "score": 38, 
+      "name": "FUN_00872ee0", 
+      "addr": "00872ee0", 
+      "n_callers": 35
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 21, 
+      "caller_sample": [
+        "FUN_00714660", 
+        "FUN_008bffec", 
+        "FUN_005ab6b0", 
+        "FUN_00534f30", 
+        "FUN_008b8a6c"
+      ], 
+      "score": 37, 
+      "name": "FUN_00404e00", 
+      "addr": "00404e00", 
+      "n_callers": 32
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 49, 
+      "caller_sample": [
+        "FUN_00738390", 
+        "FUN_00738134", 
+        "WorldAddQuadTree", 
+        "FUN_0054ab3c", 
+        "FUN_008e5684"
+      ], 
+      "score": 37, 
+      "name": "FUN_00406224", 
+      "addr": "00406224", 
+      "n_callers": 25
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 44, 
+      "caller_sample": [
+        "FUN_004219cc", 
+        "FUN_0043b38c", 
+        "FUN_004045f8", 
+        "FUN_0041dde0", 
+        "FUN_0041df24"
+      ], 
+      "score": 37, 
+      "name": "FUN_00407634", 
+      "addr": "00407634", 
+      "n_callers": 26
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 60, 
+      "caller_sample": [
+        "FUN_00473b3c", 
+        "FUN_0048e174", 
+        "FUN_004794fc", 
+        "FUN_0048e860", 
+        "FUN_0048f7c4"
+      ], 
+      "score": 37, 
+      "name": "FUN_0048f018", 
+      "addr": "0048f018", 
+      "n_callers": 22
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 51, 
+      "caller_sample": [
+        "FUN_007b59f8", 
+        "FUN_005d41a4", 
+        "FUN_00552e8c", 
+        "FUN_006d1854", 
+        "FUN_0059a32c"
+      ], 
+      "score": 37, 
+      "name": "FUN_004a2c00", 
+      "addr": "004a2c00", 
+      "n_callers": 25
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 62, 
+      "caller_sample": [
+        "FUN_004aa688", 
+        "FUN_00625104", 
+        "FUN_0062228c", 
+        "FUN_0071e438", 
+        "FUN_004a9ea0"
+      ], 
+      "score": 37, 
+      "name": "FUN_004a96e8", 
+      "addr": "004a96e8", 
+      "n_callers": 22
+    }, 
+    {
+      "n_callees": 6, 
+      "body_size": 270, 
+      "caller_sample": [
+        "FUN_0053b478", 
+        "FUN_0053baac", 
+        "FUN_0053b874", 
+        "FUN_00709800", 
+        "FUN_0053cbac"
+      ], 
+      "score": 37, 
+      "name": "FUN_004ab874", 
+      "addr": "004ab874", 
+      "n_callers": 17
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 89, 
+      "caller_sample": [
+        "FUN_004c0710", 
+        "FUN_00754088", 
+        "FUN_004d24d8", 
+        "FUN_004d224c", 
+        "FUN_004c00e4"
+      ], 
+      "score": 37, 
+      "name": "FUN_004c0464", 
+      "addr": "004c0464", 
+      "n_callers": 17
+    }, 
+    {
+      "n_callees": 5, 
+      "body_size": 145, 
+      "caller_sample": [
+        "FUN_004c0710", 
+        "FUN_00754088", 
+        "FUN_004d24d8", 
+        "FUN_004d224c", 
+        "FUN_004c00e4"
+      ], 
+      "score": 37, 
+      "name": "FUN_004c04c8", 
+      "addr": "004c04c8", 
+      "n_callers": 17
+    }, 
+    {
+      "n_callees": 5, 
+      "body_size": 157, 
+      "caller_sample": [
+        "GetBehavioursCanAdd", 
+        "BehaviourCreateWithKey", 
+        "BaseObjectBehaviourCreate", 
+        "FUN_004c48a4", 
+        "FUN_007c5fe8"
+      ], 
+      "score": 37, 
+      "name": "FUN_004c4254", 
+      "addr": "004c4254", 
+      "n_callers": 17
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 51, 
+      "caller_sample": [
+        "RemoveFunction", 
+        "FUN_00539e40", 
+        "FUN_0051a78c", 
+        "FUN_0051a538", 
+        "FUN_00517dcc"
+      ], 
+      "score": 37, 
+      "name": "FUN_00517c98", 
+      "addr": "00517c98", 
+      "n_callers": 25
+    }, 
+    {
+      "n_callees": 11, 
+      "body_size": 278, 
+      "caller_sample": [
+        "FUN_0052b254", 
+        "FUN_0052b00c", 
+        "FUN_0052a3e4", 
+        "FUN_00529b7c", 
+        "FUN_0052c1f4"
+      ], 
+      "score": 37, 
+      "name": "FUN_00529754", 
+      "addr": "00529754", 
+      "n_callers": 17
+    }, 
+    {
+      "n_callees": 5, 
+      "body_size": 134, 
+      "caller_sample": [
+        "QueryMachineExecuteQuestOnBeforeBattle", 
+        "FUN_005e3d34", 
+        "QueryMachineExecuteQuestOnChangeArmy", 
+        "FUN_005e3518", 
+        "FUN_005e4594"
+      ], 
+      "score": 37, 
+      "name": "FUN_005e2ae0", 
+      "addr": "005e2ae0", 
+      "n_callers": 17
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 58, 
+      "caller_sample": [
+        "GetBehaviourIntProperty", 
+        "GetBehaviourClassName", 
+        "SetBehaviourIntProperty", 
+        "SetBehaviourKey", 
+        "GetBehaviourFloatProperty"
+      ], 
+      "score": 37, 
+      "name": "FUN_006d87ec", 
+      "addr": "006d87ec", 
+      "n_callers": 23
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 78, 
+      "caller_sample": [
+        "FUN_008b1d14", 
+        "FUN_008b9ca4", 
+        "FUN_008b8a6c", 
+        "FUN_008b9014", 
+        "FUN_008b8460"
+      ], 
+      "score": 37, 
+      "name": "FUN_008ac110", 
+      "addr": "008ac110", 
+      "n_callers": 18
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 29, 
+      "caller_sample": [
+        "FUN_00547f5c", 
+        "FUN_004fba80", 
+        "FUN_004f7cc8", 
+        "FUN_004fc3e0", 
+        "FUN_0054f314"
+      ], 
+      "score": 36, 
+      "name": "FUN_0040bc58", 
+      "addr": "0040bc58", 
+      "n_callers": 29
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 38, 
+      "caller_sample": [
+        "FUN_00538690", 
+        "FUN_00419fd4", 
+        "FUN_00539fe4", 
+        "FUN_00519bac", 
+        "FUN_00532b6c"
+      ], 
+      "score": 36, 
+      "name": "FUN_0041e1a0", 
+      "addr": "0041e1a0", 
+      "n_callers": 27
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 107, 
+      "caller_sample": [
+        "FUN_0048358c", 
+        "FUN_00488de4", 
+        "FUN_0043a6a8", 
+        "FUN_0045b31c", 
+        "FUN_00424e44"
+      ], 
+      "score": 36, 
+      "name": "FUN_00424dcc", 
+      "addr": "00424dcc", 
+      "n_callers": 16
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 53, 
+      "caller_sample": [
+        "FUN_00454260", 
+        "FUN_0072a0d8", 
+        "FUN_00572b80", 
+        "FUN_005dc9bc", 
+        "FUN_00890d4c"
+      ], 
+      "score": 36, 
+      "name": "FUN_004259f0", 
+      "addr": "004259f0", 
+      "n_callers": 23
+    }, 
+    {
+      "n_callees": 3, 
+      "body_size": 55, 
+      "caller_sample": [
+        "FUN_0047e2b4", 
+        "FUN_004482f8", 
+        "FUN_008cb914", 
+        "FUN_008cbd1c", 
+        "FUN_0046d84c"
+      ], 
+      "score": 36, 
+      "name": "FUN_004326d0", 
+      "addr": "004326d0", 
+      "n_callers": 23
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 84, 
+      "caller_sample": [
+        "FUN_0054efe4", 
+        "FUN_0081c638", 
+        "FUN_0056dec4", 
+        "FUN_0055f5b0", 
+        "FUN_0077c264"
+      ], 
+      "score": 36, 
+      "name": "FUN_004a35f4", 
+      "addr": "004a35f4", 
+      "n_callers": 16
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 987, 
+      "caller_sample": [
+        "FUN_004f7cc8", 
+        "FUN_00553138", 
+        "FUN_007cf588", 
+        "FUN_004caf54", 
+        "FUN_004d027c"
+      ], 
+      "score": 36, 
+      "name": "FUN_004a405c", 
+      "addr": "004a405c", 
+      "n_callers": 16
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 83, 
+      "caller_sample": [
+        "FUN_004a3a84", 
+        "FUN_00560cd4", 
+        "FUN_004c4f4c", 
+        "FUN_004ca538", 
+        "FUN_004a3b34"
+      ], 
+      "score": 36, 
+      "name": "FUN_004a4910", 
+      "addr": "004a4910", 
+      "n_callers": 16
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 86, 
+      "caller_sample": [
+        "FUN_0078a10c", 
+        "FUN_0081fcd8", 
+        "FUN_007e4e0c", 
+        "FUN_007128a4", 
+        "FUN_007905f0"
+      ], 
+      "score": 36, 
+      "name": "FUN_004c31d4", 
+      "addr": "004c31d4", 
+      "n_callers": 16
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 341, 
+      "caller_sample": [
+        "FUN_00829120", 
+        "FUN_0078ca78", 
+        "FUN_0078c694", 
+        "FUN_0050ec38", 
+        "FUN_007b7d4c"
+      ], 
+      "score": 36, 
+      "name": "FUN_0050dff8", 
+      "addr": "0050dff8", 
+      "n_callers": 16
+    }, 
+    {
+      "n_callees": 14, 
+      "body_size": 290, 
+      "caller_sample": [
+        "FUN_005a91c4", 
+        "GetGUIElementFontTextFormatRect", 
+        "GetGUIWrappedWideTextFormatByFont", 
+        "SetGUIElementFontHeight", 
+        "GetGUIWrappedWideTextByFont"
+      ], 
+      "score": 36, 
+      "name": "FUN_005a4e78", 
+      "addr": "005a4e78", 
+      "n_callers": 16
+    }, 
+    {
+      "n_callees": 3, 
+      "body_size": 81, 
+      "caller_sample": [
+        "FUN_005a91c4", 
+        "GetGUIElementFontTextFormatRect", 
+        "GetGUIWrappedWideTextFormatByFont", 
+        "SetGUIElementFontHeight", 
+        "GetGUIWrappedWideTextByFont"
+      ], 
+      "score": 36, 
+      "name": "FUN_005a566c", 
+      "addr": "005a566c", 
+      "n_callers": 16
+    }, 
+    {
+      "n_callees": 5, 
+      "body_size": 164, 
+      "caller_sample": [
+        "FUN_007a5d44", 
+        "FUN_007aedfc", 
+        "FUN_007ac51c", 
+        "FUN_007a5b38", 
+        "FUN_007adc74"
+      ], 
+      "score": 36, 
+      "name": "FUN_007af50c", 
+      "addr": "007af50c", 
+      "n_callers": 16
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 62, 
+      "caller_sample": [
+        "FUN_007dd27c", 
+        "FUN_007deb84", 
+        "TopologyGetZoneIndex", 
+        "FUN_007e023c", 
+        "FUN_007de2c0"
+      ], 
+      "score": 36, 
+      "name": "FUN_007dafb8", 
+      "addr": "007dafb8", 
+      "n_callers": 21
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 117, 
+      "caller_sample": [
+        "FUN_00822480", 
+        "FUN_008242a8", 
+        "FUN_0082229c", 
+        "FUN_00823a60", 
+        "FUN_00824da0"
+      ], 
+      "score": 36, 
+      "name": "FUN_00822048", 
+      "addr": "00822048", 
+      "n_callers": 16
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 117, 
+      "caller_sample": [
+        "FUN_00822480", 
+        "FUN_008242a8", 
+        "FUN_0082229c", 
+        "FUN_00823a60", 
+        "FUN_00824da0"
+      ], 
+      "score": 36, 
+      "name": "FUN_008220c4", 
+      "addr": "008220c4", 
+      "n_callers": 16
+    }, 
+    {
+      "n_callees": 8, 
+      "body_size": 1778, 
+      "caller_sample": [
+        "FUN_0085bf50", 
+        "FUN_007cbd3c", 
+        "FUN_0085c838", 
+        "FUN_0079c1a8", 
+        "FUN_0079dd60"
+      ], 
+      "score": 36, 
+      "name": "FUN_0084a958", 
+      "addr": "0084a958", 
+      "n_callers": 16
+    }, 
+    {
+      "n_callees": 6, 
+      "body_size": 218, 
+      "caller_sample": [
+        "FUN_004f1a78", 
+        "FUN_0050c7bc", 
+        "FUN_0050cf2c", 
+        "FUN_004cf7ec", 
+        "FUN_00886498"
+      ], 
+      "score": 36, 
+      "name": "FUN_00896550", 
+      "addr": "00896550", 
+      "n_callers": 16
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 13, 
+      "caller_sample": [
+        "FUN_007ac19c", 
+        "FUN_00816258", 
+        "FUN_0079fd94", 
+        "FUN_004a665c", 
+        "FUN_00510464"
+      ], 
+      "score": 35, 
+      "name": "FUN_0040342c", 
+      "addr": "0040342c", 
+      "n_callers": 32
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 26, 
+      "caller_sample": [
+        "FUN_0058b6ac", 
+        "FUN_00515b34", 
+        "FUN_00591534", 
+        "FUN_00731c38", 
+        "FUN_00715f14"
+      ], 
+      "score": 35, 
+      "name": "FUN_00403a0c", 
+      "addr": "00403a0c", 
+      "n_callers": 29
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 7, 
+      "caller_sample": [
+        "FUN_005ec650", 
+        "FUN_008b1e1c", 
+        "FUN_008b0404", 
+        "FUN_008b4248", 
+        "FUN_0083068c"
+      ], 
+      "score": 35, 
+      "name": "FUN_0043a13c", 
+      "addr": "0043a13c", 
+      "n_callers": 34
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 39, 
+      "caller_sample": [
+        "FUN_00492884", 
+        "FUN_004922a4", 
+        "FUN_0048cdbc", 
+        "FUN_005ef0dc", 
+        "FUN_005ed960"
+      ], 
+      "score": 35, 
+      "name": "FUN_004738a8", 
+      "addr": "004738a8", 
+      "n_callers": 26
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 24, 
+      "caller_sample": [
+        "FUN_00455f10", 
+        "FUN_004571b4", 
+        "FUN_00444b94", 
+        "FUN_0045f95c", 
+        "FUN_004765ac"
+      ], 
+      "score": 35, 
+      "name": "FUN_0048f8c4", 
+      "addr": "0048f8c4", 
+      "n_callers": 29
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 27, 
+      "caller_sample": [
+        "FUN_004a77f8", 
+        "FUN_0081f680", 
+        "FUN_004f49c4", 
+        "FUN_007cd6e8", 
+        "FUN_008168a4"
+      ], 
+      "score": 35, 
+      "name": "FUN_004a396c", 
+      "addr": "004a396c", 
+      "n_callers": 29
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 70, 
+      "caller_sample": [
+        "FUN_007a8388", 
+        "FUN_0082cf18", 
+        "FUN_007ad3b8", 
+        "FUN_007229ac", 
+        "FUN_00808580"
+      ], 
+      "score": 35, 
+      "name": "FUN_004a3b9c", 
+      "addr": "004a3b9c", 
+      "n_callers": 18
+    }, 
+    {
+      "n_callees": 3, 
+      "body_size": 67, 
+      "caller_sample": [
+        "FUN_0050631c", 
+        "FUN_004c5bf0", 
+        "FUN_0082db18", 
+        "FUN_00766e0c", 
+        "FUN_00808158"
+      ], 
+      "score": 35, 
+      "name": "FUN_004aa4e4", 
+      "addr": "004aa4e4", 
+      "n_callers": 19
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 7, 
+      "caller_sample": [
+        "FUN_004fb530", 
+        "FUN_00551d8c", 
+        "FUN_00509758", 
+        "FUN_004fb0c0", 
+        "FUN_004fae10"
+      ], 
+      "score": 35, 
+      "name": "FUN_004fb2f0", 
+      "addr": "004fb2f0", 
+      "n_callers": 34
+    }, 
+    {
+      "n_callees": 5, 
+      "body_size": 309, 
+      "caller_sample": [
+        "FUN_00510190", 
+        "FUN_0078ca78", 
+        "FUN_0050e8c8", 
+        "FUN_0078c694", 
+        "FUN_0085db28"
+      ], 
+      "score": 35, 
+      "name": "FUN_0050ef78", 
+      "addr": "0050ef78", 
+      "n_callers": 15
+    }, 
+    {
+      "n_callees": 19, 
+      "body_size": 755, 
+      "caller_sample": [
+        "FUN_00531f34", 
+        "FUN_005325e4", 
+        "FUN_00533830", 
+        "FUN_0053136c", 
+        "FUN_00531938"
+      ], 
+      "score": 35, 
+      "name": "FUN_00529b7c", 
+      "addr": "00529b7c", 
+      "n_callers": 15
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 42, 
+      "caller_sample": [
+        "FUN_005887e0", 
+        "FUN_0058a548", 
+        "FUN_00589840", 
+        "FUN_00589d88", 
+        "FUN_0058901c"
+      ], 
+      "score": 35, 
+      "name": "FUN_0058840c", 
+      "addr": "0058840c", 
+      "n_callers": 25
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 58, 
+      "caller_sample": [
+        "FUN_006cd7b4", 
+        "FUN_006cd8f4", 
+        "FUN_006cda98", 
+        "FUN_006cd774", 
+        "FUN_006cdb24"
+      ], 
+      "score": 35, 
+      "name": "FUN_006cd708", 
+      "addr": "006cd708", 
+      "n_callers": 21
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 58, 
+      "caller_sample": [
+        "GetTrackNodesConnectedByHandle", 
+        "GetTrackNodePositionByHandle", 
+        "GetTrackNodePathByHandle", 
+        "GetTrackNodeDistFactorByHandle", 
+        "TrackNodePathExistByHandle"
+      ], 
+      "score": 35, 
+      "name": "FUN_007063ac", 
+      "addr": "007063ac", 
+      "n_callers": 21
+    }, 
+    {
+      "n_callees": 5, 
+      "body_size": 212, 
+      "caller_sample": [
+        "PlayerArmyTestLineToEnemyArmy", 
+        "PlayerArmyGroupSideLeftRight", 
+        "GetPlayerArmyFrontCenterDirToEnemyArmyByHandle", 
+        "GetPlayerArmyPositionByHandle", 
+        "FUN_0078cc6c"
+      ], 
+      "score": 35, 
+      "name": "FUN_00789cdc", 
+      "addr": "00789cdc", 
+      "n_callers": 15
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 117, 
+      "caller_sample": [
+        "SetHeightData", 
+        "FUN_00727504", 
+        "FUN_00726ae8", 
+        "FUN_00726d2c", 
+        "FUN_0082fc74"
+      ], 
+      "score": 35, 
+      "name": "FUN_0082ee04", 
+      "addr": "0082ee04", 
+      "n_callers": 15
+    }, 
+    {
+      "n_callees": 5, 
+      "body_size": 117, 
+      "caller_sample": [
+        "FUN_008cf208", 
+        "FUN_00705c50", 
+        "FUN_0056a8f8", 
+        "FUN_005e2924", 
+        "StateMachineReloadGUI"
+      ], 
+      "score": 35, 
+      "name": "FUN_00862740", 
+      "addr": "00862740", 
+      "n_callers": 15
+    }, 
+    {
+      "n_callees": 4, 
+      "body_size": 84, 
+      "caller_sample": [
+        "ExecuteState", 
+        "GUIExecuteState", 
+        "StateMachineExecuteState", 
+        "FUN_007130a0", 
+        "DoGameObjectProcLogic0AnimationReachedInfArch"
+      ], 
+      "score": 35, 
+      "name": "FUN_008638e0", 
+      "addr": "008638e0", 
+      "n_callers": 15
+    }, 
+    {
+      "n_callees": 3, 
+      "body_size": 72, 
+      "caller_sample": [
+        "GetGameObjectDoFindEnemyStateLogic0", 
+        "GetPlayerIntValueIndByHandle", 
+        "DoGameObjectProcLogic0AnimationReachedInfArch", 
+        "GetGUIIntValueInd", 
+        "FUN_00616dd8"
+      ], 
+      "score": 35, 
+      "name": "FUN_008642f8", 
+      "addr": "008642f8", 
+      "n_callers": 17
+    }, 
+    {
+      "n_callees": 7, 
+      "body_size": 174, 
+      "caller_sample": [
+        "FUN_00769188", 
+        "FUN_007375ec", 
+        "FUN_007098a8", 
+        "FUN_005e3a6c", 
+        "ParserSaveToFileByHandle"
+      ], 
+      "score": 35, 
+      "name": "FUN_0089940c", 
+      "addr": "0089940c", 
+      "n_callers": 15
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 78, 
+      "caller_sample": [
+        "FUN_008b1d14", 
+        "FUN_008b9ca4", 
+        "FUN_008b8a6c", 
+        "FUN_008b9014", 
+        "FUN_008ac8b0"
+      ], 
+      "score": 35, 
+      "name": "FUN_008ac160", 
+      "addr": "008ac160", 
+      "n_callers": 16
+    }, 
+    {
+      "n_callees": 6, 
+      "body_size": 144, 
+      "caller_sample": [
+        "FUN_00437d74", 
+        "FUN_008e0ae8", 
+        "FUN_0048f718", 
+        "FUN_0040c0b0", 
+        "FUN_008e3a88"
+      ], 
+      "score": 34, 
+      "name": "FUN_00412540", 
+      "addr": "00412540", 
+      "n_callers": 14
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 113, 
+      "caller_sample": [
+        "FUN_008d4e78", 
+        "FUN_008d4bac", 
+        "FUN_0042a5c0", 
+        "FUN_00425ec0", 
+        "FUN_0042a23c"
+      ], 
+      "score": 34, 
+      "name": "FUN_0042101c", 
+      "addr": "0042101c", 
+      "n_callers": 14
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 49, 
+      "caller_sample": [
+        "FUN_00485d98", 
+        "FUN_0047e2b4", 
+        "FUN_004482f8", 
+        "FUN_008cb914", 
+        "FUN_008cbd1c"
+      ], 
+      "score": 34, 
+      "name": "FUN_00432038", 
+      "addr": "00432038", 
+      "n_callers": 22
+    }, 
+    {
+      "n_callees": 11, 
+      "body_size": 194, 
+      "caller_sample": [
+        "CreateSnapShotExt", 
+        "UserProfileSaveCustomExt", 
+        "FUN_008cfcac", 
+        "ExprotSnapShotFromCurrentMap", 
+        "UserProfileSaveReplay"
+      ], 
+      "score": 34, 
+      "name": "FUN_004c322c", 
+      "addr": "004c322c", 
+      "n_callers": 14
+    }, 
+    {
+      "n_callees": 4, 
+      "body_size": 116, 
+      "caller_sample": [
+        "FUN_0053136c", 
+        "FUN_00532f0c", 
+        "FUN_00531938", 
+        "FUN_00532d38", 
+        "FUN_00530fc8"
+      ], 
+      "score": 34, 
+      "name": "FUN_00530edc", 
+      "addr": "00530edc", 
+      "n_callers": 14
+    }, 
+    {
+      "n_callees": 4, 
+      "body_size": 63, 
+      "caller_sample": [
+        "FUN_00537364", 
+        "FUN_005380a0", 
+        "FUN_00533d40", 
+        "FUN_00537534", 
+        "FUN_00539090"
+      ], 
+      "score": 34, 
+      "name": "FUN_00534cb4", 
+      "addr": "00534cb4", 
+      "n_callers": 19
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 21, 
+      "caller_sample": [
+        "FUN_005887e0", 
+        "FUN_0058a548", 
+        "FUN_00589840", 
+        "FUN_0058a9e8", 
+        "FUN_00589d88"
+      ], 
+      "score": 34, 
+      "name": "FUN_00587600", 
+      "addr": "00587600", 
+      "n_callers": 29
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 338, 
+      "caller_sample": [
+        "FUN_005e5224", 
+        "FUN_005e5144", 
+        "FUN_005e6c7c", 
+        "FUN_005e4e38", 
+        "FUN_005e7368"
+      ], 
+      "score": 34, 
+      "name": "FUN_005e4c48", 
+      "addr": "005e4c48", 
+      "n_callers": 14
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 58, 
+      "caller_sample": [
+        "SetDecalParentHndByHandle", 
+        "GetDecalNameByHandle", 
+        "GetDecalParentHndByHandle", 
+        "GetDecalVisibleByHandle", 
+        "SetDecalTexRollAngleByHandle"
+      ], 
+      "score": 34, 
+      "name": "FUN_00706364", 
+      "addr": "00706364", 
+      "n_callers": 20
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 9, 
+      "caller_sample": [
+        "GameObjectByIndexSwitchToState", 
+        "FUN_0075c24c", 
+        "FUN_007908e0", 
+        "GetGameObjectHandleByIndex", 
+        "SetLibActorMeshPoolDataByHandle"
+      ], 
+      "score": 34, 
+      "name": "FUN_0078e3e8", 
+      "addr": "0078e3e8", 
+      "n_callers": 32
+    }, 
+    {
+      "n_callees": 4, 
+      "body_size": 148, 
+      "caller_sample": [
+        "CameraInfoSaveWithProperties", 
+        "CameraInfoReadProperties", 
+        "CameraInfoSaveFromCurrentView", 
+        "CameraInfoLoadToCurrentView", 
+        "FUN_007aa178"
+      ], 
+      "score": 34, 
+      "name": "FUN_007aa044", 
+      "addr": "007aa044", 
+      "n_callers": 14
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 7, 
+      "caller_sample": [
+        "FUN_00732bdc", 
+        "FUN_00768c6c", 
+        "FUN_0079f9fc", 
+        "GetGroupFriendGRHandleInAreaByHandle", 
+        "FUN_007b04a4"
+      ], 
+      "score": 34, 
+      "name": "FUN_007b049c", 
+      "addr": "007b049c", 
+      "n_callers": 33
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 12, 
+      "caller_sample": [
+        "FUN_00588b30", 
+        "FUN_0058ec94", 
+        "FUN_0058a3a0", 
+        "FUN_0058a6f0", 
+        "FUN_0058a234"
+      ], 
+      "score": 34, 
+      "name": "FUN_00872eec", 
+      "addr": "00872eec", 
+      "n_callers": 31
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 66, 
+      "caller_sample": [
+        "FUN_004ef554", 
+        "FUN_006d26b0", 
+        "FUN_004ef7a0", 
+        "FUN_008804a4", 
+        "FUN_006d549c"
+      ], 
+      "score": 34, 
+      "name": "FUN_0088fb34", 
+      "addr": "0088fb34", 
+      "n_callers": 18
+    }, 
+    {
+      "n_callees": 5, 
+      "body_size": 224, 
+      "caller_sample": [
+        "FUN_005d570c", 
+        "FUN_007e9058", 
+        "FUN_00852298", 
+        "FUN_007e7560", 
+        "FUN_00858ba4"
+      ], 
+      "score": 34, 
+      "name": "FUN_00896cd4", 
+      "addr": "00896cd4", 
+      "n_callers": 14
+    }, 
+    {
+      "n_callees": 4, 
+      "body_size": 265, 
+      "caller_sample": [
+        "FUN_008ad3d8", 
+        "FUN_008ad140", 
+        "FUN_008ba8ac", 
+        "FUN_008baab0", 
+        "FUN_008baae4"
+      ], 
+      "score": 34, 
+      "name": "FUN_008bc0a8", 
+      "addr": "008bc0a8", 
+      "n_callers": 14
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 60, 
+      "caller_sample": [
+        "FUN_008c68b4", 
+        "FUN_008c7fac", 
+        "FUN_008c3ef0", 
+        "FUN_008c8cb4", 
+        "FUN_008c71c0"
+      ], 
+      "score": 34, 
+      "name": "FUN_008c70d8", 
+      "addr": "008c70d8", 
+      "n_callers": 19
+    }, 
+    {
+      "n_callees": 9, 
+      "body_size": 282, 
+      "caller_sample": [
+        "FUN_0089cabc", 
+        "FUN_007aa1cc", 
+        "FUN_00406488", 
+        "FUN_004065a4", 
+        "FUN_0054ab3c"
+      ], 
+      "score": 33, 
+      "name": "FUN_00406488", 
+      "addr": "00406488", 
+      "n_callers": 13
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 40, 
+      "caller_sample": [
+        "FUN_00893180", 
+        "FUN_00705024", 
+        "ExprotSnapShotFromCurrentMap", 
+        "FUN_008cf208", 
+        "FUN_004c322c"
+      ], 
+      "score": 33, 
+      "name": "FUN_0040d0a4", 
+      "addr": "0040d0a4", 
+      "n_callers": 23
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 8, 
+      "caller_sample": [
+        "FUN_00538690", 
+        "FUN_00534450", 
+        "FUN_0042d388", 
+        "FUN_005329c4", 
+        "FUN_0042a4a4"
+      ], 
+      "score": 33, 
+      "name": "FUN_00419b00", 
+      "addr": "00419b00", 
+      "n_callers": 31
+    }, 
+    {
+      "n_callees": 18, 
+      "body_size": 1157, 
+      "caller_sample": [
+        "FUN_0051c44c", 
+        "FUN_0041d084", 
+        "FUN_0041e4cc", 
+        "FUN_0051b920", 
+        "FUN_0041a278"
+      ], 
+      "score": 33, 
+      "name": "FUN_0041d16c", 
+      "addr": "0041d16c", 
+      "n_callers": 13
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 55, 
+      "caller_sample": [
+        "FUN_0054c630", 
+        "FUN_00437d74", 
+        "FUN_004d4100", 
+        "FUN_0089cabc", 
+        "FUN_0054c5e8"
+      ], 
+      "score": 33, 
+      "name": "FUN_00427e90", 
+      "addr": "00427e90", 
+      "n_callers": 20
+    }, 
+    {
+      "n_callees": 8, 
+      "body_size": 120, 
+      "caller_sample": [
+        "FUN_004c980c", 
+        "FUN_0042ed20", 
+        "FUN_0055de60", 
+        "FUN_004d2a40", 
+        "FUN_0048ace4"
+      ], 
+      "score": 33, 
+      "name": "FUN_0042e40c", 
+      "addr": "0042e40c", 
+      "n_callers": 13
+    }, 
+    {
+      "n_callees": 7, 
+      "body_size": 294, 
+      "caller_sample": [
+        "FUN_00440bb4", 
+        "FUN_008f0808", 
+        "FUN_008c5618", 
+        "FUN_008d34fc", 
+        "FUN_008cf208"
+      ], 
+      "score": 33, 
+      "name": "FUN_00474e04", 
+      "addr": "00474e04", 
+      "n_callers": 13
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 63, 
+      "caller_sample": [
+        "FUN_0078c3fc", 
+        "FUN_007a8388", 
+        "FUN_0078cf48", 
+        "FUN_0078b8a8", 
+        "FUN_0079dcc4"
+      ], 
+      "score": 33, 
+      "name": "FUN_004a3a84", 
+      "addr": "004a3a84", 
+      "n_callers": 18
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 37, 
+      "caller_sample": [
+        "FUN_00822f50", 
+        "FUN_008242a8", 
+        "FUN_007a8388", 
+        "FUN_0078d690", 
+        "FUN_00823ca4"
+      ], 
+      "score": 33, 
+      "name": "FUN_004a6bec", 
+      "addr": "004a6bec", 
+      "n_callers": 24
+    }, 
+    {
+      "n_callees": 13, 
+      "body_size": 383, 
+      "caller_sample": [
+        "FUN_00855dc4", 
+        "FUN_0055e240", 
+        "FUN_007890a4", 
+        "FUN_00788d98", 
+        "FUN_005d2c68"
+      ], 
+      "score": 33, 
+      "name": "FUN_004c18c0", 
+      "addr": "004c18c0", 
+      "n_callers": 13
+    }, 
+    {
+      "n_callees": 13, 
+      "body_size": 383, 
+      "caller_sample": [
+        "FUN_0082720c", 
+        "FUN_006d4c78", 
+        "FUN_0077c264", 
+        "FUN_006d549c", 
+        "FUN_004ef810"
+      ], 
+      "score": 33, 
+      "name": "FUN_004f00dc", 
+      "addr": "004f00dc", 
+      "n_callers": 13
+    }, 
+    {
+      "n_callees": 3, 
+      "body_size": 81, 
+      "caller_sample": [
+        "FUN_00755f30", 
+        "GetPlayerArmyDirectionToArmyByHandle", 
+        "FUN_0084757c", 
+        "FUN_0079ff4c", 
+        "GetPlayerArmyDirectionToGroupByHandle"
+      ], 
+      "score": 33, 
+      "name": "FUN_0050dbf0", 
+      "addr": "0050dbf0", 
+      "n_callers": 13
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 50, 
+      "caller_sample": [
+        "FUN_00531f34", 
+        "FUN_005325e4", 
+        "FUN_0052d084", 
+        "FUN_0052cf54", 
+        "FUN_00529754"
+      ], 
+      "score": 33, 
+      "name": "FUN_0051f1e8", 
+      "addr": "0051f1e8", 
+      "n_callers": 21
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 21, 
+      "caller_sample": [
+        "FUN_005887e0", 
+        "FUN_0058a548", 
+        "FUN_00589840", 
+        "FUN_0058a9e8", 
+        "FUN_00589d88"
+      ], 
+      "score": 33, 
+      "name": "FUN_005882c0", 
+      "addr": "005882c0", 
+      "n_callers": 28
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 78, 
+      "caller_sample": [
+        "GetPatternOffsetX", 
+        "GetPatternMaskHeight", 
+        "StandPatternWithAngle", 
+        "FUN_0072adc4", 
+        "GetPatternOffsetZ"
+      ], 
+      "score": 33, 
+      "name": "FUN_0075d11c", 
+      "addr": "0075d11c", 
+      "n_callers": 14
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 106, 
+      "caller_sample": [
+        "ProcessPlayerSLogicFrmClassicAttack", 
+        "ProcessPlayerSLogicFrmClassicDefence", 
+        "FUN_0073fd54", 
+        "ProcessPlayerSLogicFrmPointDot", 
+        "ProcessPlayerSLogicFrmRightFlankAttack"
+      ], 
+      "score": 33, 
+      "name": "FUN_0079b1e0", 
+      "addr": "0079b1e0", 
+      "n_callers": 13
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 106, 
+      "caller_sample": [
+        "ProcessPlayerSLogicFrmClassicAttack", 
+        "ProcessPlayerSLogicFrmClassicDefence", 
+        "FUN_0073fd54", 
+        "ProcessPlayerSLogicFrmPointDot", 
+        "ProcessPlayerSLogicFrmRightFlankAttack"
+      ], 
+      "score": 33, 
+      "name": "FUN_0079b24c", 
+      "addr": "0079b24c", 
+      "n_callers": 13
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 57, 
+      "caller_sample": [
+        "FUN_0082c86c", 
+        "GetGameObjectTrackPointMovementModeByHandle", 
+        "FUN_0082c5c4", 
+        "FUN_007b65fc", 
+        "FUN_0082bc98"
+      ], 
+      "score": 33, 
+      "name": "FUN_007d1cf8", 
+      "addr": "007d1cf8", 
+      "n_callers": 19
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 163, 
+      "caller_sample": [
+        "FUN_00820b6c", 
+        "FUN_008242a8", 
+        "FUN_00820b0c", 
+        "FUN_00823a60", 
+        "FUN_00820b2c"
+      ], 
+      "score": 33, 
+      "name": "FUN_008207f8", 
+      "addr": "008207f8", 
+      "n_callers": 13
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 100, 
+      "caller_sample": [
+        "FUN_00826288", 
+        "FUN_00827814", 
+        "FUN_0081eba4", 
+        "FUN_00825fe0", 
+        "FUN_00814ef8"
+      ], 
+      "score": 33, 
+      "name": "FUN_0085ab7c", 
+      "addr": "0085ab7c", 
+      "n_callers": 13
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 70, 
+      "caller_sample": [
+        "FUN_0073a778", 
+        "FUN_00860dc0", 
+        "FUN_0073a744", 
+        "FUN_0078eaa0", 
+        "FUN_0078f670"
+      ], 
+      "score": 33, 
+      "name": "FUN_00863984", 
+      "addr": "00863984", 
+      "n_callers": 16
+    }, 
+    {
+      "n_callees": 3, 
+      "body_size": 53, 
+      "caller_sample": [
+        "GameObjectMyDelayExecuteState", 
+        "GroupDelayExecuteStateByHandle", 
+        "GetGroupDelayExecuteStateNameByHandle", 
+        "SetGameObjectExecuteStateCollidedGameObjectsByHandle", 
+        "SetGroupGameObjectsExecuteStateByHandle"
+      ], 
+      "score": 33, 
+      "name": "FUN_00863e74", 
+      "addr": "00863e74", 
+      "n_callers": 20
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 40, 
+      "caller_sample": [
+        "FUN_007c4cc8", 
+        "FUN_007d09e4", 
+        "FUN_007d496c", 
+        "FUN_008767fc", 
+        "FUN_007d0ad4"
+      ], 
+      "score": 33, 
+      "name": "FUN_00872dbc", 
+      "addr": "00872dbc", 
+      "n_callers": 23
+    }, 
+    {
+      "n_callees": 4, 
+      "body_size": 233, 
+      "caller_sample": [
+        "FUN_0055d034", 
+        "FUN_00869330", 
+        "FUN_00875028", 
+        "FUN_00813ff0", 
+        "FUN_0088fa20"
+      ], 
+      "score": 33, 
+      "name": "FUN_0088f7bc", 
+      "addr": "0088f7bc", 
+      "n_callers": 13
+    }, 
+    {
+      "n_callees": 3, 
+      "body_size": 80, 
+      "caller_sample": [
+        "FUN_004efde0", 
+        "FUN_004ec320", 
+        "FUN_004c96f4", 
+        "FUN_0055ddc0", 
+        "FUN_00889d14"
+      ], 
+      "score": 33, 
+      "name": "FUN_00890888", 
+      "addr": "00890888", 
+      "n_callers": 13
+    }, 
+    {
+      "n_callees": 17, 
+      "body_size": 292, 
+      "caller_sample": [
+        "FUN_008dde6c", 
+        "FUN_008dd488", 
+        "FUN_008ddc60", 
+        "FUN_008df924", 
+        "FUN_008dfb2c"
+      ], 
+      "score": 33, 
+      "name": "FUN_008e2bd8", 
+      "addr": "008e2bd8", 
+      "n_callers": 13
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 80, 
+      "caller_sample": [
+        "StrToUpperCase", 
+        "FUN_00415cb0", 
+        "FUN_008a5044", 
+        "FUN_0055b1a8", 
+        "FUN_008a1bec"
+      ], 
+      "score": 32, 
+      "name": "FUN_0040bcec", 
+      "addr": "0040bcec", 
+      "n_callers": 12
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 75, 
+      "caller_sample": [
+        "FUN_004194e8", 
+        "FUN_0042dfdc", 
+        "GetOSErrorMessage", 
+        "FUN_005adc54", 
+        "FUN_00412540"
+      ], 
+      "score": 32, 
+      "name": "FUN_00410598", 
+      "addr": "00410598", 
+      "n_callers": 14
+    }, 
+    {
+      "n_callees": 4, 
+      "body_size": 74, 
+      "caller_sample": [
+        "FUN_004194e8", 
+        "FUN_0041f674", 
+        "FUN_0041e97c", 
+        "FUN_0041eb9c", 
+        "FUN_0041e8cc"
+      ], 
+      "score": 32, 
+      "name": "FUN_00419350", 
+      "addr": "00419350", 
+      "n_callers": 14
+    }, 
+    {
+      "n_callees": 3, 
+      "body_size": 51, 
+      "caller_sample": [
+        "FUN_0041cebc", 
+        "FUN_0041bc20", 
+        "FUN_0041c8a0", 
+        "FUN_0041cfb8", 
+        "FUN_0041b118"
+      ], 
+      "score": 32, 
+      "name": "FUN_00419748", 
+      "addr": "00419748", 
+      "n_callers": 20
+    }, 
+    {
+      "n_callees": 18, 
+      "body_size": 1182, 
+      "caller_sample": [
+        "FUN_0041bc20", 
+        "FUN_0041c308", 
+        "FUN_0041c8a0", 
+        "FUN_00419f90", 
+        "FUN_0041e4cc"
+      ], 
+      "score": 32, 
+      "name": "FUN_0041d88c", 
+      "addr": "0041d88c", 
+      "n_callers": 12
+    }, 
+    {
+      "n_callees": 5, 
+      "body_size": 127, 
+      "caller_sample": [
+        "FUN_0045742c", 
+        "FUN_00458920", 
+        "FUN_0044be70", 
+        "FUN_00458ce4", 
+        "FUN_00456cd0"
+      ], 
+      "score": 32, 
+      "name": "FUN_00455588", 
+      "addr": "00455588", 
+      "n_callers": 12
+    }, 
+    {
+      "n_callees": 8, 
+      "body_size": 248, 
+      "caller_sample": [
+        "FUN_004521d0", 
+        "FUN_00469a50", 
+        "FUN_00493fec", 
+        "FUN_00468668", 
+        "FUN_0043d4e0"
+      ], 
+      "score": 32, 
+      "name": "FUN_0048e050", 
+      "addr": "0048e050", 
+      "n_callers": 12
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 58, 
+      "caller_sample": [
+        "FUN_00828914", 
+        "FUN_0088a694", 
+        "FUN_0078b8a8", 
+        "FUN_0085c8d4", 
+        "FUN_0071e438"
+      ], 
+      "score": 32, 
+      "name": "FUN_004a27d0", 
+      "addr": "004a27d0", 
+      "n_callers": 18
+    }, 
+    {
+      "n_callees": 6, 
+      "body_size": 156, 
+      "caller_sample": [
+        "FUN_004d24d8", 
+        "FUN_0055f5b0", 
+        "FUN_004d224c", 
+        "FUN_00545148", 
+        "FUN_00544be8"
+      ], 
+      "score": 32, 
+      "name": "FUN_004b0304", 
+      "addr": "004b0304", 
+      "n_callers": 12
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 85, 
+      "caller_sample": [
+        "SetGameObjectVisualPropertiesByHandle", 
+        "EffectClear", 
+        "FUN_004c46bc", 
+        "MyGameObjectPFXClear", 
+        "BaseObjectBehaviourClear"
+      ], 
+      "score": 32, 
+      "name": "FUN_004c4b00", 
+      "addr": "004c4b00", 
+      "n_callers": 12
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 39, 
+      "caller_sample": [
+        "FUN_0051c844", 
+        "FUN_0070a970", 
+        "FUN_0070d3c4", 
+        "FUN_0052edf0", 
+        "FUN_0070bdd4"
+      ], 
+      "score": 32, 
+      "name": "FUN_0051f958", 
+      "addr": "0051f958", 
+      "n_callers": 23
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 45, 
+      "caller_sample": [
+        "FUN_006cd7b4", 
+        "FUN_006cd8f4", 
+        "FUN_006cda98", 
+        "FUN_006cd774", 
+        "FUN_006cdb24"
+      ], 
+      "score": 32, 
+      "name": "FUN_006cd744", 
+      "addr": "006cd744", 
+      "n_callers": 21
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 58, 
+      "caller_sample": [
+        "BaseObjectBehaviourCreateWithKey", 
+        "GetBaseObjectBehaviourByKey", 
+        "BaseObjectEffectCreateWithKey", 
+        "GetBaseObjectEffectByKey", 
+        "BaseObjectEffectClear"
+      ], 
+      "score": 32, 
+      "name": "FUN_006d890c", 
+      "addr": "006d890c", 
+      "n_callers": 18
+    }, 
+    {
+      "n_callees": 4, 
+      "body_size": 103, 
+      "caller_sample": [
+        "FUN_00738134", 
+        "FUN_007377e4", 
+        "FUN_00738834", 
+        "FUN_00738544", 
+        "FUN_00737844"
+      ], 
+      "score": 32, 
+      "name": "FUN_00737498", 
+      "addr": "00737498", 
+      "n_callers": 12
+    }, 
+    {
+      "n_callees": 4, 
+      "body_size": 96, 
+      "caller_sample": [
+        "FUN_0078e4c0", 
+        "CreatePlayer", 
+        "FUN_007130a0", 
+        "CreatePlayerInsert", 
+        "SetPlayerRaceIndexByHandle"
+      ], 
+      "score": 32, 
+      "name": "FUN_0078e320", 
+      "addr": "0078e320", 
+      "n_callers": 12
+    }, 
+    {
+      "n_callees": 11, 
+      "body_size": 916, 
+      "caller_sample": [
+        "FUN_0078d52c", 
+        "FUN_007b59c0", 
+        "FUN_007b7d4c", 
+        "FUN_007b7264", 
+        "FUN_0078d494"
+      ], 
+      "score": 32, 
+      "name": "FUN_007b55d0", 
+      "addr": "007b55d0", 
+      "n_callers": 12
+    }, 
+    {
+      "n_callees": 3, 
+      "body_size": 59, 
+      "caller_sample": [
+        "FUN_0078f2f0", 
+        "GetGameObjectBaseNameByHandle", 
+        "GetGameObjectMyBaseName", 
+        "SetGameObjectMyChildVisibleByBaseName", 
+        "GetGameObjectChildStrExistsBaseNameByHandle"
+      ], 
+      "score": 32, 
+      "name": "FUN_007c7db8", 
+      "addr": "007c7db8", 
+      "n_callers": 18
+    }, 
+    {
+      "n_callees": 3, 
+      "body_size": 119, 
+      "caller_sample": [
+        "FUN_007cfafc", 
+        "FUN_007d3d98", 
+        "FUN_007b7d4c", 
+        "FUN_007d6968", 
+        "FUN_007b65fc"
+      ], 
+      "score": 32, 
+      "name": "FUN_007d1d34", 
+      "addr": "007d1d34", 
+      "n_callers": 12
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 57, 
+      "caller_sample": [
+        "FUN_008321a4", 
+        "FUN_00831410", 
+        "FUN_00830e78", 
+        "FUN_00830a8c", 
+        "FUN_00831828"
+      ], 
+      "score": 32, 
+      "name": "FUN_0082eb4c", 
+      "addr": "0082eb4c", 
+      "n_callers": 18
+    }, 
+    {
+      "n_callees": 3, 
+      "body_size": 111, 
+      "caller_sample": [
+        "FUN_008406f4", 
+        "FUN_00842128", 
+        "FUN_00840398", 
+        "FUN_008442b8", 
+        "FUN_0083b9d4"
+      ], 
+      "score": 32, 
+      "name": "FUN_008394e8", 
+      "addr": "008394e8", 
+      "n_callers": 12
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 7, 
+      "caller_sample": [
+        "FUN_008c4c7c", 
+        "StateMachineReloadGlobal", 
+        "FUN_00618c64", 
+        "StateMachineLibraryFlush", 
+        "FUN_00733590"
+      ], 
+      "score": 32, 
+      "name": "FUN_00863b54", 
+      "addr": "00863b54", 
+      "n_callers": 31
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 12, 
+      "caller_sample": [
+        "FUN_00588b30", 
+        "FUN_0058a3a0", 
+        "FUN_0058a6f0", 
+        "FUN_0058a234", 
+        "FUN_00588638"
+      ], 
+      "score": 32, 
+      "name": "FUN_00872ec8", 
+      "addr": "00872ec8", 
+      "n_callers": 29
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 36, 
+      "caller_sample": [
+        "FUN_006cb94c", 
+        "FUN_006d26b0", 
+        "FUN_00774de8", 
+        "FUN_0059a32c", 
+        "FUN_006d549c"
+      ], 
+      "score": 32, 
+      "name": "FUN_0088fc8c", 
+      "addr": "0088fc8c", 
+      "n_callers": 23
+    }, 
+    {
+      "n_callees": 6, 
+      "body_size": 114, 
+      "caller_sample": [
+        "FUN_005b4fdc", 
+        "FUN_00865a2c", 
+        "FUN_007393a8", 
+        "FUN_005e1be0", 
+        "FUN_00737250"
+      ], 
+      "score": 32, 
+      "name": "FUN_008958c4", 
+      "addr": "008958c4", 
+      "n_callers": 12
+    }, 
+    {
+      "n_callees": 3, 
+      "body_size": 38, 
+      "caller_sample": [
+        "FUN_005e263c", 
+        "FUN_00770330", 
+        "FUN_00629d4c", 
+        "FUN_005f6134", 
+        "FUN_00771064"
+      ], 
+      "score": 32, 
+      "name": "FUN_0089e128", 
+      "addr": "0089e128", 
+      "n_callers": 23
+    }, 
+    {
+      "n_callees": 3, 
+      "body_size": 189, 
+      "caller_sample": [
+        "FUN_008afbf0", 
+        "FUN_008b9ca4", 
+        "FUN_008a6cbc", 
+        "FUN_008bad44", 
+        "FUN_008bb080"
+      ], 
+      "score": 32, 
+      "name": "FUN_008a6a38", 
+      "addr": "008a6a38", 
+      "n_callers": 12
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 43, 
+      "caller_sample": [
+        "FUN_008ad140", 
+        "FUN_008b1d14", 
+        "FUN_008b9ca4", 
+        "FUN_008b0210", 
+        "FUN_008b8a6c"
+      ], 
+      "score": 32, 
+      "name": "FUN_008ac210", 
+      "addr": "008ac210", 
+      "n_callers": 22
+    }, 
+    {
+      "n_callees": 16, 
+      "body_size": 1230, 
+      "caller_sample": [
+        "FUN_008afbf0", 
+        "FUN_008b9ca4", 
+        "FUN_008b8a6c", 
+        "FUN_008ab958", 
+        "FUN_008ac8b0"
+      ], 
+      "score": 32, 
+      "name": "FUN_008ac3b0", 
+      "addr": "008ac3b0", 
+      "n_callers": 12
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 23, 
+      "caller_sample": [
+        "FUN_0089c3f8", 
+        "FUN_0040f1c4", 
+        "FUN_00432fa4", 
+        "FUN_00555398", 
+        "FUN_00484e2c"
+      ], 
+      "score": 31, 
+      "name": "FUN_00405670", 
+      "addr": "00405670", 
+      "n_callers": 26
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 47, 
+      "caller_sample": [
+        "FUN_00892750", 
+        "FUN_00738390", 
+        "FUN_00738134", 
+        "FUN_004c3198", 
+        "FUN_00406184"
+      ], 
+      "score": 31, 
+      "name": "FUN_00406154", 
+      "addr": "00406154", 
+      "n_callers": 20
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 24, 
+      "caller_sample": [
+        "FUN_00445a4c", 
+        "FUN_005ed960", 
+        "FUN_0048fb58", 
+        "FUN_0051a78c", 
+        "FUN_005edee8"
+      ], 
+      "score": 31, 
+      "name": "FUN_00423680", 
+      "addr": "00423680", 
+      "n_callers": 25
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 23, 
+      "caller_sample": [
+        "FUN_0056831c", 
+        "FUN_0089fca8", 
+        "FUN_008b9b28", 
+        "FUN_008a612c", 
+        "FUN_0042716c"
+      ], 
+      "score": 31, 
+      "name": "FUN_00426354", 
+      "addr": "00426354", 
+      "n_callers": 26
+    }, 
+    {
+      "n_callees": 8, 
+      "body_size": 386, 
+      "caller_sample": [
+        "FUN_00491880", 
+        "FUN_00468d94", 
+        "FUN_0048f2dc", 
+        "FUN_0046dfb8", 
+        "FUN_00432dc4"
+      ], 
+      "score": 31, 
+      "name": "FUN_00431860", 
+      "addr": "00431860", 
+      "n_callers": 11
+    }, 
+    {
+      "n_callees": 4, 
+      "body_size": 215, 
+      "caller_sample": [
+        "FUN_00444e54", 
+        "FUN_00490778", 
+        "FUN_0049317c", 
+        "FUN_00432e20", 
+        "FUN_0043275c"
+      ], 
+      "score": 31, 
+      "name": "FUN_0043206c", 
+      "addr": "0043206c", 
+      "n_callers": 11
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 41, 
+      "caller_sample": [
+        "GetMapMaxHeightInRect", 
+        "GetMapMinHeight", 
+        "FUN_007d9a98", 
+        "GetMapAverageHeight", 
+        "MathCeil"
+      ], 
+      "score": 31, 
+      "name": "FUN_00439fbc", 
+      "addr": "00439fbc", 
+      "n_callers": 21
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 35, 
+      "caller_sample": [
+        "FUN_00468020", 
+        "FUN_00469a50", 
+        "FUN_00440bb4", 
+        "FUN_0057d3e4", 
+        "FUN_008d34fc"
+      ], 
+      "score": 31, 
+      "name": "FUN_0048b2c8", 
+      "addr": "0048b2c8", 
+      "n_callers": 23
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 59, 
+      "caller_sample": [
+        "FUN_005f0da0", 
+        "SetEditorFormButtonNames", 
+        "FUN_005fa6c8", 
+        "FUN_0048c05c", 
+        "FUN_008c68b4"
+      ], 
+      "score": 31, 
+      "name": "FUN_0048ba54", 
+      "addr": "0048ba54", 
+      "n_callers": 17
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 31, 
+      "caller_sample": [
+        "FUN_00473b3c", 
+        "FUN_0048e174", 
+        "FUN_004904b4", 
+        "FUN_004794fc", 
+        "FUN_0048e860"
+      ], 
+      "score": 31, 
+      "name": "FUN_0048f054", 
+      "addr": "0048f054", 
+      "n_callers": 24
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 69, 
+      "caller_sample": [
+        "FUN_007cf588", 
+        "FUN_00717620", 
+        "FUN_004ce6a4", 
+        "FUN_007cb194", 
+        "FUN_0081d88c"
+      ], 
+      "score": 31, 
+      "name": "FUN_004a238c", 
+      "addr": "004a238c", 
+      "n_callers": 14
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 25, 
+      "caller_sample": [
+        "FUN_004f9b34", 
+        "FUN_00828914", 
+        "FUN_004f7554", 
+        "FUN_0078b8a8", 
+        "FUN_004c541c"
+      ], 
+      "score": 31, 
+      "name": "FUN_004a23f8", 
+      "addr": "004a23f8", 
+      "n_callers": 25
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 133, 
+      "caller_sample": [
+        "FUN_00716420", 
+        "FUN_007cb194", 
+        "FUN_008028ec", 
+        "FUN_007ff020", 
+        "FUN_004f4b74"
+      ], 
+      "score": 31, 
+      "name": "FUN_004a34a0", 
+      "addr": "004a34a0", 
+      "n_callers": 11
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 44, 
+      "caller_sample": [
+        "FUN_008272e0", 
+        "FUN_006eceb8", 
+        "FUN_007dc710", 
+        "FUN_0082db18", 
+        "FUN_00575d94"
+      ], 
+      "score": 31, 
+      "name": "FUN_004aa56c", 
+      "addr": "004aa56c", 
+      "n_callers": 20
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 188, 
+      "caller_sample": [
+        "FUN_004f025c", 
+        "FUN_004bec98", 
+        "FUN_004f047c", 
+        "FUN_004be8a8", 
+        "FUN_004ec794"
+      ], 
+      "score": 31, 
+      "name": "FUN_004beb0c", 
+      "addr": "004beb0c", 
+      "n_callers": 11
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 46, 
+      "caller_sample": [
+        "FreeToPoolGameObjectTimeoutHandle", 
+        "BehaviourCreateWithKey", 
+        "BaseObjectBehaviourCreate", 
+        "GameObjectPCBRemovePOByHandle", 
+        "GameObjectPCBClearPOByHandle"
+      ], 
+      "score": 31, 
+      "name": "FUN_004c4a80", 
+      "addr": "004c4a80", 
+      "n_callers": 20
+    }, 
+    {
+      "n_callees": 3, 
+      "body_size": 121, 
+      "caller_sample": [
+        "FUN_004cbd38", 
+        "FUN_004cab18", 
+        "FUN_004d08bc", 
+        "FUN_004ca27c", 
+        "FUN_004ca154"
+      ], 
+      "score": 31, 
+      "name": "FUN_004c9f24", 
+      "addr": "004c9f24", 
+      "n_callers": 11
+    }, 
+    {
+      "n_callees": 3, 
+      "body_size": 255, 
+      "caller_sample": [
+        "FUN_00788d98", 
+        "FUN_007890a4", 
+        "FUN_004d02b4", 
+        "FUN_0088e474", 
+        "FUN_004d1608"
+      ], 
+      "score": 31, 
+      "name": "FUN_004ed28c", 
+      "addr": "004ed28c", 
+      "n_callers": 11
+    }, 
+    {
+      "n_callees": 6, 
+      "body_size": 165, 
+      "caller_sample": [
+        "FUN_0082720c", 
+        "FUN_00826eb8", 
+        "FUN_008275dc", 
+        "FUN_005764f0", 
+        "FUN_0077c264"
+      ], 
+      "score": 31, 
+      "name": "FUN_004f025c", 
+      "addr": "004f025c", 
+      "n_callers": 11
+    }, 
+    {
+      "n_callees": 4, 
+      "body_size": 76, 
+      "caller_sample": [
+        "FUN_0078b8a8", 
+        "FUN_0085c8d4", 
+        "FUN_0079be44", 
+        "FUN_007e4ff8", 
+        "FUN_0079f564"
+      ], 
+      "score": 31, 
+      "name": "FUN_0050e688", 
+      "addr": "0050e688", 
+      "n_callers": 12
+    }, 
+    {
+      "n_callees": 3, 
+      "body_size": 81, 
+      "caller_sample": [
+        "UnloadAmbientThread", 
+        "SoundManagerUnloadSource", 
+        "SoundManagerRequestSource", 
+        "FUN_008365b0", 
+        "SoundManagerPreloadSource"
+      ], 
+      "score": 31, 
+      "name": "FUN_00514d0c", 
+      "addr": "00514d0c", 
+      "n_callers": 11
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 111, 
+      "caller_sample": [
+        "FUN_00531628", 
+        "FUN_005329c4", 
+        "FUN_00531f34", 
+        "FUN_005325e4", 
+        "FUN_00531cd0"
+      ], 
+      "score": 31, 
+      "name": "FUN_0051f668", 
+      "addr": "0051f668", 
+      "n_callers": 11
+    }, 
+    {
+      "n_callees": 5, 
+      "body_size": 94, 
+      "caller_sample": [
+        "FUN_005339c0", 
+        "FUN_005362fc", 
+        "FUN_005383b0", 
+        "FUN_00531938", 
+        "FUN_005380a0"
+      ], 
+      "score": 31, 
+      "name": "FUN_0053464c", 
+      "addr": "0053464c", 
+      "n_callers": 11
+    }, 
+    {
+      "n_callees": 3, 
+      "body_size": 52, 
+      "caller_sample": [
+        "FUN_005300b8", 
+        "FUN_00537364", 
+        "FUN_005380a0", 
+        "FUN_00533d40", 
+        "FUN_00537534"
+      ], 
+      "score": 31, 
+      "name": "FUN_00534c80", 
+      "addr": "00534c80", 
+      "n_callers": 18
+    }, 
+    {
+      "n_callees": 8, 
+      "body_size": 203, 
+      "caller_sample": [
+        "FUN_00539fe4", 
+        "FUN_005362fc", 
+        "FUN_005383b0", 
+        "FUN_0053a2e4", 
+        "FUN_00537364"
+      ], 
+      "score": 31, 
+      "name": "FUN_00538f84", 
+      "addr": "00538f84", 
+      "n_callers": 11
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 17, 
+      "caller_sample": [
+        "FUN_005652fc", 
+        "FUN_00565904", 
+        "FUN_005671b0", 
+        "SetLibActorImpCoronasDataByHandleByIndex", 
+        "GetLibActorImpCoronasDataByHandleByIndex"
+      ], 
+      "score": 31, 
+      "name": "FUN_0056554c", 
+      "addr": "0056554c", 
+      "n_callers": 27
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 56, 
+      "caller_sample": [
+        "LanPublicServerGetClientGamesPlayedByIndex", 
+        "LanPublicServerGetClientInfoToParserByIndex", 
+        "LanPublicServerGetClientStatesByIndex", 
+        "FUN_005b357c", 
+        "LanPublicServerGetClientGamesWinByIndex"
+      ], 
+      "score": 31, 
+      "name": "FUN_005b35f4", 
+      "addr": "005b35f4", 
+      "n_callers": 17
+    }, 
+    {
+      "n_callees": 4, 
+      "body_size": 68, 
+      "caller_sample": [
+        "FUN_005b53a8", 
+        "FUN_005b5f80", 
+        "FUN_00732ef8", 
+        "FUN_005b63d4", 
+        "FUN_005b67cc"
+      ], 
+      "score": 31, 
+      "name": "FUN_005b47f4", 
+      "addr": "005b47f4", 
+      "n_callers": 14
+    }, 
+    {
+      "n_callees": 11, 
+      "body_size": 589, 
+      "caller_sample": [
+        "FUN_005e68b0", 
+        "FUN_005e6b58", 
+        "FUN_005e6a5c", 
+        "FUN_005e67e0", 
+        "FUN_005e6370"
+      ], 
+      "score": 31, 
+      "name": "FUN_005e608c", 
+      "addr": "005e608c", 
+      "n_callers": 11
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 18, 
+      "caller_sample": [
+        "InsertCameraTrackPoint", 
+        "SetCameraTrackSmoothLocalMoveTime", 
+        "AddCameraTrack", 
+        "GetCameraCurrentTrackIndex", 
+        "GetCameraTrackSmooth"
+      ], 
+      "score": 31, 
+      "name": "FUN_00705df4", 
+      "addr": "00705df4", 
+      "n_callers": 27
+    }, 
+    {
+      "n_callees": 7, 
+      "body_size": 212, 
+      "caller_sample": [
+        "FUN_0073e954", 
+        "FUN_00741438", 
+        "FUN_007413e8", 
+        "ScreenToWorldRayCast", 
+        "FUN_008242a8"
+      ], 
+      "score": 31, 
+      "name": "FUN_00716420", 
+      "addr": "00716420", 
+      "n_callers": 11
+    }, 
+    {
+      "n_callees": 4, 
+      "body_size": 158, 
+      "caller_sample": [
+        "FUN_00734bc0", 
+        "FUN_007352b0", 
+        "FUN_00734594", 
+        "FUN_007346d8", 
+        "FUN_00734b68"
+      ], 
+      "score": 31, 
+      "name": "FUN_00734250", 
+      "addr": "00734250", 
+      "n_callers": 11
+    }, 
+    {
+      "n_callees": 5, 
+      "body_size": 334, 
+      "caller_sample": [
+        "FUN_0078b3ac", 
+        "GroupGetCenterFirstRowZByHandle", 
+        "FUN_0078d138", 
+        "FUN_0078b8a8", 
+        "FUN_00789cdc"
+      ], 
+      "score": 31, 
+      "name": "FUN_007b40c4", 
+      "addr": "007b40c4", 
+      "n_callers": 11
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 44, 
+      "caller_sample": [
+        "FUN_006542cc", 
+        "GameObjectDoProcessFriendsStateLogic1", 
+        "FUN_007684f8", 
+        "FUN_007a8124", 
+        "DoGameObjectProcLogic0AnimationReachedCavArch"
+      ], 
+      "score": 31, 
+      "name": "FUN_007c7eac", 
+      "addr": "007c7eac", 
+      "n_callers": 20
+    }, 
+    {
+      "n_callees": 9, 
+      "body_size": 272, 
+      "caller_sample": [
+        "GetGameObjectRelativeQuarterExtByHandle", 
+        "FUN_006542cc", 
+        "GetGameObjectDoProcessFriendsStateLogic0", 
+        "GameObjectDoProcessFriendsStateLogic1", 
+        "GetGameObjectRelativeQuarterIntExtByHandle"
+      ], 
+      "score": 31, 
+      "name": "FUN_007cc808", 
+      "addr": "007cc808", 
+      "n_callers": 11
+    }, 
+    {
+      "n_callees": 9, 
+      "body_size": 1193, 
+      "caller_sample": [
+        "FUN_00727504", 
+        "GetCameraAbsoluteHeightByXZ", 
+        "FUN_00810b70", 
+        "FUN_007b63e4", 
+        "GetCameraElasticAbsoluteHeightByXZ"
+      ], 
+      "score": 31, 
+      "name": "FUN_0080ffe0", 
+      "addr": "0080ffe0", 
+      "n_callers": 11
+    }, 
+    {
+      "n_callees": 8, 
+      "body_size": 860, 
+      "caller_sample": [
+        "SetGameObjectBoundingDataByHandle", 
+        "SetGameObjectBoundingSpaceByHandle", 
+        "FUN_0073ab0c", 
+        "SetGameObjectCustomBoundingAABBByHandle", 
+        "FUN_0073aac8"
+      ], 
+      "score": 31, 
+      "name": "FUN_008202a0", 
+      "addr": "008202a0", 
+      "n_callers": 11
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 61, 
+      "caller_sample": [
+        "FUN_0080d62c", 
+        "FUN_0082e14c", 
+        "FUN_0083068c", 
+        "FUN_0080ddd8", 
+        "FUN_00830bf8"
+      ], 
+      "score": 31, 
+      "name": "FUN_0082e10c", 
+      "addr": "0082e10c", 
+      "n_callers": 16
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 128, 
+      "caller_sample": [
+        "FUN_0080d62c", 
+        "FUN_00721850", 
+        "FUN_0080f710", 
+        "FUN_0080ec30", 
+        "FUN_0080f4a8"
+      ], 
+      "score": 31, 
+      "name": "FUN_0082ed4c", 
+      "addr": "0082ed4c", 
+      "n_callers": 11
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 222, 
+      "caller_sample": [
+        "FUN_00826288", 
+        "FUN_00826770", 
+        "FUN_00825fe0", 
+        "FUN_00826fa0", 
+        "FUN_008263a0"
+      ], 
+      "score": 31, 
+      "name": "FUN_0085af74", 
+      "addr": "0085af74", 
+      "n_callers": 11
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 141, 
+      "caller_sample": [
+        "FUN_00826288", 
+        "FUN_006d1854", 
+        "FUN_00826770", 
+        "FUN_00825fe0", 
+        "FUN_00826fa0"
+      ], 
+      "score": 31, 
+      "name": "FUN_0085b184", 
+      "addr": "0085b184", 
+      "n_callers": 11
+    }, 
+    {
+      "n_callees": 5, 
+      "body_size": 96, 
+      "caller_sample": [
+        "FUN_008cf208", 
+        "FUN_0074e384", 
+        "FUN_007130a0", 
+        "StateMachineReloadGUI", 
+        "FUN_0056a838"
+      ], 
+      "score": 31, 
+      "name": "FUN_00862854", 
+      "addr": "00862854", 
+      "n_callers": 11
+    }, 
+    {
+      "n_callees": 3, 
+      "body_size": 73, 
+      "caller_sample": [
+        "SetMapIntValue", 
+        "SetGroupIntValueByHandle", 
+        "SetUserIntValue", 
+        "SetGameObjectIntValueByHandle", 
+        "StateMachineSetIntValueByName"
+      ], 
+      "score": 31, 
+      "name": "FUN_008640f4", 
+      "addr": "008640f4", 
+      "n_callers": 13
+    }, 
+    {
+      "n_callees": 3, 
+      "body_size": 84, 
+      "caller_sample": [
+        "FUN_00733c28", 
+        "GetFloatValueByIndex", 
+        "StateMachineGetFloatValueByIndex", 
+        "GetGameObjectMyFloatValueInd", 
+        "GetPlayerFloatValueIndByHandle"
+      ], 
+      "score": 31, 
+      "name": "FUN_00864238", 
+      "addr": "00864238", 
+      "n_callers": 11
+    }, 
+    {
+      "n_callees": 3, 
+      "body_size": 73, 
+      "caller_sample": [
+        "StateMachineSetIntValueByIndex", 
+        "SetGUIIntValueInd", 
+        "SetPlayerIntValueIndByHandle", 
+        "SetGameObjectIntValueIndByHandle", 
+        "FUN_007352b0"
+      ], 
+      "score": 31, 
+      "name": "FUN_00864350", 
+      "addr": "00864350", 
+      "n_callers": 13
+    }, 
+    {
+      "n_callees": 4, 
+      "body_size": 169, 
+      "caller_sample": [
+        "SetPlayerArmyValueByHandle", 
+        "FUN_008640f4", 
+        "FUN_008641d8", 
+        "FUN_0070a970", 
+        "FUN_00863fd0"
+      ], 
+      "score": 31, 
+      "name": "FUN_00865458", 
+      "addr": "00865458", 
+      "n_callers": 11
+    }, 
+    {
+      "n_callees": 15, 
+      "body_size": 722, 
+      "caller_sample": [
+        "FUN_006174cc", 
+        "FUN_00617628", 
+        "FUN_0061758c", 
+        "FUN_0061ab38", 
+        "FUN_00617434"
+      ], 
+      "score": 31, 
+      "name": "FUN_0089b208", 
+      "addr": "0089b208", 
+      "n_callers": 11
+    }, 
+    {
+      "n_callees": 7, 
+      "body_size": 255, 
+      "caller_sample": [
+        "FUN_008b1d14", 
+        "FUN_008b993c", 
+        "FUN_008b8a6c", 
+        "FUN_008b98bc", 
+        "FUN_008b0784"
+      ], 
+      "score": 31, 
+      "name": "FUN_008abeb0", 
+      "addr": "008abeb0", 
+      "n_callers": 11
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 11, 
+      "caller_sample": [
+        "FUN_008b305c", 
+        "FUN_008b3478", 
+        "FUN_008b2024", 
+        "FUN_008b0c14", 
+        "FUN_008b0210"
+      ], 
+      "score": 31, 
+      "name": "FUN_008bcce0", 
+      "addr": "008bcce0", 
+      "n_callers": 29
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 34, 
+      "caller_sample": [
+        "FUN_004211ac", 
+        "CameraInfoSaveFromCurrentView", 
+        "CameraInfoReadProperties", 
+        "FUN_004291a0", 
+        "FUN_00431a74"
+      ], 
+      "score": 30, 
+      "name": "FUN_0040569c", 
+      "addr": "0040569c", 
+      "n_callers": 22
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 83, 
+      "caller_sample": [
+        "FUN_005770b0", 
+        "FUN_005405f4", 
+        "FUN_00473838", 
+        "FUN_004cbc90", 
+        "FUN_0040be30"
+      ], 
+      "score": 30, 
+      "name": "FUN_0040bddc", 
+      "addr": "0040bddc", 
+      "n_callers": 10
+    }, 
+    {
+      "n_callees": 6, 
+      "body_size": 668, 
+      "caller_sample": [
+        "FUN_0041ed94", 
+        "FUN_0041f674", 
+        "FUN_0041b118", 
+        "FUN_0041b06c", 
+        "FUN_0041bc14"
+      ], 
+      "score": 30, 
+      "name": "FUN_0041b8cc", 
+      "addr": "0041b8cc", 
+      "n_callers": 10
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 17, 
+      "caller_sample": [
+        "FUN_0056831c", 
+        "FUN_0089fca8", 
+        "FUN_008b9b28", 
+        "FUN_008a612c", 
+        "FUN_0042716c"
+      ], 
+      "score": 30, 
+      "name": "FUN_00426410", 
+      "addr": "00426410", 
+      "n_callers": 26
+    }, 
+    {
+      "n_callees": 3, 
+      "body_size": 69, 
+      "caller_sample": [
+        "FUN_0061ed34", 
+        "FUN_00615f04", 
+        "FUN_00604c74", 
+        "FUN_00617e88", 
+        "FUN_0042d538"
+      ], 
+      "score": 30, 
+      "name": "FUN_0042da78", 
+      "addr": "0042da78", 
+      "n_callers": 13
+    }, 
+    {
+      "n_callees": 3, 
+      "body_size": 84, 
+      "caller_sample": [
+        "FUN_005406d8", 
+        "FUN_00432188", 
+        "FUN_008aba04", 
+        "FUN_00540b9c", 
+        "FUN_008a0848"
+      ], 
+      "score": 30, 
+      "name": "FUN_00431678", 
+      "addr": "00431678", 
+      "n_callers": 10
+    }, 
+    {
+      "n_callees": 3, 
+      "body_size": 84, 
+      "caller_sample": [
+        "FUN_004363fc", 
+        "FUN_0048a6b4", 
+        "FUN_0043649c", 
+        "FUN_0043224c", 
+        "FUN_0048a60c"
+      ], 
+      "score": 30, 
+      "name": "FUN_00432cd4", 
+      "addr": "00432cd4", 
+      "n_callers": 10
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 153, 
+      "caller_sample": [
+        "FUN_00437600", 
+        "FUN_00438bfc", 
+        "FUN_004385a0", 
+        "FUN_0043649c", 
+        "FUN_00437580"
+      ], 
+      "score": 30, 
+      "name": "FUN_004378ac", 
+      "addr": "004378ac", 
+      "n_callers": 10
+    }, 
+    {
+      "n_callees": 1, 
+      "body_size": 30, 
+      "caller_sample": [
+        "FUN_00459cf8", 
+        "FUN_00490778", 
+        "FUN_00447b40", 
+        "FUN_0047ba80", 
+        "FUN_004482f8"
+      ], 
+      "score": 30, 
+      "name": "FUN_00460b9c", 
+      "addr": "00460b9c", 
+      "n_callers": 23
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 35, 
+      "caller_sample": [
+        "FUN_00468d94", 
+        "FUN_00468020", 
+        "FUN_00469a50", 
+        "FUN_0057d3e4", 
+        "FUN_008d34fc"
+      ], 
+      "score": 30, 
+      "name": "FUN_0048b2ec", 
+      "addr": "0048b2ec", 
+      "n_callers": 22
+    }, 
+    {
+      "n_callees": 4, 
+      "body_size": 93, 
+      "caller_sample": [
+        "FUN_00469a50", 
+        "FUN_005e9c20", 
+        "FUN_0046baa4", 
+        "FUN_00468668", 
+        "FUN_0046bde0"
+      ], 
+      "score": 30, 
+      "name": "FUN_00492558", 
+      "addr": "00492558", 
+      "n_callers": 10
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 263, 
+      "caller_sample": [
+        "FUN_004a4040", 
+        "FUN_004a3b00", 
+        "FUN_004a3a84", 
+        "FUN_004caf54", 
+        "FUN_004a3b34"
+      ], 
+      "score": 30, 
+      "name": "FUN_004a3f34", 
+      "addr": "004a3f34", 
+      "n_callers": 10
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 7, 
+      "caller_sample": [
+        "FUN_0082db18", 
+        "FUN_00558d90", 
+        "FUN_004f75bc", 
+        "FUN_0085a160", 
+        "StateGetArgDataByInd"
+      ], 
+      "score": 30, 
+      "name": "FUN_004aa618", 
+      "addr": "004aa618", 
+      "n_callers": 29
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 68, 
+      "caller_sample": [
+        "RegExprMatch", 
+        "FUN_0053b874", 
+        "FUN_00709800", 
+        "FUN_0053cbac", 
+        "FUN_0053bba4"
+      ], 
+      "score": 30, 
+      "name": "FUN_004abb24", 
+      "addr": "004abb24", 
+      "n_callers": 13
+    }, 
+    {
+      "n_callees": 9, 
+      "body_size": 776, 
+      "caller_sample": [
+        "FUN_004ffc78", 
+        "FUN_005661a0", 
+        "FUN_00501420", 
+        "FUN_00505d98", 
+        "FUN_004f83cc"
+      ], 
+      "score": 30, 
+      "name": "FUN_004f7cc8", 
+      "addr": "004f7cc8", 
+      "n_callers": 10
+    }, 
+    {
+      "n_callees": 4, 
+      "body_size": 63, 
+      "caller_sample": [
+        "FUN_007f8e50", 
+        "FUN_00879cc4", 
+        "FUN_0050b7a4", 
+        "FUN_005e291c", 
+        "FUN_00885844"
+      ], 
+      "score": 30, 
+      "name": "FUN_0050abac", 
+      "addr": "0050abac", 
+      "n_callers": 15
+    }, 
+    {
+      "n_callees": 4, 
+      "body_size": 467, 
+      "caller_sample": [
+        "FUN_00510d6c", 
+        "FUN_007acaf4", 
+        "FUN_00808580", 
+        "FUN_0050ea00", 
+        "FUN_007b7d4c"
+      ], 
+      "score": 30, 
+      "name": "FUN_0050e24c", 
+      "addr": "0050e24c", 
+      "n_callers": 10
+    }, 
+    {
+      "n_callees": 0, 
+      "body_size": 6, 
+      "caller_sample": [
+        "FUN_00835268", 
+        "FUN_00835280", 
+        "FUN_008353f8", 
+        "FUN_008352e8", 
+        "FUN_00835438"
+      ], 
+      "score": 30, 
+      "name": "FUN_00514920", 
+      "addr": "00514920", 
+      "n_callers": 29
+    }, 
+    {
+      "n_callees": 2, 
+      "body_size": 49, 
+      "caller_sample": [
+        "FUN_0051610c", 
+        "FUN_00833b04", 
+        "FUN_00516fa4", 
+        "FUN_00515b34", 
+        "SetSndSoundSourceName"
+      ], 
+      "score": 30, 
+      "name": "FUN_005151e8", 
+      "addr": "005151e8", 
+      "n_callers": 18
+    }
+  ]
+}

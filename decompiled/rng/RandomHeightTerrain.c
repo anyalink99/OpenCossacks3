@@ -3,7 +3,7 @@
 // signature: DWS-native: procedure RandomHeightTerrain(const x, y: Integer; const round: Boolean; const mb: Integer; const delta: Float)
 // body_size: 53
 // callers:   (none)
-// callees:   FUN_007101f8, FUN_0080f978, GetGameManager
+// callees:   FUN_007101f8, FUN_0080f978, GetDMScriptRoot
 // ----------------------------------------------------------------------
 
 
@@ -18,11 +18,11 @@ void __stdcall RandomHeightTerrain(int x,int y,bool round,int mb,float delta)
   uint uVar3;
   undefined4 uVar4;
   
-  iVar1 = GetGameManager();
+  iVar1 = GetDMScriptRoot();
   if (*(int *)(iVar1 + 0x4c) != 0) {
     uVar2 = (uint)round;
     uVar3 = mb & 0xff;
-    iVar1 = GetGameManager();
+    iVar1 = GetDMScriptRoot();
     uVar4 = FUN_007101f8(*(undefined4 *)(iVar1 + 0x4c));
     FUN_0080f978(uVar4,x,y,delta,uVar3,uVar2);
   }
