@@ -1,0 +1,18 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local Ghidra projects (huge binary blobs — kept under C:/re/, not in repo)
+*.gpr
+*.rep/
+*.lock
+*.lock~
+
+# Headless analyzer logs
+*.log
+analyzeHeadless_*.log
+
+# Ad-hoc dumps from headless runs that aren't part of the curated corpus
+tooling/scratch/
