@@ -1,0 +1,17 @@
+# RNG subsystem — first deep-RE target
+# Two different SetRandomKey addresses found by Pass 2 — likely one for
+# runtime sync and one for map gen. Need to see implementations side by side.
+
+SetRandomKey
+GetRandomKey
+Random
+RandomExt
+SetRandomExtKey64
+GetRandomExtKey64
+SetMapGeneratorRandomKey
+GetMapGeneratorRandomKey
+SetGlobalMapGeneratorRandomKey
+GetGlobalMapGeneratorRandomKey
+GetPlayerCubeRandomValue
+RandomHeightTerrain
+MakeRandomClouds

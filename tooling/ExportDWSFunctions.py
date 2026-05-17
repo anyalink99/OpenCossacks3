@@ -5,7 +5,7 @@
 
 import json
 
-OUT_PATH = r"C:\re\out\named_functions.json"
+OUT_PATH = r"C:\projects\other\cossacks-deep\derived\named_functions.json"
 
 fm = currentProgram.getFunctionManager()
 listing = currentProgram.getListing()

@@ -6,7 +6,7 @@ import json
 from ghidra.program.model.symbol import SourceType
 from ghidra.program.model.listing import CodeUnit
 
-JSON_PATH = r"C:\re\out\dws_native_signatures.json"
+JSON_PATH = r"C:\projects\other\cossacks\derived\dws_native_signatures.json"
 
 def to_addr(va_str):
     return currentProgram.getAddressFactory().getDefaultAddressSpace().getAddress(

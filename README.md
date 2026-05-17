@@ -13,50 +13,144 @@ Cossacks 3 — закрытый коммерческий продукт комп
 наблюдаемое поведение, формулы и анализы открытых скриптов из
 `data/scripts/`. Всё, что требует чтения бинаря, живёт здесь.
 
-## Структура
+## Структура репо
 
 ```
-decompiled/   Сырые декомпиляции из Ghidra, сгруппированы по подсистемам.
-              Формат: <name>.c с pascal-сигнатурой в шапке и кодом из
-              декомпилятора ниже. Это источник истины — переэкспортировать
-              из Ghidra, когда устареет.
-
-findings/     Рукописные разборы, синтезированные из декомпиляций. Один
-              .md на одну тему (rng_implementation.md,
-              engine_overview.md и т. д.). Ссылаются на decompiled/
-              как на доказательную базу.
-
-tooling/      Скрипты Ghidra и launcher'ы headless-режима, которыми мы
-              получаем декомпиляции. Единый источник истины — копии в
-              `C:\Users\stasi\ghidra_scripts\` и
-              `C:\re\ghidra\Ghidra\Features\Base\ghidra_scripts\` —
-              это мирроры.
+README.md                этот файл — карта репо и поток работы
+.gitignore               исключает Ghidra-проекты, лог-файлы, snapshots/
+decompiled/              сырые .c-выгрузки из Ghidra, по подсистемам
+findings/                рукописные заметки по конкретным механизмам
+tooling/                 Ghidra-скрипты, headless-launcher'ы, шаблоны
+derived/                 канонические машинные артефакты RE
 ```
 
-## Проекты Ghidra
+### `decompiled/`
 
-- **Живой** `C:\re\projects\cossacks` — интерактивная копия пользователя
-  (открывается через `C:\re\ghidra\ghidraRun.bat`).
-- **Read-only mirror** `C:\re\projects_ro\cossacks` — для headless-скриптов
-  Claude, когда живой проект заблокирован GUI.
-  Пересинхронизировать после переименований/правок структур в живом:
+Один `.c` на функцию. Шапка — машинно-сгенерированные метаданные
+(адрес, имя, pascal-сигнатура, размер тела, вызывающие/вызываемые), дальше
+декомпиляция из Ghidra. Группируем по подсистемам (`rng/`, `pathfinding/`,
+`sync/`, ...). Источник истины — Ghidra-база; при изменении имён или
+структур переэкспортировать.
 
-  ```
-  rm -rf C:/re/projects_ro/*
-  cp -r C:/re/projects/* C:/re/projects_ro/
-  rm -f C:/re/projects_ro/*.lock C:/re/projects_ro/*.lock~
-  ```
+### `findings/`
+
+Одна `.md` на одну тему. Структура: TL;DR → карта адресов → разделы по
+конкретным функциям/механизмам → выводы и открытые вопросы → перекрёстные
+ссылки.
+
+Текущий набор:
+- `engine_overview.md` — карта движка верхнего уровня
+- `decompilation_handbook.md` — как читать декомпиляцию, идиомы Delphi/Ghidra
+- `rng_implementation.md` — первая закрытая тема
+
+### `tooling/`
+
+Единый источник истины для Ghidra-скриптов. Копии в
+`~/ghidra_scripts/` и `C:/re/ghidra/Ghidra/Features/Base/ghidra_scripts/` —
+**мирроры**. При правке любого скрипта здесь — нужно
+синхронизировать копии (см. §«Поток работы» ниже).
+
+| Файл | Назначение |
+|---|---|
+| `AnnotateCossacksNative.py` | Pass 1: расставляет labels на signature-строки в .rdata |
+| `AnnotateCossacksNativeP2.py` | Pass 2: через xref'ы переименовывает реальный код функций |
+| `ExportDWSFunctions.py` | Выгружает `derived/named_functions.json` |
+| `DecompileByName.py` | Batch-декомпиляция по списку имён в `decomp/` |
+| `run_decompile.bat` | Headless-launcher для DecompileByName.py против `_ro` мирора |
+| `snapshot_ghidra.bat` | Снимок живого Ghidra-проекта в `C:/re/snapshots/` (вне репо) |
+| `sample_request.txt` | Пример формата request-файла для DecompileByName.py |
+
+### `derived/`
+
+Канонические машинные артефакты, которые имеет смысл держать в репо
+(не пере-генерируются мгновенно, переживают сессии):
+
+| Файл | Размер | Источник | Зачем |
+|---|---|---|---|
+| `named_functions.json` | ~1.2 MB | `ExportDWSFunctions.py` против Ghidra-базы | Индекс всех 5613 именованных функций (имя, адрес, размер, plate-comment, callers). Я по нему фильтрую/ищу при выборе следующих целей декомпиляции. |
+| `cossacks_idr.map` | ~1.3 MB | IDR против `cossacks.exe` | Borland-MAP с именами RTL и WinAPI-импортов. Полезно для опознания вызовов в декомпиляции и потенциально для импорта в Ghidra. |
+
+**Не лежит здесь, потому что живёт в публичном репо:**
+- `derived/dws_native_signatures.json` (2.8 MB) — pascal-сигнатуры
+  4856 native. Это **public API**, описывает что движок выставляет в
+  открытые скрипты. Сами скрипты с этими именами лежат в
+  `data/scripts/`, так что сигнатуры публичны по определению. Источник
+  правды — `parser/engine_recon/extract_dws_signatures.py` в публичном
+  репо; аннотаторы здесь читают этот файл по абсолютному пути.
+
+## Внешние ресурсы (вне репо, но критичные)
+
+```
+C:\re\ghidra\                     ← Ghidra 12.1 PUBLIC (инструмент, ~1.5 GB)
+C:\re\idr\                        ← IDR (инструмент, ~5 MB)
+C:\re\projects\                   ← живой Ghidra-проект (~200 MB)
+C:\re\projects_ro\                ← read-only mirror живого (~200 MB)
+C:\re\snapshots\                  ← датированные снапшоты (вне git, не в репо)
+C:\re\out\                        ← scratch: decompile_request.txt, decomp/
+```
+
+Ghidra-проекты не в git: 200 MB бинарного блоба, меняется при каждом
+открытии. Восстановимость: при потере живого проекта можно регенерировать
+за ~5 минут (см. §«Восстановление с нуля»). Снапшоты — для защиты
+ручных правок (rename'ы структур, кастомные комментарии), которые Pass-2
+не воспроизводит.
 
 ## Поток работы
 
-1. Claude выбирает цель (функция или подсистема, которую нужно понять).
-2. `tooling/run_decompile.bat` (или прямой headless-вызов) пишет
-   `decompiled/<area>/<func>.c`.
-3. Claude читает декомпиляции, пишет/обновляет `findings/<topic>.md`,
-   коммитит.
-4. Поведенческие выводы, которые безопасно опубликовать, перегоняются
-   в публичный репо в `internals/engine/<topic>.md` — без сырого
-   декомпилированного кода, только формулы, FSM, последовательности.
+### Стандартный цикл: «понять подсистему X»
+
+1. **Выбрать функции** — посмотреть `derived/named_functions.json`,
+   собрать 10–30 имён по теме.
+2. **Записать в request** — `C:\re\out\decompile_request.txt`, одно
+   имя на строку.
+3. **Запустить headless** — `tooling/run_decompile.bat`. Идёт против
+   `C:\re\projects_ro\`, не конфликтует с GUI.
+4. **Перенести в репо** — `mv C:\re\out\decomp\*.c
+   decompiled/<subsystem>/`.
+5. **Написать finding** — `findings/<topic>.md` по шаблону из
+   `decompilation_handbook.md` §9.
+6. **Закоммитить** — `git commit -m "topic: ..."`.
+
+### Пересинхронизация `_ro` мирора
+
+После заметных правок в живом Ghidra-проекте (rename'ы, типизация
+структур, кастомные комментарии):
+
+```bash
+rm -rf C:/re/projects_ro/* && cp -r C:/re/projects/* C:/re/projects_ro/
+rm -f C:/re/projects_ro/*.lock C:/re/projects_ro/*.lock~
+```
+
+### Синхронизация tooling/ копий
+
+Если правил `tooling/*.py`, обнови мирроры:
+
+```bash
+cp C:/projects/other/cossacks-deep/tooling/*.py C:/Users/stasi/ghidra_scripts/
+cp C:/projects/other/cossacks-deep/tooling/*.py C:/re/ghidra/Ghidra/Features/Base/ghidra_scripts/
+```
+
+### Снапшот живого Ghidra-проекта
+
+`tooling/snapshot_ghidra.bat` (закрыть GUI перед запуском). Создаёт
+`C:\re\snapshots\<datestamp>\` со всем содержимым `projects/`. Эти
+снапшоты вне репо.
+
+## Восстановление с нуля
+
+Если потерян живой Ghidra-проект (`C:\re\projects\`), а снапшота нет:
+
+1. Открыть Ghidra, создать новый проект в `C:\re\projects\`.
+2. Import `C:\Program Files (x86)\Steam\steamapps\common\Cossacks 3\cossacks.exe`.
+3. Auto-analyze (~3 минуты).
+4. Run `tooling/AnnotateCossacksNativeP2.py` через Script Manager. Берёт
+   `derived/dws_native_signatures.json` из публичного репо, именует все
+   4856 функций.
+5. Save проект.
+6. Опционально — `tooling/ExportDWSFunctions.py` обновит
+   `derived/named_functions.json`.
+
+Полный цикл — 5 минут на быстрой машине.
 
 ## Язык
 

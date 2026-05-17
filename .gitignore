@@ -16,3 +16,8 @@ analyzeHeadless_*.log
 
 # Ad-hoc dumps from headless runs that aren't part of the curated corpus
 tooling/scratch/
+
+# Snapshots живут вне репо (в C:/re/snapshots/) — здесь только tombstone
+# на случай если кто-то по ошибке создаст папку внутри:
+snapshots/
+
