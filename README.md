@@ -42,6 +42,7 @@ derived/                 канонические машинные артефа�
 - `engine_overview.md` — карта движка верхнего уровня
 - `decompilation_handbook.md` — как читать декомпиляцию, идиомы Delphi/Ghidra
 - `rng_implementation.md` — закрытая тема: четыре независимых seed-хранилища, `Random` vs `RandomExt`, тонкости именования `SetRandomKey`
+- `struct_layouts.md` — layout-ы ключевых структур (DMScriptRoot топ-горячие offsets, MapGenState, GlobalMapGenState). Дополняются точечно по подсистемам
 - `cleanup_log.md` — журнал cleanup-проходов с примерами «до и после», self-correction по интерпретации RNG, план на следующие проходы
 
 ### `tooling/`
@@ -62,6 +63,9 @@ derived/                 канонические машинные артефа�
 | `ListCallingConventions.py` | Утилита-проба: показывает доступные calling convention'ы в проекте (так зафиксировали, что default для этой PE32 — `__register`) |
 | `ExportDWSFunctions.py` | Выгружает `derived/named_functions.json` — индекс именованных функций для query/поиска |
 | `ExportAnonymousCandidates.py` | Выгружает `derived/anonymous_candidates.json` — топ-500 ещё анонимных FUN_xxxxxxxx с эвристикой «callers + body_size», источник для следующих кандидатов в `NameKnownAnonymous.py` |
+| `CategoriseNamedFunctions.py` | Кластеризует 5619 именованных функций по name-prefix в 145 бакетов / 70 топ-папок. Результат — `derived/function_categories.json` |
+| `TypeStructs.py` | Определяет partial-struct'ы в Ghidra `/Cossacks/` (сейчас: `MapGenState`, `GlobalMapGenState`). Не auto-применяется к переменным — это отдельная операция. Дополняется по мере раскопок |
+| `DecompileAll.py` | Bulk-декомпиляция всех 5619 функций в `decompiled/<bucket>.c` (один `.c` на категорию, с TOC). Используется как массовый refresh после cleanup-проходов |
 | `DecompileByName.py` | Batch-декомпиляция по списку имён в `decomp/` |
 | `run_decompile.bat` | Headless-launcher для DecompileByName.py против `_ro` мирора |
 | `snapshot_ghidra.bat` | Снимок живого Ghidra-проекта в `C:/re/snapshots/` (вне репо) |

@@ -274,6 +274,46 @@ float __stdcall RandomExt(void)
   MapGen state). Серьёзная работа, имеет смысл когда копаем конкретную
   подсистему глубоко.
 
+### Второй проход 2026-05-18 — иерархия и bulk-decompile
+
+**Контекст:** до этого `decompiled/rng/` была разовая папка наугад,
+полагались на on-demand декомпиляции. После — нужен системный обзор.
+
+Сделано:
+1. **`tooling/CategoriseNamedFunctions.py`** — двухуровневая (где нужно
+   трёхуровневая) кластеризация имён по «топик»-токену после strip'а
+   verb-prefix'ов (Get/Set/Is/...). Свёртка мелких бакетов в `_misc`,
+   спец-маршрут для WinAPI-thunks (`_imports/winapi`). Результат:
+   **5619 функций в 145 бакетах, 70 топ-папок**.
+2. **`tooling/DecompileAll.py`** — bulk-декомпиляция в **aggregated**
+   формат: один `.c` на бакет вместо одного на функцию. С TOC в начале
+   и метаданными перед каждым телом. Размер: **6 MB / 145 файлов**
+   вместо потенциальных 22 MB / 5618 файлов.
+3. **`tooling/TypeStructs.py`** — определены первые два partial-struct'а
+   в Ghidra `/Cossacks/`: `MapGenState` (поля `seed_lo` @ +0x18,
+   `seed_hi` @ +0x1c) и `GlobalMapGenState` (`seed_lo` @ +0x108,
+   `seed_hi` @ +0x10c). **Не auto-применяются** к переменным — это
+   разовая ручная операция в Ghidra или отдельный pass.
+4. **`findings/struct_layouts.md`** (новый) — карта верхнего уровня
+   `DMScriptRoot`: 180 полей, топ-горячие offsets, 2-уровневые
+   chain'ы. Не претендует на полноту — растёт по мере конкретных
+   расследований.
+
+**Принципиальное решение по типизации struct'ов:** полная типизация
+`DMScriptRoot` со всеми 180 полями нецелесообразна — большинство полей
+мы не понимаем семантически, типизация `field_0x10` = бессмысленное
+переименование. Делаем точечно: когда подсистема исследуется и нужны
+именованные поля — определяем struct по тому, что мы реально знаем.
+
+**Что осталось шумом после прохода 2:**
+
+- В декомпиляциях по-прежнему видны цепочки `*(int *)(*(int *)(...
+  + 0x4c) + 0x5c)` для большинства полей. Это будет так всегда, пока
+  не определим имена для конкретных подсистем.
+- `_imports/winapi.c` — 753 WinAPI-thunks, каждая по 6 байт. Шумный
+  бакет, но семантически однородный (один большой «здесь живут все
+  WinAPI-импорты»).
+
 ### План на следующие проходы
 
 1. **Кандидаты на следующее наименование (через `derived/anonymous_candidates.json`):**
@@ -319,10 +359,14 @@ float __stdcall RandomExt(void)
    tooling/CleanupDWSNatives.py           (~1 мин — типы + stdcall)
    tooling/NameKnownAnonymous.py          (мгновенно — 7 имён)
    tooling/TypeRTLHelpers.py              (мгновенно — 5 RTL-сигнатур)
+   tooling/TypeStructs.py                 (мгновенно — MapGenState + GlobalMapGenState)
    tooling/ExportDWSFunctions.py          (~1 мин — обновить named_functions.json)
-   tooling/ExportAnonymousCandidates.py   (~1 мин — derived/anonymous_candidates.json)
+   tooling/CategoriseNamedFunctions.py    (~1 мин — function_categories.json)
+   tooling/ExportAnonymousCandidates.py   (~1 мин — anonymous_candidates.json)
+   tooling/DecompileAll.py                (~5-10 мин — все 5618 функций в decompiled/)
    ```
 3. Опционально: пересинхронизировать `_ro` mirror.
 
-Итого ~5 минут на восстановление **полного** базового состояния
-проекта со всеми именами, типами и аннотациями.
+Итого ~10-15 минут на восстановление **полного** базового состояния
+проекта со всеми именами, типами, аннотациями, категоризацией и
+аггрегированным decompiled-корпусом.
