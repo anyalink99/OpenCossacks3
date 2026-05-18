@@ -216,6 +216,39 @@ def main():
     print("  +0x00  ptr    class_ref (vtbl: +0x54=GetIntProperty, +0x58=GetFloatProperty)")
     print("  +0x08  PChar  key")
 
+    # === TTopology: partial ===
+    # Pathfinding zone-graph + bypass map. Resolved via
+    # *(*(*(root + 0x4c) + 0x5c) + 4) + 0x60.
+    # Confirmed from: _Topology_Build, _Topology_UpdateRect,
+    # _Topology_FindPathAroundCollision, _Topology_GetCellZoneIndex.
+    ttopo = get_or_create_struct(dtm, "/Cossacks", "TTopology", 0x80)
+    add_field(ttopo, 0x04, IntegerDataType(), "width_in_zones")
+    add_field(ttopo, 0x08, IntegerDataType(), "height_in_zones")
+    add_field(ttopo, 0x0c, IntegerDataType(), "zone_size_tiles")
+    add_field(ttopo, 0x10, IntegerDataType(), "max_zone_size")
+    add_field(ttopo, 0x14, PointerDataType(), "world")
+    add_field(ttopo, 0x18, IntegerDataType(), "query_context")
+    add_field(ttopo, 0x1c, IntegerDataType(), "saved_context")
+    add_field(ttopo, 0x2c, IntegerDataType(), "buffer_size")
+    add_field(ttopo, 0x30, IntegerDataType(), "connection_radius")
+    add_field(ttopo, 0x34, IntegerDataType(), "path_iteration_counter")
+    add_field(ttopo, 0x38, PointerDataType(), "dynamic_obstacles_list")
+    add_field(ttopo, 0x4c, PointerDataType(), "zones_list")
+    add_field(ttopo, 0x50, PointerDataType(), "bypass_map_rows")
+    print()
+    print("Defined TTopology (size 0x80):")
+    print("  +0x04 int      width_in_zones")
+    print("  +0x08 int      height_in_zones")
+    print("  +0x0c int      zone_size_tiles")
+    print("  +0x10 int      max_zone_size")
+    print("  +0x14 ptr      world (TWorldGrid; carries walkability cmp_mode at +0x28, cmp_val at +0x14)")
+    print("  +0x2c int      buffer_size")
+    print("  +0x30 int      connection_radius")
+    print("  +0x34 int      path_iteration_counter (bumped per pathfind)")
+    print("  +0x38 ptr      dynamic_obstacles_list (TList; TopologyAddPathGameObject appends here)")
+    print("  +0x4c ptr      zones_list (TList of TZone)")
+    print("  +0x50 ptr      bypass_map_rows (2D array; [i][j] -> (zone_idx, path_idx) pair)")
+
     # === TAIRegion: partial ===
     # Resolved via ValidateAIRegionHandle.
     taireg = get_or_create_struct(dtm, "/Cossacks", "TAIRegion", 0x80)

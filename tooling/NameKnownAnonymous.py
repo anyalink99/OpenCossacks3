@@ -364,6 +364,93 @@ NAMES = [
      "Return total state count in a TStateMachine. Used by "
      "_StateMachine_GetStateByName as the loop bound."),
 
+    # === Phase 10: Topology / pathfinding internals (closes "units path into water" question) ===
+    # The pathfinding engine in C3 is a two-level zone-graph (TTopology) plus a
+    # low-level bypass map. Walkability is checked by a parametric predicate
+    # (_World_IsCellWalkable) whose comparison mode and value are set on the
+    # query struct, NOT passed per-call. Stale/wrong filter -> wrong walkability.
+    ("0x0084a7d8", "_World_IsCellWalkable",
+     "Walkability predicate. Signature (world: TWorldGrid*, x, y: int) -> "
+     "bool. Returns 1 if cell at (x,y) is walkable for the query class "
+     "encoded in world.+0x14 (cmp_val) + world.+0x28 (cmp_mode: 0/1 = "
+     "always walkable, 2 = blocked if cell_class<=cmp, 3 = <, 4 = !=, "
+     "5 = > only, 6 = >=, 7 = =). cell+0x1c = tile_class; if ==1 always "
+     "walkable. cell+0x8/+0xc = occupier list; checked the same way."),
+    ("0x007de2c0", "_Topology_UpdateRect",
+     "Inner of TopologyUpdate(minx,miny,maxx,maxy). Re-runs the build "
+     "phases on the dirty rectangle: re-classify tiles, rebuild zone "
+     "graph for affected zones, recompute weights and bypass map. "
+     "Critical for keeping pathfind correct after wall/palisade placement."),
+    ("0x007dcbc0", "_Topology_Build",
+     "Inner of TopologyBuild. Full rebuild: clears the entire bypass "
+     "map, runs all 7 build phases (classify->graph->connections->"
+     "weights->validate->bypass map->finalize). Expensive; called at map "
+     "load and from script via TopologyBuild()."),
+    ("0x007dfe14", "_Topology_FindPathAroundCollision",
+     "Inner of TopologyGetPathAroundCollision(xS,yS,xE,yE). Walks a 3x3 "
+     "neighbourhood of the start/end tiles to find walkable seed; then "
+     "runs a flood-search (FUN_007df9d0) until reaching the end. If end "
+     "unreachable directly, splits along a midpoint and recurses. The "
+     "3x3 fallback is what makes units 'creep' into water tiles when "
+     "all dry neighbours are occupied by other units/buildings."),
+    ("0x007df9d0", "_Topology_FloodSearch",
+     "Greedy BFS-like flood from (start_x, start_y) toward (end_x, "
+     "end_y) marking the bypass map cells. For each step, scans the "
+     "3x3 neighbourhood, picks the cell that maximises Chebyshev "
+     "distance toward the goal AND passes _World_IsCellWalkable + line "
+     "test FUN_007df160. Returns the next cell to step into."),
+    ("0x007dcdf0", "_Topology_ClassifyTilesIntoZones",
+     "Build phase 1: place zones on a regular grid (zone_size in "
+     "topology.+0xc), then for each tile NOT yet assigned and NOT "
+     "blocked (_Topology_IsCellBlocked), flood-fill the 8 neighbours "
+     "into the current zone via _Topology_QueueCellForFlood. Each "
+     "connected walkable region becomes ONE zone."),
+    ("0x007dd27c", "_Topology_BuildZoneGraph",
+     "Build phase 2: compute zone-to-zone adjacency lists. For each "
+     "boundary cell between two zones, add neighbour links."),
+    ("0x007dd574", "_Topology_ComputeConnections",
+     "Build phase 3: compute zone connection records (the actual "
+     "paths between adjacent zones along their shared boundary)."),
+    ("0x007ddd78", "_Topology_ComputeZoneWeights",
+     "Build phase 4: compute weight/cost for each zone (based on size, "
+     "internal obstacles, etc.) for use in A* over the zone graph."),
+    ("0x007dde58", "_Topology_FinalizeZones",
+     "Build phase 5: validate / optimise zone structures. Takes a "
+     "boolean (1 = full validation, 0 = incremental from "
+     "TopologyUpdate)."),
+    ("0x007dc66c", "_Topology_ComputeBypassMap",
+     "Build phase 6: compute the low-level bypass map (topology.+0x50) "
+     "from the zone graph. The bypass map is a 2D array of (zone_index, "
+     "path_index) entries used for fine-grained navigation within a "
+     "zone or between adjacent zones."),
+    ("0x007dc710", "_Topology_PostBuildFinalize",
+     "Build phase 7: final pass after bypass map is computed. Likely "
+     "reconnects floating zones or marks complete-ness flag."),
+    ("0x007dafb8", "_Topology_GetCellZoneIndex",
+     "Returns the zone index of cell (x, y), or -1 if cell has no "
+     "zone (blocked / outside)."),
+    ("0x007daff8", "_Topology_SetCellZoneIndex",
+     "Sets the zone index for cell (x, y) in topology's tile->zone "
+     "lookup. Used during build/update phases."),
+    ("0x007db07c", "_Topology_SetCellPathIndex",
+     "Sets the bypass map path-index for cell (x, y) (second half of "
+     "the bypass map entry)."),
+    ("0x007db0c0", "_Topology_GetWorld",
+     "Returns topology.+0x14, the TWorldGrid* that the walkability "
+     "predicate operates on."),
+    ("0x007dc60c", "_Topology_AddPathGameObject",
+     "Add a TGameObject to topology's dynamic-obstacles list "
+     "(topology.+0x38). Type-checked via _System_IsClass with "
+     "PTR_FUN_007c31ac (TGameObject vtable). Called from script via "
+     "TopologyAddPathGameObjectByHandle when a unit becomes a path "
+     "obstacle for other units."),
+    ("0x007cdacc", "_TGameObject_GetCollisionRadius",
+     "Polymorphic collision-radius accessor. If go.+0xa0 byte flag is "
+     "0, returns scalar radius via FUN_004ca7dc. Else, computes bbox "
+     "radius from go.+0x98 vector via FUN_0081f8a4. Called by "
+     "GetGameObjectCollisionRadiusByHandle and "
+     "GetGameObjectMyCollisionRadius."),
+
     # === Delphi RTL System.Random (the classical 32-bit LCG) ===
     # IMPORTANT: this mutates DAT_008f2008 (System.RandSeed),
     # NOT DAT_009048d4 (which is the SetRandomKey/RandomExt 64-bit seed).

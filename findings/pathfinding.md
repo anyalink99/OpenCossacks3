@@ -148,6 +148,129 @@ worker thread из пула) и `FUN_007d9374` (вероятно — submit path
    которая собственно выполняется в каждом треде. Это сердце
    pathfind-алгоритма.
 
+## Второй уровень — `TTopology` (zone-граф)
+
+**Открытие 2026-05-18:** в C3 pathfinding **двухуровневый**. PathDataThread —
+это исполнительный пул async-A*, но **граф** для поиска строится
+отдельной системой `TTopology` (~68 DWS-функций в `decompiled/topology.c`).
+
+### Архитектура
+
+```
+DMScriptRoot
+  └─ +0x4c
+       └─ +0x5c
+            └─ +4 (PathDataThread pool)
+                 └─ +0x60 (TTopology)
+                       ├─ +0x04  width  (in zones)
+                       ├─ +0x08  height (in zones)
+                       ├─ +0x0c  zone_size_tiles
+                       ├─ +0x14  TWorldGrid* (на нём cmp_mode/cmp_val)
+                       ├─ +0x38  dynamic obstacles list
+                       ├─ +0x4c  zones (TList of TZone)
+                       └─ +0x50  bypass map (2D, low-level walkability)
+```
+
+Зоны строятся на регулярной grid'е (`zone_size_tiles` на сторону), потом
+flood-fill'ом расширяются на все связные walkable-тайлы. Каждая зона
+получает соседей, веса, connections. Поверх — bypass map: 2D-массив
+ячеек, где для каждого тайла хранится `(zone_index, path_index)`.
+
+### Сборка топологии (`_Topology_Build`, FUN_007dcbc0)
+
+Полная пересборка, 7 фаз:
+
+| Фаза | Функция | Что делает |
+|---|---|---|
+| 1 | `_Topology_ClassifyTilesIntoZones` | Разместить зоны + flood-fill в свободные тайлы |
+| 2 | `_Topology_BuildZoneGraph` | Соседи зон по тайлам границы |
+| 3 | `_Topology_ComputeConnections` | Connection-records (пути между соседними зонами) |
+| 4 | `_Topology_ComputeZoneWeights` | Вес зоны для A* |
+| 5 | `_Topology_FinalizeZones(full=1)` | Валидация |
+| 6 | `_Topology_ComputeBypassMap` | Low-level bypass map |
+| 7 | `_Topology_PostBuildFinalize` | Финализация |
+
+Дорогая операция. На карте 256×256 тайлов с зоной 16×16 — это 256
+зон + flood-fill всего поля.
+
+### Инкрементальное обновление (`_Topology_UpdateRect`, FUN_007de2c0)
+
+`TopologyUpdate(minx, miny, maxx, maxy)` вызывает её. Алгоритм:
+
+1. Найти все зоны, чьи тайлы пересекают bbox; пометить их «грязными» (`zone.+0x31 = 1`).
+2. Для всех cell'ов в bbox: если их зона грязная — удалить запись (zone-idx → -1, path-idx → -1).
+3. Перезапустить фазы 1-3 (re-classify, re-graph, re-connections) **только для грязного bbox** — расширенного до соседей грязных зон.
+4. Перерасчитать веса (фаза 4), инкрементальная валидация (`_Topology_FinalizeZones(full=0)`).
+5. Перерасчитать bypass map только в bbox.
+
+**Ключевое для багов:** обновление **не выходит за пределы bbox**, который дал caller. Если скрипт строит частокол и вызывает `TopologyUpdate` для bbox самой постройки — соседние зоны не пересчитываются, **зональные connections через эту постройку остаются**. Path-engine верит, что зоны соединены, а физически — нет.
+
+## Walkability predicate — `_World_IsCellWalkable` (FUN_0084a7d8)
+
+Параметрический; **параметры не передаются per-call**, а лежат на query-структуре (TWorldGrid):
+
+| Поле | Что |
+|---|---|
+| `world.+0x14` | `cmp_val` (число для сравнения с `tile_class`) |
+| `world.+0x28` | `cmp_mode` (1 байт): `0/1` = всегда walkable; `2` = blocked если `tile_class <= cmp_val`; `3` = `<`; `4` = `!=`; `5` = `>`; `6` = `>=`; `7` = `=` |
+
+Для каждого тайла:
+
+1. Если `cell.+0x1c == 1` (tile_class `1`) → walkable (земля без модификаторов).
+2. Иначе по `cmp_mode` проверить tile_class против `cmp_val`. Если выходит «blocked» — return 0.
+3. Иначе пройти список occupier'ов (`cell.+0x8`, длина `cell.+0xc`). Для каждого, кроме самого query-объекта, проверить тем же режимом — если occupier «выше класса» (или что задаёт mode) — блокирует.
+4. Иначе → walkable.
+
+**Где «вода»:** вода — это просто `tile_class` ≠ 1. Допустим `tile_class = 5` для мелководья, `6` для глубокой воды.
+
+| Юнит | Желаемый запрос | cmp_mode | cmp_val |
+|---|---|---|---|
+| Пехота | блокировать всё ≥ 5 | 6 (`val ≤ cls` блок) | 5 |
+| Корабль | блокировать всё ≤ 4 | 3 (`cls < val` блок) | 5 |
+| Крестьянин (умеет в мелководье) | блокировать только 6 | 4 (`cls != val` ... здесь не подходит) | ... |
+
+То есть **walkability — это функция класса юнита, выраженная в (mode, val) на world-объекте**. Если кто-то поставил «walkable for any» (mode=0) и не сбросил перед другим запросом — pathfinder бодро ходит ВЕЗДЕ, включая воду.
+
+## Почему юниты заходят в воду
+
+Совместная вина трёх механизмов:
+
+### Причина А: stale topology graph
+
+Stale connection через свежепостроенную стену → A* возвращает путь через стену → исполнитель пути упирается → fallback на `TopologyGetPathAroundCollision` → 3×3 окрестность → если все «дрy» соседи заняты (плотная стройка), единственный «free» сосед — water-тайл.
+
+Это **не «глюк»**, это **точное следствие архитектуры**: топология обновляется ленивым bbox-запросом, инициируемым скриптом. Если скрипт даёт слишком маленький bbox или забыл вызвать — граф врёт.
+
+### Причина B: параметрическая walkability с глобальным state
+
+`TWorldGrid.+0x28` (cmp_mode) и `+0x14` (cmp_val) — **общие** на весь топологический pathfind. Между вызовами разных юнитов (пехота → крестьянин → корабль) их **обязательно сбрасывает кто-то** перед запросом. Если для конкретного класса cmp_mode не сменился или сменился слишком поздно — predicate возвращает walkability с фильтром предыдущего юнита.
+
+### Причина C: 3×3 fallback в `_Topology_FindPathAroundCollision`
+
+```c
+for di in [-1, 0, 1]:
+  for dj in [-1, 0, 1]:
+    if (di, dj) != (0, 0):
+      if (_World_IsCellWalkable(world, x+di, y+dj) == 0):  // walkable
+        if (cell not occupied by another unit):
+          good_neighbor = (x+di, y+dj)
+```
+
+Берётся **последний** найденный «walkable + free». При плохом фильтре и плотной коллизии это легко может быть water-сосед, потому что на него «выйти можно» (predicate сказал walkable), а юнитов там нет (кто пойдёт в воду стоять).
+
+### Совокупно
+
+В нормальной игре: A* → straight path → walkable → норм. В плохой игре: дюжина крестьян + 5 палисад + 3 башни в узком проходе → stale graph → A* возвращает невалидный путь → fallback к `FindPathAroundCollision` → 3×3 поиск + неаккуратный walkability → water.
+
+**Это объясняет «70% случаев их только удалять»**: юнит, попавший в water-тайл, для дальнейшего pathfind'а **сидит в этом тайле как «свободный начальный»**. Любой новый запрос «выйти отсюда» снова прогоняет 3×3 fallback, и так далее. Скрипт не имеет встроенного «escape from water» поведения — это task игрока.
+
+## Как починить (если бы был исходник)
+
+1. **Передавать (cmp_mode, cmp_val) явно** в `_World_IsCellWalkable` — убрать глобальный state.
+2. **`_Topology_FindPathAroundCollision`** должна различать «walkable for moving» и «walkable for stop» — water может быть в первом, но не во втором.
+3. **`TopologyUpdate`** при постройке расширять bbox автоматически до соседних зон.
+4. **«Escape from water»** как явный fallback-state в FSM юнита, аналог current «unstuck».
+
 ## Перекрёстные ссылки
 
 - `findings/rng_implementation.md` §8 — pathfinding указан как открытый
