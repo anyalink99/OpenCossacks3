@@ -178,22 +178,23 @@ int __stdcall GetGroupNearestGameObjectByHandle(int gohandle,int resgrhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
+  TGameObject *pTVar2;
+  int iVar3;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(puVar1,gohandle);
+  pTVar2 = ValidateGameObjectHandle(puVar1,gohandle);
   puVar1 = GetDMScriptRoot();
   puVar1 = ResolveTaggedHandle(puVar1,resgrhandle);
-  if ((puVar1 == (undefined *)0x0) || (iVar2 == 0)) {
-    iVar2 = 0;
+  if ((puVar1 == (undefined *)0x0) || (pTVar2 == (TGameObject *)0x0)) {
+    iVar3 = 0;
   }
   else {
-    iVar2 = FUN_007be14c(puVar1,iVar2);
+    iVar3 = FUN_007be14c(puVar1,pTVar2);
   }
-  if (iVar2 == 0) {
-    iVar2 = 0;
+  if (iVar3 == 0) {
+    iVar3 = 0;
   }
-  return iVar2;
+  return iVar3;
 }
 
 

@@ -759,23 +759,23 @@ void __stdcall SetDecalParentHndByHandle(int dechnd,int parenthnd)
 {
   undefined *puVar1;
   int iVar2;
-  int iVar3;
-  int iVar4;
+  TGameObject *pTVar3;
+  TGameObject *pTVar4;
   
   puVar1 = GetDMScriptRoot();
   iVar2 = FUN_00706364(puVar1,dechnd);
   if (iVar2 != 0) {
     puVar1 = GetDMScriptRoot();
-    iVar3 = ValidateGameObjectHandle(puVar1,*(int *)(iVar2 + 0xc));
+    pTVar3 = ValidateGameObjectHandle(puVar1,*(int *)(iVar2 + 0xc));
     puVar1 = GetDMScriptRoot();
-    iVar4 = ValidateGameObjectHandle(puVar1,parenthnd);
-    if (iVar3 != 0) {
-      *(undefined4 *)(iVar3 + 0xd8) = 0;
+    pTVar4 = ValidateGameObjectHandle(puVar1,parenthnd);
+    if (pTVar3 != (TGameObject *)0x0) {
+      *(undefined4 *)&pTVar3->field_0xd8 = 0;
       *(undefined4 *)(iVar2 + 0xc) = 0;
     }
-    if (iVar4 != 0) {
-      *(int *)(iVar4 + 0xd8) = iVar2;
-      *(int *)(iVar2 + 0xc) = iVar4;
+    if (pTVar4 != (TGameObject *)0x0) {
+      *(int *)&pTVar4->field_0xd8 = iVar2;
+      *(TGameObject **)(iVar2 + 0xc) = pTVar4;
     }
   }
   return;

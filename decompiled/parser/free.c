@@ -113,13 +113,14 @@ void __stdcall ParserFreeGameObject(int gohandle)
 
 {
   undefined *root;
-  int iVar1;
+  TGameObject *pTVar1;
+  int iVar2;
   
   root = GetDMScriptRoot();
-  iVar1 = ValidateGameObjectHandle(root,gohandle);
-  if (iVar1 != 0) {
-    iVar1 = _TGameObject_GetSyncContext(iVar1);
-    FUN_00866140(*(undefined4 *)(iVar1 + 0x18));
+  pTVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (pTVar1 != (TGameObject *)0x0) {
+    iVar2 = _TGameObject_GetSyncContext(pTVar1);
+    FUN_00866140(*(undefined4 *)(iVar2 + 0x18));
   }
   return;
 }
@@ -155,12 +156,12 @@ void __stdcall ParserFreePlayer(int plhandle)
 
 {
   undefined *root;
-  int iVar1;
+  TPlayer *pTVar1;
   
   root = GetDMScriptRoot();
-  iVar1 = ValidatePlayerHandle(root,plhandle);
-  if (iVar1 != 0) {
-    FUN_00866140(*(undefined4 *)(*(int *)(iVar1 + 0x24) + 0x18));
+  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  if (pTVar1 != (TPlayer *)0x0) {
+    FUN_00866140(*(undefined4 *)(pTVar1->variables + 0x18));
   }
   return;
 }

@@ -95,16 +95,16 @@ void __stdcall TopologyAddPathGameObjectByHandle(int gohandle)
 
 {
   undefined *puVar1;
-  int iVar2;
+  TGameObject *pTVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(puVar1,gohandle);
-  if (iVar2 != 0) {
+  pTVar2 = ValidateGameObjectHandle(puVar1,gohandle);
+  if (pTVar2 != (TGameObject *)0x0) {
     puVar1 = GetDMScriptRoot();
     if (*(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60) != 0) {
       puVar1 = GetDMScriptRoot();
       FUN_007dc60c(*(undefined4 *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60),
-                   iVar2);
+                   pTVar2);
     }
   }
   return;

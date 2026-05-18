@@ -43,23 +43,23 @@ void __stdcall ClearGameObjectsUniqId(void)
 int __stdcall GetGameObjectsBetweenGroupHandle(int gohandle,int targetgohandle)
 
 {
-  int iVar1;
-  undefined *puVar2;
-  int iVar3;
-  int iVar4;
+  undefined *puVar1;
+  TGameObject *pTVar2;
+  TGameObject *pTVar3;
   undefined1 local_20 [12];
   undefined1 local_14 [12];
   int local_8;
   
   local_8 = 0;
-  puVar2 = GetDMScriptRoot();
-  iVar3 = ValidateGameObjectHandle(puVar2,gohandle);
-  puVar2 = GetDMScriptRoot();
-  iVar4 = ValidateGameObjectHandle(puVar2,targetgohandle);
-  if (((iVar3 != 0) && (iVar4 != 0)) && (iVar1 = *(int *)(iVar3 + 0xac), iVar1 != 0)) {
-    FUN_00890d28(*(undefined4 *)(iVar4 + 0x44),local_14);
-    FUN_00890d28(*(undefined4 *)(iVar3 + 0x44),local_20);
-    FUN_007b372c(iVar1,local_20,local_14);
+  puVar1 = GetDMScriptRoot();
+  pTVar2 = ValidateGameObjectHandle(puVar1,gohandle);
+  puVar1 = GetDMScriptRoot();
+  pTVar3 = ValidateGameObjectHandle(puVar1,targetgohandle);
+  if (((pTVar2 != (TGameObject *)0x0) && (pTVar3 != (TGameObject *)0x0)) &&
+     (puVar1 = pTVar2->group_struct, puVar1 != (undefined *)0x0)) {
+    FUN_00890d28(pTVar3->transform,local_14);
+    FUN_00890d28(pTVar2->transform,local_20);
+    FUN_007b372c(puVar1,local_20,local_14);
     local_8 = _GroupStruct_GetHandle();
   }
   return local_8;
@@ -67,7 +67,7 @@ int __stdcall GetGameObjectsBetweenGroupHandle(int gohandle,int targetgohandle)
 
 
 // --- GetGameObjectsInArea  @006b18cc  body=161  c=0/6 ---
-//   callees: FUN_0078f90c, FUN_00823a60, GetDMScriptRoot, GetSoundManager, _System_LStrAddRef, _System_LStrClr
+//   callees: FUN_00823a60, GetDMScriptRoot, GetSoundManager, _PlayersCollection_FindByName, _System_LStrAddRef, _System_LStrClr
 
 
 /* DWS-native: procedure GetGameObjectsInArea(const x, y: Integer; const rad: Float; playername:
@@ -98,7 +98,8 @@ void __stdcall GetGameObjectsInArea(int x,int y,float rad,char *playername)
   puVar1 = GetDMScriptRoot();
   if (*(int *)(puVar1 + 0x4c) != 0) {
     puVar1 = GetDMScriptRoot();
-    uVar2 = FUN_0078f90c(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60),playername);
+    uVar2 = _PlayersCollection_FindByName
+                      (*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60),playername);
     fVar6 = (float)x + 0.5;
     fVar5 = (float)y + 0.5;
     uVar4 = 1;
@@ -125,27 +126,27 @@ void __stdcall GetGameObjectsInAreaByHandle(float x,float y,float rad,int plhnd)
 
 {
   undefined *puVar1;
-  int iVar2;
+  TPlayer *pTVar2;
   undefined *puVar3;
   undefined4 uVar4;
   
   puVar1 = GetDMScriptRoot();
   (**(code **)(**(int **)(puVar1 + 0x54) + 0x48))();
   puVar1 = GetDMScriptRoot();
-  iVar2 = ValidatePlayerHandle(puVar1,plhnd);
-  if (iVar2 != 0) {
+  pTVar2 = ValidatePlayerHandle(puVar1,plhnd);
+  if (pTVar2 != (TPlayer *)0x0) {
     uVar4 = 1;
     puVar1 = GetDMScriptRoot();
     puVar1 = GetSoundManager(*(undefined **)(puVar1 + 0x4c));
     puVar3 = GetDMScriptRoot();
-    FUN_00823a60(puVar1,*(undefined4 *)(puVar3 + 0x54),0,iVar2,uVar4,rad,y,x);
+    FUN_00823a60(puVar1,*(undefined4 *)(puVar3 + 0x54),0,pTVar2,uVar4,rad,y,x);
   }
   return;
 }
 
 
 // --- GetGameObjectsInAreaFloat  @006b1980  body=128  c=0/6 ---
-//   callees: FUN_0078f90c, FUN_00823a60, GetDMScriptRoot, GetSoundManager, _System_LStrAddRef, _System_LStrClr
+//   callees: FUN_00823a60, GetDMScriptRoot, GetSoundManager, _PlayersCollection_FindByName, _System_LStrAddRef, _System_LStrClr
 
 
 /* DWS-native: procedure GetGameObjectsInAreaFloat(const x, y: Float; const rad: Float; playername:
@@ -172,7 +173,7 @@ void __stdcall GetGameObjectsInAreaFloat(float x,float y,float rad,char *playern
   puVar1 = GetDMScriptRoot();
   (**(code **)(**(int **)(puVar1 + 0x54) + 0x48))();
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0078f90c(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60),playername);
+  iVar2 = _PlayersCollection_FindByName(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60),playername);
   if (iVar2 != 0) {
     uVar4 = 1;
     puVar1 = GetDMScriptRoot();
@@ -204,8 +205,8 @@ GetGameObjectsInRadius
 
 {
   undefined *puVar1;
-  int iVar2;
-  int iVar3;
+  TPlayer *pTVar2;
+  TPlayer *pTVar3;
   uint uVar4;
   uint uVar5;
   uint uVar6;
@@ -218,9 +219,9 @@ GetGameObjectsInRadius
   puVar1 = GetDMScriptRoot();
   (**(code **)(**(int **)(puVar1 + 100) + 0x48))();
   puVar1 = GetDMScriptRoot();
-  iVar2 = ValidatePlayerHandle(puVar1,justplayerhnd);
+  pTVar2 = ValidatePlayerHandle(puVar1,justplayerhnd);
   puVar1 = GetDMScriptRoot();
-  iVar3 = ValidatePlayerHandle(puVar1,justsrcplayerhnd);
+  pTVar3 = ValidatePlayerHandle(puVar1,justsrcplayerhnd);
   uVar4 = (uint)justvisible;
   uVar5 = (uint)justenemy;
   uVar6 = (uint)justfriend;
@@ -232,7 +233,7 @@ GetGameObjectsInRadius
   puVar1 = GetSoundManager(*(undefined **)(puVar1 + 0x4c));
   puVar11 = GetDMScriptRoot();
   FUN_00823584(puVar1,*(undefined4 *)(puVar11 + 100),justcollision,uVar10,uVar9,uVar8,uVar7,uVar6,
-               uVar5,iVar3,justracetag,iVar2,uVar4,r,y,x);
+               uVar5,pTVar3,justracetag,pTVar2,uVar4,r,y,x);
   return;
 }
 

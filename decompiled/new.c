@@ -30,7 +30,7 @@ AddNewDecalByLibName
   undefined *puVar1;
   undefined4 uVar2;
   int iVar3;
-  int *piVar4;
+  TGameObject *pTVar4;
   undefined1 local_10 [12];
   
   if (libdecalname == (char *)0x0) {
@@ -52,11 +52,11 @@ AddNewDecalByLibName
     FUN_00890d00(*(undefined4 *)(iVar3 + 0x44),local_10);
     if (parenthnd != 0) {
       puVar1 = GetDMScriptRoot();
-      piVar4 = (int *)ValidateGameObjectHandle(puVar1,parenthnd);
-      if (piVar4 != (int *)0x0) {
-        piVar4[0x36] = iVar3;
-        *(int **)(iVar3 + 0xc) = piVar4;
-        (**(code **)(*piVar4 + 0xa4))(piVar4,piVar4[0x11]);
+      pTVar4 = ValidateGameObjectHandle(puVar1,parenthnd);
+      if (pTVar4 != (TGameObject *)0x0) {
+        *(int *)&pTVar4->field_0xd8 = iVar3;
+        *(TGameObject **)(iVar3 + 0xc) = pTVar4;
+        (**(code **)(*(int *)pTVar4 + 0xa4))(pTVar4,pTVar4->transform);
       }
     }
   }

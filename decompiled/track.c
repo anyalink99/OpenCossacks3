@@ -216,15 +216,15 @@ int __stdcall GetTrackNodeHandleByGOHandle(int gohandle)
 
 {
   undefined *puVar1;
-  int iVar2;
+  TGameObject *pTVar2;
   undefined4 uVar3;
   int unaff_ESI;
   undefined1 local_10 [12];
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(puVar1,gohandle);
-  if (iVar2 != 0) {
-    FUN_00890d28(*(undefined4 *)(iVar2 + 0x44),local_10);
+  pTVar2 = ValidateGameObjectHandle(puVar1,gohandle);
+  if (pTVar2 != (TGameObject *)0x0) {
+    FUN_00890d28(pTVar2->transform,local_10);
     puVar1 = GetDMScriptRoot();
     uVar3 = FUN_007e5fa8(*(undefined4 *)
                           (*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x5c));

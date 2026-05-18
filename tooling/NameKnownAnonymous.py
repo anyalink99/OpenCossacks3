@@ -307,6 +307,25 @@ NAMES = [
      "Calls vtable[-0x18] if param>=1 — Delphi 'AfterConstruction' "
      "hook (analogous to C++ post-ctor)."),
 
+    # === Phase 8: Player + Vars collection helpers ===
+    ("0x0078f90c", "_PlayersCollection_FindByName",
+     "Find TPlayer in players-collection by name string. Called by "
+     "GetPlayerControlMode, GetPlayerStatic, GetPlayerCountOfGameObjects "
+     "etc. when caller uses player-name form."),
+    ("0x0078fff4", "_PlayersCollection_Count",
+     "Returns total number of players. Body: 5 bytes — trivial accessor."),
+    ("0x0086409c", "_VarsCollection_GetInt",
+     "Look up integer value in a TVarsCollection by string key. "
+     "TPlayer.+0x24 holds player-vars; TGameObject likely similar. "
+     "Used in Get*IntValueByHandle DWS funcs."),
+    ("0x00705d90", "IsCurrentExecutionTargetPlayer",
+     "Bool guard: true if GetCurrentExecutionTarget(root) is a "
+     "TPlayer (uses _System_IsClass). Mirror of "
+     "IsCurrentExecutionTargetGameObject for player context."),
+    ("0x00846dc4", "_LocaleString_LookupByIndex",
+     "Returns localized string by index (or default if 0). Used in "
+     "GetPlayerControlMode to map mode-byte to readable string."),
+
     # === Delphi RTL helpers (64-bit math on 32-bit ISA) ===
     ("0x00406718", "_System_Mul64",
      "Delphi RTL 64-bit multiplication helper (System unit). "

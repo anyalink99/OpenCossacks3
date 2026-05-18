@@ -25,11 +25,11 @@ void __stdcall ClearPlayerGameObjectsByHandle(int plhandle)
 
 {
   undefined *root;
-  int iVar1;
+  TPlayer *pTVar1;
   
   root = GetDMScriptRoot();
-  iVar1 = ValidatePlayerHandle(root,plhandle);
-  if (iVar1 != 0) {
+  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  if (pTVar1 != (TPlayer *)0x0) {
     FUN_0078edbc();
   }
   return;
@@ -37,7 +37,7 @@ void __stdcall ClearPlayerGameObjectsByHandle(int plhandle)
 
 
 // --- CreatePlayerGameObject  @00694790  body=132  c=0/6 ---
-//   callees: FUN_0078ec3c, FUN_0078f90c, GetDMScriptRoot, GetPlayersCollection, _System_LStrClr, _TGameObject_GetCustomName
+//   callees: FUN_0078ec3c, GetDMScriptRoot, GetPlayersCollection, _PlayersCollection_FindByName, _System_LStrClr, _TGameObject_GetCustomName
 
 
 /* DWS-native: function CreatePlayerGameObject(const playername: String; const racename: String;
@@ -63,7 +63,7 @@ CreatePlayerGameObject
   else {
     puVar1 = GetDMScriptRoot();
     puVar1 = GetPlayersCollection(puVar1);
-    iVar2 = FUN_0078f90c(puVar1,racename);
+    iVar2 = _PlayersCollection_FindByName(puVar1,racename);
   }
   pcVar3 = _System_LStrClr((char **)playername);
   if (iVar2 != 0) {
@@ -80,7 +80,7 @@ CreatePlayerGameObject
 
 
 // --- CreatePlayerGameObject2  @00694bb8  body=152  c=0/8 ---
-//   callees: FUN_0078ec3c, FUN_0078f90c, FUN_007c7470, FUN_007c7cbc, GetDMScriptRoot, GetPlayersCollection, _System_LStrClr, _TGameObject_GetCustomName
+//   callees: FUN_0078ec3c, FUN_007c7470, FUN_007c7cbc, GetDMScriptRoot, GetPlayersCollection, _PlayersCollection_FindByName, _System_LStrClr, _TGameObject_GetCustomName
 
 
 /* DWS-native: function CreatePlayerGameObject2(const playername: String; const racename: String;
@@ -107,7 +107,7 @@ CreatePlayerGameObject2
   else {
     puVar1 = GetDMScriptRoot();
     puVar1 = GetPlayersCollection(puVar1);
-    iVar2 = FUN_0078f90c(puVar1,racename);
+    iVar2 = _PlayersCollection_FindByName(puVar1,racename);
   }
   pcVar3 = _System_LStrClr((char **)playername);
   if (iVar2 != 0) {
@@ -126,7 +126,7 @@ CreatePlayerGameObject2
 
 
 // --- CreatePlayerGameObjectHandle  @00694d9c  body=113  c=0/4 ---
-//   callees: FUN_0078ec3c, FUN_0078f90c, GetDMScriptRoot, GetPlayersCollection
+//   callees: FUN_0078ec3c, GetDMScriptRoot, GetPlayersCollection, _PlayersCollection_FindByName
 
 
 /* DWS-native: function CreatePlayerGameObjectHandle(const playername: String; const racename:
@@ -153,7 +153,7 @@ CreatePlayerGameObjectHandle
   else {
     puVar1 = GetDMScriptRoot();
     puVar1 = GetPlayersCollection(puVar1);
-    iVar2 = FUN_0078f90c(puVar1,playername);
+    iVar2 = _PlayersCollection_FindByName(puVar1,playername);
   }
   iVar3 = 0;
   if (iVar2 != 0) {
@@ -184,25 +184,26 @@ CreatePlayerGameObjectHandleByHandle
 
 {
   undefined *root;
-  int iVar1;
+  TPlayer *pTVar1;
   int iVar2;
+  int iVar3;
   float local_10;
   float local_c;
   float local_8;
   
   root = GetDMScriptRoot();
-  iVar1 = ValidatePlayerHandle(root,playerhandle);
-  iVar2 = 0;
-  if (iVar1 != 0) {
+  pTVar1 = ValidatePlayerHandle(root,playerhandle);
+  iVar3 = 0;
+  if (pTVar1 != (TPlayer *)0x0) {
     local_10 = positionx;
     local_c = positiony;
     local_8 = positionz;
-    iVar1 = FUN_0078ec3c(iVar1,racename,basename,0,0,0,0,0,0,0,&local_10);
-    if (iVar1 != 0) {
-      iVar2 = iVar1;
+    iVar2 = FUN_0078ec3c(pTVar1,racename,basename,0,0,0,0,0,0,0,&local_10);
+    if (iVar2 != 0) {
+      iVar3 = iVar2;
     }
   }
-  return iVar2;
+  return iVar3;
 }
 
 
@@ -216,7 +217,7 @@ int __stdcall GetPlayerGameObjectsCountByHandle(int playerhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
+  TPlayer *pTVar2;
   int iVar3;
   
   iVar3 = 0;
@@ -224,8 +225,8 @@ int __stdcall GetPlayerGameObjectsCountByHandle(int playerhandle)
   puVar1 = GetPlayersCollection(puVar1);
   if (puVar1 != (undefined *)0x0) {
     puVar1 = GetDMScriptRoot();
-    iVar2 = ValidatePlayerHandle(puVar1,playerhandle);
-    if (iVar2 != 0) {
+    pTVar2 = ValidatePlayerHandle(puVar1,playerhandle);
+    if (pTVar2 != (TPlayer *)0x0) {
       iVar3 = FUN_0078edec();
     }
   }
@@ -234,7 +235,7 @@ int __stdcall GetPlayerGameObjectsCountByHandle(int playerhandle)
 
 
 // --- PlayerGameObjectByBaseNameSwitchToState  @00694698  body=174  c=0/10 ---
-//   callees: FUN_00405498, FUN_0078e3e8, FUN_0078edec, FUN_0078f90c, FUN_007ca2fc, GetDMScriptRoot, GetPlayersCollection, _System_LStrArrayClr, ... +2 more
+//   callees: FUN_00405498, FUN_0078e3e8, FUN_0078edec, FUN_007ca2fc, GetDMScriptRoot, GetPlayersCollection, _PlayersCollection_FindByName, _System_LStrArrayClr, ... +2 more
 
 
 /* DWS-native: procedure PlayerGameObjectByBaseNameSwitchToState(const playername: String; const
@@ -272,7 +273,7 @@ PlayerGameObjectByBaseNameSwitchToState(char *playername,char *basename,char *st
   else {
     puVar2 = GetDMScriptRoot();
     puVar2 = GetPlayersCollection(puVar2);
-    iVar3 = FUN_0078f90c(puVar2,playername);
+    iVar3 = _PlayersCollection_FindByName(puVar2,playername);
   }
   if (iVar3 != 0) {
     iVar4 = FUN_0078edec(iVar3);
@@ -300,7 +301,7 @@ PlayerGameObjectByBaseNameSwitchToState(char *playername,char *basename,char *st
 
 
 // --- PlayerGameObjectsSwitchToState  @00694638  body=93  c=0/6 ---
-//   callees: FUN_0078e3e8, FUN_0078edec, FUN_0078f90c, FUN_007ca2fc, GetDMScriptRoot, GetPlayersCollection
+//   callees: FUN_0078e3e8, FUN_0078edec, FUN_007ca2fc, GetDMScriptRoot, GetPlayersCollection, _PlayersCollection_FindByName
 
 
 /* DWS-native: procedure PlayerGameObjectsSwitchToState(const playername: String; const statename:
@@ -323,7 +324,7 @@ void __stdcall PlayerGameObjectsSwitchToState(char *playername,char *statename)
   else {
     puVar1 = GetDMScriptRoot();
     puVar1 = GetPlayersCollection(puVar1);
-    iVar2 = FUN_0078f90c(puVar1,playername);
+    iVar2 = _PlayersCollection_FindByName(puVar1,playername);
   }
   if (iVar2 != 0) {
     iVar3 = FUN_0078edec(iVar2);

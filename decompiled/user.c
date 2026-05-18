@@ -189,7 +189,7 @@ float __stdcall GetUserFloatValueInd(int index)
 
 
 // --- GetUserIntValue  @006c74ac  body=32  c=0/2 ---
-//   callees: FUN_0086409c, GetDMScriptRoot
+//   callees: GetDMScriptRoot, _VarsCollection_GetInt
 
 
 /* DWS-native: function GetUserIntValue(const key: String): Integer */
@@ -201,7 +201,8 @@ int __stdcall GetUserIntValue(char *key)
   int iVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0086409c(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 400) + 0x1c),key);
+  iVar2 = _VarsCollection_GetInt
+                    (*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 400) + 0x1c),key);
   return iVar2;
 }
 

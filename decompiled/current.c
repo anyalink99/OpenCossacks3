@@ -280,7 +280,7 @@ int __stdcall GetCurrentPHDRIndex(void)
 
 
 // --- GetCurrentPlayerName  @00694e68  body=55  c=0/5 ---
-//   callees: FUN_00705d90, GetCurrentExecutionTarget, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
+//   callees: GetCurrentExecutionTarget, GetDMScriptRoot, IsCurrentExecutionTargetPlayer, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function GetCurrentPlayerName(): String */
@@ -293,7 +293,7 @@ char * __stdcall GetCurrentPlayerName(void)
   char **in_stack_00000004;
   
   GetDMScriptRoot();
-  cVar1 = FUN_00705d90();
+  cVar1 = IsCurrentExecutionTargetPlayer();
   if (cVar1 == '\0') {
     in_stack_00000004 = (char **)_System_LStrClr(in_stack_00000004);
   }

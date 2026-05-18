@@ -857,7 +857,7 @@ void __stdcall GameObjectMyParentToChild(int togohandle)
   bool bVar2;
   undefined *puVar3;
   int *piVar4;
-  int iVar5;
+  TGameObject *pTVar5;
   int iVar6;
   int iVar7;
   
@@ -867,11 +867,11 @@ void __stdcall GameObjectMyParentToChild(int togohandle)
     puVar3 = GetDMScriptRoot();
     piVar4 = (int *)GetCurrentExecutionTarget(puVar3);
     puVar3 = GetDMScriptRoot();
-    iVar5 = ValidateGameObjectHandle(puVar3,togohandle);
-    if ((piVar4 != (int *)0x0) && (iVar5 != 0)) {
+    pTVar5 = ValidateGameObjectHandle(puVar3,togohandle);
+    if ((piVar4 != (int *)0x0) && (pTVar5 != (TGameObject *)0x0)) {
       FUN_007ced58(piVar4);
       iVar1 = piVar4[0x5d];
-      (**(code **)(*piVar4 + 0x84))(piVar4,iVar5);
+      (**(code **)(*piVar4 + 0x84))(piVar4,pTVar5);
       puVar3 = GetDMScriptRoot();
       iVar6 = FUN_007101ec(*(undefined4 *)(puVar3 + 0x4c));
       iVar6 = *(int *)(*(int *)(*(int *)(iVar6 + 0x34) + 0xb0) + 400);
@@ -889,12 +889,12 @@ void __stdcall GameObjectMyParentToChild(int togohandle)
       }
       piVar4[0x26] = 0;
       FUN_007ced34(piVar4);
-      if (*(int *)(*(int *)(*(int *)(iVar5 + 0xa4) + 0xa0) + 0x1b8) !=
+      if (*(int *)(*(int *)(*(int *)&pTVar5->field_0xa4 + 0xa0) + 0x1b8) !=
           *(int *)(*(int *)(piVar4[0x29] + 0xa0) + 0x1b8)) {
         FUN_0056a364();
       }
       FUN_004c9df0(piVar4,1);
-      FUN_007cfda0(iVar5);
+      FUN_007cfda0(pTVar5);
     }
   }
   return;
@@ -2791,17 +2791,17 @@ bool __stdcall GetGameObjectMyEnemyUnit(int enemygohandle)
   bool bVar1;
   undefined1 uVar2;
   undefined *puVar3;
-  int iVar4;
+  TGameObject *pTVar4;
   
   puVar3 = GetDMScriptRoot();
-  iVar4 = ValidateGameObjectHandle(puVar3,enemygohandle);
+  pTVar4 = ValidateGameObjectHandle(puVar3,enemygohandle);
   uVar2 = 0;
   puVar3 = GetDMScriptRoot();
   bVar1 = IsCurrentExecutionTargetGameObject(puVar3);
-  if ((bVar1) && (iVar4 != 0)) {
+  if ((bVar1) && (pTVar4 != (TGameObject *)0x0)) {
     puVar3 = GetDMScriptRoot();
     puVar3 = GetCurrentExecutionTarget(puVar3);
-    uVar2 = FUN_0078ebd8(*(undefined4 *)(puVar3 + 0xa8),*(undefined4 *)(iVar4 + 0xa8));
+    uVar2 = FUN_0078ebd8(*(undefined4 *)(puVar3 + 0xa8),pTVar4->player_handle);
   }
   return (bool)uVar2;
 }
@@ -4188,7 +4188,7 @@ float __stdcall GetGameObjectMyRelativeAngleByHandle(int gohandle)
   bool bVar1;
   undefined *puVar2;
   undefined3 extraout_var;
-  int iVar3;
+  TGameObject *pTVar3;
   float fVar4;
   
   puVar2 = GetDMScriptRoot();
@@ -4196,12 +4196,12 @@ float __stdcall GetGameObjectMyRelativeAngleByHandle(int gohandle)
   fVar4 = (float)CONCAT31(extraout_var,bVar1);
   if (bVar1) {
     puVar2 = GetDMScriptRoot();
-    iVar3 = ValidateGameObjectHandle(puVar2,gohandle);
+    pTVar3 = ValidateGameObjectHandle(puVar2,gohandle);
     fVar4 = 0.0;
-    if (iVar3 != 0) {
+    if (pTVar3 != (TGameObject *)0x0) {
       puVar2 = GetDMScriptRoot();
       puVar2 = GetCurrentExecutionTarget(puVar2);
-      fVar4 = (float)FUN_007cc6b8(puVar2,iVar3);
+      fVar4 = (float)FUN_007cc6b8(puVar2,pTVar3);
     }
   }
   return fVar4;
@@ -4220,7 +4220,7 @@ char * __stdcall GetGameObjectMyRelativePositionByHandle(int gohandle)
   bool bVar1;
   undefined *puVar2;
   undefined3 extraout_var;
-  int iVar3;
+  TGameObject *pTVar3;
   undefined4 uVar4;
   char *pcVar5;
   int in_stack_00000008;
@@ -4230,12 +4230,12 @@ char * __stdcall GetGameObjectMyRelativePositionByHandle(int gohandle)
   pcVar5 = (char *)CONCAT31(extraout_var,bVar1);
   if (bVar1) {
     puVar2 = GetDMScriptRoot();
-    iVar3 = ValidateGameObjectHandle(puVar2,in_stack_00000008);
+    pTVar3 = ValidateGameObjectHandle(puVar2,in_stack_00000008);
     pcVar5 = (char *)0x0;
-    if (iVar3 != 0) {
+    if (pTVar3 != (TGameObject *)0x0) {
       puVar2 = GetDMScriptRoot();
       puVar2 = GetCurrentExecutionTarget(puVar2);
-      uVar4 = FUN_007cc638(puVar2,iVar3);
+      uVar4 = FUN_007cc638(puVar2,pTVar3);
       pcVar5 = (char *)FUN_00847164(uVar4,gohandle);
     }
   }
@@ -4255,29 +4255,29 @@ char * __stdcall GetGameObjectMyRelativeQuarterByHandle(int targetgohandle)
   bool bVar1;
   undefined *puVar2;
   undefined3 extraout_var;
-  char *pcVar3;
+  TGameObject *pTVar3;
   undefined4 uVar4;
-  char *pcVar5;
+  TGameObject *pTVar5;
   int in_stack_00000008;
   
   puVar2 = GetDMScriptRoot();
   bVar1 = IsCurrentExecutionTargetGameObject(puVar2);
-  pcVar3 = (char *)CONCAT31(extraout_var,bVar1);
+  pTVar3 = (TGameObject *)CONCAT31(extraout_var,bVar1);
   if (bVar1) {
     puVar2 = GetDMScriptRoot();
-    pcVar3 = (char *)ValidateGameObjectHandle(puVar2,in_stack_00000008);
-    pcVar5 = pcVar3;
+    pTVar3 = ValidateGameObjectHandle(puVar2,in_stack_00000008);
+    pTVar5 = pTVar3;
   }
   else {
-    pcVar5 = (char *)0x0;
+    pTVar5 = (TGameObject *)0x0;
   }
-  if (pcVar5 != (char *)0x0) {
+  if (pTVar5 != (TGameObject *)0x0) {
     puVar2 = GetDMScriptRoot();
     puVar2 = GetCurrentExecutionTarget(puVar2);
-    uVar4 = FUN_007cc714(puVar2,pcVar5);
-    pcVar3 = (char *)FUN_00847184(uVar4,targetgohandle);
+    uVar4 = FUN_007cc714(puVar2,pTVar5);
+    pTVar3 = (TGameObject *)FUN_00847184(uVar4,targetgohandle);
   }
-  return pcVar3;
+  return (char *)pTVar3;
 }
 
 
@@ -4294,30 +4294,30 @@ char * __stdcall GetGameObjectMyRelativeQuarterExtByHandle(int targetgohandle,fl
   bool bVar1;
   undefined *puVar2;
   undefined3 extraout_var;
-  char *pcVar3;
+  TGameObject *pTVar3;
   undefined4 uVar4;
   undefined4 extraout_ECX;
-  char *pcVar5;
+  TGameObject *pTVar5;
   undefined4 in_stack_0000000c;
   
   puVar2 = GetDMScriptRoot();
   bVar1 = IsCurrentExecutionTargetGameObject(puVar2);
-  pcVar3 = (char *)CONCAT31(extraout_var,bVar1);
+  pTVar3 = (TGameObject *)CONCAT31(extraout_var,bVar1);
   if (bVar1) {
     puVar2 = GetDMScriptRoot();
-    pcVar3 = (char *)ValidateGameObjectHandle(puVar2,(int)fov);
-    pcVar5 = pcVar3;
+    pTVar3 = ValidateGameObjectHandle(puVar2,(int)fov);
+    pTVar5 = pTVar3;
   }
   else {
-    pcVar5 = (char *)0x0;
+    pTVar5 = (TGameObject *)0x0;
   }
-  if (pcVar5 != (char *)0x0) {
+  if (pTVar5 != (TGameObject *)0x0) {
     puVar2 = GetDMScriptRoot();
     puVar2 = GetCurrentExecutionTarget(puVar2);
-    uVar4 = FUN_007cc808(puVar2,pcVar5,extraout_ECX,in_stack_0000000c);
-    pcVar3 = (char *)FUN_00847184(uVar4,targetgohandle);
+    uVar4 = FUN_007cc808(puVar2,pTVar5,extraout_ECX,in_stack_0000000c);
+    pTVar3 = (TGameObject *)FUN_00847184(uVar4,targetgohandle);
   }
-  return pcVar3;
+  return (char *)pTVar3;
 }
 
 
@@ -4333,7 +4333,7 @@ int __stdcall GetGameObjectMyRelativeQuarterIntByHandle(int targetgohandle)
 {
   bool bVar1;
   undefined *puVar2;
-  int iVar3;
+  TGameObject *pTVar3;
   uint uVar4;
   uint unaff_ESI;
   
@@ -4341,15 +4341,15 @@ int __stdcall GetGameObjectMyRelativeQuarterIntByHandle(int targetgohandle)
   bVar1 = IsCurrentExecutionTargetGameObject(puVar2);
   if (bVar1) {
     puVar2 = GetDMScriptRoot();
-    iVar3 = ValidateGameObjectHandle(puVar2,targetgohandle);
+    pTVar3 = ValidateGameObjectHandle(puVar2,targetgohandle);
   }
   else {
-    iVar3 = 0;
+    pTVar3 = (TGameObject *)0x0;
   }
-  if (iVar3 != 0) {
+  if (pTVar3 != (TGameObject *)0x0) {
     puVar2 = GetDMScriptRoot();
     puVar2 = GetCurrentExecutionTarget(puVar2);
-    uVar4 = FUN_007cc714(puVar2,iVar3);
+    uVar4 = FUN_007cc714(puVar2,pTVar3);
     unaff_ESI = uVar4 & 0x7f;
   }
   return unaff_ESI;
@@ -4368,7 +4368,7 @@ int __stdcall GetGameObjectMyRelativeQuarterIntExtByHandle(int targetgohandle,fl
 {
   bool bVar1;
   undefined *puVar2;
-  int iVar3;
+  TGameObject *pTVar3;
   uint uVar4;
   undefined4 extraout_ECX;
   uint unaff_ESI;
@@ -4377,15 +4377,15 @@ int __stdcall GetGameObjectMyRelativeQuarterIntExtByHandle(int targetgohandle,fl
   bVar1 = IsCurrentExecutionTargetGameObject(puVar2);
   if (bVar1) {
     puVar2 = GetDMScriptRoot();
-    iVar3 = ValidateGameObjectHandle(puVar2,targetgohandle);
+    pTVar3 = ValidateGameObjectHandle(puVar2,targetgohandle);
   }
   else {
-    iVar3 = 0;
+    pTVar3 = (TGameObject *)0x0;
   }
-  if (iVar3 != 0) {
+  if (pTVar3 != (TGameObject *)0x0) {
     puVar2 = GetDMScriptRoot();
     puVar2 = GetCurrentExecutionTarget(puVar2);
-    uVar4 = FUN_007cc808(puVar2,iVar3,extraout_ECX,fov);
+    uVar4 = FUN_007cc808(puVar2,pTVar3,extraout_ECX,fov);
     unaff_ESI = uVar4 & 0x7f;
   }
   return unaff_ESI;
@@ -4614,21 +4614,21 @@ float __stdcall GetGameObjectMySqrDistanceToByHandle(int togohandle)
 {
   bool bVar1;
   undefined *puVar2;
-  int iVar3;
+  TGameObject *pTVar3;
   float fVar4;
   
   puVar2 = GetDMScriptRoot();
   bVar1 = IsCurrentExecutionTargetGameObject(puVar2);
   if (bVar1) {
     puVar2 = GetDMScriptRoot();
-    iVar3 = ValidateGameObjectHandle(puVar2,togohandle);
-    if (iVar3 == 0) {
+    pTVar3 = ValidateGameObjectHandle(puVar2,togohandle);
+    if (pTVar3 == (TGameObject *)0x0) {
       fVar4 = 0.0;
     }
     else {
       puVar2 = GetDMScriptRoot();
       puVar2 = GetCurrentExecutionTarget(puVar2);
-      fVar4 = (float)FUN_004ca5ac(puVar2,iVar3);
+      fVar4 = (float)FUN_004ca5ac(puVar2,pTVar3);
     }
   }
   else {
@@ -7722,14 +7722,14 @@ void __stdcall SetGameObjectMyTargetObjectByHandle(int gohandle)
 {
   bool bVar1;
   undefined *puVar2;
-  int iVar3;
+  TGameObject *pTVar3;
   
   puVar2 = GetDMScriptRoot();
   bVar1 = IsCurrentExecutionTargetGameObject(puVar2);
   if (bVar1) {
     puVar2 = GetDMScriptRoot();
-    iVar3 = ValidateGameObjectHandle(puVar2,gohandle);
-    if (iVar3 == 0) {
+    pTVar3 = ValidateGameObjectHandle(puVar2,gohandle);
+    if (pTVar3 == (TGameObject *)0x0) {
       puVar2 = GetDMScriptRoot();
       puVar2 = GetCurrentExecutionTarget(puVar2);
       *(undefined4 *)(*(int *)(puVar2 + 0xcc) + 0x78) = 0;
@@ -7737,7 +7737,7 @@ void __stdcall SetGameObjectMyTargetObjectByHandle(int gohandle)
     else {
       puVar2 = GetDMScriptRoot();
       puVar2 = GetCurrentExecutionTarget(puVar2);
-      *(int *)(*(int *)(puVar2 + 0xcc) + 0x78) = iVar3;
+      *(TGameObject **)(*(int *)(puVar2 + 0xcc) + 0x78) = pTVar3;
     }
   }
   return;

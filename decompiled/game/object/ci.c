@@ -47,14 +47,14 @@ float __stdcall GetGameObjectCIAvoidPointMaxAngleByHandle(int gohandle)
 
 {
   undefined *root;
-  float fVar1;
+  TGameObject *pTVar1;
   
   root = GetDMScriptRoot();
-  fVar1 = (float)ValidateGameObjectHandle(root,gohandle);
-  if ((fVar1 != 0.0) && (*(char *)((int)fVar1 + 0x19c) != '\0')) {
-    fVar1 = *(float *)(*(int *)((int)fVar1 + 0x198) + 0x34);
+  pTVar1 = ValidateGameObjectHandle(root,gohandle);
+  if ((pTVar1 != (TGameObject *)0x0) && (pTVar1->field_0x19c != '\0')) {
+    pTVar1 = *(TGameObject **)(*(int *)&pTVar1->field_0x198 + 0x34);
   }
-  return fVar1;
+  return (float)pTVar1;
 }
 
 
@@ -69,15 +69,15 @@ bool __stdcall GetGameObjectCIBuildExtPointsByHandle(int gohandle)
 {
   undefined1 uVar1;
   undefined *root;
-  int iVar2;
+  TGameObject *pTVar2;
   
   root = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(root,gohandle);
-  if (iVar2 == 0) {
+  pTVar2 = ValidateGameObjectHandle(root,gohandle);
+  if (pTVar2 == (TGameObject *)0x0) {
     uVar1 = 0;
   }
   else {
-    uVar1 = *(undefined1 *)(*(int *)(iVar2 + 0x198) + 0x3c);
+    uVar1 = *(undefined1 *)(*(int *)&pTVar2->field_0x198 + 0x3c);
   }
   return (bool)uVar1;
 }
@@ -93,16 +93,16 @@ float __stdcall GetGameObjectCIDeltaStepByHandle(int gohnd)
 
 {
   undefined *root;
-  int iVar1;
+  TGameObject *pTVar1;
   float fVar2;
   
   root = GetDMScriptRoot();
-  iVar1 = ValidateGameObjectHandle(root,gohnd);
-  if ((iVar1 == 0) || (*(char *)(iVar1 + 0x19c) == '\0')) {
+  pTVar1 = ValidateGameObjectHandle(root,gohnd);
+  if ((pTVar1 == (TGameObject *)0x0) || (pTVar1->field_0x19c == '\0')) {
     fVar2 = 0.0;
   }
   else {
-    fVar2 = *(float *)(*(int *)(iVar1 + 0x198) + 0x18);
+    fVar2 = *(float *)(*(int *)&pTVar1->field_0x198 + 0x18);
   }
   return fVar2;
 }
@@ -118,16 +118,16 @@ float __stdcall GetGameObjectCIDistExtPointEpsilonByHandle(int gohnd)
 
 {
   undefined *root;
-  int iVar1;
+  TGameObject *pTVar1;
   float fVar2;
   
   root = GetDMScriptRoot();
-  iVar1 = ValidateGameObjectHandle(root,gohnd);
-  if ((iVar1 == 0) || (*(char *)(iVar1 + 0x19c) == '\0')) {
+  pTVar1 = ValidateGameObjectHandle(root,gohnd);
+  if ((pTVar1 == (TGameObject *)0x0) || (pTVar1->field_0x19c == '\0')) {
     fVar2 = 0.0;
   }
   else {
-    fVar2 = *(float *)(*(int *)(iVar1 + 0x198) + 0x30);
+    fVar2 = *(float *)(*(int *)&pTVar1->field_0x198 + 0x30);
   }
   return fVar2;
 }
@@ -143,16 +143,16 @@ float __stdcall GetGameObjectCIEpsilonAngleByHandle(int gohnd)
 
 {
   undefined *root;
-  int iVar1;
+  TGameObject *pTVar1;
   float fVar2;
   
   root = GetDMScriptRoot();
-  iVar1 = ValidateGameObjectHandle(root,gohnd);
-  if ((iVar1 == 0) || (*(char *)(iVar1 + 0x19c) == '\0')) {
+  pTVar1 = ValidateGameObjectHandle(root,gohnd);
+  if ((pTVar1 == (TGameObject *)0x0) || (pTVar1->field_0x19c == '\0')) {
     fVar2 = 0.0;
   }
   else {
-    fVar2 = *(float *)(*(int *)(iVar1 + 0x198) + 0x24);
+    fVar2 = *(float *)(*(int *)&pTVar1->field_0x198 + 0x24);
   }
   return fVar2;
 }
@@ -168,16 +168,16 @@ float __stdcall GetGameObjectCIEpsilonMoveByHandle(int gohnd)
 
 {
   undefined *root;
-  int iVar1;
+  TGameObject *pTVar1;
   float fVar2;
   
   root = GetDMScriptRoot();
-  iVar1 = ValidateGameObjectHandle(root,gohnd);
-  if ((iVar1 == 0) || (*(char *)(iVar1 + 0x19c) == '\0')) {
+  pTVar1 = ValidateGameObjectHandle(root,gohnd);
+  if ((pTVar1 == (TGameObject *)0x0) || (pTVar1->field_0x19c == '\0')) {
     fVar2 = 0.0;
   }
   else {
-    fVar2 = *(float *)(*(int *)(iVar1 + 0x198) + 0x2c);
+    fVar2 = *(float *)(*(int *)&pTVar1->field_0x198 + 0x2c);
   }
   return fVar2;
 }
@@ -193,16 +193,16 @@ float __stdcall GetGameObjectCIEpsilonShiftByHandle(int gohnd)
 
 {
   undefined *root;
-  int iVar1;
+  TGameObject *pTVar1;
   float fVar2;
   
   root = GetDMScriptRoot();
-  iVar1 = ValidateGameObjectHandle(root,gohnd);
-  if ((iVar1 == 0) || (*(char *)(iVar1 + 0x19c) == '\0')) {
+  pTVar1 = ValidateGameObjectHandle(root,gohnd);
+  if ((pTVar1 == (TGameObject *)0x0) || (pTVar1->field_0x19c == '\0')) {
     fVar2 = 0.0;
   }
   else {
-    fVar2 = *(float *)(*(int *)(iVar1 + 0x198) + 0x28);
+    fVar2 = *(float *)(*(int *)&pTVar1->field_0x198 + 0x28);
   }
   return fVar2;
 }
@@ -218,16 +218,16 @@ float __stdcall GetGameObjectCIIntersectRadiusByHandle(int gohandle)
 
 {
   undefined *root;
-  int iVar1;
+  TGameObject *pTVar1;
   float fVar2;
   
   root = GetDMScriptRoot();
-  iVar1 = ValidateGameObjectHandle(root,gohandle);
-  if ((iVar1 == 0) || (*(char *)(iVar1 + 0x19c) == '\0')) {
+  pTVar1 = ValidateGameObjectHandle(root,gohandle);
+  if ((pTVar1 == (TGameObject *)0x0) || (pTVar1->field_0x19c == '\0')) {
     fVar2 = 0.0;
   }
   else {
-    fVar2 = *(float *)(*(int *)(iVar1 + 0x198) + 0x10);
+    fVar2 = *(float *)(*(int *)&pTVar1->field_0x198 + 0x10);
   }
   return fVar2;
 }
@@ -243,16 +243,16 @@ float __stdcall GetGameObjectCIMassByHandle(int gohandle)
 
 {
   undefined *root;
-  int iVar1;
+  TGameObject *pTVar1;
   float fVar2;
   
   root = GetDMScriptRoot();
-  iVar1 = ValidateGameObjectHandle(root,gohandle);
-  if ((iVar1 == 0) || (*(char *)(iVar1 + 0x19c) == '\0')) {
+  pTVar1 = ValidateGameObjectHandle(root,gohandle);
+  if ((pTVar1 == (TGameObject *)0x0) || (pTVar1->field_0x19c == '\0')) {
     fVar2 = 0.0;
   }
   else {
-    fVar2 = *(float *)(*(int *)(iVar1 + 0x198) + 0xc);
+    fVar2 = *(float *)(*(int *)&pTVar1->field_0x198 + 0xc);
   }
   return fVar2;
 }
@@ -269,17 +269,18 @@ int __stdcall GetGameObjectCIMaxCollideCounterByHandle(int gohandle)
 
 {
   undefined *root;
-  int iVar1;
+  TGameObject *pTVar1;
+  int iVar2;
   
   root = GetDMScriptRoot();
-  iVar1 = ValidateGameObjectHandle(root,gohandle);
-  if ((iVar1 == 0) || (*(char *)(iVar1 + 0x19c) == '\0')) {
-    iVar1 = 0;
+  pTVar1 = ValidateGameObjectHandle(root,gohandle);
+  if ((pTVar1 == (TGameObject *)0x0) || (pTVar1->field_0x19c == '\0')) {
+    iVar2 = 0;
   }
   else {
-    iVar1 = *(int *)(*(int *)(iVar1 + 0x198) + 0x38);
+    iVar2 = *(int *)(*(int *)&pTVar1->field_0x198 + 0x38);
   }
-  return iVar1;
+  return iVar2;
 }
 
 
@@ -293,16 +294,16 @@ float __stdcall GetGameObjectCIMaxDistKoefByHandle(int gohnd)
 
 {
   undefined *root;
-  int iVar1;
+  TGameObject *pTVar1;
   float fVar2;
   
   root = GetDMScriptRoot();
-  iVar1 = ValidateGameObjectHandle(root,gohnd);
-  if ((iVar1 == 0) || (*(char *)(iVar1 + 0x19c) == '\0')) {
+  pTVar1 = ValidateGameObjectHandle(root,gohnd);
+  if ((pTVar1 == (TGameObject *)0x0) || (pTVar1->field_0x19c == '\0')) {
     fVar2 = 0.0;
   }
   else {
-    fVar2 = *(float *)(*(int *)(iVar1 + 0x198) + 0x14);
+    fVar2 = *(float *)(*(int *)&pTVar1->field_0x198 + 0x14);
   }
   return fVar2;
 }
@@ -318,17 +319,18 @@ int __stdcall GetGameObjectCIMaxProcessObjectByHandle(int hnd)
 
 {
   undefined *root;
-  int iVar1;
+  TGameObject *pTVar1;
+  int iVar2;
   
   root = GetDMScriptRoot();
-  iVar1 = ValidateGameObjectHandle(root,hnd);
-  if ((iVar1 == 0) || (*(char *)(iVar1 + 0x19c) == '\0')) {
-    iVar1 = 0;
+  pTVar1 = ValidateGameObjectHandle(root,hnd);
+  if ((pTVar1 == (TGameObject *)0x0) || (pTVar1->field_0x19c == '\0')) {
+    iVar2 = 0;
   }
   else {
-    iVar1 = *(int *)(*(int *)(iVar1 + 0x198) + 0x40);
+    iVar2 = *(int *)(*(int *)&pTVar1->field_0x198 + 0x40);
   }
-  return iVar1;
+  return iVar2;
 }
 
 
@@ -343,15 +345,15 @@ bool __stdcall GetGameObjectCIMovableByHandle(int gohandle)
 {
   undefined1 uVar1;
   undefined *root;
-  int iVar2;
+  TGameObject *pTVar2;
   
   root = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(root,gohandle);
-  if ((iVar2 == 0) || (*(char *)(iVar2 + 0x19c) == '\0')) {
+  pTVar2 = ValidateGameObjectHandle(root,gohandle);
+  if ((pTVar2 == (TGameObject *)0x0) || (pTVar2->field_0x19c == '\0')) {
     uVar1 = 0;
   }
   else {
-    uVar1 = *(undefined1 *)(*(int *)(iVar2 + 0x198) + 8);
+    uVar1 = *(undefined1 *)(*(int *)&pTVar2->field_0x198 + 8);
   }
   return (bool)uVar1;
 }
@@ -367,16 +369,16 @@ float __stdcall GetGameObjectCIRotationSpeedByHandle(int gohnd)
 
 {
   undefined *root;
-  int iVar1;
+  TGameObject *pTVar1;
   float fVar2;
   
   root = GetDMScriptRoot();
-  iVar1 = ValidateGameObjectHandle(root,gohnd);
-  if ((iVar1 == 0) || (*(char *)(iVar1 + 0x19c) == '\0')) {
+  pTVar1 = ValidateGameObjectHandle(root,gohnd);
+  if ((pTVar1 == (TGameObject *)0x0) || (pTVar1->field_0x19c == '\0')) {
     fVar2 = 0.0;
   }
   else {
-    fVar2 = *(float *)(*(int *)(iVar1 + 0x198) + 0x1c);
+    fVar2 = *(float *)(*(int *)&pTVar1->field_0x198 + 0x1c);
   }
   return fVar2;
 }
@@ -392,16 +394,16 @@ float __stdcall GetGameObjectCIStuckAngleByHandle(int gohnd)
 
 {
   undefined *root;
-  int iVar1;
+  TGameObject *pTVar1;
   float fVar2;
   
   root = GetDMScriptRoot();
-  iVar1 = ValidateGameObjectHandle(root,gohnd);
-  if ((iVar1 == 0) || (*(char *)(iVar1 + 0x19c) == '\0')) {
+  pTVar1 = ValidateGameObjectHandle(root,gohnd);
+  if ((pTVar1 == (TGameObject *)0x0) || (pTVar1->field_0x19c == '\0')) {
     fVar2 = 0.0;
   }
   else {
-    fVar2 = *(float *)(*(int *)(iVar1 + 0x198) + 0x20);
+    fVar2 = *(float *)(*(int *)&pTVar1->field_0x198 + 0x20);
   }
   return fVar2;
 }
@@ -418,12 +420,12 @@ void __stdcall SetGameObjectCIAvoidPointMaxAngleByHandle(int gohandle,float maxa
 
 {
   undefined *root;
-  int iVar1;
+  TGameObject *pTVar1;
   
   root = GetDMScriptRoot();
-  iVar1 = ValidateGameObjectHandle(root,gohandle);
-  if ((iVar1 != 0) && (*(char *)(iVar1 + 0x19c) != '\0')) {
-    *(float *)(*(int *)(iVar1 + 0x198) + 0x34) = maxangle;
+  pTVar1 = ValidateGameObjectHandle(root,gohandle);
+  if ((pTVar1 != (TGameObject *)0x0) && (pTVar1->field_0x19c != '\0')) {
+    *(float *)(*(int *)&pTVar1->field_0x198 + 0x34) = maxangle;
   }
   return;
 }
@@ -440,12 +442,12 @@ void __stdcall SetGameObjectCIBuildExtPointsByHandle(int gohandle,bool build)
 
 {
   undefined *root;
-  int iVar1;
+  TGameObject *pTVar1;
   
   root = GetDMScriptRoot();
-  iVar1 = ValidateGameObjectHandle(root,gohandle);
-  if (iVar1 != 0) {
-    *(bool *)(*(int *)(iVar1 + 0x198) + 0x3c) = build;
+  pTVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (pTVar1 != (TGameObject *)0x0) {
+    *(bool *)(*(int *)&pTVar1->field_0x198 + 0x3c) = build;
   }
   return;
 }
@@ -461,12 +463,12 @@ void __stdcall SetGameObjectCIDeltaStepByHandle(int gohnd,float val)
 
 {
   undefined *root;
-  int iVar1;
+  TGameObject *pTVar1;
   
   root = GetDMScriptRoot();
-  iVar1 = ValidateGameObjectHandle(root,gohnd);
-  if ((iVar1 != 0) && (*(char *)(iVar1 + 0x19c) != '\0')) {
-    *(float *)(*(int *)(iVar1 + 0x198) + 0x18) = val;
+  pTVar1 = ValidateGameObjectHandle(root,gohnd);
+  if ((pTVar1 != (TGameObject *)0x0) && (pTVar1->field_0x19c != '\0')) {
+    *(float *)(*(int *)&pTVar1->field_0x198 + 0x18) = val;
   }
   return;
 }
@@ -483,12 +485,12 @@ void __stdcall SetGameObjectCIDistExtPointEpsilonByHandle(int gohnd,float val)
 
 {
   undefined *root;
-  int iVar1;
+  TGameObject *pTVar1;
   
   root = GetDMScriptRoot();
-  iVar1 = ValidateGameObjectHandle(root,gohnd);
-  if ((iVar1 != 0) && (*(char *)(iVar1 + 0x19c) != '\0')) {
-    *(float *)(*(int *)(iVar1 + 0x198) + 0x30) = val;
+  pTVar1 = ValidateGameObjectHandle(root,gohnd);
+  if ((pTVar1 != (TGameObject *)0x0) && (pTVar1->field_0x19c != '\0')) {
+    *(float *)(*(int *)&pTVar1->field_0x198 + 0x30) = val;
   }
   return;
 }
@@ -504,12 +506,12 @@ void __stdcall SetGameObjectCIEpsilonAngleByHandle(int gohnd,float val)
 
 {
   undefined *root;
-  int iVar1;
+  TGameObject *pTVar1;
   
   root = GetDMScriptRoot();
-  iVar1 = ValidateGameObjectHandle(root,gohnd);
-  if ((iVar1 != 0) && (*(char *)(iVar1 + 0x19c) != '\0')) {
-    *(float *)(*(int *)(iVar1 + 0x198) + 0x24) = val;
+  pTVar1 = ValidateGameObjectHandle(root,gohnd);
+  if ((pTVar1 != (TGameObject *)0x0) && (pTVar1->field_0x19c != '\0')) {
+    *(float *)(*(int *)&pTVar1->field_0x198 + 0x24) = val;
   }
   return;
 }
@@ -525,12 +527,12 @@ void __stdcall SetGameObjectCIEpsilonMoveByHandle(int gohnd,float val)
 
 {
   undefined *root;
-  int iVar1;
+  TGameObject *pTVar1;
   
   root = GetDMScriptRoot();
-  iVar1 = ValidateGameObjectHandle(root,gohnd);
-  if ((iVar1 != 0) && (*(char *)(iVar1 + 0x19c) != '\0')) {
-    *(float *)(*(int *)(iVar1 + 0x198) + 0x2c) = val;
+  pTVar1 = ValidateGameObjectHandle(root,gohnd);
+  if ((pTVar1 != (TGameObject *)0x0) && (pTVar1->field_0x19c != '\0')) {
+    *(float *)(*(int *)&pTVar1->field_0x198 + 0x2c) = val;
   }
   return;
 }
@@ -546,12 +548,12 @@ void __stdcall SetGameObjectCIEpsilonShiftByHandle(int gohnd,float val)
 
 {
   undefined *root;
-  int iVar1;
+  TGameObject *pTVar1;
   
   root = GetDMScriptRoot();
-  iVar1 = ValidateGameObjectHandle(root,gohnd);
-  if ((iVar1 != 0) && (*(char *)(iVar1 + 0x19c) != '\0')) {
-    *(float *)(*(int *)(iVar1 + 0x198) + 0x28) = val;
+  pTVar1 = ValidateGameObjectHandle(root,gohnd);
+  if ((pTVar1 != (TGameObject *)0x0) && (pTVar1->field_0x19c != '\0')) {
+    *(float *)(*(int *)&pTVar1->field_0x198 + 0x28) = val;
   }
   return;
 }
@@ -568,12 +570,12 @@ void __stdcall SetGameObjectCIIntersectRadiusByHandle(int gohandle,float radius)
 
 {
   undefined *root;
-  int iVar1;
+  TGameObject *pTVar1;
   
   root = GetDMScriptRoot();
-  iVar1 = ValidateGameObjectHandle(root,gohandle);
-  if ((iVar1 != 0) && (*(char *)(iVar1 + 0x19c) != '\0')) {
-    *(float *)(*(int *)(iVar1 + 0x198) + 0x10) = radius;
+  pTVar1 = ValidateGameObjectHandle(root,gohandle);
+  if ((pTVar1 != (TGameObject *)0x0) && (pTVar1->field_0x19c != '\0')) {
+    *(float *)(*(int *)&pTVar1->field_0x198 + 0x10) = radius;
   }
   return;
 }
@@ -589,12 +591,12 @@ void __stdcall SetGameObjectCIMassByHandle(int gohandle,float mass)
 
 {
   undefined *root;
-  int iVar1;
+  TGameObject *pTVar1;
   
   root = GetDMScriptRoot();
-  iVar1 = ValidateGameObjectHandle(root,gohandle);
-  if ((iVar1 != 0) && (*(char *)(iVar1 + 0x19c) != '\0')) {
-    *(float *)(*(int *)(iVar1 + 0x198) + 0xc) = mass;
+  pTVar1 = ValidateGameObjectHandle(root,gohandle);
+  if ((pTVar1 != (TGameObject *)0x0) && (pTVar1->field_0x19c != '\0')) {
+    *(float *)(*(int *)&pTVar1->field_0x198 + 0xc) = mass;
   }
   return;
 }
@@ -611,12 +613,12 @@ void __stdcall SetGameObjectCIMaxCollideCounterByHandle(int gohandle,int maxcoll
 
 {
   undefined *root;
-  int iVar1;
+  TGameObject *pTVar1;
   
   root = GetDMScriptRoot();
-  iVar1 = ValidateGameObjectHandle(root,gohandle);
-  if ((iVar1 != 0) && (*(char *)(iVar1 + 0x19c) != '\0')) {
-    *(int *)(*(int *)(iVar1 + 0x198) + 0x38) = maxcollidecounter;
+  pTVar1 = ValidateGameObjectHandle(root,gohandle);
+  if ((pTVar1 != (TGameObject *)0x0) && (pTVar1->field_0x19c != '\0')) {
+    *(int *)(*(int *)&pTVar1->field_0x198 + 0x38) = maxcollidecounter;
   }
   return;
 }
@@ -632,12 +634,12 @@ void __stdcall SetGameObjectCIMaxDistKoefByHandle(int gohnd,float val)
 
 {
   undefined *root;
-  int iVar1;
+  TGameObject *pTVar1;
   
   root = GetDMScriptRoot();
-  iVar1 = ValidateGameObjectHandle(root,gohnd);
-  if ((iVar1 != 0) && (*(char *)(iVar1 + 0x19c) != '\0')) {
-    *(float *)(*(int *)(iVar1 + 0x198) + 0x14) = val;
+  pTVar1 = ValidateGameObjectHandle(root,gohnd);
+  if ((pTVar1 != (TGameObject *)0x0) && (pTVar1->field_0x19c != '\0')) {
+    *(float *)(*(int *)&pTVar1->field_0x198 + 0x14) = val;
   }
   return;
 }
@@ -653,12 +655,12 @@ void __stdcall SetGameObjectCIMaxProcessObjectByHandle(int hnd,int val)
 
 {
   undefined *root;
-  int iVar1;
+  TGameObject *pTVar1;
   
   root = GetDMScriptRoot();
-  iVar1 = ValidateGameObjectHandle(root,hnd);
-  if ((iVar1 != 0) && (*(char *)(iVar1 + 0x19c) != '\0')) {
-    *(int *)(*(int *)(iVar1 + 0x198) + 0x40) = val;
+  pTVar1 = ValidateGameObjectHandle(root,hnd);
+  if ((pTVar1 != (TGameObject *)0x0) && (pTVar1->field_0x19c != '\0')) {
+    *(int *)(*(int *)&pTVar1->field_0x198 + 0x40) = val;
   }
   return;
 }
@@ -675,12 +677,12 @@ void __stdcall SetGameObjectCIMovableByHandle(int gohandle,bool movable)
 
 {
   undefined *root;
-  int iVar1;
+  TGameObject *pTVar1;
   
   root = GetDMScriptRoot();
-  iVar1 = ValidateGameObjectHandle(root,gohandle);
-  if ((iVar1 != 0) && (*(char *)(iVar1 + 0x19c) != '\0')) {
-    *(bool *)(*(int *)(iVar1 + 0x198) + 8) = movable;
+  pTVar1 = ValidateGameObjectHandle(root,gohandle);
+  if ((pTVar1 != (TGameObject *)0x0) && (pTVar1->field_0x19c != '\0')) {
+    *(bool *)(*(int *)&pTVar1->field_0x198 + 8) = movable;
   }
   return;
 }
@@ -696,12 +698,12 @@ void __stdcall SetGameObjectCIRotationSpeedByHandle(int gohnd,float val)
 
 {
   undefined *root;
-  int iVar1;
+  TGameObject *pTVar1;
   
   root = GetDMScriptRoot();
-  iVar1 = ValidateGameObjectHandle(root,gohnd);
-  if ((iVar1 != 0) && (*(char *)(iVar1 + 0x19c) != '\0')) {
-    *(float *)(*(int *)(iVar1 + 0x198) + 0x1c) = val;
+  pTVar1 = ValidateGameObjectHandle(root,gohnd);
+  if ((pTVar1 != (TGameObject *)0x0) && (pTVar1->field_0x19c != '\0')) {
+    *(float *)(*(int *)&pTVar1->field_0x198 + 0x1c) = val;
   }
   return;
 }
@@ -717,12 +719,12 @@ void __stdcall SetGameObjectCIStuckAngleByHandle(int gohnd,float val)
 
 {
   undefined *root;
-  int iVar1;
+  TGameObject *pTVar1;
   
   root = GetDMScriptRoot();
-  iVar1 = ValidateGameObjectHandle(root,gohnd);
-  if ((iVar1 != 0) && (*(char *)(iVar1 + 0x19c) != '\0')) {
-    *(float *)(*(int *)(iVar1 + 0x198) + 0x20) = val;
+  pTVar1 = ValidateGameObjectHandle(root,gohnd);
+  if ((pTVar1 != (TGameObject *)0x0) && (pTVar1->field_0x19c != '\0')) {
+    *(float *)(*(int *)&pTVar1->field_0x198 + 0x20) = val;
   }
   return;
 }

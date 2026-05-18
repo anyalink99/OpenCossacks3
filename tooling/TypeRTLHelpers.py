@@ -14,6 +14,7 @@
 from ghidra.app.cmd.function import ApplyFunctionSignatureCmd
 from ghidra.program.model.symbol import SourceType
 from ghidra.program.model.data import (
+    CategoryPath,
     FunctionDefinitionDataType,
     ParameterDefinitionImpl,
     Undefined4DataType,
@@ -22,6 +23,14 @@ from ghidra.program.model.data import (
     PointerDataType,
     VoidDataType,
 )
+
+
+def _struct_ptr(dtm, name):
+    """Get pointer-to /Cossacks/<name> struct from DTM, or generic ptr."""
+    dt = dtm.getDataType(CategoryPath("/Cossacks"), name)
+    if dt is None:
+        return PointerDataType()
+    return PointerDataType(dt)
 
 
 def make_sig(name, return_type, params):
@@ -179,6 +188,23 @@ SIGS = [
 def main():
     program = currentProgram
     fm = program.getFunctionManager()
+    dtm = program.getDataTypeManager()
+
+    # ===== Late-bound signatures: return-typed via Cossacks structs.
+    # These overrides take precedence — they let Ghidra propagate field
+    # access (e.g. iVar1->position_x) into callers transitively.
+    SIGS.append(("ValidateGameObjectHandle", _struct_ptr(dtm, "TGameObject"), [
+        ("root", PointerDataType()),
+        ("handle", IntegerDataType()),
+    ]))
+    SIGS.append(("ValidateStateMachineHandle", _struct_ptr(dtm, "TStateMachine"), [
+        ("root", PointerDataType()),
+        ("handle", IntegerDataType()),
+    ]))
+    SIGS.append(("ValidatePlayerHandle", _struct_ptr(dtm, "TPlayer"), [
+        ("root", PointerDataType()),
+        ("handle", IntegerDataType()),
+    ]))
 
     # Build index by name
     name_idx = {}

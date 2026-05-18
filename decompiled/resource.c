@@ -136,9 +136,10 @@ GetResourceTexturesLODBias
 {
   bool bVar1;
   undefined *puVar2;
-  int iVar3;
+  TGameObject *pTVar3;
   int iVar4;
-  undefined4 uVar5;
+  int iVar5;
+  undefined4 uVar6;
   undefined4 *in_FS_OFFSET;
   float10 in_ST0;
   float10 in_ST1;
@@ -146,7 +147,7 @@ GetResourceTexturesLODBias
   undefined1 *puStack_10;
   undefined1 *puStack_c;
   
-  iVar3 = gohnd;
+  iVar4 = gohnd;
   puStack_c = (undefined1 *)0x6b4a0f;
   _System_LStrAddRef(matname);
   puStack_c = (undefined1 *)0x6b4a17;
@@ -154,39 +155,39 @@ GetResourceTexturesLODBias
   puStack_10 = &LAB_006b4adf;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
-  if (iVar3 == 0) {
-    iVar3 = 0;
+  if (iVar4 == 0) {
+    pTVar3 = (TGameObject *)0x0;
     puStack_c = &stack0xfffffffc;
   }
   else {
     puStack_c = &stack0xfffffffc;
     puVar2 = GetDMScriptRoot();
-    iVar3 = ValidateGameObjectHandle(puVar2,iVar3);
+    pTVar3 = ValidateGameObjectHandle(puVar2,iVar4);
   }
-  if (iVar3 == 0) {
+  if (pTVar3 == (TGameObject *)0x0) {
     puVar2 = GetDMScriptRoot();
-    iVar3 = FUN_00871580(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x98),matname,
+    iVar4 = FUN_00871580(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x98),matname,
                          matlib);
   }
   else {
-    iVar3 = FUN_007ccf9c();
+    iVar4 = FUN_007ccf9c();
   }
-  if (iVar3 != 0) {
-    FUN_004ef158(*(undefined4 *)(iVar3 + 0x18));
+  if (iVar4 != 0) {
+    FUN_004ef158(*(undefined4 *)(iVar4 + 0x18));
     bVar1 = (bool)FUN_004ebdd0();
     *enabled = bVar1;
-    FUN_004ef158(*(undefined4 *)(iVar3 + 0x18));
+    FUN_004ef158(*(undefined4 *)(iVar4 + 0x18));
     FUN_004ebe94();
     *min = (float)in_ST0;
-    FUN_004ef158(*(undefined4 *)(iVar3 + 0x18));
+    FUN_004ef158(*(undefined4 *)(iVar4 + 0x18));
     FUN_004ebeec();
     *(float *)max = (float)in_ST1;
-    FUN_004ef158(*(undefined4 *)(iVar3 + 0x18));
-    iVar4 = FUN_004ebdfc();
-    *baselevel = iVar4;
-    FUN_004ef158(*(undefined4 *)(iVar3 + 0x18));
-    uVar5 = FUN_004ebe48();
-    *(undefined4 *)maxlevel = uVar5;
+    FUN_004ef158(*(undefined4 *)(iVar4 + 0x18));
+    iVar5 = FUN_004ebdfc();
+    *baselevel = iVar5;
+    FUN_004ef158(*(undefined4 *)(iVar4 + 0x18));
+    uVar6 = FUN_004ebe48();
+    *(undefined4 *)maxlevel = uVar6;
   }
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006b4ae6;
@@ -231,7 +232,7 @@ void __stdcall ResourceLODActorLibraryFullReload(void)
   int iVar7;
   
   puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0078fff4(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x60));
+  iVar3 = _PlayersCollection_Count(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x60));
   if (-1 < iVar3 + -1) {
     iVar7 = 0;
     do {
@@ -274,7 +275,7 @@ void __stdcall ResourceLODActorLibraryFullReload(void)
     } while (iVar3 != 0);
   }
   puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0078fff4(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x60));
+  iVar3 = _PlayersCollection_Count(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x60));
   if (-1 < iVar3 + -1) {
     iVar7 = 0;
     do {
@@ -301,7 +302,7 @@ void __stdcall ResourceLODActorLibraryFullReload(void)
 
 
 // --- ResourceLODActorLibraryFullRequestPools  @006b477c  body=136  c=0/7 ---
-//   callees: FUN_0078e3e8, FUN_0078edec, FUN_0078f8e4, FUN_0078fff4, FUN_007ced7c, FUN_007cedb4, GetDMScriptRoot
+//   callees: FUN_0078e3e8, FUN_0078edec, FUN_0078f8e4, FUN_007ced7c, FUN_007cedb4, GetDMScriptRoot, _PlayersCollection_Count
 
 
 /* DWS-native: procedure ResourceLODActorLibraryFullRequestPools */
@@ -317,7 +318,7 @@ void __stdcall ResourceLODActorLibraryFullRequestPools(void)
   int iVar6;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0078fff4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60));
+  iVar2 = _PlayersCollection_Count(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60));
   if (-1 < iVar2 + -1) {
     iVar6 = 0;
     do {
@@ -406,14 +407,15 @@ SetResourceTexturesLODBias
 
 {
   undefined *puVar1;
-  int iVar2;
-  undefined4 uVar3;
+  TGameObject *pTVar2;
+  int iVar3;
+  undefined4 uVar4;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_14;
   undefined1 *puStack_10;
   undefined1 *puStack_c;
   
-  iVar2 = gohnd;
+  iVar3 = gohnd;
   puStack_c = (undefined1 *)0x6b4afb;
   _System_LStrAddRef(matname);
   puStack_c = (undefined1 *)0x6b4b03;
@@ -421,37 +423,37 @@ SetResourceTexturesLODBias
   puStack_10 = &LAB_006b4bd5;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
-  if (iVar2 == 0) {
-    iVar2 = 0;
+  if (iVar3 == 0) {
+    pTVar2 = (TGameObject *)0x0;
     puStack_c = &stack0xfffffffc;
   }
   else {
     puStack_c = &stack0xfffffffc;
     puVar1 = GetDMScriptRoot();
-    iVar2 = ValidateGameObjectHandle(puVar1,iVar2);
+    pTVar2 = ValidateGameObjectHandle(puVar1,iVar3);
   }
-  if (iVar2 == 0) {
+  if (pTVar2 == (TGameObject *)0x0) {
     puVar1 = GetDMScriptRoot();
-    iVar2 = FUN_00871580(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x98),matname,
+    iVar3 = FUN_00871580(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x98),matname,
                          matlib);
   }
   else {
-    iVar2 = FUN_007ccf9c();
+    iVar3 = FUN_007ccf9c();
   }
-  if (iVar2 != 0) {
-    uVar3 = FUN_004ef158(*(undefined4 *)(iVar2 + 0x18));
-    FUN_004ebd78(uVar3,enabled);
-    FUN_004ef158(*(undefined4 *)(iVar2 + 0x18));
+  if (iVar3 != 0) {
+    uVar4 = FUN_004ef158(*(undefined4 *)(iVar3 + 0x18));
+    FUN_004ebd78(uVar4,enabled);
+    FUN_004ef158(*(undefined4 *)(iVar3 + 0x18));
     FUN_004ebe70();
-    FUN_004ef158(*(undefined4 *)(iVar2 + 0x18));
+    FUN_004ef158(*(undefined4 *)(iVar3 + 0x18));
     FUN_004ebec8();
-    uVar3 = FUN_004ef158(*(undefined4 *)(iVar2 + 0x18));
-    FUN_004ebdd8(uVar3,baselevel);
-    uVar3 = FUN_004ef158(*(undefined4 *)(iVar2 + 0x18));
-    FUN_004ebe24(uVar3,maxlevel);
-    FUN_004ef158(*(undefined4 *)(iVar2 + 0x18));
+    uVar4 = FUN_004ef158(*(undefined4 *)(iVar3 + 0x18));
+    FUN_004ebdd8(uVar4,baselevel);
+    uVar4 = FUN_004ef158(*(undefined4 *)(iVar3 + 0x18));
+    FUN_004ebe24(uVar4,maxlevel);
+    FUN_004ef158(*(undefined4 *)(iVar3 + 0x18));
     FUN_004ed22c();
-    FUN_004f08f8(iVar2,0);
+    FUN_004f08f8(iVar3,0);
   }
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006b4bdc;

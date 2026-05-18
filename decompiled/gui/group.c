@@ -174,7 +174,7 @@ void __stdcall GUIGroupHUDCollectionDeletePlayer(int aindex,int aplayer)
   bool bVar1;
   undefined *puVar2;
   undefined *root;
-  int iVar3;
+  TPlayer *pTVar3;
   
   puVar2 = GetDMScriptRoot();
   puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,aindex);
@@ -182,8 +182,8 @@ void __stdcall GUIGroupHUDCollectionDeletePlayer(int aindex,int aplayer)
     bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f2fa0);
     if (bVar1) {
       root = GetDMScriptRoot();
-      iVar3 = ValidatePlayerHandle(root,aplayer);
-      FUN_005f3aac(puVar2,iVar3);
+      pTVar3 = ValidatePlayerHandle(root,aplayer);
+      FUN_005f3aac(puVar2,pTVar3);
     }
   }
   return;

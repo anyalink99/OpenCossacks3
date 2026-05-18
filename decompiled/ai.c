@@ -230,21 +230,21 @@ void __stdcall AIRegionDoUpdateObject(int reghnd,int gohnd,bool notify)
 
 {
   undefined *puVar1;
-  int iVar2;
+  TGameObject *pTVar2;
   int iVar3;
   undefined3 in_stack_0000000d;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(puVar1,gohnd);
+  pTVar2 = ValidateGameObjectHandle(puVar1,gohnd);
   puVar1 = GetDMScriptRoot();
   iVar3 = ValidateAIRegionHandle(puVar1,reghnd);
   if (iVar3 == 0) {
     GetDMScriptRoot();
     puVar1 = GetAIRegionManager();
-    FUN_007693ac(puVar1,iVar2,_notify);
+    FUN_007693ac(puVar1,pTVar2,_notify);
   }
   else {
-    FUN_0076857c(iVar3,iVar2,_notify);
+    FUN_0076857c(iVar3,pTVar2,_notify);
   }
   return;
 }
@@ -2033,14 +2033,14 @@ void __stdcall SetAIRegionScanPlayerByHandle(int reghnd,int plhnd)
 {
   undefined *puVar1;
   int iVar2;
-  int iVar3;
+  TPlayer *pTVar3;
   
   puVar1 = GetDMScriptRoot();
   iVar2 = ValidateAIRegionHandle(puVar1,reghnd);
   if (iVar2 != 0) {
     puVar1 = GetDMScriptRoot();
-    iVar3 = ValidatePlayerHandle(puVar1,plhnd);
-    FUN_00766dc8(iVar2,iVar3);
+    pTVar3 = ValidatePlayerHandle(puVar1,plhnd);
+    FUN_00766dc8(iVar2,pTVar3);
   }
   return;
 }

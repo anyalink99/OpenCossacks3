@@ -32,17 +32,18 @@ int __stdcall GetGameObjectStatesTagByHandle(int gohandle)
 
 {
   undefined *root;
-  int iVar1;
+  TGameObject *pTVar1;
+  int iVar2;
   
   root = GetDMScriptRoot();
-  iVar1 = ValidateGameObjectHandle(root,gohandle);
-  if (iVar1 == 0) {
-    iVar1 = 0;
+  pTVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (pTVar1 == (TGameObject *)0x0) {
+    iVar2 = 0;
   }
   else {
-    iVar1 = *(int *)(iVar1 + 0x188);
+    iVar2 = pTVar1->states_tag;
   }
-  return iVar1;
+  return iVar2;
 }
 
 
@@ -56,16 +57,16 @@ bool __stdcall GetGameObjectStatesTagForceUpdateByHandle(int gohandle)
 
 {
   undefined *root;
-  int iVar1;
+  TGameObject *pTVar1;
   bool bVar2;
   
   root = GetDMScriptRoot();
-  iVar1 = ValidateGameObjectHandle(root,gohandle);
-  if (iVar1 == 0) {
+  pTVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (pTVar1 == (TGameObject *)0x0) {
     bVar2 = false;
   }
   else {
-    bVar2 = (*(byte *)(iVar1 + 400) & 8) != 0;
+    bVar2 = (pTVar1->field_0x190 & 8) != 0;
   }
   return bVar2;
 }
@@ -81,16 +82,16 @@ bool __stdcall GetGameObjectStatesTagUpdateRECByHandle(int gohnd)
 
 {
   undefined *root;
-  int iVar1;
+  TGameObject *pTVar1;
   bool bVar2;
   
   root = GetDMScriptRoot();
-  iVar1 = ValidateGameObjectHandle(root,gohnd);
-  if (iVar1 == 0) {
+  pTVar1 = ValidateGameObjectHandle(root,gohnd);
+  if (pTVar1 == (TGameObject *)0x0) {
     bVar2 = false;
   }
   else {
-    bVar2 = (*(byte *)(iVar1 + 400) & 0x10) != 0;
+    bVar2 = (pTVar1->field_0x190 & 0x10) != 0;
   }
   return bVar2;
 }
@@ -106,16 +107,16 @@ bool __stdcall GetGameObjectStatesTagUpdateSTAByHandle(int gohnd)
 
 {
   undefined *root;
-  int iVar1;
+  TGameObject *pTVar1;
   bool bVar2;
   
   root = GetDMScriptRoot();
-  iVar1 = ValidateGameObjectHandle(root,gohnd);
-  if (iVar1 == 0) {
+  pTVar1 = ValidateGameObjectHandle(root,gohnd);
+  if (pTVar1 == (TGameObject *)0x0) {
     bVar2 = false;
   }
   else {
-    bVar2 = (*(byte *)(iVar1 + 400) & 4) != 0;
+    bVar2 = (pTVar1->field_0x190 & 4) != 0;
   }
   return bVar2;
 }
@@ -131,16 +132,16 @@ bool __stdcall GetGameObjectStatesTagUpdateSTOByHandle(int gohnd)
 
 {
   undefined *root;
-  int iVar1;
+  TGameObject *pTVar1;
   bool bVar2;
   
   root = GetDMScriptRoot();
-  iVar1 = ValidateGameObjectHandle(root,gohnd);
-  if (iVar1 == 0) {
+  pTVar1 = ValidateGameObjectHandle(root,gohnd);
+  if (pTVar1 == (TGameObject *)0x0) {
     bVar2 = false;
   }
   else {
-    bVar2 = (*(byte *)(iVar1 + 400) & 1) != 0;
+    bVar2 = (pTVar1->field_0x190 & 1) != 0;
   }
   return bVar2;
 }
@@ -156,16 +157,16 @@ bool __stdcall GetGameObjectStatesTagUpdateSTPByHandle(int gohnd)
 
 {
   undefined *root;
-  int iVar1;
+  TGameObject *pTVar1;
   bool bVar2;
   
   root = GetDMScriptRoot();
-  iVar1 = ValidateGameObjectHandle(root,gohnd);
-  if (iVar1 == 0) {
+  pTVar1 = ValidateGameObjectHandle(root,gohnd);
+  if (pTVar1 == (TGameObject *)0x0) {
     bVar2 = false;
   }
   else {
-    bVar2 = (*(byte *)(iVar1 + 400) & 2) != 0;
+    bVar2 = (pTVar1->field_0x190 & 2) != 0;
   }
   return bVar2;
 }
@@ -181,16 +182,16 @@ bool __stdcall GetGameObjectStatesTagUpdateTSByHandle(int gohnd)
 
 {
   undefined *root;
-  int iVar1;
+  TGameObject *pTVar1;
   bool bVar2;
   
   root = GetDMScriptRoot();
-  iVar1 = ValidateGameObjectHandle(root,gohnd);
-  if (iVar1 == 0) {
+  pTVar1 = ValidateGameObjectHandle(root,gohnd);
+  if (pTVar1 == (TGameObject *)0x0) {
     bVar2 = false;
   }
   else {
-    bVar2 = (*(byte *)(iVar1 + 400) & 8) != 0;
+    bVar2 = (pTVar1->field_0x190 & 8) != 0;
   }
   return bVar2;
 }
@@ -206,12 +207,12 @@ void __stdcall SetGameObjectStatesTagByHandle(int gohandle,int astatestag)
 
 {
   undefined *root;
-  int iVar1;
+  TGameObject *pTVar1;
   
   root = GetDMScriptRoot();
-  iVar1 = ValidateGameObjectHandle(root,gohandle);
-  if (iVar1 != 0) {
-    FUN_007cee7c(iVar1,astatestag);
+  pTVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (pTVar1 != (TGameObject *)0x0) {
+    FUN_007cee7c(pTVar1,astatestag);
   }
   return;
 }
@@ -227,12 +228,12 @@ void __stdcall SetGameObjectStatesTagDirectByHandle(int gohnd,int statestag)
 
 {
   undefined *root;
-  int iVar1;
+  TGameObject *pTVar1;
   
   root = GetDMScriptRoot();
-  iVar1 = ValidateGameObjectHandle(root,gohnd);
-  if (iVar1 != 0) {
-    *(int *)(iVar1 + 0x188) = statestag;
+  pTVar1 = ValidateGameObjectHandle(root,gohnd);
+  if (pTVar1 != (TGameObject *)0x0) {
+    pTVar1->states_tag = statestag;
   }
   return;
 }
@@ -248,12 +249,12 @@ void __stdcall SetGameObjectStatesTagForceUpdateByHandle(int gohandle)
 
 {
   undefined *root;
-  int iVar1;
+  TGameObject *pTVar1;
   
   root = GetDMScriptRoot();
-  iVar1 = ValidateGameObjectHandle(root,gohandle);
-  if (iVar1 != 0) {
-    *(byte *)(iVar1 + 400) = *(byte *)(iVar1 + 400) | 8;
+  pTVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (pTVar1 != (TGameObject *)0x0) {
+    pTVar1->field_0x190 = pTVar1->field_0x190 | 8;
   }
   return;
 }
@@ -270,16 +271,16 @@ void __stdcall SetGameObjectStatesTagUpdateRECByHandle(int gohnd,bool val)
 
 {
   undefined *root;
-  int iVar1;
+  TGameObject *pTVar1;
   
   root = GetDMScriptRoot();
-  iVar1 = ValidateGameObjectHandle(root,gohnd);
-  if (iVar1 != 0) {
+  pTVar1 = ValidateGameObjectHandle(root,gohnd);
+  if (pTVar1 != (TGameObject *)0x0) {
     if (val) {
-      *(byte *)(iVar1 + 400) = *(byte *)(iVar1 + 400) | 0x10;
+      pTVar1->field_0x190 = pTVar1->field_0x190 | 0x10;
     }
     else {
-      *(byte *)(iVar1 + 400) = *(byte *)(iVar1 + 400) & 0xef;
+      pTVar1->field_0x190 = pTVar1->field_0x190 & 0xef;
     }
   }
   return;
@@ -297,16 +298,16 @@ void __stdcall SetGameObjectStatesTagUpdateSTAByHandle(int gohnd,bool val)
 
 {
   undefined *root;
-  int iVar1;
+  TGameObject *pTVar1;
   
   root = GetDMScriptRoot();
-  iVar1 = ValidateGameObjectHandle(root,gohnd);
-  if (iVar1 != 0) {
+  pTVar1 = ValidateGameObjectHandle(root,gohnd);
+  if (pTVar1 != (TGameObject *)0x0) {
     if (val) {
-      *(byte *)(iVar1 + 400) = *(byte *)(iVar1 + 400) | 4;
+      pTVar1->field_0x190 = pTVar1->field_0x190 | 4;
     }
     else {
-      *(byte *)(iVar1 + 400) = *(byte *)(iVar1 + 400) & 0xfb;
+      pTVar1->field_0x190 = pTVar1->field_0x190 & 0xfb;
     }
   }
   return;
@@ -324,16 +325,16 @@ void __stdcall SetGameObjectStatesTagUpdateSTOByHandle(int gohnd,bool val)
 
 {
   undefined *root;
-  int iVar1;
+  TGameObject *pTVar1;
   
   root = GetDMScriptRoot();
-  iVar1 = ValidateGameObjectHandle(root,gohnd);
-  if (iVar1 != 0) {
+  pTVar1 = ValidateGameObjectHandle(root,gohnd);
+  if (pTVar1 != (TGameObject *)0x0) {
     if (val) {
-      *(byte *)(iVar1 + 400) = *(byte *)(iVar1 + 400) | 1;
+      pTVar1->field_0x190 = pTVar1->field_0x190 | 1;
     }
     else {
-      *(byte *)(iVar1 + 400) = *(byte *)(iVar1 + 400) & 0xfe;
+      pTVar1->field_0x190 = pTVar1->field_0x190 & 0xfe;
     }
   }
   return;
@@ -351,16 +352,16 @@ void __stdcall SetGameObjectStatesTagUpdateSTPByHandle(int gohnd,bool val)
 
 {
   undefined *root;
-  int iVar1;
+  TGameObject *pTVar1;
   
   root = GetDMScriptRoot();
-  iVar1 = ValidateGameObjectHandle(root,gohnd);
-  if (iVar1 != 0) {
+  pTVar1 = ValidateGameObjectHandle(root,gohnd);
+  if (pTVar1 != (TGameObject *)0x0) {
     if (val) {
-      *(byte *)(iVar1 + 400) = *(byte *)(iVar1 + 400) | 2;
+      pTVar1->field_0x190 = pTVar1->field_0x190 | 2;
     }
     else {
-      *(byte *)(iVar1 + 400) = *(byte *)(iVar1 + 400) & 0xfd;
+      pTVar1->field_0x190 = pTVar1->field_0x190 & 0xfd;
     }
   }
   return;
@@ -378,16 +379,16 @@ void __stdcall SetGameObjectStatesTagUpdateTSByHandle(int gohnd,bool val)
 
 {
   undefined *root;
-  int iVar1;
+  TGameObject *pTVar1;
   
   root = GetDMScriptRoot();
-  iVar1 = ValidateGameObjectHandle(root,gohnd);
-  if (iVar1 != 0) {
+  pTVar1 = ValidateGameObjectHandle(root,gohnd);
+  if (pTVar1 != (TGameObject *)0x0) {
     if (val) {
-      *(byte *)(iVar1 + 400) = *(byte *)(iVar1 + 400) | 8;
+      pTVar1->field_0x190 = pTVar1->field_0x190 | 8;
     }
     else {
-      *(byte *)(iVar1 + 400) = *(byte *)(iVar1 + 400) & 0xf7;
+      pTVar1->field_0x190 = pTVar1->field_0x190 & 0xf7;
     }
   }
   return;

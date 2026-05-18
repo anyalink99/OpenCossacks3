@@ -913,7 +913,7 @@ void __stdcall EditorMousePress(int btn,int press)
 
 
 // --- EditorPlayerArmiesExportToFile  @005fada8  body=40  c=0/4 ---
-//   callees: FUN_0078a1bc, FUN_0078f90c, GetDMScriptRoot, GetPlayersCollection
+//   callees: FUN_0078a1bc, GetDMScriptRoot, GetPlayersCollection, _PlayersCollection_FindByName
 
 
 /* DWS-native: procedure EditorPlayerArmiesExportToFile(const cplayername, cfilename : String) */
@@ -926,7 +926,7 @@ void __stdcall EditorPlayerArmiesExportToFile(char *cplayername,char *cfilename)
   
   puVar1 = GetDMScriptRoot();
   puVar1 = GetPlayersCollection(puVar1);
-  iVar2 = FUN_0078f90c(puVar1,cplayername);
+  iVar2 = _PlayersCollection_FindByName(puVar1,cplayername);
   if (iVar2 != 0) {
     FUN_0078a1bc(*(undefined4 *)(iVar2 + 0x68),cfilename);
   }
@@ -935,7 +935,7 @@ void __stdcall EditorPlayerArmiesExportToFile(char *cplayername,char *cfilename)
 
 
 // --- EditorPlayerArmiesImportFromFile  @005fad80  body=40  c=0/4 ---
-//   callees: FUN_0078a21c, FUN_0078f90c, GetDMScriptRoot, GetPlayersCollection
+//   callees: FUN_0078a21c, GetDMScriptRoot, GetPlayersCollection, _PlayersCollection_FindByName
 
 
 /* DWS-native: procedure EditorPlayerArmiesImportFromFile(const cplayername, cfilename : String) */
@@ -948,7 +948,7 @@ void __stdcall EditorPlayerArmiesImportFromFile(char *cplayername,char *cfilenam
   
   puVar1 = GetDMScriptRoot();
   puVar1 = GetPlayersCollection(puVar1);
-  iVar2 = FUN_0078f90c(puVar1,cplayername);
+  iVar2 = _PlayersCollection_FindByName(puVar1,cplayername);
   if (iVar2 != 0) {
     FUN_0078a21c(*(undefined4 *)(iVar2 + 0x68),cfilename);
   }
@@ -957,7 +957,7 @@ void __stdcall EditorPlayerArmiesImportFromFile(char *cplayername,char *cfilenam
 
 
 // --- EditorPlayerExportToFile  @005fad58  body=37  c=0/4 ---
-//   callees: FUN_0078eec4, FUN_0078f90c, GetDMScriptRoot, GetPlayersCollection
+//   callees: FUN_0078eec4, GetDMScriptRoot, GetPlayersCollection, _PlayersCollection_FindByName
 
 
 /* DWS-native: procedure EditorPlayerExportToFile(const cplayername, cfilename : String) */
@@ -970,7 +970,7 @@ void __stdcall EditorPlayerExportToFile(char *cplayername,char *cfilename)
   
   puVar1 = GetDMScriptRoot();
   puVar1 = GetPlayersCollection(puVar1);
-  iVar2 = FUN_0078f90c(puVar1,cplayername);
+  iVar2 = _PlayersCollection_FindByName(puVar1,cplayername);
   if (iVar2 != 0) {
     FUN_0078eec4(iVar2,cfilename);
   }
@@ -979,7 +979,7 @@ void __stdcall EditorPlayerExportToFile(char *cplayername,char *cfilename)
 
 
 // --- EditorPlayerImportFromFile  @005fad24  body=50  c=0/5 ---
-//   callees: FUN_0078edbc, FUN_0078ef14, FUN_0078f90c, GetDMScriptRoot, GetPlayersCollection
+//   callees: FUN_0078edbc, FUN_0078ef14, GetDMScriptRoot, GetPlayersCollection, _PlayersCollection_FindByName
 
 
 /* DWS-native: procedure EditorPlayerImportFromFile(const cplayername, cfilename : String) */
@@ -992,7 +992,7 @@ void __stdcall EditorPlayerImportFromFile(char *cplayername,char *cfilename)
   
   puVar1 = GetDMScriptRoot();
   puVar1 = GetPlayersCollection(puVar1);
-  iVar2 = FUN_0078f90c(puVar1,cplayername);
+  iVar2 = _PlayersCollection_FindByName(puVar1,cplayername);
   if (iVar2 != 0) {
     FUN_0078edbc(iVar2);
     FUN_0078ef14(iVar2,cfilename);

@@ -19,7 +19,7 @@
 // =============================================================== //
 
 // --- CountGroup  @00660e14  body=59  c=0/4 ---
-//   callees: FUN_00425ddc, FUN_0078f90c, GetDMScriptRoot, GetPlayersCollection
+//   callees: FUN_00425ddc, GetDMScriptRoot, GetPlayersCollection, _PlayersCollection_FindByName
 
 
 /* DWS-native: function CountGroup(const playername: String): Integer */
@@ -38,7 +38,7 @@ int __stdcall CountGroup(char *playername)
   else {
     puVar1 = GetDMScriptRoot();
     puVar1 = GetPlayersCollection(puVar1);
-    iVar2 = FUN_0078f90c(puVar1,playername);
+    iVar2 = _PlayersCollection_FindByName(puVar1,playername);
   }
   if (iVar2 == 0) {
     iVar2 = 0;
@@ -60,24 +60,25 @@ int __stdcall CountGroupByHandle(int playerhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
+  TPlayer *pTVar2;
+  int iVar3;
   
   puVar1 = GetDMScriptRoot();
   puVar1 = GetPlayersCollection(puVar1);
   if (puVar1 == (undefined *)0x0) {
-    iVar2 = 0;
+    pTVar2 = (TPlayer *)0x0;
   }
   else {
     puVar1 = GetDMScriptRoot();
-    iVar2 = ValidatePlayerHandle(puVar1,playerhandle);
+    pTVar2 = ValidatePlayerHandle(puVar1,playerhandle);
   }
-  if (iVar2 == 0) {
-    iVar2 = 0;
+  if (pTVar2 == (TPlayer *)0x0) {
+    iVar3 = 0;
   }
   else {
-    iVar2 = FUN_00425ddc(*(undefined4 *)(iVar2 + 0x30));
+    iVar3 = FUN_00425ddc(*(undefined4 *)&pTVar2->field_0x30);
   }
-  return iVar2;
+  return iVar3;
 }
 
 
@@ -223,7 +224,7 @@ int __stdcall GetCountOfObjectsByRaceName(char *racename)
 
 
 // --- GetCountOfPlayers  @00694920  body=33  c=0/3 ---
-//   callees: FUN_0078fff4, GetDMScriptRoot, GetPlayersCollection
+//   callees: GetDMScriptRoot, GetPlayersCollection, _PlayersCollection_Count
 
 
 /* DWS-native: function GetCountOfPlayers(): Integer */
@@ -239,7 +240,7 @@ int __stdcall GetCountOfPlayers(void)
   if (puVar1 != (undefined *)0x0) {
     puVar1 = GetDMScriptRoot();
     GetPlayersCollection(puVar1);
-    iVar2 = FUN_0078fff4();
+    iVar2 = _PlayersCollection_Count();
     return iVar2;
   }
   return 0;

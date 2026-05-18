@@ -747,13 +747,13 @@ void __stdcall ArgumentsToSerialTypes(int smhnd)
 
 {
   undefined *puVar1;
-  int iVar2;
+  TStateMachine *pTVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = ValidateStateMachineHandle(puVar1,smhnd);
-  if (iVar2 != 0) {
+  pTVar2 = ValidateStateMachineHandle(puVar1,smhnd);
+  if (pTVar2 != (TStateMachine *)0x0) {
     puVar1 = GetDMScriptRoot();
-    FUN_0070be60(puVar1,iVar2);
+    FUN_0070be60(puVar1,pTVar2);
   }
   return;
 }
@@ -769,11 +769,11 @@ void __stdcall AssignTrackPointFromParent(int gohandle)
 
 {
   undefined *root;
-  int iVar1;
+  TGameObject *pTVar1;
   
   root = GetDMScriptRoot();
-  iVar1 = ValidateGameObjectHandle(root,gohandle);
-  if (iVar1 != 0) {
+  pTVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (pTVar1 != (TGameObject *)0x0) {
     FUN_007cf89c();
   }
   return;
@@ -1121,7 +1121,7 @@ void __stdcall BreakWallByGOHandle(int gohandle)
 {
   char *pcVar1;
   undefined *puVar2;
-  int iVar3;
+  TGameObject *pTVar3;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_18;
   undefined1 *puStack_14;
@@ -1136,9 +1136,9 @@ void __stdcall BreakWallByGOHandle(int gohandle)
   puVar2 = GetDMScriptRoot();
   if (*(int *)(puVar2 + 0x4c) != 0) {
     puVar2 = GetDMScriptRoot();
-    iVar3 = ValidateGameObjectHandle(puVar2,gohandle);
-    if (iVar3 != 0) {
-      _TGameObject_GetCustomName(iVar3,&local_8);
+    pTVar3 = ValidateGameObjectHandle(puVar2,gohandle);
+    if (pTVar3 != (TGameObject *)0x0) {
+      _TGameObject_GetCustomName(pTVar3,&local_8);
       pcVar1 = local_8;
       puVar2 = GetDMScriptRoot();
       FUN_00747a50(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x168),pcVar1);
@@ -1392,11 +1392,11 @@ void __stdcall ClearFriendPlayersByHandle(int plhandle)
 
 {
   undefined *root;
-  int iVar1;
+  TPlayer *pTVar1;
   
   root = GetDMScriptRoot();
-  iVar1 = ValidatePlayerHandle(root,plhandle);
-  if (iVar1 != 0) {
+  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  if (pTVar1 != (TPlayer *)0x0) {
     FUN_0078eb38();
   }
   return;
@@ -1738,7 +1738,7 @@ bool __stdcall CreateFunction(char *funcargsdesc,undefined *addr)
 
 
 // --- CreateGroup  @00660c88  body=80  c=0/6 ---
-//   callees: FUN_0078ee04, FUN_0078f90c, GetDMScriptRoot, GetPlayersCollection, _GroupStruct_GetHandle, _System_LStrAsg
+//   callees: FUN_0078ee04, GetDMScriptRoot, GetPlayersCollection, _GroupStruct_GetHandle, _PlayersCollection_FindByName, _System_LStrAsg
 
 
 /* DWS-native: function CreateGroup(const playername: String; const groupname: String): Integer */
@@ -1759,7 +1759,7 @@ int __stdcall CreateGroup(char *playername,char *groupname)
   else {
     puVar1 = GetDMScriptRoot();
     puVar1 = GetPlayersCollection(puVar1);
-    iVar2 = FUN_0078f90c(puVar1,playername);
+    iVar2 = _PlayersCollection_FindByName(puVar1,playername);
   }
   if (iVar2 != 0) {
     iVar3 = FUN_0078ee04();
@@ -1797,7 +1797,7 @@ int __stdcall CreatePlayer(char *playername,char *racename,char *controlmode)
 
 
 // --- CreatePoolGameObjectHandle  @00654e0c  body=247  c=0/15 ---
-//   callees: FUN_00572df0, FUN_00710068, FUN_0078e320, FUN_0078e444, FUN_0078ec3c, FUN_0078f90c, FUN_0078fe38, FUN_007b1d58, ... +7 more
+//   callees: FUN_00572df0, FUN_00710068, FUN_0078e320, FUN_0078e444, FUN_0078ec3c, FUN_0078fe38, FUN_007b1d58, FUN_007b1dd0, ... +7 more
 
 
 /* DWS-native: function CreatePoolGameObjectHandle(const racename: String; const basename: String;
@@ -1819,7 +1819,7 @@ CreatePoolGameObjectHandle
   
   puVar1 = GetDMScriptRoot();
   puVar1 = GetPlayersCollection(puVar1);
-  iVar2 = FUN_0078f90c(puVar1,"@pool");
+  iVar2 = _PlayersCollection_FindByName(puVar1,"@pool");
   if (iVar2 == 0) {
     puVar1 = GetDMScriptRoot();
     iVar2 = FUN_0078fe38(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60));
@@ -3413,7 +3413,7 @@ void __stdcall FreeMem(undefined *p)
 
 
 // --- FreeToPoolGameObjectHandle  @00654f24  body=257  c=0/15 ---
-//   callees: FUN_00572df0, FUN_00710068, FUN_0078e320, FUN_0078e444, FUN_0078ee04, FUN_0078f90c, FUN_0078fe38, FUN_007b1d74, ... +7 more
+//   callees: FUN_00572df0, FUN_00710068, FUN_0078e320, FUN_0078e444, FUN_0078ee04, FUN_0078fe38, FUN_007b1d74, FUN_007c0104, ... +7 more
 
 
 /* DWS-native: procedure FreeToPoolGameObjectHandle(gohandle: Integer) */
@@ -3422,7 +3422,7 @@ void __stdcall FreeToPoolGameObjectHandle(int gohandle)
 
 {
   undefined *puVar1;
-  int iVar2;
+  TGameObject *pTVar2;
   int iVar3;
   undefined4 uVar4;
   int iVar5;
@@ -3440,11 +3440,11 @@ void __stdcall FreeToPoolGameObjectHandle(int gohandle)
   uStack_24 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_24;
   puVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(puVar1,gohandle);
-  if (iVar2 != 0) {
+  pTVar2 = ValidateGameObjectHandle(puVar1,gohandle);
+  if (pTVar2 != (TGameObject *)0x0) {
     puVar1 = GetDMScriptRoot();
     puVar1 = GetPlayersCollection(puVar1);
-    iVar3 = FUN_0078f90c(puVar1,"@pool");
+    iVar3 = _PlayersCollection_FindByName(puVar1,"@pool");
     if (iVar3 == 0) {
       puVar1 = GetDMScriptRoot();
       iVar3 = FUN_0078fe38(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60));
@@ -3457,16 +3457,16 @@ void __stdcall FreeToPoolGameObjectHandle(int gohandle)
       *(undefined1 *)(iVar3 + 0x44) = 1;
       *(undefined1 *)(iVar3 + 0x7c) = 1;
     }
-    _TGameObject_GetBaseName(iVar2,&local_8);
+    _TGameObject_GetBaseName(pTVar2,&local_8);
     iVar5 = FUN_007c0104(*(undefined4 *)(iVar3 + 0x30),local_8);
     if (iVar5 == 0) {
       iVar5 = FUN_0078ee04(iVar3);
-      _TGameObject_GetBaseName(iVar2,&local_c);
+      _TGameObject_GetBaseName(pTVar2,&local_c);
       _System_LStrAsg((char **)(iVar5 + 0xc),local_c);
       *(undefined1 *)(iVar5 + 0x30) = 0;
       *(undefined1 *)(iVar5 + 0x1ac) = 1;
     }
-    FUN_007b1d74(iVar5,iVar2);
+    FUN_007b1d74(iVar5,pTVar2);
   }
   *in_FS_OFFSET = uStack_24;
   puStack_1c = &LAB_0065502c;
@@ -3486,12 +3486,12 @@ void __stdcall FreeToPoolGameObjectTimeoutHandle(int gohandle,float Timeout)
 
 {
   undefined *puVar1;
-  int iVar2;
+  TGameObject *pTVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(puVar1,gohandle);
-  if (iVar2 != 0) {
-    puVar1 = (undefined *)GetGameObjectBehaviours(iVar2);
+  pTVar2 = ValidateGameObjectHandle(puVar1,gohandle);
+  if (pTVar2 != (TGameObject *)0x0) {
+    puVar1 = (undefined *)GetGameObjectBehaviours(pTVar2);
     BehaviourListAdd(puVar1,(undefined *)&PTR_FUN_00611bfc);
     *(float *)(puVar1 + 0xc) = Timeout;
   }
@@ -3517,12 +3517,12 @@ GObjDoProcFrndsStLog2
   char cVar1;
   char cVar2;
   bool bVar3;
-  undefined *root;
-  int iVar4;
-  int iVar5;
-  undefined4 uVar6;
-  int iVar7;
+  undefined *puVar4;
+  TGameObject *pTVar5;
+  int iVar6;
+  undefined4 uVar7;
   int iVar8;
+  int iVar9;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_38;
   undefined1 *puStack_34;
@@ -3545,86 +3545,86 @@ GObjDoProcFrndsStLog2
   uStack_38 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_38;
   puStack_30 = &stack0xfffffffc;
-  root = GetDMScriptRoot();
-  iVar4 = ValidateGameObjectHandle(root,gohandle);
-  if (iVar4 != 0) {
+  puVar4 = GetDMScriptRoot();
+  pTVar5 = ValidateGameObjectHandle(puVar4,gohandle);
+  if (pTVar5 != (TGameObject *)0x0) {
     local_14 = -1;
-    local_8 = *(int *)(iVar4 + 0xa8);
-    cVar1 = FUN_007c7eac(iVar4);
-    if ((cVar1 != '\0') && (*(int *)(iVar4 + 0x170) == fcoltag_equal)) {
-      cVar1 = FUN_006542cc(iVar4,local_8,0);
+    local_8 = pTVar5->player_handle;
+    cVar1 = FUN_007c7eac(pTVar5);
+    if ((cVar1 != '\0') && (*(int *)&pTVar5->field_0x170 == fcoltag_equal)) {
+      cVar1 = FUN_006542cc(pTVar5,local_8,0);
       if (cVar1 != '\0') {
-        iVar7 = *(int *)(iVar4 + 0xac);
-        if (iVar7 != 0) {
-          iVar5 = FUN_008642f8(*(undefined4 *)(iVar7 + 0x18),fgrstackindtodecv,&stack0xfffffffc);
-          FUN_00864350(*(undefined4 *)(iVar7 + 0x18),fgrstackindtodecv,iVar5 + -1);
+        puVar4 = pTVar5->group_struct;
+        if (puVar4 != (undefined *)0x0) {
+          iVar6 = FUN_008642f8(*(undefined4 *)(puVar4 + 0x18),fgrstackindtodecv,&stack0xfffffffc);
+          FUN_00864350(*(undefined4 *)(puVar4 + 0x18),fgrstackindtodecv,iVar6 + -1);
         }
-        *(int *)(iVar4 + 0x170) = fcoltagtoset;
+        *(int *)&pTVar5->field_0x170 = fcoltagtoset;
         local_10 = _StateMachine_GetStateByName
-                             (*(undefined4 *)(*(int *)(*(int *)(iVar4 + 200) + 0x28) + 0x10),
+                             (*(undefined4 *)(*(int *)(pTVar5->sync_wrapper + 0x28) + 0x10),
                               fexecstendpind_false);
         if (local_10 != -1) {
-          uVar6 = _TGameObject_GetSyncContext(iVar4);
-          FUN_00863934(uVar6,local_10);
+          uVar7 = _TGameObject_GetSyncContext(pTVar5);
+          FUN_00863934(uVar7,local_10);
         }
       }
     }
-    iVar7 = FUN_007ce3c0(iVar4);
-    iVar7 = iVar7 + -1;
-    if (-1 < iVar7) {
+    iVar6 = FUN_007ce3c0(pTVar5);
+    iVar6 = iVar6 + -1;
+    if (-1 < iVar6) {
       do {
-        iVar5 = FUN_007ce3cc(iVar4,iVar7);
-        local_18 = *(int *)(iVar5 + 0xa8);
-        cVar1 = FUN_007c7eac(iVar5);
-        if ((cVar1 != '\0') && (*(int *)(iVar5 + 0x170) == fcoltag_equal)) {
+        iVar8 = FUN_007ce3cc(pTVar5,iVar6);
+        local_18 = *(int *)(iVar8 + 0xa8);
+        cVar1 = FUN_007c7eac(iVar8);
+        if ((cVar1 != '\0') && (*(int *)(iVar8 + 0x170) == fcoltag_equal)) {
           if (local_8 != local_18) {
             cVar1 = FUN_0078eb78(local_8,local_18);
             if (cVar1 == '\0') goto LAB_0065464b;
           }
-          cVar1 = FUN_007cc808(iVar5,iVar4);
-          cVar2 = FUN_007d5d0c(*(undefined4 *)(iVar5 + 0xcc));
+          cVar1 = FUN_007cc808(iVar8,pTVar5);
+          cVar2 = FUN_007d5d0c(*(undefined4 *)(iVar8 + 0xcc));
           if (cVar1 == cVar2) {
-            cVar1 = FUN_006542cc(iVar5,local_18,iVar4);
+            cVar1 = FUN_006542cc(iVar8,local_18,pTVar5);
             if (cVar1 != '\0') {
-              local_c = *(int *)(iVar5 + 0xac);
+              local_c = *(int *)(iVar8 + 0xac);
               if (local_c != 0) {
-                iVar8 = FUN_008642f8(*(undefined4 *)(local_c + 0x18),fgrstackindtodecv,
+                iVar9 = FUN_008642f8(*(undefined4 *)(local_c + 0x18),fgrstackindtodecv,
                                      &stack0xfffffffc);
-                FUN_00864350(*(undefined4 *)(local_c + 0x18),fgrstackindtodecv,iVar8 + -1);
+                FUN_00864350(*(undefined4 *)(local_c + 0x18),fgrstackindtodecv,iVar9 + -1);
               }
-              *(int *)(iVar5 + 0x170) = fcoltagtoset;
-              cVar1 = FUN_007d1824(*(undefined4 *)(iVar5 + 0xcc));
+              *(int *)(iVar8 + 0x170) = fcoltagtoset;
+              cVar1 = FUN_007d1824(*(undefined4 *)(iVar8 + 0xcc));
               if (cVar1 == '\0') {
-                FUN_00863e74(*(undefined4 *)(*(int *)(*(int *)(iVar5 + 200) + 0x28) + 0x10),local_10
+                FUN_00863e74(*(undefined4 *)(*(int *)(*(int *)(iVar8 + 200) + 0x28) + 0x10),local_10
                              ,&local_20);
                 bVar3 = _System_LStrEqu(local_20,fexecstendpind_false);
                 if (bVar3) {
-                  FUN_007ca4f8(iVar5,local_10);
+                  FUN_007ca4f8(iVar8,local_10);
                 }
                 else {
                   local_10 = _StateMachine_GetStateByName
                                        (*(undefined4 *)
-                                         (*(int *)(*(int *)(iVar5 + 200) + 0x28) + 0x10),
+                                         (*(int *)(*(int *)(iVar8 + 200) + 0x28) + 0x10),
                                         fexecstendpind_false);
                   if (local_10 != -1) {
-                    FUN_007ca4f8(iVar5,local_10);
+                    FUN_007ca4f8(iVar8,local_10);
                   }
                 }
               }
               else {
-                FUN_00863e74(*(undefined4 *)(*(int *)(*(int *)(iVar5 + 200) + 0x28) + 0x10),local_14
+                FUN_00863e74(*(undefined4 *)(*(int *)(*(int *)(iVar8 + 200) + 0x28) + 0x10),local_14
                              ,&local_1c);
                 bVar3 = _System_LStrEqu(local_1c,fexecstendpind_true);
                 if (bVar3) {
-                  FUN_007ca4f8(iVar5,local_14);
+                  FUN_007ca4f8(iVar8,local_14);
                 }
                 else {
                   local_14 = _StateMachine_GetStateByName
                                        (*(undefined4 *)
-                                         (*(int *)(*(int *)(iVar5 + 200) + 0x28) + 0x10),
+                                         (*(int *)(*(int *)(iVar8 + 200) + 0x28) + 0x10),
                                         fexecstendpind_true);
                   if (local_14 != -1) {
-                    FUN_007ca4f8(iVar5,local_14);
+                    FUN_007ca4f8(iVar8,local_14);
                   }
                 }
               }
@@ -3632,8 +3632,8 @@ GObjDoProcFrndsStLog2
           }
         }
 LAB_0065464b:
-        iVar7 = iVar7 + -1;
-      } while (iVar7 != -1);
+        iVar6 = iVar6 + -1;
+      } while (iVar6 != -1);
     }
   }
   *in_FS_OFFSET = uStack_38;
@@ -4409,7 +4409,7 @@ void __stdcall GetCastlePlayerBounds(int plhandle,float *minx,float maxx,float m
   undefined4 uVar1;
   bool bVar2;
   undefined *puVar3;
-  int iVar4;
+  TPlayer *pTVar4;
   int iVar5;
   int iVar6;
   int iVar7;
@@ -4427,9 +4427,9 @@ void __stdcall GetCastlePlayerBounds(int plhandle,float *minx,float maxx,float m
   int local_c;
   
   puVar3 = GetDMScriptRoot();
-  iVar4 = ValidatePlayerHandle(puVar3,plhandle);
+  pTVar4 = ValidatePlayerHandle(puVar3,plhandle);
   bVar2 = false;
-  if (iVar4 != 0) {
+  if (pTVar4 != (TPlayer *)0x0) {
     *minx = 3.4e+38;
     *(undefined4 *)maxx = 0xff7fc99e;
     *(undefined4 *)miny = 0x7f7fc99e;
@@ -4443,7 +4443,7 @@ void __stdcall GetCastlePlayerBounds(int plhandle,float *minx,float maxx,float m
         puVar3 = GetDMScriptRoot();
         iVar5 = FUN_0074a2b8(*(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x168) + 0x30),
                              local_c);
-        FUN_0040580c(*(undefined4 *)(iVar5 + 0x14),*(undefined4 *)(iVar4 + 0xc));
+        FUN_0040580c(*(undefined4 *)(iVar5 + 0x14),pTVar4->name);
         if ((bool)uVar8) {
           puVar3 = GetDMScriptRoot();
           iVar5 = FUN_0074a2b8(*(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x168) + 0x30),
@@ -4455,7 +4455,7 @@ void __stdcall GetCastlePlayerBounds(int plhandle,float *minx,float maxx,float m
           }
           else {
             iVar5 = FUN_00749cec(uVar1,0);
-            FUN_0078e3f4(iVar4,*(undefined4 *)(iVar5 + 0x2c));
+            FUN_0078e3f4(pTVar4,*(undefined4 *)(iVar5 + 0x2c));
             FUN_004ca7dc();
             local_10 = (float)in_ST0;
             in_ST0 = in_ST1;
@@ -4509,13 +4509,13 @@ void __stdcall GetCastlePlayerBounds(int plhandle,float *minx,float maxx,float m
   }
   if (!bVar2) {
     puVar3 = GetDMScriptRoot();
-    iVar4 = *(int *)(*(int *)(puVar3 + 0x4c) + 0x5c);
-    iVar5 = *(int *)(iVar4 + 8);
-    *minx = (float)-iVar5 / 2.0;
-    *(float *)maxx = (float)iVar5 / 2.0;
-    iVar4 = *(int *)(iVar4 + 0xc);
-    *(float *)miny = (float)-iVar4 / 2.0;
-    *(float *)maxy = (float)iVar4 / 2.0;
+    iVar5 = *(int *)(*(int *)(puVar3 + 0x4c) + 0x5c);
+    iVar7 = *(int *)(iVar5 + 8);
+    *minx = (float)-iVar7 / 2.0;
+    *(float *)maxx = (float)iVar7 / 2.0;
+    iVar5 = *(int *)(iVar5 + 0xc);
+    *(float *)miny = (float)-iVar5 / 2.0;
+    *(float *)maxy = (float)iVar5 / 2.0;
   }
   return;
 }
@@ -4579,13 +4579,13 @@ int __stdcall GetCastlePlayerOuterBarbakanHandle(int plhandle)
   float local_18;
   int local_14;
   int local_10;
-  int local_c;
+  TPlayer *local_c;
   int local_8;
   
   puVar4 = GetDMScriptRoot();
   local_c = ValidatePlayerHandle(puVar4,plhandle);
   local_8 = 0;
-  if (local_c != 0) {
+  if (local_c != (TPlayer *)0x0) {
     puVar4 = GetDMScriptRoot();
     iVar5 = *(int *)(*(int *)(puVar4 + 0x4c) + 0x5c);
     local_a8 = (float)-*(int *)(iVar5 + 8);
@@ -4607,7 +4607,7 @@ int __stdcall GetCastlePlayerOuterBarbakanHandle(int plhandle)
         puVar4 = GetDMScriptRoot();
         iVar5 = FUN_0074a2b8(*(undefined4 *)(*(int *)(*(int *)(puVar4 + 0x4c) + 0x168) + 0x30),
                              local_10);
-        FUN_0040580c(*(undefined4 *)(iVar5 + 0x14),*(undefined4 *)(local_c + 0xc));
+        FUN_0040580c(*(undefined4 *)(iVar5 + 0x14),local_c->name);
         if ((bool)uVar10) {
           puVar4 = GetDMScriptRoot();
           iVar5 = FUN_0074a2b8(*(undefined4 *)(*(int *)(*(int *)(puVar4 + 0x4c) + 0x168) + 0x30),
@@ -5330,7 +5330,7 @@ int __stdcall GetFormatMap(void)
 
 
 // --- GetFriendPlayerHandleByIndex  @00694fd8  body=99  c=0/6 ---
-//   callees: FUN_0078e380, FUN_0078eb70, FUN_0078f90c, GetDMScriptRoot, GetPlayersCollection, ValidatePlayerHandle
+//   callees: FUN_0078e380, FUN_0078eb70, GetDMScriptRoot, GetPlayersCollection, ValidatePlayerHandle, _PlayersCollection_FindByName
 
 
 /* DWS-native: function GetFriendPlayerHandleByIndex(playerhandle: Integer; index: Integer): Integer
@@ -5341,7 +5341,7 @@ int __stdcall GetFriendPlayerHandleByIndex(int playerhandle,int index)
 {
   undefined4 uVar1;
   undefined *puVar2;
-  int iVar3;
+  TPlayer *pTVar3;
   int iVar4;
   int iVar5;
   
@@ -5350,15 +5350,15 @@ int __stdcall GetFriendPlayerHandleByIndex(int playerhandle,int index)
   puVar2 = GetPlayersCollection(puVar2);
   if (puVar2 != (undefined *)0x0) {
     puVar2 = GetDMScriptRoot();
-    iVar3 = ValidatePlayerHandle(puVar2,playerhandle);
-    if ((iVar3 != 0) && (-1 < index)) {
-      iVar4 = FUN_0078eb70(iVar3);
+    pTVar3 = ValidatePlayerHandle(puVar2,playerhandle);
+    if ((pTVar3 != (TPlayer *)0x0) && (-1 < index)) {
+      iVar4 = FUN_0078eb70(pTVar3);
       if (index < iVar4) {
-        iVar5 = FUN_0078e380(iVar3,index);
+        iVar5 = FUN_0078e380(pTVar3,index);
         uVar1 = *(undefined4 *)(iVar5 + 0xc);
         puVar2 = GetDMScriptRoot();
         puVar2 = GetPlayersCollection(puVar2);
-        iVar5 = FUN_0078f90c(puVar2,uVar1);
+        iVar5 = _PlayersCollection_FindByName(puVar2,uVar1);
       }
     }
   }
@@ -5367,7 +5367,7 @@ int __stdcall GetFriendPlayerHandleByIndex(int playerhandle,int index)
 
 
 // --- GetGRHandleByIndex  @00660ee8  body=75  c=0/5 ---
-//   callees: FUN_0078f90c, FUN_007c00f0, GetDMScriptRoot, GetPlayersCollection, _GroupStruct_GetHandle
+//   callees: FUN_007c00f0, GetDMScriptRoot, GetPlayersCollection, _GroupStruct_GetHandle, _PlayersCollection_FindByName
 
 
 /* DWS-native: function GetGRHandleByIndex(const playername: String; groupindex: Integer): Integer
@@ -5387,7 +5387,7 @@ int __stdcall GetGRHandleByIndex(char *playername,int groupindex)
   else {
     puVar1 = GetDMScriptRoot();
     puVar1 = GetPlayersCollection(puVar1);
-    iVar2 = FUN_0078f90c(puVar1,playername);
+    iVar2 = _PlayersCollection_FindByName(puVar1,playername);
   }
   if (iVar2 == 0) {
     iVar2 = 0;
@@ -5416,30 +5416,31 @@ int __stdcall GetGRHandleByPlayerHandleByIndex(int playerhandle,int groupindex)
 
 {
   undefined *puVar1;
-  int iVar2;
+  TPlayer *pTVar2;
+  int iVar3;
   
   puVar1 = GetDMScriptRoot();
   puVar1 = GetPlayersCollection(puVar1);
   if (puVar1 == (undefined *)0x0) {
-    iVar2 = 0;
+    pTVar2 = (TPlayer *)0x0;
   }
   else {
     puVar1 = GetDMScriptRoot();
-    iVar2 = ValidatePlayerHandle(puVar1,playerhandle);
+    pTVar2 = ValidatePlayerHandle(puVar1,playerhandle);
   }
-  if (iVar2 == 0) {
-    iVar2 = 0;
-  }
-  else {
-    iVar2 = FUN_007c00f0(*(undefined4 *)(iVar2 + 0x30),groupindex);
-  }
-  if (iVar2 == 0) {
-    iVar2 = 0;
+  if (pTVar2 == (TPlayer *)0x0) {
+    iVar3 = 0;
   }
   else {
-    iVar2 = _GroupStruct_GetHandle();
+    iVar3 = FUN_007c00f0(*(undefined4 *)&pTVar2->field_0x30,groupindex);
   }
-  return iVar2;
+  if (iVar3 == 0) {
+    iVar3 = 0;
+  }
+  else {
+    iVar3 = _GroupStruct_GetHandle();
+  }
+  return iVar3;
 }
 
 
@@ -5865,7 +5866,7 @@ int __stdcall GetIntValueByIndex(int index)
 
 
 // --- GetIntValueByName  @006c3200  body=23  c=0/2 ---
-//   callees: FUN_0086409c, GetDMScriptRoot
+//   callees: GetDMScriptRoot, _VarsCollection_GetInt
 
 
 /* DWS-native: function GetIntValueByName(const name: String): Integer */
@@ -5877,7 +5878,7 @@ int __stdcall GetIntValueByName(char *name)
   int iVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0086409c(*(undefined4 *)(puVar1 + 0x50),name);
+  iVar2 = _VarsCollection_GetInt(*(undefined4 *)(puVar1 + 0x50),name);
   return iVar2;
 }
 
@@ -5907,7 +5908,7 @@ float __stdcall GetInvertAngleViaDirectionByHandle(int grhandle)
 
 
 // --- GetIsFriendPlayers  @00694cb8  body=82  c=0/4 ---
-//   callees: FUN_0078eb78, FUN_0078f90c, GetDMScriptRoot, GetPlayersCollection
+//   callees: FUN_0078eb78, GetDMScriptRoot, GetPlayersCollection, _PlayersCollection_FindByName
 
 
 /* DWS-native: function GetIsFriendPlayers(const playername1: String; const playername2: String):
@@ -5927,10 +5928,10 @@ bool __stdcall GetIsFriendPlayers(char *playername1,char *playername2)
   if (puVar2 != (undefined *)0x0) {
     puVar2 = GetDMScriptRoot();
     puVar2 = GetPlayersCollection(puVar2);
-    iVar3 = FUN_0078f90c(puVar2,playername1);
+    iVar3 = _PlayersCollection_FindByName(puVar2,playername1);
     puVar2 = GetDMScriptRoot();
     puVar2 = GetPlayersCollection(puVar2);
-    uVar4 = FUN_0078f90c(puVar2,playername2);
+    uVar4 = _PlayersCollection_FindByName(puVar2,playername2);
     if (iVar3 != 0) {
       uVar1 = FUN_0078eb78(iVar3,uVar4);
     }
@@ -5951,19 +5952,19 @@ bool __stdcall GetIsFriendPlayersByHandle(int playerhandle1,int playerhandle2)
 {
   undefined1 uVar1;
   undefined *puVar2;
-  int iVar3;
-  int iVar4;
+  TPlayer *pTVar3;
+  TPlayer *pTVar4;
   
   uVar1 = 0;
   puVar2 = GetDMScriptRoot();
   puVar2 = GetPlayersCollection(puVar2);
   if (puVar2 != (undefined *)0x0) {
     puVar2 = GetDMScriptRoot();
-    iVar3 = ValidatePlayerHandle(puVar2,playerhandle1);
+    pTVar3 = ValidatePlayerHandle(puVar2,playerhandle1);
     puVar2 = GetDMScriptRoot();
-    iVar4 = ValidatePlayerHandle(puVar2,playerhandle2);
-    if (iVar3 != 0) {
-      uVar1 = FUN_0078eb78(iVar3,iVar4);
+    pTVar4 = ValidatePlayerHandle(puVar2,playerhandle2);
+    if (pTVar3 != (TPlayer *)0x0) {
+      uVar1 = FUN_0078eb78(pTVar3,pTVar4);
     }
   }
   return (bool)uVar1;
@@ -6524,17 +6525,18 @@ int __stdcall GetOrAddPlayerProgressSectionByInterval(int plhnd,int psinterval)
 
 {
   undefined *root;
-  int iVar1;
+  TPlayer *pTVar1;
+  int iVar2;
   
   root = GetDMScriptRoot();
-  iVar1 = ValidatePlayerHandle(root,plhnd);
-  if (iVar1 == 0) {
-    iVar1 = -1;
+  pTVar1 = ValidatePlayerHandle(root,plhnd);
+  if (pTVar1 == (TPlayer *)0x0) {
+    iVar2 = -1;
   }
   else {
-    iVar1 = FUN_0078dd40(*(undefined4 *)(iVar1 + 0x18),psinterval);
+    iVar2 = FUN_0078dd40(*(undefined4 *)&pTVar1->field_0x18,psinterval);
   }
-  return iVar1;
+  return iVar2;
 }
 
 
@@ -6548,17 +6550,18 @@ int __stdcall GetOrCreateBehaviourInertia(int gohnd)
 
 {
   undefined *root;
-  int iVar1;
+  TGameObject *pTVar1;
+  int iVar2;
   
   root = GetDMScriptRoot();
-  iVar1 = ValidateGameObjectHandle(root,gohnd);
-  if (iVar1 == 0) {
-    iVar1 = 0;
+  pTVar1 = ValidateGameObjectHandle(root,gohnd);
+  if (pTVar1 == (TGameObject *)0x0) {
+    iVar2 = 0;
   }
   else {
-    iVar1 = FUN_005f1648();
+    iVar2 = FUN_005f1648();
   }
-  return iVar1;
+  return iVar2;
 }
 
 
@@ -7560,17 +7563,18 @@ int __stdcall GetTagObjectByStateMachine(int smhnd)
 
 {
   undefined *root;
-  int iVar1;
+  TStateMachine *pTVar1;
+  int iVar2;
   
   root = GetDMScriptRoot();
-  iVar1 = ValidateStateMachineHandle(root,smhnd);
-  if (iVar1 == 0) {
-    iVar1 = 0;
+  pTVar1 = ValidateStateMachineHandle(root,smhnd);
+  if (pTVar1 == (TStateMachine *)0x0) {
+    iVar2 = 0;
   }
   else {
-    iVar1 = *(int *)(iVar1 + 0x10);
+    iVar2 = pTVar1->taghandle;
   }
-  return iVar1;
+  return iVar2;
 }
 
 
@@ -7917,11 +7921,11 @@ bool __stdcall GetValidGameObjectHandle(int gohandle)
 
 {
   undefined *root;
-  int iVar1;
+  TGameObject *pTVar1;
   
   root = GetDMScriptRoot();
-  iVar1 = ValidateGameObjectHandle(root,gohandle);
-  return iVar1 != 0;
+  pTVar1 = ValidateGameObjectHandle(root,gohandle);
+  return pTVar1 != (TGameObject *)0x0;
 }
 
 
@@ -8140,8 +8144,9 @@ int __stdcall GetWallCollidedCount(int gohandle)
 
 {
   undefined *puVar1;
-  int iVar2;
-  char *pcVar3;
+  TGameObject *pTVar2;
+  int iVar3;
+  char *pcVar4;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_1c;
   undefined1 *puStack_18;
@@ -8154,22 +8159,22 @@ int __stdcall GetWallCollidedCount(int gohandle)
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;
   puVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(puVar1,gohandle);
-  if (iVar2 != 0) {
-    _TGameObject_GetCustomName(iVar2,&local_8);
-    pcVar3 = local_8;
+  pTVar2 = ValidateGameObjectHandle(puVar1,gohandle);
+  if (pTVar2 != (TGameObject *)0x0) {
+    _TGameObject_GetCustomName(pTVar2,&local_8);
+    pcVar4 = local_8;
     puVar1 = GetDMScriptRoot();
-    iVar2 = FUN_00747558(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x168),pcVar3);
-    if (iVar2 != 0) {
+    iVar3 = FUN_00747558(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x168),pcVar4);
+    if (iVar3 != 0) {
       puVar1 = GetDMScriptRoot();
-      FUN_007481e0(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x168),iVar2);
+      FUN_007481e0(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x168),iVar3);
     }
   }
   *in_FS_OFFSET = uStack_1c;
   puStack_14 = &LAB_006554db;
   puStack_18 = (undefined1 *)0x6554d3;
-  pcVar3 = _System_LStrClr(&local_8);
-  return (int)pcVar3;
+  pcVar4 = _System_LStrClr(&local_8);
+  return (int)pcVar4;
 }
 
 
@@ -8247,8 +8252,9 @@ int __stdcall GetWallMaxCollidedCount(int gohandle)
 
 {
   undefined *puVar1;
-  int iVar2;
-  char *pcVar3;
+  TGameObject *pTVar2;
+  int iVar3;
+  char *pcVar4;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_1c;
   undefined1 *puStack_18;
@@ -8261,26 +8267,26 @@ int __stdcall GetWallMaxCollidedCount(int gohandle)
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;
   puVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(puVar1,gohandle);
-  if (iVar2 != 0) {
-    _TGameObject_GetCustomName(iVar2,&local_8);
-    pcVar3 = local_8;
+  pTVar2 = ValidateGameObjectHandle(puVar1,gohandle);
+  if (pTVar2 != (TGameObject *)0x0) {
+    _TGameObject_GetCustomName(pTVar2,&local_8);
+    pcVar4 = local_8;
     puVar1 = GetDMScriptRoot();
-    iVar2 = FUN_00747558(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x168),pcVar3);
-    if (iVar2 != 0) {
+    iVar3 = FUN_00747558(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x168),pcVar4);
+    if (iVar3 != 0) {
       puVar1 = GetDMScriptRoot();
-      iVar2 = FUN_007481e0(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x168),iVar2);
-      if (iVar2 != 0) {
-        FUN_0074b068(iVar2);
-        FUN_0074b05c(iVar2);
+      iVar3 = FUN_007481e0(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x168),iVar3);
+      if (iVar3 != 0) {
+        FUN_0074b068(iVar3);
+        FUN_0074b05c(iVar3);
       }
     }
   }
   *in_FS_OFFSET = uStack_1c;
   puStack_14 = &LAB_00655581;
   puStack_18 = (undefined1 *)0x655579;
-  pcVar3 = _System_LStrClr(&local_8);
-  return (int)pcVar3;
+  pcVar4 = _System_LStrClr(&local_8);
+  return (int)pcVar4;
 }
 
 
@@ -9027,7 +9033,7 @@ bool __stdcall IsAppInDEPExceptionList(void)
 
 
 // --- IsChildInCircle  @006b1bec  body=88  c=0/4 ---
-//   callees: FUN_0078f90c, FUN_00824da0, GetDMScriptRoot, GetSoundManager
+//   callees: FUN_00824da0, GetDMScriptRoot, GetSoundManager, _PlayersCollection_FindByName
 
 
 /* DWS-native: function IsChildInCircle(const centerx, centery, radius: Float; const playername,
@@ -9044,7 +9050,7 @@ IsChildInCircle(float centerx,float centery,float radius,char *playername,char *
   float fVar5;
   
   puVar2 = GetDMScriptRoot();
-  uVar3 = FUN_0078f90c(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x60),playername);
+  uVar3 = _PlayersCollection_FindByName(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x60),playername);
   fVar5 = centerx + 0.5;
   fVar4 = centery + 0.5;
   puVar2 = GetDMScriptRoot();
@@ -9980,7 +9986,7 @@ OctreeRayCastIntersect
 
 {
   undefined *root;
-  int iVar1;
+  TGameObject *pTVar1;
   undefined1 unaff_BL;
   float *pfVar2;
   float *pfVar3;
@@ -9994,13 +10000,13 @@ OctreeRayCastIntersect
   undefined4 local_c;
   
   root = GetDMScriptRoot();
-  iVar1 = ValidateGameObjectHandle(root,gohandle);
-  if (iVar1 != 0) {
+  pTVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (pTVar1 != (TGameObject *)0x0) {
     pfVar3 = &local_14;
     pfVar2 = &local_24;
     FUN_004a21e8(local_34);
     FUN_004a21e8(local_44);
-    unaff_BL = FUN_007cd1e0(iVar1,local_44,local_34,pfVar2,pfVar3);
+    unaff_BL = FUN_007cd1e0(pTVar1,local_44,local_34,pfVar2,pfVar3);
     *p_x = local_14;
     *(undefined4 *)p_y = local_10;
     *(undefined4 *)p_z = local_c;
@@ -10026,7 +10032,7 @@ OctreeRayCastIntersectChildren
 
 {
   undefined *root;
-  int iVar1;
+  TGameObject *pTVar1;
   undefined1 unaff_BL;
   float *pfVar2;
   float *pfVar3;
@@ -10040,13 +10046,13 @@ OctreeRayCastIntersectChildren
   undefined4 local_c;
   
   root = GetDMScriptRoot();
-  iVar1 = ValidateGameObjectHandle(root,gohandle);
-  if (iVar1 != 0) {
+  pTVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (pTVar1 != (TGameObject *)0x0) {
     pfVar3 = &local_14;
     pfVar2 = &local_24;
     FUN_004a21e8(local_34);
     FUN_004a21e8(local_44);
-    unaff_BL = FUN_007cd1fc(iVar1,local_44,local_34,pfVar2,pfVar3);
+    unaff_BL = FUN_007cd1fc(pTVar1,local_44,local_34,pfVar2,pfVar3);
     *p_x = local_14;
     *(undefined4 *)p_y = local_10;
     *(undefined4 *)p_z = local_c;
@@ -11015,7 +11021,7 @@ void __stdcall ReloadGameObjectBaseName(int gohandle,char *aracename,char *anewb
 {
   char cVar1;
   undefined *puVar2;
-  int *piVar3;
+  TGameObject *pTVar3;
   int iVar4;
   undefined4 uVar5;
   undefined4 uVar6;
@@ -11034,10 +11040,10 @@ void __stdcall ReloadGameObjectBaseName(int gohandle,char *aracename,char *anewb
   undefined1 local_10 [12];
   
   puVar2 = GetDMScriptRoot();
-  piVar3 = (int *)ValidateGameObjectHandle(puVar2,gohandle);
-  if (piVar3 != (int *)0x0) {
+  pTVar3 = ValidateGameObjectHandle(puVar2,gohandle);
+  if (pTVar3 != (TGameObject *)0x0) {
     if (aracename == (char *)0x0) {
-      iVar4 = FUN_007c73fc(piVar3);
+      iVar4 = FUN_007c73fc(pTVar3);
     }
     else {
       puVar2 = GetDMScriptRoot();
@@ -11057,20 +11063,20 @@ void __stdcall ReloadGameObjectBaseName(int gohandle,char *aracename,char *anewb
       iVar4 = FUN_00573f58(iVar4,anewbase);
     }
     if (iVar4 != 0) {
-      cVar1 = GameObjectHasBehaviours(piVar3);
+      cVar1 = GameObjectHasBehaviours(pTVar3);
       if (cVar1 != '\0') {
-        puVar2 = (undefined *)GetGameObjectBehaviours(piVar3);
+        puVar2 = (undefined *)GetGameObjectBehaviours(pTVar3);
         BehaviourListClear(puVar2);
       }
-      cVar1 = FUN_004cc458(piVar3);
+      cVar1 = FUN_004cc458(pTVar3);
       if (cVar1 != '\0') {
-        puVar2 = (undefined *)FUN_004cc430(piVar3);
+        puVar2 = (undefined *)FUN_004cc430(pTVar3);
         BehaviourListClear(puVar2);
       }
       uVar5 = FUN_00573a00(iVar4);
-      FUN_007c76b8(piVar3,uVar5);
-      FUN_00890d28(piVar3[0x12],local_10);
-      FUN_00890d28(piVar3[0x13],local_1c);
+      FUN_007c76b8(pTVar3,uVar5);
+      FUN_00890d28(*(undefined4 *)&pTVar3->field_0x48,local_10);
+      FUN_00890d28(*(undefined4 *)&pTVar3->field_0x4c,local_1c);
       uVar12 = 0;
       uVar11 = 0;
       uVar10 = 0;
@@ -11078,18 +11084,18 @@ void __stdcall ReloadGameObjectBaseName(int gohandle,char *aracename,char *anewb
       uVar8 = 0;
       uVar7 = 0;
       uVar6 = 0;
-      FUN_00890d28(piVar3[0x11],local_38);
+      FUN_00890d28(pTVar3->transform,local_38);
       uVar5 = FUN_00573ad8(iVar4);
-      FUN_007c6e28(piVar3,uVar5,local_38,uVar6,uVar7,uVar8,uVar9,uVar10,uVar11,uVar12);
-      FUN_007c8170(piVar3);
-      FUN_00890c7c(piVar3[0x12],local_10);
-      FUN_00890d00(piVar3[0x13],local_1c);
+      FUN_007c6e28(pTVar3,uVar5,local_38,uVar6,uVar7,uVar8,uVar9,uVar10,uVar11,uVar12);
+      FUN_007c8170(pTVar3);
+      FUN_00890c7c(*(undefined4 *)&pTVar3->field_0x48,local_10);
+      FUN_00890d00(*(undefined4 *)&pTVar3->field_0x4c,local_1c);
       puVar2 = GetDMScriptRoot();
       local_24 = *(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0xe0);
       local_20 = *(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0xe4);
       local_2c = 0xd2f1a9fc;
       local_28 = 0x3f50624d;
-      (**(code **)(*piVar3 + 0x30))(piVar3,&local_2c);
+      (**(code **)(*(int *)pTVar3 + 0x30))(pTVar3,&local_2c);
     }
   }
   return;
@@ -11127,16 +11133,16 @@ void __stdcall ReloadGameObjectProperties(int gohandle,char *aracename,char *ane
 {
   char cVar1;
   undefined *puVar2;
-  int iVar3;
+  TGameObject *pTVar3;
   int iVar4;
   undefined4 uVar5;
   int iVar6;
   
   puVar2 = GetDMScriptRoot();
-  iVar3 = ValidateGameObjectHandle(puVar2,gohandle);
-  if (iVar3 != 0) {
+  pTVar3 = ValidateGameObjectHandle(puVar2,gohandle);
+  if (pTVar3 != (TGameObject *)0x0) {
     if (aracename == (char *)0x0) {
-      iVar4 = FUN_007c73fc(iVar3);
+      iVar4 = FUN_007c73fc(pTVar3);
     }
     else {
       puVar2 = GetDMScriptRoot();
@@ -11156,24 +11162,24 @@ void __stdcall ReloadGameObjectProperties(int gohandle,char *aracename,char *ane
       iVar4 = FUN_00573f58(iVar4,anewbase);
     }
     if (iVar4 != 0) {
-      cVar1 = GameObjectHasBehaviours(iVar3);
+      cVar1 = GameObjectHasBehaviours(pTVar3);
       if (cVar1 != '\0') {
-        puVar2 = (undefined *)GetGameObjectBehaviours(iVar3);
+        puVar2 = (undefined *)GetGameObjectBehaviours(pTVar3);
         BehaviourListClear(puVar2);
       }
-      cVar1 = FUN_004cc458(iVar3);
+      cVar1 = FUN_004cc458(pTVar3);
       if (cVar1 != '\0') {
-        puVar2 = (undefined *)FUN_004cc430(iVar3);
+        puVar2 = (undefined *)FUN_004cc430(pTVar3);
         BehaviourListClear(puVar2);
       }
       iVar6 = FUN_00573ad8(iVar4);
-      FUN_007c65a4(iVar3,*(undefined4 *)(iVar6 + 0x20));
+      FUN_007c65a4(pTVar3,*(undefined4 *)(iVar6 + 0x20));
       iVar6 = FUN_00573ad8(iVar4);
-      FUN_007c65a4(iVar3,*(undefined4 *)(iVar6 + 0x50));
+      FUN_007c65a4(pTVar3,*(undefined4 *)(iVar6 + 0x50));
       iVar4 = FUN_00573ad8(iVar4);
-      FUN_007c65a4(iVar3,*(undefined4 *)(iVar4 + 0x40));
-      *(undefined1 *)(iVar3 + 0x1a8) = 1;
-      FUN_007c8170(iVar3);
+      FUN_007c65a4(pTVar3,*(undefined4 *)(iVar4 + 0x40));
+      pTVar3->field_0x1a8 = 1;
+      FUN_007c8170(pTVar3);
     }
   }
   return;
@@ -13700,7 +13706,7 @@ void __stdcall StandPattern(int plhandle,char *patternname,float standx,float st
 {
   undefined *puVar1;
   int iVar2;
-  int iVar3;
+  TPlayer *pTVar3;
   
   puVar1 = GetDMScriptRoot();
   if (*(int *)(puVar1 + 0x4c) != 0) {
@@ -13708,9 +13714,9 @@ void __stdcall StandPattern(int plhandle,char *patternname,float standx,float st
     iVar2 = FUN_0075d11c(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x168),
                          patternname);
     puVar1 = GetDMScriptRoot();
-    iVar3 = ValidatePlayerHandle(puVar1,plhandle);
-    if ((iVar2 != 0) && (iVar3 != 0)) {
-      FUN_0075c228(iVar2,iVar3,0,rotangle,standz,standx);
+    pTVar3 = ValidatePlayerHandle(puVar1,plhandle);
+    if ((iVar2 != 0) && (pTVar3 != (TPlayer *)0x0)) {
+      FUN_0075c228(iVar2,pTVar3,0,rotangle,standz,standx);
     }
   }
   return;
@@ -13733,7 +13739,7 @@ StandPatternAdv(int plhandle,char *patternname,float standx,float standz,float r
   bool bVar1;
   undefined *puVar2;
   int iVar3;
-  int iVar4;
+  TPlayer *pTVar4;
   undefined4 uVar5;
   int iVar6;
   char **array_ptr;
@@ -13766,27 +13772,27 @@ StandPatternAdv(int plhandle,char *patternname,float standx,float standz,float r
     iVar3 = FUN_0075d11c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x168),
                          patternname);
     puVar2 = GetDMScriptRoot();
-    iVar4 = ValidatePlayerHandle(puVar2,plhandle);
-    if ((iVar3 != 0) && (iVar4 != 0)) {
-      local_8 = FUN_0078edec(iVar4);
-      FUN_0075c228(iVar3,iVar4,0,rotangle,standz,standx);
+    pTVar4 = ValidatePlayerHandle(puVar2,plhandle);
+    if ((iVar3 != 0) && (pTVar4 != (TPlayer *)0x0)) {
+      local_8 = FUN_0078edec(pTVar4);
+      FUN_0075c228(iVar3,pTVar4,0,rotangle,standz,standx);
       if (makegr) {
         if (grname == (char *)0x0) {
-          uVar5 = FUN_00425ddc(*(undefined4 *)(iVar4 + 0x30));
+          uVar5 = FUN_00425ddc(*(undefined4 *)&pTVar4->field_0x30);
           FUN_0040c758(uVar5,&local_18);
           FUN_0040570c(&local_10,"group.",local_18);
         }
         else {
           FUN_00405498(&local_10,grname);
         }
-        local_c = FUN_0078ee04(iVar4);
+        local_c = FUN_0078ee04(pTVar4);
         _System_LStrAsg((char **)(local_c + 0xc),local_10);
-        iVar3 = FUN_0078edec(iVar4);
+        iVar3 = FUN_0078edec(pTVar4);
         iVar3 = iVar3 + -1;
         if (local_8 - iVar3 == 0 || local_8 < iVar3) {
           iVar7 = (local_8 - iVar3) + -1;
           do {
-            uVar5 = FUN_0078e3e8(iVar4,iVar3);
+            uVar5 = FUN_0078e3e8(pTVar4,iVar3);
             FUN_007b1d74(local_c,uVar5);
             iVar3 = iVar3 + -1;
             iVar7 = iVar7 + 1;
@@ -13796,16 +13802,16 @@ StandPatternAdv(int plhandle,char *patternname,float standx,float standz,float r
       if (movetopar) {
         local_14 = 0;
         if (parbase != (char *)0x0) {
-          iVar3 = FUN_0078edec(iVar4);
+          iVar3 = FUN_0078edec(pTVar4);
           iVar3 = iVar3 + -1;
           if (local_8 - iVar3 == 0 || local_8 < iVar3) {
             iVar7 = (local_8 - iVar3) + -1;
             do {
-              uVar5 = FUN_0078e3e8(iVar4,iVar3);
+              uVar5 = FUN_0078e3e8(pTVar4,iVar3);
               _TGameObject_GetBaseName(uVar5,&local_1c);
               bVar1 = _System_LStrEqu(local_1c,parbase);
               if (bVar1) {
-                local_14 = FUN_0078e3e8(iVar4,iVar3);
+                local_14 = FUN_0078e3e8(pTVar4,iVar3);
                 break;
               }
               iVar3 = iVar3 + -1;
@@ -13815,20 +13821,20 @@ StandPatternAdv(int plhandle,char *patternname,float standx,float standz,float r
         }
         if (local_14 == 0) {
           iVar3 = parind + local_8;
-          if ((iVar3 < local_8) || (iVar7 = FUN_0078edec(iVar4), iVar7 <= iVar3)) {
-            local_14 = FUN_0078e3e8(iVar4,local_8);
+          if ((iVar3 < local_8) || (iVar7 = FUN_0078edec(pTVar4), iVar7 <= iVar3)) {
+            local_14 = FUN_0078e3e8(pTVar4,local_8);
           }
           else {
-            local_14 = FUN_0078e3e8(iVar4,iVar3);
+            local_14 = FUN_0078e3e8(pTVar4,iVar3);
           }
         }
         if (local_14 != 0) {
-          iVar3 = FUN_0078edec(iVar4);
+          iVar3 = FUN_0078edec(pTVar4);
           iVar3 = iVar3 + -1;
           if (local_8 - iVar3 == 0 || local_8 < iVar3) {
             iVar7 = (local_8 - iVar3) + -1;
             do {
-              iVar6 = FUN_0078e3e8(iVar4,iVar3);
+              iVar6 = FUN_0078e3e8(pTVar4,iVar3);
               if (iVar6 != local_14) {
                 FUN_007cfed0(iVar6,local_14);
               }
@@ -13868,7 +13874,7 @@ StandPatternWithAngle
 {
   undefined *puVar1;
   int iVar2;
-  int iVar3;
+  TPlayer *pTVar3;
   
   puVar1 = GetDMScriptRoot();
   if (*(int *)(puVar1 + 0x4c) != 0) {
@@ -13876,9 +13882,9 @@ StandPatternWithAngle
     iVar2 = FUN_0075d11c(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x168),
                          patternname);
     puVar1 = GetDMScriptRoot();
-    iVar3 = ValidatePlayerHandle(puVar1,plhandle);
-    if ((iVar2 != 0) && (iVar3 != 0)) {
-      FUN_00755f30(iVar2,iVar3,0,maxangle,minangle,rotangle,standz,standx);
+    pTVar3 = ValidatePlayerHandle(puVar1,plhandle);
+    if ((iVar2 != 0) && (pTVar3 != (TPlayer *)0x0)) {
+      FUN_00755f30(iVar2,pTVar3,0,maxangle,minangle,rotangle,standz,standx);
     }
   }
   return;
@@ -13902,7 +13908,7 @@ StandPatternWithAngleAdv
   bool bVar1;
   undefined *puVar2;
   int iVar3;
-  int iVar4;
+  TPlayer *pTVar4;
   undefined4 uVar5;
   int iVar6;
   char **array_ptr;
@@ -13935,27 +13941,27 @@ StandPatternWithAngleAdv
     iVar3 = FUN_0075d11c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x168),
                          patternname);
     puVar2 = GetDMScriptRoot();
-    iVar4 = ValidatePlayerHandle(puVar2,plhandle);
-    if ((iVar3 != 0) && (iVar4 != 0)) {
-      local_8 = FUN_0078edec(iVar4);
-      FUN_00755f30(iVar3,iVar4,0,maxangle,minangle,rotangle,standz,standx);
+    pTVar4 = ValidatePlayerHandle(puVar2,plhandle);
+    if ((iVar3 != 0) && (pTVar4 != (TPlayer *)0x0)) {
+      local_8 = FUN_0078edec(pTVar4);
+      FUN_00755f30(iVar3,pTVar4,0,maxangle,minangle,rotangle,standz,standx);
       if (makegr) {
         if (grname == (char *)0x0) {
-          uVar5 = FUN_00425ddc(*(undefined4 *)(iVar4 + 0x30));
+          uVar5 = FUN_00425ddc(*(undefined4 *)&pTVar4->field_0x30);
           FUN_0040c758(uVar5,&local_18);
           FUN_0040570c(&local_10,"group.",local_18);
         }
         else {
           FUN_00405498(&local_10,grname);
         }
-        local_c = FUN_0078ee04(iVar4);
+        local_c = FUN_0078ee04(pTVar4);
         _System_LStrAsg((char **)(local_c + 0xc),local_10);
-        iVar3 = FUN_0078edec(iVar4);
+        iVar3 = FUN_0078edec(pTVar4);
         iVar3 = iVar3 + -1;
         if (local_8 - iVar3 == 0 || local_8 < iVar3) {
           iVar7 = (local_8 - iVar3) + -1;
           do {
-            uVar5 = FUN_0078e3e8(iVar4,iVar3);
+            uVar5 = FUN_0078e3e8(pTVar4,iVar3);
             FUN_007b1d74(local_c,uVar5);
             iVar3 = iVar3 + -1;
             iVar7 = iVar7 + 1;
@@ -13965,16 +13971,16 @@ StandPatternWithAngleAdv
       if (movetopar) {
         local_14 = 0;
         if (parbase != (char *)0x0) {
-          iVar3 = FUN_0078edec(iVar4);
+          iVar3 = FUN_0078edec(pTVar4);
           iVar3 = iVar3 + -1;
           if (local_8 - iVar3 == 0 || local_8 < iVar3) {
             iVar7 = (local_8 - iVar3) + -1;
             do {
-              uVar5 = FUN_0078e3e8(iVar4,iVar3);
+              uVar5 = FUN_0078e3e8(pTVar4,iVar3);
               _TGameObject_GetBaseName(uVar5,&local_1c);
               bVar1 = _System_LStrEqu(local_1c,parbase);
               if (bVar1) {
-                local_14 = FUN_0078e3e8(iVar4,iVar3);
+                local_14 = FUN_0078e3e8(pTVar4,iVar3);
                 break;
               }
               iVar3 = iVar3 + -1;
@@ -13984,20 +13990,20 @@ StandPatternWithAngleAdv
         }
         if (local_14 == 0) {
           iVar3 = parind + local_8;
-          if ((iVar3 < local_8) || (iVar7 = FUN_0078edec(iVar4), iVar7 <= iVar3)) {
-            local_14 = FUN_0078e3e8(iVar4,local_8);
+          if ((iVar3 < local_8) || (iVar7 = FUN_0078edec(pTVar4), iVar7 <= iVar3)) {
+            local_14 = FUN_0078e3e8(pTVar4,local_8);
           }
           else {
-            local_14 = FUN_0078e3e8(iVar4,iVar3);
+            local_14 = FUN_0078e3e8(pTVar4,iVar3);
           }
         }
         if (local_14 != 0) {
-          iVar3 = FUN_0078edec(iVar4);
+          iVar3 = FUN_0078edec(pTVar4);
           iVar3 = iVar3 + -1;
           if (local_8 - iVar3 == 0 || local_8 < iVar3) {
             iVar7 = (local_8 - iVar3) + -1;
             do {
-              iVar6 = FUN_0078e3e8(iVar4,iVar3);
+              iVar6 = FUN_0078e3e8(pTVar4,iVar3);
               if (iVar6 != local_14) {
                 FUN_007cfed0(iVar6,local_14);
               }

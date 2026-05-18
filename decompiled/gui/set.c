@@ -34,13 +34,13 @@ void __stdcall GUISetCurrentGroupDataViewerSelectionByPlayerHandle(int aplhandle
 
 {
   undefined *puVar1;
-  int iVar2;
+  TPlayer *pTVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = ValidatePlayerHandle(puVar1,aplhandle);
+  pTVar2 = ValidatePlayerHandle(puVar1,aplhandle);
   puVar1 = GetDMScriptRoot();
   puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-  FUN_005d84b4(*(undefined4 *)(puVar1 + 0xe8),iVar2);
+  FUN_005d84b4(*(undefined4 *)(puVar1 + 0xe8),pTVar2);
   return;
 }
 

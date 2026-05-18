@@ -753,7 +753,7 @@ int __stdcall GetMapInitMachineHandle(void)
 
 
 // --- GetMapIntValue  @006899f4  body=29  c=0/2 ---
-//   callees: FUN_0086409c, GetDMScriptRoot
+//   callees: GetDMScriptRoot, _VarsCollection_GetInt
 
 
 /* DWS-native: function GetMapIntValue(const key: String): Integer */
@@ -765,7 +765,8 @@ int __stdcall GetMapIntValue(char *key)
   int iVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0086409c(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x58),key);
+  iVar2 = _VarsCollection_GetInt
+                    (*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x58),key);
   return iVar2;
 }
 
@@ -2287,45 +2288,46 @@ void __stdcall MapDrawCustomMaskCollisionInGameObject(int gohandle,int tag)
 
 {
   undefined *puVar1;
-  int iVar2;
+  TGameObject *pTVar2;
   uint uVar3;
+  int iVar4;
   float10 in_ST3;
-  float fVar4;
-  undefined1 *puVar5;
+  float fVar5;
+  undefined1 *puVar6;
   undefined1 local_24 [12];
   undefined1 local_18 [12];
   int local_c;
   int local_8;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(puVar1,gohandle);
-  if (iVar2 != 0) {
-    FUN_00890d28(*(undefined4 *)(iVar2 + 0x44),local_24);
-    puVar5 = local_24;
+  pTVar2 = ValidateGameObjectHandle(puVar1,gohandle);
+  if (pTVar2 != (TGameObject *)0x0) {
+    FUN_00890d28(pTVar2->transform,local_24);
+    puVar6 = local_24;
     puVar1 = GetDMScriptRoot();
-    FUN_007d9374(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4),puVar5,&local_c);
-    FUN_007cc45c(iVar2,local_18);
+    FUN_007d9374(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4),puVar6,&local_c);
+    FUN_007cc45c(pTVar2,local_18);
     FUN_004a3528(local_18,PTR_DAT_008fc834);
     FUN_004a67b8();
     FUN_004a6520();
     FUN_004a6a5c();
     FUN_004a2a60(local_18,PTR_DAT_008fc834,local_24);
-    iVar2 = local_8;
+    iVar4 = local_8;
     FUN_004a64e4();
-    fVar4 = (float)in_ST3;
+    fVar5 = (float)in_ST3;
     puVar1 = GetDMScriptRoot();
     FUN_007d788c(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4),DAT_00904900,local_c,
-                 tag,fVar4,iVar2);
+                 tag,fVar5,iVar4);
     uVar3 = FUN_004a6d18(*(undefined4 *)(DAT_00904900 + 8),*(undefined4 *)(DAT_00904900 + 0xc));
-    iVar2 = (int)uVar3 >> 1;
-    if (iVar2 < 0) {
-      iVar2 = iVar2 + (uint)((uVar3 & 1) != 0);
+    iVar4 = (int)uVar3 >> 1;
+    if (iVar4 < 0) {
+      iVar4 = iVar4 + (uint)((uVar3 & 1) != 0);
     }
-    iVar2 = iVar2 + 1;
+    iVar4 = iVar4 + 1;
     puVar1 = GetDMScriptRoot();
     FUN_0085c838(*(undefined4 *)
                   (*(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x54) + 0xc),
-                 local_8 - iVar2,local_c - iVar2,local_c + iVar2,local_8 + iVar2);
+                 local_8 - iVar4,local_c - iVar4,local_c + iVar4,local_8 + iVar4);
   }
   return;
 }

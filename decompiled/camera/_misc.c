@@ -1358,15 +1358,15 @@ void __stdcall SetCameraMarkObjectByHandle(int gohandle)
 
 {
   undefined *puVar1;
-  int iVar2;
+  TGameObject *pTVar2;
   
   puVar1 = GetDMScriptRoot();
   if (*(int *)(puVar1 + 0x4c) != 0) {
     puVar1 = GetDMScriptRoot();
-    iVar2 = ValidateGameObjectHandle(puVar1,gohandle);
+    pTVar2 = ValidateGameObjectHandle(puVar1,gohandle);
     puVar1 = GetDMScriptRoot();
     puVar1 = GetCameraManager(*(undefined **)(puVar1 + 0x4c));
-    FUN_007a8de8(puVar1,iVar2);
+    FUN_007a8de8(puVar1,pTVar2);
   }
   return;
 }

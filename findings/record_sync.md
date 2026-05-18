@@ -161,10 +161,46 @@ PathDataThread pool (358 vs 144 usages в 2-level chains). Понимание э
    sync'а gameMode разный на двух клиентах — это симптом более глубокой
    проблемы (может быть один в режиме replay, другой в обычной игре).
 
+## Формат `PackedFloat` — разоблачён
+
+`RecordCustomWritePackedFloat(value, minfloat, maxfloat)` через
+`_Stream_WritePackedFloat` (0x005b46e0):
+
+```c
+normalized = (value - min) / (max - min);   // в [0, 1]
+if (normalized > 1.0) normalized = 1.0;
+if (normalized < 0.0) normalized = 0.0;
+uint16_repr = float_to_uint16(normalized);  // через FUN_004a6a5c, ≈ uint16(x * 65535)
+WriteBytes(stream, &uint16_repr, 2);
+```
+
+То есть **PackedFloat = 2 байта uint16**, представляющие value в
+диапазоне `[min, max]` с ~16 битами точности. Используется в network
+sync для полей где не нужна полная 32-бит точность (углы, дроби,
+нормированные значения).
+
+**Decode в replay-парсере:**
+```python
+raw = read_uint16_le(stream)
+value = minfloat + (raw / 65535.0) * (maxfloat - minfloat)
+```
+
+**Важная тонкость:** `min/max` **не записываются в поток** — они
+**подразумеваются** контекстом. Каждый use-site передаёт свои min/max
+константы. То есть для парсинга конкретного PackedFloat-поля нужно
+**знать его семантический диапазон**, который определяется тем, какой
+именно вызов `RecordCustomWritePackedFloat` его записывал. Парсер
+должен знать соответствие «поле X в state Y → min=N, max=M».
+
+Внутреннее представление в RecordManager:
+- `+0x118` = current **write** stream pointer
+- `+0x128` = current **read** stream pointer (отдельный от write)
+
 ## Открытое
 
-1. **Точный формат `PackedFloat`** — нужен для replay-парсера. Может
-   быть half-float (16 бит), может быть свой формат с дельтой.
+1. **Точный формат `FUN_004a6a5c`** (float→uint16 конвертация) — нужен
+   для bit-perfect воспроизведения. Скорее всего `int(x * 65535 + 0.5)`
+   или похожее округление, требует empirical проверки.
 2. **Декомпилировать `RecordCustomBeginTagObject`** (`0x685c6c`, 198
    байт, 7 callees) — получим список полей `TGameObject`, идущих по
    сети.

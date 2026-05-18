@@ -77,15 +77,15 @@ bool __stdcall GetPlayersGlobalStateMachineEnabled(int plhandle)
 {
   undefined1 uVar1;
   undefined *root;
-  int iVar2;
+  TPlayer *pTVar2;
   
   root = GetDMScriptRoot();
-  iVar2 = ValidatePlayerHandle(root,plhandle);
-  if (iVar2 == 0) {
+  pTVar2 = ValidatePlayerHandle(root,plhandle);
+  if (pTVar2 == (TPlayer *)0x0) {
     uVar1 = 0;
   }
   else {
-    uVar1 = *(undefined1 *)(iVar2 + 0x2c);
+    uVar1 = pTVar2->field_0x2c;
   }
   return (bool)uVar1;
 }
@@ -250,12 +250,12 @@ void __stdcall SetPlayersGlobalStateMachineEnabled(int plhandle,bool enabled)
 
 {
   undefined *root;
-  int iVar1;
+  TPlayer *pTVar1;
   
   root = GetDMScriptRoot();
-  iVar1 = ValidatePlayerHandle(root,plhandle);
-  if (iVar1 != 0) {
-    *(bool *)(iVar1 + 0x2c) = enabled;
+  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  if (pTVar1 != (TPlayer *)0x0) {
+    pTVar1->field_0x2c = enabled;
   }
   return;
 }

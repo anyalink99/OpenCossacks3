@@ -31,13 +31,13 @@ bool __stdcall GetGameObjectUseCameraCollisionByHandle(int gohnd)
   bool bVar1;
   undefined1 uVar2;
   undefined *root;
-  int iVar3;
+  TGameObject *pTVar3;
   
   root = GetDMScriptRoot();
-  iVar3 = ValidateGameObjectHandle(root,gohnd);
-  if ((iVar3 != 0) && (bVar1 = _System_IsClass(*(undefined **)(iVar3 + 0x98),&DAT_0081eca4), bVar1))
-  {
-    uVar2 = FUN_0081ffe0(*(undefined4 *)(iVar3 + 0x98));
+  pTVar3 = ValidateGameObjectHandle(root,gohnd);
+  if ((pTVar3 != (TGameObject *)0x0) &&
+     (bVar1 = _System_IsClass(*(undefined **)&pTVar3->field_0x98,&DAT_0081eca4), bVar1)) {
+    uVar2 = FUN_0081ffe0(*(undefined4 *)&pTVar3->field_0x98);
     return (bool)uVar2;
   }
   return false;
@@ -56,13 +56,13 @@ bool __stdcall GetGameObjectUseCustAABBinSPByHandle(int gohnd)
   bool bVar1;
   undefined1 uVar2;
   undefined *root;
-  int iVar3;
+  TGameObject *pTVar3;
   
   root = GetDMScriptRoot();
-  iVar3 = ValidateGameObjectHandle(root,gohnd);
-  if ((iVar3 != 0) && (bVar1 = _System_IsClass(*(undefined **)(iVar3 + 0x98),&DAT_0081eca4), bVar1))
-  {
-    uVar2 = FUN_0081ffc4(*(undefined4 *)(iVar3 + 0x98));
+  pTVar3 = ValidateGameObjectHandle(root,gohnd);
+  if ((pTVar3 != (TGameObject *)0x0) &&
+     (bVar1 = _System_IsClass(*(undefined **)&pTVar3->field_0x98,&DAT_0081eca4), bVar1)) {
+    uVar2 = FUN_0081ffc4(*(undefined4 *)&pTVar3->field_0x98);
     return (bool)uVar2;
   }
   return false;
@@ -81,13 +81,13 @@ bool __stdcall GetGameObjectUseCustTransformedByHandle(int gohnd)
   bool bVar1;
   undefined1 uVar2;
   undefined *root;
-  int iVar3;
+  TGameObject *pTVar3;
   
   root = GetDMScriptRoot();
-  iVar3 = ValidateGameObjectHandle(root,gohnd);
-  if ((iVar3 != 0) && (bVar1 = _System_IsClass(*(undefined **)(iVar3 + 0x98),&DAT_0081eca4), bVar1))
-  {
-    uVar2 = FUN_00820050(*(undefined4 *)(iVar3 + 0x98));
+  pTVar3 = ValidateGameObjectHandle(root,gohnd);
+  if ((pTVar3 != (TGameObject *)0x0) &&
+     (bVar1 = _System_IsClass(*(undefined **)&pTVar3->field_0x98,&DAT_0081eca4), bVar1)) {
+    uVar2 = FUN_00820050(*(undefined4 *)&pTVar3->field_0x98);
     return (bool)uVar2;
   }
   return false;
@@ -105,11 +105,11 @@ bool __stdcall GetGameObjectUseIdentityMatrix(int gohnd)
 {
   undefined1 uVar1;
   undefined *root;
-  int iVar2;
+  TGameObject *pTVar2;
   
   root = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(root,gohnd);
-  if (iVar2 == 0) {
+  pTVar2 = ValidateGameObjectHandle(root,gohnd);
+  if (pTVar2 == (TGameObject *)0x0) {
     uVar1 = 0;
   }
   else {
@@ -131,11 +131,11 @@ bool __stdcall GetGameObjectUseNoChildrenRecTransformationChanged(int gohnd)
 {
   undefined1 uVar1;
   undefined *root;
-  int iVar2;
+  TGameObject *pTVar2;
   
   root = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(root,gohnd);
-  if (iVar2 == 0) {
+  pTVar2 = ValidateGameObjectHandle(root,gohnd);
+  if (pTVar2 == (TGameObject *)0x0) {
     uVar1 = 0;
   }
   else {
@@ -157,13 +157,13 @@ bool __stdcall GetGameObjectUseNoSPCullByHandle(int gohnd)
   bool bVar1;
   undefined1 uVar2;
   undefined *root;
-  int iVar3;
+  TGameObject *pTVar3;
   
   root = GetDMScriptRoot();
-  iVar3 = ValidateGameObjectHandle(root,gohnd);
-  if ((iVar3 != 0) && (bVar1 = _System_IsClass(*(undefined **)(iVar3 + 0x98),&DAT_0081eca4), bVar1))
-  {
-    uVar2 = FUN_00820028(*(undefined4 *)(iVar3 + 0x98));
+  pTVar3 = ValidateGameObjectHandle(root,gohnd);
+  if ((pTVar3 != (TGameObject *)0x0) &&
+     (bVar1 = _System_IsClass(*(undefined **)&pTVar3->field_0x98,&DAT_0081eca4), bVar1)) {
+    uVar2 = FUN_00820028(*(undefined4 *)&pTVar3->field_0x98);
     return (bool)uVar2;
   }
   return false;
@@ -182,14 +182,14 @@ void __stdcall SetGameObjectUseCameraCollisionByHandle(int gohnd,bool val)
 {
   bool bVar1;
   undefined *root;
-  int iVar2;
+  TGameObject *pTVar2;
   
   root = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(root,gohnd);
-  if (iVar2 != 0) {
-    bVar1 = _System_IsClass(*(undefined **)(iVar2 + 0x98),&DAT_0081eca4);
+  pTVar2 = ValidateGameObjectHandle(root,gohnd);
+  if (pTVar2 != (TGameObject *)0x0) {
+    bVar1 = _System_IsClass(*(undefined **)&pTVar2->field_0x98,&DAT_0081eca4);
     if (bVar1) {
-      FUN_0081ffcc(*(undefined4 *)(iVar2 + 0x98),val);
+      FUN_0081ffcc(*(undefined4 *)&pTVar2->field_0x98,val);
     }
   }
   return;
@@ -207,14 +207,14 @@ void __stdcall SetGameObjectUseCustAABBinSPByHandle(int gohnd,bool val)
 {
   bool bVar1;
   undefined *root;
-  int iVar2;
+  TGameObject *pTVar2;
   
   root = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(root,gohnd);
-  if (iVar2 != 0) {
-    bVar1 = _System_IsClass(*(undefined **)(iVar2 + 0x98),&DAT_0081eca4);
+  pTVar2 = ValidateGameObjectHandle(root,gohnd);
+  if (pTVar2 != (TGameObject *)0x0) {
+    bVar1 = _System_IsClass(*(undefined **)&pTVar2->field_0x98,&DAT_0081eca4);
     if (bVar1) {
-      FUN_0081ff94(*(undefined4 *)(iVar2 + 0x98),val);
+      FUN_0081ff94(*(undefined4 *)&pTVar2->field_0x98,val);
     }
   }
   return;
@@ -233,14 +233,14 @@ void __stdcall SetGameObjectUseCustTransformedByHandle(int gohnd,bool val)
 {
   bool bVar1;
   undefined *root;
-  int iVar2;
+  TGameObject *pTVar2;
   
   root = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(root,gohnd);
-  if (iVar2 != 0) {
-    bVar1 = _System_IsClass(*(undefined **)(iVar2 + 0x98),&DAT_0081eca4);
+  pTVar2 = ValidateGameObjectHandle(root,gohnd);
+  if (pTVar2 != (TGameObject *)0x0) {
+    bVar1 = _System_IsClass(*(undefined **)&pTVar2->field_0x98,&DAT_0081eca4);
     if (bVar1) {
-      FUN_00820030(*(undefined4 *)(iVar2 + 0x98),val);
+      FUN_00820030(*(undefined4 *)&pTVar2->field_0x98,val);
     }
   }
   return;
@@ -257,12 +257,12 @@ void __stdcall SetGameObjectUseIdentityMatrix(int gohnd,bool val)
 
 {
   undefined *root;
-  int iVar1;
+  TGameObject *pTVar1;
   
   root = GetDMScriptRoot();
-  iVar1 = ValidateGameObjectHandle(root,gohnd);
-  if (iVar1 != 0) {
-    FUN_004c9df0(iVar1,val);
+  pTVar1 = ValidateGameObjectHandle(root,gohnd);
+  if (pTVar1 != (TGameObject *)0x0) {
+    FUN_004c9df0(pTVar1,val);
   }
   return;
 }
@@ -279,12 +279,12 @@ void __stdcall SetGameObjectUseNoChildrenRecTransformationChanged(int gohnd,bool
 
 {
   undefined *root;
-  int iVar1;
+  TGameObject *pTVar1;
   
   root = GetDMScriptRoot();
-  iVar1 = ValidateGameObjectHandle(root,gohnd);
-  if (iVar1 != 0) {
-    FUN_004c9e38(iVar1,val);
+  pTVar1 = ValidateGameObjectHandle(root,gohnd);
+  if (pTVar1 != (TGameObject *)0x0) {
+    FUN_004c9e38(pTVar1,val);
   }
   return;
 }
@@ -301,14 +301,14 @@ void __stdcall SetGameObjectUseNoSPCullByHandle(int gohnd,bool val)
 {
   bool bVar1;
   undefined *root;
-  int iVar2;
+  TGameObject *pTVar2;
   
   root = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(root,gohnd);
-  if (iVar2 != 0) {
-    bVar1 = _System_IsClass(*(undefined **)(iVar2 + 0x98),&DAT_0081eca4);
+  pTVar2 = ValidateGameObjectHandle(root,gohnd);
+  if (pTVar2 != (TGameObject *)0x0) {
+    bVar1 = _System_IsClass(*(undefined **)&pTVar2->field_0x98,&DAT_0081eca4);
     if (bVar1) {
-      FUN_0081ffe8(*(undefined4 *)(iVar2 + 0x98),val);
+      FUN_0081ffe8(*(undefined4 *)&pTVar2->field_0x98,val);
     }
   }
   return;

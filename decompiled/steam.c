@@ -550,16 +550,16 @@ SteamWorkshopCallback
   char cVar1;
   int iVar2;
   undefined *root;
-  int iVar3;
+  TStateMachine *pTVar3;
   
   cVar1 = FUN_00703be8();
   if (cVar1 != '\0') {
     iVar2 = FUN_00703bfc();
     if (iVar2 != 0) {
       root = GetDMScriptRoot();
-      iVar2 = ValidateStateMachineHandle(root,smhnd);
-      iVar3 = FUN_00703bfc();
-      *(int *)(iVar3 + 0x2cc) = iVar2;
+      pTVar3 = ValidateStateMachineHandle(root,smhnd);
+      iVar2 = FUN_00703bfc();
+      *(TStateMachine **)(iVar2 + 0x2cc) = pTVar3;
       iVar2 = FUN_00703bfc();
       _System_LStrAsg((char **)(iVar2 + 0x2d0),onrequestugcdetails);
       iVar2 = FUN_00703bfc();

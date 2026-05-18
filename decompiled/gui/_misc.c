@@ -371,19 +371,19 @@ void __stdcall GUIDeletePlayerDataViewerZone(int cplhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
+  TPlayer *pTVar2;
   int iVar3;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = ValidatePlayerHandle(puVar1,cplhandle);
-  if (iVar2 != 0) {
+  pTVar2 = ValidatePlayerHandle(puVar1,cplhandle);
+  if (pTVar2 != (TPlayer *)0x0) {
     puVar1 = GetDMScriptRoot();
     puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-    iVar3 = FUN_005d8fd8(*(undefined4 *)(*(int *)(puVar1 + 0xe8) + 0xb8),iVar2);
+    iVar3 = FUN_005d8fd8(*(undefined4 *)(*(int *)(puVar1 + 0xe8) + 0xb8),pTVar2);
     if (iVar3 != 0) {
       puVar1 = GetDMScriptRoot();
       puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-      puVar1 = (undefined *)FUN_005d8fd8(*(undefined4 *)(*(int *)(puVar1 + 0xe8) + 0xb8),iVar2);
+      puVar1 = (undefined *)FUN_005d8fd8(*(undefined4 *)(*(int *)(puVar1 + 0xe8) + 0xb8),pTVar2);
       _TObject_Free(puVar1);
     }
   }
@@ -1495,7 +1495,7 @@ float __stdcall GetGUIHintWaitDelay(void)
 
 
 // --- GetGUIIntValue  @00673f18  body=34  c=0/3 ---
-//   callees: FUN_0086409c, GetDMScriptRoot, GetGUIRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _VarsCollection_GetInt
 
 
 /* DWS-native: function GetGUIIntValue(const key: String): Integer */
@@ -1508,7 +1508,7 @@ int __stdcall GetGUIIntValue(char *key)
   
   puVar1 = GetDMScriptRoot();
   puVar1 = GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
-  iVar2 = FUN_0086409c(*(undefined4 *)(puVar1 + 0x2c0),key);
+  iVar2 = _VarsCollection_GetInt(*(undefined4 *)(puVar1 + 0x2c0),key);
   return iVar2;
 }
 
@@ -3187,15 +3187,15 @@ void __stdcall SetGUIVisibleStretchBrushVisualizer(int plhandle,bool busetarget)
 {
   char cVar1;
   undefined *puVar2;
-  int iVar3;
+  TPlayer *pTVar3;
   undefined4 uVar4;
   
   puVar2 = GetDMScriptRoot();
   cVar1 = FUN_007415a0(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x68),2);
   if (cVar1 == '\0') {
     puVar2 = GetDMScriptRoot();
-    iVar3 = ValidatePlayerHandle(puVar2,plhandle);
-    if (iVar3 == 0) {
+    pTVar3 = ValidatePlayerHandle(puVar2,plhandle);
+    if (pTVar3 == (TPlayer *)0x0) {
       puVar2 = GetDMScriptRoot();
       uVar4 = FUN_00742070(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x68));
       FUN_00795ccc(uVar4,0);
@@ -3207,10 +3207,10 @@ void __stdcall SetGUIVisibleStretchBrushVisualizer(int plhandle,bool busetarget)
     }
     puVar2 = GetDMScriptRoot();
     FUN_00742a2c(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x68),busetarget);
-    if (iVar3 != 0) {
+    if (pTVar3 != (TPlayer *)0x0) {
       puVar2 = GetDMScriptRoot();
       uVar4 = FUN_00742070(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x68));
-      FUN_00795e18(uVar4,*(undefined4 *)(iVar3 + 0x48));
+      FUN_00795e18(uVar4,*(undefined4 *)&pTVar3->field_0x48);
     }
   }
   return;

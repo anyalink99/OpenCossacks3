@@ -26,21 +26,21 @@ int __stdcall GameObjectPCBAddPOByHandle(int gohandle,int go)
 
 {
   undefined *puVar1;
-  int iVar2;
+  TGameObject *pTVar2;
   undefined *root;
   int in_ECX;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(puVar1,gohandle);
+  pTVar2 = ValidateGameObjectHandle(puVar1,gohandle);
   puVar1 = (undefined *)0x0;
-  if (iVar2 != 0) {
-    puVar1 = (undefined *)GetGameObjectBehaviours(iVar2);
+  if (pTVar2 != (TGameObject *)0x0) {
+    puVar1 = (undefined *)GetGameObjectBehaviours(pTVar2);
     BehaviourListAdd(puVar1,(undefined *)&PTR_FUN_00611de8);
   }
   if (puVar1 != (undefined *)0x0) {
     root = GetDMScriptRoot();
-    iVar2 = ValidateGameObjectHandle(root,go);
-    if (iVar2 != 0) {
+    pTVar2 = ValidateGameObjectHandle(root,go);
+    if (pTVar2 != (TGameObject *)0x0) {
       FUN_00614ea0(puVar1,go);
     }
   }
@@ -58,13 +58,13 @@ void __stdcall GameObjectPCBClearPOByHandle(int gohandle)
 
 {
   undefined *puVar1;
-  int iVar2;
+  TGameObject *pTVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(puVar1,gohandle);
+  pTVar2 = ValidateGameObjectHandle(puVar1,gohandle);
   puVar1 = (undefined *)0x0;
-  if (iVar2 != 0) {
-    puVar1 = (undefined *)GetGameObjectBehaviours(iVar2);
+  if (pTVar2 != (TGameObject *)0x0) {
+    puVar1 = (undefined *)GetGameObjectBehaviours(pTVar2);
     BehaviourListAdd(puVar1,(undefined *)&PTR_FUN_00611de8);
   }
   if (puVar1 != (undefined *)0x0) {
@@ -84,22 +84,23 @@ int __stdcall GameObjectPCBCountPOByHandle(int gohandle)
 
 {
   undefined *puVar1;
-  int iVar2;
+  TGameObject *pTVar2;
+  int iVar3;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(puVar1,gohandle);
+  pTVar2 = ValidateGameObjectHandle(puVar1,gohandle);
   puVar1 = (undefined *)0x0;
-  if (iVar2 != 0) {
-    puVar1 = (undefined *)GetGameObjectBehaviours(iVar2);
+  if (pTVar2 != (TGameObject *)0x0) {
+    puVar1 = (undefined *)GetGameObjectBehaviours(pTVar2);
     BehaviourListAdd(puVar1,(undefined *)&PTR_FUN_00611de8);
   }
   if (puVar1 == (undefined *)0x0) {
-    iVar2 = 0;
+    iVar3 = 0;
   }
   else {
-    iVar2 = FUN_00614ed0();
+    iVar3 = FUN_00614ed0();
   }
-  return iVar2;
+  return iVar3;
 }
 
 
@@ -113,13 +114,13 @@ void __stdcall GameObjectPCBDeletePOByHandle(int gohandle,int index)
 
 {
   undefined *puVar1;
-  int iVar2;
+  TGameObject *pTVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(puVar1,gohandle);
+  pTVar2 = ValidateGameObjectHandle(puVar1,gohandle);
   puVar1 = (undefined *)0x0;
-  if (iVar2 != 0) {
-    puVar1 = (undefined *)GetGameObjectBehaviours(iVar2);
+  if (pTVar2 != (TGameObject *)0x0) {
+    puVar1 = (undefined *)GetGameObjectBehaviours(pTVar2);
     BehaviourListAdd(puVar1,(undefined *)&PTR_FUN_00611de8);
   }
   if (puVar1 != (undefined *)0x0) {
@@ -140,22 +141,23 @@ int __stdcall GameObjectPCBGetPOByHandle(int gohandle,int index)
 
 {
   undefined *puVar1;
-  int iVar2;
+  TGameObject *pTVar2;
+  int iVar3;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(puVar1,gohandle);
+  pTVar2 = ValidateGameObjectHandle(puVar1,gohandle);
   puVar1 = (undefined *)0x0;
-  if (iVar2 != 0) {
-    puVar1 = (undefined *)GetGameObjectBehaviours(iVar2);
+  if (pTVar2 != (TGameObject *)0x0) {
+    puVar1 = (undefined *)GetGameObjectBehaviours(pTVar2);
     BehaviourListAdd(puVar1,(undefined *)&PTR_FUN_00611de8);
   }
   if (puVar1 == (undefined *)0x0) {
-    iVar2 = 0;
+    iVar3 = 0;
   }
   else {
-    iVar2 = FUN_006148cc(puVar1,index);
+    iVar3 = FUN_006148cc(puVar1,index);
   }
-  return iVar2;
+  return iVar3;
 }
 
 
@@ -170,22 +172,23 @@ int __stdcall GameObjectPCBIndexOfPOByHandle(int gohandle,int go)
 
 {
   undefined *puVar1;
-  int iVar2;
+  TGameObject *pTVar2;
   undefined *root;
+  int iVar3;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(puVar1,gohandle);
+  pTVar2 = ValidateGameObjectHandle(puVar1,gohandle);
   puVar1 = (undefined *)0x0;
-  if (iVar2 != 0) {
-    puVar1 = (undefined *)GetGameObjectBehaviours(iVar2);
+  if (pTVar2 != (TGameObject *)0x0) {
+    puVar1 = (undefined *)GetGameObjectBehaviours(pTVar2);
     BehaviourListAdd(puVar1,(undefined *)&PTR_FUN_00611de8);
   }
   if (puVar1 != (undefined *)0x0) {
     root = GetDMScriptRoot();
-    iVar2 = ValidateGameObjectHandle(root,go);
-    if (iVar2 != 0) {
-      iVar2 = FUN_00614ed8(puVar1,go);
-      return iVar2;
+    pTVar2 = ValidateGameObjectHandle(root,go);
+    if (pTVar2 != (TGameObject *)0x0) {
+      iVar3 = FUN_00614ed8(puVar1,go);
+      return iVar3;
     }
   }
   return -1;
@@ -203,14 +206,14 @@ int __stdcall GameObjectPCBRemovePOByHandle(int gohandle,int go)
 
 {
   undefined *puVar1;
-  int iVar2;
+  TGameObject *pTVar2;
   int unaff_ESI;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(puVar1,gohandle);
+  pTVar2 = ValidateGameObjectHandle(puVar1,gohandle);
   puVar1 = (undefined *)0x0;
-  if (iVar2 != 0) {
-    puVar1 = (undefined *)GetGameObjectBehaviours(iVar2);
+  if (pTVar2 != (TGameObject *)0x0) {
+    puVar1 = (undefined *)GetGameObjectBehaviours(pTVar2);
     BehaviourListAdd(puVar1,(undefined *)&PTR_FUN_00611de8);
   }
   if (puVar1 != (undefined *)0x0) {
@@ -231,13 +234,13 @@ bool __stdcall GetGameObjectPCBFullProgressByHandle(int gohandle)
 {
   undefined1 uVar1;
   undefined *puVar2;
-  int iVar3;
+  TGameObject *pTVar3;
   
   puVar2 = GetDMScriptRoot();
-  iVar3 = ValidateGameObjectHandle(puVar2,gohandle);
+  pTVar3 = ValidateGameObjectHandle(puVar2,gohandle);
   puVar2 = (undefined *)0x0;
-  if (iVar3 != 0) {
-    puVar2 = (undefined *)GetGameObjectBehaviours(iVar3);
+  if (pTVar3 != (TGameObject *)0x0) {
+    puVar2 = (undefined *)GetGameObjectBehaviours(pTVar3);
     BehaviourListAdd(puVar2,(undefined *)&PTR_FUN_00611de8);
   }
   if (puVar2 == (undefined *)0x0) {
@@ -261,13 +264,13 @@ void __stdcall SetGameObjectPCBFullProgressByHandle(int gohandle,bool fullprogre
 
 {
   undefined *puVar1;
-  int iVar2;
+  TGameObject *pTVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(puVar1,gohandle);
+  pTVar2 = ValidateGameObjectHandle(puVar1,gohandle);
   puVar1 = (undefined *)0x0;
-  if (iVar2 != 0) {
-    puVar1 = (undefined *)GetGameObjectBehaviours(iVar2);
+  if (pTVar2 != (TGameObject *)0x0) {
+    puVar1 = (undefined *)GetGameObjectBehaviours(pTVar2);
     BehaviourListAdd(puVar1,(undefined *)&PTR_FUN_00611de8);
   }
   if (puVar1 != (undefined *)0x0) {

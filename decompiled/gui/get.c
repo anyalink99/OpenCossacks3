@@ -179,21 +179,22 @@ bool __stdcall GUIGetPlayerDataViewerZoneExist(int cplhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
-  bool bVar3;
+  TPlayer *pTVar2;
+  int iVar3;
+  bool bVar4;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = ValidatePlayerHandle(puVar1,cplhandle);
-  if (iVar2 == 0) {
-    bVar3 = false;
+  pTVar2 = ValidatePlayerHandle(puVar1,cplhandle);
+  if (pTVar2 == (TPlayer *)0x0) {
+    bVar4 = false;
   }
   else {
     puVar1 = GetDMScriptRoot();
     puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-    iVar2 = FUN_005d8fd8(*(undefined4 *)(*(int *)(puVar1 + 0xe8) + 0xb8),iVar2);
-    bVar3 = iVar2 != 0;
+    iVar3 = FUN_005d8fd8(*(undefined4 *)(*(int *)(puVar1 + 0xe8) + 0xb8),pTVar2);
+    bVar4 = iVar3 != 0;
   }
-  return bVar3;
+  return bVar4;
 }
 
 

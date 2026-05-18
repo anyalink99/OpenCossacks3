@@ -276,14 +276,14 @@ void __stdcall GUIAddPlayerDataViewerZone(int cplhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
+  TPlayer *pTVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = ValidatePlayerHandle(puVar1,cplhandle);
-  if (iVar2 != 0) {
+  pTVar2 = ValidatePlayerHandle(puVar1,cplhandle);
+  if (pTVar2 != (TPlayer *)0x0) {
     puVar1 = GetDMScriptRoot();
     puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-    FUN_005d909c(*(undefined4 *)(*(int *)(puVar1 + 0xe8) + 0xb8),iVar2);
+    FUN_005d909c(*(undefined4 *)(*(int *)(puVar1 + 0xe8) + 0xb8),pTVar2);
   }
   return;
 }
@@ -304,40 +304,41 @@ GUIAddPlayerWithColorDataViewerZone
 
 {
   undefined *puVar1;
-  int iVar2;
-  undefined4 *puVar3;
+  TPlayer *pTVar2;
+  int iVar3;
   undefined4 *puVar4;
-  byte bVar5;
+  undefined4 *puVar5;
+  byte bVar6;
   undefined4 auStack_17f0 [1524];
   undefined4 local_14;
   
-  bVar5 = 0;
+  bVar6 = 0;
   puVar1 = GetDMScriptRoot();
-  iVar2 = ValidatePlayerHandle(puVar1,cplhandle);
-  if (iVar2 != 0) {
+  pTVar2 = ValidatePlayerHandle(puVar1,cplhandle);
+  if (pTVar2 != (TPlayer *)0x0) {
     puVar1 = GetDMScriptRoot();
     puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-    iVar2 = FUN_005d909c(*(undefined4 *)(*(int *)(puVar1 + 0xe8) + 0xb8),iVar2);
+    iVar3 = FUN_005d909c(*(undefined4 *)(*(int *)(puVar1 + 0xe8) + 0xb8),pTVar2);
     FUN_004a21e8(&stack0xffffffec);
-    puVar3 = (undefined4 *)(iVar2 + 0x14 + (uint)bVar5 * -8);
-    *(undefined4 *)(iVar2 + 0x10) = local_14;
-    puVar4 = puVar3 + (uint)bVar5 * -2 + 1;
-    *puVar3 = *(undefined4 *)((int)&stack0xfffffff0 + (uint)bVar5 * 0xfffffffe * 4);
-    *puVar4 = *(undefined4 *)(&stack0xfffffff4 + (uint)bVar5 * -8 + (uint)bVar5 * -8);
-    puVar4[(uint)bVar5 * -2 + 1] =
+    puVar4 = (undefined4 *)(iVar3 + 0x14 + (uint)bVar6 * -8);
+    *(undefined4 *)(iVar3 + 0x10) = local_14;
+    puVar5 = puVar4 + (uint)bVar6 * -2 + 1;
+    *puVar4 = *(undefined4 *)((int)&stack0xfffffff0 + (uint)bVar6 * 0xfffffffe * 4);
+    *puVar5 = *(undefined4 *)(&stack0xfffffff4 + (uint)bVar6 * -8 + (uint)bVar6 * -8);
+    puVar5[(uint)bVar6 * -2 + 1] =
          *(undefined4 *)
-          ((int)(&stack0xfffffff4 + (uint)bVar5 * -8 + (uint)bVar5 * -8) +
-          ((uint)bVar5 * -2 + 1) * 4);
+          ((int)(&stack0xfffffff4 + (uint)bVar6 * -8 + (uint)bVar6 * -8) +
+          ((uint)bVar6 * -2 + 1) * 4);
     FUN_004a21e8(&stack0xffffffec);
-    puVar3 = (undefined4 *)(iVar2 + 0x24 + (uint)bVar5 * -8);
-    *(undefined4 *)(iVar2 + 0x20) = local_14;
-    puVar4 = puVar3 + (uint)bVar5 * -2 + 1;
-    *puVar3 = *(undefined4 *)((int)&stack0xfffffff0 + (uint)bVar5 * 0xfffffffe * 4);
-    *puVar4 = *(undefined4 *)(&stack0xfffffff4 + (uint)bVar5 * -8 + (uint)bVar5 * -8);
-    puVar4[(uint)bVar5 * -2 + 1] =
+    puVar4 = (undefined4 *)(iVar3 + 0x24 + (uint)bVar6 * -8);
+    *(undefined4 *)(iVar3 + 0x20) = local_14;
+    puVar5 = puVar4 + (uint)bVar6 * -2 + 1;
+    *puVar4 = *(undefined4 *)((int)&stack0xfffffff0 + (uint)bVar6 * 0xfffffffe * 4);
+    *puVar5 = *(undefined4 *)(&stack0xfffffff4 + (uint)bVar6 * -8 + (uint)bVar6 * -8);
+    puVar5[(uint)bVar6 * -2 + 1] =
          *(undefined4 *)
-          ((int)(&stack0xfffffff4 + (uint)bVar5 * -8 + (uint)bVar5 * -8) +
-          ((uint)bVar5 * -2 + 1) * 4);
+          ((int)(&stack0xfffffff4 + (uint)bVar6 * -8 + (uint)bVar6 * -8) +
+          ((uint)bVar6 * -2 + 1) * 4);
   }
   return;
 }

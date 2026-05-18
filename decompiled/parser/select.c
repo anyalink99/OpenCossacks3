@@ -177,17 +177,18 @@ int __stdcall ParserSelectGameObject(int gohandle)
 {
   undefined4 uVar1;
   undefined *puVar2;
-  int iVar3;
+  TGameObject *pTVar3;
+  int iVar4;
   
   puVar2 = GetDMScriptRoot();
-  iVar3 = ValidateGameObjectHandle(puVar2,gohandle);
-  if (iVar3 == 0) {
+  pTVar3 = ValidateGameObjectHandle(puVar2,gohandle);
+  if (pTVar3 == (TGameObject *)0x0) {
     puVar2 = GetDMScriptRoot();
     *(undefined4 *)(puVar2 + 0x74) = 0;
   }
   else {
-    iVar3 = _TGameObject_GetSyncContext(iVar3);
-    uVar1 = *(undefined4 *)(*(int *)(iVar3 + 0x18) + 8);
+    iVar4 = _TGameObject_GetSyncContext(pTVar3);
+    uVar1 = *(undefined4 *)(*(int *)(iVar4 + 0x18) + 8);
     puVar2 = GetDMScriptRoot();
     *(undefined4 *)(puVar2 + 0x74) = uVar1;
   }
@@ -254,17 +255,17 @@ int __stdcall ParserSelectPlayer(int plhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
+  TPlayer *pTVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = ValidatePlayerHandle(puVar1,plhandle);
-  if (iVar2 == 0) {
+  pTVar2 = ValidatePlayerHandle(puVar1,plhandle);
+  if (pTVar2 == (TPlayer *)0x0) {
     puVar1 = GetDMScriptRoot();
     *(undefined4 *)(puVar1 + 0x74) = 0;
   }
   else {
     puVar1 = GetDMScriptRoot();
-    *(undefined4 *)(puVar1 + 0x74) = *(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x24) + 0x18) + 8);
+    *(undefined4 *)(puVar1 + 0x74) = *(undefined4 *)(*(int *)(pTVar2->variables + 0x18) + 8);
   }
   puVar1 = GetDMScriptRoot();
   return *(int *)(puVar1 + 0x74);

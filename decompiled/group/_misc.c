@@ -224,16 +224,16 @@ int __stdcall CreateGroupByPlHandle(int playerhandle,char *groupname)
 
 {
   undefined *root;
-  int iVar1;
+  TPlayer *pTVar1;
   int iVar2;
   
   iVar2 = 0;
   root = GetDMScriptRoot();
-  iVar1 = ValidatePlayerHandle(root,playerhandle);
-  if (iVar1 != 0) {
-    iVar1 = FUN_0078ee04();
-    _System_LStrAsg((char **)(iVar1 + 0xc),groupname);
-    iVar2 = _GroupStruct_GetHandle(iVar1);
+  pTVar1 = ValidatePlayerHandle(root,playerhandle);
+  if (pTVar1 != (TPlayer *)0x0) {
+    iVar2 = FUN_0078ee04();
+    _System_LStrAsg((char **)(iVar2 + 0xc),groupname);
+    iVar2 = _GroupStruct_GetHandle(iVar2);
   }
   return iVar2;
 }
@@ -1772,7 +1772,7 @@ int __stdcall GetGroupIndexByHandle(int grhandle)
 
 
 // --- GetGroupIntValueByHandle  @00662068  body=39  c=0/3 ---
-//   callees: FUN_0086409c, GetDMScriptRoot, ResolveTaggedHandle
+//   callees: GetDMScriptRoot, ResolveTaggedHandle, _VarsCollection_GetInt
 
 
 /* DWS-native: function GetGroupIntValueByHandle(grhandle: Integer; const key: String): Integer */
@@ -1789,7 +1789,7 @@ int __stdcall GetGroupIntValueByHandle(int grhandle,char *key)
     iVar2 = 0;
   }
   else {
-    iVar2 = FUN_0086409c(*(undefined4 *)(puVar1 + 0x18),key);
+    iVar2 = _VarsCollection_GetInt(*(undefined4 *)(puVar1 + 0x18),key);
   }
   return iVar2;
 }
@@ -2204,7 +2204,7 @@ char * __stdcall GetGroupNameByHandle(int grhandle)
 
 
 // --- GetGroupNameByIndex  @00660e88  body=94  c=0/6 ---
-//   callees: FUN_0078f90c, FUN_007c00f0, GetDMScriptRoot, GetPlayersCollection, _System_LStrAsg, _System_LStrClr
+//   callees: FUN_007c00f0, GetDMScriptRoot, GetPlayersCollection, _PlayersCollection_FindByName, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function GetGroupNameByIndex(const playername: String; groupindex: Integer): String
@@ -2225,7 +2225,7 @@ char * __stdcall GetGroupNameByIndex(char *playername,int groupindex)
   else {
     puVar1 = GetDMScriptRoot();
     puVar1 = GetPlayersCollection(puVar1);
-    iVar2 = FUN_0078f90c(puVar1,groupindex);
+    iVar2 = _PlayersCollection_FindByName(puVar1,groupindex);
   }
   if (iVar2 == 0) {
     iVar2 = 0;
@@ -3119,14 +3119,14 @@ void __stdcall GroupAddGameObjectByHandle(int grhandle,int gohandle)
 {
   undefined *puVar1;
   undefined *root;
-  int iVar2;
+  TGameObject *pTVar2;
   
   puVar1 = GetDMScriptRoot();
   puVar1 = ResolveTaggedHandle(puVar1,grhandle);
   root = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(root,gohandle);
-  if ((puVar1 != (undefined *)0x0) && (iVar2 != 0)) {
-    FUN_007b1d74(puVar1,iVar2);
+  pTVar2 = ValidateGameObjectHandle(root,gohandle);
+  if ((puVar1 != (undefined *)0x0) && (pTVar2 != (TGameObject *)0x0)) {
+    FUN_007b1d74(puVar1,pTVar2);
   }
   return;
 }
@@ -3675,14 +3675,14 @@ void __stdcall GroupRemoveGameObjectByHandle(int grhandle,int gohandle)
 {
   undefined *puVar1;
   undefined *root;
-  int iVar2;
+  TGameObject *pTVar2;
   
   puVar1 = GetDMScriptRoot();
   puVar1 = ResolveTaggedHandle(puVar1,grhandle);
   root = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(root,gohandle);
-  if ((puVar1 != (undefined *)0x0) && (iVar2 != 0)) {
-    FUN_007b1ed0(puVar1,iVar2);
+  pTVar2 = ValidateGameObjectHandle(root,gohandle);
+  if ((puVar1 != (undefined *)0x0) && (pTVar2 != (TGameObject *)0x0)) {
+    FUN_007b1ed0(puVar1,pTVar2);
   }
   return;
 }
@@ -4172,14 +4172,14 @@ void __stdcall SetGroupFlagmanHandleByHandle(int grhandle,int gohandle)
 {
   undefined *puVar1;
   undefined *root;
-  int iVar2;
+  TGameObject *pTVar2;
   
   puVar1 = GetDMScriptRoot();
   puVar1 = ResolveTaggedHandle(puVar1,grhandle);
   root = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(root,gohandle);
+  pTVar2 = ValidateGameObjectHandle(root,gohandle);
   if (puVar1 != (undefined *)0x0) {
-    FUN_007b1eec(puVar1,iVar2);
+    FUN_007b1eec(puVar1,pTVar2);
   }
   return;
 }
@@ -4495,7 +4495,7 @@ void __stdcall SetGroupSTOHandleByHandle(int grhandle,int stohandle)
 {
   undefined *puVar1;
   undefined *puVar2;
-  int iVar3;
+  TGameObject *pTVar3;
   
   puVar1 = GetDMScriptRoot();
   puVar1 = ResolveTaggedHandle(puVar1,grhandle);
@@ -4504,8 +4504,8 @@ void __stdcall SetGroupSTOHandleByHandle(int grhandle,int stohandle)
     puVar2 = ResolveTaggedHandle(puVar2,stohandle);
     if (puVar2 == (undefined *)0x0) {
       puVar2 = GetDMScriptRoot();
-      iVar3 = ValidateGameObjectHandle(puVar2,stohandle);
-      if (iVar3 == 0) {
+      pTVar3 = ValidateGameObjectHandle(puVar2,stohandle);
+      if (pTVar3 == (TGameObject *)0x0) {
         FUN_007b1f54(puVar1,0);
       }
       else {

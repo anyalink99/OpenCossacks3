@@ -409,11 +409,11 @@ void __stdcall SetCameraElasticTargetObject(int gohandle)
 
 {
   undefined *puVar1;
-  int iVar2;
+  TGameObject *pTVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(puVar1,gohandle);
-  if (iVar2 == 0) {
+  pTVar2 = ValidateGameObjectHandle(puVar1,gohandle);
+  if (pTVar2 == (TGameObject *)0x0) {
     puVar1 = GetDMScriptRoot();
     puVar1 = GetCameraManager(*(undefined **)(puVar1 + 0x4c));
     FUN_007aef44(puVar1,0);
@@ -421,7 +421,7 @@ void __stdcall SetCameraElasticTargetObject(int gohandle)
   else {
     puVar1 = GetDMScriptRoot();
     puVar1 = GetCameraManager(*(undefined **)(puVar1 + 0x4c));
-    FUN_007aef44(puVar1,iVar2);
+    FUN_007aef44(puVar1,pTVar2);
   }
   return;
 }

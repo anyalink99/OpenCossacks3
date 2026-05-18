@@ -146,12 +146,7 @@ def main():
     print("  +0x188 int          states_tag")
 
     # === TStream (used by RecordManager primitives) ===
-    # Discovered from _Stream_WriteBit/Bytes/etc:
-    #   +0x08  data buffer ptr
-    #   +0x0c  current position (size)
-    #   +0x14  bitfield accumulator byte
-    #   +0x15  bitfield mask byte (0x01, 0x02, 0x04, ... ; wraps to 0 after 8 bits)
-    from ghidra.program.model.data import ByteDataType
+    from ghidra.program.model.data import ByteDataType, CharDataType
     tstream = get_or_create_struct(dtm, "/Cossacks", "TStream", 0x20)
     add_field(tstream, 0x08, PointerDataType(), "buffer")
     add_field(tstream, 0x0c, IntegerDataType(), "position")
@@ -163,6 +158,39 @@ def main():
     print("  +0x0c int  position")
     print("  +0x14 byte bit_accumulator")
     print("  +0x15 byte bit_mask")
+
+    # === TPlayer: partial struct ===
+    # From Get*Player*ByHandle decompilations + GetCurrentPlayerName:
+    #   +0x08  ptr  → race info (+0x10 = race name PChar)
+    #   +0x0c  PChar  player name
+    #   +0x1c  byte   control_mode (index into locale string table)
+    #   +0x24  ptr  → variables collection (TVarsCollection)
+    tplayer = get_or_create_struct(dtm, "/Cossacks", "TPlayer", 0x100)
+    add_field(tplayer, 0x08, PointerDataType(), "race_info")
+    add_field(tplayer, 0x0c, PointerDataType(CharDataType()), "name")
+    add_field(tplayer, 0x1c, ByteDataType(), "control_mode")
+    add_field(tplayer, 0x24, PointerDataType(), "variables")
+    print()
+    print("Defined TPlayer (size 0x100):")
+    print("  +0x08 ptr        race_info (+0x10 = race name)")
+    print("  +0x0c PChar      name")
+    print("  +0x1c byte       control_mode")
+    print("  +0x24 ptr        variables (TVarsCollection)")
+
+    # === DMScriptRoot: partial struct ===
+    # Top-fields confirmed across many findings:
+    #   +0x4c  ptr  → main submanager (the +0x5c PathPool / +0x6c RecordMgr live here)
+    #   +0x50  ptr  → current execution context (+0x10 = current target)
+    #   +0xe8  ptr  → secondary submanager
+    dmsroot = get_or_create_struct(dtm, "/Cossacks", "DMScriptRoot", 0x200)
+    add_field(dmsroot, 0x4c, PointerDataType(), "submanager")
+    add_field(dmsroot, 0x50, PointerDataType(), "exec_context")
+    add_field(dmsroot, 0xe8, PointerDataType(), "submanager2")
+    print()
+    print("Defined DMScriptRoot (size 0x200):")
+    print("  +0x4c  ptr  submanager (main, holds Record/Path/AI/Camera managers)")
+    print("  +0x50  ptr  exec_context (+0x10 = current target)")
+    print("  +0xe8  ptr  submanager2 (secondary; 70+ usages)")
 
     print()
     print("Note: these are PARTIAL structs (only fields we've identified).")
