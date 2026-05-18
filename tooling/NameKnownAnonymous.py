@@ -476,6 +476,75 @@ NAMES = [
      "GameObjectDoFastFrmAnimProgressChildrenByHandle. Delegates to "
      "FUN_00568ff8 — the actual anim-step function."),
 
+    # === Phase 12: Threading model (closes "CPU core load" question) ===
+    # Binary has exactly 1 CreateThread call (via _System_BeginThread). All
+    # threads go through Delphi's TThread.Create. 7 distinct TThread
+    # descendant constructors -> 7 named thread classes in the binary.
+    ("0x004053b4", "_System_BeginThread",
+     "Delphi RTL System.BeginThread: malloc'ate {user_proc, user_param}, "
+     "call CreateThread with universal _System_ThreadWrapper as entry. "
+     "Sets DAT_008fd04d = 1 (Delphi IsMultiThread flag). Sole caller of "
+     "the CreateThread WinAPI import in the binary."),
+    ("0x0040537c", "_System_ThreadWrapper",
+     "Delphi RTL universal CreateThread entry point. Reads "
+     "{user_proc, user_param} from the heap struct allocated by "
+     "_System_BeginThread, invokes user_proc(user_param). For TThread "
+     "descendants, user_proc is _TThread_ThreadProc and user_param is "
+     "the TThread instance."),
+    ("0x0042de98", "_TThread_Create",
+     "Delphi RTL TThread.Create(self, suspended_flag). 170-byte body. "
+     "Calls _System_BeginThread with _TThread_ThreadProc + self pointer. "
+     "7 callers in cossacks.exe — each is a distinct TThread descendant "
+     "constructor."),
+    ("0x0042df68", "_TThread_Destroy",
+     "Delphi RTL TThread.Destroy. Terminates the thread, resumes it if "
+     "suspended (so it can hit the termination check), closes the "
+     "thread handle, frees the optional Synchronize-context (+0x38)."),
+    ("0x0042ddf0", "_TThread_ThreadProc",
+     "Universal Delphi thread procedure registered with CreateThread "
+     "for every TThread instance. Invokes instance.Execute via "
+     "vtable[+4]; on return, marks +0x10 = 1 (terminated) and frees "
+     "self if FreeOnTerminate is set."),
+
+    # 7 thread classes (Delphi TThread descendants).
+    ("0x005bb228", "_TPathDataWorkerThread_Create",
+     "TPathDataWorkerThread constructor (class @ LAB_005b4c94). Worker "
+     "thread for async pathfinding. Owns a TQueue at self.+0x40, sleeps "
+     "10ms when idle (self.+0x48 = 10), low priority (1=LOWEST), "
+     "FreeOnTerminate=0 (managed by pool). Pool spawns N — see "
+     "_TPathDataThreadPool_Create."),
+    ("0x005b4fdc", "_TPathDataThreadPool_Create",
+     "Constructor for the pool owning all _TPathDataWorkerThread "
+     "instances. Sets up: 2x TQueues (+0x14, +0x18), 2x processors "
+     "(+0x0c, +0x10), TopologyEx manager (+0x74). Single caller: "
+     "FUN_00736a88 (PathfindingManager init from script startup)."),
+    ("0x007058d0", "_TDWSScriptEvalThread_Create",
+     "Constructor for the DWS script-evaluator thread (class @ "
+     "LAB_007058a0). DWS-native EvaluateCodeThread invokes this. Used "
+     "when scripts want to run heavy DWS expression in background. "
+     "FreeOnTerminate=1."),
+    ("0x00771524", "_TGUIWorkerThread_Create",
+     "Constructor for a GUI-area worker thread (class @ "
+     "PTR_FUN_0076b6f0). Stored at owner.+0x3a8 (lazy-init). High "
+     "priority (4=HIGHEST). One per owner."),
+    ("0x007910c0", "_TPlayerWorkerThread_Create",
+     "Constructor for a per-player worker thread (class @ "
+     "PTR_FUN_00789b38). Stored at owner.+0xa8 (lazy-init). High "
+     "priority (4=HIGHEST). Likely backs per-player AI / network "
+     "processing."),
+    ("0x005acc04", "_TConnectionWorkerThread_Create",
+     "Constructor for a network connection worker (class @ "
+     "PTR_FUN_005aa4b4). Created when owner.+0x58 == 1 (server-side). "
+     "Stored at owner.+0x6c. One per connection."),
+    ("0x005b2240", "_THeartbeatThread_Create",
+     "Constructor for a periodic timer/heartbeat thread. Configured by "
+     "FUN_005b2d80 with +0x6c = 1000 (poll interval ms), +0x70 = "
+     "callback. Used for server keep-alive / connection liveness."),
+    ("0x005acc64", "_TServerWorkerThread_Create",
+     "Constructor for a server worker thread base. Sets up a critical "
+     "section (+0x4c), priority HIGHEST. Has its own work queue. "
+     "FreeOnTerminate=1."),
+
     # === Delphi RTL System.Random (the classical 32-bit LCG) ===
     # IMPORTANT: this mutates DAT_008f2008 (System.RandSeed),
     # NOT DAT_009048d4 (which is the SetRandomKey/RandomExt 64-bit seed).
