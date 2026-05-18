@@ -78,16 +78,20 @@ def main():
     #   +0x10 — taghandle (execution context, set/cleared by ExecuteState)
     #   +0x18 — variables collection ptr (passed to Variable Get/Set funcs)
     # Size: at least 0x20; padded to 0x40 for safety.
-    from ghidra.program.model.data import PointerDataType
+    from ghidra.program.model.data import PointerDataType, CharDataType, ByteDataType, FloatDataType, BooleanDataType
     tsm = get_or_create_struct(dtm, "/Cossacks", "TStateMachine", 0x40)
     add_field(tsm, 0x08, PointerDataType(), "current_state")
     add_field(tsm, 0x10, IntegerDataType(), "taghandle")
     add_field(tsm, 0x18, PointerDataType(), "variables")
+    add_field(tsm, 0x20, PointerDataType(CharDataType()), "owner_name")
+    add_field(tsm, 0x24, IntegerDataType(), "current_state_index")
     print()
     print("Defined TStateMachine (size 0x40):")
-    print("  +0x08 ptr  current_state")
-    print("  +0x10 int  taghandle")
-    print("  +0x18 ptr  variables")
+    print("  +0x08 ptr   current_state")
+    print("  +0x10 int   taghandle")
+    print("  +0x18 ptr   variables")
+    print("  +0x20 PChar owner_name (for IndexOfState error logs)")
+    print("  +0x24 int   current_state_index (cached for lookup short-circuit)")
 
     # === TList: Delphi TList container ===
     tlist = get_or_create_struct(dtm, "/Cossacks", "TList", 0x10)
@@ -166,16 +170,73 @@ def main():
     #   +0x1c  byte   control_mode (index into locale string table)
     #   +0x24  ptr  → variables collection (TVarsCollection)
     tplayer = get_or_create_struct(dtm, "/Cossacks", "TPlayer", 0x100)
+    tsm_dt = dtm.getDataType("/Cossacks/TStateMachine")
     add_field(tplayer, 0x08, PointerDataType(), "race_info")
     add_field(tplayer, 0x0c, PointerDataType(CharDataType()), "name")
     add_field(tplayer, 0x1c, ByteDataType(), "control_mode")
-    add_field(tplayer, 0x24, PointerDataType(), "variables")
+    add_field(tplayer, 0x24, PointerDataType(tsm_dt) if tsm_dt else PointerDataType(), "state_machine")
+    add_field(tplayer, 0x7c, ByteDataType(), "static_flag")
     print()
     print("Defined TPlayer (size 0x100):")
-    print("  +0x08 ptr        race_info (+0x10 = race name)")
-    print("  +0x0c PChar      name")
-    print("  +0x1c byte       control_mode")
-    print("  +0x24 ptr        variables (TVarsCollection)")
+    print("  +0x08 ptr               race_info (+0x10 = race name)")
+    print("  +0x0c PChar             name")
+    print("  +0x1c byte              control_mode")
+    print("  +0x24 TStateMachine*    state_machine  (was: 'variables' — see RecordCustomBeginTagObject)")
+    print("  +0x7c byte              static_flag")
+
+    # === TGroup (squad): partial ===
+    # All fields confirmed from Group*ByHandle / GetGroup*ByHandle.
+    # Resolved via ResolveTaggedHandle (tagged-handle subsystem).
+    tgroup = get_or_create_struct(dtm, "/Cossacks", "TGroup", 0x180)
+    add_field(tgroup, 0x0c, PointerDataType(CharDataType()), "name")
+    add_field(tgroup, 0x18, PointerDataType(tsm_dt) if tsm_dt else PointerDataType(), "state_machine")
+    add_field(tgroup, 0x64, FloatDataType(), "position_x")
+    add_field(tgroup, 0x68, FloatDataType(), "position_y")
+    add_field(tgroup, 0x6c, FloatDataType(), "position_z")
+    add_field(tgroup, 0x9c, FloatDataType(), "angle")
+    add_field(tgroup, 0x164, IntegerDataType(), "flagman_handle")
+    print()
+    print("Defined TGroup (size 0x180):")
+    print("  +0x0c  PChar             name")
+    print("  +0x18  TStateMachine*    state_machine")
+    print("  +0x64  float             position_x")
+    print("  +0x68  float             position_y")
+    print("  +0x6c  float             position_z")
+    print("  +0x9c  float             angle")
+    print("  +0x164 int               flagman_handle")
+
+    # === TBehaviour: partial ===
+    # Resolved via _ResolveBehaviourHandle (FUN_006d87ec).
+    # Properties via virtual class methods (vtable[+0x54/+0x58]).
+    tbeh = get_or_create_struct(dtm, "/Cossacks", "TBehaviour", 0x40)
+    add_field(tbeh, 0x00, PointerDataType(), "class_ref")
+    add_field(tbeh, 0x08, PointerDataType(CharDataType()), "key")
+    print()
+    print("Defined TBehaviour (size 0x40):")
+    print("  +0x00  ptr    class_ref (vtbl: +0x54=GetIntProperty, +0x58=GetFloatProperty)")
+    print("  +0x08  PChar  key")
+
+    # === TAIRegion: partial ===
+    # Resolved via ValidateAIRegionHandle.
+    taireg = get_or_create_struct(dtm, "/Cossacks", "TAIRegion", 0x80)
+    add_field(taireg, 0x0c, PointerDataType(CharDataType()), "name")
+    add_field(taireg, 0x10, ByteDataType(), "enabled")
+    add_field(taireg, 0x14, FloatDataType(), "extends_minx")
+    add_field(taireg, 0x18, FloatDataType(), "extends_miny")
+    add_field(taireg, 0x1c, FloatDataType(), "extends_maxx")
+    add_field(taireg, 0x20, FloatDataType(), "extends_maxy")
+    add_field(taireg, 0x48, IntegerDataType(), "interval")
+    add_field(taireg, 0x6d, ByteDataType(), "scanmode")
+    print()
+    print("Defined TAIRegion (size 0x80):")
+    print("  +0x0c  PChar  name")
+    print("  +0x10  byte   enabled")
+    print("  +0x14  float  extends_minx")
+    print("  +0x18  float  extends_miny")
+    print("  +0x1c  float  extends_maxx")
+    print("  +0x20  float  extends_maxy")
+    print("  +0x48  int    interval")
+    print("  +0x6d  byte   scanmode")
 
     # === DMScriptRoot: partial struct ===
     # Top-fields confirmed across many findings:

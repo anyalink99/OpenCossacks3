@@ -314,10 +314,13 @@ NAMES = [
      "etc. when caller uses player-name form."),
     ("0x0078fff4", "_PlayersCollection_Count",
      "Returns total number of players. Body: 5 bytes — trivial accessor."),
-    ("0x0086409c", "_VarsCollection_GetInt",
-     "Look up integer value in a TVarsCollection by string key. "
-     "TPlayer.+0x24 holds player-vars; TGameObject likely similar. "
-     "Used in Get*IntValueByHandle DWS funcs."),
+    ("0x0086409c", "_StateMachine_GetVariableInt",
+     "Read int variable from a StateMachine's vars-collection (sm.+0x18). "
+     "Takes (sm: TStateMachine*, key: PChar). Earlier name "
+     "_VarsCollection_GetInt was misleading: param is a SM, not the "
+     "vars-collection directly. Evidence: GetPlayerIntValueByHandle "
+     "passes player.+0x24 (which is TStateMachine* per "
+     "RecordCustomBeginTagObject Player branch) to this fn."),
     ("0x00705d90", "IsCurrentExecutionTargetPlayer",
      "Bool guard: true if GetCurrentExecutionTarget(root) is a "
      "TPlayer (uses _System_IsClass). Mirror of "
@@ -339,6 +342,27 @@ NAMES = [
     ("0x008484d0", "_System_UnpackInt64",
      "Delphi RTL helper for unpacking an Int64 in EDX:EAX into two 32-bit "
      "halves stored via var-pointer arguments."),
+
+    # === Phase 9: Group / Behaviour / AIRegion accessors (from getter analysis) ===
+    ("0x006d87ec", "_ResolveBehaviourHandle",
+     "Resolve a behaviour handle to its TBehaviour pointer (or 0). "
+     "All Get/SetBehaviour* DWS functions call this first. Same pattern "
+     "as ValidateGameObjectHandle but for TBehaviour."),
+    ("0x007b1f4c", "_Group_GetCount",
+     "Count of GameObjects in a TGroup. Used by "
+     "GetGroupCountGameObjectsByHandle."),
+    ("0x007bfc9c", "_Group_GetRadius",
+     "Compute TGroup's bounding radius (likely max distance from "
+     "center to any member). Used by GroupGetRadiusByHandle."),
+    ("0x004cc5c8", "_Behaviour_GetBaseObject",
+     "Return the TGameObject that owns this behaviour. Used by "
+     "GetBehaviourBaseObject."),
+    ("0x004c45e8", "_Behaviour_GetIndex",
+     "Return the behaviour's index in its parent's behaviour-list. "
+     "Used by GetBehaviourIndex."),
+    ("0x00863b54", "_StateMachine_GetStateCount",
+     "Return total state count in a TStateMachine. Used by "
+     "_StateMachine_GetStateByName as the loop bound."),
 
     # === Delphi RTL System.Random (the classical 32-bit LCG) ===
     # IMPORTANT: this mutates DAT_008f2008 (System.RandSeed),

@@ -98,12 +98,19 @@ Per-entity FSM объект. Резолвится через `ValidateStateMachi
 |---:|---|---|---|
 | `+0x08` | `void*` | `current_state` | Указатель на state record. Имя state'а — это `current_state.+0x08` (PChar) |
 | `+0x10` | `int` | `taghandle` | Текущий контекст исполнения (handle вызывающего) |
-| `+0x18` | `void*` | `variables` | Указатель на коллекцию переменных |
-| `+0x24` | `int` | `current_state_index` | Используется для short-circuit в state-by-name lookup |
+| `+0x18` | `void*` | `variables` | Указатель на коллекцию переменных (TVarsCollection) |
+| `+0x20` | `PChar` | `owner_name` | Видно в `_StateMachine_GetStateByName` error-log: `TXStateMachine.IndexOfState(%s)` — `%s` это owner_name |
+| `+0x24` | `int` | `current_state_index` | Используется для short-circuit в state-by-name lookup; reset to `-1` перед линейным поиском |
 
 State record (которое лежит по `current_state`):
 - `+0x08` — name (PChar)
 - `+0x10` — обработчик/код
+
+**Поведение `_StateMachine_GetStateByName`** (FUN_00863c3c):
+1. Берёт state по cached index (sm.+0x24).
+2. Сравнивает его name с искомым — если match, возвращает сразу.
+3. Иначе обнуляет cache, линейно идёт по всем state'ам, обновляет cache при match.
+4. Если не нашёл — пишет error в лог `error (owner_name): TXStateMachine.IndexOfState(state_name)`.
 
 Размер struct'а — минимум 0x28; типизирован как 0x40 в Ghidra `/Cossacks/TStateMachine`.
 
@@ -166,7 +173,161 @@ State record (которое лежит по `current_state`):
 - `+0x118` — current **write** stream pointer
 - `+0x128` — current **read** stream pointer
 
-## 9. План работы со struct'ами
+## 8a. `TPlayer` — partial **с поправкой**
+
+Резолвится через `ValidatePlayerHandle(root, plhandle)`.
+
+| Offset | Тип | Имя | Источник |
+|---:|---|---|---|
+| `+0x08` | `void*` | `race_info` | `(+0x10)` от него — race name PChar (видно в `GetPlayerRaceNameByHandle`) |
+| `+0x0c` | `PChar` | `name` | `GetCurrentPlayerName`, `GetPlayerNameByHandle` |
+| `+0x1c` | byte | `control_mode` | `GetPlayerControlMode` (индекс в локаль) |
+| `+0x24` | `TStateMachine*` | `state_machine` | См. ниже |
+| `+0x7c` | byte | `static_flag` | `GetPlayerStatic` (вернуть `*(player+0x7c)`) |
+
+**Поправка по `+0x24`.** Раньше эта позиция была помечена как
+`variables` (TVarsCollection). На самом деле `+0x24` — это полный
+`TStateMachine*`. Доказательство — `RecordCustomBeginTagObject` Player
+ветка:
+
+```c
+uVar4 = *(uint *)(player_ptr + 0x24);
+uVar3 = _StateMachine_GetStateByName(uVar4, state_name);
+_RecordManager_BeginTagWrite(record_mgr, uVar4, uVar3);
+```
+
+Передаётся как первый параметр в `_StateMachine_GetStateByName` —
+функцию, которая трогает SM-specific поля (`+0x20` owner_name, `+0x24`
+current_state_index).
+
+Что насчёт `GetPlayerIntValueByHandle`, который тоже идёт через
+`(player+0x24)` в `FUN_0086409c` (предыдущая интерпретация —
+`_VarsCollection_GetInt`)? Это **тот же** SM, и `FUN_0086409c` — это
+`_StateMachine_GetVariableInt(sm, key)`: внутри она дёргает
+`sm.+0x18.variables[key]`. Старое имя `_VarsCollection_GetInt`
+вводящее в заблуждение, потому что параметр — не TVarsCollection, а
+именно TStateMachine. Переименование запланировано на следующий
+проход (см. `cleanup_log.md`).
+
+Размер: минимум 0x80; типизирован как 0x100 в `/Cossacks/TPlayer`.
+
+## 9. `TGroup` (squad) — partial
+
+Резолвится через `ResolveTaggedHandle(root, grhandle)` — это
+tagged-handle подсистема. Все `Get*Group*ByHandle` идут через эту
+цепочку.
+
+| Offset | Тип | Имя | Источник |
+|---:|---|---|---|
+| `+0x0c` | `PChar` | `name` | `GetGroupNameByHandle` |
+| `+0x18` | `TStateMachine*` | `state_machine` | `GetGroupCurrentStateByHandle` (передаёт в `_StateMachine_GetStateByName`) |
+| `+0x64` | float | `position_x` | `GroupGetPositionXByHandle` |
+| `+0x68` | float | `position_y` | `GroupGetPositionYByHandle` |
+| `+0x6c` | float | `position_z` | `GroupGetPositionZByHandle` |
+| `+0x9c` | float | `angle` | `GroupGetAngleByHandle` |
+| `+0x164` | int | `flagman_handle` | `GetGroupFlagmanHandleByHandle` (handle лидера отряда) |
+
+Размер: минимум 0x168. **`+0x18` — это `TStateMachine*`**, не «variables
+collection», как у `TGameObject.+0xc8.+0x28`. То есть отряд хранит SM
+прямо как поле, без обёртки sync_wrapper. Это согласуется с
+`RecordCustomBeginTagObject` (ветка Tagged → берёт `iVar2 + 0x18`,
+передаёт в `_StateMachine_GetStateByName`).
+
+`GroupGetRadiusByHandle` вызывает `FUN_007bfc9c` (computed property —
+видимо `sqrt(maxX-minX² + maxY-minY²) / 2` или подобное; не
+field-чтение, поэтому не таблица).
+
+## 10. `TBehaviour` — partial
+
+Резолвится через `FUN_006d87ec` (kandidate name: `_ResolveBehaviourHandle`).
+Все `Get/SetBehaviour*` идут через неё.
+
+| Offset | Тип | Имя | Источник |
+|---:|---|---|---|
+| `+0x00` | `void*` | `class_ref` | `(**(vtable + 0x54))(self, name)` в `GetBehaviourIntProperty`; первое поле — vtable |
+| `+0x08` | `PChar` | `key` | `GetBehaviourKey` |
+
+**Vtable методы (видимые в Get*Property):**
+- `vtable[+0x54]` — `GetIntProperty(self, name: PChar): Integer`
+- `vtable[+0x58]` — `GetFloatProperty(self, name: PChar): Float`
+
+`GetBehaviourClassName` идёт через цепочку
+`(behaviour_ptr).*0(class_ptr) → FUN_004044c4(class_ptr, buf256) →
+buf256` — то есть class name получается через виртуальный геттер на
+class-ref, а не прямое поле. Это означает, что behaviour-классы
+полиморфны (как и должно быть для component-системы).
+
+`GetBehaviourIndex` (`FUN_004c45e8`) и `GetBehaviourBaseObject`
+(`FUN_004cc5c8`) — поля behaviour-объекта; точные offsets ещё не
+извлечены, требуют отдельной декомпиляции.
+
+## 11. `TAIRegion` — partial
+
+Резолвится через `ValidateAIRegionHandle(root, reghnd)` — тот же
+type-check pattern, что у GameObject/StateMachine/Player.
+
+| Offset | Тип | Имя | Источник |
+|---:|---|---|---|
+| `+0x0c` | `PChar` | `name` | `GetAIRegionNameByHandle` |
+| `+0x10` | byte | `enabled` | `GetAIRegionEnabledByHandle` |
+| `+0x14` | float | `extends_minx` | `GetAIRegionExtendsByHandle` |
+| `+0x18` | float | `extends_miny` | `GetAIRegionExtendsByHandle` |
+| `+0x1c` | float | `extends_maxx` | `GetAIRegionExtendsByHandle` |
+| `+0x20` | float | `extends_maxy` | `GetAIRegionExtendsByHandle` |
+| `+0x48` | int | `interval` | `GetAIRegionIntervalByHandle` (g-frames между сканами) |
+| `+0x6d` | byte | `scanmode` | `GetAIRegionScanModeByHandle` |
+
+Размер: минимум 0x70.
+
+Класс-tag `DAT_006af004` (виден в `ValidateAIRegionHandle`). ~30
+callers из `AIRegion*ByHandle`.
+
+## 12. `MapRequest` — sub-struct at `DMScriptRoot.+0x4c+0xea..+0x150`
+
+Это не отдельный объект, а **диапазон полей внутри главного
+суб-менеджера** (`*(DMScriptRoot + 0x4c)`). Используется как
+inbox-описание следующей карты, которую нужно сгенерировать или
+загрузить. Заполняется `SetMapNeeded` / `GenerateMapNeeded` /
+`LoadMapNeeded`, считывается `GetMapNeeded`. Главный потребитель —
+скрытая функция `_DoGenerate` (ещё не декомпилирована), которую
+engine main-loop вызывает, увидев `+0xf1 == 1`.
+
+| Offset | Тип | Имя | Заметки |
+|---:|---|---|---|
+| `+0xea` | byte | `load_needed` | Выставляется в 1 `LoadMapNeeded` |
+| `+0xec` | `PChar` | `load_filename` | Что грузить |
+| `+0xf1` | byte | `generate_needed` | Выставляется в 1 при `GenerateMapNeeded`; флаг «движок, забери задание» |
+| `+0xf4` | `PChar` | `filename` | Output (save) или input map filename |
+| `+0xf8` | `PChar` | `zonename` | Zone preset (например `'eu'`) |
+| `+0xfc` | `PChar` | `presetname` | Map preset (`'land'`, `'highlands'`) |
+| `+0x100` | int | `width` | Tiles |
+| `+0x104` | int | `height` | Tiles |
+| `+0x108` | int | `c` | Скорее всего player-count или center-count |
+| `+0x110` | int | `seed_lo` | 64-bit seed (low) — packed из `k0, k1` |
+| `+0x114` | int | `seed_hi` | High half |
+| `+0x118` | int | `setind` | Set index (Ext / SetMapNeeded variants) |
+| `+0x11c` | int | `seasind` | Season |
+| `+0x120` | int | `watind` | Water |
+| `+0x124` | `PChar` | `mapinffile` | |
+| `+0x128` | `PChar` | `trigfile` | Trigger script |
+| `+0x12c` | `PChar` | `sndvolfile` | Sound volumes |
+| `+0x130` | `PChar` | `ambsndfile` | Ambient sound |
+| `+0x134` | `PChar` | `inimachfile` | Initial machine script |
+| `+0x138` | `PChar` | `inimachstate` | Initial state |
+| `+0x13c` | `PChar` | `guifile` | |
+| `+0x140` | `PChar` | `guistate` | |
+| `+0x144` | `PChar` | `lightname` | Lighting preset |
+| `+0x148` | `PChar` | `casttype` | Castin (mode) — пишет только Ext-вариант, обычный clear'ит |
+| `+0x14c` | byte | `border` | Border flag |
+| `+0x150` | `PChar` | `poststate` | State to switch to after load |
+
+**Важно для desync:** все 19+ строковых полей и 7 числовых полей
+**целиком определяют** содержимое сгенерированной карты. Если хост
+и клиент видят одинаковые значения здесь — карты идентичны (при
+условии, что `_DoGenerate` сам не дёргает несинхронные RNG; см.
+[rng_implementation.md §7](rng_implementation.md)).
+
+## 13. План работы со struct'ами
 
 Структуры типизируются **по запросу**: когда мы расследуем конкретную
 подсистему и в её декомпиляциях много `*(int *)(... + 0xXX)` — определяем
