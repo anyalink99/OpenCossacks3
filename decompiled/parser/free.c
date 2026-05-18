@@ -16,7 +16,7 @@
 // =============================================================== //
 
 // --- ParserFree  @006e9cd0  body=58  c=0/3 ---
-//   callees: FUN_00404574, FUN_008959f8, GetDMScriptRoot
+//   callees: FUN_008959f8, GetDMScriptRoot, _TObject_Free
 
 
 /* DWS-native: procedure ParserFree(const aparser: String) */
@@ -24,18 +24,18 @@
 void __stdcall ParserFree(char *aparser)
 
 {
-  int iVar1;
-  int iVar2;
+  undefined *puVar1;
+  undefined *puVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_008959f8(*(undefined4 *)(iVar1 + 0x70),aparser);
-  if (iVar1 != 0) {
-    iVar2 = GetDMScriptRoot();
-    if (iVar1 == *(int *)(iVar2 + 0x74)) {
-      iVar2 = GetDMScriptRoot();
-      *(undefined4 *)(iVar2 + 0x74) = 0;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = (undefined *)FUN_008959f8(*(undefined4 *)(puVar1 + 0x70),aparser);
+  if (puVar1 != (undefined *)0x0) {
+    puVar2 = GetDMScriptRoot();
+    if (puVar1 == *(undefined **)(puVar2 + 0x74)) {
+      puVar2 = GetDMScriptRoot();
+      *(undefined4 *)(puVar2 + 0x74) = 0;
     }
-    FUN_00404574(iVar1);
+    _TObject_Free(puVar1);
   }
   return;
 }
@@ -50,18 +50,18 @@ void __stdcall ParserFree(char *aparser)
 void __stdcall ParserFreeAll(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_00895878(*(undefined4 *)(iVar1 + 0x70));
-  iVar1 = GetDMScriptRoot();
-  *(undefined4 *)(iVar1 + 0x74) = 0;
+  puVar1 = GetDMScriptRoot();
+  FUN_00895878(*(undefined4 *)(puVar1 + 0x70));
+  puVar1 = GetDMScriptRoot();
+  *(undefined4 *)(puVar1 + 0x74) = 0;
   return;
 }
 
 
 // --- ParserFreeByHandle  @006e9d0c  body=61  c=0/3 ---
-//   callees: FUN_00404574, FUN_0070643c, GetDMScriptRoot
+//   callees: FUN_0070643c, GetDMScriptRoot, _TObject_Free
 
 
 /* DWS-native: procedure ParserFreeByHandle(const aparser: Integer) */
@@ -69,18 +69,18 @@ void __stdcall ParserFreeAll(void)
 void __stdcall ParserFreeByHandle(int aparser)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070643c(uVar1,aparser);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0070643c(puVar1,aparser);
   if (iVar2 != 0) {
-    iVar2 = GetDMScriptRoot();
-    if (*(int *)(iVar2 + 0x74) == aparser) {
-      iVar2 = GetDMScriptRoot();
-      *(undefined4 *)(iVar2 + 0x74) = 0;
+    puVar1 = GetDMScriptRoot();
+    if (*(int *)(puVar1 + 0x74) == aparser) {
+      puVar1 = GetDMScriptRoot();
+      *(undefined4 *)(puVar1 + 0x74) = 0;
     }
-    FUN_00404574(aparser);
+    _TObject_Free((undefined *)aparser);
   }
   return;
 }
@@ -95,10 +95,10 @@ void __stdcall ParserFreeByHandle(int aparser)
 void __stdcall ParserFreeCurrentStateMachine(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_00866140(*(undefined4 *)(*(int *)(iVar1 + 0x50) + 0x18));
+  puVar1 = GetDMScriptRoot();
+  FUN_00866140(*(undefined4 *)(*(int *)(puVar1 + 0x50) + 0x18));
   return;
 }
 
@@ -112,14 +112,14 @@ void __stdcall ParserFreeCurrentStateMachine(void)
 void __stdcall ParserFreeGameObject(int gohandle)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if (iVar2 != 0) {
-    iVar2 = FUN_007c32ec(iVar2);
-    FUN_00866140(*(undefined4 *)(iVar2 + 0x18));
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar1 != 0) {
+    iVar1 = FUN_007c32ec(iVar1);
+    FUN_00866140(*(undefined4 *)(iVar1 + 0x18));
   }
   return;
 }
@@ -134,11 +134,11 @@ void __stdcall ParserFreeGameObject(int gohandle)
 void __stdcall ParserFreeGroup(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     FUN_00866140(*(undefined4 *)(*(int *)(iVar2 + 0x18) + 0x18));
   }
@@ -155,11 +155,11 @@ void __stdcall ParserFreeGroup(int grhandle)
 void __stdcall ParserFreePlayer(int plhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
   if (iVar2 != 0) {
     FUN_00866140(*(undefined4 *)(*(int *)(iVar2 + 0x24) + 0x18));
   }

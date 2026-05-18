@@ -31,10 +31,11 @@ bool __stdcall GetPFXAnimatedSpriteFXManagerExisted(char *managername)
 
 {
   undefined1 uVar1;
-  int iVar2;
+  undefined *puVar2;
   
-  iVar2 = GetDMScriptRoot();
-  uVar1 = FUN_00760984(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x50) + 0x88),managername);
+  puVar2 = GetDMScriptRoot();
+  uVar1 = FUN_00760984(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
+  ;
   return (bool)uVar1;
 }
 
@@ -49,10 +50,11 @@ bool __stdcall GetPFXAtmosphereFXManagerExisted(char *managername)
 
 {
   undefined1 uVar1;
-  int iVar2;
+  undefined *puVar2;
   
-  iVar2 = GetDMScriptRoot();
-  uVar1 = FUN_00760944(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x50) + 0x88),managername);
+  puVar2 = GetDMScriptRoot();
+  uVar1 = FUN_00760944(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
+  ;
   return (bool)uVar1;
 }
 
@@ -67,10 +69,11 @@ bool __stdcall GetPFXFountainFXManagerExisted(char *managername)
 
 {
   undefined1 uVar1;
-  int iVar2;
+  undefined *puVar2;
   
-  iVar2 = GetDMScriptRoot();
-  uVar1 = FUN_00760904(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x50) + 0x88),managername);
+  puVar2 = GetDMScriptRoot();
+  uVar1 = FUN_00760904(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
+  ;
   return (bool)uVar1;
 }
 
@@ -84,11 +87,13 @@ bool __stdcall GetPFXFountainFXManagerExisted(char *managername)
 bool __stdcall GetPFXManagerExisted(char *managername)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x50) + 0x88),managername);
-  return iVar1 != 0;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x88),managername)
+  ;
+  return iVar2 != 0;
 }
 
 
@@ -101,23 +106,22 @@ bool __stdcall GetPFXManagerExisted(char *managername)
 char * __stdcall GetPFXManagerType(char *managername)
 
 {
-  int iVar1;
-  uint uVar2;
-  char *pcVar3;
+  undefined *puVar1;
+  int iVar2;
+  uint uVar3;
   undefined4 in_stack_00000008;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x50) + 0x88),
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x88),
                        in_stack_00000008);
-  if (iVar1 == 0) {
-    pcVar3 = (char *)_System_LStrClr(managername);
+  if (iVar2 == 0) {
+    managername = _System_LStrClr((char **)managername);
   }
   else {
-    uVar2 = FUN_0075f3c0(iVar1);
-    pcVar3 = (char *)_System_LStrAsg(managername,
-                                     *(undefined4 *)(PTR_PTR_008fbdf4 + (uVar2 & 0x7f) * 4));
+    uVar3 = FUN_0075f3c0(iVar2);
+    _System_LStrAsg((char **)managername,*(char **)(PTR_PTR_008fbdf4 + (uVar3 & 0x7f) * 4));
   }
-  return pcVar3;
+  return managername;
 }
 
 
@@ -131,10 +135,11 @@ bool __stdcall GetPFXSpriteFXManagerExisted(char *managername)
 
 {
   undefined1 uVar1;
-  int iVar2;
+  undefined *puVar2;
   
-  iVar2 = GetDMScriptRoot();
-  uVar1 = FUN_00760964(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x50) + 0x88),managername);
+  puVar2 = GetDMScriptRoot();
+  uVar1 = FUN_00760964(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
+  ;
   return (bool)uVar1;
 }
 
@@ -149,10 +154,11 @@ bool __stdcall GetPFXThorFXManagerExisted(char *managername)
 
 {
   undefined1 uVar1;
-  int iVar2;
+  undefined *puVar2;
   
-  iVar2 = GetDMScriptRoot();
-  uVar1 = FUN_007608e4(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x50) + 0x88),managername);
+  puVar2 = GetDMScriptRoot();
+  uVar1 = FUN_007608e4(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
+  ;
   return (bool)uVar1;
 }
 
@@ -167,12 +173,14 @@ int __stdcall GetPFXThorFXManagerMaxPoints(char *managername)
 
 {
   char cVar1;
-  int iVar2;
+  undefined *puVar2;
+  int iVar3;
   
-  iVar2 = GetDMScriptRoot();
-  iVar2 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x50) + 0x88),managername);
-  if ((iVar2 != 0) && (cVar1 = FUN_0075f3c0(iVar2), cVar1 == '\x04')) {
-    return *(int *)(*(int *)(iVar2 + 0x10) + 0x3c);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
+  ;
+  if ((iVar3 != 0) && (cVar1 = FUN_0075f3c0(iVar3), cVar1 == '\x04')) {
+    return *(int *)(*(int *)(iVar3 + 0x10) + 0x3c);
   }
   return 0;
 }
@@ -188,10 +196,11 @@ bool __stdcall GetPFXTracerFXManagerExisted(char *managername)
 
 {
   undefined1 uVar1;
-  int iVar2;
+  undefined *puVar2;
   
-  iVar2 = GetDMScriptRoot();
-  uVar1 = FUN_007608c4(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x50) + 0x88),managername);
+  puVar2 = GetDMScriptRoot();
+  uVar1 = FUN_007608c4(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
+  ;
   return (bool)uVar1;
 }
 
@@ -206,10 +215,11 @@ bool __stdcall GetPFXTrailFXManagerExisted(char *managername)
 
 {
   undefined1 uVar1;
-  int iVar2;
+  undefined *puVar2;
   
-  iVar2 = GetDMScriptRoot();
-  uVar1 = FUN_00760924(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x50) + 0x88),managername);
+  puVar2 = GetDMScriptRoot();
+  uVar1 = FUN_00760924(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
+  ;
   return (bool)uVar1;
 }
 
@@ -224,14 +234,16 @@ bool __stdcall GetPFXTrailFXManagerExisted(char *managername)
 void __stdcall LoadPFXManagerFromParser(char *managername,int parser)
 
 {
-  int iVar1;
+  undefined *puVar1;
   int iVar2;
+  int iVar3;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x50) + 0x88),managername);
-  iVar2 = FUN_006d88c4(parser);
-  if ((iVar1 != 0) && (iVar2 != 0)) {
-    FUN_0075fee0(iVar1,iVar2);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x88),managername)
+  ;
+  iVar3 = FUN_006d88c4(parser);
+  if ((iVar2 != 0) && (iVar3 != 0)) {
+    FUN_0075fee0(iVar2,iVar3);
   }
   return;
 }
@@ -246,14 +258,16 @@ void __stdcall LoadPFXManagerFromParser(char *managername,int parser)
 void __stdcall SavePFXManagerToParser(char *managername,int parser)
 
 {
-  int iVar1;
+  undefined *puVar1;
   int iVar2;
+  int iVar3;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x50) + 0x88),managername);
-  iVar2 = FUN_006d88c4(parser);
-  if ((iVar1 != 0) && (iVar2 != 0)) {
-    FUN_00760124(iVar1,iVar2);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x88),managername)
+  ;
+  iVar3 = FUN_006d88c4(parser);
+  if ((iVar2 != 0) && (iVar3 != 0)) {
+    FUN_00760124(iVar2,iVar3);
   }
   return;
 }
@@ -268,14 +282,16 @@ void __stdcall SavePFXManagerToParser(char *managername,int parser)
 void __stdcall SetPFXManagerType(char *managername,char *pfxtype)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
+  int iVar2;
+  undefined4 uVar3;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x50) + 0x88),managername);
-  if (iVar1 != 0) {
-    uVar2 = FUN_00895358(PTR_PTR_008fbdf4,9,pfxtype,0);
-    FUN_0075f490(iVar1,uVar2);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x88),managername)
+  ;
+  if (iVar2 != 0) {
+    uVar3 = FUN_00895358(PTR_PTR_008fbdf4,9,pfxtype,0);
+    FUN_0075f490(iVar2,uVar3);
   }
   return;
 }
@@ -292,14 +308,16 @@ void __stdcall SetPFXThorFXManagerMaxPoints(char *managername,int val)
 
 {
   char cVar1;
-  int iVar2;
+  undefined *puVar2;
+  int iVar3;
   
-  iVar2 = GetDMScriptRoot();
-  iVar2 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x50) + 0x88),managername);
-  if (iVar2 != 0) {
-    cVar1 = FUN_0075f3c0(iVar2);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
+  ;
+  if (iVar3 != 0) {
+    cVar1 = FUN_0075f3c0(iVar3);
     if (cVar1 == '\x04') {
-      FUN_0087e6a4(*(undefined4 *)(iVar2 + 0x10),val);
+      FUN_0087e6a4(*(undefined4 *)(iVar3 + 0x10),val);
     }
   }
   return;

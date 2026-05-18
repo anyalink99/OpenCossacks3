@@ -25,8 +25,7 @@
 bool __stdcall SteamwrapSetAchievement(char *name)
 
 {
-  undefined1 *puVar1;
-  undefined1 uVar2;
+  char *pcVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_14;
   undefined1 *puStack_10;
@@ -37,18 +36,16 @@ bool __stdcall SteamwrapSetAchievement(char *name)
   puStack_10 = &LAB_006f9b3b;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
-  puStack_c = &stack0xfffffffc;
   if (*(int *)PTR_DAT_008fc25c != 0) {
     puStack_c = &stack0xfffffffc;
     thunk_FUN_004058cc(&name);
     (**(code **)PTR_DAT_008fc25c)();
   }
-  puVar1 = puStack_c;
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006f9b42;
   puStack_10 = (undefined1 *)0x6f9b3a;
-  uVar2 = _System_LStrClr(&name,uStack_14,puVar1);
-  return (bool)uVar2;
+  pcVar1 = _System_LStrClr(&name);
+  return SUB41(pcVar1,0);
 }
 
 
@@ -154,8 +151,7 @@ void __stdcall SteamwrapSetProgressCallbacks(char *val)
 bool __stdcall SteamwrapSetStatFloat(char *name,float data)
 
 {
-  undefined1 *puVar1;
-  undefined1 uVar2;
+  char *pcVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_14;
   undefined1 *puStack_10;
@@ -166,18 +162,16 @@ bool __stdcall SteamwrapSetStatFloat(char *name,float data)
   puStack_10 = &LAB_006f9a01;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
-  puStack_c = &stack0xfffffffc;
   if (*(int *)PTR_DAT_008fbf70 != 0) {
     puStack_c = &stack0xfffffffc;
     thunk_FUN_004058cc(&name);
     (**(code **)PTR_DAT_008fbf70)();
   }
-  puVar1 = puStack_c;
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006f9a08;
   puStack_10 = (undefined1 *)0x6f9a00;
-  uVar2 = _System_LStrClr(&name,uStack_14,puVar1);
-  return (bool)uVar2;
+  pcVar1 = _System_LStrClr(&name);
+  return SUB41(pcVar1,0);
 }
 
 
@@ -190,8 +184,7 @@ bool __stdcall SteamwrapSetStatFloat(char *name,float data)
 bool __stdcall SteamwrapSetStatInt32(char *name,int data)
 
 {
-  undefined1 *puVar1;
-  undefined1 uVar2;
+  char *pcVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_14;
   undefined1 *puStack_10;
@@ -202,18 +195,16 @@ bool __stdcall SteamwrapSetStatInt32(char *name,int data)
   puStack_10 = &LAB_006f9999;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
-  puStack_c = &stack0xfffffffc;
   if (*(int *)PTR_DAT_008fcbb0 != 0) {
     puStack_c = &stack0xfffffffc;
     thunk_FUN_004058cc(&name);
     (**(code **)PTR_DAT_008fcbb0)();
   }
-  puVar1 = puStack_c;
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006f99a0;
   puStack_10 = (undefined1 *)0x6f9998;
-  uVar2 = _System_LStrClr(&name,uStack_14,puVar1);
-  return (bool)uVar2;
+  pcVar1 = _System_LStrClr(&name);
+  return SUB41(pcVar1,0);
 }
 
 

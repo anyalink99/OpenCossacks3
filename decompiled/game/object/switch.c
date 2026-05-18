@@ -39,34 +39,35 @@ GameObjectSwitchToAnimationCyclesBlendByHandle
   int iVar1;
   undefined4 uVar2;
   undefined4 uVar3;
-  undefined4 uVar4;
-  int iVar5;
+  undefined *root;
+  int iVar4;
+  undefined4 uVar5;
   undefined4 uVar6;
   
-  uVar4 = GetDMScriptRoot();
-  iVar5 = ValidateGameObjectHandle(uVar4,gohnd);
-  if (iVar5 != 0) {
+  root = GetDMScriptRoot();
+  iVar4 = ValidateGameObjectHandle(root,gohnd);
+  if (iVar4 != 0) {
     if (randomcycles) {
-      uVar4 = 2;
-    }
-    else {
-      uVar4 = 1;
-    }
-    if (randomframe) {
       uVar6 = 2;
     }
     else {
       uVar6 = 1;
     }
-    iVar1 = *(int *)(iVar5 + 0xa4);
+    if (randomframe) {
+      uVar5 = 2;
+    }
+    else {
+      uVar5 = 1;
+    }
+    iVar1 = *(int *)(iVar4 + 0xa4);
     uVar2 = *(undefined4 *)(iVar1 + 0xc4);
     uVar3 = *(undefined4 *)(iVar1 + 0xc0);
     *(int *)(iVar1 + 0xc4) = minframeblend;
     *(int *)(iVar1 + 0xc0) = maxframeblend;
-    FUN_0086fb08(*(undefined4 *)(iVar5 + 0xd4),name,uVar4,uVar6);
-    iVar5 = *(int *)(iVar5 + 0xa4);
-    *(undefined4 *)(iVar5 + 0xc4) = uVar2;
-    *(undefined4 *)(iVar5 + 0xc0) = uVar3;
+    FUN_0086fb08(*(undefined4 *)(iVar4 + 0xd4),name,uVar6,uVar5);
+    iVar4 = *(int *)(iVar4 + 0xa4);
+    *(undefined4 *)(iVar4 + 0xc4) = uVar2;
+    *(undefined4 *)(iVar4 + 0xc0) = uVar3;
   }
   return;
 }
@@ -87,20 +88,21 @@ GameObjectSwitchToAnimationCyclesBlendDefaultByHandle
   int iVar1;
   undefined4 uVar2;
   undefined4 uVar3;
+  undefined *root;
   int iVar4;
   
-  uVar3 = GetDMScriptRoot();
-  iVar4 = ValidateGameObjectHandle(uVar3,gohnd);
+  root = GetDMScriptRoot();
+  iVar4 = ValidateGameObjectHandle(root,gohnd);
   if (iVar4 != 0) {
     iVar1 = *(int *)(iVar4 + 0xa4);
-    uVar3 = *(undefined4 *)(iVar1 + 0xc4);
-    uVar2 = *(undefined4 *)(iVar1 + 0xc0);
+    uVar2 = *(undefined4 *)(iVar1 + 0xc4);
+    uVar3 = *(undefined4 *)(iVar1 + 0xc0);
     *(int *)(iVar1 + 0xc4) = minframeblend;
     *(int *)(iVar1 + 0xc0) = maxframeblend;
     FUN_0086fb08(*(undefined4 *)(iVar4 + 0xd4),name,0,0);
     iVar4 = *(int *)(iVar4 + 0xa4);
-    *(undefined4 *)(iVar4 + 0xc4) = uVar3;
-    *(undefined4 *)(iVar4 + 0xc0) = uVar2;
+    *(undefined4 *)(iVar4 + 0xc4) = uVar2;
+    *(undefined4 *)(iVar4 + 0xc0) = uVar3;
   }
   return;
 }
@@ -118,26 +120,27 @@ GameObjectSwitchToAnimationCyclesByHandle
           (int gohandle,char *name,bool randomcycles,bool randomframe)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
+  undefined4 uVar2;
   undefined4 uVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if (iVar2 != 0) {
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar1 != 0) {
     if (randomcycles) {
-      uVar1 = 2;
-    }
-    else {
-      uVar1 = 1;
-    }
-    if (randomframe) {
       uVar3 = 2;
     }
     else {
       uVar3 = 1;
     }
-    FUN_0086fb08(*(undefined4 *)(iVar2 + 0xd4),name,uVar1,uVar3);
+    if (randomframe) {
+      uVar2 = 2;
+    }
+    else {
+      uVar2 = 1;
+    }
+    FUN_0086fb08(*(undefined4 *)(iVar1 + 0xd4),name,uVar3,uVar2);
   }
   return;
 }
@@ -153,13 +156,13 @@ GameObjectSwitchToAnimationCyclesByHandle
 void __stdcall GameObjectSwitchToAnimationCyclesDefaultByHandle(int gohandle,char *name)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if (iVar2 != 0) {
-    FUN_0086fb08(*(undefined4 *)(iVar2 + 0xd4),name,0,0);
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar1 != 0) {
+    FUN_0086fb08(*(undefined4 *)(iVar1 + 0xd4),name,0,0);
   }
   return;
 }
@@ -182,34 +185,35 @@ GameObjectSwitchToFBAnimationCyclesBlendByHandle
   int iVar1;
   undefined4 uVar2;
   undefined4 uVar3;
-  undefined4 uVar4;
-  int iVar5;
+  undefined *root;
+  int iVar4;
+  undefined4 uVar5;
   undefined4 uVar6;
   
-  uVar4 = GetDMScriptRoot();
-  iVar5 = ValidateGameObjectHandle(uVar4,gohnd);
-  if (iVar5 != 0) {
+  root = GetDMScriptRoot();
+  iVar4 = ValidateGameObjectHandle(root,gohnd);
+  if (iVar4 != 0) {
     if (randomcycles) {
-      uVar4 = 2;
-    }
-    else {
-      uVar4 = 1;
-    }
-    if (randomframe) {
       uVar6 = 2;
     }
     else {
       uVar6 = 1;
     }
-    iVar1 = *(int *)(iVar5 + 0xa4);
+    if (randomframe) {
+      uVar5 = 2;
+    }
+    else {
+      uVar5 = 1;
+    }
+    iVar1 = *(int *)(iVar4 + 0xa4);
     uVar2 = *(undefined4 *)(iVar1 + 0xc4);
     uVar3 = *(undefined4 *)(iVar1 + 0xc0);
     *(int *)(iVar1 + 0xc4) = minframeblend;
     *(int *)(iVar1 + 0xc0) = maxframeblend;
-    FUN_0086f770(*(undefined4 *)(iVar5 + 0xd4),name,uVar4,uVar6);
-    iVar5 = *(int *)(iVar5 + 0xa4);
-    *(undefined4 *)(iVar5 + 0xc4) = uVar2;
-    *(undefined4 *)(iVar5 + 0xc0) = uVar3;
+    FUN_0086f770(*(undefined4 *)(iVar4 + 0xd4),name,uVar6,uVar5);
+    iVar4 = *(int *)(iVar4 + 0xa4);
+    *(undefined4 *)(iVar4 + 0xc4) = uVar2;
+    *(undefined4 *)(iVar4 + 0xc0) = uVar3;
   }
   return;
 }
@@ -230,20 +234,21 @@ GameObjectSwitchToFBAnimationCyclesBlendDefaultByHandle
   int iVar1;
   undefined4 uVar2;
   undefined4 uVar3;
+  undefined *root;
   int iVar4;
   
-  uVar3 = GetDMScriptRoot();
-  iVar4 = ValidateGameObjectHandle(uVar3,gohnd);
+  root = GetDMScriptRoot();
+  iVar4 = ValidateGameObjectHandle(root,gohnd);
   if (iVar4 != 0) {
     iVar1 = *(int *)(iVar4 + 0xa4);
-    uVar3 = *(undefined4 *)(iVar1 + 0xc4);
-    uVar2 = *(undefined4 *)(iVar1 + 0xc0);
+    uVar2 = *(undefined4 *)(iVar1 + 0xc4);
+    uVar3 = *(undefined4 *)(iVar1 + 0xc0);
     *(int *)(iVar1 + 0xc4) = minframeblend;
     *(int *)(iVar1 + 0xc0) = maxframeblend;
     FUN_0086f770(*(undefined4 *)(iVar4 + 0xd4),name,0,0);
     iVar4 = *(int *)(iVar4 + 0xa4);
-    *(undefined4 *)(iVar4 + 0xc4) = uVar3;
-    *(undefined4 *)(iVar4 + 0xc0) = uVar2;
+    *(undefined4 *)(iVar4 + 0xc4) = uVar2;
+    *(undefined4 *)(iVar4 + 0xc0) = uVar3;
   }
   return;
 }
@@ -261,26 +266,27 @@ GameObjectSwitchToFBAnimationCyclesByHandle
           (int gohandle,char *name,bool randomcycles,bool randomframe)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
+  undefined4 uVar2;
   undefined4 uVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if (iVar2 != 0) {
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar1 != 0) {
     if (randomcycles) {
-      uVar1 = 2;
-    }
-    else {
-      uVar1 = 1;
-    }
-    if (randomframe) {
       uVar3 = 2;
     }
     else {
       uVar3 = 1;
     }
-    FUN_0086f770(*(undefined4 *)(iVar2 + 0xd4),name,uVar1,uVar3);
+    if (randomframe) {
+      uVar2 = 2;
+    }
+    else {
+      uVar2 = 1;
+    }
+    FUN_0086f770(*(undefined4 *)(iVar1 + 0xd4),name,uVar3,uVar2);
   }
   return;
 }
@@ -296,12 +302,12 @@ GameObjectSwitchToFBAnimationCyclesByHandle
 void __stdcall GameObjectSwitchToFBAnimationCyclesDefaultByHandle(int gohandle,char *name)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  FUN_0086f770(*(undefined4 *)(iVar2 + 0xd4),name,0,0);
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  FUN_0086f770(*(undefined4 *)(iVar1 + 0xd4),name,0,0);
   return;
 }
 
@@ -321,21 +327,22 @@ GameObjectSwitchToFrameAnimationBlendByHandle
   int iVar1;
   undefined4 uVar2;
   undefined4 uVar3;
+  undefined *root;
   int iVar4;
   
-  uVar3 = GetDMScriptRoot();
-  iVar4 = ValidateGameObjectHandle(uVar3,gohnd);
+  root = GetDMScriptRoot();
+  iVar4 = ValidateGameObjectHandle(root,gohnd);
   if (iVar4 != 0) {
     iVar1 = *(int *)(iVar4 + 0xa4);
-    uVar3 = *(undefined4 *)(iVar1 + 0xc4);
-    uVar2 = *(undefined4 *)(iVar1 + 0xc0);
+    uVar2 = *(undefined4 *)(iVar1 + 0xc4);
+    uVar3 = *(undefined4 *)(iVar1 + 0xc0);
     *(int *)(iVar1 + 0xc4) = minframeblend;
     *(int *)(iVar1 + 0xc0) = maxframeblend;
     FUN_0086fc3c(*(undefined4 *)(iVar4 + 0xd4),name,randomframe,
                  CONCAT31((int3)((uint)iVar1 >> 8),smooth));
     iVar4 = *(int *)(iVar4 + 0xa4);
-    *(undefined4 *)(iVar4 + 0xc4) = uVar3;
-    *(undefined4 *)(iVar4 + 0xc0) = uVar2;
+    *(undefined4 *)(iVar4 + 0xc4) = uVar2;
+    *(undefined4 *)(iVar4 + 0xc0) = uVar3;
   }
   return;
 }
@@ -353,13 +360,13 @@ GameObjectSwitchToFrameAnimationByHandle
           (int gohandle,char *frameanimationname,bool randomoffsetframeanimation)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if (iVar2 != 0) {
-    FUN_0086fc3c(*(undefined4 *)(iVar2 + 0xd4),frameanimationname,randomoffsetframeanimation,1);
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar1 != 0) {
+    FUN_0086fc3c(*(undefined4 *)(iVar1 + 0xd4),frameanimationname,randomoffsetframeanimation,1);
   }
   return;
 }
@@ -375,31 +382,29 @@ GameObjectSwitchToFrameAnimationByHandle
 void __stdcall GameObjectSwitchToStateByHandle(int gohandle,char *statename)
 
 {
-  undefined1 *puVar1;
-  undefined4 uVar2;
-  int iVar3;
+  undefined *root;
+  int iVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_18;
   undefined1 *puStack_14;
   undefined1 *puStack_10;
-  undefined4 local_8;
+  char *local_8;
   
   puStack_10 = &stack0xfffffffc;
-  local_8 = 0;
+  local_8 = (char *)0x0;
   puStack_14 = &LAB_00648186;
   uStack_18 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_18;
-  uVar2 = GetDMScriptRoot();
-  iVar3 = ValidateGameObjectHandle(uVar2,gohandle);
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
   FUN_00405498(&local_8,statename);
-  if (iVar3 != 0) {
-    FUN_007ca2fc(iVar3,local_8);
+  if (iVar1 != 0) {
+    FUN_007ca2fc(iVar1,local_8);
   }
-  puVar1 = puStack_10;
   *in_FS_OFFSET = uStack_18;
   puStack_10 = &LAB_0064818d;
   puStack_14 = (undefined1 *)0x648185;
-  _System_LStrClr(&local_8,uStack_18,puVar1);
+  _System_LStrClr(&local_8);
   return;
 }
 
@@ -421,28 +426,29 @@ GameObjectSwitchToTreeAnimationCyclesBlendByHandle
   int iVar1;
   undefined4 uVar2;
   undefined4 uVar3;
-  undefined4 uVar4;
-  int iVar5;
-  undefined4 uVar6;
-  undefined3 uVar7;
+  undefined *root;
+  int iVar4;
+  undefined4 uVar5;
+  undefined3 uVar6;
+  undefined4 uVar7;
   undefined1 local_6;
   undefined1 local_5;
   
-  uVar4 = GetDMScriptRoot();
-  iVar5 = ValidateGameObjectHandle(uVar4,gohnd);
-  if (iVar5 != 0) {
+  root = GetDMScriptRoot();
+  iVar4 = ValidateGameObjectHandle(root,gohnd);
+  if (iVar4 != 0) {
     if (randomcycles) {
-      uVar4 = 2;
+      uVar7 = 2;
     }
     else {
-      uVar4 = 1;
+      uVar7 = 1;
     }
-    uVar7 = (undefined3)((uint)iVar5 >> 8);
+    uVar6 = (undefined3)((uint)iVar4 >> 8);
     if (randomframe) {
-      uVar6 = CONCAT31(uVar7,2);
+      uVar5 = CONCAT31(uVar6,2);
     }
     else {
-      uVar6 = CONCAT31(uVar7,1);
+      uVar5 = CONCAT31(uVar6,1);
     }
     if (randomfbcycles) {
       local_5 = 2;
@@ -456,17 +462,17 @@ GameObjectSwitchToTreeAnimationCyclesBlendByHandle
     else {
       local_6 = 1;
     }
-    iVar1 = *(int *)(iVar5 + 0xa4);
+    iVar1 = *(int *)(iVar4 + 0xa4);
     uVar2 = *(undefined4 *)(iVar1 + 0xc4);
     uVar3 = *(undefined4 *)(iVar1 + 0xc0);
     *(int *)(iVar1 + 0xc4) = minframeblend;
     *(int *)(iVar1 + 0xc0) = maxframeblend;
-    uVar7 = (undefined3)((uint)uVar6 >> 8);
-    FUN_0086f894(*(undefined4 *)(iVar5 + 0xd4),name,uVar4,CONCAT31(uVar7,local_6),
-                 CONCAT31(uVar7,local_5),uVar6);
-    iVar5 = *(int *)(iVar5 + 0xa4);
-    *(undefined4 *)(iVar5 + 0xc4) = uVar2;
-    *(undefined4 *)(iVar5 + 0xc0) = uVar3;
+    uVar6 = (undefined3)((uint)uVar5 >> 8);
+    FUN_0086f894(*(undefined4 *)(iVar4 + 0xd4),name,uVar7,CONCAT31(uVar6,local_6),
+                 CONCAT31(uVar6,local_5),uVar5);
+    iVar4 = *(int *)(iVar4 + 0xa4);
+    *(undefined4 *)(iVar4 + 0xc4) = uVar2;
+    *(undefined4 *)(iVar4 + 0xc0) = uVar3;
   }
   return;
 }
@@ -487,20 +493,21 @@ GameObjectSwitchToTreeAnimationCyclesBlendDefaultByHandle
   int iVar1;
   undefined4 uVar2;
   undefined4 uVar3;
+  undefined *root;
   int iVar4;
   
-  uVar3 = GetDMScriptRoot();
-  iVar4 = ValidateGameObjectHandle(uVar3,gohnd);
+  root = GetDMScriptRoot();
+  iVar4 = ValidateGameObjectHandle(root,gohnd);
   if (iVar4 != 0) {
     iVar1 = *(int *)(iVar4 + 0xa4);
-    uVar3 = *(undefined4 *)(iVar1 + 0xc4);
-    uVar2 = *(undefined4 *)(iVar1 + 0xc0);
+    uVar2 = *(undefined4 *)(iVar1 + 0xc4);
+    uVar3 = *(undefined4 *)(iVar1 + 0xc0);
     *(int *)(iVar1 + 0xc4) = minframeblend;
     *(int *)(iVar1 + 0xc0) = maxframeblend;
     FUN_0086f894(*(undefined4 *)(iVar4 + 0xd4),name,0,0,0,0);
     iVar4 = *(int *)(iVar4 + 0xa4);
-    *(undefined4 *)(iVar4 + 0xc4) = uVar3;
-    *(undefined4 *)(iVar4 + 0xc0) = uVar2;
+    *(undefined4 *)(iVar4 + 0xc4) = uVar2;
+    *(undefined4 *)(iVar4 + 0xc0) = uVar3;
   }
   return;
 }
@@ -520,34 +527,35 @@ GameObjectSwitchToTreeAnimationCyclesByHandle
           bool randomfbframe)
 
 {
-  undefined4 uVar1;
-  int iVar2;
-  undefined3 uVar4;
-  undefined4 uVar3;
+  undefined *root;
+  int iVar1;
+  undefined3 uVar3;
+  undefined4 uVar2;
+  undefined4 uVar4;
   undefined4 uVar5;
   undefined1 local_5;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if (iVar2 != 0) {
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar1 != 0) {
     if (randomcycles) {
-      uVar1 = 2;
-    }
-    else {
-      uVar1 = 1;
-    }
-    if (randomframe) {
       uVar5 = 2;
     }
     else {
       uVar5 = 1;
     }
-    uVar4 = (undefined3)((uint)iVar2 >> 8);
-    if (randomfbcycles) {
-      uVar3 = CONCAT31(uVar4,2);
+    if (randomframe) {
+      uVar4 = 2;
     }
     else {
-      uVar3 = CONCAT31(uVar4,1);
+      uVar4 = 1;
+    }
+    uVar3 = (undefined3)((uint)iVar1 >> 8);
+    if (randomfbcycles) {
+      uVar2 = CONCAT31(uVar3,2);
+    }
+    else {
+      uVar2 = CONCAT31(uVar3,1);
     }
     if (randomfbframe) {
       local_5 = 2;
@@ -555,8 +563,8 @@ GameObjectSwitchToTreeAnimationCyclesByHandle
     else {
       local_5 = 1;
     }
-    FUN_0086f894(*(undefined4 *)(iVar2 + 0xd4),name,uVar1,CONCAT31((int3)((uint)uVar3 >> 8),local_5)
-                 ,uVar3,uVar5);
+    FUN_0086f894(*(undefined4 *)(iVar1 + 0xd4),name,uVar5,CONCAT31((int3)((uint)uVar2 >> 8),local_5)
+                 ,uVar2,uVar4);
   }
   return;
 }
@@ -572,13 +580,13 @@ GameObjectSwitchToTreeAnimationCyclesByHandle
 void __stdcall GameObjectSwitchToTreeAnimationCyclesDefaultByHandle(int gohandle,char *name)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if (iVar2 != 0) {
-    FUN_0086f894(*(undefined4 *)(iVar2 + 0xd4),name,0,0,0,0);
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar1 != 0) {
+    FUN_0086f894(*(undefined4 *)(iVar1 + 0xd4),name,0,0,0,0);
   }
   return;
 }

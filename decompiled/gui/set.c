@@ -33,14 +33,15 @@
 void __stdcall GUISetCurrentGroupDataViewerSelectionByPlayerHandle(int aplhandle)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *puVar1;
+  undefined4 uVar2;
+  int iVar3;
   
-  uVar1 = GetDMScriptRoot();
-  uVar1 = FUN_00706180(uVar1,aplhandle);
-  iVar2 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(iVar2 + 0x4c));
-  FUN_005d84b4(*(undefined4 *)(iVar2 + 0xe8),uVar1);
+  puVar1 = GetDMScriptRoot();
+  uVar2 = FUN_00706180(puVar1,aplhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar3 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  FUN_005d84b4(*(undefined4 *)(iVar3 + 0xe8),uVar2);
   return;
 }
 
@@ -73,38 +74,39 @@ GUISetDataViewerZoneColor
           float coutb,float couta)
 
 {
-  int iVar1;
-  undefined4 *puVar2;
+  undefined *puVar1;
+  int iVar2;
   undefined4 *puVar3;
-  byte bVar4;
+  undefined4 *puVar4;
+  byte bVar5;
   undefined4 auStack_17f0 [1524];
   undefined4 local_14;
   
-  bVar4 = 0;
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  iVar1 = FUN_005d9008(*(undefined4 *)(*(int *)(iVar1 + 0xe8) + 0xb8),cindex);
-  if (iVar1 != 0) {
+  bVar5 = 0;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  iVar2 = FUN_005d9008(*(undefined4 *)(*(int *)(iVar2 + 0xe8) + 0xb8),cindex);
+  if (iVar2 != 0) {
     FUN_004a21e8(&stack0xffffffec);
-    puVar2 = (undefined4 *)(iVar1 + 0x14 + (uint)bVar4 * -8);
-    *(undefined4 *)(iVar1 + 0x10) = local_14;
-    puVar3 = puVar2 + (uint)bVar4 * -2 + 1;
-    *puVar2 = *(undefined4 *)((int)&stack0xfffffff0 + (uint)bVar4 * 0xfffffffe * 4);
-    *puVar3 = *(undefined4 *)(&stack0xfffffff4 + (uint)bVar4 * -8 + (uint)bVar4 * -8);
-    puVar3[(uint)bVar4 * -2 + 1] =
+    puVar3 = (undefined4 *)(iVar2 + 0x14 + (uint)bVar5 * -8);
+    *(undefined4 *)(iVar2 + 0x10) = local_14;
+    puVar4 = puVar3 + (uint)bVar5 * -2 + 1;
+    *puVar3 = *(undefined4 *)((int)&stack0xfffffff0 + (uint)bVar5 * 0xfffffffe * 4);
+    *puVar4 = *(undefined4 *)(&stack0xfffffff4 + (uint)bVar5 * -8 + (uint)bVar5 * -8);
+    puVar4[(uint)bVar5 * -2 + 1] =
          *(undefined4 *)
-          ((int)(&stack0xfffffff4 + (uint)bVar4 * -8 + (uint)bVar4 * -8) +
-          ((uint)bVar4 * -2 + 1) * 4);
+          ((int)(&stack0xfffffff4 + (uint)bVar5 * -8 + (uint)bVar5 * -8) +
+          ((uint)bVar5 * -2 + 1) * 4);
     FUN_004a21e8(&stack0xffffffec);
-    puVar2 = (undefined4 *)(iVar1 + 0x24 + (uint)bVar4 * -8);
-    *(undefined4 *)(iVar1 + 0x20) = local_14;
-    puVar3 = puVar2 + (uint)bVar4 * -2 + 1;
-    *puVar2 = *(undefined4 *)((int)&stack0xfffffff0 + (uint)bVar4 * 0xfffffffe * 4);
-    *puVar3 = *(undefined4 *)(&stack0xfffffff4 + (uint)bVar4 * -8 + (uint)bVar4 * -8);
-    puVar3[(uint)bVar4 * -2 + 1] =
+    puVar3 = (undefined4 *)(iVar2 + 0x24 + (uint)bVar5 * -8);
+    *(undefined4 *)(iVar2 + 0x20) = local_14;
+    puVar4 = puVar3 + (uint)bVar5 * -2 + 1;
+    *puVar3 = *(undefined4 *)((int)&stack0xfffffff0 + (uint)bVar5 * 0xfffffffe * 4);
+    *puVar4 = *(undefined4 *)(&stack0xfffffff4 + (uint)bVar5 * -8 + (uint)bVar5 * -8);
+    puVar4[(uint)bVar5 * -2 + 1] =
          *(undefined4 *)
-          ((int)(&stack0xfffffff4 + (uint)bVar4 * -8 + (uint)bVar4 * -8) +
-          ((uint)bVar4 * -2 + 1) * 4);
+          ((int)(&stack0xfffffff4 + (uint)bVar5 * -8 + (uint)bVar5 * -8) +
+          ((uint)bVar5 * -2 + 1) * 4);
   }
   return;
 }
@@ -124,39 +126,40 @@ GUISetDataViewerZoneColorExt
           float coutg,float coutb,float couta)
 
 {
-  int iVar1;
-  undefined4 *puVar2;
+  undefined *puVar1;
+  int iVar2;
   undefined4 *puVar3;
-  byte bVar4;
+  undefined4 *puVar4;
+  byte bVar5;
   undefined4 auStack_17f0 [1524];
   undefined4 local_14;
   
-  bVar4 = 0;
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  iVar1 = FUN_005d9008(*(undefined4 *)(*(int *)(iVar1 + 0xe8) + 0xb8),cindex);
-  if (iVar1 != 0) {
-    *(float *)(iVar1 + 0x34) = csizescale;
+  bVar5 = 0;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  iVar2 = FUN_005d9008(*(undefined4 *)(*(int *)(iVar2 + 0xe8) + 0xb8),cindex);
+  if (iVar2 != 0) {
+    *(float *)(iVar2 + 0x34) = csizescale;
     FUN_004a21e8(&stack0xffffffec);
-    puVar2 = (undefined4 *)(iVar1 + 0x14 + (uint)bVar4 * -8);
-    *(undefined4 *)(iVar1 + 0x10) = local_14;
-    puVar3 = puVar2 + (uint)bVar4 * -2 + 1;
-    *puVar2 = *(undefined4 *)((int)&stack0xfffffff0 + (uint)bVar4 * 0xfffffffe * 4);
-    *puVar3 = *(undefined4 *)(&stack0xfffffff4 + (uint)bVar4 * -8 + (uint)bVar4 * -8);
-    puVar3[(uint)bVar4 * -2 + 1] =
+    puVar3 = (undefined4 *)(iVar2 + 0x14 + (uint)bVar5 * -8);
+    *(undefined4 *)(iVar2 + 0x10) = local_14;
+    puVar4 = puVar3 + (uint)bVar5 * -2 + 1;
+    *puVar3 = *(undefined4 *)((int)&stack0xfffffff0 + (uint)bVar5 * 0xfffffffe * 4);
+    *puVar4 = *(undefined4 *)(&stack0xfffffff4 + (uint)bVar5 * -8 + (uint)bVar5 * -8);
+    puVar4[(uint)bVar5 * -2 + 1] =
          *(undefined4 *)
-          ((int)(&stack0xfffffff4 + (uint)bVar4 * -8 + (uint)bVar4 * -8) +
-          ((uint)bVar4 * -2 + 1) * 4);
+          ((int)(&stack0xfffffff4 + (uint)bVar5 * -8 + (uint)bVar5 * -8) +
+          ((uint)bVar5 * -2 + 1) * 4);
     FUN_004a21e8(&stack0xffffffec);
-    puVar2 = (undefined4 *)(iVar1 + 0x24 + (uint)bVar4 * -8);
-    *(undefined4 *)(iVar1 + 0x20) = local_14;
-    puVar3 = puVar2 + (uint)bVar4 * -2 + 1;
-    *puVar2 = *(undefined4 *)((int)&stack0xfffffff0 + (uint)bVar4 * 0xfffffffe * 4);
-    *puVar3 = *(undefined4 *)(&stack0xfffffff4 + (uint)bVar4 * -8 + (uint)bVar4 * -8);
-    puVar3[(uint)bVar4 * -2 + 1] =
+    puVar3 = (undefined4 *)(iVar2 + 0x24 + (uint)bVar5 * -8);
+    *(undefined4 *)(iVar2 + 0x20) = local_14;
+    puVar4 = puVar3 + (uint)bVar5 * -2 + 1;
+    *puVar3 = *(undefined4 *)((int)&stack0xfffffff0 + (uint)bVar5 * 0xfffffffe * 4);
+    *puVar4 = *(undefined4 *)(&stack0xfffffff4 + (uint)bVar5 * -8 + (uint)bVar5 * -8);
+    puVar4[(uint)bVar5 * -2 + 1] =
          *(undefined4 *)
-          ((int)(&stack0xfffffff4 + (uint)bVar4 * -8 + (uint)bVar4 * -8) +
-          ((uint)bVar4 * -2 + 1) * 4);
+          ((int)(&stack0xfffffff4 + (uint)bVar5 * -8 + (uint)bVar5 * -8) +
+          ((uint)bVar5 * -2 + 1) * 4);
   }
   return;
 }
@@ -171,11 +174,12 @@ GUISetDataViewerZoneColorExt
 void __stdcall GUISetGroupDataViewerAutoDestroy(bool avalue)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *(bool *)(*(int *)(iVar1 + 0xe8) + 0xf4) = avalue;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *(bool *)(*(int *)(iVar2 + 0xe8) + 0xf4) = avalue;
   return;
 }
 
@@ -189,11 +193,12 @@ void __stdcall GUISetGroupDataViewerAutoDestroy(bool avalue)
 void __stdcall GUISetGroupDataViewerBlinked(bool avalue)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *(bool *)(*(int *)(iVar1 + 0xe8) + 0xcc) = avalue;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *(bool *)(*(int *)(iVar2 + 0xe8) + 0xcc) = avalue;
   return;
 }
 
@@ -207,11 +212,12 @@ void __stdcall GUISetGroupDataViewerBlinked(bool avalue)
 void __stdcall GUISetGroupDataViewerBlinkingCount(int avalue)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *(int *)(*(int *)(iVar1 + 0xe8) + 0xd0) = avalue;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *(int *)(*(int *)(iVar2 + 0xe8) + 0xd0) = avalue;
   return;
 }
 
@@ -225,11 +231,12 @@ void __stdcall GUISetGroupDataViewerBlinkingCount(int avalue)
 void __stdcall GUISetGroupDataViewerBlinkingFreq(float avalue)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *(float *)(*(int *)(iVar1 + 0xe8) + 0xd4) = avalue;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *(float *)(*(int *)(iVar2 + 0xe8) + 0xd4) = avalue;
   return;
 }
 
@@ -243,14 +250,15 @@ void __stdcall GUISetGroupDataViewerBlinkingFreq(float avalue)
 void __stdcall GUISetGroupDataViewerCurrentSelectionEnabled(bool avalue)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  if (*(int *)(*(int *)(iVar1 + 0xe8) + 0xf8) != 0) {
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-    *(bool *)(*(int *)(*(int *)(iVar1 + 0xe8) + 0xf8) + 0x10) = avalue;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  if (*(int *)(*(int *)(iVar2 + 0xe8) + 0xf8) != 0) {
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+    *(bool *)(*(int *)(*(int *)(iVar2 + 0xe8) + 0xf8) + 0x10) = avalue;
   }
   return;
 }
@@ -265,11 +273,12 @@ void __stdcall GUISetGroupDataViewerCurrentSelectionEnabled(bool avalue)
 void __stdcall GUISetGroupDataViewerFade(bool avalue)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *(bool *)(*(int *)(iVar1 + 0xe8) + 0xd8) = avalue;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *(bool *)(*(int *)(iVar2 + 0xe8) + 0xd8) = avalue;
   return;
 }
 
@@ -283,11 +292,12 @@ void __stdcall GUISetGroupDataViewerFade(bool avalue)
 void __stdcall GUISetGroupDataViewerFadeCount(int avalue)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *(int *)(*(int *)(iVar1 + 0xe8) + 0xdc) = avalue;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *(int *)(*(int *)(iVar2 + 0xe8) + 0xdc) = avalue;
   return;
 }
 
@@ -301,11 +311,12 @@ void __stdcall GUISetGroupDataViewerFadeCount(int avalue)
 void __stdcall GUISetGroupDataViewerFadeFreq(float avalue)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *(float *)(*(int *)(iVar1 + 0xe8) + 0xe0) = avalue;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *(float *)(*(int *)(iVar2 + 0xe8) + 0xe0) = avalue;
   return;
 }
 
@@ -319,15 +330,16 @@ void __stdcall GUISetGroupDataViewerFadeFreq(float avalue)
 void __stdcall GUISetGroupDataViewerMatName(char *matname)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
+  int iVar2;
+  undefined4 uVar3;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  uVar2 = FUN_00870ae0(*(undefined4 *)(*(int *)(iVar1 + 0xe8) + 0xb0),matname);
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *(undefined4 *)(*(int *)(iVar1 + 0xe8) + 200) = uVar2;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  uVar3 = FUN_00870ae0(*(undefined4 *)(*(int *)(iVar2 + 0xe8) + 0xb0),matname);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *(undefined4 *)(*(int *)(iVar2 + 0xe8) + 200) = uVar3;
   return;
 }
 
@@ -341,11 +353,12 @@ void __stdcall GUISetGroupDataViewerMatName(char *matname)
 void __stdcall GUISetGroupDataViewerMaxDistance(float avalue)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *(float *)(*(int *)(iVar1 + 0xe8) + 0xf0) = avalue;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *(float *)(*(int *)(iVar2 + 0xe8) + 0xf0) = avalue;
   return;
 }
 
@@ -359,11 +372,12 @@ void __stdcall GUISetGroupDataViewerMaxDistance(float avalue)
 void __stdcall GUISetGroupDataViewerMidDistance(float avalue)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *(float *)(*(int *)(iVar1 + 0xe8) + 0xec) = avalue;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *(float *)(*(int *)(iVar2 + 0xe8) + 0xec) = avalue;
   return;
 }
 
@@ -377,11 +391,12 @@ void __stdcall GUISetGroupDataViewerMidDistance(float avalue)
 void __stdcall GUISetGroupDataViewerMinDistance(float avalue)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *(float *)(*(int *)(iVar1 + 0xe8) + 0xe8) = avalue;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *(float *)(*(int *)(iVar2 + 0xe8) + 0xe8) = avalue;
   return;
 }
 
@@ -395,11 +410,12 @@ void __stdcall GUISetGroupDataViewerMinDistance(float avalue)
 void __stdcall GUISetGroupDataViewerSize(float avalue)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *(float *)(*(int *)(iVar1 + 0xe8) + 0xe4) = avalue;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *(float *)(*(int *)(iVar2 + 0xe8) + 0xe4) = avalue;
   return;
 }
 

@@ -85,10 +85,10 @@
 void __stdcall ClearRecordManager(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  (**(code **)(**(int **)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0xfc) + 0x4c))();
+  puVar1 = GetDMScriptRoot();
+  (**(code **)(**(int **)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0xfc) + 0x4c))();
   return;
 }
 
@@ -102,10 +102,10 @@ void __stdcall ClearRecordManager(void)
 bool __stdcall GetRecordEnabled(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  return (bool)*(undefined1 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x130);
+  puVar1 = GetDMScriptRoot();
+  return (bool)*(undefined1 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x130);
 }
 
 
@@ -118,10 +118,10 @@ bool __stdcall GetRecordEnabled(void)
 bool __stdcall GetRecordGroupEnabled(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  return (bool)*(undefined1 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x131);
+  puVar1 = GetDMScriptRoot();
+  return (bool)*(undefined1 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x131);
 }
 
 
@@ -134,10 +134,10 @@ bool __stdcall GetRecordGroupEnabled(void)
 bool __stdcall GetRecordInitializeEnabled(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  return (bool)*(undefined1 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x132);
+  puVar1 = GetDMScriptRoot();
+  return (bool)*(undefined1 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x132);
 }
 
 
@@ -150,10 +150,10 @@ bool __stdcall GetRecordInitializeEnabled(void)
 int __stdcall GetRecordManagerGameMode(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  return (uint)*(byte *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0xf1);
+  puVar1 = GetDMScriptRoot();
+  return (uint)*(byte *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0xf1);
 }
 
 
@@ -168,15 +168,15 @@ bool __stdcall RecordCustomBegin(char *state)
 {
   undefined4 uVar1;
   undefined1 uVar2;
-  int iVar3;
+  undefined *puVar3;
   undefined4 uVar4;
   
-  iVar3 = GetDMScriptRoot();
-  uVar4 = FUN_00863c3c(*(undefined4 *)(iVar3 + 0x50),state);
-  iVar3 = GetDMScriptRoot();
-  uVar1 = *(undefined4 *)(iVar3 + 0x50);
-  iVar3 = GetDMScriptRoot();
-  uVar2 = FUN_00733590(*(undefined4 *)(*(int *)(iVar3 + 0x4c) + 0x6c),uVar1,uVar4);
+  puVar3 = GetDMScriptRoot();
+  uVar4 = FUN_00863c3c(*(undefined4 *)(puVar3 + 0x50),state);
+  puVar3 = GetDMScriptRoot();
+  uVar1 = *(undefined4 *)(puVar3 + 0x50);
+  puVar3 = GetDMScriptRoot();
+  uVar2 = FUN_00733590(*(undefined4 *)(*(int *)(puVar3 + 0x4c) + 0x6c),uVar1,uVar4);
   return (bool)uVar2;
 }
 
@@ -192,17 +192,17 @@ bool __stdcall RecordCustomBeginGUI(char *state)
 {
   undefined4 uVar1;
   undefined1 uVar2;
-  int iVar3;
+  undefined *puVar3;
   undefined4 uVar4;
   
-  iVar3 = GetDMScriptRoot();
-  iVar3 = GetGUIRoot(*(undefined4 *)(iVar3 + 0x4c));
-  uVar4 = FUN_00863c3c(*(undefined4 *)(iVar3 + 0x2c0),state);
-  iVar3 = GetDMScriptRoot();
-  iVar3 = GetGUIRoot(*(undefined4 *)(iVar3 + 0x4c));
-  uVar1 = *(undefined4 *)(iVar3 + 0x2c0);
-  iVar3 = GetDMScriptRoot();
-  uVar2 = FUN_00733590(*(undefined4 *)(*(int *)(iVar3 + 0x4c) + 0x6c),uVar1,uVar4);
+  puVar3 = GetDMScriptRoot();
+  puVar3 = GetGUIRoot(*(undefined **)(puVar3 + 0x4c));
+  uVar4 = FUN_00863c3c(*(undefined4 *)(puVar3 + 0x2c0),state);
+  puVar3 = GetDMScriptRoot();
+  puVar3 = GetGUIRoot(*(undefined **)(puVar3 + 0x4c));
+  uVar1 = *(undefined4 *)(puVar3 + 0x2c0);
+  puVar3 = GetDMScriptRoot();
+  uVar2 = FUN_00733590(*(undefined4 *)(*(int *)(puVar3 + 0x4c) + 0x6c),uVar1,uVar4);
   return (bool)uVar2;
 }
 
@@ -218,15 +218,15 @@ bool __stdcall RecordCustomBeginMap(char *state)
 {
   undefined4 uVar1;
   undefined1 uVar2;
-  int iVar3;
+  undefined *puVar3;
   undefined4 uVar4;
   
-  iVar3 = GetDMScriptRoot();
-  uVar4 = FUN_00863c3c(*(undefined4 *)(*(int *)(*(int *)(iVar3 + 0x4c) + 0x5c) + 0x58),state);
-  iVar3 = GetDMScriptRoot();
-  uVar1 = *(undefined4 *)(*(int *)(*(int *)(iVar3 + 0x4c) + 0x5c) + 0x58);
-  iVar3 = GetDMScriptRoot();
-  uVar2 = FUN_00733590(*(undefined4 *)(*(int *)(iVar3 + 0x4c) + 0x6c),uVar1,uVar4);
+  puVar3 = GetDMScriptRoot();
+  uVar4 = FUN_00863c3c(*(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x5c) + 0x58),state);
+  puVar3 = GetDMScriptRoot();
+  uVar1 = *(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x5c) + 0x58);
+  puVar3 = GetDMScriptRoot();
+  uVar2 = FUN_00733590(*(undefined4 *)(*(int *)(puVar3 + 0x4c) + 0x6c),uVar1,uVar4);
   return (bool)uVar2;
 }
 
@@ -241,12 +241,12 @@ bool __stdcall RecordCustomBeginReadBitFields(void)
 
 {
   undefined1 uVar1;
-  int iVar2;
+  undefined *puVar2;
   
-  iVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x128) != 0) {
-    iVar2 = GetDMScriptRoot();
-    uVar1 = FUN_005b3e6c(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x128));
+  puVar2 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x128) != 0) {
+    puVar2 = GetDMScriptRoot();
+    uVar1 = FUN_005b3e6c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x128));
     return (bool)uVar1;
   }
   return false;
@@ -264,19 +264,19 @@ bool __stdcall RecordCustomBeginStateMachine(int smhnd,char *state)
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
-  int iVar4;
+  undefined4 uVar4;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = ValidateStateMachineHandle(uVar2,smhnd);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = ValidateStateMachineHandle(puVar2,smhnd);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
   else {
-    uVar2 = FUN_00863c3c(iVar3,state);
-    iVar4 = GetDMScriptRoot();
-    uVar1 = FUN_00733590(*(undefined4 *)(*(int *)(iVar4 + 0x4c) + 0x6c),iVar3,uVar2);
+    uVar4 = FUN_00863c3c(iVar3,state);
+    puVar2 = GetDMScriptRoot();
+    uVar1 = FUN_00733590(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x6c),iVar3,uVar4);
   }
   return (bool)uVar1;
 }
@@ -292,44 +292,45 @@ bool __stdcall RecordCustomBeginStateMachine(int smhnd,char *state)
 bool __stdcall RecordCustomBeginTagObject(int taghnd,char *state)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   undefined4 uVar3;
+  undefined4 uVar4;
   undefined4 in_ECX;
   undefined1 local_5;
   
   local_5 = (undefined1)((uint)in_ECX >> 0x18);
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,taghnd);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,taghnd);
   if (iVar2 == 0) {
-    uVar1 = GetDMScriptRoot();
-    iVar2 = ValidateGameObjectHandle(uVar1,taghnd);
+    puVar1 = GetDMScriptRoot();
+    iVar2 = ValidateGameObjectHandle(puVar1,taghnd);
     if (iVar2 == 0) {
-      uVar1 = GetDMScriptRoot();
-      iVar2 = FUN_00706180(uVar1,taghnd);
+      puVar1 = GetDMScriptRoot();
+      iVar2 = FUN_00706180(puVar1,taghnd);
       if (iVar2 == 0) {
         local_5 = 0;
       }
       else {
-        uVar1 = *(undefined4 *)(iVar2 + 0x24);
-        uVar3 = FUN_00863c3c(uVar1,state);
-        iVar2 = GetDMScriptRoot();
-        FUN_00733590(*(undefined4 *)(*(int *)(iVar2 + 0x4c) + 0x6c),uVar1,uVar3);
+        uVar4 = *(undefined4 *)(iVar2 + 0x24);
+        uVar3 = FUN_00863c3c(uVar4,state);
+        puVar1 = GetDMScriptRoot();
+        FUN_00733590(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),uVar4,uVar3);
       }
     }
     else {
-      uVar1 = FUN_007c32ec(iVar2);
-      uVar1 = FUN_00863c3c(uVar1,state);
+      uVar4 = FUN_007c32ec(iVar2);
+      uVar4 = FUN_00863c3c(uVar4,state);
       uVar3 = FUN_007c32ec(iVar2);
-      iVar2 = GetDMScriptRoot();
-      FUN_00733590(*(undefined4 *)(*(int *)(iVar2 + 0x4c) + 0x6c),uVar3,uVar1);
+      puVar1 = GetDMScriptRoot();
+      FUN_00733590(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),uVar3,uVar4);
     }
   }
   else {
-    uVar1 = *(undefined4 *)(iVar2 + 0x18);
-    uVar3 = FUN_00863c3c(uVar1,state);
-    iVar2 = GetDMScriptRoot();
-    local_5 = FUN_00733590(*(undefined4 *)(*(int *)(iVar2 + 0x4c) + 0x6c),uVar1,uVar3);
+    uVar4 = *(undefined4 *)(iVar2 + 0x18);
+    uVar3 = FUN_00863c3c(uVar4,state);
+    puVar1 = GetDMScriptRoot();
+    local_5 = FUN_00733590(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),uVar4,uVar3);
   }
   return (bool)local_5;
 }
@@ -344,10 +345,10 @@ bool __stdcall RecordCustomBeginTagObject(int taghnd,char *state)
 void __stdcall RecordCustomEnd(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_007337dc(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c));
+  puVar1 = GetDMScriptRoot();
+  FUN_007337dc(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c));
   return;
 }
 
@@ -362,12 +363,12 @@ bool __stdcall RecordCustomEndReadBitFields(void)
 
 {
   undefined1 uVar1;
-  int iVar2;
+  undefined *puVar2;
   
-  iVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x128) != 0) {
-    iVar2 = GetDMScriptRoot();
-    uVar1 = FUN_005b3e78(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x128));
+  puVar2 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x128) != 0) {
+    puVar2 = GetDMScriptRoot();
+    uVar1 = FUN_005b3e78(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x128));
     return (bool)uVar1;
   }
   return false;
@@ -383,13 +384,14 @@ bool __stdcall RecordCustomEndReadBitFields(void)
 int __stdcall RecordCustomGetReadPackageSize(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x128) != 0) {
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_005b3e30(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x128));
-    return iVar1;
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x128) != 0) {
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_005b3e30(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x128));
+    return iVar2;
   }
   return 0;
 }
@@ -404,13 +406,14 @@ int __stdcall RecordCustomGetReadPackageSize(void)
 int __stdcall RecordCustomGetWritePackageSize(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x118) != 0) {
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_005b3e30(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x118));
-    return iVar1;
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x118) != 0) {
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_005b3e30(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x118));
+    return iVar2;
   }
   return 0;
 }
@@ -426,12 +429,12 @@ bool __stdcall RecordCustomReadBit(void)
 
 {
   undefined1 uVar1;
-  int iVar2;
+  undefined *puVar2;
   
-  iVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x128) != 0) {
-    iVar2 = GetDMScriptRoot();
-    uVar1 = FUN_005b40e4(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x128));
+  puVar2 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x128) != 0) {
+    puVar2 = GetDMScriptRoot();
+    uVar1 = FUN_005b40e4(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x128));
     return (bool)uVar1;
   }
   return false;
@@ -448,12 +451,12 @@ bool __stdcall RecordCustomReadBoolean(void)
 
 {
   undefined1 uVar1;
-  int iVar2;
+  undefined *puVar2;
   
-  iVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x128) != 0) {
-    iVar2 = GetDMScriptRoot();
-    uVar1 = FUN_005b40a8(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x128));
+  puVar2 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x128) != 0) {
+    puVar2 = GetDMScriptRoot();
+    uVar1 = FUN_005b40a8(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x128));
     return (bool)uVar1;
   }
   return false;
@@ -471,15 +474,15 @@ bool __stdcall RecordCustomReadBuffer(undefined **buff,int buffsize)
 
 {
   undefined1 uVar1;
-  int iVar2;
+  undefined *puVar2;
   
-  iVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x128) == 0) {
+  puVar2 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x128) == 0) {
     uVar1 = 0;
   }
   else {
-    iVar2 = GetDMScriptRoot();
-    uVar1 = FUN_005b3e84(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x128),buff,
+    puVar2 = GetDMScriptRoot();
+    uVar1 = FUN_005b3e84(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x128),buff,
                          buffsize);
   }
   return (bool)uVar1;
@@ -496,12 +499,12 @@ byte __stdcall RecordCustomReadByte(void)
 
 {
   byte bVar1;
-  int iVar2;
+  undefined *puVar2;
   
-  iVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x128) != 0) {
-    iVar2 = GetDMScriptRoot();
-    bVar1 = FUN_005b40bc(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x128));
+  puVar2 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x128) != 0) {
+    puVar2 = GetDMScriptRoot();
+    bVar1 = FUN_005b40bc(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x128));
     return bVar1;
   }
   return 0;
@@ -517,16 +520,16 @@ byte __stdcall RecordCustomReadByte(void)
 float __stdcall RecordCustomReadFloat(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   float fVar2;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x128) == 0) {
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x128) == 0) {
     fVar2 = 0.0;
   }
   else {
-    iVar1 = GetDMScriptRoot();
-    fVar2 = (float)FUN_005b4148(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x128));
+    puVar1 = GetDMScriptRoot();
+    fVar2 = (float)FUN_005b4148(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x128));
   }
   return fVar2;
 }
@@ -541,13 +544,14 @@ float __stdcall RecordCustomReadFloat(void)
 int __stdcall RecordCustomReadInt24(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x128) != 0) {
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_005b4170(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x128));
-    return iVar1;
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x128) != 0) {
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_005b4170(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x128));
+    return iVar2;
   }
   return 0;
 }
@@ -562,13 +566,14 @@ int __stdcall RecordCustomReadInt24(void)
 int __stdcall RecordCustomReadInteger(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x128) != 0) {
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_005b415c(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x128));
-    return iVar1;
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x128) != 0) {
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_005b415c(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x128));
+    return iVar2;
   }
   return 0;
 }
@@ -583,16 +588,16 @@ int __stdcall RecordCustomReadInteger(void)
 float __stdcall RecordCustomReadPackedFloat(float minfloat,float maxfloat)
 
 {
-  int iVar1;
+  undefined *puVar1;
   float fVar2;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x128) == 0) {
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x128) == 0) {
     fVar2 = 0.0;
   }
   else {
-    iVar1 = GetDMScriptRoot();
-    fVar2 = (float)FUN_005b40f4(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x128));
+    puVar1 = GetDMScriptRoot();
+    fVar2 = (float)FUN_005b40f4(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x128));
   }
   return fVar2;
 }
@@ -607,17 +612,17 @@ float __stdcall RecordCustomReadPackedFloat(float minfloat,float maxfloat)
 char * __stdcall RecordCustomReadShortString(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   char *pcVar2;
-  undefined4 in_stack_00000004;
+  char **in_stack_00000004;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x128) == 0) {
-    pcVar2 = (char *)_System_LStrClr(in_stack_00000004);
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x128) == 0) {
+    pcVar2 = _System_LStrClr(in_stack_00000004);
   }
   else {
-    iVar1 = GetDMScriptRoot();
-    pcVar2 = (char *)FUN_005b419c(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x128),
+    puVar1 = GetDMScriptRoot();
+    pcVar2 = (char *)FUN_005b419c(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x128),
                                   in_stack_00000004);
   }
   return pcVar2;
@@ -633,13 +638,14 @@ char * __stdcall RecordCustomReadShortString(void)
 int __stdcall RecordCustomReadSmallInt(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x128) != 0) {
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_005b4180(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x128));
-    return iVar1;
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x128) != 0) {
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_005b4180(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x128));
+    return iVar2;
   }
   return 0;
 }
@@ -654,17 +660,17 @@ int __stdcall RecordCustomReadSmallInt(void)
 char * __stdcall RecordCustomReadString(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   char *pcVar2;
-  undefined4 in_stack_00000004;
+  char **in_stack_00000004;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x128) == 0) {
-    pcVar2 = (char *)_System_LStrClr(in_stack_00000004);
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x128) == 0) {
+    pcVar2 = _System_LStrClr(in_stack_00000004);
   }
   else {
-    iVar1 = GetDMScriptRoot();
-    pcVar2 = (char *)FUN_005b4194(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x128),
+    puVar1 = GetDMScriptRoot();
+    pcVar2 = (char *)FUN_005b4194(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x128),
                                   in_stack_00000004);
   }
   return pcVar2;
@@ -681,12 +687,12 @@ ushort __stdcall RecordCustomReadWord(void)
 
 {
   ushort uVar1;
-  int iVar2;
+  undefined *puVar2;
   
-  iVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x128) != 0) {
-    iVar2 = GetDMScriptRoot();
-    uVar1 = FUN_005b41a4(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x128));
+  puVar2 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x128) != 0) {
+    puVar2 = GetDMScriptRoot();
+    uVar1 = FUN_005b41a4(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x128));
     return uVar1;
   }
   return 0;
@@ -703,12 +709,12 @@ bool __stdcall RecordCustomWriteBeginBitFields(void)
 
 {
   undefined1 uVar1;
-  int iVar2;
+  undefined *puVar2;
   
-  iVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x118) != 0) {
-    iVar2 = GetDMScriptRoot();
-    uVar1 = FUN_005b4568(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x118));
+  puVar2 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118) != 0) {
+    puVar2 = GetDMScriptRoot();
+    uVar1 = FUN_005b4568(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118));
     return (bool)uVar1;
   }
   return false;
@@ -725,15 +731,15 @@ bool __stdcall RecordCustomWriteBit(bool value)
 
 {
   undefined1 uVar1;
-  int iVar2;
+  undefined *puVar2;
   
-  iVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x118) == 0) {
+  puVar2 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118) == 0) {
     uVar1 = 0;
   }
   else {
-    iVar2 = GetDMScriptRoot();
-    uVar1 = FUN_005b4874(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x118),value);
+    puVar2 = GetDMScriptRoot();
+    uVar1 = FUN_005b4874(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118),value);
   }
   return (bool)uVar1;
 }
@@ -749,15 +755,15 @@ bool __stdcall RecordCustomWriteBoolean(bool value)
 
 {
   undefined1 uVar1;
-  int iVar2;
+  undefined *puVar2;
   
-  iVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x118) == 0) {
+  puVar2 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118) == 0) {
     uVar1 = 0;
   }
   else {
-    iVar2 = GetDMScriptRoot();
-    uVar1 = FUN_005b4760(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x118),value);
+    puVar2 = GetDMScriptRoot();
+    uVar1 = FUN_005b4760(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118),value);
   }
   return (bool)uVar1;
 }
@@ -774,15 +780,15 @@ bool __stdcall RecordCustomWriteBuffer(undefined **buff,int buffsize)
 
 {
   undefined1 uVar1;
-  int iVar2;
+  undefined *puVar2;
   
-  iVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x118) == 0) {
+  puVar2 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118) == 0) {
     uVar1 = 0;
   }
   else {
-    iVar2 = GetDMScriptRoot();
-    uVar1 = FUN_005b4620(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x118),buff,
+    puVar2 = GetDMScriptRoot();
+    uVar1 = FUN_005b4620(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118),buff,
                          buffsize);
   }
   return (bool)uVar1;
@@ -799,15 +805,15 @@ bool __stdcall RecordCustomWriteByte(byte value)
 
 {
   undefined1 uVar1;
-  int iVar2;
+  undefined *puVar2;
   
-  iVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x118) == 0) {
+  puVar2 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118) == 0) {
     uVar1 = 0;
   }
   else {
-    iVar2 = GetDMScriptRoot();
-    uVar1 = FUN_005b4838(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x118),value);
+    puVar2 = GetDMScriptRoot();
+    uVar1 = FUN_005b4838(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118),value);
   }
   return (bool)uVar1;
 }
@@ -823,12 +829,12 @@ bool __stdcall RecordCustomWriteEndBitFields(void)
 
 {
   undefined1 uVar1;
-  int iVar2;
+  undefined *puVar2;
   
-  iVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x118) != 0) {
-    iVar2 = GetDMScriptRoot();
-    uVar1 = FUN_005b4574(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x118));
+  puVar2 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118) != 0) {
+    puVar2 = GetDMScriptRoot();
+    uVar1 = FUN_005b4574(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118));
     return (bool)uVar1;
   }
   return false;
@@ -845,17 +851,17 @@ bool __stdcall RecordCustomWriteFloat(float value)
 
 {
   undefined1 uVar1;
-  int iVar2;
+  undefined *puVar2;
   undefined4 extraout_ECX;
   undefined4 extraout_EDX;
   
-  iVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x118) == 0) {
+  puVar2 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118) == 0) {
     uVar1 = 0;
   }
   else {
-    iVar2 = GetDMScriptRoot();
-    uVar1 = FUN_005b468c(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x118),
+    puVar2 = GetDMScriptRoot();
+    uVar1 = FUN_005b468c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118),
                          extraout_EDX,extraout_ECX,value);
   }
   return (bool)uVar1;
@@ -872,15 +878,15 @@ bool __stdcall RecordCustomWriteInt24(int value)
 
 {
   undefined1 uVar1;
-  int iVar2;
+  undefined *puVar2;
   
-  iVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x118) == 0) {
+  puVar2 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118) == 0) {
     uVar1 = 0;
   }
   else {
-    iVar2 = GetDMScriptRoot();
-    uVar1 = FUN_005b4788(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x118),value);
+    puVar2 = GetDMScriptRoot();
+    uVar1 = FUN_005b4788(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118),value);
   }
   return (bool)uVar1;
 }
@@ -896,15 +902,15 @@ bool __stdcall RecordCustomWriteInteger(int value)
 
 {
   undefined1 uVar1;
-  int iVar2;
+  undefined *puVar2;
   
-  iVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x118) == 0) {
+  puVar2 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118) == 0) {
     uVar1 = 0;
   }
   else {
-    iVar2 = GetDMScriptRoot();
-    uVar1 = FUN_005b4774(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x118),value);
+    puVar2 = GetDMScriptRoot();
+    uVar1 = FUN_005b4774(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118),value);
   }
   return (bool)uVar1;
 }
@@ -921,17 +927,17 @@ bool __stdcall RecordCustomWritePackedFloat(float value,float minfloat,float max
 
 {
   undefined1 uVar1;
-  int iVar2;
+  undefined *puVar2;
   undefined4 extraout_ECX;
   undefined4 extraout_EDX;
   
-  iVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x118) == 0) {
+  puVar2 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118) == 0) {
     uVar1 = 0;
   }
   else {
-    iVar2 = GetDMScriptRoot();
-    uVar1 = FUN_005b46e0(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x118),
+    puVar2 = GetDMScriptRoot();
+    uVar1 = FUN_005b46e0(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118),
                          extraout_EDX,extraout_ECX,maxfloat,minfloat,value);
   }
   return (bool)uVar1;
@@ -948,15 +954,15 @@ bool __stdcall RecordCustomWriteShortString(char *value)
 
 {
   undefined1 uVar1;
-  int iVar2;
+  undefined *puVar2;
   
-  iVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x118) == 0) {
+  puVar2 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118) == 0) {
     uVar1 = 0;
   }
   else {
-    iVar2 = GetDMScriptRoot();
-    uVar1 = FUN_005b47f4(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x118),value);
+    puVar2 = GetDMScriptRoot();
+    uVar1 = FUN_005b47f4(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118),value);
   }
   return (bool)uVar1;
 }
@@ -972,15 +978,15 @@ bool __stdcall RecordCustomWriteSmallInt(int value)
 
 {
   undefined1 uVar1;
-  int iVar2;
+  undefined *puVar2;
   
-  iVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x118) == 0) {
+  puVar2 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118) == 0) {
     uVar1 = 0;
   }
   else {
-    iVar2 = GetDMScriptRoot();
-    uVar1 = FUN_005b479c(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x118),
+    puVar2 = GetDMScriptRoot();
+    uVar1 = FUN_005b479c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118),
                          (undefined2)value);
   }
   return (bool)uVar1;
@@ -997,15 +1003,15 @@ bool __stdcall RecordCustomWriteString(char *value)
 
 {
   undefined1 uVar1;
-  int iVar2;
+  undefined *puVar2;
   
-  iVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x118) == 0) {
+  puVar2 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118) == 0) {
     uVar1 = 0;
   }
   else {
-    iVar2 = GetDMScriptRoot();
-    uVar1 = FUN_005b47b0(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x118),value);
+    puVar2 = GetDMScriptRoot();
+    uVar1 = FUN_005b47b0(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118),value);
   }
   return (bool)uVar1;
 }
@@ -1021,15 +1027,15 @@ bool __stdcall RecordCustomWriteWord(ushort value)
 
 {
   undefined1 uVar1;
-  int iVar2;
+  undefined *puVar2;
   
-  iVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x118) == 0) {
+  puVar2 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118) == 0) {
     uVar1 = 0;
   }
   else {
-    iVar2 = GetDMScriptRoot();
-    uVar1 = FUN_005b4860(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x118),value);
+    puVar2 = GetDMScriptRoot();
+    uVar1 = FUN_005b4860(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118),value);
   }
   return (bool)uVar1;
 }
@@ -1044,10 +1050,10 @@ bool __stdcall RecordCustomWriteWord(ushort value)
 int __stdcall RecordPackagesCount(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  return *(int *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0xfc) + 0xc);
+  puVar1 = GetDMScriptRoot();
+  return *(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0xfc) + 0xc);
 }
 
 
@@ -1060,10 +1066,10 @@ int __stdcall RecordPackagesCount(void)
 int __stdcall RecordPackagesCursor(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  return *(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x100);
+  puVar1 = GetDMScriptRoot();
+  return *(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x100);
 }
 
 
@@ -1076,19 +1082,20 @@ int __stdcall RecordPackagesCursor(void)
 int __stdcall RecordPackagesSize(int cursor)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00736774(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c),cursor);
-  if (iVar1 == 0) {
-    iVar1 = 0;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00736774(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),cursor);
+  if (iVar2 == 0) {
+    iVar2 = 0;
   }
   else {
-    iVar1 = GetDMScriptRoot();
-    FUN_00736774(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c),cursor);
-    iVar1 = FUN_005b3e30();
+    puVar1 = GetDMScriptRoot();
+    FUN_00736774(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),cursor);
+    iVar2 = FUN_005b3e30();
   }
-  return iVar1;
+  return iVar2;
 }
 
 
@@ -1101,11 +1108,12 @@ int __stdcall RecordPackagesSize(int cursor)
 int __stdcall RecordPackagesTotalSize(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007367a0(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c));
-  return iVar1;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007367a0(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c));
+  return iVar2;
 }
 
 
@@ -1119,12 +1127,12 @@ void __stdcall RecordSynchBegin(void)
 
 {
   undefined4 uVar1;
-  int iVar2;
+  undefined *puVar2;
   
-  iVar2 = GetDMScriptRoot();
-  uVar1 = *(undefined4 *)(iVar2 + 0x50);
-  iVar2 = GetDMScriptRoot();
-  FUN_00733828(*(undefined4 *)(*(int *)(iVar2 + 0x4c) + 0x6c),uVar1);
+  puVar2 = GetDMScriptRoot();
+  uVar1 = *(undefined4 *)(puVar2 + 0x50);
+  puVar2 = GetDMScriptRoot();
+  FUN_00733828(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x6c),uVar1);
   return;
 }
 
@@ -1138,32 +1146,32 @@ void __stdcall RecordSynchBegin(void)
 void __stdcall RecordSynchBeginByHandle(int handle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
-  int iVar3;
+  undefined4 uVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,handle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,handle);
   if (iVar2 == 0) {
-    uVar1 = GetDMScriptRoot();
-    iVar2 = ValidateGameObjectHandle(uVar1,handle);
+    puVar1 = GetDMScriptRoot();
+    iVar2 = ValidateGameObjectHandle(puVar1,handle);
     if (iVar2 == 0) {
-      uVar1 = GetDMScriptRoot();
-      iVar2 = FUN_00706180(uVar1,handle);
+      puVar1 = GetDMScriptRoot();
+      iVar2 = FUN_00706180(puVar1,handle);
       if (iVar2 != 0) {
-        iVar3 = GetDMScriptRoot();
-        FUN_00733828(*(undefined4 *)(*(int *)(iVar3 + 0x4c) + 0x6c),*(undefined4 *)(iVar2 + 0x24));
+        puVar1 = GetDMScriptRoot();
+        FUN_00733828(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),*(undefined4 *)(iVar2 + 0x24));
       }
     }
     else {
-      uVar1 = FUN_007c32ec(iVar2);
-      iVar2 = GetDMScriptRoot();
-      FUN_00733828(*(undefined4 *)(*(int *)(iVar2 + 0x4c) + 0x6c),uVar1);
+      uVar3 = FUN_007c32ec(iVar2);
+      puVar1 = GetDMScriptRoot();
+      FUN_00733828(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),uVar3);
     }
   }
   else {
-    iVar3 = GetDMScriptRoot();
-    FUN_00733828(*(undefined4 *)(*(int *)(iVar3 + 0x4c) + 0x6c),*(undefined4 *)(iVar2 + 0x18));
+    puVar1 = GetDMScriptRoot();
+    FUN_00733828(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),*(undefined4 *)(iVar2 + 0x18));
   }
   return;
 }
@@ -1179,13 +1187,13 @@ void __stdcall RecordSynchBeginGUI(void)
 
 {
   undefined4 uVar1;
-  int iVar2;
+  undefined *puVar2;
   
-  iVar2 = GetDMScriptRoot();
-  iVar2 = GetGUIRoot(*(undefined4 *)(iVar2 + 0x4c));
-  uVar1 = *(undefined4 *)(iVar2 + 0x2c0);
-  iVar2 = GetDMScriptRoot();
-  FUN_00733828(*(undefined4 *)(*(int *)(iVar2 + 0x4c) + 0x6c),uVar1);
+  puVar2 = GetDMScriptRoot();
+  puVar2 = GetGUIRoot(*(undefined **)(puVar2 + 0x4c));
+  uVar1 = *(undefined4 *)(puVar2 + 0x2c0);
+  puVar2 = GetDMScriptRoot();
+  FUN_00733828(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x6c),uVar1);
   return;
 }
 
@@ -1200,12 +1208,12 @@ void __stdcall RecordSynchBeginMAP(void)
 
 {
   undefined4 uVar1;
-  int iVar2;
+  undefined *puVar2;
   
-  iVar2 = GetDMScriptRoot();
-  uVar1 = *(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x5c) + 0x58);
-  iVar2 = GetDMScriptRoot();
-  FUN_00733828(*(undefined4 *)(*(int *)(iVar2 + 0x4c) + 0x6c),uVar1);
+  puVar2 = GetDMScriptRoot();
+  uVar1 = *(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 0x58);
+  puVar2 = GetDMScriptRoot();
+  FUN_00733828(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x6c),uVar1);
   return;
 }
 
@@ -1219,10 +1227,10 @@ void __stdcall RecordSynchBeginMAP(void)
 void __stdcall RecordSynchEnd(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_00733b68(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c));
+  puVar1 = GetDMScriptRoot();
+  FUN_00733b68(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c));
   return;
 }
 
@@ -1236,10 +1244,10 @@ void __stdcall RecordSynchEnd(void)
 void __stdcall RecordSynchFloatRegister(int index)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_00733d50(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c),index);
+  puVar1 = GetDMScriptRoot();
+  FUN_00733d50(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),index);
   return;
 }
 
@@ -1253,10 +1261,10 @@ void __stdcall RecordSynchFloatRegister(int index)
 void __stdcall RecordSynchIntRegister(int index)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_00733e7c(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c),index);
+  puVar1 = GetDMScriptRoot();
+  FUN_00733e7c(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),index);
   return;
 }
 
@@ -1270,10 +1278,10 @@ void __stdcall RecordSynchIntRegister(int index)
 void __stdcall RecordSynchStackFloatByIndex(int index)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_00733c28(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c),index,0);
+  puVar1 = GetDMScriptRoot();
+  FUN_00733c28(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),index,0);
   return;
 }
 
@@ -1287,10 +1295,10 @@ void __stdcall RecordSynchStackFloatByIndex(int index)
 void __stdcall RecordSynchStackFloatByIndexTestChanges(int index)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_00733c28(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c),index,1);
+  puVar1 = GetDMScriptRoot();
+  FUN_00733c28(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),index,1);
   return;
 }
 
@@ -1304,13 +1312,13 @@ void __stdcall RecordSynchStackFloatByIndexTestChanges(int index)
 void __stdcall RecordSynchStackFloatByName(char *name)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 uVar2;
   
-  iVar1 = GetDMScriptRoot();
-  uVar2 = FUN_00865338(*(undefined4 *)(*(int *)(iVar1 + 0x50) + 0x18),name);
-  iVar1 = GetDMScriptRoot();
-  FUN_00733c28(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c),uVar2,0);
+  puVar1 = GetDMScriptRoot();
+  uVar2 = FUN_00865338(*(undefined4 *)(*(int *)(puVar1 + 0x50) + 0x18),name);
+  puVar1 = GetDMScriptRoot();
+  FUN_00733c28(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),uVar2,0);
   return;
 }
 
@@ -1324,13 +1332,13 @@ void __stdcall RecordSynchStackFloatByName(char *name)
 void __stdcall RecordSynchStackFloatByNameTestChanges(char *name)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 uVar2;
   
-  iVar1 = GetDMScriptRoot();
-  uVar2 = FUN_00865338(*(undefined4 *)(*(int *)(iVar1 + 0x50) + 0x18),name);
-  iVar1 = GetDMScriptRoot();
-  FUN_00733c28(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c),uVar2,1);
+  puVar1 = GetDMScriptRoot();
+  uVar2 = FUN_00865338(*(undefined4 *)(*(int *)(puVar1 + 0x50) + 0x18),name);
+  puVar1 = GetDMScriptRoot();
+  FUN_00733c28(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),uVar2,1);
   return;
 }
 
@@ -1344,10 +1352,10 @@ void __stdcall RecordSynchStackFloatByNameTestChanges(char *name)
 void __stdcall RecordSynchStackIntByIndex(int index)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_00733bb4(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c),index,0);
+  puVar1 = GetDMScriptRoot();
+  FUN_00733bb4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),index,0);
   return;
 }
 
@@ -1361,10 +1369,10 @@ void __stdcall RecordSynchStackIntByIndex(int index)
 void __stdcall RecordSynchStackIntByIndexTestChanges(int index)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_00733bb4(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c),index,1);
+  puVar1 = GetDMScriptRoot();
+  FUN_00733bb4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),index,1);
   return;
 }
 
@@ -1378,13 +1386,13 @@ void __stdcall RecordSynchStackIntByIndexTestChanges(int index)
 void __stdcall RecordSynchStackIntByName(char *name)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 uVar2;
   
-  iVar1 = GetDMScriptRoot();
-  uVar2 = FUN_00865338(*(undefined4 *)(*(int *)(iVar1 + 0x50) + 0x18),name);
-  iVar1 = GetDMScriptRoot();
-  FUN_00733bb4(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c),uVar2,0);
+  puVar1 = GetDMScriptRoot();
+  uVar2 = FUN_00865338(*(undefined4 *)(*(int *)(puVar1 + 0x50) + 0x18),name);
+  puVar1 = GetDMScriptRoot();
+  FUN_00733bb4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),uVar2,0);
   return;
 }
 
@@ -1398,13 +1406,13 @@ void __stdcall RecordSynchStackIntByName(char *name)
 void __stdcall RecordSynchStackIntByNameTestChanges(char *name)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 uVar2;
   
-  iVar1 = GetDMScriptRoot();
-  uVar2 = FUN_00865338(*(undefined4 *)(*(int *)(iVar1 + 0x50) + 0x18),name);
-  iVar1 = GetDMScriptRoot();
-  FUN_00733bb4(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c),uVar2,1);
+  puVar1 = GetDMScriptRoot();
+  uVar2 = FUN_00865338(*(undefined4 *)(*(int *)(puVar1 + 0x50) + 0x18),name);
+  puVar1 = GetDMScriptRoot();
+  FUN_00733bb4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),uVar2,1);
   return;
 }
 
@@ -1418,10 +1426,10 @@ void __stdcall RecordSynchStackIntByNameTestChanges(char *name)
 void __stdcall RecordSynchStackStringByIndex(int index)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_00733ca0(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c),index,0);
+  puVar1 = GetDMScriptRoot();
+  FUN_00733ca0(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),index,0);
   return;
 }
 
@@ -1435,10 +1443,10 @@ void __stdcall RecordSynchStackStringByIndex(int index)
 void __stdcall RecordSynchStackStringByIndexTestChanges(int index)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_00733ca0(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c),index,1);
+  puVar1 = GetDMScriptRoot();
+  FUN_00733ca0(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),index,1);
   return;
 }
 
@@ -1452,13 +1460,13 @@ void __stdcall RecordSynchStackStringByIndexTestChanges(int index)
 void __stdcall RecordSynchStackStringByName(char *name)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 uVar2;
   
-  iVar1 = GetDMScriptRoot();
-  uVar2 = FUN_00865338(*(undefined4 *)(*(int *)(iVar1 + 0x50) + 0x18),name);
-  iVar1 = GetDMScriptRoot();
-  FUN_00733ca0(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c),uVar2,0);
+  puVar1 = GetDMScriptRoot();
+  uVar2 = FUN_00865338(*(undefined4 *)(*(int *)(puVar1 + 0x50) + 0x18),name);
+  puVar1 = GetDMScriptRoot();
+  FUN_00733ca0(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),uVar2,0);
   return;
 }
 
@@ -1472,13 +1480,13 @@ void __stdcall RecordSynchStackStringByName(char *name)
 void __stdcall RecordSynchStackStringByNameTestChanges(char *name)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 uVar2;
   
-  iVar1 = GetDMScriptRoot();
-  uVar2 = FUN_00865338(*(undefined4 *)(*(int *)(iVar1 + 0x50) + 0x18),name);
-  iVar1 = GetDMScriptRoot();
-  FUN_00733ca0(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c),uVar2,1);
+  puVar1 = GetDMScriptRoot();
+  uVar2 = FUN_00865338(*(undefined4 *)(*(int *)(puVar1 + 0x50) + 0x18),name);
+  puVar1 = GetDMScriptRoot();
+  FUN_00733ca0(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),uVar2,1);
   return;
 }
 
@@ -1492,19 +1500,19 @@ void __stdcall RecordSynchStackStringByNameTestChanges(char *name)
 void __stdcall RecordSynchState(char *name)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 uVar2;
   
   if (name == (char *)0x0) {
-    iVar1 = GetDMScriptRoot();
-    uVar2 = *(undefined4 *)(*(int *)(iVar1 + 0x50) + 0xc);
+    puVar1 = GetDMScriptRoot();
+    uVar2 = *(undefined4 *)(*(int *)(puVar1 + 0x50) + 0xc);
   }
   else {
-    iVar1 = GetDMScriptRoot();
-    uVar2 = FUN_00863c3c(*(undefined4 *)(iVar1 + 0x50),name);
+    puVar1 = GetDMScriptRoot();
+    uVar2 = FUN_00863c3c(*(undefined4 *)(puVar1 + 0x50),name);
   }
-  iVar1 = GetDMScriptRoot();
-  FUN_007340e4(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c),uVar2);
+  puVar1 = GetDMScriptRoot();
+  FUN_007340e4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),uVar2);
   return;
 }
 
@@ -1518,10 +1526,10 @@ void __stdcall RecordSynchState(char *name)
 void __stdcall RecordSynchStringRegister(int index)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_00733fb0(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c),index);
+  puVar1 = GetDMScriptRoot();
+  FUN_00733fb0(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),index);
   return;
 }
 
@@ -1535,10 +1543,10 @@ void __stdcall RecordSynchStringRegister(int index)
 void __stdcall SetRecordEnabled(bool val)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  *(bool *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x130) = val;
+  puVar1 = GetDMScriptRoot();
+  *(bool *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x130) = val;
   return;
 }
 
@@ -1552,10 +1560,10 @@ void __stdcall SetRecordEnabled(bool val)
 void __stdcall SetRecordGroupEnabled(bool val)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  *(bool *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x131) = val;
+  puVar1 = GetDMScriptRoot();
+  *(bool *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x131) = val;
   return;
 }
 
@@ -1569,10 +1577,10 @@ void __stdcall SetRecordGroupEnabled(bool val)
 void __stdcall SetRecordInitializeEnabled(bool val)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  *(bool *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x132) = val;
+  puVar1 = GetDMScriptRoot();
+  *(bool *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x132) = val;
   return;
 }
 

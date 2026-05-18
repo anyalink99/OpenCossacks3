@@ -230,7 +230,6 @@ void __stdcall SetgDbgInt4(int arg)
 void __stdcall SetgDbgString1(char *arg)
 
 {
-  undefined1 *puVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_10;
   undefined1 *puStack_c;
@@ -242,12 +241,11 @@ void __stdcall SetgDbgString1(char *arg)
   uStack_10 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_10;
   puStack_8 = &stack0xfffffffc;
-  _System_LStrAsg(PTR_DAT_008fbb48,arg);
-  puVar1 = puStack_8;
+  _System_LStrAsg((char **)PTR_DAT_008fbb48,arg);
   *in_FS_OFFSET = uStack_10;
   puStack_8 = &LAB_0060f3af;
   puStack_c = (undefined1 *)0x60f3a7;
-  _System_LStrClr(&arg,uStack_10,puVar1);
+  _System_LStrClr(&arg);
   return;
 }
 
@@ -261,7 +259,6 @@ void __stdcall SetgDbgString1(char *arg)
 void __stdcall SetgDbgString2(char *arg)
 
 {
-  undefined1 *puVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_10;
   undefined1 *puStack_c;
@@ -273,12 +270,11 @@ void __stdcall SetgDbgString2(char *arg)
   uStack_10 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_10;
   puStack_8 = &stack0xfffffffc;
-  _System_LStrAsg(PTR_DAT_008fbc30,arg);
-  puVar1 = puStack_8;
+  _System_LStrAsg((char **)PTR_DAT_008fbc30,arg);
   *in_FS_OFFSET = uStack_10;
   puStack_8 = &LAB_0060f46b;
   puStack_c = (undefined1 *)0x60f463;
-  _System_LStrClr(&arg,uStack_10,puVar1);
+  _System_LStrClr(&arg);
   return;
 }
 
@@ -292,7 +288,6 @@ void __stdcall SetgDbgString2(char *arg)
 void __stdcall SetgDbgString3(char *arg)
 
 {
-  undefined1 *puVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_10;
   undefined1 *puStack_c;
@@ -304,12 +299,11 @@ void __stdcall SetgDbgString3(char *arg)
   uStack_10 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_10;
   puStack_8 = &stack0xfffffffc;
-  _System_LStrAsg(PTR_DAT_008fc960,arg);
-  puVar1 = puStack_8;
+  _System_LStrAsg((char **)PTR_DAT_008fc960,arg);
   *in_FS_OFFSET = uStack_10;
   puStack_8 = &LAB_0060f527;
   puStack_c = (undefined1 *)0x60f51f;
-  _System_LStrClr(&arg,uStack_10,puVar1);
+  _System_LStrClr(&arg);
   return;
 }
 
@@ -323,7 +317,6 @@ void __stdcall SetgDbgString3(char *arg)
 void __stdcall SetgDbgString4(char *arg)
 
 {
-  undefined1 *puVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_10;
   undefined1 *puStack_c;
@@ -335,12 +328,11 @@ void __stdcall SetgDbgString4(char *arg)
   uStack_10 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_10;
   puStack_8 = &stack0xfffffffc;
-  _System_LStrAsg(PTR_DAT_008fc460,arg);
-  puVar1 = puStack_8;
+  _System_LStrAsg((char **)PTR_DAT_008fc460,arg);
   *in_FS_OFFSET = uStack_10;
   puStack_8 = &LAB_0060f5e3;
   puStack_c = (undefined1 *)0x60f5db;
-  _System_LStrClr(&arg,uStack_10,puVar1);
+  _System_LStrClr(&arg);
   return;
 }
 

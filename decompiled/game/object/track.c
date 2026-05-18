@@ -93,16 +93,16 @@
 void __stdcall GameObjectTrackPointAddByHandle(int gohandle,float x,float y,float z)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   undefined1 local_10 [12];
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if (iVar2 != 0) {
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar1 != 0) {
     FUN_004a2144(local_10);
-    FUN_007d5a40(*(undefined4 *)(iVar2 + 0xcc),local_10);
-    FUN_007d223c(*(undefined4 *)(iVar2 + 0xcc));
+    FUN_007d5a40(*(undefined4 *)(iVar1 + 0xcc),local_10);
+    FUN_007d223c(*(undefined4 *)(iVar1 + 0xcc));
   }
   return;
 }
@@ -118,15 +118,15 @@ void __stdcall GameObjectTrackPointAddByHandle(int gohandle,float x,float y,floa
 void __stdcall GameObjectTrackPointAddFollowPointByHandle(int gohandle,float x,float y,float z)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   undefined1 local_10 [12];
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if (iVar2 != 0) {
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar1 != 0) {
     FUN_004a2144(local_10);
-    FUN_007d5d38(*(undefined4 *)(iVar2 + 0xcc),local_10);
+    FUN_007d5d38(*(undefined4 *)(iVar1 + 0xcc),local_10);
   }
   return;
 }
@@ -141,13 +141,13 @@ void __stdcall GameObjectTrackPointAddFollowPointByHandle(int gohandle,float x,f
 void __stdcall GameObjectTrackPointClearByHandle(int gohandle)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if (iVar2 != 0) {
-    FUN_007d5ac0(*(undefined4 *)(iVar2 + 0xcc));
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar1 != 0) {
+    FUN_007d5ac0(*(undefined4 *)(iVar1 + 0xcc));
   }
   return;
 }
@@ -162,13 +162,13 @@ void __stdcall GameObjectTrackPointClearByHandle(int gohandle)
 void __stdcall GameObjectTrackPointClearFollowPointsByHandle(int gohandle)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if (iVar2 != 0) {
-    FUN_007d5dc8(*(undefined4 *)(iVar2 + 0xcc));
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar1 != 0) {
+    FUN_007d5dc8(*(undefined4 *)(iVar1 + 0xcc));
   }
   return;
 }
@@ -183,14 +183,14 @@ void __stdcall GameObjectTrackPointClearFollowPointsByHandle(int gohandle)
 void __stdcall GameObjectTrackPointDeleteByHandle(int gohandle,int ind)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if (iVar2 != 0) {
-    FUN_007d5a8c(*(undefined4 *)(iVar2 + 0xcc),ind);
-    FUN_007d223c(*(undefined4 *)(iVar2 + 0xcc));
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar1 != 0) {
+    FUN_007d5a8c(*(undefined4 *)(iVar1 + 0xcc),ind);
+    FUN_007d223c(*(undefined4 *)(iVar1 + 0xcc));
   }
   return;
 }
@@ -206,16 +206,16 @@ void __stdcall GameObjectTrackPointDeleteByHandle(int gohandle,int ind)
 void __stdcall GameObjectTrackPointInsertByHandle(int gohandle,int ind,float x,float y,float z)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   undefined1 local_10 [12];
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if (iVar2 != 0) {
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar1 != 0) {
     FUN_004a2144(local_10);
-    FUN_007d5a50(*(undefined4 *)(iVar2 + 0xcc),ind,local_10);
-    FUN_007d223c(*(undefined4 *)(iVar2 + 0xcc));
+    FUN_007d5a50(*(undefined4 *)(iVar1 + 0xcc),ind,local_10);
+    FUN_007d223c(*(undefined4 *)(iVar1 + 0xcc));
   }
   return;
 }
@@ -231,24 +231,24 @@ void __stdcall GameObjectTrackPointInsertByHandle(int gohandle,int ind,float x,f
 void __stdcall GameObjectTrackPointSetByHandle(int gohandle,int ind,float x,float y,float z)
 
 {
-  undefined4 uVar1;
+  undefined *root;
+  int iVar1;
   int iVar2;
-  int iVar3;
   undefined4 local_10;
   undefined4 local_c;
   undefined4 local_8;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if ((iVar2 != 0) && (-1 < ind)) {
-    iVar3 = FUN_007d1e20(*(undefined4 *)(iVar2 + 0xcc));
-    if (ind < iVar3) {
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if ((iVar1 != 0) && (-1 < ind)) {
+    iVar2 = FUN_007d1e20(*(undefined4 *)(iVar1 + 0xcc));
+    if (ind < iVar2) {
       FUN_004a2144(&local_10);
-      iVar3 = FUN_007d5a2c(*(undefined4 *)(iVar2 + 0xcc),ind);
-      *(undefined4 *)(iVar3 + 4) = local_10;
-      *(undefined4 *)(iVar3 + 8) = local_c;
-      *(undefined4 *)(iVar3 + 0xc) = local_8;
-      FUN_007d223c(*(undefined4 *)(iVar2 + 0xcc));
+      iVar2 = FUN_007d5a2c(*(undefined4 *)(iVar1 + 0xcc),ind);
+      *(undefined4 *)(iVar2 + 4) = local_10;
+      *(undefined4 *)(iVar2 + 8) = local_c;
+      *(undefined4 *)(iVar2 + 0xc) = local_8;
+      FUN_007d223c(*(undefined4 *)(iVar1 + 0xcc));
     }
   }
   return;
@@ -265,20 +265,19 @@ void __stdcall GameObjectTrackPointSetByHandle(int gohandle,int ind,float x,floa
 char * __stdcall GetGameObjectTrackPointAnimationNameMoveByHandle(int gohandle)
 
 {
-  undefined4 uVar1;
-  int iVar2;
-  char *pcVar3;
-  undefined4 in_stack_00000008;
+  undefined *root;
+  int iVar1;
+  int in_stack_00000008;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,in_stack_00000008);
-  if (iVar2 == 0) {
-    pcVar3 = (char *)_System_LStrClr(gohandle);
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,in_stack_00000008);
+  if (iVar1 == 0) {
+    gohandle = (int)_System_LStrClr((char **)gohandle);
   }
   else {
-    pcVar3 = (char *)_System_LStrAsg(gohandle,*(undefined4 *)(*(int *)(iVar2 + 0xcc) + 0x4c));
+    _System_LStrAsg((char **)gohandle,*(char **)(*(int *)(iVar1 + 0xcc) + 0x4c));
   }
-  return pcVar3;
+  return (char *)gohandle;
 }
 
 
@@ -292,20 +291,19 @@ char * __stdcall GetGameObjectTrackPointAnimationNameMoveByHandle(int gohandle)
 char * __stdcall GetGameObjectTrackPointAnimationNameStandByHandle(int gohandle)
 
 {
-  undefined4 uVar1;
-  int iVar2;
-  char *pcVar3;
-  undefined4 in_stack_00000008;
+  undefined *root;
+  int iVar1;
+  int in_stack_00000008;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,in_stack_00000008);
-  if (iVar2 == 0) {
-    pcVar3 = (char *)_System_LStrClr(gohandle);
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,in_stack_00000008);
+  if (iVar1 == 0) {
+    gohandle = (int)_System_LStrClr((char **)gohandle);
   }
   else {
-    pcVar3 = (char *)_System_LStrAsg(gohandle,*(undefined4 *)(*(int *)(iVar2 + 0xcc) + 0x50));
+    _System_LStrAsg((char **)gohandle,*(char **)(*(int *)(iVar1 + 0xcc) + 0x50));
   }
-  return pcVar3;
+  return (char *)gohandle;
 }
 
 
@@ -322,19 +320,19 @@ GetGameObjectTrackPointCoordsByIndexByHandle(int gohandle,int index,float *x,flo
 {
   float fVar1;
   float fVar2;
-  undefined4 uVar3;
+  undefined *root;
+  int iVar3;
   int iVar4;
-  int iVar5;
   
-  uVar3 = GetDMScriptRoot();
-  iVar4 = ValidateGameObjectHandle(uVar3,gohandle);
-  if ((iVar4 != 0) && (-1 < index)) {
-    iVar5 = FUN_007d1e20(*(undefined4 *)(iVar4 + 0xcc));
-    if (index < iVar5) {
-      iVar4 = FUN_007d5a2c(*(undefined4 *)(iVar4 + 0xcc),index);
-      fVar1 = *(float *)(iVar4 + 8);
-      fVar2 = *(float *)(iVar4 + 0xc);
-      *x = *(float *)(iVar4 + 4);
+  root = GetDMScriptRoot();
+  iVar3 = ValidateGameObjectHandle(root,gohandle);
+  if ((iVar3 != 0) && (-1 < index)) {
+    iVar4 = FUN_007d1e20(*(undefined4 *)(iVar3 + 0xcc));
+    if (index < iVar4) {
+      iVar3 = FUN_007d5a2c(*(undefined4 *)(iVar3 + 0xcc),index);
+      fVar1 = *(float *)(iVar3 + 8);
+      fVar2 = *(float *)(iVar3 + 0xc);
+      *x = *(float *)(iVar3 + 4);
       *y = fVar1;
       *z = fVar2;
     }
@@ -354,16 +352,16 @@ bool __stdcall GetGameObjectTrackPointCorrectIntervalByHandle(int gohnd)
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
-  int iVar3;
+  undefined *root;
+  int iVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = ValidateGameObjectHandle(uVar2,gohnd);
-  if (iVar3 == 0) {
+  root = GetDMScriptRoot();
+  iVar2 = ValidateGameObjectHandle(root,gohnd);
+  if (iVar2 == 0) {
     uVar1 = 0;
   }
   else {
-    uVar1 = *(undefined1 *)(*(int *)(iVar3 + 0xcc) + 0x108);
+    uVar1 = *(undefined1 *)(*(int *)(iVar2 + 0xcc) + 0x108);
   }
   return (bool)uVar1;
 }
@@ -378,18 +376,18 @@ bool __stdcall GetGameObjectTrackPointCorrectIntervalByHandle(int gohnd)
 int __stdcall GetGameObjectTrackPointCountByHandle(int gohandle)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if (iVar2 == 0) {
-    iVar2 = 0;
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar1 == 0) {
+    iVar1 = 0;
   }
   else {
-    iVar2 = FUN_007d1e20(*(undefined4 *)(iVar2 + 0xcc));
+    iVar1 = FUN_007d1e20(*(undefined4 *)(iVar1 + 0xcc));
   }
-  return iVar2;
+  return iVar1;
 }
 
 
@@ -403,17 +401,17 @@ int __stdcall GetGameObjectTrackPointCountByHandle(int gohandle)
 float __stdcall GetGameObjectTrackPointCurrentPointDirectionXByHandle(int gohandle)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   float local_14 [4];
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if (iVar2 == 0) {
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar1 == 0) {
     local_14[0] = 0.0;
   }
   else {
-    FUN_007d4d78(*(undefined4 *)(iVar2 + 0xcc),local_14);
+    FUN_007d4d78(*(undefined4 *)(iVar1 + 0xcc),local_14);
   }
   return local_14[0];
 }
@@ -429,18 +427,18 @@ float __stdcall GetGameObjectTrackPointCurrentPointDirectionXByHandle(int gohand
 float __stdcall GetGameObjectTrackPointCurrentPointDirectionYByHandle(int gohandle)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   undefined1 local_14 [4];
   float local_10;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if (iVar2 == 0) {
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar1 == 0) {
     local_10 = 0.0;
   }
   else {
-    FUN_007d4d78(*(undefined4 *)(iVar2 + 0xcc),local_14);
+    FUN_007d4d78(*(undefined4 *)(iVar1 + 0xcc),local_14);
   }
   return local_10;
 }
@@ -456,18 +454,18 @@ float __stdcall GetGameObjectTrackPointCurrentPointDirectionYByHandle(int gohand
 float __stdcall GetGameObjectTrackPointCurrentPointDirectionZByHandle(int gohandle)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   undefined1 local_14 [8];
   float local_c;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if (iVar2 == 0) {
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar1 == 0) {
     local_c = 0.0;
   }
   else {
-    FUN_007d4d78(*(undefined4 *)(iVar2 + 0xcc),local_14);
+    FUN_007d4d78(*(undefined4 *)(iVar1 + 0xcc),local_14);
   }
   return local_c;
 }
@@ -483,18 +481,18 @@ float __stdcall GetGameObjectTrackPointCurrentPointDirectionZByHandle(int gohand
 int __stdcall GetGameObjectTrackPointCurrentPointIndexByHandle(int gohandle)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if (iVar2 == 0) {
-    iVar2 = 0;
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar1 == 0) {
+    iVar1 = 0;
   }
   else {
-    iVar2 = *(int *)(*(int *)(iVar2 + 0xcc) + 0x44);
+    iVar1 = *(int *)(*(int *)(iVar1 + 0xcc) + 0x44);
   }
-  return iVar2;
+  return iVar1;
 }
 
 
@@ -507,19 +505,20 @@ int __stdcall GetGameObjectTrackPointCurrentPointIndexByHandle(int gohandle)
 char * __stdcall GetGameObjectTrackPointCurrentPresetByHandle(int gohandle)
 
 {
-  undefined4 uVar1;
-  int iVar2;
-  char *pcVar3;
-  undefined4 in_stack_00000008;
+  undefined *root;
+  int iVar1;
+  char *pcVar2;
+  int in_stack_00000008;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,in_stack_00000008);
-  pcVar3 = (char *)0x0;
-  if ((iVar2 != 0) && (pcVar3 = *(char **)(iVar2 + 0xcc), *(int *)(pcVar3 + 0xec) != 0)) {
-    pcVar3 = (char *)_System_LStrAsg(gohandle,*(undefined4 *)
-                                               (*(int *)(*(int *)(iVar2 + 0xcc) + 0xec) + 8));
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,in_stack_00000008);
+  pcVar2 = (char *)0x0;
+  if ((iVar1 != 0) &&
+     (pcVar2 = *(char **)(iVar1 + 0xcc), *(int *)(*(char **)(iVar1 + 0xcc) + 0xec) != 0)) {
+    _System_LStrAsg((char **)gohandle,*(char **)(*(int *)(*(int *)(iVar1 + 0xcc) + 0xec) + 8));
+    pcVar2 = (char *)gohandle;
   }
-  return pcVar3;
+  return pcVar2;
 }
 
 
@@ -532,18 +531,18 @@ char * __stdcall GetGameObjectTrackPointCurrentPresetByHandle(int gohandle)
 int __stdcall GetGameObjectTrackPointEndPointIndexByHandle(int gohandle)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if (iVar2 == 0) {
-    iVar2 = 0;
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar1 == 0) {
+    iVar1 = 0;
   }
   else {
-    iVar2 = FUN_007d1e2c(*(undefined4 *)(iVar2 + 0xcc));
+    iVar1 = FUN_007d1e2c(*(undefined4 *)(iVar1 + 0xcc));
   }
-  return iVar2;
+  return iVar1;
 }
 
 
@@ -557,16 +556,16 @@ int __stdcall GetGameObjectTrackPointEndPointIndexByHandle(int gohandle)
 void __stdcall GetGameObjectTrackPointExtPoint(int gohandle,float *x,float *y,float *z)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if (iVar2 != 0) {
-    iVar2 = *(int *)(iVar2 + 0xcc);
-    *x = *(float *)(iVar2 + 0x10);
-    *y = *(float *)(iVar2 + 0x14);
-    *z = *(float *)(iVar2 + 0x18);
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar1 != 0) {
+    iVar1 = *(int *)(iVar1 + 0xcc);
+    *x = *(float *)(iVar1 + 0x10);
+    *y = *(float *)(iVar1 + 0x14);
+    *z = *(float *)(iVar1 + 0x18);
   }
   return;
 }
@@ -581,14 +580,14 @@ void __stdcall GetGameObjectTrackPointExtPoint(int gohandle,float *x,float *y,fl
 bool __stdcall GetGameObjectTrackPointExtPointEnabled(int gohandle)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   undefined1 unaff_BL;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if (iVar2 != 0) {
-    unaff_BL = *(undefined1 *)(*(int *)(iVar2 + 0xcc) + 0x1c);
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar1 != 0) {
+    unaff_BL = *(undefined1 *)(*(int *)(iVar1 + 0xcc) + 0x1c);
   }
   return (bool)unaff_BL;
 }
@@ -604,18 +603,18 @@ bool __stdcall GetGameObjectTrackPointExtPointEnabled(int gohandle)
 int __stdcall GetGameObjectTrackPointFollowTheFlagmanPointIndexByHandle(int gohandle)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if (iVar2 == 0) {
-    iVar2 = -1;
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar1 == 0) {
+    iVar1 = -1;
   }
   else {
-    iVar2 = *(int *)(*(int *)(iVar2 + 0xcc) + 300);
+    iVar1 = *(int *)(*(int *)(iVar1 + 0xcc) + 300);
   }
-  return iVar2;
+  return iVar1;
 }
 
 
@@ -629,17 +628,17 @@ int __stdcall GetGameObjectTrackPointFollowTheFlagmanPointIndexByHandle(int goha
 float __stdcall GetGameObjectTrackPointIndexDirectionXByHandle(int gohandle,int index)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   float local_14 [4];
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if (iVar2 == 0) {
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar1 == 0) {
     local_14[0] = 0.0;
   }
   else {
-    FUN_007d4c44(*(undefined4 *)(iVar2 + 0xcc),index,local_14);
+    FUN_007d4c44(*(undefined4 *)(iVar1 + 0xcc),index,local_14);
   }
   return local_14[0];
 }
@@ -655,18 +654,18 @@ float __stdcall GetGameObjectTrackPointIndexDirectionXByHandle(int gohandle,int 
 float __stdcall GetGameObjectTrackPointIndexDirectionYByHandle(int gohandle,int index)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   undefined1 local_14 [4];
   float local_10;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if (iVar2 == 0) {
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar1 == 0) {
     local_10 = 0.0;
   }
   else {
-    FUN_007d4c44(*(undefined4 *)(iVar2 + 0xcc),index,local_14);
+    FUN_007d4c44(*(undefined4 *)(iVar1 + 0xcc),index,local_14);
   }
   return local_10;
 }
@@ -682,18 +681,18 @@ float __stdcall GetGameObjectTrackPointIndexDirectionYByHandle(int gohandle,int 
 float __stdcall GetGameObjectTrackPointIndexDirectionZByHandle(int gohandle,int index)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   undefined1 local_14 [8];
   float local_c;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if (iVar2 == 0) {
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar1 == 0) {
     local_c = 0.0;
   }
   else {
-    FUN_007d4c44(*(undefined4 *)(iVar2 + 0xcc),index,local_14);
+    FUN_007d4c44(*(undefined4 *)(iVar1 + 0xcc),index,local_14);
   }
   return local_c;
 }
@@ -708,19 +707,19 @@ float __stdcall GetGameObjectTrackPointIndexDirectionZByHandle(int gohandle,int 
 float __stdcall GetGameObjectTrackPointMoveStepByHandle(int gohandle)
 
 {
-  undefined4 uVar1;
-  int iVar2;
-  float fVar3;
+  undefined *root;
+  int iVar1;
+  float fVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if (iVar2 == 0) {
-    fVar3 = 0.0;
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar1 == 0) {
+    fVar2 = 0.0;
   }
   else {
-    fVar3 = *(float *)(*(int *)(iVar2 + 0xcc) + 0x30);
+    fVar2 = *(float *)(*(int *)(iVar1 + 0xcc) + 0x30);
   }
-  return fVar3;
+  return fVar2;
 }
 
 
@@ -734,18 +733,18 @@ float __stdcall GetGameObjectTrackPointMoveStepByHandle(int gohandle)
 int __stdcall GetGameObjectTrackPointMoveStepIntervalByHandle(int gohandle)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if (iVar2 == 0) {
-    iVar2 = 0;
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar1 == 0) {
+    iVar1 = 0;
   }
   else {
-    iVar2 = *(int *)(*(int *)(iVar2 + 0xcc) + 0x2c);
+    iVar1 = *(int *)(*(int *)(iVar1 + 0xcc) + 0x2c);
   }
-  return iVar2;
+  return iVar1;
 }
 
 
@@ -758,19 +757,20 @@ int __stdcall GetGameObjectTrackPointMoveStepIntervalByHandle(int gohandle)
 char * __stdcall GetGameObjectTrackPointMovementModeByHandle(int gohandle)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
+  undefined4 uVar2;
   char *pcVar3;
-  undefined4 in_stack_00000008;
+  int in_stack_00000008;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,in_stack_00000008);
-  if (iVar2 == 0) {
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,in_stack_00000008);
+  if (iVar1 == 0) {
     pcVar3 = (char *)FUN_0084707c(0,gohandle);
   }
   else {
-    uVar1 = FUN_007d1cf8(*(undefined4 *)(iVar2 + 0xcc));
-    pcVar3 = (char *)FUN_0084707c(uVar1,gohandle);
+    uVar2 = FUN_007d1cf8(*(undefined4 *)(iVar1 + 0xcc));
+    pcVar3 = (char *)FUN_0084707c(uVar2,gohandle);
   }
   return pcVar3;
 }
@@ -786,20 +786,20 @@ char * __stdcall GetGameObjectTrackPointMovementModeByHandle(int gohandle)
 int __stdcall GetGameObjectTrackPointMovementModeIntByHandle(int gohandle)
 
 {
-  undefined4 uVar1;
-  int iVar2;
-  uint uVar3;
+  undefined *root;
+  int iVar1;
+  uint uVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if (iVar2 == 0) {
-    uVar3 = 0;
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar1 == 0) {
+    uVar2 = 0;
   }
   else {
-    uVar3 = FUN_007d1cf8(*(undefined4 *)(iVar2 + 0xcc));
-    uVar3 = uVar3 & 0x7f;
+    uVar2 = FUN_007d1cf8(*(undefined4 *)(iVar1 + 0xcc));
+    uVar2 = uVar2 & 0x7f;
   }
-  return uVar3;
+  return uVar2;
 }
 
 
@@ -812,19 +812,20 @@ int __stdcall GetGameObjectTrackPointMovementModeIntByHandle(int gohandle)
 char * __stdcall GetGameObjectTrackPointNewPresetByHandle(int gohandle)
 
 {
-  undefined4 uVar1;
-  int iVar2;
-  char *pcVar3;
-  undefined4 in_stack_00000008;
+  undefined *root;
+  int iVar1;
+  char *pcVar2;
+  int in_stack_00000008;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,in_stack_00000008);
-  pcVar3 = (char *)0x0;
-  if ((iVar2 != 0) && (pcVar3 = *(char **)(iVar2 + 0xcc), *(int *)(pcVar3 + 0x11c) != 0)) {
-    pcVar3 = (char *)_System_LStrAsg(gohandle,*(undefined4 *)
-                                               (*(int *)(*(int *)(iVar2 + 0xcc) + 0x11c) + 8));
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,in_stack_00000008);
+  pcVar2 = (char *)0x0;
+  if ((iVar1 != 0) &&
+     (pcVar2 = *(char **)(iVar1 + 0xcc), *(int *)(*(char **)(iVar1 + 0xcc) + 0x11c) != 0)) {
+    _System_LStrAsg((char **)gohandle,*(char **)(*(int *)(*(int *)(iVar1 + 0xcc) + 0x11c) + 8));
+    pcVar2 = (char *)gohandle;
   }
-  return pcVar3;
+  return pcVar2;
 }
 
 
@@ -837,18 +838,19 @@ char * __stdcall GetGameObjectTrackPointNewPresetByHandle(int gohandle)
 char * __stdcall GetGameObjectTrackPointOnStateExtPointReached(int gohandle)
 
 {
-  undefined4 uVar1;
-  int iVar2;
-  char *pcVar3;
-  undefined4 in_stack_00000008;
+  undefined *root;
+  int iVar1;
+  char *pcVar2;
+  int in_stack_00000008;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,in_stack_00000008);
-  pcVar3 = (char *)0x0;
-  if (iVar2 != 0) {
-    pcVar3 = (char *)_System_LStrAsg(gohandle,*(undefined4 *)(*(int *)(iVar2 + 0xcc) + 0x68));
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,in_stack_00000008);
+  pcVar2 = (char *)0x0;
+  if (iVar1 != 0) {
+    _System_LStrAsg((char **)gohandle,*(char **)(*(int *)(iVar1 + 0xcc) + 0x68));
+    pcVar2 = (char *)gohandle;
   }
-  return pcVar3;
+  return pcVar2;
 }
 
 
@@ -862,18 +864,19 @@ char * __stdcall GetGameObjectTrackPointOnStateExtPointReached(int gohandle)
 char * __stdcall GetGameObjectTrackPointOnStatePresetSwitchReached(int gohandle)
 
 {
-  undefined4 uVar1;
-  int iVar2;
-  char *pcVar3;
-  undefined4 in_stack_00000008;
+  undefined *root;
+  int iVar1;
+  char *pcVar2;
+  int in_stack_00000008;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,in_stack_00000008);
-  pcVar3 = (char *)0x0;
-  if (iVar2 != 0) {
-    pcVar3 = (char *)_System_LStrAsg(gohandle,*(undefined4 *)(*(int *)(iVar2 + 0xcc) + 0x118));
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,in_stack_00000008);
+  pcVar2 = (char *)0x0;
+  if (iVar1 != 0) {
+    _System_LStrAsg((char **)gohandle,*(char **)(*(int *)(iVar1 + 0xcc) + 0x118));
+    pcVar2 = (char *)gohandle;
   }
-  return pcVar3;
+  return pcVar2;
 }
 
 
@@ -887,20 +890,19 @@ char * __stdcall GetGameObjectTrackPointOnStatePresetSwitchReached(int gohandle)
 char * __stdcall GetGameObjectTrackPointPresetFBAnimationByHandle(int gohandle)
 
 {
-  undefined4 uVar1;
-  int iVar2;
-  char *pcVar3;
-  undefined4 in_stack_00000008;
+  undefined *root;
+  int iVar1;
+  int in_stack_00000008;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,in_stack_00000008);
-  if (iVar2 == 0) {
-    pcVar3 = (char *)_System_LStrClr(gohandle);
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,in_stack_00000008);
+  if (iVar1 == 0) {
+    gohandle = (int)_System_LStrClr((char **)gohandle);
   }
   else {
-    pcVar3 = (char *)_System_LStrAsg(gohandle,*(undefined4 *)(*(int *)(iVar2 + 0xcc) + 0x120));
+    _System_LStrAsg((char **)gohandle,*(char **)(*(int *)(iVar1 + 0xcc) + 0x120));
   }
-  return pcVar3;
+  return (char *)gohandle;
 }
 
 
@@ -913,19 +915,19 @@ char * __stdcall GetGameObjectTrackPointPresetFBAnimationByHandle(int gohandle)
 bool __stdcall GetGameObjectTrackPointRaycastArrow(int gohandle)
 
 {
-  undefined4 uVar1;
-  int iVar2;
-  bool bVar3;
+  undefined *root;
+  int iVar1;
+  bool bVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if (iVar2 == 0) {
-    bVar3 = true;
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar1 == 0) {
+    bVar2 = true;
   }
   else {
-    bVar3 = (*(byte *)(*(int *)(iVar2 + 0xcc) + 0x49) & 4) == 0;
+    bVar2 = (*(byte *)(*(int *)(iVar1 + 0xcc) + 0x49) & 4) == 0;
   }
-  return bVar3;
+  return bVar2;
 }
 
 
@@ -938,19 +940,19 @@ bool __stdcall GetGameObjectTrackPointRaycastArrow(int gohandle)
 float __stdcall GetGameObjectTrackPointSkipEpsilonByHandle(int gohnd)
 
 {
-  undefined4 uVar1;
-  int iVar2;
-  float fVar3;
+  undefined *root;
+  int iVar1;
+  float fVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohnd);
-  if (iVar2 == 0) {
-    fVar3 = 0.0;
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohnd);
+  if (iVar1 == 0) {
+    fVar2 = 0.0;
   }
   else {
-    fVar3 = *(float *)(*(int *)(iVar2 + 0xcc) + 0x170);
+    fVar2 = *(float *)(*(int *)(iVar1 + 0xcc) + 0x170);
   }
-  return fVar3;
+  return fVar2;
 }
 
 
@@ -963,19 +965,19 @@ float __stdcall GetGameObjectTrackPointSkipEpsilonByHandle(int gohnd)
 float __stdcall GetGameObjectTrackPointSkipFactorByHandle(int gohnd)
 
 {
-  undefined4 uVar1;
-  int iVar2;
-  float fVar3;
+  undefined *root;
+  int iVar1;
+  float fVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohnd);
-  if (iVar2 == 0) {
-    fVar3 = 0.0;
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohnd);
+  if (iVar1 == 0) {
+    fVar2 = 0.0;
   }
   else {
-    fVar3 = *(float *)(*(int *)(iVar2 + 0xcc) + 0x16c);
+    fVar2 = *(float *)(*(int *)(iVar1 + 0xcc) + 0x16c);
   }
-  return fVar3;
+  return fVar2;
 }
 
 
@@ -989,16 +991,16 @@ bool __stdcall GetGameObjectTrackPointSkipPointsByHandle(int gohnd)
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
-  int iVar3;
+  undefined *root;
+  int iVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = ValidateGameObjectHandle(uVar2,gohnd);
-  if (iVar3 == 0) {
+  root = GetDMScriptRoot();
+  iVar2 = ValidateGameObjectHandle(root,gohnd);
+  if (iVar2 == 0) {
     uVar1 = 0;
   }
   else {
-    uVar1 = *(undefined1 *)(*(int *)(iVar3 + 0xcc) + 0x168);
+    uVar1 = *(undefined1 *)(*(int *)(iVar2 + 0xcc) + 0x168);
   }
   return (bool)uVar1;
 }
@@ -1014,18 +1016,18 @@ bool __stdcall GetGameObjectTrackPointSkipPointsByHandle(int gohnd)
 int __stdcall GetGameObjectTrackPointSkipQuadTreeByHandle(int gohnd)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohnd);
-  if (iVar2 == 0) {
-    iVar2 = 0;
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohnd);
+  if (iVar1 == 0) {
+    iVar1 = 0;
   }
   else {
-    iVar2 = *(int *)(*(int *)(iVar2 + 0xcc) + 0x174);
+    iVar1 = *(int *)(*(int *)(iVar1 + 0xcc) + 0x174);
   }
-  return iVar2;
+  return iVar1;
 }
 
 
@@ -1039,18 +1041,18 @@ int __stdcall GetGameObjectTrackPointSkipQuadTreeByHandle(int gohnd)
 int __stdcall GetGameObjectTrackPointStartPointIndexByHandle(int gohandle)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if (iVar2 == 0) {
-    iVar2 = 0;
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar1 == 0) {
+    iVar1 = 0;
   }
   else {
-    iVar2 = FUN_007d1e28(*(undefined4 *)(iVar2 + 0xcc));
+    iVar1 = FUN_007d1e28(*(undefined4 *)(iVar1 + 0xcc));
   }
-  return iVar2;
+  return iVar1;
 }
 
 
@@ -1064,16 +1066,16 @@ int __stdcall GetGameObjectTrackPointStartPointIndexByHandle(int gohandle)
 byte __stdcall GetGameObjectTrackPointTagByIndexByHandle(int gohnd,int index)
 
 {
-  undefined4 uVar1;
+  undefined *root;
+  int iVar1;
   int iVar2;
-  int iVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohnd);
-  if (((iVar2 != 0) && (-1 < index)) &&
-     (iVar3 = FUN_007d1e20(*(undefined4 *)(iVar2 + 0xcc)), index < iVar3)) {
-    iVar2 = FUN_007d5a2c(*(undefined4 *)(iVar2 + 0xcc),index);
-    return *(byte *)(iVar2 + 0x14);
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohnd);
+  if (((iVar1 != 0) && (-1 < index)) &&
+     (iVar2 = FUN_007d1e20(*(undefined4 *)(iVar1 + 0xcc)), index < iVar2)) {
+    iVar1 = FUN_007d5a2c(*(undefined4 *)(iVar1 + 0xcc),index);
+    return *(byte *)(iVar1 + 0x14);
   }
   return 0;
 }
@@ -1088,19 +1090,19 @@ byte __stdcall GetGameObjectTrackPointTagByIndexByHandle(int gohnd,int index)
 float __stdcall GetGameObjectTrackPointTurnStepByHandle(int gohandle)
 
 {
-  undefined4 uVar1;
-  int iVar2;
-  float fVar3;
+  undefined *root;
+  int iVar1;
+  float fVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if (iVar2 == 0) {
-    fVar3 = 0.0;
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar1 == 0) {
+    fVar2 = 0.0;
   }
   else {
-    fVar3 = *(float *)(*(int *)(iVar2 + 0xcc) + 0x38);
+    fVar2 = *(float *)(*(int *)(iVar1 + 0xcc) + 0x38);
   }
-  return fVar3;
+  return fVar2;
 }
 
 
@@ -1114,18 +1116,18 @@ float __stdcall GetGameObjectTrackPointTurnStepByHandle(int gohandle)
 int __stdcall GetGameObjectTrackPointTurnStepIntervalByHandle(int gohandle)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if (iVar2 == 0) {
-    iVar2 = 0;
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar1 == 0) {
+    iVar1 = 0;
   }
   else {
-    iVar2 = *(int *)(*(int *)(iVar2 + 0xcc) + 0x34);
+    iVar1 = *(int *)(*(int *)(iVar1 + 0xcc) + 0x34);
   }
-  return iVar2;
+  return iVar1;
 }
 
 
@@ -1139,19 +1141,19 @@ int __stdcall GetGameObjectTrackPointTurnStepIntervalByHandle(int gohandle)
 bool __stdcall GetGameObjectTrackPointUseAnimationCyclesByHandle(int gohandle)
 
 {
-  undefined4 uVar1;
-  int iVar2;
-  bool bVar3;
+  undefined *root;
+  int iVar1;
+  bool bVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if (iVar2 == 0) {
-    bVar3 = false;
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar1 == 0) {
+    bVar2 = false;
   }
   else {
-    bVar3 = (*(byte *)(*(int *)(iVar2 + 0xcc) + 0x49) & 1) != 0;
+    bVar2 = (*(byte *)(*(int *)(iVar1 + 0xcc) + 0x49) & 1) != 0;
   }
-  return bVar3;
+  return bVar2;
 }
 
 
@@ -1165,16 +1167,16 @@ bool __stdcall GetGameObjectTrackPointVisibleByHandle(int gohnd)
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
-  int iVar3;
+  undefined *root;
+  int iVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = ValidateGameObjectHandle(uVar2,gohnd);
-  if (iVar3 == 0) {
+  root = GetDMScriptRoot();
+  iVar2 = ValidateGameObjectHandle(root,gohnd);
+  if (iVar2 == 0) {
     uVar1 = 0;
   }
   else {
-    uVar1 = *(undefined1 *)(*(int *)(iVar3 + 0xcc) + 4);
+    uVar1 = *(undefined1 *)(*(int *)(iVar2 + 0xcc) + 4);
   }
   return (bool)uVar1;
 }
@@ -1192,14 +1194,14 @@ SetGameObjectTrackPointAnimationNamesByHandle
           (int gohandle,char *animationnamemove,char *animationnamestand)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if (iVar2 != 0) {
-    _System_LStrAsg(*(int *)(iVar2 + 0xcc) + 0x4c,animationnamemove);
-    _System_LStrAsg(*(int *)(iVar2 + 0xcc) + 0x50,animationnamestand);
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar1 != 0) {
+    _System_LStrAsg((char **)(*(int *)(iVar1 + 0xcc) + 0x4c),animationnamemove);
+    _System_LStrAsg((char **)(*(int *)(iVar1 + 0xcc) + 0x50),animationnamestand);
   }
   return;
 }
@@ -1215,13 +1217,13 @@ SetGameObjectTrackPointAnimationNamesByHandle
 void __stdcall SetGameObjectTrackPointCorrectIntervalByHandle(int gohnd,bool val)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohnd);
-  if (iVar2 != 0) {
-    *(bool *)(*(int *)(iVar2 + 0xcc) + 0x108) = val;
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohnd);
+  if (iVar1 != 0) {
+    *(bool *)(*(int *)(iVar1 + 0xcc) + 0x108) = val;
   }
   return;
 }
@@ -1237,13 +1239,13 @@ void __stdcall SetGameObjectTrackPointCorrectIntervalByHandle(int gohnd,bool val
 void __stdcall SetGameObjectTrackPointCurrentPointIndexByHandle(int gohandle,int currentpointindex)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if (iVar2 != 0) {
-    FUN_007d1d34(*(undefined4 *)(iVar2 + 0xcc),currentpointindex);
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar1 != 0) {
+    FUN_007d1d34(*(undefined4 *)(iVar1 + 0xcc),currentpointindex);
   }
   return;
 }
@@ -1259,16 +1261,16 @@ void __stdcall SetGameObjectTrackPointCurrentPointIndexByHandle(int gohandle,int
 void __stdcall SetGameObjectTrackPointCurrentPresetByHandle(int gohandle,char *apreset)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
-  int iVar3;
+  undefined4 uVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = ValidateGameObjectHandle(puVar1,gohandle);
   if (iVar2 != 0) {
-    iVar3 = GetDMScriptRoot();
-    uVar1 = FUN_00872708(*(undefined4 *)(*(int *)(*(int *)(iVar3 + 0x4c) + 0x50) + 0x158),apreset);
-    FUN_007d2144(*(undefined4 *)(iVar2 + 0xcc),uVar1);
+    puVar1 = GetDMScriptRoot();
+    uVar3 = FUN_00872708(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x158),apreset);
+    FUN_007d2144(*(undefined4 *)(iVar2 + 0xcc),uVar3);
   }
   return;
 }
@@ -1283,15 +1285,15 @@ void __stdcall SetGameObjectTrackPointCurrentPresetByHandle(int gohandle,char *a
 void __stdcall SetGameObjectTrackPointExtPoint(int gohandle,float x,float y,float z)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   undefined1 local_10 [12];
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if (iVar2 != 0) {
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar1 != 0) {
     FUN_004a2188(local_10);
-    FUN_007d23d8(*(undefined4 *)(iVar2 + 0xcc),local_10);
+    FUN_007d23d8(*(undefined4 *)(iVar1 + 0xcc),local_10);
   }
   return;
 }
@@ -1307,13 +1309,13 @@ void __stdcall SetGameObjectTrackPointExtPoint(int gohandle,float x,float y,floa
 void __stdcall SetGameObjectTrackPointExtPointEnabled(int gohandle,bool enabled)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if (iVar2 != 0) {
-    FUN_007d23cc(*(undefined4 *)(iVar2 + 0xcc),enabled);
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar1 != 0) {
+    FUN_007d23cc(*(undefined4 *)(iVar1 + 0xcc),enabled);
   }
   return;
 }
@@ -1329,13 +1331,13 @@ void __stdcall SetGameObjectTrackPointExtPointEnabled(int gohandle,bool enabled)
 void __stdcall SetGameObjectTrackPointFollowAnimMove(int gohandle,char *s)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if (iVar2 != 0) {
-    _System_LStrAsg(*(int *)(iVar2 + 0xcc) + 0x14c,s);
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar1 != 0) {
+    _System_LStrAsg((char **)(*(int *)(iVar1 + 0xcc) + 0x14c),s);
   }
   return;
 }
@@ -1351,13 +1353,13 @@ void __stdcall SetGameObjectTrackPointFollowAnimMove(int gohandle,char *s)
 void __stdcall SetGameObjectTrackPointFollowAnimStand(int gohandle,char *s)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if (iVar2 != 0) {
-    _System_LStrAsg(*(int *)(iVar2 + 0xcc) + 0x150,s);
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar1 != 0) {
+    _System_LStrAsg((char **)(*(int *)(iVar1 + 0xcc) + 0x150),s);
   }
   return;
 }
@@ -1373,13 +1375,13 @@ void __stdcall SetGameObjectTrackPointFollowAnimStand(int gohandle,char *s)
 void __stdcall SetGameObjectTrackPointFollowAutoMovement(int gohandle,bool bauto)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if (iVar2 != 0) {
-    *(bool *)(*(int *)(iVar2 + 0xcc) + 0x134) = bauto;
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar1 != 0) {
+    *(bool *)(*(int *)(iVar1 + 0xcc) + 0x134) = bauto;
   }
   return;
 }
@@ -1394,13 +1396,13 @@ void __stdcall SetGameObjectTrackPointFollowAutoMovement(int gohandle,bool bauto
 void __stdcall SetGameObjectTrackPointFollowMaxMoveStep(int gohandle,float max)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if (iVar2 != 0) {
-    *(float *)(*(int *)(iVar2 + 0xcc) + 0x13c) = max;
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar1 != 0) {
+    *(float *)(*(int *)(iVar1 + 0xcc) + 0x13c) = max;
   }
   return;
 }
@@ -1415,13 +1417,13 @@ void __stdcall SetGameObjectTrackPointFollowMaxMoveStep(int gohandle,float max)
 void __stdcall SetGameObjectTrackPointFollowMaxTurnStep(int gohandle,float max)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if (iVar2 != 0) {
-    *(float *)(*(int *)(iVar2 + 0xcc) + 0x144) = max;
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar1 != 0) {
+    *(float *)(*(int *)(iVar1 + 0xcc) + 0x144) = max;
   }
   return;
 }
@@ -1436,13 +1438,13 @@ void __stdcall SetGameObjectTrackPointFollowMaxTurnStep(int gohandle,float max)
 void __stdcall SetGameObjectTrackPointFollowMinMoveStep(int gohandle,float min)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if (iVar2 != 0) {
-    *(float *)(*(int *)(iVar2 + 0xcc) + 0x138) = min;
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar1 != 0) {
+    *(float *)(*(int *)(iVar1 + 0xcc) + 0x138) = min;
   }
   return;
 }
@@ -1457,13 +1459,13 @@ void __stdcall SetGameObjectTrackPointFollowMinMoveStep(int gohandle,float min)
 void __stdcall SetGameObjectTrackPointFollowMinTurnStep(int gohandle,float min)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if (iVar2 != 0) {
-    *(float *)(*(int *)(iVar2 + 0xcc) + 0x140) = min;
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar1 != 0) {
+    *(float *)(*(int *)(iVar1 + 0xcc) + 0x140) = min;
   }
   return;
 }
@@ -1479,13 +1481,13 @@ void __stdcall SetGameObjectTrackPointFollowMinTurnStep(int gohandle,float min)
 void __stdcall SetGameObjectTrackPointFollowMoveMaxRange(int gohandle,float range)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if (iVar2 != 0) {
-    *(float *)(*(int *)(iVar2 + 0xcc) + 0x148) = range;
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar1 != 0) {
+    *(float *)(*(int *)(iVar1 + 0xcc) + 0x148) = range;
   }
   return;
 }
@@ -1501,13 +1503,13 @@ void __stdcall SetGameObjectTrackPointFollowMoveMaxRange(int gohandle,float rang
 void __stdcall SetGameObjectTrackPointFollowTheFlagmanByHandle(int gohandle,int aindex)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if (iVar2 != 0) {
-    *(int *)(*(int *)(iVar2 + 0xcc) + 300) = aindex;
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar1 != 0) {
+    *(int *)(*(int *)(iVar1 + 0xcc) + 300) = aindex;
   }
   return;
 }
@@ -1523,13 +1525,13 @@ void __stdcall SetGameObjectTrackPointFollowTheFlagmanByHandle(int gohandle,int 
 void __stdcall SetGameObjectTrackPointMoveStepByHandle(int gohandle,float movestep)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if (iVar2 != 0) {
-    FUN_007d5cf4(*(undefined4 *)(iVar2 + 0xcc));
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar1 != 0) {
+    FUN_007d5cf4(*(undefined4 *)(iVar1 + 0xcc));
   }
   return;
 }
@@ -1545,13 +1547,13 @@ void __stdcall SetGameObjectTrackPointMoveStepByHandle(int gohandle,float movest
 void __stdcall SetGameObjectTrackPointMoveStepIntervalByHandle(int gohandle,int movestepinterval)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if (iVar2 != 0) {
-    *(int *)(*(int *)(iVar2 + 0xcc) + 0x2c) = movestepinterval;
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar1 != 0) {
+    *(int *)(*(int *)(iVar1 + 0xcc) + 0x2c) = movestepinterval;
   }
   return;
 }
@@ -1567,14 +1569,15 @@ void __stdcall SetGameObjectTrackPointMoveStepIntervalByHandle(int gohandle,int 
 void __stdcall SetGameObjectTrackPointMovementModeByHandle(int gohandle,char *movementmode)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
+  undefined4 uVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if (iVar2 != 0) {
-    uVar1 = FUN_0084709c(movementmode);
-    FUN_007d1aa0(*(undefined4 *)(iVar2 + 0xcc),uVar1);
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar1 != 0) {
+    uVar2 = FUN_0084709c(movementmode);
+    FUN_007d1aa0(*(undefined4 *)(iVar1 + 0xcc),uVar2);
   }
   return;
 }
@@ -1590,16 +1593,16 @@ void __stdcall SetGameObjectTrackPointMovementModeByHandle(int gohandle,char *mo
 void __stdcall SetGameObjectTrackPointNewPresetByHandle(int gohandle,char *apreset)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
-  int iVar3;
+  undefined4 uVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = ValidateGameObjectHandle(puVar1,gohandle);
   if (iVar2 != 0) {
-    iVar3 = GetDMScriptRoot();
-    uVar1 = FUN_00872708(*(undefined4 *)(*(int *)(*(int *)(iVar3 + 0x4c) + 0x50) + 0x158),apreset);
-    FUN_007d20f8(*(undefined4 *)(iVar2 + 0xcc),uVar1);
+    puVar1 = GetDMScriptRoot();
+    uVar3 = FUN_00872708(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x158),apreset);
+    FUN_007d20f8(*(undefined4 *)(iVar2 + 0xcc),uVar3);
   }
   return;
 }
@@ -1615,13 +1618,13 @@ void __stdcall SetGameObjectTrackPointNewPresetByHandle(int gohandle,char *apres
 void __stdcall SetGameObjectTrackPointOnStateExtPointReached(int gohandle,char *state)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if (iVar2 != 0) {
-    _System_LStrAsg(*(int *)(iVar2 + 0xcc) + 0x68,state);
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar1 != 0) {
+    _System_LStrAsg((char **)(*(int *)(iVar1 + 0xcc) + 0x68),state);
   }
   return;
 }
@@ -1637,13 +1640,13 @@ void __stdcall SetGameObjectTrackPointOnStateExtPointReached(int gohandle,char *
 void __stdcall SetGameObjectTrackPointOnStatePresetSwitchReached(int gohandle,char *state)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if (iVar2 != 0) {
-    _System_LStrAsg(*(int *)(iVar2 + 0xcc) + 0x118,state);
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar1 != 0) {
+    _System_LStrAsg((char **)(*(int *)(iVar1 + 0xcc) + 0x118),state);
   }
   return;
 }
@@ -1659,13 +1662,13 @@ void __stdcall SetGameObjectTrackPointOnStatePresetSwitchReached(int gohandle,ch
 void __stdcall SetGameObjectTrackPointPresetFBAnimationByHandle(int gohandle,char *aanim)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if (iVar2 != 0) {
-    _System_LStrAsg(*(int *)(iVar2 + 0xcc) + 0x120,aanim);
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar1 != 0) {
+    _System_LStrAsg((char **)(*(int *)(iVar1 + 0xcc) + 0x120),aanim);
   }
   return;
 }
@@ -1680,13 +1683,13 @@ void __stdcall SetGameObjectTrackPointPresetFBAnimationByHandle(int gohandle,cha
 void __stdcall SetGameObjectTrackPointPresetForceUpdate(int gohandle)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if ((iVar2 != 0) && (*(int *)(*(int *)(iVar2 + 0xcc) + 0xec) != 0)) {
-    FUN_007d4714(*(undefined4 *)(iVar2 + 0xcc));
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if ((iVar1 != 0) && (*(int *)(*(int *)(iVar1 + 0xcc) + 0xec) != 0)) {
+    FUN_007d4714(*(undefined4 *)(iVar1 + 0xcc));
   }
   return;
 }
@@ -1702,17 +1705,17 @@ void __stdcall SetGameObjectTrackPointPresetForceUpdate(int gohandle)
 void __stdcall SetGameObjectTrackPointRaycastArrow(int gohandle,bool araycast)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if (iVar2 != 0) {
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar1 != 0) {
     if (araycast) {
-      *(byte *)(*(int *)(iVar2 + 0xcc) + 0x49) = *(byte *)(*(int *)(iVar2 + 0xcc) + 0x49) & 0xfb;
+      *(byte *)(*(int *)(iVar1 + 0xcc) + 0x49) = *(byte *)(*(int *)(iVar1 + 0xcc) + 0x49) & 0xfb;
     }
     else {
-      *(byte *)(*(int *)(iVar2 + 0xcc) + 0x49) = *(byte *)(*(int *)(iVar2 + 0xcc) + 0x49) | 4;
+      *(byte *)(*(int *)(iVar1 + 0xcc) + 0x49) = *(byte *)(*(int *)(iVar1 + 0xcc) + 0x49) | 4;
     }
   }
   return;
@@ -1729,13 +1732,13 @@ void __stdcall SetGameObjectTrackPointRaycastArrow(int gohandle,bool araycast)
 void __stdcall SetGameObjectTrackPointSkipEpsilonByHandle(int gohnd,float val)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohnd);
-  if (iVar2 != 0) {
-    *(float *)(*(int *)(iVar2 + 0xcc) + 0x170) = val;
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohnd);
+  if (iVar1 != 0) {
+    *(float *)(*(int *)(iVar1 + 0xcc) + 0x170) = val;
   }
   return;
 }
@@ -1751,13 +1754,13 @@ void __stdcall SetGameObjectTrackPointSkipEpsilonByHandle(int gohnd,float val)
 void __stdcall SetGameObjectTrackPointSkipFactorByHandle(int gohnd,float val)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohnd);
-  if (iVar2 != 0) {
-    *(float *)(*(int *)(iVar2 + 0xcc) + 0x16c) = val;
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohnd);
+  if (iVar1 != 0) {
+    *(float *)(*(int *)(iVar1 + 0xcc) + 0x16c) = val;
   }
   return;
 }
@@ -1773,13 +1776,13 @@ void __stdcall SetGameObjectTrackPointSkipFactorByHandle(int gohnd,float val)
 void __stdcall SetGameObjectTrackPointSkipPointsByHandle(int gohnd,bool val)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohnd);
-  if (iVar2 != 0) {
-    *(bool *)(*(int *)(iVar2 + 0xcc) + 0x168) = val;
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohnd);
+  if (iVar1 != 0) {
+    *(bool *)(*(int *)(iVar1 + 0xcc) + 0x168) = val;
   }
   return;
 }
@@ -1795,13 +1798,13 @@ void __stdcall SetGameObjectTrackPointSkipPointsByHandle(int gohnd,bool val)
 void __stdcall SetGameObjectTrackPointSkipQuadTreeByHandle(int gohnd,int val)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohnd);
-  if (iVar2 != 0) {
-    *(int *)(*(int *)(iVar2 + 0xcc) + 0x174) = val;
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohnd);
+  if (iVar1 != 0) {
+    *(int *)(*(int *)(iVar1 + 0xcc) + 0x174) = val;
   }
   return;
 }
@@ -1817,17 +1820,17 @@ void __stdcall SetGameObjectTrackPointSkipQuadTreeByHandle(int gohnd,int val)
 void __stdcall SetGameObjectTrackPointTagByIndexByHandle(int gohnd,int index,byte val)
 
 {
-  undefined4 uVar1;
+  undefined *root;
+  int iVar1;
   int iVar2;
-  int iVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohnd);
-  if ((iVar2 != 0) && (-1 < index)) {
-    iVar3 = FUN_007d1e20(*(undefined4 *)(iVar2 + 0xcc));
-    if (index < iVar3) {
-      iVar2 = FUN_007d5a2c(*(undefined4 *)(iVar2 + 0xcc),index);
-      *(byte *)(iVar2 + 0x14) = val;
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohnd);
+  if ((iVar1 != 0) && (-1 < index)) {
+    iVar2 = FUN_007d1e20(*(undefined4 *)(iVar1 + 0xcc));
+    if (index < iVar2) {
+      iVar1 = FUN_007d5a2c(*(undefined4 *)(iVar1 + 0xcc),index);
+      *(byte *)(iVar1 + 0x14) = val;
     }
   }
   return;
@@ -1844,13 +1847,13 @@ void __stdcall SetGameObjectTrackPointTagByIndexByHandle(int gohnd,int index,byt
 void __stdcall SetGameObjectTrackPointTurnStepByHandle(int gohandle,float turnstep)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if (iVar2 != 0) {
-    *(float *)(*(int *)(iVar2 + 0xcc) + 0x38) = turnstep;
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar1 != 0) {
+    *(float *)(*(int *)(iVar1 + 0xcc) + 0x38) = turnstep;
   }
   return;
 }
@@ -1866,13 +1869,13 @@ void __stdcall SetGameObjectTrackPointTurnStepByHandle(int gohandle,float turnst
 void __stdcall SetGameObjectTrackPointTurnStepIntervalByHandle(int gohandle,int turnstepinterval)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if (iVar2 != 0) {
-    *(int *)(*(int *)(iVar2 + 0xcc) + 0x34) = turnstepinterval;
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar1 != 0) {
+    *(int *)(*(int *)(iVar1 + 0xcc) + 0x34) = turnstepinterval;
   }
   return;
 }
@@ -1889,17 +1892,17 @@ void __stdcall
 SetGameObjectTrackPointUseAnimationCyclesByHandle(int gohandle,bool useanimationcycles)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if (iVar2 != 0) {
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar1 != 0) {
     if (useanimationcycles) {
-      *(byte *)(*(int *)(iVar2 + 0xcc) + 0x49) = *(byte *)(*(int *)(iVar2 + 0xcc) + 0x49) | 1;
+      *(byte *)(*(int *)(iVar1 + 0xcc) + 0x49) = *(byte *)(*(int *)(iVar1 + 0xcc) + 0x49) | 1;
     }
     else {
-      *(byte *)(*(int *)(iVar2 + 0xcc) + 0x49) = *(byte *)(*(int *)(iVar2 + 0xcc) + 0x49) & 0xfe;
+      *(byte *)(*(int *)(iVar1 + 0xcc) + 0x49) = *(byte *)(*(int *)(iVar1 + 0xcc) + 0x49) & 0xfe;
     }
   }
   return;
@@ -1916,13 +1919,13 @@ SetGameObjectTrackPointUseAnimationCyclesByHandle(int gohandle,bool useanimation
 void __stdcall SetGameObjectTrackPointVisibleByHandle(int gohnd,bool val)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohnd);
-  if (iVar2 != 0) {
-    *(bool *)(*(int *)(iVar2 + 0xcc) + 4) = val;
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohnd);
+  if (iVar1 != 0) {
+    *(bool *)(*(int *)(iVar1 + 0xcc) + 4) = val;
   }
   return;
 }

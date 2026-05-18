@@ -108,7 +108,7 @@ char * __stdcall GetParticleCubeNameByIndex(int index)
   int iVar2;
   undefined4 in_stack_00000008;
   
-  _System_LStrClr(index);
+  _System_LStrClr((char **)index);
   GetDMScriptRoot();
   pcVar1 = (char *)GetVisualEffectManager();
   if (*(int *)(pcVar1 + 200) != 0) {
@@ -117,7 +117,8 @@ char * __stdcall GetParticleCubeNameByIndex(int index)
     iVar2 = FUN_00596db0(*(undefined4 *)(iVar2 + 200),in_stack_00000008);
     pcVar1 = (char *)0x0;
     if (iVar2 != 0) {
-      pcVar1 = (char *)_System_LStrAsg(index,*(undefined4 *)(iVar2 + 0xa0));
+      _System_LStrAsg((char **)index,*(char **)(iVar2 + 0xa0));
+      pcVar1 = (char *)index;
     }
   }
   return pcVar1;

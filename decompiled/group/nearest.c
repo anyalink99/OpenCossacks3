@@ -25,11 +25,11 @@
 int __stdcall GetGroupNearestEnemyIndexInDistByHandle(int grhandle,float dist)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     iVar2 = -1;
   }
@@ -50,11 +50,11 @@ int __stdcall GetGroupNearestEnemyIndexInDistByHandle(int grhandle,float dist)
 int __stdcall GetGroupNearestEnemyIndexInFrontByHandle(int grhandle,float dist)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     iVar2 = -1;
   }
@@ -75,11 +75,11 @@ int __stdcall GetGroupNearestEnemyIndexInFrontByHandle(int grhandle,float dist)
 int __stdcall GetGroupNearestEnemyIndexInMyFrontByHandle(int grhandle,float dist)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     iVar2 = -1;
   }
@@ -100,12 +100,12 @@ int __stdcall GetGroupNearestEnemyIndexInMyFrontByHandle(int grhandle,float dist
 int __stdcall GetGroupNearestEnemyIndexInQuarterByHandle(int grhandle,float dist,int rq)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   undefined4 extraout_ECX;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     iVar2 = -1;
   }
@@ -126,11 +126,11 @@ int __stdcall GetGroupNearestEnemyIndexInQuarterByHandle(int grhandle,float dist
 int __stdcall GetGroupNearestFriendIndexInDistByHandle(int grhandle,float dist)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     iVar2 = -1;
   }
@@ -151,12 +151,12 @@ int __stdcall GetGroupNearestFriendIndexInDistByHandle(int grhandle,float dist)
 int __stdcall GetGroupNearestFriendIndexInQuarterByHandle(int grhandle,float dist,int rq)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   undefined4 extraout_ECX;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     iVar2 = -1;
   }
@@ -177,14 +177,14 @@ int __stdcall GetGroupNearestFriendIndexInQuarterByHandle(int grhandle,float dis
 int __stdcall GetGroupNearestGameObjectByHandle(int gohandle,int resgrhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  uVar1 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(uVar1,resgrhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = ValidateGameObjectHandle(puVar1,gohandle);
+  puVar1 = GetDMScriptRoot();
+  iVar3 = FUN_007060d8(puVar1,resgrhandle);
   if ((iVar3 == 0) || (iVar2 == 0)) {
     iVar2 = 0;
   }
@@ -208,11 +208,11 @@ int __stdcall GetGroupNearestGameObjectByHandle(int gohandle,int resgrhandle)
 int __stdcall GetGroupNearestObjectsByHandle(int grhandle,int index)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     iVar2 = 0;
   }

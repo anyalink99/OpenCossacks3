@@ -72,14 +72,14 @@ GetPlayerArmyDirectPathToArmy(int plhandle,int armyindex,int toplhandle,int toar
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   int iVar4;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706180(uVar2,plhandle);
-  uVar2 = GetDMScriptRoot();
-  iVar4 = FUN_00706180(uVar2,toplhandle);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_00706180(puVar2,plhandle);
+  puVar2 = GetDMScriptRoot();
+  iVar4 = FUN_00706180(puVar2,toplhandle);
   if ((iVar3 == 0) || (iVar4 == 0)) {
     uVar1 = 0;
   }
@@ -101,11 +101,11 @@ bool __stdcall GetPlayerArmyDirectPathToEnemyArmy(int plhandle,int armyindex,int
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706180(uVar2,plhandle);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_00706180(puVar2,plhandle);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
@@ -127,11 +127,11 @@ void __stdcall
 GetPlayerArmyDirectionByHandle(int plhandle,int armyindex,bool enemyarmy,float *dirx,float *diry)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
   *dirx = 0.0;
   *diry = 0.0;
   if (iVar2 != 0) {
@@ -164,7 +164,7 @@ GetPlayerArmyDirectionToArmyByHandle
           float *angle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
   float10 in_ST0;
@@ -176,11 +176,11 @@ GetPlayerArmyDirectionToArmyByHandle
   float local_c;
   int local_8;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
   local_8 = armyindex;
-  uVar1 = GetDMScriptRoot();
-  iVar3 = FUN_00706180(uVar1,toplhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar3 = FUN_00706180(puVar1,toplhandle);
   *dirx = 0.0;
   *diry = 1.0;
   *angle = 0.0;
@@ -227,7 +227,7 @@ GetPlayerArmyDirectionToEnemyArmyByHandle
           (int plhandle,int armyindex,int enemyarmyindex,float *dirx,float *diry,float *angle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
   float10 in_ST0;
@@ -238,8 +238,8 @@ GetPlayerArmyDirectionToEnemyArmyByHandle
   undefined4 local_c;
   float local_8;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
   *dirx = 0.0;
   *diry = 1.0;
   *angle = 0.0;
@@ -285,9 +285,10 @@ GetPlayerArmyDirectionToGroupByHandle
           float *angle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
-  int iVar3;
+  undefined4 uVar3;
+  int iVar4;
   float10 in_ST1;
   undefined1 local_3c [12];
   float local_30 [2];
@@ -301,10 +302,10 @@ GetPlayerArmyDirectionToGroupByHandle
   int local_c;
   int local_8;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhandle);
-  uVar1 = GetDMScriptRoot();
-  local_c = FUN_007060d8(uVar1,togrhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
+  puVar1 = GetDMScriptRoot();
+  local_c = FUN_007060d8(puVar1,togrhandle);
   *dirx = 0.0;
   *diry = 0.0;
   *angle = 0.0;
@@ -320,17 +321,17 @@ GetPlayerArmyDirectionToGroupByHandle
       local_18 = *(undefined4 *)PTR_DAT_008fc308;
       local_14 = *(undefined4 *)(PTR_DAT_008fc308 + 4);
       local_10 = *(undefined4 *)(PTR_DAT_008fc308 + 8);
-      iVar3 = *(int *)(*(int *)(iVar2 + 8) + 0xc);
-      if (-1 < iVar3 + -1) {
+      iVar4 = *(int *)(*(int *)(iVar2 + 8) + 0xc);
+      if (-1 < iVar4 + -1) {
         local_8 = 0;
         do {
-          uVar1 = FUN_0089df30(*(undefined4 *)(iVar2 + 8),local_8);
-          FUN_007b3c28(uVar1);
-          FUN_007b40c4(uVar1,local_3c);
+          uVar3 = FUN_0089df30(*(undefined4 *)(iVar2 + 8),local_8);
+          FUN_007b3c28(uVar3);
+          FUN_007b40c4(uVar3,local_3c);
           FUN_004a23f8(&local_18,local_3c);
           local_8 = local_8 + 1;
-          iVar3 = iVar3 + -1;
-        } while (iVar3 != 0);
+          iVar4 = iVar4 + -1;
+        } while (iVar4 != 0);
       }
       if (0 < *(int *)(*(int *)(iVar2 + 8) + 0xc)) {
         FUN_004a35d4(&local_18);
@@ -365,16 +366,16 @@ GetPlayerArmyDistAndDirToArmyByHandle
           float *diry)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
   float local_10 [2];
   float local_8;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhandle);
-  uVar1 = GetDMScriptRoot();
-  iVar3 = FUN_00706180(uVar1,toplhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar3 = FUN_00706180(puVar1,toplhandle);
   if ((iVar2 == 0) || (iVar3 == 0)) {
     *dist = 0.0;
     *dirx = 1.0;
@@ -401,13 +402,13 @@ GetPlayerArmyDistAndDirToEnemyArmyByHandle
           (int plhandle,int armyindex,int enemyarmyindex,float *dist,float *dirx,float *diry)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   float local_10 [2];
   float local_8;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
   if (iVar2 == 0) {
     *dist = 0.0;
     *dirx = 1.0;
@@ -432,14 +433,14 @@ GetPlayerArmyDistAndDirToEnemyArmyByHandle
 float __stdcall GetPlayerArmyDistToEnemyArmyByHandle(int plhandle,int armyindex,int enemyarmyindex)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
   int iVar4;
   float fVar5;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
   if (iVar2 == 0) {
     fVar5 = 0.0;
   }
@@ -468,15 +469,15 @@ float __stdcall
 GetPlayerArmyDistanceByHandle(int plhandle,int armyindex,int toplhandle,int toarmyindex)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
   float fVar4;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhandle);
-  uVar1 = GetDMScriptRoot();
-  iVar3 = FUN_00706180(uVar1,toplhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar3 = FUN_00706180(puVar1,toplhandle);
   if ((iVar2 == 0) || (iVar3 == 0)) {
     fVar4 = 0.0;
   }
@@ -497,12 +498,12 @@ GetPlayerArmyDistanceByHandle(int plhandle,int armyindex,int toplhandle,int toar
 float __stdcall GetPlayerArmyDistanceToPointByHandle(int plhandle,int armyindex,float px,float pz)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   float fVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
   if (iVar2 == 0) {
     fVar3 = 0.0;
   }
@@ -514,7 +515,7 @@ float __stdcall GetPlayerArmyDistanceToPointByHandle(int plhandle,int armyindex,
 
 
 // --- GetPlayerArmyFloatValueByHandle  @00696e00  body=163  c=0/7 ---
-//   callees: FUN_00405424, FUN_00405498, FUN_00706180, FUN_0078a03c, FUN_008653e4, FUN_0089a5d4, GetDMScriptRoot
+//   callees: FUN_00405498, FUN_00706180, FUN_0078a03c, FUN_008653e4, FUN_0089a5d4, GetDMScriptRoot, _System_LStrArrayClr
 
 
 /* DWS-native: function GetPlayerArmyFloatValueByHandle(plhandle: Integer; armyindex: Integer;
@@ -524,50 +525,49 @@ float __stdcall
 GetPlayerArmyFloatValueByHandle(int plhandle,int armyindex,bool enemyarmy,char *name)
 
 {
-  undefined1 *puVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
+  int iVar2;
   int iVar3;
-  int iVar4;
-  float fVar5;
+  char **array_ptr;
   undefined4 *in_FS_OFFSET;
   float10 in_ST0;
   undefined4 uStack_24;
   undefined1 *puStack_20;
   undefined1 *puStack_1c;
-  undefined4 local_10;
+  char *local_10;
   undefined4 local_c;
   float local_8;
   
   puStack_1c = &stack0xfffffffc;
   local_8 = 0.0;
   local_c = 0;
-  local_10 = 0;
+  local_10 = (char *)0x0;
   puStack_20 = &LAB_00696ea3;
   uStack_24 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_24;
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706180(uVar2,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
   if (enemyarmy) {
-    iVar4 = FUN_0078a03c(*(undefined4 *)(iVar3 + 0x6c),armyindex);
+    iVar3 = FUN_0078a03c(*(undefined4 *)(iVar2 + 0x6c),armyindex);
   }
   else {
-    iVar4 = FUN_0078a03c(*(undefined4 *)(iVar3 + 0x68),armyindex);
+    iVar3 = FUN_0078a03c(*(undefined4 *)(iVar2 + 0x68),armyindex);
   }
-  if ((iVar3 == 0) || (iVar4 == 0)) {
+  if ((iVar2 == 0) || (iVar3 == 0)) {
     local_8 = 0.0;
   }
   else {
     FUN_00405498(&local_c,name);
-    FUN_008653e4(*(undefined4 *)(iVar4 + 0x9c),local_c,&local_10,0,0,0);
+    FUN_008653e4(*(undefined4 *)(iVar3 + 0x9c),local_c,&local_10,0,0,0);
     FUN_0089a5d4(local_10);
     local_8 = (float)in_ST0;
   }
-  puVar1 = puStack_1c;
   *in_FS_OFFSET = uStack_24;
   puStack_1c = &LAB_00696eaa;
+  array_ptr = &local_10;
   puStack_20 = (undefined1 *)0x696ea2;
-  fVar5 = (float)FUN_00405424(&local_10,2,puVar1);
-  return fVar5;
+  _System_LStrArrayClr(array_ptr,2);
+  return (float)array_ptr;
 }
 
 
@@ -582,46 +582,44 @@ float __stdcall
 GetPlayerArmyFloatValueIndByHandle(int plhandle,int armyindex,bool enemyarmy,int index)
 
 {
-  undefined1 *puVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
+  int iVar2;
   int iVar3;
-  int iVar4;
-  float fVar5;
+  char *pcVar4;
   undefined4 *in_FS_OFFSET;
   float10 in_ST0;
   undefined4 uStack_20;
   undefined1 *puStack_1c;
   undefined1 *puStack_18;
-  undefined4 local_c;
+  char *local_c;
   float local_8;
   
   puStack_18 = &stack0xfffffffc;
-  local_c = 0;
+  local_c = (char *)0x0;
   puStack_1c = &LAB_0069722b;
   uStack_20 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_20;
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706180(uVar2,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
   if (enemyarmy) {
-    iVar4 = FUN_0078a03c(*(undefined4 *)(iVar3 + 0x6c),armyindex);
+    iVar3 = FUN_0078a03c(*(undefined4 *)(iVar2 + 0x6c),armyindex);
   }
   else {
-    iVar4 = FUN_0078a03c(*(undefined4 *)(iVar3 + 0x68),armyindex);
+    iVar3 = FUN_0078a03c(*(undefined4 *)(iVar2 + 0x68),armyindex);
   }
-  if ((iVar3 == 0) || (iVar4 == 0)) {
+  if ((iVar2 == 0) || (iVar3 == 0)) {
     local_8 = 0.0;
   }
   else {
-    FUN_008653ac(*(undefined4 *)(iVar4 + 0x9c),index,&local_c,0,0,0);
+    FUN_008653ac(*(undefined4 *)(iVar3 + 0x9c),index,&local_c,0,0,0);
     FUN_0089a5d4(local_c);
     local_8 = (float)in_ST0;
   }
-  puVar1 = puStack_18;
   *in_FS_OFFSET = uStack_20;
   puStack_18 = &LAB_00697232;
   puStack_1c = (undefined1 *)0x69722a;
-  fVar5 = (float)_System_LStrClr(&local_c,uStack_20,puVar1);
-  return fVar5;
+  pcVar4 = _System_LStrClr(&local_c);
+  return (float)pcVar4;
 }
 
 
@@ -636,13 +634,13 @@ void __stdcall
 GetPlayerArmyFrontCenterByHandle(int plhandle,int armyindex,bool enemyarmy,float *posx,float *posz)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
   *posx = 0.0;
   *posz = 0.0;
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
   if (iVar2 != 0) {
     if (enemyarmy) {
       iVar2 = FUN_0078a03c(*(undefined4 *)(iVar2 + 0x6c),armyindex);
@@ -674,7 +672,7 @@ GetPlayerArmyFrontCenterDirToArmyByHandle
           float *angle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
   float10 in_ST0;
@@ -685,11 +683,11 @@ GetPlayerArmyFrontCenterDirToArmyByHandle
   float local_c;
   int local_8;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
   local_8 = armyindex;
-  uVar1 = GetDMScriptRoot();
-  iVar3 = FUN_00706180(uVar1,toplhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar3 = FUN_00706180(puVar1,toplhandle);
   *dirx = 0.0;
   *diry = 1.0;
   *angle = 0.0;
@@ -736,7 +734,7 @@ GetPlayerArmyFrontCenterDirToEnemyArmyByHandle
           (int plhandle,int armyindex,int enemyarmyindex,float *dirx,float *diry,float *angle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
   float10 in_ST0;
@@ -746,8 +744,8 @@ GetPlayerArmyFrontCenterDirToEnemyArmyByHandle
   undefined4 local_c;
   float local_8;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
   *dirx = 0.0;
   *diry = 1.0;
   *angle = 0.0;
@@ -790,15 +788,15 @@ GetPlayerArmyFrontCenterDistToArmyByHandle
           (int plhandle,int armyindex,int toplhandle,int toarmyindex)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
   float fVar4;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhandle);
-  uVar1 = GetDMScriptRoot();
-  iVar3 = FUN_00706180(uVar1,toplhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar3 = FUN_00706180(puVar1,toplhandle);
   if ((iVar2 == 0) || (iVar3 == 0)) {
     fVar4 = 0.0;
   }
@@ -820,12 +818,12 @@ float __stdcall
 GetPlayerArmyFrontCenterDistToEnemyArmyByHandle(int plhandle,int armyindex,int enemyarmyindex)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   float fVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
   if (iVar2 == 0) {
     fVar3 = 0.0;
   }
@@ -846,13 +844,13 @@ GetPlayerArmyFrontCenterDistToEnemyArmyByHandle(int plhandle,int armyindex,int e
 float __stdcall GetPlayerArmyHeightByHandle(int plhandle,int armyindex,bool enemyarmy)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   float fVar3;
   undefined1 local_14 [16];
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
   if (iVar2 == 0) {
     fVar3 = 0.0;
   }
@@ -885,42 +883,41 @@ float __stdcall GetPlayerArmyHeightByHandle(int plhandle,int armyindex,bool enem
 int __stdcall GetPlayerArmyIndexOfNameByHandle(int plhandle,char *name,bool enemyarmy)
 
 {
-  undefined1 *puVar1;
-  undefined4 uVar2;
-  int iVar3;
+  undefined *puVar1;
+  int iVar2;
+  char *pcVar3;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_18;
   undefined1 *puStack_14;
   undefined1 *puStack_10;
-  undefined4 local_8;
+  char *local_8;
   
   puStack_10 = &stack0xfffffffc;
-  local_8 = 0;
+  local_8 = (char *)0x0;
   puStack_14 = &LAB_006965af;
   uStack_18 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_18;
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706180(uVar2,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
   FUN_00405498(&local_8,name);
-  if (iVar3 != 0) {
+  if (iVar2 != 0) {
     if (enemyarmy) {
-      FUN_0078a37c(*(undefined4 *)(iVar3 + 0x6c),local_8);
+      FUN_0078a37c(*(undefined4 *)(iVar2 + 0x6c),local_8);
     }
     else {
-      FUN_0078a37c(*(undefined4 *)(iVar3 + 0x68),local_8);
+      FUN_0078a37c(*(undefined4 *)(iVar2 + 0x68),local_8);
     }
   }
-  puVar1 = puStack_10;
   *in_FS_OFFSET = uStack_18;
   puStack_10 = &LAB_006965b6;
   puStack_14 = (undefined1 *)0x6965ae;
-  iVar3 = _System_LStrClr(&local_8,uStack_18,puVar1);
-  return iVar3;
+  pcVar3 = _System_LStrClr(&local_8);
+  return (int)pcVar3;
 }
 
 
 // --- GetPlayerArmyIntValueByHandle  @00696cb0  body=152  c=0/7 ---
-//   callees: FUN_00405424, FUN_00405498, FUN_0040c9b4, FUN_00706180, FUN_0078a03c, FUN_008653e4, GetDMScriptRoot
+//   callees: FUN_00405498, FUN_0040c9b4, FUN_00706180, FUN_0078a03c, FUN_008653e4, GetDMScriptRoot, _System_LStrArrayClr
 
 
 /* DWS-native: function GetPlayerArmyIntValueByHandle(plhandle: Integer; armyindex: Integer;
@@ -929,42 +926,42 @@ int __stdcall GetPlayerArmyIndexOfNameByHandle(int plhandle,char *name,bool enem
 int __stdcall GetPlayerArmyIntValueByHandle(int plhandle,int armyindex,bool enemyarmy,char *name)
 
 {
-  undefined1 *puVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
+  int iVar2;
   int iVar3;
-  int iVar4;
+  char **array_ptr;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_20;
   undefined1 *puStack_1c;
   undefined1 *puStack_18;
-  undefined4 local_c;
+  char *local_c;
   undefined4 local_8;
   
   puStack_18 = &stack0xfffffffc;
   local_8 = 0;
-  local_c = 0;
+  local_c = (char *)0x0;
   puStack_1c = &LAB_00696d48;
   uStack_20 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_20;
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706180(uVar2,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
   if (enemyarmy) {
-    iVar4 = FUN_0078a03c(*(undefined4 *)(iVar3 + 0x6c),armyindex);
+    iVar3 = FUN_0078a03c(*(undefined4 *)(iVar2 + 0x6c),armyindex);
   }
   else {
-    iVar4 = FUN_0078a03c(*(undefined4 *)(iVar3 + 0x68),armyindex);
+    iVar3 = FUN_0078a03c(*(undefined4 *)(iVar2 + 0x68),armyindex);
   }
-  if ((iVar3 != 0) && (iVar4 != 0)) {
+  if ((iVar2 != 0) && (iVar3 != 0)) {
     FUN_00405498(&local_8,name);
-    FUN_008653e4(*(undefined4 *)(iVar4 + 0x9c),local_8,&local_c);
+    FUN_008653e4(*(undefined4 *)(iVar3 + 0x9c),local_8,&local_c);
     FUN_0040c9b4(local_c,0);
   }
-  puVar1 = puStack_18;
   *in_FS_OFFSET = uStack_20;
   puStack_18 = &LAB_00696d4f;
+  array_ptr = &local_c;
   puStack_1c = (undefined1 *)0x696d47;
-  iVar3 = FUN_00405424(&local_c,2,puVar1);
-  return iVar3;
+  _System_LStrArrayClr(array_ptr,2);
+  return (int)array_ptr;
 }
 
 
@@ -978,39 +975,38 @@ int __stdcall GetPlayerArmyIntValueByHandle(int plhandle,int armyindex,bool enem
 int __stdcall GetPlayerArmyIntValueIndByHandle(int plhandle,int armyindex,bool enemyarmy,int index)
 
 {
-  undefined1 *puVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
+  int iVar2;
   int iVar3;
-  int iVar4;
+  char *pcVar4;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_1c;
   undefined1 *puStack_18;
   undefined1 *puStack_14;
-  undefined4 local_8;
+  char *local_8;
   
   puStack_14 = &stack0xfffffffc;
-  local_8 = 0;
+  local_8 = (char *)0x0;
   puStack_18 = &LAB_006970ec;
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706180(uVar2,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
   if (enemyarmy) {
-    iVar4 = FUN_0078a03c(*(undefined4 *)(iVar3 + 0x6c),armyindex);
+    iVar3 = FUN_0078a03c(*(undefined4 *)(iVar2 + 0x6c),armyindex);
   }
   else {
-    iVar4 = FUN_0078a03c(*(undefined4 *)(iVar3 + 0x68),armyindex);
+    iVar3 = FUN_0078a03c(*(undefined4 *)(iVar2 + 0x68),armyindex);
   }
-  if ((iVar3 != 0) && (iVar4 != 0)) {
-    FUN_008653ac(*(undefined4 *)(iVar4 + 0x9c),index,&local_8);
+  if ((iVar2 != 0) && (iVar3 != 0)) {
+    FUN_008653ac(*(undefined4 *)(iVar3 + 0x9c),index,&local_8);
     FUN_0040c9b4(local_8,0);
   }
-  puVar1 = puStack_14;
   *in_FS_OFFSET = uStack_1c;
   puStack_14 = &LAB_006970f3;
   puStack_18 = (undefined1 *)0x6970eb;
-  iVar3 = _System_LStrClr(&local_8,uStack_1c,puVar1);
-  return iVar3;
+  pcVar4 = _System_LStrClr(&local_8);
+  return (int)pcVar4;
 }
 
 
@@ -1024,16 +1020,15 @@ int __stdcall GetPlayerArmyIntValueIndByHandle(int plhandle,int armyindex,bool e
 char * __stdcall GetPlayerArmyNameOfIndex(int plhandle,int armyindex,bool enemyarmy)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
-  char *pcVar3;
   undefined3 in_stack_0000000d;
   char in_stack_00000010;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,armyindex);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,armyindex);
   if (iVar2 == 0) {
-    pcVar3 = (char *)_System_LStrClr(plhandle);
+    plhandle = (int)_System_LStrClr((char **)plhandle);
   }
   else {
     if (in_stack_00000010 == '\0') {
@@ -1043,13 +1038,13 @@ char * __stdcall GetPlayerArmyNameOfIndex(int plhandle,int armyindex,bool enemya
       iVar2 = FUN_0078a03c(*(undefined4 *)(iVar2 + 0x6c),_enemyarmy);
     }
     if (iVar2 == 0) {
-      pcVar3 = (char *)_System_LStrClr(plhandle);
+      plhandle = (int)_System_LStrClr((char **)plhandle);
     }
     else {
-      pcVar3 = (char *)_System_LStrAsg(plhandle,*(undefined4 *)(iVar2 + 4));
+      _System_LStrAsg((char **)plhandle,*(char **)(iVar2 + 4));
     }
   }
-  return pcVar3;
+  return (char *)plhandle;
 }
 
 
@@ -1064,13 +1059,13 @@ void __stdcall
 GetPlayerArmyPositionByHandle(int plhandle,int armyindex,bool enemyarmy,float *posx,float *posy)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   float local_10 [2];
   float local_8;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
   *posx = 0.0;
   *posy = 0.0;
   if (iVar2 != 0) {
@@ -1102,15 +1097,15 @@ GetPlayerArmyRelativeQuarterByHandle
           (int plhandle,int armyindex,int toplhandle,int toarmyindex,float fov)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
   uint uVar4;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhandle);
-  uVar1 = GetDMScriptRoot();
-  iVar3 = FUN_00706180(uVar1,toplhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar3 = FUN_00706180(puVar1,toplhandle);
   if ((iVar2 == 0) || (iVar3 == 0)) {
     uVar4 = 0;
   }
@@ -1134,12 +1129,12 @@ GetPlayerArmyRelativeQuarterToEnemyArmyByHandle
           (int plhandle,int armyindex,int enemyarmyindex,float fov)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   uint uVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
   if (iVar2 == 0) {
     uVar3 = 0;
   }
@@ -1163,15 +1158,15 @@ GetPlayerArmyRelativeQuarterToGroupByHandle
           (int plhandle,int armyindex,int togrhandle,float fov,bool enemyarmy)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
   uint uVar4;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhandle);
-  uVar1 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(uVar1,togrhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar3 = FUN_007060d8(puVar1,togrhandle);
   if ((iVar2 == 0) || (iVar3 == 0)) {
     uVar4 = 0;
   }
@@ -1197,11 +1192,11 @@ GetPlayerArmyRelativeQuarterToGroupByHandle
 int __stdcall GetPlayerArmyStackCountByHandle(int plhandle,int armyindex,bool enemyarmy)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -1224,7 +1219,7 @@ int __stdcall GetPlayerArmyStackCountByHandle(int plhandle,int armyindex,bool en
 
 
 // --- GetPlayerArmyStackKeyValueByHandle  @00699ecc  body=179  c=0/8 ---
-//   callees: FUN_00405424, FUN_00706180, FUN_0078a03c, FUN_00865374, FUN_008653ac, FUN_00866100, GetDMScriptRoot, _System_LStrAsg
+//   callees: FUN_00706180, FUN_0078a03c, FUN_00865374, FUN_008653ac, FUN_00866100, GetDMScriptRoot, _System_LStrArrayClr, _System_LStrAsg
 
 
 /* DWS-native: procedure GetPlayerArmyStackKeyValueByHandle(plhandle: Integer; armyindex: Integer;
@@ -1235,47 +1230,45 @@ GetPlayerArmyStackKeyValueByHandle
           (int plhandle,int armyindex,bool enemyarmy,int stackindex,char **key,char **value)
 
 {
-  undefined1 *puVar1;
-  char cVar2;
-  undefined4 uVar3;
-  int iVar4;
+  char cVar1;
+  undefined *puVar2;
+  int iVar3;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_20;
   undefined1 *puStack_1c;
   undefined1 *puStack_18;
-  undefined4 local_c;
-  undefined4 local_8;
+  char *local_c;
+  char *local_8;
   
   puStack_18 = &stack0xfffffffc;
-  local_8 = 0;
-  local_c = 0;
+  local_8 = (char *)0x0;
+  local_c = (char *)0x0;
   puStack_1c = &LAB_00699f7f;
   uStack_20 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_20;
-  uVar3 = GetDMScriptRoot();
-  iVar4 = FUN_00706180(uVar3,plhandle);
-  if (iVar4 != 0) {
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_00706180(puVar2,plhandle);
+  if (iVar3 != 0) {
     if (enemyarmy) {
-      iVar4 = FUN_0078a03c(*(undefined4 *)(iVar4 + 0x6c),armyindex);
+      iVar3 = FUN_0078a03c(*(undefined4 *)(iVar3 + 0x6c),armyindex);
     }
     else {
-      iVar4 = FUN_0078a03c(*(undefined4 *)(iVar4 + 0x68),armyindex);
+      iVar3 = FUN_0078a03c(*(undefined4 *)(iVar3 + 0x68),armyindex);
     }
-    if (iVar4 != 0) {
-      cVar2 = FUN_00866100(*(undefined4 *)(iVar4 + 0x9c),stackindex);
-      if (cVar2 != '\0') {
-        FUN_00865374(*(undefined4 *)(iVar4 + 0x9c),stackindex,&local_8);
+    if (iVar3 != 0) {
+      cVar1 = FUN_00866100(*(undefined4 *)(iVar3 + 0x9c),stackindex);
+      if (cVar1 != '\0') {
+        FUN_00865374(*(undefined4 *)(iVar3 + 0x9c),stackindex,&local_8);
         _System_LStrAsg(key,local_8);
-        FUN_008653ac(*(undefined4 *)(iVar4 + 0x9c),stackindex,&local_c);
+        FUN_008653ac(*(undefined4 *)(iVar3 + 0x9c),stackindex,&local_c);
         _System_LStrAsg(value,local_c);
       }
     }
   }
-  puVar1 = puStack_18;
   *in_FS_OFFSET = uStack_20;
   puStack_18 = &LAB_00699f86;
   puStack_1c = (undefined1 *)0x699f7e;
-  FUN_00405424(&local_c,2,puVar1);
+  _System_LStrArrayClr(&local_c,2);
   return;
 }
 
@@ -1292,11 +1285,11 @@ GetPlayerArmyStretchPosByHandle(int plhandle,int armyindex,bool enemyarmy,float 
 
 {
   float fVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706180(uVar2,plhandle);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_00706180(puVar2,plhandle);
   if (iVar3 != 0) {
     if (enemyarmy) {
       iVar3 = FUN_0078a03c(*(undefined4 *)(iVar3 + 0x6c),armyindex);
@@ -1327,15 +1320,15 @@ GetPlayerArmyStretchPosDistAndDirToArmy
           float diry)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
   undefined1 local_10 [12];
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhandle);
-  uVar1 = GetDMScriptRoot();
-  iVar3 = FUN_00706180(uVar1,toplhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar3 = FUN_00706180(puVar1,toplhandle);
   if ((iVar2 != 0) && (iVar3 != 0)) {
     FUN_0078ca78(*(undefined4 *)(iVar2 + 0x68),armyindex,iVar3,local_10,&dist,toarmyindex);
   }
@@ -1355,13 +1348,13 @@ GetPlayerArmyStretchPosDistAndDirToEnemyArmy
           (int plhandle,int armyindex,int enemyarmyindex,float *dist,float *dirx,float *diry)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   float local_10 [2];
   float local_8;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
   if (iVar2 == 0) {
     *dist = 0.0;
     *dirx = 1.0;
@@ -1386,16 +1379,15 @@ GetPlayerArmyStretchPosDistAndDirToEnemyArmy
 char * __stdcall GetPlayerArmyTagByHandle(int plhandle,int armyindex,bool enemyarmy)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
-  char *pcVar3;
   undefined3 in_stack_0000000d;
   char in_stack_00000010;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,armyindex);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,armyindex);
   if (iVar2 == 0) {
-    pcVar3 = (char *)_System_LStrClr(plhandle);
+    plhandle = (int)_System_LStrClr((char **)plhandle);
   }
   else {
     if (in_stack_00000010 == '\0') {
@@ -1405,13 +1397,13 @@ char * __stdcall GetPlayerArmyTagByHandle(int plhandle,int armyindex,bool enemya
       iVar2 = FUN_0078a03c(*(undefined4 *)(iVar2 + 0x6c),_enemyarmy);
     }
     if (iVar2 == 0) {
-      pcVar3 = (char *)_System_LStrClr(plhandle);
+      plhandle = (int)_System_LStrClr((char **)plhandle);
     }
     else {
-      pcVar3 = (char *)_System_LStrAsg(plhandle,*(undefined4 *)(iVar2 + 0xa4));
+      _System_LStrAsg((char **)plhandle,*(char **)(iVar2 + 0xa4));
     }
   }
-  return pcVar3;
+  return (char *)plhandle;
 }
 
 
@@ -1425,45 +1417,43 @@ char * __stdcall GetPlayerArmyTagByHandle(int plhandle,int armyindex,bool enemya
 char * __stdcall GetPlayerArmyValueByHandle(int plhandle,int armyindex,bool enemyarmy,char *name)
 
 {
-  undefined1 *puVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
+  int iVar2;
   int iVar3;
-  int iVar4;
-  char *pcVar5;
+  char *pcVar4;
   undefined4 *in_FS_OFFSET;
   undefined3 in_stack_0000000d;
   undefined4 in_stack_00000014;
   undefined4 uStack_1c;
   undefined1 *puStack_18;
   undefined1 *puStack_14;
-  undefined4 local_8;
+  char *local_8;
   
   puStack_14 = &stack0xfffffffc;
-  local_8 = 0;
+  local_8 = (char *)0x0;
   puStack_18 = &LAB_00696bfb;
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706180(uVar2,armyindex);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,armyindex);
   if ((char)name == '\0') {
-    iVar4 = FUN_0078a03c(*(undefined4 *)(iVar3 + 0x68),_enemyarmy);
+    iVar3 = FUN_0078a03c(*(undefined4 *)(iVar2 + 0x68),_enemyarmy);
   }
   else {
-    iVar4 = FUN_0078a03c(*(undefined4 *)(iVar3 + 0x6c),_enemyarmy);
+    iVar3 = FUN_0078a03c(*(undefined4 *)(iVar2 + 0x6c),_enemyarmy);
   }
-  if ((iVar3 == 0) || (iVar4 == 0)) {
-    _System_LStrClr(plhandle);
+  if ((iVar2 == 0) || (iVar3 == 0)) {
+    _System_LStrClr((char **)plhandle);
   }
   else {
     FUN_00405498(&local_8,in_stack_00000014);
-    FUN_008653e4(*(undefined4 *)(iVar4 + 0x9c),local_8,plhandle);
+    FUN_008653e4(*(undefined4 *)(iVar3 + 0x9c),local_8,plhandle);
   }
-  puVar1 = puStack_14;
   *in_FS_OFFSET = uStack_1c;
   puStack_14 = &LAB_00696c02;
   puStack_18 = (undefined1 *)0x696bfa;
-  pcVar5 = (char *)_System_LStrClr(&local_8,uStack_1c,puVar1);
-  return pcVar5;
+  pcVar4 = _System_LStrClr(&local_8);
+  return pcVar4;
 }
 
 
@@ -1477,15 +1467,15 @@ char * __stdcall GetPlayerArmyValueByHandle(int plhandle,int armyindex,bool enem
 char * __stdcall GetPlayerArmyValueIndByHandle(int plhandle,int armyindex,bool enemyarmy,int index)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
   char *pcVar4;
   undefined3 in_stack_0000000d;
   undefined4 in_stack_00000014;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,armyindex);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,armyindex);
   if ((char)index == '\0') {
     iVar3 = FUN_0078a03c(*(undefined4 *)(iVar2 + 0x68),_enemyarmy);
   }
@@ -1493,7 +1483,7 @@ char * __stdcall GetPlayerArmyValueIndByHandle(int plhandle,int armyindex,bool e
     iVar3 = FUN_0078a03c(*(undefined4 *)(iVar2 + 0x6c),_enemyarmy);
   }
   if ((iVar2 == 0) || (iVar3 == 0)) {
-    pcVar4 = (char *)_System_LStrClr(plhandle);
+    pcVar4 = _System_LStrClr((char **)plhandle);
   }
   else {
     pcVar4 = (char *)FUN_008653ac(*(undefined4 *)(iVar3 + 0x9c),in_stack_00000014,plhandle);
@@ -1514,12 +1504,12 @@ GetPlayerArmyValueIndExistedByHandle(int plhandle,int armyindex,bool enemyarmy,i
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   int iVar4;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706180(uVar2,plhandle);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_00706180(puVar2,plhandle);
   if (enemyarmy) {
     iVar4 = FUN_0078a03c(*(undefined4 *)(iVar3 + 0x6c),armyindex);
   }
@@ -1548,12 +1538,12 @@ GetPlayerArmyValueKeyExistedByHandle(int plhandle,int armyindex,bool enemyarmy,c
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   int iVar4;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706180(uVar2,plhandle);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_00706180(puVar2,plhandle);
   if (enemyarmy) {
     iVar4 = FUN_0078a03c(*(undefined4 *)(iVar3 + 0x6c),armyindex);
   }
@@ -1580,13 +1570,13 @@ GetPlayerArmyValueKeyExistedByHandle(int plhandle,int armyindex,bool enemyarmy,c
 float __stdcall GetPlayerArmyWidthByHandle(int plhandle,int armyindex,bool enemyarmy)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   float fVar3;
   undefined1 local_14 [16];
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
   if (iVar2 == 0) {
     fVar3 = 0.0;
   }
@@ -1621,15 +1611,16 @@ PlayerArmyCheckLinePointToPoint
           (int plhandle,int armyindex,bool enemyarmy,float x1,float y1,float x2,float y2)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
-  undefined1 unaff_BL;
   undefined4 uVar3;
+  undefined1 unaff_BL;
+  undefined4 uVar4;
   float local_1c [3];
   float local_10 [3];
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
   if (iVar2 == 0) {
     unaff_BL = 1;
   }
@@ -1646,9 +1637,9 @@ PlayerArmyCheckLinePointToPoint
         local_1c[0] = x2;
         local_1c[1] = 0.0;
         local_1c[2] = y2;
-        uVar3 = 0x3f000000;
-        uVar1 = FUN_0089df30(*(int *)(iVar2 + 8),0);
-        unaff_BL = FUN_007b55d0(uVar1,local_10,local_1c,uVar3);
+        uVar4 = 0x3f000000;
+        uVar3 = FUN_0089df30(*(int *)(iVar2 + 8),0);
+        unaff_BL = FUN_007b55d0(uVar3,local_10,local_1c,uVar4);
       }
     }
   }
@@ -1666,18 +1657,19 @@ PlayerArmyCheckLinePointToPoint
 bool __stdcall PlayerArmyCheckLineToEnemyArmy(int plhandle,int armyindex,int enemyarmyindex)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
   undefined4 uVar4;
+  undefined4 uVar5;
   undefined1 local_20 [12];
   undefined4 local_14;
   undefined4 local_10;
   undefined4 local_c;
   undefined1 local_5;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
   if (iVar2 == 0) {
     local_5 = 1;
   }
@@ -1693,9 +1685,9 @@ bool __stdcall PlayerArmyCheckLineToEnemyArmy(int plhandle,int armyindex,int ene
         local_10 = *(undefined4 *)(iVar3 + 0x88);
         local_c = *(undefined4 *)(iVar3 + 0x8c);
         FUN_00789cdc(iVar2,local_20);
-        uVar4 = 0x3f000000;
-        uVar1 = FUN_0089df30(*(undefined4 *)(iVar3 + 8),0);
-        local_5 = FUN_007b55d0(uVar1,&local_14,local_20,uVar4);
+        uVar5 = 0x3f000000;
+        uVar4 = FUN_0089df30(*(undefined4 *)(iVar3 + 8),0);
+        local_5 = FUN_007b55d0(uVar4,&local_14,local_20,uVar5);
       }
     }
   }
@@ -1713,15 +1705,16 @@ bool __stdcall PlayerArmyCheckLineToEnemyArmy(int plhandle,int armyindex,int ene
 bool __stdcall PlayerArmyCheckLineToPoint(int plhandle,int armyindex,bool enemyarmy,float x,float y)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
-  undefined1 unaff_BL;
   undefined4 uVar3;
+  undefined1 unaff_BL;
+  undefined4 uVar4;
   float local_1c [3];
   undefined1 local_10 [12];
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
   if (iVar2 == 0) {
     unaff_BL = 1;
   }
@@ -1736,9 +1729,9 @@ bool __stdcall PlayerArmyCheckLineToPoint(int plhandle,int armyindex,bool enemya
         local_1c[0] = x;
         local_1c[1] = 0.0;
         local_1c[2] = y;
-        uVar3 = 0x3f000000;
-        uVar1 = FUN_0089df30(*(undefined4 *)(iVar2 + 8),0);
-        unaff_BL = FUN_007b55d0(uVar1,local_10,local_1c,uVar3);
+        uVar4 = 0x3f000000;
+        uVar3 = FUN_0089df30(*(undefined4 *)(iVar2 + 8),0);
+        unaff_BL = FUN_007b55d0(uVar3,local_10,local_1c,uVar4);
       }
     }
   }
@@ -1756,7 +1749,7 @@ bool __stdcall PlayerArmyCheckLineToPoint(int plhandle,int armyindex,bool enemya
 int __stdcall PlayerArmyGroupSideLeftRight(int plhandle,int armyindex,bool enemyarmy,int groupindex)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
   int iVar4;
@@ -1773,8 +1766,8 @@ int __stdcall PlayerArmyGroupSideLeftRight(int plhandle,int armyindex,bool enemy
   undefined1 local_10 [12];
   
   iVar4 = 0;
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
   if (iVar2 != 0) {
     iVar2 = FUN_0078a03c(*(undefined4 *)(iVar2 + 0x68),armyindex);
     if (iVar2 != 0) {
@@ -1815,9 +1808,8 @@ int __stdcall PlayerArmyGroupSideLeftRight(int plhandle,int armyindex,bool enemy
 void __stdcall PlayerArmySetNameByHandle(int plhandle,int armyindex,bool enemyarmy,char *name)
 
 {
-  undefined1 *puVar1;
-  undefined4 uVar2;
-  int iVar3;
+  undefined *puVar1;
+  int iVar2;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_14;
   undefined1 *puStack_10;
@@ -1829,24 +1821,23 @@ void __stdcall PlayerArmySetNameByHandle(int plhandle,int armyindex,bool enemyar
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
   puStack_c = &stack0xfffffffc;
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706180(uVar2,plhandle);
-  if (iVar3 != 0) {
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
+  if (iVar2 != 0) {
     if (enemyarmy) {
-      iVar3 = FUN_0078a03c(*(undefined4 *)(iVar3 + 0x6c),armyindex);
+      iVar2 = FUN_0078a03c(*(undefined4 *)(iVar2 + 0x6c),armyindex);
     }
     else {
-      iVar3 = FUN_0078a03c(*(undefined4 *)(iVar3 + 0x68),armyindex);
+      iVar2 = FUN_0078a03c(*(undefined4 *)(iVar2 + 0x68),armyindex);
     }
-    if (iVar3 != 0) {
-      _System_LStrAsg(iVar3 + 4,name);
+    if (iVar2 != 0) {
+      _System_LStrAsg((char **)(iVar2 + 4),name);
     }
   }
-  puVar1 = puStack_c;
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_00697801;
   puStack_10 = (undefined1 *)0x6977f9;
-  _System_LStrClr(&name,uStack_14,puVar1);
+  _System_LStrClr(&name);
   return;
 }
 
@@ -1862,11 +1853,12 @@ bool __stdcall
 PlayerArmyTestLineToEnemyArmy(int plhandle,int armyindex,int enemyarmyindex,float *resx,float resy)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
   undefined4 uVar4;
-  float *pfVar5;
+  undefined4 uVar5;
+  float *pfVar6;
   float local_2c [2];
   undefined4 local_24;
   undefined1 local_20 [12];
@@ -1875,8 +1867,8 @@ PlayerArmyTestLineToEnemyArmy(int plhandle,int armyindex,int enemyarmyindex,floa
   undefined4 local_c;
   undefined1 local_5;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
   if (iVar2 == 0) {
     local_5 = 1;
   }
@@ -1892,10 +1884,10 @@ PlayerArmyTestLineToEnemyArmy(int plhandle,int armyindex,int enemyarmyindex,floa
         local_10 = *(undefined4 *)(iVar3 + 0x88);
         local_c = *(undefined4 *)(iVar3 + 0x8c);
         FUN_00789cdc(iVar2,local_20);
-        pfVar5 = local_2c;
-        uVar4 = 0x3f000000;
-        uVar1 = FUN_0089df30(*(undefined4 *)(iVar3 + 8),0);
-        local_5 = FUN_007b59f8(uVar1,&local_14,local_20,uVar4,pfVar5);
+        pfVar6 = local_2c;
+        uVar5 = 0x3f000000;
+        uVar4 = FUN_0089df30(*(undefined4 *)(iVar3 + 8),0);
+        local_5 = FUN_007b59f8(uVar4,&local_14,local_20,uVar5,pfVar6);
         *resx = local_2c[0];
         *(undefined4 *)resy = local_24;
       }
@@ -1917,10 +1909,11 @@ PlayerArmyTestLineToPoint(int plhandle,int armyindex,float x,float y,float *resx
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   undefined4 uVar4;
-  float *pfVar5;
+  undefined4 uVar5;
+  float *pfVar6;
   float local_28 [2];
   undefined4 local_20;
   undefined1 local_1c [12];
@@ -1928,8 +1921,8 @@ PlayerArmyTestLineToPoint(int plhandle,int armyindex,float x,float y,float *resx
   undefined4 local_c;
   undefined4 local_8;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706180(uVar2,plhandle);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_00706180(puVar2,plhandle);
   if (iVar3 == 0) {
     uVar1 = 1;
   }
@@ -1943,10 +1936,10 @@ PlayerArmyTestLineToPoint(int plhandle,int armyindex,float x,float y,float *resx
       local_c = *(undefined4 *)(iVar3 + 0x88);
       local_8 = *(undefined4 *)(iVar3 + 0x8c);
       FUN_004a2188(local_1c);
-      pfVar5 = local_28;
-      uVar4 = 0x3f000000;
-      uVar2 = FUN_0089df30(*(undefined4 *)(iVar3 + 8),0);
-      uVar1 = FUN_007b59f8(uVar2,&local_10,local_1c,uVar4,pfVar5);
+      pfVar6 = local_28;
+      uVar5 = 0x3f000000;
+      uVar4 = FUN_0089df30(*(undefined4 *)(iVar3 + 8),0);
+      uVar1 = FUN_007b59f8(uVar4,&local_10,local_1c,uVar5,pfVar6);
       *resx = local_28[0];
       *(undefined4 *)resy = local_20;
     }
@@ -1966,35 +1959,34 @@ void __stdcall
 SetPlayerArmyFloatValueByHandle(int plhandle,int armyindex,bool enemyarmy,char *name,float value)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
   undefined4 *in_FS_OFFSET;
   float10 fVar4;
   undefined4 in_stack_ffffffd0;
-  undefined2 uVar5;
+  undefined4 uVar5;
+  undefined2 uVar6;
   undefined4 uStack_24;
   undefined1 *puStack_20;
   undefined1 *puStack_1c;
-  undefined4 local_10;
+  char *local_10;
   float local_c;
-  undefined4 local_8;
+  char *local_8;
   
   puStack_1c = &stack0xfffffffc;
-  local_8 = 0;
+  local_8 = (char *)0x0;
   local_c = 0.0;
-  local_10 = 0;
+  local_10 = (char *)0x0;
   puStack_20 = &LAB_00696f5d;
   uStack_24 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_24;
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
   if (enemyarmy) {
-    uVar5 = 0x6f01;
     iVar3 = FUN_0078a03c(*(undefined4 *)(iVar2 + 0x6c),armyindex);
   }
   else {
-    uVar5 = 0x6ef3;
     iVar3 = FUN_0078a03c(*(undefined4 *)(iVar2 + 0x68),armyindex);
   }
   if ((iVar2 != 0) && (iVar3 != 0)) {
@@ -2002,13 +1994,13 @@ SetPlayerArmyFloatValueByHandle(int plhandle,int armyindex,bool enemyarmy,char *
     local_c = value;
     fVar4 = (float10)value;
     in_stack_ffffffd0 = SUB104(fVar4,0);
-    uVar1 = (undefined4)((unkuint10)fVar4 >> 0x20);
-    uVar5 = (undefined2)((unkuint10)fVar4 >> 0x40);
+    uVar5 = (undefined4)((unkuint10)fVar4 >> 0x20);
+    uVar6 = (undefined2)((unkuint10)fVar4 >> 0x40);
     FUN_0089a60c(&local_10);
-    FUN_00865458(*(undefined4 *)(iVar3 + 0x9c),local_8,local_10,in_stack_ffffffd0,uVar1);
+    FUN_00865458(*(undefined4 *)(iVar3 + 0x9c),local_8,local_10,in_stack_ffffffd0,uVar5,uVar6);
   }
   *in_FS_OFFSET = in_stack_ffffffd0;
-  _System_LStrClr(&local_10,in_stack_ffffffd0,CONCAT22(0x69,uVar5),0x6f64);
+  _System_LStrClr(&local_10);
   _System_LStrClr(&local_8);
   return;
 }
@@ -2025,51 +2017,50 @@ void __stdcall
 SetPlayerArmyFloatValueIndByHandle(int plhandle,int armyindex,bool enemyarmy,int index,float value)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
   undefined4 *in_FS_OFFSET;
   float10 fVar4;
   undefined4 in_stack_ffffffd4;
-  undefined2 uVar5;
+  undefined4 uVar5;
+  undefined2 uVar6;
   undefined4 uStack_20;
   undefined1 *puStack_1c;
   undefined1 *puStack_18;
-  undefined4 local_c;
+  char *local_c;
   float local_8;
   
   puStack_18 = &stack0xfffffffc;
-  local_c = 0;
+  local_c = (char *)0x0;
   puStack_1c = &LAB_006972d6;
   uStack_20 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_20;
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
   if (enemyarmy) {
-    uVar5 = 0x728b;
     iVar3 = FUN_0078a03c(*(undefined4 *)(iVar2 + 0x6c),armyindex);
   }
   else {
-    uVar5 = 0x727d;
     iVar3 = FUN_0078a03c(*(undefined4 *)(iVar2 + 0x68),armyindex);
   }
   if ((iVar2 != 0) && (iVar3 != 0)) {
     local_8 = value;
     fVar4 = (float10)value;
     in_stack_ffffffd4 = SUB104(fVar4,0);
-    uVar1 = (undefined4)((unkuint10)fVar4 >> 0x20);
-    uVar5 = (undefined2)((unkuint10)fVar4 >> 0x40);
+    uVar5 = (undefined4)((unkuint10)fVar4 >> 0x20);
+    uVar6 = (undefined2)((unkuint10)fVar4 >> 0x40);
     FUN_0089a60c(&local_c);
-    FUN_00865418(*(undefined4 *)(iVar3 + 0x9c),index,local_c,in_stack_ffffffd4,uVar1);
+    FUN_00865418(*(undefined4 *)(iVar3 + 0x9c),index,local_c,in_stack_ffffffd4,uVar5,uVar6);
   }
   *in_FS_OFFSET = in_stack_ffffffd4;
-  _System_LStrClr(&local_c,in_stack_ffffffd4,CONCAT22(0x69,uVar5),0x72dd);
+  _System_LStrClr(&local_c);
   return;
 }
 
 
 // --- SetPlayerArmyIntValueByHandle  @00696d5c  body=149  c=0/7 ---
-//   callees: FUN_00405424, FUN_00405498, FUN_0040c758, FUN_00706180, FUN_0078a03c, FUN_00865458, GetDMScriptRoot
+//   callees: FUN_00405498, FUN_0040c758, FUN_00706180, FUN_0078a03c, FUN_00865458, GetDMScriptRoot, _System_LStrArrayClr
 
 
 /* DWS-native: procedure SetPlayerArmyIntValueByHandle(plhandle: Integer; armyindex: Integer;
@@ -2079,41 +2070,39 @@ void __stdcall
 SetPlayerArmyIntValueByHandle(int plhandle,int armyindex,bool enemyarmy,char *name,int value)
 
 {
-  undefined1 *puVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
+  int iVar2;
   int iVar3;
-  int iVar4;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_20;
   undefined1 *puStack_1c;
   undefined1 *puStack_18;
-  undefined4 local_c;
+  char *local_c;
   undefined4 local_8;
   
   puStack_18 = &stack0xfffffffc;
   local_8 = 0;
-  local_c = 0;
+  local_c = (char *)0x0;
   puStack_1c = &LAB_00696df1;
   uStack_20 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_20;
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706180(uVar2,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
   if (enemyarmy) {
-    iVar4 = FUN_0078a03c(*(undefined4 *)(iVar3 + 0x6c),armyindex);
+    iVar3 = FUN_0078a03c(*(undefined4 *)(iVar2 + 0x6c),armyindex);
   }
   else {
-    iVar4 = FUN_0078a03c(*(undefined4 *)(iVar3 + 0x68),armyindex);
+    iVar3 = FUN_0078a03c(*(undefined4 *)(iVar2 + 0x68),armyindex);
   }
-  if ((iVar3 != 0) && (iVar4 != 0)) {
+  if ((iVar2 != 0) && (iVar3 != 0)) {
     FUN_00405498(&local_8,name);
     FUN_0040c758(value,&local_c);
-    FUN_00865458(*(undefined4 *)(iVar4 + 0x9c),local_8,local_c);
+    FUN_00865458(*(undefined4 *)(iVar3 + 0x9c),local_8,local_c);
   }
-  puVar1 = puStack_18;
   *in_FS_OFFSET = uStack_20;
   puStack_18 = &LAB_00696df8;
   puStack_1c = (undefined1 *)0x696df0;
-  FUN_00405424(&local_c,2,puVar1);
+  _System_LStrArrayClr(&local_c,2);
   return;
 }
 
@@ -2129,38 +2118,36 @@ void __stdcall
 SetPlayerArmyIntValueIndByHandle(int plhandle,int armyindex,bool enemyarmy,int index,int value)
 
 {
-  undefined1 *puVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
+  int iVar2;
   int iVar3;
-  int iVar4;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_20;
   undefined1 *puStack_1c;
   undefined1 *puStack_18;
-  undefined4 local_8;
+  char *local_8;
   
   puStack_18 = &stack0xfffffffc;
-  local_8 = 0;
+  local_8 = (char *)0x0;
   puStack_1c = &LAB_00697182;
   uStack_20 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_20;
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706180(uVar2,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
   if (enemyarmy) {
-    iVar4 = FUN_0078a03c(*(undefined4 *)(iVar3 + 0x6c),armyindex);
+    iVar3 = FUN_0078a03c(*(undefined4 *)(iVar2 + 0x6c),armyindex);
   }
   else {
-    iVar4 = FUN_0078a03c(*(undefined4 *)(iVar3 + 0x68),armyindex);
+    iVar3 = FUN_0078a03c(*(undefined4 *)(iVar2 + 0x68),armyindex);
   }
-  if ((iVar3 != 0) && (iVar4 != 0)) {
+  if ((iVar2 != 0) && (iVar3 != 0)) {
     FUN_0040c758(value,&local_8);
-    FUN_00865418(*(undefined4 *)(iVar4 + 0x9c),index,local_8);
+    FUN_00865418(*(undefined4 *)(iVar3 + 0x9c),index,local_8);
   }
-  puVar1 = puStack_18;
   *in_FS_OFFSET = uStack_20;
   puStack_18 = &LAB_00697189;
   puStack_1c = (undefined1 *)0x697181;
-  _System_LStrClr(&local_8,uStack_20,puVar1);
+  _System_LStrClr(&local_8);
   return;
 }
 
@@ -2176,11 +2163,11 @@ void __stdcall
 SetPlayerArmyStretchPosByHandle(int plhandle,int armyindex,bool enemyarmy,float posx,float posz)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
   if (iVar2 != 0) {
     if (enemyarmy) {
       iVar2 = FUN_0078a03c(*(undefined4 *)(iVar2 + 0x6c),armyindex);
@@ -2208,9 +2195,8 @@ SetPlayerArmyStretchPosByHandle(int plhandle,int armyindex,bool enemyarmy,float 
 void __stdcall SetPlayerArmyTagByHandle(int plhandle,int armyindex,bool enemyarmy,char *ctag)
 
 {
-  undefined1 *puVar1;
-  undefined4 uVar2;
-  int iVar3;
+  undefined *puVar1;
+  int iVar2;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_14;
   undefined1 *puStack_10;
@@ -2222,28 +2208,27 @@ void __stdcall SetPlayerArmyTagByHandle(int plhandle,int armyindex,bool enemyarm
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
   puStack_c = &stack0xfffffffc;
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706180(uVar2,plhandle);
-  if (iVar3 != 0) {
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
+  if (iVar2 != 0) {
     if (enemyarmy) {
-      iVar3 = FUN_0078a03c(*(undefined4 *)(iVar3 + 0x6c),armyindex);
+      iVar2 = FUN_0078a03c(*(undefined4 *)(iVar2 + 0x6c),armyindex);
     }
     else {
-      iVar3 = FUN_0078a03c(*(undefined4 *)(iVar3 + 0x68),armyindex);
+      iVar2 = FUN_0078a03c(*(undefined4 *)(iVar2 + 0x68),armyindex);
     }
-    _System_LStrAsg(iVar3 + 0xa4,ctag);
+    _System_LStrAsg((char **)(iVar2 + 0xa4),ctag);
   }
-  puVar1 = puStack_c;
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_00699e10;
   puStack_10 = (undefined1 *)0x699e08;
-  _System_LStrClr(&ctag,uStack_14,puVar1);
+  _System_LStrClr(&ctag);
   return;
 }
 
 
 // --- SetPlayerArmyValueByHandle  @00696c0c  body=147  c=0/6 ---
-//   callees: FUN_00405424, FUN_00405498, FUN_00706180, FUN_0078a03c, FUN_00865458, GetDMScriptRoot
+//   callees: FUN_00405498, FUN_00706180, FUN_0078a03c, FUN_00865458, GetDMScriptRoot, _System_LStrArrayClr
 
 
 /* DWS-native: procedure SetPlayerArmyValueByHandle(plhandle: Integer; armyindex: Integer;
@@ -2253,41 +2238,39 @@ void __stdcall
 SetPlayerArmyValueByHandle(int plhandle,int armyindex,bool enemyarmy,char *name,char *value)
 
 {
-  undefined1 *puVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
+  int iVar2;
   int iVar3;
-  int iVar4;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_20;
   undefined1 *puStack_1c;
   undefined1 *puStack_18;
-  undefined4 local_c;
+  char *local_c;
   undefined4 local_8;
   
   puStack_18 = &stack0xfffffffc;
   local_8 = 0;
-  local_c = 0;
+  local_c = (char *)0x0;
   puStack_1c = &LAB_00696c9f;
   uStack_20 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_20;
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706180(uVar2,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
   if (enemyarmy) {
-    iVar4 = FUN_0078a03c(*(undefined4 *)(iVar3 + 0x6c),armyindex);
+    iVar3 = FUN_0078a03c(*(undefined4 *)(iVar2 + 0x6c),armyindex);
   }
   else {
-    iVar4 = FUN_0078a03c(*(undefined4 *)(iVar3 + 0x68),armyindex);
+    iVar3 = FUN_0078a03c(*(undefined4 *)(iVar2 + 0x68),armyindex);
   }
-  if ((iVar3 != 0) && (iVar4 != 0)) {
+  if ((iVar2 != 0) && (iVar3 != 0)) {
     FUN_00405498(&local_8,name);
     FUN_00405498(&local_c,value);
-    FUN_00865458(*(undefined4 *)(iVar4 + 0x9c),local_8,local_c);
+    FUN_00865458(*(undefined4 *)(iVar3 + 0x9c),local_8,local_c);
   }
-  puVar1 = puStack_18;
   *in_FS_OFFSET = uStack_20;
   puStack_18 = &LAB_00696ca6;
   puStack_1c = (undefined1 *)0x696c9e;
-  FUN_00405424(&local_c,2,puVar1);
+  _System_LStrArrayClr(&local_c,2);
   return;
 }
 
@@ -2303,38 +2286,36 @@ void __stdcall
 SetPlayerArmyValueIndByHandle(int plhandle,int armyindex,bool enemyarmy,int index,char *value)
 
 {
-  undefined1 *puVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
+  int iVar2;
   int iVar3;
-  int iVar4;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_1c;
   undefined1 *puStack_18;
   undefined1 *puStack_14;
-  undefined4 local_8;
+  char *local_8;
   
   puStack_14 = &stack0xfffffffc;
-  local_8 = 0;
+  local_8 = (char *)0x0;
   puStack_18 = &LAB_00696fef;
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706180(uVar2,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
   if (enemyarmy) {
-    iVar4 = FUN_0078a03c(*(undefined4 *)(iVar3 + 0x6c),armyindex);
+    iVar3 = FUN_0078a03c(*(undefined4 *)(iVar2 + 0x6c),armyindex);
   }
   else {
-    iVar4 = FUN_0078a03c(*(undefined4 *)(iVar3 + 0x68),armyindex);
+    iVar3 = FUN_0078a03c(*(undefined4 *)(iVar2 + 0x68),armyindex);
   }
-  if ((iVar3 != 0) && (iVar4 != 0)) {
+  if ((iVar2 != 0) && (iVar3 != 0)) {
     FUN_00405498(&local_8,value);
-    FUN_00865418(*(undefined4 *)(iVar4 + 0x9c),index,local_8);
+    FUN_00865418(*(undefined4 *)(iVar3 + 0x9c),index,local_8);
   }
-  puVar1 = puStack_14;
   *in_FS_OFFSET = uStack_1c;
   puStack_14 = &LAB_00696ff6;
   puStack_18 = (undefined1 *)0x696fee;
-  _System_LStrClr(&local_8,uStack_1c,puVar1);
+  _System_LStrClr(&local_8);
   return;
 }
 

@@ -39,7 +39,13 @@ def make_sig(name, return_type, params):
 # add `(longlong *)` casts at call sites). Param types = int. High half of
 # 64-bit returns shows up naturally as `extraout_EDX` in callers — which is
 # the correct semantic representation of EDX:EAX returns in Ghidra's model.
+from ghidra.program.model.data import (
+    BooleanDataType,
+    CharDataType,
+)
+
 SIGS = [
+    # === 64-bit math helpers ===
     ("_System_Mul64", Undefined4DataType(), [
         ("mul_lo", IntegerDataType()),
         ("mul_hi", IntegerDataType()),
@@ -63,6 +69,72 @@ SIGS = [
         ("in_hi", IntegerDataType()),
     ]),
     ("_System_Random", Undefined4DataType(), []),
+
+    # === AnsiString lifecycle ===
+    ("_System_LStrClr", PointerDataType(CharDataType()), [
+        ("destPtr", PointerDataType(PointerDataType(CharDataType()))),
+    ]),
+    ("_System_LStrAsg", VoidDataType(), [
+        ("dest", PointerDataType(PointerDataType(CharDataType()))),
+        ("src", PointerDataType(CharDataType())),
+    ]),
+    ("_System_LStrEqu", BooleanDataType(), [
+        ("a", PointerDataType(CharDataType())),
+        ("b", PointerDataType(CharDataType())),
+    ]),
+    ("_System_LStrArrayClr", VoidDataType(), [
+        ("array_ptr", PointerDataType(PointerDataType(CharDataType()))),
+        ("count", IntegerDataType()),
+    ]),
+
+    # === Type and object lifecycle ===
+    ("_System_IsClass", BooleanDataType(), [
+        ("obj", PointerDataType()),
+        ("classref", PointerDataType()),
+    ]),
+    ("_TObject_Free", VoidDataType(), [
+        ("obj", PointerDataType()),
+    ]),
+    ("_System_FinalizeRecord", VoidDataType(), [
+        ("rec", PointerDataType()),
+    ]),
+
+    # === Handle validators (return validated handle or 0) ===
+    ("ValidateGameObjectHandle", IntegerDataType(), [
+        ("root", PointerDataType()),
+        ("handle", IntegerDataType()),
+    ]),
+    ("ValidateStateMachineHandle", IntegerDataType(), [
+        ("root", PointerDataType()),
+        ("handle", IntegerDataType()),
+    ]),
+    ("ValidateAIRegionHandle", IntegerDataType(), [
+        ("root", PointerDataType()),
+        ("handle", IntegerDataType()),
+    ]),
+
+    # === Engine getters ===
+    ("GetDMScriptRoot", PointerDataType(), []),
+    ("GetGUIRoot", PointerDataType(), [
+        ("submanager", PointerDataType()),
+    ]),
+    ("GetCameraManager", PointerDataType(), [
+        ("submanager", PointerDataType()),
+    ]),
+    ("GetCameraInfoManager", PointerDataType(), [
+        ("submanager", PointerDataType()),
+    ]),
+    ("GetCameraTrackManager", PointerDataType(), []),
+    ("GetAIRegionManager", PointerDataType(), []),
+    ("GetCurrentExecutionTarget", PointerDataType(), [
+        ("root", PointerDataType()),
+    ]),
+    ("IsCurrentExecutionTargetGameObject", BooleanDataType(), [
+        ("root", PointerDataType()),
+    ]),
+    ("GetPlayersCollection", PointerDataType(), [
+        ("submanager", PointerDataType()),
+    ]),
 ]
 
 

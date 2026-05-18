@@ -24,15 +24,14 @@
 char * __stdcall EnvironmentGetSkyDomeMaterial(void)
 
 {
-  int iVar1;
-  char *pcVar2;
-  undefined4 in_stack_00000004;
+  undefined *puVar1;
+  int iVar2;
+  char **in_stack_00000004;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710228(*(undefined4 *)(iVar1 + 0x4c));
-  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,
-                                   *(undefined4 *)(*(int *)(*(int *)(iVar1 + 0xac) + 0xa0) + 0x3c));
-  return pcVar2;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00710228(*(undefined4 *)(puVar1 + 0x4c));
+  _System_LStrAsg(in_stack_00000004,*(char **)(*(int *)(*(int *)(iVar2 + 0xac) + 0xa0) + 0x3c));
+  return (char *)in_stack_00000004;
 }
 
 
@@ -45,11 +44,11 @@ char * __stdcall EnvironmentGetSkyDomeMaterial(void)
 void __stdcall EnvironmentLoadLensFlareFromFile(char *afile)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 uVar2;
   
-  iVar1 = GetDMScriptRoot();
-  uVar2 = FUN_00710228(*(undefined4 *)(iVar1 + 0x4c));
+  puVar1 = GetDMScriptRoot();
+  uVar2 = FUN_00710228(*(undefined4 *)(puVar1 + 0x4c));
   FUN_0059ea68(uVar2,afile);
   return;
 }
@@ -64,11 +63,12 @@ void __stdcall EnvironmentLoadLensFlareFromFile(char *afile)
 void __stdcall EnvironmentSetFogDensity(float avalue)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710228(*(undefined4 *)(iVar1 + 0x4c));
-  *(float *)(*(int *)(iVar1 + 0xb4) + 0xac) = avalue;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00710228(*(undefined4 *)(puVar1 + 0x4c));
+  *(float *)(*(int *)(iVar2 + 0xb4) + 0xac) = avalue;
   return;
 }
 
@@ -82,11 +82,12 @@ void __stdcall EnvironmentSetFogDensity(float avalue)
 void __stdcall EnvironmentSetSkyDomeMaterial(char *amatname)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710228(*(undefined4 *)(iVar1 + 0x4c));
-  FUN_004ef2c0(*(undefined4 *)(*(int *)(iVar1 + 0xac) + 0xa0),amatname);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00710228(*(undefined4 *)(puVar1 + 0x4c));
+  FUN_004ef2c0(*(undefined4 *)(*(int *)(iVar2 + 0xac) + 0xa0),amatname);
   return;
 }
 

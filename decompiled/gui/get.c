@@ -44,12 +44,13 @@ void __stdcall GUIGetCursorPos(int *screenx,int *screeny)
 int __stdcall GUIGetDataViewerZoneCount(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  iVar1 = FUN_00425ddc(*(undefined4 *)(*(int *)(iVar1 + 0xe8) + 0xb8));
-  return iVar1;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  iVar2 = FUN_00425ddc(*(undefined4 *)(*(int *)(iVar2 + 0xe8) + 0xb8));
+  return iVar2;
 }
 
 
@@ -62,19 +63,20 @@ int __stdcall GUIGetDataViewerZoneCount(void)
 bool __stdcall GUIGetGroupDataViewerCurrentSelectionExist(int agrhandle)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *puVar1;
+  undefined4 uVar2;
+  int iVar3;
   undefined1 unaff_BL;
   
-  uVar1 = GetDMScriptRoot();
-  uVar1 = FUN_007060d8(uVar1,agrhandle);
-  iVar2 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(iVar2 + 0x4c));
-  if (*(int *)(*(int *)(iVar2 + 0xe8) + 0xf8) != 0) {
-    iVar2 = GetDMScriptRoot();
-    iVar2 = FUN_007101f0(*(undefined4 *)(iVar2 + 0x4c));
-    iVar2 = FUN_005d89ac(*(undefined4 *)(*(int *)(iVar2 + 0xe8) + 0xf8),uVar1);
-    unaff_BL = -1 < iVar2;
+  puVar1 = GetDMScriptRoot();
+  uVar2 = FUN_007060d8(puVar1,agrhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar3 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  if (*(int *)(*(int *)(iVar3 + 0xe8) + 0xf8) != 0) {
+    puVar1 = GetDMScriptRoot();
+    iVar3 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+    iVar3 = FUN_005d89ac(*(undefined4 *)(*(int *)(iVar3 + 0xe8) + 0xf8),uVar2);
+    unaff_BL = -1 < iVar3;
   }
   return (bool)unaff_BL;
 }
@@ -89,19 +91,19 @@ bool __stdcall GUIGetGroupDataViewerCurrentSelectionExist(int agrhandle)
 bool __stdcall GUIGetGroupDataViewerExist(int agrhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
   bool bVar4;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,agrhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,agrhandle);
   if (iVar2 == 0) {
     bVar4 = false;
   }
   else {
-    iVar3 = GetDMScriptRoot();
-    iVar3 = FUN_007101f0(*(undefined4 *)(iVar3 + 0x4c));
+    puVar1 = GetDMScriptRoot();
+    iVar3 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
     iVar2 = FUN_005d715c(*(undefined4 *)(*(int *)(iVar3 + 0xe8) + 0xa4),iVar2);
     bVar4 = -1 < iVar2;
   }
@@ -118,19 +120,19 @@ bool __stdcall GUIGetGroupDataViewerExist(int agrhandle)
 bool __stdcall GUIGetGroupDataViewerFixedExist(int agrhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
   bool bVar4;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,agrhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,agrhandle);
   if (iVar2 == 0) {
     bVar4 = false;
   }
   else {
-    iVar3 = GetDMScriptRoot();
-    iVar3 = FUN_007101f0(*(undefined4 *)(iVar3 + 0x4c));
+    puVar1 = GetDMScriptRoot();
+    iVar3 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
     iVar2 = FUN_005d715c(*(undefined4 *)(*(int *)(iVar3 + 0xe8) + 0xac),iVar2);
     bVar4 = -1 < iVar2;
   }
@@ -147,19 +149,19 @@ bool __stdcall GUIGetGroupDataViewerFixedExist(int agrhandle)
 bool __stdcall GUIGetGroupDataViewerZoneExist(int agrhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
   bool bVar4;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,agrhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,agrhandle);
   if (iVar2 == 0) {
     bVar4 = false;
   }
   else {
-    iVar3 = GetDMScriptRoot();
-    iVar3 = FUN_007101f0(*(undefined4 *)(iVar3 + 0x4c));
+    puVar1 = GetDMScriptRoot();
+    iVar3 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
     iVar2 = FUN_005d7808(*(undefined4 *)(*(int *)(iVar3 + 0xe8) + 0xb4),iVar2);
     bVar4 = iVar2 != 0;
   }
@@ -176,19 +178,19 @@ bool __stdcall GUIGetGroupDataViewerZoneExist(int agrhandle)
 bool __stdcall GUIGetPlayerDataViewerZoneExist(int cplhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
   bool bVar4;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,cplhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,cplhandle);
   if (iVar2 == 0) {
     bVar4 = false;
   }
   else {
-    iVar3 = GetDMScriptRoot();
-    iVar3 = FUN_007101f0(*(undefined4 *)(iVar3 + 0x4c));
+    puVar1 = GetDMScriptRoot();
+    iVar3 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
     iVar2 = FUN_005d8fd8(*(undefined4 *)(*(int *)(iVar3 + 0xe8) + 0xb8),iVar2);
     bVar4 = iVar2 != 0;
   }

@@ -55,16 +55,17 @@
 int __stdcall AddTrackNode(char *group,float x,float y,float z,int alayer)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 uVar2;
-  undefined4 uVar3;
+  int iVar3;
+  undefined4 uVar4;
   
-  uVar3 = 1;
-  iVar1 = GetDMScriptRoot();
-  uVar2 = FUN_007e5fa8(*(undefined4 *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 4) + 0x5c)
-                      );
-  iVar1 = FUN_007e4ba4(uVar2,group,alayer,uVar3,z,y,x);
-  return iVar1;
+  uVar4 = 1;
+  puVar1 = GetDMScriptRoot();
+  uVar2 = FUN_007e5fa8(*(undefined4 *)
+                        (*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x5c));
+  iVar3 = FUN_007e4ba4(uVar2,group,alayer,uVar4,z,y,x);
+  return iVar3;
 }
 
 
@@ -79,15 +80,16 @@ int __stdcall AddTrackNodeCheckPos(char *group,float x,float y,float z,int alaye
 
 {
   uint uVar1;
-  int iVar2;
+  undefined *puVar2;
   undefined4 uVar3;
+  int iVar4;
   
   uVar1 = (uint)checkpos;
-  iVar2 = GetDMScriptRoot();
-  uVar3 = FUN_007e5fa8(*(undefined4 *)(*(int *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x5c) + 4) + 0x5c)
-                      );
-  iVar2 = FUN_007e4ba4(uVar3,group,alayer,uVar1,z,y,x);
-  return iVar2;
+  puVar2 = GetDMScriptRoot();
+  uVar3 = FUN_007e5fa8(*(undefined4 *)
+                        (*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) + 0x5c));
+  iVar4 = FUN_007e4ba4(uVar3,group,alayer,uVar1,z,y,x);
+  return iVar4;
 }
 
 
@@ -100,12 +102,12 @@ int __stdcall AddTrackNodeCheckPos(char *group,float x,float y,float z,int alaye
 void __stdcall ClearTrackNodeList(char *group)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 uVar2;
   
-  iVar1 = GetDMScriptRoot();
-  uVar2 = FUN_007e5fa8(*(undefined4 *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 4) + 0x5c)
-                      );
+  puVar1 = GetDMScriptRoot();
+  uVar2 = FUN_007e5fa8(*(undefined4 *)
+                        (*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x5c));
   FUN_007e5220(uVar2,group);
   return;
 }
@@ -120,12 +122,12 @@ void __stdcall ClearTrackNodeList(char *group)
 void __stdcall DeleteTrackNodeByIndex(int index)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 uVar2;
   
-  iVar1 = GetDMScriptRoot();
-  uVar2 = FUN_007e5fa8(*(undefined4 *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 4) + 0x5c)
-                      );
+  puVar1 = GetDMScriptRoot();
+  uVar2 = FUN_007e5fa8(*(undefined4 *)
+                        (*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x5c));
   FUN_007e4a64(uVar2,index);
   return;
 }
@@ -140,12 +142,13 @@ void __stdcall DeleteTrackNodeByIndex(int index)
 int __stdcall GetTrackNodeCount(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007e5fa8(*(undefined4 *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 4) + 0x5c)
-                      );
-  return *(int *)(iVar1 + 0xc);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007e5fa8(*(undefined4 *)
+                        (*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x5c));
+  return *(int *)(iVar2 + 0xc);
 }
 
 
@@ -158,19 +161,19 @@ int __stdcall GetTrackNodeCount(void)
 float __stdcall GetTrackNodeDistFactorByHandle(int tnhandle)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
+  int iVar2;
   float fVar3;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_007e5fa8(*(undefined4 *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 4) + 0x5c));
-  uVar2 = GetDMScriptRoot();
-  iVar1 = FUN_007063ac(uVar2,tnhandle);
-  if (iVar1 == 0) {
+  puVar1 = GetDMScriptRoot();
+  FUN_007e5fa8(*(undefined4 *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x5c));
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007063ac(puVar1,tnhandle);
+  if (iVar2 == 0) {
     fVar3 = 0.0;
   }
   else {
-    fVar3 = *(float *)(iVar1 + 0x1c);
+    fVar3 = *(float *)(iVar2 + 0x1c);
   }
   return fVar3;
 }
@@ -186,18 +189,18 @@ bool __stdcall GetTrackNodeEnabledByHandle(int tnhandle)
 
 {
   undefined1 uVar1;
-  int iVar2;
-  undefined4 uVar3;
+  undefined *puVar2;
+  int iVar3;
   
-  iVar2 = GetDMScriptRoot();
-  FUN_007e5fa8(*(undefined4 *)(*(int *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x5c) + 4) + 0x5c));
-  uVar3 = GetDMScriptRoot();
-  iVar2 = FUN_007063ac(uVar3,tnhandle);
-  if (iVar2 == 0) {
+  puVar2 = GetDMScriptRoot();
+  FUN_007e5fa8(*(undefined4 *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) + 0x5c));
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_007063ac(puVar2,tnhandle);
+  if (iVar3 == 0) {
     uVar1 = 0;
   }
   else {
-    uVar1 = *(undefined1 *)(iVar2 + 0x4c);
+    uVar1 = *(undefined1 *)(iVar3 + 0x4c);
   }
   return (bool)uVar1;
 }
@@ -212,19 +215,20 @@ bool __stdcall GetTrackNodeEnabledByHandle(int tnhandle)
 int __stdcall GetTrackNodeHandleByGOHandle(int gohandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
+  undefined4 uVar3;
   int unaff_ESI;
   undefined1 local_10 [12];
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = ValidateGameObjectHandle(puVar1,gohandle);
   if (iVar2 != 0) {
     FUN_00890d28(*(undefined4 *)(iVar2 + 0x44),local_10);
-    iVar2 = GetDMScriptRoot();
-    uVar1 = FUN_007e5fa8(*(undefined4 *)
-                          (*(int *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x5c) + 4) + 0x5c));
-    unaff_ESI = FUN_007e4d2c(uVar1,local_10);
+    puVar1 = GetDMScriptRoot();
+    uVar3 = FUN_007e5fa8(*(undefined4 *)
+                          (*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x5c));
+    unaff_ESI = FUN_007e4d2c(uVar3,local_10);
   }
   return unaff_ESI;
 }
@@ -239,18 +243,19 @@ int __stdcall GetTrackNodeHandleByGOHandle(int gohandle)
 int __stdcall GetTrackNodeHandleByIndex(int index)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007e5fa8(*(undefined4 *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 4) + 0x5c)
-                      );
-  if ((index < 0) || (*(int *)(iVar1 + 0xc) <= index)) {
-    iVar1 = 0;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007e5fa8(*(undefined4 *)
+                        (*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x5c));
+  if ((index < 0) || (*(int *)(iVar2 + 0xc) <= index)) {
+    iVar2 = 0;
   }
   else {
-    iVar1 = FUN_007e4a40(iVar1,index);
+    iVar2 = FUN_007e4a40(iVar2,index);
   }
-  return iVar1;
+  return iVar2;
 }
 
 
@@ -263,14 +268,15 @@ int __stdcall GetTrackNodeHandleByIndex(int index)
 int __stdcall GetTrackNodeHandleByLayerByIndex(int layer,int index)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 uVar2;
+  int iVar3;
   
-  iVar1 = GetDMScriptRoot();
-  uVar2 = FUN_007e5fa8(*(undefined4 *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 4) + 0x5c)
-                      );
-  iVar1 = FUN_007e5d1c(uVar2,layer,index);
-  return iVar1;
+  puVar1 = GetDMScriptRoot();
+  uVar2 = FUN_007e5fa8(*(undefined4 *)
+                        (*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x5c));
+  iVar3 = FUN_007e5d1c(uVar2,layer,index);
+  return iVar3;
 }
 
 
@@ -283,20 +289,21 @@ int __stdcall GetTrackNodeHandleByLayerByIndex(int layer,int index)
 int __stdcall GetTrackNodeHandleByPosition(float x,float y,float z)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 uVar2;
+  int iVar3;
   undefined4 in_ECX;
   undefined4 in_EDX;
-  undefined1 *puVar3;
+  undefined1 *puVar4;
   undefined1 local_10 [12];
   
   FUN_004a2144(local_10,in_EDX,in_ECX,z,y,x);
-  puVar3 = local_10;
-  iVar1 = GetDMScriptRoot();
-  uVar2 = FUN_007e5fa8(*(undefined4 *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 4) + 0x5c)
-                      );
-  iVar1 = FUN_007e4d2c(uVar2,puVar3);
-  return iVar1;
+  puVar4 = local_10;
+  puVar1 = GetDMScriptRoot();
+  uVar2 = FUN_007e5fa8(*(undefined4 *)
+                        (*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x5c));
+  iVar3 = FUN_007e4d2c(uVar2,puVar4);
+  return iVar3;
 }
 
 
@@ -309,20 +316,20 @@ int __stdcall GetTrackNodeHandleByPosition(float x,float y,float z)
 int __stdcall GetTrackNodeIndexByHandle(int tnhandle)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_007e5fa8(*(undefined4 *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 4) + 0x5c));
-  uVar2 = GetDMScriptRoot();
-  iVar1 = FUN_007063ac(uVar2,tnhandle);
-  if (iVar1 == 0) {
-    iVar1 = -1;
+  puVar1 = GetDMScriptRoot();
+  FUN_007e5fa8(*(undefined4 *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x5c));
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007063ac(puVar1,tnhandle);
+  if (iVar2 == 0) {
+    iVar2 = -1;
   }
   else {
-    iVar1 = *(int *)(iVar1 + 4);
+    iVar2 = *(int *)(iVar2 + 4);
   }
-  return iVar1;
+  return iVar2;
 }
 
 
@@ -335,20 +342,21 @@ int __stdcall GetTrackNodeIndexByHandle(int tnhandle)
 int __stdcall GetTrackNodeIndexByName(char *name)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 uVar2;
+  int iVar3;
   
-  iVar1 = GetDMScriptRoot();
-  uVar2 = FUN_007e5fa8(*(undefined4 *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 4) + 0x5c)
-                      );
-  iVar1 = FUN_007e4ca8(uVar2,name);
-  if (iVar1 == 0) {
-    iVar1 = -1;
+  puVar1 = GetDMScriptRoot();
+  uVar2 = FUN_007e5fa8(*(undefined4 *)
+                        (*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x5c));
+  iVar3 = FUN_007e4ca8(uVar2,name);
+  if (iVar3 == 0) {
+    iVar3 = -1;
   }
   else {
-    iVar1 = *(int *)(iVar1 + 4);
+    iVar3 = *(int *)(iVar3 + 4);
   }
-  return iVar1;
+  return iVar3;
 }
 
 
@@ -361,11 +369,11 @@ int __stdcall GetTrackNodeIndexByName(char *name)
 int __stdcall GetTrackNodeLayerByHandle(int tnhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007063ac(uVar1,tnhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007063ac(puVar1,tnhandle);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -385,22 +393,21 @@ int __stdcall GetTrackNodeLayerByHandle(int tnhandle)
 char * __stdcall GetTrackNodeNameByHandle(int tnhandle)
 
 {
-  int iVar1;
-  undefined4 uVar2;
-  char *pcVar3;
+  undefined *puVar1;
+  int iVar2;
   undefined4 in_stack_00000008;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_007e5fa8(*(undefined4 *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 4) + 0x5c));
-  uVar2 = GetDMScriptRoot();
-  iVar1 = FUN_007063ac(uVar2,in_stack_00000008);
-  if (iVar1 == 0) {
-    pcVar3 = (char *)_System_LStrClr(tnhandle);
+  puVar1 = GetDMScriptRoot();
+  FUN_007e5fa8(*(undefined4 *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x5c));
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007063ac(puVar1,in_stack_00000008);
+  if (iVar2 == 0) {
+    tnhandle = (int)_System_LStrClr((char **)tnhandle);
   }
   else {
-    pcVar3 = (char *)_System_LStrAsg(tnhandle,*(undefined4 *)(iVar1 + 8));
+    _System_LStrAsg((char **)tnhandle,*(char **)(iVar2 + 8));
   }
-  return pcVar3;
+  return (char *)tnhandle;
 }
 
 
@@ -413,22 +420,22 @@ char * __stdcall GetTrackNodeNameByHandle(int tnhandle)
 char * __stdcall GetTrackNodeNameByIndex(int index)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 uVar2;
-  char *pcVar3;
+  int iVar3;
   undefined4 in_stack_00000008;
   
-  iVar1 = GetDMScriptRoot();
-  uVar2 = FUN_007e5fa8(*(undefined4 *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 4) + 0x5c)
-                      );
-  iVar1 = FUN_007e4a40(uVar2,in_stack_00000008);
-  if (iVar1 == 0) {
-    pcVar3 = (char *)_System_LStrClr(index);
+  puVar1 = GetDMScriptRoot();
+  uVar2 = FUN_007e5fa8(*(undefined4 *)
+                        (*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x5c));
+  iVar3 = FUN_007e4a40(uVar2,in_stack_00000008);
+  if (iVar3 == 0) {
+    index = (int)_System_LStrClr((char **)index);
   }
   else {
-    pcVar3 = (char *)_System_LStrAsg(index,*(undefined4 *)(iVar1 + 8));
+    _System_LStrAsg((char **)index,*(char **)(iVar3 + 8));
   }
-  return pcVar3;
+  return (char *)index;
 }
 
 
@@ -442,11 +449,11 @@ char * __stdcall GetTrackNodeNameByIndex(int index)
 int __stdcall GetTrackNodeNeighbourHandleByHandleByIndex(int tnhandle,int index)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007063ac(uVar1,tnhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007063ac(puVar1,tnhandle);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -466,11 +473,11 @@ int __stdcall GetTrackNodeNeighbourHandleByHandleByIndex(int tnhandle,int index)
 int __stdcall GetTrackNodeNeighboursCountByHandle(int tnhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007063ac(uVar1,tnhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007063ac(puVar1,tnhandle);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -491,23 +498,23 @@ bool __stdcall GetTrackNodePathByHandle(int tnhandle1,int tnhandle2)
 
 {
   undefined1 uVar1;
-  int iVar2;
+  undefined *puVar2;
   undefined4 uVar3;
-  undefined4 uVar4;
+  int iVar4;
   int iVar5;
   
-  iVar2 = GetDMScriptRoot();
-  uVar3 = FUN_007e5fa8(*(undefined4 *)(*(int *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x5c) + 4) + 0x5c)
-                      );
-  uVar4 = GetDMScriptRoot();
-  iVar2 = FUN_007063ac(uVar4,tnhandle1);
-  uVar4 = GetDMScriptRoot();
-  iVar5 = FUN_007063ac(uVar4,tnhandle2);
-  if ((iVar2 == 0) || (iVar5 == 0)) {
+  puVar2 = GetDMScriptRoot();
+  uVar3 = FUN_007e5fa8(*(undefined4 *)
+                        (*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) + 0x5c));
+  puVar2 = GetDMScriptRoot();
+  iVar4 = FUN_007063ac(puVar2,tnhandle1);
+  puVar2 = GetDMScriptRoot();
+  iVar5 = FUN_007063ac(puVar2,tnhandle2);
+  if ((iVar4 == 0) || (iVar5 == 0)) {
     uVar1 = 0;
   }
   else {
-    uVar1 = FUN_007e56bc(uVar3,iVar2,iVar5,1);
+    uVar1 = FUN_007e56bc(uVar3,iVar4,iVar5,1);
   }
   return (bool)uVar1;
 }
@@ -522,12 +529,13 @@ bool __stdcall GetTrackNodePathByHandle(int tnhandle1,int tnhandle2)
 float __stdcall GetTrackNodePathLength(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007e5fa8(*(undefined4 *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 4) + 0x5c)
-                      );
-  return *(float *)(iVar1 + 0x24);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007e5fa8(*(undefined4 *)
+                        (*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x5c));
+  return *(float *)(iVar2 + 0x24);
 }
 
 
@@ -541,11 +549,11 @@ float __stdcall GetTrackNodePathLength(void)
 void __stdcall GetTrackNodePositionByHandle(int tnhandle,float *x,float y,float z)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007063ac(uVar1,tnhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007063ac(puVar1,tnhandle);
   if (iVar2 == 0) {
     *x = 0.0;
     *(undefined4 *)y = 0;
@@ -569,24 +577,25 @@ void __stdcall GetTrackNodePositionByHandle(int tnhandle,float *x,float y,float 
 void __stdcall GetTrackNodePositionByIndex(int index,float *x,float y,float z)
 
 {
-  int iVar1;
+  undefined *puVar1;
   int iVar2;
+  int iVar3;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007e5fa8(*(undefined4 *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 4) + 0x5c)
-                      );
-  if ((index < 0) || (*(int *)(iVar1 + 0xc) <= index)) {
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007e5fa8(*(undefined4 *)
+                        (*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x5c));
+  if ((index < 0) || (*(int *)(iVar2 + 0xc) <= index)) {
     *x = 0.0;
     *(undefined4 *)y = 0;
     *(undefined4 *)z = 0;
   }
   else {
-    iVar2 = FUN_007e4a40(iVar1,index);
-    *x = *(float *)(iVar2 + 0x10);
-    iVar2 = FUN_007e4a40(iVar1,index);
-    *(undefined4 *)y = *(undefined4 *)(iVar2 + 0x14);
-    iVar1 = FUN_007e4a40(iVar1,index);
-    *(undefined4 *)z = *(undefined4 *)(iVar1 + 0x18);
+    iVar3 = FUN_007e4a40(iVar2,index);
+    *x = *(float *)(iVar3 + 0x10);
+    iVar3 = FUN_007e4a40(iVar2,index);
+    *(undefined4 *)y = *(undefined4 *)(iVar3 + 0x14);
+    iVar2 = FUN_007e4a40(iVar2,index);
+    *(undefined4 *)z = *(undefined4 *)(iVar2 + 0x18);
   }
   return;
 }
@@ -601,17 +610,18 @@ void __stdcall GetTrackNodePositionByIndex(int index,float *x,float y,float z)
 void __stdcall GetTrackNodeTPByIndex(int tpIndex,float *x,float y)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   float local_10 [2];
   undefined4 local_8;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007e5fa8(*(undefined4 *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 4) + 0x5c)
-                      );
-  if (tpIndex < *(int *)(*(int *)(iVar1 + 0x1c) + 8)) {
-    FUN_004a9d98(*(undefined4 *)(iVar1 + 0x1c),tpIndex,local_10);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007e5fa8(*(undefined4 *)
+                        (*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x5c));
+  if (tpIndex < *(int *)(*(int *)(iVar2 + 0x1c) + 8)) {
+    FUN_004a9d98(*(undefined4 *)(iVar2 + 0x1c),tpIndex,local_10);
     *x = local_10[0];
-    FUN_004a9d98(*(undefined4 *)(iVar1 + 0x1c),tpIndex,local_10);
+    FUN_004a9d98(*(undefined4 *)(iVar2 + 0x1c),tpIndex,local_10);
     *(undefined4 *)y = local_8;
   }
   else {
@@ -631,12 +641,13 @@ void __stdcall GetTrackNodeTPByIndex(int tpIndex,float *x,float y)
 int __stdcall GetTrackNodeTPCount(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007e5fa8(*(undefined4 *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 4) + 0x5c)
-                      );
-  return *(int *)(*(int *)(iVar1 + 0x1c) + 8);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007e5fa8(*(undefined4 *)
+                        (*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x5c));
+  return *(int *)(*(int *)(iVar2 + 0x1c) + 8);
 }
 
 
@@ -651,24 +662,24 @@ bool __stdcall GetTrackNodesConnectedByHandle(int tnhandle1,int tnhandle2)
 
 {
   bool bVar1;
-  int iVar2;
-  undefined4 uVar3;
+  undefined *puVar2;
+  int iVar3;
   int iVar4;
   uint uVar5;
   
-  iVar2 = GetDMScriptRoot();
-  FUN_007e5fa8(*(undefined4 *)(*(int *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x5c) + 4) + 0x5c));
-  uVar3 = GetDMScriptRoot();
-  iVar2 = FUN_007063ac(uVar3,tnhandle1);
-  uVar3 = GetDMScriptRoot();
-  iVar4 = FUN_007063ac(uVar3,tnhandle2);
-  if ((iVar2 == 0) || (iVar4 == 0)) {
+  puVar2 = GetDMScriptRoot();
+  FUN_007e5fa8(*(undefined4 *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) + 0x5c));
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_007063ac(puVar2,tnhandle1);
+  puVar2 = GetDMScriptRoot();
+  iVar4 = FUN_007063ac(puVar2,tnhandle2);
+  if ((iVar3 == 0) || (iVar4 == 0)) {
     bVar1 = false;
   }
   else {
-    uVar5 = FUN_00424dac(*(undefined4 *)(iVar2 + 0x28),iVar4);
+    uVar5 = FUN_00424dac(*(undefined4 *)(iVar3 + 0x28),iVar4);
     if ((0x7fffffff < uVar5) &&
-       (iVar2 = FUN_00424dac(*(undefined4 *)(iVar4 + 0x28),iVar2), iVar2 < 0)) {
+       (iVar3 = FUN_00424dac(*(undefined4 *)(iVar4 + 0x28),iVar3), iVar3 < 0)) {
       return false;
     }
     bVar1 = true;
@@ -686,14 +697,15 @@ bool __stdcall GetTrackNodesConnectedByHandle(int tnhandle1,int tnhandle2)
 int __stdcall GetTrackNodesCountByGroup(char *agroup)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 uVar2;
+  int iVar3;
   
-  iVar1 = GetDMScriptRoot();
-  uVar2 = FUN_007e5fa8(*(undefined4 *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 4) + 0x5c)
-                      );
-  iVar1 = FUN_007e5e24(uVar2,agroup);
-  return iVar1;
+  puVar1 = GetDMScriptRoot();
+  uVar2 = FUN_007e5fa8(*(undefined4 *)
+                        (*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x5c));
+  iVar3 = FUN_007e5e24(uVar2,agroup);
+  return iVar3;
 }
 
 
@@ -719,15 +731,15 @@ float __stdcall GetTrackPointAddTraceDist(void)
 void __stdcall SetTrackNodeBoundedByHandle(int tnhandle,bool cbounded)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_007e5fa8(*(undefined4 *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 4) + 0x5c));
-  uVar2 = GetDMScriptRoot();
-  iVar1 = FUN_007063ac(uVar2,tnhandle);
-  if (iVar1 != 0) {
-    *(bool *)(iVar1 + 0x2c) = cbounded;
+  puVar1 = GetDMScriptRoot();
+  FUN_007e5fa8(*(undefined4 *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x5c));
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007063ac(puVar1,tnhandle);
+  if (iVar2 != 0) {
+    *(bool *)(iVar2 + 0x2c) = cbounded;
   }
   return;
 }
@@ -743,21 +755,21 @@ void __stdcall SetTrackNodeBoundedByHandle(int tnhandle,bool cbounded)
 void __stdcall SetTrackNodeBoundingDirectionByHandle(int tnhandle,float dirx,float diry,float dirz)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
+  int iVar2;
   undefined4 local_10;
   undefined4 local_c;
   undefined4 local_8;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_007e5fa8(*(undefined4 *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 4) + 0x5c));
-  uVar2 = GetDMScriptRoot();
-  iVar1 = FUN_007063ac(uVar2,tnhandle);
-  if (iVar1 != 0) {
+  puVar1 = GetDMScriptRoot();
+  FUN_007e5fa8(*(undefined4 *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x5c));
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007063ac(puVar1,tnhandle);
+  if (iVar2 != 0) {
     FUN_004a2144(&local_10);
-    *(undefined4 *)(iVar1 + 0x3c) = local_10;
-    *(undefined4 *)(iVar1 + 0x40) = local_c;
-    *(undefined4 *)(iVar1 + 0x44) = local_8;
+    *(undefined4 *)(iVar2 + 0x3c) = local_10;
+    *(undefined4 *)(iVar2 + 0x40) = local_c;
+    *(undefined4 *)(iVar2 + 0x44) = local_8;
   }
   return;
 }
@@ -773,21 +785,21 @@ void __stdcall SetTrackNodeBoundingDirectionByHandle(int tnhandle,float dirx,flo
 void __stdcall SetTrackNodeBoundingPositionByHandle(int tnhandle,float posx,float posy,float posz)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
+  int iVar2;
   undefined4 local_10;
   undefined4 local_c;
   undefined4 local_8;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_007e5fa8(*(undefined4 *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 4) + 0x5c));
-  uVar2 = GetDMScriptRoot();
-  iVar1 = FUN_007063ac(uVar2,tnhandle);
-  if (iVar1 != 0) {
+  puVar1 = GetDMScriptRoot();
+  FUN_007e5fa8(*(undefined4 *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x5c));
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007063ac(puVar1,tnhandle);
+  if (iVar2 != 0) {
     FUN_004a2144(&local_10);
-    *(undefined4 *)(iVar1 + 0x30) = local_10;
-    *(undefined4 *)(iVar1 + 0x34) = local_c;
-    *(undefined4 *)(iVar1 + 0x38) = local_8;
+    *(undefined4 *)(iVar2 + 0x30) = local_10;
+    *(undefined4 *)(iVar2 + 0x34) = local_c;
+    *(undefined4 *)(iVar2 + 0x38) = local_8;
   }
   return;
 }
@@ -803,15 +815,15 @@ void __stdcall SetTrackNodeBoundingPositionByHandle(int tnhandle,float posx,floa
 void __stdcall SetTrackNodeDistFactorByHandle(int tnhandle,float adistfactor)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_007e5fa8(*(undefined4 *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 4) + 0x5c));
-  uVar2 = GetDMScriptRoot();
-  iVar1 = FUN_007063ac(uVar2,tnhandle);
-  if (iVar1 != 0) {
-    *(float *)(iVar1 + 0x1c) = adistfactor;
+  puVar1 = GetDMScriptRoot();
+  FUN_007e5fa8(*(undefined4 *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x5c));
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007063ac(puVar1,tnhandle);
+  if (iVar2 != 0) {
+    *(float *)(iVar2 + 0x1c) = adistfactor;
   }
   return;
 }
@@ -827,15 +839,15 @@ void __stdcall SetTrackNodeDistFactorByHandle(int tnhandle,float adistfactor)
 void __stdcall SetTrackNodeEnabledByHandle(int tnhandle,bool aenabled)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_007e5fa8(*(undefined4 *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 4) + 0x5c));
-  uVar2 = GetDMScriptRoot();
-  iVar1 = FUN_007063ac(uVar2,tnhandle);
-  if (iVar1 != 0) {
-    *(bool *)(iVar1 + 0x4c) = aenabled;
+  puVar1 = GetDMScriptRoot();
+  FUN_007e5fa8(*(undefined4 *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x5c));
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007063ac(puVar1,tnhandle);
+  if (iVar2 != 0) {
+    *(bool *)(iVar2 + 0x4c) = aenabled;
   }
   return;
 }
@@ -850,15 +862,15 @@ void __stdcall SetTrackNodeEnabledByHandle(int tnhandle,bool aenabled)
 void __stdcall SetTrackNodeFOVByHandle(int tnhandle,float fov)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_007e5fa8(*(undefined4 *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 4) + 0x5c));
-  uVar2 = GetDMScriptRoot();
-  iVar1 = FUN_007063ac(uVar2,tnhandle);
-  if (iVar1 != 0) {
-    *(float *)(iVar1 + 0x48) = fov;
+  puVar1 = GetDMScriptRoot();
+  FUN_007e5fa8(*(undefined4 *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x5c));
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007063ac(puVar1,tnhandle);
+  if (iVar2 != 0) {
+    *(float *)(iVar2 + 0x48) = fov;
   }
   return;
 }
@@ -873,15 +885,15 @@ void __stdcall SetTrackNodeFOVByHandle(int tnhandle,float fov)
 void __stdcall SetTrackNodeNameByHandle(int tnhandle,char *aname)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_007e5fa8(*(undefined4 *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 4) + 0x5c));
-  uVar2 = GetDMScriptRoot();
-  iVar1 = FUN_007063ac(uVar2,tnhandle);
-  if (iVar1 != 0) {
-    _System_LStrAsg(iVar1 + 8,aname);
+  puVar1 = GetDMScriptRoot();
+  FUN_007e5fa8(*(undefined4 *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x5c));
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007063ac(puVar1,tnhandle);
+  if (iVar2 != 0) {
+    _System_LStrAsg((char **)(iVar2 + 8),aname);
   }
   return;
 }
@@ -896,15 +908,16 @@ void __stdcall SetTrackNodeNameByHandle(int tnhandle,char *aname)
 void __stdcall SetTrackNodeNameByIndex(int index,char *name)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 uVar2;
+  int iVar3;
   
-  iVar1 = GetDMScriptRoot();
-  uVar2 = FUN_007e5fa8(*(undefined4 *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 4) + 0x5c)
-                      );
-  iVar1 = FUN_007e4a40(uVar2,index);
-  if (iVar1 != 0) {
-    _System_LStrAsg(iVar1 + 8,name);
+  puVar1 = GetDMScriptRoot();
+  uVar2 = FUN_007e5fa8(*(undefined4 *)
+                        (*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x5c));
+  iVar3 = FUN_007e4a40(uVar2,index);
+  if (iVar3 != 0) {
+    _System_LStrAsg((char **)(iVar3 + 8),name);
   }
   return;
 }
@@ -919,12 +932,12 @@ void __stdcall SetTrackNodeNameByIndex(int index,char *name)
 void __stdcall SetTrackNodePositionByHandle(int tnhandle,float x,float y,float z)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   undefined1 local_10 [12];
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007063ac(uVar1,tnhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007063ac(puVar1,tnhandle);
   if (iVar2 != 0) {
     FUN_004a2144(local_10);
     FUN_007e4758(iVar2,local_10);
@@ -957,23 +970,23 @@ bool __stdcall TrackNodePathExistByHandle(int tnhandle1,int tnhandle2)
 
 {
   undefined1 uVar1;
-  int iVar2;
+  undefined *puVar2;
   undefined4 uVar3;
-  undefined4 uVar4;
+  int iVar4;
   int iVar5;
   
-  iVar2 = GetDMScriptRoot();
-  uVar3 = FUN_007e5fa8(*(undefined4 *)(*(int *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x5c) + 4) + 0x5c)
-                      );
-  uVar4 = GetDMScriptRoot();
-  iVar2 = FUN_007063ac(uVar4,tnhandle1);
-  uVar4 = GetDMScriptRoot();
-  iVar5 = FUN_007063ac(uVar4,tnhandle2);
-  if ((iVar2 == 0) || (iVar5 == 0)) {
+  puVar2 = GetDMScriptRoot();
+  uVar3 = FUN_007e5fa8(*(undefined4 *)
+                        (*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) + 0x5c));
+  puVar2 = GetDMScriptRoot();
+  iVar4 = FUN_007063ac(puVar2,tnhandle1);
+  puVar2 = GetDMScriptRoot();
+  iVar5 = FUN_007063ac(puVar2,tnhandle2);
+  if ((iVar4 == 0) || (iVar5 == 0)) {
     uVar1 = 0;
   }
   else {
-    uVar1 = FUN_007e56fc(uVar3,iVar2,iVar5);
+    uVar1 = FUN_007e56fc(uVar3,iVar4,iVar5);
   }
   return (bool)uVar1;
 }

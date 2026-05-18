@@ -26,20 +26,20 @@
 int __stdcall GetGUICmdButtonHandleByCmdIndex(int cmdindex)
 
 {
-  int iVar1;
+  undefined *puVar1;
   int iVar2;
   
   if (-1 < cmdindex) {
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_00425ddc(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x68) + 0xf4));
-    if (cmdindex < iVar1) {
-      iVar1 = GetDMScriptRoot();
-      iVar1 = FUN_00849334(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x68) + 0xf4),cmdindex)
-      ;
-      iVar2 = GetDMScriptRoot();
-      iVar2 = GetGUIRoot(*(undefined4 *)(iVar2 + 0x4c));
-      iVar1 = FUN_00869c40(*(undefined4 *)(iVar2 + 0x2b8),*(undefined4 *)(iVar1 + 0x14));
-      return iVar1;
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_00425ddc(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0xf4));
+    if (cmdindex < iVar2) {
+      puVar1 = GetDMScriptRoot();
+      iVar2 = FUN_00849334(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0xf4),cmdindex
+                          );
+      puVar1 = GetDMScriptRoot();
+      puVar1 = GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
+      iVar2 = FUN_00869c40(*(undefined4 *)(puVar1 + 0x2b8),*(undefined4 *)(iVar2 + 0x14));
+      return iVar2;
     }
   }
   return 0;
@@ -55,23 +55,23 @@ int __stdcall GetGUICmdButtonHandleByCmdIndex(int cmdindex)
 char * __stdcall GetGUICmdButtonNameByCmdIndex(int cmdindex)
 
 {
-  int iVar1;
-  char *pcVar2;
+  undefined *puVar1;
+  int iVar2;
   int in_stack_00000008;
   
   if (-1 < in_stack_00000008) {
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_00425ddc(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x68) + 0xf4));
-    if (in_stack_00000008 < iVar1) {
-      iVar1 = GetDMScriptRoot();
-      iVar1 = FUN_00849334(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x68) + 0xf4),
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_00425ddc(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0xf4));
+    if (in_stack_00000008 < iVar2) {
+      puVar1 = GetDMScriptRoot();
+      iVar2 = FUN_00849334(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0xf4),
                            in_stack_00000008);
-      pcVar2 = (char *)_System_LStrAsg(cmdindex,*(undefined4 *)(iVar1 + 0x14));
-      return pcVar2;
+      _System_LStrAsg((char **)cmdindex,*(char **)(iVar2 + 0x14));
+      return (char *)cmdindex;
     }
   }
-  pcVar2 = (char *)_System_LStrAsg(cmdindex,*(undefined4 *)PTR_DAT_008fc930);
-  return pcVar2;
+  _System_LStrAsg((char **)cmdindex,*(char **)PTR_DAT_008fc930);
+  return (char *)cmdindex;
 }
 
 
@@ -84,11 +84,12 @@ char * __stdcall GetGUICmdButtonNameByCmdIndex(int cmdindex)
 int __stdcall GetGUICmdCount(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00425ddc(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x68) + 0xf4));
-  return iVar1;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00425ddc(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0xf4));
+  return iVar2;
 }
 
 
@@ -101,16 +102,17 @@ int __stdcall GetGUICmdCount(void)
 bool __stdcall GetGUICmdEnabledByCmdIndex(int cmdindex)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
   if (-1 < cmdindex) {
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_00425ddc(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x68) + 0xf4));
-    if (cmdindex < iVar1) {
-      iVar1 = GetDMScriptRoot();
-      iVar1 = FUN_00849334(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x68) + 0xf4),cmdindex)
-      ;
-      return (bool)*(undefined1 *)(iVar1 + 0x18);
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_00425ddc(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0xf4));
+    if (cmdindex < iVar2) {
+      puVar1 = GetDMScriptRoot();
+      iVar2 = FUN_00849334(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0xf4),cmdindex
+                          );
+      return (bool)*(undefined1 *)(iVar2 + 0x18);
     }
   }
   return false;
@@ -126,11 +128,12 @@ bool __stdcall GetGUICmdEnabledByCmdIndex(int cmdindex)
 int __stdcall GetGUICmdIndexByCmdName(char *cmdname)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_008493c8(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x68) + 0xf4),cmdname);
-  return iVar1;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_008493c8(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0xf4),cmdname);
+  return iVar2;
 }
 
 
@@ -143,23 +146,23 @@ int __stdcall GetGUICmdIndexByCmdName(char *cmdname)
 char * __stdcall GetGUICmdNameByCmdIndex(int cmdindex)
 
 {
-  int iVar1;
-  char *pcVar2;
+  undefined *puVar1;
+  int iVar2;
   int in_stack_00000008;
   
   if (-1 < in_stack_00000008) {
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_00425ddc(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x68) + 0xf4));
-    if (in_stack_00000008 < iVar1) {
-      iVar1 = GetDMScriptRoot();
-      iVar1 = FUN_00849334(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x68) + 0xf4),
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_00425ddc(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0xf4));
+    if (in_stack_00000008 < iVar2) {
+      puVar1 = GetDMScriptRoot();
+      iVar2 = FUN_00849334(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0xf4),
                            in_stack_00000008);
-      pcVar2 = (char *)_System_LStrAsg(cmdindex,*(undefined4 *)(iVar1 + 0xc));
-      return pcVar2;
+      _System_LStrAsg((char **)cmdindex,*(char **)(iVar2 + 0xc));
+      return (char *)cmdindex;
     }
   }
-  pcVar2 = (char *)_System_LStrAsg(cmdindex,*(undefined4 *)PTR_DAT_008fc930);
-  return pcVar2;
+  _System_LStrAsg((char **)cmdindex,*(char **)PTR_DAT_008fc930);
+  return (char *)cmdindex;
 }
 
 
@@ -172,23 +175,23 @@ char * __stdcall GetGUICmdNameByCmdIndex(int cmdindex)
 char * __stdcall GetGUICmdStateNameByCmdIndex(int cmdindex)
 
 {
-  int iVar1;
-  char *pcVar2;
+  undefined *puVar1;
+  int iVar2;
   int in_stack_00000008;
   
   if (-1 < in_stack_00000008) {
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_00425ddc(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x68) + 0xf4));
-    if (in_stack_00000008 < iVar1) {
-      iVar1 = GetDMScriptRoot();
-      iVar1 = FUN_00849334(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x68) + 0xf4),
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_00425ddc(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0xf4));
+    if (in_stack_00000008 < iVar2) {
+      puVar1 = GetDMScriptRoot();
+      iVar2 = FUN_00849334(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0xf4),
                            in_stack_00000008);
-      pcVar2 = (char *)_System_LStrAsg(cmdindex,*(undefined4 *)(iVar1 + 0x48));
-      return pcVar2;
+      _System_LStrAsg((char **)cmdindex,*(char **)(iVar2 + 0x48));
+      return (char *)cmdindex;
     }
   }
-  pcVar2 = (char *)_System_LStrAsg(cmdindex,*(undefined4 *)PTR_DAT_008fc930);
-  return pcVar2;
+  _System_LStrAsg((char **)cmdindex,*(char **)PTR_DAT_008fc930);
+  return (char *)cmdindex;
 }
 
 
@@ -201,16 +204,17 @@ char * __stdcall GetGUICmdStateNameByCmdIndex(int cmdindex)
 bool __stdcall GetGUICmdStateRunByCmdIndex(int cmdindex)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
   if (-1 < cmdindex) {
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_00425ddc(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x68) + 0xf4));
-    if (cmdindex < iVar1) {
-      iVar1 = GetDMScriptRoot();
-      iVar1 = FUN_00849334(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x68) + 0xf4),cmdindex)
-      ;
-      return (bool)*(undefined1 *)(iVar1 + 0x4c);
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_00425ddc(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0xf4));
+    if (cmdindex < iVar2) {
+      puVar1 = GetDMScriptRoot();
+      iVar2 = FUN_00849334(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0xf4),cmdindex
+                          );
+      return (bool)*(undefined1 *)(iVar2 + 0x4c);
     }
   }
   return false;
@@ -226,16 +230,17 @@ bool __stdcall GetGUICmdStateRunByCmdIndex(int cmdindex)
 bool __stdcall GetGUICmdVisibleByCmdIndex(int cmdindex)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
   if (-1 < cmdindex) {
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_00425ddc(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x68) + 0xf4));
-    if (cmdindex < iVar1) {
-      iVar1 = GetDMScriptRoot();
-      iVar1 = FUN_00849334(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x68) + 0xf4),cmdindex)
-      ;
-      return (bool)*(undefined1 *)(iVar1 + 0x19);
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_00425ddc(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0xf4));
+    if (cmdindex < iVar2) {
+      puVar1 = GetDMScriptRoot();
+      iVar2 = FUN_00849334(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0xf4),cmdindex
+                          );
+      return (bool)*(undefined1 *)(iVar2 + 0x19);
     }
   }
   return false;
@@ -251,16 +256,17 @@ bool __stdcall GetGUICmdVisibleByCmdIndex(int cmdindex)
 void __stdcall SetGUICmdStateNameByCmdIndex(int cmdindex,char *value)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
   if (-1 < cmdindex) {
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_00425ddc(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x68) + 0xf4));
-    if (cmdindex < iVar1) {
-      iVar1 = GetDMScriptRoot();
-      iVar1 = FUN_00849334(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x68) + 0xf4),cmdindex)
-      ;
-      _System_LStrAsg(iVar1 + 0x48,value);
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_00425ddc(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0xf4));
+    if (cmdindex < iVar2) {
+      puVar1 = GetDMScriptRoot();
+      iVar2 = FUN_00849334(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0xf4),cmdindex
+                          );
+      _System_LStrAsg((char **)(iVar2 + 0x48),value);
     }
   }
   return;

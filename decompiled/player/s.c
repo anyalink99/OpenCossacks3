@@ -30,20 +30,19 @@ bool __stdcall ProcessPlayerSLogicFrmAntiCover(int plhandle)
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
-  int iVar4;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706180(uVar2,plhandle);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_00706180(puVar2,plhandle);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
   else {
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    (**(code **)(**(int **)(iVar4 + 0x6c) + 4))
-              (*(int **)(iVar4 + 0x6c),*(undefined4 *)(iVar3 + 0x48));
+    puVar2 = GetDMScriptRoot();
+    puVar2 = GetPlayersCollection(puVar2);
+    (**(code **)(**(int **)(puVar2 + 0x6c) + 4))
+              (*(int **)(puVar2 + 0x6c),*(undefined4 *)(iVar3 + 0x48));
     uVar1 = *(undefined1 *)(*(int *)(iVar3 + 0x48) + 8);
   }
   return (bool)uVar1;
@@ -62,52 +61,52 @@ ProcessPlayerSLogicFrmClassicAttack
           (int plhandle,float posx,float posy,bool usedirection,float dirx,float diry)
 
 {
-  undefined1 uVar1;
-  undefined4 uVar2;
-  int iVar3;
+  int iVar1;
+  undefined1 uVar2;
+  undefined *puVar3;
   int iVar4;
   undefined4 local_10;
   undefined4 local_c;
   undefined4 local_8;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706180(uVar2,plhandle);
-  if (iVar3 == 0) {
-    uVar1 = 0;
+  puVar3 = GetDMScriptRoot();
+  iVar4 = FUN_00706180(puVar3,plhandle);
+  if (iVar4 == 0) {
+    uVar2 = 0;
   }
   else {
-    FUN_0079b1e0(*(undefined4 *)(iVar3 + 0x48));
-    FUN_0079b24c(*(undefined4 *)(iVar3 + 0x48));
+    FUN_0079b1e0(*(undefined4 *)(iVar4 + 0x48));
+    FUN_0079b24c(*(undefined4 *)(iVar4 + 0x48));
     FUN_004a2144(&local_10);
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    iVar4 = *(int *)(iVar4 + 0x50);
-    *(undefined4 *)(iVar4 + 0x28) = local_10;
-    *(undefined4 *)(iVar4 + 0x2c) = local_c;
-    *(undefined4 *)(iVar4 + 0x30) = local_8;
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    iVar1 = *(int *)(puVar3 + 0x50);
+    *(undefined4 *)(iVar1 + 0x28) = local_10;
+    *(undefined4 *)(iVar1 + 0x2c) = local_c;
+    *(undefined4 *)(iVar1 + 0x30) = local_8;
     FUN_004a2144(&local_10);
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    iVar4 = *(int *)(iVar4 + 0x50);
-    *(undefined4 *)(iVar4 + 0x10) = local_10;
-    *(undefined4 *)(iVar4 + 0x14) = local_c;
-    *(undefined4 *)(iVar4 + 0x18) = local_8;
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    uVar1 = *(undefined1 *)(*(int *)(iVar4 + 0x50) + 0x1c);
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    *(bool *)(*(int *)(iVar4 + 0x50) + 0x1c) = usedirection;
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    (**(code **)(**(int **)(iVar4 + 0x50) + 4))
-              (*(int **)(iVar4 + 0x50),*(undefined4 *)(iVar3 + 0x48));
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    *(undefined1 *)(*(int *)(iVar4 + 0x50) + 0x1c) = uVar1;
-    uVar1 = *(undefined1 *)(*(int *)(iVar3 + 0x48) + 8);
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    iVar1 = *(int *)(puVar3 + 0x50);
+    *(undefined4 *)(iVar1 + 0x10) = local_10;
+    *(undefined4 *)(iVar1 + 0x14) = local_c;
+    *(undefined4 *)(iVar1 + 0x18) = local_8;
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    uVar2 = *(undefined1 *)(*(int *)(puVar3 + 0x50) + 0x1c);
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    *(bool *)(*(int *)(puVar3 + 0x50) + 0x1c) = usedirection;
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    (**(code **)(**(int **)(puVar3 + 0x50) + 4))
+              (*(int **)(puVar3 + 0x50),*(undefined4 *)(iVar4 + 0x48));
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    *(undefined1 *)(*(int *)(puVar3 + 0x50) + 0x1c) = uVar2;
+    uVar2 = *(undefined1 *)(*(int *)(iVar4 + 0x48) + 8);
   }
-  return (bool)uVar1;
+  return (bool)uVar2;
 }
 
 
@@ -123,52 +122,52 @@ ProcessPlayerSLogicFrmClassicDefence
           (int plhandle,float posx,float posy,bool usedirection,float dirx,float diry)
 
 {
-  undefined1 uVar1;
-  undefined4 uVar2;
-  int iVar3;
+  int iVar1;
+  undefined1 uVar2;
+  undefined *puVar3;
   int iVar4;
   undefined4 local_10;
   undefined4 local_c;
   undefined4 local_8;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706180(uVar2,plhandle);
-  if (iVar3 == 0) {
-    uVar1 = 0;
+  puVar3 = GetDMScriptRoot();
+  iVar4 = FUN_00706180(puVar3,plhandle);
+  if (iVar4 == 0) {
+    uVar2 = 0;
   }
   else {
-    FUN_0079b1e0(*(undefined4 *)(iVar3 + 0x48));
-    FUN_0079b24c(*(undefined4 *)(iVar3 + 0x48));
+    FUN_0079b1e0(*(undefined4 *)(iVar4 + 0x48));
+    FUN_0079b24c(*(undefined4 *)(iVar4 + 0x48));
     FUN_004a2144(&local_10);
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    iVar4 = *(int *)(iVar4 + 0x4c);
-    *(undefined4 *)(iVar4 + 0x28) = local_10;
-    *(undefined4 *)(iVar4 + 0x2c) = local_c;
-    *(undefined4 *)(iVar4 + 0x30) = local_8;
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    iVar1 = *(int *)(puVar3 + 0x4c);
+    *(undefined4 *)(iVar1 + 0x28) = local_10;
+    *(undefined4 *)(iVar1 + 0x2c) = local_c;
+    *(undefined4 *)(iVar1 + 0x30) = local_8;
     FUN_004a2144(&local_10);
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    iVar4 = *(int *)(iVar4 + 0x4c);
-    *(undefined4 *)(iVar4 + 0x10) = local_10;
-    *(undefined4 *)(iVar4 + 0x14) = local_c;
-    *(undefined4 *)(iVar4 + 0x18) = local_8;
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    uVar1 = *(undefined1 *)(*(int *)(iVar4 + 0x4c) + 0x1c);
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    *(bool *)(*(int *)(iVar4 + 0x4c) + 0x1c) = usedirection;
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    (**(code **)(**(int **)(iVar4 + 0x4c) + 4))
-              (*(int **)(iVar4 + 0x4c),*(undefined4 *)(iVar3 + 0x48));
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    *(undefined1 *)(*(int *)(iVar4 + 0x4c) + 0x1c) = uVar1;
-    uVar1 = *(undefined1 *)(*(int *)(iVar3 + 0x48) + 8);
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    iVar1 = *(int *)(puVar3 + 0x4c);
+    *(undefined4 *)(iVar1 + 0x10) = local_10;
+    *(undefined4 *)(iVar1 + 0x14) = local_c;
+    *(undefined4 *)(iVar1 + 0x18) = local_8;
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    uVar2 = *(undefined1 *)(*(int *)(puVar3 + 0x4c) + 0x1c);
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    *(bool *)(*(int *)(puVar3 + 0x4c) + 0x1c) = usedirection;
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    (**(code **)(**(int **)(puVar3 + 0x4c) + 4))
+              (*(int **)(puVar3 + 0x4c),*(undefined4 *)(iVar4 + 0x48));
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    *(undefined1 *)(*(int *)(puVar3 + 0x4c) + 0x1c) = uVar2;
+    uVar2 = *(undefined1 *)(*(int *)(iVar4 + 0x48) + 8);
   }
-  return (bool)uVar1;
+  return (bool)uVar2;
 }
 
 
@@ -184,52 +183,52 @@ ProcessPlayerSLogicFrmDeepAttack
           (int plhandle,float posx,float posy,bool usedirection,float dirx,float diry)
 
 {
-  undefined1 uVar1;
-  undefined4 uVar2;
-  int iVar3;
+  int iVar1;
+  undefined1 uVar2;
+  undefined *puVar3;
   int iVar4;
   undefined4 local_10;
   undefined4 local_c;
   undefined4 local_8;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706180(uVar2,plhandle);
-  if (iVar3 == 0) {
-    uVar1 = 0;
+  puVar3 = GetDMScriptRoot();
+  iVar4 = FUN_00706180(puVar3,plhandle);
+  if (iVar4 == 0) {
+    uVar2 = 0;
   }
   else {
-    FUN_0079b1e0(*(undefined4 *)(iVar3 + 0x48));
-    FUN_0079b24c(*(undefined4 *)(iVar3 + 0x48));
+    FUN_0079b1e0(*(undefined4 *)(iVar4 + 0x48));
+    FUN_0079b24c(*(undefined4 *)(iVar4 + 0x48));
     FUN_004a2144(&local_10);
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    iVar4 = *(int *)(iVar4 + 0x58);
-    *(undefined4 *)(iVar4 + 0x28) = local_10;
-    *(undefined4 *)(iVar4 + 0x2c) = local_c;
-    *(undefined4 *)(iVar4 + 0x30) = local_8;
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    iVar1 = *(int *)(puVar3 + 0x58);
+    *(undefined4 *)(iVar1 + 0x28) = local_10;
+    *(undefined4 *)(iVar1 + 0x2c) = local_c;
+    *(undefined4 *)(iVar1 + 0x30) = local_8;
     FUN_004a2144(&local_10);
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    iVar4 = *(int *)(iVar4 + 0x58);
-    *(undefined4 *)(iVar4 + 0x10) = local_10;
-    *(undefined4 *)(iVar4 + 0x14) = local_c;
-    *(undefined4 *)(iVar4 + 0x18) = local_8;
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    uVar1 = *(undefined1 *)(*(int *)(iVar4 + 0x58) + 0x1c);
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    *(bool *)(*(int *)(iVar4 + 0x58) + 0x1c) = usedirection;
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    (**(code **)(**(int **)(iVar4 + 0x58) + 4))
-              (*(int **)(iVar4 + 0x58),*(undefined4 *)(iVar3 + 0x48));
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    *(undefined1 *)(*(int *)(iVar4 + 0x58) + 0x1c) = uVar1;
-    uVar1 = *(undefined1 *)(*(int *)(iVar3 + 0x48) + 8);
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    iVar1 = *(int *)(puVar3 + 0x58);
+    *(undefined4 *)(iVar1 + 0x10) = local_10;
+    *(undefined4 *)(iVar1 + 0x14) = local_c;
+    *(undefined4 *)(iVar1 + 0x18) = local_8;
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    uVar2 = *(undefined1 *)(*(int *)(puVar3 + 0x58) + 0x1c);
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    *(bool *)(*(int *)(puVar3 + 0x58) + 0x1c) = usedirection;
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    (**(code **)(**(int **)(puVar3 + 0x58) + 4))
+              (*(int **)(puVar3 + 0x58),*(undefined4 *)(iVar4 + 0x48));
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    *(undefined1 *)(*(int *)(puVar3 + 0x58) + 0x1c) = uVar2;
+    uVar2 = *(undefined1 *)(*(int *)(iVar4 + 0x48) + 8);
   }
-  return (bool)uVar1;
+  return (bool)uVar2;
 }
 
 
@@ -245,52 +244,52 @@ ProcessPlayerSLogicFrmDeepDefence
           (int plhandle,float posx,float posy,bool usedirection,float dirx,float diry)
 
 {
-  undefined1 uVar1;
-  undefined4 uVar2;
-  int iVar3;
+  int iVar1;
+  undefined1 uVar2;
+  undefined *puVar3;
   int iVar4;
   undefined4 local_10;
   undefined4 local_c;
   undefined4 local_8;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706180(uVar2,plhandle);
-  if (iVar3 == 0) {
-    uVar1 = 0;
+  puVar3 = GetDMScriptRoot();
+  iVar4 = FUN_00706180(puVar3,plhandle);
+  if (iVar4 == 0) {
+    uVar2 = 0;
   }
   else {
-    FUN_0079b1e0(*(undefined4 *)(iVar3 + 0x48));
-    FUN_0079b24c(*(undefined4 *)(iVar3 + 0x48));
+    FUN_0079b1e0(*(undefined4 *)(iVar4 + 0x48));
+    FUN_0079b24c(*(undefined4 *)(iVar4 + 0x48));
     FUN_004a2144(&local_10);
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    iVar4 = *(int *)(iVar4 + 0x54);
-    *(undefined4 *)(iVar4 + 0x28) = local_10;
-    *(undefined4 *)(iVar4 + 0x2c) = local_c;
-    *(undefined4 *)(iVar4 + 0x30) = local_8;
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    iVar1 = *(int *)(puVar3 + 0x54);
+    *(undefined4 *)(iVar1 + 0x28) = local_10;
+    *(undefined4 *)(iVar1 + 0x2c) = local_c;
+    *(undefined4 *)(iVar1 + 0x30) = local_8;
     FUN_004a2144(&local_10);
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    iVar4 = *(int *)(iVar4 + 0x54);
-    *(undefined4 *)(iVar4 + 0x10) = local_10;
-    *(undefined4 *)(iVar4 + 0x14) = local_c;
-    *(undefined4 *)(iVar4 + 0x18) = local_8;
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    uVar1 = *(undefined1 *)(*(int *)(iVar4 + 0x54) + 0x1c);
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    *(bool *)(*(int *)(iVar4 + 0x54) + 0x1c) = usedirection;
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    (**(code **)(**(int **)(iVar4 + 0x54) + 4))
-              (*(int **)(iVar4 + 0x54),*(undefined4 *)(iVar3 + 0x48));
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    *(undefined1 *)(*(int *)(iVar4 + 0x54) + 0x1c) = uVar1;
-    uVar1 = *(undefined1 *)(*(int *)(iVar3 + 0x48) + 8);
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    iVar1 = *(int *)(puVar3 + 0x54);
+    *(undefined4 *)(iVar1 + 0x10) = local_10;
+    *(undefined4 *)(iVar1 + 0x14) = local_c;
+    *(undefined4 *)(iVar1 + 0x18) = local_8;
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    uVar2 = *(undefined1 *)(*(int *)(puVar3 + 0x54) + 0x1c);
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    *(bool *)(*(int *)(puVar3 + 0x54) + 0x1c) = usedirection;
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    (**(code **)(**(int **)(puVar3 + 0x54) + 4))
+              (*(int **)(puVar3 + 0x54),*(undefined4 *)(iVar4 + 0x48));
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    *(undefined1 *)(*(int *)(puVar3 + 0x54) + 0x1c) = uVar2;
+    uVar2 = *(undefined1 *)(*(int *)(iVar4 + 0x48) + 8);
   }
-  return (bool)uVar1;
+  return (bool)uVar2;
 }
 
 
@@ -306,52 +305,52 @@ ProcessPlayerSLogicFrmLeftFlankAttack
           (int plhandle,float posx,float posy,bool usedirection,float dirx,float diry)
 
 {
-  undefined1 uVar1;
-  undefined4 uVar2;
-  int iVar3;
+  int iVar1;
+  undefined1 uVar2;
+  undefined *puVar3;
   int iVar4;
   undefined4 local_10;
   undefined4 local_c;
   undefined4 local_8;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706180(uVar2,plhandle);
-  if (iVar3 == 0) {
-    uVar1 = 0;
+  puVar3 = GetDMScriptRoot();
+  iVar4 = FUN_00706180(puVar3,plhandle);
+  if (iVar4 == 0) {
+    uVar2 = 0;
   }
   else {
-    FUN_0079b1e0(*(undefined4 *)(iVar3 + 0x48));
-    FUN_0079b24c(*(undefined4 *)(iVar3 + 0x48));
+    FUN_0079b1e0(*(undefined4 *)(iVar4 + 0x48));
+    FUN_0079b24c(*(undefined4 *)(iVar4 + 0x48));
     FUN_004a2144(&local_10);
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    iVar4 = *(int *)(iVar4 + 0x68);
-    *(undefined4 *)(iVar4 + 0x28) = local_10;
-    *(undefined4 *)(iVar4 + 0x2c) = local_c;
-    *(undefined4 *)(iVar4 + 0x30) = local_8;
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    iVar1 = *(int *)(puVar3 + 0x68);
+    *(undefined4 *)(iVar1 + 0x28) = local_10;
+    *(undefined4 *)(iVar1 + 0x2c) = local_c;
+    *(undefined4 *)(iVar1 + 0x30) = local_8;
     FUN_004a2144(&local_10);
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    iVar4 = *(int *)(iVar4 + 0x68);
-    *(undefined4 *)(iVar4 + 0x10) = local_10;
-    *(undefined4 *)(iVar4 + 0x14) = local_c;
-    *(undefined4 *)(iVar4 + 0x18) = local_8;
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    uVar1 = *(undefined1 *)(*(int *)(iVar4 + 0x68) + 0x1c);
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    *(bool *)(*(int *)(iVar4 + 0x68) + 0x1c) = usedirection;
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    (**(code **)(**(int **)(iVar4 + 0x68) + 4))
-              (*(int **)(iVar4 + 0x68),*(undefined4 *)(iVar3 + 0x48));
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    *(undefined1 *)(*(int *)(iVar4 + 0x68) + 0x1c) = uVar1;
-    uVar1 = *(undefined1 *)(*(int *)(iVar3 + 0x48) + 8);
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    iVar1 = *(int *)(puVar3 + 0x68);
+    *(undefined4 *)(iVar1 + 0x10) = local_10;
+    *(undefined4 *)(iVar1 + 0x14) = local_c;
+    *(undefined4 *)(iVar1 + 0x18) = local_8;
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    uVar2 = *(undefined1 *)(*(int *)(puVar3 + 0x68) + 0x1c);
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    *(bool *)(*(int *)(puVar3 + 0x68) + 0x1c) = usedirection;
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    (**(code **)(**(int **)(puVar3 + 0x68) + 4))
+              (*(int **)(puVar3 + 0x68),*(undefined4 *)(iVar4 + 0x48));
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    *(undefined1 *)(*(int *)(puVar3 + 0x68) + 0x1c) = uVar2;
+    uVar2 = *(undefined1 *)(*(int *)(iVar4 + 0x48) + 8);
   }
-  return (bool)uVar1;
+  return (bool)uVar2;
 }
 
 
@@ -367,52 +366,52 @@ ProcessPlayerSLogicFrmLeftFlankDefence
           (int plhandle,float posx,float posy,bool usedirection,float dirx,float diry)
 
 {
-  undefined1 uVar1;
-  undefined4 uVar2;
-  int iVar3;
+  int iVar1;
+  undefined1 uVar2;
+  undefined *puVar3;
   int iVar4;
   undefined4 local_10;
   undefined4 local_c;
   undefined4 local_8;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706180(uVar2,plhandle);
-  if (iVar3 == 0) {
-    uVar1 = 0;
+  puVar3 = GetDMScriptRoot();
+  iVar4 = FUN_00706180(puVar3,plhandle);
+  if (iVar4 == 0) {
+    uVar2 = 0;
   }
   else {
-    FUN_0079b1e0(*(undefined4 *)(iVar3 + 0x48));
-    FUN_0079b24c(*(undefined4 *)(iVar3 + 0x48));
+    FUN_0079b1e0(*(undefined4 *)(iVar4 + 0x48));
+    FUN_0079b24c(*(undefined4 *)(iVar4 + 0x48));
     FUN_004a2144(&local_10);
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    iVar4 = *(int *)(iVar4 + 100);
-    *(undefined4 *)(iVar4 + 0x28) = local_10;
-    *(undefined4 *)(iVar4 + 0x2c) = local_c;
-    *(undefined4 *)(iVar4 + 0x30) = local_8;
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    iVar1 = *(int *)(puVar3 + 100);
+    *(undefined4 *)(iVar1 + 0x28) = local_10;
+    *(undefined4 *)(iVar1 + 0x2c) = local_c;
+    *(undefined4 *)(iVar1 + 0x30) = local_8;
     FUN_004a2144(&local_10);
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    iVar4 = *(int *)(iVar4 + 100);
-    *(undefined4 *)(iVar4 + 0x10) = local_10;
-    *(undefined4 *)(iVar4 + 0x14) = local_c;
-    *(undefined4 *)(iVar4 + 0x18) = local_8;
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    uVar1 = *(undefined1 *)(*(int *)(iVar4 + 100) + 0x1c);
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    *(bool *)(*(int *)(iVar4 + 100) + 0x1c) = usedirection;
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    (**(code **)(**(int **)(iVar4 + 100) + 4))(*(int **)(iVar4 + 100),*(undefined4 *)(iVar3 + 0x48))
-    ;
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    *(undefined1 *)(*(int *)(iVar4 + 100) + 0x1c) = uVar1;
-    uVar1 = *(undefined1 *)(*(int *)(iVar3 + 0x48) + 8);
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    iVar1 = *(int *)(puVar3 + 100);
+    *(undefined4 *)(iVar1 + 0x10) = local_10;
+    *(undefined4 *)(iVar1 + 0x14) = local_c;
+    *(undefined4 *)(iVar1 + 0x18) = local_8;
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    uVar2 = *(undefined1 *)(*(int *)(puVar3 + 100) + 0x1c);
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    *(bool *)(*(int *)(puVar3 + 100) + 0x1c) = usedirection;
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    (**(code **)(**(int **)(puVar3 + 100) + 4))
+              (*(int **)(puVar3 + 100),*(undefined4 *)(iVar4 + 0x48));
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    *(undefined1 *)(*(int *)(puVar3 + 100) + 0x1c) = uVar2;
+    uVar2 = *(undefined1 *)(*(int *)(iVar4 + 0x48) + 8);
   }
-  return (bool)uVar1;
+  return (bool)uVar2;
 }
 
 
@@ -428,52 +427,52 @@ ProcessPlayerSLogicFrmLine
           (int plhandle,float posx,float posy,bool usedirection,float dirx,float diry)
 
 {
-  undefined1 uVar1;
-  undefined4 uVar2;
-  int iVar3;
+  int iVar1;
+  undefined1 uVar2;
+  undefined *puVar3;
   int iVar4;
   undefined4 local_10;
   undefined4 local_c;
   undefined4 local_8;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706180(uVar2,plhandle);
-  if (iVar3 == 0) {
-    uVar1 = 0;
+  puVar3 = GetDMScriptRoot();
+  iVar4 = FUN_00706180(puVar3,plhandle);
+  if (iVar4 == 0) {
+    uVar2 = 0;
   }
   else {
-    FUN_0079b1e0(*(undefined4 *)(iVar3 + 0x48));
-    FUN_0079b24c(*(undefined4 *)(iVar3 + 0x48));
+    FUN_0079b1e0(*(undefined4 *)(iVar4 + 0x48));
+    FUN_0079b24c(*(undefined4 *)(iVar4 + 0x48));
     FUN_004a2144(&local_10);
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    iVar4 = *(int *)(iVar4 + 0x70);
-    *(undefined4 *)(iVar4 + 0x28) = local_10;
-    *(undefined4 *)(iVar4 + 0x2c) = local_c;
-    *(undefined4 *)(iVar4 + 0x30) = local_8;
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    iVar1 = *(int *)(puVar3 + 0x70);
+    *(undefined4 *)(iVar1 + 0x28) = local_10;
+    *(undefined4 *)(iVar1 + 0x2c) = local_c;
+    *(undefined4 *)(iVar1 + 0x30) = local_8;
     FUN_004a2144(&local_10);
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    iVar4 = *(int *)(iVar4 + 0x70);
-    *(undefined4 *)(iVar4 + 0x10) = local_10;
-    *(undefined4 *)(iVar4 + 0x14) = local_c;
-    *(undefined4 *)(iVar4 + 0x18) = local_8;
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    uVar1 = *(undefined1 *)(*(int *)(iVar4 + 0x70) + 0x1c);
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    *(bool *)(*(int *)(iVar4 + 0x70) + 0x1c) = usedirection;
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    (**(code **)(**(int **)(iVar4 + 0x70) + 4))
-              (*(int **)(iVar4 + 0x70),*(undefined4 *)(iVar3 + 0x48));
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    *(undefined1 *)(*(int *)(iVar4 + 0x70) + 0x1c) = uVar1;
-    uVar1 = *(undefined1 *)(*(int *)(iVar3 + 0x48) + 8);
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    iVar1 = *(int *)(puVar3 + 0x70);
+    *(undefined4 *)(iVar1 + 0x10) = local_10;
+    *(undefined4 *)(iVar1 + 0x14) = local_c;
+    *(undefined4 *)(iVar1 + 0x18) = local_8;
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    uVar2 = *(undefined1 *)(*(int *)(puVar3 + 0x70) + 0x1c);
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    *(bool *)(*(int *)(puVar3 + 0x70) + 0x1c) = usedirection;
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    (**(code **)(**(int **)(puVar3 + 0x70) + 4))
+              (*(int **)(puVar3 + 0x70),*(undefined4 *)(iVar4 + 0x48));
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    *(undefined1 *)(*(int *)(puVar3 + 0x70) + 0x1c) = uVar2;
+    uVar2 = *(undefined1 *)(*(int *)(iVar4 + 0x48) + 8);
   }
-  return (bool)uVar1;
+  return (bool)uVar2;
 }
 
 
@@ -489,52 +488,52 @@ ProcessPlayerSLogicFrmPoint
           (int plhandle,float posx,float posy,bool usedirection,float dirx,float diry)
 
 {
-  undefined1 uVar1;
-  undefined4 uVar2;
-  int iVar3;
+  int iVar1;
+  undefined1 uVar2;
+  undefined *puVar3;
   int iVar4;
   undefined4 local_10;
   undefined4 local_c;
   undefined4 local_8;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706180(uVar2,plhandle);
-  if (iVar3 == 0) {
-    uVar1 = 0;
+  puVar3 = GetDMScriptRoot();
+  iVar4 = FUN_00706180(puVar3,plhandle);
+  if (iVar4 == 0) {
+    uVar2 = 0;
   }
   else {
-    FUN_0079b1e0(*(undefined4 *)(iVar3 + 0x48));
-    FUN_0079b24c(*(undefined4 *)(iVar3 + 0x48));
+    FUN_0079b1e0(*(undefined4 *)(iVar4 + 0x48));
+    FUN_0079b24c(*(undefined4 *)(iVar4 + 0x48));
     FUN_004a2144(&local_10);
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    iVar4 = *(int *)(iVar4 + 0x74);
-    *(undefined4 *)(iVar4 + 0x28) = local_10;
-    *(undefined4 *)(iVar4 + 0x2c) = local_c;
-    *(undefined4 *)(iVar4 + 0x30) = local_8;
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    iVar1 = *(int *)(puVar3 + 0x74);
+    *(undefined4 *)(iVar1 + 0x28) = local_10;
+    *(undefined4 *)(iVar1 + 0x2c) = local_c;
+    *(undefined4 *)(iVar1 + 0x30) = local_8;
     FUN_004a2144(&local_10);
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    iVar4 = *(int *)(iVar4 + 0x74);
-    *(undefined4 *)(iVar4 + 0x10) = local_10;
-    *(undefined4 *)(iVar4 + 0x14) = local_c;
-    *(undefined4 *)(iVar4 + 0x18) = local_8;
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    uVar1 = *(undefined1 *)(*(int *)(iVar4 + 0x74) + 0x1c);
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    *(bool *)(*(int *)(iVar4 + 0x74) + 0x1c) = usedirection;
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    (**(code **)(**(int **)(iVar4 + 0x74) + 4))
-              (*(int **)(iVar4 + 0x74),*(undefined4 *)(iVar3 + 0x48));
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    *(undefined1 *)(*(int *)(iVar4 + 0x74) + 0x1c) = uVar1;
-    uVar1 = *(undefined1 *)(*(int *)(iVar3 + 0x48) + 8);
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    iVar1 = *(int *)(puVar3 + 0x74);
+    *(undefined4 *)(iVar1 + 0x10) = local_10;
+    *(undefined4 *)(iVar1 + 0x14) = local_c;
+    *(undefined4 *)(iVar1 + 0x18) = local_8;
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    uVar2 = *(undefined1 *)(*(int *)(puVar3 + 0x74) + 0x1c);
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    *(bool *)(*(int *)(puVar3 + 0x74) + 0x1c) = usedirection;
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    (**(code **)(**(int **)(puVar3 + 0x74) + 4))
+              (*(int **)(puVar3 + 0x74),*(undefined4 *)(iVar4 + 0x48));
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    *(undefined1 *)(*(int *)(puVar3 + 0x74) + 0x1c) = uVar2;
+    uVar2 = *(undefined1 *)(*(int *)(iVar4 + 0x48) + 8);
   }
-  return (bool)uVar1;
+  return (bool)uVar2;
 }
 
 
@@ -548,36 +547,36 @@ ProcessPlayerSLogicFrmPoint
 bool __stdcall ProcessPlayerSLogicFrmPointDot(int plhandle,float posx,float posy)
 
 {
-  undefined1 uVar1;
-  undefined4 uVar2;
-  int iVar3;
+  int iVar1;
+  undefined1 uVar2;
+  undefined *puVar3;
   int iVar4;
   undefined4 local_10;
   undefined4 local_c;
   undefined4 local_8;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706180(uVar2,plhandle);
-  if (iVar3 == 0) {
-    uVar1 = 0;
+  puVar3 = GetDMScriptRoot();
+  iVar4 = FUN_00706180(puVar3,plhandle);
+  if (iVar4 == 0) {
+    uVar2 = 0;
   }
   else {
-    FUN_0079b1e0(*(undefined4 *)(iVar3 + 0x48));
-    FUN_0079b24c(*(undefined4 *)(iVar3 + 0x48));
+    FUN_0079b1e0(*(undefined4 *)(iVar4 + 0x48));
+    FUN_0079b24c(*(undefined4 *)(iVar4 + 0x48));
     FUN_004a2144(&local_10);
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    iVar4 = *(int *)(iVar4 + 0x78);
-    *(undefined4 *)(iVar4 + 0x28) = local_10;
-    *(undefined4 *)(iVar4 + 0x2c) = local_c;
-    *(undefined4 *)(iVar4 + 0x30) = local_8;
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    (**(code **)(**(int **)(iVar4 + 0x78) + 4))
-              (*(int **)(iVar4 + 0x78),*(undefined4 *)(iVar3 + 0x48));
-    uVar1 = *(undefined1 *)(*(int *)(iVar3 + 0x48) + 8);
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    iVar1 = *(int *)(puVar3 + 0x78);
+    *(undefined4 *)(iVar1 + 0x28) = local_10;
+    *(undefined4 *)(iVar1 + 0x2c) = local_c;
+    *(undefined4 *)(iVar1 + 0x30) = local_8;
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    (**(code **)(**(int **)(puVar3 + 0x78) + 4))
+              (*(int **)(puVar3 + 0x78),*(undefined4 *)(iVar4 + 0x48));
+    uVar2 = *(undefined1 *)(*(int *)(iVar4 + 0x48) + 8);
   }
-  return (bool)uVar1;
+  return (bool)uVar2;
 }
 
 
@@ -593,52 +592,52 @@ ProcessPlayerSLogicFrmRightFlankAttack
           (int plhandle,float posx,float posy,bool usedirection,float dirx,float diry)
 
 {
-  undefined1 uVar1;
-  undefined4 uVar2;
-  int iVar3;
+  int iVar1;
+  undefined1 uVar2;
+  undefined *puVar3;
   int iVar4;
   undefined4 local_10;
   undefined4 local_c;
   undefined4 local_8;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706180(uVar2,plhandle);
-  if (iVar3 == 0) {
-    uVar1 = 0;
+  puVar3 = GetDMScriptRoot();
+  iVar4 = FUN_00706180(puVar3,plhandle);
+  if (iVar4 == 0) {
+    uVar2 = 0;
   }
   else {
-    FUN_0079b1e0(*(undefined4 *)(iVar3 + 0x48));
-    FUN_0079b24c(*(undefined4 *)(iVar3 + 0x48));
+    FUN_0079b1e0(*(undefined4 *)(iVar4 + 0x48));
+    FUN_0079b24c(*(undefined4 *)(iVar4 + 0x48));
     FUN_004a2144(&local_10);
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    iVar4 = *(int *)(iVar4 + 0x60);
-    *(undefined4 *)(iVar4 + 0x28) = local_10;
-    *(undefined4 *)(iVar4 + 0x2c) = local_c;
-    *(undefined4 *)(iVar4 + 0x30) = local_8;
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    iVar1 = *(int *)(puVar3 + 0x60);
+    *(undefined4 *)(iVar1 + 0x28) = local_10;
+    *(undefined4 *)(iVar1 + 0x2c) = local_c;
+    *(undefined4 *)(iVar1 + 0x30) = local_8;
     FUN_004a2144(&local_10);
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    iVar4 = *(int *)(iVar4 + 0x60);
-    *(undefined4 *)(iVar4 + 0x10) = local_10;
-    *(undefined4 *)(iVar4 + 0x14) = local_c;
-    *(undefined4 *)(iVar4 + 0x18) = local_8;
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    uVar1 = *(undefined1 *)(*(int *)(iVar4 + 0x60) + 0x1c);
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    *(bool *)(*(int *)(iVar4 + 0x60) + 0x1c) = usedirection;
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    (**(code **)(**(int **)(iVar4 + 0x60) + 4))
-              (*(int **)(iVar4 + 0x60),*(undefined4 *)(iVar3 + 0x48));
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    *(undefined1 *)(*(int *)(iVar4 + 0x60) + 0x1c) = uVar1;
-    uVar1 = *(undefined1 *)(*(int *)(iVar3 + 0x48) + 8);
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    iVar1 = *(int *)(puVar3 + 0x60);
+    *(undefined4 *)(iVar1 + 0x10) = local_10;
+    *(undefined4 *)(iVar1 + 0x14) = local_c;
+    *(undefined4 *)(iVar1 + 0x18) = local_8;
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    uVar2 = *(undefined1 *)(*(int *)(puVar3 + 0x60) + 0x1c);
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    *(bool *)(*(int *)(puVar3 + 0x60) + 0x1c) = usedirection;
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    (**(code **)(**(int **)(puVar3 + 0x60) + 4))
+              (*(int **)(puVar3 + 0x60),*(undefined4 *)(iVar4 + 0x48));
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    *(undefined1 *)(*(int *)(puVar3 + 0x60) + 0x1c) = uVar2;
+    uVar2 = *(undefined1 *)(*(int *)(iVar4 + 0x48) + 8);
   }
-  return (bool)uVar1;
+  return (bool)uVar2;
 }
 
 
@@ -654,52 +653,52 @@ ProcessPlayerSLogicFrmRightFlankDefence
           (int plhandle,float posx,float posy,bool usedirection,float dirx,float diry)
 
 {
-  undefined1 uVar1;
-  undefined4 uVar2;
-  int iVar3;
+  int iVar1;
+  undefined1 uVar2;
+  undefined *puVar3;
   int iVar4;
   undefined4 local_10;
   undefined4 local_c;
   undefined4 local_8;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706180(uVar2,plhandle);
-  if (iVar3 == 0) {
-    uVar1 = 0;
+  puVar3 = GetDMScriptRoot();
+  iVar4 = FUN_00706180(puVar3,plhandle);
+  if (iVar4 == 0) {
+    uVar2 = 0;
   }
   else {
-    FUN_0079b1e0(*(undefined4 *)(iVar3 + 0x48));
-    FUN_0079b24c(*(undefined4 *)(iVar3 + 0x48));
+    FUN_0079b1e0(*(undefined4 *)(iVar4 + 0x48));
+    FUN_0079b24c(*(undefined4 *)(iVar4 + 0x48));
     FUN_004a2144(&local_10);
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    iVar4 = *(int *)(iVar4 + 0x5c);
-    *(undefined4 *)(iVar4 + 0x28) = local_10;
-    *(undefined4 *)(iVar4 + 0x2c) = local_c;
-    *(undefined4 *)(iVar4 + 0x30) = local_8;
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    iVar1 = *(int *)(puVar3 + 0x5c);
+    *(undefined4 *)(iVar1 + 0x28) = local_10;
+    *(undefined4 *)(iVar1 + 0x2c) = local_c;
+    *(undefined4 *)(iVar1 + 0x30) = local_8;
     FUN_004a2144(&local_10);
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    iVar4 = *(int *)(iVar4 + 0x5c);
-    *(undefined4 *)(iVar4 + 0x10) = local_10;
-    *(undefined4 *)(iVar4 + 0x14) = local_c;
-    *(undefined4 *)(iVar4 + 0x18) = local_8;
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    uVar1 = *(undefined1 *)(*(int *)(iVar4 + 0x5c) + 0x1c);
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    *(bool *)(*(int *)(iVar4 + 0x5c) + 0x1c) = usedirection;
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    (**(code **)(**(int **)(iVar4 + 0x5c) + 4))
-              (*(int **)(iVar4 + 0x5c),*(undefined4 *)(iVar3 + 0x48));
-    GetDMScriptRoot();
-    iVar4 = GetPlayersCollection();
-    *(undefined1 *)(*(int *)(iVar4 + 0x5c) + 0x1c) = uVar1;
-    uVar1 = *(undefined1 *)(*(int *)(iVar3 + 0x48) + 8);
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    iVar1 = *(int *)(puVar3 + 0x5c);
+    *(undefined4 *)(iVar1 + 0x10) = local_10;
+    *(undefined4 *)(iVar1 + 0x14) = local_c;
+    *(undefined4 *)(iVar1 + 0x18) = local_8;
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    uVar2 = *(undefined1 *)(*(int *)(puVar3 + 0x5c) + 0x1c);
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    *(bool *)(*(int *)(puVar3 + 0x5c) + 0x1c) = usedirection;
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    (**(code **)(**(int **)(puVar3 + 0x5c) + 4))
+              (*(int **)(puVar3 + 0x5c),*(undefined4 *)(iVar4 + 0x48));
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    *(undefined1 *)(*(int *)(puVar3 + 0x5c) + 0x1c) = uVar2;
+    uVar2 = *(undefined1 *)(*(int *)(iVar4 + 0x48) + 8);
   }
-  return (bool)uVar1;
+  return (bool)uVar2;
 }
 
 
@@ -715,28 +714,28 @@ ProcessPlayerSLogicFrmRotate
           (int plhandle,float posx,float posy,float dirx,float diry,bool changepos)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  int iVar1;
+  undefined *puVar2;
   int iVar3;
   undefined4 local_10;
   undefined4 local_c;
   undefined4 local_8;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhandle);
-  if (iVar2 != 0) {
-    GetDMScriptRoot();
-    iVar3 = GetPlayersCollection();
-    iVar3 = *(int *)(iVar3 + 0x7c);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_00706180(puVar2,plhandle);
+  if (iVar3 != 0) {
+    puVar2 = GetDMScriptRoot();
+    puVar2 = GetPlayersCollection(puVar2);
+    iVar1 = *(int *)(puVar2 + 0x7c);
     FUN_004a2144(&local_10);
-    *(undefined4 *)(iVar3 + 0x28) = local_10;
-    *(undefined4 *)(iVar3 + 0x2c) = local_c;
-    *(undefined4 *)(iVar3 + 0x30) = local_8;
+    *(undefined4 *)(iVar1 + 0x28) = local_10;
+    *(undefined4 *)(iVar1 + 0x2c) = local_c;
+    *(undefined4 *)(iVar1 + 0x30) = local_8;
     FUN_004a2144(&local_10);
-    *(undefined4 *)(iVar3 + 0x10) = local_10;
-    *(undefined4 *)(iVar3 + 0x14) = local_c;
-    *(undefined4 *)(iVar3 + 0x18) = local_8;
-    FUN_007a1bb0(iVar3,*(undefined4 *)(iVar2 + 0x48),changepos);
+    *(undefined4 *)(iVar1 + 0x10) = local_10;
+    *(undefined4 *)(iVar1 + 0x14) = local_c;
+    *(undefined4 *)(iVar1 + 0x18) = local_8;
+    FUN_007a1bb0(iVar1,*(undefined4 *)(iVar3 + 0x48),changepos);
   }
   return;
 }

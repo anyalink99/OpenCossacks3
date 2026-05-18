@@ -553,11 +553,11 @@ float __stdcall Abs(float val)
 void __stdcall AddObjectToDestroyList(int handle)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 uVar2;
   
-  iVar1 = GetDMScriptRoot();
-  uVar2 = FUN_00710238(*(undefined4 *)(iVar1 + 0x4c));
+  puVar1 = GetDMScriptRoot();
+  uVar2 = FUN_00710238(*(undefined4 *)(puVar1 + 0x4c));
   FUN_00828728(uVar2,handle);
   return;
 }
@@ -615,7 +615,7 @@ bool __stdcall AddProcAddress(int handle,char *funcname,char *funcargsdesc)
 
 
 // --- AmbientThreadListImportFile  @006bb36c  body=84  c=0/8 ---
-//   callees: FUN_00404574, FUN_007102a4, FUN_008363f4, FUN_008986c0, FUN_0089909c, FUN_008990a4, FUN_008990cc, GetDMScriptRoot
+//   callees: FUN_007102a4, FUN_008363f4, FUN_008986c0, FUN_0089909c, FUN_008990a4, FUN_008990cc, GetDMScriptRoot, _TObject_Free
 
 
 /* DWS-native: procedure AmbientThreadListImportFile(const afromfile: String) */
@@ -624,23 +624,24 @@ void __stdcall AmbientThreadListImportFile(char *afromfile)
 
 {
   char cVar1;
-  undefined4 uVar2;
-  int iVar3;
-  undefined4 uVar4;
+  undefined *obj;
+  int iVar2;
+  undefined4 uVar3;
+  undefined *puVar4;
   undefined4 uVar5;
   
-  uVar2 = FUN_008986c0(&PTR_FUN_00894eb4,1);
-  cVar1 = FUN_008990cc(uVar2,afromfile);
+  obj = (undefined *)FUN_008986c0(&PTR_FUN_00894eb4,1);
+  cVar1 = FUN_008990cc(obj,afromfile);
   if (cVar1 != '\0') {
-    iVar3 = FUN_0089909c(uVar2);
-    if (0 < iVar3) {
-      uVar4 = FUN_008990a4(uVar2,0);
-      iVar3 = GetDMScriptRoot();
-      uVar5 = FUN_007102a4(*(undefined4 *)(iVar3 + 0x4c));
-      FUN_008363f4(uVar5,uVar4);
+    iVar2 = FUN_0089909c(obj);
+    if (0 < iVar2) {
+      uVar3 = FUN_008990a4(obj,0);
+      puVar4 = GetDMScriptRoot();
+      uVar5 = FUN_007102a4(*(undefined4 *)(puVar4 + 0x4c));
+      FUN_008363f4(uVar5,uVar3);
     }
   }
-  FUN_00404574(uVar2);
+  _TObject_Free(obj);
   return;
 }
 
@@ -654,20 +655,20 @@ void __stdcall AmbientThreadListImportFile(char *afromfile)
 bool __stdcall ApplicationInvalidate(float framespersecond)
 
 {
-  int iVar1;
+  undefined *puVar1;
   float10 in_ST0;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_0057d10c(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x54));
+  puVar1 = GetDMScriptRoot();
+  FUN_0057d10c(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x54));
   if ((float10)framespersecond <= in_ST0) {
-    iVar1 = GetDMScriptRoot();
-    FUN_0057d1ec(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x54),0);
+    puVar1 = GetDMScriptRoot();
+    FUN_0057d1ec(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x54),0);
   }
   else {
-    iVar1 = GetDMScriptRoot();
-    FUN_0050b090(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x70));
-    iVar1 = GetDMScriptRoot();
-    FUN_0057d060(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x54));
+    puVar1 = GetDMScriptRoot();
+    FUN_0050b090(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x70));
+    puVar1 = GetDMScriptRoot();
+    FUN_0057d060(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x54));
   }
   return (float10)framespersecond > in_ST0;
 }
@@ -682,10 +683,10 @@ bool __stdcall ApplicationInvalidate(float framespersecond)
 void __stdcall ApplicationProcessMessages(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_00718044(*(undefined4 *)(iVar1 + 0x4c));
+  puVar1 = GetDMScriptRoot();
+  FUN_00718044(*(undefined4 *)(puVar1 + 0x4c));
   return;
 }
 
@@ -746,14 +747,14 @@ float __stdcall ArcTan(float val)
 void __stdcall ArgumentsToSerialTypes(int smhnd)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateStateMachineHandle(uVar1,smhnd);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = ValidateStateMachineHandle(puVar1,smhnd);
   if (iVar2 != 0) {
-    uVar1 = GetDMScriptRoot();
-    FUN_0070be60(uVar1,iVar2);
+    puVar1 = GetDMScriptRoot();
+    FUN_0070be60(puVar1,iVar2);
   }
   return;
 }
@@ -768,12 +769,12 @@ void __stdcall ArgumentsToSerialTypes(int smhnd)
 void __stdcall AssignTrackPointFromParent(int gohandle)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if (iVar2 != 0) {
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar1 != 0) {
     FUN_007cf89c();
   }
   return;
@@ -801,14 +802,14 @@ bool __stdcall Assigned(undefined *p)
 void __stdcall AttachGUIElementToElement(int aindex,int aattachto)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int *piVar2;
   int iVar3;
   
-  uVar1 = GetDMScriptRoot();
-  piVar2 = (int *)GetCollectionItemByIndex(uVar1,aindex);
-  uVar1 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar1,aattachto);
+  puVar1 = GetDMScriptRoot();
+  piVar2 = (int *)GetCollectionItemByIndex(puVar1,aindex);
+  puVar1 = GetDMScriptRoot();
+  iVar3 = GetCollectionItemByIndex(puVar1,aattachto);
   if ((piVar2 != (int *)0x0) && (iVar3 != 0)) {
     (**(code **)(*piVar2 + 0x84))(piVar2,iVar3);
   }
@@ -827,9 +828,10 @@ int __stdcall AutoScanAIRegionEvadePortal(char *sonnotify)
 {
   bool bVar1;
   undefined1 *puVar2;
-  int iVar3;
+  undefined *puVar3;
   int iVar4;
   int iVar5;
+  int iVar6;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_50;
   undefined1 *puStack_4c;
@@ -854,10 +856,10 @@ int __stdcall AutoScanAIRegionEvadePortal(char *sonnotify)
   local_18 = 0;
   puVar2 = &stack0xfffffffc;
   if (sonnotify != (char *)0x0) {
-    iVar3 = GetDMScriptRoot();
-    local_1c = *(int *)(*(int *)(*(int *)(iVar3 + 0x4c) + 0x5c) + 4);
-    iVar3 = GetDMScriptRoot();
-    local_8 = *(undefined4 *)(*(int *)(*(int *)(*(int *)(iVar3 + 0x4c) + 0x5c) + 4) + 0x54);
+    puVar3 = GetDMScriptRoot();
+    local_1c = *(int *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x5c) + 4);
+    puVar3 = GetDMScriptRoot();
+    local_8 = *(undefined4 *)(*(int *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x5c) + 4) + 0x54);
     local_10 = (int)*(uint *)(local_1c + 8) >> 1;
     if (local_10 < 0) {
       local_10 = local_10 + (uint)((*(uint *)(local_1c + 8) & 1) != 0);
@@ -872,12 +874,12 @@ int __stdcall AutoScanAIRegionEvadePortal(char *sonnotify)
     local_20 = FUN_006a96bc();
     local_20 = local_20 & 0xff;
     if (local_20 != 0) {
-      iVar3 = *(int *)(local_1c + 4);
+      iVar5 = *(int *)(local_1c + 4);
       local_24 = *(int *)(local_1c + 8);
-      if (iVar3 < local_24) {
-        local_24 = iVar3;
-        if (iVar3 < 0) {
-          local_24 = iVar3 + 3;
+      if (iVar5 < local_24) {
+        local_24 = iVar5;
+        if (iVar5 < 0) {
+          local_24 = iVar5 + 3;
         }
       }
       else if (local_24 < 0) {
@@ -885,118 +887,118 @@ int __stdcall AutoScanAIRegionEvadePortal(char *sonnotify)
       }
       local_24 = local_24 >> 2;
       bVar1 = false;
-      iVar3 = 0;
-      while ((iVar3 < local_24 && (iVar4 = iVar3, !bVar1))) {
+      iVar5 = 0;
+      while ((iVar5 < local_24 && (iVar4 = iVar5, !bVar1))) {
         while ((iVar4 < local_24 && (!bVar1))) {
-          if (*(byte *)(*(int *)(local_14 + iVar3 * 4) + iVar4) == local_20) {
-            bVar1 = true;
-            local_2c = iVar4;
-            local_28 = iVar3;
-          }
-          else if (*(byte *)(*(int *)(local_14 + iVar4 * 4) + iVar3) == local_20) {
-            bVar1 = true;
-            local_2c = iVar3;
-            local_28 = iVar4;
-          }
-          iVar4 = iVar4 + 1;
-        }
-        iVar3 = iVar3 + 1;
-      }
-      FUN_007d93cc(local_1c,local_28 * 2,local_2c * 2,local_38);
-      if ((bVar1) && (iVar3 = FUN_006a9360(local_38), iVar3 == 0)) {
-        local_18 = local_18 + 1;
-        GetDMScriptRoot();
-        iVar3 = GetAIRegionManager();
-        iVar3 = FUN_00768dec(*(undefined4 *)(iVar3 + 0x34));
-        _System_LStrAsg(iVar3 + 0xc,"@EvadePortal.Left.Top");
-        _System_LStrAsg(iVar3 + 0x60,sonnotify);
-        FUN_00767ea4(iVar3);
-        *(undefined1 *)(iVar3 + 0x44) = 0;
-        *(undefined1 *)(iVar3 + 0x6d) = 1;
-        *(undefined1 *)(iVar3 + 0x10) = 1;
-      }
-      bVar1 = false;
-      iVar3 = 0;
-      while ((iVar3 < local_24 && (iVar4 = iVar3, !bVar1))) {
-        while ((iVar4 < local_24 && (!bVar1))) {
-          iVar5 = (local_10 + -1) - iVar4;
-          if (*(byte *)(*(int *)(local_14 + iVar3 * 4) + iVar5) == local_20) {
-            bVar1 = true;
-            local_2c = iVar5;
-            local_28 = iVar3;
-          }
-          else {
-            iVar5 = (local_10 + -1) - iVar3;
-            if (*(byte *)(*(int *)(local_14 + iVar4 * 4) + iVar5) == local_20) {
-              bVar1 = true;
-              local_2c = iVar5;
-              local_28 = iVar4;
-            }
-          }
-          iVar4 = iVar4 + 1;
-        }
-        iVar3 = iVar3 + 1;
-      }
-      FUN_007d93cc(local_1c,local_28 * 2,local_2c * 2,local_38);
-      if ((bVar1) && (iVar3 = FUN_006a9360(local_38), iVar3 == 0)) {
-        local_18 = local_18 + 1;
-        GetDMScriptRoot();
-        iVar3 = GetAIRegionManager();
-        iVar3 = FUN_00768dec(*(undefined4 *)(iVar3 + 0x34));
-        _System_LStrAsg(iVar3 + 0xc,"@EvadePortal.Right.Top");
-        _System_LStrAsg(iVar3 + 0x60,sonnotify);
-        FUN_00767ea4(iVar3);
-        *(undefined1 *)(iVar3 + 0x44) = 0;
-        *(undefined1 *)(iVar3 + 0x6d) = 1;
-        *(undefined1 *)(iVar3 + 0x10) = 1;
-      }
-      bVar1 = false;
-      iVar3 = 0;
-      while ((iVar3 < local_24 && (iVar4 = iVar3, !bVar1))) {
-        while ((iVar4 < local_24 && (!bVar1))) {
-          iVar5 = (local_c + -1) - iVar3;
           if (*(byte *)(*(int *)(local_14 + iVar5 * 4) + iVar4) == local_20) {
             bVar1 = true;
             local_2c = iVar4;
             local_28 = iVar5;
           }
+          else if (*(byte *)(*(int *)(local_14 + iVar4 * 4) + iVar5) == local_20) {
+            bVar1 = true;
+            local_2c = iVar5;
+            local_28 = iVar4;
+          }
+          iVar4 = iVar4 + 1;
+        }
+        iVar5 = iVar5 + 1;
+      }
+      FUN_007d93cc(local_1c,local_28 * 2,local_2c * 2,local_38);
+      if ((bVar1) && (iVar5 = FUN_006a9360(local_38), iVar5 == 0)) {
+        local_18 = local_18 + 1;
+        GetDMScriptRoot();
+        puVar3 = GetAIRegionManager();
+        iVar5 = FUN_00768dec(*(undefined4 *)(puVar3 + 0x34));
+        _System_LStrAsg((char **)(iVar5 + 0xc),"@EvadePortal.Left.Top");
+        _System_LStrAsg((char **)(iVar5 + 0x60),sonnotify);
+        FUN_00767ea4(iVar5);
+        *(undefined1 *)(iVar5 + 0x44) = 0;
+        *(undefined1 *)(iVar5 + 0x6d) = 1;
+        *(undefined1 *)(iVar5 + 0x10) = 1;
+      }
+      bVar1 = false;
+      iVar5 = 0;
+      while ((iVar5 < local_24 && (iVar4 = iVar5, !bVar1))) {
+        while ((iVar4 < local_24 && (!bVar1))) {
+          iVar6 = (local_10 + -1) - iVar4;
+          if (*(byte *)(*(int *)(local_14 + iVar5 * 4) + iVar6) == local_20) {
+            bVar1 = true;
+            local_2c = iVar6;
+            local_28 = iVar5;
+          }
           else {
-            iVar5 = (local_c + -1) - iVar4;
-            if (*(byte *)(*(int *)(local_14 + iVar5 * 4) + iVar3) == local_20) {
+            iVar6 = (local_10 + -1) - iVar5;
+            if (*(byte *)(*(int *)(local_14 + iVar4 * 4) + iVar6) == local_20) {
               bVar1 = true;
-              local_2c = iVar3;
-              local_28 = iVar5;
+              local_2c = iVar6;
+              local_28 = iVar4;
             }
           }
           iVar4 = iVar4 + 1;
         }
-        iVar3 = iVar3 + 1;
+        iVar5 = iVar5 + 1;
       }
       FUN_007d93cc(local_1c,local_28 * 2,local_2c * 2,local_38);
-      if ((bVar1) && (iVar3 = FUN_006a9360(local_38), iVar3 == 0)) {
+      if ((bVar1) && (iVar5 = FUN_006a9360(local_38), iVar5 == 0)) {
         local_18 = local_18 + 1;
         GetDMScriptRoot();
-        iVar3 = GetAIRegionManager();
-        iVar3 = FUN_00768dec(*(undefined4 *)(iVar3 + 0x34));
-        _System_LStrAsg(iVar3 + 0xc,"@EvadePortal.Left.Bottom");
-        _System_LStrAsg(iVar3 + 0x60,sonnotify);
-        FUN_00767ea4(iVar3);
-        *(undefined1 *)(iVar3 + 0x44) = 0;
-        *(undefined1 *)(iVar3 + 0x6d) = 1;
-        *(undefined1 *)(iVar3 + 0x10) = 1;
+        puVar3 = GetAIRegionManager();
+        iVar5 = FUN_00768dec(*(undefined4 *)(puVar3 + 0x34));
+        _System_LStrAsg((char **)(iVar5 + 0xc),"@EvadePortal.Right.Top");
+        _System_LStrAsg((char **)(iVar5 + 0x60),sonnotify);
+        FUN_00767ea4(iVar5);
+        *(undefined1 *)(iVar5 + 0x44) = 0;
+        *(undefined1 *)(iVar5 + 0x6d) = 1;
+        *(undefined1 *)(iVar5 + 0x10) = 1;
       }
       bVar1 = false;
-      iVar3 = 0;
-      while ((iVar3 < local_24 && (iVar4 = iVar3, !bVar1))) {
+      iVar5 = 0;
+      while ((iVar5 < local_24 && (iVar4 = iVar5, !bVar1))) {
         while ((iVar4 < local_24 && (!bVar1))) {
-          if (*(byte *)(*(int *)(local_14 + ((local_c + -1) - iVar3) * 4) +
+          iVar6 = (local_c + -1) - iVar5;
+          if (*(byte *)(*(int *)(local_14 + iVar6 * 4) + iVar4) == local_20) {
+            bVar1 = true;
+            local_2c = iVar4;
+            local_28 = iVar6;
+          }
+          else {
+            iVar6 = (local_c + -1) - iVar4;
+            if (*(byte *)(*(int *)(local_14 + iVar6 * 4) + iVar5) == local_20) {
+              bVar1 = true;
+              local_2c = iVar5;
+              local_28 = iVar6;
+            }
+          }
+          iVar4 = iVar4 + 1;
+        }
+        iVar5 = iVar5 + 1;
+      }
+      FUN_007d93cc(local_1c,local_28 * 2,local_2c * 2,local_38);
+      if ((bVar1) && (iVar5 = FUN_006a9360(local_38), iVar5 == 0)) {
+        local_18 = local_18 + 1;
+        GetDMScriptRoot();
+        puVar3 = GetAIRegionManager();
+        iVar5 = FUN_00768dec(*(undefined4 *)(puVar3 + 0x34));
+        _System_LStrAsg((char **)(iVar5 + 0xc),"@EvadePortal.Left.Bottom");
+        _System_LStrAsg((char **)(iVar5 + 0x60),sonnotify);
+        FUN_00767ea4(iVar5);
+        *(undefined1 *)(iVar5 + 0x44) = 0;
+        *(undefined1 *)(iVar5 + 0x6d) = 1;
+        *(undefined1 *)(iVar5 + 0x10) = 1;
+      }
+      bVar1 = false;
+      iVar5 = 0;
+      while ((iVar5 < local_24 && (iVar4 = iVar5, !bVar1))) {
+        while ((iVar4 < local_24 && (!bVar1))) {
+          if (*(byte *)(*(int *)(local_14 + ((local_c + -1) - iVar5) * 4) +
                        ((local_10 + -1) - iVar4)) == local_20) {
             bVar1 = true;
             local_28 = (int)*(uint *)(local_1c + 8) >> 1;
             if (local_28 < 0) {
               local_28 = local_28 + (uint)((*(uint *)(local_1c + 8) & 1) != 0);
             }
-            local_28 = local_28 - iVar3;
+            local_28 = local_28 - iVar5;
             local_2c = (int)*(uint *)(local_1c + 4) >> 1;
             if (local_2c < 0) {
               local_2c = local_2c + (uint)((*(uint *)(local_1c + 4) & 1) != 0);
@@ -1004,28 +1006,28 @@ int __stdcall AutoScanAIRegionEvadePortal(char *sonnotify)
             local_2c = local_2c - iVar4;
           }
           else if (*(byte *)(*(int *)(local_14 + ((local_c + -1) - iVar4) * 4) +
-                            ((local_10 + -1) - iVar3)) == local_20) {
+                            ((local_10 + -1) - iVar5)) == local_20) {
             bVar1 = true;
             local_28 = (local_c + -1) - iVar4;
-            local_2c = (local_10 + -1) - iVar3;
+            local_2c = (local_10 + -1) - iVar5;
           }
           iVar4 = iVar4 + 1;
         }
-        iVar3 = iVar3 + 1;
+        iVar5 = iVar5 + 1;
       }
       FUN_007d93cc(local_1c,local_28 * 2,local_2c * 2,local_38);
-      if ((bVar1) && (iVar3 = FUN_006a9360(local_38), iVar3 == 0)) {
+      if ((bVar1) && (iVar5 = FUN_006a9360(local_38), iVar5 == 0)) {
         local_18 = local_18 + 1;
         FUN_007d93cc(local_1c,local_28 * 2,local_2c * 2,local_38);
         GetDMScriptRoot();
-        iVar3 = GetAIRegionManager();
-        iVar3 = FUN_00768dec(*(undefined4 *)(iVar3 + 0x34));
-        _System_LStrAsg(iVar3 + 0xc,"@EvadePortal.Right.Bottom");
-        _System_LStrAsg(iVar3 + 0x60,sonnotify);
-        FUN_00767ea4(iVar3);
-        *(undefined1 *)(iVar3 + 0x44) = 0;
-        *(undefined1 *)(iVar3 + 0x6d) = 1;
-        *(undefined1 *)(iVar3 + 0x10) = 1;
+        puVar3 = GetAIRegionManager();
+        iVar5 = FUN_00768dec(*(undefined4 *)(puVar3 + 0x34));
+        _System_LStrAsg((char **)(iVar5 + 0xc),"@EvadePortal.Right.Bottom");
+        _System_LStrAsg((char **)(iVar5 + 0x60),sonnotify);
+        FUN_00767ea4(iVar5);
+        *(undefined1 *)(iVar5 + 0x44) = 0;
+        *(undefined1 *)(iVar5 + 0x6d) = 1;
+        *(undefined1 *)(iVar5 + 0x10) = 1;
       }
     }
     FUN_00406e7c(&local_14,&DAT_006a933c);
@@ -1036,8 +1038,8 @@ int __stdcall AutoScanAIRegionEvadePortal(char *sonnotify)
   *in_FS_OFFSET = uStack_50;
   puStack_48 = &LAB_006a9cc8;
   puStack_4c = (undefined1 *)0x6a9cc0;
-  iVar3 = FUN_00406e7c(&local_14,&DAT_006a933c,puVar2);
-  return iVar3;
+  iVar5 = FUN_00406e7c(&local_14,&DAT_006a933c,puVar2);
+  return iVar5;
 }
 
 
@@ -1050,18 +1052,19 @@ int __stdcall AutoScanAIRegionEvadePortal(char *sonnotify)
 void __stdcall BeginPlayingCurrentScenario(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  if (iVar1 != 0) {
-    GetDMScriptRoot();
-    iVar1 = GetPlayersCollection();
-    iVar1 = FUN_007a4b94(*(undefined4 *)(iVar1 + 0x44));
-    if (iVar1 != 0) {
-      GetDMScriptRoot();
-      iVar1 = GetPlayersCollection();
-      FUN_007a4b94(*(undefined4 *)(iVar1 + 0x44));
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  if (puVar1 != (undefined *)0x0) {
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetPlayersCollection(puVar1);
+    iVar2 = FUN_007a4b94(*(undefined4 *)(puVar1 + 0x44));
+    if (iVar2 != 0) {
+      puVar1 = GetDMScriptRoot();
+      puVar1 = GetPlayersCollection(puVar1);
+      FUN_007a4b94(*(undefined4 *)(puVar1 + 0x44));
       FUN_007a4a74();
     }
   }
@@ -1096,12 +1099,12 @@ char * __stdcall BoolToStr(bool val)
 void __stdcall BreakConnectionsByTrackNodes(float dist)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 extraout_ECX;
   undefined4 extraout_EDX;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_007e5fa8(*(undefined4 *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 4) + 0x5c),
+  puVar1 = GetDMScriptRoot();
+  FUN_007e5fa8(*(undefined4 *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x5c),
                extraout_EDX,extraout_ECX,dist);
   FUN_007e4ff8();
   return;
@@ -1117,36 +1120,35 @@ void __stdcall BreakConnectionsByTrackNodes(float dist)
 void __stdcall BreakWallByGOHandle(int gohandle)
 
 {
-  undefined1 *puVar1;
-  int iVar2;
-  undefined4 uVar3;
+  char *pcVar1;
+  undefined *puVar2;
+  int iVar3;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_18;
   undefined1 *puStack_14;
   undefined1 *puStack_10;
-  undefined4 local_8;
+  char *local_8;
   
   puStack_10 = &stack0xfffffffc;
-  local_8 = 0;
+  local_8 = (char *)0x0;
   puStack_14 = &LAB_006b2456;
   uStack_18 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_18;
-  iVar2 = GetDMScriptRoot();
-  if (*(int *)(iVar2 + 0x4c) != 0) {
-    uVar3 = GetDMScriptRoot();
-    iVar2 = ValidateGameObjectHandle(uVar3,gohandle);
-    if (iVar2 != 0) {
-      FUN_007c7d48(iVar2,&local_8);
-      uVar3 = local_8;
-      iVar2 = GetDMScriptRoot();
-      FUN_00747a50(*(undefined4 *)(*(int *)(iVar2 + 0x4c) + 0x168),uVar3);
+  puVar2 = GetDMScriptRoot();
+  if (*(int *)(puVar2 + 0x4c) != 0) {
+    puVar2 = GetDMScriptRoot();
+    iVar3 = ValidateGameObjectHandle(puVar2,gohandle);
+    if (iVar3 != 0) {
+      FUN_007c7d48(iVar3,&local_8);
+      pcVar1 = local_8;
+      puVar2 = GetDMScriptRoot();
+      FUN_00747a50(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x168),pcVar1);
     }
   }
-  puVar1 = puStack_10;
   *in_FS_OFFSET = uStack_18;
   puStack_10 = &LAB_006b245d;
   puStack_14 = (undefined1 *)0x6b2455;
-  _System_LStrClr(&local_8,uStack_18,puVar1);
+  _System_LStrClr(&local_8);
   return;
 }
 
@@ -1161,13 +1163,14 @@ void __stdcall BreakWallByGOHandle(int gohandle)
 void __stdcall CalcGroupUnitsMinMaxDistanceByHandle(int grhandle,float *amin,float amax)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
   int iVar4;
+  undefined4 uVar5;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     *amin = 0.0;
     *(undefined4 *)amax = 0;
@@ -1182,14 +1185,14 @@ void __stdcall CalcGroupUnitsMinMaxDistanceByHandle(int grhandle,float *amin,flo
         if ((*(int *)(iVar2 + 0x188) == 0) ||
            (*(float *)(iVar4 + 0xf8) < *(float *)(*(int *)(*(int *)(iVar2 + 0x188) + 0xcc) + 0xf8)))
         {
-          uVar1 = FUN_007b1d58(iVar2,iVar3);
-          *(undefined4 *)(iVar2 + 0x188) = uVar1;
+          uVar5 = FUN_007b1d58(iVar2,iVar3);
+          *(undefined4 *)(iVar2 + 0x188) = uVar5;
         }
         if ((*(int *)(iVar2 + 0x18c) == 0) ||
            (*(float *)(*(int *)(*(int *)(iVar2 + 0x18c) + 0xcc) + 0xf8) < *(float *)(iVar4 + 0xf8)))
         {
-          uVar1 = FUN_007b1d58(iVar2,iVar3);
-          *(undefined4 *)(iVar2 + 0x18c) = uVar1;
+          uVar5 = FUN_007b1d58(iVar2,iVar3);
+          *(undefined4 *)(iVar2 + 0x18c) = uVar5;
         }
         iVar3 = iVar3 + -1;
       } while (iVar3 != -1);
@@ -1338,10 +1341,10 @@ int __stdcall ClampInt(int val,int min,int max)
 void __stdcall CleanRecordManager(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_00735bf0(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c));
+  puVar1 = GetDMScriptRoot();
+  FUN_00735bf0(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c));
   return;
 }
 
@@ -1370,12 +1373,12 @@ void __stdcall CleanSerialTypes(void)
 void __stdcall ClearEditManagerPickedObjects(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) != 0) {
-    iVar1 = GetDMScriptRoot();
-    (**(code **)(**(int **)(*(int *)(*(int *)(iVar1 + 0x4c) + 100) + 0x164) + 0xc))();
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
+    puVar1 = GetDMScriptRoot();
+    (**(code **)(**(int **)(*(int *)(*(int *)(puVar1 + 0x4c) + 100) + 0x164) + 0xc))();
   }
   return;
 }
@@ -1390,11 +1393,11 @@ void __stdcall ClearEditManagerPickedObjects(void)
 void __stdcall ClearFriendPlayersByHandle(int plhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
   if (iVar2 != 0) {
     FUN_0078eb38();
   }
@@ -1411,10 +1414,10 @@ void __stdcall ClearFriendPlayersByHandle(int plhandle)
 void __stdcall ClearVariables(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_00865314(*(undefined4 *)(*(int *)(iVar1 + 0x50) + 0x18));
+  puVar1 = GetDMScriptRoot();
+  FUN_00865314(*(undefined4 *)(*(int *)(puVar1 + 0x50) + 0x18));
   return;
 }
 
@@ -1428,10 +1431,10 @@ void __stdcall ClearVariables(void)
 void __stdcall CloseQuery(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  *(undefined1 *)(*(int *)(iVar1 + 0x4c) + 0xf0) = 1;
+  puVar1 = GetDMScriptRoot();
+  *(undefined1 *)(*(int *)(puVar1 + 0x4c) + 0xf0) = 1;
   return;
 }
 
@@ -1445,20 +1448,20 @@ void __stdcall CloseQuery(void)
 void __stdcall ConnectTrackNodesByHandle(int tnhandle1,int tnhandle2)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 uVar2;
-  undefined4 uVar3;
+  int iVar3;
   int iVar4;
   
-  iVar1 = GetDMScriptRoot();
-  uVar2 = FUN_007e5fa8(*(undefined4 *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 4) + 0x5c)
-                      );
-  uVar3 = GetDMScriptRoot();
-  iVar1 = FUN_007063ac(uVar3,tnhandle1);
-  uVar3 = GetDMScriptRoot();
-  iVar4 = FUN_007063ac(uVar3,tnhandle2);
-  if ((iVar1 != 0) && (iVar4 != 0)) {
-    FUN_007e5c58(uVar2,iVar1,iVar4);
+  puVar1 = GetDMScriptRoot();
+  uVar2 = FUN_007e5fa8(*(undefined4 *)
+                        (*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x5c));
+  puVar1 = GetDMScriptRoot();
+  iVar3 = FUN_007063ac(puVar1,tnhandle1);
+  puVar1 = GetDMScriptRoot();
+  iVar4 = FUN_007063ac(puVar1,tnhandle2);
+  if ((iVar3 != 0) && (iVar4 != 0)) {
+    FUN_007e5c58(uVar2,iVar3,iVar4);
   }
   return;
 }
@@ -1488,7 +1491,7 @@ void __stdcall ConsoleClear(void)
     } while (iVar1 != 0);
   }
   SetConsoleCursorPosition(hConsoleOutput,(COORD)0x0);
-  _System_LStrClr(&DAT_00905138);
+  _System_LStrClr((char **)&DAT_00905138);
   return;
 }
 
@@ -1541,7 +1544,6 @@ char * __stdcall ConsoleReadln(void)
 void __stdcall ConsoleWrite(char *val)
 
 {
-  undefined1 *puVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_10;
   undefined1 *puStack_c;
@@ -1556,11 +1558,10 @@ void __stdcall ConsoleWrite(char *val)
   FUN_00405adc(PTR_DAT_008fbf68,val);
   FUN_0040383c();
   FUN_004056c8(&DAT_00905138,val);
-  puVar1 = puStack_8;
   *in_FS_OFFSET = uStack_10;
   puStack_8 = &LAB_00705a79;
   puStack_c = (undefined1 *)0x705a71;
-  _System_LStrClr(&val,uStack_10,puVar1);
+  _System_LStrClr(&val);
   return;
 }
 
@@ -1574,7 +1575,6 @@ void __stdcall ConsoleWrite(char *val)
 void __stdcall ConsoleWriteToFile(char *filename)
 
 {
-  undefined1 *puVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_10;
   undefined1 *puStack_c;
@@ -1585,16 +1585,14 @@ void __stdcall ConsoleWriteToFile(char *filename)
   puStack_c = &LAB_00705c07;
   uStack_10 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_10;
-  puStack_8 = &stack0xfffffffc;
   if (filename != (char *)0x0) {
     puStack_8 = &stack0xfffffffc;
     FUN_0089a704(filename,DAT_00905138);
   }
-  puVar1 = puStack_8;
   *in_FS_OFFSET = uStack_10;
   puStack_8 = &LAB_00705c0e;
   puStack_c = (undefined1 *)0x705c06;
-  _System_LStrClr(&filename,uStack_10,puVar1);
+  _System_LStrClr(&filename);
   return;
 }
 
@@ -1609,7 +1607,6 @@ void __stdcall ConsoleWriteln(char *val)
 
 {
   undefined4 *in_FS_OFFSET;
-  undefined4 uVar1;
   undefined4 uStack_10;
   undefined1 *puStack_c;
   undefined1 *puStack_8;
@@ -1622,10 +1619,9 @@ void __stdcall ConsoleWriteln(char *val)
   puStack_8 = &stack0xfffffffc;
   FUN_00405adc(PTR_DAT_008fbf68,val);
   FUN_00403e68();
-  uVar1 = DAT_00905138;
   FUN_00405780(&DAT_00905138,3);
   *in_FS_OFFSET = &DAT_00705af4;
-  _System_LStrClr(&val,&DAT_00705af4,uVar1,&LAB_00705ae5);
+  _System_LStrClr(&val);
   return;
 }
 
@@ -1639,16 +1635,16 @@ void __stdcall ConsoleWriteln(char *val)
 void __stdcall ConstructorTypeBase(undefined *typ,undefined *addr)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   
-  uVar1 = GetDMScriptRoot();
-  FUN_0070d704(uVar1,typ,addr);
+  puVar1 = GetDMScriptRoot();
+  FUN_0070d704(puVar1,typ,addr);
   return;
 }
 
 
 // --- CopyFileStream  @0060faa0  body=144  c=0/5 ---
-//   callees: FUN_00404574, FUN_00405424, FUN_00427f00, FUN_0042817c, FUN_004a17e8
+//   callees: FUN_00427f00, FUN_0042817c, FUN_004a17e8, _System_LStrArrayClr, _TObject_Free
 
 
 /* DWS-native: procedure CopyFileStream(const srcfilename, dstfilename: String) */
@@ -1656,38 +1652,36 @@ void __stdcall ConstructorTypeBase(undefined *typ,undefined *addr)
 void __stdcall CopyFileStream(char *srcfilename,char *dstfilename)
 
 {
-  undefined1 *puVar1;
-  undefined4 *puVar2;
-  undefined4 uVar3;
+  undefined4 *obj;
+  undefined *obj_00;
   undefined4 in_ECX;
   undefined4 *in_FS_OFFSET;
-  undefined4 uVar4;
+  undefined4 uVar1;
   undefined1 *puStack_20;
   undefined1 *puStack_1c;
   undefined1 *puStack_18;
-  undefined4 local_c;
+  char *local_c;
   undefined4 local_8;
   
   puStack_18 = &stack0xfffffffc;
   local_8 = 0;
-  local_c = 0;
+  local_c = (char *)0x0;
   puStack_1c = &LAB_0060fb30;
   puStack_20 = (undefined1 *)*in_FS_OFFSET;
   *in_FS_OFFSET = &puStack_20;
-  uVar4 = 0;
+  uVar1 = 0;
   FUN_004a17e8(srcfilename,&local_8,in_ECX,0);
-  puVar2 = (undefined4 *)FUN_0042817c(&PTR_LAB_00422c58,1,local_8,uVar4);
-  uVar4 = 0xffff;
+  obj = (undefined4 *)FUN_0042817c(&PTR_LAB_00422c58,1,local_8,uVar1);
+  uVar1 = 0xffff;
   FUN_004a17e8(dstfilename,&local_c);
-  uVar4 = FUN_0042817c(&PTR_LAB_00422c58,1,local_c,uVar4);
-  uVar3 = (**(code **)*puVar2)();
-  FUN_00427f00(uVar4,puVar2);
-  FUN_00404574(puVar2);
-  FUN_00404574(uVar4);
-  puVar1 = puStack_20;
-  *in_FS_OFFSET = uVar3;
+  obj_00 = (undefined *)FUN_0042817c(&PTR_LAB_00422c58,1,local_c,uVar1);
+  uVar1 = (**(code **)*obj)();
+  FUN_00427f00(obj_00,obj);
+  _TObject_Free((undefined *)obj);
+  _TObject_Free(obj_00);
+  *in_FS_OFFSET = uVar1;
   puStack_20 = &LAB_0060fb37;
-  FUN_00405424(&local_c,2,puVar1);
+  _System_LStrArrayClr(&local_c,2);
   return;
 }
 
@@ -1754,25 +1748,25 @@ bool __stdcall CreateFunction(char *funcargsdesc,undefined *addr)
 int __stdcall CreateGroup(char *playername,char *groupname)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
+  int iVar2;
   int iVar3;
   
   iVar3 = 0;
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  if (iVar1 == 0) {
-    iVar1 = 0;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  if (puVar1 == (undefined *)0x0) {
+    iVar2 = 0;
   }
   else {
-    GetDMScriptRoot();
-    uVar2 = GetPlayersCollection();
-    iVar1 = FUN_0078f90c(uVar2,playername);
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetPlayersCollection(puVar1);
+    iVar2 = FUN_0078f90c(puVar1,playername);
   }
-  if (iVar1 != 0) {
-    iVar1 = FUN_0078ee04();
-    _System_LStrAsg(iVar1 + 0xc,groupname);
-    iVar3 = FUN_007b03c0(iVar1);
+  if (iVar2 != 0) {
+    iVar3 = FUN_0078ee04();
+    _System_LStrAsg((char **)(iVar3 + 0xc),groupname);
+    iVar3 = FUN_007b03c0(iVar3);
   }
   return iVar3;
 }
@@ -1787,20 +1781,20 @@ int __stdcall CreateGroup(char *playername,char *groupname)
 int __stdcall CreatePlayer(char *playername,char *racename,char *controlmode)
 
 {
-  int iVar1;
+  undefined *puVar1;
   int iVar2;
   undefined4 uVar3;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_0078fe38(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x60));
-  iVar2 = GetDMScriptRoot();
-  uVar3 = FUN_00710068(*(undefined4 *)(iVar2 + 0x4c));
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0078fe38(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60));
+  puVar1 = GetDMScriptRoot();
+  uVar3 = FUN_00710068(*(undefined4 *)(puVar1 + 0x4c));
   uVar3 = FUN_00572df0(uVar3,racename);
-  FUN_0078e320(iVar1,uVar3);
-  _System_LStrAsg(iVar1 + 0xc,playername);
+  FUN_0078e320(iVar2,uVar3);
+  _System_LStrAsg((char **)(iVar2 + 0xc),playername);
   uVar3 = FUN_00846de4(controlmode);
-  FUN_0078e444(iVar1,uVar3);
-  return iVar1;
+  FUN_0078e444(iVar2,uVar3);
+  return iVar2;
 }
 
 
@@ -1816,37 +1810,38 @@ CreatePoolGameObjectHandle
           (char *racename,char *basename,float positionx,float positiony,float positionz)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
-  int iVar3;
+  undefined4 uVar3;
   int iVar4;
+  int iVar5;
   float local_10;
   float local_c;
   float local_8;
   
-  GetDMScriptRoot();
-  uVar1 = GetPlayersCollection();
-  iVar2 = FUN_0078f90c(uVar1,"@pool");
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  iVar2 = FUN_0078f90c(puVar1,"@pool");
   if (iVar2 == 0) {
-    iVar2 = GetDMScriptRoot();
-    iVar2 = FUN_0078fe38(*(undefined4 *)(*(int *)(iVar2 + 0x4c) + 0x60));
-    iVar3 = GetDMScriptRoot();
-    uVar1 = FUN_00710068(*(undefined4 *)(iVar3 + 0x4c));
-    uVar1 = FUN_00572df0(uVar1,&DAT_00654f1c);
-    FUN_0078e320(iVar2,uVar1);
-    _System_LStrAsg(iVar2 + 0xc,"@pool");
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_0078fe38(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60));
+    puVar1 = GetDMScriptRoot();
+    uVar3 = FUN_00710068(*(undefined4 *)(puVar1 + 0x4c));
+    uVar3 = FUN_00572df0(uVar3,&DAT_00654f1c);
+    FUN_0078e320(iVar2,uVar3);
+    _System_LStrAsg((char **)(iVar2 + 0xc),"@pool");
     FUN_0078e444(iVar2,2);
     *(undefined1 *)(iVar2 + 0x44) = 1;
     *(undefined1 *)(iVar2 + 0x7c) = 1;
   }
-  iVar3 = FUN_007c0104(*(undefined4 *)(iVar2 + 0x30),basename);
+  iVar4 = FUN_007c0104(*(undefined4 *)(iVar2 + 0x30),basename);
   local_10 = positionx;
   local_c = positiony;
   local_8 = positionz;
-  if ((iVar3 != 0) && (iVar4 = FUN_007b1f4c(iVar3), 0 < iVar4)) {
-    iVar2 = FUN_007b1f4c(iVar3);
-    iVar2 = FUN_007b1d58(iVar3,iVar2 + -1);
-    FUN_007b1dd0(iVar3,iVar2);
+  if ((iVar4 != 0) && (iVar5 = FUN_007b1f4c(iVar4), 0 < iVar5)) {
+    iVar2 = FUN_007b1f4c(iVar4);
+    iVar2 = FUN_007b1d58(iVar4,iVar2 + -1);
+    FUN_007b1dd0(iVar4,iVar2);
     FUN_00890d00(*(undefined4 *)(iVar2 + 0x44),&local_10);
     return iVar2;
   }
@@ -1856,7 +1851,7 @@ CreatePoolGameObjectHandle
 
 
 // --- CreateSnapShot  @0067afcc  body=514  c=0/16 ---
-//   callees: FUN_00404574, FUN_004055e8, FUN_0040570c, FUN_00405780, FUN_0040d0a4, FUN_0040f008, FUN_0040fc98, FUN_004c322c, ... +8 more
+//   callees: FUN_004055e8, FUN_0040570c, FUN_00405780, FUN_0040d0a4, FUN_0040f008, FUN_0040fc98, FUN_004c322c, FUN_004c3618, ... +8 more
 
 
 /* DWS-native: procedure CreateSnapShot(ashowgui: Boolean) */
@@ -1868,7 +1863,7 @@ void __stdcall CreateSnapShot(bool ashowgui)
   undefined1 *puVar2;
   char cVar3;
   char cVar4;
-  int iVar5;
+  undefined *puVar5;
   int *piVar6;
   undefined4 uVar7;
   undefined4 *in_FS_OFFSET;
@@ -1880,7 +1875,7 @@ void __stdcall CreateSnapShot(bool ashowgui)
   char *local_1c;
   undefined1 *local_18;
   int local_10;
-  undefined4 local_c;
+  char *local_c;
   int *local_8;
   
   local_18 = &stack0xfffffffc;
@@ -1893,36 +1888,36 @@ void __stdcall CreateSnapShot(bool ashowgui)
   local_20 = *in_FS_OFFSET;
   *in_FS_OFFSET = &local_20;
   local_24 = (undefined1 *)0x67aff0;
-  iVar5 = GetDMScriptRoot();
+  puVar5 = GetDMScriptRoot();
   local_24 = (undefined1 *)0x67aff8;
-  iVar5 = GetGUIRoot(*(undefined4 *)(iVar5 + 0x4c));
-  uVar1 = *(undefined1 *)(iVar5 + 100);
+  puVar5 = GetGUIRoot(*(undefined **)(puVar5 + 0x4c));
+  uVar1 = puVar5[100];
   local_8 = (int *)0x0;
   local_28 = &LAB_0067b1ce;
   local_2c = *in_FS_OFFSET;
   *in_FS_OFFSET = &local_2c;
   local_30 = (char *)0x67b016;
   local_24 = &stack0xfffffffc;
-  iVar5 = GetDMScriptRoot();
+  puVar5 = GetDMScriptRoot();
   local_30 = (char *)0x67b01e;
-  piVar6 = (int *)GetGUIRoot(*(undefined4 *)(iVar5 + 0x4c));
+  piVar6 = (int *)GetGUIRoot(*(undefined **)(puVar5 + 0x4c));
   local_30 = (char *)0x67b026;
   (**(code **)(*piVar6 + 0x38))(piVar6,ashowgui);
   local_30 = (char *)0x67b02b;
-  iVar5 = GetDMScriptRoot();
+  puVar5 = GetDMScriptRoot();
   local_30 = (char *)0x67b036;
-  uVar7 = FUN_0057c968(*(undefined4 *)(*(int *)(iVar5 + 0x4c) + 0x54));
+  uVar7 = FUN_0057c968(*(undefined4 *)(*(int *)(puVar5 + 0x4c) + 0x54));
   local_30 = (char *)0x67b03d;
   FUN_004d24d8(uVar7,0);
   local_30 = (char *)0x67b042;
-  iVar5 = GetDMScriptRoot();
+  puVar5 = GetDMScriptRoot();
   local_30 = (char *)0x67b04d;
-  FUN_0057c968(*(undefined4 *)(*(int *)(iVar5 + 0x4c) + 0x54));
+  FUN_0057c968(*(undefined4 *)(*(int *)(puVar5 + 0x4c) + 0x54));
   local_30 = (char *)0x67b052;
   local_8 = (int *)FUN_004d15b8();
   local_30 = (char *)0x67b05a;
-  iVar5 = GetDMScriptRoot();
-  if (*(char *)(*(int *)(iVar5 + 0x4c) + 0x1a5) == '\0') {
+  puVar5 = GetDMScriptRoot();
+  if (*(char *)(*(int *)(puVar5 + 0x4c) + 0x1a5) == '\0') {
     local_30 = (char *)0x67b0a3;
     FUN_00891ee0(&local_1c);
     local_30 = local_1c;
@@ -1936,7 +1931,6 @@ void __stdcall CreateSnapShot(bool ashowgui)
     FUN_0040fc98("dd.mm.yy",&local_18);
     FUN_00405780(&local_10,3);
   }
-  iVar5 = local_10;
   FUN_0040f008();
   FUN_0040fc98("hh.nn.ss",&local_24);
   puVar2 = local_24;
@@ -1959,18 +1953,18 @@ void __stdcall CreateSnapShot(bool ashowgui)
   FUN_0040d0a4(local_c,&local_30);
   FUN_004c322c(local_30);
   (**(code **)(*local_8 + 0x50))(local_8,local_c);
-  _System_LStrAsg(&DAT_008fa3b0,local_c);
+  _System_LStrAsg((char **)&DAT_008fa3b0,local_c);
   *in_FS_OFFSET = puVar2;
-  iVar5 = GetDMScriptRoot(0,puVar2,iVar5);
-  piVar6 = (int *)GetGUIRoot(*(undefined4 *)(iVar5 + 0x4c));
+  puVar5 = GetDMScriptRoot();
+  piVar6 = (int *)GetGUIRoot(*(undefined **)(puVar5 + 0x4c));
   (**(code **)(*piVar6 + 0x38))(piVar6,uVar1);
-  FUN_00404574(local_8);
+  _TObject_Free((undefined *)local_8);
   return;
 }
 
 
 // --- CreateSnapShotExt  @0067b298  body=573  c=0/17 ---
-//   callees: FUN_00404574, FUN_00405498, FUN_004055e8, FUN_0040570c, FUN_00405780, FUN_0040d0a4, FUN_0040f008, FUN_0040fc98, ... +9 more
+//   callees: FUN_00405498, FUN_004055e8, FUN_0040570c, FUN_00405780, FUN_0040d0a4, FUN_0040f008, FUN_0040fc98, FUN_004c322c, ... +9 more
 
 
 /* DWS-native: procedure CreateSnapShotExt(const showgui: Boolean; const filename: String; const w,
@@ -1980,11 +1974,11 @@ void __stdcall CreateSnapShotExt(bool showgui,char *filename,int w,int h)
 
 {
   undefined1 uVar1;
-  undefined1 *puVar2;
-  char cVar3;
-  int iVar4;
-  int *piVar5;
-  undefined4 uVar6;
+  char cVar2;
+  undefined *puVar3;
+  int *piVar4;
+  undefined4 uVar5;
+  int iVar6;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_34;
   undefined1 *local_30;
@@ -1993,7 +1987,7 @@ void __stdcall CreateSnapShotExt(bool showgui,char *filename,int w,int h)
   undefined1 *local_24;
   undefined1 *local_20;
   int local_10;
-  undefined4 local_c;
+  char *local_c;
   int *local_8;
   
   local_20 = &stack0xfffffffc;
@@ -2006,27 +2000,27 @@ void __stdcall CreateSnapShotExt(bool showgui,char *filename,int w,int h)
   local_28 = *in_FS_OFFSET;
   *in_FS_OFFSET = &local_28;
   local_2c = (undefined1 *)0x67b2c7;
-  iVar4 = GetDMScriptRoot();
+  puVar3 = GetDMScriptRoot();
   local_2c = (undefined1 *)0x67b2cf;
-  iVar4 = GetGUIRoot(*(undefined4 *)(iVar4 + 0x4c));
-  uVar1 = *(undefined1 *)(iVar4 + 100);
+  puVar3 = GetGUIRoot(*(undefined **)(puVar3 + 0x4c));
+  uVar1 = puVar3[100];
   local_8 = (int *)0x0;
   local_30 = &LAB_0067b4d5;
   uStack_34 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_34;
   local_2c = &stack0xfffffffc;
-  iVar4 = GetDMScriptRoot();
-  piVar5 = (int *)GetGUIRoot(*(undefined4 *)(iVar4 + 0x4c));
-  (**(code **)(*piVar5 + 0x38))(piVar5,showgui);
-  iVar4 = GetDMScriptRoot();
-  uVar6 = FUN_0057c968(*(undefined4 *)(*(int *)(iVar4 + 0x4c) + 0x54));
-  FUN_004d24d8(uVar6,0);
-  iVar4 = GetDMScriptRoot();
-  FUN_0057c968(*(undefined4 *)(*(int *)(iVar4 + 0x4c) + 0x54));
+  puVar3 = GetDMScriptRoot();
+  piVar4 = (int *)GetGUIRoot(*(undefined **)(puVar3 + 0x4c));
+  (**(code **)(*piVar4 + 0x38))(piVar4,showgui);
+  puVar3 = GetDMScriptRoot();
+  uVar5 = FUN_0057c968(*(undefined4 *)(*(int *)(puVar3 + 0x4c) + 0x54));
+  FUN_004d24d8(uVar5,0);
+  puVar3 = GetDMScriptRoot();
+  FUN_0057c968(*(undefined4 *)(*(int *)(puVar3 + 0x4c) + 0x54));
   local_8 = (int *)FUN_004d15b8();
   if (filename == (char *)0x0) {
-    iVar4 = GetDMScriptRoot();
-    if (*(char *)(*(int *)(iVar4 + 0x4c) + 0x1a5) == '\0') {
+    puVar3 = GetDMScriptRoot();
+    if (*(char *)(*(int *)(puVar3 + 0x4c) + 0x1a5) == '\0') {
       FUN_00891ee0(&stack0xffffffe4);
       FUN_0040f008();
       FUN_0040fc98("dd.mm.yy",&local_20);
@@ -2041,19 +2035,19 @@ void __stdcall CreateSnapShotExt(bool showgui,char *filename,int w,int h)
     FUN_0040fc98("hh.nn.ss",&local_24);
     FUN_00405780(&local_10,3);
     FUN_0040570c(&local_28,local_10,&DAT_0067b58c);
-    cVar3 = FUN_004c3618(local_28);
-    if (cVar3 == '\0') {
+    cVar2 = FUN_004c3618(local_28);
+    if (cVar2 == '\0') {
       FUN_0040570c(&local_c,local_10,&DAT_0067b58c);
     }
     else {
-      iVar4 = 0x61;
+      iVar6 = 0x61;
       do {
-        FUN_004055e8(&local_2c,iVar4);
+        FUN_004055e8(&local_2c,iVar6);
         FUN_00405780(&local_c,4);
-        cVar3 = FUN_004c3618(local_c);
-        if (cVar3 == '\0') break;
-        iVar4 = iVar4 + 1;
-      } while ((char)iVar4 != '{');
+        cVar2 = FUN_004c3618(local_c);
+        if (cVar2 == '\0') break;
+        iVar6 = iVar6 + 1;
+      } while ((char)iVar6 != '{');
     }
   }
   else {
@@ -2066,18 +2060,17 @@ void __stdcall CreateSnapShotExt(bool showgui,char *filename,int w,int h)
   FUN_0040d0a4(local_c,&local_30);
   FUN_004c322c(local_30);
   (**(code **)(*local_8 + 0x50))(local_8,local_c);
-  _System_LStrAsg(&DAT_008fa3b0,local_c);
-  puVar2 = local_2c;
+  _System_LStrAsg((char **)&DAT_008fa3b0,local_c);
   *in_FS_OFFSET = uStack_34;
   local_2c = &LAB_0067b4dc;
   local_30 = (undefined1 *)0x67b4bc;
-  iVar4 = GetDMScriptRoot(0,uStack_34,puVar2);
+  puVar3 = GetDMScriptRoot();
   local_30 = (undefined1 *)0x67b4c4;
-  piVar5 = (int *)GetGUIRoot(*(undefined4 *)(iVar4 + 0x4c));
+  piVar4 = (int *)GetGUIRoot(*(undefined **)(puVar3 + 0x4c));
   local_30 = (undefined1 *)0x67b4cc;
-  (**(code **)(*piVar5 + 0x38))(piVar5,uVar1);
+  (**(code **)(*piVar4 + 0x38))(piVar4,uVar1);
   local_30 = (undefined1 *)0x67b4d4;
-  FUN_00404574(local_8);
+  _TObject_Free((undefined *)local_8);
   return;
 }
 
@@ -2091,15 +2084,15 @@ void __stdcall CreateSnapShotExt(bool showgui,char *filename,int w,int h)
 undefined * __stdcall CreateTypeBase(undefined *typ)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   undefined4 uVar2;
   undefined4 uVar3;
   undefined *local_8;
   
   uVar3 = 1;
   uVar2 = 1;
-  uVar1 = GetDMScriptRoot();
-  FUN_0070da80(uVar1,typ,&local_8,uVar2,uVar3);
+  puVar1 = GetDMScriptRoot();
+  FUN_0070da80(puVar1,typ,&local_8,uVar2,uVar3);
   return local_8;
 }
 
@@ -2117,11 +2110,11 @@ DScriptAssignDataTypeBase
 
 {
   uint uVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   
   uVar1 = (uint)compared;
-  uVar2 = GetDMScriptRoot();
-  FUN_0070d4d4(uVar2,typsrc,typdst,uVar1,addrdst,addrsrc);
+  puVar2 = GetDMScriptRoot();
+  FUN_0070d4d4(puVar2,typsrc,typdst,uVar1,addrdst,addrsrc);
   return;
 }
 
@@ -2135,11 +2128,10 @@ DScriptAssignDataTypeBase
 char * __stdcall DScriptGetgDbgString0(void)
 
 {
-  char *pcVar1;
-  undefined4 in_stack_00000004;
+  char **in_stack_00000004;
   
-  pcVar1 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)PTR_DAT_008fc164);
-  return pcVar1;
+  _System_LStrAsg(in_stack_00000004,*(char **)PTR_DAT_008fc164);
+  return (char *)in_stack_00000004;
 }
 
 
@@ -2155,11 +2147,11 @@ bool __stdcall DScriptIsSameTypeBase(undefined *typ1,undefined *typ2,bool compar
 {
   undefined1 uVar1;
   uint uVar2;
-  undefined4 uVar3;
+  undefined *puVar3;
   
   uVar2 = (uint)compared;
-  uVar3 = GetDMScriptRoot();
-  uVar1 = FUN_0070d3c4(uVar3,typ1,typ2,uVar2);
+  puVar3 = GetDMScriptRoot();
+  uVar1 = FUN_0070d3c4(puVar3,typ1,typ2,uVar2);
   return (bool)uVar1;
 }
 
@@ -2173,7 +2165,6 @@ bool __stdcall DScriptIsSameTypeBase(undefined *typ1,undefined *typ2,bool compar
 void __stdcall DScriptSetgDbgString0(char *arg)
 
 {
-  undefined1 *puVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_10;
   undefined1 *puStack_c;
@@ -2185,12 +2176,11 @@ void __stdcall DScriptSetgDbgString0(char *arg)
   uStack_10 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_10;
   puStack_8 = &stack0xfffffffc;
-  _System_LStrAsg(PTR_DAT_008fc164,arg);
-  puVar1 = puStack_8;
+  _System_LStrAsg((char **)PTR_DAT_008fc164,arg);
   *in_FS_OFFSET = uStack_10;
   puStack_8 = &LAB_0060f2f3;
   puStack_c = (undefined1 *)0x60f2eb;
-  _System_LStrClr(&arg,uStack_10,puVar1);
+  _System_LStrClr(&arg);
   return;
 }
 
@@ -2273,11 +2263,12 @@ int __stdcall DefaultSystemCodePage(void)
 void __stdcall DelFOWObjects(int hnd)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  FUN_0089e038(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x118) + 200) + 0x44),hnd);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  FUN_0089e038(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x118) + 200) + 0x44),hnd);
   return;
 }
 
@@ -2291,10 +2282,10 @@ void __stdcall DelFOWObjects(int hnd)
 void __stdcall DeleteVariableByIndex(int index)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_0086581c(*(undefined4 *)(*(int *)(iVar1 + 0x50) + 0x18),index);
+  puVar1 = GetDMScriptRoot();
+  FUN_0086581c(*(undefined4 *)(*(int *)(puVar1 + 0x50) + 0x18),index);
   return;
 }
 
@@ -2308,11 +2299,11 @@ void __stdcall DeleteVariableByIndex(int index)
 void __stdcall DestroyDecalByHandle(int dhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int *piVar2;
   
-  uVar1 = GetDMScriptRoot();
-  piVar2 = (int *)FUN_00706364(uVar1,dhandle);
+  puVar1 = GetDMScriptRoot();
+  piVar2 = (int *)FUN_00706364(puVar1,dhandle);
   if (piVar2 != (int *)0x0) {
     (**(code **)(*piVar2 + -4))(piVar2,1);
   }
@@ -2329,10 +2320,10 @@ void __stdcall DestroyDecalByHandle(int dhandle)
 void __stdcall DestroyEditManagerPickedObjects(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_0075e49c(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 100) + 0x164));
+  puVar1 = GetDMScriptRoot();
+  FUN_0075e49c(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 100) + 0x164));
   return;
 }
 
@@ -2346,24 +2337,24 @@ void __stdcall DestroyEditManagerPickedObjects(void)
 void __stdcall DestroyGUIChildren(int index)
 
 {
-  char cVar1;
-  undefined4 uVar2;
+  bool bVar1;
+  undefined *puVar2;
   int iVar3;
   int iVar4;
-  int *piVar5;
+  int *obj;
   
   if ((0xfffe < index) || (index < -9)) {
-    uVar2 = GetDMScriptRoot();
-    iVar3 = GetCollectionItemByIndex(uVar2,index);
+    puVar2 = GetDMScriptRoot();
+    iVar3 = GetCollectionItemByIndex(puVar2,index);
     if (iVar3 != 0) {
       iVar4 = FUN_004c9d90(iVar3);
       iVar4 = iVar4 + -1;
       if (-1 < iVar4) {
         do {
-          piVar5 = (int *)FUN_004c9d70(iVar3,iVar4);
-          cVar1 = _System_IsClass(piVar5,&PTR_FUN_00867298);
-          if (cVar1 != '\0') {
-            (**(code **)(*piVar5 + -4))(piVar5,1);
+          obj = (int *)FUN_004c9d70(iVar3,iVar4);
+          bVar1 = _System_IsClass((undefined *)obj,(undefined *)&PTR_FUN_00867298);
+          if (bVar1) {
+            (**(code **)(*obj + -4))(obj,1);
           }
           iVar4 = iVar4 + -1;
         } while (iVar4 != -1);
@@ -2383,12 +2374,12 @@ void __stdcall DestroyGUIChildren(int index)
 void __stdcall DestroyGUIElement(int index)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int *piVar2;
   
   if ((0xfffe < index) || (index < -9)) {
-    uVar1 = GetDMScriptRoot();
-    piVar2 = (int *)GetCollectionItemByIndex(uVar1,index);
+    puVar1 = GetDMScriptRoot();
+    piVar2 = (int *)GetCollectionItemByIndex(puVar1,index);
     if (piVar2 != (int *)0x0) {
       (**(code **)(*piVar2 + -4))(piVar2,1);
     }
@@ -2406,16 +2397,16 @@ void __stdcall DestroyGUIElement(int index)
 void __stdcall DestroyGameManagerPickedObjects(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_0075e49c(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x68) + 0xf0));
+  puVar1 = GetDMScriptRoot();
+  FUN_0075e49c(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0xf0));
   return;
 }
 
 
 // --- DestroyPFXManager  @006debb4  body=41  c=0/3 ---
-//   callees: FUN_00404574, FUN_0076046c, GetDMScriptRoot
+//   callees: FUN_0076046c, GetDMScriptRoot, _TObject_Free
 
 
 /* DWS-native: procedure DestroyPFXManager(const managername: String) */
@@ -2423,12 +2414,14 @@ void __stdcall DestroyGameManagerPickedObjects(void)
 void __stdcall DestroyPFXManager(char *managername)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x50) + 0x88),managername);
-  if (iVar1 != 0) {
-    FUN_00404574();
+  puVar1 = GetDMScriptRoot();
+  puVar1 = (undefined *)
+           FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x88),managername
+                       );
+  if (puVar1 != (undefined *)0x0) {
+    _TObject_Free(puVar1);
   }
   return;
 }
@@ -2443,12 +2436,12 @@ void __stdcall DestroyPFXManager(char *managername)
 void __stdcall DestroyTypeBase(undefined *typ,undefined **addr)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   undefined4 uVar2;
   
   uVar2 = 1;
-  uVar1 = GetDMScriptRoot();
-  FUN_0070dad0(uVar1,typ,addr,uVar2);
+  puVar1 = GetDMScriptRoot();
+  FUN_0070dad0(puVar1,typ,addr,uVar2);
   return;
 }
 
@@ -2462,10 +2455,10 @@ void __stdcall DestroyTypeBase(undefined *typ,undefined **addr)
 void __stdcall DestructorTypeBase(undefined *typ,undefined *addr)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   
-  uVar1 = GetDMScriptRoot();
-  FUN_0070d8d4(uVar1,typ,addr);
+  puVar1 = GetDMScriptRoot();
+  FUN_0070d8d4(puVar1,typ,addr);
   return;
 }
 
@@ -2479,12 +2472,11 @@ void __stdcall DestructorTypeBase(undefined *typ,undefined *addr)
 void __stdcall EmulateGUIShortcut(char *name)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  uVar2 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
-  FUN_007703e8(uVar2,name);
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
+  FUN_007703e8(puVar1,name);
   return;
 }
 
@@ -2498,18 +2490,19 @@ void __stdcall EmulateGUIShortcut(char *name)
 void __stdcall EndPlayingCurrentScenario(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  if (iVar1 != 0) {
-    GetDMScriptRoot();
-    iVar1 = GetPlayersCollection();
-    iVar1 = FUN_007a4b94(*(undefined4 *)(iVar1 + 0x44));
-    if (iVar1 != 0) {
-      GetDMScriptRoot();
-      iVar1 = GetPlayersCollection();
-      FUN_007a4b94(*(undefined4 *)(iVar1 + 0x44));
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  if (puVar1 != (undefined *)0x0) {
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetPlayersCollection(puVar1);
+    iVar2 = FUN_007a4b94(*(undefined4 *)(puVar1 + 0x44));
+    if (iVar2 != 0) {
+      puVar1 = GetDMScriptRoot();
+      puVar1 = GetPlayersCollection(puVar1);
+      FUN_007a4b94(*(undefined4 *)(puVar1 + 0x44));
       FUN_007a4a88();
     }
   }
@@ -2526,24 +2519,22 @@ void __stdcall EndPlayingCurrentScenario(void)
 void __stdcall ErrorLog(char *msg)
 
 {
-  undefined1 *puVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_14;
   undefined1 *puStack_10;
   undefined1 *puStack_c;
-  undefined4 local_8;
+  char *local_8;
   
   puStack_c = &stack0xfffffffc;
-  local_8 = 0;
+  local_8 = (char *)0x0;
   puStack_10 = &LAB_0060dc8c;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
   FUN_008cea24(msg,&local_8);
-  puVar1 = puStack_c;
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_0060dc93;
   puStack_10 = (undefined1 *)0x60dc8b;
-  _System_LStrClr(&local_8,uStack_14,puVar1);
+  _System_LStrClr(&local_8);
   return;
 }
 
@@ -2557,10 +2548,10 @@ void __stdcall ErrorLog(char *msg)
 void __stdcall EvaluateCode(char *code)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   
-  uVar1 = GetDMScriptRoot();
-  FUN_0070ac7c(uVar1,code);
+  puVar1 = GetDMScriptRoot();
+  FUN_0070ac7c(puVar1,code);
   return;
 }
 
@@ -2575,11 +2566,11 @@ bool __stdcall EvaluateCodeThread(char *code)
 
 {
   undefined1 uVar1;
-  bool bVar2;
+  undefined *puVar2;
   
-  uVar1 = GetDMScriptRoot();
-  bVar2 = (bool)FUN_0070ad00(uVar1,code);
-  return bVar2;
+  puVar2 = GetDMScriptRoot();
+  uVar1 = FUN_0070ad00(puVar2,code);
+  return (bool)uVar1;
 }
 
 
@@ -2593,11 +2584,11 @@ bool __stdcall EvaluateFile(char *filename)
 
 {
   undefined1 uVar1;
-  bool bVar2;
+  undefined *puVar2;
   
-  uVar1 = GetDMScriptRoot();
-  bVar2 = (bool)FUN_0070aca0(uVar1,filename);
-  return bVar2;
+  puVar2 = GetDMScriptRoot();
+  uVar1 = FUN_0070aca0(puVar2,filename);
+  return (bool)uVar1;
 }
 
 
@@ -2611,11 +2602,11 @@ bool __stdcall EvaluateFileThread(char *filename)
 
 {
   undefined1 uVar1;
-  bool bVar2;
+  undefined *puVar2;
   
-  uVar1 = GetDMScriptRoot();
-  bVar2 = (bool)FUN_0070ad40(uVar1,filename);
-  return bVar2;
+  puVar2 = GetDMScriptRoot();
+  uVar1 = FUN_0070ad40(puVar2,filename);
+  return (bool)uVar1;
 }
 
 
@@ -2628,10 +2619,10 @@ bool __stdcall EvaluateFileThread(char *filename)
 void __stdcall ExchangePlayerIndex(int index1,int index2)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_0078fe14(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x60),index1,index2);
+  puVar1 = GetDMScriptRoot();
+  FUN_0078fe14(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60),index1,index2);
   return;
 }
 
@@ -2645,10 +2636,10 @@ void __stdcall ExchangePlayerIndex(int index1,int index2)
 void __stdcall ExecuteState(char *state)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_008638e0(*(undefined4 *)(iVar1 + 0x50),state);
+  puVar1 = GetDMScriptRoot();
+  FUN_008638e0(*(undefined4 *)(puVar1 + 0x50),state);
   return;
 }
 
@@ -2670,7 +2661,7 @@ float __stdcall Exp(float val)
 
 
 // --- ExportCameras  @006afa1c  body=78  c=0/5 ---
-//   callees: FUN_00404574, FUN_004c32fc, FUN_007aa644, GetCameraInfoManager, GetDMScriptRoot
+//   callees: FUN_004c32fc, FUN_007aa644, GetCameraInfoManager, GetDMScriptRoot, _TObject_Free
 
 
 /* DWS-native: procedure ExportCameras(const filename: String) */
@@ -2678,29 +2669,26 @@ float __stdcall Exp(float val)
 void __stdcall ExportCameras(char *filename)
 
 {
-  undefined1 *puVar1;
-  int iVar2;
-  undefined4 uVar3;
+  undefined *puVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_14;
   undefined1 *puStack_10;
   undefined1 *puStack_c;
-  undefined4 local_8;
+  undefined *local_8;
   
   puStack_c = (undefined1 *)0x6afa2e;
-  local_8 = FUN_004c32fc(filename,0xffff,0);
+  local_8 = (undefined *)FUN_004c32fc(filename,0xffff,0);
   puStack_10 = &LAB_006afa6a;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
   puStack_c = &stack0xfffffffc;
-  iVar2 = GetDMScriptRoot();
-  uVar3 = GetCameraInfoManager(*(undefined4 *)(iVar2 + 0x4c));
-  FUN_007aa644(uVar3,local_8);
-  puVar1 = puStack_c;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetCameraInfoManager(*(undefined **)(puVar1 + 0x4c));
+  FUN_007aa644(puVar1,local_8);
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006afa71;
   puStack_10 = (undefined1 *)0x6afa69;
-  FUN_00404574(local_8,uStack_14,puVar1);
+  _TObject_Free(local_8);
   return;
 }
 
@@ -2714,8 +2702,7 @@ void __stdcall ExportCameras(char *filename)
 void __stdcall ExportTextCameras(char *filename)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_10;
   undefined1 *puStack_c;
@@ -2725,9 +2712,9 @@ void __stdcall ExportTextCameras(char *filename)
   puStack_c = &LAB_006afaf0;
   uStack_10 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_10;
-  iVar1 = GetDMScriptRoot();
-  uVar2 = GetCameraInfoManager(*(undefined4 *)(iVar1 + 0x4c));
-  FUN_007aa988(uVar2,filename);
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetCameraInfoManager(*(undefined **)(puVar1 + 0x4c));
+  FUN_007aa988(puVar1,filename);
   *in_FS_OFFSET = uStack_10;
   return;
 }
@@ -2742,9 +2729,7 @@ void __stdcall ExportTextCameras(char *filename)
 void __stdcall ExprotSnapShotFromCurrentMap(char *sfile)
 
 {
-  int *piVar1;
-  undefined1 *puVar2;
-  int iVar3;
+  undefined *puVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_2c;
   undefined1 *puStack_28;
@@ -2752,11 +2737,11 @@ void __stdcall ExprotSnapShotFromCurrentMap(char *sfile)
   undefined4 uStack_20;
   undefined1 *puStack_1c;
   undefined1 *puStack_18;
-  undefined4 local_8;
+  char *local_8;
   
   puStack_18 = &stack0xfffffffc;
   puStack_24 = &stack0xfffffffc;
-  local_8 = 0;
+  local_8 = (char *)0x0;
   puStack_1c = &LAB_006aeab0;
   uStack_20 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_20;
@@ -2765,15 +2750,14 @@ void __stdcall ExprotSnapShotFromCurrentMap(char *sfile)
   *in_FS_OFFSET = &uStack_2c;
   FUN_0040d0a4(sfile,&local_8);
   FUN_004c322c(local_8);
-  iVar3 = GetDMScriptRoot();
-  piVar1 = *(int **)(*(int *)(iVar3 + 0x4c) + 0x194);
-  (**(code **)(*piVar1 + 0x50))(piVar1,sfile);
-  puVar2 = puStack_18;
+  puVar1 = GetDMScriptRoot();
+  (**(code **)(**(int **)(*(int *)(puVar1 + 0x4c) + 0x194) + 0x50))
+            (*(int **)(*(int *)(puVar1 + 0x4c) + 0x194),sfile);
   *in_FS_OFFSET = uStack_2c;
   *in_FS_OFFSET = uStack_20;
   puStack_18 = &LAB_006aeab7;
   puStack_1c = (undefined1 *)0x6aeaaf;
-  _System_LStrClr(&local_8,uStack_20,puVar2);
+  _System_LStrClr(&local_8);
   return;
 }
 
@@ -2864,11 +2848,11 @@ char * __stdcall ExtractFilePath(char *afile)
 void __stdcall FastClearPlayers(bool pathdatathreadsafeclean)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
   if (pathdatathreadsafeclean) {
-    iVar1 = GetDMScriptRoot();
-    FUN_007d75b8(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 4));
+    puVar1 = GetDMScriptRoot();
+    FUN_007d75b8(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4));
   }
   return;
 }
@@ -2909,11 +2893,12 @@ void __stdcall FillMem(undefined **p,int size,int val)
 int __stdcall FindUniqIdByGameObject(int gohnd)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_0078fa0c(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x60),gohnd);
-  return iVar1;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0078fa0c(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60),gohnd);
+  return iVar2;
 }
 
 
@@ -3019,10 +3004,9 @@ char * __stdcall FormatColorToHex4(float c0,float c1,float c2,float c3)
 char * __stdcall FormatGetJustTextWithoutTags(char *val,char *tag)
 
 {
-  undefined1 *puVar1;
-  char *pcVar2;
+  char *pcVar1;
   undefined4 *in_FS_OFFSET;
-  undefined4 in_stack_0000000c;
+  char *in_stack_0000000c;
   undefined4 uStack_10;
   undefined1 *puStack_c;
   undefined1 *puStack_8;
@@ -3034,12 +3018,11 @@ char * __stdcall FormatGetJustTextWithoutTags(char *val,char *tag)
   *in_FS_OFFSET = &uStack_10;
   puStack_8 = &stack0xfffffffc;
   FUN_0053bd6c(tag,in_stack_0000000c,val);
-  puVar1 = puStack_8;
   *in_FS_OFFSET = uStack_10;
   puStack_8 = &LAB_0067d95c;
   puStack_c = (undefined1 *)0x67d954;
-  pcVar2 = (char *)_System_LStrClr(&stack0x0000000c,uStack_10,puVar1);
-  return pcVar2;
+  pcVar1 = _System_LStrClr(&stack0x0000000c);
+  return pcVar1;
 }
 
 
@@ -3055,7 +3038,6 @@ void __stdcall FormatHexToColor3(char *hex,float *c0,float c1,float c2)
   float *pfVar1;
   float fVar2;
   float fVar3;
-  undefined1 *puVar4;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_34;
   undefined1 *puStack_30;
@@ -3076,14 +3058,13 @@ void __stdcall FormatHexToColor3(char *hex,float *c0,float c1,float c2)
   puStack_2c = &stack0xfffffffc;
   FUN_004a2144(local_10);
   FUN_0089ab14(hex,local_10,&local_1c);
-  puVar4 = puStack_2c;
   *pfVar1 = local_1c;
   *(undefined4 *)fVar2 = local_18;
   *(undefined4 *)fVar3 = local_14;
   *in_FS_OFFSET = uStack_34;
   puStack_2c = &LAB_0067da70;
   puStack_30 = (undefined1 *)0x67da68;
-  _System_LStrClr(&hex,uStack_34,puVar4);
+  _System_LStrClr(&hex);
   return;
 }
 
@@ -3100,7 +3081,6 @@ void __stdcall FormatHexToColor4(char *hex,float *c0,float c1,float c2,float c3)
   float *pfVar1;
   float fVar2;
   float fVar3;
-  undefined1 *puVar4;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_3c;
   undefined1 *puStack_38;
@@ -3122,7 +3102,6 @@ void __stdcall FormatHexToColor4(char *hex,float *c0,float c1,float c2,float c3)
   puStack_34 = &stack0xfffffffc;
   FUN_004a21e8(local_14);
   FUN_0089acb0(hex,local_14,&local_24);
-  puVar4 = puStack_34;
   *pfVar1 = local_24;
   *(undefined4 *)fVar2 = local_20;
   *(undefined4 *)fVar3 = local_1c;
@@ -3130,7 +3109,7 @@ void __stdcall FormatHexToColor4(char *hex,float *c0,float c1,float c2,float c3)
   *in_FS_OFFSET = uStack_3c;
   puStack_34 = &LAB_0067daf9;
   puStack_38 = (undefined1 *)0x67daf1;
-  _System_LStrClr(&hex,uStack_3c,puVar4);
+  _System_LStrClr(&hex);
   return;
 }
 
@@ -3144,8 +3123,7 @@ void __stdcall FormatHexToColor4(char *hex,float *c0,float c1,float c2,float c3)
 bool __stdcall FormatIsHexString(char *hex)
 
 {
-  undefined1 *puVar1;
-  undefined1 uVar2;
+  char *pcVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_14;
   undefined1 *puStack_10;
@@ -3158,12 +3136,11 @@ bool __stdcall FormatIsHexString(char *hex)
   *in_FS_OFFSET = &uStack_14;
   puStack_c = &stack0xfffffffc;
   FUN_0089a8e8(hex);
-  puVar1 = puStack_c;
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_0067d9a1;
   puStack_10 = (undefined1 *)0x67d999;
-  uVar2 = _System_LStrClr(&hex,uStack_14,puVar1);
-  return (bool)uVar2;
+  pcVar1 = _System_LStrClr(&hex);
+  return SUB41(pcVar1,0);
 }
 
 
@@ -3241,8 +3218,7 @@ int __stdcall FormatStyleTagCount(char *val)
 int __stdcall FormatTagCount(char *val,char *tag)
 
 {
-  undefined1 *puVar1;
-  int iVar2;
+  char *pcVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_14;
   undefined1 *puStack_10;
@@ -3255,12 +3231,11 @@ int __stdcall FormatTagCount(char *val,char *tag)
   *in_FS_OFFSET = &uStack_14;
   puStack_c = &stack0xfffffffc;
   FUN_0053baac(val,tag);
-  puVar1 = puStack_c;
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_0067d8d0;
   puStack_10 = (undefined1 *)0x67d8c8;
-  iVar2 = _System_LStrClr(&tag,uStack_14,puVar1);
-  return iVar2;
+  pcVar1 = _System_LStrClr(&tag);
+  return (int)pcVar1;
 }
 
 
@@ -3307,11 +3282,12 @@ bool __stdcall FormatTagData(char *val,int tagind,char **tag,int *tagpos,int tag
 int __stdcall FrameCount(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_0057d080(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x54));
-  return iVar1;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0057d080(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x54));
+  return iVar2;
 }
 
 
@@ -3324,16 +3300,16 @@ int __stdcall FrameCount(void)
 float __stdcall FramesPerSecond(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   float fVar2;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) == 0) {
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) == 0) {
     fVar2 = 0.0;
   }
   else {
-    iVar1 = GetDMScriptRoot();
-    fVar2 = (float)FUN_0057d10c(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x54));
+    puVar1 = GetDMScriptRoot();
+    fVar2 = (float)FUN_0057d10c(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x54));
   }
   return fVar2;
 }
@@ -3348,17 +3324,17 @@ float __stdcall FramesPerSecond(void)
 char * __stdcall FramesPerSecondText(int decimals)
 
 {
-  int iVar1;
+  undefined *puVar1;
   char *pcVar2;
   undefined4 in_stack_00000008;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) == 0) {
-    pcVar2 = (char *)_System_LStrClr(decimals);
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) == 0) {
+    pcVar2 = _System_LStrClr((char **)decimals);
   }
   else {
-    iVar1 = GetDMScriptRoot();
-    pcVar2 = (char *)FUN_0057d15c(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x54),in_stack_00000008,
+    puVar1 = GetDMScriptRoot();
+    pcVar2 = (char *)FUN_0057d15c(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x54),in_stack_00000008,
                                   decimals);
   }
   return pcVar2;
@@ -3440,7 +3416,7 @@ void __stdcall FreeMem(undefined *p)
 
 
 // --- FreeToPoolGameObjectHandle  @00654f24  body=257  c=0/15 ---
-//   callees: FUN_00405424, FUN_00572df0, FUN_00710068, FUN_0078e320, FUN_0078e444, FUN_0078ee04, FUN_0078f90c, FUN_0078fe38, ... +7 more
+//   callees: FUN_00572df0, FUN_00710068, FUN_0078e320, FUN_0078e444, FUN_0078ee04, FUN_0078f90c, FUN_0078fe38, FUN_007b1d74, ... +7 more
 
 
 /* DWS-native: procedure FreeToPoolGameObjectHandle(gohandle: Integer) */
@@ -3448,58 +3424,57 @@ void __stdcall FreeMem(undefined *p)
 void __stdcall FreeToPoolGameObjectHandle(int gohandle)
 
 {
-  undefined1 *puVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
+  int iVar2;
   int iVar3;
-  int iVar4;
+  undefined4 uVar4;
   int iVar5;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_24;
   undefined1 *puStack_20;
   undefined1 *puStack_1c;
-  undefined4 local_c;
+  char *local_c;
   undefined4 local_8;
   
   puStack_1c = &stack0xfffffffc;
   local_8 = 0;
-  local_c = 0;
+  local_c = (char *)0x0;
   puStack_20 = &LAB_00655025;
   uStack_24 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_24;
-  uVar2 = GetDMScriptRoot();
-  iVar3 = ValidateGameObjectHandle(uVar2,gohandle);
-  if (iVar3 != 0) {
-    GetDMScriptRoot();
-    uVar2 = GetPlayersCollection();
-    iVar4 = FUN_0078f90c(uVar2,"@pool");
-    if (iVar4 == 0) {
-      iVar4 = GetDMScriptRoot();
-      iVar4 = FUN_0078fe38(*(undefined4 *)(*(int *)(iVar4 + 0x4c) + 0x60));
-      iVar5 = GetDMScriptRoot();
-      uVar2 = FUN_00710068(*(undefined4 *)(iVar5 + 0x4c));
-      uVar2 = FUN_00572df0(uVar2,&DAT_00655050);
-      FUN_0078e320(iVar4,uVar2);
-      _System_LStrAsg(iVar4 + 0xc,"@pool");
-      FUN_0078e444(iVar4,2);
-      *(undefined1 *)(iVar4 + 0x44) = 1;
-      *(undefined1 *)(iVar4 + 0x7c) = 1;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = ValidateGameObjectHandle(puVar1,gohandle);
+  if (iVar2 != 0) {
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetPlayersCollection(puVar1);
+    iVar3 = FUN_0078f90c(puVar1,"@pool");
+    if (iVar3 == 0) {
+      puVar1 = GetDMScriptRoot();
+      iVar3 = FUN_0078fe38(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60));
+      puVar1 = GetDMScriptRoot();
+      uVar4 = FUN_00710068(*(undefined4 *)(puVar1 + 0x4c));
+      uVar4 = FUN_00572df0(uVar4,&DAT_00655050);
+      FUN_0078e320(iVar3,uVar4);
+      _System_LStrAsg((char **)(iVar3 + 0xc),"@pool");
+      FUN_0078e444(iVar3,2);
+      *(undefined1 *)(iVar3 + 0x44) = 1;
+      *(undefined1 *)(iVar3 + 0x7c) = 1;
     }
-    FUN_007c7db8(iVar3,&local_8);
-    iVar5 = FUN_007c0104(*(undefined4 *)(iVar4 + 0x30),local_8);
+    FUN_007c7db8(iVar2,&local_8);
+    iVar5 = FUN_007c0104(*(undefined4 *)(iVar3 + 0x30),local_8);
     if (iVar5 == 0) {
-      iVar5 = FUN_0078ee04(iVar4);
-      FUN_007c7db8(iVar3,&local_c);
-      _System_LStrAsg(iVar5 + 0xc,local_c);
+      iVar5 = FUN_0078ee04(iVar3);
+      FUN_007c7db8(iVar2,&local_c);
+      _System_LStrAsg((char **)(iVar5 + 0xc),local_c);
       *(undefined1 *)(iVar5 + 0x30) = 0;
       *(undefined1 *)(iVar5 + 0x1ac) = 1;
     }
-    FUN_007b1d74(iVar5,iVar3);
+    FUN_007b1d74(iVar5,iVar2);
   }
-  puVar1 = puStack_1c;
   *in_FS_OFFSET = uStack_24;
   puStack_1c = &LAB_0065502c;
   puStack_20 = (undefined1 *)0x655024;
-  FUN_00405424(&local_c,2,puVar1);
+  _System_LStrArrayClr(&local_c,2);
   return;
 }
 
@@ -3513,22 +3488,23 @@ void __stdcall FreeToPoolGameObjectHandle(int gohandle)
 void __stdcall FreeToPoolGameObjectTimeoutHandle(int gohandle,float Timeout)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
+  undefined4 uVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if (iVar2 != 0) {
-    uVar1 = GetGameObjectBehaviours(iVar2);
-    iVar2 = FUN_004c4a80(uVar1,&PTR_FUN_00611bfc);
-    *(float *)(iVar2 + 0xc) = Timeout;
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar1 != 0) {
+    uVar2 = GetGameObjectBehaviours(iVar1);
+    iVar1 = FUN_004c4a80(uVar2,&PTR_FUN_00611bfc);
+    *(float *)(iVar1 + 0xc) = Timeout;
   }
   return;
 }
 
 
 // --- GObjDoProcFrndsStLog2  @006543d8  body=677  c=0/20 ---
-//   callees: FUN_00405424, FUN_004058b0, FUN_0040be30, FUN_006542cc, FUN_0078eb78, FUN_007c32ec, FUN_007c7eac, FUN_007ca4f8, ... +12 more
+//   callees: FUN_004058b0, FUN_006542cc, FUN_0078eb78, FUN_007c32ec, FUN_007c7eac, FUN_007ca4f8, FUN_007cc808, FUN_007ce3c0, ... +12 more
 
 
 /* DWS-native: procedure GObjDoProcFrndsStLog2(const gohandle: Integer; ffov, fcoltag_equal:
@@ -3542,28 +3518,29 @@ GObjDoProcFrndsStLog2
           char *fexecstendpind_false)
 
 {
-  undefined1 *puVar1;
+  char cVar1;
   char cVar2;
-  char cVar3;
-  undefined4 uVar4;
+  bool bVar3;
+  undefined *root;
+  int iVar4;
   int iVar5;
-  int iVar6;
+  undefined4 uVar6;
   int iVar7;
   int iVar8;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_38;
   undefined1 *puStack_34;
   undefined1 *puStack_30;
-  undefined4 local_20;
-  undefined4 local_1c;
+  char *local_20;
+  char *local_1c;
   int local_18;
   int local_14;
   int local_10;
   int local_c;
   int local_8;
   
-  local_20 = 0;
-  local_1c = 0;
+  local_20 = (char *)0x0;
+  local_1c = (char *)0x0;
   puStack_30 = (undefined1 *)0x6543f1;
   FUN_004058b0(fexecstendpind_true);
   puStack_30 = (undefined1 *)0x6543f9;
@@ -3572,84 +3549,84 @@ GObjDoProcFrndsStLog2
   uStack_38 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_38;
   puStack_30 = &stack0xfffffffc;
-  uVar4 = GetDMScriptRoot();
-  iVar5 = ValidateGameObjectHandle(uVar4,gohandle);
-  if (iVar5 != 0) {
+  root = GetDMScriptRoot();
+  iVar4 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar4 != 0) {
     local_14 = -1;
-    local_8 = *(int *)(iVar5 + 0xa8);
-    cVar2 = FUN_007c7eac(iVar5);
-    if ((cVar2 != '\0') && (*(int *)(iVar5 + 0x170) == fcoltag_equal)) {
-      cVar2 = FUN_006542cc(iVar5,local_8,0);
-      if (cVar2 != '\0') {
-        iVar7 = *(int *)(iVar5 + 0xac);
+    local_8 = *(int *)(iVar4 + 0xa8);
+    cVar1 = FUN_007c7eac(iVar4);
+    if ((cVar1 != '\0') && (*(int *)(iVar4 + 0x170) == fcoltag_equal)) {
+      cVar1 = FUN_006542cc(iVar4,local_8,0);
+      if (cVar1 != '\0') {
+        iVar7 = *(int *)(iVar4 + 0xac);
         if (iVar7 != 0) {
-          iVar6 = FUN_008642f8(*(undefined4 *)(iVar7 + 0x18),fgrstackindtodecv,&stack0xfffffffc);
-          FUN_00864350(*(undefined4 *)(iVar7 + 0x18),fgrstackindtodecv,iVar6 + -1);
+          iVar5 = FUN_008642f8(*(undefined4 *)(iVar7 + 0x18),fgrstackindtodecv,&stack0xfffffffc);
+          FUN_00864350(*(undefined4 *)(iVar7 + 0x18),fgrstackindtodecv,iVar5 + -1);
         }
-        *(int *)(iVar5 + 0x170) = fcoltagtoset;
-        local_10 = FUN_00863c3c(*(undefined4 *)(*(int *)(*(int *)(iVar5 + 200) + 0x28) + 0x10),
+        *(int *)(iVar4 + 0x170) = fcoltagtoset;
+        local_10 = FUN_00863c3c(*(undefined4 *)(*(int *)(*(int *)(iVar4 + 200) + 0x28) + 0x10),
                                 fexecstendpind_false);
         if (local_10 != -1) {
-          uVar4 = FUN_007c32ec(iVar5);
-          FUN_00863934(uVar4,local_10);
+          uVar6 = FUN_007c32ec(iVar4);
+          FUN_00863934(uVar6,local_10);
         }
       }
     }
-    iVar7 = FUN_007ce3c0(iVar5);
+    iVar7 = FUN_007ce3c0(iVar4);
     iVar7 = iVar7 + -1;
     if (-1 < iVar7) {
       do {
-        iVar6 = FUN_007ce3cc(iVar5,iVar7);
-        local_18 = *(int *)(iVar6 + 0xa8);
-        cVar2 = FUN_007c7eac(iVar6);
-        if ((cVar2 != '\0') && (*(int *)(iVar6 + 0x170) == fcoltag_equal)) {
+        iVar5 = FUN_007ce3cc(iVar4,iVar7);
+        local_18 = *(int *)(iVar5 + 0xa8);
+        cVar1 = FUN_007c7eac(iVar5);
+        if ((cVar1 != '\0') && (*(int *)(iVar5 + 0x170) == fcoltag_equal)) {
           if (local_8 != local_18) {
-            cVar2 = FUN_0078eb78(local_8,local_18);
-            if (cVar2 == '\0') goto LAB_0065464b;
+            cVar1 = FUN_0078eb78(local_8,local_18);
+            if (cVar1 == '\0') goto LAB_0065464b;
           }
-          cVar2 = FUN_007cc808(iVar6,iVar5);
-          cVar3 = FUN_007d5d0c(*(undefined4 *)(iVar6 + 0xcc));
-          if (cVar2 == cVar3) {
-            cVar2 = FUN_006542cc(iVar6,local_18,iVar5);
-            if (cVar2 != '\0') {
-              local_c = *(int *)(iVar6 + 0xac);
+          cVar1 = FUN_007cc808(iVar5,iVar4);
+          cVar2 = FUN_007d5d0c(*(undefined4 *)(iVar5 + 0xcc));
+          if (cVar1 == cVar2) {
+            cVar1 = FUN_006542cc(iVar5,local_18,iVar4);
+            if (cVar1 != '\0') {
+              local_c = *(int *)(iVar5 + 0xac);
               if (local_c != 0) {
                 iVar8 = FUN_008642f8(*(undefined4 *)(local_c + 0x18),fgrstackindtodecv,
                                      &stack0xfffffffc);
                 FUN_00864350(*(undefined4 *)(local_c + 0x18),fgrstackindtodecv,iVar8 + -1);
               }
-              *(int *)(iVar6 + 0x170) = fcoltagtoset;
-              cVar2 = FUN_007d1824(*(undefined4 *)(iVar6 + 0xcc));
-              if (cVar2 == '\0') {
-                FUN_00863e74(*(undefined4 *)(*(int *)(*(int *)(iVar6 + 200) + 0x28) + 0x10),local_10
+              *(int *)(iVar5 + 0x170) = fcoltagtoset;
+              cVar1 = FUN_007d1824(*(undefined4 *)(iVar5 + 0xcc));
+              if (cVar1 == '\0') {
+                FUN_00863e74(*(undefined4 *)(*(int *)(*(int *)(iVar5 + 200) + 0x28) + 0x10),local_10
                              ,&local_20);
-                cVar2 = FUN_0040be30(local_20,fexecstendpind_false);
-                if (cVar2 == '\0') {
-                  local_10 = FUN_00863c3c(*(undefined4 *)
-                                           (*(int *)(*(int *)(iVar6 + 200) + 0x28) + 0x10),
-                                          fexecstendpind_false);
-                  if (local_10 != -1) {
-                    FUN_007ca4f8(iVar6,local_10);
-                  }
+                bVar3 = _System_LStrEqu(local_20,fexecstendpind_false);
+                if (bVar3) {
+                  FUN_007ca4f8(iVar5,local_10);
                 }
                 else {
-                  FUN_007ca4f8(iVar6,local_10);
+                  local_10 = FUN_00863c3c(*(undefined4 *)
+                                           (*(int *)(*(int *)(iVar5 + 200) + 0x28) + 0x10),
+                                          fexecstendpind_false);
+                  if (local_10 != -1) {
+                    FUN_007ca4f8(iVar5,local_10);
+                  }
                 }
               }
               else {
-                FUN_00863e74(*(undefined4 *)(*(int *)(*(int *)(iVar6 + 200) + 0x28) + 0x10),local_14
+                FUN_00863e74(*(undefined4 *)(*(int *)(*(int *)(iVar5 + 200) + 0x28) + 0x10),local_14
                              ,&local_1c);
-                cVar2 = FUN_0040be30(local_1c,fexecstendpind_true);
-                if (cVar2 == '\0') {
-                  local_14 = FUN_00863c3c(*(undefined4 *)
-                                           (*(int *)(*(int *)(iVar6 + 200) + 0x28) + 0x10),
-                                          fexecstendpind_true);
-                  if (local_14 != -1) {
-                    FUN_007ca4f8(iVar6,local_14);
-                  }
+                bVar3 = _System_LStrEqu(local_1c,fexecstendpind_true);
+                if (bVar3) {
+                  FUN_007ca4f8(iVar5,local_14);
                 }
                 else {
-                  FUN_007ca4f8(iVar6,local_14);
+                  local_14 = FUN_00863c3c(*(undefined4 *)
+                                           (*(int *)(*(int *)(iVar5 + 200) + 0x28) + 0x10),
+                                          fexecstendpind_true);
+                  if (local_14 != -1) {
+                    FUN_007ca4f8(iVar5,local_14);
+                  }
                 }
               }
             }
@@ -3660,13 +3637,12 @@ LAB_0065464b:
       } while (iVar7 != -1);
     }
   }
-  puVar1 = puStack_30;
   *in_FS_OFFSET = uStack_38;
   puStack_30 = &LAB_00654684;
   puStack_34 = (undefined1 *)0x65466f;
-  FUN_00405424(&local_20,2,puVar1);
+  _System_LStrArrayClr(&local_20,2);
   puStack_34 = (undefined1 *)0x65467c;
-  FUN_00405424(&fexecstendpind_true,2);
+  _System_LStrArrayClr(&fexecstendpind_true,2);
   return;
 }
 
@@ -3687,60 +3663,61 @@ GenerateMapNeeded(char *filename,char *zonename,char *presetname,int w,int h,int
 
 {
   int iVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
+  undefined4 uVar3;
   undefined4 extraout_EDX;
   
-  iVar1 = GetDMScriptRoot();
-  *(undefined1 *)(*(int *)(iVar1 + 0x4c) + 0xf1) = 1;
-  iVar1 = GetDMScriptRoot();
-  _System_LStrAsg(*(int *)(iVar1 + 0x4c) + 0xf4,filename);
-  iVar1 = GetDMScriptRoot();
-  _System_LStrAsg(*(int *)(iVar1 + 0x4c) + 0xf8,zonename);
-  iVar1 = GetDMScriptRoot();
-  _System_LStrAsg(*(int *)(iVar1 + 0x4c) + 0xfc,presetname);
-  iVar1 = GetDMScriptRoot();
-  *(int *)(*(int *)(iVar1 + 0x4c) + 0x100) = w;
-  iVar1 = GetDMScriptRoot();
-  *(int *)(*(int *)(iVar1 + 0x4c) + 0x104) = h;
-  iVar1 = GetDMScriptRoot();
-  *(int *)(*(int *)(iVar1 + 0x4c) + 0x108) = c;
-  uVar2 = _System_PackInt64(k0,k1);
-  iVar1 = GetDMScriptRoot();
-  iVar1 = *(int *)(iVar1 + 0x4c);
-  *(undefined4 *)(iVar1 + 0x110) = uVar2;
+  puVar2 = GetDMScriptRoot();
+  *(undefined1 *)(*(int *)(puVar2 + 0x4c) + 0xf1) = 1;
+  puVar2 = GetDMScriptRoot();
+  _System_LStrAsg((char **)(*(int *)(puVar2 + 0x4c) + 0xf4),filename);
+  puVar2 = GetDMScriptRoot();
+  _System_LStrAsg((char **)(*(int *)(puVar2 + 0x4c) + 0xf8),zonename);
+  puVar2 = GetDMScriptRoot();
+  _System_LStrAsg((char **)(*(int *)(puVar2 + 0x4c) + 0xfc),presetname);
+  puVar2 = GetDMScriptRoot();
+  *(int *)(*(int *)(puVar2 + 0x4c) + 0x100) = w;
+  puVar2 = GetDMScriptRoot();
+  *(int *)(*(int *)(puVar2 + 0x4c) + 0x104) = h;
+  puVar2 = GetDMScriptRoot();
+  *(int *)(*(int *)(puVar2 + 0x4c) + 0x108) = c;
+  uVar3 = _System_PackInt64(k0,k1);
+  puVar2 = GetDMScriptRoot();
+  iVar1 = *(int *)(puVar2 + 0x4c);
+  *(undefined4 *)(iVar1 + 0x110) = uVar3;
   *(undefined4 *)(iVar1 + 0x114) = extraout_EDX;
-  iVar1 = GetDMScriptRoot();
-  uVar2 = *(undefined4 *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x50) + 0x50) + 0x10);
-  iVar1 = GetDMScriptRoot();
-  *(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x118) = uVar2;
-  iVar1 = GetDMScriptRoot();
-  *(int *)(*(int *)(iVar1 + 0x4c) + 0x11c) = seasind;
-  iVar1 = GetDMScriptRoot();
-  *(int *)(*(int *)(iVar1 + 0x4c) + 0x120) = watind;
-  iVar1 = GetDMScriptRoot();
-  _System_LStrAsg(*(int *)(iVar1 + 0x4c) + 0x124,mapinffile);
-  iVar1 = GetDMScriptRoot();
-  _System_LStrAsg(*(int *)(iVar1 + 0x4c) + 0x128,trigfile);
-  iVar1 = GetDMScriptRoot();
-  _System_LStrAsg(*(int *)(iVar1 + 0x4c) + 300,sndvolfile);
-  iVar1 = GetDMScriptRoot();
-  _System_LStrAsg(*(int *)(iVar1 + 0x4c) + 0x130,ambsndfile);
-  iVar1 = GetDMScriptRoot();
-  _System_LStrAsg(*(int *)(iVar1 + 0x4c) + 0x134,inimachfile);
-  iVar1 = GetDMScriptRoot();
-  _System_LStrAsg(*(int *)(iVar1 + 0x4c) + 0x138,inimachstate);
-  iVar1 = GetDMScriptRoot();
-  _System_LStrAsg(*(int *)(iVar1 + 0x4c) + 0x13c,guifile);
-  iVar1 = GetDMScriptRoot();
-  _System_LStrAsg(*(int *)(iVar1 + 0x4c) + 0x140,guistate);
-  iVar1 = GetDMScriptRoot();
-  _System_LStrAsg(*(int *)(iVar1 + 0x4c) + 0x144,lightname);
-  iVar1 = GetDMScriptRoot();
-  _System_LStrClr(*(int *)(iVar1 + 0x4c) + 0x148);
-  iVar1 = GetDMScriptRoot();
-  *(undefined1 *)(*(int *)(iVar1 + 0x4c) + 0x14c) = 1;
-  iVar1 = GetDMScriptRoot();
-  _System_LStrClr(*(int *)(iVar1 + 0x4c) + 0x150);
+  puVar2 = GetDMScriptRoot();
+  uVar3 = *(undefined4 *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x50) + 0x10);
+  puVar2 = GetDMScriptRoot();
+  *(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x118) = uVar3;
+  puVar2 = GetDMScriptRoot();
+  *(int *)(*(int *)(puVar2 + 0x4c) + 0x11c) = seasind;
+  puVar2 = GetDMScriptRoot();
+  *(int *)(*(int *)(puVar2 + 0x4c) + 0x120) = watind;
+  puVar2 = GetDMScriptRoot();
+  _System_LStrAsg((char **)(*(int *)(puVar2 + 0x4c) + 0x124),mapinffile);
+  puVar2 = GetDMScriptRoot();
+  _System_LStrAsg((char **)(*(int *)(puVar2 + 0x4c) + 0x128),trigfile);
+  puVar2 = GetDMScriptRoot();
+  _System_LStrAsg((char **)(*(int *)(puVar2 + 0x4c) + 300),sndvolfile);
+  puVar2 = GetDMScriptRoot();
+  _System_LStrAsg((char **)(*(int *)(puVar2 + 0x4c) + 0x130),ambsndfile);
+  puVar2 = GetDMScriptRoot();
+  _System_LStrAsg((char **)(*(int *)(puVar2 + 0x4c) + 0x134),inimachfile);
+  puVar2 = GetDMScriptRoot();
+  _System_LStrAsg((char **)(*(int *)(puVar2 + 0x4c) + 0x138),inimachstate);
+  puVar2 = GetDMScriptRoot();
+  _System_LStrAsg((char **)(*(int *)(puVar2 + 0x4c) + 0x13c),guifile);
+  puVar2 = GetDMScriptRoot();
+  _System_LStrAsg((char **)(*(int *)(puVar2 + 0x4c) + 0x140),guistate);
+  puVar2 = GetDMScriptRoot();
+  _System_LStrAsg((char **)(*(int *)(puVar2 + 0x4c) + 0x144),lightname);
+  puVar2 = GetDMScriptRoot();
+  _System_LStrClr((char **)(*(int *)(puVar2 + 0x4c) + 0x148));
+  puVar2 = GetDMScriptRoot();
+  *(undefined1 *)(*(int *)(puVar2 + 0x4c) + 0x14c) = 1;
+  puVar2 = GetDMScriptRoot();
+  _System_LStrClr((char **)(*(int *)(puVar2 + 0x4c) + 0x150));
   return;
 }
 
@@ -3762,58 +3739,59 @@ GenerateMapNeededExt
 
 {
   int iVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
+  undefined4 uVar3;
   undefined4 extraout_EDX;
   
-  iVar1 = GetDMScriptRoot();
-  *(undefined1 *)(*(int *)(iVar1 + 0x4c) + 0xf1) = 1;
-  iVar1 = GetDMScriptRoot();
-  _System_LStrAsg(*(int *)(iVar1 + 0x4c) + 0xf4,filename);
-  iVar1 = GetDMScriptRoot();
-  _System_LStrAsg(*(int *)(iVar1 + 0x4c) + 0xf8,zonename);
-  iVar1 = GetDMScriptRoot();
-  _System_LStrAsg(*(int *)(iVar1 + 0x4c) + 0xfc,presetname);
-  iVar1 = GetDMScriptRoot();
-  *(int *)(*(int *)(iVar1 + 0x4c) + 0x100) = w;
-  iVar1 = GetDMScriptRoot();
-  *(int *)(*(int *)(iVar1 + 0x4c) + 0x104) = h;
-  iVar1 = GetDMScriptRoot();
-  *(int *)(*(int *)(iVar1 + 0x4c) + 0x108) = c;
-  uVar2 = _System_PackInt64(k0,k1);
-  iVar1 = GetDMScriptRoot();
-  iVar1 = *(int *)(iVar1 + 0x4c);
-  *(undefined4 *)(iVar1 + 0x110) = uVar2;
+  puVar2 = GetDMScriptRoot();
+  *(undefined1 *)(*(int *)(puVar2 + 0x4c) + 0xf1) = 1;
+  puVar2 = GetDMScriptRoot();
+  _System_LStrAsg((char **)(*(int *)(puVar2 + 0x4c) + 0xf4),filename);
+  puVar2 = GetDMScriptRoot();
+  _System_LStrAsg((char **)(*(int *)(puVar2 + 0x4c) + 0xf8),zonename);
+  puVar2 = GetDMScriptRoot();
+  _System_LStrAsg((char **)(*(int *)(puVar2 + 0x4c) + 0xfc),presetname);
+  puVar2 = GetDMScriptRoot();
+  *(int *)(*(int *)(puVar2 + 0x4c) + 0x100) = w;
+  puVar2 = GetDMScriptRoot();
+  *(int *)(*(int *)(puVar2 + 0x4c) + 0x104) = h;
+  puVar2 = GetDMScriptRoot();
+  *(int *)(*(int *)(puVar2 + 0x4c) + 0x108) = c;
+  uVar3 = _System_PackInt64(k0,k1);
+  puVar2 = GetDMScriptRoot();
+  iVar1 = *(int *)(puVar2 + 0x4c);
+  *(undefined4 *)(iVar1 + 0x110) = uVar3;
   *(undefined4 *)(iVar1 + 0x114) = extraout_EDX;
-  iVar1 = GetDMScriptRoot();
-  *(int *)(*(int *)(iVar1 + 0x4c) + 0x118) = setind;
-  iVar1 = GetDMScriptRoot();
-  *(int *)(*(int *)(iVar1 + 0x4c) + 0x11c) = seasind;
-  iVar1 = GetDMScriptRoot();
-  *(int *)(*(int *)(iVar1 + 0x4c) + 0x120) = watind;
-  iVar1 = GetDMScriptRoot();
-  _System_LStrAsg(*(int *)(iVar1 + 0x4c) + 0x124,mapinffile);
-  iVar1 = GetDMScriptRoot();
-  _System_LStrAsg(*(int *)(iVar1 + 0x4c) + 0x128,trigfile);
-  iVar1 = GetDMScriptRoot();
-  _System_LStrAsg(*(int *)(iVar1 + 0x4c) + 300,sndvolfile);
-  iVar1 = GetDMScriptRoot();
-  _System_LStrAsg(*(int *)(iVar1 + 0x4c) + 0x130,ambsndfile);
-  iVar1 = GetDMScriptRoot();
-  _System_LStrAsg(*(int *)(iVar1 + 0x4c) + 0x134,inimachfile);
-  iVar1 = GetDMScriptRoot();
-  _System_LStrAsg(*(int *)(iVar1 + 0x4c) + 0x138,inimachstate);
-  iVar1 = GetDMScriptRoot();
-  _System_LStrAsg(*(int *)(iVar1 + 0x4c) + 0x13c,guifile);
-  iVar1 = GetDMScriptRoot();
-  _System_LStrAsg(*(int *)(iVar1 + 0x4c) + 0x140,guistate);
-  iVar1 = GetDMScriptRoot();
-  _System_LStrAsg(*(int *)(iVar1 + 0x4c) + 0x144,lightname);
-  iVar1 = GetDMScriptRoot();
-  _System_LStrAsg(*(int *)(iVar1 + 0x4c) + 0x148,casttype);
-  iVar1 = GetDMScriptRoot();
-  *(undefined1 *)(*(int *)(iVar1 + 0x4c) + 0x14c) = 1;
-  iVar1 = GetDMScriptRoot();
-  _System_LStrClr(*(int *)(iVar1 + 0x4c) + 0x150);
+  puVar2 = GetDMScriptRoot();
+  *(int *)(*(int *)(puVar2 + 0x4c) + 0x118) = setind;
+  puVar2 = GetDMScriptRoot();
+  *(int *)(*(int *)(puVar2 + 0x4c) + 0x11c) = seasind;
+  puVar2 = GetDMScriptRoot();
+  *(int *)(*(int *)(puVar2 + 0x4c) + 0x120) = watind;
+  puVar2 = GetDMScriptRoot();
+  _System_LStrAsg((char **)(*(int *)(puVar2 + 0x4c) + 0x124),mapinffile);
+  puVar2 = GetDMScriptRoot();
+  _System_LStrAsg((char **)(*(int *)(puVar2 + 0x4c) + 0x128),trigfile);
+  puVar2 = GetDMScriptRoot();
+  _System_LStrAsg((char **)(*(int *)(puVar2 + 0x4c) + 300),sndvolfile);
+  puVar2 = GetDMScriptRoot();
+  _System_LStrAsg((char **)(*(int *)(puVar2 + 0x4c) + 0x130),ambsndfile);
+  puVar2 = GetDMScriptRoot();
+  _System_LStrAsg((char **)(*(int *)(puVar2 + 0x4c) + 0x134),inimachfile);
+  puVar2 = GetDMScriptRoot();
+  _System_LStrAsg((char **)(*(int *)(puVar2 + 0x4c) + 0x138),inimachstate);
+  puVar2 = GetDMScriptRoot();
+  _System_LStrAsg((char **)(*(int *)(puVar2 + 0x4c) + 0x13c),guifile);
+  puVar2 = GetDMScriptRoot();
+  _System_LStrAsg((char **)(*(int *)(puVar2 + 0x4c) + 0x140),guistate);
+  puVar2 = GetDMScriptRoot();
+  _System_LStrAsg((char **)(*(int *)(puVar2 + 0x4c) + 0x144),lightname);
+  puVar2 = GetDMScriptRoot();
+  _System_LStrAsg((char **)(*(int *)(puVar2 + 0x4c) + 0x148),casttype);
+  puVar2 = GetDMScriptRoot();
+  *(undefined1 *)(*(int *)(puVar2 + 0x4c) + 0x14c) = 1;
+  puVar2 = GetDMScriptRoot();
+  _System_LStrClr((char **)(*(int *)(puVar2 + 0x4c) + 0x150));
   return;
 }
 
@@ -3835,58 +3813,59 @@ GenerateMapNeededExtBorder
 
 {
   int iVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
+  undefined4 uVar3;
   undefined4 extraout_EDX;
   
-  iVar1 = GetDMScriptRoot();
-  *(undefined1 *)(*(int *)(iVar1 + 0x4c) + 0xf1) = 1;
-  iVar1 = GetDMScriptRoot();
-  _System_LStrAsg(*(int *)(iVar1 + 0x4c) + 0xf4,filename);
-  iVar1 = GetDMScriptRoot();
-  _System_LStrAsg(*(int *)(iVar1 + 0x4c) + 0xf8,zonename);
-  iVar1 = GetDMScriptRoot();
-  _System_LStrAsg(*(int *)(iVar1 + 0x4c) + 0xfc,presetname);
-  iVar1 = GetDMScriptRoot();
-  *(int *)(*(int *)(iVar1 + 0x4c) + 0x100) = w;
-  iVar1 = GetDMScriptRoot();
-  *(int *)(*(int *)(iVar1 + 0x4c) + 0x104) = h;
-  iVar1 = GetDMScriptRoot();
-  *(int *)(*(int *)(iVar1 + 0x4c) + 0x108) = c;
-  uVar2 = _System_PackInt64(k0,k1);
-  iVar1 = GetDMScriptRoot();
-  iVar1 = *(int *)(iVar1 + 0x4c);
-  *(undefined4 *)(iVar1 + 0x110) = uVar2;
+  puVar2 = GetDMScriptRoot();
+  *(undefined1 *)(*(int *)(puVar2 + 0x4c) + 0xf1) = 1;
+  puVar2 = GetDMScriptRoot();
+  _System_LStrAsg((char **)(*(int *)(puVar2 + 0x4c) + 0xf4),filename);
+  puVar2 = GetDMScriptRoot();
+  _System_LStrAsg((char **)(*(int *)(puVar2 + 0x4c) + 0xf8),zonename);
+  puVar2 = GetDMScriptRoot();
+  _System_LStrAsg((char **)(*(int *)(puVar2 + 0x4c) + 0xfc),presetname);
+  puVar2 = GetDMScriptRoot();
+  *(int *)(*(int *)(puVar2 + 0x4c) + 0x100) = w;
+  puVar2 = GetDMScriptRoot();
+  *(int *)(*(int *)(puVar2 + 0x4c) + 0x104) = h;
+  puVar2 = GetDMScriptRoot();
+  *(int *)(*(int *)(puVar2 + 0x4c) + 0x108) = c;
+  uVar3 = _System_PackInt64(k0,k1);
+  puVar2 = GetDMScriptRoot();
+  iVar1 = *(int *)(puVar2 + 0x4c);
+  *(undefined4 *)(iVar1 + 0x110) = uVar3;
   *(undefined4 *)(iVar1 + 0x114) = extraout_EDX;
-  iVar1 = GetDMScriptRoot();
-  *(int *)(*(int *)(iVar1 + 0x4c) + 0x118) = setind;
-  iVar1 = GetDMScriptRoot();
-  *(int *)(*(int *)(iVar1 + 0x4c) + 0x11c) = seasind;
-  iVar1 = GetDMScriptRoot();
-  *(int *)(*(int *)(iVar1 + 0x4c) + 0x120) = watind;
-  iVar1 = GetDMScriptRoot();
-  _System_LStrAsg(*(int *)(iVar1 + 0x4c) + 0x124,mapinffile);
-  iVar1 = GetDMScriptRoot();
-  _System_LStrAsg(*(int *)(iVar1 + 0x4c) + 0x128,trigfile);
-  iVar1 = GetDMScriptRoot();
-  _System_LStrAsg(*(int *)(iVar1 + 0x4c) + 300,sndvolfile);
-  iVar1 = GetDMScriptRoot();
-  _System_LStrAsg(*(int *)(iVar1 + 0x4c) + 0x130,ambsndfile);
-  iVar1 = GetDMScriptRoot();
-  _System_LStrAsg(*(int *)(iVar1 + 0x4c) + 0x134,inimachfile);
-  iVar1 = GetDMScriptRoot();
-  _System_LStrAsg(*(int *)(iVar1 + 0x4c) + 0x138,inimachstate);
-  iVar1 = GetDMScriptRoot();
-  _System_LStrAsg(*(int *)(iVar1 + 0x4c) + 0x13c,guifile);
-  iVar1 = GetDMScriptRoot();
-  _System_LStrAsg(*(int *)(iVar1 + 0x4c) + 0x140,guistate);
-  iVar1 = GetDMScriptRoot();
-  _System_LStrAsg(*(int *)(iVar1 + 0x4c) + 0x144,lightname);
-  iVar1 = GetDMScriptRoot();
-  _System_LStrAsg(*(int *)(iVar1 + 0x4c) + 0x148,casttype);
-  iVar1 = GetDMScriptRoot();
-  *(bool *)(*(int *)(iVar1 + 0x4c) + 0x14c) = border;
-  iVar1 = GetDMScriptRoot();
-  _System_LStrAsg(*(int *)(iVar1 + 0x4c) + 0x150,poststate);
+  puVar2 = GetDMScriptRoot();
+  *(int *)(*(int *)(puVar2 + 0x4c) + 0x118) = setind;
+  puVar2 = GetDMScriptRoot();
+  *(int *)(*(int *)(puVar2 + 0x4c) + 0x11c) = seasind;
+  puVar2 = GetDMScriptRoot();
+  *(int *)(*(int *)(puVar2 + 0x4c) + 0x120) = watind;
+  puVar2 = GetDMScriptRoot();
+  _System_LStrAsg((char **)(*(int *)(puVar2 + 0x4c) + 0x124),mapinffile);
+  puVar2 = GetDMScriptRoot();
+  _System_LStrAsg((char **)(*(int *)(puVar2 + 0x4c) + 0x128),trigfile);
+  puVar2 = GetDMScriptRoot();
+  _System_LStrAsg((char **)(*(int *)(puVar2 + 0x4c) + 300),sndvolfile);
+  puVar2 = GetDMScriptRoot();
+  _System_LStrAsg((char **)(*(int *)(puVar2 + 0x4c) + 0x130),ambsndfile);
+  puVar2 = GetDMScriptRoot();
+  _System_LStrAsg((char **)(*(int *)(puVar2 + 0x4c) + 0x134),inimachfile);
+  puVar2 = GetDMScriptRoot();
+  _System_LStrAsg((char **)(*(int *)(puVar2 + 0x4c) + 0x138),inimachstate);
+  puVar2 = GetDMScriptRoot();
+  _System_LStrAsg((char **)(*(int *)(puVar2 + 0x4c) + 0x13c),guifile);
+  puVar2 = GetDMScriptRoot();
+  _System_LStrAsg((char **)(*(int *)(puVar2 + 0x4c) + 0x140),guistate);
+  puVar2 = GetDMScriptRoot();
+  _System_LStrAsg((char **)(*(int *)(puVar2 + 0x4c) + 0x144),lightname);
+  puVar2 = GetDMScriptRoot();
+  _System_LStrAsg((char **)(*(int *)(puVar2 + 0x4c) + 0x148),casttype);
+  puVar2 = GetDMScriptRoot();
+  *(bool *)(*(int *)(puVar2 + 0x4c) + 0x14c) = border;
+  puVar2 = GetDMScriptRoot();
+  _System_LStrAsg((char **)(*(int *)(puVar2 + 0x4c) + 0x150),poststate);
   return;
 }
 
@@ -3918,15 +3897,16 @@ void __stdcall GenerateMapRandKey(int *randkey0,int *randkey1)
 bool __stdcall GetAbsSoundManagerListenerAsObject(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   int iVar2;
+  int iVar3;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  iVar1 = *(int *)(*(int *)(iVar1 + 0xc0) + 0x58);
-  iVar2 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(iVar2 + 0x4c));
-  return iVar1 == iVar2;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  iVar2 = *(int *)(*(int *)(iVar2 + 0xc0) + 0x58);
+  puVar1 = GetDMScriptRoot();
+  iVar3 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  return iVar2 == iVar3;
 }
 
 
@@ -3939,10 +3919,10 @@ bool __stdcall GetAbsSoundManagerListenerAsObject(void)
 int __stdcall GetActiveTrackNodeListIndex(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  return *(int *)(*(int *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 4) + 0x5c) + 0x1c);
+  puVar1 = GetDMScriptRoot();
+  return *(int *)(*(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x5c) + 0x1c);
 }
 
 
@@ -4003,12 +3983,12 @@ GetAngleToPosition(float x,float y,float z,float tx,float ty,float tz,float null
 float __stdcall GetAngleViaDirectionByHandle(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   float fVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     fVar3 = 0.0;
   }
@@ -4028,22 +4008,20 @@ float __stdcall GetAngleViaDirectionByHandle(int grhandle)
 char * __stdcall GetAntiAliasing(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   uint uVar2;
-  char *pcVar3;
-  undefined4 in_stack_00000004;
+  char **in_stack_00000004;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) == 0) {
-    pcVar3 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)PTR_PTR_008fbbdc);
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) == 0) {
+    _System_LStrAsg(in_stack_00000004,*(char **)PTR_PTR_008fbbdc);
   }
   else {
-    iVar1 = GetDMScriptRoot();
-    uVar2 = FUN_00717998(*(undefined4 *)(iVar1 + 0x4c));
-    pcVar3 = (char *)_System_LStrAsg(in_stack_00000004,
-                                     *(undefined4 *)(PTR_PTR_008fbbdc + (uVar2 & 0x7f) * 4));
+    puVar1 = GetDMScriptRoot();
+    uVar2 = FUN_00717998(*(undefined4 *)(puVar1 + 0x4c));
+    _System_LStrAsg(in_stack_00000004,*(char **)(PTR_PTR_008fbbdc + (uVar2 & 0x7f) * 4));
   }
-  return pcVar3;
+  return (char *)in_stack_00000004;
 }
 
 
@@ -4056,7 +4034,7 @@ char * __stdcall GetAntiAliasing(void)
 int __stdcall GetAppParamCom(char *cmd,int first)
 
 {
-  undefined1 *puVar1;
+  char *pcVar1;
   int iVar2;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_14;
@@ -4074,17 +4052,16 @@ int __stdcall GetAppParamCom(char *cmd,int first)
   }
   puStack_c = &stack0xfffffffc;
   FUN_0089b520(cmd,iVar2);
-  puVar1 = puStack_c;
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006b8780;
   puStack_10 = (undefined1 *)0x6b8778;
-  iVar2 = _System_LStrClr(&cmd,uStack_14,puVar1);
-  return iVar2;
+  pcVar1 = _System_LStrClr(&cmd);
+  return (int)pcVar1;
 }
 
 
 // --- GetAppParamDef  @006b87ac  body=74  c=0/3 ---
-//   callees: FUN_00405424, FUN_004058b0, FUN_0089b5fc
+//   callees: FUN_004058b0, FUN_0089b5fc, _System_LStrArrayClr
 
 
 /* DWS-native: function GetAppParamDef(cmd, def: String): String */
@@ -4092,8 +4069,7 @@ int __stdcall GetAppParamCom(char *cmd,int first)
 char * __stdcall GetAppParamDef(char *cmd,char *def)
 
 {
-  undefined1 *puVar1;
-  char *pcVar2;
+  char **array_ptr;
   undefined4 *in_FS_OFFSET;
   undefined4 in_stack_0000000c;
   undefined4 uStack_10;
@@ -4109,12 +4085,12 @@ char * __stdcall GetAppParamDef(char *cmd,char *def)
   *in_FS_OFFSET = &uStack_10;
   puStack_8 = &stack0xfffffffc;
   FUN_0089b5fc(def,in_stack_0000000c,cmd);
-  puVar1 = puStack_8;
   *in_FS_OFFSET = uStack_10;
   puStack_8 = &LAB_006b87fd;
+  array_ptr = &def;
   puStack_c = (undefined1 *)0x6b87f5;
-  pcVar2 = (char *)FUN_00405424(&def,2,puVar1);
-  return pcVar2;
+  _System_LStrArrayClr(array_ptr,2);
+  return (char *)array_ptr;
 }
 
 
@@ -4232,67 +4208,67 @@ bool __stdcall GetAvailableResolutionsToActiveParser(bool awide,int aminwidth,in
 
 {
   undefined *puVar1;
-  int iVar2;
-  int iVar3;
-  undefined4 uVar4;
-  uint uVar5;
-  bool bVar6;
+  undefined *puVar2;
+  undefined4 uVar3;
+  uint uVar4;
+  bool bVar5;
+  int iVar6;
   int local_8;
   
   puVar1 = PTR_DAT_008fba08;
-  bVar6 = false;
-  iVar2 = GetDMScriptRoot();
-  if (*(int *)(iVar2 + 0x74) != 0) {
-    iVar2 = GetDMScriptRoot();
-    FUN_00895878(*(undefined4 *)(iVar2 + 0x74));
+  bVar5 = false;
+  puVar2 = GetDMScriptRoot();
+  if (*(int *)(puVar2 + 0x74) != 0) {
+    puVar2 = GetDMScriptRoot();
+    FUN_00895878(*(undefined4 *)(puVar2 + 0x74));
     FUN_0057a700();
     local_8 = *(int *)PTR_DAT_008fbbfc + -1;
     if (0 < local_8) {
-      iVar2 = 1;
+      iVar6 = 1;
       do {
-        if (((*(char *)(*(int *)puVar1 + 4 + iVar2 * 10) == ' ') &&
-            (aminwidth <= (int)(uint)*(ushort *)(*(int *)puVar1 + iVar2 * 10))) &&
-           (aminheight <= (int)(uint)*(ushort *)(*(int *)puVar1 + 2 + iVar2 * 10))) {
+        if (((*(char *)(*(int *)puVar1 + 4 + iVar6 * 10) == ' ') &&
+            (aminwidth <= (int)(uint)*(ushort *)(*(int *)puVar1 + iVar6 * 10))) &&
+           (aminheight <= (int)(uint)*(ushort *)(*(int *)puVar1 + 2 + iVar6 * 10))) {
           if (awide) {
-            if ((ABS((float10)*(ushort *)(*(int *)puVar1 + iVar2 * 10) /
-                     (float10)*(ushort *)(*(int *)puVar1 + 2 + iVar2 * 10) - _DAT_006aed14) <=
+            if ((ABS((float10)*(ushort *)(*(int *)puVar1 + iVar6 * 10) /
+                     (float10)*(ushort *)(*(int *)puVar1 + 2 + iVar6 * 10) - _DAT_006aed14) <=
                  _DAT_006aed20) ||
-               (ABS((float10)*(ushort *)(*(int *)puVar1 + iVar2 * 10) /
-                    (float10)*(ushort *)(*(int *)puVar1 + 2 + iVar2 * 10) - _DAT_006aed2c) <=
+               (ABS((float10)*(ushort *)(*(int *)puVar1 + iVar6 * 10) /
+                    (float10)*(ushort *)(*(int *)puVar1 + 2 + iVar6 * 10) - _DAT_006aed2c) <=
                 _DAT_006aed20)) {
 LAB_006aec2b:
-              iVar3 = GetDMScriptRoot();
-              uVar4 = FUN_00895430(*(undefined4 *)(iVar3 + 0x74),&DAT_006aed40);
-              FUN_008970b0(uVar4,"index",iVar2);
-              FUN_008970b0(uVar4,"Width",*(undefined2 *)(*(int *)puVar1 + iVar2 * 10));
-              FUN_008970b0(uVar4,"Height",*(undefined2 *)(*(int *)puVar1 + 2 + iVar2 * 10));
-              FUN_008970b0(uVar4,"ColorDepth",*(undefined1 *)(*(int *)puVar1 + 4 + iVar2 * 10));
-              FUN_008970b0(uVar4,"MaxFrequency",*(undefined1 *)(*(int *)puVar1 + 5 + iVar2 * 10));
-              FUN_008971c4(uVar4,"Description",*(undefined4 *)(*(int *)puVar1 + 6 + iVar2 * 10));
-              uVar5 = FUN_0047a1d0(*(undefined4 *)PTR_DAT_008fcd5c);
-              if (uVar5 == *(ushort *)(*(int *)puVar1 + iVar2 * 10)) {
-                uVar5 = FUN_0047a1c4(*(undefined4 *)PTR_DAT_008fcd5c);
-                if (uVar5 == *(ushort *)(*(int *)puVar1 + 2 + iVar2 * 10)) {
-                  FUN_00896e90(uVar4,"Default",CONCAT31((int3)((uint)*(int *)puVar1 >> 8),1));
+              puVar2 = GetDMScriptRoot();
+              uVar3 = FUN_00895430(*(undefined4 *)(puVar2 + 0x74),&DAT_006aed40);
+              FUN_008970b0(uVar3,"index",iVar6);
+              FUN_008970b0(uVar3,"Width",*(undefined2 *)(*(int *)puVar1 + iVar6 * 10));
+              FUN_008970b0(uVar3,"Height",*(undefined2 *)(*(int *)puVar1 + 2 + iVar6 * 10));
+              FUN_008970b0(uVar3,"ColorDepth",*(undefined1 *)(*(int *)puVar1 + 4 + iVar6 * 10));
+              FUN_008970b0(uVar3,"MaxFrequency",*(undefined1 *)(*(int *)puVar1 + 5 + iVar6 * 10));
+              FUN_008971c4(uVar3,"Description",*(undefined4 *)(*(int *)puVar1 + 6 + iVar6 * 10));
+              uVar4 = FUN_0047a1d0(*(undefined4 *)PTR_DAT_008fcd5c);
+              if (uVar4 == *(ushort *)(*(int *)puVar1 + iVar6 * 10)) {
+                uVar4 = FUN_0047a1c4(*(undefined4 *)PTR_DAT_008fcd5c);
+                if (uVar4 == *(ushort *)(*(int *)puVar1 + 2 + iVar6 * 10)) {
+                  FUN_00896e90(uVar3,"Default",CONCAT31((int3)((uint)*(int *)puVar1 >> 8),1));
                 }
               }
             }
           }
           else if ((_DAT_006aed20 <=
-                    ABS((float10)*(ushort *)(*(int *)puVar1 + iVar2 * 10) /
-                        (float10)*(ushort *)(*(int *)puVar1 + 2 + iVar2 * 10) - _DAT_006aed14)) &&
+                    ABS((float10)*(ushort *)(*(int *)puVar1 + iVar6 * 10) /
+                        (float10)*(ushort *)(*(int *)puVar1 + 2 + iVar6 * 10) - _DAT_006aed14)) &&
                   (_DAT_006aed20 <=
-                   ABS((float10)*(ushort *)(*(int *)puVar1 + iVar2 * 10) /
-                       (float10)*(ushort *)(*(int *)puVar1 + 2 + iVar2 * 10) - _DAT_006aed2c)))
+                   ABS((float10)*(ushort *)(*(int *)puVar1 + iVar6 * 10) /
+                       (float10)*(ushort *)(*(int *)puVar1 + 2 + iVar6 * 10) - _DAT_006aed2c)))
           goto LAB_006aec2b;
         }
-        iVar2 = iVar2 + 1;
+        iVar6 = iVar6 + 1;
         local_8 = local_8 + -1;
       } while (local_8 != 0);
     }
-    bVar6 = true;
+    bVar5 = true;
   }
-  return bVar6;
+  return bVar5;
 }
 
 
@@ -4332,17 +4308,17 @@ bool __stdcall GetBehavioursCanAdd(int objhnd,char *classname)
 char * __stdcall GetBlendToLightPattern(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   char *pcVar2;
-  undefined4 in_stack_00000004;
+  char **in_stack_00000004;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) == 0) {
-    pcVar2 = (char *)_System_LStrClr(in_stack_00000004);
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) == 0) {
+    pcVar2 = _System_LStrClr(in_stack_00000004);
   }
   else {
-    iVar1 = GetDMScriptRoot();
-    pcVar2 = (char *)FUN_007eb6a4(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x50) + 0x188),
+    puVar1 = GetDMScriptRoot();
+    pcVar2 = (char *)FUN_007eb6a4(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x188),
                                   in_stack_00000004);
   }
   return pcVar2;
@@ -4358,12 +4334,12 @@ char * __stdcall GetBlendToLightPattern(void)
 int __stdcall GetBlendToLightPatternInterval(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) != 0) {
-    iVar1 = GetDMScriptRoot();
-    return *(int *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x50) + 0x188) + 0x24);
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
+    puVar1 = GetDMScriptRoot();
+    return *(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x188) + 0x24);
   }
   return 0;
 }
@@ -4379,10 +4355,10 @@ bool __stdcall GetBoolValueByIndex(int index)
 
 {
   undefined1 uVar1;
-  int iVar2;
+  undefined *puVar2;
   
-  iVar2 = GetDMScriptRoot();
-  uVar1 = FUN_008643a8(*(undefined4 *)(iVar2 + 0x50),index);
+  puVar2 = GetDMScriptRoot();
+  uVar1 = FUN_008643a8(*(undefined4 *)(puVar2 + 0x50),index);
   return (bool)uVar1;
 }
 
@@ -4397,10 +4373,10 @@ bool __stdcall GetBoolValueByName(char *name)
 
 {
   undefined1 uVar1;
-  int iVar2;
+  undefined *puVar2;
   
-  iVar2 = GetDMScriptRoot();
-  uVar1 = FUN_0086414c(*(undefined4 *)(iVar2 + 0x50),name);
+  puVar2 = GetDMScriptRoot();
+  uVar1 = FUN_0086414c(*(undefined4 *)(puVar2 + 0x50),name);
   return (bool)uVar1;
 }
 
@@ -4414,14 +4390,12 @@ bool __stdcall GetBoolValueByName(char *name)
 char * __stdcall GetBuildVersion(void)
 
 {
-  int iVar1;
-  char *pcVar2;
-  undefined4 in_stack_00000004;
+  undefined *puVar1;
+  char **in_stack_00000004;
   
-  iVar1 = GetDMScriptRoot();
-  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x19c)
-                                  );
-  return pcVar2;
+  puVar1 = GetDMScriptRoot();
+  _System_LStrAsg(in_stack_00000004,*(char **)(*(int *)(puVar1 + 0x4c) + 0x19c));
+  return (char *)in_stack_00000004;
 }
 
 
@@ -4435,13 +4409,14 @@ char * __stdcall GetBuildVersion(void)
 void __stdcall GetCastlePlayerBounds(int plhandle,float *minx,float maxx,float miny,float maxy)
 
 {
-  bool bVar1;
-  undefined4 uVar2;
-  int iVar3;
+  undefined4 uVar1;
+  bool bVar2;
+  undefined *puVar3;
   int iVar4;
   int iVar5;
   int iVar6;
-  undefined1 uVar7;
+  int iVar7;
+  undefined1 uVar8;
   float10 in_ST0;
   float10 in_ST1;
   float10 in_ST2;
@@ -4450,40 +4425,40 @@ void __stdcall GetCastlePlayerBounds(int plhandle,float *minx,float maxx,float m
   float10 in_ST5;
   float10 in_ST6;
   float10 in_ST7;
-  undefined4 local_14;
-  undefined4 local_10;
-  undefined4 local_c;
+  int local_14;
+  float local_10;
+  int local_c;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706180(uVar2,plhandle);
-  bVar1 = false;
-  if (iVar3 != 0) {
+  puVar3 = GetDMScriptRoot();
+  iVar4 = FUN_00706180(puVar3,plhandle);
+  bVar2 = false;
+  if (iVar4 != 0) {
     *minx = 3.4e+38;
     *(undefined4 *)maxx = 0xff7fc99e;
     *(undefined4 *)miny = 0x7f7fc99e;
     *(undefined4 *)maxy = 0xff7fc99e;
-    iVar4 = GetDMScriptRoot();
-    local_14 = FUN_00425ddc(*(undefined4 *)(*(int *)(*(int *)(iVar4 + 0x4c) + 0x168) + 0x30));
+    puVar3 = GetDMScriptRoot();
+    local_14 = FUN_00425ddc(*(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x168) + 0x30));
     if (-1 < local_14 + -1) {
-      uVar7 = local_14 == 0;
+      uVar8 = local_14 == 0;
       local_c = 0;
       do {
-        iVar4 = GetDMScriptRoot();
-        iVar4 = FUN_0074a2b8(*(undefined4 *)(*(int *)(*(int *)(iVar4 + 0x4c) + 0x168) + 0x30),
+        puVar3 = GetDMScriptRoot();
+        iVar5 = FUN_0074a2b8(*(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x168) + 0x30),
                              local_c);
-        FUN_0040580c(*(undefined4 *)(iVar4 + 0x14),*(undefined4 *)(iVar3 + 0xc));
-        if ((bool)uVar7) {
-          iVar4 = GetDMScriptRoot();
-          iVar4 = FUN_0074a2b8(*(undefined4 *)(*(int *)(*(int *)(iVar4 + 0x4c) + 0x168) + 0x30),
+        FUN_0040580c(*(undefined4 *)(iVar5 + 0x14),*(undefined4 *)(iVar4 + 0xc));
+        if ((bool)uVar8) {
+          puVar3 = GetDMScriptRoot();
+          iVar5 = FUN_0074a2b8(*(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x168) + 0x30),
                                local_c);
-          uVar2 = *(undefined4 *)(iVar4 + 0x1c);
-          iVar4 = FUN_00425ddc(uVar2);
-          if (iVar4 < 1) {
+          uVar1 = *(undefined4 *)(iVar5 + 0x1c);
+          iVar5 = FUN_00425ddc(uVar1);
+          if (iVar5 < 1) {
             local_10 = 0.0;
           }
           else {
-            iVar4 = FUN_00749cec(uVar2,0);
-            FUN_0078e3f4(iVar3,*(undefined4 *)(iVar4 + 0x2c));
+            iVar5 = FUN_00749cec(uVar1,0);
+            FUN_0078e3f4(iVar4,*(undefined4 *)(iVar5 + 0x2c));
             FUN_004ca7dc();
             local_10 = (float)in_ST0;
             in_ST0 = in_ST1;
@@ -4494,56 +4469,56 @@ void __stdcall GetCastlePlayerBounds(int plhandle,float *minx,float maxx,float m
             in_ST5 = in_ST6;
             in_ST6 = in_ST7;
           }
-          iVar4 = FUN_00425ddc(uVar2);
-          if (-1 < iVar4 + -1) {
-            iVar6 = 0;
+          iVar5 = FUN_00425ddc(uVar1);
+          if (-1 < iVar5 + -1) {
+            iVar7 = 0;
             do {
-              iVar5 = FUN_00749cec(uVar2,iVar6);
-              if (*(float *)(iVar5 + 0x54) < *minx) {
-                iVar5 = FUN_00749cec(uVar2,iVar6);
-                *minx = *(float *)(iVar5 + 0x54);
+              iVar6 = FUN_00749cec(uVar1,iVar7);
+              if (*(float *)(iVar6 + 0x54) < *minx) {
+                iVar6 = FUN_00749cec(uVar1,iVar7);
+                *minx = *(float *)(iVar6 + 0x54);
               }
-              iVar5 = FUN_00749cec(uVar2,iVar6);
-              if (*(float *)maxx < *(float *)(iVar5 + 0x54)) {
-                iVar5 = FUN_00749cec(uVar2,iVar6);
-                *(undefined4 *)maxx = *(undefined4 *)(iVar5 + 0x54);
+              iVar6 = FUN_00749cec(uVar1,iVar7);
+              if (*(float *)maxx < *(float *)(iVar6 + 0x54)) {
+                iVar6 = FUN_00749cec(uVar1,iVar7);
+                *(undefined4 *)maxx = *(undefined4 *)(iVar6 + 0x54);
               }
-              iVar5 = FUN_00749cec(uVar2,iVar6);
-              if (*(float *)(iVar5 + 0x5c) < *(float *)miny) {
-                iVar5 = FUN_00749cec(uVar2,iVar6);
-                *(undefined4 *)miny = *(undefined4 *)(iVar5 + 0x5c);
+              iVar6 = FUN_00749cec(uVar1,iVar7);
+              if (*(float *)(iVar6 + 0x5c) < *(float *)miny) {
+                iVar6 = FUN_00749cec(uVar1,iVar7);
+                *(undefined4 *)miny = *(undefined4 *)(iVar6 + 0x5c);
               }
-              iVar5 = FUN_00749cec(uVar2,iVar6);
-              if (*(float *)maxy < *(float *)(iVar5 + 0x5c)) {
-                iVar5 = FUN_00749cec(uVar2,iVar6);
-                *(undefined4 *)maxy = *(undefined4 *)(iVar5 + 0x5c);
+              iVar6 = FUN_00749cec(uVar1,iVar7);
+              if (*(float *)maxy < *(float *)(iVar6 + 0x5c)) {
+                iVar6 = FUN_00749cec(uVar1,iVar7);
+                *(undefined4 *)maxy = *(undefined4 *)(iVar6 + 0x5c);
               }
-              iVar6 = iVar6 + 1;
-              iVar4 = iVar4 + -1;
-            } while (iVar4 != 0);
+              iVar7 = iVar7 + 1;
+              iVar5 = iVar5 + -1;
+            } while (iVar5 != 0);
           }
           *minx = *minx - local_10;
           *(float *)maxx = *(float *)maxx + local_10;
           *(float *)miny = *(float *)miny - local_10;
           *(float *)maxy = *(float *)maxy + local_10;
-          bVar1 = true;
+          bVar2 = true;
           in_ST7 = in_ST6;
         }
         local_c = local_c + 1;
         local_14 = local_14 + -1;
-        uVar7 = local_14 == 0;
-      } while (!(bool)uVar7);
+        uVar8 = local_14 == 0;
+      } while (!(bool)uVar8);
     }
   }
-  if (!bVar1) {
-    iVar3 = GetDMScriptRoot();
-    iVar3 = *(int *)(*(int *)(iVar3 + 0x4c) + 0x5c);
-    iVar4 = *(int *)(iVar3 + 8);
-    *minx = (float)-iVar4 / 2.0;
-    *(float *)maxx = (float)iVar4 / 2.0;
-    iVar3 = *(int *)(iVar3 + 0xc);
-    *(float *)miny = (float)-iVar3 / 2.0;
-    *(float *)maxy = (float)iVar3 / 2.0;
+  if (!bVar2) {
+    puVar3 = GetDMScriptRoot();
+    iVar4 = *(int *)(*(int *)(puVar3 + 0x4c) + 0x5c);
+    iVar5 = *(int *)(iVar4 + 8);
+    *minx = (float)-iVar5 / 2.0;
+    *(float *)maxx = (float)iVar5 / 2.0;
+    iVar4 = *(int *)(iVar4 + 0xc);
+    *(float *)miny = (float)-iVar4 / 2.0;
+    *(float *)maxy = (float)iVar4 / 2.0;
   }
   return;
 }
@@ -4561,7 +4536,7 @@ int __stdcall GetCastlePlayerOuterBarbakanHandle(int plhandle)
   bool bVar1;
   float10 fVar2;
   char cVar3;
-  undefined4 uVar4;
+  undefined *puVar4;
   int iVar5;
   int iVar6;
   uint uVar7;
@@ -4610,12 +4585,12 @@ int __stdcall GetCastlePlayerOuterBarbakanHandle(int plhandle)
   int local_c;
   int local_8;
   
-  uVar4 = GetDMScriptRoot();
-  local_c = FUN_00706180(uVar4,plhandle);
+  puVar4 = GetDMScriptRoot();
+  local_c = FUN_00706180(puVar4,plhandle);
   local_8 = 0;
   if (local_c != 0) {
-    iVar5 = GetDMScriptRoot();
-    iVar5 = *(int *)(*(int *)(iVar5 + 0x4c) + 0x5c);
+    puVar4 = GetDMScriptRoot();
+    iVar5 = *(int *)(*(int *)(puVar4 + 0x4c) + 0x5c);
     local_a8 = (float)-*(int *)(iVar5 + 8);
     local_ac = (float)-*(int *)(iVar5 + 0xc);
     FUN_004a2188(local_a4);
@@ -4626,19 +4601,19 @@ int __stdcall GetCastlePlayerOuterBarbakanHandle(int plhandle)
     fVar12 = in_ST6;
     FUN_004a2188(local_80);
     local_24 = -1.0;
-    iVar5 = GetDMScriptRoot();
-    local_2c = FUN_00425ddc(*(undefined4 *)(*(int *)(*(int *)(iVar5 + 0x4c) + 0x168) + 0x30));
+    puVar4 = GetDMScriptRoot();
+    local_2c = FUN_00425ddc(*(undefined4 *)(*(int *)(*(int *)(puVar4 + 0x4c) + 0x168) + 0x30));
     if (-1 < local_2c + -1) {
       uVar10 = local_2c == 0;
       local_10 = 0;
       do {
-        iVar5 = GetDMScriptRoot();
-        iVar5 = FUN_0074a2b8(*(undefined4 *)(*(int *)(*(int *)(iVar5 + 0x4c) + 0x168) + 0x30),
+        puVar4 = GetDMScriptRoot();
+        iVar5 = FUN_0074a2b8(*(undefined4 *)(*(int *)(*(int *)(puVar4 + 0x4c) + 0x168) + 0x30),
                              local_10);
         FUN_0040580c(*(undefined4 *)(iVar5 + 0x14),*(undefined4 *)(local_c + 0xc));
         if ((bool)uVar10) {
-          iVar5 = GetDMScriptRoot();
-          iVar5 = FUN_0074a2b8(*(undefined4 *)(*(int *)(*(int *)(iVar5 + 0x4c) + 0x168) + 0x30),
+          puVar4 = GetDMScriptRoot();
+          iVar5 = FUN_0074a2b8(*(undefined4 *)(*(int *)(*(int *)(puVar4 + 0x4c) + 0x168) + 0x30),
                                local_10);
           local_30 = *(undefined4 *)(iVar5 + 0x1c);
           iVar5 = FUN_00425ddc(local_30);
@@ -4651,8 +4626,8 @@ int __stdcall GetCastlePlayerOuterBarbakanHandle(int plhandle)
                 local_25 = '\0';
                 iVar5 = FUN_00749cec(local_30,local_14);
                 iVar6 = FUN_0078e3f4(local_c,*(undefined4 *)(iVar5 + 0x2c));
-                iVar5 = GetDMScriptRoot();
-                iVar5 = *(int *)(*(int *)(*(int *)(*(int *)(iVar5 + 0x4c) + 0x168) + 0x7c) + 0xc);
+                puVar4 = GetDMScriptRoot();
+                iVar5 = *(int *)(*(int *)(*(int *)(*(int *)(puVar4 + 0x4c) + 0x168) + 0x7c) + 0xc);
                 if (-1 < iVar5 + -1) {
                   iVar9 = 0;
                   fVar11 = in_ST3;
@@ -4661,9 +4636,9 @@ int __stdcall GetCastlePlayerOuterBarbakanHandle(int plhandle)
                   do {
                     in_ST5 = fVar12;
                     in_ST3 = fVar2;
-                    iVar5 = GetDMScriptRoot();
+                    puVar4 = GetDMScriptRoot();
                     iVar5 = FUN_0089df30(*(undefined4 *)
-                                          (*(int *)(*(int *)(iVar5 + 0x4c) + 0x168) + 0x7c),iVar9);
+                                          (*(int *)(*(int *)(puVar4 + 0x4c) + 0x168) + 0x7c),iVar9);
                     FUN_00890d28(*(undefined4 *)(iVar6 + 0x44),local_b8);
                     FUN_005103e0(iVar5 + 0x14,local_b8);
                     local_a8 = (float)in_ST0;
@@ -4711,9 +4686,9 @@ int __stdcall GetCastlePlayerOuterBarbakanHandle(int plhandle)
                         FUN_004a359c(local_44);
                         local_40 = 0;
                         FUN_004a328c(local_44);
-                        iVar5 = GetDMScriptRoot();
-                        iVar5 = *(int *)(*(int *)(iVar5 + 0x4c) + 0x5c);
-                        local_a8 = (float)(*(int *)(iVar5 + 8) + *(int *)(iVar5 + 0xc));
+                        puVar4 = GetDMScriptRoot();
+                        local_a8 = (float)(*(int *)(*(int *)(*(int *)(puVar4 + 0x4c) + 0x5c) + 8) +
+                                          *(int *)(*(int *)(*(int *)(puVar4 + 0x4c) + 0x5c) + 0xc));
                         fVar12 = in_ST6;
                         FUN_004a368c(local_44,local_b8);
                         FUN_004a2338(local_68,local_b8,local_74);
@@ -4803,17 +4778,18 @@ int __stdcall GetCirclesCountAroundCircle(float insideradius,float outsideradius
 int __stdcall GetClimaticZoneIndexByParams(int tile)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) == 0) {
-    iVar1 = -1;
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) == 0) {
+    iVar2 = -1;
   }
   else {
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_00731c38(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x1a8) + 0x4c),tile);
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_00731c38(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x1a8) + 0x4c),tile);
   }
-  return iVar1;
+  return iVar2;
 }
 
 
@@ -4826,10 +4802,10 @@ int __stdcall GetClimaticZoneIndexByParams(int tile)
 bool __stdcall GetClipCursor(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  return (bool)*(undefined1 *)(*(int *)(iVar1 + 0x4c) + 0x1d0);
+  puVar1 = GetDMScriptRoot();
+  return (bool)*(undefined1 *)(*(int *)(puVar1 + 0x4c) + 0x1d0);
 }
 
 
@@ -4866,13 +4842,14 @@ bool __stdcall GetDEPExcepted(void)
 bool __stdcall GetDOFEnable(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) != 0) {
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-    return (bool)*(undefined1 *)(iVar1 + 0x160);
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+    return (bool)*(undefined1 *)(iVar2 + 0x160);
   }
   return false;
 }
@@ -4927,47 +4904,48 @@ int __stdcall GetDay(void)
 void __stdcall GetDecalsInArea(int x,int y,float rad)
 
 {
-  char cVar1;
-  int iVar2;
+  bool bVar1;
+  undefined *puVar2;
   undefined4 uVar3;
   int iVar4;
   undefined4 extraout_ECX;
-  float fVar5;
+  int iVar5;
   float fVar6;
+  float fVar7;
   
-  iVar2 = GetDMScriptRoot();
-  if (*(int *)(iVar2 + 0x4c) == 0) {
-    iVar2 = GetDMScriptRoot();
-    (**(code **)(**(int **)(iVar2 + 0x54) + 0x48))();
+  puVar2 = GetDMScriptRoot();
+  if (*(int *)(puVar2 + 0x4c) == 0) {
+    puVar2 = GetDMScriptRoot();
+    (**(code **)(**(int **)(puVar2 + 0x54) + 0x48))();
   }
   else {
-    iVar2 = GetDMScriptRoot();
-    (**(code **)(**(int **)(iVar2 + 0x54) + 0x48))();
-    fVar6 = (float)x + 0.5;
-    fVar5 = (float)y + 0.5;
-    iVar2 = GetDMScriptRoot();
-    uVar3 = FUN_00710238(*(undefined4 *)(iVar2 + 0x4c));
-    iVar2 = GetDMScriptRoot();
-    FUN_008231c0(uVar3,*(undefined4 *)(iVar2 + 0x54),extraout_ECX,rad,fVar5,fVar6);
-    iVar2 = GetDMScriptRoot();
-    iVar2 = *(int *)(*(int *)(iVar2 + 0x54) + 0xc) + -1;
-    if (-1 < iVar2) {
+    puVar2 = GetDMScriptRoot();
+    (**(code **)(**(int **)(puVar2 + 0x54) + 0x48))();
+    fVar7 = (float)x + 0.5;
+    fVar6 = (float)y + 0.5;
+    puVar2 = GetDMScriptRoot();
+    uVar3 = FUN_00710238(*(undefined4 *)(puVar2 + 0x4c));
+    puVar2 = GetDMScriptRoot();
+    FUN_008231c0(uVar3,*(undefined4 *)(puVar2 + 0x54),extraout_ECX,rad,fVar6,fVar7);
+    puVar2 = GetDMScriptRoot();
+    iVar5 = *(int *)(*(int *)(puVar2 + 0x54) + 0xc) + -1;
+    if (-1 < iVar5) {
       do {
-        iVar4 = GetDMScriptRoot();
-        iVar4 = FUN_0089df30(*(undefined4 *)(iVar4 + 0x54),iVar2);
+        puVar2 = GetDMScriptRoot();
+        iVar4 = FUN_0089df30(*(undefined4 *)(puVar2 + 0x54),iVar5);
         if (iVar4 == 0) {
 LAB_006b1bbd:
-          iVar4 = GetDMScriptRoot();
-          FUN_0089de54(*(undefined4 *)(iVar4 + 0x54),iVar2);
+          puVar2 = GetDMScriptRoot();
+          FUN_0089de54(*(undefined4 *)(puVar2 + 0x54),iVar5);
         }
         else {
-          iVar4 = GetDMScriptRoot();
-          uVar3 = FUN_0089df30(*(undefined4 *)(iVar4 + 0x54),iVar2);
-          cVar1 = _System_IsClass(uVar3,&PTR_FUN_00809788);
-          if (cVar1 == '\0') goto LAB_006b1bbd;
+          puVar2 = GetDMScriptRoot();
+          puVar2 = (undefined *)FUN_0089df30(*(undefined4 *)(puVar2 + 0x54),iVar5);
+          bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00809788);
+          if (!bVar1) goto LAB_006b1bbd;
         }
-        iVar2 = iVar2 + -1;
-      } while (iVar2 != -1);
+        iVar5 = iVar5 + -1;
+      } while (iVar5 != -1);
     }
   }
   return;
@@ -5017,11 +4995,11 @@ int __stdcall GetDelimiterStringCount(char *value,int delimiter,int quotechar)
 bool __stdcall GetDetectClassInstance(int hnd)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007064cc(uVar1,hnd);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007064cc(puVar1,hnd);
   return iVar2 != 0;
 }
 
@@ -5035,16 +5013,16 @@ bool __stdcall GetDetectClassInstance(int hnd)
 char * __stdcall GetDetectClassName(int hnd)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   char *pcVar3;
   undefined4 in_stack_00000008;
   undefined1 local_104 [256];
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007064cc(uVar1,in_stack_00000008);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007064cc(puVar1,in_stack_00000008);
   if (iVar2 == 0) {
-    pcVar3 = (char *)_System_LStrClr(hnd);
+    pcVar3 = _System_LStrClr((char **)hnd);
   }
   else {
     FUN_004044c4(iVar2,local_104);
@@ -5063,17 +5041,14 @@ char * __stdcall GetDetectClassName(int hnd)
 char * __stdcall GetDisplayMode(void)
 
 {
-  int iVar1;
-  char *pcVar2;
-  undefined4 in_stack_00000004;
+  undefined *puVar1;
+  char **in_stack_00000004;
   
-  iVar1 = GetDMScriptRoot();
-  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,
-                                   *(undefined4 *)
-                                    (PTR_PTR_008fc354 +
-                                    (uint)*(byte *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x50) + 0x19c)
-                                    * 4));
-  return pcVar2;
+  puVar1 = GetDMScriptRoot();
+  _System_LStrAsg(in_stack_00000004,
+                  *(char **)(PTR_PTR_008fc354 +
+                            (uint)*(byte *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x19c) * 4));
+  return (char *)in_stack_00000004;
 }
 
 
@@ -5113,23 +5088,24 @@ bool __stdcall GetEffectsCanAdd(int objhnd,char *classname)
 int __stdcall GetFOWLOSData(float x,float z)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   undefined4 extraout_ECX;
   undefined4 extraout_ECX_00;
   undefined4 extraout_EDX;
   undefined4 extraout_EDX_00;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c),extraout_EDX,extraout_ECX,z,x);
-  iVar1 = FUN_00762324(*(undefined4 *)(*(int *)(iVar1 + 0x118) + 200),extraout_EDX_00,
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c),extraout_EDX,extraout_ECX,z,x);
+  iVar2 = FUN_00762324(*(undefined4 *)(*(int *)(iVar2 + 0x118) + 200),extraout_EDX_00,
                        extraout_ECX_00,z,x);
-  if (iVar1 == 0) {
-    iVar1 = 0;
+  if (iVar2 == 0) {
+    iVar2 = 0;
   }
   else {
-    iVar1 = *(int *)(iVar1 + 0x18);
+    iVar2 = *(int *)(iVar2 + 0x18);
   }
-  return iVar1;
+  return iVar2;
 }
 
 
@@ -5142,13 +5118,14 @@ int __stdcall GetFOWLOSData(float x,float z)
 bool __stdcall GetFXAAEnable(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) != 0) {
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-    return (bool)*(undefined1 *)(iVar1 + 0x162);
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+    return (bool)*(undefined1 *)(iVar2 + 0x162);
   }
   return false;
 }
@@ -5163,11 +5140,11 @@ bool __stdcall GetFXAAEnable(void)
 float __stdcall GetFloatValueByIndex(int index)
 
 {
-  int iVar1;
+  undefined *puVar1;
   float fVar2;
   
-  iVar1 = GetDMScriptRoot();
-  fVar2 = (float)FUN_00864238(*(undefined4 *)(iVar1 + 0x50),index);
+  puVar1 = GetDMScriptRoot();
+  fVar2 = (float)FUN_00864238(*(undefined4 *)(puVar1 + 0x50),index);
   return fVar2;
 }
 
@@ -5181,11 +5158,11 @@ float __stdcall GetFloatValueByIndex(int index)
 float __stdcall GetFloatValueByName(char *name)
 
 {
-  int iVar1;
+  undefined *puVar1;
   float fVar2;
   
-  iVar1 = GetDMScriptRoot();
-  fVar2 = (float)FUN_00863fdc(*(undefined4 *)(iVar1 + 0x50),name);
+  puVar1 = GetDMScriptRoot();
+  fVar2 = (float)FUN_00863fdc(*(undefined4 *)(puVar1 + 0x50),name);
   return fVar2;
 }
 
@@ -5199,11 +5176,12 @@ float __stdcall GetFloatValueByName(char *name)
 bool __stdcall GetFogEnable(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_0057c968(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x54));
-  return (bool)*(undefined1 *)(iVar1 + 0x111);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0057c968(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x54));
+  return (bool)*(undefined1 *)(iVar2 + 0x111);
 }
 
 
@@ -5216,18 +5194,19 @@ bool __stdcall GetFogEnable(void)
 int __stdcall GetFormatFontFamilyCount(char *fontname)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
-  iVar1 = FUN_005a4734(*(undefined4 *)(iVar1 + 0x26c),fontname);
-  if (iVar1 == 0) {
-    iVar1 = 0;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
+  iVar2 = FUN_005a4734(*(undefined4 *)(puVar1 + 0x26c),fontname);
+  if (iVar2 == 0) {
+    iVar2 = 0;
   }
   else {
-    iVar1 = FUN_0053c20c(*(undefined4 *)(*(int *)(iVar1 + 0xc) + 0x4c));
+    iVar2 = FUN_0053c20c(*(undefined4 *)(*(int *)(iVar2 + 0xc) + 0x4c));
   }
-  return iVar1;
+  return iVar2;
 }
 
 
@@ -5241,18 +5220,19 @@ int __stdcall GetFormatFontFamilyCount(char *fontname)
 int __stdcall GetFormatFontFamilyIndexByStyle(char *fontname,char *style)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
-  iVar1 = FUN_005a4734(*(undefined4 *)(iVar1 + 0x26c),fontname);
-  if (iVar1 == 0) {
-    iVar1 = -1;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
+  iVar2 = FUN_005a4734(*(undefined4 *)(puVar1 + 0x26c),fontname);
+  if (iVar2 == 0) {
+    iVar2 = -1;
   }
   else {
-    iVar1 = FUN_0053d0f0(*(undefined4 *)(iVar1 + 0xc),style);
+    iVar2 = FUN_0053d0f0(*(undefined4 *)(iVar2 + 0xc),style);
   }
-  return iVar1;
+  return iVar2;
 }
 
 
@@ -5266,20 +5246,21 @@ int __stdcall GetFormatFontFamilyIndexByStyle(char *fontname,char *style)
 char * __stdcall GetFormatFontFamilyNameByIndex(char *fontname,int idx)
 
 {
-  int iVar1;
-  char *pcVar2;
+  undefined *puVar1;
+  int iVar2;
+  char *pcVar3;
   undefined4 in_stack_0000000c;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
-  iVar1 = FUN_005a4734(*(undefined4 *)(iVar1 + 0x26c),idx);
-  if (iVar1 == 0) {
-    pcVar2 = (char *)_System_LStrClr(fontname);
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
+  iVar2 = FUN_005a4734(*(undefined4 *)(puVar1 + 0x26c),idx);
+  if (iVar2 == 0) {
+    pcVar3 = _System_LStrClr((char **)fontname);
   }
   else {
-    pcVar2 = (char *)FUN_0053cff8(*(undefined4 *)(iVar1 + 0xc),in_stack_0000000c,fontname);
+    pcVar3 = (char *)FUN_0053cff8(*(undefined4 *)(iVar2 + 0xc),in_stack_0000000c,fontname);
   }
-  return pcVar2;
+  return pcVar3;
 }
 
 
@@ -5293,20 +5274,21 @@ char * __stdcall GetFormatFontFamilyNameByIndex(char *fontname,int idx)
 char * __stdcall GetFormatFontFamilyNameByStyle(char *fontname,char *style)
 
 {
-  int iVar1;
-  char *pcVar2;
+  undefined *puVar1;
+  int iVar2;
+  char *pcVar3;
   undefined4 in_stack_0000000c;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
-  iVar1 = FUN_005a4734(*(undefined4 *)(iVar1 + 0x26c),style);
-  if (iVar1 == 0) {
-    pcVar2 = (char *)_System_LStrClr(fontname);
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
+  iVar2 = FUN_005a4734(*(undefined4 *)(puVar1 + 0x26c),style);
+  if (iVar2 == 0) {
+    pcVar3 = _System_LStrClr((char **)fontname);
   }
   else {
-    pcVar2 = (char *)FUN_0053d13c(*(undefined4 *)(iVar1 + 0xc),in_stack_0000000c,fontname);
+    pcVar3 = (char *)FUN_0053d13c(*(undefined4 *)(iVar2 + 0xc),in_stack_0000000c,fontname);
   }
-  return pcVar2;
+  return pcVar3;
 }
 
 
@@ -5320,20 +5302,21 @@ char * __stdcall GetFormatFontFamilyNameByStyle(char *fontname,char *style)
 char * __stdcall GetFormatFontFamilyStyleByIndex(char *fontname,int idx)
 
 {
-  int iVar1;
-  char *pcVar2;
+  undefined *puVar1;
+  int iVar2;
+  char *pcVar3;
   undefined4 in_stack_0000000c;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
-  iVar1 = FUN_005a4734(*(undefined4 *)(iVar1 + 0x26c),idx);
-  if (iVar1 == 0) {
-    pcVar2 = (char *)_System_LStrClr(fontname);
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
+  iVar2 = FUN_005a4734(*(undefined4 *)(puVar1 + 0x26c),idx);
+  if (iVar2 == 0) {
+    pcVar3 = _System_LStrClr((char **)fontname);
   }
   else {
-    pcVar2 = (char *)FUN_0053d040(*(undefined4 *)(iVar1 + 0xc),in_stack_0000000c,fontname);
+    pcVar3 = (char *)FUN_0053d040(*(undefined4 *)(iVar2 + 0xc),in_stack_0000000c,fontname);
   }
-  return pcVar2;
+  return pcVar3;
 }
 
 
@@ -5346,10 +5329,10 @@ char * __stdcall GetFormatFontFamilyStyleByIndex(char *fontname,int idx)
 int __stdcall GetFormatMap(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  return *(int *)(*(int *)(iVar1 + 0x4c) + 0x1bc);
+  puVar1 = GetDMScriptRoot();
+  return *(int *)(*(int *)(puVar1 + 0x4c) + 0x1bc);
 }
 
 
@@ -5363,26 +5346,26 @@ int __stdcall GetFormatMap(void)
 int __stdcall GetFriendPlayerHandleByIndex(int playerhandle,int index)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  undefined4 uVar1;
+  undefined *puVar2;
   int iVar3;
-  undefined4 uVar4;
+  int iVar4;
   int iVar5;
   
   iVar5 = 0;
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  if (iVar1 != 0) {
-    uVar2 = GetDMScriptRoot();
-    iVar1 = FUN_00706180(uVar2,playerhandle);
-    if ((iVar1 != 0) && (-1 < index)) {
-      iVar3 = FUN_0078eb70(iVar1);
-      if (index < iVar3) {
-        iVar1 = FUN_0078e380(iVar1,index);
-        uVar2 = *(undefined4 *)(iVar1 + 0xc);
-        GetDMScriptRoot();
-        uVar4 = GetPlayersCollection();
-        iVar5 = FUN_0078f90c(uVar4,uVar2);
+  puVar2 = GetDMScriptRoot();
+  puVar2 = GetPlayersCollection(puVar2);
+  if (puVar2 != (undefined *)0x0) {
+    puVar2 = GetDMScriptRoot();
+    iVar3 = FUN_00706180(puVar2,playerhandle);
+    if ((iVar3 != 0) && (-1 < index)) {
+      iVar4 = FUN_0078eb70(iVar3);
+      if (index < iVar4) {
+        iVar5 = FUN_0078e380(iVar3,index);
+        uVar1 = *(undefined4 *)(iVar5 + 0xc);
+        puVar2 = GetDMScriptRoot();
+        puVar2 = GetPlayersCollection(puVar2);
+        iVar5 = FUN_0078f90c(puVar2,uVar1);
       }
     }
   }
@@ -5400,32 +5383,32 @@ int __stdcall GetFriendPlayerHandleByIndex(int playerhandle,int index)
 int __stdcall GetGRHandleByIndex(char *playername,int groupindex)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
+  int iVar2;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  if (iVar1 == 0) {
-    iVar1 = 0;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  if (puVar1 == (undefined *)0x0) {
+    iVar2 = 0;
   }
   else {
-    GetDMScriptRoot();
-    uVar2 = GetPlayersCollection();
-    iVar1 = FUN_0078f90c(uVar2,playername);
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetPlayersCollection(puVar1);
+    iVar2 = FUN_0078f90c(puVar1,playername);
   }
-  if (iVar1 == 0) {
-    iVar1 = 0;
-  }
-  else {
-    iVar1 = FUN_007c00f0(*(undefined4 *)(iVar1 + 0x30),groupindex);
-  }
-  if (iVar1 == 0) {
-    iVar1 = 0;
+  if (iVar2 == 0) {
+    iVar2 = 0;
   }
   else {
-    iVar1 = FUN_007b03c0();
+    iVar2 = FUN_007c00f0(*(undefined4 *)(iVar2 + 0x30),groupindex);
   }
-  return iVar1;
+  if (iVar2 == 0) {
+    iVar2 = 0;
+  }
+  else {
+    iVar2 = FUN_007b03c0();
+  }
+  return iVar2;
 }
 
 
@@ -5439,31 +5422,31 @@ int __stdcall GetGRHandleByIndex(char *playername,int groupindex)
 int __stdcall GetGRHandleByPlayerHandleByIndex(int playerhandle,int groupindex)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
+  int iVar2;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  if (iVar1 == 0) {
-    iVar1 = 0;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  if (puVar1 == (undefined *)0x0) {
+    iVar2 = 0;
   }
   else {
-    uVar2 = GetDMScriptRoot();
-    iVar1 = FUN_00706180(uVar2,playerhandle);
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_00706180(puVar1,playerhandle);
   }
-  if (iVar1 == 0) {
-    iVar1 = 0;
-  }
-  else {
-    iVar1 = FUN_007c00f0(*(undefined4 *)(iVar1 + 0x30),groupindex);
-  }
-  if (iVar1 == 0) {
-    iVar1 = 0;
+  if (iVar2 == 0) {
+    iVar2 = 0;
   }
   else {
-    iVar1 = FUN_007b03c0();
+    iVar2 = FUN_007c00f0(*(undefined4 *)(iVar2 + 0x30),groupindex);
   }
-  return iVar1;
+  if (iVar2 == 0) {
+    iVar2 = 0;
+  }
+  else {
+    iVar2 = FUN_007b03c0();
+  }
+  return iVar2;
 }
 
 
@@ -5476,11 +5459,12 @@ int __stdcall GetGRHandleByPlayerHandleByIndex(int playerhandle,int groupindex)
 bool __stdcall GetGUPProgressBarFullScreen(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  return (bool)*(undefined1 *)(*(int *)(iVar1 + 0x13c) + 0x28c);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  return (bool)*(undefined1 *)(*(int *)(iVar2 + 0x13c) + 0x28c);
 }
 
 
@@ -5494,13 +5478,13 @@ bool __stdcall GetGUPProgressBarFullScreen(void)
 void __stdcall GetGlobalMapGeneratorRandomKey(int *randkey0,int *randkey1)
 
 {
-  int iVar1;
+  undefined *puVar1;
   int _unused_ecx;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = *(int *)(*(int *)(iVar1 + 0x4c) + 0x1b0);
-  _System_UnpackInt64(randkey0,randkey1,_unused_ecx,*(int *)(iVar1 + 0x108),*(int *)(iVar1 + 0x10c))
-  ;
+  puVar1 = GetDMScriptRoot();
+  _System_UnpackInt64(randkey0,randkey1,_unused_ecx,
+                      *(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x1b0) + 0x108),
+                      *(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x1b0) + 0x10c));
   return;
 }
 
@@ -5514,10 +5498,10 @@ void __stdcall GetGlobalMapGeneratorRandomKey(int *randkey0,int *randkey1)
 int __stdcall GetGroupsListCount(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  return *(int *)(*(int *)(iVar1 + 0x60) + 0xc);
+  puVar1 = GetDMScriptRoot();
+  return *(int *)(*(int *)(puVar1 + 0x60) + 0xc);
 }
 
 
@@ -5530,14 +5514,15 @@ int __stdcall GetGroupsListCount(void)
 int __stdcall GetGroupsListGroupHandleByIndex(int aindex)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  if ((-1 < aindex) && (iVar1 = GetDMScriptRoot(), aindex < *(int *)(*(int *)(iVar1 + 0x60) + 0xc)))
-  {
-    iVar1 = GetDMScriptRoot();
-    FUN_0089df30(*(undefined4 *)(iVar1 + 0x60),aindex);
-    iVar1 = FUN_007b03c0();
-    return iVar1;
+  if ((-1 < aindex) &&
+     (puVar1 = GetDMScriptRoot(), aindex < *(int *)(*(int *)(puVar1 + 0x60) + 0xc))) {
+    puVar1 = GetDMScriptRoot();
+    FUN_0089df30(*(undefined4 *)(puVar1 + 0x60),aindex);
+    iVar2 = FUN_007b03c0();
+    return iVar2;
   }
   return 0;
 }
@@ -5552,23 +5537,23 @@ int __stdcall GetGroupsListGroupHandleByIndex(int aindex)
 void __stdcall GetGroupsListInArea(float x,float y,float width,float height)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 uVar2;
   float fVar3;
   float fVar4;
   float fVar5;
   float fVar6;
   
-  iVar1 = GetDMScriptRoot();
-  (**(code **)(**(int **)(iVar1 + 0x60) + 0x48))();
+  puVar1 = GetDMScriptRoot();
+  (**(code **)(**(int **)(puVar1 + 0x60) + 0x48))();
   fVar6 = x - width / 2.0;
   fVar5 = y - height / 2.0;
   fVar4 = width / 2.0 + x;
   fVar3 = height / 2.0 + y;
-  iVar1 = GetDMScriptRoot();
-  uVar2 = FUN_00710238(*(undefined4 *)(iVar1 + 0x4c));
-  iVar1 = GetDMScriptRoot();
-  FUN_00823ca4(uVar2,*(undefined4 *)(iVar1 + 0x60),0,fVar3,fVar4,fVar5,fVar6);
+  puVar1 = GetDMScriptRoot();
+  uVar2 = FUN_00710238(*(undefined4 *)(puVar1 + 0x4c));
+  puVar1 = GetDMScriptRoot();
+  FUN_00823ca4(uVar2,*(undefined4 *)(puVar1 + 0x60),0,fVar3,fVar4,fVar5,fVar6);
   return;
 }
 
@@ -5582,26 +5567,27 @@ void __stdcall GetGroupsListInArea(float x,float y,float width,float height)
 int __stdcall GetHandleEditManagerPickedObjects(int index)
 
 {
-  char cVar1;
-  int iVar2;
-  undefined4 uVar3;
+  bool bVar1;
+  undefined *puVar2;
+  int iVar3;
   
-  iVar2 = GetDMScriptRoot();
-  iVar2 = FUN_0075df14(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 100) + 0x164),index);
-  if (iVar2 != 0) {
-    iVar2 = GetDMScriptRoot();
-    uVar3 = FUN_0075df14(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 100) + 0x164),index);
-    cVar1 = _System_IsClass(uVar3,&PTR_FUN_007af634);
-    if (cVar1 != '\0') {
-      iVar2 = GetDMScriptRoot();
-      FUN_0075df14(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 100) + 0x164),index);
-      iVar2 = FUN_007b03c0();
-      return iVar2;
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0075df14(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 100) + 0x164),index);
+  if (iVar3 != 0) {
+    puVar2 = GetDMScriptRoot();
+    puVar2 = (undefined *)
+             FUN_0075df14(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 100) + 0x164),index);
+    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_007af634);
+    if (bVar1) {
+      puVar2 = GetDMScriptRoot();
+      FUN_0075df14(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 100) + 0x164),index);
+      iVar3 = FUN_007b03c0();
+      return iVar3;
     }
   }
-  iVar2 = GetDMScriptRoot();
-  iVar2 = FUN_0075df14(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 100) + 0x164),index);
-  return iVar2;
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0075df14(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 100) + 0x164),index);
+  return iVar3;
 }
 
 
@@ -5614,26 +5600,27 @@ int __stdcall GetHandleEditManagerPickedObjects(int index)
 int __stdcall GetHandleGameManagerPickedObjects(int index)
 
 {
-  char cVar1;
-  int iVar2;
-  undefined4 uVar3;
+  bool bVar1;
+  undefined *puVar2;
+  int iVar3;
   
-  iVar2 = GetDMScriptRoot();
-  iVar2 = FUN_0075df14(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x68) + 0xf0),index);
-  if (iVar2 != 0) {
-    iVar2 = GetDMScriptRoot();
-    uVar3 = FUN_0075df14(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x68) + 0xf0),index);
-    cVar1 = _System_IsClass(uVar3,&PTR_FUN_007af634);
-    if (cVar1 != '\0') {
-      iVar2 = GetDMScriptRoot();
-      FUN_0075df14(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x68) + 0xf0),index);
-      iVar2 = FUN_007b03c0();
-      return iVar2;
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0075df14(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x68) + 0xf0),index);
+  if (iVar3 != 0) {
+    puVar2 = GetDMScriptRoot();
+    puVar2 = (undefined *)
+             FUN_0075df14(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x68) + 0xf0),index);
+    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_007af634);
+    if (bVar1) {
+      puVar2 = GetDMScriptRoot();
+      FUN_0075df14(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x68) + 0xf0),index);
+      iVar3 = FUN_007b03c0();
+      return iVar3;
     }
   }
-  iVar2 = GetDMScriptRoot();
-  iVar2 = FUN_0075df14(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x68) + 0xf0),index);
-  return iVar2;
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0075df14(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x68) + 0xf0),index);
+  return iVar3;
 }
 
 
@@ -5718,13 +5705,14 @@ float __stdcall GetHeightData(int x,int y)
 {
   uint uVar1;
   char cVar2;
-  float fVar3;
+  undefined *puVar3;
   int iVar4;
   int iVar5;
   int iVar6;
+  float fVar7;
   
-  fVar3 = (float)GetDMScriptRoot();
-  if (*(int *)((int)fVar3 + 0x4c) != 0) {
+  puVar3 = GetDMScriptRoot();
+  if (*(int *)(puVar3 + 0x4c) != 0) {
     GetDMScriptRoot();
     GetDMScriptRoot();
     cVar2 = FUN_004a6b30();
@@ -5733,27 +5721,27 @@ float __stdcall GetHeightData(int x,int y)
       GetDMScriptRoot();
       cVar2 = FUN_004a6b30();
       if (cVar2 != '\0') {
-        iVar4 = GetDMScriptRoot();
-        uVar1 = *(uint *)(*(int *)(*(int *)(iVar4 + 0x4c) + 0x5c) + 8);
+        puVar3 = GetDMScriptRoot();
+        uVar1 = *(uint *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x5c) + 8);
         iVar4 = (int)uVar1 >> 1;
         if (iVar4 < 0) {
           iVar4 = iVar4 + (uint)((uVar1 & 1) != 0);
         }
-        iVar5 = GetDMScriptRoot();
-        uVar1 = *(uint *)(*(int *)(*(int *)(iVar5 + 0x4c) + 0x5c) + 0xc);
+        puVar3 = GetDMScriptRoot();
+        uVar1 = *(uint *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x5c) + 0xc);
         iVar5 = (int)uVar1 >> 1;
         if (iVar5 < 0) {
           iVar5 = iVar5 + (uint)((uVar1 & 1) != 0);
         }
-        iVar6 = GetDMScriptRoot();
-        iVar6 = FUN_007101f8(*(undefined4 *)(iVar6 + 0x4c));
-        fVar3 = (float)FUN_0082edcc(*(undefined4 *)(iVar6 + 200),x + iVar4,iVar5 - y);
-        return fVar3;
+        puVar3 = GetDMScriptRoot();
+        iVar6 = FUN_007101f8(*(undefined4 *)(puVar3 + 0x4c));
+        fVar7 = (float)FUN_0082edcc(*(undefined4 *)(iVar6 + 200),x + iVar4,iVar5 - y);
+        return fVar7;
       }
     }
-    fVar3 = 0.0;
+    puVar3 = (undefined *)0x0;
   }
-  return fVar3;
+  return (float)puVar3;
 }
 
 
@@ -5769,30 +5757,31 @@ GetHighlightRenderSettings
           (float *size,float dirx,float diry,float dirz,int *texs,bool *scaling,bool visible)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   undefined3 in_stack_0000001d;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *size = *(float *)(*(int *)(iVar1 + 0xec) + 0xa0);
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *(undefined4 *)dirx = *(undefined4 *)(*(int *)(iVar1 + 0xec) + 0xa4);
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *(undefined4 *)diry = *(undefined4 *)(*(int *)(iVar1 + 0xec) + 0xa8);
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *(undefined4 *)dirz = *(undefined4 *)(*(int *)(iVar1 + 0xec) + 0xac);
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *texs = *(int *)(*(int *)(iVar1 + 0xec) + 0xb4);
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *scaling = *(bool *)(*(int *)(iVar1 + 0xec) + 0xb0);
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *_visible = *(undefined1 *)(*(int *)(iVar1 + 0xec) + 100);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *size = *(float *)(*(int *)(iVar2 + 0xec) + 0xa0);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *(undefined4 *)dirx = *(undefined4 *)(*(int *)(iVar2 + 0xec) + 0xa4);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *(undefined4 *)diry = *(undefined4 *)(*(int *)(iVar2 + 0xec) + 0xa8);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *(undefined4 *)dirz = *(undefined4 *)(*(int *)(iVar2 + 0xec) + 0xac);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *texs = *(int *)(*(int *)(iVar2 + 0xec) + 0xb4);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *scaling = *(bool *)(*(int *)(iVar2 + 0xec) + 0xb0);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *_visible = *(undefined1 *)(*(int *)(iVar2 + 0xec) + 100);
   return;
 }
 
@@ -5830,11 +5819,12 @@ int __stdcall GetHour(void)
 int __stdcall GetIndexByName(char *name)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00865338(*(undefined4 *)(*(int *)(iVar1 + 0x50) + 0x18),name);
-  return iVar1;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00865338(*(undefined4 *)(*(int *)(puVar1 + 0x50) + 0x18),name);
+  return iVar2;
 }
 
 
@@ -5848,19 +5838,20 @@ int __stdcall GetIndexByName(char *name)
 int __stdcall GetIndexOfObjectByBaseName(char *racename,char *basename)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 uVar2;
+  int iVar3;
   
-  iVar1 = GetDMScriptRoot();
-  uVar2 = FUN_00710068(*(undefined4 *)(iVar1 + 0x4c));
-  iVar1 = FUN_00572df0(uVar2,racename);
-  if (iVar1 == 0) {
-    iVar1 = -1;
+  puVar1 = GetDMScriptRoot();
+  uVar2 = FUN_00710068(*(undefined4 *)(puVar1 + 0x4c));
+  iVar3 = FUN_00572df0(uVar2,racename);
+  if (iVar3 == 0) {
+    iVar3 = -1;
   }
   else {
-    iVar1 = FUN_00573f18(*(undefined4 *)(iVar1 + 0x34),basename);
+    iVar3 = FUN_00573f18(*(undefined4 *)(iVar3 + 0x34),basename);
   }
-  return iVar1;
+  return iVar3;
 }
 
 
@@ -5873,11 +5864,12 @@ int __stdcall GetIndexOfObjectByBaseName(char *racename,char *basename)
 int __stdcall GetIntValueByIndex(int index)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_008642f8(*(undefined4 *)(iVar1 + 0x50),index);
-  return iVar1;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_008642f8(*(undefined4 *)(puVar1 + 0x50),index);
+  return iVar2;
 }
 
 
@@ -5890,11 +5882,12 @@ int __stdcall GetIntValueByIndex(int index)
 int __stdcall GetIntValueByName(char *name)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_0086409c(*(undefined4 *)(iVar1 + 0x50),name);
-  return iVar1;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0086409c(*(undefined4 *)(puVar1 + 0x50),name);
+  return iVar2;
 }
 
 
@@ -5907,12 +5900,12 @@ int __stdcall GetIntValueByName(char *name)
 float __stdcall GetInvertAngleViaDirectionByHandle(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   float fVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     fVar3 = 0.0;
   }
@@ -5934,21 +5927,22 @@ bool __stdcall GetIsFriendPlayers(char *playername1,char *playername2)
 
 {
   undefined1 uVar1;
-  int iVar2;
-  undefined4 uVar3;
+  undefined *puVar2;
+  int iVar3;
+  undefined4 uVar4;
   
   uVar1 = 0;
-  GetDMScriptRoot();
-  iVar2 = GetPlayersCollection();
-  if (iVar2 != 0) {
-    GetDMScriptRoot();
-    uVar3 = GetPlayersCollection();
-    iVar2 = FUN_0078f90c(uVar3,playername1);
-    GetDMScriptRoot();
-    uVar3 = GetPlayersCollection();
-    uVar3 = FUN_0078f90c(uVar3,playername2);
-    if (iVar2 != 0) {
-      uVar1 = FUN_0078eb78(iVar2,uVar3);
+  puVar2 = GetDMScriptRoot();
+  puVar2 = GetPlayersCollection(puVar2);
+  if (puVar2 != (undefined *)0x0) {
+    puVar2 = GetDMScriptRoot();
+    puVar2 = GetPlayersCollection(puVar2);
+    iVar3 = FUN_0078f90c(puVar2,playername1);
+    puVar2 = GetDMScriptRoot();
+    puVar2 = GetPlayersCollection(puVar2);
+    uVar4 = FUN_0078f90c(puVar2,playername2);
+    if (iVar3 != 0) {
+      uVar1 = FUN_0078eb78(iVar3,uVar4);
     }
   }
   return (bool)uVar1;
@@ -5966,19 +5960,20 @@ bool __stdcall GetIsFriendPlayersByHandle(int playerhandle1,int playerhandle2)
 
 {
   undefined1 uVar1;
-  int iVar2;
-  undefined4 uVar3;
+  undefined *puVar2;
+  int iVar3;
+  undefined4 uVar4;
   
   uVar1 = 0;
-  GetDMScriptRoot();
-  iVar2 = GetPlayersCollection();
-  if (iVar2 != 0) {
-    uVar3 = GetDMScriptRoot();
-    iVar2 = FUN_00706180(uVar3,playerhandle1);
-    uVar3 = GetDMScriptRoot();
-    uVar3 = FUN_00706180(uVar3,playerhandle2);
-    if (iVar2 != 0) {
-      uVar1 = FUN_0078eb78(iVar2,uVar3);
+  puVar2 = GetDMScriptRoot();
+  puVar2 = GetPlayersCollection(puVar2);
+  if (puVar2 != (undefined *)0x0) {
+    puVar2 = GetDMScriptRoot();
+    iVar3 = FUN_00706180(puVar2,playerhandle1);
+    puVar2 = GetDMScriptRoot();
+    uVar4 = FUN_00706180(puVar2,playerhandle2);
+    if (iVar3 != 0) {
+      uVar1 = FUN_0078eb78(iVar3,uVar4);
     }
   }
   return (bool)uVar1;
@@ -6028,11 +6023,10 @@ char * __stdcall GetKeyNameByCode(int code)
 char * __stdcall GetLastCreateSnapShotFileName(void)
 
 {
-  char *pcVar1;
-  undefined4 in_stack_00000004;
+  char **in_stack_00000004;
   
-  pcVar1 = (char *)_System_LStrAsg(in_stack_00000004,DAT_008fa3b0);
-  return pcVar1;
+  _System_LStrAsg(in_stack_00000004,DAT_008fa3b0);
+  return (char *)in_stack_00000004;
 }
 
 
@@ -6061,14 +6055,15 @@ int __stdcall GetLastOSError(void)
 int __stdcall GetLayerTrackNodesCount(int layer)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 uVar2;
+  int iVar3;
   
-  iVar1 = GetDMScriptRoot();
-  uVar2 = FUN_007e5fa8(*(undefined4 *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 4) + 0x5c)
-                      );
-  iVar1 = FUN_007e5ce4(uVar2,layer);
-  return iVar1;
+  puVar1 = GetDMScriptRoot();
+  uVar2 = FUN_007e5fa8(*(undefined4 *)
+                        (*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x5c));
+  iVar3 = FUN_007e5ce4(uVar2,layer);
+  return iVar3;
 }
 
 
@@ -6108,18 +6103,19 @@ char * __stdcall GetLensFlareFileName(void)
 
 {
   int iVar1;
-  char *pcVar2;
-  undefined4 in_stack_00000004;
+  char **ppcVar2;
+  char **in_stack_00000004;
   
   GetDMScriptRoot();
   iVar1 = GetVisualEffectManager();
-  pcVar2 = (char *)0x0;
+  ppcVar2 = (char **)0x0;
   if (iVar1 != 0) {
     GetDMScriptRoot();
     iVar1 = GetVisualEffectManager();
-    pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(iVar1 + 0xf4));
+    _System_LStrAsg(in_stack_00000004,*(char **)(iVar1 + 0xf4));
+    ppcVar2 = in_stack_00000004;
   }
-  return pcVar2;
+  return (char *)ppcVar2;
 }
 
 
@@ -6158,24 +6154,25 @@ float __stdcall GetLensFlareZOffset(void)
 char * __stdcall GetLightPatternID(int index)
 
 {
-  int iVar1;
-  char *pcVar2;
+  undefined *puVar1;
+  int iVar2;
+  char *pcVar3;
   int in_stack_00000008;
   
-  iVar1 = GetDMScriptRoot();
-  if ((*(int *)(iVar1 + 0x4c) != 0) && (-1 < in_stack_00000008)) {
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_00425ddc(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x50) + 0x188));
-    if (in_stack_00000008 < iVar1) {
-      iVar1 = GetDMScriptRoot();
-      iVar1 = FUN_007e9e34(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x50) + 0x188),
+  puVar1 = GetDMScriptRoot();
+  if ((*(int *)(puVar1 + 0x4c) != 0) && (-1 < in_stack_00000008)) {
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_00425ddc(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x188));
+    if (in_stack_00000008 < iVar2) {
+      puVar1 = GetDMScriptRoot();
+      iVar2 = FUN_007e9e34(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x188),
                            in_stack_00000008);
-      pcVar2 = (char *)_System_LStrAsg(index,*(undefined4 *)(iVar1 + 0xc));
-      return pcVar2;
+      _System_LStrAsg((char **)index,*(char **)(iVar2 + 0xc));
+      return (char *)index;
     }
   }
-  pcVar2 = (char *)_System_LStrClr(index);
-  return pcVar2;
+  pcVar3 = _System_LStrClr((char **)index);
+  return pcVar3;
 }
 
 
@@ -6188,13 +6185,14 @@ char * __stdcall GetLightPatternID(int index)
 int __stdcall GetLightPatternsCount(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) != 0) {
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_00425ddc(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x50) + 0x188));
-    return iVar1;
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_00425ddc(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x188));
+    return iVar2;
   }
   return 0;
 }
@@ -6236,33 +6234,35 @@ void __stdcall GetMem(undefined **p,int size)
 char * __stdcall GetMeshNameOfObjectByIndex(char *racename,int index,int indexmesh)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 uVar2;
-  char *pcVar3;
-  int iVar4;
+  int iVar3;
+  char *pcVar4;
+  int iVar5;
   undefined4 in_stack_00000010;
   
-  iVar1 = GetDMScriptRoot();
-  uVar2 = FUN_00710068(*(undefined4 *)(iVar1 + 0x4c));
-  iVar1 = FUN_00572df0(uVar2,index);
-  if (iVar1 == 0) {
-    iVar1 = 0;
+  puVar1 = GetDMScriptRoot();
+  uVar2 = FUN_00710068(*(undefined4 *)(puVar1 + 0x4c));
+  iVar3 = FUN_00572df0(uVar2,index);
+  if (iVar3 == 0) {
+    iVar3 = 0;
   }
   else {
-    iVar1 = FUN_00572adc(iVar1,indexmesh);
+    iVar3 = FUN_00572adc(iVar3,indexmesh);
   }
-  pcVar3 = (char *)_System_LStrClr(racename);
-  if (iVar1 != 0) {
-    uVar2 = FUN_00573a00(iVar1);
-    iVar4 = FUN_005658f4(uVar2,in_stack_00000010);
-    pcVar3 = (char *)0x0;
-    if (iVar4 != 0) {
-      uVar2 = FUN_00573a00(iVar1);
-      iVar1 = FUN_005658f4(uVar2,in_stack_00000010);
-      pcVar3 = (char *)_System_LStrAsg(racename,*(undefined4 *)(iVar1 + 8));
+  pcVar4 = _System_LStrClr((char **)racename);
+  if (iVar3 != 0) {
+    uVar2 = FUN_00573a00(iVar3);
+    iVar5 = FUN_005658f4(uVar2,in_stack_00000010);
+    pcVar4 = (char *)0x0;
+    if (iVar5 != 0) {
+      uVar2 = FUN_00573a00(iVar3);
+      iVar3 = FUN_005658f4(uVar2,in_stack_00000010);
+      _System_LStrAsg((char **)racename,*(char **)(iVar3 + 8));
+      pcVar4 = racename;
     }
   }
-  return pcVar3;
+  return pcVar4;
 }
 
 
@@ -6277,25 +6277,26 @@ bool __stdcall GetMeshUseableOfObjectByIndex(char *racename,int index,int indexm
 
 {
   undefined1 uVar1;
-  int iVar2;
+  undefined *puVar2;
   undefined4 uVar3;
   int iVar4;
+  int iVar5;
   
-  iVar2 = GetDMScriptRoot();
-  uVar3 = FUN_00710068(*(undefined4 *)(iVar2 + 0x4c));
-  iVar2 = FUN_00572df0(uVar3,racename);
-  if (iVar2 == 0) {
-    iVar2 = 0;
+  puVar2 = GetDMScriptRoot();
+  uVar3 = FUN_00710068(*(undefined4 *)(puVar2 + 0x4c));
+  iVar4 = FUN_00572df0(uVar3,racename);
+  if (iVar4 == 0) {
+    iVar4 = 0;
   }
   else {
-    iVar2 = FUN_00572adc(iVar2,index);
+    iVar4 = FUN_00572adc(iVar4,index);
   }
   uVar1 = 0;
-  if (iVar2 != 0) {
-    iVar4 = FUN_00573ad8(iVar2);
-    if (*(int *)(iVar4 + 0x20) != 0) {
-      iVar2 = FUN_00573ad8(iVar2);
-      uVar1 = FUN_0083e290(*(undefined4 *)(iVar2 + 0x20),indexmesh);
+  if (iVar4 != 0) {
+    iVar5 = FUN_00573ad8(iVar4);
+    if (*(int *)(iVar5 + 0x20) != 0) {
+      iVar4 = FUN_00573ad8(iVar4);
+      uVar1 = FUN_0083e290(*(undefined4 *)(iVar4 + 0x20),indexmesh);
     }
   }
   return (bool)uVar1;
@@ -6312,11 +6313,11 @@ bool __stdcall GetMeshUseableOfObjectByIndex(char *racename,int index,int indexm
 void __stdcall GetMinMaxGridCols(int grhandle,int *mincol,int *maxcol)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     iVar2 = *(int *)(iVar2 + 0x14);
     *mincol = *(int *)(iVar2 + 0x30);
@@ -6335,11 +6336,11 @@ void __stdcall GetMinMaxGridCols(int grhandle,int *mincol,int *maxcol)
 bool __stdcall GetMiniMapFrustumVisible(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
-  return (bool)*(undefined1 *)(*(int *)(iVar1 + 700) + 0x1fc);
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
+  return (bool)*(undefined1 *)(*(int *)(puVar1 + 700) + 0x1fc);
 }
 
 
@@ -6420,12 +6421,12 @@ int __stdcall GetMonth(void)
 char * __stdcall GetNameByIndex(int index)
 
 {
-  int iVar1;
+  undefined *puVar1;
   char *pcVar2;
   undefined4 in_stack_00000008;
   
-  iVar1 = GetDMScriptRoot();
-  pcVar2 = (char *)FUN_00864484(*(undefined4 *)(iVar1 + 0x50),in_stack_00000008,index);
+  puVar1 = GetDMScriptRoot();
+  pcVar2 = (char *)FUN_00864484(*(undefined4 *)(puVar1 + 0x50),in_stack_00000008,index);
   return pcVar2;
 }
 
@@ -6439,15 +6440,16 @@ char * __stdcall GetNameByIndex(int index)
 int __stdcall GetNearestTrackNodeHandle(float x,float y,int layer)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 uVar2;
+  int iVar3;
   undefined4 extraout_ECX;
   
-  iVar1 = GetDMScriptRoot();
-  uVar2 = FUN_007e5fa8(*(undefined4 *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 4) + 0x5c)
-                      );
-  iVar1 = FUN_007e5890(uVar2,layer,extraout_ECX,y,x);
-  return iVar1;
+  puVar1 = GetDMScriptRoot();
+  uVar2 = FUN_007e5fa8(*(undefined4 *)
+                        (*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x5c));
+  iVar3 = FUN_007e5890(uVar2,layer,extraout_ECX,y,x);
+  return iVar3;
 }
 
 
@@ -6489,11 +6491,12 @@ char * __stdcall GetOSErrorMessage(int code)
 bool __stdcall GetObjectBasedVisibilityCulling(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710238(*(undefined4 *)(iVar1 + 0x4c));
-  return *(char *)(iVar1 + 0x149) == '\x02';
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00710238(*(undefined4 *)(puVar1 + 0x4c));
+  return *(char *)(iVar2 + 0x149) == '\x02';
 }
 
 
@@ -6511,7 +6514,7 @@ char * __stdcall GetObjectClassNameByHandle(int ahandle)
   undefined1 local_104 [256];
   
   if (((int)in_stack_00000008 < 1) || (in_stack_00000008 == (undefined4 *)0x0)) {
-    pcVar1 = (char *)_System_LStrClr(ahandle);
+    pcVar1 = _System_LStrClr((char **)ahandle);
   }
   else {
     FUN_004044c4(*in_stack_00000008,local_104);
@@ -6531,11 +6534,11 @@ char * __stdcall GetObjectClassNameByHandle(int ahandle)
 int __stdcall GetOrAddPlayerProgressSectionByInterval(int plhnd,int psinterval)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhnd);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhnd);
   if (iVar2 == 0) {
     iVar2 = -1;
   }
@@ -6555,18 +6558,18 @@ int __stdcall GetOrAddPlayerProgressSectionByInterval(int plhnd,int psinterval)
 int __stdcall GetOrCreateBehaviourInertia(int gohnd)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohnd);
-  if (iVar2 == 0) {
-    iVar2 = 0;
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohnd);
+  if (iVar1 == 0) {
+    iVar1 = 0;
   }
   else {
-    iVar2 = FUN_005f1648();
+    iVar1 = FUN_005f1648();
   }
-  return iVar2;
+  return iVar1;
 }
 
 
@@ -6579,17 +6582,19 @@ int __stdcall GetOrCreateBehaviourInertia(int gohnd)
 int __stdcall GetOrCreatePFXManager(char *managername)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x50) + 0x88),managername);
-  if (iVar1 == 0) {
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_0076088c(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x50) + 0x88));
-    FUN_00760338(iVar1,managername);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x88),managername)
+  ;
+  if (iVar2 == 0) {
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_0076088c(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x88));
+    FUN_00760338(iVar2,managername);
   }
-  iVar1 = FUN_00425a7c(iVar1);
-  return iVar1;
+  iVar2 = FUN_00425a7c(iVar2);
+  return iVar2;
 }
 
 
@@ -6603,18 +6608,19 @@ int __stdcall GetOrCreateTrackNodeList(int index)
 
 {
   int iVar1;
-  int iVar2;
+  undefined *puVar2;
+  int iVar3;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = *(int *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 4) + 0x5c);
+  puVar2 = GetDMScriptRoot();
+  iVar1 = *(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) + 0x5c);
   if ((index < 0) || (*(int *)(iVar1 + 0xc) <= index)) {
-    iVar2 = FUN_007e5f80(iVar1);
+    iVar3 = FUN_007e5f80(iVar1);
   }
   else {
-    iVar2 = FUN_007e5f5c(iVar1,index);
+    iVar3 = FUN_007e5f5c(iVar1,index);
     *(int *)(iVar1 + 0x1c) = index;
   }
-  return iVar2;
+  return iVar3;
 }
 
 
@@ -6627,13 +6633,14 @@ int __stdcall GetOrCreateTrackNodeList(int index)
 float __stdcall GetPerfLanRecv(int index)
 
 {
-  int iVar1;
-  float fVar2;
+  undefined *puVar1;
+  int iVar2;
+  float fVar3;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  fVar2 = (float)FUN_005bbcc0(*(undefined4 *)(iVar1 + 0x134),index);
-  return fVar2;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  fVar3 = (float)FUN_005bbcc0(*(undefined4 *)(iVar2 + 0x134),index);
+  return fVar3;
 }
 
 
@@ -6646,13 +6653,14 @@ float __stdcall GetPerfLanRecv(int index)
 float __stdcall GetPerfLanSend(int index)
 
 {
-  int iVar1;
-  float fVar2;
+  undefined *puVar1;
+  int iVar2;
+  float fVar3;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  fVar2 = (float)FUN_005bbcc0(*(undefined4 *)(iVar1 + 0x130),index);
-  return fVar2;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  fVar3 = (float)FUN_005bbcc0(*(undefined4 *)(iVar2 + 0x130),index);
+  return fVar3;
 }
 
 
@@ -6665,13 +6673,14 @@ float __stdcall GetPerfLanSend(int index)
 float __stdcall GetPerfProgress(int index)
 
 {
-  int iVar1;
-  float fVar2;
+  undefined *puVar1;
+  int iVar2;
+  float fVar3;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  fVar2 = (float)FUN_005bbcc0(*(undefined4 *)(iVar1 + 300),index);
-  return fVar2;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  fVar3 = (float)FUN_005bbcc0(*(undefined4 *)(iVar2 + 300),index);
+  return fVar3;
 }
 
 
@@ -6684,13 +6693,14 @@ float __stdcall GetPerfProgress(int index)
 float __stdcall GetPerfRender(int index)
 
 {
-  int iVar1;
-  float fVar2;
+  undefined *puVar1;
+  int iVar2;
+  float fVar3;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  fVar2 = (float)FUN_005bbcc0(*(undefined4 *)(iVar1 + 0x128),index);
-  return fVar2;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  fVar3 = (float)FUN_005bbcc0(*(undefined4 *)(iVar2 + 0x128),index);
+  return fVar3;
 }
 
 
@@ -6703,13 +6713,14 @@ float __stdcall GetPerfRender(int index)
 float __stdcall GetPerfTotal(int index)
 
 {
-  int iVar1;
-  float fVar2;
+  undefined *puVar1;
+  int iVar2;
+  float fVar3;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  fVar2 = (float)FUN_005bbcc0(*(undefined4 *)(iVar1 + 0x124),index);
-  return fVar2;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  fVar3 = (float)FUN_005bbcc0(*(undefined4 *)(iVar2 + 0x124),index);
+  return fVar3;
 }
 
 
@@ -6724,29 +6735,30 @@ void __stdcall
 GetPerformanceView(bool *atotal,bool arender,bool aprogress,bool alansend,bool alanrecv)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   undefined3 in_stack_00000009;
   undefined3 in_stack_0000000d;
   undefined3 in_stack_00000011;
   undefined3 in_stack_00000015;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101ec(*(undefined4 *)(iVar1 + 0x4c));
-  iVar1 = *(int *)(iVar1 + 0x34);
-  *atotal = *(bool *)(*(int *)(iVar1 + 0x124) + 100);
-  *_arender = *(undefined1 *)(*(int *)(iVar1 + 0x128) + 100);
-  *_aprogress = *(undefined1 *)(*(int *)(iVar1 + 300) + 100);
-  if (*(int *)(iVar1 + 0x130) == 0) {
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101ec(*(undefined4 *)(puVar1 + 0x4c));
+  iVar2 = *(int *)(iVar2 + 0x34);
+  *atotal = *(bool *)(*(int *)(iVar2 + 0x124) + 100);
+  *_arender = *(undefined1 *)(*(int *)(iVar2 + 0x128) + 100);
+  *_aprogress = *(undefined1 *)(*(int *)(iVar2 + 300) + 100);
+  if (*(int *)(iVar2 + 0x130) == 0) {
     *_alansend = 0;
   }
   else {
-    *_alansend = *(undefined1 *)(*(int *)(iVar1 + 0x130) + 100);
+    *_alansend = *(undefined1 *)(*(int *)(iVar2 + 0x130) + 100);
   }
-  if (*(int *)(iVar1 + 0x134) == 0) {
+  if (*(int *)(iVar2 + 0x134) == 0) {
     *_alanrecv = 0;
   }
   else {
-    *_alanrecv = *(undefined1 *)(*(int *)(iVar1 + 0x134) + 100);
+    *_alanrecv = *(undefined1 *)(*(int *)(iVar2 + 0x134) + 100);
   }
   return;
 }
@@ -6761,14 +6773,14 @@ GetPerformanceView(bool *atotal,bool arender,bool aprogress,bool alansend,bool a
 void __stdcall GetPickPosition(float *x,float *y,float *z)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  *x = *(float *)(*(int *)(iVar1 + 0x4c) + 0xc4);
-  iVar1 = GetDMScriptRoot();
-  *y = *(float *)(*(int *)(iVar1 + 0x4c) + 0xcc);
-  iVar1 = GetDMScriptRoot();
-  *z = -*(float *)(*(int *)(iVar1 + 0x4c) + 200);
+  puVar1 = GetDMScriptRoot();
+  *x = *(float *)(*(int *)(puVar1 + 0x4c) + 0xc4);
+  puVar1 = GetDMScriptRoot();
+  *y = *(float *)(*(int *)(puVar1 + 0x4c) + 0xcc);
+  puVar1 = GetDMScriptRoot();
+  *z = -*(float *)(*(int *)(puVar1 + 0x4c) + 200);
   return;
 }
 
@@ -6782,9 +6794,8 @@ void __stdcall GetPickPosition(float *x,float *y,float *z)
 float __stdcall GetPointDecalDistance(int dhandle,float x,float y)
 
 {
-  float fVar1;
-  undefined4 uVar2;
-  int iVar3;
+  undefined *puVar1;
+  int iVar2;
   undefined1 local_50 [12];
   undefined1 local_44 [12];
   undefined1 local_38 [12];
@@ -6792,26 +6803,26 @@ float __stdcall GetPointDecalDistance(int dhandle,float x,float y)
   undefined1 local_20 [12];
   undefined1 local_14 [16];
   
-  fVar1 = (float)GetDMScriptRoot();
-  if (*(int *)((int)fVar1 + 0x4c) != 0) {
-    uVar2 = GetDMScriptRoot();
-    iVar3 = FUN_00706364(uVar2,dhandle);
-    fVar1 = 0.0;
-    if (iVar3 != 0) {
-      FUN_00890d28(*(undefined4 *)(iVar3 + 0x44),local_14);
-      FUN_0080a2d4(iVar3);
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_00706364(puVar1,dhandle);
+    puVar1 = (undefined *)0x0;
+    if (iVar2 != 0) {
+      FUN_00890d28(*(undefined4 *)(iVar2 + 0x44),local_14);
+      FUN_0080a2d4(iVar2);
       FUN_004a64e4();
-      FUN_00890d28(*(undefined4 *)(iVar3 + 0x48),local_50);
+      FUN_00890d28(*(undefined4 *)(iVar2 + 0x48),local_50);
       FUN_004a3c30(local_50,local_38);
       FUN_004a368c(local_38,local_50);
       FUN_004a2338(local_14,local_50,local_20);
       FUN_004a368c(local_38,local_50);
       FUN_004a2504(local_14,local_50,local_2c);
       FUN_004a2144(local_44);
-      fVar1 = (float)FUN_004a5ad4(local_44,local_20,local_2c);
+      puVar1 = (undefined *)FUN_004a5ad4(local_44,local_20,local_2c);
     }
   }
-  return fVar1;
+  return (float)puVar1;
 }
 
 
@@ -6825,17 +6836,18 @@ float __stdcall GetPointDecalDistance(int dhandle,float x,float y)
 void __stdcall GetPosSoundManagerListenerAsObject(float *x,float *y,float *z)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *x = *(float *)(*(int *)(*(int *)(iVar1 + 0xc0) + 0x44) + 0x1c);
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *y = *(float *)(*(int *)(*(int *)(iVar1 + 0xc0) + 0x44) + 0x20);
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *z = *(float *)(*(int *)(*(int *)(iVar1 + 0xc0) + 0x44) + 0x24);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *x = *(float *)(*(int *)(*(int *)(iVar2 + 0xc0) + 0x44) + 0x1c);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *y = *(float *)(*(int *)(*(int *)(iVar2 + 0xc0) + 0x44) + 0x20);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *z = *(float *)(*(int *)(*(int *)(iVar2 + 0xc0) + 0x44) + 0x24);
   return;
 }
 
@@ -6850,24 +6862,25 @@ void __stdcall GetPosSoundManagerListenerAsObject(float *x,float *y,float *z)
 int __stdcall GetPresetByParams(int zoneindex,float minheight,float maxheight,float angle)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) == 0) {
-    iVar1 = -1;
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) == 0) {
+    iVar2 = -1;
   }
   else {
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_00731b48(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x1a8) + 0x4c),zoneindex)
-    ;
-    if (iVar1 == 0) {
-      iVar1 = -1;
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_00731b48(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x1a8) + 0x4c),zoneindex
+                        );
+    if (iVar2 == 0) {
+      iVar2 = -1;
     }
     else {
-      iVar1 = FUN_007319c0();
+      iVar2 = FUN_007319c0();
     }
   }
-  return iVar1;
+  return iVar2;
 }
 
 
@@ -6956,11 +6969,10 @@ bool __stdcall GetProcessDEPEnabled(void)
 bool __stdcall GetProcessID(char *processname,int *processid)
 
 {
-  undefined1 *puVar1;
-  char cVar2;
-  undefined1 uVar3;
-  int iVar4;
-  BOOL BVar5;
+  char cVar1;
+  int iVar2;
+  BOOL BVar3;
+  char *pcVar4;
   undefined4 *in_FS_OFFSET;
   undefined4 uStackY_168;
   undefined4 uStack_15c;
@@ -6969,7 +6981,7 @@ bool __stdcall GetProcessID(char *processname,int *processid)
   undefined4 local_150;
   undefined1 *puStack_14c;
   undefined1 *puStack_148;
-  undefined4 local_138;
+  char *local_138;
   undefined4 local_134 [2];
   int local_12c;
   undefined1 local_110 [260];
@@ -6978,7 +6990,7 @@ bool __stdcall GetProcessID(char *processname,int *processid)
   
   puStack_148 = &stack0xfffffffc;
   puStack_154 = &stack0xfffffffc;
-  local_138 = 0;
+  local_138 = (char *)0x0;
   puStack_14c = &LAB_00611393;
   local_150 = *in_FS_OFFSET;
   *in_FS_OFFSET = &local_150;
@@ -6994,32 +7006,31 @@ bool __stdcall GetProcessID(char *processname,int *processid)
     uStackY_168 = *in_FS_OFFSET;
     *in_FS_OFFSET = &uStackY_168;
     local_134[0] = 0x128;
-    iVar4 = FUN_0060626c(local_c,local_134);
-    if (iVar4 != 0) {
+    iVar2 = FUN_0060626c(local_c,local_134);
+    if (iVar2 != 0) {
       do {
         FUN_00405670(&local_138,local_110,0x104);
-        cVar2 = FUN_0040bf2c(local_138,processname);
-        if (cVar2 != '\0') {
+        cVar1 = FUN_0040bf2c(local_138,processname);
+        if (cVar1 != '\0') {
           *processid = local_12c;
           local_5 = 1;
           break;
         }
-        iVar4 = FUN_0060628c(local_c,local_134);
-      } while (iVar4 != 0);
+        iVar2 = FUN_0060628c(local_c,local_134);
+      } while (iVar2 != 0);
       *in_FS_OFFSET = uStackY_168;
       uStackY_168 = 0x61135e;
-      BVar5 = CloseHandle(local_c);
-      return SUB41(BVar5,0);
+      BVar3 = CloseHandle(local_c);
+      return SUB41(BVar3,0);
     }
     FUN_00404e00();
     *in_FS_OFFSET = uStack_15c;
   }
-  puVar1 = puStack_148;
   *in_FS_OFFSET = local_150;
   puStack_148 = &LAB_0061139a;
   puStack_14c = (undefined1 *)0x611392;
-  uVar3 = _System_LStrClr(&local_138,local_150,puVar1);
-  return (bool)uVar3;
+  pcVar4 = _System_LStrClr(&local_138);
+  return SUB41(pcVar4,0);
 }
 
 
@@ -7051,11 +7062,11 @@ int __stdcall GetProcessMemoryInfo(void)
 bool __stdcall GetProgressMaxDisabled(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  return (bool)*(undefined1 *)(iVar1 + 0xac);
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  return (bool)puVar1[0xac];
 }
 
 
@@ -7068,11 +7079,11 @@ bool __stdcall GetProgressMaxDisabled(void)
 float __stdcall GetProgressPlayersPerformance(void)
 
 {
-  float fVar1;
+  undefined *puVar1;
   
-  GetDMScriptRoot();
-  fVar1 = (float)GetPlayersCollection();
-  return fVar1;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  return (float)puVar1;
 }
 
 
@@ -7085,10 +7096,11 @@ float __stdcall GetProgressPlayersPerformance(void)
 int __stdcall GetProgressPlayersPriority(void)
 
 {
+  undefined *submanager;
   uint uVar1;
   
-  GetDMScriptRoot();
-  GetPlayersCollection();
+  submanager = GetDMScriptRoot();
+  GetPlayersCollection(submanager);
   uVar1 = FUN_0078fad4();
   return uVar1 & 0x7f;
 }
@@ -7103,12 +7115,13 @@ int __stdcall GetProgressPlayersPriority(void)
 bool __stdcall GetProgressPlayersThread(void)
 
 {
-  bool bVar1;
+  undefined1 uVar1;
+  undefined *submanager;
   
-  GetDMScriptRoot();
-  GetPlayersCollection();
-  bVar1 = (bool)FUN_0078fac8();
-  return bVar1;
+  submanager = GetDMScriptRoot();
+  GetPlayersCollection(submanager);
+  uVar1 = FUN_0078fac8();
+  return (bool)uVar1;
 }
 
 
@@ -7122,10 +7135,10 @@ bool __stdcall GetProgressingPauseMode(void)
 
 {
   undefined1 uVar1;
-  int iVar2;
+  undefined *puVar2;
   
-  iVar2 = GetDMScriptRoot();
-  uVar1 = FUN_007175c0(*(undefined4 *)(iVar2 + 0x4c));
+  puVar2 = GetDMScriptRoot();
+  uVar1 = FUN_007175c0(*(undefined4 *)(puVar2 + 0x4c));
   return (bool)uVar1;
 }
 
@@ -7139,21 +7152,21 @@ bool __stdcall GetProgressingPauseMode(void)
 char * __stdcall GetRaceNameByIndex(int index)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 uVar2;
-  char *pcVar3;
+  int iVar3;
   undefined4 in_stack_00000008;
   
-  iVar1 = GetDMScriptRoot();
-  uVar2 = FUN_00710068(*(undefined4 *)(iVar1 + 0x4c));
-  iVar1 = FUN_00572ddc(uVar2,in_stack_00000008);
-  if (iVar1 == 0) {
-    pcVar3 = (char *)_System_LStrClr(index);
+  puVar1 = GetDMScriptRoot();
+  uVar2 = FUN_00710068(*(undefined4 *)(puVar1 + 0x4c));
+  iVar3 = FUN_00572ddc(uVar2,in_stack_00000008);
+  if (iVar3 == 0) {
+    index = (int)_System_LStrClr((char **)index);
   }
   else {
-    pcVar3 = (char *)_System_LStrAsg(index,*(undefined4 *)(iVar1 + 0x10));
+    _System_LStrAsg((char **)index,*(char **)(iVar3 + 0x10));
   }
-  return pcVar3;
+  return (char *)index;
 }
 
 
@@ -7167,48 +7180,49 @@ char * __stdcall GetRaceNameByIndex(int index)
 float __stdcall GetRadiusBoxOfObjectByIndex(char *racename,int index)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 uVar2;
-  int *piVar3;
-  int iVar4;
-  float fVar5;
+  int iVar3;
+  int *piVar4;
+  int iVar5;
+  float fVar6;
   float local_18;
   float local_14;
   float local_10;
   
-  iVar1 = GetDMScriptRoot();
-  uVar2 = FUN_00710068(*(undefined4 *)(iVar1 + 0x4c));
-  iVar1 = FUN_00572df0(uVar2,racename);
-  if (iVar1 == 0) {
-    iVar1 = 0;
+  puVar1 = GetDMScriptRoot();
+  uVar2 = FUN_00710068(*(undefined4 *)(puVar1 + 0x4c));
+  iVar3 = FUN_00572df0(uVar2,racename);
+  if (iVar3 == 0) {
+    iVar3 = 0;
   }
   else {
-    iVar1 = FUN_00572adc(iVar1,index);
+    iVar3 = FUN_00572adc(iVar3,index);
   }
-  if (iVar1 == 0) {
-    fVar5 = 0.0;
+  if (iVar3 == 0) {
+    fVar6 = 0.0;
   }
   else {
-    piVar3 = (int *)FUN_00573a00(iVar1);
-    (**(code **)(*piVar3 + 0x54))(piVar3,&local_18);
-    iVar4 = FUN_00573ad8(iVar1);
-    if (*(int *)(iVar4 + 0x40) != 0) {
-      iVar4 = FUN_00573ad8(iVar1);
-      fVar5 = *(float *)(*(int *)(iVar4 + 0x40) + 0xc);
-      iVar4 = FUN_00573ad8(iVar1);
-      local_18 = fVar5 * local_18 * *(float *)(*(int *)(iVar4 + 0x40) + 0x24);
-      iVar4 = FUN_00573ad8(iVar1);
-      fVar5 = *(float *)(*(int *)(iVar4 + 0x40) + 0x10);
-      iVar4 = FUN_00573ad8(iVar1);
-      local_14 = fVar5 * local_14 * *(float *)(*(int *)(iVar4 + 0x40) + 0x24);
-      iVar4 = FUN_00573ad8(iVar1);
-      fVar5 = *(float *)(*(int *)(iVar4 + 0x40) + 0x14);
-      iVar1 = FUN_00573ad8(iVar1);
-      local_10 = fVar5 * local_10 * *(float *)(*(int *)(iVar1 + 0x40) + 0x24);
+    piVar4 = (int *)FUN_00573a00(iVar3);
+    (**(code **)(*piVar4 + 0x54))(piVar4,&local_18);
+    iVar5 = FUN_00573ad8(iVar3);
+    if (*(int *)(iVar5 + 0x40) != 0) {
+      iVar5 = FUN_00573ad8(iVar3);
+      fVar6 = *(float *)(*(int *)(iVar5 + 0x40) + 0xc);
+      iVar5 = FUN_00573ad8(iVar3);
+      local_18 = fVar6 * local_18 * *(float *)(*(int *)(iVar5 + 0x40) + 0x24);
+      iVar5 = FUN_00573ad8(iVar3);
+      fVar6 = *(float *)(*(int *)(iVar5 + 0x40) + 0x10);
+      iVar5 = FUN_00573ad8(iVar3);
+      local_14 = fVar6 * local_14 * *(float *)(*(int *)(iVar5 + 0x40) + 0x24);
+      iVar5 = FUN_00573ad8(iVar3);
+      fVar6 = *(float *)(*(int *)(iVar5 + 0x40) + 0x14);
+      iVar3 = FUN_00573ad8(iVar3);
+      local_10 = fVar6 * local_10 * *(float *)(*(int *)(iVar3 + 0x40) + 0x24);
     }
-    fVar5 = (float)FUN_004a6d7c(&local_18);
+    fVar6 = (float)FUN_004a6d7c(&local_18);
   }
-  return fVar5;
+  return fVar6;
 }
 
 
@@ -7226,7 +7240,7 @@ GetRayCastIntersectGameObject
 
 {
   undefined4 uVar1;
-  int iVar2;
+  undefined *puVar2;
   float *pfVar3;
   int *piVar4;
   float *pfVar5;
@@ -7241,8 +7255,8 @@ GetRayCastIntersectGameObject
   float local_c;
   int local_8;
   
-  iVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(iVar2 + 0x4c) + 0x68) == 0) {
+  puVar2 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(puVar2 + 0x4c) + 0x68) == 0) {
     local_8 = 0;
   }
   else {
@@ -7258,11 +7272,11 @@ GetRayCastIntersectGameObject
     pfVar5 = &local_20;
     piVar4 = &local_8;
     pfVar3 = &local_2c;
-    iVar2 = GetDMScriptRoot();
-    uVar1 = *(undefined4 *)(iVar2 + 0x5c);
-    iVar2 = GetDMScriptRoot();
-    FUN_0073fa38(*(undefined4 *)(*(int *)(iVar2 + 0x4c) + 0x68),uVar1,&local_14,pfVar3,piVar4,pfVar5
-                );
+    puVar2 = GetDMScriptRoot();
+    uVar1 = *(undefined4 *)(puVar2 + 0x5c);
+    puVar2 = GetDMScriptRoot();
+    FUN_0073fa38(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x68),uVar1,&local_14,pfVar3,piVar4,
+                 pfVar5);
     *int_x = local_2c;
     *(float *)int_y = local_28;
     *(float *)int_z = local_24;
@@ -7283,7 +7297,7 @@ GetRayCastIntersectGameObject
 int __stdcall GetRayCastIntersectGameObjectFromMouseRay(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 uVar2;
   undefined4 uVar3;
   undefined1 *puVar4;
@@ -7301,38 +7315,38 @@ int __stdcall GetRayCastIntersectGameObjectFromMouseRay(void)
   undefined4 local_10;
   undefined1 local_c [12];
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(iVar1 + 0x4c) + 0x68) == 0) {
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) == 0) {
     local_50 = 0;
   }
   else {
-    iVar1 = GetDMScriptRoot();
-    uVar2 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
-    FUN_004ca428(uVar2,local_28);
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetCameraManager(*(undefined **)(puVar1 + 0x4c));
+    FUN_004ca428(puVar1,local_28);
     FUN_004a215c(local_28,local_4c);
     puVar6 = &local_40;
-    iVar1 = GetDMScriptRoot();
-    uVar3 = FUN_0057c968(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x54));
-    iVar1 = GetDMScriptRoot();
-    uVar2 = *(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x98);
-    iVar1 = GetDMScriptRoot();
-    FUN_004d1b94(uVar3,*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x94),uVar2,puVar6);
-    iVar1 = GetDMScriptRoot();
-    iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
-    uVar2 = *(undefined4 *)(iVar1 + 0xa4);
-    FUN_00510528(local_4c,&local_40,local_c,uVar2);
-    FUN_004a27a4(local_4c,local_c,&local_18,uVar2);
+    puVar1 = GetDMScriptRoot();
+    uVar2 = FUN_0057c968(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x54));
+    puVar1 = GetDMScriptRoot();
+    uVar3 = *(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x98);
+    puVar1 = GetDMScriptRoot();
+    FUN_004d1b94(uVar2,*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x94),uVar3,puVar6);
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetCameraManager(*(undefined **)(puVar1 + 0x4c));
+    uVar3 = *(undefined4 *)(puVar1 + 0xa4);
+    FUN_00510528(local_4c,&local_40,local_c,uVar3);
+    FUN_004a27a4(local_4c,local_c,&local_18,uVar3);
     piVar5 = &local_50;
     local_40 = local_18;
     local_3c = local_14;
     local_38 = local_10;
     puVar6 = &local_40;
     puVar4 = local_34;
-    iVar1 = GetDMScriptRoot();
-    uVar2 = *(undefined4 *)(iVar1 + 0x5c);
-    iVar1 = GetDMScriptRoot();
-    FUN_0073fa38(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x68),uVar2,local_4c,puVar4,piVar5,puVar6)
-    ;
+    puVar1 = GetDMScriptRoot();
+    uVar3 = *(undefined4 *)(puVar1 + 0x5c);
+    puVar1 = GetDMScriptRoot();
+    FUN_0073fa38(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x68),uVar3,local_4c,puVar4,piVar5,puVar6
+                );
     if (local_50 == 0) {
       local_50 = 0;
     }
@@ -7366,21 +7380,20 @@ float __stdcall GetRealTime(void)
 char * __stdcall GetRegisterGUIShortcut(char *name)
 
 {
-  int iVar1;
-  undefined4 uVar2;
-  char *pcVar3;
+  undefined *puVar1;
+  int iVar2;
   undefined4 in_stack_00000008;
   
-  iVar1 = GetDMScriptRoot();
-  uVar2 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
-  iVar1 = FUN_00770440(uVar2,in_stack_00000008);
-  if (iVar1 == 0) {
-    pcVar3 = (char *)_System_LStrAsg(name,*(undefined4 *)PTR_DAT_008fc930);
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
+  iVar2 = FUN_00770440(puVar1,in_stack_00000008);
+  if (iVar2 == 0) {
+    _System_LStrAsg((char **)name,*(char **)PTR_DAT_008fc930);
   }
   else {
-    pcVar3 = (char *)_System_LStrAsg(name,*(undefined4 *)(iVar1 + 8));
+    _System_LStrAsg((char **)name,*(char **)(iVar2 + 8));
   }
-  return pcVar3;
+  return name;
 }
 
 
@@ -7393,16 +7406,17 @@ char * __stdcall GetRegisterGUIShortcut(char *name)
 bool __stdcall GetRiverMapValue(int i,int j)
 
 {
-  int iVar1;
+  undefined *puVar1;
   uint uVar2;
   
-  iVar1 = GetDMScriptRoot();
-  if ((((*(int *)(iVar1 + 0x4c) != 0) && (-1 < i)) &&
-      (iVar1 = GetDMScriptRoot(), i < *(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 8))) &&
+  puVar1 = GetDMScriptRoot();
+  if ((((*(int *)(puVar1 + 0x4c) != 0) && (-1 < i)) &&
+      (puVar1 = GetDMScriptRoot(), i < *(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 8))) &&
      ((-1 < j &&
-      (iVar1 = GetDMScriptRoot(), j < *(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 0xc))))) {
-    iVar1 = GetDMScriptRoot();
-    uVar2 = FUN_0071b8dc(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x1b0),i,j);
+      (puVar1 = GetDMScriptRoot(), j < *(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0xc)))))
+  {
+    puVar1 = GetDMScriptRoot();
+    uVar2 = FUN_0071b8dc(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x1b0),i,j);
     return uVar2 < 0x80000000;
   }
   return true;
@@ -7418,13 +7432,14 @@ bool __stdcall GetRiverMapValue(int i,int j)
 bool __stdcall GetSSAOEnable(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) != 0) {
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-    return (bool)*(undefined1 *)(iVar1 + 0x161);
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+    return (bool)*(undefined1 *)(iVar2 + 0x161);
   }
   return false;
 }
@@ -7439,12 +7454,12 @@ bool __stdcall GetSSAOEnable(void)
 int __stdcall GetSeasonType(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 0x18) != 0) {
-    iVar1 = GetDMScriptRoot();
-    return (uint)*(byte *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 0x18) + 0x18);
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x18) != 0) {
+    puVar1 = GetDMScriptRoot();
+    return (uint)*(byte *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x18) + 0x18);
   }
   return 0;
 }
@@ -7531,12 +7546,12 @@ int __stdcall GetStreamSizeTypeBase(undefined *typ,undefined *addr,char *nam,int
 
 {
   uint uVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   
   uVar1 = (uint)useproc;
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0070b220(uVar2,typ,addr,uVar1,sm,nam);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0070b220(puVar2,typ,addr,uVar1,sm,nam);
   return iVar3;
 }
 
@@ -7562,18 +7577,18 @@ int __stdcall GetSystemDEPPolicy(void)
 int __stdcall GetTagObjectByStateMachine(int smhnd)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateStateMachineHandle(uVar1,smhnd);
-  if (iVar2 == 0) {
-    iVar2 = 0;
+  root = GetDMScriptRoot();
+  iVar1 = ValidateStateMachineHandle(root,smhnd);
+  if (iVar1 == 0) {
+    iVar1 = 0;
   }
   else {
-    iVar2 = *(int *)(iVar2 + 0x10);
+    iVar1 = *(int *)(iVar1 + 0x10);
   }
-  return iVar2;
+  return iVar1;
 }
 
 
@@ -7586,22 +7601,20 @@ int __stdcall GetTagObjectByStateMachine(int smhnd)
 char * __stdcall GetTextureFilteringQuality(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   uint uVar2;
-  char *pcVar3;
-  undefined4 in_stack_00000004;
+  char **in_stack_00000004;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) == 0) {
-    pcVar3 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)PTR_PTR_008fc2a4);
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) == 0) {
+    _System_LStrAsg(in_stack_00000004,*(char **)PTR_PTR_008fc2a4);
   }
   else {
-    iVar1 = GetDMScriptRoot();
-    uVar2 = FUN_0057d3a0(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x54));
-    pcVar3 = (char *)_System_LStrAsg(in_stack_00000004,
-                                     *(undefined4 *)(PTR_PTR_008fc2a4 + (uVar2 & 0x7f) * 4));
+    puVar1 = GetDMScriptRoot();
+    uVar2 = FUN_0057d3a0(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x54));
+    _System_LStrAsg(in_stack_00000004,*(char **)(PTR_PTR_008fc2a4 + (uVar2 & 0x7f) * 4));
   }
-  return pcVar3;
+  return (char *)in_stack_00000004;
 }
 
 
@@ -7614,23 +7627,24 @@ char * __stdcall GetTextureFilteringQuality(void)
 int __stdcall GetTileIndex(int i,int j)
 
 {
-  int iVar1;
-  uint uVar2;
-  byte *pbVar3;
+  undefined *puVar1;
+  int iVar2;
+  uint uVar3;
+  byte *pbVar4;
   byte local_1c [24];
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) == 0) {
-    uVar2 = 0;
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) == 0) {
+    uVar3 = 0;
   }
   else {
-    pbVar3 = local_1c;
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_007101f8(*(undefined4 *)(iVar1 + 0x4c));
-    FUN_0082ec5c(*(undefined4 *)(iVar1 + 200),i,j,pbVar3);
-    uVar2 = (uint)local_1c[0];
+    pbVar4 = local_1c;
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_007101f8(*(undefined4 *)(puVar1 + 0x4c));
+    FUN_0082ec5c(*(undefined4 *)(iVar2 + 200),i,j,pbVar4);
+    uVar3 = (uint)local_1c[0];
   }
-  return uVar2;
+  return uVar3;
 }
 
 
@@ -7643,28 +7657,28 @@ int __stdcall GetTileIndex(int i,int j)
 char * __stdcall GetTileName(int i,int j)
 
 {
-  int iVar1;
-  undefined4 uVar2;
-  char *pcVar3;
+  undefined *puVar1;
+  int iVar2;
+  undefined4 uVar3;
   undefined4 in_stack_0000000c;
   undefined1 *puVar4;
   undefined1 local_1c [24];
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) == 0) {
-    pcVar3 = (char *)_System_LStrClr(i);
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) == 0) {
+    i = (int)_System_LStrClr((char **)i);
   }
   else {
     puVar4 = local_1c;
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_007101f8(*(undefined4 *)(iVar1 + 0x4c));
-    FUN_0082ec5c(*(undefined4 *)(iVar1 + 200),j,in_stack_0000000c,puVar4);
-    iVar1 = GetDMScriptRoot();
-    uVar2 = FUN_00576e34(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 0x18));
-    iVar1 = FUN_0082e2f4(uVar2,local_1c[0]);
-    pcVar3 = (char *)_System_LStrAsg(i,*(undefined4 *)(iVar1 + 0x18));
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_007101f8(*(undefined4 *)(puVar1 + 0x4c));
+    FUN_0082ec5c(*(undefined4 *)(iVar2 + 200),j,in_stack_0000000c,puVar4);
+    puVar1 = GetDMScriptRoot();
+    uVar3 = FUN_00576e34(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x18));
+    iVar2 = FUN_0082e2f4(uVar3,local_1c[0]);
+    _System_LStrAsg((char **)i,*(char **)(iVar2 + 0x18));
   }
-  return pcVar3;
+  return (char *)i;
 }
 
 
@@ -7677,13 +7691,14 @@ char * __stdcall GetTileName(int i,int j)
 float __stdcall GetTimeSpeedFactor(void)
 
 {
-  int iVar1;
-  float fVar2;
+  undefined *puVar1;
+  int iVar2;
+  float fVar3;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710228(*(undefined4 *)(iVar1 + 0x4c));
-  fVar2 = (float)FUN_00872e90(*(undefined4 *)(iVar1 + 0xa4));
-  return fVar2;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00710228(*(undefined4 *)(puVar1 + 0x4c));
+  fVar3 = (float)FUN_00872e90(*(undefined4 *)(iVar2 + 0xa4));
+  return fVar3;
 }
 
 
@@ -7696,26 +7711,25 @@ float __stdcall GetTimeSpeedFactor(void)
 float __stdcall GetTotalTime(void)
 
 {
-  float fVar1;
-  int iVar2;
+  undefined *puVar1;
   
-  fVar1 = (float)GetDMScriptRoot();
-  if (*(int *)((int)fVar1 + 0x4c) != 0) {
-    iVar2 = GetDMScriptRoot();
-    if (*(char *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0xf1) == '\x01') {
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
+    puVar1 = GetDMScriptRoot();
+    if (*(char *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0xf1) == '\x01') {
       FUN_00872ce4();
       FUN_00872e1c();
-      iVar2 = GetDMScriptRoot();
-      fVar1 = *(float *)(*(int *)(iVar2 + 0x4c) + 0x6c);
+      puVar1 = GetDMScriptRoot();
+      puVar1 = *(undefined **)(*(int *)(puVar1 + 0x4c) + 0x6c);
     }
     else {
       FUN_00872ce4();
       FUN_00872e1c();
-      iVar2 = GetDMScriptRoot();
-      fVar1 = *(float *)(*(int *)(iVar2 + 0x4c) + 0x6c);
+      puVar1 = GetDMScriptRoot();
+      puVar1 = *(undefined **)(*(int *)(puVar1 + 0x4c) + 0x6c);
     }
   }
-  return fVar1;
+  return (float)puVar1;
 }
 
 
@@ -7792,25 +7806,23 @@ GetTriangleCircleCenterTouchSides
 undefined * __stdcall GetTypeBaseByTypeName(char *typnam,bool findinserialtypes)
 
 {
-  undefined4 uVar1;
-  undefined *puVar2;
-  int iVar3;
+  undefined *puVar1;
   
   if (findinserialtypes) {
-    iVar3 = GetDMScriptRoot();
-    if (*(int *)(iVar3 + 0xb4) == 0) {
-      puVar2 = (undefined *)0x0;
+    puVar1 = GetDMScriptRoot();
+    if (*(int *)(puVar1 + 0xb4) == 0) {
+      puVar1 = (undefined *)0x0;
     }
     else {
-      iVar3 = GetDMScriptRoot();
-      puVar2 = (undefined *)FUN_0051fcb0(*(undefined4 *)(iVar3 + 0xb4),typnam);
+      puVar1 = GetDMScriptRoot();
+      puVar1 = (undefined *)FUN_0051fcb0(*(undefined4 *)(puVar1 + 0xb4),typnam);
     }
   }
   else {
-    uVar1 = GetDMScriptRoot();
-    puVar2 = (undefined *)FUN_0051fcb0(uVar1,typnam);
+    puVar1 = GetDMScriptRoot();
+    puVar1 = (undefined *)FUN_0051fcb0(puVar1,typnam);
   }
-  return puVar2;
+  return puVar1;
 }
 
 
@@ -7823,16 +7835,15 @@ undefined * __stdcall GetTypeBaseByTypeName(char *typnam,bool findinserialtypes)
 char * __stdcall GetTypeNameByTypeBase(undefined *typ)
 
 {
-  char *pcVar1;
   int in_stack_00000008;
   
   if (in_stack_00000008 == 0) {
-    pcVar1 = (char *)_System_LStrClr(typ);
+    typ = _System_LStrClr((char **)typ);
   }
   else {
-    pcVar1 = (char *)_System_LStrAsg(typ,*(undefined4 *)(in_stack_00000008 + 4));
+    _System_LStrAsg((char **)typ,*(char **)(in_stack_00000008 + 4));
   }
-  return pcVar1;
+  return typ;
 }
 
 
@@ -7847,43 +7858,44 @@ char * __stdcall
 GetUseableMaterialNameOfObjectByIndex(char *racename,int index,int indexmesh,int indexmaterial)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 uVar2;
-  char *pcVar3;
-  int iVar4;
-  int *piVar5;
+  int iVar3;
+  char *pcVar4;
+  int iVar5;
+  int *piVar6;
   int in_stack_00000014;
   
-  iVar1 = GetDMScriptRoot();
-  uVar2 = FUN_00710068(*(undefined4 *)(iVar1 + 0x4c));
-  iVar1 = FUN_00572df0(uVar2,index);
-  if (iVar1 == 0) {
-    iVar1 = 0;
+  puVar1 = GetDMScriptRoot();
+  uVar2 = FUN_00710068(*(undefined4 *)(puVar1 + 0x4c));
+  iVar3 = FUN_00572df0(uVar2,index);
+  if (iVar3 == 0) {
+    iVar3 = 0;
   }
   else {
-    iVar1 = FUN_00572adc(iVar1,indexmesh);
+    iVar3 = FUN_00572adc(iVar3,indexmesh);
   }
-  pcVar3 = (char *)_System_LStrClr(racename);
-  if (iVar1 != 0) {
-    pcVar3 = (char *)FUN_00573ad8(iVar1);
-    if (*(int *)(pcVar3 + 0x24) != 0) {
-      iVar4 = FUN_00573ad8(iVar1);
-      pcVar3 = (char *)FUN_0083f060(*(undefined4 *)(iVar4 + 0x24),indexmaterial);
-      if ((pcVar3 != (char *)0x0) && (-1 < in_stack_00000014)) {
-        iVar4 = FUN_00573ad8(iVar1);
-        FUN_0083f060(*(undefined4 *)(iVar4 + 0x24),indexmaterial);
-        piVar5 = (int *)FUN_0083e724();
-        pcVar3 = (char *)(**(code **)(*piVar5 + 0x14))();
-        if (in_stack_00000014 < (int)pcVar3) {
-          iVar1 = FUN_00573ad8(iVar1);
-          FUN_0083f060(*(undefined4 *)(iVar1 + 0x24),indexmaterial);
-          piVar5 = (int *)FUN_0083e724();
-          pcVar3 = (char *)(**(code **)(*piVar5 + 0xc))(piVar5,in_stack_00000014,racename);
+  pcVar4 = _System_LStrClr((char **)racename);
+  if (iVar3 != 0) {
+    pcVar4 = (char *)FUN_00573ad8(iVar3);
+    if (*(int *)(pcVar4 + 0x24) != 0) {
+      iVar5 = FUN_00573ad8(iVar3);
+      pcVar4 = (char *)FUN_0083f060(*(undefined4 *)(iVar5 + 0x24),indexmaterial);
+      if ((pcVar4 != (char *)0x0) && (-1 < in_stack_00000014)) {
+        iVar5 = FUN_00573ad8(iVar3);
+        FUN_0083f060(*(undefined4 *)(iVar5 + 0x24),indexmaterial);
+        piVar6 = (int *)FUN_0083e724();
+        pcVar4 = (char *)(**(code **)(*piVar6 + 0x14))();
+        if (in_stack_00000014 < (int)pcVar4) {
+          iVar3 = FUN_00573ad8(iVar3);
+          FUN_0083f060(*(undefined4 *)(iVar3 + 0x24),indexmaterial);
+          piVar6 = (int *)FUN_0083e724();
+          pcVar4 = (char *)(**(code **)(*piVar6 + 0xc))(piVar6,in_stack_00000014,racename);
         }
       }
     }
   }
-  return pcVar3;
+  return pcVar4;
 }
 
 
@@ -7896,22 +7908,20 @@ GetUseableMaterialNameOfObjectByIndex(char *racename,int index,int indexmesh,int
 char * __stdcall GetVSyncMode(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   uint uVar2;
-  char *pcVar3;
-  undefined4 in_stack_00000004;
+  char **in_stack_00000004;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) == 0) {
-    pcVar3 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(PTR_PTR_008fc400 + 4));
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) == 0) {
+    _System_LStrAsg(in_stack_00000004,*(char **)(PTR_PTR_008fc400 + 4));
   }
   else {
-    iVar1 = GetDMScriptRoot();
-    uVar2 = FUN_0057c9ec(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x54));
-    pcVar3 = (char *)_System_LStrAsg(in_stack_00000004,
-                                     *(undefined4 *)(PTR_PTR_008fc400 + (uVar2 & 0x7f) * 4));
+    puVar1 = GetDMScriptRoot();
+    uVar2 = FUN_0057c9ec(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x54));
+    _System_LStrAsg(in_stack_00000004,*(char **)(PTR_PTR_008fc400 + (uVar2 & 0x7f) * 4));
   }
-  return pcVar3;
+  return (char *)in_stack_00000004;
 }
 
 
@@ -7924,12 +7934,12 @@ char * __stdcall GetVSyncMode(void)
 bool __stdcall GetValidGameObjectHandle(int gohandle)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  return iVar2 != 0;
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  return iVar1 != 0;
 }
 
 
@@ -7942,12 +7952,12 @@ bool __stdcall GetValidGameObjectHandle(int gohandle)
 char * __stdcall GetValueByIndex(int index)
 
 {
-  int iVar1;
+  undefined *puVar1;
   char *pcVar2;
   undefined4 in_stack_00000008;
   
-  iVar1 = GetDMScriptRoot();
-  pcVar2 = (char *)FUN_00864210(*(undefined4 *)(iVar1 + 0x50),in_stack_00000008,index);
+  puVar1 = GetDMScriptRoot();
+  pcVar2 = (char *)FUN_00864210(*(undefined4 *)(puVar1 + 0x50),in_stack_00000008,index);
   return pcVar2;
 }
 
@@ -7961,12 +7971,12 @@ char * __stdcall GetValueByIndex(int index)
 char * __stdcall GetValueByName(char *name)
 
 {
-  int iVar1;
+  undefined *puVar1;
   char *pcVar2;
   undefined4 in_stack_00000008;
   
-  iVar1 = GetDMScriptRoot();
-  pcVar2 = (char *)FUN_00863fb4(*(undefined4 *)(iVar1 + 0x50),in_stack_00000008,name);
+  puVar1 = GetDMScriptRoot();
+  pcVar2 = (char *)FUN_00863fb4(*(undefined4 *)(puVar1 + 0x50),in_stack_00000008,name);
   return pcVar2;
 }
 
@@ -7981,10 +7991,10 @@ bool __stdcall GetValueExistedByIndex(int index)
 
 {
   undefined1 uVar1;
-  int iVar2;
+  undefined *puVar2;
   
-  iVar2 = GetDMScriptRoot();
-  uVar1 = FUN_00864524(*(undefined4 *)(iVar2 + 0x50),index);
+  puVar2 = GetDMScriptRoot();
+  uVar1 = FUN_00864524(*(undefined4 *)(puVar2 + 0x50),index);
   return (bool)uVar1;
 }
 
@@ -7999,10 +8009,10 @@ bool __stdcall GetValueExistedByName(char *name)
 
 {
   undefined1 uVar1;
-  int iVar2;
+  undefined *puVar2;
   
-  iVar2 = GetDMScriptRoot();
-  uVar1 = FUN_0086450c(*(undefined4 *)(iVar2 + 0x50),name);
+  puVar2 = GetDMScriptRoot();
+  uVar1 = FUN_0086450c(*(undefined4 *)(puVar2 + 0x50),name);
   return (bool)uVar1;
 }
 
@@ -8016,11 +8026,12 @@ bool __stdcall GetValueExistedByName(char *name)
 int __stdcall GetVarsCount(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_008644ac(*(undefined4 *)(iVar1 + 0x50));
-  return iVar1;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_008644ac(*(undefined4 *)(puVar1 + 0x50));
+  return iVar2;
 }
 
 
@@ -8033,13 +8044,14 @@ int __stdcall GetVarsCount(void)
 int __stdcall GetViewerHeight(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) != 0) {
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_0057cdf4(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x54));
-    return iVar1;
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_0057cdf4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x54));
+    return iVar2;
   }
   return 0;
 }
@@ -8054,13 +8066,14 @@ int __stdcall GetViewerHeight(void)
 int __stdcall GetViewerWidth(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) != 0) {
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_0057cd90(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x54));
-    return iVar1;
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_0057cd90(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x54));
+    return iVar2;
   }
   return 0;
 }
@@ -8087,11 +8100,12 @@ int __stdcall GetVirtualProtectFails(void)
 bool __stdcall GetVisibilityCulling(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710238(*(undefined4 *)(iVar1 + 0x4c));
-  return *(char *)(iVar1 + 0x149) == '\x01';
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00710238(*(undefined4 *)(puVar1 + 0x4c));
+  return *(char *)(iVar2 + 0x149) == '\x01';
 }
 
 
@@ -8105,32 +8119,33 @@ bool __stdcall GetVisibilityCulling(void)
 bool __stdcall GetVisibleAtDesignTimeOfObjectByIndex(char *racename,int index)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 uVar2;
   int iVar3;
-  undefined1 uVar4;
+  int iVar4;
+  undefined1 uVar5;
   
-  iVar1 = GetDMScriptRoot();
-  uVar2 = FUN_00710068(*(undefined4 *)(iVar1 + 0x4c));
-  iVar1 = FUN_00572df0(uVar2,racename);
-  if (iVar1 == 0) {
-    iVar1 = 0;
+  puVar1 = GetDMScriptRoot();
+  uVar2 = FUN_00710068(*(undefined4 *)(puVar1 + 0x4c));
+  iVar3 = FUN_00572df0(uVar2,racename);
+  if (iVar3 == 0) {
+    iVar3 = 0;
   }
   else {
-    iVar1 = FUN_00572adc(iVar1,index);
+    iVar3 = FUN_00572adc(iVar3,index);
   }
-  uVar4 = 0;
-  if (iVar1 != 0) {
-    iVar3 = FUN_00573ad8(iVar1);
-    if (iVar3 != 0) {
-      iVar3 = FUN_00573ad8(iVar1);
-      if (*(int *)(iVar3 + 0x10) != 0) {
-        iVar1 = FUN_00573ad8(iVar1);
-        uVar4 = *(undefined1 *)(*(int *)(iVar1 + 0x10) + 0xc);
+  uVar5 = 0;
+  if (iVar3 != 0) {
+    iVar4 = FUN_00573ad8(iVar3);
+    if (iVar4 != 0) {
+      iVar4 = FUN_00573ad8(iVar3);
+      if (*(int *)(iVar4 + 0x10) != 0) {
+        iVar3 = FUN_00573ad8(iVar3);
+        uVar5 = *(undefined1 *)(*(int *)(iVar3 + 0x10) + 0xc);
       }
     }
   }
-  return (bool)uVar4;
+  return (bool)uVar5;
 }
 
 
@@ -8143,39 +8158,37 @@ bool __stdcall GetVisibleAtDesignTimeOfObjectByIndex(char *racename,int index)
 int __stdcall GetWallCollidedCount(int gohandle)
 
 {
-  undefined1 *puVar1;
-  undefined4 uVar2;
-  int iVar3;
-  int iVar4;
+  undefined *puVar1;
+  int iVar2;
+  char *pcVar3;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_1c;
   undefined1 *puStack_18;
   undefined1 *puStack_14;
-  undefined4 local_8;
+  char *local_8;
   
   puStack_14 = &stack0xfffffffc;
-  local_8 = 0;
+  local_8 = (char *)0x0;
   puStack_18 = &LAB_006554d4;
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;
-  uVar2 = GetDMScriptRoot();
-  iVar3 = ValidateGameObjectHandle(uVar2,gohandle);
-  if (iVar3 != 0) {
-    FUN_007c7d48(iVar3,&local_8);
-    uVar2 = local_8;
-    iVar3 = GetDMScriptRoot();
-    iVar3 = FUN_00747558(*(undefined4 *)(*(int *)(iVar3 + 0x4c) + 0x168),uVar2);
-    if (iVar3 != 0) {
-      iVar4 = GetDMScriptRoot();
-      FUN_007481e0(*(undefined4 *)(*(int *)(iVar4 + 0x4c) + 0x168),iVar3);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = ValidateGameObjectHandle(puVar1,gohandle);
+  if (iVar2 != 0) {
+    FUN_007c7d48(iVar2,&local_8);
+    pcVar3 = local_8;
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_00747558(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x168),pcVar3);
+    if (iVar2 != 0) {
+      puVar1 = GetDMScriptRoot();
+      FUN_007481e0(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x168),iVar2);
     }
   }
-  puVar1 = puStack_14;
   *in_FS_OFFSET = uStack_1c;
   puStack_14 = &LAB_006554db;
   puStack_18 = (undefined1 *)0x6554d3;
-  iVar3 = _System_LStrClr(&local_8,uStack_1c,puVar1);
-  return iVar3;
+  pcVar3 = _System_LStrClr(&local_8);
+  return (int)pcVar3;
 }
 
 
@@ -8188,13 +8201,13 @@ int __stdcall GetWallCollidedCount(int gohandle)
 int __stdcall GetWallCount(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   int unaff_EBX;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) != 0) {
-    iVar1 = GetDMScriptRoot();
-    unaff_EBX = *(int *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x168) + 0x7c) + 0xc);
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
+    puVar1 = GetDMScriptRoot();
+    unaff_EBX = *(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x168) + 0x7c) + 0xc);
   }
   return unaff_EBX;
 }
@@ -8212,30 +8225,31 @@ GetWallExtentsByIndex(int wallindex,float *leftx,float leftz,float rightx,float 
 
 {
   char cVar1;
-  int iVar2;
+  undefined *puVar2;
   int iVar3;
-  undefined1 local_5;
+  int iVar4;
+  bool local_5;
   
   local_5 = false;
   *leftx = 0.0;
   *(undefined4 *)leftz = 0;
   *(undefined4 *)rightx = 0;
   *(undefined4 *)rightz = 0;
-  iVar2 = GetDMScriptRoot();
-  if (*(int *)(iVar2 + 0x4c) != 0) {
-    iVar2 = GetDMScriptRoot();
-    iVar2 = *(int *)(*(int *)(iVar2 + 0x4c) + 0x168);
+  puVar2 = GetDMScriptRoot();
+  if (*(int *)(puVar2 + 0x4c) != 0) {
+    puVar2 = GetDMScriptRoot();
+    iVar4 = *(int *)(*(int *)(puVar2 + 0x4c) + 0x168);
     cVar1 = FUN_004a6b30();
     if (cVar1 != '\0') {
       local_5 = true;
-      iVar3 = FUN_0089df30(*(undefined4 *)(iVar2 + 0x7c),wallindex);
+      iVar3 = FUN_0089df30(*(undefined4 *)(iVar4 + 0x7c),wallindex);
       *leftx = *(float *)(iVar3 + 0x14);
-      iVar3 = FUN_0089df30(*(undefined4 *)(iVar2 + 0x7c),wallindex);
+      iVar3 = FUN_0089df30(*(undefined4 *)(iVar4 + 0x7c),wallindex);
       *(undefined4 *)leftz = *(undefined4 *)(iVar3 + 0x1c);
-      iVar3 = FUN_0089df30(*(undefined4 *)(iVar2 + 0x7c),wallindex);
+      iVar3 = FUN_0089df30(*(undefined4 *)(iVar4 + 0x7c),wallindex);
       *(undefined4 *)rightx = *(undefined4 *)(iVar3 + 0x20);
-      iVar2 = FUN_0089df30(*(undefined4 *)(iVar2 + 0x7c),wallindex);
-      *(undefined4 *)rightz = *(undefined4 *)(iVar2 + 0x28);
+      iVar4 = FUN_0089df30(*(undefined4 *)(iVar4 + 0x7c),wallindex);
+      *(undefined4 *)rightz = *(undefined4 *)(iVar4 + 0x28);
     }
   }
   return local_5;
@@ -8251,43 +8265,41 @@ GetWallExtentsByIndex(int wallindex,float *leftx,float leftz,float rightx,float 
 int __stdcall GetWallMaxCollidedCount(int gohandle)
 
 {
-  undefined1 *puVar1;
-  undefined4 uVar2;
-  int iVar3;
-  int iVar4;
+  undefined *puVar1;
+  int iVar2;
+  char *pcVar3;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_1c;
   undefined1 *puStack_18;
   undefined1 *puStack_14;
-  undefined4 local_8;
+  char *local_8;
   
   puStack_14 = &stack0xfffffffc;
-  local_8 = 0;
+  local_8 = (char *)0x0;
   puStack_18 = &LAB_0065557a;
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;
-  uVar2 = GetDMScriptRoot();
-  iVar3 = ValidateGameObjectHandle(uVar2,gohandle);
-  if (iVar3 != 0) {
-    FUN_007c7d48(iVar3,&local_8);
-    uVar2 = local_8;
-    iVar3 = GetDMScriptRoot();
-    iVar3 = FUN_00747558(*(undefined4 *)(*(int *)(iVar3 + 0x4c) + 0x168),uVar2);
-    if (iVar3 != 0) {
-      iVar4 = GetDMScriptRoot();
-      iVar3 = FUN_007481e0(*(undefined4 *)(*(int *)(iVar4 + 0x4c) + 0x168),iVar3);
-      if (iVar3 != 0) {
-        FUN_0074b068(iVar3);
-        FUN_0074b05c(iVar3);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = ValidateGameObjectHandle(puVar1,gohandle);
+  if (iVar2 != 0) {
+    FUN_007c7d48(iVar2,&local_8);
+    pcVar3 = local_8;
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_00747558(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x168),pcVar3);
+    if (iVar2 != 0) {
+      puVar1 = GetDMScriptRoot();
+      iVar2 = FUN_007481e0(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x168),iVar2);
+      if (iVar2 != 0) {
+        FUN_0074b068(iVar2);
+        FUN_0074b05c(iVar2);
       }
     }
   }
-  puVar1 = puStack_14;
   *in_FS_OFFSET = uStack_1c;
   puStack_14 = &LAB_00655581;
   puStack_18 = (undefined1 *)0x655579;
-  iVar3 = _System_LStrClr(&local_8,uStack_1c,puVar1);
-  return iVar3;
+  pcVar3 = _System_LStrClr(&local_8);
+  return (int)pcVar3;
 }
 
 
@@ -8301,10 +8313,11 @@ void __stdcall GetWallNearestPoint(float posx,float posy,float *resx,float resy)
 
 {
   int iVar1;
-  int iVar2;
-  undefined4 in_ECX;
+  undefined *puVar2;
   int iVar3;
+  undefined4 in_ECX;
   int iVar4;
+  int iVar5;
   float10 in_ST0;
   float10 in_ST1;
   float10 in_ST2;
@@ -8329,20 +8342,20 @@ void __stdcall GetWallNearestPoint(float posx,float posy,float *resx,float resy)
   *(undefined4 *)resy = 0;
   local_8 = 3.4e+38;
   FUN_004a2144(local_30,0,in_ECX,posy,0,posx);
-  iVar1 = GetDMScriptRoot();
-  iVar1 = *(int *)(*(int *)(iVar1 + 0x4c) + 0x168);
-  iVar4 = *(int *)(*(int *)(iVar1 + 0x7c) + 0xc);
-  if (-1 < iVar4 + -1) {
-    iVar3 = 0;
+  puVar2 = GetDMScriptRoot();
+  iVar1 = *(int *)(*(int *)(puVar2 + 0x4c) + 0x168);
+  iVar5 = *(int *)(*(int *)(iVar1 + 0x7c) + 0xc);
+  if (-1 < iVar5 + -1) {
+    iVar4 = 0;
     do {
-      iVar2 = FUN_0089df30(*(undefined4 *)(iVar1 + 0x7c),iVar3);
-      local_18 = *(undefined4 *)(iVar2 + 0x14);
-      local_14 = *(undefined4 *)(iVar2 + 0x18);
-      local_10 = *(undefined4 *)(iVar2 + 0x1c);
-      iVar2 = FUN_0089df30(*(undefined4 *)(iVar1 + 0x7c),iVar3);
-      local_24 = *(undefined4 *)(iVar2 + 0x20);
-      local_20 = *(undefined4 *)(iVar2 + 0x24);
-      local_1c = *(undefined4 *)(iVar2 + 0x28);
+      iVar3 = FUN_0089df30(*(undefined4 *)(iVar1 + 0x7c),iVar4);
+      local_18 = *(undefined4 *)(iVar3 + 0x14);
+      local_14 = *(undefined4 *)(iVar3 + 0x18);
+      local_10 = *(undefined4 *)(iVar3 + 0x1c);
+      iVar3 = FUN_0089df30(*(undefined4 *)(iVar1 + 0x7c),iVar4);
+      local_24 = *(undefined4 *)(iVar3 + 0x20);
+      local_20 = *(undefined4 *)(iVar3 + 0x24);
+      local_1c = *(undefined4 *)(iVar3 + 0x28);
       FUN_004a5a20(local_30,&local_18,&local_24,local_3c);
       FUN_004a3910(local_30,local_3c);
       local_c = (float)in_ST0;
@@ -8351,8 +8364,8 @@ void __stdcall GetWallNearestPoint(float posx,float posy,float *resx,float resy)
         *(undefined4 *)resy = local_34;
         local_8 = local_c;
       }
-      iVar3 = iVar3 + 1;
-      iVar4 = iVar4 + -1;
+      iVar4 = iVar4 + 1;
+      iVar5 = iVar5 + -1;
       in_ST0 = in_ST1;
       in_ST1 = in_ST2;
       in_ST2 = in_ST3;
@@ -8360,7 +8373,7 @@ void __stdcall GetWallNearestPoint(float posx,float posy,float *resx,float resy)
       in_ST4 = in_ST5;
       in_ST5 = in_ST6;
       in_ST6 = in_ST7;
-    } while (iVar4 != 0);
+    } while (iVar5 != 0);
   }
   return;
 }
@@ -8377,10 +8390,11 @@ void __stdcall GetWallNearestPointAndIndex(float posx,float posy,float *resx,flo
 
 {
   int iVar1;
-  int iVar2;
-  undefined4 in_ECX;
+  undefined *puVar2;
   int iVar3;
+  undefined4 in_ECX;
   int iVar4;
+  int iVar5;
   float10 in_ST0;
   float10 in_ST1;
   float10 in_ST2;
@@ -8406,31 +8420,31 @@ void __stdcall GetWallNearestPointAndIndex(float posx,float posy,float *resx,flo
   *index = -1;
   local_8 = 3.4e+38;
   FUN_004a2144(local_30,0,in_ECX,posy,0,posx);
-  iVar1 = GetDMScriptRoot();
-  iVar1 = *(int *)(*(int *)(iVar1 + 0x4c) + 0x168);
-  iVar4 = *(int *)(*(int *)(iVar1 + 0x7c) + 0xc);
-  if (-1 < iVar4 + -1) {
-    iVar3 = 0;
+  puVar2 = GetDMScriptRoot();
+  iVar1 = *(int *)(*(int *)(puVar2 + 0x4c) + 0x168);
+  iVar5 = *(int *)(*(int *)(iVar1 + 0x7c) + 0xc);
+  if (-1 < iVar5 + -1) {
+    iVar4 = 0;
     do {
-      iVar2 = FUN_0089df30(*(undefined4 *)(iVar1 + 0x7c),iVar3);
-      local_18 = *(undefined4 *)(iVar2 + 0x14);
-      local_14 = *(undefined4 *)(iVar2 + 0x18);
-      local_10 = *(undefined4 *)(iVar2 + 0x1c);
-      iVar2 = FUN_0089df30(*(undefined4 *)(iVar1 + 0x7c),iVar3);
-      local_24 = *(undefined4 *)(iVar2 + 0x20);
-      local_20 = *(undefined4 *)(iVar2 + 0x24);
-      local_1c = *(undefined4 *)(iVar2 + 0x28);
+      iVar3 = FUN_0089df30(*(undefined4 *)(iVar1 + 0x7c),iVar4);
+      local_18 = *(undefined4 *)(iVar3 + 0x14);
+      local_14 = *(undefined4 *)(iVar3 + 0x18);
+      local_10 = *(undefined4 *)(iVar3 + 0x1c);
+      iVar3 = FUN_0089df30(*(undefined4 *)(iVar1 + 0x7c),iVar4);
+      local_24 = *(undefined4 *)(iVar3 + 0x20);
+      local_20 = *(undefined4 *)(iVar3 + 0x24);
+      local_1c = *(undefined4 *)(iVar3 + 0x28);
       FUN_004a5a20(local_30,&local_18,&local_24,local_3c);
       FUN_004a3910(local_30,local_3c);
       local_c = (float)in_ST0;
       if (local_c < local_8) {
-        *index = iVar3;
+        *index = iVar4;
         *resx = local_3c[0];
         *(undefined4 *)resy = local_34;
         local_8 = local_c;
       }
-      iVar3 = iVar3 + 1;
-      iVar4 = iVar4 + -1;
+      iVar4 = iVar4 + 1;
+      iVar5 = iVar5 + -1;
       in_ST0 = in_ST1;
       in_ST1 = in_ST2;
       in_ST2 = in_ST3;
@@ -8438,7 +8452,7 @@ void __stdcall GetWallNearestPointAndIndex(float posx,float posy,float *resx,flo
       in_ST4 = in_ST5;
       in_ST5 = in_ST6;
       in_ST6 = in_ST7;
-    } while (iVar4 != 0);
+    } while (iVar5 != 0);
   }
   return;
 }
@@ -8685,12 +8699,13 @@ void __stdcall GetWin32VideoControllerInfo(int parser)
 int __stdcall GetWindowMonitorDPI(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_0057c5b4(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x54));
-  iVar1 = FUN_00607f10();
-  return iVar1;
+  puVar1 = GetDMScriptRoot();
+  FUN_0057c5b4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x54));
+  iVar2 = FUN_00607f10();
+  return iVar2;
 }
 
 
@@ -8745,7 +8760,7 @@ HTTPGetData(char *url,int conntimeout,int recvtimeout,int sendtimeout,int maxfil
 
 
 // --- HTTPGetPars  @006866dc  body=135  c=0/4 ---
-//   callees: FUN_00404574, FUN_0042861c, FUN_0067e180, FUN_008983a4
+//   callees: FUN_0042861c, FUN_0067e180, FUN_008983a4, _TObject_Free
 
 
 /* DWS-native: procedure HTTPGetPars(parser: Integer; const url: string; const conntimeout,
@@ -8755,8 +8770,7 @@ void __stdcall
 HTTPGetPars(int parser,char *url,int conntimeout,int recvtimeout,int sendtimeout,int maxfilesize)
 
 {
-  undefined1 *puVar1;
-  undefined4 uVar2;
+  undefined *obj;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_48;
   undefined1 *puStack_44;
@@ -8790,19 +8804,18 @@ HTTPGetPars(int parser,char *url,int conntimeout,int recvtimeout,int sendtimeout
   uStack_48 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_48;
   puStack_40 = &stack0xfffffffc;
-  uVar2 = FUN_0042861c(&PTR_LAB_00422dc4,1,local_8);
-  FUN_008983a4(parser,uVar2);
-  puVar1 = puStack_40;
+  obj = (undefined *)FUN_0042861c(&PTR_LAB_00422dc4,1,local_8);
+  FUN_008983a4(parser,obj);
   *in_FS_OFFSET = uStack_48;
   puStack_40 = &LAB_0068676a;
   puStack_44 = (undefined1 *)0x686762;
-  FUN_00404574(uVar2,uStack_48,puVar1);
+  _TObject_Free(obj);
   return;
 }
 
 
 // --- ImportCameras  @006af9c0  body=79  c=0/5 ---
-//   callees: FUN_00404574, FUN_004c32fc, FUN_007aa8ac, GetCameraInfoManager, GetDMScriptRoot
+//   callees: FUN_004c32fc, FUN_007aa8ac, GetCameraInfoManager, GetDMScriptRoot, _TObject_Free
 
 
 /* DWS-native: procedure ImportCameras(const filename: String; clear: Boolean) */
@@ -8810,29 +8823,26 @@ HTTPGetPars(int parser,char *url,int conntimeout,int recvtimeout,int sendtimeout
 void __stdcall ImportCameras(char *filename,bool clear)
 
 {
-  undefined1 *puVar1;
-  int iVar2;
-  undefined4 uVar3;
+  undefined *puVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_14;
   undefined1 *puStack_10;
   undefined1 *puStack_c;
-  undefined4 local_8;
+  undefined *local_8;
   
   puStack_c = (undefined1 *)0x6af9d0;
-  local_8 = FUN_004c32fc(filename,0,0);
+  local_8 = (undefined *)FUN_004c32fc(filename,0,0);
   puStack_10 = &LAB_006afa0f;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
   puStack_c = &stack0xfffffffc;
-  iVar2 = GetDMScriptRoot();
-  uVar3 = GetCameraInfoManager(*(undefined4 *)(iVar2 + 0x4c));
-  FUN_007aa8ac(uVar3,local_8,clear);
-  puVar1 = puStack_c;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetCameraInfoManager(*(undefined **)(puVar1 + 0x4c));
+  FUN_007aa8ac(puVar1,local_8,clear);
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006afa16;
   puStack_10 = (undefined1 *)0x6afa0e;
-  FUN_00404574(local_8,uStack_14,puVar1);
+  _TObject_Free(local_8);
   return;
 }
 
@@ -8846,9 +8856,8 @@ void __stdcall ImportCameras(char *filename,bool clear)
 void __stdcall ImportSnapShotToCurrentMap(char *sfile)
 
 {
-  int *piVar1;
-  char cVar2;
-  int iVar3;
+  char cVar1;
+  undefined *puVar2;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_1c;
   undefined1 *puStack_18;
@@ -8858,11 +8867,11 @@ void __stdcall ImportSnapShotToCurrentMap(char *sfile)
   puStack_18 = &LAB_006aea25;
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;
-  cVar2 = FUN_004c3618(sfile);
-  if (cVar2 != '\0') {
-    iVar3 = GetDMScriptRoot();
-    piVar1 = *(int **)(*(int *)(iVar3 + 0x4c) + 0x194);
-    (**(code **)(*piVar1 + 0x4c))(piVar1,sfile);
+  cVar1 = FUN_004c3618(sfile);
+  if (cVar1 != '\0') {
+    puVar2 = GetDMScriptRoot();
+    (**(code **)(**(int **)(*(int *)(puVar2 + 0x4c) + 0x194) + 0x4c))
+              (*(int **)(*(int *)(puVar2 + 0x4c) + 0x194),sfile);
   }
   *in_FS_OFFSET = uStack_1c;
   return;
@@ -8878,8 +8887,7 @@ void __stdcall ImportSnapShotToCurrentMap(char *sfile)
 void __stdcall ImportTextCameras(char *filename,bool clear)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_10;
   undefined1 *puStack_c;
@@ -8889,9 +8897,9 @@ void __stdcall ImportTextCameras(char *filename,bool clear)
   puStack_c = &LAB_006afaaf;
   uStack_10 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_10;
-  iVar1 = GetDMScriptRoot();
-  uVar2 = GetCameraInfoManager(*(undefined4 *)(iVar1 + 0x4c));
-  FUN_007aa9d0(uVar2,filename,clear);
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetCameraInfoManager(*(undefined **)(puVar1 + 0x4c));
+  FUN_007aa9d0(puVar1,filename,clear);
   *in_FS_OFFSET = uStack_10;
   return;
 }
@@ -8919,11 +8927,12 @@ void __stdcall Inc(int *a,int b)
 int __stdcall IndexOfLocaleTableList(char *id)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_005de0d0(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x50) + 0x13c),id);
-  return iVar1;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_005de0d0(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x13c),id);
+  return iVar2;
 }
 
 
@@ -8936,11 +8945,12 @@ int __stdcall IndexOfLocaleTableList(char *id)
 int __stdcall IndexOfLocaleTableListByFile(char *filename)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_005de124(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x50) + 0x13c),filename);
-  return iVar1;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_005de124(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x13c),filename);
+  return iVar2;
 }
 
 
@@ -8957,8 +8967,9 @@ InsertCameraTrackPoint
           float eyez)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 uVar2;
+  int iVar3;
   undefined4 extraout_ECX;
   undefined4 extraout_ECX_00;
   undefined4 extraout_ECX_01;
@@ -8967,18 +8978,18 @@ InsertCameraTrackPoint
   undefined4 extraout_ECX_04;
   
   GetDMScriptRoot();
-  iVar1 = GetCameraTrackManager();
-  if (iVar1 != 0) {
+  puVar1 = GetCameraTrackManager();
+  if (puVar1 != (undefined *)0x0) {
     GetDMScriptRoot();
-    uVar2 = GetCameraTrackManager();
-    uVar2 = FUN_005999b0(uVar2,name);
-    iVar1 = FUN_0059954c(uVar2,index);
-    FUN_00890d34(*(undefined4 *)(iVar1 + 0x14),0,extraout_ECX,eyex);
-    FUN_00890d34(*(undefined4 *)(iVar1 + 0x14),1,extraout_ECX_00,eyey);
-    FUN_00890d34(*(undefined4 *)(iVar1 + 0x14),2,extraout_ECX_01,eyez);
-    FUN_00890d34(*(undefined4 *)(iVar1 + 0x10),0,extraout_ECX_02,targetx);
-    FUN_00890d34(*(undefined4 *)(iVar1 + 0x10),1,extraout_ECX_03,targety);
-    FUN_00890d34(*(undefined4 *)(iVar1 + 0x10),2,extraout_ECX_04,targetz);
+    puVar1 = GetCameraTrackManager();
+    uVar2 = FUN_005999b0(puVar1,name);
+    iVar3 = FUN_0059954c(uVar2,index);
+    FUN_00890d34(*(undefined4 *)(iVar3 + 0x14),0,extraout_ECX,eyex);
+    FUN_00890d34(*(undefined4 *)(iVar3 + 0x14),1,extraout_ECX_00,eyey);
+    FUN_00890d34(*(undefined4 *)(iVar3 + 0x14),2,extraout_ECX_01,eyez);
+    FUN_00890d34(*(undefined4 *)(iVar3 + 0x10),0,extraout_ECX_02,targetx);
+    FUN_00890d34(*(undefined4 *)(iVar3 + 0x10),1,extraout_ECX_03,targety);
+    FUN_00890d34(*(undefined4 *)(iVar3 + 0x10),2,extraout_ECX_04,targetz);
   }
   return;
 }
@@ -9046,18 +9057,18 @@ IsChildInCircle(float centerx,float centery,float radius,char *playername,char *
 
 {
   undefined1 uVar1;
-  int iVar2;
+  undefined *puVar2;
   undefined4 uVar3;
   undefined4 uVar4;
   float fVar5;
   float fVar6;
   
-  iVar2 = GetDMScriptRoot();
-  uVar3 = FUN_0078f90c(*(undefined4 *)(*(int *)(iVar2 + 0x4c) + 0x60),playername);
+  puVar2 = GetDMScriptRoot();
+  uVar3 = FUN_0078f90c(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x60),playername);
   fVar6 = centerx + 0.5;
   fVar5 = centery + 0.5;
-  iVar2 = GetDMScriptRoot();
-  uVar4 = FUN_00710238(*(undefined4 *)(iVar2 + 0x4c));
+  puVar2 = GetDMScriptRoot();
+  uVar4 = FUN_00710238(*(undefined4 *)(puVar2 + 0x4c));
   uVar1 = FUN_00824da0(uVar4,uVar3,basename,radius,fVar5,fVar6);
   return (bool)uVar1;
 }
@@ -9089,11 +9100,11 @@ bool __stdcall IsDelimiterCharExists(char *value,int delimiter)
 bool __stdcall IsElementByHandle(int index)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706270(uVar1,index);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706270(puVar1,index);
   return iVar2 != 0;
 }
 
@@ -9120,30 +9131,31 @@ bool __stdcall IsEngine(void)
 bool __stdcall IsExistsGameObjectProperty(char *racename,char *basename)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 uVar2;
+  int iVar3;
   
-  iVar1 = GetDMScriptRoot();
-  uVar2 = FUN_00710068(*(undefined4 *)(iVar1 + 0x4c));
-  iVar1 = FUN_00572df0(uVar2,racename);
-  if (iVar1 == 0) {
-    iVar1 = 0;
+  puVar1 = GetDMScriptRoot();
+  uVar2 = FUN_00710068(*(undefined4 *)(puVar1 + 0x4c));
+  iVar3 = FUN_00572df0(uVar2,racename);
+  if (iVar3 == 0) {
+    iVar3 = 0;
   }
   else {
-    iVar1 = *(int *)(iVar1 + 0x34);
+    iVar3 = *(int *)(iVar3 + 0x34);
   }
-  if (iVar1 == 0) {
-    iVar1 = 0;
+  if (iVar3 == 0) {
+    iVar3 = 0;
   }
   else {
-    iVar1 = FUN_00573f58(iVar1,basename);
+    iVar3 = FUN_00573f58(iVar3,basename);
   }
-  return iVar1 != 0;
+  return iVar3 != 0;
 }
 
 
 // --- IsFunctionExists  @00611920  body=173  c=2/10 ---
-//   callees: FUN_00404574, FUN_00405498, FUN_00517364, FUN_00517400, FUN_00517c98, FUN_00517db4, FUN_00519134, FUN_0070e9fc, ... +2 more
+//   callees: FUN_00405498, FUN_00517364, FUN_00517400, FUN_00517c98, FUN_00517db4, FUN_00519134, FUN_0070e9fc, GetDMScriptRoot, ... +2 more
 //   callers: AddProcAddress, CreateFunction
 
 
@@ -9152,44 +9164,42 @@ bool __stdcall IsExistsGameObjectProperty(char *racename,char *basename)
 bool __stdcall IsFunctionExists(char *funcargsdesc)
 
 {
-  undefined1 *puVar1;
-  char cVar2;
-  undefined1 uVar3;
-  int iVar4;
-  undefined4 uVar5;
+  char cVar1;
+  undefined *obj;
+  undefined *puVar2;
+  char *pcVar3;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_1c;
   undefined1 *puStack_18;
   undefined1 *puStack_14;
-  int local_8;
+  char *local_8;
   
   puStack_14 = &stack0xfffffffc;
-  local_8 = 0;
+  local_8 = (char *)0x0;
   puStack_18 = &LAB_006119cd;
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;
-  iVar4 = FUN_00517364(&PTR_LAB_005187e8,1);
-  FUN_00517400(iVar4,funcargsdesc);
-  FUN_00517c98(iVar4);
-  cVar2 = FUN_00519134(iVar4,4);
-  if (((cVar2 == '\0') && (cVar2 = FUN_00519134(iVar4,5), cVar2 == '\0')) ||
-     (cVar2 = FUN_00517db4(iVar4,5), cVar2 == '\0')) {
+  obj = (undefined *)FUN_00517364(&PTR_LAB_005187e8,1);
+  FUN_00517400(obj,funcargsdesc);
+  FUN_00517c98(obj);
+  cVar1 = FUN_00519134(obj,4);
+  if (((cVar1 == '\0') && (cVar1 = FUN_00519134(obj,5), cVar1 == '\0')) ||
+     (cVar1 = FUN_00517db4(obj,5), cVar1 == '\0')) {
     _System_LStrClr(&local_8);
   }
   else {
-    FUN_00405498(&local_8,*(undefined4 *)(*(int *)(iVar4 + 0x24) + 8));
+    FUN_00405498(&local_8,*(undefined4 *)(*(int *)(obj + 0x24) + 8));
   }
-  if (local_8 != 0) {
-    uVar5 = GetDMScriptRoot();
-    FUN_0070e9fc(uVar5,local_8);
+  if (local_8 != (char *)0x0) {
+    puVar2 = GetDMScriptRoot();
+    FUN_0070e9fc(puVar2,local_8);
   }
-  FUN_00404574(iVar4);
-  puVar1 = puStack_14;
+  _TObject_Free(obj);
   *in_FS_OFFSET = uStack_1c;
   puStack_14 = &LAB_006119d4;
   puStack_18 = (undefined1 *)0x6119cc;
-  uVar3 = _System_LStrClr(&local_8,uStack_1c,puVar1);
-  return (bool)uVar3;
+  pcVar3 = _System_LStrClr(&local_8);
+  return SUB41(pcVar3,0);
 }
 
 
@@ -9276,10 +9286,10 @@ bool __stdcall IsKeyDownByName(char *sname)
 bool __stdcall IsPlayingCurrentScenarioImmediately(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  return (bool)*(undefined1 *)(iVar1 + 0x6c);
+  puVar1 = GetDMScriptRoot();
+  return (bool)puVar1[0x6c];
 }
 
 
@@ -9335,17 +9345,17 @@ IsPointInHex(float px,float py,float x0,float y0,float x1,float y1,float x2,floa
 bool __stdcall IsPointInsideCastle(float posx,float posy)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 in_ECX;
   undefined4 in_EDX;
   undefined1 unaff_BL;
   undefined1 local_10 [12];
   
   FUN_004a2144(local_10,in_EDX,in_ECX,posy,0,posx);
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) != 0) {
-    iVar1 = GetDMScriptRoot();
-    unaff_BL = FUN_0074797c(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x168),local_10);
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
+    puVar1 = GetDMScriptRoot();
+    unaff_BL = FUN_0074797c(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x168),local_10);
   }
   return (bool)unaff_BL;
 }
@@ -9360,29 +9370,30 @@ bool __stdcall IsPointInsideCastle(float posx,float posy)
 bool __stdcall IsPositionInMapWorld(float x,float y,float z)
 
 {
-  int iVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
+  int iVar4;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f8(*(undefined4 *)(iVar1 + 0x4c));
-  iVar2 = (int)*(uint *)(iVar1 + 0xd4) >> 1;
-  if (iVar2 < 0) {
-    iVar2 = iVar2 + (uint)((*(uint *)(iVar1 + 0xd4) & 1) != 0);
-  }
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f8(*(undefined4 *)(iVar1 + 0x4c));
-  iVar3 = (int)*(uint *)(iVar1 + 0xd8) >> 1;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f8(*(undefined4 *)(puVar1 + 0x4c));
+  iVar3 = (int)*(uint *)(iVar2 + 0xd4) >> 1;
   if (iVar3 < 0) {
-    iVar3 = iVar3 + (uint)((*(uint *)(iVar1 + 0xd8) & 1) != 0);
+    iVar3 = iVar3 + (uint)((*(uint *)(iVar2 + 0xd4) & 1) != 0);
   }
-  if (0.0 <= (float)iVar2 + x) {
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_007101f8(*(undefined4 *)(iVar1 + 0x4c));
-    if (((float)iVar2 + x <= (float)*(int *)(iVar1 + 0xd4)) && (0.0 <= (float)iVar3 + z)) {
-      iVar1 = GetDMScriptRoot();
-      iVar1 = FUN_007101f8(*(undefined4 *)(iVar1 + 0x4c));
-      if ((float)iVar3 + z <= (float)*(int *)(iVar1 + 0xd8)) {
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f8(*(undefined4 *)(puVar1 + 0x4c));
+  iVar4 = (int)*(uint *)(iVar2 + 0xd8) >> 1;
+  if (iVar4 < 0) {
+    iVar4 = iVar4 + (uint)((*(uint *)(iVar2 + 0xd8) & 1) != 0);
+  }
+  if (0.0 <= (float)iVar3 + x) {
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_007101f8(*(undefined4 *)(puVar1 + 0x4c));
+    if (((float)iVar3 + x <= (float)*(int *)(iVar2 + 0xd4)) && (0.0 <= (float)iVar4 + z)) {
+      puVar1 = GetDMScriptRoot();
+      iVar2 = FUN_007101f8(*(undefined4 *)(puVar1 + 0x4c));
+      if ((float)iVar4 + z <= (float)*(int *)(iVar2 + 0xd8)) {
         return true;
       }
     }
@@ -9401,14 +9412,13 @@ bool __stdcall IsPositionInMapWorld(float x,float y,float z)
 bool __stdcall IsProcessesExist(char *processes,char *delimiter,int usage)
 
 {
-  undefined1 *puVar1;
-  char cVar2;
-  undefined1 uVar3;
-  int iVar4;
-  int iVar5;
-  BOOL BVar6;
+  char cVar1;
+  int iVar2;
+  int iVar3;
+  BOOL BVar4;
+  char *pcVar5;
   int *in_FS_OFFSET;
-  undefined4 *puVar7;
+  char **ppcVar6;
   int iStack_170;
   undefined1 *puStack_16c;
   undefined1 *puStack_168;
@@ -9418,19 +9428,19 @@ bool __stdcall IsProcessesExist(char *processes,char *delimiter,int usage)
   int local_158;
   undefined1 *puStack_154;
   undefined1 *puStack_150;
-  undefined4 local_140;
+  char *local_140;
   undefined4 local_13c;
   uint local_138;
   undefined1 local_118 [260];
   int local_14;
   HANDLE local_10;
-  undefined4 local_c;
+  char *local_c;
   undefined1 local_5;
   
   puStack_150 = &stack0xfffffffc;
   puStack_15c = &stack0xfffffffc;
-  local_140 = 0;
-  local_c = 0;
+  local_140 = (char *)0x0;
+  local_c = (char *)0x0;
   puStack_154 = &LAB_00611540;
   local_158 = *in_FS_OFFSET;
   *in_FS_OFFSET = (int)&local_158;
@@ -9449,9 +9459,9 @@ bool __stdcall IsProcessesExist(char *processes,char *delimiter,int usage)
     *in_FS_OFFSET = (int)&iStack_170;
     local_13c = 0x128;
     puStack_168 = &stack0xfffffffc;
-    iVar4 = FUN_0060626c(local_10,&local_13c);
-    if (iVar4 != 0) {
-      iVar4 = 0;
+    iVar2 = FUN_0060626c(local_10,&local_13c);
+    if (iVar2 != 0) {
+      iVar2 = 0;
       local_14 = FUN_0089afc0(processes,*delimiter,0x22);
       if (local_14 < 1) {
         FUN_00405498(&local_c,processes);
@@ -9462,12 +9472,12 @@ bool __stdcall IsProcessesExist(char *processes,char *delimiter,int usage)
 LAB_00611479:
       do {
         FUN_00405670(&local_140,local_118,0x104);
-        cVar2 = FUN_0040bf2c(local_140,local_c);
-        if (cVar2 != '\0') goto LAB_006114bf;
+        cVar1 = FUN_0040bf2c(local_140,local_c);
+        if (cVar1 != '\0') goto LAB_006114bf;
         if (usage < 1) {
 LAB_006114c5:
-          iVar5 = FUN_0060628c(local_10,&local_13c);
-          if (iVar5 != 0) goto LAB_00611479;
+          iVar3 = FUN_0060628c(local_10,&local_13c);
+          if (iVar3 != 0) goto LAB_00611479;
         }
         else {
           if (usage < 0) {
@@ -9477,27 +9487,26 @@ LAB_006114c5:
 LAB_006114bf:
           local_5 = 1;
         }
-        iVar4 = iVar4 + 1;
-        puVar7 = &local_c;
+        iVar2 = iVar2 + 1;
+        ppcVar6 = &local_c;
         FUN_0089b0b8(processes,*delimiter,0x22);
-        if (local_14 <= iVar4) {
-          *in_FS_OFFSET = (int)puVar7;
-          BVar6 = CloseHandle(local_10);
-          return SUB41(BVar6,0);
+        if (local_14 <= iVar2) {
+          *in_FS_OFFSET = (int)ppcVar6;
+          BVar4 = CloseHandle(local_10);
+          return SUB41(BVar4,0);
         }
       } while( true );
     }
     FUN_00404e00();
     *in_FS_OFFSET = iStack_164;
   }
-  puVar1 = puStack_150;
   *in_FS_OFFSET = local_158;
   puStack_150 = &LAB_00611547;
   puStack_154 = (undefined1 *)0x611537;
-  _System_LStrClr(&local_140,local_158,puVar1);
+  _System_LStrClr(&local_140);
   puStack_154 = (undefined1 *)0x61153f;
-  uVar3 = _System_LStrClr(&local_c);
-  return (bool)uVar3;
+  pcVar5 = _System_LStrClr(&local_c);
+  return SUB41(pcVar5,0);
 }
 
 
@@ -9511,7 +9520,7 @@ LAB_006114bf:
 bool __stdcall IsSegmentWallsIntersect(float x0,float y0,float x1,float y1,float *xres,float yres)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined1 unaff_BL;
   float *pfVar2;
   float local_28 [2];
@@ -9519,14 +9528,14 @@ bool __stdcall IsSegmentWallsIntersect(float x0,float y0,float x1,float y1,float
   undefined1 local_1c [12];
   undefined1 local_10 [12];
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) != 0) {
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
     FUN_004a2144(local_10);
     FUN_004a2144(local_1c);
     pfVar2 = local_28;
-    iVar1 = GetDMScriptRoot();
-    unaff_BL = FUN_00747610(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x168),local_10,local_1c,pfVar2
-                           );
+    puVar1 = GetDMScriptRoot();
+    unaff_BL = FUN_00747610(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x168),local_10,local_1c,
+                            pfVar2);
     *xres = local_28[0];
     *(undefined4 *)yres = local_20;
   }
@@ -9575,11 +9584,11 @@ int __stdcall KeyPressed(int minvkcode)
 float __stdcall LastFrameTime(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   float fVar2;
   
-  iVar1 = GetDMScriptRoot();
-  fVar2 = (float)FUN_0057d0bc(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x54));
+  puVar1 = GetDMScriptRoot();
+  fVar2 = (float)FUN_0057d0bc(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x54));
   return fVar2;
 }
 
@@ -9593,13 +9602,13 @@ float __stdcall LastFrameTime(void)
 void __stdcall LensFlareDataListClear(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) != 0) {
-    iVar1 = GetDMScriptRoot();
-    FUN_007e89f0(*(undefined4 *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x50) + 0x188) + 0x13c))
-    ;
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
+    puVar1 = GetDMScriptRoot();
+    FUN_007e89f0(*(undefined4 *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x188) + 0x13c)
+                );
   }
   return;
 }
@@ -9636,7 +9645,7 @@ float __stdcall Ln(float val)
 
 
 // --- LoadImageToMaterial  @0067b66c  body=118  c=0/6 ---
-//   callees: FUN_00404574, FUN_00434d58, FUN_004e659c, FUN_00770a50, GetDMScriptRoot, GetGUIRoot
+//   callees: FUN_00434d58, FUN_004e659c, FUN_00770a50, GetDMScriptRoot, GetGUIRoot, _TObject_Free
 
 
 /* DWS-native: function LoadImageToMaterial(const simagefile: String; const smaterial: String):
@@ -9645,37 +9654,33 @@ float __stdcall Ln(float val)
 bool __stdcall LoadImageToMaterial(char *simagefile,char *smaterial)
 
 {
-  undefined1 *puVar1;
-  char cVar2;
-  undefined1 uVar3;
-  int iVar4;
-  undefined4 uVar5;
+  char cVar1;
+  undefined *puVar2;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_18;
   undefined1 *puStack_14;
   undefined1 *puStack_10;
-  int local_c;
+  undefined *local_c;
   undefined1 local_5;
   
   puStack_10 = &stack0xfffffffc;
   local_5 = 0;
-  local_c = 0;
+  local_c = (undefined *)0x0;
   puStack_14 = &LAB_0067b6e2;
   uStack_18 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_18;
-  local_c = FUN_00434d58(&PTR_LAB_0043061c,1);
-  cVar2 = FUN_004e659c(&PTR_FUN_004e62f4,simagefile,local_c);
-  if (cVar2 != '\0') {
-    iVar4 = GetDMScriptRoot();
-    uVar5 = GetGUIRoot(*(undefined4 *)(iVar4 + 0x4c));
-    local_5 = FUN_00770a50(uVar5,smaterial,*(undefined4 *)(local_c + 0xc));
+  local_c = (undefined *)FUN_00434d58(&PTR_LAB_0043061c,1);
+  cVar1 = FUN_004e659c(&PTR_FUN_004e62f4,simagefile,local_c);
+  if (cVar1 != '\0') {
+    puVar2 = GetDMScriptRoot();
+    puVar2 = GetGUIRoot(*(undefined **)(puVar2 + 0x4c));
+    local_5 = FUN_00770a50(puVar2,smaterial,*(undefined4 *)(local_c + 0xc));
   }
-  puVar1 = puStack_14;
   *in_FS_OFFSET = 0;
   puStack_14 = &LAB_0067b6e9;
   uStack_18 = 0x67b6e1;
-  uVar3 = FUN_00404574(local_c,0,puVar1);
-  return (bool)uVar3;
+  _TObject_Free(local_c);
+  return SUB41(local_c,0);
 }
 
 
@@ -9715,12 +9720,12 @@ int __stdcall LoadLibrary(char *libname)
 void __stdcall LoadPatterns(bool binload,bool objload)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) != 0) {
-    iVar1 = GetDMScriptRoot();
-    FUN_0075d81c(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x50) + 0x168),binload,objload);
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
+    puVar1 = GetDMScriptRoot();
+    FUN_0075d81c(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x168),binload,objload);
   }
   return;
 }
@@ -9735,14 +9740,14 @@ void __stdcall LoadPatterns(bool binload,bool objload)
 void __stdcall LoadSerialFromParser(int parserhnd,bool clean)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070643c(uVar1,parserhnd);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0070643c(puVar1,parserhnd);
   if (iVar2 != 0) {
-    uVar1 = GetDMScriptRoot();
-    FUN_0070c4b4(uVar1,parserhnd,clean);
+    puVar1 = GetDMScriptRoot();
+    FUN_0070c4b4(puVar1,parserhnd,clean);
   }
   return;
 }
@@ -9760,11 +9765,11 @@ LoadStreamTypeBase(int fs,undefined *typ,undefined *addr,char *nam,int sm,bool u
 
 {
   uint uVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   
   uVar1 = (uint)useproc;
-  uVar2 = GetDMScriptRoot();
-  FUN_0070bb04(uVar2,fs,typ,uVar1,sm,nam,addr);
+  puVar2 = GetDMScriptRoot();
+  FUN_0070bb04(puVar2,fs,typ,uVar1,sm,nam,addr);
   return;
 }
 
@@ -9778,12 +9783,12 @@ LoadStreamTypeBase(int fs,undefined *typ,undefined *addr,char *nam,int sm,bool u
 void __stdcall LockThreadAcquire(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0xfc) != 0) {
-    iVar1 = GetDMScriptRoot();
-    (**(code **)**(undefined4 **)(iVar1 + 0xfc))();
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0xfc) != 0) {
+    puVar1 = GetDMScriptRoot();
+    (**(code **)**(undefined4 **)(puVar1 + 0xfc))();
   }
   return;
 }
@@ -9798,12 +9803,12 @@ void __stdcall LockThreadAcquire(void)
 void __stdcall LockThreadRelease(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0xfc) != 0) {
-    iVar1 = GetDMScriptRoot();
-    (**(code **)(**(int **)(iVar1 + 0xfc) + 4))();
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0xfc) != 0) {
+    puVar1 = GetDMScriptRoot();
+    (**(code **)(**(int **)(puVar1 + 0xfc) + 4))();
   }
   return;
 }
@@ -9819,17 +9824,17 @@ void __stdcall LockThreadRelease(void)
 void __stdcall LowerTerrain(int x,int y,bool round,int mb,float delta)
 
 {
-  int iVar1;
+  undefined *puVar1;
   uint uVar2;
   uint uVar3;
   undefined4 uVar4;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) != 0) {
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
     uVar2 = (uint)round;
     uVar3 = mb & 0xff;
-    iVar1 = GetDMScriptRoot();
-    uVar4 = FUN_007101f8(*(undefined4 *)(iVar1 + 0x4c));
+    puVar1 = GetDMScriptRoot();
+    uVar4 = FUN_007101f8(*(undefined4 *)(puVar1 + 0x4c));
     FUN_0080f5dc(uVar4,x,y,delta,uVar3,uVar2);
   }
   return;
@@ -9897,12 +9902,12 @@ MergeStreamTypeBase(int fs,undefined *typdst,undefined *addr,char *nam,int sm,bo
 {
   uint uVar1;
   uint uVar2;
-  undefined4 uVar3;
+  undefined *puVar3;
   
   uVar1 = (uint)useproc;
   uVar2 = (uint)compared;
-  uVar3 = GetDMScriptRoot();
-  FUN_0070b54c(uVar3,fs,typsrc,uVar2,uVar1,sm,nam,addr,typdst);
+  puVar3 = GetDMScriptRoot();
+  FUN_0070b54c(puVar3,fs,typsrc,uVar2,uVar1,sm,nam,addr,typdst);
   return;
 }
 
@@ -9972,10 +9977,10 @@ void __stdcall MoveMem(undefined *source,undefined **dest,int count)
 void __stdcall NeedRestartGUI(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  puVar1 = GetDMScriptRoot();
+  GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
   FUN_0076c710();
   return;
 }
@@ -9994,11 +9999,11 @@ OctreeRayCastIntersect
           float *p_x,float p_y,float p_z,float *n_x,float n_y,float n_z)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   undefined1 unaff_BL;
+  float *pfVar2;
   float *pfVar3;
-  float *pfVar4;
   undefined1 local_44 [16];
   undefined1 local_34 [16];
   float local_24;
@@ -10008,14 +10013,14 @@ OctreeRayCastIntersect
   undefined4 local_10;
   undefined4 local_c;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if (iVar2 != 0) {
-    pfVar4 = &local_14;
-    pfVar3 = &local_24;
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar1 != 0) {
+    pfVar3 = &local_14;
+    pfVar2 = &local_24;
     FUN_004a21e8(local_34);
     FUN_004a21e8(local_44);
-    unaff_BL = FUN_007cd1e0(iVar2,local_44,local_34,pfVar3,pfVar4);
+    unaff_BL = FUN_007cd1e0(iVar1,local_44,local_34,pfVar2,pfVar3);
     *p_x = local_14;
     *(undefined4 *)p_y = local_10;
     *(undefined4 *)p_z = local_c;
@@ -10040,11 +10045,11 @@ OctreeRayCastIntersectChildren
           float *p_x,float p_y,float p_z,float *n_x,float n_y,float n_z)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   undefined1 unaff_BL;
+  float *pfVar2;
   float *pfVar3;
-  float *pfVar4;
   undefined1 local_44 [16];
   undefined1 local_34 [16];
   float local_24;
@@ -10054,14 +10059,14 @@ OctreeRayCastIntersectChildren
   undefined4 local_10;
   undefined4 local_c;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
-  if (iVar2 != 0) {
-    pfVar4 = &local_14;
-    pfVar3 = &local_24;
+  root = GetDMScriptRoot();
+  iVar1 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar1 != 0) {
+    pfVar3 = &local_14;
+    pfVar2 = &local_24;
     FUN_004a21e8(local_34);
     FUN_004a21e8(local_44);
-    unaff_BL = FUN_007cd1fc(iVar2,local_44,local_34,pfVar3,pfVar4);
+    unaff_BL = FUN_007cd1fc(iVar1,local_44,local_34,pfVar2,pfVar3);
     *p_x = local_14;
     *(undefined4 *)p_y = local_10;
     *(undefined4 *)p_z = local_c;
@@ -10082,20 +10087,20 @@ OctreeRayCastIntersectChildren
 void __stdcall OneSideConnectTrackNodesByHandle(int tnhandle1,int tnhandle2)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 uVar2;
-  undefined4 uVar3;
+  int iVar3;
   int iVar4;
   
-  iVar1 = GetDMScriptRoot();
-  uVar2 = FUN_007e5fa8(*(undefined4 *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 4) + 0x5c)
-                      );
-  uVar3 = GetDMScriptRoot();
-  iVar1 = FUN_007063ac(uVar3,tnhandle1);
-  uVar3 = GetDMScriptRoot();
-  iVar4 = FUN_007063ac(uVar3,tnhandle2);
-  if ((iVar1 != 0) && (iVar4 != 0)) {
-    FUN_007e5cb0(uVar2,iVar1,iVar4);
+  puVar1 = GetDMScriptRoot();
+  uVar2 = FUN_007e5fa8(*(undefined4 *)
+                        (*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x5c));
+  puVar1 = GetDMScriptRoot();
+  iVar3 = FUN_007063ac(puVar1,tnhandle1);
+  puVar1 = GetDMScriptRoot();
+  iVar4 = FUN_007063ac(puVar1,tnhandle2);
+  if ((iVar3 != 0) && (iVar4 != 0)) {
+    FUN_007e5cb0(uVar2,iVar3,iVar4);
   }
   return;
 }
@@ -10170,7 +10175,7 @@ PaintTerrain(float x,float y,int tilebrush,int cliffbrush,int waterbrush,bool ra
             int level,int size,bool round,bool reproduce)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 uVar2;
   undefined2 local_18;
   undefined2 local_16;
@@ -10181,8 +10186,8 @@ PaintTerrain(float x,float y,int tilebrush,int cliffbrush,int waterbrush,bool ra
   undefined1 local_f;
   bool local_e;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) != 0) {
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
     local_18 = (undefined2)tilebrush;
     local_16 = (undefined2)cliffbrush;
     local_14 = (undefined2)waterbrush;
@@ -10191,8 +10196,8 @@ PaintTerrain(float x,float y,int tilebrush,int cliffbrush,int waterbrush,bool ra
     local_10 = (undefined1)level;
     local_f = (undefined1)size;
     local_e = round;
-    iVar1 = GetDMScriptRoot();
-    uVar2 = FUN_007101f8(*(undefined4 *)(iVar1 + 0x4c));
+    puVar1 = GetDMScriptRoot();
+    uVar2 = FUN_007101f8(*(undefined4 *)(puVar1 + 0x4c));
     FUN_0080ef04(uVar2,&local_18,reproduce,y,x);
   }
   return;
@@ -10209,19 +10214,19 @@ PaintTerrain(float x,float y,int tilebrush,int cliffbrush,int waterbrush,bool ra
 void __stdcall PlateauTerrain(int x,int y,bool round,int mb,bool reproduce)
 
 {
-  int iVar1;
+  undefined *puVar1;
   uint uVar2;
   uint uVar3;
   uint uVar4;
   undefined4 uVar5;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) != 0) {
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
     uVar2 = (uint)round;
     uVar3 = mb & 0xff;
     uVar4 = (uint)reproduce;
-    iVar1 = GetDMScriptRoot();
-    uVar5 = FUN_007101f8(*(undefined4 *)(iVar1 + 0x4c));
+    puVar1 = GetDMScriptRoot();
+    uVar5 = FUN_007101f8(*(undefined4 *)(puVar1 + 0x4c));
     FUN_0080f710(uVar5,x,y,uVar4,uVar3,uVar2);
   }
   return;
@@ -10237,25 +10242,26 @@ void __stdcall PlateauTerrain(int x,int y,bool round,int mb,bool reproduce)
 void __stdcall PlayCurrentScenarioImmediately(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  *(undefined1 *)(iVar1 + 0x6c) = 1;
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  if (iVar1 != 0) {
-    GetDMScriptRoot();
-    iVar1 = GetPlayersCollection();
-    iVar1 = FUN_007a4b94(*(undefined4 *)(iVar1 + 0x44));
-    if (iVar1 != 0) {
-      GetDMScriptRoot();
-      iVar1 = GetPlayersCollection();
-      FUN_007a4b94(*(undefined4 *)(iVar1 + 0x44));
+  puVar1 = GetDMScriptRoot();
+  puVar1[0x6c] = 1;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  if (puVar1 != (undefined *)0x0) {
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetPlayersCollection(puVar1);
+    iVar2 = FUN_007a4b94(*(undefined4 *)(puVar1 + 0x44));
+    if (iVar2 != 0) {
+      puVar1 = GetDMScriptRoot();
+      puVar1 = GetPlayersCollection(puVar1);
+      FUN_007a4b94(*(undefined4 *)(puVar1 + 0x44));
       FUN_007a4a90();
     }
   }
-  iVar1 = GetDMScriptRoot();
-  *(undefined1 *)(iVar1 + 0x6c) = 0;
+  puVar1 = GetDMScriptRoot();
+  puVar1[0x6c] = 0;
   return;
 }
 
@@ -10364,7 +10370,7 @@ bool __stdcall PreloadAmbientThread(int thread)
   bool bVar3;
   int iVar4;
   int iVar5;
-  int iVar6;
+  undefined *puVar6;
   int *piVar7;
   
   if (thread == 0) {
@@ -10377,16 +10383,16 @@ bool __stdcall PreloadAmbientThread(int thread)
       do {
         iVar5 = FUN_00834e0c(*(undefined4 *)(thread + 8),iVar4);
         uVar1 = *(undefined4 *)(iVar5 + 0x10);
-        iVar5 = GetDMScriptRoot();
-        iVar5 = FUN_007102a4(*(undefined4 *)(iVar5 + 0x4c));
+        puVar6 = GetDMScriptRoot();
+        iVar5 = FUN_007102a4(*(undefined4 *)(puVar6 + 0x4c));
         iVar5 = FUN_00514d0c(*(undefined4 *)(*(int *)(iVar5 + 0x10) + 0x30),uVar1);
         if (iVar5 != 0) {
-          iVar6 = GetDMScriptRoot();
-          piVar7 = (int *)FUN_008351cc(*(undefined4 *)(*(int *)(iVar6 + 0x4c) + 0x88));
+          puVar6 = GetDMScriptRoot();
+          piVar7 = (int *)FUN_008351cc(*(undefined4 *)(*(int *)(puVar6 + 0x4c) + 0x88));
           cVar2 = (**(code **)(*piVar7 + 0x44))(piVar7,*(undefined4 *)(iVar5 + 0x14));
           if (cVar2 == '\0') {
-            iVar6 = GetDMScriptRoot();
-            piVar7 = (int *)FUN_008351cc(*(undefined4 *)(*(int *)(iVar6 + 0x4c) + 0x88));
+            puVar6 = GetDMScriptRoot();
+            piVar7 = (int *)FUN_008351cc(*(undefined4 *)(*(int *)(puVar6 + 0x4c) + 0x88));
             (**(code **)(*piVar7 + 0x48))(piVar7,iVar5);
           }
         }
@@ -10408,12 +10414,12 @@ bool __stdcall PreloadAmbientThread(int thread)
 void __stdcall PrepareSpaceChildren(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) != 0) {
-    iVar1 = GetDMScriptRoot();
-    FUN_00710238(*(undefined4 *)(iVar1 + 0x4c));
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
+    puVar1 = GetDMScriptRoot();
+    FUN_00710238(*(undefined4 *)(puVar1 + 0x4c));
     FUN_00828254();
   }
   return;
@@ -10429,8 +10435,7 @@ void __stdcall PrepareSpaceChildren(void)
 void __stdcall ProcessesToParserStruct(int parser)
 
 {
-  undefined1 *puVar1;
-  int iVar2;
+  int iVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_174;
   undefined4 uStack_168;
@@ -10443,7 +10448,7 @@ void __stdcall ProcessesToParserStruct(int parser)
   undefined1 local_140;
   undefined4 local_13c;
   undefined1 local_138;
-  undefined4 local_134;
+  char *local_134;
   undefined4 local_130;
   undefined4 local_12c;
   undefined1 local_10c [260];
@@ -10451,7 +10456,7 @@ void __stdcall ProcessesToParserStruct(int parser)
   
   puStack_154 = &stack0xfffffffc;
   puStack_160 = &stack0xfffffffc;
-  local_134 = 0;
+  local_134 = (char *)0x0;
   puStack_158 = &LAB_00611694;
   local_15c = *in_FS_OFFSET;
   *in_FS_OFFSET = &local_15c;
@@ -10466,18 +10471,18 @@ void __stdcall ProcessesToParserStruct(int parser)
     uStack_174 = *in_FS_OFFSET;
     *in_FS_OFFSET = &uStack_174;
     local_130 = 0x128;
-    iVar2 = FUN_0060626c(local_8,&local_130);
-    if (iVar2 != 0) {
+    iVar1 = FUN_0060626c(local_8,&local_130);
+    if (iVar1 != 0) {
       do {
-        iVar2 = FUN_00895430(parser,&DAT_006116ac);
+        iVar1 = FUN_00895430(parser,&DAT_006116ac);
         local_144 = local_10c;
         local_140 = 6;
         local_13c = local_12c;
         local_138 = 0;
         FUN_0040ddf8("%s %d",&local_144,1,&local_134);
-        _System_LStrAsg(iVar2 + 0x10,local_134);
-        iVar2 = FUN_0060628c(local_8,&local_130);
-      } while (iVar2 != 0);
+        _System_LStrAsg((char **)(iVar1 + 0x10),local_134);
+        iVar1 = FUN_0060628c(local_8,&local_130);
+      } while (iVar1 != 0);
       *in_FS_OFFSET = uStack_174;
       uStack_174 = 0x61165f;
       CloseHandle(local_8);
@@ -10486,11 +10491,10 @@ void __stdcall ProcessesToParserStruct(int parser)
     FUN_00404e00();
     *in_FS_OFFSET = uStack_168;
   }
-  puVar1 = puStack_154;
   *in_FS_OFFSET = local_15c;
   puStack_154 = &LAB_0061169b;
   puStack_158 = (undefined1 *)0x611693;
-  _System_LStrClr(&local_134,local_15c,puVar1);
+  _System_LStrClr(&local_134);
   return;
 }
 
@@ -10504,18 +10508,19 @@ void __stdcall ProcessesToParserStruct(int parser)
 int __stdcall PutDecalByName(float x,float y,char *decalname)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 uVar2;
+  int iVar3;
   undefined1 local_10 [12];
   
-  iVar1 = GetDMScriptRoot();
-  uVar2 = FUN_00710220(*(undefined4 *)(iVar1 + 0x4c));
-  iVar1 = FUN_0080c680(uVar2,decalname);
-  if (iVar1 != 0) {
+  puVar1 = GetDMScriptRoot();
+  uVar2 = FUN_00710220(*(undefined4 *)(puVar1 + 0x4c));
+  iVar3 = FUN_0080c680(uVar2,decalname);
+  if (iVar3 != 0) {
     FUN_004a2144(local_10);
-    FUN_00890d00(*(undefined4 *)(iVar1 + 0x44),local_10);
+    FUN_00890d00(*(undefined4 *)(iVar3 + 0x44),local_10);
   }
-  return iVar1;
+  return iVar3;
 }
 
 
@@ -10529,17 +10534,17 @@ int __stdcall PutDecalByName(float x,float y,char *decalname)
 void __stdcall RaiseTerrain(int x,int y,bool round,int mb,float delta)
 
 {
-  int iVar1;
+  undefined *puVar1;
   uint uVar2;
   uint uVar3;
   undefined4 uVar4;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) != 0) {
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
     uVar2 = (uint)round;
     uVar3 = mb & 0xff;
-    iVar1 = GetDMScriptRoot();
-    uVar4 = FUN_007101f8(*(undefined4 *)(iVar1 + 0x4c));
+    puVar1 = GetDMScriptRoot();
+    uVar4 = FUN_007101f8(*(undefined4 *)(puVar1 + 0x4c));
     FUN_0080f4a8(uVar4,x,y,delta,uVar3,uVar2);
   }
   return;
@@ -10555,12 +10560,12 @@ void __stdcall RaiseTerrain(int x,int y,bool round,int mb,float delta)
 float __stdcall RayCastHeight(float x,float y)
 
 {
-  int iVar1;
+  undefined *puVar1;
   float fVar2;
   undefined1 local_8 [4];
   
-  iVar1 = GetDMScriptRoot();
-  fVar2 = (float)FUN_007175f0(*(undefined4 *)(iVar1 + 0x4c),local_8);
+  puVar1 = GetDMScriptRoot();
+  fVar2 = (float)FUN_007175f0(*(undefined4 *)(puVar1 + 0x4c),local_8);
   return fVar2;
 }
 
@@ -10578,7 +10583,7 @@ RayCastTerrain(float x1,float y1,float z1,float x2,float y2,float z2,float *xres
 
 {
   undefined1 uVar1;
-  int iVar2;
+  undefined *puVar2;
   int *piVar3;
   undefined4 in_ECX;
   undefined4 in_EDX;
@@ -10605,8 +10610,8 @@ RayCastTerrain(float x1,float y1,float z1,float x2,float y2,float z2,float *xres
   else {
     pfVar5 = &local_44;
     uVar4 = 0;
-    iVar2 = GetDMScriptRoot();
-    piVar3 = (int *)FUN_007101f8(*(undefined4 *)(iVar2 + 0x4c));
+    puVar2 = GetDMScriptRoot();
+    piVar3 = (int *)FUN_007101f8(*(undefined4 *)(puVar2 + 0x4c));
     uVar1 = (**(code **)(*piVar3 + 100))(piVar3,local_14,local_34,uVar4,pfVar5);
     *xres = local_44;
     *(undefined4 *)yres = local_40;
@@ -10626,11 +10631,11 @@ bool __stdcall RayCastWater(float x,float y,float *h)
 
 {
   float fVar1;
-  int iVar2;
+  undefined *puVar2;
   float10 in_ST0;
   
-  iVar2 = GetDMScriptRoot();
-  FUN_007101f8(*(undefined4 *)(iVar2 + 0x4c));
+  puVar2 = GetDMScriptRoot();
+  FUN_007101f8(*(undefined4 *)(puVar2 + 0x4c));
   FUN_00811f68();
   *h = (float)in_ST0;
   fVar1 = *h;
@@ -10776,7 +10781,6 @@ void __stdcall ReadString(int fs,char **val)
 
 {
   undefined1 *puVar1;
-  undefined1 *puVar2;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_2c;
   undefined1 *puStack_28;
@@ -10784,11 +10788,11 @@ void __stdcall ReadString(int fs,char **val)
   undefined4 local_20;
   undefined1 *puStack_1c;
   undefined1 *puStack_18;
-  undefined4 local_8;
+  char *local_8;
   
   puStack_18 = &stack0xfffffffc;
   puStack_24 = &stack0xfffffffc;
-  local_8 = 0;
+  local_8 = (char *)0x0;
   puStack_1c = &LAB_00610176;
   local_20 = *in_FS_OFFSET;
   *in_FS_OFFSET = &local_20;
@@ -10796,21 +10800,17 @@ void __stdcall ReadString(int fs,char **val)
   uStack_2c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_2c;
   puVar1 = &stack0xfffffffc;
-  puVar2 = &stack0xfffffffc;
   if (fs != 0) {
     FUN_00846a44(fs,&local_8);
     _System_LStrAsg(val,local_8);
     puVar1 = puStack_24;
-    puVar2 = puStack_18;
   }
-  puStack_18 = puVar2;
   puStack_24 = puVar1;
-  puVar1 = puStack_18;
   *in_FS_OFFSET = uStack_2c;
   *in_FS_OFFSET = local_20;
   puStack_18 = &LAB_0061017d;
   puStack_1c = (undefined1 *)0x610175;
-  _System_LStrClr(&local_8,local_20,puVar1);
+  _System_LStrClr(&local_8);
   return;
 }
 
@@ -10848,10 +10848,10 @@ void __stdcall ReallocMem(undefined **p,int size)
 void __stdcall ReflectTrackNodeConnections(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_007e5fa8(*(undefined4 *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 4) + 0x5c));
+  puVar1 = GetDMScriptRoot();
+  FUN_007e5fa8(*(undefined4 *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x5c));
   FUN_007e4f34();
   return;
 }
@@ -10866,11 +10866,11 @@ void __stdcall ReflectTrackNodeConnections(void)
 int __stdcall RefreshFileList(char *path)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070ada0(uVar1,path);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0070ada0(puVar1,path);
   return iVar2;
 }
 
@@ -10884,10 +10884,10 @@ int __stdcall RefreshFileList(char *path)
 void __stdcall RegenerateMapNeeded(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  *(undefined1 *)(*(int *)(iVar1 + 0x4c) + 0xf1) = 1;
+  puVar1 = GetDMScriptRoot();
+  *(undefined1 *)(*(int *)(puVar1 + 0x4c) + 0xf1) = 1;
   return;
 }
 
@@ -10906,14 +10906,13 @@ RegisterGUIShortcut(bool bignorefocus,char *name,char *shortcut,char *presstype,
 {
   undefined4 uVar1;
   uint uVar2;
-  int iVar3;
-  undefined4 uVar4;
+  undefined *puVar3;
   
   uVar1 = FUN_0076b750(presstype);
   uVar2 = (uint)bignorefocus;
-  iVar3 = GetDMScriptRoot();
-  uVar4 = GetGUIRoot(*(undefined4 *)(iVar3 + 0x4c));
-  FUN_007701f0(uVar4,shortcut,"SHIFT+CTRL+ALT+LBUTTON+RBUTTON+MBUTTON",uVar2,tag,executestate,name,
+  puVar3 = GetDMScriptRoot();
+  puVar3 = GetGUIRoot(*(undefined **)(puVar3 + 0x4c));
+  FUN_007701f0(puVar3,shortcut,"SHIFT+CTRL+ALT+LBUTTON+RBUTTON+MBUTTON",uVar2,tag,executestate,name,
                uVar1);
   return;
 }
@@ -10935,14 +10934,13 @@ RegisterGUIShortcutIgnoreShift
 {
   undefined4 uVar1;
   uint uVar2;
-  int iVar3;
-  undefined4 uVar4;
+  undefined *puVar3;
   
   uVar1 = FUN_0076b750(presstype);
   uVar2 = (uint)bignorefocus;
-  iVar3 = GetDMScriptRoot();
-  uVar4 = GetGUIRoot(*(undefined4 *)(iVar3 + 0x4c));
-  FUN_007701f0(uVar4,shortcut,signoreshift,uVar2,tag,executestate,name,uVar1);
+  puVar3 = GetDMScriptRoot();
+  puVar3 = GetGUIRoot(*(undefined **)(puVar3 + 0x4c));
+  FUN_007701f0(puVar3,shortcut,signoreshift,uVar2,tag,executestate,name,uVar1);
   return;
 }
 
@@ -10957,32 +10955,32 @@ void __stdcall ReloadGUILoadProgressBar(void)
 
 {
   undefined4 uVar1;
-  undefined1 *puVar2;
-  int iVar3;
+  char *pcVar2;
+  undefined *puVar3;
+  int iVar4;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_14;
   undefined1 *puStack_10;
   undefined1 *puStack_c;
-  undefined4 local_8;
+  char *local_8;
   
   puStack_c = &stack0xfffffffc;
-  local_8 = 0;
+  local_8 = (char *)0x0;
   puStack_10 = &LAB_0067659e;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
-  iVar3 = GetDMScriptRoot();
-  uVar1 = *(undefined4 *)(*(int *)(*(int *)(iVar3 + 0x4c) + 0x5c) + 0x5c);
-  iVar3 = GetDMScriptRoot();
-  FUN_005dcbec(*(undefined4 *)(*(int *)(*(int *)(iVar3 + 0x4c) + 0x50) + 0x108),uVar1,&local_8);
-  uVar1 = local_8;
-  iVar3 = GetDMScriptRoot();
-  iVar3 = FUN_007101f0(*(undefined4 *)(iVar3 + 0x4c));
-  (**(code **)(**(int **)(iVar3 + 0x13c) + 0x170))(*(int **)(iVar3 + 0x13c),uVar1);
-  puVar2 = puStack_c;
+  puVar3 = GetDMScriptRoot();
+  uVar1 = *(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x5c) + 0x5c);
+  puVar3 = GetDMScriptRoot();
+  FUN_005dcbec(*(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x50) + 0x108),uVar1,&local_8);
+  pcVar2 = local_8;
+  puVar3 = GetDMScriptRoot();
+  iVar4 = FUN_007101f0(*(undefined4 *)(puVar3 + 0x4c));
+  (**(code **)(**(int **)(iVar4 + 0x13c) + 0x170))(*(int **)(iVar4 + 0x13c),pcVar2);
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006765a5;
   puStack_10 = (undefined1 *)0x67659d;
-  _System_LStrClr(&local_8,uStack_14,puVar2);
+  _System_LStrClr(&local_8);
   return;
 }
 
@@ -10997,32 +10995,32 @@ void __stdcall ReloadGUISaveProgressBar(void)
 
 {
   undefined4 uVar1;
-  undefined1 *puVar2;
-  int iVar3;
+  char *pcVar2;
+  undefined *puVar3;
+  int iVar4;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_14;
   undefined1 *puStack_10;
   undefined1 *puStack_c;
-  undefined4 local_8;
+  char *local_8;
   
   puStack_c = &stack0xfffffffc;
-  local_8 = 0;
+  local_8 = (char *)0x0;
   puStack_10 = &LAB_0067661a;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
-  iVar3 = GetDMScriptRoot();
-  uVar1 = *(undefined4 *)(*(int *)(*(int *)(iVar3 + 0x4c) + 0x5c) + 0x60);
-  iVar3 = GetDMScriptRoot();
-  FUN_005dcbec(*(undefined4 *)(*(int *)(*(int *)(iVar3 + 0x4c) + 0x50) + 0x108),uVar1,&local_8);
-  uVar1 = local_8;
-  iVar3 = GetDMScriptRoot();
-  iVar3 = FUN_007101f0(*(undefined4 *)(iVar3 + 0x4c));
-  (**(code **)(**(int **)(iVar3 + 0x13c) + 0x170))(*(int **)(iVar3 + 0x13c),uVar1);
-  puVar2 = puStack_c;
+  puVar3 = GetDMScriptRoot();
+  uVar1 = *(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x5c) + 0x60);
+  puVar3 = GetDMScriptRoot();
+  FUN_005dcbec(*(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x50) + 0x108),uVar1,&local_8);
+  pcVar2 = local_8;
+  puVar3 = GetDMScriptRoot();
+  iVar4 = FUN_007101f0(*(undefined4 *)(puVar3 + 0x4c));
+  (**(code **)(**(int **)(iVar4 + 0x13c) + 0x170))(*(int **)(iVar4 + 0x13c),pcVar2);
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_00676621;
   puStack_10 = (undefined1 *)0x676619;
-  _System_LStrClr(&local_8,uStack_14,puVar2);
+  _System_LStrClr(&local_8);
   return;
 }
 
@@ -11038,7 +11036,7 @@ void __stdcall ReloadGameObjectBaseName(int gohandle,char *aracename,char *anewb
 
 {
   char cVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int *piVar3;
   int iVar4;
   undefined4 uVar5;
@@ -11048,6 +11046,7 @@ void __stdcall ReloadGameObjectBaseName(int gohandle,char *aracename,char *anewb
   undefined4 uVar9;
   undefined4 uVar10;
   undefined4 uVar11;
+  undefined4 uVar12;
   undefined1 local_38 [12];
   undefined4 local_2c;
   undefined4 local_28;
@@ -11056,16 +11055,16 @@ void __stdcall ReloadGameObjectBaseName(int gohandle,char *aracename,char *anewb
   undefined1 local_1c [12];
   undefined1 local_10 [12];
   
-  uVar2 = GetDMScriptRoot();
-  piVar3 = (int *)ValidateGameObjectHandle(uVar2,gohandle);
+  puVar2 = GetDMScriptRoot();
+  piVar3 = (int *)ValidateGameObjectHandle(puVar2,gohandle);
   if (piVar3 != (int *)0x0) {
     if (aracename == (char *)0x0) {
       iVar4 = FUN_007c73fc(piVar3);
     }
     else {
-      iVar4 = GetDMScriptRoot();
-      uVar2 = FUN_00710068(*(undefined4 *)(iVar4 + 0x4c));
-      iVar4 = FUN_00572df0(uVar2,aracename);
+      puVar2 = GetDMScriptRoot();
+      uVar5 = FUN_00710068(*(undefined4 *)(puVar2 + 0x4c));
+      iVar4 = FUN_00572df0(uVar5,aracename);
     }
     if (iVar4 == 0) {
       iVar4 = 0;
@@ -11090,26 +11089,26 @@ void __stdcall ReloadGameObjectBaseName(int gohandle,char *aracename,char *anewb
         FUN_004cc430(piVar3);
         FUN_004c4b00();
       }
-      uVar2 = FUN_00573a00(iVar4);
-      FUN_007c76b8(piVar3,uVar2);
+      uVar5 = FUN_00573a00(iVar4);
+      FUN_007c76b8(piVar3,uVar5);
       FUN_00890d28(piVar3[0x12],local_10);
       FUN_00890d28(piVar3[0x13],local_1c);
+      uVar12 = 0;
       uVar11 = 0;
       uVar10 = 0;
       uVar9 = 0;
       uVar8 = 0;
       uVar7 = 0;
       uVar6 = 0;
-      uVar5 = 0;
       FUN_00890d28(piVar3[0x11],local_38);
-      uVar2 = FUN_00573ad8(iVar4);
-      FUN_007c6e28(piVar3,uVar2,local_38,uVar5,uVar6,uVar7,uVar8,uVar9,uVar10,uVar11);
+      uVar5 = FUN_00573ad8(iVar4);
+      FUN_007c6e28(piVar3,uVar5,local_38,uVar6,uVar7,uVar8,uVar9,uVar10,uVar11,uVar12);
       FUN_007c8170(piVar3);
       FUN_00890c7c(piVar3[0x12],local_10);
       FUN_00890d00(piVar3[0x13],local_1c);
-      iVar4 = GetDMScriptRoot();
-      local_24 = *(undefined4 *)(*(int *)(iVar4 + 0x4c) + 0xe0);
-      local_20 = *(undefined4 *)(*(int *)(iVar4 + 0x4c) + 0xe4);
+      puVar2 = GetDMScriptRoot();
+      local_24 = *(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0xe0);
+      local_20 = *(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0xe4);
       local_2c = 0xd2f1a9fc;
       local_28 = 0x3f50624d;
       (**(code **)(*piVar3 + 0x30))(piVar3,&local_2c);
@@ -11129,10 +11128,10 @@ void __stdcall ReloadGameObjectBaseName(int gohandle,char *aracename,char *anewb
 void __stdcall ReloadGameObjectLodActorByHandle(int gohandle,char *asubfrom,char *asubnew)
 
 {
-  undefined4 uVar1;
+  undefined *root;
   
-  uVar1 = GetDMScriptRoot();
-  ValidateGameObjectHandle(uVar1,gohandle);
+  root = GetDMScriptRoot();
+  ValidateGameObjectHandle(root,gohandle);
   FUN_0064bb60();
   return;
 }
@@ -11149,21 +11148,22 @@ void __stdcall ReloadGameObjectProperties(int gohandle,char *aracename,char *ane
 
 {
   char cVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   int iVar4;
-  int iVar5;
+  undefined4 uVar5;
+  int iVar6;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = ValidateGameObjectHandle(uVar2,gohandle);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = ValidateGameObjectHandle(puVar2,gohandle);
   if (iVar3 != 0) {
     if (aracename == (char *)0x0) {
       iVar4 = FUN_007c73fc(iVar3);
     }
     else {
-      iVar4 = GetDMScriptRoot();
-      uVar2 = FUN_00710068(*(undefined4 *)(iVar4 + 0x4c));
-      iVar4 = FUN_00572df0(uVar2,aracename);
+      puVar2 = GetDMScriptRoot();
+      uVar5 = FUN_00710068(*(undefined4 *)(puVar2 + 0x4c));
+      iVar4 = FUN_00572df0(uVar5,aracename);
     }
     if (iVar4 == 0) {
       iVar4 = 0;
@@ -11188,10 +11188,10 @@ void __stdcall ReloadGameObjectProperties(int gohandle,char *aracename,char *ane
         FUN_004cc430(iVar3);
         FUN_004c4b00();
       }
-      iVar5 = FUN_00573ad8(iVar4);
-      FUN_007c65a4(iVar3,*(undefined4 *)(iVar5 + 0x20));
-      iVar5 = FUN_00573ad8(iVar4);
-      FUN_007c65a4(iVar3,*(undefined4 *)(iVar5 + 0x50));
+      iVar6 = FUN_00573ad8(iVar4);
+      FUN_007c65a4(iVar3,*(undefined4 *)(iVar6 + 0x20));
+      iVar6 = FUN_00573ad8(iVar4);
+      FUN_007c65a4(iVar3,*(undefined4 *)(iVar6 + 0x50));
       iVar4 = FUN_00573ad8(iVar4);
       FUN_007c65a4(iVar3,*(undefined4 *)(iVar4 + 0x40));
       *(undefined1 *)(iVar3 + 0x1a8) = 1;
@@ -11211,16 +11211,16 @@ void __stdcall ReloadGameObjectProperties(int gohandle,char *aracename,char *ane
 void __stdcall ReloadProjectNeeded(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  *(undefined1 *)(*(int *)(iVar1 + 0x4c) + 0x164) = 1;
+  puVar1 = GetDMScriptRoot();
+  *(undefined1 *)(*(int *)(puVar1 + 0x4c) + 0x164) = 1;
   return;
 }
 
 
 // --- RemoveFunction  @006119e0  body=209  c=0/11 ---
-//   callees: FUN_00404574, FUN_00405498, FUN_00517364, FUN_00517400, FUN_00517c98, FUN_00517db4, FUN_00519134, FUN_00520430, ... +3 more
+//   callees: FUN_00405498, FUN_00517364, FUN_00517400, FUN_00517c98, FUN_00517db4, FUN_00519134, FUN_00520430, FUN_0070e9fc, ... +3 more
 
 
 /* DWS-native: function RemoveFunction(const funcargsdesc: string): boolean */
@@ -11228,12 +11228,11 @@ void __stdcall ReloadProjectNeeded(void)
 bool __stdcall RemoveFunction(char *funcargsdesc)
 
 {
-  undefined1 *puVar1;
-  char cVar2;
-  undefined1 uVar3;
-  int iVar4;
-  undefined4 uVar5;
-  int iVar6;
+  char cVar1;
+  undefined *obj;
+  undefined *puVar2;
+  int iVar3;
+  char *pcVar4;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_2c;
   undefined1 *puStack_28;
@@ -11241,42 +11240,41 @@ bool __stdcall RemoveFunction(char *funcargsdesc)
   undefined4 local_20;
   undefined1 *puStack_1c;
   undefined1 *puStack_18;
-  undefined4 local_8;
+  char *local_8;
   
   puStack_18 = &stack0xfffffffc;
   puStack_24 = &stack0xfffffffc;
-  local_8 = 0;
+  local_8 = (char *)0x0;
   puStack_1c = &LAB_00611abd;
   local_20 = *in_FS_OFFSET;
   *in_FS_OFFSET = &local_20;
   puStack_28 = &LAB_00611a9b;
   uStack_2c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_2c;
-  iVar4 = FUN_00517364(&PTR_LAB_005187e8,1);
-  FUN_00517400(iVar4,funcargsdesc);
-  FUN_00517c98(iVar4);
-  cVar2 = FUN_00519134(iVar4,4);
-  if (((cVar2 == '\0') && (cVar2 = FUN_00519134(iVar4,5), cVar2 == '\0')) ||
-     (cVar2 = FUN_00517db4(iVar4,5), cVar2 == '\0')) {
+  obj = (undefined *)FUN_00517364(&PTR_LAB_005187e8,1);
+  FUN_00517400(obj,funcargsdesc);
+  FUN_00517c98(obj);
+  cVar1 = FUN_00519134(obj,4);
+  if (((cVar1 == '\0') && (cVar1 = FUN_00519134(obj,5), cVar1 == '\0')) ||
+     (cVar1 = FUN_00517db4(obj,5), cVar1 == '\0')) {
     _System_LStrClr(&local_8);
   }
   else {
-    FUN_00405498(&local_8,*(undefined4 *)(*(int *)(iVar4 + 0x24) + 8));
+    FUN_00405498(&local_8,*(undefined4 *)(*(int *)(obj + 0x24) + 8));
   }
-  uVar5 = GetDMScriptRoot();
-  iVar6 = FUN_0070e9fc(uVar5,local_8);
-  if (iVar6 != 0) {
-    uVar5 = GetDMScriptRoot();
-    FUN_00520430(uVar5,iVar6);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0070e9fc(puVar2,local_8);
+  if (iVar3 != 0) {
+    puVar2 = GetDMScriptRoot();
+    FUN_00520430(puVar2,iVar3);
   }
-  FUN_00404574(iVar4);
-  puVar1 = puStack_18;
+  _TObject_Free(obj);
   *in_FS_OFFSET = uStack_2c;
   *in_FS_OFFSET = local_20;
   puStack_18 = &LAB_00611ac4;
   puStack_1c = (undefined1 *)0x611abc;
-  uVar3 = _System_LStrClr(&local_8,local_20,puVar1);
-  return (bool)uVar3;
+  pcVar4 = _System_LStrClr(&local_8);
+  return SUB41(pcVar4,0);
 }
 
 
@@ -11289,28 +11287,27 @@ bool __stdcall RemoveFunction(char *funcargsdesc)
 void __stdcall RemoveGUIChildren(int index)
 
 {
-  char cVar1;
-  undefined4 uVar2;
+  bool bVar1;
+  undefined *puVar2;
   int iVar3;
   int iVar4;
-  int iVar5;
-  undefined4 uVar6;
+  undefined4 uVar5;
   
   if ((0xfffe < index) || (index < -9)) {
-    uVar2 = GetDMScriptRoot();
-    iVar3 = GetCollectionItemByIndex(uVar2,index);
+    puVar2 = GetDMScriptRoot();
+    iVar3 = GetCollectionItemByIndex(puVar2,index);
     if (iVar3 != 0) {
       iVar4 = FUN_004c9d90(iVar3);
       iVar4 = iVar4 + -1;
       if (-1 < iVar4) {
         do {
-          uVar2 = FUN_004c9d70(iVar3,iVar4);
-          cVar1 = _System_IsClass(uVar2,&PTR_FUN_00867298);
-          if (cVar1 != '\0') {
-            uVar2 = FUN_004c9d70(iVar3,iVar4);
-            iVar5 = GetDMScriptRoot();
-            uVar6 = GetGUIRoot(*(undefined4 *)(iVar5 + 0x4c));
-            FUN_00770bb8(uVar6,uVar2);
+          puVar2 = (undefined *)FUN_004c9d70(iVar3,iVar4);
+          bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00867298);
+          if (bVar1) {
+            uVar5 = FUN_004c9d70(iVar3,iVar4);
+            puVar2 = GetDMScriptRoot();
+            puVar2 = GetGUIRoot(*(undefined **)(puVar2 + 0x4c));
+            FUN_00770bb8(puVar2,uVar5);
           }
           iVar4 = iVar4 + -1;
         } while (iVar4 != -1);
@@ -11330,17 +11327,16 @@ void __stdcall RemoveGUIChildren(int index)
 void __stdcall RemoveGUIElement(int index)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
-  int iVar3;
   
   if ((0xfffe < index) || (index < -9)) {
-    uVar1 = GetDMScriptRoot();
-    iVar2 = GetCollectionItemByIndex(uVar1,index);
+    puVar1 = GetDMScriptRoot();
+    iVar2 = GetCollectionItemByIndex(puVar1,index);
     if (iVar2 != 0) {
-      iVar3 = GetDMScriptRoot();
-      uVar1 = GetGUIRoot(*(undefined4 *)(iVar3 + 0x4c));
-      FUN_00770bb8(uVar1,iVar2);
+      puVar1 = GetDMScriptRoot();
+      puVar1 = GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
+      FUN_00770bb8(puVar1,iVar2);
     }
   }
   return;
@@ -11356,15 +11352,15 @@ void __stdcall RemoveGUIElement(int index)
 void __stdcall RemoveGUIMiniMapPrimitive(int index)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 uVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
-  uVar2 = FUN_007745b0(*(undefined4 *)(iVar1 + 700),index);
-  iVar1 = GetDMScriptRoot();
-  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
-  FUN_007745dc(*(undefined4 *)(iVar1 + 700),uVar2);
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
+  uVar2 = FUN_007745b0(*(undefined4 *)(puVar1 + 700),index);
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
+  FUN_007745dc(*(undefined4 *)(puVar1 + 700),uVar2);
   return;
 }
 
@@ -11378,11 +11374,11 @@ void __stdcall RemoveGUIMiniMapPrimitive(int index)
 void __stdcall RemoveGroupByHandle(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int *piVar2;
   
-  uVar1 = GetDMScriptRoot();
-  piVar2 = (int *)FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  piVar2 = (int *)FUN_007060d8(puVar1,grhandle);
   if (piVar2 != (int *)0x0) {
     (**(code **)(*piVar2 + -4))(piVar2,1);
   }
@@ -11417,6 +11413,7 @@ bool __stdcall RequestAmbientThread(int thread)
   bool bVar2;
   int iVar3;
   int iVar4;
+  undefined *puVar5;
   
   if (thread == 0) {
     bVar2 = false;
@@ -11428,8 +11425,8 @@ bool __stdcall RequestAmbientThread(int thread)
       do {
         iVar4 = FUN_00834e0c(*(undefined4 *)(thread + 8),iVar3);
         uVar1 = *(undefined4 *)(iVar4 + 0x10);
-        iVar4 = GetDMScriptRoot();
-        iVar4 = FUN_007102a4(*(undefined4 *)(iVar4 + 0x4c));
+        puVar5 = GetDMScriptRoot();
+        iVar4 = FUN_007102a4(*(undefined4 *)(puVar5 + 0x4c));
         iVar4 = FUN_00514d0c(*(undefined4 *)(*(int *)(iVar4 + 0x10) + 0x30),uVar1);
         if (iVar4 != 0) {
           *(undefined1 *)(iVar4 + 0x45) = 1;
@@ -11452,12 +11449,12 @@ bool __stdcall RequestAmbientThread(int thread)
 void __stdcall ResetBlendToLightPattern(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) != 0) {
-    iVar1 = GetDMScriptRoot();
-    FUN_007eb658(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x50) + 0x188));
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
+    puVar1 = GetDMScriptRoot();
+    FUN_007eb658(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x188));
   }
   return;
 }
@@ -11472,10 +11469,10 @@ void __stdcall ResetBlendToLightPattern(void)
 void __stdcall ResetPerformanceMonitor(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_0057d1b8(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x54));
+  puVar1 = GetDMScriptRoot();
+  FUN_0057d1b8(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x54));
   return;
 }
 
@@ -11489,11 +11486,11 @@ void __stdcall ResetPerformanceMonitor(void)
 void __stdcall RestartApplication(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
   *PTR_DAT_008fc9d8 = 1;
-  iVar1 = GetDMScriptRoot();
-  *(undefined1 *)(*(int *)(iVar1 + 0x4c) + 0xf0) = 1;
+  puVar1 = GetDMScriptRoot();
+  *(undefined1 *)(*(int *)(puVar1 + 0x4c) + 0xf0) = 1;
   return;
 }
 
@@ -11507,12 +11504,12 @@ void __stdcall RestartApplication(void)
 void __stdcall RestartApplicationParam(char *param)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
   *PTR_DAT_008fc9d8 = 1;
-  _System_LStrAsg(PTR_DAT_008fcdf4,param);
-  iVar1 = GetDMScriptRoot();
-  *(undefined1 *)(*(int *)(iVar1 + 0x4c) + 0xf0) = 1;
+  _System_LStrAsg((char **)PTR_DAT_008fcdf4,param);
+  puVar1 = GetDMScriptRoot();
+  *(undefined1 *)(*(int *)(puVar1 + 0x4c) + 0xf0) = 1;
   return;
 }
 
@@ -11542,25 +11539,23 @@ int __stdcall Round(float val)
 void __stdcall SafeErrorLog(char *msg)
 
 {
-  undefined1 *puVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_14;
   undefined1 *puStack_10;
   undefined1 *puStack_c;
-  undefined4 local_8;
+  char *local_8;
   
   puStack_c = &stack0xfffffffc;
-  local_8 = 0;
+  local_8 = (char *)0x0;
   puStack_10 = &LAB_0060dae2;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
   FUN_008cea24(msg,&local_8);
   FUN_00891628(DAT_008fa30c);
-  puVar1 = puStack_c;
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_0060dae9;
   puStack_10 = (undefined1 *)0x60dae1;
-  _System_LStrClr(&local_8,uStack_14,puVar1);
+  _System_LStrClr(&local_8);
   return;
 }
 
@@ -11574,25 +11569,23 @@ void __stdcall SafeErrorLog(char *msg)
 void __stdcall SafeLog(char *msg)
 
 {
-  undefined1 *puVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_14;
   undefined1 *puStack_10;
   undefined1 *puStack_c;
-  undefined4 local_8;
+  char *local_8;
   
   puStack_c = &stack0xfffffffc;
-  local_8 = 0;
+  local_8 = (char *)0x0;
   puStack_10 = &LAB_0060da4a;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
   FUN_008ce9bc(msg,&local_8);
   FUN_00891628(DAT_008fa30c);
-  puVar1 = puStack_c;
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_0060da51;
   puStack_10 = (undefined1 *)0x60da49;
-  _System_LStrClr(&local_8,uStack_14,puVar1);
+  _System_LStrClr(&local_8);
   return;
 }
 
@@ -11621,25 +11614,23 @@ void __stdcall SafeLogClose(void)
 void __stdcall SafeLogEx(char *msg)
 
 {
-  undefined1 *puVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_14;
   undefined1 *puStack_10;
   undefined1 *puStack_c;
-  undefined4 local_8;
+  char *local_8;
   
   puStack_c = &stack0xfffffffc;
-  local_8 = 0;
+  local_8 = (char *)0x0;
   puStack_10 = &LAB_0060da96;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
   FUN_008ce9a4(msg,&local_8);
   FUN_00891628(DAT_008fa30c);
-  puVar1 = puStack_c;
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_0060da9d;
   puStack_10 = (undefined1 *)0x60da95;
-  _System_LStrClr(&local_8,uStack_14,puVar1);
+  _System_LStrClr(&local_8);
   return;
 }
 
@@ -11656,24 +11647,22 @@ void __stdcall SafeLogOpen(char *msg)
   undefined4 in_ECX;
   undefined4 *in_FS_OFFSET;
   char *pcVar1;
-  char *pcVar2;
   undefined4 uStack_14;
   undefined1 *puStack_10;
   undefined1 *puStack_c;
-  undefined4 local_8;
+  char *local_8;
   
   puStack_c = &stack0xfffffffc;
-  local_8 = 0;
+  local_8 = (char *)0x0;
   puStack_10 = &LAB_0060db91;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
-  pcVar2 = "----- ";
   pcVar1 = " -----";
-  FUN_00405780(&local_8,3,in_ECX," -----",msg);
+  FUN_00405780(&local_8,3,in_ECX," -----",msg,"----- ");
   FUN_008ce5ec(local_8);
   FUN_00891628(DAT_008fa30c);
   *in_FS_OFFSET = pcVar1;
-  _System_LStrClr(&local_8,pcVar1,pcVar2,&LAB_0060db98);
+  _System_LStrClr(&local_8);
   return;
 }
 
@@ -11687,25 +11676,23 @@ void __stdcall SafeLogOpen(char *msg)
 void __stdcall SafeTimeLog(char *msg)
 
 {
-  undefined1 *puVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_14;
   undefined1 *puStack_10;
   undefined1 *puStack_c;
-  undefined4 local_8;
+  char *local_8;
   
   puStack_c = &stack0xfffffffc;
-  local_8 = 0;
+  local_8 = (char *)0x0;
   puStack_10 = &LAB_0060db2e;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
   FUN_008cea8c(msg,&local_8);
   FUN_00891628(DAT_008fa30c);
-  puVar1 = puStack_c;
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_0060db35;
   puStack_10 = (undefined1 *)0x60db2d;
-  _System_LStrClr(&local_8,uStack_14,puVar1);
+  _System_LStrClr(&local_8);
   return;
 }
 
@@ -11723,7 +11710,7 @@ void __stdcall SafeTrace(char *msg)
 
 
 // --- SameText  @0060dea0  body=18  c=0/1 ---
-//   callees: FUN_0040be30
+//   callees: _System_LStrEqu
 
 
 /* DWS-native: function SameText(const s1: String; const s2: String): Boolean */
@@ -11731,15 +11718,15 @@ void __stdcall SafeTrace(char *msg)
 bool __stdcall SameText(char *s1,char *s2)
 
 {
-  undefined1 uVar1;
+  bool bVar1;
   
-  uVar1 = FUN_0040be30(s1,s2);
-  return (bool)uVar1;
+  bVar1 = _System_LStrEqu(s1,s2);
+  return bVar1;
 }
 
 
 // --- SaveClassToFile  @006c565c  body=100  c=0/7 ---
-//   callees: FUN_00404574, FUN_0051fcb0, FUN_0070c2b4, FUN_008986c0, FUN_0089940c, FUN_00899dbc, GetDMScriptRoot
+//   callees: FUN_0051fcb0, FUN_0070c2b4, FUN_008986c0, FUN_0089940c, FUN_00899dbc, GetDMScriptRoot, _TObject_Free
 
 
 /* DWS-native: procedure SaveClassToFile(const filename, classname: String) */
@@ -11747,27 +11734,27 @@ bool __stdcall SameText(char *s1,char *s2)
 void __stdcall SaveClassToFile(char *filename,char *classname)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   undefined4 uVar3;
-  undefined4 uVar4;
+  undefined *puVar4;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0051fcb0(uVar1,classname);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0051fcb0(puVar1,classname);
   if ((iVar2 != 0) && (*(char *)(iVar2 + 0x2c) == '\a')) {
-    uVar1 = FUN_008986c0(&PTR_FUN_00894eb4,1);
-    uVar3 = FUN_00899dbc(uVar1,0,0,0,0);
-    uVar4 = GetDMScriptRoot();
-    FUN_0070c2b4(uVar4,iVar2,uVar3);
-    FUN_0089940c(uVar1,filename);
-    FUN_00404574(uVar1);
+    puVar1 = (undefined *)FUN_008986c0(&PTR_FUN_00894eb4,1);
+    uVar3 = FUN_00899dbc(puVar1,0,0,0,0);
+    puVar4 = GetDMScriptRoot();
+    FUN_0070c2b4(puVar4,iVar2,uVar3);
+    FUN_0089940c(puVar1,filename);
+    _TObject_Free(puVar1);
   }
   return;
 }
 
 
 // --- SavePresetStatsToBMP  @0060f7f8  body=415  c=0/9 ---
-//   callees: FUN_00404574, FUN_00432be8, FUN_00437030, FUN_00437600, FUN_004c32fc, FUN_004c3618, FUN_00730d6c, FUN_00731360, ... +1 more
+//   callees: FUN_00432be8, FUN_00437030, FUN_00437600, FUN_004c32fc, FUN_004c3618, FUN_00730d6c, FUN_00731360, GetDMScriptRoot, ... +1 more
 
 
 /* DWS-native: procedure SavePresetStatsToBMP(const amapfilename, abmpfilename: String) */
@@ -11776,8 +11763,9 @@ void __stdcall SavePresetStatsToBMP(char *amapfilename,char *abmpfilename)
 
 {
   char cVar1;
+  int *obj;
   int *piVar2;
-  int *piVar3;
+  undefined *puVar3;
   int iVar4;
   undefined4 uVar5;
   undefined2 extraout_var;
@@ -11793,12 +11781,12 @@ void __stdcall SavePresetStatsToBMP(char *amapfilename,char *abmpfilename)
   
   cVar1 = FUN_004c3618(amapfilename);
   if (cVar1 != '\0') {
-    piVar2 = (int *)FUN_004c32fc(amapfilename,CONCAT22(extraout_var,0x20),0);
-    piVar3 = (int *)FUN_00437030(&PTR_FUN_004308c8,1);
-    (**(code **)(*piVar2 + 0xc))(piVar2,&local_10,4);
-    (**(code **)(*piVar2 + 0xc))(piVar2,&local_14,4);
-    (**(code **)(*piVar3 + 0x40))(piVar3,local_10);
-    (**(code **)(*piVar3 + 0x34))(piVar3,local_14);
+    obj = (int *)FUN_004c32fc(amapfilename,CONCAT22(extraout_var,0x20),0);
+    piVar2 = (int *)FUN_00437030(&PTR_FUN_004308c8,1);
+    (**(code **)(*obj + 0xc))(obj,&local_10,4);
+    (**(code **)(*obj + 0xc))(obj,&local_14,4);
+    (**(code **)(*piVar2 + 0x40))(piVar2,local_10);
+    (**(code **)(*piVar2 + 0x34))(piVar2,local_14);
     if (-1 < local_10 + -1) {
       local_24 = local_10;
       local_18 = 0;
@@ -11807,33 +11795,33 @@ void __stdcall SavePresetStatsToBMP(char *amapfilename,char *abmpfilename)
           local_1c = 0;
           iVar6 = local_14;
           do {
-            (**(code **)(*piVar2 + 0xc))(piVar2,&local_8,4);
-            (**(code **)(*piVar2 + 0xc))(piVar2,&local_c,4);
+            (**(code **)(*obj + 0xc))(obj,&local_8,4);
+            (**(code **)(*obj + 0xc))(obj,&local_c,4);
             if ((local_8 < 0) || (local_c < 0)) {
               uVar7 = 0;
-              uVar5 = FUN_00437600(piVar3);
+              uVar5 = FUN_00437600(piVar2);
               FUN_00432be8(uVar5,local_18,local_1c,uVar7);
             }
             else {
-              iVar4 = GetDMScriptRoot();
-              iVar4 = FUN_00731360(*(undefined4 *)(*(int *)(*(int *)(iVar4 + 0x4c) + 0x1a8) + 0x48),
-                                   local_8);
+              puVar3 = GetDMScriptRoot();
+              iVar4 = FUN_00731360(*(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x1a8) + 0x48)
+                                   ,local_8);
               if (iVar4 == 0) {
                 uVar7 = 0;
-                uVar5 = FUN_00437600(piVar3);
+                uVar5 = FUN_00437600(piVar2);
                 FUN_00432be8(uVar5,local_18,local_1c,uVar7);
               }
               else {
                 iVar4 = FUN_00730d6c(*(undefined4 *)(iVar4 + 0x1c),local_c);
                 if (iVar4 == 0) {
                   uVar7 = 0;
-                  uVar5 = FUN_00437600(piVar3);
+                  uVar5 = FUN_00437600(piVar2);
                   FUN_00432be8(uVar5,local_18,local_1c,uVar7);
                 }
                 else {
                   iVar4 = *(int *)(iVar4 + 0x20) + *(int *)(iVar4 + 0x24) * 0x100 +
                           *(int *)(iVar4 + 0x28) * 0x10000;
-                  uVar5 = FUN_00437600(piVar3);
+                  uVar5 = FUN_00437600(piVar2);
                   FUN_00432be8(uVar5,local_18,local_1c,iVar4);
                 }
               }
@@ -11846,9 +11834,9 @@ void __stdcall SavePresetStatsToBMP(char *amapfilename,char *abmpfilename)
         local_24 = local_24 + -1;
       } while (local_24 != 0);
     }
-    (**(code **)(*piVar3 + 0x50))(piVar3,abmpfilename);
-    (**(code **)(*piVar3 + -4))(piVar3,1);
-    FUN_00404574(piVar2);
+    (**(code **)(*piVar2 + 0x50))(piVar2,abmpfilename);
+    (**(code **)(*piVar2 + -4))(piVar2,1);
+    _TObject_Free((undefined *)obj);
   }
   return;
 }
@@ -11863,14 +11851,14 @@ void __stdcall SavePresetStatsToBMP(char *amapfilename,char *abmpfilename)
 void __stdcall SaveSerialToParser(int parserhnd,bool clean)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070643c(uVar1,parserhnd);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0070643c(puVar1,parserhnd);
   if (iVar2 != 0) {
-    uVar1 = GetDMScriptRoot();
-    FUN_0070c6b4(uVar1,parserhnd,clean);
+    puVar1 = GetDMScriptRoot();
+    FUN_0070c6b4(puVar1,parserhnd,clean);
   }
   return;
 }
@@ -11888,11 +11876,11 @@ SaveStreamTypeBase(int fs,undefined *typ,undefined *addr,char *nam,int sm,bool u
 
 {
   uint uVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   
   uVar1 = (uint)useproc;
-  uVar2 = GetDMScriptRoot();
-  FUN_0070b3b4(uVar2,fs,typ,uVar1,sm,nam,addr);
+  puVar2 = GetDMScriptRoot();
+  FUN_0070b3b4(puVar2,fs,typ,uVar1,sm,nam,addr);
   return;
 }
 
@@ -11908,8 +11896,8 @@ void __stdcall ScreenToWorldRayCast(int ascreenx,int ascreeny,float *arayx,float
 
 {
   char cVar1;
-  int iVar2;
-  undefined4 uVar3;
+  undefined *puVar2;
+  undefined *puVar3;
   int *piVar4;
   float10 in_ST0;
   float10 in_ST1;
@@ -11931,36 +11919,36 @@ void __stdcall ScreenToWorldRayCast(int ascreenx,int ascreeny,float *arayx,float
   undefined1 local_18 [16];
   float local_8;
   
-  iVar2 = GetDMScriptRoot();
-  uVar3 = GetCameraManager(*(undefined4 *)(iVar2 + 0x4c));
+  puVar2 = GetDMScriptRoot();
+  puVar2 = GetCameraManager(*(undefined **)(puVar2 + 0x4c));
   puVar6 = local_44;
-  iVar2 = GetDMScriptRoot();
-  FUN_00716420(*(undefined4 *)(iVar2 + 0x4c),ascreenx,ascreeny,puVar6);
-  FUN_004ca428(uVar3,local_28);
+  puVar3 = GetDMScriptRoot();
+  FUN_00716420(*(undefined4 *)(puVar3 + 0x4c),ascreenx,ascreeny,puVar6);
+  FUN_004ca428(puVar2,local_28);
   local_20 = -local_20;
   FUN_004a21c8(local_44,local_64);
   FUN_004a257c(local_64,local_28,local_18);
   FUN_004a3418(local_18);
   pfVar7 = &local_54;
   uVar5 = 0;
-  iVar2 = GetDMScriptRoot();
-  piVar4 = (int *)FUN_007101f8(*(undefined4 *)(iVar2 + 0x4c));
+  puVar3 = GetDMScriptRoot();
+  piVar4 = (int *)FUN_007101f8(*(undefined4 *)(puVar3 + 0x4c));
   cVar1 = (**(code **)(*piVar4 + 100))(piVar4,local_28,local_18,uVar5,pfVar7);
   if (cVar1 == '\0') {
     local_4c = -local_4c;
-    FUN_004ca428(uVar3,local_64);
+    FUN_004ca428(puVar2,local_64);
     FUN_004a257c(&local_54,local_64,local_38);
     local_34 = 0;
     FUN_004a3418(local_38);
     FUN_004a215c(&local_54,local_70);
-    FUN_004ca428(uVar3,local_64);
+    FUN_004ca428(puVar2,local_64);
     FUN_004a215c(local_64,local_7c);
     FUN_005103e0(local_7c,local_70);
     local_8 = (float)in_ST0;
     FUN_004a29e8(local_18,local_38);
     local_8 = (float)((float10)local_8 / in_ST1);
     FUN_004a36cc(local_18,local_64);
-    FUN_004ca428(uVar3,local_8c);
+    FUN_004ca428(puVar2,local_8c);
     FUN_004a238c(local_8c,local_64,&local_54);
   }
   else {
@@ -12110,11 +12098,11 @@ void __stdcall SeekStreamTypeBase(int fs,undefined *typ,char *nam,int sm,bool us
 
 {
   uint uVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   
   uVar1 = (uint)useproc;
-  uVar2 = GetDMScriptRoot();
-  FUN_0070b52c(uVar2,fs,typ,uVar1,sm,nam);
+  puVar2 = GetDMScriptRoot();
+  FUN_0070b52c(puVar2,fs,typ,uVar1,sm,nam);
   return;
 }
 
@@ -12154,10 +12142,10 @@ void __stdcall SeekString(int fs)
 void __stdcall SerializedToSerialTypes(bool clean)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   
-  uVar1 = GetDMScriptRoot();
-  FUN_0070bf48(uVar1,clean);
+  puVar1 = GetDMScriptRoot();
+  FUN_0070bf48(puVar1,clean);
   return;
 }
 
@@ -12171,22 +12159,24 @@ void __stdcall SerializedToSerialTypes(bool clean)
 void __stdcall SetAbsSoundManagerListenerAsObject(bool val)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 uVar2;
+  int iVar3;
+  undefined *puVar4;
   
   if (val) {
-    iVar1 = GetDMScriptRoot();
-    uVar2 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-    FUN_004cb720(*(undefined4 *)(iVar1 + 0xc0),uVar2);
+    puVar1 = GetDMScriptRoot();
+    uVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+    puVar1 = GetDMScriptRoot();
+    iVar3 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+    FUN_004cb720(*(undefined4 *)(iVar3 + 0xc0),uVar2);
   }
   else {
-    iVar1 = GetDMScriptRoot();
-    uVar2 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-    FUN_004cb720(*(undefined4 *)(iVar1 + 0xc0),uVar2);
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetCameraManager(*(undefined **)(puVar1 + 0x4c));
+    puVar4 = GetDMScriptRoot();
+    iVar3 = FUN_007101f0(*(undefined4 *)(puVar4 + 0x4c));
+    FUN_004cb720(*(undefined4 *)(iVar3 + 0xc0),puVar1);
   }
   return;
 }
@@ -12202,9 +12192,10 @@ void __stdcall SetActiveTrackNodeList(int index)
 
 {
   int iVar1;
+  undefined *puVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = *(int *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 4) + 0x5c);
+  puVar2 = GetDMScriptRoot();
+  iVar1 = *(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) + 0x5c);
   if ((-1 < index) && (index < *(int *)(iVar1 + 0xc))) {
     *(int *)(iVar1 + 0x1c) = index;
   }
@@ -12221,32 +12212,32 @@ void __stdcall SetActiveTrackNodeList(int index)
 void __stdcall SetAllFormationLogicsMaxWidth(float cmaxwidth)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  *(float *)(*(int *)(iVar1 + 0x4c) + 0x3c) = cmaxwidth;
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  *(float *)(*(int *)(iVar1 + 0x50) + 0x3c) = cmaxwidth;
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  *(float *)(*(int *)(iVar1 + 0x54) + 0x3c) = cmaxwidth;
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  *(float *)(*(int *)(iVar1 + 0x58) + 0x3c) = cmaxwidth;
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  *(float *)(*(int *)(iVar1 + 0x5c) + 0x3c) = cmaxwidth;
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  *(float *)(*(int *)(iVar1 + 0x60) + 0x3c) = cmaxwidth;
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  *(float *)(*(int *)(iVar1 + 100) + 0x3c) = cmaxwidth;
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  *(float *)(*(int *)(iVar1 + 0x68) + 0x3c) = cmaxwidth;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  *(float *)(*(int *)(puVar1 + 0x4c) + 0x3c) = cmaxwidth;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  *(float *)(*(int *)(puVar1 + 0x50) + 0x3c) = cmaxwidth;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  *(float *)(*(int *)(puVar1 + 0x54) + 0x3c) = cmaxwidth;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  *(float *)(*(int *)(puVar1 + 0x58) + 0x3c) = cmaxwidth;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  *(float *)(*(int *)(puVar1 + 0x5c) + 0x3c) = cmaxwidth;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  *(float *)(*(int *)(puVar1 + 0x60) + 0x3c) = cmaxwidth;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  *(float *)(*(int *)(puVar1 + 100) + 0x3c) = cmaxwidth;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  *(float *)(*(int *)(puVar1 + 0x68) + 0x3c) = cmaxwidth;
   return;
 }
 
@@ -12260,14 +12251,14 @@ void __stdcall SetAllFormationLogicsMaxWidth(float cmaxwidth)
 void __stdcall SetAntiAliasing(char *val)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 uVar2;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) != 0) {
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
     uVar2 = FUN_00895358(PTR_PTR_008fbbdc,5,val,0);
-    iVar1 = GetDMScriptRoot();
-    FUN_00717968(*(undefined4 *)(iVar1 + 0x4c),uVar2);
+    puVar1 = GetDMScriptRoot();
+    FUN_00717968(*(undefined4 *)(puVar1 + 0x4c),uVar2);
   }
   return;
 }
@@ -12282,12 +12273,12 @@ void __stdcall SetAntiAliasing(char *val)
 void __stdcall SetBlendToLightPattern(char *id)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) != 0) {
-    iVar1 = GetDMScriptRoot();
-    FUN_007ea618(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x50) + 0x188),id);
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
+    puVar1 = GetDMScriptRoot();
+    FUN_007ea618(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x188),id);
   }
   return;
 }
@@ -12302,12 +12293,12 @@ void __stdcall SetBlendToLightPattern(char *id)
 void __stdcall SetBlendToLightPatternInterval(int interval)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) != 0) {
-    iVar1 = GetDMScriptRoot();
-    *(int *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x50) + 0x188) + 0x24) = interval;
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
+    puVar1 = GetDMScriptRoot();
+    *(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x188) + 0x24) = interval;
   }
   return;
 }
@@ -12322,10 +12313,10 @@ void __stdcall SetBlendToLightPatternInterval(int interval)
 void __stdcall SetBoolValueByIndex(int index,bool value)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_0086444c(*(undefined4 *)(iVar1 + 0x50),index,value);
+  puVar1 = GetDMScriptRoot();
+  FUN_0086444c(*(undefined4 *)(puVar1 + 0x50),index,value);
   return;
 }
 
@@ -12339,10 +12330,10 @@ void __stdcall SetBoolValueByIndex(int index,bool value)
 void __stdcall SetBoolValueByName(char *name,bool value)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_008641d8(*(undefined4 *)(iVar1 + 0x50),name,value);
+  puVar1 = GetDMScriptRoot();
+  FUN_008641d8(*(undefined4 *)(puVar1 + 0x50),name,value);
   return;
 }
 
@@ -12356,10 +12347,10 @@ void __stdcall SetBoolValueByName(char *name,bool value)
 void __stdcall SetClipCursor(bool val)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_00717a64(*(undefined4 *)(iVar1 + 0x4c),val);
+  puVar1 = GetDMScriptRoot();
+  FUN_00717a64(*(undefined4 *)(puVar1 + 0x4c),val);
   return;
 }
 
@@ -12373,13 +12364,14 @@ void __stdcall SetClipCursor(bool val)
 void __stdcall SetDOFEnable(bool val)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) != 0) {
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-    *(bool *)(iVar1 + 0x160) = val;
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+    *(bool *)(iVar2 + 0x160) = val;
   }
   return;
 }
@@ -12434,14 +12426,14 @@ void __stdcall SetDay(int day)
 void __stdcall SetDisplayMode(char *mode)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 uVar2;
   
-  iVar1 = GetDMScriptRoot();
+  puVar1 = GetDMScriptRoot();
   uVar2 = FUN_00895358(PTR_PTR_008fc354,3,mode,
-                       *(undefined1 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x50) + 0x19c));
-  iVar1 = GetDMScriptRoot();
-  FUN_00717b9c(*(undefined4 *)(iVar1 + 0x4c),uVar2);
+                       *(undefined1 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x19c));
+  puVar1 = GetDMScriptRoot();
+  FUN_00717b9c(*(undefined4 *)(puVar1 + 0x4c),uVar2);
   return;
 }
 
@@ -12455,13 +12447,14 @@ void __stdcall SetDisplayMode(char *mode)
 void __stdcall SetFXAAEnable(bool val)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) != 0) {
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-    *(bool *)(iVar1 + 0x162) = val;
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+    *(bool *)(iVar2 + 0x162) = val;
   }
   return;
 }
@@ -12476,11 +12469,11 @@ void __stdcall SetFXAAEnable(bool val)
 void __stdcall SetFloatValueByIndex(int index,float value)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 extraout_ECX;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_0086429c(*(undefined4 *)(iVar1 + 0x50),index,extraout_ECX,value);
+  puVar1 = GetDMScriptRoot();
+  FUN_0086429c(*(undefined4 *)(puVar1 + 0x50),index,extraout_ECX,value);
   return;
 }
 
@@ -12494,11 +12487,11 @@ void __stdcall SetFloatValueByIndex(int index,float value)
 void __stdcall SetFloatValueByName(char *name,float value)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 extraout_ECX;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_00864040(*(undefined4 *)(iVar1 + 0x50),name,extraout_ECX,value);
+  puVar1 = GetDMScriptRoot();
+  FUN_00864040(*(undefined4 *)(puVar1 + 0x50),name,extraout_ECX,value);
   return;
 }
 
@@ -12512,11 +12505,11 @@ void __stdcall SetFloatValueByName(char *name,float value)
 void __stdcall SetFogEnable(bool val)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 uVar2;
   
-  iVar1 = GetDMScriptRoot();
-  uVar2 = FUN_0057c968(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x54));
+  puVar1 = GetDMScriptRoot();
+  uVar2 = FUN_0057c968(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x54));
   FUN_004d286c(uVar2,val);
   return;
 }
@@ -12531,10 +12524,10 @@ void __stdcall SetFogEnable(bool val)
 void __stdcall SetFormatMap(int val)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  *(int *)(*(int *)(iVar1 + 0x4c) + 0x1bc) = val;
+  puVar1 = GetDMScriptRoot();
+  *(int *)(*(int *)(puVar1 + 0x4c) + 0x1bc) = val;
   return;
 }
 
@@ -12548,35 +12541,36 @@ void __stdcall SetFormatMap(int val)
 void __stdcall SetFullAmbientSoundVolume(float value)
 
 {
-  int iVar1;
+  undefined *puVar1;
   int iVar2;
   undefined4 uVar3;
   int iVar4;
+  int iVar5;
   undefined4 extraout_ECX;
   undefined4 extraout_ECX_00;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_007102a4(*(undefined4 *)(iVar1 + 0x4c));
-  iVar1 = FUN_008364a4();
-  iVar1 = iVar1 + -1;
-  if (-1 < iVar1) {
+  puVar1 = GetDMScriptRoot();
+  FUN_007102a4(*(undefined4 *)(puVar1 + 0x4c));
+  iVar2 = FUN_008364a4();
+  iVar2 = iVar2 + -1;
+  if (-1 < iVar2) {
     do {
-      iVar2 = GetDMScriptRoot();
-      uVar3 = FUN_007102a4(*(undefined4 *)(iVar2 + 0x4c));
-      iVar2 = FUN_00836280(uVar3,iVar1);
-      iVar4 = FUN_00425ddc(*(undefined4 *)(iVar2 + 8));
-      iVar4 = iVar4 + -1;
+      puVar1 = GetDMScriptRoot();
+      uVar3 = FUN_007102a4(*(undefined4 *)(puVar1 + 0x4c));
+      iVar4 = FUN_00836280(uVar3,iVar2);
+      iVar5 = FUN_00425ddc(*(undefined4 *)(iVar4 + 8));
+      iVar5 = iVar5 + -1;
       uVar3 = extraout_ECX;
-      if (-1 < iVar4) {
+      if (-1 < iVar5) {
         do {
-          FUN_00834e0c(*(undefined4 *)(iVar2 + 8),iVar4,uVar3,value);
+          FUN_00834e0c(*(undefined4 *)(iVar4 + 8),iVar5,uVar3,value);
           FUN_00834bfc();
-          iVar4 = iVar4 + -1;
+          iVar5 = iVar5 + -1;
           uVar3 = extraout_ECX_00;
-        } while (iVar4 != -1);
+        } while (iVar5 != -1);
       }
-      iVar1 = iVar1 + -1;
-    } while (iVar1 != -1);
+      iVar2 = iVar2 + -1;
+    } while (iVar2 != -1);
   }
   return;
 }
@@ -12591,10 +12585,10 @@ void __stdcall SetFullAmbientSoundVolume(float value)
 void __stdcall SetFullScreenMode(int amode)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_0057b1c4(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x54) + 0x30),amode);
+  puVar1 = GetDMScriptRoot();
+  FUN_0057b1c4(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x54) + 0x30),amode);
   return;
 }
 
@@ -12608,11 +12602,12 @@ void __stdcall SetFullScreenMode(int amode)
 void __stdcall SetGUPProgressBarFullScreen(bool value)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *(bool *)(*(int *)(iVar1 + 0x13c) + 0x28c) = value;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *(bool *)(*(int *)(iVar2 + 0x13c) + 0x28c) = value;
   return;
 }
 
@@ -12626,15 +12621,16 @@ void __stdcall SetGUPProgressBarFullScreen(bool value)
 void __stdcall SetGlobalMapGeneratorRandomKey(int randkey0,int randkey1)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  int iVar1;
+  undefined4 uVar2;
+  undefined *puVar3;
   undefined4 extraout_EDX;
   
-  uVar1 = _System_PackInt64(randkey0,randkey1);
-  iVar2 = GetDMScriptRoot();
-  iVar2 = *(int *)(*(int *)(iVar2 + 0x4c) + 0x1b0);
-  *(undefined4 *)(iVar2 + 0x108) = uVar1;
-  *(undefined4 *)(iVar2 + 0x10c) = extraout_EDX;
+  uVar2 = _System_PackInt64(randkey0,randkey1);
+  puVar3 = GetDMScriptRoot();
+  iVar1 = *(int *)(*(int *)(puVar3 + 0x4c) + 0x1b0);
+  *(undefined4 *)(iVar1 + 0x108) = uVar2;
+  *(undefined4 *)(iVar1 + 0x10c) = extraout_EDX;
   return;
 }
 
@@ -12650,12 +12646,13 @@ void __stdcall SetHeightData(int x,int y,float cheightvalue)
 {
   uint uVar1;
   char cVar2;
-  int iVar3;
+  undefined *puVar3;
   int iVar4;
   int iVar5;
+  int iVar6;
   
-  iVar3 = GetDMScriptRoot();
-  if (*(int *)(iVar3 + 0x4c) != 0) {
+  puVar3 = GetDMScriptRoot();
+  if (*(int *)(puVar3 + 0x4c) != 0) {
     GetDMScriptRoot();
     GetDMScriptRoot();
     cVar2 = FUN_004a6b30();
@@ -12664,21 +12661,21 @@ void __stdcall SetHeightData(int x,int y,float cheightvalue)
       GetDMScriptRoot();
       cVar2 = FUN_004a6b30();
       if (cVar2 != '\0') {
-        iVar3 = GetDMScriptRoot();
-        uVar1 = *(uint *)(*(int *)(*(int *)(iVar3 + 0x4c) + 0x5c) + 8);
-        iVar3 = (int)uVar1 >> 1;
-        if (iVar3 < 0) {
-          iVar3 = iVar3 + (uint)((uVar1 & 1) != 0);
+        puVar3 = GetDMScriptRoot();
+        uVar1 = *(uint *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x5c) + 8);
+        iVar5 = (int)uVar1 >> 1;
+        if (iVar5 < 0) {
+          iVar5 = iVar5 + (uint)((uVar1 & 1) != 0);
         }
-        iVar4 = GetDMScriptRoot();
-        uVar1 = *(uint *)(*(int *)(*(int *)(iVar4 + 0x4c) + 0x5c) + 0xc);
-        iVar4 = (int)uVar1 >> 1;
-        if (iVar4 < 0) {
-          iVar4 = iVar4 + (uint)((uVar1 & 1) != 0);
+        puVar3 = GetDMScriptRoot();
+        uVar1 = *(uint *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x5c) + 0xc);
+        iVar6 = (int)uVar1 >> 1;
+        if (iVar6 < 0) {
+          iVar6 = iVar6 + (uint)((uVar1 & 1) != 0);
         }
-        iVar5 = GetDMScriptRoot();
-        iVar5 = FUN_007101f8(*(undefined4 *)(iVar5 + 0x4c));
-        FUN_0082ee04(*(undefined4 *)(iVar5 + 200),iVar3 + x,iVar4 - y,cheightvalue);
+        puVar3 = GetDMScriptRoot();
+        iVar4 = FUN_007101f8(*(undefined4 *)(puVar3 + 0x4c));
+        FUN_0082ee04(*(undefined4 *)(iVar4 + 200),iVar5 + x,iVar6 - y,cheightvalue);
       }
     }
   }
@@ -12698,30 +12695,31 @@ SetHighlightRenderSettings
           (float size,float dirx,float diry,float dirz,int texs,bool scaling,bool visible)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   undefined4 local_10;
   undefined4 local_c;
   undefined4 local_8;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *(float *)(*(int *)(iVar1 + 0xec) + 0xa0) = size;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *(float *)(*(int *)(iVar2 + 0xec) + 0xa0) = size;
   FUN_004a2144(&local_10);
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  iVar1 = *(int *)(iVar1 + 0xec);
-  *(undefined4 *)(iVar1 + 0xa4) = local_10;
-  *(undefined4 *)(iVar1 + 0xa8) = local_c;
-  *(undefined4 *)(iVar1 + 0xac) = local_8;
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *(int *)(*(int *)(iVar1 + 0xec) + 0xb4) = texs;
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *(bool *)(*(int *)(iVar1 + 0xec) + 0xb0) = scaling;
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  (**(code **)(**(int **)(iVar1 + 0xec) + 0x38))(*(int **)(iVar1 + 0xec),visible);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  iVar2 = *(int *)(iVar2 + 0xec);
+  *(undefined4 *)(iVar2 + 0xa4) = local_10;
+  *(undefined4 *)(iVar2 + 0xa8) = local_c;
+  *(undefined4 *)(iVar2 + 0xac) = local_8;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *(int *)(*(int *)(iVar2 + 0xec) + 0xb4) = texs;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *(bool *)(*(int *)(iVar2 + 0xec) + 0xb0) = scaling;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  (**(code **)(**(int **)(iVar2 + 0xec) + 0x38))(*(int **)(iVar2 + 0xec),visible);
   return;
 }
 
@@ -12758,10 +12756,10 @@ void __stdcall SetHour(int hour)
 void __stdcall SetIntValueByIndex(int index,int value)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_00864350(*(undefined4 *)(iVar1 + 0x50),index,value);
+  puVar1 = GetDMScriptRoot();
+  FUN_00864350(*(undefined4 *)(puVar1 + 0x50),index,value);
   return;
 }
 
@@ -12775,10 +12773,10 @@ void __stdcall SetIntValueByIndex(int index,int value)
 void __stdcall SetIntValueByName(char *name,int value)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_008640f4(*(undefined4 *)(iVar1 + 0x50),name,value);
+  puVar1 = GetDMScriptRoot();
+  FUN_008640f4(*(undefined4 *)(puVar1 + 0x50),name,value);
   return;
 }
 
@@ -12814,9 +12812,8 @@ void __stdcall SetLensFlareAngle(float angle)
 void __stdcall SetLensFlareFileName(char *filename)
 
 {
-  undefined1 *puVar1;
-  int iVar2;
-  undefined4 uVar3;
+  int iVar1;
+  undefined4 uVar2;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_10;
   undefined1 *puStack_c;
@@ -12829,17 +12826,16 @@ void __stdcall SetLensFlareFileName(char *filename)
   *in_FS_OFFSET = &uStack_10;
   puStack_8 = &stack0xfffffffc;
   GetDMScriptRoot();
-  iVar2 = GetVisualEffectManager();
-  if (iVar2 != 0) {
+  iVar1 = GetVisualEffectManager();
+  if (iVar1 != 0) {
     GetDMScriptRoot();
-    uVar3 = GetVisualEffectManager();
-    FUN_0059ea68(uVar3,filename);
+    uVar2 = GetVisualEffectManager();
+    FUN_0059ea68(uVar2,filename);
   }
-  puVar1 = puStack_8;
   *in_FS_OFFSET = uStack_10;
   puStack_8 = &LAB_00603922;
   puStack_c = (undefined1 *)0x60391a;
-  _System_LStrClr(&filename,uStack_10,puVar1);
+  _System_LStrClr(&filename);
   return;
 }
 
@@ -12875,12 +12871,12 @@ void __stdcall SetLensFlareZOffset(float zoffset)
 void __stdcall SetLightPattern(char *id)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) != 0) {
-    iVar1 = GetDMScriptRoot();
-    FUN_007e9f78(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x50) + 0x188),id);
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
+    puVar1 = GetDMScriptRoot();
+    FUN_007e9f78(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x188),id);
   }
   return;
 }
@@ -12895,12 +12891,12 @@ void __stdcall SetLightPattern(char *id)
 void __stdcall SetLightPatternByIndex(int index)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) != 0) {
-    iVar1 = GetDMScriptRoot();
-    FUN_007e9f94(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x50) + 0x188),index);
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
+    puVar1 = GetDMScriptRoot();
+    FUN_007e9f94(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x188),index);
   }
   return;
 }
@@ -12915,11 +12911,11 @@ void __stdcall SetLightPatternByIndex(int index)
 void __stdcall SetMinMaxGridCols(int grhandle,int mincol,int maxcol)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     iVar2 = *(int *)(iVar2 + 0x14);
     *(int *)(iVar2 + 0x30) = mincol;
@@ -12938,11 +12934,11 @@ void __stdcall SetMinMaxGridCols(int grhandle,int mincol,int maxcol)
 void __stdcall SetMiniMapFrustumVisible(bool frustumvisible)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
-  *(bool *)(*(int *)(iVar1 + 700) + 0x1fc) = frustumvisible;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
+  *(bool *)(*(int *)(puVar1 + 700) + 0x1fc) = frustumvisible;
   return;
 }
 
@@ -12956,13 +12952,12 @@ void __stdcall SetMiniMapFrustumVisible(bool frustumvisible)
 bool __stdcall SetMinimapTextureToMaterial(char *material)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
   undefined1 unaff_BL;
   
-  iVar1 = GetDMScriptRoot();
-  uVar2 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
-  FUN_00770af0(uVar2,material);
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
+  FUN_00770af0(puVar1,material);
   return (bool)unaff_BL;
 }
 
@@ -13022,10 +13017,10 @@ void __stdcall SetMonth(int month)
 void __stdcall SetNameByIndex(int index,char *name)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_008644a0(*(undefined4 *)(iVar1 + 0x50),index,name);
+  puVar1 = GetDMScriptRoot();
+  FUN_008644a0(*(undefined4 *)(puVar1 + 0x50),index,name);
   return;
 }
 
@@ -13052,17 +13047,17 @@ void __stdcall SetOGLTextureLODBias(float bias)
 void __stdcall SetObjectBasedVisibilityCulling(bool val)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 uVar2;
   
   if (val) {
-    iVar1 = GetDMScriptRoot();
-    uVar2 = FUN_00710238(*(undefined4 *)(iVar1 + 0x4c));
+    puVar1 = GetDMScriptRoot();
+    uVar2 = FUN_00710238(*(undefined4 *)(puVar1 + 0x4c));
     FUN_00822024(uVar2,2);
   }
   else {
-    iVar1 = GetDMScriptRoot();
-    uVar2 = FUN_00710238(*(undefined4 *)(iVar1 + 0x4c));
+    puVar1 = GetDMScriptRoot();
+    uVar2 = FUN_00710238(*(undefined4 *)(puVar1 + 0x4c));
     FUN_00822024(uVar2,1);
   }
   return;
@@ -13083,13 +13078,13 @@ SetPerformanceView(bool atotal,bool arender,bool aprogress,bool alansend,bool al
   uint uVar1;
   uint uVar2;
   uint uVar3;
-  int iVar4;
+  undefined *puVar4;
   
   uVar1 = (uint)aprogress;
   uVar2 = (uint)alansend;
   uVar3 = (uint)alanrecv;
-  iVar4 = GetDMScriptRoot();
-  FUN_00717d8c(*(undefined4 *)(iVar4 + 0x4c),atotal,arender,uVar3,uVar2,uVar1);
+  puVar4 = GetDMScriptRoot();
+  FUN_00717d8c(*(undefined4 *)(puVar4 + 0x4c),atotal,arender,uVar3,uVar2,uVar1);
   return;
 }
 
@@ -13103,18 +13098,18 @@ SetPerformanceView(bool atotal,bool arender,bool aprogress,bool alansend,bool al
 void __stdcall SetPickedObjectsTargetPosition(float x,float y,float z)
 
 {
-  int iVar1;
+  undefined *puVar1;
   float local_10;
   float local_c;
   float local_8;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) != 0) {
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
     local_10 = x;
     local_c = y;
     local_8 = z;
-    iVar1 = GetDMScriptRoot();
-    FUN_005f2a70(*(undefined4 *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x68) + 0xf0) + 8),
+    puVar1 = GetDMScriptRoot();
+    FUN_005f2a70(*(undefined4 *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0xf0) + 8),
                  &local_10);
   }
   return;
@@ -13130,15 +13125,16 @@ void __stdcall SetPickedObjectsTargetPosition(float x,float y,float z)
 void __stdcall SetPosSoundManagerListenerAsObject(float x,float y,float z)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   undefined4 extraout_ECX;
   undefined4 extraout_ECX_00;
   undefined4 extraout_EDX;
   undefined4 extraout_EDX_00;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c),extraout_EDX,extraout_ECX,z,y,x);
-  FUN_00890ca4(*(undefined4 *)(*(int *)(iVar1 + 0xc0) + 0x44),extraout_EDX_00,extraout_ECX_00,z,y,x)
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c),extraout_EDX,extraout_ECX,z,y,x);
+  FUN_00890ca4(*(undefined4 *)(*(int *)(iVar2 + 0xc0) + 0x44),extraout_EDX_00,extraout_ECX_00,z,y,x)
   ;
   return;
 }
@@ -13153,11 +13149,11 @@ void __stdcall SetPosSoundManagerListenerAsObject(float x,float y,float z)
 void __stdcall SetProgressMaxDisabled(bool v)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  *(bool *)(iVar1 + 0xac) = v;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  puVar1[0xac] = v;
   return;
 }
 
@@ -13171,11 +13167,11 @@ void __stdcall SetProgressMaxDisabled(bool v)
 void __stdcall SetProgressPlayersPriority(int v)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   
-  GetDMScriptRoot();
-  uVar1 = GetPlayersCollection();
-  FUN_0078faec(uVar1,(undefined1)v);
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  FUN_0078faec(puVar1,(undefined1)v);
   return;
 }
 
@@ -13189,11 +13185,11 @@ void __stdcall SetProgressPlayersPriority(int v)
 void __stdcall SetProgressPlayersThread(bool v)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   
-  GetDMScriptRoot();
-  uVar1 = GetPlayersCollection();
-  FUN_0078fab8(uVar1,v);
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  FUN_0078fab8(puVar1,v);
   return;
 }
 
@@ -13207,10 +13203,10 @@ void __stdcall SetProgressPlayersThread(bool v)
 void __stdcall SetProgressingPauseMode(bool value)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_007175d0(*(undefined4 *)(iVar1 + 0x4c),value);
+  puVar1 = GetDMScriptRoot();
+  FUN_007175d0(*(undefined4 *)(puVar1 + 0x4c),value);
   return;
 }
 
@@ -13224,13 +13220,14 @@ void __stdcall SetProgressingPauseMode(bool value)
 void __stdcall SetSSAOEnable(bool val)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) != 0) {
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-    *(bool *)(iVar1 + 0x161) = val;
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+    *(bool *)(iVar2 + 0x161) = val;
   }
   return;
 }
@@ -13246,18 +13243,19 @@ void __stdcall SetSeasonType(int index)
 
 {
   undefined4 uVar1;
-  int iVar2;
+  undefined *puVar2;
   
-  iVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x5c) + 0x18) != 0) {
-    iVar2 = GetDMScriptRoot();
-    if (*(char *)(*(int *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x5c) + 0x18) + 0x18) != (char)index) {
-      iVar2 = GetDMScriptRoot();
-      FUN_00576e08(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x5c) + 0x18),index & 0xff);
-      iVar2 = GetDMScriptRoot();
-      uVar1 = *(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x5c) + 0x18);
-      iVar2 = GetDMScriptRoot();
-      FUN_00739268(*(undefined4 *)(*(int *)(iVar2 + 0x4c) + 0x5c),uVar1);
+  puVar2 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 0x18) != 0) {
+    puVar2 = GetDMScriptRoot();
+    if (*(char *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 0x18) + 0x18) != (char)index)
+    {
+      puVar2 = GetDMScriptRoot();
+      FUN_00576e08(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 0x18),index & 0xff);
+      puVar2 = GetDMScriptRoot();
+      uVar1 = *(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 0x18);
+      puVar2 = GetDMScriptRoot();
+      FUN_00739268(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x5c),uVar1);
     }
   }
   return;
@@ -13341,22 +13339,22 @@ void __stdcall SetTextureFilteringQuality(char *val)
 
 {
   char cVar1;
-  int iVar2;
+  undefined *puVar2;
   uint uVar3;
   undefined4 uVar4;
   
-  iVar2 = GetDMScriptRoot();
-  if (*(int *)(iVar2 + 0x4c) != 0) {
-    iVar2 = GetDMScriptRoot();
-    uVar3 = FUN_0057d3a0(*(undefined4 *)(*(int *)(iVar2 + 0x4c) + 0x54));
+  puVar2 = GetDMScriptRoot();
+  if (*(int *)(puVar2 + 0x4c) != 0) {
+    puVar2 = GetDMScriptRoot();
+    uVar3 = FUN_0057d3a0(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x54));
     uVar4 = FUN_00895358(PTR_PTR_008fc2a4,5,val,uVar3 & 0x7f);
-    iVar2 = GetDMScriptRoot();
-    cVar1 = FUN_0057d3a0(*(undefined4 *)(*(int *)(iVar2 + 0x4c) + 0x54));
+    puVar2 = GetDMScriptRoot();
+    cVar1 = FUN_0057d3a0(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x54));
     if ((char)uVar4 != cVar1) {
-      iVar2 = GetDMScriptRoot();
-      FUN_0057d328(*(undefined4 *)(*(int *)(iVar2 + 0x4c) + 0x54),uVar4);
-      iVar2 = GetDMScriptRoot();
-      FUN_00754088(*(undefined4 *)(*(int *)(iVar2 + 0x4c) + 0x50),1);
+      puVar2 = GetDMScriptRoot();
+      FUN_0057d328(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x54),uVar4);
+      puVar2 = GetDMScriptRoot();
+      FUN_00754088(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x50),1);
     }
   }
   return;
@@ -13372,15 +13370,16 @@ void __stdcall SetTextureFilteringQuality(char *val)
 void __stdcall SetTileIndex(int i,int j,int tile)
 
 {
-  int iVar1;
+  undefined *puVar1;
   uint uVar2;
+  int iVar3;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) != 0) {
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
     uVar2 = tile & 0xff;
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_007101f8(*(undefined4 *)(iVar1 + 0x4c));
-    FUN_008326b8(*(undefined4 *)(iVar1 + 200),i,j,uVar2);
+    puVar1 = GetDMScriptRoot();
+    iVar3 = FUN_007101f8(*(undefined4 *)(puVar1 + 0x4c));
+    FUN_008326b8(*(undefined4 *)(iVar3 + 200),i,j,uVar2);
   }
   return;
 }
@@ -13395,16 +13394,17 @@ void __stdcall SetTileIndex(int i,int j,int tile)
 void __stdcall SetTimeSpeedFactor(float factor)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   undefined4 extraout_ECX;
   undefined4 extraout_ECX_00;
   undefined4 extraout_EDX;
   undefined4 extraout_EDX_00;
   
   if (0.0 < factor) {
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_00710228(*(undefined4 *)(iVar1 + 0x4c),extraout_EDX,extraout_ECX,factor);
-    FUN_00872e6c(*(undefined4 *)(iVar1 + 0xa4),extraout_EDX_00,extraout_ECX_00,factor);
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_00710228(*(undefined4 *)(puVar1 + 0x4c),extraout_EDX,extraout_ECX,factor);
+    FUN_00872e6c(*(undefined4 *)(iVar2 + 0xa4),extraout_EDX_00,extraout_ECX_00,factor);
   }
   return;
 }
@@ -13419,14 +13419,14 @@ void __stdcall SetTimeSpeedFactor(float factor)
 void __stdcall SetVSyncMode(char *val)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 uVar2;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) != 0) {
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
     uVar2 = FUN_00895358(PTR_PTR_008fc400,1,val,1);
-    iVar1 = GetDMScriptRoot();
-    FUN_0057c9f4(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x54),uVar2);
+    puVar1 = GetDMScriptRoot();
+    FUN_0057c9f4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x54),uVar2);
   }
   return;
 }
@@ -13441,10 +13441,10 @@ void __stdcall SetVSyncMode(char *val)
 void __stdcall SetValueByIndex(int index,char *value)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_0086422c(*(undefined4 *)(iVar1 + 0x50),index,value);
+  puVar1 = GetDMScriptRoot();
+  FUN_0086422c(*(undefined4 *)(puVar1 + 0x50),index,value);
   return;
 }
 
@@ -13458,10 +13458,10 @@ void __stdcall SetValueByIndex(int index,char *value)
 void __stdcall SetValueByName(char *name,char *value)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_00863fd0(*(undefined4 *)(iVar1 + 0x50),name,value);
+  puVar1 = GetDMScriptRoot();
+  FUN_00863fd0(*(undefined4 *)(puVar1 + 0x50),name,value);
   return;
 }
 
@@ -13475,10 +13475,10 @@ void __stdcall SetValueByName(char *name,char *value)
 void __stdcall SetVarsCount(int count)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_008644b8(*(undefined4 *)(iVar1 + 0x50),count);
+  puVar1 = GetDMScriptRoot();
+  FUN_008644b8(*(undefined4 *)(puVar1 + 0x50),count);
   return;
 }
 
@@ -13492,17 +13492,17 @@ void __stdcall SetVarsCount(int count)
 void __stdcall SetVisibilityCulling(bool val)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 uVar2;
   
   if (val) {
-    iVar1 = GetDMScriptRoot();
-    uVar2 = FUN_00710238(*(undefined4 *)(iVar1 + 0x4c));
+    puVar1 = GetDMScriptRoot();
+    uVar2 = FUN_00710238(*(undefined4 *)(puVar1 + 0x4c));
     FUN_00822024(uVar2,1);
   }
   else {
-    iVar1 = GetDMScriptRoot();
-    uVar2 = FUN_00710238(*(undefined4 *)(iVar1 + 0x4c));
+    puVar1 = GetDMScriptRoot();
+    uVar2 = FUN_00710238(*(undefined4 *)(puVar1 + 0x4c));
     FUN_00822024(uVar2,0);
   }
   return;
@@ -13600,26 +13600,26 @@ int __stdcall SizeFile(int fs)
 int __stdcall SizeOfSerialTypes(void)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
+  int iVar2;
   int *piVar3;
   int iVar4;
   int iVar5;
   int iVar6;
   
   iVar6 = 0;
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_0052012c(*(undefined4 *)(iVar1 + 0xb4));
-  if (-1 < iVar1 + -1) {
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0052012c(*(undefined4 *)(puVar1 + 0xb4));
+  if (-1 < iVar2 + -1) {
     iVar5 = 0;
     do {
-      uVar2 = GetDMScriptRoot();
-      piVar3 = (int *)FUN_0070afa0(uVar2,iVar5);
+      puVar1 = GetDMScriptRoot();
+      piVar3 = (int *)FUN_0070afa0(puVar1,iVar5);
       iVar4 = (**(code **)(*piVar3 + 8))();
       iVar6 = iVar6 + iVar4;
       iVar5 = iVar5 + 1;
-      iVar1 = iVar1 + -1;
-    } while (iVar1 != 0);
+      iVar2 = iVar2 + -1;
+    } while (iVar2 != 0);
   }
   return iVar6;
 }
@@ -13677,17 +13677,17 @@ void __stdcall Sleep(int milisecvalue)
 void __stdcall SmoothTerrain(int x,int y,bool round,int mb)
 
 {
-  int iVar1;
+  undefined *puVar1;
   uint uVar2;
   uint uVar3;
   undefined4 uVar4;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) != 0) {
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
     uVar2 = (uint)round;
     uVar3 = mb & 0xff;
-    iVar1 = GetDMScriptRoot();
-    uVar4 = FUN_007101f8(*(undefined4 *)(iVar1 + 0x4c));
+    puVar1 = GetDMScriptRoot();
+    uVar4 = FUN_007101f8(*(undefined4 *)(puVar1 + 0x4c));
     FUN_0080f848(uVar4,x,y,uVar3,uVar2);
   }
   return;
@@ -13732,19 +13732,19 @@ float __stdcall Sqrt(float val)
 void __stdcall StandPattern(int plhandle,char *patternname,float standx,float standz,float rotangle)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
+  int iVar2;
   int iVar3;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) != 0) {
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_0075d11c(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x50) + 0x168),
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_0075d11c(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x168),
                          patternname);
-    uVar2 = GetDMScriptRoot();
-    iVar3 = FUN_00706180(uVar2,plhandle);
-    if ((iVar1 != 0) && (iVar3 != 0)) {
-      FUN_0075c228(iVar1,iVar3,0,rotangle,standz,standx);
+    puVar1 = GetDMScriptRoot();
+    iVar3 = FUN_00706180(puVar1,plhandle);
+    if ((iVar2 != 0) && (iVar3 != 0)) {
+      FUN_0075c228(iVar2,iVar3,0,rotangle,standz,standx);
     }
   }
   return;
@@ -13752,7 +13752,7 @@ void __stdcall StandPattern(int plhandle,char *patternname,float standx,float st
 
 
 // --- StandPatternAdv  @006b2930  body=525  c=0/19 ---
-//   callees: FUN_00405424, FUN_00405498, FUN_0040570c, FUN_004058b0, FUN_0040be30, FUN_0040c758, FUN_00425ddc, FUN_00706180, ... +11 more
+//   callees: FUN_00405498, FUN_0040570c, FUN_004058b0, FUN_0040c758, FUN_00425ddc, FUN_00706180, FUN_0075c228, FUN_0075d11c, ... +11 more
 
 
 /* DWS-native: function StandPatternAdv(const plhandle: Integer; const patternname: String; const
@@ -13764,27 +13764,28 @@ StandPatternAdv(int plhandle,char *patternname,float standx,float standz,float r
                bool movetopar,char *grname,char *parbase,int parind)
 
 {
-  undefined1 *puVar1;
-  char cVar2;
+  bool bVar1;
+  undefined *puVar2;
   int iVar3;
-  undefined4 uVar4;
-  int iVar5;
+  int iVar4;
+  undefined4 uVar5;
   int iVar6;
+  char **array_ptr;
   int iVar7;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_34;
   undefined1 *puStack_30;
   undefined1 *puStack_2c;
-  undefined4 local_1c;
+  char *local_1c;
   undefined4 local_18;
   int local_14;
-  undefined4 local_10;
+  char *local_10;
   int local_c;
   int local_8;
   
-  local_1c = 0;
+  local_1c = (char *)0x0;
   local_18 = 0;
-  local_10 = 0;
+  local_10 = (char *)0x0;
   puStack_2c = (undefined1 *)0x6b294c;
   FUN_004058b0(grname);
   puStack_2c = (undefined1 *)0x6b2954;
@@ -13793,34 +13794,34 @@ StandPatternAdv(int plhandle,char *patternname,float standx,float standz,float r
   uStack_34 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_34;
   puStack_2c = &stack0xfffffffc;
-  iVar3 = GetDMScriptRoot();
-  if (*(int *)(iVar3 + 0x4c) != 0) {
-    iVar3 = GetDMScriptRoot();
-    iVar3 = FUN_0075d11c(*(undefined4 *)(*(int *)(*(int *)(iVar3 + 0x4c) + 0x50) + 0x168),
+  puVar2 = GetDMScriptRoot();
+  if (*(int *)(puVar2 + 0x4c) != 0) {
+    puVar2 = GetDMScriptRoot();
+    iVar3 = FUN_0075d11c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x168),
                          patternname);
-    uVar4 = GetDMScriptRoot();
-    iVar5 = FUN_00706180(uVar4,plhandle);
-    if ((iVar3 != 0) && (iVar5 != 0)) {
-      local_8 = FUN_0078edec(iVar5);
-      FUN_0075c228(iVar3,iVar5,0,rotangle,standz,standx);
+    puVar2 = GetDMScriptRoot();
+    iVar4 = FUN_00706180(puVar2,plhandle);
+    if ((iVar3 != 0) && (iVar4 != 0)) {
+      local_8 = FUN_0078edec(iVar4);
+      FUN_0075c228(iVar3,iVar4,0,rotangle,standz,standx);
       if (makegr) {
         if (grname == (char *)0x0) {
-          uVar4 = FUN_00425ddc(*(undefined4 *)(iVar5 + 0x30));
-          FUN_0040c758(uVar4,&local_18);
+          uVar5 = FUN_00425ddc(*(undefined4 *)(iVar4 + 0x30));
+          FUN_0040c758(uVar5,&local_18);
           FUN_0040570c(&local_10,"group.",local_18);
         }
         else {
           FUN_00405498(&local_10,grname);
         }
-        local_c = FUN_0078ee04(iVar5);
-        _System_LStrAsg(local_c + 0xc,local_10);
-        iVar3 = FUN_0078edec(iVar5);
+        local_c = FUN_0078ee04(iVar4);
+        _System_LStrAsg((char **)(local_c + 0xc),local_10);
+        iVar3 = FUN_0078edec(iVar4);
         iVar3 = iVar3 + -1;
         if (local_8 - iVar3 == 0 || local_8 < iVar3) {
           iVar7 = (local_8 - iVar3) + -1;
           do {
-            uVar4 = FUN_0078e3e8(iVar5,iVar3);
-            FUN_007b1d74(local_c,uVar4);
+            uVar5 = FUN_0078e3e8(iVar4,iVar3);
+            FUN_007b1d74(local_c,uVar5);
             iVar3 = iVar3 + -1;
             iVar7 = iVar7 + 1;
           } while (iVar7 != 0);
@@ -13829,16 +13830,16 @@ StandPatternAdv(int plhandle,char *patternname,float standx,float standz,float r
       if (movetopar) {
         local_14 = 0;
         if (parbase != (char *)0x0) {
-          iVar3 = FUN_0078edec(iVar5);
+          iVar3 = FUN_0078edec(iVar4);
           iVar3 = iVar3 + -1;
           if (local_8 - iVar3 == 0 || local_8 < iVar3) {
             iVar7 = (local_8 - iVar3) + -1;
             do {
-              uVar4 = FUN_0078e3e8(iVar5,iVar3);
-              FUN_007c7db8(uVar4,&local_1c);
-              cVar2 = FUN_0040be30(local_1c,parbase);
-              if (cVar2 != '\0') {
-                local_14 = FUN_0078e3e8(iVar5,iVar3);
+              uVar5 = FUN_0078e3e8(iVar4,iVar3);
+              FUN_007c7db8(uVar5,&local_1c);
+              bVar1 = _System_LStrEqu(local_1c,parbase);
+              if (bVar1) {
+                local_14 = FUN_0078e3e8(iVar4,iVar3);
                 break;
               }
               iVar3 = iVar3 + -1;
@@ -13848,20 +13849,20 @@ StandPatternAdv(int plhandle,char *patternname,float standx,float standz,float r
         }
         if (local_14 == 0) {
           iVar3 = parind + local_8;
-          if ((iVar3 < local_8) || (iVar7 = FUN_0078edec(iVar5), iVar7 <= iVar3)) {
-            local_14 = FUN_0078e3e8(iVar5,local_8);
+          if ((iVar3 < local_8) || (iVar7 = FUN_0078edec(iVar4), iVar7 <= iVar3)) {
+            local_14 = FUN_0078e3e8(iVar4,local_8);
           }
           else {
-            local_14 = FUN_0078e3e8(iVar5,iVar3);
+            local_14 = FUN_0078e3e8(iVar4,iVar3);
           }
         }
         if (local_14 != 0) {
-          iVar3 = FUN_0078edec(iVar5);
+          iVar3 = FUN_0078edec(iVar4);
           iVar3 = iVar3 + -1;
           if (local_8 - iVar3 == 0 || local_8 < iVar3) {
             iVar7 = (local_8 - iVar3) + -1;
             do {
-              iVar6 = FUN_0078e3e8(iVar5,iVar3);
+              iVar6 = FUN_0078e3e8(iVar4,iVar3);
               if (iVar6 != local_14) {
                 FUN_007cfed0(iVar6,local_14);
               }
@@ -13873,16 +13874,16 @@ StandPatternAdv(int plhandle,char *patternname,float standx,float standz,float r
       }
     }
   }
-  puVar1 = puStack_2c;
   *in_FS_OFFSET = uStack_34;
   puStack_2c = &LAB_006b2b44;
   puStack_30 = (undefined1 *)0x6b2b27;
-  FUN_00405424(&local_1c,2,puVar1);
+  _System_LStrArrayClr(&local_1c,2);
   puStack_30 = (undefined1 *)0x6b2b2f;
   _System_LStrClr(&local_10);
+  array_ptr = &grname;
   puStack_30 = (undefined1 *)0x6b2b3c;
-  iVar3 = FUN_00405424(&grname,2);
-  return iVar3;
+  _System_LStrArrayClr(array_ptr,2);
+  return (int)array_ptr;
 }
 
 
@@ -13899,19 +13900,19 @@ StandPatternWithAngle
           float maxangle)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
+  int iVar2;
   int iVar3;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) != 0) {
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_0075d11c(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x50) + 0x168),
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_0075d11c(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x168),
                          patternname);
-    uVar2 = GetDMScriptRoot();
-    iVar3 = FUN_00706180(uVar2,plhandle);
-    if ((iVar1 != 0) && (iVar3 != 0)) {
-      FUN_00755f30(iVar1,iVar3,0,maxangle,minangle,rotangle,standz,standx);
+    puVar1 = GetDMScriptRoot();
+    iVar3 = FUN_00706180(puVar1,plhandle);
+    if ((iVar2 != 0) && (iVar3 != 0)) {
+      FUN_00755f30(iVar2,iVar3,0,maxangle,minangle,rotangle,standz,standx);
     }
   }
   return;
@@ -13919,7 +13920,7 @@ StandPatternWithAngle
 
 
 // --- StandPatternWithAngleAdv  @006b2b60  body=531  c=0/19 ---
-//   callees: FUN_00405424, FUN_00405498, FUN_0040570c, FUN_004058b0, FUN_0040be30, FUN_0040c758, FUN_00425ddc, FUN_00706180, ... +11 more
+//   callees: FUN_00405498, FUN_0040570c, FUN_004058b0, FUN_0040c758, FUN_00425ddc, FUN_00706180, FUN_00755f30, FUN_0075d11c, ... +11 more
 
 
 /* DWS-native: function StandPatternWithAngleAdv(const plhandle: Integer; const patternname: String;
@@ -13932,27 +13933,28 @@ StandPatternWithAngleAdv
           float maxangle,bool makegr,bool movetopar,char *grname,char *parbase,int parind)
 
 {
-  undefined1 *puVar1;
-  char cVar2;
+  bool bVar1;
+  undefined *puVar2;
   int iVar3;
-  undefined4 uVar4;
-  int iVar5;
+  int iVar4;
+  undefined4 uVar5;
   int iVar6;
+  char **array_ptr;
   int iVar7;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_34;
   undefined1 *puStack_30;
   undefined1 *puStack_2c;
-  undefined4 local_1c;
+  char *local_1c;
   undefined4 local_18;
   int local_14;
-  undefined4 local_10;
+  char *local_10;
   int local_c;
   int local_8;
   
-  local_1c = 0;
+  local_1c = (char *)0x0;
   local_18 = 0;
-  local_10 = 0;
+  local_10 = (char *)0x0;
   puStack_2c = (undefined1 *)0x6b2b7c;
   FUN_004058b0(grname);
   puStack_2c = (undefined1 *)0x6b2b84;
@@ -13961,34 +13963,34 @@ StandPatternWithAngleAdv
   uStack_34 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_34;
   puStack_2c = &stack0xfffffffc;
-  iVar3 = GetDMScriptRoot();
-  if (*(int *)(iVar3 + 0x4c) != 0) {
-    iVar3 = GetDMScriptRoot();
-    iVar3 = FUN_0075d11c(*(undefined4 *)(*(int *)(*(int *)(iVar3 + 0x4c) + 0x50) + 0x168),
+  puVar2 = GetDMScriptRoot();
+  if (*(int *)(puVar2 + 0x4c) != 0) {
+    puVar2 = GetDMScriptRoot();
+    iVar3 = FUN_0075d11c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x168),
                          patternname);
-    uVar4 = GetDMScriptRoot();
-    iVar5 = FUN_00706180(uVar4,plhandle);
-    if ((iVar3 != 0) && (iVar5 != 0)) {
-      local_8 = FUN_0078edec(iVar5);
-      FUN_00755f30(iVar3,iVar5,0,maxangle,minangle,rotangle,standz,standx);
+    puVar2 = GetDMScriptRoot();
+    iVar4 = FUN_00706180(puVar2,plhandle);
+    if ((iVar3 != 0) && (iVar4 != 0)) {
+      local_8 = FUN_0078edec(iVar4);
+      FUN_00755f30(iVar3,iVar4,0,maxangle,minangle,rotangle,standz,standx);
       if (makegr) {
         if (grname == (char *)0x0) {
-          uVar4 = FUN_00425ddc(*(undefined4 *)(iVar5 + 0x30));
-          FUN_0040c758(uVar4,&local_18);
+          uVar5 = FUN_00425ddc(*(undefined4 *)(iVar4 + 0x30));
+          FUN_0040c758(uVar5,&local_18);
           FUN_0040570c(&local_10,"group.",local_18);
         }
         else {
           FUN_00405498(&local_10,grname);
         }
-        local_c = FUN_0078ee04(iVar5);
-        _System_LStrAsg(local_c + 0xc,local_10);
-        iVar3 = FUN_0078edec(iVar5);
+        local_c = FUN_0078ee04(iVar4);
+        _System_LStrAsg((char **)(local_c + 0xc),local_10);
+        iVar3 = FUN_0078edec(iVar4);
         iVar3 = iVar3 + -1;
         if (local_8 - iVar3 == 0 || local_8 < iVar3) {
           iVar7 = (local_8 - iVar3) + -1;
           do {
-            uVar4 = FUN_0078e3e8(iVar5,iVar3);
-            FUN_007b1d74(local_c,uVar4);
+            uVar5 = FUN_0078e3e8(iVar4,iVar3);
+            FUN_007b1d74(local_c,uVar5);
             iVar3 = iVar3 + -1;
             iVar7 = iVar7 + 1;
           } while (iVar7 != 0);
@@ -13997,16 +13999,16 @@ StandPatternWithAngleAdv
       if (movetopar) {
         local_14 = 0;
         if (parbase != (char *)0x0) {
-          iVar3 = FUN_0078edec(iVar5);
+          iVar3 = FUN_0078edec(iVar4);
           iVar3 = iVar3 + -1;
           if (local_8 - iVar3 == 0 || local_8 < iVar3) {
             iVar7 = (local_8 - iVar3) + -1;
             do {
-              uVar4 = FUN_0078e3e8(iVar5,iVar3);
-              FUN_007c7db8(uVar4,&local_1c);
-              cVar2 = FUN_0040be30(local_1c,parbase);
-              if (cVar2 != '\0') {
-                local_14 = FUN_0078e3e8(iVar5,iVar3);
+              uVar5 = FUN_0078e3e8(iVar4,iVar3);
+              FUN_007c7db8(uVar5,&local_1c);
+              bVar1 = _System_LStrEqu(local_1c,parbase);
+              if (bVar1) {
+                local_14 = FUN_0078e3e8(iVar4,iVar3);
                 break;
               }
               iVar3 = iVar3 + -1;
@@ -14016,20 +14018,20 @@ StandPatternWithAngleAdv
         }
         if (local_14 == 0) {
           iVar3 = parind + local_8;
-          if ((iVar3 < local_8) || (iVar7 = FUN_0078edec(iVar5), iVar7 <= iVar3)) {
-            local_14 = FUN_0078e3e8(iVar5,local_8);
+          if ((iVar3 < local_8) || (iVar7 = FUN_0078edec(iVar4), iVar7 <= iVar3)) {
+            local_14 = FUN_0078e3e8(iVar4,local_8);
           }
           else {
-            local_14 = FUN_0078e3e8(iVar5,iVar3);
+            local_14 = FUN_0078e3e8(iVar4,iVar3);
           }
         }
         if (local_14 != 0) {
-          iVar3 = FUN_0078edec(iVar5);
+          iVar3 = FUN_0078edec(iVar4);
           iVar3 = iVar3 + -1;
           if (local_8 - iVar3 == 0 || local_8 < iVar3) {
             iVar7 = (local_8 - iVar3) + -1;
             do {
-              iVar6 = FUN_0078e3e8(iVar5,iVar3);
+              iVar6 = FUN_0078e3e8(iVar4,iVar3);
               if (iVar6 != local_14) {
                 FUN_007cfed0(iVar6,local_14);
               }
@@ -14041,16 +14043,16 @@ StandPatternWithAngleAdv
       }
     }
   }
-  puVar1 = puStack_2c;
   *in_FS_OFFSET = uStack_34;
   puStack_2c = &LAB_006b2d7a;
   puStack_30 = (undefined1 *)0x6b2d5d;
-  FUN_00405424(&local_1c,2,puVar1);
+  _System_LStrArrayClr(&local_1c,2);
   puStack_30 = (undefined1 *)0x6b2d65;
   _System_LStrClr(&local_10);
+  array_ptr = &grname;
   puStack_30 = (undefined1 *)0x6b2d72;
-  iVar3 = FUN_00405424(&grname,2);
-  return iVar3;
+  _System_LStrArrayClr(array_ptr,2);
+  return (int)array_ptr;
 }
 
 
@@ -14082,7 +14084,7 @@ void __stdcall SwitchApplication(char *app,char *params)
 {
   LPCSTR lpParameters;
   LPCSTR lpFile;
-  int iVar1;
+  undefined *puVar1;
   LPCSTR lpDirectory;
   INT nShowCmd;
   
@@ -14091,8 +14093,8 @@ void __stdcall SwitchApplication(char *app,char *params)
   lpParameters = (LPCSTR)FUN_004058c0(params);
   lpFile = (LPCSTR)FUN_004058c0(app);
   ShellExecuteA((HWND)0x0,"open",lpFile,lpParameters,lpDirectory,nShowCmd);
-  iVar1 = GetDMScriptRoot();
-  *(undefined1 *)(*(int *)(iVar1 + 0x4c) + 0xf0) = 1;
+  puVar1 = GetDMScriptRoot();
+  *(undefined1 *)(*(int *)(puVar1 + 0x4c) + 0xf0) = 1;
   return;
 }
 
@@ -14106,10 +14108,10 @@ void __stdcall SwitchApplication(char *app,char *params)
 void __stdcall SwitchTo(char *state)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_00863a38(*(undefined4 *)(iVar1 + 0x50),state);
+  puVar1 = GetDMScriptRoot();
+  FUN_00863a38(*(undefined4 *)(puVar1 + 0x50),state);
   return;
 }
 
@@ -14139,24 +14141,22 @@ float __stdcall Tan(float val)
 void __stdcall TimeLog(char *msg)
 
 {
-  undefined1 *puVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_14;
   undefined1 *puStack_10;
   undefined1 *puStack_c;
-  undefined4 local_8;
+  char *local_8;
   
   puStack_c = &stack0xfffffffc;
-  local_8 = 0;
+  local_8 = (char *)0x0;
   puStack_10 = &LAB_0060dccc;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
   FUN_008cea8c(msg,&local_8);
-  puVar1 = puStack_c;
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_0060dcd3;
   puStack_10 = (undefined1 *)0x60dccb;
-  _System_LStrClr(&local_8,uStack_14,puVar1);
+  _System_LStrClr(&local_8);
   return;
 }
 
@@ -14197,30 +14197,31 @@ void __stdcall Trace(char *msg)
 bool __stdcall TraceLineQuadTree(float stx,float stz,float endx,float endz,int prior,int quadtree)
 
 {
-  char cVar1;
-  undefined1 uVar2;
-  int iVar3;
-  undefined4 uVar4;
+  int iVar1;
+  char cVar2;
+  undefined1 uVar3;
+  undefined *puVar4;
+  undefined4 uVar5;
   undefined1 local_20 [12];
   undefined1 local_14 [12];
   undefined4 local_8;
   
-  iVar3 = GetDMScriptRoot();
-  iVar3 = *(int *)(*(int *)(*(int *)(iVar3 + 0x4c) + 0x5c) + 4);
-  uVar4 = FUN_00406b7c(*(undefined4 *)(iVar3 + 0x68));
-  cVar1 = FUN_0050fba0(quadtree,0,uVar4);
-  if (cVar1 == '\0') {
-    uVar2 = 0;
+  puVar4 = GetDMScriptRoot();
+  iVar1 = *(int *)(*(int *)(*(int *)(puVar4 + 0x4c) + 0x5c) + 4);
+  uVar5 = FUN_00406b7c(*(undefined4 *)(iVar1 + 0x68));
+  cVar2 = FUN_0050fba0(quadtree,0,uVar5);
+  if (cVar2 == '\0') {
+    uVar3 = 0;
   }
   else {
-    local_8 = *(undefined4 *)(*(int *)(iVar3 + 0x54) + 0x14);
-    *(int *)(*(int *)(iVar3 + 0x54) + 0x14) = prior;
+    local_8 = *(undefined4 *)(*(int *)(iVar1 + 0x54) + 0x14);
+    *(int *)(*(int *)(iVar1 + 0x54) + 0x14) = prior;
     FUN_004a2144(local_14);
     FUN_004a2144(local_20);
-    uVar2 = FUN_0084d05c(*(undefined4 *)(iVar3 + 0x54),quadtree,local_14,local_20);
-    *(undefined4 *)(*(int *)(iVar3 + 0x54) + 0x14) = local_8;
+    uVar3 = FUN_0084d05c(*(undefined4 *)(iVar1 + 0x54),quadtree,local_14,local_20);
+    *(undefined4 *)(*(int *)(iVar1 + 0x54) + 0x14) = local_8;
   }
-  return (bool)uVar2;
+  return (bool)uVar3;
 }
 
 
@@ -14237,10 +14238,11 @@ TraceLineQuadTreeExt
           float resnearz,float resfarx,float resfarz)
 
 {
-  char cVar1;
-  undefined1 uVar2;
-  int iVar3;
-  undefined4 uVar4;
+  int iVar1;
+  char cVar2;
+  undefined1 uVar3;
+  undefined *puVar4;
+  undefined4 uVar5;
   undefined4 local_38 [2];
   undefined4 local_30;
   float local_2c [2];
@@ -14249,31 +14251,31 @@ TraceLineQuadTreeExt
   undefined1 local_14 [12];
   undefined4 local_8;
   
-  iVar3 = GetDMScriptRoot();
-  iVar3 = *(int *)(*(int *)(*(int *)(iVar3 + 0x4c) + 0x5c) + 4);
-  uVar4 = FUN_00406b7c(*(undefined4 *)(iVar3 + 0x68));
-  cVar1 = FUN_0050fba0(quadtree,0,uVar4);
-  if (cVar1 == '\0') {
-    uVar2 = 0;
+  puVar4 = GetDMScriptRoot();
+  iVar1 = *(int *)(*(int *)(*(int *)(puVar4 + 0x4c) + 0x5c) + 4);
+  uVar5 = FUN_00406b7c(*(undefined4 *)(iVar1 + 0x68));
+  cVar2 = FUN_0050fba0(quadtree,0,uVar5);
+  if (cVar2 == '\0') {
+    uVar3 = 0;
     *resnearx = 0.0;
     *(undefined4 *)resnearz = 0;
     *(undefined4 *)resfarx = 0;
     *(undefined4 *)resfarz = 0;
   }
   else {
-    local_8 = *(undefined4 *)(*(int *)(iVar3 + 0x54) + 0x14);
-    *(int *)(*(int *)(iVar3 + 0x54) + 0x14) = prior;
+    local_8 = *(undefined4 *)(*(int *)(iVar1 + 0x54) + 0x14);
+    *(int *)(*(int *)(iVar1 + 0x54) + 0x14) = prior;
     FUN_004a2144(local_14);
     FUN_004a2144(local_20);
-    uVar2 = FUN_0084c63c(*(undefined4 *)(iVar3 + 0x54),quadtree,local_14,local_38,local_2c,1,
+    uVar3 = FUN_0084c63c(*(undefined4 *)(iVar1 + 0x54),quadtree,local_14,local_38,local_2c,1,
                          local_20);
     *resnearx = local_2c[0];
     *(undefined4 *)resnearz = local_24;
     *(undefined4 *)resfarx = local_38[0];
     *(undefined4 *)resfarz = local_30;
-    *(undefined4 *)(*(int *)(iVar3 + 0x54) + 0x14) = local_8;
+    *(undefined4 *)(*(int *)(iVar1 + 0x54) + 0x14) = local_8;
   }
-  return (bool)uVar2;
+  return (bool)uVar3;
 }
 
 
@@ -14347,6 +14349,7 @@ bool __stdcall UnloadAmbientThread(int thread)
   bool bVar2;
   int iVar3;
   int iVar4;
+  undefined *puVar5;
   
   if (thread == 0) {
     bVar2 = false;
@@ -14358,8 +14361,8 @@ bool __stdcall UnloadAmbientThread(int thread)
       do {
         iVar4 = FUN_00834e0c(*(undefined4 *)(thread + 8),iVar3);
         uVar1 = *(undefined4 *)(iVar4 + 0x10);
-        iVar4 = GetDMScriptRoot();
-        iVar4 = FUN_007102a4(*(undefined4 *)(iVar4 + 0x4c));
+        puVar5 = GetDMScriptRoot();
+        iVar4 = FUN_007102a4(*(undefined4 *)(puVar5 + 0x4c));
         iVar4 = FUN_00514d0c(*(undefined4 *)(*(int *)(iVar4 + 0x10) + 0x30),uVar1);
         if (iVar4 != 0) {
           FUN_00514c80(iVar4,0);
@@ -14382,12 +14385,12 @@ bool __stdcall UnloadAmbientThread(int thread)
 void __stdcall UnloadPatterns(bool binunload,bool objunload)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) != 0) {
-    iVar1 = GetDMScriptRoot();
-    FUN_0075dbc4(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x50) + 0x168),binunload,
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
+    puVar1 = GetDMScriptRoot();
+    FUN_0075dbc4(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x168),binunload,
                  objunload);
   }
   return;
@@ -14403,12 +14406,12 @@ void __stdcall UnloadPatterns(bool binunload,bool objunload)
 void __stdcall UnlockUpdating(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) != 0) {
-    iVar1 = GetDMScriptRoot();
-    FUN_0071749c(*(undefined4 *)(iVar1 + 0x4c));
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
+    puVar1 = GetDMScriptRoot();
+    FUN_0071749c(*(undefined4 *)(puVar1 + 0x4c));
   }
   return;
 }
@@ -14423,10 +14426,10 @@ void __stdcall UnlockUpdating(void)
 void __stdcall UnregisterGUIAllShortcuts(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  puVar1 = GetDMScriptRoot();
+  GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
   FUN_007703d4();
   return;
 }
@@ -14441,12 +14444,11 @@ void __stdcall UnregisterGUIAllShortcuts(void)
 void __stdcall UnregisterGUIShortcut(char *name)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  uVar2 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
-  FUN_00770330(uVar2,name);
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
+  FUN_00770330(puVar1,name);
   return;
 }
 
@@ -14460,7 +14462,7 @@ void __stdcall UnregisterGUIShortcut(char *name)
 void __stdcall ViewerBufferInvalidate(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_1c;
   undefined1 *puStack_18;
@@ -14470,10 +14472,10 @@ void __stdcall ViewerBufferInvalidate(void)
   puStack_18 = &LAB_006b3aa1;
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) != 0) {
-    iVar1 = GetDMScriptRoot();
-    FUN_0057d060(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x54));
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
+    puVar1 = GetDMScriptRoot();
+    FUN_0057d060(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x54));
   }
   *in_FS_OFFSET = uStack_1c;
   return;
@@ -14489,7 +14491,7 @@ void __stdcall ViewerBufferInvalidate(void)
 void __stdcall ViewerBufferRender(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_1c;
   undefined1 *puStack_18;
@@ -14499,10 +14501,10 @@ void __stdcall ViewerBufferRender(void)
   puStack_18 = &LAB_006b3a4b;
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) != 0) {
-    iVar1 = GetDMScriptRoot();
-    FUN_0057d3b0(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x54),0);
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
+    puVar1 = GetDMScriptRoot();
+    FUN_0057d3b0(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x54),0);
   }
   *in_FS_OFFSET = uStack_1c;
   return;
@@ -14518,7 +14520,7 @@ void __stdcall ViewerBufferRender(void)
 void __stdcall ViewerBufferUpdate(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_1c;
   undefined1 *puStack_18;
@@ -14528,10 +14530,10 @@ void __stdcall ViewerBufferUpdate(void)
   puStack_18 = &LAB_006b3af9;
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) != 0) {
-    iVar1 = GetDMScriptRoot();
-    FUN_0057d2f4(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x54));
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
+    puVar1 = GetDMScriptRoot();
+    FUN_0057d2f4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x54));
   }
   *in_FS_OFFSET = uStack_1c;
   return;
@@ -14565,7 +14567,7 @@ void __stdcall WorldAddQuadTree(int prior,char *testoption)
 
 {
   undefined1 *puVar1;
-  int iVar2;
+  undefined *puVar2;
   undefined4 uVar3;
   int *in_FS_OFFSET;
   undefined4 *puStack_24;
@@ -14586,12 +14588,12 @@ void __stdcall WorldAddQuadTree(int prior,char *testoption)
   *in_FS_OFFSET = (int)&iStack_20;
   puStack_24 = (undefined4 *)0x6b7cd5;
   puStack_18 = &stack0xfffffffc;
-  iVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x5c) + 4) != 0) {
+  puVar2 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) != 0) {
     uVar3 = FUN_008472fc(testoption);
     puStack_24 = &local_10;
-    iVar2 = GetDMScriptRoot();
-    FUN_007d9c20(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x5c) + 4),prior,uVar3);
+    puVar2 = GetDMScriptRoot();
+    FUN_007d9c20(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4),prior,uVar3);
   }
   puVar1 = puStack_1c;
   *in_FS_OFFSET = (int)puStack_24;

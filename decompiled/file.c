@@ -21,7 +21,7 @@
 // =============================================================== //
 
 // --- CloseFile  @0060fe24  body=49  c=0/1 ---
-//   callees: FUN_00404574
+//   callees: _TObject_Free
 
 
 /* DWS-native: procedure CloseFile(const fs: Integer) */
@@ -39,7 +39,7 @@ void __stdcall CloseFile(int fs)
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;
   if (fs != 0) {
-    FUN_00404574();
+    _TObject_Free((undefined *)fs);
   }
   *in_FS_OFFSET = uStack_1c;
   return;
@@ -47,7 +47,7 @@ void __stdcall CloseFile(int fs)
 
 
 // --- CloseFileStream  @0060f780  body=35  c=0/2 ---
-//   callees: FUN_00404574, GetDMScriptRoot
+//   callees: GetDMScriptRoot, _TObject_Free
 
 
 /* DWS-native: procedure CloseFileStream */
@@ -55,15 +55,15 @@ void __stdcall CloseFile(int fs)
 void __stdcall CloseFileStream(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x78) != 0) {
-    iVar1 = GetDMScriptRoot();
-    FUN_00404574(*(undefined4 *)(iVar1 + 0x78));
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x78) != 0) {
+    puVar1 = GetDMScriptRoot();
+    _TObject_Free(*(undefined **)(puVar1 + 0x78));
   }
-  iVar1 = GetDMScriptRoot();
-  *(undefined4 *)(iVar1 + 0x78) = 0;
+  puVar1 = GetDMScriptRoot();
+  *(undefined4 *)(puVar1 + 0x78) = 0;
   return;
 }
 
@@ -107,13 +107,13 @@ int __stdcall FileAge(char *filename)
 int __stdcall FileStreamReadInteger(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   int local_8;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x78) != 0) {
-    iVar1 = GetDMScriptRoot();
-    (**(code **)(**(int **)(iVar1 + 0x78) + 0xc))(*(int **)(iVar1 + 0x78),&local_8,4);
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x78) != 0) {
+    puVar1 = GetDMScriptRoot();
+    (**(code **)(**(int **)(puVar1 + 0x78) + 0xc))(*(int **)(puVar1 + 0x78),&local_8,4);
   }
   return local_8;
 }
@@ -128,12 +128,12 @@ int __stdcall FileStreamReadInteger(void)
 void __stdcall FileStreamWriteInteger(int avalue)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x78) != 0) {
-    iVar1 = GetDMScriptRoot();
-    (**(code **)(**(int **)(iVar1 + 0x78) + 0x10))(*(int **)(iVar1 + 0x78),&avalue,4);
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x78) != 0) {
+    puVar1 = GetDMScriptRoot();
+    (**(code **)(**(int **)(puVar1 + 0x78) + 0x10))(*(int **)(puVar1 + 0x78),&avalue,4);
   }
   return;
 }
@@ -148,22 +148,23 @@ void __stdcall FileStreamWriteInteger(int avalue)
 char * __stdcall GetFileListNameByIndex(int index)
 
 {
-  int iVar1;
-  char *pcVar2;
+  undefined *puVar1;
+  int iVar2;
+  char *pcVar3;
   int in_stack_00000008;
   
   if (-1 < in_stack_00000008) {
-    iVar1 = GetDMScriptRoot();
-    iVar1 = (**(code **)(**(int **)(iVar1 + 0x68) + 0x14))();
-    if (in_stack_00000008 < iVar1) {
-      iVar1 = GetDMScriptRoot();
-      pcVar2 = (char *)(**(code **)(**(int **)(iVar1 + 0x68) + 0xc))
-                                 (*(int **)(iVar1 + 0x68),in_stack_00000008,index);
-      return pcVar2;
+    puVar1 = GetDMScriptRoot();
+    iVar2 = (**(code **)(**(int **)(puVar1 + 0x68) + 0x14))();
+    if (in_stack_00000008 < iVar2) {
+      puVar1 = GetDMScriptRoot();
+      pcVar3 = (char *)(**(code **)(**(int **)(puVar1 + 0x68) + 0xc))
+                                 (*(int **)(puVar1 + 0x68),in_stack_00000008,index);
+      return pcVar3;
     }
   }
-  pcVar2 = (char *)_System_LStrClr(index);
-  return pcVar2;
+  pcVar3 = _System_LStrClr((char **)index);
+  return pcVar3;
 }
 
 
@@ -228,7 +229,7 @@ int __stdcall OpenFileRead(char *filename)
 
 
 // --- OpenFileStreamForRead  @0060f6fc  body=70  c=0/4 ---
-//   callees: FUN_00404574, FUN_004c32fc, FUN_004c3618, GetDMScriptRoot
+//   callees: FUN_004c32fc, FUN_004c3618, GetDMScriptRoot, _TObject_Free
 
 
 /* DWS-native: procedure OpenFileStreamForRead(const afilename: String) */
@@ -237,26 +238,26 @@ void __stdcall OpenFileStreamForRead(char *afilename)
 
 {
   char cVar1;
-  int iVar2;
+  undefined *puVar2;
   undefined4 uVar3;
   
-  iVar2 = GetDMScriptRoot();
-  if (*(int *)(iVar2 + 0x78) != 0) {
-    iVar2 = GetDMScriptRoot();
-    FUN_00404574(*(undefined4 *)(iVar2 + 0x78));
+  puVar2 = GetDMScriptRoot();
+  if (*(int *)(puVar2 + 0x78) != 0) {
+    puVar2 = GetDMScriptRoot();
+    _TObject_Free(*(undefined **)(puVar2 + 0x78));
   }
   cVar1 = FUN_004c3618(afilename);
   if (cVar1 != '\0') {
     uVar3 = FUN_004c32fc(afilename,0x20,0);
-    iVar2 = GetDMScriptRoot();
-    *(undefined4 *)(iVar2 + 0x78) = uVar3;
+    puVar2 = GetDMScriptRoot();
+    *(undefined4 *)(puVar2 + 0x78) = uVar3;
   }
   return;
 }
 
 
 // --- OpenFileStreamForWrite  @0060f744  body=57  c=0/3 ---
-//   callees: FUN_00404574, FUN_004c32fc, GetDMScriptRoot
+//   callees: FUN_004c32fc, GetDMScriptRoot, _TObject_Free
 
 
 /* DWS-native: procedure OpenFileStreamForWrite(const afilename: String) */
@@ -264,17 +265,17 @@ void __stdcall OpenFileStreamForRead(char *afilename)
 void __stdcall OpenFileStreamForWrite(char *afilename)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 uVar2;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x78) != 0) {
-    iVar1 = GetDMScriptRoot();
-    FUN_00404574(*(undefined4 *)(iVar1 + 0x78));
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x78) != 0) {
+    puVar1 = GetDMScriptRoot();
+    _TObject_Free(*(undefined **)(puVar1 + 0x78));
   }
   uVar2 = FUN_004c32fc(afilename,0xffff,0);
-  iVar1 = GetDMScriptRoot();
-  *(undefined4 *)(iVar1 + 0x78) = uVar2;
+  puVar1 = GetDMScriptRoot();
+  *(undefined4 *)(puVar1 + 0x78) = uVar2;
   return;
 }
 

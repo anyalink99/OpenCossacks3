@@ -44,10 +44,10 @@
 void __stdcall DecalManagerClear(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_00710220(*(undefined4 *)(iVar1 + 0x4c));
+  puVar1 = GetDMScriptRoot();
+  FUN_00710220(*(undefined4 *)(puVar1 + 0x4c));
   FUN_0080c5c4();
   return;
 }
@@ -62,12 +62,13 @@ void __stdcall DecalManagerClear(void)
 int __stdcall DecalManagerGetDecalCount(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_00710220(*(undefined4 *)(iVar1 + 0x4c));
-  iVar1 = FUN_0080ca14();
-  return iVar1;
+  puVar1 = GetDMScriptRoot();
+  FUN_00710220(*(undefined4 *)(puVar1 + 0x4c));
+  iVar2 = FUN_0080ca14();
+  return iVar2;
 }
 
 
@@ -80,13 +81,14 @@ int __stdcall DecalManagerGetDecalCount(void)
 int __stdcall DecalManagerGetDecalHandleByIndex(int decindex)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 uVar2;
+  int iVar3;
   
-  iVar1 = GetDMScriptRoot();
-  uVar2 = FUN_00710220(*(undefined4 *)(iVar1 + 0x4c));
-  iVar1 = FUN_0080c858(uVar2,decindex);
-  return iVar1;
+  puVar1 = GetDMScriptRoot();
+  uVar2 = FUN_00710220(*(undefined4 *)(puVar1 + 0x4c));
+  iVar3 = FUN_0080c858(uVar2,decindex);
+  return iVar3;
 }
 
 
@@ -99,9 +101,9 @@ int __stdcall DecalManagerGetDecalHandleByIndex(int decindex)
 int __stdcall DecalManagerGetDecalHandleByName(char *decname)
 
 {
-  undefined1 *puVar1;
-  int iVar2;
-  undefined4 uVar3;
+  undefined *puVar1;
+  undefined4 uVar2;
+  char *pcVar3;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_14;
   undefined1 *puStack_10;
@@ -113,20 +115,19 @@ int __stdcall DecalManagerGetDecalHandleByName(char *decname)
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
   puStack_c = &stack0xfffffffc;
-  iVar2 = GetDMScriptRoot();
-  uVar3 = FUN_00710220(*(undefined4 *)(iVar2 + 0x4c));
-  FUN_0080c874(uVar3,decname);
-  puVar1 = puStack_c;
+  puVar1 = GetDMScriptRoot();
+  uVar2 = FUN_00710220(*(undefined4 *)(puVar1 + 0x4c));
+  FUN_0080c874(uVar2,decname);
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006b45aa;
   puStack_10 = (undefined1 *)0x6b45a2;
-  iVar2 = _System_LStrClr(&decname,uStack_14,puVar1);
-  return iVar2;
+  pcVar3 = _System_LStrClr(&decname);
+  return (int)pcVar3;
 }
 
 
 // --- DecalManagerGetDecalHandleByNameExt  @006b45b4  body=87  c=0/5 ---
-//   callees: FUN_00405424, FUN_004058b0, FUN_00710220, FUN_0080c904, GetDMScriptRoot
+//   callees: FUN_004058b0, FUN_00710220, FUN_0080c904, GetDMScriptRoot, _System_LStrArrayClr
 
 
 /* DWS-native: function DecalManagerGetDecalHandleByNameExt(decname, libmatname: String): Integer */
@@ -134,9 +135,9 @@ int __stdcall DecalManagerGetDecalHandleByName(char *decname)
 int __stdcall DecalManagerGetDecalHandleByNameExt(char *decname,char *libmatname)
 
 {
-  undefined1 *puVar1;
-  int iVar2;
-  undefined4 uVar3;
+  undefined *puVar1;
+  undefined4 uVar2;
+  char **array_ptr;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_14;
   undefined1 *puStack_10;
@@ -150,15 +151,15 @@ int __stdcall DecalManagerGetDecalHandleByNameExt(char *decname,char *libmatname
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
   puStack_c = &stack0xfffffffc;
-  iVar2 = GetDMScriptRoot();
-  uVar3 = FUN_00710220(*(undefined4 *)(iVar2 + 0x4c));
-  FUN_0080c904(uVar3,decname,libmatname);
-  puVar1 = puStack_c;
+  puVar1 = GetDMScriptRoot();
+  uVar2 = FUN_00710220(*(undefined4 *)(puVar1 + 0x4c));
+  FUN_0080c904(uVar2,decname,libmatname);
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006b4612;
+  array_ptr = &decname;
   puStack_10 = (undefined1 *)0x6b460a;
-  iVar2 = FUN_00405424(&decname,2,puVar1);
-  return iVar2;
+  _System_LStrArrayClr(array_ptr,2);
+  return (int)array_ptr;
 }
 
 
@@ -171,19 +172,19 @@ int __stdcall DecalManagerGetDecalHandleByNameExt(char *decname,char *libmatname
 int __stdcall DecalManagerGetDecalIndexByHandle(int dechnd)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
-  int iVar3;
+  undefined4 uVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706364(uVar1,dechnd);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706364(puVar1,dechnd);
   if (iVar2 == 0) {
     iVar2 = -1;
   }
   else {
-    iVar3 = GetDMScriptRoot();
-    uVar1 = FUN_00710220(*(undefined4 *)(iVar3 + 0x4c));
-    iVar2 = FUN_0080c9cc(uVar1,iVar2);
+    puVar1 = GetDMScriptRoot();
+    uVar3 = FUN_00710220(*(undefined4 *)(puVar1 + 0x4c));
+    iVar2 = FUN_0080c9cc(uVar3,iVar2);
   }
   return iVar2;
 }
@@ -198,11 +199,11 @@ int __stdcall DecalManagerGetDecalIndexByHandle(int dechnd)
 float __stdcall DecalManagerGetDecalMaxDist(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   float fVar2;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_00710220(*(undefined4 *)(iVar1 + 0x4c));
+  puVar1 = GetDMScriptRoot();
+  FUN_00710220(*(undefined4 *)(puVar1 + 0x4c));
   fVar2 = (float)FUN_0080c370();
   return fVar2;
 }
@@ -217,12 +218,12 @@ float __stdcall DecalManagerGetDecalMaxDist(void)
 void __stdcall DecalManagerSetDecalMaxDist(float maxdist)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 extraout_ECX;
   undefined4 extraout_EDX;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_00710220(*(undefined4 *)(iVar1 + 0x4c),extraout_EDX,extraout_ECX,maxdist);
+  puVar1 = GetDMScriptRoot();
+  FUN_00710220(*(undefined4 *)(puVar1 + 0x4c),extraout_EDX,extraout_ECX,maxdist);
   FUN_0080c3fc();
   return;
 }
@@ -242,51 +243,51 @@ DecalSetManagerBuildConnections
 
 {
   undefined4 uVar1;
-  int iVar2;
+  undefined *puVar2;
   undefined4 uVar3;
+  int iVar4;
   undefined4 *in_FS_OFFSET;
   undefined4 in_stack_ffffffe0;
-  undefined4 in_stack_ffffffe8;
-  undefined4 uVar5;
+  undefined4 uVar6;
+  undefined4 uVar7;
   undefined4 uStack_10;
   undefined1 *puStack_c;
   undefined1 *puStack_8;
-  undefined3 uVar4;
+  undefined3 uVar5;
   
   puStack_8 = (undefined1 *)0x6b3e53;
   FUN_004058b0(decalsetname);
   puStack_c = &LAB_006b3ef0;
   uStack_10 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_10;
-  uVar5 = 0x6b3e66;
   puStack_8 = &stack0xfffffffc;
-  iVar2 = GetDMScriptRoot();
-  if (*(int *)(iVar2 + 0x4c) != 0) {
+  puVar2 = GetDMScriptRoot();
+  if (*(int *)(puVar2 + 0x4c) != 0) {
     if (randkey != 0) {
-      iVar2 = GetDMScriptRoot();
-      iVar2 = *(int *)(*(int *)(iVar2 + 0x4c) + 0x1b0);
-      *(int *)(iVar2 + 0x108) = randkey;
-      *(int *)(iVar2 + 0x10c) = randkey >> 0x1f;
-      iVar2 = randkey;
+      puVar2 = GetDMScriptRoot();
+      iVar4 = *(int *)(*(int *)(puVar2 + 0x4c) + 0x1b0);
+      *(int *)(iVar4 + 0x108) = randkey;
+      *(int *)(iVar4 + 0x10c) = randkey >> 0x1f;
+      puVar2 = (undefined *)randkey;
     }
-    uVar5 = 0;
-    in_stack_ffffffe8 = 0;
-    uVar4 = (undefined3)((uint)iVar2 >> 8);
-    uVar3 = CONCAT31(uVar4,switched);
-    in_stack_ffffffe0 = CONCAT31(uVar4,modifypatternmap);
-    iVar2 = GetDMScriptRoot();
-    uVar1 = *(undefined4 *)(iVar2 + 0x58);
-    iVar2 = GetDMScriptRoot();
-    FUN_00808580(*(undefined4 *)(*(int *)(iVar2 + 0x4c) + 0x1ac),decalsetname,uVar1,
-                 in_stack_ffffffe0,uVar3,in_stack_ffffffe8,uVar5);
+    uVar7 = 0;
+    uVar6 = 0;
+    uVar5 = (undefined3)((uint)puVar2 >> 8);
+    uVar3 = CONCAT31(uVar5,switched);
+    in_stack_ffffffe0 = CONCAT31(uVar5,modifypatternmap);
+    puVar2 = GetDMScriptRoot();
+    uVar1 = *(undefined4 *)(puVar2 + 0x58);
+    puVar2 = GetDMScriptRoot();
+    FUN_00808580(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x1ac),decalsetname,uVar1,
+                 in_stack_ffffffe0,uVar3,uVar6,uVar7);
     if (updatehorizontexture != false) {
-      iVar2 = GetDMScriptRoot();
-      iVar2 = FUN_007101f0(*(undefined4 *)(iVar2 + 0x4c));
-      FUN_00778268(*(undefined4 *)(iVar2 + 0x144));
+      puVar2 = GetDMScriptRoot();
+      iVar4 = FUN_007101f0(*(undefined4 *)(puVar2 + 0x4c));
+      FUN_00778268(*(undefined4 *)(iVar4 + 0x144));
     }
   }
   *in_FS_OFFSET = in_stack_ffffffe0;
-  _System_LStrClr(&decalsetname,in_stack_ffffffe0,in_stack_ffffffe8,&LAB_006b3ef7,uVar5);
+  _System_LStrClr(&decalsetname);
   return;
 }
 
@@ -304,54 +305,54 @@ DecalSetManagerBuildConnections64
           int randkey0,int randkey1)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 uVar2;
-  undefined4 uVar3;
+  undefined3 uVar4;
+  int iVar3;
   undefined4 extraout_EDX;
   undefined4 *in_FS_OFFSET;
   undefined4 in_stack_ffffffe0;
-  undefined4 in_stack_ffffffe8;
   undefined4 uVar5;
+  undefined4 uVar6;
+  undefined4 uVar7;
   undefined4 uStack_10;
   undefined1 *puStack_c;
   undefined1 *puStack_8;
-  undefined3 uVar4;
   
   puStack_8 = (undefined1 *)0x6b3f07;
   FUN_004058b0(decalsetname);
   puStack_c = &LAB_006b3fb3;
   uStack_10 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_10;
-  uVar5 = 0x6b3f1a;
   puStack_8 = &stack0xfffffffc;
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) != 0) {
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
     if ((randkey0 != 0) && (randkey1 != 0)) {
       uVar2 = _System_PackInt64(randkey0,randkey1);
-      uVar5 = extraout_EDX;
-      iVar1 = GetDMScriptRoot();
-      iVar1 = *(int *)(*(int *)(iVar1 + 0x4c) + 0x1b0);
-      *(undefined4 *)(iVar1 + 0x108) = uVar2;
-      *(undefined4 *)(iVar1 + 0x10c) = uVar5;
+      uVar6 = extraout_EDX;
+      puVar1 = GetDMScriptRoot();
+      puVar1 = *(undefined **)(*(int *)(puVar1 + 0x4c) + 0x1b0);
+      *(undefined4 *)(puVar1 + 0x108) = uVar2;
+      *(undefined4 *)(puVar1 + 0x10c) = uVar6;
     }
+    uVar7 = 0;
     uVar5 = 0;
-    in_stack_ffffffe8 = 0;
-    uVar4 = (undefined3)((uint)iVar1 >> 8);
-    uVar3 = CONCAT31(uVar4,switched);
+    uVar4 = (undefined3)((uint)puVar1 >> 8);
+    uVar2 = CONCAT31(uVar4,switched);
     in_stack_ffffffe0 = CONCAT31(uVar4,modifypatternmap);
-    iVar1 = GetDMScriptRoot();
-    uVar2 = *(undefined4 *)(iVar1 + 0x58);
-    iVar1 = GetDMScriptRoot();
-    FUN_00808580(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x1ac),decalsetname,uVar2,
-                 in_stack_ffffffe0,uVar3,in_stack_ffffffe8,uVar5);
+    puVar1 = GetDMScriptRoot();
+    uVar6 = *(undefined4 *)(puVar1 + 0x58);
+    puVar1 = GetDMScriptRoot();
+    FUN_00808580(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x1ac),decalsetname,uVar6,
+                 in_stack_ffffffe0,uVar2,uVar5,uVar7);
     if (updatehorizontexture != false) {
-      iVar1 = GetDMScriptRoot();
-      iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-      FUN_00778268(*(undefined4 *)(iVar1 + 0x144));
+      puVar1 = GetDMScriptRoot();
+      iVar3 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+      FUN_00778268(*(undefined4 *)(iVar3 + 0x144));
     }
   }
   *in_FS_OFFSET = in_stack_ffffffe0;
-  _System_LStrClr(&decalsetname,in_stack_ffffffe0,in_stack_ffffffe8,&LAB_006b3fba,uVar5);
+  _System_LStrClr(&decalsetname);
   return;
 }
 
@@ -365,11 +366,11 @@ DecalSetManagerBuildConnections64
 void __stdcall DoDecalPositionChangedByHandle(int dechnd)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int *piVar2;
   
-  uVar1 = GetDMScriptRoot();
-  piVar2 = (int *)FUN_00706364(uVar1,dechnd);
+  puVar1 = GetDMScriptRoot();
+  piVar2 = (int *)FUN_00706364(puVar1,dechnd);
   if (piVar2 != (int *)0x0) {
     (**(code **)(*piVar2 + 0xa4))(piVar2,piVar2[0x11]);
   }
@@ -386,11 +387,11 @@ void __stdcall DoDecalPositionChangedByHandle(int dechnd)
 void __stdcall DoDecalSeasonChangedByHandle(int dechnd)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706364(uVar1,dechnd);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706364(puVar1,dechnd);
   if (iVar2 != 0) {
     FUN_0080b0cc();
   }
@@ -414,15 +415,15 @@ GetDecalDataByHandle
 
 {
   int iVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   float10 in_ST0;
   undefined3 in_stack_0000003d;
   undefined3 in_stack_00000041;
   undefined3 in_stack_00000045;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706364(uVar2,dechnd);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_00706364(puVar2,dechnd);
   if (iVar3 != 0) {
     *w = *(float *)(iVar3 + 0xb0);
     *(undefined4 *)h = *(undefined4 *)(iVar3 + 0xb4);
@@ -442,8 +443,8 @@ GetDecalDataByHandle
     *_texscale = *(undefined1 *)(iVar3 + 0x111);
     *_texoff = *(undefined1 *)(iVar3 + 0x112);
     *_texoffrot = *(undefined1 *)(iVar3 + 0x113);
-    _System_LStrAsg(libmat,*(undefined4 *)(*(int *)(iVar3 + 0xa0) + 0x3c));
-    _System_LStrAsg(decname,*(undefined4 *)(iVar3 + 0xa8));
+    _System_LStrAsg(libmat,*(char **)(*(int *)(iVar3 + 0xa0) + 0x3c));
+    _System_LStrAsg((char **)decname,*(char **)(iVar3 + 0xa8));
   }
   return;
 }
@@ -458,20 +459,19 @@ GetDecalDataByHandle
 char * __stdcall GetDecalMaterialNameByHandle(int handle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
-  char *pcVar3;
   undefined4 in_stack_00000008;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706364(uVar1,in_stack_00000008);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706364(puVar1,in_stack_00000008);
   if (iVar2 == 0) {
-    pcVar3 = (char *)_System_LStrClr(handle);
+    handle = (int)_System_LStrClr((char **)handle);
   }
   else {
-    pcVar3 = (char *)_System_LStrAsg(handle,*(undefined4 *)(iVar2 + 0x13c));
+    _System_LStrAsg((char **)handle,*(char **)(iVar2 + 0x13c));
   }
-  return pcVar3;
+  return (char *)handle;
 }
 
 
@@ -484,20 +484,19 @@ char * __stdcall GetDecalMaterialNameByHandle(int handle)
 char * __stdcall GetDecalNameByHandle(int dechnd)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
-  char *pcVar3;
   undefined4 in_stack_00000008;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706364(uVar1,in_stack_00000008);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706364(puVar1,in_stack_00000008);
   if (iVar2 == 0) {
-    pcVar3 = (char *)_System_LStrClr(dechnd);
+    dechnd = (int)_System_LStrClr((char **)dechnd);
   }
   else {
-    pcVar3 = (char *)_System_LStrAsg(dechnd,*(undefined4 *)(iVar2 + 0xa8));
+    _System_LStrAsg((char **)dechnd,*(char **)(iVar2 + 0xa8));
   }
-  return pcVar3;
+  return (char *)dechnd;
 }
 
 
@@ -510,11 +509,11 @@ char * __stdcall GetDecalNameByHandle(int dechnd)
 int __stdcall GetDecalParentHndByHandle(int dechnd)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706364(uVar1,dechnd);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706364(puVar1,dechnd);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -534,11 +533,11 @@ int __stdcall GetDecalParentHndByHandle(int dechnd)
 void __stdcall GetDecalPositionByHandle(int dechnd,float *x,float z)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706364(uVar1,dechnd);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706364(puVar1,dechnd);
   if (iVar2 != 0) {
     iVar2 = *(int *)(iVar2 + 0x44);
     *x = *(float *)(iVar2 + 0x1c);
@@ -558,11 +557,11 @@ bool __stdcall GetDecalTexFlipVerticalByHandle(int dechnd)
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706364(uVar2,dechnd);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_00706364(puVar2,dechnd);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
@@ -582,12 +581,12 @@ bool __stdcall GetDecalTexFlipVerticalByHandle(int dechnd)
 float __stdcall GetDecalTexRollAngleByHandle(int dechnd)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   float fVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706364(uVar1,dechnd);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706364(puVar1,dechnd);
   if (iVar2 == 0) {
     fVar3 = 0.0;
   }
@@ -608,11 +607,11 @@ bool __stdcall GetDecalVisibleByHandle(int dechnd)
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706364(uVar2,dechnd);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_00706364(puVar2,dechnd);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
@@ -634,7 +633,7 @@ bool __stdcall IsDecalInCircle(float centerx,float centery,float radius,char *ma
 
 {
   undefined1 uVar1;
-  int iVar2;
+  undefined *puVar2;
   undefined4 uVar3;
   undefined4 extraout_ECX;
   float fVar4;
@@ -642,15 +641,15 @@ bool __stdcall IsDecalInCircle(float centerx,float centery,float radius,char *ma
   
   fVar5 = centerx + 0.5;
   fVar4 = centery + 0.5;
-  iVar2 = GetDMScriptRoot();
-  uVar3 = FUN_00710238(*(undefined4 *)(iVar2 + 0x4c));
+  puVar2 = GetDMScriptRoot();
+  uVar3 = FUN_00710238(*(undefined4 *)(puVar2 + 0x4c));
   uVar1 = FUN_00824ff0(uVar3,materialname,extraout_ECX,radius,fVar4,fVar5);
   return (bool)uVar1;
 }
 
 
 // --- SetDecalDataByHandle  @006b415c  body=344  c=0/13 ---
-//   callees: FUN_00405424, FUN_004058b0, FUN_004a2144, FUN_004ef2c0, FUN_00706364, FUN_0080a294, FUN_0080b208, FUN_0080b234, ... +5 more
+//   callees: FUN_004058b0, FUN_004a2144, FUN_004ef2c0, FUN_00706364, FUN_0080a294, FUN_0080b208, FUN_0080b234, FUN_0080b24c, ... +5 more
 
 
 /* DWS-native: procedure SetDecalDataByHandle(dechnd: Integer; w, h, x, z, texoff0, texoff1, scale0,
@@ -664,9 +663,8 @@ SetDecalDataByHandle
           bool texscale,bool texoff,bool texoffrot,char *libmat,char *decname)
 
 {
-  undefined1 *puVar1;
-  undefined4 uVar2;
-  int iVar3;
+  undefined *puVar1;
+  int iVar2;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_20;
   undefined1 *puStack_1c;
@@ -683,37 +681,36 @@ SetDecalDataByHandle
   uStack_20 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_20;
   puStack_18 = &stack0xfffffffc;
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706364(uVar2,dechnd);
-  if (iVar3 != 0) {
-    FUN_0080b234(iVar3);
-    FUN_0080b24c(iVar3);
-    FUN_00890d34(*(undefined4 *)(iVar3 + 0x44),0);
-    FUN_00890d34(*(undefined4 *)(iVar3 + 0x44),2);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706364(puVar1,dechnd);
+  if (iVar2 != 0) {
+    FUN_0080b234(iVar2);
+    FUN_0080b24c(iVar2);
+    FUN_00890d34(*(undefined4 *)(iVar2 + 0x44),0);
+    FUN_00890d34(*(undefined4 *)(iVar2 + 0x44),2);
     FUN_004a2144(&local_10);
-    *(undefined4 *)(iVar3 + 0xb8) = local_10;
-    *(undefined4 *)(iVar3 + 0xbc) = local_c;
-    *(undefined4 *)(iVar3 + 0xc0) = local_8;
+    *(undefined4 *)(iVar2 + 0xb8) = local_10;
+    *(undefined4 *)(iVar2 + 0xbc) = local_c;
+    *(undefined4 *)(iVar2 + 0xc0) = local_8;
     FUN_004a2144(&local_10);
-    FUN_0080b208(iVar3,&local_10);
+    FUN_0080b208(iVar2,&local_10);
     FUN_004a2144(&local_10);
-    *(undefined4 *)(iVar3 + 0xd0) = local_10;
-    *(undefined4 *)(iVar3 + 0xd4) = local_c;
-    *(undefined4 *)(iVar3 + 0xd8) = local_8;
-    FUN_0080a294(iVar3);
-    FUN_0080b264(iVar3);
-    *(bool *)(iVar3 + 0x110) = texrot;
-    *(bool *)(iVar3 + 0x111) = texscale;
-    *(bool *)(iVar3 + 0x112) = texoff;
-    *(bool *)(iVar3 + 0x113) = texoffrot;
-    FUN_004ef2c0(*(undefined4 *)(iVar3 + 0xa0),libmat);
-    _System_LStrAsg(iVar3 + 0xa8,decname);
+    *(undefined4 *)(iVar2 + 0xd0) = local_10;
+    *(undefined4 *)(iVar2 + 0xd4) = local_c;
+    *(undefined4 *)(iVar2 + 0xd8) = local_8;
+    FUN_0080a294(iVar2);
+    FUN_0080b264(iVar2);
+    *(bool *)(iVar2 + 0x110) = texrot;
+    *(bool *)(iVar2 + 0x111) = texscale;
+    *(bool *)(iVar2 + 0x112) = texoff;
+    *(bool *)(iVar2 + 0x113) = texoffrot;
+    FUN_004ef2c0(*(undefined4 *)(iVar2 + 0xa0),libmat);
+    _System_LStrAsg((char **)(iVar2 + 0xa8),decname);
   }
-  puVar1 = puStack_18;
   *in_FS_OFFSET = uStack_20;
   puStack_18 = &LAB_006b42bb;
   puStack_1c = (undefined1 *)0x6b42b3;
-  FUN_00405424(&libmat,2,puVar1);
+  _System_LStrArrayClr(&libmat,2);
   return;
 }
 
@@ -727,9 +724,8 @@ SetDecalDataByHandle
 void __stdcall SetDecalNameByHandle(int dechnd,char *decname)
 
 {
-  undefined1 *puVar1;
-  undefined4 uVar2;
-  int iVar3;
+  undefined *puVar1;
+  int iVar2;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_14;
   undefined1 *puStack_10;
@@ -741,16 +737,15 @@ void __stdcall SetDecalNameByHandle(int dechnd,char *decname)
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
   puStack_c = &stack0xfffffffc;
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706364(uVar2,dechnd);
-  if (iVar3 != 0) {
-    _System_LStrAsg(iVar3 + 0xa8,decname);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706364(puVar1,dechnd);
+  if (iVar2 != 0) {
+    _System_LStrAsg((char **)(iVar2 + 0xa8),decname);
   }
-  puVar1 = puStack_c;
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006b4354;
   puStack_10 = (undefined1 *)0x6b434c;
-  _System_LStrClr(&decname,uStack_14,puVar1);
+  _System_LStrClr(&decname);
   return;
 }
 
@@ -764,18 +759,18 @@ void __stdcall SetDecalNameByHandle(int dechnd,char *decname)
 void __stdcall SetDecalParentHndByHandle(int dechnd,int parenthnd)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
   int iVar4;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706364(uVar1,dechnd);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706364(puVar1,dechnd);
   if (iVar2 != 0) {
-    uVar1 = GetDMScriptRoot();
-    iVar3 = ValidateGameObjectHandle(uVar1,*(undefined4 *)(iVar2 + 0xc));
-    uVar1 = GetDMScriptRoot();
-    iVar4 = ValidateGameObjectHandle(uVar1,parenthnd);
+    puVar1 = GetDMScriptRoot();
+    iVar3 = ValidateGameObjectHandle(puVar1,*(int *)(iVar2 + 0xc));
+    puVar1 = GetDMScriptRoot();
+    iVar4 = ValidateGameObjectHandle(puVar1,parenthnd);
     if (iVar3 != 0) {
       *(undefined4 *)(iVar3 + 0xd8) = 0;
       *(undefined4 *)(iVar2 + 0xc) = 0;
@@ -799,13 +794,14 @@ void __stdcall SetDecalPositionByHandle(int dechnd,float x,float z)
 
 {
   undefined4 uVar1;
-  int iVar2;
+  undefined *puVar2;
+  int iVar3;
   undefined1 local_10 [12];
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706364(uVar1,dechnd);
-  if (iVar2 != 0) {
-    uVar1 = *(undefined4 *)(iVar2 + 0x44);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_00706364(puVar2,dechnd);
+  if (iVar3 != 0) {
+    uVar1 = *(undefined4 *)(iVar3 + 0x44);
     FUN_004a2144(local_10);
     FUN_00890d00(uVar1,local_10);
   }
@@ -823,11 +819,11 @@ void __stdcall SetDecalPositionByHandle(int dechnd,float x,float z)
 void __stdcall SetDecalTexFlipVerticalByHandle(int dechnd,bool texflipvertical)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706364(uVar1,dechnd);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706364(puVar1,dechnd);
   if (iVar2 != 0) {
     *(bool *)(iVar2 + 0x114) = texflipvertical;
   }
@@ -844,11 +840,11 @@ void __stdcall SetDecalTexFlipVerticalByHandle(int dechnd,bool texflipvertical)
 void __stdcall SetDecalTexRollAngleByHandle(int dechnd,float texrollangle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706364(uVar1,dechnd);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706364(puVar1,dechnd);
   if (iVar2 != 0) {
     FUN_0080a294();
   }
@@ -865,11 +861,11 @@ void __stdcall SetDecalTexRollAngleByHandle(int dechnd,float texrollangle)
 void __stdcall SetDecalVisibleByHandle(int dechnd,bool visible)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int *piVar2;
   
-  uVar1 = GetDMScriptRoot();
-  piVar2 = (int *)FUN_00706364(uVar1,dechnd);
+  puVar1 = GetDMScriptRoot();
+  piVar2 = (int *)FUN_00706364(puVar1,dechnd);
   if (piVar2 != (int *)0x0) {
     (**(code **)(*piVar2 + 0x38))(piVar2,visible);
   }

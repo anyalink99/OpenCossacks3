@@ -26,12 +26,12 @@
 int __stdcall GetGroupFriendCountInQuarterByHandle(int grhandle,float dist,int rq)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   undefined4 extraout_ECX;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -53,44 +53,46 @@ int __stdcall
 GetGroupFriendGRHandleInAreaByHandle(int grhandle,float x,float y,float width,float height)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
-  int iVar4;
+  undefined4 uVar1;
+  bool bVar2;
+  char cVar3;
+  undefined *puVar4;
   int iVar5;
   int iVar6;
-  undefined4 uVar7;
+  int iVar7;
   int iVar8;
+  undefined4 uVar9;
+  int iVar10;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(uVar2,grhandle);
-  if (iVar3 != 0) {
-    FUN_007bdf6c(iVar3);
-    iVar4 = FUN_007bdf54(iVar3);
-    if (-1 < iVar4 + -1) {
-      iVar8 = 0;
+  puVar4 = GetDMScriptRoot();
+  iVar5 = FUN_007060d8(puVar4,grhandle);
+  if (iVar5 != 0) {
+    FUN_007bdf6c(iVar5);
+    iVar6 = FUN_007bdf54(iVar5);
+    if (-1 < iVar6 + -1) {
+      iVar10 = 0;
       do {
-        uVar2 = FUN_007bdf28(iVar3,iVar8);
-        cVar1 = _System_IsClass(uVar2,&PTR_FUN_007c31ac);
-        if ((cVar1 != '\0') && (iVar5 = FUN_007bdf28(iVar3,iVar8), *(int *)(iVar5 + 0xac) != 0)) {
-          iVar5 = FUN_007bdf28(iVar3,iVar8);
-          iVar5 = *(int *)(iVar5 + 0xa8);
-          iVar6 = FUN_007b049c(iVar3);
-          if (iVar5 == iVar6) {
+        puVar4 = (undefined *)FUN_007bdf28(iVar5,iVar10);
+        bVar2 = _System_IsClass(puVar4,(undefined *)&PTR_FUN_007c31ac);
+        if ((bVar2) && (iVar7 = FUN_007bdf28(iVar5,iVar10), *(int *)(iVar7 + 0xac) != 0)) {
+          iVar7 = FUN_007bdf28(iVar5,iVar10);
+          iVar7 = *(int *)(iVar7 + 0xa8);
+          iVar8 = FUN_007b049c(iVar5);
+          if (iVar7 == iVar8) {
 LAB_006639e6:
-            iVar3 = FUN_007bdf28(iVar3,iVar8);
-            iVar3 = FUN_007b03c0(*(undefined4 *)(iVar3 + 0xac));
-            return iVar3;
+            iVar5 = FUN_007bdf28(iVar5,iVar10);
+            iVar5 = FUN_007b03c0(*(undefined4 *)(iVar5 + 0xac));
+            return iVar5;
           }
-          iVar5 = FUN_007bdf28(iVar3,iVar8);
-          uVar2 = *(undefined4 *)(iVar5 + 0xa8);
-          uVar7 = FUN_007b049c(iVar3);
-          cVar1 = FUN_0078eb78(uVar7,uVar2);
-          if (cVar1 != '\0') goto LAB_006639e6;
+          iVar7 = FUN_007bdf28(iVar5,iVar10);
+          uVar1 = *(undefined4 *)(iVar7 + 0xa8);
+          uVar9 = FUN_007b049c(iVar5);
+          cVar3 = FUN_0078eb78(uVar9,uVar1);
+          if (cVar3 != '\0') goto LAB_006639e6;
         }
-        iVar8 = iVar8 + 1;
-        iVar4 = iVar4 + -1;
-      } while (iVar4 != 0);
+        iVar10 = iVar10 + 1;
+        iVar6 = iVar6 + -1;
+      } while (iVar6 != 0);
     }
   }
   return 0;
@@ -107,14 +109,14 @@ LAB_006639e6:
 int __stdcall GetGroupFriendGroupBetweenGroupByHandle(int grhandle,int togrhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
-  uVar1 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(uVar1,togrhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar3 = FUN_007060d8(puVar1,togrhandle);
   if ((iVar2 == 0) || (iVar3 == 0)) {
     iVar2 = 0;
   }
@@ -141,15 +143,15 @@ int __stdcall GetGroupFriendGroupBetweenGroupByHandle(int grhandle,int togrhandl
 int __stdcall GetGroupFriendGroupBetweenGroupInMyFOVByHandle(int grhandle,int togrhandle,float aFOV)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
   undefined4 extraout_ECX;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
-  uVar1 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(uVar1,togrhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar3 = FUN_007060d8(puVar1,togrhandle);
   if ((iVar2 == 0) || (iVar3 == 0)) {
     iVar2 = 0;
   }
@@ -176,14 +178,14 @@ int __stdcall GetGroupFriendGroupBetweenGroupInMyFOVByHandle(int grhandle,int to
 int __stdcall GetGroupFriendGroupBetweenGroupLineByHandle(int grhandle,int togrhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
-  uVar1 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(uVar1,togrhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar3 = FUN_007060d8(puVar1,togrhandle);
   if ((iVar2 == 0) || (iVar3 == 0)) {
     iVar2 = 0;
   }
@@ -210,12 +212,12 @@ int __stdcall GetGroupFriendGroupBetweenGroupLineByHandle(int grhandle,int togrh
 float __stdcall GetGroupFriendGroupDataDistByHandle(int grhandle,int index)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   float fVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     fVar3 = 0.0;
   }
@@ -236,11 +238,11 @@ float __stdcall GetGroupFriendGroupDataDistByHandle(int grhandle,int index)
 int __stdcall GetGroupFriendGroupDataHandleByHandle(int grhandle,int index)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -262,12 +264,12 @@ int __stdcall GetGroupFriendGroupDataHandleByHandle(int grhandle,int index)
 int __stdcall GetGroupFriendGroupDataHisRQByHandle(int grhandle,int index)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   uint uVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     uVar3 = 0;
   }
@@ -289,12 +291,12 @@ int __stdcall GetGroupFriendGroupDataHisRQByHandle(int grhandle,int index)
 int __stdcall GetGroupFriendGroupDataMyRQByHandle(int grhandle,int index)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   uint uVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     uVar3 = 0;
   }

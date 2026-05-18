@@ -28,13 +28,14 @@
 bool __stdcall GetShadowEnabled(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) != 0) {
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-    return (bool)*(undefined1 *)(iVar1 + 0xd3);
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+    return (bool)*(undefined1 *)(iVar2 + 0xd3);
   }
   return false;
 }
@@ -49,11 +50,12 @@ bool __stdcall GetShadowEnabled(void)
 float __stdcall GetShadowMapAddHeight(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  return *(float *)(*(int *)(iVar1 + 0xc4) + 0x188);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  return *(float *)(*(int *)(iVar2 + 0xc4) + 0x188);
 }
 
 
@@ -66,11 +68,12 @@ float __stdcall GetShadowMapAddHeight(void)
 float __stdcall GetShadowMapLightDepth(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  return *(float *)(*(int *)(iVar1 + 0xc4) + 0xf0);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  return *(float *)(*(int *)(iVar2 + 0xc4) + 0xf0);
 }
 
 
@@ -83,14 +86,15 @@ float __stdcall GetShadowMapLightDepth(void)
 void __stdcall GetShadowMapPolygonOffset(float *scale,float bias)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *scale = *(float *)(*(int *)(iVar1 + 0xc4) + 0xcc);
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *(undefined4 *)bias = *(undefined4 *)(*(int *)(iVar1 + 0xc4) + 0xd0);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *scale = *(float *)(*(int *)(iVar2 + 0xc4) + 0xcc);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *(undefined4 *)bias = *(undefined4 *)(*(int *)(iVar2 + 0xc4) + 0xd0);
   return;
 }
 
@@ -104,11 +108,12 @@ void __stdcall GetShadowMapPolygonOffset(float *scale,float bias)
 float __stdcall GetShadowMapScaleHeight(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  return *(float *)(*(int *)(iVar1 + 0xc4) + 0x1a8);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  return *(float *)(*(int *)(iVar2 + 0xc4) + 0x1a8);
 }
 
 
@@ -121,11 +126,12 @@ float __stdcall GetShadowMapScaleHeight(void)
 int __stdcall GetShadowMapSize(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  return *(int *)(*(int *)(iVar1 + 0xc4) + 0xb4);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  return *(int *)(*(int *)(iVar2 + 0xc4) + 0xb4);
 }
 
 
@@ -138,13 +144,13 @@ int __stdcall GetShadowMapSize(void)
 void __stdcall SetShadowEnabled(bool enabled)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 uVar2;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) != 0) {
-    iVar1 = GetDMScriptRoot();
-    uVar2 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
+    puVar1 = GetDMScriptRoot();
+    uVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
     FUN_005dc58c(uVar2,enabled);
   }
   return;
@@ -160,11 +166,12 @@ void __stdcall SetShadowEnabled(bool enabled)
 void __stdcall SetShadowMapAddHeight(float val)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *(float *)(*(int *)(iVar1 + 0xc4) + 0x188) = val;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *(float *)(*(int *)(iVar2 + 0xc4) + 0x188) = val;
   return;
 }
 
@@ -178,11 +185,12 @@ void __stdcall SetShadowMapAddHeight(float val)
 void __stdcall SetShadowMapLightDepth(float val)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *(float *)(*(int *)(iVar1 + 0xc4) + 0xf0) = val;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *(float *)(*(int *)(iVar2 + 0xc4) + 0xf0) = val;
   return;
 }
 
@@ -196,14 +204,15 @@ void __stdcall SetShadowMapLightDepth(float val)
 void __stdcall SetShadowMapPolygonOffset(float scale,float bias)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *(float *)(*(int *)(iVar1 + 0xc4) + 0xcc) = scale;
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *(float *)(*(int *)(iVar1 + 0xc4) + 0xd0) = bias;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *(float *)(*(int *)(iVar2 + 0xc4) + 0xcc) = scale;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *(float *)(*(int *)(iVar2 + 0xc4) + 0xd0) = bias;
   return;
 }
 
@@ -217,11 +226,12 @@ void __stdcall SetShadowMapPolygonOffset(float scale,float bias)
 void __stdcall SetShadowMapScaleHeight(float val)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *(float *)(*(int *)(iVar1 + 0xc4) + 0x1a8) = val;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *(float *)(*(int *)(iVar2 + 0xc4) + 0x1a8) = val;
   return;
 }
 
@@ -235,14 +245,15 @@ void __stdcall SetShadowMapScaleHeight(float val)
 void __stdcall SetShadowMapSize(int size)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  FUN_0081c438(*(undefined4 *)(iVar1 + 0xc4),size);
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  FUN_0081c4a8(*(undefined4 *)(iVar1 + 0xc4),size);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  FUN_0081c438(*(undefined4 *)(iVar2 + 0xc4),size);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  FUN_0081c4a8(*(undefined4 *)(iVar2 + 0xc4),size);
   return;
 }
 

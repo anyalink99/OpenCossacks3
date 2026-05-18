@@ -16,7 +16,7 @@
 // =============================================================== //
 
 // --- GameObjectIsSeasonMaterialCompatible  @00653990  body=280  c=0/8 ---
-//   callees: FUN_00405424, FUN_007c749c, FUN_007c7ca4, FUN_007c7cd4, FUN_0083f060, FUN_00846754, GetDMScriptRoot, ValidateGameObjectHandle
+//   callees: FUN_007c749c, FUN_007c7ca4, FUN_007c7cd4, FUN_0083f060, FUN_00846754, GetDMScriptRoot, ValidateGameObjectHandle, _System_LStrArrayClr
 
 
 /* DWS-native: function GameObjectIsSeasonMaterialCompatible(const gohandle, season: Integer):
@@ -25,17 +25,17 @@
 bool __stdcall GameObjectIsSeasonMaterialCompatible(int gohandle,int season)
 
 {
-  undefined1 *puVar1;
-  char cVar2;
-  undefined1 uVar3;
+  char cVar1;
+  undefined *root;
+  int iVar2;
+  int iVar3;
   undefined4 uVar4;
-  int iVar5;
-  int iVar6;
+  char **array_ptr;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_2c;
   undefined1 *puStack_28;
   undefined1 *puStack_24;
-  undefined4 local_14;
+  char *local_14;
   undefined4 local_10;
   undefined4 local_c;
   undefined4 local_8;
@@ -44,47 +44,47 @@ bool __stdcall GameObjectIsSeasonMaterialCompatible(int gohandle,int season)
   local_8 = 0;
   local_c = 0;
   local_10 = 0;
-  local_14 = 0;
+  local_14 = (char *)0x0;
   puStack_28 = &LAB_00653aa8;
   uStack_2c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_2c;
-  uVar4 = GetDMScriptRoot();
-  iVar5 = ValidateGameObjectHandle(uVar4,gohandle);
-  if (((iVar5 != 0) &&
-      (cVar2 = FUN_00846754(*(int *)(iVar5 + 200),*(undefined4 *)(*(int *)(iVar5 + 200) + 0x24)),
-      cVar2 != '\0')) && (iVar6 = FUN_007c7cd4(iVar5), -1 < iVar6)) {
-    uVar4 = FUN_007c749c(iVar5);
-    iVar6 = FUN_0083f060(*(undefined4 *)(*(int *)(iVar5 + 200) + 0x24),uVar4);
-    if ((iVar6 != 0) && (*(char *)(iVar6 + 0x18) != '\0')) {
+  root = GetDMScriptRoot();
+  iVar2 = ValidateGameObjectHandle(root,gohandle);
+  if (((iVar2 != 0) &&
+      (cVar1 = FUN_00846754(*(int *)(iVar2 + 200),*(undefined4 *)(*(int *)(iVar2 + 200) + 0x24)),
+      cVar1 != '\0')) && (iVar3 = FUN_007c7cd4(iVar2), -1 < iVar3)) {
+    uVar4 = FUN_007c749c(iVar2);
+    iVar3 = FUN_0083f060(*(undefined4 *)(*(int *)(iVar2 + 200) + 0x24),uVar4);
+    if ((iVar3 != 0) && (*(char *)(iVar3 + 0x18) != '\0')) {
       if (season == 0) {
-        FUN_007c7ca4(iVar5,&local_8);
-        (**(code **)(**(int **)(iVar6 + 0x1c) + 0x54))(*(int **)(iVar6 + 0x1c),local_8);
+        FUN_007c7ca4(iVar2,&local_8);
+        (**(code **)(**(int **)(iVar3 + 0x1c) + 0x54))(*(int **)(iVar3 + 0x1c),local_8);
       }
       else if (season == 1) {
-        FUN_007c7ca4(iVar5,&local_c);
-        (**(code **)(**(int **)(iVar6 + 0x20) + 0x54))(*(int **)(iVar6 + 0x20),local_c);
+        FUN_007c7ca4(iVar2,&local_c);
+        (**(code **)(**(int **)(iVar3 + 0x20) + 0x54))(*(int **)(iVar3 + 0x20),local_c);
       }
       else if (season == 2) {
-        FUN_007c7ca4(iVar5,&local_10);
-        (**(code **)(**(int **)(iVar6 + 0x24) + 0x54))(*(int **)(iVar6 + 0x24),local_10);
+        FUN_007c7ca4(iVar2,&local_10);
+        (**(code **)(**(int **)(iVar3 + 0x24) + 0x54))(*(int **)(iVar3 + 0x24),local_10);
       }
       else if (season == 3) {
-        FUN_007c7ca4(iVar5,&local_14);
-        (**(code **)(**(int **)(iVar6 + 0x28) + 0x54))(*(int **)(iVar6 + 0x28),local_14);
+        FUN_007c7ca4(iVar2,&local_14);
+        (**(code **)(**(int **)(iVar3 + 0x28) + 0x54))(*(int **)(iVar3 + 0x28),local_14);
       }
     }
   }
-  puVar1 = puStack_24;
   *in_FS_OFFSET = uStack_2c;
   puStack_24 = &LAB_00653aaf;
+  array_ptr = &local_14;
   puStack_28 = (undefined1 *)0x653aa7;
-  uVar3 = FUN_00405424(&local_14,4,puVar1);
-  return (bool)uVar3;
+  _System_LStrArrayClr(array_ptr,4);
+  return SUB41(array_ptr,0);
 }
 
 
 // --- GameObjectIsSeasonMaterialSame  @00653abc  body=397  c=0/9 ---
-//   callees: FUN_00405424, FUN_0040be30, FUN_007c749c, FUN_007c7ca4, FUN_007c7cd4, FUN_0083f060, FUN_00846754, GetDMScriptRoot, ... +1 more
+//   callees: FUN_007c749c, FUN_007c7ca4, FUN_007c7cd4, FUN_0083f060, FUN_00846754, GetDMScriptRoot, ValidateGameObjectHandle, _System_LStrArrayClr, ... +1 more
 
 
 /* DWS-native: function GameObjectIsSeasonMaterialSame(const gohandle: Integer): Boolean */
@@ -92,71 +92,73 @@ bool __stdcall GameObjectIsSeasonMaterialCompatible(int gohandle,int season)
 bool __stdcall GameObjectIsSeasonMaterialSame(int gohandle)
 
 {
-  undefined1 *puVar1;
-  char cVar2;
-  undefined1 uVar3;
-  undefined4 uVar4;
-  int iVar5;
+  char *a;
+  char cVar1;
+  bool bVar2;
+  undefined *root;
+  int iVar3;
+  int iVar4;
+  undefined4 uVar5;
   int iVar6;
-  int iVar7;
-  undefined4 unaff_EBX;
-  undefined4 unaff_ESI;
-  undefined4 unaff_EDI;
+  char **array_ptr;
+  char *unaff_EBX;
+  char *unaff_ESI;
+  char *unaff_EDI;
   undefined4 *in_FS_OFFSET;
-  undefined4 local_28;
-  undefined1 *local_24;
-  undefined1 *local_20;
-  int local_10;
-  undefined4 local_c;
+  char *local_28;
+  char *local_24;
+  char *local_20;
+  char *local_10;
+  char *local_c;
   undefined4 uStack_8;
   
   local_20 = &stack0xfffffffc;
-  local_10 = 4;
+  local_10 = &DAT_00000004;
   do {
     local_10 = local_10 + -1;
-  } while (local_10 != 0);
+  } while (local_10 != (char *)0x0);
   local_24 = &LAB_00653c49;
-  local_28 = *in_FS_OFFSET;
+  local_28 = (char *)*in_FS_OFFSET;
   *in_FS_OFFSET = &local_28;
   uStack_8 = 0;
-  uVar4 = GetDMScriptRoot();
-  iVar5 = ValidateGameObjectHandle(uVar4,gohandle);
-  if (iVar5 != 0) {
-    cVar2 = FUN_00846754(*(int *)(iVar5 + 200),*(undefined4 *)(*(int *)(iVar5 + 200) + 0x24));
-    if (cVar2 != '\0') {
-      iVar6 = FUN_007c7cd4(iVar5);
-      if (-1 < iVar6) {
-        uVar4 = FUN_007c749c(iVar5);
-        iVar6 = FUN_0083f060(*(undefined4 *)(*(int *)(iVar5 + 200) + 0x24),uVar4);
-        if ((iVar6 != 0) && (*(char *)(iVar6 + 0x18) != '\0')) {
-          iVar7 = (**(code **)(**(int **)(iVar6 + 0x1c) + 0x14))();
-          if (0 < iVar7) {
-            iVar7 = (**(code **)(**(int **)(iVar6 + 0x20) + 0x14))();
-            if (0 < iVar7) {
-              iVar7 = (**(code **)(**(int **)(iVar6 + 0x24) + 0x14))();
-              if (0 < iVar7) {
-                iVar7 = (**(code **)(**(int **)(iVar6 + 0x28) + 0x14))();
-                if (0 < iVar7) {
-                  (**(code **)(**(int **)(iVar6 + 0x1c) + 0xc))(*(int **)(iVar6 + 0x1c),0,&local_c);
-                  FUN_007c7ca4(iVar5,&local_10);
-                  cVar2 = FUN_0040be30(local_c,local_10);
-                  if (cVar2 != '\0') {
-                    (**(code **)(**(int **)(iVar6 + 0x20) + 0xc))
-                              (*(int **)(iVar6 + 0x20),0,&stack0xffffffec);
-                    FUN_007c7ca4(iVar5,&stack0xffffffe8);
-                    cVar2 = FUN_0040be30(unaff_EBX,unaff_ESI);
-                    if (cVar2 != '\0') {
-                      (**(code **)(**(int **)(iVar6 + 0x24) + 0xc))
-                                (*(int **)(iVar6 + 0x24),0,&stack0xffffffe4);
-                      FUN_007c7ca4(iVar5,&local_20);
-                      cVar2 = FUN_0040be30(unaff_EDI,local_20);
-                      if (cVar2 != '\0') {
-                        (**(code **)(**(int **)(iVar6 + 0x28) + 0xc))
-                                  (*(int **)(iVar6 + 0x28),0,&local_24);
-                        puVar1 = local_24;
-                        FUN_007c7ca4(iVar5,&local_28);
-                        cVar2 = FUN_0040be30(puVar1,local_28);
-                        if (cVar2 != '\0') {
+  root = GetDMScriptRoot();
+  iVar3 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar3 != 0) {
+    cVar1 = FUN_00846754(*(int *)(iVar3 + 200),*(undefined4 *)(*(int *)(iVar3 + 200) + 0x24));
+    if (cVar1 != '\0') {
+      iVar4 = FUN_007c7cd4(iVar3);
+      if (-1 < iVar4) {
+        uVar5 = FUN_007c749c(iVar3);
+        iVar4 = FUN_0083f060(*(undefined4 *)(*(int *)(iVar3 + 200) + 0x24),uVar5);
+        if ((iVar4 != 0) && (*(char *)(iVar4 + 0x18) != '\0')) {
+          iVar6 = (**(code **)(**(int **)(iVar4 + 0x1c) + 0x14))();
+          if (0 < iVar6) {
+            iVar6 = (**(code **)(**(int **)(iVar4 + 0x20) + 0x14))();
+            if (0 < iVar6) {
+              iVar6 = (**(code **)(**(int **)(iVar4 + 0x24) + 0x14))();
+              if (0 < iVar6) {
+                iVar6 = (**(code **)(**(int **)(iVar4 + 0x28) + 0x14))();
+                if (0 < iVar6) {
+                  (**(code **)(**(int **)(iVar4 + 0x1c) + 0xc))(*(int **)(iVar4 + 0x1c),0,&local_c);
+                  FUN_007c7ca4(iVar3,&local_10);
+                  bVar2 = _System_LStrEqu(local_c,local_10);
+                  if (bVar2) {
+                    (**(code **)(**(int **)(iVar4 + 0x20) + 0xc))
+                              (*(int **)(iVar4 + 0x20),0,&stack0xffffffec);
+                    FUN_007c7ca4(iVar3,&stack0xffffffe8);
+                    bVar2 = _System_LStrEqu(unaff_EBX,unaff_ESI);
+                    if (bVar2) {
+                      (**(code **)(**(int **)(iVar4 + 0x24) + 0xc))
+                                (*(int **)(iVar4 + 0x24),0,&stack0xffffffe4);
+                      FUN_007c7ca4(iVar3,&local_20);
+                      bVar2 = _System_LStrEqu(unaff_EDI,local_20);
+                      if (bVar2) {
+                        (**(code **)(**(int **)(iVar4 + 0x28) + 0xc))
+                                  (*(int **)(iVar4 + 0x28),0,&local_24);
+                        a = local_24;
+                        FUN_007c7ca4(iVar3,&local_28);
+                        bVar2 = _System_LStrEqu(a,local_28);
+                        if (bVar2) {
                           uStack_8 = CONCAT13(1,(undefined3)uStack_8);
                         }
                       }
@@ -170,12 +172,12 @@ bool __stdcall GameObjectIsSeasonMaterialSame(int gohandle)
       }
     }
   }
-  puVar1 = local_20;
   *in_FS_OFFSET = local_28;
   local_20 = &LAB_00653c50;
-  local_24 = (undefined1 *)0x653c48;
-  uVar3 = FUN_00405424(&local_28,8,puVar1);
-  return (bool)uVar3;
+  array_ptr = &local_28;
+  local_24 = (char *)0x653c48;
+  _System_LStrArrayClr(array_ptr,8);
+  return SUB41(array_ptr,0);
 }
 
 
@@ -189,16 +191,16 @@ bool __stdcall GetGameObjectIsEndPointIndexByHandle(int gohandle)
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
-  int iVar3;
+  undefined *root;
+  int iVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = ValidateGameObjectHandle(uVar2,gohandle);
-  if (iVar3 == 0) {
+  root = GetDMScriptRoot();
+  iVar2 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar2 == 0) {
     uVar1 = 0;
   }
   else {
-    uVar1 = FUN_007d1824(*(undefined4 *)(iVar3 + 0xcc));
+    uVar1 = FUN_007d1824(*(undefined4 *)(iVar2 + 0xcc));
   }
   return (bool)uVar1;
 }
@@ -214,16 +216,16 @@ bool __stdcall GetGameObjectIsGreenPointIndexByHandle(int gohandle)
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
-  int iVar3;
+  undefined *root;
+  int iVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = ValidateGameObjectHandle(uVar2,gohandle);
-  if (iVar3 == 0) {
+  root = GetDMScriptRoot();
+  iVar2 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar2 == 0) {
     uVar1 = 0;
   }
   else {
-    uVar1 = FUN_007d1968(*(undefined4 *)(iVar3 + 0xcc));
+    uVar1 = FUN_007d1968(*(undefined4 *)(iVar2 + 0xcc));
   }
   return (bool)uVar1;
 }
@@ -239,16 +241,16 @@ bool __stdcall GetGameObjectIsObservationRotatingEndByHandle(int gohandle)
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
-  int iVar3;
+  undefined *root;
+  int iVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = ValidateGameObjectHandle(uVar2,gohandle);
-  if (iVar3 == 0) {
+  root = GetDMScriptRoot();
+  iVar2 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar2 == 0) {
     uVar1 = 0;
   }
   else {
-    uVar1 = FUN_007d2458(*(undefined4 *)(iVar3 + 0xcc));
+    uVar1 = FUN_007d2458(*(undefined4 *)(iVar2 + 0xcc));
   }
   return (bool)uVar1;
 }
@@ -264,16 +266,16 @@ bool __stdcall GetGameObjectIsParent(int gohandle)
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
-  int iVar3;
+  undefined *root;
+  int iVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = ValidateGameObjectHandle(uVar2,gohandle);
-  if (iVar3 == 0) {
+  root = GetDMScriptRoot();
+  iVar2 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar2 == 0) {
     uVar1 = 0;
   }
   else {
-    uVar1 = *(undefined1 *)(iVar3 + 0xa0);
+    uVar1 = *(undefined1 *)(iVar2 + 0xa0);
   }
   return (bool)uVar1;
 }
@@ -289,16 +291,16 @@ bool __stdcall GetGameObjectIsStartPointIndexByHandle(int gohandle)
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
-  int iVar3;
+  undefined *root;
+  int iVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = ValidateGameObjectHandle(uVar2,gohandle);
-  if (iVar3 == 0) {
+  root = GetDMScriptRoot();
+  iVar2 = ValidateGameObjectHandle(root,gohandle);
+  if (iVar2 == 0) {
     uVar1 = 0;
   }
   else {
-    uVar1 = FUN_007d1a24(*(undefined4 *)(iVar3 + 0xcc));
+    uVar1 = FUN_007d1a24(*(undefined4 *)(iVar2 + 0xcc));
   }
   return (bool)uVar1;
 }
@@ -314,12 +316,12 @@ bool __stdcall GetGameObjectIsVolumeClippedByHandle(int gohandle)
 
 {
   bool bVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   int iVar4;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = ValidateGameObjectHandle(uVar2,gohandle);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = ValidateGameObjectHandle(puVar2,gohandle);
   if (iVar3 == 0) {
     bVar1 = false;
   }
@@ -327,8 +329,8 @@ bool __stdcall GetGameObjectIsVolumeClippedByHandle(int gohandle)
     bVar1 = false;
   }
   else {
-    iVar4 = GetDMScriptRoot();
-    iVar4 = FUN_007101ec(*(undefined4 *)(iVar4 + 0x4c));
+    puVar2 = GetDMScriptRoot();
+    iVar4 = FUN_007101ec(*(undefined4 *)(puVar2 + 0x4c));
     bVar1 = *(int *)(*(int *)(*(int *)(iVar4 + 0x34) + 0xb0) + 0x150) <=
             *(int *)(*(int *)(iVar3 + 0x98) + 0x10);
   }

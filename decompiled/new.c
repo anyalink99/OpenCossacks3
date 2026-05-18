@@ -27,39 +27,40 @@ AddNewDecalByLibName
           (int parenthnd,float x,float z,float texrollangle,char *libdecalname,char *decalname)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 uVar2;
-  int *piVar3;
+  int iVar3;
+  int *piVar4;
   undefined1 local_10 [12];
   
   if (libdecalname == (char *)0x0) {
-    iVar1 = GetDMScriptRoot();
-    FUN_00710220(*(undefined4 *)(iVar1 + 0x4c));
-    iVar1 = FUN_0080c5d0();
+    puVar1 = GetDMScriptRoot();
+    FUN_00710220(*(undefined4 *)(puVar1 + 0x4c));
+    iVar3 = FUN_0080c5d0();
   }
   else {
-    iVar1 = GetDMScriptRoot();
-    uVar2 = FUN_00710220(*(undefined4 *)(iVar1 + 0x4c));
-    iVar1 = FUN_0080c680(uVar2,libdecalname);
+    puVar1 = GetDMScriptRoot();
+    uVar2 = FUN_00710220(*(undefined4 *)(puVar1 + 0x4c));
+    iVar3 = FUN_0080c680(uVar2,libdecalname);
   }
-  if (iVar1 != 0) {
+  if (iVar3 != 0) {
     if (decalname != (char *)0x0) {
-      _System_LStrAsg(iVar1 + 0xa8,decalname);
+      _System_LStrAsg((char **)(iVar3 + 0xa8),decalname);
     }
-    FUN_0080a294(iVar1);
+    FUN_0080a294(iVar3);
     FUN_004a2144(local_10);
-    FUN_00890d00(*(undefined4 *)(iVar1 + 0x44),local_10);
+    FUN_00890d00(*(undefined4 *)(iVar3 + 0x44),local_10);
     if (parenthnd != 0) {
-      uVar2 = GetDMScriptRoot();
-      piVar3 = (int *)ValidateGameObjectHandle(uVar2,parenthnd);
-      if (piVar3 != (int *)0x0) {
-        piVar3[0x36] = iVar1;
-        *(int **)(iVar1 + 0xc) = piVar3;
-        (**(code **)(*piVar3 + 0xa4))(piVar3,piVar3[0x11]);
+      puVar1 = GetDMScriptRoot();
+      piVar4 = (int *)ValidateGameObjectHandle(puVar1,parenthnd);
+      if (piVar4 != (int *)0x0) {
+        piVar4[0x36] = iVar3;
+        *(int **)(iVar3 + 0xc) = piVar4;
+        (**(code **)(*piVar4 + 0xa4))(piVar4,piVar4[0x11]);
       }
     }
   }
-  return iVar1;
+  return iVar3;
 }
 
 
@@ -73,19 +74,18 @@ AddNewDecalByLibName
 int __stdcall AddNewElementByClassNameParent(char *elementname,char *classname,int tag,int parent)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
-  int iVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = GetCollectionItemByIndex(uVar1,parent);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = GetCollectionItemByIndex(puVar1,parent);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
   else {
-    iVar3 = GetDMScriptRoot();
-    uVar1 = GetGUIRoot(*(undefined4 *)(iVar3 + 0x4c));
-    iVar2 = FUN_0076fa18(uVar1,elementname,classname,iVar2,tag);
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
+    iVar2 = FUN_0076fa18(puVar1,elementname,classname,iVar2,tag);
   }
   return iVar2;
 }
@@ -101,18 +101,18 @@ int __stdcall AddNewElementByClassNameParent(char *elementname,char *classname,i
 int __stdcall AddNewElementContainer(char *elementname,int parent)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int *piVar2;
   int iVar3;
   
-  uVar1 = GetDMScriptRoot();
-  piVar2 = (int *)GetCollectionItemByIndex(uVar1,parent);
+  puVar1 = GetDMScriptRoot();
+  piVar2 = (int *)GetCollectionItemByIndex(puVar1,parent);
   if (piVar2 == (int *)0x0) {
     iVar3 = 0;
   }
   else {
     iVar3 = (**(code **)(*piVar2 + 0x6c))(piVar2,&PTR_FUN_005a8e74);
-    _System_LStrAsg(iVar3 + 0x174,elementname);
+    _System_LStrAsg((char **)(iVar3 + 0x174),elementname);
   }
   return iVar3;
 }
@@ -127,22 +127,21 @@ int __stdcall AddNewElementContainer(char *elementname,int parent)
 int __stdcall AddNewElementLayer(int index,char *buttonname)
 
 {
-  char cVar1;
-  int iVar2;
-  undefined4 uVar3;
-  int iVar4;
+  bool bVar1;
+  undefined *puVar2;
+  undefined *puVar3;
   int unaff_ESI;
   
-  iVar2 = GetDMScriptRoot();
-  if (*(int *)(iVar2 + 0x4c) != 0) {
-    uVar3 = GetDMScriptRoot();
-    iVar2 = GetCollectionItemByIndex(uVar3,index);
-    if (iVar2 != 0) {
-      cVar1 = _System_IsClass(iVar2,&PTR_FUN_0057d538);
-      if (cVar1 != '\0') {
-        iVar4 = GetDMScriptRoot();
-        uVar3 = GetGUIRoot(*(undefined4 *)(iVar4 + 0x4c));
-        FUN_0076fc88(uVar3,iVar2,buttonname);
+  puVar2 = GetDMScriptRoot();
+  if (*(int *)(puVar2 + 0x4c) != 0) {
+    puVar2 = GetDMScriptRoot();
+    puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
+    if (puVar2 != (undefined *)0x0) {
+      bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_0057d538);
+      if (bVar1) {
+        puVar3 = GetDMScriptRoot();
+        puVar3 = GetGUIRoot(*(undefined **)(puVar3 + 0x4c));
+        FUN_0076fc88(puVar3,puVar2,buttonname);
       }
     }
   }
@@ -160,19 +159,18 @@ int __stdcall AddNewElementLayer(int index,char *buttonname)
 int __stdcall AddNewElementParent(char *buttonname,char *elementname,int tag,int parent)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
-  int iVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = GetCollectionItemByIndex(uVar1,parent);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = GetCollectionItemByIndex(puVar1,parent);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
   else {
-    iVar3 = GetDMScriptRoot();
-    uVar1 = GetGUIRoot(*(undefined4 *)(iVar3 + 0x4c));
-    iVar2 = FUN_0076f918(uVar1,buttonname,elementname,iVar2,tag);
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
+    iVar2 = FUN_0076f918(puVar1,buttonname,elementname,iVar2,tag);
   }
   return iVar2;
 }
@@ -188,13 +186,13 @@ int __stdcall AddNewElementParent(char *buttonname,char *elementname,int tag,int
 int __stdcall AddNewElementTop(char *buttonname,char *elementname,int tag)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  uVar2 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
-  iVar1 = FUN_0076f8fc(uVar2,buttonname,elementname,tag);
-  return iVar1;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
+  iVar2 = FUN_0076f8fc(puVar1,buttonname,elementname,tag);
+  return iVar2;
 }
 
 
@@ -208,13 +206,13 @@ int __stdcall AddNewElementTop(char *buttonname,char *elementname,int tag)
 int __stdcall AddNewElementTopByClassName(char *elementname,char *classname,int tag)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  uVar2 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
-  iVar1 = FUN_0076f9fc(uVar2,elementname,classname,tag);
-  return iVar1;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
+  iVar2 = FUN_0076f9fc(puVar1,elementname,classname,tag);
+  return iVar2;
 }
 
 
@@ -227,16 +225,16 @@ int __stdcall AddNewElementTopByClassName(char *elementname,char *classname,int 
 void __stdcall NewMap(int awidth,int aheight,int atilebrush)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  *(undefined1 *)(*(int *)(iVar1 + 0x4c) + 0x154) = 1;
-  iVar1 = GetDMScriptRoot();
-  *(int *)(*(int *)(iVar1 + 0x4c) + 0x158) = awidth;
-  iVar1 = GetDMScriptRoot();
-  *(int *)(*(int *)(iVar1 + 0x4c) + 0x15c) = aheight;
-  iVar1 = GetDMScriptRoot();
-  *(int *)(*(int *)(iVar1 + 0x4c) + 0x160) = atilebrush;
+  puVar1 = GetDMScriptRoot();
+  *(undefined1 *)(*(int *)(puVar1 + 0x4c) + 0x154) = 1;
+  puVar1 = GetDMScriptRoot();
+  *(int *)(*(int *)(puVar1 + 0x4c) + 0x158) = awidth;
+  puVar1 = GetDMScriptRoot();
+  *(int *)(*(int *)(puVar1 + 0x4c) + 0x15c) = aheight;
+  puVar1 = GetDMScriptRoot();
+  *(int *)(*(int *)(puVar1 + 0x4c) + 0x160) = atilebrush;
   return;
 }
 

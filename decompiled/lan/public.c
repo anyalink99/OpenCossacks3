@@ -107,10 +107,10 @@ bool __stdcall IsLanPublicServerMode(void)
 
 {
   undefined1 uVar1;
-  int iVar2;
+  undefined *puVar2;
   
-  iVar2 = GetDMScriptRoot();
-  uVar1 = FUN_005b72c0(*(undefined4 *)(*(int *)(iVar2 + 0x4c) + 0x6c));
+  puVar2 = GetDMScriptRoot();
+  uVar1 = FUN_005b72c0(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x6c));
   return (bool)uVar1;
 }
 
@@ -124,10 +124,10 @@ bool __stdcall IsLanPublicServerMode(void)
 void __stdcall LanPublicServerBanningAdmins(int userid,int ban)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_005b6f4c(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c),userid,ban);
+  puVar1 = GetDMScriptRoot();
+  FUN_005b6f4c(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),userid,ban);
   return;
 }
 
@@ -142,10 +142,10 @@ void __stdcall LanPublicServerClientsToParser(int iparser)
 
 {
   char cVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   int iVar4;
-  int iVar5;
+  undefined4 uVar5;
   undefined4 uVar6;
   int iVar7;
   undefined4 *in_FS_OFFSET;
@@ -154,9 +154,9 @@ void __stdcall LanPublicServerClientsToParser(int iparser)
   undefined1 *puStack_18;
   
   puStack_18 = (undefined1 *)0x684520;
-  uVar2 = GetDMScriptRoot();
+  puVar2 = GetDMScriptRoot();
   puStack_18 = (undefined1 *)0x684528;
-  iVar3 = FUN_0070643c(uVar2,iparser);
+  iVar3 = FUN_0070643c(puVar2,iparser);
   puStack_1c = &LAB_006845ca;
   uStack_20 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_20;
@@ -165,23 +165,23 @@ void __stdcall LanPublicServerClientsToParser(int iparser)
   }
   else {
     puStack_18 = &stack0xfffffffc;
-    iVar4 = GetDMScriptRoot();
-    cVar1 = FUN_005b72c0(*(undefined4 *)(*(int *)(iVar4 + 0x4c) + 0x6c));
+    puVar2 = GetDMScriptRoot();
+    cVar1 = FUN_005b72c0(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x6c));
     if (cVar1 == '\0') {
       *in_FS_OFFSET = uStack_20;
     }
     else {
       FUN_00895878(iVar3);
-      iVar4 = GetDMScriptRoot();
-      iVar4 = FUN_005b362c(*(undefined4 *)(*(int *)(*(int *)(iVar4 + 0x4c) + 0x6c) + 0x7c));
+      puVar2 = GetDMScriptRoot();
+      iVar4 = FUN_005b362c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x7c));
       if (-1 < iVar4 + -1) {
         iVar7 = 0;
         do {
-          iVar5 = GetDMScriptRoot();
-          uVar2 = FUN_005b35f4(*(undefined4 *)(*(int *)(*(int *)(iVar5 + 0x4c) + 0x6c) + 0x7c),iVar7
-                              );
+          puVar2 = GetDMScriptRoot();
+          uVar5 = FUN_005b35f4(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x7c),
+                               iVar7);
           uVar6 = FUN_00895430(iVar3,&DAT_006845e4);
-          FUN_005b3704(uVar2,uVar6);
+          FUN_005b3704(uVar5,uVar6);
           iVar7 = iVar7 + 1;
           iVar4 = iVar4 + -1;
         } while (iVar4 != 0);
@@ -202,10 +202,10 @@ void __stdcall LanPublicServerClientsToParser(int iparser)
 void __stdcall LanPublicServerCloseSession(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_005b5e88(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c));
+  puVar1 = GetDMScriptRoot();
+  FUN_005b5e88(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c));
   return;
 }
 
@@ -219,10 +219,10 @@ void __stdcall LanPublicServerCloseSession(void)
 void __stdcall LanPublicServerDeleteAdmins(int userid)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_005b6ed4(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c),userid);
+  puVar1 = GetDMScriptRoot();
+  FUN_005b6ed4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),userid);
   return;
 }
 
@@ -236,10 +236,10 @@ void __stdcall LanPublicServerDeleteAdmins(int userid)
 void __stdcall LanPublicServerDeleteChats(int id)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_005b691c(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c),id);
+  puVar1 = GetDMScriptRoot();
+  FUN_005b691c(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),id);
   return;
 }
 
@@ -253,10 +253,10 @@ void __stdcall LanPublicServerDeleteChats(int id)
 void __stdcall LanPublicServerDeleteClans(int id)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_005b6bb8(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c),id);
+  puVar1 = GetDMScriptRoot();
+  FUN_005b6bb8(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),id);
   return;
 }
 
@@ -270,10 +270,10 @@ void __stdcall LanPublicServerDeleteClans(int id)
 void __stdcall LanPublicServerDeleteFriends(int friend)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_005b66b4(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c),friend);
+  puVar1 = GetDMScriptRoot();
+  FUN_005b66b4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),friend);
   return;
 }
 
@@ -287,10 +287,10 @@ void __stdcall LanPublicServerDeleteFriends(int friend)
 void __stdcall LanPublicServerDeleteMembers(int clanid,int userid)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_005b6d58(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c),clanid,userid);
+  puVar1 = GetDMScriptRoot();
+  FUN_005b6d58(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),clanid,userid);
   return;
 }
 
@@ -304,10 +304,10 @@ void __stdcall LanPublicServerDeleteMembers(int clanid,int userid)
 void __stdcall LanPublicServerDeleteStats(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_005b70c8(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c));
+  puVar1 = GetDMScriptRoot();
+  FUN_005b70c8(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c));
   return;
 }
 
@@ -321,12 +321,12 @@ void __stdcall LanPublicServerDeleteStats(void)
 void __stdcall LanPublicServerEnter(char *ahost,int aport)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_005b5cc8(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c));
-  iVar1 = GetDMScriptRoot();
-  FUN_005b5db8(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c),ahost,aport);
+  puVar1 = GetDMScriptRoot();
+  FUN_005b5cc8(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c));
+  puVar1 = GetDMScriptRoot();
+  FUN_005b5db8(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),ahost,aport);
   return;
 }
 
@@ -340,10 +340,10 @@ void __stdcall LanPublicServerEnter(char *ahost,int aport)
 void __stdcall LanPublicServerForgotPassword(char *semail)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_005b5ff8(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c),semail);
+  puVar1 = GetDMScriptRoot();
+  FUN_005b5ff8(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),semail);
   return;
 }
 
@@ -377,7 +377,8 @@ char * __stdcall LanPublicServerGetClientCountryByIndex(int aclientindex)
 
 {
   char cVar1;
-  int iVar2;
+  undefined *puVar2;
+  int iVar3;
   undefined4 *in_FS_OFFSET;
   undefined4 in_stack_00000008;
   undefined4 uStack_1c;
@@ -388,20 +389,20 @@ char * __stdcall LanPublicServerGetClientCountryByIndex(int aclientindex)
   puStack_18 = &LAB_00684bc2;
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;
-  iVar2 = GetDMScriptRoot();
-  cVar1 = FUN_005b72c0(*(undefined4 *)(*(int *)(iVar2 + 0x4c) + 0x6c));
+  puVar2 = GetDMScriptRoot();
+  cVar1 = FUN_005b72c0(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x6c));
   if (cVar1 == '\0') {
     *in_FS_OFFSET = uStack_1c;
   }
   else {
-    iVar2 = GetDMScriptRoot();
-    iVar2 = FUN_005b35f4(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x7c),
+    puVar2 = GetDMScriptRoot();
+    iVar3 = FUN_005b35f4(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x7c),
                          in_stack_00000008);
-    if (iVar2 == 0) {
-      _System_LStrClr(aclientindex);
+    if (iVar3 == 0) {
+      _System_LStrClr((char **)aclientindex);
     }
     else {
-      _System_LStrAsg(aclientindex,*(undefined4 *)(iVar2 + 0xc));
+      _System_LStrAsg((char **)aclientindex,*(char **)(iVar3 + 0xc));
     }
     *in_FS_OFFSET = uStack_1c;
   }
@@ -439,7 +440,8 @@ int __stdcall LanPublicServerGetClientGamesPlayedByIndex(int aclientindex)
 
 {
   char cVar1;
-  int iVar2;
+  undefined *puVar2;
+  int iVar3;
   int in_ECX;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_20;
@@ -451,21 +453,21 @@ int __stdcall LanPublicServerGetClientGamesPlayedByIndex(int aclientindex)
   puStack_1c = &LAB_00684e34;
   uStack_20 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_20;
-  iVar2 = GetDMScriptRoot();
-  cVar1 = FUN_005b72c0(*(undefined4 *)(*(int *)(iVar2 + 0x4c) + 0x6c));
+  puVar2 = GetDMScriptRoot();
+  cVar1 = FUN_005b72c0(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x6c));
   if (cVar1 == '\0') {
     *in_FS_OFFSET = uStack_20;
     local_8 = in_ECX;
   }
   else {
-    iVar2 = GetDMScriptRoot();
-    iVar2 = FUN_005b35f4(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x7c),
+    puVar2 = GetDMScriptRoot();
+    iVar3 = FUN_005b35f4(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x7c),
                          aclientindex);
-    if (iVar2 == 0) {
+    if (iVar3 == 0) {
       local_8 = 0;
     }
     else {
-      local_8 = *(int *)(iVar2 + 0x1c);
+      local_8 = *(int *)(iVar3 + 0x1c);
     }
     *in_FS_OFFSET = uStack_20;
   }
@@ -501,7 +503,8 @@ int __stdcall LanPublicServerGetClientGamesWinByIndex(int aclientindex)
 
 {
   char cVar1;
-  int iVar2;
+  undefined *puVar2;
+  int iVar3;
   int in_ECX;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_20;
@@ -513,21 +516,21 @@ int __stdcall LanPublicServerGetClientGamesWinByIndex(int aclientindex)
   puStack_1c = &LAB_00684ec8;
   uStack_20 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_20;
-  iVar2 = GetDMScriptRoot();
-  cVar1 = FUN_005b72c0(*(undefined4 *)(*(int *)(iVar2 + 0x4c) + 0x6c));
+  puVar2 = GetDMScriptRoot();
+  cVar1 = FUN_005b72c0(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x6c));
   if (cVar1 == '\0') {
     *in_FS_OFFSET = uStack_20;
     local_8 = in_ECX;
   }
   else {
-    iVar2 = GetDMScriptRoot();
-    iVar2 = FUN_005b35f4(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x7c),
+    puVar2 = GetDMScriptRoot();
+    iVar3 = FUN_005b35f4(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x7c),
                          aclientindex);
-    if (iVar2 == 0) {
+    if (iVar3 == 0) {
       local_8 = 0;
     }
     else {
-      local_8 = *(int *)(iVar2 + 0x20);
+      local_8 = *(int *)(iVar3 + 0x20);
     }
     *in_FS_OFFSET = uStack_20;
   }
@@ -545,7 +548,8 @@ int __stdcall LanPublicServerGetClientIDByIndex(int aclientindex)
 
 {
   char cVar1;
-  int iVar2;
+  undefined *puVar2;
+  int iVar3;
   int in_ECX;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_20;
@@ -557,21 +561,21 @@ int __stdcall LanPublicServerGetClientIDByIndex(int aclientindex)
   puStack_1c = &LAB_00684c54;
   uStack_20 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_20;
-  iVar2 = GetDMScriptRoot();
-  cVar1 = FUN_005b72c0(*(undefined4 *)(*(int *)(iVar2 + 0x4c) + 0x6c));
+  puVar2 = GetDMScriptRoot();
+  cVar1 = FUN_005b72c0(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x6c));
   if (cVar1 == '\0') {
     *in_FS_OFFSET = uStack_20;
     local_8 = in_ECX;
   }
   else {
-    iVar2 = GetDMScriptRoot();
-    iVar2 = FUN_005b35f4(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x7c),
+    puVar2 = GetDMScriptRoot();
+    iVar3 = FUN_005b35f4(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x7c),
                          aclientindex);
-    if (iVar2 == 0) {
+    if (iVar3 == 0) {
       local_8 = 0;
     }
     else {
-      local_8 = *(int *)(iVar2 + 0x10);
+      local_8 = *(int *)(iVar3 + 0x10);
     }
     *in_FS_OFFSET = uStack_20;
   }
@@ -590,18 +594,20 @@ int __stdcall LanPublicServerGetClientIndexByClientID(int aclientid)
 
 {
   char cVar1;
-  int iVar2;
+  undefined *puVar2;
+  int iVar3;
   
-  iVar2 = GetDMScriptRoot();
-  cVar1 = FUN_005b72c0(*(undefined4 *)(*(int *)(iVar2 + 0x4c) + 0x6c));
+  puVar2 = GetDMScriptRoot();
+  cVar1 = FUN_005b72c0(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x6c));
   if (cVar1 == '\0') {
-    iVar2 = -1;
+    iVar3 = -1;
   }
   else {
-    iVar2 = GetDMScriptRoot();
-    iVar2 = FUN_005b354c(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x7c),aclientid);
+    puVar2 = GetDMScriptRoot();
+    iVar3 = FUN_005b354c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x7c),aclientid)
+    ;
   }
-  return iVar2;
+  return iVar3;
 }
 
 
@@ -615,18 +621,19 @@ int __stdcall LanPublicServerGetClientIndexByClientNick(char *anick)
 
 {
   char cVar1;
-  int iVar2;
+  undefined *puVar2;
+  int iVar3;
   
-  iVar2 = GetDMScriptRoot();
-  cVar1 = FUN_005b72c0(*(undefined4 *)(*(int *)(iVar2 + 0x4c) + 0x6c));
+  puVar2 = GetDMScriptRoot();
+  cVar1 = FUN_005b72c0(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x6c));
   if (cVar1 == '\0') {
-    iVar2 = -1;
+    iVar3 = -1;
   }
   else {
-    iVar2 = GetDMScriptRoot();
-    iVar2 = FUN_005b357c(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x7c),anick);
+    puVar2 = GetDMScriptRoot();
+    iVar3 = FUN_005b357c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x7c),anick);
   }
-  return iVar2;
+  return iVar3;
 }
 
 
@@ -659,7 +666,8 @@ char * __stdcall LanPublicServerGetClientInfoByIndex(int aclientindex)
 
 {
   char cVar1;
-  int iVar2;
+  undefined *puVar2;
+  int iVar3;
   undefined4 *in_FS_OFFSET;
   undefined4 in_stack_00000008;
   undefined4 uStack_1c;
@@ -670,20 +678,20 @@ char * __stdcall LanPublicServerGetClientInfoByIndex(int aclientindex)
   puStack_18 = &LAB_00685006;
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;
-  iVar2 = GetDMScriptRoot();
-  cVar1 = FUN_005b72c0(*(undefined4 *)(*(int *)(iVar2 + 0x4c) + 0x6c));
+  puVar2 = GetDMScriptRoot();
+  cVar1 = FUN_005b72c0(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x6c));
   if (cVar1 == '\0') {
     *in_FS_OFFSET = uStack_1c;
   }
   else {
-    iVar2 = GetDMScriptRoot();
-    iVar2 = FUN_005b35f4(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x7c),
+    puVar2 = GetDMScriptRoot();
+    iVar3 = FUN_005b35f4(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x7c),
                          in_stack_00000008);
-    if (iVar2 == 0) {
-      _System_LStrClr(aclientindex);
+    if (iVar3 == 0) {
+      _System_LStrClr((char **)aclientindex);
     }
     else {
-      _System_LStrAsg(aclientindex,*(undefined4 *)(iVar2 + 0x30));
+      _System_LStrAsg((char **)aclientindex,*(char **)(iVar3 + 0x30));
     }
     *in_FS_OFFSET = uStack_1c;
   }
@@ -722,7 +730,7 @@ bool __stdcall LanPublicServerGetClientInfoToParserByIndex(int aclientindex,int 
 
 {
   char cVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   int iVar4;
   undefined4 *in_FS_OFFSET;
@@ -733,9 +741,9 @@ bool __stdcall LanPublicServerGetClientInfoToParserByIndex(int aclientindex,int 
   
   local_5 = false;
   puStack_18 = (undefined1 *)0x684a08;
-  uVar2 = GetDMScriptRoot();
+  puVar2 = GetDMScriptRoot();
   puStack_18 = (undefined1 *)0x684a10;
-  iVar3 = FUN_0070643c(uVar2,aphandle);
+  iVar3 = FUN_0070643c(puVar2,aphandle);
   puStack_1c = &LAB_00684a86;
   uStack_20 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_20;
@@ -744,14 +752,14 @@ bool __stdcall LanPublicServerGetClientInfoToParserByIndex(int aclientindex,int 
   }
   else {
     puStack_18 = &stack0xfffffffc;
-    iVar4 = GetDMScriptRoot();
-    cVar1 = FUN_005b72c0(*(undefined4 *)(*(int *)(iVar4 + 0x4c) + 0x6c));
+    puVar2 = GetDMScriptRoot();
+    cVar1 = FUN_005b72c0(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x6c));
     if (cVar1 == '\0') {
       *in_FS_OFFSET = uStack_20;
     }
     else {
-      iVar4 = GetDMScriptRoot();
-      iVar4 = FUN_005b35f4(*(undefined4 *)(*(int *)(*(int *)(iVar4 + 0x4c) + 0x6c) + 0x7c),
+      puVar2 = GetDMScriptRoot();
+      iVar4 = FUN_005b35f4(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x7c),
                            aclientindex);
       local_5 = iVar4 != 0;
       if (local_5) {
@@ -796,7 +804,8 @@ char * __stdcall LanPublicServerGetClientLastGamePlayedByIndex(int aclientindex)
 
 {
   char cVar1;
-  int iVar2;
+  undefined *puVar2;
+  int iVar3;
   undefined4 *in_FS_OFFSET;
   undefined4 in_stack_00000008;
   undefined4 uStack_1c;
@@ -807,17 +816,17 @@ char * __stdcall LanPublicServerGetClientLastGamePlayedByIndex(int aclientindex)
   puStack_18 = &LAB_00684f69;
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;
-  iVar2 = GetDMScriptRoot();
-  cVar1 = FUN_005b72c0(*(undefined4 *)(*(int *)(iVar2 + 0x4c) + 0x6c));
+  puVar2 = GetDMScriptRoot();
+  cVar1 = FUN_005b72c0(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x6c));
   if (cVar1 == '\0') {
     *in_FS_OFFSET = uStack_1c;
   }
   else {
-    iVar2 = GetDMScriptRoot();
-    iVar2 = FUN_005b35f4(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x7c),
+    puVar2 = GetDMScriptRoot();
+    iVar3 = FUN_005b35f4(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x7c),
                          in_stack_00000008);
-    if (iVar2 == 0) {
-      _System_LStrClr(aclientindex);
+    if (iVar3 == 0) {
+      _System_LStrClr((char **)aclientindex);
     }
     else {
       FUN_0040fc6c(aclientindex);
@@ -857,7 +866,8 @@ char * __stdcall LanPublicServerGetClientNickByIndex(int aclientindex)
 
 {
   char cVar1;
-  int iVar2;
+  undefined *puVar2;
+  int iVar3;
   undefined4 *in_FS_OFFSET;
   undefined4 in_stack_00000008;
   undefined4 uStack_1c;
@@ -868,20 +878,20 @@ char * __stdcall LanPublicServerGetClientNickByIndex(int aclientindex)
   puStack_18 = &LAB_00684b26;
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;
-  iVar2 = GetDMScriptRoot();
-  cVar1 = FUN_005b72c0(*(undefined4 *)(*(int *)(iVar2 + 0x4c) + 0x6c));
+  puVar2 = GetDMScriptRoot();
+  cVar1 = FUN_005b72c0(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x6c));
   if (cVar1 == '\0') {
     *in_FS_OFFSET = uStack_1c;
   }
   else {
-    iVar2 = GetDMScriptRoot();
-    iVar2 = FUN_005b35f4(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x7c),
+    puVar2 = GetDMScriptRoot();
+    iVar3 = FUN_005b35f4(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x7c),
                          in_stack_00000008);
-    if (iVar2 == 0) {
-      _System_LStrClr(aclientindex);
+    if (iVar3 == 0) {
+      _System_LStrClr((char **)aclientindex);
     }
     else {
-      _System_LStrAsg(aclientindex,*(undefined4 *)(iVar2 + 8));
+      _System_LStrAsg((char **)aclientindex,*(char **)(iVar3 + 8));
     }
     *in_FS_OFFSET = uStack_1c;
   }
@@ -917,7 +927,8 @@ int __stdcall LanPublicServerGetClientPingtimeByIndex(int aclientindex)
 
 {
   char cVar1;
-  int iVar2;
+  undefined *puVar2;
+  int iVar3;
   int in_ECX;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_20;
@@ -929,17 +940,17 @@ int __stdcall LanPublicServerGetClientPingtimeByIndex(int aclientindex)
   puStack_1c = &LAB_006850aa;
   uStack_20 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_20;
-  iVar2 = GetDMScriptRoot();
-  cVar1 = FUN_005b72c0(*(undefined4 *)(*(int *)(iVar2 + 0x4c) + 0x6c));
+  puVar2 = GetDMScriptRoot();
+  cVar1 = FUN_005b72c0(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x6c));
   if (cVar1 == '\0') {
     *in_FS_OFFSET = uStack_20;
     local_8 = in_ECX;
   }
   else {
-    iVar2 = GetDMScriptRoot();
-    iVar2 = FUN_005b35f4(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x7c),
+    puVar2 = GetDMScriptRoot();
+    iVar3 = FUN_005b35f4(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x7c),
                          aclientindex);
-    if (iVar2 == 0) {
+    if (iVar3 == 0) {
       local_8 = 0;
     }
     else {
@@ -979,7 +990,8 @@ int __stdcall LanPublicServerGetClientScoreByIndex(int aclientindex)
 
 {
   char cVar1;
-  int iVar2;
+  undefined *puVar2;
+  int iVar3;
   int in_ECX;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_20;
@@ -991,21 +1003,21 @@ int __stdcall LanPublicServerGetClientScoreByIndex(int aclientindex)
   puStack_1c = &LAB_00684cd0;
   uStack_20 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_20;
-  iVar2 = GetDMScriptRoot();
-  cVar1 = FUN_005b72c0(*(undefined4 *)(*(int *)(iVar2 + 0x4c) + 0x6c));
+  puVar2 = GetDMScriptRoot();
+  cVar1 = FUN_005b72c0(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x6c));
   if (cVar1 == '\0') {
     *in_FS_OFFSET = uStack_20;
     local_8 = in_ECX;
   }
   else {
-    iVar2 = GetDMScriptRoot();
-    iVar2 = FUN_005b35f4(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x7c),
+    puVar2 = GetDMScriptRoot();
+    iVar3 = FUN_005b35f4(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x7c),
                          aclientindex);
-    if (iVar2 == 0) {
+    if (iVar3 == 0) {
       local_8 = 0;
     }
     else {
-      local_8 = *(int *)(iVar2 + 0x14);
+      local_8 = *(int *)(iVar3 + 0x14);
     }
     *in_FS_OFFSET = uStack_20;
   }
@@ -1022,12 +1034,12 @@ int __stdcall LanPublicServerGetClientScoreByIndex(int aclientindex)
 char * __stdcall LanPublicServerGetClientSocketHost(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   char *pcVar2;
   undefined4 in_stack_00000004;
   
-  iVar1 = GetDMScriptRoot();
-  pcVar2 = (char *)FUN_005bb11c(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c),in_stack_00000004);
+  puVar1 = GetDMScriptRoot();
+  pcVar2 = (char *)FUN_005bb11c(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),in_stack_00000004);
   return pcVar2;
 }
 
@@ -1041,11 +1053,11 @@ char * __stdcall LanPublicServerGetClientSocketHost(void)
 int __stdcall LanPublicServerGetClientSocketPort(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   uint uVar2;
   
-  iVar1 = GetDMScriptRoot();
-  uVar2 = FUN_005bb154(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c));
+  puVar1 = GetDMScriptRoot();
+  uVar2 = FUN_005bb154(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c));
   return uVar2 & 0xffff;
 }
 
@@ -1060,7 +1072,8 @@ bool __stdcall LanPublicServerGetClientSpecByClientID(int aclientid)
 
 {
   char cVar1;
-  int iVar2;
+  undefined *puVar2;
+  int iVar3;
   undefined4 in_ECX;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_20;
@@ -1073,19 +1086,19 @@ bool __stdcall LanPublicServerGetClientSpecByClientID(int aclientid)
   puStack_1c = &LAB_006849e0;
   uStack_20 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_20;
-  iVar2 = GetDMScriptRoot();
-  cVar1 = FUN_005b72c0(*(undefined4 *)(*(int *)(iVar2 + 0x4c) + 0x6c));
+  puVar2 = GetDMScriptRoot();
+  cVar1 = FUN_005b72c0(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x6c));
   if (cVar1 == '\0') {
     *in_FS_OFFSET = uStack_20;
   }
   else {
-    iVar2 = GetDMScriptRoot();
-    iVar2 = FUN_005bab04(*(undefined4 *)(*(int *)(iVar2 + 0x4c) + 0x6c),aclientid);
-    if (iVar2 == 0) {
+    puVar2 = GetDMScriptRoot();
+    iVar3 = FUN_005bab04(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x6c),aclientid);
+    if (iVar3 == 0) {
       local_5 = 0;
     }
     else {
-      local_5 = *(undefined1 *)(iVar2 + 0xc);
+      local_5 = *(undefined1 *)(iVar3 + 0xc);
     }
     *in_FS_OFFSET = uStack_20;
   }
@@ -1103,7 +1116,7 @@ bool __stdcall LanPublicServerGetClientSpecByIndex(int aclientindex)
 
 {
   char cVar1;
-  int iVar2;
+  undefined *puVar2;
   int iVar3;
   undefined4 in_ECX;
   undefined4 *in_FS_OFFSET;
@@ -1117,28 +1130,28 @@ bool __stdcall LanPublicServerGetClientSpecByIndex(int aclientindex)
   puStack_1c = &LAB_00684968;
   uStack_20 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_20;
-  iVar2 = GetDMScriptRoot();
-  cVar1 = FUN_005b72c0(*(undefined4 *)(*(int *)(iVar2 + 0x4c) + 0x6c));
+  puVar2 = GetDMScriptRoot();
+  cVar1 = FUN_005b72c0(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x6c));
   if (cVar1 == '\0') {
     *in_FS_OFFSET = uStack_20;
   }
   else {
-    iVar2 = GetDMScriptRoot();
-    iVar2 = FUN_005b35f4(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x7c),
+    puVar2 = GetDMScriptRoot();
+    iVar3 = FUN_005b35f4(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x7c),
                          aclientindex);
-    if (iVar2 == 0) {
-      iVar2 = 0;
+    if (iVar3 == 0) {
+      iVar3 = 0;
     }
     else {
-      iVar3 = GetDMScriptRoot();
-      iVar2 = FUN_005bab04(*(undefined4 *)(*(int *)(iVar3 + 0x4c) + 0x6c),
-                           *(undefined4 *)(iVar2 + 0x10));
+      puVar2 = GetDMScriptRoot();
+      iVar3 = FUN_005bab04(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x6c),
+                           *(undefined4 *)(iVar3 + 0x10));
     }
-    if (iVar2 == 0) {
+    if (iVar3 == 0) {
       local_5 = 0;
     }
     else {
-      local_5 = *(undefined1 *)(iVar2 + 0xc);
+      local_5 = *(undefined1 *)(iVar3 + 0xc);
     }
     *in_FS_OFFSET = uStack_20;
   }
@@ -1180,7 +1193,8 @@ LanPublicServerGetClientStatesByIndex
 
 {
   char cVar1;
-  int iVar2;
+  undefined *puVar2;
+  int iVar3;
   undefined4 *in_FS_OFFSET;
   undefined3 in_stack_0000000d;
   undefined3 in_stack_00000011;
@@ -1193,26 +1207,26 @@ LanPublicServerGetClientStatesByIndex
   puStack_18 = &LAB_00684d97;
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;
-  iVar2 = GetDMScriptRoot();
-  cVar1 = FUN_005b72c0(*(undefined4 *)(*(int *)(iVar2 + 0x4c) + 0x6c));
+  puVar2 = GetDMScriptRoot();
+  cVar1 = FUN_005b72c0(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x6c));
   if (cVar1 == '\0') {
     *in_FS_OFFSET = uStack_1c;
   }
   else {
-    iVar2 = GetDMScriptRoot();
-    iVar2 = FUN_005b35f4(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x7c),
+    puVar2 = GetDMScriptRoot();
+    iVar3 = FUN_005b35f4(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x7c),
                          aclientindex);
-    if (iVar2 == 0) {
+    if (iVar3 == 0) {
       *online = false;
       *_session = 0;
       *_master = 0;
       *_played = 0;
     }
     else {
-      *online = (*(byte *)(iVar2 + 0x18) & 1) != 0;
-      *_session = (*(byte *)(iVar2 + 0x18) & 2) != 0;
-      *_master = (*(byte *)(iVar2 + 0x18) & 4) != 0;
-      *_played = (*(byte *)(iVar2 + 0x18) & 8) != 0;
+      *online = (*(byte *)(iVar3 + 0x18) & 1) != 0;
+      *_session = (*(byte *)(iVar3 + 0x18) & 2) != 0;
+      *_master = (*(byte *)(iVar3 + 0x18) & 4) != 0;
+      *_played = (*(byte *)(iVar3 + 0x18) & 8) != 0;
     }
     *in_FS_OFFSET = uStack_1c;
   }
@@ -1230,7 +1244,8 @@ int __stdcall LanPublicServerGetClientTeamByClientID(int aclientid)
 
 {
   char cVar1;
-  int iVar2;
+  undefined *puVar2;
+  int iVar3;
   int in_ECX;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_20;
@@ -1242,20 +1257,20 @@ int __stdcall LanPublicServerGetClientTeamByClientID(int aclientid)
   puStack_1c = &LAB_006848d2;
   uStack_20 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_20;
-  iVar2 = GetDMScriptRoot();
-  cVar1 = FUN_005b72c0(*(undefined4 *)(*(int *)(iVar2 + 0x4c) + 0x6c));
+  puVar2 = GetDMScriptRoot();
+  cVar1 = FUN_005b72c0(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x6c));
   if (cVar1 == '\0') {
     *in_FS_OFFSET = uStack_20;
     local_8 = in_ECX;
   }
   else {
-    iVar2 = GetDMScriptRoot();
-    iVar2 = FUN_005bab04(*(undefined4 *)(*(int *)(iVar2 + 0x4c) + 0x6c),aclientid);
-    if (iVar2 == 0) {
+    puVar2 = GetDMScriptRoot();
+    iVar3 = FUN_005bab04(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x6c),aclientid);
+    if (iVar3 == 0) {
       local_8 = 0;
     }
     else {
-      local_8 = (int)*(char *)(iVar2 + 0x14);
+      local_8 = (int)*(char *)(iVar3 + 0x14);
     }
     *in_FS_OFFSET = uStack_20;
   }
@@ -1273,7 +1288,7 @@ int __stdcall LanPublicServerGetClientTeamByIndex(int aclientindex)
 
 {
   char cVar1;
-  int iVar2;
+  undefined *puVar2;
   int iVar3;
   int in_ECX;
   undefined4 *in_FS_OFFSET;
@@ -1286,29 +1301,29 @@ int __stdcall LanPublicServerGetClientTeamByIndex(int aclientindex)
   puStack_1c = &LAB_0068485a;
   uStack_20 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_20;
-  iVar2 = GetDMScriptRoot();
-  cVar1 = FUN_005b72c0(*(undefined4 *)(*(int *)(iVar2 + 0x4c) + 0x6c));
+  puVar2 = GetDMScriptRoot();
+  cVar1 = FUN_005b72c0(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x6c));
   if (cVar1 == '\0') {
     *in_FS_OFFSET = uStack_20;
     local_8 = in_ECX;
   }
   else {
-    iVar2 = GetDMScriptRoot();
-    iVar2 = FUN_005b35f4(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x7c),
+    puVar2 = GetDMScriptRoot();
+    iVar3 = FUN_005b35f4(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x7c),
                          aclientindex);
-    if (iVar2 == 0) {
-      iVar2 = 0;
+    if (iVar3 == 0) {
+      iVar3 = 0;
     }
     else {
-      iVar3 = GetDMScriptRoot();
-      iVar2 = FUN_005bab04(*(undefined4 *)(*(int *)(iVar3 + 0x4c) + 0x6c),
-                           *(undefined4 *)(iVar2 + 0x10));
+      puVar2 = GetDMScriptRoot();
+      iVar3 = FUN_005bab04(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x6c),
+                           *(undefined4 *)(iVar3 + 0x10));
     }
-    if (iVar2 == 0) {
+    if (iVar3 == 0) {
       local_8 = 0;
     }
     else {
-      local_8 = (int)*(char *)(iVar2 + 0x14);
+      local_8 = (int)*(char *)(iVar3 + 0x14);
     }
     *in_FS_OFFSET = uStack_20;
   }
@@ -1326,14 +1341,15 @@ int __stdcall LanPublicServerGetClientsCount(void)
 
 {
   char cVar1;
-  int iVar2;
+  undefined *puVar2;
+  int iVar3;
   
-  iVar2 = GetDMScriptRoot();
-  cVar1 = FUN_005b72c0(*(undefined4 *)(*(int *)(iVar2 + 0x4c) + 0x6c));
+  puVar2 = GetDMScriptRoot();
+  cVar1 = FUN_005b72c0(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x6c));
   if (cVar1 != '\0') {
-    iVar2 = GetDMScriptRoot();
-    iVar2 = FUN_005b362c(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x7c));
-    return iVar2;
+    puVar2 = GetDMScriptRoot();
+    iVar3 = FUN_005b362c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x7c));
+    return iVar3;
   }
   return 0;
 }
@@ -1348,10 +1364,10 @@ int __stdcall LanPublicServerGetClientsCount(void)
 int __stdcall LanPublicServerGetRegIDFrom(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  return *(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x98);
+  puVar1 = GetDMScriptRoot();
+  return *(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x98);
 }
 
 
@@ -1364,10 +1380,10 @@ int __stdcall LanPublicServerGetRegIDFrom(void)
 int __stdcall LanPublicServerGetRegIDTo(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  return *(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x9c);
+  puVar1 = GetDMScriptRoot();
+  return *(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x9c);
 }
 
 
@@ -1380,14 +1396,12 @@ int __stdcall LanPublicServerGetRegIDTo(void)
 char * __stdcall LanPublicServerGetRegMessage(void)
 
 {
-  int iVar1;
-  char *pcVar2;
-  undefined4 in_stack_00000004;
+  undefined *puVar1;
+  char **in_stack_00000004;
   
-  iVar1 = GetDMScriptRoot();
-  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,
-                                   *(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0xa0));
-  return pcVar2;
+  puVar1 = GetDMScriptRoot();
+  _System_LStrAsg(in_stack_00000004,*(char **)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0xa0));
+  return (char *)in_stack_00000004;
 }
 
 
@@ -1402,18 +1416,20 @@ int __stdcall LanPublicServerGetSessionIndexByClientID(int aclientid)
 
 {
   char cVar1;
-  int iVar2;
+  undefined *puVar2;
+  int iVar3;
   
-  iVar2 = GetDMScriptRoot();
-  cVar1 = FUN_005b72c0(*(undefined4 *)(*(int *)(iVar2 + 0x4c) + 0x6c));
+  puVar2 = GetDMScriptRoot();
+  cVar1 = FUN_005b72c0(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x6c));
   if (cVar1 == '\0') {
-    iVar2 = -1;
+    iVar3 = -1;
   }
   else {
-    iVar2 = GetDMScriptRoot();
-    iVar2 = FUN_005b35b8(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x7c),aclientid);
+    puVar2 = GetDMScriptRoot();
+    iVar3 = FUN_005b35b8(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x7c),aclientid)
+    ;
   }
-  return iVar2;
+  return iVar3;
 }
 
 
@@ -1448,7 +1464,7 @@ bool __stdcall LanPublicServerGetSessionInfoToParserByIndex(int asessionindex,in
 
 {
   char cVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   int iVar4;
   undefined4 *in_FS_OFFSET;
@@ -1459,9 +1475,9 @@ bool __stdcall LanPublicServerGetSessionInfoToParserByIndex(int asessionindex,in
   
   local_5 = false;
   puStack_18 = (undefined1 *)0x6850ec;
-  uVar2 = GetDMScriptRoot();
+  puVar2 = GetDMScriptRoot();
   puStack_18 = (undefined1 *)0x6850f4;
-  iVar3 = FUN_0070643c(uVar2,aphandle);
+  iVar3 = FUN_0070643c(puVar2,aphandle);
   puStack_1c = &LAB_0068516a;
   uStack_20 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_20;
@@ -1470,14 +1486,14 @@ bool __stdcall LanPublicServerGetSessionInfoToParserByIndex(int asessionindex,in
   }
   else {
     puStack_18 = &stack0xfffffffc;
-    iVar4 = GetDMScriptRoot();
-    cVar1 = FUN_005b72c0(*(undefined4 *)(*(int *)(iVar4 + 0x4c) + 0x6c));
+    puVar2 = GetDMScriptRoot();
+    cVar1 = FUN_005b72c0(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x6c));
     if (cVar1 == '\0') {
       *in_FS_OFFSET = uStack_20;
     }
     else {
-      iVar4 = GetDMScriptRoot();
-      iVar4 = FUN_005b3634(*(undefined4 *)(*(int *)(*(int *)(iVar4 + 0x4c) + 0x6c) + 0x7c),
+      puVar2 = GetDMScriptRoot();
+      iVar4 = FUN_005b3634(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x7c),
                            asessionindex);
       local_5 = iVar4 != 0;
       if (local_5) {
@@ -1500,10 +1516,10 @@ bool __stdcall LanPublicServerGetSessionInfoToParserByIndex(int asessionindex,in
 void __stdcall LanPublicServerGetSessions(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_005b7134(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c));
+  puVar1 = GetDMScriptRoot();
+  FUN_005b7134(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c));
   return;
 }
 
@@ -1518,14 +1534,15 @@ int __stdcall LanPublicServerGetSessionsCount(void)
 
 {
   char cVar1;
-  int iVar2;
+  undefined *puVar2;
+  int iVar3;
   
-  iVar2 = GetDMScriptRoot();
-  cVar1 = FUN_005b72c0(*(undefined4 *)(*(int *)(iVar2 + 0x4c) + 0x6c));
+  puVar2 = GetDMScriptRoot();
+  cVar1 = FUN_005b72c0(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x6c));
   if (cVar1 != '\0') {
-    iVar2 = GetDMScriptRoot();
-    iVar2 = FUN_005b36b4(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x7c));
-    return iVar2;
+    puVar2 = GetDMScriptRoot();
+    iVar3 = FUN_005b36b4(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x7c));
+    return iVar3;
   }
   return 0;
 }
@@ -1541,8 +1558,7 @@ void __stdcall LanPublicServerInsertChats(int recid,int stat,char *mess)
 
 {
   char *pcVar1;
-  undefined1 *puVar2;
-  int iVar3;
+  undefined *puVar2;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_10;
   undefined1 *puStack_c;
@@ -1555,13 +1571,12 @@ void __stdcall LanPublicServerInsertChats(int recid,int stat,char *mess)
   uStack_10 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_10;
   puStack_8 = &stack0xfffffffc;
-  iVar3 = GetDMScriptRoot();
-  FUN_005b67cc(*(undefined4 *)(*(int *)(iVar3 + 0x4c) + 0x6c),recid,stat);
-  puVar2 = puStack_c;
+  puVar2 = GetDMScriptRoot();
+  FUN_005b67cc(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x6c),recid,stat);
   *in_FS_OFFSET = pcVar1;
   puStack_c = &LAB_00686878;
   uStack_10 = 0x686870;
-  _System_LStrClr(&mess,pcVar1,puVar2);
+  _System_LStrClr(&mess);
   return;
 }
 
@@ -1575,8 +1590,7 @@ void __stdcall LanPublicServerInsertChats(int recid,int stat,char *mess)
 void __stdcall LanPublicServerInsertClans(char *clname,int status)
 
 {
-  undefined1 *puVar1;
-  int iVar2;
+  undefined *puVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_10;
   undefined1 *puStack_c;
@@ -1588,13 +1602,12 @@ void __stdcall LanPublicServerInsertClans(char *clname,int status)
   uStack_10 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_10;
   puStack_8 = &stack0xfffffffc;
-  iVar2 = GetDMScriptRoot();
-  FUN_005b6a34(*(undefined4 *)(*(int *)(iVar2 + 0x4c) + 0x6c),clname,status);
-  puVar1 = puStack_8;
+  puVar1 = GetDMScriptRoot();
+  FUN_005b6a34(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),clname,status);
   *in_FS_OFFSET = uStack_10;
   puStack_8 = &LAB_0068692c;
   puStack_c = (undefined1 *)0x686924;
-  _System_LStrClr(&clname,uStack_10,puVar1);
+  _System_LStrClr(&clname);
   return;
 }
 
@@ -1608,10 +1621,10 @@ void __stdcall LanPublicServerInsertClans(char *clname,int status)
 void __stdcall LanPublicServerInsertMembers(int clanid,int userid)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_005b6cd0(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c),clanid,userid);
+  puVar1 = GetDMScriptRoot();
+  FUN_005b6cd0(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),clanid,userid);
   return;
 }
 
@@ -1625,10 +1638,10 @@ void __stdcall LanPublicServerInsertMembers(int clanid,int userid)
 bool __stdcall LanPublicServerIsReconnection(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  return (bool)*(undefined1 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0xd4);
+  puVar1 = GetDMScriptRoot();
+  return (bool)*(undefined1 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0xd4);
 }
 
 
@@ -1641,10 +1654,10 @@ bool __stdcall LanPublicServerIsReconnection(void)
 void __stdcall LanPublicServerLeave(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_005b5e20(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c));
+  puVar1 = GetDMScriptRoot();
+  FUN_005b5e20(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c));
   return;
 }
 
@@ -1658,10 +1671,10 @@ void __stdcall LanPublicServerLeave(void)
 void __stdcall LanPublicServerLogin(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_005baf0c(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c));
+  puVar1 = GetDMScriptRoot();
+  FUN_005baf0c(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c));
   return;
 }
 
@@ -1675,10 +1688,10 @@ void __stdcall LanPublicServerLogin(void)
 void __stdcall LanPublicServerPingLock(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_005b71a0(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c));
+  puVar1 = GetDMScriptRoot();
+  FUN_005b71a0(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c));
   return;
 }
 
@@ -1692,10 +1705,10 @@ void __stdcall LanPublicServerPingLock(void)
 void __stdcall LanPublicServerPingUnlock(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_005b720c(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c));
+  puVar1 = GetDMScriptRoot();
+  FUN_005b720c(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c));
   return;
 }
 
@@ -1709,14 +1722,12 @@ void __stdcall LanPublicServerPingUnlock(void)
 char * __stdcall LanPublicServerProfCountry(void)
 
 {
-  int iVar1;
-  char *pcVar2;
-  undefined4 in_stack_00000004;
+  undefined *puVar1;
+  char **in_stack_00000004;
   
-  iVar1 = GetDMScriptRoot();
-  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,
-                                   *(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x90));
-  return pcVar2;
+  puVar1 = GetDMScriptRoot();
+  _System_LStrAsg(in_stack_00000004,*(char **)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x90));
+  return (char *)in_stack_00000004;
 }
 
 
@@ -1729,10 +1740,10 @@ char * __stdcall LanPublicServerProfCountry(void)
 int __stdcall LanPublicServerProfGamesPlayed(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  return *(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0xac);
+  puVar1 = GetDMScriptRoot();
+  return *(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0xac);
 }
 
 
@@ -1745,10 +1756,10 @@ int __stdcall LanPublicServerProfGamesPlayed(void)
 int __stdcall LanPublicServerProfGamesWin(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  return *(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0xb0);
+  puVar1 = GetDMScriptRoot();
+  return *(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0xb0);
 }
 
 
@@ -1761,14 +1772,12 @@ int __stdcall LanPublicServerProfGamesWin(void)
 char * __stdcall LanPublicServerProfInfo(void)
 
 {
-  int iVar1;
-  char *pcVar2;
-  undefined4 in_stack_00000004;
+  undefined *puVar1;
+  char **in_stack_00000004;
   
-  iVar1 = GetDMScriptRoot();
-  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,
-                                   *(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0xc0));
-  return pcVar2;
+  puVar1 = GetDMScriptRoot();
+  _System_LStrAsg(in_stack_00000004,*(char **)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0xc0));
+  return (char *)in_stack_00000004;
 }
 
 
@@ -1781,16 +1790,16 @@ char * __stdcall LanPublicServerProfInfo(void)
 char * __stdcall LanPublicServerProfLastGameTime(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   char *pcVar2;
   undefined4 extraout_ECX;
   undefined4 extraout_EDX;
   undefined4 in_stack_00000004;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = *(int *)(*(int *)(iVar1 + 0x4c) + 0x6c);
+  puVar1 = GetDMScriptRoot();
   pcVar2 = (char *)FUN_0040fc6c(in_stack_00000004,extraout_EDX,extraout_ECX,
-                                *(undefined4 *)(iVar1 + 0xb8),*(undefined4 *)(iVar1 + 0xbc));
+                                *(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0xb8),
+                                *(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0xbc));
   return pcVar2;
 }
 
@@ -1804,10 +1813,10 @@ char * __stdcall LanPublicServerProfLastGameTime(void)
 int __stdcall LanPublicServerProfScore(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  return *(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0xa8);
+  puVar1 = GetDMScriptRoot();
+  return *(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0xa8);
 }
 
 
@@ -1820,10 +1829,10 @@ int __stdcall LanPublicServerProfScore(void)
 void __stdcall LanPublicServerReconnection(int masterid)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_005b5ce0(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c),masterid);
+  puVar1 = GetDMScriptRoot();
+  FUN_005b5ce0(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),masterid);
   return;
 }
 
@@ -1837,10 +1846,10 @@ void __stdcall LanPublicServerReconnection(int masterid)
 void __stdcall LanPublicServerReconnectionBySID(int sid)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_005b5d4c(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c),sid);
+  puVar1 = GetDMScriptRoot();
+  FUN_005b5d4c(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),sid);
   return;
 }
 
@@ -1854,10 +1863,10 @@ void __stdcall LanPublicServerReconnectionBySID(int sid)
 void __stdcall LanPublicServerRegister(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_005bafc8(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c));
+  puVar1 = GetDMScriptRoot();
+  FUN_005bafc8(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c));
   return;
 }
 
@@ -1871,10 +1880,10 @@ void __stdcall LanPublicServerRegister(void)
 void __stdcall LanPublicServerSelectAdmins(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_005b6de0(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c));
+  puVar1 = GetDMScriptRoot();
+  FUN_005b6de0(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c));
   return;
 }
 
@@ -1888,10 +1897,10 @@ void __stdcall LanPublicServerSelectAdmins(void)
 void __stdcall LanPublicServerSelectChats(int friend,int limit,int offset,int stat)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_005b672c(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c),friend,limit,stat,offset);
+  puVar1 = GetDMScriptRoot();
+  FUN_005b672c(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),friend,limit,stat,offset);
   return;
 }
 
@@ -1905,10 +1914,10 @@ void __stdcall LanPublicServerSelectChats(int friend,int limit,int offset,int st
 void __stdcall LanPublicServerSelectClans(int id,int limit,int offset,int order)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_005b6994(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c),id,limit,order,offset);
+  puVar1 = GetDMScriptRoot();
+  FUN_005b6994(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),id,limit,order,offset);
   return;
 }
 
@@ -1922,10 +1931,10 @@ void __stdcall LanPublicServerSelectClans(int id,int limit,int offset,int order)
 void __stdcall LanPublicServerSelectFriends(int limit,int offset)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_005b65a4(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c),limit,offset);
+  puVar1 = GetDMScriptRoot();
+  FUN_005b65a4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),limit,offset);
   return;
 }
 
@@ -1939,10 +1948,10 @@ void __stdcall LanPublicServerSelectFriends(int limit,int offset)
 void __stdcall LanPublicServerSelectMembers(int userid,int clanid,int limit,int offset)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_005b6c30(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c),userid,clanid,offset,limit);
+  puVar1 = GetDMScriptRoot();
+  FUN_005b6c30(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),userid,clanid,offset,limit);
   return;
 }
 
@@ -1956,10 +1965,10 @@ void __stdcall LanPublicServerSelectMembers(int userid,int clanid,int limit,int 
 void __stdcall LanPublicServerSelectStats(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_005b6fd4(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c));
+  puVar1 = GetDMScriptRoot();
+  FUN_005b6fd4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c));
   return;
 }
 
@@ -1973,10 +1982,10 @@ void __stdcall LanPublicServerSelectStats(void)
 void __stdcall LanPublicServerSendMessage(int idprivate,char *smsg)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_005b6070(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c),idprivate,smsg);
+  puVar1 = GetDMScriptRoot();
+  FUN_005b6070(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),idprivate,smsg);
   return;
 }
 
@@ -1991,10 +2000,10 @@ void __stdcall LanPublicServerSendMessage(int idprivate,char *smsg)
 void __stdcall LanPublicServerSendSessionMessage(int idprivate,char *smsg)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_005b6114(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c),idprivate,smsg);
+  puVar1 = GetDMScriptRoot();
+  FUN_005b6114(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),idprivate,smsg);
   return;
 }
 
@@ -2009,14 +2018,14 @@ void __stdcall LanPublicServerSendSessionMessage(int idprivate,char *smsg)
 void __stdcall LanPublicServerSendSessionParser(int idprivate,int idparser,int parserhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070643c(uVar1,parserhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0070643c(puVar1,parserhandle);
   if (iVar2 != 0) {
-    iVar2 = GetDMScriptRoot();
-    FUN_005b61b8(*(undefined4 *)(*(int *)(iVar2 + 0x4c) + 0x6c),idprivate,idparser,parserhandle);
+    puVar1 = GetDMScriptRoot();
+    FUN_005b61b8(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),idprivate,idparser,parserhandle);
   }
   return;
 }
@@ -2032,10 +2041,10 @@ void __stdcall LanPublicServerSessionsToParser(int iparser)
 
 {
   char cVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   int iVar4;
-  int iVar5;
+  undefined4 uVar5;
   undefined4 uVar6;
   int iVar7;
   undefined4 *in_FS_OFFSET;
@@ -2044,9 +2053,9 @@ void __stdcall LanPublicServerSessionsToParser(int iparser)
   undefined1 *puStack_18;
   
   puStack_18 = (undefined1 *)0x6845f4;
-  uVar2 = GetDMScriptRoot();
+  puVar2 = GetDMScriptRoot();
   puStack_18 = (undefined1 *)0x6845fc;
-  iVar3 = FUN_0070643c(uVar2,iparser);
+  iVar3 = FUN_0070643c(puVar2,iparser);
   puStack_1c = &LAB_0068469e;
   uStack_20 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_20;
@@ -2055,23 +2064,23 @@ void __stdcall LanPublicServerSessionsToParser(int iparser)
   }
   else {
     puStack_18 = &stack0xfffffffc;
-    iVar4 = GetDMScriptRoot();
-    cVar1 = FUN_005b72c0(*(undefined4 *)(*(int *)(iVar4 + 0x4c) + 0x6c));
+    puVar2 = GetDMScriptRoot();
+    cVar1 = FUN_005b72c0(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x6c));
     if (cVar1 == '\0') {
       *in_FS_OFFSET = uStack_20;
     }
     else {
       FUN_00895878(iVar3);
-      iVar4 = GetDMScriptRoot();
-      iVar4 = FUN_005b36b4(*(undefined4 *)(*(int *)(*(int *)(iVar4 + 0x4c) + 0x6c) + 0x7c));
+      puVar2 = GetDMScriptRoot();
+      iVar4 = FUN_005b36b4(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x7c));
       if (-1 < iVar4 + -1) {
         iVar7 = 0;
         do {
-          iVar5 = GetDMScriptRoot();
-          uVar2 = FUN_005b3634(*(undefined4 *)(*(int *)(*(int *)(iVar5 + 0x4c) + 0x6c) + 0x7c),iVar7
-                              );
+          puVar2 = GetDMScriptRoot();
+          uVar5 = FUN_005b3634(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x7c),
+                               iVar7);
           uVar6 = FUN_00895430(iVar3,&DAT_006846b8);
-          FUN_005b39c4(uVar2,uVar6);
+          FUN_005b39c4(uVar5,uVar6);
           iVar7 = iVar7 + 1;
           iVar4 = iVar4 + -1;
         } while (iVar4 != 0);
@@ -2092,10 +2101,10 @@ void __stdcall LanPublicServerSessionsToParser(int iparser)
 void __stdcall LanPublicServerSetClientSocketHost(char *val)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_005bb144(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c),val);
+  puVar1 = GetDMScriptRoot();
+  FUN_005bb144(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),val);
   return;
 }
 
@@ -2109,10 +2118,10 @@ void __stdcall LanPublicServerSetClientSocketHost(char *val)
 void __stdcall LanPublicServerSetClientSocketPort(int val)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_005bb164(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c),(undefined2)val);
+  puVar1 = GetDMScriptRoot();
+  FUN_005bb164(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),(undefined2)val);
   return;
 }
 
@@ -2126,10 +2135,10 @@ void __stdcall LanPublicServerSetClientSocketPort(int val)
 void __stdcall LanPublicServerUpdateAdmins(int userid,int status)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_005b6e4c(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c),userid,status);
+  puVar1 = GetDMScriptRoot();
+  FUN_005b6e4c(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),userid,status);
   return;
 }
 
@@ -2143,10 +2152,10 @@ void __stdcall LanPublicServerUpdateAdmins(int userid,int status)
 void __stdcall LanPublicServerUpdateChats(int id,int stat)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_005b6894(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c),id,stat);
+  puVar1 = GetDMScriptRoot();
+  FUN_005b6894(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),id,stat);
   return;
 }
 
@@ -2161,8 +2170,7 @@ void __stdcall LanPublicServerUpdateClans(int id,int status,char *clname)
 
 {
   char *pcVar1;
-  undefined1 *puVar2;
-  int iVar3;
+  undefined *puVar2;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_10;
   undefined1 *puStack_c;
@@ -2175,13 +2183,12 @@ void __stdcall LanPublicServerUpdateClans(int id,int status,char *clname)
   uStack_10 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_10;
   puStack_8 = &stack0xfffffffc;
-  iVar3 = GetDMScriptRoot();
-  FUN_005b6af0(*(undefined4 *)(*(int *)(iVar3 + 0x4c) + 0x6c),id,status);
-  puVar2 = puStack_c;
+  puVar2 = GetDMScriptRoot();
+  FUN_005b6af0(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x6c),id,status);
   *in_FS_OFFSET = pcVar1;
   puStack_c = &LAB_00686980;
   uStack_10 = 0x686978;
-  _System_LStrClr(&clname,pcVar1,puVar2);
+  _System_LStrClr(&clname);
   return;
 }
 
@@ -2195,10 +2202,10 @@ void __stdcall LanPublicServerUpdateClans(int id,int status,char *clname)
 void __stdcall LanPublicServerUpdateClientInfo(int idclient)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_005b6448(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c),idclient);
+  puVar1 = GetDMScriptRoot();
+  FUN_005b6448(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),idclient);
   return;
 }
 
@@ -2212,10 +2219,10 @@ void __stdcall LanPublicServerUpdateClientInfo(int idclient)
 void __stdcall LanPublicServerUpdateFriends(int friend,int status)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_005b662c(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c),friend,status);
+  puVar1 = GetDMScriptRoot();
+  FUN_005b662c(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),friend,status);
   return;
 }
 
@@ -2229,10 +2236,10 @@ void __stdcall LanPublicServerUpdateFriends(int friend,int status)
 void __stdcall LanPublicServerUpdateInfo(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_005b63d4(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c));
+  puVar1 = GetDMScriptRoot();
+  FUN_005b63d4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c));
   return;
 }
 
@@ -2246,10 +2253,10 @@ void __stdcall LanPublicServerUpdateInfo(void)
 void __stdcall LanPublicServerUpdateMySessionInfo(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_005b64c0(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c));
+  puVar1 = GetDMScriptRoot();
+  FUN_005b64c0(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c));
   return;
 }
 
@@ -2263,32 +2270,33 @@ void __stdcall LanPublicServerUpdateMySessionInfo(void)
 void __stdcall LanPublicServerUpdateStats(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 uVar2;
-  undefined4 uVar3;
-  undefined4 *puVar4;
-  int iVar5;
+  int iVar3;
+  undefined4 uVar4;
+  undefined4 *puVar5;
+  int iVar6;
   undefined4 local_218 [130];
   
-  puVar4 = local_218;
-  iVar1 = GetDMScriptRoot();
-  uVar2 = FUN_008959f8(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x74),"stats");
-  iVar1 = FUN_008959b0(uVar2);
-  if (-1 < iVar1 + -1) {
-    iVar5 = 0;
+  puVar5 = local_218;
+  puVar1 = GetDMScriptRoot();
+  uVar2 = FUN_008959f8(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x74),"stats");
+  iVar3 = FUN_008959b0(uVar2);
+  if (-1 < iVar3 + -1) {
+    iVar6 = 0;
     do {
-      if (iVar5 < 0x82) {
-        FUN_00895d5c(uVar2,iVar5);
-        uVar3 = FUN_00895594();
-        *puVar4 = uVar3;
+      if (iVar6 < 0x82) {
+        FUN_00895d5c(uVar2,iVar6);
+        uVar4 = FUN_00895594();
+        *puVar5 = uVar4;
       }
-      iVar5 = iVar5 + 1;
-      puVar4 = puVar4 + 1;
-      iVar1 = iVar1 + -1;
-    } while (iVar1 != 0);
+      iVar6 = iVar6 + 1;
+      puVar5 = puVar5 + 1;
+      iVar3 = iVar3 + -1;
+    } while (iVar3 != 0);
   }
-  iVar1 = GetDMScriptRoot();
-  FUN_005b7040(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c),local_218,0x81);
+  puVar1 = GetDMScriptRoot();
+  FUN_005b7040(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),local_218,0x81);
   return;
 }
 
@@ -2302,10 +2310,10 @@ void __stdcall LanPublicServerUpdateStats(void)
 void __stdcall LanPublicServerUpdateTopUsers(int acount)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_005b652c(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c),acount);
+  puVar1 = GetDMScriptRoot();
+  FUN_005b652c(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),acount);
   return;
 }
 
@@ -2319,10 +2327,10 @@ void __stdcall LanPublicServerUpdateTopUsers(int acount)
 void __stdcall LanPublicServerUserExist(char *semail)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_005b5f80(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c),semail);
+  puVar1 = GetDMScriptRoot();
+  FUN_005b5f80(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),semail);
   return;
 }
 
@@ -2336,10 +2344,10 @@ void __stdcall LanPublicServerUserExist(char *semail)
 void __stdcall LanPublicServerWrongCloseSession(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_005b5f08(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c));
+  puVar1 = GetDMScriptRoot();
+  FUN_005b5f08(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c));
   return;
 }
 

@@ -193,8 +193,7 @@ int __stdcall SteamwrapGetAccountTypeFromSteamID(undefined *steamid)
 bool __stdcall SteamwrapGetAchievement(char *name,bool *achieved)
 
 {
-  undefined1 *puVar1;
-  undefined1 uVar2;
+  char *pcVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_14;
   undefined1 *puStack_10;
@@ -205,18 +204,16 @@ bool __stdcall SteamwrapGetAchievement(char *name,bool *achieved)
   puStack_10 = &LAB_006f9ad9;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
-  puStack_c = &stack0xfffffffc;
   if (*(int *)PTR_DAT_008fcc34 != 0) {
     puStack_c = &stack0xfffffffc;
     thunk_FUN_004058cc(&name);
     (**(code **)PTR_DAT_008fcc34)();
   }
-  puVar1 = puStack_c;
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006f9ae0;
   puStack_10 = (undefined1 *)0x6f9ad8;
-  uVar2 = _System_LStrClr(&name,uStack_14,puVar1);
-  return (bool)uVar2;
+  pcVar1 = _System_LStrClr(&name);
+  return SUB41(pcVar1,0);
 }
 
 
@@ -230,8 +227,7 @@ bool __stdcall SteamwrapGetAchievement(char *name,bool *achieved)
 bool __stdcall SteamwrapGetAchievementAchievedPercent(char *name,float *percent)
 
 {
-  undefined1 *puVar1;
-  undefined1 uVar2;
+  char *pcVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_14;
   undefined1 *puStack_10;
@@ -242,18 +238,16 @@ bool __stdcall SteamwrapGetAchievementAchievedPercent(char *name,float *percent)
   puStack_10 = &LAB_006fa4d1;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
-  puStack_c = &stack0xfffffffc;
   if (*(int *)PTR_DAT_008fc3b8 != 0) {
     puStack_c = &stack0xfffffffc;
     thunk_FUN_004058cc(&name);
     (**(code **)PTR_DAT_008fc3b8)();
   }
-  puVar1 = puStack_c;
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006fa4d8;
   puStack_10 = (undefined1 *)0x6fa4d0;
-  uVar2 = _System_LStrClr(&name,uStack_14,puVar1);
-  return (bool)uVar2;
+  pcVar1 = _System_LStrClr(&name);
+  return SUB41(pcVar1,0);
 }
 
 
@@ -267,8 +261,7 @@ bool __stdcall SteamwrapGetAchievementAchievedPercent(char *name,float *percent)
 bool __stdcall SteamwrapGetAchievementAndUnlockTime(char *name,bool *achieved,int *unlocktime)
 
 {
-  undefined1 *puVar1;
-  undefined1 uVar2;
+  char *pcVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_14;
   undefined1 *puStack_10;
@@ -279,23 +272,21 @@ bool __stdcall SteamwrapGetAchievementAndUnlockTime(char *name,bool *achieved,in
   puStack_10 = &LAB_006f9c0d;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
-  puStack_c = &stack0xfffffffc;
   if (*(int *)PTR_DAT_008fcdd0 != 0) {
     puStack_c = &stack0xfffffffc;
     thunk_FUN_004058cc(&name);
     (**(code **)PTR_DAT_008fcdd0)();
   }
-  puVar1 = puStack_c;
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006f9c14;
   puStack_10 = (undefined1 *)0x6f9c0c;
-  uVar2 = _System_LStrClr(&name,uStack_14,puVar1);
-  return (bool)uVar2;
+  pcVar1 = _System_LStrClr(&name);
+  return SUB41(pcVar1,0);
 }
 
 
 // --- SteamwrapGetAchievementDisplayAttribute  @006f9c98  body=122  c=0/5 ---
-//   callees: FUN_00405424, FUN_004055f8, FUN_004058b0, _System_LStrClr, thunk_FUN_004058cc
+//   callees: FUN_004055f8, FUN_004058b0, _System_LStrArrayClr, _System_LStrClr, thunk_FUN_004058cc
 
 
 /* DWS-native: function SteamwrapGetAchievementDisplayAttribute(name, key: string): string */
@@ -303,9 +294,8 @@ bool __stdcall SteamwrapGetAchievementAndUnlockTime(char *name,bool *achieved,in
 char * __stdcall SteamwrapGetAchievementDisplayAttribute(char *name,char *key)
 
 {
-  undefined1 *puVar1;
-  undefined4 uVar2;
-  char *pcVar3;
+  undefined4 uVar1;
+  char **array_ptr;
   undefined4 *in_FS_OFFSET;
   undefined4 in_stack_0000000c;
   undefined4 uStack_14;
@@ -321,21 +311,21 @@ char * __stdcall SteamwrapGetAchievementDisplayAttribute(char *name,char *key)
   *in_FS_OFFSET = &uStack_14;
   if (*(int *)PTR_DAT_008fcb90 == 0) {
     puStack_c = &stack0xfffffffc;
-    _System_LStrClr(name);
+    _System_LStrClr((char **)name);
   }
   else {
     puStack_c = &stack0xfffffffc;
     thunk_FUN_004058cc(&stack0x0000000c);
     thunk_FUN_004058cc(&key);
-    uVar2 = (**(code **)PTR_DAT_008fcb90)();
-    FUN_004055f8(name,uVar2);
+    uVar1 = (**(code **)PTR_DAT_008fcb90)();
+    FUN_004055f8(name,uVar1);
   }
-  puVar1 = puStack_c;
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006f9d19;
+  array_ptr = &key;
   puStack_10 = (undefined1 *)0x6f9d11;
-  pcVar3 = (char *)FUN_00405424(&key,2,puVar1);
-  return pcVar3;
+  _System_LStrArrayClr(array_ptr,2);
+  return (char *)array_ptr;
 }
 
 
@@ -348,8 +338,7 @@ char * __stdcall SteamwrapGetAchievementDisplayAttribute(char *name,char *key)
 int __stdcall SteamwrapGetAchievementIcon(char *name)
 
 {
-  undefined1 *puVar1;
-  int iVar2;
+  char *pcVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_14;
   undefined1 *puStack_10;
@@ -360,18 +349,16 @@ int __stdcall SteamwrapGetAchievementIcon(char *name)
   puStack_10 = &LAB_006f9c87;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
-  puStack_c = &stack0xfffffffc;
   if (*(int *)PTR_DAT_008fc4b4 != 0) {
     puStack_c = &stack0xfffffffc;
     thunk_FUN_004058cc(&name);
     (**(code **)PTR_DAT_008fc4b4)();
   }
-  puVar1 = puStack_c;
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006f9c8e;
   puStack_10 = (undefined1 *)0x6f9c86;
-  iVar2 = _System_LStrClr(&name,uStack_14,puVar1);
-  return iVar2;
+  pcVar1 = _System_LStrClr(&name);
+  return (int)pcVar1;
 }
 
 
@@ -389,7 +376,7 @@ char * __stdcall SteamwrapGetAchievementName(int achievement)
   undefined4 in_stack_00000008;
   
   if (*(int *)PTR_DAT_008fc7e8 == 0) {
-    pcVar2 = (char *)_System_LStrClr(achievement);
+    pcVar2 = _System_LStrClr((char **)achievement);
   }
   else {
     uVar1 = (**(code **)PTR_DAT_008fc7e8)();
@@ -501,10 +488,10 @@ char * __stdcall SteamwrapGetAvailableGameLanguages(void)
 {
   undefined4 uVar1;
   char *pcVar2;
-  undefined4 in_stack_00000004;
+  char **in_stack_00000004;
   
   if (*(int *)PTR_DAT_008fc318 == 0) {
-    pcVar2 = (char *)_System_LStrClr(in_stack_00000004);
+    pcVar2 = _System_LStrClr(in_stack_00000004);
   }
   else {
     uVar1 = (**(code **)PTR_DAT_008fc318)();
@@ -660,10 +647,10 @@ char * __stdcall SteamwrapGetCurrentGameLanguage(void)
 {
   undefined4 uVar1;
   char *pcVar2;
-  undefined4 in_stack_00000004;
+  char **in_stack_00000004;
   
   if (*(int *)PTR_DAT_008fccf4 == 0) {
-    pcVar2 = (char *)_System_LStrClr(in_stack_00000004);
+    pcVar2 = _System_LStrClr(in_stack_00000004);
   }
   else {
     uVar1 = (**(code **)PTR_DAT_008fccf4)();
@@ -801,8 +788,7 @@ bool __stdcall SteamwrapGetEncryptedAppTicket(undefined **ticket,int maxticket,i
 bool __stdcall SteamwrapGetEnteredGamepadTextInput(char *text,int ctext)
 
 {
-  undefined1 *puVar1;
-  undefined1 uVar2;
+  char *pcVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_14;
   undefined1 *puStack_10;
@@ -813,18 +799,16 @@ bool __stdcall SteamwrapGetEnteredGamepadTextInput(char *text,int ctext)
   puStack_10 = &LAB_006f92b1;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
-  puStack_c = &stack0xfffffffc;
   if (*(int *)PTR_DAT_008fbfc0 != 0) {
     puStack_c = &stack0xfffffffc;
     thunk_FUN_004058cc(&text);
     (**(code **)PTR_DAT_008fbfc0)();
   }
-  puVar1 = puStack_c;
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006f92b8;
   puStack_10 = (undefined1 *)0x6f92b0;
-  uVar2 = _System_LStrClr(&text,uStack_14,puVar1);
-  return (bool)uVar2;
+  pcVar1 = _System_LStrClr(&text);
+  return SUB41(pcVar1,0);
 }
 
 
@@ -877,9 +861,8 @@ bool __stdcall SteamwrapGetGlobalStatDouble(char *statname,undefined **data)
 
 {
   undefined **ppuVar1;
-  undefined1 *puVar2;
-  undefined1 uVar3;
-  undefined *puVar4;
+  undefined *puVar2;
+  char *pcVar3;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_14;
   undefined1 *puStack_10;
@@ -891,23 +874,21 @@ bool __stdcall SteamwrapGetGlobalStatDouble(char *statname,undefined **data)
   puStack_10 = &LAB_006fa604;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
-  puStack_c = &stack0xfffffffc;
   if (*(int *)PTR_DAT_008fccd8 != 0) {
     puStack_c = &stack0xfffffffc;
     if (*ppuVar1 == (undefined *)0x0) {
       puStack_c = &stack0xfffffffc;
-      puVar4 = (undefined *)FUN_00402e7c(8);
-      *ppuVar1 = puVar4;
+      puVar2 = (undefined *)FUN_00402e7c(8);
+      *ppuVar1 = puVar2;
     }
     thunk_FUN_004058cc(&statname);
     (**(code **)PTR_DAT_008fccd8)();
   }
-  puVar2 = puStack_c;
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006fa60b;
   puStack_10 = (undefined1 *)0x6fa603;
-  uVar3 = _System_LStrClr(&statname,uStack_14,puVar2);
-  return (bool)uVar3;
+  pcVar3 = _System_LStrClr(&statname);
+  return SUB41(pcVar3,0);
 }
 
 
@@ -922,9 +903,8 @@ int __stdcall SteamwrapGetGlobalStatHistoryDouble(char *statname,undefined **dat
 
 {
   undefined **ppuVar1;
-  undefined1 *puVar2;
-  undefined *puVar3;
-  int iVar4;
+  undefined *puVar2;
+  char *pcVar3;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_14;
   undefined1 *puStack_10;
@@ -936,23 +916,21 @@ int __stdcall SteamwrapGetGlobalStatHistoryDouble(char *statname,undefined **dat
   puStack_10 = &LAB_006fa704;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
-  puStack_c = &stack0xfffffffc;
   if (*(int *)PTR_DAT_008fc124 != 0) {
     puStack_c = &stack0xfffffffc;
     if (*ppuVar1 == (undefined *)0x0) {
       puStack_c = &stack0xfffffffc;
-      puVar3 = (undefined *)FUN_00402e7c(8);
-      *ppuVar1 = puVar3;
+      puVar2 = (undefined *)FUN_00402e7c(8);
+      *ppuVar1 = puVar2;
     }
     thunk_FUN_004058cc(&statname);
     (**(code **)PTR_DAT_008fc124)();
   }
-  puVar2 = puStack_c;
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006fa70b;
   puStack_10 = (undefined1 *)0x6fa703;
-  iVar4 = _System_LStrClr(&statname,uStack_14,puVar2);
-  return iVar4;
+  pcVar3 = _System_LStrClr(&statname);
+  return (int)pcVar3;
 }
 
 
@@ -967,9 +945,8 @@ int __stdcall SteamwrapGetGlobalStatHistoryInt64(char *statname,undefined **data
 
 {
   undefined **ppuVar1;
-  undefined1 *puVar2;
-  undefined *puVar3;
-  int iVar4;
+  undefined *puVar2;
+  char *pcVar3;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_14;
   undefined1 *puStack_10;
@@ -981,23 +958,21 @@ int __stdcall SteamwrapGetGlobalStatHistoryInt64(char *statname,undefined **data
   puStack_10 = &LAB_006fa684;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
-  puStack_c = &stack0xfffffffc;
   if (*(int *)PTR_DAT_008fbb20 != 0) {
     puStack_c = &stack0xfffffffc;
     if (*ppuVar1 == (undefined *)0x0) {
       puStack_c = &stack0xfffffffc;
-      puVar3 = (undefined *)FUN_00402e7c(8);
-      *ppuVar1 = puVar3;
+      puVar2 = (undefined *)FUN_00402e7c(8);
+      *ppuVar1 = puVar2;
     }
     thunk_FUN_004058cc(&statname);
     (**(code **)PTR_DAT_008fbb20)();
   }
-  puVar2 = puStack_c;
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006fa68b;
   puStack_10 = (undefined1 *)0x6fa683;
-  iVar4 = _System_LStrClr(&statname,uStack_14,puVar2);
-  return iVar4;
+  pcVar3 = _System_LStrClr(&statname);
+  return (int)pcVar3;
 }
 
 
@@ -1011,9 +986,8 @@ bool __stdcall SteamwrapGetGlobalStatInt64(char *statname,undefined **data)
 
 {
   undefined **ppuVar1;
-  undefined1 *puVar2;
-  undefined1 uVar3;
-  undefined *puVar4;
+  undefined *puVar2;
+  char *pcVar3;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_14;
   undefined1 *puStack_10;
@@ -1025,23 +999,21 @@ bool __stdcall SteamwrapGetGlobalStatInt64(char *statname,undefined **data)
   puStack_10 = &LAB_006fa588;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
-  puStack_c = &stack0xfffffffc;
   if (*(int *)PTR_DAT_008fc684 != 0) {
     puStack_c = &stack0xfffffffc;
     if (*ppuVar1 == (undefined *)0x0) {
       puStack_c = &stack0xfffffffc;
-      puVar4 = (undefined *)FUN_00402e7c(8);
-      *ppuVar1 = puVar4;
+      puVar2 = (undefined *)FUN_00402e7c(8);
+      *ppuVar1 = puVar2;
     }
     thunk_FUN_004058cc(&statname);
     (**(code **)PTR_DAT_008fc684)();
   }
-  puVar2 = puStack_c;
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006fa58f;
   puStack_10 = (undefined1 *)0x6fa587;
-  uVar3 = _System_LStrClr(&statname,uStack_14,puVar2);
-  return (bool)uVar3;
+  pcVar3 = _System_LStrClr(&statname);
+  return SUB41(pcVar3,0);
 }
 
 
@@ -1074,10 +1046,10 @@ char * __stdcall SteamwrapGetIPCountry(void)
 {
   undefined4 uVar1;
   char *pcVar2;
-  undefined4 in_stack_00000004;
+  char **in_stack_00000004;
   
   if (*(int *)PTR_DAT_008fc734 == 0) {
-    pcVar2 = (char *)_System_LStrClr(in_stack_00000004);
+    pcVar2 = _System_LStrClr(in_stack_00000004);
   }
   else {
     uVar1 = (**(code **)PTR_DAT_008fc734)();
@@ -1165,7 +1137,7 @@ char * __stdcall SteamwrapGetLaunchQueryParam(char **key)
   undefined4 in_stack_00000008;
   
   if (*(int *)PTR_DAT_008fc51c == 0) {
-    pcVar3 = (char *)_System_LStrClr(key);
+    pcVar3 = _System_LStrClr(key);
   }
   else {
     uVar1 = thunk_FUN_004058cc(in_stack_00000008);
@@ -1239,10 +1211,10 @@ char * __stdcall SteamwrapGetLeaderboardName(undefined *steamleaderboard)
   int in_stack_00000008;
   
   if (*(int *)PTR_DAT_008fbddc == 0) {
-    pcVar1 = (char *)_System_LStrClr(steamleaderboard);
+    pcVar1 = _System_LStrClr((char **)steamleaderboard);
   }
   else if (in_stack_00000008 == 0) {
-    pcVar1 = (char *)_System_LStrClr(steamleaderboard);
+    pcVar1 = _System_LStrClr((char **)steamleaderboard);
   }
   else {
     uVar2 = (**(code **)PTR_DAT_008fbddc)();
@@ -1377,11 +1349,11 @@ char * __stdcall SteamwrapGetProgressCallbacks(void)
 {
   char cVar1;
   char *pcVar2;
-  undefined4 in_stack_00000004;
+  char **in_stack_00000004;
   
   cVar1 = FUN_006f415c();
   if ((cVar1 == '\0') || (DAT_0090512c == 0)) {
-    pcVar2 = (char *)_System_LStrClr(in_stack_00000004);
+    pcVar2 = _System_LStrClr(in_stack_00000004);
   }
   else {
     pcVar2 = (char *)FUN_00703ca8(DAT_0090512c,in_stack_00000004);
@@ -1453,8 +1425,7 @@ int __stdcall SteamwrapGetServerRealTime(void)
 bool __stdcall SteamwrapGetStatFloat(char *name,float *data)
 
 {
-  undefined1 *puVar1;
-  undefined1 uVar2;
+  char *pcVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_14;
   undefined1 *puStack_10;
@@ -1465,18 +1436,16 @@ bool __stdcall SteamwrapGetStatFloat(char *name,float *data)
   puStack_10 = &LAB_006f9931;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
-  puStack_c = &stack0xfffffffc;
   if (*(int *)PTR_DAT_008fc924 != 0) {
     puStack_c = &stack0xfffffffc;
     thunk_FUN_004058cc(&name);
     (**(code **)PTR_DAT_008fc924)();
   }
-  puVar1 = puStack_c;
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006f9938;
   puStack_10 = (undefined1 *)0x6f9930;
-  uVar2 = _System_LStrClr(&name,uStack_14,puVar1);
-  return (bool)uVar2;
+  pcVar1 = _System_LStrClr(&name);
+  return SUB41(pcVar1,0);
 }
 
 
@@ -1489,8 +1458,7 @@ bool __stdcall SteamwrapGetStatFloat(char *name,float *data)
 bool __stdcall SteamwrapGetStatInt32(char *name,int *data)
 
 {
-  undefined1 *puVar1;
-  undefined1 uVar2;
+  char *pcVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_14;
   undefined1 *puStack_10;
@@ -1501,18 +1469,16 @@ bool __stdcall SteamwrapGetStatInt32(char *name,int *data)
   puStack_10 = &LAB_006f98c9;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
-  puStack_c = &stack0xfffffffc;
   if (*(int *)PTR_DAT_008fc0c0 != 0) {
     puStack_c = &stack0xfffffffc;
     thunk_FUN_004058cc(&name);
     (**(code **)PTR_DAT_008fc0c0)();
   }
-  puVar1 = puStack_c;
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006f98d0;
   puStack_10 = (undefined1 *)0x6f98c8;
-  uVar2 = _System_LStrClr(&name,uStack_14,puVar1);
-  return (bool)uVar2;
+  pcVar1 = _System_LStrClr(&name);
+  return SUB41(pcVar1,0);
 }
 
 
@@ -1592,10 +1558,10 @@ char * __stdcall SteamwrapGetSteamUILanguage(void)
 {
   undefined4 uVar1;
   char *pcVar2;
-  undefined4 in_stack_00000004;
+  char **in_stack_00000004;
   
   if (*(int *)PTR_DAT_008fbd20 == 0) {
-    pcVar2 = (char *)_System_LStrClr(in_stack_00000004);
+    pcVar2 = _System_LStrClr(in_stack_00000004);
   }
   else {
     uVar1 = (**(code **)PTR_DAT_008fbd20)();
@@ -1655,8 +1621,7 @@ int __stdcall SteamwrapGetUniverseFromSteamID(undefined *steamid)
 bool __stdcall SteamwrapGetUserAchievement(undefined *steamiduser,char *name,bool *achieved)
 
 {
-  undefined1 *puVar1;
-  undefined1 uVar2;
+  char *pcVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_14;
   undefined1 *puStack_10;
@@ -1667,19 +1632,16 @@ bool __stdcall SteamwrapGetUserAchievement(undefined *steamiduser,char *name,boo
   puStack_10 = &LAB_006f9f7d;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
-  puStack_c = &stack0xfffffffc;
-  if ((*(int *)PTR_DAT_008fc8ac != 0) &&
-     (puStack_c = &stack0xfffffffc, steamiduser != (undefined *)0x0)) {
+  if ((*(int *)PTR_DAT_008fc8ac != 0) && (steamiduser != (undefined *)0x0)) {
     puStack_c = &stack0xfffffffc;
     thunk_FUN_004058cc(&name);
     (**(code **)PTR_DAT_008fc8ac)();
   }
-  puVar1 = puStack_c;
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006f9f84;
   puStack_10 = (undefined1 *)0x6f9f7c;
-  uVar2 = _System_LStrClr(&name,uStack_14,puVar1);
-  return (bool)uVar2;
+  pcVar1 = _System_LStrClr(&name);
+  return SUB41(pcVar1,0);
 }
 
 
@@ -1695,8 +1657,7 @@ SteamwrapGetUserAchievementAndUnlockTime
           (undefined *steamiduser,char *name,bool *achieved,int *unlocktime)
 
 {
-  undefined1 *puVar1;
-  undefined1 uVar2;
+  char *pcVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_14;
   undefined1 *puStack_10;
@@ -1707,19 +1668,16 @@ SteamwrapGetUserAchievementAndUnlockTime
   puStack_10 = &LAB_006f9ff9;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
-  puStack_c = &stack0xfffffffc;
-  if ((*(int *)PTR_DAT_008fca40 != 0) &&
-     (puStack_c = &stack0xfffffffc, steamiduser != (undefined *)0x0)) {
+  if ((*(int *)PTR_DAT_008fca40 != 0) && (steamiduser != (undefined *)0x0)) {
     puStack_c = &stack0xfffffffc;
     thunk_FUN_004058cc(&name);
     (**(code **)PTR_DAT_008fca40)();
   }
-  puVar1 = puStack_c;
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006fa000;
   puStack_10 = (undefined1 *)0x6f9ff8;
-  uVar2 = _System_LStrClr(&name,uStack_14,puVar1);
-  return (bool)uVar2;
+  pcVar1 = _System_LStrClr(&name);
+  return SUB41(pcVar1,0);
 }
 
 
@@ -1756,8 +1714,7 @@ bool __stdcall SteamwrapGetUserDataFolder(char **buffer,int cbuffer)
 bool __stdcall SteamwrapGetUserStatFloat(undefined *steamiduser,char *name,float *data)
 
 {
-  undefined1 *puVar1;
-  undefined1 uVar2;
+  char *pcVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_14;
   undefined1 *puStack_10;
@@ -1768,19 +1725,16 @@ bool __stdcall SteamwrapGetUserStatFloat(undefined *steamiduser,char *name,float
   puStack_10 = &LAB_006f9f05;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
-  puStack_c = &stack0xfffffffc;
-  if ((*(int *)PTR_DAT_008fc5a8 != 0) &&
-     (puStack_c = &stack0xfffffffc, steamiduser != (undefined *)0x0)) {
+  if ((*(int *)PTR_DAT_008fc5a8 != 0) && (steamiduser != (undefined *)0x0)) {
     puStack_c = &stack0xfffffffc;
     thunk_FUN_004058cc(&name);
     (**(code **)PTR_DAT_008fc5a8)();
   }
-  puVar1 = puStack_c;
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006f9f0c;
   puStack_10 = (undefined1 *)0x6f9f04;
-  uVar2 = _System_LStrClr(&name,uStack_14,puVar1);
-  return (bool)uVar2;
+  pcVar1 = _System_LStrClr(&name);
+  return SUB41(pcVar1,0);
 }
 
 
@@ -1794,8 +1748,7 @@ bool __stdcall SteamwrapGetUserStatFloat(undefined *steamiduser,char *name,float
 bool __stdcall SteamwrapGetUserStatInt32(undefined *steamiduser,char *name,int *data)
 
 {
-  undefined1 *puVar1;
-  undefined1 uVar2;
+  char *pcVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_14;
   undefined1 *puStack_10;
@@ -1806,19 +1759,16 @@ bool __stdcall SteamwrapGetUserStatInt32(undefined *steamiduser,char *name,int *
   puStack_10 = &LAB_006f9e8d;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
-  puStack_c = &stack0xfffffffc;
-  if ((*(int *)PTR_DAT_008fbd70 != 0) &&
-     (puStack_c = &stack0xfffffffc, steamiduser != (undefined *)0x0)) {
+  if ((*(int *)PTR_DAT_008fbd70 != 0) && (steamiduser != (undefined *)0x0)) {
     puStack_c = &stack0xfffffffc;
     thunk_FUN_004058cc(&name);
     (**(code **)PTR_DAT_008fbd70)();
   }
-  puVar1 = puStack_c;
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006f9e94;
   puStack_10 = (undefined1 *)0x6f9e8c;
-  uVar2 = _System_LStrClr(&name,uStack_14,puVar1);
-  return (bool)uVar2;
+  pcVar1 = _System_LStrClr(&name);
+  return SUB41(pcVar1,0);
 }
 
 

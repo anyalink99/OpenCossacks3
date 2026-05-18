@@ -27,26 +27,26 @@
 int __stdcall CountGroup(char *playername)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
+  int iVar2;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  if (iVar1 == 0) {
-    iVar1 = 0;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  if (puVar1 == (undefined *)0x0) {
+    iVar2 = 0;
   }
   else {
-    GetDMScriptRoot();
-    uVar2 = GetPlayersCollection();
-    iVar1 = FUN_0078f90c(uVar2,playername);
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetPlayersCollection(puVar1);
+    iVar2 = FUN_0078f90c(puVar1,playername);
   }
-  if (iVar1 == 0) {
-    iVar1 = 0;
+  if (iVar2 == 0) {
+    iVar2 = 0;
   }
   else {
-    iVar1 = FUN_00425ddc(*(undefined4 *)(iVar1 + 0x30));
+    iVar2 = FUN_00425ddc(*(undefined4 *)(iVar2 + 0x30));
   }
-  return iVar1;
+  return iVar2;
 }
 
 
@@ -59,25 +59,25 @@ int __stdcall CountGroup(char *playername)
 int __stdcall CountGroupByHandle(int playerhandle)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
+  int iVar2;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  if (iVar1 == 0) {
-    iVar1 = 0;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  if (puVar1 == (undefined *)0x0) {
+    iVar2 = 0;
   }
   else {
-    uVar2 = GetDMScriptRoot();
-    iVar1 = FUN_00706180(uVar2,playerhandle);
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_00706180(puVar1,playerhandle);
   }
-  if (iVar1 == 0) {
-    iVar1 = 0;
+  if (iVar2 == 0) {
+    iVar2 = 0;
   }
   else {
-    iVar1 = FUN_00425ddc(*(undefined4 *)(iVar1 + 0x30));
+    iVar2 = FUN_00425ddc(*(undefined4 *)(iVar2 + 0x30));
   }
-  return iVar1;
+  return iVar2;
 }
 
 
@@ -90,11 +90,12 @@ int __stdcall CountGroupByHandle(int playerhandle)
 int __stdcall CountLocaleTableList(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_005de0bc(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x50) + 0x13c));
-  return iVar1;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_005de0bc(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x13c));
+  return iVar2;
 }
 
 
@@ -107,15 +108,16 @@ int __stdcall CountLocaleTableList(void)
 int __stdcall CountOfAIRegions(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
   GetDMScriptRoot();
-  iVar1 = GetAIRegionManager();
-  if (iVar1 != 0) {
+  puVar1 = GetAIRegionManager();
+  if (puVar1 != (undefined *)0x0) {
     GetDMScriptRoot();
-    iVar1 = GetAIRegionManager();
-    iVar1 = FUN_00425ddc(*(undefined4 *)(iVar1 + 0x34));
-    return iVar1;
+    puVar1 = GetAIRegionManager();
+    iVar2 = FUN_00425ddc(*(undefined4 *)(puVar1 + 0x34));
+    return iVar2;
   }
   return 0;
 }
@@ -130,11 +132,12 @@ int __stdcall CountOfAIRegions(void)
 int __stdcall GetCountEditManagerPickedObjects(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_0075e0f4(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 100) + 0x164));
-  return iVar1;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0075e0f4(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 100) + 0x164));
+  return iVar2;
 }
 
 
@@ -147,11 +150,12 @@ int __stdcall GetCountEditManagerPickedObjects(void)
 int __stdcall GetCountGameManagerPickedObjects(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_0075e0f4(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x68) + 0xf0));
-  return iVar1;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0075e0f4(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0xf0));
+  return iVar2;
 }
 
 
@@ -165,29 +169,30 @@ int __stdcall GetCountGameManagerPickedObjects(void)
 int __stdcall GetCountMeshesOfObjectByIndex(char *racename,int index)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 uVar2;
   int iVar3;
   int iVar4;
+  int iVar5;
   
-  iVar1 = GetDMScriptRoot();
-  uVar2 = FUN_00710068(*(undefined4 *)(iVar1 + 0x4c));
-  iVar1 = FUN_00572df0(uVar2,racename);
-  if (iVar1 == 0) {
-    iVar1 = 0;
+  puVar1 = GetDMScriptRoot();
+  uVar2 = FUN_00710068(*(undefined4 *)(puVar1 + 0x4c));
+  iVar3 = FUN_00572df0(uVar2,racename);
+  if (iVar3 == 0) {
+    iVar3 = 0;
   }
   else {
-    iVar1 = FUN_00572adc(iVar1,index);
+    iVar3 = FUN_00572adc(iVar3,index);
   }
-  iVar4 = 0;
-  if (iVar1 != 0) {
-    iVar3 = FUN_00573ad8(iVar1);
-    if (*(int *)(iVar3 + 0x20) != 0) {
-      iVar1 = FUN_00573ad8(iVar1);
-      iVar4 = FUN_0083e2e0(*(undefined4 *)(iVar1 + 0x20));
+  iVar5 = 0;
+  if (iVar3 != 0) {
+    iVar4 = FUN_00573ad8(iVar3);
+    if (*(int *)(iVar4 + 0x20) != 0) {
+      iVar3 = FUN_00573ad8(iVar3);
+      iVar5 = FUN_0083e2e0(*(undefined4 *)(iVar3 + 0x20));
     }
   }
-  return iVar4;
+  return iVar5;
 }
 
 
@@ -200,19 +205,20 @@ int __stdcall GetCountMeshesOfObjectByIndex(char *racename,int index)
 int __stdcall GetCountOfObjectsByRaceName(char *racename)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 uVar2;
+  int iVar3;
   
-  iVar1 = GetDMScriptRoot();
-  uVar2 = FUN_00710068(*(undefined4 *)(iVar1 + 0x4c));
-  iVar1 = FUN_00572df0(uVar2,racename);
-  if (iVar1 == 0) {
-    iVar1 = 0;
+  puVar1 = GetDMScriptRoot();
+  uVar2 = FUN_00710068(*(undefined4 *)(puVar1 + 0x4c));
+  iVar3 = FUN_00572df0(uVar2,racename);
+  if (iVar3 == 0) {
+    iVar3 = 0;
   }
   else {
-    iVar1 = FUN_00572b60();
+    iVar3 = FUN_00572b60();
   }
-  return iVar1;
+  return iVar3;
 }
 
 
@@ -225,15 +231,16 @@ int __stdcall GetCountOfObjectsByRaceName(char *racename)
 int __stdcall GetCountOfPlayers(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  if (iVar1 != 0) {
-    GetDMScriptRoot();
-    GetPlayersCollection();
-    iVar1 = FUN_0078fff4();
-    return iVar1;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  if (puVar1 != (undefined *)0x0) {
+    puVar1 = GetDMScriptRoot();
+    GetPlayersCollection(puVar1);
+    iVar2 = FUN_0078fff4();
+    return iVar2;
   }
   return 0;
 }
@@ -248,13 +255,13 @@ int __stdcall GetCountOfPlayers(void)
 int __stdcall GetCountOfRaces(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   int unaff_EBX;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) != 0) {
-    iVar1 = GetDMScriptRoot();
-    FUN_00710068(*(undefined4 *)(iVar1 + 0x4c));
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
+    puVar1 = GetDMScriptRoot();
+    FUN_00710068(*(undefined4 *)(puVar1 + 0x4c));
     unaff_EBX = FUN_00572ee0();
   }
   return unaff_EBX;
@@ -271,36 +278,37 @@ int __stdcall GetCountOfRaces(void)
 int __stdcall GetCountUseableMaterialsOfObjectByIndex(char *racename,int index,int indexmesh)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 uVar2;
   int iVar3;
-  int *piVar4;
-  int iVar5;
+  int iVar4;
+  int *piVar5;
+  int iVar6;
   
-  iVar1 = GetDMScriptRoot();
-  uVar2 = FUN_00710068(*(undefined4 *)(iVar1 + 0x4c));
-  iVar1 = FUN_00572df0(uVar2,racename);
-  if (iVar1 == 0) {
-    iVar1 = 0;
+  puVar1 = GetDMScriptRoot();
+  uVar2 = FUN_00710068(*(undefined4 *)(puVar1 + 0x4c));
+  iVar3 = FUN_00572df0(uVar2,racename);
+  if (iVar3 == 0) {
+    iVar3 = 0;
   }
   else {
-    iVar1 = FUN_00572adc(iVar1,index);
+    iVar3 = FUN_00572adc(iVar3,index);
   }
-  iVar5 = 0;
-  if (iVar1 != 0) {
-    iVar3 = FUN_00573ad8(iVar1);
-    if (*(int *)(iVar3 + 0x24) != 0) {
-      iVar3 = FUN_00573ad8(iVar1);
-      iVar3 = FUN_0083f060(*(undefined4 *)(iVar3 + 0x24),indexmesh);
-      if (iVar3 != 0) {
-        iVar1 = FUN_00573ad8(iVar1);
-        FUN_0083f060(*(undefined4 *)(iVar1 + 0x24),indexmesh);
-        piVar4 = (int *)FUN_0083e724();
-        iVar5 = (**(code **)(*piVar4 + 0x14))();
+  iVar6 = 0;
+  if (iVar3 != 0) {
+    iVar4 = FUN_00573ad8(iVar3);
+    if (*(int *)(iVar4 + 0x24) != 0) {
+      iVar4 = FUN_00573ad8(iVar3);
+      iVar4 = FUN_0083f060(*(undefined4 *)(iVar4 + 0x24),indexmesh);
+      if (iVar4 != 0) {
+        iVar3 = FUN_00573ad8(iVar3);
+        FUN_0083f060(*(undefined4 *)(iVar3 + 0x24),indexmesh);
+        piVar5 = (int *)FUN_0083e724();
+        iVar6 = (**(code **)(*piVar5 + 0x14))();
       }
     }
   }
-  return iVar5;
+  return iVar6;
 }
 
 

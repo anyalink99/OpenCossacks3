@@ -28,10 +28,10 @@
 void __stdcall GUIDelayClearElements(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  puVar1 = GetDMScriptRoot();
+  GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
   FUN_0076fd50();
   return;
 }
@@ -46,12 +46,11 @@ void __stdcall GUIDelayClearElements(void)
 void __stdcall GUIDelayExecuteState(char *state,float time)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  uVar2 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
-  FUN_00770ff8(uVar2,state,0,time);
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
+  FUN_00770ff8(puVar1,state,0,time);
   return;
 }
 
@@ -66,13 +65,13 @@ void __stdcall GUIDelayExecuteState(char *state,float time)
 int __stdcall GUIDelayTimeExecAdd(char *state,float time,bool uniq)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  uVar2 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
-  iVar1 = FUN_00770ff8(uVar2,state,uniq,time);
-  return iVar1;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
+  iVar2 = FUN_00770ff8(puVar1,state,uniq,time);
+  return iVar2;
 }
 
 
@@ -85,12 +84,11 @@ int __stdcall GUIDelayTimeExecAdd(char *state,float time,bool uniq)
 void __stdcall GUIDelayTimeExecClear(bool evaluate)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  uVar2 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
-  FUN_00771098(uVar2,evaluate);
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
+  FUN_00771098(puVar1,evaluate);
   return;
 }
 
@@ -104,12 +102,13 @@ void __stdcall GUIDelayTimeExecClear(bool evaluate)
 int __stdcall GUIDelayTimeExecCount(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
-  iVar1 = FUN_007710b4();
-  return iVar1;
+  puVar1 = GetDMScriptRoot();
+  GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
+  iVar2 = FUN_007710b4();
+  return iVar2;
 }
 
 
@@ -122,12 +121,11 @@ int __stdcall GUIDelayTimeExecCount(void)
 void __stdcall GUIDelayTimeExecDelete(int ind,bool evaluate)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  uVar2 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
-  FUN_00771064(uVar2,ind,evaluate);
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
+  FUN_00771064(puVar1,ind,evaluate);
   return;
 }
 
@@ -141,12 +139,11 @@ void __stdcall GUIDelayTimeExecDelete(int ind,bool evaluate)
 void __stdcall GUIDelayTimeExecEvaluate(int ind)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  uVar2 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
-  FUN_0077110c(uVar2,ind);
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
+  FUN_0077110c(puVar1,ind);
   return;
 }
 
@@ -160,13 +157,13 @@ void __stdcall GUIDelayTimeExecEvaluate(int ind)
 int __stdcall GUIDelayTimeExecFind(char *state)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  uVar2 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
-  iVar1 = FUN_007710c0(uVar2,state);
-  return iVar1;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
+  iVar2 = FUN_007710c0(puVar1,state);
+  return iVar2;
 }
 
 
@@ -180,19 +177,19 @@ int __stdcall GUIDelayTimeExecFind(char *state)
 void __stdcall GUIDelayTimeExecGet(int ind,char **state,float *time)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  uVar2 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
-  iVar1 = FUN_007712f0(uVar2,ind);
-  if (iVar1 == 0) {
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
+  iVar2 = FUN_007712f0(puVar1,ind);
+  if (iVar2 == 0) {
     _System_LStrClr(state);
     *time = 0.0;
   }
   else {
-    _System_LStrAsg(state,*(undefined4 *)(iVar1 + 8));
-    *time = *(float *)(iVar1 + 4);
+    _System_LStrAsg(state,*(char **)(iVar2 + 8));
+    *time = *(float *)(iVar2 + 4);
   }
   return;
 }
@@ -207,12 +204,13 @@ void __stdcall GUIDelayTimeExecGet(int ind,char **state,float *time)
 int __stdcall GUIDelayTimeExecNextIndex(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
-  iVar1 = FUN_00771258();
-  return iVar1;
+  puVar1 = GetDMScriptRoot();
+  GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
+  iVar2 = FUN_00771258();
+  return iVar2;
 }
 
 
@@ -225,15 +223,14 @@ int __stdcall GUIDelayTimeExecNextIndex(void)
 char * __stdcall GetGUIDelayExecuteState(void)
 
 {
-  int iVar1;
-  undefined4 uVar2;
-  char *pcVar3;
+  undefined *puVar1;
+  char *pcVar2;
   undefined4 in_stack_00000004;
   
-  iVar1 = GetDMScriptRoot();
-  uVar2 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
-  pcVar3 = (char *)FUN_007712ac(uVar2,in_stack_00000004);
-  return pcVar3;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
+  pcVar2 = (char *)FUN_007712ac(puVar1,in_stack_00000004);
+  return pcVar2;
 }
 
 
@@ -246,11 +243,11 @@ char * __stdcall GetGUIDelayExecuteState(void)
 float __stdcall GetGUIDelayExecuteTime(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   float fVar2;
   
-  iVar1 = GetDMScriptRoot();
-  GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  puVar1 = GetDMScriptRoot();
+  GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
   fVar2 = (float)FUN_007712d4();
   return fVar2;
 }

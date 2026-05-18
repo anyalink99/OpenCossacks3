@@ -68,7 +68,7 @@ int __stdcall CreateBitmapTGA(void)
 
 
 // --- FreeBitmap  @006103c4  body=49  c=0/1 ---
-//   callees: FUN_00404574
+//   callees: _TObject_Free
 
 
 /* DWS-native: procedure FreeBitmap(const bitmap: Integer) */
@@ -86,7 +86,7 @@ void __stdcall FreeBitmap(int bitmap)
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;
   if (bitmap != 0) {
-    FUN_00404574();
+    _TObject_Free((undefined *)bitmap);
   }
   *in_FS_OFFSET = uStack_1c;
   return;

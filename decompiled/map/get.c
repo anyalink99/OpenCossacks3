@@ -30,11 +30,11 @@
 float __stdcall MapGetAngleByAxisX(float x,float z,float dx)
 
 {
-  int iVar1;
+  undefined *puVar1;
   float fVar2;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_00739bf8(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x5c));
+  puVar1 = GetDMScriptRoot();
+  FUN_00739bf8(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x5c));
   fVar2 = (float)FUN_00811e70();
   return fVar2;
 }
@@ -49,11 +49,11 @@ float __stdcall MapGetAngleByAxisX(float x,float z,float dx)
 float __stdcall MapGetAngleByAxisZ(float x,float z,float dz)
 
 {
-  int iVar1;
+  undefined *puVar1;
   float fVar2;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_00739bf8(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x5c));
+  puVar1 = GetDMScriptRoot();
+  FUN_00739bf8(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x5c));
   fVar2 = (float)FUN_00811ed4();
   return fVar2;
 }
@@ -68,10 +68,10 @@ float __stdcall MapGetAngleByAxisZ(float x,float z,float dz)
 bool __stdcall MapGetInfoStructReset(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  return (bool)*(undefined1 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 0x8d);
+  puVar1 = GetDMScriptRoot();
+  return (bool)*(undefined1 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x8d);
 }
 
 
@@ -84,10 +84,10 @@ bool __stdcall MapGetInfoStructReset(void)
 bool __stdcall MapGetInfoStructStore(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  return (bool)*(undefined1 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 0x8c);
+  puVar1 = GetDMScriptRoot();
+  return (bool)*(undefined1 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x8c);
 }
 
 
@@ -100,16 +100,13 @@ bool __stdcall MapGetInfoStructStore(void)
 char * __stdcall MapGetInitMachineFileName(void)
 
 {
-  int iVar1;
-  char *pcVar2;
-  undefined4 in_stack_00000004;
+  undefined *puVar1;
+  char **in_stack_00000004;
   
-  iVar1 = GetDMScriptRoot();
-  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,
-                                   *(undefined4 *)
-                                    (*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 0x58) + 0x20
-                                    ));
-  return pcVar2;
+  puVar1 = GetDMScriptRoot();
+  _System_LStrAsg(in_stack_00000004,
+                  *(char **)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x58) + 0x20));
+  return (char *)in_stack_00000004;
 }
 
 
@@ -122,14 +119,12 @@ char * __stdcall MapGetInitMachineFileName(void)
 char * __stdcall MapGetInitState(void)
 
 {
-  int iVar1;
-  char *pcVar2;
-  undefined4 in_stack_00000004;
+  undefined *puVar1;
+  char **in_stack_00000004;
   
-  iVar1 = GetDMScriptRoot();
-  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,
-                                   *(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 0x44));
-  return pcVar2;
+  puVar1 = GetDMScriptRoot();
+  _System_LStrAsg(in_stack_00000004,*(char **)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x44));
+  return (char *)in_stack_00000004;
 }
 
 
@@ -142,14 +137,12 @@ char * __stdcall MapGetInitState(void)
 char * __stdcall MapGetLoadFullState(void)
 
 {
-  int iVar1;
-  char *pcVar2;
-  undefined4 in_stack_00000004;
+  undefined *puVar1;
+  char **in_stack_00000004;
   
-  iVar1 = GetDMScriptRoot();
-  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,
-                                   *(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 0x50));
-  return pcVar2;
+  puVar1 = GetDMScriptRoot();
+  _System_LStrAsg(in_stack_00000004,*(char **)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x50));
+  return (char *)in_stack_00000004;
 }
 
 
@@ -162,14 +155,12 @@ char * __stdcall MapGetLoadFullState(void)
 char * __stdcall MapGetLoadState(void)
 
 {
-  int iVar1;
-  char *pcVar2;
-  undefined4 in_stack_00000004;
+  undefined *puVar1;
+  char **in_stack_00000004;
   
-  iVar1 = GetDMScriptRoot();
-  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,
-                                   *(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 0x4c));
-  return pcVar2;
+  puVar1 = GetDMScriptRoot();
+  _System_LStrAsg(in_stack_00000004,*(char **)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x4c));
+  return (char *)in_stack_00000004;
 }
 
 
@@ -182,14 +173,12 @@ char * __stdcall MapGetLoadState(void)
 char * __stdcall MapGetSaveState(void)
 
 {
-  int iVar1;
-  char *pcVar2;
-  undefined4 in_stack_00000004;
+  undefined *puVar1;
+  char **in_stack_00000004;
   
-  iVar1 = GetDMScriptRoot();
-  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,
-                                   *(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 0x48));
-  return pcVar2;
+  puVar1 = GetDMScriptRoot();
+  _System_LStrAsg(in_stack_00000004,*(char **)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x48));
+  return (char *)in_stack_00000004;
 }
 
 
@@ -202,10 +191,10 @@ char * __stdcall MapGetSaveState(void)
 bool __stdcall MapGetStackStore(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  return (bool)*(undefined1 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 0x54);
+  puVar1 = GetDMScriptRoot();
+  return (bool)*(undefined1 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x54);
 }
 
 
@@ -218,10 +207,10 @@ bool __stdcall MapGetStackStore(void)
 bool __stdcall MapGetStateMachineReset(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  return (bool)*(undefined1 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 0x55);
+  puVar1 = GetDMScriptRoot();
+  return (bool)*(undefined1 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x55);
 }
 
 
@@ -234,10 +223,10 @@ bool __stdcall MapGetStateMachineReset(void)
 bool __stdcall MapGetStateMachineStore(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  return (bool)*(undefined1 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 0x56);
+  puVar1 = GetDMScriptRoot();
+  return (bool)*(undefined1 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x56);
 }
 
 
@@ -250,30 +239,31 @@ bool __stdcall MapGetStateMachineStore(void)
 char * __stdcall MapGetTileBlockByTileIndex(int index)
 
 {
-  int iVar1;
-  undefined4 uVar2;
-  char *pcVar3;
+  undefined *puVar1;
+  int iVar2;
+  undefined4 uVar3;
+  char *pcVar4;
   int in_stack_00000008;
   
   if (-1 < in_stack_00000008) {
-    iVar1 = GetDMScriptRoot();
-    FUN_00576e34(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 0x18));
-    iVar1 = FUN_0082e3dc();
-    if (in_stack_00000008 < iVar1) {
-      iVar1 = GetDMScriptRoot();
-      uVar2 = FUN_00576e34(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 0x18));
-      iVar1 = FUN_0082e2f4(uVar2,in_stack_00000008);
-      pcVar3 = (char *)_System_LStrAsg(index,*(undefined4 *)(iVar1 + 0x18));
-      return pcVar3;
+    puVar1 = GetDMScriptRoot();
+    FUN_00576e34(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x18));
+    iVar2 = FUN_0082e3dc();
+    if (in_stack_00000008 < iVar2) {
+      puVar1 = GetDMScriptRoot();
+      uVar3 = FUN_00576e34(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x18));
+      iVar2 = FUN_0082e2f4(uVar3,in_stack_00000008);
+      _System_LStrAsg((char **)index,*(char **)(iVar2 + 0x18));
+      return (char *)index;
     }
   }
-  pcVar3 = (char *)_System_LStrClr(index);
-  return pcVar3;
+  pcVar4 = _System_LStrClr((char **)index);
+  return pcVar4;
 }
 
 
 // --- MapGetTileIndexByTileBlock  @0068b65c  body=111  c=0/5 ---
-//   callees: FUN_0040be30, FUN_00576e34, FUN_0082e2f4, FUN_0082e3dc, GetDMScriptRoot
+//   callees: FUN_00576e34, FUN_0082e2f4, FUN_0082e3dc, GetDMScriptRoot, _System_LStrEqu
 
 
 /* DWS-native: function MapGetTileIndexByTileBlock(const tile : String): Integer */
@@ -281,28 +271,29 @@ char * __stdcall MapGetTileBlockByTileIndex(int index)
 int __stdcall MapGetTileIndexByTileBlock(char *tile)
 
 {
-  char cVar1;
-  int iVar2;
+  bool bVar1;
+  undefined *puVar2;
   int iVar3;
   undefined4 uVar4;
   int iVar5;
+  int iVar6;
   
-  iVar2 = GetDMScriptRoot();
-  FUN_00576e34(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x5c) + 0x18));
-  iVar2 = FUN_0082e3dc();
-  if (-1 < iVar2 + -1) {
-    iVar5 = 0;
+  puVar2 = GetDMScriptRoot();
+  FUN_00576e34(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 0x18));
+  iVar3 = FUN_0082e3dc();
+  if (-1 < iVar3 + -1) {
+    iVar6 = 0;
     do {
-      iVar3 = GetDMScriptRoot();
-      uVar4 = FUN_00576e34(*(undefined4 *)(*(int *)(*(int *)(iVar3 + 0x4c) + 0x5c) + 0x18));
-      iVar3 = FUN_0082e2f4(uVar4,iVar5);
-      cVar1 = FUN_0040be30(tile,*(undefined4 *)(iVar3 + 0x18));
-      if (cVar1 != '\0') {
-        return iVar5;
+      puVar2 = GetDMScriptRoot();
+      uVar4 = FUN_00576e34(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 0x18));
+      iVar5 = FUN_0082e2f4(uVar4,iVar6);
+      bVar1 = _System_LStrEqu(tile,*(char **)(iVar5 + 0x18));
+      if (bVar1) {
+        return iVar6;
       }
-      iVar5 = iVar5 + 1;
-      iVar2 = iVar2 + -1;
-    } while (iVar2 != 0);
+      iVar6 = iVar6 + 1;
+      iVar3 = iVar3 + -1;
+    } while (iVar3 != 0);
   }
   return -1;
 }

@@ -215,11 +215,10 @@ int __stdcall GetgDbgInt4(void)
 char * __stdcall GetgDbgString1(void)
 
 {
-  char *pcVar1;
-  undefined4 in_stack_00000004;
+  char **in_stack_00000004;
   
-  pcVar1 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)PTR_DAT_008fbb48);
-  return pcVar1;
+  _System_LStrAsg(in_stack_00000004,*(char **)PTR_DAT_008fbb48);
+  return (char *)in_stack_00000004;
 }
 
 
@@ -232,11 +231,10 @@ char * __stdcall GetgDbgString1(void)
 char * __stdcall GetgDbgString2(void)
 
 {
-  char *pcVar1;
-  undefined4 in_stack_00000004;
+  char **in_stack_00000004;
   
-  pcVar1 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)PTR_DAT_008fbc30);
-  return pcVar1;
+  _System_LStrAsg(in_stack_00000004,*(char **)PTR_DAT_008fbc30);
+  return (char *)in_stack_00000004;
 }
 
 
@@ -249,11 +247,10 @@ char * __stdcall GetgDbgString2(void)
 char * __stdcall GetgDbgString3(void)
 
 {
-  char *pcVar1;
-  undefined4 in_stack_00000004;
+  char **in_stack_00000004;
   
-  pcVar1 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)PTR_DAT_008fc960);
-  return pcVar1;
+  _System_LStrAsg(in_stack_00000004,*(char **)PTR_DAT_008fc960);
+  return (char *)in_stack_00000004;
 }
 
 
@@ -266,11 +263,10 @@ char * __stdcall GetgDbgString3(void)
 char * __stdcall GetgDbgString4(void)
 
 {
-  char *pcVar1;
-  undefined4 in_stack_00000004;
+  char **in_stack_00000004;
   
-  pcVar1 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)PTR_DAT_008fc460);
-  return pcVar1;
+  _System_LStrAsg(in_stack_00000004,*(char **)PTR_DAT_008fc460);
+  return (char *)in_stack_00000004;
 }
 
 

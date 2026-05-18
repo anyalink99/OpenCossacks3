@@ -47,10 +47,10 @@
 int __stdcall ParserGetActiveParserHandle(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  return *(int *)(iVar1 + 0x74);
+  puVar1 = GetDMScriptRoot();
+  return *(int *)(puVar1 + 0x74);
 }
 
 
@@ -64,15 +64,16 @@ bool __stdcall ParserGetBoolValueByIndex(int index)
 
 {
   undefined1 uVar1;
-  int iVar2;
+  undefined *puVar2;
+  int iVar3;
   
-  iVar2 = GetDMScriptRoot();
-  if ((*(int *)(iVar2 + 0x74) != 0) && (-1 < index)) {
-    iVar2 = GetDMScriptRoot();
-    iVar2 = FUN_008959b0(*(undefined4 *)(iVar2 + 0x74));
-    if (index < iVar2) {
-      iVar2 = GetDMScriptRoot();
-      FUN_00895d5c(*(undefined4 *)(iVar2 + 0x74),index);
+  puVar2 = GetDMScriptRoot();
+  if ((*(int *)(puVar2 + 0x74) != 0) && (-1 < index)) {
+    puVar2 = GetDMScriptRoot();
+    iVar3 = FUN_008959b0(*(undefined4 *)(puVar2 + 0x74));
+    if (index < iVar3) {
+      puVar2 = GetDMScriptRoot();
+      FUN_00895d5c(*(undefined4 *)(puVar2 + 0x74),index);
       uVar1 = FUN_0089554c();
       return (bool)uVar1;
     }
@@ -91,11 +92,11 @@ bool __stdcall ParserGetBoolValueByIndexByHandle(int parser,int index)
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0070643c(uVar2,parser);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0070643c(puVar2,parser);
   if (((iVar3 != 0) && (-1 < index)) && (iVar3 = FUN_008959b0(parser), index < iVar3)) {
     FUN_00895d5c(parser,index);
     uVar1 = FUN_0089554c();
@@ -115,15 +116,15 @@ bool __stdcall ParserGetBoolValueByKey(char *akey)
 
 {
   undefined1 uVar1;
-  int iVar2;
+  undefined *puVar2;
   
-  iVar2 = GetDMScriptRoot();
-  if (*(int *)(iVar2 + 0x74) == 0) {
+  puVar2 = GetDMScriptRoot();
+  if (*(int *)(puVar2 + 0x74) == 0) {
     uVar1 = 0;
   }
   else {
-    iVar2 = GetDMScriptRoot();
-    uVar1 = FUN_008967b4(*(undefined4 *)(iVar2 + 0x74),akey,0);
+    puVar2 = GetDMScriptRoot();
+    uVar1 = FUN_008967b4(*(undefined4 *)(puVar2 + 0x74),akey,0);
   }
   return (bool)uVar1;
 }
@@ -140,11 +141,11 @@ bool __stdcall ParserGetBoolValueByKeyByHandle(int aparser,char *akey)
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0070643c(uVar2,aparser);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0070643c(puVar2,aparser);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
@@ -164,11 +165,11 @@ bool __stdcall ParserGetBoolValueByKeyByHandle(int aparser,char *akey)
 int __stdcall ParserGetCountByHandle(int handle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070643c(uVar1,handle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0070643c(puVar1,handle);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -188,20 +189,21 @@ int __stdcall ParserGetCountByHandle(int handle)
 int __stdcall ParserGetCountByIndex(int index)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  if ((*(int *)(iVar1 + 0x74) != 0) && (-1 < index)) {
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_008959b0(*(undefined4 *)(iVar1 + 0x74));
-    if (index < iVar1) {
-      iVar1 = GetDMScriptRoot();
-      iVar1 = FUN_00895d5c(*(undefined4 *)(iVar1 + 0x74),index);
-      if (iVar1 == 0) {
+  puVar1 = GetDMScriptRoot();
+  if ((*(int *)(puVar1 + 0x74) != 0) && (-1 < index)) {
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_008959b0(*(undefined4 *)(puVar1 + 0x74));
+    if (index < iVar2) {
+      puVar1 = GetDMScriptRoot();
+      iVar2 = FUN_00895d5c(*(undefined4 *)(puVar1 + 0x74),index);
+      if (iVar2 == 0) {
         return 0;
       }
-      iVar1 = FUN_008959b0();
-      return iVar1;
+      iVar2 = FUN_008959b0();
+      return iVar2;
     }
   }
   return 0;
@@ -217,28 +219,29 @@ int __stdcall ParserGetCountByIndex(int index)
 int __stdcall ParserGetCountByKey(char *akey)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x74) == 0) {
-    iVar1 = 0;
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x74) == 0) {
+    iVar2 = 0;
   }
   else {
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_008959f8(*(undefined4 *)(iVar1 + 0x74),akey);
-    if (iVar1 == 0) {
-      iVar1 = 0;
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_008959f8(*(undefined4 *)(puVar1 + 0x74),akey);
+    if (iVar2 == 0) {
+      iVar2 = 0;
     }
     else {
-      iVar1 = FUN_008959b0();
+      iVar2 = FUN_008959b0();
     }
   }
-  return iVar1;
+  return iVar2;
 }
 
 
 // --- ParserGetFilesInRoot  @006ea590  body=188  c=0/8 ---
-//   callees: FUN_00404544, FUN_00404574, FUN_00405424, FUN_0040c758, FUN_0070adac, FUN_00895878, FUN_008971c4, GetDMScriptRoot
+//   callees: FUN_0040c758, FUN_0070adac, FUN_00895878, FUN_008971c4, GetDMScriptRoot, _System_FinallyHandler, _System_LStrArrayClr, _TObject_Free
 
 
 /* DWS-native: function ParserGetFilesInRoot(const aroot: String): Boolean */
@@ -246,57 +249,56 @@ int __stdcall ParserGetCountByKey(char *akey)
 bool __stdcall ParserGetFilesInRoot(char *aroot)
 
 {
-  undefined1 *puVar1;
+  char *pcVar1;
   undefined4 uVar2;
-  undefined1 uVar3;
+  undefined *puVar3;
   int iVar4;
-  undefined4 uVar5;
-  int iVar6;
-  int iVar7;
+  char **array_ptr;
+  int iVar5;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_28;
   undefined1 *puStack_24;
   undefined1 *puStack_20;
-  undefined4 local_10;
+  char *local_10;
   undefined4 local_c;
   int *local_8;
   
   puStack_20 = &stack0xfffffffc;
   local_8 = (int *)0x0;
   local_c = 0;
-  local_10 = 0;
+  local_10 = (char *)0x0;
   puStack_24 = &LAB_006ea64c;
   uStack_28 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_28;
-  iVar4 = GetDMScriptRoot();
-  if (*(int *)(iVar4 + 0x74) != 0) {
-    iVar4 = GetDMScriptRoot();
-    FUN_00895878(*(undefined4 *)(iVar4 + 0x74));
-    local_8 = (int *)FUN_00404544(&PTR_FUN_00422a24,1);
-    uVar5 = GetDMScriptRoot();
-    FUN_0070adac(uVar5,aroot,local_8);
+  puVar3 = GetDMScriptRoot();
+  if (*(int *)(puVar3 + 0x74) != 0) {
+    puVar3 = GetDMScriptRoot();
+    FUN_00895878(*(undefined4 *)(puVar3 + 0x74));
+    local_8 = (int *)_System_FinallyHandler(&PTR_FUN_00422a24,1);
+    puVar3 = GetDMScriptRoot();
+    FUN_0070adac(puVar3,aroot,local_8);
     iVar4 = (**(code **)(*local_8 + 0x14))();
     if (-1 < iVar4 + -1) {
-      iVar7 = 0;
+      iVar5 = 0;
       do {
-        (**(code **)(*local_8 + 0xc))(local_8,iVar7,&local_c);
+        (**(code **)(*local_8 + 0xc))(local_8,iVar5,&local_c);
         uVar2 = local_c;
-        FUN_0040c758(iVar7,&local_10);
-        uVar5 = local_10;
-        iVar6 = GetDMScriptRoot();
-        FUN_008971c4(*(undefined4 *)(iVar6 + 0x74),uVar5,uVar2);
-        iVar7 = iVar7 + 1;
+        FUN_0040c758(iVar5,&local_10);
+        pcVar1 = local_10;
+        puVar3 = GetDMScriptRoot();
+        FUN_008971c4(*(undefined4 *)(puVar3 + 0x74),pcVar1,uVar2);
+        iVar5 = iVar5 + 1;
         iVar4 = iVar4 + -1;
       } while (iVar4 != 0);
     }
-    FUN_00404574(local_8);
+    _TObject_Free((undefined *)local_8);
   }
-  puVar1 = puStack_20;
   *in_FS_OFFSET = uStack_28;
   puStack_20 = &LAB_006ea653;
+  array_ptr = &local_10;
   puStack_24 = (undefined1 *)0x6ea64b;
-  uVar3 = FUN_00405424(&local_10,2,puVar1);
-  return (bool)uVar3;
+  _System_LStrArrayClr(array_ptr,2);
+  return SUB41(array_ptr,0);
 }
 
 
@@ -309,18 +311,19 @@ bool __stdcall ParserGetFilesInRoot(char *aroot)
 float __stdcall ParserGetFloatValueByIndex(int index)
 
 {
-  int iVar1;
-  float fVar2;
+  undefined *puVar1;
+  int iVar2;
+  float fVar3;
   
-  iVar1 = GetDMScriptRoot();
-  if ((*(int *)(iVar1 + 0x74) != 0) && (-1 < index)) {
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_008959b0(*(undefined4 *)(iVar1 + 0x74));
-    if (index < iVar1) {
-      iVar1 = GetDMScriptRoot();
-      FUN_00895d5c(*(undefined4 *)(iVar1 + 0x74),index);
-      fVar2 = (float)FUN_008955a0();
-      return fVar2;
+  puVar1 = GetDMScriptRoot();
+  if ((*(int *)(puVar1 + 0x74) != 0) && (-1 < index)) {
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_008959b0(*(undefined4 *)(puVar1 + 0x74));
+    if (index < iVar2) {
+      puVar1 = GetDMScriptRoot();
+      FUN_00895d5c(*(undefined4 *)(puVar1 + 0x74),index);
+      fVar3 = (float)FUN_008955a0();
+      return fVar3;
     }
   }
   return 0.0;
@@ -336,12 +339,12 @@ float __stdcall ParserGetFloatValueByIndex(int index)
 float __stdcall ParserGetFloatValueByIndexByHandle(int parser,int index)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   float fVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070643c(uVar1,parser);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0070643c(puVar1,parser);
   if (((iVar2 != 0) && (-1 < index)) && (iVar2 = FUN_008959b0(parser), index < iVar2)) {
     FUN_00895d5c(parser,index);
     fVar3 = (float)FUN_008955a0();
@@ -360,16 +363,16 @@ float __stdcall ParserGetFloatValueByIndexByHandle(int parser,int index)
 float __stdcall ParserGetFloatValueByKey(char *akey)
 
 {
-  int iVar1;
+  undefined *puVar1;
   float fVar2;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x74) == 0) {
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x74) == 0) {
     fVar2 = 0.0;
   }
   else {
-    iVar1 = GetDMScriptRoot();
-    fVar2 = (float)FUN_00896b1c(*(undefined4 *)(iVar1 + 0x74),akey);
+    puVar1 = GetDMScriptRoot();
+    fVar2 = (float)FUN_00896b1c(*(undefined4 *)(puVar1 + 0x74),akey);
   }
   return fVar2;
 }
@@ -385,12 +388,12 @@ float __stdcall ParserGetFloatValueByKey(char *akey)
 float __stdcall ParserGetFloatValueByKeyByHandle(int aparser,char *akey)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   float fVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070643c(uVar1,aparser);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0070643c(puVar1,aparser);
   if (iVar2 == 0) {
     fVar3 = 0.0;
   }
@@ -410,15 +413,15 @@ float __stdcall ParserGetFloatValueByKeyByHandle(int aparser,char *akey)
 char * __stdcall ParserGetFullKeyName(int aparser)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   char *pcVar3;
   undefined4 in_stack_00000008;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070643c(uVar1,in_stack_00000008);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0070643c(puVar1,in_stack_00000008);
   if (iVar2 == 0) {
-    pcVar3 = (char *)_System_LStrClr(aparser);
+    pcVar3 = _System_LStrClr((char **)aparser);
   }
   else {
     pcVar3 = (char *)FUN_00895d70(in_stack_00000008,aparser);
@@ -436,11 +439,11 @@ char * __stdcall ParserGetFullKeyName(int aparser)
 int __stdcall ParserGetIndexOf(int aparser)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070643c(uVar1,aparser);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0070643c(puVar1,aparser);
   if ((iVar2 == 0) || (*(int *)(aparser + 4) == 0)) {
     iVar2 = -1;
   }
@@ -460,17 +463,18 @@ int __stdcall ParserGetIndexOf(int aparser)
 int __stdcall ParserGetIntValueByIndex(int index)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  if ((*(int *)(iVar1 + 0x74) != 0) && (-1 < index)) {
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_008959b0(*(undefined4 *)(iVar1 + 0x74));
-    if (index < iVar1) {
-      iVar1 = GetDMScriptRoot();
-      FUN_00895d5c(*(undefined4 *)(iVar1 + 0x74),index);
-      iVar1 = FUN_00895594();
-      return iVar1;
+  puVar1 = GetDMScriptRoot();
+  if ((*(int *)(puVar1 + 0x74) != 0) && (-1 < index)) {
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_008959b0(*(undefined4 *)(puVar1 + 0x74));
+    if (index < iVar2) {
+      puVar1 = GetDMScriptRoot();
+      FUN_00895d5c(*(undefined4 *)(puVar1 + 0x74),index);
+      iVar2 = FUN_00895594();
+      return iVar2;
     }
   }
   return 0;
@@ -486,11 +490,11 @@ int __stdcall ParserGetIntValueByIndex(int index)
 int __stdcall ParserGetIntValueByIndexByHandle(int parser,int index)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070643c(uVar1,parser);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0070643c(puVar1,parser);
   if (((iVar2 != 0) && (-1 < index)) && (iVar2 = FUN_008959b0(parser), index < iVar2)) {
     FUN_00895d5c(parser,index);
     iVar2 = FUN_00895594();
@@ -509,17 +513,18 @@ int __stdcall ParserGetIntValueByIndexByHandle(int parser,int index)
 int __stdcall ParserGetIntValueByKey(char *akey)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x74) == 0) {
-    iVar1 = 0;
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x74) == 0) {
+    iVar2 = 0;
   }
   else {
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_00896a8c(*(undefined4 *)(iVar1 + 0x74),akey,0);
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_00896a8c(*(undefined4 *)(puVar1 + 0x74),akey,0);
   }
-  return iVar1;
+  return iVar2;
 }
 
 
@@ -533,11 +538,11 @@ int __stdcall ParserGetIntValueByKey(char *akey)
 int __stdcall ParserGetIntValueByKeyByHandle(int aparser,char *akey)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070643c(uVar1,aparser);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0070643c(puVar1,aparser);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -557,17 +562,16 @@ int __stdcall ParserGetIntValueByKeyByHandle(int aparser,char *akey)
 char * __stdcall ParserGetKeyIndex(int aparser,int aIndex)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   uint uVar3;
-  char *pcVar4;
   uint in_stack_0000000c;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070643c(uVar1,aIndex);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0070643c(puVar1,aIndex);
   if (iVar2 == 0) {
 LAB_006eb159:
-    pcVar4 = (char *)_System_LStrClr(aparser);
+    aparser = (int)_System_LStrClr((char **)aparser);
   }
   else {
     uVar3 = FUN_008959b0(aIndex);
@@ -576,9 +580,9 @@ LAB_006eb159:
     }
     else if (uVar3 <= in_stack_0000000c) goto LAB_006eb159;
     iVar2 = FUN_00895d5c(aIndex,in_stack_0000000c);
-    pcVar4 = (char *)_System_LStrAsg(aparser,*(undefined4 *)(iVar2 + 0x14));
+    _System_LStrAsg((char **)aparser,*(char **)(iVar2 + 0x14));
   }
-  return pcVar4;
+  return (char *)aparser;
 }
 
 
@@ -591,20 +595,19 @@ LAB_006eb159:
 char * __stdcall ParserGetKeyName(int aparser)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
-  char *pcVar3;
   int in_stack_00000008;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070643c(uVar1,in_stack_00000008);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0070643c(puVar1,in_stack_00000008);
   if (iVar2 == 0) {
-    pcVar3 = (char *)_System_LStrClr(aparser);
+    aparser = (int)_System_LStrClr((char **)aparser);
   }
   else {
-    pcVar3 = (char *)_System_LStrAsg(aparser,*(undefined4 *)(in_stack_00000008 + 0x14));
+    _System_LStrAsg((char **)aparser,*(char **)(in_stack_00000008 + 0x14));
   }
-  return pcVar3;
+  return (char *)aparser;
 }
 
 
@@ -617,27 +620,28 @@ char * __stdcall ParserGetKeyName(int aparser)
 int __stdcall ParserGetMaxIntNameOfKey(int aparser)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
-  int iVar4;
+  undefined4 uVar4;
+  int iVar5;
   
-  iVar4 = -1;
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070643c(uVar1,aparser);
+  iVar5 = -1;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0070643c(puVar1,aparser);
   if (iVar2 != 0) {
     iVar2 = FUN_008959b0(aparser);
     iVar2 = iVar2 + -1;
     if (-1 < iVar2) {
       do {
         iVar3 = FUN_00895d5c(aparser,iVar2);
-        uVar1 = FUN_0040c9b4(*(undefined4 *)(iVar3 + 0x14),0xffffffff);
-        iVar4 = FUN_0043a1f4(iVar4,uVar1);
+        uVar4 = FUN_0040c9b4(*(undefined4 *)(iVar3 + 0x14),0xffffffff);
+        iVar5 = FUN_0043a1f4(iVar5,uVar4);
         iVar2 = iVar2 + -1;
       } while (iVar2 != -1);
     }
   }
-  return iVar4;
+  return iVar5;
 }
 
 
@@ -650,11 +654,11 @@ int __stdcall ParserGetMaxIntNameOfKey(int aparser)
 int __stdcall ParserGetParent(int aparser)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070643c(uVar1,aparser);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0070643c(puVar1,aparser);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -674,23 +678,23 @@ int __stdcall ParserGetParent(int aparser)
 char * __stdcall ParserGetValueByIndex(int index)
 
 {
-  int iVar1;
-  char *pcVar2;
+  undefined *puVar1;
+  int iVar2;
   int in_stack_00000008;
   
-  iVar1 = GetDMScriptRoot();
-  if ((*(int *)(iVar1 + 0x74) != 0) && (-1 < in_stack_00000008)) {
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_008959b0(*(undefined4 *)(iVar1 + 0x74));
-    if (in_stack_00000008 < iVar1) {
-      iVar1 = GetDMScriptRoot();
-      iVar1 = FUN_00895d5c(*(undefined4 *)(iVar1 + 0x74),in_stack_00000008);
-      pcVar2 = (char *)_System_LStrAsg(index,*(undefined4 *)(iVar1 + 0x10));
-      return pcVar2;
+  puVar1 = GetDMScriptRoot();
+  if ((*(int *)(puVar1 + 0x74) != 0) && (-1 < in_stack_00000008)) {
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_008959b0(*(undefined4 *)(puVar1 + 0x74));
+    if (in_stack_00000008 < iVar2) {
+      puVar1 = GetDMScriptRoot();
+      iVar2 = FUN_00895d5c(*(undefined4 *)(puVar1 + 0x74),in_stack_00000008);
+      _System_LStrAsg((char **)index,*(char **)(iVar2 + 0x10));
+      return (char *)index;
     }
   }
-  pcVar2 = (char *)_System_LStrAsg(index,*(undefined4 *)PTR_DAT_008fc930);
-  return pcVar2;
+  _System_LStrAsg((char **)index,*(char **)PTR_DAT_008fc930);
+  return (char *)index;
 }
 
 
@@ -703,21 +707,20 @@ char * __stdcall ParserGetValueByIndex(int index)
 char * __stdcall ParserGetValueByIndexByHandle(int parser,int index)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
-  char *pcVar3;
   int in_stack_0000000c;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070643c(uVar1,index);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0070643c(puVar1,index);
   if (((iVar2 != 0) && (-1 < in_stack_0000000c)) &&
      (iVar2 = FUN_008959b0(index), in_stack_0000000c < iVar2)) {
     iVar2 = FUN_00895d5c(index,in_stack_0000000c);
-    pcVar3 = (char *)_System_LStrAsg(parser,*(undefined4 *)(iVar2 + 0x10));
-    return pcVar3;
+    _System_LStrAsg((char **)parser,*(char **)(iVar2 + 0x10));
+    return (char *)parser;
   }
-  pcVar3 = (char *)_System_LStrAsg(parser,*(undefined4 *)PTR_DAT_008fc930);
-  return pcVar3;
+  _System_LStrAsg((char **)parser,*(char **)PTR_DAT_008fc930);
+  return (char *)parser;
 }
 
 
@@ -730,19 +733,18 @@ char * __stdcall ParserGetValueByIndexByHandle(int parser,int index)
 char * __stdcall ParserGetValueByKey(char *akey)
 
 {
-  int iVar1;
-  char *pcVar2;
+  undefined *puVar1;
   undefined4 in_stack_00000008;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x74) == 0) {
-    pcVar2 = (char *)_System_LStrAsg(akey,*(undefined4 *)PTR_DAT_008fc930);
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x74) == 0) {
+    _System_LStrAsg((char **)akey,*(char **)PTR_DAT_008fc930);
   }
   else {
-    iVar1 = GetDMScriptRoot();
-    pcVar2 = (char *)FUN_00896bac(*(undefined4 *)(iVar1 + 0x74),in_stack_00000008,0,akey);
+    puVar1 = GetDMScriptRoot();
+    akey = (char *)FUN_00896bac(*(undefined4 *)(puVar1 + 0x74),in_stack_00000008,0,akey);
   }
-  return pcVar2;
+  return akey;
 }
 
 
@@ -755,20 +757,19 @@ char * __stdcall ParserGetValueByKey(char *akey)
 char * __stdcall ParserGetValueByKeyByHandle(int aparser,char *akey)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
-  char *pcVar3;
   undefined4 in_stack_0000000c;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070643c(uVar1,akey);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0070643c(puVar1,akey);
   if (iVar2 == 0) {
-    pcVar3 = (char *)_System_LStrAsg(aparser,*(undefined4 *)PTR_DAT_008fc930);
+    _System_LStrAsg((char **)aparser,*(char **)PTR_DAT_008fc930);
   }
   else {
-    pcVar3 = (char *)FUN_00896bac(akey,in_stack_0000000c,0,aparser);
+    aparser = FUN_00896bac(akey,in_stack_0000000c,0,aparser);
   }
-  return pcVar3;
+  return (char *)aparser;
 }
 
 
@@ -783,8 +784,9 @@ void __stdcall ParserGetWideValueByIndex(int index,int avaluearg)
 {
   undefined1 *puVar1;
   int iVar2;
-  int iVar3;
-  undefined4 uVar4;
+  undefined *puVar3;
+  int iVar4;
+  undefined4 uVar5;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_1c;
   undefined1 *puStack_18;
@@ -797,14 +799,14 @@ void __stdcall ParserGetWideValueByIndex(int index,int avaluearg)
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;
   iVar2 = FUN_004a6e54(avaluearg,0,0xff);
-  iVar3 = GetDMScriptRoot();
-  if ((*(int *)(iVar3 + 0x74) != 0) && (-1 < index)) {
-    iVar3 = GetDMScriptRoot();
-    iVar3 = FUN_008959b0(*(undefined4 *)(iVar3 + 0x74));
-    if (index < iVar3) {
-      iVar3 = GetDMScriptRoot();
-      uVar4 = FUN_00895d5c(*(undefined4 *)(iVar3 + 0x74),index);
-      FUN_008955ec(uVar4,&local_8);
+  puVar3 = GetDMScriptRoot();
+  if ((*(int *)(puVar3 + 0x74) != 0) && (-1 < index)) {
+    puVar3 = GetDMScriptRoot();
+    iVar4 = FUN_008959b0(*(undefined4 *)(puVar3 + 0x74));
+    if (index < iVar4) {
+      puVar3 = GetDMScriptRoot();
+      uVar5 = FUN_00895d5c(*(undefined4 *)(puVar3 + 0x74),index);
+      FUN_008955ec(uVar5,&local_8);
       FUN_00405b84(PTR_DAT_008fc6d8 + iVar2 * 4,local_8);
       goto LAB_006ead49;
     }
@@ -832,8 +834,9 @@ void __stdcall ParserGetWideValueByIndexByHandle(int parser,int index,int ValueA
 {
   undefined1 *puVar1;
   int iVar2;
-  undefined4 uVar3;
+  undefined *puVar3;
   int iVar4;
+  undefined4 uVar5;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_20;
   undefined1 *puStack_1c;
@@ -846,13 +849,13 @@ void __stdcall ParserGetWideValueByIndexByHandle(int parser,int index,int ValueA
   uStack_20 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_20;
   iVar2 = FUN_004a6e54(ValueArg,0,0xff);
-  uVar3 = GetDMScriptRoot();
-  iVar4 = FUN_0070643c(uVar3,parser);
+  puVar3 = GetDMScriptRoot();
+  iVar4 = FUN_0070643c(puVar3,parser);
   if ((iVar4 != 0) && (-1 < index)) {
     iVar4 = FUN_008959b0(parser);
     if (index < iVar4) {
-      uVar3 = FUN_00895d5c(parser,index);
-      FUN_008955ec(uVar3,&local_8);
+      uVar5 = FUN_00895d5c(parser,index);
+      FUN_008955ec(uVar5,&local_8);
       FUN_00405b84(PTR_DAT_008fc6d8 + iVar2 * 4,local_8);
       goto LAB_006eaf2a;
     }
@@ -879,7 +882,7 @@ void __stdcall ParserGetWideValueByKey(char *akey,int avaluearg)
 {
   undefined1 *puVar1;
   int iVar2;
-  int iVar3;
+  undefined *puVar3;
   int *in_FS_OFFSET;
   undefined4 *puStack_1c;
   int iStack_18;
@@ -893,15 +896,15 @@ void __stdcall ParserGetWideValueByKey(char *akey,int avaluearg)
   iStack_18 = *in_FS_OFFSET;
   *in_FS_OFFSET = (int)&iStack_18;
   iVar2 = FUN_004a6e54(avaluearg,0,0xff);
-  iVar3 = GetDMScriptRoot();
-  if (*(int *)(iVar3 + 0x74) == 0) {
+  puVar3 = GetDMScriptRoot();
+  if (*(int *)(puVar3 + 0x74) == 0) {
     puStack_1c = (undefined4 *)0x6eaa53;
     FUN_00405b84(PTR_DAT_008fc6d8 + iVar2 * 4,*(undefined4 *)PTR_DAT_008fbee4);
   }
   else {
     puStack_1c = &local_8;
-    iVar3 = GetDMScriptRoot();
-    FUN_00896c48(*(undefined4 *)(iVar3 + 0x74),akey,0);
+    puVar3 = GetDMScriptRoot();
+    FUN_00896c48(*(undefined4 *)(puVar3 + 0x74),akey,0);
     FUN_00405b84(PTR_DAT_008fc6d8 + iVar2 * 4,local_8);
   }
   puVar1 = puStack_14;
@@ -925,7 +928,7 @@ void __stdcall ParserGetWideValueByKeyByHandle(int aparser,char *akey,int avalue
 {
   undefined1 *puVar1;
   int iVar2;
-  undefined4 uVar3;
+  undefined *puVar3;
   int iVar4;
   int *in_FS_OFFSET;
   undefined4 *puStack_20;
@@ -940,8 +943,8 @@ void __stdcall ParserGetWideValueByKeyByHandle(int aparser,char *akey,int avalue
   iStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = (int)&iStack_1c;
   iVar2 = FUN_004a6e54(avaluearg,0,0xff);
-  uVar3 = GetDMScriptRoot();
-  iVar4 = FUN_0070643c(uVar3,aparser);
+  puVar3 = GetDMScriptRoot();
+  iVar4 = FUN_0070643c(puVar3,aparser);
   if (iVar4 == 0) {
     puStack_20 = (undefined4 *)0x6eabae;
     FUN_00405b84(PTR_DAT_008fc6d8 + iVar2 * 4,*(undefined4 *)PTR_DAT_008fbee4);

@@ -87,15 +87,15 @@ int __stdcall GetAddrFloat(float *v)
 int __stdcall GetAddrFunction(char *func)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
   if (func == (char *)0x0) {
     iVar2 = 0;
   }
   else {
-    uVar1 = GetDMScriptRoot();
-    iVar2 = FUN_0070e9fc(uVar1,func);
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_0070e9fc(puVar1,func);
     if (iVar2 == 0) {
       iVar2 = 0;
     }
@@ -116,11 +116,11 @@ int __stdcall GetAddrFunction(char *func)
 int __stdcall GetAddrGlobal(char *keyclass,char *keyvar)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070aaf0(uVar1,keyclass,keyvar);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0070aaf0(puVar1,keyclass,keyvar);
   return iVar2;
 }
 

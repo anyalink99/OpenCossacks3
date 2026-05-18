@@ -94,19 +94,20 @@
 void __stdcall AIRegionDoClearObjects(char *name)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
   GetDMScriptRoot();
-  iVar1 = GetAIRegionManager();
-  if (iVar1 == 0) {
-    iVar1 = 0;
+  puVar1 = GetAIRegionManager();
+  if (puVar1 == (undefined *)0x0) {
+    iVar2 = 0;
   }
   else {
     GetDMScriptRoot();
-    iVar1 = GetAIRegionManager();
-    iVar1 = FUN_00768e04(*(undefined4 *)(iVar1 + 0x34),name);
+    puVar1 = GetAIRegionManager();
+    iVar2 = FUN_00768e04(*(undefined4 *)(puVar1 + 0x34),name);
   }
-  if (iVar1 != 0) {
+  if (iVar2 != 0) {
     FUN_00767fdc();
   }
   return;
@@ -122,12 +123,12 @@ void __stdcall AIRegionDoClearObjects(char *name)
 void __stdcall AIRegionDoClearObjectsByHandle(int reghnd)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateAIRegionHandle(uVar1,reghnd);
-  if (iVar2 != 0) {
+  root = GetDMScriptRoot();
+  iVar1 = ValidateAIRegionHandle(root,reghnd);
+  if (iVar1 != 0) {
     FUN_00767fdc();
   }
   return;
@@ -143,26 +144,27 @@ void __stdcall AIRegionDoClearObjectsByHandle(int reghnd)
 int __stdcall AIRegionDoScanObjects(char *name)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
   GetDMScriptRoot();
-  iVar1 = GetAIRegionManager();
-  if (iVar1 == 0) {
-    iVar1 = 0;
+  puVar1 = GetAIRegionManager();
+  if (puVar1 == (undefined *)0x0) {
+    iVar2 = 0;
   }
   else {
     GetDMScriptRoot();
-    iVar1 = GetAIRegionManager();
-    iVar1 = FUN_00768e04(*(undefined4 *)(iVar1 + 0x34),name);
+    puVar1 = GetAIRegionManager();
+    iVar2 = FUN_00768e04(*(undefined4 *)(puVar1 + 0x34),name);
   }
-  if (iVar1 == 0) {
-    iVar1 = 0;
+  if (iVar2 == 0) {
+    iVar2 = 0;
   }
   else {
-    FUN_00768824(iVar1,1,0);
-    iVar1 = FUN_00767ff0(iVar1);
+    FUN_00768824(iVar2,1,0);
+    iVar2 = FUN_00767ff0(iVar2);
   }
-  return iVar1;
+  return iVar2;
 }
 
 
@@ -175,19 +177,19 @@ int __stdcall AIRegionDoScanObjects(char *name)
 int __stdcall AIRegionDoScanObjectsByHandle(int reghnd)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateAIRegionHandle(uVar1,reghnd);
-  if (iVar2 == 0) {
-    iVar2 = 0;
+  root = GetDMScriptRoot();
+  iVar1 = ValidateAIRegionHandle(root,reghnd);
+  if (iVar1 == 0) {
+    iVar1 = 0;
   }
   else {
-    FUN_00768824(iVar2,1,0);
-    iVar2 = FUN_00767ff0(iVar2);
+    FUN_00768824(iVar1,1,0);
+    iVar1 = FUN_00767ff0(iVar1);
   }
-  return iVar2;
+  return iVar1;
 }
 
 
@@ -201,19 +203,19 @@ int __stdcall AIRegionDoScanObjectsByHandle(int reghnd)
 int __stdcall AIRegionDoScanObjectsExtByHandle(int reghnd,bool clear,bool notify)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateAIRegionHandle(uVar1,reghnd);
-  if (iVar2 == 0) {
-    iVar2 = 0;
+  root = GetDMScriptRoot();
+  iVar1 = ValidateAIRegionHandle(root,reghnd);
+  if (iVar1 == 0) {
+    iVar1 = 0;
   }
   else {
-    FUN_00768824(iVar2,clear,notify);
-    iVar2 = FUN_00767ff0(iVar2);
+    FUN_00768824(iVar1,clear,notify);
+    iVar1 = FUN_00767ff0(iVar1);
   }
-  return iVar2;
+  return iVar1;
 }
 
 
@@ -227,22 +229,22 @@ int __stdcall AIRegionDoScanObjectsExtByHandle(int reghnd,bool clear,bool notify
 void __stdcall AIRegionDoUpdateObject(int reghnd,int gohnd,bool notify)
 
 {
-  undefined4 uVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
+  int iVar2;
   int iVar3;
   undefined3 in_stack_0000000d;
   
-  uVar1 = GetDMScriptRoot();
-  uVar1 = ValidateGameObjectHandle(uVar1,gohnd);
-  uVar2 = GetDMScriptRoot();
-  iVar3 = ValidateAIRegionHandle(uVar2,reghnd);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = ValidateGameObjectHandle(puVar1,gohnd);
+  puVar1 = GetDMScriptRoot();
+  iVar3 = ValidateAIRegionHandle(puVar1,reghnd);
   if (iVar3 == 0) {
     GetDMScriptRoot();
-    uVar2 = GetAIRegionManager();
-    FUN_007693ac(uVar2,uVar1,_notify);
+    puVar1 = GetAIRegionManager();
+    FUN_007693ac(puVar1,iVar2,_notify);
   }
   else {
-    FUN_0076857c(iVar3,uVar1,_notify);
+    FUN_0076857c(iVar3,iVar2,_notify);
   }
   return;
 }
@@ -257,11 +259,11 @@ void __stdcall AIRegionDoUpdateObject(int reghnd,int gohnd,bool notify)
 void __stdcall AIRegionFromParserStruct(int parser)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   
   GetDMScriptRoot();
-  uVar1 = GetAIRegionManager();
-  FUN_00769228(uVar1,parser);
+  puVar1 = GetAIRegionManager();
+  FUN_00769228(puVar1,parser);
   return;
 }
 
@@ -275,11 +277,11 @@ void __stdcall AIRegionFromParserStruct(int parser)
 void __stdcall AIRegionLoadFromTextFile(char *filename)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   
   GetDMScriptRoot();
-  uVar1 = GetAIRegionManager();
-  FUN_007691d0(uVar1,filename);
+  puVar1 = GetAIRegionManager();
+  FUN_007691d0(puVar1,filename);
   return;
 }
 
@@ -293,11 +295,11 @@ void __stdcall AIRegionLoadFromTextFile(char *filename)
 void __stdcall AIRegionSaveToTextFile(char *filename)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   
   GetDMScriptRoot();
-  uVar1 = GetAIRegionManager();
-  FUN_00769188(uVar1,filename);
+  puVar1 = GetAIRegionManager();
+  FUN_00769188(puVar1,filename);
   return;
 }
 
@@ -311,11 +313,11 @@ void __stdcall AIRegionSaveToTextFile(char *filename)
 void __stdcall AIRegionToParserStruct(int parser)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   
   GetDMScriptRoot();
-  uVar1 = GetAIRegionManager();
-  FUN_00769284(uVar1,parser);
+  puVar1 = GetAIRegionManager();
+  FUN_00769284(puVar1,parser);
   return;
 }
 
@@ -329,13 +331,14 @@ void __stdcall AIRegionToParserStruct(int parser)
 int __stdcall CreateAIRegion(char *name)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
   GetDMScriptRoot();
-  iVar1 = GetAIRegionManager();
-  iVar1 = FUN_00768dec(*(undefined4 *)(iVar1 + 0x34));
-  _System_LStrAsg(iVar1 + 0xc,name);
-  return iVar1;
+  puVar1 = GetAIRegionManager();
+  iVar2 = FUN_00768dec(*(undefined4 *)(puVar1 + 0x34));
+  _System_LStrAsg((char **)(iVar2 + 0xc),name);
+  return iVar2;
 }
 
 
@@ -348,16 +351,17 @@ int __stdcall CreateAIRegion(char *name)
 void __stdcall DeleteAIRegionByHandle(int reghnd)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
+  undefined4 uVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateAIRegionHandle(uVar1,reghnd);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = ValidateAIRegionHandle(puVar1,reghnd);
   if (iVar2 != 0) {
-    uVar1 = FUN_00425a7c(iVar2);
+    uVar3 = FUN_00425a7c(iVar2);
     GetDMScriptRoot();
-    iVar2 = GetAIRegionManager();
-    FUN_004260dc(*(undefined4 *)(iVar2 + 0x34),uVar1);
+    puVar1 = GetAIRegionManager();
+    FUN_004260dc(*(undefined4 *)(puVar1 + 0x34),uVar3);
   }
   return;
 }
@@ -372,11 +376,11 @@ void __stdcall DeleteAIRegionByHandle(int reghnd)
 void __stdcall DeleteAIRegionByIndex(int airegind)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
   GetDMScriptRoot();
-  iVar1 = GetAIRegionManager();
-  FUN_004260dc(*(undefined4 *)(iVar1 + 0x34),airegind);
+  puVar1 = GetAIRegionManager();
+  FUN_004260dc(*(undefined4 *)(puVar1 + 0x34),airegind);
   return;
 }
 
@@ -390,25 +394,26 @@ void __stdcall DeleteAIRegionByIndex(int airegind)
 int __stdcall GetAIRegionCountOfGameObjects(char *name)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
   GetDMScriptRoot();
-  iVar1 = GetAIRegionManager();
-  if (iVar1 == 0) {
-    iVar1 = 0;
+  puVar1 = GetAIRegionManager();
+  if (puVar1 == (undefined *)0x0) {
+    iVar2 = 0;
   }
   else {
     GetDMScriptRoot();
-    iVar1 = GetAIRegionManager();
-    iVar1 = FUN_00768e04(*(undefined4 *)(iVar1 + 0x34),name);
+    puVar1 = GetAIRegionManager();
+    iVar2 = FUN_00768e04(*(undefined4 *)(puVar1 + 0x34),name);
   }
-  if (iVar1 == 0) {
-    iVar1 = 0;
+  if (iVar2 == 0) {
+    iVar2 = 0;
   }
   else {
-    iVar1 = FUN_00767ff0();
+    iVar2 = FUN_00767ff0();
   }
-  return iVar1;
+  return iVar2;
 }
 
 
@@ -421,18 +426,18 @@ int __stdcall GetAIRegionCountOfGameObjects(char *name)
 int __stdcall GetAIRegionCountOfGameObjectsByHandle(int reghnd)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateAIRegionHandle(uVar1,reghnd);
-  if (iVar2 == 0) {
-    iVar2 = 0;
+  root = GetDMScriptRoot();
+  iVar1 = ValidateAIRegionHandle(root,reghnd);
+  if (iVar1 == 0) {
+    iVar1 = 0;
   }
   else {
-    iVar2 = FUN_00767ff0();
+    iVar1 = FUN_00767ff0();
   }
-  return iVar2;
+  return iVar1;
 }
 
 
@@ -445,25 +450,26 @@ int __stdcall GetAIRegionCountOfGameObjectsByHandle(int reghnd)
 int __stdcall GetAIRegionCountOfGroups(char *name)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
   GetDMScriptRoot();
-  iVar1 = GetAIRegionManager();
-  if (iVar1 == 0) {
-    iVar1 = 0;
+  puVar1 = GetAIRegionManager();
+  if (puVar1 == (undefined *)0x0) {
+    iVar2 = 0;
   }
   else {
     GetDMScriptRoot();
-    iVar1 = GetAIRegionManager();
-    iVar1 = FUN_00768e04(*(undefined4 *)(iVar1 + 0x34),name);
+    puVar1 = GetAIRegionManager();
+    iVar2 = FUN_00768e04(*(undefined4 *)(puVar1 + 0x34),name);
   }
-  if (iVar1 == 0) {
-    iVar1 = 0;
+  if (iVar2 == 0) {
+    iVar2 = 0;
   }
   else {
-    iVar1 = FUN_007680cc();
+    iVar2 = FUN_007680cc();
   }
-  return iVar1;
+  return iVar2;
 }
 
 
@@ -476,18 +482,18 @@ int __stdcall GetAIRegionCountOfGroups(char *name)
 int __stdcall GetAIRegionCountOfGroupsByHandle(int reghnd)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateAIRegionHandle(uVar1,reghnd);
-  if (iVar2 == 0) {
-    iVar2 = 0;
+  root = GetDMScriptRoot();
+  iVar1 = ValidateAIRegionHandle(root,reghnd);
+  if (iVar1 == 0) {
+    iVar1 = 0;
   }
   else {
-    iVar2 = FUN_007680cc();
+    iVar1 = FUN_007680cc();
   }
-  return iVar2;
+  return iVar1;
 }
 
 
@@ -500,33 +506,34 @@ int __stdcall GetAIRegionCountOfGroupsByHandle(int reghnd)
 char * __stdcall GetAIRegionCustomNameByIndex(char *name,int index)
 
 {
-  int iVar1;
-  char *pcVar2;
+  undefined *puVar1;
+  int iVar2;
+  char *pcVar3;
   undefined4 in_stack_0000000c;
   
   GetDMScriptRoot();
-  iVar1 = GetAIRegionManager();
-  if (iVar1 == 0) {
-    iVar1 = 0;
+  puVar1 = GetAIRegionManager();
+  if (puVar1 == (undefined *)0x0) {
+    iVar2 = 0;
   }
   else {
     GetDMScriptRoot();
-    iVar1 = GetAIRegionManager();
-    iVar1 = FUN_00768e04(*(undefined4 *)(iVar1 + 0x34),index);
+    puVar1 = GetAIRegionManager();
+    iVar2 = FUN_00768e04(*(undefined4 *)(puVar1 + 0x34),index);
   }
-  if (iVar1 == 0) {
-    iVar1 = 0;
-  }
-  else {
-    iVar1 = FUN_00766ce0(iVar1,in_stack_0000000c);
-  }
-  if (iVar1 == 0) {
-    pcVar2 = (char *)_System_LStrClr(name);
+  if (iVar2 == 0) {
+    iVar2 = 0;
   }
   else {
-    pcVar2 = (char *)FUN_007c7d48(iVar1,name);
+    iVar2 = FUN_00766ce0(iVar2,in_stack_0000000c);
   }
-  return pcVar2;
+  if (iVar2 == 0) {
+    pcVar3 = _System_LStrClr((char **)name);
+  }
+  else {
+    pcVar3 = (char *)FUN_007c7d48(iVar2,name);
+  }
+  return pcVar3;
 }
 
 
@@ -540,23 +547,24 @@ bool __stdcall GetAIRegionEnabled(char *name)
 
 {
   undefined1 uVar1;
-  int iVar2;
+  undefined *puVar2;
+  int iVar3;
   
   GetDMScriptRoot();
-  iVar2 = GetAIRegionManager();
-  if (iVar2 == 0) {
-    iVar2 = 0;
+  puVar2 = GetAIRegionManager();
+  if (puVar2 == (undefined *)0x0) {
+    iVar3 = 0;
   }
   else {
     GetDMScriptRoot();
-    iVar2 = GetAIRegionManager();
-    iVar2 = FUN_00768e04(*(undefined4 *)(iVar2 + 0x34),name);
+    puVar2 = GetAIRegionManager();
+    iVar3 = FUN_00768e04(*(undefined4 *)(puVar2 + 0x34),name);
   }
-  if (iVar2 == 0) {
+  if (iVar3 == 0) {
     uVar1 = 0;
   }
   else {
-    uVar1 = *(undefined1 *)(iVar2 + 0x10);
+    uVar1 = *(undefined1 *)(iVar3 + 0x10);
   }
   return (bool)uVar1;
 }
@@ -572,16 +580,16 @@ bool __stdcall GetAIRegionEnabledByHandle(int reghnd)
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
-  int iVar3;
+  undefined *root;
+  int iVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = ValidateAIRegionHandle(uVar2,reghnd);
-  if (iVar3 == 0) {
+  root = GetDMScriptRoot();
+  iVar2 = ValidateAIRegionHandle(root,reghnd);
+  if (iVar2 == 0) {
     uVar1 = 0;
   }
   else {
-    uVar1 = *(undefined1 *)(iVar3 + 0x10);
+    uVar1 = *(undefined1 *)(iVar2 + 0x10);
   }
   return (bool)uVar1;
 }
@@ -597,16 +605,16 @@ bool __stdcall GetAIRegionExecuteAsFuncByHandle(int reghnd)
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
-  int iVar3;
+  undefined *root;
+  int iVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = ValidateAIRegionHandle(uVar2,reghnd);
-  if (iVar3 == 0) {
+  root = GetDMScriptRoot();
+  iVar2 = ValidateAIRegionHandle(root,reghnd);
+  if (iVar2 == 0) {
     uVar1 = 0;
   }
   else {
-    uVar1 = *(undefined1 *)(iVar3 + 0x6c);
+    uVar1 = *(undefined1 *)(iVar2 + 0x6c);
   }
   return (bool)uVar1;
 }
@@ -622,49 +630,19 @@ bool __stdcall GetAIRegionExecuteAsFuncByHandle(int reghnd)
 void __stdcall GetAIRegionExtends(char *name,float *minx,float miny,float maxx,float maxy)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
   GetDMScriptRoot();
-  iVar1 = GetAIRegionManager();
-  if (iVar1 == 0) {
-    iVar1 = 0;
+  puVar1 = GetAIRegionManager();
+  if (puVar1 == (undefined *)0x0) {
+    iVar2 = 0;
   }
   else {
     GetDMScriptRoot();
-    iVar1 = GetAIRegionManager();
-    iVar1 = FUN_00768e04(*(undefined4 *)(iVar1 + 0x34),name);
+    puVar1 = GetAIRegionManager();
+    iVar2 = FUN_00768e04(*(undefined4 *)(puVar1 + 0x34),name);
   }
-  if (iVar1 == 0) {
-    *minx = 0.0;
-    *(undefined4 *)miny = 0;
-    *(undefined4 *)maxx = 0;
-    *(undefined4 *)maxy = 0;
-  }
-  else {
-    *minx = *(float *)(iVar1 + 0x14);
-    *(undefined4 *)miny = *(undefined4 *)(iVar1 + 0x18);
-    *(undefined4 *)maxx = *(undefined4 *)(iVar1 + 0x1c);
-    *(undefined4 *)maxy = *(undefined4 *)(iVar1 + 0x20);
-  }
-  return;
-}
-
-
-// --- GetAIRegionExtendsByHandle  @006af2b0  body=83  c=0/2 ---
-//   callees: GetDMScriptRoot, ValidateAIRegionHandle
-
-
-/* DWS-native: procedure GetAIRegionExtendsByHandle(const reghnd: Integer; var minx, miny, maxx,
-   maxy: Float) */
-
-void __stdcall GetAIRegionExtendsByHandle(int reghnd,float *minx,float miny,float maxx,float maxy)
-
-{
-  undefined4 uVar1;
-  int iVar2;
-  
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateAIRegionHandle(uVar1,reghnd);
   if (iVar2 == 0) {
     *minx = 0.0;
     *(undefined4 *)miny = 0;
@@ -681,6 +659,37 @@ void __stdcall GetAIRegionExtendsByHandle(int reghnd,float *minx,float miny,floa
 }
 
 
+// --- GetAIRegionExtendsByHandle  @006af2b0  body=83  c=0/2 ---
+//   callees: GetDMScriptRoot, ValidateAIRegionHandle
+
+
+/* DWS-native: procedure GetAIRegionExtendsByHandle(const reghnd: Integer; var minx, miny, maxx,
+   maxy: Float) */
+
+void __stdcall GetAIRegionExtendsByHandle(int reghnd,float *minx,float miny,float maxx,float maxy)
+
+{
+  undefined *root;
+  int iVar1;
+  
+  root = GetDMScriptRoot();
+  iVar1 = ValidateAIRegionHandle(root,reghnd);
+  if (iVar1 == 0) {
+    *minx = 0.0;
+    *(undefined4 *)miny = 0;
+    *(undefined4 *)maxx = 0;
+    *(undefined4 *)maxy = 0;
+  }
+  else {
+    *minx = *(float *)(iVar1 + 0x14);
+    *(undefined4 *)miny = *(undefined4 *)(iVar1 + 0x18);
+    *(undefined4 *)maxx = *(undefined4 *)(iVar1 + 0x1c);
+    *(undefined4 *)maxy = *(undefined4 *)(iVar1 + 0x20);
+  }
+  return;
+}
+
+
 // --- GetAIRegionGOHandleByGOIndexByHandle  @006af120  body=42  c=0/3 ---
 //   callees: FUN_00766ce0, GetDMScriptRoot, ValidateAIRegionHandle
 
@@ -691,18 +700,18 @@ void __stdcall GetAIRegionExtendsByHandle(int reghnd,float *minx,float miny,floa
 int __stdcall GetAIRegionGOHandleByGOIndexByHandle(int reghnd,int index)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateAIRegionHandle(uVar1,reghnd);
-  if (iVar2 == 0) {
-    iVar2 = 0;
+  root = GetDMScriptRoot();
+  iVar1 = ValidateAIRegionHandle(root,reghnd);
+  if (iVar1 == 0) {
+    iVar1 = 0;
   }
   else {
-    iVar2 = FUN_00766ce0(iVar2,index);
+    iVar1 = FUN_00766ce0(iVar1,index);
   }
-  return iVar2;
+  return iVar1;
 }
 
 
@@ -716,49 +725,19 @@ int __stdcall GetAIRegionGOHandleByGOIndexByHandle(int reghnd,int index)
 int __stdcall GetAIRegionGRHandleByGroupIndex(char *name,int groupindex)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
   GetDMScriptRoot();
-  iVar1 = GetAIRegionManager();
-  if (iVar1 == 0) {
-    iVar1 = 0;
+  puVar1 = GetAIRegionManager();
+  if (puVar1 == (undefined *)0x0) {
+    iVar2 = 0;
   }
   else {
     GetDMScriptRoot();
-    iVar1 = GetAIRegionManager();
-    iVar1 = FUN_00768e04(*(undefined4 *)(iVar1 + 0x34),name);
+    puVar1 = GetAIRegionManager();
+    iVar2 = FUN_00768e04(*(undefined4 *)(puVar1 + 0x34),name);
   }
-  if (iVar1 == 0) {
-    iVar1 = 0;
-  }
-  else {
-    iVar1 = FUN_00766cfc(iVar1,groupindex);
-  }
-  if (iVar1 == 0) {
-    iVar1 = 0;
-  }
-  else {
-    iVar1 = FUN_007b03c0();
-  }
-  return iVar1;
-}
-
-
-// --- GetAIRegionGRHandleByGroupIndexByHandle  @006af0c8  body=49  c=0/4 ---
-//   callees: FUN_00766cfc, FUN_007b03c0, GetDMScriptRoot, ValidateAIRegionHandle
-
-
-/* DWS-native: function GetAIRegionGRHandleByGroupIndexByHandle(const reghnd: Integer; groupindex:
-   Integer): Integer */
-
-int __stdcall GetAIRegionGRHandleByGroupIndexByHandle(int reghnd,int groupindex)
-
-{
-  undefined4 uVar1;
-  int iVar2;
-  
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateAIRegionHandle(uVar1,reghnd);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -775,6 +754,37 @@ int __stdcall GetAIRegionGRHandleByGroupIndexByHandle(int reghnd,int groupindex)
 }
 
 
+// --- GetAIRegionGRHandleByGroupIndexByHandle  @006af0c8  body=49  c=0/4 ---
+//   callees: FUN_00766cfc, FUN_007b03c0, GetDMScriptRoot, ValidateAIRegionHandle
+
+
+/* DWS-native: function GetAIRegionGRHandleByGroupIndexByHandle(const reghnd: Integer; groupindex:
+   Integer): Integer */
+
+int __stdcall GetAIRegionGRHandleByGroupIndexByHandle(int reghnd,int groupindex)
+
+{
+  undefined *root;
+  int iVar1;
+  
+  root = GetDMScriptRoot();
+  iVar1 = ValidateAIRegionHandle(root,reghnd);
+  if (iVar1 == 0) {
+    iVar1 = 0;
+  }
+  else {
+    iVar1 = FUN_00766cfc(iVar1,groupindex);
+  }
+  if (iVar1 == 0) {
+    iVar1 = 0;
+  }
+  else {
+    iVar1 = FUN_007b03c0();
+  }
+  return iVar1;
+}
+
+
 // --- GetAIRegionGroupExists  @006aa224  body=62  c=0/4 ---
 //   callees: FUN_00768c08, FUN_00768e04, GetAIRegionManager, GetDMScriptRoot
 
@@ -786,23 +796,24 @@ bool __stdcall GetAIRegionGroupExists(char *name,char *playername)
 
 {
   undefined1 uVar1;
-  int iVar2;
+  undefined *puVar2;
+  int iVar3;
   
   GetDMScriptRoot();
-  iVar2 = GetAIRegionManager();
-  if (iVar2 == 0) {
-    iVar2 = 0;
+  puVar2 = GetAIRegionManager();
+  if (puVar2 == (undefined *)0x0) {
+    iVar3 = 0;
   }
   else {
     GetDMScriptRoot();
-    iVar2 = GetAIRegionManager();
-    iVar2 = FUN_00768e04(*(undefined4 *)(iVar2 + 0x34),name);
+    puVar2 = GetAIRegionManager();
+    iVar3 = FUN_00768e04(*(undefined4 *)(puVar2 + 0x34),name);
   }
-  if (iVar2 == 0) {
+  if (iVar3 == 0) {
     uVar1 = 0;
   }
   else {
-    uVar1 = FUN_00768c08(iVar2,playername);
+    uVar1 = FUN_00768c08(iVar3,playername);
   }
   return (bool)uVar1;
 }
@@ -819,23 +830,24 @@ bool __stdcall GetAIRegionGroupExists2(char *name,char *playername,char *groupna
 
 {
   undefined1 uVar1;
-  int iVar2;
+  undefined *puVar2;
+  int iVar3;
   
   GetDMScriptRoot();
-  iVar2 = GetAIRegionManager();
-  if (iVar2 == 0) {
-    iVar2 = 0;
+  puVar2 = GetAIRegionManager();
+  if (puVar2 == (undefined *)0x0) {
+    iVar3 = 0;
   }
   else {
     GetDMScriptRoot();
-    iVar2 = GetAIRegionManager();
-    iVar2 = FUN_00768e04(*(undefined4 *)(iVar2 + 0x34),name);
+    puVar2 = GetAIRegionManager();
+    iVar3 = FUN_00768e04(*(undefined4 *)(puVar2 + 0x34),name);
   }
-  if (iVar2 == 0) {
+  if (iVar3 == 0) {
     uVar1 = 0;
   }
   else {
-    uVar1 = FUN_00768c20(iVar2,playername,groupname);
+    uVar1 = FUN_00768c20(iVar3,playername,groupname);
   }
   return (bool)uVar1;
 }
@@ -851,25 +863,26 @@ bool __stdcall GetAIRegionGroupExists2(char *name,char *playername,char *groupna
 int __stdcall GetAIRegionGroupIndex(char *name,char *playername,char *groupname)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
   GetDMScriptRoot();
-  iVar1 = GetAIRegionManager();
-  if (iVar1 == 0) {
-    iVar1 = 0;
+  puVar1 = GetAIRegionManager();
+  if (puVar1 == (undefined *)0x0) {
+    iVar2 = 0;
   }
   else {
     GetDMScriptRoot();
-    iVar1 = GetAIRegionManager();
-    iVar1 = FUN_00768e04(*(undefined4 *)(iVar1 + 0x34),name);
+    puVar1 = GetAIRegionManager();
+    iVar2 = FUN_00768e04(*(undefined4 *)(puVar1 + 0x34),name);
   }
-  if (iVar1 == 0) {
-    iVar1 = -1;
+  if (iVar2 == 0) {
+    iVar2 = -1;
   }
   else {
-    iVar1 = FUN_00768c6c(iVar1,playername,groupname);
+    iVar2 = FUN_00768c6c(iVar2,playername,groupname);
   }
-  return iVar1;
+  return iVar2;
 }
 
 
@@ -883,33 +896,33 @@ int __stdcall GetAIRegionGroupIndex(char *name,char *playername,char *groupname)
 char * __stdcall GetAIRegionGroupNameByGroupIndex(char *name,int groupindex)
 
 {
-  int iVar1;
-  char *pcVar2;
+  undefined *puVar1;
+  int iVar2;
   undefined4 in_stack_0000000c;
   
   GetDMScriptRoot();
-  iVar1 = GetAIRegionManager();
-  if (iVar1 == 0) {
-    iVar1 = 0;
+  puVar1 = GetAIRegionManager();
+  if (puVar1 == (undefined *)0x0) {
+    iVar2 = 0;
   }
   else {
     GetDMScriptRoot();
-    iVar1 = GetAIRegionManager();
-    iVar1 = FUN_00768e04(*(undefined4 *)(iVar1 + 0x34),groupindex);
+    puVar1 = GetAIRegionManager();
+    iVar2 = FUN_00768e04(*(undefined4 *)(puVar1 + 0x34),groupindex);
   }
-  if (iVar1 == 0) {
-    iVar1 = 0;
-  }
-  else {
-    iVar1 = FUN_00766cfc(iVar1,in_stack_0000000c);
-  }
-  if (iVar1 == 0) {
-    pcVar2 = (char *)_System_LStrClr(name);
+  if (iVar2 == 0) {
+    iVar2 = 0;
   }
   else {
-    pcVar2 = (char *)_System_LStrAsg(name,*(undefined4 *)(iVar1 + 0xc));
+    iVar2 = FUN_00766cfc(iVar2,in_stack_0000000c);
   }
-  return pcVar2;
+  if (iVar2 == 0) {
+    name = _System_LStrClr((char **)name);
+  }
+  else {
+    _System_LStrAsg((char **)name,*(char **)(iVar2 + 0xc));
+  }
+  return name;
 }
 
 
@@ -922,12 +935,13 @@ char * __stdcall GetAIRegionGroupNameByGroupIndex(char *name,int groupindex)
 int __stdcall GetAIRegionHandleByIndex(int index)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
   GetDMScriptRoot();
-  iVar1 = GetAIRegionManager();
-  iVar1 = FUN_00768d30(*(undefined4 *)(iVar1 + 0x34),index);
-  return iVar1;
+  puVar1 = GetAIRegionManager();
+  iVar2 = FUN_00768d30(*(undefined4 *)(puVar1 + 0x34),index);
+  return iVar2;
 }
 
 
@@ -940,12 +954,13 @@ int __stdcall GetAIRegionHandleByIndex(int index)
 int __stdcall GetAIRegionHandleByName(char *name)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
   GetDMScriptRoot();
-  iVar1 = GetAIRegionManager();
-  iVar1 = FUN_00768e04(*(undefined4 *)(iVar1 + 0x34),name);
-  return iVar1;
+  puVar1 = GetAIRegionManager();
+  iVar2 = FUN_00768e04(*(undefined4 *)(puVar1 + 0x34),name);
+  return iVar2;
 }
 
 
@@ -958,18 +973,18 @@ int __stdcall GetAIRegionHandleByName(char *name)
 int __stdcall GetAIRegionIndexByHandle(int reghnd)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateAIRegionHandle(uVar1,reghnd);
-  if (iVar2 == 0) {
-    iVar2 = -1;
+  root = GetDMScriptRoot();
+  iVar1 = ValidateAIRegionHandle(root,reghnd);
+  if (iVar1 == 0) {
+    iVar1 = -1;
   }
   else {
-    iVar2 = FUN_00425a7c();
+    iVar1 = FUN_00425a7c();
   }
-  return iVar2;
+  return iVar1;
 }
 
 
@@ -982,18 +997,18 @@ int __stdcall GetAIRegionIndexByHandle(int reghnd)
 int __stdcall GetAIRegionIntervalByHandle(int reghnd)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateAIRegionHandle(uVar1,reghnd);
-  if (iVar2 == 0) {
-    iVar2 = 0;
+  root = GetDMScriptRoot();
+  iVar1 = ValidateAIRegionHandle(root,reghnd);
+  if (iVar1 == 0) {
+    iVar1 = 0;
   }
   else {
-    iVar2 = *(int *)(iVar2 + 0x48);
+    iVar1 = *(int *)(iVar1 + 0x48);
   }
-  return iVar2;
+  return iVar1;
 }
 
 
@@ -1006,14 +1021,14 @@ int __stdcall GetAIRegionIntervalByHandle(int reghnd)
 bool __stdcall GetAIRegionManagerEnabled(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
   GetDMScriptRoot();
-  iVar1 = GetAIRegionManager();
-  if (iVar1 != 0) {
+  puVar1 = GetAIRegionManager();
+  if (puVar1 != (undefined *)0x0) {
     GetDMScriptRoot();
-    iVar1 = GetAIRegionManager();
-    return (bool)*(undefined1 *)(iVar1 + 0x30);
+    puVar1 = GetAIRegionManager();
+    return (bool)puVar1[0x30];
   }
   return false;
 }
@@ -1028,20 +1043,19 @@ bool __stdcall GetAIRegionManagerEnabled(void)
 char * __stdcall GetAIRegionNameByHandle(int reghnd)
 
 {
-  undefined4 uVar1;
-  int iVar2;
-  char *pcVar3;
-  undefined4 in_stack_00000008;
+  undefined *root;
+  int iVar1;
+  int in_stack_00000008;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateAIRegionHandle(uVar1,in_stack_00000008);
-  if (iVar2 == 0) {
-    pcVar3 = (char *)_System_LStrClr(reghnd);
+  root = GetDMScriptRoot();
+  iVar1 = ValidateAIRegionHandle(root,in_stack_00000008);
+  if (iVar1 == 0) {
+    reghnd = (int)_System_LStrClr((char **)reghnd);
   }
   else {
-    pcVar3 = (char *)_System_LStrAsg(reghnd,*(undefined4 *)(iVar2 + 0xc));
+    _System_LStrAsg((char **)reghnd,*(char **)(iVar1 + 0xc));
   }
-  return pcVar3;
+  return (char *)reghnd;
 }
 
 
@@ -1054,27 +1068,27 @@ char * __stdcall GetAIRegionNameByHandle(int reghnd)
 char * __stdcall GetAIRegionNameByIndex(int index)
 
 {
-  int iVar1;
-  char *pcVar2;
+  undefined *puVar1;
+  int iVar2;
   undefined4 in_stack_00000008;
   
   GetDMScriptRoot();
-  iVar1 = GetAIRegionManager();
-  if (iVar1 == 0) {
-    iVar1 = 0;
+  puVar1 = GetAIRegionManager();
+  if (puVar1 == (undefined *)0x0) {
+    iVar2 = 0;
   }
   else {
     GetDMScriptRoot();
-    iVar1 = GetAIRegionManager();
-    iVar1 = FUN_00768d30(*(undefined4 *)(iVar1 + 0x34),in_stack_00000008);
+    puVar1 = GetAIRegionManager();
+    iVar2 = FUN_00768d30(*(undefined4 *)(puVar1 + 0x34),in_stack_00000008);
   }
-  if (iVar1 == 0) {
-    pcVar2 = (char *)_System_LStrClr(index);
+  if (iVar2 == 0) {
+    index = (int)_System_LStrClr((char **)index);
   }
   else {
-    pcVar2 = (char *)_System_LStrAsg(index,*(undefined4 *)(iVar1 + 0xc));
+    _System_LStrAsg((char **)index,*(char **)(iVar2 + 0xc));
   }
-  return pcVar2;
+  return (char *)index;
 }
 
 
@@ -1087,27 +1101,27 @@ char * __stdcall GetAIRegionNameByIndex(int index)
 char * __stdcall GetAIRegionNotifyStateName(char *name)
 
 {
-  int iVar1;
-  char *pcVar2;
+  undefined *puVar1;
+  int iVar2;
   undefined4 in_stack_00000008;
   
   GetDMScriptRoot();
-  iVar1 = GetAIRegionManager();
-  if (iVar1 == 0) {
-    iVar1 = 0;
+  puVar1 = GetAIRegionManager();
+  if (puVar1 == (undefined *)0x0) {
+    iVar2 = 0;
   }
   else {
     GetDMScriptRoot();
-    iVar1 = GetAIRegionManager();
-    iVar1 = FUN_00768e04(*(undefined4 *)(iVar1 + 0x34),in_stack_00000008);
+    puVar1 = GetAIRegionManager();
+    iVar2 = FUN_00768e04(*(undefined4 *)(puVar1 + 0x34),in_stack_00000008);
   }
-  if (iVar1 == 0) {
-    pcVar2 = (char *)_System_LStrClr(name);
+  if (iVar2 == 0) {
+    name = _System_LStrClr((char **)name);
   }
   else {
-    pcVar2 = (char *)_System_LStrAsg(name,*(undefined4 *)(iVar1 + 0x60));
+    _System_LStrAsg((char **)name,*(char **)(iVar2 + 0x60));
   }
-  return pcVar2;
+  return name;
 }
 
 
@@ -1120,20 +1134,19 @@ char * __stdcall GetAIRegionNotifyStateName(char *name)
 char * __stdcall GetAIRegionNotifyStateNameByHandle(int reghnd)
 
 {
-  undefined4 uVar1;
-  int iVar2;
-  char *pcVar3;
-  undefined4 in_stack_00000008;
+  undefined *root;
+  int iVar1;
+  int in_stack_00000008;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateAIRegionHandle(uVar1,in_stack_00000008);
-  if (iVar2 == 0) {
-    pcVar3 = (char *)_System_LStrClr(reghnd);
+  root = GetDMScriptRoot();
+  iVar1 = ValidateAIRegionHandle(root,in_stack_00000008);
+  if (iVar1 == 0) {
+    reghnd = (int)_System_LStrClr((char **)reghnd);
   }
   else {
-    pcVar3 = (char *)_System_LStrAsg(reghnd,*(undefined4 *)(iVar2 + 0x60));
+    _System_LStrAsg((char **)reghnd,*(char **)(iVar1 + 0x60));
   }
-  return pcVar3;
+  return (char *)reghnd;
 }
 
 
@@ -1148,23 +1161,24 @@ bool __stdcall GetAIRegionObjectExists(char *name,char *playername)
 
 {
   undefined1 uVar1;
-  int iVar2;
+  undefined *puVar2;
+  int iVar3;
   
   GetDMScriptRoot();
-  iVar2 = GetAIRegionManager();
-  if (iVar2 == 0) {
-    iVar2 = 0;
+  puVar2 = GetAIRegionManager();
+  if (puVar2 == (undefined *)0x0) {
+    iVar3 = 0;
   }
   else {
     GetDMScriptRoot();
-    iVar2 = GetAIRegionManager();
-    iVar2 = FUN_00768e04(*(undefined4 *)(iVar2 + 0x34),name);
+    puVar2 = GetAIRegionManager();
+    iVar3 = FUN_00768e04(*(undefined4 *)(puVar2 + 0x34),name);
   }
-  if (iVar2 == 0) {
+  if (iVar3 == 0) {
     uVar1 = 0;
   }
   else {
-    uVar1 = FUN_00768ab4(iVar2,playername);
+    uVar1 = FUN_00768ab4(iVar3,playername);
   }
   return (bool)uVar1;
 }
@@ -1181,23 +1195,24 @@ bool __stdcall GetAIRegionObjectExists2(char *name,char *playername,char *basena
 
 {
   undefined1 uVar1;
-  int iVar2;
+  undefined *puVar2;
+  int iVar3;
   
   GetDMScriptRoot();
-  iVar2 = GetAIRegionManager();
-  if (iVar2 == 0) {
-    iVar2 = 0;
+  puVar2 = GetAIRegionManager();
+  if (puVar2 == (undefined *)0x0) {
+    iVar3 = 0;
   }
   else {
     GetDMScriptRoot();
-    iVar2 = GetAIRegionManager();
-    iVar2 = FUN_00768e04(*(undefined4 *)(iVar2 + 0x34),name);
+    puVar2 = GetAIRegionManager();
+    iVar3 = FUN_00768e04(*(undefined4 *)(puVar2 + 0x34),name);
   }
-  if (iVar2 == 0) {
+  if (iVar3 == 0) {
     uVar1 = 0;
   }
   else {
-    uVar1 = FUN_00768acc(iVar2,playername,basename);
+    uVar1 = FUN_00768acc(iVar3,playername,basename);
   }
   return (bool)uVar1;
 }
@@ -1213,25 +1228,26 @@ bool __stdcall GetAIRegionObjectExists2(char *name,char *playername,char *basena
 int __stdcall GetAIRegionObjectIndex(char *name,char *playername,char *basename)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
   GetDMScriptRoot();
-  iVar1 = GetAIRegionManager();
-  if (iVar1 == 0) {
-    iVar1 = 0;
+  puVar1 = GetAIRegionManager();
+  if (puVar1 == (undefined *)0x0) {
+    iVar2 = 0;
   }
   else {
     GetDMScriptRoot();
-    iVar1 = GetAIRegionManager();
-    iVar1 = FUN_00768e04(*(undefined4 *)(iVar1 + 0x34),name);
+    puVar1 = GetAIRegionManager();
+    iVar2 = FUN_00768e04(*(undefined4 *)(puVar1 + 0x34),name);
   }
-  if (iVar1 == 0) {
-    iVar1 = -1;
+  if (iVar2 == 0) {
+    iVar2 = -1;
   }
   else {
-    iVar1 = FUN_00768b18(iVar1,playername,basename);
+    iVar2 = FUN_00768b18(iVar2,playername,basename);
   }
-  return iVar1;
+  return iVar2;
 }
 
 
@@ -1244,20 +1260,19 @@ int __stdcall GetAIRegionObjectIndex(char *name,char *playername,char *basename)
 char * __stdcall GetAIRegionOnDecludeByHandle(int reghnd)
 
 {
-  undefined4 uVar1;
-  int iVar2;
-  char *pcVar3;
-  undefined4 in_stack_00000008;
+  undefined *root;
+  int iVar1;
+  int in_stack_00000008;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateAIRegionHandle(uVar1,in_stack_00000008);
-  if (iVar2 == 0) {
-    pcVar3 = (char *)_System_LStrClr(reghnd);
+  root = GetDMScriptRoot();
+  iVar1 = ValidateAIRegionHandle(root,in_stack_00000008);
+  if (iVar1 == 0) {
+    reghnd = (int)_System_LStrClr((char **)reghnd);
   }
   else {
-    pcVar3 = (char *)_System_LStrAsg(reghnd,*(undefined4 *)(iVar2 + 0x5c));
+    _System_LStrAsg((char **)reghnd,*(char **)(iVar1 + 0x5c));
   }
-  return pcVar3;
+  return (char *)reghnd;
 }
 
 
@@ -1270,20 +1285,19 @@ char * __stdcall GetAIRegionOnDecludeByHandle(int reghnd)
 char * __stdcall GetAIRegionOnIncludeByHandle(int reghnd)
 
 {
-  undefined4 uVar1;
-  int iVar2;
-  char *pcVar3;
-  undefined4 in_stack_00000008;
+  undefined *root;
+  int iVar1;
+  int in_stack_00000008;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateAIRegionHandle(uVar1,in_stack_00000008);
-  if (iVar2 == 0) {
-    pcVar3 = (char *)_System_LStrClr(reghnd);
+  root = GetDMScriptRoot();
+  iVar1 = ValidateAIRegionHandle(root,in_stack_00000008);
+  if (iVar1 == 0) {
+    reghnd = (int)_System_LStrClr((char **)reghnd);
   }
   else {
-    pcVar3 = (char *)_System_LStrAsg(reghnd,*(undefined4 *)(iVar2 + 0x58));
+    _System_LStrAsg((char **)reghnd,*(char **)(iVar1 + 0x58));
   }
-  return pcVar3;
+  return (char *)reghnd;
 }
 
 
@@ -1296,20 +1310,19 @@ char * __stdcall GetAIRegionOnIncludeByHandle(int reghnd)
 char * __stdcall GetAIRegionOnNotifyByHandle(int reghnd)
 
 {
-  undefined4 uVar1;
-  int iVar2;
-  char *pcVar3;
-  undefined4 in_stack_00000008;
+  undefined *root;
+  int iVar1;
+  int in_stack_00000008;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateAIRegionHandle(uVar1,in_stack_00000008);
-  if (iVar2 == 0) {
-    pcVar3 = (char *)_System_LStrClr(reghnd);
+  root = GetDMScriptRoot();
+  iVar1 = ValidateAIRegionHandle(root,in_stack_00000008);
+  if (iVar1 == 0) {
+    reghnd = (int)_System_LStrClr((char **)reghnd);
   }
   else {
-    pcVar3 = (char *)_System_LStrAsg(reghnd,*(undefined4 *)(iVar2 + 0x60));
+    _System_LStrAsg((char **)reghnd,*(char **)(iVar1 + 0x60));
   }
-  return pcVar3;
+  return (char *)reghnd;
 }
 
 
@@ -1322,20 +1335,20 @@ char * __stdcall GetAIRegionOnNotifyByHandle(int reghnd)
 char * __stdcall GetAIRegionOnProgressByHandle(int reghnd)
 
 {
-  undefined4 uVar1;
-  int iVar2;
-  char *pcVar3;
-  undefined4 in_stack_00000008;
+  undefined *root;
+  int iVar1;
+  char *pcVar2;
+  int in_stack_00000008;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateAIRegionHandle(uVar1,in_stack_00000008);
-  if (iVar2 == 0) {
-    pcVar3 = (char *)_System_LStrClr(reghnd);
+  root = GetDMScriptRoot();
+  iVar1 = ValidateAIRegionHandle(root,in_stack_00000008);
+  if (iVar1 == 0) {
+    pcVar2 = _System_LStrClr((char **)reghnd);
   }
   else {
-    pcVar3 = (char *)FUN_00766d6c(iVar2,reghnd);
+    pcVar2 = (char *)FUN_00766d6c(iVar1,reghnd);
   }
-  return pcVar3;
+  return pcVar2;
 }
 
 
@@ -1349,33 +1362,34 @@ char * __stdcall GetAIRegionOnProgressByHandle(int reghnd)
 char * __stdcall GetAIRegionPlayerNameByGroupIndex(char *name,int groupindex)
 
 {
-  int iVar1;
-  char *pcVar2;
+  undefined *puVar1;
+  int iVar2;
+  char *pcVar3;
   undefined4 in_stack_0000000c;
   
   GetDMScriptRoot();
-  iVar1 = GetAIRegionManager();
-  if (iVar1 == 0) {
-    iVar1 = 0;
+  puVar1 = GetAIRegionManager();
+  if (puVar1 == (undefined *)0x0) {
+    iVar2 = 0;
   }
   else {
     GetDMScriptRoot();
-    iVar1 = GetAIRegionManager();
-    iVar1 = FUN_00768e04(*(undefined4 *)(iVar1 + 0x34),groupindex);
+    puVar1 = GetAIRegionManager();
+    iVar2 = FUN_00768e04(*(undefined4 *)(puVar1 + 0x34),groupindex);
   }
-  if (iVar1 == 0) {
-    iVar1 = 0;
-  }
-  else {
-    iVar1 = FUN_00766cfc(iVar1,in_stack_0000000c);
-  }
-  if (iVar1 == 0) {
-    pcVar2 = (char *)_System_LStrClr(name);
+  if (iVar2 == 0) {
+    iVar2 = 0;
   }
   else {
-    pcVar2 = (char *)FUN_007b04a4(iVar1,name);
+    iVar2 = FUN_00766cfc(iVar2,in_stack_0000000c);
   }
-  return pcVar2;
+  if (iVar2 == 0) {
+    pcVar3 = _System_LStrClr((char **)name);
+  }
+  else {
+    pcVar3 = (char *)FUN_007b04a4(iVar2,name);
+  }
+  return pcVar3;
 }
 
 
@@ -1388,33 +1402,34 @@ char * __stdcall GetAIRegionPlayerNameByGroupIndex(char *name,int groupindex)
 char * __stdcall GetAIRegionPlayerNameByIndex(char *name,int index)
 
 {
-  int iVar1;
-  char *pcVar2;
+  undefined *puVar1;
+  int iVar2;
+  char *pcVar3;
   undefined4 in_stack_0000000c;
   
   GetDMScriptRoot();
-  iVar1 = GetAIRegionManager();
-  if (iVar1 == 0) {
-    iVar1 = 0;
+  puVar1 = GetAIRegionManager();
+  if (puVar1 == (undefined *)0x0) {
+    iVar2 = 0;
   }
   else {
     GetDMScriptRoot();
-    iVar1 = GetAIRegionManager();
-    iVar1 = FUN_00768e04(*(undefined4 *)(iVar1 + 0x34),index);
+    puVar1 = GetAIRegionManager();
+    iVar2 = FUN_00768e04(*(undefined4 *)(puVar1 + 0x34),index);
   }
-  if (iVar1 == 0) {
-    iVar1 = 0;
-  }
-  else {
-    iVar1 = FUN_00766ce0(iVar1,in_stack_0000000c);
-  }
-  if (iVar1 == 0) {
-    pcVar2 = (char *)_System_LStrClr(name);
+  if (iVar2 == 0) {
+    iVar2 = 0;
   }
   else {
-    pcVar2 = (char *)FUN_007c7e58(iVar1,name);
+    iVar2 = FUN_00766ce0(iVar2,in_stack_0000000c);
   }
-  return pcVar2;
+  if (iVar2 == 0) {
+    pcVar3 = _System_LStrClr((char **)name);
+  }
+  else {
+    pcVar3 = (char *)FUN_007c7e58(iVar2,name);
+  }
+  return pcVar3;
 }
 
 
@@ -1427,19 +1442,19 @@ char * __stdcall GetAIRegionPlayerNameByIndex(char *name,int index)
 int __stdcall GetAIRegionScanModeByHandle(int reghnd)
 
 {
-  undefined4 uVar1;
-  int iVar2;
-  uint uVar3;
+  undefined *root;
+  int iVar1;
+  uint uVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateAIRegionHandle(uVar1,reghnd);
-  if (iVar2 == 0) {
-    uVar3 = 0;
+  root = GetDMScriptRoot();
+  iVar1 = ValidateAIRegionHandle(root,reghnd);
+  if (iVar1 == 0) {
+    uVar2 = 0;
   }
   else {
-    uVar3 = (uint)*(byte *)(iVar2 + 0x6d);
+    uVar2 = (uint)*(byte *)(iVar1 + 0x6d);
   }
-  return uVar3;
+  return uVar2;
 }
 
 
@@ -1453,16 +1468,16 @@ bool __stdcall GetAIRegionScanObjectsByHandle(int reghnd)
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
-  int iVar3;
+  undefined *root;
+  int iVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = ValidateAIRegionHandle(uVar2,reghnd);
-  if (iVar3 == 0) {
+  root = GetDMScriptRoot();
+  iVar2 = ValidateAIRegionHandle(root,reghnd);
+  if (iVar2 == 0) {
     uVar1 = 0;
   }
   else {
-    uVar1 = *(undefined1 *)(iVar3 + 0x44);
+    uVar1 = *(undefined1 *)(iVar2 + 0x44);
   }
   return (bool)uVar1;
 }
@@ -1477,18 +1492,18 @@ bool __stdcall GetAIRegionScanObjectsByHandle(int reghnd)
 int __stdcall GetAIRegionScanPlayerByHandle(int reghnd)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateAIRegionHandle(uVar1,reghnd);
-  if (iVar2 == 0) {
-    iVar2 = 0;
+  root = GetDMScriptRoot();
+  iVar1 = ValidateAIRegionHandle(root,reghnd);
+  if (iVar1 == 0) {
+    iVar1 = 0;
   }
   else {
-    iVar2 = *(int *)(iVar2 + 0x50);
+    iVar1 = *(int *)(iVar1 + 0x50);
   }
-  return iVar2;
+  return iVar1;
 }
 
 
@@ -1501,18 +1516,18 @@ int __stdcall GetAIRegionScanPlayerByHandle(int reghnd)
 int __stdcall GetAIRegionStateMachineHandle(int reghnd)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateAIRegionHandle(uVar1,reghnd);
-  if (iVar2 == 0) {
-    iVar2 = 0;
+  root = GetDMScriptRoot();
+  iVar1 = ValidateAIRegionHandle(root,reghnd);
+  if (iVar1 == 0) {
+    iVar1 = 0;
   }
   else {
-    iVar2 = *(int *)(iVar2 + 0x40);
+    iVar1 = *(int *)(iVar1 + 0x40);
   }
-  return iVar2;
+  return iVar1;
 }
 
 
@@ -1525,18 +1540,19 @@ int __stdcall GetAIRegionStateMachineHandle(int reghnd)
 int __stdcall GetAIRegionStateMachineHandleByName(char *regname)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
   GetDMScriptRoot();
-  iVar1 = GetAIRegionManager();
-  iVar1 = FUN_00768e04(*(undefined4 *)(iVar1 + 0x34),regname);
-  if (iVar1 == 0) {
-    iVar1 = 0;
+  puVar1 = GetAIRegionManager();
+  iVar2 = FUN_00768e04(*(undefined4 *)(puVar1 + 0x34),regname);
+  if (iVar2 == 0) {
+    iVar2 = 0;
   }
   else {
-    iVar1 = *(int *)(iVar1 + 0x40);
+    iVar2 = *(int *)(iVar2 + 0x40);
   }
-  return iVar1;
+  return iVar2;
 }
 
 
@@ -1550,16 +1566,16 @@ bool __stdcall GetAIRegionUseCollisionByHandle(int reghnd)
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
-  int iVar3;
+  undefined *root;
+  int iVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = ValidateAIRegionHandle(uVar2,reghnd);
-  if (iVar3 == 0) {
+  root = GetDMScriptRoot();
+  iVar2 = ValidateAIRegionHandle(root,reghnd);
+  if (iVar2 == 0) {
     uVar1 = 0;
   }
   else {
-    uVar1 = *(undefined1 *)(iVar3 + 0x6e);
+    uVar1 = *(undefined1 *)(iVar2 + 0x6e);
   }
   return (bool)uVar1;
 }
@@ -1575,16 +1591,16 @@ bool __stdcall GetAIRegionUseInitializedByHandle(int reghnd)
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
-  int iVar3;
+  undefined *root;
+  int iVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = ValidateAIRegionHandle(uVar2,reghnd);
-  if (iVar3 == 0) {
+  root = GetDMScriptRoot();
+  iVar2 = ValidateAIRegionHandle(root,reghnd);
+  if (iVar2 == 0) {
     uVar1 = 0;
   }
   else {
-    uVar1 = *(undefined1 *)(iVar3 + 0x70);
+    uVar1 = *(undefined1 *)(iVar2 + 0x70);
   }
   return (bool)uVar1;
 }
@@ -1600,16 +1616,16 @@ bool __stdcall GetAIRegionUsePlayableObjByHandle(int reghnd)
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
-  int iVar3;
+  undefined *root;
+  int iVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = ValidateAIRegionHandle(uVar2,reghnd);
-  if (iVar3 == 0) {
+  root = GetDMScriptRoot();
+  iVar2 = ValidateAIRegionHandle(root,reghnd);
+  if (iVar2 == 0) {
     uVar1 = 0;
   }
   else {
-    uVar1 = *(undefined1 *)(iVar3 + 0x71);
+    uVar1 = *(undefined1 *)(iVar2 + 0x71);
   }
   return (bool)uVar1;
 }
@@ -1625,16 +1641,16 @@ bool __stdcall GetAIRegionUseScanPlayerByHandle(int reghnd)
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
-  int iVar3;
+  undefined *root;
+  int iVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = ValidateAIRegionHandle(uVar2,reghnd);
-  if (iVar3 == 0) {
+  root = GetDMScriptRoot();
+  iVar2 = ValidateAIRegionHandle(root,reghnd);
+  if (iVar2 == 0) {
     uVar1 = 0;
   }
   else {
-    uVar1 = *(undefined1 *)(iVar3 + 0x6f);
+    uVar1 = *(undefined1 *)(iVar2 + 0x6f);
   }
   return (bool)uVar1;
 }
@@ -1650,16 +1666,16 @@ bool __stdcall GetAIRegionUseVisibleByHandle(int reghnd)
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
-  int iVar3;
+  undefined *root;
+  int iVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = ValidateAIRegionHandle(uVar2,reghnd);
-  if (iVar3 == 0) {
+  root = GetDMScriptRoot();
+  iVar2 = ValidateAIRegionHandle(root,reghnd);
+  if (iVar2 == 0) {
     uVar1 = 0;
   }
   else {
-    uVar1 = *(undefined1 *)(iVar3 + 0x72);
+    uVar1 = *(undefined1 *)(iVar2 + 0x72);
   }
   return (bool)uVar1;
 }
@@ -1674,20 +1690,21 @@ bool __stdcall GetAIRegionUseVisibleByHandle(int reghnd)
 void __stdcall SetAIRegionEnabled(char *name,bool enabled)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
   GetDMScriptRoot();
-  iVar1 = GetAIRegionManager();
-  if (iVar1 == 0) {
-    iVar1 = 0;
+  puVar1 = GetAIRegionManager();
+  if (puVar1 == (undefined *)0x0) {
+    iVar2 = 0;
   }
   else {
     GetDMScriptRoot();
-    iVar1 = GetAIRegionManager();
-    iVar1 = FUN_00768e04(*(undefined4 *)(iVar1 + 0x34),name);
+    puVar1 = GetAIRegionManager();
+    iVar2 = FUN_00768e04(*(undefined4 *)(puVar1 + 0x34),name);
   }
-  if (iVar1 != 0) {
-    *(bool *)(iVar1 + 0x10) = enabled;
+  if (iVar2 != 0) {
+    *(bool *)(iVar2 + 0x10) = enabled;
   }
   return;
 }
@@ -1702,13 +1719,13 @@ void __stdcall SetAIRegionEnabled(char *name,bool enabled)
 void __stdcall SetAIRegionEnabledByHandle(int reghnd,bool enabled)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateAIRegionHandle(uVar1,reghnd);
-  if (iVar2 != 0) {
-    *(bool *)(iVar2 + 0x10) = enabled;
+  root = GetDMScriptRoot();
+  iVar1 = ValidateAIRegionHandle(root,reghnd);
+  if (iVar1 != 0) {
+    *(bool *)(iVar1 + 0x10) = enabled;
   }
   return;
 }
@@ -1724,13 +1741,13 @@ void __stdcall SetAIRegionEnabledByHandle(int reghnd,bool enabled)
 void __stdcall SetAIRegionExecuteAsFuncByHandle(int reghnd,bool execasfunc)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateAIRegionHandle(uVar1,reghnd);
-  if (iVar2 != 0) {
-    *(bool *)(iVar2 + 0x6c) = execasfunc;
+  root = GetDMScriptRoot();
+  iVar1 = ValidateAIRegionHandle(root,reghnd);
+  if (iVar1 != 0) {
+    *(bool *)(iVar1 + 0x6c) = execasfunc;
   }
   return;
 }
@@ -1746,16 +1763,16 @@ void __stdcall SetAIRegionExecuteAsFuncByHandle(int reghnd,bool execasfunc)
 void __stdcall SetAIRegionExtendsByHandle(int reghnd,float minx,float miny,float maxx,float maxy)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateAIRegionHandle(uVar1,reghnd);
-  if (iVar2 != 0) {
-    FUN_00767e64(iVar2);
-    FUN_00767e84(iVar2);
-    FUN_00767e24(iVar2);
-    FUN_00767e44(iVar2);
+  root = GetDMScriptRoot();
+  iVar1 = ValidateAIRegionHandle(root,reghnd);
+  if (iVar1 != 0) {
+    FUN_00767e64(iVar1);
+    FUN_00767e84(iVar1);
+    FUN_00767e24(iVar1);
+    FUN_00767e44(iVar1);
   }
   return;
 }
@@ -1770,13 +1787,13 @@ void __stdcall SetAIRegionExtendsByHandle(int reghnd,float minx,float miny,float
 void __stdcall SetAIRegionIntervalByHandle(int reghnd,int interval)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateAIRegionHandle(uVar1,reghnd);
-  if (iVar2 != 0) {
-    *(int *)(iVar2 + 0x48) = interval;
+  root = GetDMScriptRoot();
+  iVar1 = ValidateAIRegionHandle(root,reghnd);
+  if (iVar1 != 0) {
+    *(int *)(iVar1 + 0x48) = interval;
   }
   return;
 }
@@ -1791,14 +1808,14 @@ void __stdcall SetAIRegionIntervalByHandle(int reghnd,int interval)
 void __stdcall SetAIRegionManager(bool enabled)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
   GetDMScriptRoot();
-  iVar1 = GetAIRegionManager();
-  if (iVar1 != 0) {
+  puVar1 = GetAIRegionManager();
+  if (puVar1 != (undefined *)0x0) {
     GetDMScriptRoot();
-    iVar1 = GetAIRegionManager();
-    *(bool *)(iVar1 + 0x30) = enabled;
+    puVar1 = GetAIRegionManager();
+    puVar1[0x30] = enabled;
   }
   return;
 }
@@ -1813,9 +1830,8 @@ void __stdcall SetAIRegionManager(bool enabled)
 void __stdcall SetAIRegionNameByHandle(int reghnd,char *name)
 
 {
-  undefined1 *puVar1;
-  undefined4 uVar2;
-  int iVar3;
+  undefined *root;
+  int iVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_14;
   undefined1 *puStack_10;
@@ -1827,16 +1843,15 @@ void __stdcall SetAIRegionNameByHandle(int reghnd,char *name)
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
   puStack_c = &stack0xfffffffc;
-  uVar2 = GetDMScriptRoot();
-  iVar3 = ValidateAIRegionHandle(uVar2,reghnd);
-  if (iVar3 != 0) {
-    _System_LStrAsg(iVar3 + 0xc,name);
+  root = GetDMScriptRoot();
+  iVar1 = ValidateAIRegionHandle(root,reghnd);
+  if (iVar1 != 0) {
+    _System_LStrAsg((char **)(iVar1 + 0xc),name);
   }
-  puVar1 = puStack_c;
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006aefa1;
   puStack_10 = (undefined1 *)0x6aef99;
-  _System_LStrClr(&name,uStack_14,puVar1);
+  _System_LStrClr(&name);
   return;
 }
 
@@ -1850,9 +1865,8 @@ void __stdcall SetAIRegionNameByHandle(int reghnd,char *name)
 void __stdcall SetAIRegionNotifyStateNameByHandle(int reghnd,char *state)
 
 {
-  undefined1 *puVar1;
-  undefined4 uVar2;
-  int iVar3;
+  undefined *root;
+  int iVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_14;
   undefined1 *puStack_10;
@@ -1864,16 +1878,15 @@ void __stdcall SetAIRegionNotifyStateNameByHandle(int reghnd,char *state)
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
   puStack_c = &stack0xfffffffc;
-  uVar2 = GetDMScriptRoot();
-  iVar3 = ValidateAIRegionHandle(uVar2,reghnd);
-  if (iVar3 != 0) {
-    _System_LStrAsg(iVar3 + 0x60,state);
+  root = GetDMScriptRoot();
+  iVar1 = ValidateAIRegionHandle(root,reghnd);
+  if (iVar1 != 0) {
+    _System_LStrAsg((char **)(iVar1 + 0x60),state);
   }
-  puVar1 = puStack_c;
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006af2a9;
   puStack_10 = (undefined1 *)0x6af2a1;
-  _System_LStrClr(&state,uStack_14,puVar1);
+  _System_LStrClr(&state);
   return;
 }
 
@@ -1888,13 +1901,13 @@ void __stdcall SetAIRegionNotifyStateNameByHandle(int reghnd,char *state)
 void __stdcall SetAIRegionOnDecludeByHandle(int reghnd,char *ondeclude)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateAIRegionHandle(uVar1,reghnd);
-  if (iVar2 != 0) {
-    FUN_00767df0(iVar2,ondeclude);
+  root = GetDMScriptRoot();
+  iVar1 = ValidateAIRegionHandle(root,reghnd);
+  if (iVar1 != 0) {
+    FUN_00767df0(iVar1,ondeclude);
   }
   return;
 }
@@ -1910,13 +1923,13 @@ void __stdcall SetAIRegionOnDecludeByHandle(int reghnd,char *ondeclude)
 void __stdcall SetAIRegionOnIncludeByHandle(int reghnd,char *oninclude)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateAIRegionHandle(uVar1,reghnd);
-  if (iVar2 != 0) {
-    FUN_00767dbc(iVar2,oninclude);
+  root = GetDMScriptRoot();
+  iVar1 = ValidateAIRegionHandle(root,reghnd);
+  if (iVar1 != 0) {
+    FUN_00767dbc(iVar1,oninclude);
   }
   return;
 }
@@ -1932,13 +1945,13 @@ void __stdcall SetAIRegionOnIncludeByHandle(int reghnd,char *oninclude)
 void __stdcall SetAIRegionOnNotifyByHandle(int reghnd,char *onnotify)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateAIRegionHandle(uVar1,reghnd);
-  if (iVar2 != 0) {
-    _System_LStrAsg(iVar2 + 0x60,onnotify);
+  root = GetDMScriptRoot();
+  iVar1 = ValidateAIRegionHandle(root,reghnd);
+  if (iVar1 != 0) {
+    _System_LStrAsg((char **)(iVar1 + 0x60),onnotify);
   }
   return;
 }
@@ -1954,13 +1967,13 @@ void __stdcall SetAIRegionOnNotifyByHandle(int reghnd,char *onnotify)
 void __stdcall SetAIRegionOnProgressByHandle(int reghnd,char *onprogress)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateAIRegionHandle(uVar1,reghnd);
-  if (iVar2 != 0) {
-    FUN_00766d80(iVar2,onprogress);
+  root = GetDMScriptRoot();
+  iVar1 = ValidateAIRegionHandle(root,reghnd);
+  if (iVar1 != 0) {
+    FUN_00766d80(iVar1,onprogress);
   }
   return;
 }
@@ -1975,13 +1988,13 @@ void __stdcall SetAIRegionOnProgressByHandle(int reghnd,char *onprogress)
 void __stdcall SetAIRegionScanModeByHandle(int reghnd,int scanmode)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateAIRegionHandle(uVar1,reghnd);
-  if (iVar2 != 0) {
-    *(undefined1 *)(iVar2 + 0x6d) = (undefined1)scanmode;
+  root = GetDMScriptRoot();
+  iVar1 = ValidateAIRegionHandle(root,reghnd);
+  if (iVar1 != 0) {
+    *(undefined1 *)(iVar1 + 0x6d) = (undefined1)scanmode;
   }
   return;
 }
@@ -1997,13 +2010,13 @@ void __stdcall SetAIRegionScanModeByHandle(int reghnd,int scanmode)
 void __stdcall SetAIRegionScanObjectsByHandle(int reghnd,bool scanobj)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateAIRegionHandle(uVar1,reghnd);
-  if (iVar2 != 0) {
-    *(bool *)(iVar2 + 0x44) = scanobj;
+  root = GetDMScriptRoot();
+  iVar1 = ValidateAIRegionHandle(root,reghnd);
+  if (iVar1 != 0) {
+    *(bool *)(iVar1 + 0x44) = scanobj;
   }
   return;
 }
@@ -2018,15 +2031,16 @@ void __stdcall SetAIRegionScanObjectsByHandle(int reghnd,bool scanobj)
 void __stdcall SetAIRegionScanPlayerByHandle(int reghnd,int plhnd)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
+  undefined4 uVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateAIRegionHandle(uVar1,reghnd);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = ValidateAIRegionHandle(puVar1,reghnd);
   if (iVar2 != 0) {
-    uVar1 = GetDMScriptRoot();
-    uVar1 = FUN_00706180(uVar1,plhnd);
-    FUN_00766dc8(iVar2,uVar1);
+    puVar1 = GetDMScriptRoot();
+    uVar3 = FUN_00706180(puVar1,plhnd);
+    FUN_00766dc8(iVar2,uVar3);
   }
   return;
 }
@@ -2042,13 +2056,13 @@ void __stdcall SetAIRegionScanPlayerByHandle(int reghnd,int plhnd)
 void __stdcall SetAIRegionUseCollisionByHandle(int reghnd,bool val)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateAIRegionHandle(uVar1,reghnd);
-  if (iVar2 != 0) {
-    *(bool *)(iVar2 + 0x6e) = val;
+  root = GetDMScriptRoot();
+  iVar1 = ValidateAIRegionHandle(root,reghnd);
+  if (iVar1 != 0) {
+    *(bool *)(iVar1 + 0x6e) = val;
   }
   return;
 }
@@ -2064,13 +2078,13 @@ void __stdcall SetAIRegionUseCollisionByHandle(int reghnd,bool val)
 void __stdcall SetAIRegionUseInitializedByHandle(int reghnd,bool val)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateAIRegionHandle(uVar1,reghnd);
-  if (iVar2 != 0) {
-    *(bool *)(iVar2 + 0x70) = val;
+  root = GetDMScriptRoot();
+  iVar1 = ValidateAIRegionHandle(root,reghnd);
+  if (iVar1 != 0) {
+    *(bool *)(iVar1 + 0x70) = val;
   }
   return;
 }
@@ -2086,13 +2100,13 @@ void __stdcall SetAIRegionUseInitializedByHandle(int reghnd,bool val)
 void __stdcall SetAIRegionUsePlayableObjByHandle(int reghnd,bool val)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateAIRegionHandle(uVar1,reghnd);
-  if (iVar2 != 0) {
-    *(bool *)(iVar2 + 0x71) = val;
+  root = GetDMScriptRoot();
+  iVar1 = ValidateAIRegionHandle(root,reghnd);
+  if (iVar1 != 0) {
+    *(bool *)(iVar1 + 0x71) = val;
   }
   return;
 }
@@ -2108,13 +2122,13 @@ void __stdcall SetAIRegionUsePlayableObjByHandle(int reghnd,bool val)
 void __stdcall SetAIRegionUseScanPlayerByHandle(int reghnd,bool val)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateAIRegionHandle(uVar1,reghnd);
-  if (iVar2 != 0) {
-    *(bool *)(iVar2 + 0x6f) = val;
+  root = GetDMScriptRoot();
+  iVar1 = ValidateAIRegionHandle(root,reghnd);
+  if (iVar1 != 0) {
+    *(bool *)(iVar1 + 0x6f) = val;
   }
   return;
 }
@@ -2129,13 +2143,13 @@ void __stdcall SetAIRegionUseScanPlayerByHandle(int reghnd,bool val)
 void __stdcall SetAIRegionUseVisibleByHandle(int reghnd,bool val)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = ValidateAIRegionHandle(uVar1,reghnd);
-  if (iVar2 != 0) {
-    *(bool *)(iVar2 + 0x72) = val;
+  root = GetDMScriptRoot();
+  iVar1 = ValidateAIRegionHandle(root,reghnd);
+  if (iVar1 != 0) {
+    *(bool *)(iVar1 + 0x72) = val;
   }
   return;
 }

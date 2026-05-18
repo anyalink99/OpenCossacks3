@@ -37,7 +37,7 @@ void __stdcall QueryMachineSetCustomOnAfterLoad(char *val)
   
   GetDMScriptRoot();
   iVar1 = FUN_00705e48();
-  _System_LStrAsg(iVar1 + 0x5c,val);
+  _System_LStrAsg((char **)(iVar1 + 0x5c),val);
   return;
 }
 
@@ -55,7 +55,7 @@ void __stdcall QueryMachineSetCustomOnBeforeSave(char *val)
   
   GetDMScriptRoot();
   iVar1 = FUN_00705e48();
-  _System_LStrAsg(iVar1 + 0x60,val);
+  _System_LStrAsg((char **)(iVar1 + 0x60),val);
   return;
 }
 
@@ -73,7 +73,7 @@ void __stdcall QueryMachineSetCustomOnInitial(char *val)
   
   GetDMScriptRoot();
   iVar1 = FUN_00705e48();
-  _System_LStrAsg(iVar1 + 0x58,val);
+  _System_LStrAsg((char **)(iVar1 + 0x58),val);
   return;
 }
 
@@ -91,7 +91,7 @@ void __stdcall QueryMachineSetOnAfterLoad(char *val)
   
   GetDMScriptRoot();
   iVar1 = FUN_00705e48();
-  _System_LStrAsg(iVar1 + 0x44,val);
+  _System_LStrAsg((char **)(iVar1 + 0x44),val);
   return;
 }
 
@@ -109,7 +109,7 @@ void __stdcall QueryMachineSetOnBeforeSave(char *val)
   
   GetDMScriptRoot();
   iVar1 = FUN_00705e48();
-  _System_LStrAsg(iVar1 + 0x48,val);
+  _System_LStrAsg((char **)(iVar1 + 0x48),val);
   return;
 }
 
@@ -127,7 +127,7 @@ void __stdcall QueryMachineSetOnInitial(char *val)
   
   GetDMScriptRoot();
   iVar1 = FUN_00705e48();
-  _System_LStrAsg(iVar1 + 0x40,val);
+  _System_LStrAsg((char **)(iVar1 + 0x40),val);
   return;
 }
 
@@ -145,7 +145,7 @@ void __stdcall QueryMachineSetQuestOnAfterBattle(char *val)
   
   GetDMScriptRoot();
   iVar1 = FUN_00705e48();
-  _System_LStrAsg(iVar1 + 0x88,val);
+  _System_LStrAsg((char **)(iVar1 + 0x88),val);
   return;
 }
 
@@ -163,7 +163,7 @@ void __stdcall QueryMachineSetQuestOnAfterLoad(char *val)
   
   GetDMScriptRoot();
   iVar1 = FUN_00705e48();
-  _System_LStrAsg(iVar1 + 0x6c,val);
+  _System_LStrAsg((char **)(iVar1 + 0x6c),val);
   return;
 }
 
@@ -181,7 +181,7 @@ void __stdcall QueryMachineSetQuestOnBeforeBattle(char *val)
   
   GetDMScriptRoot();
   iVar1 = FUN_00705e48();
-  _System_LStrAsg(iVar1 + 0x8c,val);
+  _System_LStrAsg((char **)(iVar1 + 0x8c),val);
   return;
 }
 
@@ -199,7 +199,7 @@ void __stdcall QueryMachineSetQuestOnBeforeSave(char *val)
   
   GetDMScriptRoot();
   iVar1 = FUN_00705e48();
-  _System_LStrAsg(iVar1 + 0x70,val);
+  _System_LStrAsg((char **)(iVar1 + 0x70),val);
   return;
 }
 
@@ -217,7 +217,7 @@ void __stdcall QueryMachineSetQuestOnChangeArmy(char *val)
   
   GetDMScriptRoot();
   iVar1 = FUN_00705e48();
-  _System_LStrAsg(iVar1 + 0x90,val);
+  _System_LStrAsg((char **)(iVar1 + 0x90),val);
   return;
 }
 
@@ -235,7 +235,7 @@ void __stdcall QueryMachineSetQuestOnChangeInventory(char *val)
   
   GetDMScriptRoot();
   iVar1 = FUN_00705e48();
-  _System_LStrAsg(iVar1 + 0x90,val);
+  _System_LStrAsg((char **)(iVar1 + 0x90),val);
   return;
 }
 
@@ -253,7 +253,7 @@ void __stdcall QueryMachineSetQuestOnCollideObject(char *val)
   
   GetDMScriptRoot();
   iVar1 = FUN_00705e48();
-  _System_LStrAsg(iVar1 + 0x98,val);
+  _System_LStrAsg((char **)(iVar1 + 0x98),val);
   return;
 }
 
@@ -271,7 +271,7 @@ void __stdcall QueryMachineSetQuestOnInitial(char *val)
   
   GetDMScriptRoot();
   iVar1 = FUN_00705e48();
-  _System_LStrAsg(iVar1 + 0x68,val);
+  _System_LStrAsg((char **)(iVar1 + 0x68),val);
   return;
 }
 
@@ -289,7 +289,7 @@ void __stdcall QueryMachineSetQuestOnProgress(char *val)
   
   GetDMScriptRoot();
   iVar1 = FUN_00705e48();
-  _System_LStrAsg(iVar1 + 0x74,val);
+  _System_LStrAsg((char **)(iVar1 + 0x74),val);
   return;
 }
 
@@ -307,7 +307,7 @@ void __stdcall QueryMachineSetQuestOnUncollideObject(char *val)
   
   GetDMScriptRoot();
   iVar1 = FUN_00705e48();
-  _System_LStrAsg(iVar1 + 0x9c,val);
+  _System_LStrAsg((char **)(iVar1 + 0x9c),val);
   return;
 }
 

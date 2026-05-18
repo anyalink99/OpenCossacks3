@@ -34,10 +34,10 @@
 void __stdcall ClearPlayers(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_0078ffb0(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x60));
+  puVar1 = GetDMScriptRoot();
+  FUN_0078ffb0(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60));
   return;
 }
 
@@ -51,16 +51,16 @@ void __stdcall ClearPlayers(void)
 float __stdcall GetPlayersDistKoef(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   float fVar2;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  if (iVar1 == 0) {
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  if (puVar1 == (undefined *)0x0) {
     fVar2 = 0.0;
   }
   else {
-    fVar2 = *(float *)(iVar1 + 0x84);
+    fVar2 = *(float *)(puVar1 + 0x84);
   }
   return fVar2;
 }
@@ -76,11 +76,11 @@ bool __stdcall GetPlayersGlobalStateMachineEnabled(int plhandle)
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706180(uVar2,plhandle);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_00706180(puVar2,plhandle);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
@@ -100,16 +100,16 @@ bool __stdcall GetPlayersGlobalStateMachineEnabled(int plhandle)
 float __stdcall GetPlayersInitialArmyDist(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   float fVar2;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  if (iVar1 == 0) {
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  if (puVar1 == (undefined *)0x0) {
     fVar2 = 0.0;
   }
   else {
-    fVar2 = *(float *)(iVar1 + 0x80);
+    fVar2 = *(float *)(puVar1 + 0x80);
   }
   return fVar2;
 }
@@ -124,11 +124,11 @@ float __stdcall GetPlayersInitialArmyDist(void)
 float __stdcall GetPlayersLogicPointMaxAngle(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  return *(float *)(*(int *)(iVar1 + 0x74) + 0x50);
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  return *(float *)(*(int *)(puVar1 + 0x74) + 0x50);
 }
 
 
@@ -141,11 +141,11 @@ float __stdcall GetPlayersLogicPointMaxAngle(void)
 float __stdcall GetPlayersLogicPointMaxDistance(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  return *(float *)(*(int *)(iVar1 + 0x74) + 0x48);
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  return *(float *)(*(int *)(puVar1 + 0x74) + 0x48);
 }
 
 
@@ -159,17 +159,17 @@ float __stdcall GetPlayersLogicPointMaxDistance(void)
 void __stdcall GetPlayersSLogicFrmPoint(float *mindistance,float *maxdistance,float *maxangle)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  *mindistance = *(float *)(*(int *)(iVar1 + 0x74) + 0x4c);
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  *maxdistance = *(float *)(*(int *)(iVar1 + 0x74) + 0x48);
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  *maxangle = *(float *)(*(int *)(iVar1 + 0x74) + 0x50);
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  *mindistance = *(float *)(*(int *)(puVar1 + 0x74) + 0x4c);
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  *maxdistance = *(float *)(*(int *)(puVar1 + 0x74) + 0x48);
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  *maxangle = *(float *)(*(int *)(puVar1 + 0x74) + 0x50);
   return;
 }
 
@@ -183,14 +183,14 @@ void __stdcall GetPlayersSLogicFrmPoint(float *mindistance,float *maxdistance,fl
 bool __stdcall GetPlayersStretchLogicLinesWallMode(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  if (iVar1 != 0) {
-    GetDMScriptRoot();
-    iVar1 = GetPlayersCollection();
-    return (bool)*(undefined1 *)(*(int *)(iVar1 + 0x48) + 0x48);
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  if (puVar1 != (undefined *)0x0) {
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetPlayersCollection(puVar1);
+    return (bool)*(undefined1 *)(*(int *)(puVar1 + 0x48) + 0x48);
   }
   return false;
 }
@@ -205,16 +205,16 @@ bool __stdcall GetPlayersStretchLogicLinesWallMode(void)
 float __stdcall GetPlayersStretchTransferDist(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   float fVar2;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
   fVar2 = 0.0;
-  if (iVar1 != 0) {
-    GetDMScriptRoot();
-    iVar1 = GetPlayersCollection();
-    fVar2 = (float)FUN_0079abd4(*(undefined4 *)(iVar1 + 0x48));
+  if (puVar1 != (undefined *)0x0) {
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetPlayersCollection(puVar1);
+    fVar2 = (float)FUN_0079abd4(*(undefined4 *)(puVar1 + 0x48));
   }
   return fVar2;
 }
@@ -229,12 +229,12 @@ float __stdcall GetPlayersStretchTransferDist(void)
 void __stdcall SetPlayersDistKoef(float value)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  if (iVar1 != 0) {
-    *(float *)(iVar1 + 0x84) = value;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  if (puVar1 != (undefined *)0x0) {
+    *(float *)(puVar1 + 0x84) = value;
   }
   return;
 }
@@ -249,11 +249,11 @@ void __stdcall SetPlayersDistKoef(float value)
 void __stdcall SetPlayersGlobalStateMachineEnabled(int plhandle,bool enabled)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
   if (iVar2 != 0) {
     *(bool *)(iVar2 + 0x2c) = enabled;
   }
@@ -270,12 +270,12 @@ void __stdcall SetPlayersGlobalStateMachineEnabled(int plhandle,bool enabled)
 void __stdcall SetPlayersInitialArmyDist(float value)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  if (iVar1 != 0) {
-    *(float *)(iVar1 + 0x80) = value;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  if (puVar1 != (undefined *)0x0) {
+    *(float *)(puVar1 + 0x80) = value;
   }
   return;
 }
@@ -290,11 +290,11 @@ void __stdcall SetPlayersInitialArmyDist(float value)
 void __stdcall SetPlayersLogicPointMaxAngle(float amaxangle)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  *(float *)(*(int *)(iVar1 + 0x74) + 0x50) = amaxangle;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  *(float *)(*(int *)(puVar1 + 0x74) + 0x50) = amaxangle;
   return;
 }
 
@@ -308,11 +308,11 @@ void __stdcall SetPlayersLogicPointMaxAngle(float amaxangle)
 void __stdcall SetPlayersLogicPointMaxDistance(float amaxdistance)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  *(float *)(*(int *)(iVar1 + 0x74) + 0x48) = amaxdistance;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  *(float *)(*(int *)(puVar1 + 0x74) + 0x48) = amaxdistance;
   return;
 }
 
@@ -326,17 +326,17 @@ void __stdcall SetPlayersLogicPointMaxDistance(float amaxdistance)
 void __stdcall SetPlayersSLogicFrmPoint(float mindistance,float maxdistance,float maxangle)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  *(float *)(*(int *)(iVar1 + 0x74) + 0x4c) = mindistance;
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  *(float *)(*(int *)(iVar1 + 0x74) + 0x48) = maxdistance;
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  *(float *)(*(int *)(iVar1 + 0x74) + 0x50) = maxangle;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  *(float *)(*(int *)(puVar1 + 0x74) + 0x4c) = mindistance;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  *(float *)(*(int *)(puVar1 + 0x74) + 0x48) = maxdistance;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  *(float *)(*(int *)(puVar1 + 0x74) + 0x50) = maxangle;
   return;
 }
 
@@ -350,34 +350,34 @@ void __stdcall SetPlayersSLogicFrmPoint(float mindistance,float maxdistance,floa
 void __stdcall SetPlayersStretchBrushesMinDistance(float mindistance)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  *(float *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x60) + 0x48) + 4) = mindistance;
-  iVar1 = GetDMScriptRoot();
-  *(float *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x60) + 0x4c) + 4) = mindistance;
-  iVar1 = GetDMScriptRoot();
-  *(float *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x60) + 0x50) + 4) = mindistance;
-  iVar1 = GetDMScriptRoot();
-  *(float *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x60) + 0x54) + 4) = mindistance;
-  iVar1 = GetDMScriptRoot();
-  *(float *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x60) + 0x58) + 4) = mindistance;
-  iVar1 = GetDMScriptRoot();
-  *(float *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x60) + 0x5c) + 4) = mindistance;
-  iVar1 = GetDMScriptRoot();
-  *(float *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x60) + 0x60) + 4) = mindistance;
-  iVar1 = GetDMScriptRoot();
-  *(float *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x60) + 100) + 4) = mindistance;
-  iVar1 = GetDMScriptRoot();
-  *(float *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x60) + 0x68) + 4) = mindistance;
-  iVar1 = GetDMScriptRoot();
-  *(float *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x60) + 0x6c) + 4) = mindistance;
-  iVar1 = GetDMScriptRoot();
-  *(float *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x60) + 0x70) + 4) = mindistance;
-  iVar1 = GetDMScriptRoot();
-  *(float *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x60) + 0x74) + 0x4c) = mindistance;
-  iVar1 = GetDMScriptRoot();
-  *(float *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x60) + 0x78) + 4) = mindistance;
+  puVar1 = GetDMScriptRoot();
+  *(float *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x60) + 0x48) + 4) = mindistance;
+  puVar1 = GetDMScriptRoot();
+  *(float *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x60) + 0x4c) + 4) = mindistance;
+  puVar1 = GetDMScriptRoot();
+  *(float *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x60) + 0x50) + 4) = mindistance;
+  puVar1 = GetDMScriptRoot();
+  *(float *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x60) + 0x54) + 4) = mindistance;
+  puVar1 = GetDMScriptRoot();
+  *(float *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x60) + 0x58) + 4) = mindistance;
+  puVar1 = GetDMScriptRoot();
+  *(float *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x60) + 0x5c) + 4) = mindistance;
+  puVar1 = GetDMScriptRoot();
+  *(float *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x60) + 0x60) + 4) = mindistance;
+  puVar1 = GetDMScriptRoot();
+  *(float *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x60) + 100) + 4) = mindistance;
+  puVar1 = GetDMScriptRoot();
+  *(float *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x60) + 0x68) + 4) = mindistance;
+  puVar1 = GetDMScriptRoot();
+  *(float *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x60) + 0x6c) + 4) = mindistance;
+  puVar1 = GetDMScriptRoot();
+  *(float *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x60) + 0x70) + 4) = mindistance;
+  puVar1 = GetDMScriptRoot();
+  *(float *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x60) + 0x74) + 0x4c) = mindistance;
+  puVar1 = GetDMScriptRoot();
+  *(float *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x60) + 0x78) + 4) = mindistance;
   return;
 }
 
@@ -391,14 +391,14 @@ void __stdcall SetPlayersStretchBrushesMinDistance(float mindistance)
 void __stdcall SetPlayersStretchLogicLinesWallMode(bool awallmode)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  if (iVar1 != 0) {
-    GetDMScriptRoot();
-    iVar1 = GetPlayersCollection();
-    *(bool *)(*(int *)(iVar1 + 0x48) + 0x48) = awallmode;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  if (puVar1 != (undefined *)0x0) {
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetPlayersCollection(puVar1);
+    *(bool *)(*(int *)(puVar1 + 0x48) + 0x48) = awallmode;
   }
   return;
 }
@@ -413,16 +413,16 @@ void __stdcall SetPlayersStretchLogicLinesWallMode(bool awallmode)
 void __stdcall SetPlayersStretchTransferDist(float adist)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 extraout_ECX;
   undefined4 extraout_EDX;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  if (iVar1 != 0) {
-    GetDMScriptRoot();
-    iVar1 = GetPlayersCollection();
-    FUN_0079abe4(*(undefined4 *)(iVar1 + 0x48),extraout_EDX,extraout_ECX,adist);
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  if (puVar1 != (undefined *)0x0) {
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetPlayersCollection(puVar1);
+    FUN_0079abe4(*(undefined4 *)(puVar1 + 0x48),extraout_EDX,extraout_ECX,adist);
   }
   return;
 }

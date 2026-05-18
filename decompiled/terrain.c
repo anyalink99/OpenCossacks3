@@ -33,11 +33,12 @@
 bool __stdcall GetTerrainBordersEnabled(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f8(*(undefined4 *)(iVar1 + 0x4c));
-  return (bool)*(undefined1 *)(*(int *)(iVar1 + 0xe8) + 0x15c);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f8(*(undefined4 *)(puVar1 + 0x4c));
+  return (bool)*(undefined1 *)(*(int *)(iVar2 + 0xe8) + 0x15c);
 }
 
 
@@ -50,11 +51,12 @@ bool __stdcall GetTerrainBordersEnabled(void)
 float __stdcall GetTerrainBordersStep(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f8(*(undefined4 *)(iVar1 + 0x4c));
-  return *(float *)(*(int *)(iVar1 + 0xe8) + 0x11c);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f8(*(undefined4 *)(puVar1 + 0x4c));
+  return *(float *)(*(int *)(iVar2 + 0xe8) + 0x11c);
 }
 
 
@@ -67,11 +69,12 @@ float __stdcall GetTerrainBordersStep(void)
 bool __stdcall GetTerrainBordersVisible(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f8(*(undefined4 *)(iVar1 + 0x4c));
-  return (bool)*(undefined1 *)(*(int *)(iVar1 + 0xe8) + 100);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f8(*(undefined4 *)(puVar1 + 0x4c));
+  return (bool)*(undefined1 *)(*(int *)(iVar2 + 0xe8) + 100);
 }
 
 
@@ -87,17 +90,18 @@ void __stdcall GetTerrainColorData(int x,int y,float *r,float *g,float *b,float 
 {
   uint uVar1;
   char cVar2;
-  int iVar3;
+  undefined *puVar3;
   int iVar4;
   int iVar5;
-  float *pfVar6;
+  int iVar6;
+  float *pfVar7;
   float local_14;
   float local_10;
   float local_c;
   float local_8;
   
-  iVar3 = GetDMScriptRoot();
-  if (*(int *)(iVar3 + 0x4c) != 0) {
+  puVar3 = GetDMScriptRoot();
+  if (*(int *)(puVar3 + 0x4c) != 0) {
     GetDMScriptRoot();
     GetDMScriptRoot();
     cVar2 = FUN_004a6b30();
@@ -106,22 +110,22 @@ void __stdcall GetTerrainColorData(int x,int y,float *r,float *g,float *b,float 
       GetDMScriptRoot();
       cVar2 = FUN_004a6b30();
       if (cVar2 != '\0') {
-        iVar3 = GetDMScriptRoot();
-        uVar1 = *(uint *)(*(int *)(*(int *)(iVar3 + 0x4c) + 0x5c) + 8);
-        iVar3 = (int)uVar1 >> 1;
-        if (iVar3 < 0) {
-          iVar3 = iVar3 + (uint)((uVar1 & 1) != 0);
-        }
-        iVar4 = GetDMScriptRoot();
-        uVar1 = *(uint *)(*(int *)(*(int *)(iVar4 + 0x4c) + 0x5c) + 0xc);
+        puVar3 = GetDMScriptRoot();
+        uVar1 = *(uint *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x5c) + 8);
         iVar4 = (int)uVar1 >> 1;
         if (iVar4 < 0) {
           iVar4 = iVar4 + (uint)((uVar1 & 1) != 0);
         }
-        pfVar6 = &local_14;
-        iVar5 = GetDMScriptRoot();
-        iVar5 = FUN_007101f8(*(undefined4 *)(iVar5 + 0x4c));
-        FUN_0082ebc0(*(undefined4 *)(iVar5 + 200),x + iVar3,iVar4 - y,pfVar6);
+        puVar3 = GetDMScriptRoot();
+        uVar1 = *(uint *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x5c) + 0xc);
+        iVar5 = (int)uVar1 >> 1;
+        if (iVar5 < 0) {
+          iVar5 = iVar5 + (uint)((uVar1 & 1) != 0);
+        }
+        pfVar7 = &local_14;
+        puVar3 = GetDMScriptRoot();
+        iVar6 = FUN_007101f8(*(undefined4 *)(puVar3 + 0x4c));
+        FUN_0082ebc0(*(undefined4 *)(iVar6 + 200),x + iVar4,iVar5 - y,pfVar7);
         *r = local_14;
         *g = local_10;
         *b = local_c;
@@ -142,13 +146,14 @@ void __stdcall GetTerrainColorData(int x,int y,float *r,float *g,float *b,float 
 int __stdcall GetTerrainColorMode(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) != 0) {
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_007101f8(*(undefined4 *)(iVar1 + 0x4c));
-    return (uint)*(byte *)(*(int *)(iVar1 + 0xcc) + 0x150);
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_007101f8(*(undefined4 *)(puVar1 + 0x4c));
+    return (uint)*(byte *)(*(int *)(iVar2 + 0xcc) + 0x150);
   }
   return 0;
 }
@@ -163,11 +168,12 @@ int __stdcall GetTerrainColorMode(void)
 float __stdcall GetTerrainRayCastPrecison(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f8(*(undefined4 *)(iVar1 + 0x4c));
-  return *(float *)(iVar1 + 0xec);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f8(*(undefined4 *)(puVar1 + 0x4c));
+  return *(float *)(iVar2 + 0xec);
 }
 
 
@@ -180,11 +186,12 @@ float __stdcall GetTerrainRayCastPrecison(void)
 bool __stdcall GetTerrainVisible(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f8(*(undefined4 *)(iVar1 + 0x4c));
-  return (bool)*(undefined1 *)(*(int *)(iVar1 + 0xcc) + 100);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f8(*(undefined4 *)(puVar1 + 0x4c));
+  return (bool)*(undefined1 *)(*(int *)(iVar2 + 0xcc) + 100);
 }
 
 
@@ -197,11 +204,12 @@ bool __stdcall GetTerrainVisible(void)
 void __stdcall SetTerrainBordersEnabled(bool enabled)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f8(*(undefined4 *)(iVar1 + 0x4c));
-  FUN_007790e4(*(undefined4 *)(iVar1 + 0xe8),enabled);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f8(*(undefined4 *)(puVar1 + 0x4c));
+  FUN_007790e4(*(undefined4 *)(iVar2 + 0xe8),enabled);
   return;
 }
 
@@ -215,15 +223,16 @@ void __stdcall SetTerrainBordersEnabled(bool enabled)
 void __stdcall SetTerrainBordersStep(float step)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   undefined4 extraout_ECX;
   undefined4 extraout_ECX_00;
   undefined4 extraout_EDX;
   undefined4 extraout_EDX_00;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f8(*(undefined4 *)(iVar1 + 0x4c),extraout_EDX,extraout_ECX,step);
-  FUN_007790bc(*(undefined4 *)(iVar1 + 0xe8),extraout_EDX_00,extraout_ECX_00,step);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f8(*(undefined4 *)(puVar1 + 0x4c),extraout_EDX,extraout_ECX,step);
+  FUN_007790bc(*(undefined4 *)(iVar2 + 0xe8),extraout_EDX_00,extraout_ECX_00,step);
   return;
 }
 
@@ -237,11 +246,12 @@ void __stdcall SetTerrainBordersStep(float step)
 void __stdcall SetTerrainBordersVisible(bool val)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f8(*(undefined4 *)(iVar1 + 0x4c));
-  (**(code **)(**(int **)(iVar1 + 0xe8) + 0x38))(*(int **)(iVar1 + 0xe8),val);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f8(*(undefined4 *)(puVar1 + 0x4c));
+  (**(code **)(**(int **)(iVar2 + 0xe8) + 0x38))(*(int **)(iVar2 + 0xe8),val);
   return;
 }
 
@@ -257,14 +267,15 @@ void __stdcall SetTerrainColorData(int x,int y,float r,float g,float b,float a)
 {
   uint uVar1;
   char cVar2;
-  int iVar3;
+  undefined *puVar3;
   int iVar4;
   int iVar5;
-  undefined1 *puVar6;
+  int iVar6;
+  undefined1 *puVar7;
   undefined1 local_14 [16];
   
-  iVar3 = GetDMScriptRoot();
-  if (*(int *)(iVar3 + 0x4c) != 0) {
+  puVar3 = GetDMScriptRoot();
+  if (*(int *)(puVar3 + 0x4c) != 0) {
     GetDMScriptRoot();
     GetDMScriptRoot();
     cVar2 = FUN_004a6b30();
@@ -273,23 +284,23 @@ void __stdcall SetTerrainColorData(int x,int y,float r,float g,float b,float a)
       GetDMScriptRoot();
       cVar2 = FUN_004a6b30();
       if (cVar2 != '\0') {
-        iVar3 = GetDMScriptRoot();
-        uVar1 = *(uint *)(*(int *)(*(int *)(iVar3 + 0x4c) + 0x5c) + 8);
-        iVar3 = (int)uVar1 >> 1;
-        if (iVar3 < 0) {
-          iVar3 = iVar3 + (uint)((uVar1 & 1) != 0);
-        }
-        iVar4 = GetDMScriptRoot();
-        uVar1 = *(uint *)(*(int *)(*(int *)(iVar4 + 0x4c) + 0x5c) + 0xc);
+        puVar3 = GetDMScriptRoot();
+        uVar1 = *(uint *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x5c) + 8);
         iVar4 = (int)uVar1 >> 1;
         if (iVar4 < 0) {
           iVar4 = iVar4 + (uint)((uVar1 & 1) != 0);
         }
+        puVar3 = GetDMScriptRoot();
+        uVar1 = *(uint *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x5c) + 0xc);
+        iVar5 = (int)uVar1 >> 1;
+        if (iVar5 < 0) {
+          iVar5 = iVar5 + (uint)((uVar1 & 1) != 0);
+        }
         FUN_004a225c(local_14);
-        puVar6 = local_14;
-        iVar5 = GetDMScriptRoot();
-        iVar5 = FUN_007101f8(*(undefined4 *)(iVar5 + 0x4c));
-        FUN_0082ec0c(*(undefined4 *)(iVar5 + 200),x + iVar3,iVar4 - y,puVar6);
+        puVar7 = local_14;
+        puVar3 = GetDMScriptRoot();
+        iVar6 = FUN_007101f8(*(undefined4 *)(puVar3 + 0x4c));
+        FUN_0082ec0c(*(undefined4 *)(iVar6 + 200),x + iVar4,iVar5 - y,puVar7);
       }
     }
   }
@@ -306,13 +317,14 @@ void __stdcall SetTerrainColorData(int x,int y,float r,float g,float b,float a)
 void __stdcall SetTerrainColorMode(int mode)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) != 0) {
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_007101f8(*(undefined4 *)(iVar1 + 0x4c));
-    FUN_00818690(*(undefined4 *)(iVar1 + 0xcc),(undefined1)mode);
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_007101f8(*(undefined4 *)(puVar1 + 0x4c));
+    FUN_00818690(*(undefined4 *)(iVar2 + 0xcc),(undefined1)mode);
   }
   return;
 }
@@ -327,11 +339,12 @@ void __stdcall SetTerrainColorMode(int mode)
 void __stdcall SetTerrainRayCastPrecison(float val)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f8(*(undefined4 *)(iVar1 + 0x4c));
-  *(float *)(iVar1 + 0xec) = val;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f8(*(undefined4 *)(puVar1 + 0x4c));
+  *(float *)(iVar2 + 0xec) = val;
   return;
 }
 
@@ -345,26 +358,27 @@ void __stdcall SetTerrainRayCastPrecison(float val)
 void __stdcall SetTerrainVisible(bool val)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
   if (val) {
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_007101f8(*(undefined4 *)(iVar1 + 0x4c));
-    *(undefined1 *)(*(int *)(iVar1 + 0xcc) + 0xc9) = 0;
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_007101f8(*(undefined4 *)(iVar1 + 0x4c));
-    (**(code **)(**(int **)(iVar1 + 0xcc) + 0x38))(*(int **)(iVar1 + 0xcc),1);
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_007101f8(*(undefined4 *)(puVar1 + 0x4c));
+    *(undefined1 *)(*(int *)(iVar2 + 0xcc) + 0xc9) = 0;
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_007101f8(*(undefined4 *)(puVar1 + 0x4c));
+    (**(code **)(**(int **)(iVar2 + 0xcc) + 0x38))(*(int **)(iVar2 + 0xcc),1);
   }
   else {
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_007101f8(*(undefined4 *)(iVar1 + 0x4c));
-    *(undefined4 *)(*(int *)(iVar1 + 0xcc) + 0x14c) = 0;
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_007101f8(*(undefined4 *)(iVar1 + 0x4c));
-    *(undefined1 *)(*(int *)(iVar1 + 0xcc) + 0xc9) = 2;
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_007101f8(*(undefined4 *)(iVar1 + 0x4c));
-    (**(code **)(**(int **)(iVar1 + 0xcc) + 0x38))(*(int **)(iVar1 + 0xcc),0);
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_007101f8(*(undefined4 *)(puVar1 + 0x4c));
+    *(undefined4 *)(*(int *)(iVar2 + 0xcc) + 0x14c) = 0;
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_007101f8(*(undefined4 *)(puVar1 + 0x4c));
+    *(undefined1 *)(*(int *)(iVar2 + 0xcc) + 0xc9) = 2;
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_007101f8(*(undefined4 *)(puVar1 + 0x4c));
+    (**(code **)(**(int **)(iVar2 + 0xcc) + 0x38))(*(int **)(iVar2 + 0xcc),0);
   }
   return;
 }
@@ -379,11 +393,12 @@ void __stdcall SetTerrainVisible(bool val)
 void __stdcall TerrainBordersNormalize(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f8(*(undefined4 *)(iVar1 + 0x4c));
-  FUN_007893c8(*(undefined4 *)(iVar1 + 0xe8));
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f8(*(undefined4 *)(puVar1 + 0x4c));
+  FUN_007893c8(*(undefined4 *)(iVar2 + 0xe8));
   return;
 }
 
@@ -397,14 +412,15 @@ void __stdcall TerrainBordersNormalize(void)
 void __stdcall TerrainBordersSmooth(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f8(*(undefined4 *)(iVar1 + 0x4c));
-  FUN_0077b6e4(*(undefined4 *)(iVar1 + 0xe8));
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f8(*(undefined4 *)(iVar1 + 0x4c));
-  FUN_0077aa2c(*(undefined4 *)(iVar1 + 0xe8));
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f8(*(undefined4 *)(puVar1 + 0x4c));
+  FUN_0077b6e4(*(undefined4 *)(iVar2 + 0xe8));
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f8(*(undefined4 *)(puVar1 + 0x4c));
+  FUN_0077aa2c(*(undefined4 *)(iVar2 + 0xe8));
   return;
 }
 
@@ -418,25 +434,26 @@ void __stdcall TerrainBordersSmooth(void)
 void __stdcall TerrainUpdate(bool terrainupdate,bool horizontexture)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) != 0) {
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
     if (terrainupdate) {
-      iVar1 = GetDMScriptRoot();
-      iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-      FUN_0080d024(*(undefined4 *)(iVar1 + 0xb4));
+      puVar1 = GetDMScriptRoot();
+      iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+      FUN_0080d024(*(undefined4 *)(iVar2 + 0xb4));
     }
     if (horizontexture) {
-      iVar1 = GetDMScriptRoot();
-      iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-      if (*(char *)(*(int *)(iVar1 + 0x144) + 0x104) != '\0') {
-        iVar1 = GetDMScriptRoot();
-        iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-        *(undefined1 *)(*(int *)(*(int *)(iVar1 + 0xb4) + 0xcc) + 0x169) = 1;
-        iVar1 = GetDMScriptRoot();
-        iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-        FUN_00778268(*(undefined4 *)(iVar1 + 0x144));
+      puVar1 = GetDMScriptRoot();
+      iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+      if (*(char *)(*(int *)(iVar2 + 0x144) + 0x104) != '\0') {
+        puVar1 = GetDMScriptRoot();
+        iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+        *(undefined1 *)(*(int *)(*(int *)(iVar2 + 0xb4) + 0xcc) + 0x169) = 1;
+        puVar1 = GetDMScriptRoot();
+        iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+        FUN_00778268(*(undefined4 *)(iVar2 + 0x144));
       }
     }
   }

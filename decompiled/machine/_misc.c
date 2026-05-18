@@ -51,10 +51,10 @@ void __stdcall MachineLibrarySaveSerialsToFile(char *filename)
 void __stdcall MachineLibraryToSerialTypes(bool clean)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   
-  uVar1 = GetDMScriptRoot();
-  FUN_0070bef0(uVar1,clean);
+  puVar1 = GetDMScriptRoot();
+  FUN_0070bef0(puVar1,clean);
   return;
 }
 
@@ -259,30 +259,31 @@ void __stdcall QueryMachineExecuteState(char *state,int exechandle,char *execeve
 
 {
   undefined4 uVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
+  undefined4 uVar4;
   
   uVar1 = FUN_00895358(PTR_PTR_008fcb94,7,execevent,0);
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00705fb8(uVar2,exechandle);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_00705fb8(puVar2,exechandle);
   if (iVar3 == 0) {
-    uVar2 = GetDMScriptRoot();
-    iVar3 = FUN_00705f70(uVar2,exechandle);
+    puVar2 = GetDMScriptRoot();
+    iVar3 = FUN_00705f70(puVar2,exechandle);
     if (iVar3 == 0) {
       GetDMScriptRoot();
-      uVar2 = FUN_00705e48();
-      FUN_005e2ae0(uVar2,state,0,uVar1);
+      uVar4 = FUN_00705e48();
+      FUN_005e2ae0(uVar4,state,0,uVar1);
     }
     else {
       GetDMScriptRoot();
-      uVar2 = FUN_00705e48();
-      FUN_005e2ae0(uVar2,state,exechandle,uVar1);
+      uVar4 = FUN_00705e48();
+      FUN_005e2ae0(uVar4,state,exechandle,uVar1);
     }
   }
   else {
     GetDMScriptRoot();
-    uVar2 = FUN_00705e48();
-    FUN_005e2ae0(uVar2,state,exechandle,uVar1);
+    uVar4 = FUN_00705e48();
+    FUN_005e2ae0(uVar4,state,exechandle,uVar1);
   }
   return;
 }
@@ -314,11 +315,11 @@ bool __stdcall QueryMachineIsExecutedEvent(void)
 bool __stdcall QueryMachineIsQueryHandle(int handle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00705fb8(uVar1,handle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00705fb8(puVar1,handle);
   return iVar2 != 0;
 }
 
@@ -332,11 +333,11 @@ bool __stdcall QueryMachineIsQueryHandle(int handle)
 bool __stdcall QueryMachineIsResultHandle(int handle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00705f70(uVar1,handle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00705f70(puVar1,handle);
   return iVar2 != 0;
 }
 

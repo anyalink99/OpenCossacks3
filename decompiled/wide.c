@@ -172,29 +172,27 @@ int __stdcall WideStringLength(int arg)
 void __stdcall WideStringLoadStringLocaleTableItem(int argres,char *skey)
 
 {
-  undefined1 *puVar1;
-  int iVar2;
-  int iVar3;
+  int iVar1;
+  undefined *puVar2;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_18;
   undefined1 *puStack_14;
   undefined1 *puStack_10;
-  undefined4 local_8;
+  char *local_8;
   
   puStack_10 = &stack0xfffffffc;
-  local_8 = 0;
+  local_8 = (char *)0x0;
   puStack_14 = &LAB_0060ec28;
   uStack_18 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_18;
-  iVar2 = FUN_004a6e54(argres,0,0xff);
-  iVar3 = GetDMScriptRoot();
-  FUN_005ddbe8(*(undefined4 *)(*(int *)(*(int *)(iVar3 + 0x4c) + 0x50) + 0x138),skey,&local_8);
-  FUN_00405cf8(&DAT_009044d0 + iVar2 * 4,local_8);
-  puVar1 = puStack_10;
+  iVar1 = FUN_004a6e54(argres,0,0xff);
+  puVar2 = GetDMScriptRoot();
+  FUN_005ddbe8(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x138),skey,&local_8);
+  FUN_00405cf8(&DAT_009044d0 + iVar1 * 4,local_8);
   *in_FS_OFFSET = uStack_18;
   puStack_10 = &LAB_0060ec2f;
   puStack_14 = (undefined1 *)0x60ec27;
-  _System_LStrClr(&local_8,uStack_18,puVar1);
+  _System_LStrClr(&local_8);
   return;
 }
 
@@ -209,33 +207,31 @@ void __stdcall WideStringLoadStringLocaleTableItem(int argres,char *skey)
 void __stdcall WideStringLoadStringLocaleTableListItemByID(int argres,char *sid,char *skey)
 
 {
-  undefined1 *puVar1;
-  int iVar2;
-  int iVar3;
+  int iVar1;
+  undefined *puVar2;
   int *in_FS_OFFSET;
-  undefined4 *puVar4;
-  undefined4 uVar5;
+  char **ppcVar3;
+  undefined4 uVar4;
   undefined1 *puStack_18;
   undefined1 *puStack_14;
   undefined1 *puStack_10;
-  undefined4 local_8;
+  char *local_8;
   
   puStack_10 = &stack0xfffffffc;
-  local_8 = 0;
+  local_8 = (char *)0x0;
   puStack_14 = &LAB_0060ee1a;
   puStack_18 = (undefined1 *)*in_FS_OFFSET;
   *in_FS_OFFSET = (int)&puStack_18;
-  iVar2 = FUN_004a6e54(argres,0,0xff);
-  uVar5 = 0;
-  puVar4 = &local_8;
-  iVar3 = GetDMScriptRoot();
-  FUN_005de22c(*(undefined4 *)(*(int *)(*(int *)(iVar3 + 0x4c) + 0x50) + 0x13c),sid,skey,puVar4,
-               uVar5);
-  FUN_00405cf8(&DAT_009044d0 + iVar2 * 4,local_8);
-  puVar1 = puStack_18;
-  *in_FS_OFFSET = (int)puVar4;
+  iVar1 = FUN_004a6e54(argres,0,0xff);
+  uVar4 = 0;
+  ppcVar3 = &local_8;
+  puVar2 = GetDMScriptRoot();
+  FUN_005de22c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x13c),sid,skey,ppcVar3,
+               uVar4);
+  FUN_00405cf8(&DAT_009044d0 + iVar1 * 4,local_8);
+  *in_FS_OFFSET = (int)ppcVar3;
   puStack_18 = &LAB_0060ee21;
-  _System_LStrClr(&local_8,puVar4,puVar1);
+  _System_LStrClr(&local_8);
   return;
 }
 
@@ -250,33 +246,31 @@ void __stdcall WideStringLoadStringLocaleTableListItemByID(int argres,char *sid,
 void __stdcall WideStringLoadStringLocaleTableListItemByIndex(int argres,int ind,char *skey)
 
 {
-  undefined1 *puVar1;
-  int iVar2;
-  int iVar3;
+  int iVar1;
+  undefined *puVar2;
   int *in_FS_OFFSET;
-  undefined4 *puVar4;
-  undefined4 uVar5;
+  char **ppcVar3;
+  undefined4 uVar4;
   undefined1 *puStack_18;
   undefined1 *puStack_14;
   undefined1 *puStack_10;
-  undefined4 local_8;
+  char *local_8;
   
   puStack_10 = &stack0xfffffffc;
-  local_8 = 0;
+  local_8 = (char *)0x0;
   puStack_14 = &LAB_0060ed22;
   puStack_18 = (undefined1 *)*in_FS_OFFSET;
   *in_FS_OFFSET = (int)&puStack_18;
-  iVar2 = FUN_004a6e54(argres,0,0xff);
-  uVar5 = 0;
-  puVar4 = &local_8;
-  iVar3 = GetDMScriptRoot();
-  FUN_005de18c(*(undefined4 *)(*(int *)(*(int *)(iVar3 + 0x4c) + 0x50) + 0x13c),ind,skey,puVar4,
-               uVar5);
-  FUN_00405cf8(&DAT_009044d0 + iVar2 * 4,local_8);
-  puVar1 = puStack_18;
-  *in_FS_OFFSET = (int)puVar4;
+  iVar1 = FUN_004a6e54(argres,0,0xff);
+  uVar4 = 0;
+  ppcVar3 = &local_8;
+  puVar2 = GetDMScriptRoot();
+  FUN_005de18c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x13c),ind,skey,ppcVar3,
+               uVar4);
+  FUN_00405cf8(&DAT_009044d0 + iVar1 * 4,local_8);
+  *in_FS_OFFSET = (int)ppcVar3;
   puStack_18 = &LAB_0060ed29;
-  _System_LStrClr(&local_8,puVar4,puVar1);
+  _System_LStrClr(&local_8);
   return;
 }
 
@@ -307,39 +301,37 @@ void __stdcall WideStringLoadToString(char **str,int argres)
 void __stdcall WideStringLoadToStringCoded(char **str,int argres)
 
 {
-  undefined1 *puVar1;
+  int iVar1;
   int iVar2;
   int iVar3;
-  int iVar4;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_20;
   undefined1 *puStack_1c;
   undefined1 *puStack_18;
-  undefined4 local_8;
+  char *local_8;
   
   puStack_18 = &stack0xfffffffc;
-  local_8 = 0;
+  local_8 = (char *)0x0;
   puStack_1c = &LAB_0060eee0;
   uStack_20 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_20;
-  iVar2 = FUN_004a6e54(argres,0,0xff);
+  iVar1 = FUN_004a6e54(argres,0,0xff);
   _System_LStrClr(str);
-  iVar3 = FUN_00405d84(*(undefined4 *)(&DAT_009044d0 + iVar2 * 4));
-  if (0 < iVar3) {
-    iVar4 = 1;
+  iVar2 = FUN_00405d84(*(undefined4 *)(&DAT_009044d0 + iVar1 * 4));
+  if (0 < iVar2) {
+    iVar3 = 1;
     do {
-      FUN_0040c950(*(undefined2 *)(*(int *)(&DAT_009044d0 + iVar2 * 4) + -2 + iVar4 * 2),4,&local_8)
+      FUN_0040c950(*(undefined2 *)(*(int *)(&DAT_009044d0 + iVar1 * 4) + -2 + iVar3 * 2),4,&local_8)
       ;
       FUN_004056c8(str,local_8);
-      iVar4 = iVar4 + 1;
-      iVar3 = iVar3 + -1;
-    } while (iVar3 != 0);
+      iVar3 = iVar3 + 1;
+      iVar2 = iVar2 + -1;
+    } while (iVar2 != 0);
   }
-  puVar1 = puStack_18;
   *in_FS_OFFSET = uStack_20;
   puStack_18 = &LAB_0060eee7;
   puStack_1c = (undefined1 *)0x60eedf;
-  _System_LStrClr(&local_8,uStack_20,puVar1);
+  _System_LStrClr(&local_8);
   return;
 }
 
@@ -355,7 +347,7 @@ void __stdcall WideStringLoadWideLocaleTableItem(int argres,char *skey)
 {
   undefined1 *puVar1;
   int iVar2;
-  int iVar3;
+  undefined *puVar3;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_18;
   undefined1 *puStack_14;
@@ -368,8 +360,8 @@ void __stdcall WideStringLoadWideLocaleTableItem(int argres,char *skey)
   uStack_18 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_18;
   iVar2 = FUN_004a6e54(argres,0,0xff);
-  iVar3 = GetDMScriptRoot();
-  FUN_005ded98(*(undefined4 *)(*(int *)(*(int *)(iVar3 + 0x4c) + 0x50) + 0x140),skey,&local_8);
+  puVar3 = GetDMScriptRoot();
+  FUN_005ded98(*(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x50) + 0x140),skey,&local_8);
   FUN_00405b84(&DAT_009044d0 + iVar2 * 4,local_8);
   puVar1 = puStack_10;
   *in_FS_OFFSET = uStack_18;
@@ -392,7 +384,7 @@ void __stdcall WideStringLoadWideLocaleTableListItemByID(int argres,char *sid,ch
 {
   undefined1 *puVar1;
   int iVar2;
-  int iVar3;
+  undefined *puVar3;
   undefined4 *in_FS_OFFSET;
   undefined4 *puVar4;
   undefined4 uStack_18;
@@ -407,8 +399,8 @@ void __stdcall WideStringLoadWideLocaleTableListItemByID(int argres,char *sid,ch
   *in_FS_OFFSET = &uStack_18;
   iVar2 = FUN_004a6e54(argres,0,0xff);
   puVar4 = &local_8;
-  iVar3 = GetDMScriptRoot();
-  FUN_005df00c(*(undefined4 *)(*(int *)(*(int *)(iVar3 + 0x4c) + 0x50) + 0x144),sid,skey,puVar4);
+  puVar3 = GetDMScriptRoot();
+  FUN_005df00c(*(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x50) + 0x144),sid,skey,puVar4);
   FUN_00405b84(&DAT_009044d0 + iVar2 * 4,local_8);
   puVar1 = puStack_10;
   *in_FS_OFFSET = uStack_18;
@@ -431,7 +423,7 @@ void __stdcall WideStringLoadWideLocaleTableListItemByIndex(int argres,int ind,c
 {
   undefined1 *puVar1;
   int iVar2;
-  int iVar3;
+  undefined *puVar3;
   undefined4 *in_FS_OFFSET;
   undefined4 *puVar4;
   undefined4 uStack_18;
@@ -446,8 +438,8 @@ void __stdcall WideStringLoadWideLocaleTableListItemByIndex(int argres,int ind,c
   *in_FS_OFFSET = &uStack_18;
   iVar2 = FUN_004a6e54(argres,0,0xff);
   puVar4 = &local_8;
-  iVar3 = GetDMScriptRoot();
-  FUN_005defc0(*(undefined4 *)(*(int *)(*(int *)(iVar3 + 0x4c) + 0x50) + 0x144),ind,skey,puVar4);
+  puVar3 = GetDMScriptRoot();
+  FUN_005defc0(*(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x50) + 0x144),ind,skey,puVar4);
   FUN_00405b84(&DAT_009044d0 + iVar2 * 4,local_8);
   puVar1 = puStack_10;
   *in_FS_OFFSET = uStack_18;

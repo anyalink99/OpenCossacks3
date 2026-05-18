@@ -119,6 +119,24 @@ NAMES = [
      "non-zero if Obj's vtable matches TClass (or its descendant). "
      "Used everywhere — handle validation, dynamic dispatch, type "
      "guards. ~700 callers."),
+    ("0x00404574", "_TObject_Free",
+     "Delphi RTL TObject.Free analog: virtual destructor call via "
+     "vtable[-4] (the Destroy slot). Body: if (obj) (**vtable[-4])(obj, 1). "
+     "530+ callers — every TObject lifetime termination."),
+    ("0x00404944", "_System_FinalizeRecord",
+     "Delphi RTL record-finalize helper: calls vtable[-0x1c] = "
+     "vmtFinalize on the object. Used in countless cleanup paths. "
+     "700+ callers."),
+    ("0x00405424", "_System_LStrArrayClr",
+     "Loop variant of _System_LStrClr — clears an array of AnsiStrings "
+     "with refcount decrement. Takes (array_ptr, count). 600+ callers."),
+    ("0x0040be30", "_System_LStrEqu",
+     "AnsiString equality check. Returns 1 if equal, 0 otherwise. "
+     "Compares length-prefix at (-4) first, then byte-compare via "
+     "FUN_0040bddc. ~280 callers."),
+    ("0x00404544", "_System_FinallyHandler",
+     "SEH 'finally' wrapper for Delphi try-finally. Calls "
+     "_System_InitializeRecord and FUN_004048ec for unwind. ~330 callers."),
 
     # === Delphi RTL helpers (64-bit math on 32-bit ISA) ===
     ("0x00406718", "_System_Mul64",

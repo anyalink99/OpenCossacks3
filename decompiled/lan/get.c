@@ -36,25 +36,26 @@
 char * __stdcall LanGetClientHostByIndex(int aindex)
 
 {
-  int iVar1;
+  undefined *puVar1;
   uint uVar2;
-  char *pcVar3;
+  int iVar3;
+  char *pcVar4;
   uint in_stack_00000008;
   
-  iVar1 = GetDMScriptRoot();
-  uVar2 = FUN_005bab34(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c));
+  puVar1 = GetDMScriptRoot();
+  uVar2 = FUN_005bab34(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c));
   if ((int)uVar2 < 0) {
     if ((int)uVar2 >> 0x1f < 1) goto LAB_006855a7;
   }
   else if (uVar2 <= in_stack_00000008) {
 LAB_006855a7:
-    pcVar3 = (char *)_System_LStrClr(aindex,uVar2);
-    return pcVar3;
+    pcVar4 = _System_LStrClr((char **)aindex);
+    return pcVar4;
   }
-  iVar1 = GetDMScriptRoot((int)uVar2 >> 0x1f);
-  iVar1 = FUN_005baae0(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c),in_stack_00000008);
-  pcVar3 = (char *)_System_LStrAsg(aindex,*(undefined4 *)(iVar1 + 8));
-  return pcVar3;
+  puVar1 = GetDMScriptRoot();
+  iVar3 = FUN_005baae0(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),in_stack_00000008);
+  _System_LStrAsg((char **)aindex,*(char **)(iVar3 + 8));
+  return (char *)aindex;
 }
 
 
@@ -67,11 +68,12 @@ LAB_006855a7:
 int __stdcall LanGetClientIDByIndex(int aindex)
 
 {
-  int iVar1;
+  undefined *puVar1;
   uint uVar2;
+  int iVar3;
   
-  iVar1 = GetDMScriptRoot();
-  uVar2 = FUN_005bab34(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c));
+  puVar1 = GetDMScriptRoot();
+  uVar2 = FUN_005bab34(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c));
   if ((int)uVar2 < 0) {
     if ((int)uVar2 >> 0x1f < 1) {
       return 0;
@@ -80,9 +82,9 @@ int __stdcall LanGetClientIDByIndex(int aindex)
   else if (uVar2 <= (uint)aindex) {
     return 0;
   }
-  iVar1 = GetDMScriptRoot((int)uVar2 >> 0x1f,uVar2);
-  iVar1 = FUN_005baae0(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c),aindex);
-  return *(int *)(iVar1 + 0x10);
+  puVar1 = GetDMScriptRoot();
+  iVar3 = FUN_005baae0(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),aindex);
+  return *(int *)(iVar3 + 0x10);
 }
 
 
@@ -95,21 +97,22 @@ int __stdcall LanGetClientIDByIndex(int aindex)
 int __stdcall LanGetClientIndexByID(int aid)
 
 {
-  int iVar1;
+  undefined *puVar1;
   int iVar2;
+  int iVar3;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_005bab34(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c));
-  iVar1 = iVar1 + -1;
-  if (-1 < iVar1) {
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_005bab34(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c));
+  iVar2 = iVar2 + -1;
+  if (-1 < iVar2) {
     do {
-      iVar2 = GetDMScriptRoot();
-      iVar2 = FUN_005baae0(*(undefined4 *)(*(int *)(iVar2 + 0x4c) + 0x6c),iVar1);
-      if (aid == *(int *)(iVar2 + 0x10)) {
-        return iVar1;
+      puVar1 = GetDMScriptRoot();
+      iVar3 = FUN_005baae0(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),iVar2);
+      if (aid == *(int *)(iVar3 + 0x10)) {
+        return iVar2;
       }
-      iVar1 = iVar1 + -1;
-    } while (iVar1 != -1);
+      iVar2 = iVar2 + -1;
+    } while (iVar2 != -1);
   }
   return -1;
 }
@@ -124,25 +127,26 @@ int __stdcall LanGetClientIndexByID(int aid)
 char * __stdcall LanGetClientNameByIndex(int aindex)
 
 {
-  int iVar1;
+  undefined *puVar1;
   uint uVar2;
-  char *pcVar3;
+  int iVar3;
+  char *pcVar4;
   uint in_stack_00000008;
   
-  iVar1 = GetDMScriptRoot();
-  uVar2 = FUN_005bab34(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c));
+  puVar1 = GetDMScriptRoot();
+  uVar2 = FUN_005bab34(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c));
   if ((int)uVar2 < 0) {
     if ((int)uVar2 >> 0x1f < 1) goto LAB_00685607;
   }
   else if (uVar2 <= in_stack_00000008) {
 LAB_00685607:
-    pcVar3 = (char *)_System_LStrClr(aindex,uVar2);
-    return pcVar3;
+    pcVar4 = _System_LStrClr((char **)aindex);
+    return pcVar4;
   }
-  iVar1 = GetDMScriptRoot((int)uVar2 >> 0x1f);
-  iVar1 = FUN_005baae0(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c),in_stack_00000008);
-  pcVar3 = (char *)_System_LStrAsg(aindex,*(undefined4 *)(iVar1 + 8));
-  return pcVar3;
+  puVar1 = GetDMScriptRoot();
+  iVar3 = FUN_005baae0(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),in_stack_00000008);
+  _System_LStrAsg((char **)aindex,*(char **)(iVar3 + 8));
+  return (char *)aindex;
 }
 
 
@@ -155,25 +159,26 @@ LAB_00685607:
 char * __stdcall LanGetClientPlayerNameByIndex(int aindex)
 
 {
-  int iVar1;
+  undefined *puVar1;
   uint uVar2;
-  char *pcVar3;
+  int iVar3;
+  char *pcVar4;
   uint in_stack_00000008;
   
-  iVar1 = GetDMScriptRoot();
-  uVar2 = FUN_005bab34(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c));
+  puVar1 = GetDMScriptRoot();
+  uVar2 = FUN_005bab34(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c));
   if ((int)uVar2 < 0) {
     if ((int)uVar2 >> 0x1f < 1) goto LAB_006856ff;
   }
   else if (uVar2 <= in_stack_00000008) {
 LAB_006856ff:
-    pcVar3 = (char *)_System_LStrClr(aindex,uVar2);
-    return pcVar3;
+    pcVar4 = _System_LStrClr((char **)aindex);
+    return pcVar4;
   }
-  iVar1 = GetDMScriptRoot((int)uVar2 >> 0x1f);
-  iVar1 = FUN_005baae0(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c),in_stack_00000008);
-  pcVar3 = (char *)_System_LStrAsg(aindex,*(undefined4 *)(iVar1 + 4));
-  return pcVar3;
+  puVar1 = GetDMScriptRoot();
+  iVar3 = FUN_005baae0(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),in_stack_00000008);
+  _System_LStrAsg((char **)aindex,*(char **)(iVar3 + 4));
+  return (char *)aindex;
 }
 
 
@@ -186,11 +191,12 @@ LAB_006856ff:
 bool __stdcall LanGetClientSpecByIndex(int aindex)
 
 {
-  int iVar1;
+  undefined *puVar1;
   uint uVar2;
+  int iVar3;
   
-  iVar1 = GetDMScriptRoot();
-  uVar2 = FUN_005bab34(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c));
+  puVar1 = GetDMScriptRoot();
+  uVar2 = FUN_005bab34(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c));
   if ((int)uVar2 < 0) {
     if ((int)uVar2 >> 0x1f < 1) {
       return false;
@@ -199,9 +205,9 @@ bool __stdcall LanGetClientSpecByIndex(int aindex)
   else if (uVar2 <= (uint)aindex) {
     return false;
   }
-  iVar1 = GetDMScriptRoot((int)uVar2 >> 0x1f,uVar2);
-  iVar1 = FUN_005baae0(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c),aindex);
-  return (bool)*(undefined1 *)(iVar1 + 0xc);
+  puVar1 = GetDMScriptRoot();
+  iVar3 = FUN_005baae0(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),aindex);
+  return (bool)*(undefined1 *)(iVar3 + 0xc);
 }
 
 
@@ -214,13 +220,14 @@ bool __stdcall LanGetClientSpecByIndex(int aindex)
 int __stdcall LanGetClientsCount(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(char *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x1c) != '\0') {
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_005bab34(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c));
-    return iVar1;
+  puVar1 = GetDMScriptRoot();
+  if (*(char *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x1c) != '\0') {
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_005bab34(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c));
+    return iVar2;
   }
   return 0;
 }
@@ -235,10 +242,10 @@ int __stdcall LanGetClientsCount(void)
 int __stdcall LanGetCustErrCode(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  return *(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0xd0);
+  puVar1 = GetDMScriptRoot();
+  return *(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0xd0);
 }
 
 
@@ -251,10 +258,10 @@ int __stdcall LanGetCustErrCode(void)
 int __stdcall LanGetCustErrEvent(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  return *(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0xcc);
+  puVar1 = GetDMScriptRoot();
+  return *(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0xcc);
 }
 
 
@@ -267,10 +274,10 @@ int __stdcall LanGetCustErrEvent(void)
 bool __stdcall LanGetCustErrHandler(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  return (bool)*(undefined1 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0xc9);
+  puVar1 = GetDMScriptRoot();
+  return (bool)*(undefined1 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0xc9);
 }
 
 
@@ -283,10 +290,10 @@ bool __stdcall LanGetCustErrHandler(void)
 bool __stdcall LanGetNoDelayOption(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  return (bool)*(undefined1 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 200);
+  puVar1 = GetDMScriptRoot();
+  return (bool)*(undefined1 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 200);
 }
 
 
@@ -299,12 +306,12 @@ bool __stdcall LanGetNoDelayOption(void)
 void __stdcall LanGetOptimizedMinMaxFloat(float *min,float max)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  *min = *(float *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x140);
-  iVar1 = GetDMScriptRoot();
-  *(undefined4 *)max = *(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x144);
+  puVar1 = GetDMScriptRoot();
+  *min = *(float *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x140);
+  puVar1 = GetDMScriptRoot();
+  *(undefined4 *)max = *(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x144);
   return;
 }
 
@@ -332,10 +339,10 @@ void __stdcall LanGetOptimizedMinMaxFloatDef(float *min,float max)
 int __stdcall LanGetOptimizedPackage(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  return *(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x13c);
+  puVar1 = GetDMScriptRoot();
+  return *(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x13c);
 }
 
 
@@ -360,10 +367,10 @@ int __stdcall LanGetOptimizedPackageDef(void)
 int __stdcall LanGetParserID(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  return *(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x78);
+  puVar1 = GetDMScriptRoot();
+  return *(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x78);
 }
 
 
@@ -376,11 +383,12 @@ int __stdcall LanGetParserID(void)
 int __stdcall LanGetSendDataThreadCount(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_005bb308(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0xc4));
-  return iVar1;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_005bb308(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0xc4));
+  return iVar2;
 }
 
 
@@ -393,10 +401,10 @@ int __stdcall LanGetSendDataThreadCount(void)
 bool __stdcall LanGetSendDataThreadEnabled(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  return (bool)*(undefined1 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x133);
+  puVar1 = GetDMScriptRoot();
+  return (bool)*(undefined1 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x133);
 }
 
 
@@ -409,29 +417,29 @@ bool __stdcall LanGetSendDataThreadEnabled(void)
 bool __stdcall LanGetServerInfoToParser(int aip,int aparserhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int *piVar3;
   bool bVar4;
   
   bVar4 = false;
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070643c(uVar1,aparserhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0070643c(puVar1,aparserhandle);
   if (iVar2 != 0) {
     FUN_00895878(aparserhandle);
-    iVar2 = GetDMScriptRoot();
-    if (*(int *)(*(int *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x24) + 0x1c) == aip) {
-      iVar2 = GetDMScriptRoot();
-      piVar3 = *(int **)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x24);
+    puVar1 = GetDMScriptRoot();
+    if (*(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x24) + 0x1c) == aip) {
+      puVar1 = GetDMScriptRoot();
+      piVar3 = *(int **)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x24);
       (**(code **)(*piVar3 + 0x10))(piVar3,aparserhandle);
       bVar4 = true;
     }
     else {
-      iVar2 = GetDMScriptRoot();
-      iVar2 = FUN_005baab0(*(undefined4 *)(*(int *)(iVar2 + 0x4c) + 0x6c),aip);
+      puVar1 = GetDMScriptRoot();
+      iVar2 = FUN_005baab0(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),aip);
       if (iVar2 != 0) {
-        iVar2 = GetDMScriptRoot();
-        piVar3 = (int *)FUN_005baab0(*(undefined4 *)(*(int *)(iVar2 + 0x4c) + 0x6c),aip);
+        puVar1 = GetDMScriptRoot();
+        piVar3 = (int *)FUN_005baab0(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),aip);
         (**(code **)(*piVar3 + 0x10))(piVar3,aparserhandle);
         bVar4 = true;
       }
@@ -450,25 +458,25 @@ bool __stdcall LanGetServerInfoToParser(int aip,int aparserhandle)
 void __stdcall LanGetServersListToParser(int aparserhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
-  int iVar3;
+  undefined4 uVar3;
   int *piVar4;
   int iVar5;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070643c(uVar1,aparserhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0070643c(puVar1,aparserhandle);
   if (iVar2 != 0) {
     FUN_00895878(aparserhandle);
-    iVar2 = GetDMScriptRoot();
-    iVar2 = FUN_005baaa8(*(undefined4 *)(*(int *)(iVar2 + 0x4c) + 0x6c));
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_005baaa8(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c));
     if (-1 < iVar2 + -1) {
       iVar5 = 0;
       do {
-        uVar1 = FUN_00895430(aparserhandle,&DAT_00684258);
-        iVar3 = GetDMScriptRoot();
-        piVar4 = (int *)FUN_005baa84(*(undefined4 *)(*(int *)(iVar3 + 0x4c) + 0x6c),iVar5);
-        (**(code **)(*piVar4 + 0x10))(piVar4,uVar1);
+        uVar3 = FUN_00895430(aparserhandle,&DAT_00684258);
+        puVar1 = GetDMScriptRoot();
+        piVar4 = (int *)FUN_005baa84(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),iVar5);
+        (**(code **)(*piVar4 + 0x10))(piVar4,uVar3);
         iVar5 = iVar5 + 1;
         iVar2 = iVar2 + -1;
       } while (iVar2 != 0);

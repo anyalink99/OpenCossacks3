@@ -12301,12 +12301,12 @@ BSTR * thunk_FUN_00405b84(BSTR *param_1,OLECHAR *param_2)
 //   callers: FUN_00406ba4
 
 
-int thunk_FUN_00406270(int param_1,char *param_2,int param_3)
+char ** thunk_FUN_00406270(char **param_1,char *param_2,int param_3)
 
 {
   char cVar1;
   bool bVar2;
-  int iVar3;
+  char **ppcVar3;
   uint uVar4;
   int iVar5;
   int iVar6;
@@ -12316,10 +12316,10 @@ int thunk_FUN_00406270(int param_1,char *param_2,int param_3)
     uVar4 = (uint)(byte)param_2[1];
     if (cVar1 == '\n') {
       if (param_3 < 2) {
-        _System_LStrClr();
+        _System_LStrClr(param_1);
       }
       else {
-        FUN_00405424(param_1,param_3);
+        _System_LStrArrayClr(param_1,param_3);
       }
     }
     else if (cVar1 == '\v') {
@@ -12331,56 +12331,56 @@ int thunk_FUN_00406270(int param_1,char *param_2,int param_3)
       }
     }
     else {
-      iVar3 = param_1;
+      ppcVar3 = param_1;
       if (cVar1 == '\f') {
         do {
-          FUN_00406258(iVar3);
+          FUN_00406258(ppcVar3);
           iVar6 = param_3 + -1;
           bVar2 = 0 < param_3;
-          iVar3 = iVar3 + 0x10;
+          ppcVar3 = ppcVar3 + 4;
           param_3 = iVar6;
         } while (iVar6 != 0 && bVar2);
       }
       else if (cVar1 == '\r') {
         do {
           iVar6 = *(int *)(param_2 + uVar4 + 2);
-          FUN_00406270(iVar3,**(undefined4 **)(param_2 + uVar4 + 10),
+          FUN_00406270(ppcVar3,**(undefined4 **)(param_2 + uVar4 + 10),
                        *(undefined4 *)(param_2 + uVar4 + 6));
           iVar5 = param_3 + -1;
           bVar2 = 0 < param_3;
-          iVar3 = iVar3 + iVar6;
+          ppcVar3 = (char **)((int)ppcVar3 + iVar6);
           param_3 = iVar5;
         } while (iVar5 != 0 && bVar2);
       }
       else if (cVar1 == '\x0e') {
         do {
           iVar6 = *(int *)(param_2 + uVar4 + 2);
-          FUN_00406224(iVar3,param_2);
+          FUN_00406224(ppcVar3,param_2);
           iVar5 = param_3 + -1;
           bVar2 = 0 < param_3;
-          iVar3 = iVar3 + iVar6;
+          ppcVar3 = (char **)((int)ppcVar3 + iVar6);
           param_3 = iVar5;
         } while (iVar5 != 0 && bVar2);
       }
       else if (cVar1 == '\x0f') {
         do {
-          FUN_0040761c(iVar3);
+          FUN_0040761c(ppcVar3);
           iVar6 = param_3 + -1;
           bVar2 = 0 < param_3;
-          iVar3 = iVar3 + 4;
+          ppcVar3 = ppcVar3 + 1;
           param_3 = iVar6;
         } while (iVar6 != 0 && bVar2);
       }
       else {
         if (cVar1 != '\x11') {
-          iVar3 = FUN_00403064(2);
-          return iVar3;
+          ppcVar3 = (char **)FUN_00403064(2);
+          return ppcVar3;
         }
         do {
-          FUN_00406e7c(iVar3,param_2);
+          FUN_00406e7c(ppcVar3,param_2);
           iVar6 = param_3 + -1;
           bVar2 = 0 < param_3;
-          iVar3 = iVar3 + 4;
+          ppcVar3 = ppcVar3 + 1;
           param_3 = iVar6;
         } while (iVar6 != 0 && bVar2);
       }

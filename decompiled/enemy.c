@@ -24,11 +24,11 @@
 void __stdcall ClearEnemyPlayersByHandle(int plhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
   if (iVar2 != 0) {
     FUN_0078eb98();
   }
@@ -46,14 +46,14 @@ void __stdcall ClearEnemyPlayersByHandle(int plhandle)
 int __stdcall GetEnemyGroupBetweenGroupByHandle(int grhandle,int togrhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
-  uVar1 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(uVar1,togrhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar3 = FUN_007060d8(puVar1,togrhandle);
   if ((iVar2 == 0) || (iVar3 == 0)) {
     iVar2 = 0;
   }
@@ -80,15 +80,15 @@ int __stdcall GetEnemyGroupBetweenGroupByHandle(int grhandle,int togrhandle)
 int __stdcall GetEnemyGroupBetweenGroupInMyFOVByHandle(int grhandle,int togrhandle,float afov)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
   undefined4 extraout_ECX;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
-  uVar1 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(uVar1,togrhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar3 = FUN_007060d8(puVar1,togrhandle);
   if ((iVar2 == 0) || (iVar3 == 0)) {
     iVar2 = 0;
   }
@@ -115,14 +115,14 @@ int __stdcall GetEnemyGroupBetweenGroupInMyFOVByHandle(int grhandle,int togrhand
 int __stdcall GetEnemyGroupBetweenGroupLineByHandle(int grhandle,int togrhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
-  uVar1 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(uVar1,togrhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar3 = FUN_007060d8(puVar1,togrhandle);
   if ((iVar2 == 0) || (iVar3 == 0)) {
     iVar2 = 0;
   }
@@ -149,26 +149,26 @@ int __stdcall GetEnemyGroupBetweenGroupLineByHandle(int grhandle,int togrhandle)
 int __stdcall GetEnemyPlayerHandleByIndex(int playerhandle,int index)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  undefined4 uVar1;
+  undefined *puVar2;
   int iVar3;
-  undefined4 uVar4;
+  int iVar4;
   int iVar5;
   
   iVar5 = 0;
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  if (iVar1 != 0) {
-    uVar2 = GetDMScriptRoot();
-    iVar1 = FUN_00706180(uVar2,playerhandle);
-    if ((iVar1 != 0) && (-1 < index)) {
-      iVar3 = FUN_0078ebd0(iVar1);
-      if (index < iVar3) {
-        iVar1 = FUN_0078e3a8(iVar1,index);
-        uVar2 = *(undefined4 *)(iVar1 + 0xc);
-        GetDMScriptRoot();
-        uVar4 = GetPlayersCollection();
-        iVar5 = FUN_0078f90c(uVar4,uVar2);
+  puVar2 = GetDMScriptRoot();
+  puVar2 = GetPlayersCollection(puVar2);
+  if (puVar2 != (undefined *)0x0) {
+    puVar2 = GetDMScriptRoot();
+    iVar3 = FUN_00706180(puVar2,playerhandle);
+    if ((iVar3 != 0) && (-1 < index)) {
+      iVar4 = FUN_0078ebd0(iVar3);
+      if (index < iVar4) {
+        iVar5 = FUN_0078e3a8(iVar3,index);
+        uVar1 = *(undefined4 *)(iVar5 + 0xc);
+        puVar2 = GetDMScriptRoot();
+        puVar2 = GetPlayersCollection(puVar2);
+        iVar5 = FUN_0078f90c(puVar2,uVar1);
       }
     }
   }
@@ -186,20 +186,21 @@ int __stdcall GetEnemyPlayerHandleByIndex(int playerhandle,int index)
 char * __stdcall GetEnemyPlayerNameByIndex(char *playername,int index)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   char *pcVar3;
   int in_stack_0000000c;
   
-  GetDMScriptRoot();
-  uVar1 = GetPlayersCollection();
-  iVar2 = FUN_0078f90c(uVar1,index);
-  pcVar3 = (char *)_System_LStrClr(playername);
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  iVar2 = FUN_0078f90c(puVar1,index);
+  pcVar3 = _System_LStrClr((char **)playername);
   if ((iVar2 != 0) && (-1 < in_stack_0000000c)) {
     pcVar3 = (char *)FUN_0078ebd0(iVar2);
     if (in_stack_0000000c < (int)pcVar3) {
       iVar2 = FUN_0078e3a8(iVar2,in_stack_0000000c);
-      pcVar3 = (char *)_System_LStrAsg(playername,*(undefined4 *)(iVar2 + 0xc));
+      _System_LStrAsg((char **)playername,*(char **)(iVar2 + 0xc));
+      pcVar3 = playername;
     }
   }
   return pcVar3;
@@ -217,21 +218,22 @@ bool __stdcall GetIsEnemyPlayers(char *playername1,char *playername2)
 
 {
   undefined1 uVar1;
-  int iVar2;
-  undefined4 uVar3;
+  undefined *puVar2;
+  int iVar3;
+  undefined4 uVar4;
   
   uVar1 = 0;
-  GetDMScriptRoot();
-  iVar2 = GetPlayersCollection();
-  if (iVar2 != 0) {
-    GetDMScriptRoot();
-    uVar3 = GetPlayersCollection();
-    iVar2 = FUN_0078f90c(uVar3,playername1);
-    GetDMScriptRoot();
-    uVar3 = GetPlayersCollection();
-    uVar3 = FUN_0078f90c(uVar3,playername2);
-    if (iVar2 != 0) {
-      uVar1 = FUN_0078ebd8(iVar2,uVar3);
+  puVar2 = GetDMScriptRoot();
+  puVar2 = GetPlayersCollection(puVar2);
+  if (puVar2 != (undefined *)0x0) {
+    puVar2 = GetDMScriptRoot();
+    puVar2 = GetPlayersCollection(puVar2);
+    iVar3 = FUN_0078f90c(puVar2,playername1);
+    puVar2 = GetDMScriptRoot();
+    puVar2 = GetPlayersCollection(puVar2);
+    uVar4 = FUN_0078f90c(puVar2,playername2);
+    if (iVar3 != 0) {
+      uVar1 = FUN_0078ebd8(iVar3,uVar4);
     }
   }
   return (bool)uVar1;
@@ -249,19 +251,20 @@ bool __stdcall GetIsEnemyPlayersByHandle(int playerhandle1,int playerhandle2)
 
 {
   undefined1 uVar1;
-  int iVar2;
-  undefined4 uVar3;
+  undefined *puVar2;
+  int iVar3;
+  undefined4 uVar4;
   
   uVar1 = 0;
-  GetDMScriptRoot();
-  iVar2 = GetPlayersCollection();
-  if (iVar2 != 0) {
-    uVar3 = GetDMScriptRoot();
-    iVar2 = FUN_00706180(uVar3,playerhandle1);
-    uVar3 = GetDMScriptRoot();
-    uVar3 = FUN_00706180(uVar3,playerhandle2);
-    if (iVar2 != 0) {
-      uVar1 = FUN_0078ebd8(iVar2,uVar3);
+  puVar2 = GetDMScriptRoot();
+  puVar2 = GetPlayersCollection(puVar2);
+  if (puVar2 != (undefined *)0x0) {
+    puVar2 = GetDMScriptRoot();
+    iVar3 = FUN_00706180(puVar2,playerhandle1);
+    puVar2 = GetDMScriptRoot();
+    uVar4 = FUN_00706180(puVar2,playerhandle2);
+    if (iVar3 != 0) {
+      uVar1 = FUN_0078ebd8(iVar3,uVar4);
     }
   }
   return (bool)uVar1;

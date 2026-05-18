@@ -28,10 +28,10 @@
 bool __stdcall GetUseMultithreadedMode(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  return (bool)*(undefined1 *)(*(int *)(iVar1 + 0x4c) + 0x1d1);
+  puVar1 = GetDMScriptRoot();
+  return (bool)*(undefined1 *)(*(int *)(puVar1 + 0x4c) + 0x1d1);
 }
 
 
@@ -44,10 +44,10 @@ bool __stdcall GetUseMultithreadedMode(void)
 bool __stdcall GetUseProgressControlThread(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  return (bool)*(undefined1 *)(*(int *)(iVar1 + 0x4c) + 0x1d3);
+  puVar1 = GetDMScriptRoot();
+  return (bool)*(undefined1 *)(*(int *)(puVar1 + 0x4c) + 0x1d3);
 }
 
 
@@ -60,10 +60,10 @@ bool __stdcall GetUseProgressControlThread(void)
 bool __stdcall GetUseProgressPlayersThread(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  return (bool)*(undefined1 *)(*(int *)(iVar1 + 0x4c) + 0x1d2);
+  puVar1 = GetDMScriptRoot();
+  return (bool)*(undefined1 *)(*(int *)(puVar1 + 0x4c) + 0x1d2);
 }
 
 
@@ -76,14 +76,14 @@ bool __stdcall GetUseProgressPlayersThread(void)
 bool __stdcall GetUseSoundManagerListenerAsCamera(void)
 
 {
-  int iVar1;
-  int iVar2;
+  undefined *puVar1;
+  undefined *puVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00835268(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x88));
-  iVar2 = GetDMScriptRoot();
-  iVar2 = GetCameraManager(*(undefined4 *)(iVar2 + 0x4c));
-  return iVar1 == iVar2;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = (undefined *)FUN_00835268(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x88));
+  puVar2 = GetDMScriptRoot();
+  puVar2 = GetCameraManager(*(undefined **)(puVar2 + 0x4c));
+  return puVar1 == puVar2;
 }
 
 
@@ -96,14 +96,15 @@ bool __stdcall GetUseSoundManagerListenerAsCamera(void)
 bool __stdcall GetUseSoundManagerListenerAsObject(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   int iVar2;
+  int iVar3;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00835268(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x88));
-  iVar2 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(iVar2 + 0x4c));
-  return iVar1 == *(int *)(iVar2 + 0xc0);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00835268(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x88));
+  puVar1 = GetDMScriptRoot();
+  iVar3 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  return iVar2 == *(int *)(iVar3 + 0xc0);
 }
 
 
@@ -116,10 +117,10 @@ bool __stdcall GetUseSoundManagerListenerAsObject(void)
 bool __stdcall GetUseZLib(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  return (bool)*(undefined1 *)(*(int *)(iVar1 + 0x4c) + 0x1b8);
+  puVar1 = GetDMScriptRoot();
+  return (bool)*(undefined1 *)(*(int *)(puVar1 + 0x4c) + 0x1b8);
 }
 
 
@@ -132,10 +133,10 @@ bool __stdcall GetUseZLib(void)
 void __stdcall SetUseMultithreadedMode(bool val)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_00717ab0(*(undefined4 *)(iVar1 + 0x4c),val);
+  puVar1 = GetDMScriptRoot();
+  FUN_00717ab0(*(undefined4 *)(puVar1 + 0x4c),val);
   return;
 }
 
@@ -149,10 +150,10 @@ void __stdcall SetUseMultithreadedMode(bool val)
 void __stdcall SetUseProgressControlThread(bool val)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_00717ae8(*(undefined4 *)(iVar1 + 0x4c),val);
+  puVar1 = GetDMScriptRoot();
+  FUN_00717ae8(*(undefined4 *)(puVar1 + 0x4c),val);
   return;
 }
 
@@ -166,10 +167,10 @@ void __stdcall SetUseProgressControlThread(bool val)
 void __stdcall SetUseProgressPlayersThread(bool val)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_00717abc(*(undefined4 *)(iVar1 + 0x4c),val);
+  puVar1 = GetDMScriptRoot();
+  FUN_00717abc(*(undefined4 *)(puVar1 + 0x4c),val);
   return;
 }
 
@@ -183,21 +184,23 @@ void __stdcall SetUseProgressPlayersThread(bool val)
 void __stdcall SetUseSoundManagerListenerAsCamera(bool val)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  undefined4 uVar1;
+  undefined *puVar2;
+  undefined *puVar3;
+  int iVar4;
   
   if (val) {
-    iVar1 = GetDMScriptRoot();
-    uVar2 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
-    iVar1 = GetDMScriptRoot();
-    FUN_0083524c(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x88),uVar2);
+    puVar2 = GetDMScriptRoot();
+    puVar2 = GetCameraManager(*(undefined **)(puVar2 + 0x4c));
+    puVar3 = GetDMScriptRoot();
+    FUN_0083524c(*(undefined4 *)(*(int *)(puVar3 + 0x4c) + 0x88),puVar2);
   }
   else {
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-    uVar2 = *(undefined4 *)(iVar1 + 0xc0);
-    iVar1 = GetDMScriptRoot();
-    FUN_0083524c(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x88),uVar2);
+    puVar2 = GetDMScriptRoot();
+    iVar4 = FUN_007101f0(*(undefined4 *)(puVar2 + 0x4c));
+    uVar1 = *(undefined4 *)(iVar4 + 0xc0);
+    puVar2 = GetDMScriptRoot();
+    FUN_0083524c(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x88),uVar1);
   }
   return;
 }
@@ -212,21 +215,23 @@ void __stdcall SetUseSoundManagerListenerAsCamera(bool val)
 void __stdcall SetUseSoundManagerListenerAsObject(bool val)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  undefined4 uVar1;
+  undefined *puVar2;
+  int iVar3;
+  undefined *puVar4;
   
   if (val) {
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-    uVar2 = *(undefined4 *)(iVar1 + 0xc0);
-    iVar1 = GetDMScriptRoot();
-    FUN_0083524c(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x88),uVar2);
+    puVar2 = GetDMScriptRoot();
+    iVar3 = FUN_007101f0(*(undefined4 *)(puVar2 + 0x4c));
+    uVar1 = *(undefined4 *)(iVar3 + 0xc0);
+    puVar2 = GetDMScriptRoot();
+    FUN_0083524c(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x88),uVar1);
   }
   else {
-    iVar1 = GetDMScriptRoot();
-    uVar2 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
-    iVar1 = GetDMScriptRoot();
-    FUN_0083524c(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x88),uVar2);
+    puVar2 = GetDMScriptRoot();
+    puVar2 = GetCameraManager(*(undefined **)(puVar2 + 0x4c));
+    puVar4 = GetDMScriptRoot();
+    FUN_0083524c(*(undefined4 *)(*(int *)(puVar4 + 0x4c) + 0x88),puVar2);
   }
   return;
 }
@@ -241,10 +246,10 @@ void __stdcall SetUseSoundManagerListenerAsObject(bool val)
 void __stdcall SetUseZLib(bool val)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  *(bool *)(*(int *)(iVar1 + 0x4c) + 0x1b8) = val;
+  puVar1 = GetDMScriptRoot();
+  *(bool *)(*(int *)(puVar1 + 0x4c) + 0x1b8) = val;
   return;
 }
 

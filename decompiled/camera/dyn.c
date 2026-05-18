@@ -28,11 +28,11 @@
 float __stdcall GetCameraDynFogDensity(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
-  return *(float *)(iVar1 + 0x3c8);
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetCameraManager(*(undefined **)(puVar1 + 0x4c));
+  return *(float *)(puVar1 + 0x3c8);
 }
 
 
@@ -45,11 +45,11 @@ float __stdcall GetCameraDynFogDensity(void)
 bool __stdcall GetCameraDynFogDepth(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
-  return (bool)*(undefined1 *)(iVar1 + 0x3bc);
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetCameraManager(*(undefined **)(puVar1 + 0x4c));
+  return (bool)puVar1[0x3bc];
 }
 
 
@@ -62,11 +62,11 @@ bool __stdcall GetCameraDynFogDepth(void)
 float __stdcall GetCameraDynFogEnd(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
-  return *(float *)(iVar1 + 0x3c4);
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetCameraManager(*(undefined **)(puVar1 + 0x4c));
+  return *(float *)(puVar1 + 0x3c4);
 }
 
 
@@ -79,11 +79,11 @@ float __stdcall GetCameraDynFogEnd(void)
 float __stdcall GetCameraDynFogOffset(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
-  return *(float *)(iVar1 + 0x3d0);
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetCameraManager(*(undefined **)(puVar1 + 0x4c));
+  return *(float *)(puVar1 + 0x3d0);
 }
 
 
@@ -96,11 +96,11 @@ float __stdcall GetCameraDynFogOffset(void)
 float __stdcall GetCameraDynFogPower(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
-  return *(float *)(iVar1 + 0x3cc);
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetCameraManager(*(undefined **)(puVar1 + 0x4c));
+  return *(float *)(puVar1 + 0x3cc);
 }
 
 
@@ -113,11 +113,11 @@ float __stdcall GetCameraDynFogPower(void)
 float __stdcall GetCameraDynFogStart(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
-  return *(float *)(iVar1 + 0x3c0);
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetCameraManager(*(undefined **)(puVar1 + 0x4c));
+  return *(float *)(puVar1 + 0x3c0);
 }
 
 
@@ -130,11 +130,11 @@ float __stdcall GetCameraDynFogStart(void)
 void __stdcall SetCameraDynFogDensity(float val)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
-  *(float *)(iVar1 + 0x3c8) = val;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetCameraManager(*(undefined **)(puVar1 + 0x4c));
+  *(float *)(puVar1 + 0x3c8) = val;
   return;
 }
 
@@ -148,11 +148,11 @@ void __stdcall SetCameraDynFogDensity(float val)
 void __stdcall SetCameraDynFogDepth(bool val)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
-  *(bool *)(iVar1 + 0x3bc) = val;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetCameraManager(*(undefined **)(puVar1 + 0x4c));
+  puVar1[0x3bc] = val;
   return;
 }
 
@@ -166,11 +166,11 @@ void __stdcall SetCameraDynFogDepth(bool val)
 void __stdcall SetCameraDynFogEnd(float val)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
-  *(float *)(iVar1 + 0x3c4) = val;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetCameraManager(*(undefined **)(puVar1 + 0x4c));
+  *(float *)(puVar1 + 0x3c4) = val;
   return;
 }
 
@@ -184,11 +184,11 @@ void __stdcall SetCameraDynFogEnd(float val)
 void __stdcall SetCameraDynFogOffset(float val)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
-  *(float *)(iVar1 + 0x3d0) = val;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetCameraManager(*(undefined **)(puVar1 + 0x4c));
+  *(float *)(puVar1 + 0x3d0) = val;
   return;
 }
 
@@ -202,11 +202,11 @@ void __stdcall SetCameraDynFogOffset(float val)
 void __stdcall SetCameraDynFogPower(float val)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
-  *(float *)(iVar1 + 0x3cc) = val;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetCameraManager(*(undefined **)(puVar1 + 0x4c));
+  *(float *)(puVar1 + 0x3cc) = val;
   return;
 }
 
@@ -220,11 +220,11 @@ void __stdcall SetCameraDynFogPower(float val)
 void __stdcall SetCameraDynFogStart(float val)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
-  *(float *)(iVar1 + 0x3c0) = val;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetCameraManager(*(undefined **)(puVar1 + 0x4c));
+  *(float *)(puVar1 + 0x3c0) = val;
   return;
 }
 

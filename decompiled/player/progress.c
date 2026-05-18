@@ -38,11 +38,11 @@ bool __stdcall GetPlayerProgressOnEditByHandle(int plhnd)
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706180(uVar2,plhnd);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_00706180(puVar2,plhnd);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
@@ -63,11 +63,11 @@ bool __stdcall GetPlayerProgressOnLanByHandle(int plhnd)
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706180(uVar2,plhnd);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_00706180(puVar2,plhnd);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
@@ -88,11 +88,11 @@ bool __stdcall GetPlayerProgressOnceByHandle(int plhnd)
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706180(uVar2,plhnd);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_00706180(puVar2,plhnd);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
@@ -113,11 +113,11 @@ bool __stdcall GetPlayerProgressSectionAutoClear(int plhnd)
 
 {
   char cVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706180(uVar2,plhnd);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_00706180(puVar2,plhnd);
   if ((iVar3 != 0) && (cVar1 = FUN_0078e460(iVar3), cVar1 != '\0')) {
     return true;
   }
@@ -134,11 +134,11 @@ bool __stdcall GetPlayerProgressSectionAutoClear(int plhnd)
 int __stdcall GetPlayerProgressSectionAutoClearInterval(int plhnd)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhnd);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhnd);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -158,11 +158,11 @@ int __stdcall GetPlayerProgressSectionAutoClearInterval(int plhnd)
 int __stdcall GetPlayerProgressSectionCount(int plhnd)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhnd);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhnd);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -182,12 +182,12 @@ int __stdcall GetPlayerProgressSectionCount(int plhnd)
 int __stdcall GetPlayerProgressSectionCountGOByIndex(int plhnd,int psindex)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhnd);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhnd);
   if ((iVar2 != 0) && (iVar3 = FUN_0078ddfc(*(undefined4 *)(iVar2 + 0x18),psindex), iVar3 != 0)) {
     FUN_0078ddfc(*(undefined4 *)(iVar2 + 0x18),psindex);
     iVar2 = FUN_0078dbd4();
@@ -207,15 +207,16 @@ int __stdcall GetPlayerProgressSectionCountGOByIndex(int plhnd,int psindex)
 int __stdcall GetPlayerProgressSectionGOHandleByIndex(int plhnd,int psindex,int goindex)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
+  undefined4 uVar4;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhnd);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhnd);
   if ((iVar2 != 0) && (iVar3 = FUN_0078ddfc(*(undefined4 *)(iVar2 + 0x18),psindex), iVar3 != 0)) {
-    uVar1 = FUN_0078ddfc(*(undefined4 *)(iVar2 + 0x18),psindex);
-    iVar2 = FUN_0078d830(uVar1,goindex);
+    uVar4 = FUN_0078ddfc(*(undefined4 *)(iVar2 + 0x18),psindex);
+    iVar2 = FUN_0078d830(uVar4,goindex);
     return iVar2;
   }
   return 0;
@@ -232,11 +233,11 @@ int __stdcall GetPlayerProgressSectionGOHandleByIndex(int plhnd,int psindex,int 
 int __stdcall GetPlayerProgressSectionIndexByInterval(int plhnd,int psinterval)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhnd);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhnd);
   if (iVar2 == 0) {
     iVar2 = -1;
   }
@@ -256,12 +257,12 @@ int __stdcall GetPlayerProgressSectionIndexByInterval(int plhnd,int psinterval)
 int __stdcall GetPlayerProgressSectionIntervalByIndex(int plhnd,int psindex)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhnd);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhnd);
   if ((iVar2 != 0) && (iVar3 = FUN_0078ddfc(*(undefined4 *)(iVar2 + 0x18),psindex), iVar3 != 0)) {
     iVar2 = FUN_0078ddfc(*(undefined4 *)(iVar2 + 0x18),psindex);
     return *(int *)(iVar2 + 4);
@@ -291,11 +292,11 @@ int __stdcall GetPlayerProgressSectionMax(void)
 int __stdcall GetPlayerProgressSectionMaxByHandle(int plhnd)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhnd);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhnd);
   if (iVar2 == 0) {
     iVar2 = *(int *)PTR_DAT_008fc5ec;
   }
@@ -316,22 +317,23 @@ int __stdcall GetPlayerProgressSectionMaxByHandle(int plhnd)
 char * __stdcall GetPlayerProgressSectionOnReachedFuncByIndex(int plhnd,int psindex)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
-  char *pcVar4;
+  undefined4 uVar4;
+  char *pcVar5;
   undefined4 in_stack_0000000c;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,psindex);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,psindex);
   if ((iVar2 != 0) &&
      (iVar3 = FUN_0078ddfc(*(undefined4 *)(iVar2 + 0x18),in_stack_0000000c), iVar3 != 0)) {
-    uVar1 = FUN_0078ddfc(*(undefined4 *)(iVar2 + 0x18),in_stack_0000000c);
-    pcVar4 = (char *)FUN_0078d868(uVar1,plhnd);
-    return pcVar4;
+    uVar4 = FUN_0078ddfc(*(undefined4 *)(iVar2 + 0x18),in_stack_0000000c);
+    pcVar5 = (char *)FUN_0078d868(uVar4,plhnd);
+    return pcVar5;
   }
-  pcVar4 = (char *)_System_LStrClr(plhnd);
-  return pcVar4;
+  pcVar5 = _System_LStrClr((char **)plhnd);
+  return pcVar5;
 }
 
 
@@ -344,11 +346,11 @@ char * __stdcall GetPlayerProgressSectionOnReachedFuncByIndex(int plhnd,int psin
 void __stdcall SetPlayerProgressOnEditByHandle(int plhnd,bool val)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhnd);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhnd);
   if (iVar2 != 0) {
     *(bool *)(iVar2 + 0x7e) = val;
   }
@@ -365,11 +367,11 @@ void __stdcall SetPlayerProgressOnEditByHandle(int plhnd,bool val)
 void __stdcall SetPlayerProgressOnLanByHandle(int plhnd,bool val)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhnd);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhnd);
   if (iVar2 != 0) {
     *(bool *)(iVar2 + 0x7d) = val;
   }
@@ -386,11 +388,11 @@ void __stdcall SetPlayerProgressOnLanByHandle(int plhnd,bool val)
 void __stdcall SetPlayerProgressOnceByHandle(int plhnd,bool val)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhnd);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhnd);
   if (iVar2 != 0) {
     *(bool *)(iVar2 + 0x7f) = val;
   }
@@ -407,11 +409,11 @@ void __stdcall SetPlayerProgressOnceByHandle(int plhnd,bool val)
 void __stdcall SetPlayerProgressSectionAutoClear(int plhnd,bool val)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhnd);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhnd);
   if (iVar2 != 0) {
     FUN_0078e450(iVar2,val);
   }
@@ -428,11 +430,11 @@ void __stdcall SetPlayerProgressSectionAutoClear(int plhnd,bool val)
 void __stdcall SetPlayerProgressSectionAutoClearInterval(int plhnd,int val)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhnd);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhnd);
   if (iVar2 != 0) {
     FUN_0078e458(iVar2,val);
   }
@@ -449,24 +451,24 @@ void __stdcall SetPlayerProgressSectionAutoClearInterval(int plhnd,int val)
 void __stdcall SetPlayerProgressSectionMax(int val)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
+  int iVar2;
   int iVar3;
   int iVar4;
   
-  GetDMScriptRoot();
-  GetPlayersCollection();
-  iVar1 = FUN_0078fff4();
-  if (-1 < iVar1 + -1) {
+  puVar1 = GetDMScriptRoot();
+  GetPlayersCollection(puVar1);
+  iVar2 = FUN_0078fff4();
+  if (-1 < iVar2 + -1) {
     iVar4 = 0;
     do {
-      GetDMScriptRoot();
-      uVar2 = GetPlayersCollection();
-      iVar3 = FUN_0078f8e4(uVar2,iVar4);
+      puVar1 = GetDMScriptRoot();
+      puVar1 = GetPlayersCollection(puVar1);
+      iVar3 = FUN_0078f8e4(puVar1,iVar4);
       *(int *)(*(int *)(iVar3 + 0x18) + 0x20) = val;
       iVar4 = iVar4 + 1;
-      iVar1 = iVar1 + -1;
-    } while (iVar1 != 0);
+      iVar2 = iVar2 + -1;
+    } while (iVar2 != 0);
   }
   *(int *)PTR_DAT_008fc5ec = val;
   return;
@@ -482,11 +484,11 @@ void __stdcall SetPlayerProgressSectionMax(int val)
 void __stdcall SetPlayerProgressSectionMaxByHandle(int plhnd,int val)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhnd);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhnd);
   if (iVar2 != 0) {
     *(int *)(*(int *)(iVar2 + 0x18) + 0x20) = val;
   }
@@ -504,10 +506,10 @@ void __stdcall SetPlayerProgressSectionMaxByHandle(int plhnd,int val)
 void __stdcall SetPlayerProgressSectionOnReachedFuncByIndex(int plhnd,int psindex,char *psfunc)
 
 {
-  undefined1 *puVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
+  int iVar2;
   int iVar3;
-  int iVar4;
+  undefined4 uVar4;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_18;
   undefined1 *puStack_14;
@@ -519,20 +521,19 @@ void __stdcall SetPlayerProgressSectionOnReachedFuncByIndex(int plhnd,int psinde
   uStack_18 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_18;
   puStack_10 = &stack0xfffffffc;
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706180(uVar2,plhnd);
-  if (iVar3 != 0) {
-    iVar4 = FUN_0078ddfc(*(undefined4 *)(iVar3 + 0x18),psindex);
-    if (iVar4 != 0) {
-      uVar2 = FUN_0078ddfc(*(undefined4 *)(iVar3 + 0x18),psindex);
-      FUN_0078d890(uVar2,psfunc);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhnd);
+  if (iVar2 != 0) {
+    iVar3 = FUN_0078ddfc(*(undefined4 *)(iVar2 + 0x18),psindex);
+    if (iVar3 != 0) {
+      uVar4 = FUN_0078ddfc(*(undefined4 *)(iVar2 + 0x18),psindex);
+      FUN_0078d890(uVar4,psfunc);
     }
   }
-  puVar1 = puStack_10;
   *in_FS_OFFSET = uStack_18;
   puStack_10 = &LAB_0069a58e;
   puStack_14 = (undefined1 *)0x69a586;
-  _System_LStrClr(&psfunc,uStack_18,puVar1);
+  _System_LStrClr(&psfunc);
   return;
 }
 

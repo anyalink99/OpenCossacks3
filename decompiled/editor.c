@@ -140,11 +140,11 @@ void __stdcall AddEditorFormInput(char *skey,char *slabel,char *sdefault)
 void __stdcall EditorBrushAddTargetObject(int hnd)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 uVar2;
   
-  iVar1 = GetDMScriptRoot();
-  uVar2 = FUN_0073e6c4(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 100));
+  puVar1 = GetDMScriptRoot();
+  uVar2 = FUN_0073e6c4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 100));
   FUN_00743da8(uVar2,hnd);
   return;
 }
@@ -159,10 +159,10 @@ void __stdcall EditorBrushAddTargetObject(int hnd)
 void __stdcall EditorBrushClearTargetObjects(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_0073e6c4(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 100));
+  puVar1 = GetDMScriptRoot();
+  FUN_0073e6c4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 100));
   FUN_00743d9c();
   return;
 }
@@ -177,11 +177,12 @@ void __stdcall EditorBrushClearTargetObjects(void)
 int __stdcall EditorBrushGetMode(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_0073e6c4(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 100));
-  return (uint)*(byte *)(iVar1 + 0x130);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0073e6c4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 100));
+  return (uint)*(byte *)(iVar2 + 0x130);
 }
 
 
@@ -194,11 +195,12 @@ int __stdcall EditorBrushGetMode(void)
 bool __stdcall EditorBrushGetShowBoundingBox(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_0073e6c4(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 100));
-  return (bool)*(undefined1 *)(iVar1 + 0x210);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0073e6c4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 100));
+  return (bool)*(undefined1 *)(iVar2 + 0x210);
 }
 
 
@@ -211,11 +213,12 @@ bool __stdcall EditorBrushGetShowBoundingBox(void)
 bool __stdcall EditorBrushGetShowCustAABBinSP(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_0073e6c4(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 100));
-  return (bool)*(undefined1 *)(iVar1 + 0x211);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0073e6c4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 100));
+  return (bool)*(undefined1 *)(iVar2 + 0x211);
 }
 
 
@@ -228,11 +231,12 @@ bool __stdcall EditorBrushGetShowCustAABBinSP(void)
 bool __stdcall EditorBrushGetShowGroupTransform(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_0073e6c4(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 100));
-  return (bool)*(undefined1 *)(iVar1 + 0x131);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0073e6c4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 100));
+  return (bool)*(undefined1 *)(iVar2 + 0x131);
 }
 
 
@@ -245,11 +249,12 @@ bool __stdcall EditorBrushGetShowGroupTransform(void)
 bool __stdcall EditorBrushGetShowTerrainBrush(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_0073e6c4(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 100));
-  return (bool)*(undefined1 *)(iVar1 + 0x218);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0073e6c4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 100));
+  return (bool)*(undefined1 *)(iVar2 + 0x218);
 }
 
 
@@ -262,11 +267,12 @@ bool __stdcall EditorBrushGetShowTerrainBrush(void)
 bool __stdcall EditorBrushGetShowTrackPoints(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_0073e6c4(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 100));
-  return (bool)*(undefined1 *)(iVar1 + 0x219);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0073e6c4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 100));
+  return (bool)*(undefined1 *)(iVar2 + 0x219);
 }
 
 
@@ -279,11 +285,12 @@ bool __stdcall EditorBrushGetShowTrackPoints(void)
 bool __stdcall EditorBrushGetShowWorldTransform(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_0073e6c4(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 100));
-  return (bool)*(undefined1 *)(iVar1 + 0x132);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0073e6c4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 100));
+  return (bool)*(undefined1 *)(iVar2 + 0x132);
 }
 
 
@@ -296,11 +303,12 @@ bool __stdcall EditorBrushGetShowWorldTransform(void)
 bool __stdcall EditorBrushGetVisible(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_0073e6c4(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 100));
-  return (bool)*(undefined1 *)(iVar1 + 100);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0073e6c4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 100));
+  return (bool)*(undefined1 *)(iVar2 + 100);
 }
 
 
@@ -313,13 +321,14 @@ bool __stdcall EditorBrushGetVisible(void)
 int __stdcall EditorBrushIndexOfTargetObject(int hnd)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 uVar2;
+  int iVar3;
   
-  iVar1 = GetDMScriptRoot();
-  uVar2 = FUN_0073e6c4(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 100));
-  iVar1 = FUN_00743de8(uVar2,hnd);
-  return iVar1;
+  puVar1 = GetDMScriptRoot();
+  uVar2 = FUN_0073e6c4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 100));
+  iVar3 = FUN_00743de8(uVar2,hnd);
+  return iVar3;
 }
 
 
@@ -332,11 +341,11 @@ int __stdcall EditorBrushIndexOfTargetObject(int hnd)
 void __stdcall EditorBrushRemoveTargetObject(int hnd)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 uVar2;
   
-  iVar1 = GetDMScriptRoot();
-  uVar2 = FUN_0073e6c4(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 100));
+  puVar1 = GetDMScriptRoot();
+  uVar2 = FUN_0073e6c4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 100));
   FUN_00743e6c(uVar2,hnd);
   return;
 }
@@ -351,11 +360,12 @@ void __stdcall EditorBrushRemoveTargetObject(int hnd)
 void __stdcall EditorBrushSetMode(int val)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_0073e6c4(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 100));
-  *(undefined1 *)(iVar1 + 0x130) = (undefined1)val;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0073e6c4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 100));
+  *(undefined1 *)(iVar2 + 0x130) = (undefined1)val;
   return;
 }
 
@@ -369,11 +379,12 @@ void __stdcall EditorBrushSetMode(int val)
 void __stdcall EditorBrushSetShowBoundingBox(bool val)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_0073e6c4(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 100));
-  *(bool *)(iVar1 + 0x210) = val;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0073e6c4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 100));
+  *(bool *)(iVar2 + 0x210) = val;
   return;
 }
 
@@ -387,11 +398,12 @@ void __stdcall EditorBrushSetShowBoundingBox(bool val)
 void __stdcall EditorBrushSetShowCustAABBinSP(bool val)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_0073e6c4(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 100));
-  *(bool *)(iVar1 + 0x211) = val;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0073e6c4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 100));
+  *(bool *)(iVar2 + 0x211) = val;
   return;
 }
 
@@ -405,11 +417,12 @@ void __stdcall EditorBrushSetShowCustAABBinSP(bool val)
 void __stdcall EditorBrushSetShowGroupTransform(bool val)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_0073e6c4(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 100));
-  *(bool *)(iVar1 + 0x131) = val;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0073e6c4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 100));
+  *(bool *)(iVar2 + 0x131) = val;
   return;
 }
 
@@ -423,11 +436,12 @@ void __stdcall EditorBrushSetShowGroupTransform(bool val)
 void __stdcall EditorBrushSetShowTerrainBrush(bool val)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_0073e6c4(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 100));
-  *(bool *)(iVar1 + 0x218) = val;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0073e6c4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 100));
+  *(bool *)(iVar2 + 0x218) = val;
   return;
 }
 
@@ -441,11 +455,12 @@ void __stdcall EditorBrushSetShowTerrainBrush(bool val)
 void __stdcall EditorBrushSetShowTrackPoints(bool val)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_0073e6c4(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 100));
-  *(bool *)(iVar1 + 0x219) = val;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0073e6c4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 100));
+  *(bool *)(iVar2 + 0x219) = val;
   return;
 }
 
@@ -459,11 +474,12 @@ void __stdcall EditorBrushSetShowTrackPoints(bool val)
 void __stdcall EditorBrushSetShowWorldTransform(bool val)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_0073e6c4(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 100));
-  *(bool *)(iVar1 + 0x132) = val;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0073e6c4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 100));
+  *(bool *)(iVar2 + 0x132) = val;
   return;
 }
 
@@ -477,11 +493,11 @@ void __stdcall EditorBrushSetShowWorldTransform(bool val)
 void __stdcall EditorBrushSetVisible(bool val)
 
 {
-  int iVar1;
+  undefined *puVar1;
   int *piVar2;
   
-  iVar1 = GetDMScriptRoot();
-  piVar2 = (int *)FUN_0073e6c4(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 100));
+  puVar1 = GetDMScriptRoot();
+  piVar2 = (int *)FUN_0073e6c4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 100));
   (**(code **)(*piVar2 + 0x38))(piVar2,val);
   return;
 }
@@ -508,51 +524,50 @@ bool __stdcall EditorExecuteMenu(char *smenu)
 void __stdcall EditorExecuteShortCut(char *sshortcut)
 
 {
-  undefined1 *puVar1;
-  char cVar2;
+  char cVar1;
   BYTE bVk;
-  UINT UVar3;
+  UINT UVar2;
   int *in_FS_OFFSET;
-  DWORD DVar4;
-  ULONG_PTR UVar5;
+  DWORD DVar3;
+  ULONG_PTR UVar4;
   int iStack_20;
   undefined1 *puStack_1c;
   undefined1 *puStack_18;
-  undefined4 local_c;
+  char *local_c;
   byte local_6;
   undefined1 local_5;
   
   puStack_18 = &stack0xfffffffc;
-  local_c = 0;
+  local_c = (char *)0x0;
   puStack_1c = &LAB_005fb17c;
   iStack_20 = *in_FS_OFFSET;
   *in_FS_OFFSET = (int)&iStack_20;
-  cVar2 = FUN_005a261c(&PTR_LAB_005a21d0,sshortcut,&local_6);
-  if (cVar2 != '\0') {
-    UVar5 = 0;
-    DVar4 = 2;
-    UVar3 = MapVirtualKeyA(1,0);
-    keybd_event('\x01',(BYTE)UVar3,DVar4,UVar5);
-    UVar5 = 0;
-    DVar4 = 2;
-    UVar3 = MapVirtualKeyA(2,0);
-    keybd_event('\x02',(BYTE)UVar3,DVar4,UVar5);
-    UVar5 = 0;
-    DVar4 = 2;
-    UVar3 = MapVirtualKeyA(4,0);
-    keybd_event('\x04',(BYTE)UVar3,DVar4,UVar5);
-    UVar5 = 0;
-    DVar4 = 2;
-    UVar3 = MapVirtualKeyA(0x10,0);
-    keybd_event('\x10',(BYTE)UVar3,DVar4,UVar5);
-    UVar5 = 0;
-    DVar4 = 2;
-    UVar3 = MapVirtualKeyA(0x11,0);
-    keybd_event('\x11',(BYTE)UVar3,DVar4,UVar5);
-    UVar5 = 0;
-    DVar4 = 2;
-    UVar3 = MapVirtualKeyA(0x12,0);
-    keybd_event('\x12',(BYTE)UVar3,DVar4,UVar5);
+  cVar1 = FUN_005a261c(&PTR_LAB_005a21d0,sshortcut,&local_6);
+  if (cVar1 != '\0') {
+    UVar4 = 0;
+    DVar3 = 2;
+    UVar2 = MapVirtualKeyA(1,0);
+    keybd_event('\x01',(BYTE)UVar2,DVar3,UVar4);
+    UVar4 = 0;
+    DVar3 = 2;
+    UVar2 = MapVirtualKeyA(2,0);
+    keybd_event('\x02',(BYTE)UVar2,DVar3,UVar4);
+    UVar4 = 0;
+    DVar3 = 2;
+    UVar2 = MapVirtualKeyA(4,0);
+    keybd_event('\x04',(BYTE)UVar2,DVar3,UVar4);
+    UVar4 = 0;
+    DVar3 = 2;
+    UVar2 = MapVirtualKeyA(0x10,0);
+    keybd_event('\x10',(BYTE)UVar2,DVar3,UVar4);
+    UVar4 = 0;
+    DVar3 = 2;
+    UVar2 = MapVirtualKeyA(0x11,0);
+    keybd_event('\x11',(BYTE)UVar2,DVar3,UVar4);
+    UVar4 = 0;
+    DVar3 = 2;
+    UVar2 = MapVirtualKeyA(0x12,0);
+    keybd_event('\x12',(BYTE)UVar2,DVar3,UVar4);
     if ((local_6 & 8) != 0) {
       keybd_event('\x01','\0',0,0);
     }
@@ -576,47 +591,46 @@ void __stdcall EditorExecuteShortCut(char *sshortcut)
     keybd_event(bVk,' ',0,0);
     keybd_event(bVk,' ',2,0);
     if ((local_6 & 8) != 0) {
-      UVar5 = 0;
-      DVar4 = 2;
-      UVar3 = MapVirtualKeyA(1,0);
-      keybd_event('\x01',(BYTE)UVar3,DVar4,UVar5);
+      UVar4 = 0;
+      DVar3 = 2;
+      UVar2 = MapVirtualKeyA(1,0);
+      keybd_event('\x01',(BYTE)UVar2,DVar3,UVar4);
     }
     if ((local_6 & 0x10) != 0) {
-      UVar5 = 0;
-      DVar4 = 2;
-      UVar3 = MapVirtualKeyA(2,0);
-      keybd_event('\x02',(BYTE)UVar3,DVar4,UVar5);
+      UVar4 = 0;
+      DVar3 = 2;
+      UVar2 = MapVirtualKeyA(2,0);
+      keybd_event('\x02',(BYTE)UVar2,DVar3,UVar4);
     }
     if ((local_6 & 0x20) != 0) {
-      UVar5 = 0;
-      DVar4 = 2;
-      UVar3 = MapVirtualKeyA(4,0);
-      keybd_event('\x04',(BYTE)UVar3,DVar4,UVar5);
+      UVar4 = 0;
+      DVar3 = 2;
+      UVar2 = MapVirtualKeyA(4,0);
+      keybd_event('\x04',(BYTE)UVar2,DVar3,UVar4);
     }
     if ((local_6 & 1) != 0) {
-      UVar5 = 0;
-      DVar4 = 2;
-      UVar3 = MapVirtualKeyA(0x10,0);
-      keybd_event('\x10',(BYTE)UVar3,DVar4,UVar5);
+      UVar4 = 0;
+      DVar3 = 2;
+      UVar2 = MapVirtualKeyA(0x10,0);
+      keybd_event('\x10',(BYTE)UVar2,DVar3,UVar4);
     }
     if ((local_6 & 4) != 0) {
-      UVar5 = 0;
-      DVar4 = 2;
-      UVar3 = MapVirtualKeyA(0x11,0);
-      keybd_event('\x11',(BYTE)UVar3,DVar4,UVar5);
+      UVar4 = 0;
+      DVar3 = 2;
+      UVar2 = MapVirtualKeyA(0x11,0);
+      keybd_event('\x11',(BYTE)UVar2,DVar3,UVar4);
     }
     if ((local_6 & 2) != 0) {
-      UVar5 = 0;
-      DVar4 = 2;
-      UVar3 = MapVirtualKeyA(0x12,0);
-      keybd_event('\x12',(BYTE)UVar3,DVar4,UVar5);
+      UVar4 = 0;
+      DVar3 = 2;
+      UVar2 = MapVirtualKeyA(0x12,0);
+      keybd_event('\x12',(BYTE)UVar2,DVar3,UVar4);
     }
   }
-  puVar1 = puStack_1c;
   *in_FS_OFFSET = (int)&local_5;
   puStack_1c = &LAB_005fb183;
   iStack_20 = 0x5fb17b;
-  _System_LStrClr(&local_c,&local_5,puVar1);
+  _System_LStrClr(&local_c);
   return;
 }
 
@@ -681,20 +695,21 @@ int __stdcall EditorGetCaptureMode(void)
 void __stdcall EditorGetWorldViewerCollisionColor(float *r,float g,float b,float a)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *r = *(float *)(*(int *)(iVar1 + 0xd8) + 0xb0);
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *(undefined4 *)g = *(undefined4 *)(*(int *)(iVar1 + 0xd8) + 0xb4);
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *(undefined4 *)b = *(undefined4 *)(*(int *)(iVar1 + 0xd8) + 0xb8);
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *(undefined4 *)a = *(undefined4 *)(*(int *)(iVar1 + 0xd8) + 0xbc);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *r = *(float *)(*(int *)(iVar2 + 0xd8) + 0xb0);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *(undefined4 *)g = *(undefined4 *)(*(int *)(iVar2 + 0xd8) + 0xb4);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *(undefined4 *)b = *(undefined4 *)(*(int *)(iVar2 + 0xd8) + 0xb8);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *(undefined4 *)a = *(undefined4 *)(*(int *)(iVar2 + 0xd8) + 0xbc);
   return;
 }
 
@@ -708,11 +723,12 @@ void __stdcall EditorGetWorldViewerCollisionColor(float *r,float g,float b,float
 float __stdcall EditorGetWorldViewerCollisionOffset(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  return *(float *)(*(int *)(iVar1 + 0xd8) + 0xac);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  return *(float *)(*(int *)(iVar2 + 0xd8) + 0xac);
 }
 
 
@@ -725,11 +741,12 @@ float __stdcall EditorGetWorldViewerCollisionOffset(void)
 bool __stdcall EditorGetWorldViewerCollisionVisible(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  return (bool)*(undefined1 *)(*(int *)(iVar1 + 0xd8) + 0xd8);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  return (bool)*(undefined1 *)(*(int *)(iVar2 + 0xd8) + 0xd8);
 }
 
 
@@ -742,20 +759,21 @@ bool __stdcall EditorGetWorldViewerCollisionVisible(void)
 void __stdcall EditorGetWorldViewerTopologyColor(float *r,float g,float b,float a)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *r = *(float *)(*(int *)(iVar1 + 0xd8) + 200);
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *(undefined4 *)g = *(undefined4 *)(*(int *)(iVar1 + 0xd8) + 0xcc);
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *(undefined4 *)b = *(undefined4 *)(*(int *)(iVar1 + 0xd8) + 0xd0);
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *(undefined4 *)a = *(undefined4 *)(*(int *)(iVar1 + 0xd8) + 0xd4);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *r = *(float *)(*(int *)(iVar2 + 0xd8) + 200);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *(undefined4 *)g = *(undefined4 *)(*(int *)(iVar2 + 0xd8) + 0xcc);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *(undefined4 *)b = *(undefined4 *)(*(int *)(iVar2 + 0xd8) + 0xd0);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *(undefined4 *)a = *(undefined4 *)(*(int *)(iVar2 + 0xd8) + 0xd4);
   return;
 }
 
@@ -769,11 +787,12 @@ void __stdcall EditorGetWorldViewerTopologyColor(float *r,float g,float b,float 
 float __stdcall EditorGetWorldViewerTopologyOffset(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  return *(float *)(*(int *)(iVar1 + 0xd8) + 0xc4);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  return *(float *)(*(int *)(iVar2 + 0xd8) + 0xc4);
 }
 
 
@@ -786,11 +805,12 @@ float __stdcall EditorGetWorldViewerTopologyOffset(void)
 bool __stdcall EditorGetWorldViewerTopologyVisible(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  return (bool)*(undefined1 *)(*(int *)(iVar1 + 0xd8) + 0xd9);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  return (bool)*(undefined1 *)(*(int *)(iVar2 + 0xd8) + 0xd9);
 }
 
 
@@ -803,11 +823,12 @@ bool __stdcall EditorGetWorldViewerTopologyVisible(void)
 bool __stdcall EditorGetWorldViewerVisible(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  return (bool)*(undefined1 *)(*(int *)(iVar1 + 0xd8) + 100);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  return (bool)*(undefined1 *)(*(int *)(iVar2 + 0xd8) + 100);
 }
 
 
@@ -907,12 +928,12 @@ void __stdcall EditorMousePress(int btn,int press)
 void __stdcall EditorPlayerArmiesExportToFile(char *cplayername,char *cfilename)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  GetDMScriptRoot();
-  uVar1 = GetPlayersCollection();
-  iVar2 = FUN_0078f90c(uVar1,cplayername);
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  iVar2 = FUN_0078f90c(puVar1,cplayername);
   if (iVar2 != 0) {
     FUN_0078a1bc(*(undefined4 *)(iVar2 + 0x68),cfilename);
   }
@@ -929,12 +950,12 @@ void __stdcall EditorPlayerArmiesExportToFile(char *cplayername,char *cfilename)
 void __stdcall EditorPlayerArmiesImportFromFile(char *cplayername,char *cfilename)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  GetDMScriptRoot();
-  uVar1 = GetPlayersCollection();
-  iVar2 = FUN_0078f90c(uVar1,cplayername);
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  iVar2 = FUN_0078f90c(puVar1,cplayername);
   if (iVar2 != 0) {
     FUN_0078a21c(*(undefined4 *)(iVar2 + 0x68),cfilename);
   }
@@ -951,12 +972,12 @@ void __stdcall EditorPlayerArmiesImportFromFile(char *cplayername,char *cfilenam
 void __stdcall EditorPlayerExportToFile(char *cplayername,char *cfilename)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  GetDMScriptRoot();
-  uVar1 = GetPlayersCollection();
-  iVar2 = FUN_0078f90c(uVar1,cplayername);
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  iVar2 = FUN_0078f90c(puVar1,cplayername);
   if (iVar2 != 0) {
     FUN_0078eec4(iVar2,cfilename);
   }
@@ -973,12 +994,12 @@ void __stdcall EditorPlayerExportToFile(char *cplayername,char *cfilename)
 void __stdcall EditorPlayerImportFromFile(char *cplayername,char *cfilename)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  GetDMScriptRoot();
-  uVar1 = GetPlayersCollection();
-  iVar2 = FUN_0078f90c(uVar1,cplayername);
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  iVar2 = FUN_0078f90c(puVar1,cplayername);
   if (iVar2 != 0) {
     FUN_0078edbc(iVar2);
     FUN_0078ef14(iVar2,cfilename);
@@ -1006,7 +1027,7 @@ int __stdcall EditorProfManagerCreateProfiler(char *sname)
 
 
 // --- EditorProfManagerDestroyProfiler  @005fb338  body=25  c=0/3 ---
-//   callees: FUN_00404574, FUN_005f0a7c, FUN_005f0d28
+//   callees: FUN_005f0a7c, FUN_005f0d28, _TObject_Free
 
 
 /* DWS-native: procedure EditorProfManagerDestroyProfiler(const sname: String) */
@@ -1015,10 +1036,11 @@ void __stdcall EditorProfManagerDestroyProfiler(char *sname)
 
 {
   undefined4 uVar1;
+  undefined *obj;
   
   uVar1 = FUN_005f0a7c();
-  FUN_005f0d28(uVar1,sname);
-  FUN_00404574();
+  obj = (undefined *)FUN_005f0d28(uVar1,sname);
+  _TObject_Free(obj);
   return;
 }
 
@@ -1176,17 +1198,18 @@ void __stdcall EditorSetWindowSize(int left,int top,int width,int height)
 void __stdcall EditorSetWorldViewerCollisionColor(float r,float g,float b,float a)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   undefined4 in_ECX;
   undefined4 in_EDX;
-  undefined1 *puVar2;
+  undefined1 *puVar3;
   undefined1 local_14 [16];
   
   FUN_004a21e8(local_14,in_EDX,in_ECX,a,b,g,r);
-  puVar2 = local_14;
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  FUN_00777604(*(undefined4 *)(iVar1 + 0xd8),puVar2);
+  puVar3 = local_14;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  FUN_00777604(*(undefined4 *)(iVar2 + 0xd8),puVar3);
   return;
 }
 
@@ -1200,15 +1223,16 @@ void __stdcall EditorSetWorldViewerCollisionColor(float r,float g,float b,float 
 void __stdcall EditorSetWorldViewerCollisionOffset(float val)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   undefined4 extraout_ECX;
   undefined4 extraout_ECX_00;
   undefined4 extraout_EDX;
   undefined4 extraout_EDX_00;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c),extraout_EDX,extraout_ECX,val);
-  FUN_007775f4(*(undefined4 *)(iVar1 + 0xd8),extraout_EDX_00,extraout_ECX_00,val);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c),extraout_EDX,extraout_ECX,val);
+  FUN_007775f4(*(undefined4 *)(iVar2 + 0xd8),extraout_EDX_00,extraout_ECX_00,val);
   return;
 }
 
@@ -1222,11 +1246,12 @@ void __stdcall EditorSetWorldViewerCollisionOffset(float val)
 void __stdcall EditorSetWorldViewerCollisionVisible(bool val)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *(bool *)(*(int *)(iVar1 + 0xd8) + 0xd8) = val;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *(bool *)(*(int *)(iVar2 + 0xd8) + 0xd8) = val;
   return;
 }
 
@@ -1240,17 +1265,18 @@ void __stdcall EditorSetWorldViewerCollisionVisible(bool val)
 void __stdcall EditorSetWorldViewerTopologyColor(float r,float g,float b,float a)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   undefined4 in_ECX;
   undefined4 in_EDX;
-  undefined1 *puVar2;
+  undefined1 *puVar3;
   undefined1 local_14 [16];
   
   FUN_004a21e8(local_14,in_EDX,in_ECX,a,b,g,r);
-  puVar2 = local_14;
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  FUN_00777634(*(undefined4 *)(iVar1 + 0xd8),puVar2);
+  puVar3 = local_14;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  FUN_00777634(*(undefined4 *)(iVar2 + 0xd8),puVar3);
   return;
 }
 
@@ -1264,15 +1290,16 @@ void __stdcall EditorSetWorldViewerTopologyColor(float r,float g,float b,float a
 void __stdcall EditorSetWorldViewerTopologyOffset(float val)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   undefined4 extraout_ECX;
   undefined4 extraout_ECX_00;
   undefined4 extraout_EDX;
   undefined4 extraout_EDX_00;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c),extraout_EDX,extraout_ECX,val);
-  FUN_00777624(*(undefined4 *)(iVar1 + 0xd8),extraout_EDX_00,extraout_ECX_00,val);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c),extraout_EDX,extraout_ECX,val);
+  FUN_00777624(*(undefined4 *)(iVar2 + 0xd8),extraout_EDX_00,extraout_ECX_00,val);
   return;
 }
 
@@ -1286,11 +1313,12 @@ void __stdcall EditorSetWorldViewerTopologyOffset(float val)
 void __stdcall EditorSetWorldViewerTopologyVisible(bool val)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *(bool *)(*(int *)(iVar1 + 0xd8) + 0xd9) = val;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *(bool *)(*(int *)(iVar2 + 0xd8) + 0xd9) = val;
   return;
 }
 
@@ -1304,11 +1332,12 @@ void __stdcall EditorSetWorldViewerTopologyVisible(bool val)
 void __stdcall EditorSetWorldViewerVisible(bool val)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  (**(code **)(**(int **)(iVar1 + 0xd8) + 0x38))(*(int **)(iVar1 + 0xd8),val);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  (**(code **)(**(int **)(iVar2 + 0xd8) + 0x38))(*(int **)(iVar2 + 0xd8),val);
   return;
 }
 

@@ -60,11 +60,11 @@
 float __stdcall GetSLogicFrmMaxWidth(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  return *(float *)(*(int *)(iVar1 + 0x4c) + 0x3c);
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  return *(float *)(*(int *)(puVar1 + 0x4c) + 0x3c);
 }
 
 
@@ -77,9 +77,9 @@ float __stdcall GetSLogicFrmMaxWidth(void)
 float __stdcall GetSLogicTestLineDistance(float vstartx,float vstartz,float vdirx,float vdirz)
 
 {
-  char cVar1;
-  int iVar2;
-  int iVar3;
+  int iVar1;
+  char cVar2;
+  undefined *puVar3;
   float fVar4;
   float10 in_ST0;
   float10 in_ST1;
@@ -106,15 +106,15 @@ float __stdcall GetSLogicTestLineDistance(float vstartx,float vstartz,float vdir
   undefined4 local_10;
   undefined4 local_c;
   
-  GetDMScriptRoot();
-  iVar2 = GetPlayersCollection();
-  iVar2 = *(int *)(*(int *)(iVar2 + 0x50) + 0x38);
-  if (*(int *)(iVar2 + 4) == 0) {
-    iVar3 = GetDMScriptRoot();
-    FUN_0084dbf4(iVar2,*(undefined4 *)(*(int *)(*(int *)(iVar3 + 0x4c) + 0x5c) + 4));
-    FUN_0085c838(*(undefined4 *)(iVar2 + 0xc),0,0,*(undefined4 *)(*(int *)(iVar2 + 4) + 4),
-                 *(undefined4 *)(*(int *)(iVar2 + 4) + 8));
-    *(undefined1 *)(*(int *)(iVar2 + 4) + 0x50) = 0;
+  puVar3 = GetDMScriptRoot();
+  puVar3 = GetPlayersCollection(puVar3);
+  iVar1 = *(int *)(*(int *)(puVar3 + 0x50) + 0x38);
+  if (*(int *)(iVar1 + 4) == 0) {
+    puVar3 = GetDMScriptRoot();
+    FUN_0084dbf4(iVar1,*(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x5c) + 4));
+    FUN_0085c838(*(undefined4 *)(iVar1 + 0xc),0,0,*(undefined4 *)(*(int *)(iVar1 + 4) + 4),
+                 *(undefined4 *)(*(int *)(iVar1 + 4) + 8));
+    *(undefined1 *)(*(int *)(iVar1 + 4) + 0x50) = 0;
   }
   GetDMScriptRoot();
   FUN_004a6bec();
@@ -122,12 +122,12 @@ float __stdcall GetSLogicTestLineDistance(float vstartx,float vstartz,float vdir
   FUN_004a2144(local_20);
   FUN_004a2144(local_2c);
   FUN_004a328c(local_2c);
-  FUN_0084b10c(iVar2,local_20,local_2c,&local_44,local_38,local_14);
+  FUN_0084b10c(iVar1,local_20,local_2c,&local_44,local_38,local_14);
   FUN_004a359c(local_2c);
-  FUN_0084b10c(iVar2,local_20,local_2c,&local_5c,local_50,local_14);
-  FUN_007d9374(*(undefined4 *)(iVar2 + 4),local_20,&local_10);
-  cVar1 = FUN_0084a958(iVar2,local_10,local_c);
-  if (cVar1 == '\0') {
+  FUN_0084b10c(iVar1,local_20,local_2c,&local_5c,local_50,local_14);
+  FUN_007d9374(*(undefined4 *)(iVar1 + 4),local_20,&local_10);
+  cVar2 = FUN_0084a958(iVar1,local_10,local_c);
+  if (cVar2 == '\0') {
     FUN_005103e0(local_20,&local_5c);
     local_6c = (float)in_ST1;
     FUN_005103e0(local_20,&local_44);
@@ -147,7 +147,7 @@ float __stdcall GetSLogicTestLineDistance(float vstartx,float vstartz,float vdir
     local_68 = local_78;
     local_64 = local_74;
     local_60 = local_70;
-    FUN_0084b10c(iVar2,&local_68,local_2c,&local_44,local_38,local_14);
+    FUN_0084b10c(iVar1,&local_68,local_2c,&local_44,local_38,local_14);
     fVar4 = (float)FUN_005103e0(&local_68,local_38);
   }
   else {
@@ -166,9 +166,9 @@ float __stdcall GetSLogicTestLineDistance(float vstartx,float vstartz,float vdir
 bool __stdcall SLogicFrmPointGetPath(float startx,float starty,float endx,float endy)
 
 {
-  undefined1 uVar1;
-  int iVar2;
-  int iVar3;
+  int iVar1;
+  undefined1 uVar2;
+  undefined *puVar3;
   undefined1 *puVar4;
   undefined1 local_20 [12];
   undefined4 local_14;
@@ -176,35 +176,35 @@ bool __stdcall SLogicFrmPointGetPath(float startx,float starty,float endx,float 
   undefined4 local_c;
   undefined4 local_8;
   
-  GetDMScriptRoot();
-  iVar2 = GetPlayersCollection();
-  if (iVar2 == 0) {
-    uVar1 = 0;
+  puVar3 = GetDMScriptRoot();
+  puVar3 = GetPlayersCollection(puVar3);
+  if (puVar3 == (undefined *)0x0) {
+    uVar2 = 0;
   }
   else {
-    GetDMScriptRoot();
-    iVar2 = GetPlayersCollection();
-    iVar2 = *(int *)(*(int *)(*(int *)(iVar2 + 0x74) + 0x38) + 0xc);
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    iVar1 = *(int *)(*(int *)(*(int *)(puVar3 + 0x74) + 0x38) + 0xc);
     FUN_004a2144(local_20);
     puVar4 = local_20;
-    iVar3 = GetDMScriptRoot();
-    FUN_007d9374(*(undefined4 *)(*(int *)(*(int *)(iVar3 + 0x4c) + 0x5c) + 4),puVar4,&local_14);
-    FUN_0085d154(iVar2,local_10,local_14,&local_c,&local_8,10);
-    *(undefined4 *)(iVar2 + 0x10) = local_c;
-    *(undefined4 *)(iVar2 + 0x14) = local_8;
+    puVar3 = GetDMScriptRoot();
+    FUN_007d9374(*(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x5c) + 4),puVar4,&local_14);
+    FUN_0085d154(iVar1,local_10,local_14,&local_c,&local_8,10);
+    *(undefined4 *)(iVar1 + 0x10) = local_c;
+    *(undefined4 *)(iVar1 + 0x14) = local_8;
     FUN_004a2144(local_20);
     puVar4 = local_20;
-    iVar3 = GetDMScriptRoot();
-    FUN_007d9374(*(undefined4 *)(*(int *)(*(int *)(iVar3 + 0x4c) + 0x5c) + 4),puVar4,&local_14);
-    FUN_0085d154(iVar2,local_10,local_14,&local_c,&local_8,10);
-    *(undefined4 *)(iVar2 + 0x18) = local_c;
-    *(undefined4 *)(iVar2 + 0x1c) = local_8;
-    uVar1 = FUN_0085ddf0(iVar2);
-    iVar3 = GetDMScriptRoot();
-    FUN_0085f800(iVar2,*(undefined4 *)(*(int *)(*(int *)(*(int *)(iVar3 + 0x4c) + 0x5c) + 4) + 0x24)
-                );
+    puVar3 = GetDMScriptRoot();
+    FUN_007d9374(*(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x5c) + 4),puVar4,&local_14);
+    FUN_0085d154(iVar1,local_10,local_14,&local_c,&local_8,10);
+    *(undefined4 *)(iVar1 + 0x18) = local_c;
+    *(undefined4 *)(iVar1 + 0x1c) = local_8;
+    uVar2 = FUN_0085ddf0(iVar1);
+    puVar3 = GetDMScriptRoot();
+    FUN_0085f800(iVar1,*(undefined4 *)
+                        (*(int *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x5c) + 4) + 0x24));
   }
-  return (bool)uVar1;
+  return (bool)uVar2;
 }
 
 
@@ -217,14 +217,14 @@ bool __stdcall SLogicFrmPointGetPath(float startx,float starty,float endx,float 
 bool __stdcall SLogicFrmRotateGetAlignDefDirection(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  if (iVar1 != 0) {
-    GetDMScriptRoot();
-    iVar1 = GetPlayersCollection();
-    return (bool)*(undefined1 *)(*(int *)(iVar1 + 0x7c) + 0x59);
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  if (puVar1 != (undefined *)0x0) {
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetPlayersCollection(puVar1);
+    return (bool)*(undefined1 *)(*(int *)(puVar1 + 0x7c) + 0x59);
   }
   return false;
 }
@@ -239,14 +239,14 @@ bool __stdcall SLogicFrmRotateGetAlignDefDirection(void)
 bool __stdcall SLogicFrmRotateGetAlignPosition(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  if (iVar1 != 0) {
-    GetDMScriptRoot();
-    iVar1 = GetPlayersCollection();
-    return (bool)*(undefined1 *)(*(int *)(iVar1 + 0x7c) + 0x58);
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  if (puVar1 != (undefined *)0x0) {
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetPlayersCollection(puVar1);
+    return (bool)*(undefined1 *)(*(int *)(puVar1 + 0x7c) + 0x58);
   }
   return false;
 }
@@ -261,18 +261,18 @@ bool __stdcall SLogicFrmRotateGetAlignPosition(void)
 float __stdcall SLogicFrmRotateGetBlockRadius(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   float fVar2;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  if (iVar1 == 0) {
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  if (puVar1 == (undefined *)0x0) {
     fVar2 = 0.0;
   }
   else {
-    GetDMScriptRoot();
-    iVar1 = GetPlayersCollection();
-    fVar2 = *(float *)(*(int *)(iVar1 + 0x7c) + 0x5c);
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetPlayersCollection(puVar1);
+    fVar2 = *(float *)(*(int *)(puVar1 + 0x7c) + 0x5c);
   }
   return fVar2;
 }
@@ -287,18 +287,18 @@ float __stdcall SLogicFrmRotateGetBlockRadius(void)
 float __stdcall SLogicFrmRotateGetDeltaAngle(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   float fVar2;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  if (iVar1 == 0) {
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  if (puVar1 == (undefined *)0x0) {
     fVar2 = 0.0;
   }
   else {
-    GetDMScriptRoot();
-    iVar1 = GetPlayersCollection();
-    fVar2 = *(float *)(*(int *)(iVar1 + 0x7c) + 0x70);
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetPlayersCollection(puVar1);
+    fVar2 = *(float *)(*(int *)(puVar1 + 0x7c) + 0x70);
   }
   return fVar2;
 }
@@ -314,25 +314,25 @@ float __stdcall SLogicFrmRotateGetDeltaAngle(void)
 void __stdcall SLogicFrmRotateGetDirection(float *dirx,float *diry,float *dirz)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  if (iVar1 == 0) {
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  if (puVar1 == (undefined *)0x0) {
     *dirx = 0.0;
     *diry = 0.0;
     *dirz = 0.0;
   }
   else {
-    GetDMScriptRoot();
-    iVar1 = GetPlayersCollection();
-    *dirx = *(float *)(*(int *)(iVar1 + 0x7c) + 0x10);
-    GetDMScriptRoot();
-    iVar1 = GetPlayersCollection();
-    *diry = *(float *)(*(int *)(iVar1 + 0x7c) + 0x14);
-    GetDMScriptRoot();
-    iVar1 = GetPlayersCollection();
-    *dirz = *(float *)(*(int *)(iVar1 + 0x7c) + 0x18);
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetPlayersCollection(puVar1);
+    *dirx = *(float *)(*(int *)(puVar1 + 0x7c) + 0x10);
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetPlayersCollection(puVar1);
+    *diry = *(float *)(*(int *)(puVar1 + 0x7c) + 0x14);
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetPlayersCollection(puVar1);
+    *dirz = *(float *)(*(int *)(puVar1 + 0x7c) + 0x18);
   }
   return;
 }
@@ -347,14 +347,14 @@ void __stdcall SLogicFrmRotateGetDirection(float *dirx,float *diry,float *dirz)
 bool __stdcall SLogicFrmRotateGetFindFreePosition(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  if (iVar1 != 0) {
-    GetDMScriptRoot();
-    iVar1 = GetPlayersCollection();
-    return (bool)*(undefined1 *)(*(int *)(iVar1 + 0x7c) + 0x74);
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  if (puVar1 != (undefined *)0x0) {
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetPlayersCollection(puVar1);
+    return (bool)*(undefined1 *)(*(int *)(puVar1 + 0x7c) + 0x74);
   }
   return false;
 }
@@ -369,18 +369,18 @@ bool __stdcall SLogicFrmRotateGetFindFreePosition(void)
 float __stdcall SLogicFrmRotateGetMaxGroupsAngle(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   float fVar2;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  if (iVar1 == 0) {
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  if (puVar1 == (undefined *)0x0) {
     fVar2 = 0.0;
   }
   else {
-    GetDMScriptRoot();
-    iVar1 = GetPlayersCollection();
-    fVar2 = *(float *)(*(int *)(iVar1 + 0x7c) + 0x88);
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetPlayersCollection(puVar1);
+    fVar2 = *(float *)(*(int *)(puVar1 + 0x7c) + 0x88);
   }
   return fVar2;
 }
@@ -395,18 +395,18 @@ float __stdcall SLogicFrmRotateGetMaxGroupsAngle(void)
 float __stdcall SLogicFrmRotateGetMaxGroupsDist(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   float fVar2;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  if (iVar1 == 0) {
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  if (puVar1 == (undefined *)0x0) {
     fVar2 = 0.0;
   }
   else {
-    GetDMScriptRoot();
-    iVar1 = GetPlayersCollection();
-    fVar2 = *(float *)(*(int *)(iVar1 + 0x7c) + 0x84);
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetPlayersCollection(puVar1);
+    fVar2 = *(float *)(*(int *)(puVar1 + 0x7c) + 0x84);
   }
   return fVar2;
 }
@@ -421,18 +421,18 @@ float __stdcall SLogicFrmRotateGetMaxGroupsDist(void)
 float __stdcall SLogicFrmRotateGetMaxWidth(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   float fVar2;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  if (iVar1 == 0) {
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  if (puVar1 == (undefined *)0x0) {
     fVar2 = 0.0;
   }
   else {
-    GetDMScriptRoot();
-    iVar1 = GetPlayersCollection();
-    fVar2 = *(float *)(*(int *)(iVar1 + 0x7c) + 0x3c);
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetPlayersCollection(puVar1);
+    fVar2 = *(float *)(*(int *)(puVar1 + 0x7c) + 0x3c);
   }
   return fVar2;
 }
@@ -448,25 +448,25 @@ float __stdcall SLogicFrmRotateGetMaxWidth(void)
 void __stdcall SLogicFrmRotateGetPosition(float *posx,float *posy,float *posz)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  if (iVar1 == 0) {
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  if (puVar1 == (undefined *)0x0) {
     *posx = 0.0;
     *posy = 0.0;
     *posz = 0.0;
   }
   else {
-    GetDMScriptRoot();
-    iVar1 = GetPlayersCollection();
-    *posx = *(float *)(*(int *)(iVar1 + 0x7c) + 0x28);
-    GetDMScriptRoot();
-    iVar1 = GetPlayersCollection();
-    *posy = *(float *)(*(int *)(iVar1 + 0x7c) + 0x2c);
-    GetDMScriptRoot();
-    iVar1 = GetPlayersCollection();
-    *posz = *(float *)(*(int *)(iVar1 + 0x7c) + 0x30);
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetPlayersCollection(puVar1);
+    *posx = *(float *)(*(int *)(puVar1 + 0x7c) + 0x28);
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetPlayersCollection(puVar1);
+    *posy = *(float *)(*(int *)(puVar1 + 0x7c) + 0x2c);
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetPlayersCollection(puVar1);
+    *posz = *(float *)(*(int *)(puVar1 + 0x7c) + 0x30);
   }
   return;
 }
@@ -481,18 +481,18 @@ void __stdcall SLogicFrmRotateGetPosition(float *posx,float *posy,float *posz)
 float __stdcall SLogicFrmRotateGetReactionRadius(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   float fVar2;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  if (iVar1 == 0) {
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  if (puVar1 == (undefined *)0x0) {
     fVar2 = 0.0;
   }
   else {
-    GetDMScriptRoot();
-    iVar1 = GetPlayersCollection();
-    fVar2 = *(float *)(*(int *)(iVar1 + 0x7c) + 0x48);
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetPlayersCollection(puVar1);
+    fVar2 = *(float *)(*(int *)(puVar1 + 0x7c) + 0x48);
   }
   return fVar2;
 }
@@ -507,18 +507,18 @@ float __stdcall SLogicFrmRotateGetReactionRadius(void)
 float __stdcall SLogicFrmRotateGetRowShift(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   float fVar2;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  if (iVar1 == 0) {
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  if (puVar1 == (undefined *)0x0) {
     fVar2 = 0.0;
   }
   else {
-    GetDMScriptRoot();
-    iVar1 = GetPlayersCollection();
-    fVar2 = *(float *)(*(int *)(iVar1 + 0x7c) + 0x7c);
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetPlayersCollection(puVar1);
+    fVar2 = *(float *)(*(int *)(puVar1 + 0x7c) + 0x7c);
   }
   return fVar2;
 }
@@ -533,18 +533,18 @@ float __stdcall SLogicFrmRotateGetRowShift(void)
 float __stdcall SLogicFrmRotateGetSamplingDirRadius(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   float fVar2;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  if (iVar1 == 0) {
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  if (puVar1 == (undefined *)0x0) {
     fVar2 = 0.0;
   }
   else {
-    GetDMScriptRoot();
-    iVar1 = GetPlayersCollection();
-    fVar2 = *(float *)(*(int *)(iVar1 + 0x7c) + 0x6c);
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetPlayersCollection(puVar1);
+    fVar2 = *(float *)(*(int *)(puVar1 + 0x7c) + 0x6c);
   }
   return fVar2;
 }
@@ -559,18 +559,18 @@ float __stdcall SLogicFrmRotateGetSamplingDirRadius(void)
 float __stdcall SLogicFrmRotateGetShift(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   float fVar2;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  if (iVar1 == 0) {
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  if (puVar1 == (undefined *)0x0) {
     fVar2 = 0.0;
   }
   else {
-    GetDMScriptRoot();
-    iVar1 = GetPlayersCollection();
-    fVar2 = *(float *)(*(int *)(iVar1 + 0x7c) + 0x78);
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetPlayersCollection(puVar1);
+    fVar2 = *(float *)(*(int *)(puVar1 + 0x7c) + 0x78);
   }
   return fVar2;
 }
@@ -585,14 +585,14 @@ float __stdcall SLogicFrmRotateGetShift(void)
 bool __stdcall SLogicFrmRotateGetStaticDir(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  if (iVar1 != 0) {
-    GetDMScriptRoot();
-    iVar1 = GetPlayersCollection();
-    return (bool)*(undefined1 *)(*(int *)(iVar1 + 0x7c) + 0x8d);
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  if (puVar1 != (undefined *)0x0) {
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetPlayersCollection(puVar1);
+    return (bool)*(undefined1 *)(*(int *)(puVar1 + 0x7c) + 0x8d);
   }
   return false;
 }
@@ -607,18 +607,18 @@ bool __stdcall SLogicFrmRotateGetStaticDir(void)
 float __stdcall SLogicFrmRotateGetStretchRadius(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   float fVar2;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  if (iVar1 == 0) {
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  if (puVar1 == (undefined *)0x0) {
     fVar2 = 0.0;
   }
   else {
-    GetDMScriptRoot();
-    iVar1 = GetPlayersCollection();
-    fVar2 = *(float *)(*(int *)(iVar1 + 0x7c) + 0x4c);
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetPlayersCollection(puVar1);
+    fVar2 = *(float *)(*(int *)(puVar1 + 0x7c) + 0x4c);
   }
   return fVar2;
 }
@@ -633,14 +633,14 @@ float __stdcall SLogicFrmRotateGetStretchRadius(void)
 int __stdcall SLogicFrmRotateGetStretchResult(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  if (iVar1 != 0) {
-    GetDMScriptRoot();
-    iVar1 = GetPlayersCollection();
-    return *(int *)(*(int *)(iVar1 + 0x7c) + 0x54);
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  if (puVar1 != (undefined *)0x0) {
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetPlayersCollection(puVar1);
+    return *(int *)(*(int *)(puVar1 + 0x7c) + 0x54);
   }
   return 0;
 }
@@ -655,14 +655,14 @@ int __stdcall SLogicFrmRotateGetStretchResult(void)
 bool __stdcall SLogicFrmRotateGetUseLinesFormation(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  if (iVar1 != 0) {
-    GetDMScriptRoot();
-    iVar1 = GetPlayersCollection();
-    return (bool)*(undefined1 *)(*(int *)(iVar1 + 0x7c) + 0x76);
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  if (puVar1 != (undefined *)0x0) {
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetPlayersCollection(puVar1);
+    return (bool)*(undefined1 *)(*(int *)(puVar1 + 0x7c) + 0x76);
   }
   return false;
 }
@@ -677,14 +677,14 @@ bool __stdcall SLogicFrmRotateGetUseLinesFormation(void)
 bool __stdcall SLogicFrmRotateGetUsePointFormation(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  if (iVar1 != 0) {
-    GetDMScriptRoot();
-    iVar1 = GetPlayersCollection();
-    return (bool)*(undefined1 *)(*(int *)(iVar1 + 0x7c) + 0x75);
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  if (puVar1 != (undefined *)0x0) {
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetPlayersCollection(puVar1);
+    return (bool)*(undefined1 *)(*(int *)(puVar1 + 0x7c) + 0x75);
   }
   return false;
 }
@@ -699,14 +699,14 @@ bool __stdcall SLogicFrmRotateGetUsePointFormation(void)
 bool __stdcall SLogicFrmRotateGetUseReflect(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  if (iVar1 != 0) {
-    GetDMScriptRoot();
-    iVar1 = GetPlayersCollection();
-    return (bool)*(undefined1 *)(*(int *)(iVar1 + 0x7c) + 0x8c);
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  if (puVar1 != (undefined *)0x0) {
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetPlayersCollection(puVar1);
+    return (bool)*(undefined1 *)(*(int *)(puVar1 + 0x7c) + 0x8c);
   }
   return false;
 }
@@ -721,14 +721,14 @@ bool __stdcall SLogicFrmRotateGetUseReflect(void)
 bool __stdcall SLogicFrmRotateGetUseStretchRadius(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  if (iVar1 != 0) {
-    GetDMScriptRoot();
-    iVar1 = GetPlayersCollection();
-    return (bool)*(undefined1 *)(*(int *)(iVar1 + 0x7c) + 0x50);
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  if (puVar1 != (undefined *)0x0) {
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetPlayersCollection(puVar1);
+    return (bool)*(undefined1 *)(*(int *)(puVar1 + 0x7c) + 0x50);
   }
   return false;
 }
@@ -743,14 +743,14 @@ bool __stdcall SLogicFrmRotateGetUseStretchRadius(void)
 void __stdcall SLogicFrmRotateSetAlignDefDirection(bool avalue)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  if (iVar1 != 0) {
-    GetDMScriptRoot();
-    iVar1 = GetPlayersCollection();
-    *(bool *)(*(int *)(iVar1 + 0x7c) + 0x59) = avalue;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  if (puVar1 != (undefined *)0x0) {
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetPlayersCollection(puVar1);
+    *(bool *)(*(int *)(puVar1 + 0x7c) + 0x59) = avalue;
   }
   return;
 }
@@ -765,14 +765,14 @@ void __stdcall SLogicFrmRotateSetAlignDefDirection(bool avalue)
 void __stdcall SLogicFrmRotateSetAlignPosition(bool avalue)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  if (iVar1 != 0) {
-    GetDMScriptRoot();
-    iVar1 = GetPlayersCollection();
-    *(bool *)(*(int *)(iVar1 + 0x7c) + 0x58) = avalue;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  if (puVar1 != (undefined *)0x0) {
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetPlayersCollection(puVar1);
+    *(bool *)(*(int *)(puVar1 + 0x7c) + 0x58) = avalue;
   }
   return;
 }
@@ -787,14 +787,14 @@ void __stdcall SLogicFrmRotateSetAlignPosition(bool avalue)
 void __stdcall SLogicFrmRotateSetBlockRadius(float aradius)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  if (iVar1 != 0) {
-    GetDMScriptRoot();
-    iVar1 = GetPlayersCollection();
-    *(float *)(*(int *)(iVar1 + 0x7c) + 0x5c) = aradius;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  if (puVar1 != (undefined *)0x0) {
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetPlayersCollection(puVar1);
+    *(float *)(*(int *)(puVar1 + 0x7c) + 0x5c) = aradius;
   }
   return;
 }
@@ -809,14 +809,14 @@ void __stdcall SLogicFrmRotateSetBlockRadius(float aradius)
 void __stdcall SLogicFrmRotateSetDeltaAngle(float angle)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  if (iVar1 != 0) {
-    GetDMScriptRoot();
-    iVar1 = GetPlayersCollection();
-    *(float *)(*(int *)(iVar1 + 0x7c) + 0x70) = angle;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  if (puVar1 != (undefined *)0x0) {
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetPlayersCollection(puVar1);
+    *(float *)(*(int *)(puVar1 + 0x7c) + 0x70) = angle;
   }
   return;
 }
@@ -831,14 +831,14 @@ void __stdcall SLogicFrmRotateSetDeltaAngle(float angle)
 void __stdcall SLogicFrmRotateSetFindFreePosition(bool avalue)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  if (iVar1 != 0) {
-    GetDMScriptRoot();
-    iVar1 = GetPlayersCollection();
-    *(bool *)(*(int *)(iVar1 + 0x7c) + 0x74) = avalue;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  if (puVar1 != (undefined *)0x0) {
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetPlayersCollection(puVar1);
+    *(bool *)(*(int *)(puVar1 + 0x7c) + 0x74) = avalue;
   }
   return;
 }
@@ -853,14 +853,14 @@ void __stdcall SLogicFrmRotateSetFindFreePosition(bool avalue)
 void __stdcall SLogicFrmRotateSetMaxGroupsAngle(float avalue)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  if (iVar1 != 0) {
-    GetDMScriptRoot();
-    iVar1 = GetPlayersCollection();
-    *(float *)(*(int *)(iVar1 + 0x7c) + 0x88) = avalue;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  if (puVar1 != (undefined *)0x0) {
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetPlayersCollection(puVar1);
+    *(float *)(*(int *)(puVar1 + 0x7c) + 0x88) = avalue;
   }
   return;
 }
@@ -875,14 +875,14 @@ void __stdcall SLogicFrmRotateSetMaxGroupsAngle(float avalue)
 void __stdcall SLogicFrmRotateSetMaxGroupsDist(float avalue)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  if (iVar1 != 0) {
-    GetDMScriptRoot();
-    iVar1 = GetPlayersCollection();
-    *(float *)(*(int *)(iVar1 + 0x7c) + 0x84) = avalue;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  if (puVar1 != (undefined *)0x0) {
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetPlayersCollection(puVar1);
+    *(float *)(*(int *)(puVar1 + 0x7c) + 0x84) = avalue;
   }
   return;
 }
@@ -897,14 +897,14 @@ void __stdcall SLogicFrmRotateSetMaxGroupsDist(float avalue)
 void __stdcall SLogicFrmRotateSetMaxWidth(float avalue)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  if (iVar1 != 0) {
-    GetDMScriptRoot();
-    iVar1 = GetPlayersCollection();
-    *(float *)(*(int *)(iVar1 + 0x7c) + 0x3c) = avalue;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  if (puVar1 != (undefined *)0x0) {
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetPlayersCollection(puVar1);
+    *(float *)(*(int *)(puVar1 + 0x7c) + 0x3c) = avalue;
   }
   return;
 }
@@ -919,14 +919,14 @@ void __stdcall SLogicFrmRotateSetMaxWidth(float avalue)
 void __stdcall SLogicFrmRotateSetReactionRadius(float aradius)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  if (iVar1 != 0) {
-    GetDMScriptRoot();
-    iVar1 = GetPlayersCollection();
-    *(float *)(*(int *)(iVar1 + 0x7c) + 0x48) = aradius;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  if (puVar1 != (undefined *)0x0) {
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetPlayersCollection(puVar1);
+    *(float *)(*(int *)(puVar1 + 0x7c) + 0x48) = aradius;
   }
   return;
 }
@@ -941,14 +941,14 @@ void __stdcall SLogicFrmRotateSetReactionRadius(float aradius)
 void __stdcall SLogicFrmRotateSetRowShift(float avalue)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  if (iVar1 != 0) {
-    GetDMScriptRoot();
-    iVar1 = GetPlayersCollection();
-    *(float *)(*(int *)(iVar1 + 0x7c) + 0x7c) = avalue;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  if (puVar1 != (undefined *)0x0) {
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetPlayersCollection(puVar1);
+    *(float *)(*(int *)(puVar1 + 0x7c) + 0x7c) = avalue;
   }
   return;
 }
@@ -963,14 +963,14 @@ void __stdcall SLogicFrmRotateSetRowShift(float avalue)
 void __stdcall SLogicFrmRotateSetSamplingDirRadius(float aradius)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  if (iVar1 != 0) {
-    GetDMScriptRoot();
-    iVar1 = GetPlayersCollection();
-    *(float *)(*(int *)(iVar1 + 0x7c) + 0x6c) = aradius;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  if (puVar1 != (undefined *)0x0) {
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetPlayersCollection(puVar1);
+    *(float *)(*(int *)(puVar1 + 0x7c) + 0x6c) = aradius;
   }
   return;
 }
@@ -985,14 +985,14 @@ void __stdcall SLogicFrmRotateSetSamplingDirRadius(float aradius)
 void __stdcall SLogicFrmRotateSetShift(float avalue)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  if (iVar1 != 0) {
-    GetDMScriptRoot();
-    iVar1 = GetPlayersCollection();
-    *(float *)(*(int *)(iVar1 + 0x7c) + 0x78) = avalue;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  if (puVar1 != (undefined *)0x0) {
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetPlayersCollection(puVar1);
+    *(float *)(*(int *)(puVar1 + 0x7c) + 0x78) = avalue;
   }
   return;
 }
@@ -1007,14 +1007,14 @@ void __stdcall SLogicFrmRotateSetShift(float avalue)
 void __stdcall SLogicFrmRotateSetStaticDir(bool avalue)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  if (iVar1 != 0) {
-    GetDMScriptRoot();
-    iVar1 = GetPlayersCollection();
-    *(bool *)(*(int *)(iVar1 + 0x7c) + 0x8d) = avalue;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  if (puVar1 != (undefined *)0x0) {
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetPlayersCollection(puVar1);
+    *(bool *)(*(int *)(puVar1 + 0x7c) + 0x8d) = avalue;
   }
   return;
 }
@@ -1029,14 +1029,14 @@ void __stdcall SLogicFrmRotateSetStaticDir(bool avalue)
 void __stdcall SLogicFrmRotateSetStretchRadius(float aradius)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  if (iVar1 != 0) {
-    GetDMScriptRoot();
-    iVar1 = GetPlayersCollection();
-    *(float *)(*(int *)(iVar1 + 0x7c) + 0x4c) = aradius;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  if (puVar1 != (undefined *)0x0) {
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetPlayersCollection(puVar1);
+    *(float *)(*(int *)(puVar1 + 0x7c) + 0x4c) = aradius;
   }
   return;
 }
@@ -1051,14 +1051,14 @@ void __stdcall SLogicFrmRotateSetStretchRadius(float aradius)
 void __stdcall SLogicFrmRotateSetUseLinesFormation(bool avalue)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  if (iVar1 != 0) {
-    GetDMScriptRoot();
-    iVar1 = GetPlayersCollection();
-    *(bool *)(*(int *)(iVar1 + 0x7c) + 0x76) = avalue;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  if (puVar1 != (undefined *)0x0) {
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetPlayersCollection(puVar1);
+    *(bool *)(*(int *)(puVar1 + 0x7c) + 0x76) = avalue;
   }
   return;
 }
@@ -1073,14 +1073,14 @@ void __stdcall SLogicFrmRotateSetUseLinesFormation(bool avalue)
 void __stdcall SLogicFrmRotateSetUsePointFormation(bool avalue)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  if (iVar1 != 0) {
-    GetDMScriptRoot();
-    iVar1 = GetPlayersCollection();
-    *(bool *)(*(int *)(iVar1 + 0x7c) + 0x75) = avalue;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  if (puVar1 != (undefined *)0x0) {
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetPlayersCollection(puVar1);
+    *(bool *)(*(int *)(puVar1 + 0x7c) + 0x75) = avalue;
   }
   return;
 }
@@ -1095,14 +1095,14 @@ void __stdcall SLogicFrmRotateSetUsePointFormation(bool avalue)
 void __stdcall SLogicFrmRotateSetUseReflect(bool avalue)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  if (iVar1 != 0) {
-    GetDMScriptRoot();
-    iVar1 = GetPlayersCollection();
-    *(bool *)(*(int *)(iVar1 + 0x7c) + 0x8c) = avalue;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  if (puVar1 != (undefined *)0x0) {
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetPlayersCollection(puVar1);
+    *(bool *)(*(int *)(puVar1 + 0x7c) + 0x8c) = avalue;
   }
   return;
 }
@@ -1117,14 +1117,14 @@ void __stdcall SLogicFrmRotateSetUseReflect(bool avalue)
 void __stdcall SLogicFrmRotateSetUseStretchRadius(bool avalue)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  if (iVar1 != 0) {
-    GetDMScriptRoot();
-    iVar1 = GetPlayersCollection();
-    *(bool *)(*(int *)(iVar1 + 0x7c) + 0x50) = avalue;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  if (puVar1 != (undefined *)0x0) {
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetPlayersCollection(puVar1);
+    *(bool *)(*(int *)(puVar1 + 0x7c) + 0x50) = avalue;
   }
   return;
 }
@@ -1140,24 +1140,24 @@ void __stdcall SLogicGetTrackPointByIndex(int ind,float *posx,float posy)
 
 {
   char cVar1;
-  int iVar2;
+  undefined *puVar2;
   int iVar3;
   float local_10 [2];
   undefined4 local_8;
   
-  GetDMScriptRoot();
-  iVar2 = GetPlayersCollection();
-  if (iVar2 != 0) {
-    GetDMScriptRoot();
-    GetPlayersCollection();
-    iVar2 = GetDMScriptRoot();
-    iVar2 = *(int *)(*(int *)(*(int *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x5c) + 4) + 0x24) + 8) +
+  puVar2 = GetDMScriptRoot();
+  puVar2 = GetPlayersCollection(puVar2);
+  if (puVar2 != (undefined *)0x0) {
+    puVar2 = GetDMScriptRoot();
+    GetPlayersCollection(puVar2);
+    puVar2 = GetDMScriptRoot();
+    iVar3 = *(int *)(*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) + 0x24) + 8) +
             -1;
     cVar1 = FUN_004a6b30();
     if (cVar1 != '\0') {
-      iVar3 = GetDMScriptRoot();
-      FUN_004a9d98(*(undefined4 *)(*(int *)(*(int *)(*(int *)(iVar3 + 0x4c) + 0x5c) + 4) + 0x24),ind
-                   ,local_10,iVar2);
+      puVar2 = GetDMScriptRoot();
+      FUN_004a9d98(*(undefined4 *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) + 0x24),
+                   ind,local_10,iVar3);
       *posx = local_10[0];
       *(undefined4 *)posy = local_8;
     }
@@ -1175,13 +1175,13 @@ void __stdcall SLogicGetTrackPointByIndex(int ind,float *posx,float posy)
 int __stdcall SLogicGetTrackPointsCount(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  if (iVar1 != 0) {
-    iVar1 = GetDMScriptRoot();
-    return *(int *)(*(int *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 4) + 0x24) + 8);
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  if (puVar1 != (undefined *)0x0) {
+    puVar1 = GetDMScriptRoot();
+    return *(int *)(*(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x24) + 8);
   }
   return -1;
 }

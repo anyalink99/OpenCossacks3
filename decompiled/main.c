@@ -24,11 +24,11 @@
 bool __stdcall GetMainCameraMoveToTarget(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
-  return (bool)*(undefined1 *)(iVar1 + 0x114);
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetCameraManager(*(undefined **)(puVar1 + 0x4c));
+  return (bool)puVar1[0x114];
 }
 
 
@@ -41,11 +41,11 @@ bool __stdcall GetMainCameraMoveToTarget(void)
 float __stdcall GetMainCameraMoveToTargetSpeed(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
-  return *(float *)(iVar1 + 0x11c);
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetCameraManager(*(undefined **)(puVar1 + 0x4c));
+  return *(float *)(puVar1 + 0x11c);
 }
 
 
@@ -58,12 +58,11 @@ float __stdcall GetMainCameraMoveToTargetSpeed(void)
 void __stdcall SetMainCameraMoveToTarget(bool val)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  uVar2 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
-  FUN_007a60b8(uVar2,val);
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetCameraManager(*(undefined **)(puVar1 + 0x4c));
+  FUN_007a60b8(puVar1,val);
   return;
 }
 
@@ -77,11 +76,11 @@ void __stdcall SetMainCameraMoveToTarget(bool val)
 void __stdcall SetMainCameraMoveToTargetSpeed(float val)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
-  *(float *)(iVar1 + 0x11c) = val;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetCameraManager(*(undefined **)(puVar1 + 0x4c));
+  *(float *)(puVar1 + 0x11c) = val;
   return;
 }
 
@@ -95,18 +94,17 @@ void __stdcall SetMainCameraMoveToTargetSpeed(float val)
 void __stdcall SetMainCameraMoveToTargetXZ(float x,float z)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
-  *(float *)(iVar1 + 0x10c) = x;
-  iVar1 = GetDMScriptRoot();
-  iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
-  *(float *)(iVar1 + 0x110) = z;
-  iVar1 = GetDMScriptRoot();
-  uVar2 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
-  FUN_007a60b8(uVar2,1);
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetCameraManager(*(undefined **)(puVar1 + 0x4c));
+  *(float *)(puVar1 + 0x10c) = x;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetCameraManager(*(undefined **)(puVar1 + 0x4c));
+  *(float *)(puVar1 + 0x110) = z;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetCameraManager(*(undefined **)(puVar1 + 0x4c));
+  FUN_007a60b8(puVar1,1);
   return;
 }
 
@@ -120,17 +118,13 @@ void __stdcall SetMainCameraMoveToTargetXZ(float x,float z)
 void __stdcall SetMainCameraPositionXZ(float x,float z)
 
 {
-  int iVar1;
-  undefined4 extraout_ECX;
-  undefined4 extraout_ECX_00;
-  undefined4 extraout_EDX;
-  undefined4 extraout_EDX_00;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  GetCameraManager(*(undefined4 *)(iVar1 + 0x4c),extraout_EDX,extraout_ECX,x);
+  puVar1 = GetDMScriptRoot();
+  GetCameraManager(*(undefined **)(puVar1 + 0x4c));
   FUN_007a5c08();
-  iVar1 = GetDMScriptRoot();
-  GetCameraManager(*(undefined4 *)(iVar1 + 0x4c),extraout_EDX_00,extraout_ECX_00,z);
+  puVar1 = GetDMScriptRoot();
+  GetCameraManager(*(undefined **)(puVar1 + 0x4c));
   FUN_007a5c30();
   return;
 }
@@ -145,11 +139,11 @@ void __stdcall SetMainCameraPositionXZ(float x,float z)
 void __stdcall SetMainCameraRotateToTargetDir(bool rotatetotargetdir)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
-  *(bool *)(iVar1 + 0x120) = rotatetotargetdir;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetCameraManager(*(undefined **)(puVar1 + 0x4c));
+  puVar1[0x120] = rotatetotargetdir;
   return;
 }
 
@@ -163,7 +157,7 @@ void __stdcall SetMainCameraRotateToTargetDir(bool rotatetotargetdir)
 void __stdcall SetMainCameraRotateXYZ(float x,float y,float z)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 in_ECX;
   undefined4 in_EDX;
   undefined4 local_10;
@@ -171,11 +165,11 @@ void __stdcall SetMainCameraRotateXYZ(float x,float y,float z)
   undefined4 local_8;
   
   FUN_004a2188(&local_10,in_EDX,in_ECX,z,y,x);
-  iVar1 = GetDMScriptRoot();
-  iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
-  *(undefined4 *)(iVar1 + 0x124) = local_10;
-  *(undefined4 *)(iVar1 + 0x128) = local_c;
-  *(undefined4 *)(iVar1 + 300) = local_8;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetCameraManager(*(undefined **)(puVar1 + 0x4c));
+  *(undefined4 *)(puVar1 + 0x124) = local_10;
+  *(undefined4 *)(puVar1 + 0x128) = local_c;
+  *(undefined4 *)(puVar1 + 300) = local_8;
   return;
 }
 

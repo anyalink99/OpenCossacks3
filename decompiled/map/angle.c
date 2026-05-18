@@ -25,17 +25,18 @@
 int __stdcall GetMapAngleCollisionTagByAngle(float angle)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   undefined4 extraout_ECX;
   undefined4 extraout_ECX_00;
   undefined4 extraout_EDX;
   undefined4 extraout_EDX_00;
   int unaff_EBX;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00739c20(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x5c),extraout_EDX,extraout_ECX,
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00739c20(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x5c),extraout_EDX,extraout_ECX,
                        angle);
-  FUN_005dd594(*(undefined4 *)(iVar1 + 0x118),extraout_EDX_00,extraout_ECX_00,angle);
+  FUN_005dd594(*(undefined4 *)(iVar2 + 0x118),extraout_EDX_00,extraout_ECX_00,angle);
   return unaff_EBX;
 }
 
@@ -50,15 +51,16 @@ int __stdcall GetMapAngleCollisionTagByAngle(float angle)
 void __stdcall GetMapAngleCollisionTagByIndex(int index,float *startangle,float *endangle,int *tag)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00739c20(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x5c));
-  iVar1 = FUN_005dd52c(*(undefined4 *)(iVar1 + 0x118),index);
-  if (iVar1 != 0) {
-    *startangle = *(float *)(iVar1 + 0xc);
-    *endangle = *(float *)(iVar1 + 0x10);
-    *tag = *(int *)(iVar1 + 0x14);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00739c20(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x5c));
+  iVar2 = FUN_005dd52c(*(undefined4 *)(iVar2 + 0x118),index);
+  if (iVar2 != 0) {
+    *startangle = *(float *)(iVar2 + 0xc);
+    *endangle = *(float *)(iVar2 + 0x10);
+    *tag = *(int *)(iVar2 + 0x14);
   }
   return;
 }
@@ -74,11 +76,12 @@ bool __stdcall GetMapAngleCollisionTagExists(int tag)
 
 {
   undefined1 uVar1;
-  int iVar2;
+  undefined *puVar2;
+  int iVar3;
   
-  iVar2 = GetDMScriptRoot();
-  iVar2 = FUN_00739c20(*(undefined4 *)(*(int *)(iVar2 + 0x4c) + 0x5c));
-  uVar1 = FUN_005dd554(*(undefined4 *)(iVar2 + 0x118),tag);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_00739c20(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x5c));
+  uVar1 = FUN_005dd554(*(undefined4 *)(iVar3 + 0x118),tag);
   return (bool)uVar1;
 }
 
@@ -93,16 +96,17 @@ bool __stdcall GetMapAngleCollisionTagExists(int tag)
 int __stdcall MapAngleCollisionTagAdd(float startangle,float endangle,int tag)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   int unaff_EBX;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00739c20(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x5c));
-  iVar1 = FUN_005dd4fc(*(undefined4 *)(iVar1 + 0x118));
-  if (iVar1 != 0) {
-    *(int *)(iVar1 + 0x14) = tag;
-    *(float *)(iVar1 + 0xc) = startangle;
-    *(float *)(iVar1 + 0x10) = endangle;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00739c20(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x5c));
+  iVar2 = FUN_005dd4fc(*(undefined4 *)(iVar2 + 0x118));
+  if (iVar2 != 0) {
+    *(int *)(iVar2 + 0x14) = tag;
+    *(float *)(iVar2 + 0xc) = startangle;
+    *(float *)(iVar2 + 0x10) = endangle;
   }
   return unaff_EBX;
 }
@@ -117,11 +121,12 @@ int __stdcall MapAngleCollisionTagAdd(float startangle,float endangle,int tag)
 void __stdcall MapAngleCollisionTagClear(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00739c20(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x5c));
-  FUN_00425d38(*(undefined4 *)(iVar1 + 0x118));
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00739c20(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x5c));
+  FUN_00425d38(*(undefined4 *)(iVar2 + 0x118));
   return;
 }
 
@@ -135,12 +140,13 @@ void __stdcall MapAngleCollisionTagClear(void)
 int __stdcall MapAngleCollisionTagCount(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00739c20(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x5c));
-  iVar1 = FUN_00425ddc(*(undefined4 *)(iVar1 + 0x118));
-  return iVar1;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00739c20(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x5c));
+  iVar2 = FUN_00425ddc(*(undefined4 *)(iVar2 + 0x118));
+  return iVar2;
 }
 
 
@@ -153,11 +159,12 @@ int __stdcall MapAngleCollisionTagCount(void)
 void __stdcall MapAngleCollisionTagDelete(int index)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00739c20(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x5c));
-  FUN_005dd508(*(undefined4 *)(iVar1 + 0x118),index);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00739c20(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x5c));
+  FUN_005dd508(*(undefined4 *)(iVar2 + 0x118),index);
   return;
 }
 
@@ -171,11 +178,12 @@ void __stdcall MapAngleCollisionTagDelete(int index)
 void __stdcall MapAngleCollisionTagLoadFromFile(char *filename)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00739c20(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x5c));
-  FUN_005dd5fc(*(undefined4 *)(iVar1 + 0x118),filename);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00739c20(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x5c));
+  FUN_005dd5fc(*(undefined4 *)(iVar2 + 0x118),filename);
   return;
 }
 
@@ -189,11 +197,12 @@ void __stdcall MapAngleCollisionTagLoadFromFile(char *filename)
 void __stdcall MapAngleCollisionTagSaveToFile(char *filename)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00739c20(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x5c));
-  func_0x005dd730(*(undefined4 *)(iVar1 + 0x118),filename);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00739c20(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x5c));
+  func_0x005dd730(*(undefined4 *)(iVar2 + 0x118),filename);
   return;
 }
 

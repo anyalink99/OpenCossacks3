@@ -31,24 +31,25 @@
 int __stdcall GameObjectThorFXCore(int gohnd,char *managername,char *key,bool core)
 
 {
-  char cVar1;
-  undefined4 uVar2;
+  bool bVar1;
+  undefined *puVar2;
   int iVar3;
-  int iVar4;
+  undefined *obj;
   
-  iVar4 = 0;
-  uVar2 = GetDMScriptRoot();
-  iVar3 = ValidateGameObjectHandle(uVar2,gohnd);
+  obj = (undefined *)0x0;
+  puVar2 = GetDMScriptRoot();
+  iVar3 = ValidateGameObjectHandle(puVar2,gohnd);
   if (iVar3 != 0) {
-    iVar4 = GetDMScriptRoot();
-    iVar4 = FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(iVar4 + 0x4c) + 0x50) + 0x88),iVar3,
-                         managername,key);
-    cVar1 = _System_IsClass(iVar4,&PTR_FUN_0087df88);
-    if (cVar1 != '\0') {
-      *(bool *)(iVar4 + 0x3c) = core;
+    puVar2 = GetDMScriptRoot();
+    obj = (undefined *)
+          FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),iVar3,
+                       managername,key);
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_0087df88);
+    if (bVar1) {
+      obj[0x3c] = core;
     }
   }
-  return iVar4;
+  return (int)obj;
 }
 
 
@@ -63,26 +64,27 @@ int __stdcall
 GameObjectThorFXCoreBlendingMode(int gohnd,char *managername,char *key,char *coreblendingmode)
 
 {
-  char cVar1;
+  bool bVar1;
   undefined1 uVar2;
-  undefined4 uVar3;
+  undefined *puVar3;
   int iVar4;
-  int iVar5;
+  undefined *obj;
   
-  iVar5 = 0;
-  uVar3 = GetDMScriptRoot();
-  iVar4 = ValidateGameObjectHandle(uVar3,gohnd);
+  obj = (undefined *)0x0;
+  puVar3 = GetDMScriptRoot();
+  iVar4 = ValidateGameObjectHandle(puVar3,gohnd);
   if (iVar4 != 0) {
-    iVar5 = GetDMScriptRoot();
-    iVar5 = FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(iVar5 + 0x4c) + 0x50) + 0x88),iVar4,
-                         managername,key);
-    cVar1 = _System_IsClass(iVar5,&PTR_FUN_0087df88);
-    if (cVar1 != '\0') {
-      uVar2 = FUN_00895358(PTR_PTR_008fc658,5,coreblendingmode,*(undefined1 *)(iVar5 + 0x48));
-      *(undefined1 *)(iVar5 + 0x48) = uVar2;
+    puVar3 = GetDMScriptRoot();
+    obj = (undefined *)
+          FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x50) + 0x88),iVar4,
+                       managername,key);
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_0087df88);
+    if (bVar1) {
+      uVar2 = FUN_00895358(PTR_PTR_008fc658,5,coreblendingmode,obj[0x48]);
+      obj[0x48] = uVar2;
     }
   }
-  return iVar5;
+  return (int)obj;
 }
 
 
@@ -97,27 +99,28 @@ int __stdcall
 GameObjectThorFXCoreColor(int gohnd,char *managername,char *key,float r,float g,float b,float a)
 
 {
-  char cVar1;
-  undefined4 uVar2;
+  bool bVar1;
+  undefined *puVar2;
   int iVar3;
-  int iVar4;
+  undefined *obj;
   
-  iVar4 = 0;
-  uVar2 = GetDMScriptRoot();
-  iVar3 = ValidateGameObjectHandle(uVar2,gohnd);
+  obj = (undefined *)0x0;
+  puVar2 = GetDMScriptRoot();
+  iVar3 = ValidateGameObjectHandle(puVar2,gohnd);
   if (iVar3 != 0) {
-    iVar4 = GetDMScriptRoot();
-    iVar4 = FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(iVar4 + 0x4c) + 0x50) + 0x88),iVar3,
-                         managername,key);
-    cVar1 = _System_IsClass(iVar4,&PTR_FUN_0087df88);
-    if (cVar1 != '\0') {
-      FUN_004e9a9c(*(undefined4 *)(iVar4 + 0x38),0);
-      FUN_004e9a9c(*(undefined4 *)(iVar4 + 0x38),1);
-      FUN_004e9a9c(*(undefined4 *)(iVar4 + 0x38),2);
-      FUN_004e9a9c(*(undefined4 *)(iVar4 + 0x38),3);
+    puVar2 = GetDMScriptRoot();
+    obj = (undefined *)
+          FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),iVar3,
+                       managername,key);
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_0087df88);
+    if (bVar1) {
+      FUN_004e9a9c(*(undefined4 *)(obj + 0x38),0);
+      FUN_004e9a9c(*(undefined4 *)(obj + 0x38),1);
+      FUN_004e9a9c(*(undefined4 *)(obj + 0x38),2);
+      FUN_004e9a9c(*(undefined4 *)(obj + 0x38),3);
     }
   }
-  return iVar4;
+  return (int)obj;
 }
 
 
@@ -131,24 +134,25 @@ GameObjectThorFXCoreColor(int gohnd,char *managername,char *key,float r,float g,
 int __stdcall GameObjectThorFXGlow(int gohnd,char *managername,char *key,bool glow)
 
 {
-  char cVar1;
-  undefined4 uVar2;
+  bool bVar1;
+  undefined *puVar2;
   int iVar3;
-  int iVar4;
+  undefined *obj;
   
-  iVar4 = 0;
-  uVar2 = GetDMScriptRoot();
-  iVar3 = ValidateGameObjectHandle(uVar2,gohnd);
+  obj = (undefined *)0x0;
+  puVar2 = GetDMScriptRoot();
+  iVar3 = ValidateGameObjectHandle(puVar2,gohnd);
   if (iVar3 != 0) {
-    iVar4 = GetDMScriptRoot();
-    iVar4 = FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(iVar4 + 0x4c) + 0x50) + 0x88),iVar3,
-                         managername,key);
-    cVar1 = _System_IsClass(iVar4,&PTR_FUN_0087df88);
-    if (cVar1 != '\0') {
-      *(bool *)(iVar4 + 0x3d) = glow;
+    puVar2 = GetDMScriptRoot();
+    obj = (undefined *)
+          FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),iVar3,
+                       managername,key);
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_0087df88);
+    if (bVar1) {
+      obj[0x3d] = glow;
     }
   }
-  return iVar4;
+  return (int)obj;
 }
 
 
@@ -163,26 +167,27 @@ int __stdcall
 GameObjectThorFXGlowBlendingMode(int gohnd,char *managername,char *key,char *glowblendingmode)
 
 {
-  char cVar1;
+  bool bVar1;
   undefined1 uVar2;
-  undefined4 uVar3;
+  undefined *puVar3;
   int iVar4;
-  int iVar5;
+  undefined *obj;
   
-  iVar5 = 0;
-  uVar3 = GetDMScriptRoot();
-  iVar4 = ValidateGameObjectHandle(uVar3,gohnd);
+  obj = (undefined *)0x0;
+  puVar3 = GetDMScriptRoot();
+  iVar4 = ValidateGameObjectHandle(puVar3,gohnd);
   if (iVar4 != 0) {
-    iVar5 = GetDMScriptRoot();
-    iVar5 = FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(iVar5 + 0x4c) + 0x50) + 0x88),iVar4,
-                         managername,key);
-    cVar1 = _System_IsClass(iVar5,&PTR_FUN_0087df88);
-    if (cVar1 != '\0') {
-      uVar2 = FUN_00895358(PTR_PTR_008fc658,5,glowblendingmode,*(undefined1 *)(iVar5 + 0x49));
-      *(undefined1 *)(iVar5 + 0x49) = uVar2;
+    puVar3 = GetDMScriptRoot();
+    obj = (undefined *)
+          FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x50) + 0x88),iVar4,
+                       managername,key);
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_0087df88);
+    if (bVar1) {
+      uVar2 = FUN_00895358(PTR_PTR_008fc658,5,glowblendingmode,obj[0x49]);
+      obj[0x49] = uVar2;
     }
   }
-  return iVar5;
+  return (int)obj;
 }
 
 
@@ -196,24 +201,25 @@ GameObjectThorFXGlowBlendingMode(int gohnd,char *managername,char *key,char *glo
 int __stdcall GameObjectThorFXGlowSizeByHandle(int gohnd,char *managername,char *key,float glowsize)
 
 {
-  char cVar1;
-  undefined4 uVar2;
+  bool bVar1;
+  undefined *puVar2;
   int iVar3;
-  int iVar4;
+  undefined *obj;
   
-  iVar4 = 0;
-  uVar2 = GetDMScriptRoot();
-  iVar3 = ValidateGameObjectHandle(uVar2,gohnd);
+  obj = (undefined *)0x0;
+  puVar2 = GetDMScriptRoot();
+  iVar3 = ValidateGameObjectHandle(puVar2,gohnd);
   if (iVar3 != 0) {
-    iVar4 = GetDMScriptRoot();
-    iVar4 = FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(iVar4 + 0x4c) + 0x50) + 0x88),iVar3,
-                         managername,key);
-    cVar1 = _System_IsClass(iVar4,&PTR_FUN_0087df88);
-    if (cVar1 != '\0') {
-      *(float *)(iVar4 + 0x20) = glowsize;
+    puVar2 = GetDMScriptRoot();
+    obj = (undefined *)
+          FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),iVar3,
+                       managername,key);
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_0087df88);
+    if (bVar1) {
+      *(float *)(obj + 0x20) = glowsize;
     }
   }
-  return iVar4;
+  return (int)obj;
 }
 
 
@@ -228,27 +234,28 @@ int __stdcall
 GameObjectThorFXInnerColor(int gohnd,char *managername,char *key,float r,float g,float b,float a)
 
 {
-  char cVar1;
-  undefined4 uVar2;
+  bool bVar1;
+  undefined *puVar2;
   int iVar3;
-  int iVar4;
+  undefined *obj;
   
-  iVar4 = 0;
-  uVar2 = GetDMScriptRoot();
-  iVar3 = ValidateGameObjectHandle(uVar2,gohnd);
+  obj = (undefined *)0x0;
+  puVar2 = GetDMScriptRoot();
+  iVar3 = ValidateGameObjectHandle(puVar2,gohnd);
   if (iVar3 != 0) {
-    iVar4 = GetDMScriptRoot();
-    iVar4 = FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(iVar4 + 0x4c) + 0x50) + 0x88),iVar3,
-                         managername,key);
-    cVar1 = _System_IsClass(iVar4,&PTR_FUN_0087df88);
-    if (cVar1 != '\0') {
-      FUN_004e9a9c(*(undefined4 *)(iVar4 + 0x30),0);
-      FUN_004e9a9c(*(undefined4 *)(iVar4 + 0x30),1);
-      FUN_004e9a9c(*(undefined4 *)(iVar4 + 0x30),2);
-      FUN_004e9a9c(*(undefined4 *)(iVar4 + 0x30),3);
+    puVar2 = GetDMScriptRoot();
+    obj = (undefined *)
+          FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),iVar3,
+                       managername,key);
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_0087df88);
+    if (bVar1) {
+      FUN_004e9a9c(*(undefined4 *)(obj + 0x30),0);
+      FUN_004e9a9c(*(undefined4 *)(obj + 0x30),1);
+      FUN_004e9a9c(*(undefined4 *)(obj + 0x30),2);
+      FUN_004e9a9c(*(undefined4 *)(obj + 0x30),3);
     }
   }
-  return iVar4;
+  return (int)obj;
 }
 
 
@@ -263,24 +270,25 @@ int __stdcall
 GameObjectThorFXOnCalcPointState(int gohnd,char *managername,char *key,char *oncalcpointstate)
 
 {
-  char cVar1;
-  undefined4 uVar2;
+  bool bVar1;
+  undefined *puVar2;
   int iVar3;
-  int iVar4;
+  undefined *obj;
   
-  iVar4 = 0;
-  uVar2 = GetDMScriptRoot();
-  iVar3 = ValidateGameObjectHandle(uVar2,gohnd);
+  obj = (undefined *)0x0;
+  puVar2 = GetDMScriptRoot();
+  iVar3 = ValidateGameObjectHandle(puVar2,gohnd);
   if (iVar3 != 0) {
-    iVar4 = GetDMScriptRoot();
-    iVar4 = FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(iVar4 + 0x4c) + 0x50) + 0x88),iVar3,
-                         managername,key);
-    cVar1 = _System_IsClass(iVar4,&PTR_FUN_0087df88);
-    if (cVar1 != '\0') {
-      _System_LStrAsg(iVar4 + 0x4c,oncalcpointstate);
+    puVar2 = GetDMScriptRoot();
+    obj = (undefined *)
+          FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),iVar3,
+                       managername,key);
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_0087df88);
+    if (bVar1) {
+      _System_LStrAsg((char **)(obj + 0x4c),oncalcpointstate);
     }
   }
-  return iVar4;
+  return (int)obj;
 }
 
 
@@ -295,27 +303,28 @@ int __stdcall
 GameObjectThorFXOuterColor(int gohnd,char *managername,char *key,float r,float g,float b,float a)
 
 {
-  char cVar1;
-  undefined4 uVar2;
+  bool bVar1;
+  undefined *puVar2;
   int iVar3;
-  int iVar4;
+  undefined *obj;
   
-  iVar4 = 0;
-  uVar2 = GetDMScriptRoot();
-  iVar3 = ValidateGameObjectHandle(uVar2,gohnd);
+  obj = (undefined *)0x0;
+  puVar2 = GetDMScriptRoot();
+  iVar3 = ValidateGameObjectHandle(puVar2,gohnd);
   if (iVar3 != 0) {
-    iVar4 = GetDMScriptRoot();
-    iVar4 = FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(iVar4 + 0x4c) + 0x50) + 0x88),iVar3,
-                         managername,key);
-    cVar1 = _System_IsClass(iVar4,&PTR_FUN_0087df88);
-    if (cVar1 != '\0') {
-      FUN_004e9a9c(*(undefined4 *)(iVar4 + 0x34),0);
-      FUN_004e9a9c(*(undefined4 *)(iVar4 + 0x34),1);
-      FUN_004e9a9c(*(undefined4 *)(iVar4 + 0x34),2);
-      FUN_004e9a9c(*(undefined4 *)(iVar4 + 0x34),3);
+    puVar2 = GetDMScriptRoot();
+    obj = (undefined *)
+          FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),iVar3,
+                       managername,key);
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_0087df88);
+    if (bVar1) {
+      FUN_004e9a9c(*(undefined4 *)(obj + 0x34),0);
+      FUN_004e9a9c(*(undefined4 *)(obj + 0x34),1);
+      FUN_004e9a9c(*(undefined4 *)(obj + 0x34),2);
+      FUN_004e9a9c(*(undefined4 *)(obj + 0x34),3);
     }
   }
-  return iVar4;
+  return (int)obj;
 }
 
 
@@ -330,26 +339,27 @@ int __stdcall
 GameObjectThorFXTargetByHandle(int gohnd,char *managername,char *key,float x,float y,float z)
 
 {
-  char cVar1;
-  undefined4 uVar2;
+  bool bVar1;
+  undefined *puVar2;
   int iVar3;
-  int iVar4;
+  undefined *obj;
   
-  iVar4 = 0;
-  uVar2 = GetDMScriptRoot();
-  iVar3 = ValidateGameObjectHandle(uVar2,gohnd);
+  obj = (undefined *)0x0;
+  puVar2 = GetDMScriptRoot();
+  iVar3 = ValidateGameObjectHandle(puVar2,gohnd);
   if (iVar3 != 0) {
-    iVar4 = GetDMScriptRoot();
-    iVar4 = FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(iVar4 + 0x4c) + 0x50) + 0x88),iVar3,
-                         managername,key);
-    cVar1 = _System_IsClass(iVar4,&PTR_FUN_0087df88);
-    if (cVar1 != '\0') {
-      FUN_00890d34(*(undefined4 *)(iVar4 + 0x14),0);
-      FUN_00890d34(*(undefined4 *)(iVar4 + 0x14),1);
-      FUN_00890d34(*(undefined4 *)(iVar4 + 0x14),2);
+    puVar2 = GetDMScriptRoot();
+    obj = (undefined *)
+          FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),iVar3,
+                       managername,key);
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_0087df88);
+    if (bVar1) {
+      FUN_00890d34(*(undefined4 *)(obj + 0x14),0);
+      FUN_00890d34(*(undefined4 *)(obj + 0x14),1);
+      FUN_00890d34(*(undefined4 *)(obj + 0x14),2);
     }
   }
-  return iVar4;
+  return (int)obj;
 }
 
 
@@ -363,24 +373,25 @@ GameObjectThorFXTargetByHandle(int gohnd,char *managername,char *key,float x,flo
 int __stdcall GameObjectThorFXVibrate(int gohnd,char *managername,char *key,float vibrate)
 
 {
-  char cVar1;
-  undefined4 uVar2;
+  bool bVar1;
+  undefined *puVar2;
   int iVar3;
-  int iVar4;
+  undefined *obj;
   
-  iVar4 = 0;
-  uVar2 = GetDMScriptRoot();
-  iVar3 = ValidateGameObjectHandle(uVar2,gohnd);
+  obj = (undefined *)0x0;
+  puVar2 = GetDMScriptRoot();
+  iVar3 = ValidateGameObjectHandle(puVar2,gohnd);
   if (iVar3 != 0) {
-    iVar4 = GetDMScriptRoot();
-    iVar4 = FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(iVar4 + 0x4c) + 0x50) + 0x88),iVar3,
-                         managername,key);
-    cVar1 = _System_IsClass(iVar4,&PTR_FUN_0087df88);
-    if (cVar1 != '\0') {
-      *(float *)(iVar4 + 0x28) = vibrate;
+    puVar2 = GetDMScriptRoot();
+    obj = (undefined *)
+          FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),iVar3,
+                       managername,key);
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_0087df88);
+    if (bVar1) {
+      *(float *)(obj + 0x28) = vibrate;
     }
   }
-  return iVar4;
+  return (int)obj;
 }
 
 
@@ -394,24 +405,25 @@ int __stdcall GameObjectThorFXVibrate(int gohnd,char *managername,char *key,floa
 int __stdcall GameObjectThorFXWildness(int gohnd,char *managername,char *key,float wildness)
 
 {
-  char cVar1;
-  undefined4 uVar2;
+  bool bVar1;
+  undefined *puVar2;
   int iVar3;
-  int iVar4;
+  undefined *obj;
   
-  iVar4 = 0;
-  uVar2 = GetDMScriptRoot();
-  iVar3 = ValidateGameObjectHandle(uVar2,gohnd);
+  obj = (undefined *)0x0;
+  puVar2 = GetDMScriptRoot();
+  iVar3 = ValidateGameObjectHandle(puVar2,gohnd);
   if (iVar3 != 0) {
-    iVar4 = GetDMScriptRoot();
-    iVar4 = FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(iVar4 + 0x4c) + 0x50) + 0x88),iVar3,
-                         managername,key);
-    cVar1 = _System_IsClass(iVar4,&PTR_FUN_0087df88);
-    if (cVar1 != '\0') {
-      *(float *)(iVar4 + 0x2c) = wildness;
+    puVar2 = GetDMScriptRoot();
+    obj = (undefined *)
+          FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),iVar3,
+                       managername,key);
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_0087df88);
+    if (bVar1) {
+      *(float *)(obj + 0x2c) = wildness;
     }
   }
-  return iVar4;
+  return (int)obj;
 }
 
 
@@ -425,24 +437,25 @@ int __stdcall GameObjectThorFXWildness(int gohnd,char *managername,char *key,flo
 int __stdcall GameObjectThorFXZTest(int gohnd,char *managername,char *key,bool ztest)
 
 {
-  char cVar1;
-  undefined4 uVar2;
+  bool bVar1;
+  undefined *puVar2;
   int iVar3;
-  int iVar4;
+  undefined *obj;
   
-  iVar4 = 0;
-  uVar2 = GetDMScriptRoot();
-  iVar3 = ValidateGameObjectHandle(uVar2,gohnd);
+  obj = (undefined *)0x0;
+  puVar2 = GetDMScriptRoot();
+  iVar3 = ValidateGameObjectHandle(puVar2,gohnd);
   if (iVar3 != 0) {
-    iVar4 = GetDMScriptRoot();
-    iVar4 = FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(iVar4 + 0x4c) + 0x50) + 0x88),iVar3,
-                         managername,key);
-    cVar1 = _System_IsClass(iVar4,&PTR_FUN_0087df88);
-    if (cVar1 != '\0') {
-      *(bool *)(iVar4 + 0x3f) = ztest;
+    puVar2 = GetDMScriptRoot();
+    obj = (undefined *)
+          FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),iVar3,
+                       managername,key);
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_0087df88);
+    if (bVar1) {
+      obj[0x3f] = ztest;
     }
   }
-  return iVar4;
+  return (int)obj;
 }
 
 
@@ -456,24 +469,25 @@ int __stdcall GameObjectThorFXZTest(int gohnd,char *managername,char *key,bool z
 int __stdcall GameObjectThorFXZWrite(int gohnd,char *managername,char *key,bool zwrite)
 
 {
-  char cVar1;
-  undefined4 uVar2;
+  bool bVar1;
+  undefined *puVar2;
   int iVar3;
-  int iVar4;
+  undefined *obj;
   
-  iVar4 = 0;
-  uVar2 = GetDMScriptRoot();
-  iVar3 = ValidateGameObjectHandle(uVar2,gohnd);
+  obj = (undefined *)0x0;
+  puVar2 = GetDMScriptRoot();
+  iVar3 = ValidateGameObjectHandle(puVar2,gohnd);
   if (iVar3 != 0) {
-    iVar4 = GetDMScriptRoot();
-    iVar4 = FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(iVar4 + 0x4c) + 0x50) + 0x88),iVar3,
-                         managername,key);
-    cVar1 = _System_IsClass(iVar4,&PTR_FUN_0087df88);
-    if (cVar1 != '\0') {
-      *(bool *)(iVar4 + 0x3e) = zwrite;
+    puVar2 = GetDMScriptRoot();
+    obj = (undefined *)
+          FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),iVar3,
+                       managername,key);
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_0087df88);
+    if (bVar1) {
+      obj[0x3e] = zwrite;
     }
   }
-  return iVar4;
+  return (int)obj;
 }
 
 

@@ -42,17 +42,16 @@
 int __stdcall GUIGroupHUDCollectionAddGameObject(int aindex,int agameobject)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
   int unaff_ESI;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,aindex);
-  if (iVar3 != 0) {
-    cVar1 = _System_IsClass(iVar3,&PTR_FUN_005f2fa0);
-    if (cVar1 != '\0') {
-      unaff_ESI = FUN_005f39d8(iVar3,agameobject);
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,aindex);
+  if (puVar2 != (undefined *)0x0) {
+    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f2fa0);
+    if (bVar1) {
+      unaff_ESI = FUN_005f39d8(puVar2,agameobject);
     }
   }
   return unaff_ESI;
@@ -68,17 +67,20 @@ int __stdcall GUIGroupHUDCollectionAddGameObject(int aindex,int agameobject)
 int __stdcall GUIGroupHUDCollectionAddGroup(int aindex,int agroup)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
+  undefined *puVar3;
+  undefined4 uVar4;
+  int iVar5;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,aindex);
-  if ((iVar3 != 0) && (cVar1 = _System_IsClass(iVar3,&PTR_FUN_005f2fa0), cVar1 != '\0')) {
-    uVar2 = GetDMScriptRoot();
-    uVar2 = FUN_007060d8(uVar2,agroup);
-    iVar3 = FUN_005f391c(iVar3,uVar2);
-    return iVar3;
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,aindex);
+  if ((puVar2 != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f2fa0), bVar1)) {
+    puVar3 = GetDMScriptRoot();
+    uVar4 = FUN_007060d8(puVar3,agroup);
+    iVar5 = FUN_005f391c(puVar2,uVar4);
+    return iVar5;
   }
   return 0;
 }
@@ -93,16 +95,16 @@ int __stdcall GUIGroupHUDCollectionAddGroup(int aindex,int agroup)
 void __stdcall GUIGroupHUDCollectionClear(int aindex)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int *piVar3;
+  bool bVar1;
+  undefined *puVar2;
+  int *obj;
   
-  uVar2 = GetDMScriptRoot();
-  piVar3 = (int *)GetCollectionItemByIndex(uVar2,aindex);
-  if (piVar3 != (int *)0x0) {
-    cVar1 = _System_IsClass(piVar3,&PTR_FUN_005f2fa0);
-    if (cVar1 != '\0') {
-      (**(code **)(*piVar3 + 0x78))();
+  puVar2 = GetDMScriptRoot();
+  obj = (int *)GetCollectionItemByIndex(puVar2,aindex);
+  if (obj != (int *)0x0) {
+    bVar1 = _System_IsClass((undefined *)obj,(undefined *)&PTR_FUN_005f2fa0);
+    if (bVar1) {
+      (**(code **)(*obj + 0x78))();
     }
   }
   return;
@@ -119,16 +121,15 @@ void __stdcall GUIGroupHUDCollectionClear(int aindex)
 void __stdcall GUIGroupHUDCollectionDeleteGameObject(int aindex,int agameobject)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,aindex);
-  if (iVar3 != 0) {
-    cVar1 = _System_IsClass(iVar3,&PTR_FUN_005f2fa0);
-    if (cVar1 != '\0') {
-      FUN_005f3b40(iVar3,agameobject);
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,aindex);
+  if (puVar2 != (undefined *)0x0) {
+    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f2fa0);
+    if (bVar1) {
+      FUN_005f3b40(puVar2,agameobject);
     }
   }
   return;
@@ -144,18 +145,19 @@ void __stdcall GUIGroupHUDCollectionDeleteGameObject(int aindex,int agameobject)
 void __stdcall GUIGroupHUDCollectionDeleteGroup(int aindex,int agroup)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
+  undefined *puVar3;
+  undefined4 uVar4;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,aindex);
-  if (iVar3 != 0) {
-    cVar1 = _System_IsClass(iVar3,&PTR_FUN_005f2fa0);
-    if (cVar1 != '\0') {
-      uVar2 = GetDMScriptRoot();
-      uVar2 = FUN_007060d8(uVar2,agroup);
-      FUN_005f3a94(iVar3,uVar2);
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,aindex);
+  if (puVar2 != (undefined *)0x0) {
+    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f2fa0);
+    if (bVar1) {
+      puVar3 = GetDMScriptRoot();
+      uVar4 = FUN_007060d8(puVar3,agroup);
+      FUN_005f3a94(puVar2,uVar4);
     }
   }
   return;
@@ -171,18 +173,19 @@ void __stdcall GUIGroupHUDCollectionDeleteGroup(int aindex,int agroup)
 void __stdcall GUIGroupHUDCollectionDeletePlayer(int aindex,int aplayer)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
+  undefined *puVar3;
+  undefined4 uVar4;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,aindex);
-  if (iVar3 != 0) {
-    cVar1 = _System_IsClass(iVar3,&PTR_FUN_005f2fa0);
-    if (cVar1 != '\0') {
-      uVar2 = GetDMScriptRoot();
-      uVar2 = FUN_00706180(uVar2,aplayer);
-      FUN_005f3aac(iVar3,uVar2);
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,aindex);
+  if (puVar2 != (undefined *)0x0) {
+    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f2fa0);
+    if (bVar1) {
+      puVar3 = GetDMScriptRoot();
+      uVar4 = FUN_00706180(puVar3,aplayer);
+      FUN_005f3aac(puVar2,uVar4);
     }
   }
   return;
@@ -198,16 +201,15 @@ void __stdcall GUIGroupHUDCollectionDeletePlayer(int aindex,int aplayer)
 void __stdcall GUIGroupHUDRestrictLinesClear(int aindex)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,aindex);
-  if (iVar3 != 0) {
-    cVar1 = _System_IsClass(iVar3,&PTR_FUN_005f2fa0);
-    if (cVar1 != '\0') {
-      FUN_005f3d64(iVar3);
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,aindex);
+  if (puVar2 != (undefined *)0x0) {
+    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f2fa0);
+    if (bVar1) {
+      FUN_005f3d64(puVar2);
     }
   }
   return;
@@ -224,14 +226,15 @@ void __stdcall GUIGroupHUDRestrictLinesClear(int aindex)
 int __stdcall GetGUIGroupHUDCollectionItemByGameObject(int aindex,int agameobject)
 
 {
-  char cVar1;
-  undefined4 uVar2;
+  bool bVar1;
+  undefined *puVar2;
   int iVar3;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,aindex);
-  if ((iVar3 != 0) && (cVar1 = _System_IsClass(iVar3,&PTR_FUN_005f2fa0), cVar1 != '\0')) {
-    iVar3 = FUN_005f3ba8(iVar3,agameobject);
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,aindex);
+  if ((puVar2 != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f2fa0), bVar1)) {
+    iVar3 = FUN_005f3ba8(puVar2,agameobject);
     return iVar3;
   }
   return 0;
@@ -248,17 +251,20 @@ int __stdcall GetGUIGroupHUDCollectionItemByGameObject(int aindex,int agameobjec
 int __stdcall GetGUIGroupHUDCollectionItemByGroup(int aindex,int agroup)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
+  undefined *puVar3;
+  undefined4 uVar4;
+  int iVar5;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,aindex);
-  if ((iVar3 != 0) && (cVar1 = _System_IsClass(iVar3,&PTR_FUN_005f2fa0), cVar1 != '\0')) {
-    uVar2 = GetDMScriptRoot();
-    uVar2 = FUN_007060d8(uVar2,agroup);
-    iVar3 = FUN_005f3b58(iVar3,uVar2);
-    return iVar3;
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,aindex);
+  if ((puVar2 != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f2fa0), bVar1)) {
+    puVar3 = GetDMScriptRoot();
+    uVar4 = FUN_007060d8(puVar3,agroup);
+    iVar5 = FUN_005f3b58(puVar2,uVar4);
+    return iVar5;
   }
   return 0;
 }
@@ -273,18 +279,19 @@ int __stdcall GetGUIGroupHUDCollectionItemByGroup(int aindex,int agroup)
 void __stdcall SetGUIGroupHUDAlwaysShow(int aindex,bool avalue)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,aindex);
-  if ((iVar3 != 0) && (cVar1 = _System_IsClass(iVar3,&PTR_FUN_005f2fa0), cVar1 != '\0')) {
-    *(bool *)(iVar3 + 0x188) = avalue;
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,aindex);
+  if ((puVar2 != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f2fa0), bVar1)) {
+    puVar2[0x188] = avalue;
     return;
   }
-  if ((iVar3 != 0) && (cVar1 = _System_IsClass(iVar3,&PTR_FUN_005f2de0), cVar1 != '\0')) {
-    *(bool *)(iVar3 + 0x191) = avalue;
+  if ((puVar2 != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f2de0), bVar1)) {
+    puVar2[0x191] = avalue;
   }
   return;
 }
@@ -299,18 +306,19 @@ void __stdcall SetGUIGroupHUDAlwaysShow(int aindex,bool avalue)
 void __stdcall SetGUIGroupHUDAutoDestroy(int aindex,bool avalue)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,aindex);
-  if ((iVar3 != 0) && (cVar1 = _System_IsClass(iVar3,&PTR_FUN_005f2fa0), cVar1 != '\0')) {
-    *(bool *)(iVar3 + 0x1a4) = avalue;
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,aindex);
+  if ((puVar2 != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f2fa0), bVar1)) {
+    puVar2[0x1a4] = avalue;
     return;
   }
-  if ((iVar3 != 0) && (cVar1 = _System_IsClass(iVar3,&PTR_FUN_005f2de0), cVar1 != '\0')) {
-    *(bool *)(iVar3 + 0x1ac) = avalue;
+  if ((puVar2 != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f2de0), bVar1)) {
+    puVar2[0x1ac] = avalue;
   }
   return;
 }
@@ -325,16 +333,15 @@ void __stdcall SetGUIGroupHUDAutoDestroy(int aindex,bool avalue)
 void __stdcall SetGUIGroupHUDEnabled(int aindex,bool avalue)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,aindex);
-  if (iVar3 != 0) {
-    cVar1 = _System_IsClass(iVar3,&PTR_FUN_005f2de0);
-    if (cVar1 != '\0') {
-      *(bool *)(iVar3 + 0x1b8) = avalue;
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,aindex);
+  if (puVar2 != (undefined *)0x0) {
+    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f2de0);
+    if (bVar1) {
+      puVar2[0x1b8] = avalue;
     }
   }
   return;
@@ -350,18 +357,19 @@ void __stdcall SetGUIGroupHUDEnabled(int aindex,bool avalue)
 void __stdcall SetGUIGroupHUDMaxDistance(int aindex,float avalue)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,aindex);
-  if ((iVar3 != 0) && (cVar1 = _System_IsClass(iVar3,&PTR_FUN_005f2fa0), cVar1 != '\0')) {
-    *(float *)(iVar3 + 0x198) = avalue;
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,aindex);
+  if ((puVar2 != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f2fa0), bVar1)) {
+    *(float *)(puVar2 + 0x198) = avalue;
     return;
   }
-  if ((iVar3 != 0) && (cVar1 = _System_IsClass(iVar3,&PTR_FUN_005f2de0), cVar1 != '\0')) {
-    *(float *)(iVar3 + 0x1a0) = avalue;
+  if ((puVar2 != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f2de0), bVar1)) {
+    *(float *)(puVar2 + 0x1a0) = avalue;
   }
   return;
 }
@@ -376,18 +384,19 @@ void __stdcall SetGUIGroupHUDMaxDistance(int aindex,float avalue)
 void __stdcall SetGUIGroupHUDMaxScale(int aindex,float avalue)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,aindex);
-  if ((iVar3 != 0) && (cVar1 = _System_IsClass(iVar3,&PTR_FUN_005f2fa0), cVar1 != '\0')) {
-    *(float *)(iVar3 + 0x1a8) = avalue;
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,aindex);
+  if ((puVar2 != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f2fa0), bVar1)) {
+    *(float *)(puVar2 + 0x1a8) = avalue;
     return;
   }
-  if ((iVar3 != 0) && (cVar1 = _System_IsClass(iVar3,&PTR_FUN_005f2de0), cVar1 != '\0')) {
-    *(float *)(iVar3 + 0x1b0) = avalue;
+  if ((puVar2 != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f2de0), bVar1)) {
+    *(float *)(puVar2 + 0x1b0) = avalue;
   }
   return;
 }
@@ -402,18 +411,19 @@ void __stdcall SetGUIGroupHUDMaxScale(int aindex,float avalue)
 void __stdcall SetGUIGroupHUDMaxScaleDistance(int aindex,float avalue)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,aindex);
-  if ((iVar3 != 0) && (cVar1 = _System_IsClass(iVar3,&PTR_FUN_005f2fa0), cVar1 != '\0')) {
-    *(float *)(iVar3 + 0x1a0) = avalue;
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,aindex);
+  if ((puVar2 != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f2fa0), bVar1)) {
+    *(float *)(puVar2 + 0x1a0) = avalue;
     return;
   }
-  if ((iVar3 != 0) && (cVar1 = _System_IsClass(iVar3,&PTR_FUN_005f2de0), cVar1 != '\0')) {
-    *(float *)(iVar3 + 0x1a8) = avalue;
+  if ((puVar2 != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f2de0), bVar1)) {
+    *(float *)(puVar2 + 0x1a8) = avalue;
   }
   return;
 }
@@ -428,18 +438,19 @@ void __stdcall SetGUIGroupHUDMaxScaleDistance(int aindex,float avalue)
 void __stdcall SetGUIGroupHUDMidDistance(int aindex,float avalue)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,aindex);
-  if ((iVar3 != 0) && (cVar1 = _System_IsClass(iVar3,&PTR_FUN_005f2fa0), cVar1 != '\0')) {
-    *(float *)(iVar3 + 0x18c) = avalue;
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,aindex);
+  if ((puVar2 != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f2fa0), bVar1)) {
+    *(float *)(puVar2 + 0x18c) = avalue;
     return;
   }
-  if ((iVar3 != 0) && (cVar1 = _System_IsClass(iVar3,&PTR_FUN_005f2de0), cVar1 != '\0')) {
-    *(float *)(iVar3 + 0x194) = avalue;
+  if ((puVar2 != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f2de0), bVar1)) {
+    *(float *)(puVar2 + 0x194) = avalue;
   }
   return;
 }
@@ -454,18 +465,19 @@ void __stdcall SetGUIGroupHUDMidDistance(int aindex,float avalue)
 void __stdcall SetGUIGroupHUDMinDistance(int aindex,float avalue)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,aindex);
-  if ((iVar3 != 0) && (cVar1 = _System_IsClass(iVar3,&PTR_FUN_005f2fa0), cVar1 != '\0')) {
-    *(float *)(iVar3 + 400) = avalue;
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,aindex);
+  if ((puVar2 != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f2fa0), bVar1)) {
+    *(float *)(puVar2 + 400) = avalue;
     return;
   }
-  if ((iVar3 != 0) && (cVar1 = _System_IsClass(iVar3,&PTR_FUN_005f2de0), cVar1 != '\0')) {
-    *(float *)(iVar3 + 0x198) = avalue;
+  if ((puVar2 != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f2de0), bVar1)) {
+    *(float *)(puVar2 + 0x198) = avalue;
   }
   return;
 }
@@ -480,18 +492,19 @@ void __stdcall SetGUIGroupHUDMinDistance(int aindex,float avalue)
 void __stdcall SetGUIGroupHUDMinScale(int aindex,float avalue)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,aindex);
-  if ((iVar3 != 0) && (cVar1 = _System_IsClass(iVar3,&PTR_FUN_005f2fa0), cVar1 != '\0')) {
-    *(float *)(iVar3 + 0x1ac) = avalue;
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,aindex);
+  if ((puVar2 != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f2fa0), bVar1)) {
+    *(float *)(puVar2 + 0x1ac) = avalue;
     return;
   }
-  if ((iVar3 != 0) && (cVar1 = _System_IsClass(iVar3,&PTR_FUN_005f2de0), cVar1 != '\0')) {
-    *(float *)(iVar3 + 0x1b4) = avalue;
+  if ((puVar2 != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f2de0), bVar1)) {
+    *(float *)(puVar2 + 0x1b4) = avalue;
   }
   return;
 }
@@ -506,18 +519,19 @@ void __stdcall SetGUIGroupHUDMinScale(int aindex,float avalue)
 void __stdcall SetGUIGroupHUDMinScaleDistance(int aindex,float avalue)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,aindex);
-  if ((iVar3 != 0) && (cVar1 = _System_IsClass(iVar3,&PTR_FUN_005f2fa0), cVar1 != '\0')) {
-    *(float *)(iVar3 + 0x19c) = avalue;
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,aindex);
+  if ((puVar2 != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f2fa0), bVar1)) {
+    *(float *)(puVar2 + 0x19c) = avalue;
     return;
   }
-  if ((iVar3 != 0) && (cVar1 = _System_IsClass(iVar3,&PTR_FUN_005f2de0), cVar1 != '\0')) {
-    *(float *)(iVar3 + 0x1a4) = avalue;
+  if ((puVar2 != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f2de0), bVar1)) {
+    *(float *)(puVar2 + 0x1a4) = avalue;
   }
   return;
 }
@@ -532,18 +546,19 @@ void __stdcall SetGUIGroupHUDMinScaleDistance(int aindex,float avalue)
 void __stdcall SetGUIGroupHUDReset(int aindex)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,aindex);
-  if ((iVar3 != 0) && (cVar1 = _System_IsClass(iVar3,&PTR_FUN_005f2fa0), cVar1 != '\0')) {
-    FUN_005f3bf8(iVar3);
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,aindex);
+  if ((puVar2 != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f2fa0), bVar1)) {
+    FUN_005f3bf8(puVar2);
     return;
   }
-  if ((iVar3 != 0) && (cVar1 = _System_IsClass(iVar3,&PTR_FUN_005f2de0), cVar1 != '\0')) {
-    FUN_005f3178(iVar3);
+  if ((puVar2 != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f2de0), bVar1)) {
+    FUN_005f3178(puVar2);
   }
   return;
 }
@@ -559,16 +574,15 @@ void __stdcall SetGUIGroupHUDReset(int aindex)
 void __stdcall SetGUIGroupHUDRestrictLinesAddBottom(int aindex,int x1,int x2,int y)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,aindex);
-  if (iVar3 != 0) {
-    cVar1 = _System_IsClass(iVar3,&PTR_FUN_005f2fa0);
-    if (cVar1 != '\0') {
-      FUN_005f3c54(iVar3,x1,x2,y);
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,aindex);
+  if (puVar2 != (undefined *)0x0) {
+    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f2fa0);
+    if (bVar1) {
+      FUN_005f3c54(puVar2,x1,x2,y);
     }
   }
   return;
@@ -584,16 +598,15 @@ void __stdcall SetGUIGroupHUDRestrictLinesAddBottom(int aindex,int x1,int x2,int
 void __stdcall SetGUIGroupHUDRestrictLinesAddLeft(int aindex,int y1,int y2,int x)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,aindex);
-  if (iVar3 != 0) {
-    cVar1 = _System_IsClass(iVar3,&PTR_FUN_005f2fa0);
-    if (cVar1 != '\0') {
-      FUN_005f3c98(iVar3,y1,y2,x);
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,aindex);
+  if (puVar2 != (undefined *)0x0) {
+    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f2fa0);
+    if (bVar1) {
+      FUN_005f3c98(puVar2,y1,y2,x);
     }
   }
   return;
@@ -609,16 +622,15 @@ void __stdcall SetGUIGroupHUDRestrictLinesAddLeft(int aindex,int y1,int y2,int x
 void __stdcall SetGUIGroupHUDRestrictLinesAddRight(int aindex,int y1,int y2,int x)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,aindex);
-  if (iVar3 != 0) {
-    cVar1 = _System_IsClass(iVar3,&PTR_FUN_005f2fa0);
-    if (cVar1 != '\0') {
-      FUN_005f3cdc(iVar3,y1,y2,x);
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,aindex);
+  if (puVar2 != (undefined *)0x0) {
+    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f2fa0);
+    if (bVar1) {
+      FUN_005f3cdc(puVar2,y1,y2,x);
     }
   }
   return;
@@ -634,16 +646,15 @@ void __stdcall SetGUIGroupHUDRestrictLinesAddRight(int aindex,int y1,int y2,int 
 void __stdcall SetGUIGroupHUDRestrictLinesAddTop(int aindex,int x1,int x2,int y)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,aindex);
-  if (iVar3 != 0) {
-    cVar1 = _System_IsClass(iVar3,&PTR_FUN_005f2fa0);
-    if (cVar1 != '\0') {
-      FUN_005f3d20(iVar3,x1,x2,y);
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,aindex);
+  if (puVar2 != (undefined *)0x0) {
+    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f2fa0);
+    if (bVar1) {
+      FUN_005f3d20(puVar2,x1,x2,y);
     }
   }
   return;
@@ -659,18 +670,19 @@ void __stdcall SetGUIGroupHUDRestrictLinesAddTop(int aindex,int x1,int x2,int y)
 void __stdcall SetGUIGroupHUDTerrainOffset(int aindex,float avalue)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,aindex);
-  if ((iVar3 != 0) && (cVar1 = _System_IsClass(iVar3,&PTR_FUN_005f2fa0), cVar1 != '\0')) {
-    *(float *)(iVar3 + 0x194) = avalue;
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,aindex);
+  if ((puVar2 != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f2fa0), bVar1)) {
+    *(float *)(puVar2 + 0x194) = avalue;
     return;
   }
-  if ((iVar3 != 0) && (cVar1 = _System_IsClass(iVar3,&PTR_FUN_005f2de0), cVar1 != '\0')) {
-    *(float *)(iVar3 + 0x19c) = avalue;
+  if ((puVar2 != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f2de0), bVar1)) {
+    *(float *)(puVar2 + 0x19c) = avalue;
   }
   return;
 }

@@ -43,10 +43,11 @@ int __stdcall RegExprCreate(char *expression)
 bool __stdcall RegExprExec(int reghnd,char *input)
 
 {
-  char cVar1;
+  bool bVar1;
   undefined1 uVar2;
   
-  if ((reghnd != 0) && (cVar1 = _System_IsClass(reghnd,&PTR_FUN_004aace4), cVar1 != '\0')) {
+  if ((reghnd != 0) &&
+     (bVar1 = _System_IsClass((undefined *)reghnd,(undefined *)&PTR_FUN_004aace4), bVar1)) {
     uVar2 = FUN_004aebfc(reghnd,input);
     return (bool)uVar2;
   }
@@ -63,10 +64,11 @@ bool __stdcall RegExprExec(int reghnd,char *input)
 bool __stdcall RegExprExecNext(int reghnd)
 
 {
-  char cVar1;
+  bool bVar1;
   undefined1 uVar2;
   
-  if ((reghnd != 0) && (cVar1 = _System_IsClass(reghnd,&PTR_FUN_004aace4), cVar1 != '\0')) {
+  if ((reghnd != 0) &&
+     (bVar1 = _System_IsClass((undefined *)reghnd,(undefined *)&PTR_FUN_004aace4), bVar1)) {
     uVar2 = FUN_004aeda0(reghnd);
     return (bool)uVar2;
   }
@@ -84,10 +86,11 @@ bool __stdcall RegExprExecNext(int reghnd)
 bool __stdcall RegExprExecPos(int reghnd,char *input,int offset)
 
 {
-  char cVar1;
+  bool bVar1;
   undefined1 uVar2;
   
-  if ((reghnd != 0) && (cVar1 = _System_IsClass(reghnd,&PTR_FUN_004aace4), cVar1 != '\0')) {
+  if ((reghnd != 0) &&
+     (bVar1 = _System_IsClass((undefined *)reghnd,(undefined *)&PTR_FUN_004aace4), bVar1)) {
     FUN_004aede8(reghnd,input);
     uVar2 = FUN_004aede0(reghnd,offset);
     return (bool)uVar2;
@@ -105,11 +108,11 @@ bool __stdcall RegExprExecPos(int reghnd,char *input,int offset)
 void __stdcall RegExprExpression(int reghnd,char *expression)
 
 {
-  char cVar1;
+  bool bVar1;
   
   if (reghnd != 0) {
-    cVar1 = _System_IsClass(reghnd,&PTR_FUN_004aace4);
-    if (cVar1 != '\0') {
+    bVar1 = _System_IsClass((undefined *)reghnd,(undefined *)&PTR_FUN_004aace4);
+    if (bVar1) {
       FUN_004ab9ec(reghnd,expression);
     }
   }
@@ -118,7 +121,7 @@ void __stdcall RegExprExpression(int reghnd,char *expression)
 
 
 // --- RegExprFree  @0060fba8  body=40  c=0/2 ---
-//   callees: FUN_00404574, _System_IsClass
+//   callees: _System_IsClass, _TObject_Free
 
 
 /* DWS-native: procedure RegExprFree(const reghnd: Integer) */
@@ -126,12 +129,12 @@ void __stdcall RegExprExpression(int reghnd,char *expression)
 void __stdcall RegExprFree(int reghnd)
 
 {
-  char cVar1;
+  bool bVar1;
   
   if (reghnd != 0) {
-    cVar1 = _System_IsClass(reghnd,&PTR_FUN_004aace4);
-    if (cVar1 != '\0') {
-      FUN_00404574(reghnd);
+    bVar1 = _System_IsClass((undefined *)reghnd,(undefined *)&PTR_FUN_004aace4);
+    if (bVar1) {
+      _TObject_Free((undefined *)reghnd);
     }
   }
   return;
@@ -147,15 +150,16 @@ void __stdcall RegExprFree(int reghnd)
 char * __stdcall RegExprMatch(int reghnd,int idx)
 
 {
-  char cVar1;
+  bool bVar1;
   char *pcVar2;
   undefined4 in_stack_0000000c;
   
-  if ((idx != 0) && (cVar1 = _System_IsClass(idx,&PTR_FUN_004aace4), cVar1 != '\0')) {
+  if ((idx != 0) &&
+     (bVar1 = _System_IsClass((undefined *)idx,(undefined *)&PTR_FUN_004aace4), bVar1)) {
     pcVar2 = (char *)FUN_004abb24(idx,in_stack_0000000c,reghnd);
     return pcVar2;
   }
-  pcVar2 = (char *)_System_LStrClr(reghnd);
+  pcVar2 = _System_LStrClr((char **)reghnd);
   return pcVar2;
 }
 
@@ -169,10 +173,11 @@ char * __stdcall RegExprMatch(int reghnd,int idx)
 int __stdcall RegExprMatchCount(int reghnd)
 
 {
-  char cVar1;
+  bool bVar1;
   int iVar2;
   
-  if ((reghnd != 0) && (cVar1 = _System_IsClass(reghnd,&PTR_FUN_004aace4), cVar1 != '\0')) {
+  if ((reghnd != 0) &&
+     (bVar1 = _System_IsClass((undefined *)reghnd,(undefined *)&PTR_FUN_004aace4), bVar1)) {
     iVar2 = FUN_004aba94(reghnd);
     return iVar2;
   }
@@ -189,10 +194,11 @@ int __stdcall RegExprMatchCount(int reghnd)
 int __stdcall RegExprMatchLen(int reghnd,int idx)
 
 {
-  char cVar1;
+  bool bVar1;
   int iVar2;
   
-  if ((reghnd != 0) && (cVar1 = _System_IsClass(reghnd,&PTR_FUN_004aace4), cVar1 != '\0')) {
+  if ((reghnd != 0) &&
+     (bVar1 = _System_IsClass((undefined *)reghnd,(undefined *)&PTR_FUN_004aace4), bVar1)) {
     iVar2 = FUN_004abaf4(reghnd,idx);
     return iVar2;
   }
@@ -209,10 +215,11 @@ int __stdcall RegExprMatchLen(int reghnd,int idx)
 int __stdcall RegExprMatchPos(int reghnd,int idx)
 
 {
-  char cVar1;
+  bool bVar1;
   int iVar2;
   
-  if ((reghnd != 0) && (cVar1 = _System_IsClass(reghnd,&PTR_FUN_004aace4), cVar1 != '\0')) {
+  if ((reghnd != 0) &&
+     (bVar1 = _System_IsClass((undefined *)reghnd,(undefined *)&PTR_FUN_004aace4), bVar1)) {
     iVar2 = FUN_004abac0(reghnd,idx);
     return iVar2;
   }

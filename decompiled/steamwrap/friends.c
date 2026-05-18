@@ -114,10 +114,10 @@ char * __stdcall SteamwrapFriendsGetFriendPersonaName(undefined *friendid)
   int in_stack_00000008;
   
   if (*(int *)PTR_DAT_008fba38 == 0) {
-    pcVar2 = (char *)_System_LStrClr(friendid);
+    pcVar2 = _System_LStrClr((char **)friendid);
   }
   else if (in_stack_00000008 == 0) {
-    pcVar2 = (char *)_System_LStrClr(friendid);
+    pcVar2 = _System_LStrClr((char **)friendid);
   }
   else {
     uVar1 = (**(code **)PTR_DAT_008fba38)();
@@ -141,10 +141,10 @@ char * __stdcall SteamwrapFriendsGetFriendPersonaNameHistory(undefined *friendid
   char *pcVar2;
   
   if (*(int *)PTR_DAT_008fc2c0 == 0) {
-    pcVar2 = (char *)_System_LStrClr(friendid);
+    pcVar2 = _System_LStrClr((char **)friendid);
   }
   else if (personanamenum == 0) {
-    pcVar2 = (char *)_System_LStrClr(friendid);
+    pcVar2 = _System_LStrClr((char **)friendid);
   }
   else {
     uVar1 = (**(code **)PTR_DAT_008fc2c0)();
@@ -211,10 +211,10 @@ char * __stdcall SteamwrapFriendsGetPersonaName(void)
 {
   undefined4 uVar1;
   char *pcVar2;
-  undefined4 in_stack_00000004;
+  char **in_stack_00000004;
   
   if (*(int *)PTR_DAT_008fba50 == 0) {
-    pcVar2 = (char *)_System_LStrClr(in_stack_00000004);
+    pcVar2 = _System_LStrClr(in_stack_00000004);
   }
   else {
     uVar1 = (**(code **)PTR_DAT_008fba50)();
@@ -256,10 +256,10 @@ char * __stdcall SteamwrapFriendsGetPlayerNickname(undefined *playerid)
   int in_stack_00000008;
   
   if (*(int *)PTR_DAT_008fce08 == 0) {
-    pcVar2 = (char *)_System_LStrClr(playerid);
+    pcVar2 = _System_LStrClr((char **)playerid);
   }
   else if (in_stack_00000008 == 0) {
-    pcVar2 = (char *)_System_LStrClr(playerid);
+    pcVar2 = _System_LStrClr((char **)playerid);
   }
   else {
     uVar1 = (**(code **)PTR_DAT_008fce08)();

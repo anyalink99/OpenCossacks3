@@ -108,24 +108,22 @@ bool __stdcall IsLogWndCreated(void)
 void __stdcall Log(char *msg)
 
 {
-  undefined1 *puVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_14;
   undefined1 *puStack_10;
   undefined1 *puStack_c;
-  undefined4 local_8;
+  char *local_8;
   
   puStack_c = &stack0xfffffffc;
-  local_8 = 0;
+  local_8 = (char *)0x0;
   puStack_10 = &LAB_0060dc0c;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
   FUN_008ce9bc(msg,&local_8);
-  puVar1 = puStack_c;
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_0060dc13;
   puStack_10 = (undefined1 *)0x60dc0b;
-  _System_LStrClr(&local_8,uStack_14,puVar1);
+  _System_LStrClr(&local_8);
   return;
 }
 
@@ -195,24 +193,22 @@ void __stdcall LogDisabled(bool dis)
 void __stdcall LogEx(char *msg)
 
 {
-  undefined1 *puVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_14;
   undefined1 *puStack_10;
   undefined1 *puStack_c;
-  undefined4 local_8;
+  char *local_8;
   
   puStack_c = &stack0xfffffffc;
-  local_8 = 0;
+  local_8 = (char *)0x0;
   puStack_10 = &LAB_0060dc4c;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
   FUN_008ce9a4(msg,&local_8);
-  puVar1 = puStack_c;
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_0060dc53;
   puStack_10 = (undefined1 *)0x60dc4b;
-  _System_LStrClr(&local_8,uStack_14,puVar1);
+  _System_LStrClr(&local_8);
   return;
 }
 
@@ -243,23 +239,21 @@ void __stdcall LogOpen(char *msg)
   undefined4 in_ECX;
   undefined4 *in_FS_OFFSET;
   char *pcVar1;
-  char *pcVar2;
   undefined4 uStack_14;
   undefined1 *puStack_10;
   undefined1 *puStack_c;
-  undefined4 local_8;
+  char *local_8;
   
   puStack_c = &stack0xfffffffc;
-  local_8 = 0;
+  local_8 = (char *)0x0;
   puStack_10 = &LAB_0060dd23;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
-  pcVar2 = "----- ";
   pcVar1 = " -----";
-  FUN_00405780(&local_8,3,in_ECX," -----",msg);
+  FUN_00405780(&local_8,3,in_ECX," -----",msg,"----- ");
   FUN_008ce5ec(local_8);
   *in_FS_OFFSET = pcVar1;
-  _System_LStrClr(&local_8,pcVar1,pcVar2,&LAB_0060dd2a);
+  _System_LStrClr(&local_8);
   return;
 }
 

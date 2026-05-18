@@ -178,7 +178,7 @@ void __stdcall TriggerManagerAdd(char *name)
     GetDMScriptRoot();
     FUN_00705dcc();
     iVar1 = FUN_008610e0();
-    _System_LStrAsg(iVar1 + 8,name);
+    _System_LStrAsg((char **)(iVar1 + 8),name);
   }
   return;
 }
@@ -256,7 +256,7 @@ TriggerManagerEventAdd
       GetDMScriptRoot();
       FUN_00705dcc();
       iVar1 = FUN_008610e0();
-      _System_LStrAsg(iVar1 + 8,triggername);
+      _System_LStrAsg((char **)(iVar1 + 8),triggername);
     }
     iVar3 = FUN_00860358(*(undefined4 *)(iVar1 + 0x18),eventname);
     if (iVar3 == 0) {
@@ -268,7 +268,7 @@ TriggerManagerEventAdd
     *(double *)(iVar3 + 0x28) = (double)period;
     *(undefined1 *)(iVar3 + 0x30) = (undefined1)eventtype;
     *(undefined1 *)(iVar3 + 0x31) = (undefined1)eventmode;
-    _System_LStrAsg(iVar3 + 0x34,oneventstate);
+    _System_LStrAsg((char **)(iVar3 + 0x34),oneventstate);
     *(bool *)(iVar3 + 0x38) = enabled;
   }
   return;

@@ -88,8 +88,7 @@ int __stdcall SteamAPPInit(void)
 bool __stdcall SteamAPPLoad(char *libname)
 
 {
-  undefined1 *puVar1;
-  undefined1 uVar2;
+  char *pcVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_14;
   undefined1 *puStack_10;
@@ -103,12 +102,11 @@ bool __stdcall SteamAPPLoad(char *libname)
   puStack_c = &stack0xfffffffc;
   FUN_004058c0(libname);
   FUN_006ecca0();
-  puVar1 = puStack_c;
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006f89b2;
   puStack_10 = (undefined1 *)0x6f89aa;
-  uVar2 = _System_LStrClr(&libname,uStack_14,puVar1);
-  return (bool)uVar2;
+  pcVar1 = _System_LStrClr(&libname);
+  return SUB41(pcVar1,0);
 }
 
 
@@ -551,26 +549,27 @@ SteamWorkshopCallback
 {
   char cVar1;
   int iVar2;
-  undefined4 uVar3;
+  undefined *root;
+  int iVar3;
   
   cVar1 = FUN_00703be8();
   if (cVar1 != '\0') {
     iVar2 = FUN_00703bfc();
     if (iVar2 != 0) {
-      uVar3 = GetDMScriptRoot();
-      uVar3 = ValidateStateMachineHandle(uVar3,smhnd);
+      root = GetDMScriptRoot();
+      iVar2 = ValidateStateMachineHandle(root,smhnd);
+      iVar3 = FUN_00703bfc();
+      *(int *)(iVar3 + 0x2cc) = iVar2;
       iVar2 = FUN_00703bfc();
-      *(undefined4 *)(iVar2 + 0x2cc) = uVar3;
+      _System_LStrAsg((char **)(iVar2 + 0x2d0),onrequestugcdetails);
       iVar2 = FUN_00703bfc();
-      _System_LStrAsg(iVar2 + 0x2d0,onrequestugcdetails);
+      _System_LStrAsg((char **)(iVar2 + 0x2d4),oncreateitem);
       iVar2 = FUN_00703bfc();
-      _System_LStrAsg(iVar2 + 0x2d4,oncreateitem);
+      _System_LStrAsg((char **)(iVar2 + 0x2d8),onsubmititemupdate);
       iVar2 = FUN_00703bfc();
-      _System_LStrAsg(iVar2 + 0x2d8,onsubmititemupdate);
+      _System_LStrAsg((char **)(iVar2 + 0x2dc),ongetitemupdateprogress);
       iVar2 = FUN_00703bfc();
-      _System_LStrAsg(iVar2 + 0x2dc,ongetitemupdateprogress);
-      iVar2 = FUN_00703bfc();
-      _System_LStrAsg(iVar2 + 0x2e0,onworkshopautoupdate);
+      _System_LStrAsg((char **)(iVar2 + 0x2e0),onworkshopautoupdate);
     }
   }
   return;

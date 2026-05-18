@@ -24,10 +24,10 @@
 void __stdcall ClearGameObjectsUniqId(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_00710238(*(undefined4 *)(iVar1 + 0x4c));
+  puVar1 = GetDMScriptRoot();
+  FUN_00710238(*(undefined4 *)(puVar1 + 0x4c));
   FUN_00828630();
   return;
 }
@@ -44,7 +44,7 @@ int __stdcall GetGameObjectsBetweenGroupHandle(int gohandle,int targetgohandle)
 
 {
   int iVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   int iVar4;
   undefined1 local_20 [12];
@@ -52,10 +52,10 @@ int __stdcall GetGameObjectsBetweenGroupHandle(int gohandle,int targetgohandle)
   int local_8;
   
   local_8 = 0;
-  uVar2 = GetDMScriptRoot();
-  iVar3 = ValidateGameObjectHandle(uVar2,gohandle);
-  uVar2 = GetDMScriptRoot();
-  iVar4 = ValidateGameObjectHandle(uVar2,targetgohandle);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = ValidateGameObjectHandle(puVar2,gohandle);
+  puVar2 = GetDMScriptRoot();
+  iVar4 = ValidateGameObjectHandle(puVar2,targetgohandle);
   if (((iVar3 != 0) && (iVar4 != 0)) && (iVar1 = *(int *)(iVar3 + 0xac), iVar1 != 0)) {
     FUN_00890d28(*(undefined4 *)(iVar4 + 0x44),local_14);
     FUN_00890d28(*(undefined4 *)(iVar3 + 0x44),local_20);
@@ -76,14 +76,13 @@ int __stdcall GetGameObjectsBetweenGroupHandle(int gohandle,int targetgohandle)
 void __stdcall GetGameObjectsInArea(int x,int y,float rad,char *playername)
 
 {
-  undefined1 *puVar1;
-  int iVar2;
+  undefined *puVar1;
+  undefined4 uVar2;
   undefined4 uVar3;
-  undefined4 uVar4;
   undefined4 *in_FS_OFFSET;
-  undefined4 uVar5;
+  undefined4 uVar4;
+  float fVar5;
   float fVar6;
-  float fVar7;
   undefined4 uStack_14;
   undefined1 *puStack_10;
   undefined1 *puStack_c;
@@ -94,25 +93,24 @@ void __stdcall GetGameObjectsInArea(int x,int y,float rad,char *playername)
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
   puStack_c = &stack0xfffffffc;
-  iVar2 = GetDMScriptRoot();
-  (**(code **)(**(int **)(iVar2 + 0x54) + 0x48))();
-  iVar2 = GetDMScriptRoot();
-  if (*(int *)(iVar2 + 0x4c) != 0) {
-    iVar2 = GetDMScriptRoot();
-    uVar3 = FUN_0078f90c(*(undefined4 *)(*(int *)(iVar2 + 0x4c) + 0x60),playername);
-    fVar7 = (float)x + 0.5;
-    fVar6 = (float)y + 0.5;
-    uVar5 = 1;
-    iVar2 = GetDMScriptRoot();
-    uVar4 = FUN_00710238(*(undefined4 *)(iVar2 + 0x4c));
-    iVar2 = GetDMScriptRoot();
-    FUN_00823a60(uVar4,*(undefined4 *)(iVar2 + 0x54),0,uVar3,uVar5,rad,fVar6,fVar7);
+  puVar1 = GetDMScriptRoot();
+  (**(code **)(**(int **)(puVar1 + 0x54) + 0x48))();
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
+    puVar1 = GetDMScriptRoot();
+    uVar2 = FUN_0078f90c(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60),playername);
+    fVar6 = (float)x + 0.5;
+    fVar5 = (float)y + 0.5;
+    uVar4 = 1;
+    puVar1 = GetDMScriptRoot();
+    uVar3 = FUN_00710238(*(undefined4 *)(puVar1 + 0x4c));
+    puVar1 = GetDMScriptRoot();
+    FUN_00823a60(uVar3,*(undefined4 *)(puVar1 + 0x54),0,uVar2,uVar4,rad,fVar5,fVar6);
   }
-  puVar1 = puStack_c;
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006b1974;
   puStack_10 = (undefined1 *)0x6b196c;
-  _System_LStrClr(&playername,uStack_14,puVar1);
+  _System_LStrClr(&playername);
   return;
 }
 
@@ -126,21 +124,21 @@ void __stdcall GetGameObjectsInArea(int x,int y,float rad,char *playername)
 void __stdcall GetGameObjectsInAreaByHandle(float x,float y,float rad,int plhnd)
 
 {
-  int iVar1;
-  undefined4 uVar2;
-  int iVar3;
+  undefined *puVar1;
+  int iVar2;
+  undefined4 uVar3;
   undefined4 uVar4;
   
-  iVar1 = GetDMScriptRoot();
-  (**(code **)(**(int **)(iVar1 + 0x54) + 0x48))();
-  uVar2 = GetDMScriptRoot();
-  iVar1 = FUN_00706180(uVar2,plhnd);
-  if (iVar1 != 0) {
+  puVar1 = GetDMScriptRoot();
+  (**(code **)(**(int **)(puVar1 + 0x54) + 0x48))();
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhnd);
+  if (iVar2 != 0) {
     uVar4 = 1;
-    iVar3 = GetDMScriptRoot();
-    uVar2 = FUN_00710238(*(undefined4 *)(iVar3 + 0x4c));
-    iVar3 = GetDMScriptRoot();
-    FUN_00823a60(uVar2,*(undefined4 *)(iVar3 + 0x54),0,iVar1,uVar4,rad,y,x);
+    puVar1 = GetDMScriptRoot();
+    uVar3 = FUN_00710238(*(undefined4 *)(puVar1 + 0x4c));
+    puVar1 = GetDMScriptRoot();
+    FUN_00823a60(uVar3,*(undefined4 *)(puVar1 + 0x54),0,iVar2,uVar4,rad,y,x);
   }
   return;
 }
@@ -156,12 +154,11 @@ void __stdcall GetGameObjectsInAreaByHandle(float x,float y,float rad,int plhnd)
 void __stdcall GetGameObjectsInAreaFloat(float x,float y,float rad,char *playername)
 
 {
-  undefined1 *puVar1;
+  undefined *puVar1;
   int iVar2;
-  int iVar3;
-  undefined4 uVar4;
+  undefined4 uVar3;
   undefined4 *in_FS_OFFSET;
-  undefined4 uVar5;
+  undefined4 uVar4;
   undefined4 uStack_14;
   undefined1 *puStack_10;
   undefined1 *puStack_c;
@@ -172,22 +169,21 @@ void __stdcall GetGameObjectsInAreaFloat(float x,float y,float rad,char *playern
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
   puStack_c = &stack0xfffffffc;
-  iVar2 = GetDMScriptRoot();
-  (**(code **)(**(int **)(iVar2 + 0x54) + 0x48))();
-  iVar2 = GetDMScriptRoot();
-  iVar2 = FUN_0078f90c(*(undefined4 *)(*(int *)(iVar2 + 0x4c) + 0x60),playername);
+  puVar1 = GetDMScriptRoot();
+  (**(code **)(**(int **)(puVar1 + 0x54) + 0x48))();
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0078f90c(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60),playername);
   if (iVar2 != 0) {
-    uVar5 = 1;
-    iVar3 = GetDMScriptRoot();
-    uVar4 = FUN_00710238(*(undefined4 *)(iVar3 + 0x4c));
-    iVar3 = GetDMScriptRoot();
-    FUN_00823a60(uVar4,*(undefined4 *)(iVar3 + 0x54),0,iVar2,uVar5,rad,y,x);
+    uVar4 = 1;
+    puVar1 = GetDMScriptRoot();
+    uVar3 = FUN_00710238(*(undefined4 *)(puVar1 + 0x4c));
+    puVar1 = GetDMScriptRoot();
+    FUN_00823a60(uVar3,*(undefined4 *)(puVar1 + 0x54),0,iVar2,uVar4,rad,y,x);
   }
-  puVar1 = puStack_c;
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006b1a07;
   puStack_10 = (undefined1 *)0x6b19ff;
-  _System_LStrClr(&playername,uStack_14,puVar1);
+  _System_LStrClr(&playername);
   return;
 }
 
@@ -207,7 +203,7 @@ GetGameObjectsInRadius
           bool justnotenemy,bool justnotfriend,bool justnotneutral)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 uVar2;
   undefined4 uVar3;
   uint uVar4;
@@ -219,12 +215,12 @@ GetGameObjectsInRadius
   uint uVar10;
   undefined4 uVar11;
   
-  iVar1 = GetDMScriptRoot();
-  (**(code **)(**(int **)(iVar1 + 100) + 0x48))();
-  uVar2 = GetDMScriptRoot();
-  uVar2 = FUN_00706180(uVar2,justplayerhnd);
-  uVar3 = GetDMScriptRoot();
-  uVar3 = FUN_00706180(uVar3,justsrcplayerhnd);
+  puVar1 = GetDMScriptRoot();
+  (**(code **)(**(int **)(puVar1 + 100) + 0x48))();
+  puVar1 = GetDMScriptRoot();
+  uVar2 = FUN_00706180(puVar1,justplayerhnd);
+  puVar1 = GetDMScriptRoot();
+  uVar3 = FUN_00706180(puVar1,justsrcplayerhnd);
   uVar4 = (uint)justvisible;
   uVar5 = (uint)justenemy;
   uVar6 = (uint)justfriend;
@@ -232,10 +228,10 @@ GetGameObjectsInRadius
   uVar8 = (uint)justnotenemy;
   uVar9 = (uint)justnotfriend;
   uVar10 = (uint)justnotneutral;
-  iVar1 = GetDMScriptRoot();
-  uVar11 = FUN_00710238(*(undefined4 *)(iVar1 + 0x4c));
-  iVar1 = GetDMScriptRoot();
-  FUN_00823584(uVar11,*(undefined4 *)(iVar1 + 100),justcollision,uVar10,uVar9,uVar8,uVar7,uVar6,
+  puVar1 = GetDMScriptRoot();
+  uVar11 = FUN_00710238(*(undefined4 *)(puVar1 + 0x4c));
+  puVar1 = GetDMScriptRoot();
+  FUN_00823584(uVar11,*(undefined4 *)(puVar1 + 100),justcollision,uVar10,uVar9,uVar8,uVar7,uVar6,
                uVar5,uVar3,justracetag,uVar2,uVar4,r,y,x);
   return;
 }
@@ -250,17 +246,16 @@ GetGameObjectsInRadius
 float __stdcall GetGameTime(void)
 
 {
-  float fVar1;
-  int iVar2;
+  undefined *puVar1;
   
-  fVar1 = (float)GetDMScriptRoot();
-  if (*(int *)((int)fVar1 + 0x4c) != 0) {
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
     FUN_00872ce4();
     FUN_00872e1c();
-    iVar2 = GetDMScriptRoot();
-    fVar1 = *(float *)(*(int *)(iVar2 + 0x4c) + 0x6c);
+    puVar1 = GetDMScriptRoot();
+    puVar1 = *(undefined **)(*(int *)(puVar1 + 0x4c) + 0x6c);
   }
-  return fVar1;
+  return (float)puVar1;
 }
 
 
@@ -274,12 +269,13 @@ void __stdcall SetGameTime(float val)
 
 {
   int iVar1;
+  undefined *puVar2;
   float10 in_ST0;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) != 0) {
-    iVar1 = GetDMScriptRoot();
-    iVar1 = *(int *)(*(int *)(iVar1 + 0x4c) + 0x6c);
+  puVar2 = GetDMScriptRoot();
+  if (*(int *)(puVar2 + 0x4c) != 0) {
+    puVar2 = GetDMScriptRoot();
+    iVar1 = *(int *)(*(int *)(puVar2 + 0x4c) + 0x6c);
     FUN_00872ce4();
     FUN_00872e1c();
     *(double *)(iVar1 + 0x108) = (double)(in_ST0 * (float10)val);

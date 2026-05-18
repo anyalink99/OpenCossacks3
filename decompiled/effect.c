@@ -35,15 +35,15 @@ void __stdcall EffectClear(int gohnd)
 
 {
   char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  undefined *root;
+  int iVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = ValidateGameObjectHandle(uVar2,gohnd);
-  if (iVar3 != 0) {
-    cVar1 = FUN_004cc458(iVar3);
+  root = GetDMScriptRoot();
+  iVar2 = ValidateGameObjectHandle(root,gohnd);
+  if (iVar2 != 0) {
+    cVar1 = FUN_004cc458(iVar2);
     if (cVar1 != '\0') {
-      FUN_004cc430(iVar3);
+      FUN_004cc430(iVar2);
       FUN_004c4b00();
     }
   }
@@ -61,14 +61,14 @@ void __stdcall EffectClearRequested(int gohnd)
 
 {
   char cVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   int iVar4;
-  int iVar5;
+  undefined4 uVar5;
   undefined4 uVar6;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = ValidateGameObjectHandle(uVar2,gohnd);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = ValidateGameObjectHandle(puVar2,gohnd);
   if (iVar3 != 0) {
     cVar1 = FUN_004cc458(iVar3);
     if (cVar1 != '\0') {
@@ -76,11 +76,11 @@ void __stdcall EffectClearRequested(int gohnd)
       iVar4 = *(int *)(iVar4 + 0xc) + -1;
       if (-1 < iVar4) {
         do {
-          uVar2 = FUN_004cc430(iVar3);
-          uVar2 = FUN_004ccca0(uVar2,iVar4);
-          iVar5 = GetDMScriptRoot();
-          uVar6 = FUN_00710238(*(undefined4 *)(iVar5 + 0x4c));
-          FUN_00828728(uVar6,uVar2);
+          uVar5 = FUN_004cc430(iVar3);
+          uVar5 = FUN_004ccca0(uVar5,iVar4);
+          puVar2 = GetDMScriptRoot();
+          uVar6 = FUN_00710238(*(undefined4 *)(puVar2 + 0x4c));
+          FUN_00828728(uVar6,uVar5);
           iVar4 = iVar4 + -1;
         } while (iVar4 != -1);
       }
@@ -101,43 +101,44 @@ int __stdcall EffectCreate(int gohnd,char *classname,bool uniq,bool usecurrentpa
 
 {
   char cVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   int iVar4;
-  int *piVar5;
+  undefined4 uVar5;
   int *piVar6;
+  int *piVar7;
   
-  piVar6 = (int *)0x0;
-  uVar2 = GetDMScriptRoot();
-  iVar3 = ValidateGameObjectHandle(uVar2,gohnd);
+  piVar7 = (int *)0x0;
+  puVar2 = GetDMScriptRoot();
+  iVar3 = ValidateGameObjectHandle(puVar2,gohnd);
   if (iVar3 != 0) {
     iVar4 = FUN_004c4254(classname);
     if (iVar4 != 0) {
       cVar1 = thunk_FUN_004047b0(iVar4,&PTR_FUN_004c66f8);
       if (cVar1 != '\0') {
         if (uniq) {
-          uVar2 = FUN_004cc430(iVar3);
-          piVar6 = (int *)FUN_004c4a80(uVar2,iVar4);
+          uVar5 = FUN_004cc430(iVar3);
+          piVar7 = (int *)FUN_004c4a80(uVar5,iVar4);
         }
         else {
-          piVar5 = (int *)FUN_004cc430(iVar3);
-          cVar1 = (**(code **)(*piVar5 + 0x18))(piVar5,iVar4);
+          piVar6 = (int *)FUN_004cc430(iVar3);
+          cVar1 = (**(code **)(*piVar6 + 0x18))(piVar6,iVar4);
           if (cVar1 != '\0') {
-            uVar2 = FUN_004cc430(iVar3);
-            piVar6 = (int *)FUN_004c4a74(uVar2,iVar4);
+            uVar5 = FUN_004cc430(iVar3);
+            piVar7 = (int *)FUN_004c4a74(uVar5,iVar4);
           }
         }
-        if (piVar6 != (int *)0x0) {
+        if (piVar7 != (int *)0x0) {
           if (usecurrentparser) {
-            iVar3 = GetDMScriptRoot();
-            (**(code **)(*piVar6 + 0x68))(piVar6,*(undefined4 *)(iVar3 + 0x74));
+            puVar2 = GetDMScriptRoot();
+            (**(code **)(*piVar7 + 0x68))(piVar7,*(undefined4 *)(puVar2 + 0x74));
           }
-          (**(code **)(*piVar6 + 0x70))();
+          (**(code **)(*piVar7 + 0x70))();
         }
       }
     }
   }
-  return (int)piVar6;
+  return (int)piVar7;
 }
 
 
@@ -152,55 +153,56 @@ int __stdcall EffectCreateWithKey(int gohnd,char *classname,char *key,bool usecu
 
 {
   char cVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   int iVar4;
-  int iVar5;
-  int *piVar6;
+  undefined4 uVar5;
+  int iVar6;
   int *piVar7;
+  int *piVar8;
   
-  piVar7 = (int *)0x0;
-  uVar2 = GetDMScriptRoot();
-  iVar3 = ValidateGameObjectHandle(uVar2,gohnd);
+  piVar8 = (int *)0x0;
+  puVar2 = GetDMScriptRoot();
+  iVar3 = ValidateGameObjectHandle(puVar2,gohnd);
   if (iVar3 != 0) {
     iVar4 = FUN_004c4254(classname);
     if (iVar4 != 0) {
       cVar1 = thunk_FUN_004047b0(iVar4,&PTR_FUN_004c66f8);
       if (cVar1 != '\0') {
         if (key == (char *)0x0) {
-          uVar2 = FUN_004cc430(iVar3);
-          piVar7 = (int *)FUN_004c4a80(uVar2,iVar4);
+          uVar5 = FUN_004cc430(iVar3);
+          piVar8 = (int *)FUN_004c4a80(uVar5,iVar4);
         }
         else {
-          uVar2 = FUN_004cc430(iVar3);
-          iVar5 = FUN_004c4c38(uVar2,key,iVar4);
-          if (iVar5 < 0) {
-            piVar6 = (int *)FUN_004cc430(iVar3);
-            cVar1 = (**(code **)(*piVar6 + 0x18))(piVar6,iVar4);
+          uVar5 = FUN_004cc430(iVar3);
+          iVar6 = FUN_004c4c38(uVar5,key,iVar4);
+          if (iVar6 < 0) {
+            piVar7 = (int *)FUN_004cc430(iVar3);
+            cVar1 = (**(code **)(*piVar7 + 0x18))(piVar7,iVar4);
             if (cVar1 != '\0') {
-              uVar2 = FUN_004cc430(iVar3);
-              piVar7 = (int *)FUN_004c4a74(uVar2,iVar4);
-              if (piVar7 != (int *)0x0) {
-                (**(code **)(*piVar7 + 0xc))(piVar7,key);
+              uVar5 = FUN_004cc430(iVar3);
+              piVar8 = (int *)FUN_004c4a74(uVar5,iVar4);
+              if (piVar8 != (int *)0x0) {
+                (**(code **)(*piVar8 + 0xc))(piVar8,key);
               }
             }
           }
           else {
-            uVar2 = FUN_004cc430(iVar3);
-            piVar7 = (int *)FUN_004ccca0(uVar2,iVar5);
+            uVar5 = FUN_004cc430(iVar3);
+            piVar8 = (int *)FUN_004ccca0(uVar5,iVar6);
           }
         }
-        if (piVar7 != (int *)0x0) {
+        if (piVar8 != (int *)0x0) {
           if (usecurrentparser) {
-            iVar3 = GetDMScriptRoot();
-            (**(code **)(*piVar7 + 0x68))(piVar7,*(undefined4 *)(iVar3 + 0x74));
+            puVar2 = GetDMScriptRoot();
+            (**(code **)(*piVar8 + 0x68))(piVar8,*(undefined4 *)(puVar2 + 0x74));
           }
-          (**(code **)(*piVar7 + 0x70))();
+          (**(code **)(*piVar8 + 0x70))();
         }
       }
     }
   }
-  return (int)piVar7;
+  return (int)piVar8;
 }
 
 
@@ -291,13 +293,14 @@ EffectFireFXRingExplosion
 int __stdcall EffectHighlightGetOrCreate(int hnd,char *key,bool visible,char *mat)
 
 {
-  undefined1 *puVar1;
-  char cVar2;
-  undefined4 uVar3;
-  int iVar4;
+  char cVar1;
+  undefined *puVar2;
+  int iVar3;
+  undefined4 uVar4;
   int iVar5;
   int *piVar6;
-  int *piVar7;
+  char *pcVar7;
+  int *piVar8;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_1c;
   undefined1 *puStack_18;
@@ -310,50 +313,49 @@ int __stdcall EffectHighlightGetOrCreate(int hnd,char *key,bool visible,char *ma
   puStack_18 = &LAB_006e07f8;
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;
-  piVar7 = (int *)0x0;
+  piVar8 = (int *)0x0;
   puStack_14 = &stack0xfffffffc;
-  uVar3 = GetDMScriptRoot();
-  iVar4 = ValidateGameObjectHandle(uVar3,hnd);
-  if (iVar4 != 0) {
+  puVar2 = GetDMScriptRoot();
+  iVar3 = ValidateGameObjectHandle(puVar2,hnd);
+  if (iVar3 != 0) {
     if (key == (char *)0x0) {
-      uVar3 = FUN_004cc430(iVar4);
-      piVar7 = (int *)FUN_004c4a80(uVar3,&PTR_FUN_006c8ff8);
+      uVar4 = FUN_004cc430(iVar3);
+      piVar8 = (int *)FUN_004c4a80(uVar4,&PTR_FUN_006c8ff8);
     }
     else {
-      uVar3 = FUN_004cc430(iVar4);
-      iVar5 = FUN_004c4c38(uVar3,key,&PTR_FUN_006c8ff8);
+      uVar4 = FUN_004cc430(iVar3);
+      iVar5 = FUN_004c4c38(uVar4,key,&PTR_FUN_006c8ff8);
       if (iVar5 < 0) {
-        piVar6 = (int *)FUN_004cc430(iVar4);
-        cVar2 = (**(code **)(*piVar6 + 0x18))(piVar6,&PTR_FUN_006c8ff8);
-        if (cVar2 != '\0') {
-          uVar3 = FUN_004cc430(iVar4);
-          piVar7 = (int *)FUN_004c4a74(uVar3,&PTR_FUN_006c8ff8);
-          if (piVar7 != (int *)0x0) {
-            (**(code **)(*piVar7 + 0xc))(piVar7,key);
+        piVar6 = (int *)FUN_004cc430(iVar3);
+        cVar1 = (**(code **)(*piVar6 + 0x18))(piVar6,&PTR_FUN_006c8ff8);
+        if (cVar1 != '\0') {
+          uVar4 = FUN_004cc430(iVar3);
+          piVar8 = (int *)FUN_004c4a74(uVar4,&PTR_FUN_006c8ff8);
+          if (piVar8 != (int *)0x0) {
+            (**(code **)(*piVar8 + 0xc))(piVar8,key);
           }
         }
       }
       else {
-        uVar3 = FUN_004cc430(iVar4);
-        piVar7 = (int *)FUN_004ccca0(uVar3,iVar5);
+        uVar4 = FUN_004cc430(iVar3);
+        piVar8 = (int *)FUN_004ccca0(uVar4,iVar5);
       }
     }
-    if (piVar7 != (int *)0x0) {
-      iVar4 = GetDMScriptRoot();
-      iVar4 = FUN_007101f0(*(undefined4 *)(iVar4 + 0x4c));
-      piVar7[4] = *(int *)(iVar4 + 0xec);
-      FUN_006d8050(piVar7,mat);
-      *(bool *)(piVar7 + 6) = visible;
+    if (piVar8 != (int *)0x0) {
+      puVar2 = GetDMScriptRoot();
+      iVar3 = FUN_007101f0(*(undefined4 *)(puVar2 + 0x4c));
+      piVar8[4] = *(int *)(iVar3 + 0xec);
+      FUN_006d8050(piVar8,mat);
+      *(bool *)(piVar8 + 6) = visible;
     }
   }
-  puVar1 = puStack_14;
   *in_FS_OFFSET = uStack_1c;
   puStack_14 = &LAB_006e07ff;
   puStack_18 = (undefined1 *)0x6e07ef;
-  _System_LStrClr(&key,uStack_1c,puVar1);
+  _System_LStrClr(&key);
   puStack_18 = (undefined1 *)0x6e07f7;
-  iVar4 = _System_LStrClr(&mat);
-  return iVar4;
+  pcVar7 = _System_LStrClr(&mat);
+  return (int)pcVar7;
 }
 
 
@@ -366,9 +368,9 @@ int __stdcall EffectHighlightGetOrCreate(int hnd,char *key,bool visible,char *ma
 void __stdcall EffectHighlightRemove(int hnd,char *key)
 
 {
-  undefined1 *puVar1;
-  undefined4 uVar2;
-  int iVar3;
+  undefined *puVar1;
+  int iVar2;
+  undefined4 uVar3;
   int iVar4;
   int iVar5;
   undefined4 *in_FS_OFFSET;
@@ -383,32 +385,31 @@ void __stdcall EffectHighlightRemove(int hnd,char *key)
   *in_FS_OFFSET = &uStack_1c;
   iVar5 = 0;
   puStack_14 = &stack0xfffffffc;
-  uVar2 = GetDMScriptRoot();
-  iVar3 = ValidateGameObjectHandle(uVar2,hnd);
-  if (iVar3 != 0) {
+  puVar1 = GetDMScriptRoot();
+  iVar2 = ValidateGameObjectHandle(puVar1,hnd);
+  if (iVar2 != 0) {
     if (key == (char *)0x0) {
-      uVar2 = FUN_004cc430(iVar3);
-      iVar5 = FUN_004c4ba0(uVar2,&PTR_FUN_006c8ff8);
+      uVar3 = FUN_004cc430(iVar2);
+      iVar5 = FUN_004c4ba0(uVar3,&PTR_FUN_006c8ff8);
     }
     else {
-      uVar2 = FUN_004cc430(iVar3);
-      iVar4 = FUN_004c4c38(uVar2,key,&PTR_FUN_006c8ff8);
+      uVar3 = FUN_004cc430(iVar2);
+      iVar4 = FUN_004c4c38(uVar3,key,&PTR_FUN_006c8ff8);
       if (-1 < iVar4) {
-        uVar2 = FUN_004cc430(iVar3);
-        iVar5 = FUN_004ccca0(uVar2,iVar4);
+        uVar3 = FUN_004cc430(iVar2);
+        iVar5 = FUN_004ccca0(uVar3,iVar4);
       }
     }
     if (iVar5 != 0) {
-      iVar4 = GetDMScriptRoot();
-      iVar4 = FUN_007101f0(*(undefined4 *)(iVar4 + 0x4c));
-      FUN_005d9eb0(*(undefined4 *)(iVar4 + 0xec),iVar3,*(undefined4 *)(iVar5 + 0x14));
+      puVar1 = GetDMScriptRoot();
+      iVar4 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+      FUN_005d9eb0(*(undefined4 *)(iVar4 + 0xec),iVar2,*(undefined4 *)(iVar5 + 0x14));
     }
   }
-  puVar1 = puStack_14;
   *in_FS_OFFSET = uStack_1c;
   puStack_14 = &LAB_006e08be;
   puStack_18 = (undefined1 *)0x6e08b6;
-  _System_LStrClr(&key,uStack_1c,puVar1);
+  _System_LStrClr(&key);
   return;
 }
 
@@ -520,23 +521,24 @@ int __stdcall GetEffectByClassName(int gohnd,char *classname)
 
 {
   char cVar1;
-  undefined4 uVar2;
+  undefined *root;
+  int iVar2;
   int iVar3;
-  int iVar4;
+  undefined4 uVar4;
   int iVar5;
   
   iVar5 = 0;
-  uVar2 = GetDMScriptRoot();
-  iVar3 = ValidateGameObjectHandle(uVar2,gohnd);
-  if (iVar3 != 0) {
-    cVar1 = FUN_004cc458(iVar3);
+  root = GetDMScriptRoot();
+  iVar2 = ValidateGameObjectHandle(root,gohnd);
+  if (iVar2 != 0) {
+    cVar1 = FUN_004cc458(iVar2);
     if (cVar1 != '\0') {
-      iVar4 = FUN_004c4254(classname);
-      if (iVar4 != 0) {
-        cVar1 = thunk_FUN_004047b0(iVar4,&PTR_FUN_004c66f8);
+      iVar3 = FUN_004c4254(classname);
+      if (iVar3 != 0) {
+        cVar1 = thunk_FUN_004047b0(iVar3,&PTR_FUN_004c66f8);
         if (cVar1 != '\0') {
-          uVar2 = FUN_004cc430(iVar3);
-          iVar5 = FUN_004c4ba0(uVar2,iVar4);
+          uVar4 = FUN_004cc430(iVar2);
+          iVar5 = FUN_004c4ba0(uVar4,iVar3);
         }
       }
     }
@@ -555,20 +557,21 @@ int __stdcall GetEffectByIndex(int gohnd,int index)
 
 {
   char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  undefined *root;
+  int iVar2;
+  undefined4 uVar3;
   int iVar4;
   
   iVar4 = 0;
-  uVar2 = GetDMScriptRoot();
-  iVar3 = ValidateGameObjectHandle(uVar2,gohnd);
-  if ((iVar3 != 0) && (cVar1 = FUN_004cc458(iVar3), cVar1 != '\0')) {
-    if ((index < 0) || (iVar4 = FUN_004cc430(iVar3), *(int *)(iVar4 + 0xc) <= index)) {
+  root = GetDMScriptRoot();
+  iVar2 = ValidateGameObjectHandle(root,gohnd);
+  if ((iVar2 != 0) && (cVar1 = FUN_004cc458(iVar2), cVar1 != '\0')) {
+    if ((index < 0) || (iVar4 = FUN_004cc430(iVar2), *(int *)(iVar4 + 0xc) <= index)) {
       iVar4 = 0;
     }
     else {
-      uVar2 = FUN_004cc430(iVar3);
-      iVar4 = FUN_004ccca0(uVar2,index);
+      uVar3 = FUN_004cc430(iVar2);
+      iVar4 = FUN_004ccca0(uVar3,index);
     }
   }
   return iVar4;
@@ -585,23 +588,24 @@ int __stdcall GetEffectByKey(int gohnd,char *key)
 
 {
   char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  undefined *root;
+  int iVar2;
+  undefined4 uVar3;
   int iVar4;
   int iVar5;
   
   iVar5 = 0;
-  uVar2 = GetDMScriptRoot();
-  iVar3 = ValidateGameObjectHandle(uVar2,gohnd);
-  if ((iVar3 != 0) && (cVar1 = FUN_004cc458(iVar3), cVar1 != '\0')) {
-    uVar2 = FUN_004cc430(iVar3);
-    iVar5 = FUN_004c4bf0(uVar2,key);
-    if ((iVar5 < 0) || (iVar4 = FUN_004cc430(iVar3), *(int *)(iVar4 + 0xc) <= iVar5)) {
+  root = GetDMScriptRoot();
+  iVar2 = ValidateGameObjectHandle(root,gohnd);
+  if ((iVar2 != 0) && (cVar1 = FUN_004cc458(iVar2), cVar1 != '\0')) {
+    uVar3 = FUN_004cc430(iVar2);
+    iVar5 = FUN_004c4bf0(uVar3,key);
+    if ((iVar5 < 0) || (iVar4 = FUN_004cc430(iVar2), *(int *)(iVar4 + 0xc) <= iVar5)) {
       iVar5 = 0;
     }
     else {
-      uVar2 = FUN_004cc430(iVar3);
-      iVar5 = FUN_004ccca0(uVar2,iVar5);
+      uVar3 = FUN_004cc430(iVar2);
+      iVar5 = FUN_004ccca0(uVar3,iVar5);
     }
   }
   return iVar5;
@@ -618,14 +622,14 @@ int __stdcall GetEffectCount(int gohnd)
 
 {
   char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  undefined *root;
+  int iVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = ValidateGameObjectHandle(uVar2,gohnd);
-  if ((iVar3 != 0) && (cVar1 = FUN_004cc458(iVar3), cVar1 != '\0')) {
-    iVar3 = FUN_004cc430(iVar3);
-    return *(int *)(iVar3 + 0xc);
+  root = GetDMScriptRoot();
+  iVar2 = ValidateGameObjectHandle(root,gohnd);
+  if ((iVar2 != 0) && (cVar1 = FUN_004cc458(iVar2), cVar1 != '\0')) {
+    iVar2 = FUN_004cc430(iVar2);
+    return *(int *)(iVar2 + 0xc);
   }
   return 0;
 }

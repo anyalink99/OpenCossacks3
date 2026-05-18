@@ -202,11 +202,11 @@
 void __stdcall ApplyGroupStretchBrush(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     FUN_007b50b8();
   }
@@ -224,16 +224,16 @@ void __stdcall ApplyGroupStretchBrush(int grhandle)
 int __stdcall CreateGroupByPlHandle(int playerhandle,char *groupname)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
   
   iVar3 = 0;
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,playerhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,playerhandle);
   if (iVar2 != 0) {
     iVar2 = FUN_0078ee04();
-    _System_LStrAsg(iVar2 + 0xc,groupname);
+    _System_LStrAsg((char **)(iVar2 + 0xc),groupname);
     iVar3 = FUN_007b03c0(iVar2);
   }
   return iVar3;
@@ -241,7 +241,7 @@ int __stdcall CreateGroupByPlHandle(int playerhandle,char *groupname)
 
 
 // --- DoGroupProcLogic0  @0066592c  body=279  c=0/9 ---
-//   callees: FUN_0040be30, FUN_007060d8, FUN_007b1d58, FUN_007b1f4c, FUN_007ca4f8, FUN_00863c3c, FUN_00863e74, GetDMScriptRoot, ... +1 more
+//   callees: FUN_007060d8, FUN_007b1d58, FUN_007b1f4c, FUN_007ca4f8, FUN_00863c3c, FUN_00863e74, GetDMScriptRoot, _System_LStrClr, ... +1 more
 
 
 /* DWS-native: procedure DoGroupProcLogic0(grhandle, grattackhandle: Integer; const state: String)
@@ -250,17 +250,16 @@ int __stdcall CreateGroupByPlHandle(int playerhandle,char *groupname)
 void __stdcall DoGroupProcLogic0(int grhandle,int grattackhandle,char *state)
 
 {
-  undefined1 *puVar1;
-  char cVar2;
-  undefined4 uVar3;
+  bool bVar1;
+  undefined *puVar2;
+  int iVar3;
   int iVar4;
   int iVar5;
-  int iVar6;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_30;
   undefined1 *puStack_2c;
   undefined1 *puStack_28;
-  undefined4 local_1c;
+  char *local_1c;
   int local_18;
   undefined4 local_14;
   int local_10;
@@ -268,47 +267,46 @@ void __stdcall DoGroupProcLogic0(int grhandle,int grattackhandle,char *state)
   int local_8;
   
   puStack_28 = &stack0xfffffffc;
-  local_1c = 0;
+  local_1c = (char *)0x0;
   puStack_2c = &LAB_00665a43;
   uStack_30 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_30;
-  uVar3 = GetDMScriptRoot();
-  local_8 = FUN_007060d8(uVar3,grhandle);
-  uVar3 = GetDMScriptRoot();
-  local_c = FUN_007060d8(uVar3,grattackhandle);
+  puVar2 = GetDMScriptRoot();
+  local_8 = FUN_007060d8(puVar2,grhandle);
+  puVar2 = GetDMScriptRoot();
+  local_c = FUN_007060d8(puVar2,grattackhandle);
   if ((local_8 != 0) && (local_c != 0)) {
     local_18 = FUN_007b1f4c(local_c);
     local_14 = 0xffffffff;
-    iVar4 = FUN_007b1f4c(local_8);
-    if (-1 < iVar4 + -1) {
-      iVar6 = 0;
+    iVar3 = FUN_007b1f4c(local_8);
+    if (-1 < iVar3 + -1) {
+      iVar5 = 0;
       do {
-        local_10 = FUN_007b1d58(local_8,iVar6);
-        iVar5 = FUN_007b1d58(local_c,iVar6 % local_18);
-        if (iVar5 != 0) {
-          *(int *)PTR_DAT_008fcb10 = iVar5;
+        local_10 = FUN_007b1d58(local_8,iVar5);
+        iVar4 = FUN_007b1d58(local_c,iVar5 % local_18);
+        if (iVar4 != 0) {
+          *(int *)PTR_DAT_008fcb10 = iVar4;
           FUN_00863e74(*(undefined4 *)(*(int *)(*(int *)(local_10 + 200) + 0x28) + 0x10),local_14,
                        &local_1c);
-          cVar2 = FUN_0040be30(local_1c,state);
-          if (cVar2 == '\0') {
+          bVar1 = _System_LStrEqu(local_1c,state);
+          if (bVar1) {
+            FUN_007ca4f8(local_10,local_14);
+          }
+          else {
             local_14 = FUN_00863c3c(*(undefined4 *)
                                      (*(int *)(*(int *)(local_10 + 200) + 0x28) + 0x10),state);
             FUN_007ca4f8(local_10,local_14);
           }
-          else {
-            FUN_007ca4f8(local_10,local_14);
-          }
         }
-        iVar6 = iVar6 + 1;
-        iVar4 = iVar4 + -1;
-      } while (iVar4 != 0);
+        iVar5 = iVar5 + 1;
+        iVar3 = iVar3 + -1;
+      } while (iVar3 != 0);
     }
   }
-  puVar1 = puStack_28;
   *in_FS_OFFSET = uStack_30;
   puStack_28 = &LAB_00665a4a;
   puStack_2c = (undefined1 *)0x665a42;
-  _System_LStrClr(&local_1c,uStack_30,puVar1);
+  _System_LStrClr(&local_1c);
   return;
 }
 
@@ -322,11 +320,11 @@ void __stdcall DoGroupProcLogic0(int grhandle,int grattackhandle,char *state)
 int __stdcall GetGroupActionsCount(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -346,12 +344,12 @@ int __stdcall GetGroupActionsCount(int grhandle)
 bool __stdcall GetGroupAdditingModeByHandle(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   undefined1 unaff_BL;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     unaff_BL = *(undefined1 *)(iVar2 + 0x144);
   }
@@ -369,11 +367,11 @@ bool __stdcall GetGroupAlignmentToFlagmanByHandle(int grhandle)
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(uVar2,grhandle);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_007060d8(puVar2,grhandle);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
@@ -393,11 +391,11 @@ bool __stdcall GetGroupAlignmentToFlagmanByHandle(int grhandle)
 int __stdcall GetGroupArmyIndexByHandle(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     iVar2 = -1;
   }
@@ -417,11 +415,11 @@ int __stdcall GetGroupArmyIndexByHandle(int grhandle)
 int __stdcall GetGroupBVRayCastIntersectedByHandle(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -442,11 +440,11 @@ bool __stdcall GetGroupBaseReflectedByHandle(int grhandle)
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(uVar2,grhandle);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_007060d8(puVar2,grhandle);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
@@ -468,13 +466,13 @@ int __stdcall
 GetGroupBetweenCoordsHandle(int grhandle,float startx,float startz,float endx,float endz)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   undefined1 local_1c [12];
   undefined1 local_10 [12];
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -498,11 +496,11 @@ bool __stdcall GetGroupBoolValueByHandle(int grhandle,char *key)
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(uVar2,grhandle);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_007060d8(puVar2,grhandle);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
@@ -522,12 +520,12 @@ bool __stdcall GetGroupBoolValueByHandle(int grhandle,char *key)
 bool __stdcall GetGroupBoolValueIndByHandle(int grhandle,int index)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   undefined1 unaff_BL;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     unaff_BL = FUN_008643a8(*(undefined4 *)(iVar2 + 0x18),index);
   }
@@ -545,11 +543,11 @@ bool __stdcall GetGroupCCDirToPosByHandle(int grhandle)
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(uVar2,grhandle);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_007060d8(puVar2,grhandle);
   if (iVar3 == 0) {
     uVar1 = 1;
   }
@@ -570,11 +568,11 @@ bool __stdcall GetGroupCCDirToPosByHandle(int grhandle)
 void __stdcall GetGroupCenterDirectionByHandle(int grhandle,float *x,float *y,float *z)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     *x = 1.0;
     *y = 0.0;
@@ -600,14 +598,14 @@ bool __stdcall GetGroupCheckLineToGroup(int grhandle1,int grhandle2,int priority
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   int iVar4;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(uVar2,grhandle1);
-  uVar2 = GetDMScriptRoot();
-  iVar4 = FUN_007060d8(uVar2,grhandle2);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_007060d8(puVar2,grhandle1);
+  puVar2 = GetDMScriptRoot();
+  iVar4 = FUN_007060d8(puVar2,grhandle2);
   if ((iVar3 == 0) || (iVar4 == 0)) {
     uVar1 = 0;
   }
@@ -628,11 +626,11 @@ bool __stdcall GetGroupCircularBuildedByHandle(int grhandle)
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(uVar2,grhandle);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_007060d8(puVar2,grhandle);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
@@ -653,11 +651,11 @@ bool __stdcall GetGroupCircularByHandle(int grhandle)
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(uVar2,grhandle);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_007060d8(puVar2,grhandle);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
@@ -677,11 +675,11 @@ bool __stdcall GetGroupCircularByHandle(int grhandle)
 int __stdcall GetGroupCollectingIndexByHandle(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     iVar2 = 1;
   }
@@ -701,12 +699,12 @@ int __stdcall GetGroupCollectingIndexByHandle(int grhandle)
 float __stdcall GetGroupCollectingPointsMinAngleByHandle(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   float fVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   fVar3 = 0.0;
   if (iVar2 != 0) {
     fVar3 = *(float *)(iVar2 + 0xc4);
@@ -724,12 +722,12 @@ float __stdcall GetGroupCollectingPointsMinAngleByHandle(int grhandle)
 int __stdcall GetGroupCollisionPriorityByHandle(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int unaff_EBX;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     unaff_EBX = *(int *)(*(int *)(iVar2 + 0x10c) + 0x14);
   }
@@ -748,16 +746,16 @@ void __stdcall
 GetGroupComeToGroupByHandle(int grhandle,int togrhandle,float maxcomedist,float *x,float *z)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
   float local_10 [2];
   float local_8;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
-  uVar1 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(uVar1,togrhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar3 = FUN_007060d8(puVar1,togrhandle);
   if ((iVar2 != 0) && (iVar3 != 0)) {
     FUN_007b472c(iVar2,iVar3,local_10,maxcomedist);
     *x = local_10[0];
@@ -778,16 +776,16 @@ void __stdcall
 GetGroupComeToGroupNoTestByHandle(int grhandle,int togrhandle,float maxcomedist,float *x,float *z)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
   float local_10 [2];
   float local_8;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
-  uVar1 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(uVar1,togrhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar3 = FUN_007060d8(puVar1,togrhandle);
   if ((iVar2 != 0) && (iVar3 != 0)) {
     FUN_007b46c8(iVar2,iVar3,local_10,maxcomedist);
     *x = local_10[0];
@@ -806,12 +804,12 @@ GetGroupComeToGroupNoTestByHandle(int grhandle,int togrhandle,float maxcomedist,
 int __stdcall GetGroupControlModeIntByHandle(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   uint uVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     uVar3 = 0;
   }
@@ -832,11 +830,11 @@ int __stdcall GetGroupControlModeIntByHandle(int grhandle)
 int __stdcall GetGroupCountGameObjectsByHandle(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -856,11 +854,11 @@ int __stdcall GetGroupCountGameObjectsByHandle(int grhandle)
 int __stdcall GetGroupCountNearestObjectsByHandle(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -880,11 +878,11 @@ int __stdcall GetGroupCountNearestObjectsByHandle(int grhandle)
 int __stdcall GetGroupCountOfEnemyGroupByHandle(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -904,11 +902,11 @@ int __stdcall GetGroupCountOfEnemyGroupByHandle(int grhandle)
 int __stdcall GetGroupCountOfFriendGroupByHandle(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -929,13 +927,14 @@ int __stdcall GetGroupCurrentGRHandle(void)
 
 {
   char cVar1;
+  undefined *root;
   int iVar2;
   
   GetDMScriptRoot();
   cVar1 = FUN_00705d6c();
   if (cVar1 != '\0') {
-    GetDMScriptRoot();
-    GetCurrentExecutionTarget();
+    root = GetDMScriptRoot();
+    GetCurrentExecutionTarget(root);
     iVar2 = FUN_007b03c0();
     return iVar2;
   }
@@ -953,21 +952,20 @@ char * __stdcall GetGroupCurrentGroupName(void)
 
 {
   char cVar1;
-  int iVar2;
-  char *pcVar3;
-  undefined4 in_stack_00000004;
+  undefined *puVar2;
+  char **in_stack_00000004;
   
   GetDMScriptRoot();
   cVar1 = FUN_00705d6c();
   if (cVar1 == '\0') {
-    pcVar3 = (char *)_System_LStrClr(in_stack_00000004);
+    in_stack_00000004 = (char **)_System_LStrClr(in_stack_00000004);
   }
   else {
-    GetDMScriptRoot();
-    iVar2 = GetCurrentExecutionTarget();
-    pcVar3 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(iVar2 + 0xc));
+    puVar2 = GetDMScriptRoot();
+    puVar2 = GetCurrentExecutionTarget(puVar2);
+    _System_LStrAsg(in_stack_00000004,*(char **)(puVar2 + 0xc));
   }
-  return pcVar3;
+  return (char *)in_stack_00000004;
 }
 
 
@@ -981,22 +979,22 @@ char * __stdcall GetGroupCurrentPlayerName(void)
 
 {
   char cVar1;
+  undefined *root;
   int iVar2;
-  char *pcVar3;
-  undefined4 in_stack_00000004;
+  char **in_stack_00000004;
   
   GetDMScriptRoot();
   cVar1 = FUN_00705d6c();
   if (cVar1 == '\0') {
-    pcVar3 = (char *)_System_LStrClr(in_stack_00000004);
+    in_stack_00000004 = (char **)_System_LStrClr(in_stack_00000004);
   }
   else {
-    GetDMScriptRoot();
-    GetCurrentExecutionTarget();
+    root = GetDMScriptRoot();
+    GetCurrentExecutionTarget(root);
     iVar2 = FUN_007b049c();
-    pcVar3 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(iVar2 + 0xc));
+    _System_LStrAsg(in_stack_00000004,*(char **)(iVar2 + 0xc));
   }
-  return pcVar3;
+  return (char *)in_stack_00000004;
 }
 
 
@@ -1009,15 +1007,15 @@ char * __stdcall GetGroupCurrentPlayerName(void)
 char * __stdcall GetGroupCurrentStateByHandle(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   char *pcVar3;
   undefined4 in_stack_00000008;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,in_stack_00000008);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,in_stack_00000008);
   if (iVar2 == 0) {
-    pcVar3 = (char *)_System_LStrClr(grhandle);
+    pcVar3 = _System_LStrClr((char **)grhandle);
   }
   else {
     pcVar3 = (char *)FUN_00863b2c(*(undefined4 *)(iVar2 + 0x18),grhandle);
@@ -1036,11 +1034,11 @@ char * __stdcall GetGroupCurrentStateByHandle(int grhandle)
 void __stdcall GetGroupDefragBalanceModes(int grhandle,bool *h,bool *v)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     *h = false;
     *v = false;
@@ -1063,11 +1061,11 @@ void __stdcall GetGroupDefragBalanceModes(int grhandle,bool *h,bool *v)
 void __stdcall GetGroupDefragHoleModes(int grhandle,bool *h,bool *v)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     *h = false;
     *v = false;
@@ -1089,15 +1087,15 @@ void __stdcall GetGroupDefragHoleModes(int grhandle,bool *h,bool *v)
 char * __stdcall GetGroupDelayExecuteStateNameByHandle(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   char *pcVar3;
   undefined4 in_stack_00000008;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,in_stack_00000008);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,in_stack_00000008);
   if ((iVar2 == 0) || (*(int *)(iVar2 + 0x1a8) < 0)) {
-    pcVar3 = (char *)_System_LStrClr(grhandle);
+    pcVar3 = _System_LStrClr((char **)grhandle);
   }
   else {
     pcVar3 = (char *)FUN_00863e74(*(undefined4 *)(iVar2 + 0x18),*(undefined4 *)(iVar2 + 0x1a8),
@@ -1118,14 +1116,14 @@ bool __stdcall GetGroupDirectPathToGroup(int grhandle,int togrhandle)
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   int iVar4;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(uVar2,grhandle);
-  uVar2 = GetDMScriptRoot();
-  iVar4 = FUN_007060d8(uVar2,togrhandle);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_007060d8(puVar2,grhandle);
+  puVar2 = GetDMScriptRoot();
+  iVar4 = FUN_007060d8(puVar2,togrhandle);
   if ((iVar3 == 0) || (iVar4 == 0)) {
     uVar1 = 0;
   }
@@ -1148,14 +1146,14 @@ GetGroupDirectVisibleGroupByHandle(int grhandle1,int grhandle2,float offset,int 
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   int iVar4;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(uVar2,grhandle1);
-  uVar2 = GetDMScriptRoot();
-  iVar4 = FUN_007060d8(uVar2,grhandle2);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_007060d8(puVar2,grhandle1);
+  puVar2 = GetDMScriptRoot();
+  iVar4 = FUN_007060d8(puVar2,grhandle2);
   if ((iVar3 == 0) || (iVar4 == 0)) {
     uVar1 = 0;
   }
@@ -1176,11 +1174,11 @@ bool __stdcall GetGroupEnabledByHandle(int grhandle)
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(uVar2,grhandle);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_007060d8(puVar2,grhandle);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
@@ -1201,15 +1199,15 @@ int __stdcall GetGroupEndPointsCount(int grhandle)
 
 {
   char cVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   int iVar4;
   int iVar5;
   int local_c;
   int local_8;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(uVar2,grhandle);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_007060d8(puVar2,grhandle);
   if (iVar3 == 0) {
     local_8 = 0;
   }
@@ -1244,12 +1242,12 @@ int __stdcall GetGroupEndPointsCount(int grhandle)
 int __stdcall GetGroupEnemyCountInQuarterByHandle(int grhandle,float dist,int rq)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   undefined4 extraout_ECX;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -1271,39 +1269,41 @@ int __stdcall
 GetGroupEnemyGRHandleInAreaByHandle(int grhandle,float x,float y,float width,float height)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
-  int iVar4;
+  undefined4 uVar1;
+  bool bVar2;
+  char cVar3;
+  undefined *puVar4;
   int iVar5;
-  undefined4 uVar6;
+  int iVar6;
   int iVar7;
+  undefined4 uVar8;
+  int iVar9;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(uVar2,grhandle);
-  if (iVar3 != 0) {
-    FUN_007bdf6c(iVar3);
-    iVar4 = FUN_007bdf54(iVar3);
-    if (-1 < iVar4 + -1) {
-      iVar7 = 0;
+  puVar4 = GetDMScriptRoot();
+  iVar5 = FUN_007060d8(puVar4,grhandle);
+  if (iVar5 != 0) {
+    FUN_007bdf6c(iVar5);
+    iVar6 = FUN_007bdf54(iVar5);
+    if (-1 < iVar6 + -1) {
+      iVar9 = 0;
       do {
-        uVar2 = FUN_007bdf28(iVar3,iVar7);
-        cVar1 = _System_IsClass(uVar2,&PTR_FUN_007c31ac);
-        if (((cVar1 != '\0') && (iVar5 = FUN_007bdf28(iVar3,iVar7), *(int *)(iVar5 + 0xac) != 0)) &&
-           (iVar5 = FUN_007bdf28(iVar3,iVar7), *(char *)(*(int *)(iVar5 + 0xac) + 0x30) != '\0')) {
-          iVar5 = FUN_007bdf28(iVar3,iVar7);
-          uVar2 = *(undefined4 *)(iVar5 + 0xa8);
-          uVar6 = FUN_007b049c(iVar3);
-          cVar1 = FUN_0078ebd8(uVar6,uVar2);
-          if (cVar1 != '\0') {
-            iVar3 = FUN_007bdf28(iVar3,iVar7);
-            iVar3 = FUN_007b03c0(*(undefined4 *)(iVar3 + 0xac));
-            return iVar3;
+        puVar4 = (undefined *)FUN_007bdf28(iVar5,iVar9);
+        bVar2 = _System_IsClass(puVar4,(undefined *)&PTR_FUN_007c31ac);
+        if (((bVar2) && (iVar7 = FUN_007bdf28(iVar5,iVar9), *(int *)(iVar7 + 0xac) != 0)) &&
+           (iVar7 = FUN_007bdf28(iVar5,iVar9), *(char *)(*(int *)(iVar7 + 0xac) + 0x30) != '\0')) {
+          iVar7 = FUN_007bdf28(iVar5,iVar9);
+          uVar1 = *(undefined4 *)(iVar7 + 0xa8);
+          uVar8 = FUN_007b049c(iVar5);
+          cVar3 = FUN_0078ebd8(uVar8,uVar1);
+          if (cVar3 != '\0') {
+            iVar5 = FUN_007bdf28(iVar5,iVar9);
+            iVar5 = FUN_007b03c0(*(undefined4 *)(iVar5 + 0xac));
+            return iVar5;
           }
         }
-        iVar7 = iVar7 + 1;
-        iVar4 = iVar4 + -1;
-      } while (iVar4 != 0);
+        iVar9 = iVar9 + 1;
+        iVar6 = iVar6 + -1;
+      } while (iVar6 != 0);
     }
   }
   return 0;
@@ -1320,12 +1320,12 @@ GetGroupEnemyGRHandleInAreaByHandle(int grhandle,float x,float y,float width,flo
 float __stdcall GetGroupEnemyGroupDataDistByHandle(int grhandle,int index)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   float fVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     fVar3 = 0.0;
   }
@@ -1346,11 +1346,11 @@ float __stdcall GetGroupEnemyGroupDataDistByHandle(int grhandle,int index)
 int __stdcall GetGroupEnemyGroupDataHandleByHandle(int grhandle,int index)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -1372,12 +1372,12 @@ int __stdcall GetGroupEnemyGroupDataHandleByHandle(int grhandle,int index)
 int __stdcall GetGroupEnemyGroupDataHisRQByHandle(int grhandle,int index)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   uint uVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     uVar3 = 0;
   }
@@ -1399,12 +1399,12 @@ int __stdcall GetGroupEnemyGroupDataHisRQByHandle(int grhandle,int index)
 int __stdcall GetGroupEnemyGroupDataMyRQByHandle(int grhandle,int index)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   uint uVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     uVar3 = 0;
   }
@@ -1427,16 +1427,16 @@ void __stdcall
 GetGroupEvadeFromGroupByHandle(int grhandle,int fromgrhandle,float maxevadedist,float *x,float *z)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
   float local_10 [2];
   float local_8;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
-  uVar1 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(uVar1,fromgrhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar3 = FUN_007060d8(puVar1,fromgrhandle);
   if ((iVar2 == 0) || (iVar3 == 0)) {
     *x = 0.0;
     *z = 0.0;
@@ -1460,11 +1460,11 @@ bool __stdcall GetGroupExistEnemyInDistByHandle(int grhandle,float dist)
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(uVar2,grhandle);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_007060d8(puVar2,grhandle);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
@@ -1486,12 +1486,12 @@ bool __stdcall GetGroupExistEnemyInQuarterByHandle(int grhandle,float dist,int r
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   undefined4 extraout_ECX;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(uVar2,grhandle);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_007060d8(puVar2,grhandle);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
@@ -1513,11 +1513,11 @@ bool __stdcall GetGroupExistFriendInDistByHandle(int grhandle,float dist)
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(uVar2,grhandle);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_007060d8(puVar2,grhandle);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
@@ -1539,12 +1539,12 @@ bool __stdcall GetGroupExistFriendInQuarterByHandle(int grhandle,float dist,int 
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   undefined4 extraout_ECX;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(uVar2,grhandle);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_007060d8(puVar2,grhandle);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
@@ -1565,14 +1565,14 @@ bool __stdcall GetGroupExistFriendInQuarterByHandle(int grhandle,float dist,int 
 float __stdcall GetGroupFastDistanceToGroupByHandle(int grhandle,int togrhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   float fVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
-  uVar1 = GetDMScriptRoot();
-  fVar3 = (float)FUN_007060d8(uVar1,togrhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  fVar3 = (float)FUN_007060d8(puVar1,togrhandle);
   if ((iVar2 != 0) && (fVar3 != 0.0)) {
     fVar3 = (float)FUN_007beb14(iVar2,fVar3);
   }
@@ -1590,11 +1590,11 @@ bool __stdcall GetGroupFinalReflectedByHandle(int grhandle)
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(uVar2,grhandle);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_007060d8(puVar2,grhandle);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
@@ -1614,11 +1614,11 @@ bool __stdcall GetGroupFinalReflectedByHandle(int grhandle)
 int __stdcall GetGroupFlagmanHandleByHandle(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -1638,12 +1638,12 @@ int __stdcall GetGroupFlagmanHandleByHandle(int grhandle)
 float __stdcall GetGroupFloatValueByHandle(int grhandle,char *key)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   float fVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     fVar3 = 0.0;
   }
@@ -1663,12 +1663,12 @@ float __stdcall GetGroupFloatValueByHandle(int grhandle,char *key)
 float __stdcall GetGroupFloatValueIndByHandle(int grhandle,int index)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   float fVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   fVar3 = 0.0;
   if (iVar2 != 0) {
     fVar3 = (float)FUN_00864238(*(undefined4 *)(iVar2 + 0x18),index);
@@ -1687,11 +1687,11 @@ float __stdcall GetGroupFloatValueIndByHandle(int grhandle,int index)
 int __stdcall GetGroupGOHandleByGOIndexByHandle(int grhandle,int gameobjectindex)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -1715,11 +1715,11 @@ bool __stdcall GetGroupGridChangedByHandle(int grhandle)
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(uVar2,grhandle);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_007060d8(puVar2,grhandle);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
@@ -1739,11 +1739,11 @@ bool __stdcall GetGroupGridChangedByHandle(int grhandle)
 int __stdcall GetGroupIDByHandle(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -1765,14 +1765,14 @@ bool __stdcall GetGroupInFrontOfGroupByHandle(int grhandle,int togrhandle)
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   int iVar4;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(uVar2,grhandle);
-  uVar2 = GetDMScriptRoot();
-  iVar4 = FUN_007060d8(uVar2,togrhandle);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_007060d8(puVar2,grhandle);
+  puVar2 = GetDMScriptRoot();
+  iVar4 = FUN_007060d8(puVar2,togrhandle);
   if ((iVar3 == 0) || (iVar4 == 0)) {
     uVar1 = 0;
   }
@@ -1792,11 +1792,11 @@ bool __stdcall GetGroupInFrontOfGroupByHandle(int grhandle,int togrhandle)
 int __stdcall GetGroupIndexByHandle(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -1816,11 +1816,11 @@ int __stdcall GetGroupIndexByHandle(int grhandle)
 int __stdcall GetGroupIntValueByHandle(int grhandle,char *key)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -1840,11 +1840,11 @@ int __stdcall GetGroupIntValueByHandle(int grhandle,char *key)
 int __stdcall GetGroupIntValueIndByHandle(int grhandle,int index)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -1864,12 +1864,12 @@ int __stdcall GetGroupIntValueIndByHandle(int grhandle,int index)
 float __stdcall GetGroupIntersectionKoefByHandle(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   float fVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     fVar3 = 0.0;
   }
@@ -1890,11 +1890,11 @@ bool __stdcall GetGroupIsTrackMode(int grhandle)
 
 {
   bool bVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(uVar2,grhandle);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_007060d8(puVar2,grhandle);
   if (iVar3 == 0) {
     bVar1 = false;
   }
@@ -1915,13 +1915,13 @@ bool __stdcall GetGroupIsTrackMode(int grhandle)
 char * __stdcall GetGroupKeyNameIndByHandle(int grhandle,int index)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   char *pcVar3;
   undefined4 in_stack_0000000c;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,index);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,index);
   pcVar3 = (char *)0x0;
   if (iVar2 != 0) {
     pcVar3 = (char *)FUN_00864484(*(undefined4 *)(iVar2 + 0x18),in_stack_0000000c,grhandle);
@@ -1939,12 +1939,12 @@ char * __stdcall GetGroupKeyNameIndByHandle(int grhandle,int index)
 bool __stdcall GetGroupMakeCollectingPointsByHandle(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   undefined1 unaff_BL;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     unaff_BL = *(undefined1 *)(iVar2 + 0xba);
   }
@@ -1961,11 +1961,11 @@ bool __stdcall GetGroupMakeCollectingPointsByHandle(int grhandle)
 int __stdcall GetGroupMaxHoleHorizontal(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -1985,11 +1985,11 @@ int __stdcall GetGroupMaxHoleHorizontal(int grhandle)
 int __stdcall GetGroupMaxHoleVertical(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -2009,11 +2009,11 @@ int __stdcall GetGroupMaxHoleVertical(int grhandle)
 int __stdcall GetGroupMaxUnbalanceHorizontal(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -2033,11 +2033,11 @@ int __stdcall GetGroupMaxUnbalanceHorizontal(int grhandle)
 int __stdcall GetGroupMaxUnbalanceVertical(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -2057,11 +2057,11 @@ int __stdcall GetGroupMaxUnbalanceVertical(int grhandle)
 int __stdcall GetGroupMinDistHandleToEnemyGroupByHandle(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -2082,11 +2082,11 @@ int __stdcall GetGroupMinDistHandleToEnemyGroupByHandle(int grhandle)
 int __stdcall GetGroupMinDistHandleToFriendGroupByHandle(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -2107,11 +2107,11 @@ int __stdcall GetGroupMinDistHandleToFriendGroupByHandle(int grhandle)
 int __stdcall GetGroupMinDistIndexToEnemyGroupByHandle(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -2131,11 +2131,11 @@ int __stdcall GetGroupMinDistIndexToEnemyGroupByHandle(int grhandle)
 int __stdcall GetGroupMinDistIndexToFriendGroupByHandle(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -2155,12 +2155,12 @@ int __stdcall GetGroupMinDistIndexToFriendGroupByHandle(int grhandle)
 float __stdcall GetGroupMinDistToEnemyGroupByHandle(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   float fVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     fVar3 = 0.0;
   }
@@ -2180,12 +2180,12 @@ float __stdcall GetGroupMinDistToEnemyGroupByHandle(int grhandle)
 float __stdcall GetGroupMinDistToFriendGroupByHandle(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   float fVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     fVar3 = 0.0;
   }
@@ -2205,11 +2205,11 @@ float __stdcall GetGroupMinDistToFriendGroupByHandle(int grhandle)
 int __stdcall GetGroupMovementGameObjectsCountByHandle(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -2229,20 +2229,19 @@ int __stdcall GetGroupMovementGameObjectsCountByHandle(int grhandle)
 char * __stdcall GetGroupNameByHandle(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
-  char *pcVar3;
   undefined4 in_stack_00000008;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,in_stack_00000008);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,in_stack_00000008);
   if (iVar2 == 0) {
-    pcVar3 = (char *)_System_LStrClr(grhandle);
+    grhandle = (int)_System_LStrClr((char **)grhandle);
   }
   else {
-    pcVar3 = (char *)_System_LStrAsg(grhandle,*(undefined4 *)(iVar2 + 0xc));
+    _System_LStrAsg((char **)grhandle,*(char **)(iVar2 + 0xc));
   }
-  return pcVar3;
+  return (char *)grhandle;
 }
 
 
@@ -2256,34 +2255,33 @@ char * __stdcall GetGroupNameByHandle(int grhandle)
 char * __stdcall GetGroupNameByIndex(char *playername,int groupindex)
 
 {
-  int iVar1;
-  undefined4 uVar2;
-  char *pcVar3;
+  undefined *puVar1;
+  int iVar2;
   undefined4 in_stack_0000000c;
   
-  GetDMScriptRoot();
-  iVar1 = GetPlayersCollection();
-  if (iVar1 == 0) {
-    iVar1 = 0;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(puVar1);
+  if (puVar1 == (undefined *)0x0) {
+    iVar2 = 0;
   }
   else {
-    GetDMScriptRoot();
-    uVar2 = GetPlayersCollection();
-    iVar1 = FUN_0078f90c(uVar2,groupindex);
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetPlayersCollection(puVar1);
+    iVar2 = FUN_0078f90c(puVar1,groupindex);
   }
-  if (iVar1 == 0) {
-    iVar1 = 0;
-  }
-  else {
-    iVar1 = FUN_007c00f0(*(undefined4 *)(iVar1 + 0x30),in_stack_0000000c);
-  }
-  if (iVar1 == 0) {
-    pcVar3 = (char *)_System_LStrClr(playername);
+  if (iVar2 == 0) {
+    iVar2 = 0;
   }
   else {
-    pcVar3 = (char *)_System_LStrAsg(playername,*(undefined4 *)(iVar1 + 0xc));
+    iVar2 = FUN_007c00f0(*(undefined4 *)(iVar2 + 0x30),in_stack_0000000c);
   }
-  return pcVar3;
+  if (iVar2 == 0) {
+    playername = _System_LStrClr((char **)playername);
+  }
+  else {
+    _System_LStrAsg((char **)playername,*(char **)(iVar2 + 0xc));
+  }
+  return playername;
 }
 
 
@@ -2297,11 +2295,11 @@ bool __stdcall GetGroupNoRebuildCmdsByHandle(int grhandle)
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(uVar2,grhandle);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_007060d8(puVar2,grhandle);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
@@ -2321,11 +2319,11 @@ bool __stdcall GetGroupNoRebuildCmdsByHandle(int grhandle)
 int __stdcall GetGroupPlayerHandleByHandle(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -2346,11 +2344,11 @@ bool __stdcall GetGroupPositionChangedByHandle(int grhandle)
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(uVar2,grhandle);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_007060d8(puVar2,grhandle);
   if (iVar3 == 0) {
     uVar1 = 1;
   }
@@ -2370,11 +2368,11 @@ bool __stdcall GetGroupPositionChangedByHandle(int grhandle)
 int __stdcall GetGroupPriorityByHandle(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -2395,16 +2393,16 @@ int __stdcall GetGroupPriorityByHandle(int grhandle)
 int __stdcall GetGroupRelativeQuarterExtByHandle(int grhandle1,int grhandle2,float fov)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
   uint uVar4;
   undefined4 extraout_ECX;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle1);
-  uVar1 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(uVar1,grhandle2);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle1);
+  puVar1 = GetDMScriptRoot();
+  iVar3 = FUN_007060d8(puVar1,grhandle2);
   if ((iVar2 == 0) || (iVar3 == 0)) {
     uVar4 = 0;
   }
@@ -2426,12 +2424,12 @@ int __stdcall GetGroupRelativeQuarterExtByHandle(int grhandle1,int grhandle2,flo
 int __stdcall GetGroupRelativeQuarterPointExtByHandle(int grhandle,float x,float y,float fov)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   uint uVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     uVar3 = 0;
   }
@@ -2454,15 +2452,15 @@ void __stdcall
 GetGroupRetreatVector(int grhandle,float radius,float retreatdistance,float *x,float y,float z)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   undefined4 extraout_ECX;
   float local_10;
   undefined4 local_c;
   undefined4 local_8;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     *x = 0.0;
     *(undefined4 *)y = 0;
@@ -2487,12 +2485,12 @@ GetGroupRetreatVector(int grhandle,float radius,float retreatdistance,float *x,f
 float __stdcall GetGroupSTArrowAngleByHandle(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   float fVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     fVar3 = 0.0;
   }
@@ -2512,23 +2510,23 @@ float __stdcall GetGroupSTArrowAngleByHandle(int grhandle)
 int __stdcall GetGroupSTOHandleByHandle(int grhandle)
 
 {
-  char cVar1;
-  undefined4 uVar2;
+  bool bVar1;
+  undefined *puVar2;
   int iVar3;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(uVar2,grhandle);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_007060d8(puVar2,grhandle);
   if (iVar3 == 0) {
     iVar3 = 0;
   }
   else {
-    uVar2 = *(undefined4 *)(iVar3 + 0x34);
-    cVar1 = _System_IsClass(uVar2,&PTR_FUN_007af634);
-    if (cVar1 == '\0') {
-      iVar3 = *(int *)(iVar3 + 0x34);
+    puVar2 = *(undefined **)(iVar3 + 0x34);
+    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_007af634);
+    if (bVar1) {
+      iVar3 = FUN_007b03c0(puVar2);
     }
     else {
-      iVar3 = FUN_007b03c0(uVar2);
+      iVar3 = *(int *)(iVar3 + 0x34);
     }
   }
   return iVar3;
@@ -2544,29 +2542,29 @@ int __stdcall GetGroupSTOHandleByHandle(int grhandle)
 int __stdcall GetGroupSTOTypeByHandle(int grhandle)
 
 {
-  char cVar1;
-  undefined4 uVar2;
+  bool bVar1;
+  undefined *puVar2;
   int iVar3;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(uVar2,grhandle);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_007060d8(puVar2,grhandle);
   if (iVar3 == 0) {
     iVar3 = 0;
   }
   else {
-    uVar2 = *(undefined4 *)(iVar3 + 0x34);
-    cVar1 = _System_IsClass(uVar2,&PTR_FUN_007af634);
-    if (cVar1 == '\0') {
-      cVar1 = _System_IsClass(uVar2,&PTR_FUN_007c31ac);
-      if (cVar1 == '\0') {
-        iVar3 = 0;
-      }
-      else {
-        iVar3 = 2;
-      }
+    puVar2 = *(undefined **)(iVar3 + 0x34);
+    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_007af634);
+    if (bVar1) {
+      iVar3 = 1;
     }
     else {
-      iVar3 = 1;
+      bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_007c31ac);
+      if (bVar1) {
+        iVar3 = 2;
+      }
+      else {
+        iVar3 = 0;
+      }
     }
   }
   return iVar3;
@@ -2582,12 +2580,12 @@ int __stdcall GetGroupSTOTypeByHandle(int grhandle)
 bool __stdcall GetGroupSmoothPointsEndByHandle(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   undefined1 unaff_BL;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     unaff_BL = *(undefined1 *)(iVar2 + 0xbc);
   }
@@ -2604,12 +2602,12 @@ bool __stdcall GetGroupSmoothPointsEndByHandle(int grhandle)
 bool __stdcall GetGroupSmoothPointsStartByHandle(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   undefined1 unaff_BL;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     unaff_BL = *(undefined1 *)(iVar2 + 0xbb);
   }
@@ -2626,11 +2624,11 @@ bool __stdcall GetGroupSmoothPointsStartByHandle(int grhandle)
 int __stdcall GetGroupStateCollectingCounterByHandle(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     iVar2 = -1;
   }
@@ -2650,11 +2648,11 @@ int __stdcall GetGroupStateCollectingCounterByHandle(int grhandle)
 int __stdcall GetGroupStateMachineHandle(int grhnd)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhnd);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhnd);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -2674,12 +2672,12 @@ int __stdcall GetGroupStateMachineHandle(int grhnd)
 float __stdcall GetGroupStateTargetPositionXByHandle(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   float fVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   fVar3 = 0.0;
   if (iVar2 != 0) {
     fVar3 = *(float *)(*(int *)(iVar2 + 0x38) + 0x1c);
@@ -2697,12 +2695,12 @@ float __stdcall GetGroupStateTargetPositionXByHandle(int grhandle)
 float __stdcall GetGroupStateTargetPositionYByHandle(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   float fVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   fVar3 = 0.0;
   if (iVar2 != 0) {
     fVar3 = *(float *)(*(int *)(iVar2 + 0x38) + 0x20);
@@ -2720,12 +2718,12 @@ float __stdcall GetGroupStateTargetPositionYByHandle(int grhandle)
 float __stdcall GetGroupStateTargetPositionZByHandle(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   float fVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   fVar3 = 0.0;
   if (iVar2 != 0) {
     fVar3 = *(float *)(*(int *)(iVar2 + 0x38) + 0x24);
@@ -2743,26 +2741,26 @@ float __stdcall GetGroupStateTargetPositionZByHandle(int grhandle)
 char * __stdcall GetGroupStretchBrushMatName(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
   char *pcVar4;
   undefined4 in_stack_00000008;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,in_stack_00000008);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,in_stack_00000008);
   if (iVar2 == 0) {
-    pcVar4 = (char *)_System_LStrClr(grhandle);
+    pcVar4 = _System_LStrClr((char **)grhandle);
   }
   else {
-    iVar3 = GetDMScriptRoot();
-    iVar3 = FUN_007101f0(*(undefined4 *)(iVar3 + 0x4c));
+    puVar1 = GetDMScriptRoot();
+    iVar3 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
     if (*(int *)(*(int *)(iVar3 + 0x138) + 0xac) == 0) {
-      pcVar4 = (char *)_System_LStrClr(grhandle);
+      pcVar4 = _System_LStrClr((char **)grhandle);
     }
     else {
-      iVar3 = GetDMScriptRoot();
-      iVar3 = FUN_007101f0(*(undefined4 *)(iVar3 + 0x4c));
+      puVar1 = GetDMScriptRoot();
+      iVar3 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
       pcVar4 = (char *)FUN_00870ab8(*(undefined4 *)(*(int *)(iVar3 + 0x138) + 0xac),
                                     *(undefined4 *)(iVar2 + 0x160),grhandle);
     }
@@ -2781,11 +2779,11 @@ bool __stdcall GetGroupStretchBrushTrackMode(int grhandle)
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(uVar2,grhandle);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_007060d8(puVar2,grhandle);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
@@ -2805,12 +2803,12 @@ bool __stdcall GetGroupStretchBrushTrackMode(int grhandle)
 float __stdcall GetGroupStretchFactorByHandle(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   float fVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   fVar3 = 0.0;
   if (iVar2 != 0) {
     fVar3 = *(float *)(iVar2 + 0xc0);
@@ -2828,20 +2826,19 @@ float __stdcall GetGroupStretchFactorByHandle(int grhandle)
 char * __stdcall GetGroupStringTagByHandle(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
-  char *pcVar3;
   undefined4 in_stack_00000008;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,in_stack_00000008);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,in_stack_00000008);
   if (iVar2 == 0) {
-    pcVar3 = (char *)_System_LStrClr(grhandle);
+    grhandle = (int)_System_LStrClr((char **)grhandle);
   }
   else {
-    pcVar3 = (char *)_System_LStrAsg(grhandle,*(undefined4 *)(iVar2 + 0xe0));
+    _System_LStrAsg((char **)grhandle,*(char **)(iVar2 + 0xe0));
   }
-  return pcVar3;
+  return (char *)grhandle;
 }
 
 
@@ -2854,11 +2851,11 @@ char * __stdcall GetGroupStringTagByHandle(int grhandle)
 int __stdcall GetGroupTagByHandle(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     iVar2 = -1;
   }
@@ -2878,12 +2875,12 @@ int __stdcall GetGroupTagByHandle(int grhandle)
 int __stdcall GetGroupTagControlByHandle(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int unaff_EBX;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     unaff_EBX = *(int *)(iVar2 + 0x3c);
   }
@@ -2900,23 +2897,21 @@ int __stdcall GetGroupTagControlByHandle(int grhandle)
 char * __stdcall GetGroupTestPriorityOptionByHandle(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
-  char *pcVar3;
   undefined4 in_stack_00000008;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,in_stack_00000008);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,in_stack_00000008);
   if (iVar2 == 0) {
-    pcVar3 = (char *)_System_LStrClr(grhandle);
+    grhandle = (int)_System_LStrClr((char **)grhandle);
   }
   else {
-    pcVar3 = (char *)_System_LStrAsg(grhandle,*(undefined4 *)
-                                               (PTR_PTR_008fbde0 +
-                                               (uint)*(byte *)(*(int *)(iVar2 + 0x10c) + 0x28) * 4))
-    ;
+    _System_LStrAsg((char **)grhandle,
+                    *(char **)(PTR_PTR_008fbde0 +
+                              (uint)*(byte *)(*(int *)(iVar2 + 0x10c) + 0x28) * 4));
   }
-  return pcVar3;
+  return (char *)grhandle;
 }
 
 
@@ -2930,7 +2925,7 @@ char * __stdcall GetGroupTestPriorityOptionByHandle(int grhandle)
 void __stdcall GetGroupTrackTargetProp(int grhandle,float *ax,float az,float *aangle,int *acols)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
   float10 in_ST0;
@@ -2938,8 +2933,8 @@ void __stdcall GetGroupTrackTargetProp(int grhandle,float *ax,float az,float *aa
   float local_10 [2];
   undefined4 local_8;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     *ax = 0.0;
     *(undefined4 *)az = 0;
@@ -2983,14 +2978,14 @@ GetGroupUncollidedPositionByHandle(int grhandle,float x,float y,int rad,float *r
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   float local_1c [2];
   float local_14;
   undefined1 local_10 [12];
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(uVar2,grhandle);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_007060d8(puVar2,grhandle);
   if (iVar3 == 0) {
     *resx = x;
     *resy = y;
@@ -3016,13 +3011,13 @@ GetGroupUncollidedPositionByHandle(int grhandle,float x,float y,int rad,float *r
 bool __stdcall GetGroupUnitsMinMaxDistanceByHandle(int grhandle,float *amin,float amax)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   bool bVar3;
   
   bVar3 = false;
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (((iVar2 == 0) || (*(int *)(iVar2 + 0x188) == 0)) || (*(int *)(iVar2 + 0x18c) == 0)) {
     *amin = 0.0;
     *(undefined4 *)amax = 0;
@@ -3045,12 +3040,12 @@ bool __stdcall GetGroupUnitsMinMaxDistanceByHandle(int grhandle,float *amin,floa
 bool __stdcall GetGroupUseArrowAngleByHandle(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   undefined1 unaff_BL;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     unaff_BL = *(undefined1 *)(iVar2 + 0xbd);
   }
@@ -3067,15 +3062,15 @@ bool __stdcall GetGroupUseArrowAngleByHandle(int grhandle)
 char * __stdcall GetGroupValueByHandle(int grhandle,char *key)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   char *pcVar3;
   undefined4 in_stack_0000000c;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,key);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,key);
   if (iVar2 == 0) {
-    pcVar3 = (char *)_System_LStrClr(grhandle);
+    pcVar3 = _System_LStrClr((char **)grhandle);
   }
   else {
     pcVar3 = (char *)FUN_00863fb4(*(undefined4 *)(iVar2 + 0x18),in_stack_0000000c,grhandle);
@@ -3093,13 +3088,13 @@ char * __stdcall GetGroupValueByHandle(int grhandle,char *key)
 char * __stdcall GetGroupValueIndByHandle(int grhandle,int index)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   char *pcVar3;
   undefined4 in_stack_0000000c;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,index);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,index);
   pcVar3 = (char *)0x0;
   if (iVar2 != 0) {
     pcVar3 = (char *)FUN_00864210(*(undefined4 *)(iVar2 + 0x18),in_stack_0000000c,grhandle);
@@ -3117,11 +3112,11 @@ char * __stdcall GetGroupValueIndByHandle(int grhandle,int index)
 int __stdcall GetGroupVarsCountByHandle(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -3142,11 +3137,11 @@ bool __stdcall GetGroupVisibleByHandle(int grhandle)
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(uVar2,grhandle);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_007060d8(puVar2,grhandle);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
@@ -3166,11 +3161,11 @@ bool __stdcall GetGroupVisibleByHandle(int grhandle)
 void __stdcall GroupActionsClear(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     FUN_007b5210();
   }
@@ -3187,14 +3182,14 @@ void __stdcall GroupActionsClear(int grhandle)
 void __stdcall GroupAddGameObjectByHandle(int grhandle,int gohandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
-  uVar1 = GetDMScriptRoot();
-  iVar3 = ValidateGameObjectHandle(uVar1,gohandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar3 = ValidateGameObjectHandle(puVar1,gohandle);
   if ((iVar2 != 0) && (iVar3 != 0)) {
     FUN_007b1d74(iVar2,iVar3);
   }
@@ -3211,11 +3206,11 @@ void __stdcall GroupAddGameObjectByHandle(int grhandle,int gohandle)
 void __stdcall GroupAddTrackPosition(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     FUN_007b521c();
   }
@@ -3232,11 +3227,11 @@ void __stdcall GroupAddTrackPosition(int grhandle)
 void __stdcall GroupApplyByHandle(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     FUN_007b65fc();
   }
@@ -3253,11 +3248,11 @@ void __stdcall GroupApplyByHandle(int grhandle)
 void __stdcall GroupApplyExtByHandle(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     FUN_007b7264();
   }
@@ -3274,11 +3269,11 @@ void __stdcall GroupApplyExtByHandle(int grhandle)
 void __stdcall GroupCalcCentralDirectionByHandle(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     FUN_007b3958();
   }
@@ -3295,11 +3290,11 @@ void __stdcall GroupCalcCentralDirectionByHandle(int grhandle)
 void __stdcall GroupCalcCentralPositionAndDirection(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     FUN_007b3a80();
   }
@@ -3316,11 +3311,11 @@ void __stdcall GroupCalcCentralPositionAndDirection(int grhandle)
 void __stdcall GroupCalcCentralPositionByHandle(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     FUN_007b39f0();
   }
@@ -3337,11 +3332,11 @@ void __stdcall GroupCalcCentralPositionByHandle(int grhandle)
 void __stdcall GroupCalcEnemyGroupDataByHandle(int grhandle,float maxdist)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     FUN_007b2100();
   }
@@ -3358,11 +3353,11 @@ void __stdcall GroupCalcEnemyGroupDataByHandle(int grhandle,float maxdist)
 void __stdcall GroupCalcFriendGroupDataByHandle(int grhandle,float maxdist)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     FUN_007b24bc();
   }
@@ -3379,11 +3374,11 @@ void __stdcall GroupCalcFriendGroupDataByHandle(int grhandle,float maxdist)
 void __stdcall GroupCancelDelayExecuteStateByHandle(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     FUN_007b20d8();
   }
@@ -3400,11 +3395,11 @@ void __stdcall GroupCancelDelayExecuteStateByHandle(int grhandle)
 void __stdcall GroupClearGameObjectsByHandle(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     FUN_007b1f20();
   }
@@ -3421,11 +3416,11 @@ void __stdcall GroupClearGameObjectsByHandle(int grhandle)
 void __stdcall GroupClearNearestObjectsByHandle(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     FUN_007bdf60();
   }
@@ -3442,11 +3437,11 @@ void __stdcall GroupClearNearestObjectsByHandle(int grhandle)
 void __stdcall GroupClearTrackPosition(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     FUN_007b5274();
   }
@@ -3455,7 +3450,7 @@ void __stdcall GroupClearTrackPosition(int grhandle)
 
 
 // --- GroupDelayExecuteStateByHandle  @00665abc  body=138  c=0/6 ---
-//   callees: FUN_0040be30, FUN_007060d8, FUN_007b2058, FUN_00863e74, GetDMScriptRoot, _System_LStrClr
+//   callees: FUN_007060d8, FUN_007b2058, FUN_00863e74, GetDMScriptRoot, _System_LStrClr, _System_LStrEqu
 
 
 /* DWS-native: procedure GroupDelayExecuteStateByHandle(grhandle: Integer; const state: String;
@@ -3464,40 +3459,38 @@ void __stdcall GroupClearTrackPosition(int grhandle)
 void __stdcall GroupDelayExecuteStateByHandle(int grhandle,char *state,float ftime)
 
 {
-  undefined1 *puVar1;
-  char cVar2;
-  undefined4 uVar3;
-  int iVar4;
+  bool bVar1;
+  undefined *puVar2;
+  int iVar3;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_18;
   undefined1 *puStack_14;
   undefined1 *puStack_10;
-  undefined4 local_8;
+  char *local_8;
   
   puStack_10 = &stack0xfffffffc;
-  local_8 = 0;
+  local_8 = (char *)0x0;
   puStack_14 = &LAB_00665b46;
   uStack_18 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_18;
-  uVar3 = GetDMScriptRoot();
-  iVar4 = FUN_007060d8(uVar3,grhandle);
-  if (iVar4 != 0) {
-    if (*(float *)(iVar4 + 0x1a4) < 0.0) {
-      FUN_007b2058(iVar4,state);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_007060d8(puVar2,grhandle);
+  if (iVar3 != 0) {
+    if (*(float *)(iVar3 + 0x1a4) < 0.0) {
+      FUN_007b2058(iVar3,state);
     }
     else {
-      FUN_00863e74(*(undefined4 *)(iVar4 + 0x18),*(undefined4 *)(iVar4 + 0x1a8),&local_8);
-      cVar2 = FUN_0040be30(local_8,state);
-      if (cVar2 == '\0') {
-        FUN_007b2058(iVar4,state);
+      FUN_00863e74(*(undefined4 *)(iVar3 + 0x18),*(undefined4 *)(iVar3 + 0x1a8),&local_8);
+      bVar1 = _System_LStrEqu(local_8,state);
+      if (!bVar1) {
+        FUN_007b2058(iVar3,state);
       }
     }
   }
-  puVar1 = puStack_10;
   *in_FS_OFFSET = uStack_18;
   puStack_10 = &LAB_00665b4d;
   puStack_14 = (undefined1 *)0x665b45;
-  _System_LStrClr(&local_8,uStack_18,puVar1);
+  _System_LStrClr(&local_8);
   return;
 }
 
@@ -3511,11 +3504,11 @@ void __stdcall GroupDelayExecuteStateByHandle(int grhandle,char *state,float fti
 void __stdcall GroupDeleteTrackByIndex(int grhandle,int aindex)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     FUN_007b529c(iVar2,aindex);
   }
@@ -3532,37 +3525,35 @@ void __stdcall GroupDeleteTrackByIndex(int grhandle,int aindex)
 void __stdcall GroupExecuteStateByHandle(int grhandle,char *state)
 
 {
-  undefined1 *puVar1;
-  undefined4 uVar2;
-  int iVar3;
+  undefined *puVar1;
+  int iVar2;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_18;
   undefined1 *puStack_14;
   undefined1 *puStack_10;
-  undefined4 local_8;
+  char *local_8;
   
   puStack_10 = &stack0xfffffffc;
-  local_8 = 0;
+  local_8 = (char *)0x0;
   puStack_14 = &LAB_0066129e;
   uStack_18 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_18;
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(uVar2,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   FUN_00405498(&local_8,state);
-  if (iVar3 != 0) {
-    FUN_007b1fb0(iVar3,local_8);
+  if (iVar2 != 0) {
+    FUN_007b1fb0(iVar2,local_8);
   }
-  puVar1 = puStack_10;
   *in_FS_OFFSET = uStack_18;
   puStack_10 = &LAB_006612a5;
   puStack_14 = (undefined1 *)0x66129d;
-  _System_LStrClr(&local_8,uStack_18,puVar1);
+  _System_LStrClr(&local_8);
   return;
 }
 
 
 // --- GroupExecuteStateForCirclesByHandle  @00664d60  body=304  c=0/13 ---
-//   callees: FUN_0040be30, FUN_004a6a5c, FUN_005103e0, FUN_007060d8, FUN_007b1d58, FUN_007b1f4c, FUN_007bed44, FUN_007ca4f8, ... +5 more
+//   callees: FUN_004a6a5c, FUN_005103e0, FUN_007060d8, FUN_007b1d58, FUN_007b1f4c, FUN_007bed44, FUN_007ca4f8, FUN_00863c3c, ... +5 more
 
 
 /* DWS-native: procedure GroupExecuteStateForCirclesByHandle(grhandle: Integer; const state: String)
@@ -3571,13 +3562,12 @@ void __stdcall GroupExecuteStateByHandle(int grhandle,char *state)
 void __stdcall GroupExecuteStateForCirclesByHandle(int grhandle,char *state)
 
 {
-  undefined1 *puVar1;
-  char cVar2;
-  undefined4 uVar3;
+  bool bVar1;
+  undefined *puVar2;
+  int iVar3;
   int iVar4;
   int iVar5;
   int iVar6;
-  int iVar7;
   undefined4 *in_FS_OFFSET;
   float10 in_ST0;
   float10 in_ST1;
@@ -3586,13 +3576,13 @@ void __stdcall GroupExecuteStateForCirclesByHandle(int grhandle,char *state)
   float10 in_ST4;
   float10 in_ST5;
   float10 in_ST6;
-  float10 fVar8;
+  float10 fVar7;
   float10 in_ST7;
-  float10 fVar9;
+  float10 fVar8;
   undefined4 uStack_3c;
   undefined1 *puStack_38;
   undefined1 *puStack_34;
-  undefined4 local_24;
+  char *local_24;
   undefined1 local_20 [12];
   float local_14;
   float local_10;
@@ -3600,58 +3590,57 @@ void __stdcall GroupExecuteStateForCirclesByHandle(int grhandle,char *state)
   int local_8;
   
   puStack_34 = &stack0xfffffffc;
-  local_24 = 0;
+  local_24 = (char *)0x0;
   puStack_38 = &LAB_00664e90;
   uStack_3c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_3c;
   local_c = 0xffffffff;
-  uVar3 = GetDMScriptRoot();
-  iVar4 = FUN_007060d8(uVar3,grhandle);
-  if ((iVar4 != 0) && (*(char *)(iVar4 + 0xa4) != '\0')) {
-    FUN_007bed44(iVar4);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_007060d8(puVar2,grhandle);
+  if ((iVar3 != 0) && (*(char *)(iVar3 + 0xa4) != '\0')) {
+    FUN_007bed44(iVar3);
     local_10 = (float)in_ST0;
-    fVar8 = in_ST7;
-    iVar5 = FUN_007b1f4c(iVar4);
-    iVar5 = iVar5 + -1;
-    if (-1 < iVar5) {
+    fVar7 = in_ST7;
+    iVar4 = FUN_007b1f4c(iVar3);
+    iVar4 = iVar4 + -1;
+    if (-1 < iVar4) {
       do {
-        iVar6 = FUN_007b1d58(iVar4,iVar5);
-        FUN_00890d28(*(undefined4 *)(iVar6 + 0x44),local_20);
-        FUN_005103e0(local_20,iVar4 + 100);
-        local_14 = (float)in_ST1 / *(float *)(iVar4 + 0x8c);
+        iVar5 = FUN_007b1d58(iVar3,iVar4);
+        FUN_00890d28(*(undefined4 *)(iVar5 + 0x44),local_20);
+        FUN_005103e0(local_20,iVar3 + 100);
+        local_14 = (float)in_ST1 / *(float *)(iVar3 + 0x8c);
         local_8 = FUN_004a6a5c();
-        fVar9 = fVar8;
-        iVar7 = FUN_004a6a5c();
-        if (iVar7 + -1 <= local_8) {
-          FUN_00863e74(*(undefined4 *)(*(int *)(*(int *)(iVar6 + 200) + 0x28) + 0x10),local_c,
+        fVar8 = fVar7;
+        iVar6 = FUN_004a6a5c();
+        if (iVar6 + -1 <= local_8) {
+          FUN_00863e74(*(undefined4 *)(*(int *)(*(int *)(iVar5 + 200) + 0x28) + 0x10),local_c,
                        &local_24);
-          cVar2 = FUN_0040be30(local_24,state);
-          if (cVar2 == '\0') {
-            local_c = FUN_00863c3c(*(undefined4 *)(*(int *)(*(int *)(iVar6 + 200) + 0x28) + 0x10),
-                                   state);
-            FUN_007ca4f8(iVar6,local_c);
+          bVar1 = _System_LStrEqu(local_24,state);
+          if (bVar1) {
+            FUN_007ca4f8(iVar5,local_c);
           }
           else {
-            FUN_007ca4f8(iVar6,local_c);
+            local_c = FUN_00863c3c(*(undefined4 *)(*(int *)(*(int *)(iVar5 + 200) + 0x28) + 0x10),
+                                   state);
+            FUN_007ca4f8(iVar5,local_c);
           }
         }
-        iVar5 = iVar5 + -1;
+        iVar4 = iVar4 + -1;
         in_ST1 = in_ST2;
         in_ST2 = in_ST3;
         in_ST3 = in_ST4;
         in_ST4 = in_ST5;
         in_ST5 = in_ST6;
         in_ST6 = in_ST7;
-        in_ST7 = fVar8;
-        fVar8 = fVar9;
-      } while (iVar5 != -1);
+        in_ST7 = fVar7;
+        fVar7 = fVar8;
+      } while (iVar4 != -1);
     }
   }
-  puVar1 = puStack_34;
   *in_FS_OFFSET = uStack_3c;
   puStack_34 = &LAB_00664e97;
   puStack_38 = (undefined1 *)0x664e8f;
-  _System_LStrClr(&local_24,uStack_3c,puVar1);
+  _System_LStrClr(&local_24);
   return;
 }
 
@@ -3665,11 +3654,11 @@ void __stdcall GroupExecuteStateForCirclesByHandle(int grhandle,char *state)
 void __stdcall GroupFastCalcCentralPositionByHandle(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     FUN_007b3c28();
   }
@@ -3686,11 +3675,11 @@ void __stdcall GroupFastCalcCentralPositionByHandle(int grhandle)
 void __stdcall GroupHeightReflectByHandle(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     FUN_007c1f90(*(undefined4 *)(iVar2 + 0x14));
   }
@@ -3710,7 +3699,7 @@ GroupInvertTurnPositionToGroupByHandle
           (int grhandle,int togrhandle,float speed,float time,float *posx,float *posz)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
   undefined1 local_28 [12];
@@ -3718,10 +3707,10 @@ GroupInvertTurnPositionToGroupByHandle
   float local_10 [2];
   float local_8;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
-  uVar1 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(uVar1,togrhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar3 = FUN_007060d8(puVar1,togrhandle);
   if ((iVar2 == 0) || (iVar3 == 0)) {
     *posx = 0.0;
     *posz = 0.0;
@@ -3747,11 +3736,11 @@ GroupInvertTurnPositionToGroupByHandle
 void __stdcall GroupRebuildCmds(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     FUN_007be054();
   }
@@ -3768,14 +3757,14 @@ void __stdcall GroupRebuildCmds(int grhandle)
 void __stdcall GroupRemoveGameObjectByHandle(int grhandle,int gohandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
-  uVar1 = GetDMScriptRoot();
-  iVar3 = ValidateGameObjectHandle(uVar1,gohandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar3 = ValidateGameObjectHandle(puVar1,gohandle);
   if ((iVar2 != 0) && (iVar3 != 0)) {
     FUN_007b1ed0(iVar2,iVar3);
   }
@@ -3792,11 +3781,11 @@ void __stdcall GroupRemoveGameObjectByHandle(int grhandle,int gohandle)
 void __stdcall GroupResetLastTimeFastCalcCentralPosition(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     FUN_007bff88();
   }
@@ -3813,11 +3802,11 @@ void __stdcall GroupResetLastTimeFastCalcCentralPosition(int grhandle)
 void __stdcall GroupSwitchToByHandle(int grhandle,char *state)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     FUN_00863a38(*(undefined4 *)(iVar2 + 0x18),state);
   }
@@ -3837,17 +3826,17 @@ GroupTurnPositionToGroupByHandle
           (int grhandle,int togrhandle,float speed,float time,float *posx,float *posz)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
   undefined1 local_1c [12];
   float local_10 [2];
   float local_8;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
-  uVar1 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(uVar1,togrhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar3 = FUN_007060d8(puVar1,togrhandle);
   if ((iVar2 == 0) || (iVar3 == 0)) {
     *posx = 0.0;
     *posz = 0.0;
@@ -3872,15 +3861,16 @@ GroupTurnPositionToGroupByHandle
 void __stdcall GroupTurnToGroupByHandle(int grhandle,int grhandletarget)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
+  undefined4 uVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
-  uVar1 = GetDMScriptRoot();
-  uVar1 = FUN_007060d8(uVar1,grhandletarget);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  uVar3 = FUN_007060d8(puVar1,grhandletarget);
   if (iVar2 != 0) {
-    FUN_007b4578(iVar2,uVar1);
+    FUN_007b4578(iVar2,uVar3);
   }
   return;
 }
@@ -3895,11 +3885,11 @@ void __stdcall GroupTurnToGroupByHandle(int grhandle,int grhandletarget)
 void __stdcall GroupWidthReflectByHandle(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     FUN_007c1edc(*(undefined4 *)(iVar2 + 0x14));
   }
@@ -3916,11 +3906,11 @@ void __stdcall GroupWidthReflectByHandle(int grhandle)
 bool __stdcall IsGroupByHandle(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   return iVar2 != 0;
 }
 
@@ -3934,11 +3924,11 @@ bool __stdcall IsGroupByHandle(int grhandle)
 void __stdcall SetGroupAdditingModeByHandle(int grhandle,bool additingmode)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     *(bool *)(iVar2 + 0x144) = additingmode;
   }
@@ -3955,11 +3945,11 @@ void __stdcall SetGroupAdditingModeByHandle(int grhandle,bool additingmode)
 void __stdcall SetGroupAlignmentToFlagmanByHandle(int grhandle,bool aenabled)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     *(bool *)(iVar2 + 0x184) = aenabled;
   }
@@ -3977,11 +3967,11 @@ void __stdcall SetGroupAlignmentToFlagmanByHandle(int grhandle,bool aenabled)
 void __stdcall SetGroupBoolValueByHandle(int grhandle,char *key,bool value)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     FUN_008641d8(*(undefined4 *)(iVar2 + 0x18),key,value);
   }
@@ -3999,11 +3989,11 @@ void __stdcall SetGroupBoolValueByHandle(int grhandle,char *key,bool value)
 void __stdcall SetGroupBoolValueIndByHandle(int grhandle,int index,bool value)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     FUN_0086444c(*(undefined4 *)(iVar2 + 0x18),index,value);
   }
@@ -4020,11 +4010,11 @@ void __stdcall SetGroupBoolValueIndByHandle(int grhandle,int index,bool value)
 void __stdcall SetGroupCCDirToPosByHandle(int grhandle,bool ccdirtopos)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     *(bool *)(iVar2 + 0x145) = ccdirtopos;
   }
@@ -4041,11 +4031,11 @@ void __stdcall SetGroupCCDirToPosByHandle(int grhandle,bool ccdirtopos)
 void __stdcall SetGroupCancelCollectingByHandle(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     FUN_007b04d4();
   }
@@ -4062,11 +4052,11 @@ void __stdcall SetGroupCancelCollectingByHandle(int grhandle)
 void __stdcall SetGroupCircularByHandle(int grhandle,bool circular)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     *(bool *)(iVar2 + 0xa3) = circular;
   }
@@ -4083,11 +4073,11 @@ void __stdcall SetGroupCircularByHandle(int grhandle,bool circular)
 void __stdcall SetGroupCollectingIndexByHandle(int grhandle,int aindex)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     FUN_007c02d8(iVar2,aindex);
   }
@@ -4105,11 +4095,11 @@ void __stdcall SetGroupCollectingIndexByHandle(int grhandle,int aindex)
 void __stdcall SetGroupCollectingPointsMinAngleByHandle(int grhandle,float aminangle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     *(float *)(iVar2 + 0xc4) = aminangle;
   }
@@ -4127,40 +4117,39 @@ void __stdcall SetGroupCollectingPointsMinAngleByHandle(int grhandle,float amina
 void __stdcall SetGroupCollidedStateNameByHandle(int grhandle,char *statename)
 
 {
-  undefined1 *puVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
+  int iVar2;
   int iVar3;
-  int iVar4;
+  undefined4 uVar4;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_1c;
   undefined1 *puStack_18;
   undefined1 *puStack_14;
-  undefined4 local_8;
+  char *local_8;
   
   puStack_14 = &stack0xfffffffc;
-  local_8 = 0;
+  local_8 = (char *)0x0;
   puStack_18 = &LAB_00662d13;
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;
   FUN_00405498(&local_8,statename);
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(uVar2,grhandle);
-  if (iVar3 != 0) {
-    iVar4 = FUN_007b1f4c(iVar3);
-    iVar4 = iVar4 + -1;
-    if (-1 < iVar4) {
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
+  if (iVar2 != 0) {
+    iVar3 = FUN_007b1f4c(iVar2);
+    iVar3 = iVar3 + -1;
+    if (-1 < iVar3) {
       do {
-        uVar2 = FUN_007b1d58(iVar3,iVar4);
-        FUN_007ce44c(uVar2,local_8);
-        iVar4 = iVar4 + -1;
-      } while (iVar4 != -1);
+        uVar4 = FUN_007b1d58(iVar2,iVar3);
+        FUN_007ce44c(uVar4,local_8);
+        iVar3 = iVar3 + -1;
+      } while (iVar3 != -1);
     }
   }
-  puVar1 = puStack_14;
   *in_FS_OFFSET = uStack_1c;
   puStack_14 = &LAB_00662d1a;
   puStack_18 = (undefined1 *)0x662d12;
-  _System_LStrClr(&local_8,uStack_1c,puVar1);
+  _System_LStrClr(&local_8);
   return;
 }
 
@@ -4175,14 +4164,14 @@ void __stdcall SetGroupCollidedStateNameByHandle(int grhandle,char *statename)
 void __stdcall SetGroupCollisionDetectionByHandle(int grhandle,bool collisiondetection)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
   int iVar4;
   undefined3 in_stack_00000009;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     iVar3 = FUN_007b1f4c(iVar2);
     iVar3 = iVar3 + -1;
@@ -4208,11 +4197,11 @@ void __stdcall SetGroupCollisionDetectionByHandle(int grhandle,bool collisiondet
 void __stdcall SetGroupCollisionPriorityByHandle(int grhandle,int collisionpriority)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     *(int *)(*(int *)(iVar2 + 0x10c) + 0x14) = collisionpriority;
   }
@@ -4231,21 +4220,22 @@ void __stdcall
 SetGroupCollisionStateNamesByHandle(int grhandle,char *collidedstatename,char *uncollidedstatename)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
+  undefined4 uVar4;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     iVar3 = FUN_007b1f4c(iVar2);
     iVar3 = iVar3 + -1;
     if (-1 < iVar3) {
       do {
-        uVar1 = FUN_007b1d58(iVar2,iVar3);
-        FUN_007ce44c(uVar1,collidedstatename);
-        uVar1 = FUN_007b1d58(iVar2,iVar3);
-        FUN_007ce4cc(uVar1,uncollidedstatename);
+        uVar4 = FUN_007b1d58(iVar2,iVar3);
+        FUN_007ce44c(uVar4,collidedstatename);
+        uVar4 = FUN_007b1d58(iVar2,iVar3);
+        FUN_007ce4cc(uVar4,uncollidedstatename);
         iVar3 = iVar3 + -1;
       } while (iVar3 != -1);
     }
@@ -4263,11 +4253,11 @@ SetGroupCollisionStateNamesByHandle(int grhandle,char *collidedstatename,char *u
 void __stdcall SetGroupEnabledByHandle(int grhandle,bool Enabled)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     *(bool *)(iVar2 + 0x30) = Enabled;
   }
@@ -4284,15 +4274,16 @@ void __stdcall SetGroupEnabledByHandle(int grhandle,bool Enabled)
 void __stdcall SetGroupFlagmanHandleByHandle(int grhandle,int gohandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
+  int iVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
-  uVar1 = GetDMScriptRoot();
-  uVar1 = ValidateGameObjectHandle(uVar1,gohandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar3 = ValidateGameObjectHandle(puVar1,gohandle);
   if (iVar2 != 0) {
-    FUN_007b1eec(iVar2,uVar1);
+    FUN_007b1eec(iVar2,iVar3);
   }
   return;
 }
@@ -4308,12 +4299,12 @@ void __stdcall SetGroupFlagmanHandleByHandle(int grhandle,int gohandle)
 void __stdcall SetGroupFloatValueByHandle(int grhandle,char *key,float value)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   undefined4 extraout_ECX;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     FUN_00864040(*(undefined4 *)(iVar2 + 0x18),key,extraout_ECX,value);
   }
@@ -4331,12 +4322,12 @@ void __stdcall SetGroupFloatValueByHandle(int grhandle,char *key,float value)
 void __stdcall SetGroupFloatValueIndByHandle(int grhandle,int index,float value)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   undefined4 extraout_ECX;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     FUN_0086429c(*(undefined4 *)(iVar2 + 0x18),index,extraout_ECX,value);
   }
@@ -4353,11 +4344,11 @@ void __stdcall SetGroupFloatValueIndByHandle(int grhandle,int index,float value)
 void __stdcall SetGroupHDefragBalanceMode(int grhandle,bool mode)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     if (mode) {
       *(byte *)(*(int *)(iVar2 + 0x14) + 0x3a) = *(byte *)(*(int *)(iVar2 + 0x14) + 0x3a) | 8;
@@ -4379,11 +4370,11 @@ void __stdcall SetGroupHDefragBalanceMode(int grhandle,bool mode)
 void __stdcall SetGroupHDefragHoleMode(int grhandle,bool mode)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     if (mode) {
       *(byte *)(*(int *)(iVar2 + 0x14) + 0x3a) = *(byte *)(*(int *)(iVar2 + 0x14) + 0x3a) | 4;
@@ -4406,11 +4397,11 @@ void __stdcall SetGroupHDefragHoleMode(int grhandle,bool mode)
 void __stdcall SetGroupIntValueByHandle(int grhandle,char *key,int value)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     FUN_008640f4(*(undefined4 *)(iVar2 + 0x18),key,value);
   }
@@ -4428,11 +4419,11 @@ void __stdcall SetGroupIntValueByHandle(int grhandle,char *key,int value)
 void __stdcall SetGroupIntValueIndByHandle(int grhandle,int index,int value)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     FUN_00864350(*(undefined4 *)(iVar2 + 0x18),index,value);
   }
@@ -4449,11 +4440,11 @@ void __stdcall SetGroupIntValueIndByHandle(int grhandle,int index,int value)
 void __stdcall SetGroupIntersectionKoefByHandle(int grhandle,float akoef)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     *(float *)(iVar2 + 0x168) = akoef;
   }
@@ -4471,11 +4462,11 @@ void __stdcall SetGroupIntersectionKoefByHandle(int grhandle,float akoef)
 void __stdcall SetGroupKeyNameIndByHandle(int grhandle,int index,char *name)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     FUN_008644a0(*(undefined4 *)(iVar2 + 0x18),index,name);
   }
@@ -4493,11 +4484,11 @@ void __stdcall SetGroupKeyNameIndByHandle(int grhandle,int index,char *name)
 void __stdcall SetGroupMakeCollectingPointsByHandle(int grhandle,bool makecollectingpoints)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     *(bool *)(iVar2 + 0xba) = makecollectingpoints;
   }
@@ -4514,13 +4505,13 @@ void __stdcall SetGroupMakeCollectingPointsByHandle(int grhandle,bool makecollec
 void __stdcall SetGroupNameByHandle(int grhandle,char *name)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
-    _System_LStrAsg(iVar2 + 0xc,name);
+    _System_LStrAsg((char **)(iVar2 + 0xc),name);
   }
   return;
 }
@@ -4535,11 +4526,11 @@ void __stdcall SetGroupNameByHandle(int grhandle,char *name)
 void __stdcall SetGroupNoRebuildCmdsByHandle(int grhandle,bool val)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     *(bool *)(iVar2 + 0x1ac) = val;
   }
@@ -4557,13 +4548,13 @@ void __stdcall SetGroupNoRebuildCmdsByHandle(int grhandle,bool val)
 void __stdcall SetGroupOnStateCollectingPointReachedByHandle(int grhandle,char *state)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
-    _System_LStrAsg(iVar2 + 0x158,state);
+    _System_LStrAsg((char **)(iVar2 + 0x158),state);
   }
   return;
 }
@@ -4578,11 +4569,11 @@ void __stdcall SetGroupOnStateCollectingPointReachedByHandle(int grhandle,char *
 void __stdcall SetGroupPriorityByHandle(int priority,int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     *(int *)(iVar2 + 0x1c) = priority;
   }
@@ -4599,11 +4590,11 @@ void __stdcall SetGroupPriorityByHandle(int priority,int grhandle)
 void __stdcall SetGroupSTArrowAngleByHandle(int grhandle,float angle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     FUN_007bfd1c();
   }
@@ -4620,18 +4611,18 @@ void __stdcall SetGroupSTArrowAngleByHandle(int grhandle,float angle)
 void __stdcall SetGroupSTOHandleByHandle(int grhandle,int stohandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
-    uVar1 = GetDMScriptRoot();
-    iVar3 = FUN_007060d8(uVar1,stohandle);
+    puVar1 = GetDMScriptRoot();
+    iVar3 = FUN_007060d8(puVar1,stohandle);
     if (iVar3 == 0) {
-      uVar1 = GetDMScriptRoot();
-      iVar3 = ValidateGameObjectHandle(uVar1,stohandle);
+      puVar1 = GetDMScriptRoot();
+      iVar3 = ValidateGameObjectHandle(puVar1,stohandle);
       if (iVar3 == 0) {
         FUN_007b1f54(iVar2,0);
       }
@@ -4657,11 +4648,11 @@ void __stdcall SetGroupSTOHandleByHandle(int grhandle,int stohandle)
 void __stdcall SetGroupSmoothPointsEndByHandle(int grhandle,bool smoothpointsend)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     *(bool *)(iVar2 + 0xbc) = smoothpointsend;
   }
@@ -4679,11 +4670,11 @@ void __stdcall SetGroupSmoothPointsEndByHandle(int grhandle,bool smoothpointsend
 void __stdcall SetGroupSmoothPointsStartByHandle(int grhandle,bool smoothpointsstart)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     *(bool *)(iVar2 + 0xbb) = smoothpointsstart;
   }
@@ -4701,14 +4692,14 @@ void __stdcall SetGroupSmoothPointsStartByHandle(int grhandle,bool smoothpointss
 void __stdcall SetGroupStateTargetPositionByHandle(int grhandle,float x,float y,float z)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   undefined4 extraout_ECX;
   undefined4 extraout_ECX_00;
   undefined4 extraout_ECX_01;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     FUN_00890d34(*(undefined4 *)(iVar2 + 0x38),0,extraout_ECX,x);
     FUN_00890d34(*(undefined4 *)(iVar2 + 0x38),1,extraout_ECX_00,y);
@@ -4727,23 +4718,24 @@ void __stdcall SetGroupStateTargetPositionByHandle(int grhandle,float x,float y,
 void __stdcall SetGroupStretchBrushMatName(int grhandle,char *matname)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
+  undefined4 uVar4;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
-    iVar3 = GetDMScriptRoot();
-    iVar3 = FUN_007101f0(*(undefined4 *)(iVar3 + 0x4c));
+    puVar1 = GetDMScriptRoot();
+    iVar3 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
     if (*(int *)(*(int *)(iVar3 + 0x138) + 0xac) == 0) {
       *(undefined4 *)(iVar2 + 0x160) = 0xffffffff;
     }
     else {
-      iVar3 = GetDMScriptRoot();
-      iVar3 = FUN_007101f0(*(undefined4 *)(iVar3 + 0x4c));
-      uVar1 = FUN_00870ae0(*(undefined4 *)(*(int *)(iVar3 + 0x138) + 0xac),matname);
-      *(undefined4 *)(iVar2 + 0x160) = uVar1;
+      puVar1 = GetDMScriptRoot();
+      iVar3 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+      uVar4 = FUN_00870ae0(*(undefined4 *)(*(int *)(iVar3 + 0x138) + 0xac),matname);
+      *(undefined4 *)(iVar2 + 0x160) = uVar4;
     }
   }
   return;
@@ -4759,11 +4751,11 @@ void __stdcall SetGroupStretchBrushMatName(int grhandle,char *matname)
 void __stdcall SetGroupStretchFactorByHandle(int grhandle,float stretchfactor)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     *(float *)(iVar2 + 0xc0) = stretchfactor;
   }
@@ -4780,13 +4772,13 @@ void __stdcall SetGroupStretchFactorByHandle(int grhandle,float stretchfactor)
 void __stdcall SetGroupStringTagByHandle(int grhandle,char *tag)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
-    _System_LStrAsg(iVar2 + 0xe0,tag);
+    _System_LStrAsg((char **)(iVar2 + 0xe0),tag);
   }
   return;
 }
@@ -4801,11 +4793,11 @@ void __stdcall SetGroupStringTagByHandle(int grhandle,char *tag)
 void __stdcall SetGroupTagByHandle(int grhandle,int tag)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     *(int *)(iVar2 + 0xd8) = tag;
   }
@@ -4822,11 +4814,11 @@ void __stdcall SetGroupTagByHandle(int grhandle,int tag)
 void __stdcall SetGroupTagControlByHandle(int grhandle,int tagcontrol)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     *(int *)(iVar2 + 0x3c) = tagcontrol;
   }
@@ -4843,10 +4835,9 @@ void __stdcall SetGroupTagControlByHandle(int grhandle,int tagcontrol)
 void __stdcall SetGroupTestPriorityOptionByHandle(int grhandle,char *tpo)
 
 {
-  undefined1 *puVar1;
-  undefined1 uVar2;
-  undefined4 uVar3;
-  int iVar4;
+  undefined1 uVar1;
+  undefined *puVar2;
+  int iVar3;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_14;
   undefined1 *puStack_10;
@@ -4858,17 +4849,16 @@ void __stdcall SetGroupTestPriorityOptionByHandle(int grhandle,char *tpo)
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
   puStack_c = &stack0xfffffffc;
-  uVar3 = GetDMScriptRoot();
-  iVar4 = FUN_007060d8(uVar3,grhandle);
-  if (iVar4 != 0) {
-    uVar2 = FUN_00895358(PTR_PTR_008fbde0,7,tpo,*(undefined1 *)(*(int *)(iVar4 + 0x10c) + 0x28));
-    *(undefined1 *)(*(int *)(iVar4 + 0x10c) + 0x28) = uVar2;
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_007060d8(puVar2,grhandle);
+  if (iVar3 != 0) {
+    uVar1 = FUN_00895358(PTR_PTR_008fbde0,7,tpo,*(undefined1 *)(*(int *)(iVar3 + 0x10c) + 0x28));
+    *(undefined1 *)(*(int *)(iVar3 + 0x10c) + 0x28) = uVar1;
   }
-  puVar1 = puStack_c;
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006626b4;
   puStack_10 = (undefined1 *)0x6626ac;
-  _System_LStrClr(&tpo,uStack_14,puVar1);
+  _System_LStrClr(&tpo);
   return;
 }
 
@@ -4883,40 +4873,39 @@ void __stdcall SetGroupTestPriorityOptionByHandle(int grhandle,char *tpo)
 void __stdcall SetGroupUncollidedStateNameByHandle(int grhandle,char *statename)
 
 {
-  undefined1 *puVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
+  int iVar2;
   int iVar3;
-  int iVar4;
+  undefined4 uVar4;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_1c;
   undefined1 *puStack_18;
   undefined1 *puStack_14;
-  undefined4 local_8;
+  char *local_8;
   
   puStack_14 = &stack0xfffffffc;
-  local_8 = 0;
+  local_8 = (char *)0x0;
   puStack_18 = &LAB_00662d93;
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;
   FUN_00405498(&local_8,statename);
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(uVar2,grhandle);
-  if (iVar3 != 0) {
-    iVar4 = FUN_007b1f4c(iVar3);
-    iVar4 = iVar4 + -1;
-    if (-1 < iVar4) {
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
+  if (iVar2 != 0) {
+    iVar3 = FUN_007b1f4c(iVar2);
+    iVar3 = iVar3 + -1;
+    if (-1 < iVar3) {
       do {
-        uVar2 = FUN_007b1d58(iVar3,iVar4);
-        FUN_007ce4cc(uVar2,local_8);
-        iVar4 = iVar4 + -1;
-      } while (iVar4 != -1);
+        uVar4 = FUN_007b1d58(iVar2,iVar3);
+        FUN_007ce4cc(uVar4,local_8);
+        iVar3 = iVar3 + -1;
+      } while (iVar3 != -1);
     }
   }
-  puVar1 = puStack_14;
   *in_FS_OFFSET = uStack_1c;
   puStack_14 = &LAB_00662d9a;
   puStack_18 = (undefined1 *)0x662d92;
-  _System_LStrClr(&local_8,uStack_1c,puVar1);
+  _System_LStrClr(&local_8);
   return;
 }
 
@@ -4930,11 +4919,11 @@ void __stdcall SetGroupUncollidedStateNameByHandle(int grhandle,char *statename)
 void __stdcall SetGroupUseArrowAngleByHandle(int grhandle,bool usearrowangle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     *(bool *)(iVar2 + 0xbd) = usearrowangle;
   }
@@ -4951,11 +4940,11 @@ void __stdcall SetGroupUseArrowAngleByHandle(int grhandle,bool usearrowangle)
 void __stdcall SetGroupVDefragBalanceMode(int grhandle,bool mode)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     if (mode) {
       *(byte *)(*(int *)(iVar2 + 0x14) + 0x3a) = *(byte *)(*(int *)(iVar2 + 0x14) + 0x3a) | 2;
@@ -4977,11 +4966,11 @@ void __stdcall SetGroupVDefragBalanceMode(int grhandle,bool mode)
 void __stdcall SetGroupVDefragHoleMode(int grhandle,bool mode)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     if (mode) {
       *(byte *)(*(int *)(iVar2 + 0x14) + 0x3a) = *(byte *)(*(int *)(iVar2 + 0x14) + 0x3a) | 1;
@@ -5004,11 +4993,11 @@ void __stdcall SetGroupVDefragHoleMode(int grhandle,bool mode)
 void __stdcall SetGroupValueByHandle(int grhandle,char *key,char *value)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     FUN_00863fd0(*(undefined4 *)(iVar2 + 0x18),key,value);
   }
@@ -5026,11 +5015,11 @@ void __stdcall SetGroupValueByHandle(int grhandle,char *key,char *value)
 void __stdcall SetGroupValueIndByHandle(int grhandle,int index,char *value)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     FUN_0086422c(*(undefined4 *)(iVar2 + 0x18),index,value);
   }
@@ -5047,11 +5036,11 @@ void __stdcall SetGroupValueIndByHandle(int grhandle,int index,char *value)
 void __stdcall SetGroupVarsCountByHandle(int grhandle,int count)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     FUN_008644b8(*(undefined4 *)(iVar2 + 0x18),count);
   }
@@ -5068,11 +5057,11 @@ void __stdcall SetGroupVarsCountByHandle(int grhandle,int count)
 void __stdcall SetGroupVisibleByHandle(int grhandle,bool visible)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     FUN_007bff48(iVar2,visible);
   }

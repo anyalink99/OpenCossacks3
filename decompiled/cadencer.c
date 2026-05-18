@@ -26,7 +26,7 @@
 void __stdcall CadencerProgress(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_1c;
   undefined1 *puStack_18;
@@ -36,10 +36,10 @@ void __stdcall CadencerProgress(void)
   puStack_18 = &LAB_006b3c01;
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) != 0) {
-    iVar1 = GetDMScriptRoot();
-    FUN_0050b090(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x70));
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
+    puVar1 = GetDMScriptRoot();
+    FUN_0050b090(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x70));
   }
   *in_FS_OFFSET = uStack_1c;
   return;
@@ -55,7 +55,7 @@ void __stdcall CadencerProgress(void)
 void __stdcall CadencerProgressDeltaTime(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_1c;
   undefined1 *puStack_18;
@@ -65,10 +65,10 @@ void __stdcall CadencerProgressDeltaTime(void)
   puStack_18 = &LAB_006b3b51;
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) != 0) {
-    iVar1 = GetDMScriptRoot();
-    FUN_0050ae4c(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x70));
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
+    puVar1 = GetDMScriptRoot();
+    FUN_0050ae4c(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x70));
   }
   *in_FS_OFFSET = uStack_1c;
   return;
@@ -84,7 +84,7 @@ void __stdcall CadencerProgressDeltaTime(void)
 void __stdcall CadencerReset(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_1c;
   undefined1 *puStack_18;
@@ -94,10 +94,10 @@ void __stdcall CadencerReset(void)
   puStack_18 = &LAB_006b3ba9;
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) != 0) {
-    iVar1 = GetDMScriptRoot();
-    FUN_0050b6f8(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x70));
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
+    puVar1 = GetDMScriptRoot();
+    FUN_0050b6f8(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x70));
   }
   *in_FS_OFFSET = uStack_1c;
   return;
@@ -113,12 +113,12 @@ void __stdcall CadencerReset(void)
 void __stdcall CadencerRestart(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) != 0) {
-    iVar1 = GetDMScriptRoot();
-    FUN_0050b72c(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x70));
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
+    puVar1 = GetDMScriptRoot();
+    FUN_0050b72c(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x70));
   }
   return;
 }
@@ -133,12 +133,12 @@ void __stdcall CadencerRestart(void)
 int __stdcall GetCadencerMode(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) != 0) {
-    iVar1 = GetDMScriptRoot();
-    return (uint)*(byte *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x70) + 0x48);
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
+    puVar1 = GetDMScriptRoot();
+    return (uint)*(byte *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x70) + 0x48);
   }
   return 1;
 }
@@ -153,12 +153,12 @@ int __stdcall GetCadencerMode(void)
 int __stdcall GetCadencerSleepLength(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) != 0) {
-    iVar1 = GetDMScriptRoot();
-    return *(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x70) + 0x44);
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
+    puVar1 = GetDMScriptRoot();
+    return *(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x70) + 0x44);
   }
   return -1;
 }
@@ -173,15 +173,14 @@ int __stdcall GetCadencerSleepLength(void)
 float __stdcall GetCadencerTimeMultiplier(void)
 
 {
-  float fVar1;
-  int iVar2;
+  undefined *puVar1;
   
-  fVar1 = (float)GetDMScriptRoot();
-  if (*(int *)((int)fVar1 + 0x4c) != 0) {
-    iVar2 = GetDMScriptRoot();
-    fVar1 = *(float *)(*(int *)(iVar2 + 0x4c) + 0x70);
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
+    puVar1 = GetDMScriptRoot();
+    puVar1 = *(undefined **)(*(int *)(puVar1 + 0x4c) + 0x70);
   }
-  return fVar1;
+  return (float)puVar1;
 }
 
 
@@ -194,12 +193,12 @@ float __stdcall GetCadencerTimeMultiplier(void)
 void __stdcall SetCadencerMode(int v)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) != 0) {
-    iVar1 = GetDMScriptRoot();
-    FUN_0050ae20(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x70),(undefined1)v);
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
+    puVar1 = GetDMScriptRoot();
+    FUN_0050ae20(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x70),(undefined1)v);
   }
   return;
 }
@@ -214,12 +213,12 @@ void __stdcall SetCadencerMode(int v)
 void __stdcall SetCadencerSleepLength(int v)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) != 0) {
-    iVar1 = GetDMScriptRoot();
-    *(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x70) + 0x44) = v;
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
+    puVar1 = GetDMScriptRoot();
+    *(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x70) + 0x44) = v;
   }
   return;
 }
@@ -234,16 +233,16 @@ void __stdcall SetCadencerSleepLength(int v)
 void __stdcall SetCadencerTimeMultiplier(float v)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 extraout_ECX;
   undefined4 extraout_EDX;
   double dVar2;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) != 0) {
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
     dVar2 = (double)v;
-    iVar1 = GetDMScriptRoot();
-    FUN_0050ad44(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x70),extraout_EDX,extraout_ECX,dVar2);
+    puVar1 = GetDMScriptRoot();
+    FUN_0050ad44(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x70),extraout_EDX,extraout_ECX,dVar2);
   }
   return;
 }

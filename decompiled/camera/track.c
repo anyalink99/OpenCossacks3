@@ -40,18 +40,19 @@
 int __stdcall AddCameraTrack(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
   GetDMScriptRoot();
-  iVar1 = GetCameraTrackManager();
-  if (iVar1 != 0) {
+  puVar1 = GetCameraTrackManager();
+  if (puVar1 != (undefined *)0x0) {
     GetDMScriptRoot();
     GetCameraTrackManager();
     FUN_00599930();
     GetDMScriptRoot();
     GetCameraTrackManager();
-    iVar1 = FUN_00599b04();
-    return iVar1 + -1;
+    iVar2 = FUN_00599b04();
+    return iVar2 + -1;
   }
   return -1;
 }
@@ -69,8 +70,8 @@ AddCameraTrackPoint(char *name,float targetx,float targety,float targetz,float e
                    float eyez)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
+  int iVar2;
   undefined4 extraout_ECX;
   undefined4 extraout_ECX_00;
   undefined4 extraout_ECX_01;
@@ -79,18 +80,18 @@ AddCameraTrackPoint(char *name,float targetx,float targety,float targetz,float e
   undefined4 extraout_ECX_04;
   
   GetDMScriptRoot();
-  iVar1 = GetCameraTrackManager();
-  if (iVar1 != 0) {
+  puVar1 = GetCameraTrackManager();
+  if (puVar1 != (undefined *)0x0) {
     GetDMScriptRoot();
-    uVar2 = GetCameraTrackManager();
-    FUN_005999b0(uVar2,name);
-    iVar1 = FUN_00599494();
-    FUN_00890d34(*(undefined4 *)(iVar1 + 0x14),0,extraout_ECX,eyex);
-    FUN_00890d34(*(undefined4 *)(iVar1 + 0x14),1,extraout_ECX_00,eyey);
-    FUN_00890d34(*(undefined4 *)(iVar1 + 0x14),2,extraout_ECX_01,eyez);
-    FUN_00890d34(*(undefined4 *)(iVar1 + 0x10),0,extraout_ECX_02,targetx);
-    FUN_00890d34(*(undefined4 *)(iVar1 + 0x10),1,extraout_ECX_03,targety);
-    FUN_00890d34(*(undefined4 *)(iVar1 + 0x10),2,extraout_ECX_04,targetz);
+    puVar1 = GetCameraTrackManager();
+    FUN_005999b0(puVar1,name);
+    iVar2 = FUN_00599494();
+    FUN_00890d34(*(undefined4 *)(iVar2 + 0x14),0,extraout_ECX,eyex);
+    FUN_00890d34(*(undefined4 *)(iVar2 + 0x14),1,extraout_ECX_00,eyey);
+    FUN_00890d34(*(undefined4 *)(iVar2 + 0x14),2,extraout_ECX_01,eyez);
+    FUN_00890d34(*(undefined4 *)(iVar2 + 0x10),0,extraout_ECX_02,targetx);
+    FUN_00890d34(*(undefined4 *)(iVar2 + 0x10),1,extraout_ECX_03,targety);
+    FUN_00890d34(*(undefined4 *)(iVar2 + 0x10),2,extraout_ECX_04,targetz);
   }
   return;
 }
@@ -105,15 +106,14 @@ AddCameraTrackPoint(char *name,float targetx,float targety,float targetz,float e
 void __stdcall CameraTrackClear(char *name)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
   
   GetDMScriptRoot();
-  iVar1 = GetCameraTrackManager();
-  if (iVar1 != 0) {
+  puVar1 = GetCameraTrackManager();
+  if (puVar1 != (undefined *)0x0) {
     GetDMScriptRoot();
-    uVar2 = GetCameraTrackManager();
-    FUN_005999b0(uVar2,name);
+    puVar1 = GetCameraTrackManager();
+    FUN_005999b0(puVar1,name);
     FUN_00599514();
   }
   return;
@@ -129,11 +129,11 @@ void __stdcall CameraTrackClear(char *name)
 void __stdcall CameraTrackListClear(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
   GetDMScriptRoot();
-  iVar1 = GetCameraTrackManager();
-  if (iVar1 != 0) {
+  puVar1 = GetCameraTrackManager();
+  if (puVar1 != (undefined *)0x0) {
     GetDMScriptRoot();
     GetCameraTrackManager();
     FUN_00599acc();
@@ -151,15 +151,14 @@ void __stdcall CameraTrackListClear(void)
 void __stdcall DeleteCameraTrack(int index)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
   
   GetDMScriptRoot();
-  iVar1 = GetCameraTrackManager();
-  if (iVar1 != 0) {
+  puVar1 = GetCameraTrackManager();
+  if (puVar1 != (undefined *)0x0) {
     GetDMScriptRoot();
-    uVar2 = GetCameraTrackManager();
-    FUN_00599954(uVar2,index);
+    puVar1 = GetCameraTrackManager();
+    FUN_00599954(puVar1,index);
   }
   return;
 }
@@ -174,15 +173,15 @@ void __stdcall DeleteCameraTrack(int index)
 void __stdcall DeleteCameraTrackPointByIndex(char *name,int index)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 uVar2;
   
   GetDMScriptRoot();
-  iVar1 = GetCameraTrackManager();
-  if (iVar1 != 0) {
+  puVar1 = GetCameraTrackManager();
+  if (puVar1 != (undefined *)0x0) {
     GetDMScriptRoot();
-    uVar2 = GetCameraTrackManager();
-    uVar2 = FUN_005999b0(uVar2,name);
+    puVar1 = GetCameraTrackManager();
+    uVar2 = FUN_005999b0(puVar1,name);
     FUN_005994e0(uVar2,index);
   }
   return;
@@ -198,24 +197,24 @@ void __stdcall DeleteCameraTrackPointByIndex(char *name,int index)
 int __stdcall GetCameraTrackIndexByName(char *name)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 uVar2;
-  undefined4 uVar3;
+  int iVar3;
   
   GetDMScriptRoot();
-  iVar1 = GetCameraTrackManager();
-  if (iVar1 == 0) {
-    iVar1 = -1;
+  puVar1 = GetCameraTrackManager();
+  if (puVar1 == (undefined *)0x0) {
+    iVar3 = -1;
   }
   else {
     GetDMScriptRoot();
-    uVar2 = GetCameraTrackManager();
-    uVar2 = FUN_005999b0(uVar2,name);
+    puVar1 = GetCameraTrackManager();
+    uVar2 = FUN_005999b0(puVar1,name);
     GetDMScriptRoot();
-    uVar3 = GetCameraTrackManager();
-    iVar1 = FUN_00599ac0(uVar3,uVar2);
+    puVar1 = GetCameraTrackManager();
+    iVar3 = FUN_00599ac0(puVar1,uVar2);
   }
-  return iVar1;
+  return iVar3;
 }
 
 
@@ -228,12 +227,12 @@ int __stdcall GetCameraTrackIndexByName(char *name)
 int __stdcall GetCameraTrackListCount(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   int unaff_EBX;
   
   GetDMScriptRoot();
-  iVar1 = GetCameraTrackManager();
-  if (iVar1 != 0) {
+  puVar1 = GetCameraTrackManager();
+  if (puVar1 != (undefined *)0x0) {
     GetDMScriptRoot();
     GetCameraTrackManager();
     unaff_EBX = FUN_00599b04();
@@ -251,14 +250,14 @@ int __stdcall GetCameraTrackListCount(void)
 bool __stdcall GetCameraTrackListEnable(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
   GetDMScriptRoot();
-  iVar1 = GetCameraTrackManager();
-  if (iVar1 != 0) {
+  puVar1 = GetCameraTrackManager();
+  if (puVar1 != (undefined *)0x0) {
     GetDMScriptRoot();
-    iVar1 = GetCameraTrackManager();
-    return (bool)*(undefined1 *)(iVar1 + 0x38);
+    puVar1 = GetCameraTrackManager();
+    return (bool)puVar1[0x38];
   }
   return false;
 }
@@ -273,20 +272,20 @@ bool __stdcall GetCameraTrackListEnable(void)
 char * __stdcall GetCameraTrackMovementMode(char *name)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 uVar2;
   char *pcVar3;
   undefined4 in_stack_00000008;
   
   GetDMScriptRoot();
-  iVar1 = GetCameraTrackManager();
-  if (iVar1 == 0) {
-    pcVar3 = (char *)_System_LStrClr(name);
+  puVar1 = GetCameraTrackManager();
+  if (puVar1 == (undefined *)0x0) {
+    pcVar3 = _System_LStrClr((char **)name);
   }
   else {
     GetDMScriptRoot();
-    uVar2 = GetCameraTrackManager();
-    FUN_005999b0(uVar2,in_stack_00000008);
+    puVar1 = GetCameraTrackManager();
+    FUN_005999b0(puVar1,in_stack_00000008);
     uVar2 = FUN_00597f88();
     pcVar3 = (char *)FUN_0084707c(uVar2,name);
   }
@@ -303,23 +302,22 @@ char * __stdcall GetCameraTrackMovementMode(char *name)
 char * __stdcall GetCameraTrackNameByIndex(int index)
 
 {
-  int iVar1;
-  undefined4 uVar2;
-  char *pcVar3;
+  undefined *puVar1;
+  int iVar2;
   undefined4 in_stack_00000008;
   
   GetDMScriptRoot();
-  iVar1 = GetCameraTrackManager();
-  if (iVar1 == 0) {
-    pcVar3 = (char *)_System_LStrClr(index);
+  puVar1 = GetCameraTrackManager();
+  if (puVar1 == (undefined *)0x0) {
+    index = (int)_System_LStrClr((char **)index);
   }
   else {
     GetDMScriptRoot();
-    uVar2 = GetCameraTrackManager();
-    iVar1 = FUN_00599988(uVar2,in_stack_00000008);
-    pcVar3 = (char *)_System_LStrAsg(index,*(undefined4 *)(iVar1 + 4));
+    puVar1 = GetCameraTrackManager();
+    iVar2 = FUN_00599988(puVar1,in_stack_00000008);
+    _System_LStrAsg((char **)index,*(char **)(iVar2 + 4));
   }
-  return pcVar3;
+  return (char *)index;
 }
 
 
@@ -332,21 +330,21 @@ char * __stdcall GetCameraTrackNameByIndex(int index)
 bool __stdcall GetCameraTrackSmooth(char *name)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
+  int iVar2;
   undefined1 unaff_BL;
   
   GetDMScriptRoot();
-  iVar1 = GetCameraTrackManager();
-  if (iVar1 == 0) {
+  puVar1 = GetCameraTrackManager();
+  if (puVar1 == (undefined *)0x0) {
     unaff_BL = 0;
   }
   else {
     GetDMScriptRoot();
-    uVar2 = GetCameraTrackManager();
-    iVar1 = FUN_005999b0(uVar2,name);
-    if (iVar1 != 0) {
-      unaff_BL = *(undefined1 *)(iVar1 + 0x20);
+    puVar1 = GetCameraTrackManager();
+    iVar2 = FUN_005999b0(puVar1,name);
+    if (iVar2 != 0) {
+      unaff_BL = *(undefined1 *)(iVar2 + 0x20);
     }
   }
   return (bool)unaff_BL;
@@ -362,21 +360,21 @@ bool __stdcall GetCameraTrackSmooth(char *name)
 float __stdcall GetCameraTrackSmoothLocalMoveTime(char *name)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
+  int iVar2;
   float fVar3;
   
   GetDMScriptRoot();
-  iVar1 = GetCameraTrackManager();
-  if (iVar1 == 0) {
+  puVar1 = GetCameraTrackManager();
+  if (puVar1 == (undefined *)0x0) {
     fVar3 = 0.0;
   }
   else {
     GetDMScriptRoot();
-    uVar2 = GetCameraTrackManager();
-    iVar1 = FUN_005999b0(uVar2,name);
+    puVar1 = GetCameraTrackManager();
+    iVar2 = FUN_005999b0(puVar1,name);
     fVar3 = 0.0;
-    if (iVar1 != 0) {
+    if (iVar2 != 0) {
       fVar3 = (float)FUN_00598804();
     }
   }
@@ -393,21 +391,21 @@ float __stdcall GetCameraTrackSmoothLocalMoveTime(char *name)
 float __stdcall GetCameraTrackSmoothMoveTime(char *name)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
+  int iVar2;
   float fVar3;
   
   GetDMScriptRoot();
-  iVar1 = GetCameraTrackManager();
-  if (iVar1 == 0) {
+  puVar1 = GetCameraTrackManager();
+  if (puVar1 == (undefined *)0x0) {
     fVar3 = 0.0;
   }
   else {
     GetDMScriptRoot();
-    uVar2 = GetCameraTrackManager();
-    iVar1 = FUN_005999b0(uVar2,name);
+    puVar1 = GetCameraTrackManager();
+    iVar2 = FUN_005999b0(puVar1,name);
     fVar3 = 0.0;
-    if (iVar1 != 0) {
+    if (iVar2 != 0) {
       fVar3 = (float)FUN_00598740();
     }
   }
@@ -425,16 +423,16 @@ float __stdcall GetCameraTrackSmoothMoveTime(char *name)
 void __stdcall SetCameraTrackAccelerationFactor(char *name,float accelerationfactor)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
+  int iVar2;
   
   GetDMScriptRoot();
-  iVar1 = GetCameraTrackManager();
-  if (iVar1 != 0) {
+  puVar1 = GetCameraTrackManager();
+  if (puVar1 != (undefined *)0x0) {
     GetDMScriptRoot();
-    uVar2 = GetCameraTrackManager();
-    iVar1 = FUN_005999b0(uVar2,name);
-    *(float *)(iVar1 + 0x3c) = accelerationfactor;
+    puVar1 = GetCameraTrackManager();
+    iVar2 = FUN_005999b0(puVar1,name);
+    *(float *)(iVar2 + 0x3c) = accelerationfactor;
   }
   return;
 }
@@ -449,15 +447,14 @@ void __stdcall SetCameraTrackAccelerationFactor(char *name,float accelerationfac
 void __stdcall SetCameraTrackListEnable(bool enable)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
   
   GetDMScriptRoot();
-  iVar1 = GetCameraTrackManager();
-  if (iVar1 != 0) {
+  puVar1 = GetCameraTrackManager();
+  if (puVar1 != (undefined *)0x0) {
     GetDMScriptRoot();
-    uVar2 = GetCameraTrackManager();
-    FUN_00599900(uVar2,enable);
+    puVar1 = GetCameraTrackManager();
+    FUN_00599900(puVar1,enable);
   }
   return;
 }
@@ -473,37 +470,36 @@ void __stdcall SetCameraTrackListEnable(bool enable)
 void __stdcall SetCameraTrackMovementMode(char *name,char *movementmode)
 
 {
-  undefined1 *puVar1;
+  undefined *puVar1;
   int iVar2;
   undefined4 uVar3;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_18;
   undefined1 *puStack_14;
   undefined1 *puStack_10;
-  undefined4 local_8;
+  char *local_8;
   
   puStack_10 = &stack0xfffffffc;
-  local_8 = 0;
+  local_8 = (char *)0x0;
   puStack_14 = &LAB_005ff118;
   uStack_18 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_18;
   GetDMScriptRoot();
-  iVar2 = GetCameraTrackManager();
-  if (iVar2 != 0) {
+  puVar1 = GetCameraTrackManager();
+  if (puVar1 != (undefined *)0x0) {
     FUN_00405498(&local_8,name);
     GetDMScriptRoot();
-    uVar3 = GetCameraTrackManager();
-    iVar2 = FUN_005999b0(uVar3,local_8);
+    puVar1 = GetCameraTrackManager();
+    iVar2 = FUN_005999b0(puVar1,local_8);
     if (iVar2 != 0) {
       uVar3 = FUN_0084709c(movementmode);
       FUN_00597f8c(iVar2,uVar3);
     }
   }
-  puVar1 = puStack_10;
   *in_FS_OFFSET = uStack_18;
   puStack_10 = &LAB_005ff11f;
   puStack_14 = (undefined1 *)0x5ff117;
-  _System_LStrClr(&local_8,uStack_18,puVar1);
+  _System_LStrClr(&local_8);
   return;
 }
 
@@ -517,17 +513,17 @@ void __stdcall SetCameraTrackMovementMode(char *name,char *movementmode)
 void __stdcall SetCameraTrackSmooth(char *name,bool smooth)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
+  int iVar2;
   
   GetDMScriptRoot();
-  iVar1 = GetCameraTrackManager();
-  if (iVar1 != 0) {
+  puVar1 = GetCameraTrackManager();
+  if (puVar1 != (undefined *)0x0) {
     GetDMScriptRoot();
-    uVar2 = GetCameraTrackManager();
-    iVar1 = FUN_005999b0(uVar2,name);
-    if (iVar1 != 0) {
-      FUN_00597fa4(iVar1,smooth);
+    puVar1 = GetCameraTrackManager();
+    iVar2 = FUN_005999b0(puVar1,name);
+    if (iVar2 != 0) {
+      FUN_00597fa4(iVar2,smooth);
     }
   }
   return;
@@ -544,17 +540,17 @@ void __stdcall SetCameraTrackSmooth(char *name,bool smooth)
 void __stdcall SetCameraTrackSmoothLocalMoveStep(char *name,float smoothlocalmovestep)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
+  int iVar2;
   
   GetDMScriptRoot();
-  iVar1 = GetCameraTrackManager();
-  if (iVar1 != 0) {
+  puVar1 = GetCameraTrackManager();
+  if (puVar1 != (undefined *)0x0) {
     GetDMScriptRoot();
-    uVar2 = GetCameraTrackManager();
-    iVar1 = FUN_005999b0(uVar2,name);
-    if (iVar1 != 0) {
-      *(float *)(iVar1 + 0x30) = smoothlocalmovestep;
+    puVar1 = GetCameraTrackManager();
+    iVar2 = FUN_005999b0(puVar1,name);
+    if (iVar2 != 0) {
+      *(float *)(iVar2 + 0x30) = smoothlocalmovestep;
     }
   }
   return;
@@ -571,16 +567,16 @@ void __stdcall SetCameraTrackSmoothLocalMoveStep(char *name,float smoothlocalmov
 void __stdcall SetCameraTrackSmoothLocalMoveStepInterval(char *name,int smoothlocalmovestepinterval)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
+  int iVar2;
   
   GetDMScriptRoot();
-  iVar1 = GetCameraTrackManager();
-  if (iVar1 != 0) {
+  puVar1 = GetCameraTrackManager();
+  if (puVar1 != (undefined *)0x0) {
     GetDMScriptRoot();
-    uVar2 = GetCameraTrackManager();
-    iVar1 = FUN_005999b0(uVar2,name);
-    *(int *)(iVar1 + 0x2c) = smoothlocalmovestepinterval;
+    puVar1 = GetCameraTrackManager();
+    iVar2 = FUN_005999b0(puVar1,name);
+    *(int *)(iVar2 + 0x2c) = smoothlocalmovestepinterval;
   }
   return;
 }
@@ -595,16 +591,16 @@ void __stdcall SetCameraTrackSmoothLocalMoveStepInterval(char *name,int smoothlo
 void __stdcall SetCameraTrackSmoothLocalMoveTime(char *name,float time)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
+  int iVar2;
   
   GetDMScriptRoot();
-  iVar1 = GetCameraTrackManager();
-  if (iVar1 != 0) {
+  puVar1 = GetCameraTrackManager();
+  if (puVar1 != (undefined *)0x0) {
     GetDMScriptRoot();
-    uVar2 = GetCameraTrackManager();
-    iVar1 = FUN_005999b0(uVar2,name);
-    if (iVar1 != 0) {
+    puVar1 = GetCameraTrackManager();
+    iVar2 = FUN_005999b0(puVar1,name);
+    if (iVar2 != 0) {
       FUN_0059879c();
     }
   }
@@ -621,16 +617,16 @@ void __stdcall SetCameraTrackSmoothLocalMoveTime(char *name,float time)
 void __stdcall SetCameraTrackSmoothMoveStep(char *name,float smoothmovestep)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
+  int iVar2;
   
   GetDMScriptRoot();
-  iVar1 = GetCameraTrackManager();
-  if (iVar1 != 0) {
+  puVar1 = GetCameraTrackManager();
+  if (puVar1 != (undefined *)0x0) {
     GetDMScriptRoot();
-    uVar2 = GetCameraTrackManager();
-    iVar1 = FUN_005999b0(uVar2,name);
-    *(float *)(iVar1 + 0x28) = smoothmovestep;
+    puVar1 = GetCameraTrackManager();
+    iVar2 = FUN_005999b0(puVar1,name);
+    *(float *)(iVar2 + 0x28) = smoothmovestep;
   }
   return;
 }
@@ -646,16 +642,16 @@ void __stdcall SetCameraTrackSmoothMoveStep(char *name,float smoothmovestep)
 void __stdcall SetCameraTrackSmoothMoveStepInterval(char *name,int smoothmovestepinterval)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
+  int iVar2;
   
   GetDMScriptRoot();
-  iVar1 = GetCameraTrackManager();
-  if (iVar1 != 0) {
+  puVar1 = GetCameraTrackManager();
+  if (puVar1 != (undefined *)0x0) {
     GetDMScriptRoot();
-    uVar2 = GetCameraTrackManager();
-    iVar1 = FUN_005999b0(uVar2,name);
-    *(int *)(iVar1 + 0x24) = smoothmovestepinterval;
+    puVar1 = GetCameraTrackManager();
+    iVar2 = FUN_005999b0(puVar1,name);
+    *(int *)(iVar2 + 0x24) = smoothmovestepinterval;
   }
   return;
 }
@@ -670,16 +666,16 @@ void __stdcall SetCameraTrackSmoothMoveStepInterval(char *name,int smoothmoveste
 void __stdcall SetCameraTrackSmoothMoveTime(char *name,float time)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
+  int iVar2;
   
   GetDMScriptRoot();
-  iVar1 = GetCameraTrackManager();
-  if (iVar1 != 0) {
+  puVar1 = GetCameraTrackManager();
+  if (puVar1 != (undefined *)0x0) {
     GetDMScriptRoot();
-    uVar2 = GetCameraTrackManager();
-    iVar1 = FUN_005999b0(uVar2,name);
-    if (iVar1 != 0) {
+    puVar1 = GetCameraTrackManager();
+    iVar2 = FUN_005999b0(puVar1,name);
+    if (iVar2 != 0) {
       FUN_005986d8();
     }
   }

@@ -174,22 +174,21 @@ FormatGetGUIElementTextPosData
           (int index,int pos,int *x,int y,char **style,float *r,float g,float b,float a)
 
 {
-  undefined1 *puVar1;
-  char cVar2;
+  bool bVar1;
+  undefined *puVar2;
   undefined4 uVar3;
-  int iVar4;
-  undefined4 uVar5;
+  undefined4 uVar4;
   undefined4 *in_FS_OFFSET;
-  int iVar6;
-  int iVar7;
-  int iVar8;
-  int iVar9;
-  int iVar10;
-  undefined4 uVar11;
+  undefined *puVar5;
+  undefined *puVar6;
+  undefined *puVar7;
+  undefined *puVar8;
+  undefined *puVar9;
+  undefined4 uVar10;
   undefined4 uStack_30;
   undefined1 *puStack_2c;
   undefined1 *puStack_28;
-  undefined4 local_1c;
+  char *local_1c;
   float local_18;
   undefined4 local_14;
   undefined4 local_10;
@@ -197,38 +196,37 @@ FormatGetGUIElementTextPosData
   undefined4 local_8;
   
   puStack_28 = &stack0xfffffffc;
-  local_1c = 0;
+  local_1c = (char *)0x0;
   puStack_2c = &LAB_0067d5dd;
   uStack_30 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_30;
-  uVar3 = GetDMScriptRoot();
-  iVar4 = GetCollectionItemByIndex(uVar3,index);
-  if (iVar4 != 0) {
-    cVar2 = _System_IsClass(iVar4,&PTR_FUN_00867480);
-    if ((cVar2 != '\0') && (*(int *)(iVar4 + 0x194) != 0)) {
-      uVar11 = 1;
-      iVar10 = iVar4 + 0x19c;
-      iVar9 = iVar4 + 0x1cc;
-      iVar8 = iVar4 + 0x1dc;
-      iVar7 = iVar4 + 0x1ec;
-      iVar6 = iVar4 + 0x1fc;
-      uVar3 = FUN_0086ac1c(iVar4);
-      uVar5 = FUN_0086ac38(iVar4);
-      FUN_0053b524(*(undefined4 *)(iVar4 + 0x1c0),pos,*(undefined4 *)(iVar4 + 0x194),&local_18,
-                   &local_8,y,x,uVar5,uVar3,iVar6,iVar7,iVar8,iVar9,iVar10,uVar11);
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
+  if (puVar2 != (undefined *)0x0) {
+    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00867480);
+    if ((bVar1) && (*(int *)(puVar2 + 0x194) != 0)) {
+      uVar10 = 1;
+      puVar9 = puVar2 + 0x19c;
+      puVar8 = puVar2 + 0x1cc;
+      puVar7 = puVar2 + 0x1dc;
+      puVar6 = puVar2 + 0x1ec;
+      puVar5 = puVar2 + 0x1fc;
+      uVar3 = FUN_0086ac1c(puVar2);
+      uVar4 = FUN_0086ac38(puVar2);
+      FUN_0053b524(*(undefined4 *)(puVar2 + 0x1c0),pos,*(undefined4 *)(puVar2 + 0x194),&local_18,
+                   &local_8,y,x,uVar4,uVar3,puVar5,puVar6,puVar7,puVar8,puVar9,uVar10);
       *r = local_18;
       *(undefined4 *)g = local_14;
       *(undefined4 *)b = local_10;
       *(undefined4 *)a = local_c;
-      FUN_0053d040(*(undefined4 *)(iVar4 + 0x194),local_8,&local_1c);
+      FUN_0053d040(*(undefined4 *)(puVar2 + 0x194),local_8,&local_1c);
       _System_LStrAsg(style,local_1c);
     }
   }
-  puVar1 = puStack_28;
   *in_FS_OFFSET = uStack_30;
   puStack_28 = &LAB_0067d5e4;
   puStack_2c = (undefined1 *)0x67d5dc;
-  _System_LStrClr(&local_1c,uStack_30,puVar1);
+  _System_LStrClr(&local_1c);
   return;
 }
 
@@ -247,22 +245,21 @@ FormatGetGUIElementTextRefData
           float *r,float g,float b,float a)
 
 {
-  undefined1 *puVar1;
-  char cVar2;
-  undefined1 uVar3;
+  bool bVar1;
+  undefined *puVar2;
+  undefined4 uVar3;
   undefined4 uVar4;
-  int iVar5;
-  undefined4 uVar6;
+  char *pcVar5;
   undefined4 *in_FS_OFFSET;
-  int iVar7;
-  int iVar8;
-  int iVar9;
-  int iVar10;
-  int iVar11;
+  undefined *puVar6;
+  undefined *puVar7;
+  undefined *puVar8;
+  undefined *puVar9;
+  undefined *puVar10;
   undefined4 uStack_34;
   undefined1 *puStack_30;
   undefined1 *puStack_2c;
-  undefined4 local_1c;
+  char *local_1c;
   float local_18;
   undefined4 local_14;
   undefined4 local_10;
@@ -270,36 +267,36 @@ FormatGetGUIElementTextRefData
   undefined4 local_8;
   
   puStack_2c = &stack0xfffffffc;
-  local_1c = 0;
+  local_1c = (char *)0x0;
   puStack_30 = &LAB_0067d72e;
   uStack_34 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_34;
-  uVar4 = GetDMScriptRoot();
-  iVar5 = GetCollectionItemByIndex(uVar4,index);
-  if (((iVar5 != 0) && (cVar2 = _System_IsClass(iVar5,&PTR_FUN_00867480), cVar2 != '\0')) &&
-     (*(int *)(iVar5 + 0x194) != 0)) {
-    iVar11 = iVar5 + 0x19c;
-    iVar10 = iVar5 + 0x1cc;
-    iVar9 = iVar5 + 0x1dc;
-    iVar8 = iVar5 + 0x1ec;
-    iVar7 = iVar5 + 0x1fc;
-    uVar4 = FUN_0086ac1c(iVar5);
-    uVar6 = FUN_0086ac38(iVar5);
-    FUN_0053b7d8(*(undefined4 *)(iVar5 + 0x1c0),refind,*(undefined4 *)(iVar5 + 0x194),&local_18,
-                 &local_8,y,x,refval,refarg,refpos,uVar6,uVar4,iVar7,iVar8,iVar9,iVar10,iVar11);
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
+  if (((puVar2 != (undefined *)0x0) &&
+      (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00867480), bVar1)) &&
+     (*(int *)(puVar2 + 0x194) != 0)) {
+    puVar10 = puVar2 + 0x19c;
+    puVar9 = puVar2 + 0x1cc;
+    puVar8 = puVar2 + 0x1dc;
+    puVar7 = puVar2 + 0x1ec;
+    puVar6 = puVar2 + 0x1fc;
+    uVar3 = FUN_0086ac1c(puVar2);
+    uVar4 = FUN_0086ac38(puVar2);
+    FUN_0053b7d8(*(undefined4 *)(puVar2 + 0x1c0),refind,*(undefined4 *)(puVar2 + 0x194),&local_18,
+                 &local_8,y,x,refval,refarg,refpos,uVar4,uVar3,puVar6,puVar7,puVar8,puVar9,puVar10);
     *r = local_18;
     *(undefined4 *)g = local_14;
     *(undefined4 *)b = local_10;
     *(undefined4 *)a = local_c;
-    FUN_0053d040(*(undefined4 *)(iVar5 + 0x194),local_8,&local_1c);
+    FUN_0053d040(*(undefined4 *)(puVar2 + 0x194),local_8,&local_1c);
     _System_LStrAsg(style,local_1c);
   }
-  puVar1 = puStack_2c;
   *in_FS_OFFSET = uStack_34;
   puStack_2c = &LAB_0067d735;
   puStack_30 = (undefined1 *)0x67d72d;
-  uVar3 = _System_LStrClr(&local_1c,uStack_34,puVar1);
-  return (bool)uVar3;
+  pcVar5 = _System_LStrClr(&local_1c);
+  return SUB41(pcVar5,0);
 }
 
 
@@ -317,22 +314,21 @@ FormatGetGUIElementTextTagData
           char **style,float *r,float g,float b,float a)
 
 {
-  undefined1 *puVar1;
-  char cVar2;
-  undefined1 uVar3;
+  bool bVar1;
+  undefined *puVar2;
+  undefined4 uVar3;
   undefined4 uVar4;
-  int iVar5;
-  undefined4 uVar6;
+  char *pcVar5;
   undefined4 *in_FS_OFFSET;
-  int iVar7;
-  int iVar8;
-  int iVar9;
-  int iVar10;
-  int iVar11;
+  undefined *puVar6;
+  undefined *puVar7;
+  undefined *puVar8;
+  undefined *puVar9;
+  undefined *puVar10;
   undefined4 uStack_34;
   undefined1 *puStack_30;
   undefined1 *puStack_2c;
-  undefined4 local_1c;
+  char *local_1c;
   float local_18;
   undefined4 local_14;
   undefined4 local_10;
@@ -340,36 +336,37 @@ FormatGetGUIElementTextTagData
   undefined4 local_8;
   
   puStack_2c = &stack0xfffffffc;
-  local_1c = 0;
+  local_1c = (char *)0x0;
   puStack_30 = &LAB_0067d87a;
   uStack_34 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_34;
-  uVar4 = GetDMScriptRoot();
-  iVar5 = GetCollectionItemByIndex(uVar4,index);
-  if (((iVar5 != 0) && (cVar2 = _System_IsClass(iVar5,&PTR_FUN_00867480), cVar2 != '\0')) &&
-     (*(int *)(iVar5 + 0x194) != 0)) {
-    iVar11 = iVar5 + 0x19c;
-    iVar10 = iVar5 + 0x1cc;
-    iVar9 = iVar5 + 0x1dc;
-    iVar8 = iVar5 + 0x1ec;
-    iVar7 = iVar5 + 0x1fc;
-    uVar4 = FUN_0086ac1c(iVar5);
-    uVar6 = FUN_0086ac38(iVar5);
-    FUN_0053ba0c(*(undefined4 *)(iVar5 + 0x1c0),tagind,*(undefined4 *)(iVar5 + 0x194),&local_18,
-                 &local_8,y,x,tagarg,taglen,tagpos,tag,uVar6,uVar4,iVar7,iVar8,iVar9,iVar10,iVar11);
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
+  if (((puVar2 != (undefined *)0x0) &&
+      (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00867480), bVar1)) &&
+     (*(int *)(puVar2 + 0x194) != 0)) {
+    puVar10 = puVar2 + 0x19c;
+    puVar9 = puVar2 + 0x1cc;
+    puVar8 = puVar2 + 0x1dc;
+    puVar7 = puVar2 + 0x1ec;
+    puVar6 = puVar2 + 0x1fc;
+    uVar3 = FUN_0086ac1c(puVar2);
+    uVar4 = FUN_0086ac38(puVar2);
+    FUN_0053ba0c(*(undefined4 *)(puVar2 + 0x1c0),tagind,*(undefined4 *)(puVar2 + 0x194),&local_18,
+                 &local_8,y,x,tagarg,taglen,tagpos,tag,uVar4,uVar3,puVar6,puVar7,puVar8,puVar9,
+                 puVar10);
     *r = local_18;
     *(undefined4 *)g = local_14;
     *(undefined4 *)b = local_10;
     *(undefined4 *)a = local_c;
-    FUN_0053d040(*(undefined4 *)(iVar5 + 0x194),local_8,&local_1c);
+    FUN_0053d040(*(undefined4 *)(puVar2 + 0x194),local_8,&local_1c);
     _System_LStrAsg(style,local_1c);
   }
-  puVar1 = puStack_2c;
   *in_FS_OFFSET = uStack_34;
   puStack_2c = &LAB_0067d881;
   puStack_30 = (undefined1 *)0x67d879;
-  uVar3 = _System_LStrClr(&local_1c,uStack_34,puVar1);
-  return (bool)uVar3;
+  pcVar5 = _System_LStrClr(&local_1c);
+  return SUB41(pcVar5,0);
 }
 
 
@@ -382,17 +379,16 @@ FormatGetGUIElementTextTagData
 void __stdcall GUIElementAddDelayTimeFree(int index,float time)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
-  int iVar3;
   undefined4 extraout_ECX;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = GetCollectionItemByIndex(uVar1,index);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = GetCollectionItemByIndex(puVar1,index);
   if (iVar2 != 0) {
-    iVar3 = GetDMScriptRoot();
-    uVar1 = GetGUIRoot(*(undefined4 *)(iVar3 + 0x4c));
-    FUN_00770c04(uVar1,iVar2,extraout_ECX,time);
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
+    FUN_00770c04(puVar1,iVar2,extraout_ECX,time);
   }
   return;
 }
@@ -407,11 +403,11 @@ void __stdcall GUIElementAddDelayTimeFree(int index,float time)
 void __stdcall GUIElementBringToFront(int index)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = GetCollectionItemByIndex(uVar1,index);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = GetCollectionItemByIndex(puVar1,index);
   if (iVar2 != 0) {
     FUN_00869cd4();
   }
@@ -428,16 +424,15 @@ void __stdcall GUIElementBringToFront(int index)
 void __stdcall GUIElementEmulatePress(int index)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
-  int iVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = GetCollectionItemByIndex(uVar1,index);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = GetCollectionItemByIndex(puVar1,index);
   if (iVar2 != 0) {
-    iVar3 = GetDMScriptRoot();
-    uVar1 = GetGUIRoot(*(undefined4 *)(iVar3 + 0x4c));
-    FUN_0076dacc(uVar1,iVar2);
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
+    FUN_0076dacc(puVar1,iVar2);
   }
   return;
 }
@@ -452,22 +447,22 @@ void __stdcall GUIElementEmulatePress(int index)
 void __stdcall GUIElementInternalMouseMove(int index)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int *piVar2;
-  int iVar3;
+  undefined4 uVar3;
   undefined4 uVar4;
   
-  uVar1 = GetDMScriptRoot();
-  piVar2 = (int *)GetCollectionItemByIndex(uVar1,index);
+  puVar1 = GetDMScriptRoot();
+  piVar2 = (int *)GetCollectionItemByIndex(puVar1,index);
   if (piVar2 != (int *)0x0) {
-    iVar3 = GetDMScriptRoot();
-    iVar3 = GetGUIRoot(*(undefined4 *)(iVar3 + 0x4c));
-    uVar1 = *(undefined4 *)(iVar3 + 0x368);
-    iVar3 = GetDMScriptRoot();
-    iVar3 = GetGUIRoot(*(undefined4 *)(iVar3 + 0x4c));
-    uVar4 = *(undefined4 *)(iVar3 + 0x36c);
-    iVar3 = GetDMScriptRoot();
-    (**(code **)(*piVar2 + 0x124))(piVar2,*(undefined4 *)(iVar3 + 0x4c),0,uVar4,uVar1);
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
+    uVar4 = *(undefined4 *)(puVar1 + 0x368);
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
+    uVar3 = *(undefined4 *)(puVar1 + 0x36c);
+    puVar1 = GetDMScriptRoot();
+    (**(code **)(*piVar2 + 0x124))(piVar2,*(undefined4 *)(puVar1 + 0x4c),0,uVar3,uVar4);
   }
   return;
 }
@@ -482,17 +477,16 @@ void __stdcall GUIElementInternalMouseMove(int index)
 bool __stdcall GUIElementIsDelayTimeFree(int index)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
-  int iVar3;
   undefined1 unaff_BL;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = GetCollectionItemByIndex(uVar1,index);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = GetCollectionItemByIndex(puVar1,index);
   if (iVar2 != 0) {
-    iVar3 = GetDMScriptRoot();
-    uVar1 = GetGUIRoot(*(undefined4 *)(iVar3 + 0x4c));
-    unaff_BL = FUN_00770cb4(uVar1,iVar2);
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
+    unaff_BL = FUN_00770cb4(puVar1,iVar2);
   }
   return (bool)unaff_BL;
 }
@@ -507,16 +501,15 @@ bool __stdcall GUIElementIsDelayTimeFree(int index)
 void __stdcall GUIElementRemoveDelayTimeFree(int index)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
-  int iVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = GetCollectionItemByIndex(uVar1,index);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = GetCollectionItemByIndex(puVar1,index);
   if (iVar2 != 0) {
-    iVar3 = GetDMScriptRoot();
-    uVar1 = GetGUIRoot(*(undefined4 *)(iVar3 + 0x4c));
-    FUN_00770d00(uVar1,iVar2);
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
+    FUN_00770d00(puVar1,iVar2);
   }
   return;
 }
@@ -531,11 +524,11 @@ void __stdcall GUIElementRemoveDelayTimeFree(int index)
 void __stdcall GUIElementSendToBack(int index)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = GetCollectionItemByIndex(uVar1,index);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = GetCollectionItemByIndex(puVar1,index);
   if (iVar2 != 0) {
     FUN_00869cf8();
   }
@@ -553,11 +546,11 @@ bool __stdcall GetGUIElementAbsScaled(int index)
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,index);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = GetCollectionItemByIndex(puVar2,index);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
@@ -578,12 +571,12 @@ bool __stdcall GetGUIElementAbsScaled(int index)
 void __stdcall GetGUIElementAlignPosition(int index,int *x,int *y)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = GetCollectionItemByIndex(uVar1,index);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = GetCollectionItemByIndex(puVar1,index);
   if (iVar2 != 0) {
     iVar3 = FUN_00868138(iVar2);
     *x = iVar3;
@@ -604,11 +597,11 @@ bool __stdcall GetGUIElementAllowScroll(int index)
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,index);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = GetCollectionItemByIndex(puVar2,index);
   if ((iVar3 == 0) || (iVar3 == 0)) {
     uVar1 = 1;
   }
@@ -631,21 +624,20 @@ GetGUIElementBackgroundTextureOffset
           (int aindex,float *left,float right,float top,float bottom,float tilex,float tiley)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,aindex);
-  if (iVar3 != 0) {
-    cVar1 = _System_IsClass(iVar3,&PTR_FUN_005f6e70);
-    if (cVar1 != '\0') {
-      *left = *(float *)(iVar3 + 0x1b4);
-      *(undefined4 *)right = *(undefined4 *)(iVar3 + 0x1b8);
-      *(undefined4 *)top = *(undefined4 *)(iVar3 + 0x1bc);
-      *(undefined4 *)bottom = *(undefined4 *)(iVar3 + 0x1c0);
-      *(undefined4 *)tilex = *(undefined4 *)(iVar3 + 0x1c4);
-      *(undefined4 *)tiley = *(undefined4 *)(iVar3 + 0x1c8);
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,aindex);
+  if (puVar2 != (undefined *)0x0) {
+    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f6e70);
+    if (bVar1) {
+      *left = *(float *)(puVar2 + 0x1b4);
+      *(undefined4 *)right = *(undefined4 *)(puVar2 + 0x1b8);
+      *(undefined4 *)top = *(undefined4 *)(puVar2 + 0x1bc);
+      *(undefined4 *)bottom = *(undefined4 *)(puVar2 + 0x1c0);
+      *(undefined4 *)tilex = *(undefined4 *)(puVar2 + 0x1c4);
+      *(undefined4 *)tiley = *(undefined4 *)(puVar2 + 0x1c8);
     }
   }
   return;
@@ -662,11 +654,11 @@ bool __stdcall GetGUIElementBlink(int index)
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,index);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = GetCollectionItemByIndex(puVar2,index);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
@@ -686,12 +678,12 @@ bool __stdcall GetGUIElementBlink(int index)
 int __stdcall GetGUIElementBlinkMode(int index)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   uint uVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = GetCollectionItemByIndex(uVar1,index);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = GetCollectionItemByIndex(puVar1,index);
   if (iVar2 == 0) {
     uVar3 = 0;
   }
@@ -713,15 +705,15 @@ int __stdcall GetGUIElementBlinkMode(int index)
 void __stdcall GetGUIElementBoundingBox(int index,int *x,int *y,int *width,int *height)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int local_14;
   int local_10;
   int local_c;
   int local_8;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = GetCollectionItemByIndex(uVar1,index);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = GetCollectionItemByIndex(puVar1,index);
   if (iVar2 == 0) {
     FUN_004236a8(0,0,0,&local_14,0);
   }
@@ -746,15 +738,15 @@ void __stdcall GetGUIElementBoundingBox(int index,int *x,int *y,int *width,int *
 void __stdcall GetGUIElementBoundingLogicBox(int index,int *x,int *y,int *width,int *height)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int local_14;
   int local_10;
   int local_c;
   int local_8;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = GetCollectionItemByIndex(uVar1,index);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = GetCollectionItemByIndex(puVar1,index);
   if (iVar2 == 0) {
     FUN_004236a8(0,0,0,&local_14,0);
   }
@@ -778,20 +770,21 @@ void __stdcall GetGUIElementBoundingLogicBox(int index,int *x,int *y,int *width,
 char * __stdcall GetGUIElementButtonStyle(int index)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
-  char *pcVar4;
+  bool bVar1;
+  undefined *puVar2;
+  undefined3 extraout_var;
+  char *pcVar3;
   undefined4 in_stack_00000008;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,in_stack_00000008);
-  if ((iVar3 != 0) && (cVar1 = _System_IsClass(iVar3,&PTR_FUN_0057d538), cVar1 != '\0')) {
-    pcVar4 = (char *)FUN_0057d968(*(undefined1 *)(iVar3 + 0x2a5),index);
-    return pcVar4;
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,in_stack_00000008);
+  if ((puVar2 != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_0057d538), bVar1)) {
+    pcVar3 = (char *)FUN_0057d968(CONCAT31(extraout_var,puVar2[0x2a5]),index);
+    return pcVar3;
   }
-  pcVar4 = (char *)_System_LStrAsg(index,*(undefined4 *)PTR_DAT_008fc930);
-  return pcVar4;
+  _System_LStrAsg((char **)index,*(char **)PTR_DAT_008fc930);
+  return (char *)index;
 }
 
 
@@ -804,14 +797,14 @@ char * __stdcall GetGUIElementButtonStyle(int index)
 bool __stdcall GetGUIElementChecked(int index)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,index);
-  if ((iVar3 != 0) && (cVar1 = _System_IsClass(iVar3,&PTR_FUN_0057d538), cVar1 != '\0')) {
-    return (bool)*(undefined1 *)(iVar3 + 0x2a6);
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
+  if ((puVar2 != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_0057d538), bVar1)) {
+    return (bool)puVar2[0x2a6];
   }
   return false;
 }
@@ -826,12 +819,12 @@ bool __stdcall GetGUIElementChecked(int index)
 int __stdcall GetGUIElementChildrenByIndex(int ahandle,int aindex)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   uint uVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = GetCollectionItemByIndex(uVar1,ahandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = GetCollectionItemByIndex(puVar1,ahandle);
   if (iVar2 == 0) {
 LAB_00674247:
     iVar2 = 0;
@@ -857,11 +850,11 @@ LAB_00674247:
 int __stdcall GetGUIElementChildrenCount(int ahandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = GetCollectionItemByIndex(uVar1,ahandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = GetCollectionItemByIndex(puVar1,ahandle);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -881,19 +874,18 @@ int __stdcall GetGUIElementChildrenCount(int ahandle)
 void __stdcall GetGUIElementColor(int index,float *r,float g,float b,float a)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,index);
-  if (iVar3 != 0) {
-    cVar1 = _System_IsClass(iVar3,&PTR_FUN_00867480);
-    if (cVar1 != '\0') {
-      *r = *(float *)(iVar3 + 0x19c);
-      *(undefined4 *)g = *(undefined4 *)(iVar3 + 0x1a0);
-      *(undefined4 *)b = *(undefined4 *)(iVar3 + 0x1a4);
-      *(undefined4 *)a = *(undefined4 *)(iVar3 + 0x1a8);
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
+  if (puVar2 != (undefined *)0x0) {
+    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00867480);
+    if (bVar1) {
+      *r = *(float *)(puVar2 + 0x19c);
+      *(undefined4 *)g = *(undefined4 *)(puVar2 + 0x1a0);
+      *(undefined4 *)b = *(undefined4 *)(puVar2 + 0x1a4);
+      *(undefined4 *)a = *(undefined4 *)(puVar2 + 0x1a8);
     }
   }
   return;
@@ -909,19 +901,18 @@ void __stdcall GetGUIElementColor(int index,float *r,float g,float b,float a)
 void __stdcall GetGUIElementColorAttention(int index,float *r,float g,float b,float a)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,index);
-  if (iVar3 != 0) {
-    cVar1 = _System_IsClass(iVar3,&PTR_FUN_00867480);
-    if (cVar1 != '\0') {
-      *r = *(float *)(iVar3 + 0x1cc);
-      *(undefined4 *)g = *(undefined4 *)(iVar3 + 0x1d0);
-      *(undefined4 *)b = *(undefined4 *)(iVar3 + 0x1d4);
-      *(undefined4 *)a = *(undefined4 *)(iVar3 + 0x1d8);
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
+  if (puVar2 != (undefined *)0x0) {
+    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00867480);
+    if (bVar1) {
+      *r = *(float *)(puVar2 + 0x1cc);
+      *(undefined4 *)g = *(undefined4 *)(puVar2 + 0x1d0);
+      *(undefined4 *)b = *(undefined4 *)(puVar2 + 0x1d4);
+      *(undefined4 *)a = *(undefined4 *)(puVar2 + 0x1d8);
     }
   }
   return;
@@ -937,19 +928,18 @@ void __stdcall GetGUIElementColorAttention(int index,float *r,float g,float b,fl
 void __stdcall GetGUIElementColorExtraInfo(int index,float *r,float g,float b,float a)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,index);
-  if (iVar3 != 0) {
-    cVar1 = _System_IsClass(iVar3,&PTR_FUN_00867480);
-    if (cVar1 != '\0') {
-      *r = *(float *)(iVar3 + 0x1ec);
-      *(undefined4 *)g = *(undefined4 *)(iVar3 + 0x1f0);
-      *(undefined4 *)b = *(undefined4 *)(iVar3 + 500);
-      *(undefined4 *)a = *(undefined4 *)(iVar3 + 0x1f8);
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
+  if (puVar2 != (undefined *)0x0) {
+    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00867480);
+    if (bVar1) {
+      *r = *(float *)(puVar2 + 0x1ec);
+      *(undefined4 *)g = *(undefined4 *)(puVar2 + 0x1f0);
+      *(undefined4 *)b = *(undefined4 *)(puVar2 + 500);
+      *(undefined4 *)a = *(undefined4 *)(puVar2 + 0x1f8);
     }
   }
   return;
@@ -965,19 +955,18 @@ void __stdcall GetGUIElementColorExtraInfo(int index,float *r,float g,float b,fl
 void __stdcall GetGUIElementColorInfo(int index,float *r,float g,float b,float a)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,index);
-  if (iVar3 != 0) {
-    cVar1 = _System_IsClass(iVar3,&PTR_FUN_00867480);
-    if (cVar1 != '\0') {
-      *r = *(float *)(iVar3 + 0x1dc);
-      *(undefined4 *)g = *(undefined4 *)(iVar3 + 0x1e0);
-      *(undefined4 *)b = *(undefined4 *)(iVar3 + 0x1e4);
-      *(undefined4 *)a = *(undefined4 *)(iVar3 + 0x1e8);
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
+  if (puVar2 != (undefined *)0x0) {
+    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00867480);
+    if (bVar1) {
+      *r = *(float *)(puVar2 + 0x1dc);
+      *(undefined4 *)g = *(undefined4 *)(puVar2 + 0x1e0);
+      *(undefined4 *)b = *(undefined4 *)(puVar2 + 0x1e4);
+      *(undefined4 *)a = *(undefined4 *)(puVar2 + 0x1e8);
     }
   }
   return;
@@ -993,19 +982,18 @@ void __stdcall GetGUIElementColorInfo(int index,float *r,float g,float b,float a
 void __stdcall GetGUIElementColorWarning(int index,float *r,float g,float b,float a)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,index);
-  if (iVar3 != 0) {
-    cVar1 = _System_IsClass(iVar3,&PTR_FUN_00867480);
-    if (cVar1 != '\0') {
-      *r = *(float *)(iVar3 + 0x1fc);
-      *(undefined4 *)g = *(undefined4 *)(iVar3 + 0x200);
-      *(undefined4 *)b = *(undefined4 *)(iVar3 + 0x204);
-      *(undefined4 *)a = *(undefined4 *)(iVar3 + 0x208);
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
+  if (puVar2 != (undefined *)0x0) {
+    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00867480);
+    if (bVar1) {
+      *r = *(float *)(puVar2 + 0x1fc);
+      *(undefined4 *)g = *(undefined4 *)(puVar2 + 0x200);
+      *(undefined4 *)b = *(undefined4 *)(puVar2 + 0x204);
+      *(undefined4 *)a = *(undefined4 *)(puVar2 + 0x208);
     }
   }
   return;
@@ -1021,11 +1009,11 @@ void __stdcall GetGUIElementColorWarning(int index,float *r,float g,float b,floa
 int __stdcall GetGUIElementCursorByIndex(int index)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = GetCollectionItemByIndex(uVar1,index);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = GetCollectionItemByIndex(puVar1,index);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -1045,29 +1033,27 @@ int __stdcall GetGUIElementCursorByIndex(int index)
 char * __stdcall GetGUIElementCursorByName(int index)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
-  int iVar3;
-  char *pcVar4;
   undefined4 in_stack_00000008;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = GetCollectionItemByIndex(uVar1,in_stack_00000008);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = GetCollectionItemByIndex(puVar1,in_stack_00000008);
   if (iVar2 == 0) {
-    pcVar4 = (char *)_System_LStrAsg(index,"crDefault");
+    _System_LStrAsg((char **)index,"crDefault");
   }
   else {
-    iVar3 = GetDMScriptRoot();
-    iVar2 = FUN_005a68c0(*(undefined4 *)(*(int *)(*(int *)(iVar3 + 0x4c) + 0x50) + 0xf0),
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_005a68c0(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0xf0),
                          *(undefined4 *)(iVar2 + 0xb0));
     if (iVar2 == 0) {
-      pcVar4 = (char *)_System_LStrAsg(index,"crDefault");
+      _System_LStrAsg((char **)index,"crDefault");
     }
     else {
-      pcVar4 = (char *)_System_LStrAsg(index,*(undefined4 *)(iVar2 + 0x10));
+      _System_LStrAsg((char **)index,*(char **)(iVar2 + 0x10));
     }
   }
-  return pcVar4;
+  return (char *)index;
 }
 
 
@@ -1080,14 +1066,14 @@ char * __stdcall GetGUIElementCursorByName(int index)
 bool __stdcall GetGUIElementEditMultiLineMode(int index)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,index);
-  if ((iVar3 != 0) && (cVar1 = _System_IsClass(iVar3,&PTR_FUN_005a6d00), cVar1 != '\0')) {
-    return (bool)*(undefined1 *)(iVar3 + 0x28c);
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
+  if ((puVar2 != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005a6d00), bVar1)) {
+    return (bool)puVar2[0x28c];
   }
   return false;
 }
@@ -1102,17 +1088,17 @@ bool __stdcall GetGUIElementEditMultiLineMode(int index)
 bool __stdcall GetGUIElementEnabled(int index)
 
 {
-  char cVar1;
-  int iVar2;
-  undefined4 uVar3;
+  bool bVar1;
+  undefined *puVar2;
   undefined1 unaff_BL;
   
-  iVar2 = GetDMScriptRoot();
-  if (*(int *)(iVar2 + 0x4c) != 0) {
-    uVar3 = GetDMScriptRoot();
-    iVar2 = GetCollectionItemByIndex(uVar3,index);
-    if ((iVar2 != 0) && (cVar1 = _System_IsClass(iVar2,&PTR_FUN_0057d538), cVar1 != '\0')) {
-      return (bool)*(undefined1 *)(iVar2 + 0x284);
+  puVar2 = GetDMScriptRoot();
+  if (*(int *)(puVar2 + 0x4c) != 0) {
+    puVar2 = GetDMScriptRoot();
+    puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
+    if ((puVar2 != (undefined *)0x0) &&
+       (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_0057d538), bVar1)) {
+      return (bool)puVar2[0x284];
     }
     unaff_BL = 0;
   }
@@ -1129,14 +1115,14 @@ bool __stdcall GetGUIElementEnabled(int index)
 bool __stdcall GetGUIElementFadeStarted(int index)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,index);
-  if ((iVar3 != 0) && (cVar1 = _System_IsClass(iVar3,&PTR_FUN_00867850), cVar1 != '\0')) {
-    return (bool)*(undefined1 *)(iVar3 + 0x248);
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
+  if ((puVar2 != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00867850), bVar1)) {
+    return (bool)puVar2[0x248];
   }
   return false;
 }
@@ -1152,11 +1138,11 @@ bool __stdcall GetGUIElementFocusedByHandle(int aindex)
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,aindex);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = GetCollectionItemByIndex(puVar2,aindex);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
@@ -1176,20 +1162,19 @@ bool __stdcall GetGUIElementFocusedByHandle(int aindex)
 char * __stdcall GetGUIElementFont(int index)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
-  char *pcVar4;
+  bool bVar1;
+  undefined *puVar2;
   undefined4 in_stack_00000008;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,in_stack_00000008);
-  if ((iVar3 != 0) && (cVar1 = _System_IsClass(iVar3,&PTR_FUN_00867480), cVar1 != '\0')) {
-    pcVar4 = (char *)_System_LStrAsg(index,*(undefined4 *)(iVar3 + 0x1bc));
-    return pcVar4;
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,in_stack_00000008);
+  if ((puVar2 != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00867480), bVar1)) {
+    _System_LStrAsg((char **)index,*(char **)(puVar2 + 0x1bc));
+    return (char *)index;
   }
-  pcVar4 = (char *)_System_LStrAsg(index,*(undefined4 *)PTR_DAT_008fc930);
-  return pcVar4;
+  _System_LStrAsg((char **)index,*(char **)PTR_DAT_008fc930);
+  return (char *)index;
 }
 
 
@@ -1202,25 +1187,27 @@ char * __stdcall GetGUIElementFont(int index)
 int __stdcall GetGUIElementFontHeight(char *fontname)
 
 {
-  int iVar1;
+  undefined *puVar1;
   int iVar2;
+  int iVar3;
   
-  iVar2 = 0;
-  iVar1 = GetDMScriptRoot();
-  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
-  iVar1 = FUN_005a4734(*(undefined4 *)(iVar1 + 0x26c),fontname);
-  if (iVar1 == 0) {
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_005a566c(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x50) + 0x100),fontname);
-    if (iVar1 != 0) {
-      FUN_005a4e78(iVar1);
-      iVar2 = FUN_004a6a5c();
+  iVar3 = 0;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
+  iVar2 = FUN_005a4734(*(undefined4 *)(puVar1 + 0x26c),fontname);
+  if (iVar2 == 0) {
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_005a566c(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x100),fontname)
+    ;
+    if (iVar2 != 0) {
+      FUN_005a4e78(iVar2);
+      iVar3 = FUN_004a6a5c();
     }
   }
   else {
-    iVar2 = *(int *)(*(int *)(iVar1 + 0xc) + 0x48);
+    iVar3 = *(int *)(*(int *)(iVar2 + 0xc) + 0x48);
   }
-  return iVar2;
+  return iVar3;
 }
 
 
@@ -1234,34 +1221,36 @@ int __stdcall GetGUIElementFontHeight(char *fontname)
 void __stdcall GetGUIElementFontTextFormatRect(char *fontname,char *text,int *width,int *height)
 
 {
-  int iVar1;
-  undefined4 uVar2;
-  undefined1 *puVar3;
+  undefined *puVar1;
+  int iVar2;
+  undefined4 uVar3;
+  undefined1 *puVar4;
   undefined1 local_c [4];
   undefined1 local_8 [4];
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
-  iVar1 = FUN_005a4734(*(undefined4 *)(iVar1 + 0x26c),fontname);
-  if (iVar1 == 0) {
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_005a566c(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x50) + 0x100),fontname);
-    if (iVar1 == 0) {
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
+  iVar2 = FUN_005a4734(*(undefined4 *)(puVar1 + 0x26c),fontname);
+  if (iVar2 == 0) {
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_005a566c(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x100),fontname)
+    ;
+    if (iVar2 == 0) {
       *width = 0;
       *height = 0;
     }
     else {
-      puVar3 = local_c;
-      uVar2 = FUN_005a4e78(iVar1);
-      FUN_0053f068(uVar2,text,local_8,puVar3);
-      iVar1 = FUN_004a6a5c();
-      *width = iVar1;
-      iVar1 = FUN_004a6a5c();
-      *height = iVar1;
+      puVar4 = local_c;
+      uVar3 = FUN_005a4e78(iVar2);
+      FUN_0053f068(uVar3,text,local_8,puVar4);
+      iVar2 = FUN_004a6a5c();
+      *width = iVar2;
+      iVar2 = FUN_004a6a5c();
+      *height = iVar2;
     }
   }
   else {
-    FUN_0053c558(*(undefined4 *)(iVar1 + 0xc),text,width,1,height);
+    FUN_0053c558(*(undefined4 *)(iVar2 + 0xc),text,width,1,height);
   }
   return;
 }
@@ -1277,34 +1266,36 @@ void __stdcall GetGUIElementFontTextFormatRect(char *fontname,char *text,int *wi
 void __stdcall GetGUIElementFontTextRect(char *fontname,char *text,int *width,int *height)
 
 {
-  int iVar1;
-  undefined4 uVar2;
-  undefined1 *puVar3;
+  undefined *puVar1;
+  int iVar2;
+  undefined4 uVar3;
+  undefined1 *puVar4;
   undefined1 local_c [4];
   undefined1 local_8 [4];
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
-  iVar1 = FUN_005a4734(*(undefined4 *)(iVar1 + 0x26c),fontname);
-  if (iVar1 == 0) {
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_005a566c(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x50) + 0x100),fontname);
-    if (iVar1 == 0) {
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
+  iVar2 = FUN_005a4734(*(undefined4 *)(puVar1 + 0x26c),fontname);
+  if (iVar2 == 0) {
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_005a566c(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x100),fontname)
+    ;
+    if (iVar2 == 0) {
       *width = 0;
       *height = 0;
     }
     else {
-      puVar3 = local_c;
-      uVar2 = FUN_005a4e78(iVar1);
-      FUN_0053f068(uVar2,text,local_8,puVar3);
-      iVar1 = FUN_004a6a5c();
-      *width = iVar1;
-      iVar1 = FUN_004a6a5c();
-      *height = iVar1;
+      puVar4 = local_c;
+      uVar3 = FUN_005a4e78(iVar2);
+      FUN_0053f068(uVar3,text,local_8,puVar4);
+      iVar2 = FUN_004a6a5c();
+      *width = iVar2;
+      iVar2 = FUN_004a6a5c();
+      *height = iVar2;
     }
   }
   else {
-    FUN_0053c558(*(undefined4 *)(iVar1 + 0xc),text,width,0,height);
+    FUN_0053c558(*(undefined4 *)(iVar2 + 0xc),text,width,0,height);
   }
   return;
 }
@@ -1320,7 +1311,7 @@ void __stdcall GetGUIElementFontTextRect(char *fontname,char *text,int *width,in
 void __stdcall GetGUIElementFontWideTextFormatRect(char *fontname,int arg,int *width,int *height)
 
 {
-  undefined1 *puVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
   int *in_FS_OFFSET;
@@ -1329,23 +1320,24 @@ void __stdcall GetGUIElementFontWideTextFormatRect(char *fontname,int arg,int *w
   int iStack_28;
   undefined1 *puStack_24;
   undefined1 *puStack_20;
-  undefined4 local_10;
+  char *local_10;
   int local_c;
   undefined1 local_8 [4];
   
   puStack_20 = &stack0xfffffffc;
-  local_10 = 0;
+  local_10 = (char *)0x0;
   puStack_24 = &LAB_0067ccb7;
   iStack_28 = *in_FS_OFFSET;
   *in_FS_OFFSET = (int)&iStack_28;
-  iVar2 = GetDMScriptRoot();
-  iVar2 = GetGUIRoot(*(undefined4 *)(iVar2 + 0x4c));
-  iVar2 = FUN_005a4734(*(undefined4 *)(iVar2 + 0x26c),fontname);
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
+  iVar2 = FUN_005a4734(*(undefined4 *)(puVar1 + 0x26c),fontname);
   iVar3 = FUN_004a6e54(arg,0,0xff);
   if (iVar2 == 0) {
-    iVar2 = GetDMScriptRoot();
+    puVar1 = GetDMScriptRoot();
     piStack_2c = (int *)0x67cc55;
-    iVar2 = FUN_005a566c(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x50) + 0x100),fontname);
+    iVar2 = FUN_005a566c(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x100),fontname)
+    ;
     if (iVar2 == 0) {
       *width = 0;
       *height = 0;
@@ -1366,11 +1358,10 @@ void __stdcall GetGUIElementFontWideTextFormatRect(char *fontname,int arg,int *w
     FUN_00405688(&local_10,*(undefined4 *)(PTR_DAT_008fc6d8 + iVar3 * 4));
     FUN_0053c558(*(undefined4 *)(iVar2 + 0xc),local_10,width,uVar4);
   }
-  puVar1 = puStack_24;
   *in_FS_OFFSET = (int)piStack_2c;
   puStack_24 = &LAB_0067ccbe;
   iStack_28 = 0x67ccb6;
-  _System_LStrClr(&local_10,piStack_2c,puVar1);
+  _System_LStrClr(&local_10);
   return;
 }
 
@@ -1385,7 +1376,7 @@ void __stdcall GetGUIElementFontWideTextFormatRect(char *fontname,int arg,int *w
 void __stdcall GetGUIElementFontWideTextRect(char *fontname,int arg,int *width,int *height)
 
 {
-  undefined1 *puVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
   int *in_FS_OFFSET;
@@ -1394,23 +1385,24 @@ void __stdcall GetGUIElementFontWideTextRect(char *fontname,int arg,int *width,i
   int iStack_28;
   undefined1 *puStack_24;
   undefined1 *puStack_20;
-  undefined4 local_10;
+  char *local_10;
   int local_c;
   undefined1 local_8 [4];
   
   puStack_20 = &stack0xfffffffc;
-  local_10 = 0;
+  local_10 = (char *)0x0;
   puStack_24 = &LAB_006777cf;
   iStack_28 = *in_FS_OFFSET;
   *in_FS_OFFSET = (int)&iStack_28;
-  iVar2 = GetDMScriptRoot();
-  iVar2 = GetGUIRoot(*(undefined4 *)(iVar2 + 0x4c));
-  iVar2 = FUN_005a4734(*(undefined4 *)(iVar2 + 0x26c),fontname);
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
+  iVar2 = FUN_005a4734(*(undefined4 *)(puVar1 + 0x26c),fontname);
   iVar3 = FUN_004a6e54(arg,0,0xff);
   if (iVar2 == 0) {
-    iVar2 = GetDMScriptRoot();
+    puVar1 = GetDMScriptRoot();
     piStack_2c = (int *)0x67776d;
-    iVar2 = FUN_005a566c(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x50) + 0x100),fontname);
+    iVar2 = FUN_005a566c(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x100),fontname)
+    ;
     if (iVar2 == 0) {
       *width = 0;
       *height = 0;
@@ -1431,11 +1423,10 @@ void __stdcall GetGUIElementFontWideTextRect(char *fontname,int arg,int *width,i
     FUN_00405688(&local_10,*(undefined4 *)(PTR_DAT_008fc6d8 + iVar3 * 4));
     FUN_0053c558(*(undefined4 *)(iVar2 + 0xc),local_10,width,uVar4);
   }
-  puVar1 = puStack_24;
   *in_FS_OFFSET = (int)piStack_2c;
   puStack_24 = &LAB_006777d6;
   iStack_28 = 0x6777ce;
-  _System_LStrClr(&local_10,piStack_2c,puVar1);
+  _System_LStrClr(&local_10);
   return;
 }
 
@@ -1449,20 +1440,19 @@ void __stdcall GetGUIElementFontWideTextRect(char *fontname,int arg,int *width,i
 char * __stdcall GetGUIElementHAlign(int index)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
-  char *pcVar3;
   undefined4 in_stack_00000008;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = GetCollectionItemByIndex(uVar1,in_stack_00000008);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = GetCollectionItemByIndex(puVar1,in_stack_00000008);
   if (iVar2 == 0) {
-    pcVar3 = (char *)_System_LStrAsg(index,*(undefined4 *)PTR_DAT_008fc930);
+    _System_LStrAsg((char **)index,*(char **)PTR_DAT_008fc930);
   }
   else {
-    pcVar3 = (char *)FUN_00846f04(*(undefined1 *)(iVar2 + 0xb5),index);
+    index = FUN_00846f04(*(undefined1 *)(iVar2 + 0xb5),index);
   }
-  return pcVar3;
+  return (char *)index;
 }
 
 
@@ -1475,14 +1465,15 @@ char * __stdcall GetGUIElementHAlign(int index)
 int __stdcall GetGUIElementHScroll(int index)
 
 {
-  char cVar1;
-  undefined4 uVar2;
+  bool bVar1;
+  undefined *puVar2;
   int iVar3;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,index);
-  if ((iVar3 != 0) && (cVar1 = _System_IsClass(iVar3,&PTR_FUN_005a8e74), cVar1 != '\0')) {
-    iVar3 = FUN_005a9d1c(iVar3);
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
+  if ((puVar2 != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005a8e74), bVar1)) {
+    iVar3 = FUN_005a9d1c(puVar2);
     return iVar3;
   }
   return 0;
@@ -1498,11 +1489,11 @@ int __stdcall GetGUIElementHScroll(int index)
 int __stdcall GetGUIElementHeight(int index)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = GetCollectionItemByIndex(uVar1,index);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = GetCollectionItemByIndex(puVar1,index);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -1522,7 +1513,7 @@ int __stdcall GetGUIElementHeight(int index)
 char * __stdcall GetGUIElementHint(int index)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   undefined4 *in_FS_OFFSET;
   undefined4 in_stack_00000008;
@@ -1534,13 +1525,13 @@ char * __stdcall GetGUIElementHint(int index)
   puStack_18 = &LAB_00676bae;
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;
-  uVar1 = GetDMScriptRoot();
-  iVar2 = GetCollectionItemByIndex(uVar1,in_stack_00000008);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = GetCollectionItemByIndex(puVar1,in_stack_00000008);
   if (iVar2 == 0) {
-    _System_LStrAsg(index,*(undefined4 *)PTR_DAT_008fc930);
+    _System_LStrAsg((char **)index,*(char **)PTR_DAT_008fc930);
   }
   else {
-    _System_LStrAsg(index,*(undefined4 *)(iVar2 + 0x17c));
+    _System_LStrAsg((char **)index,*(char **)(iVar2 + 0x17c));
   }
   *in_FS_OFFSET = uStack_1c;
   return (char *)0x0;
@@ -1556,14 +1547,14 @@ char * __stdcall GetGUIElementHint(int index)
 bool __stdcall GetGUIElementHoverEnabled(int index)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,index);
-  if ((iVar3 != 0) && (cVar1 = _System_IsClass(iVar3,&PTR_FUN_0057d538), cVar1 != '\0')) {
-    return (bool)*(undefined1 *)(iVar3 + 0x2a4);
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
+  if ((puVar2 != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_0057d538), bVar1)) {
+    return (bool)puVar2[0x2a4];
   }
   return false;
 }
@@ -1579,11 +1570,11 @@ bool __stdcall GetGUIElementHoverEnabled(int index)
 int __stdcall GetGUIElementIndexByNameParent(char *elementname,int parent)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = GetCollectionItemByIndex(uVar1,parent);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = GetCollectionItemByIndex(puVar1,parent);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -1604,11 +1595,11 @@ bool __stdcall GetGUIElementInstanced(int index)
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,index);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = GetCollectionItemByIndex(puVar2,index);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
@@ -1628,11 +1619,11 @@ bool __stdcall GetGUIElementInstanced(int index)
 int __stdcall GetGUIElementLogicHeight(int index)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = GetCollectionItemByIndex(uVar1,index);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = GetCollectionItemByIndex(puVar1,index);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -1652,11 +1643,11 @@ int __stdcall GetGUIElementLogicHeight(int index)
 int __stdcall GetGUIElementLogicWidth(int index)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = GetCollectionItemByIndex(uVar1,index);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = GetCollectionItemByIndex(puVar1,index);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -1676,20 +1667,20 @@ int __stdcall GetGUIElementLogicWidth(int index)
 char * __stdcall GetGUIElementMaterial(int index)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
-  char *pcVar4;
+  bool bVar1;
+  undefined *puVar2;
+  char *pcVar3;
   undefined4 in_stack_00000008;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,in_stack_00000008);
-  if ((iVar3 != 0) && (cVar1 = _System_IsClass(iVar3,&PTR_FUN_00867850), cVar1 != '\0')) {
-    pcVar4 = (char *)FUN_0086c89c(iVar3,index);
-    return pcVar4;
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,in_stack_00000008);
+  if ((puVar2 != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00867850), bVar1)) {
+    pcVar3 = (char *)FUN_0086c89c(puVar2,index);
+    return pcVar3;
   }
-  pcVar4 = (char *)_System_LStrAsg(index,*(undefined4 *)PTR_DAT_008fc930);
-  return pcVar4;
+  _System_LStrAsg((char **)index,*(char **)PTR_DAT_008fc930);
+  return (char *)index;
 }
 
 
@@ -1702,20 +1693,19 @@ char * __stdcall GetGUIElementMaterial(int index)
 char * __stdcall GetGUIElementNameByIndex(int index)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
-  char *pcVar3;
   undefined4 in_stack_00000008;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = GetCollectionItemByIndex(uVar1,in_stack_00000008);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = GetCollectionItemByIndex(puVar1,in_stack_00000008);
   if (iVar2 == 0) {
-    pcVar3 = (char *)_System_LStrAsg(index,*(undefined4 *)PTR_DAT_008fc930);
+    _System_LStrAsg((char **)index,*(char **)PTR_DAT_008fc930);
   }
   else {
-    pcVar3 = (char *)_System_LStrAsg(index,*(undefined4 *)(iVar2 + 0x174));
+    _System_LStrAsg((char **)index,*(char **)(iVar2 + 0x174));
   }
-  return pcVar3;
+  return (char *)index;
 }
 
 
@@ -1728,11 +1718,11 @@ char * __stdcall GetGUIElementNameByIndex(int index)
 int __stdcall GetGUIElementParentByIndex(int aindex)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = GetCollectionItemByIndex(uVar1,aindex);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = GetCollectionItemByIndex(puVar1,aindex);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -1752,11 +1742,11 @@ int __stdcall GetGUIElementParentByIndex(int aindex)
 int __stdcall GetGUIElementPositionX(int index)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = GetCollectionItemByIndex(uVar1,index);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = GetCollectionItemByIndex(puVar1,index);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -1776,11 +1766,11 @@ int __stdcall GetGUIElementPositionX(int index)
 int __stdcall GetGUIElementPositionY(int index)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = GetCollectionItemByIndex(uVar1,index);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = GetCollectionItemByIndex(puVar1,index);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -1800,18 +1790,17 @@ int __stdcall GetGUIElementPositionY(int index)
 char * __stdcall GetGUIElementPressState(int index)
 
 {
-  undefined4 uVar1;
-  int iVar2;
-  undefined4 uVar3;
-  char *pcVar4;
+  undefined *puVar1;
+  undefined4 uVar2;
+  char *pcVar3;
   undefined4 in_stack_00000008;
   
-  uVar1 = GetDMScriptRoot();
-  uVar1 = GetCollectionItemByIndex(uVar1,in_stack_00000008);
-  iVar2 = GetDMScriptRoot();
-  uVar3 = GetGUIRoot(*(undefined4 *)(iVar2 + 0x4c));
-  pcVar4 = (char *)FUN_007708e8(uVar3,uVar1,index);
-  return pcVar4;
+  puVar1 = GetDMScriptRoot();
+  uVar2 = GetCollectionItemByIndex(puVar1,in_stack_00000008);
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
+  pcVar3 = (char *)FUN_007708e8(puVar1,uVar2,index);
+  return pcVar3;
 }
 
 
@@ -1824,11 +1813,11 @@ char * __stdcall GetGUIElementPressState(int index)
 void __stdcall GetGUIElementScale(int index,float *x,float *y)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = GetCollectionItemByIndex(uVar1,index);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = GetCollectionItemByIndex(puVar1,index);
   if (iVar2 == 0) {
     *x = 1.0;
     *y = 1.0;
@@ -1850,12 +1839,12 @@ void __stdcall GetGUIElementScale(int index,float *x,float *y)
 float __stdcall GetGUIElementScaleX(int index)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   float fVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = GetCollectionItemByIndex(uVar1,index);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = GetCollectionItemByIndex(puVar1,index);
   if (iVar2 == 0) {
     fVar3 = 0.0;
   }
@@ -1875,12 +1864,12 @@ float __stdcall GetGUIElementScaleX(int index)
 float __stdcall GetGUIElementScaleY(int index)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   float fVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = GetCollectionItemByIndex(uVar1,index);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = GetCollectionItemByIndex(puVar1,index);
   if (iVar2 == 0) {
     fVar3 = 0.0;
   }
@@ -1901,24 +1890,26 @@ float __stdcall GetGUIElementScaleY(int index)
 int __stdcall GetGUIElementScrollButtonIndex(int wndindex,int buttonid)
 
 {
-  char cVar1;
-  undefined4 uVar2;
+  bool bVar1;
+  undefined *puVar2;
   int iVar3;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,wndindex);
-  if ((iVar3 == 0) || (cVar1 = _System_IsClass(iVar3,&PTR_FUN_005a8e74), cVar1 == '\0')) {
-    if ((iVar3 == 0) || (cVar1 = _System_IsClass(iVar3,&PTR_FUN_005a7d0c), cVar1 == '\0')) {
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,wndindex);
+  if ((puVar2 == (undefined *)0x0) ||
+     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005a8e74), !bVar1)) {
+    if ((puVar2 == (undefined *)0x0) ||
+       (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005a7d0c), !bVar1)) {
       iVar3 = 0;
     }
     else if (buttonid == 0) {
-      iVar3 = *(int *)(iVar3 + 0x270);
+      iVar3 = *(int *)(puVar2 + 0x270);
     }
     else if (buttonid == 1) {
-      iVar3 = *(int *)(iVar3 + 0x268);
+      iVar3 = *(int *)(puVar2 + 0x268);
     }
     else if (buttonid == 2) {
-      iVar3 = *(int *)(iVar3 + 0x26c);
+      iVar3 = *(int *)(puVar2 + 0x26c);
     }
     else {
       iVar3 = 0;
@@ -1927,27 +1918,27 @@ int __stdcall GetGUIElementScrollButtonIndex(int wndindex,int buttonid)
   else {
     switch(buttonid) {
     case 0:
-      iVar3 = FUN_005a9d1c(iVar3);
+      iVar3 = FUN_005a9d1c(puVar2);
       iVar3 = *(int *)(iVar3 + 0x270);
       break;
     case 1:
-      iVar3 = FUN_005a9d1c(iVar3);
+      iVar3 = FUN_005a9d1c(puVar2);
       iVar3 = *(int *)(iVar3 + 0x268);
       break;
     case 2:
-      iVar3 = FUN_005a9d1c(iVar3);
+      iVar3 = FUN_005a9d1c(puVar2);
       iVar3 = *(int *)(iVar3 + 0x26c);
       break;
     case 3:
-      iVar3 = func_0x005a9d8c(iVar3);
+      iVar3 = func_0x005a9d8c(puVar2);
       iVar3 = *(int *)(iVar3 + 0x270);
       break;
     case 4:
-      iVar3 = func_0x005a9d8c(iVar3);
+      iVar3 = func_0x005a9d8c(puVar2);
       iVar3 = *(int *)(iVar3 + 0x268);
       break;
     case 5:
-      iVar3 = func_0x005a9d8c(iVar3);
+      iVar3 = func_0x005a9d8c(puVar2);
       iVar3 = *(int *)(iVar3 + 0x26c);
       break;
     default:
@@ -1967,20 +1958,19 @@ int __stdcall GetGUIElementScrollButtonIndex(int wndindex,int buttonid)
 char * __stdcall GetGUIElementStateHoverMaterial(int index)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
-  char *pcVar4;
+  bool bVar1;
+  undefined *puVar2;
   undefined4 in_stack_00000008;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,in_stack_00000008);
-  if ((iVar3 != 0) && (cVar1 = _System_IsClass(iVar3,&PTR_FUN_005a6d00), cVar1 != '\0')) {
-    pcVar4 = (char *)_System_LStrAsg(index,*(undefined4 *)(iVar3 + 0x26c));
-    return pcVar4;
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,in_stack_00000008);
+  if ((puVar2 != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005a6d00), bVar1)) {
+    _System_LStrAsg((char **)index,*(char **)(puVar2 + 0x26c));
+    return (char *)index;
   }
-  pcVar4 = (char *)_System_LStrAsg(index,*(undefined4 *)PTR_DAT_008fc930);
-  return pcVar4;
+  _System_LStrAsg((char **)index,*(char **)PTR_DAT_008fc930);
+  return (char *)index;
 }
 
 
@@ -1993,20 +1983,19 @@ char * __stdcall GetGUIElementStateHoverMaterial(int index)
 char * __stdcall GetGUIElementStateNormalMaterial(int index)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
-  char *pcVar4;
+  bool bVar1;
+  undefined *puVar2;
   undefined4 in_stack_00000008;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,in_stack_00000008);
-  if ((iVar3 != 0) && (cVar1 = _System_IsClass(iVar3,&PTR_FUN_005a6d00), cVar1 != '\0')) {
-    pcVar4 = (char *)_System_LStrAsg(index,*(undefined4 *)(iVar3 + 0x268));
-    return pcVar4;
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,in_stack_00000008);
+  if ((puVar2 != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005a6d00), bVar1)) {
+    _System_LStrAsg((char **)index,*(char **)(puVar2 + 0x268));
+    return (char *)index;
   }
-  pcVar4 = (char *)_System_LStrAsg(index,*(undefined4 *)PTR_DAT_008fc930);
-  return pcVar4;
+  _System_LStrAsg((char **)index,*(char **)PTR_DAT_008fc930);
+  return (char *)index;
 }
 
 
@@ -2019,20 +2008,19 @@ char * __stdcall GetGUIElementStateNormalMaterial(int index)
 char * __stdcall GetGUIElementStringTag(int index)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
-  char *pcVar3;
   undefined4 in_stack_00000008;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = GetCollectionItemByIndex(uVar1,in_stack_00000008);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = GetCollectionItemByIndex(puVar1,in_stack_00000008);
   if (iVar2 == 0) {
-    pcVar3 = (char *)_System_LStrAsg(index,*(undefined4 *)PTR_DAT_008fc930);
+    _System_LStrAsg((char **)index,*(char **)PTR_DAT_008fc930);
   }
   else {
-    pcVar3 = (char *)_System_LStrAsg(index,*(undefined4 *)(iVar2 + 0xfc));
+    _System_LStrAsg((char **)index,*(char **)(iVar2 + 0xfc));
   }
-  return pcVar3;
+  return (char *)index;
 }
 
 
@@ -2045,11 +2033,11 @@ char * __stdcall GetGUIElementStringTag(int index)
 int __stdcall GetGUIElementTag(int index)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = GetCollectionItemByIndex(uVar1,index);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = GetCollectionItemByIndex(puVar1,index);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -2069,25 +2057,24 @@ int __stdcall GetGUIElementTag(int index)
 char * __stdcall GetGUIElementText(int index)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
-  char *pcVar3;
   undefined4 in_stack_00000008;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = GetCollectionItemByIndex(uVar1,in_stack_00000008);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = GetCollectionItemByIndex(puVar1,in_stack_00000008);
   if ((iVar2 == 0) || (iVar2 == 0)) {
-    pcVar3 = (char *)_System_LStrAsg(index,*(undefined4 *)PTR_DAT_008fc930);
+    _System_LStrAsg((char **)index,*(char **)PTR_DAT_008fc930);
   }
   else {
-    pcVar3 = (char *)_System_LStrAsg(index,*(undefined4 *)(iVar2 + 0x1c0));
+    _System_LStrAsg((char **)index,*(char **)(iVar2 + 0x1c0));
   }
-  return pcVar3;
+  return (char *)index;
 }
 
 
 // --- GetGUIElementTextAlign  @0067478c  body=210  c=0/7 ---
-//   callees: FUN_00405424, FUN_00846ecc, FUN_00846f04, GetCollectionItemByIndex, GetDMScriptRoot, _System_IsClass, _System_LStrAsg
+//   callees: FUN_00846ecc, FUN_00846f04, GetCollectionItemByIndex, GetDMScriptRoot, _System_IsClass, _System_LStrArrayClr, _System_LStrAsg
 
 
 /* DWS-native: procedure GetGUIElementTextAlign(index: Integer; var halign: String; var valign:
@@ -2097,47 +2084,45 @@ void __stdcall
 GetGUIElementTextAlign(int index,char **halign,char **valign,int *xoffset,int *yoffset)
 
 {
-  undefined1 *puVar1;
-  char cVar2;
-  undefined4 uVar3;
-  int iVar4;
+  bool bVar1;
+  undefined *puVar2;
+  undefined3 extraout_var;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_24;
   undefined1 *puStack_20;
   undefined1 *puStack_1c;
-  undefined4 local_c;
-  undefined4 local_8;
+  char *local_c;
+  char *local_8;
   
   puStack_1c = &stack0xfffffffc;
-  local_8 = 0;
-  local_c = 0;
+  local_8 = (char *)0x0;
+  local_c = (char *)0x0;
   puStack_20 = &LAB_0067485e;
   uStack_24 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_24;
-  uVar3 = GetDMScriptRoot();
-  iVar4 = GetCollectionItemByIndex(uVar3,index);
-  if (iVar4 != 0) {
-    cVar2 = _System_IsClass(iVar4,&PTR_FUN_00867480);
-    if (cVar2 != '\0') {
-      FUN_00846f04(*(undefined1 *)(iVar4 + 0x189),&local_8);
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
+  if (puVar2 != (undefined *)0x0) {
+    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00867480);
+    if (bVar1) {
+      FUN_00846f04(CONCAT31(extraout_var,puVar2[0x189]),&local_8);
       _System_LStrAsg(halign,local_8);
-      FUN_00846ecc(*(undefined1 *)(iVar4 + 0x188),&local_c);
+      FUN_00846ecc(puVar2[0x188],&local_c);
       _System_LStrAsg(valign,local_c);
-      *xoffset = *(int *)(iVar4 + 0x18c);
-      *yoffset = *(int *)(iVar4 + 400);
+      *xoffset = *(int *)(puVar2 + 0x18c);
+      *yoffset = *(int *)(puVar2 + 400);
       goto LAB_00674843;
     }
   }
-  _System_LStrAsg(halign,*(undefined4 *)PTR_DAT_008fc930);
-  _System_LStrAsg(valign,*(undefined4 *)PTR_DAT_008fc930);
+  _System_LStrAsg(halign,*(char **)PTR_DAT_008fc930);
+  _System_LStrAsg(valign,*(char **)PTR_DAT_008fc930);
   *xoffset = 0;
   *yoffset = 0;
 LAB_00674843:
-  puVar1 = puStack_1c;
   *in_FS_OFFSET = uStack_24;
   puStack_1c = &LAB_00674865;
   puStack_20 = (undefined1 *)0x67485d;
-  FUN_00405424(&local_c,2,puVar1);
+  _System_LStrArrayClr(&local_c,2);
   return;
 }
 
@@ -2151,14 +2136,14 @@ LAB_00674843:
 bool __stdcall GetGUIElementTextFormatted(int index)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,index);
-  if ((iVar3 != 0) && (cVar1 = _System_IsClass(iVar3,&PTR_FUN_00867480), cVar1 != '\0')) {
-    return (bool)*(undefined1 *)(iVar3 + 0x1c9);
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
+  if ((puVar2 != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00867480), bVar1)) {
+    return (bool)puVar2[0x1c9];
   }
   return false;
 }
@@ -2175,11 +2160,11 @@ bool __stdcall GetGUIElementTextRect(int index,char *text,int *width,int *height
 
 {
   bool bVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int *piVar3;
   
-  uVar2 = GetDMScriptRoot();
-  piVar3 = (int *)GetCollectionItemByIndex(uVar2,index);
+  puVar2 = GetDMScriptRoot();
+  piVar3 = (int *)GetCollectionItemByIndex(puVar2,index);
   if ((piVar3 == (int *)0x0) || (piVar3 == (int *)0x0)) {
     *width = 0;
     *height = 0;
@@ -2202,17 +2187,16 @@ bool __stdcall GetGUIElementTextRect(int index,char *text,int *width,int *height
 void __stdcall GetGUIElementTileScales(int index,float *x,float *y)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,index);
-  if (iVar3 != 0) {
-    cVar1 = _System_IsClass(iVar3,&PTR_FUN_00867850);
-    if (cVar1 != '\0') {
-      *x = *(float *)(iVar3 + 0x254);
-      *y = *(float *)(iVar3 + 600);
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
+  if (puVar2 != (undefined *)0x0) {
+    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00867850);
+    if (bVar1) {
+      *x = *(float *)(puVar2 + 0x254);
+      *y = *(float *)(puVar2 + 600);
     }
   }
   return;
@@ -2228,15 +2212,16 @@ void __stdcall GetGUIElementTileScales(int index,float *x,float *y)
 int __stdcall GetGUIElementTopIndexByName(char *elementname)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
-  iVar1 = FUN_00869d10(*(undefined4 *)(iVar1 + 0x2b0),elementname);
-  if (iVar1 == 0) {
-    iVar1 = 0;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
+  iVar2 = FUN_00869d10(*(undefined4 *)(puVar1 + 0x2b0),elementname);
+  if (iVar2 == 0) {
+    iVar2 = 0;
   }
-  return iVar1;
+  return iVar2;
 }
 
 
@@ -2249,12 +2234,13 @@ int __stdcall GetGUIElementTopIndexByName(char *elementname)
 int __stdcall GetGUIElementUnderMouse(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
-  iVar1 = FUN_0076fe78();
-  return iVar1;
+  puVar1 = GetDMScriptRoot();
+  GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
+  iVar2 = FUN_0076fe78();
+  return iVar2;
 }
 
 
@@ -2267,14 +2253,14 @@ int __stdcall GetGUIElementUnderMouse(void)
 bool __stdcall GetGUIElementUseUserColor(int index)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,index);
-  if ((iVar3 != 0) && (cVar1 = _System_IsClass(iVar3,&PTR_FUN_00867850), cVar1 != '\0')) {
-    return (bool)*(undefined1 *)(iVar3 + 0xe0);
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
+  if ((puVar2 != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00867850), bVar1)) {
+    return (bool)puVar2[0xe0];
   }
   return false;
 }
@@ -2289,11 +2275,11 @@ bool __stdcall GetGUIElementUseUserColor(int index)
 float __stdcall GetGUIElementUserBlend(int index)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   float fVar2;
   
-  uVar1 = GetDMScriptRoot();
-  fVar2 = (float)GetCollectionItemByIndex(uVar1,index);
+  puVar1 = GetDMScriptRoot();
+  fVar2 = (float)GetCollectionItemByIndex(puVar1,index);
   if ((fVar2 != 0.0) && (fVar2 != 0.0)) {
     fVar2 = *(float *)((int)fVar2 + 0xdc);
   }
@@ -2310,19 +2296,18 @@ float __stdcall GetGUIElementUserBlend(int index)
 void __stdcall GetGUIElementUserColor(int index,float *r,float g,float b,float a)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,index);
-  if (iVar3 != 0) {
-    cVar1 = _System_IsClass(iVar3,&PTR_FUN_00867850);
-    if (cVar1 != '\0') {
-      *r = *(float *)(iVar3 + 0xe4);
-      *(undefined4 *)g = *(undefined4 *)(iVar3 + 0xe8);
-      *(undefined4 *)b = *(undefined4 *)(iVar3 + 0xec);
-      *(undefined4 *)a = *(undefined4 *)(iVar3 + 0xf0);
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
+  if (puVar2 != (undefined *)0x0) {
+    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00867850);
+    if (bVar1) {
+      *r = *(float *)(puVar2 + 0xe4);
+      *(undefined4 *)g = *(undefined4 *)(puVar2 + 0xe8);
+      *(undefined4 *)b = *(undefined4 *)(puVar2 + 0xec);
+      *(undefined4 *)a = *(undefined4 *)(puVar2 + 0xf0);
     }
   }
   return;
@@ -2338,20 +2323,19 @@ void __stdcall GetGUIElementUserColor(int index,float *r,float g,float b,float a
 char * __stdcall GetGUIElementVAlign(int index)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
-  char *pcVar3;
   undefined4 in_stack_00000008;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = GetCollectionItemByIndex(uVar1,in_stack_00000008);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = GetCollectionItemByIndex(puVar1,in_stack_00000008);
   if (iVar2 == 0) {
-    pcVar3 = (char *)_System_LStrAsg(index,*(undefined4 *)PTR_DAT_008fc930);
+    _System_LStrAsg((char **)index,*(char **)PTR_DAT_008fc930);
   }
   else {
-    pcVar3 = (char *)FUN_00846ecc(*(undefined1 *)(iVar2 + 0xb4),index);
+    index = FUN_00846ecc(*(undefined1 *)(iVar2 + 0xb4),index);
   }
-  return pcVar3;
+  return (char *)index;
 }
 
 
@@ -2364,14 +2348,15 @@ char * __stdcall GetGUIElementVAlign(int index)
 int __stdcall GetGUIElementVScroll(int index)
 
 {
-  char cVar1;
-  undefined4 uVar2;
+  bool bVar1;
+  undefined *puVar2;
   int iVar3;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,index);
-  if ((iVar3 != 0) && (cVar1 = _System_IsClass(iVar3,&PTR_FUN_005a8e74), cVar1 != '\0')) {
-    iVar3 = func_0x005a9d8c(iVar3);
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
+  if ((puVar2 != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005a8e74), bVar1)) {
+    iVar3 = func_0x005a9d8c(puVar2);
     return iVar3;
   }
   return 0;
@@ -2388,11 +2373,11 @@ bool __stdcall GetGUIElementVisible(int index)
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,index);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = GetCollectionItemByIndex(puVar2,index);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
@@ -2413,12 +2398,12 @@ void __stdcall GetGUIElementWideText(int index,int atowidearg)
 
 {
   int iVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   
   iVar1 = FUN_004a6e54(atowidearg,0,0xff);
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,index);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = GetCollectionItemByIndex(puVar2,index);
   if ((iVar3 == 0) || (iVar3 == 0)) {
     FUN_00405cf8(PTR_DAT_008fc6d8 + iVar1 * 4,*(undefined4 *)PTR_DAT_008fc930);
   }
@@ -2439,39 +2424,37 @@ void __stdcall GetGUIElementWideText(int index,int atowidearg)
 bool __stdcall GetGUIElementWideTextRect(int index,int arg,int *width,int *height)
 
 {
-  undefined1 *puVar1;
-  undefined1 uVar2;
-  undefined4 uVar3;
-  int *piVar4;
-  int iVar5;
+  undefined *puVar1;
+  int *piVar2;
+  int iVar3;
+  char *pcVar4;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_20;
   undefined1 *puStack_1c;
   undefined1 *puStack_18;
-  undefined4 local_8;
+  char *local_8;
   
   puStack_18 = &stack0xfffffffc;
-  local_8 = 0;
+  local_8 = (char *)0x0;
   puStack_1c = &LAB_00675bd2;
   uStack_20 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_20;
-  uVar3 = GetDMScriptRoot();
-  piVar4 = (int *)GetCollectionItemByIndex(uVar3,index);
-  iVar5 = FUN_004a6e54(arg,0,0xff);
-  if ((piVar4 == (int *)0x0) || (piVar4 == (int *)0x0)) {
+  puVar1 = GetDMScriptRoot();
+  piVar2 = (int *)GetCollectionItemByIndex(puVar1,index);
+  iVar3 = FUN_004a6e54(arg,0,0xff);
+  if ((piVar2 == (int *)0x0) || (piVar2 == (int *)0x0)) {
     *width = 0;
     *height = 0;
   }
   else {
-    FUN_00405688(&local_8,*(undefined4 *)(PTR_DAT_008fc6d8 + iVar5 * 4));
-    (**(code **)(*piVar4 + 0x150))(piVar4,local_8,width,height);
+    FUN_00405688(&local_8,*(undefined4 *)(PTR_DAT_008fc6d8 + iVar3 * 4));
+    (**(code **)(*piVar2 + 0x150))(piVar2,local_8,width,height);
   }
-  puVar1 = puStack_18;
   *in_FS_OFFSET = uStack_20;
   puStack_18 = &LAB_00675bd9;
   puStack_1c = (undefined1 *)0x675bd1;
-  uVar2 = _System_LStrClr(&local_8,uStack_20,puVar1);
-  return (bool)uVar2;
+  pcVar4 = _System_LStrClr(&local_8);
+  return SUB41(pcVar4,0);
 }
 
 
@@ -2484,11 +2467,11 @@ bool __stdcall GetGUIElementWideTextRect(int index,int arg,int *width,int *heigh
 int __stdcall GetGUIElementWidth(int index)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = GetCollectionItemByIndex(uVar1,index);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = GetCollectionItemByIndex(puVar1,index);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -2508,11 +2491,11 @@ int __stdcall GetGUIElementWidth(int index)
 int __stdcall GetGUIElementZOrder(int index)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = GetCollectionItemByIndex(uVar1,index);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = GetCollectionItemByIndex(puVar1,index);
   if ((iVar2 == 0) || (*(int *)(iVar2 + 0x58) == 0)) {
     iVar2 = 0;
   }
@@ -2532,11 +2515,11 @@ int __stdcall GetGUIElementZOrder(int index)
 void __stdcall SetGUIElementAbsScaled(int index,bool absscaled)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = GetCollectionItemByIndex(uVar1,index);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = GetCollectionItemByIndex(puVar1,index);
   if (iVar2 != 0) {
     *(bool *)(iVar2 + 0x101) = absscaled;
   }
@@ -2555,11 +2538,11 @@ void __stdcall SetGUIElementAlign(int index,char *halign,char *valign)
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,index);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = GetCollectionItemByIndex(puVar2,index);
   if (iVar3 != 0) {
     uVar1 = FUN_00846f24(halign);
     *(undefined1 *)(iVar3 + 0xb5) = uVar1;
@@ -2580,11 +2563,11 @@ void __stdcall SetGUIElementAlign(int index,char *halign,char *valign)
 void __stdcall SetGUIElementAllPositionRect(int index,int x,int y,int width,int height)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int *piVar2;
   
-  uVar1 = GetDMScriptRoot();
-  piVar2 = (int *)GetCollectionItemByIndex(uVar1,index);
+  puVar1 = GetDMScriptRoot();
+  piVar2 = (int *)GetCollectionItemByIndex(puVar1,index);
   if (piVar2 != (int *)0x0) {
     piVar2[0x2e] = x;
     piVar2[0x2f] = y;
@@ -2606,11 +2589,11 @@ void __stdcall SetGUIElementAllPositionRect(int index,int x,int y,int width,int 
 void __stdcall SetGUIElementAllRect(int index,int width,int height)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int *piVar2;
   
-  uVar1 = GetDMScriptRoot();
-  piVar2 = (int *)GetCollectionItemByIndex(uVar1,index);
+  puVar1 = GetDMScriptRoot();
+  piVar2 = (int *)GetCollectionItemByIndex(puVar1,index);
   if (piVar2 != (int *)0x0) {
     (**(code **)(*piVar2 + 0xb0))(piVar2,width);
     (**(code **)(*piVar2 + 0xb4))(piVar2,height);
@@ -2630,11 +2613,11 @@ void __stdcall SetGUIElementAllRect(int index,int width,int height)
 void __stdcall SetGUIElementAllowScroll(int index,bool allow)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = GetCollectionItemByIndex(uVar1,index);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = GetCollectionItemByIndex(puVar1,index);
   if ((iVar2 != 0) && (iVar2 != 0)) {
     *(bool *)(iVar2 + 0xc5) = allow;
   }
@@ -2651,16 +2634,15 @@ void __stdcall SetGUIElementAllowScroll(int index,bool allow)
 void __stdcall SetGUIElementBackgroundCornerOffset(int aindex,int offset)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,aindex);
-  if (iVar3 != 0) {
-    cVar1 = _System_IsClass(iVar3,&PTR_FUN_005f6e70);
-    if (cVar1 != '\0') {
-      *(int *)(iVar3 + 0x1b0) = offset;
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,aindex);
+  if (puVar2 != (undefined *)0x0) {
+    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f6e70);
+    if (bVar1) {
+      *(int *)(puVar2 + 0x1b0) = offset;
     }
   }
   return;
@@ -2677,40 +2659,40 @@ void __stdcall SetGUIElementBackgroundCornerOffset(int aindex,int offset)
 void __stdcall SetGUIElementBackgroundMaterial(int aindex,int side,char *matname)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,aindex);
-  if ((iVar3 != 0) && (cVar1 = _System_IsClass(iVar3,&PTR_FUN_005f6e70), cVar1 != '\0')) {
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,aindex);
+  if ((puVar2 != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f6e70), bVar1)) {
     switch(side) {
     case 0:
-      FUN_005f7d3c(iVar3,matname);
+      FUN_005f7d3c(puVar2,matname);
       break;
     case 1:
-      FUN_005f7d00(iVar3,matname);
+      FUN_005f7d00(puVar2,matname);
       break;
     case 2:
-      FUN_005f7d48(iVar3,matname);
+      FUN_005f7d48(puVar2,matname);
       break;
     case 3:
-      FUN_005f7d24(iVar3,matname);
+      FUN_005f7d24(puVar2,matname);
       break;
     case 4:
-      FUN_005f7ce8(iVar3,matname);
+      FUN_005f7ce8(puVar2,matname);
       break;
     case -4:
-      FUN_005f7cf4(iVar3,matname);
+      FUN_005f7cf4(puVar2,matname);
       break;
     case -3:
-      FUN_005f7d18(iVar3,matname);
+      FUN_005f7d18(puVar2,matname);
       break;
     case -2:
-      FUN_005f7d30(iVar3,matname);
+      FUN_005f7d30(puVar2,matname);
       break;
     case -1:
-      FUN_005f7d0c(iVar3,matname);
+      FUN_005f7d0c(puVar2,matname);
     }
   }
   return;
@@ -2726,16 +2708,15 @@ void __stdcall SetGUIElementBackgroundMaterial(int aindex,int side,char *matname
 void __stdcall SetGUIElementBackgroundSideOffset(int aindex,int offset)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,aindex);
-  if (iVar3 != 0) {
-    cVar1 = _System_IsClass(iVar3,&PTR_FUN_005f6e70);
-    if (cVar1 != '\0') {
-      *(int *)(iVar3 + 0x1ac) = offset;
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,aindex);
+  if (puVar2 != (undefined *)0x0) {
+    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f6e70);
+    if (bVar1) {
+      *(int *)(puVar2 + 0x1ac) = offset;
     }
   }
   return;
@@ -2754,24 +2735,23 @@ SetGUIElementBackgroundTextureOffset
           (int aindex,float left,float right,float top,float bottom,float tilex,float tiley)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
   undefined4 local_c;
   undefined4 local_8;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,aindex);
-  if (iVar3 != 0) {
-    cVar1 = _System_IsClass(iVar3,&PTR_FUN_005f6e70);
-    if (cVar1 != '\0') {
-      *(float *)(iVar3 + 0x1b4) = left;
-      *(float *)(iVar3 + 0x1b8) = right;
-      *(float *)(iVar3 + 0x1bc) = top;
-      *(float *)(iVar3 + 0x1c0) = bottom;
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,aindex);
+  if (puVar2 != (undefined *)0x0) {
+    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f6e70);
+    if (bVar1) {
+      *(float *)(puVar2 + 0x1b4) = left;
+      *(float *)(puVar2 + 0x1b8) = right;
+      *(float *)(puVar2 + 0x1bc) = top;
+      *(float *)(puVar2 + 0x1c0) = bottom;
       FUN_004a2130(&local_c);
-      *(undefined4 *)(iVar3 + 0x1c4) = local_c;
-      *(undefined4 *)(iVar3 + 0x1c8) = local_8;
+      *(undefined4 *)(puVar2 + 0x1c4) = local_c;
+      *(undefined4 *)(puVar2 + 0x1c8) = local_8;
     }
   }
   return;
@@ -2787,11 +2767,11 @@ SetGUIElementBackgroundTextureOffset
 void __stdcall SetGUIElementBlink(int index,float interval,int count)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = GetCollectionItemByIndex(uVar1,index);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = GetCollectionItemByIndex(puVar1,index);
   if (iVar2 != 0) {
     FUN_008690c8(iVar2);
     FUN_0086911c(iVar2,count);
@@ -2811,31 +2791,29 @@ void __stdcall SetGUIElementBlink(int index,float interval,int count)
 void __stdcall SetGUIElementBlinkColor(int index,float r,float g,float b,float a)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
-  undefined4 *puVar4;
-  undefined4 *puVar5;
-  byte bVar6;
+  bool bVar1;
+  undefined *puVar2;
+  undefined4 *puVar3;
+  byte bVar4;
   undefined4 auStack_17f0 [1524];
   undefined4 local_14;
   
-  bVar6 = 0;
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,index);
-  if (iVar3 != 0) {
-    cVar1 = _System_IsClass(iVar3,&PTR_FUN_00867480);
-    if (cVar1 != '\0') {
+  bVar4 = 0;
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
+  if (puVar2 != (undefined *)0x0) {
+    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00867480);
+    if (bVar1) {
       FUN_004a21e8(&stack0xffffffec);
-      puVar4 = (undefined4 *)(iVar3 + 0x1b0 + (uint)bVar6 * -8);
-      *(undefined4 *)(iVar3 + 0x1ac) = local_14;
-      puVar5 = puVar4 + (uint)bVar6 * -2 + 1;
-      *puVar4 = *(undefined4 *)((int)&stack0xfffffff0 + (uint)bVar6 * 0xfffffffe * 4);
-      *puVar5 = *(undefined4 *)(&stack0xfffffff4 + (uint)bVar6 * -8 + (uint)bVar6 * -8);
-      puVar5[(uint)bVar6 * -2 + 1] =
+      puVar3 = (undefined4 *)(puVar2 + (uint)bVar4 * -8 + 0x1b0);
+      *(undefined4 *)(puVar2 + 0x1ac) = local_14;
+      *puVar3 = *(undefined4 *)((int)&stack0xfffffff0 + (uint)bVar4 * 0xfffffffe * 4);
+      puVar3[(uint)bVar4 * -2 + 1] =
+           *(undefined4 *)(&stack0xfffffff4 + (uint)bVar4 * -8 + (uint)bVar4 * -8);
+      (puVar3 + (uint)bVar4 * -2 + 1)[(uint)bVar4 * -2 + 1] =
            *(undefined4 *)
-            ((int)(&stack0xfffffff4 + (uint)bVar6 * -8 + (uint)bVar6 * -8) +
-            ((uint)bVar6 * -2 + 1) * 4);
+            ((int)(&stack0xfffffff4 + (uint)bVar4 * -8 + (uint)bVar4 * -8) +
+            ((uint)bVar4 * -2 + 1) * 4);
     }
   }
   return;
@@ -2851,11 +2829,11 @@ void __stdcall SetGUIElementBlinkColor(int index,float r,float g,float b,float a
 void __stdcall SetGUIElementBlinkMode(int index,int mode)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = GetCollectionItemByIndex(uVar1,index);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = GetCollectionItemByIndex(puVar1,index);
   if (iVar2 != 0) {
     FUN_00868768(iVar2,mode & 0xff);
   }
@@ -2872,18 +2850,17 @@ void __stdcall SetGUIElementBlinkMode(int index,int mode)
 void __stdcall SetGUIElementButtonStyle(int index,char *astyle)
 
 {
-  char cVar1;
+  bool bVar1;
   undefined1 uVar2;
-  undefined4 uVar3;
-  int iVar4;
+  undefined *puVar3;
   
-  uVar3 = GetDMScriptRoot();
-  iVar4 = GetCollectionItemByIndex(uVar3,index);
-  if (iVar4 != 0) {
-    cVar1 = _System_IsClass(iVar4,&PTR_FUN_0057d538);
-    if (cVar1 != '\0') {
+  puVar3 = GetDMScriptRoot();
+  puVar3 = (undefined *)GetCollectionItemByIndex(puVar3,index);
+  if (puVar3 != (undefined *)0x0) {
+    bVar1 = _System_IsClass(puVar3,(undefined *)&PTR_FUN_0057d538);
+    if (bVar1) {
       uVar2 = FUN_0057d950(astyle);
-      *(undefined1 *)(iVar4 + 0x2a5) = uVar2;
+      puVar3[0x2a5] = uVar2;
     }
   }
   return;
@@ -2899,16 +2876,15 @@ void __stdcall SetGUIElementButtonStyle(int index,char *astyle)
 void __stdcall SetGUIElementChecked(int index,bool avalue)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,index);
-  if (iVar3 != 0) {
-    cVar1 = _System_IsClass(iVar3,&PTR_FUN_0057d538);
-    if (cVar1 != '\0') {
-      *(bool *)(iVar3 + 0x2a6) = avalue;
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
+  if (puVar2 != (undefined *)0x0) {
+    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_0057d538);
+    if (bVar1) {
+      puVar2[0x2a6] = avalue;
     }
   }
   return;
@@ -2926,31 +2902,29 @@ void __stdcall SetGUIElementChecked(int index,bool avalue)
 void __stdcall SetGUIElementColor(int index,float r,float g,float b,float a)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
-  undefined4 *puVar4;
-  undefined4 *puVar5;
-  byte bVar6;
+  bool bVar1;
+  undefined *puVar2;
+  undefined4 *puVar3;
+  byte bVar4;
   undefined4 auStack_17f0 [1524];
   undefined4 local_14;
   
-  bVar6 = 0;
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,index);
-  if (iVar3 != 0) {
-    cVar1 = _System_IsClass(iVar3,&PTR_FUN_00867480);
-    if (cVar1 != '\0') {
+  bVar4 = 0;
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
+  if (puVar2 != (undefined *)0x0) {
+    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00867480);
+    if (bVar1) {
       FUN_004a21e8(&stack0xffffffec);
-      puVar4 = (undefined4 *)(iVar3 + 0x1a0 + (uint)bVar6 * -8);
-      *(undefined4 *)(iVar3 + 0x19c) = local_14;
-      puVar5 = puVar4 + (uint)bVar6 * -2 + 1;
-      *puVar4 = *(undefined4 *)((int)&stack0xfffffff0 + (uint)bVar6 * 0xfffffffe * 4);
-      *puVar5 = *(undefined4 *)(&stack0xfffffff4 + (uint)bVar6 * -8 + (uint)bVar6 * -8);
-      puVar5[(uint)bVar6 * -2 + 1] =
+      puVar3 = (undefined4 *)(puVar2 + (uint)bVar4 * -8 + 0x1a0);
+      *(undefined4 *)(puVar2 + 0x19c) = local_14;
+      *puVar3 = *(undefined4 *)((int)&stack0xfffffff0 + (uint)bVar4 * 0xfffffffe * 4);
+      puVar3[(uint)bVar4 * -2 + 1] =
+           *(undefined4 *)(&stack0xfffffff4 + (uint)bVar4 * -8 + (uint)bVar4 * -8);
+      (puVar3 + (uint)bVar4 * -2 + 1)[(uint)bVar4 * -2 + 1] =
            *(undefined4 *)
-            ((int)(&stack0xfffffff4 + (uint)bVar6 * -8 + (uint)bVar6 * -8) +
-            ((uint)bVar6 * -2 + 1) * 4);
+            ((int)(&stack0xfffffff4 + (uint)bVar4 * -8 + (uint)bVar4 * -8) +
+            ((uint)bVar4 * -2 + 1) * 4);
     }
   }
   return;
@@ -2967,31 +2941,29 @@ void __stdcall SetGUIElementColor(int index,float r,float g,float b,float a)
 void __stdcall SetGUIElementColorAttention(int index,float r,float g,float b,float a)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
-  undefined4 *puVar4;
-  undefined4 *puVar5;
-  byte bVar6;
+  bool bVar1;
+  undefined *puVar2;
+  undefined4 *puVar3;
+  byte bVar4;
   undefined4 auStack_17f0 [1524];
   undefined4 local_14;
   
-  bVar6 = 0;
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,index);
-  if (iVar3 != 0) {
-    cVar1 = _System_IsClass(iVar3,&PTR_FUN_00867480);
-    if (cVar1 != '\0') {
+  bVar4 = 0;
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
+  if (puVar2 != (undefined *)0x0) {
+    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00867480);
+    if (bVar1) {
       FUN_004a21e8(&stack0xffffffec);
-      puVar4 = (undefined4 *)(iVar3 + 0x1d0 + (uint)bVar6 * -8);
-      *(undefined4 *)(iVar3 + 0x1cc) = local_14;
-      puVar5 = puVar4 + (uint)bVar6 * -2 + 1;
-      *puVar4 = *(undefined4 *)((int)&stack0xfffffff0 + (uint)bVar6 * 0xfffffffe * 4);
-      *puVar5 = *(undefined4 *)(&stack0xfffffff4 + (uint)bVar6 * -8 + (uint)bVar6 * -8);
-      puVar5[(uint)bVar6 * -2 + 1] =
+      puVar3 = (undefined4 *)(puVar2 + (uint)bVar4 * -8 + 0x1d0);
+      *(undefined4 *)(puVar2 + 0x1cc) = local_14;
+      *puVar3 = *(undefined4 *)((int)&stack0xfffffff0 + (uint)bVar4 * 0xfffffffe * 4);
+      puVar3[(uint)bVar4 * -2 + 1] =
+           *(undefined4 *)(&stack0xfffffff4 + (uint)bVar4 * -8 + (uint)bVar4 * -8);
+      (puVar3 + (uint)bVar4 * -2 + 1)[(uint)bVar4 * -2 + 1] =
            *(undefined4 *)
-            ((int)(&stack0xfffffff4 + (uint)bVar6 * -8 + (uint)bVar6 * -8) +
-            ((uint)bVar6 * -2 + 1) * 4);
+            ((int)(&stack0xfffffff4 + (uint)bVar4 * -8 + (uint)bVar4 * -8) +
+            ((uint)bVar4 * -2 + 1) * 4);
     }
   }
   return;
@@ -3008,31 +2980,29 @@ void __stdcall SetGUIElementColorAttention(int index,float r,float g,float b,flo
 void __stdcall SetGUIElementColorExtraInfo(int index,float r,float g,float b,float a)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
-  undefined4 *puVar4;
-  undefined4 *puVar5;
-  byte bVar6;
+  bool bVar1;
+  undefined *puVar2;
+  undefined4 *puVar3;
+  byte bVar4;
   undefined4 auStack_17f0 [1524];
   undefined4 local_14;
   
-  bVar6 = 0;
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,index);
-  if (iVar3 != 0) {
-    cVar1 = _System_IsClass(iVar3,&PTR_FUN_00867480);
-    if (cVar1 != '\0') {
+  bVar4 = 0;
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
+  if (puVar2 != (undefined *)0x0) {
+    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00867480);
+    if (bVar1) {
       FUN_004a21e8(&stack0xffffffec);
-      puVar4 = (undefined4 *)(iVar3 + 0x1f0 + (uint)bVar6 * -8);
-      *(undefined4 *)(iVar3 + 0x1ec) = local_14;
-      puVar5 = puVar4 + (uint)bVar6 * -2 + 1;
-      *puVar4 = *(undefined4 *)((int)&stack0xfffffff0 + (uint)bVar6 * 0xfffffffe * 4);
-      *puVar5 = *(undefined4 *)(&stack0xfffffff4 + (uint)bVar6 * -8 + (uint)bVar6 * -8);
-      puVar5[(uint)bVar6 * -2 + 1] =
+      puVar3 = (undefined4 *)(puVar2 + (uint)bVar4 * -8 + 0x1f0);
+      *(undefined4 *)(puVar2 + 0x1ec) = local_14;
+      *puVar3 = *(undefined4 *)((int)&stack0xfffffff0 + (uint)bVar4 * 0xfffffffe * 4);
+      puVar3[(uint)bVar4 * -2 + 1] =
+           *(undefined4 *)(&stack0xfffffff4 + (uint)bVar4 * -8 + (uint)bVar4 * -8);
+      (puVar3 + (uint)bVar4 * -2 + 1)[(uint)bVar4 * -2 + 1] =
            *(undefined4 *)
-            ((int)(&stack0xfffffff4 + (uint)bVar6 * -8 + (uint)bVar6 * -8) +
-            ((uint)bVar6 * -2 + 1) * 4);
+            ((int)(&stack0xfffffff4 + (uint)bVar4 * -8 + (uint)bVar4 * -8) +
+            ((uint)bVar4 * -2 + 1) * 4);
     }
   }
   return;
@@ -3049,31 +3019,29 @@ void __stdcall SetGUIElementColorExtraInfo(int index,float r,float g,float b,flo
 void __stdcall SetGUIElementColorInfo(int index,float r,float g,float b,float a)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
-  undefined4 *puVar4;
-  undefined4 *puVar5;
-  byte bVar6;
+  bool bVar1;
+  undefined *puVar2;
+  undefined4 *puVar3;
+  byte bVar4;
   undefined4 auStack_17f0 [1524];
   undefined4 local_14;
   
-  bVar6 = 0;
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,index);
-  if (iVar3 != 0) {
-    cVar1 = _System_IsClass(iVar3,&PTR_FUN_00867480);
-    if (cVar1 != '\0') {
+  bVar4 = 0;
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
+  if (puVar2 != (undefined *)0x0) {
+    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00867480);
+    if (bVar1) {
       FUN_004a21e8(&stack0xffffffec);
-      puVar4 = (undefined4 *)(iVar3 + 0x1e0 + (uint)bVar6 * -8);
-      *(undefined4 *)(iVar3 + 0x1dc) = local_14;
-      puVar5 = puVar4 + (uint)bVar6 * -2 + 1;
-      *puVar4 = *(undefined4 *)((int)&stack0xfffffff0 + (uint)bVar6 * 0xfffffffe * 4);
-      *puVar5 = *(undefined4 *)(&stack0xfffffff4 + (uint)bVar6 * -8 + (uint)bVar6 * -8);
-      puVar5[(uint)bVar6 * -2 + 1] =
+      puVar3 = (undefined4 *)(puVar2 + (uint)bVar4 * -8 + 0x1e0);
+      *(undefined4 *)(puVar2 + 0x1dc) = local_14;
+      *puVar3 = *(undefined4 *)((int)&stack0xfffffff0 + (uint)bVar4 * 0xfffffffe * 4);
+      puVar3[(uint)bVar4 * -2 + 1] =
+           *(undefined4 *)(&stack0xfffffff4 + (uint)bVar4 * -8 + (uint)bVar4 * -8);
+      (puVar3 + (uint)bVar4 * -2 + 1)[(uint)bVar4 * -2 + 1] =
            *(undefined4 *)
-            ((int)(&stack0xfffffff4 + (uint)bVar6 * -8 + (uint)bVar6 * -8) +
-            ((uint)bVar6 * -2 + 1) * 4);
+            ((int)(&stack0xfffffff4 + (uint)bVar4 * -8 + (uint)bVar4 * -8) +
+            ((uint)bVar4 * -2 + 1) * 4);
     }
   }
   return;
@@ -3090,31 +3058,29 @@ void __stdcall SetGUIElementColorInfo(int index,float r,float g,float b,float a)
 void __stdcall SetGUIElementColorWarning(int index,float r,float g,float b,float a)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
-  undefined4 *puVar4;
-  undefined4 *puVar5;
-  byte bVar6;
+  bool bVar1;
+  undefined *puVar2;
+  undefined4 *puVar3;
+  byte bVar4;
   undefined4 auStack_17f0 [1524];
   undefined4 local_14;
   
-  bVar6 = 0;
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,index);
-  if (iVar3 != 0) {
-    cVar1 = _System_IsClass(iVar3,&PTR_FUN_00867480);
-    if (cVar1 != '\0') {
+  bVar4 = 0;
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
+  if (puVar2 != (undefined *)0x0) {
+    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00867480);
+    if (bVar1) {
       FUN_004a21e8(&stack0xffffffec);
-      puVar4 = (undefined4 *)(iVar3 + 0x200 + (uint)bVar6 * -8);
-      *(undefined4 *)(iVar3 + 0x1fc) = local_14;
-      puVar5 = puVar4 + (uint)bVar6 * -2 + 1;
-      *puVar4 = *(undefined4 *)((int)&stack0xfffffff0 + (uint)bVar6 * 0xfffffffe * 4);
-      *puVar5 = *(undefined4 *)(&stack0xfffffff4 + (uint)bVar6 * -8 + (uint)bVar6 * -8);
-      puVar5[(uint)bVar6 * -2 + 1] =
+      puVar3 = (undefined4 *)(puVar2 + (uint)bVar4 * -8 + 0x200);
+      *(undefined4 *)(puVar2 + 0x1fc) = local_14;
+      *puVar3 = *(undefined4 *)((int)&stack0xfffffff0 + (uint)bVar4 * 0xfffffffe * 4);
+      puVar3[(uint)bVar4 * -2 + 1] =
+           *(undefined4 *)(&stack0xfffffff4 + (uint)bVar4 * -8 + (uint)bVar4 * -8);
+      (puVar3 + (uint)bVar4 * -2 + 1)[(uint)bVar4 * -2 + 1] =
            *(undefined4 *)
-            ((int)(&stack0xfffffff4 + (uint)bVar6 * -8 + (uint)bVar6 * -8) +
-            ((uint)bVar6 * -2 + 1) * 4);
+            ((int)(&stack0xfffffff4 + (uint)bVar4 * -8 + (uint)bVar4 * -8) +
+            ((uint)bVar4 * -2 + 1) * 4);
     }
   }
   return;
@@ -3122,7 +3088,7 @@ void __stdcall SetGUIElementColorWarning(int index,float r,float g,float b,float
 
 
 // --- SetGUIElementCurrentProperty  @00677c34  body=154  c=0/5 ---
-//   callees: FUN_0040be30, FUN_0057efc4, GetCollectionItemByIndex, GetDMScriptRoot, _System_IsClass
+//   callees: FUN_0057efc4, GetCollectionItemByIndex, GetDMScriptRoot, _System_IsClass, _System_LStrEqu
 
 
 /* DWS-native: procedure SetGUIElementCurrentProperty(index: Integer; const sprop: String) */
@@ -3130,33 +3096,32 @@ void __stdcall SetGUIElementColorWarning(int index,float r,float g,float b,float
 void __stdcall SetGUIElementCurrentProperty(int index,char *sprop)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,index);
-  if (iVar3 != 0) {
-    cVar1 = _System_IsClass(iVar3,&PTR_FUN_0057d538);
-    if (cVar1 != '\0') {
-      cVar1 = FUN_0040be30(sprop,"DownProperty");
-      if (cVar1 == '\0') {
-        cVar1 = FUN_0040be30(sprop,"CheckOnProperty");
-        if (cVar1 == '\0') {
-          cVar1 = FUN_0040be30(sprop,"UpProperty");
-          if (cVar1 == '\0') {
-            FUN_0057efc4(iVar3,*(undefined4 *)(iVar3 + 0x274));
-          }
-          else {
-            FUN_0057efc4(iVar3,*(undefined4 *)(iVar3 + 0x270));
-          }
-        }
-        else {
-          FUN_0057efc4(iVar3,*(undefined4 *)(iVar3 + 0x26c));
-        }
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
+  if (puVar2 != (undefined *)0x0) {
+    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_0057d538);
+    if (bVar1) {
+      bVar1 = _System_LStrEqu(sprop,"DownProperty");
+      if (bVar1) {
+        FUN_0057efc4(puVar2,*(undefined4 *)(puVar2 + 0x268));
       }
       else {
-        FUN_0057efc4(iVar3,*(undefined4 *)(iVar3 + 0x268));
+        bVar1 = _System_LStrEqu(sprop,"CheckOnProperty");
+        if (bVar1) {
+          FUN_0057efc4(puVar2,*(undefined4 *)(puVar2 + 0x26c));
+        }
+        else {
+          bVar1 = _System_LStrEqu(sprop,"UpProperty");
+          if (bVar1) {
+            FUN_0057efc4(puVar2,*(undefined4 *)(puVar2 + 0x270));
+          }
+          else {
+            FUN_0057efc4(puVar2,*(undefined4 *)(puVar2 + 0x274));
+          }
+        }
       }
     }
   }
@@ -3173,11 +3138,11 @@ void __stdcall SetGUIElementCurrentProperty(int index,char *sprop)
 void __stdcall SetGUIElementCursorByIndex(int index,int cursor)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = GetCollectionItemByIndex(uVar1,index);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = GetCollectionItemByIndex(puVar1,index);
   if (iVar2 != 0) {
     *(int *)(iVar2 + 0xb0) = cursor;
   }
@@ -3194,27 +3159,28 @@ void __stdcall SetGUIElementCursorByIndex(int index,int cursor)
 void __stdcall SetGUIElementCursorByName(int index,char *cursor)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
+  undefined *puVar3;
   int iVar4;
+  undefined4 uVar5;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,index);
-  if (iVar3 != 0) {
-    iVar4 = GetDMScriptRoot();
-    iVar4 = FUN_005a6908(*(undefined4 *)(*(int *)(*(int *)(iVar4 + 0x4c) + 0x50) + 0xf0),cursor);
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
+  if (puVar2 != (undefined *)0x0) {
+    puVar3 = GetDMScriptRoot();
+    iVar4 = FUN_005a6908(*(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x50) + 0xf0),cursor);
     if (iVar4 == 0) {
-      uVar2 = 0;
+      uVar5 = 0;
     }
     else {
-      uVar2 = *(undefined4 *)(iVar4 + 0xc);
+      uVar5 = *(undefined4 *)(iVar4 + 0xc);
     }
-    cVar1 = _System_IsClass(iVar3,&PTR_FUN_0057d538);
-    if (cVar1 != '\0') {
-      *(undefined4 *)(*(int *)(iVar3 + 0x27c) + 0x1c) = uVar2;
+    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_0057d538);
+    if (bVar1) {
+      *(undefined4 *)(*(int *)(puVar2 + 0x27c) + 0x1c) = uVar5;
     }
-    *(undefined4 *)(iVar3 + 0xb0) = uVar2;
+    *(undefined4 *)(puVar2 + 0xb0) = uVar5;
   }
   return;
 }
@@ -3229,39 +3195,36 @@ void __stdcall SetGUIElementCursorByName(int index,char *cursor)
 void __stdcall SetGUIElementEditChar(int index,char *editchar)
 
 {
-  undefined1 *puVar1;
-  char cVar2;
-  undefined4 uVar3;
-  int iVar4;
-  int iVar5;
+  bool bVar1;
+  undefined *puVar2;
+  int iVar3;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_18;
   undefined1 *puStack_14;
   undefined1 *puStack_10;
-  undefined1 *local_8;
+  char *local_8;
   
   puStack_10 = &stack0xfffffffc;
-  local_8 = (undefined1 *)0x0;
+  local_8 = (char *)0x0;
   puStack_14 = &LAB_006766cc;
   uStack_18 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_18;
-  uVar3 = GetDMScriptRoot();
-  iVar4 = GetCollectionItemByIndex(uVar3,index);
-  if (iVar4 != 0) {
-    cVar2 = _System_IsClass(iVar4,&PTR_FUN_005a6d00);
-    if (cVar2 != '\0') {
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
+  if (puVar2 != (undefined *)0x0) {
+    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005a6d00);
+    if (bVar1) {
       FUN_00405498(&local_8,editchar);
-      iVar5 = FUN_004056c0(local_8);
-      if (0 < iVar5) {
-        *(undefined1 *)(iVar4 + 0x27c) = *local_8;
+      iVar3 = FUN_004056c0(local_8);
+      if (0 < iVar3) {
+        puVar2[0x27c] = *local_8;
       }
     }
   }
-  puVar1 = puStack_10;
   *in_FS_OFFSET = uStack_18;
   puStack_10 = &LAB_006766d3;
   puStack_14 = (undefined1 *)0x6766cb;
-  _System_LStrClr(&local_8,uStack_18,puVar1);
+  _System_LStrClr(&local_8);
   return;
 }
 
@@ -3275,16 +3238,15 @@ void __stdcall SetGUIElementEditChar(int index,char *editchar)
 void __stdcall SetGUIElementEditFilter(int index,char *editchar)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,index);
-  if (iVar3 != 0) {
-    cVar1 = _System_IsClass(iVar3,&PTR_FUN_005a6d00);
-    if (cVar1 != '\0') {
-      _System_LStrAsg(iVar3 + 0x284,editchar);
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
+  if (puVar2 != (undefined *)0x0) {
+    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005a6d00);
+    if (bVar1) {
+      _System_LStrAsg((char **)(puVar2 + 0x284),editchar);
     }
   }
   return;
@@ -3300,16 +3262,15 @@ void __stdcall SetGUIElementEditFilter(int index,char *editchar)
 void __stdcall SetGUIElementEditMultiLineMode(int index,bool amode)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,index);
-  if (iVar3 != 0) {
-    cVar1 = _System_IsClass(iVar3,&PTR_FUN_005a6d00);
-    if (cVar1 != '\0') {
-      *(bool *)(iVar3 + 0x28c) = amode;
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
+  if (puVar2 != (undefined *)0x0) {
+    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005a6d00);
+    if (bVar1) {
+      puVar2[0x28c] = amode;
     }
   }
   return;
@@ -3325,19 +3286,18 @@ void __stdcall SetGUIElementEditMultiLineMode(int index,bool amode)
 void __stdcall SetGUIElementEnabled(int index,bool value)
 
 {
-  char cVar1;
-  int iVar2;
-  undefined4 uVar3;
-  int *piVar4;
+  bool bVar1;
+  undefined *puVar2;
+  int *obj;
   
-  iVar2 = GetDMScriptRoot();
-  if (*(int *)(iVar2 + 0x4c) != 0) {
-    uVar3 = GetDMScriptRoot();
-    piVar4 = (int *)GetCollectionItemByIndex(uVar3,index);
-    if (piVar4 != (int *)0x0) {
-      cVar1 = _System_IsClass(piVar4,&PTR_FUN_0057d538);
-      if (cVar1 != '\0') {
-        (**(code **)(*piVar4 + 0x170))(piVar4,value);
+  puVar2 = GetDMScriptRoot();
+  if (*(int *)(puVar2 + 0x4c) != 0) {
+    puVar2 = GetDMScriptRoot();
+    obj = (int *)GetCollectionItemByIndex(puVar2,index);
+    if (obj != (int *)0x0) {
+      bVar1 = _System_IsClass((undefined *)obj,(undefined *)&PTR_FUN_0057d538);
+      if (bVar1) {
+        (**(code **)(*obj + 0x170))(obj,value);
       }
     }
   }
@@ -3354,16 +3314,15 @@ void __stdcall SetGUIElementEnabled(int index,bool value)
 void __stdcall SetGUIElementFadeAutoDestroy(int index,bool enabled)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,index);
-  if (iVar3 != 0) {
-    cVar1 = _System_IsClass(iVar3,&PTR_FUN_00867850);
-    if (cVar1 != '\0') {
-      *(bool *)(iVar3 + 0x21c) = enabled;
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
+  if (puVar2 != (undefined *)0x0) {
+    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00867850);
+    if (bVar1) {
+      puVar2[0x21c] = enabled;
     }
   }
   return;
@@ -3379,16 +3338,15 @@ void __stdcall SetGUIElementFadeAutoDestroy(int index,bool enabled)
 void __stdcall SetGUIElementFadeCount(int index,int acount)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,index);
-  if (iVar3 != 0) {
-    cVar1 = _System_IsClass(iVar3,&PTR_FUN_00867850);
-    if (cVar1 != '\0') {
-      *(int *)(iVar3 + 0x224) = acount;
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
+  if (puVar2 != (undefined *)0x0) {
+    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00867850);
+    if (bVar1) {
+      *(int *)(puVar2 + 0x224) = acount;
     }
   }
   return;
@@ -3404,20 +3362,19 @@ void __stdcall SetGUIElementFadeCount(int index,int acount)
 void __stdcall SetGUIElementFadeInEnabled(int index,bool enabled)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,index);
-  if (iVar3 != 0) {
-    cVar1 = _System_IsClass(iVar3,&PTR_FUN_00867850);
-    if (cVar1 != '\0') {
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
+  if (puVar2 != (undefined *)0x0) {
+    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00867850);
+    if (bVar1) {
       if (enabled) {
-        *(byte *)(iVar3 + 0x214) = *(byte *)(iVar3 + 0x214) | 1;
+        puVar2[0x214] = puVar2[0x214] | 1;
       }
       else {
-        *(byte *)(iVar3 + 0x214) = *(byte *)(iVar3 + 0x214) & 0xfe;
+        puVar2[0x214] = puVar2[0x214] & 0xfe;
       }
     }
   }
@@ -3434,20 +3391,19 @@ void __stdcall SetGUIElementFadeInEnabled(int index,bool enabled)
 void __stdcall SetGUIElementFadeOutEnabled(int index,bool enabled)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,index);
-  if (iVar3 != 0) {
-    cVar1 = _System_IsClass(iVar3,&PTR_FUN_00867850);
-    if (cVar1 != '\0') {
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
+  if (puVar2 != (undefined *)0x0) {
+    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00867850);
+    if (bVar1) {
       if (enabled) {
-        *(byte *)(iVar3 + 0x214) = *(byte *)(iVar3 + 0x214) | 2;
+        puVar2[0x214] = puVar2[0x214] | 2;
       }
       else {
-        *(byte *)(iVar3 + 0x214) = *(byte *)(iVar3 + 0x214) & 0xfd;
+        puVar2[0x214] = puVar2[0x214] & 0xfd;
       }
     }
   }
@@ -3464,20 +3420,19 @@ void __stdcall SetGUIElementFadeOutEnabled(int index,bool enabled)
 void __stdcall SetGUIElementFadeRecursiveEnabled(int index,bool enabled)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,index);
-  if (iVar3 != 0) {
-    cVar1 = _System_IsClass(iVar3,&PTR_FUN_00867850);
-    if (cVar1 != '\0') {
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
+  if (puVar2 != (undefined *)0x0) {
+    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00867850);
+    if (bVar1) {
       if (enabled) {
-        *(undefined4 *)(iVar3 + 0x224) = 0xffffffff;
+        *(undefined4 *)(puVar2 + 0x224) = 0xffffffff;
       }
       else {
-        *(undefined4 *)(iVar3 + 0x224) = 1;
+        *(undefined4 *)(puVar2 + 0x224) = 1;
       }
     }
   }
@@ -3494,16 +3449,15 @@ void __stdcall SetGUIElementFadeRecursiveEnabled(int index,bool enabled)
 void __stdcall SetGUIElementFadeStart(int index,bool enabled)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,index);
-  if (iVar3 != 0) {
-    cVar1 = _System_IsClass(iVar3,&PTR_FUN_00867850);
-    if (cVar1 != '\0') {
-      FUN_0086d31c(iVar3,enabled);
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
+  if (puVar2 != (undefined *)0x0) {
+    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00867850);
+    if (bVar1) {
+      FUN_0086d31c(puVar2,enabled);
     }
   }
   return;
@@ -3520,20 +3474,19 @@ void __stdcall SetGUIElementFadeStart(int index,bool enabled)
 void __stdcall SetGUIElementFadingTimes(int index,float fadetime,float freezetime)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,index);
-  if (iVar3 != 0) {
-    cVar1 = _System_IsClass(iVar3,&PTR_FUN_00867850);
-    if (cVar1 != '\0') {
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
+  if (puVar2 != (undefined *)0x0) {
+    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00867850);
+    if (bVar1) {
       if (0.0 <= fadetime) {
-        *(float *)(iVar3 + 0x218) = fadetime;
+        *(float *)(puVar2 + 0x218) = fadetime;
       }
       if (0.0 <= freezetime) {
-        *(float *)(iVar3 + 0x220) = freezetime;
+        *(float *)(puVar2 + 0x220) = freezetime;
       }
     }
   }
@@ -3550,16 +3503,17 @@ void __stdcall SetGUIElementFadingTimes(int index,float fadetime,float freezetim
 void __stdcall SetGUIElementFocusedHandle(int aindex)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
+  undefined4 uVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = GetCollectionItemByIndex(uVar1,aindex);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = GetCollectionItemByIndex(puVar1,aindex);
   if (iVar2 == 0) {
     iVar2 = FUN_00867f24();
     if (iVar2 != 0) {
-      uVar1 = FUN_00867f24();
-      FUN_0086a1d8(uVar1,0);
+      uVar3 = FUN_00867f24();
+      FUN_0086a1d8(uVar3,0);
     }
   }
   else {
@@ -3578,35 +3532,37 @@ void __stdcall SetGUIElementFocusedHandle(int aindex)
 void __stdcall SetGUIElementFont(int index,char *font)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int *piVar3;
-  int iVar4;
+  bool bVar1;
+  undefined *puVar2;
+  int *obj;
+  int iVar3;
+  undefined4 uVar4;
   
-  uVar2 = GetDMScriptRoot();
-  piVar3 = (int *)GetCollectionItemByIndex(uVar2,index);
-  if (piVar3 != (int *)0x0) {
-    cVar1 = _System_IsClass(piVar3,&PTR_FUN_00867480);
-    if (cVar1 != '\0') {
-      iVar4 = GetDMScriptRoot();
-      iVar4 = GetGUIRoot(*(undefined4 *)(iVar4 + 0x4c));
-      iVar4 = FUN_005a4734(*(undefined4 *)(iVar4 + 0x26c),font);
-      if (iVar4 == 0) {
-        (**(code **)(*piVar3 + 0x138))(piVar3,0);
-        iVar4 = GetDMScriptRoot();
-        iVar4 = FUN_005a566c(*(undefined4 *)(*(int *)(*(int *)(iVar4 + 0x4c) + 0x50) + 0x100),font);
-        if (iVar4 == 0) {
-          (**(code **)(*piVar3 + 0x13c))(piVar3,0);
+  puVar2 = GetDMScriptRoot();
+  obj = (int *)GetCollectionItemByIndex(puVar2,index);
+  if (obj != (int *)0x0) {
+    bVar1 = _System_IsClass((undefined *)obj,(undefined *)&PTR_FUN_00867480);
+    if (bVar1) {
+      puVar2 = GetDMScriptRoot();
+      puVar2 = GetGUIRoot(*(undefined **)(puVar2 + 0x4c));
+      iVar3 = FUN_005a4734(*(undefined4 *)(puVar2 + 0x26c),font);
+      if (iVar3 == 0) {
+        (**(code **)(*obj + 0x138))(obj,0);
+        puVar2 = GetDMScriptRoot();
+        iVar3 = FUN_005a566c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x100),font)
+        ;
+        if (iVar3 == 0) {
+          (**(code **)(*obj + 0x13c))(obj,0);
         }
         else {
-          uVar2 = FUN_005a4e78(iVar4);
-          (**(code **)(*piVar3 + 0x13c))(piVar3,uVar2);
+          uVar4 = FUN_005a4e78(iVar3);
+          (**(code **)(*obj + 0x13c))(obj,uVar4);
         }
       }
       else {
-        (**(code **)(*piVar3 + 0x138))(piVar3,*(undefined4 *)(iVar4 + 0xc));
+        (**(code **)(*obj + 0x138))(obj,*(undefined4 *)(iVar3 + 0xc));
       }
-      _System_LStrAsg(piVar3 + 0x6f,font);
+      _System_LStrAsg((char **)(obj + 0x6f),font);
     }
   }
   return;
@@ -3622,21 +3578,23 @@ void __stdcall SetGUIElementFont(int index,char *font)
 void __stdcall SetGUIElementFontHeight(char *fontname,int val)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
-  iVar1 = FUN_005a4734(*(undefined4 *)(iVar1 + 0x26c),fontname);
-  if (iVar1 == 0) {
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_005a566c(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x50) + 0x100),fontname);
-    if (iVar1 != 0) {
-      FUN_005a4e78(iVar1);
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
+  iVar2 = FUN_005a4734(*(undefined4 *)(puVar1 + 0x26c),fontname);
+  if (iVar2 == 0) {
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_005a566c(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x100),fontname)
+    ;
+    if (iVar2 != 0) {
+      FUN_005a4e78(iVar2);
       FUN_00540464();
     }
   }
   else {
-    *(int *)(*(int *)(iVar1 + 0xc) + 0x48) = val;
+    *(int *)(*(int *)(iVar2 + 0xc) + 0x48) = val;
   }
   return;
 }
@@ -3651,20 +3609,19 @@ void __stdcall SetGUIElementFontHeight(char *fontname,int val)
 void __stdcall SetGUIElementFreezeEnabled(int index,bool enabled)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,index);
-  if (iVar3 != 0) {
-    cVar1 = _System_IsClass(iVar3,&PTR_FUN_00867850);
-    if (cVar1 != '\0') {
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
+  if (puVar2 != (undefined *)0x0) {
+    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00867850);
+    if (bVar1) {
       if (enabled) {
-        *(byte *)(iVar3 + 0x214) = *(byte *)(iVar3 + 0x214) | 4;
+        puVar2[0x214] = puVar2[0x214] | 4;
       }
       else {
-        *(byte *)(iVar3 + 0x214) = *(byte *)(iVar3 + 0x214) & 0xfb;
+        puVar2[0x214] = puVar2[0x214] & 0xfb;
       }
     }
   }
@@ -3682,11 +3639,11 @@ void __stdcall SetGUIElementHAlign(int index,char *halign)
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,index);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = GetCollectionItemByIndex(puVar2,index);
   if (iVar3 != 0) {
     uVar1 = FUN_00846f24(halign);
     *(undefined1 *)(iVar3 + 0xb5) = uVar1;
@@ -3704,11 +3661,11 @@ void __stdcall SetGUIElementHAlign(int index,char *halign)
 void __stdcall SetGUIElementHeight(int index,int height)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = GetCollectionItemByIndex(uVar1,index);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = GetCollectionItemByIndex(puVar1,index);
   if (iVar2 != 0) {
     *(int *)(iVar2 + 0xa4) = height;
   }
@@ -3725,13 +3682,13 @@ void __stdcall SetGUIElementHeight(int index,int height)
 void __stdcall SetGUIElementHint(int index,char *hint)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = GetCollectionItemByIndex(uVar1,index);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = GetCollectionItemByIndex(puVar1,index);
   if (iVar2 != 0) {
-    _System_LStrAsg(iVar2 + 0x17c,hint);
+    _System_LStrAsg((char **)(iVar2 + 0x17c),hint);
   }
   return;
 }
@@ -3746,16 +3703,15 @@ void __stdcall SetGUIElementHint(int index,char *hint)
 void __stdcall SetGUIElementHoverEnabled(int index,bool value)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,index);
-  if (iVar3 != 0) {
-    cVar1 = _System_IsClass(iVar3,&PTR_FUN_0057d538);
-    if (cVar1 != '\0') {
-      *(bool *)(iVar3 + 0x2a4) = value;
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
+  if (puVar2 != (undefined *)0x0) {
+    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_0057d538);
+    if (bVar1) {
+      puVar2[0x2a4] = value;
     }
   }
   return;
@@ -3771,11 +3727,11 @@ void __stdcall SetGUIElementHoverEnabled(int index,bool value)
 void __stdcall SetGUIElementInstanced(int index,bool instanced)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = GetCollectionItemByIndex(uVar1,index);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = GetCollectionItemByIndex(puVar1,index);
   if (iVar2 != 0) {
     *(bool *)(iVar2 + 0x100) = instanced;
   }
@@ -3792,11 +3748,11 @@ void __stdcall SetGUIElementInstanced(int index,bool instanced)
 void __stdcall SetGUIElementLogicHeight(int index,int height)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int *piVar2;
   
-  uVar1 = GetDMScriptRoot();
-  piVar2 = (int *)GetCollectionItemByIndex(uVar1,index);
+  puVar1 = GetDMScriptRoot();
+  piVar2 = (int *)GetCollectionItemByIndex(puVar1,index);
   if (piVar2 != (int *)0x0) {
     (**(code **)(*piVar2 + 0xb4))(piVar2,height);
   }
@@ -3814,11 +3770,11 @@ void __stdcall SetGUIElementLogicHeight(int index,int height)
 void __stdcall SetGUIElementLogicPositionRect(int index,int x,int y,int width,int height)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int *piVar2;
   
-  uVar1 = GetDMScriptRoot();
-  piVar2 = (int *)GetCollectionItemByIndex(uVar1,index);
+  puVar1 = GetDMScriptRoot();
+  piVar2 = (int *)GetCollectionItemByIndex(puVar1,index);
   if (piVar2 != (int *)0x0) {
     piVar2[0x2e] = x;
     piVar2[0x2f] = y;
@@ -3838,11 +3794,11 @@ void __stdcall SetGUIElementLogicPositionRect(int index,int x,int y,int width,in
 void __stdcall SetGUIElementLogicRect(int index,int width,int height)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int *piVar2;
   
-  uVar1 = GetDMScriptRoot();
-  piVar2 = (int *)GetCollectionItemByIndex(uVar1,index);
+  puVar1 = GetDMScriptRoot();
+  piVar2 = (int *)GetCollectionItemByIndex(puVar1,index);
   if (piVar2 != (int *)0x0) {
     (**(code **)(*piVar2 + 0xb0))(piVar2,width);
     (**(code **)(*piVar2 + 0xb4))(piVar2,height);
@@ -3860,11 +3816,11 @@ void __stdcall SetGUIElementLogicRect(int index,int width,int height)
 void __stdcall SetGUIElementLogicWidth(int index,int width)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int *piVar2;
   
-  uVar1 = GetDMScriptRoot();
-  piVar2 = (int *)GetCollectionItemByIndex(uVar1,index);
+  puVar1 = GetDMScriptRoot();
+  piVar2 = (int *)GetCollectionItemByIndex(puVar1,index);
   if (piVar2 != (int *)0x0) {
     (**(code **)(*piVar2 + 0xb0))(piVar2,width);
   }
@@ -3881,16 +3837,16 @@ void __stdcall SetGUIElementLogicWidth(int index,int width)
 void __stdcall SetGUIElementMaterial(int index,char *material)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int *piVar3;
+  bool bVar1;
+  undefined *puVar2;
+  int *obj;
   
-  uVar2 = GetDMScriptRoot();
-  piVar3 = (int *)GetCollectionItemByIndex(uVar2,index);
-  if (piVar3 != (int *)0x0) {
-    cVar1 = _System_IsClass(piVar3,&PTR_FUN_00867850);
-    if (cVar1 != '\0') {
-      (**(code **)(*piVar3 + 0x158))(piVar3,material);
+  puVar2 = GetDMScriptRoot();
+  obj = (int *)GetCollectionItemByIndex(puVar2,index);
+  if (obj != (int *)0x0) {
+    bVar1 = _System_IsClass((undefined *)obj,(undefined *)&PTR_FUN_00867850);
+    if (bVar1) {
+      (**(code **)(*obj + 0x158))(obj,material);
     }
   }
   return;
@@ -3906,17 +3862,16 @@ void __stdcall SetGUIElementMaterial(int index,char *material)
 void __stdcall SetGUIElementMaterialOffset(int index,int offsx,int offsy)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,index);
-  if (iVar3 != 0) {
-    cVar1 = _System_IsClass(iVar3,&PTR_FUN_00867850);
-    if (cVar1 != '\0') {
-      *(int *)(iVar3 + 0x25c) = offsx;
-      *(int *)(iVar3 + 0x260) = offsy;
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
+  if (puVar2 != (undefined *)0x0) {
+    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00867850);
+    if (bVar1) {
+      *(int *)(puVar2 + 0x25c) = offsx;
+      *(int *)(puVar2 + 0x260) = offsy;
     }
   }
   return;
@@ -3932,16 +3887,15 @@ void __stdcall SetGUIElementMaterialOffset(int index,int offsx,int offsy)
 void __stdcall SetGUIElementMaxTextLength(int index,int maxlen)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,index);
-  if (iVar3 != 0) {
-    cVar1 = _System_IsClass(iVar3,&PTR_FUN_005a6d00);
-    if (cVar1 != '\0') {
-      FUN_005a7acc(iVar3,maxlen);
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
+  if (puVar2 != (undefined *)0x0) {
+    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005a6d00);
+    if (bVar1) {
+      FUN_005a7acc(puVar2,maxlen);
     }
   }
   return;
@@ -3957,13 +3911,13 @@ void __stdcall SetGUIElementMaxTextLength(int index,int maxlen)
 void __stdcall SetGUIElementName(int index,char *name)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = GetCollectionItemByIndex(uVar1,index);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = GetCollectionItemByIndex(puVar1,index);
   if (iVar2 != 0) {
-    _System_LStrAsg(iVar2 + 0x174,name);
+    _System_LStrAsg((char **)(iVar2 + 0x174),name);
   }
   return;
 }
@@ -3978,11 +3932,11 @@ void __stdcall SetGUIElementName(int index,char *name)
 void __stdcall SetGUIElementPosition(int index,int x,int y)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = GetCollectionItemByIndex(uVar1,index);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = GetCollectionItemByIndex(puVar1,index);
   if (iVar2 != 0) {
     *(int *)(iVar2 + 0xb8) = x;
     *(int *)(iVar2 + 0xbc) = y;
@@ -4001,11 +3955,11 @@ void __stdcall SetGUIElementPosition(int index,int x,int y)
 void __stdcall SetGUIElementPositionRect(int index,int x,int y,int width,int height)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = GetCollectionItemByIndex(uVar1,index);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = GetCollectionItemByIndex(puVar1,index);
   if (iVar2 != 0) {
     *(int *)(iVar2 + 0xb8) = x;
     *(int *)(iVar2 + 0xbc) = y;
@@ -4025,11 +3979,11 @@ void __stdcall SetGUIElementPositionRect(int index,int x,int y,int width,int hei
 void __stdcall SetGUIElementPositionX(int index,int x)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = GetCollectionItemByIndex(uVar1,index);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = GetCollectionItemByIndex(puVar1,index);
   if (iVar2 != 0) {
     *(int *)(iVar2 + 0xb8) = x;
   }
@@ -4046,11 +4000,11 @@ void __stdcall SetGUIElementPositionX(int index,int x)
 void __stdcall SetGUIElementPositionY(int index,int y)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = GetCollectionItemByIndex(uVar1,index);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = GetCollectionItemByIndex(puVar1,index);
   if (iVar2 != 0) {
     *(int *)(iVar2 + 0xbc) = y;
   }
@@ -4067,15 +4021,14 @@ void __stdcall SetGUIElementPositionY(int index,int y)
 void __stdcall SetGUIElementPressState(int index,char *statename)
 
 {
-  undefined4 uVar1;
-  int iVar2;
-  undefined4 uVar3;
+  undefined *puVar1;
+  undefined4 uVar2;
   
-  uVar1 = GetDMScriptRoot();
-  uVar1 = GetCollectionItemByIndex(uVar1,index);
-  iVar2 = GetDMScriptRoot();
-  uVar3 = GetGUIRoot(*(undefined4 *)(iVar2 + 0x4c));
-  FUN_007708b8(uVar3,uVar1,statename);
+  puVar1 = GetDMScriptRoot();
+  uVar2 = GetCollectionItemByIndex(puVar1,index);
+  puVar1 = GetDMScriptRoot();
+  puVar1 = GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
+  FUN_007708b8(puVar1,uVar2,statename);
   return;
 }
 
@@ -4089,11 +4042,11 @@ void __stdcall SetGUIElementPressState(int index,char *statename)
 void __stdcall SetGUIElementRect(int index,int width,int height)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = GetCollectionItemByIndex(uVar1,index);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = GetCollectionItemByIndex(puVar1,index);
   if (iVar2 != 0) {
     *(int *)(iVar2 + 0xa0) = width;
     *(int *)(iVar2 + 0xa4) = height;
@@ -4111,11 +4064,11 @@ void __stdcall SetGUIElementRect(int index,int width,int height)
 void __stdcall SetGUIElementScale(int index,float x,float y)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = GetCollectionItemByIndex(uVar1,index);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = GetCollectionItemByIndex(puVar1,index);
   if (iVar2 != 0) {
     iVar2 = *(int *)(iVar2 + 0x50);
     *(float *)(iVar2 + 0x1c) = x;
@@ -4134,12 +4087,12 @@ void __stdcall SetGUIElementScale(int index,float x,float y)
 void __stdcall SetGUIElementScaleX(int index,float x)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   undefined4 extraout_ECX;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = GetCollectionItemByIndex(uVar1,index);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = GetCollectionItemByIndex(puVar1,index);
   if (iVar2 != 0) {
     FUN_00890d34(*(undefined4 *)(iVar2 + 0x50),0,extraout_ECX,x);
   }
@@ -4156,12 +4109,12 @@ void __stdcall SetGUIElementScaleX(int index,float x)
 void __stdcall SetGUIElementScaleY(int index,float y)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   undefined4 extraout_ECX;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = GetCollectionItemByIndex(uVar1,index);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = GetCollectionItemByIndex(puVar1,index);
   if (iVar2 != 0) {
     FUN_00890d34(*(undefined4 *)(iVar2 + 0x50),1,extraout_ECX,y);
   }
@@ -4178,16 +4131,15 @@ void __stdcall SetGUIElementScaleY(int index,float y)
 void __stdcall SetGUIElementSelStart(int index,int selstart)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,index);
-  if (iVar3 != 0) {
-    cVar1 = _System_IsClass(iVar3,&PTR_FUN_005a6d00);
-    if (cVar1 != '\0') {
-      FUN_005a7a04(iVar3,selstart);
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
+  if (puVar2 != (undefined *)0x0) {
+    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005a6d00);
+    if (bVar1) {
+      FUN_005a7a04(puVar2,selstart);
     }
   }
   return;
@@ -4204,17 +4156,16 @@ void __stdcall SetGUIElementSelStart(int index,int selstart)
 void __stdcall SetGUIElementStateMaterial(int index,char *anormalmat,char *ahovermat)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,index);
-  if (iVar3 != 0) {
-    cVar1 = _System_IsClass(iVar3,&PTR_FUN_005a6d00);
-    if (cVar1 != '\0') {
-      FUN_005a7c44(iVar3,anormalmat);
-      FUN_005a7c14(iVar3,ahovermat);
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
+  if (puVar2 != (undefined *)0x0) {
+    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005a6d00);
+    if (bVar1) {
+      FUN_005a7c44(puVar2,anormalmat);
+      FUN_005a7c14(puVar2,ahovermat);
     }
   }
   return;
@@ -4230,13 +4181,13 @@ void __stdcall SetGUIElementStateMaterial(int index,char *anormalmat,char *ahove
 void __stdcall SetGUIElementStringTag(int index,char *tag)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = GetCollectionItemByIndex(uVar1,index);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = GetCollectionItemByIndex(puVar1,index);
   if (iVar2 != 0) {
-    _System_LStrAsg(iVar2 + 0xfc,tag);
+    _System_LStrAsg((char **)(iVar2 + 0xfc),tag);
   }
   return;
 }
@@ -4251,11 +4202,11 @@ void __stdcall SetGUIElementStringTag(int index,char *tag)
 void __stdcall SetGUIElementTag(int index,int tag)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = GetCollectionItemByIndex(uVar1,index);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = GetCollectionItemByIndex(puVar1,index);
   if (iVar2 != 0) {
     *(int *)(iVar2 + 0xc) = tag;
   }
@@ -4272,11 +4223,11 @@ void __stdcall SetGUIElementTag(int index,int tag)
 void __stdcall SetGUIElementText(int index,char *text)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int *piVar2;
   
-  uVar1 = GetDMScriptRoot();
-  piVar2 = (int *)GetCollectionItemByIndex(uVar1,index);
+  puVar1 = GetDMScriptRoot();
+  piVar2 = (int *)GetCollectionItemByIndex(puVar1,index);
   if ((piVar2 != (int *)0x0) && (piVar2 != (int *)0x0)) {
     (**(code **)(*piVar2 + 0x140))(piVar2,text);
   }
@@ -4294,22 +4245,21 @@ void __stdcall SetGUIElementText(int index,char *text)
 void __stdcall SetGUIElementTextAlign(int index,char *halign,char *valign,int xoffset,int yoffset)
 
 {
-  char cVar1;
+  bool bVar1;
   undefined1 uVar2;
-  undefined4 uVar3;
-  int iVar4;
+  undefined *puVar3;
   
-  uVar3 = GetDMScriptRoot();
-  iVar4 = GetCollectionItemByIndex(uVar3,index);
-  if (iVar4 != 0) {
-    cVar1 = _System_IsClass(iVar4,&PTR_FUN_00867480);
-    if (cVar1 != '\0') {
+  puVar3 = GetDMScriptRoot();
+  puVar3 = (undefined *)GetCollectionItemByIndex(puVar3,index);
+  if (puVar3 != (undefined *)0x0) {
+    bVar1 = _System_IsClass(puVar3,(undefined *)&PTR_FUN_00867480);
+    if (bVar1) {
       uVar2 = FUN_00846f24(halign);
-      *(undefined1 *)(iVar4 + 0x189) = uVar2;
+      puVar3[0x189] = uVar2;
       uVar2 = FUN_00846eec(valign);
-      *(undefined1 *)(iVar4 + 0x188) = uVar2;
-      *(int *)(iVar4 + 0x18c) = xoffset;
-      *(int *)(iVar4 + 400) = yoffset;
+      puVar3[0x188] = uVar2;
+      *(int *)(puVar3 + 0x18c) = xoffset;
+      *(int *)(puVar3 + 400) = yoffset;
     }
   }
   return;
@@ -4325,16 +4275,15 @@ void __stdcall SetGUIElementTextAlign(int index,char *halign,char *valign,int xo
 void __stdcall SetGUIElementTextFormatted(int index,bool formatted)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,index);
-  if (iVar3 != 0) {
-    cVar1 = _System_IsClass(iVar3,&PTR_FUN_00867480);
-    if (cVar1 != '\0') {
-      *(bool *)(iVar3 + 0x1c9) = formatted;
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
+  if (puVar2 != (undefined *)0x0) {
+    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00867480);
+    if (bVar1) {
+      puVar2[0x1c9] = formatted;
     }
   }
   return;
@@ -4350,17 +4299,16 @@ void __stdcall SetGUIElementTextFormatted(int index,bool formatted)
 void __stdcall SetGUIElementTileScales(int index,float x,float y)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,index);
-  if (iVar3 != 0) {
-    cVar1 = _System_IsClass(iVar3,&PTR_FUN_00867850);
-    if (cVar1 != '\0') {
-      *(float *)(iVar3 + 0x254) = x;
-      *(float *)(iVar3 + 600) = y;
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
+  if (puVar2 != (undefined *)0x0) {
+    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00867850);
+    if (bVar1) {
+      *(float *)(puVar2 + 0x254) = x;
+      *(float *)(puVar2 + 600) = y;
     }
   }
   return;
@@ -4377,16 +4325,15 @@ void __stdcall SetGUIElementTileScales(int index,float x,float y)
 void __stdcall SetGUIElementUseUserColor(int index,bool useusercolor)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar1;
+  undefined *puVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,index);
-  if (iVar3 != 0) {
-    cVar1 = _System_IsClass(iVar3,&PTR_FUN_00867850);
-    if (cVar1 != '\0') {
-      *(bool *)(iVar3 + 0xe0) = useusercolor;
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
+  if (puVar2 != (undefined *)0x0) {
+    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00867850);
+    if (bVar1) {
+      puVar2[0xe0] = useusercolor;
     }
   }
   return;
@@ -4402,11 +4349,11 @@ void __stdcall SetGUIElementUseUserColor(int index,bool useusercolor)
 void __stdcall SetGUIElementUserBlend(int index,float aalpha)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = GetCollectionItemByIndex(uVar1,index);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = GetCollectionItemByIndex(puVar1,index);
   if ((iVar2 != 0) && (iVar2 != 0)) {
     FUN_00869174();
   }
@@ -4424,31 +4371,29 @@ void __stdcall SetGUIElementUserBlend(int index,float aalpha)
 void __stdcall SetGUIElementUserColor(int index,float r,float g,float b,float a)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int iVar3;
-  undefined4 *puVar4;
-  undefined4 *puVar5;
-  byte bVar6;
+  bool bVar1;
+  undefined *puVar2;
+  undefined4 *puVar3;
+  byte bVar4;
   undefined4 auStack_17f0 [1524];
   undefined4 local_14;
   
-  bVar6 = 0;
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,index);
-  if (iVar3 != 0) {
-    cVar1 = _System_IsClass(iVar3,&PTR_FUN_00867850);
-    if (cVar1 != '\0') {
+  bVar4 = 0;
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
+  if (puVar2 != (undefined *)0x0) {
+    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00867850);
+    if (bVar1) {
       FUN_004a21e8(&stack0xffffffec);
-      puVar4 = (undefined4 *)(iVar3 + 0xe8 + (uint)bVar6 * -8);
-      *(undefined4 *)(iVar3 + 0xe4) = local_14;
-      puVar5 = puVar4 + (uint)bVar6 * -2 + 1;
-      *puVar4 = *(undefined4 *)((int)&stack0xfffffff0 + (uint)bVar6 * 0xfffffffe * 4);
-      *puVar5 = *(undefined4 *)(&stack0xfffffff4 + (uint)bVar6 * -8 + (uint)bVar6 * -8);
-      puVar5[(uint)bVar6 * -2 + 1] =
+      puVar3 = (undefined4 *)(puVar2 + (uint)bVar4 * -8 + 0xe8);
+      *(undefined4 *)(puVar2 + 0xe4) = local_14;
+      *puVar3 = *(undefined4 *)((int)&stack0xfffffff0 + (uint)bVar4 * 0xfffffffe * 4);
+      puVar3[(uint)bVar4 * -2 + 1] =
+           *(undefined4 *)(&stack0xfffffff4 + (uint)bVar4 * -8 + (uint)bVar4 * -8);
+      (puVar3 + (uint)bVar4 * -2 + 1)[(uint)bVar4 * -2 + 1] =
            *(undefined4 *)
-            ((int)(&stack0xfffffff4 + (uint)bVar6 * -8 + (uint)bVar6 * -8) +
-            ((uint)bVar6 * -2 + 1) * 4);
+            ((int)(&stack0xfffffff4 + (uint)bVar4 * -8 + (uint)bVar4 * -8) +
+            ((uint)bVar4 * -2 + 1) * 4);
     }
   }
   return;
@@ -4465,11 +4410,11 @@ void __stdcall SetGUIElementVAlign(int index,char *valign)
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,index);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = GetCollectionItemByIndex(puVar2,index);
   if (iVar3 != 0) {
     uVar1 = FUN_00846eec(valign);
     *(undefined1 *)(iVar3 + 0xb4) = uVar1;
@@ -4487,11 +4432,11 @@ void __stdcall SetGUIElementVAlign(int index,char *valign)
 void __stdcall SetGUIElementVisible(int index,bool visible)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int *piVar2;
   
-  uVar1 = GetDMScriptRoot();
-  piVar2 = (int *)GetCollectionItemByIndex(uVar1,index);
+  puVar1 = GetDMScriptRoot();
+  piVar2 = (int *)GetCollectionItemByIndex(puVar1,index);
   if (piVar2 != (int *)0x0) {
     (**(code **)(*piVar2 + 0x38))(piVar2,visible);
   }
@@ -4500,7 +4445,7 @@ void __stdcall SetGUIElementVisible(int index,bool visible)
 
 
 // --- SetGUIElementVisibleProperties  @00677d14  body=242  c=0/6 ---
-//   callees: FUN_0040be30, FUN_004a225c, FUN_0057dc54, GetCollectionItemByIndex, GetDMScriptRoot, _System_IsClass
+//   callees: FUN_004a225c, FUN_0057dc54, GetCollectionItemByIndex, GetDMScriptRoot, _System_IsClass, _System_LStrEqu
 
 
 /* WARNING: Type propagation algorithm not settling */
@@ -4515,8 +4460,8 @@ SetGUIElementVisibleProperties
           float textcolora)
 
 {
-  char cVar1;
-  undefined4 uVar2;
+  bool bVar1;
+  undefined *puVar2;
   int iVar3;
   undefined4 *puVar4;
   undefined4 *puVar5;
@@ -4525,35 +4470,35 @@ SetGUIElementVisibleProperties
   undefined4 local_14;
   
   bVar6 = 0;
-  uVar2 = GetDMScriptRoot();
-  iVar3 = GetCollectionItemByIndex(uVar2,index);
-  if (iVar3 != 0) {
-    cVar1 = _System_IsClass(iVar3,&PTR_FUN_0057d538);
-    if (cVar1 != '\0') {
-      cVar1 = FUN_0040be30(visprop,"DownProperty");
-      if (cVar1 == '\0') {
-        cVar1 = FUN_0040be30(visprop,"CheckOnProperty");
-        if (cVar1 == '\0') {
-          cVar1 = FUN_0040be30(visprop,"UpProperty");
-          if (cVar1 == '\0') {
-            cVar1 = FUN_0040be30(visprop,"HoverProperty");
-            if (cVar1 == '\0') {
-              iVar3 = *(int *)(iVar3 + 0x274);
-            }
-            else {
-              iVar3 = *(int *)(iVar3 + 0x278);
-            }
-          }
-          else {
-            iVar3 = *(int *)(iVar3 + 0x270);
-          }
-        }
-        else {
-          iVar3 = *(int *)(iVar3 + 0x26c);
-        }
+  puVar2 = GetDMScriptRoot();
+  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
+  if (puVar2 != (undefined *)0x0) {
+    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_0057d538);
+    if (bVar1) {
+      bVar1 = _System_LStrEqu(visprop,"DownProperty");
+      if (bVar1) {
+        iVar3 = *(int *)(puVar2 + 0x268);
       }
       else {
-        iVar3 = *(int *)(iVar3 + 0x268);
+        bVar1 = _System_LStrEqu(visprop,"CheckOnProperty");
+        if (bVar1) {
+          iVar3 = *(int *)(puVar2 + 0x26c);
+        }
+        else {
+          bVar1 = _System_LStrEqu(visprop,"UpProperty");
+          if (bVar1) {
+            iVar3 = *(int *)(puVar2 + 0x270);
+          }
+          else {
+            bVar1 = _System_LStrEqu(visprop,"HoverProperty");
+            if (bVar1) {
+              iVar3 = *(int *)(puVar2 + 0x278);
+            }
+            else {
+              iVar3 = *(int *)(puVar2 + 0x274);
+            }
+          }
+        }
       }
       if (iVar3 != 0) {
         FUN_0057dc54(iVar3,matname);
@@ -4589,12 +4534,12 @@ void __stdcall SetGUIElementWideText(int index,int afromwidearg)
 
 {
   int iVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int *piVar3;
   
   iVar1 = FUN_004a6e54(afromwidearg,0,0xff);
-  uVar2 = GetDMScriptRoot();
-  piVar3 = (int *)GetCollectionItemByIndex(uVar2,index);
+  puVar2 = GetDMScriptRoot();
+  piVar3 = (int *)GetCollectionItemByIndex(puVar2,index);
   if ((piVar3 != (int *)0x0) && (piVar3 != (int *)0x0)) {
     (**(code **)(*piVar3 + 0x144))(piVar3,*(undefined4 *)(PTR_DAT_008fc6d8 + iVar1 * 4));
   }
@@ -4611,11 +4556,11 @@ void __stdcall SetGUIElementWideText(int index,int afromwidearg)
 void __stdcall SetGUIElementWidth(int index,int width)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = GetCollectionItemByIndex(uVar1,index);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = GetCollectionItemByIndex(puVar1,index);
   if (iVar2 != 0) {
     *(int *)(iVar2 + 0xa0) = width;
   }
@@ -4632,12 +4577,12 @@ void __stdcall SetGUIElementWidth(int index,int width)
 void __stdcall SetGUIElementZOrder(int index,int z)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = GetCollectionItemByIndex(uVar1,index);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = GetCollectionItemByIndex(puVar1,index);
   if ((iVar2 != 0) && (*(int *)(iVar2 + 0x58) != 0)) {
     if (z < 0) {
       z = 0;

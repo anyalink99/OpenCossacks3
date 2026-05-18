@@ -51,12 +51,12 @@
 void __stdcall AddPlayerStretchBrushGroupHandle(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     iVar3 = FUN_007b049c(iVar2);
     iVar3 = FUN_0079b014(*(undefined4 *)(iVar3 + 0x48),iVar2);
@@ -78,12 +78,12 @@ void __stdcall AddPlayerStretchBrushGroupHandle(int grhandle)
 void __stdcall ApplyPlayerStretchBrush(int plhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
   if ((iVar2 != 0) && (*(char *)(*(int *)(iVar2 + 0x48) + 8) != '\0')) {
     iVar3 = FUN_0079af6c(*(int *)(iVar2 + 0x48));
     iVar3 = iVar3 + -1;
@@ -108,11 +108,11 @@ void __stdcall ApplyPlayerStretchBrush(int plhandle)
 void __stdcall ClearPlayerStretchBrushGroups(int plhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
   if (iVar2 != 0) {
     (**(code **)(**(int **)(iVar2 + 0x48) + 0x14))();
   }
@@ -130,11 +130,11 @@ bool __stdcall GetPlayerStretchBrushAdditiveMode(int plhandle)
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706180(uVar2,plhandle);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_00706180(puVar2,plhandle);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
@@ -155,11 +155,11 @@ bool __stdcall GetPlayerStretchBrushCompleted(int plhandle)
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706180(uVar2,plhandle);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_00706180(puVar2,plhandle);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
@@ -179,11 +179,11 @@ bool __stdcall GetPlayerStretchBrushCompleted(int plhandle)
 int __stdcall GetPlayerStretchBrushGroupCols(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     iVar2 = 1;
   }
@@ -204,12 +204,12 @@ int __stdcall GetPlayerStretchBrushGroupCols(int grhandle)
 int __stdcall GetPlayerStretchBrushGroupHandleByIndex(int plhandle,int index)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
   if (((iVar2 != 0) && (-1 < index)) &&
      (iVar3 = FUN_0079af6c(*(undefined4 *)(iVar2 + 0x48)), index < iVar3)) {
     FUN_0079af38(*(undefined4 *)(iVar2 + 0x48),index);
@@ -229,11 +229,11 @@ int __stdcall GetPlayerStretchBrushGroupHandleByIndex(int plhandle,int index)
 int __stdcall GetPlayerStretchBrushGroupRows(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     iVar2 = 1;
   }
@@ -253,12 +253,12 @@ int __stdcall GetPlayerStretchBrushGroupRows(int grhandle)
 float __stdcall GetPlayerStretchBrushGroupTargetAngle(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   float fVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     fVar3 = 0.0;
   }
@@ -278,12 +278,12 @@ float __stdcall GetPlayerStretchBrushGroupTargetAngle(int grhandle)
 float __stdcall GetPlayerStretchBrushGroupTargetPositionX(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   float fVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     fVar3 = 0.0;
   }
@@ -303,12 +303,12 @@ float __stdcall GetPlayerStretchBrushGroupTargetPositionX(int grhandle)
 float __stdcall GetPlayerStretchBrushGroupTargetPositionY(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   float fVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 == 0) {
     fVar3 = 0.0;
   }
@@ -329,11 +329,11 @@ bool __stdcall GetPlayerStretchBrushGroupWallMode(int grhandle)
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(uVar2,grhandle);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_007060d8(puVar2,grhandle);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
@@ -353,11 +353,11 @@ bool __stdcall GetPlayerStretchBrushGroupWallMode(int grhandle)
 int __stdcall GetPlayerStretchBrushGroupsCount(int plhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -378,11 +378,11 @@ int __stdcall GetPlayerStretchBrushGroupsCount(int plhandle)
 void __stdcall GetPlayerStretchBrushRestrictLTPoint(int plhandle,float *ltpointx,float *ltpointy)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
   if (iVar2 == 0) {
     *ltpointx = 0.0;
     *ltpointy = 0.0;
@@ -405,11 +405,11 @@ bool __stdcall GetPlayerStretchBrushRestrictMode(int plhandle)
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706180(uVar2,plhandle);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = FUN_00706180(puVar2,plhandle);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
@@ -430,11 +430,11 @@ bool __stdcall GetPlayerStretchBrushRestrictMode(int plhandle)
 void __stdcall GetPlayerStretchBrushRestrictRBPoint(int plhandle,float *rbpointx,float *rbpointy)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
   if (iVar2 == 0) {
     *rbpointx = 0.0;
     *rbpointy = 0.0;
@@ -456,11 +456,11 @@ void __stdcall GetPlayerStretchBrushRestrictRBPoint(int plhandle,float *rbpointx
 int __stdcall GetPlayerStretchBrushRowsCount(int plhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -483,11 +483,11 @@ GetPlayerStretchBrushUseOffset
           (int plhandle,bool *useoffset,float *offsetx,float *offsety,float *offsetz)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
   if (iVar2 != 0) {
     iVar2 = *(int *)(iVar2 + 0x48);
     *useoffset = *(bool *)(iVar2 + 0x30);
@@ -508,18 +508,18 @@ GetPlayerStretchBrushUseOffset
 int __stdcall GetPlayerStretchLogicLinesGO(int plhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
   else {
-    GetDMScriptRoot();
-    iVar2 = GetPlayersCollection();
-    iVar2 = *(int *)(*(int *)(iVar2 + 0x48) + 0x4c);
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetPlayersCollection(puVar1);
+    iVar2 = *(int *)(*(int *)(puVar1 + 0x48) + 0x4c);
   }
   return iVar2;
 }
@@ -534,15 +534,14 @@ int __stdcall GetPlayerStretchLogicLinesGO(int plhandle)
 void __stdcall PlayerStretchBrushRayTrace(int plhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
-  int iVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
   if (iVar2 != 0) {
-    iVar3 = GetDMScriptRoot();
-    FUN_0073fc60(*(undefined4 *)(*(int *)(iVar3 + 0x4c) + 0x68),*(undefined4 *)(iVar2 + 0x48));
+    puVar1 = GetDMScriptRoot();
+    FUN_0073fc60(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x68),*(undefined4 *)(iVar2 + 0x48));
   }
   return;
 }
@@ -561,22 +560,21 @@ ProcessPlayerStretchBrushLogicLines(int plhandle,float fromx,float fromy,float t
 {
   int *piVar1;
   undefined1 uVar2;
-  undefined4 uVar3;
+  undefined *puVar3;
   int iVar4;
-  int iVar5;
   int local_10;
   int local_c;
   int local_8;
   
-  uVar3 = GetDMScriptRoot();
-  iVar4 = FUN_00706180(uVar3,plhandle);
+  puVar3 = GetDMScriptRoot();
+  iVar4 = FUN_00706180(puVar3,plhandle);
   if (iVar4 == 0) {
     uVar2 = 0;
   }
   else {
-    GetDMScriptRoot();
-    iVar5 = GetPlayersCollection();
-    piVar1 = *(int **)(iVar5 + 0x48);
+    puVar3 = GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(puVar3);
+    piVar1 = *(int **)(puVar3 + 0x48);
     FUN_0079b1e0(*(undefined4 *)(iVar4 + 0x48));
     FUN_0079b24c(*(undefined4 *)(iVar4 + 0x48));
     FUN_0079b1e0(*(undefined4 *)(iVar4 + 0x48));
@@ -605,11 +603,11 @@ ProcessPlayerStretchBrushLogicLines(int plhandle,float fromx,float fromy,float t
 void __stdcall SetPlayerStretchBrushAdditiveMode(int plhandle,bool aval)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
   if (iVar2 != 0) {
     *(bool *)(*(int *)(iVar2 + 0x48) + 0x14) = aval;
   }
@@ -626,11 +624,11 @@ void __stdcall SetPlayerStretchBrushAdditiveMode(int plhandle,bool aval)
 void __stdcall SetPlayerStretchBrushCompleted(int plhandle,bool value)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
   if (iVar2 != 0) {
     *(bool *)(*(int *)(iVar2 + 0x48) + 8) = value;
   }
@@ -647,11 +645,11 @@ void __stdcall SetPlayerStretchBrushCompleted(int plhandle,bool value)
 void __stdcall SetPlayerStretchBrushGroupCols(int grhandle,int cols)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     *(int *)(iVar2 + 0xe4) = cols;
   }
@@ -668,12 +666,12 @@ void __stdcall SetPlayerStretchBrushGroupCols(int grhandle,int cols)
 void __stdcall SetPlayerStretchBrushGroupHandle(int grhandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     iVar3 = FUN_007b049c(iVar2);
     (**(code **)(**(int **)(iVar3 + 0x48) + 0x14))();
@@ -693,14 +691,14 @@ void __stdcall SetPlayerStretchBrushGroupHandle(int grhandle)
 void __stdcall SetPlayerStretchBrushGroupTargetAngle(int grhandle,float angle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   undefined4 local_10;
   undefined4 local_c;
   undefined4 local_8;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     *(float *)(iVar2 + 0xf4) = angle;
     FUN_00510464(&local_10);
@@ -722,14 +720,14 @@ void __stdcall SetPlayerStretchBrushGroupTargetAngle(int grhandle,float angle)
 void __stdcall SetPlayerStretchBrushGroupTargetPosition(int grhandle,float x,float z)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   undefined4 local_10;
   undefined4 local_c;
   undefined4 local_8;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     FUN_004a2144(&local_10);
     *(undefined4 *)(iVar2 + 0xe8) = local_10;
@@ -749,11 +747,11 @@ void __stdcall SetPlayerStretchBrushGroupTargetPosition(int grhandle,float x,flo
 void __stdcall SetPlayerStretchBrushGroupWallMode(int grhandle,bool aval)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
     *(bool *)(iVar2 + 0x1a0) = aval;
   }
@@ -771,14 +769,14 @@ void __stdcall SetPlayerStretchBrushGroupWallMode(int grhandle,bool aval)
 void __stdcall SetPlayerStretchBrushRestrictLTPoint(int plhandle,float ltpointx,float ltpointy)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   undefined4 local_10;
   undefined4 local_c;
   undefined4 local_8;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
   if (iVar2 != 0) {
     FUN_004a2188(&local_10);
     iVar2 = *(int *)(iVar2 + 0x48);
@@ -799,11 +797,11 @@ void __stdcall SetPlayerStretchBrushRestrictLTPoint(int plhandle,float ltpointx,
 void __stdcall SetPlayerStretchBrushRestrictMode(int plhandle,bool value)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
   if (iVar2 != 0) {
     *(bool *)(*(int *)(iVar2 + 0x48) + 0x15) = value;
   }
@@ -821,14 +819,14 @@ void __stdcall SetPlayerStretchBrushRestrictMode(int plhandle,bool value)
 void __stdcall SetPlayerStretchBrushRestrictRBPoint(int plhandle,float rbpointx,float rbpointy)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   undefined4 local_10;
   undefined4 local_c;
   undefined4 local_8;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
   if (iVar2 != 0) {
     FUN_004a2188(&local_10);
     iVar2 = *(int *)(iVar2 + 0x48);
@@ -850,11 +848,11 @@ void __stdcall SetPlayerStretchBrushRestrictRBPoint(int plhandle,float rbpointx,
 void __stdcall SetPlayerStretchBrushRowPriority(int plhandle,int row,int priority)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
   if (iVar2 != 0) {
     FUN_0079aff4(*(undefined4 *)(iVar2 + 0x48),row,priority);
   }
@@ -871,11 +869,11 @@ void __stdcall SetPlayerStretchBrushRowPriority(int plhandle,int row,int priorit
 void __stdcall SetPlayerStretchBrushRowsCount(int plhandle,int count)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
   if (iVar2 != 0) {
     FUN_0079afbc(*(undefined4 *)(iVar2 + 0x48),count);
   }
@@ -895,11 +893,11 @@ SetPlayerStretchBrushUseOffset
           (int plhandle,bool useoffset,float offsetx,float offsety,float offsetz)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
   if (iVar2 != 0) {
     iVar2 = *(int *)(iVar2 + 0x48);
     *(bool *)(iVar2 + 0x30) = useoffset;
@@ -920,17 +918,17 @@ SetPlayerStretchBrushUseOffset
 void __stdcall SetPlayerStretchLogicLinesGO(int plhandle,int gohandle)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(uVar1,plhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706180(puVar1,plhandle);
   if (iVar2 != 0) {
-    uVar1 = GetDMScriptRoot();
-    uVar1 = ValidateGameObjectHandle(uVar1,gohandle);
-    GetDMScriptRoot();
-    iVar2 = GetPlayersCollection();
-    *(undefined4 *)(*(int *)(iVar2 + 0x48) + 0x4c) = uVar1;
+    puVar1 = GetDMScriptRoot();
+    iVar2 = ValidateGameObjectHandle(puVar1,gohandle);
+    puVar1 = GetDMScriptRoot();
+    puVar1 = GetPlayersCollection(puVar1);
+    *(int *)(*(int *)(puVar1 + 0x48) + 0x4c) = iVar2;
   }
   return;
 }

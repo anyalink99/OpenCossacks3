@@ -19,7 +19,7 @@
 // =============================================================== //
 
 // --- StrExists  @0060df88  body=89  c=0/3 ---
-//   callees: FUN_00405424, FUN_00405a04, FUN_0040bd3c
+//   callees: FUN_00405a04, FUN_0040bd3c, _System_LStrArrayClr
 
 
 /* DWS-native: function StrExists(const source: String; const substr: String): Boolean */
@@ -27,32 +27,31 @@
 bool __stdcall StrExists(char *source,char *substr)
 
 {
-  undefined1 *puVar1;
-  undefined4 uVar2;
-  undefined1 uVar3;
+  undefined4 uVar1;
+  char **array_ptr;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_1c;
   undefined1 *puStack_18;
   undefined1 *puStack_14;
-  undefined4 local_c;
+  char *local_c;
   undefined4 local_8;
   
   puStack_14 = &stack0xfffffffc;
   local_8 = 0;
-  local_c = 0;
+  local_c = (char *)0x0;
   puStack_18 = &LAB_0060dfe1;
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;
   FUN_0040bd3c(source,&local_8);
-  uVar2 = local_8;
+  uVar1 = local_8;
   FUN_0040bd3c(substr,&local_c);
-  FUN_00405a04(local_c,uVar2);
-  puVar1 = puStack_14;
+  FUN_00405a04(local_c,uVar1);
   *in_FS_OFFSET = uStack_1c;
   puStack_14 = &LAB_0060dfe8;
+  array_ptr = &local_c;
   puStack_18 = (undefined1 *)0x60dfe0;
-  uVar3 = FUN_00405424(&local_c,2,puVar1);
-  return (bool)uVar3;
+  _System_LStrArrayClr(array_ptr,2);
+  return SUB41(array_ptr,0);
 }
 
 
@@ -73,7 +72,7 @@ int __stdcall StrLength(char *str)
 
 
 // --- StrPos  @0060deb4  body=86  c=0/3 ---
-//   callees: FUN_00405424, FUN_00405a04, FUN_0040bd3c
+//   callees: FUN_00405a04, FUN_0040bd3c, _System_LStrArrayClr
 
 
 /* DWS-native: function StrPos(const substr: String; const source: String): Integer */
@@ -81,37 +80,36 @@ int __stdcall StrLength(char *str)
 int __stdcall StrPos(char *substr,char *source)
 
 {
-  undefined1 *puVar1;
-  undefined4 uVar2;
-  int iVar3;
+  undefined4 uVar1;
+  char **array_ptr;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_1c;
   undefined1 *puStack_18;
   undefined1 *puStack_14;
-  undefined4 local_c;
+  char *local_c;
   undefined4 local_8;
   
   puStack_14 = &stack0xfffffffc;
   local_8 = 0;
-  local_c = 0;
+  local_c = (char *)0x0;
   puStack_18 = &LAB_0060df0a;
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;
   FUN_0040bd3c(source,&local_8);
-  uVar2 = local_8;
+  uVar1 = local_8;
   FUN_0040bd3c(substr,&local_c);
-  FUN_00405a04(local_c,uVar2);
-  puVar1 = puStack_14;
+  FUN_00405a04(local_c,uVar1);
   *in_FS_OFFSET = uStack_1c;
   puStack_14 = &LAB_0060df11;
+  array_ptr = &local_c;
   puStack_18 = (undefined1 *)0x60df09;
-  iVar3 = FUN_00405424(&local_c,2,puVar1);
-  return iVar3;
+  _System_LStrArrayClr(array_ptr,2);
+  return (int)array_ptr;
 }
 
 
 // --- StrPosEx  @0060df1c  body=89  c=0/3 ---
-//   callees: FUN_00405424, FUN_0040bd3c, FUN_00414a6c
+//   callees: FUN_0040bd3c, FUN_00414a6c, _System_LStrArrayClr
 
 
 /* DWS-native: function StrPosEx(const substr: String; const source: String; posfrom: Integer):
@@ -120,32 +118,31 @@ int __stdcall StrPos(char *substr,char *source)
 int __stdcall StrPosEx(char *substr,char *source,int posfrom)
 
 {
-  undefined1 *puVar1;
-  undefined4 uVar2;
-  int iVar3;
+  undefined4 uVar1;
+  char **array_ptr;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_1c;
   undefined1 *puStack_18;
   undefined1 *puStack_14;
-  undefined4 local_c;
+  char *local_c;
   undefined4 local_8;
   
   puStack_14 = &stack0xfffffffc;
   local_8 = 0;
-  local_c = 0;
+  local_c = (char *)0x0;
   puStack_18 = &LAB_0060df75;
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;
   FUN_0040bd3c(source,&local_8);
-  uVar2 = local_8;
+  uVar1 = local_8;
   FUN_0040bd3c(substr,&local_c);
-  FUN_00414a6c(local_c,uVar2,posfrom);
-  puVar1 = puStack_14;
+  FUN_00414a6c(local_c,uVar1,posfrom);
   *in_FS_OFFSET = uStack_1c;
   puStack_14 = &LAB_0060df7c;
+  array_ptr = &local_c;
   puStack_18 = (undefined1 *)0x60df74;
-  iVar3 = FUN_00405424(&local_c,2,puVar1);
-  return iVar3;
+  _System_LStrArrayClr(array_ptr,2);
+  return (int)array_ptr;
 }
 
 

@@ -64,10 +64,10 @@ void __stdcall MapSetCustomMaskSize(int w,int h)
 void __stdcall MapSetInfoStructReset(bool val)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  *(bool *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 0x8d) = val;
+  puVar1 = GetDMScriptRoot();
+  *(bool *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x8d) = val;
   return;
 }
 
@@ -81,10 +81,10 @@ void __stdcall MapSetInfoStructReset(bool val)
 void __stdcall MapSetInfoStructStore(bool val)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  *(bool *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 0x8c) = val;
+  puVar1 = GetDMScriptRoot();
+  *(bool *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x8c) = val;
   return;
 }
 
@@ -98,10 +98,10 @@ void __stdcall MapSetInfoStructStore(bool val)
 void __stdcall MapSetInitState(char *state)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  _System_LStrAsg(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 0x44,state);
+  puVar1 = GetDMScriptRoot();
+  _System_LStrAsg((char **)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x44),state);
   return;
 }
 
@@ -115,10 +115,10 @@ void __stdcall MapSetInitState(char *state)
 void __stdcall MapSetLoadFullState(char *state)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  _System_LStrAsg(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 0x50,state);
+  puVar1 = GetDMScriptRoot();
+  _System_LStrAsg((char **)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x50),state);
   return;
 }
 
@@ -132,10 +132,10 @@ void __stdcall MapSetLoadFullState(char *state)
 void __stdcall MapSetLoadState(char *state)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  _System_LStrAsg(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 0x4c,state);
+  puVar1 = GetDMScriptRoot();
+  _System_LStrAsg((char **)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x4c),state);
   return;
 }
 
@@ -149,10 +149,10 @@ void __stdcall MapSetLoadState(char *state)
 void __stdcall MapSetSaveState(char *state)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  _System_LStrAsg(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 0x48,state);
+  puVar1 = GetDMScriptRoot();
+  _System_LStrAsg((char **)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x48),state);
   return;
 }
 
@@ -166,10 +166,10 @@ void __stdcall MapSetSaveState(char *state)
 void __stdcall MapSetStackStore(bool val)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  *(bool *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 0x54) = val;
+  puVar1 = GetDMScriptRoot();
+  *(bool *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x54) = val;
   return;
 }
 
@@ -183,10 +183,10 @@ void __stdcall MapSetStackStore(bool val)
 void __stdcall MapSetStateMachineReset(bool val)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  *(bool *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 0x55) = val;
+  puVar1 = GetDMScriptRoot();
+  *(bool *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x55) = val;
   return;
 }
 
@@ -200,10 +200,10 @@ void __stdcall MapSetStateMachineReset(bool val)
 void __stdcall MapSetStateMachineStore(bool val)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  *(bool *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 0x56) = val;
+  puVar1 = GetDMScriptRoot();
+  *(bool *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x56) = val;
   return;
 }
 

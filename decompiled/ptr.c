@@ -74,24 +74,23 @@ undefined * __stdcall GetPtrFloat(float *v)
 undefined * __stdcall GetPtrFunction(char *func)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
-  undefined *puVar3;
   
   if (func == (char *)0x0) {
-    puVar3 = (undefined *)0x0;
+    puVar1 = (undefined *)0x0;
   }
   else {
-    uVar1 = GetDMScriptRoot();
-    iVar2 = FUN_0070e9fc(uVar1,func);
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_0070e9fc(puVar1,func);
     if (iVar2 == 0) {
-      puVar3 = (undefined *)0x0;
+      puVar1 = (undefined *)0x0;
     }
     else {
-      puVar3 = *(undefined **)(iVar2 + 0x14);
+      puVar1 = *(undefined **)(iVar2 + 0x14);
     }
   }
-  return puVar3;
+  return puVar1;
 }
 
 
@@ -104,12 +103,11 @@ undefined * __stdcall GetPtrFunction(char *func)
 undefined * __stdcall GetPtrGlobal(char *keyclass,char *keyvar)
 
 {
-  undefined4 uVar1;
-  undefined *puVar2;
+  undefined *puVar1;
   
-  uVar1 = GetDMScriptRoot();
-  puVar2 = (undefined *)FUN_0070ab9c(uVar1,keyclass,keyvar);
-  return puVar2;
+  puVar1 = GetDMScriptRoot();
+  puVar1 = (undefined *)FUN_0070ab9c(puVar1,keyclass,keyvar);
+  return puVar1;
 }
 
 

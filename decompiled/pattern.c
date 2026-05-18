@@ -28,21 +28,22 @@ bool __stdcall GetPatternInvMaskStand(char *patternname)
 
 {
   undefined1 uVar1;
-  int iVar2;
+  undefined *puVar2;
+  int iVar3;
   
-  iVar2 = GetDMScriptRoot();
-  if (*(int *)(iVar2 + 0x4c) == 0) {
+  puVar2 = GetDMScriptRoot();
+  if (*(int *)(puVar2 + 0x4c) == 0) {
     uVar1 = 0;
   }
   else {
-    iVar2 = GetDMScriptRoot();
-    iVar2 = FUN_0075d11c(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x50) + 0x168),
+    puVar2 = GetDMScriptRoot();
+    iVar3 = FUN_0075d11c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x168),
                          patternname);
-    if (iVar2 == 0) {
+    if (iVar3 == 0) {
       uVar1 = 0;
     }
     else {
-      uVar1 = *(undefined1 *)(iVar2 + 0x81);
+      uVar1 = *(undefined1 *)(iVar3 + 0x81);
     }
   }
   return (bool)uVar1;
@@ -59,16 +60,16 @@ bool __stdcall GetPatternMapValue(int i,int j)
 
 {
   undefined1 uVar1;
-  int iVar2;
+  undefined *puVar2;
   
-  iVar2 = GetDMScriptRoot();
-  if (*(int *)(iVar2 + 0x4c) == 0) {
+  puVar2 = GetDMScriptRoot();
+  if (*(int *)(puVar2 + 0x4c) == 0) {
     uVar1 = 0;
   }
   else {
-    iVar2 = GetDMScriptRoot();
+    puVar2 = GetDMScriptRoot();
     uVar1 = FUN_00764dd4(*(undefined4 *)
-                          (*(int *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x50) + 0x168) + 8),i,j);
+                          (*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x168) + 8),i,j);
   }
   return (bool)uVar1;
 }
@@ -83,24 +84,25 @@ bool __stdcall GetPatternMapValue(int i,int j)
 int __stdcall GetPatternMaskHeight(char *patternname)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) == 0) {
-    iVar1 = 0;
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) == 0) {
+    iVar2 = 0;
   }
   else {
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_0075d11c(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x50) + 0x168),
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_0075d11c(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x168),
                          patternname);
-    if (iVar1 == 0) {
-      iVar1 = 0;
+    if (iVar2 == 0) {
+      iVar2 = 0;
     }
     else {
-      iVar1 = *(int *)(iVar1 + 0x20);
+      iVar2 = *(int *)(iVar2 + 0x20);
     }
   }
-  return iVar1;
+  return iVar2;
 }
 
 
@@ -114,21 +116,22 @@ bool __stdcall GetPatternMaskStand(char *patternname)
 
 {
   undefined1 uVar1;
-  int iVar2;
+  undefined *puVar2;
+  int iVar3;
   
-  iVar2 = GetDMScriptRoot();
-  if (*(int *)(iVar2 + 0x4c) == 0) {
+  puVar2 = GetDMScriptRoot();
+  if (*(int *)(puVar2 + 0x4c) == 0) {
     uVar1 = 0;
   }
   else {
-    iVar2 = GetDMScriptRoot();
-    iVar2 = FUN_0075d11c(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x50) + 0x168),
+    puVar2 = GetDMScriptRoot();
+    iVar3 = FUN_0075d11c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x168),
                          patternname);
-    if (iVar2 == 0) {
+    if (iVar3 == 0) {
       uVar1 = 0;
     }
     else {
-      uVar1 = *(undefined1 *)(iVar2 + 0x80);
+      uVar1 = *(undefined1 *)(iVar3 + 0x80);
     }
   }
   return (bool)uVar1;
@@ -145,21 +148,22 @@ bool __stdcall GetPatternMaskValue(char *patternname,int i,int j)
 
 {
   undefined1 uVar1;
-  int iVar2;
+  undefined *puVar2;
+  int iVar3;
   
-  iVar2 = GetDMScriptRoot();
-  if (*(int *)(iVar2 + 0x4c) == 0) {
+  puVar2 = GetDMScriptRoot();
+  if (*(int *)(puVar2 + 0x4c) == 0) {
     uVar1 = 0;
   }
   else {
-    iVar2 = GetDMScriptRoot();
-    iVar2 = FUN_0075d11c(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x50) + 0x168),
+    puVar2 = GetDMScriptRoot();
+    iVar3 = FUN_0075d11c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x168),
                          patternname);
-    if (iVar2 == 0) {
+    if (iVar3 == 0) {
       uVar1 = 0;
     }
     else {
-      uVar1 = FUN_00755b88(iVar2,i,j);
+      uVar1 = FUN_00755b88(iVar3,i,j);
     }
   }
   return (bool)uVar1;
@@ -175,24 +179,25 @@ bool __stdcall GetPatternMaskValue(char *patternname,int i,int j)
 int __stdcall GetPatternMaskWidth(char *patternname)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) == 0) {
-    iVar1 = 0;
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) == 0) {
+    iVar2 = 0;
   }
   else {
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_0075d11c(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x50) + 0x168),
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_0075d11c(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x168),
                          patternname);
-    if (iVar1 == 0) {
-      iVar1 = 0;
+    if (iVar2 == 0) {
+      iVar2 = 0;
     }
     else {
-      iVar1 = *(int *)(iVar1 + 0x1c);
+      iVar2 = *(int *)(iVar2 + 0x1c);
     }
   }
-  return iVar1;
+  return iVar2;
 }
 
 
@@ -205,25 +210,26 @@ int __stdcall GetPatternMaskWidth(char *patternname)
 float __stdcall GetPatternOffsetX(char *patternname)
 
 {
-  int iVar1;
-  float fVar2;
+  undefined *puVar1;
+  int iVar2;
+  float fVar3;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) == 0) {
-    fVar2 = 0.0;
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) == 0) {
+    fVar3 = 0.0;
   }
   else {
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_0075d11c(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x50) + 0x168),
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_0075d11c(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x168),
                          patternname);
-    if (iVar1 == 0) {
-      fVar2 = 0.0;
+    if (iVar2 == 0) {
+      fVar3 = 0.0;
     }
     else {
-      fVar2 = *(float *)(iVar1 + 0x74);
+      fVar3 = *(float *)(iVar2 + 0x74);
     }
   }
-  return fVar2;
+  return fVar3;
 }
 
 
@@ -236,25 +242,26 @@ float __stdcall GetPatternOffsetX(char *patternname)
 float __stdcall GetPatternOffsetZ(char *patternname)
 
 {
-  int iVar1;
-  float fVar2;
+  undefined *puVar1;
+  int iVar2;
+  float fVar3;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) == 0) {
-    fVar2 = 0.0;
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) == 0) {
+    fVar3 = 0.0;
   }
   else {
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_0075d11c(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x50) + 0x168),
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_0075d11c(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x168),
                          patternname);
-    if (iVar1 == 0) {
-      fVar2 = 0.0;
+    if (iVar2 == 0) {
+      fVar3 = 0.0;
     }
     else {
-      fVar2 = *(float *)(iVar1 + 0x78);
+      fVar3 = *(float *)(iVar2 + 0x78);
     }
   }
-  return fVar2;
+  return fVar3;
 }
 
 
@@ -267,20 +274,18 @@ float __stdcall GetPatternOffsetZ(char *patternname)
 char * __stdcall GetPatternPlayerName(void)
 
 {
-  int iVar1;
-  char *pcVar2;
-  undefined4 in_stack_00000004;
+  undefined *puVar1;
+  char **in_stack_00000004;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) == 0) {
-    pcVar2 = (char *)_System_LStrClr(in_stack_00000004);
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) == 0) {
+    in_stack_00000004 = (char **)_System_LStrClr(in_stack_00000004);
   }
   else {
-    iVar1 = GetDMScriptRoot();
-    pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,
-                                     *(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x48));
+    puVar1 = GetDMScriptRoot();
+    _System_LStrAsg(in_stack_00000004,*(char **)(*(int *)(puVar1 + 0x4c) + 0x48));
   }
-  return pcVar2;
+  return (char *)in_stack_00000004;
 }
 
 
@@ -294,27 +299,28 @@ void __stdcall ResetPatternMap(bool val)
 
 {
   int iVar1;
-  int iVar2;
+  undefined *puVar2;
   int iVar3;
+  int iVar4;
   int local_c;
   int local_8;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) != 0) {
-    iVar1 = GetDMScriptRoot();
-    iVar1 = *(int *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x50) + 0x168) + 8);
+  puVar2 = GetDMScriptRoot();
+  if (*(int *)(puVar2 + 0x4c) != 0) {
+    puVar2 = GetDMScriptRoot();
+    iVar1 = *(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x168) + 8);
     local_c = *(int *)(iVar1 + 0xa4);
     if (-1 < local_c + -1) {
       local_8 = 0;
       do {
-        iVar2 = *(int *)(iVar1 + 0xa0);
-        if (-1 < iVar2 + -1) {
-          iVar3 = 0;
+        iVar3 = *(int *)(iVar1 + 0xa0);
+        if (-1 < iVar3 + -1) {
+          iVar4 = 0;
           do {
-            FUN_00764e04(iVar1,local_8,iVar3,val);
-            iVar3 = iVar3 + 1;
-            iVar2 = iVar2 + -1;
-          } while (iVar2 != 0);
+            FUN_00764e04(iVar1,local_8,iVar4,val);
+            iVar4 = iVar4 + 1;
+            iVar3 = iVar3 + -1;
+          } while (iVar3 != 0);
         }
         local_8 = local_8 + 1;
         local_c = local_c + -1;
@@ -334,8 +340,7 @@ void __stdcall ResetPatternMap(bool val)
 void __stdcall SetPatternPlayerName(char *name)
 
 {
-  undefined1 *puVar1;
-  int iVar2;
+  undefined *puVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_10;
   undefined1 *puStack_c;
@@ -347,16 +352,15 @@ void __stdcall SetPatternPlayerName(char *name)
   uStack_10 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_10;
   puStack_8 = &stack0xfffffffc;
-  iVar2 = GetDMScriptRoot();
-  if (*(int *)(iVar2 + 0x4c) != 0) {
-    iVar2 = GetDMScriptRoot();
-    _System_LStrAsg(*(int *)(iVar2 + 0x4c) + 0x48,name);
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
+    puVar1 = GetDMScriptRoot();
+    _System_LStrAsg((char **)(*(int *)(puVar1 + 0x4c) + 0x48),name);
   }
-  puVar1 = puStack_8;
   *in_FS_OFFSET = uStack_10;
   puStack_8 = &LAB_006b8164;
   puStack_c = (undefined1 *)0x6b815c;
-  _System_LStrClr(&name,uStack_10,puVar1);
+  _System_LStrClr(&name);
   return;
 }
 

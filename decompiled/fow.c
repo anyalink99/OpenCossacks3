@@ -41,15 +41,16 @@
 void __stdcall AddFOWObjects(int hnd)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  iVar1 = FUN_0089df38(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x118) + 200) + 0x44),hnd);
-  if (iVar1 == -1) {
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-    FUN_0089dd90(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x118) + 200) + 0x44),hnd);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  iVar2 = FUN_0089df38(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x118) + 200) + 0x44),hnd);
+  if (iVar2 == -1) {
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+    FUN_0089dd90(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x118) + 200) + 0x44),hnd);
   }
   return;
 }
@@ -64,15 +65,16 @@ void __stdcall AddFOWObjects(int hnd)
 void __stdcall AddFOWPlayers(int hnd)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  iVar1 = FUN_0089df38(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x118) + 200) + 0x40),hnd);
-  if (iVar1 == -1) {
-    iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-    FUN_0089dd90(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x118) + 200) + 0x40),hnd);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  iVar2 = FUN_0089df38(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x118) + 200) + 0x40),hnd);
+  if (iVar2 == -1) {
+    puVar1 = GetDMScriptRoot();
+    iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+    FUN_0089dd90(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x118) + 200) + 0x40),hnd);
   }
   return;
 }
@@ -87,11 +89,12 @@ void __stdcall AddFOWPlayers(int hnd)
 void __stdcall ClearFOWObjects(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  (**(code **)(**(int **)(*(int *)(*(int *)(iVar1 + 0x118) + 200) + 0x44) + 0x48))();
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  (**(code **)(**(int **)(*(int *)(*(int *)(iVar2 + 0x118) + 200) + 0x44) + 0x48))();
   return;
 }
 
@@ -105,11 +108,12 @@ void __stdcall ClearFOWObjects(void)
 void __stdcall ClearFOWPlayers(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  (**(code **)(**(int **)(*(int *)(*(int *)(iVar1 + 0x118) + 200) + 0x40) + 0x48))();
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  (**(code **)(**(int **)(*(int *)(*(int *)(iVar2 + 0x118) + 200) + 0x40) + 0x48))();
   return;
 }
 
@@ -123,11 +127,12 @@ void __stdcall ClearFOWPlayers(void)
 void __stdcall FOWBuildFull(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  FUN_00763070(*(undefined4 *)(iVar1 + 0x118));
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  FUN_00763070(*(undefined4 *)(iVar2 + 0x118));
   return;
 }
 
@@ -141,20 +146,21 @@ void __stdcall FOWBuildFull(void)
 void __stdcall GetFOWColor(float *r,float g,float b,float a)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *r = *(float *)(*(int *)(iVar1 + 0x118) + 0xb4);
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *(undefined4 *)g = *(undefined4 *)(*(int *)(iVar1 + 0x118) + 0xb8);
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *(undefined4 *)b = *(undefined4 *)(*(int *)(iVar1 + 0x118) + 0xbc);
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *(undefined4 *)a = *(undefined4 *)(*(int *)(iVar1 + 0x118) + 0xc0);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *r = *(float *)(*(int *)(iVar2 + 0x118) + 0xb4);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *(undefined4 *)g = *(undefined4 *)(*(int *)(iVar2 + 0x118) + 0xb8);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *(undefined4 *)b = *(undefined4 *)(*(int *)(iVar2 + 0x118) + 0xbc);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *(undefined4 *)a = *(undefined4 *)(*(int *)(iVar2 + 0x118) + 0xc0);
   return;
 }
 
@@ -168,11 +174,12 @@ void __stdcall GetFOWColor(float *r,float g,float b,float a)
 bool __stdcall GetFOWDateTime(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  return (bool)*(undefined1 *)(*(int *)(iVar1 + 0x118) + 0x110);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  return (bool)*(undefined1 *)(*(int *)(iVar2 + 0x118) + 0x110);
 }
 
 
@@ -185,11 +192,12 @@ bool __stdcall GetFOWDateTime(void)
 int __stdcall GetFOWDefDov(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  return *(int *)(*(int *)(*(int *)(iVar1 + 0x118) + 200) + 0x4c);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  return *(int *)(*(int *)(*(int *)(iVar2 + 0x118) + 200) + 0x4c);
 }
 
 
@@ -202,14 +210,15 @@ int __stdcall GetFOWDefDov(void)
 char * __stdcall GetFOWDovFunc(void)
 
 {
-  int iVar1;
-  char *pcVar2;
+  undefined *puVar1;
+  int iVar2;
+  char *pcVar3;
   undefined4 in_stack_00000004;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  pcVar2 = (char *)FUN_007620c4(*(undefined4 *)(*(int *)(iVar1 + 0x118) + 200),in_stack_00000004);
-  return pcVar2;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  pcVar3 = (char *)FUN_007620c4(*(undefined4 *)(*(int *)(iVar2 + 0x118) + 200),in_stack_00000004);
+  return pcVar3;
 }
 
 
@@ -222,11 +231,12 @@ char * __stdcall GetFOWDovFunc(void)
 float __stdcall GetFOWElevation(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  return *(float *)(*(int *)(iVar1 + 0x118) + 0xac);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  return *(float *)(*(int *)(iVar2 + 0x118) + 0xac);
 }
 
 
@@ -240,10 +250,10 @@ bool __stdcall GetFOWEnable(void)
 
 {
   undefined1 uVar1;
-  int iVar2;
+  undefined *puVar2;
   
-  iVar2 = GetDMScriptRoot();
-  FUN_007101f0(*(undefined4 *)(iVar2 + 0x4c));
+  puVar2 = GetDMScriptRoot();
+  FUN_007101f0(*(undefined4 *)(puVar2 + 0x4c));
   uVar1 = FUN_005db29c();
   return (bool)uVar1;
 }
@@ -258,11 +268,12 @@ bool __stdcall GetFOWEnable(void)
 int __stdcall GetFOWFillMaxNum(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  return *(int *)(*(int *)(*(int *)(iVar1 + 0x118) + 200) + 0x60);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  return *(int *)(*(int *)(*(int *)(iVar2 + 0x118) + 200) + 0x60);
 }
 
 
@@ -275,11 +286,12 @@ int __stdcall GetFOWFillMaxNum(void)
 float __stdcall GetFOWLerpFactor(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  return *(float *)(*(int *)(iVar1 + 0x118) + 0xa8);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  return *(float *)(*(int *)(iVar2 + 0x118) + 0xa8);
 }
 
 
@@ -293,20 +305,21 @@ float __stdcall GetFOWLerpFactor(void)
 void __stdcall GetFOWSmooth(bool *pcfsmooth,float *pcffactor,bool *aasmooth,float *aafactor)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *pcfsmooth = *(bool *)(*(int *)(iVar1 + 0x118) + 0x111);
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *pcffactor = *(float *)(*(int *)(iVar1 + 0x118) + 0x114);
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *aasmooth = *(bool *)(*(int *)(iVar1 + 0x118) + 0x118);
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *aafactor = *(float *)(*(int *)(iVar1 + 0x118) + 0x11c);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *pcfsmooth = *(bool *)(*(int *)(iVar2 + 0x118) + 0x111);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *pcffactor = *(float *)(*(int *)(iVar2 + 0x118) + 0x114);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *aasmooth = *(bool *)(*(int *)(iVar2 + 0x118) + 0x118);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *aafactor = *(float *)(*(int *)(iVar2 + 0x118) + 0x11c);
   return;
 }
 
@@ -320,11 +333,12 @@ void __stdcall GetFOWSmooth(bool *pcfsmooth,float *pcffactor,bool *aasmooth,floa
 bool __stdcall GetFOWTextured(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  return (bool)*(undefined1 *)(*(int *)(iVar1 + 0x118) + 0xb0);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  return (bool)*(undefined1 *)(*(int *)(iVar2 + 0x118) + 0xb0);
 }
 
 
@@ -338,27 +352,28 @@ bool __stdcall GetFOWTextured(void)
 void __stdcall SetFOWColor(float r,float g,float b,float a)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   undefined4 in_ECX;
   undefined4 in_EDX;
-  undefined4 *puVar2;
   undefined4 *puVar3;
-  byte bVar4;
+  undefined4 *puVar4;
+  byte bVar5;
   undefined4 auStackY_17f0 [1521];
   undefined4 local_14;
   
-  bVar4 = 0;
+  bVar5 = 0;
   FUN_004a21e8(&stack0xffffffec,in_EDX,in_ECX,a,b,g,r);
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  puVar2 = (undefined4 *)(*(int *)(iVar1 + 0x118) + 0xb8 + (uint)bVar4 * -8);
-  *(undefined4 *)(*(int *)(iVar1 + 0x118) + 0xb4) = local_14;
-  puVar3 = puVar2 + (uint)bVar4 * -2 + 1;
-  *puVar2 = *(undefined4 *)((int)&stack0xfffffff0 + (uint)bVar4 * 0xfffffffe * 4);
-  *puVar3 = *(undefined4 *)(&stack0xfffffff4 + (uint)bVar4 * -8 + (uint)bVar4 * -8);
-  puVar3[(uint)bVar4 * -2 + 1] =
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  puVar3 = (undefined4 *)(*(int *)(iVar2 + 0x118) + 0xb8 + (uint)bVar5 * -8);
+  *(undefined4 *)(*(int *)(iVar2 + 0x118) + 0xb4) = local_14;
+  puVar4 = puVar3 + (uint)bVar5 * -2 + 1;
+  *puVar3 = *(undefined4 *)((int)&stack0xfffffff0 + (uint)bVar5 * 0xfffffffe * 4);
+  *puVar4 = *(undefined4 *)(&stack0xfffffff4 + (uint)bVar5 * -8 + (uint)bVar5 * -8);
+  puVar4[(uint)bVar5 * -2 + 1] =
        *(undefined4 *)
-        ((int)(&stack0xfffffff4 + (uint)bVar4 * -8 + (uint)bVar4 * -8) + ((uint)bVar4 * -2 + 1) * 4)
+        ((int)(&stack0xfffffff4 + (uint)bVar5 * -8 + (uint)bVar5 * -8) + ((uint)bVar5 * -2 + 1) * 4)
   ;
   return;
 }
@@ -373,11 +388,12 @@ void __stdcall SetFOWColor(float r,float g,float b,float a)
 void __stdcall SetFOWDateTime(bool val)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *(bool *)(*(int *)(iVar1 + 0x118) + 0x110) = val;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *(bool *)(*(int *)(iVar2 + 0x118) + 0x110) = val;
   return;
 }
 
@@ -391,11 +407,12 @@ void __stdcall SetFOWDateTime(bool val)
 void __stdcall SetFOWDefDov(int val)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *(int *)(*(int *)(*(int *)(iVar1 + 0x118) + 200) + 0x4c) = val;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *(int *)(*(int *)(*(int *)(iVar2 + 0x118) + 200) + 0x4c) = val;
   return;
 }
 
@@ -409,7 +426,7 @@ void __stdcall SetFOWDefDov(int val)
 void __stdcall SetFOWDovFunc(char *val)
 
 {
-  undefined1 *puVar1;
+  undefined *puVar1;
   int iVar2;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_10;
@@ -422,14 +439,13 @@ void __stdcall SetFOWDovFunc(char *val)
   uStack_10 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_10;
   puStack_8 = &stack0xfffffffc;
-  iVar2 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(iVar2 + 0x4c));
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
   FUN_007620ec(*(undefined4 *)(*(int *)(iVar2 + 0x118) + 200),val);
-  puVar1 = puStack_8;
   *in_FS_OFFSET = uStack_10;
   puStack_8 = &LAB_006b8413;
   puStack_c = (undefined1 *)0x6b840b;
-  _System_LStrClr(&val,uStack_10,puVar1);
+  _System_LStrClr(&val);
   return;
 }
 
@@ -443,11 +459,12 @@ void __stdcall SetFOWDovFunc(char *val)
 void __stdcall SetFOWElevation(float val)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *(float *)(*(int *)(iVar1 + 0x118) + 0xac) = val;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *(float *)(*(int *)(iVar2 + 0x118) + 0xac) = val;
   return;
 }
 
@@ -461,11 +478,11 @@ void __stdcall SetFOWElevation(float val)
 void __stdcall SetFOWEnable(bool val)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 uVar2;
   
-  iVar1 = GetDMScriptRoot();
-  uVar2 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
+  puVar1 = GetDMScriptRoot();
+  uVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
   FUN_005db2a8(uVar2,val);
   return;
 }
@@ -480,11 +497,12 @@ void __stdcall SetFOWEnable(bool val)
 void __stdcall SetFOWFillMaxNum(int val)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *(int *)(*(int *)(*(int *)(iVar1 + 0x118) + 200) + 0x60) = val;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *(int *)(*(int *)(*(int *)(iVar2 + 0x118) + 200) + 0x60) = val;
   return;
 }
 
@@ -498,11 +516,12 @@ void __stdcall SetFOWFillMaxNum(int val)
 void __stdcall SetFOWLerpFactor(float val)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *(float *)(*(int *)(iVar1 + 0x118) + 0xa8) = val;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *(float *)(*(int *)(iVar2 + 0x118) + 0xa8) = val;
   return;
 }
 
@@ -517,20 +536,21 @@ void __stdcall SetFOWLerpFactor(float val)
 void __stdcall SetFOWSmooth(bool pcfsmooth,float pcffactor,bool aasmooth,float aafactor)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *(bool *)(*(int *)(iVar1 + 0x118) + 0x111) = pcfsmooth;
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *(float *)(*(int *)(iVar1 + 0x118) + 0x114) = pcffactor;
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *(bool *)(*(int *)(iVar1 + 0x118) + 0x118) = aasmooth;
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *(float *)(*(int *)(iVar1 + 0x118) + 0x11c) = aafactor;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *(bool *)(*(int *)(iVar2 + 0x118) + 0x111) = pcfsmooth;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *(float *)(*(int *)(iVar2 + 0x118) + 0x114) = pcffactor;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *(bool *)(*(int *)(iVar2 + 0x118) + 0x118) = aasmooth;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *(float *)(*(int *)(iVar2 + 0x118) + 0x11c) = aafactor;
   return;
 }
 
@@ -544,11 +564,12 @@ void __stdcall SetFOWSmooth(bool pcfsmooth,float pcffactor,bool aasmooth,float a
 void __stdcall SetFOWTextured(bool val)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_007101f0(*(undefined4 *)(iVar1 + 0x4c));
-  *(bool *)(*(int *)(iVar1 + 0x118) + 0xb0) = val;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
+  *(bool *)(*(int *)(iVar2 + 0x118) + 0xb0) = val;
   return;
 }
 

@@ -41,18 +41,18 @@
 float __stdcall GetStretchBrushAngleByDir(float dirx,float diry)
 
 {
-  int iVar1;
+  undefined *puVar1;
   float fVar2;
   undefined1 local_14 [16];
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x68) + 0x120) == 0) {
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0x120) == 0) {
     fVar2 = 0.0;
   }
   else {
     FUN_004a2144(local_14);
-    iVar1 = GetDMScriptRoot();
-    fVar2 = (float)FUN_00792458(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x68) + 0x120),
+    puVar1 = GetDMScriptRoot();
+    fVar2 = (float)FUN_00792458(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0x120),
                                 local_14);
   }
   return fVar2;
@@ -68,12 +68,12 @@ float __stdcall GetStretchBrushAngleByDir(float dirx,float diry)
 int __stdcall GetStretchBrushCollisionPriority(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x68) + 0x120) != 0) {
-    iVar1 = GetDMScriptRoot();
-    return *(int *)(*(int *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x68) + 0x120) + 0x38) +
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0x120) != 0) {
+    puVar1 = GetDMScriptRoot();
+    return *(int *)(*(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0x120) + 0x38) +
                    0x14);
   }
   return 0;
@@ -90,19 +90,19 @@ int __stdcall GetStretchBrushCollisionPriority(void)
 void __stdcall GetStretchBrushDirByAngle(float angle,float *dirx,float *diry)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 extraout_ECX;
   float local_10 [2];
   float local_8;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x68) + 0x120) == 0) {
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0x120) == 0) {
     *dirx = 0.0;
     *diry = 0.0;
   }
   else {
-    iVar1 = GetDMScriptRoot();
-    FUN_007924e0(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x68) + 0x120),local_10,
+    puVar1 = GetDMScriptRoot();
+    FUN_007924e0(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0x120),local_10,
                  extraout_ECX,angle);
     *dirx = local_10[0];
     *diry = local_8;
@@ -122,11 +122,12 @@ void __stdcall GetStretchBrushDirection(float *dirx,float *diry,float *dirz)
 
 {
   int iVar1;
+  undefined *puVar2;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x68) + 0x120) != 0) {
-    iVar1 = GetDMScriptRoot();
-    iVar1 = *(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x68) + 0x120);
+  puVar2 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x68) + 0x120) != 0) {
+    puVar2 = GetDMScriptRoot();
+    iVar1 = *(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x68) + 0x120);
     *dirx = *(float *)(iVar1 + 0x10);
     *diry = *(float *)(iVar1 + 0x14);
     *dirz = *(float *)(iVar1 + 0x18);
@@ -144,11 +145,12 @@ void __stdcall GetStretchBrushDirection(float *dirx,float *diry,float *dirz)
 bool __stdcall GetStretchBrushFadeIn(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00742070(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x68));
-  return (bool)*(undefined1 *)(iVar1 + 0xf6);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00742070(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x68));
+  return (bool)*(undefined1 *)(iVar2 + 0xf6);
 }
 
 
@@ -161,11 +163,12 @@ bool __stdcall GetStretchBrushFadeIn(void)
 float __stdcall GetStretchBrushFadeInTime(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00742070(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x68));
-  return *(float *)(iVar1 + 0xe8);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00742070(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x68));
+  return *(float *)(iVar2 + 0xe8);
 }
 
 
@@ -178,11 +181,12 @@ float __stdcall GetStretchBrushFadeInTime(void)
 float __stdcall GetStretchBrushFadeTime(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00742070(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x68));
-  return *(float *)(iVar1 + 0xe4);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00742070(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x68));
+  return *(float *)(iVar2 + 0xe4);
 }
 
 
@@ -195,10 +199,10 @@ float __stdcall GetStretchBrushFadeTime(void)
 bool __stdcall GetStretchBrushLocked(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  return (bool)*(undefined1 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x68) + 0x160);
+  puVar1 = GetDMScriptRoot();
+  return (bool)*(undefined1 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0x160);
 }
 
 
@@ -211,23 +215,22 @@ bool __stdcall GetStretchBrushLocked(void)
 char * __stdcall GetStretchBrushTestPriorityOption(void)
 
 {
-  int iVar1;
-  char *pcVar2;
-  undefined4 in_stack_00000004;
+  undefined *puVar1;
+  char **in_stack_00000004;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x68) + 0x120) == 0) {
-    pcVar2 = (char *)_System_LStrClr(in_stack_00000004);
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0x120) == 0) {
+    in_stack_00000004 = (char **)_System_LStrClr(in_stack_00000004);
   }
   else {
-    iVar1 = GetDMScriptRoot();
-    pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,
-                                     *(undefined4 *)
-                                      (PTR_PTR_008fbde0 +
-                                      (uint)*(byte *)(*(int *)(*(int *)(*(int *)(*(int *)(iVar1 + 
-                                                  0x4c) + 0x68) + 0x120) + 0x38) + 0x28) * 4));
+    puVar1 = GetDMScriptRoot();
+    _System_LStrAsg(in_stack_00000004,
+                    *(char **)(PTR_PTR_008fbde0 +
+                              (uint)*(byte *)(*(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) +
+                                                                        0x68) + 0x120) + 0x38) +
+                                             0x28) * 4));
   }
-  return pcVar2;
+  return (char *)in_stack_00000004;
 }
 
 
@@ -240,11 +243,12 @@ char * __stdcall GetStretchBrushTestPriorityOption(void)
 bool __stdcall GetStretchBrushUseGrid(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00742070(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x68));
-  return (bool)*(undefined1 *)(iVar1 + 0x10d);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00742070(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x68));
+  return (bool)*(undefined1 *)(iVar2 + 0x10d);
 }
 
 
@@ -257,14 +261,14 @@ bool __stdcall GetStretchBrushUseGrid(void)
 void __stdcall GetStretchCoord(float *x,float *y,float *z)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  *x = *(float *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x68) + 0x154);
-  iVar1 = GetDMScriptRoot();
-  *y = *(float *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x68) + 0x158);
-  iVar1 = GetDMScriptRoot();
-  *z = *(float *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x68) + 0x15c);
+  puVar1 = GetDMScriptRoot();
+  *x = *(float *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0x154);
+  puVar1 = GetDMScriptRoot();
+  *y = *(float *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0x158);
+  puVar1 = GetDMScriptRoot();
+  *z = *(float *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0x15c);
   return;
 }
 
@@ -278,12 +282,12 @@ void __stdcall GetStretchCoord(float *x,float *y,float *z)
 int __stdcall GetStretchGameObject(void)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x68) + 0x150) != 0) {
-    iVar1 = GetDMScriptRoot();
-    return *(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x68) + 0x150);
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0x150) != 0) {
+    puVar1 = GetDMScriptRoot();
+    return *(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0x150);
   }
   return 0;
 }
@@ -298,29 +302,29 @@ int __stdcall GetStretchGameObject(void)
 bool __stdcall GetStretchGridValueByGroupHandle(int grhandle,int row,int col)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
   int iVar4;
   int iVar5;
   int iVar6;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
-    iVar3 = GetDMScriptRoot();
-    iVar4 = FUN_00742070(*(undefined4 *)(*(int *)(iVar3 + 0x4c) + 0x68));
-    iVar3 = *(int *)(*(int *)(iVar4 + 0xa0) + 0xc);
-    if (-1 < iVar3) {
-      iVar3 = iVar3 + 1;
-      iVar6 = 0;
+    puVar1 = GetDMScriptRoot();
+    iVar3 = FUN_00742070(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x68));
+    iVar6 = *(int *)(*(int *)(iVar3 + 0xa0) + 0xc);
+    if (-1 < iVar6) {
+      iVar6 = iVar6 + 1;
+      iVar5 = 0;
       do {
-        iVar5 = FUN_0079ac88(*(undefined4 *)(iVar4 + 0xa0),iVar6);
-        if (*(int *)(iVar5 + 4) == iVar2) {
+        iVar4 = FUN_0079ac88(*(undefined4 *)(iVar3 + 0xa0),iVar5);
+        if (*(int *)(iVar4 + 4) == iVar2) {
           if (row < 0) {
             return false;
           }
-          iVar2 = FUN_0079ac88(*(undefined4 *)(iVar4 + 0xa0),iVar6);
+          iVar2 = FUN_0079ac88(*(undefined4 *)(iVar3 + 0xa0),iVar5);
           iVar2 = FUN_00406b7c(*(undefined4 *)(iVar2 + 0x6c));
           if (iVar2 < row) {
             return false;
@@ -328,17 +332,17 @@ bool __stdcall GetStretchGridValueByGroupHandle(int grhandle,int row,int col)
           if (col < 0) {
             return false;
           }
-          iVar2 = FUN_0079ac88(*(undefined4 *)(iVar4 + 0xa0),iVar6);
+          iVar2 = FUN_0079ac88(*(undefined4 *)(iVar3 + 0xa0),iVar5);
           iVar2 = FUN_00406b7c(*(undefined4 *)(*(int *)(iVar2 + 0x6c) + row * 4));
           if (iVar2 < col) {
             return false;
           }
-          iVar2 = FUN_0079ac88(*(undefined4 *)(iVar4 + 0xa0),iVar6);
+          iVar2 = FUN_0079ac88(*(undefined4 *)(iVar3 + 0xa0),iVar5);
           return (bool)*(undefined1 *)(*(int *)(*(int *)(iVar2 + 0x6c) + row * 4) + col);
         }
-        iVar6 = iVar6 + 1;
-        iVar3 = iVar3 + -1;
-      } while (iVar3 != 0);
+        iVar5 = iVar5 + 1;
+        iVar6 = iVar6 + -1;
+      } while (iVar6 != 0);
     }
   }
   return false;
@@ -354,12 +358,12 @@ bool __stdcall GetStretchGridValueByGroupHandle(int grhandle,int row,int col)
 void __stdcall SetStretchBrushCollisionPriority(int val)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x68) + 0x120) != 0) {
-    iVar1 = GetDMScriptRoot();
-    *(int *)(*(int *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x68) + 0x120) + 0x38) + 0x14) =
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0x120) != 0) {
+    puVar1 = GetDMScriptRoot();
+    *(int *)(*(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0x120) + 0x38) + 0x14) =
          val;
   }
   return;
@@ -375,11 +379,12 @@ void __stdcall SetStretchBrushCollisionPriority(int val)
 void __stdcall SetStretchBrushFadeIn(bool value)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00742070(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x68));
-  *(bool *)(iVar1 + 0xf6) = value;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00742070(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x68));
+  *(bool *)(iVar2 + 0xf6) = value;
   return;
 }
 
@@ -393,12 +398,12 @@ void __stdcall SetStretchBrushFadeIn(bool value)
 void __stdcall SetStretchBrushFadeInTime(float value)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 extraout_ECX;
   undefined4 extraout_EDX;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_00742070(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x68),extraout_EDX,extraout_ECX,value);
+  puVar1 = GetDMScriptRoot();
+  FUN_00742070(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x68),extraout_EDX,extraout_ECX,value);
   FUN_00795dc0();
   return;
 }
@@ -413,12 +418,12 @@ void __stdcall SetStretchBrushFadeInTime(float value)
 void __stdcall SetStretchBrushFadeTime(float value)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 extraout_ECX;
   undefined4 extraout_EDX;
   
-  iVar1 = GetDMScriptRoot();
-  FUN_00742070(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x68),extraout_EDX,extraout_ECX,value);
+  puVar1 = GetDMScriptRoot();
+  FUN_00742070(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x68),extraout_EDX,extraout_ECX,value);
   FUN_00795d64();
   return;
 }
@@ -433,10 +438,10 @@ void __stdcall SetStretchBrushFadeTime(float value)
 void __stdcall SetStretchBrushLocked(bool value)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  *(bool *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x68) + 0x160) = value;
+  puVar1 = GetDMScriptRoot();
+  *(bool *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0x160) = value;
   return;
 }
 
@@ -451,6 +456,7 @@ void __stdcall SetStretchBrushLockedEnd(float endx,float endy,float endz)
 
 {
   int iVar1;
+  undefined *puVar2;
   undefined4 in_ECX;
   undefined4 in_EDX;
   undefined4 local_10;
@@ -458,8 +464,8 @@ void __stdcall SetStretchBrushLockedEnd(float endx,float endy,float endz)
   undefined4 local_8;
   
   FUN_004a2144(&local_10,in_EDX,in_ECX,endz,endy,endx);
-  iVar1 = GetDMScriptRoot();
-  iVar1 = *(int *)(*(int *)(iVar1 + 0x4c) + 0x68);
+  puVar2 = GetDMScriptRoot();
+  iVar1 = *(int *)(*(int *)(puVar2 + 0x4c) + 0x68);
   *(undefined4 *)(iVar1 + 0x170) = local_10;
   *(undefined4 *)(iVar1 + 0x174) = local_c;
   *(undefined4 *)(iVar1 + 0x178) = local_8;
@@ -476,10 +482,10 @@ void __stdcall SetStretchBrushLockedEnd(float endx,float endy,float endz)
 void __stdcall SetStretchBrushLockedOffset(float value)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  *(float *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x68) + 0x17c) = value;
+  puVar1 = GetDMScriptRoot();
+  *(float *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0x17c) = value;
   return;
 }
 
@@ -494,6 +500,7 @@ void __stdcall SetStretchBrushLockedOffsetDir(float dirx,float diry,float dirz)
 
 {
   int iVar1;
+  undefined *puVar2;
   undefined4 in_ECX;
   undefined4 in_EDX;
   undefined4 local_10;
@@ -501,8 +508,8 @@ void __stdcall SetStretchBrushLockedOffsetDir(float dirx,float diry,float dirz)
   undefined4 local_8;
   
   FUN_004a2144(&local_10,in_EDX,in_ECX,dirz,diry,dirx);
-  iVar1 = GetDMScriptRoot();
-  iVar1 = *(int *)(*(int *)(iVar1 + 0x4c) + 0x68);
+  puVar2 = GetDMScriptRoot();
+  iVar1 = *(int *)(*(int *)(puVar2 + 0x4c) + 0x68);
   *(undefined4 *)(iVar1 + 0x180) = local_10;
   *(undefined4 *)(iVar1 + 0x184) = local_c;
   *(undefined4 *)(iVar1 + 0x188) = local_8;
@@ -520,6 +527,7 @@ void __stdcall SetStretchBrushLockedStart(float startx,float starty,float startz
 
 {
   int iVar1;
+  undefined *puVar2;
   undefined4 in_ECX;
   undefined4 in_EDX;
   undefined4 local_10;
@@ -527,8 +535,8 @@ void __stdcall SetStretchBrushLockedStart(float startx,float starty,float startz
   undefined4 local_8;
   
   FUN_004a2144(&local_10,in_EDX,in_ECX,startz,starty,startx);
-  iVar1 = GetDMScriptRoot();
-  iVar1 = *(int *)(*(int *)(iVar1 + 0x4c) + 0x68);
+  puVar2 = GetDMScriptRoot();
+  iVar1 = *(int *)(*(int *)(puVar2 + 0x4c) + 0x68);
   *(undefined4 *)(iVar1 + 0x164) = local_10;
   *(undefined4 *)(iVar1 + 0x168) = local_c;
   *(undefined4 *)(iVar1 + 0x16c) = local_8;
@@ -545,9 +553,9 @@ void __stdcall SetStretchBrushLockedStart(float startx,float starty,float startz
 void __stdcall SetStretchBrushTestPriorityOption(char *val)
 
 {
-  undefined1 *puVar1;
+  int iVar1;
   undefined1 uVar2;
-  int iVar3;
+  undefined *puVar3;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_14;
   undefined1 *puStack_10;
@@ -559,18 +567,17 @@ void __stdcall SetStretchBrushTestPriorityOption(char *val)
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
   puStack_c = &stack0xfffffffc;
-  iVar3 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(iVar3 + 0x4c) + 0x68) + 0x120) != 0) {
-    iVar3 = GetDMScriptRoot();
-    iVar3 = *(int *)(*(int *)(*(int *)(*(int *)(iVar3 + 0x4c) + 0x68) + 0x120) + 0x38);
-    uVar2 = FUN_00895358(PTR_PTR_008fbde0,7,val,*(undefined1 *)(iVar3 + 0x28));
-    *(undefined1 *)(iVar3 + 0x28) = uVar2;
+  puVar3 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x68) + 0x120) != 0) {
+    puVar3 = GetDMScriptRoot();
+    iVar1 = *(int *)(*(int *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x68) + 0x120) + 0x38);
+    uVar2 = FUN_00895358(PTR_PTR_008fbde0,7,val,*(undefined1 *)(iVar1 + 0x28));
+    *(undefined1 *)(iVar1 + 0x28) = uVar2;
   }
-  puVar1 = puStack_c;
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006ab31a;
   puStack_10 = (undefined1 *)0x6ab312;
-  _System_LStrClr(&val,uStack_14,puVar1);
+  _System_LStrClr(&val);
   return;
 }
 
@@ -584,11 +591,12 @@ void __stdcall SetStretchBrushTestPriorityOption(char *val)
 void __stdcall SetStretchBrushUseGrid(bool value)
 
 {
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00742070(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x68));
-  *(bool *)(iVar1 + 0x10d) = value;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00742070(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x68));
+  *(bool *)(iVar2 + 0x10d) = value;
   return;
 }
 
@@ -603,29 +611,29 @@ void __stdcall SetStretchBrushUseGrid(bool value)
 void __stdcall SetStretchGridValueByGroupHandle(int grhandle,int row,int col,bool val)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   int iVar2;
   int iVar3;
   int iVar4;
   int iVar5;
   int iVar6;
   
-  uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(uVar1,grhandle);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007060d8(puVar1,grhandle);
   if (iVar2 != 0) {
-    iVar3 = GetDMScriptRoot();
-    iVar4 = FUN_00742070(*(undefined4 *)(*(int *)(iVar3 + 0x4c) + 0x68));
-    iVar3 = *(int *)(*(int *)(iVar4 + 0xa0) + 0xc);
-    if (-1 < iVar3) {
-      iVar3 = iVar3 + 1;
-      iVar6 = 0;
+    puVar1 = GetDMScriptRoot();
+    iVar3 = FUN_00742070(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x68));
+    iVar6 = *(int *)(*(int *)(iVar3 + 0xa0) + 0xc);
+    if (-1 < iVar6) {
+      iVar6 = iVar6 + 1;
+      iVar5 = 0;
       do {
-        iVar5 = FUN_0079ac88(*(undefined4 *)(iVar4 + 0xa0),iVar6);
-        if (*(int *)(iVar5 + 4) == iVar2) {
+        iVar4 = FUN_0079ac88(*(undefined4 *)(iVar3 + 0xa0),iVar5);
+        if (*(int *)(iVar4 + 4) == iVar2) {
           if (row < 0) {
             return;
           }
-          iVar2 = FUN_0079ac88(*(undefined4 *)(iVar4 + 0xa0),iVar6);
+          iVar2 = FUN_0079ac88(*(undefined4 *)(iVar3 + 0xa0),iVar5);
           iVar2 = FUN_00406b7c(*(undefined4 *)(iVar2 + 0x6c));
           if (iVar2 < row) {
             return;
@@ -633,18 +641,18 @@ void __stdcall SetStretchGridValueByGroupHandle(int grhandle,int row,int col,boo
           if (col < 0) {
             return;
           }
-          iVar2 = FUN_0079ac88(*(undefined4 *)(iVar4 + 0xa0),iVar6);
+          iVar2 = FUN_0079ac88(*(undefined4 *)(iVar3 + 0xa0),iVar5);
           iVar2 = FUN_00406b7c(*(undefined4 *)(*(int *)(iVar2 + 0x6c) + row * 4));
           if (iVar2 < col) {
             return;
           }
-          iVar2 = FUN_0079ac88(*(undefined4 *)(iVar4 + 0xa0),iVar6);
+          iVar2 = FUN_0079ac88(*(undefined4 *)(iVar3 + 0xa0),iVar5);
           *(bool *)(*(int *)(*(int *)(iVar2 + 0x6c) + row * 4) + col) = val;
           return;
         }
-        iVar6 = iVar6 + 1;
-        iVar3 = iVar3 + -1;
-      } while (iVar3 != 0);
+        iVar5 = iVar5 + 1;
+        iVar6 = iVar6 + -1;
+      } while (iVar6 != 0);
     }
   }
   return;

@@ -55,15 +55,15 @@ void __stdcall BehaviourClear(int gohnd)
 
 {
   char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  undefined *root;
+  int iVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = ValidateGameObjectHandle(uVar2,gohnd);
-  if (iVar3 != 0) {
-    cVar1 = GameObjectHasBehaviours(iVar3);
+  root = GetDMScriptRoot();
+  iVar2 = ValidateGameObjectHandle(root,gohnd);
+  if (iVar2 != 0) {
+    cVar1 = GameObjectHasBehaviours(iVar2);
     if (cVar1 != '\0') {
-      GetGameObjectBehaviours(iVar3);
+      GetGameObjectBehaviours(iVar2);
       FUN_004c4b00();
     }
   }
@@ -81,14 +81,14 @@ void __stdcall BehaviourClearRequested(int gohnd)
 
 {
   char cVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   int iVar3;
   int iVar4;
-  int iVar5;
+  undefined4 uVar5;
   undefined4 uVar6;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = ValidateGameObjectHandle(uVar2,gohnd);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = ValidateGameObjectHandle(puVar2,gohnd);
   if (iVar3 != 0) {
     cVar1 = GameObjectHasBehaviours(iVar3);
     if (cVar1 != '\0') {
@@ -96,12 +96,12 @@ void __stdcall BehaviourClearRequested(int gohnd)
       iVar4 = *(int *)(iVar4 + 0xc) + -1;
       if (-1 < iVar4) {
         do {
-          uVar2 = GetGameObjectBehaviours(iVar3);
-          uVar2 = BehaviourListItemAt(uVar2,iVar4);
-          FUN_004c442c(uVar2,0);
-          iVar5 = GetDMScriptRoot();
-          uVar6 = FUN_00710238(*(undefined4 *)(iVar5 + 0x4c));
-          FUN_00828728(uVar6,uVar2);
+          uVar5 = GetGameObjectBehaviours(iVar3);
+          uVar5 = BehaviourListItemAt(uVar5,iVar4);
+          FUN_004c442c(uVar5,0);
+          puVar2 = GetDMScriptRoot();
+          uVar6 = FUN_00710238(*(undefined4 *)(puVar2 + 0x4c));
+          FUN_00828728(uVar6,uVar5);
           iVar4 = iVar4 + -1;
         } while (iVar4 != -1);
       }
@@ -122,40 +122,42 @@ int __stdcall BehaviourCreate(int gohnd,char *classname,bool uniq,bool usecurren
 
 {
   char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar2;
+  undefined *puVar3;
   int iVar4;
-  int *piVar5;
+  int iVar5;
+  undefined4 uVar6;
+  int *obj;
   
-  piVar5 = (int *)0x0;
-  uVar2 = GetDMScriptRoot();
-  iVar3 = ValidateGameObjectHandle(uVar2,gohnd);
-  if (iVar3 != 0) {
-    iVar4 = FUN_004c4254(classname);
-    if (iVar4 != 0) {
-      cVar1 = thunk_FUN_004047b0(iVar4,&PTR_FUN_004c66f8);
+  obj = (int *)0x0;
+  puVar3 = GetDMScriptRoot();
+  iVar4 = ValidateGameObjectHandle(puVar3,gohnd);
+  if (iVar4 != 0) {
+    iVar5 = FUN_004c4254(classname);
+    if (iVar5 != 0) {
+      cVar1 = thunk_FUN_004047b0(iVar5,&PTR_FUN_004c66f8);
       if (cVar1 != '\0') {
-        uVar2 = GetGameObjectBehaviours(iVar3);
-        piVar5 = (int *)FUN_004c4ba0(uVar2,iVar4);
-        if ((piVar5 == (int *)0x0) || (!uniq)) {
-          uVar2 = GetGameObjectBehaviours(iVar3);
-          piVar5 = (int *)FUN_004c4a80(uVar2,iVar4);
+        uVar6 = GetGameObjectBehaviours(iVar4);
+        obj = (int *)FUN_004c4ba0(uVar6,iVar5);
+        if ((obj == (int *)0x0) || (!uniq)) {
+          uVar6 = GetGameObjectBehaviours(iVar4);
+          obj = (int *)FUN_004c4a80(uVar6,iVar5);
         }
-        cVar1 = _System_IsClass(piVar5,&PTR_FUN_00612334);
-        if (cVar1 != '\0') {
-          iVar3 = GetDMScriptRoot();
-          piVar5[7] = *(int *)(iVar3 + 0x4c);
-          piVar5[6] = (int)FUN_007175f0;
+        bVar2 = _System_IsClass((undefined *)obj,(undefined *)&PTR_FUN_00612334);
+        if (bVar2) {
+          puVar3 = GetDMScriptRoot();
+          obj[7] = *(int *)(puVar3 + 0x4c);
+          obj[6] = (int)FUN_007175f0;
         }
         if (usecurrentparser) {
-          iVar3 = GetDMScriptRoot();
-          (**(code **)(*piVar5 + 0x68))(piVar5,*(undefined4 *)(iVar3 + 0x74));
+          puVar3 = GetDMScriptRoot();
+          (**(code **)(*obj + 0x68))(obj,*(undefined4 *)(puVar3 + 0x74));
         }
-        (**(code **)(*piVar5 + 0x70))();
+        (**(code **)(*obj + 0x70))();
       }
     }
   }
-  return (int)piVar5;
+  return (int)obj;
 }
 
 
@@ -170,61 +172,63 @@ int __stdcall BehaviourCreateWithKey(int gohnd,char *classname,char *key,bool us
 
 {
   char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar2;
+  undefined *puVar3;
   int iVar4;
   int iVar5;
-  int *piVar6;
-  int *piVar7;
+  undefined4 uVar6;
+  int iVar7;
+  int *piVar8;
+  int *obj;
   
-  piVar7 = (int *)0x0;
-  uVar2 = GetDMScriptRoot();
-  iVar3 = ValidateGameObjectHandle(uVar2,gohnd);
-  if (iVar3 != 0) {
-    iVar4 = FUN_004c4254(classname);
-    if (iVar4 != 0) {
-      cVar1 = thunk_FUN_004047b0(iVar4,&PTR_FUN_004c66f8);
+  obj = (int *)0x0;
+  puVar3 = GetDMScriptRoot();
+  iVar4 = ValidateGameObjectHandle(puVar3,gohnd);
+  if (iVar4 != 0) {
+    iVar5 = FUN_004c4254(classname);
+    if (iVar5 != 0) {
+      cVar1 = thunk_FUN_004047b0(iVar5,&PTR_FUN_004c66f8);
       if (cVar1 != '\0') {
         if (key == (char *)0x0) {
-          uVar2 = GetGameObjectBehaviours(iVar3);
-          piVar7 = (int *)FUN_004c4a80(uVar2,iVar4);
+          uVar6 = GetGameObjectBehaviours(iVar4);
+          obj = (int *)FUN_004c4a80(uVar6,iVar5);
         }
         else {
-          uVar2 = GetGameObjectBehaviours(iVar3);
-          iVar5 = FUN_004c4c38(uVar2,key,iVar4);
-          if (iVar5 < 0) {
-            piVar6 = (int *)GetGameObjectBehaviours(iVar3);
-            cVar1 = (**(code **)(*piVar6 + 0x18))(piVar6,iVar4);
+          uVar6 = GetGameObjectBehaviours(iVar4);
+          iVar7 = FUN_004c4c38(uVar6,key,iVar5);
+          if (iVar7 < 0) {
+            piVar8 = (int *)GetGameObjectBehaviours(iVar4);
+            cVar1 = (**(code **)(*piVar8 + 0x18))(piVar8,iVar5);
             if (cVar1 != '\0') {
-              uVar2 = GetGameObjectBehaviours(iVar3);
-              piVar7 = (int *)FUN_004c4a74(uVar2,iVar4);
-              if (piVar7 != (int *)0x0) {
-                (**(code **)(*piVar7 + 0xc))(piVar7,key);
+              uVar6 = GetGameObjectBehaviours(iVar4);
+              obj = (int *)FUN_004c4a74(uVar6,iVar5);
+              if (obj != (int *)0x0) {
+                (**(code **)(*obj + 0xc))(obj,key);
               }
             }
           }
           else {
-            uVar2 = GetGameObjectBehaviours(iVar3);
-            piVar7 = (int *)BehaviourListItemAt(uVar2,iVar5);
+            uVar6 = GetGameObjectBehaviours(iVar4);
+            obj = (int *)BehaviourListItemAt(uVar6,iVar7);
           }
         }
-        if (piVar7 != (int *)0x0) {
-          cVar1 = _System_IsClass(piVar7,&PTR_FUN_00612334);
-          if (cVar1 != '\0') {
-            iVar3 = GetDMScriptRoot();
-            piVar7[7] = *(int *)(iVar3 + 0x4c);
-            piVar7[6] = (int)FUN_007175f0;
+        if (obj != (int *)0x0) {
+          bVar2 = _System_IsClass((undefined *)obj,(undefined *)&PTR_FUN_00612334);
+          if (bVar2) {
+            puVar3 = GetDMScriptRoot();
+            obj[7] = *(int *)(puVar3 + 0x4c);
+            obj[6] = (int)FUN_007175f0;
           }
           if (usecurrentparser) {
-            iVar3 = GetDMScriptRoot();
-            (**(code **)(*piVar7 + 0x68))(piVar7,*(undefined4 *)(iVar3 + 0x74));
+            puVar3 = GetDMScriptRoot();
+            (**(code **)(*obj + 0x68))(obj,*(undefined4 *)(puVar3 + 0x74));
           }
-          (**(code **)(*piVar7 + 0x70))();
+          (**(code **)(*obj + 0x70))();
         }
       }
     }
   }
-  return (int)piVar7;
+  return (int)obj;
 }
 
 
@@ -259,7 +263,7 @@ BehaviourInertiaApplyForce(int behaviour,float forcex,float forcey,float forcez,
 
 {
   int iVar1;
-  int iVar2;
+  undefined *puVar2;
   undefined4 extraout_ECX;
   undefined1 local_24 [16];
   undefined4 local_14;
@@ -267,8 +271,8 @@ BehaviourInertiaApplyForce(int behaviour,float forcex,float forcey,float forcez,
   
   iVar1 = FUN_006d87a4(behaviour);
   if (iVar1 != 0) {
-    iVar2 = GetDMScriptRoot();
-    FUN_0050b6d4(*(undefined4 *)(*(int *)(iVar2 + 0x4c) + 0x70),&local_14);
+    puVar2 = GetDMScriptRoot();
+    FUN_0050b6d4(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x70),&local_14);
     FUN_004a21e8(local_24);
     FUN_005f2908(iVar1,local_24,extraout_ECX,local_14,local_10);
   }
@@ -288,13 +292,13 @@ BehaviourInertiaApplyTorque(int behaviour,float turntorque,float rolltorque,floa
 
 {
   int iVar1;
-  int iVar2;
+  undefined *puVar2;
   undefined1 local_14 [16];
   
   iVar1 = FUN_006d87a4(behaviour);
   if (iVar1 != 0) {
-    iVar2 = GetDMScriptRoot();
-    FUN_0050b6d4(*(undefined4 *)(*(int *)(iVar2 + 0x4c) + 0x70),local_14);
+    puVar2 = GetDMScriptRoot();
+    FUN_0050b6d4(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x70),local_14);
     FUN_005f295c(iVar1);
   }
   return;
@@ -314,7 +318,7 @@ BehaviourInertiaApplyTranslationAcceleration
 
 {
   int iVar1;
-  int iVar2;
+  undefined *puVar2;
   undefined4 extraout_ECX;
   undefined1 local_24 [16];
   undefined4 local_14;
@@ -322,8 +326,8 @@ BehaviourInertiaApplyTranslationAcceleration
   
   iVar1 = FUN_006d87a4(behaviour);
   if (iVar1 != 0) {
-    iVar2 = GetDMScriptRoot();
-    FUN_0050b6d4(*(undefined4 *)(*(int *)(iVar2 + 0x4c) + 0x70),&local_14);
+    puVar2 = GetDMScriptRoot();
+    FUN_0050b6d4(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x70),&local_14);
     FUN_004a21e8(local_24);
     FUN_005f28c8(iVar1,local_24,extraout_ECX,local_14,local_10);
   }
@@ -456,23 +460,24 @@ int __stdcall GetBehaviourByClassName(int gohnd,char *classname)
 
 {
   char cVar1;
-  undefined4 uVar2;
+  undefined *root;
+  int iVar2;
   int iVar3;
-  int iVar4;
+  undefined4 uVar4;
   int iVar5;
   
   iVar5 = 0;
-  uVar2 = GetDMScriptRoot();
-  iVar3 = ValidateGameObjectHandle(uVar2,gohnd);
-  if (iVar3 != 0) {
-    cVar1 = GameObjectHasBehaviours(iVar3);
+  root = GetDMScriptRoot();
+  iVar2 = ValidateGameObjectHandle(root,gohnd);
+  if (iVar2 != 0) {
+    cVar1 = GameObjectHasBehaviours(iVar2);
     if (cVar1 != '\0') {
-      iVar4 = FUN_004c4254(classname);
-      if (iVar4 != 0) {
-        cVar1 = thunk_FUN_004047b0(iVar4,&PTR_FUN_004c66f8);
+      iVar3 = FUN_004c4254(classname);
+      if (iVar3 != 0) {
+        cVar1 = thunk_FUN_004047b0(iVar3,&PTR_FUN_004c66f8);
         if (cVar1 != '\0') {
-          uVar2 = GetGameObjectBehaviours(iVar3);
-          iVar5 = FUN_004c4ba0(uVar2,iVar4);
+          uVar4 = GetGameObjectBehaviours(iVar2);
+          iVar5 = FUN_004c4ba0(uVar4,iVar3);
         }
       }
     }
@@ -491,20 +496,21 @@ int __stdcall GetBehaviourByIndex(int gohnd,int index)
 
 {
   char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  undefined *root;
+  int iVar2;
+  undefined4 uVar3;
   int iVar4;
   
   iVar4 = 0;
-  uVar2 = GetDMScriptRoot();
-  iVar3 = ValidateGameObjectHandle(uVar2,gohnd);
-  if ((iVar3 != 0) && (cVar1 = GameObjectHasBehaviours(iVar3), cVar1 != '\0')) {
-    if ((index < 0) || (iVar4 = GetGameObjectBehaviours(iVar3), *(int *)(iVar4 + 0xc) <= index)) {
+  root = GetDMScriptRoot();
+  iVar2 = ValidateGameObjectHandle(root,gohnd);
+  if ((iVar2 != 0) && (cVar1 = GameObjectHasBehaviours(iVar2), cVar1 != '\0')) {
+    if ((index < 0) || (iVar4 = GetGameObjectBehaviours(iVar2), *(int *)(iVar4 + 0xc) <= index)) {
       iVar4 = 0;
     }
     else {
-      uVar2 = GetGameObjectBehaviours(iVar3);
-      iVar4 = BehaviourListItemAt(uVar2,index);
+      uVar3 = GetGameObjectBehaviours(iVar2);
+      iVar4 = BehaviourListItemAt(uVar3,index);
     }
   }
   return iVar4;
@@ -521,23 +527,24 @@ int __stdcall GetBehaviourByKey(int gohnd,char *key)
 
 {
   char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  undefined *root;
+  int iVar2;
+  undefined4 uVar3;
   int iVar4;
   int iVar5;
   
   iVar5 = 0;
-  uVar2 = GetDMScriptRoot();
-  iVar3 = ValidateGameObjectHandle(uVar2,gohnd);
-  if ((iVar3 != 0) && (cVar1 = GameObjectHasBehaviours(iVar3), cVar1 != '\0')) {
-    uVar2 = GetGameObjectBehaviours(iVar3);
-    iVar5 = FUN_004c4bf0(uVar2,key);
-    if ((iVar5 < 0) || (iVar4 = GetGameObjectBehaviours(iVar3), *(int *)(iVar4 + 0xc) <= iVar5)) {
+  root = GetDMScriptRoot();
+  iVar2 = ValidateGameObjectHandle(root,gohnd);
+  if ((iVar2 != 0) && (cVar1 = GameObjectHasBehaviours(iVar2), cVar1 != '\0')) {
+    uVar3 = GetGameObjectBehaviours(iVar2);
+    iVar5 = FUN_004c4bf0(uVar3,key);
+    if ((iVar5 < 0) || (iVar4 = GetGameObjectBehaviours(iVar2), *(int *)(iVar4 + 0xc) <= iVar5)) {
       iVar5 = 0;
     }
     else {
-      uVar2 = GetGameObjectBehaviours(iVar3);
-      iVar5 = BehaviourListItemAt(uVar2,iVar5);
+      uVar3 = GetGameObjectBehaviours(iVar2);
+      iVar5 = BehaviourListItemAt(uVar3,iVar5);
     }
   }
   return iVar5;
@@ -560,7 +567,7 @@ char * __stdcall GetBehaviourClassName(int behaviour)
   
   puVar1 = (undefined4 *)FUN_006d87ec(in_stack_00000008);
   if (puVar1 == (undefined4 *)0x0) {
-    pcVar2 = (char *)_System_LStrClr(behaviour);
+    pcVar2 = _System_LStrClr((char **)behaviour);
   }
   else {
     FUN_004044c4(*puVar1,local_104);
@@ -580,14 +587,14 @@ int __stdcall GetBehaviourCount(int gohnd)
 
 {
   char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  undefined *root;
+  int iVar2;
   
-  uVar2 = GetDMScriptRoot();
-  iVar3 = ValidateGameObjectHandle(uVar2,gohnd);
-  if ((iVar3 != 0) && (cVar1 = GameObjectHasBehaviours(iVar3), cVar1 != '\0')) {
-    iVar3 = GetGameObjectBehaviours(iVar3);
-    return *(int *)(iVar3 + 0xc);
+  root = GetDMScriptRoot();
+  iVar2 = ValidateGameObjectHandle(root,gohnd);
+  if ((iVar2 != 0) && (cVar1 = GameObjectHasBehaviours(iVar2), cVar1 != '\0')) {
+    iVar2 = GetGameObjectBehaviours(iVar2);
+    return *(int *)(iVar2 + 0xc);
   }
   return 0;
 }
@@ -671,17 +678,16 @@ char * __stdcall GetBehaviourKey(int behaviour)
 
 {
   int iVar1;
-  char *pcVar2;
   undefined4 in_stack_00000008;
   
   iVar1 = FUN_006d87ec(in_stack_00000008);
   if (iVar1 == 0) {
-    pcVar2 = (char *)_System_LStrClr(behaviour);
+    behaviour = (int)_System_LStrClr((char **)behaviour);
   }
   else {
-    pcVar2 = (char *)_System_LStrAsg(behaviour,*(undefined4 *)(iVar1 + 8));
+    _System_LStrAsg((char **)behaviour,*(char **)(iVar1 + 8));
   }
-  return pcVar2;
+  return (char *)behaviour;
 }
 
 
@@ -694,19 +700,19 @@ char * __stdcall GetBehaviourKey(int behaviour)
 bool __stdcall GetBehaviourPropertiesToParser(int behaviour)
 
 {
-  int iVar1;
+  undefined *puVar1;
   int *piVar2;
   bool bVar3;
   
   bVar3 = false;
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x74) != 0) {
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x74) != 0) {
     piVar2 = (int *)FUN_006d87ec(behaviour);
     if (piVar2 != (int *)0x0) {
-      iVar1 = GetDMScriptRoot();
-      FUN_00895878(*(undefined4 *)(iVar1 + 0x74));
-      iVar1 = GetDMScriptRoot();
-      (**(code **)(*piVar2 + 0x6c))(piVar2,*(undefined4 *)(iVar1 + 0x74));
+      puVar1 = GetDMScriptRoot();
+      FUN_00895878(*(undefined4 *)(puVar1 + 0x74));
+      puVar1 = GetDMScriptRoot();
+      (**(code **)(*piVar2 + 0x6c))(piVar2,*(undefined4 *)(puVar1 + 0x74));
       bVar3 = true;
     }
   }
@@ -758,7 +764,7 @@ char * __stdcall GetBehaviourStringProperty(int behaviour,char *name)
   
   piVar1 = (int *)FUN_006d87ec(name);
   if (piVar1 == (int *)0x0) {
-    pcVar2 = (char *)_System_LStrClr(behaviour);
+    pcVar2 = _System_LStrClr((char **)behaviour);
   }
   else {
     pcVar2 = (char *)(**(code **)(*piVar1 + 0x5c))(piVar1,in_stack_0000000c,behaviour);
@@ -941,8 +947,7 @@ void __stdcall SetBehaviourIntProperty(int behaviour,char *name,int value)
 void __stdcall SetBehaviourKey(int behaviour,char *key)
 
 {
-  undefined1 *puVar1;
-  int *piVar2;
+  int *piVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_10;
   undefined1 *puStack_c;
@@ -954,15 +959,14 @@ void __stdcall SetBehaviourKey(int behaviour,char *key)
   uStack_10 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_10;
   puStack_8 = &stack0xfffffffc;
-  piVar2 = (int *)FUN_006d87ec(behaviour);
-  if (piVar2 != (int *)0x0) {
-    (**(code **)(*piVar2 + 0xc))(piVar2,key);
+  piVar1 = (int *)FUN_006d87ec(behaviour);
+  if (piVar1 != (int *)0x0) {
+    (**(code **)(*piVar1 + 0xc))(piVar1,key);
   }
-  puVar1 = puStack_8;
   *in_FS_OFFSET = uStack_10;
   puStack_8 = &LAB_006de532;
   puStack_c = (undefined1 *)0x6de52a;
-  _System_LStrClr(&key,uStack_10,puVar1);
+  _System_LStrClr(&key);
   return;
 }
 
@@ -976,17 +980,17 @@ void __stdcall SetBehaviourKey(int behaviour,char *key)
 bool __stdcall SetBehaviourPropertiesFromParser(int behaviour)
 
 {
-  int iVar1;
+  undefined *puVar1;
   int *piVar2;
   bool bVar3;
   
   bVar3 = false;
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x74) != 0) {
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x74) != 0) {
     piVar2 = (int *)FUN_006d87ec(behaviour);
     if (piVar2 != (int *)0x0) {
-      iVar1 = GetDMScriptRoot();
-      (**(code **)(*piVar2 + 0x68))(piVar2,*(undefined4 *)(iVar1 + 0x74));
+      puVar1 = GetDMScriptRoot();
+      (**(code **)(*piVar2 + 0x68))(piVar2,*(undefined4 *)(puVar1 + 0x74));
       bVar3 = true;
     }
   }
@@ -1031,8 +1035,7 @@ bool __stdcall SetBehaviourPropertiesFromParserByHandle(int behaviour,int parser
 void __stdcall SetBehaviourStringProperty(int behaviour,char *name,char *value)
 
 {
-  undefined1 *puVar1;
-  int *piVar2;
+  int *piVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_14;
   undefined1 *puStack_10;
@@ -1044,15 +1047,14 @@ void __stdcall SetBehaviourStringProperty(int behaviour,char *name,char *value)
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
   puStack_c = &stack0xfffffffc;
-  piVar2 = (int *)FUN_006d87ec(behaviour);
-  if (piVar2 != (int *)0x0) {
-    (**(code **)(*piVar2 + 0x44))(piVar2,name,value);
+  piVar1 = (int *)FUN_006d87ec(behaviour);
+  if (piVar1 != (int *)0x0) {
+    (**(code **)(*piVar1 + 0x44))(piVar1,name,value);
   }
-  puVar1 = puStack_c;
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006de74a;
   puStack_10 = (undefined1 *)0x6de742;
-  _System_LStrClr(&value,uStack_14,puVar1);
+  _System_LStrClr(&value);
   return;
 }
 

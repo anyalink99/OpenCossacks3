@@ -128,19 +128,20 @@ int __stdcall GetSndAmbientThreadCurrentRange(int thread)
 int __stdcall GetSndAmbientThreadHandleByName(char *name)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
+  int iVar2;
+  undefined4 uVar3;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) == 0) {
-    iVar1 = 0;
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) == 0) {
+    iVar2 = 0;
   }
   else {
-    iVar1 = GetDMScriptRoot();
-    uVar2 = FUN_007102a4(*(undefined4 *)(iVar1 + 0x4c));
-    iVar1 = FUN_00836294(uVar2,name);
+    puVar1 = GetDMScriptRoot();
+    uVar3 = FUN_007102a4(*(undefined4 *)(puVar1 + 0x4c));
+    iVar2 = FUN_00836294(uVar3,name);
   }
-  return iVar1;
+  return iVar2;
 }
 
 
@@ -712,17 +713,15 @@ int __stdcall GetSndSoundRandomOffset(int sound)
 char * __stdcall GetSndSoundSourceName(int sound)
 
 {
-  char *pcVar1;
   int in_stack_00000008;
   
   if (in_stack_00000008 == 0) {
-    pcVar1 = (char *)_System_LStrClr(sound);
+    sound = (int)_System_LStrClr((char **)sound);
   }
   else {
-    pcVar1 = (char *)_System_LStrAsg(sound,*(undefined4 *)
-                                            (*(int *)(in_stack_00000008 + 0x18) + 0x3c));
+    _System_LStrAsg((char **)sound,*(char **)(*(int *)(in_stack_00000008 + 0x18) + 0x3c));
   }
-  return pcVar1;
+  return (char *)sound;
 }
 
 
@@ -913,10 +912,10 @@ void __stdcall SetSndAmbientThreadSetPlaying(bool value,int thread)
 void __stdcall SetSndAmbientThreadSetPlayingFade(int thread,bool playing,float fadetime)
 
 {
-  int iVar1;
+  undefined *puVar1;
   
-  iVar1 = GetDMScriptRoot();
-  if ((*(int *)(iVar1 + 0x4c) != 0) && (thread != 0)) {
+  puVar1 = GetDMScriptRoot();
+  if ((*(int *)(puVar1 + 0x4c) != 0) && (thread != 0)) {
     if (fadetime <= 0.0) {
       FUN_008364d0(thread,playing,0,0);
     }
@@ -939,11 +938,12 @@ void __stdcall
 SetSndAmbientThreadSetPlayingFade2(int thread,float fadein,char *fadewith,float fadeout)
 
 {
-  int iVar1;
+  undefined *puVar1;
   undefined4 uVar2;
+  int iVar3;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) != 0) {
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) != 0) {
     if (thread != 0) {
       if (fadein <= 0.0) {
         FUN_008364d0(thread,1,0,0);
@@ -952,15 +952,15 @@ SetSndAmbientThreadSetPlayingFade2(int thread,float fadein,char *fadewith,float 
         FUN_008364d0(thread,1,1,fadein);
       }
     }
-    iVar1 = GetDMScriptRoot();
-    uVar2 = FUN_007102a4(*(undefined4 *)(iVar1 + 0x4c));
-    iVar1 = FUN_00836294(uVar2,fadewith);
-    if (iVar1 != 0) {
+    puVar1 = GetDMScriptRoot();
+    uVar2 = FUN_007102a4(*(undefined4 *)(puVar1 + 0x4c));
+    iVar3 = FUN_00836294(uVar2,fadewith);
+    if (iVar3 != 0) {
       if (fadeout <= 0.0) {
-        FUN_008364d0(iVar1,0,0,0);
+        FUN_008364d0(iVar3,0,0,0);
       }
       else {
-        FUN_008364d0(iVar1,0,1,fadeout);
+        FUN_008364d0(iVar3,0,1,fadeout);
       }
     }
   }
@@ -1406,24 +1406,25 @@ void __stdcall SetSndSoundVolume(float value,int sound)
 int __stdcall SndGetOrCreateAmbientThread(char *name)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
+  int iVar2;
+  undefined4 uVar3;
   
-  iVar1 = GetDMScriptRoot();
-  if (*(int *)(iVar1 + 0x4c) == 0) {
-    iVar1 = 0;
+  puVar1 = GetDMScriptRoot();
+  if (*(int *)(puVar1 + 0x4c) == 0) {
+    iVar2 = 0;
   }
   else {
-    iVar1 = GetDMScriptRoot();
-    uVar2 = FUN_007102a4(*(undefined4 *)(iVar1 + 0x4c));
-    iVar1 = FUN_00836294(uVar2,name);
-    if (iVar1 == 0) {
-      iVar1 = GetDMScriptRoot();
-      uVar2 = FUN_007102a4(*(undefined4 *)(iVar1 + 0x4c));
-      iVar1 = FUN_008360e0(uVar2,name);
+    puVar1 = GetDMScriptRoot();
+    uVar3 = FUN_007102a4(*(undefined4 *)(puVar1 + 0x4c));
+    iVar2 = FUN_00836294(uVar3,name);
+    if (iVar2 == 0) {
+      puVar1 = GetDMScriptRoot();
+      uVar3 = FUN_007102a4(*(undefined4 *)(puVar1 + 0x4c));
+      iVar2 = FUN_008360e0(uVar3,name);
     }
   }
-  return iVar1;
+  return iVar2;
 }
 
 
@@ -1437,34 +1438,35 @@ int __stdcall SndGetOrCreateAmbientThread(char *name)
 int __stdcall SndGetOrCreateSound(int emittertag,char *libraryname,int owner)
 
 {
-  char cVar1;
-  int iVar2;
+  bool bVar1;
+  undefined *puVar2;
   int iVar3;
+  int iVar4;
   
-  iVar3 = 0;
-  iVar2 = GetDMScriptRoot();
-  if ((*(int *)(iVar2 + 0x4c) != 0) &&
-     (cVar1 = _System_IsClass(owner,&PTR_FUN_004c659c), cVar1 != '\0')) {
-    iVar2 = GetDMScriptRoot();
-    iVar2 = FUN_00862030(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x50) + 0x78),libraryname
-                        );
-    if (iVar2 != 0) {
-      iVar3 = FUN_005149b0(emittertag,owner);
-      if (iVar3 != 0) {
-        FUN_0051535c(*(undefined4 *)(iVar3 + 0x18),*(undefined4 *)(iVar2 + 0xc));
+  iVar4 = 0;
+  puVar2 = GetDMScriptRoot();
+  if ((*(int *)(puVar2 + 0x4c) != 0) &&
+     (bVar1 = _System_IsClass((undefined *)owner,(undefined *)&PTR_FUN_004c659c), bVar1)) {
+    puVar2 = GetDMScriptRoot();
+    iVar3 = FUN_00862030(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x78),
+                         libraryname);
+    if (iVar3 != 0) {
+      iVar4 = FUN_005149b0(emittertag,owner);
+      if (iVar4 != 0) {
+        FUN_0051535c(*(undefined4 *)(iVar4 + 0x18),*(undefined4 *)(iVar3 + 0xc));
       }
-      iVar2 = FUN_005151e8(*(undefined4 *)(iVar3 + 0x18));
-      if (iVar2 != 0) {
-        (**(code **)(**(int **)(iVar3 + 0x18) + 8))(*(int **)(iVar3 + 0x18),iVar2);
+      iVar3 = FUN_005151e8(*(undefined4 *)(iVar4 + 0x18));
+      if (iVar3 != 0) {
+        (**(code **)(**(int **)(iVar4 + 0x18) + 8))(*(int **)(iVar4 + 0x18),iVar3);
       }
     }
   }
-  return iVar3;
+  return iVar4;
 }
 
 
 // --- SndRemoveSound  @006bb854  body=98  c=0/4 ---
-//   callees: BehaviourListItemAt, FUN_00404574, FUN_004c4ab0, GetGameObjectBehaviours
+//   callees: BehaviourListItemAt, FUN_004c4ab0, GetGameObjectBehaviours, _TObject_Free
 
 
 /* DWS-native: function SndRemoveSound(emittertag: Integer; owner: Integer): Integer */
@@ -1474,7 +1476,7 @@ int __stdcall SndRemoveSound(int emittertag,int owner)
 {
   int iVar1;
   undefined4 uVar2;
-  int iVar3;
+  undefined *obj;
   int in_ECX;
   
   if (owner != 0) {
@@ -1483,11 +1485,11 @@ int __stdcall SndRemoveSound(int emittertag,int owner)
     if (-1 < iVar1) {
       do {
         uVar2 = GetGameObjectBehaviours(owner);
-        iVar3 = BehaviourListItemAt(uVar2,iVar1);
-        if ((iVar3 != 0) && (*(int *)(iVar3 + 0xc) == emittertag)) {
+        obj = (undefined *)BehaviourListItemAt(uVar2,iVar1);
+        if ((obj != (undefined *)0x0) && (*(int *)(obj + 0xc) == emittertag)) {
           uVar2 = GetGameObjectBehaviours(owner);
           FUN_004c4ab0(uVar2,iVar1);
-          FUN_00404574(iVar3);
+          _TObject_Free(obj);
           return in_ECX;
         }
         iVar1 = iVar1 + -1;
