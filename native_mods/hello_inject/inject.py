@@ -372,10 +372,16 @@ def inject(exe_path: Path, dll_path: Path, extra_args: list[str] | None = None) 
 
 
 def main() -> None:
+    # Parse: [--dll <path>] [exe_path] [exe_args...]
+    args = sys.argv[1:]
     default_exe = Path(r"C:\Program Files (x86)\Steam\steamapps\common\Cossacks 3\cossacks.exe")
-    exe_path = Path(sys.argv[1]) if len(sys.argv) > 1 else default_exe
-    extra_args = sys.argv[2:]
     dll_path = Path(__file__).parent.resolve() / "hello.dll"
+
+    if args and args[0] == "--dll":
+        dll_path = Path(args[1]).resolve()
+        args = args[2:]
+    exe_path = Path(args[0]) if args else default_exe
+    extra_args = args[1:]
 
     print(f"Python:     {'64-bit' if IS_64BIT else '32-bit'}")
     print(f"Target exe: {exe_path}")
