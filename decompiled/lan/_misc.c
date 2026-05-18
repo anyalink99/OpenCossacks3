@@ -145,7 +145,7 @@ void __stdcall LanClSetMyTeam(int ateam)
 
 
 // --- LanCreateGame  @00684324  body=115  c=0/3 ---
-//   callees: FUN_00405454, FUN_005b53a8, GetDMScriptRoot
+//   callees: FUN_005b53a8, GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure LanCreateGame(const agamepsw: String; const agamename: String; const amap:
@@ -159,9 +159,9 @@ void __stdcall LanCreateGame(char *agamepsw,char *agamename,char *amap,int amaxp
   iVar1 = GetDMScriptRoot();
   *(int *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x24) + 0xc) = amaxplayers;
   iVar1 = GetDMScriptRoot();
-  FUN_00405454(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x24) + 8,amap);
+  _System_LStrAsg(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x24) + 8,amap);
   iVar1 = GetDMScriptRoot();
-  FUN_00405454(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x24) + 4,agamename);
+  _System_LStrAsg(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x24) + 4,agamename);
   iVar1 = GetDMScriptRoot();
   *(undefined4 *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x24) + 0x28) = 0;
   iVar1 = GetDMScriptRoot();
@@ -375,7 +375,7 @@ int __stdcall LanMyInfoIP(void)
 
 
 // --- LanMyInfoName  @006853e4  body=32  c=0/2 ---
-//   callees: FUN_00405454, GetDMScriptRoot
+//   callees: GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: function LanMyInfoName: String */
@@ -388,14 +388,14 @@ char * __stdcall LanMyInfoName(void)
   undefined4 in_stack_00000004;
   
   iVar1 = GetDMScriptRoot();
-  pcVar2 = (char *)FUN_00405454(in_stack_00000004,
-                                *(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x84));
+  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,
+                                   *(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x84));
   return pcVar2;
 }
 
 
 // --- LanMyInfoPlayer  @00685404  body=34  c=0/3 ---
-//   callees: FUN_00405454, FUN_00736b08, GetDMScriptRoot
+//   callees: FUN_00736b08, GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: function LanMyInfoPlayer: String */
@@ -409,7 +409,7 @@ char * __stdcall LanMyInfoPlayer(void)
   
   iVar1 = GetDMScriptRoot();
   iVar1 = FUN_00736b08(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c));
-  pcVar2 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)(iVar1 + 4));
+  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(iVar1 + 4));
   return pcVar2;
 }
 
@@ -478,7 +478,7 @@ bool __stdcall LanMyInfoSpec(void)
 
 
 // --- LanRecreateGame  @00684398  body=118  c=0/3 ---
-//   callees: FUN_00405454, FUN_005b53a8, GetDMScriptRoot
+//   callees: FUN_005b53a8, GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure LanRecreateGame(const agamepsw: String; const agamename: String; const
@@ -493,9 +493,9 @@ LanRecreateGame(char *agamepsw,char *agamename,char *amap,int amaxplayers,int as
   iVar1 = GetDMScriptRoot();
   *(int *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x24) + 0xc) = amaxplayers;
   iVar1 = GetDMScriptRoot();
-  FUN_00405454(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x24) + 8,amap);
+  _System_LStrAsg(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x24) + 8,amap);
   iVar1 = GetDMScriptRoot();
-  FUN_00405454(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x24) + 4,agamename);
+  _System_LStrAsg(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x24) + 4,agamename);
   iVar1 = GetDMScriptRoot();
   *(int *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x24) + 0x28) = -asessionid;
   iVar1 = GetDMScriptRoot();

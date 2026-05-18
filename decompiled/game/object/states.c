@@ -23,7 +23,7 @@
 // =============================================================== //
 
 // --- GetGameObjectStatesTagByHandle  @0064f044  body=34  c=0/2 ---
-//   callees: FUN_00706090, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: function GetGameObjectStatesTagByHandle(gohandle: Integer): Integer */
@@ -35,7 +35,7 @@ int __stdcall GetGameObjectStatesTagByHandle(int gohandle)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,gohandle);
+  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -47,7 +47,7 @@ int __stdcall GetGameObjectStatesTagByHandle(int gohandle)
 
 
 // --- GetGameObjectStatesTagForceUpdateByHandle  @0064f0d8  body=38  c=0/2 ---
-//   callees: FUN_00706090, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: function GetGameObjectStatesTagForceUpdateByHandle(gohandle: Integer): Boolean */
@@ -60,7 +60,7 @@ bool __stdcall GetGameObjectStatesTagForceUpdateByHandle(int gohandle)
   bool bVar3;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,gohandle);
+  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
   if (iVar2 == 0) {
     bVar3 = false;
   }
@@ -72,7 +72,7 @@ bool __stdcall GetGameObjectStatesTagForceUpdateByHandle(int gohandle)
 
 
 // --- GetGameObjectStatesTagUpdateRECByHandle  @0064f360  body=38  c=0/2 ---
-//   callees: FUN_00706090, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: function GetGameObjectStatesTagUpdateRECByHandle(const gohnd: Integer): Boolean */
@@ -85,7 +85,7 @@ bool __stdcall GetGameObjectStatesTagUpdateRECByHandle(int gohnd)
   bool bVar3;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,gohnd);
+  iVar2 = ValidateGameObjectHandle(uVar1,gohnd);
   if (iVar2 == 0) {
     bVar3 = false;
   }
@@ -97,7 +97,7 @@ bool __stdcall GetGameObjectStatesTagUpdateRECByHandle(int gohnd)
 
 
 // --- GetGameObjectStatesTagUpdateSTAByHandle  @0064f278  body=38  c=0/2 ---
-//   callees: FUN_00706090, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: function GetGameObjectStatesTagUpdateSTAByHandle(const gohnd: Integer): Boolean */
@@ -110,7 +110,7 @@ bool __stdcall GetGameObjectStatesTagUpdateSTAByHandle(int gohnd)
   bool bVar3;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,gohnd);
+  iVar2 = ValidateGameObjectHandle(uVar1,gohnd);
   if (iVar2 == 0) {
     bVar3 = false;
   }
@@ -122,7 +122,7 @@ bool __stdcall GetGameObjectStatesTagUpdateSTAByHandle(int gohnd)
 
 
 // --- GetGameObjectStatesTagUpdateSTOByHandle  @0064f190  body=38  c=0/2 ---
-//   callees: FUN_00706090, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: function GetGameObjectStatesTagUpdateSTOByHandle(const gohnd: Integer): Boolean */
@@ -135,7 +135,7 @@ bool __stdcall GetGameObjectStatesTagUpdateSTOByHandle(int gohnd)
   bool bVar3;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,gohnd);
+  iVar2 = ValidateGameObjectHandle(uVar1,gohnd);
   if (iVar2 == 0) {
     bVar3 = false;
   }
@@ -147,7 +147,7 @@ bool __stdcall GetGameObjectStatesTagUpdateSTOByHandle(int gohnd)
 
 
 // --- GetGameObjectStatesTagUpdateSTPByHandle  @0064f204  body=38  c=0/2 ---
-//   callees: FUN_00706090, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: function GetGameObjectStatesTagUpdateSTPByHandle(const gohnd: Integer): Boolean */
@@ -160,7 +160,7 @@ bool __stdcall GetGameObjectStatesTagUpdateSTPByHandle(int gohnd)
   bool bVar3;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,gohnd);
+  iVar2 = ValidateGameObjectHandle(uVar1,gohnd);
   if (iVar2 == 0) {
     bVar3 = false;
   }
@@ -172,7 +172,7 @@ bool __stdcall GetGameObjectStatesTagUpdateSTPByHandle(int gohnd)
 
 
 // --- GetGameObjectStatesTagUpdateTSByHandle  @0064f2ec  body=38  c=0/2 ---
-//   callees: FUN_00706090, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: function GetGameObjectStatesTagUpdateTSByHandle(const gohnd: Integer): Boolean */
@@ -185,7 +185,7 @@ bool __stdcall GetGameObjectStatesTagUpdateTSByHandle(int gohnd)
   bool bVar3;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,gohnd);
+  iVar2 = ValidateGameObjectHandle(uVar1,gohnd);
   if (iVar2 == 0) {
     bVar3 = false;
   }
@@ -197,7 +197,7 @@ bool __stdcall GetGameObjectStatesTagUpdateTSByHandle(int gohnd)
 
 
 // --- SetGameObjectStatesTagByHandle  @0064efb4  body=32  c=0/3 ---
-//   callees: FUN_00706090, FUN_007cee7c, GetDMScriptRoot
+//   callees: FUN_007cee7c, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure SetGameObjectStatesTagByHandle(gohandle: Integer; astatestag: Integer) */
@@ -209,7 +209,7 @@ void __stdcall SetGameObjectStatesTagByHandle(int gohandle,int astatestag)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,gohandle);
+  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
   if (iVar2 != 0) {
     FUN_007cee7c(iVar2,astatestag);
   }
@@ -218,7 +218,7 @@ void __stdcall SetGameObjectStatesTagByHandle(int gohandle,int astatestag)
 
 
 // --- SetGameObjectStatesTagDirectByHandle  @0064effc  body=33  c=0/2 ---
-//   callees: FUN_00706090, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure SetGameObjectStatesTagDirectByHandle(gohnd, statestag: Integer) */
@@ -230,7 +230,7 @@ void __stdcall SetGameObjectStatesTagDirectByHandle(int gohnd,int statestag)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,gohnd);
+  iVar2 = ValidateGameObjectHandle(uVar1,gohnd);
   if (iVar2 != 0) {
     *(int *)(iVar2 + 0x188) = statestag;
   }
@@ -239,7 +239,7 @@ void __stdcall SetGameObjectStatesTagDirectByHandle(int gohnd,int statestag)
 
 
 // --- SetGameObjectStatesTagForceUpdateByHandle  @0064f13c  body=45  c=0/2 ---
-//   callees: FUN_00706090, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure SetGameObjectStatesTagForceUpdateByHandle(gohandle: Integer) */
@@ -251,7 +251,7 @@ void __stdcall SetGameObjectStatesTagForceUpdateByHandle(int gohandle)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,gohandle);
+  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
   if (iVar2 != 0) {
     *(byte *)(iVar2 + 400) = *(byte *)(iVar2 + 400) | 8;
   }
@@ -260,7 +260,7 @@ void __stdcall SetGameObjectStatesTagForceUpdateByHandle(int gohandle)
 
 
 // --- SetGameObjectStatesTagUpdateRECByHandle  @0064f388  body=72  c=0/2 ---
-//   callees: FUN_00706090, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure SetGameObjectStatesTagUpdateRECByHandle(const gohnd: Integer; const val:
@@ -273,7 +273,7 @@ void __stdcall SetGameObjectStatesTagUpdateRECByHandle(int gohnd,bool val)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,gohnd);
+  iVar2 = ValidateGameObjectHandle(uVar1,gohnd);
   if (iVar2 != 0) {
     if (val) {
       *(byte *)(iVar2 + 400) = *(byte *)(iVar2 + 400) | 0x10;
@@ -287,7 +287,7 @@ void __stdcall SetGameObjectStatesTagUpdateRECByHandle(int gohnd,bool val)
 
 
 // --- SetGameObjectStatesTagUpdateSTAByHandle  @0064f2a0  body=72  c=0/2 ---
-//   callees: FUN_00706090, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure SetGameObjectStatesTagUpdateSTAByHandle(const gohnd: Integer; const val:
@@ -300,7 +300,7 @@ void __stdcall SetGameObjectStatesTagUpdateSTAByHandle(int gohnd,bool val)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,gohnd);
+  iVar2 = ValidateGameObjectHandle(uVar1,gohnd);
   if (iVar2 != 0) {
     if (val) {
       *(byte *)(iVar2 + 400) = *(byte *)(iVar2 + 400) | 4;
@@ -314,7 +314,7 @@ void __stdcall SetGameObjectStatesTagUpdateSTAByHandle(int gohnd,bool val)
 
 
 // --- SetGameObjectStatesTagUpdateSTOByHandle  @0064f1b8  body=72  c=0/2 ---
-//   callees: FUN_00706090, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure SetGameObjectStatesTagUpdateSTOByHandle(const gohnd: Integer; const val:
@@ -327,7 +327,7 @@ void __stdcall SetGameObjectStatesTagUpdateSTOByHandle(int gohnd,bool val)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,gohnd);
+  iVar2 = ValidateGameObjectHandle(uVar1,gohnd);
   if (iVar2 != 0) {
     if (val) {
       *(byte *)(iVar2 + 400) = *(byte *)(iVar2 + 400) | 1;
@@ -341,7 +341,7 @@ void __stdcall SetGameObjectStatesTagUpdateSTOByHandle(int gohnd,bool val)
 
 
 // --- SetGameObjectStatesTagUpdateSTPByHandle  @0064f22c  body=72  c=0/2 ---
-//   callees: FUN_00706090, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure SetGameObjectStatesTagUpdateSTPByHandle(const gohnd: Integer; const val:
@@ -354,7 +354,7 @@ void __stdcall SetGameObjectStatesTagUpdateSTPByHandle(int gohnd,bool val)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,gohnd);
+  iVar2 = ValidateGameObjectHandle(uVar1,gohnd);
   if (iVar2 != 0) {
     if (val) {
       *(byte *)(iVar2 + 400) = *(byte *)(iVar2 + 400) | 2;
@@ -368,7 +368,7 @@ void __stdcall SetGameObjectStatesTagUpdateSTPByHandle(int gohnd,bool val)
 
 
 // --- SetGameObjectStatesTagUpdateTSByHandle  @0064f314  body=72  c=0/2 ---
-//   callees: FUN_00706090, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure SetGameObjectStatesTagUpdateTSByHandle(const gohnd: Integer; const val:
@@ -381,7 +381,7 @@ void __stdcall SetGameObjectStatesTagUpdateTSByHandle(int gohnd,bool val)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,gohnd);
+  iVar2 = ValidateGameObjectHandle(uVar1,gohnd);
   if (iVar2 != 0) {
     if (val) {
       *(byte *)(iVar2 + 400) = *(byte *)(iVar2 + 400) | 8;

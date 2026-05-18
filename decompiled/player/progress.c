@@ -307,7 +307,7 @@ int __stdcall GetPlayerProgressSectionMaxByHandle(int plhnd)
 
 
 // --- GetPlayerProgressSectionOnReachedFuncByIndex  @0069a594  body=78  c=0/5 ---
-//   callees: FUN_00405400, FUN_00706180, FUN_0078d868, FUN_0078ddfc, GetDMScriptRoot
+//   callees: FUN_00706180, FUN_0078d868, FUN_0078ddfc, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: function GetPlayerProgressSectionOnReachedFuncByIndex(plhnd, psindex: Integer):
@@ -330,7 +330,7 @@ char * __stdcall GetPlayerProgressSectionOnReachedFuncByIndex(int plhnd,int psin
     pcVar4 = (char *)FUN_0078d868(uVar1,plhnd);
     return pcVar4;
   }
-  pcVar4 = (char *)FUN_00405400(plhnd);
+  pcVar4 = (char *)_System_LStrClr(plhnd);
   return pcVar4;
 }
 
@@ -495,7 +495,7 @@ void __stdcall SetPlayerProgressSectionMaxByHandle(int plhnd,int val)
 
 
 // --- SetPlayerProgressSectionOnReachedFuncByIndex  @0069a520  body=103  c=0/6 ---
-//   callees: FUN_00405400, FUN_004058b0, FUN_00706180, FUN_0078d890, FUN_0078ddfc, GetDMScriptRoot
+//   callees: FUN_004058b0, FUN_00706180, FUN_0078d890, FUN_0078ddfc, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: procedure SetPlayerProgressSectionOnReachedFuncByIndex(plhnd, psindex: Integer;
@@ -532,7 +532,7 @@ void __stdcall SetPlayerProgressSectionOnReachedFuncByIndex(int plhnd,int psinde
   *in_FS_OFFSET = uStack_18;
   puStack_10 = &LAB_0069a58e;
   puStack_14 = (undefined1 *)0x69a586;
-  FUN_00405400(&psfunc,uStack_18,puVar1);
+  _System_LStrClr(&psfunc,uStack_18,puVar1);
   return;
 }
 

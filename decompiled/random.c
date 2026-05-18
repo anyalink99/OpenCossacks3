@@ -44,7 +44,7 @@ int __stdcall GetRandomKey(void)
 
 
 // --- MakeRandomClouds  @0060398c  body=22  c=0/3 ---
-//   callees: FUN_00591534, FUN_00705e08, GetDMScriptRoot
+//   callees: FUN_00591534, GetDMScriptRoot, GetVisualEffectManager
 
 
 /* DWS-native: procedure MakeRandomClouds */
@@ -55,7 +55,7 @@ void __stdcall MakeRandomClouds(void)
   int iVar1;
   
   GetDMScriptRoot();
-  iVar1 = FUN_00705e08();
+  iVar1 = GetVisualEffectManager();
   FUN_00591534(*(undefined4 *)(iVar1 + 0xb4));
   return;
 }

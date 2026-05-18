@@ -204,7 +204,7 @@ bool __stdcall GetTrackNodeEnabledByHandle(int tnhandle)
 
 
 // --- GetTrackNodeHandleByGOHandle  @0068a76c  body=80  c=0/5 ---
-//   callees: FUN_00706090, FUN_007e4d2c, FUN_007e5fa8, FUN_00890d28, GetDMScriptRoot
+//   callees: FUN_007e4d2c, FUN_007e5fa8, FUN_00890d28, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: function GetTrackNodeHandleByGOHandle(const gohandle : Integer) : Integer */
@@ -218,7 +218,7 @@ int __stdcall GetTrackNodeHandleByGOHandle(int gohandle)
   undefined1 local_10 [12];
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,gohandle);
+  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
   if (iVar2 != 0) {
     FUN_00890d28(*(undefined4 *)(iVar2 + 0x44),local_10);
     iVar2 = GetDMScriptRoot();
@@ -377,7 +377,7 @@ int __stdcall GetTrackNodeLayerByHandle(int tnhandle)
 
 
 // --- GetTrackNodeNameByHandle  @0068ac4c  body=74  c=0/5 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_007063ac, FUN_007e5fa8, GetDMScriptRoot
+//   callees: FUN_007063ac, FUN_007e5fa8, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function GetTrackNodeNameByHandle(const tnhandle : Integer) : String */
@@ -395,17 +395,17 @@ char * __stdcall GetTrackNodeNameByHandle(int tnhandle)
   uVar2 = GetDMScriptRoot();
   iVar1 = FUN_007063ac(uVar2,in_stack_00000008);
   if (iVar1 == 0) {
-    pcVar3 = (char *)FUN_00405400(tnhandle);
+    pcVar3 = (char *)_System_LStrClr(tnhandle);
   }
   else {
-    pcVar3 = (char *)FUN_00405454(tnhandle,*(undefined4 *)(iVar1 + 8));
+    pcVar3 = (char *)_System_LStrAsg(tnhandle,*(undefined4 *)(iVar1 + 8));
   }
   return pcVar3;
 }
 
 
 // --- GetTrackNodeNameByIndex  @0068af2c  body=69  c=0/5 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_007e4a40, FUN_007e5fa8, GetDMScriptRoot
+//   callees: FUN_007e4a40, FUN_007e5fa8, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function GetTrackNodeNameByIndex(const index : Integer) : String */
@@ -423,10 +423,10 @@ char * __stdcall GetTrackNodeNameByIndex(int index)
                       );
   iVar1 = FUN_007e4a40(uVar2,in_stack_00000008);
   if (iVar1 == 0) {
-    pcVar3 = (char *)FUN_00405400(index);
+    pcVar3 = (char *)_System_LStrClr(index);
   }
   else {
-    pcVar3 = (char *)FUN_00405454(index,*(undefined4 *)(iVar1 + 8));
+    pcVar3 = (char *)_System_LStrAsg(index,*(undefined4 *)(iVar1 + 8));
   }
   return pcVar3;
 }
@@ -865,7 +865,7 @@ void __stdcall SetTrackNodeFOVByHandle(int tnhandle,float fov)
 
 
 // --- SetTrackNodeNameByHandle  @0068ac98  body=61  c=0/4 ---
-//   callees: FUN_00405454, FUN_007063ac, FUN_007e5fa8, GetDMScriptRoot
+//   callees: FUN_007063ac, FUN_007e5fa8, GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure SetTrackNodeNameByHandle(const tnhandle : Integer; const aname : String) */
@@ -881,14 +881,14 @@ void __stdcall SetTrackNodeNameByHandle(int tnhandle,char *aname)
   uVar2 = GetDMScriptRoot();
   iVar1 = FUN_007063ac(uVar2,tnhandle);
   if (iVar1 != 0) {
-    FUN_00405454(iVar1 + 8,aname);
+    _System_LStrAsg(iVar1 + 8,aname);
   }
   return;
 }
 
 
 // --- SetTrackNodeNameByIndex  @0068af74  body=56  c=0/4 ---
-//   callees: FUN_00405454, FUN_007e4a40, FUN_007e5fa8, GetDMScriptRoot
+//   callees: FUN_007e4a40, FUN_007e5fa8, GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure SetTrackNodeNameByIndex(const index : Integer; const name : String) */
@@ -904,7 +904,7 @@ void __stdcall SetTrackNodeNameByIndex(int index,char *name)
                       );
   iVar1 = FUN_007e4a40(uVar2,index);
   if (iVar1 != 0) {
-    FUN_00405454(iVar1 + 8,name);
+    _System_LStrAsg(iVar1 + 8,name);
   }
   return;
 }

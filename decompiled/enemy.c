@@ -177,7 +177,7 @@ int __stdcall GetEnemyPlayerHandleByIndex(int playerhandle,int index)
 
 
 // --- GetEnemyPlayerNameByIndex  @00694efc  body=84  c=0/7 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_0078e3a8, FUN_0078ebd0, FUN_0078f90c, GetDMScriptRoot, GetPlayersCollection
+//   callees: FUN_0078e3a8, FUN_0078ebd0, FUN_0078f90c, GetDMScriptRoot, GetPlayersCollection, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function GetEnemyPlayerNameByIndex(const playername: String; index: Integer): String
@@ -194,12 +194,12 @@ char * __stdcall GetEnemyPlayerNameByIndex(char *playername,int index)
   GetDMScriptRoot();
   uVar1 = GetPlayersCollection();
   iVar2 = FUN_0078f90c(uVar1,index);
-  pcVar3 = (char *)FUN_00405400(playername);
+  pcVar3 = (char *)_System_LStrClr(playername);
   if ((iVar2 != 0) && (-1 < in_stack_0000000c)) {
     pcVar3 = (char *)FUN_0078ebd0(iVar2);
     if (in_stack_0000000c < (int)pcVar3) {
       iVar2 = FUN_0078e3a8(iVar2,in_stack_0000000c);
-      pcVar3 = (char *)FUN_00405454(playername,*(undefined4 *)(iVar2 + 0xc));
+      pcVar3 = (char *)_System_LStrAsg(playername,*(undefined4 *)(iVar2 + 0xc));
     }
   }
   return pcVar3;

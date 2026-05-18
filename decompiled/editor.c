@@ -500,7 +500,7 @@ bool __stdcall EditorExecuteMenu(char *smenu)
 
 
 // --- EditorExecuteShortCut  @005faf68  body=532  c=0/6 ---
-//   callees: FUN_00405400, FUN_004055e8, FUN_005a2340, FUN_005a261c, MapVirtualKeyA, keybd_event
+//   callees: FUN_004055e8, FUN_005a2340, FUN_005a261c, MapVirtualKeyA, _System_LStrClr, keybd_event
 
 
 /* DWS-native: procedure EditorExecuteShortCut(const sshortcut: String) */
@@ -616,7 +616,7 @@ void __stdcall EditorExecuteShortCut(char *sshortcut)
   *in_FS_OFFSET = (int)&local_5;
   puStack_1c = &LAB_005fb183;
   iStack_20 = 0x5fb17b;
-  FUN_00405400(&local_c,&local_5,puVar1);
+  _System_LStrClr(&local_c,&local_5,puVar1);
   return;
 }
 

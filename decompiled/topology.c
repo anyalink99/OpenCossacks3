@@ -86,7 +86,7 @@ bool __stdcall IsTopologyExist(void)
 
 
 // --- TopologyAddPathGameObjectByHandle  @006b64c0  body=72  c=0/3 ---
-//   callees: FUN_00706090, FUN_007dc60c, GetDMScriptRoot
+//   callees: FUN_007dc60c, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure TopologyAddPathGameObjectByHandle(gohandle: Integer) */
@@ -99,7 +99,7 @@ void __stdcall TopologyAddPathGameObjectByHandle(int gohandle)
   int iVar3;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,gohandle);
+  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
   if (iVar2 != 0) {
     iVar3 = GetDMScriptRoot();
     if (*(int *)(*(int *)(*(int *)(*(int *)(iVar3 + 0x4c) + 0x5c) + 4) + 0x60) != 0) {
@@ -434,7 +434,7 @@ float __stdcall TopologyGetPathDistance(float stx,float sty,float endx,float end
 
 
 // --- TopologyGetPathExt  @006b65d4  body=144  c=0/6 ---
-//   callees: FUN_00405400, FUN_004058b0, FUN_007db0c0, FUN_007e0d8c, FUN_00895358, GetDMScriptRoot
+//   callees: FUN_004058b0, FUN_007db0c0, FUN_007e0d8c, FUN_00895358, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: procedure TopologyGetPathExt(quadtree, prior: Integer; tpo: String) */
@@ -470,7 +470,7 @@ void __stdcall TopologyGetPathExt(int quadtree,int prior,char *tpo)
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006b666b;
   puStack_10 = (undefined1 *)0x6b6663;
-  FUN_00405400(&tpo,uStack_14,puVar1);
+  _System_LStrClr(&tpo,uStack_14,puVar1);
   return;
 }
 

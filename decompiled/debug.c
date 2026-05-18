@@ -193,7 +193,7 @@ LAB_006ebd7f:
 
 
 // --- DebugDrawLine  @006ebda0  body=174  c=2/6 ---
-//   callees: FUN_00404544, FUN_00405454, FUN_006ebbe0, FUN_00883154, FUN_0089dd90, GetDMScriptRoot
+//   callees: FUN_00404544, FUN_006ebbe0, FUN_00883154, FUN_0089dd90, GetDMScriptRoot, _System_LStrAsg
 //   callers: DebugDrawAxis, FUN_006ebe50
 
 
@@ -214,7 +214,7 @@ DebugDrawLine(char *name,float x1,float y1,float z1,float x2,float y2,float z2,f
                  *(undefined4 *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x50) + 0x88) + 0x28));
   }
   iVar1 = FUN_00404544(&DAT_006eb4d4,1);
-  FUN_00405454(iVar1 + 0x2c,name);
+  _System_LStrAsg(iVar1 + 0x2c,name);
   *(float *)(iVar1 + 4) = x1;
   *(float *)(iVar1 + 8) = y1;
   *(float *)(iVar1 + 0xc) = z1;
@@ -466,7 +466,7 @@ int __stdcall DebugTextIndexByID(char *id)
 
 
 // --- DebugTextReadByIndex  @006eca04  body=282  c=0/8 ---
-//   callees: FUN_0040470c, FUN_00405400, FUN_00405454, FUN_004c9d70, FUN_004c9d90, FUN_005a4818, FUN_00710248, GetDMScriptRoot
+//   callees: FUN_004c9d70, FUN_004c9d90, FUN_005a4818, GetDMScriptRoot, GetGUIRoot, _System_IsClass, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: procedure DebugTextReadByIndex(const index: Integer; var id, font, text: string; var
@@ -487,20 +487,20 @@ DebugTextReadByIndex
     iVar2 = FUN_004c9d90(DAT_008fa4e0);
     if (index < iVar2) {
       uVar3 = FUN_004c9d70(DAT_008fa4e0,index);
-      cVar1 = FUN_0040470c(uVar3,&PTR_FUN_0053b0f0);
+      cVar1 = _System_IsClass(uVar3,&PTR_FUN_0053b0f0);
       if (cVar1 != '\0') {
         iVar2 = FUN_004c9d70(DAT_008fa4e0,index);
-        FUN_00405454(id,*(undefined4 *)(iVar2 + 8));
+        _System_LStrAsg(id,*(undefined4 *)(iVar2 + 8));
         iVar4 = GetDMScriptRoot();
-        iVar4 = FUN_00710248(*(undefined4 *)(iVar4 + 0x4c));
+        iVar4 = GetGUIRoot(*(undefined4 *)(iVar4 + 0x4c));
         iVar4 = FUN_005a4818(*(undefined4 *)(iVar4 + 0x26c),*(undefined4 *)(iVar2 + 0xa8));
         if (iVar4 == 0) {
-          FUN_00405400(font);
+          _System_LStrClr(font);
         }
         else {
-          FUN_00405454(font,*(undefined4 *)(iVar4 + 0x10));
+          _System_LStrAsg(font,*(undefined4 *)(iVar4 + 0x10));
         }
-        FUN_00405454(text,*(undefined4 *)(iVar2 + 0xac));
+        _System_LStrAsg(text,*(undefined4 *)(iVar2 + 0xac));
         iVar4 = *(int *)(iVar2 + 0x44);
         *x = *(float *)(iVar4 + 0x1c);
         *(undefined4 *)y = *(undefined4 *)(iVar4 + 0x20);
@@ -545,7 +545,7 @@ DebugTextWrite(char *id,char *font,char *text,float x,float y,float z,float scal
     *(byte *)(DAT_008fa4e0 + 0xf) = *(byte *)(DAT_008fa4e0 + 0xf) | 8;
   }
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
   iVar1 = FUN_005a47c0(*(undefined4 *)(iVar1 + 0x26c),font);
   if (iVar1 != 0) {
     piVar2 = (int *)(**(code **)(*DAT_008fa4e0 + 0x6c))(DAT_008fa4e0,&PTR_FUN_0053b0f0);
@@ -564,7 +564,7 @@ DebugTextWrite(char *id,char *font,char *text,float x,float y,float z,float scal
 
 
 // --- DebugTextWriteByIndex  @006ec8d8  body=287  c=0/15 ---
-//   callees: FUN_0040470c, FUN_00405424, FUN_004058b0, FUN_004c9d70, FUN_004c9d90, FUN_004e9bf0, FUN_0053da24, FUN_0053da6c, ... +7 more
+//   callees: FUN_00405424, FUN_004058b0, FUN_004c9d70, FUN_004c9d90, FUN_004e9bf0, FUN_0053da24, FUN_0053da6c, FUN_0053da8c, ... +7 more
 
 
 /* DWS-native: procedure DebugTextWriteByIndex(const index: Integer; id, font, text: string; x, y,
@@ -601,12 +601,12 @@ DebugTextWriteByIndex
     iVar3 = FUN_004c9d90(DAT_008fa4e0);
     if (index < iVar3) {
       uVar4 = FUN_004c9d70(DAT_008fa4e0,index);
-      cVar2 = FUN_0040470c(uVar4,&PTR_FUN_0053b0f0);
+      cVar2 = _System_IsClass(uVar4,&PTR_FUN_0053b0f0);
       if (cVar2 != '\0') {
         piVar5 = (int *)FUN_004c9d70(DAT_008fa4e0,index);
         (**(code **)(*piVar5 + 0x18))(piVar5,id);
         iVar3 = GetDMScriptRoot();
-        iVar3 = FUN_00710248(*(undefined4 *)(iVar3 + 0x4c));
+        iVar3 = GetGUIRoot(*(undefined4 *)(iVar3 + 0x4c));
         iVar3 = FUN_005a47c0(*(undefined4 *)(iVar3 + 0x26c),font);
         if (iVar3 != 0) {
           FUN_0053da24(piVar5,iVar3);

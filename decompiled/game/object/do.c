@@ -17,7 +17,7 @@
 // =============================================================== //
 
 // --- GameObjectDoFastFrmAnimProgressChildrenByHandle  @0064fff8  body=62  c=0/4 ---
-//   callees: FUN_0050b6d4, FUN_00706090, FUN_007c4ea4, GetDMScriptRoot
+//   callees: FUN_0050b6d4, FUN_007c4ea4, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure GameObjectDoFastFrmAnimProgressChildrenByHandle(gohandle: Integer) */
@@ -31,7 +31,7 @@ void __stdcall GameObjectDoFastFrmAnimProgressChildrenByHandle(int gohandle)
   undefined1 local_14 [16];
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,gohandle);
+  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
   if (iVar2 != 0) {
     iVar3 = GetDMScriptRoot();
     FUN_0050b6d4(*(undefined4 *)(*(int *)(iVar3 + 0x4c) + 0x70),local_14);
@@ -42,7 +42,7 @@ void __stdcall GameObjectDoFastFrmAnimProgressChildrenByHandle(int gohandle)
 
 
 // --- GameObjectDoProcessFriendsStateLogic1  @0065405c  body=605  c=0/18 ---
-//   callees: FUN_00405400, FUN_0040be30, FUN_00706090, FUN_0078eb78, FUN_007c32ec, FUN_007c7eac, FUN_007ca4f8, FUN_007cc808, ... +10 more
+//   callees: FUN_0040be30, FUN_0078eb78, FUN_007c32ec, FUN_007c7eac, FUN_007ca4f8, FUN_007cc808, FUN_007ce3c0, FUN_007ce3cc, ... +10 more
 
 
 /* DWS-native: procedure GameObjectDoProcessFriendsStateLogic1(const gohandle, ffov, fcoltag_equal,
@@ -80,7 +80,7 @@ GameObjectDoProcessFriendsStateLogic1
   uStack_30 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_30;
   uVar3 = GetDMScriptRoot();
-  iVar4 = FUN_00706090(uVar3,gohandle);
+  iVar4 = ValidateGameObjectHandle(uVar3,gohandle);
   if ((((iVar4 != 0) && (cVar2 = FUN_007c7eac(iVar4), cVar2 != '\0')) &&
       (*(int *)(iVar4 + 0x170) == fcoltag_equal)) &&
      (iVar5 = FUN_007ce3c0(iVar4), fcountcolobjs_greater < iVar5)) {
@@ -144,13 +144,13 @@ GameObjectDoProcessFriendsStateLogic1
   *in_FS_OFFSET = uStack_30;
   puStack_28 = &LAB_006542c0;
   puStack_2c = (undefined1 *)0x6542b8;
-  FUN_00405400(&local_18,uStack_30,puVar1);
+  _System_LStrClr(&local_18,uStack_30,puVar1);
   return;
 }
 
 
 // --- GameObjectDoProgressByHandle  @00657080  body=62  c=0/3 ---
-//   callees: FUN_0050b6d4, FUN_00706090, GetDMScriptRoot
+//   callees: FUN_0050b6d4, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure GameObjectDoProgressByHandle(const gohnd: Integer) */
@@ -164,7 +164,7 @@ void __stdcall GameObjectDoProgressByHandle(int gohnd)
   undefined1 local_14 [16];
   
   uVar1 = GetDMScriptRoot();
-  piVar2 = (int *)FUN_00706090(uVar1,gohnd);
+  piVar2 = (int *)ValidateGameObjectHandle(uVar1,gohnd);
   if (piVar2 != (int *)0x0) {
     iVar3 = GetDMScriptRoot();
     FUN_0050b6d4(*(undefined4 *)(*(int *)(iVar3 + 0x4c) + 0x70),local_14);
@@ -175,7 +175,7 @@ void __stdcall GameObjectDoProgressByHandle(int gohnd)
 
 
 // --- GameObjectDoProgressDeltaByHandle  @006570c0  body=82  c=0/3 ---
-//   callees: FUN_0050b6d4, FUN_00706090, GetDMScriptRoot
+//   callees: FUN_0050b6d4, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure GameObjectDoProgressDeltaByHandle(const gohnd: Integer; delta: Float) */
@@ -190,7 +190,7 @@ void __stdcall GameObjectDoProgressDeltaByHandle(int gohnd,float delta)
   double local_c;
   
   uVar1 = GetDMScriptRoot();
-  piVar2 = (int *)FUN_00706090(uVar1,gohnd);
+  piVar2 = (int *)ValidateGameObjectHandle(uVar1,gohnd);
   if (piVar2 != (int *)0x0) {
     iVar3 = GetDMScriptRoot();
     FUN_0050b6d4(*(undefined4 *)(*(int *)(iVar3 + 0x4c) + 0x70),&local_14);
@@ -203,7 +203,7 @@ void __stdcall GameObjectDoProgressDeltaByHandle(int gohnd,float delta)
 
 
 // --- GameObjectDoRayCastNormalize  @00650ad8  body=47  c=0/4 ---
-//   callees: FUN_00706090, FUN_007c772c, FUN_007cef80, GetDMScriptRoot
+//   callees: FUN_007c772c, FUN_007cef80, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure GameObjectDoRayCastNormalize(gohandle: Integer; const useanimation:
@@ -216,7 +216,7 @@ void __stdcall GameObjectDoRayCastNormalize(int gohandle,bool useanimation)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,gohandle);
+  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
   if (iVar2 != 0) {
     uVar1 = FUN_007c772c(iVar2);
     FUN_007cef80(iVar2,uVar1,useanimation);
@@ -226,7 +226,7 @@ void __stdcall GameObjectDoRayCastNormalize(int gohandle,bool useanimation)
 
 
 // --- GameObjectDoRayCastTerrainByHandle  @006506e0  body=38  c=0/3 ---
-//   callees: FUN_00706090, FUN_007cba68, GetDMScriptRoot
+//   callees: FUN_007cba68, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure GameObjectDoRayCastTerrainByHandle(gohandle: Integer) */
@@ -238,7 +238,7 @@ void __stdcall GameObjectDoRayCastTerrainByHandle(int gohandle)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,gohandle);
+  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
   if (iVar2 != 0) {
     *(undefined1 *)(iVar2 + 0x15c) = 0;
     FUN_007cba68(iVar2,1);
@@ -248,7 +248,7 @@ void __stdcall GameObjectDoRayCastTerrainByHandle(int gohandle)
 
 
 // --- GetGameObjectDoFindEnemyStateLogic0  @006547ac  body=165  c=0/8 ---
-//   callees: FUN_00706090, FUN_0078ebd8, FUN_007c32ec, FUN_007c7eac, FUN_007ce3c0, FUN_007ce3cc, FUN_008642f8, GetDMScriptRoot
+//   callees: FUN_0078ebd8, FUN_007c32ec, FUN_007c7eac, FUN_007ce3c0, FUN_007ce3cc, FUN_008642f8, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: function GetGameObjectDoFindEnemyStateLogic0(const gohandle: Integer;
@@ -270,7 +270,7 @@ GetGameObjectDoFindEnemyStateLogic0
   int iVar7;
   
   uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706090(uVar2,gohandle);
+  iVar3 = ValidateGameObjectHandle(uVar2,gohandle);
   if (iVar3 != 0) {
     uVar2 = *(undefined4 *)(iVar3 + 0xa8);
     iVar4 = FUN_007ce3c0(iVar3);
@@ -301,7 +301,7 @@ GetGameObjectDoFindEnemyStateLogic0
 
 
 // --- GetGameObjectDoProcessFriendsStateLogic0  @00653f48  body=274  c=0/9 ---
-//   callees: FUN_00706090, FUN_0078eb78, FUN_007c7eac, FUN_007cc808, FUN_007ce3c0, FUN_007ce3cc, FUN_007d1824, FUN_007d5d0c, ... +1 more
+//   callees: FUN_0078eb78, FUN_007c7eac, FUN_007cc808, FUN_007ce3c0, FUN_007ce3cc, FUN_007d1824, FUN_007d5d0c, GetDMScriptRoot, ... +1 more
 
 
 /* DWS-native: function GetGameObjectDoProcessFriendsStateLogic0(const gohandle, ffov,
@@ -329,7 +329,7 @@ GetGameObjectDoProcessFriendsStateLogic0
   undefined4 extraout_ECX_01;
   
   uVar3 = GetDMScriptRoot();
-  iVar4 = FUN_00706090(uVar3,gohandle);
+  iVar4 = ValidateGameObjectHandle(uVar3,gohandle);
   if ((iVar4 != 0) && (iVar5 = FUN_007ce3c0(iVar4), fmycountcollidedobjects_greater < iVar5)) {
     iVar5 = *(int *)(iVar4 + 0xa8);
     uVar6 = FUN_007d5d0c(*(undefined4 *)(iVar4 + 0xcc));
@@ -361,7 +361,7 @@ GetGameObjectDoProcessFriendsStateLogic0
 
 
 // --- GetGameObjectDoProcessFriendsStateLogic3  @00654690  body=284  c=0/9 ---
-//   callees: FUN_00706090, FUN_0078eb78, FUN_007c7eac, FUN_007cc808, FUN_007ce3c0, FUN_007ce3cc, FUN_007d1824, FUN_007d5d0c, ... +1 more
+//   callees: FUN_0078eb78, FUN_007c7eac, FUN_007cc808, FUN_007ce3c0, FUN_007ce3cc, FUN_007d1824, FUN_007d5d0c, GetDMScriptRoot, ... +1 more
 
 
 /* DWS-native: function GetGameObjectDoProcessFriendsStateLogic3(const myhandle, gohandle: Integer;
@@ -389,9 +389,9 @@ GetGameObjectDoProcessFriendsStateLogic3
   undefined4 extraout_ECX_01;
   
   uVar4 = GetDMScriptRoot();
-  iVar5 = FUN_00706090(uVar4,myhandle);
+  iVar5 = ValidateGameObjectHandle(uVar4,myhandle);
   uVar4 = GetDMScriptRoot();
-  iVar6 = FUN_00706090(uVar4,gohandle);
+  iVar6 = ValidateGameObjectHandle(uVar4,gohandle);
   if ((iVar5 != 0) && (iVar6 != 0)) {
     iVar1 = *(int *)(iVar6 + 0xa8);
     iVar7 = FUN_007ce3c0(iVar6);

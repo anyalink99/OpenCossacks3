@@ -72,7 +72,7 @@ int __stdcall GetProjectModeInt(void)
 
 
 // --- GetProjectOptionAsBoolean  @006ace14  body=67  c=0/3 ---
-//   callees: FUN_00405400, FUN_0040cb04, GetProjectOptionAsString
+//   callees: FUN_0040cb04, GetProjectOptionAsString, _System_LStrClr
 
 
 /* DWS-native: function GetProjectOptionAsBoolean(const aoption: String):Boolean */
@@ -99,13 +99,13 @@ bool __stdcall GetProjectOptionAsBoolean(char *aoption)
   *in_FS_OFFSET = uStack_18;
   puStack_10 = &LAB_006ace5e;
   puStack_14 = (undefined1 *)0x6ace56;
-  uVar2 = FUN_00405400(&local_8,uStack_18,puVar1);
+  uVar2 = _System_LStrClr(&local_8,uStack_18,puVar1);
   return (bool)uVar2;
 }
 
 
 // --- GetProjectOptionAsFloat  @006ace68  body=84  c=0/3 ---
-//   callees: FUN_00405400, FUN_0089a5d4, GetProjectOptionAsString
+//   callees: FUN_0089a5d4, GetProjectOptionAsString, _System_LStrClr
 
 
 /* DWS-native: function GetProjectOptionAsFloat(const aoption: String):Float */
@@ -135,13 +135,13 @@ float __stdcall GetProjectOptionAsFloat(char *aoption)
   *in_FS_OFFSET = uStack_18;
   puStack_10 = &LAB_006acec3;
   puStack_14 = (undefined1 *)0x6acebb;
-  fVar2 = (float)FUN_00405400(&local_c,uStack_18,puVar1);
+  fVar2 = (float)_System_LStrClr(&local_c,uStack_18,puVar1);
   return fVar2;
 }
 
 
 // --- GetProjectOptionAsInteger  @006acdc0  body=68  c=0/3 ---
-//   callees: FUN_00405400, FUN_0040c9b4, GetProjectOptionAsString
+//   callees: FUN_0040c9b4, GetProjectOptionAsString, _System_LStrClr
 
 
 /* DWS-native: function GetProjectOptionAsInteger(const aoption: String):Integer */
@@ -168,13 +168,13 @@ int __stdcall GetProjectOptionAsInteger(char *aoption)
   *in_FS_OFFSET = uStack_18;
   puStack_10 = &LAB_006ace0b;
   puStack_14 = (undefined1 *)0x6ace03;
-  iVar2 = FUN_00405400(&local_8,uStack_18,puVar1);
+  iVar2 = _System_LStrClr(&local_8,uStack_18,puVar1);
   return iVar2;
 }
 
 
 // --- GetProjectOptionAsString  @006ada80  body=1790  c=3/20 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_0040be30, FUN_0040c758, FUN_0040cbfc, FUN_00515720, FUN_00515770, FUN_0051577c, ... +12 more
+//   callees: FUN_0040be30, FUN_0040c758, FUN_0040cbfc, FUN_00515720, FUN_00515770, FUN_0051577c, FUN_00515788, FUN_00515794, ... +12 more
 //   callers: GetProjectOptionAsBoolean, GetProjectOptionAsFloat, GetProjectOptionAsInteger
 
 
@@ -189,7 +189,7 @@ char * __stdcall GetProjectOptionAsString(char *aoption)
   uint uVar4;
   undefined4 in_stack_00000008;
   
-  FUN_00405400(aoption);
+  _System_LStrClr(aoption);
   cVar1 = FUN_0040be30(in_stack_00000008,"ShaderType");
   if (cVar1 == '\0') {
     cVar1 = FUN_0040be30(in_stack_00000008,"HorizonRenderEnabled");
@@ -270,35 +270,35 @@ char * __stdcall GetProjectOptionAsString(char *aoption)
                                                   }
                                                   else {
                                                     iVar2 = GetDMScriptRoot();
-                                                    pcVar3 = (char *)FUN_00405454(aoption,*(
+                                                    pcVar3 = (char *)_System_LStrAsg(aoption,*(
                                                   undefined4 *)
                                                   (*(int *)(*(int *)(iVar2 + 0x4c) + 0x50) + 0x3c));
                                                   }
                                                   }
                                                   else {
                                                     iVar2 = GetDMScriptRoot();
-                                                    pcVar3 = (char *)FUN_00405454(aoption,*(
+                                                    pcVar3 = (char *)_System_LStrAsg(aoption,*(
                                                   undefined4 *)
                                                   (*(int *)(*(int *)(iVar2 + 0x4c) + 0x50) + 0xa4));
                                                   }
                                                   }
                                                   else {
                                                     iVar2 = GetDMScriptRoot();
-                                                    pcVar3 = (char *)FUN_00405454(aoption,*(
+                                                    pcVar3 = (char *)_System_LStrAsg(aoption,*(
                                                   undefined4 *)
                                                   (*(int *)(*(int *)(iVar2 + 0x4c) + 0x50) + 0x9c));
                                                   }
                                                   }
                                                   else {
                                                     iVar2 = GetDMScriptRoot();
-                                                    pcVar3 = (char *)FUN_00405454(aoption,*(
+                                                    pcVar3 = (char *)_System_LStrAsg(aoption,*(
                                                   undefined4 *)
                                                   (*(int *)(*(int *)(iVar2 + 0x4c) + 0x50) + 100));
                                                   }
                                                   }
                                                   else {
                                                     iVar2 = GetDMScriptRoot();
-                                                    pcVar3 = (char *)FUN_00405454(aoption,*(
+                                                    pcVar3 = (char *)_System_LStrAsg(aoption,*(
                                                   undefined4 *)
                                                   (*(int *)(*(int *)(iVar2 + 0x4c) + 0x50) + 0x24));
                                                   }
@@ -454,32 +454,33 @@ char * __stdcall GetProjectOptionAsString(char *aoption)
                         else {
                           iVar2 = GetDMScriptRoot();
                           uVar4 = FUN_0057d3a0(*(undefined4 *)(*(int *)(iVar2 + 0x4c) + 0x54));
-                          pcVar3 = (char *)FUN_00405454(aoption,*(undefined4 *)
-                                                                 (PTR_PTR_008fc2a4 +
-                                                                 (uVar4 & 0x7f) * 4));
+                          pcVar3 = (char *)_System_LStrAsg(aoption,*(undefined4 *)
+                                                                    (PTR_PTR_008fc2a4 +
+                                                                    (uVar4 & 0x7f) * 4));
                         }
                       }
                       else {
                         iVar2 = GetDMScriptRoot();
-                        pcVar3 = (char *)FUN_00405454(aoption,*(undefined4 *)
-                                                               (PTR_PTR_008fbdec +
-                                                               (uint)*(byte *)(*(int *)(*(int *)(*(
-                                                  int *)(iVar2 + 0x4c) + 0x5c) + 0x28) + 4) * 4));
+                        pcVar3 = (char *)_System_LStrAsg(aoption,*(undefined4 *)
+                                                                  (PTR_PTR_008fbdec +
+                                                                  (uint)*(byte *)(*(int *)(*(int *)(
+                                                  *(int *)(iVar2 + 0x4c) + 0x5c) + 0x28) + 4) * 4));
                       }
                     }
                     else {
                       iVar2 = GetDMScriptRoot();
                       uVar4 = FUN_0057c9ec(*(undefined4 *)(*(int *)(iVar2 + 0x4c) + 0x54));
-                      pcVar3 = (char *)FUN_00405454(aoption,*(undefined4 *)
-                                                             (PTR_PTR_008fc400 + (uVar4 & 0x7f) * 4)
-                                                   );
+                      pcVar3 = (char *)_System_LStrAsg(aoption,*(undefined4 *)
+                                                                (PTR_PTR_008fc400 +
+                                                                (uVar4 & 0x7f) * 4));
                     }
                   }
                   else {
                     iVar2 = GetDMScriptRoot();
                     uVar4 = FUN_00717998(*(undefined4 *)(iVar2 + 0x4c));
-                    pcVar3 = (char *)FUN_00405454(aoption,*(undefined4 *)
-                                                           (PTR_PTR_008fbbdc + (uVar4 & 0x7f) * 4));
+                    pcVar3 = (char *)_System_LStrAsg(aoption,*(undefined4 *)
+                                                              (PTR_PTR_008fbbdc + (uVar4 & 0x7f) * 4
+                                                              ));
                   }
                 }
                 else {
@@ -584,7 +585,7 @@ void __stdcall ProjectLoadLodActor(char *lodactorname)
 
 
 // --- ProjectLoadLodActorsAndMaterials  @006ac950  body=295  c=0/13 ---
-//   callees: FUN_00405400, FUN_004f08f8, FUN_004f20b4, FUN_00572df0, FUN_00573a00, FUN_00573a88, FUN_00573ad8, FUN_00573f58, ... +5 more
+//   callees: FUN_004f08f8, FUN_004f20b4, FUN_00572df0, FUN_00573a00, FUN_00573a88, FUN_00573ad8, FUN_00573f58, FUN_00710068, ... +5 more
 
 
 /* DWS-native: procedure ProjectLoadLodActorsAndMaterials(const race, base: String) */
@@ -660,7 +661,7 @@ void __stdcall ProjectLoadLodActorsAndMaterials(char *race,char *base)
   *in_FS_OFFSET = uStack_2c;
   puStack_24 = &LAB_006aca7e;
   puStack_28 = (undefined1 *)0x6aca76;
-  FUN_00405400(&local_18,uStack_2c,puVar1);
+  _System_LStrClr(&local_18,uStack_2c,puVar1);
   return;
 }
 
@@ -820,7 +821,7 @@ void __stdcall SetProjectModeInt(int mode)
 
 
 // --- SetProjectOptionAsBoolean  @006acd0c  body=70  c=0/3 ---
-//   callees: FUN_00405400, FUN_0040cbfc, SetProjectOptionAsString
+//   callees: FUN_0040cbfc, SetProjectOptionAsString, _System_LStrClr
 
 
 /* DWS-native: function SetProjectOptionAsBoolean(const aoption: String; const avalue: Boolean):
@@ -848,13 +849,13 @@ bool __stdcall SetProjectOptionAsBoolean(char *aoption,bool avalue)
   *in_FS_OFFSET = uStack_18;
   puStack_10 = &LAB_006acd59;
   puStack_14 = (undefined1 *)0x6acd51;
-  uVar2 = FUN_00405400(&local_8,uStack_18,puVar1);
+  uVar2 = _System_LStrClr(&local_8,uStack_18,puVar1);
   return (bool)uVar2;
 }
 
 
 // --- SetProjectOptionAsFloat  @006acd64  body=75  c=0/3 ---
-//   callees: FUN_00405400, FUN_0089a60c, SetProjectOptionAsString
+//   callees: FUN_0089a60c, SetProjectOptionAsString, _System_LStrClr
 
 
 /* DWS-native: function SetProjectOptionAsFloat(const aoption: String; const avalue: Float): Boolean
@@ -883,13 +884,13 @@ bool __stdcall SetProjectOptionAsFloat(char *aoption,float avalue)
   FUN_0089a60c(&local_8);
   SetProjectOptionAsString(aoption,local_8);
   *in_FS_OFFSET = local_24;
-  uVar1 = FUN_00405400(&local_8,local_24,CONCAT22(uStack_1a,uVar2),0xcdb6);
+  uVar1 = _System_LStrClr(&local_8,local_24,CONCAT22(uStack_1a,uVar2),0xcdb6);
   return (bool)uVar1;
 }
 
 
 // --- SetProjectOptionAsInteger  @006accb8  body=68  c=0/3 ---
-//   callees: FUN_00405400, FUN_0040c758, SetProjectOptionAsString
+//   callees: FUN_0040c758, SetProjectOptionAsString, _System_LStrClr
 
 
 /* DWS-native: function SetProjectOptionAsInteger(const aoption: String; const avalue: Integer):
@@ -917,7 +918,7 @@ bool __stdcall SetProjectOptionAsInteger(char *aoption,int avalue)
   *in_FS_OFFSET = uStack_18;
   puStack_10 = &LAB_006acd03;
   puStack_14 = (undefined1 *)0x6accfb;
-  uVar2 = FUN_00405400(&local_8,uStack_18,puVar1);
+  uVar2 = _System_LStrClr(&local_8,uStack_18,puVar1);
   return (bool)uVar2;
 }
 

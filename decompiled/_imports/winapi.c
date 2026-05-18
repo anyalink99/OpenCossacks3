@@ -12316,7 +12316,7 @@ int thunk_FUN_00406270(int param_1,char *param_2,int param_3)
     uVar4 = (uint)(byte)param_2[1];
     if (cVar1 == '\n') {
       if (param_3 < 2) {
-        FUN_00405400();
+        _System_LStrClr();
       }
       else {
         FUN_00405424(param_1,param_3);

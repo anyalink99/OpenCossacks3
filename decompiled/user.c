@@ -222,7 +222,7 @@ int __stdcall GetUserIntValueInd(int index)
 
 
 // --- GetUserProfileCustomsRoot  @006c85a0  body=23  c=0/1 ---
-//   callees: FUN_00405454
+//   callees: _System_LStrAsg
 
 
 /* DWS-native: function GetUserProfileCustomsRoot: String */
@@ -233,7 +233,7 @@ char * __stdcall GetUserProfileCustomsRoot(void)
   char *pcVar1;
   undefined4 in_stack_00000004;
   
-  pcVar1 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)PTR_PTR_008fbf50);
+  pcVar1 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)PTR_PTR_008fbf50);
   return pcVar1;
 }
 
@@ -502,7 +502,7 @@ void __stdcall SetUserIntValueInd(int index,int value)
 
 
 // --- SetUserProfileCustomsRoot  @006c858c  body=20  c=0/1 ---
-//   callees: FUN_00405454
+//   callees: _System_LStrAsg
 
 
 /* DWS-native: procedure SetUserProfileCustomsRoot(const customsroot: String) */
@@ -510,7 +510,7 @@ void __stdcall SetUserIntValueInd(int index,int value)
 void __stdcall SetUserProfileCustomsRoot(char *customsroot)
 
 {
-  FUN_00405454(PTR_PTR_008fbf50,customsroot);
+  _System_LStrAsg(PTR_PTR_008fbf50,customsroot);
   return;
 }
 
@@ -604,7 +604,7 @@ bool __stdcall UserDeleteProfile(char *aname)
 
 
 // --- UserExecuteState  @006c7680  body=112  c=0/4 ---
-//   callees: FUN_00405400, FUN_00405498, FUN_008638e0, GetDMScriptRoot
+//   callees: FUN_00405498, FUN_008638e0, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: procedure UserExecuteState(const state: String) */
@@ -637,7 +637,7 @@ void __stdcall UserExecuteState(char *state)
   *in_FS_OFFSET = uStack_18;
   puStack_10 = &LAB_006c76f7;
   puStack_14 = (undefined1 *)0x6c76ef;
-  FUN_00405400(&local_8,uStack_18,puVar2);
+  _System_LStrClr(&local_8,uStack_18,puVar2);
   return;
 }
 
@@ -706,7 +706,7 @@ char * __stdcall UserGetProfileCustomDateByIndex(int aindex)
 
 
 // --- UserGetProfileCustomFilePathByIndex  @006c8430  body=93  c=0/4 ---
-//   callees: FUN_00405400, FUN_00737ef4, FUN_00738908, GetDMScriptRoot
+//   callees: FUN_00737ef4, FUN_00738908, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: function UserGetProfileCustomFilePathByIndex(aindex: Integer): String */
@@ -739,7 +739,7 @@ char * __stdcall UserGetProfileCustomFilePathByIndex(int aindex)
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006c8494;
   puStack_10 = (undefined1 *)0x6c848c;
-  pcVar4 = (char *)FUN_00405400(&local_8,uStack_14,puVar1);
+  pcVar4 = (char *)_System_LStrClr(&local_8,uStack_14,puVar1);
   return pcVar4;
 }
 
@@ -801,7 +801,7 @@ char * __stdcall UserGetProfileFileNameByIndex(int aindex)
 
 
 // --- UserGetProfileName  @006c807c  body=32  c=0/2 ---
-//   callees: FUN_00405454, GetDMScriptRoot
+//   callees: GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: function UserGetProfileName: String */
@@ -814,8 +814,8 @@ char * __stdcall UserGetProfileName(void)
   undefined4 in_stack_00000004;
   
   iVar1 = GetDMScriptRoot();
-  pcVar2 = (char *)FUN_00405454(in_stack_00000004,
-                                *(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 400) + 4));
+  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,
+                                   *(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 400) + 4));
   return pcVar2;
 }
 
@@ -904,7 +904,7 @@ char * __stdcall UserGetProfileReplayDateByIndex(int aindex)
 
 
 // --- UserGetProfileReplayFilePathByIndex  @006c82f0  body=93  c=0/4 ---
-//   callees: FUN_00405400, FUN_00737d78, FUN_00738834, GetDMScriptRoot
+//   callees: FUN_00737d78, FUN_00738834, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: function UserGetProfileReplayFilePathByIndex(aindex: Integer): String */
@@ -937,7 +937,7 @@ char * __stdcall UserGetProfileReplayFilePathByIndex(int aindex)
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006c8354;
   puStack_10 = (undefined1 *)0x6c834c;
-  pcVar4 = (char *)FUN_00405400(&local_8,uStack_14,puVar1);
+  pcVar4 = (char *)_System_LStrClr(&local_8,uStack_14,puVar1);
   return pcVar4;
 }
 
@@ -1023,7 +1023,7 @@ char * __stdcall UserGetProfileSaveDateByIndex(int aindex)
 
 
 // --- UserGetProfileSaveFilePathByIndex  @006c81b0  body=93  c=0/4 ---
-//   callees: FUN_00405400, FUN_00737fb8, FUN_00738764, GetDMScriptRoot
+//   callees: FUN_00737fb8, FUN_00738764, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: function UserGetProfileSaveFilePathByIndex(aindex: Integer): String */
@@ -1056,7 +1056,7 @@ char * __stdcall UserGetProfileSaveFilePathByIndex(int aindex)
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006c8214;
   puStack_10 = (undefined1 *)0x6c820c;
-  pcVar4 = (char *)FUN_00405400(&local_8,uStack_14,puVar1);
+  pcVar4 = (char *)_System_LStrClr(&local_8,uStack_14,puVar1);
   return pcVar4;
 }
 
@@ -1113,7 +1113,7 @@ int __stdcall UserProfileCustomIndex(char *aname)
 
 
 // --- UserProfileDeleteCustom  @006c7fdc  body=101  c=0/4 ---
-//   callees: FUN_00405400, FUN_0040cfe0, FUN_00738908, GetDMScriptRoot
+//   callees: FUN_0040cfe0, FUN_00738908, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: procedure UserProfileDeleteCustom(const aname: String) */
@@ -1149,13 +1149,13 @@ void __stdcall UserProfileDeleteCustom(char *aname)
   *in_FS_OFFSET = local_20;
   puStack_18 = &LAB_006c8052;
   puStack_1c = (undefined1 *)0x6c804a;
-  FUN_00405400(&local_8,local_20,puVar1);
+  _System_LStrClr(&local_8,local_20,puVar1);
   return;
 }
 
 
 // --- UserProfileDeleteMap  @006c7b08  body=101  c=0/4 ---
-//   callees: FUN_00405400, FUN_0040cfe0, FUN_00738764, GetDMScriptRoot
+//   callees: FUN_0040cfe0, FUN_00738764, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: procedure UserProfileDeleteMap(const aname: String) */
@@ -1191,13 +1191,13 @@ void __stdcall UserProfileDeleteMap(char *aname)
   *in_FS_OFFSET = local_20;
   puStack_18 = &LAB_006c7b7e;
   puStack_1c = (undefined1 *)0x6c7b76;
-  FUN_00405400(&local_8,local_20,puVar1);
+  _System_LStrClr(&local_8,local_20,puVar1);
   return;
 }
 
 
 // --- UserProfileDeleteReplay  @006c7d00  body=101  c=0/4 ---
-//   callees: FUN_00405400, FUN_0040cfe0, FUN_00738834, GetDMScriptRoot
+//   callees: FUN_0040cfe0, FUN_00738834, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: procedure UserProfileDeleteReplay(const aname: String) */
@@ -1233,13 +1233,13 @@ void __stdcall UserProfileDeleteReplay(char *aname)
   *in_FS_OFFSET = local_20;
   puStack_18 = &LAB_006c7d76;
   puStack_1c = (undefined1 *)0x6c7d6e;
-  FUN_00405400(&local_8,local_20,puVar1);
+  _System_LStrClr(&local_8,local_20,puVar1);
   return;
 }
 
 
 // --- UserProfileLoadCustom  @006c7da0  body=104  c=0/4 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_00738908, GetDMScriptRoot
+//   callees: FUN_00738908, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: procedure UserProfileLoadCustom(const aname: String) */
@@ -1265,20 +1265,20 @@ void __stdcall UserProfileLoadCustom(char *aname)
   iVar2 = *(int *)(iVar2 + 0x4c);
   iVar3 = GetDMScriptRoot();
   FUN_00738908(*(undefined4 *)(*(int *)(iVar3 + 0x4c) + 400),aname,&local_8);
-  FUN_00405454(iVar2 + 0xec,local_8);
+  _System_LStrAsg(iVar2 + 0xec,local_8);
   iVar2 = GetDMScriptRoot();
   puVar1 = puStack_c;
   *(undefined1 *)(*(int *)(iVar2 + 0x4c) + 0xea) = 1;
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006c7e0f;
   puStack_10 = (undefined1 *)0x6c7e07;
-  FUN_00405400(&local_8,uStack_14,puVar1);
+  _System_LStrClr(&local_8,uStack_14,puVar1);
   return;
 }
 
 
 // --- UserProfileLoadMap  @006c78cc  body=104  c=0/4 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_00738764, GetDMScriptRoot
+//   callees: FUN_00738764, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: procedure UserProfileLoadMap(const aname: String) */
@@ -1304,20 +1304,20 @@ void __stdcall UserProfileLoadMap(char *aname)
   iVar2 = *(int *)(iVar2 + 0x4c);
   iVar3 = GetDMScriptRoot();
   FUN_00738764(*(undefined4 *)(*(int *)(iVar3 + 0x4c) + 400),aname,&local_8);
-  FUN_00405454(iVar2 + 0xec,local_8);
+  _System_LStrAsg(iVar2 + 0xec,local_8);
   iVar2 = GetDMScriptRoot();
   puVar1 = puStack_c;
   *(undefined1 *)(*(int *)(iVar2 + 0x4c) + 0xea) = 1;
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006c793b;
   puStack_10 = (undefined1 *)0x6c7933;
-  FUN_00405400(&local_8,uStack_14,puVar1);
+  _System_LStrClr(&local_8,uStack_14,puVar1);
   return;
 }
 
 
 // --- UserProfileLoadReplay  @006c7ba8  body=104  c=0/4 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_00738834, GetDMScriptRoot
+//   callees: FUN_00738834, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: procedure UserProfileLoadReplay(const aname: String) */
@@ -1343,14 +1343,14 @@ void __stdcall UserProfileLoadReplay(char *aname)
   iVar2 = *(int *)(iVar2 + 0x4c);
   iVar3 = GetDMScriptRoot();
   FUN_00738834(*(undefined4 *)(*(int *)(iVar3 + 0x4c) + 400),aname,&local_8);
-  FUN_00405454(iVar2 + 0xec,local_8);
+  _System_LStrAsg(iVar2 + 0xec,local_8);
   iVar2 = GetDMScriptRoot();
   puVar1 = puStack_c;
   *(undefined1 *)(*(int *)(iVar2 + 0x4c) + 0xea) = 1;
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006c7c17;
   puStack_10 = (undefined1 *)0x6c7c0f;
-  FUN_00405400(&local_8,uStack_14,puVar1);
+  _System_LStrClr(&local_8,uStack_14,puVar1);
   return;
 }
 

@@ -248,7 +248,7 @@ void __stdcall SteamwrapCancelAuthTicket(int authticket)
 
 
 // --- SteamwrapClearAchievement  @006f9b4c  body=83  c=0/3 ---
-//   callees: FUN_00405400, FUN_004058b0, thunk_FUN_004058cc
+//   callees: FUN_004058b0, _System_LStrClr, thunk_FUN_004058cc
 
 
 /* DWS-native: function SteamwrapClearAchievement(name: string): boolean */
@@ -278,7 +278,7 @@ bool __stdcall SteamwrapClearAchievement(char *name)
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006f9ba6;
   puStack_10 = (undefined1 *)0x6f9b9e;
-  uVar2 = FUN_00405400(&name,uStack_14,puVar1);
+  uVar2 = _System_LStrClr(&name,uStack_14,puVar1);
   return (bool)uVar2;
 }
 
@@ -407,7 +407,7 @@ void __stdcall SteamwrapEndAuthSession(undefined *steamid)
 
 
 // --- SteamwrapFindLeaderboard  @006fa0ac  body=104  c=0/4 ---
-//   callees: FUN_00402e7c, FUN_00405400, FUN_004058b0, thunk_FUN_004058cc
+//   callees: FUN_00402e7c, FUN_004058b0, _System_LStrClr, thunk_FUN_004058cc
 
 
 /* DWS-native: procedure SteamwrapFindLeaderboard(leaderboardname: string; var steamapicall:
@@ -451,13 +451,13 @@ void __stdcall SteamwrapFindLeaderboard(char *leaderboardname,undefined **steama
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006fa11b;
   puStack_10 = (undefined1 *)0x6fa113;
-  FUN_00405400(&leaderboardname,uStack_14,puVar3);
+  _System_LStrClr(&leaderboardname,uStack_14,puVar3);
   return;
 }
 
 
 // --- SteamwrapFindOrCreateLeaderboard  @006fa02c  body=114  c=0/4 ---
-//   callees: FUN_00402e7c, FUN_00405400, FUN_004058b0, thunk_FUN_004058cc
+//   callees: FUN_00402e7c, FUN_004058b0, _System_LStrClr, thunk_FUN_004058cc
 
 
 /* DWS-native: procedure SteamwrapFindOrCreateLeaderboard(leaderboardname: string;
@@ -504,7 +504,7 @@ SteamwrapFindOrCreateLeaderboard
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006fa0a5;
   puStack_10 = (undefined1 *)0x6fa09d;
-  FUN_00405400(&leaderboardname,uStack_14,puVar3);
+  _System_LStrClr(&leaderboardname,uStack_14,puVar3);
   return;
 }
 
@@ -529,7 +529,7 @@ void __stdcall SteamwrapFree(void)
 
 
 // --- SteamwrapIndicateAchievementProgress  @006f9d20  body=93  c=0/3 ---
-//   callees: FUN_00405400, FUN_004058b0, thunk_FUN_004058cc
+//   callees: FUN_004058b0, _System_LStrClr, thunk_FUN_004058cc
 
 
 /* DWS-native: function SteamwrapIndicateAchievementProgress(name: string; curprogress, maxprogress:
@@ -560,13 +560,13 @@ bool __stdcall SteamwrapIndicateAchievementProgress(char *name,int curprogress,i
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006f9d84;
   puStack_10 = (undefined1 *)0x6f9d7c;
-  uVar2 = FUN_00405400(&name,uStack_14,puVar1);
+  uVar2 = _System_LStrClr(&name,uStack_14,puVar1);
   return (bool)uVar2;
 }
 
 
 // --- SteamwrapInit  @006f8a04  body=128  c=0/6 ---
-//   callees: FUN_00405400, FUN_004058b0, FUN_006ed1f0, FUN_006f415c, FUN_00703c04, FUN_00703c60
+//   callees: FUN_004058b0, FUN_006ed1f0, FUN_006f415c, FUN_00703c04, FUN_00703c60, _System_LStrClr
 
 
 /* DWS-native: function SteamwrapInit(libname: string): boolean */
@@ -616,7 +616,7 @@ LAB_006f8a5c:
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006f8a8b;
   puStack_10 = (undefined1 *)0x6f8a83;
-  uVar4 = FUN_00405400(&libname,uStack_14,puVar2);
+  uVar4 = _System_LStrClr(&libname,uStack_14,puVar2);
   return (bool)uVar4;
 }
 
@@ -636,7 +636,7 @@ bool __stdcall SteamwrapInitCallbacksManager(void)
 
 
 // --- SteamwrapInitSafe  @006f8a94  body=215  c=0/6 ---
-//   callees: FUN_00405400, FUN_004058b0, FUN_006ed1f0, FUN_006f415c, FUN_00703c04, FUN_00703c60
+//   callees: FUN_004058b0, FUN_006ed1f0, FUN_006f415c, FUN_00703c04, FUN_00703c60, _System_LStrClr
 
 
 /* DWS-native: function SteamwrapInitSafe(libname: string; var error: integer): boolean */
@@ -702,7 +702,7 @@ LAB_006f8b61:
   *in_FS_OFFSET = local_1c;
   puStack_14 = &LAB_006f8b7e;
   puStack_18 = (undefined1 *)0x6f8b76;
-  uVar4 = FUN_00405400(&libname,local_1c,puVar2);
+  uVar4 = _System_LStrClr(&libname,local_1c,puVar2);
   return (bool)uVar4;
 }
 
@@ -1013,7 +1013,7 @@ void __stdcall SteamwrapSetupCallbacks(int index,undefined *addr)
 
 
 // --- SteamwrapShowGamepadTextInput  @006f91b8  body=122  c=0/3 ---
-//   callees: FUN_00405400, FUN_004058b0, thunk_FUN_004058cc
+//   callees: FUN_004058b0, _System_LStrClr, thunk_FUN_004058cc
 
 
 /* DWS-native: function SteamwrapShowGamepadTextInput(inputmode, lineinputmode: integer;
@@ -1049,9 +1049,9 @@ SteamwrapShowGamepadTextInput
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006f9239;
   puStack_10 = (undefined1 *)0x6f9229;
-  FUN_00405400(&description,uStack_14,puVar1);
+  _System_LStrClr(&description,uStack_14,puVar1);
   puStack_10 = (undefined1 *)0x6f9231;
-  uVar2 = FUN_00405400(&existingtext);
+  uVar2 = _System_LStrClr(&existingtext);
   return (bool)uVar2;
 }
 
@@ -1144,7 +1144,7 @@ void __stdcall SteamwrapTerminateGameConnection(int ipserver,int portserver)
 
 
 // --- SteamwrapTrackAppUsageEvent  @006f94d8  body=90  c=0/3 ---
-//   callees: FUN_00405400, FUN_004058b0, thunk_FUN_004058cc
+//   callees: FUN_004058b0, _System_LStrClr, thunk_FUN_004058cc
 
 
 /* DWS-native: procedure SteamwrapTrackAppUsageEvent(const gameid: pointer; appusageevent: integer;
@@ -1174,7 +1174,7 @@ void __stdcall SteamwrapTrackAppUsageEvent(undefined *gameid,int appusageevent,c
   *in_FS_OFFSET = uStack_10;
   puStack_8 = &LAB_006f9539;
   puStack_c = (undefined1 *)0x6f9531;
-  FUN_00405400(&extrainfo,uStack_10,puVar1);
+  _System_LStrClr(&extrainfo,uStack_10,puVar1);
   return;
 }
 
@@ -1195,7 +1195,7 @@ void __stdcall SteamwrapUninstallDLC(int appid)
 
 
 // --- SteamwrapUpdateAvgRateStat  @006f9a10  body=98  c=0/3 ---
-//   callees: FUN_00405400, FUN_004058b0, thunk_FUN_004058cc
+//   callees: FUN_004058b0, _System_LStrClr, thunk_FUN_004058cc
 
 
 /* DWS-native: function SteamwrapUpdateAvgRateStat(name: string; countthissession, sessionlength:
@@ -1226,7 +1226,7 @@ bool __stdcall SteamwrapUpdateAvgRateStat(char *name,float countthissession,floa
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006f9a79;
   puStack_10 = (undefined1 *)0x6f9a71;
-  uVar2 = FUN_00405400(&name,uStack_14,puVar1);
+  uVar2 = _System_LStrClr(&name,uStack_14,puVar1);
   return (bool)uVar2;
 }
 

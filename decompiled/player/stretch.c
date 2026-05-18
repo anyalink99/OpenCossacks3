@@ -912,7 +912,7 @@ SetPlayerStretchBrushUseOffset
 
 
 // --- SetPlayerStretchLogicLinesGO  @006992c8  body=57  c=0/4 ---
-//   callees: FUN_00706090, FUN_00706180, GetDMScriptRoot, GetPlayersCollection
+//   callees: FUN_00706180, GetDMScriptRoot, GetPlayersCollection, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure SetPlayerStretchLogicLinesGO(plhandle: Integer; gohandle: Integer) */
@@ -927,7 +927,7 @@ void __stdcall SetPlayerStretchLogicLinesGO(int plhandle,int gohandle)
   iVar2 = FUN_00706180(uVar1,plhandle);
   if (iVar2 != 0) {
     uVar1 = GetDMScriptRoot();
-    uVar1 = FUN_00706090(uVar1,gohandle);
+    uVar1 = ValidateGameObjectHandle(uVar1,gohandle);
     GetDMScriptRoot();
     iVar2 = GetPlayersCollection();
     *(undefined4 *)(*(int *)(iVar2 + 0x48) + 0x4c) = uVar1;

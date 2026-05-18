@@ -91,7 +91,7 @@ int __stdcall DecalManagerGetDecalHandleByIndex(int decindex)
 
 
 // --- DecalManagerGetDecalHandleByName  @006b455c  body=71  c=0/5 ---
-//   callees: FUN_00405400, FUN_004058b0, FUN_00710220, FUN_0080c874, GetDMScriptRoot
+//   callees: FUN_004058b0, FUN_00710220, FUN_0080c874, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: function DecalManagerGetDecalHandleByName(decname: String): Integer */
@@ -120,7 +120,7 @@ int __stdcall DecalManagerGetDecalHandleByName(char *decname)
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006b45aa;
   puStack_10 = (undefined1 *)0x6b45a2;
-  iVar2 = FUN_00405400(&decname,uStack_14,puVar1);
+  iVar2 = _System_LStrClr(&decname,uStack_14,puVar1);
   return iVar2;
 }
 
@@ -229,7 +229,7 @@ void __stdcall DecalManagerSetDecalMaxDist(float maxdist)
 
 
 // --- DecalSetManagerBuildConnections  @006b3e48  body=168  c=0/6 ---
-//   callees: FUN_00405400, FUN_004058b0, FUN_007101f0, FUN_00778268, FUN_00808580, GetDMScriptRoot
+//   callees: FUN_004058b0, FUN_007101f0, FUN_00778268, FUN_00808580, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: procedure DecalSetManagerBuildConnections(decalsetname: String; switched,
@@ -286,13 +286,13 @@ DecalSetManagerBuildConnections
     }
   }
   *in_FS_OFFSET = in_stack_ffffffe0;
-  FUN_00405400(&decalsetname,in_stack_ffffffe0,in_stack_ffffffe8,&LAB_006b3ef7,uVar5);
+  _System_LStrClr(&decalsetname,in_stack_ffffffe0,in_stack_ffffffe8,&LAB_006b3ef7,uVar5);
   return;
 }
 
 
 // --- DecalSetManagerBuildConnections64  @006b3efc  body=183  c=0/7 ---
-//   callees: FUN_00405400, FUN_004058b0, FUN_007101f0, FUN_00778268, FUN_00808580, GetDMScriptRoot, _System_PackInt64
+//   callees: FUN_004058b0, FUN_007101f0, FUN_00778268, FUN_00808580, GetDMScriptRoot, _System_LStrClr, _System_PackInt64
 
 
 /* DWS-native: procedure DecalSetManagerBuildConnections64(decalsetname: String; switched,
@@ -351,7 +351,7 @@ DecalSetManagerBuildConnections64
     }
   }
   *in_FS_OFFSET = in_stack_ffffffe0;
-  FUN_00405400(&decalsetname,in_stack_ffffffe0,in_stack_ffffffe8,&LAB_006b3fba,uVar5);
+  _System_LStrClr(&decalsetname,in_stack_ffffffe0,in_stack_ffffffe8,&LAB_006b3fba,uVar5);
   return;
 }
 
@@ -399,7 +399,7 @@ void __stdcall DoDecalSeasonChangedByHandle(int dechnd)
 
 
 // --- GetDecalDataByHandle  @006b406c  body=238  c=0/4 ---
-//   callees: FUN_00405454, FUN_00706364, FUN_0080a2d4, GetDMScriptRoot
+//   callees: FUN_00706364, FUN_0080a2d4, GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure GetDecalDataByHandle(dechnd: Integer; var w, h, x, z, texoff0, texoff1,
@@ -442,15 +442,15 @@ GetDecalDataByHandle
     *_texscale = *(undefined1 *)(iVar3 + 0x111);
     *_texoff = *(undefined1 *)(iVar3 + 0x112);
     *_texoffrot = *(undefined1 *)(iVar3 + 0x113);
-    FUN_00405454(libmat,*(undefined4 *)(*(int *)(iVar3 + 0xa0) + 0x3c));
-    FUN_00405454(decname,*(undefined4 *)(iVar3 + 0xa8));
+    _System_LStrAsg(libmat,*(undefined4 *)(*(int *)(iVar3 + 0xa0) + 0x3c));
+    _System_LStrAsg(decname,*(undefined4 *)(iVar3 + 0xa8));
   }
   return;
 }
 
 
 // --- GetDecalMaterialNameByHandle  @006b1cd4  body=55  c=0/4 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_00706364, GetDMScriptRoot
+//   callees: FUN_00706364, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function GetDecalMaterialNameByHandle(const handle: Integer): String */
@@ -466,17 +466,17 @@ char * __stdcall GetDecalMaterialNameByHandle(int handle)
   uVar1 = GetDMScriptRoot();
   iVar2 = FUN_00706364(uVar1,in_stack_00000008);
   if (iVar2 == 0) {
-    pcVar3 = (char *)FUN_00405400(handle);
+    pcVar3 = (char *)_System_LStrClr(handle);
   }
   else {
-    pcVar3 = (char *)FUN_00405454(handle,*(undefined4 *)(iVar2 + 0x13c));
+    pcVar3 = (char *)_System_LStrAsg(handle,*(undefined4 *)(iVar2 + 0x13c));
   }
   return pcVar3;
 }
 
 
 // --- GetDecalNameByHandle  @006b42c4  body=55  c=0/4 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_00706364, GetDMScriptRoot
+//   callees: FUN_00706364, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function GetDecalNameByHandle(dechnd: Integer): String */
@@ -492,10 +492,10 @@ char * __stdcall GetDecalNameByHandle(int dechnd)
   uVar1 = GetDMScriptRoot();
   iVar2 = FUN_00706364(uVar1,in_stack_00000008);
   if (iVar2 == 0) {
-    pcVar3 = (char *)FUN_00405400(dechnd);
+    pcVar3 = (char *)_System_LStrClr(dechnd);
   }
   else {
-    pcVar3 = (char *)FUN_00405454(dechnd,*(undefined4 *)(iVar2 + 0xa8));
+    pcVar3 = (char *)_System_LStrAsg(dechnd,*(undefined4 *)(iVar2 + 0xa8));
   }
   return pcVar3;
 }
@@ -650,7 +650,7 @@ bool __stdcall IsDecalInCircle(float centerx,float centery,float radius,char *ma
 
 
 // --- SetDecalDataByHandle  @006b415c  body=344  c=0/13 ---
-//   callees: FUN_00405424, FUN_00405454, FUN_004058b0, FUN_004a2144, FUN_004ef2c0, FUN_00706364, FUN_0080a294, FUN_0080b208, ... +5 more
+//   callees: FUN_00405424, FUN_004058b0, FUN_004a2144, FUN_004ef2c0, FUN_00706364, FUN_0080a294, FUN_0080b208, FUN_0080b234, ... +5 more
 
 
 /* DWS-native: procedure SetDecalDataByHandle(dechnd: Integer; w, h, x, z, texoff0, texoff1, scale0,
@@ -707,7 +707,7 @@ SetDecalDataByHandle
     *(bool *)(iVar3 + 0x112) = texoff;
     *(bool *)(iVar3 + 0x113) = texoffrot;
     FUN_004ef2c0(*(undefined4 *)(iVar3 + 0xa0),libmat);
-    FUN_00405454(iVar3 + 0xa8,decname);
+    _System_LStrAsg(iVar3 + 0xa8,decname);
   }
   puVar1 = puStack_18;
   *in_FS_OFFSET = uStack_20;
@@ -719,7 +719,7 @@ SetDecalDataByHandle
 
 
 // --- SetDecalNameByHandle  @006b42fc  body=81  c=0/5 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_004058b0, FUN_00706364, GetDMScriptRoot
+//   callees: FUN_004058b0, FUN_00706364, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: procedure SetDecalNameByHandle(dechnd: Integer; decname: String) */
@@ -744,19 +744,19 @@ void __stdcall SetDecalNameByHandle(int dechnd,char *decname)
   uVar2 = GetDMScriptRoot();
   iVar3 = FUN_00706364(uVar2,dechnd);
   if (iVar3 != 0) {
-    FUN_00405454(iVar3 + 0xa8,decname);
+    _System_LStrAsg(iVar3 + 0xa8,decname);
   }
   puVar1 = puStack_c;
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006b4354;
   puStack_10 = (undefined1 *)0x6b434c;
-  FUN_00405400(&decname,uStack_14,puVar1);
+  _System_LStrClr(&decname,uStack_14,puVar1);
   return;
 }
 
 
 // --- SetDecalParentHndByHandle  @006b4488  body=88  c=0/3 ---
-//   callees: FUN_00706090, FUN_00706364, GetDMScriptRoot
+//   callees: FUN_00706364, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure SetDecalParentHndByHandle(dechnd, parenthnd: Integer) */
@@ -773,9 +773,9 @@ void __stdcall SetDecalParentHndByHandle(int dechnd,int parenthnd)
   iVar2 = FUN_00706364(uVar1,dechnd);
   if (iVar2 != 0) {
     uVar1 = GetDMScriptRoot();
-    iVar3 = FUN_00706090(uVar1,*(undefined4 *)(iVar2 + 0xc));
+    iVar3 = ValidateGameObjectHandle(uVar1,*(undefined4 *)(iVar2 + 0xc));
     uVar1 = GetDMScriptRoot();
-    iVar4 = FUN_00706090(uVar1,parenthnd);
+    iVar4 = ValidateGameObjectHandle(uVar1,parenthnd);
     if (iVar3 != 0) {
       *(undefined4 *)(iVar3 + 0xd8) = 0;
       *(undefined4 *)(iVar2 + 0xc) = 0;

@@ -86,7 +86,7 @@
 // =============================================================== //
 
 // --- AIRegionDoClearObjects  @006a9f90  body=55  c=0/4 ---
-//   callees: FUN_00705de0, FUN_00767fdc, FUN_00768e04, GetDMScriptRoot
+//   callees: FUN_00767fdc, FUN_00768e04, GetAIRegionManager, GetDMScriptRoot
 
 
 /* DWS-native: procedure AIRegionDoClearObjects(const name: String) */
@@ -97,13 +97,13 @@ void __stdcall AIRegionDoClearObjects(char *name)
   int iVar1;
   
   GetDMScriptRoot();
-  iVar1 = FUN_00705de0();
+  iVar1 = GetAIRegionManager();
   if (iVar1 == 0) {
     iVar1 = 0;
   }
   else {
     GetDMScriptRoot();
-    iVar1 = FUN_00705de0();
+    iVar1 = GetAIRegionManager();
     iVar1 = FUN_00768e04(*(undefined4 *)(iVar1 + 0x34),name);
   }
   if (iVar1 != 0) {
@@ -114,7 +114,7 @@ void __stdcall AIRegionDoClearObjects(char *name)
 
 
 // --- AIRegionDoClearObjectsByHandle  @006af200  body=29  c=0/3 ---
-//   callees: FUN_0070631c, FUN_00767fdc, GetDMScriptRoot
+//   callees: FUN_00767fdc, GetDMScriptRoot, ValidateAIRegionHandle
 
 
 /* DWS-native: procedure AIRegionDoClearObjectsByHandle(const reghnd: Integer) */
@@ -126,7 +126,7 @@ void __stdcall AIRegionDoClearObjectsByHandle(int reghnd)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070631c(uVar1,reghnd);
+  iVar2 = ValidateAIRegionHandle(uVar1,reghnd);
   if (iVar2 != 0) {
     FUN_00767fdc();
   }
@@ -135,7 +135,7 @@ void __stdcall AIRegionDoClearObjectsByHandle(int reghnd)
 
 
 // --- AIRegionDoScanObjects  @006a9f44  body=76  c=0/5 ---
-//   callees: FUN_00705de0, FUN_00767ff0, FUN_00768824, FUN_00768e04, GetDMScriptRoot
+//   callees: FUN_00767ff0, FUN_00768824, FUN_00768e04, GetAIRegionManager, GetDMScriptRoot
 
 
 /* DWS-native: function AIRegionDoScanObjects(const name: String): Integer */
@@ -146,13 +146,13 @@ int __stdcall AIRegionDoScanObjects(char *name)
   int iVar1;
   
   GetDMScriptRoot();
-  iVar1 = FUN_00705de0();
+  iVar1 = GetAIRegionManager();
   if (iVar1 == 0) {
     iVar1 = 0;
   }
   else {
     GetDMScriptRoot();
-    iVar1 = FUN_00705de0();
+    iVar1 = GetAIRegionManager();
     iVar1 = FUN_00768e04(*(undefined4 *)(iVar1 + 0x34),name);
   }
   if (iVar1 == 0) {
@@ -167,7 +167,7 @@ int __stdcall AIRegionDoScanObjects(char *name)
 
 
 // --- AIRegionDoScanObjectsByHandle  @006af14c  body=50  c=0/4 ---
-//   callees: FUN_0070631c, FUN_00767ff0, FUN_00768824, GetDMScriptRoot
+//   callees: FUN_00767ff0, FUN_00768824, GetDMScriptRoot, ValidateAIRegionHandle
 
 
 /* DWS-native: function AIRegionDoScanObjectsByHandle(const reghnd: Integer): Integer */
@@ -179,7 +179,7 @@ int __stdcall AIRegionDoScanObjectsByHandle(int reghnd)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070631c(uVar1,reghnd);
+  iVar2 = ValidateAIRegionHandle(uVar1,reghnd);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -192,7 +192,7 @@ int __stdcall AIRegionDoScanObjectsByHandle(int reghnd)
 
 
 // --- AIRegionDoScanObjectsExtByHandle  @006af180  body=52  c=0/4 ---
-//   callees: FUN_0070631c, FUN_00767ff0, FUN_00768824, GetDMScriptRoot
+//   callees: FUN_00767ff0, FUN_00768824, GetDMScriptRoot, ValidateAIRegionHandle
 
 
 /* DWS-native: function AIRegionDoScanObjectsExtByHandle(const reghnd: Integer; const clear, notify:
@@ -205,7 +205,7 @@ int __stdcall AIRegionDoScanObjectsExtByHandle(int reghnd,bool clear,bool notify
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070631c(uVar1,reghnd);
+  iVar2 = ValidateAIRegionHandle(uVar1,reghnd);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -218,7 +218,7 @@ int __stdcall AIRegionDoScanObjectsExtByHandle(int reghnd,bool clear,bool notify
 
 
 // --- AIRegionDoUpdateObject  @006af1b4  body=76  c=0/6 ---
-//   callees: FUN_00705de0, FUN_00706090, FUN_0070631c, FUN_0076857c, FUN_007693ac, GetDMScriptRoot
+//   callees: FUN_0076857c, FUN_007693ac, GetAIRegionManager, GetDMScriptRoot, ValidateAIRegionHandle, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure AIRegionDoUpdateObject(const reghnd, gohnd: Integer; const notify: boolean)
@@ -233,12 +233,12 @@ void __stdcall AIRegionDoUpdateObject(int reghnd,int gohnd,bool notify)
   undefined3 in_stack_0000000d;
   
   uVar1 = GetDMScriptRoot();
-  uVar1 = FUN_00706090(uVar1,gohnd);
+  uVar1 = ValidateGameObjectHandle(uVar1,gohnd);
   uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0070631c(uVar2,reghnd);
+  iVar3 = ValidateAIRegionHandle(uVar2,reghnd);
   if (iVar3 == 0) {
     GetDMScriptRoot();
-    uVar2 = FUN_00705de0();
+    uVar2 = GetAIRegionManager();
     FUN_007693ac(uVar2,uVar1,_notify);
   }
   else {
@@ -249,7 +249,7 @@ void __stdcall AIRegionDoUpdateObject(int reghnd,int gohnd,bool notify)
 
 
 // --- AIRegionFromParserStruct  @006af3d4  body=25  c=0/3 ---
-//   callees: FUN_00705de0, FUN_00769228, GetDMScriptRoot
+//   callees: FUN_00769228, GetAIRegionManager, GetDMScriptRoot
 
 
 /* DWS-native: procedure AIRegionFromParserStruct(const parser: Integer) */
@@ -260,14 +260,14 @@ void __stdcall AIRegionFromParserStruct(int parser)
   undefined4 uVar1;
   
   GetDMScriptRoot();
-  uVar1 = FUN_00705de0();
+  uVar1 = GetAIRegionManager();
   FUN_00769228(uVar1,parser);
   return;
 }
 
 
 // --- AIRegionLoadFromTextFile  @006af3b8  body=25  c=0/3 ---
-//   callees: FUN_00705de0, FUN_007691d0, GetDMScriptRoot
+//   callees: FUN_007691d0, GetAIRegionManager, GetDMScriptRoot
 
 
 /* DWS-native: procedure AIRegionLoadFromTextFile(const filename: String) */
@@ -278,14 +278,14 @@ void __stdcall AIRegionLoadFromTextFile(char *filename)
   undefined4 uVar1;
   
   GetDMScriptRoot();
-  uVar1 = FUN_00705de0();
+  uVar1 = GetAIRegionManager();
   FUN_007691d0(uVar1,filename);
   return;
 }
 
 
 // --- AIRegionSaveToTextFile  @006af39c  body=25  c=0/3 ---
-//   callees: FUN_00705de0, FUN_00769188, GetDMScriptRoot
+//   callees: FUN_00769188, GetAIRegionManager, GetDMScriptRoot
 
 
 /* DWS-native: procedure AIRegionSaveToTextFile(const filename: String) */
@@ -296,14 +296,14 @@ void __stdcall AIRegionSaveToTextFile(char *filename)
   undefined4 uVar1;
   
   GetDMScriptRoot();
-  uVar1 = FUN_00705de0();
+  uVar1 = GetAIRegionManager();
   FUN_00769188(uVar1,filename);
   return;
 }
 
 
 // --- AIRegionToParserStruct  @006af3f0  body=25  c=0/3 ---
-//   callees: FUN_00705de0, FUN_00769284, GetDMScriptRoot
+//   callees: FUN_00769284, GetAIRegionManager, GetDMScriptRoot
 
 
 /* DWS-native: procedure AIRegionToParserStruct(const parser: Integer) */
@@ -314,14 +314,14 @@ void __stdcall AIRegionToParserStruct(int parser)
   undefined4 uVar1;
   
   GetDMScriptRoot();
-  uVar1 = FUN_00705de0();
+  uVar1 = GetAIRegionManager();
   FUN_00769284(uVar1,parser);
   return;
 }
 
 
 // --- CreateAIRegion  @006af038  body=42  c=0/4 ---
-//   callees: FUN_00405454, FUN_00705de0, FUN_00768dec, GetDMScriptRoot
+//   callees: FUN_00768dec, GetAIRegionManager, GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: function CreateAIRegion(const name: String): Integer */
@@ -332,15 +332,15 @@ int __stdcall CreateAIRegion(char *name)
   int iVar1;
   
   GetDMScriptRoot();
-  iVar1 = FUN_00705de0();
+  iVar1 = GetAIRegionManager();
   iVar1 = FUN_00768dec(*(undefined4 *)(iVar1 + 0x34));
-  FUN_00405454(iVar1 + 0xc,name);
+  _System_LStrAsg(iVar1 + 0xc,name);
   return iVar1;
 }
 
 
 // --- DeleteAIRegionByHandle  @006af348  body=55  c=0/5 ---
-//   callees: FUN_00425a7c, FUN_004260dc, FUN_00705de0, FUN_0070631c, GetDMScriptRoot
+//   callees: FUN_00425a7c, FUN_004260dc, GetAIRegionManager, GetDMScriptRoot, ValidateAIRegionHandle
 
 
 /* DWS-native: procedure DeleteAIRegionByHandle(const reghnd: Integer) */
@@ -352,11 +352,11 @@ void __stdcall DeleteAIRegionByHandle(int reghnd)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070631c(uVar1,reghnd);
+  iVar2 = ValidateAIRegionHandle(uVar1,reghnd);
   if (iVar2 != 0) {
     uVar1 = FUN_00425a7c(iVar2);
     GetDMScriptRoot();
-    iVar2 = FUN_00705de0();
+    iVar2 = GetAIRegionManager();
     FUN_004260dc(*(undefined4 *)(iVar2 + 0x34),uVar1);
   }
   return;
@@ -364,7 +364,7 @@ void __stdcall DeleteAIRegionByHandle(int reghnd)
 
 
 // --- DeleteAIRegionByIndex  @006af380  body=28  c=0/3 ---
-//   callees: FUN_004260dc, FUN_00705de0, GetDMScriptRoot
+//   callees: FUN_004260dc, GetAIRegionManager, GetDMScriptRoot
 
 
 /* DWS-native: procedure DeleteAIRegionByIndex(const airegind: Integer) */
@@ -375,14 +375,14 @@ void __stdcall DeleteAIRegionByIndex(int airegind)
   int iVar1;
   
   GetDMScriptRoot();
-  iVar1 = FUN_00705de0();
+  iVar1 = GetAIRegionManager();
   FUN_004260dc(*(undefined4 *)(iVar1 + 0x34),airegind);
   return;
 }
 
 
 // --- GetAIRegionCountOfGameObjects  @006a9e48  body=59  c=0/4 ---
-//   callees: FUN_00705de0, FUN_00767ff0, FUN_00768e04, GetDMScriptRoot
+//   callees: FUN_00767ff0, FUN_00768e04, GetAIRegionManager, GetDMScriptRoot
 
 
 /* DWS-native: function GetAIRegionCountOfGameObjects(const name: String): Integer */
@@ -393,13 +393,13 @@ int __stdcall GetAIRegionCountOfGameObjects(char *name)
   int iVar1;
   
   GetDMScriptRoot();
-  iVar1 = FUN_00705de0();
+  iVar1 = GetAIRegionManager();
   if (iVar1 == 0) {
     iVar1 = 0;
   }
   else {
     GetDMScriptRoot();
-    iVar1 = FUN_00705de0();
+    iVar1 = GetAIRegionManager();
     iVar1 = FUN_00768e04(*(undefined4 *)(iVar1 + 0x34),name);
   }
   if (iVar1 == 0) {
@@ -413,7 +413,7 @@ int __stdcall GetAIRegionCountOfGameObjects(char *name)
 
 
 // --- GetAIRegionCountOfGameObjectsByHandle  @006af0fc  body=33  c=0/3 ---
-//   callees: FUN_0070631c, FUN_00767ff0, GetDMScriptRoot
+//   callees: FUN_00767ff0, GetDMScriptRoot, ValidateAIRegionHandle
 
 
 /* DWS-native: function GetAIRegionCountOfGameObjectsByHandle(const reghnd: Integer): Integer */
@@ -425,7 +425,7 @@ int __stdcall GetAIRegionCountOfGameObjectsByHandle(int reghnd)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070631c(uVar1,reghnd);
+  iVar2 = ValidateAIRegionHandle(uVar1,reghnd);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -437,7 +437,7 @@ int __stdcall GetAIRegionCountOfGameObjectsByHandle(int reghnd)
 
 
 // --- GetAIRegionCountOfGroups  @006aa014  body=59  c=0/4 ---
-//   callees: FUN_00705de0, FUN_007680cc, FUN_00768e04, GetDMScriptRoot
+//   callees: FUN_007680cc, FUN_00768e04, GetAIRegionManager, GetDMScriptRoot
 
 
 /* DWS-native: function GetAIRegionCountOfGroups(const name: String): Integer */
@@ -448,13 +448,13 @@ int __stdcall GetAIRegionCountOfGroups(char *name)
   int iVar1;
   
   GetDMScriptRoot();
-  iVar1 = FUN_00705de0();
+  iVar1 = GetAIRegionManager();
   if (iVar1 == 0) {
     iVar1 = 0;
   }
   else {
     GetDMScriptRoot();
-    iVar1 = FUN_00705de0();
+    iVar1 = GetAIRegionManager();
     iVar1 = FUN_00768e04(*(undefined4 *)(iVar1 + 0x34),name);
   }
   if (iVar1 == 0) {
@@ -468,7 +468,7 @@ int __stdcall GetAIRegionCountOfGroups(char *name)
 
 
 // --- GetAIRegionCountOfGroupsByHandle  @006af0a4  body=33  c=0/3 ---
-//   callees: FUN_0070631c, FUN_007680cc, GetDMScriptRoot
+//   callees: FUN_007680cc, GetDMScriptRoot, ValidateAIRegionHandle
 
 
 /* DWS-native: function GetAIRegionCountOfGroupsByHandle(const reghnd: Integer): Integer */
@@ -480,7 +480,7 @@ int __stdcall GetAIRegionCountOfGroupsByHandle(int reghnd)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070631c(uVar1,reghnd);
+  iVar2 = ValidateAIRegionHandle(uVar1,reghnd);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -492,7 +492,7 @@ int __stdcall GetAIRegionCountOfGroupsByHandle(int reghnd)
 
 
 // --- GetAIRegionCustomNameByIndex  @006a9ee4  body=93  c=0/6 ---
-//   callees: FUN_00405400, FUN_00705de0, FUN_00766ce0, FUN_00768e04, FUN_007c7d48, GetDMScriptRoot
+//   callees: FUN_00766ce0, FUN_00768e04, FUN_007c7d48, GetAIRegionManager, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: function GetAIRegionCustomNameByIndex(const name: String; index: Integer): String */
@@ -505,13 +505,13 @@ char * __stdcall GetAIRegionCustomNameByIndex(char *name,int index)
   undefined4 in_stack_0000000c;
   
   GetDMScriptRoot();
-  iVar1 = FUN_00705de0();
+  iVar1 = GetAIRegionManager();
   if (iVar1 == 0) {
     iVar1 = 0;
   }
   else {
     GetDMScriptRoot();
-    iVar1 = FUN_00705de0();
+    iVar1 = GetAIRegionManager();
     iVar1 = FUN_00768e04(*(undefined4 *)(iVar1 + 0x34),index);
   }
   if (iVar1 == 0) {
@@ -521,7 +521,7 @@ char * __stdcall GetAIRegionCustomNameByIndex(char *name,int index)
     iVar1 = FUN_00766ce0(iVar1,in_stack_0000000c);
   }
   if (iVar1 == 0) {
-    pcVar2 = (char *)FUN_00405400(name);
+    pcVar2 = (char *)_System_LStrClr(name);
   }
   else {
     pcVar2 = (char *)FUN_007c7d48(iVar1,name);
@@ -531,7 +531,7 @@ char * __stdcall GetAIRegionCustomNameByIndex(char *name,int index)
 
 
 // --- GetAIRegionEnabled  @006a9dd4  body=57  c=0/3 ---
-//   callees: FUN_00705de0, FUN_00768e04, GetDMScriptRoot
+//   callees: FUN_00768e04, GetAIRegionManager, GetDMScriptRoot
 
 
 /* DWS-native: function GetAIRegionEnabled(const name: String): Boolean */
@@ -543,13 +543,13 @@ bool __stdcall GetAIRegionEnabled(char *name)
   int iVar2;
   
   GetDMScriptRoot();
-  iVar2 = FUN_00705de0();
+  iVar2 = GetAIRegionManager();
   if (iVar2 == 0) {
     iVar2 = 0;
   }
   else {
     GetDMScriptRoot();
-    iVar2 = FUN_00705de0();
+    iVar2 = GetAIRegionManager();
     iVar2 = FUN_00768e04(*(undefined4 *)(iVar2 + 0x34),name);
   }
   if (iVar2 == 0) {
@@ -563,7 +563,7 @@ bool __stdcall GetAIRegionEnabled(char *name)
 
 
 // --- GetAIRegionEnabledByHandle  @006af064  body=31  c=0/2 ---
-//   callees: FUN_0070631c, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidateAIRegionHandle
 
 
 /* DWS-native: function GetAIRegionEnabledByHandle(const reghnd: Integer): Boolean */
@@ -576,7 +576,7 @@ bool __stdcall GetAIRegionEnabledByHandle(int reghnd)
   int iVar3;
   
   uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0070631c(uVar2,reghnd);
+  iVar3 = ValidateAIRegionHandle(uVar2,reghnd);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
@@ -588,7 +588,7 @@ bool __stdcall GetAIRegionEnabledByHandle(int reghnd)
 
 
 // --- GetAIRegionExecuteAsFuncByHandle  @006af6c0  body=31  c=0/2 ---
-//   callees: FUN_0070631c, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidateAIRegionHandle
 
 
 /* DWS-native: function GetAIRegionExecuteAsFuncByHandle(const reghnd: Integer): Boolean */
@@ -601,7 +601,7 @@ bool __stdcall GetAIRegionExecuteAsFuncByHandle(int reghnd)
   int iVar3;
   
   uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0070631c(uVar2,reghnd);
+  iVar3 = ValidateAIRegionHandle(uVar2,reghnd);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
@@ -613,7 +613,7 @@ bool __stdcall GetAIRegionExecuteAsFuncByHandle(int reghnd)
 
 
 // --- GetAIRegionExtends  @006aa33c  body=109  c=0/3 ---
-//   callees: FUN_00705de0, FUN_00768e04, GetDMScriptRoot
+//   callees: FUN_00768e04, GetAIRegionManager, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetAIRegionExtends(const name: String; var minx, miny, maxx, maxy: Float)
@@ -625,13 +625,13 @@ void __stdcall GetAIRegionExtends(char *name,float *minx,float miny,float maxx,f
   int iVar1;
   
   GetDMScriptRoot();
-  iVar1 = FUN_00705de0();
+  iVar1 = GetAIRegionManager();
   if (iVar1 == 0) {
     iVar1 = 0;
   }
   else {
     GetDMScriptRoot();
-    iVar1 = FUN_00705de0();
+    iVar1 = GetAIRegionManager();
     iVar1 = FUN_00768e04(*(undefined4 *)(iVar1 + 0x34),name);
   }
   if (iVar1 == 0) {
@@ -651,7 +651,7 @@ void __stdcall GetAIRegionExtends(char *name,float *minx,float miny,float maxx,f
 
 
 // --- GetAIRegionExtendsByHandle  @006af2b0  body=83  c=0/2 ---
-//   callees: FUN_0070631c, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidateAIRegionHandle
 
 
 /* DWS-native: procedure GetAIRegionExtendsByHandle(const reghnd: Integer; var minx, miny, maxx,
@@ -664,7 +664,7 @@ void __stdcall GetAIRegionExtendsByHandle(int reghnd,float *minx,float miny,floa
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070631c(uVar1,reghnd);
+  iVar2 = ValidateAIRegionHandle(uVar1,reghnd);
   if (iVar2 == 0) {
     *minx = 0.0;
     *(undefined4 *)miny = 0;
@@ -682,7 +682,7 @@ void __stdcall GetAIRegionExtendsByHandle(int reghnd,float *minx,float miny,floa
 
 
 // --- GetAIRegionGOHandleByGOIndexByHandle  @006af120  body=42  c=0/3 ---
-//   callees: FUN_0070631c, FUN_00766ce0, GetDMScriptRoot
+//   callees: FUN_00766ce0, GetDMScriptRoot, ValidateAIRegionHandle
 
 
 /* DWS-native: function GetAIRegionGOHandleByGOIndexByHandle(const reghnd, index: Integer): Integer
@@ -695,7 +695,7 @@ int __stdcall GetAIRegionGOHandleByGOIndexByHandle(int reghnd,int index)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070631c(uVar1,reghnd);
+  iVar2 = ValidateAIRegionHandle(uVar1,reghnd);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -707,7 +707,7 @@ int __stdcall GetAIRegionGOHandleByGOIndexByHandle(int reghnd,int index)
 
 
 // --- GetAIRegionGRHandleByGroupIndex  @006aa110  body=75  c=0/5 ---
-//   callees: FUN_00705de0, FUN_00766cfc, FUN_00768e04, FUN_007b03c0, GetDMScriptRoot
+//   callees: FUN_00766cfc, FUN_00768e04, FUN_007b03c0, GetAIRegionManager, GetDMScriptRoot
 
 
 /* DWS-native: function GetAIRegionGRHandleByGroupIndex(const name: String; groupindex: Integer):
@@ -719,13 +719,13 @@ int __stdcall GetAIRegionGRHandleByGroupIndex(char *name,int groupindex)
   int iVar1;
   
   GetDMScriptRoot();
-  iVar1 = FUN_00705de0();
+  iVar1 = GetAIRegionManager();
   if (iVar1 == 0) {
     iVar1 = 0;
   }
   else {
     GetDMScriptRoot();
-    iVar1 = FUN_00705de0();
+    iVar1 = GetAIRegionManager();
     iVar1 = FUN_00768e04(*(undefined4 *)(iVar1 + 0x34),name);
   }
   if (iVar1 == 0) {
@@ -745,7 +745,7 @@ int __stdcall GetAIRegionGRHandleByGroupIndex(char *name,int groupindex)
 
 
 // --- GetAIRegionGRHandleByGroupIndexByHandle  @006af0c8  body=49  c=0/4 ---
-//   callees: FUN_0070631c, FUN_00766cfc, FUN_007b03c0, GetDMScriptRoot
+//   callees: FUN_00766cfc, FUN_007b03c0, GetDMScriptRoot, ValidateAIRegionHandle
 
 
 /* DWS-native: function GetAIRegionGRHandleByGroupIndexByHandle(const reghnd: Integer; groupindex:
@@ -758,7 +758,7 @@ int __stdcall GetAIRegionGRHandleByGroupIndexByHandle(int reghnd,int groupindex)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070631c(uVar1,reghnd);
+  iVar2 = ValidateAIRegionHandle(uVar1,reghnd);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -776,7 +776,7 @@ int __stdcall GetAIRegionGRHandleByGroupIndexByHandle(int reghnd,int groupindex)
 
 
 // --- GetAIRegionGroupExists  @006aa224  body=62  c=0/4 ---
-//   callees: FUN_00705de0, FUN_00768c08, FUN_00768e04, GetDMScriptRoot
+//   callees: FUN_00768c08, FUN_00768e04, GetAIRegionManager, GetDMScriptRoot
 
 
 /* DWS-native: function GetAIRegionGroupExists(const name: String; const playername: String):
@@ -789,13 +789,13 @@ bool __stdcall GetAIRegionGroupExists(char *name,char *playername)
   int iVar2;
   
   GetDMScriptRoot();
-  iVar2 = FUN_00705de0();
+  iVar2 = GetAIRegionManager();
   if (iVar2 == 0) {
     iVar2 = 0;
   }
   else {
     GetDMScriptRoot();
-    iVar2 = FUN_00705de0();
+    iVar2 = GetAIRegionManager();
     iVar2 = FUN_00768e04(*(undefined4 *)(iVar2 + 0x34),name);
   }
   if (iVar2 == 0) {
@@ -809,7 +809,7 @@ bool __stdcall GetAIRegionGroupExists(char *name,char *playername)
 
 
 // --- GetAIRegionGroupExists2  @006aa264  body=65  c=0/4 ---
-//   callees: FUN_00705de0, FUN_00768c20, FUN_00768e04, GetDMScriptRoot
+//   callees: FUN_00768c20, FUN_00768e04, GetAIRegionManager, GetDMScriptRoot
 
 
 /* DWS-native: function GetAIRegionGroupExists2(const name: String; const playername: String; const
@@ -822,13 +822,13 @@ bool __stdcall GetAIRegionGroupExists2(char *name,char *playername,char *groupna
   int iVar2;
   
   GetDMScriptRoot();
-  iVar2 = FUN_00705de0();
+  iVar2 = GetAIRegionManager();
   if (iVar2 == 0) {
     iVar2 = 0;
   }
   else {
     GetDMScriptRoot();
-    iVar2 = FUN_00705de0();
+    iVar2 = GetAIRegionManager();
     iVar2 = FUN_00768e04(*(undefined4 *)(iVar2 + 0x34),name);
   }
   if (iVar2 == 0) {
@@ -842,7 +842,7 @@ bool __stdcall GetAIRegionGroupExists2(char *name,char *playername,char *groupna
 
 
 // --- GetAIRegionGroupIndex  @006aa2a8  body=66  c=0/4 ---
-//   callees: FUN_00705de0, FUN_00768c6c, FUN_00768e04, GetDMScriptRoot
+//   callees: FUN_00768c6c, FUN_00768e04, GetAIRegionManager, GetDMScriptRoot
 
 
 /* DWS-native: function GetAIRegionGroupIndex(const name: String; const playername: String; const
@@ -854,13 +854,13 @@ int __stdcall GetAIRegionGroupIndex(char *name,char *playername,char *groupname)
   int iVar1;
   
   GetDMScriptRoot();
-  iVar1 = FUN_00705de0();
+  iVar1 = GetAIRegionManager();
   if (iVar1 == 0) {
     iVar1 = 0;
   }
   else {
     GetDMScriptRoot();
-    iVar1 = FUN_00705de0();
+    iVar1 = GetAIRegionManager();
     iVar1 = FUN_00768e04(*(undefined4 *)(iVar1 + 0x34),name);
   }
   if (iVar1 == 0) {
@@ -874,7 +874,7 @@ int __stdcall GetAIRegionGroupIndex(char *name,char *playername,char *groupname)
 
 
 // --- GetAIRegionGroupNameByGroupIndex  @006aa0b0  body=94  c=0/6 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_00705de0, FUN_00766cfc, FUN_00768e04, GetDMScriptRoot
+//   callees: FUN_00766cfc, FUN_00768e04, GetAIRegionManager, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function GetAIRegionGroupNameByGroupIndex(const name: String; groupindex: Integer):
@@ -888,13 +888,13 @@ char * __stdcall GetAIRegionGroupNameByGroupIndex(char *name,int groupindex)
   undefined4 in_stack_0000000c;
   
   GetDMScriptRoot();
-  iVar1 = FUN_00705de0();
+  iVar1 = GetAIRegionManager();
   if (iVar1 == 0) {
     iVar1 = 0;
   }
   else {
     GetDMScriptRoot();
-    iVar1 = FUN_00705de0();
+    iVar1 = GetAIRegionManager();
     iVar1 = FUN_00768e04(*(undefined4 *)(iVar1 + 0x34),groupindex);
   }
   if (iVar1 == 0) {
@@ -904,17 +904,17 @@ char * __stdcall GetAIRegionGroupNameByGroupIndex(char *name,int groupindex)
     iVar1 = FUN_00766cfc(iVar1,in_stack_0000000c);
   }
   if (iVar1 == 0) {
-    pcVar2 = (char *)FUN_00405400(name);
+    pcVar2 = (char *)_System_LStrClr(name);
   }
   else {
-    pcVar2 = (char *)FUN_00405454(name,*(undefined4 *)(iVar1 + 0xc));
+    pcVar2 = (char *)_System_LStrAsg(name,*(undefined4 *)(iVar1 + 0xc));
   }
   return pcVar2;
 }
 
 
 // --- GetAIRegionHandleByIndex  @006aeff8  body=28  c=0/3 ---
-//   callees: FUN_00705de0, FUN_00768d30, GetDMScriptRoot
+//   callees: FUN_00768d30, GetAIRegionManager, GetDMScriptRoot
 
 
 /* DWS-native: function GetAIRegionHandleByIndex(const index: Integer): Integer */
@@ -925,14 +925,14 @@ int __stdcall GetAIRegionHandleByIndex(int index)
   int iVar1;
   
   GetDMScriptRoot();
-  iVar1 = FUN_00705de0();
+  iVar1 = GetAIRegionManager();
   iVar1 = FUN_00768d30(*(undefined4 *)(iVar1 + 0x34),index);
   return iVar1;
 }
 
 
 // --- GetAIRegionHandleByName  @006aefdc  body=28  c=0/3 ---
-//   callees: FUN_00705de0, FUN_00768e04, GetDMScriptRoot
+//   callees: FUN_00768e04, GetAIRegionManager, GetDMScriptRoot
 
 
 /* DWS-native: function GetAIRegionHandleByName(const name: String): Integer */
@@ -943,14 +943,14 @@ int __stdcall GetAIRegionHandleByName(char *name)
   int iVar1;
   
   GetDMScriptRoot();
-  iVar1 = FUN_00705de0();
+  iVar1 = GetAIRegionManager();
   iVar1 = FUN_00768e04(*(undefined4 *)(iVar1 + 0x34),name);
   return iVar1;
 }
 
 
 // --- GetAIRegionIndexByHandle  @006af014  body=34  c=0/3 ---
-//   callees: FUN_00425a7c, FUN_0070631c, GetDMScriptRoot
+//   callees: FUN_00425a7c, GetDMScriptRoot, ValidateAIRegionHandle
 
 
 /* DWS-native: function GetAIRegionIndexByHandle(const reghnd: Integer): Integer */
@@ -962,7 +962,7 @@ int __stdcall GetAIRegionIndexByHandle(int reghnd)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070631c(uVar1,reghnd);
+  iVar2 = ValidateAIRegionHandle(uVar1,reghnd);
   if (iVar2 == 0) {
     iVar2 = -1;
   }
@@ -974,7 +974,7 @@ int __stdcall GetAIRegionIndexByHandle(int reghnd)
 
 
 // --- GetAIRegionIntervalByHandle  @006af4e8  body=31  c=0/2 ---
-//   callees: FUN_0070631c, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidateAIRegionHandle
 
 
 /* DWS-native: function GetAIRegionIntervalByHandle(const reghnd: Integer): Integer */
@@ -986,7 +986,7 @@ int __stdcall GetAIRegionIntervalByHandle(int reghnd)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070631c(uVar1,reghnd);
+  iVar2 = ValidateAIRegionHandle(uVar1,reghnd);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -998,7 +998,7 @@ int __stdcall GetAIRegionIntervalByHandle(int reghnd)
 
 
 // --- GetAIRegionManagerEnabled  @006a9268  body=31  c=0/2 ---
-//   callees: FUN_00705de0, GetDMScriptRoot
+//   callees: GetAIRegionManager, GetDMScriptRoot
 
 
 /* DWS-native: function GetAIRegionManagerEnabled(): Boolean */
@@ -1009,10 +1009,10 @@ bool __stdcall GetAIRegionManagerEnabled(void)
   int iVar1;
   
   GetDMScriptRoot();
-  iVar1 = FUN_00705de0();
+  iVar1 = GetAIRegionManager();
   if (iVar1 != 0) {
     GetDMScriptRoot();
-    iVar1 = FUN_00705de0();
+    iVar1 = GetAIRegionManager();
     return (bool)*(undefined1 *)(iVar1 + 0x30);
   }
   return false;
@@ -1020,7 +1020,7 @@ bool __stdcall GetAIRegionManagerEnabled(void)
 
 
 // --- GetAIRegionNameByHandle  @006aefa8  body=52  c=0/4 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_0070631c, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidateAIRegionHandle, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function GetAIRegionNameByHandle(const reghnd: Integer): String */
@@ -1034,19 +1034,19 @@ char * __stdcall GetAIRegionNameByHandle(int reghnd)
   undefined4 in_stack_00000008;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070631c(uVar1,in_stack_00000008);
+  iVar2 = ValidateAIRegionHandle(uVar1,in_stack_00000008);
   if (iVar2 == 0) {
-    pcVar3 = (char *)FUN_00405400(reghnd);
+    pcVar3 = (char *)_System_LStrClr(reghnd);
   }
   else {
-    pcVar3 = (char *)FUN_00405454(reghnd,*(undefined4 *)(iVar2 + 0xc));
+    pcVar3 = (char *)_System_LStrAsg(reghnd,*(undefined4 *)(iVar2 + 0xc));
   }
   return pcVar3;
 }
 
 
 // --- GetAIRegionNameByIndex  @006a9d84  body=78  c=0/5 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_00705de0, FUN_00768d30, GetDMScriptRoot
+//   callees: FUN_00768d30, GetAIRegionManager, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function GetAIRegionNameByIndex(index: Integer): String */
@@ -1059,27 +1059,27 @@ char * __stdcall GetAIRegionNameByIndex(int index)
   undefined4 in_stack_00000008;
   
   GetDMScriptRoot();
-  iVar1 = FUN_00705de0();
+  iVar1 = GetAIRegionManager();
   if (iVar1 == 0) {
     iVar1 = 0;
   }
   else {
     GetDMScriptRoot();
-    iVar1 = FUN_00705de0();
+    iVar1 = GetAIRegionManager();
     iVar1 = FUN_00768d30(*(undefined4 *)(iVar1 + 0x34),in_stack_00000008);
   }
   if (iVar1 == 0) {
-    pcVar2 = (char *)FUN_00405400(index);
+    pcVar2 = (char *)_System_LStrClr(index);
   }
   else {
-    pcVar2 = (char *)FUN_00405454(index,*(undefined4 *)(iVar1 + 0xc));
+    pcVar2 = (char *)_System_LStrAsg(index,*(undefined4 *)(iVar1 + 0xc));
   }
   return pcVar2;
 }
 
 
 // --- GetAIRegionNotifyStateName  @006aa2ec  body=78  c=0/5 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_00705de0, FUN_00768e04, GetDMScriptRoot
+//   callees: FUN_00768e04, GetAIRegionManager, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function GetAIRegionNotifyStateName(const name: String):String */
@@ -1092,27 +1092,27 @@ char * __stdcall GetAIRegionNotifyStateName(char *name)
   undefined4 in_stack_00000008;
   
   GetDMScriptRoot();
-  iVar1 = FUN_00705de0();
+  iVar1 = GetAIRegionManager();
   if (iVar1 == 0) {
     iVar1 = 0;
   }
   else {
     GetDMScriptRoot();
-    iVar1 = FUN_00705de0();
+    iVar1 = GetAIRegionManager();
     iVar1 = FUN_00768e04(*(undefined4 *)(iVar1 + 0x34),in_stack_00000008);
   }
   if (iVar1 == 0) {
-    pcVar2 = (char *)FUN_00405400(name);
+    pcVar2 = (char *)_System_LStrClr(name);
   }
   else {
-    pcVar2 = (char *)FUN_00405454(name,*(undefined4 *)(iVar1 + 0x60));
+    pcVar2 = (char *)_System_LStrAsg(name,*(undefined4 *)(iVar1 + 0x60));
   }
   return pcVar2;
 }
 
 
 // --- GetAIRegionNotifyStateNameByHandle  @006af220  body=52  c=0/4 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_0070631c, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidateAIRegionHandle, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function GetAIRegionNotifyStateNameByHandle(const reghnd: Integer): String */
@@ -1126,19 +1126,19 @@ char * __stdcall GetAIRegionNotifyStateNameByHandle(int reghnd)
   undefined4 in_stack_00000008;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070631c(uVar1,in_stack_00000008);
+  iVar2 = ValidateAIRegionHandle(uVar1,in_stack_00000008);
   if (iVar2 == 0) {
-    pcVar3 = (char *)FUN_00405400(reghnd);
+    pcVar3 = (char *)_System_LStrClr(reghnd);
   }
   else {
-    pcVar3 = (char *)FUN_00405454(reghnd,*(undefined4 *)(iVar2 + 0x60));
+    pcVar3 = (char *)_System_LStrAsg(reghnd,*(undefined4 *)(iVar2 + 0x60));
   }
   return pcVar3;
 }
 
 
 // --- GetAIRegionObjectExists  @006aa15c  body=62  c=0/4 ---
-//   callees: FUN_00705de0, FUN_00768ab4, FUN_00768e04, GetDMScriptRoot
+//   callees: FUN_00768ab4, FUN_00768e04, GetAIRegionManager, GetDMScriptRoot
 
 
 /* DWS-native: function GetAIRegionObjectExists(const name: String; const playername: String):
@@ -1151,13 +1151,13 @@ bool __stdcall GetAIRegionObjectExists(char *name,char *playername)
   int iVar2;
   
   GetDMScriptRoot();
-  iVar2 = FUN_00705de0();
+  iVar2 = GetAIRegionManager();
   if (iVar2 == 0) {
     iVar2 = 0;
   }
   else {
     GetDMScriptRoot();
-    iVar2 = FUN_00705de0();
+    iVar2 = GetAIRegionManager();
     iVar2 = FUN_00768e04(*(undefined4 *)(iVar2 + 0x34),name);
   }
   if (iVar2 == 0) {
@@ -1171,7 +1171,7 @@ bool __stdcall GetAIRegionObjectExists(char *name,char *playername)
 
 
 // --- GetAIRegionObjectExists2  @006aa19c  body=65  c=0/4 ---
-//   callees: FUN_00705de0, FUN_00768acc, FUN_00768e04, GetDMScriptRoot
+//   callees: FUN_00768acc, FUN_00768e04, GetAIRegionManager, GetDMScriptRoot
 
 
 /* DWS-native: function GetAIRegionObjectExists2(const name: String; const playername: String; const
@@ -1184,13 +1184,13 @@ bool __stdcall GetAIRegionObjectExists2(char *name,char *playername,char *basena
   int iVar2;
   
   GetDMScriptRoot();
-  iVar2 = FUN_00705de0();
+  iVar2 = GetAIRegionManager();
   if (iVar2 == 0) {
     iVar2 = 0;
   }
   else {
     GetDMScriptRoot();
-    iVar2 = FUN_00705de0();
+    iVar2 = GetAIRegionManager();
     iVar2 = FUN_00768e04(*(undefined4 *)(iVar2 + 0x34),name);
   }
   if (iVar2 == 0) {
@@ -1204,7 +1204,7 @@ bool __stdcall GetAIRegionObjectExists2(char *name,char *playername,char *basena
 
 
 // --- GetAIRegionObjectIndex  @006aa1e0  body=66  c=0/4 ---
-//   callees: FUN_00705de0, FUN_00768b18, FUN_00768e04, GetDMScriptRoot
+//   callees: FUN_00768b18, FUN_00768e04, GetAIRegionManager, GetDMScriptRoot
 
 
 /* DWS-native: function GetAIRegionObjectIndex(const name: String; const playername: String; const
@@ -1216,13 +1216,13 @@ int __stdcall GetAIRegionObjectIndex(char *name,char *playername,char *basename)
   int iVar1;
   
   GetDMScriptRoot();
-  iVar1 = FUN_00705de0();
+  iVar1 = GetAIRegionManager();
   if (iVar1 == 0) {
     iVar1 = 0;
   }
   else {
     GetDMScriptRoot();
-    iVar1 = FUN_00705de0();
+    iVar1 = GetAIRegionManager();
     iVar1 = FUN_00768e04(*(undefined4 *)(iVar1 + 0x34),name);
   }
   if (iVar1 == 0) {
@@ -1236,7 +1236,7 @@ int __stdcall GetAIRegionObjectIndex(char *name,char *playername,char *basename)
 
 
 // --- GetAIRegionOnDecludeByHandle  @006af610  body=52  c=0/4 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_0070631c, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidateAIRegionHandle, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function GetAIRegionOnDecludeByHandle(const reghnd: Integer): String */
@@ -1250,19 +1250,19 @@ char * __stdcall GetAIRegionOnDecludeByHandle(int reghnd)
   undefined4 in_stack_00000008;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070631c(uVar1,in_stack_00000008);
+  iVar2 = ValidateAIRegionHandle(uVar1,in_stack_00000008);
   if (iVar2 == 0) {
-    pcVar3 = (char *)FUN_00405400(reghnd);
+    pcVar3 = (char *)_System_LStrClr(reghnd);
   }
   else {
-    pcVar3 = (char *)FUN_00405454(reghnd,*(undefined4 *)(iVar2 + 0x5c));
+    pcVar3 = (char *)_System_LStrAsg(reghnd,*(undefined4 *)(iVar2 + 0x5c));
   }
   return pcVar3;
 }
 
 
 // --- GetAIRegionOnIncludeByHandle  @006af5bc  body=52  c=0/4 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_0070631c, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidateAIRegionHandle, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function GetAIRegionOnIncludeByHandle(const reghnd: Integer): String */
@@ -1276,19 +1276,19 @@ char * __stdcall GetAIRegionOnIncludeByHandle(int reghnd)
   undefined4 in_stack_00000008;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070631c(uVar1,in_stack_00000008);
+  iVar2 = ValidateAIRegionHandle(uVar1,in_stack_00000008);
   if (iVar2 == 0) {
-    pcVar3 = (char *)FUN_00405400(reghnd);
+    pcVar3 = (char *)_System_LStrClr(reghnd);
   }
   else {
-    pcVar3 = (char *)FUN_00405454(reghnd,*(undefined4 *)(iVar2 + 0x58));
+    pcVar3 = (char *)_System_LStrAsg(reghnd,*(undefined4 *)(iVar2 + 0x58));
   }
   return pcVar3;
 }
 
 
 // --- GetAIRegionOnNotifyByHandle  @006af664  body=52  c=0/4 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_0070631c, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidateAIRegionHandle, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function GetAIRegionOnNotifyByHandle(const reghnd: Integer): String */
@@ -1302,19 +1302,19 @@ char * __stdcall GetAIRegionOnNotifyByHandle(int reghnd)
   undefined4 in_stack_00000008;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070631c(uVar1,in_stack_00000008);
+  iVar2 = ValidateAIRegionHandle(uVar1,in_stack_00000008);
   if (iVar2 == 0) {
-    pcVar3 = (char *)FUN_00405400(reghnd);
+    pcVar3 = (char *)_System_LStrClr(reghnd);
   }
   else {
-    pcVar3 = (char *)FUN_00405454(reghnd,*(undefined4 *)(iVar2 + 0x60));
+    pcVar3 = (char *)_System_LStrAsg(reghnd,*(undefined4 *)(iVar2 + 0x60));
   }
   return pcVar3;
 }
 
 
 // --- GetAIRegionOnProgressByHandle  @006af494  body=51  c=0/4 ---
-//   callees: FUN_00405400, FUN_0070631c, FUN_00766d6c, GetDMScriptRoot
+//   callees: FUN_00766d6c, GetDMScriptRoot, ValidateAIRegionHandle, _System_LStrClr
 
 
 /* DWS-native: function GetAIRegionOnProgressByHandle(const reghnd: Integer): String */
@@ -1328,9 +1328,9 @@ char * __stdcall GetAIRegionOnProgressByHandle(int reghnd)
   undefined4 in_stack_00000008;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070631c(uVar1,in_stack_00000008);
+  iVar2 = ValidateAIRegionHandle(uVar1,in_stack_00000008);
   if (iVar2 == 0) {
-    pcVar3 = (char *)FUN_00405400(reghnd);
+    pcVar3 = (char *)_System_LStrClr(reghnd);
   }
   else {
     pcVar3 = (char *)FUN_00766d6c(iVar2,reghnd);
@@ -1340,7 +1340,7 @@ char * __stdcall GetAIRegionOnProgressByHandle(int reghnd)
 
 
 // --- GetAIRegionPlayerNameByGroupIndex  @006aa050  body=93  c=0/6 ---
-//   callees: FUN_00405400, FUN_00705de0, FUN_00766cfc, FUN_00768e04, FUN_007b04a4, GetDMScriptRoot
+//   callees: FUN_00766cfc, FUN_00768e04, FUN_007b04a4, GetAIRegionManager, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: function GetAIRegionPlayerNameByGroupIndex(const name: String; groupindex: Integer):
@@ -1354,13 +1354,13 @@ char * __stdcall GetAIRegionPlayerNameByGroupIndex(char *name,int groupindex)
   undefined4 in_stack_0000000c;
   
   GetDMScriptRoot();
-  iVar1 = FUN_00705de0();
+  iVar1 = GetAIRegionManager();
   if (iVar1 == 0) {
     iVar1 = 0;
   }
   else {
     GetDMScriptRoot();
-    iVar1 = FUN_00705de0();
+    iVar1 = GetAIRegionManager();
     iVar1 = FUN_00768e04(*(undefined4 *)(iVar1 + 0x34),groupindex);
   }
   if (iVar1 == 0) {
@@ -1370,7 +1370,7 @@ char * __stdcall GetAIRegionPlayerNameByGroupIndex(char *name,int groupindex)
     iVar1 = FUN_00766cfc(iVar1,in_stack_0000000c);
   }
   if (iVar1 == 0) {
-    pcVar2 = (char *)FUN_00405400(name);
+    pcVar2 = (char *)_System_LStrClr(name);
   }
   else {
     pcVar2 = (char *)FUN_007b04a4(iVar1,name);
@@ -1380,7 +1380,7 @@ char * __stdcall GetAIRegionPlayerNameByGroupIndex(char *name,int groupindex)
 
 
 // --- GetAIRegionPlayerNameByIndex  @006a9e84  body=93  c=0/6 ---
-//   callees: FUN_00405400, FUN_00705de0, FUN_00766ce0, FUN_00768e04, FUN_007c7e58, GetDMScriptRoot
+//   callees: FUN_00766ce0, FUN_00768e04, FUN_007c7e58, GetAIRegionManager, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: function GetAIRegionPlayerNameByIndex(const name: String; index: Integer): String */
@@ -1393,13 +1393,13 @@ char * __stdcall GetAIRegionPlayerNameByIndex(char *name,int index)
   undefined4 in_stack_0000000c;
   
   GetDMScriptRoot();
-  iVar1 = FUN_00705de0();
+  iVar1 = GetAIRegionManager();
   if (iVar1 == 0) {
     iVar1 = 0;
   }
   else {
     GetDMScriptRoot();
-    iVar1 = FUN_00705de0();
+    iVar1 = GetAIRegionManager();
     iVar1 = FUN_00768e04(*(undefined4 *)(iVar1 + 0x34),index);
   }
   if (iVar1 == 0) {
@@ -1409,7 +1409,7 @@ char * __stdcall GetAIRegionPlayerNameByIndex(char *name,int index)
     iVar1 = FUN_00766ce0(iVar1,in_stack_0000000c);
   }
   if (iVar1 == 0) {
-    pcVar2 = (char *)FUN_00405400(name);
+    pcVar2 = (char *)_System_LStrClr(name);
   }
   else {
     pcVar2 = (char *)FUN_007c7e58(iVar1,name);
@@ -1419,7 +1419,7 @@ char * __stdcall GetAIRegionPlayerNameByIndex(char *name,int index)
 
 
 // --- GetAIRegionScanModeByHandle  @006af57c  body=32  c=0/2 ---
-//   callees: FUN_0070631c, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidateAIRegionHandle
 
 
 /* DWS-native: function GetAIRegionScanModeByHandle(const reghnd: Integer): Integer */
@@ -1432,7 +1432,7 @@ int __stdcall GetAIRegionScanModeByHandle(int reghnd)
   uint uVar3;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070631c(uVar1,reghnd);
+  iVar2 = ValidateAIRegionHandle(uVar1,reghnd);
   if (iVar2 == 0) {
     uVar3 = 0;
   }
@@ -1444,7 +1444,7 @@ int __stdcall GetAIRegionScanModeByHandle(int reghnd)
 
 
 // --- GetAIRegionScanObjectsByHandle  @006af454  body=31  c=0/2 ---
-//   callees: FUN_0070631c, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidateAIRegionHandle
 
 
 /* DWS-native: function GetAIRegionScanObjectsByHandle(const reghnd: Integer): Boolean */
@@ -1457,7 +1457,7 @@ bool __stdcall GetAIRegionScanObjectsByHandle(int reghnd)
   int iVar3;
   
   uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0070631c(uVar2,reghnd);
+  iVar3 = ValidateAIRegionHandle(uVar2,reghnd);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
@@ -1469,7 +1469,7 @@ bool __stdcall GetAIRegionScanObjectsByHandle(int reghnd)
 
 
 // --- GetAIRegionScanPlayerByHandle  @006af528  body=31  c=0/2 ---
-//   callees: FUN_0070631c, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidateAIRegionHandle
 
 
 /* DWS-native: function GetAIRegionScanPlayerByHandle(const reghnd: Integer): Integer */
@@ -1481,7 +1481,7 @@ int __stdcall GetAIRegionScanPlayerByHandle(int reghnd)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070631c(uVar1,reghnd);
+  iVar2 = ValidateAIRegionHandle(uVar1,reghnd);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -1493,7 +1493,7 @@ int __stdcall GetAIRegionScanPlayerByHandle(int reghnd)
 
 
 // --- GetAIRegionStateMachineHandle  @006af40c  body=31  c=0/2 ---
-//   callees: FUN_0070631c, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidateAIRegionHandle
 
 
 /* DWS-native: function GetAIRegionStateMachineHandle(const reghnd: Integer): Integer */
@@ -1505,7 +1505,7 @@ int __stdcall GetAIRegionStateMachineHandle(int reghnd)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070631c(uVar1,reghnd);
+  iVar2 = ValidateAIRegionHandle(uVar1,reghnd);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -1517,7 +1517,7 @@ int __stdcall GetAIRegionStateMachineHandle(int reghnd)
 
 
 // --- GetAIRegionStateMachineHandleByName  @006af42c  body=39  c=0/3 ---
-//   callees: FUN_00705de0, FUN_00768e04, GetDMScriptRoot
+//   callees: FUN_00768e04, GetAIRegionManager, GetDMScriptRoot
 
 
 /* DWS-native: function GetAIRegionStateMachineHandleByName(const regname: String): Integer */
@@ -1528,7 +1528,7 @@ int __stdcall GetAIRegionStateMachineHandleByName(char *regname)
   int iVar1;
   
   GetDMScriptRoot();
-  iVar1 = FUN_00705de0();
+  iVar1 = GetAIRegionManager();
   iVar1 = FUN_00768e04(*(undefined4 *)(iVar1 + 0x34),regname);
   if (iVar1 == 0) {
     iVar1 = 0;
@@ -1541,7 +1541,7 @@ int __stdcall GetAIRegionStateMachineHandleByName(char *regname)
 
 
 // --- GetAIRegionUseCollisionByHandle  @006af700  body=31  c=0/2 ---
-//   callees: FUN_0070631c, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidateAIRegionHandle
 
 
 /* DWS-native: function GetAIRegionUseCollisionByHandle(const reghnd: Integer): Boolean */
@@ -1554,7 +1554,7 @@ bool __stdcall GetAIRegionUseCollisionByHandle(int reghnd)
   int iVar3;
   
   uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0070631c(uVar2,reghnd);
+  iVar3 = ValidateAIRegionHandle(uVar2,reghnd);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
@@ -1566,7 +1566,7 @@ bool __stdcall GetAIRegionUseCollisionByHandle(int reghnd)
 
 
 // --- GetAIRegionUseInitializedByHandle  @006af780  body=31  c=0/2 ---
-//   callees: FUN_0070631c, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidateAIRegionHandle
 
 
 /* DWS-native: function GetAIRegionUseInitializedByHandle(const reghnd: Integer): Boolean */
@@ -1579,7 +1579,7 @@ bool __stdcall GetAIRegionUseInitializedByHandle(int reghnd)
   int iVar3;
   
   uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0070631c(uVar2,reghnd);
+  iVar3 = ValidateAIRegionHandle(uVar2,reghnd);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
@@ -1591,7 +1591,7 @@ bool __stdcall GetAIRegionUseInitializedByHandle(int reghnd)
 
 
 // --- GetAIRegionUsePlayableObjByHandle  @006af7c0  body=31  c=0/2 ---
-//   callees: FUN_0070631c, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidateAIRegionHandle
 
 
 /* DWS-native: function GetAIRegionUsePlayableObjByHandle(const reghnd: Integer): Boolean */
@@ -1604,7 +1604,7 @@ bool __stdcall GetAIRegionUsePlayableObjByHandle(int reghnd)
   int iVar3;
   
   uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0070631c(uVar2,reghnd);
+  iVar3 = ValidateAIRegionHandle(uVar2,reghnd);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
@@ -1616,7 +1616,7 @@ bool __stdcall GetAIRegionUsePlayableObjByHandle(int reghnd)
 
 
 // --- GetAIRegionUseScanPlayerByHandle  @006af740  body=31  c=0/2 ---
-//   callees: FUN_0070631c, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidateAIRegionHandle
 
 
 /* DWS-native: function GetAIRegionUseScanPlayerByHandle(const reghnd: Integer): Boolean */
@@ -1629,7 +1629,7 @@ bool __stdcall GetAIRegionUseScanPlayerByHandle(int reghnd)
   int iVar3;
   
   uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0070631c(uVar2,reghnd);
+  iVar3 = ValidateAIRegionHandle(uVar2,reghnd);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
@@ -1641,7 +1641,7 @@ bool __stdcall GetAIRegionUseScanPlayerByHandle(int reghnd)
 
 
 // --- GetAIRegionUseVisibleByHandle  @006af800  body=31  c=0/2 ---
-//   callees: FUN_0070631c, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidateAIRegionHandle
 
 
 /* DWS-native: function GetAIRegionUseVisibleByHandle(const reghnd: Integer): Boolean */
@@ -1654,7 +1654,7 @@ bool __stdcall GetAIRegionUseVisibleByHandle(int reghnd)
   int iVar3;
   
   uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0070631c(uVar2,reghnd);
+  iVar3 = ValidateAIRegionHandle(uVar2,reghnd);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
@@ -1666,7 +1666,7 @@ bool __stdcall GetAIRegionUseVisibleByHandle(int reghnd)
 
 
 // --- SetAIRegionEnabled  @006a9e10  body=56  c=0/3 ---
-//   callees: FUN_00705de0, FUN_00768e04, GetDMScriptRoot
+//   callees: FUN_00768e04, GetAIRegionManager, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetAIRegionEnabled(const name: String; enabled: Boolean) */
@@ -1677,13 +1677,13 @@ void __stdcall SetAIRegionEnabled(char *name,bool enabled)
   int iVar1;
   
   GetDMScriptRoot();
-  iVar1 = FUN_00705de0();
+  iVar1 = GetAIRegionManager();
   if (iVar1 == 0) {
     iVar1 = 0;
   }
   else {
     GetDMScriptRoot();
-    iVar1 = FUN_00705de0();
+    iVar1 = GetAIRegionManager();
     iVar1 = FUN_00768e04(*(undefined4 *)(iVar1 + 0x34),name);
   }
   if (iVar1 != 0) {
@@ -1694,7 +1694,7 @@ void __stdcall SetAIRegionEnabled(char *name,bool enabled)
 
 
 // --- SetAIRegionEnabledByHandle  @006af084  body=30  c=0/2 ---
-//   callees: FUN_0070631c, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidateAIRegionHandle
 
 
 /* DWS-native: procedure SetAIRegionEnabledByHandle(const reghnd: Integer; enabled: Boolean) */
@@ -1706,7 +1706,7 @@ void __stdcall SetAIRegionEnabledByHandle(int reghnd,bool enabled)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070631c(uVar1,reghnd);
+  iVar2 = ValidateAIRegionHandle(uVar1,reghnd);
   if (iVar2 != 0) {
     *(bool *)(iVar2 + 0x10) = enabled;
   }
@@ -1715,7 +1715,7 @@ void __stdcall SetAIRegionEnabledByHandle(int reghnd,bool enabled)
 
 
 // --- SetAIRegionExecuteAsFuncByHandle  @006af6e0  body=30  c=0/2 ---
-//   callees: FUN_0070631c, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidateAIRegionHandle
 
 
 /* DWS-native: procedure SetAIRegionExecuteAsFuncByHandle(const reghnd: Integer; const execasfunc:
@@ -1728,7 +1728,7 @@ void __stdcall SetAIRegionExecuteAsFuncByHandle(int reghnd,bool execasfunc)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070631c(uVar1,reghnd);
+  iVar2 = ValidateAIRegionHandle(uVar1,reghnd);
   if (iVar2 != 0) {
     *(bool *)(iVar2 + 0x6c) = execasfunc;
   }
@@ -1737,7 +1737,7 @@ void __stdcall SetAIRegionExecuteAsFuncByHandle(int reghnd,bool execasfunc)
 
 
 // --- SetAIRegionExtendsByHandle  @006af304  body=68  c=0/6 ---
-//   callees: FUN_0070631c, FUN_00767e24, FUN_00767e44, FUN_00767e64, FUN_00767e84, GetDMScriptRoot
+//   callees: FUN_00767e24, FUN_00767e44, FUN_00767e64, FUN_00767e84, GetDMScriptRoot, ValidateAIRegionHandle
 
 
 /* DWS-native: procedure SetAIRegionExtendsByHandle(const reghnd: Integer; minx, miny, maxx, maxy:
@@ -1750,7 +1750,7 @@ void __stdcall SetAIRegionExtendsByHandle(int reghnd,float minx,float miny,float
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070631c(uVar1,reghnd);
+  iVar2 = ValidateAIRegionHandle(uVar1,reghnd);
   if (iVar2 != 0) {
     FUN_00767e64(iVar2);
     FUN_00767e84(iVar2);
@@ -1762,7 +1762,7 @@ void __stdcall SetAIRegionExtendsByHandle(int reghnd,float minx,float miny,float
 
 
 // --- SetAIRegionIntervalByHandle  @006af508  body=30  c=0/2 ---
-//   callees: FUN_0070631c, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidateAIRegionHandle
 
 
 /* DWS-native: procedure SetAIRegionIntervalByHandle(const reghnd, interval: Integer) */
@@ -1774,7 +1774,7 @@ void __stdcall SetAIRegionIntervalByHandle(int reghnd,int interval)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070631c(uVar1,reghnd);
+  iVar2 = ValidateAIRegionHandle(uVar1,reghnd);
   if (iVar2 != 0) {
     *(int *)(iVar2 + 0x48) = interval;
   }
@@ -1783,7 +1783,7 @@ void __stdcall SetAIRegionIntervalByHandle(int reghnd,int interval)
 
 
 // --- SetAIRegionManager  @006a9288  body=37  c=0/2 ---
-//   callees: FUN_00705de0, GetDMScriptRoot
+//   callees: GetAIRegionManager, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetAIRegionManager(enabled: Boolean) */
@@ -1794,10 +1794,10 @@ void __stdcall SetAIRegionManager(bool enabled)
   int iVar1;
   
   GetDMScriptRoot();
-  iVar1 = FUN_00705de0();
+  iVar1 = GetAIRegionManager();
   if (iVar1 != 0) {
     GetDMScriptRoot();
-    iVar1 = FUN_00705de0();
+    iVar1 = GetAIRegionManager();
     *(bool *)(iVar1 + 0x30) = enabled;
   }
   return;
@@ -1805,7 +1805,7 @@ void __stdcall SetAIRegionManager(bool enabled)
 
 
 // --- SetAIRegionNameByHandle  @006aef4c  body=78  c=0/5 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_004058b0, FUN_0070631c, GetDMScriptRoot
+//   callees: FUN_004058b0, GetDMScriptRoot, ValidateAIRegionHandle, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: procedure SetAIRegionNameByHandle(const reghnd: Integer; name: String) */
@@ -1828,21 +1828,21 @@ void __stdcall SetAIRegionNameByHandle(int reghnd,char *name)
   *in_FS_OFFSET = &uStack_14;
   puStack_c = &stack0xfffffffc;
   uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0070631c(uVar2,reghnd);
+  iVar3 = ValidateAIRegionHandle(uVar2,reghnd);
   if (iVar3 != 0) {
-    FUN_00405454(iVar3 + 0xc,name);
+    _System_LStrAsg(iVar3 + 0xc,name);
   }
   puVar1 = puStack_c;
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006aefa1;
   puStack_10 = (undefined1 *)0x6aef99;
-  FUN_00405400(&name,uStack_14,puVar1);
+  _System_LStrClr(&name,uStack_14,puVar1);
   return;
 }
 
 
 // --- SetAIRegionNotifyStateNameByHandle  @006af254  body=78  c=0/5 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_004058b0, FUN_0070631c, GetDMScriptRoot
+//   callees: FUN_004058b0, GetDMScriptRoot, ValidateAIRegionHandle, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: procedure SetAIRegionNotifyStateNameByHandle(const reghnd: Integer; state: String) */
@@ -1865,21 +1865,21 @@ void __stdcall SetAIRegionNotifyStateNameByHandle(int reghnd,char *state)
   *in_FS_OFFSET = &uStack_14;
   puStack_c = &stack0xfffffffc;
   uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0070631c(uVar2,reghnd);
+  iVar3 = ValidateAIRegionHandle(uVar2,reghnd);
   if (iVar3 != 0) {
-    FUN_00405454(iVar3 + 0x60,state);
+    _System_LStrAsg(iVar3 + 0x60,state);
   }
   puVar1 = puStack_c;
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006af2a9;
   puStack_10 = (undefined1 *)0x6af2a1;
-  FUN_00405400(&state,uStack_14,puVar1);
+  _System_LStrClr(&state,uStack_14,puVar1);
   return;
 }
 
 
 // --- SetAIRegionOnDecludeByHandle  @006af644  body=32  c=0/3 ---
-//   callees: FUN_0070631c, FUN_00767df0, GetDMScriptRoot
+//   callees: FUN_00767df0, GetDMScriptRoot, ValidateAIRegionHandle
 
 
 /* DWS-native: procedure SetAIRegionOnDecludeByHandle(const reghnd: Integer; const ondeclude:
@@ -1892,7 +1892,7 @@ void __stdcall SetAIRegionOnDecludeByHandle(int reghnd,char *ondeclude)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070631c(uVar1,reghnd);
+  iVar2 = ValidateAIRegionHandle(uVar1,reghnd);
   if (iVar2 != 0) {
     FUN_00767df0(iVar2,ondeclude);
   }
@@ -1901,7 +1901,7 @@ void __stdcall SetAIRegionOnDecludeByHandle(int reghnd,char *ondeclude)
 
 
 // --- SetAIRegionOnIncludeByHandle  @006af5f0  body=32  c=0/3 ---
-//   callees: FUN_0070631c, FUN_00767dbc, GetDMScriptRoot
+//   callees: FUN_00767dbc, GetDMScriptRoot, ValidateAIRegionHandle
 
 
 /* DWS-native: procedure SetAIRegionOnIncludeByHandle(const reghnd: Integer; const oninclude:
@@ -1914,7 +1914,7 @@ void __stdcall SetAIRegionOnIncludeByHandle(int reghnd,char *oninclude)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070631c(uVar1,reghnd);
+  iVar2 = ValidateAIRegionHandle(uVar1,reghnd);
   if (iVar2 != 0) {
     FUN_00767dbc(iVar2,oninclude);
   }
@@ -1923,7 +1923,7 @@ void __stdcall SetAIRegionOnIncludeByHandle(int reghnd,char *oninclude)
 
 
 // --- SetAIRegionOnNotifyByHandle  @006af698  body=39  c=0/3 ---
-//   callees: FUN_00405454, FUN_0070631c, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidateAIRegionHandle, _System_LStrAsg
 
 
 /* DWS-native: procedure SetAIRegionOnNotifyByHandle(const reghnd: Integer; const onnotify: String)
@@ -1936,16 +1936,16 @@ void __stdcall SetAIRegionOnNotifyByHandle(int reghnd,char *onnotify)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070631c(uVar1,reghnd);
+  iVar2 = ValidateAIRegionHandle(uVar1,reghnd);
   if (iVar2 != 0) {
-    FUN_00405454(iVar2 + 0x60,onnotify);
+    _System_LStrAsg(iVar2 + 0x60,onnotify);
   }
   return;
 }
 
 
 // --- SetAIRegionOnProgressByHandle  @006af4c8  body=32  c=0/3 ---
-//   callees: FUN_0070631c, FUN_00766d80, GetDMScriptRoot
+//   callees: FUN_00766d80, GetDMScriptRoot, ValidateAIRegionHandle
 
 
 /* DWS-native: procedure SetAIRegionOnProgressByHandle(const reghnd: Integer; const onprogress:
@@ -1958,7 +1958,7 @@ void __stdcall SetAIRegionOnProgressByHandle(int reghnd,char *onprogress)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070631c(uVar1,reghnd);
+  iVar2 = ValidateAIRegionHandle(uVar1,reghnd);
   if (iVar2 != 0) {
     FUN_00766d80(iVar2,onprogress);
   }
@@ -1967,7 +1967,7 @@ void __stdcall SetAIRegionOnProgressByHandle(int reghnd,char *onprogress)
 
 
 // --- SetAIRegionScanModeByHandle  @006af59c  body=30  c=0/2 ---
-//   callees: FUN_0070631c, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidateAIRegionHandle
 
 
 /* DWS-native: procedure SetAIRegionScanModeByHandle(const reghnd, scanmode: Integer) */
@@ -1979,7 +1979,7 @@ void __stdcall SetAIRegionScanModeByHandle(int reghnd,int scanmode)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070631c(uVar1,reghnd);
+  iVar2 = ValidateAIRegionHandle(uVar1,reghnd);
   if (iVar2 != 0) {
     *(undefined1 *)(iVar2 + 0x6d) = (undefined1)scanmode;
   }
@@ -1988,7 +1988,7 @@ void __stdcall SetAIRegionScanModeByHandle(int reghnd,int scanmode)
 
 
 // --- SetAIRegionScanObjectsByHandle  @006af474  body=30  c=0/2 ---
-//   callees: FUN_0070631c, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidateAIRegionHandle
 
 
 /* DWS-native: procedure SetAIRegionScanObjectsByHandle(const reghnd: Integer; const scanobj:
@@ -2001,7 +2001,7 @@ void __stdcall SetAIRegionScanObjectsByHandle(int reghnd,bool scanobj)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070631c(uVar1,reghnd);
+  iVar2 = ValidateAIRegionHandle(uVar1,reghnd);
   if (iVar2 != 0) {
     *(bool *)(iVar2 + 0x44) = scanobj;
   }
@@ -2010,7 +2010,7 @@ void __stdcall SetAIRegionScanObjectsByHandle(int reghnd,bool scanobj)
 
 
 // --- SetAIRegionScanPlayerByHandle  @006af548  body=50  c=0/4 ---
-//   callees: FUN_00706180, FUN_0070631c, FUN_00766dc8, GetDMScriptRoot
+//   callees: FUN_00706180, FUN_00766dc8, GetDMScriptRoot, ValidateAIRegionHandle
 
 
 /* DWS-native: procedure SetAIRegionScanPlayerByHandle(const reghnd, plhnd: Integer) */
@@ -2022,7 +2022,7 @@ void __stdcall SetAIRegionScanPlayerByHandle(int reghnd,int plhnd)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070631c(uVar1,reghnd);
+  iVar2 = ValidateAIRegionHandle(uVar1,reghnd);
   if (iVar2 != 0) {
     uVar1 = GetDMScriptRoot();
     uVar1 = FUN_00706180(uVar1,plhnd);
@@ -2033,7 +2033,7 @@ void __stdcall SetAIRegionScanPlayerByHandle(int reghnd,int plhnd)
 
 
 // --- SetAIRegionUseCollisionByHandle  @006af720  body=30  c=0/2 ---
-//   callees: FUN_0070631c, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidateAIRegionHandle
 
 
 /* DWS-native: procedure SetAIRegionUseCollisionByHandle(const reghnd: Integer; const val: Boolean)
@@ -2046,7 +2046,7 @@ void __stdcall SetAIRegionUseCollisionByHandle(int reghnd,bool val)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070631c(uVar1,reghnd);
+  iVar2 = ValidateAIRegionHandle(uVar1,reghnd);
   if (iVar2 != 0) {
     *(bool *)(iVar2 + 0x6e) = val;
   }
@@ -2055,7 +2055,7 @@ void __stdcall SetAIRegionUseCollisionByHandle(int reghnd,bool val)
 
 
 // --- SetAIRegionUseInitializedByHandle  @006af7a0  body=30  c=0/2 ---
-//   callees: FUN_0070631c, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidateAIRegionHandle
 
 
 /* DWS-native: procedure SetAIRegionUseInitializedByHandle(const reghnd: Integer; const val:
@@ -2068,7 +2068,7 @@ void __stdcall SetAIRegionUseInitializedByHandle(int reghnd,bool val)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070631c(uVar1,reghnd);
+  iVar2 = ValidateAIRegionHandle(uVar1,reghnd);
   if (iVar2 != 0) {
     *(bool *)(iVar2 + 0x70) = val;
   }
@@ -2077,7 +2077,7 @@ void __stdcall SetAIRegionUseInitializedByHandle(int reghnd,bool val)
 
 
 // --- SetAIRegionUsePlayableObjByHandle  @006af7e0  body=30  c=0/2 ---
-//   callees: FUN_0070631c, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidateAIRegionHandle
 
 
 /* DWS-native: procedure SetAIRegionUsePlayableObjByHandle(const reghnd: Integer; const val:
@@ -2090,7 +2090,7 @@ void __stdcall SetAIRegionUsePlayableObjByHandle(int reghnd,bool val)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070631c(uVar1,reghnd);
+  iVar2 = ValidateAIRegionHandle(uVar1,reghnd);
   if (iVar2 != 0) {
     *(bool *)(iVar2 + 0x71) = val;
   }
@@ -2099,7 +2099,7 @@ void __stdcall SetAIRegionUsePlayableObjByHandle(int reghnd,bool val)
 
 
 // --- SetAIRegionUseScanPlayerByHandle  @006af760  body=30  c=0/2 ---
-//   callees: FUN_0070631c, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidateAIRegionHandle
 
 
 /* DWS-native: procedure SetAIRegionUseScanPlayerByHandle(const reghnd: Integer; const val: Boolean)
@@ -2112,7 +2112,7 @@ void __stdcall SetAIRegionUseScanPlayerByHandle(int reghnd,bool val)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070631c(uVar1,reghnd);
+  iVar2 = ValidateAIRegionHandle(uVar1,reghnd);
   if (iVar2 != 0) {
     *(bool *)(iVar2 + 0x6f) = val;
   }
@@ -2121,7 +2121,7 @@ void __stdcall SetAIRegionUseScanPlayerByHandle(int reghnd,bool val)
 
 
 // --- SetAIRegionUseVisibleByHandle  @006af820  body=30  c=0/2 ---
-//   callees: FUN_0070631c, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidateAIRegionHandle
 
 
 /* DWS-native: procedure SetAIRegionUseVisibleByHandle(const reghnd: Integer; const val: Boolean) */
@@ -2133,7 +2133,7 @@ void __stdcall SetAIRegionUseVisibleByHandle(int reghnd,bool val)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070631c(uVar1,reghnd);
+  iVar2 = ValidateAIRegionHandle(uVar1,reghnd);
   if (iVar2 != 0) {
     *(bool *)(iVar2 + 0x72) = val;
   }

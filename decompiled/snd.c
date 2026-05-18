@@ -704,7 +704,7 @@ int __stdcall GetSndSoundRandomOffset(int sound)
 
 
 // --- GetSndSoundSourceName  @006bb964  body=43  c=0/2 ---
-//   callees: FUN_00405400, FUN_00405454
+//   callees: _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function GetSndSoundSourceName(sound: Integer): String */
@@ -716,10 +716,11 @@ char * __stdcall GetSndSoundSourceName(int sound)
   int in_stack_00000008;
   
   if (in_stack_00000008 == 0) {
-    pcVar1 = (char *)FUN_00405400(sound);
+    pcVar1 = (char *)_System_LStrClr(sound);
   }
   else {
-    pcVar1 = (char *)FUN_00405454(sound,*(undefined4 *)(*(int *)(in_stack_00000008 + 0x18) + 0x3c));
+    pcVar1 = (char *)_System_LStrAsg(sound,*(undefined4 *)
+                                            (*(int *)(in_stack_00000008 + 0x18) + 0x3c));
   }
   return pcVar1;
 }
@@ -1427,7 +1428,7 @@ int __stdcall SndGetOrCreateAmbientThread(char *name)
 
 
 // --- SndGetOrCreateSound  @006bb7d0  body=129  c=0/6 ---
-//   callees: FUN_0040470c, FUN_005149b0, FUN_005151e8, FUN_0051535c, FUN_00862030, GetDMScriptRoot
+//   callees: FUN_005149b0, FUN_005151e8, FUN_0051535c, FUN_00862030, GetDMScriptRoot, _System_IsClass
 
 
 /* DWS-native: function SndGetOrCreateSound(emittertag: Integer; const libraryname: String; owner:
@@ -1443,7 +1444,7 @@ int __stdcall SndGetOrCreateSound(int emittertag,char *libraryname,int owner)
   iVar3 = 0;
   iVar2 = GetDMScriptRoot();
   if ((*(int *)(iVar2 + 0x4c) != 0) &&
-     (cVar1 = FUN_0040470c(owner,&PTR_FUN_004c659c), cVar1 != '\0')) {
+     (cVar1 = _System_IsClass(owner,&PTR_FUN_004c659c), cVar1 != '\0')) {
     iVar2 = GetDMScriptRoot();
     iVar2 = FUN_00862030(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x50) + 0x78),libraryname
                         );
@@ -1463,7 +1464,7 @@ int __stdcall SndGetOrCreateSound(int emittertag,char *libraryname,int owner)
 
 
 // --- SndRemoveSound  @006bb854  body=98  c=0/4 ---
-//   callees: FUN_00404574, FUN_004c4ab0, FUN_004cc3e4, FUN_004cc8bc
+//   callees: BehaviourListItemAt, FUN_00404574, FUN_004c4ab0, GetGameObjectBehaviours
 
 
 /* DWS-native: function SndRemoveSound(emittertag: Integer; owner: Integer): Integer */
@@ -1477,14 +1478,14 @@ int __stdcall SndRemoveSound(int emittertag,int owner)
   int in_ECX;
   
   if (owner != 0) {
-    iVar1 = FUN_004cc3e4(owner);
+    iVar1 = GetGameObjectBehaviours(owner);
     iVar1 = *(int *)(iVar1 + 0xc) + -1;
     if (-1 < iVar1) {
       do {
-        uVar2 = FUN_004cc3e4(owner);
-        iVar3 = FUN_004cc8bc(uVar2,iVar1);
+        uVar2 = GetGameObjectBehaviours(owner);
+        iVar3 = BehaviourListItemAt(uVar2,iVar1);
         if ((iVar3 != 0) && (*(int *)(iVar3 + 0xc) == emittertag)) {
-          uVar2 = FUN_004cc3e4(owner);
+          uVar2 = GetGameObjectBehaviours(owner);
           FUN_004c4ab0(uVar2,iVar1);
           FUN_00404574(iVar3);
           return in_ECX;

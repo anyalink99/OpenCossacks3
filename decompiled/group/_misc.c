@@ -215,7 +215,7 @@ void __stdcall ApplyGroupStretchBrush(int grhandle)
 
 
 // --- CreateGroupByPlHandle  @00660cd8  body=57  c=0/5 ---
-//   callees: FUN_00405454, FUN_00706180, FUN_0078ee04, FUN_007b03c0, GetDMScriptRoot
+//   callees: FUN_00706180, FUN_0078ee04, FUN_007b03c0, GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: function CreateGroupByPlHandle(const playerhandle: Integer; const groupname: String):
@@ -233,7 +233,7 @@ int __stdcall CreateGroupByPlHandle(int playerhandle,char *groupname)
   iVar2 = FUN_00706180(uVar1,playerhandle);
   if (iVar2 != 0) {
     iVar2 = FUN_0078ee04();
-    FUN_00405454(iVar2 + 0xc,groupname);
+    _System_LStrAsg(iVar2 + 0xc,groupname);
     iVar3 = FUN_007b03c0(iVar2);
   }
   return iVar3;
@@ -241,7 +241,7 @@ int __stdcall CreateGroupByPlHandle(int playerhandle,char *groupname)
 
 
 // --- DoGroupProcLogic0  @0066592c  body=279  c=0/9 ---
-//   callees: FUN_00405400, FUN_0040be30, FUN_007060d8, FUN_007b1d58, FUN_007b1f4c, FUN_007ca4f8, FUN_00863c3c, FUN_00863e74, ... +1 more
+//   callees: FUN_0040be30, FUN_007060d8, FUN_007b1d58, FUN_007b1f4c, FUN_007ca4f8, FUN_00863c3c, FUN_00863e74, GetDMScriptRoot, ... +1 more
 
 
 /* DWS-native: procedure DoGroupProcLogic0(grhandle, grattackhandle: Integer; const state: String)
@@ -308,7 +308,7 @@ void __stdcall DoGroupProcLogic0(int grhandle,int grattackhandle,char *state)
   *in_FS_OFFSET = uStack_30;
   puStack_28 = &LAB_00665a4a;
   puStack_2c = (undefined1 *)0x665a42;
-  FUN_00405400(&local_1c,uStack_30,puVar1);
+  _System_LStrClr(&local_1c,uStack_30,puVar1);
   return;
 }
 
@@ -920,7 +920,7 @@ int __stdcall GetGroupCountOfFriendGroupByHandle(int grhandle)
 
 
 // --- GetGroupCurrentGRHandle  @006610ec  body=33  c=0/4 ---
-//   callees: FUN_00705d38, FUN_00705d6c, FUN_007b03c0, GetDMScriptRoot
+//   callees: FUN_00705d6c, FUN_007b03c0, GetCurrentExecutionTarget, GetDMScriptRoot
 
 
 /* DWS-native: function GetGroupCurrentGRHandle(): Integer */
@@ -935,7 +935,7 @@ int __stdcall GetGroupCurrentGRHandle(void)
   cVar1 = FUN_00705d6c();
   if (cVar1 != '\0') {
     GetDMScriptRoot();
-    FUN_00705d38();
+    GetCurrentExecutionTarget();
     iVar2 = FUN_007b03c0();
     return iVar2;
   }
@@ -944,7 +944,7 @@ int __stdcall GetGroupCurrentGRHandle(void)
 
 
 // --- GetGroupCurrentGroupName  @006610b4  body=55  c=0/5 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_00705d38, FUN_00705d6c, GetDMScriptRoot
+//   callees: FUN_00705d6c, GetCurrentExecutionTarget, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function GetGroupCurrentGroupName(): String */
@@ -960,19 +960,19 @@ char * __stdcall GetGroupCurrentGroupName(void)
   GetDMScriptRoot();
   cVar1 = FUN_00705d6c();
   if (cVar1 == '\0') {
-    pcVar3 = (char *)FUN_00405400(in_stack_00000004);
+    pcVar3 = (char *)_System_LStrClr(in_stack_00000004);
   }
   else {
     GetDMScriptRoot();
-    iVar2 = FUN_00705d38();
-    pcVar3 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)(iVar2 + 0xc));
+    iVar2 = GetCurrentExecutionTarget();
+    pcVar3 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(iVar2 + 0xc));
   }
   return pcVar3;
 }
 
 
 // --- GetGroupCurrentPlayerName  @00661078  body=60  c=0/6 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_00705d38, FUN_00705d6c, FUN_007b049c, GetDMScriptRoot
+//   callees: FUN_00705d6c, FUN_007b049c, GetCurrentExecutionTarget, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function GetGroupCurrentPlayerName(): String */
@@ -988,20 +988,20 @@ char * __stdcall GetGroupCurrentPlayerName(void)
   GetDMScriptRoot();
   cVar1 = FUN_00705d6c();
   if (cVar1 == '\0') {
-    pcVar3 = (char *)FUN_00405400(in_stack_00000004);
+    pcVar3 = (char *)_System_LStrClr(in_stack_00000004);
   }
   else {
     GetDMScriptRoot();
-    FUN_00705d38();
+    GetCurrentExecutionTarget();
     iVar2 = FUN_007b049c();
-    pcVar3 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)(iVar2 + 0xc));
+    pcVar3 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(iVar2 + 0xc));
   }
   return pcVar3;
 }
 
 
 // --- GetGroupCurrentStateByHandle  @00660c30  body=52  c=0/4 ---
-//   callees: FUN_00405400, FUN_007060d8, FUN_00863b2c, GetDMScriptRoot
+//   callees: FUN_007060d8, FUN_00863b2c, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: function GetGroupCurrentStateByHandle(grhandle: Integer): String */
@@ -1017,7 +1017,7 @@ char * __stdcall GetGroupCurrentStateByHandle(int grhandle)
   uVar1 = GetDMScriptRoot();
   iVar2 = FUN_007060d8(uVar1,in_stack_00000008);
   if (iVar2 == 0) {
-    pcVar3 = (char *)FUN_00405400(grhandle);
+    pcVar3 = (char *)_System_LStrClr(grhandle);
   }
   else {
     pcVar3 = (char *)FUN_00863b2c(*(undefined4 *)(iVar2 + 0x18),grhandle);
@@ -1081,7 +1081,7 @@ void __stdcall GetGroupDefragHoleModes(int grhandle,bool *h,bool *v)
 
 
 // --- GetGroupDelayExecuteStateNameByHandle  @00665a78  body=67  c=0/4 ---
-//   callees: FUN_00405400, FUN_007060d8, FUN_00863e74, GetDMScriptRoot
+//   callees: FUN_007060d8, FUN_00863e74, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: function GetGroupDelayExecuteStateNameByHandle(grhandle: Integer): String */
@@ -1097,7 +1097,7 @@ char * __stdcall GetGroupDelayExecuteStateNameByHandle(int grhandle)
   uVar1 = GetDMScriptRoot();
   iVar2 = FUN_007060d8(uVar1,in_stack_00000008);
   if ((iVar2 == 0) || (*(int *)(iVar2 + 0x1a8) < 0)) {
-    pcVar3 = (char *)FUN_00405400(grhandle);
+    pcVar3 = (char *)_System_LStrClr(grhandle);
   }
   else {
     pcVar3 = (char *)FUN_00863e74(*(undefined4 *)(iVar2 + 0x18),*(undefined4 *)(iVar2 + 0x1a8),
@@ -1261,7 +1261,7 @@ int __stdcall GetGroupEnemyCountInQuarterByHandle(int grhandle,float dist,int rq
 
 
 // --- GetGroupEnemyGRHandleInAreaByHandle  @00663860  body=211  c=0/9 ---
-//   callees: FUN_0040470c, FUN_007060d8, FUN_0078ebd8, FUN_007b03c0, FUN_007b049c, FUN_007bdf28, FUN_007bdf54, FUN_007bdf6c, ... +1 more
+//   callees: FUN_007060d8, FUN_0078ebd8, FUN_007b03c0, FUN_007b049c, FUN_007bdf28, FUN_007bdf54, FUN_007bdf6c, GetDMScriptRoot, ... +1 more
 
 
 /* DWS-native: function GetGroupEnemyGRHandleInAreaByHandle(grhandle: Integer; x: Float; y: Float;
@@ -1288,7 +1288,7 @@ GetGroupEnemyGRHandleInAreaByHandle(int grhandle,float x,float y,float width,flo
       iVar7 = 0;
       do {
         uVar2 = FUN_007bdf28(iVar3,iVar7);
-        cVar1 = FUN_0040470c(uVar2,&PTR_FUN_007c31ac);
+        cVar1 = _System_IsClass(uVar2,&PTR_FUN_007c31ac);
         if (((cVar1 != '\0') && (iVar5 = FUN_007bdf28(iVar3,iVar7), *(int *)(iVar5 + 0xac) != 0)) &&
            (iVar5 = FUN_007bdf28(iVar3,iVar7), *(char *)(*(int *)(iVar5 + 0xac) + 0x30) != '\0')) {
           iVar5 = FUN_007bdf28(iVar3,iVar7);
@@ -2221,7 +2221,7 @@ int __stdcall GetGroupMovementGameObjectsCountByHandle(int grhandle)
 
 
 // --- GetGroupNameByHandle  @00663724  body=52  c=0/4 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_007060d8, GetDMScriptRoot
+//   callees: FUN_007060d8, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function GetGroupNameByHandle(grhandle: Integer): String */
@@ -2237,17 +2237,17 @@ char * __stdcall GetGroupNameByHandle(int grhandle)
   uVar1 = GetDMScriptRoot();
   iVar2 = FUN_007060d8(uVar1,in_stack_00000008);
   if (iVar2 == 0) {
-    pcVar3 = (char *)FUN_00405400(grhandle);
+    pcVar3 = (char *)_System_LStrClr(grhandle);
   }
   else {
-    pcVar3 = (char *)FUN_00405454(grhandle,*(undefined4 *)(iVar2 + 0xc));
+    pcVar3 = (char *)_System_LStrAsg(grhandle,*(undefined4 *)(iVar2 + 0xc));
   }
   return pcVar3;
 }
 
 
 // --- GetGroupNameByIndex  @00660e88  body=94  c=0/6 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_0078f90c, FUN_007c00f0, GetDMScriptRoot, GetPlayersCollection
+//   callees: FUN_0078f90c, FUN_007c00f0, GetDMScriptRoot, GetPlayersCollection, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function GetGroupNameByIndex(const playername: String; groupindex: Integer): String
@@ -2278,10 +2278,10 @@ char * __stdcall GetGroupNameByIndex(char *playername,int groupindex)
     iVar1 = FUN_007c00f0(*(undefined4 *)(iVar1 + 0x30),in_stack_0000000c);
   }
   if (iVar1 == 0) {
-    pcVar3 = (char *)FUN_00405400(playername);
+    pcVar3 = (char *)_System_LStrClr(playername);
   }
   else {
-    pcVar3 = (char *)FUN_00405454(playername,*(undefined4 *)(iVar1 + 0xc));
+    pcVar3 = (char *)_System_LStrAsg(playername,*(undefined4 *)(iVar1 + 0xc));
   }
   return pcVar3;
 }
@@ -2504,7 +2504,7 @@ float __stdcall GetGroupSTArrowAngleByHandle(int grhandle)
 
 
 // --- GetGroupSTOHandleByHandle  @00662768  body=66  c=0/4 ---
-//   callees: FUN_0040470c, FUN_007060d8, FUN_007b03c0, GetDMScriptRoot
+//   callees: FUN_007060d8, FUN_007b03c0, GetDMScriptRoot, _System_IsClass
 
 
 /* DWS-native: function GetGroupSTOHandleByHandle(grhandle: Integer): Integer */
@@ -2523,7 +2523,7 @@ int __stdcall GetGroupSTOHandleByHandle(int grhandle)
   }
   else {
     uVar2 = *(undefined4 *)(iVar3 + 0x34);
-    cVar1 = FUN_0040470c(uVar2,&PTR_FUN_007af634);
+    cVar1 = _System_IsClass(uVar2,&PTR_FUN_007af634);
     if (cVar1 == '\0') {
       iVar3 = *(int *)(iVar3 + 0x34);
     }
@@ -2536,7 +2536,7 @@ int __stdcall GetGroupSTOHandleByHandle(int grhandle)
 
 
 // --- GetGroupSTOTypeByHandle  @0066280c  body=87  c=0/3 ---
-//   callees: FUN_0040470c, FUN_007060d8, GetDMScriptRoot
+//   callees: FUN_007060d8, GetDMScriptRoot, _System_IsClass
 
 
 /* DWS-native: function GetGroupSTOTypeByHandle(grhandle: Integer): Integer */
@@ -2555,9 +2555,9 @@ int __stdcall GetGroupSTOTypeByHandle(int grhandle)
   }
   else {
     uVar2 = *(undefined4 *)(iVar3 + 0x34);
-    cVar1 = FUN_0040470c(uVar2,&PTR_FUN_007af634);
+    cVar1 = _System_IsClass(uVar2,&PTR_FUN_007af634);
     if (cVar1 == '\0') {
-      cVar1 = FUN_0040470c(uVar2,&PTR_FUN_007c31ac);
+      cVar1 = _System_IsClass(uVar2,&PTR_FUN_007c31ac);
       if (cVar1 == '\0') {
         iVar3 = 0;
       }
@@ -2735,7 +2735,7 @@ float __stdcall GetGroupStateTargetPositionZByHandle(int grhandle)
 
 
 // --- GetGroupStretchBrushMatName  @00664af4  body=117  c=0/5 ---
-//   callees: FUN_00405400, FUN_007060d8, FUN_007101f0, FUN_00870ab8, GetDMScriptRoot
+//   callees: FUN_007060d8, FUN_007101f0, FUN_00870ab8, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: function GetGroupStretchBrushMatName(grhandle: Integer): String */
@@ -2752,13 +2752,13 @@ char * __stdcall GetGroupStretchBrushMatName(int grhandle)
   uVar1 = GetDMScriptRoot();
   iVar2 = FUN_007060d8(uVar1,in_stack_00000008);
   if (iVar2 == 0) {
-    pcVar4 = (char *)FUN_00405400(grhandle);
+    pcVar4 = (char *)_System_LStrClr(grhandle);
   }
   else {
     iVar3 = GetDMScriptRoot();
     iVar3 = FUN_007101f0(*(undefined4 *)(iVar3 + 0x4c));
     if (*(int *)(*(int *)(iVar3 + 0x138) + 0xac) == 0) {
-      pcVar4 = (char *)FUN_00405400(grhandle);
+      pcVar4 = (char *)_System_LStrClr(grhandle);
     }
     else {
       iVar3 = GetDMScriptRoot();
@@ -2820,7 +2820,7 @@ float __stdcall GetGroupStretchFactorByHandle(int grhandle)
 
 
 // --- GetGroupStringTagByHandle  @00663758  body=55  c=0/4 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_007060d8, GetDMScriptRoot
+//   callees: FUN_007060d8, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function GetGroupStringTagByHandle(grhandle: Integer): String */
@@ -2836,10 +2836,10 @@ char * __stdcall GetGroupStringTagByHandle(int grhandle)
   uVar1 = GetDMScriptRoot();
   iVar2 = FUN_007060d8(uVar1,in_stack_00000008);
   if (iVar2 == 0) {
-    pcVar3 = (char *)FUN_00405400(grhandle);
+    pcVar3 = (char *)_System_LStrClr(grhandle);
   }
   else {
-    pcVar3 = (char *)FUN_00405454(grhandle,*(undefined4 *)(iVar2 + 0xe0));
+    pcVar3 = (char *)_System_LStrAsg(grhandle,*(undefined4 *)(iVar2 + 0xe0));
   }
   return pcVar3;
 }
@@ -2892,7 +2892,7 @@ int __stdcall GetGroupTagControlByHandle(int grhandle)
 
 
 // --- GetGroupTestPriorityOptionByHandle  @006626bc  body=68  c=0/4 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_007060d8, GetDMScriptRoot
+//   callees: FUN_007060d8, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function GetGroupTestPriorityOptionByHandle(grhandle: Integer): String */
@@ -2908,12 +2908,13 @@ char * __stdcall GetGroupTestPriorityOptionByHandle(int grhandle)
   uVar1 = GetDMScriptRoot();
   iVar2 = FUN_007060d8(uVar1,in_stack_00000008);
   if (iVar2 == 0) {
-    pcVar3 = (char *)FUN_00405400(grhandle);
+    pcVar3 = (char *)_System_LStrClr(grhandle);
   }
   else {
-    pcVar3 = (char *)FUN_00405454(grhandle,*(undefined4 *)
-                                            (PTR_PTR_008fbde0 +
-                                            (uint)*(byte *)(*(int *)(iVar2 + 0x10c) + 0x28) * 4));
+    pcVar3 = (char *)_System_LStrAsg(grhandle,*(undefined4 *)
+                                               (PTR_PTR_008fbde0 +
+                                               (uint)*(byte *)(*(int *)(iVar2 + 0x10c) + 0x28) * 4))
+    ;
   }
   return pcVar3;
 }
@@ -3058,7 +3059,7 @@ bool __stdcall GetGroupUseArrowAngleByHandle(int grhandle)
 
 
 // --- GetGroupValueByHandle  @006611b0  body=55  c=0/4 ---
-//   callees: FUN_00405400, FUN_007060d8, FUN_00863fb4, GetDMScriptRoot
+//   callees: FUN_007060d8, FUN_00863fb4, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: function GetGroupValueByHandle(grhandle: Integer; const key: String): String */
@@ -3074,7 +3075,7 @@ char * __stdcall GetGroupValueByHandle(int grhandle,char *key)
   uVar1 = GetDMScriptRoot();
   iVar2 = FUN_007060d8(uVar1,key);
   if (iVar2 == 0) {
-    pcVar3 = (char *)FUN_00405400(grhandle);
+    pcVar3 = (char *)_System_LStrClr(grhandle);
   }
   else {
     pcVar3 = (char *)FUN_00863fb4(*(undefined4 *)(iVar2 + 0x18),in_stack_0000000c,grhandle);
@@ -3178,7 +3179,7 @@ void __stdcall GroupActionsClear(int grhandle)
 
 
 // --- GroupAddGameObjectByHandle  @00660d14  body=54  c=0/4 ---
-//   callees: FUN_00706090, FUN_007060d8, FUN_007b1d74, GetDMScriptRoot
+//   callees: FUN_007060d8, FUN_007b1d74, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure GroupAddGameObjectByHandle(grhandle: Integer; gohandle: Integer) */
@@ -3193,7 +3194,7 @@ void __stdcall GroupAddGameObjectByHandle(int grhandle,int gohandle)
   uVar1 = GetDMScriptRoot();
   iVar2 = FUN_007060d8(uVar1,grhandle);
   uVar1 = GetDMScriptRoot();
-  iVar3 = FUN_00706090(uVar1,gohandle);
+  iVar3 = ValidateGameObjectHandle(uVar1,gohandle);
   if ((iVar2 != 0) && (iVar3 != 0)) {
     FUN_007b1d74(iVar2,iVar3);
   }
@@ -3454,7 +3455,7 @@ void __stdcall GroupClearTrackPosition(int grhandle)
 
 
 // --- GroupDelayExecuteStateByHandle  @00665abc  body=138  c=0/6 ---
-//   callees: FUN_00405400, FUN_0040be30, FUN_007060d8, FUN_007b2058, FUN_00863e74, GetDMScriptRoot
+//   callees: FUN_0040be30, FUN_007060d8, FUN_007b2058, FUN_00863e74, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: procedure GroupDelayExecuteStateByHandle(grhandle: Integer; const state: String;
@@ -3496,7 +3497,7 @@ void __stdcall GroupDelayExecuteStateByHandle(int grhandle,char *state,float fti
   *in_FS_OFFSET = uStack_18;
   puStack_10 = &LAB_00665b4d;
   puStack_14 = (undefined1 *)0x665b45;
-  FUN_00405400(&local_8,uStack_18,puVar1);
+  _System_LStrClr(&local_8,uStack_18,puVar1);
   return;
 }
 
@@ -3523,7 +3524,7 @@ void __stdcall GroupDeleteTrackByIndex(int grhandle,int aindex)
 
 
 // --- GroupExecuteStateByHandle  @0066124c  body=82  c=0/5 ---
-//   callees: FUN_00405400, FUN_00405498, FUN_007060d8, FUN_007b1fb0, GetDMScriptRoot
+//   callees: FUN_00405498, FUN_007060d8, FUN_007b1fb0, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: procedure GroupExecuteStateByHandle(grhandle: Integer; const state: String) */
@@ -3555,13 +3556,13 @@ void __stdcall GroupExecuteStateByHandle(int grhandle,char *state)
   *in_FS_OFFSET = uStack_18;
   puStack_10 = &LAB_006612a5;
   puStack_14 = (undefined1 *)0x66129d;
-  FUN_00405400(&local_8,uStack_18,puVar1);
+  _System_LStrClr(&local_8,uStack_18,puVar1);
   return;
 }
 
 
 // --- GroupExecuteStateForCirclesByHandle  @00664d60  body=304  c=0/13 ---
-//   callees: FUN_00405400, FUN_0040be30, FUN_004a6a5c, FUN_005103e0, FUN_007060d8, FUN_007b1d58, FUN_007b1f4c, FUN_007bed44, ... +5 more
+//   callees: FUN_0040be30, FUN_004a6a5c, FUN_005103e0, FUN_007060d8, FUN_007b1d58, FUN_007b1f4c, FUN_007bed44, FUN_007ca4f8, ... +5 more
 
 
 /* DWS-native: procedure GroupExecuteStateForCirclesByHandle(grhandle: Integer; const state: String)
@@ -3650,7 +3651,7 @@ void __stdcall GroupExecuteStateForCirclesByHandle(int grhandle,char *state)
   *in_FS_OFFSET = uStack_3c;
   puStack_34 = &LAB_00664e97;
   puStack_38 = (undefined1 *)0x664e8f;
-  FUN_00405400(&local_24,uStack_3c,puVar1);
+  _System_LStrClr(&local_24,uStack_3c,puVar1);
   return;
 }
 
@@ -3759,7 +3760,7 @@ void __stdcall GroupRebuildCmds(int grhandle)
 
 
 // --- GroupRemoveGameObjectByHandle  @00660d4c  body=54  c=0/4 ---
-//   callees: FUN_00706090, FUN_007060d8, FUN_007b1ed0, GetDMScriptRoot
+//   callees: FUN_007060d8, FUN_007b1ed0, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure GroupRemoveGameObjectByHandle(grhandle: Integer; gohandle: Integer) */
@@ -3774,7 +3775,7 @@ void __stdcall GroupRemoveGameObjectByHandle(int grhandle,int gohandle)
   uVar1 = GetDMScriptRoot();
   iVar2 = FUN_007060d8(uVar1,grhandle);
   uVar1 = GetDMScriptRoot();
-  iVar3 = FUN_00706090(uVar1,gohandle);
+  iVar3 = ValidateGameObjectHandle(uVar1,gohandle);
   if ((iVar2 != 0) && (iVar3 != 0)) {
     FUN_007b1ed0(iVar2,iVar3);
   }
@@ -4117,7 +4118,7 @@ void __stdcall SetGroupCollectingPointsMinAngleByHandle(int grhandle,float amina
 
 
 // --- SetGroupCollidedStateNameByHandle  @00662ca4  body=111  c=0/7 ---
-//   callees: FUN_00405400, FUN_00405498, FUN_007060d8, FUN_007b1d58, FUN_007b1f4c, FUN_007ce44c, GetDMScriptRoot
+//   callees: FUN_00405498, FUN_007060d8, FUN_007b1d58, FUN_007b1f4c, FUN_007ce44c, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: procedure SetGroupCollidedStateNameByHandle(grhandle: Integer; const statename:
@@ -4159,7 +4160,7 @@ void __stdcall SetGroupCollidedStateNameByHandle(int grhandle,char *statename)
   *in_FS_OFFSET = uStack_1c;
   puStack_14 = &LAB_00662d1a;
   puStack_18 = (undefined1 *)0x662d12;
-  FUN_00405400(&local_8,uStack_1c,puVar1);
+  _System_LStrClr(&local_8,uStack_1c,puVar1);
   return;
 }
 
@@ -4275,7 +4276,7 @@ void __stdcall SetGroupEnabledByHandle(int grhandle,bool Enabled)
 
 
 // --- SetGroupFlagmanHandleByHandle  @00664bec  body=50  c=0/4 ---
-//   callees: FUN_00706090, FUN_007060d8, FUN_007b1eec, GetDMScriptRoot
+//   callees: FUN_007060d8, FUN_007b1eec, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure SetGroupFlagmanHandleByHandle(grhandle: Integer; gohandle: Integer) */
@@ -4289,7 +4290,7 @@ void __stdcall SetGroupFlagmanHandleByHandle(int grhandle,int gohandle)
   uVar1 = GetDMScriptRoot();
   iVar2 = FUN_007060d8(uVar1,grhandle);
   uVar1 = GetDMScriptRoot();
-  uVar1 = FUN_00706090(uVar1,gohandle);
+  uVar1 = ValidateGameObjectHandle(uVar1,gohandle);
   if (iVar2 != 0) {
     FUN_007b1eec(iVar2,uVar1);
   }
@@ -4505,7 +4506,7 @@ void __stdcall SetGroupMakeCollectingPointsByHandle(int grhandle,bool makecollec
 
 
 // --- SetGroupNameByHandle  @00663814  body=39  c=0/3 ---
-//   callees: FUN_00405454, FUN_007060d8, GetDMScriptRoot
+//   callees: FUN_007060d8, GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure SetGroupNameByHandle(grhandle: Integer; const name: String) */
@@ -4519,7 +4520,7 @@ void __stdcall SetGroupNameByHandle(int grhandle,char *name)
   uVar1 = GetDMScriptRoot();
   iVar2 = FUN_007060d8(uVar1,grhandle);
   if (iVar2 != 0) {
-    FUN_00405454(iVar2 + 0xc,name);
+    _System_LStrAsg(iVar2 + 0xc,name);
   }
   return;
 }
@@ -4547,7 +4548,7 @@ void __stdcall SetGroupNoRebuildCmdsByHandle(int grhandle,bool val)
 
 
 // --- SetGroupOnStateCollectingPointReachedByHandle  @00664a5c  body=42  c=0/3 ---
-//   callees: FUN_00405454, FUN_007060d8, GetDMScriptRoot
+//   callees: FUN_007060d8, GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure SetGroupOnStateCollectingPointReachedByHandle(grhandle: Integer; const
@@ -4562,7 +4563,7 @@ void __stdcall SetGroupOnStateCollectingPointReachedByHandle(int grhandle,char *
   uVar1 = GetDMScriptRoot();
   iVar2 = FUN_007060d8(uVar1,grhandle);
   if (iVar2 != 0) {
-    FUN_00405454(iVar2 + 0x158,state);
+    _System_LStrAsg(iVar2 + 0x158,state);
   }
   return;
 }
@@ -4611,7 +4612,7 @@ void __stdcall SetGroupSTArrowAngleByHandle(int grhandle,float angle)
 
 
 // --- SetGroupSTOHandleByHandle  @006627ac  body=96  c=0/4 ---
-//   callees: FUN_00706090, FUN_007060d8, FUN_007b1f54, GetDMScriptRoot
+//   callees: FUN_007060d8, FUN_007b1f54, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure SetGroupSTOHandleByHandle(grhandle: Integer; stohandle: Integer) */
@@ -4630,7 +4631,7 @@ void __stdcall SetGroupSTOHandleByHandle(int grhandle,int stohandle)
     iVar3 = FUN_007060d8(uVar1,stohandle);
     if (iVar3 == 0) {
       uVar1 = GetDMScriptRoot();
-      iVar3 = FUN_00706090(uVar1,stohandle);
+      iVar3 = ValidateGameObjectHandle(uVar1,stohandle);
       if (iVar3 == 0) {
         FUN_007b1f54(iVar2,0);
       }
@@ -4771,7 +4772,7 @@ void __stdcall SetGroupStretchFactorByHandle(int grhandle,float stretchfactor)
 
 
 // --- SetGroupStringTagByHandle  @00663790  body=42  c=0/3 ---
-//   callees: FUN_00405454, FUN_007060d8, GetDMScriptRoot
+//   callees: FUN_007060d8, GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure SetGroupStringTagByHandle(grhandle: Integer; const tag: String) */
@@ -4785,7 +4786,7 @@ void __stdcall SetGroupStringTagByHandle(int grhandle,char *tag)
   uVar1 = GetDMScriptRoot();
   iVar2 = FUN_007060d8(uVar1,grhandle);
   if (iVar2 != 0) {
-    FUN_00405454(iVar2 + 0xe0,tag);
+    _System_LStrAsg(iVar2 + 0xe0,tag);
   }
   return;
 }
@@ -4834,7 +4835,7 @@ void __stdcall SetGroupTagControlByHandle(int grhandle,int tagcontrol)
 
 
 // --- SetGroupTestPriorityOptionByHandle  @00662644  body=105  c=0/5 ---
-//   callees: FUN_00405400, FUN_004058b0, FUN_007060d8, FUN_00895358, GetDMScriptRoot
+//   callees: FUN_004058b0, FUN_007060d8, FUN_00895358, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: procedure SetGroupTestPriorityOptionByHandle(grhandle: integer; tpo: String) */
@@ -4867,13 +4868,13 @@ void __stdcall SetGroupTestPriorityOptionByHandle(int grhandle,char *tpo)
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006626b4;
   puStack_10 = (undefined1 *)0x6626ac;
-  FUN_00405400(&tpo,uStack_14,puVar1);
+  _System_LStrClr(&tpo,uStack_14,puVar1);
   return;
 }
 
 
 // --- SetGroupUncollidedStateNameByHandle  @00662d24  body=111  c=0/7 ---
-//   callees: FUN_00405400, FUN_00405498, FUN_007060d8, FUN_007b1d58, FUN_007b1f4c, FUN_007ce4cc, GetDMScriptRoot
+//   callees: FUN_00405498, FUN_007060d8, FUN_007b1d58, FUN_007b1f4c, FUN_007ce4cc, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: procedure SetGroupUncollidedStateNameByHandle(grhandle: Integer; const statename:
@@ -4915,7 +4916,7 @@ void __stdcall SetGroupUncollidedStateNameByHandle(int grhandle,char *statename)
   *in_FS_OFFSET = uStack_1c;
   puStack_14 = &LAB_00662d9a;
   puStack_18 = (undefined1 *)0x662d92;
-  FUN_00405400(&local_8,uStack_1c,puVar1);
+  _System_LStrClr(&local_8,uStack_1c,puVar1);
   return;
 }
 

@@ -76,7 +76,7 @@
 // =============================================================== //
 
 // --- GetCameraAbsoluteBackwardDirection  @005ff500  body=62  c=0/2 ---
-//   callees: FUN_00710280, GetDMScriptRoot
+//   callees: GetCameraManager, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetCameraAbsoluteBackwardDirection(var x: Float; var y: Float; var z:
@@ -88,7 +88,7 @@ void __stdcall GetCameraAbsoluteBackwardDirection(float *x,float *y,float *z)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710280(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
   *x = -*(float *)(iVar1 + 0x1b4);
   *y = -*(float *)(iVar1 + 0x1b8);
   *z = -*(float *)(iVar1 + 0x1bc);
@@ -97,7 +97,7 @@ void __stdcall GetCameraAbsoluteBackwardDirection(float *x,float *y,float *z)
 
 
 // --- GetCameraAbsoluteForwardDirection  @005ff4c8  body=53  c=0/2 ---
-//   callees: FUN_00710280, GetDMScriptRoot
+//   callees: GetCameraManager, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetCameraAbsoluteForwardDirection(var x: Float; var y: Float; var z: Float)
@@ -109,7 +109,7 @@ void __stdcall GetCameraAbsoluteForwardDirection(float *x,float *y,float *z)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710280(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
   *x = *(float *)(iVar1 + 0x1b4);
   *y = *(float *)(iVar1 + 0x1b8);
   *z = *(float *)(iVar1 + 0x1bc);
@@ -140,7 +140,7 @@ float __stdcall GetCameraAbsoluteHeightByXZ(float x,float z)
 
 
 // --- GetCameraAbsoluteLeftDirection  @005ff450  body=53  c=0/2 ---
-//   callees: FUN_00710280, GetDMScriptRoot
+//   callees: GetCameraManager, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetCameraAbsoluteLeftDirection(var x: Float; var y: Float; var z: Float) */
@@ -151,7 +151,7 @@ void __stdcall GetCameraAbsoluteLeftDirection(float *x,float *y,float *z)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710280(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
   *x = *(float *)(iVar1 + 0x1a8);
   *y = *(float *)(iVar1 + 0x1ac);
   *z = *(float *)(iVar1 + 0x1b0);
@@ -160,7 +160,7 @@ void __stdcall GetCameraAbsoluteLeftDirection(float *x,float *y,float *z)
 
 
 // --- GetCameraAbsolutePosition  @005ff540  body=83  c=0/3 ---
-//   callees: FUN_004ca428, FUN_00710280, GetDMScriptRoot
+//   callees: FUN_004ca428, GetCameraManager, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetCameraAbsolutePosition(var x: Float; var y: Float; var z: Float) */
@@ -175,7 +175,7 @@ void __stdcall GetCameraAbsolutePosition(float *x,float *y,float *z)
   float local_c;
   
   iVar1 = GetDMScriptRoot();
-  uVar2 = FUN_00710280(*(undefined4 *)(iVar1 + 0x4c));
+  uVar2 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
   FUN_004ca428(uVar2,&local_14);
   *x = local_14;
   FUN_004ca428(uVar2,&local_14);
@@ -187,7 +187,7 @@ void __stdcall GetCameraAbsolutePosition(float *x,float *y,float *z)
 
 
 // --- GetCameraAbsoluteRightDirection  @005ff488  body=62  c=0/2 ---
-//   callees: FUN_00710280, GetDMScriptRoot
+//   callees: GetCameraManager, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetCameraAbsoluteRightDirection(var x: Float; var y: Float; var z: Float)
@@ -199,7 +199,7 @@ void __stdcall GetCameraAbsoluteRightDirection(float *x,float *y,float *z)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710280(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
   *x = -*(float *)(iVar1 + 0x1a8);
   *y = -*(float *)(iVar1 + 0x1ac);
   *z = -*(float *)(iVar1 + 0x1b0);
@@ -208,7 +208,7 @@ void __stdcall GetCameraAbsoluteRightDirection(float *x,float *y,float *z)
 
 
 // --- GetCameraAutoRayCast  @005ffe1c  body=34  c=0/2 ---
-//   callees: FUN_00710280, GetDMScriptRoot
+//   callees: GetCameraManager, GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraAutoRayCast(): Boolean */
@@ -221,7 +221,7 @@ bool __stdcall GetCameraAutoRayCast(void)
   iVar1 = GetDMScriptRoot();
   if (*(int *)(iVar1 + 0x4c) != 0) {
     iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_00710280(*(undefined4 *)(iVar1 + 0x4c));
+    iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
     return (bool)*(undefined1 *)(iVar1 + 0x1e0);
   }
   return false;
@@ -229,7 +229,7 @@ bool __stdcall GetCameraAutoRayCast(void)
 
 
 // --- GetCameraBounded  @00600774  body=20  c=0/2 ---
-//   callees: FUN_00710280, GetDMScriptRoot
+//   callees: GetCameraManager, GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraBounded(): Boolean */
@@ -240,7 +240,7 @@ bool __stdcall GetCameraBounded(void)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710280(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
   return (bool)*(undefined1 *)(iVar1 + 0x31c);
 }
 
@@ -299,7 +299,7 @@ bool __stdcall GetCameraControlMouseWheelRotate(void)
 
 
 // --- GetCameraCurrentTrackIndex  @005ff16c  body=31  c=0/2 ---
-//   callees: FUN_00705df4, GetDMScriptRoot
+//   callees: GetCameraTrackManager, GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraCurrentTrackIndex(): Integer */
@@ -310,10 +310,10 @@ int __stdcall GetCameraCurrentTrackIndex(void)
   int iVar1;
   
   GetDMScriptRoot();
-  iVar1 = FUN_00705df4();
+  iVar1 = GetCameraTrackManager();
   if (iVar1 != 0) {
     GetDMScriptRoot();
-    iVar1 = FUN_00705df4();
+    iVar1 = GetCameraTrackManager();
     return *(int *)(iVar1 + 0x34);
   }
   return 0;
@@ -321,7 +321,7 @@ int __stdcall GetCameraCurrentTrackIndex(void)
 
 
 // --- GetCameraDepthOfView  @006009e8  body=28  c=0/2 ---
-//   callees: FUN_00710280, GetDMScriptRoot
+//   callees: GetCameraManager, GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraDepthOfView() : Float */
@@ -332,13 +332,13 @@ float __stdcall GetCameraDepthOfView(void)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710280(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
   return *(float *)(iVar1 + 0xa4);
 }
 
 
 // --- GetCameraDistToGroups  @00600738  body=28  c=0/2 ---
-//   callees: FUN_00710270, GetDMScriptRoot
+//   callees: GetCameraInfoManager, GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraDistToGroups(): Float */
@@ -349,13 +349,13 @@ float __stdcall GetCameraDistToGroups(void)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710270(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetCameraInfoManager(*(undefined4 *)(iVar1 + 0x4c));
   return *(float *)(iVar1 + 0x118);
 }
 
 
 // --- GetCameraDistanceToTargetObject  @00600854  body=48  c=0/4 ---
-//   callees: FUN_004a31fc, FUN_00710280, FUN_00890d28, GetDMScriptRoot
+//   callees: FUN_004a31fc, FUN_00890d28, GetCameraManager, GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraDistanceToTargetObject() : Float */
@@ -368,7 +368,7 @@ float __stdcall GetCameraDistanceToTargetObject(void)
   undefined1 local_c [12];
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710280(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
   FUN_00890d28(*(undefined4 *)(iVar1 + 0x44),local_c);
   fVar2 = (float)FUN_004a31fc(local_c);
   return fVar2;
@@ -376,7 +376,7 @@ float __stdcall GetCameraDistanceToTargetObject(void)
 
 
 // --- GetCameraDynamicDOF  @00600a20  body=20  c=0/2 ---
-//   callees: FUN_00710280, GetDMScriptRoot
+//   callees: GetCameraManager, GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraDynamicDOF() : Boolean */
@@ -387,13 +387,13 @@ bool __stdcall GetCameraDynamicDOF(void)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710280(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
   return (bool)*(undefined1 *)(iVar1 + 0x364);
 }
 
 
 // --- GetCameraDynamicFocalLength  @00600884  body=20  c=0/2 ---
-//   callees: FUN_00710280, GetDMScriptRoot
+//   callees: GetCameraManager, GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraDynamicFocalLength() : Boolean */
@@ -404,13 +404,13 @@ bool __stdcall GetCameraDynamicFocalLength(void)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710280(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
   return (bool)*(undefined1 *)(iVar1 + 0x34c);
 }
 
 
 // --- GetCameraExist  @006007fc  body=65  c=0/4 ---
-//   callees: FUN_0040569c, FUN_00710270, FUN_007aa044, GetDMScriptRoot
+//   callees: FUN_0040569c, FUN_007aa044, GetCameraInfoManager, GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraExist(const cameraname: String) : boolean */
@@ -423,7 +423,7 @@ bool __stdcall GetCameraExist(char *cameraname)
   undefined1 local_104 [256];
   
   iVar1 = GetDMScriptRoot();
-  uVar2 = FUN_00710270(*(undefined4 *)(iVar1 + 0x4c));
+  uVar2 = GetCameraInfoManager(*(undefined4 *)(iVar1 + 0x4c));
   FUN_0040569c(local_104,cameraname,0xff);
   iVar1 = FUN_007aa044(uVar2,local_104);
   return -1 < iVar1;
@@ -472,7 +472,7 @@ float __stdcall GetCameraFocalLengthByFieldOfView(float fieldofview,float viewpo
 
 
 // --- GetCameraFocalLengthInfo  @00600ddc  body=79  c=0/2 ---
-//   callees: FUN_00710280, GetDMScriptRoot
+//   callees: GetCameraManager, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetCameraFocalLengthInfo(var minfocallength : Float; var maxfocallength :
@@ -485,20 +485,20 @@ GetCameraFocalLengthInfo(float *minfocallength,float *maxfocallength,float *foca
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710280(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
   *minfocallength = *(float *)(iVar1 + 0x350);
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710280(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
   *maxfocallength = *(float *)(iVar1 + 0x354);
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710280(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
   *focallengthpower = *(float *)(iVar1 + 0x360);
   return;
 }
 
 
 // --- GetCameraFreeRotationInfo  @00600d20  body=109  c=0/2 ---
-//   callees: FUN_00710280, GetDMScriptRoot
+//   callees: GetCameraManager, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetCameraFreeRotationInfo(var minheightminangle:Float;var
@@ -529,7 +529,7 @@ GetCameraFreeRotationInfo
   
   bVar5 = 0;
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710280(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
   pfVar3 = (float *)(iVar1 + 0x24c);
   pfVar4 = &local_24;
   for (iVar2 = 8; iVar2 != 0; iVar2 = iVar2 + -1) {
@@ -550,7 +550,7 @@ GetCameraFreeRotationInfo
 
 
 // --- GetCameraFreeRotationMode  @00600840  body=20  c=0/2 ---
-//   callees: FUN_00710280, GetDMScriptRoot
+//   callees: GetCameraManager, GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraFreeRotationMode() : Boolean */
@@ -561,7 +561,7 @@ bool __stdcall GetCameraFreeRotationMode(void)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710280(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
   return (bool)*(undefined1 *)(iVar1 + 799);
 }
 
@@ -625,7 +625,7 @@ GetCameraFrustumQuadrangle
 
 
 // --- GetCameraHandle  @00600fcc  body=14  c=0/2 ---
-//   callees: FUN_00710280, GetDMScriptRoot
+//   callees: GetCameraManager, GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraHandle : Integer */
@@ -636,13 +636,13 @@ int __stdcall GetCameraHandle(void)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710280(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
   return iVar1;
 }
 
 
 // --- GetCameraHeightTarget  @006007a4  body=28  c=0/2 ---
-//   callees: FUN_00710280, GetDMScriptRoot
+//   callees: GetCameraManager, GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraHeightTarget : Float */
@@ -653,13 +653,13 @@ float __stdcall GetCameraHeightTarget(void)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710280(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
   return *(float *)(iVar1 + 0x298);
 }
 
 
 // --- GetCameraMarkObjectHandle  @005ffdd0  body=33  c=0/3 ---
-//   callees: FUN_00710280, FUN_007a8e94, GetDMScriptRoot
+//   callees: FUN_007a8e94, GetCameraManager, GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraMarkObjectHandle(): integer */
@@ -672,7 +672,7 @@ int __stdcall GetCameraMarkObjectHandle(void)
   iVar1 = GetDMScriptRoot();
   if (*(int *)(iVar1 + 0x4c) != 0) {
     iVar1 = GetDMScriptRoot();
-    FUN_00710280(*(undefined4 *)(iVar1 + 0x4c));
+    GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
     iVar1 = FUN_007a8e94();
     return iVar1;
   }
@@ -713,7 +713,7 @@ float __stdcall GetCameraMouseRotateFactor(void)
 
 
 // --- GetCameraMoveSpeedToMark  @005ffc10  body=46  c=0/2 ---
-//   callees: FUN_00710280, GetDMScriptRoot
+//   callees: GetCameraManager, GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraMoveSpeedToMark(): Float */
@@ -730,7 +730,7 @@ float __stdcall GetCameraMoveSpeedToMark(void)
   }
   else {
     iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_00710280(*(undefined4 *)(iVar1 + 0x4c));
+    iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
     fVar2 = *(float *)(iVar1 + 0x1c0);
   }
   return fVar2;
@@ -738,7 +738,7 @@ float __stdcall GetCameraMoveSpeedToMark(void)
 
 
 // --- GetCameraMoveToMarkObject  @005ffd2c  body=34  c=0/2 ---
-//   callees: FUN_00710280, GetDMScriptRoot
+//   callees: GetCameraManager, GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraMoveToMarkObject(): Boolean */
@@ -751,7 +751,7 @@ bool __stdcall GetCameraMoveToMarkObject(void)
   iVar1 = GetDMScriptRoot();
   if (*(int *)(iVar1 + 0x4c) != 0) {
     iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_00710280(*(undefined4 *)(iVar1 + 0x4c));
+    iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
     return (bool)*(undefined1 *)(iVar1 + 0x1c9);
   }
   return false;
@@ -759,7 +759,7 @@ bool __stdcall GetCameraMoveToMarkObject(void)
 
 
 // --- GetCameraPosition  @005ff594  body=49  c=0/2 ---
-//   callees: FUN_00710280, GetDMScriptRoot
+//   callees: GetCameraManager, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetCameraPosition(var x: Float; var y: Float; var z: Float) */
@@ -770,7 +770,7 @@ void __stdcall GetCameraPosition(float *x,float *y,float *z)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710280(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
   iVar1 = *(int *)(iVar1 + 0x44);
   *x = *(float *)(iVar1 + 0x1c);
   *y = *(float *)(iVar1 + 0x20);
@@ -780,7 +780,7 @@ void __stdcall GetCameraPosition(float *x,float *y,float *z)
 
 
 // --- GetCameraProgressEnable  @005fefa8  body=20  c=0/2 ---
-//   callees: FUN_00710280, GetDMScriptRoot
+//   callees: GetCameraManager, GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraProgressEnable(): Boolean */
@@ -791,13 +791,13 @@ bool __stdcall GetCameraProgressEnable(void)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710280(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
   return (bool)*(undefined1 *)(iVar1 + 0x31e);
 }
 
 
 // --- GetCameraPropertieFileName  @006007dc  body=32  c=0/2 ---
-//   callees: FUN_00405454, GetDMScriptRoot
+//   callees: GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: function GetCameraPropertieFileName: String */
@@ -810,14 +810,14 @@ char * __stdcall GetCameraPropertieFileName(void)
   undefined4 in_stack_00000004;
   
   iVar1 = GetDMScriptRoot();
-  pcVar2 = (char *)FUN_00405454(in_stack_00000004,
-                                *(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x50) + 300));
+  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,
+                                   *(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x50) + 300));
   return pcVar2;
 }
 
 
 // --- GetCameraRelativeMarkQuarter  @005ffcc8  body=58  c=0/4 ---
-//   callees: FUN_00405400, FUN_00710280, FUN_00847184, GetDMScriptRoot
+//   callees: FUN_00847184, GetCameraManager, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: function GetCameraRelativeMarkQuarter(): String */
@@ -831,11 +831,11 @@ char * __stdcall GetCameraRelativeMarkQuarter(void)
   
   iVar1 = GetDMScriptRoot();
   if (*(int *)(iVar1 + 0x4c) == 0) {
-    pcVar2 = (char *)FUN_00405400(in_stack_00000004);
+    pcVar2 = (char *)_System_LStrClr(in_stack_00000004);
   }
   else {
     iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_00710280(*(undefined4 *)(iVar1 + 0x4c));
+    iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
     pcVar2 = (char *)FUN_00847184(*(undefined1 *)(iVar1 + 0x1c8),in_stack_00000004);
   }
   return pcVar2;
@@ -843,7 +843,7 @@ char * __stdcall GetCameraRelativeMarkQuarter(void)
 
 
 // --- GetCameraRestrictInfo  @00600c2c  body=117  c=0/2 ---
-//   callees: FUN_00710280, GetDMScriptRoot
+//   callees: GetCameraManager, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetCameraRestrictInfo(var leftx : Float; var rightx : Float; var forwardy :
@@ -873,7 +873,7 @@ GetCameraRestrictInfo
   
   bVar5 = 0;
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710280(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
   pfVar3 = (float *)(iVar1 + 0x1f0);
   pfVar4 = &local_28;
   for (iVar2 = 9; iVar2 != 0; iVar2 = iVar2 + -1) {
@@ -895,7 +895,7 @@ GetCameraRestrictInfo
 
 
 // --- GetCameraSceneScale  @00600e60  body=55  c=0/2 ---
-//   callees: FUN_00710280, GetDMScriptRoot
+//   callees: GetCameraManager, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetCameraSceneScale(var scenescalex : Float; var scenescaley : Float) */
@@ -906,17 +906,17 @@ void __stdcall GetCameraSceneScale(float *scenescalex,float *scenescaley)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710280(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
   *scenescalex = *(float *)(iVar1 + 0xcc);
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710280(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
   *scenescaley = *(float *)(iVar1 + 0xd0);
   return;
 }
 
 
 // --- GetCameraTargetHandle  @00600fdc  body=20  c=0/2 ---
-//   callees: FUN_00710280, GetDMScriptRoot
+//   callees: GetCameraManager, GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraTargetHandle : Integer */
@@ -927,13 +927,13 @@ int __stdcall GetCameraTargetHandle(void)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710280(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
   return *(int *)(iVar1 + 0xb4);
 }
 
 
 // --- GetCameraTargetPosition  @005ff5c8  body=55  c=0/2 ---
-//   callees: FUN_00710280, GetDMScriptRoot
+//   callees: GetCameraManager, GetDMScriptRoot
 
 
 /* DWS-native: procedure GetCameraTargetPosition(var x: Float; var y: Float; var z: Float) */
@@ -944,7 +944,7 @@ void __stdcall GetCameraTargetPosition(float *x,float *y,float *z)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710280(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
   iVar1 = *(int *)(*(int *)(iVar1 + 0xb4) + 0x44);
   *x = *(float *)(iVar1 + 0x1c);
   *y = *(float *)(iVar1 + 0x20);
@@ -954,7 +954,7 @@ void __stdcall GetCameraTargetPosition(float *x,float *y,float *z)
 
 
 // --- GetCameraTurnSpeedToMark  @005ffc68  body=46  c=0/2 ---
-//   callees: FUN_00710280, GetDMScriptRoot
+//   callees: GetCameraManager, GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraTurnSpeedToMark(): Float */
@@ -971,7 +971,7 @@ float __stdcall GetCameraTurnSpeedToMark(void)
   }
   else {
     iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_00710280(*(undefined4 *)(iVar1 + 0x4c));
+    iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
     fVar2 = *(float *)(iVar1 + 0x1c4);
   }
   return fVar2;
@@ -979,7 +979,7 @@ float __stdcall GetCameraTurnSpeedToMark(void)
 
 
 // --- GetCameraTurnToMarkObject  @005ffd78  body=34  c=0/2 ---
-//   callees: FUN_00710280, GetDMScriptRoot
+//   callees: GetCameraManager, GetDMScriptRoot
 
 
 /* DWS-native: function GetCameraTurnToMarkObject(): Boolean */
@@ -992,7 +992,7 @@ bool __stdcall GetCameraTurnToMarkObject(void)
   iVar1 = GetDMScriptRoot();
   if (*(int *)(iVar1 + 0x4c) != 0) {
     iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_00710280(*(undefined4 *)(iVar1 + 0x4c));
+    iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
     return (bool)*(undefined1 *)(iVar1 + 0x1ca);
   }
   return false;
@@ -1000,7 +1000,7 @@ bool __stdcall GetCameraTurnToMarkObject(void)
 
 
 // --- IsCameraMoveToPosition  @006006b4  body=20  c=0/2 ---
-//   callees: FUN_00710280, GetDMScriptRoot
+//   callees: GetCameraManager, GetDMScriptRoot
 
 
 /* DWS-native: function IsCameraMoveToPosition(): Boolean */
@@ -1011,13 +1011,13 @@ bool __stdcall IsCameraMoveToPosition(void)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710280(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
   return (bool)*(undefined1 *)(iVar1 + 0x164);
 }
 
 
 // --- SetCameraAutoRayCast  @005ffdf4  body=40  c=0/2 ---
-//   callees: FUN_00710280, GetDMScriptRoot
+//   callees: GetCameraManager, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraAutoRayCast(autoraycast: Boolean) */
@@ -1030,7 +1030,7 @@ void __stdcall SetCameraAutoRayCast(bool autoraycast)
   iVar1 = GetDMScriptRoot();
   if (*(int *)(iVar1 + 0x4c) != 0) {
     iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_00710280(*(undefined4 *)(iVar1 + 0x4c));
+    iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
     *(bool *)(iVar1 + 0x1e0) = autoraycast;
   }
   return;
@@ -1038,7 +1038,7 @@ void __stdcall SetCameraAutoRayCast(bool autoraycast)
 
 
 // --- SetCameraBounded  @00600788  body=28  c=0/3 ---
-//   callees: FUN_00710280, FUN_007a93ec, GetDMScriptRoot
+//   callees: FUN_007a93ec, GetCameraManager, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraBounded(bounded: Boolean) */
@@ -1050,7 +1050,7 @@ void __stdcall SetCameraBounded(bool bounded)
   undefined4 uVar2;
   
   iVar1 = GetDMScriptRoot();
-  uVar2 = FUN_00710280(*(undefined4 *)(iVar1 + 0x4c));
+  uVar2 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
   FUN_007a93ec(uVar2,bounded);
   return;
 }
@@ -1110,7 +1110,7 @@ void __stdcall SetCameraControlMouseWheelRotate(bool val)
 
 
 // --- SetCameraCurrentTrackIndex  @005ff2d4  body=43  c=0/3 ---
-//   callees: FUN_00599890, FUN_00705df4, GetDMScriptRoot
+//   callees: FUN_00599890, GetCameraTrackManager, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraCurrentTrackIndex(currenttrackindex: Integer) */
@@ -1122,10 +1122,10 @@ void __stdcall SetCameraCurrentTrackIndex(int currenttrackindex)
   undefined4 uVar2;
   
   GetDMScriptRoot();
-  iVar1 = FUN_00705df4();
+  iVar1 = GetCameraTrackManager();
   if (iVar1 != 0) {
     GetDMScriptRoot();
-    uVar2 = FUN_00705df4();
+    uVar2 = GetCameraTrackManager();
     FUN_00599890(uVar2,currenttrackindex);
   }
   return;
@@ -1133,7 +1133,7 @@ void __stdcall SetCameraCurrentTrackIndex(int currenttrackindex)
 
 
 // --- SetCameraDepthOfView  @00600a04  body=28  c=0/3 ---
-//   callees: FUN_004ce890, FUN_00710280, GetDMScriptRoot
+//   callees: FUN_004ce890, GetCameraManager, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraDepthOfView(const d : Float) */
@@ -1146,14 +1146,14 @@ void __stdcall SetCameraDepthOfView(float d)
   undefined4 extraout_EDX;
   
   iVar1 = GetDMScriptRoot();
-  FUN_00710280(*(undefined4 *)(iVar1 + 0x4c),extraout_EDX,extraout_ECX,d);
+  GetCameraManager(*(undefined4 *)(iVar1 + 0x4c),extraout_EDX,extraout_ECX,d);
   FUN_004ce890();
   return;
 }
 
 
 // --- SetCameraDistToGroups  @00600754  body=29  c=0/2 ---
-//   callees: FUN_00710270, GetDMScriptRoot
+//   callees: GetCameraInfoManager, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraDistToGroups(disttogroups: Float) */
@@ -1164,14 +1164,14 @@ void __stdcall SetCameraDistToGroups(float disttogroups)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710270(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetCameraInfoManager(*(undefined4 *)(iVar1 + 0x4c));
   *(float *)(iVar1 + 0x118) = disttogroups;
   return;
 }
 
 
 // --- SetCameraDynamicDOF  @00600a34  body=29  c=0/2 ---
-//   callees: FUN_00710280, GetDMScriptRoot
+//   callees: GetCameraManager, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraDynamicDOF(const dynamicdof : Boolean) */
@@ -1182,14 +1182,14 @@ void __stdcall SetCameraDynamicDOF(bool dynamicdof)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710280(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
   *(bool *)(iVar1 + 0x364) = dynamicdof;
   return;
 }
 
 
 // --- SetCameraDynamicFocalLength  @00600898  body=29  c=0/2 ---
-//   callees: FUN_00710280, GetDMScriptRoot
+//   callees: GetCameraManager, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraDynamicFocalLength(adynamicfocallength : Boolean) */
@@ -1200,7 +1200,7 @@ void __stdcall SetCameraDynamicFocalLength(bool adynamicfocallength)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710280(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
   *(bool *)(iVar1 + 0x34c) = adynamicfocallength;
   return;
 }
@@ -1226,7 +1226,7 @@ void __stdcall SetCameraEventDistance(float dist)
 
 
 // --- SetCameraEventWheelDelta  @00601060  body=139  c=0/3 ---
-//   callees: FUN_00710280, FUN_007414f0, GetDMScriptRoot
+//   callees: FUN_007414f0, GetCameraManager, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraEventWheelDelta(const wheeldelta : Integer) */
@@ -1244,7 +1244,7 @@ void __stdcall SetCameraEventWheelDelta(int wheeldelta)
   
   if (wheeldelta < 1) {
     iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_00710280(*(undefined4 *)(iVar1 + 0x4c));
+    iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
     pfVar2 = (float *)(iVar1 + 0x294);
     iVar1 = GetDMScriptRoot();
     fVar3 = *(float *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x68) + 0x10c) + *pfVar2;
@@ -1254,7 +1254,7 @@ void __stdcall SetCameraEventWheelDelta(int wheeldelta)
   }
   else {
     iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_00710280(*(undefined4 *)(iVar1 + 0x4c));
+    iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
     pfVar2 = (float *)(iVar1 + 0x294);
     iVar1 = GetDMScriptRoot();
     fVar3 = *pfVar2 - *(float *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x68) + 0x10c);
@@ -1266,7 +1266,7 @@ void __stdcall SetCameraEventWheelDelta(int wheeldelta)
 
 
 // --- SetCameraFocalLengthInfo  @00600d90  body=73  c=0/2 ---
-//   callees: FUN_00710280, GetDMScriptRoot
+//   callees: GetCameraManager, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraFocalLengthInfo(const minfocallength, maxfocallength,
@@ -1279,20 +1279,20 @@ SetCameraFocalLengthInfo(float minfocallength,float maxfocallength,float focalle
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710280(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
   *(float *)(iVar1 + 0x350) = minfocallength;
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710280(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
   *(float *)(iVar1 + 0x354) = maxfocallength;
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710280(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
   *(float *)(iVar1 + 0x360) = focallengthpower;
   return;
 }
 
 
 // --- SetCameraFreeRotationInfo  @00600ca4  body=122  c=0/2 ---
-//   callees: FUN_00710280, GetDMScriptRoot
+//   callees: GetCameraManager, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraFreeRotationInfo(const minheightminangle, minheightmaxangle,
@@ -1322,7 +1322,7 @@ SetCameraFreeRotationInfo
   
   bVar5 = 0;
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710280(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
   pfVar3 = (float *)(iVar1 + 0x24c);
   pfVar4 = &local_24;
   for (iVar2 = 8; iVar2 != 0; iVar2 = iVar2 + -1) {
@@ -1339,7 +1339,7 @@ SetCameraFreeRotationInfo
   local_c = maxdisttotargetobject;
   local_8 = maxheightlerpfactor;
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710280(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
   pfVar3 = &local_24;
   pfVar4 = (float *)(iVar1 + 0x24c);
   for (iVar2 = 8; iVar2 != 0; iVar2 = iVar2 + -1) {
@@ -1352,7 +1352,7 @@ SetCameraFreeRotationInfo
 
 
 // --- SetCameraMarkObjectByHandle  @005ffd9c  body=51  c=0/4 ---
-//   callees: FUN_00706090, FUN_00710280, FUN_007a8de8, GetDMScriptRoot
+//   callees: FUN_007a8de8, GetCameraManager, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure SetCameraMarkObjectByHandle(gohandle: integer) */
@@ -1367,9 +1367,9 @@ void __stdcall SetCameraMarkObjectByHandle(int gohandle)
   iVar1 = GetDMScriptRoot();
   if (*(int *)(iVar1 + 0x4c) != 0) {
     uVar2 = GetDMScriptRoot();
-    uVar2 = FUN_00706090(uVar2,gohandle);
+    uVar2 = ValidateGameObjectHandle(uVar2,gohandle);
     iVar1 = GetDMScriptRoot();
-    uVar3 = FUN_00710280(*(undefined4 *)(iVar1 + 0x4c));
+    uVar3 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
     FUN_007a8de8(uVar3,uVar2);
   }
   return;
@@ -1415,7 +1415,7 @@ void __stdcall SetCameraMouseRotateFactor(float val)
 
 
 // --- SetCameraMoveSpeedToMark  @005ffbe8  body=40  c=0/2 ---
-//   callees: FUN_00710280, GetDMScriptRoot
+//   callees: GetCameraManager, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraMoveSpeedToMark(movespeedtomark: Float) */
@@ -1428,7 +1428,7 @@ void __stdcall SetCameraMoveSpeedToMark(float movespeedtomark)
   iVar1 = GetDMScriptRoot();
   if (*(int *)(iVar1 + 0x4c) != 0) {
     iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_00710280(*(undefined4 *)(iVar1 + 0x4c));
+    iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
     *(float *)(iVar1 + 0x1c0) = movespeedtomark;
   }
   return;
@@ -1436,7 +1436,7 @@ void __stdcall SetCameraMoveSpeedToMark(float movespeedtomark)
 
 
 // --- SetCameraMoveToMarkObject  @005ffd04  body=39  c=0/3 ---
-//   callees: FUN_00710280, FUN_007a8c14, GetDMScriptRoot
+//   callees: FUN_007a8c14, GetCameraManager, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraMoveToMarkObject(movetomarkobject: Boolean) */
@@ -1450,7 +1450,7 @@ void __stdcall SetCameraMoveToMarkObject(bool movetomarkobject)
   iVar1 = GetDMScriptRoot();
   if (*(int *)(iVar1 + 0x4c) != 0) {
     iVar1 = GetDMScriptRoot();
-    uVar2 = FUN_00710280(*(undefined4 *)(iVar1 + 0x4c));
+    uVar2 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
     FUN_007a8c14(uVar2,movetomarkobject);
   }
   return;
@@ -1458,7 +1458,7 @@ void __stdcall SetCameraMoveToMarkObject(bool movetomarkobject)
 
 
 // --- SetCameraProgressEnable  @005fef88  body=29  c=0/2 ---
-//   callees: FUN_00710280, GetDMScriptRoot
+//   callees: GetCameraManager, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraProgressEnable(bval: Boolean) */
@@ -1469,7 +1469,7 @@ void __stdcall SetCameraProgressEnable(bool bval)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710280(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
   *(bool *)(iVar1 + 0x31e) = bval;
   return;
 }
@@ -1493,7 +1493,7 @@ void __stdcall SetCameraPropertiesFromFile(char *sfilename)
 
 
 // --- SetCameraRelativeMarkQuarter  @005ffc98  body=46  c=0/4 ---
-//   callees: FUN_00710280, FUN_007a8c0c, FUN_008471a4, GetDMScriptRoot
+//   callees: FUN_007a8c0c, FUN_008471a4, GetCameraManager, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraRelativeMarkQuarter(const relativemarkquarter: String) */
@@ -1509,7 +1509,7 @@ void __stdcall SetCameraRelativeMarkQuarter(char *relativemarkquarter)
   if (*(int *)(iVar1 + 0x4c) != 0) {
     uVar2 = FUN_008471a4(relativemarkquarter);
     iVar1 = GetDMScriptRoot();
-    uVar3 = FUN_00710280(*(undefined4 *)(iVar1 + 0x4c));
+    uVar3 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
     FUN_007a8c0c(uVar3,uVar2);
   }
   return;
@@ -1517,7 +1517,7 @@ void __stdcall SetCameraRelativeMarkQuarter(char *relativemarkquarter)
 
 
 // --- SetCameraRestrictInfo  @00600bb4  body=120  c=0/3 ---
-//   callees: FUN_00710280, FUN_007ab648, GetDMScriptRoot
+//   callees: FUN_007ab648, GetCameraManager, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraRestrictInfo(const leftx, rightx, forwardy, backwardy,
@@ -1547,7 +1547,7 @@ SetCameraRestrictInfo
   
   bVar6 = 0;
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710280(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
   pfVar4 = (float *)(iVar1 + 0x1f0);
   pfVar5 = &local_28;
   for (iVar3 = 9; iVar3 != 0; iVar3 = iVar3 + -1) {
@@ -1565,14 +1565,14 @@ SetCameraRestrictInfo
   local_c = spherelength;
   local_8 = spherelengthmin;
   iVar1 = GetDMScriptRoot();
-  uVar2 = FUN_00710280(*(undefined4 *)(iVar1 + 0x4c));
+  uVar2 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
   FUN_007ab648(uVar2,&local_28);
   return;
 }
 
 
 // --- SetCameraSceneScale  @00600e2c  body=49  c=0/4 ---
-//   callees: FUN_004ce9f4, FUN_004cea30, FUN_00710280, GetDMScriptRoot
+//   callees: FUN_004ce9f4, FUN_004cea30, GetCameraManager, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraSceneScale(const scenescalex, scenescaley : Float) */
@@ -1587,17 +1587,17 @@ void __stdcall SetCameraSceneScale(float scenescalex,float scenescaley)
   undefined4 extraout_EDX_00;
   
   iVar1 = GetDMScriptRoot();
-  FUN_00710280(*(undefined4 *)(iVar1 + 0x4c),extraout_EDX,extraout_ECX,scenescalex);
+  GetCameraManager(*(undefined4 *)(iVar1 + 0x4c),extraout_EDX,extraout_ECX,scenescalex);
   FUN_004ce9f4();
   iVar1 = GetDMScriptRoot();
-  FUN_00710280(*(undefined4 *)(iVar1 + 0x4c),extraout_EDX_00,extraout_ECX_00,scenescaley);
+  GetCameraManager(*(undefined4 *)(iVar1 + 0x4c),extraout_EDX_00,extraout_ECX_00,scenescaley);
   FUN_004cea30();
   return;
 }
 
 
 // --- SetCameraTurnSpeedToMark  @005ffc40  body=40  c=0/2 ---
-//   callees: FUN_00710280, GetDMScriptRoot
+//   callees: GetCameraManager, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraTurnSpeedToMark(turnspeedtomark: Float) */
@@ -1610,7 +1610,7 @@ void __stdcall SetCameraTurnSpeedToMark(float turnspeedtomark)
   iVar1 = GetDMScriptRoot();
   if (*(int *)(iVar1 + 0x4c) != 0) {
     iVar1 = GetDMScriptRoot();
-    iVar1 = FUN_00710280(*(undefined4 *)(iVar1 + 0x4c));
+    iVar1 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
     *(float *)(iVar1 + 0x1c4) = turnspeedtomark;
   }
   return;
@@ -1618,7 +1618,7 @@ void __stdcall SetCameraTurnSpeedToMark(float turnspeedtomark)
 
 
 // --- SetCameraTurnToMarkObject  @005ffd50  body=39  c=0/3 ---
-//   callees: FUN_00710280, FUN_007a8d6c, GetDMScriptRoot
+//   callees: FUN_007a8d6c, GetCameraManager, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetCameraTurnToMarkObject(turntomarkobject: Boolean) */
@@ -1632,7 +1632,7 @@ void __stdcall SetCameraTurnToMarkObject(bool turntomarkobject)
   iVar1 = GetDMScriptRoot();
   if (*(int *)(iVar1 + 0x4c) != 0) {
     iVar1 = GetDMScriptRoot();
-    uVar2 = FUN_00710280(*(undefined4 *)(iVar1 + 0x4c));
+    uVar2 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
     FUN_007a8d6c(uVar2,turntomarkobject);
   }
   return;

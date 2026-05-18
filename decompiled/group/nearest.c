@@ -168,7 +168,7 @@ int __stdcall GetGroupNearestFriendIndexInQuarterByHandle(int grhandle,float dis
 
 
 // --- GetGroupNearestGameObjectByHandle  @0066120c  body=62  c=0/4 ---
-//   callees: FUN_00706090, FUN_007060d8, FUN_007be14c, GetDMScriptRoot
+//   callees: FUN_007060d8, FUN_007be14c, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: function GetGroupNearestGameObjectByHandle(gohandle: Integer; resgrhandle: Integer):
@@ -182,7 +182,7 @@ int __stdcall GetGroupNearestGameObjectByHandle(int gohandle,int resgrhandle)
   int iVar3;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,gohandle);
+  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
   uVar1 = GetDMScriptRoot();
   iVar3 = FUN_007060d8(uVar1,resgrhandle);
   if ((iVar3 == 0) || (iVar2 == 0)) {

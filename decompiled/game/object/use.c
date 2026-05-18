@@ -20,7 +20,7 @@
 // =============================================================== //
 
 // --- GetGameObjectUseCameraCollisionByHandle  @00652534  body=64  c=0/4 ---
-//   callees: FUN_0040470c, FUN_00706090, FUN_0081ffe0, GetDMScriptRoot
+//   callees: FUN_0081ffe0, GetDMScriptRoot, ValidateGameObjectHandle, _System_IsClass
 
 
 /* DWS-native: function GetGameObjectUseCameraCollisionByHandle(const gohnd: Integer): Boolean */
@@ -34,9 +34,9 @@ bool __stdcall GetGameObjectUseCameraCollisionByHandle(int gohnd)
   int iVar4;
   
   uVar3 = GetDMScriptRoot();
-  iVar4 = FUN_00706090(uVar3,gohnd);
+  iVar4 = ValidateGameObjectHandle(uVar3,gohnd);
   if ((iVar4 != 0) &&
-     (cVar1 = FUN_0040470c(*(undefined4 *)(iVar4 + 0x98),&DAT_0081eca4), cVar1 != '\0')) {
+     (cVar1 = _System_IsClass(*(undefined4 *)(iVar4 + 0x98),&DAT_0081eca4), cVar1 != '\0')) {
     uVar2 = FUN_0081ffe0(*(undefined4 *)(iVar4 + 0x98));
     return (bool)uVar2;
   }
@@ -45,7 +45,7 @@ bool __stdcall GetGameObjectUseCameraCollisionByHandle(int gohnd)
 
 
 // --- GetGameObjectUseCustAABBinSPByHandle  @006524b4  body=64  c=0/4 ---
-//   callees: FUN_0040470c, FUN_00706090, FUN_0081ffc4, GetDMScriptRoot
+//   callees: FUN_0081ffc4, GetDMScriptRoot, ValidateGameObjectHandle, _System_IsClass
 
 
 /* DWS-native: function GetGameObjectUseCustAABBinSPByHandle(const gohnd: Integer): Boolean */
@@ -59,9 +59,9 @@ bool __stdcall GetGameObjectUseCustAABBinSPByHandle(int gohnd)
   int iVar4;
   
   uVar3 = GetDMScriptRoot();
-  iVar4 = FUN_00706090(uVar3,gohnd);
+  iVar4 = ValidateGameObjectHandle(uVar3,gohnd);
   if ((iVar4 != 0) &&
-     (cVar1 = FUN_0040470c(*(undefined4 *)(iVar4 + 0x98),&DAT_0081eca4), cVar1 != '\0')) {
+     (cVar1 = _System_IsClass(*(undefined4 *)(iVar4 + 0x98),&DAT_0081eca4), cVar1 != '\0')) {
     uVar2 = FUN_0081ffc4(*(undefined4 *)(iVar4 + 0x98));
     return (bool)uVar2;
   }
@@ -70,7 +70,7 @@ bool __stdcall GetGameObjectUseCustAABBinSPByHandle(int gohnd)
 
 
 // --- GetGameObjectUseCustTransformedByHandle  @00652634  body=64  c=0/4 ---
-//   callees: FUN_0040470c, FUN_00706090, FUN_00820050, GetDMScriptRoot
+//   callees: FUN_00820050, GetDMScriptRoot, ValidateGameObjectHandle, _System_IsClass
 
 
 /* DWS-native: function GetGameObjectUseCustTransformedByHandle(const gohnd: Integer): Boolean */
@@ -84,9 +84,9 @@ bool __stdcall GetGameObjectUseCustTransformedByHandle(int gohnd)
   int iVar4;
   
   uVar3 = GetDMScriptRoot();
-  iVar4 = FUN_00706090(uVar3,gohnd);
+  iVar4 = ValidateGameObjectHandle(uVar3,gohnd);
   if ((iVar4 != 0) &&
-     (cVar1 = FUN_0040470c(*(undefined4 *)(iVar4 + 0x98),&DAT_0081eca4), cVar1 != '\0')) {
+     (cVar1 = _System_IsClass(*(undefined4 *)(iVar4 + 0x98),&DAT_0081eca4), cVar1 != '\0')) {
     uVar2 = FUN_00820050(*(undefined4 *)(iVar4 + 0x98));
     return (bool)uVar2;
   }
@@ -95,7 +95,7 @@ bool __stdcall GetGameObjectUseCustTransformedByHandle(int gohnd)
 
 
 // --- GetGameObjectUseIdentityMatrix  @00653754  body=33  c=0/3 ---
-//   callees: FUN_004c9de8, FUN_00706090, GetDMScriptRoot
+//   callees: FUN_004c9de8, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: function GetGameObjectUseIdentityMatrix(const gohnd: Integer): Boolean */
@@ -108,7 +108,7 @@ bool __stdcall GetGameObjectUseIdentityMatrix(int gohnd)
   int iVar3;
   
   uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706090(uVar2,gohnd);
+  iVar3 = ValidateGameObjectHandle(uVar2,gohnd);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
@@ -120,7 +120,7 @@ bool __stdcall GetGameObjectUseIdentityMatrix(int gohnd)
 
 
 // --- GetGameObjectUseNoChildrenRecTransformationChanged  @00653798  body=33  c=0/3 ---
-//   callees: FUN_004c9e30, FUN_00706090, GetDMScriptRoot
+//   callees: FUN_004c9e30, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: function GetGameObjectUseNoChildrenRecTransformationChanged(const gohnd: Integer):
@@ -134,7 +134,7 @@ bool __stdcall GetGameObjectUseNoChildrenRecTransformationChanged(int gohnd)
   int iVar3;
   
   uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706090(uVar2,gohnd);
+  iVar3 = ValidateGameObjectHandle(uVar2,gohnd);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
@@ -146,7 +146,7 @@ bool __stdcall GetGameObjectUseNoChildrenRecTransformationChanged(int gohnd)
 
 
 // --- GetGameObjectUseNoSPCullByHandle  @006525b4  body=64  c=0/4 ---
-//   callees: FUN_0040470c, FUN_00706090, FUN_00820028, GetDMScriptRoot
+//   callees: FUN_00820028, GetDMScriptRoot, ValidateGameObjectHandle, _System_IsClass
 
 
 /* DWS-native: function GetGameObjectUseNoSPCullByHandle(const gohnd: Integer): Boolean */
@@ -160,9 +160,9 @@ bool __stdcall GetGameObjectUseNoSPCullByHandle(int gohnd)
   int iVar4;
   
   uVar3 = GetDMScriptRoot();
-  iVar4 = FUN_00706090(uVar3,gohnd);
+  iVar4 = ValidateGameObjectHandle(uVar3,gohnd);
   if ((iVar4 != 0) &&
-     (cVar1 = FUN_0040470c(*(undefined4 *)(iVar4 + 0x98),&DAT_0081eca4), cVar1 != '\0')) {
+     (cVar1 = _System_IsClass(*(undefined4 *)(iVar4 + 0x98),&DAT_0081eca4), cVar1 != '\0')) {
     uVar2 = FUN_00820028(*(undefined4 *)(iVar4 + 0x98));
     return (bool)uVar2;
   }
@@ -171,7 +171,7 @@ bool __stdcall GetGameObjectUseNoSPCullByHandle(int gohnd)
 
 
 // --- SetGameObjectUseCameraCollisionByHandle  @00652574  body=63  c=0/4 ---
-//   callees: FUN_0040470c, FUN_00706090, FUN_0081ffcc, GetDMScriptRoot
+//   callees: FUN_0081ffcc, GetDMScriptRoot, ValidateGameObjectHandle, _System_IsClass
 
 
 /* DWS-native: procedure SetGameObjectUseCameraCollisionByHandle(const gohnd: Integer; val: Boolean)
@@ -185,9 +185,9 @@ void __stdcall SetGameObjectUseCameraCollisionByHandle(int gohnd,bool val)
   int iVar3;
   
   uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706090(uVar2,gohnd);
+  iVar3 = ValidateGameObjectHandle(uVar2,gohnd);
   if (iVar3 != 0) {
-    cVar1 = FUN_0040470c(*(undefined4 *)(iVar3 + 0x98),&DAT_0081eca4);
+    cVar1 = _System_IsClass(*(undefined4 *)(iVar3 + 0x98),&DAT_0081eca4);
     if (cVar1 != '\0') {
       FUN_0081ffcc(*(undefined4 *)(iVar3 + 0x98),val);
     }
@@ -197,7 +197,7 @@ void __stdcall SetGameObjectUseCameraCollisionByHandle(int gohnd,bool val)
 
 
 // --- SetGameObjectUseCustAABBinSPByHandle  @006524f4  body=63  c=0/4 ---
-//   callees: FUN_0040470c, FUN_00706090, FUN_0081ff94, GetDMScriptRoot
+//   callees: FUN_0081ff94, GetDMScriptRoot, ValidateGameObjectHandle, _System_IsClass
 
 
 /* DWS-native: procedure SetGameObjectUseCustAABBinSPByHandle(const gohnd: Integer; val: Boolean) */
@@ -210,9 +210,9 @@ void __stdcall SetGameObjectUseCustAABBinSPByHandle(int gohnd,bool val)
   int iVar3;
   
   uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706090(uVar2,gohnd);
+  iVar3 = ValidateGameObjectHandle(uVar2,gohnd);
   if (iVar3 != 0) {
-    cVar1 = FUN_0040470c(*(undefined4 *)(iVar3 + 0x98),&DAT_0081eca4);
+    cVar1 = _System_IsClass(*(undefined4 *)(iVar3 + 0x98),&DAT_0081eca4);
     if (cVar1 != '\0') {
       FUN_0081ff94(*(undefined4 *)(iVar3 + 0x98),val);
     }
@@ -222,7 +222,7 @@ void __stdcall SetGameObjectUseCustAABBinSPByHandle(int gohnd,bool val)
 
 
 // --- SetGameObjectUseCustTransformedByHandle  @00652674  body=63  c=0/4 ---
-//   callees: FUN_0040470c, FUN_00706090, FUN_00820030, GetDMScriptRoot
+//   callees: FUN_00820030, GetDMScriptRoot, ValidateGameObjectHandle, _System_IsClass
 
 
 /* DWS-native: procedure SetGameObjectUseCustTransformedByHandle(const gohnd: Integer; val: Boolean)
@@ -236,9 +236,9 @@ void __stdcall SetGameObjectUseCustTransformedByHandle(int gohnd,bool val)
   int iVar3;
   
   uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706090(uVar2,gohnd);
+  iVar3 = ValidateGameObjectHandle(uVar2,gohnd);
   if (iVar3 != 0) {
-    cVar1 = FUN_0040470c(*(undefined4 *)(iVar3 + 0x98),&DAT_0081eca4);
+    cVar1 = _System_IsClass(*(undefined4 *)(iVar3 + 0x98),&DAT_0081eca4);
     if (cVar1 != '\0') {
       FUN_00820030(*(undefined4 *)(iVar3 + 0x98),val);
     }
@@ -248,7 +248,7 @@ void __stdcall SetGameObjectUseCustTransformedByHandle(int gohnd,bool val)
 
 
 // --- SetGameObjectUseIdentityMatrix  @00653734  body=32  c=0/3 ---
-//   callees: FUN_004c9df0, FUN_00706090, GetDMScriptRoot
+//   callees: FUN_004c9df0, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure SetGameObjectUseIdentityMatrix(const gohnd: Integer; const val: Boolean) */
@@ -260,7 +260,7 @@ void __stdcall SetGameObjectUseIdentityMatrix(int gohnd,bool val)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,gohnd);
+  iVar2 = ValidateGameObjectHandle(uVar1,gohnd);
   if (iVar2 != 0) {
     FUN_004c9df0(iVar2,val);
   }
@@ -269,7 +269,7 @@ void __stdcall SetGameObjectUseIdentityMatrix(int gohnd,bool val)
 
 
 // --- SetGameObjectUseNoChildrenRecTransformationChanged  @00653778  body=32  c=0/3 ---
-//   callees: FUN_004c9e38, FUN_00706090, GetDMScriptRoot
+//   callees: FUN_004c9e38, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure SetGameObjectUseNoChildrenRecTransformationChanged(const gohnd: Integer;
@@ -282,7 +282,7 @@ void __stdcall SetGameObjectUseNoChildrenRecTransformationChanged(int gohnd,bool
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,gohnd);
+  iVar2 = ValidateGameObjectHandle(uVar1,gohnd);
   if (iVar2 != 0) {
     FUN_004c9e38(iVar2,val);
   }
@@ -291,7 +291,7 @@ void __stdcall SetGameObjectUseNoChildrenRecTransformationChanged(int gohnd,bool
 
 
 // --- SetGameObjectUseNoSPCullByHandle  @006525f4  body=63  c=0/4 ---
-//   callees: FUN_0040470c, FUN_00706090, FUN_0081ffe8, GetDMScriptRoot
+//   callees: FUN_0081ffe8, GetDMScriptRoot, ValidateGameObjectHandle, _System_IsClass
 
 
 /* DWS-native: procedure SetGameObjectUseNoSPCullByHandle(const gohnd: Integer; val: Boolean) */
@@ -304,9 +304,9 @@ void __stdcall SetGameObjectUseNoSPCullByHandle(int gohnd,bool val)
   int iVar3;
   
   uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706090(uVar2,gohnd);
+  iVar3 = ValidateGameObjectHandle(uVar2,gohnd);
   if (iVar3 != 0) {
-    cVar1 = FUN_0040470c(*(undefined4 *)(iVar3 + 0x98),&DAT_0081eca4);
+    cVar1 = _System_IsClass(*(undefined4 *)(iVar3 + 0x98),&DAT_0081eca4);
     if (cVar1 != '\0') {
       FUN_0081ffe8(*(undefined4 *)(iVar3 + 0x98),val);
     }

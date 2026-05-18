@@ -93,7 +93,7 @@ int __stdcall GetResourceLODActorLibraryLibActorHandleByIndex(int index)
 
 
 // --- GetResourceLODActorLibraryLibActorNameByIndex  @006b4980  body=63  c=0/4 ---
-//   callees: FUN_00405400, FUN_00567b8c, FUN_00567e34, GetDMScriptRoot
+//   callees: FUN_00567b8c, FUN_00567e34, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: function GetResourceLODActorLibraryLibActorNameByIndex(index: integer): String */
@@ -109,7 +109,7 @@ char * __stdcall GetResourceLODActorLibraryLibActorNameByIndex(int index)
   iVar1 = FUN_00567e34(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x50) + 0xa0),
                        in_stack_00000008);
   if (iVar1 == 0) {
-    pcVar2 = (char *)FUN_00405400(index);
+    pcVar2 = (char *)_System_LStrClr(index);
   }
   else {
     pcVar2 = (char *)FUN_00567b8c(iVar1,index);
@@ -158,7 +158,7 @@ GetResourceTexturesLODBias
   else {
     puStack_c = &stack0xfffffffc;
     uVar3 = GetDMScriptRoot();
-    iVar4 = FUN_00706090(uVar3,iVar4);
+    iVar4 = ValidateGameObjectHandle(uVar3,iVar4);
   }
   if (iVar4 == 0) {
     iVar4 = GetDMScriptRoot();
@@ -426,7 +426,7 @@ SetResourceTexturesLODBias
   else {
     puStack_c = &stack0xfffffffc;
     uVar2 = GetDMScriptRoot();
-    iVar3 = FUN_00706090(uVar2,iVar3);
+    iVar3 = ValidateGameObjectHandle(uVar2,iVar3);
   }
   if (iVar3 == 0) {
     iVar3 = GetDMScriptRoot();

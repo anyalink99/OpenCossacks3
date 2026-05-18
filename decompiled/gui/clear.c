@@ -53,7 +53,7 @@ void __stdcall GUIClearDataViewerZones(void)
 
 
 // --- GUIClearDelayStates  @0067c9ec  body=19  c=0/3 ---
-//   callees: FUN_00710248, FUN_00770dd0, GetDMScriptRoot
+//   callees: FUN_00770dd0, GetDMScriptRoot, GetGUIRoot
 
 
 /* DWS-native: procedure GUIClearDelayStates */
@@ -64,14 +64,14 @@ void __stdcall GUIClearDelayStates(void)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
+  GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
   FUN_00770dd0();
   return;
 }
 
 
 // --- GUIClearElements  @00674194  body=19  c=0/3 ---
-//   callees: FUN_00710248, FUN_0076fd10, GetDMScriptRoot
+//   callees: FUN_0076fd10, GetDMScriptRoot, GetGUIRoot
 
 
 /* DWS-native: procedure GUIClearElements() */
@@ -82,7 +82,7 @@ void __stdcall GUIClearElements(void)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
+  GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
   FUN_0076fd10();
   return;
 }

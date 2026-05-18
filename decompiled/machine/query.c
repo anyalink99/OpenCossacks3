@@ -187,7 +187,7 @@ void __stdcall QueryMachineQueryExecuteState(int queryhandle,char *state,char *e
 
 
 // --- QueryMachineQueryGetBackgroundImage  @006e67dc  body=52  c=0/4 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_00705fb8, GetDMScriptRoot
+//   callees: FUN_00705fb8, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function QueryMachineQueryGetBackgroundImage(const queryhandle : Integer) : String */
@@ -203,17 +203,17 @@ char * __stdcall QueryMachineQueryGetBackgroundImage(int queryhandle)
   uVar1 = GetDMScriptRoot();
   iVar2 = FUN_00705fb8(uVar1,in_stack_00000008);
   if (iVar2 == 0) {
-    pcVar3 = (char *)FUN_00405400(queryhandle);
+    pcVar3 = (char *)_System_LStrClr(queryhandle);
   }
   else {
-    pcVar3 = (char *)FUN_00405454(queryhandle,*(undefined4 *)(iVar2 + 0x28));
+    pcVar3 = (char *)_System_LStrAsg(queryhandle,*(undefined4 *)(iVar2 + 0x28));
   }
   return pcVar3;
 }
 
 
 // --- QueryMachineQueryGetCaption  @006e674c  body=52  c=0/4 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_00705fb8, GetDMScriptRoot
+//   callees: FUN_00705fb8, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function QueryMachineQueryGetCaption(const queryhandle : Integer) : String */
@@ -229,17 +229,17 @@ char * __stdcall QueryMachineQueryGetCaption(int queryhandle)
   uVar1 = GetDMScriptRoot();
   iVar2 = FUN_00705fb8(uVar1,in_stack_00000008);
   if (iVar2 == 0) {
-    pcVar3 = (char *)FUN_00405400(queryhandle);
+    pcVar3 = (char *)_System_LStrClr(queryhandle);
   }
   else {
-    pcVar3 = (char *)FUN_00405454(queryhandle,*(undefined4 *)(iVar2 + 0x24));
+    pcVar3 = (char *)_System_LStrAsg(queryhandle,*(undefined4 *)(iVar2 + 0x24));
   }
   return pcVar3;
 }
 
 
 // --- QueryMachineQueryGetCaptionValue  @006e6780  body=51  c=0/4 ---
-//   callees: FUN_00405400, FUN_005e2430, FUN_00705fb8, GetDMScriptRoot
+//   callees: FUN_005e2430, FUN_00705fb8, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: function QueryMachineQueryGetCaptionValue(const queryhandle : Integer) : String */
@@ -255,7 +255,7 @@ char * __stdcall QueryMachineQueryGetCaptionValue(int queryhandle)
   uVar1 = GetDMScriptRoot();
   iVar2 = FUN_00705fb8(uVar1,in_stack_00000008);
   if (iVar2 == 0) {
-    pcVar3 = (char *)FUN_00405400(queryhandle);
+    pcVar3 = (char *)_System_LStrClr(queryhandle);
   }
   else {
     pcVar3 = (char *)FUN_005e2430(iVar2,queryhandle);
@@ -363,7 +363,7 @@ int __stdcall QueryMachineQueryGetHistory(int queryhandle)
 
 
 // --- QueryMachineQueryGetID  @006e64cc  body=52  c=0/4 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_00705fb8, GetDMScriptRoot
+//   callees: FUN_00705fb8, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function QueryMachineQueryGetID(const queryhandle : Integer) : String */
@@ -379,17 +379,17 @@ char * __stdcall QueryMachineQueryGetID(int queryhandle)
   uVar1 = GetDMScriptRoot();
   iVar2 = FUN_00705fb8(uVar1,in_stack_00000008);
   if (iVar2 == 0) {
-    pcVar3 = (char *)FUN_00405400(queryhandle);
+    pcVar3 = (char *)_System_LStrClr(queryhandle);
   }
   else {
-    pcVar3 = (char *)FUN_00405454(queryhandle,*(undefined4 *)(iVar2 + 0xc));
+    pcVar3 = (char *)_System_LStrAsg(queryhandle,*(undefined4 *)(iVar2 + 0xc));
   }
   return pcVar3;
 }
 
 
 // --- QueryMachineQueryGetIcon  @006e6694  body=52  c=0/4 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_00705fb8, GetDMScriptRoot
+//   callees: FUN_00705fb8, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function QueryMachineQueryGetIcon(const queryhandle : Integer) : String */
@@ -405,17 +405,17 @@ char * __stdcall QueryMachineQueryGetIcon(int queryhandle)
   uVar1 = GetDMScriptRoot();
   iVar2 = FUN_00705fb8(uVar1,in_stack_00000008);
   if (iVar2 == 0) {
-    pcVar3 = (char *)FUN_00405400(queryhandle);
+    pcVar3 = (char *)_System_LStrClr(queryhandle);
   }
   else {
-    pcVar3 = (char *)FUN_00405454(queryhandle,*(undefined4 *)(iVar2 + 0x1c));
+    pcVar3 = (char *)_System_LStrAsg(queryhandle,*(undefined4 *)(iVar2 + 0x1c));
   }
   return pcVar3;
 }
 
 
 // --- QueryMachineQueryGetKey  @006e6584  body=52  c=0/4 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_00705fb8, GetDMScriptRoot
+//   callees: FUN_00705fb8, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function QueryMachineQueryGetKey(const queryhandle : Integer) : String */
@@ -431,17 +431,17 @@ char * __stdcall QueryMachineQueryGetKey(int queryhandle)
   uVar1 = GetDMScriptRoot();
   iVar2 = FUN_00705fb8(uVar1,in_stack_00000008);
   if (iVar2 == 0) {
-    pcVar3 = (char *)FUN_00405400(queryhandle);
+    pcVar3 = (char *)_System_LStrClr(queryhandle);
   }
   else {
-    pcVar3 = (char *)FUN_00405454(queryhandle,*(undefined4 *)(iVar2 + 0x14));
+    pcVar3 = (char *)_System_LStrAsg(queryhandle,*(undefined4 *)(iVar2 + 0x14));
   }
   return pcVar3;
 }
 
 
 // --- QueryMachineQueryGetKeyValue  @006e65b8  body=51  c=0/4 ---
-//   callees: FUN_00405400, FUN_005e23f0, FUN_00705fb8, GetDMScriptRoot
+//   callees: FUN_005e23f0, FUN_00705fb8, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: function QueryMachineQueryGetKeyValue(const queryhandle : Integer) : String */
@@ -457,7 +457,7 @@ char * __stdcall QueryMachineQueryGetKeyValue(int queryhandle)
   uVar1 = GetDMScriptRoot();
   iVar2 = FUN_00705fb8(uVar1,in_stack_00000008);
   if (iVar2 == 0) {
-    pcVar3 = (char *)FUN_00405400(queryhandle);
+    pcVar3 = (char *)_System_LStrClr(queryhandle);
   }
   else {
     pcVar3 = (char *)FUN_005e23f0(iVar2,queryhandle);
@@ -467,7 +467,7 @@ char * __stdcall QueryMachineQueryGetKeyValue(int queryhandle)
 
 
 // --- QueryMachineQueryGetOnClose  @006e6930  body=52  c=0/4 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_00705fb8, GetDMScriptRoot
+//   callees: FUN_00705fb8, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function QueryMachineQueryGetOnClose(const queryhandle : Integer) : String */
@@ -483,17 +483,17 @@ char * __stdcall QueryMachineQueryGetOnClose(int queryhandle)
   uVar1 = GetDMScriptRoot();
   iVar2 = FUN_00705fb8(uVar1,in_stack_00000008);
   if (iVar2 == 0) {
-    pcVar3 = (char *)FUN_00405400(queryhandle);
+    pcVar3 = (char *)_System_LStrClr(queryhandle);
   }
   else {
-    pcVar3 = (char *)FUN_00405454(queryhandle,*(undefined4 *)(iVar2 + 0x38));
+    pcVar3 = (char *)_System_LStrAsg(queryhandle,*(undefined4 *)(iVar2 + 0x38));
   }
   return pcVar3;
 }
 
 
 // --- QueryMachineQueryGetOnCreate  @006e6878  body=52  c=0/4 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_00705fb8, GetDMScriptRoot
+//   callees: FUN_00705fb8, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function QueryMachineQueryGetOnCreate(const queryhandle : Integer) : String */
@@ -509,17 +509,17 @@ char * __stdcall QueryMachineQueryGetOnCreate(int queryhandle)
   uVar1 = GetDMScriptRoot();
   iVar2 = FUN_00705fb8(uVar1,in_stack_00000008);
   if (iVar2 == 0) {
-    pcVar3 = (char *)FUN_00405400(queryhandle);
+    pcVar3 = (char *)_System_LStrClr(queryhandle);
   }
   else {
-    pcVar3 = (char *)FUN_00405454(queryhandle,*(undefined4 *)(iVar2 + 0x30));
+    pcVar3 = (char *)_System_LStrAsg(queryhandle,*(undefined4 *)(iVar2 + 0x30));
   }
   return pcVar3;
 }
 
 
 // --- QueryMachineQueryGetOnParser  @006e68d4  body=52  c=0/4 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_00705fb8, GetDMScriptRoot
+//   callees: FUN_00705fb8, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function QueryMachineQueryGetOnParser(const queryhandle : Integer) : String */
@@ -535,17 +535,17 @@ char * __stdcall QueryMachineQueryGetOnParser(int queryhandle)
   uVar1 = GetDMScriptRoot();
   iVar2 = FUN_00705fb8(uVar1,in_stack_00000008);
   if (iVar2 == 0) {
-    pcVar3 = (char *)FUN_00405400(queryhandle);
+    pcVar3 = (char *)_System_LStrClr(queryhandle);
   }
   else {
-    pcVar3 = (char *)FUN_00405454(queryhandle,*(undefined4 *)(iVar2 + 0x34));
+    pcVar3 = (char *)_System_LStrAsg(queryhandle,*(undefined4 *)(iVar2 + 0x34));
   }
   return pcVar3;
 }
 
 
 // --- QueryMachineQueryGetOnProgress  @006e698c  body=52  c=0/4 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_00705fb8, GetDMScriptRoot
+//   callees: FUN_00705fb8, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function QueryMachineQueryGetOnProgress(const queryhandle : Integer) : String */
@@ -561,10 +561,10 @@ char * __stdcall QueryMachineQueryGetOnProgress(int queryhandle)
   uVar1 = GetDMScriptRoot();
   iVar2 = FUN_00705fb8(uVar1,in_stack_00000008);
   if (iVar2 == 0) {
-    pcVar3 = (char *)FUN_00405400(queryhandle);
+    pcVar3 = (char *)_System_LStrClr(queryhandle);
   }
   else {
-    pcVar3 = (char *)FUN_00405454(queryhandle,*(undefined4 *)(iVar2 + 0x3c));
+    pcVar3 = (char *)_System_LStrAsg(queryhandle,*(undefined4 *)(iVar2 + 0x3c));
   }
   return pcVar3;
 }
@@ -643,7 +643,7 @@ int __stdcall QueryMachineQueryGetResults(int queryhandle)
 
 
 // --- QueryMachineQueryGetStyle  @006e66f0  body=52  c=0/4 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_00705fb8, GetDMScriptRoot
+//   callees: FUN_00705fb8, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function QueryMachineQueryGetStyle(const queryhandle : Integer) : String */
@@ -659,17 +659,17 @@ char * __stdcall QueryMachineQueryGetStyle(int queryhandle)
   uVar1 = GetDMScriptRoot();
   iVar2 = FUN_00705fb8(uVar1,in_stack_00000008);
   if (iVar2 == 0) {
-    pcVar3 = (char *)FUN_00405400(queryhandle);
+    pcVar3 = (char *)_System_LStrClr(queryhandle);
   }
   else {
-    pcVar3 = (char *)FUN_00405454(queryhandle,*(undefined4 *)(iVar2 + 0x20));
+    pcVar3 = (char *)_System_LStrAsg(queryhandle,*(undefined4 *)(iVar2 + 0x20));
   }
   return pcVar3;
 }
 
 
 // --- QueryMachineQueryGetTable  @006e6528  body=52  c=0/4 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_00705fb8, GetDMScriptRoot
+//   callees: FUN_00705fb8, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function QueryMachineQueryGetTable(const queryhandle : Integer) : String */
@@ -685,10 +685,10 @@ char * __stdcall QueryMachineQueryGetTable(int queryhandle)
   uVar1 = GetDMScriptRoot();
   iVar2 = FUN_00705fb8(uVar1,in_stack_00000008);
   if (iVar2 == 0) {
-    pcVar3 = (char *)FUN_00405400(queryhandle);
+    pcVar3 = (char *)_System_LStrClr(queryhandle);
   }
   else {
-    pcVar3 = (char *)FUN_00405454(queryhandle,*(undefined4 *)(iVar2 + 0x10));
+    pcVar3 = (char *)_System_LStrAsg(queryhandle,*(undefined4 *)(iVar2 + 0x10));
   }
   return pcVar3;
 }
@@ -770,7 +770,7 @@ bool __stdcall QueryMachineQueryGetVisible(int queryhandle)
 
 
 // --- QueryMachineQuerySetBackgroundImage  @006e6810  body=39  c=0/3 ---
-//   callees: FUN_00405454, FUN_00705fb8, GetDMScriptRoot
+//   callees: FUN_00705fb8, GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure QueryMachineQuerySetBackgroundImage(const queryhandle : Integer; const
@@ -785,14 +785,14 @@ void __stdcall QueryMachineQuerySetBackgroundImage(int queryhandle,char *backgro
   uVar1 = GetDMScriptRoot();
   iVar2 = FUN_00705fb8(uVar1,queryhandle);
   if (iVar2 != 0) {
-    FUN_00405454(iVar2 + 0x28,backgroundimage);
+    _System_LStrAsg(iVar2 + 0x28,backgroundimage);
   }
   return;
 }
 
 
 // --- QueryMachineQuerySetCaption  @006e67b4  body=39  c=0/3 ---
-//   callees: FUN_00405454, FUN_00705fb8, GetDMScriptRoot
+//   callees: FUN_00705fb8, GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure QueryMachineQuerySetCaption(const queryhandle : Integer; const caption :
@@ -807,7 +807,7 @@ void __stdcall QueryMachineQuerySetCaption(int queryhandle,char *caption)
   uVar1 = GetDMScriptRoot();
   iVar2 = FUN_00705fb8(uVar1,queryhandle);
   if (iVar2 != 0) {
-    FUN_00405454(iVar2 + 0x24,caption);
+    _System_LStrAsg(iVar2 + 0x24,caption);
   }
   return;
 }
@@ -880,7 +880,7 @@ void __stdcall QueryMachineQuerySetHistory(int queryhandle,bool history)
 
 
 // --- QueryMachineQuerySetID  @006e6500  body=39  c=0/3 ---
-//   callees: FUN_00405454, FUN_00705fb8, GetDMScriptRoot
+//   callees: FUN_00705fb8, GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure QueryMachineQuerySetID(const queryhandle : Integer; const cid : String) */
@@ -894,14 +894,14 @@ void __stdcall QueryMachineQuerySetID(int queryhandle,char *cid)
   uVar1 = GetDMScriptRoot();
   iVar2 = FUN_00705fb8(uVar1,queryhandle);
   if (iVar2 != 0) {
-    FUN_00405454(iVar2 + 0xc,cid);
+    _System_LStrAsg(iVar2 + 0xc,cid);
   }
   return;
 }
 
 
 // --- QueryMachineQuerySetIcon  @006e66c8  body=39  c=0/3 ---
-//   callees: FUN_00405454, FUN_00705fb8, GetDMScriptRoot
+//   callees: FUN_00705fb8, GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure QueryMachineQuerySetIcon(const queryhandle : Integer; const icon : String)
@@ -916,14 +916,14 @@ void __stdcall QueryMachineQuerySetIcon(int queryhandle,char *icon)
   uVar1 = GetDMScriptRoot();
   iVar2 = FUN_00705fb8(uVar1,queryhandle);
   if (iVar2 != 0) {
-    FUN_00405454(iVar2 + 0x1c,icon);
+    _System_LStrAsg(iVar2 + 0x1c,icon);
   }
   return;
 }
 
 
 // --- QueryMachineQuerySetKey  @006e65ec  body=39  c=0/3 ---
-//   callees: FUN_00405454, FUN_00705fb8, GetDMScriptRoot
+//   callees: FUN_00705fb8, GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure QueryMachineQuerySetKey(const queryhandle : Integer; const key : String) */
@@ -937,14 +937,14 @@ void __stdcall QueryMachineQuerySetKey(int queryhandle,char *key)
   uVar1 = GetDMScriptRoot();
   iVar2 = FUN_00705fb8(uVar1,queryhandle);
   if (iVar2 != 0) {
-    FUN_00405454(iVar2 + 0x14,key);
+    _System_LStrAsg(iVar2 + 0x14,key);
   }
   return;
 }
 
 
 // --- QueryMachineQuerySetOnClose  @006e6964  body=39  c=0/3 ---
-//   callees: FUN_00405454, FUN_00705fb8, GetDMScriptRoot
+//   callees: FUN_00705fb8, GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure QueryMachineQuerySetOnClose(const queryhandle : Integer; const onclose :
@@ -959,14 +959,14 @@ void __stdcall QueryMachineQuerySetOnClose(int queryhandle,char *onclose)
   uVar1 = GetDMScriptRoot();
   iVar2 = FUN_00705fb8(uVar1,queryhandle);
   if (iVar2 != 0) {
-    FUN_00405454(iVar2 + 0x38,onclose);
+    _System_LStrAsg(iVar2 + 0x38,onclose);
   }
   return;
 }
 
 
 // --- QueryMachineQuerySetOnCreate  @006e68ac  body=39  c=0/3 ---
-//   callees: FUN_00405454, FUN_00705fb8, GetDMScriptRoot
+//   callees: FUN_00705fb8, GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure QueryMachineQuerySetOnCreate(const queryhandle : Integer; const oncreate :
@@ -981,14 +981,14 @@ void __stdcall QueryMachineQuerySetOnCreate(int queryhandle,char *oncreate)
   uVar1 = GetDMScriptRoot();
   iVar2 = FUN_00705fb8(uVar1,queryhandle);
   if (iVar2 != 0) {
-    FUN_00405454(iVar2 + 0x30,oncreate);
+    _System_LStrAsg(iVar2 + 0x30,oncreate);
   }
   return;
 }
 
 
 // --- QueryMachineQuerySetOnParser  @006e6908  body=39  c=0/3 ---
-//   callees: FUN_00405454, FUN_00705fb8, GetDMScriptRoot
+//   callees: FUN_00705fb8, GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure QueryMachineQuerySetOnParser(const queryhandle : Integer; const onparser :
@@ -1003,14 +1003,14 @@ void __stdcall QueryMachineQuerySetOnParser(int queryhandle,char *onparser)
   uVar1 = GetDMScriptRoot();
   iVar2 = FUN_00705fb8(uVar1,queryhandle);
   if (iVar2 != 0) {
-    FUN_00405454(iVar2 + 0x34,onparser);
+    _System_LStrAsg(iVar2 + 0x34,onparser);
   }
   return;
 }
 
 
 // --- QueryMachineQuerySetOnProgress  @006e69c0  body=39  c=0/3 ---
-//   callees: FUN_00405454, FUN_00705fb8, GetDMScriptRoot
+//   callees: FUN_00705fb8, GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure QueryMachineQuerySetOnProgress(const queryhandle : Integer; const
@@ -1025,7 +1025,7 @@ void __stdcall QueryMachineQuerySetOnProgress(int queryhandle,char *onprogress)
   uVar1 = GetDMScriptRoot();
   iVar2 = FUN_00705fb8(uVar1,queryhandle);
   if (iVar2 != 0) {
-    FUN_00405454(iVar2 + 0x3c,onprogress);
+    _System_LStrAsg(iVar2 + 0x3c,onprogress);
   }
   return;
 }
@@ -1054,7 +1054,7 @@ void __stdcall QueryMachineQuerySetPriority(int queryhandle,int priority)
 
 
 // --- QueryMachineQuerySetStyle  @006e6724  body=39  c=0/3 ---
-//   callees: FUN_00405454, FUN_00705fb8, GetDMScriptRoot
+//   callees: FUN_00705fb8, GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure QueryMachineQuerySetStyle(const queryhandle : Integer; const style :
@@ -1069,14 +1069,14 @@ void __stdcall QueryMachineQuerySetStyle(int queryhandle,char *style)
   uVar1 = GetDMScriptRoot();
   iVar2 = FUN_00705fb8(uVar1,queryhandle);
   if (iVar2 != 0) {
-    FUN_00405454(iVar2 + 0x20,style);
+    _System_LStrAsg(iVar2 + 0x20,style);
   }
   return;
 }
 
 
 // --- QueryMachineQuerySetTable  @006e655c  body=39  c=0/3 ---
-//   callees: FUN_00405454, FUN_00705fb8, GetDMScriptRoot
+//   callees: FUN_00705fb8, GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure QueryMachineQuerySetTable(const queryhandle : Integer; const table :
@@ -1091,7 +1091,7 @@ void __stdcall QueryMachineQuerySetTable(int queryhandle,char *table)
   uVar1 = GetDMScriptRoot();
   iVar2 = FUN_00705fb8(uVar1,queryhandle);
   if (iVar2 != 0) {
-    FUN_00405454(iVar2 + 0x10,table);
+    _System_LStrAsg(iVar2 + 0x10,table);
   }
   return;
 }

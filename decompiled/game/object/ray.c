@@ -71,7 +71,7 @@ int __stdcall GameObjectRayCastByRadius(float x,float y,float radius)
 
 
 // --- GameObjectRayCastMouseRay  @006aab30  body=163  c=0/7 ---
-//   callees: FUN_004a215c, FUN_004ca428, FUN_00710238, FUN_00710280, FUN_00717620, FUN_0082176c, GetDMScriptRoot
+//   callees: FUN_004a215c, FUN_004ca428, FUN_00710238, FUN_00717620, FUN_0082176c, GetCameraManager, GetDMScriptRoot
 
 
 /* DWS-native: function GameObjectRayCastMouseRay: Integer */
@@ -96,7 +96,7 @@ int __stdcall GameObjectRayCastMouseRay(void)
   FUN_004a215c(&uStack_38,auStack_28);
   puVar3 = auStack_28;
   iVar1 = GetDMScriptRoot();
-  uVar2 = FUN_00710280(*(undefined4 *)(iVar1 + 0x4c));
+  uVar2 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
   FUN_004ca428(uVar2,auStack_10);
   FUN_004a215c(auStack_10,auStack_1c);
   iVar1 = GetDMScriptRoot();
@@ -112,7 +112,7 @@ int __stdcall GameObjectRayCastMouseRay(void)
 
 
 // --- GetGameObjectRayCastAABBByHandle  @00652244  body=296  c=0/13 ---
-//   callees: FUN_0040470c, FUN_004a2144, FUN_004c4f10, FUN_004c5390, FUN_004c5798, FUN_004ca134, FUN_005624f4, FUN_005658f4, ... +5 more
+//   callees: FUN_004a2144, FUN_004c4f10, FUN_004c5390, FUN_004c5798, FUN_004ca134, FUN_005624f4, FUN_005658f4, FUN_0056a530, ... +5 more
 
 
 /* DWS-native: function GetGameObjectRayCastAABBByHandle(const gohnd: Integer; x1, y1, z1, x2, y2,
@@ -139,11 +139,11 @@ GetGameObjectRayCastAABBByHandle(int gohnd,float x1,float y1,float z1,float x2,f
   undefined1 local_10 [12];
   
   uVar4 = GetDMScriptRoot();
-  piVar5 = (int *)FUN_00706090(uVar4,gohnd);
+  piVar5 = (int *)ValidateGameObjectHandle(uVar4,gohnd);
   if (piVar5 == (int *)0x0) {
     return (bool)unaff_BL;
   }
-  cVar2 = FUN_0040470c(piVar5[0x26],&DAT_0081eca4);
+  cVar2 = _System_IsClass(piVar5[0x26],&DAT_0081eca4);
   if (cVar2 != '\0') {
     FUN_004a2144(local_10);
     FUN_004a2144(local_1c);
@@ -211,7 +211,7 @@ int __stdcall GetGameObjectRayCastCount(void)
 
 
 // --- GetGameObjectRayCastCustAABBByHandle  @0065236c  body=175  c=0/7 ---
-//   callees: FUN_004a2144, FUN_004c4f10, FUN_004c5390, FUN_004c5798, FUN_004ca134, FUN_00706090, GetDMScriptRoot
+//   callees: FUN_004a2144, FUN_004c4f10, FUN_004c5390, FUN_004c5798, FUN_004ca134, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: function GetGameObjectRayCastCustAABBByHandle(const hnd: Integer; x1, y1, z1, x2, y2,
@@ -238,7 +238,7 @@ GetGameObjectRayCastCustAABBByHandle
   float local_8;
   
   uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706090(uVar2,hnd);
+  iVar3 = ValidateGameObjectHandle(uVar2,hnd);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
@@ -261,7 +261,7 @@ GetGameObjectRayCastCustAABBByHandle
 
 
 // --- GetGameObjectRayCastIntersectEnabledByHandle  @00651f30  body=33  c=0/3 ---
-//   callees: FUN_00706090, FUN_007ccff8, GetDMScriptRoot
+//   callees: FUN_007ccff8, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: function GetGameObjectRayCastIntersectEnabledByHandle(const gohnd: Integer): Boolean
@@ -275,7 +275,7 @@ bool __stdcall GetGameObjectRayCastIntersectEnabledByHandle(int gohnd)
   int iVar3;
   
   uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706090(uVar2,gohnd);
+  iVar3 = ValidateGameObjectHandle(uVar2,gohnd);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
@@ -287,7 +287,7 @@ bool __stdcall GetGameObjectRayCastIntersectEnabledByHandle(int gohnd)
 
 
 // --- GetGameObjectRayCastNormalizeFrameChangedByHandle  @00650a88  body=39  c=0/2 ---
-//   callees: FUN_00706090, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: function GetGameObjectRayCastNormalizeFrameChangedByHandle(gohandle: Integer):
@@ -301,7 +301,7 @@ bool __stdcall GetGameObjectRayCastNormalizeFrameChangedByHandle(int gohandle)
   bool bVar3;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,gohandle);
+  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
   if (iVar2 == 0) {
     bVar3 = false;
   }
@@ -313,7 +313,7 @@ bool __stdcall GetGameObjectRayCastNormalizeFrameChangedByHandle(int gohandle)
 
 
 // --- GetGameObjectRayCastNotifyStateByHandle  @00652800  body=83  c=0/5 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_00706090, FUN_00846754, GetDMScriptRoot
+//   callees: FUN_00846754, GetDMScriptRoot, ValidateGameObjectHandle, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function GetGameObjectRayCastNotifyStateByHandle(const gohnd: Integer): String */
@@ -328,21 +328,21 @@ char * __stdcall GetGameObjectRayCastNotifyStateByHandle(int gohnd)
   undefined4 in_stack_00000008;
   
   uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706090(uVar2,in_stack_00000008);
+  iVar3 = ValidateGameObjectHandle(uVar2,in_stack_00000008);
   if ((iVar3 != 0) &&
      (cVar1 = FUN_00846754(*(int *)(iVar3 + 200),*(undefined4 *)(*(int *)(iVar3 + 200) + 0x1c)),
      cVar1 != '\0')) {
-    pcVar4 = (char *)FUN_00405454(gohnd,*(undefined4 *)
-                                         (*(int *)(*(int *)(iVar3 + 200) + 0x1c) + 0x48));
+    pcVar4 = (char *)_System_LStrAsg(gohnd,*(undefined4 *)
+                                            (*(int *)(*(int *)(iVar3 + 200) + 0x1c) + 0x48));
     return pcVar4;
   }
-  pcVar4 = (char *)FUN_00405400(gohnd);
+  pcVar4 = (char *)_System_LStrClr(gohnd);
   return pcVar4;
 }
 
 
 // --- GetGameObjectRayCastUsingTLFByHandle  @00652740  body=66  c=0/3 ---
-//   callees: FUN_00706090, FUN_00846754, GetDMScriptRoot
+//   callees: FUN_00846754, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: function GetGameObjectRayCastUsingTLFByHandle(const gohnd: Integer): Boolean */
@@ -355,7 +355,7 @@ bool __stdcall GetGameObjectRayCastUsingTLFByHandle(int gohnd)
   int iVar3;
   
   uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706090(uVar2,gohnd);
+  iVar3 = ValidateGameObjectHandle(uVar2,gohnd);
   if ((iVar3 != 0) &&
      (cVar1 = FUN_00846754(*(int *)(iVar3 + 200),*(undefined4 *)(*(int *)(iVar3 + 200) + 0x1c)),
      cVar1 != '\0')) {
@@ -366,7 +366,7 @@ bool __stdcall GetGameObjectRayCastUsingTLFByHandle(int gohnd)
 
 
 // --- SetGameObjectRayCastIntersectEnabledByHandle  @00651f54  body=65  c=0/3 ---
-//   callees: FUN_00706090, FUN_00846754, GetDMScriptRoot
+//   callees: FUN_00846754, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure SetGameObjectRayCastIntersectEnabledByHandle(const gohnd: Integer; val:
@@ -380,7 +380,7 @@ void __stdcall SetGameObjectRayCastIntersectEnabledByHandle(int gohnd,bool val)
   int iVar3;
   
   uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706090(uVar2,gohnd);
+  iVar3 = ValidateGameObjectHandle(uVar2,gohnd);
   if (iVar3 != 0) {
     cVar1 = FUN_00846754(*(int *)(iVar3 + 200),*(undefined4 *)(*(int *)(iVar3 + 200) + 0x1c));
     if (cVar1 != '\0') {
@@ -392,7 +392,7 @@ void __stdcall SetGameObjectRayCastIntersectEnabledByHandle(int gohnd,bool val)
 
 
 // --- SetGameObjectRayCastNormalizeFrameChangedByHandle  @006509e8  body=62  c=0/2 ---
-//   callees: FUN_00706090, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure SetGameObjectRayCastNormalizeFrameChangedByHandle(gohandle: Integer; mode:
@@ -405,7 +405,7 @@ void __stdcall SetGameObjectRayCastNormalizeFrameChangedByHandle(int gohandle,bo
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,gohandle);
+  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
   if (iVar2 != 0) {
     if (mode) {
       *(int *)(iVar2 + 0x114) = iVar2;
@@ -421,7 +421,7 @@ void __stdcall SetGameObjectRayCastNormalizeFrameChangedByHandle(int gohandle,bo
 
 
 // --- SetGameObjectRayCastNotifyStateByHandle  @00652854  body=108  c=0/6 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_004058b0, FUN_00706090, FUN_00846754, GetDMScriptRoot
+//   callees: FUN_004058b0, FUN_00846754, GetDMScriptRoot, ValidateGameObjectHandle, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: procedure SetGameObjectRayCastNotifyStateByHandle(const gohnd: Integer; val: String)
@@ -446,24 +446,24 @@ void __stdcall SetGameObjectRayCastNotifyStateByHandle(int gohnd,char *val)
   *in_FS_OFFSET = &uStack_18;
   puStack_10 = &stack0xfffffffc;
   uVar3 = GetDMScriptRoot();
-  iVar4 = FUN_00706090(uVar3,gohnd);
+  iVar4 = ValidateGameObjectHandle(uVar3,gohnd);
   if (iVar4 != 0) {
     cVar2 = FUN_00846754(*(int *)(iVar4 + 200),*(undefined4 *)(*(int *)(iVar4 + 200) + 0x1c));
     if (cVar2 != '\0') {
-      FUN_00405454(*(int *)(*(int *)(iVar4 + 200) + 0x1c) + 0x48,val);
+      _System_LStrAsg(*(int *)(*(int *)(iVar4 + 200) + 0x1c) + 0x48,val);
     }
   }
   puVar1 = puStack_10;
   *in_FS_OFFSET = uStack_18;
   puStack_10 = &LAB_006528c7;
   puStack_14 = (undefined1 *)0x6528bf;
-  FUN_00405400(&val,uStack_18,puVar1);
+  _System_LStrClr(&val,uStack_18,puVar1);
   return;
 }
 
 
 // --- SetGameObjectRayCastUsingTLFByHandle  @00652784  body=124  c=0/3 ---
-//   callees: FUN_00706090, FUN_00846754, GetDMScriptRoot
+//   callees: FUN_00846754, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure SetGameObjectRayCastUsingTLFByHandle(const gohnd: Integer; val: Boolean) */
@@ -477,7 +477,7 @@ void __stdcall SetGameObjectRayCastUsingTLFByHandle(int gohnd,bool val)
   int iVar4;
   
   uVar3 = GetDMScriptRoot();
-  iVar4 = FUN_00706090(uVar3,gohnd);
+  iVar4 = ValidateGameObjectHandle(uVar3,gohnd);
   if (iVar4 != 0) {
     cVar2 = FUN_00846754(*(int *)(iVar4 + 200),*(undefined4 *)(*(int *)(iVar4 + 200) + 0x1c));
     if (cVar2 != '\0') {

@@ -401,7 +401,7 @@ void __stdcall SetFOWDefDov(int val)
 
 
 // --- SetFOWDovFunc  @006b83bc  body=80  c=0/5 ---
-//   callees: FUN_00405400, FUN_004058b0, FUN_007101f0, FUN_007620ec, GetDMScriptRoot
+//   callees: FUN_004058b0, FUN_007101f0, FUN_007620ec, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: procedure SetFOWDovFunc(val: String) */
@@ -429,7 +429,7 @@ void __stdcall SetFOWDovFunc(char *val)
   *in_FS_OFFSET = uStack_10;
   puStack_8 = &LAB_006b8413;
   puStack_c = (undefined1 *)0x6b840b;
-  FUN_00405400(&val,uStack_10,puVar1);
+  _System_LStrClr(&val,uStack_10,puVar1);
   return;
 }
 

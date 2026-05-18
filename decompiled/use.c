@@ -68,7 +68,7 @@ bool __stdcall GetUseProgressPlayersThread(void)
 
 
 // --- GetUseSoundManagerListenerAsCamera  @006bbd3c  body=42  c=0/3 ---
-//   callees: FUN_00710280, FUN_00835268, GetDMScriptRoot
+//   callees: FUN_00835268, GetCameraManager, GetDMScriptRoot
 
 
 /* DWS-native: function GetUseSoundManagerListenerAsCamera : Boolean */
@@ -82,7 +82,7 @@ bool __stdcall GetUseSoundManagerListenerAsCamera(void)
   iVar1 = GetDMScriptRoot();
   iVar1 = FUN_00835268(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x88));
   iVar2 = GetDMScriptRoot();
-  iVar2 = FUN_00710280(*(undefined4 *)(iVar2 + 0x4c));
+  iVar2 = GetCameraManager(*(undefined4 *)(iVar2 + 0x4c));
   return iVar1 == iVar2;
 }
 
@@ -175,7 +175,7 @@ void __stdcall SetUseProgressPlayersThread(bool val)
 
 
 // --- SetUseSoundManagerListenerAsCamera  @006bbd68  body=89  c=0/4 ---
-//   callees: FUN_007101f0, FUN_00710280, FUN_0083524c, GetDMScriptRoot
+//   callees: FUN_007101f0, FUN_0083524c, GetCameraManager, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetUseSoundManagerListenerAsCamera(const val : Boolean) */
@@ -188,7 +188,7 @@ void __stdcall SetUseSoundManagerListenerAsCamera(bool val)
   
   if (val) {
     iVar1 = GetDMScriptRoot();
-    uVar2 = FUN_00710280(*(undefined4 *)(iVar1 + 0x4c));
+    uVar2 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
     iVar1 = GetDMScriptRoot();
     FUN_0083524c(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x88),uVar2);
   }
@@ -204,7 +204,7 @@ void __stdcall SetUseSoundManagerListenerAsCamera(bool val)
 
 
 // --- SetUseSoundManagerListenerAsObject  @006bbdf4  body=89  c=0/4 ---
-//   callees: FUN_007101f0, FUN_00710280, FUN_0083524c, GetDMScriptRoot
+//   callees: FUN_007101f0, FUN_0083524c, GetCameraManager, GetDMScriptRoot
 
 
 /* DWS-native: procedure SetUseSoundManagerListenerAsObject(const val : Boolean) */
@@ -224,7 +224,7 @@ void __stdcall SetUseSoundManagerListenerAsObject(bool val)
   }
   else {
     iVar1 = GetDMScriptRoot();
-    uVar2 = FUN_00710280(*(undefined4 *)(iVar1 + 0x4c));
+    uVar2 = GetCameraManager(*(undefined4 *)(iVar1 + 0x4c));
     iVar1 = GetDMScriptRoot();
     FUN_0083524c(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x88),uVar2);
   }

@@ -164,7 +164,7 @@ int __stdcall WideStringLength(int arg)
 
 
 // --- WideStringLoadStringLocaleTableItem  @0060ebc0  body=104  c=0/5 ---
-//   callees: FUN_00405400, FUN_00405cf8, FUN_004a6e54, FUN_005ddbe8, GetDMScriptRoot
+//   callees: FUN_00405cf8, FUN_004a6e54, FUN_005ddbe8, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: procedure WideStringLoadStringLocaleTableItem(argres: Integer; const skey: String) */
@@ -194,13 +194,13 @@ void __stdcall WideStringLoadStringLocaleTableItem(int argres,char *skey)
   *in_FS_OFFSET = uStack_18;
   puStack_10 = &LAB_0060ec2f;
   puStack_14 = (undefined1 *)0x60ec27;
-  FUN_00405400(&local_8,uStack_18,puVar1);
+  _System_LStrClr(&local_8,uStack_18,puVar1);
   return;
 }
 
 
 // --- WideStringLoadStringLocaleTableListItemByID  @0060edac  body=110  c=0/5 ---
-//   callees: FUN_00405400, FUN_00405cf8, FUN_004a6e54, FUN_005de22c, GetDMScriptRoot
+//   callees: FUN_00405cf8, FUN_004a6e54, FUN_005de22c, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: procedure WideStringLoadStringLocaleTableListItemByID(argres: Integer; const sid,
@@ -235,13 +235,13 @@ void __stdcall WideStringLoadStringLocaleTableListItemByID(int argres,char *sid,
   puVar1 = puStack_18;
   *in_FS_OFFSET = (int)puVar4;
   puStack_18 = &LAB_0060ee21;
-  FUN_00405400(&local_8,puVar4,puVar1);
+  _System_LStrClr(&local_8,puVar4,puVar1);
   return;
 }
 
 
 // --- WideStringLoadStringLocaleTableListItemByIndex  @0060ecb4  body=110  c=0/5 ---
-//   callees: FUN_00405400, FUN_00405cf8, FUN_004a6e54, FUN_005de18c, GetDMScriptRoot
+//   callees: FUN_00405cf8, FUN_004a6e54, FUN_005de18c, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: procedure WideStringLoadStringLocaleTableListItemByIndex(argres, ind: Integer; const
@@ -276,7 +276,7 @@ void __stdcall WideStringLoadStringLocaleTableListItemByIndex(int argres,int ind
   puVar1 = puStack_18;
   *in_FS_OFFSET = (int)puVar4;
   puStack_18 = &LAB_0060ed29;
-  FUN_00405400(&local_8,puVar4,puVar1);
+  _System_LStrClr(&local_8,puVar4,puVar1);
   return;
 }
 
@@ -299,7 +299,7 @@ void __stdcall WideStringLoadToString(char **str,int argres)
 
 
 // --- WideStringLoadToStringCoded  @0060ee54  body=140  c=0/5 ---
-//   callees: FUN_00405400, FUN_004056c8, FUN_00405d84, FUN_0040c950, FUN_004a6e54
+//   callees: FUN_004056c8, FUN_00405d84, FUN_0040c950, FUN_004a6e54, _System_LStrClr
 
 
 /* DWS-native: procedure WideStringLoadToStringCoded(var str: String; argres: Integer) */
@@ -323,7 +323,7 @@ void __stdcall WideStringLoadToStringCoded(char **str,int argres)
   uStack_20 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_20;
   iVar2 = FUN_004a6e54(argres,0,0xff);
-  FUN_00405400(str);
+  _System_LStrClr(str);
   iVar3 = FUN_00405d84(*(undefined4 *)(&DAT_009044d0 + iVar2 * 4));
   if (0 < iVar3) {
     iVar4 = 1;
@@ -339,7 +339,7 @@ void __stdcall WideStringLoadToStringCoded(char **str,int argres)
   *in_FS_OFFSET = uStack_20;
   puStack_18 = &LAB_0060eee7;
   puStack_1c = (undefined1 *)0x60eedf;
-  FUN_00405400(&local_8,uStack_20,puVar1);
+  _System_LStrClr(&local_8,uStack_20,puVar1);
   return;
 }
 

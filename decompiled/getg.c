@@ -207,7 +207,7 @@ int __stdcall GetgDbgInt4(void)
 
 
 // --- GetgDbgString1  @0060f3b4  body=23  c=0/1 ---
-//   callees: FUN_00405454
+//   callees: _System_LStrAsg
 
 
 /* DWS-native: function GetgDbgString1: String */
@@ -218,13 +218,13 @@ char * __stdcall GetgDbgString1(void)
   char *pcVar1;
   undefined4 in_stack_00000004;
   
-  pcVar1 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)PTR_DAT_008fbb48);
+  pcVar1 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)PTR_DAT_008fbb48);
   return pcVar1;
 }
 
 
 // --- GetgDbgString2  @0060f470  body=23  c=0/1 ---
-//   callees: FUN_00405454
+//   callees: _System_LStrAsg
 
 
 /* DWS-native: function GetgDbgString2: String */
@@ -235,13 +235,13 @@ char * __stdcall GetgDbgString2(void)
   char *pcVar1;
   undefined4 in_stack_00000004;
   
-  pcVar1 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)PTR_DAT_008fbc30);
+  pcVar1 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)PTR_DAT_008fbc30);
   return pcVar1;
 }
 
 
 // --- GetgDbgString3  @0060f52c  body=23  c=0/1 ---
-//   callees: FUN_00405454
+//   callees: _System_LStrAsg
 
 
 /* DWS-native: function GetgDbgString3: String */
@@ -252,13 +252,13 @@ char * __stdcall GetgDbgString3(void)
   char *pcVar1;
   undefined4 in_stack_00000004;
   
-  pcVar1 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)PTR_DAT_008fc960);
+  pcVar1 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)PTR_DAT_008fc960);
   return pcVar1;
 }
 
 
 // --- GetgDbgString4  @0060f5e8  body=23  c=0/1 ---
-//   callees: FUN_00405454
+//   callees: _System_LStrAsg
 
 
 /* DWS-native: function GetgDbgString4: String */
@@ -269,7 +269,7 @@ char * __stdcall GetgDbgString4(void)
   char *pcVar1;
   undefined4 in_stack_00000004;
   
-  pcVar1 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)PTR_DAT_008fc460);
+  pcVar1 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)PTR_DAT_008fc460);
   return pcVar1;
 }
 

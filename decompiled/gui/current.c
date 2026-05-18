@@ -282,7 +282,7 @@ void __stdcall GUICurrentGroupDataViewerSelectionBorderTouchLength(float atouchl
 
 
 // --- GetGUICurrentMouseCoord  @006787b8  body=42  c=0/2 ---
-//   callees: FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot
 
 
 /* DWS-native: procedure GetGUICurrentMouseCoord(var ax, ay: Integer) */
@@ -293,7 +293,7 @@ void __stdcall GetGUICurrentMouseCoord(int *ax,int ay)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
   *ax = *(int *)(iVar1 + 0x368);
   *(undefined4 *)ay = *(undefined4 *)(iVar1 + 0x36c);
   return;

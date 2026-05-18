@@ -104,7 +104,7 @@ void __stdcall ParserFreeCurrentStateMachine(void)
 
 
 // --- ParserFreeGameObject  @006e9fe8  body=43  c=0/4 ---
-//   callees: FUN_00706090, FUN_007c32ec, FUN_00866140, GetDMScriptRoot
+//   callees: FUN_007c32ec, FUN_00866140, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure ParserFreeGameObject(const gohandle: Integer) */
@@ -116,7 +116,7 @@ void __stdcall ParserFreeGameObject(int gohandle)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,gohandle);
+  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
   if (iVar2 != 0) {
     iVar2 = FUN_007c32ec(iVar2);
     FUN_00866140(*(undefined4 *)(iVar2 + 0x18));

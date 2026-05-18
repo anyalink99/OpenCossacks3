@@ -148,7 +148,7 @@ GetLibActorDynamicUniformsDataByHandleByIndex
 
 
 // --- GetLibActorHandleByLibActorName  @006b4c08  body=84  c=0/4 ---
-//   callees: FUN_00405400, FUN_004058b0, FUN_00567e5c, GetDMScriptRoot
+//   callees: FUN_004058b0, FUN_00567e5c, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: function GetLibActorHandleByLibActorName(libactorname: String): Integer */
@@ -175,7 +175,7 @@ int __stdcall GetLibActorHandleByLibActorName(char *libactorname)
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006b4c63;
   puStack_10 = (undefined1 *)0x6b4c5b;
-  iVar2 = FUN_00405400(&libactorname,uStack_14,puVar1);
+  iVar2 = _System_LStrClr(&libactorname,uStack_14,puVar1);
   return iVar2;
 }
 
@@ -846,7 +846,7 @@ void __stdcall LibActorGetMeshPoolDistIMByHandle(int libactorhandle)
 
 
 // --- LibActorLoadByHandle  @006b4e80  body=330  c=0/13 ---
-//   callees: FUN_00405400, FUN_004058b0, FUN_00567ac4, FUN_00567db0, FUN_00567e0c, FUN_007063f4, FUN_0078e3e8, FUN_0078edec, ... +5 more
+//   callees: FUN_004058b0, FUN_00567ac4, FUN_00567db0, FUN_00567e0c, FUN_007063f4, FUN_0078e3e8, FUN_0078edec, FUN_0078f8e4, ... +5 more
 
 
 /* DWS-native: procedure LibActorLoadByHandle(libactorhandle: Integer; filename: String) */
@@ -930,7 +930,7 @@ void __stdcall LibActorLoadByHandle(int libactorhandle,char *filename)
   *in_FS_OFFSET = uStack_24;
   puStack_1c = &LAB_006b4fd1;
   puStack_20 = (undefined1 *)0x6b4fc9;
-  FUN_00405400(&filename,uStack_24,puVar1);
+  _System_LStrClr(&filename,uStack_24,puVar1);
   return;
 }
 
@@ -1101,7 +1101,7 @@ void __stdcall LibActorRequestPoolsByHandle(int libactorhandle)
 
 
 // --- LibActorSaveByHandle  @006b4fdc  body=75  c=0/4 ---
-//   callees: FUN_00405400, FUN_004058b0, FUN_007063f4, GetDMScriptRoot
+//   callees: FUN_004058b0, FUN_007063f4, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: procedure LibActorSaveByHandle(libactorhandle: Integer; filename: String) */
@@ -1132,7 +1132,7 @@ void __stdcall LibActorSaveByHandle(int libactorhandle,char *filename)
   *in_FS_OFFSET = uStack_10;
   puStack_8 = &LAB_006b502e;
   puStack_c = (undefined1 *)0x6b5026;
-  FUN_00405400(&filename,uStack_10,puVar1);
+  _System_LStrClr(&filename,uStack_10,puVar1);
   return;
 }
 

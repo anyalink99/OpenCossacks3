@@ -16,7 +16,7 @@
 // =============================================================== //
 
 // --- EnvironmentGetSkyDomeMaterial  @006aeed8  body=43  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710228, GetDMScriptRoot
+//   callees: FUN_00710228, GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: function  EnvironmentGetSkyDomeMaterial: String */
@@ -30,8 +30,8 @@ char * __stdcall EnvironmentGetSkyDomeMaterial(void)
   
   iVar1 = GetDMScriptRoot();
   iVar1 = FUN_00710228(*(undefined4 *)(iVar1 + 0x4c));
-  pcVar2 = (char *)FUN_00405454(in_stack_00000004,
-                                *(undefined4 *)(*(int *)(*(int *)(iVar1 + 0xac) + 0xa0) + 0x3c));
+  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,
+                                   *(undefined4 *)(*(int *)(*(int *)(iVar1 + 0xac) + 0xa0) + 0x3c));
   return pcVar2;
 }
 
@@ -92,7 +92,7 @@ void __stdcall EnvironmentSetSkyDomeMaterial(char *amatname)
 
 
 // --- GetEnvironmentActive  @00602d78  body=35  c=0/2 ---
-//   callees: FUN_00705e08, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetVisualEffectManager
 
 
 /* DWS-native: function GetEnvironmentActive(): Boolean */
@@ -104,10 +104,10 @@ bool __stdcall GetEnvironmentActive(void)
   undefined1 unaff_BL;
   
   GetDMScriptRoot();
-  iVar1 = FUN_00705e08();
+  iVar1 = GetVisualEffectManager();
   if (iVar1 != 0) {
     GetDMScriptRoot();
-    iVar1 = FUN_00705e08();
+    iVar1 = GetVisualEffectManager();
     unaff_BL = *(undefined1 *)(iVar1 + 0xa1);
   }
   return (bool)unaff_BL;
@@ -115,7 +115,7 @@ bool __stdcall GetEnvironmentActive(void)
 
 
 // --- GetEnvironmentVisible  @00602d2c  body=35  c=0/2 ---
-//   callees: FUN_00705e08, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetVisualEffectManager
 
 
 /* DWS-native: function GetEnvironmentVisible(): Boolean */
@@ -127,10 +127,10 @@ bool __stdcall GetEnvironmentVisible(void)
   undefined1 unaff_BL;
   
   GetDMScriptRoot();
-  iVar1 = FUN_00705e08();
+  iVar1 = GetVisualEffectManager();
   if (iVar1 != 0) {
     GetDMScriptRoot();
-    iVar1 = FUN_00705e08();
+    iVar1 = GetVisualEffectManager();
     unaff_BL = *(undefined1 *)(iVar1 + 0xa0);
   }
   return (bool)unaff_BL;
@@ -138,7 +138,7 @@ bool __stdcall GetEnvironmentVisible(void)
 
 
 // --- SetEnvironmentActive  @00602d50  body=40  c=0/2 ---
-//   callees: FUN_00705e08, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetVisualEffectManager
 
 
 /* DWS-native: procedure SetEnvironmentActive(active: boolean) */
@@ -149,10 +149,10 @@ void __stdcall SetEnvironmentActive(bool active)
   int iVar1;
   
   GetDMScriptRoot();
-  iVar1 = FUN_00705e08();
+  iVar1 = GetVisualEffectManager();
   if (iVar1 != 0) {
     GetDMScriptRoot();
-    iVar1 = FUN_00705e08();
+    iVar1 = GetVisualEffectManager();
     *(bool *)(iVar1 + 0xa1) = active;
   }
   return;
@@ -160,7 +160,7 @@ void __stdcall SetEnvironmentActive(bool active)
 
 
 // --- SetEnvironmentVisible  @00602d04  body=40  c=0/2 ---
-//   callees: FUN_00705e08, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetVisualEffectManager
 
 
 /* DWS-native: procedure SetEnvironmentVisible(visible: boolean) */
@@ -171,10 +171,10 @@ void __stdcall SetEnvironmentVisible(bool visible)
   int iVar1;
   
   GetDMScriptRoot();
-  iVar1 = FUN_00705e08();
+  iVar1 = GetVisualEffectManager();
   if (iVar1 != 0) {
     GetDMScriptRoot();
-    iVar1 = FUN_00705e08();
+    iVar1 = GetVisualEffectManager();
     *(bool *)(iVar1 + 0xa0) = visible;
   }
   return;

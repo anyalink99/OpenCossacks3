@@ -90,7 +90,7 @@ void __stdcall MapSetInfoStructStore(bool val)
 
 
 // --- MapSetInitState  @0068a394  body=29  c=0/2 ---
-//   callees: FUN_00405454, GetDMScriptRoot
+//   callees: GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure MapSetInitState(const state: String) */
@@ -101,13 +101,13 @@ void __stdcall MapSetInitState(char *state)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  FUN_00405454(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 0x44,state);
+  _System_LStrAsg(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 0x44,state);
   return;
 }
 
 
 // --- MapSetLoadFullState  @0068a454  body=29  c=0/2 ---
-//   callees: FUN_00405454, GetDMScriptRoot
+//   callees: GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure MapSetLoadFullState(const state : String) */
@@ -118,13 +118,13 @@ void __stdcall MapSetLoadFullState(char *state)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  FUN_00405454(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 0x50,state);
+  _System_LStrAsg(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 0x50,state);
   return;
 }
 
 
 // --- MapSetLoadState  @0068a414  body=29  c=0/2 ---
-//   callees: FUN_00405454, GetDMScriptRoot
+//   callees: GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure MapSetLoadState(const state : String) */
@@ -135,13 +135,13 @@ void __stdcall MapSetLoadState(char *state)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  FUN_00405454(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 0x4c,state);
+  _System_LStrAsg(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 0x4c,state);
   return;
 }
 
 
 // --- MapSetSaveState  @0068a3d4  body=29  c=0/2 ---
-//   callees: FUN_00405454, GetDMScriptRoot
+//   callees: GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure MapSetSaveState(const state : String) */
@@ -152,7 +152,7 @@ void __stdcall MapSetSaveState(char *state)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  FUN_00405454(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 0x48,state);
+  _System_LStrAsg(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 0x48,state);
   return;
 }
 

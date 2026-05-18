@@ -16,7 +16,7 @@
 // =============================================================== //
 
 // --- GetGameObjectBVRayCastIntersectEnabledByHandle  @00655d94  body=35  c=0/3 ---
-//   callees: FUN_00706090, FUN_007cd02c, GetDMScriptRoot
+//   callees: FUN_007cd02c, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: function GetGameObjectBVRayCastIntersectEnabledByHandle(const gohandle: Integer):
@@ -30,7 +30,7 @@ bool __stdcall GetGameObjectBVRayCastIntersectEnabledByHandle(int gohandle)
   undefined1 unaff_BL;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,gohandle);
+  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
   if (iVar2 != 0) {
     unaff_BL = FUN_007cd02c();
   }
@@ -39,7 +39,7 @@ bool __stdcall GetGameObjectBVRayCastIntersectEnabledByHandle(int gohandle)
 
 
 // --- GetGameObjectBVTestEnabledByHandle  @00655308  body=33  c=0/3 ---
-//   callees: FUN_00706090, FUN_007cd0d0, GetDMScriptRoot
+//   callees: FUN_007cd0d0, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: function GetGameObjectBVTestEnabledByHandle(gohandle: Integer): Boolean */
@@ -52,7 +52,7 @@ bool __stdcall GetGameObjectBVTestEnabledByHandle(int gohandle)
   int iVar3;
   
   uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706090(uVar2,gohandle);
+  iVar3 = ValidateGameObjectHandle(uVar2,gohandle);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
@@ -64,7 +64,7 @@ bool __stdcall GetGameObjectBVTestEnabledByHandle(int gohandle)
 
 
 // --- GetGameObjectBVTestShpereRadiusByHandle  @0065534c  body=45  c=0/3 ---
-//   callees: FUN_00706090, FUN_007cd104, GetDMScriptRoot
+//   callees: FUN_007cd104, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: function GetGameObjectBVTestShpereRadiusByHandle(gohandle: Integer): Float */
@@ -77,7 +77,7 @@ float __stdcall GetGameObjectBVTestShpereRadiusByHandle(int gohandle)
   float fVar3;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,gohandle);
+  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
   if (iVar2 == 0) {
     fVar3 = 0.0;
   }
@@ -89,7 +89,7 @@ float __stdcall GetGameObjectBVTestShpereRadiusByHandle(int gohandle)
 
 
 // --- GetGameObjectBVUseTrackNodeByHandle  @00655dfc  body=58  c=0/3 ---
-//   callees: FUN_00706090, FUN_007cd02c, GetDMScriptRoot
+//   callees: FUN_007cd02c, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: function GetGameObjectBVUseTrackNodeByHandle(const gohandle: Integer): Boolean */
@@ -102,7 +102,7 @@ bool __stdcall GetGameObjectBVUseTrackNodeByHandle(int gohandle)
   int iVar3;
   
   uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706090(uVar2,gohandle);
+  iVar3 = ValidateGameObjectHandle(uVar2,gohandle);
   if ((iVar3 != 0) && (cVar1 = FUN_007cd02c(iVar3), cVar1 != '\0')) {
     return (bool)*(undefined1 *)(*(int *)(*(int *)(iVar3 + 200) + 0x1c) + 0x85);
   }
@@ -111,7 +111,7 @@ bool __stdcall GetGameObjectBVUseTrackNodeByHandle(int gohandle)
 
 
 // --- SetGameObjectBVRayCastIntersectEnabledByHandle  @00655db8  body=68  c=0/3 ---
-//   callees: FUN_00706090, FUN_00846754, GetDMScriptRoot
+//   callees: FUN_00846754, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure SetGameObjectBVRayCastIntersectEnabledByHandle(const gohandle: Integer;
@@ -125,7 +125,7 @@ void __stdcall SetGameObjectBVRayCastIntersectEnabledByHandle(int gohandle,bool 
   int iVar3;
   
   uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706090(uVar2,gohandle);
+  iVar3 = ValidateGameObjectHandle(uVar2,gohandle);
   if (iVar3 != 0) {
     cVar1 = FUN_00846754(*(int *)(iVar3 + 200),*(undefined4 *)(*(int *)(iVar3 + 200) + 0x1c));
     if (cVar1 != '\0') {
@@ -137,7 +137,7 @@ void __stdcall SetGameObjectBVRayCastIntersectEnabledByHandle(int gohandle,bool 
 
 
 // --- SetGameObjectBVTestEnabledByHandle  @006552e8  body=32  c=0/3 ---
-//   callees: FUN_00706090, FUN_007cd140, GetDMScriptRoot
+//   callees: FUN_007cd140, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure SetGameObjectBVTestEnabledByHandle(gohandle: Integer; val: Boolean) */
@@ -149,7 +149,7 @@ void __stdcall SetGameObjectBVTestEnabledByHandle(int gohandle,bool val)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,gohandle);
+  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
   if (iVar2 != 0) {
     FUN_007cd140(iVar2,val);
   }
@@ -158,7 +158,7 @@ void __stdcall SetGameObjectBVTestEnabledByHandle(int gohandle,bool val)
 
 
 // --- SetGameObjectBVTestShpereRadiusByHandle  @0065532c  body=32  c=0/3 ---
-//   callees: FUN_00706090, FUN_007cd170, GetDMScriptRoot
+//   callees: FUN_007cd170, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure SetGameObjectBVTestShpereRadiusByHandle(gohandle: Integer; val: Float) */
@@ -170,7 +170,7 @@ void __stdcall SetGameObjectBVTestShpereRadiusByHandle(int gohandle,float val)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,gohandle);
+  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
   if (iVar2 != 0) {
     FUN_007cd170();
   }
@@ -179,7 +179,7 @@ void __stdcall SetGameObjectBVTestShpereRadiusByHandle(int gohandle,float val)
 
 
 // --- SetGameObjectBVUseTrackNodeByHandle  @00655e38  body=57  c=0/3 ---
-//   callees: FUN_00706090, FUN_007cd02c, GetDMScriptRoot
+//   callees: FUN_007cd02c, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure SetGameObjectBVUseTrackNodeByHandle(const gohandle: Integer; const
@@ -193,7 +193,7 @@ void __stdcall SetGameObjectBVUseTrackNodeByHandle(int gohandle,bool cbvusetrack
   int iVar3;
   
   uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706090(uVar2,gohandle);
+  iVar3 = ValidateGameObjectHandle(uVar2,gohandle);
   if (iVar3 != 0) {
     cVar1 = FUN_007cd02c(iVar3);
     if (cVar1 != '\0') {

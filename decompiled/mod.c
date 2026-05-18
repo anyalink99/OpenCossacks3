@@ -68,7 +68,7 @@ int __stdcall ModLibraryGetCountOfFiles(void)
 
 
 // --- ModLibraryGetDatFile  @006b8a38  body=29  c=0/1 ---
-//   callees: FUN_00405454
+//   callees: _System_LStrAsg
 
 
 /* DWS-native: function ModLibraryGetDatFile: string */
@@ -79,14 +79,15 @@ char * __stdcall ModLibraryGetDatFile(void)
   char *pcVar1;
   undefined4 in_stack_00000004;
   
-  pcVar1 = (char *)FUN_00405454(in_stack_00000004,
-                                *(undefined4 *)(*(int *)(*(int *)PTR_DAT_008fc160 + 0x34) + 0x20));
+  pcVar1 = (char *)_System_LStrAsg(in_stack_00000004,
+                                   *(undefined4 *)(*(int *)(*(int *)PTR_DAT_008fc160 + 0x34) + 0x20)
+                                  );
   return pcVar1;
 }
 
 
 // --- ModLibraryGetData  @006b8a94  body=340  c=0/8 ---
-//   callees: FUN_00405424, FUN_00405454, FUN_0040c928, FUN_004266cc, FUN_00892900, FUN_00892978, FUN_00893154, FUN_008933a4
+//   callees: FUN_00405424, FUN_0040c928, FUN_004266cc, FUN_00892900, FUN_00892978, FUN_00893154, FUN_008933a4, _System_LStrAsg
 
 
 /* DWS-native: procedure ModLibraryGetData(libind: integer; var tag, dir, last, tit, ownid, desc,
@@ -131,10 +132,10 @@ ModLibraryGetData(int libind,char **tag,char *dir,char *last,char *tit,char *own
     local_c = *(undefined4 *)(iVar3 + 8);
     local_8 = *(undefined4 *)(iVar3 + 0xc);
     FUN_0040c928(&local_18);
-    FUN_00405454(tag,local_18);
-    FUN_00405454(dir,*(undefined4 *)(iVar3 + 4));
+    _System_LStrAsg(tag,local_18);
+    _System_LStrAsg(dir,*(undefined4 *)(iVar3 + 4));
     FUN_00892900(iVar3,&local_1c);
-    FUN_00405454(last,local_1c);
+    _System_LStrAsg(last,local_1c);
     iVar4 = FUN_00892978(iVar3);
     *numf = iVar4;
     *dis = *(bool *)(iVar3 + 0x14);
@@ -142,18 +143,18 @@ ModLibraryGetData(int libind,char **tag,char *dir,char *last,char *tit,char *own
     *_root = uVar2;
     iVar4 = *(int *)(iVar3 + 0x10);
     if (iVar4 != 0) {
-      FUN_00405454(tit,*(undefined4 *)(iVar4 + 0x38));
+      _System_LStrAsg(tit,*(undefined4 *)(iVar4 + 0x38));
       local_14 = *(undefined4 *)(iVar4 + 0x20);
       local_10 = *(undefined4 *)(iVar4 + 0x24);
       FUN_0040c928(&local_20);
-      FUN_00405454(ownid,local_20);
+      _System_LStrAsg(ownid,local_20);
       iVar4 = *(int *)(iVar3 + 0x10);
-      FUN_00405454(desc,*(undefined4 *)(iVar4 + 0x3c));
+      _System_LStrAsg(desc,*(undefined4 *)(iVar4 + 0x3c));
       FUN_004266cc(*(undefined4 *)(iVar4 + 0x44),&local_24);
-      FUN_00405454(tags,local_24);
+      _System_LStrAsg(tags,local_24);
       iVar3 = *(int *)(iVar3 + 0x10);
-      FUN_00405454(url,*(undefined4 *)(iVar3 + 0x54));
-      FUN_00405454(note,*(undefined4 *)(iVar3 + 4));
+      _System_LStrAsg(url,*(undefined4 *)(iVar3 + 0x54));
+      _System_LStrAsg(note,*(undefined4 *)(iVar3 + 4));
       *(undefined4 *)vis = *(undefined4 *)(iVar3 + 0x30);
       *_acc = *(undefined1 *)(iVar3 + 0x5c);
       *_ban = *(undefined1 *)(iVar3 + 0x34);
@@ -185,7 +186,7 @@ bool __stdcall ModLibraryGetFileExists(char *f)
 
 
 // --- ModLibraryGetIniFile  @006b89f8  body=29  c=0/1 ---
-//   callees: FUN_00405454
+//   callees: _System_LStrAsg
 
 
 /* DWS-native: function ModLibraryGetIniFile: string */
@@ -196,8 +197,9 @@ char * __stdcall ModLibraryGetIniFile(void)
   char *pcVar1;
   undefined4 in_stack_00000004;
   
-  pcVar1 = (char *)FUN_00405454(in_stack_00000004,
-                                *(undefined4 *)(*(int *)(*(int *)PTR_DAT_008fc160 + 0x34) + 0x18));
+  pcVar1 = (char *)_System_LStrAsg(in_stack_00000004,
+                                   *(undefined4 *)(*(int *)(*(int *)PTR_DAT_008fc160 + 0x34) + 0x18)
+                                  );
   return pcVar1;
 }
 
@@ -217,7 +219,7 @@ void __stdcall ModLibraryGetParser(int parser,bool full)
 
 
 // --- ModLibraryGetRootDir  @006b8a18  body=29  c=0/1 ---
-//   callees: FUN_00405454
+//   callees: _System_LStrAsg
 
 
 /* DWS-native: function ModLibraryGetRootDir: string */
@@ -228,8 +230,9 @@ char * __stdcall ModLibraryGetRootDir(void)
   char *pcVar1;
   undefined4 in_stack_00000004;
   
-  pcVar1 = (char *)FUN_00405454(in_stack_00000004,
-                                *(undefined4 *)(*(int *)(*(int *)PTR_DAT_008fc160 + 0x34) + 0x1c));
+  pcVar1 = (char *)_System_LStrAsg(in_stack_00000004,
+                                   *(undefined4 *)(*(int *)(*(int *)PTR_DAT_008fc160 + 0x34) + 0x1c)
+                                  );
   return pcVar1;
 }
 

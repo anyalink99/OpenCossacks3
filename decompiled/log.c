@@ -100,7 +100,7 @@ bool __stdcall IsLogWndCreated(void)
 
 
 // --- Log  @0060dbd8  body=52  c=0/2 ---
-//   callees: FUN_00405400, FUN_008ce9bc
+//   callees: FUN_008ce9bc, _System_LStrClr
 
 
 /* DWS-native: procedure Log(const msg: String) */
@@ -125,7 +125,7 @@ void __stdcall Log(char *msg)
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_0060dc13;
   puStack_10 = (undefined1 *)0x60dc0b;
-  FUN_00405400(&local_8,uStack_14,puVar1);
+  _System_LStrClr(&local_8,uStack_14,puVar1);
   return;
 }
 
@@ -187,7 +187,7 @@ void __stdcall LogDisabled(bool dis)
 
 
 // --- LogEx  @0060dc18  body=52  c=0/2 ---
-//   callees: FUN_00405400, FUN_008ce9a4
+//   callees: FUN_008ce9a4, _System_LStrClr
 
 
 /* DWS-native: procedure LogEx(const msg: String) */
@@ -212,7 +212,7 @@ void __stdcall LogEx(char *msg)
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_0060dc53;
   puStack_10 = (undefined1 *)0x60dc4b;
-  FUN_00405400(&local_8,uStack_14,puVar1);
+  _System_LStrClr(&local_8,uStack_14,puVar1);
   return;
 }
 
@@ -232,7 +232,7 @@ void __stdcall LogGlobalDisabled(bool dis)
 
 
 // --- LogOpen  @0060dcd8  body=75  c=0/3 ---
-//   callees: FUN_00405400, FUN_00405780, FUN_008ce5ec
+//   callees: FUN_00405780, FUN_008ce5ec, _System_LStrClr
 
 
 /* DWS-native: procedure LogOpen(const msg: String) */
@@ -259,7 +259,7 @@ void __stdcall LogOpen(char *msg)
   FUN_00405780(&local_8,3,in_ECX," -----",msg);
   FUN_008ce5ec(local_8);
   *in_FS_OFFSET = pcVar1;
-  FUN_00405400(&local_8,pcVar1,pcVar2,&LAB_0060dd2a);
+  _System_LStrClr(&local_8,pcVar1,pcVar2,&LAB_0060dd2a);
   return;
 }
 

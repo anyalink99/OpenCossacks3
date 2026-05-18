@@ -402,7 +402,7 @@ float __stdcall ParserGetFloatValueByKeyByHandle(int aparser,char *akey)
 
 
 // --- ParserGetFullKeyName  @006eb168  body=51  c=0/4 ---
-//   callees: FUN_00405400, FUN_0070643c, FUN_00895d70, GetDMScriptRoot
+//   callees: FUN_0070643c, FUN_00895d70, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: function ParserGetFullKeyName(aparser: Integer): String */
@@ -418,7 +418,7 @@ char * __stdcall ParserGetFullKeyName(int aparser)
   uVar1 = GetDMScriptRoot();
   iVar2 = FUN_0070643c(uVar1,in_stack_00000008);
   if (iVar2 == 0) {
-    pcVar3 = (char *)FUN_00405400(aparser);
+    pcVar3 = (char *)_System_LStrClr(aparser);
   }
   else {
     pcVar3 = (char *)FUN_00895d70(in_stack_00000008,aparser);
@@ -549,7 +549,7 @@ int __stdcall ParserGetIntValueByKeyByHandle(int aparser,char *akey)
 
 
 // --- ParserGetKeyIndex  @006eb104  body=99  c=0/6 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_0070643c, FUN_008959b0, FUN_00895d5c, GetDMScriptRoot
+//   callees: FUN_0070643c, FUN_008959b0, FUN_00895d5c, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function ParserGetKeyIndex(aparser: Integer; aIndex: Integer): String */
@@ -567,7 +567,7 @@ char * __stdcall ParserGetKeyIndex(int aparser,int aIndex)
   iVar2 = FUN_0070643c(uVar1,aIndex);
   if (iVar2 == 0) {
 LAB_006eb159:
-    pcVar4 = (char *)FUN_00405400(aparser);
+    pcVar4 = (char *)_System_LStrClr(aparser);
   }
   else {
     uVar3 = FUN_008959b0(aIndex);
@@ -576,14 +576,14 @@ LAB_006eb159:
     }
     else if (uVar3 <= in_stack_0000000c) goto LAB_006eb159;
     iVar2 = FUN_00895d5c(aIndex,in_stack_0000000c);
-    pcVar4 = (char *)FUN_00405454(aparser,*(undefined4 *)(iVar2 + 0x14));
+    pcVar4 = (char *)_System_LStrAsg(aparser,*(undefined4 *)(iVar2 + 0x14));
   }
   return pcVar4;
 }
 
 
 // --- ParserGetKeyName  @006eb0d0  body=52  c=0/4 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_0070643c, GetDMScriptRoot
+//   callees: FUN_0070643c, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function ParserGetKeyName(aparser: Integer): String */
@@ -599,10 +599,10 @@ char * __stdcall ParserGetKeyName(int aparser)
   uVar1 = GetDMScriptRoot();
   iVar2 = FUN_0070643c(uVar1,in_stack_00000008);
   if (iVar2 == 0) {
-    pcVar3 = (char *)FUN_00405400(aparser);
+    pcVar3 = (char *)_System_LStrClr(aparser);
   }
   else {
-    pcVar3 = (char *)FUN_00405454(aparser,*(undefined4 *)(in_stack_00000008 + 0x14));
+    pcVar3 = (char *)_System_LStrAsg(aparser,*(undefined4 *)(in_stack_00000008 + 0x14));
   }
   return pcVar3;
 }
@@ -666,7 +666,7 @@ int __stdcall ParserGetParent(int aparser)
 
 
 // --- ParserGetValueByIndex  @006eac64  body=91  c=0/4 ---
-//   callees: FUN_00405454, FUN_008959b0, FUN_00895d5c, GetDMScriptRoot
+//   callees: FUN_008959b0, FUN_00895d5c, GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: function ParserGetValueByIndex(index: Integer): String */
@@ -685,17 +685,17 @@ char * __stdcall ParserGetValueByIndex(int index)
     if (in_stack_00000008 < iVar1) {
       iVar1 = GetDMScriptRoot();
       iVar1 = FUN_00895d5c(*(undefined4 *)(iVar1 + 0x74),in_stack_00000008);
-      pcVar2 = (char *)FUN_00405454(index,*(undefined4 *)(iVar1 + 0x10));
+      pcVar2 = (char *)_System_LStrAsg(index,*(undefined4 *)(iVar1 + 0x10));
       return pcVar2;
     }
   }
-  pcVar2 = (char *)FUN_00405454(index,*(undefined4 *)PTR_DAT_008fc930);
+  pcVar2 = (char *)_System_LStrAsg(index,*(undefined4 *)PTR_DAT_008fc930);
   return pcVar2;
 }
 
 
 // --- ParserGetValueByIndexByHandle  @006eae48  body=89  c=0/5 ---
-//   callees: FUN_00405454, FUN_0070643c, FUN_008959b0, FUN_00895d5c, GetDMScriptRoot
+//   callees: FUN_0070643c, FUN_008959b0, FUN_00895d5c, GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: function ParserGetValueByIndexByHandle(parser, index: Integer): String */
@@ -713,16 +713,16 @@ char * __stdcall ParserGetValueByIndexByHandle(int parser,int index)
   if (((iVar2 != 0) && (-1 < in_stack_0000000c)) &&
      (iVar2 = FUN_008959b0(index), in_stack_0000000c < iVar2)) {
     iVar2 = FUN_00895d5c(index,in_stack_0000000c);
-    pcVar3 = (char *)FUN_00405454(parser,*(undefined4 *)(iVar2 + 0x10));
+    pcVar3 = (char *)_System_LStrAsg(parser,*(undefined4 *)(iVar2 + 0x10));
     return pcVar3;
   }
-  pcVar3 = (char *)FUN_00405454(parser,*(undefined4 *)PTR_DAT_008fc930);
+  pcVar3 = (char *)_System_LStrAsg(parser,*(undefined4 *)PTR_DAT_008fc930);
   return pcVar3;
 }
 
 
 // --- ParserGetValueByKey  @006ea9a8  body=59  c=0/3 ---
-//   callees: FUN_00405454, FUN_00896bac, GetDMScriptRoot
+//   callees: FUN_00896bac, GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: function ParserGetValueByKey(const akey: String): String */
@@ -736,7 +736,7 @@ char * __stdcall ParserGetValueByKey(char *akey)
   
   iVar1 = GetDMScriptRoot();
   if (*(int *)(iVar1 + 0x74) == 0) {
-    pcVar2 = (char *)FUN_00405454(akey,*(undefined4 *)PTR_DAT_008fc930);
+    pcVar2 = (char *)_System_LStrAsg(akey,*(undefined4 *)PTR_DAT_008fc930);
   }
   else {
     iVar1 = GetDMScriptRoot();
@@ -747,7 +747,7 @@ char * __stdcall ParserGetValueByKey(char *akey)
 
 
 // --- ParserGetValueByKeyByHandle  @006eaafc  body=63  c=0/4 ---
-//   callees: FUN_00405454, FUN_0070643c, FUN_00896bac, GetDMScriptRoot
+//   callees: FUN_0070643c, FUN_00896bac, GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: function ParserGetValueByKeyByHandle(aparser: Integer; const akey: String): String */
@@ -763,7 +763,7 @@ char * __stdcall ParserGetValueByKeyByHandle(int aparser,char *akey)
   uVar1 = GetDMScriptRoot();
   iVar2 = FUN_0070643c(uVar1,akey);
   if (iVar2 == 0) {
-    pcVar3 = (char *)FUN_00405454(aparser,*(undefined4 *)PTR_DAT_008fc930);
+    pcVar3 = (char *)_System_LStrAsg(aparser,*(undefined4 *)PTR_DAT_008fc930);
   }
   else {
     pcVar3 = (char *)FUN_00896bac(akey,in_stack_0000000c,0,aparser);

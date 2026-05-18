@@ -35,7 +35,7 @@ int __stdcall RegExprCreate(char *expression)
 
 
 // --- RegExprExec  @0060fbfc  body=47  c=0/2 ---
-//   callees: FUN_0040470c, FUN_004aebfc
+//   callees: FUN_004aebfc, _System_IsClass
 
 
 /* DWS-native: function RegExprExec(const reghnd: Integer; const input: String): Boolean */
@@ -46,7 +46,7 @@ bool __stdcall RegExprExec(int reghnd,char *input)
   char cVar1;
   undefined1 uVar2;
   
-  if ((reghnd != 0) && (cVar1 = FUN_0040470c(reghnd,&PTR_FUN_004aace4), cVar1 != '\0')) {
+  if ((reghnd != 0) && (cVar1 = _System_IsClass(reghnd,&PTR_FUN_004aace4), cVar1 != '\0')) {
     uVar2 = FUN_004aebfc(reghnd,input);
     return (bool)uVar2;
   }
@@ -55,7 +55,7 @@ bool __stdcall RegExprExec(int reghnd,char *input)
 
 
 // --- RegExprExecNext  @0060fc6c  body=44  c=0/2 ---
-//   callees: FUN_0040470c, FUN_004aeda0
+//   callees: FUN_004aeda0, _System_IsClass
 
 
 /* DWS-native: function RegExprExecNext(const reghnd: Integer): Boolean */
@@ -66,7 +66,7 @@ bool __stdcall RegExprExecNext(int reghnd)
   char cVar1;
   undefined1 uVar2;
   
-  if ((reghnd != 0) && (cVar1 = FUN_0040470c(reghnd,&PTR_FUN_004aace4), cVar1 != '\0')) {
+  if ((reghnd != 0) && (cVar1 = _System_IsClass(reghnd,&PTR_FUN_004aace4), cVar1 != '\0')) {
     uVar2 = FUN_004aeda0(reghnd);
     return (bool)uVar2;
   }
@@ -75,7 +75,7 @@ bool __stdcall RegExprExecNext(int reghnd)
 
 
 // --- RegExprExecPos  @0060fc2c  body=61  c=0/3 ---
-//   callees: FUN_0040470c, FUN_004aede0, FUN_004aede8
+//   callees: FUN_004aede0, FUN_004aede8, _System_IsClass
 
 
 /* DWS-native: function RegExprExecPos(const reghnd: Integer; const input: String; offset: Integer):
@@ -87,7 +87,7 @@ bool __stdcall RegExprExecPos(int reghnd,char *input,int offset)
   char cVar1;
   undefined1 uVar2;
   
-  if ((reghnd != 0) && (cVar1 = FUN_0040470c(reghnd,&PTR_FUN_004aace4), cVar1 != '\0')) {
+  if ((reghnd != 0) && (cVar1 = _System_IsClass(reghnd,&PTR_FUN_004aace4), cVar1 != '\0')) {
     FUN_004aede8(reghnd,input);
     uVar2 = FUN_004aede0(reghnd,offset);
     return (bool)uVar2;
@@ -97,7 +97,7 @@ bool __stdcall RegExprExecPos(int reghnd,char *input,int offset)
 
 
 // --- RegExprExpression  @0060fbd0  body=43  c=0/2 ---
-//   callees: FUN_0040470c, FUN_004ab9ec
+//   callees: FUN_004ab9ec, _System_IsClass
 
 
 /* DWS-native: procedure RegExprExpression(const reghnd: Integer; const expression: String) */
@@ -108,7 +108,7 @@ void __stdcall RegExprExpression(int reghnd,char *expression)
   char cVar1;
   
   if (reghnd != 0) {
-    cVar1 = FUN_0040470c(reghnd,&PTR_FUN_004aace4);
+    cVar1 = _System_IsClass(reghnd,&PTR_FUN_004aace4);
     if (cVar1 != '\0') {
       FUN_004ab9ec(reghnd,expression);
     }
@@ -118,7 +118,7 @@ void __stdcall RegExprExpression(int reghnd,char *expression)
 
 
 // --- RegExprFree  @0060fba8  body=40  c=0/2 ---
-//   callees: FUN_00404574, FUN_0040470c
+//   callees: FUN_00404574, _System_IsClass
 
 
 /* DWS-native: procedure RegExprFree(const reghnd: Integer) */
@@ -129,7 +129,7 @@ void __stdcall RegExprFree(int reghnd)
   char cVar1;
   
   if (reghnd != 0) {
-    cVar1 = FUN_0040470c(reghnd,&PTR_FUN_004aace4);
+    cVar1 = _System_IsClass(reghnd,&PTR_FUN_004aace4);
     if (cVar1 != '\0') {
       FUN_00404574(reghnd);
     }
@@ -139,7 +139,7 @@ void __stdcall RegExprFree(int reghnd)
 
 
 // --- RegExprMatch  @0060fd24  body=59  c=0/3 ---
-//   callees: FUN_0040470c, FUN_00405400, FUN_004abb24
+//   callees: FUN_004abb24, _System_IsClass, _System_LStrClr
 
 
 /* DWS-native: function RegExprMatch(const reghnd, idx: Integer): String */
@@ -151,17 +151,17 @@ char * __stdcall RegExprMatch(int reghnd,int idx)
   char *pcVar2;
   undefined4 in_stack_0000000c;
   
-  if ((idx != 0) && (cVar1 = FUN_0040470c(idx,&PTR_FUN_004aace4), cVar1 != '\0')) {
+  if ((idx != 0) && (cVar1 = _System_IsClass(idx,&PTR_FUN_004aace4), cVar1 != '\0')) {
     pcVar2 = (char *)FUN_004abb24(idx,in_stack_0000000c,reghnd);
     return pcVar2;
   }
-  pcVar2 = (char *)FUN_00405400(reghnd);
+  pcVar2 = (char *)_System_LStrClr(reghnd);
   return pcVar2;
 }
 
 
 // --- RegExprMatchCount  @0060fc98  body=44  c=0/2 ---
-//   callees: FUN_0040470c, FUN_004aba94
+//   callees: FUN_004aba94, _System_IsClass
 
 
 /* DWS-native: function RegExprMatchCount(const reghnd: Integer): Integer */
@@ -172,7 +172,7 @@ int __stdcall RegExprMatchCount(int reghnd)
   char cVar1;
   int iVar2;
   
-  if ((reghnd != 0) && (cVar1 = FUN_0040470c(reghnd,&PTR_FUN_004aace4), cVar1 != '\0')) {
+  if ((reghnd != 0) && (cVar1 = _System_IsClass(reghnd,&PTR_FUN_004aace4), cVar1 != '\0')) {
     iVar2 = FUN_004aba94(reghnd);
     return iVar2;
   }
@@ -181,7 +181,7 @@ int __stdcall RegExprMatchCount(int reghnd)
 
 
 // --- RegExprMatchLen  @0060fcf4  body=47  c=0/2 ---
-//   callees: FUN_0040470c, FUN_004abaf4
+//   callees: FUN_004abaf4, _System_IsClass
 
 
 /* DWS-native: function RegExprMatchLen(const reghnd, idx: Integer): Integer */
@@ -192,7 +192,7 @@ int __stdcall RegExprMatchLen(int reghnd,int idx)
   char cVar1;
   int iVar2;
   
-  if ((reghnd != 0) && (cVar1 = FUN_0040470c(reghnd,&PTR_FUN_004aace4), cVar1 != '\0')) {
+  if ((reghnd != 0) && (cVar1 = _System_IsClass(reghnd,&PTR_FUN_004aace4), cVar1 != '\0')) {
     iVar2 = FUN_004abaf4(reghnd,idx);
     return iVar2;
   }
@@ -201,7 +201,7 @@ int __stdcall RegExprMatchLen(int reghnd,int idx)
 
 
 // --- RegExprMatchPos  @0060fcc4  body=47  c=0/2 ---
-//   callees: FUN_0040470c, FUN_004abac0
+//   callees: FUN_004abac0, _System_IsClass
 
 
 /* DWS-native: function RegExprMatchPos(const reghnd, idx: Integer): Integer */
@@ -212,7 +212,7 @@ int __stdcall RegExprMatchPos(int reghnd,int idx)
   char cVar1;
   int iVar2;
   
-  if ((reghnd != 0) && (cVar1 = FUN_0040470c(reghnd,&PTR_FUN_004aace4), cVar1 != '\0')) {
+  if ((reghnd != 0) && (cVar1 = _System_IsClass(reghnd,&PTR_FUN_004aace4), cVar1 != '\0')) {
     iVar2 = FUN_004abac0(reghnd,idx);
     return iVar2;
   }

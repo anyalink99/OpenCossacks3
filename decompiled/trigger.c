@@ -162,7 +162,7 @@ void __stdcall SetTriggerManagerEnabled(bool enabled)
 
 
 // --- TriggerManagerAdd  @006c5e70  body=51  c=0/4 ---
-//   callees: FUN_00405454, FUN_00705dcc, FUN_008610e0, GetDMScriptRoot
+//   callees: FUN_00705dcc, FUN_008610e0, GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure TriggerManagerAdd(const name: String) */
@@ -178,7 +178,7 @@ void __stdcall TriggerManagerAdd(char *name)
     GetDMScriptRoot();
     FUN_00705dcc();
     iVar1 = FUN_008610e0();
-    FUN_00405454(iVar1 + 8,name);
+    _System_LStrAsg(iVar1 + 8,name);
   }
   return;
 }
@@ -229,7 +229,7 @@ void __stdcall TriggerManagerDoRun(void)
 
 
 // --- TriggerManagerEventAdd  @006c5ea4  body=168  c=0/8 ---
-//   callees: FUN_00405454, FUN_00705dcc, FUN_00860340, FUN_00860358, FUN_00860d14, FUN_008610e0, FUN_008611b8, GetDMScriptRoot
+//   callees: FUN_00705dcc, FUN_00860340, FUN_00860358, FUN_00860d14, FUN_008610e0, FUN_008611b8, GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure TriggerManagerEventAdd(const triggername, eventname : String; starttime,
@@ -256,7 +256,7 @@ TriggerManagerEventAdd
       GetDMScriptRoot();
       FUN_00705dcc();
       iVar1 = FUN_008610e0();
-      FUN_00405454(iVar1 + 8,triggername);
+      _System_LStrAsg(iVar1 + 8,triggername);
     }
     iVar3 = FUN_00860358(*(undefined4 *)(iVar1 + 0x18),eventname);
     if (iVar3 == 0) {
@@ -268,7 +268,7 @@ TriggerManagerEventAdd
     *(double *)(iVar3 + 0x28) = (double)period;
     *(undefined1 *)(iVar3 + 0x30) = (undefined1)eventtype;
     *(undefined1 *)(iVar3 + 0x31) = (undefined1)eventmode;
-    FUN_00405454(iVar3 + 0x34,oneventstate);
+    _System_LStrAsg(iVar3 + 0x34,oneventstate);
     *(bool *)(iVar3 + 0x38) = enabled;
   }
   return;

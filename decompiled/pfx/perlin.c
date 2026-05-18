@@ -99,7 +99,7 @@ float __stdcall GetPFXPerlinPFXManagerAspectRatio(char *managername)
 
 
 // --- GetPFXPerlinPFXManagerBlendingMode  @006def18  body=88  c=0/5 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_0075f3c0, FUN_0076046c, GetDMScriptRoot
+//   callees: FUN_0075f3c0, FUN_0076046c, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function GetPFXPerlinPFXManagerBlendingMode(const managername: String): String */
@@ -116,13 +116,13 @@ char * __stdcall GetPFXPerlinPFXManagerBlendingMode(char *managername)
   iVar2 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x50) + 0x88),
                        in_stack_00000008);
   if ((iVar2 != 0) && (cVar1 = FUN_0075f3c0(iVar2), cVar1 == '\x01')) {
-    pcVar3 = (char *)FUN_00405454(managername,
-                                  *(undefined4 *)
-                                   (PTR_PTR_008fc658 +
-                                   (uint)*(byte *)(*(int *)(iVar2 + 0x10) + 0x34) * 4));
+    pcVar3 = (char *)_System_LStrAsg(managername,
+                                     *(undefined4 *)
+                                      (PTR_PTR_008fc658 +
+                                      (uint)*(byte *)(*(int *)(iVar2 + 0x10) + 0x34) * 4));
     return pcVar3;
   }
-  pcVar3 = (char *)FUN_00405400(managername);
+  pcVar3 = (char *)_System_LStrClr(managername);
   return pcVar3;
 }
 
@@ -149,7 +149,7 @@ float __stdcall GetPFXPerlinPFXManagerBrightness(char *managername)
 
 
 // --- GetPFXPerlinPFXManagerColorMode  @006df30c  body=91  c=0/5 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_0075f3c0, FUN_0076046c, GetDMScriptRoot
+//   callees: FUN_0075f3c0, FUN_0076046c, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function GetPFXPerlinPFXManagerColorMode(const managername: String): String */
@@ -166,13 +166,13 @@ char * __stdcall GetPFXPerlinPFXManagerColorMode(char *managername)
   iVar2 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x50) + 0x88),
                        in_stack_00000008);
   if ((iVar2 != 0) && (cVar1 = FUN_0075f3c0(iVar2), cVar1 == '\x01')) {
-    pcVar3 = (char *)FUN_00405454(managername,
-                                  *(undefined4 *)
-                                   (PTR_PTR_008fbc40 +
-                                   (uint)*(byte *)(*(int *)(iVar2 + 0x10) + 0x101) * 4));
+    pcVar3 = (char *)_System_LStrAsg(managername,
+                                     *(undefined4 *)
+                                      (PTR_PTR_008fbc40 +
+                                      (uint)*(byte *)(*(int *)(iVar2 + 0x10) + 0x101) * 4));
     return pcVar3;
   }
-  pcVar3 = (char *)FUN_00405400(managername);
+  pcVar3 = (char *)_System_LStrClr(managername);
   return pcVar3;
 }
 
@@ -411,7 +411,7 @@ float __stdcall GetPFXPerlinPFXManagerRotation(char *managername)
 
 
 // --- GetPFXPerlinPFXManagerShareLibMaterialName  @006df160  body=81  c=0/5 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_0075f3c0, FUN_0076046c, GetDMScriptRoot
+//   callees: FUN_0075f3c0, FUN_0076046c, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function GetPFXPerlinPFXManagerShareLibMaterialName(const managername: String):
@@ -429,10 +429,10 @@ char * __stdcall GetPFXPerlinPFXManagerShareLibMaterialName(char *managername)
   iVar2 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x50) + 0x88),
                        in_stack_00000008);
   if ((iVar2 != 0) && (cVar1 = FUN_0075f3c0(iVar2), cVar1 == '\x01')) {
-    pcVar3 = (char *)FUN_00405454(managername,*(undefined4 *)(*(int *)(iVar2 + 0x10) + 0xf8));
+    pcVar3 = (char *)_System_LStrAsg(managername,*(undefined4 *)(*(int *)(iVar2 + 0x10) + 0xf8));
     return pcVar3;
   }
-  pcVar3 = (char *)FUN_00405400(managername);
+  pcVar3 = (char *)_System_LStrClr(managername);
   return pcVar3;
 }
 
@@ -459,7 +459,7 @@ float __stdcall GetPFXPerlinPFXManagerSmoothness(char *managername)
 
 
 // --- GetPFXPerlinPFXManagerSpritesPerTexture  @006df768  body=91  c=0/5 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_0075f3c0, FUN_0076046c, GetDMScriptRoot
+//   callees: FUN_0075f3c0, FUN_0076046c, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function GetPFXPerlinPFXManagerSpritesPerTexture(const managername: String): String
@@ -477,13 +477,13 @@ char * __stdcall GetPFXPerlinPFXManagerSpritesPerTexture(char *managername)
   iVar2 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x50) + 0x88),
                        in_stack_00000008);
   if ((iVar2 != 0) && (cVar1 = FUN_0075f3c0(iVar2), cVar1 == '\x01')) {
-    pcVar3 = (char *)FUN_00405454(managername,
-                                  *(undefined4 *)
-                                   (PTR_PTR_008fc288 +
-                                   (uint)*(byte *)(*(int *)(iVar2 + 0x10) + 0x100) * 4));
+    pcVar3 = (char *)_System_LStrAsg(managername,
+                                     *(undefined4 *)
+                                      (PTR_PTR_008fc288 +
+                                      (uint)*(byte *)(*(int *)(iVar2 + 0x10) + 0x100) * 4));
     return pcVar3;
   }
-  pcVar3 = (char *)FUN_00405400(managername);
+  pcVar3 = (char *)_System_LStrClr(managername);
   return pcVar3;
 }
 

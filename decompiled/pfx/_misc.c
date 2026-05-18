@@ -93,7 +93,7 @@ bool __stdcall GetPFXManagerExisted(char *managername)
 
 
 // --- GetPFXManagerType  @006deb1c  body=80  c=0/5 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_0075f3c0, FUN_0076046c, GetDMScriptRoot
+//   callees: FUN_0075f3c0, FUN_0076046c, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function GetPFXManagerType(const managername: String): String */
@@ -110,12 +110,12 @@ char * __stdcall GetPFXManagerType(char *managername)
   iVar1 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x50) + 0x88),
                        in_stack_00000008);
   if (iVar1 == 0) {
-    pcVar3 = (char *)FUN_00405400(managername);
+    pcVar3 = (char *)_System_LStrClr(managername);
   }
   else {
     uVar2 = FUN_0075f3c0(iVar1);
-    pcVar3 = (char *)FUN_00405454(managername,*(undefined4 *)(PTR_PTR_008fbdf4 + (uVar2 & 0x7f) * 4)
-                                 );
+    pcVar3 = (char *)_System_LStrAsg(managername,
+                                     *(undefined4 *)(PTR_PTR_008fbdf4 + (uVar2 & 0x7f) * 4));
   }
   return pcVar3;
 }

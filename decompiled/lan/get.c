@@ -28,7 +28,7 @@
 // =============================================================== //
 
 // --- LanGetClientHostByIndex  @00685554  body=96  c=0/5 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_005baae0, FUN_005bab34, GetDMScriptRoot
+//   callees: FUN_005baae0, FUN_005bab34, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function LanGetClientHostByIndex(aindex: Integer): String */
@@ -48,12 +48,12 @@ char * __stdcall LanGetClientHostByIndex(int aindex)
   }
   else if (uVar2 <= in_stack_00000008) {
 LAB_006855a7:
-    pcVar3 = (char *)FUN_00405400(aindex,uVar2);
+    pcVar3 = (char *)_System_LStrClr(aindex,uVar2);
     return pcVar3;
   }
   iVar1 = GetDMScriptRoot((int)uVar2 >> 0x1f);
   iVar1 = FUN_005baae0(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c),in_stack_00000008);
-  pcVar3 = (char *)FUN_00405454(aindex,*(undefined4 *)(iVar1 + 8));
+  pcVar3 = (char *)_System_LStrAsg(aindex,*(undefined4 *)(iVar1 + 8));
   return pcVar3;
 }
 
@@ -116,7 +116,7 @@ int __stdcall LanGetClientIndexByID(int aid)
 
 
 // --- LanGetClientNameByIndex  @006855b4  body=96  c=0/5 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_005baae0, FUN_005bab34, GetDMScriptRoot
+//   callees: FUN_005baae0, FUN_005bab34, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function LanGetClientNameByIndex(aindex: Integer): String */
@@ -136,18 +136,18 @@ char * __stdcall LanGetClientNameByIndex(int aindex)
   }
   else if (uVar2 <= in_stack_00000008) {
 LAB_00685607:
-    pcVar3 = (char *)FUN_00405400(aindex,uVar2);
+    pcVar3 = (char *)_System_LStrClr(aindex,uVar2);
     return pcVar3;
   }
   iVar1 = GetDMScriptRoot((int)uVar2 >> 0x1f);
   iVar1 = FUN_005baae0(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c),in_stack_00000008);
-  pcVar3 = (char *)FUN_00405454(aindex,*(undefined4 *)(iVar1 + 8));
+  pcVar3 = (char *)_System_LStrAsg(aindex,*(undefined4 *)(iVar1 + 8));
   return pcVar3;
 }
 
 
 // --- LanGetClientPlayerNameByIndex  @006856ac  body=96  c=0/5 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_005baae0, FUN_005bab34, GetDMScriptRoot
+//   callees: FUN_005baae0, FUN_005bab34, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function LanGetClientPlayerNameByIndex(aindex: Integer): String */
@@ -167,12 +167,12 @@ char * __stdcall LanGetClientPlayerNameByIndex(int aindex)
   }
   else if (uVar2 <= in_stack_00000008) {
 LAB_006856ff:
-    pcVar3 = (char *)FUN_00405400(aindex,uVar2);
+    pcVar3 = (char *)_System_LStrClr(aindex,uVar2);
     return pcVar3;
   }
   iVar1 = GetDMScriptRoot((int)uVar2 >> 0x1f);
   iVar1 = FUN_005baae0(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c),in_stack_00000008);
-  pcVar3 = (char *)FUN_00405454(aindex,*(undefined4 *)(iVar1 + 4));
+  pcVar3 = (char *)_System_LStrAsg(aindex,*(undefined4 *)(iVar1 + 4));
   return pcVar3;
 }
 

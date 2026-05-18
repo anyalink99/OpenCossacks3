@@ -41,7 +41,7 @@
 // =============================================================== //
 
 // --- CurrentState  @006c3124  body=56  c=0/3 ---
-//   callees: FUN_00405400, FUN_00405454, GetDMScriptRoot
+//   callees: GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function CurrentState(): String */
@@ -55,12 +55,12 @@ char * __stdcall CurrentState(void)
   
   iVar1 = GetDMScriptRoot();
   if (*(int *)(*(int *)(iVar1 + 0x50) + 8) == 0) {
-    pcVar2 = (char *)FUN_00405400(in_stack_00000004);
+    pcVar2 = (char *)_System_LStrClr(in_stack_00000004);
   }
   else {
     iVar1 = GetDMScriptRoot();
-    pcVar2 = (char *)FUN_00405454(in_stack_00000004,
-                                  *(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x50) + 8) + 8));
+    pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,
+                                     *(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x50) + 8) + 8));
   }
   return pcVar2;
 }
@@ -88,7 +88,7 @@ int __stdcall CurrentStateOwner(void)
 
 
 // --- GetCurrentAIRegionHandle  @006aef28  body=33  c=0/2 ---
-//   callees: FUN_00705de0, GetDMScriptRoot
+//   callees: GetAIRegionManager, GetDMScriptRoot
 
 
 /* DWS-native: function GetCurrentAIRegionHandle: Integer) */
@@ -99,10 +99,10 @@ int __stdcall GetCurrentAIRegionHandle(void)
   int iVar1;
   
   GetDMScriptRoot();
-  iVar1 = FUN_00705de0();
+  iVar1 = GetAIRegionManager();
   if (*(int *)(iVar1 + 0x44) != 0) {
     GetDMScriptRoot();
-    iVar1 = FUN_00705de0();
+    iVar1 = GetAIRegionManager();
     return *(int *)(iVar1 + 0x44);
   }
   return 0;
@@ -110,7 +110,7 @@ int __stdcall GetCurrentAIRegionHandle(void)
 
 
 // --- GetCurrentAIRegionIncludeEvent  @006a92ec  body=33  c=0/2 ---
-//   callees: FUN_00705de0, GetDMScriptRoot
+//   callees: GetAIRegionManager, GetDMScriptRoot
 
 
 /* DWS-native: function GetCurrentAIRegionIncludeEvent:Boolean */
@@ -121,10 +121,10 @@ bool __stdcall GetCurrentAIRegionIncludeEvent(void)
   int iVar1;
   
   GetDMScriptRoot();
-  iVar1 = FUN_00705de0();
+  iVar1 = GetAIRegionManager();
   if (*(int *)(iVar1 + 0x44) != 0) {
     GetDMScriptRoot();
-    iVar1 = FUN_00705de0();
+    iVar1 = GetAIRegionManager();
     return (bool)*(undefined1 *)(iVar1 + 0x48);
   }
   return false;
@@ -132,7 +132,7 @@ bool __stdcall GetCurrentAIRegionIncludeEvent(void)
 
 
 // --- GetCurrentAIRegionName  @006a92b0  body=60  c=0/4 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_00705de0, GetDMScriptRoot
+//   callees: GetAIRegionManager, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function GetCurrentAIRegionName:String */
@@ -145,21 +145,22 @@ char * __stdcall GetCurrentAIRegionName(void)
   undefined4 in_stack_00000004;
   
   GetDMScriptRoot();
-  iVar1 = FUN_00705de0();
+  iVar1 = GetAIRegionManager();
   if (*(int *)(iVar1 + 0x44) == 0) {
-    pcVar2 = (char *)FUN_00405400(in_stack_00000004);
+    pcVar2 = (char *)_System_LStrClr(in_stack_00000004);
   }
   else {
     GetDMScriptRoot();
-    iVar1 = FUN_00705de0();
-    pcVar2 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)(*(int *)(iVar1 + 0x44) + 0xc));
+    iVar1 = GetAIRegionManager();
+    pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(*(int *)(iVar1 + 0x44) + 0xc)
+                                    );
   }
   return pcVar2;
 }
 
 
 // --- GetCurrentColorTableIndex  @00603978  body=20  c=0/2 ---
-//   callees: FUN_00705e08, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetVisualEffectManager
 
 
 /* DWS-native: function GetCurrentColorTableIndex : Integer */
@@ -170,7 +171,7 @@ int __stdcall GetCurrentColorTableIndex(void)
   int iVar1;
   
   GetDMScriptRoot();
-  iVar1 = FUN_00705e08();
+  iVar1 = GetVisualEffectManager();
   return *(int *)(*(int *)(iVar1 + 0xa8) + 0x40);
 }
 
@@ -209,7 +210,7 @@ int __stdcall GetCurrentHDRIndex(void)
 
 
 // --- GetCurrentMapFileName  @006ac3a4  body=80  c=0/4 ---
-//   callees: FUN_00405400, FUN_0047cf44, FUN_00846868, GetDMScriptRoot
+//   callees: FUN_0047cf44, FUN_00846868, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: function GetCurrentMapFileName(): String */
@@ -241,7 +242,7 @@ char * __stdcall GetCurrentMapFileName(void)
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006ac3fb;
   puStack_10 = (undefined1 *)0x6ac3f3;
-  pcVar4 = (char *)FUN_00405400(&local_8,uStack_14,puVar1);
+  pcVar4 = (char *)_System_LStrClr(&local_8,uStack_14,puVar1);
   return pcVar4;
 }
 
@@ -285,7 +286,7 @@ int __stdcall GetCurrentPHDRIndex(void)
 
 
 // --- GetCurrentPlayerName  @00694e68  body=55  c=0/5 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_00705d38, FUN_00705d90, GetDMScriptRoot
+//   callees: FUN_00705d90, GetCurrentExecutionTarget, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function GetCurrentPlayerName(): String */
@@ -301,12 +302,12 @@ char * __stdcall GetCurrentPlayerName(void)
   GetDMScriptRoot();
   cVar1 = FUN_00705d90();
   if (cVar1 == '\0') {
-    pcVar3 = (char *)FUN_00405400(in_stack_00000004);
+    pcVar3 = (char *)_System_LStrClr(in_stack_00000004);
   }
   else {
     GetDMScriptRoot();
-    iVar2 = FUN_00705d38();
-    pcVar3 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)(iVar2 + 0xc));
+    iVar2 = GetCurrentExecutionTarget();
+    pcVar3 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(iVar2 + 0xc));
   }
   return pcVar3;
 }
@@ -329,7 +330,7 @@ int __stdcall GetCurrentResolutionMode(void)
 
 
 // --- GetCurrentStateFileName  @006c538c  body=87  c=0/3 ---
-//   callees: FUN_00405454, FUN_00864888, GetDMScriptRoot
+//   callees: FUN_00864888, GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: function GetCurrentStateFileName: String */
@@ -348,13 +349,15 @@ char * __stdcall GetCurrentStateFileName(void)
     cVar1 = FUN_00864888(*(undefined4 *)(*(int *)(iVar2 + 0x50) + 8));
     if (cVar1 != '\0') {
       iVar2 = GetDMScriptRoot();
-      pcVar3 = (char *)FUN_00405454(in_stack_00000004,
-                                    *(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x50) + 8) + 0x14));
+      pcVar3 = (char *)_System_LStrAsg(in_stack_00000004,
+                                       *(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x50) + 8) + 0x14))
+      ;
       return pcVar3;
     }
   }
   iVar2 = GetDMScriptRoot();
-  pcVar3 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)(*(int *)(iVar2 + 0x50) + 0x20));
+  pcVar3 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(*(int *)(iVar2 + 0x50) + 0x20))
+  ;
   return pcVar3;
 }
 
@@ -414,7 +417,7 @@ bool __stdcall GetCurrentStateIsUsedFile(void)
 
 
 // --- GetCurrentStateMachineFileName  @006c53e4  body=26  c=0/2 ---
-//   callees: FUN_00405454, GetDMScriptRoot
+//   callees: GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: function GetCurrentStateMachineFileName: String */
@@ -427,7 +430,8 @@ char * __stdcall GetCurrentStateMachineFileName(void)
   undefined4 in_stack_00000004;
   
   iVar1 = GetDMScriptRoot();
-  pcVar2 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)(*(int *)(iVar1 + 0x50) + 0x20));
+  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(*(int *)(iVar1 + 0x50) + 0x20))
+  ;
   return pcVar2;
 }
 
@@ -449,7 +453,7 @@ int __stdcall GetCurrentStateMachineHandle(void)
 
 
 // --- GetCurrentStateName  @006c5350  body=47  c=0/3 ---
-//   callees: FUN_00405400, FUN_00863b2c, GetDMScriptRoot
+//   callees: FUN_00863b2c, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: function GetCurrentStateName: String */
@@ -463,7 +467,7 @@ char * __stdcall GetCurrentStateName(void)
   
   iVar1 = GetDMScriptRoot();
   if (*(int *)(iVar1 + 0x50) == 0) {
-    pcVar2 = (char *)FUN_00405400(in_stack_00000004);
+    pcVar2 = (char *)_System_LStrClr(in_stack_00000004);
   }
   else {
     iVar1 = GetDMScriptRoot();
@@ -474,7 +478,7 @@ char * __stdcall GetCurrentStateName(void)
 
 
 // --- GetCurrentStateUsedFileName  @006c5424  body=56  c=0/3 ---
-//   callees: FUN_00405400, FUN_00405454, GetDMScriptRoot
+//   callees: GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function GetCurrentStateUsedFileName: String */
@@ -488,12 +492,12 @@ char * __stdcall GetCurrentStateUsedFileName(void)
   
   iVar1 = GetDMScriptRoot();
   if (*(int *)(*(int *)(iVar1 + 0x50) + 8) == 0) {
-    pcVar2 = (char *)FUN_00405400(in_stack_00000004);
+    pcVar2 = (char *)_System_LStrClr(in_stack_00000004);
   }
   else {
     iVar1 = GetDMScriptRoot();
-    pcVar2 = (char *)FUN_00405454(in_stack_00000004,
-                                  *(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x50) + 8) + 0x14));
+    pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,
+                                     *(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x50) + 8) + 0x14));
   }
   return pcVar2;
 }
@@ -542,7 +546,7 @@ int __stdcall GetCurrentWaterIndex(void)
 
 
 // --- GetCurrentWaterName  @00603bd4  body=53  c=0/3 ---
-//   callees: FUN_00405400, FUN_00851c0c, GetDMScriptRoot
+//   callees: FUN_00851c0c, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: function GetCurrentWaterName : String */
@@ -556,7 +560,7 @@ char * __stdcall GetCurrentWaterName(void)
   
   iVar1 = GetDMScriptRoot();
   if (*(int *)(iVar1 + 0x4c) == 0) {
-    pcVar2 = (char *)FUN_00405400(in_stack_00000004);
+    pcVar2 = (char *)_System_LStrClr(in_stack_00000004);
   }
   else {
     iVar1 = GetDMScriptRoot();
@@ -586,7 +590,7 @@ float __stdcall GetCurrentWaterOffset(void)
 
 
 // --- SetCurrentColorTableIndex  @00603958  body=31  c=0/3 ---
-//   callees: FUN_005883e4, FUN_00705e08, GetDMScriptRoot
+//   callees: FUN_005883e4, GetDMScriptRoot, GetVisualEffectManager
 
 
 /* DWS-native: procedure SetCurrentColorTableIndex(index : Integer) */
@@ -597,7 +601,7 @@ void __stdcall SetCurrentColorTableIndex(int index)
   int iVar1;
   
   GetDMScriptRoot();
-  iVar1 = FUN_00705e08();
+  iVar1 = GetVisualEffectManager();
   FUN_005883e4(*(undefined4 *)(iVar1 + 0xa8),index);
   return;
 }

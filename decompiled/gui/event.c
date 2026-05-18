@@ -78,7 +78,7 @@
 // =============================================================== //
 
 // --- GUIEventAccepted  @0067dc08  body=48  c=0/4 ---
-//   callees: FUN_007061c8, FUN_00710248, FUN_00770ff0, GetDMScriptRoot
+//   callees: FUN_00770ff0, GetCollectionItemByIndex, GetDMScriptRoot, GetGUIRoot
 
 
 /* DWS-native: procedure GUIEventAccepted(index: Integer) */
@@ -91,10 +91,10 @@ void __stdcall GUIEventAccepted(int index)
   int iVar3;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007061c8(uVar1,index);
+  iVar2 = GetCollectionItemByIndex(uVar1,index);
   if (iVar2 != 0) {
     iVar3 = GetDMScriptRoot();
-    uVar1 = FUN_00710248(*(undefined4 *)(iVar3 + 0x4c));
+    uVar1 = GetGUIRoot(*(undefined4 *)(iVar3 + 0x4c));
     FUN_00770ff0(uVar1,iVar2);
   }
   return;
@@ -102,7 +102,7 @@ void __stdcall GUIEventAccepted(int index)
 
 
 // --- GUIEventInfo  @0067dc6c  body=44  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: function GUIEventInfo: String */
@@ -115,16 +115,16 @@ char * __stdcall GUIEventInfo(void)
   undefined4 in_stack_00000004;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  pcVar2 = (char *)FUN_00405454(in_stack_00000004,
-                                *(undefined4 *)
-                                 (PTR_PTR_008fbae0 + (uint)*(byte *)(iVar1 + 0x390) * 4));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,
+                                   *(undefined4 *)
+                                    (PTR_PTR_008fbae0 + (uint)*(byte *)(iVar1 + 0x390) * 4));
   return pcVar2;
 }
 
 
 // --- GUIEventSender  @0067dc98  body=20  c=0/2 ---
-//   callees: FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot
 
 
 /* DWS-native: function GUIEventSender: Integer */
@@ -135,13 +135,13 @@ int __stdcall GUIEventSender(void)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
   return *(int *)(iVar1 + 0x398);
 }
 
 
 // --- GUIEventToInherited  @0067dbd4  body=52  c=0/4 ---
-//   callees: FUN_007061c8, FUN_00710248, FUN_00770f4c, GetDMScriptRoot
+//   callees: FUN_00770f4c, GetCollectionItemByIndex, GetDMScriptRoot, GetGUIRoot
 
 
 /* DWS-native: function GUIEventToInherited(index: Integer): Boolean */
@@ -155,13 +155,13 @@ bool __stdcall GUIEventToInherited(int index)
   int iVar4;
   
   uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_007061c8(uVar2,index);
+  iVar3 = GetCollectionItemByIndex(uVar2,index);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
   else {
     iVar4 = GetDMScriptRoot();
-    uVar2 = FUN_00710248(*(undefined4 *)(iVar4 + 0x4c));
+    uVar2 = GetGUIRoot(*(undefined4 *)(iVar4 + 0x4c));
     uVar1 = FUN_00770f4c(uVar2,iVar3);
   }
   return (bool)uVar1;
@@ -169,7 +169,7 @@ bool __stdcall GUIEventToInherited(int index)
 
 
 // --- GUIEventToParent  @0067dba0  body=52  c=0/4 ---
-//   callees: FUN_007061c8, FUN_00710248, FUN_00770ed4, GetDMScriptRoot
+//   callees: FUN_00770ed4, GetCollectionItemByIndex, GetDMScriptRoot, GetGUIRoot
 
 
 /* DWS-native: function GUIEventToParent(index: Integer): Boolean */
@@ -183,13 +183,13 @@ bool __stdcall GUIEventToParent(int index)
   int iVar4;
   
   uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_007061c8(uVar2,index);
+  iVar3 = GetCollectionItemByIndex(uVar2,index);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
   else {
     iVar4 = GetDMScriptRoot();
-    uVar2 = FUN_00710248(*(undefined4 *)(iVar4 + 0x4c));
+    uVar2 = GetGUIRoot(*(undefined4 *)(iVar4 + 0x4c));
     uVar1 = FUN_00770ed4(uVar2,iVar3);
   }
   return (bool)uVar1;
@@ -197,7 +197,7 @@ bool __stdcall GUIEventToParent(int index)
 
 
 // --- GetGUIEventMouseWheelDelta  @0067de00  body=20  c=0/2 ---
-//   callees: FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot
 
 
 /* DWS-native: function GetGUIEventMouseWheelDelta: Integer */
@@ -208,13 +208,13 @@ int __stdcall GetGUIEventMouseWheelDelta(void)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
   return *(int *)(iVar1 + 0x3a4);
 }
 
 
 // --- GetGUIEventStateOnAfterFullLoadMap  @0067c0a4  body=34  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: function GetGUIEventStateOnAfterFullLoadMap: String */
@@ -227,14 +227,14 @@ char * __stdcall GetGUIEventStateOnAfterFullLoadMap(void)
   undefined4 in_stack_00000004;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  pcVar2 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)(iVar1 + 0x33c));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(iVar1 + 0x33c));
   return pcVar2;
 }
 
 
 // --- GetGUIEventStateOnAfterLoadMap  @0067c080  body=34  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: function GetGUIEventStateOnAfterLoadMap: String */
@@ -247,14 +247,14 @@ char * __stdcall GetGUIEventStateOnAfterLoadMap(void)
   undefined4 in_stack_00000004;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  pcVar2 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)(iVar1 + 0x338));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(iVar1 + 0x338));
   return pcVar2;
 }
 
 
 // --- GetGUIEventStateOnAfterSaveMap  @0067c0ec  body=34  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: function GetGUIEventStateOnAfterSaveMap: String */
@@ -267,14 +267,14 @@ char * __stdcall GetGUIEventStateOnAfterSaveMap(void)
   undefined4 in_stack_00000004;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  pcVar2 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)(iVar1 + 0x344));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(iVar1 + 0x344));
   return pcVar2;
 }
 
 
 // --- GetGUIEventStateOnBeforeCmdExecute  @0067bf3c  body=34  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: function GetGUIEventStateOnBeforeCmdExecute: String */
@@ -287,14 +287,14 @@ char * __stdcall GetGUIEventStateOnBeforeCmdExecute(void)
   undefined4 in_stack_00000004;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  pcVar2 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)(iVar1 + 0x31c));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(iVar1 + 0x31c));
   return pcVar2;
 }
 
 
 // --- GetGUIEventStateOnBeforeLoadMap  @0067c05c  body=34  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: function GetGUIEventStateOnBeforeLoadMap: String */
@@ -307,14 +307,14 @@ char * __stdcall GetGUIEventStateOnBeforeLoadMap(void)
   undefined4 in_stack_00000004;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  pcVar2 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)(iVar1 + 0x334));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(iVar1 + 0x334));
   return pcVar2;
 }
 
 
 // --- GetGUIEventStateOnBeforeSaveMap  @0067c0c8  body=34  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: function GetGUIEventStateOnBeforeSaveMap: String */
@@ -327,14 +327,14 @@ char * __stdcall GetGUIEventStateOnBeforeSaveMap(void)
   undefined4 in_stack_00000004;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  pcVar2 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)(iVar1 + 0x340));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(iVar1 + 0x340));
   return pcVar2;
 }
 
 
 // --- GetGUIEventStateOnBeginSelection  @0067be88  body=34  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: function GetGUIEventStateOnBeginSelection: String */
@@ -347,14 +347,14 @@ char * __stdcall GetGUIEventStateOnBeginSelection(void)
   undefined4 in_stack_00000004;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  pcVar2 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)(iVar1 + 0x308));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(iVar1 + 0x308));
   return pcVar2;
 }
 
 
 // --- GetGUIEventStateOnCameraDistance  @0067bef4  body=34  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: function GetGUIEventStateOnCameraDistance: String */
@@ -367,14 +367,14 @@ char * __stdcall GetGUIEventStateOnCameraDistance(void)
   undefined4 in_stack_00000004;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  pcVar2 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)(iVar1 + 0x314));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(iVar1 + 0x314));
   return pcVar2;
 }
 
 
 // --- GetGUIEventStateOnCameraRotate  @0067bed0  body=34  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: function GetGUIEventStateOnCameraRotate: String */
@@ -387,14 +387,14 @@ char * __stdcall GetGUIEventStateOnCameraRotate(void)
   undefined4 in_stack_00000004;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  pcVar2 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)(iVar1 + 0x310));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(iVar1 + 0x310));
   return pcVar2;
 }
 
 
 // --- GetGUIEventStateOnChange  @0067bff0  body=34  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: function GetGUIEventStateOnChange: String */
@@ -407,14 +407,14 @@ char * __stdcall GetGUIEventStateOnChange(void)
   undefined4 in_stack_00000004;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  pcVar2 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)(iVar1 + 0x328));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(iVar1 + 0x328));
   return pcVar2;
 }
 
 
 // --- GetGUIEventStateOnClickGUI  @0067bd68  body=34  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: function GetGUIEventStateOnClickGUI: String */
@@ -427,14 +427,14 @@ char * __stdcall GetGUIEventStateOnClickGUI(void)
   undefined4 in_stack_00000004;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  pcVar2 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)(iVar1 + 0x2d8));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(iVar1 + 0x2d8));
   return pcVar2;
 }
 
 
 // --- GetGUIEventStateOnCmdExecute  @0067bf18  body=34  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: function GetGUIEventStateOnCmdExecute: String */
@@ -447,14 +447,14 @@ char * __stdcall GetGUIEventStateOnCmdExecute(void)
   undefined4 in_stack_00000004;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  pcVar2 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)(iVar1 + 0x318));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(iVar1 + 0x318));
   return pcVar2;
 }
 
 
 // --- GetGUIEventStateOnCreateGUI  @0067bcb4  body=34  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: function GetGUIEventStateOnCreateGUI: String */
@@ -467,14 +467,14 @@ char * __stdcall GetGUIEventStateOnCreateGUI(void)
   undefined4 in_stack_00000004;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  pcVar2 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)(iVar1 + 0x2c4));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(iVar1 + 0x2c4));
   return pcVar2;
 }
 
 
 // --- GetGUIEventStateOnDestroyGUI  @0067bcd8  body=34  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: function GetGUIEventStateOnDestroyGUI: String */
@@ -487,14 +487,14 @@ char * __stdcall GetGUIEventStateOnDestroyGUI(void)
   undefined4 in_stack_00000004;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  pcVar2 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)(iVar1 + 0x2c8));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(iVar1 + 0x2c8));
   return pcVar2;
 }
 
 
 // --- GetGUIEventStateOnEndSelection  @0067beac  body=34  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: function GetGUIEventStateOnEndSelection: String */
@@ -507,14 +507,14 @@ char * __stdcall GetGUIEventStateOnEndSelection(void)
   undefined4 in_stack_00000004;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  pcVar2 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)(iVar1 + 0x30c));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(iVar1 + 0x30c));
   return pcVar2;
 }
 
 
 // --- GetGUIEventStateOnGUIHookEvent  @0067c038  body=34  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: function GetGUIEventStateOnGUIHookEvent: String */
@@ -527,14 +527,14 @@ char * __stdcall GetGUIEventStateOnGUIHookEvent(void)
   undefined4 in_stack_00000004;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  pcVar2 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)(iVar1 + 0x330));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(iVar1 + 0x330));
   return pcVar2;
 }
 
 
 // --- GetGUIEventStateOnHintGUI  @0067be40  body=34  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: function GetGUIEventStateOnHintGUI: String */
@@ -547,14 +547,14 @@ char * __stdcall GetGUIEventStateOnHintGUI(void)
   undefined4 in_stack_00000004;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  pcVar2 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)(iVar1 + 0x2fc));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(iVar1 + 0x2fc));
   return pcVar2;
 }
 
 
 // --- GetGUIEventStateOnKeyDown  @0067bfcc  body=34  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: function GetGUIEventStateOnKeyDown: String */
@@ -567,14 +567,14 @@ char * __stdcall GetGUIEventStateOnKeyDown(void)
   undefined4 in_stack_00000004;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  pcVar2 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)(iVar1 + 0x324));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(iVar1 + 0x324));
   return pcVar2;
 }
 
 
 // --- GetGUIEventStateOnLanChange  @0067c014  body=34  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: function GetGUIEventStateOnLanChange: String */
@@ -587,14 +587,14 @@ char * __stdcall GetGUIEventStateOnLanChange(void)
   undefined4 in_stack_00000004;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  pcVar2 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)(iVar1 + 0x32c));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(iVar1 + 0x32c));
   return pcVar2;
 }
 
 
 // --- GetGUIEventStateOnMouseDown  @0067bdf8  body=34  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: function GetGUIEventStateOnMouseDown: String */
@@ -607,14 +607,14 @@ char * __stdcall GetGUIEventStateOnMouseDown(void)
   undefined4 in_stack_00000004;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  pcVar2 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)(iVar1 + 0x2f4));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(iVar1 + 0x2f4));
   return pcVar2;
 }
 
 
 // --- GetGUIEventStateOnMouseEnterGUI  @0067bd8c  body=34  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: function GetGUIEventStateOnMouseEnterGUI: String */
@@ -627,14 +627,14 @@ char * __stdcall GetGUIEventStateOnMouseEnterGUI(void)
   undefined4 in_stack_00000004;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  pcVar2 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)(iVar1 + 0x2e8));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(iVar1 + 0x2e8));
   return pcVar2;
 }
 
 
 // --- GetGUIEventStateOnMouseLeaveGUI  @0067bdb0  body=34  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: function GetGUIEventStateOnMouseLeaveGUI: String */
@@ -647,14 +647,14 @@ char * __stdcall GetGUIEventStateOnMouseLeaveGUI(void)
   undefined4 in_stack_00000004;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  pcVar2 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)(iVar1 + 0x2ec));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(iVar1 + 0x2ec));
   return pcVar2;
 }
 
 
 // --- GetGUIEventStateOnMouseMove  @0067bdd4  body=34  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: function GetGUIEventStateOnMouseMove: String */
@@ -667,14 +667,14 @@ char * __stdcall GetGUIEventStateOnMouseMove(void)
   undefined4 in_stack_00000004;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  pcVar2 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)(iVar1 + 0x2f0));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(iVar1 + 0x2f0));
   return pcVar2;
 }
 
 
 // --- GetGUIEventStateOnMouseUp  @0067be1c  body=34  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: function GetGUIEventStateOnMouseUp: String */
@@ -687,14 +687,14 @@ char * __stdcall GetGUIEventStateOnMouseUp(void)
   undefined4 in_stack_00000004;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  pcVar2 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)(iVar1 + 0x2f8));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(iVar1 + 0x2f8));
   return pcVar2;
 }
 
 
 // --- GetGUIEventStateOnMouseWheel  @0067ddb8  body=34  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: function GetGUIEventStateOnMouseWheel: String */
@@ -707,14 +707,14 @@ char * __stdcall GetGUIEventStateOnMouseWheel(void)
   undefined4 in_stack_00000004;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  pcVar2 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)(iVar1 + 0x3a0));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(iVar1 + 0x3a0));
   return pcVar2;
 }
 
 
 // --- GetGUIEventStateOnPressGUI  @0067bd20  body=34  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: function GetGUIEventStateOnPressGUI: String */
@@ -727,14 +727,14 @@ char * __stdcall GetGUIEventStateOnPressGUI(void)
   undefined4 in_stack_00000004;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  pcVar2 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)(iVar1 + 0x2d0));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(iVar1 + 0x2d0));
   return pcVar2;
 }
 
 
 // --- GetGUIEventStateOnPressMiniMap  @0067bf84  body=34  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: function GetGUIEventStateOnPressMiniMap: String */
@@ -747,14 +747,14 @@ char * __stdcall GetGUIEventStateOnPressMiniMap(void)
   undefined4 in_stack_00000004;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  pcVar2 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)(iVar1 + 0x2e0));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(iVar1 + 0x2e0));
   return pcVar2;
 }
 
 
 // --- GetGUIEventStateOnProcessSelection  @0067be64  body=34  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: function GetGUIEventStateOnProcessSelection: String */
@@ -767,14 +767,14 @@ char * __stdcall GetGUIEventStateOnProcessSelection(void)
   undefined4 in_stack_00000004;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  pcVar2 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)(iVar1 + 0x304));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(iVar1 + 0x304));
   return pcVar2;
 }
 
 
 // --- GetGUIEventStateOnProgressGUI  @0067bf60  body=34  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: function GetGUIEventStateOnProgressGUI: String */
@@ -787,14 +787,14 @@ char * __stdcall GetGUIEventStateOnProgressGUI(void)
   undefined4 in_stack_00000004;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  pcVar2 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)(iVar1 + 0x2dc));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(iVar1 + 0x2dc));
   return pcVar2;
 }
 
 
 // --- GetGUIEventStateOnResizeGUI  @0067bfa8  body=34  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: function GetGUIEventStateOnResizeGUI: String */
@@ -807,14 +807,14 @@ char * __stdcall GetGUIEventStateOnResizeGUI(void)
   undefined4 in_stack_00000004;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  pcVar2 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)(iVar1 + 0x2e4));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(iVar1 + 0x2e4));
   return pcVar2;
 }
 
 
 // --- GetGUIEventStateOnUnPressGUI  @0067bd44  body=34  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: function GetGUIEventStateOnUnPressGUI: String */
@@ -827,14 +827,14 @@ char * __stdcall GetGUIEventStateOnUnPressGUI(void)
   undefined4 in_stack_00000004;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  pcVar2 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)(iVar1 + 0x2d4));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(iVar1 + 0x2d4));
   return pcVar2;
 }
 
 
 // --- GetGUIEventStateOnUpdateGUI  @0067bcfc  body=34  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: function GetGUIEventStateOnUpdateGUI: String */
@@ -847,14 +847,14 @@ char * __stdcall GetGUIEventStateOnUpdateGUI(void)
   undefined4 in_stack_00000004;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  pcVar2 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)(iVar1 + 0x2cc));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(iVar1 + 0x2cc));
   return pcVar2;
 }
 
 
 // --- SetGUIEventStateOnAfterFullLoadMap  @0067c500  body=33  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure SetGUIEventStateOnAfterFullLoadMap(const aname: String) */
@@ -865,14 +865,14 @@ void __stdcall SetGUIEventStateOnAfterFullLoadMap(char *aname)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  FUN_00405454(iVar1 + 0x33c,aname);
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  _System_LStrAsg(iVar1 + 0x33c,aname);
   return;
 }
 
 
 // --- SetGUIEventStateOnAfterLoadMap  @0067c4dc  body=33  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure SetGUIEventStateOnAfterLoadMap(const aname: String) */
@@ -883,14 +883,14 @@ void __stdcall SetGUIEventStateOnAfterLoadMap(char *aname)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  FUN_00405454(iVar1 + 0x338,aname);
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  _System_LStrAsg(iVar1 + 0x338,aname);
   return;
 }
 
 
 // --- SetGUIEventStateOnAfterSaveMap  @0067c548  body=33  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure SetGUIEventStateOnAfterSaveMap(const aname: String) */
@@ -901,14 +901,14 @@ void __stdcall SetGUIEventStateOnAfterSaveMap(char *aname)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  FUN_00405454(iVar1 + 0x344,aname);
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  _System_LStrAsg(iVar1 + 0x344,aname);
   return;
 }
 
 
 // --- SetGUIEventStateOnBeforeCmdExecute  @0067c398  body=33  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure SetGUIEventStateOnBeforeCmdExecute(const aname: String) */
@@ -919,14 +919,14 @@ void __stdcall SetGUIEventStateOnBeforeCmdExecute(char *aname)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  FUN_00405454(iVar1 + 0x31c,aname);
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  _System_LStrAsg(iVar1 + 0x31c,aname);
   return;
 }
 
 
 // --- SetGUIEventStateOnBeforeLoadMap  @0067c4b8  body=33  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure SetGUIEventStateOnBeforeLoadMap(const aname: String) */
@@ -937,14 +937,14 @@ void __stdcall SetGUIEventStateOnBeforeLoadMap(char *aname)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  FUN_00405454(iVar1 + 0x334,aname);
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  _System_LStrAsg(iVar1 + 0x334,aname);
   return;
 }
 
 
 // --- SetGUIEventStateOnBeforeSaveMap  @0067c524  body=33  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure SetGUIEventStateOnBeforeSaveMap(const aname: String) */
@@ -955,14 +955,14 @@ void __stdcall SetGUIEventStateOnBeforeSaveMap(char *aname)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  FUN_00405454(iVar1 + 0x340,aname);
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  _System_LStrAsg(iVar1 + 0x340,aname);
   return;
 }
 
 
 // --- SetGUIEventStateOnBeginSelection  @0067c2e4  body=33  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure SetGUIEventStateOnBeginSelection(const aname: String) */
@@ -973,14 +973,14 @@ void __stdcall SetGUIEventStateOnBeginSelection(char *aname)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  FUN_00405454(iVar1 + 0x308,aname);
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  _System_LStrAsg(iVar1 + 0x308,aname);
   return;
 }
 
 
 // --- SetGUIEventStateOnCameraDistance  @0067c350  body=33  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure SetGUIEventStateOnCameraDistance(const aname: String) */
@@ -991,14 +991,14 @@ void __stdcall SetGUIEventStateOnCameraDistance(char *aname)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  FUN_00405454(iVar1 + 0x314,aname);
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  _System_LStrAsg(iVar1 + 0x314,aname);
   return;
 }
 
 
 // --- SetGUIEventStateOnCameraRotate  @0067c32c  body=33  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure SetGUIEventStateOnCameraRotate(const aname: String) */
@@ -1009,14 +1009,14 @@ void __stdcall SetGUIEventStateOnCameraRotate(char *aname)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  FUN_00405454(iVar1 + 0x310,aname);
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  _System_LStrAsg(iVar1 + 0x310,aname);
   return;
 }
 
 
 // --- SetGUIEventStateOnChange  @0067c44c  body=33  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure SetGUIEventStateOnChange(const aname: String) */
@@ -1027,14 +1027,14 @@ void __stdcall SetGUIEventStateOnChange(char *aname)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  FUN_00405454(iVar1 + 0x328,aname);
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  _System_LStrAsg(iVar1 + 0x328,aname);
   return;
 }
 
 
 // --- SetGUIEventStateOnClickGUI  @0067c1c4  body=33  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure SetGUIEventStateOnClickGUI(const aname: String) */
@@ -1045,14 +1045,14 @@ void __stdcall SetGUIEventStateOnClickGUI(char *aname)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  FUN_00405454(iVar1 + 0x2d8,aname);
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  _System_LStrAsg(iVar1 + 0x2d8,aname);
   return;
 }
 
 
 // --- SetGUIEventStateOnCmdExecute  @0067c374  body=33  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure SetGUIEventStateOnCmdExecute(const aname: String) */
@@ -1063,14 +1063,14 @@ void __stdcall SetGUIEventStateOnCmdExecute(char *aname)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  FUN_00405454(iVar1 + 0x318,aname);
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  _System_LStrAsg(iVar1 + 0x318,aname);
   return;
 }
 
 
 // --- SetGUIEventStateOnCreateGUI  @0067c110  body=33  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure SetGUIEventStateOnCreateGUI(const aname: String) */
@@ -1081,14 +1081,14 @@ void __stdcall SetGUIEventStateOnCreateGUI(char *aname)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  FUN_00405454(iVar1 + 0x2c4,aname);
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  _System_LStrAsg(iVar1 + 0x2c4,aname);
   return;
 }
 
 
 // --- SetGUIEventStateOnDestroyGUI  @0067c134  body=33  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure SetGUIEventStateOnDestroyGUI(const aname: String) */
@@ -1099,14 +1099,14 @@ void __stdcall SetGUIEventStateOnDestroyGUI(char *aname)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  FUN_00405454(iVar1 + 0x2c8,aname);
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  _System_LStrAsg(iVar1 + 0x2c8,aname);
   return;
 }
 
 
 // --- SetGUIEventStateOnEndSelection  @0067c308  body=33  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure SetGUIEventStateOnEndSelection(const aname: String) */
@@ -1117,14 +1117,14 @@ void __stdcall SetGUIEventStateOnEndSelection(char *aname)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  FUN_00405454(iVar1 + 0x30c,aname);
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  _System_LStrAsg(iVar1 + 0x30c,aname);
   return;
 }
 
 
 // --- SetGUIEventStateOnGUIHookEvent  @0067c494  body=33  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure SetGUIEventStateOnGUIHookEvent(const aname: String) */
@@ -1135,14 +1135,14 @@ void __stdcall SetGUIEventStateOnGUIHookEvent(char *aname)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  FUN_00405454(iVar1 + 0x330,aname);
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  _System_LStrAsg(iVar1 + 0x330,aname);
   return;
 }
 
 
 // --- SetGUIEventStateOnHintGUI  @0067c29c  body=33  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure SetGUIEventStateOnHintGUI(const aname: String) */
@@ -1153,14 +1153,14 @@ void __stdcall SetGUIEventStateOnHintGUI(char *aname)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  FUN_00405454(iVar1 + 0x2fc,aname);
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  _System_LStrAsg(iVar1 + 0x2fc,aname);
   return;
 }
 
 
 // --- SetGUIEventStateOnKeyDown  @0067c428  body=33  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure SetGUIEventStateOnKeyDown(const aname: String) */
@@ -1171,14 +1171,14 @@ void __stdcall SetGUIEventStateOnKeyDown(char *aname)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  FUN_00405454(iVar1 + 0x324,aname);
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  _System_LStrAsg(iVar1 + 0x324,aname);
   return;
 }
 
 
 // --- SetGUIEventStateOnLanChange  @0067c470  body=33  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure SetGUIEventStateOnLanChange(const aname: String) */
@@ -1189,14 +1189,14 @@ void __stdcall SetGUIEventStateOnLanChange(char *aname)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  FUN_00405454(iVar1 + 0x32c,aname);
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  _System_LStrAsg(iVar1 + 0x32c,aname);
   return;
 }
 
 
 // --- SetGUIEventStateOnMouseDown  @0067c254  body=33  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure SetGUIEventStateOnMouseDown(const aname: String) */
@@ -1207,14 +1207,14 @@ void __stdcall SetGUIEventStateOnMouseDown(char *aname)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  FUN_00405454(iVar1 + 0x2f4,aname);
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  _System_LStrAsg(iVar1 + 0x2f4,aname);
   return;
 }
 
 
 // --- SetGUIEventStateOnMouseEnterGUI  @0067c1e8  body=33  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure SetGUIEventStateOnMouseEnterGUI(const aname: String) */
@@ -1225,14 +1225,14 @@ void __stdcall SetGUIEventStateOnMouseEnterGUI(char *aname)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  FUN_00405454(iVar1 + 0x2e8,aname);
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  _System_LStrAsg(iVar1 + 0x2e8,aname);
   return;
 }
 
 
 // --- SetGUIEventStateOnMouseLeaveGUI  @0067c20c  body=33  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure SetGUIEventStateOnMouseLeaveGUI(const aname: String) */
@@ -1243,14 +1243,14 @@ void __stdcall SetGUIEventStateOnMouseLeaveGUI(char *aname)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  FUN_00405454(iVar1 + 0x2ec,aname);
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  _System_LStrAsg(iVar1 + 0x2ec,aname);
   return;
 }
 
 
 // --- SetGUIEventStateOnMouseMove  @0067c230  body=33  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure SetGUIEventStateOnMouseMove(const aname: String) */
@@ -1261,14 +1261,14 @@ void __stdcall SetGUIEventStateOnMouseMove(char *aname)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  FUN_00405454(iVar1 + 0x2f0,aname);
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  _System_LStrAsg(iVar1 + 0x2f0,aname);
   return;
 }
 
 
 // --- SetGUIEventStateOnMouseUp  @0067c278  body=33  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure SetGUIEventStateOnMouseUp(const aname: String) */
@@ -1279,14 +1279,14 @@ void __stdcall SetGUIEventStateOnMouseUp(char *aname)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  FUN_00405454(iVar1 + 0x2f4,aname);
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  _System_LStrAsg(iVar1 + 0x2f4,aname);
   return;
 }
 
 
 // --- SetGUIEventStateOnMouseWheel  @0067dddc  body=33  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure SetGUIEventStateOnMouseWheel(const state: String) */
@@ -1297,14 +1297,14 @@ void __stdcall SetGUIEventStateOnMouseWheel(char *state)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  FUN_00405454(iVar1 + 0x3a0,state);
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  _System_LStrAsg(iVar1 + 0x3a0,state);
   return;
 }
 
 
 // --- SetGUIEventStateOnPressGUI  @0067c17c  body=33  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure SetGUIEventStateOnPressGUI(const aname: String) */
@@ -1315,14 +1315,14 @@ void __stdcall SetGUIEventStateOnPressGUI(char *aname)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  FUN_00405454(iVar1 + 0x2d0,aname);
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  _System_LStrAsg(iVar1 + 0x2d0,aname);
   return;
 }
 
 
 // --- SetGUIEventStateOnPressMiniMap  @0067c3e0  body=33  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure SetGUIEventStateOnPressMiniMap(const aname: String) */
@@ -1333,14 +1333,14 @@ void __stdcall SetGUIEventStateOnPressMiniMap(char *aname)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  FUN_00405454(iVar1 + 0x2e0,aname);
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  _System_LStrAsg(iVar1 + 0x2e0,aname);
   return;
 }
 
 
 // --- SetGUIEventStateOnProcessSelection  @0067c2c0  body=33  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure SetGUIEventStateOnProcessSelection(const aname: String) */
@@ -1351,14 +1351,14 @@ void __stdcall SetGUIEventStateOnProcessSelection(char *aname)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  FUN_00405454(iVar1 + 0x304,aname);
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  _System_LStrAsg(iVar1 + 0x304,aname);
   return;
 }
 
 
 // --- SetGUIEventStateOnProgressGUI  @0067c3bc  body=33  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure SetGUIEventStateOnProgressGUI(const aname: String) */
@@ -1369,14 +1369,14 @@ void __stdcall SetGUIEventStateOnProgressGUI(char *aname)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  FUN_00405454(iVar1 + 0x2dc,aname);
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  _System_LStrAsg(iVar1 + 0x2dc,aname);
   return;
 }
 
 
 // --- SetGUIEventStateOnResizeGUI  @0067c404  body=33  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure SetGUIEventStateOnResizeGUI(const aname: String) */
@@ -1387,14 +1387,14 @@ void __stdcall SetGUIEventStateOnResizeGUI(char *aname)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  FUN_00405454(iVar1 + 0x2e4,aname);
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  _System_LStrAsg(iVar1 + 0x2e4,aname);
   return;
 }
 
 
 // --- SetGUIEventStateOnUnPressGUI  @0067c1a0  body=33  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure SetGUIEventStateOnUnPressGUI(const aname: String) */
@@ -1405,14 +1405,14 @@ void __stdcall SetGUIEventStateOnUnPressGUI(char *aname)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  FUN_00405454(iVar1 + 0x2d4,aname);
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  _System_LStrAsg(iVar1 + 0x2d4,aname);
   return;
 }
 
 
 // --- SetGUIEventStateOnUpdateGUI  @0067c158  body=33  c=0/3 ---
-//   callees: FUN_00405454, FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure SetGUIEventStateOnUpdateGUI(const aname: String) */
@@ -1423,8 +1423,8 @@ void __stdcall SetGUIEventStateOnUpdateGUI(char *aname)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
-  FUN_00405454(iVar1 + 0x2cc,aname);
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
+  _System_LStrAsg(iVar1 + 0x2cc,aname);
   return;
 }
 

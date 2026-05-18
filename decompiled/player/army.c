@@ -572,7 +572,7 @@ GetPlayerArmyFloatValueByHandle(int plhandle,int armyindex,bool enemyarmy,char *
 
 
 // --- GetPlayerArmyFloatValueIndByHandle  @00697194  body=151  c=0/6 ---
-//   callees: FUN_00405400, FUN_00706180, FUN_0078a03c, FUN_008653ac, FUN_0089a5d4, GetDMScriptRoot
+//   callees: FUN_00706180, FUN_0078a03c, FUN_008653ac, FUN_0089a5d4, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: function GetPlayerArmyFloatValueIndByHandle(plhandle: Integer; armyindex: Integer;
@@ -620,7 +620,7 @@ GetPlayerArmyFloatValueIndByHandle(int plhandle,int armyindex,bool enemyarmy,int
   *in_FS_OFFSET = uStack_20;
   puStack_18 = &LAB_00697232;
   puStack_1c = (undefined1 *)0x69722a;
-  fVar5 = (float)FUN_00405400(&local_c,uStack_20,puVar1);
+  fVar5 = (float)_System_LStrClr(&local_c,uStack_20,puVar1);
   return fVar5;
 }
 
@@ -876,7 +876,7 @@ float __stdcall GetPlayerArmyHeightByHandle(int plhandle,int armyindex,bool enem
 
 
 // --- GetPlayerArmyIndexOfNameByHandle  @00696540  body=111  c=0/5 ---
-//   callees: FUN_00405400, FUN_00405498, FUN_00706180, FUN_0078a37c, GetDMScriptRoot
+//   callees: FUN_00405498, FUN_00706180, FUN_0078a37c, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: function GetPlayerArmyIndexOfNameByHandle(plhandle: Integer; const name: String;
@@ -914,7 +914,7 @@ int __stdcall GetPlayerArmyIndexOfNameByHandle(int plhandle,char *name,bool enem
   *in_FS_OFFSET = uStack_18;
   puStack_10 = &LAB_006965b6;
   puStack_14 = (undefined1 *)0x6965ae;
-  iVar3 = FUN_00405400(&local_8,uStack_18,puVar1);
+  iVar3 = _System_LStrClr(&local_8,uStack_18,puVar1);
   return iVar3;
 }
 
@@ -969,7 +969,7 @@ int __stdcall GetPlayerArmyIntValueByHandle(int plhandle,int armyindex,bool enem
 
 
 // --- GetPlayerArmyIntValueIndByHandle  @00697064  body=136  c=0/6 ---
-//   callees: FUN_00405400, FUN_0040c9b4, FUN_00706180, FUN_0078a03c, FUN_008653ac, GetDMScriptRoot
+//   callees: FUN_0040c9b4, FUN_00706180, FUN_0078a03c, FUN_008653ac, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: function GetPlayerArmyIntValueIndByHandle(plhandle: Integer; armyindex: Integer;
@@ -1009,13 +1009,13 @@ int __stdcall GetPlayerArmyIntValueIndByHandle(int plhandle,int armyindex,bool e
   *in_FS_OFFSET = uStack_1c;
   puStack_14 = &LAB_006970f3;
   puStack_18 = (undefined1 *)0x6970eb;
-  iVar3 = FUN_00405400(&local_8,uStack_1c,puVar1);
+  iVar3 = _System_LStrClr(&local_8,uStack_1c,puVar1);
   return iVar3;
 }
 
 
 // --- GetPlayerArmyNameOfIndex  @006965c0  body=98  c=0/5 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_00706180, FUN_0078a03c, GetDMScriptRoot
+//   callees: FUN_00706180, FUN_0078a03c, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function GetPlayerArmyNameOfIndex(plhandle, armyindex: Integer; enemyarmy: Boolean):
@@ -1033,7 +1033,7 @@ char * __stdcall GetPlayerArmyNameOfIndex(int plhandle,int armyindex,bool enemya
   uVar1 = GetDMScriptRoot();
   iVar2 = FUN_00706180(uVar1,armyindex);
   if (iVar2 == 0) {
-    pcVar3 = (char *)FUN_00405400(plhandle);
+    pcVar3 = (char *)_System_LStrClr(plhandle);
   }
   else {
     if (in_stack_00000010 == '\0') {
@@ -1043,10 +1043,10 @@ char * __stdcall GetPlayerArmyNameOfIndex(int plhandle,int armyindex,bool enemya
       iVar2 = FUN_0078a03c(*(undefined4 *)(iVar2 + 0x6c),_enemyarmy);
     }
     if (iVar2 == 0) {
-      pcVar3 = (char *)FUN_00405400(plhandle);
+      pcVar3 = (char *)_System_LStrClr(plhandle);
     }
     else {
-      pcVar3 = (char *)FUN_00405454(plhandle,*(undefined4 *)(iVar2 + 4));
+      pcVar3 = (char *)_System_LStrAsg(plhandle,*(undefined4 *)(iVar2 + 4));
     }
   }
   return pcVar3;
@@ -1224,7 +1224,7 @@ int __stdcall GetPlayerArmyStackCountByHandle(int plhandle,int armyindex,bool en
 
 
 // --- GetPlayerArmyStackKeyValueByHandle  @00699ecc  body=179  c=0/8 ---
-//   callees: FUN_00405424, FUN_00405454, FUN_00706180, FUN_0078a03c, FUN_00865374, FUN_008653ac, FUN_00866100, GetDMScriptRoot
+//   callees: FUN_00405424, FUN_00706180, FUN_0078a03c, FUN_00865374, FUN_008653ac, FUN_00866100, GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure GetPlayerArmyStackKeyValueByHandle(plhandle: Integer; armyindex: Integer;
@@ -1265,9 +1265,9 @@ GetPlayerArmyStackKeyValueByHandle
       cVar2 = FUN_00866100(*(undefined4 *)(iVar4 + 0x9c),stackindex);
       if (cVar2 != '\0') {
         FUN_00865374(*(undefined4 *)(iVar4 + 0x9c),stackindex,&local_8);
-        FUN_00405454(key,local_8);
+        _System_LStrAsg(key,local_8);
         FUN_008653ac(*(undefined4 *)(iVar4 + 0x9c),stackindex,&local_c);
-        FUN_00405454(value,local_c);
+        _System_LStrAsg(value,local_c);
       }
     }
   }
@@ -1377,7 +1377,7 @@ GetPlayerArmyStretchPosDistAndDirToEnemyArmy
 
 
 // --- GetPlayerArmyTagByHandle  @00699e18  body=100  c=0/5 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_00706180, FUN_0078a03c, GetDMScriptRoot
+//   callees: FUN_00706180, FUN_0078a03c, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function GetPlayerArmyTagByHandle(plhandle: Integer; armyindex: Integer; enemyarmy:
@@ -1395,7 +1395,7 @@ char * __stdcall GetPlayerArmyTagByHandle(int plhandle,int armyindex,bool enemya
   uVar1 = GetDMScriptRoot();
   iVar2 = FUN_00706180(uVar1,armyindex);
   if (iVar2 == 0) {
-    pcVar3 = (char *)FUN_00405400(plhandle);
+    pcVar3 = (char *)_System_LStrClr(plhandle);
   }
   else {
     if (in_stack_00000010 == '\0') {
@@ -1405,10 +1405,10 @@ char * __stdcall GetPlayerArmyTagByHandle(int plhandle,int armyindex,bool enemya
       iVar2 = FUN_0078a03c(*(undefined4 *)(iVar2 + 0x6c),_enemyarmy);
     }
     if (iVar2 == 0) {
-      pcVar3 = (char *)FUN_00405400(plhandle);
+      pcVar3 = (char *)_System_LStrClr(plhandle);
     }
     else {
-      pcVar3 = (char *)FUN_00405454(plhandle,*(undefined4 *)(iVar2 + 0xa4));
+      pcVar3 = (char *)_System_LStrAsg(plhandle,*(undefined4 *)(iVar2 + 0xa4));
     }
   }
   return pcVar3;
@@ -1416,7 +1416,7 @@ char * __stdcall GetPlayerArmyTagByHandle(int plhandle,int armyindex,bool enemya
 
 
 // --- GetPlayerArmyValueByHandle  @00696b70  body=139  c=0/6 ---
-//   callees: FUN_00405400, FUN_00405498, FUN_00706180, FUN_0078a03c, FUN_008653e4, GetDMScriptRoot
+//   callees: FUN_00405498, FUN_00706180, FUN_0078a03c, FUN_008653e4, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: function GetPlayerArmyValueByHandle(plhandle: Integer; armyindex: Integer; enemyarmy:
@@ -1452,7 +1452,7 @@ char * __stdcall GetPlayerArmyValueByHandle(int plhandle,int armyindex,bool enem
     iVar4 = FUN_0078a03c(*(undefined4 *)(iVar3 + 0x6c),_enemyarmy);
   }
   if ((iVar3 == 0) || (iVar4 == 0)) {
-    FUN_00405400(plhandle);
+    _System_LStrClr(plhandle);
   }
   else {
     FUN_00405498(&local_8,in_stack_00000014);
@@ -1462,13 +1462,13 @@ char * __stdcall GetPlayerArmyValueByHandle(int plhandle,int armyindex,bool enem
   *in_FS_OFFSET = uStack_1c;
   puStack_14 = &LAB_00696c02;
   puStack_18 = (undefined1 *)0x696bfa;
-  pcVar5 = (char *)FUN_00405400(&local_8,uStack_1c,puVar1);
+  pcVar5 = (char *)_System_LStrClr(&local_8,uStack_1c,puVar1);
   return pcVar5;
 }
 
 
 // --- GetPlayerArmyValueIndByHandle  @00697000  body=98  c=0/5 ---
-//   callees: FUN_00405400, FUN_00706180, FUN_0078a03c, FUN_008653ac, GetDMScriptRoot
+//   callees: FUN_00706180, FUN_0078a03c, FUN_008653ac, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: function GetPlayerArmyValueIndByHandle(plhandle: Integer; armyindex: Integer;
@@ -1493,7 +1493,7 @@ char * __stdcall GetPlayerArmyValueIndByHandle(int plhandle,int armyindex,bool e
     iVar3 = FUN_0078a03c(*(undefined4 *)(iVar2 + 0x6c),_enemyarmy);
   }
   if ((iVar2 == 0) || (iVar3 == 0)) {
-    pcVar4 = (char *)FUN_00405400(plhandle);
+    pcVar4 = (char *)_System_LStrClr(plhandle);
   }
   else {
     pcVar4 = (char *)FUN_008653ac(*(undefined4 *)(iVar3 + 0x9c),in_stack_00000014,plhandle);
@@ -1806,7 +1806,7 @@ int __stdcall PlayerArmyGroupSideLeftRight(int plhandle,int armyindex,bool enemy
 
 
 // --- PlayerArmySetNameByHandle  @00697788  body=114  c=0/6 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_004058b0, FUN_00706180, FUN_0078a03c, GetDMScriptRoot
+//   callees: FUN_004058b0, FUN_00706180, FUN_0078a03c, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: procedure PlayerArmySetNameByHandle(plhandle: Integer; armyindex: Integer; enemyarmy:
@@ -1839,14 +1839,14 @@ void __stdcall PlayerArmySetNameByHandle(int plhandle,int armyindex,bool enemyar
       iVar3 = FUN_0078a03c(*(undefined4 *)(iVar3 + 0x68),armyindex);
     }
     if (iVar3 != 0) {
-      FUN_00405454(iVar3 + 4,name);
+      _System_LStrAsg(iVar3 + 4,name);
     }
   }
   puVar1 = puStack_c;
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_00697801;
   puStack_10 = (undefined1 *)0x6977f9;
-  FUN_00405400(&name,uStack_14,puVar1);
+  _System_LStrClr(&name,uStack_14,puVar1);
   return;
 }
 
@@ -1956,7 +1956,7 @@ PlayerArmyTestLineToPoint(int plhandle,int armyindex,float x,float y,float *resx
 
 
 // --- SetPlayerArmyFloatValueByHandle  @00696eb8  body=165  c=0/7 ---
-//   callees: FUN_00405400, FUN_00405498, FUN_00706180, FUN_0078a03c, FUN_00865458, FUN_0089a60c, GetDMScriptRoot
+//   callees: FUN_00405498, FUN_00706180, FUN_0078a03c, FUN_00865458, FUN_0089a60c, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: procedure SetPlayerArmyFloatValueByHandle(plhandle: Integer; armyindex: Integer;
@@ -2008,14 +2008,14 @@ SetPlayerArmyFloatValueByHandle(int plhandle,int armyindex,bool enemyarmy,char *
     FUN_00865458(*(undefined4 *)(iVar3 + 0x9c),local_8,local_10,in_stack_ffffffd0,uVar1);
   }
   *in_FS_OFFSET = in_stack_ffffffd0;
-  FUN_00405400(&local_10,in_stack_ffffffd0,CONCAT22(0x69,uVar5),0x6f64);
-  FUN_00405400(&local_8);
+  _System_LStrClr(&local_10,in_stack_ffffffd0,CONCAT22(0x69,uVar5),0x6f64);
+  _System_LStrClr(&local_8);
   return;
 }
 
 
 // --- SetPlayerArmyFloatValueIndByHandle  @00697240  body=150  c=0/6 ---
-//   callees: FUN_00405400, FUN_00706180, FUN_0078a03c, FUN_00865418, FUN_0089a60c, GetDMScriptRoot
+//   callees: FUN_00706180, FUN_0078a03c, FUN_00865418, FUN_0089a60c, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: procedure SetPlayerArmyFloatValueIndByHandle(plhandle: Integer; armyindex: Integer;
@@ -2063,7 +2063,7 @@ SetPlayerArmyFloatValueIndByHandle(int plhandle,int armyindex,bool enemyarmy,int
     FUN_00865418(*(undefined4 *)(iVar3 + 0x9c),index,local_c,in_stack_ffffffd4,uVar1);
   }
   *in_FS_OFFSET = in_stack_ffffffd4;
-  FUN_00405400(&local_c,in_stack_ffffffd4,CONCAT22(0x69,uVar5),0x72dd);
+  _System_LStrClr(&local_c,in_stack_ffffffd4,CONCAT22(0x69,uVar5),0x72dd);
   return;
 }
 
@@ -2119,7 +2119,7 @@ SetPlayerArmyIntValueByHandle(int plhandle,int armyindex,bool enemyarmy,char *na
 
 
 // --- SetPlayerArmyIntValueIndByHandle  @006970fc  body=134  c=0/6 ---
-//   callees: FUN_00405400, FUN_0040c758, FUN_00706180, FUN_0078a03c, FUN_00865418, GetDMScriptRoot
+//   callees: FUN_0040c758, FUN_00706180, FUN_0078a03c, FUN_00865418, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: procedure SetPlayerArmyIntValueIndByHandle(plhandle: Integer; armyindex: Integer;
@@ -2160,7 +2160,7 @@ SetPlayerArmyIntValueIndByHandle(int plhandle,int armyindex,bool enemyarmy,int i
   *in_FS_OFFSET = uStack_20;
   puStack_18 = &LAB_00697189;
   puStack_1c = (undefined1 *)0x697181;
-  FUN_00405400(&local_8,uStack_20,puVar1);
+  _System_LStrClr(&local_8,uStack_20,puVar1);
   return;
 }
 
@@ -2199,7 +2199,7 @@ SetPlayerArmyStretchPosByHandle(int plhandle,int armyindex,bool enemyarmy,float 
 
 
 // --- SetPlayerArmyTagByHandle  @00699d98  body=113  c=0/6 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_004058b0, FUN_00706180, FUN_0078a03c, GetDMScriptRoot
+//   callees: FUN_004058b0, FUN_00706180, FUN_0078a03c, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: procedure SetPlayerArmyTagByHandle(plhandle: Integer; armyindex: Integer; enemyarmy:
@@ -2231,13 +2231,13 @@ void __stdcall SetPlayerArmyTagByHandle(int plhandle,int armyindex,bool enemyarm
     else {
       iVar3 = FUN_0078a03c(*(undefined4 *)(iVar3 + 0x68),armyindex);
     }
-    FUN_00405454(iVar3 + 0xa4,ctag);
+    _System_LStrAsg(iVar3 + 0xa4,ctag);
   }
   puVar1 = puStack_c;
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_00699e10;
   puStack_10 = (undefined1 *)0x699e08;
-  FUN_00405400(&ctag,uStack_14,puVar1);
+  _System_LStrClr(&ctag,uStack_14,puVar1);
   return;
 }
 
@@ -2293,7 +2293,7 @@ SetPlayerArmyValueByHandle(int plhandle,int armyindex,bool enemyarmy,char *name,
 
 
 // --- SetPlayerArmyValueIndByHandle  @00696f6c  body=131  c=0/6 ---
-//   callees: FUN_00405400, FUN_00405498, FUN_00706180, FUN_0078a03c, FUN_00865418, GetDMScriptRoot
+//   callees: FUN_00405498, FUN_00706180, FUN_0078a03c, FUN_00865418, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: procedure SetPlayerArmyValueIndByHandle(plhandle: Integer; armyindex: Integer;
@@ -2334,7 +2334,7 @@ SetPlayerArmyValueIndByHandle(int plhandle,int armyindex,bool enemyarmy,int inde
   *in_FS_OFFSET = uStack_1c;
   puStack_14 = &LAB_00696ff6;
   puStack_18 = (undefined1 *)0x696fee;
-  FUN_00405400(&local_8,uStack_1c,puVar1);
+  _System_LStrClr(&local_8,uStack_1c,puVar1);
   return;
 }
 

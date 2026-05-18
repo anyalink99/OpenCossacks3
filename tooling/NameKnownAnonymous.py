@@ -36,6 +36,90 @@ NAMES = [
      "else return 0). Body size 14 bytes. Used in 100+ Get*Player* DWS "
      "callbacks."),
 
+    # === Handle validation (returns handle if it's of expected class, 0 otherwise) ===
+    # Each of these is `(handle is TClass) ? handle : 0` — type-checked handle resolution.
+    ("0x00706090", "ValidateGameObjectHandle",
+     "(handle is TGameObject) ? handle : 0. Type-checked handle "
+     "resolution. 687+ callers — used by every Get*ByHandle GameObject "
+     "function as the first guard. Internally calls _System_IsClass "
+     "with PTR_FUN_007c31ac (TGameObject vtable)."),
+    ("0x00706000", "ValidateStateMachineHandle",
+     "(handle is TStateMachine) ? handle : 0. Same pattern as "
+     "ValidateGameObjectHandle but for SM (DAT_008624a8 vtable). 50+ "
+     "callers from all StateMachine* DWS functions."),
+    ("0x0070631c", "ValidateAIRegionHandle",
+     "(handle is TAIRegion) ? handle : 0. Same pattern. ~30 callers from "
+     "AIRegion*ByHandle functions."),
+
+    # === Current execution context (DMScriptRoot.+0x50) ===
+    ("0x00705d38", "GetCurrentExecutionTarget",
+     "Returns the 'current execution target' object stored in "
+     "DMScriptRoot.+0x50.+0x10. This is the implicit object context for "
+     "GameObjectMy*, GroupGetMy*, PlayerGetMy* DWS functions — set by "
+     "the engine before invoking a SM-state handler. ~270 callers."),
+    ("0x00705d48", "IsCurrentExecutionTargetGameObject",
+     "Bool guard: returns true if GetCurrentExecutionTarget() returns a "
+     "valid TGameObject pointer (uses _System_IsClass). Used at the top "
+     "of every GameObjectMy* function as 'do we have a valid context'."),
+
+    # === GUI root via submanager chain ===
+    ("0x00710248", "GetGUIRoot",
+     "GUI subsystem root. Chain: submanager.+0x58.+0x34.+0xcc. 270+ "
+     "callers — every GUI* DWS function. Note: takes the submanager "
+     "(root.+0x4c) as parameter, not the root itself."),
+    ("0x00710270", "GetCameraInfoManager",
+     "CameraInfo presets collection. Chain accessor on submanager. "
+     "Used by all CameraInfo*/AddCameraInfo/DeleteCameraInfo DWS funcs."),
+    ("0x00710280", "GetCameraManager",
+     "Live Camera state manager. Chain accessor on submanager. Used by "
+     "all GetCamera*/SetCamera* DWS functions (camera/_misc bucket)."),
+
+    # === Specialised collection getters ===
+    ("0x00705df4", "GetCameraTrackManager",
+     "Camera tracks collection. Used by AddCameraTrack and all "
+     "*CameraTrack* DWS functions."),
+    ("0x00705de0", "GetAIRegionManager",
+     "AIRegion collection. Returns AI manager submanager. Used by "
+     "AIRegionDo*Objects (without handle param) and CreateAIRegion."),
+    ("0x00705e08", "GetVisualEffectManager",
+     "Visual effects / clouds manager. Used by MakeRandomClouds and "
+     "similar visual DWS functions."),
+    ("0x007061c8", "GetCollectionItemByIndex",
+     "Generic collection accessor: takes (root, index), returns item or "
+     "0. 270+ callers across many subsystems where indexed access is "
+     "needed (GUI elements, group items, etc.)."),
+
+    # === Behaviour internals ===
+    ("0x004cc3e4", "GetGameObjectBehaviours",
+     "Returns the behaviour-list field from a TGameObject. Used by "
+     "every Behaviour* DWS function as the first step after handle "
+     "validation."),
+    ("0x004cc40c", "GameObjectHasBehaviours",
+     "Bool check: does this TGameObject have any behaviours attached? "
+     "Used as guard before Behaviour iteration."),
+    ("0x004cc8bc", "BehaviourListItemAt",
+     "Returns Nth behaviour from a behaviour-list. Index access."),
+
+    # === Delphi RTL string helpers ===
+    # These are System unit functions — string lifecycle (LStrClr, LStrAsg, LStrCmp)
+    # and class identity (IsClass).
+    ("0x00405400", "_System_LStrClr",
+     "Delphi RTL System._LStrClr: clear AnsiString pointed to by param_1, "
+     "decrement refcount at (str - 8), free if hit zero. THE MOST CALLED "
+     "function in the binary (1708 callers). Body 35 bytes. Returns "
+     "param_1 for chaining."),
+    ("0x00405454", "_System_LStrAsg",
+     "Delphi RTL System._LStrAsg: assign AnsiString src to *dest with "
+     "refcount management. If src refcount is positive, increment; if "
+     "negative (const-string), do copy-on-write via FUN_004054c4 + "
+     "FUN_00403104. Decrement old *dest refcount, free if zero. 1364 "
+     "callers."),
+    ("0x0040470c", "_System_IsClass",
+     "Delphi RTL System.@IsClass: 'Obj is TClass' check. Returns "
+     "non-zero if Obj's vtable matches TClass (or its descendant). "
+     "Used everywhere — handle validation, dynamic dispatch, type "
+     "guards. ~700 callers."),
+
     # === Delphi RTL helpers (64-bit math on 32-bit ISA) ===
     ("0x00406718", "_System_Mul64",
      "Delphi RTL 64-bit multiplication helper (System unit). "

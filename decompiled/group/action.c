@@ -17,7 +17,7 @@
 // =============================================================== //
 
 // --- GetGroupActionBoolValueByName  @006653ec  body=75  c=0/3 ---
-//   callees: FUN_00405400, FUN_0040cb04, GetGroupActionValueByName
+//   callees: FUN_0040cb04, GetGroupActionValueByName, _System_LStrClr
 
 
 /* DWS-native: function GetGroupActionBoolValueByName(grhandle: Integer; aaction: Integer; const
@@ -45,13 +45,13 @@ bool __stdcall GetGroupActionBoolValueByName(int grhandle,int aaction,char *anam
   *in_FS_OFFSET = uStack_18;
   puStack_10 = &LAB_0066543e;
   puStack_14 = (undefined1 *)0x665436;
-  uVar2 = FUN_00405400(&local_8,uStack_18,puVar1);
+  uVar2 = _System_LStrClr(&local_8,uStack_18,puVar1);
   return (bool)uVar2;
 }
 
 
 // --- GetGroupActionFloatValueByName  @00665448  body=86  c=0/3 ---
-//   callees: FUN_00405400, FUN_0089a5d4, GetGroupActionValueByName
+//   callees: FUN_0089a5d4, GetGroupActionValueByName, _System_LStrClr
 
 
 /* DWS-native: function GetGroupActionFloatValueByName(grhandle: Integer; aaction: Integer; const
@@ -82,13 +82,13 @@ float __stdcall GetGroupActionFloatValueByName(int grhandle,int aaction,char *an
   *in_FS_OFFSET = uStack_18;
   puStack_10 = &LAB_006654a5;
   puStack_14 = (undefined1 *)0x66549d;
-  fVar2 = (float)FUN_00405400(&local_c,uStack_18,puVar1);
+  fVar2 = (float)_System_LStrClr(&local_c,uStack_18,puVar1);
   return fVar2;
 }
 
 
 // --- GetGroupActionIntValueByName  @00665390  body=75  c=0/3 ---
-//   callees: FUN_00405400, FUN_0040c9b4, GetGroupActionValueByName
+//   callees: FUN_0040c9b4, GetGroupActionValueByName, _System_LStrClr
 
 
 /* DWS-native: function GetGroupActionIntValueByName(grhandle: Integer; aaction: Integer; const
@@ -116,13 +116,13 @@ int __stdcall GetGroupActionIntValueByName(int grhandle,int aaction,char *aname)
   *in_FS_OFFSET = uStack_18;
   puStack_10 = &LAB_006653e2;
   puStack_14 = (undefined1 *)0x6653da;
-  iVar2 = FUN_00405400(&local_8,uStack_18,puVar1);
+  iVar2 = _System_LStrClr(&local_8,uStack_18,puVar1);
   return iVar2;
 }
 
 
 // --- GetGroupActionValueByName  @00665344  body=75  c=3/5 ---
-//   callees: FUN_00405400, FUN_007060d8, FUN_007b519c, FUN_008653e4, GetDMScriptRoot
+//   callees: FUN_007060d8, FUN_007b519c, FUN_008653e4, GetDMScriptRoot, _System_LStrClr
 //   callers: GetGroupActionBoolValueByName, GetGroupActionFloatValueByName, GetGroupActionIntValueByName
 
 
@@ -140,12 +140,12 @@ char * __stdcall GetGroupActionValueByName(int grhandle,int aaction,char *aname)
   uVar1 = GetDMScriptRoot();
   iVar2 = FUN_007060d8(uVar1,aaction);
   if (iVar2 == 0) {
-    pcVar3 = (char *)FUN_00405400(grhandle);
+    pcVar3 = (char *)_System_LStrClr(grhandle);
   }
   else {
     iVar2 = FUN_007b519c(iVar2,aname);
     if (iVar2 == 0) {
-      pcVar3 = (char *)FUN_00405400(grhandle);
+      pcVar3 = (char *)_System_LStrClr(grhandle);
     }
     else {
       pcVar3 = (char *)FUN_008653e4(iVar2,in_stack_00000010,grhandle);
@@ -177,7 +177,7 @@ void __stdcall GroupActionRemoveByIndex(int grhandle,int aaction)
 
 
 // --- SetGroupActionBoolValueByName  @0066556c  body=75  c=0/3 ---
-//   callees: FUN_00405400, FUN_0040cbfc, SetGroupActionValueByName
+//   callees: FUN_0040cbfc, SetGroupActionValueByName, _System_LStrClr
 
 
 /* DWS-native: procedure SetGroupActionBoolValueByName(grhandle: Integer; aaction: Integer; const
@@ -200,13 +200,13 @@ void __stdcall SetGroupActionBoolValueByName(int grhandle,int aaction,char *anam
   FUN_0040cbfc(avalue,0,&local_8);
   SetGroupActionValueByName(grhandle,aaction,aname,local_8);
   *in_FS_OFFSET = grhandle;
-  FUN_00405400(&local_8,grhandle,aname,&LAB_006655be);
+  _System_LStrClr(&local_8,grhandle,aname,&LAB_006655be);
   return;
 }
 
 
 // --- SetGroupActionFloatValueByName  @006655c4  body=80  c=0/3 ---
-//   callees: FUN_00405400, FUN_0089a60c, SetGroupActionValueByName
+//   callees: FUN_0089a60c, SetGroupActionValueByName, _System_LStrClr
 
 
 /* DWS-native: procedure SetGroupActionFloatValueByName(grhandle: Integer; aaction: Integer; const
@@ -231,13 +231,13 @@ void __stdcall SetGroupActionFloatValueByName(int grhandle,int aaction,char *ana
   FUN_0089a60c(&local_8,in_EDX,in_ECX,(float10)avalue);
   SetGroupActionValueByName(grhandle,aaction,aname,local_8);
   *in_FS_OFFSET = grhandle;
-  FUN_00405400(&local_8,grhandle,aname,&LAB_0066561b);
+  _System_LStrClr(&local_8,grhandle,aname,&LAB_0066561b);
   return;
 }
 
 
 // --- SetGroupActionIntValueByName  @00665514  body=73  c=0/3 ---
-//   callees: FUN_00405400, FUN_0040c758, SetGroupActionValueByName
+//   callees: FUN_0040c758, SetGroupActionValueByName, _System_LStrClr
 
 
 /* DWS-native: procedure SetGroupActionIntValueByName(grhandle: Integer; aaction: Integer; const
@@ -260,13 +260,13 @@ void __stdcall SetGroupActionIntValueByName(int grhandle,int aaction,char *aname
   FUN_0040c758(avalue,&local_8);
   SetGroupActionValueByName(grhandle,aaction,aname,local_8);
   *in_FS_OFFSET = grhandle;
-  FUN_00405400(&local_8,grhandle,aname,&LAB_00665564);
+  _System_LStrClr(&local_8,grhandle,aname,&LAB_00665564);
   return;
 }
 
 
 // --- SetGroupActionValueByName  @006654b0  body=87  c=3/6 ---
-//   callees: FUN_00405400, FUN_004058b0, FUN_007060d8, FUN_007b519c, FUN_00865458, GetDMScriptRoot
+//   callees: FUN_004058b0, FUN_007060d8, FUN_007b519c, FUN_00865458, GetDMScriptRoot, _System_LStrClr
 //   callers: SetGroupActionBoolValueByName, SetGroupActionFloatValueByName, SetGroupActionIntValueByName
 
 
@@ -302,7 +302,7 @@ void __stdcall SetGroupActionValueByName(int grhandle,int aaction,char *aname,ch
   *in_FS_OFFSET = uStack_10;
   puStack_8 = &LAB_0066550e;
   puStack_c = (undefined1 *)0x665506;
-  FUN_00405400(&avalue,uStack_10,puVar1);
+  _System_LStrClr(&avalue,uStack_10,puVar1);
   return;
 }
 

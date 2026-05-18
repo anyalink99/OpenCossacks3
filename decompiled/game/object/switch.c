@@ -23,7 +23,7 @@
 // =============================================================== //
 
 // --- GameObjectSwitchToAnimationCyclesBlendByHandle  @0064f9ac  body=142  c=0/3 ---
-//   callees: FUN_00706090, FUN_0086fb08, GetDMScriptRoot
+//   callees: FUN_0086fb08, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure GameObjectSwitchToAnimationCyclesBlendByHandle(const gohnd: Integer; const
@@ -44,7 +44,7 @@ GameObjectSwitchToAnimationCyclesBlendByHandle
   undefined4 uVar6;
   
   uVar4 = GetDMScriptRoot();
-  iVar5 = FUN_00706090(uVar4,gohnd);
+  iVar5 = ValidateGameObjectHandle(uVar4,gohnd);
   if (iVar5 != 0) {
     if (randomcycles) {
       uVar4 = 2;
@@ -73,7 +73,7 @@ GameObjectSwitchToAnimationCyclesBlendByHandle
 
 
 // --- GameObjectSwitchToAnimationCyclesBlendDefaultByHandle  @0064fd64  body=110  c=0/3 ---
-//   callees: FUN_00706090, FUN_0086fb08, GetDMScriptRoot
+//   callees: FUN_0086fb08, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure GameObjectSwitchToAnimationCyclesBlendDefaultByHandle(const gohnd: Integer;
@@ -90,7 +90,7 @@ GameObjectSwitchToAnimationCyclesBlendDefaultByHandle
   int iVar4;
   
   uVar3 = GetDMScriptRoot();
-  iVar4 = FUN_00706090(uVar3,gohnd);
+  iVar4 = ValidateGameObjectHandle(uVar3,gohnd);
   if (iVar4 != 0) {
     iVar1 = *(int *)(iVar4 + 0xa4);
     uVar3 = *(undefined4 *)(iVar1 + 0xc4);
@@ -107,7 +107,7 @@ GameObjectSwitchToAnimationCyclesBlendDefaultByHandle
 
 
 // --- GameObjectSwitchToAnimationCyclesByHandle  @0064f540  body=65  c=0/3 ---
-//   callees: FUN_00706090, FUN_0086fb08, GetDMScriptRoot
+//   callees: FUN_0086fb08, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure GameObjectSwitchToAnimationCyclesByHandle(gohandle: Integer; const name:
@@ -123,7 +123,7 @@ GameObjectSwitchToAnimationCyclesByHandle
   undefined4 uVar3;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,gohandle);
+  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
   if (iVar2 != 0) {
     if (randomcycles) {
       uVar1 = 2;
@@ -144,7 +144,7 @@ GameObjectSwitchToAnimationCyclesByHandle
 
 
 // --- GameObjectSwitchToAnimationCyclesDefaultByHandle  @0064f734  body=42  c=0/3 ---
-//   callees: FUN_00706090, FUN_0086fb08, GetDMScriptRoot
+//   callees: FUN_0086fb08, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure GameObjectSwitchToAnimationCyclesDefaultByHandle(gohandle: Integer; const
@@ -157,7 +157,7 @@ void __stdcall GameObjectSwitchToAnimationCyclesDefaultByHandle(int gohandle,cha
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,gohandle);
+  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
   if (iVar2 != 0) {
     FUN_0086fb08(*(undefined4 *)(iVar2 + 0xd4),name,0,0);
   }
@@ -166,7 +166,7 @@ void __stdcall GameObjectSwitchToAnimationCyclesDefaultByHandle(int gohandle,cha
 
 
 // --- GameObjectSwitchToFBAnimationCyclesBlendByHandle  @0064fad8  body=142  c=0/3 ---
-//   callees: FUN_00706090, FUN_0086f770, GetDMScriptRoot
+//   callees: FUN_0086f770, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure GameObjectSwitchToFBAnimationCyclesBlendByHandle(const gohnd: Integer;
@@ -187,7 +187,7 @@ GameObjectSwitchToFBAnimationCyclesBlendByHandle
   undefined4 uVar6;
   
   uVar4 = GetDMScriptRoot();
-  iVar5 = FUN_00706090(uVar4,gohnd);
+  iVar5 = ValidateGameObjectHandle(uVar4,gohnd);
   if (iVar5 != 0) {
     if (randomcycles) {
       uVar4 = 2;
@@ -216,7 +216,7 @@ GameObjectSwitchToFBAnimationCyclesBlendByHandle
 
 
 // --- GameObjectSwitchToFBAnimationCyclesBlendDefaultByHandle  @0064fe4c  body=110  c=0/3 ---
-//   callees: FUN_00706090, FUN_0086f770, GetDMScriptRoot
+//   callees: FUN_0086f770, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure GameObjectSwitchToFBAnimationCyclesBlendDefaultByHandle(const gohnd:
@@ -233,7 +233,7 @@ GameObjectSwitchToFBAnimationCyclesBlendDefaultByHandle
   int iVar4;
   
   uVar3 = GetDMScriptRoot();
-  iVar4 = FUN_00706090(uVar3,gohnd);
+  iVar4 = ValidateGameObjectHandle(uVar3,gohnd);
   if (iVar4 != 0) {
     iVar1 = *(int *)(iVar4 + 0xa4);
     uVar3 = *(undefined4 *)(iVar1 + 0xc4);
@@ -250,7 +250,7 @@ GameObjectSwitchToFBAnimationCyclesBlendDefaultByHandle
 
 
 // --- GameObjectSwitchToFBAnimationCyclesByHandle  @0064f6bc  body=65  c=0/3 ---
-//   callees: FUN_00706090, FUN_0086f770, GetDMScriptRoot
+//   callees: FUN_0086f770, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure GameObjectSwitchToFBAnimationCyclesByHandle(gohandle: Integer; const name:
@@ -266,7 +266,7 @@ GameObjectSwitchToFBAnimationCyclesByHandle
   undefined4 uVar3;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,gohandle);
+  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
   if (iVar2 != 0) {
     if (randomcycles) {
       uVar1 = 2;
@@ -287,7 +287,7 @@ GameObjectSwitchToFBAnimationCyclesByHandle
 
 
 // --- GameObjectSwitchToFBAnimationCyclesDefaultByHandle  @0064f7fc  body=38  c=0/3 ---
-//   callees: FUN_00706090, FUN_0086f770, GetDMScriptRoot
+//   callees: FUN_0086f770, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure GameObjectSwitchToFBAnimationCyclesDefaultByHandle(gohandle: Integer; const
@@ -300,14 +300,14 @@ void __stdcall GameObjectSwitchToFBAnimationCyclesDefaultByHandle(int gohandle,c
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,gohandle);
+  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
   FUN_0086f770(*(undefined4 *)(iVar2 + 0xd4),name,0,0);
   return;
 }
 
 
 // --- GameObjectSwitchToFrameAnimationBlendByHandle  @0064f89c  body=113  c=0/3 ---
-//   callees: FUN_00706090, FUN_0086fc3c, GetDMScriptRoot
+//   callees: FUN_0086fc3c, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure GameObjectSwitchToFrameAnimationBlendByHandle(const gohnd: Integer; const
@@ -324,7 +324,7 @@ GameObjectSwitchToFrameAnimationBlendByHandle
   int iVar4;
   
   uVar3 = GetDMScriptRoot();
-  iVar4 = FUN_00706090(uVar3,gohnd);
+  iVar4 = ValidateGameObjectHandle(uVar3,gohnd);
   if (iVar4 != 0) {
     iVar1 = *(int *)(iVar4 + 0xa4);
     uVar3 = *(undefined4 *)(iVar1 + 0xc4);
@@ -342,7 +342,7 @@ GameObjectSwitchToFrameAnimationBlendByHandle
 
 
 // --- GameObjectSwitchToFrameAnimationByHandle  @0064f4c0  body=43  c=0/3 ---
-//   callees: FUN_00706090, FUN_0086fc3c, GetDMScriptRoot
+//   callees: FUN_0086fc3c, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure GameObjectSwitchToFrameAnimationByHandle(gohandle: Integer; const
@@ -357,7 +357,7 @@ GameObjectSwitchToFrameAnimationByHandle
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,gohandle);
+  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
   if (iVar2 != 0) {
     FUN_0086fc3c(*(undefined4 *)(iVar2 + 0xd4),frameanimationname,randomoffsetframeanimation,1);
   }
@@ -366,7 +366,7 @@ GameObjectSwitchToFrameAnimationByHandle
 
 
 // --- GameObjectSwitchToStateByHandle  @00648134  body=82  c=0/5 ---
-//   callees: FUN_00405400, FUN_00405498, FUN_00706090, FUN_007ca2fc, GetDMScriptRoot
+//   callees: FUN_00405498, FUN_007ca2fc, GetDMScriptRoot, ValidateGameObjectHandle, _System_LStrClr
 
 
 /* DWS-native: procedure GameObjectSwitchToStateByHandle(gohandle: Integer; const statename: String)
@@ -390,7 +390,7 @@ void __stdcall GameObjectSwitchToStateByHandle(int gohandle,char *statename)
   uStack_18 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_18;
   uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706090(uVar2,gohandle);
+  iVar3 = ValidateGameObjectHandle(uVar2,gohandle);
   FUN_00405498(&local_8,statename);
   if (iVar3 != 0) {
     FUN_007ca2fc(iVar3,local_8);
@@ -399,13 +399,13 @@ void __stdcall GameObjectSwitchToStateByHandle(int gohandle,char *statename)
   *in_FS_OFFSET = uStack_18;
   puStack_10 = &LAB_0064818d;
   puStack_14 = (undefined1 *)0x648185;
-  FUN_00405400(&local_8,uStack_18,puVar1);
+  _System_LStrClr(&local_8,uStack_18,puVar1);
   return;
 }
 
 
 // --- GameObjectSwitchToTreeAnimationCyclesBlendByHandle  @0064fc30  body=186  c=0/3 ---
-//   callees: FUN_00706090, FUN_0086f894, GetDMScriptRoot
+//   callees: FUN_0086f894, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure GameObjectSwitchToTreeAnimationCyclesBlendByHandle(const gohnd: Integer;
@@ -429,7 +429,7 @@ GameObjectSwitchToTreeAnimationCyclesBlendByHandle
   undefined1 local_5;
   
   uVar4 = GetDMScriptRoot();
-  iVar5 = FUN_00706090(uVar4,gohnd);
+  iVar5 = ValidateGameObjectHandle(uVar4,gohnd);
   if (iVar5 != 0) {
     if (randomcycles) {
       uVar4 = 2;
@@ -473,7 +473,7 @@ GameObjectSwitchToTreeAnimationCyclesBlendByHandle
 
 
 // --- GameObjectSwitchToTreeAnimationCyclesBlendDefaultByHandle  @0064ff38  body=114  c=0/3 ---
-//   callees: FUN_00706090, FUN_0086f894, GetDMScriptRoot
+//   callees: FUN_0086f894, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure GameObjectSwitchToTreeAnimationCyclesBlendDefaultByHandle(const gohnd:
@@ -490,7 +490,7 @@ GameObjectSwitchToTreeAnimationCyclesBlendDefaultByHandle
   int iVar4;
   
   uVar3 = GetDMScriptRoot();
-  iVar4 = FUN_00706090(uVar3,gohnd);
+  iVar4 = ValidateGameObjectHandle(uVar3,gohnd);
   if (iVar4 != 0) {
     iVar1 = *(int *)(iVar4 + 0xa4);
     uVar3 = *(undefined4 *)(iVar1 + 0xc4);
@@ -507,7 +507,7 @@ GameObjectSwitchToTreeAnimationCyclesBlendDefaultByHandle
 
 
 // --- GameObjectSwitchToTreeAnimationCyclesByHandle  @0064f600  body=104  c=0/3 ---
-//   callees: FUN_00706090, FUN_0086f894, GetDMScriptRoot
+//   callees: FUN_0086f894, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure GameObjectSwitchToTreeAnimationCyclesByHandle(gohandle: Integer; const
@@ -528,7 +528,7 @@ GameObjectSwitchToTreeAnimationCyclesByHandle
   undefined1 local_5;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,gohandle);
+  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
   if (iVar2 != 0) {
     if (randomcycles) {
       uVar1 = 2;
@@ -563,7 +563,7 @@ GameObjectSwitchToTreeAnimationCyclesByHandle
 
 
 // --- GameObjectSwitchToTreeAnimationCyclesDefaultByHandle  @0064f798  body=46  c=0/3 ---
-//   callees: FUN_00706090, FUN_0086f894, GetDMScriptRoot
+//   callees: FUN_0086f894, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure GameObjectSwitchToTreeAnimationCyclesDefaultByHandle(gohandle: Integer;
@@ -576,7 +576,7 @@ void __stdcall GameObjectSwitchToTreeAnimationCyclesDefaultByHandle(int gohandle
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,gohandle);
+  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
   if (iVar2 != 0) {
     FUN_0086f894(*(undefined4 *)(iVar2 + 0xd4),name,0,0,0,0);
   }

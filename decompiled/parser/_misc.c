@@ -244,7 +244,7 @@ int __stdcall ParserCreateCurrentStateMachine(void)
 
 
 // --- ParserCreateGameObject  @006e9eec  body=73  c=0/4 ---
-//   callees: FUN_00706090, FUN_007c32ec, FUN_00866120, GetDMScriptRoot
+//   callees: FUN_007c32ec, FUN_00866120, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: function ParserCreateGameObject(const gohandle: Integer): Integer */
@@ -256,7 +256,7 @@ int __stdcall ParserCreateGameObject(int gohandle)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,gohandle);
+  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
   if (iVar2 == 0) {
     iVar2 = GetDMScriptRoot();
     *(undefined4 *)(iVar2 + 0x74) = 0;
@@ -351,7 +351,7 @@ int __stdcall ParserCreateStateMachineByHandle(int handle)
 
 
 // --- ParserFindChildIndexByEqualChildKey  @006eb204  body=133  c=0/6 ---
-//   callees: FUN_00405400, FUN_0040be30, FUN_008959b0, FUN_00895d5c, FUN_00896bac, GetDMScriptRoot
+//   callees: FUN_0040be30, FUN_008959b0, FUN_00895d5c, FUN_00896bac, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: function ParserFindChildIndexByEqualChildKey(const akey: String; const avalue:
@@ -399,7 +399,7 @@ int __stdcall ParserFindChildIndexByEqualChildKey(char *akey,char *avalue)
   *in_FS_OFFSET = (int)puStack_20;
   puStack_18 = &LAB_006eb290;
   puStack_1c = (undefined1 *)0x6eb288;
-  iVar3 = FUN_00405400(&local_8,puStack_20,puVar1);
+  iVar3 = _System_LStrClr(&local_8,puStack_20,puVar1);
   return iVar3;
 }
 

@@ -99,7 +99,7 @@ int __stdcall CountLocaleTableList(void)
 
 
 // --- CountOfAIRegions  @006a9d60  body=36  c=0/3 ---
-//   callees: FUN_00425ddc, FUN_00705de0, GetDMScriptRoot
+//   callees: FUN_00425ddc, GetAIRegionManager, GetDMScriptRoot
 
 
 /* DWS-native: function CountOfAIRegions(): Integer */
@@ -110,10 +110,10 @@ int __stdcall CountOfAIRegions(void)
   int iVar1;
   
   GetDMScriptRoot();
-  iVar1 = FUN_00705de0();
+  iVar1 = GetAIRegionManager();
   if (iVar1 != 0) {
     GetDMScriptRoot();
-    iVar1 = FUN_00705de0();
+    iVar1 = GetAIRegionManager();
     iVar1 = FUN_00425ddc(*(undefined4 *)(iVar1 + 0x34));
     return iVar1;
   }

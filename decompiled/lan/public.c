@@ -367,7 +367,7 @@ char * __stdcall LanPublicServerGetClientCountryByClientID(int aclientid)
 
 
 // --- LanPublicServerGetClientCountryByIndex  @00684b54  body=117  c=1/5 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_005b35f4, FUN_005b72c0, GetDMScriptRoot
+//   callees: FUN_005b35f4, FUN_005b72c0, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 //   callers: LanPublicServerGetClientCountryByClientID
 
 
@@ -398,10 +398,10 @@ char * __stdcall LanPublicServerGetClientCountryByIndex(int aclientindex)
     iVar2 = FUN_005b35f4(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x7c),
                          in_stack_00000008);
     if (iVar2 == 0) {
-      FUN_00405400(aclientindex);
+      _System_LStrClr(aclientindex);
     }
     else {
-      FUN_00405454(aclientindex,*(undefined4 *)(iVar2 + 0xc));
+      _System_LStrAsg(aclientindex,*(undefined4 *)(iVar2 + 0xc));
     }
     *in_FS_OFFSET = uStack_1c;
   }
@@ -649,7 +649,7 @@ char * __stdcall LanPublicServerGetClientInfoByClientID(int aclientid)
 
 
 // --- LanPublicServerGetClientInfoByIndex  @00684f98  body=117  c=1/5 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_005b35f4, FUN_005b72c0, GetDMScriptRoot
+//   callees: FUN_005b35f4, FUN_005b72c0, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 //   callers: LanPublicServerGetClientInfoByClientID
 
 
@@ -680,10 +680,10 @@ char * __stdcall LanPublicServerGetClientInfoByIndex(int aclientindex)
     iVar2 = FUN_005b35f4(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x7c),
                          in_stack_00000008);
     if (iVar2 == 0) {
-      FUN_00405400(aclientindex);
+      _System_LStrClr(aclientindex);
     }
     else {
-      FUN_00405454(aclientindex,*(undefined4 *)(iVar2 + 0x30));
+      _System_LStrAsg(aclientindex,*(undefined4 *)(iVar2 + 0x30));
     }
     *in_FS_OFFSET = uStack_1c;
   }
@@ -785,7 +785,7 @@ char * __stdcall LanPublicServerGetClientLastGamePlayedByClientID(int aclientid)
 
 
 // --- LanPublicServerGetClientLastGamePlayedByIndex  @00684ef8  body=120  c=1/5 ---
-//   callees: FUN_00405400, FUN_0040fc6c, FUN_005b35f4, FUN_005b72c0, GetDMScriptRoot
+//   callees: FUN_0040fc6c, FUN_005b35f4, FUN_005b72c0, GetDMScriptRoot, _System_LStrClr
 //   callers: LanPublicServerGetClientLastGamePlayedByClientID
 
 
@@ -817,7 +817,7 @@ char * __stdcall LanPublicServerGetClientLastGamePlayedByIndex(int aclientindex)
     iVar2 = FUN_005b35f4(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x7c),
                          in_stack_00000008);
     if (iVar2 == 0) {
-      FUN_00405400(aclientindex);
+      _System_LStrClr(aclientindex);
     }
     else {
       FUN_0040fc6c(aclientindex);
@@ -847,7 +847,7 @@ char * __stdcall LanPublicServerGetClientNickByClientID(int aclientid)
 
 
 // --- LanPublicServerGetClientNickByIndex  @00684ab8  body=117  c=1/5 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_005b35f4, FUN_005b72c0, GetDMScriptRoot
+//   callees: FUN_005b35f4, FUN_005b72c0, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 //   callers: LanPublicServerGetClientNickByClientID
 
 
@@ -878,10 +878,10 @@ char * __stdcall LanPublicServerGetClientNickByIndex(int aclientindex)
     iVar2 = FUN_005b35f4(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x6c) + 0x7c),
                          in_stack_00000008);
     if (iVar2 == 0) {
-      FUN_00405400(aclientindex);
+      _System_LStrClr(aclientindex);
     }
     else {
-      FUN_00405454(aclientindex,*(undefined4 *)(iVar2 + 8));
+      _System_LStrAsg(aclientindex,*(undefined4 *)(iVar2 + 8));
     }
     *in_FS_OFFSET = uStack_1c;
   }
@@ -1372,7 +1372,7 @@ int __stdcall LanPublicServerGetRegIDTo(void)
 
 
 // --- LanPublicServerGetRegMessage  @006847b8  body=32  c=0/2 ---
-//   callees: FUN_00405454, GetDMScriptRoot
+//   callees: GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: function LanPublicServerGetRegMessage: String */
@@ -1385,8 +1385,8 @@ char * __stdcall LanPublicServerGetRegMessage(void)
   undefined4 in_stack_00000004;
   
   iVar1 = GetDMScriptRoot();
-  pcVar2 = (char *)FUN_00405454(in_stack_00000004,
-                                *(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0xa0));
+  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,
+                                   *(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0xa0));
   return pcVar2;
 }
 
@@ -1532,7 +1532,7 @@ int __stdcall LanPublicServerGetSessionsCount(void)
 
 
 // --- LanPublicServerInsertChats  @00686828  body=73  c=0/4 ---
-//   callees: FUN_00405400, FUN_004058b0, FUN_005b67cc, GetDMScriptRoot
+//   callees: FUN_004058b0, FUN_005b67cc, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: procedure LanPublicServerInsertChats(recid, stat: integer; mess: string) */
@@ -1561,13 +1561,13 @@ void __stdcall LanPublicServerInsertChats(int recid,int stat,char *mess)
   *in_FS_OFFSET = pcVar1;
   puStack_c = &LAB_00686878;
   uStack_10 = 0x686870;
-  FUN_00405400(&mess,pcVar1,puVar2);
+  _System_LStrClr(&mess,pcVar1,puVar2);
   return;
 }
 
 
 // --- LanPublicServerInsertClans  @006868e0  body=69  c=0/4 ---
-//   callees: FUN_00405400, FUN_004058b0, FUN_005b6a34, GetDMScriptRoot
+//   callees: FUN_004058b0, FUN_005b6a34, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: procedure LanPublicServerInsertClans(clname: string; status: integer) */
@@ -1594,7 +1594,7 @@ void __stdcall LanPublicServerInsertClans(char *clname,int status)
   *in_FS_OFFSET = uStack_10;
   puStack_8 = &LAB_0068692c;
   puStack_c = (undefined1 *)0x686924;
-  FUN_00405400(&clname,uStack_10,puVar1);
+  _System_LStrClr(&clname,uStack_10,puVar1);
   return;
 }
 
@@ -1701,7 +1701,7 @@ void __stdcall LanPublicServerPingUnlock(void)
 
 
 // --- LanPublicServerProfCountry  @006851b0  body=32  c=0/2 ---
-//   callees: FUN_00405454, GetDMScriptRoot
+//   callees: GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: function LanPublicServerProfCountry: String */
@@ -1714,8 +1714,8 @@ char * __stdcall LanPublicServerProfCountry(void)
   undefined4 in_stack_00000004;
   
   iVar1 = GetDMScriptRoot();
-  pcVar2 = (char *)FUN_00405454(in_stack_00000004,
-                                *(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x90));
+  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,
+                                   *(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x90));
   return pcVar2;
 }
 
@@ -1753,7 +1753,7 @@ int __stdcall LanPublicServerProfGamesWin(void)
 
 
 // --- LanPublicServerProfInfo  @00685220  body=32  c=0/2 ---
-//   callees: FUN_00405454, GetDMScriptRoot
+//   callees: GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: function LanPublicServerProfInfo: String */
@@ -1766,8 +1766,8 @@ char * __stdcall LanPublicServerProfInfo(void)
   undefined4 in_stack_00000004;
   
   iVar1 = GetDMScriptRoot();
-  pcVar2 = (char *)FUN_00405454(in_stack_00000004,
-                                *(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0xc0));
+  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,
+                                   *(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0xc0));
   return pcVar2;
 }
 
@@ -2152,7 +2152,7 @@ void __stdcall LanPublicServerUpdateChats(int id,int stat)
 
 
 // --- LanPublicServerUpdateClans  @00686930  body=73  c=0/4 ---
-//   callees: FUN_00405400, FUN_004058b0, FUN_005b6af0, GetDMScriptRoot
+//   callees: FUN_004058b0, FUN_005b6af0, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: procedure LanPublicServerUpdateClans(id, status: integer; clname: string) */
@@ -2181,7 +2181,7 @@ void __stdcall LanPublicServerUpdateClans(int id,int status,char *clname)
   *in_FS_OFFSET = pcVar1;
   puStack_c = &LAB_00686980;
   uStack_10 = 0x686978;
-  FUN_00405400(&clname,pcVar1,puVar2);
+  _System_LStrClr(&clname,pcVar1,puVar2);
   return;
 }
 

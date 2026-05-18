@@ -34,7 +34,7 @@ void __stdcall ClearGameObjectsUniqId(void)
 
 
 // --- GetGameObjectsBetweenGroupHandle  @00653ca0  body=119  c=0/5 ---
-//   callees: FUN_00706090, FUN_007b03c0, FUN_007b372c, FUN_00890d28, GetDMScriptRoot
+//   callees: FUN_007b03c0, FUN_007b372c, FUN_00890d28, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: function GetGameObjectsBetweenGroupHandle(const gohandle, targetgohandle: Integer):
@@ -53,9 +53,9 @@ int __stdcall GetGameObjectsBetweenGroupHandle(int gohandle,int targetgohandle)
   
   local_8 = 0;
   uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706090(uVar2,gohandle);
+  iVar3 = ValidateGameObjectHandle(uVar2,gohandle);
   uVar2 = GetDMScriptRoot();
-  iVar4 = FUN_00706090(uVar2,targetgohandle);
+  iVar4 = ValidateGameObjectHandle(uVar2,targetgohandle);
   if (((iVar3 != 0) && (iVar4 != 0)) && (iVar1 = *(int *)(iVar3 + 0xac), iVar1 != 0)) {
     FUN_00890d28(*(undefined4 *)(iVar4 + 0x44),local_14);
     FUN_00890d28(*(undefined4 *)(iVar3 + 0x44),local_20);
@@ -67,7 +67,7 @@ int __stdcall GetGameObjectsBetweenGroupHandle(int gohandle,int targetgohandle)
 
 
 // --- GetGameObjectsInArea  @006b18cc  body=161  c=0/6 ---
-//   callees: FUN_00405400, FUN_004058b0, FUN_00710238, FUN_0078f90c, FUN_00823a60, GetDMScriptRoot
+//   callees: FUN_004058b0, FUN_00710238, FUN_0078f90c, FUN_00823a60, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: procedure GetGameObjectsInArea(const x, y: Integer; const rad: Float; playername:
@@ -112,7 +112,7 @@ void __stdcall GetGameObjectsInArea(int x,int y,float rad,char *playername)
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006b1974;
   puStack_10 = (undefined1 *)0x6b196c;
-  FUN_00405400(&playername,uStack_14,puVar1);
+  _System_LStrClr(&playername,uStack_14,puVar1);
   return;
 }
 
@@ -147,7 +147,7 @@ void __stdcall GetGameObjectsInAreaByHandle(float x,float y,float rad,int plhnd)
 
 
 // --- GetGameObjectsInAreaFloat  @006b1980  body=128  c=0/6 ---
-//   callees: FUN_00405400, FUN_004058b0, FUN_00710238, FUN_0078f90c, FUN_00823a60, GetDMScriptRoot
+//   callees: FUN_004058b0, FUN_00710238, FUN_0078f90c, FUN_00823a60, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: procedure GetGameObjectsInAreaFloat(const x, y: Float; const rad: Float; playername:
@@ -187,7 +187,7 @@ void __stdcall GetGameObjectsInAreaFloat(float x,float y,float rad,char *playern
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006b1a07;
   puStack_10 = (undefined1 *)0x6b19ff;
-  FUN_00405400(&playername,uStack_14,puVar1);
+  _System_LStrClr(&playername,uStack_14,puVar1);
   return;
 }
 

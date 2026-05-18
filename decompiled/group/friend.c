@@ -43,7 +43,7 @@ int __stdcall GetGroupFriendCountInQuarterByHandle(int grhandle,float dist,int r
 
 
 // --- GetGroupFriendGRHandleInAreaByHandle  @00663934  body=222  c=0/9 ---
-//   callees: FUN_0040470c, FUN_007060d8, FUN_0078eb78, FUN_007b03c0, FUN_007b049c, FUN_007bdf28, FUN_007bdf54, FUN_007bdf6c, ... +1 more
+//   callees: FUN_007060d8, FUN_0078eb78, FUN_007b03c0, FUN_007b049c, FUN_007bdf28, FUN_007bdf54, FUN_007bdf6c, GetDMScriptRoot, ... +1 more
 
 
 /* DWS-native: function GetGroupFriendGRHandleInAreaByHandle(grhandle: Integer; x: Float; y: Float;
@@ -71,7 +71,7 @@ GetGroupFriendGRHandleInAreaByHandle(int grhandle,float x,float y,float width,fl
       iVar8 = 0;
       do {
         uVar2 = FUN_007bdf28(iVar3,iVar8);
-        cVar1 = FUN_0040470c(uVar2,&PTR_FUN_007c31ac);
+        cVar1 = _System_IsClass(uVar2,&PTR_FUN_007c31ac);
         if ((cVar1 != '\0') && (iVar5 = FUN_007bdf28(iVar3,iVar8), *(int *)(iVar5 + 0xac) != 0)) {
           iVar5 = FUN_007bdf28(iVar3,iVar8);
           iVar5 = *(int *)(iVar5 + 0xa8);

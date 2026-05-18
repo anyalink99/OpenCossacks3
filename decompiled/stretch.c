@@ -203,7 +203,7 @@ bool __stdcall GetStretchBrushLocked(void)
 
 
 // --- GetStretchBrushTestPriorityOption  @006ab248  body=86  c=0/3 ---
-//   callees: FUN_00405400, FUN_00405454, GetDMScriptRoot
+//   callees: GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function GetStretchBrushTestPriorityOption: String */
@@ -217,16 +217,15 @@ char * __stdcall GetStretchBrushTestPriorityOption(void)
   
   iVar1 = GetDMScriptRoot();
   if (*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x68) + 0x120) == 0) {
-    pcVar2 = (char *)FUN_00405400(in_stack_00000004);
+    pcVar2 = (char *)_System_LStrClr(in_stack_00000004);
   }
   else {
     iVar1 = GetDMScriptRoot();
-    pcVar2 = (char *)FUN_00405454(in_stack_00000004,
-                                  *(undefined4 *)
-                                   (PTR_PTR_008fbde0 +
-                                   (uint)*(byte *)(*(int *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c)
-                                                                             + 0x68) + 0x120) + 0x38
-                                                           ) + 0x28) * 4));
+    pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,
+                                     *(undefined4 *)
+                                      (PTR_PTR_008fbde0 +
+                                      (uint)*(byte *)(*(int *)(*(int *)(*(int *)(*(int *)(iVar1 + 
+                                                  0x4c) + 0x68) + 0x120) + 0x38) + 0x28) * 4));
   }
   return pcVar2;
 }
@@ -538,7 +537,7 @@ void __stdcall SetStretchBrushLockedStart(float startx,float starty,float startz
 
 
 // --- SetStretchBrushTestPriorityOption  @006ab2a0  body=115  c=0/4 ---
-//   callees: FUN_00405400, FUN_004058b0, FUN_00895358, GetDMScriptRoot
+//   callees: FUN_004058b0, FUN_00895358, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: procedure SetStretchBrushTestPriorityOption(val: String) */
@@ -571,7 +570,7 @@ void __stdcall SetStretchBrushTestPriorityOption(char *val)
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006ab31a;
   puStack_10 = (undefined1 *)0x6ab312;
-  FUN_00405400(&val,uStack_14,puVar1);
+  _System_LStrClr(&val,uStack_14,puVar1);
   return;
 }
 

@@ -49,7 +49,7 @@
 // =============================================================== //
 
 // --- CreateGUIMiniMapPrimitive  @006760a0  body=46  c=0/3 ---
-//   callees: FUN_00710248, FUN_007744cc, GetDMScriptRoot
+//   callees: FUN_007744cc, GetDMScriptRoot, GetGUIRoot
 
 
 /* DWS-native: function CreateGUIMiniMapPrimitive(const name: String): Integer */
@@ -60,7 +60,7 @@ int __stdcall CreateGUIMiniMapPrimitive(char *name)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
   iVar1 = FUN_007744cc(*(undefined4 *)(iVar1 + 700),name);
   if (iVar1 == 0) {
     iVar1 = -1;
@@ -73,7 +73,7 @@ int __stdcall CreateGUIMiniMapPrimitive(char *name)
 
 
 // --- GUIMiniMapExcludePlayersAdd  @0067dee0  body=169  c=0/5 ---
-//   callees: FUN_00405424, FUN_0040bd3c, FUN_0040c138, FUN_00710248, GetDMScriptRoot
+//   callees: FUN_00405424, FUN_0040bd3c, FUN_0040c138, GetDMScriptRoot, GetGUIRoot
 
 
 /* DWS-native: procedure GUIMiniMapExcludePlayersAdd(const playername: String) */
@@ -106,7 +106,7 @@ void __stdcall GUIMiniMapExcludePlayersAdd(char *playername)
   FUN_0040c138(local_c,&local_8);
   uVar3 = local_8;
   iVar4 = GetDMScriptRoot();
-  iVar4 = FUN_00710248(*(undefined4 *)(iVar4 + 0x4c));
+  iVar4 = GetGUIRoot(*(undefined4 *)(iVar4 + 0x4c));
   piVar1 = *(int **)(*(int *)(iVar4 + 700) + 0x23c);
   iVar4 = (**(code **)(*piVar1 + 0x54))(piVar1,uVar3);
   if (iVar4 == -1) {
@@ -114,7 +114,7 @@ void __stdcall GUIMiniMapExcludePlayersAdd(char *playername)
     FUN_0040c138(local_14,&local_10);
     uVar3 = local_10;
     iVar4 = GetDMScriptRoot();
-    iVar4 = FUN_00710248(*(undefined4 *)(iVar4 + 0x4c));
+    iVar4 = GetGUIRoot(*(undefined4 *)(iVar4 + 0x4c));
     piVar1 = *(int **)(*(int *)(iVar4 + 700) + 0x23c);
     (**(code **)(*piVar1 + 0x38))(piVar1,uVar3);
   }
@@ -128,7 +128,7 @@ void __stdcall GUIMiniMapExcludePlayersAdd(char *playername)
 
 
 // --- GUIMiniMapExcludePlayersClear  @0067dec0  body=31  c=0/2 ---
-//   callees: FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot
 
 
 /* DWS-native: procedure GUIMiniMapExcludePlayersClear */
@@ -139,14 +139,14 @@ void __stdcall GUIMiniMapExcludePlayersClear(void)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
   (**(code **)(**(int **)(*(int *)(iVar1 + 700) + 0x23c) + 0x44))();
   return;
 }
 
 
 // --- GUIMiniMapIncludePlayersAdd  @0067dfb8  body=169  c=0/5 ---
-//   callees: FUN_00405424, FUN_0040bd3c, FUN_0040c138, FUN_00710248, GetDMScriptRoot
+//   callees: FUN_00405424, FUN_0040bd3c, FUN_0040c138, GetDMScriptRoot, GetGUIRoot
 
 
 /* DWS-native: procedure GUIMiniMapIncludePlayersAdd(const playername: String) */
@@ -179,7 +179,7 @@ void __stdcall GUIMiniMapIncludePlayersAdd(char *playername)
   FUN_0040c138(local_c,&local_8);
   uVar3 = local_8;
   iVar4 = GetDMScriptRoot();
-  iVar4 = FUN_00710248(*(undefined4 *)(iVar4 + 0x4c));
+  iVar4 = GetGUIRoot(*(undefined4 *)(iVar4 + 0x4c));
   piVar1 = *(int **)(*(int *)(iVar4 + 700) + 0x240);
   iVar4 = (**(code **)(*piVar1 + 0x54))(piVar1,uVar3);
   if (iVar4 == -1) {
@@ -187,7 +187,7 @@ void __stdcall GUIMiniMapIncludePlayersAdd(char *playername)
     FUN_0040c138(local_14,&local_10);
     uVar3 = local_10;
     iVar4 = GetDMScriptRoot();
-    iVar4 = FUN_00710248(*(undefined4 *)(iVar4 + 0x4c));
+    iVar4 = GetGUIRoot(*(undefined4 *)(iVar4 + 0x4c));
     piVar1 = *(int **)(*(int *)(iVar4 + 700) + 0x240);
     (**(code **)(*piVar1 + 0x38))(piVar1,uVar3);
   }
@@ -201,7 +201,7 @@ void __stdcall GUIMiniMapIncludePlayersAdd(char *playername)
 
 
 // --- GUIMiniMapIncludePlayersClear  @0067df98  body=31  c=0/2 ---
-//   callees: FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot
 
 
 /* DWS-native: procedure GUIMiniMapIncludePlayersClear */
@@ -212,14 +212,14 @@ void __stdcall GUIMiniMapIncludePlayersClear(void)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
   (**(code **)(**(int **)(*(int *)(iVar1 + 700) + 0x240) + 0x44))();
   return;
 }
 
 
 // --- GUIMiniMapLoadCustomMaterialFromTextFile  @00674d6c  body=34  c=0/3 ---
-//   callees: FUN_00710248, FUN_00775cb0, GetDMScriptRoot
+//   callees: FUN_00775cb0, GetDMScriptRoot, GetGUIRoot
 
 
 /* DWS-native: procedure GUIMiniMapLoadCustomMaterialFromTextFile(const filename: String) */
@@ -230,14 +230,14 @@ void __stdcall GUIMiniMapLoadCustomMaterialFromTextFile(char *filename)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
   FUN_00775cb0(*(undefined4 *)(iVar1 + 700),filename);
   return;
 }
 
 
 // --- GUIMiniMapLoadCustomTextureFromImageFile  @00674d90  body=34  c=0/3 ---
-//   callees: FUN_00710248, FUN_00775d28, GetDMScriptRoot
+//   callees: FUN_00775d28, GetDMScriptRoot, GetGUIRoot
 
 
 /* DWS-native: procedure GUIMiniMapLoadCustomTextureFromImageFile(const filename: String) */
@@ -248,14 +248,14 @@ void __stdcall GUIMiniMapLoadCustomTextureFromImageFile(char *filename)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
   FUN_00775d28(*(undefined4 *)(iVar1 + 700),filename);
   return;
 }
 
 
 // --- GUIMiniMapPrimitivesClear  @00676248  body=25  c=0/3 ---
-//   callees: FUN_00710248, FUN_00774594, GetDMScriptRoot
+//   callees: FUN_00774594, GetDMScriptRoot, GetGUIRoot
 
 
 /* DWS-native: procedure GUIMiniMapPrimitivesClear() */
@@ -266,14 +266,14 @@ void __stdcall GUIMiniMapPrimitivesClear(void)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
   FUN_00774594(*(undefined4 *)(iVar1 + 700));
   return;
 }
 
 
 // --- GUIMiniMapSaveToBitmap  @00674d08  body=34  c=0/3 ---
-//   callees: FUN_00710248, FUN_00773fd0, GetDMScriptRoot
+//   callees: FUN_00773fd0, GetDMScriptRoot, GetGUIRoot
 
 
 /* DWS-native: procedure GUIMiniMapSaveToBitmap(const filename: String) */
@@ -284,14 +284,14 @@ void __stdcall GUIMiniMapSaveToBitmap(char *filename)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
   FUN_00773fd0(*(undefined4 *)(iVar1 + 700),filename);
   return;
 }
 
 
 // --- GUIMiniMapUpdate  @00674be4  body=27  c=0/2 ---
-//   callees: FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot
 
 
 /* DWS-native: procedure GUIMiniMapUpdate() */
@@ -302,14 +302,14 @@ void __stdcall GUIMiniMapUpdate(void)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
   *(undefined1 *)(*(int *)(iVar1 + 700) + 400) = 0;
   return;
 }
 
 
 // --- GetGUIMiniMapHAlign  @00674ddc  body=40  c=0/3 ---
-//   callees: FUN_00710248, FUN_00846f04, GetDMScriptRoot
+//   callees: FUN_00846f04, GetDMScriptRoot, GetGUIRoot
 
 
 /* DWS-native: function GetGUIMiniMapHAlign(): String */
@@ -322,7 +322,7 @@ char * __stdcall GetGUIMiniMapHAlign(void)
   undefined4 in_stack_00000004;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
   pcVar2 = (char *)FUN_00846f04(CONCAT31((int3)((uint)*(int *)(iVar1 + 700) >> 8),
                                          *(undefined1 *)(*(int *)(iVar1 + 700) + 0x20d)),
                                 in_stack_00000004);
@@ -331,7 +331,7 @@ char * __stdcall GetGUIMiniMapHAlign(void)
 
 
 // --- GetGUIMiniMapHeight  @00674c24  body=34  c=0/2 ---
-//   callees: FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot
 
 
 /* DWS-native: function GetGUIMiniMapHeight(): Float */
@@ -342,13 +342,13 @@ float __stdcall GetGUIMiniMapHeight(void)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
   return *(float *)(*(int *)(iVar1 + 700) + 0xac);
 }
 
 
 // --- GetGUIMiniMapLayer  @0067e070  body=25  c=0/3 ---
-//   callees: FUN_004cb730, FUN_00710248, GetDMScriptRoot
+//   callees: FUN_004cb730, GetDMScriptRoot, GetGUIRoot
 
 
 /* DWS-native: function GetGUIMiniMapLayer: Integer */
@@ -359,14 +359,14 @@ int __stdcall GetGUIMiniMapLayer(void)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
   iVar1 = FUN_004cb730(*(undefined4 *)(iVar1 + 700));
   return iVar1;
 }
 
 
 // --- GetGUIMiniMapPositionX  @00674e5c  body=34  c=0/2 ---
-//   callees: FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot
 
 
 /* DWS-native: function GetGUIMiniMapPositionX(): Float */
@@ -377,13 +377,13 @@ float __stdcall GetGUIMiniMapPositionX(void)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
   return *(float *)(*(int *)(*(int *)(iVar1 + 700) + 0x44) + 0x1c);
 }
 
 
 // --- GetGUIMiniMapPositionY  @00674e80  body=34  c=0/2 ---
-//   callees: FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot
 
 
 /* DWS-native: function GetGUIMiniMapPositionY(): Float */
@@ -394,13 +394,13 @@ float __stdcall GetGUIMiniMapPositionY(void)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
   return *(float *)(*(int *)(*(int *)(iVar1 + 700) + 0x44) + 0x20);
 }
 
 
 // --- GetGUIMiniMapPositionZ  @00674ea4  body=34  c=0/2 ---
-//   callees: FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot
 
 
 /* DWS-native: function GetGUIMiniMapPositionZ(): Float */
@@ -411,13 +411,13 @@ float __stdcall GetGUIMiniMapPositionZ(void)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
   return *(float *)(*(int *)(*(int *)(iVar1 + 700) + 0x44) + 0x24);
 }
 
 
 // --- GetGUIMiniMapPrimitiveIndexOfTag  @0067631c  body=90  c=0/4 ---
-//   callees: FUN_00710248, FUN_007745b0, FUN_007745d0, GetDMScriptRoot
+//   callees: FUN_007745b0, FUN_007745d0, GetDMScriptRoot, GetGUIRoot
 
 
 /* DWS-native: function GetGUIMiniMapPrimitiveIndexOfTag(atag: Integer): Integer */
@@ -430,13 +430,13 @@ int __stdcall GetGUIMiniMapPrimitiveIndexOfTag(int atag)
   int iVar3;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
   iVar1 = FUN_007745d0(*(undefined4 *)(iVar1 + 700));
   if (-1 < iVar1 + -1) {
     iVar3 = 0;
     do {
       iVar2 = GetDMScriptRoot();
-      iVar2 = FUN_00710248(*(undefined4 *)(iVar2 + 0x4c));
+      iVar2 = GetGUIRoot(*(undefined4 *)(iVar2 + 0x4c));
       iVar2 = FUN_007745b0(*(undefined4 *)(iVar2 + 700),iVar3);
       if (atag == *(int *)(iVar2 + 0x3c)) {
         return iVar3;
@@ -450,7 +450,7 @@ int __stdcall GetGUIMiniMapPrimitiveIndexOfTag(int atag)
 
 
 // --- GetGUIMiniMapPrimitiveTag  @006762a0  body=45  c=0/3 ---
-//   callees: FUN_00710248, FUN_007745b0, GetDMScriptRoot
+//   callees: FUN_007745b0, GetDMScriptRoot, GetGUIRoot
 
 
 /* DWS-native: function GetGUIMiniMapPrimitiveTag(index: Integer): Integer */
@@ -461,7 +461,7 @@ int __stdcall GetGUIMiniMapPrimitiveTag(int index)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
   iVar1 = FUN_007745b0(*(undefined4 *)(iVar1 + 700),index);
   if (iVar1 == 0) {
     iVar1 = 0;
@@ -474,7 +474,7 @@ int __stdcall GetGUIMiniMapPrimitiveTag(int index)
 
 
 // --- GetGUIMiniMapPrimitiveVisible  @006762d0  body=45  c=0/3 ---
-//   callees: FUN_00710248, FUN_007745b0, GetDMScriptRoot
+//   callees: FUN_007745b0, GetDMScriptRoot, GetGUIRoot
 
 
 /* DWS-native: function GetGUIMiniMapPrimitiveVisible(index: Integer): Boolean */
@@ -486,7 +486,7 @@ bool __stdcall GetGUIMiniMapPrimitiveVisible(int index)
   int iVar2;
   
   iVar2 = GetDMScriptRoot();
-  iVar2 = FUN_00710248(*(undefined4 *)(iVar2 + 0x4c));
+  iVar2 = GetGUIRoot(*(undefined4 *)(iVar2 + 0x4c));
   iVar2 = FUN_007745b0(*(undefined4 *)(iVar2 + 700),index);
   if (iVar2 == 0) {
     uVar1 = 0;
@@ -499,7 +499,7 @@ bool __stdcall GetGUIMiniMapPrimitiveVisible(int index)
 
 
 // --- GetGUIMiniMapPrimitivesCount  @00676300  body=25  c=0/3 ---
-//   callees: FUN_00710248, FUN_007745d0, GetDMScriptRoot
+//   callees: FUN_007745d0, GetDMScriptRoot, GetGUIRoot
 
 
 /* DWS-native: function GetGUIMiniMapPrimitivesCount(): Integer */
@@ -510,14 +510,14 @@ int __stdcall GetGUIMiniMapPrimitivesCount(void)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
   iVar1 = FUN_007745d0(*(undefined4 *)(iVar1 + 700));
   return iVar1;
 }
 
 
 // --- GetGUIMiniMapTextureHeight  @00674cec  body=26  c=0/2 ---
-//   callees: FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot
 
 
 /* DWS-native: function GetGUIMiniMapTextureHeight(): Integer */
@@ -528,13 +528,13 @@ int __stdcall GetGUIMiniMapTextureHeight(void)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
   return *(int *)(*(int *)(iVar1 + 700) + 0x198);
 }
 
 
 // --- GetGUIMiniMapTextureWidth  @00674cd0  body=26  c=0/2 ---
-//   callees: FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot
 
 
 /* DWS-native: function GetGUIMiniMapTextureWidth(): Integer */
@@ -545,13 +545,13 @@ int __stdcall GetGUIMiniMapTextureWidth(void)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
   return *(int *)(*(int *)(iVar1 + 700) + 0x194);
 }
 
 
 // --- GetGUIMiniMapUseCustomMaterial  @00674d2c  body=26  c=0/2 ---
-//   callees: FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot
 
 
 /* DWS-native: function GetGUIMiniMapUseCustomMaterial: Boolean */
@@ -562,13 +562,13 @@ bool __stdcall GetGUIMiniMapUseCustomMaterial(void)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
   return (bool)*(undefined1 *)(*(int *)(iVar1 + 700) + 0x234);
 }
 
 
 // --- GetGUIMiniMapVAlign  @00674db4  body=40  c=0/3 ---
-//   callees: FUN_00710248, FUN_00846ecc, GetDMScriptRoot
+//   callees: FUN_00846ecc, GetDMScriptRoot, GetGUIRoot
 
 
 /* DWS-native: function GetGUIMiniMapVAlign(): String */
@@ -581,7 +581,7 @@ char * __stdcall GetGUIMiniMapVAlign(void)
   undefined4 in_stack_00000004;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
   pcVar2 = (char *)FUN_00846ecc(CONCAT31((int3)((uint)*(int *)(iVar1 + 700) >> 8),
                                          *(undefined1 *)(*(int *)(iVar1 + 700) + 0x20c)),
                                 in_stack_00000004);
@@ -590,7 +590,7 @@ char * __stdcall GetGUIMiniMapVAlign(void)
 
 
 // --- GetGUIMiniMapVisible  @00674a38  body=23  c=0/2 ---
-//   callees: FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot
 
 
 /* DWS-native: function GetGUIMiniMapVisible(): Boolean */
@@ -601,13 +601,13 @@ bool __stdcall GetGUIMiniMapVisible(void)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
   return (bool)*(undefined1 *)(*(int *)(iVar1 + 700) + 100);
 }
 
 
 // --- GetGUIMiniMapWidth  @00674c00  body=34  c=0/2 ---
-//   callees: FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot
 
 
 /* DWS-native: function GetGUIMiniMapWidth(): Float */
@@ -618,13 +618,13 @@ float __stdcall GetGUIMiniMapWidth(void)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
   return *(float *)(*(int *)(iVar1 + 700) + 0xa8);
 }
 
 
 // --- SetGUIMiniMapHAlign  @00674e30  body=44  c=0/3 ---
-//   callees: FUN_00710248, FUN_00846f24, GetDMScriptRoot
+//   callees: FUN_00846f24, GetDMScriptRoot, GetGUIRoot
 
 
 /* DWS-native: procedure SetGUIMiniMapHAlign(const halign: String) */
@@ -637,14 +637,14 @@ void __stdcall SetGUIMiniMapHAlign(char *halign)
   
   uVar1 = FUN_00846f24(halign);
   iVar2 = GetDMScriptRoot();
-  iVar2 = FUN_00710248(*(undefined4 *)(iVar2 + 0x4c));
+  iVar2 = GetGUIRoot(*(undefined4 *)(iVar2 + 0x4c));
   *(undefined1 *)(*(int *)(iVar2 + 700) + 0x20d) = uVar1;
   return;
 }
 
 
 // --- SetGUIMiniMapHeight  @00674c6c  body=34  c=0/3 ---
-//   callees: FUN_00710248, FUN_00876b9c, GetDMScriptRoot
+//   callees: FUN_00876b9c, GetDMScriptRoot, GetGUIRoot
 
 
 /* DWS-native: procedure SetGUIMiniMapHeight(height: Float) */
@@ -659,14 +659,14 @@ void __stdcall SetGUIMiniMapHeight(float height)
   undefined4 extraout_EDX_00;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c),extraout_EDX,extraout_ECX,height);
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c),extraout_EDX,extraout_ECX,height);
   FUN_00876b9c(*(undefined4 *)(iVar1 + 700),extraout_EDX_00,extraout_ECX_00,height);
   return;
 }
 
 
 // --- SetGUIMiniMapLayer  @0067e08c  body=34  c=0/3 ---
-//   callees: FUN_004cb748, FUN_00710248, GetDMScriptRoot
+//   callees: FUN_004cb748, GetDMScriptRoot, GetGUIRoot
 
 
 /* DWS-native: procedure SetGUIMiniMapLayer(i: Integer) */
@@ -677,14 +677,14 @@ void __stdcall SetGUIMiniMapLayer(int i)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
   FUN_004cb748(*(undefined4 *)(iVar1 + 700),i);
   return;
 }
 
 
 // --- SetGUIMiniMapPosition  @00674ec8  body=109  c=0/3 ---
-//   callees: FUN_00710248, FUN_00890d34, GetDMScriptRoot
+//   callees: FUN_00890d34, GetDMScriptRoot, GetGUIRoot
 
 
 /* DWS-native: procedure SetGUIMiniMapPosition(x: Float; y: Float; z: Float) */
@@ -698,20 +698,20 @@ void __stdcall SetGUIMiniMapPosition(float x,float y,float z)
   undefined4 extraout_ECX_01;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
   FUN_00890d34(*(undefined4 *)(*(int *)(iVar1 + 700) + 0x44),0,extraout_ECX,x);
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
   FUN_00890d34(*(undefined4 *)(*(int *)(iVar1 + 700) + 0x44),1,extraout_ECX_00,y);
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
   FUN_00890d34(*(undefined4 *)(*(int *)(iVar1 + 700) + 0x44),2,extraout_ECX_01,z);
   return;
 }
 
 
 // --- SetGUIMiniMapPrimitiveBlink  @006761c4  body=82  c=0/5 ---
-//   callees: FUN_00710248, FUN_007745b0, FUN_0077648c, FUN_007764b8, GetDMScriptRoot
+//   callees: FUN_007745b0, FUN_0077648c, FUN_007764b8, GetDMScriptRoot, GetGUIRoot
 
 
 /* DWS-native: procedure SetGUIMiniMapPrimitiveBlink(index: Integer; ainterval: Float; acount:
@@ -724,7 +724,7 @@ void __stdcall SetGUIMiniMapPrimitiveBlink(int index,float ainterval,int acount)
   undefined4 extraout_ECX;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
   iVar1 = FUN_007745b0(*(undefined4 *)(iVar1 + 700),index);
   if (iVar1 != 0) {
     if ((ainterval <= 0.0) || (acount < 1)) {
@@ -739,7 +739,7 @@ void __stdcall SetGUIMiniMapPrimitiveBlink(int index,float ainterval,int acount)
 
 
 // --- SetGUIMiniMapPrimitiveDirection  @00676104  body=49  c=0/4 ---
-//   callees: FUN_00710248, FUN_007745b0, FUN_00776478, GetDMScriptRoot
+//   callees: FUN_007745b0, FUN_00776478, GetDMScriptRoot, GetGUIRoot
 
 
 /* DWS-native: procedure SetGUIMiniMapPrimitiveDirection(index: Integer; x: Float; y: Float) */
@@ -750,7 +750,7 @@ void __stdcall SetGUIMiniMapPrimitiveDirection(int index,float x,float y)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
   iVar1 = FUN_007745b0(*(undefined4 *)(iVar1 + 700),index);
   if (iVar1 != 0) {
     FUN_00776478();
@@ -760,7 +760,7 @@ void __stdcall SetGUIMiniMapPrimitiveDirection(int index,float x,float y)
 
 
 // --- SetGUIMiniMapPrimitiveName  @00676164  body=93  c=0/5 ---
-//   callees: FUN_00425a7c, FUN_005a1f74, FUN_00710248, FUN_007745b0, GetDMScriptRoot
+//   callees: FUN_00425a7c, FUN_005a1f74, FUN_007745b0, GetDMScriptRoot, GetGUIRoot
 
 
 /* DWS-native: procedure SetGUIMiniMapPrimitiveName(index: Integer; const aname: String) */
@@ -773,11 +773,11 @@ void __stdcall SetGUIMiniMapPrimitiveName(int index,char *aname)
   undefined4 uVar3;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
   iVar1 = FUN_007745b0(*(undefined4 *)(iVar1 + 700),index);
   if (iVar1 != 0) {
     iVar2 = GetDMScriptRoot();
-    iVar2 = FUN_00710248(*(undefined4 *)(iVar2 + 0x4c));
+    iVar2 = GetGUIRoot(*(undefined4 *)(iVar2 + 0x4c));
     iVar2 = FUN_005a1f74(*(undefined4 *)(*(int *)(iVar2 + 700) + 0x21c),aname);
     if (iVar2 != 0) {
       uVar3 = FUN_00425a7c(iVar2);
@@ -789,7 +789,7 @@ void __stdcall SetGUIMiniMapPrimitiveName(int index,char *aname)
 
 
 // --- SetGUIMiniMapPrimitivePosition  @006760d0  body=49  c=0/4 ---
-//   callees: FUN_00710248, FUN_007745b0, FUN_00776464, GetDMScriptRoot
+//   callees: FUN_007745b0, FUN_00776464, GetDMScriptRoot, GetGUIRoot
 
 
 /* DWS-native: procedure SetGUIMiniMapPrimitivePosition(index: Integer; x: Float; y: Float) */
@@ -800,7 +800,7 @@ void __stdcall SetGUIMiniMapPrimitivePosition(int index,float x,float y)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
   iVar1 = FUN_007745b0(*(undefined4 *)(iVar1 + 700),index);
   if (iVar1 != 0) {
     FUN_00776464();
@@ -810,7 +810,7 @@ void __stdcall SetGUIMiniMapPrimitivePosition(int index,float x,float y)
 
 
 // --- SetGUIMiniMapPrimitiveTag  @00676138  body=44  c=0/3 ---
-//   callees: FUN_00710248, FUN_007745b0, GetDMScriptRoot
+//   callees: FUN_007745b0, GetDMScriptRoot, GetGUIRoot
 
 
 /* DWS-native: procedure SetGUIMiniMapPrimitiveTag(index: Integer; tag: Integer) */
@@ -821,7 +821,7 @@ void __stdcall SetGUIMiniMapPrimitiveTag(int index,int tag)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
   iVar1 = FUN_007745b0(*(undefined4 *)(iVar1 + 700),index);
   if (iVar1 != 0) {
     *(int *)(iVar1 + 0x3c) = tag;
@@ -831,7 +831,7 @@ void __stdcall SetGUIMiniMapPrimitiveTag(int index,int tag)
 
 
 // --- SetGUIMiniMapPrimitiveVisible  @0067621c  body=44  c=0/3 ---
-//   callees: FUN_00710248, FUN_007745b0, GetDMScriptRoot
+//   callees: FUN_007745b0, GetDMScriptRoot, GetGUIRoot
 
 
 /* DWS-native: procedure SetGUIMiniMapPrimitiveVisible(index: Integer; vis: Boolean) */
@@ -842,7 +842,7 @@ void __stdcall SetGUIMiniMapPrimitiveVisible(int index,bool vis)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
   iVar1 = FUN_007745b0(*(undefined4 *)(iVar1 + 700),index);
   if (iVar1 != 0) {
     *(bool *)(iVar1 + 4) = vis;
@@ -852,7 +852,7 @@ void __stdcall SetGUIMiniMapPrimitiveVisible(int index,bool vis)
 
 
 // --- SetGUIMiniMapTextureSize  @00674c90  body=61  c=0/4 ---
-//   callees: FUN_00710248, FUN_00774020, FUN_0077402c, GetDMScriptRoot
+//   callees: FUN_00774020, FUN_0077402c, GetDMScriptRoot, GetGUIRoot
 
 
 /* DWS-native: procedure SetGUIMiniMapTextureSize(width, height: Integer) */
@@ -863,17 +863,17 @@ void __stdcall SetGUIMiniMapTextureSize(int width,int height)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
   FUN_00774020(*(undefined4 *)(iVar1 + 700),width);
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
   FUN_0077402c(*(undefined4 *)(iVar1 + 700),height);
   return;
 }
 
 
 // --- SetGUIMiniMapUseCustomMaterial  @00674d48  body=35  c=0/2 ---
-//   callees: FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot
 
 
 /* DWS-native: procedure SetGUIMiniMapUseCustomMaterial(const val: Boolean) */
@@ -884,14 +884,14 @@ void __stdcall SetGUIMiniMapUseCustomMaterial(bool val)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
   *(bool *)(*(int *)(iVar1 + 700) + 0x234) = val;
   return;
 }
 
 
 // --- SetGUIMiniMapVAlign  @00674e04  body=44  c=0/3 ---
-//   callees: FUN_00710248, FUN_00846eec, GetDMScriptRoot
+//   callees: FUN_00846eec, GetDMScriptRoot, GetGUIRoot
 
 
 /* DWS-native: procedure SetGUIMiniMapVAlign(const valign: String) */
@@ -904,14 +904,14 @@ void __stdcall SetGUIMiniMapVAlign(char *valign)
   
   uVar1 = FUN_00846eec(valign);
   iVar2 = GetDMScriptRoot();
-  iVar2 = FUN_00710248(*(undefined4 *)(iVar2 + 0x4c));
+  iVar2 = GetGUIRoot(*(undefined4 *)(iVar2 + 0x4c));
   *(undefined1 *)(*(int *)(iVar2 + 700) + 0x20c) = uVar1;
   return;
 }
 
 
 // --- SetGUIMiniMapVisible  @00674a50  body=34  c=0/2 ---
-//   callees: FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot
 
 
 /* DWS-native: procedure SetGUIMiniMapVisible(visible: Boolean) */
@@ -922,14 +922,14 @@ void __stdcall SetGUIMiniMapVisible(bool visible)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
   (**(code **)(**(int **)(iVar1 + 700) + 0x38))(*(int **)(iVar1 + 700),visible);
   return;
 }
 
 
 // --- SetGUIMiniMapWidth  @00674c48  body=34  c=0/3 ---
-//   callees: FUN_00710248, FUN_00876b7c, GetDMScriptRoot
+//   callees: FUN_00876b7c, GetDMScriptRoot, GetGUIRoot
 
 
 /* DWS-native: procedure SetGUIMiniMapWidth(width: Float) */
@@ -944,7 +944,7 @@ void __stdcall SetGUIMiniMapWidth(float width)
   undefined4 extraout_EDX_00;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c),extraout_EDX,extraout_ECX,width);
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c),extraout_EDX,extraout_ECX,width);
   FUN_00876b7c(*(undefined4 *)(iVar1 + 700),extraout_EDX_00,extraout_ECX_00,width);
   return;
 }

@@ -259,7 +259,7 @@ float __stdcall GetPatternOffsetZ(char *patternname)
 
 
 // --- GetPatternPlayerName  @006b80dc  body=50  c=0/3 ---
-//   callees: FUN_00405400, FUN_00405454, GetDMScriptRoot
+//   callees: GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function GetPatternPlayerName: String */
@@ -273,11 +273,12 @@ char * __stdcall GetPatternPlayerName(void)
   
   iVar1 = GetDMScriptRoot();
   if (*(int *)(iVar1 + 0x4c) == 0) {
-    pcVar2 = (char *)FUN_00405400(in_stack_00000004);
+    pcVar2 = (char *)_System_LStrClr(in_stack_00000004);
   }
   else {
     iVar1 = GetDMScriptRoot();
-    pcVar2 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x48));
+    pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,
+                                     *(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x48));
   }
   return pcVar2;
 }
@@ -325,7 +326,7 @@ void __stdcall ResetPatternMap(bool val)
 
 
 // --- SetPatternPlayerName  @006b8110  body=77  c=0/4 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_004058b0, GetDMScriptRoot
+//   callees: FUN_004058b0, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: procedure SetPatternPlayerName(name: String) */
@@ -349,13 +350,13 @@ void __stdcall SetPatternPlayerName(char *name)
   iVar2 = GetDMScriptRoot();
   if (*(int *)(iVar2 + 0x4c) != 0) {
     iVar2 = GetDMScriptRoot();
-    FUN_00405454(*(int *)(iVar2 + 0x4c) + 0x48,name);
+    _System_LStrAsg(*(int *)(iVar2 + 0x4c) + 0x48,name);
   }
   puVar1 = puStack_8;
   *in_FS_OFFSET = uStack_10;
   puStack_8 = &LAB_006b8164;
   puStack_c = (undefined1 *)0x6b815c;
-  FUN_00405400(&name,uStack_10,puVar1);
+  _System_LStrClr(&name,uStack_10,puVar1);
   return;
 }
 

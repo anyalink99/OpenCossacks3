@@ -229,7 +229,7 @@ void __stdcall ParserSetIntValueByKeyByHandle(int aparser,char *akey,int avalue)
 
 
 // --- ParserSetValueByIndex  @006ea740  body=70  c=0/4 ---
-//   callees: FUN_00405454, FUN_008959b0, FUN_00895d5c, GetDMScriptRoot
+//   callees: FUN_008959b0, FUN_00895d5c, GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure ParserSetValueByIndex(index: Integer; const avalue: String) */
@@ -246,7 +246,7 @@ void __stdcall ParserSetValueByIndex(int index,char *avalue)
     if (index < iVar1) {
       iVar1 = GetDMScriptRoot();
       iVar1 = FUN_00895d5c(*(undefined4 *)(iVar1 + 0x74),index);
-      FUN_00405454(iVar1 + 0x10,avalue);
+      _System_LStrAsg(iVar1 + 0x10,avalue);
     }
   }
   return;

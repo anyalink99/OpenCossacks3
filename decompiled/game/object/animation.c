@@ -25,7 +25,7 @@
 // =============================================================== //
 
 // --- GameObjectAnimationControllerStatesExclude  @00653304  body=87  c=0/3 ---
-//   callees: FUN_00403eec, FUN_00706090, GetDMScriptRoot
+//   callees: FUN_00403eec, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure GameObjectAnimationControllerStatesExclude(const gohandle, state: Integer)
@@ -41,7 +41,7 @@ void __stdcall GameObjectAnimationControllerStatesExclude(int gohandle,int state
   byte local_8 [4];
   
   uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706090(uVar2,gohandle);
+  iVar3 = ValidateGameObjectHandle(uVar2,gohandle);
   if (iVar3 != 0) {
     iVar1 = *(int *)(iVar3 + 0xd4);
     bVar4 = (byte)state < 7;
@@ -58,7 +58,7 @@ void __stdcall GameObjectAnimationControllerStatesExclude(int gohandle,int state
 
 
 // --- GameObjectAnimationControllerStatesInclude  @006532ac  body=85  c=0/3 ---
-//   callees: FUN_00403eec, FUN_00706090, GetDMScriptRoot
+//   callees: FUN_00403eec, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure GameObjectAnimationControllerStatesInclude(const gohandle, state: Integer)
@@ -74,7 +74,7 @@ void __stdcall GameObjectAnimationControllerStatesInclude(int gohandle,int state
   byte local_8 [4];
   
   uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706090(uVar2,gohandle);
+  iVar3 = ValidateGameObjectHandle(uVar2,gohandle);
   if (iVar3 != 0) {
     iVar1 = *(int *)(iVar3 + 0xd4);
     bVar4 = (byte)state < 7;
@@ -91,7 +91,7 @@ void __stdcall GameObjectAnimationControllerStatesInclude(int gohandle,int state
 
 
 // --- GetGameObjectAnimationControlerEnabledByHandle  @00646088  body=39  c=0/3 ---
-//   callees: FUN_00706090, FUN_0086ee24, GetDMScriptRoot
+//   callees: FUN_0086ee24, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: function GetGameObjectAnimationControlerEnabledByHandle(gohandle: Integer): Boolean
@@ -105,7 +105,7 @@ bool __stdcall GetGameObjectAnimationControlerEnabledByHandle(int gohandle)
   int iVar3;
   
   uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706090(uVar2,gohandle);
+  iVar3 = ValidateGameObjectHandle(uVar2,gohandle);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
@@ -117,7 +117,7 @@ bool __stdcall GetGameObjectAnimationControlerEnabledByHandle(int gohandle)
 
 
 // --- GetGameObjectAnimationCycleCountFrameByHandle  @00656330  body=181  c=0/7 ---
-//   callees: FUN_005515a8, FUN_00706090, FUN_007c76a8, FUN_0086e560, FUN_0086e5e4, FUN_0086eb38, GetDMScriptRoot
+//   callees: FUN_005515a8, FUN_007c76a8, FUN_0086e560, FUN_0086e5e4, FUN_0086eb38, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: function GetGameObjectAnimationCycleCountFrameByHandle(const gohandle: Integer; const
@@ -139,7 +139,7 @@ int __stdcall GetGameObjectAnimationCycleCountFrameByHandle(int gohandle,char *n
   
   local_8 = 0;
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,gohandle);
+  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
   if ((iVar2 != 0) && (*(int *)(iVar2 + 0xd4) != 0)) {
     iVar3 = FUN_0086eb38(*(undefined4 *)(*(int *)(iVar2 + 0xd4) + 0xc),name);
     if (iVar3 != 0) {
@@ -168,7 +168,7 @@ int __stdcall GetGameObjectAnimationCycleCountFrameByHandle(int gohandle,char *n
 
 
 // --- GetGameObjectAnimationCycleIndexByName  @0064ee38  body=48  c=0/4 ---
-//   callees: FUN_00706090, FUN_007cbe5c, FUN_0086eb58, GetDMScriptRoot
+//   callees: FUN_007cbe5c, FUN_0086eb58, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: function GetGameObjectAnimationCycleIndexByName(gohandle: Integer; const animname:
@@ -181,7 +181,7 @@ int __stdcall GetGameObjectAnimationCycleIndexByName(int gohandle,char *animname
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,gohandle);
+  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
   if (iVar2 == 0) {
     iVar2 = -1;
   }
@@ -194,7 +194,7 @@ int __stdcall GetGameObjectAnimationCycleIndexByName(int gohandle,char *animname
 
 
 // --- GetGameObjectAnimationCycleLeftFrameByHandle  @006563e8  body=290  c=0/12 ---
-//   callees: FUN_005515a8, FUN_00706090, FUN_007c76a8, FUN_007c76ec, FUN_007c770c, FUN_007c772c, FUN_0086e560, FUN_0086e5e4, ... +4 more
+//   callees: FUN_005515a8, FUN_007c76a8, FUN_007c76ec, FUN_007c770c, FUN_007c772c, FUN_0086e560, FUN_0086e5e4, FUN_0086f740, ... +4 more
 
 
 /* DWS-native: function GetGameObjectAnimationCycleLeftFrameByHandle(const gohandle: Integer):
@@ -220,7 +220,7 @@ int __stdcall GetGameObjectAnimationCycleLeftFrameByHandle(int gohandle)
   
   local_8 = 0;
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,gohandle);
+  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
   if ((iVar2 != 0) && (*(int *)(iVar2 + 0xd4) != 0)) {
     iVar3 = FUN_0086f740(*(undefined4 *)(iVar2 + 0xd4));
     if (iVar3 != 0) {
@@ -263,7 +263,7 @@ int __stdcall GetGameObjectAnimationCycleLeftFrameByHandle(int gohandle)
 
 
 // --- GetGameObjectAnimationCycleNameByHandle  @00646028  body=55  c=0/4 ---
-//   callees: FUN_00405400, FUN_00706090, FUN_0086ee40, GetDMScriptRoot
+//   callees: FUN_0086ee40, GetDMScriptRoot, ValidateGameObjectHandle, _System_LStrClr
 
 
 /* DWS-native: function GetGameObjectAnimationCycleNameByHandle(gohandle: Integer): String */
@@ -277,9 +277,9 @@ char * __stdcall GetGameObjectAnimationCycleNameByHandle(int gohandle)
   undefined4 in_stack_00000008;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,in_stack_00000008);
+  iVar2 = ValidateGameObjectHandle(uVar1,in_stack_00000008);
   if (iVar2 == 0) {
-    pcVar3 = (char *)FUN_00405400(gohandle);
+    pcVar3 = (char *)_System_LStrClr(gohandle);
   }
   else {
     pcVar3 = (char *)FUN_0086ee40(*(undefined4 *)(iVar2 + 0xd4),gohandle);
@@ -289,7 +289,7 @@ char * __stdcall GetGameObjectAnimationCycleNameByHandle(int gohandle)
 
 
 // --- GetGameObjectAnimationCycleNameByIndex  @0064ee68  body=102  c=0/7 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_00706090, FUN_007cbe5c, FUN_0086e800, FUN_0086ead0, GetDMScriptRoot
+//   callees: FUN_007cbe5c, FUN_0086e800, FUN_0086ead0, GetDMScriptRoot, ValidateGameObjectHandle, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function GetGameObjectAnimationCycleNameByIndex(gohandle: Integer; animindex:
@@ -305,24 +305,24 @@ char * __stdcall GetGameObjectAnimationCycleNameByIndex(int gohandle,int animind
   int in_stack_0000000c;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,animindex);
+  iVar2 = ValidateGameObjectHandle(uVar1,animindex);
   if (((iVar2 != 0) && (iVar3 = FUN_007cbe5c(iVar2), iVar3 != 0)) && (-1 < in_stack_0000000c)) {
     FUN_007cbe5c(iVar2);
     iVar3 = FUN_0086ead0();
     if (in_stack_0000000c < iVar3) {
       uVar1 = FUN_007cbe5c(iVar2);
       iVar2 = FUN_0086e800(uVar1,in_stack_0000000c);
-      pcVar4 = (char *)FUN_00405454(gohandle,*(undefined4 *)(iVar2 + 0x38));
+      pcVar4 = (char *)_System_LStrAsg(gohandle,*(undefined4 *)(iVar2 + 0x38));
       return pcVar4;
     }
   }
-  pcVar4 = (char *)FUN_00405400(gohandle);
+  pcVar4 = (char *)_System_LStrClr(gohandle);
   return pcVar4;
 }
 
 
 // --- GetGameObjectAnimationCyclesListByHandle  @00656cec  body=82  c=0/4 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_00706090, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidateGameObjectHandle, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function GetGameObjectAnimationCyclesListByHandle(const gohnd: Integer): String */
@@ -336,21 +336,21 @@ char * __stdcall GetGameObjectAnimationCyclesListByHandle(int gohnd)
   undefined4 in_stack_00000008;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,in_stack_00000008);
+  iVar2 = ValidateGameObjectHandle(uVar1,in_stack_00000008);
   if (((iVar2 == 0) || (*(int *)(iVar2 + 0xd4) == 0)) ||
      (*(int *)(*(int *)(iVar2 + 0xd4) + 0xc) == 0)) {
-    pcVar3 = (char *)FUN_00405400(gohnd);
+    pcVar3 = (char *)_System_LStrClr(gohnd);
   }
   else {
-    pcVar3 = (char *)FUN_00405454(gohnd,*(undefined4 *)
-                                         (*(int *)(*(int *)(iVar2 + 0xd4) + 0xc) + 0x14));
+    pcVar3 = (char *)_System_LStrAsg(gohnd,*(undefined4 *)
+                                            (*(int *)(*(int *)(iVar2 + 0xd4) + 0xc) + 0x14));
   }
   return pcVar3;
 }
 
 
 // --- GetGameObjectAnimationCyclesModeByHandle  @00649d78  body=58  c=0/4 ---
-//   callees: FUN_00405400, FUN_00706090, FUN_00846e74, GetDMScriptRoot
+//   callees: FUN_00846e74, GetDMScriptRoot, ValidateGameObjectHandle, _System_LStrClr
 
 
 /* DWS-native: function GetGameObjectAnimationCyclesModeByHandle(gohandle: Integer): String */
@@ -364,9 +364,9 @@ char * __stdcall GetGameObjectAnimationCyclesModeByHandle(int gohandle)
   undefined4 in_stack_00000008;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,in_stack_00000008);
+  iVar2 = ValidateGameObjectHandle(uVar1,in_stack_00000008);
   if (iVar2 == 0) {
-    pcVar3 = (char *)FUN_00405400(gohandle);
+    pcVar3 = (char *)_System_LStrClr(gohandle);
   }
   else {
     pcVar3 = (char *)FUN_00846e74(CONCAT31((int3)((uint)*(int *)(iVar2 + 0xd4) >> 8),
@@ -378,7 +378,7 @@ char * __stdcall GetGameObjectAnimationCyclesModeByHandle(int gohandle)
 
 
 // --- GetGameObjectAnimationModeByHandle  @00645df8  body=58  c=0/4 ---
-//   callees: FUN_00706090, FUN_007c7784, FUN_00846e1c, GetDMScriptRoot
+//   callees: FUN_007c7784, FUN_00846e1c, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: function GetGameObjectAnimationModeByHandle(gohandle: Integer): String */
@@ -392,7 +392,7 @@ char * __stdcall GetGameObjectAnimationModeByHandle(int gohandle)
   undefined4 in_stack_00000008;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,in_stack_00000008);
+  iVar2 = ValidateGameObjectHandle(uVar1,in_stack_00000008);
   if (iVar2 == 0) {
     pcVar3 = (char *)FUN_00846e1c(0,gohandle);
   }
@@ -405,7 +405,7 @@ char * __stdcall GetGameObjectAnimationModeByHandle(int gohandle)
 
 
 // --- GetGameObjectAnimationModeIntByHandle  @00645e94  body=42  c=0/3 ---
-//   callees: FUN_00706090, FUN_007c7784, GetDMScriptRoot
+//   callees: FUN_007c7784, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: function GetGameObjectAnimationModeIntByHandle(hnd: Integer): Integer */
@@ -418,7 +418,7 @@ int __stdcall GetGameObjectAnimationModeIntByHandle(int hnd)
   uint uVar3;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,hnd);
+  iVar2 = ValidateGameObjectHandle(uVar1,hnd);
   if (iVar2 == 0) {
     uVar3 = 0;
   }
@@ -431,7 +431,7 @@ int __stdcall GetGameObjectAnimationModeIntByHandle(int hnd)
 
 
 // --- SetGameObjectAnimationControlerEnabledByHandle  @006460e0  body=38  c=0/3 ---
-//   callees: FUN_00706090, FUN_0086ee2c, GetDMScriptRoot
+//   callees: FUN_0086ee2c, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure SetGameObjectAnimationControlerEnabledByHandle(gohandle: Integer; enabled:
@@ -444,7 +444,7 @@ void __stdcall SetGameObjectAnimationControlerEnabledByHandle(int gohandle,bool 
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,gohandle);
+  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
   if (iVar2 != 0) {
     FUN_0086ee2c(*(undefined4 *)(iVar2 + 0xd4),enabled);
   }
@@ -453,7 +453,7 @@ void __stdcall SetGameObjectAnimationControlerEnabledByHandle(int gohandle,bool 
 
 
 // --- SetGameObjectAnimationCyclesListByHandle  @00656c80  body=108  c=0/3 ---
-//   callees: FUN_00706090, FUN_00870094, GetDMScriptRoot
+//   callees: FUN_00870094, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure SetGameObjectAnimationCyclesListByHandle(const gohnd: Integer; const
@@ -467,7 +467,7 @@ void __stdcall SetGameObjectAnimationCyclesListByHandle(int gohnd,char *animcycl
   int iVar3;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,gohnd);
+  iVar2 = ValidateGameObjectHandle(uVar1,gohnd);
   if ((iVar2 != 0) && (*(int *)(iVar2 + 0xd4) != 0)) {
     iVar3 = GetDMScriptRoot();
     iVar3 = FUN_00870094(*(undefined4 *)(*(int *)(*(int *)(iVar3 + 0x4c) + 0x50) + 0x154),
@@ -484,7 +484,7 @@ void __stdcall SetGameObjectAnimationCyclesListByHandle(int gohnd,char *animcycl
 
 
 // --- SetGameObjectAnimationCyclesModeByHandle  @00649db4  body=49  c=0/4 ---
-//   callees: FUN_00706090, FUN_00846e94, FUN_0086f168, GetDMScriptRoot
+//   callees: FUN_00846e94, FUN_0086f168, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure SetGameObjectAnimationCyclesModeByHandle(gohandle: Integer; const
@@ -497,7 +497,7 @@ void __stdcall SetGameObjectAnimationCyclesModeByHandle(int gohandle,char *anima
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,gohandle);
+  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
   if (iVar2 != 0) {
     uVar1 = FUN_00846e94(animationcyclesmode);
     FUN_0086f168(*(undefined4 *)(iVar2 + 0xd4),uVar1);
@@ -507,7 +507,7 @@ void __stdcall SetGameObjectAnimationCyclesModeByHandle(int gohandle,char *anima
 
 
 // --- SetGameObjectAnimationModeByHandle  @00645e64  body=45  c=0/4 ---
-//   callees: FUN_00706090, FUN_007c7794, FUN_00846e3c, GetDMScriptRoot
+//   callees: FUN_007c7794, FUN_00846e3c, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure SetGameObjectAnimationModeByHandle(gohandle: Integer; const animationmode:
@@ -520,7 +520,7 @@ void __stdcall SetGameObjectAnimationModeByHandle(int gohandle,char *animationmo
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,gohandle);
+  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
   if (iVar2 != 0) {
     uVar1 = FUN_00846e3c(animationmode);
     FUN_007c7794(iVar2,uVar1);
@@ -530,7 +530,7 @@ void __stdcall SetGameObjectAnimationModeByHandle(int gohandle,char *animationmo
 
 
 // --- SetGameObjectAnimationModeIntByHandle  @00645ec0  body=32  c=0/3 ---
-//   callees: FUN_00706090, FUN_007c7794, GetDMScriptRoot
+//   callees: FUN_007c7794, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure SetGameObjectAnimationModeIntByHandle(hnd, mode: Integer) */
@@ -542,7 +542,7 @@ void __stdcall SetGameObjectAnimationModeIntByHandle(int hnd,int mode)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,hnd);
+  iVar2 = ValidateGameObjectHandle(uVar1,hnd);
   if (iVar2 != 0) {
     FUN_007c7794(iVar2,mode & 0xff);
   }

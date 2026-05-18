@@ -146,7 +146,7 @@ GUIAddDataViewerZoneColorExt
 
 
 // --- GUIAddDelayState  @0067c9ac  body=35  c=0/3 ---
-//   callees: FUN_00710248, FUN_00770d44, GetDMScriptRoot
+//   callees: FUN_00770d44, GetDMScriptRoot, GetGUIRoot
 
 
 /* DWS-native: procedure GUIAddDelayState(const state: String; unique, first: Boolean) */
@@ -160,7 +160,7 @@ void __stdcall GUIAddDelayState(char *state,bool unique,bool first)
   
   uVar1 = (uint)first;
   iVar2 = GetDMScriptRoot();
-  uVar3 = FUN_00710248(*(undefined4 *)(iVar2 + 0x4c));
+  uVar3 = GetGUIRoot(*(undefined4 *)(iVar2 + 0x4c));
   FUN_00770d44(uVar3,state,unique,uVar1);
   return;
 }

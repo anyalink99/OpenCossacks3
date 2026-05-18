@@ -16,7 +16,7 @@
 // =============================================================== //
 
 // --- GameObjectIsSeasonMaterialCompatible  @00653990  body=280  c=0/8 ---
-//   callees: FUN_00405424, FUN_00706090, FUN_007c749c, FUN_007c7ca4, FUN_007c7cd4, FUN_0083f060, FUN_00846754, GetDMScriptRoot
+//   callees: FUN_00405424, FUN_007c749c, FUN_007c7ca4, FUN_007c7cd4, FUN_0083f060, FUN_00846754, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: function GameObjectIsSeasonMaterialCompatible(const gohandle, season: Integer):
@@ -49,7 +49,7 @@ bool __stdcall GameObjectIsSeasonMaterialCompatible(int gohandle,int season)
   uStack_2c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_2c;
   uVar4 = GetDMScriptRoot();
-  iVar5 = FUN_00706090(uVar4,gohandle);
+  iVar5 = ValidateGameObjectHandle(uVar4,gohandle);
   if (((iVar5 != 0) &&
       (cVar2 = FUN_00846754(*(int *)(iVar5 + 200),*(undefined4 *)(*(int *)(iVar5 + 200) + 0x24)),
       cVar2 != '\0')) && (iVar6 = FUN_007c7cd4(iVar5), -1 < iVar6)) {
@@ -84,7 +84,7 @@ bool __stdcall GameObjectIsSeasonMaterialCompatible(int gohandle,int season)
 
 
 // --- GameObjectIsSeasonMaterialSame  @00653abc  body=397  c=0/9 ---
-//   callees: FUN_00405424, FUN_0040be30, FUN_00706090, FUN_007c749c, FUN_007c7ca4, FUN_007c7cd4, FUN_0083f060, FUN_00846754, ... +1 more
+//   callees: FUN_00405424, FUN_0040be30, FUN_007c749c, FUN_007c7ca4, FUN_007c7cd4, FUN_0083f060, FUN_00846754, GetDMScriptRoot, ... +1 more
 
 
 /* DWS-native: function GameObjectIsSeasonMaterialSame(const gohandle: Integer): Boolean */
@@ -120,7 +120,7 @@ bool __stdcall GameObjectIsSeasonMaterialSame(int gohandle)
   *in_FS_OFFSET = &local_28;
   uStack_8 = 0;
   uVar4 = GetDMScriptRoot();
-  iVar5 = FUN_00706090(uVar4,gohandle);
+  iVar5 = ValidateGameObjectHandle(uVar4,gohandle);
   if (iVar5 != 0) {
     cVar2 = FUN_00846754(*(int *)(iVar5 + 200),*(undefined4 *)(*(int *)(iVar5 + 200) + 0x24));
     if (cVar2 != '\0') {
@@ -180,7 +180,7 @@ bool __stdcall GameObjectIsSeasonMaterialSame(int gohandle)
 
 
 // --- GetGameObjectIsEndPointIndexByHandle  @0064d96c  body=39  c=0/3 ---
-//   callees: FUN_00706090, FUN_007d1824, GetDMScriptRoot
+//   callees: FUN_007d1824, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: function GetGameObjectIsEndPointIndexByHandle(gohandle: Integer): Boolean */
@@ -193,7 +193,7 @@ bool __stdcall GetGameObjectIsEndPointIndexByHandle(int gohandle)
   int iVar3;
   
   uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706090(uVar2,gohandle);
+  iVar3 = ValidateGameObjectHandle(uVar2,gohandle);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
@@ -205,7 +205,7 @@ bool __stdcall GetGameObjectIsEndPointIndexByHandle(int gohandle)
 
 
 // --- GetGameObjectIsGreenPointIndexByHandle  @0064dc68  body=39  c=0/3 ---
-//   callees: FUN_00706090, FUN_007d1968, GetDMScriptRoot
+//   callees: FUN_007d1968, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: function GetGameObjectIsGreenPointIndexByHandle(gohandle: Integer): Boolean */
@@ -218,7 +218,7 @@ bool __stdcall GetGameObjectIsGreenPointIndexByHandle(int gohandle)
   int iVar3;
   
   uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706090(uVar2,gohandle);
+  iVar3 = ValidateGameObjectHandle(uVar2,gohandle);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
@@ -230,7 +230,7 @@ bool __stdcall GetGameObjectIsGreenPointIndexByHandle(int gohandle)
 
 
 // --- GetGameObjectIsObservationRotatingEndByHandle  @0064d91c  body=39  c=0/3 ---
-//   callees: FUN_00706090, FUN_007d2458, GetDMScriptRoot
+//   callees: FUN_007d2458, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: function GetGameObjectIsObservationRotatingEndByHandle(gohandle: Integer): Boolean */
@@ -243,7 +243,7 @@ bool __stdcall GetGameObjectIsObservationRotatingEndByHandle(int gohandle)
   int iVar3;
   
   uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706090(uVar2,gohandle);
+  iVar3 = ValidateGameObjectHandle(uVar2,gohandle);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
@@ -255,7 +255,7 @@ bool __stdcall GetGameObjectIsObservationRotatingEndByHandle(int gohandle)
 
 
 // --- GetGameObjectIsParent  @00653058  body=34  c=0/2 ---
-//   callees: FUN_00706090, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: function GetGameObjectIsParent(const gohandle: Integer): Boolean */
@@ -268,7 +268,7 @@ bool __stdcall GetGameObjectIsParent(int gohandle)
   int iVar3;
   
   uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706090(uVar2,gohandle);
+  iVar3 = ValidateGameObjectHandle(uVar2,gohandle);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
@@ -280,7 +280,7 @@ bool __stdcall GetGameObjectIsParent(int gohandle)
 
 
 // --- GetGameObjectIsStartPointIndexByHandle  @0064dcb8  body=39  c=0/3 ---
-//   callees: FUN_00706090, FUN_007d1a24, GetDMScriptRoot
+//   callees: FUN_007d1a24, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: function GetGameObjectIsStartPointIndexByHandle(gohandle: Integer): Boolean */
@@ -293,7 +293,7 @@ bool __stdcall GetGameObjectIsStartPointIndexByHandle(int gohandle)
   int iVar3;
   
   uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706090(uVar2,gohandle);
+  iVar3 = ValidateGameObjectHandle(uVar2,gohandle);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
@@ -305,7 +305,7 @@ bool __stdcall GetGameObjectIsStartPointIndexByHandle(int gohandle)
 
 
 // --- GetGameObjectIsVolumeClippedByHandle  @00652d30  body=85  c=0/3 ---
-//   callees: FUN_00706090, FUN_007101ec, GetDMScriptRoot
+//   callees: FUN_007101ec, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: function GetGameObjectIsVolumeClippedByHandle(const gohandle: Integer): Boolean */
@@ -319,7 +319,7 @@ bool __stdcall GetGameObjectIsVolumeClippedByHandle(int gohandle)
   int iVar4;
   
   uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706090(uVar2,gohandle);
+  iVar3 = ValidateGameObjectHandle(uVar2,gohandle);
   if (iVar3 == 0) {
     bVar1 = false;
   }

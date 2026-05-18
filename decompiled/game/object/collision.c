@@ -23,7 +23,7 @@
 // =============================================================== //
 
 // --- GetGameObjectCollisionDetectionByHandle  @0064d8a4  body=37  c=0/2 ---
-//   callees: FUN_00706090, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: function GetGameObjectCollisionDetectionByHandle(gohandle: Integer): Boolean */
@@ -36,7 +36,7 @@ bool __stdcall GetGameObjectCollisionDetectionByHandle(int gohandle)
   int iVar3;
   
   uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706090(uVar2,gohandle);
+  iVar3 = ValidateGameObjectHandle(uVar2,gohandle);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
@@ -48,7 +48,7 @@ bool __stdcall GetGameObjectCollisionDetectionByHandle(int gohandle)
 
 
 // --- GetGameObjectCollisionExecAsFuncByHandle  @0064d520  body=45  c=0/3 ---
-//   callees: FUN_00706090, FUN_007ce4fc, GetDMScriptRoot
+//   callees: FUN_007ce4fc, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: function GetGameObjectCollisionExecAsFuncByHandle(hnd: integer): boolean */
@@ -61,7 +61,7 @@ bool __stdcall GetGameObjectCollisionExecAsFuncByHandle(int hnd)
   int iVar3;
   
   uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706090(uVar2,hnd);
+  iVar3 = ValidateGameObjectHandle(uVar2,hnd);
   if ((iVar3 != 0) && (cVar1 = FUN_007ce4fc(iVar3), cVar1 != '\0')) {
     return true;
   }
@@ -70,7 +70,7 @@ bool __stdcall GetGameObjectCollisionExecAsFuncByHandle(int hnd)
 
 
 // --- GetGameObjectCollisionInertiaByHandle  @00651eec  body=34  c=0/2 ---
-//   callees: FUN_00706090, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: function GetGameObjectCollisionInertiaByHandle(const gohandle: Integer): Boolean */
@@ -83,7 +83,7 @@ bool __stdcall GetGameObjectCollisionInertiaByHandle(int gohandle)
   int iVar3;
   
   uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706090(uVar2,gohandle);
+  iVar3 = ValidateGameObjectHandle(uVar2,gohandle);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
@@ -95,7 +95,7 @@ bool __stdcall GetGameObjectCollisionInertiaByHandle(int gohandle)
 
 
 // --- GetGameObjectCollisionMaskHeightByHandle  @00657188  body=61  c=0/2 ---
-//   callees: FUN_00706090, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: function GetGameObjectCollisionMaskHeightByHandle(const gohnd: Integer): Integer */
@@ -107,7 +107,7 @@ int __stdcall GetGameObjectCollisionMaskHeightByHandle(int gohnd)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,gohnd);
+  iVar2 = ValidateGameObjectHandle(uVar1,gohnd);
   if (((iVar2 == 0) || (*(int *)(iVar2 + 0xd0) == 0)) || (*(int *)(*(int *)(iVar2 + 0xd0) + 8) == 0)
      ) {
     iVar2 = 0;
@@ -120,7 +120,7 @@ int __stdcall GetGameObjectCollisionMaskHeightByHandle(int gohnd)
 
 
 // --- GetGameObjectCollisionMaskReflectByHandle  @00657224  body=61  c=0/2 ---
-//   callees: FUN_00706090, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: function GetGameObjectCollisionMaskReflectByHandle(const gohnd: Integer): Boolean */
@@ -133,7 +133,7 @@ bool __stdcall GetGameObjectCollisionMaskReflectByHandle(int gohnd)
   int iVar3;
   
   uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706090(uVar2,gohnd);
+  iVar3 = ValidateGameObjectHandle(uVar2,gohnd);
   if (((iVar3 == 0) || (*(int *)(iVar3 + 0xd0) == 0)) || (*(int *)(*(int *)(iVar3 + 0xd0) + 8) == 0)
      ) {
     uVar1 = 0;
@@ -146,7 +146,7 @@ bool __stdcall GetGameObjectCollisionMaskReflectByHandle(int gohnd)
 
 
 // --- GetGameObjectCollisionMaskValueByHandle  @006571c8  body=91  c=0/3 ---
-//   callees: FUN_00706090, FUN_0084a130, GetDMScriptRoot
+//   callees: FUN_0084a130, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: function GetGameObjectCollisionMaskValueByHandle(const gohnd, row, col: Integer):
@@ -160,7 +160,7 @@ bool __stdcall GetGameObjectCollisionMaskValueByHandle(int gohnd,int row,int col
   int iVar3;
   
   uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706090(uVar2,gohnd);
+  iVar3 = ValidateGameObjectHandle(uVar2,gohnd);
   if (((iVar3 == 0) || (*(int *)(iVar3 + 0xd0) == 0)) || (*(int *)(*(int *)(iVar3 + 0xd0) + 8) == 0)
      ) {
     uVar1 = 0;
@@ -179,7 +179,7 @@ bool __stdcall GetGameObjectCollisionMaskValueByHandle(int gohnd,int row,int col
 
 
 // --- GetGameObjectCollisionMaskWidthByHandle  @00657148  body=61  c=0/2 ---
-//   callees: FUN_00706090, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: function GetGameObjectCollisionMaskWidthByHandle(const gohnd: Integer): Integer */
@@ -191,7 +191,7 @@ int __stdcall GetGameObjectCollisionMaskWidthByHandle(int gohnd)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,gohnd);
+  iVar2 = ValidateGameObjectHandle(uVar1,gohnd);
   if (((iVar2 == 0) || (*(int *)(iVar2 + 0xd0) == 0)) || (*(int *)(*(int *)(iVar2 + 0xd0) + 8) == 0)
      ) {
     iVar2 = 0;
@@ -204,7 +204,7 @@ int __stdcall GetGameObjectCollisionMaskWidthByHandle(int gohnd)
 
 
 // --- GetGameObjectCollisionPriorityByHandle  @0065539c  body=33  c=0/3 ---
-//   callees: FUN_00706090, FUN_007cfea4, GetDMScriptRoot
+//   callees: FUN_007cfea4, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: function GetGameObjectCollisionPriorityByHandle(gohandle: Integer): Integer */
@@ -216,7 +216,7 @@ int __stdcall GetGameObjectCollisionPriorityByHandle(int gohandle)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,gohandle);
+  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -228,7 +228,7 @@ int __stdcall GetGameObjectCollisionPriorityByHandle(int gohandle)
 
 
 // --- GetGameObjectCollisionRadiusByHandle  @0064d6e8  body=45  c=0/3 ---
-//   callees: FUN_00706090, FUN_007cdacc, GetDMScriptRoot
+//   callees: FUN_007cdacc, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: function GetGameObjectCollisionRadiusByHandle(gohandle: Integer): Float */
@@ -241,7 +241,7 @@ float __stdcall GetGameObjectCollisionRadiusByHandle(int gohandle)
   float fVar3;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,gohandle);
+  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
   if (iVar2 == 0) {
     fVar3 = 0.0;
   }
@@ -253,7 +253,7 @@ float __stdcall GetGameObjectCollisionRadiusByHandle(int gohandle)
 
 
 // --- SetGameObjectCollisionDetectionByHandle  @0064d8cc  body=38  c=0/3 ---
-//   callees: FUN_00706090, FUN_0081fdcc, GetDMScriptRoot
+//   callees: FUN_0081fdcc, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure SetGameObjectCollisionDetectionByHandle(gohandle: Integer;
@@ -266,7 +266,7 @@ void __stdcall SetGameObjectCollisionDetectionByHandle(int gohandle,bool collisi
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,gohandle);
+  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
   if (iVar2 != 0) {
     FUN_0081fdcc(*(undefined4 *)(iVar2 + 0x98),collisiondetection);
   }
@@ -275,7 +275,7 @@ void __stdcall SetGameObjectCollisionDetectionByHandle(int gohandle,bool collisi
 
 
 // --- SetGameObjectCollisionExecAsFuncByHandle  @0064d550  body=32  c=0/3 ---
-//   callees: FUN_00706090, FUN_007ce50c, GetDMScriptRoot
+//   callees: FUN_007ce50c, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure SetGameObjectCollisionExecAsFuncByHandle(hnd: integer; val: boolean) */
@@ -287,7 +287,7 @@ void __stdcall SetGameObjectCollisionExecAsFuncByHandle(int hnd,bool val)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,hnd);
+  iVar2 = ValidateGameObjectHandle(uVar1,hnd);
   if (iVar2 != 0) {
     FUN_007ce50c(iVar2,val);
   }
@@ -296,7 +296,7 @@ void __stdcall SetGameObjectCollisionExecAsFuncByHandle(int hnd,bool val)
 
 
 // --- SetGameObjectCollisionInertiaByHandle  @00651f10  body=32  c=0/3 ---
-//   callees: FUN_00706090, FUN_007cfa24, GetDMScriptRoot
+//   callees: FUN_007cfa24, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure SetGameObjectCollisionInertiaByHandle(const gohandle: Integer;
@@ -309,7 +309,7 @@ void __stdcall SetGameObjectCollisionInertiaByHandle(int gohandle,bool collision
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,gohandle);
+  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
   if (iVar2 != 0) {
     FUN_007cfa24(iVar2,collisioninertia);
   }
@@ -318,7 +318,7 @@ void __stdcall SetGameObjectCollisionInertiaByHandle(int gohandle,bool collision
 
 
 // --- SetGameObjectCollisionMaskReflectByHandle  @00657264  body=60  c=0/2 ---
-//   callees: FUN_00706090, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure SetGameObjectCollisionMaskReflectByHandle(const gohnd: Integer; val:
@@ -331,7 +331,7 @@ void __stdcall SetGameObjectCollisionMaskReflectByHandle(int gohnd,bool val)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,gohnd);
+  iVar2 = ValidateGameObjectHandle(uVar1,gohnd);
   if (((iVar2 != 0) && (*(int *)(iVar2 + 0xd0) != 0)) && (*(int *)(*(int *)(iVar2 + 0xd0) + 8) != 0)
      ) {
     *(bool *)(*(int *)(*(int *)(iVar2 + 0xd0) + 8) + 0x10) = val;
@@ -341,7 +341,7 @@ void __stdcall SetGameObjectCollisionMaskReflectByHandle(int gohnd,bool val)
 
 
 // --- SetGameObjectCollisionPriorityByHandle  @0065537c  body=32  c=0/3 ---
-//   callees: FUN_00706090, FUN_007cfebc, GetDMScriptRoot
+//   callees: FUN_007cfebc, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure SetGameObjectCollisionPriorityByHandle(gohandle: Integer; aprior: Integer)
@@ -354,7 +354,7 @@ void __stdcall SetGameObjectCollisionPriorityByHandle(int gohandle,int aprior)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,gohandle);
+  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
   if (iVar2 != 0) {
     FUN_007cfebc(iVar2,aprior);
   }
@@ -363,7 +363,7 @@ void __stdcall SetGameObjectCollisionPriorityByHandle(int gohandle,int aprior)
 
 
 // --- SetGameObjectCollisionRadiusByHandle  @0064d9e4  body=32  c=0/3 ---
-//   callees: FUN_00706090, FUN_007cdaf8, GetDMScriptRoot
+//   callees: FUN_007cdaf8, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure SetGameObjectCollisionRadiusByHandle(gohandle: Integer; r: Float) */
@@ -375,7 +375,7 @@ void __stdcall SetGameObjectCollisionRadiusByHandle(int gohandle,float r)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,gohandle);
+  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
   if (iVar2 != 0) {
     FUN_007cdaf8();
   }

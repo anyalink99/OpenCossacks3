@@ -149,7 +149,7 @@ void __stdcall AddPlayerFriendPlayerByHandle(int plhandle,int friendplhandle)
 
 
 // --- CreatePlayerFirst  @00694ae0  body=87  c=0/8 ---
-//   callees: FUN_00405454, FUN_00572df0, FUN_00710068, FUN_0078e320, FUN_0078e444, FUN_0078fe5c, FUN_00846de4, GetDMScriptRoot
+//   callees: FUN_00572df0, FUN_00710068, FUN_0078e320, FUN_0078e444, FUN_0078fe5c, FUN_00846de4, GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: function CreatePlayerFirst(const playername, racename, controlmode: String): Integer
@@ -168,7 +168,7 @@ int __stdcall CreatePlayerFirst(char *playername,char *racename,char *controlmod
   uVar3 = FUN_00710068(*(undefined4 *)(iVar2 + 0x4c));
   uVar3 = FUN_00572df0(uVar3,racename);
   FUN_0078e320(iVar1,uVar3);
-  FUN_00405454(iVar1 + 0xc,playername);
+  _System_LStrAsg(iVar1 + 0xc,playername);
   uVar3 = FUN_00846de4(controlmode);
   FUN_0078e444(iVar1,uVar3);
   return iVar1;
@@ -176,7 +176,7 @@ int __stdcall CreatePlayerFirst(char *playername,char *racename,char *controlmod
 
 
 // --- CreatePlayerInsert  @00694b38  body=94  c=0/8 ---
-//   callees: FUN_00405454, FUN_00572df0, FUN_00710068, FUN_0078e320, FUN_0078e444, FUN_0078fe84, FUN_00846de4, GetDMScriptRoot
+//   callees: FUN_00572df0, FUN_00710068, FUN_0078e320, FUN_0078e444, FUN_0078fe84, FUN_00846de4, GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: function CreatePlayerInsert(const playername, racename, controlmode: String; const
@@ -196,7 +196,7 @@ int __stdcall CreatePlayerInsert(char *playername,char *racename,char *controlmo
     uVar3 = FUN_00710068(*(undefined4 *)(iVar2 + 0x4c));
     uVar3 = FUN_00572df0(uVar3,racename);
     FUN_0078e320(iVar1,uVar3);
-    FUN_00405454(iVar1 + 0xc,playername);
+    _System_LStrAsg(iVar1 + 0xc,playername);
     uVar3 = FUN_00846de4(controlmode);
     FUN_0078e444(iVar1,uVar3);
   }
@@ -446,7 +446,7 @@ char * __stdcall GetPlayerControlModeByHandle(int plhandle)
 
 
 // --- GetPlayerControlModeByIndex  @006948d4  body=75  c=0/5 ---
-//   callees: FUN_00405400, FUN_0078f8e4, FUN_00846dc4, GetDMScriptRoot, GetPlayersCollection
+//   callees: FUN_0078f8e4, FUN_00846dc4, GetDMScriptRoot, GetPlayersCollection, _System_LStrClr
 
 
 /* DWS-native: function GetPlayerControlModeByIndex(playerindex: Integer): String */
@@ -470,7 +470,7 @@ char * __stdcall GetPlayerControlModeByIndex(int playerindex)
     iVar1 = FUN_0078f8e4(uVar2,in_stack_00000008);
   }
   if (iVar1 == 0) {
-    pcVar3 = (char *)FUN_00405400(playerindex);
+    pcVar3 = (char *)_System_LStrClr(playerindex);
   }
   else {
     pcVar3 = (char *)FUN_00846dc4(*(undefined1 *)(iVar1 + 0x1c),playerindex);
@@ -644,7 +644,7 @@ int __stdcall GetPlayerCountOfGroupsByHandle(int plhandle)
 
 
 // --- GetPlayerCountOfGroupsByName  @00699cec  body=102  c=0/6 ---
-//   callees: FUN_00405400, FUN_004058b0, FUN_00425ddc, FUN_0078f90c, GetDMScriptRoot, GetPlayersCollection
+//   callees: FUN_004058b0, FUN_00425ddc, FUN_0078f90c, GetDMScriptRoot, GetPlayersCollection, _System_LStrClr
 
 
 /* DWS-native: function GetPlayerCountOfGroupsByName(plname: String): Integer */
@@ -680,7 +680,7 @@ int __stdcall GetPlayerCountOfGroupsByName(char *plname)
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_00699d59;
   puStack_10 = (undefined1 *)0x699d51;
-  iVar2 = FUN_00405400(&plname,uStack_14,puVar1);
+  iVar2 = _System_LStrClr(&plname,uStack_14,puVar1);
   return iVar2;
 }
 
@@ -714,7 +714,7 @@ float __stdcall GetPlayerCubeRandomValue(int playerhandle)
 
 
 // --- GetPlayerCurrentPlHandle  @00697330  body=28  c=0/3 ---
-//   callees: FUN_00705d38, FUN_00705d90, GetDMScriptRoot
+//   callees: FUN_00705d90, GetCurrentExecutionTarget, GetDMScriptRoot
 
 
 /* DWS-native: function GetPlayerCurrentPlHandle(): Integer */
@@ -729,7 +729,7 @@ int __stdcall GetPlayerCurrentPlHandle(void)
   cVar1 = FUN_00705d90();
   if (cVar1 != '\0') {
     GetDMScriptRoot();
-    iVar2 = FUN_00705d38();
+    iVar2 = GetCurrentExecutionTarget();
     return iVar2;
   }
   return 0;
@@ -903,7 +903,7 @@ GetPlayerGRHandleInArmyByHandle(int plhandle,int armyindex,int groupindex,bool e
 
 
 // --- GetPlayerGlobalAfterLoadStateName  @0069a144  body=52  c=0/4 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_00706180, GetDMScriptRoot
+//   callees: FUN_00706180, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function GetPlayerGlobalAfterLoadStateName(plhnd: Integer): String */
@@ -919,17 +919,17 @@ char * __stdcall GetPlayerGlobalAfterLoadStateName(int plhnd)
   uVar1 = GetDMScriptRoot();
   iVar2 = FUN_00706180(uVar1,in_stack_00000008);
   if (iVar2 == 0) {
-    pcVar3 = (char *)FUN_00405400(plhnd);
+    pcVar3 = (char *)_System_LStrClr(plhnd);
   }
   else {
-    pcVar3 = (char *)FUN_00405454(plhnd,*(undefined4 *)(iVar2 + 0x5c));
+    pcVar3 = (char *)_System_LStrAsg(plhnd,*(undefined4 *)(iVar2 + 0x5c));
   }
   return pcVar3;
 }
 
 
 // --- GetPlayerGlobalBeforeSaveStateName  @0069a0b4  body=52  c=0/4 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_00706180, GetDMScriptRoot
+//   callees: FUN_00706180, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function GetPlayerGlobalBeforeSaveStateName(plhnd: Integer): String */
@@ -945,10 +945,10 @@ char * __stdcall GetPlayerGlobalBeforeSaveStateName(int plhnd)
   uVar1 = GetDMScriptRoot();
   iVar2 = FUN_00706180(uVar1,in_stack_00000008);
   if (iVar2 == 0) {
-    pcVar3 = (char *)FUN_00405400(plhnd);
+    pcVar3 = (char *)_System_LStrClr(plhnd);
   }
   else {
-    pcVar3 = (char *)FUN_00405454(plhnd,*(undefined4 *)(iVar2 + 0x58));
+    pcVar3 = (char *)_System_LStrAsg(plhnd,*(undefined4 *)(iVar2 + 0x58));
   }
   return pcVar3;
 }
@@ -1006,7 +1006,7 @@ int __stdcall GetPlayerGrHandleByHandle(int playerhandle,char *groupname)
 
 
 // --- GetPlayerGroupsAfterLoadStateName  @0069a264  body=52  c=0/4 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_00706180, GetDMScriptRoot
+//   callees: FUN_00706180, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function GetPlayerGroupsAfterLoadStateName(plhnd: Integer): String */
@@ -1022,17 +1022,17 @@ char * __stdcall GetPlayerGroupsAfterLoadStateName(int plhnd)
   uVar1 = GetDMScriptRoot();
   iVar2 = FUN_00706180(uVar1,in_stack_00000008);
   if (iVar2 == 0) {
-    pcVar3 = (char *)FUN_00405400(plhnd);
+    pcVar3 = (char *)_System_LStrClr(plhnd);
   }
   else {
-    pcVar3 = (char *)FUN_00405454(plhnd,*(undefined4 *)(iVar2 + 100));
+    pcVar3 = (char *)_System_LStrAsg(plhnd,*(undefined4 *)(iVar2 + 100));
   }
   return pcVar3;
 }
 
 
 // --- GetPlayerGroupsBeforeSaveStateName  @0069a1d4  body=52  c=0/4 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_00706180, GetDMScriptRoot
+//   callees: FUN_00706180, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function GetPlayerGroupsBeforeSaveStateName(plhnd: Integer): String */
@@ -1048,10 +1048,10 @@ char * __stdcall GetPlayerGroupsBeforeSaveStateName(int plhnd)
   uVar1 = GetDMScriptRoot();
   iVar2 = FUN_00706180(uVar1,in_stack_00000008);
   if (iVar2 == 0) {
-    pcVar3 = (char *)FUN_00405400(plhnd);
+    pcVar3 = (char *)_System_LStrClr(plhnd);
   }
   else {
-    pcVar3 = (char *)FUN_00405454(plhnd,*(undefined4 *)(iVar2 + 0x60));
+    pcVar3 = (char *)_System_LStrAsg(plhnd,*(undefined4 *)(iVar2 + 0x60));
   }
   return pcVar3;
 }
@@ -1246,7 +1246,7 @@ int __stdcall GetPlayerIntValueIndByHandle(int plhandle,int index)
 
 
 // --- GetPlayerNameByControlMode  @00694944  body=126  c=0/7 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_0078f8e4, FUN_0078fff4, FUN_00846de4, GetDMScriptRoot, GetPlayersCollection
+//   callees: FUN_0078f8e4, FUN_0078fff4, FUN_00846de4, GetDMScriptRoot, GetPlayersCollection, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function GetPlayerNameByControlMode(const controlmode: String): String */
@@ -1261,7 +1261,7 @@ char * __stdcall GetPlayerNameByControlMode(char *controlmode)
   char *pcVar5;
   undefined4 in_stack_00000008;
   
-  FUN_00405400(controlmode);
+  _System_LStrClr(controlmode);
   cVar1 = FUN_00846de4(in_stack_00000008);
   GetDMScriptRoot();
   iVar2 = GetPlayersCollection();
@@ -1281,7 +1281,7 @@ char * __stdcall GetPlayerNameByControlMode(char *controlmode)
           GetDMScriptRoot();
           uVar4 = GetPlayersCollection();
           iVar2 = FUN_0078f8e4(uVar4,iVar2);
-          pcVar3 = (char *)FUN_00405454(controlmode,*(undefined4 *)(iVar2 + 0xc));
+          pcVar3 = (char *)_System_LStrAsg(controlmode,*(undefined4 *)(iVar2 + 0xc));
           return pcVar3;
         }
         iVar2 = iVar2 + 1;
@@ -1294,7 +1294,7 @@ char * __stdcall GetPlayerNameByControlMode(char *controlmode)
 
 
 // --- GetPlayerNameByHandle  @006962c8  body=50  c=0/4 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_00706180, GetDMScriptRoot
+//   callees: FUN_00706180, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function GetPlayerNameByHandle(plhandle: Integer): String */
@@ -1307,19 +1307,19 @@ char * __stdcall GetPlayerNameByHandle(int plhandle)
   char *pcVar3;
   undefined4 in_stack_00000008;
   
-  FUN_00405400(plhandle);
+  _System_LStrClr(plhandle);
   uVar1 = GetDMScriptRoot();
   iVar2 = FUN_00706180(uVar1,in_stack_00000008);
   pcVar3 = (char *)0x0;
   if (iVar2 != 0) {
-    pcVar3 = (char *)FUN_00405454(plhandle,*(undefined4 *)(iVar2 + 0xc));
+    pcVar3 = (char *)_System_LStrAsg(plhandle,*(undefined4 *)(iVar2 + 0xc));
   }
   return pcVar3;
 }
 
 
 // --- GetPlayerNameByIndex  @00694814  body=75  c=0/5 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_0078f8e4, GetDMScriptRoot, GetPlayersCollection
+//   callees: FUN_0078f8e4, GetDMScriptRoot, GetPlayersCollection, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function GetPlayerNameByIndex(playerindex: Integer): String */
@@ -1343,17 +1343,17 @@ char * __stdcall GetPlayerNameByIndex(int playerindex)
     iVar1 = FUN_0078f8e4(uVar2,in_stack_00000008);
   }
   if (iVar1 == 0) {
-    pcVar3 = (char *)FUN_00405400(playerindex);
+    pcVar3 = (char *)_System_LStrClr(playerindex);
   }
   else {
-    pcVar3 = (char *)FUN_00405454(playerindex,*(undefined4 *)(iVar1 + 0xc));
+    pcVar3 = (char *)_System_LStrAsg(playerindex,*(undefined4 *)(iVar1 + 0xc));
   }
   return pcVar3;
 }
 
 
 // --- GetPlayerNameInterfaceIO  @006949c4  body=68  c=0/3 ---
-//   callees: FUN_00405400, FUN_00405454, GetDMScriptRoot
+//   callees: GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function GetPlayerNameInterfaceIO(): String */
@@ -1367,14 +1367,14 @@ char * __stdcall GetPlayerNameInterfaceIO(void)
   
   iVar1 = GetDMScriptRoot();
   if (*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x68) + 0x108) == 0) {
-    pcVar2 = (char *)FUN_00405400(in_stack_00000004);
+    pcVar2 = (char *)_System_LStrClr(in_stack_00000004);
   }
   else {
     iVar1 = GetDMScriptRoot();
-    pcVar2 = (char *)FUN_00405454(in_stack_00000004,
-                                  *(undefined4 *)
-                                   (*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x68) + 0x108) + 0xc)
-                                 );
+    pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,
+                                     *(undefined4 *)
+                                      (*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x68) + 0x108) +
+                                      0xc));
   }
   return pcVar2;
 }
@@ -1405,7 +1405,7 @@ int __stdcall GetPlayerRaceIndexByHandle(int plhnd)
 
 
 // --- GetPlayerRaceNameByHandle  @006982f0  body=55  c=0/4 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_00706180, GetDMScriptRoot
+//   callees: FUN_00706180, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function GetPlayerRaceNameByHandle(plhandle: Integer): String */
@@ -1421,10 +1421,10 @@ char * __stdcall GetPlayerRaceNameByHandle(int plhandle)
   uVar1 = GetDMScriptRoot();
   iVar2 = FUN_00706180(uVar1,in_stack_00000008);
   if (iVar2 == 0) {
-    pcVar3 = (char *)FUN_00405400(plhandle);
+    pcVar3 = (char *)_System_LStrClr(plhandle);
   }
   else {
-    pcVar3 = (char *)FUN_00405454(plhandle,*(undefined4 *)(*(int *)(iVar2 + 8) + 0x10));
+    pcVar3 = (char *)_System_LStrAsg(plhandle,*(undefined4 *)(*(int *)(iVar2 + 8) + 0x10));
   }
   return pcVar3;
 }
@@ -1539,7 +1539,7 @@ bool __stdcall GetPlayerStatic(char *playername)
 
 
 // --- GetPlayerValueByHandle  @00694210  body=53  c=0/4 ---
-//   callees: FUN_00405400, FUN_00706180, FUN_00863fb4, GetDMScriptRoot
+//   callees: FUN_00706180, FUN_00863fb4, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: function GetPlayerValueByHandle(plhandle: Integer; const key: String): String */
@@ -1554,7 +1554,7 @@ char * __stdcall GetPlayerValueByHandle(int plhandle,char *key)
   
   uVar1 = GetDMScriptRoot();
   iVar2 = FUN_00706180(uVar1,key);
-  pcVar3 = (char *)FUN_00405400(plhandle);
+  pcVar3 = (char *)_System_LStrClr(plhandle);
   if (iVar2 != 0) {
     pcVar3 = (char *)FUN_00863fb4(*(undefined4 *)(iVar2 + 0x24),in_stack_0000000c,plhandle);
   }
@@ -1563,7 +1563,7 @@ char * __stdcall GetPlayerValueByHandle(int plhandle,char *key)
 
 
 // --- GetPlayerValueIndByHandle  @0069436c  body=55  c=0/4 ---
-//   callees: FUN_00405400, FUN_00706180, FUN_00864210, GetDMScriptRoot
+//   callees: FUN_00706180, FUN_00864210, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: function GetPlayerValueIndByHandle(plhandle: Integer; index: Integer): String */
@@ -1579,7 +1579,7 @@ char * __stdcall GetPlayerValueIndByHandle(int plhandle,int index)
   uVar1 = GetDMScriptRoot();
   iVar2 = FUN_00706180(uVar1,index);
   if (iVar2 == 0) {
-    pcVar3 = (char *)FUN_00405400(plhandle);
+    pcVar3 = (char *)_System_LStrClr(plhandle);
   }
   else {
     pcVar3 = (char *)FUN_00864210(*(undefined4 *)(iVar2 + 0x24),in_stack_0000000c,plhandle);
@@ -1845,7 +1845,7 @@ void __stdcall PlayerCastCubes2d6ByHandle(int playerhandle)
 
 
 // --- PlayerExecuteStateByHandle  @006944a0  body=80  c=0/5 ---
-//   callees: FUN_00405400, FUN_00405498, FUN_00706180, FUN_008638e0, GetDMScriptRoot
+//   callees: FUN_00405498, FUN_00706180, FUN_008638e0, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: procedure PlayerExecuteStateByHandle(plhandle: Integer; const state: String) */
@@ -1877,7 +1877,7 @@ void __stdcall PlayerExecuteStateByHandle(int plhandle,char *state)
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006944f7;
   puStack_10 = (undefined1 *)0x6944ef;
-  FUN_00405400(&local_8,uStack_14,puVar1);
+  _System_LStrClr(&local_8,uStack_14,puVar1);
   return;
 }
 
@@ -2287,7 +2287,7 @@ void __stdcall SetPlayerFloatValueIndByHandle(int plhandle,int index,float value
 
 
 // --- SetPlayerGlobalAfterLoadStateName  @0069a178  body=78  c=0/5 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_004058b0, FUN_00706180, GetDMScriptRoot
+//   callees: FUN_004058b0, FUN_00706180, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: procedure SetPlayerGlobalAfterLoadStateName(plhnd: Integer; state: String) */
@@ -2312,19 +2312,19 @@ void __stdcall SetPlayerGlobalAfterLoadStateName(int plhnd,char *state)
   uVar2 = GetDMScriptRoot();
   iVar3 = FUN_00706180(uVar2,plhnd);
   if (iVar3 != 0) {
-    FUN_00405454(iVar3 + 0x5c,state);
+    _System_LStrAsg(iVar3 + 0x5c,state);
   }
   puVar1 = puStack_c;
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_0069a1cd;
   puStack_10 = (undefined1 *)0x69a1c5;
-  FUN_00405400(&state,uStack_14,puVar1);
+  _System_LStrClr(&state,uStack_14,puVar1);
   return;
 }
 
 
 // --- SetPlayerGlobalBeforeSaveStateName  @0069a0e8  body=78  c=0/5 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_004058b0, FUN_00706180, GetDMScriptRoot
+//   callees: FUN_004058b0, FUN_00706180, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: procedure SetPlayerGlobalBeforeSaveStateName(plhnd: Integer; state: String) */
@@ -2349,19 +2349,19 @@ void __stdcall SetPlayerGlobalBeforeSaveStateName(int plhnd,char *state)
   uVar2 = GetDMScriptRoot();
   iVar3 = FUN_00706180(uVar2,plhnd);
   if (iVar3 != 0) {
-    FUN_00405454(iVar3 + 0x58,state);
+    _System_LStrAsg(iVar3 + 0x58,state);
   }
   puVar1 = puStack_c;
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_0069a13d;
   puStack_10 = (undefined1 *)0x69a135;
-  FUN_00405400(&state,uStack_14,puVar1);
+  _System_LStrClr(&state,uStack_14,puVar1);
   return;
 }
 
 
 // --- SetPlayerGroupsAfterLoadStateName  @0069a298  body=78  c=0/5 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_004058b0, FUN_00706180, GetDMScriptRoot
+//   callees: FUN_004058b0, FUN_00706180, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: procedure SetPlayerGroupsAfterLoadStateName(plhnd: Integer; state: String) */
@@ -2386,19 +2386,19 @@ void __stdcall SetPlayerGroupsAfterLoadStateName(int plhnd,char *state)
   uVar2 = GetDMScriptRoot();
   iVar3 = FUN_00706180(uVar2,plhnd);
   if (iVar3 != 0) {
-    FUN_00405454(iVar3 + 100,state);
+    _System_LStrAsg(iVar3 + 100,state);
   }
   puVar1 = puStack_c;
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_0069a2ed;
   puStack_10 = (undefined1 *)0x69a2e5;
-  FUN_00405400(&state,uStack_14,puVar1);
+  _System_LStrClr(&state,uStack_14,puVar1);
   return;
 }
 
 
 // --- SetPlayerGroupsBeforeSaveStateName  @0069a208  body=78  c=0/5 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_004058b0, FUN_00706180, GetDMScriptRoot
+//   callees: FUN_004058b0, FUN_00706180, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: procedure SetPlayerGroupsBeforeSaveStateName(plhnd: Integer; state: String) */
@@ -2423,13 +2423,13 @@ void __stdcall SetPlayerGroupsBeforeSaveStateName(int plhnd,char *state)
   uVar2 = GetDMScriptRoot();
   iVar3 = FUN_00706180(uVar2,plhnd);
   if (iVar3 != 0) {
-    FUN_00405454(iVar3 + 0x60,state);
+    _System_LStrAsg(iVar3 + 0x60,state);
   }
   puVar1 = puStack_c;
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_0069a25d;
   puStack_10 = (undefined1 *)0x69a255;
-  FUN_00405400(&state,uStack_14,puVar1);
+  _System_LStrClr(&state,uStack_14,puVar1);
   return;
 }
 
@@ -2502,7 +2502,7 @@ void __stdcall SetPlayerIntValueIndByHandle(int plhandle,int index,int value)
 
 
 // --- SetPlayerNameByIndex  @00694860  body=62  c=0/4 ---
-//   callees: FUN_00405454, FUN_0078f8e4, GetDMScriptRoot, GetPlayersCollection
+//   callees: FUN_0078f8e4, GetDMScriptRoot, GetPlayersCollection, _System_LStrAsg
 
 
 /* DWS-native: procedure SetPlayerNameByIndex(playerindex: Integer; const newplayername: String) */
@@ -2524,7 +2524,7 @@ void __stdcall SetPlayerNameByIndex(int playerindex,char *newplayername)
     iVar1 = FUN_0078f8e4(uVar2,playerindex);
   }
   if (iVar1 != 0) {
-    FUN_00405454(iVar1 + 0xc,newplayername);
+    _System_LStrAsg(iVar1 + 0xc,newplayername);
   }
   return;
 }

@@ -124,7 +124,7 @@ GetGroupGameObjectHandleByGridColRowNearest
 
 
 // --- GetGroupGameObjectsGridIsGameObjectInColByHandle  @00661e1c  body=64  c=0/4 ---
-//   callees: FUN_00706090, FUN_007060d8, FUN_007c20f0, GetDMScriptRoot
+//   callees: FUN_007060d8, FUN_007c20f0, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: function GetGroupGameObjectsGridIsGameObjectInColByHandle(grhandle: Integer;
@@ -141,7 +141,7 @@ bool __stdcall GetGroupGameObjectsGridIsGameObjectInColByHandle(int grhandle,int
   uVar2 = GetDMScriptRoot();
   iVar3 = FUN_007060d8(uVar2,grhandle);
   uVar2 = GetDMScriptRoot();
-  iVar4 = FUN_00706090(uVar2,gohandle);
+  iVar4 = ValidateGameObjectHandle(uVar2,gohandle);
   uVar1 = 0;
   if ((iVar3 != 0) && (iVar4 != 0)) {
     uVar1 = FUN_007c20f0(*(undefined4 *)(iVar3 + 0x14),iVar4,index);
@@ -151,7 +151,7 @@ bool __stdcall GetGroupGameObjectsGridIsGameObjectInColByHandle(int grhandle,int
 
 
 // --- GetGroupGameObjectsGridIsGameObjectInRowByHandle  @00661ddc  body=64  c=0/4 ---
-//   callees: FUN_00706090, FUN_007060d8, FUN_007c2050, GetDMScriptRoot
+//   callees: FUN_007060d8, FUN_007c2050, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: function GetGroupGameObjectsGridIsGameObjectInRowByHandle(grhandle: Integer;
@@ -168,7 +168,7 @@ bool __stdcall GetGroupGameObjectsGridIsGameObjectInRowByHandle(int grhandle,int
   uVar2 = GetDMScriptRoot();
   iVar3 = FUN_007060d8(uVar2,grhandle);
   uVar2 = GetDMScriptRoot();
-  iVar4 = FUN_00706090(uVar2,gohandle);
+  iVar4 = ValidateGameObjectHandle(uVar2,gohandle);
   uVar1 = 0;
   if ((iVar3 != 0) && (iVar4 != 0)) {
     uVar1 = FUN_007c2050(*(undefined4 *)(iVar3 + 0x14),iVar4,index);
@@ -270,7 +270,7 @@ int __stdcall GroupGameObjectsGridGetCountNullCellsHandle(int grhandle)
 
 
 // --- GroupGameObjectsGridGetGameObjectHandlePosition  @006622cc  body=116  c=0/3 ---
-//   callees: FUN_00706090, FUN_007c2190, GetDMScriptRoot
+//   callees: FUN_007c2190, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: function GroupGameObjectsGridGetGameObjectHandlePosition(gohandle: Integer; var col:
@@ -286,7 +286,7 @@ bool __stdcall GroupGameObjectsGridGetGameObjectHandlePosition(int gohandle,int 
   undefined2 uStack_6;
   
   uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706090(uVar2,gohandle);
+  iVar3 = ValidateGameObjectHandle(uVar2,gohandle);
   if ((iVar3 == 0) || (*(int *)(iVar3 + 0xac) == 0)) {
     *col = -1;
     *row = -1;
@@ -543,7 +543,7 @@ void __stdcall GroupGameObjectsGridSetColumnsByHandle(int grhandle,int columns)
 
 
 // --- GroupGameObjectsGridSetGameObjectHandlePosition  @00662340  body=153  c=0/3 ---
-//   callees: FUN_004a6b30, FUN_00706090, GetDMScriptRoot
+//   callees: FUN_004a6b30, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure GroupGameObjectsGridSetGameObjectHandlePosition(gohandle: Integer; const
@@ -557,7 +557,7 @@ void __stdcall GroupGameObjectsGridSetGameObjectHandlePosition(int gohandle,int 
   int iVar3;
   
   uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706090(uVar2,gohandle);
+  iVar3 = ValidateGameObjectHandle(uVar2,gohandle);
   if ((iVar3 != 0) && (*(int *)(iVar3 + 0xac) != 0)) {
     cVar1 = FUN_004a6b30();
     if (cVar1 != '\0') {
@@ -1225,7 +1225,7 @@ void __stdcall SetGroupGameObjectsIntValueIndByHandle(int grhandle,int index,int
 
 
 // --- SetGroupGameObjectsSwitchToStateByHandle  @006633b0  body=111  c=0/7 ---
-//   callees: FUN_00405400, FUN_00405498, FUN_007060d8, FUN_007b1d58, FUN_007b1f4c, FUN_007ca2fc, GetDMScriptRoot
+//   callees: FUN_00405498, FUN_007060d8, FUN_007b1d58, FUN_007b1f4c, FUN_007ca2fc, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: procedure SetGroupGameObjectsSwitchToStateByHandle(grhandle: Integer; const
@@ -1267,7 +1267,7 @@ void __stdcall SetGroupGameObjectsSwitchToStateByHandle(int grhandle,char *state
   *in_FS_OFFSET = uStack_1c;
   puStack_14 = &LAB_00663426;
   puStack_18 = (undefined1 *)0x66341e;
-  FUN_00405400(&local_8,uStack_1c,puVar1);
+  _System_LStrClr(&local_8,uStack_1c,puVar1);
   return;
 }
 

@@ -182,7 +182,7 @@ bool __stdcall RecordCustomBegin(char *state)
 
 
 // --- RecordCustomBeginGUI  @00685d74  body=73  c=0/4 ---
-//   callees: FUN_00710248, FUN_00733590, FUN_00863c3c, GetDMScriptRoot
+//   callees: FUN_00733590, FUN_00863c3c, GetDMScriptRoot, GetGUIRoot
 
 
 /* DWS-native: function RecordCustomBeginGUI(const state: String): Boolean */
@@ -196,10 +196,10 @@ bool __stdcall RecordCustomBeginGUI(char *state)
   undefined4 uVar4;
   
   iVar3 = GetDMScriptRoot();
-  iVar3 = FUN_00710248(*(undefined4 *)(iVar3 + 0x4c));
+  iVar3 = GetGUIRoot(*(undefined4 *)(iVar3 + 0x4c));
   uVar4 = FUN_00863c3c(*(undefined4 *)(iVar3 + 0x2c0),state);
   iVar3 = GetDMScriptRoot();
-  iVar3 = FUN_00710248(*(undefined4 *)(iVar3 + 0x4c));
+  iVar3 = GetGUIRoot(*(undefined4 *)(iVar3 + 0x4c));
   uVar1 = *(undefined4 *)(iVar3 + 0x2c0);
   iVar3 = GetDMScriptRoot();
   uVar2 = FUN_00733590(*(undefined4 *)(*(int *)(iVar3 + 0x4c) + 0x6c),uVar1,uVar4);
@@ -254,7 +254,7 @@ bool __stdcall RecordCustomBeginReadBitFields(void)
 
 
 // --- RecordCustomBeginStateMachine  @00685d34  body=62  c=0/4 ---
-//   callees: FUN_00706000, FUN_00733590, FUN_00863c3c, GetDMScriptRoot
+//   callees: FUN_00733590, FUN_00863c3c, GetDMScriptRoot, ValidateStateMachineHandle
 
 
 /* DWS-native: function RecordCustomBeginStateMachine(const smhnd: Integer; const state: String):
@@ -269,7 +269,7 @@ bool __stdcall RecordCustomBeginStateMachine(int smhnd,char *state)
   int iVar4;
   
   uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706000(uVar2,smhnd);
+  iVar3 = ValidateStateMachineHandle(uVar2,smhnd);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
@@ -283,7 +283,7 @@ bool __stdcall RecordCustomBeginStateMachine(int smhnd,char *state)
 
 
 // --- RecordCustomBeginTagObject  @00685c6c  body=198  c=0/7 ---
-//   callees: FUN_00706090, FUN_007060d8, FUN_00706180, FUN_00733590, FUN_007c32ec, FUN_00863c3c, GetDMScriptRoot
+//   callees: FUN_007060d8, FUN_00706180, FUN_00733590, FUN_007c32ec, FUN_00863c3c, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: function RecordCustomBeginTagObject(const taghnd: Integer; const state: String):
@@ -303,7 +303,7 @@ bool __stdcall RecordCustomBeginTagObject(int taghnd,char *state)
   iVar2 = FUN_007060d8(uVar1,taghnd);
   if (iVar2 == 0) {
     uVar1 = GetDMScriptRoot();
-    iVar2 = FUN_00706090(uVar1,taghnd);
+    iVar2 = ValidateGameObjectHandle(uVar1,taghnd);
     if (iVar2 == 0) {
       uVar1 = GetDMScriptRoot();
       iVar2 = FUN_00706180(uVar1,taghnd);
@@ -599,7 +599,7 @@ float __stdcall RecordCustomReadPackedFloat(float minfloat,float maxfloat)
 
 
 // --- RecordCustomReadShortString  @006861fc  body=65  c=0/3 ---
-//   callees: FUN_00405400, FUN_005b419c, GetDMScriptRoot
+//   callees: FUN_005b419c, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: function RecordCustomReadShortString: String */
@@ -613,7 +613,7 @@ char * __stdcall RecordCustomReadShortString(void)
   
   iVar1 = GetDMScriptRoot();
   if (*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x128) == 0) {
-    pcVar2 = (char *)FUN_00405400(in_stack_00000004);
+    pcVar2 = (char *)_System_LStrClr(in_stack_00000004);
   }
   else {
     iVar1 = GetDMScriptRoot();
@@ -646,7 +646,7 @@ int __stdcall RecordCustomReadSmallInt(void)
 
 
 // --- RecordCustomReadString  @006861b8  body=65  c=0/3 ---
-//   callees: FUN_00405400, FUN_005b4194, GetDMScriptRoot
+//   callees: FUN_005b4194, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: function RecordCustomReadString: String */
@@ -660,7 +660,7 @@ char * __stdcall RecordCustomReadString(void)
   
   iVar1 = GetDMScriptRoot();
   if (*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x128) == 0) {
-    pcVar2 = (char *)FUN_00405400(in_stack_00000004);
+    pcVar2 = (char *)_System_LStrClr(in_stack_00000004);
   }
   else {
     iVar1 = GetDMScriptRoot();
@@ -1130,7 +1130,7 @@ void __stdcall RecordSynchBegin(void)
 
 
 // --- RecordSynchBeginByHandle  @00685874  body=135  c=0/6 ---
-//   callees: FUN_00706090, FUN_007060d8, FUN_00706180, FUN_00733828, FUN_007c32ec, GetDMScriptRoot
+//   callees: FUN_007060d8, FUN_00706180, FUN_00733828, FUN_007c32ec, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure RecordSynchBeginByHandle(handle: Integer) */
@@ -1146,7 +1146,7 @@ void __stdcall RecordSynchBeginByHandle(int handle)
   iVar2 = FUN_007060d8(uVar1,handle);
   if (iVar2 == 0) {
     uVar1 = GetDMScriptRoot();
-    iVar2 = FUN_00706090(uVar1,handle);
+    iVar2 = ValidateGameObjectHandle(uVar1,handle);
     if (iVar2 == 0) {
       uVar1 = GetDMScriptRoot();
       iVar2 = FUN_00706180(uVar1,handle);
@@ -1170,7 +1170,7 @@ void __stdcall RecordSynchBeginByHandle(int handle)
 
 
 // --- RecordSynchBeginGUI  @006858fc  body=38  c=0/3 ---
-//   callees: FUN_00710248, FUN_00733828, GetDMScriptRoot
+//   callees: FUN_00733828, GetDMScriptRoot, GetGUIRoot
 
 
 /* DWS-native: procedure RecordSynchBeginGUI() */
@@ -1182,7 +1182,7 @@ void __stdcall RecordSynchBeginGUI(void)
   int iVar2;
   
   iVar2 = GetDMScriptRoot();
-  iVar2 = FUN_00710248(*(undefined4 *)(iVar2 + 0x4c));
+  iVar2 = GetGUIRoot(*(undefined4 *)(iVar2 + 0x4c));
   uVar1 = *(undefined4 *)(iVar2 + 0x2c0);
   iVar2 = GetDMScriptRoot();
   FUN_00733828(*(undefined4 *)(*(int *)(iVar2 + 0x4c) + 0x6c),uVar1);

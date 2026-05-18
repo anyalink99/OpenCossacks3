@@ -140,7 +140,7 @@ void __stdcall FileStreamWriteInteger(int avalue)
 
 
 // --- GetFileListNameByIndex  @006c4ab0  body=64  c=0/2 ---
-//   callees: FUN_00405400, GetDMScriptRoot
+//   callees: GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: function GetFileListNameByIndex(const index: Integer): String */
@@ -162,7 +162,7 @@ char * __stdcall GetFileListNameByIndex(int index)
       return pcVar2;
     }
   }
-  pcVar2 = (char *)FUN_00405400(index);
+  pcVar2 = (char *)_System_LStrClr(index);
   return pcVar2;
 }
 

@@ -80,7 +80,7 @@ int __stdcall SteamAPPInit(void)
 
 
 // --- SteamAPPLoad  @006f896c  body=63  c=0/4 ---
-//   callees: FUN_00405400, FUN_004058b0, FUN_004058c0, FUN_006ecca0
+//   callees: FUN_004058b0, FUN_004058c0, FUN_006ecca0, _System_LStrClr
 
 
 /* DWS-native: function SteamAPPLoad(libname: string): boolean */
@@ -107,7 +107,7 @@ bool __stdcall SteamAPPLoad(char *libname)
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006f89b2;
   puStack_10 = (undefined1 *)0x6f89aa;
-  uVar2 = FUN_00405400(&libname,uStack_14,puVar1);
+  uVar2 = _System_LStrClr(&libname,uStack_14,puVar1);
   return (bool)uVar2;
 }
 
@@ -537,7 +537,7 @@ int __stdcall SteamSyncWorkshopItems(int parser)
 
 
 // --- SteamWorkshopCallback  @006faf78  body=143  c=0/5 ---
-//   callees: FUN_00405454, FUN_00703be8, FUN_00703bfc, FUN_00706000, GetDMScriptRoot
+//   callees: FUN_00703be8, FUN_00703bfc, GetDMScriptRoot, ValidateStateMachineHandle, _System_LStrAsg
 
 
 /* DWS-native: procedure SteamWorkshopCallback(const smhnd: integer; const onrequestugcdetails,
@@ -558,19 +558,19 @@ SteamWorkshopCallback
     iVar2 = FUN_00703bfc();
     if (iVar2 != 0) {
       uVar3 = GetDMScriptRoot();
-      uVar3 = FUN_00706000(uVar3,smhnd);
+      uVar3 = ValidateStateMachineHandle(uVar3,smhnd);
       iVar2 = FUN_00703bfc();
       *(undefined4 *)(iVar2 + 0x2cc) = uVar3;
       iVar2 = FUN_00703bfc();
-      FUN_00405454(iVar2 + 0x2d0,onrequestugcdetails);
+      _System_LStrAsg(iVar2 + 0x2d0,onrequestugcdetails);
       iVar2 = FUN_00703bfc();
-      FUN_00405454(iVar2 + 0x2d4,oncreateitem);
+      _System_LStrAsg(iVar2 + 0x2d4,oncreateitem);
       iVar2 = FUN_00703bfc();
-      FUN_00405454(iVar2 + 0x2d8,onsubmititemupdate);
+      _System_LStrAsg(iVar2 + 0x2d8,onsubmititemupdate);
       iVar2 = FUN_00703bfc();
-      FUN_00405454(iVar2 + 0x2dc,ongetitemupdateprogress);
+      _System_LStrAsg(iVar2 + 0x2dc,ongetitemupdateprogress);
       iVar2 = FUN_00703bfc();
-      FUN_00405454(iVar2 + 0x2e0,onworkshopautoupdate);
+      _System_LStrAsg(iVar2 + 0x2e0,onworkshopautoupdate);
     }
   }
   return;

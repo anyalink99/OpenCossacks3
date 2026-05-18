@@ -220,7 +220,7 @@ bool __stdcall GetWaterExt(float x,float y,float *woffset)
 
 
 // --- WaterFieldAdd  @00603d30  body=109  c=0/6 ---
-//   callees: FUN_00405454, FUN_0073ab50, FUN_0073b57c, FUN_0073b8dc, FUN_0073b8e4, GetDMScriptRoot
+//   callees: FUN_0073ab50, FUN_0073b57c, FUN_0073b8dc, FUN_0073b8e4, GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: function WaterFieldAdd(const name : String; const tx, tz, bx, bz, offsety : Float) :
@@ -238,7 +238,7 @@ int __stdcall WaterFieldAdd(char *name,float tx,float tz,float bx,float bz,float
   else {
     iVar1 = GetDMScriptRoot();
     iVar1 = FUN_0073b8e4(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 0x24));
-    FUN_00405454(iVar1 + 0xa0,name);
+    _System_LStrAsg(iVar1 + 0xa0,name);
     FUN_0073b57c(iVar1);
     FUN_0073ab50(iVar1);
     iVar1 = GetDMScriptRoot();
@@ -349,7 +349,7 @@ int __stdcall WaterFieldGetIndexByName(char *name)
 
 
 // --- WaterFieldGetNameByIndex  @00603ccc  body=98  c=0/5 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_0073b8dc, FUN_0073b9f8, GetDMScriptRoot
+//   callees: FUN_0073b8dc, FUN_0073b9f8, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function WaterFieldGetNameByIndex(const index : Integer) : String */
@@ -369,11 +369,11 @@ char * __stdcall WaterFieldGetNameByIndex(int index)
       iVar1 = GetDMScriptRoot();
       iVar1 = FUN_0073b9f8(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 0x24),
                            in_stack_00000008);
-      pcVar2 = (char *)FUN_00405454(index,*(undefined4 *)(iVar1 + 0xa0));
+      pcVar2 = (char *)_System_LStrAsg(index,*(undefined4 *)(iVar1 + 0xa0));
       return pcVar2;
     }
   }
-  pcVar2 = (char *)FUN_00405400(index);
+  pcVar2 = (char *)_System_LStrClr(index);
   return pcVar2;
 }
 
@@ -463,7 +463,7 @@ void __stdcall WaterFieldSetCoord(int index,float tx,float tz,float bx,float bz,
 
 
 // --- WaterFieldSetName  @00603edc  body=84  c=0/4 ---
-//   callees: FUN_00405454, FUN_0073b8dc, FUN_0073b9f8, GetDMScriptRoot
+//   callees: FUN_0073b8dc, FUN_0073b9f8, GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure WaterFieldSetName(const index : Integer; const name : String) */
@@ -480,7 +480,7 @@ void __stdcall WaterFieldSetName(int index,char *name)
     if (index < iVar1) {
       iVar1 = GetDMScriptRoot();
       iVar1 = FUN_0073b9f8(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 0x24),index);
-      FUN_00405454(iVar1 + 0xa0,name);
+      _System_LStrAsg(iVar1 + 0xa0,name);
     }
   }
   return;

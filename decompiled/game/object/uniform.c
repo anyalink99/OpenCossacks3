@@ -16,7 +16,7 @@
 // =============================================================== //
 
 // --- GetGameObjectUniform1fByHandle  @00651948  body=95  c=0/5 ---
-//   callees: FUN_00706090, FUN_00858de4, FUN_008590e0, FUN_00859110, GetDMScriptRoot
+//   callees: FUN_00858de4, FUN_008590e0, FUN_00859110, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: function GetGameObjectUniform1fByHandle(hnd, ind: Integer): Float */
@@ -30,7 +30,7 @@ float __stdcall GetGameObjectUniform1fByHandle(int hnd,int ind)
   float fVar4;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,hnd);
+  iVar2 = ValidateGameObjectHandle(uVar1,hnd);
   if ((((iVar2 != 0) && (*(int *)(iVar2 + 0x194) != 0)) && (-1 < ind)) &&
      (iVar3 = FUN_00859110(*(undefined4 *)(iVar2 + 0x194)), ind < iVar3)) {
     FUN_008590e0(*(undefined4 *)(iVar2 + 0x194),ind);
@@ -42,7 +42,7 @@ float __stdcall GetGameObjectUniform1fByHandle(int hnd,int ind)
 
 
 // --- GetGameObjectUniform3fByHandle  @00651a8c  body=135  c=0/5 ---
-//   callees: FUN_00706090, FUN_00858df0, FUN_008590e0, FUN_00859110, GetDMScriptRoot
+//   callees: FUN_00858df0, FUN_008590e0, FUN_00859110, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure GetGameObjectUniform3fByHandle(hnd, ind: Integer; var x, y, z: Float) */
@@ -58,7 +58,7 @@ void __stdcall GetGameObjectUniform3fByHandle(int hnd,int ind,float *x,float y,f
   undefined4 local_8;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,hnd);
+  iVar2 = ValidateGameObjectHandle(uVar1,hnd);
   if (((iVar2 != 0) && (*(int *)(iVar2 + 0x194) != 0)) && (-1 < ind)) {
     iVar3 = FUN_00859110(*(undefined4 *)(iVar2 + 0x194));
     if (ind < iVar3) {
@@ -79,7 +79,7 @@ LAB_00651af3:
 
 
 // --- GetGameObjectUniform4fByHandle  @00651bfc  body=137  c=0/5 ---
-//   callees: FUN_00706090, FUN_00858e04, FUN_008590e0, FUN_00859110, GetDMScriptRoot
+//   callees: FUN_00858e04, FUN_008590e0, FUN_00859110, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* WARNING: Type propagation algorithm not settling */
@@ -101,7 +101,7 @@ void __stdcall GetGameObjectUniform4fByHandle(int hnd,int ind,float *x,float y,f
   
   bVar5 = 0;
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,hnd);
+  iVar2 = ValidateGameObjectHandle(uVar1,hnd);
   if (((iVar2 != 0) && (*(int *)(iVar2 + 0x194) != 0)) && (-1 < ind)) {
     iVar3 = FUN_00859110(*(undefined4 *)(iVar2 + 0x194));
     if (ind < iVar3) {
@@ -127,7 +127,7 @@ LAB_00651c5c:
 
 
 // --- SetGameObjectUniform1f  @00651554  body=187  c=0/7 ---
-//   callees: FUN_004c9d70, FUN_004c9d90, FUN_00706090, FUN_00858db0, FUN_008590e0, FUN_00859110, GetDMScriptRoot
+//   callees: FUN_004c9d70, FUN_004c9d90, FUN_00858db0, FUN_008590e0, FUN_00859110, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure SetGameObjectUniform1f(const gohandle, i: Integer; f: Float; children:
@@ -144,7 +144,7 @@ void __stdcall SetGameObjectUniform1f(int gohandle,int i,float f,bool children)
   undefined4 local_8;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,gohandle);
+  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
   if (iVar2 != 0) {
     if ((*(int *)(iVar2 + 0x194) != 0) && (-1 < i)) {
       iVar3 = FUN_00859110(*(int *)(iVar2 + 0x194));
@@ -178,7 +178,7 @@ void __stdcall SetGameObjectUniform1f(int gohandle,int i,float f,bool children)
 
 
 // --- SetGameObjectUniform1fByHandle  @0065188c  body=187  c=0/7 ---
-//   callees: FUN_004c9d70, FUN_004c9d90, FUN_00706090, FUN_00858db0, FUN_008590e0, FUN_00859110, GetDMScriptRoot
+//   callees: FUN_004c9d70, FUN_004c9d90, FUN_00858db0, FUN_008590e0, FUN_00859110, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure SetGameObjectUniform1fByHandle(hnd, ind: Integer; f: Float; children:
@@ -195,7 +195,7 @@ void __stdcall SetGameObjectUniform1fByHandle(int hnd,int ind,float f,bool child
   undefined4 local_8;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,hnd);
+  iVar2 = ValidateGameObjectHandle(uVar1,hnd);
   if (iVar2 != 0) {
     if ((*(int *)(iVar2 + 0x194) != 0) && (-1 < ind)) {
       iVar3 = FUN_00859110(*(int *)(iVar2 + 0x194));
@@ -229,7 +229,7 @@ void __stdcall SetGameObjectUniform1fByHandle(int hnd,int ind,float f,bool child
 
 
 // --- SetGameObjectUniform3fByHandle  @006519a8  body=225  c=0/8 ---
-//   callees: FUN_004a2144, FUN_004c9d70, FUN_004c9d90, FUN_00706090, FUN_00858dc0, FUN_008590e0, FUN_00859110, GetDMScriptRoot
+//   callees: FUN_004a2144, FUN_004c9d70, FUN_004c9d90, FUN_00858dc0, FUN_008590e0, FUN_00859110, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure SetGameObjectUniform3fByHandle(hnd, ind: Integer; x, y, z: Float; children:
@@ -247,7 +247,7 @@ void __stdcall SetGameObjectUniform3fByHandle(int hnd,int ind,float x,float y,fl
   int local_8;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,hnd);
+  iVar2 = ValidateGameObjectHandle(uVar1,hnd);
   if (iVar2 != 0) {
     if ((*(int *)(iVar2 + 0x194) != 0) && (-1 < ind)) {
       iVar3 = FUN_00859110(*(int *)(iVar2 + 0x194));
@@ -283,7 +283,7 @@ void __stdcall SetGameObjectUniform3fByHandle(int hnd,int ind,float x,float y,fl
 
 
 // --- SetGameObjectUniform4f  @006516dc  body=207  c=0/8 ---
-//   callees: FUN_004a21e8, FUN_004c9d70, FUN_004c9d90, FUN_00706090, FUN_00858dd4, FUN_008590e0, FUN_00859110, GetDMScriptRoot
+//   callees: FUN_004a21e8, FUN_004c9d70, FUN_004c9d90, FUN_00858dd4, FUN_008590e0, FUN_00859110, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure SetGameObjectUniform4f(const gohandle, i: Integer; x, y, z, w: Float;
@@ -302,7 +302,7 @@ SetGameObjectUniform4f(int gohandle,int i,float x,float y,float z,float w,bool c
   int local_8;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,gohandle);
+  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
   if (iVar2 != 0) {
     FUN_004a21e8(local_1c);
     if ((*(int *)(iVar2 + 0x194) != 0) && (-1 < i)) {
@@ -337,7 +337,7 @@ SetGameObjectUniform4f(int gohandle,int i,float x,float y,float z,float w,bool c
 
 
 // --- SetGameObjectUniform4fByHandle  @00651b14  body=231  c=0/8 ---
-//   callees: FUN_004a21e8, FUN_004c9d70, FUN_004c9d90, FUN_00706090, FUN_00858dd4, FUN_008590e0, FUN_00859110, GetDMScriptRoot
+//   callees: FUN_004a21e8, FUN_004c9d70, FUN_004c9d90, FUN_00858dd4, FUN_008590e0, FUN_00859110, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure SetGameObjectUniform4fByHandle(hnd, ind: Integer; x, y, z, w: Float;
@@ -356,7 +356,7 @@ SetGameObjectUniform4fByHandle(int hnd,int ind,float x,float y,float z,float w,b
   int local_8;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,hnd);
+  iVar2 = ValidateGameObjectHandle(uVar1,hnd);
   if (iVar2 != 0) {
     if ((*(int *)(iVar2 + 0x194) != 0) && (-1 < ind)) {
       iVar3 = FUN_00859110(*(int *)(iVar2 + 0x194));

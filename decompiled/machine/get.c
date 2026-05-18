@@ -31,7 +31,7 @@
 // =============================================================== //
 
 // --- QueryMachineGetCustomOnAfterLoad  @006e612c  body=28  c=0/3 ---
-//   callees: FUN_00405454, FUN_00705e48, GetDMScriptRoot
+//   callees: FUN_00705e48, GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: function QueryMachineGetCustomOnAfterLoad : String */
@@ -45,13 +45,13 @@ char * __stdcall QueryMachineGetCustomOnAfterLoad(void)
   
   GetDMScriptRoot();
   iVar1 = FUN_00705e48();
-  pcVar2 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)(iVar1 + 0x5c));
+  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(iVar1 + 0x5c));
   return pcVar2;
 }
 
 
 // --- QueryMachineGetCustomOnBeforeSave  @006e6164  body=28  c=0/3 ---
-//   callees: FUN_00405454, FUN_00705e48, GetDMScriptRoot
+//   callees: FUN_00705e48, GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: function QueryMachineGetCustomOnBeforeSave : String */
@@ -65,13 +65,13 @@ char * __stdcall QueryMachineGetCustomOnBeforeSave(void)
   
   GetDMScriptRoot();
   iVar1 = FUN_00705e48();
-  pcVar2 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)(iVar1 + 0x60));
+  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(iVar1 + 0x60));
   return pcVar2;
 }
 
 
 // --- QueryMachineGetCustomOnInitial  @006e60f4  body=28  c=0/3 ---
-//   callees: FUN_00405454, FUN_00705e48, GetDMScriptRoot
+//   callees: FUN_00705e48, GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: function QueryMachineGetCustomOnInitial : String */
@@ -85,7 +85,7 @@ char * __stdcall QueryMachineGetCustomOnInitial(void)
   
   GetDMScriptRoot();
   iVar1 = FUN_00705e48();
-  pcVar2 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)(iVar1 + 0x58));
+  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(iVar1 + 0x58));
   return pcVar2;
 }
 
@@ -108,7 +108,7 @@ int __stdcall QueryMachineGetCustomQueriesHandle(void)
 
 
 // --- QueryMachineGetExecutedEvent  @006e6020  body=41  c=0/3 ---
-//   callees: FUN_00405454, FUN_00705e48, GetDMScriptRoot
+//   callees: FUN_00705e48, GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: function QueryMachineGetExecutedEvent : String */
@@ -122,10 +122,10 @@ char * __stdcall QueryMachineGetExecutedEvent(void)
   
   GetDMScriptRoot();
   iVar1 = FUN_00705e48();
-  pcVar2 = (char *)FUN_00405454(in_stack_00000004,
-                                *(undefined4 *)
-                                 (PTR_PTR_008fcb94 + (uint)*(byte *)(*(int *)(iVar1 + 0x34) + 8) * 4
-                                 ));
+  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,
+                                   *(undefined4 *)
+                                    (PTR_PTR_008fcb94 +
+                                    (uint)*(byte *)(*(int *)(iVar1 + 0x34) + 8) * 4));
   return pcVar2;
 }
 
@@ -148,7 +148,7 @@ int __stdcall QueryMachineGetExecutedHandle(void)
 
 
 // --- QueryMachineGetOnAfterLoad  @006e6084  body=28  c=0/3 ---
-//   callees: FUN_00405454, FUN_00705e48, GetDMScriptRoot
+//   callees: FUN_00705e48, GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: function QueryMachineGetOnAfterLoad : String */
@@ -162,13 +162,13 @@ char * __stdcall QueryMachineGetOnAfterLoad(void)
   
   GetDMScriptRoot();
   iVar1 = FUN_00705e48();
-  pcVar2 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)(iVar1 + 0x44));
+  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(iVar1 + 0x44));
   return pcVar2;
 }
 
 
 // --- QueryMachineGetOnBeforeSave  @006e60bc  body=28  c=0/3 ---
-//   callees: FUN_00405454, FUN_00705e48, GetDMScriptRoot
+//   callees: FUN_00705e48, GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: function QueryMachineGetOnBeforeSave : String */
@@ -182,13 +182,13 @@ char * __stdcall QueryMachineGetOnBeforeSave(void)
   
   GetDMScriptRoot();
   iVar1 = FUN_00705e48();
-  pcVar2 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)(iVar1 + 0x48));
+  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(iVar1 + 0x48));
   return pcVar2;
 }
 
 
 // --- QueryMachineGetOnInitial  @006e604c  body=28  c=0/3 ---
-//   callees: FUN_00405454, FUN_00705e48, GetDMScriptRoot
+//   callees: FUN_00705e48, GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: function QueryMachineGetOnInitial : String */
@@ -202,7 +202,7 @@ char * __stdcall QueryMachineGetOnInitial(void)
   
   GetDMScriptRoot();
   iVar1 = FUN_00705e48();
-  pcVar2 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)(iVar1 + 0x40));
+  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(iVar1 + 0x40));
   return pcVar2;
 }
 
@@ -225,7 +225,7 @@ int __stdcall QueryMachineGetQueriesHandle(void)
 
 
 // --- QueryMachineGetQuestOnAfterBattle  @006e79cc  body=31  c=0/3 ---
-//   callees: FUN_00405454, FUN_00705e48, GetDMScriptRoot
+//   callees: FUN_00705e48, GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: function QueryMachineGetQuestOnAfterBattle : String */
@@ -239,13 +239,13 @@ char * __stdcall QueryMachineGetQuestOnAfterBattle(void)
   
   GetDMScriptRoot();
   iVar1 = FUN_00705e48();
-  pcVar2 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)(iVar1 + 0x88));
+  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(iVar1 + 0x88));
   return pcVar2;
 }
 
 
 // --- QueryMachineGetQuestOnAfterLoad  @006e78ec  body=28  c=0/3 ---
-//   callees: FUN_00405454, FUN_00705e48, GetDMScriptRoot
+//   callees: FUN_00705e48, GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: function QueryMachineGetQuestOnAfterLoad : String */
@@ -259,13 +259,13 @@ char * __stdcall QueryMachineGetQuestOnAfterLoad(void)
   
   GetDMScriptRoot();
   iVar1 = FUN_00705e48();
-  pcVar2 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)(iVar1 + 0x6c));
+  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(iVar1 + 0x6c));
   return pcVar2;
 }
 
 
 // --- QueryMachineGetQuestOnBeforeBattle  @006e7a0c  body=31  c=0/3 ---
-//   callees: FUN_00405454, FUN_00705e48, GetDMScriptRoot
+//   callees: FUN_00705e48, GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: function QueryMachineGetQuestOnBeforeBattle : String */
@@ -279,13 +279,13 @@ char * __stdcall QueryMachineGetQuestOnBeforeBattle(void)
   
   GetDMScriptRoot();
   iVar1 = FUN_00705e48();
-  pcVar2 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)(iVar1 + 0x8c));
+  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(iVar1 + 0x8c));
   return pcVar2;
 }
 
 
 // --- QueryMachineGetQuestOnBeforeSave  @006e7924  body=28  c=0/3 ---
-//   callees: FUN_00405454, FUN_00705e48, GetDMScriptRoot
+//   callees: FUN_00705e48, GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: function QueryMachineGetQuestOnBeforeSave : String */
@@ -299,13 +299,13 @@ char * __stdcall QueryMachineGetQuestOnBeforeSave(void)
   
   GetDMScriptRoot();
   iVar1 = FUN_00705e48();
-  pcVar2 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)(iVar1 + 0x70));
+  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(iVar1 + 0x70));
   return pcVar2;
 }
 
 
 // --- QueryMachineGetQuestOnChangeArmy  @006e7a4c  body=31  c=0/3 ---
-//   callees: FUN_00405454, FUN_00705e48, GetDMScriptRoot
+//   callees: FUN_00705e48, GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: function QueryMachineGetQuestOnChangeArmy : String */
@@ -319,13 +319,13 @@ char * __stdcall QueryMachineGetQuestOnChangeArmy(void)
   
   GetDMScriptRoot();
   iVar1 = FUN_00705e48();
-  pcVar2 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)(iVar1 + 0x90));
+  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(iVar1 + 0x90));
   return pcVar2;
 }
 
 
 // --- QueryMachineGetQuestOnChangeInventory  @006e7a8c  body=31  c=0/3 ---
-//   callees: FUN_00405454, FUN_00705e48, GetDMScriptRoot
+//   callees: FUN_00705e48, GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: function QueryMachineGetQuestOnChangeInventory : String */
@@ -339,13 +339,13 @@ char * __stdcall QueryMachineGetQuestOnChangeInventory(void)
   
   GetDMScriptRoot();
   iVar1 = FUN_00705e48();
-  pcVar2 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)(iVar1 + 0x90));
+  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(iVar1 + 0x90));
   return pcVar2;
 }
 
 
 // --- QueryMachineGetQuestOnCollideObject  @006e7acc  body=31  c=0/3 ---
-//   callees: FUN_00405454, FUN_00705e48, GetDMScriptRoot
+//   callees: FUN_00705e48, GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: function QueryMachineGetQuestOnCollideObject : String */
@@ -359,13 +359,13 @@ char * __stdcall QueryMachineGetQuestOnCollideObject(void)
   
   GetDMScriptRoot();
   iVar1 = FUN_00705e48();
-  pcVar2 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)(iVar1 + 0x98));
+  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(iVar1 + 0x98));
   return pcVar2;
 }
 
 
 // --- QueryMachineGetQuestOnInitial  @006e78b4  body=28  c=0/3 ---
-//   callees: FUN_00405454, FUN_00705e48, GetDMScriptRoot
+//   callees: FUN_00705e48, GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: function QueryMachineGetQuestOnInitial : String */
@@ -379,13 +379,13 @@ char * __stdcall QueryMachineGetQuestOnInitial(void)
   
   GetDMScriptRoot();
   iVar1 = FUN_00705e48();
-  pcVar2 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)(iVar1 + 0x68));
+  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(iVar1 + 0x68));
   return pcVar2;
 }
 
 
 // --- QueryMachineGetQuestOnProgress  @006e796c  body=28  c=0/3 ---
-//   callees: FUN_00405454, FUN_00705e48, GetDMScriptRoot
+//   callees: FUN_00705e48, GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: function QueryMachineGetQuestOnProgress : String */
@@ -399,13 +399,13 @@ char * __stdcall QueryMachineGetQuestOnProgress(void)
   
   GetDMScriptRoot();
   iVar1 = FUN_00705e48();
-  pcVar2 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)(iVar1 + 0x74));
+  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(iVar1 + 0x74));
   return pcVar2;
 }
 
 
 // --- QueryMachineGetQuestOnUncollideObject  @006e7b0c  body=31  c=0/3 ---
-//   callees: FUN_00405454, FUN_00705e48, GetDMScriptRoot
+//   callees: FUN_00705e48, GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: function QueryMachineGetQuestOnUncollideObject : String */
@@ -419,7 +419,7 @@ char * __stdcall QueryMachineGetQuestOnUncollideObject(void)
   
   GetDMScriptRoot();
   iVar1 = FUN_00705e48();
-  pcVar2 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)(iVar1 + 0x9c));
+  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(iVar1 + 0x9c));
   return pcVar2;
 }
 

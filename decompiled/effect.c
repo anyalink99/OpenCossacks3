@@ -26,7 +26,7 @@
 // =============================================================== //
 
 // --- EffectClear  @006ddf5c  body=51  c=0/5 ---
-//   callees: FUN_004c4b00, FUN_004cc430, FUN_004cc458, FUN_00706090, GetDMScriptRoot
+//   callees: FUN_004c4b00, FUN_004cc430, FUN_004cc458, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure EffectClear(gohnd: Integer) */
@@ -39,7 +39,7 @@ void __stdcall EffectClear(int gohnd)
   int iVar3;
   
   uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706090(uVar2,gohnd);
+  iVar3 = ValidateGameObjectHandle(uVar2,gohnd);
   if (iVar3 != 0) {
     cVar1 = FUN_004cc458(iVar3);
     if (cVar1 != '\0') {
@@ -52,7 +52,7 @@ void __stdcall EffectClear(int gohnd)
 
 
 // --- EffectClearRequested  @006ddf90  body=101  c=0/7 ---
-//   callees: FUN_004cc430, FUN_004cc458, FUN_004ccca0, FUN_00706090, FUN_00710238, FUN_00828728, GetDMScriptRoot
+//   callees: FUN_004cc430, FUN_004cc458, FUN_004ccca0, FUN_00710238, FUN_00828728, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure EffectClearRequested(gohnd: Integer) */
@@ -68,7 +68,7 @@ void __stdcall EffectClearRequested(int gohnd)
   undefined4 uVar6;
   
   uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706090(uVar2,gohnd);
+  iVar3 = ValidateGameObjectHandle(uVar2,gohnd);
   if (iVar3 != 0) {
     cVar1 = FUN_004cc458(iVar3);
     if (cVar1 != '\0') {
@@ -91,7 +91,7 @@ void __stdcall EffectClearRequested(int gohnd)
 
 
 // --- EffectCreate  @006dddd4  body=157  c=0/7 ---
-//   callees: FUN_004c4254, FUN_004c4a74, FUN_004c4a80, FUN_004cc430, FUN_00706090, GetDMScriptRoot, thunk_FUN_004047b0
+//   callees: FUN_004c4254, FUN_004c4a74, FUN_004c4a80, FUN_004cc430, GetDMScriptRoot, ValidateGameObjectHandle, thunk_FUN_004047b0
 
 
 /* DWS-native: function EffectCreate(gohnd: Integer; const classname: String; uniq: Boolean;
@@ -109,7 +109,7 @@ int __stdcall EffectCreate(int gohnd,char *classname,bool uniq,bool usecurrentpa
   
   piVar6 = (int *)0x0;
   uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706090(uVar2,gohnd);
+  iVar3 = ValidateGameObjectHandle(uVar2,gohnd);
   if (iVar3 != 0) {
     iVar4 = FUN_004c4254(classname);
     if (iVar4 != 0) {
@@ -142,7 +142,7 @@ int __stdcall EffectCreate(int gohnd,char *classname,bool uniq,bool usecurrentpa
 
 
 // --- EffectCreateWithKey  @006dde74  body=230  c=0/9 ---
-//   callees: FUN_004c4254, FUN_004c4a74, FUN_004c4a80, FUN_004c4c38, FUN_004cc430, FUN_004ccca0, FUN_00706090, GetDMScriptRoot, ... +1 more
+//   callees: FUN_004c4254, FUN_004c4a74, FUN_004c4a80, FUN_004c4c38, FUN_004cc430, FUN_004ccca0, GetDMScriptRoot, ValidateGameObjectHandle, ... +1 more
 
 
 /* DWS-native: function EffectCreateWithKey(gohnd: Integer; const classname, key: String;
@@ -161,7 +161,7 @@ int __stdcall EffectCreateWithKey(int gohnd,char *classname,char *key,bool usecu
   
   piVar7 = (int *)0x0;
   uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706090(uVar2,gohnd);
+  iVar3 = ValidateGameObjectHandle(uVar2,gohnd);
   if (iVar3 != 0) {
     iVar4 = FUN_004c4254(classname);
     if (iVar4 != 0) {
@@ -282,7 +282,7 @@ EffectFireFXRingExplosion
 
 
 // --- EffectHighlightGetOrCreate  @006e06f0  body=264  c=0/11 ---
-//   callees: FUN_00405400, FUN_004058b0, FUN_004c4a74, FUN_004c4a80, FUN_004c4c38, FUN_004cc430, FUN_004ccca0, FUN_006d8050, ... +3 more
+//   callees: FUN_004058b0, FUN_004c4a74, FUN_004c4a80, FUN_004c4c38, FUN_004cc430, FUN_004ccca0, FUN_006d8050, FUN_007101f0, ... +3 more
 
 
 /* DWS-native: function EffectHighlightGetOrCreate(hnd: Integer; key: String; visible: Boolean; mat:
@@ -313,7 +313,7 @@ int __stdcall EffectHighlightGetOrCreate(int hnd,char *key,bool visible,char *ma
   piVar7 = (int *)0x0;
   puStack_14 = &stack0xfffffffc;
   uVar3 = GetDMScriptRoot();
-  iVar4 = FUN_00706090(uVar3,hnd);
+  iVar4 = ValidateGameObjectHandle(uVar3,hnd);
   if (iVar4 != 0) {
     if (key == (char *)0x0) {
       uVar3 = FUN_004cc430(iVar4);
@@ -350,15 +350,15 @@ int __stdcall EffectHighlightGetOrCreate(int hnd,char *key,bool visible,char *ma
   *in_FS_OFFSET = uStack_1c;
   puStack_14 = &LAB_006e07ff;
   puStack_18 = (undefined1 *)0x6e07ef;
-  FUN_00405400(&key,uStack_1c,puVar1);
+  _System_LStrClr(&key,uStack_1c,puVar1);
   puStack_18 = (undefined1 *)0x6e07f7;
-  iVar4 = FUN_00405400(&mat);
+  iVar4 = _System_LStrClr(&mat);
   return iVar4;
 }
 
 
 // --- EffectHighlightRemove  @006e0808  body=175  c=0/10 ---
-//   callees: FUN_00405400, FUN_004058b0, FUN_004c4ba0, FUN_004c4c38, FUN_004cc430, FUN_004ccca0, FUN_005d9eb0, FUN_00706090, ... +2 more
+//   callees: FUN_004058b0, FUN_004c4ba0, FUN_004c4c38, FUN_004cc430, FUN_004ccca0, FUN_005d9eb0, FUN_007101f0, GetDMScriptRoot, ... +2 more
 
 
 /* DWS-native: procedure EffectHighlightRemove(hnd: Integer; key: String) */
@@ -384,7 +384,7 @@ void __stdcall EffectHighlightRemove(int hnd,char *key)
   iVar5 = 0;
   puStack_14 = &stack0xfffffffc;
   uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706090(uVar2,hnd);
+  iVar3 = ValidateGameObjectHandle(uVar2,hnd);
   if (iVar3 != 0) {
     if (key == (char *)0x0) {
       uVar2 = FUN_004cc430(iVar3);
@@ -408,7 +408,7 @@ void __stdcall EffectHighlightRemove(int hnd,char *key)
   *in_FS_OFFSET = uStack_1c;
   puStack_14 = &LAB_006e08be;
   puStack_18 = (undefined1 *)0x6e08b6;
-  FUN_00405400(&key,uStack_1c,puVar1);
+  _System_LStrClr(&key,uStack_1c,puVar1);
   return;
 }
 
@@ -511,7 +511,7 @@ EffectSourcePFXRingExplosionXY
 
 
 // --- GetEffectByClassName  @006ddff8  body=94  c=0/7 ---
-//   callees: FUN_004c4254, FUN_004c4ba0, FUN_004cc430, FUN_004cc458, FUN_00706090, GetDMScriptRoot, thunk_FUN_004047b0
+//   callees: FUN_004c4254, FUN_004c4ba0, FUN_004cc430, FUN_004cc458, GetDMScriptRoot, ValidateGameObjectHandle, thunk_FUN_004047b0
 
 
 /* DWS-native: function GetEffectByClassName(gohnd: Integer; const classname: String): Integer */
@@ -527,7 +527,7 @@ int __stdcall GetEffectByClassName(int gohnd,char *classname)
   
   iVar5 = 0;
   uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706090(uVar2,gohnd);
+  iVar3 = ValidateGameObjectHandle(uVar2,gohnd);
   if (iVar3 != 0) {
     cVar1 = FUN_004cc458(iVar3);
     if (cVar1 != '\0') {
@@ -546,7 +546,7 @@ int __stdcall GetEffectByClassName(int gohnd,char *classname)
 
 
 // --- GetEffectByIndex  @006de0bc  body=86  c=0/5 ---
-//   callees: FUN_004cc430, FUN_004cc458, FUN_004ccca0, FUN_00706090, GetDMScriptRoot
+//   callees: FUN_004cc430, FUN_004cc458, FUN_004ccca0, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: function GetEffectByIndex(gohnd: Integer; const index: Integer): Integer */
@@ -561,7 +561,7 @@ int __stdcall GetEffectByIndex(int gohnd,int index)
   
   iVar4 = 0;
   uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706090(uVar2,gohnd);
+  iVar3 = ValidateGameObjectHandle(uVar2,gohnd);
   if ((iVar3 != 0) && (cVar1 = FUN_004cc458(iVar3), cVar1 != '\0')) {
     if ((index < 0) || (iVar4 = FUN_004cc430(iVar3), *(int *)(iVar4 + 0xc) <= index)) {
       iVar4 = 0;
@@ -576,7 +576,7 @@ int __stdcall GetEffectByIndex(int gohnd,int index)
 
 
 // --- GetEffectByKey  @006de058  body=98  c=0/6 ---
-//   callees: FUN_004c4bf0, FUN_004cc430, FUN_004cc458, FUN_004ccca0, FUN_00706090, GetDMScriptRoot
+//   callees: FUN_004c4bf0, FUN_004cc430, FUN_004cc458, FUN_004ccca0, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: function GetEffectByKey(gohnd: Integer; const key: String): Integer */
@@ -592,7 +592,7 @@ int __stdcall GetEffectByKey(int gohnd,char *key)
   
   iVar5 = 0;
   uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706090(uVar2,gohnd);
+  iVar3 = ValidateGameObjectHandle(uVar2,gohnd);
   if ((iVar3 != 0) && (cVar1 = FUN_004cc458(iVar3), cVar1 != '\0')) {
     uVar2 = FUN_004cc430(iVar3);
     iVar5 = FUN_004c4bf0(uVar2,key);
@@ -609,7 +609,7 @@ int __stdcall GetEffectByKey(int gohnd,char *key)
 
 
 // --- GetEffectCount  @006de114  body=53  c=0/4 ---
-//   callees: FUN_004cc430, FUN_004cc458, FUN_00706090, GetDMScriptRoot
+//   callees: FUN_004cc430, FUN_004cc458, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: function GetEffectCount(gohnd: Integer): Integer */
@@ -622,7 +622,7 @@ int __stdcall GetEffectCount(int gohnd)
   int iVar3;
   
   uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706090(uVar2,gohnd);
+  iVar3 = ValidateGameObjectHandle(uVar2,gohnd);
   if ((iVar3 != 0) && (cVar1 = FUN_004cc458(iVar3), cVar1 != '\0')) {
     iVar3 = FUN_004cc430(iVar3);
     return *(int *)(iVar3 + 0xc);

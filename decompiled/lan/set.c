@@ -24,7 +24,7 @@
 // =============================================================== //
 
 // --- LanSetClientPlayerNameByIndex  @0068570c  body=83  c=0/4 ---
-//   callees: FUN_00405454, FUN_005baae0, FUN_005bab34, GetDMScriptRoot
+//   callees: FUN_005baae0, FUN_005bab34, GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure LanSetClientPlayerNameByIndex(aindex: Integer; const aname: String) */
@@ -47,7 +47,7 @@ void __stdcall LanSetClientPlayerNameByIndex(int aindex,char *aname)
   }
   iVar1 = GetDMScriptRoot((int)uVar2 >> 0x1f,uVar2);
   iVar1 = FUN_005baae0(*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x6c),aindex);
-  FUN_00405454(iVar1 + 4,aname);
+  _System_LStrAsg(iVar1 + 4,aname);
   return;
 }
 
@@ -87,7 +87,7 @@ void __stdcall LanSetCustErrHandler(bool val)
 
 
 // --- LanSetMyCDKey  @00684150  body=31  c=0/2 ---
-//   callees: FUN_00405454, GetDMScriptRoot
+//   callees: GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure LanSetMyCDKey(const akey: String) */
@@ -98,13 +98,13 @@ void __stdcall LanSetMyCDKey(char *akey)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  FUN_00405454(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x94,akey);
+  _System_LStrAsg(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x94,akey);
   return;
 }
 
 
 // --- LanSetMyCountry  @00684170  body=31  c=0/2 ---
-//   callees: FUN_00405454, GetDMScriptRoot
+//   callees: GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure LanSetMyCountry(const acountry: String) */
@@ -115,13 +115,13 @@ void __stdcall LanSetMyCountry(char *acountry)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  FUN_00405454(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x90,acountry);
+  _System_LStrAsg(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x90,acountry);
   return;
 }
 
 
 // --- LanSetMyEmail  @00684130  body=31  c=0/2 ---
-//   callees: FUN_00405454, GetDMScriptRoot
+//   callees: GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure LanSetMyEmail(const aemail: String) */
@@ -132,7 +132,7 @@ void __stdcall LanSetMyEmail(char *aemail)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  FUN_00405454(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x88,aemail);
+  _System_LStrAsg(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x88,aemail);
   return;
 }
 
@@ -155,7 +155,7 @@ void __stdcall LanSetMyNick(char *anick)
 
 
 // --- LanSetMyPassword  @00684190  body=31  c=0/2 ---
-//   callees: FUN_00405454, GetDMScriptRoot
+//   callees: GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure LanSetMyPassword(const apassword: String) */
@@ -166,13 +166,13 @@ void __stdcall LanSetMyPassword(char *apassword)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  FUN_00405454(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x8c,apassword);
+  _System_LStrAsg(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0x8c,apassword);
   return;
 }
 
 
 // --- LanSetMyProfInfo  @006841b0  body=31  c=0/2 ---
-//   callees: FUN_00405454, GetDMScriptRoot
+//   callees: GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure LanSetMyProfInfo(const ainfo: String) */
@@ -183,7 +183,7 @@ void __stdcall LanSetMyProfInfo(char *ainfo)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  FUN_00405454(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0xc0,ainfo);
+  _System_LStrAsg(*(int *)(*(int *)(iVar1 + 0x4c) + 0x6c) + 0xc0,ainfo);
   return;
 }
 

@@ -1608,7 +1608,7 @@ GetMapMinMaxHeightInRect(float minx,float miny,float maxx,float maxy,float *minh
 
 
 // --- GetMapMostFrequentTile  @006afef4  body=868  c=0/13 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_00406b74, FUN_00406d50, FUN_00406e7c, FUN_00439fbc, FUN_004a6b30, FUN_00576e34, ... +5 more
+//   callees: FUN_00406b74, FUN_00406d50, FUN_00406e7c, FUN_00439fbc, FUN_004a6b30, FUN_00576e34, FUN_00739bf8, FUN_0082e2f4, ... +5 more
 
 
 /* DWS-native: function GetMapMostFrequentTile(const x, y: Integer; const rad: Float): String */
@@ -1651,7 +1651,7 @@ char * __stdcall GetMapMostFrequentTile(int x,int y,float rad)
   *in_FS_OFFSET = &uStack_58;
   iVar5 = GetDMScriptRoot();
   if (*(int *)(iVar5 + 0x4c) == 0) {
-    FUN_00405400(x);
+    _System_LStrClr(x);
   }
   else {
     local_20 = (float)y;
@@ -1780,12 +1780,12 @@ char * __stdcall GetMapMostFrequentTile(int x,int y,float rad)
         iVar5 = GetDMScriptRoot();
         uVar8 = FUN_00576e34(*(undefined4 *)(*(int *)(*(int *)(iVar5 + 0x4c) + 0x5c) + 0x18));
         iVar5 = FUN_0082e2f4(uVar8,local_8);
-        FUN_00405454(x,*(undefined4 *)(iVar5 + 0x18));
+        _System_LStrAsg(x,*(undefined4 *)(iVar5 + 0x18));
         FUN_00406e7c(&local_14,&DAT_006afed0);
         goto LAB_006b023c;
       }
     }
-    FUN_00405400(x);
+    _System_LStrClr(x);
   }
 LAB_006b023c:
   puVar2 = puStack_50;
@@ -1798,7 +1798,7 @@ LAB_006b023c:
 
 
 // --- GetMapNeeded  @006abdbc  body=498  c=0/3 ---
-//   callees: FUN_00405454, GetDMScriptRoot, _System_UnpackInt64
+//   callees: GetDMScriptRoot, _System_LStrAsg, _System_UnpackInt64
 
 
 /* DWS-native: procedure GetMapNeeded(var filen,zonen,presetn:String;var
@@ -1820,11 +1820,11 @@ GetMapNeeded(char **filen,char *zonen,char *presetn,int *w,int h,int c,int k0,in
   iVar1 = GetDMScriptRoot();
   *_needed = *(undefined1 *)(*(int *)(iVar1 + 0x4c) + 0xf1);
   iVar1 = GetDMScriptRoot();
-  FUN_00405454(filen,*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0xf4));
+  _System_LStrAsg(filen,*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0xf4));
   iVar1 = GetDMScriptRoot();
-  FUN_00405454(zonen,*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0xf8));
+  _System_LStrAsg(zonen,*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0xf8));
   iVar1 = GetDMScriptRoot();
-  FUN_00405454(presetn,*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0xfc));
+  _System_LStrAsg(presetn,*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0xfc));
   iVar1 = GetDMScriptRoot();
   *w = *(int *)(*(int *)(iVar1 + 0x4c) + 0x100);
   iVar1 = GetDMScriptRoot();
@@ -1841,29 +1841,29 @@ GetMapNeeded(char **filen,char *zonen,char *presetn,int *w,int h,int c,int k0,in
   iVar1 = GetDMScriptRoot();
   *(undefined4 *)watind = *(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x120);
   iVar1 = GetDMScriptRoot();
-  FUN_00405454(mapinffile,*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x124));
+  _System_LStrAsg(mapinffile,*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x124));
   iVar1 = GetDMScriptRoot();
-  FUN_00405454(trigfile,*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x128));
+  _System_LStrAsg(trigfile,*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x128));
   iVar1 = GetDMScriptRoot();
-  FUN_00405454(sndvolfile,*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 300));
+  _System_LStrAsg(sndvolfile,*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 300));
   iVar1 = GetDMScriptRoot();
-  FUN_00405454(ambsndfile,*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x130));
+  _System_LStrAsg(ambsndfile,*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x130));
   iVar1 = GetDMScriptRoot();
-  FUN_00405454(inimachfile,*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x134));
+  _System_LStrAsg(inimachfile,*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x134));
   iVar1 = GetDMScriptRoot();
-  FUN_00405454(inimachstate,*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x138));
+  _System_LStrAsg(inimachstate,*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x138));
   iVar1 = GetDMScriptRoot();
-  FUN_00405454(guifile,*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x13c));
+  _System_LStrAsg(guifile,*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x13c));
   iVar1 = GetDMScriptRoot();
-  FUN_00405454(guistate,*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x140));
+  _System_LStrAsg(guistate,*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x140));
   iVar1 = GetDMScriptRoot();
-  FUN_00405454(lightname,*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x144));
+  _System_LStrAsg(lightname,*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x144));
   iVar1 = GetDMScriptRoot();
-  FUN_00405454(casttype,*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x148));
+  _System_LStrAsg(casttype,*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x148));
   iVar1 = GetDMScriptRoot();
   *border = *(bool *)(*(int *)(iVar1 + 0x4c) + 0x14c);
   iVar1 = GetDMScriptRoot();
-  FUN_00405454(poststate,*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x150));
+  _System_LStrAsg(poststate,*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x150));
   return;
 }
 
@@ -1986,7 +1986,7 @@ char * __stdcall GetMapValueInd(int index)
 
 
 // --- GetMapVersion  @0060eafc  body=29  c=0/2 ---
-//   callees: FUN_00405454, GetDMScriptRoot
+//   callees: GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: function GetMapVersion: String */
@@ -1999,7 +1999,8 @@ char * __stdcall GetMapVersion(void)
   undefined4 in_stack_00000004;
   
   iVar1 = GetDMScriptRoot();
-  pcVar2 = (char *)FUN_00405454(in_stack_00000004,*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x80));
+  pcVar2 = (char *)_System_LStrAsg(in_stack_00000004,*(undefined4 *)(*(int *)(iVar1 + 0x4c) + 0x80))
+  ;
   return pcVar2;
 }
 
@@ -2025,7 +2026,7 @@ int __stdcall GetMapWidth(void)
 
 
 // --- LoadMapNeeded  @006ab810  body=43  c=0/2 ---
-//   callees: FUN_00405454, GetDMScriptRoot
+//   callees: GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure LoadMapNeeded(const filename: String) */
@@ -2036,7 +2037,7 @@ void __stdcall LoadMapNeeded(char *filename)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  FUN_00405454(*(int *)(iVar1 + 0x4c) + 0xec,filename);
+  _System_LStrAsg(*(int *)(iVar1 + 0x4c) + 0xec,filename);
   iVar1 = GetDMScriptRoot();
   *(undefined1 *)(*(int *)(iVar1 + 0x4c) + 0xea) = 1;
   return;
@@ -2044,7 +2045,7 @@ void __stdcall LoadMapNeeded(char *filename)
 
 
 // --- LoadMapSnapShotToMaterial  @0067b5b8  body=160  c=0/8 ---
-//   callees: FUN_00404574, FUN_00437030, FUN_004c32fc, FUN_004c3618, FUN_00710248, FUN_007144c0, FUN_00770a50, GetDMScriptRoot
+//   callees: FUN_00404574, FUN_00437030, FUN_004c32fc, FUN_004c3618, FUN_007144c0, FUN_00770a50, GetDMScriptRoot, GetGUIRoot
 
 
 /* DWS-native: function LoadMapSnapShotToMaterial(const smapfile: String; const smaterial: String):
@@ -2080,7 +2081,7 @@ bool __stdcall LoadMapSnapShotToMaterial(char *smapfile,char *smaterial)
     cVar2 = FUN_007144c0(*(undefined4 *)(iVar4 + 0x4c),local_10,local_c);
     if (cVar2 != '\0') {
       iVar4 = GetDMScriptRoot();
-      uVar5 = FUN_00710248(*(undefined4 *)(iVar4 + 0x4c));
+      uVar5 = GetGUIRoot(*(undefined4 *)(iVar4 + 0x4c));
       FUN_00770a50(uVar5,smaterial,local_c);
     }
   }
@@ -2267,7 +2268,7 @@ void __stdcall MapDrawCustomMaskCollision(float x,float y,float angle,int tag)
 
 
 // --- MapDrawCustomMaskCollisionInGameObject  @0068a144  body=318  c=0/14 ---
-//   callees: FUN_004a2a60, FUN_004a3528, FUN_004a64e4, FUN_004a6520, FUN_004a67b8, FUN_004a6a5c, FUN_004a6d18, FUN_00706090, ... +6 more
+//   callees: FUN_004a2a60, FUN_004a3528, FUN_004a64e4, FUN_004a6520, FUN_004a67b8, FUN_004a6a5c, FUN_004a6d18, FUN_007cc45c, ... +6 more
 
 
 /* DWS-native: procedure MapDrawCustomMaskCollisionInGameObject(gohandle: Integer; tag : Integer) */
@@ -2288,7 +2289,7 @@ void __stdcall MapDrawCustomMaskCollisionInGameObject(int gohandle,int tag)
   int local_8;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706090(uVar1,gohandle);
+  iVar2 = ValidateGameObjectHandle(uVar1,gohandle);
   if (iVar2 != 0) {
     FUN_00890d28(*(undefined4 *)(iVar2 + 0x44),local_24);
     puVar6 = local_24;
@@ -2322,7 +2323,7 @@ void __stdcall MapDrawCustomMaskCollisionInGameObject(int gohandle,int tag)
 
 
 // --- MapExecuteState  @00689ba4  body=74  c=0/4 ---
-//   callees: FUN_00405400, FUN_00405498, FUN_008638e0, GetDMScriptRoot
+//   callees: FUN_00405498, FUN_008638e0, GetDMScriptRoot, _System_LStrClr
 
 
 /* DWS-native: procedure MapExecuteState(const state: String) */
@@ -2350,7 +2351,7 @@ void __stdcall MapExecuteState(char *state)
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_00689bf5;
   puStack_10 = (undefined1 *)0x689bed;
-  FUN_00405400(&local_8,uStack_14,puVar1);
+  _System_LStrClr(&local_8,uStack_14,puVar1);
   return;
 }
 
@@ -2519,7 +2520,7 @@ int __stdcall MapReplaceTiles(int oldtileind,int newtileind,bool swap)
 
 
 // --- MapStateAdd  @0068a2f8  body=55  c=0/4 ---
-//   callees: FUN_00405454, FUN_00863b5c, FUN_00864914, GetDMScriptRoot
+//   callees: FUN_00863b5c, FUN_00864914, GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure MapStateAdd(const state: String) */
@@ -2531,7 +2532,7 @@ void __stdcall MapStateAdd(char *state)
   int iVar2;
   
   iVar1 = FUN_00864914(&PTR_FUN_00862630,1);
-  FUN_00405454(iVar1 + 8,state);
+  _System_LStrAsg(iVar1 + 8,state);
   iVar2 = GetDMScriptRoot();
   FUN_00863b5c(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x5c) + 0x58),iVar1);
   return;
@@ -2539,7 +2540,7 @@ void __stdcall MapStateAdd(char *state)
 
 
 // --- MapStateAddCodeLine  @0068a330  body=97  c=0/5 ---
-//   callees: FUN_00405454, FUN_00863b5c, FUN_00863d4c, FUN_00864914, GetDMScriptRoot
+//   callees: FUN_00863b5c, FUN_00863d4c, FUN_00864914, GetDMScriptRoot, _System_LStrAsg
 
 
 /* DWS-native: procedure MapStateAddCodeLine(const state, codeline : String) */
@@ -2554,7 +2555,7 @@ void __stdcall MapStateAddCodeLine(char *state,char *codeline)
   iVar1 = FUN_00863d4c(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + 0x5c) + 0x58),state);
   if (iVar1 == 0) {
     iVar1 = FUN_00864914(&PTR_FUN_00862630,1);
-    FUN_00405454(iVar1 + 8,state);
+    _System_LStrAsg(iVar1 + 8,state);
     iVar2 = GetDMScriptRoot();
     FUN_00863b5c(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x4c) + 0x5c) + 0x58),iVar1);
   }
@@ -2791,7 +2792,7 @@ void __stdcall SetMapIntValueInd(int index,int value)
 
 
 // --- SetMapNeeded  @006abfb0  body=632  c=0/5 ---
-//   callees: FUN_00405424, FUN_00405454, FUN_004058b0, GetDMScriptRoot, _System_PackInt64
+//   callees: FUN_00405424, FUN_004058b0, GetDMScriptRoot, _System_LStrAsg, _System_PackInt64
 
 
 /* DWS-native: procedure
@@ -2849,11 +2850,11 @@ SetMapNeeded(char *filen,char *zonen,char *presetn,int w,int h,int c,int k0,int 
   iVar2 = GetDMScriptRoot();
   *(bool *)(*(int *)(iVar2 + 0x4c) + 0xf1) = needed;
   iVar2 = GetDMScriptRoot();
-  FUN_00405454(*(int *)(iVar2 + 0x4c) + 0xf4,filen);
+  _System_LStrAsg(*(int *)(iVar2 + 0x4c) + 0xf4,filen);
   iVar2 = GetDMScriptRoot();
-  FUN_00405454(*(int *)(iVar2 + 0x4c) + 0xf8,zonen);
+  _System_LStrAsg(*(int *)(iVar2 + 0x4c) + 0xf8,zonen);
   iVar2 = GetDMScriptRoot();
-  FUN_00405454(*(int *)(iVar2 + 0x4c) + 0xfc,presetn);
+  _System_LStrAsg(*(int *)(iVar2 + 0x4c) + 0xfc,presetn);
   iVar2 = GetDMScriptRoot();
   *(int *)(*(int *)(iVar2 + 0x4c) + 0x100) = w;
   iVar2 = GetDMScriptRoot();
@@ -2872,29 +2873,29 @@ SetMapNeeded(char *filen,char *zonen,char *presetn,int w,int h,int c,int k0,int 
   iVar2 = GetDMScriptRoot();
   *(int *)(*(int *)(iVar2 + 0x4c) + 0x120) = watind;
   iVar2 = GetDMScriptRoot();
-  FUN_00405454(*(int *)(iVar2 + 0x4c) + 0x124,mapinffile);
+  _System_LStrAsg(*(int *)(iVar2 + 0x4c) + 0x124,mapinffile);
   iVar2 = GetDMScriptRoot();
-  FUN_00405454(*(int *)(iVar2 + 0x4c) + 0x128,trigfile);
+  _System_LStrAsg(*(int *)(iVar2 + 0x4c) + 0x128,trigfile);
   iVar2 = GetDMScriptRoot();
-  FUN_00405454(*(int *)(iVar2 + 0x4c) + 300,sndvolfile);
+  _System_LStrAsg(*(int *)(iVar2 + 0x4c) + 300,sndvolfile);
   iVar2 = GetDMScriptRoot();
-  FUN_00405454(*(int *)(iVar2 + 0x4c) + 0x130,ambsndfile);
+  _System_LStrAsg(*(int *)(iVar2 + 0x4c) + 0x130,ambsndfile);
   iVar2 = GetDMScriptRoot();
-  FUN_00405454(*(int *)(iVar2 + 0x4c) + 0x134,inimachfile);
+  _System_LStrAsg(*(int *)(iVar2 + 0x4c) + 0x134,inimachfile);
   iVar2 = GetDMScriptRoot();
-  FUN_00405454(*(int *)(iVar2 + 0x4c) + 0x138,inimachstate);
+  _System_LStrAsg(*(int *)(iVar2 + 0x4c) + 0x138,inimachstate);
   iVar2 = GetDMScriptRoot();
-  FUN_00405454(*(int *)(iVar2 + 0x4c) + 0x13c,guifile);
+  _System_LStrAsg(*(int *)(iVar2 + 0x4c) + 0x13c,guifile);
   iVar2 = GetDMScriptRoot();
-  FUN_00405454(*(int *)(iVar2 + 0x4c) + 0x140,guistate);
+  _System_LStrAsg(*(int *)(iVar2 + 0x4c) + 0x140,guistate);
   iVar2 = GetDMScriptRoot();
-  FUN_00405454(*(int *)(iVar2 + 0x4c) + 0x144,lightname);
+  _System_LStrAsg(*(int *)(iVar2 + 0x4c) + 0x144,lightname);
   iVar2 = GetDMScriptRoot();
-  FUN_00405454(*(int *)(iVar2 + 0x4c) + 0x148,casttype);
+  _System_LStrAsg(*(int *)(iVar2 + 0x4c) + 0x148,casttype);
   iVar2 = GetDMScriptRoot();
   *(bool *)(*(int *)(iVar2 + 0x4c) + 0x14c) = border;
   iVar2 = GetDMScriptRoot();
-  FUN_00405454(*(int *)(iVar2 + 0x4c) + 0x150,poststate);
+  _System_LStrAsg(*(int *)(iVar2 + 0x4c) + 0x150,poststate);
   puVar1 = puStack_8;
   *in_FS_OFFSET = uStack_10;
   puStack_8 = &LAB_006ac22f;

@@ -82,7 +82,7 @@
 // =============================================================== //
 
 // --- GetStateMachineFileName  @006c3af4  body=40  c=0/2 ---
-//   callees: FUN_00405400, FUN_00405454
+//   callees: _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function GetStateMachineFileName(const handle: Integer): String */
@@ -94,10 +94,10 @@ char * __stdcall GetStateMachineFileName(int handle)
   int in_stack_00000008;
   
   if (in_stack_00000008 == 0) {
-    pcVar1 = (char *)FUN_00405400(handle);
+    pcVar1 = (char *)_System_LStrClr(handle);
   }
   else {
-    pcVar1 = (char *)FUN_00405454(handle,*(undefined4 *)(in_stack_00000008 + 0x20));
+    pcVar1 = (char *)_System_LStrAsg(handle,*(undefined4 *)(in_stack_00000008 + 0x20));
   }
   return pcVar1;
 }
@@ -158,7 +158,7 @@ void __stdcall StateMachineClearVariables(int handle)
 
 
 // --- StateMachineCurrentState  @006c3ba8  body=61  c=0/4 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_00706000, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidateStateMachineHandle, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function StateMachineCurrentState(const handle: Integer): String */
@@ -172,19 +172,19 @@ char * __stdcall StateMachineCurrentState(int handle)
   undefined4 in_stack_00000008;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706000(uVar1,in_stack_00000008);
+  iVar2 = ValidateStateMachineHandle(uVar1,in_stack_00000008);
   if ((iVar2 == 0) || (*(int *)(iVar2 + 8) == 0)) {
-    pcVar3 = (char *)FUN_00405400(handle);
+    pcVar3 = (char *)_System_LStrClr(handle);
   }
   else {
-    pcVar3 = (char *)FUN_00405454(handle,*(undefined4 *)(*(int *)(iVar2 + 8) + 8));
+    pcVar3 = (char *)_System_LStrAsg(handle,*(undefined4 *)(*(int *)(iVar2 + 8) + 8));
   }
   return pcVar3;
 }
 
 
 // --- StateMachineDeleteVariableByIndex  @006c3ebc  body=35  c=0/3 ---
-//   callees: FUN_00706000, FUN_0086581c, GetDMScriptRoot
+//   callees: FUN_0086581c, GetDMScriptRoot, ValidateStateMachineHandle
 
 
 /* DWS-native: procedure StateMachineDeleteVariableByIndex(const handle: Integer; const index:
@@ -197,7 +197,7 @@ void __stdcall StateMachineDeleteVariableByIndex(int handle,int index)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706000(uVar1,handle);
+  iVar2 = ValidateStateMachineHandle(uVar1,handle);
   if (iVar2 != 0) {
     FUN_0086581c(*(undefined4 *)(iVar2 + 0x18),index);
   }
@@ -206,7 +206,7 @@ void __stdcall StateMachineDeleteVariableByIndex(int handle,int index)
 
 
 // --- StateMachineExecuteByInd  @006c4d3c  body=32  c=0/3 ---
-//   callees: FUN_00706000, FUN_00863934, GetDMScriptRoot
+//   callees: FUN_00863934, GetDMScriptRoot, ValidateStateMachineHandle
 
 
 /* DWS-native: procedure StateMachineExecuteByInd(const smhnd, stateind: Integer) */
@@ -218,7 +218,7 @@ void __stdcall StateMachineExecuteByInd(int smhnd,int stateind)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706000(uVar1,smhnd);
+  iVar2 = ValidateStateMachineHandle(uVar1,smhnd);
   if (iVar2 != 0) {
     FUN_00863934(iVar2,stateind);
   }
@@ -227,7 +227,7 @@ void __stdcall StateMachineExecuteByInd(int smhnd,int stateind)
 
 
 // --- StateMachineExecuteState  @006c3c08  body=52  c=0/3 ---
-//   callees: FUN_00706000, FUN_008638e0, GetDMScriptRoot
+//   callees: FUN_008638e0, GetDMScriptRoot, ValidateStateMachineHandle
 
 
 /* DWS-native: procedure StateMachineExecuteState(const handle: Integer; const state: String; const
@@ -240,7 +240,7 @@ void __stdcall StateMachineExecuteState(int handle,char *state,int taghandle)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706000(uVar1,handle);
+  iVar2 = ValidateStateMachineHandle(uVar1,handle);
   if (iVar2 != 0) {
     uVar1 = *(undefined4 *)(iVar2 + 0x10);
     *(int *)(iVar2 + 0x10) = taghandle;
@@ -252,7 +252,7 @@ void __stdcall StateMachineExecuteState(int handle,char *state,int taghandle)
 
 
 // --- StateMachineGetArgDataByInd  @006c4f8c  body=45  c=0/3 ---
-//   callees: FUN_00706000, FUN_00866b98, GetDMScriptRoot
+//   callees: FUN_00866b98, GetDMScriptRoot, ValidateStateMachineHandle
 
 
 /* DWS-native: function StateMachineGetArgDataByInd(const smhnd, argind: Integer): Pointer */
@@ -265,7 +265,7 @@ undefined * __stdcall StateMachineGetArgDataByInd(int smhnd,int argind)
   undefined *puVar3;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706000(uVar1,smhnd);
+  iVar2 = ValidateStateMachineHandle(uVar1,smhnd);
   if ((iVar2 == 0) || (*(int *)(iVar2 + 0x1c) == 0)) {
     puVar3 = (undefined *)0x0;
   }
@@ -277,7 +277,7 @@ undefined * __stdcall StateMachineGetArgDataByInd(int smhnd,int argind)
 
 
 // --- StateMachineGetArgIndByKey  @006c4e70  body=49  c=0/3 ---
-//   callees: FUN_00706000, FUN_00866d60, GetDMScriptRoot
+//   callees: FUN_00866d60, GetDMScriptRoot, ValidateStateMachineHandle
 
 
 /* DWS-native: function StateMachineGetArgIndByKey(const smhnd: Integer; const key: String; const
@@ -290,7 +290,7 @@ int __stdcall StateMachineGetArgIndByKey(int smhnd,char *key,int size)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706000(uVar1,smhnd);
+  iVar2 = ValidateStateMachineHandle(uVar1,smhnd);
   if ((iVar2 == 0) || (*(int *)(iVar2 + 0x1c) == 0)) {
     iVar2 = -1;
   }
@@ -302,7 +302,7 @@ int __stdcall StateMachineGetArgIndByKey(int smhnd,char *key,int size)
 
 
 // --- StateMachineGetArgInfoByInd  @006c4ef8  body=147  c=0/5 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_00706000, FUN_00866d3c, GetDMScriptRoot
+//   callees: FUN_00866d3c, GetDMScriptRoot, ValidateStateMachineHandle, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: procedure StateMachineGetArgInfoByInd(const smhnd, argind: Integer; var key: String;
@@ -316,25 +316,25 @@ StateMachineGetArgInfoByInd(int smhnd,int argind,char **key,int *size,char **typ
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706000(uVar1,smhnd);
+  iVar2 = ValidateStateMachineHandle(uVar1,smhnd);
   if ((iVar2 == 0) || (*(int *)(iVar2 + 0x1c) == 0)) {
-    FUN_00405400(key);
+    _System_LStrClr(key);
     *size = 0;
-    FUN_00405400(typ);
+    _System_LStrClr(typ);
     *enbl = false;
   }
   else {
     iVar2 = FUN_00866d3c(*(undefined4 *)(iVar2 + 0x1c),argind);
     if (iVar2 == 0) {
-      FUN_00405400(key);
+      _System_LStrClr(key);
       *size = 0;
-      FUN_00405400(typ);
+      _System_LStrClr(typ);
       *enbl = false;
     }
     else {
-      FUN_00405454(key,*(undefined4 *)(iVar2 + 4));
+      _System_LStrAsg(key,*(undefined4 *)(iVar2 + 4));
       *size = *(int *)(iVar2 + 8);
-      FUN_00405454(typ,*(undefined4 *)(iVar2 + 0x10));
+      _System_LStrAsg(typ,*(undefined4 *)(iVar2 + 0x10));
       *enbl = *(bool *)(iVar2 + 0xc);
     }
   }
@@ -343,7 +343,7 @@ StateMachineGetArgInfoByInd(int smhnd,int argind,char **key,int *size,char **typ
 
 
 // --- StateMachineGetArgKeyByInd  @006c4ea4  body=82  c=0/5 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_00706000, FUN_00866d3c, GetDMScriptRoot
+//   callees: FUN_00866d3c, GetDMScriptRoot, ValidateStateMachineHandle, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function StateMachineGetArgKeyByInd(const smhnd, argind: Integer): String */
@@ -357,17 +357,17 @@ char * __stdcall StateMachineGetArgKeyByInd(int smhnd,int argind)
   undefined4 in_stack_0000000c;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706000(uVar1,argind);
+  iVar2 = ValidateStateMachineHandle(uVar1,argind);
   if ((iVar2 == 0) || (*(int *)(iVar2 + 0x1c) == 0)) {
-    pcVar3 = (char *)FUN_00405400(smhnd);
+    pcVar3 = (char *)_System_LStrClr(smhnd);
   }
   else {
     iVar2 = FUN_00866d3c(*(undefined4 *)(iVar2 + 0x1c),in_stack_0000000c);
     if (iVar2 == 0) {
-      pcVar3 = (char *)FUN_00405400(smhnd);
+      pcVar3 = (char *)_System_LStrClr(smhnd);
     }
     else {
-      pcVar3 = (char *)FUN_00405454(smhnd,*(undefined4 *)(iVar2 + 4));
+      pcVar3 = (char *)_System_LStrAsg(smhnd,*(undefined4 *)(iVar2 + 4));
     }
   }
   return pcVar3;
@@ -375,7 +375,7 @@ char * __stdcall StateMachineGetArgKeyByInd(int smhnd,int argind)
 
 
 // --- StateMachineGetArgsCount  @006c4e44  body=42  c=0/3 ---
-//   callees: FUN_00706000, FUN_00866cf0, GetDMScriptRoot
+//   callees: FUN_00866cf0, GetDMScriptRoot, ValidateStateMachineHandle
 
 
 /* DWS-native: function StateMachineGetArgsCount(const smhnd: Integer): Integer */
@@ -387,7 +387,7 @@ int __stdcall StateMachineGetArgsCount(int smhnd)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706000(uVar1,smhnd);
+  iVar2 = ValidateStateMachineHandle(uVar1,smhnd);
   if ((iVar2 == 0) || (*(int *)(iVar2 + 0x1c) == 0)) {
     iVar2 = 0;
   }
@@ -399,7 +399,7 @@ int __stdcall StateMachineGetArgsCount(int smhnd)
 
 
 // --- StateMachineGetBoolValueByIndex  @006c3e74  body=36  c=0/3 ---
-//   callees: FUN_00706000, FUN_008643a8, GetDMScriptRoot
+//   callees: FUN_008643a8, GetDMScriptRoot, ValidateStateMachineHandle
 
 
 /* DWS-native: function StateMachineGetBoolValueByIndex(const handle: Integer; const index:
@@ -413,7 +413,7 @@ bool __stdcall StateMachineGetBoolValueByIndex(int handle,int index)
   int iVar3;
   
   uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706000(uVar2,handle);
+  iVar3 = ValidateStateMachineHandle(uVar2,handle);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
@@ -425,7 +425,7 @@ bool __stdcall StateMachineGetBoolValueByIndex(int handle,int index)
 
 
 // --- StateMachineGetBoolValueByName  @006c3d34  body=36  c=0/3 ---
-//   callees: FUN_00706000, FUN_0086414c, GetDMScriptRoot
+//   callees: FUN_0086414c, GetDMScriptRoot, ValidateStateMachineHandle
 
 
 /* DWS-native: function StateMachineGetBoolValueByName(const handle: Integer; const name: String):
@@ -439,7 +439,7 @@ bool __stdcall StateMachineGetBoolValueByName(int handle,char *name)
   int iVar3;
   
   uVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706000(uVar2,handle);
+  iVar3 = ValidateStateMachineHandle(uVar2,handle);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
@@ -451,7 +451,7 @@ bool __stdcall StateMachineGetBoolValueByName(int handle,char *name)
 
 
 // --- StateMachineGetFileScript  @006c3fa0  body=52  c=0/4 ---
-//   callees: FUN_00405400, FUN_00405454, FUN_00706000, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidateStateMachineHandle, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function StateMachineGetFileScript(const handle: Integer): String */
@@ -465,19 +465,19 @@ char * __stdcall StateMachineGetFileScript(int handle)
   undefined4 in_stack_00000008;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706000(uVar1,in_stack_00000008);
+  iVar2 = ValidateStateMachineHandle(uVar1,in_stack_00000008);
   if (iVar2 == 0) {
-    pcVar3 = (char *)FUN_00405400(handle);
+    pcVar3 = (char *)_System_LStrClr(handle);
   }
   else {
-    pcVar3 = (char *)FUN_00405454(handle,*(undefined4 *)(iVar2 + 0x20));
+    pcVar3 = (char *)_System_LStrAsg(handle,*(undefined4 *)(iVar2 + 0x20));
   }
   return pcVar3;
 }
 
 
 // --- StateMachineGetFloatValueByIndex  @006c3dd8  body=48  c=0/3 ---
-//   callees: FUN_00706000, FUN_00864238, GetDMScriptRoot
+//   callees: FUN_00864238, GetDMScriptRoot, ValidateStateMachineHandle
 
 
 /* DWS-native: function StateMachineGetFloatValueByIndex(const handle: Integer; const index:
@@ -491,7 +491,7 @@ float __stdcall StateMachineGetFloatValueByIndex(int handle,int index)
   float fVar3;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706000(uVar1,handle);
+  iVar2 = ValidateStateMachineHandle(uVar1,handle);
   if (iVar2 == 0) {
     fVar3 = 0.0;
   }
@@ -503,7 +503,7 @@ float __stdcall StateMachineGetFloatValueByIndex(int handle,int index)
 
 
 // --- StateMachineGetFloatValueByName  @006c3c98  body=48  c=0/3 ---
-//   callees: FUN_00706000, FUN_00863fdc, GetDMScriptRoot
+//   callees: FUN_00863fdc, GetDMScriptRoot, ValidateStateMachineHandle
 
 
 /* DWS-native: function StateMachineGetFloatValueByName(const handle: Integer; const name: String):
@@ -517,7 +517,7 @@ float __stdcall StateMachineGetFloatValueByName(int handle,char *name)
   float fVar3;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706000(uVar1,handle);
+  iVar2 = ValidateStateMachineHandle(uVar1,handle);
   if (iVar2 == 0) {
     fVar3 = 0.0;
   }
@@ -529,7 +529,7 @@ float __stdcall StateMachineGetFloatValueByName(int handle,char *name)
 
 
 // --- StateMachineGetGUISMHandle  @006c4b00  body=20  c=0/2 ---
-//   callees: FUN_00710248, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetGUIRoot
 
 
 /* DWS-native: function StateMachineGetGUISMHandle: Integer */
@@ -540,7 +540,7 @@ int __stdcall StateMachineGetGUISMHandle(void)
   int iVar1;
   
   iVar1 = GetDMScriptRoot();
-  iVar1 = FUN_00710248(*(undefined4 *)(iVar1 + 0x4c));
+  iVar1 = GetGUIRoot(*(undefined4 *)(iVar1 + 0x4c));
   return *(int *)(iVar1 + 0x2c0);
 }
 
@@ -596,7 +596,7 @@ int __stdcall StateMachineGetGrpSMHandleByRaceInd(int raceind)
 
 
 // --- StateMachineGetIndexByName  @006c3ee0  body=41  c=0/3 ---
-//   callees: FUN_00706000, FUN_00865338, GetDMScriptRoot
+//   callees: FUN_00865338, GetDMScriptRoot, ValidateStateMachineHandle
 
 
 /* DWS-native: function StateMachineGetIndexByName(const handle: Integer; const name: String):
@@ -610,7 +610,7 @@ int __stdcall StateMachineGetIndexByName(int handle,char *name)
   int unaff_EBX;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706000(uVar1,handle);
+  iVar2 = ValidateStateMachineHandle(uVar1,handle);
   if (iVar2 != 0) {
     unaff_EBX = FUN_00865338(*(undefined4 *)(iVar2 + 0x18),name);
   }
@@ -619,7 +619,7 @@ int __stdcall StateMachineGetIndexByName(int handle,char *name)
 
 
 // --- StateMachineGetIntValueByIndex  @006c3e2c  body=36  c=0/3 ---
-//   callees: FUN_00706000, FUN_008642f8, GetDMScriptRoot
+//   callees: FUN_008642f8, GetDMScriptRoot, ValidateStateMachineHandle
 
 
 /* DWS-native: function StateMachineGetIntValueByIndex(const handle: Integer; const index: Integer):
@@ -632,7 +632,7 @@ int __stdcall StateMachineGetIntValueByIndex(int handle,int index)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706000(uVar1,handle);
+  iVar2 = ValidateStateMachineHandle(uVar1,handle);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -644,7 +644,7 @@ int __stdcall StateMachineGetIntValueByIndex(int handle,int index)
 
 
 // --- StateMachineGetIntValueByName  @006c3cec  body=36  c=0/3 ---
-//   callees: FUN_00706000, FUN_0086409c, GetDMScriptRoot
+//   callees: FUN_0086409c, GetDMScriptRoot, ValidateStateMachineHandle
 
 
 /* DWS-native: function StateMachineGetIntValueByName(const handle: Integer; const name: String):
@@ -657,7 +657,7 @@ int __stdcall StateMachineGetIntValueByName(int handle,char *name)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706000(uVar1,handle);
+  iVar2 = ValidateStateMachineHandle(uVar1,handle);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -685,7 +685,7 @@ int __stdcall StateMachineGetMapSMHandle(void)
 
 
 // --- StateMachineGetNameByIndex  @006c3f0c  body=41  c=0/3 ---
-//   callees: FUN_00706000, FUN_00864484, GetDMScriptRoot
+//   callees: FUN_00864484, GetDMScriptRoot, ValidateStateMachineHandle
 
 
 /* DWS-native: function StateMachineGetNameByIndex(const handle: Integer; const index: Integer):
@@ -700,7 +700,7 @@ char * __stdcall StateMachineGetNameByIndex(int handle,int index)
   undefined4 in_stack_0000000c;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706000(uVar1,index);
+  iVar2 = ValidateStateMachineHandle(uVar1,index);
   pcVar3 = (char *)0x0;
   if (iVar2 != 0) {
     pcVar3 = (char *)FUN_00864484(iVar2,in_stack_0000000c,handle);
@@ -762,7 +762,7 @@ int __stdcall StateMachineGetObjSMHandleByRaceInd(int raceind,char *basename)
 
 
 // --- StateMachineGetOwnerHndByHandle  @006c4c64  body=31  c=0/2 ---
-//   callees: FUN_00706000, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidateStateMachineHandle
 
 
 /* DWS-native: function StateMachineGetOwnerHndByHandle(const smhnd: Integer): Integer */
@@ -774,7 +774,7 @@ int __stdcall StateMachineGetOwnerHndByHandle(int smhnd)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706000(uVar1,smhnd);
+  iVar2 = ValidateStateMachineHandle(uVar1,smhnd);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -836,7 +836,7 @@ int __stdcall StateMachineGetPlrSMHandleByRaceInd(int raceind)
 
 
 // --- StateMachineGetStateHndByInd  @006c4ce4  body=42  c=0/3 ---
-//   callees: FUN_00706000, FUN_00863aa0, GetDMScriptRoot
+//   callees: FUN_00863aa0, GetDMScriptRoot, ValidateStateMachineHandle
 
 
 /* DWS-native: function StateMachineGetStateHndByInd(const smhnd, stateind: Integer): Integer */
@@ -848,7 +848,7 @@ int __stdcall StateMachineGetStateHndByInd(int smhnd,int stateind)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706000(uVar1,smhnd);
+  iVar2 = ValidateStateMachineHandle(uVar1,smhnd);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -860,7 +860,7 @@ int __stdcall StateMachineGetStateHndByInd(int smhnd,int stateind)
 
 
 // --- StateMachineGetStateHndByName  @006c4d10  body=42  c=0/3 ---
-//   callees: FUN_00706000, FUN_00863d4c, GetDMScriptRoot
+//   callees: FUN_00863d4c, GetDMScriptRoot, ValidateStateMachineHandle
 
 
 /* DWS-native: function StateMachineGetStateHndByName(const smhnd: Integer; const statename:
@@ -873,7 +873,7 @@ int __stdcall StateMachineGetStateHndByName(int smhnd,char *statename)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706000(uVar1,smhnd);
+  iVar2 = ValidateStateMachineHandle(uVar1,smhnd);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -885,7 +885,7 @@ int __stdcall StateMachineGetStateHndByName(int smhnd,char *statename)
 
 
 // --- StateMachineGetStateIndByName  @006c4cbc  body=37  c=0/3 ---
-//   callees: FUN_00706000, FUN_00863c3c, GetDMScriptRoot
+//   callees: FUN_00863c3c, GetDMScriptRoot, ValidateStateMachineHandle
 
 
 /* DWS-native: function StateMachineGetStateIndByName(const smhnd: Integer; const statename:
@@ -898,7 +898,7 @@ int __stdcall StateMachineGetStateIndByName(int smhnd,char *statename)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706000(uVar1,smhnd);
+  iVar2 = ValidateStateMachineHandle(uVar1,smhnd);
   if (iVar2 == 0) {
     iVar2 = -1;
   }
@@ -910,7 +910,7 @@ int __stdcall StateMachineGetStateIndByName(int smhnd,char *statename)
 
 
 // --- StateMachineGetStateNameByInd  @006c4c84  body=54  c=0/4 ---
-//   callees: FUN_00405400, FUN_00706000, FUN_00863e74, GetDMScriptRoot
+//   callees: FUN_00863e74, GetDMScriptRoot, ValidateStateMachineHandle, _System_LStrClr
 
 
 /* DWS-native: function StateMachineGetStateNameByInd(const smhnd, stateind: Integer): String */
@@ -924,9 +924,9 @@ char * __stdcall StateMachineGetStateNameByInd(int smhnd,int stateind)
   undefined4 in_stack_0000000c;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706000(uVar1,stateind);
+  iVar2 = ValidateStateMachineHandle(uVar1,stateind);
   if (iVar2 == 0) {
-    pcVar3 = (char *)FUN_00405400(smhnd);
+    pcVar3 = (char *)_System_LStrClr(smhnd);
   }
   else {
     pcVar3 = (char *)FUN_00863e74(iVar2,in_stack_0000000c,smhnd);
@@ -936,7 +936,7 @@ char * __stdcall StateMachineGetStateNameByInd(int smhnd,int stateind)
 
 
 // --- StateMachineGetValueByIndex  @006c3d7c  body=54  c=0/4 ---
-//   callees: FUN_00405400, FUN_00706000, FUN_00864210, GetDMScriptRoot
+//   callees: FUN_00864210, GetDMScriptRoot, ValidateStateMachineHandle, _System_LStrClr
 
 
 /* DWS-native: function StateMachineGetValueByIndex(const handle: Integer; const index: Integer):
@@ -951,9 +951,9 @@ char * __stdcall StateMachineGetValueByIndex(int handle,int index)
   undefined4 in_stack_0000000c;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706000(uVar1,index);
+  iVar2 = ValidateStateMachineHandle(uVar1,index);
   if (iVar2 == 0) {
-    pcVar3 = (char *)FUN_00405400(handle);
+    pcVar3 = (char *)_System_LStrClr(handle);
   }
   else {
     pcVar3 = (char *)FUN_00864210(iVar2,in_stack_0000000c,handle);
@@ -963,7 +963,7 @@ char * __stdcall StateMachineGetValueByIndex(int handle,int index)
 
 
 // --- StateMachineGetValueByName  @006c3c3c  body=54  c=0/4 ---
-//   callees: FUN_00405400, FUN_00706000, FUN_00863fb4, GetDMScriptRoot
+//   callees: FUN_00863fb4, GetDMScriptRoot, ValidateStateMachineHandle, _System_LStrClr
 
 
 /* DWS-native: function StateMachineGetValueByName(const handle: Integer; const name: String):
@@ -978,9 +978,9 @@ char * __stdcall StateMachineGetValueByName(int handle,char *name)
   undefined4 in_stack_0000000c;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706000(uVar1,name);
+  iVar2 = ValidateStateMachineHandle(uVar1,name);
   if (iVar2 == 0) {
-    pcVar3 = (char *)FUN_00405400(handle);
+    pcVar3 = (char *)_System_LStrClr(handle);
   }
   else {
     pcVar3 = (char *)FUN_00863fb4(iVar2,in_stack_0000000c,handle);
@@ -990,7 +990,7 @@ char * __stdcall StateMachineGetValueByName(int handle,char *name)
 
 
 // --- StateMachineGetVarsCount  @006c3f7c  body=33  c=0/3 ---
-//   callees: FUN_00706000, FUN_008644ac, GetDMScriptRoot
+//   callees: FUN_008644ac, GetDMScriptRoot, ValidateStateMachineHandle
 
 
 /* DWS-native: function StateMachineGetVarsCount(const handle: Integer): Integer */
@@ -1002,7 +1002,7 @@ int __stdcall StateMachineGetVarsCount(int handle)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706000(uVar1,handle);
+  iVar2 = ValidateStateMachineHandle(uVar1,handle);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -1076,7 +1076,7 @@ StateMachineGlobalVariablesLoadFromParser(int handle,char *justkey,bool excludep
 
 
 // --- StateMachineGlobalVariablesLoadFromStack  @006c434c  body=48  c=0/3 ---
-//   callees: FUN_00706000, FUN_0070a7f0, GetDMScriptRoot
+//   callees: FUN_0070a7f0, GetDMScriptRoot, ValidateStateMachineHandle
 
 
 /* DWS-native: procedure StateMachineGlobalVariablesLoadFromStack(const statemachinehandle: Integer;
@@ -1090,7 +1090,7 @@ StateMachineGlobalVariablesLoadFromStack(int statemachinehandle,char *keyclass,c
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706000(uVar1,statemachinehandle);
+  iVar2 = ValidateStateMachineHandle(uVar1,statemachinehandle);
   if (iVar2 != 0) {
     uVar1 = GetDMScriptRoot();
     FUN_0070a7f0(uVar1,*(undefined4 *)(iVar2 + 0x18),keyclass,keyvar);
@@ -1130,7 +1130,7 @@ StateMachineGlobalVariablesSaveToParser(int handle,char *justkey,bool excludepri
 
 
 // --- StateMachineGlobalVariablesSaveToStack  @006c437c  body=48  c=0/3 ---
-//   callees: FUN_00706000, FUN_0070a970, GetDMScriptRoot
+//   callees: FUN_0070a970, GetDMScriptRoot, ValidateStateMachineHandle
 
 
 /* DWS-native: procedure StateMachineGlobalVariablesSaveToStack(const statemachinehandle: Integer;
@@ -1144,7 +1144,7 @@ StateMachineGlobalVariablesSaveToStack(int statemachinehandle,char *keyclass,cha
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706000(uVar1,statemachinehandle);
+  iVar2 = ValidateStateMachineHandle(uVar1,statemachinehandle);
   if (iVar2 != 0) {
     uVar1 = GetDMScriptRoot();
     FUN_0070a970(uVar1,*(undefined4 *)(iVar2 + 0x18),keyclass,keyvar);
@@ -1626,7 +1626,7 @@ void __stdcall StateMachineRegisterUnitsToLog(bool funcs,bool consts,bool vars,b
 
 
 // --- StateMachineReloadGUI  @006c48fc  body=255  c=0/9 ---
-//   callees: FUN_00404574, FUN_00405424, FUN_00710248, FUN_0076b7cc, FUN_00862740, FUN_00862854, FUN_00863aa0, FUN_00863b54, ... +1 more
+//   callees: FUN_00404574, FUN_00405424, FUN_0076b7cc, FUN_00862740, FUN_00862854, FUN_00863aa0, FUN_00863b54, GetDMScriptRoot, ... +1 more
 
 
 /* DWS-native: procedure StateMachineReloadGUI */
@@ -1656,12 +1656,12 @@ void __stdcall StateMachineReloadGUI(void)
   *in_FS_OFFSET = &uStack_24;
   uVar2 = FUN_00862740(&DAT_008624a8,1);
   iVar3 = GetDMScriptRoot();
-  uVar4 = FUN_00710248(*(undefined4 *)(iVar3 + 0x4c));
+  uVar4 = GetGUIRoot(*(undefined4 *)(iVar3 + 0x4c));
   FUN_0076b7cc(uVar4,&local_8);
   FUN_00862854(uVar2,local_8);
   iVar3 = FUN_00863b54(uVar2);
   iVar5 = GetDMScriptRoot();
-  iVar5 = FUN_00710248(*(undefined4 *)(iVar5 + 0x4c));
+  iVar5 = GetGUIRoot(*(undefined4 *)(iVar5 + 0x4c));
   iVar5 = FUN_00863b54(*(undefined4 *)(iVar5 + 0x2c0));
   if (iVar3 == iVar5) {
     iVar3 = FUN_00863b54(uVar2);
@@ -1670,7 +1670,7 @@ void __stdcall StateMachineReloadGUI(void)
       do {
         uVar4 = FUN_00863aa0(uVar2,iVar5);
         iVar6 = GetDMScriptRoot();
-        iVar6 = FUN_00710248(*(undefined4 *)(iVar6 + 0x4c));
+        iVar6 = GetGUIRoot(*(undefined4 *)(iVar6 + 0x4c));
         piVar7 = (int *)FUN_00863aa0(*(undefined4 *)(iVar6 + 0x2c0),iVar5);
         (**(code **)(*piVar7 + 4))(piVar7,uVar4);
         iVar5 = iVar5 + 1;
@@ -1680,11 +1680,11 @@ void __stdcall StateMachineReloadGUI(void)
   }
   else {
     iVar3 = GetDMScriptRoot();
-    uVar4 = FUN_00710248(*(undefined4 *)(iVar3 + 0x4c));
+    uVar4 = GetGUIRoot(*(undefined4 *)(iVar3 + 0x4c));
     FUN_0076b7cc(uVar4,&local_c);
     uVar4 = local_c;
     iVar3 = GetDMScriptRoot();
-    iVar3 = FUN_00710248(*(undefined4 *)(iVar3 + 0x4c));
+    iVar3 = GetGUIRoot(*(undefined4 *)(iVar3 + 0x4c));
     FUN_00862854(*(undefined4 *)(iVar3 + 0x2c0),uVar4);
   }
   FUN_00404574(uVar2);
@@ -1791,7 +1791,7 @@ void __stdcall StateMachineReloadScript(char *filescript)
 
 
 // --- StateMachineSetArgDataByInd  @006c4fbc  body=77  c=0/5 ---
-//   callees: FUN_00403104, FUN_00706000, FUN_00866bb4, FUN_00866d3c, GetDMScriptRoot
+//   callees: FUN_00403104, FUN_00866bb4, FUN_00866d3c, GetDMScriptRoot, ValidateStateMachineHandle
 
 
 /* DWS-native: procedure StateMachineSetArgDataByInd(const smhnd, argind: Integer; data: Pointer) */
@@ -1804,7 +1804,7 @@ void __stdcall StateMachineSetArgDataByInd(int smhnd,int argind,undefined *data)
   int iVar3;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706000(uVar1,smhnd);
+  iVar2 = ValidateStateMachineHandle(uVar1,smhnd);
   if ((iVar2 != 0) && (*(int *)(iVar2 + 0x1c) != 0)) {
     iVar3 = FUN_00866d3c(*(undefined4 *)(iVar2 + 0x1c),argind);
     if (iVar3 != 0) {
@@ -1817,7 +1817,7 @@ void __stdcall StateMachineSetArgDataByInd(int smhnd,int argind,undefined *data)
 
 
 // --- StateMachineSetBoolValueByIndex  @006c3e98  body=35  c=0/3 ---
-//   callees: FUN_00706000, FUN_0086444c, GetDMScriptRoot
+//   callees: FUN_0086444c, GetDMScriptRoot, ValidateStateMachineHandle
 
 
 /* DWS-native: procedure StateMachineSetBoolValueByIndex(const handle: Integer; const index:
@@ -1830,7 +1830,7 @@ void __stdcall StateMachineSetBoolValueByIndex(int handle,int index,bool value)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706000(uVar1,handle);
+  iVar2 = ValidateStateMachineHandle(uVar1,handle);
   if (iVar2 != 0) {
     FUN_0086444c(iVar2,index,value);
   }
@@ -1839,7 +1839,7 @@ void __stdcall StateMachineSetBoolValueByIndex(int handle,int index,bool value)
 
 
 // --- StateMachineSetBoolValueByName  @006c3d58  body=35  c=0/3 ---
-//   callees: FUN_00706000, FUN_008641d8, GetDMScriptRoot
+//   callees: FUN_008641d8, GetDMScriptRoot, ValidateStateMachineHandle
 
 
 /* DWS-native: procedure StateMachineSetBoolValueByName(const handle: Integer; const name: String;
@@ -1852,7 +1852,7 @@ void __stdcall StateMachineSetBoolValueByName(int handle,char *name,bool value)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706000(uVar1,handle);
+  iVar2 = ValidateStateMachineHandle(uVar1,handle);
   if (iVar2 != 0) {
     FUN_008641d8(iVar2,name,value);
   }
@@ -1861,7 +1861,7 @@ void __stdcall StateMachineSetBoolValueByName(int handle,char *name,bool value)
 
 
 // --- StateMachineSetFloatValueByIndex  @006c3e08  body=35  c=0/3 ---
-//   callees: FUN_00706000, FUN_0086429c, GetDMScriptRoot
+//   callees: FUN_0086429c, GetDMScriptRoot, ValidateStateMachineHandle
 
 
 /* DWS-native: procedure StateMachineSetFloatValueByIndex(const handle: Integer; const index:
@@ -1875,7 +1875,7 @@ void __stdcall StateMachineSetFloatValueByIndex(int handle,int index,float value
   undefined4 extraout_ECX;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706000(uVar1,handle);
+  iVar2 = ValidateStateMachineHandle(uVar1,handle);
   if (iVar2 != 0) {
     FUN_0086429c(iVar2,index,extraout_ECX,value);
   }
@@ -1884,7 +1884,7 @@ void __stdcall StateMachineSetFloatValueByIndex(int handle,int index,float value
 
 
 // --- StateMachineSetFloatValueByName  @006c3cc8  body=35  c=0/3 ---
-//   callees: FUN_00706000, FUN_00864040, GetDMScriptRoot
+//   callees: FUN_00864040, GetDMScriptRoot, ValidateStateMachineHandle
 
 
 /* DWS-native: procedure StateMachineSetFloatValueByName(const handle: Integer; const name: String;
@@ -1898,7 +1898,7 @@ void __stdcall StateMachineSetFloatValueByName(int handle,char *name,float value
   undefined4 extraout_ECX;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706000(uVar1,handle);
+  iVar2 = ValidateStateMachineHandle(uVar1,handle);
   if (iVar2 != 0) {
     FUN_00864040(iVar2,name,extraout_ECX,value);
   }
@@ -1907,7 +1907,7 @@ void __stdcall StateMachineSetFloatValueByName(int handle,char *name,float value
 
 
 // --- StateMachineSetIntValueByIndex  @006c3e50  body=35  c=0/3 ---
-//   callees: FUN_00706000, FUN_00864350, GetDMScriptRoot
+//   callees: FUN_00864350, GetDMScriptRoot, ValidateStateMachineHandle
 
 
 /* DWS-native: procedure StateMachineSetIntValueByIndex(const handle: Integer; const index: Integer;
@@ -1920,7 +1920,7 @@ void __stdcall StateMachineSetIntValueByIndex(int handle,int index,int value)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706000(uVar1,handle);
+  iVar2 = ValidateStateMachineHandle(uVar1,handle);
   if (iVar2 != 0) {
     FUN_00864350(iVar2,index,value);
   }
@@ -1929,7 +1929,7 @@ void __stdcall StateMachineSetIntValueByIndex(int handle,int index,int value)
 
 
 // --- StateMachineSetIntValueByName  @006c3d10  body=35  c=0/3 ---
-//   callees: FUN_00706000, FUN_008640f4, GetDMScriptRoot
+//   callees: FUN_008640f4, GetDMScriptRoot, ValidateStateMachineHandle
 
 
 /* DWS-native: procedure StateMachineSetIntValueByName(const handle: Integer; const name: String;
@@ -1942,7 +1942,7 @@ void __stdcall StateMachineSetIntValueByName(int handle,char *name,int value)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706000(uVar1,handle);
+  iVar2 = ValidateStateMachineHandle(uVar1,handle);
   if (iVar2 != 0) {
     FUN_008640f4(iVar2,name,value);
   }
@@ -1951,7 +1951,7 @@ void __stdcall StateMachineSetIntValueByName(int handle,char *name,int value)
 
 
 // --- StateMachineSetNameByIndex  @006c3f38  body=35  c=0/3 ---
-//   callees: FUN_00706000, FUN_008644a0, GetDMScriptRoot
+//   callees: FUN_008644a0, GetDMScriptRoot, ValidateStateMachineHandle
 
 
 /* DWS-native: procedure StateMachineSetNameByIndex(const handle: Integer; const index: Integer;
@@ -1964,7 +1964,7 @@ void __stdcall StateMachineSetNameByIndex(int handle,int index,char *name)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706000(uVar1,handle);
+  iVar2 = ValidateStateMachineHandle(uVar1,handle);
   if (iVar2 != 0) {
     FUN_008644a0(iVar2,index,name);
   }
@@ -1973,7 +1973,7 @@ void __stdcall StateMachineSetNameByIndex(int handle,int index,char *name)
 
 
 // --- StateMachineSetValueByIndex  @006c3db4  body=35  c=0/3 ---
-//   callees: FUN_00706000, FUN_0086422c, GetDMScriptRoot
+//   callees: FUN_0086422c, GetDMScriptRoot, ValidateStateMachineHandle
 
 
 /* DWS-native: procedure StateMachineSetValueByIndex(const handle: Integer; const index: Integer;
@@ -1986,7 +1986,7 @@ void __stdcall StateMachineSetValueByIndex(int handle,int index,char *value)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706000(uVar1,handle);
+  iVar2 = ValidateStateMachineHandle(uVar1,handle);
   if (iVar2 != 0) {
     FUN_0086422c(iVar2,index,value);
   }
@@ -1995,7 +1995,7 @@ void __stdcall StateMachineSetValueByIndex(int handle,int index,char *value)
 
 
 // --- StateMachineSetValueByName  @006c3c74  body=35  c=0/3 ---
-//   callees: FUN_00706000, FUN_00863fd0, GetDMScriptRoot
+//   callees: FUN_00863fd0, GetDMScriptRoot, ValidateStateMachineHandle
 
 
 /* DWS-native: procedure StateMachineSetValueByName(const handle: Integer; const name: String; const
@@ -2008,7 +2008,7 @@ void __stdcall StateMachineSetValueByName(int handle,char *name,char *value)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706000(uVar1,handle);
+  iVar2 = ValidateStateMachineHandle(uVar1,handle);
   if (iVar2 != 0) {
     FUN_00863fd0(iVar2,name,value);
   }
@@ -2017,7 +2017,7 @@ void __stdcall StateMachineSetValueByName(int handle,char *name,char *value)
 
 
 // --- StateMachineSetVarsCount  @006c3f5c  body=32  c=0/3 ---
-//   callees: FUN_00706000, FUN_008644b8, GetDMScriptRoot
+//   callees: FUN_008644b8, GetDMScriptRoot, ValidateStateMachineHandle
 
 
 /* DWS-native: procedure StateMachineSetVarsCount(const handle: Integer; const count: Integer) */
@@ -2029,7 +2029,7 @@ void __stdcall StateMachineSetVarsCount(int handle,int count)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706000(uVar1,handle);
+  iVar2 = ValidateStateMachineHandle(uVar1,handle);
   if (iVar2 != 0) {
     FUN_008644b8(iVar2,count);
   }
@@ -2038,7 +2038,7 @@ void __stdcall StateMachineSetVarsCount(int handle,int count)
 
 
 // --- StateMachineStateAdd  @006c3a50  body=48  c=0/3 ---
-//   callees: FUN_00405454, FUN_00863b5c, FUN_00864914
+//   callees: FUN_00863b5c, FUN_00864914, _System_LStrAsg
 
 
 /* DWS-native: procedure StateMachineStateAdd(const handle: Integer; const state: String) */
@@ -2049,14 +2049,14 @@ void __stdcall StateMachineStateAdd(int handle,char *state)
   int iVar1;
   
   iVar1 = FUN_00864914(&PTR_FUN_00862630,1);
-  FUN_00405454(iVar1 + 8,state);
+  _System_LStrAsg(iVar1 + 8,state);
   FUN_00863b5c(handle,iVar1);
   return;
 }
 
 
 // --- StateMachineStateAddCodeLine  @006c3a80  body=78  c=0/4 ---
-//   callees: FUN_00405454, FUN_00863b5c, FUN_00863d4c, FUN_00864914
+//   callees: FUN_00863b5c, FUN_00863d4c, FUN_00864914, _System_LStrAsg
 
 
 /* DWS-native: procedure StateMachineStateAddCodeLine(const handle: Integer; const state, codeline:
@@ -2070,7 +2070,7 @@ void __stdcall StateMachineStateAddCodeLine(int handle,char *state,char *codelin
   iVar1 = FUN_00863d4c(handle,state);
   if (iVar1 == 0) {
     iVar1 = FUN_00864914(&PTR_FUN_00862630,1);
-    FUN_00405454(iVar1 + 8,state);
+    _System_LStrAsg(iVar1 + 8,state);
     FUN_00863b5c(handle,iVar1);
   }
   (**(code **)(**(int **)(iVar1 + 0x20) + 0x38))(*(int **)(iVar1 + 0x20),codeline);
@@ -2079,7 +2079,7 @@ void __stdcall StateMachineStateAddCodeLine(int handle,char *state,char *codelin
 
 
 // --- StateMachineSwitchTo  @006c3be8  body=32  c=0/3 ---
-//   callees: FUN_00706000, FUN_00863a38, GetDMScriptRoot
+//   callees: FUN_00863a38, GetDMScriptRoot, ValidateStateMachineHandle
 
 
 /* DWS-native: procedure StateMachineSwitchTo(const handle: Integer; const state: String) */
@@ -2091,7 +2091,7 @@ void __stdcall StateMachineSwitchTo(int handle,char *state)
   int iVar2;
   
   uVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706000(uVar1,handle);
+  iVar2 = ValidateStateMachineHandle(uVar1,handle);
   if (iVar2 != 0) {
     FUN_00863a38(iVar2,state);
   }
