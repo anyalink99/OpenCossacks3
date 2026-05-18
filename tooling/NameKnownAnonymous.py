@@ -451,6 +451,31 @@ NAMES = [
      "GetGameObjectCollisionRadiusByHandle and "
      "GetGameObjectMyCollisionRadius."),
 
+    # === Phase 11: Cadencer + per-unit progress (closes "quantum tunneling" question) ===
+    ("0x0050b090", "_TCadencer_Progress",
+     "TCadencer.Progress: the per-frame tick advancer. Reads OS timer, "
+     "computes elapsed = now - last; clamps to max_step (+0x60) to "
+     "prevent spiral-of-death; if fixed-substep mode (+0x70 > 0), "
+     "subdivides elapsed into N steps of fixed dt and re-enters listener "
+     "loop N times. Listeners at +0x30 (TList); each vtable[+0x30](self, "
+     "dt_struct) called per substep. Note: per-unit Progress is NOT in "
+     "the cadencer listener list — scripts call "
+     "GameObjectDoProgressByHandle explicitly with cadencer's current dt."),
+    ("0x0050b6a8", "_TCadencer_QueryFreshTime",
+     "Refresh current timestamp from FUN_0050b644 (probably "
+     "QueryPerformanceCounter wrapper); store at +0x50 = (now - "
+     "start_time) * time_multiplier (+0x38)."),
+    ("0x0050b6d4", "_TCadencer_GetCurrentDelta",
+     "Copy 4 ints from cadencer.+0xc0..+0xcc into out_struct. Layout: "
+     "out[0/1] = current dt (double), out[2/3] = accumulated_time "
+     "(double). Used by GameObjectDoProgressByHandle and similar to "
+     "pass cadencer's dt to per-unit Progress without re-querying."),
+    ("0x007c4ea4", "_TGameObject_DoFastFrmAnimProgressChildren",
+     "Progress animation on go.+0xa4 (primary anim ctx) + all children "
+     "(via FUN_004c9d70/FUN_004c9d90). Called from "
+     "GameObjectDoFastFrmAnimProgressChildrenByHandle. Delegates to "
+     "FUN_00568ff8 — the actual anim-step function."),
+
     # === Delphi RTL System.Random (the classical 32-bit LCG) ===
     # IMPORTANT: this mutates DAT_008f2008 (System.RandSeed),
     # NOT DAT_009048d4 (which is the SetRandomKey/RandomExt 64-bit seed).
