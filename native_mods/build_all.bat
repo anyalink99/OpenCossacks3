@@ -1,0 +1,45 @@
+@echo off
+REM build_all.bat - one-stop: rebuild loader.exe + all plugins, stage to dist/.
+REM After running, dist/ contains the user-facing release artifact tree.
+
+setlocal enabledelayedexpansion
+set ROOT=%~dp0
+cd /d "%ROOT%"
+
+echo === Building loader ===
+call "%ROOT%loader\build.bat"
+if errorlevel 1 ( echo FAILED: loader & exit /b 1 )
+
+echo.
+echo === Building plugins ===
+for /d %%P in ("%ROOT%plugins\*") do (
+    if exist "%%P\build.bat" (
+        echo --- %%P
+        call "%%P\build.bat"
+        if errorlevel 1 ( echo FAILED: %%P & exit /b 1 )
+    )
+)
+cd /d "%ROOT%"
+
+echo.
+echo === Staging to dist/ ===
+if exist dist rmdir /s /q dist
+mkdir dist
+mkdir dist\plugins
+copy /y loader\c3patch.exe dist\c3patch.exe >nul
+copy /y c3patch.ini.example dist\c3patch.ini >nul
+copy /y dist-readme.md dist\README.md >nul 2>nul
+
+for /d %%P in (plugins\*) do (
+    for %%D in (%%P\*.dll) do (
+        copy /y "%%D" dist\plugins\ >nul
+        echo   staged %%~nxD
+    )
+)
+
+echo.
+echo === Done. Distributable in dist/ ===
+dir /b dist\
+echo.
+dir /b dist\plugins\
+endlocal

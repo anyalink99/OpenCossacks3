@@ -1,4 +1,4 @@
-# Build artefacts — пересобираются через build.bat
+# Build artefacts — пересобираются через build.bat / build_all.bat
 *.dll
 *.exe
 *.obj
@@ -6,6 +6,9 @@
 *.lib
 *.pdb
 *.ilk
+
+# Полностью генерируется build_all.bat — не коммитим
+dist/
 
 # Python cache
 __pycache__/
