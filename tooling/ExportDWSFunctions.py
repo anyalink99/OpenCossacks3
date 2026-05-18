@@ -1,5 +1,9 @@
 # -*- coding: utf-8 -*-
-# Export named DWS functions to JSON for inspection from outside Ghidra.
+# Export named functions to JSON for inspection from outside Ghidra.
+# Includes the plate comment, body size, AND both call directions
+# (n_callers + n_callees) so downstream tools (BuildFunctionIndex.py,
+# CategoriseNamedFunctions.py) don't need to re-query Ghidra.
+#
 # @category Cossacks
 # @runtime Jython
 
@@ -28,9 +32,10 @@ for f in fm.getFunctions(True):
     cu = listing.getCodeUnitAt(entry)
     if cu is not None:
         plate = cu.getComment(CU.PLATE_COMMENT)
-    # count incoming references (callers)
     callers = f.getCallingFunctions(monitor)
+    callees = f.getCalledFunctions(monitor)
     n_callers = len(callers) if callers is not None else 0
+    n_callees = len(callees) if callees is not None else 0
 
     records.append({
         "name": name,
@@ -38,6 +43,7 @@ for f in fm.getFunctions(True):
         "body_size": body_size,
         "plate": plate,
         "n_callers": n_callers,
+        "n_callees": n_callees,
     })
 
 # Sort by name

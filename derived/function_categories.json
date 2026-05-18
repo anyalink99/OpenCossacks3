@@ -1,6 +1,312 @@
 {
   "functions": [
     {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 14, 
+      "top": "_imports", 
+      "name": "_Behaviour_GetBaseObject", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "004cc5c8"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 21, 
+      "top": "_imports", 
+      "name": "_Behaviour_GetIndex", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "004c45e8"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 102, 
+      "top": "_imports", 
+      "name": "_GetLocaleInfoLanguageA", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "00407b38"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 7, 
+      "top": "_imports", 
+      "name": "_Group_GetCount", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "007b1f4c"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 124, 
+      "top": "_imports", 
+      "name": "_Group_GetRadius", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "007bfc9c"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 60, 
+      "top": "_imports", 
+      "name": "_GroupStruct_GetHandle", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "007b03c0"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 87, 
+      "top": "_imports", 
+      "name": "_LoadStringResourceA", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "00407ae0"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 29, 
+      "top": "_imports", 
+      "name": "_LocaleString_LookupByIndex", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "00846dc4"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 15, 
+      "top": "_imports", 
+      "name": "_PathThread_Clean", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "007d75b8"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 18, 
+      "top": "_imports", 
+      "name": "_PathThread_GetCount", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "007d761c"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 14, 
+      "top": "_imports", 
+      "name": "_PathThread_IsSuspended", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "007d75a8"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 21, 
+      "top": "_imports", 
+      "name": "_PathThread_Resume", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "007d750c"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 21, 
+      "top": "_imports", 
+      "name": "_PathThread_Suspend", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "007d74f4"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 15, 
+      "top": "_imports", 
+      "name": "_PathThread_Terminate", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "007d7598"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 9, 
+      "top": "_imports", 
+      "name": "_PlayerCollection_IndexOfGameObject", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "0078edf8"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 7, 
+      "top": "_imports", 
+      "name": "_PlayersCollection_Count", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "0078fff4"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 122, 
+      "top": "_imports", 
+      "name": "_PlayersCollection_FindByName", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "0078f90c"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 531, 
+      "top": "_imports", 
+      "name": "_RecordManager_BeginTagWrite", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "00733590"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 58, 
+      "top": "_imports", 
+      "name": "_ResolveBehaviourHandle", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "006d87ec"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 39, 
+      "top": "_imports", 
+      "name": "_StateMachine_GetStateByIndex", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "00863aa0"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 203, 
+      "top": "_imports", 
+      "name": "_StateMachine_GetStateByName", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "00863c3c"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 7, 
+      "top": "_imports", 
+      "name": "_StateMachine_GetStateCount", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "00863b54"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 72, 
+      "top": "_imports", 
+      "name": "_StateMachine_GetVariableInt", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "0086409c"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 11, 
+      "top": "_imports", 
+      "name": "_Stream_BeginBitfieldWrite", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "005b4568"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 31, 
+      "top": "_imports", 
+      "name": "_Stream_EndBitfieldWrite", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "005b4574"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 26, 
+      "top": "_imports", 
+      "name": "_Stream_ReadPackedFloat", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "005b40f4"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 64, 
+      "top": "_imports", 
+      "name": "_Stream_WriteBit", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "005b4874"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 18, 
+      "top": "_imports", 
+      "name": "_Stream_WriteByteDirect", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "005b4838"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 106, 
+      "top": "_imports", 
+      "name": "_Stream_WriteBytes", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "005b4620"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 18, 
+      "top": "_imports", 
+      "name": "_Stream_WriteByteVal", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "005b4760"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 20, 
+      "top": "_imports", 
+      "name": "_Stream_WriteFloat", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "005b468c"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 18, 
+      "top": "_imports", 
+      "name": "_Stream_WriteInt24", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "005b4788"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 116, 
+      "top": "_imports", 
+      "name": "_Stream_WritePackedFloat", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "005b46e0"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 18, 
+      "top": "_imports", 
+      "name": "_Stream_WriteUint32", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "005b4774"
+    }, 
+    {
       "sub": "system", 
       "sub2": "", 
       "body_size": 122, 
@@ -8,6 +314,87 @@
       "name": "_System_Add64", 
       "rel_dir": "_rtl/system", 
       "addr": "004067b8"
+    }, 
+    {
+      "sub": "system", 
+      "sub2": "", 
+      "body_size": 66, 
+      "top": "_rtl", 
+      "name": "_System_BeginThread", 
+      "rel_dir": "_rtl/system", 
+      "addr": "004053b4"
+    }, 
+    {
+      "sub": "system", 
+      "sub2": "", 
+      "body_size": 14, 
+      "top": "_rtl", 
+      "name": "_System_FinalizeRecord", 
+      "rel_dir": "_rtl/system", 
+      "addr": "00404944"
+    }, 
+    {
+      "sub": "system", 
+      "sub2": "", 
+      "body_size": 32, 
+      "top": "_rtl", 
+      "name": "_System_FinallyHandler", 
+      "rel_dir": "_rtl/system", 
+      "addr": "00404544"
+    }, 
+    {
+      "sub": "system", 
+      "sub2": "", 
+      "body_size": 33, 
+      "top": "_rtl", 
+      "name": "_System_IsClass", 
+      "rel_dir": "_rtl/system", 
+      "addr": "0040470c"
+    }, 
+    {
+      "sub": "system", 
+      "sub2": "", 
+      "body_size": 15, 
+      "top": "_rtl", 
+      "name": "_System_LStrAddRef", 
+      "rel_dir": "_rtl/system", 
+      "addr": "004058b0"
+    }, 
+    {
+      "sub": "system", 
+      "sub2": "", 
+      "body_size": 47, 
+      "top": "_rtl", 
+      "name": "_System_LStrArrayClr", 
+      "rel_dir": "_rtl/system", 
+      "addr": "00405424"
+    }, 
+    {
+      "sub": "system", 
+      "sub2": "", 
+      "body_size": 67, 
+      "top": "_rtl", 
+      "name": "_System_LStrAsg", 
+      "rel_dir": "_rtl/system", 
+      "addr": "00405454"
+    }, 
+    {
+      "sub": "system", 
+      "sub2": "", 
+      "body_size": 35, 
+      "top": "_rtl", 
+      "name": "_System_LStrClr", 
+      "rel_dir": "_rtl/system", 
+      "addr": "00405400"
+    }, 
+    {
+      "sub": "system", 
+      "sub2": "", 
+      "body_size": 35, 
+      "top": "_rtl", 
+      "name": "_System_LStrEqu", 
+      "rel_dir": "_rtl/system", 
+      "addr": "0040be30"
     }, 
     {
       "sub": "system", 
@@ -39,11 +426,398 @@
     {
       "sub": "system", 
       "sub2": "", 
+      "body_size": 54, 
+      "top": "_rtl", 
+      "name": "_System_ThreadWrapper", 
+      "rel_dir": "_rtl/system", 
+      "addr": "0040537c"
+    }, 
+    {
+      "sub": "system", 
+      "sub2": "", 
       "body_size": 17, 
       "top": "_rtl", 
       "name": "_System_UnpackInt64", 
       "rel_dir": "_rtl/system", 
       "addr": "008484d0"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 36, 
+      "top": "_imports", 
+      "name": "_TCadencer_GetCurrentDelta", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "0050b6d4"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 1435, 
+      "top": "_imports", 
+      "name": "_TCadencer_Progress", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "0050b090"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 43, 
+      "top": "_imports", 
+      "name": "_TCadencer_QueryFreshTime", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "0050b6a8"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 65, 
+      "top": "_imports", 
+      "name": "_TConnectionWorkerThread_Create", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "005acc04"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 62, 
+      "top": "_imports", 
+      "name": "_TDWSScriptEvalThread_Create", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "007058d0"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 71, 
+      "top": "_imports", 
+      "name": "_TGameObject_DoFastFrmAnimProgressChildren", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "007c4ea4"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 59, 
+      "top": "_imports", 
+      "name": "_TGameObject_GetBaseName", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "007c7db8"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 41, 
+      "top": "_imports", 
+      "name": "_TGameObject_GetCollisionRadius", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "007cdacc"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 59, 
+      "top": "_imports", 
+      "name": "_TGameObject_GetCustomName", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "007c7d48"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 44, 
+      "top": "_imports", 
+      "name": "_TGameObject_GetStateName", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "007c342c"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 32, 
+      "top": "_imports", 
+      "name": "_TGameObject_GetSyncContext", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "007c32ec"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 25, 
+      "top": "_imports", 
+      "name": "_TGameObject_IsSyncContextValid", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "007c330c"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 71, 
+      "top": "_imports", 
+      "name": "_TGUIWorkerThread_Create", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "00771524"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 123, 
+      "top": "_imports", 
+      "name": "_THeartbeatThread_Create", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "005b2240"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 39, 
+      "top": "_imports", 
+      "name": "_TList_GetItem", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "00424d50"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 15, 
+      "top": "_imports", 
+      "name": "_TObject_AfterConstruction", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "00404954"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 77, 
+      "top": "_imports", 
+      "name": "_TObject_Construct", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "005192f8"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 12, 
+      "top": "_imports", 
+      "name": "_TObject_Free", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "00404574"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 36, 
+      "top": "_imports", 
+      "name": "_Topology_AddPathGameObject", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "007dc60c"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 419, 
+      "top": "_imports", 
+      "name": "_Topology_Build", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "007dcbc0"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 648, 
+      "top": "_imports", 
+      "name": "_Topology_BuildZoneGraph", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "007dd27c"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 928, 
+      "top": "_imports", 
+      "name": "_Topology_ClassifyTilesIntoZones", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "007dcdf0"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 163, 
+      "top": "_imports", 
+      "name": "_Topology_ComputeBypassMap", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "007dc66c"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 1465, 
+      "top": "_imports", 
+      "name": "_Topology_ComputeConnections", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "007dd574"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 81, 
+      "top": "_imports", 
+      "name": "_Topology_ComputeZoneWeights", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "007ddd78"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 469, 
+      "top": "_imports", 
+      "name": "_Topology_FinalizeZones", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "007dde58"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 1049, 
+      "top": "_imports", 
+      "name": "_Topology_FindPathAroundCollision", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "007dfe14"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 1089, 
+      "top": "_imports", 
+      "name": "_Topology_FloodSearch", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "007df9d0"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 62, 
+      "top": "_imports", 
+      "name": "_Topology_GetCellZoneIndex", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "007dafb8"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 14, 
+      "top": "_imports", 
+      "name": "_Topology_GetWorld", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "007db0c0"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 362, 
+      "top": "_imports", 
+      "name": "_Topology_PostBuildFinalize", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "007dc710"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 66, 
+      "top": "_imports", 
+      "name": "_Topology_SetCellPathIndex", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "007db07c"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 66, 
+      "top": "_imports", 
+      "name": "_Topology_SetCellZoneIndex", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "007daff8"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 2237, 
+      "top": "_imports", 
+      "name": "_Topology_UpdateRect", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "007de2c0"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 400, 
+      "top": "_imports", 
+      "name": "_TPathDataThreadPool_Create", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "005b4fdc"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 105, 
+      "top": "_imports", 
+      "name": "_TPathDataWorkerThread_Create", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "005bb228"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 71, 
+      "top": "_imports", 
+      "name": "_TPlayerWorkerThread_Create", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "007910c0"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 117, 
+      "top": "_imports", 
+      "name": "_TServerWorkerThread_Create", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "005acc64"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 170, 
+      "top": "_imports", 
+      "name": "_TThread_Create", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "0042de98"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 102, 
+      "top": "_imports", 
+      "name": "_TThread_Destroy", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "0042df68"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 129, 
+      "top": "_imports", 
+      "name": "_TThread_ThreadProc", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "0042ddf0"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 280, 
+      "top": "_imports", 
+      "name": "_World_IsCellWalkable", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "0084a7d8"
     }, 
     {
       "sub": "", 
@@ -847,6 +1621,15 @@
       "addr": "006acb8c"
     }, 
     {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 157, 
+      "top": "_imports", 
+      "name": "BehaviourClassByName", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "004c4254"
+    }, 
+    {
       "sub": "", 
       "sub2": "", 
       "body_size": 51, 
@@ -935,6 +1718,60 @@
       "name": "BehaviourInertiaSurfaceBounce", 
       "rel_dir": "behaviour", 
       "addr": "006dea60"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 46, 
+      "top": "_imports", 
+      "name": "BehaviourListAdd", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "004c4a80"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 19, 
+      "top": "_imports", 
+      "name": "BehaviourListAppendIndex", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "004c49a8"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 85, 
+      "top": "_imports", 
+      "name": "BehaviourListClear", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "004c4b00"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 77, 
+      "top": "_imports", 
+      "name": "BehaviourListFindByClass", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "004c4ba0"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 69, 
+      "top": "_imports", 
+      "name": "BehaviourListIndexOf", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "004c4b58"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 18, 
+      "top": "_imports", 
+      "name": "BehaviourListItemAt", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "004cc8bc"
     }, 
     {
       "sub": "winapi", 
@@ -5122,6 +5959,15 @@
       "addr": "006538e8"
     }, 
     {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 11, 
+      "top": "_imports", 
+      "name": "GameObjectHasBehaviours", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "004cc40c"
+    }, 
+    {
       "sub": "object", 
       "sub2": "is", 
       "body_size": 280, 
@@ -6868,6 +7714,15 @@
       "addr": "006af4e8"
     }, 
     {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 18, 
+      "top": "_imports", 
+      "name": "GetAIRegionManager", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "00705de0"
+    }, 
+    {
       "sub": "", 
       "sub2": "", 
       "body_size": 31, 
@@ -7993,6 +8848,15 @@
       "addr": "005ffe7c"
     }, 
     {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 13, 
+      "top": "_imports", 
+      "name": "GetCameraInfoManager", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "00710270"
+    }, 
+    {
       "sub": "info", 
       "sub2": "", 
       "body_size": 77, 
@@ -8018,6 +8882,15 @@
       "name": "GetCameraInfoSmoothingTime", 
       "rel_dir": "camera/info", 
       "addr": "006005d8"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 18, 
+      "top": "_imports", 
+      "name": "GetCameraManager", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "00710280"
     }, 
     {
       "sub": "mark", 
@@ -8162,6 +9035,15 @@
       "name": "GetCameraTrackListEnable", 
       "rel_dir": "camera/track", 
       "addr": "005ff08c"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 18, 
+      "top": "_imports", 
+      "name": "GetCameraTrackManager", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "00705df4"
     }, 
     {
       "sub": "track", 
@@ -8418,6 +9300,15 @@
     {
       "sub": "winapi", 
       "sub2": "", 
+      "body_size": 154, 
+      "top": "_imports", 
+      "name": "GetCollectionItemByIndex", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "007061c8"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
       "body_size": 6, 
       "top": "_imports", 
       "name": "GetCommandLineA", 
@@ -8558,6 +9449,15 @@
       "name": "GetCurrentColorTableIndex", 
       "rel_dir": "current", 
       "addr": "00603978"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 14, 
+      "top": "_imports", 
+      "name": "GetCurrentExecutionTarget", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "00705d38"
     }, 
     {
       "sub": "", 
@@ -9035,6 +9935,15 @@
       "name": "GetDlgItem", 
       "rel_dir": "_imports/winapi", 
       "addr": "00408a04"
+    }, 
+    {
+      "sub": "", 
+      "sub2": "", 
+      "body_size": 39, 
+      "top": "_engine", 
+      "name": "GetDMScriptRoot", 
+      "rel_dir": "_engine", 
+      "addr": "00705944"
     }, 
     {
       "sub": "", 
@@ -9622,15 +10531,6 @@
       "addr": "006afb94"
     }, 
     {
-      "sub": "winapi", 
-      "sub2": "", 
-      "body_size": 39, 
-      "top": "_imports", 
-      "name": "GetGameManager", 
-      "rel_dir": "_imports/winapi", 
-      "addr": "00705944"
-    }, 
-    {
       "sub": "manager", 
       "sub2": "", 
       "body_size": 32, 
@@ -9863,6 +10763,15 @@
       "name": "GetGameObjectBaseNameByIndex", 
       "rel_dir": "game/object/_misc", 
       "addr": "006483b0"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 40, 
+      "top": "_imports", 
+      "name": "GetGameObjectBehaviours", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "004cc3e4"
     }, 
     {
       "sub": "object", 
@@ -16660,6 +17569,15 @@
       "addr": "0067c66c"
     }, 
     {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 13, 
+      "top": "_imports", 
+      "name": "GetGUIRoot", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "00710248"
+    }, 
+    {
       "sub": "save", 
       "sub2": "", 
       "body_size": 15, 
@@ -19731,6 +20649,15 @@
     {
       "sub": "", 
       "sub2": "", 
+      "body_size": 14, 
+      "top": "_engine", 
+      "name": "GetPlayersCollection", 
+      "rel_dir": "_engine", 
+      "addr": "00705dbc"
+    }, 
+    {
+      "sub": "", 
+      "sub2": "", 
       "body_size": 36, 
       "top": "players", 
       "name": "GetPlayersDistKoef", 
@@ -20908,6 +21835,15 @@
       "addr": "005a2f78"
     }, 
     {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 13, 
+      "top": "_imports", 
+      "name": "GetSoundManager", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "00710238"
+    }, 
+    {
       "sub": "", 
       "sub2": "", 
       "body_size": 29, 
@@ -21718,6 +22654,15 @@
       "addr": "006c54e8"
     }, 
     {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 7, 
+      "top": "_imports", 
+      "name": "GetUIRootManager", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "007101f0"
+    }, 
+    {
       "sub": "", 
       "sub2": "", 
       "body_size": 178, 
@@ -22031,6 +22976,15 @@
       "name": "GetVisibleAtDesignTimeOfObjectByIndex", 
       "rel_dir": "_misc/_misc", 
       "addr": "006aaa48"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 62, 
+      "top": "_imports", 
+      "name": "GetVisualEffectManager", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "00705e08"
     }, 
     {
       "sub": "", 
@@ -26576,6 +27530,24 @@
       "name": "IsClipboardFormatAvailable", 
       "rel_dir": "_imports/winapi", 
       "addr": "00408bb4"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 33, 
+      "top": "_imports", 
+      "name": "IsCurrentExecutionTargetGameObject", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "00705d48"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 33, 
+      "top": "_imports", 
+      "name": "IsCurrentExecutionTargetPlayer", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "00705d90"
     }, 
     {
       "sub": "", 
@@ -34694,6 +35666,15 @@
       "name": "ResetPerformanceMonitor", 
       "rel_dir": "_misc/_misc", 
       "addr": "006b4720"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 156, 
+      "top": "_imports", 
+      "name": "ResolveTaggedHandle", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "007060d8"
     }, 
     {
       "sub": "", 
@@ -49692,11 +50673,47 @@
     {
       "sub": "winapi", 
       "sub2": "", 
+      "body_size": 58, 
+      "top": "_imports", 
+      "name": "ValidateAIRegionHandle", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "0070631c"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 58, 
+      "top": "_imports", 
+      "name": "ValidateGameObjectHandle", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "00706090"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 58, 
+      "top": "_imports", 
+      "name": "ValidatePlayerHandle", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "00706180"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
       "body_size": 6, 
       "top": "_imports", 
       "name": "ValidateRect", 
       "rel_dir": "_imports/winapi", 
       "addr": "00408ebc"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 58, 
+      "top": "_imports", 
+      "name": "ValidateStateMachineHandle", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "00706000"
     }, 
     {
       "sub": "winapi", 
@@ -50631,6 +51648,7 @@
     "gui/mini": 41, 
     "game/object/_misc": 320, 
     "group/nearest": 8, 
+    "_engine": 2, 
     "snd": 71, 
     "lan/_misc": 35, 
     "trigger": 15, 
@@ -50662,7 +51680,7 @@
     "machine/queries": 11, 
     "reg": 10, 
     "player/progress": 21, 
-    "_imports/winapi": 753, 
+    "_imports/winapi": 854, 
     "group/action": 9, 
     "new": 8, 
     "camera/_misc": 68, 
@@ -50702,7 +51720,7 @@
     "map/set": 11, 
     "debug": 13, 
     "wide": 16, 
-    "_rtl/system": 5, 
+    "_rtl/system": 15, 
     "steamwrap/get": 67, 
     "gui/add": 10, 
     "player/game": 8, 
@@ -50728,6 +51746,6 @@
     "gui/element", 
     "game/object/my"
   ], 
-  "total_named": 5619, 
-  "total_buckets": 145
+  "total_named": 5732, 
+  "total_buckets": 146
 }

@@ -38,12 +38,29 @@ derived/                 канонические машинные артефа�
 конкретным функциям/механизмам → выводы и открытые вопросы → перекрёстные
 ссылки.
 
-Текущий набор:
-- `engine_overview.md` — карта движка верхнего уровня
+Текущий набор (по тематическим группам):
+
+**Меta / справочники (читать первым в новой сессии):**
 - `decompilation_handbook.md` — как читать декомпиляцию, идиомы Delphi/Ghidra
-- `rng_implementation.md` — закрытая тема: четыре независимых seed-хранилища, `Random` vs `RandomExt`, тонкости именования `SetRandomKey`
-- `struct_layouts.md` — layout-ы ключевых структур (DMScriptRoot топ-горячие offsets, MapGenState, GlobalMapGenState). Дополняются точечно по подсистемам
-- `cleanup_log.md` — журнал cleanup-проходов с примерами «до и после», self-correction по интерпретации RNG, план на следующие проходы
+- `engine_overview.md` — карта движка верхнего уровня
+- `struct_layouts.md` — layout-ы ключевых структур (TGameObject, TPlayer, TStateMachine, TGroup, TBehaviour, TAIRegion, TTopology, TCadencer, MapGenState и др.)
+- `vtables.md` — что лежит по конкретным offset'ам VMT для часто встречающихся классов (`vmt[+0x30]` = Progress у TGameObject и т.п.)
+- `cleanup_log.md` — журнал cleanup-проходов с примерами «до и после»
+
+**Закрытые подсистемы:**
+- `rng_implementation.md` — четыре независимых seed-хранилища, `Random` vs `RandomExt`
+- `threading_model.md` — все 7 TThread descendants в exe + CPU-нагрузка
+- `collision_and_cadencer.md` — TCadencer, per-tick loop, «quantum tunneling» на слабых ПК
+- `pathfinding.md` — двухуровневый pathfind (zone-graph + bypass map), walkability predicate, «юниты в воду»
+- `record_sync.md` — RecordManager + PackedFloat + sync packet format
+- `state_machine.md` — TStateMachine, как state-handler'ы исполняются
+- `group_squad.md` — TGroup, отрядная логика
+- `behaviour_components.md` — class registry + per-class virtual methods
+- `ai_region.md` — TAIRegion
+- `world_topology_terrain_map.md` — terrain grid, world coordinates
+- `camera_system.md` — TCamera + tracks
+- `gui_event_dispatch.md` — GUI event pipeline
+- `stretch_formation.md` — boid-style formation logic
 
 ### `tooling/`
 
@@ -54,21 +71,29 @@ derived/                 канонические машинные артефа�
 
 | Файл | Назначение |
 |---|---|
+| **Bootstrapping (запускать единожды на свежем проекте):** | |
 | `AnnotateCossacksNative.py` | Pass 1: расставляет labels на signature-строки в .rdata |
-| `AnnotateCossacksNativeP2.py` | Pass 2: через xref'ы переименовывает реальный код функций |
-| `CleanupDWSNatives.py` | Cleanup: для 4856 DWS native ставит `__stdcall`, типы и имена параметров, тип возврата — превращает декомпиляции из шума в читаемый C |
-| `NameKnownAnonymous.py` | Назначает осмысленные имена анонимным `FUN_xxxxxxxx`, которые мы опознали (`GetDMScriptRoot`, `GetPlayersCollection`, `_System_Random`, RTL Int64-хелперы). Дополнять по мере наименования новых |
-| `TypeRTLHelpers.py` | Назначает сигнатуры RTL Int64-хелперам с `__register` convention и `undefined4` return type (важно не `long long` — провоцирует Ghidra на странные cast'ы) |
-| `ResetRTLHelpers.py` | Откатывает типизацию RTL обратно к default — на случай если что-то пошло не так с TypeRTLHelpers. В стандартном workflow не нужен, оставлен для документации |
-| `ListCallingConventions.py` | Утилита-проба: показывает доступные calling convention'ы в проекте (так зафиксировали, что default для этой PE32 — `__register`) |
-| `ExportDWSFunctions.py` | Выгружает `derived/named_functions.json` — индекс именованных функций для query/поиска |
-| `ExportAnonymousCandidates.py` | Выгружает `derived/anonymous_candidates.json` — топ-500 ещё анонимных FUN_xxxxxxxx с эвристикой «callers + body_size», источник для следующих кандидатов в `NameKnownAnonymous.py` |
-| `CategoriseNamedFunctions.py` | Кластеризует 5619 именованных функций по name-prefix в 145 бакетов / 70 топ-папок. Результат — `derived/function_categories.json` |
-| `TypeStructs.py` | Определяет partial-struct'ы в Ghidra `/Cossacks/` (сейчас: `MapGenState`, `GlobalMapGenState`). Не auto-применяется к переменным — это отдельная операция. Дополняется по мере раскопок |
-| `DecompileAll.py` | Bulk-декомпиляция всех 5619 функций в `decompiled/<bucket>.c` (один `.c` на категорию, с TOC). Используется как массовый refresh после cleanup-проходов |
-| `DecompileByName.py` | Batch-декомпиляция по списку имён в `decomp/` |
+| `AnnotateCossacksNativeP2.py` | Pass 2: через xref'ы переименовывает реальный код 4856 DWS native |
+| `CleanupDWSNatives.py` | Cleanup: для 4856 DWS native ставит `__stdcall`, типы и имена параметров, тип возврата |
+| **Mutating (применяются регулярно после правки):** | |
+| `NameKnownAnonymous.py` | Назначает осмысленные имена анонимным `FUN_xxxxxxxx` (~120 entries) |
+| `TypeStructs.py` | Определяет partial-struct'ы в Ghidra `/Cossacks/` (TGameObject, TPlayer, TStateMachine, TGroup, TBehaviour, TAIRegion, TTopology, TCadencer, …) |
+| `TypeRTLHelpers.py` | Назначает сигнатуры RTL + ValidateXxxHandle → возвращают типизированные `TXxx*` для автоматической propagation полей в callers |
+| **Exporting (генерируют `derived/`):** | |
+| `ExportDWSFunctions.py` | `derived/named_functions.json` — все ~5732 именованные функции с n_callers/n_callees/plate |
+| `ExportAnonymousCandidates.py` | `derived/anonymous_candidates.json` — топ-500 ещё анонимных `FUN_xxxxxxxx` с эвристикой |
+| `CategoriseNamedFunctions.py` | `derived/function_categories.json` — bucket-классификация по name-prefix |
+| `ExportXrefs.py` | `derived/xrefs.json` — call graph для всех 20992 функций (caller/callee имена) |
+| `BuildFunctionIndex.py` | `derived/functions.md` — browsable markdown index по бакетам (запускается CPython, без Ghidra) |
+| **Decompilation:** | |
+| `DecompileAll.py` | Bulk-декомпиляция всех именованных функций в `decompiled/<bucket>.c` (с TOC) |
+| `DecompileByName.py` | Batch-декомпиляция по списку имён из `C:\re\out\decompile_request.txt` → `C:\re\out\decomp\` |
+| **Утилиты + orchestration:** | |
+| `apply_all.bat` | **Единая точка входа.** Прогоняет в правильном порядке: NameKnown → TypeStructs → TypeRTLHelpers → все Export* → BuildFunctionIndex. Пишет в `derived/`. Если запустить с `sync` — сначала robocopy live → `_ro`. |
 | `run_decompile.bat` | Headless-launcher для DecompileByName.py против `_ro` мирора |
 | `snapshot_ghidra.bat` | Снимок живого Ghidra-проекта в `C:/re/snapshots/` (вне репо) |
+| `ResetRTLHelpers.py` | Откатывает типизацию RTL — для отладки TypeRTLHelpers |
+| `ListCallingConventions.py` | Утилита-проба: показывает доступные calling convention'ы |
 | `sample_request.txt` | Пример формата request-файла для DecompileByName.py |
 
 ### `derived/`
@@ -78,9 +103,12 @@ derived/                 канонические машинные артефа�
 
 | Файл | Размер | Источник | Зачем |
 |---|---|---|---|
-| `named_functions.json` | ~1.2 MB | `ExportDWSFunctions.py` против Ghidra-базы | Индекс всех ~5620 именованных функций (имя, адрес, размер, plate-comment, callers). Я по нему фильтрую/ищу при выборе следующих целей декомпиляции. |
-| `anonymous_candidates.json` | ~150 KB | `ExportAnonymousCandidates.py` против Ghidra-базы | Топ-500 ещё анонимных `FUN_xxxxxxxx`, отсортированных по эвристике «callers + body_size». Источник кандидатов на следующие имена в `NameKnownAnonymous.py`. |
-| `cossacks_idr.map` | ~1.3 MB | IDR против `cossacks.exe` | Borland-MAP с именами RTL и WinAPI-импортов. Полезно для опознания вызовов в декомпиляции и потенциально для импорта в Ghidra. |
+| `named_functions.json` | ~1.4 MB | `ExportDWSFunctions.py` | Индекс всех ~5700 именованных функций (имя, адрес, размер, plate, n_callers, n_callees). Машинно-читаемая база для остальных derived'ов. |
+| `function_categories.json` | ~1.2 MB | `CategoriseNamedFunctions.py` | Bucket-классификация (top/sub) по name-prefix. ~150 бакетов. |
+| `xrefs.json` | ~5.4 MB | `ExportXrefs.py` | Call graph: для каждой функции — список имён callers + callees. Замещает «давай декомпилируем ещё раз чтобы посмотреть кто зовёт». |
+| `functions.md` | ~880 KB | `BuildFunctionIndex.py` (CPython) | Browsable markdown index по бакетам. Открывается в любом MD-viewer, поиск через grep. |
+| `anonymous_candidates.json` | ~165 KB | `ExportAnonymousCandidates.py` | Топ-500 ещё анонимных `FUN_xxxxxxxx`, отсортированных по «callers + body_size». Источник кандидатов в `NameKnownAnonymous.py`. |
+| `cossacks_idr.map` | ~1.3 MB | IDR против `cossacks.exe` | Borland-MAP с именами RTL и WinAPI-импортов. |
 
 **Не лежит здесь, потому что живёт в публичном репо:**
 - `derived/dws_native_signatures.json` (2.8 MB) — pascal-сигнатуры
@@ -111,36 +139,49 @@ Ghidra-проекты не в git: 200 MB бинарного блоба, мен�
 
 ### Стандартный цикл: «понять подсистему X»
 
-1. **Выбрать функции** — посмотреть `derived/named_functions.json`,
-   собрать 10–30 имён по теме.
-2. **Записать в request** — `C:\re\out\decompile_request.txt`, одно
+1. **Найти функции** — открой `derived/functions.md`, ищи по теме или по
+   bucket'у (`topology`, `path`, `state/machine`, …). Альтернативно
+   grep по `derived/named_functions.json`.
+2. **Понять зависимости** — для интересной функции глянь в
+   `derived/xrefs.json` чтобы увидеть callers/callees, прежде чем
+   тратить декомпиляцию.
+3. **Записать в request** — `C:\re\out\decompile_request.txt`, одно
    имя на строку.
-3. **Запустить headless** — `tooling/run_decompile.bat`. Идёт против
+4. **Запустить headless** — `tooling/run_decompile.bat`. Идёт против
    `C:\re\projects_ro\`, не конфликтует с GUI.
-4. **Перенести в репо** — `mv C:\re\out\decomp\*.c
-   decompiled/<subsystem>/`.
-5. **Написать finding** — `findings/<topic>.md` по шаблону из
-   `decompilation_handbook.md` §9.
-6. **Закоммитить** — `git commit -m "topic: ..."`.
+5. **Прочитать `C:\re\out\decomp\*.c`**.
+6. **Назвать новые функции** — добавить entry в `NameKnownAnonymous.py`.
+   Поля структур — в `TypeStructs.py`. Сигнатуры — `TypeRTLHelpers.py`.
+7. **Применить + переэкспортировать** — `tooling/apply_all.bat`. Это
+   обновит `derived/` (включая `functions.md` и `xrefs.json`) с
+   новыми именами.
+8. **Написать finding** — `findings/<topic>.md` по шаблону из
+   `decompilation_handbook.md` §9. Сослаться на `vtables.md` и
+   `struct_layouts.md` при новых открытиях по vtable/полям.
+9. **Закоммитить** — `git commit -m "topic: ..."`.
 
-### Пересинхронизация `_ro` мирора
+### Стандартная пересборка после правки `tooling/`
 
-После заметных правок в живом Ghidra-проекте (rename'ы, типизация
-структур, кастомные комментарии):
-
-```bash
-rm -rf C:/re/projects_ro/* && cp -r C:/re/projects/* C:/re/projects_ro/
-rm -f C:/re/projects_ro/*.lock C:/re/projects_ro/*.lock~
-```
-
-### Синхронизация tooling/ копий
-
-Если правил `tooling/*.py`, обнови мирроры:
+**Один шаг:**
 
 ```bash
-cp C:/projects/other/cossacks-deep/tooling/*.py C:/Users/stasi/ghidra_scripts/
-cp C:/projects/other/cossacks-deep/tooling/*.py C:/re/ghidra/Ghidra/Features/Base/ghidra_scripts/
+"C:/projects/other/cossacks-deep/tooling/apply_all.bat"
 ```
+
+Прогоняет все 8 шагов (NameKnown → TypeStructs → TypeRTLHelpers → все
+Export'ы + BuildFunctionIndex). ~2-3 минуты. Работает на `_ro` мирore,
+живой проект не трогает.
+
+Если перед apply нужно синкнуть live → `_ro` (например, ты делал
+ручные правки в GUI):
+
+```bash
+"C:/projects/other/cossacks-deep/tooling/apply_all.bat" sync
+```
+
+Это сначала robocopy'нет `C:\re\projects\` → `C:\re\projects_ro\`, а
+потом погонит обычный цикл. Требует чтобы Ghidra GUI был закрыт (lock
+проверяется автоматически).
 
 ### Снапшот живого Ghidra-проекта
 
@@ -150,27 +191,37 @@ cp C:/projects/other/cossacks-deep/tooling/*.py C:/re/ghidra/Ghidra/Features/Bas
 
 ## Восстановление с нуля
 
-Если потерян живой Ghidra-проект (`C:\re\projects\`), а снапшота нет.
-Прогоняется через headless по очереди (закрыть Ghidra GUI):
+Если потерян живой Ghidra-проект (`C:\re\projects\`) и снапшота нет.
+Закрыть Ghidra GUI, затем:
 
 1. Создать пустой проект в `C:\re\projects\`, импортировать
-   `cossacks.exe`, auto-analyze (~3 мин). Можно вручную через GUI,
-   можно через `analyzeHeadless ... -import`.
-2. `tooling/AnnotateCossacksNativeP2.py` — именует 4854 / 4856 DWS native
-   через паттерн регистрации MOV ECX/EDX.
-3. `tooling/CleanupDWSNatives.py` — выставляет `__stdcall`, типы и имена
-   параметров, тип возврата.
-4. `tooling/NameKnownAnonymous.py` — именует 7 анонимных функций
-   (`GetDMScriptRoot`, `GetPlayersCollection`, RTL Int64 хелперы,
-   `_System_Random`).
-5. `tooling/TypeRTLHelpers.py` — назначает сигнатуры RTL Int64-хелперам.
-6. `tooling/ExportDWSFunctions.py` — пересобирает
-   `derived/named_functions.json`.
-7. `tooling/ExportAnonymousCandidates.py` — пересобирает
-   `derived/anonymous_candidates.json` (источник кандидатов на
-   следующие наименования).
+   `cossacks.exe`, auto-analyze (~3 мин — вручную через GUI или
+   `analyzeHeadless ... -import`).
+2. `tooling/AnnotateCossacksNative.py` (Pass 1) — labels на
+   signature-строки в .rdata.
+3. `tooling/AnnotateCossacksNativeP2.py` (Pass 2) — переименовывает
+   4854 / 4856 DWS native через xref-паттерн MOV ECX/EDX.
+4. `tooling/CleanupDWSNatives.py` — `__stdcall` + типы параметров + тип
+   возврата для DWS native.
+5. **`tooling/apply_all.bat`** — единым прогоном:
+   `NameKnownAnonymous → TypeStructs → TypeRTLHelpers → все Export*
+   → BuildFunctionIndex`. Все наши осмысленные имена + структуры +
+   индексы за один заход.
 
-Полный цикл — ≈5 минут. Подробности и журнал — в `findings/cleanup_log.md`.
+Полный цикл — ≈10 минут. Подробности и журнал — в `findings/cleanup_log.md`.
+
+## Quick-reference: «где это лежит?»
+
+| Нужно | Куда |
+|---|---|
+| Имя функции по адресу | `derived/named_functions.json` (jq/grep) |
+| Все функции в bucket'е | `derived/functions.md` (browsable) |
+| Кто зовёт X / что X зовёт | `derived/xrefs.json` (по имени → callers/callees) |
+| Какие FUN_xxx стоит назвать дальше | `derived/anonymous_candidates.json` |
+| Layout структуры TXxx | `findings/struct_layouts.md` |
+| Что значит `vmt[+0xNN]` | `findings/vtables.md` |
+| Сама декомпиляция функции | `decompiled/<bucket>.c` (one-shot: `tooling/run_decompile.bat`) |
+| Полная картина подсистемы | `findings/<topic>.md` |
 
 ## Язык
 
