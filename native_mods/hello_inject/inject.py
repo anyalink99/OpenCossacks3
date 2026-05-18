@@ -91,11 +91,14 @@ kernel32.CloseHandle.argtypes = [wt.HANDLE]
 kernel32.CreateToolhelp32Snapshot.restype  = wt.HANDLE
 kernel32.CreateToolhelp32Snapshot.argtypes = [wt.DWORD, wt.DWORD]
 
-# NtSuspendProcess / NtResumeProcess operate on ALL threads in a process.
-# Used to briefly let the suspended target run so WOW64 can finish loading
-# the 32-bit kernel32 (otherwise Toolhelp32 returns ERROR_PARTIAL_COPY).
-ntdll.NtSuspendProcess.restype  = wt.DWORD
-ntdll.NtSuspendProcess.argtypes = [wt.HANDLE]
+kernel32.SuspendThread.restype  = wt.DWORD
+kernel32.SuspendThread.argtypes = [wt.HANDLE]
+
+# NtResumeProcess decrements suspend count of ALL threads. Used once
+# to let WOW64 finish loading the 32-bit kernel32 in the target.
+# NB: we deliberately DON'T use NtSuspendProcess to re-suspend — that
+# freezes sub-threads which may be holding the loader lock, causing the
+# subsequent LoadLibraryA in our remote thread to deadlock.
 ntdll.NtResumeProcess.restype   = wt.DWORD
 ntdll.NtResumeProcess.argtypes  = [wt.HANDLE]
 
@@ -298,15 +301,24 @@ def inject(exe_path: Path, dll_path: Path, extra_args: list[str] | None = None) 
 
     try:
         # ── 1b. Coax WOW64 into initializing (only when injector is 64-bit
-        # and target is 32-bit) so Toolhelp32(SNAPMODULE32) succeeds. We
-        # briefly resume the whole process via NtResumeProcess, sleep, then
-        # re-suspend via NtSuspendProcess. The main thread (which started at
-        # suspend count 1 thanks to CREATE_SUSPENDED) ends up at suspend
-        # count 1 again, so the final ResumeThread restores normal flow.
+        # and target is 32-bit) so Toolhelp32(SNAPMODULE32) succeeds.
+        #
+        # NtResumeProcess decrements suspend count of all threads — the
+        # main thread, created at count=1 by CREATE_SUSPENDED, goes to 0
+        # and starts running. During the 100 ms sleep, WOW64 initialises
+        # and the loader spawns its own helper threads.
+        #
+        # To re-suspend WITHOUT deadlocking the subsequent LoadLibraryA,
+        # we use SuspendThread on the MAIN thread only — not
+        # NtSuspendProcess, which would also freeze the loader's helper
+        # threads while they hold the loader lock, causing the remote
+        # LoadLibraryA to wait forever.
         if IS_64BIT:
             ntdll.NtResumeProcess(pi.hProcess)
             time.sleep(0.1)
-            ntdll.NtSuspendProcess(pi.hProcess)
+            prev = kernel32.SuspendThread(pi.hThread)
+            if prev == 0xFFFFFFFF:
+                raise OSError(f"SuspendThread (main) failed: {ctypes.get_last_error()}")
 
         # ── 2. VirtualAllocEx for DLL path string ──
         dll_str = str(dll_path.resolve()).encode("mbcs") + b"\x00"

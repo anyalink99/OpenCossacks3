@@ -64,11 +64,14 @@ python hello_inject/inject.py C:\Windows\SysWOW64\ping.exe -n 30 127.0.0.1
 1. `CreateProcessA(... CREATE_SUSPENDED ...)` — порождаем целевой процесс,
    главный поток создан, но **приостановлен** (suspend count = 1).
 2. (Только когда инжектор 64-bit, а target 32-bit) Кратковременно
-   `NtResumeProcess` → `Sleep(100ms)` → `NtSuspendProcess`, чтобы WOW64
-   успел загрузить 32-битный `kernel32.dll` в адресное пространство
-   target'а. Без этого `CreateToolhelp32Snapshot` возвращает
-   `ERROR_PARTIAL_COPY (299)`. Главный поток после цикла снова в
-   suspend count = 1, как изначально.
+   `NtResumeProcess` → `Sleep(100ms)` → `SuspendThread(mainThread)`,
+   чтобы WOW64 успел загрузить 32-битный `kernel32.dll` в адресное
+   пространство target'а. Без этого `CreateToolhelp32Snapshot`
+   возвращает `ERROR_PARTIAL_COPY (299)`. Важно: re-suspend идёт
+   **только главному потоку**, не всему процессу — иначе loader
+   helper-потоки, спавнящиеся за время WOW64-init'а, замораживаются
+   удерживая loader lock, и следующий remote `LoadLibraryA` намертво
+   вешается в ожидании этого lock'а.
 3. `VirtualAllocEx(target, ..., PAGE_READWRITE)` — выделяем буфер
    внутри target-процесса под путь к DLL.
 4. `WriteProcessMemory` — пишем путь.
@@ -107,6 +110,13 @@ python hello_inject/inject.py C:\Windows\SysWOW64\ping.exe -n 30 127.0.0.1
   WOW64-cycle процесс успевает выпечатать help и закрыться → следующий
   `VirtualAllocEx` падает с `ACCESS_DENIED`. Передавать target'у
   аргументы, чтобы он не помер сразу.
+- **Loader-lock deadlock при `NtSuspendProcess`.** Первая версия
+  использовала `NtSuspendProcess` для re-suspend после WOW64-init.
+  Внутри `cossacks.exe` (но не `ping.exe`) loader спавнит helper-потоки,
+  которые в момент re-suspend могли держать loader lock; remote
+  `LoadLibraryA` потом висел в `WaitForSingleObject` навсегда. Лечение —
+  re-suspend только главного потока через `SuspendThread`, helper-потокам
+  даём добежать.
 
 ## Что дальше — Phase 2 (хуки в cossacks.exe)
 
@@ -130,9 +140,17 @@ MH_EnableHook((void*)target);
 делаем что хотим, потом (опционально) зовём `original_call` чтобы вернуть
 control исходному коду.
 
-ASLR в `cossacks.exe` включён (`/DYNAMICBASE`), так что базовый адрес
-плавает между запусками — потому `GetModuleHandleA(nullptr)` обязателен,
-нельзя жёстко прибивать `0x00400000`.
+**Бонус: ASLR в `cossacks.exe` выключен** (`DllCharacteristics = 0x0000`,
+Delphi-дефолт без `/DYNAMICBASE`). Image base всегда `0x00400000`, потому
+адреса из Ghidra/IDR (типа `0x00685948` для `RecordSynchEnd`) можно
+жёстко прибивать как **абсолютные** — без `GetModuleHandleA(nullptr)+RVA`
+математики. POC `hello_inject` это подтвердил: `base=0x00400000` в логе.
+
+| DllCharacteristic | Значение | Эффект |
+|---|---|---|
+| `DYNAMIC_BASE (0x0040)` | **off** | image base зафиксирован |
+| `NX_COMPAT (0x0100)` | **off** | DEP опционально выключаем флагом |
+| `HIGH_ENTROPY (0x0020)` | **off** | (не релевантно для x86) |
 
 ## Перекрёстные ссылки
 

@@ -13,11 +13,20 @@
 
 - **Файл**: `C:\Program Files (x86)\Steam\steamapps\common\Cossacks 3\cossacks.exe`
 - **Формат**: PE32, x86 (32 бита), GUI-подсистема
-- **ImageBase**: `0x00400000` (по умолчанию для PE32)
+- **ImageBase**: `0x00400000` (по умолчанию для PE32) — **фиксированный**,
+  ASLR выключен (см. ниже)
 - **Размер**: ≈ 5.5 MB
 - **Точка входа**: `0x0056b310`
 - **Секции**: `CODE`, `DATA`, `BSS`, `.idata`, `.edata`, `.tls`, `.rdata`,
   `.reloc`, `.rsrc`, `.bind`
+- **DllCharacteristics**: `0x0000` — **ASLR, DEP и HIGH_ENTROPY все
+  выключены** (Delphi-дефолт без `/DYNAMICBASE`). Подтверждено
+  через парс PE-флагов + runtime-инъекцию (`native_mods/hello_inject/`,
+  лог `base=0x00400000` совпадает с image base). **Практическое
+  следствие**: адреса в Ghidra/IDR (типа `0x00685948` для
+  `RecordSynchEnd`) равны runtime-адресам — можно жёстко прибивать
+  как абсолютные в моде/хуке без `GetModuleHandleA(nullptr)+RVA`
+  математики.
 
 Бинарь собран компилятором **Borland/Embarcadero Delphi**. Версия определяется
 автодетектом IDR — где-то между Delphi 2007 и XE, точное значение
