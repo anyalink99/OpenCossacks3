@@ -1,14 +1,35 @@
-# Build artefacts — пересобираются через build.bat / build_all.bat
-*.dll
-*.exe
-*.obj
-*.exp
-*.lib
-*.pdb
-*.ilk
+# Промежуточные build-артефакты в source-папках — не коммитим
+# (dist/ отдельно ниже)
+loader/*.dll
+loader/*.obj
+loader/*.exp
+loader/*.lib
+loader/*.pdb
+loader/*.ilk
+plugins/*/*.obj
+plugins/*/*.exp
+plugins/*/*.lib
+plugins/*/*.pdb
+plugins/*/*.ilk
+dev/*.obj
+dev/*.exp
+dev/*.lib
+dev/*.pdb
+dev/*.ilk
+archive/*/*.obj
+archive/*/*.exp
+archive/*/*.lib
+archive/*/*.pdb
+archive/*/*.ilk
 
-# Полностью генерируется build_all.bat — не коммитим
-dist/
+# Скомпилированные dll/exe в source-папках не коммитим — берём из dist/
+loader/*.exe
+plugins/*/*.dll
+dev/*.dll
+archive/*/*.dll
+
+# dist/ — КОММИТИМ: это release-артефакты которые юзер скачивает
+# с github (через Releases или прямо из main). Не gitignore'им dist/.
 
 # Python cache
 __pycache__/
