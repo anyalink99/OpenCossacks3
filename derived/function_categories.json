@@ -30,6 +30,15 @@
     {
       "sub": "winapi", 
       "sub2": "", 
+      "body_size": 53, 
+      "top": "_imports", 
+      "name": "_Collection_BaseInit", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "0089d73c"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
       "body_size": 7, 
       "top": "_imports", 
       "name": "_Collection_Count", 
@@ -71,6 +80,33 @@
       "name": "_Collection_HighIndex", 
       "rel_dir": "_imports/winapi", 
       "addr": "00406b7c"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 71, 
+      "top": "_imports", 
+      "name": "_Collection_IndexOf", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "0089df38"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 38, 
+      "top": "_imports", 
+      "name": "_Collection_SetCapacity", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "0089e0c8"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 7, 
+      "top": "_imports", 
+      "name": "_CollectionB_Count", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "0089909c"
     }, 
     {
       "sub": "winapi", 
@@ -489,6 +525,15 @@
     {
       "sub": "system", 
       "sub2": "", 
+      "body_size": 43, 
+      "top": "_rtl", 
+      "name": "_System_LStrAlloc", 
+      "rel_dir": "_rtl/system", 
+      "addr": "004054c4"
+    }, 
+    {
+      "sub": "system", 
+      "sub2": "", 
       "body_size": 47, 
       "top": "_rtl", 
       "name": "_System_LStrArrayClr", 
@@ -512,6 +557,15 @@
       "name": "_System_LStrClr", 
       "rel_dir": "_rtl/system", 
       "addr": "00405400"
+    }, 
+    {
+      "sub": "system", 
+      "sub2": "", 
+      "body_size": 83, 
+      "top": "_rtl", 
+      "name": "_System_LStrCmpI", 
+      "rel_dir": "_rtl/system", 
+      "addr": "0040bddc"
     }, 
     {
       "sub": "system", 
@@ -1020,11 +1074,29 @@
     {
       "sub": "winapi", 
       "sub2": "", 
+      "body_size": 10, 
+      "top": "_imports", 
+      "name": "_TTransform_CopyPositionTo", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "00890d28"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
       "body_size": 25, 
       "top": "_imports", 
       "name": "_Vector_Add3", 
       "rel_dir": "_imports/winapi", 
       "addr": "004a2338"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 17, 
+      "top": "_imports", 
+      "name": "_Vector_Copy3", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "004a21a0"
     }, 
     {
       "sub": "winapi", 
@@ -51941,7 +52013,7 @@
     "machine/queries": 11, 
     "reg": 10, 
     "player/progress": 21, 
-    "_imports/winapi": 872, 
+    "_imports/winapi": 878, 
     "group/action": 9, 
     "new": 8, 
     "camera/_misc": 68, 
@@ -51981,7 +52053,7 @@
     "map/set": 11, 
     "debug": 13, 
     "wide": 16, 
-    "_rtl/system": 26, 
+    "_rtl/system": 28, 
     "steamwrap/get": 67, 
     "gui/add": 10, 
     "player/game": 8, 
@@ -52007,6 +52079,6 @@
     "gui/element", 
     "game/object/my"
   ], 
-  "total_named": 5761, 
+  "total_named": 5769, 
   "total_buckets": 146
 }

@@ -648,6 +648,38 @@ NAMES = [
      "dst[0]=p7, dst[1]=p6, dst[2]=p5, dst[3]=p4. Used for RGBA colours, "
      "4-component uniforms. 91+ callers."),
 
+    # === Phase 13c: extending the collection/string/vector helpers cluster ===
+    ("0x0089909c", "_CollectionB_Count",
+     "Count for a sibling collection class with items-container at obj.+4 "
+     "(vs +8 in _Collection_Count). Returns *(*(obj+4)+0xc). Used by Parser "
+     "and similar wrappers."),
+    ("0x0089e0c8", "_Collection_SetCapacity",
+     "Resize the items buffer of a _Collection: realloc to N*4 bytes, "
+     "update +0x10 capacity, truncate +0xc count if it exceeded N. Called "
+     "from _Collection_Add when count == capacity to grow."),
+    ("0x0089df38", "_Collection_IndexOf",
+     "Linear search through a _Collection's items: iterate (*(obj+8)) "
+     "comparing each to param_2. Returns 0-based index or -1. 90+ callers."),
+    ("0x004054c4", "_System_LStrAlloc",
+     "Delphi RTL internal AnsiString allocator: allocates header+data, "
+     "sets refcount=1, length=param_1, writes terminating NUL, returns ptr "
+     "past the 8-byte header (where the AnsiString user-visible data starts)."),
+    ("0x0040bddc", "_System_LStrCmpI",
+     "Case-INSENSITIVE AnsiString compare: iterates min(len1,len2) bytes "
+     "case-folding ASCII a-z to A-Z (subtract 0x20). Returns 0 if equal, "
+     "non-zero diff if not. Used internally by _System_LStrEqu and a few "
+     "domain callers (e.g., resource name lookup)."),
+    ("0x004a21a0", "_Vector_Copy3",
+     "3D vector copy: dst[i] = src[i] for i=0..2. 43+ callers."),
+    ("0x00890d28", "_TTransform_CopyPositionTo",
+     "Copy position vector from a TTransform (+0x1c..+0x24) to an output "
+     "3-vector via _Vector_Copy3. 95+ callers — every place a transform's "
+     "world position needs to be extracted."),
+    ("0x0089d73c", "_Collection_BaseInit",
+     "Base-class init helper for _Collection (and siblings). Sets up SEH "
+     "finally frame, calls _TObject_AfterConstructionFrame if needed. "
+     "Wraps the parent-class constructor for the _Collection hierarchy."),
+
     # === Delphi RTL System.Random (the classical 32-bit LCG) ===
     # IMPORTANT: this mutates DAT_008f2008 (System.RandSeed),
     # NOT DAT_009048d4 (which is the SetRandomKey/RandomExt 64-bit seed).

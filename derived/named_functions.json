@@ -26,6 +26,14 @@
       "n_callers": 259
     }, 
     {
+      "plate": "anonymous-named: Base-class init helper for _Collection (and siblings). Sets up SEH finally frame, calls _TObject_AfterConstructionFrame if needed. Wraps the parent-class constructor for the _Collection hierarchy.", 
+      "n_callees": 3, 
+      "body_size": 53, 
+      "name": "_Collection_BaseInit", 
+      "addr": "0089d73c", 
+      "n_callers": 7
+    }, 
+    {
       "plate": "anonymous-named: Generic count getter for a TList-like collection-owner: returns *(int*)(*(obj+8)+8). Pattern: obj has items-collection at +8, count at +8 of that. 379+ callers \u00e2\u0080\u0094 CountOf*/CountGroup* delegate here.", 
       "n_callees": 0, 
       "body_size": 7, 
@@ -64,6 +72,30 @@
       "name": "_Collection_HighIndex", 
       "addr": "00406b7c", 
       "n_callers": 151
+    }, 
+    {
+      "plate": "anonymous-named: Linear search through a _Collection's items: iterate (*(obj+8)) comparing each to param_2. Returns 0-based index or -1. 90+ callers.", 
+      "n_callees": 0, 
+      "body_size": 71, 
+      "name": "_Collection_IndexOf", 
+      "addr": "0089df38", 
+      "n_callers": 89
+    }, 
+    {
+      "plate": "anonymous-named: Resize the items buffer of a _Collection: realloc to N*4 bytes, update +0x10 capacity, truncate +0xc count if it exceeded N. Called from _Collection_Add when count == capacity to grow.", 
+      "n_callees": 1, 
+      "body_size": 38, 
+      "name": "_Collection_SetCapacity", 
+      "addr": "0089e0c8", 
+      "n_callers": 11
+    }, 
+    {
+      "plate": "anonymous-named: Count for a sibling collection class with items-container at obj.+4 (vs +8 in _Collection_Count). Returns *(*(obj+4)+0xc). Used by Parser and similar wrappers.", 
+      "n_callees": 0, 
+      "body_size": 7, 
+      "name": "_CollectionB_Count", 
+      "addr": "0089909c", 
+      "n_callers": 74
     }, 
     {
       "plate": "anonymous-named: Wraps WinAPI GetLocaleInfoA with LOCALE_SISO639LANGNAME (0x1004) \u00e2\u0080\u0094 returns 2-letter language code.", 
@@ -434,6 +466,14 @@
       "n_callers": 370
     }, 
     {
+      "plate": "anonymous-named: Delphi RTL internal AnsiString allocator: allocates header+data, sets refcount=1, length=param_1, writes terminating NUL, returns ptr past the 8-byte header (where the AnsiString user-visible data starts).", 
+      "n_callees": 1, 
+      "body_size": 43, 
+      "name": "_System_LStrAlloc", 
+      "addr": "004054c4", 
+      "n_callers": 7
+    }, 
+    {
       "plate": "anonymous-named: Loop variant of _System_LStrClr \u00e2\u0080\u0094 clears an array of AnsiStrings with refcount decrement. Takes (array_ptr, count). 600+ callers.", 
       "n_callees": 1, 
       "body_size": 47, 
@@ -456,6 +496,14 @@
       "name": "_System_LStrClr", 
       "addr": "00405400", 
       "n_callers": 1708
+    }, 
+    {
+      "plate": "anonymous-named: Case-INSENSITIVE AnsiString compare: iterates min(len1,len2) bytes case-folding ASCII a-z to A-Z (subtract 0x20). Returns 0 if equal, non-zero diff if not. Used internally by _System_LStrEqu and a few domain callers (e.g., resource name lookup).", 
+      "n_callees": 0, 
+      "body_size": 83, 
+      "name": "_System_LStrCmpI", 
+      "addr": "0040bddc", 
+      "n_callers": 10
     }, 
     {
       "plate": "anonymous-named: Delphi RTL AnsiString concatenation with refcount management. Handles alias-aware merge of param_2 + param_3 into *param_1 (4 cases: src1=nil, src2=nil, src1==dst, src2==dst, all-distinct). 121+ callers.", 
@@ -906,12 +954,28 @@
       "n_callers": 0
     }, 
     {
+      "plate": "anonymous-named: Copy position vector from a TTransform (+0x1c..+0x24) to an output 3-vector via _Vector_Copy3. 95+ callers \u00e2\u0080\u0094 every place a transform's world position needs to be extracted.", 
+      "n_callees": 1, 
+      "body_size": 10, 
+      "name": "_TTransform_CopyPositionTo", 
+      "addr": "00890d28", 
+      "n_callers": 102
+    }, 
+    {
       "plate": "anonymous-named: 3D vector addition: dst[i] = a[i] + b[i]. 119+ callers.", 
       "n_callees": 0, 
       "body_size": 25, 
       "name": "_Vector_Add3", 
       "addr": "004a2338", 
       "n_callers": 119
+    }, 
+    {
+      "plate": "anonymous-named: 3D vector copy: dst[i] = src[i] for i=0..2. 43+ callers.", 
+      "n_callees": 0, 
+      "body_size": 17, 
+      "name": "_Vector_Copy3", 
+      "addr": "004a21a0", 
+      "n_callers": 44
     }, 
     {
       "plate": "anonymous-named: Initialise 3D vector from 3 floats passed in REVERSE order on stack (Delphi convention): dst[0]=p6, dst[1]=p5, dst[2]=p4. 154+ callers.", 
@@ -46090,6 +46154,6 @@
       "n_callers": 1
     }
   ], 
-  "named_functions": 5761, 
-  "anonymous_functions": 15298
+  "named_functions": 5769, 
+  "anonymous_functions": 15290
 }

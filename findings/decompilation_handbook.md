@@ -430,3 +430,56 @@ rm -f C:/re/projects_ro/*.lock C:/re/projects_ro/*.lock~
 mkdir -p C:/projects/other/cossacks-deep/decompiled/<area>/
 mv C:/re/out/decomp/*.c C:/projects/other/cossacks-deep/decompiled/<area>/
 ```
+
+## 11. Как выбирать имя для `FUN_xxxxxxxx`
+
+В порядке убывания надёжности сигнала:
+
+1. **Body-shape pattern matching.** RTL-функции — набор известных идиом
+   (memcpy, refcount-assign, TList.Add, и т. п.). Если тело подходит
+   под идиому — называем по идиоме. См. `_System_*`-имена в
+   `tooling/NameKnownAnonymous.py` как примеры распознанных паттернов.
+
+2. **Lateral evidence от уже именованных соседей.** Самый сильный
+   практический сигнал. Если в теле `FUN_xxx` видим вызов
+   `_Collection_GetItem(*(int*)(obj+4), idx)` — функция почти
+   наверняка тоже работает с `_Collection`, и offset `+4` подсказывает
+   sibling-класс с другим layout'ом.
+
+3. **Address-range clustering.** Функции в одном `0x0089xxxx`-блоке
+   почти всегда из одного модуля/класса. Когда опознан один — соседи
+   скорее всего из той же иерархии.
+
+4. **Caller diversity:**
+   - 100+ callers с разными префиксами (`Parser*`, `Sound*`, `GUI*`)
+     = generic utility (RTL/collection/math).
+   - 5 callers все с префиксом `Topology*` = domain helper.
+   - 1 caller = inlining boundary, обычно тривиальный wrapper.
+
+5. **Caller PATTERN-matching.** Если в caller'ах повторяющаяся обвязка
+   (`if (FUN_X(s1, s2) == 0) ...`) — подсказка о семантике возврата
+   (здесь — strcmp-style: `0 = equal`).
+
+6. **Body-size sanity check.** Trivial (< 30 байт) обычно accessor
+   или wrapper; big (> 200) — domain logic.
+
+### Когда НЕ называть
+
+- Имя угадывается, но ни один сигнал не подтверждает → **пропустить**.
+  Неправильное имя хуже чем `FUN_xxxxx`: оно вводит в заблуждение все
+  будущие исследования.
+- Body содержит `UNRECOVERED_JUMPTABLE` или `WARNING: Treating
+  indirect jump as call` — Ghidra не разобралась, без manual
+  asm-разбора лучше не пытаться.
+- Recursive функция со сложной структурой и непонятным базовым случаем
+  — пропустить до отдельной целевой сессии.
+- Имя вроде `_Maybe_DoSomething` или `_Helper1` — лучше оставить
+  `FUN_`.
+
+### Iteration
+
+Если после первой попытки имя кажется неточным (видишь в декомпиляции
+caller'а — название не подходит к контексту) — переименовать
+немедленно через правку `NameKnownAnonymous.py` и пере-apply. Имена
+должны становиться **точнее** с каждым проходом, не накапливать
+ошибки.
