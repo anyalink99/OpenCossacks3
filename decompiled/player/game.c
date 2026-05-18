@@ -37,7 +37,7 @@ void __stdcall ClearPlayerGameObjectsByHandle(int plhandle)
 
 
 // --- CreatePlayerGameObject  @00694790  body=132  c=0/6 ---
-//   callees: FUN_0078ec3c, FUN_0078f90c, FUN_007c7d48, GetDMScriptRoot, GetPlayersCollection, _System_LStrClr
+//   callees: FUN_0078ec3c, FUN_0078f90c, GetDMScriptRoot, GetPlayersCollection, _System_LStrClr, _TGameObject_GetCustomName
 
 
 /* DWS-native: function CreatePlayerGameObject(const playername: String; const racename: String;
@@ -72,7 +72,7 @@ CreatePlayerGameObject
     iVar2 = FUN_0078ec3c(iVar2,basename,positionx,0,0,0,0,0,0,0,&local_10);
     pcVar3 = (char *)0x0;
     if (iVar2 != 0) {
-      pcVar3 = (char *)FUN_007c7d48(iVar2,playername);
+      pcVar3 = (char *)_TGameObject_GetCustomName(iVar2,playername);
     }
   }
   return pcVar3;
@@ -80,7 +80,7 @@ CreatePlayerGameObject
 
 
 // --- CreatePlayerGameObject2  @00694bb8  body=152  c=0/8 ---
-//   callees: FUN_0078ec3c, FUN_0078f90c, FUN_007c7470, FUN_007c7cbc, FUN_007c7d48, GetDMScriptRoot, GetPlayersCollection, _System_LStrClr
+//   callees: FUN_0078ec3c, FUN_0078f90c, FUN_007c7470, FUN_007c7cbc, GetDMScriptRoot, GetPlayersCollection, _System_LStrClr, _TGameObject_GetCustomName
 
 
 /* DWS-native: function CreatePlayerGameObject2(const playername: String; const racename: String;
@@ -116,7 +116,7 @@ CreatePlayerGameObject2
     iVar2 = FUN_0078ec3c(iVar2,basename,meshname,0,0,0,0,0,0,0,&local_10);
     pcVar3 = (char *)0x0;
     if (iVar2 != 0) {
-      FUN_007c7d48(iVar2,playername);
+      _TGameObject_GetCustomName(iVar2,playername);
       FUN_007c7470(iVar2,materialname);
       pcVar3 = (char *)FUN_007c7cbc(iVar2,positionx);
     }
@@ -234,7 +234,7 @@ int __stdcall GetPlayerGameObjectsCountByHandle(int playerhandle)
 
 
 // --- PlayerGameObjectByBaseNameSwitchToState  @00694698  body=174  c=0/10 ---
-//   callees: FUN_00405498, FUN_0078e3e8, FUN_0078edec, FUN_0078f90c, FUN_007c7db8, FUN_007ca2fc, GetDMScriptRoot, GetPlayersCollection, ... +2 more
+//   callees: FUN_00405498, FUN_0078e3e8, FUN_0078edec, FUN_0078f90c, FUN_007ca2fc, GetDMScriptRoot, GetPlayersCollection, _System_LStrArrayClr, ... +2 more
 
 
 /* DWS-native: procedure PlayerGameObjectByBaseNameSwitchToState(const playername: String; const
@@ -280,7 +280,7 @@ PlayerGameObjectByBaseNameSwitchToState(char *playername,char *basename,char *st
       iVar6 = 0;
       do {
         uVar5 = FUN_0078e3e8(iVar3,iVar6);
-        FUN_007c7db8(uVar5,&local_c);
+        _TGameObject_GetBaseName(uVar5,&local_c);
         bVar1 = _System_LStrEqu(local_c,local_8);
         if (bVar1) {
           uVar5 = FUN_0078e3e8(iVar3,iVar6);

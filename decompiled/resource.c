@@ -122,7 +122,7 @@ char * __stdcall GetResourceLODActorLibraryLibActorNameByIndex(int index)
 
 
 // --- GetResourceTexturesLODBias  @006b4a00  body=223  c=0/12 ---
-//   callees: FUN_004058b0, FUN_004ebdd0, FUN_004ebdfc, FUN_004ebe48, FUN_004ebe94, FUN_004ebeec, FUN_004ef158, FUN_007ccf9c, ... +4 more
+//   callees: FUN_004ebdd0, FUN_004ebdfc, FUN_004ebe48, FUN_004ebe94, FUN_004ebeec, FUN_004ef158, FUN_007ccf9c, FUN_00871580, ... +4 more
 
 
 /* DWS-native: procedure GetResourceTexturesLODBias(matname, matlib: String; gohnd: Integer; var
@@ -148,9 +148,9 @@ GetResourceTexturesLODBias
   
   iVar3 = gohnd;
   puStack_c = (undefined1 *)0x6b4a0f;
-  FUN_004058b0(matname);
+  _System_LStrAddRef(matname);
   puStack_c = (undefined1 *)0x6b4a17;
-  FUN_004058b0(matlib);
+  _System_LStrAddRef(matlib);
   puStack_10 = &LAB_006b4adf;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
@@ -393,7 +393,7 @@ void __stdcall SetResourceExtOSMFileEnable(bool val)
 
 
 // --- SetResourceTexturesLODBias  @006b4aec  body=233  c=0/14 ---
-//   callees: FUN_004058b0, FUN_004ebd78, FUN_004ebdd8, FUN_004ebe24, FUN_004ebe70, FUN_004ebec8, FUN_004ed22c, FUN_004ef158, ... +6 more
+//   callees: FUN_004ebd78, FUN_004ebdd8, FUN_004ebe24, FUN_004ebe70, FUN_004ebec8, FUN_004ed22c, FUN_004ef158, FUN_004f08f8, ... +6 more
 
 
 /* DWS-native: procedure SetResourceTexturesLODBias(matname, matlib: String; gohnd: Integer;
@@ -415,9 +415,9 @@ SetResourceTexturesLODBias
   
   iVar2 = gohnd;
   puStack_c = (undefined1 *)0x6b4afb;
-  FUN_004058b0(matname);
+  _System_LStrAddRef(matname);
   puStack_c = (undefined1 *)0x6b4b03;
-  FUN_004058b0(matlib);
+  _System_LStrAddRef(matlib);
   puStack_10 = &LAB_006b4bd5;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;

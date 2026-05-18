@@ -643,7 +643,7 @@ int __stdcall GetPlayerCountOfGroupsByHandle(int plhandle)
 
 
 // --- GetPlayerCountOfGroupsByName  @00699cec  body=102  c=0/6 ---
-//   callees: FUN_004058b0, FUN_00425ddc, FUN_0078f90c, GetDMScriptRoot, GetPlayersCollection, _System_LStrClr
+//   callees: FUN_00425ddc, FUN_0078f90c, GetDMScriptRoot, GetPlayersCollection, _System_LStrAddRef, _System_LStrClr
 
 
 /* DWS-native: function GetPlayerCountOfGroupsByName(plname: String): Integer */
@@ -660,7 +660,7 @@ int __stdcall GetPlayerCountOfGroupsByName(char *plname)
   undefined1 *puStack_c;
   
   puStack_c = (undefined1 *)0x699cf8;
-  FUN_004058b0(plname);
+  _System_LStrAddRef(plname);
   puStack_10 = &LAB_00699d52;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
@@ -870,7 +870,7 @@ float __stdcall GetPlayerFloatValueIndByHandle(int plhandle,int index)
 
 
 // --- GetPlayerGRHandleInArmyByHandle  @00696690  body=84  c=0/4 ---
-//   callees: FUN_0078a3f4, FUN_007b03c0, GetDMScriptRoot, ValidatePlayerHandle
+//   callees: FUN_0078a3f4, GetDMScriptRoot, ValidatePlayerHandle, _GroupStruct_GetHandle
 
 
 /* DWS-native: function GetPlayerGRHandleInArmyByHandle(plhandle: Integer; armyindex: Integer;
@@ -890,11 +890,11 @@ GetPlayerGRHandleInArmyByHandle(int plhandle,int armyindex,int groupindex,bool e
   }
   else if (enemyarmy) {
     FUN_0078a3f4(*(undefined4 *)(iVar1 + 0x6c),armyindex,groupindex);
-    iVar1 = FUN_007b03c0();
+    iVar1 = _GroupStruct_GetHandle();
   }
   else {
     FUN_0078a3f4(*(undefined4 *)(iVar1 + 0x68),armyindex,groupindex);
-    iVar1 = FUN_007b03c0();
+    iVar1 = _GroupStruct_GetHandle();
   }
   return iVar1;
 }
@@ -951,7 +951,7 @@ char * __stdcall GetPlayerGlobalBeforeSaveStateName(int plhnd)
 
 
 // --- GetPlayerGrHandle  @006973d4  body=36  c=0/3 ---
-//   callees: FUN_00705ea4, FUN_007b03c0, GetDMScriptRoot
+//   callees: FUN_00705ea4, GetDMScriptRoot, _GroupStruct_GetHandle
 
 
 /* DWS-native: function GetPlayerGrHandle(const playername: String; const groupname: String):
@@ -969,14 +969,14 @@ int __stdcall GetPlayerGrHandle(char *playername,char *groupname)
     iVar2 = 0;
   }
   else {
-    iVar2 = FUN_007b03c0();
+    iVar2 = _GroupStruct_GetHandle();
   }
   return iVar2;
 }
 
 
 // --- GetPlayerGrHandleByHandle  @006973f8  body=48  c=0/4 ---
-//   callees: FUN_007b03c0, FUN_007c0104, GetDMScriptRoot, ValidatePlayerHandle
+//   callees: FUN_007c0104, GetDMScriptRoot, ValidatePlayerHandle, _GroupStruct_GetHandle
 
 
 /* DWS-native: function GetPlayerGrHandleByHandle(const playerhandle: Integer; const groupname:
@@ -995,7 +995,7 @@ int __stdcall GetPlayerGrHandleByHandle(int playerhandle,char *groupname)
   }
   else {
     FUN_007c0104(*(undefined4 *)(iVar1 + 0x30),groupname);
-    iVar1 = FUN_007b03c0();
+    iVar1 = _GroupStruct_GetHandle();
   }
   return iVar1;
 }
@@ -2278,7 +2278,7 @@ void __stdcall SetPlayerFloatValueIndByHandle(int plhandle,int index,float value
 
 
 // --- SetPlayerGlobalAfterLoadStateName  @0069a178  body=78  c=0/5 ---
-//   callees: FUN_004058b0, GetDMScriptRoot, ValidatePlayerHandle, _System_LStrAsg, _System_LStrClr
+//   callees: GetDMScriptRoot, ValidatePlayerHandle, _System_LStrAddRef, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: procedure SetPlayerGlobalAfterLoadStateName(plhnd: Integer; state: String) */
@@ -2294,7 +2294,7 @@ void __stdcall SetPlayerGlobalAfterLoadStateName(int plhnd,char *state)
   undefined1 *puStack_c;
   
   puStack_c = (undefined1 *)0x69a184;
-  FUN_004058b0(state);
+  _System_LStrAddRef(state);
   puStack_10 = &LAB_0069a1c6;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
@@ -2313,7 +2313,7 @@ void __stdcall SetPlayerGlobalAfterLoadStateName(int plhnd,char *state)
 
 
 // --- SetPlayerGlobalBeforeSaveStateName  @0069a0e8  body=78  c=0/5 ---
-//   callees: FUN_004058b0, GetDMScriptRoot, ValidatePlayerHandle, _System_LStrAsg, _System_LStrClr
+//   callees: GetDMScriptRoot, ValidatePlayerHandle, _System_LStrAddRef, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: procedure SetPlayerGlobalBeforeSaveStateName(plhnd: Integer; state: String) */
@@ -2329,7 +2329,7 @@ void __stdcall SetPlayerGlobalBeforeSaveStateName(int plhnd,char *state)
   undefined1 *puStack_c;
   
   puStack_c = (undefined1 *)0x69a0f4;
-  FUN_004058b0(state);
+  _System_LStrAddRef(state);
   puStack_10 = &LAB_0069a136;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
@@ -2348,7 +2348,7 @@ void __stdcall SetPlayerGlobalBeforeSaveStateName(int plhnd,char *state)
 
 
 // --- SetPlayerGroupsAfterLoadStateName  @0069a298  body=78  c=0/5 ---
-//   callees: FUN_004058b0, GetDMScriptRoot, ValidatePlayerHandle, _System_LStrAsg, _System_LStrClr
+//   callees: GetDMScriptRoot, ValidatePlayerHandle, _System_LStrAddRef, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: procedure SetPlayerGroupsAfterLoadStateName(plhnd: Integer; state: String) */
@@ -2364,7 +2364,7 @@ void __stdcall SetPlayerGroupsAfterLoadStateName(int plhnd,char *state)
   undefined1 *puStack_c;
   
   puStack_c = (undefined1 *)0x69a2a4;
-  FUN_004058b0(state);
+  _System_LStrAddRef(state);
   puStack_10 = &LAB_0069a2e6;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
@@ -2383,7 +2383,7 @@ void __stdcall SetPlayerGroupsAfterLoadStateName(int plhnd,char *state)
 
 
 // --- SetPlayerGroupsBeforeSaveStateName  @0069a208  body=78  c=0/5 ---
-//   callees: FUN_004058b0, GetDMScriptRoot, ValidatePlayerHandle, _System_LStrAsg, _System_LStrClr
+//   callees: GetDMScriptRoot, ValidatePlayerHandle, _System_LStrAddRef, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: procedure SetPlayerGroupsBeforeSaveStateName(plhnd: Integer; state: String) */
@@ -2399,7 +2399,7 @@ void __stdcall SetPlayerGroupsBeforeSaveStateName(int plhnd,char *state)
   undefined1 *puStack_c;
   
   puStack_c = (undefined1 *)0x69a214;
-  FUN_004058b0(state);
+  _System_LStrAddRef(state);
   puStack_10 = &LAB_0069a256;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;

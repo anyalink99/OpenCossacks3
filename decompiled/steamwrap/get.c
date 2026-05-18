@@ -185,7 +185,7 @@ int __stdcall SteamwrapGetAccountTypeFromSteamID(undefined *steamid)
 
 
 // --- SteamwrapGetAchievement  @006f9a80  body=89  c=0/3 ---
-//   callees: FUN_004058b0, _System_LStrClr, thunk_FUN_004058cc
+//   callees: _System_LStrAddRef, _System_LStrClr, thunk_FUN_004058cc
 
 
 /* DWS-native: function SteamwrapGetAchievement(name: string; var achieved: boolean): boolean */
@@ -200,7 +200,7 @@ bool __stdcall SteamwrapGetAchievement(char *name,bool *achieved)
   undefined1 *puStack_c;
   
   puStack_c = (undefined1 *)0x6f9a8c;
-  FUN_004058b0(name);
+  _System_LStrAddRef(name);
   puStack_10 = &LAB_006f9ad9;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
@@ -218,7 +218,7 @@ bool __stdcall SteamwrapGetAchievement(char *name,bool *achieved)
 
 
 // --- SteamwrapGetAchievementAchievedPercent  @006fa478  body=89  c=0/3 ---
-//   callees: FUN_004058b0, _System_LStrClr, thunk_FUN_004058cc
+//   callees: _System_LStrAddRef, _System_LStrClr, thunk_FUN_004058cc
 
 
 /* DWS-native: function SteamwrapGetAchievementAchievedPercent(name: string; var percent: float):
@@ -234,7 +234,7 @@ bool __stdcall SteamwrapGetAchievementAchievedPercent(char *name,float *percent)
   undefined1 *puStack_c;
   
   puStack_c = (undefined1 *)0x6fa484;
-  FUN_004058b0(name);
+  _System_LStrAddRef(name);
   puStack_10 = &LAB_006fa4d1;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
@@ -252,7 +252,7 @@ bool __stdcall SteamwrapGetAchievementAchievedPercent(char *name,float *percent)
 
 
 // --- SteamwrapGetAchievementAndUnlockTime  @006f9bb0  body=93  c=0/3 ---
-//   callees: FUN_004058b0, _System_LStrClr, thunk_FUN_004058cc
+//   callees: _System_LStrAddRef, _System_LStrClr, thunk_FUN_004058cc
 
 
 /* DWS-native: function SteamwrapGetAchievementAndUnlockTime(name: string; var achieved: boolean;
@@ -268,7 +268,7 @@ bool __stdcall SteamwrapGetAchievementAndUnlockTime(char *name,bool *achieved,in
   undefined1 *puStack_c;
   
   puStack_c = (undefined1 *)0x6f9bbc;
-  FUN_004058b0(name);
+  _System_LStrAddRef(name);
   puStack_10 = &LAB_006f9c0d;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
@@ -286,7 +286,7 @@ bool __stdcall SteamwrapGetAchievementAndUnlockTime(char *name,bool *achieved,in
 
 
 // --- SteamwrapGetAchievementDisplayAttribute  @006f9c98  body=122  c=0/5 ---
-//   callees: FUN_004055f8, FUN_004058b0, _System_LStrArrayClr, _System_LStrClr, thunk_FUN_004058cc
+//   callees: FUN_004055f8, _System_LStrAddRef, _System_LStrArrayClr, _System_LStrClr, thunk_FUN_004058cc
 
 
 /* DWS-native: function SteamwrapGetAchievementDisplayAttribute(name, key: string): string */
@@ -303,9 +303,9 @@ char * __stdcall SteamwrapGetAchievementDisplayAttribute(char *name,char *key)
   undefined1 *puStack_c;
   
   puStack_c = (undefined1 *)0x6f9ca7;
-  FUN_004058b0(key);
+  _System_LStrAddRef(key);
   puStack_c = (undefined1 *)0x6f9caf;
-  FUN_004058b0(in_stack_0000000c);
+  _System_LStrAddRef(in_stack_0000000c);
   puStack_10 = &LAB_006f9d12;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
@@ -330,7 +330,7 @@ char * __stdcall SteamwrapGetAchievementDisplayAttribute(char *name,char *key)
 
 
 // --- SteamwrapGetAchievementIcon  @006f9c34  body=83  c=0/3 ---
-//   callees: FUN_004058b0, _System_LStrClr, thunk_FUN_004058cc
+//   callees: _System_LStrAddRef, _System_LStrClr, thunk_FUN_004058cc
 
 
 /* DWS-native: function SteamwrapGetAchievementIcon(name: string): integer */
@@ -345,7 +345,7 @@ int __stdcall SteamwrapGetAchievementIcon(char *name)
   undefined1 *puStack_c;
   
   puStack_c = (undefined1 *)0x6f9c40;
-  FUN_004058b0(name);
+  _System_LStrAddRef(name);
   puStack_10 = &LAB_006f9c87;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
@@ -779,7 +779,7 @@ bool __stdcall SteamwrapGetEncryptedAppTicket(undefined **ticket,int maxticket,i
 
 
 // --- SteamwrapGetEnteredGamepadTextInput  @006f9258  body=89  c=0/3 ---
-//   callees: FUN_004058b0, _System_LStrClr, thunk_FUN_004058cc
+//   callees: _System_LStrAddRef, _System_LStrClr, thunk_FUN_004058cc
 
 
 /* DWS-native: function SteamwrapGetEnteredGamepadTextInput(text: string; ctext: integer): boolean
@@ -795,7 +795,7 @@ bool __stdcall SteamwrapGetEnteredGamepadTextInput(char *text,int ctext)
   undefined1 *puStack_c;
   
   puStack_c = (undefined1 *)0x6f9264;
-  FUN_004058b0(text);
+  _System_LStrAddRef(text);
   puStack_10 = &LAB_006f92b1;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
@@ -851,7 +851,7 @@ int __stdcall SteamwrapGetGameBadgeLevel(int series,bool foil)
 
 
 // --- SteamwrapGetGlobalStatDouble  @006fa598  body=108  c=0/4 ---
-//   callees: FUN_00402e7c, FUN_004058b0, _System_LStrClr, thunk_FUN_004058cc
+//   callees: FUN_00402e7c, _System_LStrAddRef, _System_LStrClr, thunk_FUN_004058cc
 
 
 /* DWS-native: function SteamwrapGetGlobalStatDouble(statname: string; var data: pointer): boolean
@@ -870,7 +870,7 @@ bool __stdcall SteamwrapGetGlobalStatDouble(char *statname,undefined **data)
   
   ppuVar1 = data;
   puStack_c = (undefined1 *)0x6fa5a7;
-  FUN_004058b0(statname);
+  _System_LStrAddRef(statname);
   puStack_10 = &LAB_006fa604;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
@@ -893,7 +893,7 @@ bool __stdcall SteamwrapGetGlobalStatDouble(char *statname,undefined **data)
 
 
 // --- SteamwrapGetGlobalStatHistoryDouble  @006fa694  body=112  c=0/4 ---
-//   callees: FUN_00402e7c, FUN_004058b0, _System_LStrClr, thunk_FUN_004058cc
+//   callees: FUN_00402e7c, _System_LStrAddRef, _System_LStrClr, thunk_FUN_004058cc
 
 
 /* DWS-native: function SteamwrapGetGlobalStatHistoryDouble(statname: string; var data: pointer;
@@ -912,7 +912,7 @@ int __stdcall SteamwrapGetGlobalStatHistoryDouble(char *statname,undefined **dat
   
   ppuVar1 = data;
   puStack_c = (undefined1 *)0x6fa6a3;
-  FUN_004058b0(statname);
+  _System_LStrAddRef(statname);
   puStack_10 = &LAB_006fa704;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
@@ -935,7 +935,7 @@ int __stdcall SteamwrapGetGlobalStatHistoryDouble(char *statname,undefined **dat
 
 
 // --- SteamwrapGetGlobalStatHistoryInt64  @006fa614  body=112  c=0/4 ---
-//   callees: FUN_00402e7c, FUN_004058b0, _System_LStrClr, thunk_FUN_004058cc
+//   callees: FUN_00402e7c, _System_LStrAddRef, _System_LStrClr, thunk_FUN_004058cc
 
 
 /* DWS-native: function SteamwrapGetGlobalStatHistoryInt64(statname: string; var data: pointer;
@@ -954,7 +954,7 @@ int __stdcall SteamwrapGetGlobalStatHistoryInt64(char *statname,undefined **data
   
   ppuVar1 = data;
   puStack_c = (undefined1 *)0x6fa623;
-  FUN_004058b0(statname);
+  _System_LStrAddRef(statname);
   puStack_10 = &LAB_006fa684;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
@@ -977,7 +977,7 @@ int __stdcall SteamwrapGetGlobalStatHistoryInt64(char *statname,undefined **data
 
 
 // --- SteamwrapGetGlobalStatInt64  @006fa51c  body=108  c=0/4 ---
-//   callees: FUN_00402e7c, FUN_004058b0, _System_LStrClr, thunk_FUN_004058cc
+//   callees: FUN_00402e7c, _System_LStrAddRef, _System_LStrClr, thunk_FUN_004058cc
 
 
 /* DWS-native: function SteamwrapGetGlobalStatInt64(statname: string; var data: pointer): boolean */
@@ -995,7 +995,7 @@ bool __stdcall SteamwrapGetGlobalStatInt64(char *statname,undefined **data)
   
   ppuVar1 = data;
   puStack_c = (undefined1 *)0x6fa52b;
-  FUN_004058b0(statname);
+  _System_LStrAddRef(statname);
   puStack_10 = &LAB_006fa588;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
@@ -1417,7 +1417,7 @@ int __stdcall SteamwrapGetServerRealTime(void)
 
 
 // --- SteamwrapGetStatFloat  @006f98d8  body=89  c=0/3 ---
-//   callees: FUN_004058b0, _System_LStrClr, thunk_FUN_004058cc
+//   callees: _System_LStrAddRef, _System_LStrClr, thunk_FUN_004058cc
 
 
 /* DWS-native: function SteamwrapGetStatFloat(name: string; var data: float): boolean */
@@ -1432,7 +1432,7 @@ bool __stdcall SteamwrapGetStatFloat(char *name,float *data)
   undefined1 *puStack_c;
   
   puStack_c = (undefined1 *)0x6f98e4;
-  FUN_004058b0(name);
+  _System_LStrAddRef(name);
   puStack_10 = &LAB_006f9931;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
@@ -1450,7 +1450,7 @@ bool __stdcall SteamwrapGetStatFloat(char *name,float *data)
 
 
 // --- SteamwrapGetStatInt32  @006f9870  body=89  c=0/3 ---
-//   callees: FUN_004058b0, _System_LStrClr, thunk_FUN_004058cc
+//   callees: _System_LStrAddRef, _System_LStrClr, thunk_FUN_004058cc
 
 
 /* DWS-native: function SteamwrapGetStatInt32(name: string; var data: integer): boolean */
@@ -1465,7 +1465,7 @@ bool __stdcall SteamwrapGetStatInt32(char *name,int *data)
   undefined1 *puStack_c;
   
   puStack_c = (undefined1 *)0x6f987c;
-  FUN_004058b0(name);
+  _System_LStrAddRef(name);
   puStack_10 = &LAB_006f98c9;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
@@ -1612,7 +1612,7 @@ int __stdcall SteamwrapGetUniverseFromSteamID(undefined *steamid)
 
 
 // --- SteamwrapGetUserAchievement  @006f9f14  body=105  c=0/3 ---
-//   callees: FUN_004058b0, _System_LStrClr, thunk_FUN_004058cc
+//   callees: _System_LStrAddRef, _System_LStrClr, thunk_FUN_004058cc
 
 
 /* DWS-native: function SteamwrapGetUserAchievement(const steamiduser: pointer; name: string; var
@@ -1628,7 +1628,7 @@ bool __stdcall SteamwrapGetUserAchievement(undefined *steamiduser,char *name,boo
   undefined1 *puStack_c;
   
   puStack_c = (undefined1 *)0x6f9f23;
-  FUN_004058b0(name);
+  _System_LStrAddRef(name);
   puStack_10 = &LAB_006f9f7d;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
@@ -1646,7 +1646,7 @@ bool __stdcall SteamwrapGetUserAchievement(undefined *steamiduser,char *name,boo
 
 
 // --- SteamwrapGetUserAchievementAndUnlockTime  @006f9f8c  body=109  c=0/3 ---
-//   callees: FUN_004058b0, _System_LStrClr, thunk_FUN_004058cc
+//   callees: _System_LStrAddRef, _System_LStrClr, thunk_FUN_004058cc
 
 
 /* DWS-native: function SteamwrapGetUserAchievementAndUnlockTime(const steamiduser: pointer; name:
@@ -1664,7 +1664,7 @@ SteamwrapGetUserAchievementAndUnlockTime
   undefined1 *puStack_c;
   
   puStack_c = (undefined1 *)0x6f9f9b;
-  FUN_004058b0(name);
+  _System_LStrAddRef(name);
   puStack_10 = &LAB_006f9ff9;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
@@ -1705,7 +1705,7 @@ bool __stdcall SteamwrapGetUserDataFolder(char **buffer,int cbuffer)
 
 
 // --- SteamwrapGetUserStatFloat  @006f9e9c  body=105  c=0/3 ---
-//   callees: FUN_004058b0, _System_LStrClr, thunk_FUN_004058cc
+//   callees: _System_LStrAddRef, _System_LStrClr, thunk_FUN_004058cc
 
 
 /* DWS-native: function SteamwrapGetUserStatFloat(const steamiduser: pointer; name: string; var
@@ -1721,7 +1721,7 @@ bool __stdcall SteamwrapGetUserStatFloat(undefined *steamiduser,char *name,float
   undefined1 *puStack_c;
   
   puStack_c = (undefined1 *)0x6f9eab;
-  FUN_004058b0(name);
+  _System_LStrAddRef(name);
   puStack_10 = &LAB_006f9f05;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
@@ -1739,7 +1739,7 @@ bool __stdcall SteamwrapGetUserStatFloat(undefined *steamiduser,char *name,float
 
 
 // --- SteamwrapGetUserStatInt32  @006f9e24  body=105  c=0/3 ---
-//   callees: FUN_004058b0, _System_LStrClr, thunk_FUN_004058cc
+//   callees: _System_LStrAddRef, _System_LStrClr, thunk_FUN_004058cc
 
 
 /* DWS-native: function SteamwrapGetUserStatInt32(const steamiduser: pointer; name: string; var
@@ -1755,7 +1755,7 @@ bool __stdcall SteamwrapGetUserStatInt32(undefined *steamiduser,char *name,int *
   undefined1 *puStack_c;
   
   puStack_c = (undefined1 *)0x6f9e33;
-  FUN_004058b0(name);
+  _System_LStrAddRef(name);
   puStack_10 = &LAB_006f9e8d;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;

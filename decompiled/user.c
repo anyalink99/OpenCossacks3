@@ -257,7 +257,7 @@ int __stdcall GetUserProfileStateMachineHandle(void)
 
 
 // --- GetUserStretchGroupByIndex  @006ab5fc  body=81  c=0/4 ---
-//   callees: FUN_0079ac88, FUN_0079af6c, FUN_007b03c0, GetDMScriptRoot
+//   callees: FUN_0079ac88, FUN_0079af6c, GetDMScriptRoot, _GroupStruct_GetHandle
 
 
 /* DWS-native: function GetUserStretchGroupByIndex(index: integer): Integer */
@@ -275,7 +275,7 @@ int __stdcall GetUserStretchGroupByIndex(int index)
       puVar1 = GetDMScriptRoot();
       iVar2 = FUN_0079ac88(*(undefined4 *)
                             (*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0x130) + 4),index);
-      iVar2 = FUN_007b03c0(*(undefined4 *)(iVar2 + 4));
+      iVar2 = _GroupStruct_GetHandle(*(undefined4 *)(iVar2 + 4));
       return iVar2;
     }
   }

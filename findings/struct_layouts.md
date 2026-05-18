@@ -90,7 +90,83 @@
 Не типизировано (мало usages: 4 для chain'а, два getter/setter'а). Можно
 будет позже, если разберёмся для чего GlobalMapGen реально используется.
 
-## 4. План работы со struct'ами
+## 4. `TStateMachine`
+
+Per-entity FSM объект. Резолвится через `ValidateStateMachineHandle(root, handle)`.
+
+| Offset | Тип | Имя | Заметки |
+|---:|---|---|---|
+| `+0x08` | `void*` | `current_state` | Указатель на state record. Имя state'а — это `current_state.+0x08` (PChar) |
+| `+0x10` | `int` | `taghandle` | Текущий контекст исполнения (handle вызывающего) |
+| `+0x18` | `void*` | `variables` | Указатель на коллекцию переменных |
+| `+0x24` | `int` | `current_state_index` | Используется для short-circuit в state-by-name lookup |
+
+State record (которое лежит по `current_state`):
+- `+0x08` — name (PChar)
+- `+0x10` — обработчик/код
+
+Размер struct'а — минимум 0x28; типизирован как 0x40 в Ghidra `/Cossacks/TStateMachine`.
+
+## 5. `TList` — Delphi standard container
+
+Стандартная Delphi `TList` из `classes.pas`. ~250+ usages в коде (через `_TList_GetItem`).
+
+| Offset | Тип | Имя |
+|---:|---|---|
+| `+0x00` | `void*` | vtable |
+| `+0x04` | `void**` | `items` (массив указателей) |
+| `+0x08` | `int` | `count` |
+| `+0x0c` | `int` | `capacity` |
+
+Типизирован как `/Cossacks/TList` (0x10 байт).
+
+## 6. `TGameObject` — partial
+
+Базовый объект юнита/здания. Резолвится через `ValidateGameObjectHandle(root, handle)`.
+
+| Offset | Тип | Имя | Источник |
+|---:|---|---|---|
+| `+0x44` | `TTransform*` | `transform` | Все `GetGameObjectPosition*ByHandle` (читают `transform.position_x/y/z`) |
+| `+0x64` | byte | `visible_byte` | `GetGameObjectVisibleByHandle` |
+| `+0xa8` | int | `player_handle` | `GetGameObjectPlayerHandleByHandle`, `GetGameObjectIndexByHandle` |
+| `+0xac` | `void*` | `group_struct` | `GetGameObjectGrHandleByHandle` (через `_GroupStruct_GetHandle`) |
+| `+0xc8` | `void*` | `sync_wrapper` | `_TGameObject_GetSyncContext` через цепочку `+0xc8.+0x28.+0x10` |
+| `+0x150` | byte | `picked_byte` | `GetGameObjectPickedByHandle` |
+| `+0x174` | int | `unique_id` | `GetGameObjectUniqueIdByHandle` |
+| `+0x188` | int | `states_tag` | `GetGameObjectStatesTagByHandle` |
+
+Размер: минимум 0x190; типизирован как 0x200 в `/Cossacks/TGameObject`.
+
+**Vtable методы (видимые в `SetGameObjectPositionByHandle`):**
+- `vtable[+0xa4]` — обработчик после изменения позиции
+- `vtable[+0xa8]` — аналогичный (вероятно update transform-chain)
+
+## 7. `TTransform` — позиция/ориентация (sub-struct TGameObject.+0x44)
+
+| Offset | Тип | Имя |
+|---:|---|---|
+| `+0x1c` | float | `position_x` |
+| `+0x20` | float | `position_y` |
+| `+0x24` | float | `position_z` |
+
+Остальное (rotation, scale) не разобрано.
+
+## 8. `TStream` — буфер записи RecordManager
+
+Используется RecordManager для `RecordCustomWrite*` и `RecordCustomRead*`. Layout определён из `_Stream_WriteBit`, `_Stream_WriteBytes`.
+
+| Offset | Тип | Имя | Заметки |
+|---:|---|---|---|
+| `+0x08` | `void*` | `buffer` | Указатель на данные |
+| `+0x0c` | int | `position` | Текущая позиция/размер записанного |
+| `+0x14` | byte | `bit_accumulator` | Для bit-packing |
+| `+0x15` | byte | `bit_mask` | Маска для битов; начинается с `0x01`, сдвигается влево, обнуляется после 8 бит (flush) |
+
+В RecordManager:
+- `+0x118` — current **write** stream pointer
+- `+0x128` — current **read** stream pointer
+
+## 9. План работы со struct'ами
 
 Структуры типизируются **по запросу**: когда мы расследуем конкретную
 подсистему и в её декомпиляциях много `*(int *)(... + 0xXX)` — определяем

@@ -70,7 +70,7 @@ bool __stdcall GetGameObjectStateMachineActiveByHandle(int gohandle)
 
 
 // --- GetGameObjectStateMachineEnabledByHandle  @0064d994  body=33  c=0/3 ---
-//   callees: FUN_007c330c, GetDMScriptRoot, ValidateGameObjectHandle
+//   callees: GetDMScriptRoot, ValidateGameObjectHandle, _TGameObject_IsSyncContextValid
 
 
 /* DWS-native: function GetGameObjectStateMachineEnabledByHandle(gohandle: Integer): Boolean */
@@ -88,14 +88,14 @@ bool __stdcall GetGameObjectStateMachineEnabledByHandle(int gohandle)
     uVar1 = 0;
   }
   else {
-    uVar1 = FUN_007c330c();
+    uVar1 = _TGameObject_IsSyncContextValid();
   }
   return (bool)uVar1;
 }
 
 
 // --- GetGameObjectStateMachineHandle  @006c52dc  body=39  c=0/3 ---
-//   callees: FUN_007c32ec, GetDMScriptRoot, ValidateGameObjectHandle
+//   callees: GetDMScriptRoot, ValidateGameObjectHandle, _TGameObject_GetSyncContext
 
 
 /* DWS-native: function GetGameObjectStateMachineHandle(const gohnd: Integer): Integer */
@@ -112,7 +112,7 @@ int __stdcall GetGameObjectStateMachineHandle(int gohnd)
     iVar1 = 0;
   }
   else {
-    iVar1 = FUN_007c32ec(iVar1);
+    iVar1 = _TGameObject_GetSyncContext(iVar1);
   }
   return iVar1;
 }
@@ -143,7 +143,7 @@ int __stdcall GetGameObjectStateMachineIntervalByHandle(int gohandle)
 
 
 // --- GetGameObjectStateNameByHandle  @006480a0  body=51  c=0/4 ---
-//   callees: FUN_007c342c, GetDMScriptRoot, ValidateGameObjectHandle, _System_LStrClr
+//   callees: GetDMScriptRoot, ValidateGameObjectHandle, _System_LStrClr, _TGameObject_GetStateName
 
 
 /* DWS-native: function GetGameObjectStateNameByHandle(gohandle: Integer): String */
@@ -162,7 +162,7 @@ char * __stdcall GetGameObjectStateNameByHandle(int gohandle)
     pcVar2 = _System_LStrClr((char **)gohandle);
   }
   else {
-    pcVar2 = (char *)FUN_007c342c(iVar1,gohandle);
+    pcVar2 = (char *)_TGameObject_GetStateName(iVar1,gohandle);
   }
   return pcVar2;
 }

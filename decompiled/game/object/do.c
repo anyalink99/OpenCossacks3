@@ -41,7 +41,7 @@ void __stdcall GameObjectDoFastFrmAnimProgressChildrenByHandle(int gohandle)
 
 
 // --- GameObjectDoProcessFriendsStateLogic1  @0065405c  body=605  c=0/18 ---
-//   callees: FUN_0078eb78, FUN_007c32ec, FUN_007c7eac, FUN_007ca4f8, FUN_007cc808, FUN_007ce3c0, FUN_007ce3cc, FUN_00863934, ... +10 more
+//   callees: FUN_0078eb78, FUN_007c7eac, FUN_007ca4f8, FUN_007cc808, FUN_007ce3c0, FUN_007ce3cc, FUN_00863934, FUN_00863e74, ... +10 more
 
 
 /* DWS-native: procedure GameObjectDoProcessFriendsStateLogic1(const gohandle, ffov, fcoltag_equal,
@@ -90,10 +90,11 @@ GameObjectDoProcessFriendsStateLogic1
       FUN_00864350(*(undefined4 *)(iVar5 + 0x18),fgroupstackindextoincval,iVar6 + 1);
     }
     *(int *)(iVar4 + 0x170) = fcoltagtoset;
-    local_14 = FUN_00863c3c(*(undefined4 *)(*(int *)(*(int *)(iVar4 + 200) + 0x28) + 0x10),
-                            fexecutestate);
+    local_14 = _StateMachine_GetStateByName
+                         (*(undefined4 *)(*(int *)(*(int *)(iVar4 + 200) + 0x28) + 0x10),
+                          fexecutestate);
     if (local_14 != -1) {
-      uVar7 = FUN_007c32ec(iVar4);
+      uVar7 = _TGameObject_GetSyncContext(iVar4);
       FUN_00863934(uVar7,local_14);
     }
     puVar3 = GetDMScriptRoot();
@@ -127,8 +128,9 @@ GameObjectDoProcessFriendsStateLogic1
               FUN_007ca4f8(iVar6,local_14);
             }
             else {
-              local_14 = FUN_00863c3c(*(undefined4 *)(*(int *)(*(int *)(iVar6 + 200) + 0x28) + 0x10)
-                                      ,fexecutestate);
+              local_14 = _StateMachine_GetStateByName
+                                   (*(undefined4 *)(*(int *)(*(int *)(iVar6 + 200) + 0x28) + 0x10),
+                                    fexecutestate);
               if (local_14 != -1) {
                 FUN_007ca4f8(iVar6,local_14);
               }
@@ -247,7 +249,7 @@ void __stdcall GameObjectDoRayCastTerrainByHandle(int gohandle)
 
 
 // --- GetGameObjectDoFindEnemyStateLogic0  @006547ac  body=165  c=0/8 ---
-//   callees: FUN_0078ebd8, FUN_007c32ec, FUN_007c7eac, FUN_007ce3c0, FUN_007ce3cc, FUN_008642f8, GetDMScriptRoot, ValidateGameObjectHandle
+//   callees: FUN_0078ebd8, FUN_007c7eac, FUN_007ce3c0, FUN_007ce3cc, FUN_008642f8, GetDMScriptRoot, ValidateGameObjectHandle, _TGameObject_GetSyncContext
 
 
 /* DWS-native: function GetGameObjectDoFindEnemyStateLogic0(const gohandle: Integer;
@@ -281,7 +283,7 @@ GetGameObjectDoFindEnemyStateLogic0
         cVar2 = FUN_007c7eac(iVar5);
         if ((cVar2 != '\0') &&
            (cVar2 = FUN_0078ebd8(uVar1,*(undefined4 *)(iVar5 + 0xa8)), cVar2 != '\0')) {
-          uVar6 = FUN_007c32ec(iVar5);
+          uVar6 = _TGameObject_GetSyncContext(iVar5);
           iVar7 = FUN_008642f8(uVar6,fgameobjectstackindex);
           if (iVar7 != fgameobjectstackval_notequal) {
             return iVar5;

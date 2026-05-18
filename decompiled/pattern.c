@@ -332,7 +332,7 @@ void __stdcall ResetPatternMap(bool val)
 
 
 // --- SetPatternPlayerName  @006b8110  body=77  c=0/4 ---
-//   callees: FUN_004058b0, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
+//   callees: GetDMScriptRoot, _System_LStrAddRef, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: procedure SetPatternPlayerName(name: String) */
@@ -347,7 +347,7 @@ void __stdcall SetPatternPlayerName(char *name)
   undefined1 *puStack_8;
   
   puStack_8 = (undefined1 *)0x6b811b;
-  FUN_004058b0(name);
+  _System_LStrAddRef(name);
   puStack_c = &LAB_006b815d;
   uStack_10 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_10;

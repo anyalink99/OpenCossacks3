@@ -838,7 +838,7 @@ int __stdcall StateMachineGetPlrSMHandleByRaceInd(int raceind)
 
 
 // --- StateMachineGetStateHndByInd  @006c4ce4  body=42  c=0/3 ---
-//   callees: FUN_00863aa0, GetDMScriptRoot, ValidateStateMachineHandle
+//   callees: GetDMScriptRoot, ValidateStateMachineHandle, _StateMachine_GetStateByIndex
 
 
 /* DWS-native: function StateMachineGetStateHndByInd(const smhnd, stateind: Integer): Integer */
@@ -855,7 +855,7 @@ int __stdcall StateMachineGetStateHndByInd(int smhnd,int stateind)
     iVar1 = 0;
   }
   else {
-    iVar1 = FUN_00863aa0(iVar1,stateind);
+    iVar1 = _StateMachine_GetStateByIndex(iVar1,stateind);
   }
   return iVar1;
 }
@@ -887,7 +887,7 @@ int __stdcall StateMachineGetStateHndByName(int smhnd,char *statename)
 
 
 // --- StateMachineGetStateIndByName  @006c4cbc  body=37  c=0/3 ---
-//   callees: FUN_00863c3c, GetDMScriptRoot, ValidateStateMachineHandle
+//   callees: GetDMScriptRoot, ValidateStateMachineHandle, _StateMachine_GetStateByName
 
 
 /* DWS-native: function StateMachineGetStateIndByName(const smhnd: Integer; const statename:
@@ -905,7 +905,7 @@ int __stdcall StateMachineGetStateIndByName(int smhnd,char *statename)
     iVar1 = -1;
   }
   else {
-    iVar1 = FUN_00863c3c(iVar1,statename);
+    iVar1 = _StateMachine_GetStateByName(iVar1,statename);
   }
   return iVar1;
 }
@@ -1195,7 +1195,7 @@ int __stdcall StateMachineLibraryCodeSize(void)
 
 
 // --- StateMachineLibraryCompile  @006c4050  body=147  c=0/6 ---
-//   callees: FUN_0056a8a0, FUN_0056a934, FUN_00863a64, FUN_00863aa0, FUN_00863b54, GetDMScriptRoot
+//   callees: FUN_0056a8a0, FUN_0056a934, FUN_00863a64, FUN_00863b54, GetDMScriptRoot, _StateMachine_GetStateByIndex
 
 
 /* DWS-native: procedure StateMachineLibraryCompile() */
@@ -1225,10 +1225,10 @@ void __stdcall StateMachineLibraryCompile(void)
         if (-1 < iVar4 + -1) {
           iVar7 = 0;
           do {
-            iVar5 = FUN_00863aa0(iVar3,iVar7);
+            iVar5 = _StateMachine_GetStateByIndex(iVar3,iVar7);
             puVar1 = GetDMScriptRoot();
             if (iVar5 != *(int *)(*(int *)(puVar1 + 0x50) + 8)) {
-              piVar6 = (int *)FUN_00863aa0(iVar3,iVar7);
+              piVar6 = (int *)_StateMachine_GetStateByIndex(iVar3,iVar7);
               (**(code **)(*piVar6 + 0x20))();
             }
             iVar7 = iVar7 + 1;
@@ -1248,7 +1248,7 @@ void __stdcall StateMachineLibraryCompile(void)
 
 
 // --- StateMachineLibraryFlush  @006c40e4  body=147  c=0/6 ---
-//   callees: FUN_0056a8a0, FUN_0056a934, FUN_008639fc, FUN_00863aa0, FUN_00863b54, GetDMScriptRoot
+//   callees: FUN_0056a8a0, FUN_0056a934, FUN_008639fc, FUN_00863b54, GetDMScriptRoot, _StateMachine_GetStateByIndex
 
 
 /* DWS-native: procedure StateMachineLibraryFlush() */
@@ -1278,10 +1278,10 @@ void __stdcall StateMachineLibraryFlush(void)
         if (-1 < iVar4 + -1) {
           iVar7 = 0;
           do {
-            iVar5 = FUN_00863aa0(iVar3,iVar7);
+            iVar5 = _StateMachine_GetStateByIndex(iVar3,iVar7);
             puVar1 = GetDMScriptRoot();
             if (iVar5 != *(int *)(*(int *)(puVar1 + 0x50) + 8)) {
-              piVar6 = (int *)FUN_00863aa0(iVar3,iVar7);
+              piVar6 = (int *)_StateMachine_GetStateByIndex(iVar3,iVar7);
               (**(code **)(*piVar6 + 0x1c))();
             }
             iVar7 = iVar7 + 1;
@@ -1425,7 +1425,7 @@ void __stdcall StateMachineLoadFromFile(int handle,char *filename)
 
 
 // --- StateMachineLoadGlobal  @006c4178  body=178  c=0/7 ---
-//   callees: FUN_0056a8a0, FUN_0056a934, FUN_00707ddc, FUN_008639fc, FUN_00863aa0, FUN_00863b54, GetDMScriptRoot
+//   callees: FUN_0056a8a0, FUN_0056a934, FUN_00707ddc, FUN_008639fc, FUN_00863b54, GetDMScriptRoot, _StateMachine_GetStateByIndex
 
 
 /* DWS-native: procedure StateMachineLoadGlobal() */
@@ -1456,10 +1456,10 @@ void __stdcall StateMachineLoadGlobal(void)
         if (-1 < iVar5 + -1) {
           iVar8 = 0;
           do {
-            iVar6 = FUN_00863aa0(iVar4,iVar8);
+            iVar6 = _StateMachine_GetStateByIndex(iVar4,iVar8);
             puVar2 = GetDMScriptRoot();
             if (iVar6 != *(int *)(*(int *)(puVar2 + 0x50) + 8)) {
-              piVar7 = (int *)FUN_00863aa0(iVar4,iVar8);
+              piVar7 = (int *)_StateMachine_GetStateByIndex(iVar4,iVar8);
               (**(code **)(*piVar7 + 0x1c))();
             }
             iVar8 = iVar8 + 1;
@@ -1632,7 +1632,7 @@ void __stdcall StateMachineRegisterUnitsToLog(bool funcs,bool consts,bool vars,b
 
 
 // --- StateMachineReloadGUI  @006c48fc  body=255  c=0/9 ---
-//   callees: FUN_0076b7cc, FUN_00862740, FUN_00862854, FUN_00863aa0, FUN_00863b54, GetDMScriptRoot, GetGUIRoot, _System_LStrArrayClr, ... +1 more
+//   callees: FUN_0076b7cc, FUN_00862740, FUN_00862854, FUN_00863b54, GetDMScriptRoot, GetGUIRoot, _StateMachine_GetStateByIndex, _System_LStrArrayClr, ... +1 more
 
 
 /* DWS-native: procedure StateMachineReloadGUI */
@@ -1674,10 +1674,10 @@ void __stdcall StateMachineReloadGUI(void)
     if (-1 < iVar3 + -1) {
       iVar4 = 0;
       do {
-        uVar5 = FUN_00863aa0(obj,iVar4);
+        uVar5 = _StateMachine_GetStateByIndex(obj,iVar4);
         puVar2 = GetDMScriptRoot();
         puVar2 = GetGUIRoot(*(undefined **)(puVar2 + 0x4c));
-        piVar6 = (int *)FUN_00863aa0(*(undefined4 *)(puVar2 + 0x2c0),iVar4);
+        piVar6 = (int *)_StateMachine_GetStateByIndex(*(undefined4 *)(puVar2 + 0x2c0),iVar4);
         (**(code **)(*piVar6 + 4))(piVar6,uVar5);
         iVar4 = iVar4 + 1;
         iVar3 = iVar3 + -1;
@@ -1703,7 +1703,7 @@ void __stdcall StateMachineReloadGUI(void)
 
 
 // --- StateMachineReloadGlobal  @006c422c  body=178  c=0/7 ---
-//   callees: FUN_0056a8a0, FUN_0056a934, FUN_00707ddc, FUN_008639fc, FUN_00863aa0, FUN_00863b54, GetDMScriptRoot
+//   callees: FUN_0056a8a0, FUN_0056a934, FUN_00707ddc, FUN_008639fc, FUN_00863b54, GetDMScriptRoot, _StateMachine_GetStateByIndex
 
 
 /* DWS-native: procedure StateMachineReloadGlobal() */
@@ -1734,10 +1734,10 @@ void __stdcall StateMachineReloadGlobal(void)
         if (-1 < iVar5 + -1) {
           iVar8 = 0;
           do {
-            iVar6 = FUN_00863aa0(iVar4,iVar8);
+            iVar6 = _StateMachine_GetStateByIndex(iVar4,iVar8);
             puVar2 = GetDMScriptRoot();
             if (iVar6 != *(int *)(*(int *)(puVar2 + 0x50) + 8)) {
-              piVar7 = (int *)FUN_00863aa0(iVar4,iVar8);
+              piVar7 = (int *)_StateMachine_GetStateByIndex(iVar4,iVar8);
               (**(code **)(*piVar7 + 0x1c))();
             }
             iVar8 = iVar8 + 1;

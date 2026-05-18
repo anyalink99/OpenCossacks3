@@ -17,7 +17,7 @@
 // =============================================================== //
 
 // --- SteamwrapSetAchievement  @006f9ae8  body=83  c=0/3 ---
-//   callees: FUN_004058b0, _System_LStrClr, thunk_FUN_004058cc
+//   callees: _System_LStrAddRef, _System_LStrClr, thunk_FUN_004058cc
 
 
 /* DWS-native: function SteamwrapSetAchievement(name: string): boolean */
@@ -32,7 +32,7 @@ bool __stdcall SteamwrapSetAchievement(char *name)
   undefined1 *puStack_c;
   
   puStack_c = (undefined1 *)0x6f9af4;
-  FUN_004058b0(name);
+  _System_LStrAddRef(name);
   puStack_10 = &LAB_006f9b3b;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
@@ -143,7 +143,7 @@ void __stdcall SteamwrapSetProgressCallbacks(char *val)
 
 
 // --- SteamwrapSetStatFloat  @006f99a8  body=89  c=0/3 ---
-//   callees: FUN_004058b0, _System_LStrClr, thunk_FUN_004058cc
+//   callees: _System_LStrAddRef, _System_LStrClr, thunk_FUN_004058cc
 
 
 /* DWS-native: function SteamwrapSetStatFloat(name: string; data: float): boolean */
@@ -158,7 +158,7 @@ bool __stdcall SteamwrapSetStatFloat(char *name,float data)
   undefined1 *puStack_c;
   
   puStack_c = (undefined1 *)0x6f99b4;
-  FUN_004058b0(name);
+  _System_LStrAddRef(name);
   puStack_10 = &LAB_006f9a01;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
@@ -176,7 +176,7 @@ bool __stdcall SteamwrapSetStatFloat(char *name,float data)
 
 
 // --- SteamwrapSetStatInt32  @006f9940  body=89  c=0/3 ---
-//   callees: FUN_004058b0, _System_LStrClr, thunk_FUN_004058cc
+//   callees: _System_LStrAddRef, _System_LStrClr, thunk_FUN_004058cc
 
 
 /* DWS-native: function SteamwrapSetStatInt32(name: string; data: integer): boolean */
@@ -191,7 +191,7 @@ bool __stdcall SteamwrapSetStatInt32(char *name,int data)
   undefined1 *puStack_c;
   
   puStack_c = (undefined1 *)0x6f994c;
-  FUN_004058b0(name);
+  _System_LStrAddRef(name);
   puStack_10 = &LAB_006f9999;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;

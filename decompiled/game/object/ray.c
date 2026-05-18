@@ -423,7 +423,7 @@ void __stdcall SetGameObjectRayCastNormalizeFrameChangedByHandle(int gohandle,bo
 
 
 // --- SetGameObjectRayCastNotifyStateByHandle  @00652854  body=108  c=0/6 ---
-//   callees: FUN_004058b0, FUN_00846754, GetDMScriptRoot, ValidateGameObjectHandle, _System_LStrAsg, _System_LStrClr
+//   callees: FUN_00846754, GetDMScriptRoot, ValidateGameObjectHandle, _System_LStrAddRef, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: procedure SetGameObjectRayCastNotifyStateByHandle(const gohnd: Integer; val: String)
@@ -441,7 +441,7 @@ void __stdcall SetGameObjectRayCastNotifyStateByHandle(int gohnd,char *val)
   undefined1 *puStack_10;
   
   puStack_10 = (undefined1 *)0x652861;
-  FUN_004058b0(val);
+  _System_LStrAddRef(val);
   puStack_14 = &LAB_006528c0;
   uStack_18 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_18;

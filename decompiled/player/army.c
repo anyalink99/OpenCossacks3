@@ -1798,7 +1798,7 @@ int __stdcall PlayerArmyGroupSideLeftRight(int plhandle,int armyindex,bool enemy
 
 
 // --- PlayerArmySetNameByHandle  @00697788  body=114  c=0/6 ---
-//   callees: FUN_004058b0, FUN_0078a03c, GetDMScriptRoot, ValidatePlayerHandle, _System_LStrAsg, _System_LStrClr
+//   callees: FUN_0078a03c, GetDMScriptRoot, ValidatePlayerHandle, _System_LStrAddRef, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: procedure PlayerArmySetNameByHandle(plhandle: Integer; armyindex: Integer; enemyarmy:
@@ -1815,7 +1815,7 @@ void __stdcall PlayerArmySetNameByHandle(int plhandle,int armyindex,bool enemyar
   undefined1 *puStack_c;
   
   puStack_c = (undefined1 *)0x697794;
-  FUN_004058b0(name);
+  _System_LStrAddRef(name);
   puStack_10 = &LAB_006977fa;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
@@ -2185,7 +2185,7 @@ SetPlayerArmyStretchPosByHandle(int plhandle,int armyindex,bool enemyarmy,float 
 
 
 // --- SetPlayerArmyTagByHandle  @00699d98  body=113  c=0/6 ---
-//   callees: FUN_004058b0, FUN_0078a03c, GetDMScriptRoot, ValidatePlayerHandle, _System_LStrAsg, _System_LStrClr
+//   callees: FUN_0078a03c, GetDMScriptRoot, ValidatePlayerHandle, _System_LStrAddRef, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: procedure SetPlayerArmyTagByHandle(plhandle: Integer; armyindex: Integer; enemyarmy:
@@ -2202,7 +2202,7 @@ void __stdcall SetPlayerArmyTagByHandle(int plhandle,int armyindex,bool enemyarm
   undefined1 *puStack_c;
   
   puStack_c = (undefined1 *)0x699da4;
-  FUN_004058b0(ctag);
+  _System_LStrAddRef(ctag);
   puStack_10 = &LAB_00699e09;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;

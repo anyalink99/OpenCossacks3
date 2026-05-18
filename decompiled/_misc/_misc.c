@@ -1111,7 +1111,7 @@ void __stdcall BreakConnectionsByTrackNodes(float dist)
 
 
 // --- BreakWallByGOHandle  @006b23ec  body=106  c=0/5 ---
-//   callees: FUN_00747a50, FUN_007c7d48, GetDMScriptRoot, ValidateGameObjectHandle, _System_LStrClr
+//   callees: FUN_00747a50, GetDMScriptRoot, ValidateGameObjectHandle, _System_LStrClr, _TGameObject_GetCustomName
 
 
 /* DWS-native: procedure BreakWallByGOHandle(const gohandle: Integer) */
@@ -1138,7 +1138,7 @@ void __stdcall BreakWallByGOHandle(int gohandle)
     puVar2 = GetDMScriptRoot();
     iVar3 = ValidateGameObjectHandle(puVar2,gohandle);
     if (iVar3 != 0) {
-      FUN_007c7d48(iVar3,&local_8);
+      _TGameObject_GetCustomName(iVar3,&local_8);
       pcVar1 = local_8;
       puVar2 = GetDMScriptRoot();
       FUN_00747a50(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x168),pcVar1);
@@ -1534,7 +1534,7 @@ char * __stdcall ConsoleReadln(void)
 
 
 // --- ConsoleWrite  @00705a24  body=78  c=0/5 ---
-//   callees: FUN_0040383c, FUN_004056c8, FUN_004058b0, FUN_00405adc, _System_LStrClr
+//   callees: FUN_0040383c, FUN_004056c8, FUN_00405adc, _System_LStrAddRef, _System_LStrClr
 
 
 /* DWS-native: procedure ConsoleWrite(val: String) */
@@ -1548,7 +1548,7 @@ void __stdcall ConsoleWrite(char *val)
   undefined1 *puStack_8;
   
   puStack_8 = (undefined1 *)0x705a2f;
-  FUN_004058b0(val);
+  _System_LStrAddRef(val);
   puStack_c = &LAB_00705a72;
   uStack_10 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_10;
@@ -1565,7 +1565,7 @@ void __stdcall ConsoleWrite(char *val)
 
 
 // --- ConsoleWriteToFile  @00705bc4  body=67  c=0/3 ---
-//   callees: FUN_004058b0, FUN_0089a704, _System_LStrClr
+//   callees: FUN_0089a704, _System_LStrAddRef, _System_LStrClr
 
 
 /* DWS-native: procedure ConsoleWriteToFile(filename: String) */
@@ -1579,7 +1579,7 @@ void __stdcall ConsoleWriteToFile(char *filename)
   undefined1 *puStack_8;
   
   puStack_8 = (undefined1 *)0x705bcf;
-  FUN_004058b0(filename);
+  _System_LStrAddRef(filename);
   puStack_c = &LAB_00705c07;
   uStack_10 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_10;
@@ -1596,7 +1596,7 @@ void __stdcall ConsoleWriteToFile(char *filename)
 
 
 // --- ConsoleWriteln  @00705a80  body=94  c=0/5 ---
-//   callees: FUN_00403e68, FUN_00405780, FUN_004058b0, FUN_00405adc, _System_LStrClr
+//   callees: FUN_00403e68, FUN_00405780, FUN_00405adc, _System_LStrAddRef, _System_LStrClr
 
 
 /* DWS-native: procedure ConsoleWriteln(val: String) */
@@ -1610,7 +1610,7 @@ void __stdcall ConsoleWriteln(char *val)
   undefined1 *puStack_8;
   
   puStack_8 = (undefined1 *)0x705a8b;
-  FUN_004058b0(val);
+  _System_LStrAddRef(val);
   puStack_c = &LAB_00705ade;
   uStack_10 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_10;
@@ -1738,7 +1738,7 @@ bool __stdcall CreateFunction(char *funcargsdesc,undefined *addr)
 
 
 // --- CreateGroup  @00660c88  body=80  c=0/6 ---
-//   callees: FUN_0078ee04, FUN_0078f90c, FUN_007b03c0, GetDMScriptRoot, GetPlayersCollection, _System_LStrAsg
+//   callees: FUN_0078ee04, FUN_0078f90c, GetDMScriptRoot, GetPlayersCollection, _GroupStruct_GetHandle, _System_LStrAsg
 
 
 /* DWS-native: function CreateGroup(const playername: String; const groupname: String): Integer */
@@ -1764,7 +1764,7 @@ int __stdcall CreateGroup(char *playername,char *groupname)
   if (iVar2 != 0) {
     iVar3 = FUN_0078ee04();
     _System_LStrAsg((char **)(iVar3 + 0xc),groupname);
-    iVar3 = FUN_007b03c0(iVar3);
+    iVar3 = _GroupStruct_GetHandle(iVar3);
   }
   return iVar3;
 }
@@ -2155,7 +2155,7 @@ bool __stdcall DScriptIsSameTypeBase(undefined *typ1,undefined *typ2,bool compar
 
 
 // --- DScriptSetgDbgString0  @0060f2b0  body=60  c=0/3 ---
-//   callees: FUN_004058b0, _System_LStrAsg, _System_LStrClr
+//   callees: _System_LStrAddRef, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: procedure DScriptSetgDbgString0(arg: String) */
@@ -2169,7 +2169,7 @@ void __stdcall DScriptSetgDbgString0(char *arg)
   undefined1 *puStack_8;
   
   puStack_8 = (undefined1 *)0x60f2bb;
-  FUN_004058b0(arg);
+  _System_LStrAddRef(arg);
   puStack_c = &LAB_0060f2ec;
   uStack_10 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_10;
@@ -2993,7 +2993,7 @@ char * __stdcall FormatColorToHex4(float c0,float c1,float c2,float c3)
 
 
 // --- FormatGetJustTextWithoutTags  @0067d918  body=61  c=0/3 ---
-//   callees: FUN_004058b0, FUN_0053bd6c, _System_LStrClr
+//   callees: FUN_0053bd6c, _System_LStrAddRef, _System_LStrClr
 
 
 /* DWS-native: function FormatGetJustTextWithoutTags(const val: String; tag: String): String */
@@ -3009,7 +3009,7 @@ char * __stdcall FormatGetJustTextWithoutTags(char *val,char *tag)
   undefined1 *puStack_8;
   
   puStack_8 = (undefined1 *)0x67d923;
-  FUN_004058b0(in_stack_0000000c);
+  _System_LStrAddRef(in_stack_0000000c);
   puStack_c = &LAB_0067d955;
   uStack_10 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_10;
@@ -3024,7 +3024,7 @@ char * __stdcall FormatGetJustTextWithoutTags(char *val,char *tag)
 
 
 // --- FormatHexToColor3  @0067da00  body=105  c=0/4 ---
-//   callees: FUN_004058b0, FUN_004a2144, FUN_0089ab14, _System_LStrClr
+//   callees: FUN_004a2144, FUN_0089ab14, _System_LStrAddRef, _System_LStrClr
 
 
 /* DWS-native: procedure FormatHexToColor3(hex: String; var c0, c1, c2: Float) */
@@ -3048,7 +3048,7 @@ void __stdcall FormatHexToColor3(char *hex,float *c0,float c1,float c2)
   fVar2 = c1;
   pfVar1 = c0;
   puStack_2c = (undefined1 *)0x67da1a;
-  FUN_004058b0(hex);
+  _System_LStrAddRef(hex);
   puStack_30 = &LAB_0067da69;
   uStack_34 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_34;
@@ -3067,7 +3067,7 @@ void __stdcall FormatHexToColor3(char *hex,float *c0,float c1,float c2)
 
 
 // --- FormatHexToColor4  @0067da7c  body=118  c=0/4 ---
-//   callees: FUN_004058b0, FUN_004a21e8, FUN_0089acb0, _System_LStrClr
+//   callees: FUN_004a21e8, FUN_0089acb0, _System_LStrAddRef, _System_LStrClr
 
 
 /* DWS-native: procedure FormatHexToColor4(hex: String; var c0, c1, c2, c3: Float) */
@@ -3092,7 +3092,7 @@ void __stdcall FormatHexToColor4(char *hex,float *c0,float c1,float c2,float c3)
   fVar2 = c1;
   pfVar1 = c0;
   puStack_34 = (undefined1 *)0x67da96;
-  FUN_004058b0(hex);
+  _System_LStrAddRef(hex);
   puStack_38 = &LAB_0067daf2;
   uStack_3c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_3c;
@@ -3112,7 +3112,7 @@ void __stdcall FormatHexToColor4(char *hex,float *c0,float c1,float c2,float c3)
 
 
 // --- FormatIsHexString  @0067d960  body=58  c=0/3 ---
-//   callees: FUN_004058b0, FUN_0089a8e8, _System_LStrClr
+//   callees: FUN_0089a8e8, _System_LStrAddRef, _System_LStrClr
 
 
 /* DWS-native: function FormatIsHexString(hex: String): Boolean */
@@ -3127,7 +3127,7 @@ bool __stdcall FormatIsHexString(char *hex)
   undefined1 *puStack_c;
   
   puStack_c = (undefined1 *)0x67d96c;
-  FUN_004058b0(hex);
+  _System_LStrAddRef(hex);
   puStack_10 = &LAB_0067d99a;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
@@ -3207,7 +3207,7 @@ int __stdcall FormatStyleTagCount(char *val)
 
 
 // --- FormatTagCount  @0067d88c  body=61  c=0/3 ---
-//   callees: FUN_004058b0, FUN_0053baac, _System_LStrClr
+//   callees: FUN_0053baac, _System_LStrAddRef, _System_LStrClr
 
 
 /* DWS-native: function FormatTagCount(const val: String; tag: String): Integer */
@@ -3222,7 +3222,7 @@ int __stdcall FormatTagCount(char *val,char *tag)
   undefined1 *puStack_c;
   
   puStack_c = (undefined1 *)0x67d898;
-  FUN_004058b0(tag);
+  _System_LStrAddRef(tag);
   puStack_10 = &LAB_0067d8c9;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
@@ -3457,11 +3457,11 @@ void __stdcall FreeToPoolGameObjectHandle(int gohandle)
       *(undefined1 *)(iVar3 + 0x44) = 1;
       *(undefined1 *)(iVar3 + 0x7c) = 1;
     }
-    FUN_007c7db8(iVar2,&local_8);
+    _TGameObject_GetBaseName(iVar2,&local_8);
     iVar5 = FUN_007c0104(*(undefined4 *)(iVar3 + 0x30),local_8);
     if (iVar5 == 0) {
       iVar5 = FUN_0078ee04(iVar3);
-      FUN_007c7db8(iVar2,&local_c);
+      _TGameObject_GetBaseName(iVar2,&local_c);
       _System_LStrAsg((char **)(iVar5 + 0xc),local_c);
       *(undefined1 *)(iVar5 + 0x30) = 0;
       *(undefined1 *)(iVar5 + 0x1ac) = 1;
@@ -3500,7 +3500,7 @@ void __stdcall FreeToPoolGameObjectTimeoutHandle(int gohandle,float Timeout)
 
 
 // --- GObjDoProcFrndsStLog2  @006543d8  body=677  c=0/20 ---
-//   callees: FUN_004058b0, FUN_006542cc, FUN_0078eb78, FUN_007c32ec, FUN_007c7eac, FUN_007ca4f8, FUN_007cc808, FUN_007ce3c0, ... +12 more
+//   callees: FUN_006542cc, FUN_0078eb78, FUN_007c7eac, FUN_007ca4f8, FUN_007cc808, FUN_007ce3c0, FUN_007ce3cc, FUN_007d1824, ... +12 more
 
 
 /* DWS-native: procedure GObjDoProcFrndsStLog2(const gohandle: Integer; ffov, fcoltag_equal:
@@ -3538,9 +3538,9 @@ GObjDoProcFrndsStLog2
   local_20 = (char *)0x0;
   local_1c = (char *)0x0;
   puStack_30 = (undefined1 *)0x6543f1;
-  FUN_004058b0(fexecstendpind_true);
+  _System_LStrAddRef(fexecstendpind_true);
   puStack_30 = (undefined1 *)0x6543f9;
-  FUN_004058b0(fexecstendpind_false);
+  _System_LStrAddRef(fexecstendpind_false);
   puStack_34 = &LAB_0065467d;
   uStack_38 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_38;
@@ -3560,10 +3560,11 @@ GObjDoProcFrndsStLog2
           FUN_00864350(*(undefined4 *)(iVar7 + 0x18),fgrstackindtodecv,iVar5 + -1);
         }
         *(int *)(iVar4 + 0x170) = fcoltagtoset;
-        local_10 = FUN_00863c3c(*(undefined4 *)(*(int *)(*(int *)(iVar4 + 200) + 0x28) + 0x10),
-                                fexecstendpind_false);
+        local_10 = _StateMachine_GetStateByName
+                             (*(undefined4 *)(*(int *)(*(int *)(iVar4 + 200) + 0x28) + 0x10),
+                              fexecstendpind_false);
         if (local_10 != -1) {
-          uVar6 = FUN_007c32ec(iVar4);
+          uVar6 = _TGameObject_GetSyncContext(iVar4);
           FUN_00863934(uVar6,local_10);
         }
       }
@@ -3601,9 +3602,10 @@ GObjDoProcFrndsStLog2
                   FUN_007ca4f8(iVar5,local_10);
                 }
                 else {
-                  local_10 = FUN_00863c3c(*(undefined4 *)
-                                           (*(int *)(*(int *)(iVar5 + 200) + 0x28) + 0x10),
-                                          fexecstendpind_false);
+                  local_10 = _StateMachine_GetStateByName
+                                       (*(undefined4 *)
+                                         (*(int *)(*(int *)(iVar5 + 200) + 0x28) + 0x10),
+                                        fexecstendpind_false);
                   if (local_10 != -1) {
                     FUN_007ca4f8(iVar5,local_10);
                   }
@@ -3617,9 +3619,10 @@ GObjDoProcFrndsStLog2
                   FUN_007ca4f8(iVar5,local_14);
                 }
                 else {
-                  local_14 = FUN_00863c3c(*(undefined4 *)
-                                           (*(int *)(*(int *)(iVar5 + 200) + 0x28) + 0x10),
-                                          fexecstendpind_true);
+                  local_14 = _StateMachine_GetStateByName
+                                       (*(undefined4 *)
+                                         (*(int *)(*(int *)(iVar5 + 200) + 0x28) + 0x10),
+                                        fexecstendpind_true);
                   if (local_14 != -1) {
                     FUN_007ca4f8(iVar5,local_14);
                   }
@@ -4020,7 +4023,7 @@ char * __stdcall GetAntiAliasing(void)
 
 
 // --- GetAppParamCom  @006b8730  body=73  c=0/3 ---
-//   callees: FUN_004058b0, FUN_0089b520, _System_LStrClr
+//   callees: FUN_0089b520, _System_LStrAddRef, _System_LStrClr
 
 
 /* DWS-native: function GetAppParamCom(cmd: String; first: Integer): Integer */
@@ -4037,7 +4040,7 @@ int __stdcall GetAppParamCom(char *cmd,int first)
   
   iVar2 = first;
   puStack_c = (undefined1 *)0x6b873f;
-  FUN_004058b0(cmd);
+  _System_LStrAddRef(cmd);
   puStack_10 = &LAB_006b8779;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
@@ -4055,7 +4058,7 @@ int __stdcall GetAppParamCom(char *cmd,int first)
 
 
 // --- GetAppParamDef  @006b87ac  body=74  c=0/3 ---
-//   callees: FUN_004058b0, FUN_0089b5fc, _System_LStrArrayClr
+//   callees: FUN_0089b5fc, _System_LStrAddRef, _System_LStrArrayClr
 
 
 /* DWS-native: function GetAppParamDef(cmd, def: String): String */
@@ -4071,9 +4074,9 @@ char * __stdcall GetAppParamDef(char *cmd,char *def)
   undefined1 *puStack_8;
   
   puStack_8 = (undefined1 *)0x6b87b7;
-  FUN_004058b0(def);
+  _System_LStrAddRef(def);
   puStack_8 = (undefined1 *)0x6b87bf;
-  FUN_004058b0(in_stack_0000000c);
+  _System_LStrAddRef(in_stack_0000000c);
   puStack_c = &LAB_006b87f6;
   uStack_10 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_10;
@@ -5364,7 +5367,7 @@ int __stdcall GetFriendPlayerHandleByIndex(int playerhandle,int index)
 
 
 // --- GetGRHandleByIndex  @00660ee8  body=75  c=0/5 ---
-//   callees: FUN_0078f90c, FUN_007b03c0, FUN_007c00f0, GetDMScriptRoot, GetPlayersCollection
+//   callees: FUN_0078f90c, FUN_007c00f0, GetDMScriptRoot, GetPlayersCollection, _GroupStruct_GetHandle
 
 
 /* DWS-native: function GetGRHandleByIndex(const playername: String; groupindex: Integer): Integer
@@ -5396,14 +5399,14 @@ int __stdcall GetGRHandleByIndex(char *playername,int groupindex)
     iVar2 = 0;
   }
   else {
-    iVar2 = FUN_007b03c0();
+    iVar2 = _GroupStruct_GetHandle();
   }
   return iVar2;
 }
 
 
 // --- GetGRHandleByPlayerHandleByIndex  @00660f34  body=70  c=0/5 ---
-//   callees: FUN_007b03c0, FUN_007c00f0, GetDMScriptRoot, GetPlayersCollection, ValidatePlayerHandle
+//   callees: FUN_007c00f0, GetDMScriptRoot, GetPlayersCollection, ValidatePlayerHandle, _GroupStruct_GetHandle
 
 
 /* DWS-native: function GetGRHandleByPlayerHandleByIndex(playerhandle: Integer; groupindex:
@@ -5434,7 +5437,7 @@ int __stdcall GetGRHandleByPlayerHandleByIndex(int playerhandle,int groupindex)
     iVar2 = 0;
   }
   else {
-    iVar2 = FUN_007b03c0();
+    iVar2 = _GroupStruct_GetHandle();
   }
   return iVar2;
 }
@@ -5495,7 +5498,7 @@ int __stdcall GetGroupsListCount(void)
 
 
 // --- GetGroupsListGroupHandleByIndex  @00664cd4  body=53  c=0/3 ---
-//   callees: FUN_007b03c0, FUN_0089df30, GetDMScriptRoot
+//   callees: FUN_0089df30, GetDMScriptRoot, _GroupStruct_GetHandle
 
 
 /* DWS-native: function GetGroupsListGroupHandleByIndex(aindex: Integer): Integer */
@@ -5510,7 +5513,7 @@ int __stdcall GetGroupsListGroupHandleByIndex(int aindex)
      (puVar1 = GetDMScriptRoot(), aindex < *(int *)(*(int *)(puVar1 + 0x60) + 0xc))) {
     puVar1 = GetDMScriptRoot();
     FUN_0089df30(*(undefined4 *)(puVar1 + 0x60),aindex);
-    iVar2 = FUN_007b03c0();
+    iVar2 = _GroupStruct_GetHandle();
     return iVar2;
   }
   return 0;
@@ -5548,7 +5551,7 @@ void __stdcall GetGroupsListInArea(float x,float y,float width,float height)
 
 
 // --- GetHandleEditManagerPickedObjects  @006b7d54  body=134  c=0/4 ---
-//   callees: FUN_0075df14, FUN_007b03c0, GetDMScriptRoot, _System_IsClass
+//   callees: FUN_0075df14, GetDMScriptRoot, _GroupStruct_GetHandle, _System_IsClass
 
 
 /* DWS-native: function GetHandleEditManagerPickedObjects(const index: Integer): Integer */
@@ -5570,7 +5573,7 @@ int __stdcall GetHandleEditManagerPickedObjects(int index)
     if (bVar1) {
       puVar2 = GetDMScriptRoot();
       FUN_0075df14(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 100) + 0x164),index);
-      iVar3 = FUN_007b03c0();
+      iVar3 = _GroupStruct_GetHandle();
       return iVar3;
     }
   }
@@ -5581,7 +5584,7 @@ int __stdcall GetHandleEditManagerPickedObjects(int index)
 
 
 // --- GetHandleGameManagerPickedObjects  @006b7df4  body=134  c=0/4 ---
-//   callees: FUN_0075df14, FUN_007b03c0, GetDMScriptRoot, _System_IsClass
+//   callees: FUN_0075df14, GetDMScriptRoot, _GroupStruct_GetHandle, _System_IsClass
 
 
 /* DWS-native: function GetHandleGameManagerPickedObjects(const index: Integer): Integer */
@@ -5603,7 +5606,7 @@ int __stdcall GetHandleGameManagerPickedObjects(int index)
     if (bVar1) {
       puVar2 = GetDMScriptRoot();
       FUN_0075df14(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x68) + 0xf0),index);
-      iVar3 = FUN_007b03c0();
+      iVar3 = _GroupStruct_GetHandle();
       return iVar3;
     }
   }
@@ -8128,7 +8131,7 @@ bool __stdcall GetVisibleAtDesignTimeOfObjectByIndex(char *racename,int index)
 
 
 // --- GetWallCollidedCount  @00655450  body=132  c=0/6 ---
-//   callees: FUN_00747558, FUN_007481e0, FUN_007c7d48, GetDMScriptRoot, ValidateGameObjectHandle, _System_LStrClr
+//   callees: FUN_00747558, FUN_007481e0, GetDMScriptRoot, ValidateGameObjectHandle, _System_LStrClr, _TGameObject_GetCustomName
 
 
 /* DWS-native: function GetWallCollidedCount(gohandle: Integer): Integer */
@@ -8153,7 +8156,7 @@ int __stdcall GetWallCollidedCount(int gohandle)
   puVar1 = GetDMScriptRoot();
   iVar2 = ValidateGameObjectHandle(puVar1,gohandle);
   if (iVar2 != 0) {
-    FUN_007c7d48(iVar2,&local_8);
+    _TGameObject_GetCustomName(iVar2,&local_8);
     pcVar3 = local_8;
     puVar1 = GetDMScriptRoot();
     iVar2 = FUN_00747558(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x168),pcVar3);
@@ -8235,7 +8238,7 @@ GetWallExtentsByIndex(int wallindex,float *leftx,float leftz,float rightx,float 
 
 
 // --- GetWallMaxCollidedCount  @006554e4  body=150  c=0/8 ---
-//   callees: FUN_00747558, FUN_007481e0, FUN_0074b05c, FUN_0074b068, FUN_007c7d48, GetDMScriptRoot, ValidateGameObjectHandle, _System_LStrClr
+//   callees: FUN_00747558, FUN_007481e0, FUN_0074b05c, FUN_0074b068, GetDMScriptRoot, ValidateGameObjectHandle, _System_LStrClr, _TGameObject_GetCustomName
 
 
 /* DWS-native: function GetWallMaxCollidedCount(gohandle: Integer): Integer */
@@ -8260,7 +8263,7 @@ int __stdcall GetWallMaxCollidedCount(int gohandle)
   puVar1 = GetDMScriptRoot();
   iVar2 = ValidateGameObjectHandle(puVar1,gohandle);
   if (iVar2 != 0) {
-    FUN_007c7d48(iVar2,&local_8);
+    _TGameObject_GetCustomName(iVar2,&local_8);
     pcVar3 = local_8;
     puVar1 = GetDMScriptRoot();
     iVar2 = FUN_00747558(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x168),pcVar3);
@@ -12774,7 +12777,7 @@ void __stdcall SetLensFlareAngle(float angle)
 
 
 // --- SetLensFlareFileName  @006038cc  body=79  c=0/5 ---
-//   callees: FUN_004058b0, FUN_0059ea68, GetDMScriptRoot, GetVisualEffectManager, _System_LStrClr
+//   callees: FUN_0059ea68, GetDMScriptRoot, GetVisualEffectManager, _System_LStrAddRef, _System_LStrClr
 
 
 /* DWS-native: procedure SetLensFlareFileName(filename : String) */
@@ -12790,7 +12793,7 @@ void __stdcall SetLensFlareFileName(char *filename)
   undefined1 *puStack_8;
   
   puStack_8 = (undefined1 *)0x6038d7;
-  FUN_004058b0(filename);
+  _System_LStrAddRef(filename);
   puStack_c = &LAB_0060391b;
   uStack_10 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_10;
@@ -13715,7 +13718,7 @@ void __stdcall StandPattern(int plhandle,char *patternname,float standx,float st
 
 
 // --- StandPatternAdv  @006b2930  body=525  c=0/19 ---
-//   callees: FUN_00405498, FUN_0040570c, FUN_004058b0, FUN_0040c758, FUN_00425ddc, FUN_0075c228, FUN_0075d11c, FUN_0078e3e8, ... +11 more
+//   callees: FUN_00405498, FUN_0040570c, FUN_0040c758, FUN_00425ddc, FUN_0075c228, FUN_0075d11c, FUN_0078e3e8, FUN_0078edec, ... +11 more
 
 
 /* DWS-native: function StandPatternAdv(const plhandle: Integer; const patternname: String; const
@@ -13750,9 +13753,9 @@ StandPatternAdv(int plhandle,char *patternname,float standx,float standz,float r
   local_18 = 0;
   local_10 = (char *)0x0;
   puStack_2c = (undefined1 *)0x6b294c;
-  FUN_004058b0(grname);
+  _System_LStrAddRef(grname);
   puStack_2c = (undefined1 *)0x6b2954;
-  FUN_004058b0(parbase);
+  _System_LStrAddRef(parbase);
   puStack_30 = &LAB_006b2b3d;
   uStack_34 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_34;
@@ -13799,7 +13802,7 @@ StandPatternAdv(int plhandle,char *patternname,float standx,float standz,float r
             iVar7 = (local_8 - iVar3) + -1;
             do {
               uVar5 = FUN_0078e3e8(iVar4,iVar3);
-              FUN_007c7db8(uVar5,&local_1c);
+              _TGameObject_GetBaseName(uVar5,&local_1c);
               bVar1 = _System_LStrEqu(local_1c,parbase);
               if (bVar1) {
                 local_14 = FUN_0078e3e8(iVar4,iVar3);
@@ -13883,7 +13886,7 @@ StandPatternWithAngle
 
 
 // --- StandPatternWithAngleAdv  @006b2b60  body=531  c=0/19 ---
-//   callees: FUN_00405498, FUN_0040570c, FUN_004058b0, FUN_0040c758, FUN_00425ddc, FUN_00755f30, FUN_0075d11c, FUN_0078e3e8, ... +11 more
+//   callees: FUN_00405498, FUN_0040570c, FUN_0040c758, FUN_00425ddc, FUN_00755f30, FUN_0075d11c, FUN_0078e3e8, FUN_0078edec, ... +11 more
 
 
 /* DWS-native: function StandPatternWithAngleAdv(const plhandle: Integer; const patternname: String;
@@ -13919,9 +13922,9 @@ StandPatternWithAngleAdv
   local_18 = 0;
   local_10 = (char *)0x0;
   puStack_2c = (undefined1 *)0x6b2b7c;
-  FUN_004058b0(grname);
+  _System_LStrAddRef(grname);
   puStack_2c = (undefined1 *)0x6b2b84;
-  FUN_004058b0(parbase);
+  _System_LStrAddRef(parbase);
   puStack_30 = &LAB_006b2d73;
   uStack_34 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_34;
@@ -13968,7 +13971,7 @@ StandPatternWithAngleAdv
             iVar7 = (local_8 - iVar3) + -1;
             do {
               uVar5 = FUN_0078e3e8(iVar4,iVar3);
-              FUN_007c7db8(uVar5,&local_1c);
+              _TGameObject_GetBaseName(uVar5,&local_1c);
               bVar1 = _System_LStrEqu(local_1c,parbase);
               if (bVar1) {
                 local_14 = FUN_0078e3e8(iVar4,iVar3);
@@ -14521,7 +14524,7 @@ char * __stdcall WindowsRegistryReadString(int root,char *key,char *name)
 
 
 // --- WorldAddQuadTree  @006b7cb0  body=123  c=0/6 ---
-//   callees: FUN_004058b0, FUN_00406224, FUN_007d9c20, FUN_008472fc, GetDMScriptRoot, _System_LStrClr
+//   callees: FUN_00406224, FUN_007d9c20, FUN_008472fc, GetDMScriptRoot, _System_LStrAddRef, _System_LStrClr
 
 
 /* DWS-native: procedure WorldAddQuadTree(prior : Integer; testoption : String) */
@@ -14545,7 +14548,7 @@ void __stdcall WorldAddQuadTree(int prior,char *testoption)
   uStack_c = 0;
   local_10 = 0;
   puStack_18 = (undefined1 *)0x6b7cc2;
-  FUN_004058b0(testoption);
+  _System_LStrAddRef(testoption);
   puStack_1c = &LAB_006b7d2b;
   iStack_20 = *in_FS_OFFSET;
   *in_FS_OFFSET = (int)&iStack_20;

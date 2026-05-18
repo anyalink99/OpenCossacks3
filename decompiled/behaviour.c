@@ -935,7 +935,7 @@ void __stdcall SetBehaviourIntProperty(int behaviour,char *name,int value)
 
 
 // --- SetBehaviourKey  @006de4e8  body=67  c=0/3 ---
-//   callees: FUN_004058b0, FUN_006d87ec, _System_LStrClr
+//   callees: FUN_006d87ec, _System_LStrAddRef, _System_LStrClr
 
 
 /* DWS-native: procedure SetBehaviourKey(behaviour: Integer; key: String) */
@@ -950,7 +950,7 @@ void __stdcall SetBehaviourKey(int behaviour,char *key)
   undefined1 *puStack_8;
   
   puStack_8 = (undefined1 *)0x6de4f3;
-  FUN_004058b0(key);
+  _System_LStrAddRef(key);
   puStack_c = &LAB_006de52b;
   uStack_10 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_10;
@@ -1022,7 +1022,7 @@ bool __stdcall SetBehaviourPropertiesFromParserByHandle(int behaviour,int parser
 
 
 // --- SetBehaviourStringProperty  @006de6fc  body=71  c=0/3 ---
-//   callees: FUN_004058b0, FUN_006d87ec, _System_LStrClr
+//   callees: FUN_006d87ec, _System_LStrAddRef, _System_LStrClr
 
 
 /* DWS-native: procedure SetBehaviourStringProperty(behaviour: Integer; const name: String; value:
@@ -1038,7 +1038,7 @@ void __stdcall SetBehaviourStringProperty(int behaviour,char *name,char *value)
   undefined1 *puStack_c;
   
   puStack_c = (undefined1 *)0x6de708;
-  FUN_004058b0(value);
+  _System_LStrAddRef(value);
   puStack_10 = &LAB_006de743;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;

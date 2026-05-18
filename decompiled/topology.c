@@ -434,7 +434,7 @@ float __stdcall TopologyGetPathDistance(float stx,float sty,float endx,float end
 
 
 // --- TopologyGetPathExt  @006b65d4  body=144  c=0/6 ---
-//   callees: FUN_004058b0, FUN_007db0c0, FUN_007e0d8c, FUN_00895358, GetDMScriptRoot, _System_LStrClr
+//   callees: FUN_007db0c0, FUN_007e0d8c, FUN_00895358, GetDMScriptRoot, _System_LStrAddRef, _System_LStrClr
 
 
 /* DWS-native: procedure TopologyGetPathExt(quadtree, prior: Integer; tpo: String) */
@@ -451,7 +451,7 @@ void __stdcall TopologyGetPathExt(int quadtree,int prior,char *tpo)
   undefined1 *puStack_c;
   
   puStack_c = (undefined1 *)0x6b65e0;
-  FUN_004058b0(tpo);
+  _System_LStrAddRef(tpo);
   puStack_10 = &LAB_006b6664;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;

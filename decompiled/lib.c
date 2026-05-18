@@ -148,7 +148,7 @@ GetLibActorDynamicUniformsDataByHandleByIndex
 
 
 // --- GetLibActorHandleByLibActorName  @006b4c08  body=84  c=0/4 ---
-//   callees: FUN_004058b0, FUN_00567e5c, GetDMScriptRoot, _System_LStrClr
+//   callees: FUN_00567e5c, GetDMScriptRoot, _System_LStrAddRef, _System_LStrClr
 
 
 /* DWS-native: function GetLibActorHandleByLibActorName(libactorname: String): Integer */
@@ -164,7 +164,7 @@ int __stdcall GetLibActorHandleByLibActorName(char *libactorname)
   undefined1 *puStack_c;
   
   puStack_c = (undefined1 *)0x6b4c14;
-  FUN_004058b0(libactorname);
+  _System_LStrAddRef(libactorname);
   puStack_10 = &LAB_006b4c5c;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
@@ -847,7 +847,7 @@ void __stdcall LibActorGetMeshPoolDistIMByHandle(int libactorhandle)
 
 
 // --- LibActorLoadByHandle  @006b4e80  body=330  c=0/13 ---
-//   callees: FUN_004058b0, FUN_00567ac4, FUN_00567db0, FUN_00567e0c, FUN_007063f4, FUN_0078e3e8, FUN_0078edec, FUN_0078f8e4, ... +5 more
+//   callees: FUN_00567ac4, FUN_00567db0, FUN_00567e0c, FUN_007063f4, FUN_0078e3e8, FUN_0078edec, FUN_0078f8e4, FUN_0078fff4, ... +5 more
 
 
 /* DWS-native: procedure LibActorLoadByHandle(libactorhandle: Integer; filename: String) */
@@ -868,7 +868,7 @@ void __stdcall LibActorLoadByHandle(int libactorhandle,char *filename)
   int local_c;
   
   puStack_1c = (undefined1 *)0x6b4e91;
-  FUN_004058b0(filename);
+  _System_LStrAddRef(filename);
   puStack_20 = &LAB_006b4fca;
   uStack_24 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_24;
@@ -1100,7 +1100,7 @@ void __stdcall LibActorRequestPoolsByHandle(int libactorhandle)
 
 
 // --- LibActorSaveByHandle  @006b4fdc  body=75  c=0/4 ---
-//   callees: FUN_004058b0, FUN_007063f4, GetDMScriptRoot, _System_LStrClr
+//   callees: FUN_007063f4, GetDMScriptRoot, _System_LStrAddRef, _System_LStrClr
 
 
 /* DWS-native: procedure LibActorSaveByHandle(libactorhandle: Integer; filename: String) */
@@ -1116,7 +1116,7 @@ void __stdcall LibActorSaveByHandle(int libactorhandle,char *filename)
   undefined1 *puStack_8;
   
   puStack_8 = (undefined1 *)0x6b4fe7;
-  FUN_004058b0(filename);
+  _System_LStrAddRef(filename);
   puStack_c = &LAB_006b5027;
   uStack_10 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_10;

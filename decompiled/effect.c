@@ -281,7 +281,7 @@ EffectFireFXRingExplosion
 
 
 // --- EffectHighlightGetOrCreate  @006e06f0  body=264  c=0/11 ---
-//   callees: BehaviourListAdd, FUN_004058b0, FUN_004c4a74, FUN_004c4c38, FUN_004cc430, FUN_004ccca0, FUN_006d8050, GetDMScriptRoot, ... +3 more
+//   callees: BehaviourListAdd, FUN_004c4a74, FUN_004c4c38, FUN_004cc430, FUN_004ccca0, FUN_006d8050, GetDMScriptRoot, GetUIRootManager, ... +3 more
 
 
 /* DWS-native: function EffectHighlightGetOrCreate(hnd: Integer; key: String; visible: Boolean; mat:
@@ -304,9 +304,9 @@ int __stdcall EffectHighlightGetOrCreate(int hnd,char *key,bool visible,char *ma
   undefined1 *puStack_14;
   
   puStack_14 = (undefined1 *)0x6e06fe;
-  FUN_004058b0(key);
+  _System_LStrAddRef(key);
   puStack_14 = (undefined1 *)0x6e0706;
-  FUN_004058b0(mat);
+  _System_LStrAddRef(mat);
   puStack_18 = &LAB_006e07f8;
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;
@@ -357,7 +357,7 @@ int __stdcall EffectHighlightGetOrCreate(int hnd,char *key,bool visible,char *ma
 
 
 // --- EffectHighlightRemove  @006e0808  body=175  c=0/10 ---
-//   callees: BehaviourListFindByClass, FUN_004058b0, FUN_004c4c38, FUN_004cc430, FUN_004ccca0, FUN_005d9eb0, GetDMScriptRoot, GetUIRootManager, ... +2 more
+//   callees: BehaviourListFindByClass, FUN_004c4c38, FUN_004cc430, FUN_004ccca0, FUN_005d9eb0, GetDMScriptRoot, GetUIRootManager, ValidateGameObjectHandle, ... +2 more
 
 
 /* DWS-native: procedure EffectHighlightRemove(hnd: Integer; key: String) */
@@ -376,7 +376,7 @@ void __stdcall EffectHighlightRemove(int hnd,char *key)
   undefined1 *puStack_14;
   
   puStack_14 = (undefined1 *)0x6e0816;
-  FUN_004058b0(key);
+  _System_LStrAddRef(key);
   puStack_18 = &LAB_006e08b7;
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;

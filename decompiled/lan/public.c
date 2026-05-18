@@ -1549,7 +1549,7 @@ int __stdcall LanPublicServerGetSessionsCount(void)
 
 
 // --- LanPublicServerInsertChats  @00686828  body=73  c=0/4 ---
-//   callees: FUN_004058b0, FUN_005b67cc, GetDMScriptRoot, _System_LStrClr
+//   callees: FUN_005b67cc, GetDMScriptRoot, _System_LStrAddRef, _System_LStrClr
 
 
 /* DWS-native: procedure LanPublicServerInsertChats(recid, stat: integer; mess: string) */
@@ -1565,7 +1565,7 @@ void __stdcall LanPublicServerInsertChats(int recid,int stat,char *mess)
   undefined1 *puStack_8;
   
   puStack_8 = (undefined1 *)0x686833;
-  FUN_004058b0(mess);
+  _System_LStrAddRef(mess);
   pcVar1 = mess;
   puStack_c = &LAB_00686871;
   uStack_10 = *in_FS_OFFSET;
@@ -1582,7 +1582,7 @@ void __stdcall LanPublicServerInsertChats(int recid,int stat,char *mess)
 
 
 // --- LanPublicServerInsertClans  @006868e0  body=69  c=0/4 ---
-//   callees: FUN_004058b0, FUN_005b6a34, GetDMScriptRoot, _System_LStrClr
+//   callees: FUN_005b6a34, GetDMScriptRoot, _System_LStrAddRef, _System_LStrClr
 
 
 /* DWS-native: procedure LanPublicServerInsertClans(clname: string; status: integer) */
@@ -1597,7 +1597,7 @@ void __stdcall LanPublicServerInsertClans(char *clname,int status)
   undefined1 *puStack_8;
   
   puStack_8 = (undefined1 *)0x6868eb;
-  FUN_004058b0(clname);
+  _System_LStrAddRef(clname);
   puStack_c = &LAB_00686925;
   uStack_10 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_10;
@@ -2161,7 +2161,7 @@ void __stdcall LanPublicServerUpdateChats(int id,int stat)
 
 
 // --- LanPublicServerUpdateClans  @00686930  body=73  c=0/4 ---
-//   callees: FUN_004058b0, FUN_005b6af0, GetDMScriptRoot, _System_LStrClr
+//   callees: FUN_005b6af0, GetDMScriptRoot, _System_LStrAddRef, _System_LStrClr
 
 
 /* DWS-native: procedure LanPublicServerUpdateClans(id, status: integer; clname: string) */
@@ -2177,7 +2177,7 @@ void __stdcall LanPublicServerUpdateClans(int id,int status,char *clname)
   undefined1 *puStack_8;
   
   puStack_8 = (undefined1 *)0x68693b;
-  FUN_004058b0(clname);
+  _System_LStrAddRef(clname);
   pcVar1 = clname;
   puStack_c = &LAB_00686979;
   uStack_10 = *in_FS_OFFSET;

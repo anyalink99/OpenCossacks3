@@ -93,7 +93,7 @@ int __stdcall DecalManagerGetDecalHandleByIndex(int decindex)
 
 
 // --- DecalManagerGetDecalHandleByName  @006b455c  body=71  c=0/5 ---
-//   callees: FUN_004058b0, FUN_00710220, FUN_0080c874, GetDMScriptRoot, _System_LStrClr
+//   callees: FUN_00710220, FUN_0080c874, GetDMScriptRoot, _System_LStrAddRef, _System_LStrClr
 
 
 /* DWS-native: function DecalManagerGetDecalHandleByName(decname: String): Integer */
@@ -110,7 +110,7 @@ int __stdcall DecalManagerGetDecalHandleByName(char *decname)
   undefined1 *puStack_c;
   
   puStack_c = (undefined1 *)0x6b4568;
-  FUN_004058b0(decname);
+  _System_LStrAddRef(decname);
   puStack_10 = &LAB_006b45a3;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
@@ -127,7 +127,7 @@ int __stdcall DecalManagerGetDecalHandleByName(char *decname)
 
 
 // --- DecalManagerGetDecalHandleByNameExt  @006b45b4  body=87  c=0/5 ---
-//   callees: FUN_004058b0, FUN_00710220, FUN_0080c904, GetDMScriptRoot, _System_LStrArrayClr
+//   callees: FUN_00710220, FUN_0080c904, GetDMScriptRoot, _System_LStrAddRef, _System_LStrArrayClr
 
 
 /* DWS-native: function DecalManagerGetDecalHandleByNameExt(decname, libmatname: String): Integer */
@@ -144,9 +144,9 @@ int __stdcall DecalManagerGetDecalHandleByNameExt(char *decname,char *libmatname
   undefined1 *puStack_c;
   
   puStack_c = (undefined1 *)0x6b45c0;
-  FUN_004058b0(decname);
+  _System_LStrAddRef(decname);
   puStack_c = (undefined1 *)0x6b45c8;
-  FUN_004058b0(libmatname);
+  _System_LStrAddRef(libmatname);
   puStack_10 = &LAB_006b460b;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
@@ -230,7 +230,7 @@ void __stdcall DecalManagerSetDecalMaxDist(float maxdist)
 
 
 // --- DecalSetManagerBuildConnections  @006b3e48  body=168  c=0/6 ---
-//   callees: FUN_004058b0, FUN_00778268, FUN_00808580, GetDMScriptRoot, GetUIRootManager, _System_LStrClr
+//   callees: FUN_00778268, FUN_00808580, GetDMScriptRoot, GetUIRootManager, _System_LStrAddRef, _System_LStrClr
 
 
 /* DWS-native: procedure DecalSetManagerBuildConnections(decalsetname: String; switched,
@@ -256,7 +256,7 @@ DecalSetManagerBuildConnections
   undefined3 uVar5;
   
   puStack_8 = (undefined1 *)0x6b3e53;
-  FUN_004058b0(decalsetname);
+  _System_LStrAddRef(decalsetname);
   puStack_c = &LAB_006b3ef0;
   uStack_10 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_10;
@@ -293,7 +293,7 @@ DecalSetManagerBuildConnections
 
 
 // --- DecalSetManagerBuildConnections64  @006b3efc  body=183  c=0/7 ---
-//   callees: FUN_004058b0, FUN_00778268, FUN_00808580, GetDMScriptRoot, GetUIRootManager, _System_LStrClr, _System_PackInt64
+//   callees: FUN_00778268, FUN_00808580, GetDMScriptRoot, GetUIRootManager, _System_LStrAddRef, _System_LStrClr, _System_PackInt64
 
 
 /* DWS-native: procedure DecalSetManagerBuildConnections64(decalsetname: String; switched,
@@ -319,7 +319,7 @@ DecalSetManagerBuildConnections64
   undefined1 *puStack_8;
   
   puStack_8 = (undefined1 *)0x6b3f07;
-  FUN_004058b0(decalsetname);
+  _System_LStrAddRef(decalsetname);
   puStack_c = &LAB_006b3fb3;
   uStack_10 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_10;
@@ -647,7 +647,7 @@ bool __stdcall IsDecalInCircle(float centerx,float centery,float radius,char *ma
 
 
 // --- SetDecalDataByHandle  @006b415c  body=344  c=0/13 ---
-//   callees: FUN_004058b0, FUN_004a2144, FUN_004ef2c0, FUN_00706364, FUN_0080a294, FUN_0080b208, FUN_0080b234, FUN_0080b24c, ... +5 more
+//   callees: FUN_004a2144, FUN_004ef2c0, FUN_00706364, FUN_0080a294, FUN_0080b208, FUN_0080b234, FUN_0080b24c, FUN_0080b264, ... +5 more
 
 
 /* DWS-native: procedure SetDecalDataByHandle(dechnd: Integer; w, h, x, z, texoff0, texoff1, scale0,
@@ -672,9 +672,9 @@ SetDecalDataByHandle
   undefined4 local_8;
   
   puStack_18 = (undefined1 *)0x6b416b;
-  FUN_004058b0(libmat);
+  _System_LStrAddRef(libmat);
   puStack_18 = (undefined1 *)0x6b4173;
-  FUN_004058b0(decname);
+  _System_LStrAddRef(decname);
   puStack_1c = &LAB_006b42b4;
   uStack_20 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_20;
@@ -714,7 +714,7 @@ SetDecalDataByHandle
 
 
 // --- SetDecalNameByHandle  @006b42fc  body=81  c=0/5 ---
-//   callees: FUN_004058b0, FUN_00706364, GetDMScriptRoot, _System_LStrAsg, _System_LStrClr
+//   callees: FUN_00706364, GetDMScriptRoot, _System_LStrAddRef, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: procedure SetDecalNameByHandle(dechnd: Integer; decname: String) */
@@ -730,7 +730,7 @@ void __stdcall SetDecalNameByHandle(int dechnd,char *decname)
   undefined1 *puStack_c;
   
   puStack_c = (undefined1 *)0x6b4308;
-  FUN_004058b0(decname);
+  _System_LStrAddRef(decname);
   puStack_10 = &LAB_006b434d;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;

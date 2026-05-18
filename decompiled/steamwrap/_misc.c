@@ -248,7 +248,7 @@ void __stdcall SteamwrapCancelAuthTicket(int authticket)
 
 
 // --- SteamwrapClearAchievement  @006f9b4c  body=83  c=0/3 ---
-//   callees: FUN_004058b0, _System_LStrClr, thunk_FUN_004058cc
+//   callees: _System_LStrAddRef, _System_LStrClr, thunk_FUN_004058cc
 
 
 /* DWS-native: function SteamwrapClearAchievement(name: string): boolean */
@@ -263,7 +263,7 @@ bool __stdcall SteamwrapClearAchievement(char *name)
   undefined1 *puStack_c;
   
   puStack_c = (undefined1 *)0x6f9b58;
-  FUN_004058b0(name);
+  _System_LStrAddRef(name);
   puStack_10 = &LAB_006f9b9f;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
@@ -404,7 +404,7 @@ void __stdcall SteamwrapEndAuthSession(undefined *steamid)
 
 
 // --- SteamwrapFindLeaderboard  @006fa0ac  body=104  c=0/4 ---
-//   callees: FUN_00402e7c, FUN_004058b0, _System_LStrClr, thunk_FUN_004058cc
+//   callees: FUN_00402e7c, _System_LStrAddRef, _System_LStrClr, thunk_FUN_004058cc
 
 
 /* DWS-native: procedure SteamwrapFindLeaderboard(leaderboardname: string; var steamapicall:
@@ -425,7 +425,7 @@ void __stdcall SteamwrapFindLeaderboard(char *leaderboardname,undefined **steama
   
   ppuVar2 = steamapicall;
   puStack_c = (undefined1 *)0x6fa0bb;
-  FUN_004058b0(leaderboardname);
+  _System_LStrAddRef(leaderboardname);
   puStack_10 = &LAB_006fa114;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
@@ -451,7 +451,7 @@ void __stdcall SteamwrapFindLeaderboard(char *leaderboardname,undefined **steama
 
 
 // --- SteamwrapFindOrCreateLeaderboard  @006fa02c  body=114  c=0/4 ---
-//   callees: FUN_00402e7c, FUN_004058b0, _System_LStrClr, thunk_FUN_004058cc
+//   callees: FUN_00402e7c, _System_LStrAddRef, _System_LStrClr, thunk_FUN_004058cc
 
 
 /* DWS-native: procedure SteamwrapFindOrCreateLeaderboard(leaderboardname: string;
@@ -475,7 +475,7 @@ SteamwrapFindOrCreateLeaderboard
   
   ppuVar2 = steamapicall;
   puStack_c = (undefined1 *)0x6fa03b;
-  FUN_004058b0(leaderboardname);
+  _System_LStrAddRef(leaderboardname);
   puStack_10 = &LAB_006fa09e;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
@@ -520,7 +520,7 @@ void __stdcall SteamwrapFree(void)
 
 
 // --- SteamwrapIndicateAchievementProgress  @006f9d20  body=93  c=0/3 ---
-//   callees: FUN_004058b0, _System_LStrClr, thunk_FUN_004058cc
+//   callees: _System_LStrAddRef, _System_LStrClr, thunk_FUN_004058cc
 
 
 /* DWS-native: function SteamwrapIndicateAchievementProgress(name: string; curprogress, maxprogress:
@@ -536,7 +536,7 @@ bool __stdcall SteamwrapIndicateAchievementProgress(char *name,int curprogress,i
   undefined1 *puStack_c;
   
   puStack_c = (undefined1 *)0x6f9d2c;
-  FUN_004058b0(name);
+  _System_LStrAddRef(name);
   puStack_10 = &LAB_006f9d7d;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
@@ -554,7 +554,7 @@ bool __stdcall SteamwrapIndicateAchievementProgress(char *name,int curprogress,i
 
 
 // --- SteamwrapInit  @006f8a04  body=128  c=0/6 ---
-//   callees: FUN_004058b0, FUN_006ed1f0, FUN_006f415c, FUN_00703c04, FUN_00703c60, _System_LStrClr
+//   callees: FUN_006ed1f0, FUN_006f415c, FUN_00703c04, FUN_00703c60, _System_LStrAddRef, _System_LStrClr
 
 
 /* DWS-native: function SteamwrapInit(libname: string): boolean */
@@ -571,7 +571,7 @@ bool __stdcall SteamwrapInit(char *libname)
   undefined1 *puStack_c;
   
   puStack_c = (undefined1 *)0x6f8a10;
-  FUN_004058b0(libname);
+  _System_LStrAddRef(libname);
   puStack_10 = &LAB_006f8a84;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
@@ -622,7 +622,7 @@ bool __stdcall SteamwrapInitCallbacksManager(void)
 
 
 // --- SteamwrapInitSafe  @006f8a94  body=215  c=0/6 ---
-//   callees: FUN_004058b0, FUN_006ed1f0, FUN_006f415c, FUN_00703c04, FUN_00703c60, _System_LStrClr
+//   callees: FUN_006ed1f0, FUN_006f415c, FUN_00703c04, FUN_00703c60, _System_LStrAddRef, _System_LStrClr
 
 
 /* DWS-native: function SteamwrapInitSafe(libname: string; var error: integer): boolean */
@@ -643,7 +643,7 @@ bool __stdcall SteamwrapInitSafe(char *libname,int *error)
   
   piVar1 = error;
   puStack_14 = (undefined1 *)0x6f8aa5;
-  FUN_004058b0(libname);
+  _System_LStrAddRef(libname);
   puStack_18 = &LAB_006f8b77;
   local_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &local_1c;
@@ -997,7 +997,7 @@ void __stdcall SteamwrapSetupCallbacks(int index,undefined *addr)
 
 
 // --- SteamwrapShowGamepadTextInput  @006f91b8  body=122  c=0/3 ---
-//   callees: FUN_004058b0, _System_LStrClr, thunk_FUN_004058cc
+//   callees: _System_LStrAddRef, _System_LStrClr, thunk_FUN_004058cc
 
 
 /* DWS-native: function SteamwrapShowGamepadTextInput(inputmode, lineinputmode: integer;
@@ -1015,9 +1015,9 @@ SteamwrapShowGamepadTextInput
   undefined1 *puStack_c;
   
   puStack_c = (undefined1 *)0x6f91c4;
-  FUN_004058b0(description);
+  _System_LStrAddRef(description);
   puStack_c = (undefined1 *)0x6f91cc;
-  FUN_004058b0(existingtext);
+  _System_LStrAddRef(existingtext);
   puStack_10 = &LAB_006f9232;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
@@ -1125,7 +1125,7 @@ void __stdcall SteamwrapTerminateGameConnection(int ipserver,int portserver)
 
 
 // --- SteamwrapTrackAppUsageEvent  @006f94d8  body=90  c=0/3 ---
-//   callees: FUN_004058b0, _System_LStrClr, thunk_FUN_004058cc
+//   callees: _System_LStrAddRef, _System_LStrClr, thunk_FUN_004058cc
 
 
 /* DWS-native: procedure SteamwrapTrackAppUsageEvent(const gameid: pointer; appusageevent: integer;
@@ -1140,7 +1140,7 @@ void __stdcall SteamwrapTrackAppUsageEvent(undefined *gameid,int appusageevent,c
   undefined1 *puStack_8;
   
   puStack_8 = (undefined1 *)0x6f94e3;
-  FUN_004058b0(extrainfo);
+  _System_LStrAddRef(extrainfo);
   puStack_c = &LAB_006f9532;
   uStack_10 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_10;
@@ -1173,7 +1173,7 @@ void __stdcall SteamwrapUninstallDLC(int appid)
 
 
 // --- SteamwrapUpdateAvgRateStat  @006f9a10  body=98  c=0/3 ---
-//   callees: FUN_004058b0, _System_LStrClr, thunk_FUN_004058cc
+//   callees: _System_LStrAddRef, _System_LStrClr, thunk_FUN_004058cc
 
 
 /* DWS-native: function SteamwrapUpdateAvgRateStat(name: string; countthissession, sessionlength:
@@ -1189,7 +1189,7 @@ bool __stdcall SteamwrapUpdateAvgRateStat(char *name,float countthissession,floa
   undefined1 *puStack_c;
   
   puStack_c = (undefined1 *)0x6f9a1c;
-  FUN_004058b0(name);
+  _System_LStrAddRef(name);
   puStack_10 = &LAB_006f9a72;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;

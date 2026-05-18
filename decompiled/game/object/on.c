@@ -90,7 +90,7 @@ char * __stdcall GetGameObjectOnStateCollectingPointReachedByHandle(int gohandle
 
 
 // --- GetGameObjectOnStateDestroyByHandle  @00655a34  body=72  c=0/5 ---
-//   callees: FUN_007c330c, GetDMScriptRoot, ValidateGameObjectHandle, _System_LStrAsg, _System_LStrClr
+//   callees: GetDMScriptRoot, ValidateGameObjectHandle, _System_LStrAsg, _System_LStrClr, _TGameObject_IsSyncContextValid
 
 
 /* DWS-native: function GetGameObjectOnStateDestroyByHandle(const gohandle: Integer): String */
@@ -106,7 +106,7 @@ char * __stdcall GetGameObjectOnStateDestroyByHandle(int gohandle)
   
   root = GetDMScriptRoot();
   iVar2 = ValidateGameObjectHandle(root,in_stack_00000008);
-  if ((iVar2 != 0) && (cVar1 = FUN_007c330c(iVar2), cVar1 != '\0')) {
+  if ((iVar2 != 0) && (cVar1 = _TGameObject_IsSyncContextValid(iVar2), cVar1 != '\0')) {
     _System_LStrAsg((char **)gohandle,*(char **)(*(int *)(*(int *)(iVar2 + 200) + 0x28) + 0x18));
     return (char *)gohandle;
   }
@@ -461,7 +461,7 @@ void __stdcall SetGameObjectOnStateCollectingPointReachedByHandle(int gohandle,c
 
 
 // --- SetGameObjectOnStateDestroyByHandle  @00655a7c  body=59  c=0/4 ---
-//   callees: FUN_007c330c, GetDMScriptRoot, ValidateGameObjectHandle, _System_LStrAsg
+//   callees: GetDMScriptRoot, ValidateGameObjectHandle, _System_LStrAsg, _TGameObject_IsSyncContextValid
 
 
 /* DWS-native: procedure SetGameObjectOnStateDestroyByHandle(const gohandle: Integer; const state:
@@ -477,7 +477,7 @@ void __stdcall SetGameObjectOnStateDestroyByHandle(int gohandle,char *state)
   root = GetDMScriptRoot();
   iVar2 = ValidateGameObjectHandle(root,gohandle);
   if (iVar2 != 0) {
-    cVar1 = FUN_007c330c(iVar2);
+    cVar1 = _TGameObject_IsSyncContextValid(iVar2);
     if (cVar1 != '\0') {
       _System_LStrAsg((char **)(*(int *)(*(int *)(iVar2 + 200) + 0x28) + 0x18),state);
     }

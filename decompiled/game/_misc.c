@@ -34,7 +34,7 @@ void __stdcall ClearGameObjectsUniqId(void)
 
 
 // --- GetGameObjectsBetweenGroupHandle  @00653ca0  body=119  c=0/5 ---
-//   callees: FUN_007b03c0, FUN_007b372c, FUN_00890d28, GetDMScriptRoot, ValidateGameObjectHandle
+//   callees: FUN_007b372c, FUN_00890d28, GetDMScriptRoot, ValidateGameObjectHandle, _GroupStruct_GetHandle
 
 
 /* DWS-native: function GetGameObjectsBetweenGroupHandle(const gohandle, targetgohandle: Integer):
@@ -60,14 +60,14 @@ int __stdcall GetGameObjectsBetweenGroupHandle(int gohandle,int targetgohandle)
     FUN_00890d28(*(undefined4 *)(iVar4 + 0x44),local_14);
     FUN_00890d28(*(undefined4 *)(iVar3 + 0x44),local_20);
     FUN_007b372c(iVar1,local_20,local_14);
-    local_8 = FUN_007b03c0();
+    local_8 = _GroupStruct_GetHandle();
   }
   return local_8;
 }
 
 
 // --- GetGameObjectsInArea  @006b18cc  body=161  c=0/6 ---
-//   callees: FUN_004058b0, FUN_0078f90c, FUN_00823a60, GetDMScriptRoot, GetSoundManager, _System_LStrClr
+//   callees: FUN_0078f90c, FUN_00823a60, GetDMScriptRoot, GetSoundManager, _System_LStrAddRef, _System_LStrClr
 
 
 /* DWS-native: procedure GetGameObjectsInArea(const x, y: Integer; const rad: Float; playername:
@@ -88,7 +88,7 @@ void __stdcall GetGameObjectsInArea(int x,int y,float rad,char *playername)
   undefined1 *puStack_c;
   
   puStack_c = (undefined1 *)0x6b18d8;
-  FUN_004058b0(playername);
+  _System_LStrAddRef(playername);
   puStack_10 = &LAB_006b196d;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
@@ -145,7 +145,7 @@ void __stdcall GetGameObjectsInAreaByHandle(float x,float y,float rad,int plhnd)
 
 
 // --- GetGameObjectsInAreaFloat  @006b1980  body=128  c=0/6 ---
-//   callees: FUN_004058b0, FUN_0078f90c, FUN_00823a60, GetDMScriptRoot, GetSoundManager, _System_LStrClr
+//   callees: FUN_0078f90c, FUN_00823a60, GetDMScriptRoot, GetSoundManager, _System_LStrAddRef, _System_LStrClr
 
 
 /* DWS-native: procedure GetGameObjectsInAreaFloat(const x, y: Float; const rad: Float; playername:
@@ -164,7 +164,7 @@ void __stdcall GetGameObjectsInAreaFloat(float x,float y,float rad,char *playern
   undefined1 *puStack_c;
   
   puStack_c = (undefined1 *)0x6b198c;
-  FUN_004058b0(playername);
+  _System_LStrAddRef(playername);
   puStack_10 = &LAB_006b1a00;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;

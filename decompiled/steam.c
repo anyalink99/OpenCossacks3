@@ -80,7 +80,7 @@ int __stdcall SteamAPPInit(void)
 
 
 // --- SteamAPPLoad  @006f896c  body=63  c=0/4 ---
-//   callees: FUN_004058b0, FUN_004058c0, FUN_006ecca0, _System_LStrClr
+//   callees: FUN_004058c0, FUN_006ecca0, _System_LStrAddRef, _System_LStrClr
 
 
 /* DWS-native: function SteamAPPLoad(libname: string): boolean */
@@ -95,7 +95,7 @@ bool __stdcall SteamAPPLoad(char *libname)
   undefined1 *puStack_c;
   
   puStack_c = (undefined1 *)0x6f8978;
-  FUN_004058b0(libname);
+  _System_LStrAddRef(libname);
   puStack_10 = &LAB_006f89ab;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;

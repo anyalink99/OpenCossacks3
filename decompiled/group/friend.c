@@ -43,7 +43,7 @@ int __stdcall GetGroupFriendCountInQuarterByHandle(int grhandle,float dist,int r
 
 
 // --- GetGroupFriendGRHandleInAreaByHandle  @00663934  body=222  c=0/9 ---
-//   callees: FUN_0078eb78, FUN_007b03c0, FUN_007b049c, FUN_007bdf28, FUN_007bdf54, FUN_007bdf6c, GetDMScriptRoot, ResolveTaggedHandle, ... +1 more
+//   callees: FUN_0078eb78, FUN_007b049c, FUN_007bdf28, FUN_007bdf54, FUN_007bdf6c, GetDMScriptRoot, ResolveTaggedHandle, _GroupStruct_GetHandle, ... +1 more
 
 
 /* DWS-native: function GetGroupFriendGRHandleInAreaByHandle(grhandle: Integer; x: Float; y: Float;
@@ -81,7 +81,7 @@ GetGroupFriendGRHandleInAreaByHandle(int grhandle,float x,float y,float width,fl
           if (iVar6 == iVar7) {
 LAB_006639e6:
             iVar5 = FUN_007bdf28(puVar4,iVar9);
-            iVar5 = FUN_007b03c0(*(undefined4 *)(iVar5 + 0xac));
+            iVar5 = _GroupStruct_GetHandle(*(undefined4 *)(iVar5 + 0xac));
             return iVar5;
           }
           iVar6 = FUN_007bdf28(puVar4,iVar9);
@@ -100,7 +100,7 @@ LAB_006639e6:
 
 
 // --- GetGroupFriendGroupBetweenGroupByHandle  @00663ee0  body=71  c=0/4 ---
-//   callees: FUN_007b03c0, FUN_007b2bb8, GetDMScriptRoot, ResolveTaggedHandle
+//   callees: FUN_007b2bb8, GetDMScriptRoot, ResolveTaggedHandle, _GroupStruct_GetHandle
 
 
 /* DWS-native: function GetGroupFriendGroupBetweenGroupByHandle(grhandle: Integer; togrhandle:
@@ -126,7 +126,7 @@ int __stdcall GetGroupFriendGroupBetweenGroupByHandle(int grhandle,int togrhandl
       iVar3 = 0;
     }
     else {
-      iVar3 = FUN_007b03c0();
+      iVar3 = _GroupStruct_GetHandle();
     }
   }
   return iVar3;
@@ -134,7 +134,7 @@ int __stdcall GetGroupFriendGroupBetweenGroupByHandle(int grhandle,int togrhandl
 
 
 // --- GetGroupFriendGroupBetweenGroupInMyFOVByHandle  @00663f70  body=74  c=0/4 ---
-//   callees: FUN_007b03c0, FUN_007b3010, GetDMScriptRoot, ResolveTaggedHandle
+//   callees: FUN_007b3010, GetDMScriptRoot, ResolveTaggedHandle, _GroupStruct_GetHandle
 
 
 /* DWS-native: function GetGroupFriendGroupBetweenGroupInMyFOVByHandle(grhandle: Integer;
@@ -161,7 +161,7 @@ int __stdcall GetGroupFriendGroupBetweenGroupInMyFOVByHandle(int grhandle,int to
       iVar3 = 0;
     }
     else {
-      iVar3 = FUN_007b03c0();
+      iVar3 = _GroupStruct_GetHandle();
     }
   }
   return iVar3;
@@ -169,7 +169,7 @@ int __stdcall GetGroupFriendGroupBetweenGroupInMyFOVByHandle(int grhandle,int to
 
 
 // --- GetGroupFriendGroupBetweenGroupLineByHandle  @00663f28  body=71  c=0/4 ---
-//   callees: FUN_007b03c0, FUN_007b2eb4, GetDMScriptRoot, ResolveTaggedHandle
+//   callees: FUN_007b2eb4, GetDMScriptRoot, ResolveTaggedHandle, _GroupStruct_GetHandle
 
 
 /* DWS-native: function GetGroupFriendGroupBetweenGroupLineByHandle(grhandle: Integer; togrhandle:
@@ -195,7 +195,7 @@ int __stdcall GetGroupFriendGroupBetweenGroupLineByHandle(int grhandle,int togrh
       iVar3 = 0;
     }
     else {
-      iVar3 = FUN_007b03c0();
+      iVar3 = _GroupStruct_GetHandle();
     }
   }
   return iVar3;
@@ -228,7 +228,7 @@ float __stdcall GetGroupFriendGroupDataDistByHandle(int grhandle,int index)
 
 
 // --- GetGroupFriendGroupDataHandleByHandle  @00663d58  body=47  c=0/4 ---
-//   callees: FUN_007b03c0, FUN_007b257c, GetDMScriptRoot, ResolveTaggedHandle
+//   callees: FUN_007b257c, GetDMScriptRoot, ResolveTaggedHandle, _GroupStruct_GetHandle
 
 
 /* DWS-native: function GetGroupFriendGroupDataHandleByHandle(grhandle: Integer; index: Integer):
@@ -247,7 +247,7 @@ int __stdcall GetGroupFriendGroupDataHandleByHandle(int grhandle,int index)
   }
   else {
     FUN_007b257c(puVar1,index);
-    iVar2 = FUN_007b03c0();
+    iVar2 = _GroupStruct_GetHandle();
   }
   return iVar2;
 }

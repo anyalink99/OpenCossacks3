@@ -566,7 +566,7 @@ DebugTextWrite(char *id,char *font,char *text,float x,float y,float z,float scal
 
 
 // --- DebugTextWriteByIndex  @006ec8d8  body=287  c=0/15 ---
-//   callees: FUN_004058b0, FUN_004c9d70, FUN_004c9d90, FUN_004e9bf0, FUN_0053da24, FUN_0053da6c, FUN_0053da8c, FUN_0053da9c, ... +7 more
+//   callees: FUN_004c9d70, FUN_004c9d90, FUN_004e9bf0, FUN_0053da24, FUN_0053da6c, FUN_0053da8c, FUN_0053da9c, FUN_005a47c0, ... +7 more
 
 
 /* DWS-native: procedure DebugTextWriteByIndex(const index: Integer; id, font, text: string; x, y,
@@ -588,11 +588,11 @@ DebugTextWriteByIndex
   undefined1 *puStack_c;
   
   puStack_c = (undefined1 *)0x6ec8e7;
-  FUN_004058b0(id);
+  _System_LStrAddRef(id);
   puStack_c = (undefined1 *)0x6ec8ef;
-  FUN_004058b0(font);
+  _System_LStrAddRef(font);
   puStack_c = (undefined1 *)0x6ec8f7;
-  FUN_004058b0(text);
+  _System_LStrAddRef(text);
   puStack_10 = &LAB_006ec9f7;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;

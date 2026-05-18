@@ -497,7 +497,7 @@ void __stdcall SetPlayerProgressSectionMaxByHandle(int plhnd,int val)
 
 
 // --- SetPlayerProgressSectionOnReachedFuncByIndex  @0069a520  body=103  c=0/6 ---
-//   callees: FUN_004058b0, FUN_0078d890, FUN_0078ddfc, GetDMScriptRoot, ValidatePlayerHandle, _System_LStrClr
+//   callees: FUN_0078d890, FUN_0078ddfc, GetDMScriptRoot, ValidatePlayerHandle, _System_LStrAddRef, _System_LStrClr
 
 
 /* DWS-native: procedure SetPlayerProgressSectionOnReachedFuncByIndex(plhnd, psindex: Integer;
@@ -516,7 +516,7 @@ void __stdcall SetPlayerProgressSectionOnReachedFuncByIndex(int plhnd,int psinde
   undefined1 *puStack_10;
   
   puStack_10 = (undefined1 *)0x69a530;
-  FUN_004058b0(psfunc);
+  _System_LStrAddRef(psfunc);
   puStack_14 = &LAB_0069a587;
   uStack_18 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_18;

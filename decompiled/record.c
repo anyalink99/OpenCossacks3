@@ -158,7 +158,7 @@ int __stdcall GetRecordManagerGameMode(void)
 
 
 // --- RecordCustomBegin  @00685c38  body=51  c=0/3 ---
-//   callees: FUN_00863c3c, GetDMScriptRoot, _RecordManager_BeginTagWrite
+//   callees: GetDMScriptRoot, _RecordManager_BeginTagWrite, _StateMachine_GetStateByName
 
 
 /* DWS-native: function RecordCustomBegin(const state: String): Boolean */
@@ -172,7 +172,7 @@ bool __stdcall RecordCustomBegin(char *state)
   undefined4 uVar4;
   
   puVar3 = GetDMScriptRoot();
-  uVar4 = FUN_00863c3c(*(undefined4 *)(puVar3 + 0x50),state);
+  uVar4 = _StateMachine_GetStateByName(*(undefined4 *)(puVar3 + 0x50),state);
   puVar3 = GetDMScriptRoot();
   uVar1 = *(undefined4 *)(puVar3 + 0x50);
   puVar3 = GetDMScriptRoot();
@@ -182,7 +182,7 @@ bool __stdcall RecordCustomBegin(char *state)
 
 
 // --- RecordCustomBeginGUI  @00685d74  body=73  c=0/4 ---
-//   callees: FUN_00863c3c, GetDMScriptRoot, GetGUIRoot, _RecordManager_BeginTagWrite
+//   callees: GetDMScriptRoot, GetGUIRoot, _RecordManager_BeginTagWrite, _StateMachine_GetStateByName
 
 
 /* DWS-native: function RecordCustomBeginGUI(const state: String): Boolean */
@@ -197,7 +197,7 @@ bool __stdcall RecordCustomBeginGUI(char *state)
   
   puVar3 = GetDMScriptRoot();
   puVar3 = GetGUIRoot(*(undefined **)(puVar3 + 0x4c));
-  uVar4 = FUN_00863c3c(*(undefined4 *)(puVar3 + 0x2c0),state);
+  uVar4 = _StateMachine_GetStateByName(*(undefined4 *)(puVar3 + 0x2c0),state);
   puVar3 = GetDMScriptRoot();
   puVar3 = GetGUIRoot(*(undefined **)(puVar3 + 0x4c));
   uVar1 = *(undefined4 *)(puVar3 + 0x2c0);
@@ -208,7 +208,7 @@ bool __stdcall RecordCustomBeginGUI(char *state)
 
 
 // --- RecordCustomBeginMap  @00685dc0  body=63  c=0/3 ---
-//   callees: FUN_00863c3c, GetDMScriptRoot, _RecordManager_BeginTagWrite
+//   callees: GetDMScriptRoot, _RecordManager_BeginTagWrite, _StateMachine_GetStateByName
 
 
 /* DWS-native: function RecordCustomBeginMap(const state: String): Boolean */
@@ -222,7 +222,8 @@ bool __stdcall RecordCustomBeginMap(char *state)
   undefined4 uVar4;
   
   puVar3 = GetDMScriptRoot();
-  uVar4 = FUN_00863c3c(*(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x5c) + 0x58),state);
+  uVar4 = _StateMachine_GetStateByName
+                    (*(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x5c) + 0x58),state);
   puVar3 = GetDMScriptRoot();
   uVar1 = *(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x5c) + 0x58);
   puVar3 = GetDMScriptRoot();
@@ -254,7 +255,7 @@ bool __stdcall RecordCustomBeginReadBitFields(void)
 
 
 // --- RecordCustomBeginStateMachine  @00685d34  body=62  c=0/4 ---
-//   callees: FUN_00863c3c, GetDMScriptRoot, ValidateStateMachineHandle, _RecordManager_BeginTagWrite
+//   callees: GetDMScriptRoot, ValidateStateMachineHandle, _RecordManager_BeginTagWrite, _StateMachine_GetStateByName
 
 
 /* DWS-native: function RecordCustomBeginStateMachine(const smhnd: Integer; const state: String):
@@ -274,7 +275,7 @@ bool __stdcall RecordCustomBeginStateMachine(int smhnd,char *state)
     uVar1 = 0;
   }
   else {
-    uVar4 = FUN_00863c3c(iVar3,state);
+    uVar4 = _StateMachine_GetStateByName(iVar3,state);
     puVar2 = GetDMScriptRoot();
     uVar1 = _RecordManager_BeginTagWrite
                       (*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x6c),iVar3,uVar4);
@@ -284,7 +285,7 @@ bool __stdcall RecordCustomBeginStateMachine(int smhnd,char *state)
 
 
 // --- RecordCustomBeginTagObject  @00685c6c  body=198  c=0/7 ---
-//   callees: FUN_007c32ec, FUN_00863c3c, GetDMScriptRoot, ResolveTaggedHandle, ValidateGameObjectHandle, ValidatePlayerHandle, _RecordManager_BeginTagWrite
+//   callees: GetDMScriptRoot, ResolveTaggedHandle, ValidateGameObjectHandle, ValidatePlayerHandle, _RecordManager_BeginTagWrite, _StateMachine_GetStateByName, _TGameObject_GetSyncContext
 
 
 /* DWS-native: function RecordCustomBeginTagObject(const taghnd: Integer; const state: String):
@@ -314,22 +315,22 @@ bool __stdcall RecordCustomBeginTagObject(int taghnd,char *state)
       }
       else {
         uVar4 = *(undefined4 *)(iVar3 + 0x24);
-        uVar2 = FUN_00863c3c(uVar4,state);
+        uVar2 = _StateMachine_GetStateByName(uVar4,state);
         puVar1 = GetDMScriptRoot();
         _RecordManager_BeginTagWrite(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),uVar4,uVar2);
       }
     }
     else {
-      uVar4 = FUN_007c32ec(iVar3);
-      uVar4 = FUN_00863c3c(uVar4,state);
-      uVar2 = FUN_007c32ec(iVar3);
+      uVar4 = _TGameObject_GetSyncContext(iVar3);
+      uVar4 = _StateMachine_GetStateByName(uVar4,state);
+      uVar2 = _TGameObject_GetSyncContext(iVar3);
       puVar1 = GetDMScriptRoot();
       _RecordManager_BeginTagWrite(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),uVar2,uVar4);
     }
   }
   else {
     uVar4 = *(undefined4 *)(puVar1 + 0x18);
-    uVar2 = FUN_00863c3c(uVar4,state);
+    uVar2 = _StateMachine_GetStateByName(uVar4,state);
     puVar1 = GetDMScriptRoot();
     local_5 = _RecordManager_BeginTagWrite
                         (*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),uVar4,uVar2);
@@ -582,7 +583,7 @@ int __stdcall RecordCustomReadInteger(void)
 
 
 // --- RecordCustomReadPackedFloat  @0068639c  body=71  c=0/2 ---
-//   callees: FUN_005b40f4, GetDMScriptRoot
+//   callees: GetDMScriptRoot, _Stream_ReadPackedFloat
 
 
 /* DWS-native: function RecordCustomReadPackedFloat(const minfloat, maxfloat: Float): Float */
@@ -599,7 +600,8 @@ float __stdcall RecordCustomReadPackedFloat(float minfloat,float maxfloat)
   }
   else {
     puVar1 = GetDMScriptRoot();
-    fVar2 = (float)FUN_005b40f4(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x128));
+    fVar2 = (float)_Stream_ReadPackedFloat
+                             (*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x128));
   }
   return fVar2;
 }
@@ -926,7 +928,7 @@ bool __stdcall RecordCustomWriteInteger(int value)
 
 
 // --- RecordCustomWritePackedFloat  @006860ac  body=62  c=0/2 ---
-//   callees: FUN_005b46e0, GetDMScriptRoot
+//   callees: GetDMScriptRoot, _Stream_WritePackedFloat
 
 
 /* DWS-native: function RecordCustomWritePackedFloat(const value, minfloat, maxfloat: Float):
@@ -946,8 +948,9 @@ bool __stdcall RecordCustomWritePackedFloat(float value,float minfloat,float max
   }
   else {
     puVar2 = GetDMScriptRoot();
-    uVar1 = FUN_005b46e0(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118),
-                         extraout_EDX,extraout_ECX,maxfloat,minfloat,value);
+    uVar1 = _Stream_WritePackedFloat
+                      (*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118),
+                       extraout_EDX,extraout_ECX,maxfloat,minfloat,value);
   }
   return (bool)uVar1;
 }
@@ -1147,7 +1150,7 @@ void __stdcall RecordSynchBegin(void)
 
 
 // --- RecordSynchBeginByHandle  @00685874  body=135  c=0/6 ---
-//   callees: FUN_00733828, FUN_007c32ec, GetDMScriptRoot, ResolveTaggedHandle, ValidateGameObjectHandle, ValidatePlayerHandle
+//   callees: FUN_00733828, GetDMScriptRoot, ResolveTaggedHandle, ValidateGameObjectHandle, ValidatePlayerHandle, _TGameObject_GetSyncContext
 
 
 /* DWS-native: procedure RecordSynchBeginByHandle(handle: Integer) */
@@ -1174,7 +1177,7 @@ void __stdcall RecordSynchBeginByHandle(int handle)
       }
     }
     else {
-      uVar4 = FUN_007c32ec(iVar3);
+      uVar4 = _TGameObject_GetSyncContext(iVar3);
       puVar1 = GetDMScriptRoot();
       FUN_00733828(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),uVar4);
     }
@@ -1502,7 +1505,7 @@ void __stdcall RecordSynchStackStringByNameTestChanges(char *name)
 
 
 // --- RecordSynchState  @0068595c  body=64  c=0/3 ---
-//   callees: FUN_007340e4, FUN_00863c3c, GetDMScriptRoot
+//   callees: FUN_007340e4, GetDMScriptRoot, _StateMachine_GetStateByName
 
 
 /* DWS-native: procedure RecordSynchState(const name: String) */
@@ -1519,7 +1522,7 @@ void __stdcall RecordSynchState(char *name)
   }
   else {
     puVar1 = GetDMScriptRoot();
-    uVar2 = FUN_00863c3c(*(undefined4 *)(puVar1 + 0x50),name);
+    uVar2 = _StateMachine_GetStateByName(*(undefined4 *)(puVar1 + 0x50),name);
   }
   puVar1 = GetDMScriptRoot();
   FUN_007340e4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),uVar2);

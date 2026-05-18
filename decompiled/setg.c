@@ -222,7 +222,7 @@ void __stdcall SetgDbgInt4(int arg)
 
 
 // --- SetgDbgString1  @0060f36c  body=60  c=0/3 ---
-//   callees: FUN_004058b0, _System_LStrAsg, _System_LStrClr
+//   callees: _System_LStrAddRef, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: procedure SetgDbgString1(arg: String) */
@@ -236,7 +236,7 @@ void __stdcall SetgDbgString1(char *arg)
   undefined1 *puStack_8;
   
   puStack_8 = (undefined1 *)0x60f377;
-  FUN_004058b0(arg);
+  _System_LStrAddRef(arg);
   puStack_c = &LAB_0060f3a8;
   uStack_10 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_10;
@@ -251,7 +251,7 @@ void __stdcall SetgDbgString1(char *arg)
 
 
 // --- SetgDbgString2  @0060f428  body=60  c=0/3 ---
-//   callees: FUN_004058b0, _System_LStrAsg, _System_LStrClr
+//   callees: _System_LStrAddRef, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: procedure SetgDbgString2(arg: String) */
@@ -265,7 +265,7 @@ void __stdcall SetgDbgString2(char *arg)
   undefined1 *puStack_8;
   
   puStack_8 = (undefined1 *)0x60f433;
-  FUN_004058b0(arg);
+  _System_LStrAddRef(arg);
   puStack_c = &LAB_0060f464;
   uStack_10 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_10;
@@ -280,7 +280,7 @@ void __stdcall SetgDbgString2(char *arg)
 
 
 // --- SetgDbgString3  @0060f4e4  body=60  c=0/3 ---
-//   callees: FUN_004058b0, _System_LStrAsg, _System_LStrClr
+//   callees: _System_LStrAddRef, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: procedure SetgDbgString3(arg: String) */
@@ -294,7 +294,7 @@ void __stdcall SetgDbgString3(char *arg)
   undefined1 *puStack_8;
   
   puStack_8 = (undefined1 *)0x60f4ef;
-  FUN_004058b0(arg);
+  _System_LStrAddRef(arg);
   puStack_c = &LAB_0060f520;
   uStack_10 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_10;
@@ -309,7 +309,7 @@ void __stdcall SetgDbgString3(char *arg)
 
 
 // --- SetgDbgString4  @0060f5a0  body=60  c=0/3 ---
-//   callees: FUN_004058b0, _System_LStrAsg, _System_LStrClr
+//   callees: _System_LStrAddRef, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: procedure SetgDbgString4(arg: String) */
@@ -323,7 +323,7 @@ void __stdcall SetgDbgString4(char *arg)
   undefined1 *puStack_8;
   
   puStack_8 = (undefined1 *)0x60f5ab;
-  FUN_004058b0(arg);
+  _System_LStrAddRef(arg);
   puStack_c = &LAB_0060f5dc;
   uStack_10 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_10;

@@ -247,6 +247,66 @@ NAMES = [
     ("0x007d75b8", "_PathThread_Clean",
      "Call FUN_0084e1f8(inner) — clear pending tasks."),
 
+    # === Phase 5: PackedFloat stream impl ===
+    ("0x005b46e0", "_Stream_WritePackedFloat",
+     "Write 2-byte packed float. Body: normalize value to [0,1] via "
+     "(value-min)/(max-min), clamp, convert to uint16 via FUN_004a6a5c, "
+     "write 2 bytes. Confirmed format: PackedFloat = uint16 in "
+     "[min,max] range — i.e. ~16 bits of precision over given range."),
+    ("0x005b40f4", "_Stream_ReadPackedFloat",
+     "Read 2-byte packed float. Symmetric to _Stream_WritePackedFloat. "
+     "Reads uint16, converts back to float via inverse normalization."),
+
+    # === Phase 5: TGameObject methods (vtable / instance) ===
+    ("0x007c32ec", "_TGameObject_GetSyncContext",
+     "Get sync SM-handle for TGameObject via chain "
+     "go.+0xc8(sync_wrapper).+0x28(inner).+0x10(sm_handle). Returns 0 "
+     "if context invalid (via _TGameObject_IsSyncContextValid). 200+ "
+     "callers — central to SM-state queries on objects."),
+    ("0x007c330c", "_TGameObject_IsSyncContextValid",
+     "Check that go.+0xc8.+0x28 is non-null and its +0x8 flag is set. "
+     "Returns bool. Used before _TGameObject_GetSyncContext."),
+    ("0x007c7d48", "_TGameObject_GetCustomName",
+     "TGameObject.CustomName accessor — returns custom-name AnsiString. "
+     "Called from GetGameObjectCustomNameByHandle."),
+    ("0x007c7db8", "_TGameObject_GetBaseName",
+     "TGameObject.BaseName accessor — race-prefixed base unit name. "
+     "Called from GetGameObjectBaseNameByHandle."),
+    ("0x007c342c", "_TGameObject_GetStateName",
+     "TGameObject.StateName accessor — current SM-state name. Called "
+     "from GetGameObjectStateNameByHandle."),
+
+    # === Phase 5: Collection / Player resolver internals ===
+    ("0x0078edf8", "_PlayerCollection_IndexOfGameObject",
+     "Player's collection: find GameObject's index in player's owned "
+     "list. Used by GetGameObjectIndexByHandle."),
+    ("0x007b03c0", "_GroupStruct_GetHandle",
+     "Extract group handle from group-struct pointer (TGroup at "
+     "TGameObject.+0xac). Used by GetGameObjectGrHandleByHandle."),
+
+    # === Phase 5: SM state-by-name ===
+    ("0x00863c3c", "_StateMachine_GetStateByName",
+     "Lookup SM-state by name string. First short-circuits via current "
+     "state index (sm.+0x24), then iterates if no match. Used in "
+     "RecordCustomBegin* and StateMachineSwitchTo/Execute. State record "
+     "layout: +0x08 = name (PChar)."),
+    ("0x00863aa0", "_StateMachine_GetStateByIndex",
+     "Get state record by index. Returns ptr to state record."),
+
+    # === Phase 5: More RTL string helpers ===
+    ("0x004058b0", "_System_LStrAddRef",
+     "Atomic refcount increment for AnsiString (only if refcount >= 0, "
+     "i.e. heap-allocated, not const). ~260 callers."),
+    ("0x00407ae0", "_LoadStringResourceA",
+     "Wraps WinAPI LoadStringA — load string from resource by ID into "
+     "buffer. Used in locale-loading paths."),
+    ("0x00407b38", "_GetLocaleInfoLanguageA",
+     "Wraps WinAPI GetLocaleInfoA with LOCALE_SISO639LANGNAME (0x1004) — "
+     "returns 2-letter language code."),
+    ("0x00404954", "_TObject_AfterConstruction",
+     "Calls vtable[-0x18] if param>=1 — Delphi 'AfterConstruction' "
+     "hook (analogous to C++ post-ctor)."),
+
     # === Delphi RTL helpers (64-bit math on 32-bit ISA) ===
     ("0x00406718", "_System_Mul64",
      "Delphi RTL 64-bit multiplication helper (System unit). "

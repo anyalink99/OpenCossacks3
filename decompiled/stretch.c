@@ -545,7 +545,7 @@ void __stdcall SetStretchBrushLockedStart(float startx,float starty,float startz
 
 
 // --- SetStretchBrushTestPriorityOption  @006ab2a0  body=115  c=0/4 ---
-//   callees: FUN_004058b0, FUN_00895358, GetDMScriptRoot, _System_LStrClr
+//   callees: FUN_00895358, GetDMScriptRoot, _System_LStrAddRef, _System_LStrClr
 
 
 /* DWS-native: procedure SetStretchBrushTestPriorityOption(val: String) */
@@ -562,7 +562,7 @@ void __stdcall SetStretchBrushTestPriorityOption(char *val)
   undefined1 *puStack_c;
   
   puStack_c = (undefined1 *)0x6ab2ac;
-  FUN_004058b0(val);
+  _System_LStrAddRef(val);
   puStack_10 = &LAB_006ab313;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;

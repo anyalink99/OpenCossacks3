@@ -245,7 +245,7 @@ int __stdcall ParserCreateCurrentStateMachine(void)
 
 
 // --- ParserCreateGameObject  @006e9eec  body=73  c=0/4 ---
-//   callees: FUN_007c32ec, FUN_00866120, GetDMScriptRoot, ValidateGameObjectHandle
+//   callees: FUN_00866120, GetDMScriptRoot, ValidateGameObjectHandle, _TGameObject_GetSyncContext
 
 
 /* DWS-native: function ParserCreateGameObject(const gohandle: Integer): Integer */
@@ -264,7 +264,7 @@ int __stdcall ParserCreateGameObject(int gohandle)
     *(undefined4 *)(puVar1 + 0x74) = 0;
   }
   else {
-    iVar2 = FUN_007c32ec(iVar2);
+    iVar2 = _TGameObject_GetSyncContext(iVar2);
     uVar3 = FUN_00866120(*(undefined4 *)(iVar2 + 0x18));
     puVar1 = GetDMScriptRoot();
     *(undefined4 *)(puVar1 + 0x74) = uVar3;

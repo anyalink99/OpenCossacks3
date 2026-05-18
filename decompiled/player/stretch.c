@@ -194,7 +194,7 @@ int __stdcall GetPlayerStretchBrushGroupCols(int grhandle)
 
 
 // --- GetPlayerStretchBrushGroupHandleByIndex  @00695228  body=72  c=0/5 ---
-//   callees: FUN_0079af38, FUN_0079af6c, FUN_007b03c0, GetDMScriptRoot, ValidatePlayerHandle
+//   callees: FUN_0079af38, FUN_0079af6c, GetDMScriptRoot, ValidatePlayerHandle, _GroupStruct_GetHandle
 
 
 /* DWS-native: function GetPlayerStretchBrushGroupHandleByIndex(plhandle: Integer; index: Integer):
@@ -212,7 +212,7 @@ int __stdcall GetPlayerStretchBrushGroupHandleByIndex(int plhandle,int index)
   if (((iVar1 != 0) && (-1 < index)) &&
      (iVar2 = FUN_0079af6c(*(undefined4 *)(iVar1 + 0x48)), index < iVar2)) {
     FUN_0079af38(*(undefined4 *)(iVar1 + 0x48),index);
-    iVar1 = FUN_007b03c0();
+    iVar1 = _GroupStruct_GetHandle();
     return iVar1;
   }
   return 0;

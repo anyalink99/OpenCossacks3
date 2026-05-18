@@ -167,7 +167,7 @@ int __stdcall ParserSelectCurrentStateMachine(void)
 
 
 // --- ParserSelectGameObject  @006e9df4  body=69  c=0/3 ---
-//   callees: FUN_007c32ec, GetDMScriptRoot, ValidateGameObjectHandle
+//   callees: GetDMScriptRoot, ValidateGameObjectHandle, _TGameObject_GetSyncContext
 
 
 /* DWS-native: function ParserSelectGameObject(const gohandle: Integer): Integer */
@@ -186,7 +186,7 @@ int __stdcall ParserSelectGameObject(int gohandle)
     *(undefined4 *)(puVar2 + 0x74) = 0;
   }
   else {
-    iVar3 = FUN_007c32ec(iVar3);
+    iVar3 = _TGameObject_GetSyncContext(iVar3);
     uVar1 = *(undefined4 *)(*(int *)(iVar3 + 0x18) + 8);
     puVar2 = GetDMScriptRoot();
     *(undefined4 *)(puVar2 + 0x74) = uVar1;

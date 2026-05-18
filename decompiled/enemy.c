@@ -37,7 +37,7 @@ void __stdcall ClearEnemyPlayersByHandle(int plhandle)
 
 
 // --- GetEnemyGroupBetweenGroupByHandle  @00663fbc  body=71  c=0/4 ---
-//   callees: FUN_007b03c0, FUN_007b32ac, GetDMScriptRoot, ResolveTaggedHandle
+//   callees: FUN_007b32ac, GetDMScriptRoot, ResolveTaggedHandle, _GroupStruct_GetHandle
 
 
 /* DWS-native: function GetEnemyGroupBetweenGroupByHandle(grhandle: Integer; togrhandle: Integer):
@@ -63,7 +63,7 @@ int __stdcall GetEnemyGroupBetweenGroupByHandle(int grhandle,int togrhandle)
       iVar3 = 0;
     }
     else {
-      iVar3 = FUN_007b03c0();
+      iVar3 = _GroupStruct_GetHandle();
     }
   }
   return iVar3;
@@ -71,7 +71,7 @@ int __stdcall GetEnemyGroupBetweenGroupByHandle(int grhandle,int togrhandle)
 
 
 // --- GetEnemyGroupBetweenGroupInMyFOVByHandle  @0066404c  body=74  c=0/4 ---
-//   callees: FUN_007b03c0, FUN_007b3490, GetDMScriptRoot, ResolveTaggedHandle
+//   callees: FUN_007b3490, GetDMScriptRoot, ResolveTaggedHandle, _GroupStruct_GetHandle
 
 
 /* DWS-native: function GetEnemyGroupBetweenGroupInMyFOVByHandle(grhandle: Integer; togrhandle:
@@ -98,7 +98,7 @@ int __stdcall GetEnemyGroupBetweenGroupInMyFOVByHandle(int grhandle,int togrhand
       iVar3 = 0;
     }
     else {
-      iVar3 = FUN_007b03c0();
+      iVar3 = _GroupStruct_GetHandle();
     }
   }
   return iVar3;
@@ -106,7 +106,7 @@ int __stdcall GetEnemyGroupBetweenGroupInMyFOVByHandle(int grhandle,int togrhand
 
 
 // --- GetEnemyGroupBetweenGroupLineByHandle  @00664004  body=71  c=0/4 ---
-//   callees: FUN_007b03c0, FUN_007b3334, GetDMScriptRoot, ResolveTaggedHandle
+//   callees: FUN_007b3334, GetDMScriptRoot, ResolveTaggedHandle, _GroupStruct_GetHandle
 
 
 /* DWS-native: function GetEnemyGroupBetweenGroupLineByHandle(grhandle: Integer; togrhandle:
@@ -132,7 +132,7 @@ int __stdcall GetEnemyGroupBetweenGroupLineByHandle(int grhandle,int togrhandle)
       iVar3 = 0;
     }
     else {
-      iVar3 = FUN_007b03c0();
+      iVar3 = _GroupStruct_GetHandle();
     }
   }
   return iVar3;

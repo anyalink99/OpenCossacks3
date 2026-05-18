@@ -2802,7 +2802,7 @@ void __stdcall SetMapIntValueInd(int index,int value)
 
 
 // --- SetMapNeeded  @006abfb0  body=632  c=0/5 ---
-//   callees: FUN_004058b0, GetDMScriptRoot, _System_LStrArrayClr, _System_LStrAsg, _System_PackInt64
+//   callees: GetDMScriptRoot, _System_LStrAddRef, _System_LStrArrayClr, _System_LStrAsg, _System_PackInt64
 
 
 /* DWS-native: procedure
@@ -2826,33 +2826,33 @@ SetMapNeeded(char *filen,char *zonen,char *presetn,int w,int h,int c,int k0,int 
   undefined1 *puStack_8;
   
   puStack_8 = (undefined1 *)0x6abfbb;
-  FUN_004058b0(filen);
+  _System_LStrAddRef(filen);
   puStack_8 = (undefined1 *)0x6abfc3;
-  FUN_004058b0(zonen);
+  _System_LStrAddRef(zonen);
   puStack_8 = (undefined1 *)0x6abfcb;
-  FUN_004058b0(presetn);
+  _System_LStrAddRef(presetn);
   puStack_8 = (undefined1 *)0x6abfd3;
-  FUN_004058b0(mapinffile);
+  _System_LStrAddRef(mapinffile);
   puStack_8 = (undefined1 *)0x6abfdb;
-  FUN_004058b0(trigfile);
+  _System_LStrAddRef(trigfile);
   puStack_8 = (undefined1 *)0x6abfe3;
-  FUN_004058b0(sndvolfile);
+  _System_LStrAddRef(sndvolfile);
   puStack_8 = (undefined1 *)0x6abfeb;
-  FUN_004058b0(ambsndfile);
+  _System_LStrAddRef(ambsndfile);
   puStack_8 = (undefined1 *)0x6abff3;
-  FUN_004058b0(inimachfile);
+  _System_LStrAddRef(inimachfile);
   puStack_8 = (undefined1 *)0x6abffb;
-  FUN_004058b0(inimachstate);
+  _System_LStrAddRef(inimachstate);
   puStack_8 = (undefined1 *)0x6ac003;
-  FUN_004058b0(guifile);
+  _System_LStrAddRef(guifile);
   puStack_8 = (undefined1 *)0x6ac00b;
-  FUN_004058b0(guistate);
+  _System_LStrAddRef(guistate);
   puStack_8 = (undefined1 *)0x6ac013;
-  FUN_004058b0(lightname);
+  _System_LStrAddRef(lightname);
   puStack_8 = (undefined1 *)0x6ac01b;
-  FUN_004058b0(casttype);
+  _System_LStrAddRef(casttype);
   puStack_8 = (undefined1 *)0x6ac023;
-  FUN_004058b0(poststate);
+  _System_LStrAddRef(poststate);
   puStack_c = &LAB_006ac228;
   uStack_10 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_10;

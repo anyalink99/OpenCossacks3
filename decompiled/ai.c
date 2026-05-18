@@ -498,7 +498,7 @@ int __stdcall GetAIRegionCountOfGroupsByHandle(int reghnd)
 
 
 // --- GetAIRegionCustomNameByIndex  @006a9ee4  body=93  c=0/6 ---
-//   callees: FUN_00766ce0, FUN_00768e04, FUN_007c7d48, GetAIRegionManager, GetDMScriptRoot, _System_LStrClr
+//   callees: FUN_00766ce0, FUN_00768e04, GetAIRegionManager, GetDMScriptRoot, _System_LStrClr, _TGameObject_GetCustomName
 
 
 /* DWS-native: function GetAIRegionCustomNameByIndex(const name: String; index: Integer): String */
@@ -531,7 +531,7 @@ char * __stdcall GetAIRegionCustomNameByIndex(char *name,int index)
     pcVar3 = _System_LStrClr((char **)name);
   }
   else {
-    pcVar3 = (char *)FUN_007c7d48(iVar2,name);
+    pcVar3 = (char *)_TGameObject_GetCustomName(iVar2,name);
   }
   return pcVar3;
 }
@@ -716,7 +716,7 @@ int __stdcall GetAIRegionGOHandleByGOIndexByHandle(int reghnd,int index)
 
 
 // --- GetAIRegionGRHandleByGroupIndex  @006aa110  body=75  c=0/5 ---
-//   callees: FUN_00766cfc, FUN_00768e04, FUN_007b03c0, GetAIRegionManager, GetDMScriptRoot
+//   callees: FUN_00766cfc, FUN_00768e04, GetAIRegionManager, GetDMScriptRoot, _GroupStruct_GetHandle
 
 
 /* DWS-native: function GetAIRegionGRHandleByGroupIndex(const name: String; groupindex: Integer):
@@ -748,14 +748,14 @@ int __stdcall GetAIRegionGRHandleByGroupIndex(char *name,int groupindex)
     iVar2 = 0;
   }
   else {
-    iVar2 = FUN_007b03c0();
+    iVar2 = _GroupStruct_GetHandle();
   }
   return iVar2;
 }
 
 
 // --- GetAIRegionGRHandleByGroupIndexByHandle  @006af0c8  body=49  c=0/4 ---
-//   callees: FUN_00766cfc, FUN_007b03c0, GetDMScriptRoot, ValidateAIRegionHandle
+//   callees: FUN_00766cfc, GetDMScriptRoot, ValidateAIRegionHandle, _GroupStruct_GetHandle
 
 
 /* DWS-native: function GetAIRegionGRHandleByGroupIndexByHandle(const reghnd: Integer; groupindex:
@@ -779,7 +779,7 @@ int __stdcall GetAIRegionGRHandleByGroupIndexByHandle(int reghnd,int groupindex)
     iVar1 = 0;
   }
   else {
-    iVar1 = FUN_007b03c0();
+    iVar1 = _GroupStruct_GetHandle();
   }
   return iVar1;
 }
@@ -1822,7 +1822,7 @@ void __stdcall SetAIRegionManager(bool enabled)
 
 
 // --- SetAIRegionNameByHandle  @006aef4c  body=78  c=0/5 ---
-//   callees: FUN_004058b0, GetDMScriptRoot, ValidateAIRegionHandle, _System_LStrAsg, _System_LStrClr
+//   callees: GetDMScriptRoot, ValidateAIRegionHandle, _System_LStrAddRef, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: procedure SetAIRegionNameByHandle(const reghnd: Integer; name: String) */
@@ -1838,7 +1838,7 @@ void __stdcall SetAIRegionNameByHandle(int reghnd,char *name)
   undefined1 *puStack_c;
   
   puStack_c = (undefined1 *)0x6aef58;
-  FUN_004058b0(name);
+  _System_LStrAddRef(name);
   puStack_10 = &LAB_006aef9a;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
@@ -1857,7 +1857,7 @@ void __stdcall SetAIRegionNameByHandle(int reghnd,char *name)
 
 
 // --- SetAIRegionNotifyStateNameByHandle  @006af254  body=78  c=0/5 ---
-//   callees: FUN_004058b0, GetDMScriptRoot, ValidateAIRegionHandle, _System_LStrAsg, _System_LStrClr
+//   callees: GetDMScriptRoot, ValidateAIRegionHandle, _System_LStrAddRef, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: procedure SetAIRegionNotifyStateNameByHandle(const reghnd: Integer; state: String) */
@@ -1873,7 +1873,7 @@ void __stdcall SetAIRegionNotifyStateNameByHandle(int reghnd,char *state)
   undefined1 *puStack_c;
   
   puStack_c = (undefined1 *)0x6af260;
-  FUN_004058b0(state);
+  _System_LStrAddRef(state);
   puStack_10 = &LAB_006af2a2;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;

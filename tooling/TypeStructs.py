@@ -90,11 +90,6 @@ def main():
     print("  +0x18 ptr  variables")
 
     # === TList: Delphi TList container ===
-    # Layout (standard Delphi TList from classes.pas):
-    #   +0x00  vtable
-    #   +0x04  items_ptr  (pointer to array of pointer)
-    #   +0x08  count
-    #   +0x0c  capacity
     tlist = get_or_create_struct(dtm, "/Cossacks", "TList", 0x10)
     add_field(tlist, 0x04, PointerDataType(PointerDataType()), "items")
     add_field(tlist, 0x08, IntegerDataType(), "count")
@@ -104,6 +99,70 @@ def main():
     print("  +0x04 ptr*  items")
     print("  +0x08 int   count")
     print("  +0x0c int   capacity")
+
+    # === TTransform: position/rotation/scale sub-struct ===
+    # Used by TGameObject.+0x44 → TTransform
+    # Position fields confirmed from GetGameObjectPositionX/Y/Z.
+    from ghidra.program.model.data import FloatDataType
+    ttrans = get_or_create_struct(dtm, "/Cossacks", "TTransform", 0x40)
+    add_field(ttrans, 0x1c, FloatDataType(), "position_x")
+    add_field(ttrans, 0x20, FloatDataType(), "position_y")
+    add_field(ttrans, 0x24, FloatDataType(), "position_z")
+    print()
+    print("Defined TTransform (size 0x40):")
+    print("  +0x1c float position_x")
+    print("  +0x20 float position_y")
+    print("  +0x24 float position_z")
+
+    # === TGameObject: partial struct ===
+    # Fields confirmed from Get*ByHandle decompilations:
+    #   +0x44   ptr  → TTransform
+    #   +0x64   byte   visible
+    #   +0xa8   int    player_handle (or owning player handle)
+    #   +0xac   ptr  → group_struct (TGroup-related)
+    #   +0xc8   ptr  → sync_wrapper (+0x28 → inner → +0x10 = SM handle)
+    #   +0x150  byte   picked (selected by user)
+    #   +0x174  int    unique_id
+    #   +0x188  int    states_tag
+    tgo = get_or_create_struct(dtm, "/Cossacks", "TGameObject", 0x200)
+    ttrans_dt = dtm.getDataType("/Cossacks/TTransform")
+    add_field(tgo, 0x44, PointerDataType(ttrans_dt) if ttrans_dt else PointerDataType(), "transform")
+    add_field(tgo, 0x64, BooleanDataType() if False else IntegerDataType(), "visible_byte")
+    add_field(tgo, 0xa8, IntegerDataType(), "player_handle")
+    add_field(tgo, 0xac, PointerDataType(), "group_struct")
+    add_field(tgo, 0xc8, PointerDataType(), "sync_wrapper")
+    add_field(tgo, 0x150, IntegerDataType(), "picked_byte")
+    add_field(tgo, 0x174, IntegerDataType(), "unique_id")
+    add_field(tgo, 0x188, IntegerDataType(), "states_tag")
+    print()
+    print("Defined TGameObject (size 0x200):")
+    print("  +0x44  TTransform*  transform")
+    print("  +0x64  byte         visible")
+    print("  +0xa8  int          player_handle")
+    print("  +0xac  ptr          group_struct")
+    print("  +0xc8  ptr          sync_wrapper")
+    print("  +0x150 byte         picked")
+    print("  +0x174 int          unique_id")
+    print("  +0x188 int          states_tag")
+
+    # === TStream (used by RecordManager primitives) ===
+    # Discovered from _Stream_WriteBit/Bytes/etc:
+    #   +0x08  data buffer ptr
+    #   +0x0c  current position (size)
+    #   +0x14  bitfield accumulator byte
+    #   +0x15  bitfield mask byte (0x01, 0x02, 0x04, ... ; wraps to 0 after 8 bits)
+    from ghidra.program.model.data import ByteDataType
+    tstream = get_or_create_struct(dtm, "/Cossacks", "TStream", 0x20)
+    add_field(tstream, 0x08, PointerDataType(), "buffer")
+    add_field(tstream, 0x0c, IntegerDataType(), "position")
+    add_field(tstream, 0x14, ByteDataType(), "bit_accumulator")
+    add_field(tstream, 0x15, ByteDataType(), "bit_mask")
+    print()
+    print("Defined TStream (size 0x20):")
+    print("  +0x08 ptr  buffer")
+    print("  +0x0c int  position")
+    print("  +0x14 byte bit_accumulator")
+    print("  +0x15 byte bit_mask")
 
     print()
     print("Note: these are PARTIAL structs (only fields we've identified).")

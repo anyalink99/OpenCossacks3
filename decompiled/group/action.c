@@ -259,7 +259,7 @@ void __stdcall SetGroupActionIntValueByName(int grhandle,int aaction,char *aname
 
 
 // --- SetGroupActionValueByName  @006654b0  body=87  c=3/6 ---
-//   callees: FUN_004058b0, FUN_007b519c, FUN_00865458, GetDMScriptRoot, ResolveTaggedHandle, _System_LStrClr
+//   callees: FUN_007b519c, FUN_00865458, GetDMScriptRoot, ResolveTaggedHandle, _System_LStrAddRef, _System_LStrClr
 //   callers: SetGroupActionBoolValueByName, SetGroupActionFloatValueByName, SetGroupActionIntValueByName
 
 
@@ -277,7 +277,7 @@ void __stdcall SetGroupActionValueByName(int grhandle,int aaction,char *aname,ch
   undefined1 *puStack_8;
   
   puStack_8 = (undefined1 *)0x6654bb;
-  FUN_004058b0(avalue);
+  _System_LStrAddRef(avalue);
   puStack_c = &LAB_00665507;
   uStack_10 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_10;

@@ -4006,7 +4006,7 @@ void __stdcall GetLocalTime(LPSYSTEMTIME lpSystemTime)
 
 
 // --- GetLocaleInfoA  @00401398  body=6  c=2/0 ---
-//   callers: FUN_004071b0, FUN_00407b38
+//   callers: FUN_004071b0, _GetLocaleInfoLanguageA
 
 
 int __stdcall GetLocaleInfoA(LCID Locale,LCTYPE LCType,LPSTR lpLCData,int cchData)
@@ -4022,7 +4022,7 @@ int __stdcall GetLocaleInfoA(LCID Locale,LCTYPE LCType,LPSTR lpLCData,int cchDat
 
 
 // --- GetLocaleInfoA  @00401398  body=6  c=2/0 ---
-//   callers: FUN_004071b0, FUN_00407b38
+//   callers: FUN_004071b0, _GetLocaleInfoLanguageA
 
 
 int __stdcall GetLocaleInfoA(LCID Locale,LCTYPE LCType,LPSTR lpLCData,int cchData)
@@ -6405,7 +6405,7 @@ HGLOBAL __stdcall LoadResource(HMODULE hModule,HRSRC hResInfo)
 
 
 // --- LoadStringA  @004013d0  body=6  c=1/0 ---
-//   callers: FUN_00407ae0
+//   callers: _LoadStringResourceA
 
 
 int __stdcall LoadStringA(HINSTANCE hInstance,UINT uID,LPSTR lpBuffer,int cchBufferMax)
@@ -6421,7 +6421,7 @@ int __stdcall LoadStringA(HINSTANCE hInstance,UINT uID,LPSTR lpBuffer,int cchBuf
 
 
 // --- LoadStringA  @004013d0  body=6  c=1/0 ---
-//   callers: FUN_00407ae0
+//   callers: _LoadStringResourceA
 
 
 int __stdcall LoadStringA(HINSTANCE hInstance,UINT uID,LPSTR lpBuffer,int cchBufferMax)
