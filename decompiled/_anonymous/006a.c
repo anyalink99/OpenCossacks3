@@ -13,7 +13,7 @@
 // =============================================================== //
 
 // --- FUN_006a9360  @006a9360  body=264  c=1/7 ---
-//   callees: FUN_00425ddc, FUN_004a2144, FUN_005103e0, FUN_00768d30, GetAIRegionManager, GetDMScriptRoot, _System_LStrEqu
+//   callees: FUN_005103e0, FUN_00768d30, GetAIRegionManager, GetDMScriptRoot, _Collection_Count, _System_LStrEqu, _Vector_Init3Reversed
 //   callers: AutoScanAIRegionEvadePortal
 
 
@@ -45,7 +45,7 @@ int FUN_006a9360(undefined4 *param_1,undefined4 param_2,undefined4 param_3,int p
   uStack_8 = param_1[2];
   GetDMScriptRoot();
   puVar2 = GetAIRegionManager();
-  iVar3 = FUN_00425ddc(*(undefined4 *)(puVar2 + 0x34));
+  iVar3 = _Collection_Count(*(undefined4 *)(puVar2 + 0x34));
   if (-1 < iVar3 + -1) {
     iVar5 = 0;
     do {
@@ -55,14 +55,14 @@ int FUN_006a9360(undefined4 *param_1,undefined4 param_2,undefined4 param_3,int p
       bVar1 = _System_LStrEqu(*(char **)(iVar4 + 0x60),*(char **)(param_4 + 8));
       fVar6 = in_ST3;
       if (bVar1) {
-        FUN_004a2144(local_1c);
+        _Vector_Init3Reversed(local_1c);
         fVar6 = in_ST7;
         FUN_005103e0(&local_10,local_1c);
         if (in_ST0 < (float10)10.0) {
           return iVar4;
         }
         fVar7 = fVar6;
-        FUN_004a2144(local_1c);
+        _Vector_Init3Reversed(local_1c);
         in_ST0 = in_ST4;
         in_ST4 = fVar7;
         FUN_005103e0(&local_10,local_1c);
@@ -70,7 +70,7 @@ int FUN_006a9360(undefined4 *param_1,undefined4 param_2,undefined4 param_3,int p
           return iVar4;
         }
         fVar7 = in_ST4;
-        FUN_004a2144(local_1c);
+        _Vector_Init3Reversed(local_1c);
         in_ST1 = in_ST5;
         in_ST5 = fVar7;
         FUN_005103e0(&local_10,local_1c);
@@ -78,7 +78,7 @@ int FUN_006a9360(undefined4 *param_1,undefined4 param_2,undefined4 param_3,int p
           return iVar4;
         }
         fVar7 = in_ST5;
-        FUN_004a2144(local_1c);
+        _Vector_Init3Reversed(local_1c);
         in_ST2 = in_ST6;
         in_ST6 = fVar7;
         FUN_005103e0(&local_10,local_1c);

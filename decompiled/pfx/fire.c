@@ -53,12 +53,11 @@ bool __stdcall GetPFXFireFXManagerDisabled(char *managername)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if ((iVar3 != 0) && (cVar1 = FUN_0075f3c0(iVar3), cVar1 == '\x02')) {
     return (bool)*(undefined1 *)(*(int *)(iVar3 + 0x10) + 0x78);
   }
@@ -76,11 +75,10 @@ bool __stdcall GetPFXFireFXManagerExisted(char *managername)
 
 {
   undefined1 uVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   
-  puVar2 = GetDMScriptRoot();
-  uVar1 = FUN_007608a4(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  uVar1 = FUN_007608a4(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   return (bool)uVar1;
 }
 
@@ -95,12 +93,11 @@ float __stdcall GetPFXFireFXManagerFireBurst(char *managername)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if ((iVar3 != 0) && (cVar1 = FUN_0075f3c0(iVar3), cVar1 == '\x02')) {
     return *(float *)(*(int *)(iVar3 + 0x10) + 0x70);
   }
@@ -118,12 +115,11 @@ float __stdcall GetPFXFireFXManagerFireCrown(char *managername)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if ((iVar3 != 0) && (cVar1 = FUN_0075f3c0(iVar3), cVar1 == '\x02')) {
     return *(float *)(*(int *)(iVar3 + 0x10) + 0x58);
   }
@@ -141,12 +137,11 @@ float __stdcall GetPFXFireFXManagerFireDensity(char *managername)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if ((iVar3 != 0) && (cVar1 = FUN_0075f3c0(iVar3), cVar1 == '\x02')) {
     return *(float *)(*(int *)(iVar3 + 0x10) + 0x50);
   }
@@ -165,12 +160,11 @@ void __stdcall GetPFXFireFXManagerFireDir(char *managername,float *x,float *y,fl
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if ((iVar3 != 0) && (cVar1 = FUN_0075f3c0(iVar3), cVar1 == '\x02')) {
     iVar3 = *(int *)(*(int *)(iVar3 + 0x10) + 0x38);
     *x = *(float *)(iVar3 + 0x1c);
@@ -197,12 +191,11 @@ float __stdcall GetPFXFireFXManagerFireEvaporation(char *managername)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if ((iVar3 != 0) && (cVar1 = FUN_0075f3c0(iVar3), cVar1 == '\x02')) {
     return *(float *)(*(int *)(iVar3 + 0x10) + 0x54);
   }
@@ -220,12 +213,11 @@ float __stdcall GetPFXFireFXManagerFireRadius(char *managername)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if ((iVar3 != 0) && (cVar1 = FUN_0075f3c0(iVar3), cVar1 == '\x02')) {
     return *(float *)(*(int *)(iVar3 + 0x10) + 0x74);
   }
@@ -244,12 +236,11 @@ void __stdcall GetPFXFireFXManagerInitialDir(char *managername,float *x,float *y
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if ((iVar3 != 0) && (cVar1 = FUN_0075f3c0(iVar3), cVar1 == '\x02')) {
     iVar3 = *(int *)(*(int *)(iVar3 + 0x10) + 0x3c);
     *x = *(float *)(iVar3 + 0x1c);
@@ -277,12 +268,11 @@ void __stdcall GetPFXFireFXManagerInnerColor(char *managername,float *r,float *g
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if ((iVar3 != 0) && (cVar1 = FUN_0075f3c0(iVar3), cVar1 == '\x02')) {
     iVar3 = *(int *)(*(int *)(iVar3 + 0x10) + 0x68);
     *r = *(float *)(iVar3 + 0x18);
@@ -309,12 +299,11 @@ int __stdcall GetPFXFireFXManagerMaxParticles(char *managername)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if ((iVar3 != 0) && (cVar1 = FUN_0075f3c0(iVar3), cVar1 == '\x02')) {
     return *(int *)(*(int *)(iVar3 + 0x10) + 0x44);
   }
@@ -332,12 +321,11 @@ bool __stdcall GetPFXFireFXManagerNoZWrite(char *managername)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if ((iVar3 != 0) && (cVar1 = FUN_0075f3c0(iVar3), cVar1 == '\x02')) {
     return (bool)*(undefined1 *)(*(int *)(iVar3 + 0x10) + 0x7b);
   }
@@ -356,12 +344,11 @@ void __stdcall GetPFXFireFXManagerOuterColor(char *managername,float *r,float *g
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if ((iVar3 != 0) && (cVar1 = FUN_0075f3c0(iVar3), cVar1 == '\x02')) {
     iVar3 = *(int *)(*(int *)(iVar3 + 0x10) + 0x6c);
     *r = *(float *)(iVar3 + 0x18);
@@ -388,12 +375,11 @@ int __stdcall GetPFXFireFXManagerParticleCount(char *managername)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if ((iVar3 != 0) && (cVar1 = FUN_0075f3c0(iVar3), cVar1 == '\x02')) {
     return *(int *)(*(int *)(iVar3 + 0x10) + 100);
   }
@@ -411,12 +397,11 @@ float __stdcall GetPFXFireFXManagerParticleInterval(char *managername)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if ((iVar3 != 0) && (cVar1 = FUN_0075f3c0(iVar3), cVar1 == '\x02')) {
     return *(float *)(*(int *)(iVar3 + 0x10) + 0x5c);
   }
@@ -434,12 +419,11 @@ int __stdcall GetPFXFireFXManagerParticleLife(char *managername)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if ((iVar3 != 0) && (cVar1 = FUN_0075f3c0(iVar3), cVar1 == '\x02')) {
     return *(int *)(*(int *)(iVar3 + 0x10) + 0x48);
   }
@@ -457,12 +441,11 @@ float __stdcall GetPFXFireFXManagerParticleSize(char *managername)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if ((iVar3 != 0) && (cVar1 = FUN_0075f3c0(iVar3), cVar1 == '\x02')) {
     return *(float *)(*(int *)(iVar3 + 0x10) + 0x4c);
   }
@@ -480,12 +463,11 @@ bool __stdcall GetPFXFireFXManagerPaused(char *managername)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if ((iVar3 != 0) && (cVar1 = FUN_0075f3c0(iVar3), cVar1 == '\x02')) {
     return (bool)*(undefined1 *)(*(int *)(iVar3 + 0x10) + 0x79);
   }
@@ -503,12 +485,11 @@ bool __stdcall GetPFXFireFXManagerUseInterval(char *managername)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if ((iVar3 != 0) && (cVar1 = FUN_0075f3c0(iVar3), cVar1 == '\x02')) {
     return (bool)*(undefined1 *)(*(int *)(iVar3 + 0x10) + 0x7a);
   }
@@ -527,12 +508,11 @@ void __stdcall SetPFXFireFXManagerDisabled(char *managername,bool val)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if (iVar3 != 0) {
     cVar1 = FUN_0075f3c0(iVar3);
     if (cVar1 == '\x02') {
@@ -554,12 +534,11 @@ void __stdcall SetPFXFireFXManagerFireBurst(char *managername,float val)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if (iVar3 != 0) {
     cVar1 = FUN_0075f3c0(iVar3);
     if (cVar1 == '\x02') {
@@ -581,12 +560,11 @@ void __stdcall SetPFXFireFXManagerFireCrown(char *managername,float val)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if (iVar3 != 0) {
     cVar1 = FUN_0075f3c0(iVar3);
     if (cVar1 == '\x02') {
@@ -608,12 +586,11 @@ void __stdcall SetPFXFireFXManagerFireDensity(char *managername,float val)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if (iVar3 != 0) {
     cVar1 = FUN_0075f3c0(iVar3);
     if (cVar1 == '\x02') {
@@ -625,7 +602,7 @@ void __stdcall SetPFXFireFXManagerFireDensity(char *managername,float val)
 
 
 // --- SetPFXFireFXManagerFireDir  @006dfa58  body=90  c=0/5 ---
-//   callees: FUN_004a21e8, FUN_0075f3c0, FUN_0076046c, FUN_00890cd0, GetDMScriptRoot
+//   callees: FUN_0075f3c0, FUN_0076046c, FUN_00890cd0, GetDMScriptRoot, _Vector_Init4Reversed
 
 
 /* DWS-native: procedure SetPFXFireFXManagerFireDir(const managername: String; x, y, z, w: Float) */
@@ -634,17 +611,16 @@ void __stdcall SetPFXFireFXManagerFireDir(char *managername,float x,float y,floa
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   undefined1 local_14 [16];
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if (iVar3 != 0) {
     cVar1 = FUN_0075f3c0(iVar3);
     if (cVar1 == '\x02') {
-      FUN_004a21e8(local_14);
+      _Vector_Init4Reversed(local_14);
       FUN_00890cd0(*(undefined4 *)(*(int *)(iVar3 + 0x10) + 0x38),local_14);
     }
   }
@@ -663,12 +639,11 @@ void __stdcall SetPFXFireFXManagerFireEvaporation(char *managername,float val)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if (iVar3 != 0) {
     cVar1 = FUN_0075f3c0(iVar3);
     if (cVar1 == '\x02') {
@@ -690,12 +665,11 @@ void __stdcall SetPFXFireFXManagerFireRadius(char *managername,float val)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if (iVar3 != 0) {
     cVar1 = FUN_0075f3c0(iVar3);
     if (cVar1 == '\x02') {
@@ -707,7 +681,7 @@ void __stdcall SetPFXFireFXManagerFireRadius(char *managername,float val)
 
 
 // --- SetPFXFireFXManagerInitialDir  @006dfb2c  body=90  c=0/5 ---
-//   callees: FUN_004a21e8, FUN_0075f3c0, FUN_0076046c, FUN_00890cd0, GetDMScriptRoot
+//   callees: FUN_0075f3c0, FUN_0076046c, FUN_00890cd0, GetDMScriptRoot, _Vector_Init4Reversed
 
 
 /* DWS-native: procedure SetPFXFireFXManagerInitialDir(const managername: String; x, y, z, w: Float)
@@ -717,17 +691,16 @@ void __stdcall SetPFXFireFXManagerInitialDir(char *managername,float x,float y,f
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   undefined1 local_14 [16];
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if (iVar3 != 0) {
     cVar1 = FUN_0075f3c0(iVar3);
     if (cVar1 == '\x02') {
-      FUN_004a21e8(local_14);
+      _Vector_Init4Reversed(local_14);
       FUN_00890cd0(*(undefined4 *)(*(int *)(iVar3 + 0x10) + 0x3c),local_14);
     }
   }
@@ -746,12 +719,11 @@ void __stdcall SetPFXFireFXManagerInnerColor(char *managername,float r,float g,f
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if (iVar3 != 0) {
     cVar1 = FUN_0075f3c0(iVar3);
     if (cVar1 == '\x02') {
@@ -773,12 +745,11 @@ void __stdcall SetPFXFireFXManagerMaxParticles(char *managername,int val)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if (iVar3 != 0) {
     cVar1 = FUN_0075f3c0(iVar3);
     if (cVar1 == '\x02') {
@@ -800,12 +771,11 @@ void __stdcall SetPFXFireFXManagerNoZWrite(char *managername,bool val)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if (iVar3 != 0) {
     cVar1 = FUN_0075f3c0(iVar3);
     if (cVar1 == '\x02') {
@@ -827,12 +797,11 @@ void __stdcall SetPFXFireFXManagerOuterColor(char *managername,float r,float g,f
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if (iVar3 != 0) {
     cVar1 = FUN_0075f3c0(iVar3);
     if (cVar1 == '\x02') {
@@ -854,12 +823,11 @@ void __stdcall SetPFXFireFXManagerParticleInterval(char *managername,float val)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if (iVar3 != 0) {
     cVar1 = FUN_0075f3c0(iVar3);
     if (cVar1 == '\x02') {
@@ -881,12 +849,11 @@ void __stdcall SetPFXFireFXManagerParticleLife(char *managername,int val)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if (iVar3 != 0) {
     cVar1 = FUN_0075f3c0(iVar3);
     if (cVar1 == '\x02') {
@@ -908,12 +875,11 @@ void __stdcall SetPFXFireFXManagerParticleSize(char *managername,float val)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if (iVar3 != 0) {
     cVar1 = FUN_0075f3c0(iVar3);
     if (cVar1 == '\x02') {
@@ -934,12 +900,11 @@ void __stdcall SetPFXFireFXManagerPaused(char *managername,bool val)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if (iVar3 != 0) {
     cVar1 = FUN_0075f3c0(iVar3);
     if (cVar1 == '\x02') {
@@ -961,12 +926,11 @@ void __stdcall SetPFXFireFXManagerUseInterval(char *managername,bool val)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if (iVar3 != 0) {
     cVar1 = FUN_0075f3c0(iVar3);
     if (cVar1 == '\x02') {

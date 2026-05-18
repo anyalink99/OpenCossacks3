@@ -26,7 +26,7 @@ bool __stdcall GameObjectIsSeasonMaterialCompatible(int gohandle,int season)
 
 {
   char cVar1;
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar2;
   int iVar3;
   undefined4 uVar4;
@@ -49,7 +49,7 @@ bool __stdcall GameObjectIsSeasonMaterialCompatible(int gohandle,int season)
   uStack_2c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_2c;
   root = GetDMScriptRoot();
-  pTVar2 = ValidateGameObjectHandle(root,gohandle);
+  pTVar2 = ValidateGameObjectHandle((undefined *)root,gohandle);
   if (((pTVar2 != (TGameObject *)0x0) &&
       (cVar1 = FUN_00846754(pTVar2->sync_wrapper,*(undefined4 *)(pTVar2->sync_wrapper + 0x24)),
       cVar1 != '\0')) && (iVar3 = FUN_007c7cd4(pTVar2), -1 < iVar3)) {
@@ -95,7 +95,7 @@ bool __stdcall GameObjectIsSeasonMaterialSame(int gohandle)
   char *a;
   char cVar1;
   bool bVar2;
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar3;
   int iVar4;
   undefined4 uVar5;
@@ -122,7 +122,7 @@ bool __stdcall GameObjectIsSeasonMaterialSame(int gohandle)
   *in_FS_OFFSET = &local_28;
   uStack_8 = 0;
   root = GetDMScriptRoot();
-  pTVar3 = ValidateGameObjectHandle(root,gohandle);
+  pTVar3 = ValidateGameObjectHandle((undefined *)root,gohandle);
   if (pTVar3 != (TGameObject *)0x0) {
     cVar1 = FUN_00846754(pTVar3->sync_wrapper,*(undefined4 *)(pTVar3->sync_wrapper + 0x24));
     if (cVar1 != '\0') {
@@ -191,11 +191,11 @@ bool __stdcall GetGameObjectIsEndPointIndexByHandle(int gohandle)
 
 {
   undefined1 uVar1;
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar2;
   
   root = GetDMScriptRoot();
-  pTVar2 = ValidateGameObjectHandle(root,gohandle);
+  pTVar2 = ValidateGameObjectHandle((undefined *)root,gohandle);
   if (pTVar2 == (TGameObject *)0x0) {
     uVar1 = 0;
   }
@@ -216,11 +216,11 @@ bool __stdcall GetGameObjectIsGreenPointIndexByHandle(int gohandle)
 
 {
   undefined1 uVar1;
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar2;
   
   root = GetDMScriptRoot();
-  pTVar2 = ValidateGameObjectHandle(root,gohandle);
+  pTVar2 = ValidateGameObjectHandle((undefined *)root,gohandle);
   if (pTVar2 == (TGameObject *)0x0) {
     uVar1 = 0;
   }
@@ -241,11 +241,11 @@ bool __stdcall GetGameObjectIsObservationRotatingEndByHandle(int gohandle)
 
 {
   undefined1 uVar1;
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar2;
   
   root = GetDMScriptRoot();
-  pTVar2 = ValidateGameObjectHandle(root,gohandle);
+  pTVar2 = ValidateGameObjectHandle((undefined *)root,gohandle);
   if (pTVar2 == (TGameObject *)0x0) {
     uVar1 = 0;
   }
@@ -266,11 +266,11 @@ bool __stdcall GetGameObjectIsParent(int gohandle)
 
 {
   byte bVar1;
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar2;
   
   root = GetDMScriptRoot();
-  pTVar2 = ValidateGameObjectHandle(root,gohandle);
+  pTVar2 = ValidateGameObjectHandle((undefined *)root,gohandle);
   if (pTVar2 == (TGameObject *)0x0) {
     bVar1 = 0;
   }
@@ -291,11 +291,11 @@ bool __stdcall GetGameObjectIsStartPointIndexByHandle(int gohandle)
 
 {
   undefined1 uVar1;
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar2;
   
   root = GetDMScriptRoot();
-  pTVar2 = ValidateGameObjectHandle(root,gohandle);
+  pTVar2 = ValidateGameObjectHandle((undefined *)root,gohandle);
   if (pTVar2 == (TGameObject *)0x0) {
     uVar1 = 0;
   }
@@ -316,12 +316,12 @@ bool __stdcall GetGameObjectIsVolumeClippedByHandle(int gohandle)
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   TGameObject *pTVar3;
   int iVar4;
   
-  puVar2 = GetDMScriptRoot();
-  pTVar3 = ValidateGameObjectHandle(puVar2,gohandle);
+  pDVar2 = GetDMScriptRoot();
+  pTVar3 = ValidateGameObjectHandle((undefined *)pDVar2,gohandle);
   if (pTVar3 == (TGameObject *)0x0) {
     bVar1 = false;
   }
@@ -329,8 +329,8 @@ bool __stdcall GetGameObjectIsVolumeClippedByHandle(int gohandle)
     bVar1 = false;
   }
   else {
-    puVar2 = GetDMScriptRoot();
-    iVar4 = FUN_007101ec(*(undefined4 *)(puVar2 + 0x4c));
+    pDVar2 = GetDMScriptRoot();
+    iVar4 = FUN_007101ec(pDVar2->submanager);
     bVar1 = *(int *)(*(int *)(*(int *)(iVar4 + 0x34) + 0xb0) + 0x150) <=
             *(int *)(pTVar3->collision_data + 0x10);
   }

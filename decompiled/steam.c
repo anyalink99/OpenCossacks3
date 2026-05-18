@@ -80,7 +80,7 @@ int __stdcall SteamAPPInit(void)
 
 
 // --- SteamAPPLoad  @006f896c  body=63  c=0/4 ---
-//   callees: FUN_004058c0, FUN_006ecca0, _System_LStrAddRef, _System_LStrClr
+//   callees: FUN_006ecca0, _PChar_NullToEmpty, _System_LStrAddRef, _System_LStrClr
 
 
 /* DWS-native: function SteamAPPLoad(libname: string): boolean */
@@ -100,7 +100,7 @@ bool __stdcall SteamAPPLoad(char *libname)
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
   puStack_c = &stack0xfffffffc;
-  FUN_004058c0(libname);
+  _PChar_NullToEmpty(libname);
   FUN_006ecca0();
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006f89b2;
@@ -248,7 +248,7 @@ int __stdcall SteamGetWorkshopNumsubscribed(void)
 
 
 // --- SteamGetWorkshopUpdBytesDone  @006fb138  body=77  c=0/2 ---
-//   callees: FUN_004a6a5c, FUN_00703bfc
+//   callees: FUN_00703bfc, _System_RoundFloatToInt
 
 
 /* DWS-native: function SteamGetWorkshopUpdBytesDone: integer */
@@ -261,7 +261,7 @@ int __stdcall SteamGetWorkshopUpdBytesDone(void)
   iVar1 = FUN_00703bfc();
   if (iVar1 != 0) {
     FUN_00703bfc();
-    iVar1 = FUN_004a6a5c();
+    iVar1 = _System_RoundFloatToInt();
     return iVar1;
   }
   return 0;
@@ -269,7 +269,7 @@ int __stdcall SteamGetWorkshopUpdBytesDone(void)
 
 
 // --- SteamGetWorkshopUpdBytesTotal  @006fb198  body=77  c=0/2 ---
-//   callees: FUN_004a6a5c, FUN_00703bfc
+//   callees: FUN_00703bfc, _System_RoundFloatToInt
 
 
 /* DWS-native: function SteamGetWorkshopUpdBytesTotal: integer */
@@ -282,7 +282,7 @@ int __stdcall SteamGetWorkshopUpdBytesTotal(void)
   iVar1 = FUN_00703bfc();
   if (iVar1 != 0) {
     FUN_00703bfc();
-    iVar1 = FUN_004a6a5c();
+    iVar1 = _System_RoundFloatToInt();
     return iVar1;
   }
   return 0;
@@ -549,7 +549,7 @@ SteamWorkshopCallback
 {
   char cVar1;
   int iVar2;
-  undefined *root;
+  DMScriptRoot *root;
   TStateMachine *pTVar3;
   
   cVar1 = FUN_00703be8();
@@ -557,7 +557,7 @@ SteamWorkshopCallback
     iVar2 = FUN_00703bfc();
     if (iVar2 != 0) {
       root = GetDMScriptRoot();
-      pTVar3 = ValidateStateMachineHandle(root,smhnd);
+      pTVar3 = ValidateStateMachineHandle((undefined *)root,smhnd);
       iVar2 = FUN_00703bfc();
       *(TStateMachine **)(iVar2 + 0x2cc) = pTVar3;
       iVar2 = FUN_00703bfc();

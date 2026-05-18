@@ -181,6 +181,23 @@ Ghidra-проекты не в git: 200 MB бинарного блоба, мен�
 Export'ы + BuildFunctionIndex). ~2-3 минуты. Работает на `_ro` мирore,
 живой проект не трогает.
 
+> **Важное замечание.** `apply_all` обновляет **состояние Ghidra-проекта
+> и индексы в `derived/`**, но **не пересоздаёт `decompiled/*.c`**.
+> Эти .c-снимки — heavy artefact: они генерятся отдельным
+> `DecompileAll.py` (15-25 минут на 21 K функций). После крупных правок
+> типов/сигнатур (когда хочется увидеть как cleanup отразился на
+> читабельности кода в репо) — запускай явно:
+>
+> ```bash
+> "C:/re/ghidra/support/analyzeHeadless.bat" "C:/re/projects_ro" cossacks \
+>   -process cossacks.exe -noanalysis \
+>   -scriptPath "C:/projects/other/cossacks-deep/tooling" \
+>   -postScript DecompileAll.py
+> ```
+>
+> Без этого `derived/field_offsets.md` и `derived/vtable_calls.md` будут
+> мерить stale snapshot, не текущее состояние.
+
 Если перед apply нужно синкнуть live → `_ro` (например, ты делал
 ручные правки в GUI):
 

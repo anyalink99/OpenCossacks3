@@ -30,11 +30,11 @@
 float __stdcall MapGetAngleByAxisX(float x,float z,float dx)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   float fVar2;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_00739bf8(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x5c));
+  pDVar1 = GetDMScriptRoot();
+  FUN_00739bf8(pDVar1->submanager->path_pool_holder);
   fVar2 = (float)FUN_00811e70();
   return fVar2;
 }
@@ -49,11 +49,11 @@ float __stdcall MapGetAngleByAxisX(float x,float z,float dx)
 float __stdcall MapGetAngleByAxisZ(float x,float z,float dz)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   float fVar2;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_00739bf8(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x5c));
+  pDVar1 = GetDMScriptRoot();
+  FUN_00739bf8(pDVar1->submanager->path_pool_holder);
   fVar2 = (float)FUN_00811ed4();
   return fVar2;
 }
@@ -68,10 +68,10 @@ float __stdcall MapGetAngleByAxisZ(float x,float z,float dz)
 bool __stdcall MapGetInfoStructReset(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  return (bool)*(undefined1 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x8d);
+  pDVar1 = GetDMScriptRoot();
+  return (bool)pDVar1->submanager->path_pool_holder[0x8d];
 }
 
 
@@ -84,10 +84,10 @@ bool __stdcall MapGetInfoStructReset(void)
 bool __stdcall MapGetInfoStructStore(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  return (bool)*(undefined1 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x8c);
+  pDVar1 = GetDMScriptRoot();
+  return (bool)pDVar1->submanager->path_pool_holder[0x8c];
 }
 
 
@@ -100,12 +100,12 @@ bool __stdcall MapGetInfoStructStore(void)
 char * __stdcall MapGetInitMachineFileName(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   char **in_stack_00000004;
   
-  puVar1 = GetDMScriptRoot();
+  pDVar1 = GetDMScriptRoot();
   _System_LStrAsg(in_stack_00000004,
-                  *(char **)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x58) + 0x20));
+                  *(char **)(*(int *)(pDVar1->submanager->path_pool_holder + 0x58) + 0x20));
   return (char *)in_stack_00000004;
 }
 
@@ -119,11 +119,11 @@ char * __stdcall MapGetInitMachineFileName(void)
 char * __stdcall MapGetInitState(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   char **in_stack_00000004;
   
-  puVar1 = GetDMScriptRoot();
-  _System_LStrAsg(in_stack_00000004,*(char **)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x44));
+  pDVar1 = GetDMScriptRoot();
+  _System_LStrAsg(in_stack_00000004,*(char **)(pDVar1->submanager->path_pool_holder + 0x44));
   return (char *)in_stack_00000004;
 }
 
@@ -137,11 +137,11 @@ char * __stdcall MapGetInitState(void)
 char * __stdcall MapGetLoadFullState(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   char **in_stack_00000004;
   
-  puVar1 = GetDMScriptRoot();
-  _System_LStrAsg(in_stack_00000004,*(char **)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x50));
+  pDVar1 = GetDMScriptRoot();
+  _System_LStrAsg(in_stack_00000004,*(char **)(pDVar1->submanager->path_pool_holder + 0x50));
   return (char *)in_stack_00000004;
 }
 
@@ -155,11 +155,11 @@ char * __stdcall MapGetLoadFullState(void)
 char * __stdcall MapGetLoadState(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   char **in_stack_00000004;
   
-  puVar1 = GetDMScriptRoot();
-  _System_LStrAsg(in_stack_00000004,*(char **)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x4c));
+  pDVar1 = GetDMScriptRoot();
+  _System_LStrAsg(in_stack_00000004,*(char **)(pDVar1->submanager->path_pool_holder + 0x4c));
   return (char *)in_stack_00000004;
 }
 
@@ -173,11 +173,11 @@ char * __stdcall MapGetLoadState(void)
 char * __stdcall MapGetSaveState(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   char **in_stack_00000004;
   
-  puVar1 = GetDMScriptRoot();
-  _System_LStrAsg(in_stack_00000004,*(char **)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x48));
+  pDVar1 = GetDMScriptRoot();
+  _System_LStrAsg(in_stack_00000004,*(char **)(pDVar1->submanager->path_pool_holder + 0x48));
   return (char *)in_stack_00000004;
 }
 
@@ -191,10 +191,10 @@ char * __stdcall MapGetSaveState(void)
 bool __stdcall MapGetStackStore(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  return (bool)*(undefined1 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x54);
+  pDVar1 = GetDMScriptRoot();
+  return (bool)pDVar1->submanager->path_pool_holder[0x54];
 }
 
 
@@ -207,10 +207,10 @@ bool __stdcall MapGetStackStore(void)
 bool __stdcall MapGetStateMachineReset(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  return (bool)*(undefined1 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x55);
+  pDVar1 = GetDMScriptRoot();
+  return (bool)pDVar1->submanager->path_pool_holder[0x55];
 }
 
 
@@ -223,10 +223,10 @@ bool __stdcall MapGetStateMachineReset(void)
 bool __stdcall MapGetStateMachineStore(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  return (bool)*(undefined1 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x56);
+  pDVar1 = GetDMScriptRoot();
+  return (bool)pDVar1->submanager->path_pool_holder[0x56];
 }
 
 
@@ -239,19 +239,19 @@ bool __stdcall MapGetStateMachineStore(void)
 char * __stdcall MapGetTileBlockByTileIndex(int index)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   undefined4 uVar3;
   char *pcVar4;
   int in_stack_00000008;
   
   if (-1 < in_stack_00000008) {
-    puVar1 = GetDMScriptRoot();
-    FUN_00576e34(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x18));
+    pDVar1 = GetDMScriptRoot();
+    FUN_00576e34(*(undefined4 *)(pDVar1->submanager->path_pool_holder + 0x18));
     iVar2 = FUN_0082e3dc();
     if (in_stack_00000008 < iVar2) {
-      puVar1 = GetDMScriptRoot();
-      uVar3 = FUN_00576e34(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x18));
+      pDVar1 = GetDMScriptRoot();
+      uVar3 = FUN_00576e34(*(undefined4 *)(pDVar1->submanager->path_pool_holder + 0x18));
       iVar2 = FUN_0082e2f4(uVar3,in_stack_00000008);
       _System_LStrAsg((char **)index,*(char **)(iVar2 + 0x18));
       return (char *)index;
@@ -272,20 +272,20 @@ int __stdcall MapGetTileIndexByTileBlock(char *tile)
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   undefined4 uVar4;
   int iVar5;
   int iVar6;
   
-  puVar2 = GetDMScriptRoot();
-  FUN_00576e34(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 0x18));
+  pDVar2 = GetDMScriptRoot();
+  FUN_00576e34(*(undefined4 *)(pDVar2->submanager->path_pool_holder + 0x18));
   iVar3 = FUN_0082e3dc();
   if (-1 < iVar3 + -1) {
     iVar6 = 0;
     do {
-      puVar2 = GetDMScriptRoot();
-      uVar4 = FUN_00576e34(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 0x18));
+      pDVar2 = GetDMScriptRoot();
+      uVar4 = FUN_00576e34(*(undefined4 *)(pDVar2->submanager->path_pool_holder + 0x18));
       iVar5 = FUN_0082e2f4(uVar4,iVar6);
       bVar1 = _System_LStrEqu(tile,*(char **)(iVar5 + 0x18));
       if (bVar1) {

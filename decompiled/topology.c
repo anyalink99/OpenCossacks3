@@ -78,10 +78,10 @@
 bool __stdcall IsTopologyExist(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  return *(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60) != 0;
+  pDVar1 = GetDMScriptRoot();
+  return *(int *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60) != 0;
 }
 
 
@@ -94,18 +94,17 @@ bool __stdcall IsTopologyExist(void)
 void __stdcall TopologyAddPathGameObjectByHandle(int gohandle)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   TGameObject *pTVar2;
   
-  puVar1 = GetDMScriptRoot();
-  pTVar2 = ValidateGameObjectHandle(puVar1,gohandle);
+  pDVar1 = GetDMScriptRoot();
+  pTVar2 = ValidateGameObjectHandle((undefined *)pDVar1,gohandle);
   if (pTVar2 != (TGameObject *)0x0) {
-    puVar1 = GetDMScriptRoot();
-    if (*(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60) != 0) {
-      puVar1 = GetDMScriptRoot();
+    pDVar1 = GetDMScriptRoot();
+    if (*(int *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60) != 0) {
+      pDVar1 = GetDMScriptRoot();
       _Topology_AddPathGameObject
-                (*(undefined4 *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60),
-                 pTVar2);
+                (*(undefined4 *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60),pTVar2);
     }
   }
   return;
@@ -121,17 +120,17 @@ void __stdcall TopologyAddPathGameObjectByHandle(int gohandle)
 void __stdcall TopologyAddPathGroupByHandle(int grhandle)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
-  if (puVar1 != (undefined *)0x0) {
-    puVar2 = GetDMScriptRoot();
-    if (*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) + 0x60) != 0) {
-      puVar2 = GetDMScriptRoot();
-      FUN_007dc63c(*(undefined4 *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) + 0x60),
-                   puVar1);
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = ResolveTaggedHandle((undefined *)pDVar1,grhandle);
+  if (puVar2 != (undefined *)0x0) {
+    pDVar1 = GetDMScriptRoot();
+    if (*(int *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60) != 0) {
+      pDVar1 = GetDMScriptRoot();
+      FUN_007dc63c(*(undefined4 *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60),puVar2
+                  );
     }
   }
   return;
@@ -147,12 +146,12 @@ void __stdcall TopologyAddPathGroupByHandle(int grhandle)
 void __stdcall TopologyBuild(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60) != 0) {
-    puVar1 = GetDMScriptRoot();
-    _Topology_Build(*(undefined4 *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60));
+  pDVar1 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60) != 0) {
+    pDVar1 = GetDMScriptRoot();
+    _Topology_Build(*(undefined4 *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60));
   }
   return;
 }
@@ -167,12 +166,12 @@ void __stdcall TopologyBuild(void)
 void __stdcall TopologyClearPathGameObjects(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60) != 0) {
-    puVar1 = GetDMScriptRoot();
-    FUN_007dc630(*(undefined4 *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60));
+  pDVar1 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60) != 0) {
+    pDVar1 = GetDMScriptRoot();
+    FUN_007dc630(*(undefined4 *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60));
   }
   return;
 }
@@ -187,12 +186,12 @@ void __stdcall TopologyClearPathGameObjects(void)
 void __stdcall TopologyClearPathGroups(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60) != 0) {
-    puVar1 = GetDMScriptRoot();
-    FUN_007dc660(*(undefined4 *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60));
+  pDVar1 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60) != 0) {
+    pDVar1 = GetDMScriptRoot();
+    FUN_007dc660(*(undefined4 *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60));
   }
   return;
 }
@@ -208,19 +207,19 @@ void __stdcall TopologyCreate(void)
 
 {
   int iVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   undefined4 uVar3;
   undefined4 uVar4;
   
-  puVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) != 0) {
-    puVar2 = GetDMScriptRoot();
-    iVar1 = *(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4);
+  pDVar2 = GetDMScriptRoot();
+  if (*(int *)(pDVar2->submanager->path_pool_holder + 4) != 0) {
+    pDVar2 = GetDMScriptRoot();
+    iVar1 = *(int *)(pDVar2->submanager->path_pool_holder + 4);
     uVar3 = *(undefined4 *)(iVar1 + 4);
     uVar4 = *(undefined4 *)(iVar1 + 8);
-    puVar2 = GetDMScriptRoot();
-    uVar3 = FUN_007dad44(&DAT_007d9f8c,1,
-                         *(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4),uVar4,uVar3);
+    pDVar2 = GetDMScriptRoot();
+    uVar3 = FUN_007dad44(&DAT_007d9f8c,1,*(undefined4 *)(pDVar2->submanager->path_pool_holder + 4),
+                         uVar4,uVar3);
     *(undefined4 *)(iVar1 + 0x60) = uVar3;
   }
   return;
@@ -236,12 +235,12 @@ void __stdcall TopologyCreate(void)
 int __stdcall TopologyGetBufferSize(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60) != 0) {
-    puVar1 = GetDMScriptRoot();
-    return *(int *)(*(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60) + 0x2c);
+  pDVar1 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60) != 0) {
+    pDVar1 = GetDMScriptRoot();
+    return *(int *)(*(int *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60) + 0x2c);
   }
   return 0;
 }
@@ -256,22 +255,22 @@ int __stdcall TopologyGetBufferSize(void)
 void __stdcall TopologyGetBypassMap(int i,int j,int *index,int val)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60) == 0) {
+  pDVar1 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60) == 0) {
     *index = -1;
     *(undefined4 *)val = 0xffffffff;
   }
   else {
-    puVar1 = GetDMScriptRoot();
-    *index = *(int *)(*(int *)(*(int *)(*(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) +
-                                                         4) + 0x60) + 0x50) + i * 4) + j * 8);
-    puVar1 = GetDMScriptRoot();
+    pDVar1 = GetDMScriptRoot();
+    *index = *(int *)(*(int *)(*(int *)(*(int *)(*(int *)(pDVar1->submanager->path_pool_holder + 4)
+                                                + 0x60) + 0x50) + i * 4) + j * 8);
+    pDVar1 = GetDMScriptRoot();
     *(undefined4 *)val =
          *(undefined4 *)
-          (*(int *)(*(int *)(*(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60)
-                            + 0x50) + i * 4) + 4 + j * 8);
+          (*(int *)(*(int *)(*(int *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60) +
+                            0x50) + i * 4) + 4 + j * 8);
   }
   return;
 }
@@ -286,12 +285,12 @@ void __stdcall TopologyGetBypassMap(int i,int j,int *index,int val)
 int __stdcall TopologyGetConnectionRadius(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60) != 0) {
-    puVar1 = GetDMScriptRoot();
-    return *(int *)(*(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60) + 0x30);
+  pDVar1 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60) != 0) {
+    pDVar1 = GetDMScriptRoot();
+    return *(int *)(*(int *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60) + 0x30);
   }
   return 0;
 }
@@ -307,18 +306,18 @@ int __stdcall TopologyGetDistValue(float x,float y)
 
 {
   undefined4 uVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   undefined4 uVar3;
   undefined4 uVar4;
   int iVar5;
   
-  puVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) + 0x60) == 0) {
+  pDVar2 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(pDVar2->submanager->path_pool_holder + 4) + 0x60) == 0) {
     iVar5 = -1;
   }
   else {
-    puVar2 = GetDMScriptRoot();
-    uVar1 = *(undefined4 *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) + 0x60);
+    pDVar2 = GetDMScriptRoot();
+    uVar1 = *(undefined4 *)(*(int *)(pDVar2->submanager->path_pool_holder + 4) + 0x60);
     uVar3 = FUN_004a6aa0();
     uVar4 = FUN_004a6aa0();
     iVar5 = FUN_007db03c(uVar1,uVar3,uVar4);
@@ -336,12 +335,12 @@ int __stdcall TopologyGetDistValue(float x,float y)
 int __stdcall TopologyGetMaxZoneSize(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60) != 0) {
-    puVar1 = GetDMScriptRoot();
-    return *(int *)(*(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60) + 0x10);
+  pDVar1 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60) != 0) {
+    pDVar1 = GetDMScriptRoot();
+    return *(int *)(*(int *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60) + 0x10);
   }
   return 0;
 }
@@ -356,12 +355,12 @@ int __stdcall TopologyGetMaxZoneSize(void)
 void __stdcall TopologyGetPath(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60) != 0) {
-    puVar1 = GetDMScriptRoot();
-    FUN_007e0d7c(*(undefined4 *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60));
+  pDVar1 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60) != 0) {
+    pDVar1 = GetDMScriptRoot();
+    FUN_007e0d7c(*(undefined4 *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60));
   }
   return;
 }
@@ -379,7 +378,7 @@ void __stdcall TopologyGetPathAroundCollision(float xStart,float yStart,float xE
   int iVar1;
   undefined4 uVar2;
   undefined1 *puVar3;
-  undefined *puVar4;
+  DMScriptRoot *pDVar4;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_1c;
   undefined1 *puStack_18;
@@ -391,10 +390,10 @@ void __stdcall TopologyGetPathAroundCollision(float xStart,float yStart,float xE
   puStack_18 = &LAB_006b7c37;
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;
-  puVar4 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(*(int *)(puVar4 + 0x4c) + 0x5c) + 4) + 0x60) != 0) {
-    puVar4 = GetDMScriptRoot();
-    iVar1 = *(int *)(*(int *)(*(int *)(puVar4 + 0x4c) + 0x5c) + 4);
+  pDVar4 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(pDVar4->submanager->path_pool_holder + 4) + 0x60) != 0) {
+    pDVar4 = GetDMScriptRoot();
+    iVar1 = *(int *)(pDVar4->submanager->path_pool_holder + 4);
     uVar2 = *(undefined4 *)(*(int *)(iVar1 + 0x54) + 0x14);
     *(undefined4 *)(*(int *)(iVar1 + 0x54) + 0x14) = *(undefined4 *)(*(int *)(iVar1 + 0x60) + 0x1c);
     _Topology_FindPathAroundCollision(*(undefined4 *)(iVar1 + 0x60),&local_8);
@@ -419,15 +418,15 @@ void __stdcall TopologyGetPathAroundCollision(float xStart,float yStart,float xE
 float __stdcall TopologyGetPathDistance(float stx,float sty,float endx,float endy,bool birregular)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   float fVar2;
   
-  puVar1 = GetDMScriptRoot();
-  fVar2 = *(float *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4);
+  pDVar1 = GetDMScriptRoot();
+  fVar2 = *(float *)(pDVar1->submanager->path_pool_holder + 4);
   if (*(int *)((int)fVar2 + 0x60) != 0) {
-    puVar1 = GetDMScriptRoot();
+    pDVar1 = GetDMScriptRoot();
     fVar2 = (float)FUN_007e3680(*(undefined4 *)
-                                 (*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60),
+                                 (*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60),
                                 birregular);
   }
   return fVar2;
@@ -443,7 +442,7 @@ float __stdcall TopologyGetPathDistance(float stx,float sty,float endx,float end
 void __stdcall TopologyGetPathExt(int quadtree,int prior,char *tpo)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   undefined4 uVar3;
   undefined4 *in_FS_OFFSET;
@@ -457,15 +456,15 @@ void __stdcall TopologyGetPathExt(int quadtree,int prior,char *tpo)
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
   puStack_c = &stack0xfffffffc;
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60) != 0) {
-    puVar1 = GetDMScriptRoot();
+  pDVar1 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60) != 0) {
+    pDVar1 = GetDMScriptRoot();
     iVar2 = _Topology_GetWorld(*(undefined4 *)
-                                (*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60));
+                                (*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60));
     uVar3 = FUN_00895358(PTR_PTR_008fbde0,7,tpo,*(undefined1 *)(iVar2 + 0x28));
-    puVar1 = GetDMScriptRoot();
-    FUN_007e0d8c(*(undefined4 *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60),
-                 quadtree,prior,uVar3);
+    pDVar1 = GetDMScriptRoot();
+    FUN_007e0d8c(*(undefined4 *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60),quadtree
+                 ,prior,uVar3);
   }
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006b666b;
@@ -484,12 +483,12 @@ void __stdcall TopologyGetPathExt(int quadtree,int prior,char *tpo)
 int __stdcall TopologyGetPathPriority(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60) != 0) {
-    puVar1 = GetDMScriptRoot();
-    return *(int *)(*(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60) + 0x1c);
+  pDVar1 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60) != 0) {
+    pDVar1 = GetDMScriptRoot();
+    return *(int *)(*(int *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60) + 0x1c);
   }
   return -1;
 }
@@ -504,19 +503,19 @@ int __stdcall TopologyGetPathPriority(void)
 int __stdcall TopologyGetPathQuadTree(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60) != 0) {
-    puVar1 = GetDMScriptRoot();
-    return *(int *)(*(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60) + 0x24);
+  pDVar1 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60) != 0) {
+    pDVar1 = GetDMScriptRoot();
+    return *(int *)(*(int *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60) + 0x24);
   }
   return -1;
 }
 
 
 // --- TopologyGetPathToZone  @006b79fc  body=125  c=0/4 ---
-//   callees: FUN_00406b7c, FUN_004a6b30, FUN_007e0854, GetDMScriptRoot
+//   callees: FUN_004a6b30, FUN_007e0854, GetDMScriptRoot, _Collection_HighIndex
 
 
 /* DWS-native: procedure TopologyGetPathToZone(zone: Integer) */
@@ -525,18 +524,19 @@ void __stdcall TopologyGetPathToZone(int zone)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   
-  puVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) + 0x60) != 0) {
-    puVar2 = GetDMScriptRoot();
-    FUN_00406b7c(*(undefined4 *)
-                  (*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) + 0x60) + 0x4c));
+  pDVar2 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(pDVar2->submanager->path_pool_holder + 4) + 0x60) != 0) {
+    pDVar2 = GetDMScriptRoot();
+    _Collection_HighIndex
+              (*(undefined4 *)
+                (*(int *)(*(int *)(pDVar2->submanager->path_pool_holder + 4) + 0x60) + 0x4c));
     cVar1 = FUN_004a6b30();
     if (cVar1 != '\0') {
-      puVar2 = GetDMScriptRoot();
-      FUN_007e0854(*(undefined4 *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) + 0x60),
-                   zone,0);
+      pDVar2 = GetDMScriptRoot();
+      FUN_007e0854(*(undefined4 *)(*(int *)(pDVar2->submanager->path_pool_holder + 4) + 0x60),zone,0
+                  );
     }
   }
   return;
@@ -552,12 +552,12 @@ void __stdcall TopologyGetPathToZone(int zone)
 int __stdcall TopologyGetPosSearchRadius(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60) != 0) {
-    puVar1 = GetDMScriptRoot();
-    return *(int *)(*(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60) + 0x28);
+  pDVar1 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60) != 0) {
+    pDVar1 = GetDMScriptRoot();
+    return *(int *)(*(int *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60) + 0x28);
   }
   return -1;
 }
@@ -575,19 +575,18 @@ TopologyGetPositionInRegion(float x,float y,int region,int rad,float *resX,float
 
 {
   undefined1 uVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   
-  puVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) + 0x60) == 0) {
+  pDVar2 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(pDVar2->submanager->path_pool_holder + 4) + 0x60) == 0) {
     uVar1 = 0;
     *resX = 0.0;
     *(undefined4 *)resY = 0;
   }
   else {
-    puVar2 = GetDMScriptRoot();
-    uVar1 = FUN_007dc8e0(*(undefined4 *)
-                          (*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) + 0x60),region,rad
-                         ,resY,resX,y,x);
+    pDVar2 = GetDMScriptRoot();
+    uVar1 = FUN_007dc8e0(*(undefined4 *)(*(int *)(pDVar2->submanager->path_pool_holder + 4) + 0x60),
+                         region,rad,resY,resX,y,x);
   }
   return (bool)uVar1;
 }
@@ -602,12 +601,12 @@ TopologyGetPositionInRegion(float x,float y,int region,int rad,float *resX,float
 int __stdcall TopologyGetTopologyPriority(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60) != 0) {
-    puVar1 = GetDMScriptRoot();
-    return *(int *)(*(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60) + 0x18);
+  pDVar1 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60) != 0) {
+    pDVar1 = GetDMScriptRoot();
+    return *(int *)(*(int *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60) + 0x18);
   }
   return 0;
 }
@@ -622,19 +621,19 @@ int __stdcall TopologyGetTopologyPriority(void)
 int __stdcall TopologyGetTopologyQuadTree(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60) != 0) {
-    puVar1 = GetDMScriptRoot();
-    return *(int *)(*(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60) + 0x20);
+  pDVar1 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60) != 0) {
+    pDVar1 = GetDMScriptRoot();
+    return *(int *)(*(int *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60) + 0x20);
   }
   return -1;
 }
 
 
 // --- TopologyGetWeightPathFromZone  @006b7b10  body=104  c=0/4 ---
-//   callees: FUN_00406b7c, FUN_0050fba0, FUN_007e04c4, GetDMScriptRoot
+//   callees: FUN_0050fba0, FUN_007e04c4, GetDMScriptRoot, _Collection_HighIndex
 
 
 /* DWS-native: function TopologyGetWeightPathFromZone(zone: Integer; onlyNearest: Boolean): Integer
@@ -644,21 +643,22 @@ int __stdcall TopologyGetWeightPathFromZone(int zone,bool onlyNearest)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   undefined4 uVar3;
   int iVar4;
   
-  puVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) + 0x60) != 0) {
-    puVar2 = GetDMScriptRoot();
-    uVar3 = FUN_00406b7c(*(undefined4 *)
-                          (*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) + 0x60) +
-                          0x4c));
+  pDVar2 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(pDVar2->submanager->path_pool_holder + 4) + 0x60) != 0) {
+    pDVar2 = GetDMScriptRoot();
+    uVar3 = _Collection_HighIndex
+                      (*(undefined4 *)
+                        (*(int *)(*(int *)(pDVar2->submanager->path_pool_holder + 4) + 0x60) + 0x4c)
+                      );
     cVar1 = FUN_0050fba0(zone,0,uVar3);
     if (cVar1 != '\0') {
-      puVar2 = GetDMScriptRoot();
+      pDVar2 = GetDMScriptRoot();
       iVar4 = FUN_007e04c4(*(undefined4 *)
-                            (*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) + 0x60),zone,
+                            (*(int *)(pDVar2->submanager->path_pool_holder + 4) + 0x60),zone,
                            onlyNearest);
       return iVar4;
     }
@@ -668,7 +668,7 @@ int __stdcall TopologyGetWeightPathFromZone(int zone,bool onlyNearest)
 
 
 // --- TopologyGetZoneBufferByIndex  @006b7048  body=129  c=0/3 ---
-//   callees: FUN_00406b7c, FUN_004a6b30, GetDMScriptRoot
+//   callees: FUN_004a6b30, GetDMScriptRoot, _Collection_HighIndex
 
 
 /* DWS-native: function TopologyGetZoneBufferByIndex(ind: Integer): Pointer */
@@ -677,19 +677,20 @@ undefined * __stdcall TopologyGetZoneBufferByIndex(int ind)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   
-  puVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) + 0x60) != 0) {
-    puVar2 = GetDMScriptRoot();
-    FUN_00406b7c(*(undefined4 *)
-                  (*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) + 0x60) + 0x4c));
+  pDVar2 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(pDVar2->submanager->path_pool_holder + 4) + 0x60) != 0) {
+    pDVar2 = GetDMScriptRoot();
+    _Collection_HighIndex
+              (*(undefined4 *)
+                (*(int *)(*(int *)(pDVar2->submanager->path_pool_holder + 4) + 0x60) + 0x4c));
     cVar1 = FUN_004a6b30();
     if (cVar1 != '\0') {
-      puVar2 = GetDMScriptRoot();
+      pDVar2 = GetDMScriptRoot();
       return *(undefined **)
-              (*(int *)(*(int *)(*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) +
-                                         0x60) + 0x4c) + ind * 4) + 0x48);
+              (*(int *)(*(int *)(*(int *)(*(int *)(pDVar2->submanager->path_pool_holder + 4) + 0x60)
+                                + 0x4c) + ind * 4) + 0x48);
     }
   }
   return (undefined *)0x0;
@@ -697,7 +698,7 @@ undefined * __stdcall TopologyGetZoneBufferByIndex(int ind)
 
 
 // --- TopologyGetZoneCenterByIndex  @006b6d18  body=175  c=0/3 ---
-//   callees: FUN_00406b7c, FUN_004a6b30, GetDMScriptRoot
+//   callees: FUN_004a6b30, GetDMScriptRoot, _Collection_HighIndex
 
 
 /* DWS-native: procedure TopologyGetZoneCenterByIndex(ind: Integer; var x, y: Float) */
@@ -706,23 +707,24 @@ void __stdcall TopologyGetZoneCenterByIndex(int ind,float *x,float y)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   
-  puVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) + 0x60) != 0) {
-    puVar2 = GetDMScriptRoot();
-    FUN_00406b7c(*(undefined4 *)
-                  (*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) + 0x60) + 0x4c));
+  pDVar2 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(pDVar2->submanager->path_pool_holder + 4) + 0x60) != 0) {
+    pDVar2 = GetDMScriptRoot();
+    _Collection_HighIndex
+              (*(undefined4 *)
+                (*(int *)(*(int *)(pDVar2->submanager->path_pool_holder + 4) + 0x60) + 0x4c));
     cVar1 = FUN_004a6b30();
     if (cVar1 != '\0') {
-      puVar2 = GetDMScriptRoot();
-      *x = *(float *)(*(int *)(*(int *)(*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) +
-                                                         4) + 0x60) + 0x4c) + ind * 4) + 0x14);
-      puVar2 = GetDMScriptRoot();
+      pDVar2 = GetDMScriptRoot();
+      *x = *(float *)(*(int *)(*(int *)(*(int *)(*(int *)(pDVar2->submanager->path_pool_holder + 4)
+                                                + 0x60) + 0x4c) + ind * 4) + 0x14);
+      pDVar2 = GetDMScriptRoot();
       *(undefined4 *)y =
            *(undefined4 *)
-            (*(int *)(*(int *)(*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) +
-                                       0x60) + 0x4c) + ind * 4) + 0x18);
+            (*(int *)(*(int *)(*(int *)(*(int *)(pDVar2->submanager->path_pool_holder + 4) + 0x60) +
+                              0x4c) + ind * 4) + 0x18);
       return;
     }
   }
@@ -733,7 +735,7 @@ void __stdcall TopologyGetZoneCenterByIndex(int ind,float *x,float y)
 
 
 // --- TopologyGetZoneCheckedByIndex  @006b7624  body=129  c=0/3 ---
-//   callees: FUN_00406b7c, FUN_004a6b30, GetDMScriptRoot
+//   callees: FUN_004a6b30, GetDMScriptRoot, _Collection_HighIndex
 
 
 /* DWS-native: function TopologyGetZoneCheckedByIndex(ind: Integer): Boolean */
@@ -742,19 +744,20 @@ bool __stdcall TopologyGetZoneCheckedByIndex(int ind)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   
-  puVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) + 0x60) != 0) {
-    puVar2 = GetDMScriptRoot();
-    FUN_00406b7c(*(undefined4 *)
-                  (*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) + 0x60) + 0x4c));
+  pDVar2 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(pDVar2->submanager->path_pool_holder + 4) + 0x60) != 0) {
+    pDVar2 = GetDMScriptRoot();
+    _Collection_HighIndex
+              (*(undefined4 *)
+                (*(int *)(*(int *)(pDVar2->submanager->path_pool_holder + 4) + 0x60) + 0x4c));
     cVar1 = FUN_004a6b30();
     if (cVar1 != '\0') {
-      puVar2 = GetDMScriptRoot();
+      pDVar2 = GetDMScriptRoot();
       return (bool)*(undefined1 *)
-                    (*(int *)(*(int *)(*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) +
-                                                        4) + 0x60) + 0x4c) + ind * 4) + 0x2f);
+                    (*(int *)(*(int *)(*(int *)(*(int *)(pDVar2->submanager->path_pool_holder + 4) +
+                                               0x60) + 0x4c) + ind * 4) + 0x2f);
     }
   }
   return false;
@@ -762,7 +765,7 @@ bool __stdcall TopologyGetZoneCheckedByIndex(int ind)
 
 
 // --- TopologyGetZoneConnectionByIndex  @006b7154  body=210  c=0/3 ---
-//   callees: FUN_00406b7c, FUN_004a6b30, GetDMScriptRoot
+//   callees: FUN_004a6b30, GetDMScriptRoot, _Collection_HighIndex
 
 
 /* DWS-native: function TopologyGetZoneConnectionByIndex(zone, ind: Integer): Integer */
@@ -771,26 +774,27 @@ int __stdcall TopologyGetZoneConnectionByIndex(int zone,int ind)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   
-  puVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) + 0x60) != 0) {
-    puVar2 = GetDMScriptRoot();
-    FUN_00406b7c(*(undefined4 *)
-                  (*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) + 0x60) + 0x4c));
+  pDVar2 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(pDVar2->submanager->path_pool_holder + 4) + 0x60) != 0) {
+    pDVar2 = GetDMScriptRoot();
+    _Collection_HighIndex
+              (*(undefined4 *)
+                (*(int *)(*(int *)(pDVar2->submanager->path_pool_holder + 4) + 0x60) + 0x4c));
     cVar1 = FUN_004a6b30();
     if (cVar1 != '\0') {
-      puVar2 = GetDMScriptRoot();
-      FUN_00406b7c(*(undefined4 *)
-                    (*(int *)(*(int *)(*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) +
-                                                        4) + 0x60) + 0x4c) + zone * 4) + 0x58));
+      pDVar2 = GetDMScriptRoot();
+      _Collection_HighIndex
+                (*(undefined4 *)
+                  (*(int *)(*(int *)(*(int *)(*(int *)(pDVar2->submanager->path_pool_holder + 4) +
+                                             0x60) + 0x4c) + zone * 4) + 0x58));
       cVar1 = FUN_004a6b30();
       if (cVar1 != '\0') {
-        puVar2 = GetDMScriptRoot();
-        return *(int *)(*(int *)(*(int *)(*(int *)(*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c
-                                                                                      ) + 0x5c) + 4)
-                                                           + 0x60) + 0x4c) + zone * 4) + 0x58) +
-                       ind * 8);
+        pDVar2 = GetDMScriptRoot();
+        return *(int *)(*(int *)(*(int *)(*(int *)(*(int *)(*(int *)(pDVar2->submanager->
+                                                                     path_pool_holder + 4) + 0x60) +
+                                                  0x4c) + zone * 4) + 0x58) + ind * 8);
       }
     }
   }
@@ -799,7 +803,7 @@ int __stdcall TopologyGetZoneConnectionByIndex(int zone,int ind)
 
 
 // --- TopologyGetZoneConnectionDistByIndex  @006b7228  body=211  c=0/3 ---
-//   callees: FUN_00406b7c, FUN_004a6b30, GetDMScriptRoot
+//   callees: FUN_004a6b30, GetDMScriptRoot, _Collection_HighIndex
 
 
 /* DWS-native: function TopologyGetZoneConnectionDistByIndex(zone, ind: Integer): Integer */
@@ -808,26 +812,27 @@ int __stdcall TopologyGetZoneConnectionDistByIndex(int zone,int ind)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   
-  puVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) + 0x60) != 0) {
-    puVar2 = GetDMScriptRoot();
-    FUN_00406b7c(*(undefined4 *)
-                  (*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) + 0x60) + 0x4c));
+  pDVar2 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(pDVar2->submanager->path_pool_holder + 4) + 0x60) != 0) {
+    pDVar2 = GetDMScriptRoot();
+    _Collection_HighIndex
+              (*(undefined4 *)
+                (*(int *)(*(int *)(pDVar2->submanager->path_pool_holder + 4) + 0x60) + 0x4c));
     cVar1 = FUN_004a6b30();
     if (cVar1 != '\0') {
-      puVar2 = GetDMScriptRoot();
-      FUN_00406b7c(*(undefined4 *)
-                    (*(int *)(*(int *)(*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) +
-                                                        4) + 0x60) + 0x4c) + zone * 4) + 0x58));
+      pDVar2 = GetDMScriptRoot();
+      _Collection_HighIndex
+                (*(undefined4 *)
+                  (*(int *)(*(int *)(*(int *)(*(int *)(pDVar2->submanager->path_pool_holder + 4) +
+                                             0x60) + 0x4c) + zone * 4) + 0x58));
       cVar1 = FUN_004a6b30();
       if (cVar1 != '\0') {
-        puVar2 = GetDMScriptRoot();
-        return *(int *)(*(int *)(*(int *)(*(int *)(*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c
-                                                                                      ) + 0x5c) + 4)
-                                                           + 0x60) + 0x4c) + zone * 4) + 0x58) + 4 +
-                       ind * 8);
+        pDVar2 = GetDMScriptRoot();
+        return *(int *)(*(int *)(*(int *)(*(int *)(*(int *)(*(int *)(pDVar2->submanager->
+                                                                     path_pool_holder + 4) + 0x60) +
+                                                  0x4c) + zone * 4) + 0x58) + 4 + ind * 8);
       }
     }
   }
@@ -836,7 +841,7 @@ int __stdcall TopologyGetZoneConnectionDistByIndex(int zone,int ind)
 
 
 // --- TopologyGetZoneConnectionsCountByIndex  @006b70cc  body=135  c=0/3 ---
-//   callees: FUN_00406b7c, FUN_004a6b30, GetDMScriptRoot
+//   callees: FUN_004a6b30, GetDMScriptRoot, _Collection_HighIndex
 
 
 /* DWS-native: function TopologyGetZoneConnectionsCountByIndex(zone: Integer): Integer */
@@ -845,21 +850,23 @@ int __stdcall TopologyGetZoneConnectionsCountByIndex(int zone)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) + 0x60) != 0) {
-    puVar2 = GetDMScriptRoot();
-    FUN_00406b7c(*(undefined4 *)
-                  (*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) + 0x60) + 0x4c));
+  pDVar2 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(pDVar2->submanager->path_pool_holder + 4) + 0x60) != 0) {
+    pDVar2 = GetDMScriptRoot();
+    _Collection_HighIndex
+              (*(undefined4 *)
+                (*(int *)(*(int *)(pDVar2->submanager->path_pool_holder + 4) + 0x60) + 0x4c));
     cVar1 = FUN_004a6b30();
     if (cVar1 != '\0') {
-      puVar2 = GetDMScriptRoot();
-      iVar3 = FUN_00406b7c(*(undefined4 *)
-                            (*(int *)(*(int *)(*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) +
-                                                                         0x5c) + 4) + 0x60) + 0x4c)
-                                     + zone * 4) + 0x58));
+      pDVar2 = GetDMScriptRoot();
+      iVar3 = _Collection_HighIndex
+                        (*(undefined4 *)
+                          (*(int *)(*(int *)(*(int *)(*(int *)(pDVar2->submanager->path_pool_holder
+                                                              + 4) + 0x60) + 0x4c) + zone * 4) +
+                          0x58));
       return iVar3 + 1;
     }
   }
@@ -868,7 +875,7 @@ int __stdcall TopologyGetZoneConnectionsCountByIndex(int zone)
 
 
 // --- TopologyGetZoneExtents  @006b7564  body=190  c=0/3 ---
-//   callees: FUN_00406b7c, FUN_004a6b30, GetDMScriptRoot
+//   callees: FUN_004a6b30, GetDMScriptRoot, _Collection_HighIndex
 
 
 /* DWS-native: procedure TopologyGetZoneExtents(zone: Integer; var imin, jmin, imax, jmax: Integer)
@@ -879,18 +886,19 @@ void __stdcall TopologyGetZoneExtents(int zone,int *imin,int jmin,int imax,int j
 {
   int iVar1;
   char cVar2;
-  undefined *puVar3;
+  DMScriptRoot *pDVar3;
   
-  puVar3 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x5c) + 4) + 0x60) != 0) {
-    puVar3 = GetDMScriptRoot();
-    FUN_00406b7c(*(undefined4 *)
-                  (*(int *)(*(int *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x5c) + 4) + 0x60) + 0x4c));
+  pDVar3 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(pDVar3->submanager->path_pool_holder + 4) + 0x60) != 0) {
+    pDVar3 = GetDMScriptRoot();
+    _Collection_HighIndex
+              (*(undefined4 *)
+                (*(int *)(*(int *)(pDVar3->submanager->path_pool_holder + 4) + 0x60) + 0x4c));
     cVar2 = FUN_004a6b30();
     if (cVar2 != '\0') {
-      puVar3 = GetDMScriptRoot();
-      iVar1 = *(int *)(*(int *)(*(int *)(*(int *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x5c) + 4) +
-                                        0x60) + 0x4c) + zone * 4);
+      pDVar3 = GetDMScriptRoot();
+      iVar1 = *(int *)(*(int *)(*(int *)(*(int *)(pDVar3->submanager->path_pool_holder + 4) + 0x60)
+                               + 0x4c) + zone * 4);
       *imin = *(int *)(iVar1 + 0x38);
       *(undefined4 *)jmin = *(undefined4 *)(iVar1 + 0x40);
       *(undefined4 *)imax = *(undefined4 *)(iVar1 + 0x3c);
@@ -915,18 +923,18 @@ void __stdcall TopologyGetZoneExtents(int zone,int *imin,int jmin,int imax,int j
 int __stdcall TopologyGetZoneIndex(float x,float y)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   undefined4 uVar2;
   undefined4 uVar3;
   int iVar4;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60) == 0) {
+  pDVar1 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60) == 0) {
     iVar4 = -1;
   }
   else {
-    puVar1 = GetDMScriptRoot();
-    iVar4 = *(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4);
+    pDVar1 = GetDMScriptRoot();
+    iVar4 = *(int *)(pDVar1->submanager->path_pool_holder + 4);
     uVar2 = FUN_004a6aa0();
     uVar3 = FUN_004a6aa0();
     iVar4 = _Topology_GetCellZoneIndex(*(undefined4 *)(iVar4 + 0x60),uVar2,uVar3);
@@ -945,13 +953,13 @@ int __stdcall TopologyGetZoneIndexByArrayIndices(int i,int j)
 
 {
   int iVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int unaff_EDI;
   
-  puVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) + 0x60) != 0) {
-    puVar2 = GetDMScriptRoot();
-    iVar1 = *(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) + 0x60);
+  pDVar2 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(pDVar2->submanager->path_pool_holder + 4) + 0x60) != 0) {
+    pDVar2 = GetDMScriptRoot();
+    iVar1 = *(int *)(*(int *)(pDVar2->submanager->path_pool_holder + 4) + 0x60);
     if ((((i < 0) || (*(int *)(iVar1 + 4) <= i)) || (j < 0)) || (*(int *)(iVar1 + 8) <= j)) {
       unaff_EDI = -1;
     }
@@ -964,7 +972,7 @@ int __stdcall TopologyGetZoneIndexByArrayIndices(int i,int j)
 
 
 // --- TopologyGetZoneNeedPathByIndex  @006b7460  body=129  c=0/3 ---
-//   callees: FUN_00406b7c, FUN_004a6b30, GetDMScriptRoot
+//   callees: FUN_004a6b30, GetDMScriptRoot, _Collection_HighIndex
 
 
 /* DWS-native: function TopologyGetZoneNeedPathByIndex(zone: Integer): Boolean */
@@ -973,19 +981,20 @@ bool __stdcall TopologyGetZoneNeedPathByIndex(int zone)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   
-  puVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) + 0x60) != 0) {
-    puVar2 = GetDMScriptRoot();
-    FUN_00406b7c(*(undefined4 *)
-                  (*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) + 0x60) + 0x4c));
+  pDVar2 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(pDVar2->submanager->path_pool_holder + 4) + 0x60) != 0) {
+    pDVar2 = GetDMScriptRoot();
+    _Collection_HighIndex
+              (*(undefined4 *)
+                (*(int *)(*(int *)(pDVar2->submanager->path_pool_holder + 4) + 0x60) + 0x4c));
     cVar1 = FUN_004a6b30();
     if (cVar1 != '\0') {
-      puVar2 = GetDMScriptRoot();
+      pDVar2 = GetDMScriptRoot();
       return (bool)*(undefined1 *)
-                    (*(int *)(*(int *)(*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) +
-                                                        4) + 0x60) + 0x4c) + zone * 4) + 0x2d);
+                    (*(int *)(*(int *)(*(int *)(*(int *)(pDVar2->submanager->path_pool_holder + 4) +
+                                               0x60) + 0x4c) + zone * 4) + 0x2d);
     }
   }
   return false;
@@ -993,7 +1002,7 @@ bool __stdcall TopologyGetZoneNeedPathByIndex(int zone)
 
 
 // --- TopologyGetZoneNeighbourByIndex  @006b7384  body=217  c=0/3 ---
-//   callees: FUN_00406b7c, FUN_004a6b30, GetDMScriptRoot
+//   callees: FUN_004a6b30, GetDMScriptRoot, _Collection_HighIndex
 
 
 /* DWS-native: function TopologyGetZoneNeighbourByIndex(zone, ind: Integer): Integer */
@@ -1002,26 +1011,27 @@ int __stdcall TopologyGetZoneNeighbourByIndex(int zone,int ind)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   
-  puVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) + 0x60) != 0) {
-    puVar2 = GetDMScriptRoot();
-    FUN_00406b7c(*(undefined4 *)
-                  (*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) + 0x60) + 0x4c));
+  pDVar2 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(pDVar2->submanager->path_pool_holder + 4) + 0x60) != 0) {
+    pDVar2 = GetDMScriptRoot();
+    _Collection_HighIndex
+              (*(undefined4 *)
+                (*(int *)(*(int *)(pDVar2->submanager->path_pool_holder + 4) + 0x60) + 0x4c));
     cVar1 = FUN_004a6b30();
     if (cVar1 != '\0') {
-      puVar2 = GetDMScriptRoot();
-      FUN_00406b7c(*(undefined4 *)
-                    (*(int *)(*(int *)(*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) +
-                                                        4) + 0x60) + 0x4c) + zone * 4) + 0x54));
+      pDVar2 = GetDMScriptRoot();
+      _Collection_HighIndex
+                (*(undefined4 *)
+                  (*(int *)(*(int *)(*(int *)(*(int *)(pDVar2->submanager->path_pool_holder + 4) +
+                                             0x60) + 0x4c) + zone * 4) + 0x54));
       cVar1 = FUN_004a6b30();
       if (cVar1 != '\0') {
-        puVar2 = GetDMScriptRoot();
-        return *(int *)(*(int *)(*(int *)(*(int *)(*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c
-                                                                                      ) + 0x5c) + 4)
-                                                           + 0x60) + 0x4c) + zone * 4) + 0x54) +
-                       ind * 0x1c);
+        pDVar2 = GetDMScriptRoot();
+        return *(int *)(*(int *)(*(int *)(*(int *)(*(int *)(*(int *)(pDVar2->submanager->
+                                                                     path_pool_holder + 4) + 0x60) +
+                                                  0x4c) + zone * 4) + 0x54) + ind * 0x1c);
       }
     }
   }
@@ -1030,7 +1040,7 @@ int __stdcall TopologyGetZoneNeighbourByIndex(int zone,int ind)
 
 
 // --- TopologyGetZoneNeighboursCountByIndex  @006b72fc  body=135  c=0/3 ---
-//   callees: FUN_00406b7c, FUN_004a6b30, GetDMScriptRoot
+//   callees: FUN_004a6b30, GetDMScriptRoot, _Collection_HighIndex
 
 
 /* DWS-native: function TopologyGetZoneNeighboursCountByIndex(zone: Integer): Integer */
@@ -1039,21 +1049,23 @@ int __stdcall TopologyGetZoneNeighboursCountByIndex(int zone)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) + 0x60) != 0) {
-    puVar2 = GetDMScriptRoot();
-    FUN_00406b7c(*(undefined4 *)
-                  (*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) + 0x60) + 0x4c));
+  pDVar2 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(pDVar2->submanager->path_pool_holder + 4) + 0x60) != 0) {
+    pDVar2 = GetDMScriptRoot();
+    _Collection_HighIndex
+              (*(undefined4 *)
+                (*(int *)(*(int *)(pDVar2->submanager->path_pool_holder + 4) + 0x60) + 0x4c));
     cVar1 = FUN_004a6b30();
     if (cVar1 != '\0') {
-      puVar2 = GetDMScriptRoot();
-      iVar3 = FUN_00406b7c(*(undefined4 *)
-                            (*(int *)(*(int *)(*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) +
-                                                                         0x5c) + 4) + 0x60) + 0x4c)
-                                     + zone * 4) + 0x54));
+      pDVar2 = GetDMScriptRoot();
+      iVar3 = _Collection_HighIndex
+                        (*(undefined4 *)
+                          (*(int *)(*(int *)(*(int *)(*(int *)(pDVar2->submanager->path_pool_holder
+                                                              + 4) + 0x60) + 0x4c) + zone * 4) +
+                          0x54));
       return iVar3 + 1;
     }
   }
@@ -1062,7 +1074,7 @@ int __stdcall TopologyGetZoneNeighboursCountByIndex(int zone)
 
 
 // --- TopologyGetZoneRegionByIndex  @006b7728  body=130  c=0/3 ---
-//   callees: FUN_00406b7c, FUN_004a6b30, GetDMScriptRoot
+//   callees: FUN_004a6b30, GetDMScriptRoot, _Collection_HighIndex
 
 
 /* DWS-native: function TopologyGetZoneRegionByIndex(ind: Integer): Integer */
@@ -1071,18 +1083,19 @@ int __stdcall TopologyGetZoneRegionByIndex(int ind)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   
-  puVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) + 0x60) != 0) {
-    puVar2 = GetDMScriptRoot();
-    FUN_00406b7c(*(undefined4 *)
-                  (*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) + 0x60) + 0x4c));
+  pDVar2 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(pDVar2->submanager->path_pool_holder + 4) + 0x60) != 0) {
+    pDVar2 = GetDMScriptRoot();
+    _Collection_HighIndex
+              (*(undefined4 *)
+                (*(int *)(*(int *)(pDVar2->submanager->path_pool_holder + 4) + 0x60) + 0x4c));
     cVar1 = FUN_004a6b30();
     if (cVar1 != '\0') {
-      puVar2 = GetDMScriptRoot();
-      return *(int *)(*(int *)(*(int *)(*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) +
-                                                         4) + 0x60) + 0x4c) + ind * 4) + 0x4c);
+      pDVar2 = GetDMScriptRoot();
+      return *(int *)(*(int *)(*(int *)(*(int *)(*(int *)(pDVar2->submanager->path_pool_holder + 4)
+                                                + 0x60) + 0x4c) + ind * 4) + 0x4c);
     }
   }
   return -1;
@@ -1098,19 +1111,19 @@ int __stdcall TopologyGetZoneRegionByIndex(int ind)
 int __stdcall TopologyGetZoneSize(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60) != 0) {
-    puVar1 = GetDMScriptRoot();
-    return *(int *)(*(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60) + 0xc);
+  pDVar1 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60) != 0) {
+    pDVar1 = GetDMScriptRoot();
+    return *(int *)(*(int *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60) + 0xc);
   }
   return 0;
 }
 
 
 // --- TopologyGetZoneTrackPointCoordsByIndex  @006b6e50  body=236  c=0/3 ---
-//   callees: FUN_00406b7c, FUN_004a6b30, GetDMScriptRoot
+//   callees: FUN_004a6b30, GetDMScriptRoot, _Collection_HighIndex
 
 
 /* DWS-native: procedure TopologyGetZoneTrackPointCoordsByIndex(tzind, tpind: Integer; var x, y:
@@ -1121,20 +1134,20 @@ void __stdcall TopologyGetZoneTrackPointCoordsByIndex(int tzind,int tpind,float 
 {
   int iVar1;
   char cVar2;
-  undefined *puVar3;
+  DMScriptRoot *pDVar3;
   
-  puVar3 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x5c) + 4) + 0x60) == 0) {
+  pDVar3 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(pDVar3->submanager->path_pool_holder + 4) + 0x60) == 0) {
     *x = 0.0;
     *(undefined4 *)y = 0;
   }
   else {
-    puVar3 = GetDMScriptRoot();
-    iVar1 = *(int *)(*(int *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x5c) + 4) + 0x60);
-    FUN_00406b7c(*(undefined4 *)(iVar1 + 0x4c));
+    pDVar3 = GetDMScriptRoot();
+    iVar1 = *(int *)(*(int *)(pDVar3->submanager->path_pool_holder + 4) + 0x60);
+    _Collection_HighIndex(*(undefined4 *)(iVar1 + 0x4c));
     cVar2 = FUN_004a6b30();
     if (cVar2 != '\0') {
-      FUN_00406b7c(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + tzind * 4) + 0x5c));
+      _Collection_HighIndex(*(undefined4 *)(*(int *)(*(int *)(iVar1 + 0x4c) + tzind * 4) + 0x5c));
       cVar2 = FUN_004a6b30();
       if (cVar2 != '\0') {
         *x = *(float *)(*(int *)(*(int *)(*(int *)(iVar1 + 0x4c) + tzind * 4) + 0x5c) + tpind * 0x10
@@ -1153,7 +1166,7 @@ void __stdcall TopologyGetZoneTrackPointCoordsByIndex(int tzind,int tpind,float 
 
 
 // --- TopologyGetZoneTrackPointsCountByIndex  @006b6dc8  body=135  c=0/3 ---
-//   callees: FUN_00406b7c, FUN_004a6b30, GetDMScriptRoot
+//   callees: FUN_004a6b30, GetDMScriptRoot, _Collection_HighIndex
 
 
 /* DWS-native: function TopologyGetZoneTrackPointsCountByIndex(ind: Integer): Integer */
@@ -1162,21 +1175,23 @@ int __stdcall TopologyGetZoneTrackPointsCountByIndex(int ind)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) + 0x60) != 0) {
-    puVar2 = GetDMScriptRoot();
-    FUN_00406b7c(*(undefined4 *)
-                  (*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) + 0x60) + 0x4c));
+  pDVar2 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(pDVar2->submanager->path_pool_holder + 4) + 0x60) != 0) {
+    pDVar2 = GetDMScriptRoot();
+    _Collection_HighIndex
+              (*(undefined4 *)
+                (*(int *)(*(int *)(pDVar2->submanager->path_pool_holder + 4) + 0x60) + 0x4c));
     cVar1 = FUN_004a6b30();
     if (cVar1 != '\0') {
-      puVar2 = GetDMScriptRoot();
-      iVar3 = FUN_00406b7c(*(undefined4 *)
-                            (*(int *)(*(int *)(*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) +
-                                                                         0x5c) + 4) + 0x60) + 0x4c)
-                                     + ind * 4) + 0x5c));
+      pDVar2 = GetDMScriptRoot();
+      iVar3 = _Collection_HighIndex
+                        (*(undefined4 *)
+                          (*(int *)(*(int *)(*(int *)(*(int *)(pDVar2->submanager->path_pool_holder
+                                                              + 4) + 0x60) + 0x4c) + ind * 4) + 0x5c
+                          ));
       return iVar3 + 1;
     }
   }
@@ -1185,7 +1200,7 @@ int __stdcall TopologyGetZoneTrackPointsCountByIndex(int ind)
 
 
 // --- TopologyGetZoneWeightByIndex  @006b6f3c  body=138  c=0/3 ---
-//   callees: FUN_00406b7c, FUN_004a6b30, GetDMScriptRoot
+//   callees: FUN_004a6b30, GetDMScriptRoot, _Collection_HighIndex
 
 
 /* DWS-native: function TopologyGetZoneWeightByIndex(ind: Integer): Float */
@@ -1194,25 +1209,26 @@ float __stdcall TopologyGetZoneWeightByIndex(int ind)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   undefined4 extraout_ECX;
   undefined4 extraout_EDX;
   undefined4 uVar3;
   float fVar4;
   
-  puVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) + 0x60) != 0) {
+  pDVar2 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(pDVar2->submanager->path_pool_holder + 4) + 0x60) != 0) {
     fVar4 = (float)ind;
     uVar3 = 0;
-    puVar2 = GetDMScriptRoot();
-    FUN_00406b7c(*(undefined4 *)
-                  (*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) + 0x60) + 0x4c),
-                 extraout_EDX,extraout_ECX,uVar3,fVar4);
+    pDVar2 = GetDMScriptRoot();
+    _Collection_HighIndex
+              (*(undefined4 *)
+                (*(int *)(*(int *)(pDVar2->submanager->path_pool_holder + 4) + 0x60) + 0x4c),
+               extraout_EDX,extraout_ECX,uVar3,fVar4);
     cVar1 = FUN_004a6b30();
     if (cVar1 != '\0') {
-      puVar2 = GetDMScriptRoot();
-      return *(float *)(*(int *)(*(int *)(*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c)
-                                                           + 4) + 0x60) + 0x4c) + ind * 4) + 0x34);
+      pDVar2 = GetDMScriptRoot();
+      return *(float *)(*(int *)(*(int *)(*(int *)(*(int *)(pDVar2->submanager->path_pool_holder + 4
+                                                           ) + 0x60) + 0x4c) + ind * 4) + 0x34);
     }
   }
   return 0.0;
@@ -1220,7 +1236,7 @@ float __stdcall TopologyGetZoneWeightByIndex(int ind)
 
 
 // --- TopologyGetZonesCount  @006b6ce4  body=50  c=0/2 ---
-//   callees: FUN_00406b7c, GetDMScriptRoot
+//   callees: GetDMScriptRoot, _Collection_HighIndex
 
 
 /* DWS-native: function TopologyGetZonesCount: Integer */
@@ -1228,15 +1244,16 @@ float __stdcall TopologyGetZoneWeightByIndex(int ind)
 int __stdcall TopologyGetZonesCount(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60) != 0) {
-    puVar1 = GetDMScriptRoot();
-    iVar2 = FUN_00406b7c(*(undefined4 *)
-                          (*(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60) +
-                          0x4c));
+  pDVar1 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60) != 0) {
+    pDVar1 = GetDMScriptRoot();
+    iVar2 = _Collection_HighIndex
+                      (*(undefined4 *)
+                        (*(int *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60) + 0x4c)
+                      );
     return iVar2 + 1;
   }
   return 0;
@@ -1252,25 +1269,24 @@ int __stdcall TopologyGetZonesCount(void)
 int __stdcall TopologyGetZonesGraphDist(int stind,int endind,int maxdist)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60) == 0) {
+  pDVar1 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60) == 0) {
     iVar2 = -1;
   }
   else {
-    puVar1 = GetDMScriptRoot();
-    iVar2 = FUN_007e34dc(*(undefined4 *)
-                          (*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60),stind,
-                         endind,maxdist);
+    pDVar1 = GetDMScriptRoot();
+    iVar2 = FUN_007e34dc(*(undefined4 *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60),
+                         stind,endind,maxdist);
   }
   return iVar2;
 }
 
 
 // --- TopologyGetZonesPath  @006b791c  body=221  c=0/4 ---
-//   callees: FUN_00406b7c, FUN_004a6b30, FUN_007e0854, GetDMScriptRoot
+//   callees: FUN_004a6b30, FUN_007e0854, GetDMScriptRoot, _Collection_HighIndex
 
 
 /* DWS-native: function TopologyGetZonesPath(stind, endind: Integer): Boolean */
@@ -1279,23 +1295,23 @@ bool __stdcall TopologyGetZonesPath(int stind,int endind)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   int iVar4;
   int iVar5;
   undefined1 unaff_BL;
   
-  puVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) + 0x60) != 0) {
-    puVar2 = GetDMScriptRoot();
-    iVar4 = *(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) + 0x60);
-    FUN_00406b7c(*(undefined4 *)(iVar4 + 0x4c));
+  pDVar2 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(pDVar2->submanager->path_pool_holder + 4) + 0x60) != 0) {
+    pDVar2 = GetDMScriptRoot();
+    iVar4 = *(int *)(*(int *)(pDVar2->submanager->path_pool_holder + 4) + 0x60);
+    _Collection_HighIndex(*(undefined4 *)(iVar4 + 0x4c));
     cVar1 = FUN_004a6b30();
     if (cVar1 != '\0') {
-      FUN_00406b7c(*(undefined4 *)(iVar4 + 0x4c));
+      _Collection_HighIndex(*(undefined4 *)(iVar4 + 0x4c));
       cVar1 = FUN_004a6b30();
       if (cVar1 != '\0') {
-        iVar3 = FUN_00406b7c(*(undefined4 *)(iVar4 + 0x4c));
+        iVar3 = _Collection_HighIndex(*(undefined4 *)(iVar4 + 0x4c));
         if (-1 < iVar3 + -1) {
           iVar5 = 0;
           do {
@@ -1306,7 +1322,8 @@ bool __stdcall TopologyGetZonesPath(int stind,int endind)
         }
         *(undefined1 *)(*(int *)(*(int *)(iVar4 + 0x4c) + endind * 4) + 0x2d) = 1;
         FUN_007e0854(iVar4,stind,0);
-        iVar4 = FUN_00406b7c(*(undefined4 *)(*(int *)(*(int *)(iVar4 + 0x4c) + endind * 4) + 0x5c));
+        iVar4 = _Collection_HighIndex
+                          (*(undefined4 *)(*(int *)(*(int *)(iVar4 + 0x4c) + endind * 4) + 0x5c));
         return -1 < iVar4;
       }
     }
@@ -1317,7 +1334,7 @@ bool __stdcall TopologyGetZonesPath(int stind,int endind)
 
 
 // --- TopologyGetZonesWeightPath  @006b7a7c  body=147  c=0/4 ---
-//   callees: FUN_00406b7c, FUN_0050fba0, FUN_007e0810, GetDMScriptRoot
+//   callees: FUN_0050fba0, FUN_007e0810, GetDMScriptRoot, _Collection_HighIndex
 
 
 /* DWS-native: function TopologyGetZonesWeightPath(stind, endind: Integer): Boolean */
@@ -1327,26 +1344,28 @@ bool __stdcall TopologyGetZonesWeightPath(int stind,int endind)
 {
   char cVar1;
   undefined1 uVar2;
-  undefined *puVar3;
+  DMScriptRoot *pDVar3;
   undefined4 uVar4;
   
-  puVar3 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x5c) + 4) + 0x60) != 0) {
-    puVar3 = GetDMScriptRoot();
-    uVar4 = FUN_00406b7c(*(undefined4 *)
-                          (*(int *)(*(int *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x5c) + 4) + 0x60) +
-                          0x4c));
+  pDVar3 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(pDVar3->submanager->path_pool_holder + 4) + 0x60) != 0) {
+    pDVar3 = GetDMScriptRoot();
+    uVar4 = _Collection_HighIndex
+                      (*(undefined4 *)
+                        (*(int *)(*(int *)(pDVar3->submanager->path_pool_holder + 4) + 0x60) + 0x4c)
+                      );
     cVar1 = FUN_0050fba0(stind,0,uVar4);
     if (cVar1 != '\0') {
-      puVar3 = GetDMScriptRoot();
-      uVar4 = FUN_00406b7c(*(undefined4 *)
-                            (*(int *)(*(int *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x5c) + 4) + 0x60)
-                            + 0x4c));
+      pDVar3 = GetDMScriptRoot();
+      uVar4 = _Collection_HighIndex
+                        (*(undefined4 *)
+                          (*(int *)(*(int *)(pDVar3->submanager->path_pool_holder + 4) + 0x60) +
+                          0x4c));
       cVar1 = FUN_0050fba0(endind,0,uVar4);
       if (cVar1 != '\0') {
-        puVar3 = GetDMScriptRoot();
+        pDVar3 = GetDMScriptRoot();
         uVar2 = FUN_007e0810(*(undefined4 *)
-                              (*(int *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x5c) + 4) + 0x60),stind,
+                              (*(int *)(pDVar3->submanager->path_pool_holder + 4) + 0x60),stind,
                              endind);
         return (bool)uVar2;
       }
@@ -1365,13 +1384,13 @@ bool __stdcall TopologyGetZonesWeightPath(int stind,int endind)
 void __stdcall TopologyLoadFromFile(char *filename)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60) != 0) {
-    puVar1 = GetDMScriptRoot();
-    FUN_007e3c94(*(undefined4 *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60),
-                 filename);
+  pDVar1 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60) != 0) {
+    pDVar1 = GetDMScriptRoot();
+    FUN_007e3c94(*(undefined4 *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60),filename
+                );
   }
   return;
 }
@@ -1386,14 +1405,14 @@ void __stdcall TopologyLoadFromFile(char *filename)
 void __stdcall TopologyRecalcAllQuadTrees(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) != 0) {
-    puVar1 = GetDMScriptRoot();
-    *(undefined1 *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x65) = 1;
-    puVar1 = GetDMScriptRoot();
-    FUN_007d9bf4(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4));
+  pDVar1 = GetDMScriptRoot();
+  if (*(int *)(pDVar1->submanager->path_pool_holder + 4) != 0) {
+    pDVar1 = GetDMScriptRoot();
+    *(undefined1 *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x65) = 1;
+    pDVar1 = GetDMScriptRoot();
+    FUN_007d9bf4(*(undefined4 *)(pDVar1->submanager->path_pool_holder + 4));
   }
   return;
 }
@@ -1408,13 +1427,13 @@ void __stdcall TopologyRecalcAllQuadTrees(void)
 void __stdcall TopologySaveToFile(char *filename)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60) != 0) {
-    puVar1 = GetDMScriptRoot();
-    FUN_007e3920(*(undefined4 *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60),
-                 filename);
+  pDVar1 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60) != 0) {
+    pDVar1 = GetDMScriptRoot();
+    FUN_007e3920(*(undefined4 *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60),filename
+                );
   }
   return;
 }
@@ -1429,13 +1448,12 @@ void __stdcall TopologySaveToFile(char *filename)
 void __stdcall TopologySetBufferSize(int val)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60) != 0) {
-    puVar1 = GetDMScriptRoot();
-    FUN_007db120(*(undefined4 *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60),val)
-    ;
+  pDVar1 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60) != 0) {
+    pDVar1 = GetDMScriptRoot();
+    FUN_007db120(*(undefined4 *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60),val);
   }
   return;
 }
@@ -1450,13 +1468,12 @@ void __stdcall TopologySetBufferSize(int val)
 void __stdcall TopologySetConnectionRadius(int val)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60) != 0) {
-    puVar1 = GetDMScriptRoot();
-    FUN_007db17c(*(undefined4 *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60),val)
-    ;
+  pDVar1 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60) != 0) {
+    pDVar1 = GetDMScriptRoot();
+    FUN_007db17c(*(undefined4 *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60),val);
   }
   return;
 }
@@ -1471,12 +1488,12 @@ void __stdcall TopologySetConnectionRadius(int val)
 void __stdcall TopologySetMaxZoneSize(int val)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60) != 0) {
-    puVar1 = GetDMScriptRoot();
-    *(int *)(*(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60) + 0x10) = val;
+  pDVar1 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60) != 0) {
+    pDVar1 = GetDMScriptRoot();
+    *(int *)(*(int *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60) + 0x10) = val;
   }
   return;
 }
@@ -1491,13 +1508,12 @@ void __stdcall TopologySetMaxZoneSize(int val)
 void __stdcall TopologySetPathPriority(int val)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60) != 0) {
-    puVar1 = GetDMScriptRoot();
-    FUN_007db0f8(*(undefined4 *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60),val)
-    ;
+  pDVar1 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60) != 0) {
+    pDVar1 = GetDMScriptRoot();
+    FUN_007db0f8(*(undefined4 *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60),val);
   }
   return;
 }
@@ -1512,12 +1528,12 @@ void __stdcall TopologySetPathPriority(int val)
 void __stdcall TopologySetPathQuadTree(int val)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60) != 0) {
-    puVar1 = GetDMScriptRoot();
-    *(int *)(*(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60) + 0x24) = val;
+  pDVar1 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60) != 0) {
+    pDVar1 = GetDMScriptRoot();
+    *(int *)(*(int *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60) + 0x24) = val;
   }
   return;
 }
@@ -1532,12 +1548,12 @@ void __stdcall TopologySetPathQuadTree(int val)
 void __stdcall TopologySetPosSearchRadius(int val)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60) != 0) {
-    puVar1 = GetDMScriptRoot();
-    *(int *)(*(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60) + 0x28) = val;
+  pDVar1 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60) != 0) {
+    pDVar1 = GetDMScriptRoot();
+    *(int *)(*(int *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60) + 0x28) = val;
   }
   return;
 }
@@ -1552,13 +1568,12 @@ void __stdcall TopologySetPosSearchRadius(int val)
 void __stdcall TopologySetTopologyPriority(int val)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60) != 0) {
-    puVar1 = GetDMScriptRoot();
-    FUN_007db0d0(*(undefined4 *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60),val)
-    ;
+  pDVar1 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60) != 0) {
+    pDVar1 = GetDMScriptRoot();
+    FUN_007db0d0(*(undefined4 *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60),val);
   }
   return;
 }
@@ -1573,19 +1588,19 @@ void __stdcall TopologySetTopologyPriority(int val)
 void __stdcall TopologySetTopologyQuadTree(int val)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60) != 0) {
-    puVar1 = GetDMScriptRoot();
-    *(int *)(*(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60) + 0x20) = val;
+  pDVar1 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60) != 0) {
+    pDVar1 = GetDMScriptRoot();
+    *(int *)(*(int *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60) + 0x20) = val;
   }
   return;
 }
 
 
 // --- TopologySetZoneCheckedByIndex  @006b76a8  body=128  c=0/3 ---
-//   callees: FUN_00406b7c, FUN_004a6b30, GetDMScriptRoot
+//   callees: FUN_004a6b30, GetDMScriptRoot, _Collection_HighIndex
 
 
 /* DWS-native: procedure TopologySetZoneCheckedByIndex(ind: Integer; val: Boolean) */
@@ -1594,18 +1609,19 @@ void __stdcall TopologySetZoneCheckedByIndex(int ind,bool val)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   
-  puVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) + 0x60) != 0) {
-    puVar2 = GetDMScriptRoot();
-    FUN_00406b7c(*(undefined4 *)
-                  (*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) + 0x60) + 0x4c));
+  pDVar2 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(pDVar2->submanager->path_pool_holder + 4) + 0x60) != 0) {
+    pDVar2 = GetDMScriptRoot();
+    _Collection_HighIndex
+              (*(undefined4 *)
+                (*(int *)(*(int *)(pDVar2->submanager->path_pool_holder + 4) + 0x60) + 0x4c));
     cVar1 = FUN_004a6b30();
     if (cVar1 != '\0') {
-      puVar2 = GetDMScriptRoot();
-      *(bool *)(*(int *)(*(int *)(*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) +
-                                          0x60) + 0x4c) + ind * 4) + 0x2f) = val;
+      pDVar2 = GetDMScriptRoot();
+      *(bool *)(*(int *)(*(int *)(*(int *)(*(int *)(pDVar2->submanager->path_pool_holder + 4) + 0x60
+                                          ) + 0x4c) + ind * 4) + 0x2f) = val;
     }
   }
   return;
@@ -1613,7 +1629,7 @@ void __stdcall TopologySetZoneCheckedByIndex(int ind,bool val)
 
 
 // --- TopologySetZoneNeedPathByIndex  @006b74e4  body=128  c=0/3 ---
-//   callees: FUN_00406b7c, FUN_004a6b30, GetDMScriptRoot
+//   callees: FUN_004a6b30, GetDMScriptRoot, _Collection_HighIndex
 
 
 /* DWS-native: procedure TopologySetZoneNeedPathByIndex(zone: Integer; needpath: Boolean) */
@@ -1622,18 +1638,19 @@ void __stdcall TopologySetZoneNeedPathByIndex(int zone,bool needpath)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   
-  puVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) + 0x60) != 0) {
-    puVar2 = GetDMScriptRoot();
-    FUN_00406b7c(*(undefined4 *)
-                  (*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) + 0x60) + 0x4c));
+  pDVar2 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(pDVar2->submanager->path_pool_holder + 4) + 0x60) != 0) {
+    pDVar2 = GetDMScriptRoot();
+    _Collection_HighIndex
+              (*(undefined4 *)
+                (*(int *)(*(int *)(pDVar2->submanager->path_pool_holder + 4) + 0x60) + 0x4c));
     cVar1 = FUN_004a6b30();
     if (cVar1 != '\0') {
-      puVar2 = GetDMScriptRoot();
-      *(bool *)(*(int *)(*(int *)(*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) +
-                                          0x60) + 0x4c) + zone * 4) + 0x2d) = needpath;
+      pDVar2 = GetDMScriptRoot();
+      *(bool *)(*(int *)(*(int *)(*(int *)(*(int *)(pDVar2->submanager->path_pool_holder + 4) + 0x60
+                                          ) + 0x4c) + zone * 4) + 0x2d) = needpath;
     }
   }
   return;
@@ -1641,7 +1658,7 @@ void __stdcall TopologySetZoneNeedPathByIndex(int zone,bool needpath)
 
 
 // --- TopologySetZoneRegionByIndex  @006b77ac  body=128  c=0/3 ---
-//   callees: FUN_00406b7c, FUN_004a6b30, GetDMScriptRoot
+//   callees: FUN_004a6b30, GetDMScriptRoot, _Collection_HighIndex
 
 
 /* DWS-native: procedure TopologySetZoneRegionByIndex(ind: Integer; val: Integer) */
@@ -1650,18 +1667,19 @@ void __stdcall TopologySetZoneRegionByIndex(int ind,int val)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   
-  puVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) + 0x60) != 0) {
-    puVar2 = GetDMScriptRoot();
-    FUN_00406b7c(*(undefined4 *)
-                  (*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) + 0x60) + 0x4c));
+  pDVar2 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(pDVar2->submanager->path_pool_holder + 4) + 0x60) != 0) {
+    pDVar2 = GetDMScriptRoot();
+    _Collection_HighIndex
+              (*(undefined4 *)
+                (*(int *)(*(int *)(pDVar2->submanager->path_pool_holder + 4) + 0x60) + 0x4c));
     cVar1 = FUN_004a6b30();
     if (cVar1 != '\0') {
-      puVar2 = GetDMScriptRoot();
-      *(int *)(*(int *)(*(int *)(*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) +
-                                         0x60) + 0x4c) + ind * 4) + 0x4c) = val;
+      pDVar2 = GetDMScriptRoot();
+      *(int *)(*(int *)(*(int *)(*(int *)(*(int *)(pDVar2->submanager->path_pool_holder + 4) + 0x60)
+                                + 0x4c) + ind * 4) + 0x4c) = val;
     }
   }
   return;
@@ -1677,19 +1695,19 @@ void __stdcall TopologySetZoneRegionByIndex(int ind,int val)
 void __stdcall TopologySetZoneSize(int val)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60) != 0) {
-    puVar1 = GetDMScriptRoot();
-    *(int *)(*(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60) + 0xc) = val;
+  pDVar1 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60) != 0) {
+    pDVar1 = GetDMScriptRoot();
+    *(int *)(*(int *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60) + 0xc) = val;
   }
   return;
 }
 
 
 // --- TopologySetZoneWeightByIndex  @006b6fc8  body=128  c=0/3 ---
-//   callees: FUN_00406b7c, FUN_004a6b30, GetDMScriptRoot
+//   callees: FUN_004a6b30, GetDMScriptRoot, _Collection_HighIndex
 
 
 /* DWS-native: procedure TopologySetZoneWeightByIndex(ind: Integer; val: Float) */
@@ -1698,17 +1716,18 @@ void __stdcall TopologySetZoneWeightByIndex(int ind,float val)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   
-  puVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) + 0x60) != 0) {
-    puVar2 = GetDMScriptRoot();
-    FUN_00406b7c(*(undefined4 *)
-                  (*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) + 0x60) + 0x4c));
+  pDVar2 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(pDVar2->submanager->path_pool_holder + 4) + 0x60) != 0) {
+    pDVar2 = GetDMScriptRoot();
+    _Collection_HighIndex
+              (*(undefined4 *)
+                (*(int *)(*(int *)(pDVar2->submanager->path_pool_holder + 4) + 0x60) + 0x4c));
     cVar1 = FUN_004a6b30();
     if (cVar1 != '\0') {
-      puVar2 = GetDMScriptRoot();
-      *(float *)(*(int *)(*(int *)(*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) +
+      pDVar2 = GetDMScriptRoot();
+      *(float *)(*(int *)(*(int *)(*(int *)(*(int *)(pDVar2->submanager->path_pool_holder + 4) +
                                            0x60) + 0x4c) + ind * 4) + 0x34) = val;
     }
   }
@@ -1725,22 +1744,22 @@ void __stdcall TopologySetZoneWeightByIndex(int ind,float val)
 void __stdcall TopologyUpdate(float minx,float miny,float maxx,float maxy)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   undefined4 uVar2;
   undefined4 uVar3;
   undefined4 uVar4;
   undefined4 uVar5;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60) != 0) {
+  pDVar1 = GetDMScriptRoot();
+  if (*(int *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60) != 0) {
     GetDMScriptRoot();
     uVar2 = FUN_004a6aa0();
     uVar3 = FUN_004a6aa0();
     uVar4 = FUN_004a6aa0();
     uVar5 = FUN_004a6aa0();
-    puVar1 = GetDMScriptRoot();
+    pDVar1 = GetDMScriptRoot();
     _Topology_UpdateRect
-              (*(undefined4 *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60),uVar2,
+              (*(undefined4 *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x60),uVar2,
                uVar3,uVar5,uVar4);
   }
   return;

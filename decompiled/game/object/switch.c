@@ -39,13 +39,13 @@ GameObjectSwitchToAnimationCyclesBlendByHandle
   int iVar1;
   undefined4 uVar2;
   undefined4 uVar3;
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar4;
   undefined4 uVar5;
   undefined4 uVar6;
   
   root = GetDMScriptRoot();
-  pTVar4 = ValidateGameObjectHandle(root,gohnd);
+  pTVar4 = ValidateGameObjectHandle((undefined *)root,gohnd);
   if (pTVar4 != (TGameObject *)0x0) {
     if (randomcycles) {
       uVar6 = 2;
@@ -88,11 +88,11 @@ GameObjectSwitchToAnimationCyclesBlendDefaultByHandle
   int iVar1;
   undefined4 uVar2;
   undefined4 uVar3;
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar4;
   
   root = GetDMScriptRoot();
-  pTVar4 = ValidateGameObjectHandle(root,gohnd);
+  pTVar4 = ValidateGameObjectHandle((undefined *)root,gohnd);
   if (pTVar4 != (TGameObject *)0x0) {
     iVar1 = *(int *)&pTVar4->field_0xa4;
     uVar2 = *(undefined4 *)(iVar1 + 0xc4);
@@ -120,13 +120,13 @@ GameObjectSwitchToAnimationCyclesByHandle
           (int gohandle,char *name,bool randomcycles,bool randomframe)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar1;
   undefined4 uVar2;
   undefined4 uVar3;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateGameObjectHandle(root,gohandle);
+  pTVar1 = ValidateGameObjectHandle((undefined *)root,gohandle);
   if (pTVar1 != (TGameObject *)0x0) {
     if (randomcycles) {
       uVar3 = 2;
@@ -156,11 +156,11 @@ GameObjectSwitchToAnimationCyclesByHandle
 void __stdcall GameObjectSwitchToAnimationCyclesDefaultByHandle(int gohandle,char *name)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar1;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateGameObjectHandle(root,gohandle);
+  pTVar1 = ValidateGameObjectHandle((undefined *)root,gohandle);
   if (pTVar1 != (TGameObject *)0x0) {
     FUN_0086fb08(*(undefined4 *)&pTVar1->field_0xd4,name,0,0);
   }
@@ -185,13 +185,13 @@ GameObjectSwitchToFBAnimationCyclesBlendByHandle
   int iVar1;
   undefined4 uVar2;
   undefined4 uVar3;
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar4;
   undefined4 uVar5;
   undefined4 uVar6;
   
   root = GetDMScriptRoot();
-  pTVar4 = ValidateGameObjectHandle(root,gohnd);
+  pTVar4 = ValidateGameObjectHandle((undefined *)root,gohnd);
   if (pTVar4 != (TGameObject *)0x0) {
     if (randomcycles) {
       uVar6 = 2;
@@ -234,11 +234,11 @@ GameObjectSwitchToFBAnimationCyclesBlendDefaultByHandle
   int iVar1;
   undefined4 uVar2;
   undefined4 uVar3;
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar4;
   
   root = GetDMScriptRoot();
-  pTVar4 = ValidateGameObjectHandle(root,gohnd);
+  pTVar4 = ValidateGameObjectHandle((undefined *)root,gohnd);
   if (pTVar4 != (TGameObject *)0x0) {
     iVar1 = *(int *)&pTVar4->field_0xa4;
     uVar2 = *(undefined4 *)(iVar1 + 0xc4);
@@ -266,13 +266,13 @@ GameObjectSwitchToFBAnimationCyclesByHandle
           (int gohandle,char *name,bool randomcycles,bool randomframe)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar1;
   undefined4 uVar2;
   undefined4 uVar3;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateGameObjectHandle(root,gohandle);
+  pTVar1 = ValidateGameObjectHandle((undefined *)root,gohandle);
   if (pTVar1 != (TGameObject *)0x0) {
     if (randomcycles) {
       uVar3 = 2;
@@ -302,11 +302,11 @@ GameObjectSwitchToFBAnimationCyclesByHandle
 void __stdcall GameObjectSwitchToFBAnimationCyclesDefaultByHandle(int gohandle,char *name)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar1;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateGameObjectHandle(root,gohandle);
+  pTVar1 = ValidateGameObjectHandle((undefined *)root,gohandle);
   FUN_0086f770(*(undefined4 *)&pTVar1->field_0xd4,name,0,0);
   return;
 }
@@ -327,11 +327,11 @@ GameObjectSwitchToFrameAnimationBlendByHandle
   int iVar1;
   undefined4 uVar2;
   undefined4 uVar3;
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar4;
   
   root = GetDMScriptRoot();
-  pTVar4 = ValidateGameObjectHandle(root,gohnd);
+  pTVar4 = ValidateGameObjectHandle((undefined *)root,gohnd);
   if (pTVar4 != (TGameObject *)0x0) {
     iVar1 = *(int *)&pTVar4->field_0xa4;
     uVar2 = *(undefined4 *)(iVar1 + 0xc4);
@@ -360,11 +360,11 @@ GameObjectSwitchToFrameAnimationByHandle
           (int gohandle,char *frameanimationname,bool randomoffsetframeanimation)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar1;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateGameObjectHandle(root,gohandle);
+  pTVar1 = ValidateGameObjectHandle((undefined *)root,gohandle);
   if (pTVar1 != (TGameObject *)0x0) {
     FUN_0086fc3c(*(undefined4 *)&pTVar1->field_0xd4,frameanimationname,randomoffsetframeanimation,1)
     ;
@@ -374,7 +374,7 @@ GameObjectSwitchToFrameAnimationByHandle
 
 
 // --- GameObjectSwitchToStateByHandle  @00648134  body=82  c=0/5 ---
-//   callees: FUN_00405498, FUN_007ca2fc, GetDMScriptRoot, ValidateGameObjectHandle, _System_LStrClr
+//   callees: FUN_007ca2fc, GetDMScriptRoot, ValidateGameObjectHandle, _System_IntfCopy, _System_LStrClr
 
 
 /* DWS-native: procedure GameObjectSwitchToStateByHandle(gohandle: Integer; const statename: String)
@@ -383,7 +383,7 @@ GameObjectSwitchToFrameAnimationByHandle
 void __stdcall GameObjectSwitchToStateByHandle(int gohandle,char *statename)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_18;
@@ -397,8 +397,8 @@ void __stdcall GameObjectSwitchToStateByHandle(int gohandle,char *statename)
   uStack_18 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_18;
   root = GetDMScriptRoot();
-  pTVar1 = ValidateGameObjectHandle(root,gohandle);
-  FUN_00405498(&local_8,statename);
+  pTVar1 = ValidateGameObjectHandle((undefined *)root,gohandle);
+  _System_IntfCopy(&local_8,statename);
   if (pTVar1 != (TGameObject *)0x0) {
     FUN_007ca2fc(pTVar1,local_8);
   }
@@ -427,7 +427,7 @@ GameObjectSwitchToTreeAnimationCyclesBlendByHandle
   int iVar1;
   undefined4 uVar2;
   undefined4 uVar3;
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar4;
   undefined4 uVar5;
   undefined3 uVar6;
@@ -436,7 +436,7 @@ GameObjectSwitchToTreeAnimationCyclesBlendByHandle
   undefined1 local_5;
   
   root = GetDMScriptRoot();
-  pTVar4 = ValidateGameObjectHandle(root,gohnd);
+  pTVar4 = ValidateGameObjectHandle((undefined *)root,gohnd);
   if (pTVar4 != (TGameObject *)0x0) {
     if (randomcycles) {
       uVar7 = 2;
@@ -494,11 +494,11 @@ GameObjectSwitchToTreeAnimationCyclesBlendDefaultByHandle
   int iVar1;
   undefined4 uVar2;
   undefined4 uVar3;
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar4;
   
   root = GetDMScriptRoot();
-  pTVar4 = ValidateGameObjectHandle(root,gohnd);
+  pTVar4 = ValidateGameObjectHandle((undefined *)root,gohnd);
   if (pTVar4 != (TGameObject *)0x0) {
     iVar1 = *(int *)&pTVar4->field_0xa4;
     uVar2 = *(undefined4 *)(iVar1 + 0xc4);
@@ -528,7 +528,7 @@ GameObjectSwitchToTreeAnimationCyclesByHandle
           bool randomfbframe)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar1;
   undefined3 uVar3;
   undefined4 uVar2;
@@ -537,7 +537,7 @@ GameObjectSwitchToTreeAnimationCyclesByHandle
   undefined1 local_5;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateGameObjectHandle(root,gohandle);
+  pTVar1 = ValidateGameObjectHandle((undefined *)root,gohandle);
   if (pTVar1 != (TGameObject *)0x0) {
     if (randomcycles) {
       uVar5 = 2;
@@ -581,11 +581,11 @@ GameObjectSwitchToTreeAnimationCyclesByHandle
 void __stdcall GameObjectSwitchToTreeAnimationCyclesDefaultByHandle(int gohandle,char *name)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar1;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateGameObjectHandle(root,gohandle);
+  pTVar1 = ValidateGameObjectHandle((undefined *)root,gohandle);
   if (pTVar1 != (TGameObject *)0x0) {
     FUN_0086f894(*(undefined4 *)&pTVar1->field_0xd4,name,0,0,0,0);
   }

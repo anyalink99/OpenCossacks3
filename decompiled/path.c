@@ -29,11 +29,11 @@
 int __stdcall PathDataThreadCount(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = _PathThread_GetCount(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4));
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = _PathThread_GetCount(*(undefined4 *)(pDVar1->submanager->path_pool_holder + 4));
   return iVar2;
 }
 
@@ -47,10 +47,10 @@ int __stdcall PathDataThreadCount(void)
 void __stdcall PathDataThreadDeltaPriority(int val)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_007d75c8(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4),val);
+  pDVar1 = GetDMScriptRoot();
+  FUN_007d75c8(*(undefined4 *)(pDVar1->submanager->path_pool_holder + 4),val);
   return;
 }
 
@@ -64,10 +64,10 @@ void __stdcall PathDataThreadDeltaPriority(int val)
 void __stdcall PathDataThreadDynamicPriority(bool val)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_007d75d4(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4),val);
+  pDVar1 = GetDMScriptRoot();
+  FUN_007d75d4(*(undefined4 *)(pDVar1->submanager->path_pool_holder + 4),val);
   return;
 }
 
@@ -81,10 +81,10 @@ void __stdcall PathDataThreadDynamicPriority(bool val)
 void __stdcall PathDataThreadMaxPriority(int val)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_007d75f8(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4),val);
+  pDVar1 = GetDMScriptRoot();
+  FUN_007d75f8(*(undefined4 *)(pDVar1->submanager->path_pool_holder + 4),val);
   return;
 }
 
@@ -98,10 +98,10 @@ void __stdcall PathDataThreadMaxPriority(int val)
 void __stdcall PathDataThreadMinPriority(int val)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_007d75ec(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4),val);
+  pDVar1 = GetDMScriptRoot();
+  FUN_007d75ec(*(undefined4 *)(pDVar1->submanager->path_pool_holder + 4),val);
   return;
 }
 
@@ -115,10 +115,10 @@ void __stdcall PathDataThreadMinPriority(int val)
 void __stdcall PathDataThreadResume(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  _PathThread_Resume(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4));
+  pDVar1 = GetDMScriptRoot();
+  _PathThread_Resume(*(undefined4 *)(pDVar1->submanager->path_pool_holder + 4));
   return;
 }
 
@@ -132,10 +132,10 @@ void __stdcall PathDataThreadResume(void)
 void __stdcall PathDataThreadSafeClean(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  _PathThread_Clean(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4));
+  pDVar1 = GetDMScriptRoot();
+  _PathThread_Clean(*(undefined4 *)(pDVar1->submanager->path_pool_holder + 4));
   return;
 }
 
@@ -149,10 +149,10 @@ void __stdcall PathDataThreadSafeClean(void)
 void __stdcall PathDataThreadSleepLength(int val)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_007d7604(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4),val);
+  pDVar1 = GetDMScriptRoot();
+  FUN_007d7604(*(undefined4 *)(pDVar1->submanager->path_pool_holder + 4),val);
   return;
 }
 
@@ -166,10 +166,10 @@ void __stdcall PathDataThreadSleepLength(int val)
 void __stdcall PathDataThreadSleepStep(int val)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_007d7610(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4),val);
+  pDVar1 = GetDMScriptRoot();
+  FUN_007d7610(*(undefined4 *)(pDVar1->submanager->path_pool_holder + 4),val);
   return;
 }
 
@@ -183,10 +183,10 @@ void __stdcall PathDataThreadSleepStep(int val)
 void __stdcall PathDataThreadStaticPriority(int val)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_007d75e0(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4),val);
+  pDVar1 = GetDMScriptRoot();
+  FUN_007d75e0(*(undefined4 *)(pDVar1->submanager->path_pool_holder + 4),val);
   return;
 }
 
@@ -200,10 +200,10 @@ void __stdcall PathDataThreadStaticPriority(int val)
 void __stdcall PathDataThreadSuspend(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  _PathThread_Suspend(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4));
+  pDVar1 = GetDMScriptRoot();
+  _PathThread_Suspend(*(undefined4 *)(pDVar1->submanager->path_pool_holder + 4));
   return;
 }
 
@@ -218,10 +218,10 @@ bool __stdcall PathDataThreadSuspended(void)
 
 {
   undefined1 uVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   
-  puVar2 = GetDMScriptRoot();
-  uVar1 = _PathThread_IsSuspended(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4));
+  pDVar2 = GetDMScriptRoot();
+  uVar1 = _PathThread_IsSuspended(*(undefined4 *)(pDVar2->submanager->path_pool_holder + 4));
   return (bool)uVar1;
 }
 
@@ -235,10 +235,10 @@ bool __stdcall PathDataThreadSuspended(void)
 void __stdcall PathDataThreadTerminate(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  _PathThread_Terminate(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4));
+  pDVar1 = GetDMScriptRoot();
+  _PathThread_Terminate(*(undefined4 *)(pDVar1->submanager->path_pool_holder + 4));
   return;
 }
 

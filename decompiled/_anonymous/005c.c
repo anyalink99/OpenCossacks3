@@ -65,7 +65,7 @@
 // =============================================================== //
 
 // --- FUN_005c01fc  @005c01fc  body=52  c=1/2 ---
-//   callees: FUN_004056c0, _System_LStrAsg
+//   callees: _System_LStrAsg, _System_LStrLen
 //   callers: FUN_005cf824
 
 
@@ -74,7 +74,7 @@ void FUN_005c01fc(int param_1,char **param_2)
 {
   int iVar1;
   
-  iVar1 = FUN_004056c0(*(undefined4 *)(param_1 + 0x198));
+  iVar1 = _System_LStrLen(*(undefined4 *)(param_1 + 0x198));
   if (0 < iVar1) {
     _System_LStrAsg(param_2,*(char **)(param_1 + 0x198));
     return;
@@ -87,7 +87,7 @@ void FUN_005c01fc(int param_1,char **param_2)
 
 
 // --- FUN_005c09d8  @005c09d8  body=52  c=1/2 ---
-//   callees: FUN_004056c0, _System_LStrAsg
+//   callees: _System_LStrAsg, _System_LStrLen
 //   callers: FUN_005cf89c
 
 
@@ -96,7 +96,7 @@ void FUN_005c09d8(int param_1,char **param_2)
 {
   int iVar1;
   
-  iVar1 = FUN_004056c0(*(undefined4 *)(param_1 + 0x19c));
+  iVar1 = _System_LStrLen(*(undefined4 *)(param_1 + 0x19c));
   if (0 < iVar1) {
     _System_LStrAsg(param_2,*(char **)(param_1 + 0x19c));
     return;
@@ -109,7 +109,7 @@ void FUN_005c09d8(int param_1,char **param_2)
 
 
 // --- FUN_005c0dfc  @005c0dfc  body=52  c=1/2 ---
-//   callees: FUN_004056c0, _System_LStrAsg
+//   callees: _System_LStrAsg, _System_LStrLen
 //   callers: FUN_005cf914
 
 
@@ -118,7 +118,7 @@ void FUN_005c0dfc(int param_1,char **param_2)
 {
   int iVar1;
   
-  iVar1 = FUN_004056c0(*(undefined4 *)(param_1 + 0x1a0));
+  iVar1 = _System_LStrLen(*(undefined4 *)(param_1 + 0x1a0));
   if (0 < iVar1) {
     _System_LStrAsg(param_2,*(char **)(param_1 + 0x1a0));
     return;
@@ -131,7 +131,7 @@ void FUN_005c0dfc(int param_1,char **param_2)
 
 
 // --- FUN_005c1630  @005c1630  body=52  c=1/2 ---
-//   callees: FUN_004056c0, _System_LStrAsg
+//   callees: _System_LStrAsg, _System_LStrLen
 //   callers: FUN_005cf98c
 
 
@@ -140,7 +140,7 @@ void FUN_005c1630(int param_1,char **param_2)
 {
   int iVar1;
   
-  iVar1 = FUN_004056c0(*(undefined4 *)(param_1 + 0x1a4));
+  iVar1 = _System_LStrLen(*(undefined4 *)(param_1 + 0x1a4));
   if (0 < iVar1) {
     _System_LStrAsg(param_2,*(char **)(param_1 + 0x1a4));
     return;
@@ -153,7 +153,7 @@ void FUN_005c1630(int param_1,char **param_2)
 
 
 // --- FUN_005c1bbc  @005c1bbc  body=52  c=1/2 ---
-//   callees: FUN_004056c0, _System_LStrAsg
+//   callees: _System_LStrAsg, _System_LStrLen
 //   callers: FUN_005cfa04
 
 
@@ -162,7 +162,7 @@ void FUN_005c1bbc(int param_1,char **param_2)
 {
   int iVar1;
   
-  iVar1 = FUN_004056c0(*(undefined4 *)(param_1 + 0x1a8));
+  iVar1 = _System_LStrLen(*(undefined4 *)(param_1 + 0x1a8));
   if (0 < iVar1) {
     _System_LStrAsg(param_2,*(char **)(param_1 + 0x1a8));
     return;
@@ -173,7 +173,7 @@ void FUN_005c1bbc(int param_1,char **param_2)
 
 
 // --- FUN_005c255c  @005c255c  body=52  c=1/2 ---
-//   callees: FUN_004056c0, _System_LStrAsg
+//   callees: _System_LStrAsg, _System_LStrLen
 //   callers: FUN_005cfa7c
 
 
@@ -182,7 +182,7 @@ void FUN_005c255c(int param_1,char **param_2)
 {
   int iVar1;
   
-  iVar1 = FUN_004056c0(*(undefined4 *)(param_1 + 0x1ac));
+  iVar1 = _System_LStrLen(*(undefined4 *)(param_1 + 0x1ac));
   if (0 < iVar1) {
     _System_LStrAsg(param_2,*(char **)(param_1 + 0x1ac));
     return;
@@ -193,7 +193,7 @@ void FUN_005c255c(int param_1,char **param_2)
 
 
 // --- FUN_005c30b8  @005c30b8  body=52  c=1/2 ---
-//   callees: FUN_004056c0, _System_LStrAsg
+//   callees: _System_LStrAsg, _System_LStrLen
 //   callers: FUN_005cfaf4
 
 
@@ -202,7 +202,7 @@ void FUN_005c30b8(int param_1,char **param_2)
 {
   int iVar1;
   
-  iVar1 = FUN_004056c0(*(undefined4 *)(param_1 + 0x1b0));
+  iVar1 = _System_LStrLen(*(undefined4 *)(param_1 + 0x1b0));
   if (0 < iVar1) {
     _System_LStrAsg(param_2,*(char **)(param_1 + 0x1b0));
     return;
@@ -213,7 +213,7 @@ void FUN_005c30b8(int param_1,char **param_2)
 
 
 // --- FUN_005c4028  @005c4028  body=52  c=1/2 ---
-//   callees: FUN_004056c0, _System_LStrAsg
+//   callees: _System_LStrAsg, _System_LStrLen
 //   callers: FUN_005cfb6c
 
 
@@ -222,7 +222,7 @@ void FUN_005c4028(int param_1,char **param_2)
 {
   int iVar1;
   
-  iVar1 = FUN_004056c0(*(undefined4 *)(param_1 + 0x1b4));
+  iVar1 = _System_LStrLen(*(undefined4 *)(param_1 + 0x1b4));
   if (0 < iVar1) {
     _System_LStrAsg(param_2,*(char **)(param_1 + 0x1b4));
     return;
@@ -233,7 +233,7 @@ void FUN_005c4028(int param_1,char **param_2)
 
 
 // --- FUN_005c4cf0  @005c4cf0  body=52  c=1/2 ---
-//   callees: FUN_004056c0, _System_LStrAsg
+//   callees: _System_LStrAsg, _System_LStrLen
 //   callers: FUN_005cfbe4
 
 
@@ -242,7 +242,7 @@ void FUN_005c4cf0(int param_1,char **param_2)
 {
   int iVar1;
   
-  iVar1 = FUN_004056c0(*(undefined4 *)(param_1 + 0x1b8));
+  iVar1 = _System_LStrLen(*(undefined4 *)(param_1 + 0x1b8));
   if (0 < iVar1) {
     _System_LStrAsg(param_2,*(char **)(param_1 + 0x1b8));
     return;
@@ -253,7 +253,7 @@ void FUN_005c4cf0(int param_1,char **param_2)
 
 
 // --- FUN_005c5dcc  @005c5dcc  body=52  c=1/2 ---
-//   callees: FUN_004056c0, _System_LStrAsg
+//   callees: _System_LStrAsg, _System_LStrLen
 //   callers: FUN_005cfc5c
 
 
@@ -262,7 +262,7 @@ void FUN_005c5dcc(int param_1,char **param_2)
 {
   int iVar1;
   
-  iVar1 = FUN_004056c0(*(undefined4 *)(param_1 + 0x1bc));
+  iVar1 = _System_LStrLen(*(undefined4 *)(param_1 + 0x1bc));
   if (0 < iVar1) {
     _System_LStrAsg(param_2,*(char **)(param_1 + 0x1bc));
     return;
@@ -273,7 +273,7 @@ void FUN_005c5dcc(int param_1,char **param_2)
 
 
 // --- FUN_005c6a70  @005c6a70  body=52  c=1/2 ---
-//   callees: FUN_004056c0, _System_LStrAsg
+//   callees: _System_LStrAsg, _System_LStrLen
 //   callers: FUN_005cfcd4
 
 
@@ -282,7 +282,7 @@ void FUN_005c6a70(int param_1,char **param_2)
 {
   int iVar1;
   
-  iVar1 = FUN_004056c0(*(undefined4 *)(param_1 + 0x1c0));
+  iVar1 = _System_LStrLen(*(undefined4 *)(param_1 + 0x1c0));
   if (0 < iVar1) {
     _System_LStrAsg(param_2,*(char **)(param_1 + 0x1c0));
     return;
@@ -293,7 +293,7 @@ void FUN_005c6a70(int param_1,char **param_2)
 
 
 // --- FUN_005c7b28  @005c7b28  body=52  c=1/2 ---
-//   callees: FUN_004056c0, _System_LStrAsg
+//   callees: _System_LStrAsg, _System_LStrLen
 //   callers: FUN_005cfd50
 
 
@@ -302,7 +302,7 @@ void FUN_005c7b28(int param_1,char **param_2)
 {
   int iVar1;
   
-  iVar1 = FUN_004056c0(*(undefined4 *)(param_1 + 0x1c4));
+  iVar1 = _System_LStrLen(*(undefined4 *)(param_1 + 0x1c4));
   if (0 < iVar1) {
     _System_LStrAsg(param_2,*(char **)(param_1 + 0x1c4));
     return;
@@ -313,7 +313,7 @@ void FUN_005c7b28(int param_1,char **param_2)
 
 
 // --- FUN_005c8938  @005c8938  body=52  c=1/2 ---
-//   callees: FUN_004056c0, _System_LStrAsg
+//   callees: _System_LStrAsg, _System_LStrLen
 //   callers: FUN_005cfdcc
 
 
@@ -322,7 +322,7 @@ void FUN_005c8938(int param_1,char **param_2)
 {
   int iVar1;
   
-  iVar1 = FUN_004056c0(*(undefined4 *)(param_1 + 0x1c8));
+  iVar1 = _System_LStrLen(*(undefined4 *)(param_1 + 0x1c8));
   if (0 < iVar1) {
     _System_LStrAsg(param_2,*(char **)(param_1 + 0x1c8));
     return;
@@ -333,7 +333,7 @@ void FUN_005c8938(int param_1,char **param_2)
 
 
 // --- FUN_005c9b5c  @005c9b5c  body=52  c=1/2 ---
-//   callees: FUN_004056c0, _System_LStrAsg
+//   callees: _System_LStrAsg, _System_LStrLen
 //   callers: FUN_005cfe48
 
 
@@ -342,7 +342,7 @@ void FUN_005c9b5c(int param_1,char **param_2)
 {
   int iVar1;
   
-  iVar1 = FUN_004056c0(*(undefined4 *)(param_1 + 0x1cc));
+  iVar1 = _System_LStrLen(*(undefined4 *)(param_1 + 0x1cc));
   if (0 < iVar1) {
     _System_LStrAsg(param_2,*(char **)(param_1 + 0x1cc));
     return;
@@ -353,7 +353,7 @@ void FUN_005c9b5c(int param_1,char **param_2)
 
 
 // --- FUN_005caf24  @005caf24  body=52  c=1/2 ---
-//   callees: FUN_004056c0, _System_LStrAsg
+//   callees: _System_LStrAsg, _System_LStrLen
 //   callers: FUN_005cfec4
 
 
@@ -362,7 +362,7 @@ void FUN_005caf24(int param_1,char **param_2)
 {
   int iVar1;
   
-  iVar1 = FUN_004056c0(*(undefined4 *)(param_1 + 0x1d0));
+  iVar1 = _System_LStrLen(*(undefined4 *)(param_1 + 0x1d0));
   if (0 < iVar1) {
     _System_LStrAsg(param_2,*(char **)(param_1 + 0x1d0));
     return;
@@ -373,7 +373,7 @@ void FUN_005caf24(int param_1,char **param_2)
 
 
 // --- FUN_005cc700  @005cc700  body=52  c=1/2 ---
-//   callees: FUN_004056c0, _System_LStrAsg
+//   callees: _System_LStrAsg, _System_LStrLen
 //   callers: FUN_005cff40
 
 
@@ -382,7 +382,7 @@ void FUN_005cc700(int param_1,char **param_2)
 {
   int iVar1;
   
-  iVar1 = FUN_004056c0(*(undefined4 *)(param_1 + 0x1d4));
+  iVar1 = _System_LStrLen(*(undefined4 *)(param_1 + 0x1d4));
   if (0 < iVar1) {
     _System_LStrAsg(param_2,*(char **)(param_1 + 0x1d4));
     return;
@@ -393,7 +393,7 @@ void FUN_005cc700(int param_1,char **param_2)
 
 
 // --- FUN_005cdc34  @005cdc34  body=52  c=1/2 ---
-//   callees: FUN_004056c0, _System_LStrAsg
+//   callees: _System_LStrAsg, _System_LStrLen
 //   callers: FUN_005cffbc
 
 
@@ -402,7 +402,7 @@ void FUN_005cdc34(int param_1,char **param_2)
 {
   int iVar1;
   
-  iVar1 = FUN_004056c0(*(undefined4 *)(param_1 + 0x1d8));
+  iVar1 = _System_LStrLen(*(undefined4 *)(param_1 + 0x1d8));
   if (0 < iVar1) {
     _System_LStrAsg(param_2,*(char **)(param_1 + 0x1d8));
     return;
@@ -413,7 +413,7 @@ void FUN_005cdc34(int param_1,char **param_2)
 
 
 // --- FUN_005cf578  @005cf578  body=259  c=20/8 ---
-//   callees: FUN_00405498, FUN_004b03b8, FUN_004c05e0, FUN_004c0c9c, FUN_004c0eb4, FUN_004c0ee8, FUN_00848410, _System_LStrArrayClr
+//   callees: FUN_004b03b8, FUN_004c05e0, FUN_004c0c9c, FUN_004c0eb4, FUN_004c0ee8, FUN_00848410, _System_IntfCopy, _System_LStrArrayClr
 //   callers: FUN_005cf6bc, FUN_005cf734, FUN_005cf7ac, FUN_005cf824, FUN_005cf89c, FUN_005cf914, FUN_005cf98c, FUN_005cfa04, ... +12 more
 
 
@@ -448,9 +448,9 @@ void FUN_005cf578(undefined4 param_1,int *param_2,undefined4 param_3,undefined4 
     iVar3 = FUN_004c05e0(&PTR_LAB_004bf700,1,1);
     *local_8 = iVar3;
     puStack_2c = (undefined1 *)0x5cf5c0;
-    FUN_00405498(&local_c,param_3);
+    _System_IntfCopy(&local_c,param_3);
     puStack_2c = (undefined1 *)0x5cf5cb;
-    FUN_00405498(&local_10,param_4);
+    _System_IntfCopy(&local_10,param_4);
     puStack_2c = (undefined1 *)0x5cf5d3;
     FUN_00848410(&local_c);
     puStack_2c = (undefined1 *)0x5cf5db;

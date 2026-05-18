@@ -33,14 +33,15 @@
 void __stdcall GUISetCurrentGroupDataViewerSelectionByPlayerHandle(int aplhandle)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   TPlayer *pTVar2;
+  undefined *puVar3;
   
-  puVar1 = GetDMScriptRoot();
-  pTVar2 = ValidatePlayerHandle(puVar1,aplhandle);
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-  FUN_005d84b4(*(undefined4 *)(puVar1 + 0xe8),pTVar2);
+  pDVar1 = GetDMScriptRoot();
+  pTVar2 = ValidatePlayerHandle((undefined *)pDVar1,aplhandle);
+  pDVar1 = GetDMScriptRoot();
+  puVar3 = GetUIRootManager((undefined *)pDVar1->submanager);
+  FUN_005d84b4(*(undefined4 *)(puVar3 + 0xe8),pTVar2);
   return;
 }
 
@@ -60,7 +61,7 @@ void __stdcall GUISetCursorPos(int screenx,int screeny)
 
 
 // --- GUISetDataViewerZoneColor  @0067b9d8  body=117  c=0/4 ---
-//   callees: FUN_004a21e8, FUN_005d9008, GetDMScriptRoot, GetUIRootManager
+//   callees: FUN_005d9008, GetDMScriptRoot, GetUIRootManager, _Vector_Init4Reversed
 
 
 /* WARNING: Type propagation algorithm not settling */
@@ -73,46 +74,47 @@ GUISetDataViewerZoneColor
           float coutb,float couta)
 
 {
-  undefined *puVar1;
-  int iVar2;
-  undefined4 *puVar3;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
+  int iVar3;
   undefined4 *puVar4;
-  byte bVar5;
+  undefined4 *puVar5;
+  byte bVar6;
   undefined4 auStack_17f0 [1524];
   undefined4 local_14;
   
-  bVar5 = 0;
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-  iVar2 = FUN_005d9008(*(undefined4 *)(*(int *)(puVar1 + 0xe8) + 0xb8),cindex);
-  if (iVar2 != 0) {
-    FUN_004a21e8(&stack0xffffffec);
-    puVar3 = (undefined4 *)(iVar2 + 0x14 + (uint)bVar5 * -8);
-    *(undefined4 *)(iVar2 + 0x10) = local_14;
-    puVar4 = puVar3 + (uint)bVar5 * -2 + 1;
-    *puVar3 = *(undefined4 *)((int)&stack0xfffffff0 + (uint)bVar5 * 0xfffffffe * 4);
-    *puVar4 = *(undefined4 *)(&stack0xfffffff4 + (uint)bVar5 * -8 + (uint)bVar5 * -8);
-    puVar4[(uint)bVar5 * -2 + 1] =
+  bVar6 = 0;
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+  iVar3 = FUN_005d9008(*(undefined4 *)(*(int *)(puVar2 + 0xe8) + 0xb8),cindex);
+  if (iVar3 != 0) {
+    _Vector_Init4Reversed(&stack0xffffffec);
+    puVar4 = (undefined4 *)(iVar3 + 0x14 + (uint)bVar6 * -8);
+    *(undefined4 *)(iVar3 + 0x10) = local_14;
+    puVar5 = puVar4 + (uint)bVar6 * -2 + 1;
+    *puVar4 = *(undefined4 *)((int)&stack0xfffffff0 + (uint)bVar6 * 0xfffffffe * 4);
+    *puVar5 = *(undefined4 *)(&stack0xfffffff4 + (uint)bVar6 * -8 + (uint)bVar6 * -8);
+    puVar5[(uint)bVar6 * -2 + 1] =
          *(undefined4 *)
-          ((int)(&stack0xfffffff4 + (uint)bVar5 * -8 + (uint)bVar5 * -8) +
-          ((uint)bVar5 * -2 + 1) * 4);
-    FUN_004a21e8(&stack0xffffffec);
-    puVar3 = (undefined4 *)(iVar2 + 0x24 + (uint)bVar5 * -8);
-    *(undefined4 *)(iVar2 + 0x20) = local_14;
-    puVar4 = puVar3 + (uint)bVar5 * -2 + 1;
-    *puVar3 = *(undefined4 *)((int)&stack0xfffffff0 + (uint)bVar5 * 0xfffffffe * 4);
-    *puVar4 = *(undefined4 *)(&stack0xfffffff4 + (uint)bVar5 * -8 + (uint)bVar5 * -8);
-    puVar4[(uint)bVar5 * -2 + 1] =
+          ((int)(&stack0xfffffff4 + (uint)bVar6 * -8 + (uint)bVar6 * -8) +
+          ((uint)bVar6 * -2 + 1) * 4);
+    _Vector_Init4Reversed(&stack0xffffffec);
+    puVar4 = (undefined4 *)(iVar3 + 0x24 + (uint)bVar6 * -8);
+    *(undefined4 *)(iVar3 + 0x20) = local_14;
+    puVar5 = puVar4 + (uint)bVar6 * -2 + 1;
+    *puVar4 = *(undefined4 *)((int)&stack0xfffffff0 + (uint)bVar6 * 0xfffffffe * 4);
+    *puVar5 = *(undefined4 *)(&stack0xfffffff4 + (uint)bVar6 * -8 + (uint)bVar6 * -8);
+    puVar5[(uint)bVar6 * -2 + 1] =
          *(undefined4 *)
-          ((int)(&stack0xfffffff4 + (uint)bVar5 * -8 + (uint)bVar5 * -8) +
-          ((uint)bVar5 * -2 + 1) * 4);
+          ((int)(&stack0xfffffff4 + (uint)bVar6 * -8 + (uint)bVar6 * -8) +
+          ((uint)bVar6 * -2 + 1) * 4);
   }
   return;
 }
 
 
 // --- GUISetDataViewerZoneColorExt  @0067bacc  body=123  c=0/4 ---
-//   callees: FUN_004a21e8, FUN_005d9008, GetDMScriptRoot, GetUIRootManager
+//   callees: FUN_005d9008, GetDMScriptRoot, GetUIRootManager, _Vector_Init4Reversed
 
 
 /* WARNING: Type propagation algorithm not settling */
@@ -125,40 +127,41 @@ GUISetDataViewerZoneColorExt
           float coutg,float coutb,float couta)
 
 {
-  undefined *puVar1;
-  int iVar2;
-  undefined4 *puVar3;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
+  int iVar3;
   undefined4 *puVar4;
-  byte bVar5;
+  undefined4 *puVar5;
+  byte bVar6;
   undefined4 auStack_17f0 [1524];
   undefined4 local_14;
   
-  bVar5 = 0;
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-  iVar2 = FUN_005d9008(*(undefined4 *)(*(int *)(puVar1 + 0xe8) + 0xb8),cindex);
-  if (iVar2 != 0) {
-    *(float *)(iVar2 + 0x34) = csizescale;
-    FUN_004a21e8(&stack0xffffffec);
-    puVar3 = (undefined4 *)(iVar2 + 0x14 + (uint)bVar5 * -8);
-    *(undefined4 *)(iVar2 + 0x10) = local_14;
-    puVar4 = puVar3 + (uint)bVar5 * -2 + 1;
-    *puVar3 = *(undefined4 *)((int)&stack0xfffffff0 + (uint)bVar5 * 0xfffffffe * 4);
-    *puVar4 = *(undefined4 *)(&stack0xfffffff4 + (uint)bVar5 * -8 + (uint)bVar5 * -8);
-    puVar4[(uint)bVar5 * -2 + 1] =
+  bVar6 = 0;
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+  iVar3 = FUN_005d9008(*(undefined4 *)(*(int *)(puVar2 + 0xe8) + 0xb8),cindex);
+  if (iVar3 != 0) {
+    *(float *)(iVar3 + 0x34) = csizescale;
+    _Vector_Init4Reversed(&stack0xffffffec);
+    puVar4 = (undefined4 *)(iVar3 + 0x14 + (uint)bVar6 * -8);
+    *(undefined4 *)(iVar3 + 0x10) = local_14;
+    puVar5 = puVar4 + (uint)bVar6 * -2 + 1;
+    *puVar4 = *(undefined4 *)((int)&stack0xfffffff0 + (uint)bVar6 * 0xfffffffe * 4);
+    *puVar5 = *(undefined4 *)(&stack0xfffffff4 + (uint)bVar6 * -8 + (uint)bVar6 * -8);
+    puVar5[(uint)bVar6 * -2 + 1] =
          *(undefined4 *)
-          ((int)(&stack0xfffffff4 + (uint)bVar5 * -8 + (uint)bVar5 * -8) +
-          ((uint)bVar5 * -2 + 1) * 4);
-    FUN_004a21e8(&stack0xffffffec);
-    puVar3 = (undefined4 *)(iVar2 + 0x24 + (uint)bVar5 * -8);
-    *(undefined4 *)(iVar2 + 0x20) = local_14;
-    puVar4 = puVar3 + (uint)bVar5 * -2 + 1;
-    *puVar3 = *(undefined4 *)((int)&stack0xfffffff0 + (uint)bVar5 * 0xfffffffe * 4);
-    *puVar4 = *(undefined4 *)(&stack0xfffffff4 + (uint)bVar5 * -8 + (uint)bVar5 * -8);
-    puVar4[(uint)bVar5 * -2 + 1] =
+          ((int)(&stack0xfffffff4 + (uint)bVar6 * -8 + (uint)bVar6 * -8) +
+          ((uint)bVar6 * -2 + 1) * 4);
+    _Vector_Init4Reversed(&stack0xffffffec);
+    puVar4 = (undefined4 *)(iVar3 + 0x24 + (uint)bVar6 * -8);
+    *(undefined4 *)(iVar3 + 0x20) = local_14;
+    puVar5 = puVar4 + (uint)bVar6 * -2 + 1;
+    *puVar4 = *(undefined4 *)((int)&stack0xfffffff0 + (uint)bVar6 * 0xfffffffe * 4);
+    *puVar5 = *(undefined4 *)(&stack0xfffffff4 + (uint)bVar6 * -8 + (uint)bVar6 * -8);
+    puVar5[(uint)bVar6 * -2 + 1] =
          *(undefined4 *)
-          ((int)(&stack0xfffffff4 + (uint)bVar5 * -8 + (uint)bVar5 * -8) +
-          ((uint)bVar5 * -2 + 1) * 4);
+          ((int)(&stack0xfffffff4 + (uint)bVar6 * -8 + (uint)bVar6 * -8) +
+          ((uint)bVar6 * -2 + 1) * 4);
   }
   return;
 }
@@ -173,11 +176,12 @@ GUISetDataViewerZoneColorExt
 void __stdcall GUISetGroupDataViewerAutoDestroy(bool avalue)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-  *(bool *)(*(int *)(puVar1 + 0xe8) + 0xf4) = avalue;
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+  *(bool *)(*(int *)(puVar2 + 0xe8) + 0xf4) = avalue;
   return;
 }
 
@@ -191,11 +195,12 @@ void __stdcall GUISetGroupDataViewerAutoDestroy(bool avalue)
 void __stdcall GUISetGroupDataViewerBlinked(bool avalue)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-  *(bool *)(*(int *)(puVar1 + 0xe8) + 0xcc) = avalue;
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+  *(bool *)(*(int *)(puVar2 + 0xe8) + 0xcc) = avalue;
   return;
 }
 
@@ -209,11 +214,12 @@ void __stdcall GUISetGroupDataViewerBlinked(bool avalue)
 void __stdcall GUISetGroupDataViewerBlinkingCount(int avalue)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-  *(int *)(*(int *)(puVar1 + 0xe8) + 0xd0) = avalue;
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+  *(int *)(*(int *)(puVar2 + 0xe8) + 0xd0) = avalue;
   return;
 }
 
@@ -227,11 +233,12 @@ void __stdcall GUISetGroupDataViewerBlinkingCount(int avalue)
 void __stdcall GUISetGroupDataViewerBlinkingFreq(float avalue)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-  *(float *)(*(int *)(puVar1 + 0xe8) + 0xd4) = avalue;
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+  *(float *)(*(int *)(puVar2 + 0xe8) + 0xd4) = avalue;
   return;
 }
 
@@ -245,14 +252,15 @@ void __stdcall GUISetGroupDataViewerBlinkingFreq(float avalue)
 void __stdcall GUISetGroupDataViewerCurrentSelectionEnabled(bool avalue)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-  if (*(int *)(*(int *)(puVar1 + 0xe8) + 0xf8) != 0) {
-    puVar1 = GetDMScriptRoot();
-    puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-    *(bool *)(*(int *)(*(int *)(puVar1 + 0xe8) + 0xf8) + 0x10) = avalue;
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+  if (*(int *)(*(int *)(puVar2 + 0xe8) + 0xf8) != 0) {
+    pDVar1 = GetDMScriptRoot();
+    puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+    *(bool *)(*(int *)(*(int *)(puVar2 + 0xe8) + 0xf8) + 0x10) = avalue;
   }
   return;
 }
@@ -267,11 +275,12 @@ void __stdcall GUISetGroupDataViewerCurrentSelectionEnabled(bool avalue)
 void __stdcall GUISetGroupDataViewerFade(bool avalue)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-  *(bool *)(*(int *)(puVar1 + 0xe8) + 0xd8) = avalue;
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+  *(bool *)(*(int *)(puVar2 + 0xe8) + 0xd8) = avalue;
   return;
 }
 
@@ -285,11 +294,12 @@ void __stdcall GUISetGroupDataViewerFade(bool avalue)
 void __stdcall GUISetGroupDataViewerFadeCount(int avalue)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-  *(int *)(*(int *)(puVar1 + 0xe8) + 0xdc) = avalue;
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+  *(int *)(*(int *)(puVar2 + 0xe8) + 0xdc) = avalue;
   return;
 }
 
@@ -303,11 +313,12 @@ void __stdcall GUISetGroupDataViewerFadeCount(int avalue)
 void __stdcall GUISetGroupDataViewerFadeFreq(float avalue)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-  *(float *)(*(int *)(puVar1 + 0xe8) + 0xe0) = avalue;
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+  *(float *)(*(int *)(puVar2 + 0xe8) + 0xe0) = avalue;
   return;
 }
 
@@ -321,15 +332,16 @@ void __stdcall GUISetGroupDataViewerFadeFreq(float avalue)
 void __stdcall GUISetGroupDataViewerMatName(char *matname)
 
 {
-  undefined *puVar1;
-  undefined4 uVar2;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
+  undefined4 uVar3;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-  uVar2 = FUN_00870ae0(*(undefined4 *)(*(int *)(puVar1 + 0xe8) + 0xb0),matname);
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-  *(undefined4 *)(*(int *)(puVar1 + 0xe8) + 200) = uVar2;
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+  uVar3 = FUN_00870ae0(*(undefined4 *)(*(int *)(puVar2 + 0xe8) + 0xb0),matname);
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+  *(undefined4 *)(*(int *)(puVar2 + 0xe8) + 200) = uVar3;
   return;
 }
 
@@ -343,11 +355,12 @@ void __stdcall GUISetGroupDataViewerMatName(char *matname)
 void __stdcall GUISetGroupDataViewerMaxDistance(float avalue)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-  *(float *)(*(int *)(puVar1 + 0xe8) + 0xf0) = avalue;
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+  *(float *)(*(int *)(puVar2 + 0xe8) + 0xf0) = avalue;
   return;
 }
 
@@ -361,11 +374,12 @@ void __stdcall GUISetGroupDataViewerMaxDistance(float avalue)
 void __stdcall GUISetGroupDataViewerMidDistance(float avalue)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-  *(float *)(*(int *)(puVar1 + 0xe8) + 0xec) = avalue;
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+  *(float *)(*(int *)(puVar2 + 0xe8) + 0xec) = avalue;
   return;
 }
 
@@ -379,11 +393,12 @@ void __stdcall GUISetGroupDataViewerMidDistance(float avalue)
 void __stdcall GUISetGroupDataViewerMinDistance(float avalue)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-  *(float *)(*(int *)(puVar1 + 0xe8) + 0xe8) = avalue;
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+  *(float *)(*(int *)(puVar2 + 0xe8) + 0xe8) = avalue;
   return;
 }
 
@@ -397,11 +412,12 @@ void __stdcall GUISetGroupDataViewerMinDistance(float avalue)
 void __stdcall GUISetGroupDataViewerSize(float avalue)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-  *(float *)(*(int *)(puVar1 + 0xe8) + 0xe4) = avalue;
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+  *(float *)(*(int *)(puVar2 + 0xe8) + 0xe4) = avalue;
   return;
 }
 

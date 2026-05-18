@@ -31,18 +31,18 @@
 int __stdcall GameObjectRayCast(float x,float z)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   undefined *puVar2;
   undefined4 extraout_ECX;
   
-  puVar1 = GetDMScriptRoot();
-  (**(code **)(**(int **)(puVar1 + 0x5c) + 0x48))();
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetSoundManager(*(undefined **)(puVar1 + 0x4c));
-  puVar2 = GetDMScriptRoot();
-  FUN_008233f4(puVar1,*(undefined4 *)(puVar2 + 0x5c),extraout_ECX,z,x);
-  puVar1 = GetDMScriptRoot();
-  return *(int *)(*(int *)(puVar1 + 0x5c) + 0xc);
+  pDVar1 = GetDMScriptRoot();
+  (**(code **)(**(int **)&pDVar1->field_0x5c + 0x48))();
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetSoundManager((undefined *)pDVar1->submanager);
+  pDVar1 = GetDMScriptRoot();
+  FUN_008233f4(puVar2,*(undefined4 *)&pDVar1->field_0x5c,extraout_ECX,z,x);
+  pDVar1 = GetDMScriptRoot();
+  return *(int *)(*(int *)&pDVar1->field_0x5c + 0xc);
 }
 
 
@@ -55,18 +55,18 @@ int __stdcall GameObjectRayCast(float x,float z)
 int __stdcall GameObjectRayCastByRadius(float x,float y,float radius)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   undefined *puVar2;
   undefined4 extraout_ECX;
   
-  puVar1 = GetDMScriptRoot();
-  (**(code **)(**(int **)(puVar1 + 0x5c) + 0x48))();
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetSoundManager(*(undefined **)(puVar1 + 0x4c));
-  puVar2 = GetDMScriptRoot();
-  FUN_008231c0(puVar1,*(undefined4 *)(puVar2 + 0x5c),extraout_ECX,radius,y,x);
-  puVar1 = GetDMScriptRoot();
-  return *(int *)(*(int *)(puVar1 + 0x5c) + 0xc);
+  pDVar1 = GetDMScriptRoot();
+  (**(code **)(**(int **)&pDVar1->field_0x5c + 0x48))();
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetSoundManager((undefined *)pDVar1->submanager);
+  pDVar1 = GetDMScriptRoot();
+  FUN_008231c0(puVar2,*(undefined4 *)&pDVar1->field_0x5c,extraout_ECX,radius,y,x);
+  pDVar1 = GetDMScriptRoot();
+  return *(int *)(*(int *)&pDVar1->field_0x5c + 0xc);
 }
 
 
@@ -79,7 +79,7 @@ int __stdcall GameObjectRayCastByRadius(float x,float y,float radius)
 int __stdcall GameObjectRayCastMouseRay(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   undefined *puVar2;
   undefined1 *puVar3;
   undefined4 uStack_38;
@@ -89,30 +89,30 @@ int __stdcall GameObjectRayCastMouseRay(void)
   undefined1 auStack_1c [12];
   undefined1 auStack_10 [16];
   
-  puVar1 = GetDMScriptRoot();
-  (**(code **)(**(int **)(puVar1 + 0x5c) + 0x48))();
-  puVar1 = GetDMScriptRoot();
-  FUN_00717620(*(undefined4 *)(puVar1 + 0x4c),&uStack_38);
+  pDVar1 = GetDMScriptRoot();
+  (**(code **)(**(int **)&pDVar1->field_0x5c + 0x48))();
+  pDVar1 = GetDMScriptRoot();
+  FUN_00717620(pDVar1->submanager,&uStack_38);
   FUN_004a215c(&uStack_38,auStack_28);
   puVar3 = auStack_28;
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetCameraManager(*(undefined **)(puVar1 + 0x4c));
-  FUN_004ca428(puVar1,auStack_10);
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetCameraManager((undefined *)pDVar1->submanager);
+  FUN_004ca428(puVar2,auStack_10);
   FUN_004a215c(auStack_10,auStack_1c);
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetSoundManager(*(undefined **)(puVar1 + 0x4c));
-  puVar2 = GetDMScriptRoot();
-  FUN_0082176c(puVar1,*(undefined4 *)(puVar2 + 0x5c),auStack_1c,puVar3);
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetSoundManager((undefined *)pDVar1->submanager);
+  pDVar1 = GetDMScriptRoot();
+  FUN_0082176c(puVar2,*(undefined4 *)&pDVar1->field_0x5c,auStack_1c,puVar3);
   *(undefined4 *)PTR_DAT_008fc508 = uStack_38;
   *(undefined4 *)PTR_DAT_008fbe6c = uStack_34;
   *(undefined4 *)PTR_DAT_008fbf40 = uStack_30;
-  puVar1 = GetDMScriptRoot();
-  return *(int *)(*(int *)(puVar1 + 0x5c) + 0xc);
+  pDVar1 = GetDMScriptRoot();
+  return *(int *)(*(int *)&pDVar1->field_0x5c + 0xc);
 }
 
 
 // --- GetGameObjectRayCastAABBByHandle  @00652244  body=296  c=0/13 ---
-//   callees: FUN_004a2144, FUN_004c4f10, FUN_004c5390, FUN_004c5798, FUN_004ca134, FUN_005624f4, FUN_005658f4, FUN_0056a530, ... +5 more
+//   callees: FUN_004c4f10, FUN_004c5390, FUN_004c5798, FUN_004ca134, FUN_005624f4, FUN_005658f4, FUN_0056a530, FUN_007c772c, ... +5 more
 
 
 /* DWS-native: function GetGameObjectRayCastAABBByHandle(const gohnd: Integer; x1, y1, z1, x2, y2,
@@ -125,7 +125,7 @@ GetGameObjectRayCastAABBByHandle(int gohnd,float x1,float y1,float z1,float x2,f
   int iVar1;
   bool bVar2;
   undefined1 uVar3;
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar4;
   int iVar5;
   undefined4 uVar6;
@@ -140,14 +140,14 @@ GetGameObjectRayCastAABBByHandle(int gohnd,float x1,float y1,float z1,float x2,f
   undefined1 local_10 [12];
   
   root = GetDMScriptRoot();
-  pTVar4 = ValidateGameObjectHandle(root,gohnd);
+  pTVar4 = ValidateGameObjectHandle((undefined *)root,gohnd);
   if (pTVar4 == (TGameObject *)0x0) {
     return (bool)unaff_BL;
   }
   bVar2 = _System_IsClass(pTVar4->collision_data,&DAT_0081eca4);
   if (bVar2) {
-    FUN_004a2144(local_10);
-    FUN_004a2144(local_1c);
+    _Vector_Init3Reversed(local_10);
+    _Vector_Init3Reversed(local_1c);
     if (pTVar4->collision_data[0x31] == '\x01') {
       FUN_0081f95c(pTVar4->collision_data,local_b4);
     }
@@ -156,7 +156,7 @@ GetGameObjectRayCastAABBByHandle(int gohnd,float x1,float y1,float z1,float x2,f
       if ((*(char *)(*(int *)(iVar1 + 0xa0) + 0xec) == '\x02') ||
          ((*(char *)(*(int *)(iVar1 + 0xa0) + 0xec) == '\0' &&
           (iVar5 = FUN_0056a530(iVar1), iVar5 < 2)))) {
-        (**(code **)(*(int *)pTVar4 + 0x5c))(pTVar4,local_34);
+        (**(code **)&pTVar4->vtable->field_0x5c)(pTVar4,local_34);
       }
       else {
         puVar8 = local_28;
@@ -176,7 +176,7 @@ GetGameObjectRayCastAABBByHandle(int gohnd,float x1,float y1,float z1,float x2,f
 
 
 // --- GetGameObjectRayCastByIndex  @006aad74  body=48  c=0/2 ---
-//   callees: FUN_0089df30, GetDMScriptRoot
+//   callees: GetDMScriptRoot, _Collection_GetItem
 
 
 /* DWS-native: function GetGameObjectRayCastByIndex(index: Integer): Integer */
@@ -184,13 +184,13 @@ GetGameObjectRayCastAABBByHandle(int gohnd,float x1,float y1,float z1,float x2,f
 int __stdcall GetGameObjectRayCastByIndex(int index)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  if ((-1 < index) && (puVar1 = GetDMScriptRoot(), index < *(int *)(*(int *)(puVar1 + 0x5c) + 0xc)))
-  {
-    puVar1 = GetDMScriptRoot();
-    iVar2 = FUN_0089df30(*(undefined4 *)(puVar1 + 0x5c),index);
+  if ((-1 < index) &&
+     (pDVar1 = GetDMScriptRoot(), index < *(int *)(*(int *)&pDVar1->field_0x5c + 0xc))) {
+    pDVar1 = GetDMScriptRoot();
+    iVar2 = _Collection_GetItem(*(undefined4 *)&pDVar1->field_0x5c,index);
     return iVar2;
   }
   return 0;
@@ -206,15 +206,15 @@ int __stdcall GetGameObjectRayCastByIndex(int index)
 int __stdcall GetGameObjectRayCastCount(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  return *(int *)(*(int *)(puVar1 + 0x5c) + 0xc);
+  pDVar1 = GetDMScriptRoot();
+  return *(int *)(*(int *)&pDVar1->field_0x5c + 0xc);
 }
 
 
 // --- GetGameObjectRayCastCustAABBByHandle  @0065236c  body=175  c=0/7 ---
-//   callees: FUN_004a2144, FUN_004c4f10, FUN_004c5390, FUN_004c5798, FUN_004ca134, GetDMScriptRoot, ValidateGameObjectHandle
+//   callees: FUN_004c4f10, FUN_004c5390, FUN_004c5798, FUN_004ca134, GetDMScriptRoot, ValidateGameObjectHandle, _Vector_Init3Reversed
 
 
 /* DWS-native: function GetGameObjectRayCastCustAABBByHandle(const hnd: Integer; x1, y1, z1, x2, y2,
@@ -227,7 +227,7 @@ GetGameObjectRayCastCustAABBByHandle
 
 {
   undefined1 uVar1;
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar2;
   undefined1 local_f4 [64];
   undefined1 local_b4 [128];
@@ -241,13 +241,13 @@ GetGameObjectRayCastCustAABBByHandle
   float local_8;
   
   root = GetDMScriptRoot();
-  pTVar2 = ValidateGameObjectHandle(root,hnd);
+  pTVar2 = ValidateGameObjectHandle((undefined *)root,hnd);
   if (pTVar2 == (TGameObject *)0x0) {
     uVar1 = 0;
   }
   else {
-    FUN_004a2144(local_28);
-    FUN_004a2144(local_34);
+    _Vector_Init3Reversed(local_28);
+    _Vector_Init3Reversed(local_34);
     local_1c = minx;
     local_18 = miny;
     local_14 = minz;
@@ -274,11 +274,11 @@ bool __stdcall GetGameObjectRayCastIntersectEnabledByHandle(int gohnd)
 
 {
   undefined1 uVar1;
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar2;
   
   root = GetDMScriptRoot();
-  pTVar2 = ValidateGameObjectHandle(root,gohnd);
+  pTVar2 = ValidateGameObjectHandle((undefined *)root,gohnd);
   if (pTVar2 == (TGameObject *)0x0) {
     uVar1 = 0;
   }
@@ -299,12 +299,12 @@ bool __stdcall GetGameObjectRayCastIntersectEnabledByHandle(int gohnd)
 bool __stdcall GetGameObjectRayCastNormalizeFrameChangedByHandle(int gohandle)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar1;
   bool bVar2;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateGameObjectHandle(root,gohandle);
+  pTVar1 = ValidateGameObjectHandle((undefined *)root,gohandle);
   if (pTVar1 == (TGameObject *)0x0) {
     bVar2 = false;
   }
@@ -325,13 +325,13 @@ char * __stdcall GetGameObjectRayCastNotifyStateByHandle(int gohnd)
 
 {
   char cVar1;
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar2;
   char *pcVar3;
   int in_stack_00000008;
   
   root = GetDMScriptRoot();
-  pTVar2 = ValidateGameObjectHandle(root,in_stack_00000008);
+  pTVar2 = ValidateGameObjectHandle((undefined *)root,in_stack_00000008);
   if ((pTVar2 != (TGameObject *)0x0) &&
      (cVar1 = FUN_00846754(pTVar2->sync_wrapper,*(undefined4 *)(pTVar2->sync_wrapper + 0x1c)),
      cVar1 != '\0')) {
@@ -353,11 +353,11 @@ bool __stdcall GetGameObjectRayCastUsingTLFByHandle(int gohnd)
 
 {
   char cVar1;
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar2;
   
   root = GetDMScriptRoot();
-  pTVar2 = ValidateGameObjectHandle(root,gohnd);
+  pTVar2 = ValidateGameObjectHandle((undefined *)root,gohnd);
   if ((pTVar2 != (TGameObject *)0x0) &&
      (cVar1 = FUN_00846754(pTVar2->sync_wrapper,*(undefined4 *)(pTVar2->sync_wrapper + 0x1c)),
      cVar1 != '\0')) {
@@ -378,11 +378,11 @@ void __stdcall SetGameObjectRayCastIntersectEnabledByHandle(int gohnd,bool val)
 
 {
   char cVar1;
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar2;
   
   root = GetDMScriptRoot();
-  pTVar2 = ValidateGameObjectHandle(root,gohnd);
+  pTVar2 = ValidateGameObjectHandle((undefined *)root,gohnd);
   if (pTVar2 != (TGameObject *)0x0) {
     cVar1 = FUN_00846754(pTVar2->sync_wrapper,*(undefined4 *)(pTVar2->sync_wrapper + 0x1c));
     if (cVar1 != '\0') {
@@ -403,11 +403,11 @@ void __stdcall SetGameObjectRayCastIntersectEnabledByHandle(int gohnd,bool val)
 void __stdcall SetGameObjectRayCastNormalizeFrameChangedByHandle(int gohandle,bool mode)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar1;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateGameObjectHandle(root,gohandle);
+  pTVar1 = ValidateGameObjectHandle((undefined *)root,gohandle);
   if (pTVar1 != (TGameObject *)0x0) {
     if (mode) {
       *(TGameObject **)&pTVar1->field_0x114 = pTVar1;
@@ -433,7 +433,7 @@ void __stdcall SetGameObjectRayCastNotifyStateByHandle(int gohnd,char *val)
 
 {
   char cVar1;
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar2;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_18;
@@ -447,7 +447,7 @@ void __stdcall SetGameObjectRayCastNotifyStateByHandle(int gohnd,char *val)
   *in_FS_OFFSET = &uStack_18;
   puStack_10 = &stack0xfffffffc;
   root = GetDMScriptRoot();
-  pTVar2 = ValidateGameObjectHandle(root,gohnd);
+  pTVar2 = ValidateGameObjectHandle((undefined *)root,gohnd);
   if (pTVar2 != (TGameObject *)0x0) {
     cVar1 = FUN_00846754(pTVar2->sync_wrapper,*(undefined4 *)(pTVar2->sync_wrapper + 0x1c));
     if (cVar1 != '\0') {
@@ -473,11 +473,11 @@ void __stdcall SetGameObjectRayCastUsingTLFByHandle(int gohnd,bool val)
 {
   int iVar1;
   char cVar2;
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar3;
   
   root = GetDMScriptRoot();
-  pTVar3 = ValidateGameObjectHandle(root,gohnd);
+  pTVar3 = ValidateGameObjectHandle((undefined *)root,gohnd);
   if (pTVar3 != (TGameObject *)0x0) {
     cVar2 = FUN_00846754(pTVar3->sync_wrapper,*(undefined4 *)(pTVar3->sync_wrapper + 0x1c));
     if (cVar2 != '\0') {

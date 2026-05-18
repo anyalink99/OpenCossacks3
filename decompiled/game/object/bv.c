@@ -25,12 +25,12 @@
 bool __stdcall GetGameObjectBVRayCastIntersectEnabledByHandle(int gohandle)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar1;
   undefined1 unaff_BL;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateGameObjectHandle(root,gohandle);
+  pTVar1 = ValidateGameObjectHandle((undefined *)root,gohandle);
   if (pTVar1 != (TGameObject *)0x0) {
     unaff_BL = FUN_007cd02c();
   }
@@ -48,11 +48,11 @@ bool __stdcall GetGameObjectBVTestEnabledByHandle(int gohandle)
 
 {
   undefined1 uVar1;
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar2;
   
   root = GetDMScriptRoot();
-  pTVar2 = ValidateGameObjectHandle(root,gohandle);
+  pTVar2 = ValidateGameObjectHandle((undefined *)root,gohandle);
   if (pTVar2 == (TGameObject *)0x0) {
     uVar1 = 0;
   }
@@ -72,12 +72,12 @@ bool __stdcall GetGameObjectBVTestEnabledByHandle(int gohandle)
 float __stdcall GetGameObjectBVTestShpereRadiusByHandle(int gohandle)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar1;
   float fVar2;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateGameObjectHandle(root,gohandle);
+  pTVar1 = ValidateGameObjectHandle((undefined *)root,gohandle);
   if (pTVar1 == (TGameObject *)0x0) {
     fVar2 = 0.0;
   }
@@ -98,11 +98,11 @@ bool __stdcall GetGameObjectBVUseTrackNodeByHandle(int gohandle)
 
 {
   char cVar1;
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar2;
   
   root = GetDMScriptRoot();
-  pTVar2 = ValidateGameObjectHandle(root,gohandle);
+  pTVar2 = ValidateGameObjectHandle((undefined *)root,gohandle);
   if ((pTVar2 != (TGameObject *)0x0) && (cVar1 = FUN_007cd02c(pTVar2), cVar1 != '\0')) {
     return (bool)*(undefined1 *)(*(int *)(pTVar2->sync_wrapper + 0x1c) + 0x85);
   }
@@ -121,11 +121,11 @@ void __stdcall SetGameObjectBVRayCastIntersectEnabledByHandle(int gohandle,bool 
 
 {
   char cVar1;
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar2;
   
   root = GetDMScriptRoot();
-  pTVar2 = ValidateGameObjectHandle(root,gohandle);
+  pTVar2 = ValidateGameObjectHandle((undefined *)root,gohandle);
   if (pTVar2 != (TGameObject *)0x0) {
     cVar1 = FUN_00846754(pTVar2->sync_wrapper,*(undefined4 *)(pTVar2->sync_wrapper + 0x1c));
     if (cVar1 != '\0') {
@@ -145,11 +145,11 @@ void __stdcall SetGameObjectBVRayCastIntersectEnabledByHandle(int gohandle,bool 
 void __stdcall SetGameObjectBVTestEnabledByHandle(int gohandle,bool val)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar1;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateGameObjectHandle(root,gohandle);
+  pTVar1 = ValidateGameObjectHandle((undefined *)root,gohandle);
   if (pTVar1 != (TGameObject *)0x0) {
     FUN_007cd140(pTVar1,val);
   }
@@ -166,11 +166,11 @@ void __stdcall SetGameObjectBVTestEnabledByHandle(int gohandle,bool val)
 void __stdcall SetGameObjectBVTestShpereRadiusByHandle(int gohandle,float val)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar1;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateGameObjectHandle(root,gohandle);
+  pTVar1 = ValidateGameObjectHandle((undefined *)root,gohandle);
   if (pTVar1 != (TGameObject *)0x0) {
     FUN_007cd170();
   }
@@ -189,11 +189,11 @@ void __stdcall SetGameObjectBVUseTrackNodeByHandle(int gohandle,bool cbvusetrack
 
 {
   char cVar1;
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar2;
   
   root = GetDMScriptRoot();
-  pTVar2 = ValidateGameObjectHandle(root,gohandle);
+  pTVar2 = ValidateGameObjectHandle((undefined *)root,gohandle);
   if (pTVar2 != (TGameObject *)0x0) {
     cVar1 = FUN_007cd02c(pTVar2);
     if (cVar1 != '\0') {

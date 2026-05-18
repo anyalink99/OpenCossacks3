@@ -28,13 +28,14 @@
 bool __stdcall GetShadowEnabled(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(puVar1 + 0x4c) != 0) {
-    puVar1 = GetDMScriptRoot();
-    puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-    return (bool)puVar1[0xd3];
+  pDVar1 = GetDMScriptRoot();
+  if (pDVar1->submanager != (TGameSubManager *)0x0) {
+    pDVar1 = GetDMScriptRoot();
+    puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+    return (bool)puVar2[0xd3];
   }
   return false;
 }
@@ -49,11 +50,12 @@ bool __stdcall GetShadowEnabled(void)
 float __stdcall GetShadowMapAddHeight(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-  return *(float *)(*(int *)(puVar1 + 0xc4) + 0x188);
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+  return *(float *)(*(int *)(puVar2 + 0xc4) + 0x188);
 }
 
 
@@ -66,11 +68,12 @@ float __stdcall GetShadowMapAddHeight(void)
 float __stdcall GetShadowMapLightDepth(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-  return *(float *)(*(int *)(puVar1 + 0xc4) + 0xf0);
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+  return *(float *)(*(int *)(puVar2 + 0xc4) + 0xf0);
 }
 
 
@@ -83,14 +86,15 @@ float __stdcall GetShadowMapLightDepth(void)
 void __stdcall GetShadowMapPolygonOffset(float *scale,float bias)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-  *scale = *(float *)(*(int *)(puVar1 + 0xc4) + 0xcc);
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-  *(undefined4 *)bias = *(undefined4 *)(*(int *)(puVar1 + 0xc4) + 0xd0);
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+  *scale = *(float *)(*(int *)(puVar2 + 0xc4) + 0xcc);
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+  *(undefined4 *)bias = *(undefined4 *)(*(int *)(puVar2 + 0xc4) + 0xd0);
   return;
 }
 
@@ -104,11 +108,12 @@ void __stdcall GetShadowMapPolygonOffset(float *scale,float bias)
 float __stdcall GetShadowMapScaleHeight(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-  return *(float *)(*(int *)(puVar1 + 0xc4) + 0x1a8);
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+  return *(float *)(*(int *)(puVar2 + 0xc4) + 0x1a8);
 }
 
 
@@ -121,11 +126,12 @@ float __stdcall GetShadowMapScaleHeight(void)
 int __stdcall GetShadowMapSize(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-  return *(int *)(*(int *)(puVar1 + 0xc4) + 0xb4);
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+  return *(int *)(*(int *)(puVar2 + 0xc4) + 0xb4);
 }
 
 
@@ -138,13 +144,14 @@ int __stdcall GetShadowMapSize(void)
 void __stdcall SetShadowEnabled(bool enabled)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(puVar1 + 0x4c) != 0) {
-    puVar1 = GetDMScriptRoot();
-    puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-    FUN_005dc58c(puVar1,enabled);
+  pDVar1 = GetDMScriptRoot();
+  if (pDVar1->submanager != (TGameSubManager *)0x0) {
+    pDVar1 = GetDMScriptRoot();
+    puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+    FUN_005dc58c(puVar2,enabled);
   }
   return;
 }
@@ -159,11 +166,12 @@ void __stdcall SetShadowEnabled(bool enabled)
 void __stdcall SetShadowMapAddHeight(float val)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-  *(float *)(*(int *)(puVar1 + 0xc4) + 0x188) = val;
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+  *(float *)(*(int *)(puVar2 + 0xc4) + 0x188) = val;
   return;
 }
 
@@ -177,11 +185,12 @@ void __stdcall SetShadowMapAddHeight(float val)
 void __stdcall SetShadowMapLightDepth(float val)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-  *(float *)(*(int *)(puVar1 + 0xc4) + 0xf0) = val;
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+  *(float *)(*(int *)(puVar2 + 0xc4) + 0xf0) = val;
   return;
 }
 
@@ -195,14 +204,15 @@ void __stdcall SetShadowMapLightDepth(float val)
 void __stdcall SetShadowMapPolygonOffset(float scale,float bias)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-  *(float *)(*(int *)(puVar1 + 0xc4) + 0xcc) = scale;
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-  *(float *)(*(int *)(puVar1 + 0xc4) + 0xd0) = bias;
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+  *(float *)(*(int *)(puVar2 + 0xc4) + 0xcc) = scale;
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+  *(float *)(*(int *)(puVar2 + 0xc4) + 0xd0) = bias;
   return;
 }
 
@@ -216,11 +226,12 @@ void __stdcall SetShadowMapPolygonOffset(float scale,float bias)
 void __stdcall SetShadowMapScaleHeight(float val)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-  *(float *)(*(int *)(puVar1 + 0xc4) + 0x1a8) = val;
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+  *(float *)(*(int *)(puVar2 + 0xc4) + 0x1a8) = val;
   return;
 }
 
@@ -234,14 +245,15 @@ void __stdcall SetShadowMapScaleHeight(float val)
 void __stdcall SetShadowMapSize(int size)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-  FUN_0081c438(*(undefined4 *)(puVar1 + 0xc4),size);
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-  FUN_0081c4a8(*(undefined4 *)(puVar1 + 0xc4),size);
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+  FUN_0081c438(*(undefined4 *)(puVar2 + 0xc4),size);
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+  FUN_0081c4a8(*(undefined4 *)(puVar2 + 0xc4),size);
   return;
 }
 

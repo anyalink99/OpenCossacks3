@@ -83,30 +83,31 @@ void __stdcall DeleteUserStretchGroupByGroupHandle(int grhandle)
 
 {
   int *piVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   undefined *puVar3;
   int iVar4;
-  int iVar5;
+  undefined *puVar5;
+  int iVar6;
   
-  puVar2 = GetDMScriptRoot();
-  puVar2 = ResolveTaggedHandle(puVar2,grhandle);
-  if (puVar2 != (undefined *)0x0) {
-    puVar3 = GetDMScriptRoot();
-    iVar4 = FUN_0079af6c(*(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x68) + 0x130));
+  pDVar2 = GetDMScriptRoot();
+  puVar3 = ResolveTaggedHandle((undefined *)pDVar2,grhandle);
+  if (puVar3 != (undefined *)0x0) {
+    pDVar2 = GetDMScriptRoot();
+    iVar4 = FUN_0079af6c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x68 + 0x130));
     if (-1 < iVar4 + -1) {
-      iVar5 = 0;
+      iVar6 = 0;
       do {
-        puVar3 = GetDMScriptRoot();
-        puVar3 = (undefined *)
-                 FUN_0079af38(*(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x68) + 0x130),
-                              iVar5);
-        if (puVar2 == puVar3) {
-          puVar2 = GetDMScriptRoot();
-          piVar1 = *(int **)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x68) + 0x130);
-          (**(code **)(*piVar1 + 0x10))(piVar1,iVar5);
+        pDVar2 = GetDMScriptRoot();
+        puVar5 = (undefined *)
+                 FUN_0079af38(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x68 + 0x130),iVar6
+                             );
+        if (puVar3 == puVar5) {
+          pDVar2 = GetDMScriptRoot();
+          piVar1 = *(int **)(*(int *)&pDVar2->submanager->field_0x68 + 0x130);
+          (**(code **)(*piVar1 + 0x10))(piVar1,iVar6);
           return;
         }
-        iVar5 = iVar5 + 1;
+        iVar6 = iVar6 + 1;
         iVar4 = iVar4 + -1;
       } while (iVar4 != 0);
     }
@@ -125,10 +126,10 @@ bool __stdcall GetUserBoolValue(char *key)
 
 {
   undefined1 uVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   
-  puVar2 = GetDMScriptRoot();
-  uVar1 = FUN_0086414c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 400) + 0x1c),key);
+  pDVar2 = GetDMScriptRoot();
+  uVar1 = FUN_0086414c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x190 + 0x1c),key);
   return (bool)uVar1;
 }
 
@@ -143,10 +144,10 @@ bool __stdcall GetUserBoolValueInd(int index)
 
 {
   undefined1 uVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   
-  puVar2 = GetDMScriptRoot();
-  uVar1 = FUN_008643a8(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 400) + 0x1c),index);
+  pDVar2 = GetDMScriptRoot();
+  uVar1 = FUN_008643a8(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x190 + 0x1c),index);
   return (bool)uVar1;
 }
 
@@ -160,11 +161,11 @@ bool __stdcall GetUserBoolValueInd(int index)
 float __stdcall GetUserFloatValue(char *key)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   float fVar2;
   
-  puVar1 = GetDMScriptRoot();
-  fVar2 = (float)FUN_00863fdc(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 400) + 0x1c),key);
+  pDVar1 = GetDMScriptRoot();
+  fVar2 = (float)FUN_00863fdc(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x190 + 0x1c),key);
   return fVar2;
 }
 
@@ -178,12 +179,12 @@ float __stdcall GetUserFloatValue(char *key)
 float __stdcall GetUserFloatValueInd(int index)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   float fVar2;
   
-  puVar1 = GetDMScriptRoot();
-  fVar2 = (float)FUN_00864238(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 400) + 0x1c),index)
-  ;
+  pDVar1 = GetDMScriptRoot();
+  fVar2 = (float)FUN_00864238(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x190 + 0x1c),index
+                             );
   return fVar2;
 }
 
@@ -197,12 +198,12 @@ float __stdcall GetUserFloatValueInd(int index)
 int __stdcall GetUserIntValue(char *key)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
+  pDVar1 = GetDMScriptRoot();
   iVar2 = _StateMachine_GetVariableInt
-                    (*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 400) + 0x1c),key);
+                    (*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x190 + 0x1c),key);
   return iVar2;
 }
 
@@ -216,11 +217,11 @@ int __stdcall GetUserIntValue(char *key)
 int __stdcall GetUserIntValueInd(int index)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_008642f8(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 400) + 0x1c),index);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_008642f8(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x190 + 0x1c),index);
   return iVar2;
 }
 
@@ -250,10 +251,10 @@ char * __stdcall GetUserProfileCustomsRoot(void)
 int __stdcall GetUserProfileStateMachineHandle(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  return *(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 400) + 0x1c);
+  pDVar1 = GetDMScriptRoot();
+  return *(int *)(*(int *)&pDVar1->submanager->field_0x190 + 0x1c);
 }
 
 
@@ -266,16 +267,16 @@ int __stdcall GetUserProfileStateMachineHandle(void)
 int __stdcall GetUserStretchGroupByIndex(int index)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
   if (-1 < index) {
-    puVar1 = GetDMScriptRoot();
-    iVar2 = FUN_0079af6c(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0x130));
+    pDVar1 = GetDMScriptRoot();
+    iVar2 = FUN_0079af6c(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x68 + 0x130));
     if (index < iVar2) {
-      puVar1 = GetDMScriptRoot();
+      pDVar1 = GetDMScriptRoot();
       iVar2 = FUN_0079ac88(*(undefined4 *)
-                            (*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0x130) + 4),index);
+                            (*(int *)(*(int *)&pDVar1->submanager->field_0x68 + 0x130) + 4),index);
       iVar2 = _GroupStruct_GetHandle(*(undefined4 *)(iVar2 + 4));
       return iVar2;
     }
@@ -293,11 +294,11 @@ int __stdcall GetUserStretchGroupByIndex(int index)
 int __stdcall GetUserStretchGroupsCount(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0079af6c(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0x130));
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0079af6c(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x68 + 0x130));
   return iVar2;
 }
 
@@ -311,24 +312,24 @@ int __stdcall GetUserStretchGroupsCount(void)
 void __stdcall GetUserStretchIntCoordByIndex(int index,float *x,float y,float z)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
   if (-1 < index) {
-    puVar1 = GetDMScriptRoot();
-    iVar2 = FUN_0079af6c(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0x130));
+    pDVar1 = GetDMScriptRoot();
+    iVar2 = FUN_0079af6c(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x68 + 0x130));
     if (index < iVar2) {
-      puVar1 = GetDMScriptRoot();
+      pDVar1 = GetDMScriptRoot();
       iVar2 = FUN_0079ac88(*(undefined4 *)
-                            (*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0x130) + 4),index);
+                            (*(int *)(*(int *)&pDVar1->submanager->field_0x68 + 0x130) + 4),index);
       *x = *(float *)(iVar2 + 0x58);
-      puVar1 = GetDMScriptRoot();
+      pDVar1 = GetDMScriptRoot();
       iVar2 = FUN_0079ac88(*(undefined4 *)
-                            (*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0x130) + 4),index);
+                            (*(int *)(*(int *)&pDVar1->submanager->field_0x68 + 0x130) + 4),index);
       *(undefined4 *)y = *(undefined4 *)(iVar2 + 0x5c);
-      puVar1 = GetDMScriptRoot();
+      pDVar1 = GetDMScriptRoot();
       iVar2 = FUN_0079ac88(*(undefined4 *)
-                            (*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0x130) + 4),index);
+                            (*(int *)(*(int *)&pDVar1->submanager->field_0x68 + 0x130) + 4),index);
       *(undefined4 *)z = *(undefined4 *)(iVar2 + 0x60);
     }
   }
@@ -345,16 +346,16 @@ void __stdcall GetUserStretchIntCoordByIndex(int index,float *x,float y,float z)
 int __stdcall GetUserStretchIntGameObjectHandleByIndex(int index)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
   if (-1 < index) {
-    puVar1 = GetDMScriptRoot();
-    iVar2 = FUN_0079af6c(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0x130));
+    pDVar1 = GetDMScriptRoot();
+    iVar2 = FUN_0079af6c(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x68 + 0x130));
     if (index < iVar2) {
-      puVar1 = GetDMScriptRoot();
+      pDVar1 = GetDMScriptRoot();
       iVar2 = FUN_0079ac88(*(undefined4 *)
-                            (*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0x130) + 4),index);
+                            (*(int *)(*(int *)&pDVar1->submanager->field_0x68 + 0x130) + 4),index);
       return *(int *)(iVar2 + 0x54);
     }
   }
@@ -371,12 +372,12 @@ int __stdcall GetUserStretchIntGameObjectHandleByIndex(int index)
 char * __stdcall GetUserValue(char *key)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   char *pcVar2;
   undefined4 in_stack_00000008;
   
-  puVar1 = GetDMScriptRoot();
-  pcVar2 = (char *)FUN_00863fb4(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 400) + 0x1c),
+  pDVar1 = GetDMScriptRoot();
+  pcVar2 = (char *)FUN_00863fb4(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x190 + 0x1c),
                                 in_stack_00000008,key);
   return pcVar2;
 }
@@ -391,12 +392,12 @@ char * __stdcall GetUserValue(char *key)
 char * __stdcall GetUserValueInd(int index)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   char *pcVar2;
   undefined4 in_stack_00000008;
   
-  puVar1 = GetDMScriptRoot();
-  pcVar2 = (char *)FUN_00864210(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 400) + 0x1c),
+  pDVar1 = GetDMScriptRoot();
+  pcVar2 = (char *)FUN_00864210(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x190 + 0x1c),
                                 in_stack_00000008,index);
   return pcVar2;
 }
@@ -411,10 +412,10 @@ char * __stdcall GetUserValueInd(int index)
 void __stdcall SetUserBoolValue(char *key,bool value)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_008641d8(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 400) + 0x1c),key,value);
+  pDVar1 = GetDMScriptRoot();
+  FUN_008641d8(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x190 + 0x1c),key,value);
   return;
 }
 
@@ -428,10 +429,10 @@ void __stdcall SetUserBoolValue(char *key,bool value)
 void __stdcall SetUserBoolValueInd(int index,bool value)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_0086444c(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 400) + 0x1c),index,value);
+  pDVar1 = GetDMScriptRoot();
+  FUN_0086444c(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x190 + 0x1c),index,value);
   return;
 }
 
@@ -445,11 +446,11 @@ void __stdcall SetUserBoolValueInd(int index,bool value)
 void __stdcall SetUserFloatValue(char *key,float value)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   undefined4 extraout_ECX;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_00864040(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 400) + 0x1c),key,extraout_ECX,
+  pDVar1 = GetDMScriptRoot();
+  FUN_00864040(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x190 + 0x1c),key,extraout_ECX,
                value);
   return;
 }
@@ -464,11 +465,11 @@ void __stdcall SetUserFloatValue(char *key,float value)
 void __stdcall SetUserFloatValueInd(int index,float value)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   undefined4 extraout_ECX;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_0086429c(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 400) + 0x1c),index,extraout_ECX,
+  pDVar1 = GetDMScriptRoot();
+  FUN_0086429c(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x190 + 0x1c),index,extraout_ECX,
                value);
   return;
 }
@@ -483,10 +484,10 @@ void __stdcall SetUserFloatValueInd(int index,float value)
 void __stdcall SetUserIntValue(char *key,int value)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_008640f4(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 400) + 0x1c),key,value);
+  pDVar1 = GetDMScriptRoot();
+  FUN_008640f4(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x190 + 0x1c),key,value);
   return;
 }
 
@@ -500,10 +501,10 @@ void __stdcall SetUserIntValue(char *key,int value)
 void __stdcall SetUserIntValueInd(int index,int value)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_00864350(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 400) + 0x1c),index,value);
+  pDVar1 = GetDMScriptRoot();
+  FUN_00864350(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x190 + 0x1c),index,value);
   return;
 }
 
@@ -531,10 +532,10 @@ void __stdcall SetUserProfileCustomsRoot(char *customsroot)
 void __stdcall SetUserValue(char *key,char *value)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_00863fd0(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 400) + 0x1c),key,value);
+  pDVar1 = GetDMScriptRoot();
+  FUN_00863fd0(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x190 + 0x1c),key,value);
   return;
 }
 
@@ -548,10 +549,10 @@ void __stdcall SetUserValue(char *key,char *value)
 void __stdcall SetUserValueInd(int index,char *value)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_0086422c(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 400) + 0x1c),index,value);
+  pDVar1 = GetDMScriptRoot();
+  FUN_0086422c(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x190 + 0x1c),index,value);
   return;
 }
 
@@ -566,7 +567,7 @@ bool __stdcall UserCreateProfile(char *aname)
 
 {
   undefined1 uVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_1c;
   undefined1 *puStack_18;
@@ -576,8 +577,8 @@ bool __stdcall UserCreateProfile(char *aname)
   puStack_18 = &LAB_006c7736;
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;
-  puVar2 = GetDMScriptRoot();
-  uVar1 = FUN_00737548(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 400),aname);
+  pDVar2 = GetDMScriptRoot();
+  uVar1 = FUN_00737548(*(undefined4 *)&pDVar2->submanager->field_0x190,aname);
   *in_FS_OFFSET = uStack_1c;
   return (bool)uVar1;
 }
@@ -593,7 +594,7 @@ bool __stdcall UserDeleteProfile(char *aname)
 
 {
   undefined1 uVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_1c;
   undefined1 *puStack_18;
@@ -603,15 +604,15 @@ bool __stdcall UserDeleteProfile(char *aname)
   puStack_18 = &LAB_006c781a;
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;
-  puVar2 = GetDMScriptRoot();
-  uVar1 = FUN_007377e4(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 400),aname);
+  pDVar2 = GetDMScriptRoot();
+  uVar1 = FUN_007377e4(*(undefined4 *)&pDVar2->submanager->field_0x190,aname);
   *in_FS_OFFSET = uStack_1c;
   return (bool)uVar1;
 }
 
 
 // --- UserExecuteState  @006c7680  body=112  c=0/4 ---
-//   callees: FUN_00405498, FUN_008638e0, GetDMScriptRoot, _System_LStrClr
+//   callees: FUN_008638e0, GetDMScriptRoot, _System_IntfCopy, _System_LStrClr
 
 
 /* DWS-native: procedure UserExecuteState(const state: String) */
@@ -620,7 +621,7 @@ void __stdcall UserExecuteState(char *state)
 
 {
   undefined4 uVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_18;
   undefined1 *puStack_14;
@@ -632,13 +633,13 @@ void __stdcall UserExecuteState(char *state)
   puStack_14 = &LAB_006c76f0;
   uStack_18 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_18;
-  FUN_00405498(&local_8,state);
-  puVar2 = GetDMScriptRoot();
-  uVar1 = *(undefined4 *)(*(int *)(puVar2 + 0x4c) + 400);
-  puVar2 = GetDMScriptRoot();
-  *(undefined4 *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 400) + 0x1c) + 0x10) = uVar1;
-  puVar2 = GetDMScriptRoot();
-  FUN_008638e0(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 400) + 0x1c),local_8);
+  _System_IntfCopy(&local_8,state);
+  pDVar2 = GetDMScriptRoot();
+  uVar1 = *(undefined4 *)&pDVar2->submanager->field_0x190;
+  pDVar2 = GetDMScriptRoot();
+  *(undefined4 *)(*(int *)(*(int *)&pDVar2->submanager->field_0x190 + 0x1c) + 0x10) = uVar1;
+  pDVar2 = GetDMScriptRoot();
+  FUN_008638e0(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x190 + 0x1c),local_8);
   *in_FS_OFFSET = uStack_18;
   puStack_10 = &LAB_006c76f7;
   puStack_14 = (undefined1 *)0x6c76ef;
@@ -656,12 +657,12 @@ void __stdcall UserExecuteState(char *state)
 char * __stdcall UserGetProfileCustomByIndex(int aindex)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   char *pcVar2;
   undefined4 in_stack_00000008;
   
-  puVar1 = GetDMScriptRoot();
-  pcVar2 = (char *)FUN_00737ef4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 400),in_stack_00000008,
+  pDVar1 = GetDMScriptRoot();
+  pcVar2 = (char *)FUN_00737ef4(*(undefined4 *)&pDVar1->submanager->field_0x190,in_stack_00000008,
                                 aindex);
   return pcVar2;
 }
@@ -677,7 +678,7 @@ char * __stdcall UserGetProfileCustomDateByIndex(int aindex)
 
 {
   undefined4 uVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   char **array_ptr;
   undefined4 *in_FS_OFFSET;
   undefined4 in_stack_00000008;
@@ -693,8 +694,8 @@ char * __stdcall UserGetProfileCustomDateByIndex(int aindex)
   puStack_18 = &LAB_006c8516;
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;
-  puVar2 = GetDMScriptRoot();
-  uVar1 = *(undefined4 *)(*(int *)(puVar2 + 0x4c) + 400);
+  pDVar2 = GetDMScriptRoot();
+  uVar1 = *(undefined4 *)&pDVar2->submanager->field_0x190;
   FUN_00737ef4(uVar1,in_stack_00000008,&local_c);
   FUN_00738908(uVar1,local_c,&local_8);
   FUN_0040ce48(local_8);
@@ -718,7 +719,7 @@ char * __stdcall UserGetProfileCustomDateByIndex(int aindex)
 char * __stdcall UserGetProfileCustomFilePathByIndex(int aindex)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   char *pcVar2;
   undefined4 *in_FS_OFFSET;
   undefined4 in_stack_00000008;
@@ -732,11 +733,11 @@ char * __stdcall UserGetProfileCustomFilePathByIndex(int aindex)
   puStack_10 = &LAB_006c848d;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
-  puVar1 = GetDMScriptRoot();
-  FUN_00737ef4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 400),in_stack_00000008,&local_8);
+  pDVar1 = GetDMScriptRoot();
+  FUN_00737ef4(*(undefined4 *)&pDVar1->submanager->field_0x190,in_stack_00000008,&local_8);
   pcVar2 = local_8;
-  puVar1 = GetDMScriptRoot();
-  FUN_00738908(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 400),pcVar2,aindex);
+  pDVar1 = GetDMScriptRoot();
+  FUN_00738908(*(undefined4 *)&pDVar1->submanager->field_0x190,pcVar2,aindex);
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006c8494;
   puStack_10 = (undefined1 *)0x6c848c;
@@ -754,11 +755,11 @@ char * __stdcall UserGetProfileCustomFilePathByIndex(int aindex)
 int __stdcall UserGetProfileCustomsCount(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00737e3c(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 400));
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00737e3c(*(undefined4 *)&pDVar1->submanager->field_0x190);
   return iVar2;
 }
 
@@ -772,7 +773,7 @@ int __stdcall UserGetProfileCustomsCount(void)
 char * __stdcall UserGetProfileFileNameByIndex(int aindex)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   char **array_ptr;
   undefined4 *in_FS_OFFSET;
   undefined4 in_stack_00000008;
@@ -789,11 +790,11 @@ char * __stdcall UserGetProfileFileNameByIndex(int aindex)
   puStack_14 = &LAB_006c8138;
   uStack_18 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_18;
-  puVar1 = GetDMScriptRoot();
-  FUN_00737498(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 400),&local_8);
+  pDVar1 = GetDMScriptRoot();
+  FUN_00737498(*(undefined4 *)&pDVar1->submanager->field_0x190,&local_8);
   uVar2 = local_8;
-  puVar1 = GetDMScriptRoot();
-  FUN_007384ac(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 400),in_stack_00000008,&local_c,uVar2);
+  pDVar1 = GetDMScriptRoot();
+  FUN_007384ac(*(undefined4 *)&pDVar1->submanager->field_0x190,in_stack_00000008,&local_c,uVar2);
   FUN_00405780(aindex,4);
   *in_FS_OFFSET = "profile.cfg";
   array_ptr = &local_c;
@@ -811,11 +812,11 @@ char * __stdcall UserGetProfileFileNameByIndex(int aindex)
 char * __stdcall UserGetProfileName(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   char **in_stack_00000004;
   
-  puVar1 = GetDMScriptRoot();
-  _System_LStrAsg(in_stack_00000004,*(char **)(*(int *)(*(int *)(puVar1 + 0x4c) + 400) + 4));
+  pDVar1 = GetDMScriptRoot();
+  _System_LStrAsg(in_stack_00000004,*(char **)(*(int *)&pDVar1->submanager->field_0x190 + 4));
   return (char *)in_stack_00000004;
 }
 
@@ -829,12 +830,12 @@ char * __stdcall UserGetProfileName(void)
 char * __stdcall UserGetProfileNameByIndex(int aindex)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   char *pcVar2;
   undefined4 in_stack_00000008;
   
-  puVar1 = GetDMScriptRoot();
-  pcVar2 = (char *)FUN_007384ac(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 400),in_stack_00000008,
+  pDVar1 = GetDMScriptRoot();
+  pcVar2 = (char *)FUN_007384ac(*(undefined4 *)&pDVar1->submanager->field_0x190,in_stack_00000008,
                                 aindex);
   return pcVar2;
 }
@@ -849,12 +850,12 @@ char * __stdcall UserGetProfileNameByIndex(int aindex)
 char * __stdcall UserGetProfileReplayByIndex(int aindex)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   char *pcVar2;
   undefined4 in_stack_00000008;
   
-  puVar1 = GetDMScriptRoot();
-  pcVar2 = (char *)FUN_00737d78(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 400),in_stack_00000008,
+  pDVar1 = GetDMScriptRoot();
+  pcVar2 = (char *)FUN_00737d78(*(undefined4 *)&pDVar1->submanager->field_0x190,in_stack_00000008,
                                 aindex);
   return pcVar2;
 }
@@ -870,7 +871,7 @@ char * __stdcall UserGetProfileReplayDateByIndex(int aindex)
 
 {
   undefined4 uVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   char **array_ptr;
   undefined4 *in_FS_OFFSET;
   undefined4 in_stack_00000008;
@@ -886,8 +887,8 @@ char * __stdcall UserGetProfileReplayDateByIndex(int aindex)
   puStack_18 = &LAB_006c83d6;
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;
-  puVar2 = GetDMScriptRoot();
-  uVar1 = *(undefined4 *)(*(int *)(puVar2 + 0x4c) + 400);
+  pDVar2 = GetDMScriptRoot();
+  uVar1 = *(undefined4 *)&pDVar2->submanager->field_0x190;
   FUN_00737d78(uVar1,in_stack_00000008,&local_c);
   FUN_00738834(uVar1,local_c,&local_8);
   FUN_0040ce48(local_8);
@@ -911,7 +912,7 @@ char * __stdcall UserGetProfileReplayDateByIndex(int aindex)
 char * __stdcall UserGetProfileReplayFilePathByIndex(int aindex)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   char *pcVar2;
   undefined4 *in_FS_OFFSET;
   undefined4 in_stack_00000008;
@@ -925,11 +926,11 @@ char * __stdcall UserGetProfileReplayFilePathByIndex(int aindex)
   puStack_10 = &LAB_006c834d;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
-  puVar1 = GetDMScriptRoot();
-  FUN_00737d78(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 400),in_stack_00000008,&local_8);
+  pDVar1 = GetDMScriptRoot();
+  FUN_00737d78(*(undefined4 *)&pDVar1->submanager->field_0x190,in_stack_00000008,&local_8);
   pcVar2 = local_8;
-  puVar1 = GetDMScriptRoot();
-  FUN_00738834(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 400),pcVar2,aindex);
+  pDVar1 = GetDMScriptRoot();
+  FUN_00738834(*(undefined4 *)&pDVar1->submanager->field_0x190,pcVar2,aindex);
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006c8354;
   puStack_10 = (undefined1 *)0x6c834c;
@@ -947,11 +948,11 @@ char * __stdcall UserGetProfileReplayFilePathByIndex(int aindex)
 int __stdcall UserGetProfileReplaysCount(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00737cc0(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 400));
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00737cc0(*(undefined4 *)&pDVar1->submanager->field_0x190);
   return iVar2;
 }
 
@@ -965,12 +966,12 @@ int __stdcall UserGetProfileReplaysCount(void)
 char * __stdcall UserGetProfileSaveByIndex(int aindex)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   char *pcVar2;
   undefined4 in_stack_00000008;
   
-  puVar1 = GetDMScriptRoot();
-  pcVar2 = (char *)FUN_00737fb8(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 400),in_stack_00000008,
+  pDVar1 = GetDMScriptRoot();
+  pcVar2 = (char *)FUN_00737fb8(*(undefined4 *)&pDVar1->submanager->field_0x190,in_stack_00000008,
                                 aindex);
   return pcVar2;
 }
@@ -986,7 +987,7 @@ char * __stdcall UserGetProfileSaveDateByIndex(int aindex)
 
 {
   undefined4 uVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   char **array_ptr;
   undefined4 *in_FS_OFFSET;
   undefined4 in_stack_00000008;
@@ -1002,8 +1003,8 @@ char * __stdcall UserGetProfileSaveDateByIndex(int aindex)
   puStack_18 = &LAB_006c8296;
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;
-  puVar2 = GetDMScriptRoot();
-  uVar1 = *(undefined4 *)(*(int *)(puVar2 + 0x4c) + 400);
+  pDVar2 = GetDMScriptRoot();
+  uVar1 = *(undefined4 *)&pDVar2->submanager->field_0x190;
   FUN_00737fb8(uVar1,in_stack_00000008,&local_c);
   FUN_00738764(uVar1,local_c,&local_8);
   FUN_0040ce48(local_8);
@@ -1027,7 +1028,7 @@ char * __stdcall UserGetProfileSaveDateByIndex(int aindex)
 char * __stdcall UserGetProfileSaveFilePathByIndex(int aindex)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   char *pcVar2;
   undefined4 *in_FS_OFFSET;
   undefined4 in_stack_00000008;
@@ -1041,11 +1042,11 @@ char * __stdcall UserGetProfileSaveFilePathByIndex(int aindex)
   puStack_10 = &LAB_006c820d;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
-  puVar1 = GetDMScriptRoot();
-  FUN_00737fb8(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 400),in_stack_00000008,&local_8);
+  pDVar1 = GetDMScriptRoot();
+  FUN_00737fb8(*(undefined4 *)&pDVar1->submanager->field_0x190,in_stack_00000008,&local_8);
   pcVar2 = local_8;
-  puVar1 = GetDMScriptRoot();
-  FUN_00738764(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 400),pcVar2,aindex);
+  pDVar1 = GetDMScriptRoot();
+  FUN_00738764(*(undefined4 *)&pDVar1->submanager->field_0x190,pcVar2,aindex);
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006c8214;
   puStack_10 = (undefined1 *)0x6c820c;
@@ -1063,11 +1064,11 @@ char * __stdcall UserGetProfileSaveFilePathByIndex(int aindex)
 int __stdcall UserGetProfileSavesCount(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00738128(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 400));
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00738128(*(undefined4 *)&pDVar1->submanager->field_0x190);
   return iVar2;
 }
 
@@ -1081,11 +1082,11 @@ int __stdcall UserGetProfileSavesCount(void)
 int __stdcall UserGetProfilesCount(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00738538(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 400));
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00738538(*(undefined4 *)&pDVar1->submanager->field_0x190);
   return iVar2;
 }
 
@@ -1099,11 +1100,11 @@ int __stdcall UserGetProfilesCount(void)
 int __stdcall UserProfileCustomIndex(char *aname)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00737e48(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 400),aname);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00737e48(*(undefined4 *)&pDVar1->submanager->field_0x190,aname);
   return iVar2;
 }
 
@@ -1117,7 +1118,7 @@ int __stdcall UserProfileCustomIndex(char *aname)
 void __stdcall UserProfileDeleteCustom(char *aname)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_2c;
   undefined1 *puStack_28;
@@ -1136,8 +1137,8 @@ void __stdcall UserProfileDeleteCustom(char *aname)
   puStack_28 = &LAB_006c802b;
   uStack_2c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_2c;
-  puVar1 = GetDMScriptRoot();
-  FUN_00738908(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 400),aname,&local_8);
+  pDVar1 = GetDMScriptRoot();
+  FUN_00738908(*(undefined4 *)&pDVar1->submanager->field_0x190,aname,&local_8);
   FUN_0040cfe0(local_8);
   *in_FS_OFFSET = uStack_2c;
   *in_FS_OFFSET = local_20;
@@ -1157,7 +1158,7 @@ void __stdcall UserProfileDeleteCustom(char *aname)
 void __stdcall UserProfileDeleteMap(char *aname)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_2c;
   undefined1 *puStack_28;
@@ -1176,8 +1177,8 @@ void __stdcall UserProfileDeleteMap(char *aname)
   puStack_28 = &LAB_006c7b57;
   uStack_2c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_2c;
-  puVar1 = GetDMScriptRoot();
-  FUN_00738764(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 400),aname,&local_8);
+  pDVar1 = GetDMScriptRoot();
+  FUN_00738764(*(undefined4 *)&pDVar1->submanager->field_0x190,aname,&local_8);
   FUN_0040cfe0(local_8);
   *in_FS_OFFSET = uStack_2c;
   *in_FS_OFFSET = local_20;
@@ -1197,7 +1198,7 @@ void __stdcall UserProfileDeleteMap(char *aname)
 void __stdcall UserProfileDeleteReplay(char *aname)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_2c;
   undefined1 *puStack_28;
@@ -1216,8 +1217,8 @@ void __stdcall UserProfileDeleteReplay(char *aname)
   puStack_28 = &LAB_006c7d4f;
   uStack_2c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_2c;
-  puVar1 = GetDMScriptRoot();
-  FUN_00738834(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 400),aname,&local_8);
+  pDVar1 = GetDMScriptRoot();
+  FUN_00738834(*(undefined4 *)&pDVar1->submanager->field_0x190,aname,&local_8);
   FUN_0040cfe0(local_8);
   *in_FS_OFFSET = uStack_2c;
   *in_FS_OFFSET = local_20;
@@ -1237,8 +1238,8 @@ void __stdcall UserProfileDeleteReplay(char *aname)
 void __stdcall UserProfileLoadCustom(char *aname)
 
 {
-  int iVar1;
-  undefined *puVar2;
+  TGameSubManager *pTVar1;
+  DMScriptRoot *pDVar2;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_14;
   undefined1 *puStack_10;
@@ -1250,13 +1251,13 @@ void __stdcall UserProfileLoadCustom(char *aname)
   puStack_10 = &LAB_006c7e08;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
-  puVar2 = GetDMScriptRoot();
-  iVar1 = *(int *)(puVar2 + 0x4c);
-  puVar2 = GetDMScriptRoot();
-  FUN_00738908(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 400),aname,&local_8);
-  _System_LStrAsg((char **)(iVar1 + 0xec),local_8);
-  puVar2 = GetDMScriptRoot();
-  *(undefined1 *)(*(int *)(puVar2 + 0x4c) + 0xea) = 1;
+  pDVar2 = GetDMScriptRoot();
+  pTVar1 = pDVar2->submanager;
+  pDVar2 = GetDMScriptRoot();
+  FUN_00738908(*(undefined4 *)&pDVar2->submanager->field_0x190,aname,&local_8);
+  _System_LStrAsg(&pTVar1->load_filename,local_8);
+  pDVar2 = GetDMScriptRoot();
+  pDVar2->submanager->load_needed_flag = 1;
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006c7e0f;
   puStack_10 = (undefined1 *)0x6c7e07;
@@ -1274,8 +1275,8 @@ void __stdcall UserProfileLoadCustom(char *aname)
 void __stdcall UserProfileLoadMap(char *aname)
 
 {
-  int iVar1;
-  undefined *puVar2;
+  TGameSubManager *pTVar1;
+  DMScriptRoot *pDVar2;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_14;
   undefined1 *puStack_10;
@@ -1287,13 +1288,13 @@ void __stdcall UserProfileLoadMap(char *aname)
   puStack_10 = &LAB_006c7934;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
-  puVar2 = GetDMScriptRoot();
-  iVar1 = *(int *)(puVar2 + 0x4c);
-  puVar2 = GetDMScriptRoot();
-  FUN_00738764(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 400),aname,&local_8);
-  _System_LStrAsg((char **)(iVar1 + 0xec),local_8);
-  puVar2 = GetDMScriptRoot();
-  *(undefined1 *)(*(int *)(puVar2 + 0x4c) + 0xea) = 1;
+  pDVar2 = GetDMScriptRoot();
+  pTVar1 = pDVar2->submanager;
+  pDVar2 = GetDMScriptRoot();
+  FUN_00738764(*(undefined4 *)&pDVar2->submanager->field_0x190,aname,&local_8);
+  _System_LStrAsg(&pTVar1->load_filename,local_8);
+  pDVar2 = GetDMScriptRoot();
+  pDVar2->submanager->load_needed_flag = 1;
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006c793b;
   puStack_10 = (undefined1 *)0x6c7933;
@@ -1311,8 +1312,8 @@ void __stdcall UserProfileLoadMap(char *aname)
 void __stdcall UserProfileLoadReplay(char *aname)
 
 {
-  int iVar1;
-  undefined *puVar2;
+  TGameSubManager *pTVar1;
+  DMScriptRoot *pDVar2;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_14;
   undefined1 *puStack_10;
@@ -1324,13 +1325,13 @@ void __stdcall UserProfileLoadReplay(char *aname)
   puStack_10 = &LAB_006c7c10;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
-  puVar2 = GetDMScriptRoot();
-  iVar1 = *(int *)(puVar2 + 0x4c);
-  puVar2 = GetDMScriptRoot();
-  FUN_00738834(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 400),aname,&local_8);
-  _System_LStrAsg((char **)(iVar1 + 0xec),local_8);
-  puVar2 = GetDMScriptRoot();
-  *(undefined1 *)(*(int *)(puVar2 + 0x4c) + 0xea) = 1;
+  pDVar2 = GetDMScriptRoot();
+  pTVar1 = pDVar2->submanager;
+  pDVar2 = GetDMScriptRoot();
+  FUN_00738834(*(undefined4 *)&pDVar2->submanager->field_0x190,aname,&local_8);
+  _System_LStrAsg(&pTVar1->load_filename,local_8);
+  pDVar2 = GetDMScriptRoot();
+  pDVar2->submanager->load_needed_flag = 1;
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006c7c17;
   puStack_10 = (undefined1 *)0x6c7c0f;
@@ -1348,10 +1349,10 @@ void __stdcall UserProfileLoadReplay(char *aname)
 void __stdcall UserProfileRefreshCustomsList(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_00738390(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 400));
+  pDVar1 = GetDMScriptRoot();
+  FUN_00738390(*(undefined4 *)&pDVar1->submanager->field_0x190);
   return;
 }
 
@@ -1365,10 +1366,10 @@ void __stdcall UserProfileRefreshCustomsList(void)
 void __stdcall UserProfileRefreshProfilesList(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_00738544(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 400));
+  pDVar1 = GetDMScriptRoot();
+  FUN_00738544(*(undefined4 *)&pDVar1->submanager->field_0x190);
   return;
 }
 
@@ -1382,10 +1383,10 @@ void __stdcall UserProfileRefreshProfilesList(void)
 void __stdcall UserProfileRefreshReplaysList(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_00738260(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 400));
+  pDVar1 = GetDMScriptRoot();
+  FUN_00738260(*(undefined4 *)&pDVar1->submanager->field_0x190);
   return;
 }
 
@@ -1399,10 +1400,10 @@ void __stdcall UserProfileRefreshReplaysList(void)
 void __stdcall UserProfileRefreshSavesList(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_00738134(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 400));
+  pDVar1 = GetDMScriptRoot();
+  FUN_00738134(*(undefined4 *)&pDVar1->submanager->field_0x190);
   return;
 }
 
@@ -1416,11 +1417,11 @@ void __stdcall UserProfileRefreshSavesList(void)
 int __stdcall UserProfileReplayIndex(char *aname)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00737ccc(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 400),aname);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00737ccc(*(undefined4 *)&pDVar1->submanager->field_0x190,aname);
   return iVar2;
 }
 
@@ -1435,7 +1436,7 @@ void __stdcall UserProfileSaveCustom(char *aname)
 
 {
   char *pcVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_34;
   undefined1 *puStack_30;
@@ -1458,19 +1459,19 @@ void __stdcall UserProfileSaveCustom(char *aname)
   puStack_30 = &LAB_006c7ec0;
   uStack_34 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_34;
-  puVar2 = GetDMScriptRoot();
-  FUN_00738908(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 400),aname,&local_c);
+  pDVar2 = GetDMScriptRoot();
+  FUN_00738908(*(undefined4 *)&pDVar2->submanager->field_0x190,aname,&local_c);
   FUN_0040d0a4(local_c,&local_8);
   FUN_004c322c(local_8);
-  puVar2 = GetDMScriptRoot();
-  FUN_00712e88(*(undefined4 *)(puVar2 + 0x4c),1);
-  puVar2 = GetDMScriptRoot();
-  FUN_00738908(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 400),aname,&local_10);
+  pDVar2 = GetDMScriptRoot();
+  FUN_00712e88(pDVar2->submanager,1);
+  pDVar2 = GetDMScriptRoot();
+  FUN_00738908(*(undefined4 *)&pDVar2->submanager->field_0x190,aname,&local_10);
   pcVar1 = local_10;
-  puVar2 = GetDMScriptRoot();
-  FUN_0071228c(*(undefined4 *)(puVar2 + 0x4c),pcVar1);
-  puVar2 = GetDMScriptRoot();
-  FUN_00738390(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 400));
+  pDVar2 = GetDMScriptRoot();
+  FUN_0071228c(pDVar2->submanager,pcVar1);
+  pDVar2 = GetDMScriptRoot();
+  FUN_00738390(*(undefined4 *)&pDVar2->submanager->field_0x190);
   *in_FS_OFFSET = uStack_34;
   *in_FS_OFFSET = local_28;
   puStack_20 = &LAB_006c7eec;
@@ -1490,7 +1491,7 @@ void __stdcall UserProfileSaveCustomExt(char *filename,bool hidegui)
 
 {
   char *pcVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_34;
   undefined1 *puStack_30;
@@ -1513,19 +1514,19 @@ void __stdcall UserProfileSaveCustomExt(char *filename,bool hidegui)
   puStack_30 = &LAB_006c7fa5;
   uStack_34 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_34;
-  puVar2 = GetDMScriptRoot();
-  FUN_00738908(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 400),filename,&local_c);
+  pDVar2 = GetDMScriptRoot();
+  FUN_00738908(*(undefined4 *)&pDVar2->submanager->field_0x190,filename,&local_c);
   FUN_0040d0a4(local_c,&local_8);
   FUN_004c322c(local_8);
-  puVar2 = GetDMScriptRoot();
-  FUN_00712e88(*(undefined4 *)(puVar2 + 0x4c),hidegui);
-  puVar2 = GetDMScriptRoot();
-  FUN_00738908(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 400),filename,&local_10);
+  pDVar2 = GetDMScriptRoot();
+  FUN_00712e88(pDVar2->submanager,hidegui);
+  pDVar2 = GetDMScriptRoot();
+  FUN_00738908(*(undefined4 *)&pDVar2->submanager->field_0x190,filename,&local_10);
   pcVar1 = local_10;
-  puVar2 = GetDMScriptRoot();
-  FUN_0071228c(*(undefined4 *)(puVar2 + 0x4c),pcVar1);
-  puVar2 = GetDMScriptRoot();
-  FUN_00738390(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 400));
+  pDVar2 = GetDMScriptRoot();
+  FUN_0071228c(pDVar2->submanager,pcVar1);
+  pDVar2 = GetDMScriptRoot();
+  FUN_00738390(*(undefined4 *)&pDVar2->submanager->field_0x190);
   *in_FS_OFFSET = uStack_34;
   *in_FS_OFFSET = local_28;
   puStack_20 = &LAB_006c7fd1;
@@ -1545,7 +1546,7 @@ void __stdcall UserProfileSaveMap(char *aname)
 
 {
   char *pcVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_34;
   undefined1 *puStack_30;
@@ -1568,19 +1569,19 @@ void __stdcall UserProfileSaveMap(char *aname)
   puStack_30 = &LAB_006c79ec;
   uStack_34 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_34;
-  puVar2 = GetDMScriptRoot();
-  FUN_00738764(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 400),aname,&local_c);
+  pDVar2 = GetDMScriptRoot();
+  FUN_00738764(*(undefined4 *)&pDVar2->submanager->field_0x190,aname,&local_c);
   FUN_0040d0a4(local_c,&local_8);
   FUN_004c322c(local_8);
-  puVar2 = GetDMScriptRoot();
-  FUN_00712e88(*(undefined4 *)(puVar2 + 0x4c),1);
-  puVar2 = GetDMScriptRoot();
-  FUN_00738764(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 400),aname,&local_10);
+  pDVar2 = GetDMScriptRoot();
+  FUN_00712e88(pDVar2->submanager,1);
+  pDVar2 = GetDMScriptRoot();
+  FUN_00738764(*(undefined4 *)&pDVar2->submanager->field_0x190,aname,&local_10);
   pcVar1 = local_10;
-  puVar2 = GetDMScriptRoot();
-  FUN_0071228c(*(undefined4 *)(puVar2 + 0x4c),pcVar1);
-  puVar2 = GetDMScriptRoot();
-  FUN_00738134(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 400));
+  pDVar2 = GetDMScriptRoot();
+  FUN_0071228c(pDVar2->submanager,pcVar1);
+  pDVar2 = GetDMScriptRoot();
+  FUN_00738134(*(undefined4 *)&pDVar2->submanager->field_0x190);
   *in_FS_OFFSET = uStack_34;
   *in_FS_OFFSET = local_28;
   puStack_20 = &LAB_006c7a18;
@@ -1600,7 +1601,7 @@ void __stdcall UserProfileSaveMapExt(char *filename,bool hidegui)
 
 {
   char *pcVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_34;
   undefined1 *puStack_30;
@@ -1623,19 +1624,19 @@ void __stdcall UserProfileSaveMapExt(char *filename,bool hidegui)
   puStack_30 = &LAB_006c7ad1;
   uStack_34 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_34;
-  puVar2 = GetDMScriptRoot();
-  FUN_00738764(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 400),filename,&local_c);
+  pDVar2 = GetDMScriptRoot();
+  FUN_00738764(*(undefined4 *)&pDVar2->submanager->field_0x190,filename,&local_c);
   FUN_0040d0a4(local_c,&local_8);
   FUN_004c322c(local_8);
-  puVar2 = GetDMScriptRoot();
-  FUN_00712e88(*(undefined4 *)(puVar2 + 0x4c),hidegui);
-  puVar2 = GetDMScriptRoot();
-  FUN_00738764(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 400),filename,&local_10);
+  pDVar2 = GetDMScriptRoot();
+  FUN_00712e88(pDVar2->submanager,hidegui);
+  pDVar2 = GetDMScriptRoot();
+  FUN_00738764(*(undefined4 *)&pDVar2->submanager->field_0x190,filename,&local_10);
   pcVar1 = local_10;
-  puVar2 = GetDMScriptRoot();
-  FUN_0071228c(*(undefined4 *)(puVar2 + 0x4c),pcVar1);
-  puVar2 = GetDMScriptRoot();
-  FUN_00738134(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 400));
+  pDVar2 = GetDMScriptRoot();
+  FUN_0071228c(pDVar2->submanager,pcVar1);
+  pDVar2 = GetDMScriptRoot();
+  FUN_00738134(*(undefined4 *)&pDVar2->submanager->field_0x190);
   *in_FS_OFFSET = uStack_34;
   *in_FS_OFFSET = local_28;
   puStack_20 = &LAB_006c7afd;
@@ -1654,11 +1655,11 @@ void __stdcall UserProfileSaveMapExt(char *filename,bool hidegui)
 int __stdcall UserProfileSaveMapIndex(char *aname)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0073807c(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 400),aname);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0073807c(*(undefined4 *)&pDVar1->submanager->field_0x190,aname);
   return iVar2;
 }
 
@@ -1673,7 +1674,7 @@ void __stdcall UserProfileSaveReplay(char *aname,char *sorignmap)
 
 {
   char *pcVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_34;
   undefined1 *puStack_30;
@@ -1696,19 +1697,19 @@ void __stdcall UserProfileSaveReplay(char *aname,char *sorignmap)
   puStack_30 = &LAB_006c7ccb;
   uStack_34 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_34;
-  puVar2 = GetDMScriptRoot();
-  FUN_00738834(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 400),aname,&local_c);
+  pDVar2 = GetDMScriptRoot();
+  FUN_00738834(*(undefined4 *)&pDVar2->submanager->field_0x190,aname,&local_c);
   FUN_0040d0a4(local_c,&local_8);
   FUN_004c322c(local_8);
-  puVar2 = GetDMScriptRoot();
-  FUN_00712e88(*(undefined4 *)(puVar2 + 0x4c),1);
-  puVar2 = GetDMScriptRoot();
-  FUN_00738834(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 400),aname,&local_10);
+  pDVar2 = GetDMScriptRoot();
+  FUN_00712e88(pDVar2->submanager,1);
+  pDVar2 = GetDMScriptRoot();
+  FUN_00738834(*(undefined4 *)&pDVar2->submanager->field_0x190,aname,&local_10);
   pcVar1 = local_10;
-  puVar2 = GetDMScriptRoot();
-  FUN_007145d4(*(undefined4 *)(puVar2 + 0x4c),pcVar1,sorignmap);
-  puVar2 = GetDMScriptRoot();
-  FUN_00738260(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 400));
+  pDVar2 = GetDMScriptRoot();
+  FUN_007145d4(pDVar2->submanager,pcVar1,sorignmap);
+  pDVar2 = GetDMScriptRoot();
+  FUN_00738260(*(undefined4 *)&pDVar2->submanager->field_0x190);
   *in_FS_OFFSET = uStack_34;
   *in_FS_OFFSET = local_28;
   puStack_20 = &LAB_006c7cf7;
@@ -1728,7 +1729,7 @@ bool __stdcall UserRenameProfile(char *aname)
 
 {
   undefined1 uVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_1c;
   undefined1 *puStack_18;
@@ -1738,8 +1739,8 @@ bool __stdcall UserRenameProfile(char *aname)
   puStack_18 = &LAB_006c77ce;
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;
-  puVar2 = GetDMScriptRoot();
-  uVar1 = FUN_00737844(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 400),aname);
+  pDVar2 = GetDMScriptRoot();
+  uVar1 = FUN_00737844(*(undefined4 *)&pDVar2->submanager->field_0x190,aname);
   *in_FS_OFFSET = uStack_1c;
   return (bool)uVar1;
 }
@@ -1754,7 +1755,7 @@ bool __stdcall UserRenameProfile(char *aname)
 bool __stdcall UserSaveProfile(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_1c;
   undefined1 *puStack_18;
@@ -1764,8 +1765,8 @@ bool __stdcall UserSaveProfile(void)
   puStack_18 = &LAB_006c7867;
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;
-  puVar1 = GetDMScriptRoot();
-  FUN_007375ec(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 400),1,1);
+  pDVar1 = GetDMScriptRoot();
+  FUN_007375ec(*(undefined4 *)&pDVar1->submanager->field_0x190,1,1);
   *in_FS_OFFSET = uStack_1c;
   return true;
 }
@@ -1780,7 +1781,7 @@ bool __stdcall UserSaveProfile(void)
 bool __stdcall UserSaveProfileExt(bool engine,bool data)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_1c;
   undefined1 *puStack_18;
@@ -1790,8 +1791,8 @@ bool __stdcall UserSaveProfileExt(bool engine,bool data)
   puStack_18 = &LAB_006c78b5;
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;
-  puVar1 = GetDMScriptRoot();
-  FUN_007375ec(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 400),engine,data);
+  pDVar1 = GetDMScriptRoot();
+  FUN_007375ec(*(undefined4 *)&pDVar1->submanager->field_0x190,engine,data);
   *in_FS_OFFSET = uStack_1c;
   return true;
 }
@@ -1807,7 +1808,7 @@ bool __stdcall UserSelectProfile(char *aname)
 
 {
   undefined1 uVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_1c;
   undefined1 *puStack_18;
@@ -1817,8 +1818,8 @@ bool __stdcall UserSelectProfile(char *aname)
   puStack_18 = &LAB_006c7782;
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;
-  puVar2 = GetDMScriptRoot();
-  uVar1 = FUN_0073791c(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 400),aname);
+  pDVar2 = GetDMScriptRoot();
+  uVar1 = FUN_0073791c(*(undefined4 *)&pDVar2->submanager->field_0x190,aname);
   *in_FS_OFFSET = uStack_1c;
   return (bool)uVar1;
 }
@@ -1833,10 +1834,10 @@ bool __stdcall UserSelectProfile(char *aname)
 void __stdcall UserStretchGroupsCopyToTemporary(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_0079b074(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0x130));
+  pDVar1 = GetDMScriptRoot();
+  FUN_0079b074(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x68 + 0x130));
   return;
 }
 

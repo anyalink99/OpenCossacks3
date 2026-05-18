@@ -20,7 +20,7 @@
 // =============================================================== //
 
 // --- SteamwrapFriendsGetFriendByIndex  @006fa7ac  body=81  c=0/1 ---
-//   callees: FUN_00402e7c
+//   callees: _System_AllocMem
 
 
 /* DWS-native: procedure SteamwrapFriendsGetFriendByIndex(friendindex, friendflags: integer; var
@@ -36,7 +36,7 @@ void __stdcall SteamwrapFriendsGetFriendByIndex(int friendindex,int friendflags,
   
   if (*(int *)PTR_DAT_008fc6b4 != 0) {
     if (*steamid == (undefined *)0x0) {
-      puVar2 = (undefined *)FUN_00402e7c(8);
+      puVar2 = (undefined *)_System_AllocMem(8);
       *steamid = puVar2;
     }
     (**(code **)PTR_DAT_008fc6b4)();
@@ -69,7 +69,7 @@ int __stdcall SteamwrapFriendsGetFriendCount(int friendflags)
 
 
 // --- SteamwrapFriendsGetFriendGamePlayed  @006fa8b4  body=76  c=0/1 ---
-//   callees: FUN_00402e7c
+//   callees: _System_AllocMem
 
 
 /* DWS-native: function SteamwrapFriendsGetFriendGamePlayed(const friendid: pointer; var
@@ -86,7 +86,7 @@ bool __stdcall SteamwrapFriendsGetFriendGamePlayed(undefined *friendid,undefined
   }
   else {
     if (*friendgameinfo == (undefined *)0x0) {
-      puVar2 = (undefined *)FUN_00402e7c(0x18);
+      puVar2 = (undefined *)_System_AllocMem(0x18);
       *friendgameinfo = puVar2;
     }
     if (friendid == (undefined *)0x0) {

@@ -25,11 +25,12 @@
 int __stdcall GetGroupNearestEnemyIndexInDistByHandle(int grhandle,float dist)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 == (undefined *)0x0) {
     iVar2 = -1;
   }
@@ -50,11 +51,12 @@ int __stdcall GetGroupNearestEnemyIndexInDistByHandle(int grhandle,float dist)
 int __stdcall GetGroupNearestEnemyIndexInFrontByHandle(int grhandle,float dist)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 == (undefined *)0x0) {
     iVar2 = -1;
   }
@@ -75,11 +77,12 @@ int __stdcall GetGroupNearestEnemyIndexInFrontByHandle(int grhandle,float dist)
 int __stdcall GetGroupNearestEnemyIndexInMyFrontByHandle(int grhandle,float dist)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 == (undefined *)0x0) {
     iVar2 = -1;
   }
@@ -100,12 +103,13 @@ int __stdcall GetGroupNearestEnemyIndexInMyFrontByHandle(int grhandle,float dist
 int __stdcall GetGroupNearestEnemyIndexInQuarterByHandle(int grhandle,float dist,int rq)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   int iVar2;
   undefined4 extraout_ECX;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 == (undefined *)0x0) {
     iVar2 = -1;
   }
@@ -126,11 +130,12 @@ int __stdcall GetGroupNearestEnemyIndexInQuarterByHandle(int grhandle,float dist
 int __stdcall GetGroupNearestFriendIndexInDistByHandle(int grhandle,float dist)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 == (undefined *)0x0) {
     iVar2 = -1;
   }
@@ -151,12 +156,13 @@ int __stdcall GetGroupNearestFriendIndexInDistByHandle(int grhandle,float dist)
 int __stdcall GetGroupNearestFriendIndexInQuarterByHandle(int grhandle,float dist,int rq)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   int iVar2;
   undefined4 extraout_ECX;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 == (undefined *)0x0) {
     iVar2 = -1;
   }
@@ -177,24 +183,25 @@ int __stdcall GetGroupNearestFriendIndexInQuarterByHandle(int grhandle,float dis
 int __stdcall GetGroupNearestGameObjectByHandle(int gohandle,int resgrhandle)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   TGameObject *pTVar2;
-  int iVar3;
+  undefined *puVar3;
+  int iVar4;
   
-  puVar1 = GetDMScriptRoot();
-  pTVar2 = ValidateGameObjectHandle(puVar1,gohandle);
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,resgrhandle);
-  if ((puVar1 == (undefined *)0x0) || (pTVar2 == (TGameObject *)0x0)) {
-    iVar3 = 0;
+  pDVar1 = GetDMScriptRoot();
+  pTVar2 = ValidateGameObjectHandle((undefined *)pDVar1,gohandle);
+  pDVar1 = GetDMScriptRoot();
+  puVar3 = ResolveTaggedHandle((undefined *)pDVar1,resgrhandle);
+  if ((puVar3 == (undefined *)0x0) || (pTVar2 == (TGameObject *)0x0)) {
+    iVar4 = 0;
   }
   else {
-    iVar3 = FUN_007be14c(puVar1,pTVar2);
+    iVar4 = FUN_007be14c(puVar3,pTVar2);
   }
-  if (iVar3 == 0) {
-    iVar3 = 0;
+  if (iVar4 == 0) {
+    iVar4 = 0;
   }
-  return iVar3;
+  return iVar4;
 }
 
 
@@ -208,11 +215,12 @@ int __stdcall GetGroupNearestGameObjectByHandle(int gohandle,int resgrhandle)
 int __stdcall GetGroupNearestObjectsByHandle(int grhandle,int index)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 == (undefined *)0x0) {
     iVar2 = 0;
   }

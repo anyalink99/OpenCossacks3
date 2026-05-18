@@ -36,7 +36,7 @@ void __stdcall GUIGetCursorPos(int *screenx,int *screeny)
 
 
 // --- GUIGetDataViewerZoneCount  @0067bb7c  body=31  c=0/3 ---
-//   callees: FUN_00425ddc, GetDMScriptRoot, GetUIRootManager
+//   callees: GetDMScriptRoot, GetUIRootManager, _Collection_Count
 
 
 /* DWS-native: function GUIGetDataViewerZoneCount: Integer */
@@ -44,13 +44,14 @@ void __stdcall GUIGetCursorPos(int *screenx,int *screeny)
 int __stdcall GUIGetDataViewerZoneCount(void)
 
 {
-  undefined *puVar1;
-  int iVar2;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
+  int iVar3;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-  iVar2 = FUN_00425ddc(*(undefined4 *)(*(int *)(puVar1 + 0xe8) + 0xb8));
-  return iVar2;
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+  iVar3 = _Collection_Count(*(undefined4 *)(*(int *)(puVar2 + 0xe8) + 0xb8));
+  return iVar3;
 }
 
 
@@ -63,20 +64,21 @@ int __stdcall GUIGetDataViewerZoneCount(void)
 bool __stdcall GUIGetGroupDataViewerCurrentSelectionExist(int agrhandle)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   undefined *puVar2;
-  int iVar3;
+  undefined *puVar3;
+  int iVar4;
   undefined1 unaff_BL;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,agrhandle);
-  puVar2 = GetDMScriptRoot();
-  puVar2 = GetUIRootManager(*(undefined **)(puVar2 + 0x4c));
-  if (*(int *)(*(int *)(puVar2 + 0xe8) + 0xf8) != 0) {
-    puVar2 = GetDMScriptRoot();
-    puVar2 = GetUIRootManager(*(undefined **)(puVar2 + 0x4c));
-    iVar3 = FUN_005d89ac(*(undefined4 *)(*(int *)(puVar2 + 0xe8) + 0xf8),puVar1);
-    unaff_BL = -1 < iVar3;
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = ResolveTaggedHandle((undefined *)pDVar1,agrhandle);
+  pDVar1 = GetDMScriptRoot();
+  puVar3 = GetUIRootManager((undefined *)pDVar1->submanager);
+  if (*(int *)(*(int *)(puVar3 + 0xe8) + 0xf8) != 0) {
+    pDVar1 = GetDMScriptRoot();
+    puVar3 = GetUIRootManager((undefined *)pDVar1->submanager);
+    iVar4 = FUN_005d89ac(*(undefined4 *)(*(int *)(puVar3 + 0xe8) + 0xf8),puVar2);
+    unaff_BL = -1 < iVar4;
   }
   return (bool)unaff_BL;
 }
@@ -91,23 +93,24 @@ bool __stdcall GUIGetGroupDataViewerCurrentSelectionExist(int agrhandle)
 bool __stdcall GUIGetGroupDataViewerExist(int agrhandle)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   undefined *puVar2;
-  int iVar3;
-  bool bVar4;
+  undefined *puVar3;
+  int iVar4;
+  bool bVar5;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,agrhandle);
-  if (puVar1 == (undefined *)0x0) {
-    bVar4 = false;
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = ResolveTaggedHandle((undefined *)pDVar1,agrhandle);
+  if (puVar2 == (undefined *)0x0) {
+    bVar5 = false;
   }
   else {
-    puVar2 = GetDMScriptRoot();
-    puVar2 = GetUIRootManager(*(undefined **)(puVar2 + 0x4c));
-    iVar3 = FUN_005d715c(*(undefined4 *)(*(int *)(puVar2 + 0xe8) + 0xa4),puVar1);
-    bVar4 = -1 < iVar3;
+    pDVar1 = GetDMScriptRoot();
+    puVar3 = GetUIRootManager((undefined *)pDVar1->submanager);
+    iVar4 = FUN_005d715c(*(undefined4 *)(*(int *)(puVar3 + 0xe8) + 0xa4),puVar2);
+    bVar5 = -1 < iVar4;
   }
-  return bVar4;
+  return bVar5;
 }
 
 
@@ -120,23 +123,24 @@ bool __stdcall GUIGetGroupDataViewerExist(int agrhandle)
 bool __stdcall GUIGetGroupDataViewerFixedExist(int agrhandle)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   undefined *puVar2;
-  int iVar3;
-  bool bVar4;
+  undefined *puVar3;
+  int iVar4;
+  bool bVar5;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,agrhandle);
-  if (puVar1 == (undefined *)0x0) {
-    bVar4 = false;
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = ResolveTaggedHandle((undefined *)pDVar1,agrhandle);
+  if (puVar2 == (undefined *)0x0) {
+    bVar5 = false;
   }
   else {
-    puVar2 = GetDMScriptRoot();
-    puVar2 = GetUIRootManager(*(undefined **)(puVar2 + 0x4c));
-    iVar3 = FUN_005d715c(*(undefined4 *)(*(int *)(puVar2 + 0xe8) + 0xac),puVar1);
-    bVar4 = -1 < iVar3;
+    pDVar1 = GetDMScriptRoot();
+    puVar3 = GetUIRootManager((undefined *)pDVar1->submanager);
+    iVar4 = FUN_005d715c(*(undefined4 *)(*(int *)(puVar3 + 0xe8) + 0xac),puVar2);
+    bVar5 = -1 < iVar4;
   }
-  return bVar4;
+  return bVar5;
 }
 
 
@@ -149,23 +153,24 @@ bool __stdcall GUIGetGroupDataViewerFixedExist(int agrhandle)
 bool __stdcall GUIGetGroupDataViewerZoneExist(int agrhandle)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   undefined *puVar2;
-  int iVar3;
-  bool bVar4;
+  undefined *puVar3;
+  int iVar4;
+  bool bVar5;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,agrhandle);
-  if (puVar1 == (undefined *)0x0) {
-    bVar4 = false;
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = ResolveTaggedHandle((undefined *)pDVar1,agrhandle);
+  if (puVar2 == (undefined *)0x0) {
+    bVar5 = false;
   }
   else {
-    puVar2 = GetDMScriptRoot();
-    puVar2 = GetUIRootManager(*(undefined **)(puVar2 + 0x4c));
-    iVar3 = FUN_005d7808(*(undefined4 *)(*(int *)(puVar2 + 0xe8) + 0xb4),puVar1);
-    bVar4 = iVar3 != 0;
+    pDVar1 = GetDMScriptRoot();
+    puVar3 = GetUIRootManager((undefined *)pDVar1->submanager);
+    iVar4 = FUN_005d7808(*(undefined4 *)(*(int *)(puVar3 + 0xe8) + 0xb4),puVar2);
+    bVar5 = iVar4 != 0;
   }
-  return bVar4;
+  return bVar5;
 }
 
 
@@ -178,23 +183,24 @@ bool __stdcall GUIGetGroupDataViewerZoneExist(int agrhandle)
 bool __stdcall GUIGetPlayerDataViewerZoneExist(int cplhandle)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   TPlayer *pTVar2;
-  int iVar3;
-  bool bVar4;
+  undefined *puVar3;
+  int iVar4;
+  bool bVar5;
   
-  puVar1 = GetDMScriptRoot();
-  pTVar2 = ValidatePlayerHandle(puVar1,cplhandle);
+  pDVar1 = GetDMScriptRoot();
+  pTVar2 = ValidatePlayerHandle((undefined *)pDVar1,cplhandle);
   if (pTVar2 == (TPlayer *)0x0) {
-    bVar4 = false;
+    bVar5 = false;
   }
   else {
-    puVar1 = GetDMScriptRoot();
-    puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-    iVar3 = FUN_005d8fd8(*(undefined4 *)(*(int *)(puVar1 + 0xe8) + 0xb8),pTVar2);
-    bVar4 = iVar3 != 0;
+    pDVar1 = GetDMScriptRoot();
+    puVar3 = GetUIRootManager((undefined *)pDVar1->submanager);
+    iVar4 = FUN_005d8fd8(*(undefined4 *)(*(int *)(puVar3 + 0xe8) + 0xb8),pTVar2);
+    bVar5 = iVar4 != 0;
   }
-  return bVar4;
+  return bVar5;
 }
 
 

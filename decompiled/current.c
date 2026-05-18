@@ -49,16 +49,16 @@
 char * __stdcall CurrentState(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   char **in_stack_00000004;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(puVar1 + 0x50) + 8) == 0) {
+  pDVar1 = GetDMScriptRoot();
+  if (*(int *)(pDVar1->exec_context + 8) == 0) {
     in_stack_00000004 = (char **)_System_LStrClr(in_stack_00000004);
   }
   else {
-    puVar1 = GetDMScriptRoot();
-    _System_LStrAsg(in_stack_00000004,*(char **)(*(int *)(*(int *)(puVar1 + 0x50) + 8) + 8));
+    pDVar1 = GetDMScriptRoot();
+    _System_LStrAsg(in_stack_00000004,*(char **)(*(int *)(pDVar1->exec_context + 8) + 8));
   }
   return (char *)in_stack_00000004;
 }
@@ -73,13 +73,13 @@ char * __stdcall CurrentState(void)
 int __stdcall CurrentStateOwner(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(puVar1 + 0x50) + 8) != 0) {
-    puVar1 = GetDMScriptRoot();
-    iVar2 = FUN_008647a0(*(undefined4 *)(*(int *)(puVar1 + 0x50) + 8));
+  pDVar1 = GetDMScriptRoot();
+  if (*(int *)(pDVar1->exec_context + 8) != 0) {
+    pDVar1 = GetDMScriptRoot();
+    iVar2 = FUN_008647a0(*(undefined4 *)(pDVar1->exec_context + 8));
     return iVar2;
   }
   return 0;
@@ -182,10 +182,10 @@ int __stdcall GetCurrentColorTableIndex(void)
 int __stdcall GetCurrentGameMapType(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  return (uint)*(byte *)(*(int *)(puVar1 + 0x4c) + 0x198);
+  pDVar1 = GetDMScriptRoot();
+  return (uint)(byte)pDVar1->submanager->field_0x198;
 }
 
 
@@ -198,11 +198,12 @@ int __stdcall GetCurrentGameMapType(void)
 int __stdcall GetCurrentHDRIndex(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-  return *(int *)(*(int *)(*(int *)(puVar1 + 0x148) + 0x68) + 8);
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+  return *(int *)(*(int *)(*(int *)(puVar2 + 0x148) + 0x68) + 8);
 }
 
 
@@ -215,7 +216,7 @@ int __stdcall GetCurrentHDRIndex(void)
 char * __stdcall GetCurrentMapFileName(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   char *pcVar2;
   undefined4 *in_FS_OFFSET;
   undefined4 in_stack_00000004;
@@ -231,8 +232,8 @@ char * __stdcall GetCurrentMapFileName(void)
   *in_FS_OFFSET = &uStack_14;
   FUN_0047cf44(*(undefined4 *)PTR_DAT_008fc6ac,&local_8);
   pcVar2 = local_8;
-  puVar1 = GetDMScriptRoot();
-  FUN_00846868(pcVar2,*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x7c),in_stack_00000004);
+  pDVar1 = GetDMScriptRoot();
+  FUN_00846868(pcVar2,*(undefined4 *)&pDVar1->submanager->field_0x7c,in_stack_00000004);
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006ac3fb;
   puStack_10 = (undefined1 *)0x6ac3f3;
@@ -250,14 +251,14 @@ char * __stdcall GetCurrentMapFileName(void)
 void __stdcall GetCurrentMouseWorldCoord(float *arayx,float arayy,float arayz)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  *arayx = *(float *)(*(int *)(puVar1 + 0x4c) + 0xc4);
-  puVar1 = GetDMScriptRoot();
-  *(undefined4 *)arayy = *(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0xcc);
-  puVar1 = GetDMScriptRoot();
-  *(float *)arayz = -*(float *)(*(int *)(puVar1 + 0x4c) + 200);
+  pDVar1 = GetDMScriptRoot();
+  *arayx = *(float *)&pDVar1->submanager->field_0xc4;
+  pDVar1 = GetDMScriptRoot();
+  *(undefined4 *)arayy = *(undefined4 *)&pDVar1->submanager->field_0xcc;
+  pDVar1 = GetDMScriptRoot();
+  *(float *)arayz = -*(float *)&pDVar1->submanager->field_0xc8;
   return;
 }
 
@@ -271,11 +272,12 @@ void __stdcall GetCurrentMouseWorldCoord(float *arayx,float arayy,float arayz)
 int __stdcall GetCurrentPHDRIndex(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-  return *(int *)(*(int *)(*(int *)(puVar1 + 0x148) + 0x68) + 8);
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+  return *(int *)(*(int *)(*(int *)(puVar2 + 0x148) + 0x68) + 8);
 }
 
 
@@ -289,6 +291,7 @@ char * __stdcall GetCurrentPlayerName(void)
 
 {
   char cVar1;
+  DMScriptRoot *root;
   undefined *puVar2;
   char **in_stack_00000004;
   
@@ -298,8 +301,8 @@ char * __stdcall GetCurrentPlayerName(void)
     in_stack_00000004 = (char **)_System_LStrClr(in_stack_00000004);
   }
   else {
-    puVar2 = GetDMScriptRoot();
-    puVar2 = GetCurrentExecutionTarget(puVar2);
+    root = GetDMScriptRoot();
+    puVar2 = GetCurrentExecutionTarget((undefined *)root);
     _System_LStrAsg(in_stack_00000004,*(char **)(puVar2 + 0xc));
   }
   return (char *)in_stack_00000004;
@@ -315,10 +318,10 @@ char * __stdcall GetCurrentPlayerName(void)
 int __stdcall GetCurrentResolutionMode(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  return *(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x54) + 0x30) + 0xf8);
+  pDVar1 = GetDMScriptRoot();
+  return *(int *)(*(int *)(*(int *)&pDVar1->submanager->field_0x54 + 0x30) + 0xf8);
 }
 
 
@@ -332,21 +335,21 @@ char * __stdcall GetCurrentStateFileName(void)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   char **in_stack_00000004;
   
-  puVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(puVar2 + 0x50) + 8) != 0) {
-    puVar2 = GetDMScriptRoot();
-    cVar1 = FUN_00864888(*(undefined4 *)(*(int *)(puVar2 + 0x50) + 8));
+  pDVar2 = GetDMScriptRoot();
+  if (*(int *)(pDVar2->exec_context + 8) != 0) {
+    pDVar2 = GetDMScriptRoot();
+    cVar1 = FUN_00864888(*(undefined4 *)(pDVar2->exec_context + 8));
     if (cVar1 != '\0') {
-      puVar2 = GetDMScriptRoot();
-      _System_LStrAsg(in_stack_00000004,*(char **)(*(int *)(*(int *)(puVar2 + 0x50) + 8) + 0x14));
+      pDVar2 = GetDMScriptRoot();
+      _System_LStrAsg(in_stack_00000004,*(char **)(*(int *)(pDVar2->exec_context + 8) + 0x14));
       return (char *)in_stack_00000004;
     }
   }
-  puVar2 = GetDMScriptRoot();
-  _System_LStrAsg(in_stack_00000004,*(char **)(*(int *)(puVar2 + 0x50) + 0x20));
+  pDVar2 = GetDMScriptRoot();
+  _System_LStrAsg(in_stack_00000004,*(char **)(pDVar2->exec_context + 0x20));
   return (char *)in_stack_00000004;
 }
 
@@ -360,10 +363,10 @@ char * __stdcall GetCurrentStateFileName(void)
 int __stdcall GetCurrentStateHandle(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  return *(int *)(*(int *)(puVar1 + 0x50) + 8);
+  pDVar1 = GetDMScriptRoot();
+  return *(int *)(pDVar1->exec_context + 8);
 }
 
 
@@ -376,10 +379,10 @@ int __stdcall GetCurrentStateHandle(void)
 int __stdcall GetCurrentStateIndex(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  return *(int *)(*(int *)(puVar1 + 0x50) + 0xc);
+  pDVar1 = GetDMScriptRoot();
+  return *(int *)(pDVar1->exec_context + 0xc);
 }
 
 
@@ -393,12 +396,12 @@ bool __stdcall GetCurrentStateIsUsedFile(void)
 
 {
   undefined1 uVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   
-  puVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(puVar2 + 0x50) + 8) != 0) {
-    puVar2 = GetDMScriptRoot();
-    uVar1 = FUN_00864888(*(undefined4 *)(*(int *)(puVar2 + 0x50) + 8));
+  pDVar2 = GetDMScriptRoot();
+  if (*(int *)(pDVar2->exec_context + 8) != 0) {
+    pDVar2 = GetDMScriptRoot();
+    uVar1 = FUN_00864888(*(undefined4 *)(pDVar2->exec_context + 8));
     return (bool)uVar1;
   }
   return false;
@@ -414,11 +417,11 @@ bool __stdcall GetCurrentStateIsUsedFile(void)
 char * __stdcall GetCurrentStateMachineFileName(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   char **in_stack_00000004;
   
-  puVar1 = GetDMScriptRoot();
-  _System_LStrAsg(in_stack_00000004,*(char **)(*(int *)(puVar1 + 0x50) + 0x20));
+  pDVar1 = GetDMScriptRoot();
+  _System_LStrAsg(in_stack_00000004,*(char **)(pDVar1->exec_context + 0x20));
   return (char *)in_stack_00000004;
 }
 
@@ -432,10 +435,10 @@ char * __stdcall GetCurrentStateMachineFileName(void)
 int __stdcall GetCurrentStateMachineHandle(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  return *(int *)(puVar1 + 0x50);
+  pDVar1 = GetDMScriptRoot();
+  return (int)pDVar1->exec_context;
 }
 
 
@@ -448,17 +451,17 @@ int __stdcall GetCurrentStateMachineHandle(void)
 char * __stdcall GetCurrentStateName(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   char *pcVar2;
   char **in_stack_00000004;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(puVar1 + 0x50) == 0) {
+  pDVar1 = GetDMScriptRoot();
+  if (pDVar1->exec_context == (undefined *)0x0) {
     pcVar2 = _System_LStrClr(in_stack_00000004);
   }
   else {
-    puVar1 = GetDMScriptRoot();
-    pcVar2 = (char *)FUN_00863b2c(*(undefined4 *)(puVar1 + 0x50),in_stack_00000004);
+    pDVar1 = GetDMScriptRoot();
+    pcVar2 = (char *)FUN_00863b2c(pDVar1->exec_context,in_stack_00000004);
   }
   return pcVar2;
 }
@@ -473,16 +476,16 @@ char * __stdcall GetCurrentStateName(void)
 char * __stdcall GetCurrentStateUsedFileName(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   char **in_stack_00000004;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(puVar1 + 0x50) + 8) == 0) {
+  pDVar1 = GetDMScriptRoot();
+  if (*(int *)(pDVar1->exec_context + 8) == 0) {
     in_stack_00000004 = (char **)_System_LStrClr(in_stack_00000004);
   }
   else {
-    puVar1 = GetDMScriptRoot();
-    _System_LStrAsg(in_stack_00000004,*(char **)(*(int *)(*(int *)(puVar1 + 0x50) + 8) + 0x14));
+    pDVar1 = GetDMScriptRoot();
+    _System_LStrAsg(in_stack_00000004,*(char **)(*(int *)(pDVar1->exec_context + 8) + 0x14));
   }
   return (char *)in_stack_00000004;
 }
@@ -497,14 +500,14 @@ char * __stdcall GetCurrentStateUsedFileName(void)
 float __stdcall GetCurrentTime(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(puVar1 + 0x4c) != 0) {
-    puVar1 = GetDMScriptRoot();
-    puVar1 = *(undefined **)(*(int *)(puVar1 + 0x4c) + 0x70);
+  pDVar1 = GetDMScriptRoot();
+  if (pDVar1->submanager != (TGameSubManager *)0x0) {
+    pDVar1 = GetDMScriptRoot();
+    pDVar1 = (DMScriptRoot *)pDVar1->submanager->cadencer;
   }
-  return (float)puVar1;
+  return (float)pDVar1;
 }
 
 
@@ -517,13 +520,13 @@ float __stdcall GetCurrentTime(void)
 int __stdcall GetCurrentWaterIndex(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(puVar1 + 0x4c) != 0) {
-    puVar1 = GetDMScriptRoot();
-    iVar2 = FUN_00851c50(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x28));
+  pDVar1 = GetDMScriptRoot();
+  if (pDVar1->submanager != (TGameSubManager *)0x0) {
+    pDVar1 = GetDMScriptRoot();
+    iVar2 = FUN_00851c50(*(undefined4 *)(pDVar1->submanager->path_pool_holder + 0x28));
     return iVar2;
   }
   return 0;
@@ -539,17 +542,17 @@ int __stdcall GetCurrentWaterIndex(void)
 char * __stdcall GetCurrentWaterName(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   char *pcVar2;
   char **in_stack_00000004;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(puVar1 + 0x4c) == 0) {
+  pDVar1 = GetDMScriptRoot();
+  if (pDVar1->submanager == (TGameSubManager *)0x0) {
     pcVar2 = _System_LStrClr(in_stack_00000004);
   }
   else {
-    puVar1 = GetDMScriptRoot();
-    pcVar2 = (char *)FUN_00851c0c(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x28),
+    pDVar1 = GetDMScriptRoot();
+    pcVar2 = (char *)FUN_00851c0c(*(undefined4 *)(pDVar1->submanager->path_pool_holder + 0x28),
                                   in_stack_00000004);
   }
   return pcVar2;
@@ -565,11 +568,11 @@ char * __stdcall GetCurrentWaterName(void)
 float __stdcall GetCurrentWaterOffset(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   float fVar2;
   
-  puVar1 = GetDMScriptRoot();
-  fVar2 = (float)FUN_00851cb8(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x28));
+  pDVar1 = GetDMScriptRoot();
+  fVar2 = (float)FUN_00851cb8(*(undefined4 *)(pDVar1->submanager->path_pool_holder + 0x28));
   return fVar2;
 }
 
@@ -601,10 +604,10 @@ void __stdcall SetCurrentColorTableIndex(int index)
 void __stdcall SetCurrentGameMapType(int val)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  *(undefined1 *)(*(int *)(puVar1 + 0x4c) + 0x198) = (undefined1)val;
+  pDVar1 = GetDMScriptRoot();
+  pDVar1->submanager->field_0x198 = (undefined1)val;
   return;
 }
 
@@ -618,11 +621,12 @@ void __stdcall SetCurrentGameMapType(int val)
 void __stdcall SetCurrentHDRIndex(int hdrindex)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-  FUN_005d61b0(*(undefined4 *)(*(int *)(puVar1 + 0x148) + 0x68),hdrindex);
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+  FUN_005d61b0(*(undefined4 *)(*(int *)(puVar2 + 0x148) + 0x68),hdrindex);
   return;
 }
 
@@ -636,11 +640,12 @@ void __stdcall SetCurrentHDRIndex(int hdrindex)
 void __stdcall SetCurrentPHDRIndex(int phdrindex)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-  FUN_005d61b0(*(undefined4 *)(*(int *)(puVar1 + 0x148) + 0x68),phdrindex);
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+  FUN_005d61b0(*(undefined4 *)(*(int *)(puVar2 + 0x148) + 0x68),phdrindex);
   return;
 }
 
@@ -654,14 +659,15 @@ void __stdcall SetCurrentPHDRIndex(int phdrindex)
 void __stdcall SetCurrentScenarioIndex(int index)
 
 {
-  undefined *puVar1;
+  TGameSubManager *pTVar1;
+  undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetPlayersCollection(puVar1);
-  if (puVar1 != (undefined *)0x0) {
-    puVar1 = GetDMScriptRoot();
-    puVar1 = GetPlayersCollection(puVar1);
-    FUN_007a4bbc(*(undefined4 *)(puVar1 + 0x44),index);
+  pTVar1 = (TGameSubManager *)GetDMScriptRoot();
+  puVar2 = GetPlayersCollection(pTVar1);
+  if (puVar2 != (undefined *)0x0) {
+    pTVar1 = (TGameSubManager *)GetDMScriptRoot();
+    puVar2 = GetPlayersCollection(pTVar1);
+    FUN_007a4bbc(*(undefined4 *)(puVar2 + 0x44),index);
   }
   return;
 }
@@ -676,14 +682,15 @@ void __stdcall SetCurrentScenarioIndex(int index)
 void __stdcall SetCurrentScenarioName(char *name)
 
 {
-  undefined *puVar1;
+  TGameSubManager *pTVar1;
+  undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetPlayersCollection(puVar1);
-  if (puVar1 != (undefined *)0x0) {
-    puVar1 = GetDMScriptRoot();
-    puVar1 = GetPlayersCollection(puVar1);
-    FUN_007a4c00(*(undefined4 *)(puVar1 + 0x44),name);
+  pTVar1 = (TGameSubManager *)GetDMScriptRoot();
+  puVar2 = GetPlayersCollection(pTVar1);
+  if (puVar2 != (undefined *)0x0) {
+    pTVar1 = (TGameSubManager *)GetDMScriptRoot();
+    puVar2 = GetPlayersCollection(pTVar1);
+    FUN_007a4c00(*(undefined4 *)(puVar2 + 0x44),name);
   }
   return;
 }
@@ -698,12 +705,12 @@ void __stdcall SetCurrentScenarioName(char *name)
 void __stdcall SetCurrentWaterIndex(int index)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(puVar1 + 0x4c) != 0) {
-    puVar1 = GetDMScriptRoot();
-    FUN_00851c5c(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x28),index);
+  pDVar1 = GetDMScriptRoot();
+  if (pDVar1->submanager != (TGameSubManager *)0x0) {
+    pDVar1 = GetDMScriptRoot();
+    FUN_00851c5c(*(undefined4 *)(pDVar1->submanager->path_pool_holder + 0x28),index);
   }
   return;
 }
@@ -718,12 +725,12 @@ void __stdcall SetCurrentWaterIndex(int index)
 void __stdcall SetCurrentWaterName(char *name)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(puVar1 + 0x4c) != 0) {
-    puVar1 = GetDMScriptRoot();
-    FUN_00851c34(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x28),name);
+  pDVar1 = GetDMScriptRoot();
+  if (pDVar1->submanager != (TGameSubManager *)0x0) {
+    pDVar1 = GetDMScriptRoot();
+    FUN_00851c34(*(undefined4 *)(pDVar1->submanager->path_pool_holder + 0x28),name);
   }
   return;
 }

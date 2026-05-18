@@ -53,7 +53,7 @@ bool __stdcall GetResourceExtOSMFileEnable(void)
 
 
 // --- GetResourceLODActorLibraryCount  @006b4968  body=23  c=0/2 ---
-//   callees: FUN_00425ddc, GetDMScriptRoot
+//   callees: GetDMScriptRoot, _Collection_Count
 
 
 /* DWS-native: function GetResourceLODActorLibraryCount: Integer */
@@ -61,11 +61,11 @@ bool __stdcall GetResourceExtOSMFileEnable(void)
 int __stdcall GetResourceLODActorLibraryCount(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00425ddc(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0xa0));
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = _Collection_Count(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x50 + 0xa0));
   return iVar2;
 }
 
@@ -79,11 +79,11 @@ int __stdcall GetResourceLODActorLibraryCount(void)
 int __stdcall GetResourceLODActorLibraryLibActorHandleByIndex(int index)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00567e34(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0xa0),index);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00567e34(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x50 + 0xa0),index);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -103,13 +103,13 @@ int __stdcall GetResourceLODActorLibraryLibActorHandleByIndex(int index)
 char * __stdcall GetResourceLODActorLibraryLibActorNameByIndex(int index)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   char *pcVar3;
   undefined4 in_stack_00000008;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00567e34(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0xa0),
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00567e34(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x50 + 0xa0),
                        in_stack_00000008);
   if (iVar2 == 0) {
     pcVar3 = _System_LStrClr((char **)index);
@@ -135,7 +135,7 @@ GetResourceTexturesLODBias
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   TGameObject *pTVar3;
   int iVar4;
   int iVar5;
@@ -161,12 +161,12 @@ GetResourceTexturesLODBias
   }
   else {
     puStack_c = &stack0xfffffffc;
-    puVar2 = GetDMScriptRoot();
-    pTVar3 = ValidateGameObjectHandle(puVar2,iVar4);
+    pDVar2 = GetDMScriptRoot();
+    pTVar3 = ValidateGameObjectHandle((undefined *)pDVar2,iVar4);
   }
   if (pTVar3 == (TGameObject *)0x0) {
-    puVar2 = GetDMScriptRoot();
-    iVar4 = FUN_00871580(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x98),matname,
+    pDVar2 = GetDMScriptRoot();
+    iVar4 = FUN_00871580(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x98),matname,
                          matlib);
   }
   else {
@@ -206,16 +206,16 @@ GetResourceTexturesLODBias
 void __stdcall ResourceLODActorLibraryDestroyImposterHandles(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_005682ec(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0xa0));
+  pDVar1 = GetDMScriptRoot();
+  FUN_005682ec(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x50 + 0xa0));
   return;
 }
 
 
 // --- ResourceLODActorLibraryFullReload  @006b4804  body=330  c=0/12 ---
-//   callees: FUN_00425ddc, FUN_00567ab4, FUN_00567db0, FUN_00567e0c, FUN_00567e34, FUN_0078e3e8, FUN_0078edec, FUN_0078f8e4, ... +4 more
+//   callees: FUN_00567ab4, FUN_00567db0, FUN_00567e0c, FUN_00567e34, FUN_0078e3e8, FUN_0078edec, FUN_0078f8e4, FUN_007ced7c, ... +4 more
 
 
 /* DWS-native: procedure ResourceLODActorLibraryFullReload */
@@ -224,26 +224,26 @@ void __stdcall ResourceLODActorLibraryFullReload(void)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   int iVar4;
   undefined4 uVar5;
   int iVar6;
   int iVar7;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = _PlayersCollection_Count(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x60));
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = _PlayersCollection_Count(pDVar2->submanager->players_collection);
   if (-1 < iVar3 + -1) {
     iVar7 = 0;
     do {
-      puVar2 = GetDMScriptRoot();
-      FUN_0078f8e4(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x60),iVar7);
+      pDVar2 = GetDMScriptRoot();
+      FUN_0078f8e4(pDVar2->submanager->players_collection,iVar7);
       iVar4 = FUN_0078edec();
       if (-1 < iVar4 + -1) {
         iVar6 = 0;
         do {
-          puVar2 = GetDMScriptRoot();
-          uVar5 = FUN_0078f8e4(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x60),iVar7);
+          pDVar2 = GetDMScriptRoot();
+          uVar5 = FUN_0078f8e4(pDVar2->submanager->players_collection,iVar7);
           FUN_0078e3e8(uVar5,iVar6);
           FUN_007cedb4();
           iVar6 = iVar6 + 1;
@@ -254,39 +254,39 @@ void __stdcall ResourceLODActorLibraryFullReload(void)
       iVar3 = iVar3 + -1;
     } while (iVar3 != 0);
   }
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00425ddc(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0xa0));
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = _Collection_Count(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0xa0));
   if (-1 < iVar3 + -1) {
     iVar7 = 0;
     do {
-      puVar2 = GetDMScriptRoot();
-      FUN_00567e34(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0xa0),iVar7);
+      pDVar2 = GetDMScriptRoot();
+      FUN_00567e34(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0xa0),iVar7);
       cVar1 = FUN_00567ab4();
       if (cVar1 != '\0') {
-        puVar2 = GetDMScriptRoot();
-        FUN_00567e34(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0xa0),iVar7);
+        pDVar2 = GetDMScriptRoot();
+        FUN_00567e34(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0xa0),iVar7);
         FUN_00567e0c();
-        puVar2 = GetDMScriptRoot();
-        FUN_00567e34(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0xa0),iVar7);
+        pDVar2 = GetDMScriptRoot();
+        FUN_00567e34(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0xa0),iVar7);
         FUN_00567db0();
       }
       iVar7 = iVar7 + 1;
       iVar3 = iVar3 + -1;
     } while (iVar3 != 0);
   }
-  puVar2 = GetDMScriptRoot();
-  iVar3 = _PlayersCollection_Count(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x60));
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = _PlayersCollection_Count(pDVar2->submanager->players_collection);
   if (-1 < iVar3 + -1) {
     iVar7 = 0;
     do {
-      puVar2 = GetDMScriptRoot();
-      FUN_0078f8e4(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x60),iVar7);
+      pDVar2 = GetDMScriptRoot();
+      FUN_0078f8e4(pDVar2->submanager->players_collection,iVar7);
       iVar4 = FUN_0078edec();
       if (-1 < iVar4 + -1) {
         iVar6 = 0;
         do {
-          puVar2 = GetDMScriptRoot();
-          uVar5 = FUN_0078f8e4(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x60),iVar7);
+          pDVar2 = GetDMScriptRoot();
+          uVar5 = FUN_0078f8e4(pDVar2->submanager->players_collection,iVar7);
           FUN_0078e3e8(uVar5,iVar6);
           FUN_007ced7c();
           iVar6 = iVar6 + 1;
@@ -310,30 +310,30 @@ void __stdcall ResourceLODActorLibraryFullReload(void)
 void __stdcall ResourceLODActorLibraryFullRequestPools(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   int iVar3;
   undefined4 uVar4;
   int iVar5;
   int iVar6;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = _PlayersCollection_Count(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60));
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = _PlayersCollection_Count(pDVar1->submanager->players_collection);
   if (-1 < iVar2 + -1) {
     iVar6 = 0;
     do {
-      puVar1 = GetDMScriptRoot();
-      FUN_0078f8e4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60),iVar6);
+      pDVar1 = GetDMScriptRoot();
+      FUN_0078f8e4(pDVar1->submanager->players_collection,iVar6);
       iVar3 = FUN_0078edec();
       if (-1 < iVar3 + -1) {
         iVar5 = 0;
         do {
-          puVar1 = GetDMScriptRoot();
-          uVar4 = FUN_0078f8e4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60),iVar6);
+          pDVar1 = GetDMScriptRoot();
+          uVar4 = FUN_0078f8e4(pDVar1->submanager->players_collection,iVar6);
           FUN_0078e3e8(uVar4,iVar5);
           FUN_007cedb4();
-          puVar1 = GetDMScriptRoot();
-          uVar4 = FUN_0078f8e4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60),iVar6);
+          pDVar1 = GetDMScriptRoot();
+          uVar4 = FUN_0078f8e4(pDVar1->submanager->players_collection,iVar6);
           FUN_0078e3e8(uVar4,iVar5);
           FUN_007ced7c();
           iVar5 = iVar5 + 1;
@@ -357,10 +357,10 @@ void __stdcall ResourceLODActorLibraryFullRequestPools(void)
 void __stdcall ResourceTexturesReload(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_00754088(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x50),1);
+  pDVar1 = GetDMScriptRoot();
+  FUN_00754088(*(undefined4 *)&pDVar1->submanager->field_0x50,1);
   return;
 }
 
@@ -406,7 +406,7 @@ SetResourceTexturesLODBias
           int maxlevel)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   TGameObject *pTVar2;
   int iVar3;
   undefined4 uVar4;
@@ -429,12 +429,12 @@ SetResourceTexturesLODBias
   }
   else {
     puStack_c = &stack0xfffffffc;
-    puVar1 = GetDMScriptRoot();
-    pTVar2 = ValidateGameObjectHandle(puVar1,iVar3);
+    pDVar1 = GetDMScriptRoot();
+    pTVar2 = ValidateGameObjectHandle((undefined *)pDVar1,iVar3);
   }
   if (pTVar2 == (TGameObject *)0x0) {
-    puVar1 = GetDMScriptRoot();
-    iVar3 = FUN_00871580(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x98),matname,
+    pDVar1 = GetDMScriptRoot();
+    iVar3 = FUN_00871580(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x50 + 0x98),matname,
                          matlib);
   }
   else {

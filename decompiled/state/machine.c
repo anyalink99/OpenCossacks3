@@ -165,12 +165,12 @@ void __stdcall StateMachineClearVariables(int handle)
 char * __stdcall StateMachineCurrentState(int handle)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TStateMachine *pTVar1;
   int in_stack_00000008;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateStateMachineHandle(root,in_stack_00000008);
+  pTVar1 = ValidateStateMachineHandle((undefined *)root,in_stack_00000008);
   if ((pTVar1 == (TStateMachine *)0x0) || (pTVar1->current_state == (undefined *)0x0)) {
     handle = (int)_System_LStrClr((char **)handle);
   }
@@ -191,11 +191,11 @@ char * __stdcall StateMachineCurrentState(int handle)
 void __stdcall StateMachineDeleteVariableByIndex(int handle,int index)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TStateMachine *pTVar1;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateStateMachineHandle(root,handle);
+  pTVar1 = ValidateStateMachineHandle((undefined *)root,handle);
   if (pTVar1 != (TStateMachine *)0x0) {
     FUN_0086581c(pTVar1->variables,index);
   }
@@ -212,11 +212,11 @@ void __stdcall StateMachineDeleteVariableByIndex(int handle,int index)
 void __stdcall StateMachineExecuteByInd(int smhnd,int stateind)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TStateMachine *pTVar1;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateStateMachineHandle(root,smhnd);
+  pTVar1 = ValidateStateMachineHandle((undefined *)root,smhnd);
   if (pTVar1 != (TStateMachine *)0x0) {
     FUN_00863934(pTVar1,stateind);
   }
@@ -235,11 +235,11 @@ void __stdcall StateMachineExecuteState(int handle,char *state,int taghandle)
 
 {
   int iVar1;
-  undefined *root;
+  DMScriptRoot *root;
   TStateMachine *pTVar2;
   
   root = GetDMScriptRoot();
-  pTVar2 = ValidateStateMachineHandle(root,handle);
+  pTVar2 = ValidateStateMachineHandle((undefined *)root,handle);
   if (pTVar2 != (TStateMachine *)0x0) {
     iVar1 = pTVar2->taghandle;
     pTVar2->taghandle = taghandle;
@@ -259,18 +259,19 @@ void __stdcall StateMachineExecuteState(int handle,char *state,int taghandle)
 undefined * __stdcall StateMachineGetArgDataByInd(int smhnd,int argind)
 
 {
-  undefined *puVar1;
-  TStateMachine *pTVar2;
+  DMScriptRoot *root;
+  TStateMachine *pTVar1;
+  undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  pTVar2 = ValidateStateMachineHandle(puVar1,smhnd);
-  if ((pTVar2 == (TStateMachine *)0x0) || (*(int *)&pTVar2->field_0x1c == 0)) {
-    puVar1 = (undefined *)0x0;
+  root = GetDMScriptRoot();
+  pTVar1 = ValidateStateMachineHandle((undefined *)root,smhnd);
+  if ((pTVar1 == (TStateMachine *)0x0) || (*(int *)&pTVar1->field_0x1c == 0)) {
+    puVar2 = (undefined *)0x0;
   }
   else {
-    puVar1 = (undefined *)FUN_00866b98(*(undefined4 *)&pTVar2->field_0x1c,argind);
+    puVar2 = (undefined *)FUN_00866b98(*(undefined4 *)&pTVar1->field_0x1c,argind);
   }
-  return puVar1;
+  return puVar2;
 }
 
 
@@ -284,12 +285,12 @@ undefined * __stdcall StateMachineGetArgDataByInd(int smhnd,int argind)
 int __stdcall StateMachineGetArgIndByKey(int smhnd,char *key,int size)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TStateMachine *pTVar1;
   int iVar2;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateStateMachineHandle(root,smhnd);
+  pTVar1 = ValidateStateMachineHandle((undefined *)root,smhnd);
   if ((pTVar1 == (TStateMachine *)0x0) || (*(int *)&pTVar1->field_0x1c == 0)) {
     iVar2 = -1;
   }
@@ -311,12 +312,12 @@ void __stdcall
 StateMachineGetArgInfoByInd(int smhnd,int argind,char **key,int *size,char **typ,bool *enbl)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TStateMachine *pTVar1;
   int iVar2;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateStateMachineHandle(root,smhnd);
+  pTVar1 = ValidateStateMachineHandle((undefined *)root,smhnd);
   if ((pTVar1 == (TStateMachine *)0x0) || (*(int *)&pTVar1->field_0x1c == 0)) {
     _System_LStrClr(key);
     *size = 0;
@@ -351,13 +352,13 @@ StateMachineGetArgInfoByInd(int smhnd,int argind,char **key,int *size,char **typ
 char * __stdcall StateMachineGetArgKeyByInd(int smhnd,int argind)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TStateMachine *pTVar1;
   int iVar2;
   undefined4 in_stack_0000000c;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateStateMachineHandle(root,argind);
+  pTVar1 = ValidateStateMachineHandle((undefined *)root,argind);
   if ((pTVar1 == (TStateMachine *)0x0) || (*(int *)&pTVar1->field_0x1c == 0)) {
     smhnd = (int)_System_LStrClr((char **)smhnd);
   }
@@ -383,12 +384,12 @@ char * __stdcall StateMachineGetArgKeyByInd(int smhnd,int argind)
 int __stdcall StateMachineGetArgsCount(int smhnd)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TStateMachine *pTVar1;
   int iVar2;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateStateMachineHandle(root,smhnd);
+  pTVar1 = ValidateStateMachineHandle((undefined *)root,smhnd);
   if ((pTVar1 == (TStateMachine *)0x0) || (*(int *)&pTVar1->field_0x1c == 0)) {
     iVar2 = 0;
   }
@@ -410,11 +411,11 @@ bool __stdcall StateMachineGetBoolValueByIndex(int handle,int index)
 
 {
   undefined1 uVar1;
-  undefined *root;
+  DMScriptRoot *root;
   TStateMachine *pTVar2;
   
   root = GetDMScriptRoot();
-  pTVar2 = ValidateStateMachineHandle(root,handle);
+  pTVar2 = ValidateStateMachineHandle((undefined *)root,handle);
   if (pTVar2 == (TStateMachine *)0x0) {
     uVar1 = 0;
   }
@@ -436,11 +437,11 @@ bool __stdcall StateMachineGetBoolValueByName(int handle,char *name)
 
 {
   undefined1 uVar1;
-  undefined *root;
+  DMScriptRoot *root;
   TStateMachine *pTVar2;
   
   root = GetDMScriptRoot();
-  pTVar2 = ValidateStateMachineHandle(root,handle);
+  pTVar2 = ValidateStateMachineHandle((undefined *)root,handle);
   if (pTVar2 == (TStateMachine *)0x0) {
     uVar1 = 0;
   }
@@ -460,12 +461,12 @@ bool __stdcall StateMachineGetBoolValueByName(int handle,char *name)
 char * __stdcall StateMachineGetFileScript(int handle)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TStateMachine *pTVar1;
   int in_stack_00000008;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateStateMachineHandle(root,in_stack_00000008);
+  pTVar1 = ValidateStateMachineHandle((undefined *)root,in_stack_00000008);
   if (pTVar1 == (TStateMachine *)0x0) {
     handle = (int)_System_LStrClr((char **)handle);
   }
@@ -486,12 +487,12 @@ char * __stdcall StateMachineGetFileScript(int handle)
 float __stdcall StateMachineGetFloatValueByIndex(int handle,int index)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TStateMachine *pTVar1;
   float fVar2;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateStateMachineHandle(root,handle);
+  pTVar1 = ValidateStateMachineHandle((undefined *)root,handle);
   if (pTVar1 == (TStateMachine *)0x0) {
     fVar2 = 0.0;
   }
@@ -512,12 +513,12 @@ float __stdcall StateMachineGetFloatValueByIndex(int handle,int index)
 float __stdcall StateMachineGetFloatValueByName(int handle,char *name)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TStateMachine *pTVar1;
   float fVar2;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateStateMachineHandle(root,handle);
+  pTVar1 = ValidateStateMachineHandle((undefined *)root,handle);
   if (pTVar1 == (TStateMachine *)0x0) {
     fVar2 = 0.0;
   }
@@ -537,11 +538,12 @@ float __stdcall StateMachineGetFloatValueByName(int handle,char *name)
 int __stdcall StateMachineGetGUISMHandle(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
-  return *(int *)(puVar1 + 0x2c0);
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetGUIRoot((undefined *)pDVar1->submanager);
+  return *(int *)(puVar2 + 0x2c0);
 }
 
 
@@ -554,12 +556,12 @@ int __stdcall StateMachineGetGUISMHandle(void)
 int __stdcall StateMachineGetGrpSMHandle(char *racename)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   undefined4 uVar2;
   int iVar3;
   
-  puVar1 = GetDMScriptRoot();
-  uVar2 = FUN_00710068(*(undefined4 *)(puVar1 + 0x4c));
+  pDVar1 = GetDMScriptRoot();
+  uVar2 = FUN_00710068(pDVar1->submanager);
   iVar3 = FUN_00572df0(uVar2,racename);
   if (iVar3 == 0) {
     iVar3 = 0;
@@ -580,12 +582,12 @@ int __stdcall StateMachineGetGrpSMHandle(char *racename)
 int __stdcall StateMachineGetGrpSMHandleByRaceInd(int raceind)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   undefined4 uVar2;
   int iVar3;
   
-  puVar1 = GetDMScriptRoot();
-  uVar2 = FUN_00710068(*(undefined4 *)(puVar1 + 0x4c));
+  pDVar1 = GetDMScriptRoot();
+  uVar2 = FUN_00710068(pDVar1->submanager);
   iVar3 = FUN_00572ddc(uVar2,raceind);
   if (iVar3 == 0) {
     iVar3 = 0;
@@ -607,12 +609,12 @@ int __stdcall StateMachineGetGrpSMHandleByRaceInd(int raceind)
 int __stdcall StateMachineGetIndexByName(int handle,char *name)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TStateMachine *pTVar1;
   int unaff_EBX;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateStateMachineHandle(root,handle);
+  pTVar1 = ValidateStateMachineHandle((undefined *)root,handle);
   if (pTVar1 != (TStateMachine *)0x0) {
     unaff_EBX = FUN_00865338(pTVar1->variables,name);
   }
@@ -630,12 +632,12 @@ int __stdcall StateMachineGetIndexByName(int handle,char *name)
 int __stdcall StateMachineGetIntValueByIndex(int handle,int index)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TStateMachine *pTVar1;
   int iVar2;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateStateMachineHandle(root,handle);
+  pTVar1 = ValidateStateMachineHandle((undefined *)root,handle);
   if (pTVar1 == (TStateMachine *)0x0) {
     iVar2 = 0;
   }
@@ -656,12 +658,12 @@ int __stdcall StateMachineGetIntValueByIndex(int handle,int index)
 int __stdcall StateMachineGetIntValueByName(int handle,char *name)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TStateMachine *pTVar1;
   int iVar2;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateStateMachineHandle(root,handle);
+  pTVar1 = ValidateStateMachineHandle((undefined *)root,handle);
   if (pTVar1 == (TStateMachine *)0x0) {
     iVar2 = 0;
   }
@@ -681,10 +683,10 @@ int __stdcall StateMachineGetIntValueByName(int handle,char *name)
 int __stdcall StateMachineGetMapSMHandle(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  return *(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x58);
+  pDVar1 = GetDMScriptRoot();
+  return *(int *)(pDVar1->submanager->path_pool_holder + 0x58);
 }
 
 
@@ -698,13 +700,13 @@ int __stdcall StateMachineGetMapSMHandle(void)
 char * __stdcall StateMachineGetNameByIndex(int handle,int index)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TStateMachine *pTVar1;
   char *pcVar2;
   undefined4 in_stack_0000000c;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateStateMachineHandle(root,index);
+  pTVar1 = ValidateStateMachineHandle((undefined *)root,index);
   pcVar2 = (char *)0x0;
   if (pTVar1 != (TStateMachine *)0x0) {
     pcVar2 = (char *)FUN_00864484(pTVar1,in_stack_0000000c,handle);
@@ -722,13 +724,13 @@ char * __stdcall StateMachineGetNameByIndex(int handle,int index)
 int __stdcall StateMachineGetObjSMHandle(char *racename,char *basename)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   undefined4 uVar2;
   int iVar3;
   int iVar4;
   
-  puVar1 = GetDMScriptRoot();
-  uVar2 = FUN_00710068(*(undefined4 *)(puVar1 + 0x4c));
+  pDVar1 = GetDMScriptRoot();
+  uVar2 = FUN_00710068(pDVar1->submanager);
   iVar3 = FUN_00572e40(uVar2,racename,basename);
   if (((iVar3 != 0) && (iVar4 = FUN_00573ad8(iVar3), iVar4 != 0)) &&
      (iVar4 = FUN_00573ad8(iVar3), *(int *)(iVar4 + 0x28) != 0)) {
@@ -749,13 +751,13 @@ int __stdcall StateMachineGetObjSMHandle(char *racename,char *basename)
 int __stdcall StateMachineGetObjSMHandleByRaceInd(int raceind,char *basename)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   undefined4 uVar2;
   int iVar3;
   int iVar4;
   
-  puVar1 = GetDMScriptRoot();
-  uVar2 = FUN_00710068(*(undefined4 *)(puVar1 + 0x4c));
+  pDVar1 = GetDMScriptRoot();
+  uVar2 = FUN_00710068(pDVar1->submanager);
   iVar3 = FUN_00572ddc(uVar2,raceind);
   if ((((iVar3 != 0) && (iVar3 = FUN_00572b04(iVar3,basename), iVar3 != 0)) &&
       (iVar4 = FUN_00573ad8(iVar3), iVar4 != 0)) &&
@@ -776,12 +778,12 @@ int __stdcall StateMachineGetObjSMHandleByRaceInd(int raceind,char *basename)
 int __stdcall StateMachineGetOwnerHndByHandle(int smhnd)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TStateMachine *pTVar1;
   int iVar2;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateStateMachineHandle(root,smhnd);
+  pTVar1 = ValidateStateMachineHandle((undefined *)root,smhnd);
   if (pTVar1 == (TStateMachine *)0x0) {
     iVar2 = 0;
   }
@@ -801,12 +803,12 @@ int __stdcall StateMachineGetOwnerHndByHandle(int smhnd)
 int __stdcall StateMachineGetPlrSMHandle(char *racename)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   undefined4 uVar2;
   int iVar3;
   
-  puVar1 = GetDMScriptRoot();
-  uVar2 = FUN_00710068(*(undefined4 *)(puVar1 + 0x4c));
+  pDVar1 = GetDMScriptRoot();
+  uVar2 = FUN_00710068(pDVar1->submanager);
   iVar3 = FUN_00572df0(uVar2,racename);
   if (iVar3 == 0) {
     iVar3 = 0;
@@ -827,12 +829,12 @@ int __stdcall StateMachineGetPlrSMHandle(char *racename)
 int __stdcall StateMachineGetPlrSMHandleByRaceInd(int raceind)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   undefined4 uVar2;
   int iVar3;
   
-  puVar1 = GetDMScriptRoot();
-  uVar2 = FUN_00710068(*(undefined4 *)(puVar1 + 0x4c));
+  pDVar1 = GetDMScriptRoot();
+  uVar2 = FUN_00710068(pDVar1->submanager);
   iVar3 = FUN_00572ddc(uVar2,raceind);
   if (iVar3 == 0) {
     iVar3 = 0;
@@ -853,12 +855,12 @@ int __stdcall StateMachineGetPlrSMHandleByRaceInd(int raceind)
 int __stdcall StateMachineGetStateHndByInd(int smhnd,int stateind)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TStateMachine *pTVar1;
   int iVar2;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateStateMachineHandle(root,smhnd);
+  pTVar1 = ValidateStateMachineHandle((undefined *)root,smhnd);
   if (pTVar1 == (TStateMachine *)0x0) {
     iVar2 = 0;
   }
@@ -879,12 +881,12 @@ int __stdcall StateMachineGetStateHndByInd(int smhnd,int stateind)
 int __stdcall StateMachineGetStateHndByName(int smhnd,char *statename)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TStateMachine *pTVar1;
   int iVar2;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateStateMachineHandle(root,smhnd);
+  pTVar1 = ValidateStateMachineHandle((undefined *)root,smhnd);
   if (pTVar1 == (TStateMachine *)0x0) {
     iVar2 = 0;
   }
@@ -905,12 +907,12 @@ int __stdcall StateMachineGetStateHndByName(int smhnd,char *statename)
 int __stdcall StateMachineGetStateIndByName(int smhnd,char *statename)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TStateMachine *pTVar1;
   int iVar2;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateStateMachineHandle(root,smhnd);
+  pTVar1 = ValidateStateMachineHandle((undefined *)root,smhnd);
   if (pTVar1 == (TStateMachine *)0x0) {
     iVar2 = -1;
   }
@@ -930,13 +932,13 @@ int __stdcall StateMachineGetStateIndByName(int smhnd,char *statename)
 char * __stdcall StateMachineGetStateNameByInd(int smhnd,int stateind)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TStateMachine *pTVar1;
   char *pcVar2;
   undefined4 in_stack_0000000c;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateStateMachineHandle(root,stateind);
+  pTVar1 = ValidateStateMachineHandle((undefined *)root,stateind);
   if (pTVar1 == (TStateMachine *)0x0) {
     pcVar2 = _System_LStrClr((char **)smhnd);
   }
@@ -957,13 +959,13 @@ char * __stdcall StateMachineGetStateNameByInd(int smhnd,int stateind)
 char * __stdcall StateMachineGetValueByIndex(int handle,int index)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TStateMachine *pTVar1;
   char *pcVar2;
   undefined4 in_stack_0000000c;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateStateMachineHandle(root,index);
+  pTVar1 = ValidateStateMachineHandle((undefined *)root,index);
   if (pTVar1 == (TStateMachine *)0x0) {
     pcVar2 = _System_LStrClr((char **)handle);
   }
@@ -984,13 +986,13 @@ char * __stdcall StateMachineGetValueByIndex(int handle,int index)
 char * __stdcall StateMachineGetValueByName(int handle,char *name)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TStateMachine *pTVar1;
   char *pcVar2;
   undefined4 in_stack_0000000c;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateStateMachineHandle(root,(int)name);
+  pTVar1 = ValidateStateMachineHandle((undefined *)root,(int)name);
   if (pTVar1 == (TStateMachine *)0x0) {
     pcVar2 = _System_LStrClr((char **)handle);
   }
@@ -1010,12 +1012,12 @@ char * __stdcall StateMachineGetValueByName(int handle,char *name)
 int __stdcall StateMachineGetVarsCount(int handle)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TStateMachine *pTVar1;
   int iVar2;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateStateMachineHandle(root,handle);
+  pTVar1 = ValidateStateMachineHandle((undefined *)root,handle);
   if (pTVar1 == (TStateMachine *)0x0) {
     iVar2 = 0;
   }
@@ -1035,11 +1037,11 @@ int __stdcall StateMachineGetVarsCount(int handle)
 int __stdcall StateMachineGlobalCodeSize(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0071828c(*(undefined4 *)(puVar1 + 0x4c));
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0071828c(pDVar1->submanager);
   return iVar2;
 }
 
@@ -1053,11 +1055,11 @@ int __stdcall StateMachineGlobalCodeSize(void)
 int __stdcall StateMachineGlobalInstrSize(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0071827c(*(undefined4 *)(puVar1 + 0x4c));
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0071827c(pDVar1->submanager);
   return iVar2;
 }
 
@@ -1073,18 +1075,18 @@ void __stdcall
 StateMachineGlobalVariablesLoadFromParser(int handle,char *justkey,bool excludeprivate,bool findkey)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   uint uVar3;
   uint uVar4;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070643c(puVar1,handle);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0070643c(pDVar1,handle);
   if (iVar2 != 0) {
     uVar3 = (uint)excludeprivate;
     uVar4 = (uint)findkey;
-    puVar1 = GetDMScriptRoot();
-    FUN_0070a708(puVar1,iVar2,justkey,uVar4,uVar3);
+    pDVar1 = GetDMScriptRoot();
+    FUN_0070a708(pDVar1,iVar2,justkey,uVar4,uVar3);
   }
   return;
 }
@@ -1101,14 +1103,14 @@ void __stdcall
 StateMachineGlobalVariablesLoadFromStack(int statemachinehandle,char *keyclass,char *keyvar)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   TStateMachine *pTVar2;
   
-  puVar1 = GetDMScriptRoot();
-  pTVar2 = ValidateStateMachineHandle(puVar1,statemachinehandle);
+  pDVar1 = GetDMScriptRoot();
+  pTVar2 = ValidateStateMachineHandle((undefined *)pDVar1,statemachinehandle);
   if (pTVar2 != (TStateMachine *)0x0) {
-    puVar1 = GetDMScriptRoot();
-    FUN_0070a7f0(puVar1,pTVar2->variables,keyclass,keyvar);
+    pDVar1 = GetDMScriptRoot();
+    FUN_0070a7f0(pDVar1,pTVar2->variables,keyclass,keyvar);
   }
   return;
 }
@@ -1125,20 +1127,20 @@ void __stdcall
 StateMachineGlobalVariablesSaveToParser(int handle,char *justkey,bool excludeprivate,bool addchild)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   uint uVar3;
   uint uVar4;
   undefined4 uVar5;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070643c(puVar1,handle);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0070643c(pDVar1,handle);
   if (iVar2 != 0) {
     uVar5 = 1;
     uVar3 = (uint)excludeprivate;
     uVar4 = (uint)addchild;
-    puVar1 = GetDMScriptRoot();
-    FUN_0070a50c(puVar1,iVar2,justkey,uVar4,uVar3,uVar5);
+    pDVar1 = GetDMScriptRoot();
+    FUN_0070a50c(pDVar1,iVar2,justkey,uVar4,uVar3,uVar5);
   }
   return;
 }
@@ -1155,14 +1157,14 @@ void __stdcall
 StateMachineGlobalVariablesSaveToStack(int statemachinehandle,char *keyclass,char *keyvar)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   TStateMachine *pTVar2;
   
-  puVar1 = GetDMScriptRoot();
-  pTVar2 = ValidateStateMachineHandle(puVar1,statemachinehandle);
+  pDVar1 = GetDMScriptRoot();
+  pTVar2 = ValidateStateMachineHandle((undefined *)pDVar1,statemachinehandle);
   if (pTVar2 != (TStateMachine *)0x0) {
-    puVar1 = GetDMScriptRoot();
-    FUN_0070a970(puVar1,pTVar2->variables,keyclass,keyvar);
+    pDVar1 = GetDMScriptRoot();
+    FUN_0070a970(pDVar1,pTVar2->variables,keyclass,keyvar);
   }
   return;
 }
@@ -1177,12 +1179,12 @@ StateMachineGlobalVariablesSaveToStack(int statemachinehandle,char *keyclass,cha
 char * __stdcall StateMachineLibraryCodeMD5Checksum(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   char *pcVar2;
   undefined4 in_stack_00000004;
   
-  puVar1 = GetDMScriptRoot();
-  pcVar2 = (char *)FUN_00718138(*(undefined4 *)(puVar1 + 0x4c),in_stack_00000004);
+  pDVar1 = GetDMScriptRoot();
+  pcVar2 = (char *)FUN_00718138(pDVar1->submanager,in_stack_00000004);
   return pcVar2;
 }
 
@@ -1196,11 +1198,11 @@ char * __stdcall StateMachineLibraryCodeMD5Checksum(void)
 int __stdcall StateMachineLibraryCodeSize(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00718234(*(undefined4 *)(puVar1 + 0x4c));
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00718234(pDVar1->submanager);
   return iVar2;
 }
 
@@ -1214,32 +1216,32 @@ int __stdcall StateMachineLibraryCodeSize(void)
 void __stdcall StateMachineLibraryCompile(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
-  int iVar3;
+  undefined *puVar3;
   int iVar4;
   int iVar5;
   int *piVar6;
   int iVar7;
   int local_14;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0056a934(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x4c));
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0056a934(*(undefined4 *)&pDVar1->submanager->field_0x4c);
   if (-1 < iVar2 + -1) {
     local_14 = 0;
     do {
-      puVar1 = GetDMScriptRoot();
-      iVar3 = FUN_0056a8a0(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x4c),local_14);
-      puVar1 = GetDMScriptRoot();
-      if (iVar3 == *(int *)(puVar1 + 0x50)) {
-        iVar4 = _StateMachine_GetStateCount(iVar3);
+      pDVar1 = GetDMScriptRoot();
+      puVar3 = (undefined *)FUN_0056a8a0(*(undefined4 *)&pDVar1->submanager->field_0x4c,local_14);
+      pDVar1 = GetDMScriptRoot();
+      if (puVar3 == pDVar1->exec_context) {
+        iVar4 = _StateMachine_GetStateCount(puVar3);
         if (-1 < iVar4 + -1) {
           iVar7 = 0;
           do {
-            iVar5 = _StateMachine_GetStateByIndex(iVar3,iVar7);
-            puVar1 = GetDMScriptRoot();
-            if (iVar5 != *(int *)(*(int *)(puVar1 + 0x50) + 8)) {
-              piVar6 = (int *)_StateMachine_GetStateByIndex(iVar3,iVar7);
+            iVar5 = _StateMachine_GetStateByIndex(puVar3,iVar7);
+            pDVar1 = GetDMScriptRoot();
+            if (iVar5 != *(int *)(pDVar1->exec_context + 8)) {
+              piVar6 = (int *)_StateMachine_GetStateByIndex(puVar3,iVar7);
               (**(code **)(*piVar6 + 0x20))();
             }
             iVar7 = iVar7 + 1;
@@ -1248,7 +1250,7 @@ void __stdcall StateMachineLibraryCompile(void)
         }
       }
       else {
-        FUN_00863a64(iVar3);
+        FUN_00863a64(puVar3);
       }
       local_14 = local_14 + 1;
       iVar2 = iVar2 + -1;
@@ -1267,32 +1269,32 @@ void __stdcall StateMachineLibraryCompile(void)
 void __stdcall StateMachineLibraryFlush(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
-  int iVar3;
+  undefined *puVar3;
   int iVar4;
   int iVar5;
   int *piVar6;
   int iVar7;
   int local_14;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0056a934(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x4c));
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0056a934(*(undefined4 *)&pDVar1->submanager->field_0x4c);
   if (-1 < iVar2 + -1) {
     local_14 = 0;
     do {
-      puVar1 = GetDMScriptRoot();
-      iVar3 = FUN_0056a8a0(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x4c),local_14);
-      puVar1 = GetDMScriptRoot();
-      if (iVar3 == *(int *)(puVar1 + 0x50)) {
-        iVar4 = _StateMachine_GetStateCount(iVar3);
+      pDVar1 = GetDMScriptRoot();
+      puVar3 = (undefined *)FUN_0056a8a0(*(undefined4 *)&pDVar1->submanager->field_0x4c,local_14);
+      pDVar1 = GetDMScriptRoot();
+      if (puVar3 == pDVar1->exec_context) {
+        iVar4 = _StateMachine_GetStateCount(puVar3);
         if (-1 < iVar4 + -1) {
           iVar7 = 0;
           do {
-            iVar5 = _StateMachine_GetStateByIndex(iVar3,iVar7);
-            puVar1 = GetDMScriptRoot();
-            if (iVar5 != *(int *)(*(int *)(puVar1 + 0x50) + 8)) {
-              piVar6 = (int *)_StateMachine_GetStateByIndex(iVar3,iVar7);
+            iVar5 = _StateMachine_GetStateByIndex(puVar3,iVar7);
+            pDVar1 = GetDMScriptRoot();
+            if (iVar5 != *(int *)(pDVar1->exec_context + 8)) {
+              piVar6 = (int *)_StateMachine_GetStateByIndex(puVar3,iVar7);
               (**(code **)(*piVar6 + 0x1c))();
             }
             iVar7 = iVar7 + 1;
@@ -1301,7 +1303,7 @@ void __stdcall StateMachineLibraryFlush(void)
         }
       }
       else {
-        FUN_008639fc(iVar3);
+        FUN_008639fc(puVar3);
       }
       local_14 = local_14 + 1;
       iVar2 = iVar2 + -1;
@@ -1320,11 +1322,11 @@ void __stdcall StateMachineLibraryFlush(void)
 int __stdcall StateMachineLibraryGet(char *filename)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0056a880(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x4c),filename);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0056a880(*(undefined4 *)&pDVar1->submanager->field_0x4c,filename);
   return iVar2;
 }
 
@@ -1338,11 +1340,11 @@ int __stdcall StateMachineLibraryGet(char *filename)
 int __stdcall StateMachineLibraryGetOrAdd(char *filename)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0056a838(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x4c),filename);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0056a838(*(undefined4 *)&pDVar1->submanager->field_0x4c,filename);
   return iVar2;
 }
 
@@ -1357,12 +1359,12 @@ int __stdcall StateMachineLibraryGetOrAdd(char *filename)
 int __stdcall StateMachineLibraryGetOrAddExt(char *filename,bool compile,char *compilestate)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   int *piVar3;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0056a838(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x4c),filename);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0056a838(*(undefined4 *)&pDVar1->submanager->field_0x4c,filename);
   if (iVar2 != 0 && compile) {
     if (compilestate == (char *)0x0) {
       FUN_00863a64(iVar2);
@@ -1387,12 +1389,12 @@ int __stdcall StateMachineLibraryGetOrAddExt(char *filename,bool compile,char *c
 char * __stdcall StateMachineLibraryInstrMD5Checksum(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   char *pcVar2;
   undefined4 in_stack_00000004;
   
-  puVar1 = GetDMScriptRoot();
-  pcVar2 = (char *)FUN_00718068(*(undefined4 *)(puVar1 + 0x4c),in_stack_00000004);
+  pDVar1 = GetDMScriptRoot();
+  pcVar2 = (char *)FUN_00718068(pDVar1->submanager,in_stack_00000004);
   return pcVar2;
 }
 
@@ -1406,11 +1408,11 @@ char * __stdcall StateMachineLibraryInstrMD5Checksum(void)
 int __stdcall StateMachineLibraryInstrSize(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007181f0(*(undefined4 *)(puVar1 + 0x4c));
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007181f0(pDVar1->submanager);
   return iVar2;
 }
 
@@ -1445,32 +1447,32 @@ void __stdcall StateMachineLoadGlobal(void)
 
 {
   undefined4 uVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
-  int iVar4;
+  undefined *puVar4;
   int iVar5;
   int iVar6;
   int *piVar7;
   int iVar8;
   int local_14;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0056a934(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x4c));
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0056a934(*(undefined4 *)&pDVar2->submanager->field_0x4c);
   if (-1 < iVar3 + -1) {
     local_14 = 0;
     do {
-      puVar2 = GetDMScriptRoot();
-      iVar4 = FUN_0056a8a0(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x4c),local_14);
-      puVar2 = GetDMScriptRoot();
-      if (iVar4 == *(int *)(puVar2 + 0x50)) {
-        iVar5 = _StateMachine_GetStateCount(iVar4);
+      pDVar2 = GetDMScriptRoot();
+      puVar4 = (undefined *)FUN_0056a8a0(*(undefined4 *)&pDVar2->submanager->field_0x4c,local_14);
+      pDVar2 = GetDMScriptRoot();
+      if (puVar4 == pDVar2->exec_context) {
+        iVar5 = _StateMachine_GetStateCount(puVar4);
         if (-1 < iVar5 + -1) {
           iVar8 = 0;
           do {
-            iVar6 = _StateMachine_GetStateByIndex(iVar4,iVar8);
-            puVar2 = GetDMScriptRoot();
-            if (iVar6 != *(int *)(*(int *)(puVar2 + 0x50) + 8)) {
-              piVar7 = (int *)_StateMachine_GetStateByIndex(iVar4,iVar8);
+            iVar6 = _StateMachine_GetStateByIndex(puVar4,iVar8);
+            pDVar2 = GetDMScriptRoot();
+            if (iVar6 != *(int *)(pDVar2->exec_context + 8)) {
+              piVar7 = (int *)_StateMachine_GetStateByIndex(puVar4,iVar8);
               (**(code **)(*piVar7 + 0x1c))();
             }
             iVar8 = iVar8 + 1;
@@ -1479,16 +1481,16 @@ void __stdcall StateMachineLoadGlobal(void)
         }
       }
       else {
-        FUN_008639fc(iVar4);
+        FUN_008639fc(puVar4);
       }
       local_14 = local_14 + 1;
       iVar3 = iVar3 + -1;
     } while (iVar3 != 0);
   }
-  puVar2 = GetDMScriptRoot();
-  uVar1 = *(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x148);
-  puVar2 = GetDMScriptRoot();
-  FUN_00707ddc(puVar2,uVar1,1);
+  pDVar2 = GetDMScriptRoot();
+  uVar1 = *(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x148);
+  pDVar2 = GetDMScriptRoot();
+  FUN_00707ddc(pDVar2,uVar1,1);
   return;
 }
 
@@ -1503,7 +1505,7 @@ void __stdcall StateMachineRegisterUnitsToLog(bool funcs,bool consts,bool vars,b
 
 {
   undefined *obj;
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   int *piVar3;
   int iVar4;
@@ -1536,15 +1538,15 @@ void __stdcall StateMachineRegisterUnitsToLog(bool funcs,bool consts,bool vars,b
   local_30 = 0x6c4691;
   obj = (undefined *)FUN_0051fcfc(&PTR_FUN_0051eb58,1,0);
   local_2c = (char *)0x6c4699;
-  puVar1 = GetDMScriptRoot();
+  pDVar1 = GetDMScriptRoot();
   local_2c = (char *)0x6c46a3;
-  FUN_0089dd90(obj,puVar1);
+  _Collection_Add(obj,pDVar1);
   local_10 = *(int *)(obj + 0xc);
   if (-1 < local_10 + -1) {
     local_8 = 0;
     do {
       local_2c = (char *)0x6c46c8;
-      iVar4 = FUN_0089df30(obj,local_8);
+      iVar4 = _Collection_GetItem(obj,local_8);
       local_2c = "---- ";
       local_30 = *(undefined4 *)(iVar4 + 4);
       local_34 = " ----";
@@ -1653,11 +1655,12 @@ void __stdcall StateMachineReloadGUI(void)
 {
   char *pcVar1;
   undefined *obj;
-  undefined *puVar2;
-  int iVar3;
+  DMScriptRoot *pDVar2;
+  undefined *puVar3;
   int iVar4;
-  undefined4 uVar5;
-  int *piVar6;
+  int iVar5;
+  undefined4 uVar6;
+  int *piVar7;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_24;
   undefined1 *puStack_20;
@@ -1672,37 +1675,37 @@ void __stdcall StateMachineReloadGUI(void)
   uStack_24 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_24;
   obj = (undefined *)FUN_00862740(&DAT_008624a8,1);
-  puVar2 = GetDMScriptRoot();
-  puVar2 = GetGUIRoot(*(undefined **)(puVar2 + 0x4c));
-  FUN_0076b7cc(puVar2,&local_8);
+  pDVar2 = GetDMScriptRoot();
+  puVar3 = GetGUIRoot((undefined *)pDVar2->submanager);
+  FUN_0076b7cc(puVar3,&local_8);
   FUN_00862854(obj,local_8);
-  iVar3 = _StateMachine_GetStateCount(obj);
-  puVar2 = GetDMScriptRoot();
-  puVar2 = GetGUIRoot(*(undefined **)(puVar2 + 0x4c));
-  iVar4 = _StateMachine_GetStateCount(*(undefined4 *)(puVar2 + 0x2c0));
-  if (iVar3 == iVar4) {
-    iVar3 = _StateMachine_GetStateCount(obj);
-    if (-1 < iVar3 + -1) {
-      iVar4 = 0;
+  iVar4 = _StateMachine_GetStateCount(obj);
+  pDVar2 = GetDMScriptRoot();
+  puVar3 = GetGUIRoot((undefined *)pDVar2->submanager);
+  iVar5 = _StateMachine_GetStateCount(*(undefined4 *)(puVar3 + 0x2c0));
+  if (iVar4 == iVar5) {
+    iVar4 = _StateMachine_GetStateCount(obj);
+    if (-1 < iVar4 + -1) {
+      iVar5 = 0;
       do {
-        uVar5 = _StateMachine_GetStateByIndex(obj,iVar4);
-        puVar2 = GetDMScriptRoot();
-        puVar2 = GetGUIRoot(*(undefined **)(puVar2 + 0x4c));
-        piVar6 = (int *)_StateMachine_GetStateByIndex(*(undefined4 *)(puVar2 + 0x2c0),iVar4);
-        (**(code **)(*piVar6 + 4))(piVar6,uVar5);
-        iVar4 = iVar4 + 1;
-        iVar3 = iVar3 + -1;
-      } while (iVar3 != 0);
+        uVar6 = _StateMachine_GetStateByIndex(obj,iVar5);
+        pDVar2 = GetDMScriptRoot();
+        puVar3 = GetGUIRoot((undefined *)pDVar2->submanager);
+        piVar7 = (int *)_StateMachine_GetStateByIndex(*(undefined4 *)(puVar3 + 0x2c0),iVar5);
+        (**(code **)(*piVar7 + 4))(piVar7,uVar6);
+        iVar5 = iVar5 + 1;
+        iVar4 = iVar4 + -1;
+      } while (iVar4 != 0);
     }
   }
   else {
-    puVar2 = GetDMScriptRoot();
-    puVar2 = GetGUIRoot(*(undefined **)(puVar2 + 0x4c));
-    FUN_0076b7cc(puVar2,&local_c);
+    pDVar2 = GetDMScriptRoot();
+    puVar3 = GetGUIRoot((undefined *)pDVar2->submanager);
+    FUN_0076b7cc(puVar3,&local_c);
     pcVar1 = local_c;
-    puVar2 = GetDMScriptRoot();
-    puVar2 = GetGUIRoot(*(undefined **)(puVar2 + 0x4c));
-    FUN_00862854(*(undefined4 *)(puVar2 + 0x2c0),pcVar1);
+    pDVar2 = GetDMScriptRoot();
+    puVar3 = GetGUIRoot((undefined *)pDVar2->submanager);
+    FUN_00862854(*(undefined4 *)(puVar3 + 0x2c0),pcVar1);
   }
   _TObject_Free(obj);
   *in_FS_OFFSET = uStack_24;
@@ -1723,32 +1726,32 @@ void __stdcall StateMachineReloadGlobal(void)
 
 {
   undefined4 uVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
-  int iVar4;
+  undefined *puVar4;
   int iVar5;
   int iVar6;
   int *piVar7;
   int iVar8;
   int local_14;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0056a934(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x4c));
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0056a934(*(undefined4 *)&pDVar2->submanager->field_0x4c);
   if (-1 < iVar3 + -1) {
     local_14 = 0;
     do {
-      puVar2 = GetDMScriptRoot();
-      iVar4 = FUN_0056a8a0(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x4c),local_14);
-      puVar2 = GetDMScriptRoot();
-      if (iVar4 == *(int *)(puVar2 + 0x50)) {
-        iVar5 = _StateMachine_GetStateCount(iVar4);
+      pDVar2 = GetDMScriptRoot();
+      puVar4 = (undefined *)FUN_0056a8a0(*(undefined4 *)&pDVar2->submanager->field_0x4c,local_14);
+      pDVar2 = GetDMScriptRoot();
+      if (puVar4 == pDVar2->exec_context) {
+        iVar5 = _StateMachine_GetStateCount(puVar4);
         if (-1 < iVar5 + -1) {
           iVar8 = 0;
           do {
-            iVar6 = _StateMachine_GetStateByIndex(iVar4,iVar8);
-            puVar2 = GetDMScriptRoot();
-            if (iVar6 != *(int *)(*(int *)(puVar2 + 0x50) + 8)) {
-              piVar7 = (int *)_StateMachine_GetStateByIndex(iVar4,iVar8);
+            iVar6 = _StateMachine_GetStateByIndex(puVar4,iVar8);
+            pDVar2 = GetDMScriptRoot();
+            if (iVar6 != *(int *)(pDVar2->exec_context + 8)) {
+              piVar7 = (int *)_StateMachine_GetStateByIndex(puVar4,iVar8);
               (**(code **)(*piVar7 + 0x1c))();
             }
             iVar8 = iVar8 + 1;
@@ -1757,16 +1760,16 @@ void __stdcall StateMachineReloadGlobal(void)
         }
       }
       else {
-        FUN_008639fc(iVar4);
+        FUN_008639fc(puVar4);
       }
       local_14 = local_14 + 1;
       iVar3 = iVar3 + -1;
     } while (iVar3 != 0);
   }
-  puVar2 = GetDMScriptRoot();
-  uVar1 = *(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x148);
-  puVar2 = GetDMScriptRoot();
-  FUN_00707ddc(puVar2,uVar1,1);
+  pDVar2 = GetDMScriptRoot();
+  uVar1 = *(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x148);
+  pDVar2 = GetDMScriptRoot();
+  FUN_00707ddc(pDVar2,uVar1,1);
   return;
 }
 
@@ -1780,10 +1783,10 @@ void __stdcall StateMachineReloadGlobal(void)
 void __stdcall StateMachineReloadLibrary(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_0056aa68(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x4c));
+  pDVar1 = GetDMScriptRoot();
+  FUN_0056aa68(*(undefined4 *)&pDVar1->submanager->field_0x4c);
   return;
 }
 
@@ -1797,16 +1800,16 @@ void __stdcall StateMachineReloadLibrary(void)
 void __stdcall StateMachineReloadScript(char *filescript)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_0056aa4c(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x4c),filescript);
+  pDVar1 = GetDMScriptRoot();
+  FUN_0056aa4c(*(undefined4 *)&pDVar1->submanager->field_0x4c,filescript);
   return;
 }
 
 
 // --- StateMachineSetArgDataByInd  @006c4fbc  body=77  c=0/5 ---
-//   callees: FUN_00403104, FUN_00866bb4, FUN_00866d3c, GetDMScriptRoot, ValidateStateMachineHandle
+//   callees: FUN_00866bb4, FUN_00866d3c, GetDMScriptRoot, ValidateStateMachineHandle, _System_MoveMem
 
 
 /* DWS-native: procedure StateMachineSetArgDataByInd(const smhnd, argind: Integer; data: Pointer) */
@@ -1814,18 +1817,18 @@ void __stdcall StateMachineReloadScript(char *filescript)
 void __stdcall StateMachineSetArgDataByInd(int smhnd,int argind,undefined *data)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TStateMachine *pTVar1;
   int iVar2;
   undefined4 uVar3;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateStateMachineHandle(root,smhnd);
+  pTVar1 = ValidateStateMachineHandle((undefined *)root,smhnd);
   if ((pTVar1 != (TStateMachine *)0x0) && (*(int *)&pTVar1->field_0x1c != 0)) {
     iVar2 = FUN_00866d3c(*(undefined4 *)&pTVar1->field_0x1c,argind);
     if (iVar2 != 0) {
       uVar3 = FUN_00866bb4(*(undefined4 *)&pTVar1->field_0x1c,argind);
-      FUN_00403104(data,uVar3,*(undefined4 *)(iVar2 + 8));
+      _System_MoveMem(data,uVar3,*(undefined4 *)(iVar2 + 8));
     }
   }
   return;
@@ -1842,11 +1845,11 @@ void __stdcall StateMachineSetArgDataByInd(int smhnd,int argind,undefined *data)
 void __stdcall StateMachineSetBoolValueByIndex(int handle,int index,bool value)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TStateMachine *pTVar1;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateStateMachineHandle(root,handle);
+  pTVar1 = ValidateStateMachineHandle((undefined *)root,handle);
   if (pTVar1 != (TStateMachine *)0x0) {
     FUN_0086444c(pTVar1,index,value);
   }
@@ -1864,11 +1867,11 @@ void __stdcall StateMachineSetBoolValueByIndex(int handle,int index,bool value)
 void __stdcall StateMachineSetBoolValueByName(int handle,char *name,bool value)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TStateMachine *pTVar1;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateStateMachineHandle(root,handle);
+  pTVar1 = ValidateStateMachineHandle((undefined *)root,handle);
   if (pTVar1 != (TStateMachine *)0x0) {
     FUN_008641d8(pTVar1,name,value);
   }
@@ -1886,12 +1889,12 @@ void __stdcall StateMachineSetBoolValueByName(int handle,char *name,bool value)
 void __stdcall StateMachineSetFloatValueByIndex(int handle,int index,float value)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TStateMachine *pTVar1;
   undefined4 extraout_ECX;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateStateMachineHandle(root,handle);
+  pTVar1 = ValidateStateMachineHandle((undefined *)root,handle);
   if (pTVar1 != (TStateMachine *)0x0) {
     FUN_0086429c(pTVar1,index,extraout_ECX,value);
   }
@@ -1909,12 +1912,12 @@ void __stdcall StateMachineSetFloatValueByIndex(int handle,int index,float value
 void __stdcall StateMachineSetFloatValueByName(int handle,char *name,float value)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TStateMachine *pTVar1;
   undefined4 extraout_ECX;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateStateMachineHandle(root,handle);
+  pTVar1 = ValidateStateMachineHandle((undefined *)root,handle);
   if (pTVar1 != (TStateMachine *)0x0) {
     FUN_00864040(pTVar1,name,extraout_ECX,value);
   }
@@ -1932,11 +1935,11 @@ void __stdcall StateMachineSetFloatValueByName(int handle,char *name,float value
 void __stdcall StateMachineSetIntValueByIndex(int handle,int index,int value)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TStateMachine *pTVar1;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateStateMachineHandle(root,handle);
+  pTVar1 = ValidateStateMachineHandle((undefined *)root,handle);
   if (pTVar1 != (TStateMachine *)0x0) {
     FUN_00864350(pTVar1,index,value);
   }
@@ -1954,11 +1957,11 @@ void __stdcall StateMachineSetIntValueByIndex(int handle,int index,int value)
 void __stdcall StateMachineSetIntValueByName(int handle,char *name,int value)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TStateMachine *pTVar1;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateStateMachineHandle(root,handle);
+  pTVar1 = ValidateStateMachineHandle((undefined *)root,handle);
   if (pTVar1 != (TStateMachine *)0x0) {
     FUN_008640f4(pTVar1,name,value);
   }
@@ -1976,11 +1979,11 @@ void __stdcall StateMachineSetIntValueByName(int handle,char *name,int value)
 void __stdcall StateMachineSetNameByIndex(int handle,int index,char *name)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TStateMachine *pTVar1;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateStateMachineHandle(root,handle);
+  pTVar1 = ValidateStateMachineHandle((undefined *)root,handle);
   if (pTVar1 != (TStateMachine *)0x0) {
     FUN_008644a0(pTVar1,index,name);
   }
@@ -1998,11 +2001,11 @@ void __stdcall StateMachineSetNameByIndex(int handle,int index,char *name)
 void __stdcall StateMachineSetValueByIndex(int handle,int index,char *value)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TStateMachine *pTVar1;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateStateMachineHandle(root,handle);
+  pTVar1 = ValidateStateMachineHandle((undefined *)root,handle);
   if (pTVar1 != (TStateMachine *)0x0) {
     FUN_0086422c(pTVar1,index,value);
   }
@@ -2020,11 +2023,11 @@ void __stdcall StateMachineSetValueByIndex(int handle,int index,char *value)
 void __stdcall StateMachineSetValueByName(int handle,char *name,char *value)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TStateMachine *pTVar1;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateStateMachineHandle(root,handle);
+  pTVar1 = ValidateStateMachineHandle((undefined *)root,handle);
   if (pTVar1 != (TStateMachine *)0x0) {
     FUN_00863fd0(pTVar1,name,value);
   }
@@ -2041,11 +2044,11 @@ void __stdcall StateMachineSetValueByName(int handle,char *name,char *value)
 void __stdcall StateMachineSetVarsCount(int handle,int count)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TStateMachine *pTVar1;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateStateMachineHandle(root,handle);
+  pTVar1 = ValidateStateMachineHandle((undefined *)root,handle);
   if (pTVar1 != (TStateMachine *)0x0) {
     FUN_008644b8(pTVar1,count);
   }
@@ -2103,11 +2106,11 @@ void __stdcall StateMachineStateAddCodeLine(int handle,char *state,char *codelin
 void __stdcall StateMachineSwitchTo(int handle,char *state)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TStateMachine *pTVar1;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateStateMachineHandle(root,handle);
+  pTVar1 = ValidateStateMachineHandle((undefined *)root,handle);
   if (pTVar1 != (TStateMachine *)0x0) {
     FUN_00863a38(pTVar1,state);
   }

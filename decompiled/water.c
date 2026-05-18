@@ -35,21 +35,20 @@ bool __stdcall GetWater(int i,int j)
   float fVar2;
   undefined4 uVar3;
   uint uVar4;
-  undefined *puVar5;
+  DMScriptRoot *pDVar5;
   int iVar6;
   int iVar7;
   float10 in_ST0;
   float10 in_ST1;
   int local_8;
   
-  puVar5 = GetDMScriptRoot();
-  if ((((*(int *)(puVar5 + 0x4c) != 0) && (-1 < i)) &&
-      (puVar5 = GetDMScriptRoot(), i < *(int *)(*(int *)(*(int *)(puVar5 + 0x4c) + 0x5c) + 8))) &&
+  pDVar5 = GetDMScriptRoot();
+  if ((((pDVar5->submanager != (TGameSubManager *)0x0) && (-1 < i)) &&
+      (pDVar5 = GetDMScriptRoot(), i < *(int *)(pDVar5->submanager->path_pool_holder + 8))) &&
      ((-1 < j &&
-      (puVar5 = GetDMScriptRoot(), j < *(int *)(*(int *)(*(int *)(puVar5 + 0x4c) + 0x5c) + 0xc)))))
-  {
-    puVar5 = GetDMScriptRoot();
-    uVar3 = *(undefined4 *)(*(int *)(*(int *)(puVar5 + 0x4c) + 0x5c) + 0x24);
+      (pDVar5 = GetDMScriptRoot(), j < *(int *)(pDVar5->submanager->path_pool_holder + 0xc))))) {
+    pDVar5 = GetDMScriptRoot();
+    uVar3 = *(undefined4 *)(pDVar5->submanager->path_pool_holder + 0x24);
     local_8 = FUN_0073b8dc(uVar3);
     if (-1 < local_8 + -1) {
       iVar7 = 0;
@@ -58,8 +57,8 @@ bool __stdcall GetWater(int i,int j)
         fVar1 = *(float *)(iVar6 + 0xa8);
         iVar6 = FUN_0073b9f8(uVar3,iVar7);
         fVar2 = *(float *)(*(int *)(iVar6 + 0x44) + 0x1c);
-        puVar5 = GetDMScriptRoot();
-        uVar4 = *(uint *)(*(int *)(*(int *)(puVar5 + 0x4c) + 0x5c) + 8);
+        pDVar5 = GetDMScriptRoot();
+        uVar4 = *(uint *)(pDVar5->submanager->path_pool_holder + 8);
         iVar6 = (int)uVar4 >> 1;
         if (iVar6 < 0) {
           iVar6 = iVar6 + (uint)((uVar4 & 1) != 0);
@@ -69,8 +68,8 @@ bool __stdcall GetWater(int i,int j)
           fVar1 = *(float *)(iVar6 + 0xa8);
           iVar6 = FUN_0073b9f8(uVar3,iVar7);
           fVar2 = *(float *)(*(int *)(iVar6 + 0x44) + 0x1c);
-          puVar5 = GetDMScriptRoot();
-          uVar4 = *(uint *)(*(int *)(*(int *)(puVar5 + 0x4c) + 0x5c) + 8);
+          pDVar5 = GetDMScriptRoot();
+          uVar4 = *(uint *)(pDVar5->submanager->path_pool_holder + 8);
           iVar6 = (int)uVar4 >> 1;
           if (iVar6 < 0) {
             iVar6 = iVar6 + (uint)((uVar4 & 1) != 0);
@@ -80,8 +79,8 @@ bool __stdcall GetWater(int i,int j)
             fVar1 = *(float *)(iVar6 + 0xa4);
             iVar6 = FUN_0073b9f8(uVar3,iVar7);
             fVar2 = *(float *)(*(int *)(iVar6 + 0x44) + 0x24);
-            puVar5 = GetDMScriptRoot();
-            uVar4 = *(uint *)(*(int *)(*(int *)(puVar5 + 0x4c) + 0x5c) + 0xc);
+            pDVar5 = GetDMScriptRoot();
+            uVar4 = *(uint *)(pDVar5->submanager->path_pool_holder + 0xc);
             iVar6 = (int)uVar4 >> 1;
             if (iVar6 < 0) {
               iVar6 = iVar6 + (uint)((uVar4 & 1) != 0);
@@ -91,15 +90,15 @@ bool __stdcall GetWater(int i,int j)
               fVar1 = *(float *)(iVar6 + 0xa4);
               iVar6 = FUN_0073b9f8(uVar3,iVar7);
               fVar2 = *(float *)(*(int *)(iVar6 + 0x44) + 0x24);
-              puVar5 = GetDMScriptRoot();
-              uVar4 = *(uint *)(*(int *)(*(int *)(puVar5 + 0x4c) + 0x5c) + 0xc);
+              pDVar5 = GetDMScriptRoot();
+              uVar4 = *(uint *)(pDVar5->submanager->path_pool_holder + 0xc);
               iVar6 = (int)uVar4 >> 1;
               if (iVar6 < 0) {
                 iVar6 = iVar6 + (uint)((uVar4 & 1) != 0);
               }
               if ((float)(iVar6 - j) <= fVar1 / 2.0 + fVar2) {
-                puVar5 = GetDMScriptRoot();
-                iVar6 = FUN_007101f8(*(undefined4 *)(puVar5 + 0x4c));
+                pDVar5 = GetDMScriptRoot();
+                iVar6 = FUN_007101f8(pDVar5->submanager);
                 FUN_0082edcc(*(undefined4 *)(iVar6 + 200),i,j);
                 FUN_0073b9f8(uVar3,iVar7);
                 FUN_0073b660();
@@ -131,7 +130,7 @@ bool __stdcall GetWaterExt(float x,float y,float *woffset)
 {
   float fVar1;
   undefined4 uVar2;
-  undefined *puVar3;
+  DMScriptRoot *pDVar3;
   uint uVar4;
   int iVar5;
   int iVar6;
@@ -141,38 +140,38 @@ bool __stdcall GetWaterExt(float x,float y,float *woffset)
   float10 in_ST2;
   
   *woffset = 0.0;
-  puVar3 = GetDMScriptRoot();
-  if (*(int *)(puVar3 + 0x4c) != 0) {
-    puVar3 = GetDMScriptRoot();
-    uVar4 = -*(int *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x5c) + 8);
+  pDVar3 = GetDMScriptRoot();
+  if (pDVar3->submanager != (TGameSubManager *)0x0) {
+    pDVar3 = GetDMScriptRoot();
+    uVar4 = -*(int *)(pDVar3->submanager->path_pool_holder + 8);
     iVar5 = (int)uVar4 >> 1;
     if (iVar5 < 0) {
       iVar5 = iVar5 + (uint)((uVar4 & 1) != 0);
     }
     if ((float)iVar5 < x) {
-      puVar3 = GetDMScriptRoot();
-      uVar4 = *(uint *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x5c) + 8);
+      pDVar3 = GetDMScriptRoot();
+      uVar4 = *(uint *)(pDVar3->submanager->path_pool_holder + 8);
       iVar5 = (int)uVar4 >> 1;
       if (iVar5 < 0) {
         iVar5 = iVar5 + (uint)((uVar4 & 1) != 0);
       }
       if (x < (float)iVar5) {
-        puVar3 = GetDMScriptRoot();
-        uVar4 = -*(int *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x5c) + 0xc);
+        pDVar3 = GetDMScriptRoot();
+        uVar4 = -*(int *)(pDVar3->submanager->path_pool_holder + 0xc);
         iVar5 = (int)uVar4 >> 1;
         if (iVar5 < 0) {
           iVar5 = iVar5 + (uint)((uVar4 & 1) != 0);
         }
         if ((float)iVar5 < y) {
-          puVar3 = GetDMScriptRoot();
-          uVar4 = *(uint *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x5c) + 0xc);
+          pDVar3 = GetDMScriptRoot();
+          uVar4 = *(uint *)(pDVar3->submanager->path_pool_holder + 0xc);
           iVar5 = (int)uVar4 >> 1;
           if (iVar5 < 0) {
             iVar5 = iVar5 + (uint)((uVar4 & 1) != 0);
           }
           if (y < (float)iVar5) {
-            puVar3 = GetDMScriptRoot();
-            uVar2 = *(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x5c) + 0x24);
+            pDVar3 = GetDMScriptRoot();
+            uVar2 = *(undefined4 *)(pDVar3->submanager->path_pool_holder + 0x24);
             iVar5 = FUN_0073b8dc(uVar2);
             if (-1 < iVar5 + -1) {
               iVar7 = 0;
@@ -193,8 +192,8 @@ bool __stdcall GetWaterExt(float x,float y,float *woffset)
                       fVar1 = *(float *)(iVar6 + 0xa4);
                       iVar6 = FUN_0073b9f8(uVar2,iVar7);
                       if (y <= fVar1 / 2.0 + *(float *)(*(int *)(iVar6 + 0x44) + 0x24)) {
-                        puVar3 = GetDMScriptRoot();
-                        FUN_007101f8(*(undefined4 *)(puVar3 + 0x4c));
+                        pDVar3 = GetDMScriptRoot();
+                        FUN_007101f8(pDVar3->submanager);
                         FUN_0080ffe0();
                         FUN_0073b9f8(uVar2,iVar7);
                         FUN_0073b660();
@@ -232,21 +231,21 @@ bool __stdcall GetWaterExt(float x,float y,float *woffset)
 int __stdcall WaterFieldAdd(char *name,float tx,float tz,float bx,float bz,float offsety)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(puVar1 + 0x4c) == 0) {
+  pDVar1 = GetDMScriptRoot();
+  if (pDVar1->submanager == (TGameSubManager *)0x0) {
     iVar2 = -1;
   }
   else {
-    puVar1 = GetDMScriptRoot();
-    iVar2 = FUN_0073b8e4(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x24));
+    pDVar1 = GetDMScriptRoot();
+    iVar2 = FUN_0073b8e4(*(undefined4 *)(pDVar1->submanager->path_pool_holder + 0x24));
     _System_LStrAsg((char **)(iVar2 + 0xa0),name);
     FUN_0073b57c(iVar2);
     FUN_0073ab50(iVar2);
-    puVar1 = GetDMScriptRoot();
-    iVar2 = FUN_0073b8dc(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x24));
+    pDVar1 = GetDMScriptRoot();
+    iVar2 = FUN_0073b8dc(*(undefined4 *)(pDVar1->submanager->path_pool_holder + 0x24));
     iVar2 = iVar2 + -1;
   }
   return iVar2;
@@ -262,12 +261,12 @@ int __stdcall WaterFieldAdd(char *name,float tx,float tz,float bx,float bz,float
 void __stdcall WaterFieldDelete(int index)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(puVar1 + 0x4c) != 0) {
-    puVar1 = GetDMScriptRoot();
-    FUN_0073b970(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x24),index);
+  pDVar1 = GetDMScriptRoot();
+  if (pDVar1->submanager != (TGameSubManager *)0x0) {
+    pDVar1 = GetDMScriptRoot();
+    FUN_0073b970(*(undefined4 *)(pDVar1->submanager->path_pool_holder + 0x24),index);
   }
   return;
 }
@@ -284,18 +283,18 @@ void __stdcall
 WaterFieldGetCoord(int index,float *minx,float *minz,float *maxx,float *maxz,float *offsety)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   int iVar3;
   float10 in_ST0;
   
-  puVar1 = GetDMScriptRoot();
-  if ((*(int *)(puVar1 + 0x4c) != 0) && (-1 < index)) {
-    puVar1 = GetDMScriptRoot();
-    iVar2 = FUN_0073b8dc(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x24));
+  pDVar1 = GetDMScriptRoot();
+  if ((pDVar1->submanager != (TGameSubManager *)0x0) && (-1 < index)) {
+    pDVar1 = GetDMScriptRoot();
+    iVar2 = FUN_0073b8dc(*(undefined4 *)(pDVar1->submanager->path_pool_holder + 0x24));
     if (index < iVar2) {
-      puVar1 = GetDMScriptRoot();
-      iVar3 = FUN_0073b9f8(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x24),index);
+      pDVar1 = GetDMScriptRoot();
+      iVar3 = FUN_0073b9f8(*(undefined4 *)(pDVar1->submanager->path_pool_holder + 0x24),index);
       iVar2 = *(int *)(iVar3 + 0x44);
       *minx = *(float *)(iVar2 + 0x1c) - *(float *)(iVar3 + 0xa8) * 0.5;
       *minz = *(float *)(iVar2 + 0x24) - *(float *)(iVar3 + 0xa4) * 0.5;
@@ -318,13 +317,13 @@ WaterFieldGetCoord(int index,float *minx,float *minz,float *maxx,float *maxz,flo
 int __stdcall WaterFieldGetCount(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(puVar1 + 0x4c) != 0) {
-    puVar1 = GetDMScriptRoot();
-    iVar2 = FUN_0073b8dc(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x24));
+  pDVar1 = GetDMScriptRoot();
+  if (pDVar1->submanager != (TGameSubManager *)0x0) {
+    pDVar1 = GetDMScriptRoot();
+    iVar2 = FUN_0073b8dc(*(undefined4 *)(pDVar1->submanager->path_pool_holder + 0x24));
     return iVar2;
   }
   return 0;
@@ -340,16 +339,16 @@ int __stdcall WaterFieldGetCount(void)
 int __stdcall WaterFieldGetIndexByName(char *name)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(puVar1 + 0x4c) == 0) {
+  pDVar1 = GetDMScriptRoot();
+  if (pDVar1->submanager == (TGameSubManager *)0x0) {
     iVar2 = -1;
   }
   else {
-    puVar1 = GetDMScriptRoot();
-    iVar2 = FUN_0073b9a8(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x24),name);
+    pDVar1 = GetDMScriptRoot();
+    iVar2 = FUN_0073b9a8(*(undefined4 *)(pDVar1->submanager->path_pool_holder + 0x24),name);
   }
   return iVar2;
 }
@@ -364,18 +363,18 @@ int __stdcall WaterFieldGetIndexByName(char *name)
 char * __stdcall WaterFieldGetNameByIndex(int index)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   char *pcVar3;
   int in_stack_00000008;
   
-  puVar1 = GetDMScriptRoot();
-  if ((*(int *)(puVar1 + 0x4c) != 0) && (-1 < in_stack_00000008)) {
-    puVar1 = GetDMScriptRoot();
-    iVar2 = FUN_0073b8dc(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x24));
+  pDVar1 = GetDMScriptRoot();
+  if ((pDVar1->submanager != (TGameSubManager *)0x0) && (-1 < in_stack_00000008)) {
+    pDVar1 = GetDMScriptRoot();
+    iVar2 = FUN_0073b8dc(*(undefined4 *)(pDVar1->submanager->path_pool_holder + 0x24));
     if (in_stack_00000008 < iVar2) {
-      puVar1 = GetDMScriptRoot();
-      iVar2 = FUN_0073b9f8(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x24),
+      pDVar1 = GetDMScriptRoot();
+      iVar2 = FUN_0073b9f8(*(undefined4 *)(pDVar1->submanager->path_pool_holder + 0x24),
                            in_stack_00000008);
       _System_LStrAsg((char **)index,*(char **)(iVar2 + 0xa0));
       return (char *)index;
@@ -395,17 +394,17 @@ char * __stdcall WaterFieldGetNameByIndex(int index)
 void __stdcall WaterFieldGetOffsetY(int index,float *offsety)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   float10 in_ST0;
   
-  puVar1 = GetDMScriptRoot();
-  if ((*(int *)(puVar1 + 0x4c) != 0) && (-1 < index)) {
-    puVar1 = GetDMScriptRoot();
-    iVar2 = FUN_0073b8dc(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x24));
+  pDVar1 = GetDMScriptRoot();
+  if ((pDVar1->submanager != (TGameSubManager *)0x0) && (-1 < index)) {
+    pDVar1 = GetDMScriptRoot();
+    iVar2 = FUN_0073b8dc(*(undefined4 *)(pDVar1->submanager->path_pool_holder + 0x24));
     if (index < iVar2) {
-      puVar1 = GetDMScriptRoot();
-      FUN_0073b9f8(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x24),index);
+      pDVar1 = GetDMScriptRoot();
+      FUN_0073b9f8(*(undefined4 *)(pDVar1->submanager->path_pool_holder + 0x24),index);
       FUN_0073ab78();
       *offsety = (float)in_ST0;
     }
@@ -424,16 +423,16 @@ void __stdcall WaterFieldGetOffsetY(int index,float *offsety)
 void __stdcall WaterFieldGetPosition(int index,float *x,float *y,float *z)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  if ((*(int *)(puVar1 + 0x4c) != 0) && (-1 < index)) {
-    puVar1 = GetDMScriptRoot();
-    iVar2 = FUN_0073b8dc(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x24));
+  pDVar1 = GetDMScriptRoot();
+  if ((pDVar1->submanager != (TGameSubManager *)0x0) && (-1 < index)) {
+    pDVar1 = GetDMScriptRoot();
+    iVar2 = FUN_0073b8dc(*(undefined4 *)(pDVar1->submanager->path_pool_holder + 0x24));
     if (index < iVar2) {
-      puVar1 = GetDMScriptRoot();
-      iVar2 = FUN_0073b9f8(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x24),index);
+      pDVar1 = GetDMScriptRoot();
+      iVar2 = FUN_0073b9f8(*(undefined4 *)(pDVar1->submanager->path_pool_holder + 0x24),index);
       iVar2 = *(int *)(iVar2 + 0x44);
       *x = *(float *)(iVar2 + 0x1c);
       *y = *(float *)(iVar2 + 0x20);
@@ -454,17 +453,17 @@ void __stdcall WaterFieldGetPosition(int index,float *x,float *y,float *z)
 void __stdcall WaterFieldSetCoord(int index,float tx,float tz,float bx,float bz,float offsety)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   undefined4 uVar3;
   
-  puVar1 = GetDMScriptRoot();
-  if ((*(int *)(puVar1 + 0x4c) != 0) && (-1 < index)) {
-    puVar1 = GetDMScriptRoot();
-    iVar2 = FUN_0073b8dc(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x24));
+  pDVar1 = GetDMScriptRoot();
+  if ((pDVar1->submanager != (TGameSubManager *)0x0) && (-1 < index)) {
+    pDVar1 = GetDMScriptRoot();
+    iVar2 = FUN_0073b8dc(*(undefined4 *)(pDVar1->submanager->path_pool_holder + 0x24));
     if (index < iVar2) {
-      puVar1 = GetDMScriptRoot();
-      uVar3 = FUN_0073b9f8(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x24),index);
+      pDVar1 = GetDMScriptRoot();
+      uVar3 = FUN_0073b9f8(*(undefined4 *)(pDVar1->submanager->path_pool_holder + 0x24),index);
       FUN_0073b57c(uVar3);
       FUN_0073ab50(uVar3);
     }
@@ -482,16 +481,16 @@ void __stdcall WaterFieldSetCoord(int index,float tx,float tz,float bx,float bz,
 void __stdcall WaterFieldSetName(int index,char *name)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  if ((*(int *)(puVar1 + 0x4c) != 0) && (-1 < index)) {
-    puVar1 = GetDMScriptRoot();
-    iVar2 = FUN_0073b8dc(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x24));
+  pDVar1 = GetDMScriptRoot();
+  if ((pDVar1->submanager != (TGameSubManager *)0x0) && (-1 < index)) {
+    pDVar1 = GetDMScriptRoot();
+    iVar2 = FUN_0073b8dc(*(undefined4 *)(pDVar1->submanager->path_pool_holder + 0x24));
     if (index < iVar2) {
-      puVar1 = GetDMScriptRoot();
-      iVar2 = FUN_0073b9f8(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x24),index);
+      pDVar1 = GetDMScriptRoot();
+      iVar2 = FUN_0073b9f8(*(undefined4 *)(pDVar1->submanager->path_pool_holder + 0x24),index);
       _System_LStrAsg((char **)(iVar2 + 0xa0),name);
     }
   }
@@ -508,18 +507,18 @@ void __stdcall WaterFieldSetName(int index,char *name)
 void __stdcall WaterFieldSetOffsetY(int index,float offsety)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   undefined4 extraout_ECX;
   
-  puVar1 = GetDMScriptRoot();
-  if ((*(int *)(puVar1 + 0x4c) != 0) && (-1 < index)) {
-    puVar1 = GetDMScriptRoot();
-    iVar2 = FUN_0073b8dc(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x24));
+  pDVar1 = GetDMScriptRoot();
+  if ((pDVar1->submanager != (TGameSubManager *)0x0) && (-1 < index)) {
+    pDVar1 = GetDMScriptRoot();
+    iVar2 = FUN_0073b8dc(*(undefined4 *)(pDVar1->submanager->path_pool_holder + 0x24));
     if (index < iVar2) {
-      puVar1 = GetDMScriptRoot();
-      FUN_0073b9f8(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x24),index,
-                   extraout_ECX,offsety);
+      pDVar1 = GetDMScriptRoot();
+      FUN_0073b9f8(*(undefined4 *)(pDVar1->submanager->path_pool_holder + 0x24),index,extraout_ECX,
+                   offsety);
       FUN_0073ab50();
     }
   }
@@ -536,19 +535,19 @@ void __stdcall WaterFieldSetOffsetY(int index,float offsety)
 void __stdcall WaterFieldSetPosition(int index,float x,float y,float z)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   undefined4 extraout_ECX;
   undefined4 extraout_ECX_00;
   undefined4 extraout_ECX_01;
   
-  puVar1 = GetDMScriptRoot();
-  if ((*(int *)(puVar1 + 0x4c) != 0) && (-1 < index)) {
-    puVar1 = GetDMScriptRoot();
-    iVar2 = FUN_0073b8dc(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x24));
+  pDVar1 = GetDMScriptRoot();
+  if ((pDVar1->submanager != (TGameSubManager *)0x0) && (-1 < index)) {
+    pDVar1 = GetDMScriptRoot();
+    iVar2 = FUN_0073b8dc(*(undefined4 *)(pDVar1->submanager->path_pool_holder + 0x24));
     if (index < iVar2) {
-      puVar1 = GetDMScriptRoot();
-      iVar2 = FUN_0073b9f8(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x24),index);
+      pDVar1 = GetDMScriptRoot();
+      iVar2 = FUN_0073b9f8(*(undefined4 *)(pDVar1->submanager->path_pool_holder + 0x24),index);
       FUN_00890d34(*(undefined4 *)(iVar2 + 0x44),0,extraout_ECX,x);
       FUN_00890d34(*(undefined4 *)(iVar2 + 0x44),1,extraout_ECX_00,y);
       FUN_00890d34(*(undefined4 *)(iVar2 + 0x44),2,extraout_ECX_01,z);
@@ -567,12 +566,12 @@ void __stdcall WaterFieldSetPosition(int index,float x,float y,float z)
 void __stdcall WaterFieldsClear(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(puVar1 + 0x4c) != 0) {
-    puVar1 = GetDMScriptRoot();
-    FUN_0073b8ac(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x24));
+  pDVar1 = GetDMScriptRoot();
+  if (pDVar1->submanager != (TGameSubManager *)0x0) {
+    pDVar1 = GetDMScriptRoot();
+    FUN_0073b8ac(*(undefined4 *)(pDVar1->submanager->path_pool_holder + 0x24));
   }
   return;
 }

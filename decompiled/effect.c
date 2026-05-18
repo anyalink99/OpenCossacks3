@@ -35,16 +35,17 @@ void __stdcall EffectClear(int gohnd)
 
 {
   char cVar1;
-  undefined *puVar2;
-  TGameObject *pTVar3;
+  DMScriptRoot *root;
+  TGameObject *pTVar2;
+  undefined *self;
   
-  puVar2 = GetDMScriptRoot();
-  pTVar3 = ValidateGameObjectHandle(puVar2,gohnd);
-  if (pTVar3 != (TGameObject *)0x0) {
-    cVar1 = FUN_004cc458(pTVar3);
+  root = GetDMScriptRoot();
+  pTVar2 = ValidateGameObjectHandle((undefined *)root,gohnd);
+  if (pTVar2 != (TGameObject *)0x0) {
+    cVar1 = FUN_004cc458(pTVar2);
     if (cVar1 != '\0') {
-      puVar2 = (undefined *)FUN_004cc430(pTVar3);
-      BehaviourListClear(puVar2);
+      self = (undefined *)FUN_004cc430(pTVar2);
+      BehaviourListClear(self);
     }
   }
   return;
@@ -61,13 +62,14 @@ void __stdcall EffectClearRequested(int gohnd)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   TGameObject *pTVar3;
   int iVar4;
   undefined4 uVar5;
+  undefined *puVar6;
   
-  puVar2 = GetDMScriptRoot();
-  pTVar3 = ValidateGameObjectHandle(puVar2,gohnd);
+  pDVar2 = GetDMScriptRoot();
+  pTVar3 = ValidateGameObjectHandle((undefined *)pDVar2,gohnd);
   if (pTVar3 != (TGameObject *)0x0) {
     cVar1 = FUN_004cc458(pTVar3);
     if (cVar1 != '\0') {
@@ -77,9 +79,9 @@ void __stdcall EffectClearRequested(int gohnd)
         do {
           uVar5 = FUN_004cc430(pTVar3);
           uVar5 = FUN_004ccca0(uVar5,iVar4);
-          puVar2 = GetDMScriptRoot();
-          puVar2 = GetSoundManager(*(undefined **)(puVar2 + 0x4c));
-          FUN_00828728(puVar2,uVar5);
+          pDVar2 = GetDMScriptRoot();
+          puVar6 = GetSoundManager((undefined *)pDVar2->submanager);
+          FUN_00828728(puVar6,uVar5);
           iVar4 = iVar4 + -1;
         } while (iVar4 != -1);
       }
@@ -100,36 +102,37 @@ int __stdcall EffectCreate(int gohnd,char *classname,bool uniq,bool usecurrentpa
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   TGameObject *pTVar3;
+  undefined *behaviour;
   int *piVar4;
   undefined4 uVar5;
   int *list;
   
   list = (int *)0x0;
-  puVar2 = GetDMScriptRoot();
-  pTVar3 = ValidateGameObjectHandle(puVar2,gohnd);
+  pDVar2 = GetDMScriptRoot();
+  pTVar3 = ValidateGameObjectHandle((undefined *)pDVar2,gohnd);
   if (pTVar3 != (TGameObject *)0x0) {
-    puVar2 = BehaviourClassByName(classname);
-    if (puVar2 != (undefined *)0x0) {
-      cVar1 = thunk_FUN_004047b0(puVar2,&PTR_FUN_004c66f8);
+    behaviour = BehaviourClassByName(classname);
+    if (behaviour != (undefined *)0x0) {
+      cVar1 = thunk_FUN_004047b0(behaviour,&PTR_FUN_004c66f8);
       if (cVar1 != '\0') {
         if (uniq) {
           list = (int *)FUN_004cc430(pTVar3);
-          BehaviourListAdd((undefined *)list,puVar2);
+          BehaviourListAdd((undefined *)list,behaviour);
         }
         else {
           piVar4 = (int *)FUN_004cc430(pTVar3);
-          cVar1 = (**(code **)(*piVar4 + 0x18))(piVar4,puVar2);
+          cVar1 = (**(code **)(*piVar4 + 0x18))(piVar4,behaviour);
           if (cVar1 != '\0') {
             uVar5 = FUN_004cc430(pTVar3);
-            list = (int *)FUN_004c4a74(uVar5,puVar2);
+            list = (int *)FUN_004c4a74(uVar5,behaviour);
           }
         }
         if (list != (int *)0x0) {
           if (usecurrentparser) {
-            puVar2 = GetDMScriptRoot();
-            (**(code **)(*list + 0x68))(list,*(undefined4 *)(puVar2 + 0x74));
+            pDVar2 = GetDMScriptRoot();
+            (**(code **)(*list + 0x68))(list,*(undefined4 *)&pDVar2->field_0x74);
           }
           (**(code **)(*list + 0x70))();
         }
@@ -151,34 +154,35 @@ int __stdcall EffectCreateWithKey(int gohnd,char *classname,char *key,bool usecu
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   TGameObject *pTVar3;
+  undefined *behaviour;
   undefined4 uVar4;
   int iVar5;
   int *piVar6;
   int *list;
   
   list = (int *)0x0;
-  puVar2 = GetDMScriptRoot();
-  pTVar3 = ValidateGameObjectHandle(puVar2,gohnd);
+  pDVar2 = GetDMScriptRoot();
+  pTVar3 = ValidateGameObjectHandle((undefined *)pDVar2,gohnd);
   if (pTVar3 != (TGameObject *)0x0) {
-    puVar2 = BehaviourClassByName(classname);
-    if (puVar2 != (undefined *)0x0) {
-      cVar1 = thunk_FUN_004047b0(puVar2,&PTR_FUN_004c66f8);
+    behaviour = BehaviourClassByName(classname);
+    if (behaviour != (undefined *)0x0) {
+      cVar1 = thunk_FUN_004047b0(behaviour,&PTR_FUN_004c66f8);
       if (cVar1 != '\0') {
         if (key == (char *)0x0) {
           list = (int *)FUN_004cc430(pTVar3);
-          BehaviourListAdd((undefined *)list,puVar2);
+          BehaviourListAdd((undefined *)list,behaviour);
         }
         else {
           uVar4 = FUN_004cc430(pTVar3);
-          iVar5 = FUN_004c4c38(uVar4,key,puVar2);
+          iVar5 = FUN_004c4c38(uVar4,key,behaviour);
           if (iVar5 < 0) {
             piVar6 = (int *)FUN_004cc430(pTVar3);
-            cVar1 = (**(code **)(*piVar6 + 0x18))(piVar6,puVar2);
+            cVar1 = (**(code **)(*piVar6 + 0x18))(piVar6,behaviour);
             if (cVar1 != '\0') {
               uVar4 = FUN_004cc430(pTVar3);
-              list = (int *)FUN_004c4a74(uVar4,puVar2);
+              list = (int *)FUN_004c4a74(uVar4,behaviour);
               if (list != (int *)0x0) {
                 (**(code **)(*list + 0xc))(list,key);
               }
@@ -191,8 +195,8 @@ int __stdcall EffectCreateWithKey(int gohnd,char *classname,char *key,bool usecu
         }
         if (list != (int *)0x0) {
           if (usecurrentparser) {
-            puVar2 = GetDMScriptRoot();
-            (**(code **)(*list + 0x68))(list,*(undefined4 *)(puVar2 + 0x74));
+            pDVar2 = GetDMScriptRoot();
+            (**(code **)(*list + 0x68))(list,*(undefined4 *)&pDVar2->field_0x74);
           }
           (**(code **)(*list + 0x70))();
         }
@@ -248,7 +252,7 @@ EffectFireFXIsotropicExplosion
 
 
 // --- EffectFireFXRingExplosion  @006e04e4  body=117  c=0/3 ---
-//   callees: FUN_004a2144, FUN_006d875c, FUN_00885ae4
+//   callees: FUN_006d875c, FUN_00885ae4, _Vector_Init3Reversed
 
 
 /* DWS-native: procedure EffectFireFXRingExplosion(const effect: Integer; mininitialspeed,
@@ -270,9 +274,9 @@ EffectFireFXRingExplosion
   iVar1 = FUN_006d875c(effect);
   if ((((iVar1 != 0) && (*(int *)(iVar1 + 0x10) != 0)) && (*(int *)(iVar1 + 4) != 0)) &&
      (*(int *)(*(int *)(iVar1 + 4) + 4) != 0)) {
-    FUN_004a2144(local_10);
+    _Vector_Init3Reversed(local_10);
     puVar2 = local_10;
-    FUN_004a2144(local_1c);
+    _Vector_Init3Reversed(local_1c);
     FUN_00885ae4(*(undefined4 *)(iVar1 + 0x10),*(undefined4 *)(*(int *)(iVar1 + 4) + 4),local_1c,
                  nbparticles,puVar2,lifeboostfactor,maxinitialspeed,mininitialspeed);
   }
@@ -291,12 +295,13 @@ int __stdcall EffectHighlightGetOrCreate(int hnd,char *key,bool visible,char *ma
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   TGameObject *pTVar3;
   undefined4 uVar4;
   int iVar5;
   int *piVar6;
-  char *pcVar7;
+  undefined *puVar7;
+  char *pcVar8;
   int *list;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_1c;
@@ -312,8 +317,8 @@ int __stdcall EffectHighlightGetOrCreate(int hnd,char *key,bool visible,char *ma
   *in_FS_OFFSET = &uStack_1c;
   list = (int *)0x0;
   puStack_14 = &stack0xfffffffc;
-  puVar2 = GetDMScriptRoot();
-  pTVar3 = ValidateGameObjectHandle(puVar2,hnd);
+  pDVar2 = GetDMScriptRoot();
+  pTVar3 = ValidateGameObjectHandle((undefined *)pDVar2,hnd);
   if (pTVar3 != (TGameObject *)0x0) {
     if (key == (char *)0x0) {
       list = (int *)FUN_004cc430(pTVar3);
@@ -339,9 +344,9 @@ int __stdcall EffectHighlightGetOrCreate(int hnd,char *key,bool visible,char *ma
       }
     }
     if (list != (int *)0x0) {
-      puVar2 = GetDMScriptRoot();
-      puVar2 = GetUIRootManager(*(undefined **)(puVar2 + 0x4c));
-      list[4] = *(int *)(puVar2 + 0xec);
+      pDVar2 = GetDMScriptRoot();
+      puVar7 = GetUIRootManager((undefined *)pDVar2->submanager);
+      list[4] = *(int *)(puVar7 + 0xec);
       FUN_006d8050(list,mat);
       *(bool *)(list + 6) = visible;
     }
@@ -351,8 +356,8 @@ int __stdcall EffectHighlightGetOrCreate(int hnd,char *key,bool visible,char *ma
   puStack_18 = (undefined1 *)0x6e07ef;
   _System_LStrClr(&key);
   puStack_18 = (undefined1 *)0x6e07f7;
-  pcVar7 = _System_LStrClr(&mat);
-  return (int)pcVar7;
+  pcVar8 = _System_LStrClr(&mat);
+  return (int)pcVar8;
 }
 
 
@@ -365,11 +370,12 @@ int __stdcall EffectHighlightGetOrCreate(int hnd,char *key,bool visible,char *ma
 void __stdcall EffectHighlightRemove(int hnd,char *key)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   TGameObject *pTVar2;
   undefined4 uVar3;
   int iVar4;
   undefined *puVar5;
+  undefined *puVar6;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_1c;
   undefined1 *puStack_18;
@@ -380,27 +386,27 @@ void __stdcall EffectHighlightRemove(int hnd,char *key)
   puStack_18 = &LAB_006e08b7;
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;
-  puVar5 = (undefined *)0x0;
+  puVar6 = (undefined *)0x0;
   puStack_14 = &stack0xfffffffc;
-  puVar1 = GetDMScriptRoot();
-  pTVar2 = ValidateGameObjectHandle(puVar1,hnd);
+  pDVar1 = GetDMScriptRoot();
+  pTVar2 = ValidateGameObjectHandle((undefined *)pDVar1,hnd);
   if (pTVar2 != (TGameObject *)0x0) {
     if (key == (char *)0x0) {
-      puVar1 = (undefined *)FUN_004cc430(pTVar2);
-      puVar5 = BehaviourListFindByClass(puVar1,(undefined *)&PTR_FUN_006c8ff8);
+      puVar6 = (undefined *)FUN_004cc430(pTVar2);
+      puVar6 = BehaviourListFindByClass(puVar6,(undefined *)&PTR_FUN_006c8ff8);
     }
     else {
       uVar3 = FUN_004cc430(pTVar2);
       iVar4 = FUN_004c4c38(uVar3,key,&PTR_FUN_006c8ff8);
       if (-1 < iVar4) {
         uVar3 = FUN_004cc430(pTVar2);
-        puVar5 = (undefined *)FUN_004ccca0(uVar3,iVar4);
+        puVar6 = (undefined *)FUN_004ccca0(uVar3,iVar4);
       }
     }
-    if (puVar5 != (undefined *)0x0) {
-      puVar1 = GetDMScriptRoot();
-      puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-      FUN_005d9eb0(*(undefined4 *)(puVar1 + 0xec),pTVar2,*(undefined4 *)(puVar5 + 0x14));
+    if (puVar6 != (undefined *)0x0) {
+      pDVar1 = GetDMScriptRoot();
+      puVar5 = GetUIRootManager((undefined *)pDVar1->submanager);
+      FUN_005d9eb0(*(undefined4 *)(puVar5 + 0xec),pTVar2,*(undefined4 *)(puVar6 + 0x14));
     }
   }
   *in_FS_OFFSET = uStack_1c;
@@ -478,7 +484,7 @@ EffectSourcePFXRingExplosion
 
 
 // --- EffectSourcePFXRingExplosionXY  @006e0418  body=97  c=0/3 ---
-//   callees: FUN_004a2144, FUN_006d8714, FUN_0088a82c
+//   callees: FUN_006d8714, FUN_0088a82c, _Vector_Init3Reversed
 
 
 /* DWS-native: procedure EffectSourcePFXRingExplosionXY(const effect: Integer; time: Float;
@@ -500,8 +506,8 @@ EffectSourcePFXRingExplosionXY
   iVar1 = FUN_006d8714(effect);
   if (iVar1 != 0) {
     dVar2 = (double)time;
-    FUN_004a2144(local_10);
-    FUN_004a2144(local_1c);
+    _Vector_Init3Reversed(local_10);
+    _Vector_Init3Reversed(local_1c);
     FUN_0088a82c(iVar1,local_1c,local_10,nbparticles,maxinitialspeed,mininitialspeed,dVar2);
   }
   return;
@@ -518,27 +524,28 @@ int __stdcall GetEffectByClassName(int gohnd,char *classname)
 
 {
   char cVar1;
-  undefined *puVar2;
-  TGameObject *pTVar3;
-  undefined *puVar4;
+  DMScriptRoot *root;
+  TGameObject *pTVar2;
+  undefined *classref;
+  undefined *puVar3;
   
-  puVar4 = (undefined *)0x0;
-  puVar2 = GetDMScriptRoot();
-  pTVar3 = ValidateGameObjectHandle(puVar2,gohnd);
-  if (pTVar3 != (TGameObject *)0x0) {
-    cVar1 = FUN_004cc458(pTVar3);
+  puVar3 = (undefined *)0x0;
+  root = GetDMScriptRoot();
+  pTVar2 = ValidateGameObjectHandle((undefined *)root,gohnd);
+  if (pTVar2 != (TGameObject *)0x0) {
+    cVar1 = FUN_004cc458(pTVar2);
     if (cVar1 != '\0') {
-      puVar2 = BehaviourClassByName(classname);
-      if (puVar2 != (undefined *)0x0) {
-        cVar1 = thunk_FUN_004047b0(puVar2,&PTR_FUN_004c66f8);
+      classref = BehaviourClassByName(classname);
+      if (classref != (undefined *)0x0) {
+        cVar1 = thunk_FUN_004047b0(classref,&PTR_FUN_004c66f8);
         if (cVar1 != '\0') {
-          puVar4 = (undefined *)FUN_004cc430(pTVar3);
-          puVar4 = BehaviourListFindByClass(puVar4,puVar2);
+          puVar3 = (undefined *)FUN_004cc430(pTVar2);
+          puVar3 = BehaviourListFindByClass(puVar3,classref);
         }
       }
     }
   }
-  return (int)puVar4;
+  return (int)puVar3;
 }
 
 
@@ -552,14 +559,14 @@ int __stdcall GetEffectByIndex(int gohnd,int index)
 
 {
   char cVar1;
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar2;
   undefined4 uVar3;
   int iVar4;
   
   iVar4 = 0;
   root = GetDMScriptRoot();
-  pTVar2 = ValidateGameObjectHandle(root,gohnd);
+  pTVar2 = ValidateGameObjectHandle((undefined *)root,gohnd);
   if ((pTVar2 != (TGameObject *)0x0) && (cVar1 = FUN_004cc458(pTVar2), cVar1 != '\0')) {
     if ((index < 0) || (iVar4 = FUN_004cc430(pTVar2), *(int *)(iVar4 + 0xc) <= index)) {
       iVar4 = 0;
@@ -583,7 +590,7 @@ int __stdcall GetEffectByKey(int gohnd,char *key)
 
 {
   char cVar1;
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar2;
   undefined4 uVar3;
   int iVar4;
@@ -591,7 +598,7 @@ int __stdcall GetEffectByKey(int gohnd,char *key)
   
   iVar5 = 0;
   root = GetDMScriptRoot();
-  pTVar2 = ValidateGameObjectHandle(root,gohnd);
+  pTVar2 = ValidateGameObjectHandle((undefined *)root,gohnd);
   if ((pTVar2 != (TGameObject *)0x0) && (cVar1 = FUN_004cc458(pTVar2), cVar1 != '\0')) {
     uVar3 = FUN_004cc430(pTVar2);
     iVar5 = FUN_004c4bf0(uVar3,key);
@@ -617,12 +624,12 @@ int __stdcall GetEffectCount(int gohnd)
 
 {
   char cVar1;
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar2;
   int iVar3;
   
   root = GetDMScriptRoot();
-  pTVar2 = ValidateGameObjectHandle(root,gohnd);
+  pTVar2 = ValidateGameObjectHandle((undefined *)root,gohnd);
   if ((pTVar2 != (TGameObject *)0x0) && (cVar1 = FUN_004cc458(pTVar2), cVar1 != '\0')) {
     iVar3 = FUN_004cc430(pTVar2);
     return *(int *)(iVar3 + 0xc);

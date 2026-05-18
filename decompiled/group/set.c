@@ -36,10 +36,11 @@
 void __stdcall GroupSetAngleByHandle(int grhandle,float angle)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 != (undefined *)0x0) {
     FUN_007bdf18();
   }
@@ -56,10 +57,11 @@ void __stdcall GroupSetAngleByHandle(int grhandle,float angle)
 void __stdcall GroupSetDesignTimeByHandle(int grhandle,bool designtime)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 != (undefined *)0x0) {
     FUN_007b5430(puVar1,designtime);
   }
@@ -77,10 +79,11 @@ void __stdcall GroupSetDesignTimeByHandle(int grhandle,bool designtime)
 void __stdcall GroupSetDirectPathColPointCancel(int grhandle,bool directpathcolpointcancel)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 != (undefined *)0x0) {
     puVar1[0xa2] = directpathcolpointcancel;
   }
@@ -89,7 +92,7 @@ void __stdcall GroupSetDirectPathColPointCancel(int grhandle,bool directpathcolp
 
 
 // --- GroupSetDirectPosAndDirByHandle  @006613c0  body=80  c=0/4 ---
-//   callees: FUN_004a2144, FUN_007bfed8, GetDMScriptRoot, ResolveTaggedHandle
+//   callees: FUN_007bfed8, GetDMScriptRoot, ResolveTaggedHandle, _Vector_Init3Reversed
 
 
 /* DWS-native: procedure GroupSetDirectPosAndDirByHandle(grhandle: Integer; x, y, z, dirx, diry,
@@ -100,15 +103,16 @@ GroupSetDirectPosAndDirByHandle
           (int grhandle,float x,float y,float z,float dirx,float diry,float dirz)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   undefined1 local_1c [12];
   undefined1 local_10 [12];
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 != (undefined *)0x0) {
-    FUN_004a2144(local_10);
-    FUN_004a2144(local_1c);
+    _Vector_Init3Reversed(local_10);
+    _Vector_Init3Reversed(local_1c);
     FUN_007bfed8(puVar1,local_10,local_1c);
   }
   return;
@@ -125,10 +129,11 @@ GroupSetDirectPosAndDirByHandle
 void __stdcall GroupSetDirectionByHandle(int grhandle,float x,float y,float z)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 != (undefined *)0x0) {
     *(float *)(puVar1 + 0x70) = x;
     *(float *)(puVar1 + 0x74) = y;
@@ -147,13 +152,14 @@ void __stdcall GroupSetDirectionByHandle(int grhandle,float x,float y,float z)
 void __stdcall GroupSetDirectionViaAngleByHandle(int grhandle,float angle)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   undefined4 local_10;
   undefined4 local_c;
   undefined4 local_8;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 != (undefined *)0x0) {
     FUN_00510464(&local_10);
     *(undefined4 *)(puVar1 + 0x70) = local_10;
@@ -173,10 +179,11 @@ void __stdcall GroupSetDirectionViaAngleByHandle(int grhandle,float angle)
 void __stdcall GroupSetMinXByHandle(int grhandle,float minx)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 != (undefined *)0x0) {
     FUN_007bde58();
   }
@@ -193,10 +200,11 @@ void __stdcall GroupSetMinXByHandle(int grhandle,float minx)
 void __stdcall GroupSetMinYByHandle(int grhandle,float miny)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 != (undefined *)0x0) {
     FUN_007bde80();
   }
@@ -214,11 +222,12 @@ void __stdcall GroupSetMinYByHandle(int grhandle,float miny)
 void __stdcall GroupSetMovementModeByHandle(int grhandle,char *movementmode)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   undefined4 uVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 != (undefined *)0x0) {
     uVar2 = FUN_0084709c(movementmode);
     FUN_007bdf10(puVar1,uVar2);
@@ -236,10 +245,11 @@ void __stdcall GroupSetMovementModeByHandle(int grhandle,char *movementmode)
 void __stdcall GroupSetNearestPointByHandle(int grhandle,bool nearestpoint)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 != (undefined *)0x0) {
     puVar1[0x60] = nearestpoint;
   }
@@ -257,13 +267,14 @@ void __stdcall GroupSetNearestPointByHandle(int grhandle,bool nearestpoint)
 void __stdcall GroupSetObjectsDirectionByHandle(int grhandle,float x,float y,float z)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   float local_10;
   float local_c;
   float local_8;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 != (undefined *)0x0) {
     local_10 = x;
     local_c = y;
@@ -283,10 +294,11 @@ void __stdcall GroupSetObjectsDirectionByHandle(int grhandle,float x,float y,flo
 void __stdcall GroupSetOffsetXByHandle(int grhandle,float offsetx)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 != (undefined *)0x0) {
     FUN_007bdea8();
   }
@@ -303,10 +315,11 @@ void __stdcall GroupSetOffsetXByHandle(int grhandle,float offsetx)
 void __stdcall GroupSetOffsetyByHandle(int grhandle,float offsety)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 != (undefined *)0x0) {
     FUN_007bded0();
   }
@@ -324,10 +337,11 @@ void __stdcall GroupSetOffsetyByHandle(int grhandle,float offsety)
 void __stdcall GroupSetPermitHeightReflectionByHandle(int grhandle,bool permitheightreflection)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 != (undefined *)0x0) {
     puVar1[0xb9] = permitheightreflection;
   }
@@ -345,10 +359,11 @@ void __stdcall GroupSetPermitHeightReflectionByHandle(int grhandle,bool permithe
 void __stdcall GroupSetPermitWidthReflectionByHandle(int grhandle,bool permitwidthreflection)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 != (undefined *)0x0) {
     puVar1[0xb8] = permitwidthreflection;
   }
@@ -366,24 +381,24 @@ void __stdcall GroupSetPickedByHandle(int grhandle,bool picked)
 
 {
   int *piVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   undefined *puVar3;
   
-  puVar2 = GetDMScriptRoot();
-  puVar2 = ResolveTaggedHandle(puVar2,grhandle);
-  if ((puVar2 != (undefined *)0x0) && (picked != (bool)puVar2[0xc9])) {
-    FUN_007be014(puVar2,picked);
-    puVar3 = GetDMScriptRoot();
-    if (*(char *)(*(int *)(puVar3 + 0x4c) + 0x74) == '\x02') {
+  pDVar2 = GetDMScriptRoot();
+  puVar3 = ResolveTaggedHandle((undefined *)pDVar2,grhandle);
+  if ((puVar3 != (undefined *)0x0) && (picked != (bool)puVar3[0xc9])) {
+    FUN_007be014(puVar3,picked);
+    pDVar2 = GetDMScriptRoot();
+    if (pDVar2->submanager->field_0x74 == '\x02') {
       if (picked) {
-        puVar3 = GetDMScriptRoot();
-        piVar1 = *(int **)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x68) + 0xf0);
-        (**(code **)(*piVar1 + 4))(piVar1,puVar2);
+        pDVar2 = GetDMScriptRoot();
+        piVar1 = *(int **)(*(int *)&pDVar2->submanager->field_0x68 + 0xf0);
+        (**(code **)(*piVar1 + 4))(piVar1,puVar3);
       }
       else {
-        puVar3 = GetDMScriptRoot();
-        piVar1 = *(int **)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x68) + 0xf0);
-        (**(code **)(*piVar1 + 8))(piVar1,puVar2);
+        pDVar2 = GetDMScriptRoot();
+        piVar1 = *(int **)(*(int *)&pDVar2->submanager->field_0x68 + 0xf0);
+        (**(code **)(*piVar1 + 8))(piVar1,puVar3);
       }
     }
   }
@@ -401,13 +416,14 @@ void __stdcall GroupSetPickedByHandle(int grhandle,bool picked)
 void __stdcall GroupSetPositionByHandle(int grhandle,float x,float y,float z)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   float local_10;
   float local_c;
   float local_8;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 != (undefined *)0x0) {
     local_10 = x;
     local_c = y;
@@ -428,23 +444,23 @@ void __stdcall GroupSetPositionByHandle(int grhandle,float x,float y,float z)
 void __stdcall GroupSetPositionTrackNodesByHandle(int grhandle,float x,float y,float z)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   undefined *puVar2;
   undefined4 uVar3;
   float local_10;
   float local_c;
   float local_8;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
-  if (puVar1 != (undefined *)0x0) {
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = ResolveTaggedHandle((undefined *)pDVar1,grhandle);
+  if (puVar2 != (undefined *)0x0) {
     local_10 = x;
     local_c = y;
     local_8 = z;
-    puVar2 = GetDMScriptRoot();
-    uVar3 = FUN_007e5fa8(*(undefined4 *)
-                          (*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) + 0x5c));
-    FUN_007bff98(puVar1,&local_10,uVar3);
+    pDVar1 = GetDMScriptRoot();
+    uVar3 = FUN_007e5fa8(*(undefined4 *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 0x5c))
+    ;
+    FUN_007bff98(puVar2,&local_10,uVar3);
   }
   return;
 }
@@ -459,10 +475,11 @@ void __stdcall GroupSetPositionTrackNodesByHandle(int grhandle,float x,float y,f
 void __stdcall GroupSetRandomOffsetByHandle(int grhandle,bool randomoffset)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 != (undefined *)0x0) {
     FUN_007bdef8(puVar1,randomoffset);
   }
@@ -479,10 +496,11 @@ void __stdcall GroupSetRandomOffsetByHandle(int grhandle,bool randomoffset)
 void __stdcall GroupSetStaticGridByHandle(int grhandle,bool staticgrid)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 != (undefined *)0x0) {
     *(bool *)(*(int *)(puVar1 + 0x14) + 0x60) = staticgrid;
   }

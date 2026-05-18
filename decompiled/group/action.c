@@ -126,13 +126,14 @@ int __stdcall GetGroupActionIntValueByName(int grhandle,int aaction,char *aname)
 char * __stdcall GetGroupActionValueByName(int grhandle,int aaction,char *aname)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   int iVar2;
   char *pcVar3;
   undefined4 in_stack_00000010;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,aaction);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,aaction);
   if (puVar1 == (undefined *)0x0) {
     pcVar3 = _System_LStrClr((char **)grhandle);
   }
@@ -158,10 +159,11 @@ char * __stdcall GetGroupActionValueByName(int grhandle,int aaction,char *aname)
 void __stdcall GroupActionRemoveByIndex(int grhandle,int aaction)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 != (undefined *)0x0) {
     FUN_007b51d8(puVar1,aaction);
   }
@@ -269,6 +271,7 @@ void __stdcall SetGroupActionIntValueByName(int grhandle,int aaction,char *aname
 void __stdcall SetGroupActionValueByName(int grhandle,int aaction,char *aname,char *avalue)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   int iVar2;
   undefined4 *in_FS_OFFSET;
@@ -282,8 +285,8 @@ void __stdcall SetGroupActionValueByName(int grhandle,int aaction,char *aname,ch
   uStack_10 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_10;
   puStack_8 = &stack0xfffffffc;
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 != (undefined *)0x0) {
     iVar2 = FUN_007b519c(puVar1,aaction);
     if (iVar2 != 0) {

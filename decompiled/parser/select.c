@@ -28,26 +28,26 @@
 int __stdcall ParserSelectByHandle(int aparser)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070643c(puVar1,aparser);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0070643c(pDVar1,aparser);
   if (iVar2 == 0) {
-    puVar1 = GetDMScriptRoot();
-    *(undefined4 *)(puVar1 + 0x74) = 0;
+    pDVar1 = GetDMScriptRoot();
+    *(undefined4 *)&pDVar1->field_0x74 = 0;
   }
   else {
-    puVar1 = GetDMScriptRoot();
-    *(int *)(puVar1 + 0x74) = aparser;
+    pDVar1 = GetDMScriptRoot();
+    *(int *)&pDVar1->field_0x74 = aparser;
   }
-  puVar1 = GetDMScriptRoot();
-  return *(int *)(puVar1 + 0x74);
+  pDVar1 = GetDMScriptRoot();
+  return *(int *)&pDVar1->field_0x74;
 }
 
 
 // --- ParserSelectByHandleByIndex  @006ea174  body=134  c=0/4 ---
-//   callees: FUN_0070643c, FUN_008959b0, FUN_00895d5c, GetDMScriptRoot
+//   callees: FUN_0070643c, GetDMScriptRoot, _ParserCollection_Count, _ParserCollection_GetItem
 
 
 /* DWS-native: function ParserSelectByHandleByIndex(const aparser: Integer; index: Integer):Integer
@@ -56,38 +56,38 @@ int __stdcall ParserSelectByHandle(int aparser)
 int __stdcall ParserSelectByHandleByIndex(int aparser,int index)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   uint uVar3;
   undefined4 uVar4;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070643c(puVar1,aparser);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0070643c(pDVar1,aparser);
   if (iVar2 == 0) {
-    puVar1 = GetDMScriptRoot();
-    *(undefined4 *)(puVar1 + 0x74) = 0;
+    pDVar1 = GetDMScriptRoot();
+    *(undefined4 *)&pDVar1->field_0x74 = 0;
     goto LAB_006ea1ed;
   }
-  puVar1 = GetDMScriptRoot();
-  *(int *)(puVar1 + 0x74) = aparser;
-  puVar1 = GetDMScriptRoot();
-  uVar3 = FUN_008959b0(*(undefined4 *)(puVar1 + 0x74));
+  pDVar1 = GetDMScriptRoot();
+  *(int *)&pDVar1->field_0x74 = aparser;
+  pDVar1 = GetDMScriptRoot();
+  uVar3 = _ParserCollection_Count(*(undefined4 *)&pDVar1->field_0x74);
   if ((int)uVar3 < 0) {
     if ((int)uVar3 >> 0x1f < 1) goto LAB_006ea1d7;
   }
   else if (uVar3 <= (uint)index) {
 LAB_006ea1d7:
-    puVar1 = GetDMScriptRoot();
-    *(undefined4 *)(puVar1 + 0x74) = 0;
+    pDVar1 = GetDMScriptRoot();
+    *(undefined4 *)&pDVar1->field_0x74 = 0;
     goto LAB_006ea1ed;
   }
-  puVar1 = GetDMScriptRoot();
-  uVar4 = FUN_00895d5c(*(undefined4 *)(puVar1 + 0x74),index);
-  puVar1 = GetDMScriptRoot();
-  *(undefined4 *)(puVar1 + 0x74) = uVar4;
+  pDVar1 = GetDMScriptRoot();
+  uVar4 = _ParserCollection_GetItem(*(undefined4 *)&pDVar1->field_0x74,index);
+  pDVar1 = GetDMScriptRoot();
+  *(undefined4 *)&pDVar1->field_0x74 = uVar4;
 LAB_006ea1ed:
-  puVar1 = GetDMScriptRoot();
-  return *(int *)(puVar1 + 0x74);
+  pDVar1 = GetDMScriptRoot();
+  return *(int *)&pDVar1->field_0x74;
 }
 
 
@@ -101,26 +101,26 @@ LAB_006ea1ed:
 int __stdcall ParserSelectByHandleByKey(int aparser,char *akey)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   undefined4 uVar3;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070643c(puVar1,aparser);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0070643c(pDVar1,aparser);
   if (iVar2 == 0) {
-    puVar1 = GetDMScriptRoot();
-    *(undefined4 *)(puVar1 + 0x74) = 0;
+    pDVar1 = GetDMScriptRoot();
+    *(undefined4 *)&pDVar1->field_0x74 = 0;
   }
   else {
-    puVar1 = GetDMScriptRoot();
-    *(int *)(puVar1 + 0x74) = aparser;
-    puVar1 = GetDMScriptRoot();
-    uVar3 = FUN_008959f8(*(undefined4 *)(puVar1 + 0x74),akey);
-    puVar1 = GetDMScriptRoot();
-    *(undefined4 *)(puVar1 + 0x74) = uVar3;
+    pDVar1 = GetDMScriptRoot();
+    *(int *)&pDVar1->field_0x74 = aparser;
+    pDVar1 = GetDMScriptRoot();
+    uVar3 = FUN_008959f8(*(undefined4 *)&pDVar1->field_0x74,akey);
+    pDVar1 = GetDMScriptRoot();
+    *(undefined4 *)&pDVar1->field_0x74 = uVar3;
   }
-  puVar1 = GetDMScriptRoot();
-  return *(int *)(puVar1 + 0x74);
+  pDVar1 = GetDMScriptRoot();
+  return *(int *)&pDVar1->field_0x74;
 }
 
 
@@ -133,15 +133,15 @@ int __stdcall ParserSelectByHandleByKey(int aparser,char *akey)
 int __stdcall ParserSelectByKey(char *aparser)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   undefined4 uVar2;
   
-  puVar1 = GetDMScriptRoot();
-  uVar2 = FUN_008959f8(*(undefined4 *)(puVar1 + 0x70),aparser);
-  puVar1 = GetDMScriptRoot();
-  *(undefined4 *)(puVar1 + 0x74) = uVar2;
-  puVar1 = GetDMScriptRoot();
-  return *(int *)(puVar1 + 0x74);
+  pDVar1 = GetDMScriptRoot();
+  uVar2 = FUN_008959f8(*(undefined4 *)&pDVar1->field_0x70,aparser);
+  pDVar1 = GetDMScriptRoot();
+  *(undefined4 *)&pDVar1->field_0x74 = uVar2;
+  pDVar1 = GetDMScriptRoot();
+  return *(int *)&pDVar1->field_0x74;
 }
 
 
@@ -155,14 +155,14 @@ int __stdcall ParserSelectCurrentStateMachine(void)
 
 {
   undefined4 uVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   
-  puVar2 = GetDMScriptRoot();
-  uVar1 = *(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x50) + 0x18) + 8);
-  puVar2 = GetDMScriptRoot();
-  *(undefined4 *)(puVar2 + 0x74) = uVar1;
-  puVar2 = GetDMScriptRoot();
-  return *(int *)(puVar2 + 0x74);
+  pDVar2 = GetDMScriptRoot();
+  uVar1 = *(undefined4 *)(*(int *)(pDVar2->exec_context + 0x18) + 8);
+  pDVar2 = GetDMScriptRoot();
+  *(undefined4 *)&pDVar2->field_0x74 = uVar1;
+  pDVar2 = GetDMScriptRoot();
+  return *(int *)&pDVar2->field_0x74;
 }
 
 
@@ -176,24 +176,24 @@ int __stdcall ParserSelectGameObject(int gohandle)
 
 {
   undefined4 uVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   TGameObject *pTVar3;
   int iVar4;
   
-  puVar2 = GetDMScriptRoot();
-  pTVar3 = ValidateGameObjectHandle(puVar2,gohandle);
+  pDVar2 = GetDMScriptRoot();
+  pTVar3 = ValidateGameObjectHandle((undefined *)pDVar2,gohandle);
   if (pTVar3 == (TGameObject *)0x0) {
-    puVar2 = GetDMScriptRoot();
-    *(undefined4 *)(puVar2 + 0x74) = 0;
+    pDVar2 = GetDMScriptRoot();
+    *(undefined4 *)&pDVar2->field_0x74 = 0;
   }
   else {
     iVar4 = _TGameObject_GetSyncContext(pTVar3);
     uVar1 = *(undefined4 *)(*(int *)(iVar4 + 0x18) + 8);
-    puVar2 = GetDMScriptRoot();
-    *(undefined4 *)(puVar2 + 0x74) = uVar1;
+    pDVar2 = GetDMScriptRoot();
+    *(undefined4 *)&pDVar2->field_0x74 = uVar1;
   }
-  puVar2 = GetDMScriptRoot();
-  return *(int *)(puVar2 + 0x74);
+  pDVar2 = GetDMScriptRoot();
+  return *(int *)&pDVar2->field_0x74;
 }
 
 
@@ -206,21 +206,22 @@ int __stdcall ParserSelectGameObject(int gohandle)
 int __stdcall ParserSelectGroup(int grhandle)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
-  if (puVar1 == (undefined *)0x0) {
-    puVar1 = GetDMScriptRoot();
-    *(undefined4 *)(puVar1 + 0x74) = 0;
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = ResolveTaggedHandle((undefined *)pDVar1,grhandle);
+  if (puVar2 == (undefined *)0x0) {
+    pDVar1 = GetDMScriptRoot();
+    *(undefined4 *)&pDVar1->field_0x74 = 0;
   }
   else {
-    puVar2 = GetDMScriptRoot();
-    *(undefined4 *)(puVar2 + 0x74) = *(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x18) + 0x18) + 8);
+    pDVar1 = GetDMScriptRoot();
+    *(undefined4 *)&pDVar1->field_0x74 =
+         *(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x18) + 0x18) + 8);
   }
-  puVar1 = GetDMScriptRoot();
-  return *(int *)(puVar1 + 0x74);
+  pDVar1 = GetDMScriptRoot();
+  return *(int *)&pDVar1->field_0x74;
 }
 
 
@@ -234,14 +235,14 @@ int __stdcall ParserSelectMap(void)
 
 {
   undefined4 uVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   
-  puVar2 = GetDMScriptRoot();
-  uVar1 = *(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 0x88);
-  puVar2 = GetDMScriptRoot();
-  *(undefined4 *)(puVar2 + 0x74) = uVar1;
-  puVar2 = GetDMScriptRoot();
-  return *(int *)(puVar2 + 0x74);
+  pDVar2 = GetDMScriptRoot();
+  uVar1 = *(undefined4 *)(pDVar2->submanager->path_pool_holder + 0x88);
+  pDVar2 = GetDMScriptRoot();
+  *(undefined4 *)&pDVar2->field_0x74 = uVar1;
+  pDVar2 = GetDMScriptRoot();
+  return *(int *)&pDVar2->field_0x74;
 }
 
 
@@ -254,21 +255,21 @@ int __stdcall ParserSelectMap(void)
 int __stdcall ParserSelectPlayer(int plhandle)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   TPlayer *pTVar2;
   
-  puVar1 = GetDMScriptRoot();
-  pTVar2 = ValidatePlayerHandle(puVar1,plhandle);
+  pDVar1 = GetDMScriptRoot();
+  pTVar2 = ValidatePlayerHandle((undefined *)pDVar1,plhandle);
   if (pTVar2 == (TPlayer *)0x0) {
-    puVar1 = GetDMScriptRoot();
-    *(undefined4 *)(puVar1 + 0x74) = 0;
+    pDVar1 = GetDMScriptRoot();
+    *(undefined4 *)&pDVar1->field_0x74 = 0;
   }
   else {
-    puVar1 = GetDMScriptRoot();
-    *(undefined4 *)(puVar1 + 0x74) = *(undefined4 *)(pTVar2->state_machine->variables + 8);
+    pDVar1 = GetDMScriptRoot();
+    *(undefined4 *)&pDVar1->field_0x74 = *(undefined4 *)(pTVar2->state_machine->variables + 8);
   }
-  puVar1 = GetDMScriptRoot();
-  return *(int *)(puVar1 + 0x74);
+  pDVar1 = GetDMScriptRoot();
+  return *(int *)&pDVar1->field_0x74;
 }
 
 
@@ -282,14 +283,14 @@ int __stdcall ParserSelectRecordManager(void)
 
 {
   undefined4 uVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   
-  puVar2 = GetDMScriptRoot();
-  uVar1 = *(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x134);
-  puVar2 = GetDMScriptRoot();
-  *(undefined4 *)(puVar2 + 0x74) = uVar1;
-  puVar2 = GetDMScriptRoot();
-  return *(int *)(puVar2 + 0x74);
+  pDVar2 = GetDMScriptRoot();
+  uVar1 = *(undefined4 *)&pDVar2->submanager->record_manager->field_0x134;
+  pDVar2 = GetDMScriptRoot();
+  *(undefined4 *)&pDVar2->field_0x74 = uVar1;
+  pDVar2 = GetDMScriptRoot();
+  return *(int *)&pDVar2->field_0x74;
 }
 
 
@@ -302,12 +303,12 @@ int __stdcall ParserSelectRecordManager(void)
 int __stdcall ParserSelectStateMachineByHandle(int handle)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  *(undefined4 *)(puVar1 + 0x74) = *(undefined4 *)(*(int *)(handle + 0x18) + 8);
-  puVar1 = GetDMScriptRoot();
-  return *(int *)(puVar1 + 0x74);
+  pDVar1 = GetDMScriptRoot();
+  *(undefined4 *)&pDVar1->field_0x74 = *(undefined4 *)(*(int *)(handle + 0x18) + 8);
+  pDVar1 = GetDMScriptRoot();
+  return *(int *)&pDVar1->field_0x74;
 }
 
 
@@ -321,14 +322,14 @@ int __stdcall ParserSelectUser(void)
 
 {
   undefined4 uVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   
-  puVar2 = GetDMScriptRoot();
-  uVar1 = *(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 400) + 0x20);
-  puVar2 = GetDMScriptRoot();
-  *(undefined4 *)(puVar2 + 0x74) = uVar1;
-  puVar2 = GetDMScriptRoot();
-  return *(int *)(puVar2 + 0x74);
+  pDVar2 = GetDMScriptRoot();
+  uVar1 = *(undefined4 *)(*(int *)&pDVar2->submanager->field_0x190 + 0x20);
+  pDVar2 = GetDMScriptRoot();
+  *(undefined4 *)&pDVar2->field_0x74 = uVar1;
+  pDVar2 = GetDMScriptRoot();
+  return *(int *)&pDVar2->field_0x74;
 }
 
 

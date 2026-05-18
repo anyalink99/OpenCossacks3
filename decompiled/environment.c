@@ -24,12 +24,12 @@
 char * __stdcall EnvironmentGetSkyDomeMaterial(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   char **in_stack_00000004;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00710228(*(undefined4 *)(puVar1 + 0x4c));
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00710228(pDVar1->submanager);
   _System_LStrAsg(in_stack_00000004,*(char **)(*(int *)(*(int *)(iVar2 + 0xac) + 0xa0) + 0x3c));
   return (char *)in_stack_00000004;
 }
@@ -44,11 +44,11 @@ char * __stdcall EnvironmentGetSkyDomeMaterial(void)
 void __stdcall EnvironmentLoadLensFlareFromFile(char *afile)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   undefined4 uVar2;
   
-  puVar1 = GetDMScriptRoot();
-  uVar2 = FUN_00710228(*(undefined4 *)(puVar1 + 0x4c));
+  pDVar1 = GetDMScriptRoot();
+  uVar2 = FUN_00710228(pDVar1->submanager);
   FUN_0059ea68(uVar2,afile);
   return;
 }
@@ -63,11 +63,11 @@ void __stdcall EnvironmentLoadLensFlareFromFile(char *afile)
 void __stdcall EnvironmentSetFogDensity(float avalue)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00710228(*(undefined4 *)(puVar1 + 0x4c));
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00710228(pDVar1->submanager);
   *(float *)(*(int *)(iVar2 + 0xb4) + 0xac) = avalue;
   return;
 }
@@ -82,11 +82,11 @@ void __stdcall EnvironmentSetFogDensity(float avalue)
 void __stdcall EnvironmentSetSkyDomeMaterial(char *amatname)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00710228(*(undefined4 *)(puVar1 + 0x4c));
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00710228(pDVar1->submanager);
   FUN_004ef2c0(*(undefined4 *)(*(int *)(iVar2 + 0xac) + 0xa0),amatname);
   return;
 }

@@ -27,14 +27,15 @@
 void __stdcall GUICurrentGroupDataViewerSelectionApplyProperties(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-  if (*(int *)(*(int *)(puVar1 + 0xe8) + 0xf8) != 0) {
-    puVar1 = GetDMScriptRoot();
-    puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-    FUN_005d89c4(*(undefined4 *)(*(int *)(puVar1 + 0xe8) + 0xf8));
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+  if (*(int *)(*(int *)(puVar2 + 0xe8) + 0xf8) != 0) {
+    pDVar1 = GetDMScriptRoot();
+    puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+    FUN_005d89c4(*(undefined4 *)(*(int *)(puVar2 + 0xe8) + 0xf8));
   }
   return;
 }
@@ -49,21 +50,22 @@ void __stdcall GUICurrentGroupDataViewerSelectionApplyProperties(void)
 void __stdcall GUICurrentGroupDataViewerSelectionBorderAngleStep(float aanglestep)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-  if (*(int *)(*(int *)(puVar1 + 0xe8) + 0xa4) != 0) {
-    puVar1 = GetDMScriptRoot();
-    puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-    *(float *)(*(int *)(*(int *)(puVar1 + 0xe8) + 0xb4) + 0x54) = aanglestep;
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+  if (*(int *)(*(int *)(puVar2 + 0xe8) + 0xa4) != 0) {
+    pDVar1 = GetDMScriptRoot();
+    puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+    *(float *)(*(int *)(*(int *)(puVar2 + 0xe8) + 0xb4) + 0x54) = aanglestep;
   }
   return;
 }
 
 
 // --- GUICurrentGroupDataViewerSelectionBorderColorInside  @00679270  body=99  c=0/3 ---
-//   callees: FUN_004a21e8, GetDMScriptRoot, GetUIRootManager
+//   callees: GetDMScriptRoot, GetUIRootManager, _Vector_Init4Reversed
 
 
 /* WARNING: Type propagation algorithm not settling */
@@ -73,38 +75,39 @@ void __stdcall GUICurrentGroupDataViewerSelectionBorderAngleStep(float aangleste
 void __stdcall GUICurrentGroupDataViewerSelectionBorderColorInside(float r,float g,float b,float a)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
   undefined4 extraout_ECX;
   undefined4 extraout_EDX;
-  undefined4 *puVar2;
   undefined4 *puVar3;
-  byte bVar4;
+  undefined4 *puVar4;
+  byte bVar5;
   undefined4 auStackY_17f0 [1521];
   undefined4 local_14;
   
-  bVar4 = 0;
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-  if (*(int *)(*(int *)(puVar1 + 0xe8) + 0xa4) != 0) {
-    FUN_004a21e8(&stack0xffffffec,extraout_EDX,extraout_ECX,a,b,g,r);
-    puVar1 = GetDMScriptRoot();
-    puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-    puVar2 = (undefined4 *)(*(int *)(*(int *)(puVar1 + 0xe8) + 0xb4) + 0x24 + (uint)bVar4 * -8);
-    *(undefined4 *)(*(int *)(*(int *)(puVar1 + 0xe8) + 0xb4) + 0x20) = local_14;
-    puVar3 = puVar2 + (uint)bVar4 * -2 + 1;
-    *puVar2 = *(undefined4 *)((int)&stack0xfffffff0 + (uint)bVar4 * 0xfffffffe * 4);
-    *puVar3 = *(undefined4 *)(&stack0xfffffff4 + (uint)bVar4 * -8 + (uint)bVar4 * -8);
-    puVar3[(uint)bVar4 * -2 + 1] =
+  bVar5 = 0;
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+  if (*(int *)(*(int *)(puVar2 + 0xe8) + 0xa4) != 0) {
+    _Vector_Init4Reversed(&stack0xffffffec,extraout_EDX,extraout_ECX,a,b,g,r);
+    pDVar1 = GetDMScriptRoot();
+    puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+    puVar3 = (undefined4 *)(*(int *)(*(int *)(puVar2 + 0xe8) + 0xb4) + 0x24 + (uint)bVar5 * -8);
+    *(undefined4 *)(*(int *)(*(int *)(puVar2 + 0xe8) + 0xb4) + 0x20) = local_14;
+    puVar4 = puVar3 + (uint)bVar5 * -2 + 1;
+    *puVar3 = *(undefined4 *)((int)&stack0xfffffff0 + (uint)bVar5 * 0xfffffffe * 4);
+    *puVar4 = *(undefined4 *)(&stack0xfffffff4 + (uint)bVar5 * -8 + (uint)bVar5 * -8);
+    puVar4[(uint)bVar5 * -2 + 1] =
          *(undefined4 *)
-          ((int)(&stack0xfffffff4 + (uint)bVar4 * -8 + (uint)bVar4 * -8) +
-          ((uint)bVar4 * -2 + 1) * 4);
+          ((int)(&stack0xfffffff4 + (uint)bVar5 * -8 + (uint)bVar5 * -8) +
+          ((uint)bVar5 * -2 + 1) * 4);
   }
   return;
 }
 
 
 // --- GUICurrentGroupDataViewerSelectionBorderColorOutside  @006792d4  body=99  c=0/3 ---
-//   callees: FUN_004a21e8, GetDMScriptRoot, GetUIRootManager
+//   callees: GetDMScriptRoot, GetUIRootManager, _Vector_Init4Reversed
 
 
 /* WARNING: Type propagation algorithm not settling */
@@ -114,31 +117,32 @@ void __stdcall GUICurrentGroupDataViewerSelectionBorderColorInside(float r,float
 void __stdcall GUICurrentGroupDataViewerSelectionBorderColorOutside(float r,float g,float b,float a)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
   undefined4 extraout_ECX;
   undefined4 extraout_EDX;
-  undefined4 *puVar2;
   undefined4 *puVar3;
-  byte bVar4;
+  undefined4 *puVar4;
+  byte bVar5;
   undefined4 auStackY_17f0 [1521];
   undefined4 local_14;
   
-  bVar4 = 0;
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-  if (*(int *)(*(int *)(puVar1 + 0xe8) + 0xa4) != 0) {
-    FUN_004a21e8(&stack0xffffffec,extraout_EDX,extraout_ECX,a,b,g,r);
-    puVar1 = GetDMScriptRoot();
-    puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-    puVar2 = (undefined4 *)(*(int *)(*(int *)(puVar1 + 0xe8) + 0xb4) + 0x34 + (uint)bVar4 * -8);
-    *(undefined4 *)(*(int *)(*(int *)(puVar1 + 0xe8) + 0xb4) + 0x30) = local_14;
-    puVar3 = puVar2 + (uint)bVar4 * -2 + 1;
-    *puVar2 = *(undefined4 *)((int)&stack0xfffffff0 + (uint)bVar4 * 0xfffffffe * 4);
-    *puVar3 = *(undefined4 *)(&stack0xfffffff4 + (uint)bVar4 * -8 + (uint)bVar4 * -8);
-    puVar3[(uint)bVar4 * -2 + 1] =
+  bVar5 = 0;
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+  if (*(int *)(*(int *)(puVar2 + 0xe8) + 0xa4) != 0) {
+    _Vector_Init4Reversed(&stack0xffffffec,extraout_EDX,extraout_ECX,a,b,g,r);
+    pDVar1 = GetDMScriptRoot();
+    puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+    puVar3 = (undefined4 *)(*(int *)(*(int *)(puVar2 + 0xe8) + 0xb4) + 0x34 + (uint)bVar5 * -8);
+    *(undefined4 *)(*(int *)(*(int *)(puVar2 + 0xe8) + 0xb4) + 0x30) = local_14;
+    puVar4 = puVar3 + (uint)bVar5 * -2 + 1;
+    *puVar3 = *(undefined4 *)((int)&stack0xfffffff0 + (uint)bVar5 * 0xfffffffe * 4);
+    *puVar4 = *(undefined4 *)(&stack0xfffffff4 + (uint)bVar5 * -8 + (uint)bVar5 * -8);
+    puVar4[(uint)bVar5 * -2 + 1] =
          *(undefined4 *)
-          ((int)(&stack0xfffffff4 + (uint)bVar4 * -8 + (uint)bVar4 * -8) +
-          ((uint)bVar4 * -2 + 1) * 4);
+          ((int)(&stack0xfffffff4 + (uint)bVar5 * -8 + (uint)bVar5 * -8) +
+          ((uint)bVar5 * -2 + 1) * 4);
   }
   return;
 }
@@ -153,14 +157,15 @@ void __stdcall GUICurrentGroupDataViewerSelectionBorderColorOutside(float r,floa
 void __stdcall GUICurrentGroupDataViewerSelectionBorderOffset(float aoffset)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-  if (*(int *)(*(int *)(puVar1 + 0xe8) + 0xa4) != 0) {
-    puVar1 = GetDMScriptRoot();
-    puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-    *(float *)(*(int *)(*(int *)(puVar1 + 0xe8) + 0xb4) + 0x44) = aoffset;
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+  if (*(int *)(*(int *)(puVar2 + 0xe8) + 0xa4) != 0) {
+    pDVar1 = GetDMScriptRoot();
+    puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+    *(float *)(*(int *)(*(int *)(puVar2 + 0xe8) + 0xb4) + 0x44) = aoffset;
   }
   return;
 }
@@ -176,14 +181,15 @@ void __stdcall GUICurrentGroupDataViewerSelectionBorderOffset(float aoffset)
 void __stdcall GUICurrentGroupDataViewerSelectionBorderRayCastEnabled(bool araycastenabled)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-  if (*(int *)(*(int *)(puVar1 + 0xe8) + 0xa4) != 0) {
-    puVar1 = GetDMScriptRoot();
-    puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-    *(bool *)(*(int *)(*(int *)(puVar1 + 0xe8) + 0xb4) + 0x1c) = araycastenabled;
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+  if (*(int *)(*(int *)(puVar2 + 0xe8) + 0xa4) != 0) {
+    pDVar1 = GetDMScriptRoot();
+    puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+    *(bool *)(*(int *)(*(int *)(puVar2 + 0xe8) + 0xb4) + 0x1c) = araycastenabled;
   }
   return;
 }
@@ -198,14 +204,15 @@ void __stdcall GUICurrentGroupDataViewerSelectionBorderRayCastEnabled(bool arayc
 void __stdcall GUICurrentGroupDataViewerSelectionBorderSize(float asize)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-  if (*(int *)(*(int *)(puVar1 + 0xe8) + 0xa4) != 0) {
-    puVar1 = GetDMScriptRoot();
-    puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-    *(float *)(*(int *)(*(int *)(puVar1 + 0xe8) + 0xb4) + 0x40) = asize;
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+  if (*(int *)(*(int *)(puVar2 + 0xe8) + 0xa4) != 0) {
+    pDVar1 = GetDMScriptRoot();
+    puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+    *(float *)(*(int *)(*(int *)(puVar2 + 0xe8) + 0xb4) + 0x40) = asize;
   }
   return;
 }
@@ -221,14 +228,15 @@ void __stdcall GUICurrentGroupDataViewerSelectionBorderSize(float asize)
 void __stdcall GUICurrentGroupDataViewerSelectionBorderTouchEmptyLength(float atouchemptylength)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-  if (*(int *)(*(int *)(puVar1 + 0xe8) + 0xa4) != 0) {
-    puVar1 = GetDMScriptRoot();
-    puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-    *(float *)(*(int *)(*(int *)(puVar1 + 0xe8) + 0xb4) + 0x4c) = atouchemptylength;
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+  if (*(int *)(*(int *)(puVar2 + 0xe8) + 0xa4) != 0) {
+    pDVar1 = GetDMScriptRoot();
+    puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+    *(float *)(*(int *)(*(int *)(puVar2 + 0xe8) + 0xb4) + 0x4c) = atouchemptylength;
   }
   return;
 }
@@ -244,14 +252,15 @@ void __stdcall GUICurrentGroupDataViewerSelectionBorderTouchEmptyLength(float at
 void __stdcall GUICurrentGroupDataViewerSelectionBorderTouchEnabled(bool atouchenabled)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-  if (*(int *)(*(int *)(puVar1 + 0xe8) + 0xa4) != 0) {
-    puVar1 = GetDMScriptRoot();
-    puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-    *(bool *)(*(int *)(*(int *)(puVar1 + 0xe8) + 0xb4) + 0x50) = atouchenabled;
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+  if (*(int *)(*(int *)(puVar2 + 0xe8) + 0xa4) != 0) {
+    pDVar1 = GetDMScriptRoot();
+    puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+    *(bool *)(*(int *)(*(int *)(puVar2 + 0xe8) + 0xb4) + 0x50) = atouchenabled;
   }
   return;
 }
@@ -266,14 +275,15 @@ void __stdcall GUICurrentGroupDataViewerSelectionBorderTouchEnabled(bool atouche
 void __stdcall GUICurrentGroupDataViewerSelectionBorderTouchLength(float atouchlength)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-  if (*(int *)(*(int *)(puVar1 + 0xe8) + 0xa4) != 0) {
-    puVar1 = GetDMScriptRoot();
-    puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-    *(float *)(*(int *)(*(int *)(puVar1 + 0xe8) + 0xb4) + 0x48) = atouchlength;
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+  if (*(int *)(*(int *)(puVar2 + 0xe8) + 0xa4) != 0) {
+    pDVar1 = GetDMScriptRoot();
+    puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+    *(float *)(*(int *)(*(int *)(puVar2 + 0xe8) + 0xb4) + 0x48) = atouchlength;
   }
   return;
 }
@@ -288,12 +298,13 @@ void __stdcall GUICurrentGroupDataViewerSelectionBorderTouchLength(float atouchl
 void __stdcall GetGUICurrentMouseCoord(int *ax,int ay)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
-  *ax = *(int *)(puVar1 + 0x368);
-  *(undefined4 *)ay = *(undefined4 *)(puVar1 + 0x36c);
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetGUIRoot((undefined *)pDVar1->submanager);
+  *ax = *(int *)(puVar2 + 0x368);
+  *(undefined4 *)ay = *(undefined4 *)(puVar2 + 0x36c);
   return;
 }
 

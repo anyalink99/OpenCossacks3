@@ -50,7 +50,7 @@
 // =============================================================== //
 
 // --- AddGUIListBoxTabProperty  @0067a65c  body=135  c=0/6 ---
-//   callees: FUN_004a21e8, FUN_005f606c, FUN_00895358, GetCollectionItemByIndex, GetDMScriptRoot, _System_IsClass
+//   callees: FUN_005f606c, FUN_00895358, GetCollectionItemByIndex, GetDMScriptRoot, _System_IsClass, _Vector_Init4Reversed
 
 
 /* DWS-native: procedure AddGUIListBoxTabProperty(index: Integer; cr, cb, cg, ca: Float; width:
@@ -61,24 +61,25 @@ AddGUIListBoxTabProperty(int index,float cr,float cb,float cg,float ca,int width
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
+  undefined *obj;
   undefined4 uVar3;
   undefined1 local_14 [16];
   
-  puVar2 = GetDMScriptRoot();
-  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
-  if (puVar2 != (undefined *)0x0) {
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f469c);
+  pDVar2 = GetDMScriptRoot();
+  obj = (undefined *)GetCollectionItemByIndex(pDVar2,index);
+  if (obj != (undefined *)0x0) {
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f469c);
     if (bVar1) {
-      puVar2 = *(undefined **)(puVar2 + 0x268);
+      obj = *(undefined **)(obj + 0x268);
     }
   }
   uVar3 = FUN_00895358(PTR_PTR_008fca1c,1,atabstyle,0);
-  if (puVar2 != (undefined *)0x0) {
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f44a4);
+  if (obj != (undefined *)0x0) {
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f44a4);
     if (bVar1) {
-      FUN_004a21e8(local_14);
-      FUN_005f606c(puVar2,local_14,width,uVar3);
+      _Vector_Init4Reversed(local_14);
+      FUN_005f606c(obj,local_14,width,uVar3);
     }
   }
   return;
@@ -95,20 +96,21 @@ void __stdcall DeleteGUIListBoxTab(int index,int atabindex)
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
+  undefined *obj;
   
-  puVar2 = GetDMScriptRoot();
-  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
-  if (puVar2 != (undefined *)0x0) {
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f469c);
+  pDVar2 = GetDMScriptRoot();
+  obj = (undefined *)GetCollectionItemByIndex(pDVar2,index);
+  if (obj != (undefined *)0x0) {
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f469c);
     if (bVar1) {
-      puVar2 = *(undefined **)(puVar2 + 0x268);
+      obj = *(undefined **)(obj + 0x268);
     }
   }
-  if (puVar2 != (undefined *)0x0) {
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f44a4);
+  if (obj != (undefined *)0x0) {
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f44a4);
     if (bVar1) {
-      FUN_005f6134(puVar2,atabindex);
+      FUN_005f6134(obj,atabindex);
     }
   }
   return;
@@ -125,20 +127,21 @@ void __stdcall GUIListBoxAddItem(int index,char *avalue,int atag)
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
+  undefined *obj;
   
-  puVar2 = GetDMScriptRoot();
-  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
-  if (puVar2 != (undefined *)0x0) {
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f469c);
+  pDVar2 = GetDMScriptRoot();
+  obj = (undefined *)GetCollectionItemByIndex(pDVar2,index);
+  if (obj != (undefined *)0x0) {
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f469c);
     if (bVar1) {
-      puVar2 = *(undefined **)(puVar2 + 0x268);
+      obj = *(undefined **)(obj + 0x268);
     }
   }
-  if (puVar2 != (undefined *)0x0) {
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f44a4);
+  if (obj != (undefined *)0x0) {
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f44a4);
     if (bVar1) {
-      FUN_005f5728(puVar2,avalue,atag);
+      FUN_005f5728(obj,avalue,atag);
     }
   }
   return;
@@ -155,22 +158,23 @@ void __stdcall GUIListBoxAddWideItem(int index,int arg,int atag)
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
+  undefined *obj;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
-  if (puVar2 != (undefined *)0x0) {
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f469c);
+  pDVar2 = GetDMScriptRoot();
+  obj = (undefined *)GetCollectionItemByIndex(pDVar2,index);
+  if (obj != (undefined *)0x0) {
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f469c);
     if (bVar1) {
-      puVar2 = *(undefined **)(puVar2 + 0x268);
+      obj = *(undefined **)(obj + 0x268);
     }
   }
-  if (puVar2 != (undefined *)0x0) {
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f44a4);
+  if (obj != (undefined *)0x0) {
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f44a4);
     if (bVar1) {
       iVar3 = FUN_004a6e54(arg,0,0xff);
-      FUN_005f57b8(puVar2,*(undefined4 *)(PTR_DAT_008fc6d8 + iVar3 * 4),atag);
+      FUN_005f57b8(obj,*(undefined4 *)(PTR_DAT_008fc6d8 + iVar3 * 4),atag);
     }
   }
   return;
@@ -187,20 +191,21 @@ void __stdcall GUIListBoxClear(int index)
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
+  undefined *obj;
   
-  puVar2 = GetDMScriptRoot();
-  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
-  if (puVar2 != (undefined *)0x0) {
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f469c);
+  pDVar2 = GetDMScriptRoot();
+  obj = (undefined *)GetCollectionItemByIndex(pDVar2,index);
+  if (obj != (undefined *)0x0) {
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f469c);
     if (bVar1) {
-      puVar2 = *(undefined **)(puVar2 + 0x268);
+      obj = *(undefined **)(obj + 0x268);
     }
   }
-  if (puVar2 != (undefined *)0x0) {
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f44a4);
+  if (obj != (undefined *)0x0) {
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f44a4);
     if (bVar1) {
-      FUN_005f5848(puVar2);
+      FUN_005f5848(obj);
     }
   }
   return;
@@ -219,26 +224,27 @@ void __stdcall GUIListBoxClearSilent(int index)
   undefined4 uVar1;
   undefined4 uVar2;
   bool bVar3;
-  undefined *puVar4;
+  DMScriptRoot *pDVar4;
+  undefined *obj;
   
-  puVar4 = GetDMScriptRoot();
-  puVar4 = (undefined *)GetCollectionItemByIndex(puVar4,index);
-  if (puVar4 != (undefined *)0x0) {
-    bVar3 = _System_IsClass(puVar4,(undefined *)&PTR_FUN_005f469c);
+  pDVar4 = GetDMScriptRoot();
+  obj = (undefined *)GetCollectionItemByIndex(pDVar4,index);
+  if (obj != (undefined *)0x0) {
+    bVar3 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f469c);
     if (bVar3) {
-      puVar4 = *(undefined **)(puVar4 + 0x268);
+      obj = *(undefined **)(obj + 0x268);
     }
   }
-  if (puVar4 != (undefined *)0x0) {
-    bVar3 = _System_IsClass(puVar4,(undefined *)&PTR_FUN_005f44a4);
+  if (obj != (undefined *)0x0) {
+    bVar3 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f44a4);
     if (bVar3) {
-      uVar1 = *(undefined4 *)(puVar4 + 0x288);
-      uVar2 = *(undefined4 *)(puVar4 + 0x28c);
-      *(undefined4 *)(puVar4 + 0x288) = 0;
-      *(undefined4 *)(puVar4 + 0x28c) = 0;
-      FUN_005f5848(puVar4);
-      *(undefined4 *)(puVar4 + 0x288) = uVar1;
-      *(undefined4 *)(puVar4 + 0x28c) = uVar2;
+      uVar1 = *(undefined4 *)(obj + 0x288);
+      uVar2 = *(undefined4 *)(obj + 0x28c);
+      *(undefined4 *)(obj + 0x288) = 0;
+      *(undefined4 *)(obj + 0x28c) = 0;
+      FUN_005f5848(obj);
+      *(undefined4 *)(obj + 0x288) = uVar1;
+      *(undefined4 *)(obj + 0x28c) = uVar2;
     }
   }
   return;
@@ -255,20 +261,21 @@ void __stdcall GUIListBoxDeleteItem(int index,int aitemindex)
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
+  undefined *obj;
   
-  puVar2 = GetDMScriptRoot();
-  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
-  if (puVar2 != (undefined *)0x0) {
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f469c);
+  pDVar2 = GetDMScriptRoot();
+  obj = (undefined *)GetCollectionItemByIndex(pDVar2,index);
+  if (obj != (undefined *)0x0) {
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f469c);
     if (bVar1) {
-      puVar2 = *(undefined **)(puVar2 + 0x268);
+      obj = *(undefined **)(obj + 0x268);
     }
   }
-  if (puVar2 != (undefined *)0x0) {
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f44a4);
+  if (obj != (undefined *)0x0) {
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f44a4);
     if (bVar1) {
-      FUN_005f5898(puVar2,aitemindex);
+      FUN_005f5898(obj,aitemindex);
     }
   }
   return;
@@ -287,26 +294,27 @@ void __stdcall GUIListBoxDeleteItemSilent(int index,int aitemindex)
   undefined4 uVar1;
   undefined4 uVar2;
   bool bVar3;
-  undefined *puVar4;
+  DMScriptRoot *pDVar4;
+  undefined *obj;
   
-  puVar4 = GetDMScriptRoot();
-  puVar4 = (undefined *)GetCollectionItemByIndex(puVar4,index);
-  if (puVar4 != (undefined *)0x0) {
-    bVar3 = _System_IsClass(puVar4,(undefined *)&PTR_FUN_005f469c);
+  pDVar4 = GetDMScriptRoot();
+  obj = (undefined *)GetCollectionItemByIndex(pDVar4,index);
+  if (obj != (undefined *)0x0) {
+    bVar3 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f469c);
     if (bVar3) {
-      puVar4 = *(undefined **)(puVar4 + 0x268);
+      obj = *(undefined **)(obj + 0x268);
     }
   }
-  if (puVar4 != (undefined *)0x0) {
-    bVar3 = _System_IsClass(puVar4,(undefined *)&PTR_FUN_005f44a4);
+  if (obj != (undefined *)0x0) {
+    bVar3 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f44a4);
     if (bVar3) {
-      uVar1 = *(undefined4 *)(puVar4 + 0x288);
-      uVar2 = *(undefined4 *)(puVar4 + 0x28c);
-      *(undefined4 *)(puVar4 + 0x288) = 0;
-      *(undefined4 *)(puVar4 + 0x28c) = 0;
-      FUN_005f5898(puVar4,aitemindex);
-      *(undefined4 *)(puVar4 + 0x288) = uVar1;
-      *(undefined4 *)(puVar4 + 0x28c) = uVar2;
+      uVar1 = *(undefined4 *)(obj + 0x288);
+      uVar2 = *(undefined4 *)(obj + 0x28c);
+      *(undefined4 *)(obj + 0x288) = 0;
+      *(undefined4 *)(obj + 0x28c) = 0;
+      FUN_005f5898(obj,aitemindex);
+      *(undefined4 *)(obj + 0x288) = uVar1;
+      *(undefined4 *)(obj + 0x28c) = uVar2;
     }
   }
   return;
@@ -324,20 +332,21 @@ void __stdcall GUIListBoxInsertItem(int index,int aitemindex,char *avalue,int at
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
+  undefined *obj;
   
-  puVar2 = GetDMScriptRoot();
-  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
-  if (puVar2 != (undefined *)0x0) {
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f469c);
+  pDVar2 = GetDMScriptRoot();
+  obj = (undefined *)GetCollectionItemByIndex(pDVar2,index);
+  if (obj != (undefined *)0x0) {
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f469c);
     if (bVar1) {
-      puVar2 = *(undefined **)(puVar2 + 0x268);
+      obj = *(undefined **)(obj + 0x268);
     }
   }
-  if (puVar2 != (undefined *)0x0) {
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f44a4);
+  if (obj != (undefined *)0x0) {
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f44a4);
     if (bVar1) {
-      FUN_005f5b08(puVar2,avalue,atag,aitemindex);
+      FUN_005f5b08(obj,avalue,atag,aitemindex);
     }
   }
   return;
@@ -355,22 +364,23 @@ void __stdcall GUIListBoxInsertWideItem(int index,int aitemindex,int arg,int ata
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
+  undefined *obj;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
-  if (puVar2 != (undefined *)0x0) {
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f469c);
+  pDVar2 = GetDMScriptRoot();
+  obj = (undefined *)GetCollectionItemByIndex(pDVar2,index);
+  if (obj != (undefined *)0x0) {
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f469c);
     if (bVar1) {
-      puVar2 = *(undefined **)(puVar2 + 0x268);
+      obj = *(undefined **)(obj + 0x268);
     }
   }
-  if (puVar2 != (undefined *)0x0) {
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f44a4);
+  if (obj != (undefined *)0x0) {
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f44a4);
     if (bVar1) {
       iVar3 = FUN_004a6e54(arg,0,0xff);
-      FUN_005f5bd8(puVar2,*(undefined4 *)(PTR_DAT_008fc6d8 + iVar3 * 4),atag,aitemindex);
+      FUN_005f5bd8(obj,*(undefined4 *)(PTR_DAT_008fc6d8 + iVar3 * 4),atag,aitemindex);
     }
   }
   return;
@@ -387,19 +397,20 @@ int __stdcall GetGUIListBoxComboBoxHandle(int index)
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
+  undefined *obj;
   
-  puVar2 = GetDMScriptRoot();
-  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
-  if ((puVar2 != (undefined *)0x0) &&
-     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f44a4), bVar1)) {
-    puVar2 = *(undefined **)(puVar2 + 0x2ac);
+  pDVar2 = GetDMScriptRoot();
+  obj = (undefined *)GetCollectionItemByIndex(pDVar2,index);
+  if ((obj != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f44a4), bVar1)) {
+    obj = *(undefined **)(obj + 0x2ac);
   }
-  if ((puVar2 == (undefined *)0x0) ||
-     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f469c), !bVar1)) {
-    puVar2 = (undefined *)0x0;
+  if ((obj == (undefined *)0x0) ||
+     (bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f469c), !bVar1)) {
+    obj = (undefined *)0x0;
   }
-  return (int)puVar2;
+  return (int)obj;
 }
 
 
@@ -413,17 +424,18 @@ int __stdcall GetGUIListBoxItemIndex(int index)
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
+  undefined *obj;
   
-  puVar2 = GetDMScriptRoot();
-  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
-  if ((puVar2 != (undefined *)0x0) &&
-     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f469c), bVar1)) {
-    puVar2 = *(undefined **)(puVar2 + 0x268);
+  pDVar2 = GetDMScriptRoot();
+  obj = (undefined *)GetCollectionItemByIndex(pDVar2,index);
+  if ((obj != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f469c), bVar1)) {
+    obj = *(undefined **)(obj + 0x268);
   }
-  if ((puVar2 != (undefined *)0x0) &&
-     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f44a4), bVar1)) {
-    return *(int *)(puVar2 + 0x280);
+  if ((obj != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f44a4), bVar1)) {
+    return *(int *)(obj + 0x280);
   }
   return -1;
 }
@@ -439,18 +451,19 @@ int __stdcall GetGUIListBoxItemIndexOfTag(int index,int atag)
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
+  undefined *obj;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
-  if ((puVar2 != (undefined *)0x0) &&
-     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f469c), bVar1)) {
-    puVar2 = *(undefined **)(puVar2 + 0x268);
+  pDVar2 = GetDMScriptRoot();
+  obj = (undefined *)GetCollectionItemByIndex(pDVar2,index);
+  if ((obj != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f469c), bVar1)) {
+    obj = *(undefined **)(obj + 0x268);
   }
-  if ((puVar2 != (undefined *)0x0) &&
-     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f44a4), bVar1)) {
-    iVar3 = FUN_005f5d90(puVar2,atag);
+  if ((obj != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f44a4), bVar1)) {
+    iVar3 = FUN_005f5d90(obj,atag);
     return iVar3;
   }
   return -1;
@@ -468,18 +481,19 @@ int __stdcall GetGUIListBoxItemIndexOfValue(int index,char *avalue)
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
+  undefined *obj;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
-  if ((puVar2 != (undefined *)0x0) &&
-     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f469c), bVar1)) {
-    puVar2 = *(undefined **)(puVar2 + 0x268);
+  pDVar2 = GetDMScriptRoot();
+  obj = (undefined *)GetCollectionItemByIndex(pDVar2,index);
+  if ((obj != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f469c), bVar1)) {
+    obj = *(undefined **)(obj + 0x268);
   }
-  if ((puVar2 != (undefined *)0x0) &&
-     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f44a4), bVar1)) {
-    iVar3 = FUN_005f5ca8(puVar2,avalue);
+  if ((obj != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f44a4), bVar1)) {
+    iVar3 = FUN_005f5ca8(obj,avalue);
     return iVar3;
   }
   return -1;
@@ -496,19 +510,20 @@ int __stdcall GetGUIListBoxItemIndexOfWideValue(int index,int arg)
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
+  undefined *obj;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
-  if ((puVar2 != (undefined *)0x0) &&
-     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f469c), bVar1)) {
-    puVar2 = *(undefined **)(puVar2 + 0x268);
+  pDVar2 = GetDMScriptRoot();
+  obj = (undefined *)GetCollectionItemByIndex(pDVar2,index);
+  if ((obj != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f469c), bVar1)) {
+    obj = *(undefined **)(obj + 0x268);
   }
   iVar3 = FUN_004a6e54(arg,0,0xff);
-  if ((puVar2 != (undefined *)0x0) &&
-     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f44a4), bVar1)) {
-    iVar3 = FUN_005f5d1c(puVar2,*(undefined4 *)(PTR_DAT_008fc6d8 + iVar3 * 4));
+  if ((obj != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f44a4), bVar1)) {
+    iVar3 = FUN_005f5d1c(obj,*(undefined4 *)(PTR_DAT_008fc6d8 + iVar3 * 4));
     return iVar3;
   }
   return -1;
@@ -525,18 +540,19 @@ int __stdcall GetGUIListBoxItemTag(int index,int aitemindex)
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
+  undefined *obj;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
-  if ((puVar2 != (undefined *)0x0) &&
-     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f469c), bVar1)) {
-    puVar2 = *(undefined **)(puVar2 + 0x268);
+  pDVar2 = GetDMScriptRoot();
+  obj = (undefined *)GetCollectionItemByIndex(pDVar2,index);
+  if ((obj != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f469c), bVar1)) {
+    obj = *(undefined **)(obj + 0x268);
   }
-  if ((puVar2 != (undefined *)0x0) &&
-     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f44a4), bVar1)) {
-    iVar3 = FUN_005f5aa0(puVar2,aitemindex);
+  if ((obj != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f44a4), bVar1)) {
+    iVar3 = FUN_005f5aa0(obj,aitemindex);
     return iVar3;
   }
   return 0;
@@ -553,19 +569,20 @@ char * __stdcall GetGUIListBoxItemValue(int index,int aitemindex)
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
+  undefined *obj;
   char *pcVar3;
   undefined4 in_stack_0000000c;
   
-  puVar2 = GetDMScriptRoot();
-  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,aitemindex);
-  if ((puVar2 != (undefined *)0x0) &&
-     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f469c), bVar1)) {
-    puVar2 = *(undefined **)(puVar2 + 0x268);
+  pDVar2 = GetDMScriptRoot();
+  obj = (undefined *)GetCollectionItemByIndex(pDVar2,aitemindex);
+  if ((obj != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f469c), bVar1)) {
+    obj = *(undefined **)(obj + 0x268);
   }
-  if ((puVar2 != (undefined *)0x0) &&
-     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f44a4), bVar1)) {
-    pcVar3 = (char *)FUN_005f5968(puVar2,in_stack_0000000c,index);
+  if ((obj != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f44a4), bVar1)) {
+    pcVar3 = (char *)FUN_005f5968(obj,in_stack_0000000c,index);
     return pcVar3;
   }
   _System_LStrAsg((char **)index,*(char **)PTR_DAT_008fc930);
@@ -574,7 +591,7 @@ char * __stdcall GetGUIListBoxItemValue(int index,int aitemindex)
 
 
 // --- GetGUIListBoxItemWideValue  @00679bd8  body=177  c=0/7 ---
-//   callees: FUN_00405b48, FUN_00405b84, FUN_004a6e54, FUN_005f5a04, GetCollectionItemByIndex, GetDMScriptRoot, _System_IsClass
+//   callees: FUN_00405b84, FUN_004a6e54, FUN_005f5a04, GetCollectionItemByIndex, GetDMScriptRoot, _System_IsClass, _System_WStrClr
 
 
 /* DWS-native: procedure GetGUIListBoxItemWideValue(index: Integer; aitemindex: Integer; arg:
@@ -585,7 +602,8 @@ void __stdcall GetGUIListBoxItemWideValue(int index,int aitemindex,int arg)
 {
   undefined1 *puVar1;
   bool bVar2;
-  undefined *puVar3;
+  DMScriptRoot *pDVar3;
+  undefined *obj;
   int iVar4;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_1c;
@@ -598,19 +616,19 @@ void __stdcall GetGUIListBoxItemWideValue(int index,int aitemindex,int arg)
   puStack_18 = &LAB_00679c89;
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;
-  puVar3 = GetDMScriptRoot();
-  puVar3 = (undefined *)GetCollectionItemByIndex(puVar3,index);
-  if (puVar3 != (undefined *)0x0) {
-    bVar2 = _System_IsClass(puVar3,(undefined *)&PTR_FUN_005f469c);
+  pDVar3 = GetDMScriptRoot();
+  obj = (undefined *)GetCollectionItemByIndex(pDVar3,index);
+  if (obj != (undefined *)0x0) {
+    bVar2 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f469c);
     if (bVar2) {
-      puVar3 = *(undefined **)(puVar3 + 0x268);
+      obj = *(undefined **)(obj + 0x268);
     }
   }
   iVar4 = FUN_004a6e54(arg,0,0xff);
-  if (puVar3 != (undefined *)0x0) {
-    bVar2 = _System_IsClass(puVar3,(undefined *)&PTR_FUN_005f44a4);
+  if (obj != (undefined *)0x0) {
+    bVar2 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f44a4);
     if (bVar2) {
-      FUN_005f5a04(puVar3,aitemindex,&local_8);
+      FUN_005f5a04(obj,aitemindex,&local_8);
       FUN_00405b84(PTR_DAT_008fc6d8 + iVar4 * 4,local_8);
       goto LAB_00679c73;
     }
@@ -621,7 +639,7 @@ LAB_00679c73:
   *in_FS_OFFSET = uStack_1c;
   puStack_14 = &LAB_00679c90;
   puStack_18 = (undefined1 *)0x679c88;
-  FUN_00405b48(&local_8,uStack_1c,puVar1);
+  _System_WStrClr(&local_8,uStack_1c,puVar1);
   return;
 }
 
@@ -636,18 +654,19 @@ int __stdcall GetGUIListBoxItemsCount(int index)
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
+  undefined *obj;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
-  if ((puVar2 != (undefined *)0x0) &&
-     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f469c), bVar1)) {
-    puVar2 = *(undefined **)(puVar2 + 0x268);
+  pDVar2 = GetDMScriptRoot();
+  obj = (undefined *)GetCollectionItemByIndex(pDVar2,index);
+  if ((obj != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f469c), bVar1)) {
+    obj = *(undefined **)(obj + 0x268);
   }
-  if ((puVar2 != (undefined *)0x0) &&
-     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f44a4), bVar1)) {
-    iVar3 = FUN_005f5ae4(puVar2);
+  if ((obj != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f44a4), bVar1)) {
+    iVar3 = FUN_005f5ae4(obj);
     return iVar3;
   }
   return 0;
@@ -664,11 +683,11 @@ void __stdcall GetGUIListBoxItemsToActiveParser(int index)
 
 {
   bool bVar1;
-  undefined *puVar2;
-  undefined *puVar3;
-  int iVar4;
-  undefined4 uVar5;
-  int iVar6;
+  DMScriptRoot *pDVar2;
+  undefined *obj;
+  int iVar3;
+  undefined4 uVar4;
+  int iVar5;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_24;
   undefined1 *puStack_20;
@@ -681,33 +700,33 @@ void __stdcall GetGUIListBoxItemsToActiveParser(int index)
   puStack_20 = &LAB_0067a52f;
   uStack_24 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_24;
-  puVar2 = GetDMScriptRoot();
-  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
-  if (puVar2 != (undefined *)0x0) {
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f469c);
+  pDVar2 = GetDMScriptRoot();
+  obj = (undefined *)GetCollectionItemByIndex(pDVar2,index);
+  if (obj != (undefined *)0x0) {
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f469c);
     if (bVar1) {
-      puVar2 = *(undefined **)(puVar2 + 0x268);
+      obj = *(undefined **)(obj + 0x268);
     }
   }
-  if (puVar2 != (undefined *)0x0) {
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f44a4);
+  if (obj != (undefined *)0x0) {
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f44a4);
     if (bVar1) {
-      puVar3 = GetDMScriptRoot();
-      if (*(int *)(puVar3 + 0x74) != 0) {
-        puVar3 = GetDMScriptRoot();
-        FUN_00895878(*(undefined4 *)(puVar3 + 0x74));
-        iVar4 = FUN_005f5ae4(puVar2);
-        if (-1 < iVar4 + -1) {
-          iVar6 = 0;
-          local_8 = iVar4;
+      pDVar2 = GetDMScriptRoot();
+      if (*(int *)&pDVar2->field_0x74 != 0) {
+        pDVar2 = GetDMScriptRoot();
+        FUN_00895878(*(undefined4 *)&pDVar2->field_0x74);
+        iVar3 = FUN_005f5ae4(obj);
+        if (-1 < iVar3 + -1) {
+          iVar5 = 0;
+          local_8 = iVar3;
           do {
-            puVar3 = GetDMScriptRoot();
-            iVar4 = FUN_00895430(*(undefined4 *)(puVar3 + 0x74),&DAT_0067a548);
-            FUN_005f5968(puVar2,iVar6,&local_c);
-            _System_LStrAsg((char **)(iVar4 + 0x10),local_c);
-            uVar5 = FUN_005f5aa0(puVar2,iVar6);
-            FUN_008970b0(iVar4,&DAT_0067a554,uVar5);
-            iVar6 = iVar6 + 1;
+            pDVar2 = GetDMScriptRoot();
+            iVar3 = FUN_00895430(*(undefined4 *)&pDVar2->field_0x74,&DAT_0067a548);
+            FUN_005f5968(obj,iVar5,&local_c);
+            _System_LStrAsg((char **)(iVar3 + 0x10),local_c);
+            uVar4 = FUN_005f5aa0(obj,iVar5);
+            FUN_008970b0(iVar3,&DAT_0067a554,uVar4);
+            iVar5 = iVar5 + 1;
             local_8 = local_8 + -1;
           } while (local_8 != 0);
         }
@@ -732,17 +751,18 @@ int __stdcall GetGUIListBoxRowHeight(int index)
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
+  undefined *obj;
   
-  puVar2 = GetDMScriptRoot();
-  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
-  if ((puVar2 != (undefined *)0x0) &&
-     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f469c), bVar1)) {
-    puVar2 = *(undefined **)(puVar2 + 0x268);
+  pDVar2 = GetDMScriptRoot();
+  obj = (undefined *)GetCollectionItemByIndex(pDVar2,index);
+  if ((obj != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f469c), bVar1)) {
+    obj = *(undefined **)(obj + 0x268);
   }
-  if ((puVar2 != (undefined *)0x0) &&
-     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f44a4), bVar1)) {
-    return *(int *)(puVar2 + 0x27c);
+  if ((obj != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f44a4), bVar1)) {
+    return *(int *)(obj + 0x27c);
   }
   return 1;
 }
@@ -758,17 +778,18 @@ int __stdcall GetGUIListBoxScrollerHandle(int index)
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
+  undefined *obj;
   
-  puVar2 = GetDMScriptRoot();
-  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
-  if ((puVar2 != (undefined *)0x0) &&
-     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f469c), bVar1)) {
-    puVar2 = *(undefined **)(puVar2 + 0x268);
+  pDVar2 = GetDMScriptRoot();
+  obj = (undefined *)GetCollectionItemByIndex(pDVar2,index);
+  if ((obj != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f469c), bVar1)) {
+    obj = *(undefined **)(obj + 0x268);
   }
-  if ((puVar2 != (undefined *)0x0) &&
-     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f44a4), bVar1)) {
-    return *(int *)(puVar2 + 0x2a8);
+  if ((obj != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f44a4), bVar1)) {
+    return *(int *)(obj + 0x2a8);
   }
   return 0;
 }
@@ -786,21 +807,22 @@ GetGUIListBoxTabProperty(int index,int atabindex,float *cr,float cb,float cg,flo
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
+  undefined *obj;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
-  if (puVar2 != (undefined *)0x0) {
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f469c);
+  pDVar2 = GetDMScriptRoot();
+  obj = (undefined *)GetCollectionItemByIndex(pDVar2,index);
+  if (obj != (undefined *)0x0) {
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f469c);
     if (bVar1) {
-      puVar2 = *(undefined **)(puVar2 + 0x268);
+      obj = *(undefined **)(obj + 0x268);
     }
   }
-  if (puVar2 != (undefined *)0x0) {
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f44a4);
+  if (obj != (undefined *)0x0) {
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f44a4);
     if (bVar1) {
-      iVar3 = FUN_005f6178(puVar2,atabindex);
+      iVar3 = FUN_005f6178(obj,atabindex);
       goto LAB_0067a605;
     }
   }
@@ -834,18 +856,19 @@ int __stdcall GetGUIListBoxTabsCount(int index)
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
+  undefined *obj;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
-  if ((puVar2 != (undefined *)0x0) &&
-     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f469c), bVar1)) {
-    puVar2 = *(undefined **)(puVar2 + 0x268);
+  pDVar2 = GetDMScriptRoot();
+  obj = (undefined *)GetCollectionItemByIndex(pDVar2,index);
+  if ((obj != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f469c), bVar1)) {
+    obj = *(undefined **)(obj + 0x268);
   }
-  if ((puVar2 != (undefined *)0x0) &&
-     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f44a4), bVar1)) {
-    iVar3 = FUN_005f616c(puVar2);
+  if ((obj != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f44a4), bVar1)) {
+    iVar3 = FUN_005f616c(obj);
     return iVar3;
   }
   return 0;
@@ -862,17 +885,18 @@ int __stdcall GetGUIListBoxTopIndex(int index)
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
+  undefined *obj;
   
-  puVar2 = GetDMScriptRoot();
-  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
-  if ((puVar2 != (undefined *)0x0) &&
-     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f469c), bVar1)) {
-    puVar2 = *(undefined **)(puVar2 + 0x268);
+  pDVar2 = GetDMScriptRoot();
+  obj = (undefined *)GetCollectionItemByIndex(pDVar2,index);
+  if ((obj != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f469c), bVar1)) {
+    obj = *(undefined **)(obj + 0x268);
   }
-  if ((puVar2 != (undefined *)0x0) &&
-     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f44a4), bVar1)) {
-    return *(int *)(puVar2 + 0x278);
+  if ((obj != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f44a4), bVar1)) {
+    return *(int *)(obj + 0x278);
   }
   return 0;
 }
@@ -888,17 +912,18 @@ int __stdcall GetGUIListBoxVisibleRows(int index)
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
+  undefined *obj;
   
-  puVar2 = GetDMScriptRoot();
-  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
-  if ((puVar2 != (undefined *)0x0) &&
-     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f469c), bVar1)) {
-    puVar2 = *(undefined **)(puVar2 + 0x268);
+  pDVar2 = GetDMScriptRoot();
+  obj = (undefined *)GetCollectionItemByIndex(pDVar2,index);
+  if ((obj != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f469c), bVar1)) {
+    obj = *(undefined **)(obj + 0x268);
   }
-  if ((puVar2 != (undefined *)0x0) &&
-     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f44a4), bVar1)) {
-    return *(int *)(puVar2 + 0x274);
+  if ((obj != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f44a4), bVar1)) {
+    return *(int *)(obj + 0x274);
   }
   return 1;
 }
@@ -914,17 +939,18 @@ bool __stdcall GetGUIListBoxWideMode(int index)
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
+  undefined *obj;
   
-  puVar2 = GetDMScriptRoot();
-  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
-  if ((puVar2 != (undefined *)0x0) &&
-     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f469c), bVar1)) {
-    puVar2 = *(undefined **)(puVar2 + 0x268);
+  pDVar2 = GetDMScriptRoot();
+  obj = (undefined *)GetCollectionItemByIndex(pDVar2,index);
+  if ((obj != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f469c), bVar1)) {
+    obj = *(undefined **)(obj + 0x268);
   }
-  if ((puVar2 != (undefined *)0x0) &&
-     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f44a4), bVar1)) {
-    return (bool)puVar2[0x2b4];
+  if ((obj != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f44a4), bVar1)) {
+    return (bool)obj[0x2b4];
   }
   return false;
 }
@@ -940,24 +966,25 @@ void __stdcall SetGUIListBoxItemIndex(int index,int aitemindex)
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
+  undefined *obj;
   
-  puVar2 = GetDMScriptRoot();
-  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
-  if (puVar2 != (undefined *)0x0) {
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f469c);
+  pDVar2 = GetDMScriptRoot();
+  obj = (undefined *)GetCollectionItemByIndex(pDVar2,index);
+  if (obj != (undefined *)0x0) {
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f469c);
     if (bVar1) {
-      puVar2 = *(undefined **)(puVar2 + 0x268);
+      obj = *(undefined **)(obj + 0x268);
     }
   }
-  if (puVar2 != (undefined *)0x0) {
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f44a4);
+  if (obj != (undefined *)0x0) {
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f44a4);
     if (bVar1) {
-      FUN_005f56b8(puVar2,aitemindex);
-      if (*(int *)(puVar2 + 0x2ac) != 0) {
+      FUN_005f56b8(obj,aitemindex);
+      if (*(int *)(obj + 0x2ac) != 0) {
         FUN_005f629c();
       }
-      FUN_00867da4(puVar2,10);
+      FUN_00867da4(obj,10);
     }
   }
   return;
@@ -976,26 +1003,27 @@ void __stdcall SetGUIListBoxItemIndexSilent(int index,int aitemindex)
   undefined4 uVar1;
   undefined4 uVar2;
   bool bVar3;
-  undefined *puVar4;
+  DMScriptRoot *pDVar4;
+  undefined *obj;
   
-  puVar4 = GetDMScriptRoot();
-  puVar4 = (undefined *)GetCollectionItemByIndex(puVar4,index);
-  if (puVar4 != (undefined *)0x0) {
-    bVar3 = _System_IsClass(puVar4,(undefined *)&PTR_FUN_005f469c);
+  pDVar4 = GetDMScriptRoot();
+  obj = (undefined *)GetCollectionItemByIndex(pDVar4,index);
+  if (obj != (undefined *)0x0) {
+    bVar3 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f469c);
     if (bVar3) {
-      puVar4 = *(undefined **)(puVar4 + 0x268);
+      obj = *(undefined **)(obj + 0x268);
     }
   }
-  if (puVar4 != (undefined *)0x0) {
-    bVar3 = _System_IsClass(puVar4,(undefined *)&PTR_FUN_005f44a4);
+  if (obj != (undefined *)0x0) {
+    bVar3 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f44a4);
     if (bVar3) {
-      uVar1 = *(undefined4 *)(puVar4 + 0x288);
-      uVar2 = *(undefined4 *)(puVar4 + 0x28c);
-      *(undefined4 *)(puVar4 + 0x288) = 0;
-      *(undefined4 *)(puVar4 + 0x28c) = 0;
-      FUN_005f56b8(puVar4,aitemindex);
-      *(undefined4 *)(puVar4 + 0x288) = uVar1;
-      *(undefined4 *)(puVar4 + 0x28c) = uVar2;
+      uVar1 = *(undefined4 *)(obj + 0x288);
+      uVar2 = *(undefined4 *)(obj + 0x28c);
+      *(undefined4 *)(obj + 0x288) = 0;
+      *(undefined4 *)(obj + 0x28c) = 0;
+      FUN_005f56b8(obj,aitemindex);
+      *(undefined4 *)(obj + 0x288) = uVar1;
+      *(undefined4 *)(obj + 0x28c) = uVar2;
     }
   }
   return;
@@ -1013,20 +1041,21 @@ void __stdcall SetGUIListBoxItemTag(int index,int aitemindex,int aitemtag)
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
+  undefined *obj;
   
-  puVar2 = GetDMScriptRoot();
-  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
-  if (puVar2 != (undefined *)0x0) {
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f469c);
+  pDVar2 = GetDMScriptRoot();
+  obj = (undefined *)GetCollectionItemByIndex(pDVar2,index);
+  if (obj != (undefined *)0x0) {
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f469c);
     if (bVar1) {
-      puVar2 = *(undefined **)(puVar2 + 0x268);
+      obj = *(undefined **)(obj + 0x268);
     }
   }
-  if (puVar2 != (undefined *)0x0) {
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f44a4);
+  if (obj != (undefined *)0x0) {
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f44a4);
     if (bVar1) {
-      FUN_005f5ebc(puVar2,aitemindex,aitemtag);
+      FUN_005f5ebc(obj,aitemindex,aitemtag);
     }
   }
   return;
@@ -1044,20 +1073,21 @@ void __stdcall SetGUIListBoxItemValue(int index,int aitemindex,char *aitemvalue)
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
+  undefined *obj;
   
-  puVar2 = GetDMScriptRoot();
-  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
-  if (puVar2 != (undefined *)0x0) {
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f469c);
+  pDVar2 = GetDMScriptRoot();
+  obj = (undefined *)GetCollectionItemByIndex(pDVar2,index);
+  if (obj != (undefined *)0x0) {
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f469c);
     if (bVar1) {
-      puVar2 = *(undefined **)(puVar2 + 0x268);
+      obj = *(undefined **)(obj + 0x268);
     }
   }
-  if (puVar2 != (undefined *)0x0) {
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f44a4);
+  if (obj != (undefined *)0x0) {
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f44a4);
     if (bVar1) {
-      FUN_005f5db4(puVar2,aitemindex,aitemvalue);
+      FUN_005f5db4(obj,aitemindex,aitemvalue);
     }
   }
   return;
@@ -1075,22 +1105,23 @@ void __stdcall SetGUIListBoxItemWideValue(int index,int aitemindex,int arg)
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
+  undefined *obj;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
-  if (puVar2 != (undefined *)0x0) {
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f469c);
+  pDVar2 = GetDMScriptRoot();
+  obj = (undefined *)GetCollectionItemByIndex(pDVar2,index);
+  if (obj != (undefined *)0x0) {
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f469c);
     if (bVar1) {
-      puVar2 = *(undefined **)(puVar2 + 0x268);
+      obj = *(undefined **)(obj + 0x268);
     }
   }
-  if (puVar2 != (undefined *)0x0) {
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f44a4);
+  if (obj != (undefined *)0x0) {
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f44a4);
     if (bVar1) {
       iVar3 = FUN_004a6e54(arg,0,0xff);
-      FUN_005f5e38(puVar2,aitemindex,*(undefined4 *)(PTR_DAT_008fc6d8 + iVar3 * 4));
+      FUN_005f5e38(obj,aitemindex,*(undefined4 *)(PTR_DAT_008fc6d8 + iVar3 * 4));
     }
   }
   return;
@@ -1098,7 +1129,7 @@ void __stdcall SetGUIListBoxItemWideValue(int index,int aitemindex,int arg)
 
 
 // --- SetGUIListBoxItemsFromActiveParser  @0067a38c  body=174  c=0/8 ---
-//   callees: FUN_005f5728, FUN_005f5848, FUN_008959b0, FUN_00895d5c, FUN_00896a8c, GetCollectionItemByIndex, GetDMScriptRoot, _System_IsClass
+//   callees: FUN_005f5728, FUN_005f5848, FUN_00896a8c, GetCollectionItemByIndex, GetDMScriptRoot, _ParserCollection_Count, _ParserCollection_GetItem, _System_IsClass
 
 
 /* DWS-native: procedure SetGUIListBoxItemsFromActiveParser(index: Integer) */
@@ -1107,39 +1138,39 @@ void __stdcall SetGUIListBoxItemsFromActiveParser(int index)
 
 {
   bool bVar1;
-  undefined *puVar2;
-  undefined *puVar3;
+  DMScriptRoot *pDVar2;
+  undefined *obj;
+  int iVar3;
   int iVar4;
-  int iVar5;
-  undefined4 uVar6;
+  undefined4 uVar5;
   int local_8;
   
-  puVar2 = GetDMScriptRoot();
-  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
-  if (puVar2 != (undefined *)0x0) {
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f469c);
+  pDVar2 = GetDMScriptRoot();
+  obj = (undefined *)GetCollectionItemByIndex(pDVar2,index);
+  if (obj != (undefined *)0x0) {
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f469c);
     if (bVar1) {
-      puVar2 = *(undefined **)(puVar2 + 0x268);
+      obj = *(undefined **)(obj + 0x268);
     }
   }
-  if (puVar2 != (undefined *)0x0) {
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f44a4);
+  if (obj != (undefined *)0x0) {
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f44a4);
     if (bVar1) {
-      FUN_005f5848(puVar2);
-      puVar3 = GetDMScriptRoot();
-      if (*(int *)(puVar3 + 0x74) != 0) {
-        puVar3 = GetDMScriptRoot();
-        iVar4 = FUN_008959b0(*(undefined4 *)(puVar3 + 0x74));
-        if (-1 < iVar4 + -1) {
+      FUN_005f5848(obj);
+      pDVar2 = GetDMScriptRoot();
+      if (*(int *)&pDVar2->field_0x74 != 0) {
+        pDVar2 = GetDMScriptRoot();
+        iVar3 = _ParserCollection_Count(*(undefined4 *)&pDVar2->field_0x74);
+        if (-1 < iVar3 + -1) {
           local_8 = 0;
           do {
-            puVar3 = GetDMScriptRoot();
-            iVar5 = FUN_00895d5c(*(undefined4 *)(puVar3 + 0x74),local_8);
-            uVar6 = FUN_00896a8c(iVar5,&DAT_0067a444,0);
-            FUN_005f5728(puVar2,*(undefined4 *)(iVar5 + 0x10),uVar6);
+            pDVar2 = GetDMScriptRoot();
+            iVar4 = _ParserCollection_GetItem(*(undefined4 *)&pDVar2->field_0x74,local_8);
+            uVar5 = FUN_00896a8c(iVar4,&DAT_0067a444,0);
+            FUN_005f5728(obj,*(undefined4 *)(iVar4 + 0x10),uVar5);
             local_8 = local_8 + 1;
-            iVar4 = iVar4 + -1;
-          } while (iVar4 != 0);
+            iVar3 = iVar3 + -1;
+          } while (iVar3 != 0);
         }
       }
     }
@@ -1158,20 +1189,21 @@ void __stdcall SetGUIListBoxMouseTrack(int index,int atrack)
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
+  undefined *obj;
   
-  puVar2 = GetDMScriptRoot();
-  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
-  if (puVar2 != (undefined *)0x0) {
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f469c);
+  pDVar2 = GetDMScriptRoot();
+  obj = (undefined *)GetCollectionItemByIndex(pDVar2,index);
+  if (obj != (undefined *)0x0) {
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f469c);
     if (bVar1) {
-      puVar2 = *(undefined **)(puVar2 + 0x268);
+      obj = *(undefined **)(obj + 0x268);
     }
   }
-  if (puVar2 != (undefined *)0x0) {
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f44a4);
+  if (obj != (undefined *)0x0) {
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f44a4);
     if (bVar1) {
-      puVar2[0x290] = (undefined1)atrack;
+      obj[0x290] = (undefined1)atrack;
     }
   }
   return;
@@ -1179,7 +1211,7 @@ void __stdcall SetGUIListBoxMouseTrack(int index,int atrack)
 
 
 // --- SetGUIListBoxMouseTrackFontColor  @00679684  body=114  c=0/4 ---
-//   callees: FUN_004a21e8, GetCollectionItemByIndex, GetDMScriptRoot, _System_IsClass
+//   callees: GetCollectionItemByIndex, GetDMScriptRoot, _System_IsClass, _Vector_Init4Reversed
 
 
 /* WARNING: Type propagation algorithm not settling */
@@ -1190,27 +1222,28 @@ void __stdcall SetGUIListBoxMouseTrackFontColor(int index,float r,float g,float 
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
+  undefined *obj;
   undefined4 *puVar3;
   byte bVar4;
   undefined4 auStack_17f0 [1524];
   undefined4 local_14;
   
   bVar4 = 0;
-  puVar2 = GetDMScriptRoot();
-  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
-  if (puVar2 != (undefined *)0x0) {
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f469c);
+  pDVar2 = GetDMScriptRoot();
+  obj = (undefined *)GetCollectionItemByIndex(pDVar2,index);
+  if (obj != (undefined *)0x0) {
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f469c);
     if (bVar1) {
-      puVar2 = *(undefined **)(puVar2 + 0x268);
+      obj = *(undefined **)(obj + 0x268);
     }
   }
-  if (puVar2 != (undefined *)0x0) {
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f44a4);
+  if (obj != (undefined *)0x0) {
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f44a4);
     if (bVar1) {
-      FUN_004a21e8(&stack0xffffffec);
-      puVar3 = (undefined4 *)(puVar2 + (uint)bVar4 * -8 + 0x29c);
-      *(undefined4 *)(puVar2 + 0x298) = local_14;
+      _Vector_Init4Reversed(&stack0xffffffec);
+      puVar3 = (undefined4 *)(obj + (uint)bVar4 * -8 + 0x29c);
+      *(undefined4 *)(obj + 0x298) = local_14;
       *puVar3 = *(undefined4 *)((int)&stack0xfffffff0 + (uint)bVar4 * 0xfffffffe * 4);
       puVar3[(uint)bVar4 * -2 + 1] =
            *(undefined4 *)(&stack0xfffffff4 + (uint)bVar4 * -8 + (uint)bVar4 * -8);
@@ -1235,20 +1268,21 @@ void __stdcall SetGUIListBoxMouseTrackMaterialName(int index,char *amaterial)
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
+  undefined *obj;
   
-  puVar2 = GetDMScriptRoot();
-  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
-  if (puVar2 != (undefined *)0x0) {
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f469c);
+  pDVar2 = GetDMScriptRoot();
+  obj = (undefined *)GetCollectionItemByIndex(pDVar2,index);
+  if (obj != (undefined *)0x0) {
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f469c);
     if (bVar1) {
-      puVar2 = *(undefined **)(puVar2 + 0x268);
+      obj = *(undefined **)(obj + 0x268);
     }
   }
-  if (puVar2 != (undefined *)0x0) {
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f44a4);
+  if (obj != (undefined *)0x0) {
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f44a4);
     if (bVar1) {
-      FUN_004ef2c0(*(undefined4 *)(puVar2 + 0x26c),amaterial);
+      FUN_004ef2c0(*(undefined4 *)(obj + 0x26c),amaterial);
     }
   }
   return;
@@ -1265,20 +1299,21 @@ void __stdcall SetGUIListBoxRowHeight(int index,int arowheight)
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
+  undefined *obj;
   
-  puVar2 = GetDMScriptRoot();
-  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
-  if (puVar2 != (undefined *)0x0) {
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f469c);
+  pDVar2 = GetDMScriptRoot();
+  obj = (undefined *)GetCollectionItemByIndex(pDVar2,index);
+  if (obj != (undefined *)0x0) {
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f469c);
     if (bVar1) {
-      puVar2 = *(undefined **)(puVar2 + 0x268);
+      obj = *(undefined **)(obj + 0x268);
     }
   }
-  if (puVar2 != (undefined *)0x0) {
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f44a4);
+  if (obj != (undefined *)0x0) {
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f44a4);
     if (bVar1) {
-      FUN_005f565c(puVar2,arowheight);
+      FUN_005f565c(obj,arowheight);
     }
   }
   return;
@@ -1296,20 +1331,21 @@ void __stdcall SetGUIListBoxScrollerMaterialName(int index,char *amaterial)
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
+  undefined *obj;
   
-  puVar2 = GetDMScriptRoot();
-  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
-  if (puVar2 != (undefined *)0x0) {
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f469c);
+  pDVar2 = GetDMScriptRoot();
+  obj = (undefined *)GetCollectionItemByIndex(pDVar2,index);
+  if (obj != (undefined *)0x0) {
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f469c);
     if (bVar1) {
-      puVar2 = *(undefined **)(puVar2 + 0x268);
+      obj = *(undefined **)(obj + 0x268);
     }
   }
-  if (puVar2 != (undefined *)0x0) {
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f44a4);
+  if (obj != (undefined *)0x0) {
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f44a4);
     if (bVar1) {
-      (**(code **)(**(int **)(puVar2 + 0x2a8) + 0x158))(*(int **)(puVar2 + 0x2a8),amaterial);
+      (**(code **)(**(int **)(obj + 0x2a8) + 0x158))(*(int **)(obj + 0x2a8),amaterial);
     }
   }
   return;
@@ -1327,20 +1363,21 @@ void __stdcall SetGUIListBoxSelectedMaterialName(int index,char *amaterial)
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
+  undefined *obj;
   
-  puVar2 = GetDMScriptRoot();
-  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
-  if (puVar2 != (undefined *)0x0) {
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f469c);
+  pDVar2 = GetDMScriptRoot();
+  obj = (undefined *)GetCollectionItemByIndex(pDVar2,index);
+  if (obj != (undefined *)0x0) {
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f469c);
     if (bVar1) {
-      puVar2 = *(undefined **)(puVar2 + 0x268);
+      obj = *(undefined **)(obj + 0x268);
     }
   }
-  if (puVar2 != (undefined *)0x0) {
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f44a4);
+  if (obj != (undefined *)0x0) {
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f44a4);
     if (bVar1) {
-      FUN_004ef2c0(*(undefined4 *)(puVar2 + 0x268),amaterial);
+      FUN_004ef2c0(*(undefined4 *)(obj + 0x268),amaterial);
     }
   }
   return;
@@ -1357,20 +1394,21 @@ void __stdcall SetGUIListBoxTopIndex(int index,int aitemindex)
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
+  undefined *obj;
   
-  puVar2 = GetDMScriptRoot();
-  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
-  if (puVar2 != (undefined *)0x0) {
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f469c);
+  pDVar2 = GetDMScriptRoot();
+  obj = (undefined *)GetCollectionItemByIndex(pDVar2,index);
+  if (obj != (undefined *)0x0) {
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f469c);
     if (bVar1) {
-      puVar2 = *(undefined **)(puVar2 + 0x268);
+      obj = *(undefined **)(obj + 0x268);
     }
   }
-  if (puVar2 != (undefined *)0x0) {
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f44a4);
+  if (obj != (undefined *)0x0) {
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f44a4);
     if (bVar1) {
-      FUN_005f5674(puVar2,aitemindex);
+      FUN_005f5674(obj,aitemindex);
     }
   }
   return;
@@ -1387,20 +1425,21 @@ void __stdcall SetGUIListBoxVisibleRows(int index,int avisiblerows)
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
+  undefined *obj;
   
-  puVar2 = GetDMScriptRoot();
-  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
-  if (puVar2 != (undefined *)0x0) {
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f469c);
+  pDVar2 = GetDMScriptRoot();
+  obj = (undefined *)GetCollectionItemByIndex(pDVar2,index);
+  if (obj != (undefined *)0x0) {
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f469c);
     if (bVar1) {
-      puVar2 = *(undefined **)(puVar2 + 0x268);
+      obj = *(undefined **)(obj + 0x268);
     }
   }
-  if (puVar2 != (undefined *)0x0) {
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f44a4);
+  if (obj != (undefined *)0x0) {
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f44a4);
     if (bVar1) {
-      FUN_005f5608(puVar2,avisiblerows);
+      FUN_005f5608(obj,avisiblerows);
     }
   }
   return;
@@ -1417,20 +1456,21 @@ void __stdcall SetGUIListBoxWideMode(int index,bool amode)
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
+  undefined *obj;
   
-  puVar2 = GetDMScriptRoot();
-  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
-  if (puVar2 != (undefined *)0x0) {
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f469c);
+  pDVar2 = GetDMScriptRoot();
+  obj = (undefined *)GetCollectionItemByIndex(pDVar2,index);
+  if (obj != (undefined *)0x0) {
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f469c);
     if (bVar1) {
-      puVar2 = *(undefined **)(puVar2 + 0x268);
+      obj = *(undefined **)(obj + 0x268);
     }
   }
-  if (puVar2 != (undefined *)0x0) {
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f44a4);
+  if (obj != (undefined *)0x0) {
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f44a4);
     if (bVar1) {
-      FUN_005f5f04(puVar2,amode);
+      FUN_005f5f04(obj,amode);
     }
   }
   return;

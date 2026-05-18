@@ -24,11 +24,12 @@
 int __stdcall GetGroupExtPointsAngle(int grhandle)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 == (undefined *)0x0) {
     iVar2 = 0;
   }
@@ -48,11 +49,12 @@ int __stdcall GetGroupExtPointsAngle(int grhandle)
 int __stdcall GetGroupExtPointsBuild(int grhandle)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 == (undefined *)0x0) {
     iVar2 = 0;
   }
@@ -72,11 +74,12 @@ int __stdcall GetGroupExtPointsBuild(int grhandle)
 int __stdcall GetGroupExtPointsMaxDist(int grhandle)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 == (undefined *)0x0) {
     iVar2 = 0;
   }
@@ -96,11 +99,12 @@ int __stdcall GetGroupExtPointsMaxDist(int grhandle)
 int __stdcall GetGroupExtPointsMinDist(int grhandle)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 == (undefined *)0x0) {
     iVar2 = 0;
   }
@@ -120,10 +124,11 @@ int __stdcall GetGroupExtPointsMinDist(int grhandle)
 void __stdcall SetGroupExtPointsAngle(int grhandle,float avalue)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 != (undefined *)0x0) {
     *(float *)(puVar1 + 0x178) = avalue;
   }
@@ -140,10 +145,11 @@ void __stdcall SetGroupExtPointsAngle(int grhandle,float avalue)
 void __stdcall SetGroupExtPointsBuild(int grhandle,bool avalue)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 != (undefined *)0x0) {
     puVar1[0x16c] = avalue;
   }
@@ -160,10 +166,11 @@ void __stdcall SetGroupExtPointsBuild(int grhandle,bool avalue)
 void __stdcall SetGroupExtPointsMaxDist(int grhandle,float avalue)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 != (undefined *)0x0) {
     *(float *)(puVar1 + 0x174) = avalue;
   }
@@ -180,10 +187,11 @@ void __stdcall SetGroupExtPointsMaxDist(int grhandle,float avalue)
 void __stdcall SetGroupExtPointsMinDist(int grhandle,float avalue)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 != (undefined *)0x0) {
     *(float *)(puVar1 + 0x170) = avalue;
   }

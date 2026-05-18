@@ -36,14 +36,14 @@
 char * __stdcall LanGetClientHostByIndex(int aindex)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   uint uVar2;
   int iVar3;
   char *pcVar4;
   uint in_stack_00000008;
   
-  puVar1 = GetDMScriptRoot();
-  uVar2 = FUN_005bab34(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c));
+  pDVar1 = GetDMScriptRoot();
+  uVar2 = FUN_005bab34(pDVar1->submanager->record_manager);
   if ((int)uVar2 < 0) {
     if ((int)uVar2 >> 0x1f < 1) goto LAB_006855a7;
   }
@@ -52,8 +52,8 @@ LAB_006855a7:
     pcVar4 = _System_LStrClr((char **)aindex);
     return pcVar4;
   }
-  puVar1 = GetDMScriptRoot();
-  iVar3 = FUN_005baae0(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),in_stack_00000008);
+  pDVar1 = GetDMScriptRoot();
+  iVar3 = FUN_005baae0(pDVar1->submanager->record_manager,in_stack_00000008);
   _System_LStrAsg((char **)aindex,*(char **)(iVar3 + 8));
   return (char *)aindex;
 }
@@ -68,12 +68,12 @@ LAB_006855a7:
 int __stdcall LanGetClientIDByIndex(int aindex)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   uint uVar2;
   int iVar3;
   
-  puVar1 = GetDMScriptRoot();
-  uVar2 = FUN_005bab34(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c));
+  pDVar1 = GetDMScriptRoot();
+  uVar2 = FUN_005bab34(pDVar1->submanager->record_manager);
   if ((int)uVar2 < 0) {
     if ((int)uVar2 >> 0x1f < 1) {
       return 0;
@@ -82,8 +82,8 @@ int __stdcall LanGetClientIDByIndex(int aindex)
   else if (uVar2 <= (uint)aindex) {
     return 0;
   }
-  puVar1 = GetDMScriptRoot();
-  iVar3 = FUN_005baae0(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),aindex);
+  pDVar1 = GetDMScriptRoot();
+  iVar3 = FUN_005baae0(pDVar1->submanager->record_manager,aindex);
   return *(int *)(iVar3 + 0x10);
 }
 
@@ -97,17 +97,17 @@ int __stdcall LanGetClientIDByIndex(int aindex)
 int __stdcall LanGetClientIndexByID(int aid)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   int iVar3;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_005bab34(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c));
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_005bab34(pDVar1->submanager->record_manager);
   iVar2 = iVar2 + -1;
   if (-1 < iVar2) {
     do {
-      puVar1 = GetDMScriptRoot();
-      iVar3 = FUN_005baae0(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),iVar2);
+      pDVar1 = GetDMScriptRoot();
+      iVar3 = FUN_005baae0(pDVar1->submanager->record_manager,iVar2);
       if (aid == *(int *)(iVar3 + 0x10)) {
         return iVar2;
       }
@@ -127,14 +127,14 @@ int __stdcall LanGetClientIndexByID(int aid)
 char * __stdcall LanGetClientNameByIndex(int aindex)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   uint uVar2;
   int iVar3;
   char *pcVar4;
   uint in_stack_00000008;
   
-  puVar1 = GetDMScriptRoot();
-  uVar2 = FUN_005bab34(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c));
+  pDVar1 = GetDMScriptRoot();
+  uVar2 = FUN_005bab34(pDVar1->submanager->record_manager);
   if ((int)uVar2 < 0) {
     if ((int)uVar2 >> 0x1f < 1) goto LAB_00685607;
   }
@@ -143,8 +143,8 @@ LAB_00685607:
     pcVar4 = _System_LStrClr((char **)aindex);
     return pcVar4;
   }
-  puVar1 = GetDMScriptRoot();
-  iVar3 = FUN_005baae0(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),in_stack_00000008);
+  pDVar1 = GetDMScriptRoot();
+  iVar3 = FUN_005baae0(pDVar1->submanager->record_manager,in_stack_00000008);
   _System_LStrAsg((char **)aindex,*(char **)(iVar3 + 8));
   return (char *)aindex;
 }
@@ -159,14 +159,14 @@ LAB_00685607:
 char * __stdcall LanGetClientPlayerNameByIndex(int aindex)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   uint uVar2;
   int iVar3;
   char *pcVar4;
   uint in_stack_00000008;
   
-  puVar1 = GetDMScriptRoot();
-  uVar2 = FUN_005bab34(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c));
+  pDVar1 = GetDMScriptRoot();
+  uVar2 = FUN_005bab34(pDVar1->submanager->record_manager);
   if ((int)uVar2 < 0) {
     if ((int)uVar2 >> 0x1f < 1) goto LAB_006856ff;
   }
@@ -175,8 +175,8 @@ LAB_006856ff:
     pcVar4 = _System_LStrClr((char **)aindex);
     return pcVar4;
   }
-  puVar1 = GetDMScriptRoot();
-  iVar3 = FUN_005baae0(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),in_stack_00000008);
+  pDVar1 = GetDMScriptRoot();
+  iVar3 = FUN_005baae0(pDVar1->submanager->record_manager,in_stack_00000008);
   _System_LStrAsg((char **)aindex,*(char **)(iVar3 + 4));
   return (char *)aindex;
 }
@@ -191,12 +191,12 @@ LAB_006856ff:
 bool __stdcall LanGetClientSpecByIndex(int aindex)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   uint uVar2;
   int iVar3;
   
-  puVar1 = GetDMScriptRoot();
-  uVar2 = FUN_005bab34(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c));
+  pDVar1 = GetDMScriptRoot();
+  uVar2 = FUN_005bab34(pDVar1->submanager->record_manager);
   if ((int)uVar2 < 0) {
     if ((int)uVar2 >> 0x1f < 1) {
       return false;
@@ -205,8 +205,8 @@ bool __stdcall LanGetClientSpecByIndex(int aindex)
   else if (uVar2 <= (uint)aindex) {
     return false;
   }
-  puVar1 = GetDMScriptRoot();
-  iVar3 = FUN_005baae0(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),aindex);
+  pDVar1 = GetDMScriptRoot();
+  iVar3 = FUN_005baae0(pDVar1->submanager->record_manager,aindex);
   return (bool)*(undefined1 *)(iVar3 + 0xc);
 }
 
@@ -220,13 +220,13 @@ bool __stdcall LanGetClientSpecByIndex(int aindex)
 int __stdcall LanGetClientsCount(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(char *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x1c) != '\0') {
-    puVar1 = GetDMScriptRoot();
-    iVar2 = FUN_005bab34(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c));
+  pDVar1 = GetDMScriptRoot();
+  if (pDVar1->submanager->record_manager->field_0x1c != '\0') {
+    pDVar1 = GetDMScriptRoot();
+    iVar2 = FUN_005bab34(pDVar1->submanager->record_manager);
     return iVar2;
   }
   return 0;
@@ -242,10 +242,10 @@ int __stdcall LanGetClientsCount(void)
 int __stdcall LanGetCustErrCode(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  return *(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0xd0);
+  pDVar1 = GetDMScriptRoot();
+  return *(int *)&pDVar1->submanager->record_manager->field_0xd0;
 }
 
 
@@ -258,10 +258,10 @@ int __stdcall LanGetCustErrCode(void)
 int __stdcall LanGetCustErrEvent(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  return *(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0xcc);
+  pDVar1 = GetDMScriptRoot();
+  return *(int *)&pDVar1->submanager->record_manager->field_0xcc;
 }
 
 
@@ -274,10 +274,10 @@ int __stdcall LanGetCustErrEvent(void)
 bool __stdcall LanGetCustErrHandler(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  return (bool)*(undefined1 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0xc9);
+  pDVar1 = GetDMScriptRoot();
+  return (bool)pDVar1->submanager->record_manager->field_0xc9;
 }
 
 
@@ -290,10 +290,10 @@ bool __stdcall LanGetCustErrHandler(void)
 bool __stdcall LanGetNoDelayOption(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  return (bool)*(undefined1 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 200);
+  pDVar1 = GetDMScriptRoot();
+  return (bool)pDVar1->submanager->record_manager->field_0xc8;
 }
 
 
@@ -306,12 +306,12 @@ bool __stdcall LanGetNoDelayOption(void)
 void __stdcall LanGetOptimizedMinMaxFloat(float *min,float max)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  *min = *(float *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x140);
-  puVar1 = GetDMScriptRoot();
-  *(undefined4 *)max = *(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x144);
+  pDVar1 = GetDMScriptRoot();
+  *min = *(float *)(pDVar1->submanager->record_manager + 1);
+  pDVar1 = GetDMScriptRoot();
+  *(undefined4 *)max = *(undefined4 *)&pDVar1->submanager->record_manager[1].field_0x4;
   return;
 }
 
@@ -339,10 +339,10 @@ void __stdcall LanGetOptimizedMinMaxFloatDef(float *min,float max)
 int __stdcall LanGetOptimizedPackage(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  return *(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x13c);
+  pDVar1 = GetDMScriptRoot();
+  return *(int *)&pDVar1->submanager->record_manager->field_0x13c;
 }
 
 
@@ -367,10 +367,10 @@ int __stdcall LanGetOptimizedPackageDef(void)
 int __stdcall LanGetParserID(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  return *(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x78);
+  pDVar1 = GetDMScriptRoot();
+  return *(int *)&pDVar1->submanager->record_manager->field_0x78;
 }
 
 
@@ -383,11 +383,11 @@ int __stdcall LanGetParserID(void)
 int __stdcall LanGetSendDataThreadCount(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_005bb308(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0xc4));
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_005bb308(*(undefined4 *)&pDVar1->submanager->record_manager->field_0xc4);
   return iVar2;
 }
 
@@ -401,10 +401,10 @@ int __stdcall LanGetSendDataThreadCount(void)
 bool __stdcall LanGetSendDataThreadEnabled(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  return (bool)*(undefined1 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x133);
+  pDVar1 = GetDMScriptRoot();
+  return (bool)pDVar1->submanager->record_manager->field_0x133;
 }
 
 
@@ -417,29 +417,29 @@ bool __stdcall LanGetSendDataThreadEnabled(void)
 bool __stdcall LanGetServerInfoToParser(int aip,int aparserhandle)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   int *piVar3;
   bool bVar4;
   
   bVar4 = false;
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070643c(puVar1,aparserhandle);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0070643c(pDVar1,aparserhandle);
   if (iVar2 != 0) {
     FUN_00895878(aparserhandle);
-    puVar1 = GetDMScriptRoot();
-    if (*(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x24) + 0x1c) == aip) {
-      puVar1 = GetDMScriptRoot();
-      piVar3 = *(int **)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x24);
+    pDVar1 = GetDMScriptRoot();
+    if (*(int *)(*(int *)&pDVar1->submanager->record_manager->field_0x24 + 0x1c) == aip) {
+      pDVar1 = GetDMScriptRoot();
+      piVar3 = *(int **)&pDVar1->submanager->record_manager->field_0x24;
       (**(code **)(*piVar3 + 0x10))(piVar3,aparserhandle);
       bVar4 = true;
     }
     else {
-      puVar1 = GetDMScriptRoot();
-      iVar2 = FUN_005baab0(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),aip);
+      pDVar1 = GetDMScriptRoot();
+      iVar2 = FUN_005baab0(pDVar1->submanager->record_manager,aip);
       if (iVar2 != 0) {
-        puVar1 = GetDMScriptRoot();
-        piVar3 = (int *)FUN_005baab0(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),aip);
+        pDVar1 = GetDMScriptRoot();
+        piVar3 = (int *)FUN_005baab0(pDVar1->submanager->record_manager,aip);
         (**(code **)(*piVar3 + 0x10))(piVar3,aparserhandle);
         bVar4 = true;
       }
@@ -458,24 +458,24 @@ bool __stdcall LanGetServerInfoToParser(int aip,int aparserhandle)
 void __stdcall LanGetServersListToParser(int aparserhandle)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   undefined4 uVar3;
   int *piVar4;
   int iVar5;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0070643c(puVar1,aparserhandle);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0070643c(pDVar1,aparserhandle);
   if (iVar2 != 0) {
     FUN_00895878(aparserhandle);
-    puVar1 = GetDMScriptRoot();
-    iVar2 = FUN_005baaa8(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c));
+    pDVar1 = GetDMScriptRoot();
+    iVar2 = FUN_005baaa8(pDVar1->submanager->record_manager);
     if (-1 < iVar2 + -1) {
       iVar5 = 0;
       do {
         uVar3 = FUN_00895430(aparserhandle,&DAT_00684258);
-        puVar1 = GetDMScriptRoot();
-        piVar4 = (int *)FUN_005baa84(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),iVar5);
+        pDVar1 = GetDMScriptRoot();
+        piVar4 = (int *)FUN_005baa84(pDVar1->submanager->record_manager,iVar5);
         (**(code **)(*piVar4 + 0x10))(piVar4,uVar3);
         iVar5 = iVar5 + 1;
         iVar2 = iVar2 + -1;

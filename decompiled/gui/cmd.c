@@ -18,7 +18,7 @@
 // =============================================================== //
 
 // --- GetGUICmdButtonHandleByCmdIndex  @006772c8  body=99  c=0/5 ---
-//   callees: FUN_00425ddc, FUN_00849334, FUN_00869c40, GetDMScriptRoot, GetGUIRoot
+//   callees: FUN_00849334, FUN_00869c40, GetDMScriptRoot, GetGUIRoot, _Collection_Count
 
 
 /* DWS-native: function GetGUICmdButtonHandleByCmdIndex(cmdindex: Integer): Integer */
@@ -26,19 +26,20 @@
 int __stdcall GetGUICmdButtonHandleByCmdIndex(int cmdindex)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
+  undefined *puVar3;
   
   if (-1 < cmdindex) {
-    puVar1 = GetDMScriptRoot();
-    iVar2 = FUN_00425ddc(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0xf4));
+    pDVar1 = GetDMScriptRoot();
+    iVar2 = _Collection_Count(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x68 + 0xf4));
     if (cmdindex < iVar2) {
-      puVar1 = GetDMScriptRoot();
-      iVar2 = FUN_00849334(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0xf4),cmdindex
-                          );
-      puVar1 = GetDMScriptRoot();
-      puVar1 = GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
-      iVar2 = FUN_00869c40(*(undefined4 *)(puVar1 + 0x2b8),*(undefined4 *)(iVar2 + 0x14));
+      pDVar1 = GetDMScriptRoot();
+      iVar2 = FUN_00849334(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x68 + 0xf4),cmdindex)
+      ;
+      pDVar1 = GetDMScriptRoot();
+      puVar3 = GetGUIRoot((undefined *)pDVar1->submanager);
+      iVar2 = FUN_00869c40(*(undefined4 *)(puVar3 + 0x2b8),*(undefined4 *)(iVar2 + 0x14));
       return iVar2;
     }
   }
@@ -47,7 +48,7 @@ int __stdcall GetGUICmdButtonHandleByCmdIndex(int cmdindex)
 
 
 // --- GetGUICmdButtonNameByCmdIndex  @006773b0  body=98  c=0/4 ---
-//   callees: FUN_00425ddc, FUN_00849334, GetDMScriptRoot, _System_LStrAsg
+//   callees: FUN_00849334, GetDMScriptRoot, _Collection_Count, _System_LStrAsg
 
 
 /* DWS-native: function GetGUICmdButtonNameByCmdIndex(cmdindex: Integer): String */
@@ -55,16 +56,16 @@ int __stdcall GetGUICmdButtonHandleByCmdIndex(int cmdindex)
 char * __stdcall GetGUICmdButtonNameByCmdIndex(int cmdindex)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   int in_stack_00000008;
   
   if (-1 < in_stack_00000008) {
-    puVar1 = GetDMScriptRoot();
-    iVar2 = FUN_00425ddc(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0xf4));
+    pDVar1 = GetDMScriptRoot();
+    iVar2 = _Collection_Count(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x68 + 0xf4));
     if (in_stack_00000008 < iVar2) {
-      puVar1 = GetDMScriptRoot();
-      iVar2 = FUN_00849334(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0xf4),
+      pDVar1 = GetDMScriptRoot();
+      iVar2 = FUN_00849334(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x68 + 0xf4),
                            in_stack_00000008);
       _System_LStrAsg((char **)cmdindex,*(char **)(iVar2 + 0x14));
       return (char *)cmdindex;
@@ -76,7 +77,7 @@ char * __stdcall GetGUICmdButtonNameByCmdIndex(int cmdindex)
 
 
 // --- GetGUICmdCount  @006772b0  body=23  c=0/2 ---
-//   callees: FUN_00425ddc, GetDMScriptRoot
+//   callees: GetDMScriptRoot, _Collection_Count
 
 
 /* DWS-native: function GetGUICmdCount(): Integer */
@@ -84,17 +85,17 @@ char * __stdcall GetGUICmdButtonNameByCmdIndex(int cmdindex)
 int __stdcall GetGUICmdCount(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00425ddc(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0xf4));
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = _Collection_Count(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x68 + 0xf4));
   return iVar2;
 }
 
 
 // --- GetGUICmdEnabledByCmdIndex  @00677460  body=73  c=0/3 ---
-//   callees: FUN_00425ddc, FUN_00849334, GetDMScriptRoot
+//   callees: FUN_00849334, GetDMScriptRoot, _Collection_Count
 
 
 /* DWS-native: function GetGUICmdEnabledByCmdIndex(cmdindex: Integer): Boolean */
@@ -102,16 +103,16 @@ int __stdcall GetGUICmdCount(void)
 bool __stdcall GetGUICmdEnabledByCmdIndex(int cmdindex)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
   if (-1 < cmdindex) {
-    puVar1 = GetDMScriptRoot();
-    iVar2 = FUN_00425ddc(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0xf4));
+    pDVar1 = GetDMScriptRoot();
+    iVar2 = _Collection_Count(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x68 + 0xf4));
     if (cmdindex < iVar2) {
-      puVar1 = GetDMScriptRoot();
-      iVar2 = FUN_00849334(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0xf4),cmdindex
-                          );
+      pDVar1 = GetDMScriptRoot();
+      iVar2 = FUN_00849334(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x68 + 0xf4),cmdindex)
+      ;
       return (bool)*(undefined1 *)(iVar2 + 0x18);
     }
   }
@@ -128,17 +129,17 @@ bool __stdcall GetGUICmdEnabledByCmdIndex(int cmdindex)
 int __stdcall GetGUICmdIndexByCmdName(char *cmdname)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_008493c8(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0xf4),cmdname);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_008493c8(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x68 + 0xf4),cmdname);
   return iVar2;
 }
 
 
 // --- GetGUICmdNameByCmdIndex  @0067734c  body=98  c=0/4 ---
-//   callees: FUN_00425ddc, FUN_00849334, GetDMScriptRoot, _System_LStrAsg
+//   callees: FUN_00849334, GetDMScriptRoot, _Collection_Count, _System_LStrAsg
 
 
 /* DWS-native: function GetGUICmdNameByCmdIndex(cmdindex: Integer): String */
@@ -146,16 +147,16 @@ int __stdcall GetGUICmdIndexByCmdName(char *cmdname)
 char * __stdcall GetGUICmdNameByCmdIndex(int cmdindex)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   int in_stack_00000008;
   
   if (-1 < in_stack_00000008) {
-    puVar1 = GetDMScriptRoot();
-    iVar2 = FUN_00425ddc(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0xf4));
+    pDVar1 = GetDMScriptRoot();
+    iVar2 = _Collection_Count(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x68 + 0xf4));
     if (in_stack_00000008 < iVar2) {
-      puVar1 = GetDMScriptRoot();
-      iVar2 = FUN_00849334(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0xf4),
+      pDVar1 = GetDMScriptRoot();
+      iVar2 = FUN_00849334(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x68 + 0xf4),
                            in_stack_00000008);
       _System_LStrAsg((char **)cmdindex,*(char **)(iVar2 + 0xc));
       return (char *)cmdindex;
@@ -167,7 +168,7 @@ char * __stdcall GetGUICmdNameByCmdIndex(int cmdindex)
 
 
 // --- GetGUICmdStateNameByCmdIndex  @006774ac  body=98  c=0/4 ---
-//   callees: FUN_00425ddc, FUN_00849334, GetDMScriptRoot, _System_LStrAsg
+//   callees: FUN_00849334, GetDMScriptRoot, _Collection_Count, _System_LStrAsg
 
 
 /* DWS-native: function GetGUICmdStateNameByCmdIndex(cmdindex: Integer): String */
@@ -175,16 +176,16 @@ char * __stdcall GetGUICmdNameByCmdIndex(int cmdindex)
 char * __stdcall GetGUICmdStateNameByCmdIndex(int cmdindex)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   int in_stack_00000008;
   
   if (-1 < in_stack_00000008) {
-    puVar1 = GetDMScriptRoot();
-    iVar2 = FUN_00425ddc(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0xf4));
+    pDVar1 = GetDMScriptRoot();
+    iVar2 = _Collection_Count(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x68 + 0xf4));
     if (in_stack_00000008 < iVar2) {
-      puVar1 = GetDMScriptRoot();
-      iVar2 = FUN_00849334(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0xf4),
+      pDVar1 = GetDMScriptRoot();
+      iVar2 = FUN_00849334(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x68 + 0xf4),
                            in_stack_00000008);
       _System_LStrAsg((char **)cmdindex,*(char **)(iVar2 + 0x48));
       return (char *)cmdindex;
@@ -196,7 +197,7 @@ char * __stdcall GetGUICmdStateNameByCmdIndex(int cmdindex)
 
 
 // --- GetGUICmdStateRunByCmdIndex  @00677510  body=73  c=0/3 ---
-//   callees: FUN_00425ddc, FUN_00849334, GetDMScriptRoot
+//   callees: FUN_00849334, GetDMScriptRoot, _Collection_Count
 
 
 /* DWS-native: function GetGUICmdStateRunByCmdIndex(cmdindex: Integer): Boolean */
@@ -204,16 +205,16 @@ char * __stdcall GetGUICmdStateNameByCmdIndex(int cmdindex)
 bool __stdcall GetGUICmdStateRunByCmdIndex(int cmdindex)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
   if (-1 < cmdindex) {
-    puVar1 = GetDMScriptRoot();
-    iVar2 = FUN_00425ddc(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0xf4));
+    pDVar1 = GetDMScriptRoot();
+    iVar2 = _Collection_Count(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x68 + 0xf4));
     if (cmdindex < iVar2) {
-      puVar1 = GetDMScriptRoot();
-      iVar2 = FUN_00849334(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0xf4),cmdindex
-                          );
+      pDVar1 = GetDMScriptRoot();
+      iVar2 = FUN_00849334(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x68 + 0xf4),cmdindex)
+      ;
       return (bool)*(undefined1 *)(iVar2 + 0x4c);
     }
   }
@@ -222,7 +223,7 @@ bool __stdcall GetGUICmdStateRunByCmdIndex(int cmdindex)
 
 
 // --- GetGUICmdVisibleByCmdIndex  @00677414  body=73  c=0/3 ---
-//   callees: FUN_00425ddc, FUN_00849334, GetDMScriptRoot
+//   callees: FUN_00849334, GetDMScriptRoot, _Collection_Count
 
 
 /* DWS-native: function GetGUICmdVisibleByCmdIndex(cmdindex: Integer): Boolean */
@@ -230,16 +231,16 @@ bool __stdcall GetGUICmdStateRunByCmdIndex(int cmdindex)
 bool __stdcall GetGUICmdVisibleByCmdIndex(int cmdindex)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
   if (-1 < cmdindex) {
-    puVar1 = GetDMScriptRoot();
-    iVar2 = FUN_00425ddc(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0xf4));
+    pDVar1 = GetDMScriptRoot();
+    iVar2 = _Collection_Count(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x68 + 0xf4));
     if (cmdindex < iVar2) {
-      puVar1 = GetDMScriptRoot();
-      iVar2 = FUN_00849334(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0xf4),cmdindex
-                          );
+      pDVar1 = GetDMScriptRoot();
+      iVar2 = FUN_00849334(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x68 + 0xf4),cmdindex)
+      ;
       return (bool)*(undefined1 *)(iVar2 + 0x19);
     }
   }
@@ -248,7 +249,7 @@ bool __stdcall GetGUICmdVisibleByCmdIndex(int cmdindex)
 
 
 // --- SetGUICmdStateNameByCmdIndex  @0067755c  body=77  c=0/4 ---
-//   callees: FUN_00425ddc, FUN_00849334, GetDMScriptRoot, _System_LStrAsg
+//   callees: FUN_00849334, GetDMScriptRoot, _Collection_Count, _System_LStrAsg
 
 
 /* DWS-native: procedure SetGUICmdStateNameByCmdIndex(cmdindex: Integer; const value: String) */
@@ -256,16 +257,16 @@ bool __stdcall GetGUICmdVisibleByCmdIndex(int cmdindex)
 void __stdcall SetGUICmdStateNameByCmdIndex(int cmdindex,char *value)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
   if (-1 < cmdindex) {
-    puVar1 = GetDMScriptRoot();
-    iVar2 = FUN_00425ddc(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0xf4));
+    pDVar1 = GetDMScriptRoot();
+    iVar2 = _Collection_Count(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x68 + 0xf4));
     if (cmdindex < iVar2) {
-      puVar1 = GetDMScriptRoot();
-      iVar2 = FUN_00849334(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0xf4),cmdindex
-                          );
+      pDVar1 = GetDMScriptRoot();
+      iVar2 = FUN_00849334(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x68 + 0xf4),cmdindex)
+      ;
       _System_LStrAsg((char **)(iVar2 + 0x48),value);
     }
   }

@@ -25,13 +25,14 @@ float __stdcall GetGUIScrollBarAutoScrollSpeed(int index)
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
+  undefined *obj;
   
-  puVar2 = GetDMScriptRoot();
-  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
-  if ((puVar2 != (undefined *)0x0) &&
-     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005a7d0c), bVar1)) {
-    return *(float *)(puVar2 + 0x294);
+  pDVar2 = GetDMScriptRoot();
+  obj = (undefined *)GetCollectionItemByIndex(pDVar2,index);
+  if ((obj != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005a7d0c), bVar1)) {
+    return *(float *)(obj + 0x294);
   }
   return 0.0;
 }
@@ -47,14 +48,15 @@ float __stdcall GetGUIScrollBarPosition(int index)
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
+  undefined *obj;
   float fVar3;
   
-  puVar2 = GetDMScriptRoot();
-  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
-  if ((puVar2 != (undefined *)0x0) &&
-     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005a7d0c), bVar1)) {
-    fVar3 = (float)FUN_005a8c14(puVar2);
+  pDVar2 = GetDMScriptRoot();
+  obj = (undefined *)GetCollectionItemByIndex(pDVar2,index);
+  if ((obj != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005a7d0c), bVar1)) {
+    fVar3 = (float)FUN_005a8c14(obj);
     return fVar3;
   }
   return 0.0;
@@ -71,13 +73,14 @@ bool __stdcall GetGUIScrollEnabled(int index)
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
+  undefined *obj;
   
-  puVar2 = GetDMScriptRoot();
-  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
-  if ((puVar2 != (undefined *)0x0) &&
-     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005a8e74), bVar1)) {
-    return (bool)puVar2[0x278];
+  pDVar2 = GetDMScriptRoot();
+  obj = (undefined *)GetCollectionItemByIndex(pDVar2,index);
+  if ((obj != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005a8e74), bVar1)) {
+    return (bool)obj[0x278];
   }
   return false;
 }
@@ -94,21 +97,22 @@ bool __stdcall GetGUIScrollWindowScrollerVisible(int index,bool byhoriz)
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
+  undefined *obj;
   
-  puVar2 = GetDMScriptRoot();
-  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
-  if ((puVar2 == (undefined *)0x0) ||
-     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005a8e74), !bVar1)) {
+  pDVar2 = GetDMScriptRoot();
+  obj = (undefined *)GetCollectionItemByIndex(pDVar2,index);
+  if ((obj == (undefined *)0x0) ||
+     (bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005a8e74), !bVar1)) {
     return false;
   }
   if (byhoriz) {
-    if ((puVar2[0x278] != '\0') && (*(int *)(puVar2 + 0xa8) < *(int *)(puVar2 + 0xa0))) {
+    if ((obj[0x278] != '\0') && (*(int *)(obj + 0xa8) < *(int *)(obj + 0xa0))) {
       return true;
     }
     return false;
   }
-  if ((puVar2[0x278] != '\0') && (*(int *)(puVar2 + 0xac) < *(int *)(puVar2 + 0xa4))) {
+  if ((obj[0x278] != '\0') && (*(int *)(obj + 0xac) < *(int *)(obj + 0xa4))) {
     return true;
   }
   return false;
@@ -125,14 +129,15 @@ void __stdcall SetGUIScrollBarAutoScrollSpeed(int index,float aspeed)
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
+  undefined *obj;
   
-  puVar2 = GetDMScriptRoot();
-  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
-  if (puVar2 != (undefined *)0x0) {
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005a7d0c);
+  pDVar2 = GetDMScriptRoot();
+  obj = (undefined *)GetCollectionItemByIndex(pDVar2,index);
+  if (obj != (undefined *)0x0) {
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005a7d0c);
     if (bVar1) {
-      *(float *)(puVar2 + 0x294) = aspeed;
+      *(float *)(obj + 0x294) = aspeed;
     }
   }
   return;
@@ -149,14 +154,15 @@ void __stdcall SetGUIScrollBarPosition(int index,float apos)
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
+  undefined *obj;
   
-  puVar2 = GetDMScriptRoot();
-  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
-  if (puVar2 != (undefined *)0x0) {
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005a7d0c);
+  pDVar2 = GetDMScriptRoot();
+  obj = (undefined *)GetCollectionItemByIndex(pDVar2,index);
+  if (obj != (undefined *)0x0) {
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005a7d0c);
     if (bVar1) {
-      FUN_005a8c70(puVar2);
+      FUN_005a8c70(obj);
     }
   }
   return;
@@ -174,104 +180,105 @@ void __stdcall SetGUIScrollButtonSource(int index,int buttonid,char *source,bool
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
+  undefined *obj;
   undefined4 uVar3;
   undefined *puVar4;
   undefined4 uVar5;
   
-  puVar2 = GetDMScriptRoot();
-  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
-  if ((puVar2 != (undefined *)0x0) &&
-     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f469c), bVar1)) {
-    puVar2 = *(undefined **)(puVar2 + 0x268);
+  pDVar2 = GetDMScriptRoot();
+  obj = (undefined *)GetCollectionItemByIndex(pDVar2,index);
+  if ((obj != (undefined *)0x0) &&
+     (bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f469c), bVar1)) {
+    obj = *(undefined **)(obj + 0x268);
   }
-  if ((puVar2 == (undefined *)0x0) ||
-     (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005a8e74), !bVar1)) {
-    if ((puVar2 == (undefined *)0x0) ||
-       (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005a7d0c), !bVar1)) {
-      if ((puVar2 != (undefined *)0x0) &&
-         (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f44a4), bVar1)) {
+  if ((obj == (undefined *)0x0) ||
+     (bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005a8e74), !bVar1)) {
+    if ((obj == (undefined *)0x0) ||
+       (bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005a7d0c), !bVar1)) {
+      if ((obj != (undefined *)0x0) &&
+         (bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005f44a4), bVar1)) {
         if (buttonid == 0) {
-          puVar4 = GetDMScriptRoot();
-          puVar4 = GetGUIRoot(*(undefined **)(puVar4 + 0x4c));
+          pDVar2 = GetDMScriptRoot();
+          puVar4 = GetGUIRoot((undefined *)pDVar2->submanager);
           uVar5 = FUN_0057e6a0(*(undefined4 *)(puVar4 + 0x268),source);
-          FUN_005a8b6c(*(undefined4 *)(puVar2 + 0x2a8),uVar5,autoalign);
+          FUN_005a8b6c(*(undefined4 *)(obj + 0x2a8),uVar5,autoalign);
         }
         else if (buttonid == 1) {
-          puVar4 = GetDMScriptRoot();
-          puVar4 = GetGUIRoot(*(undefined **)(puVar4 + 0x4c));
+          pDVar2 = GetDMScriptRoot();
+          puVar4 = GetGUIRoot((undefined *)pDVar2->submanager);
           uVar5 = FUN_0057e6a0(*(undefined4 *)(puVar4 + 0x268),source);
-          FUN_005a8ac4(*(undefined4 *)(puVar2 + 0x2a8),uVar5,autoalign);
+          FUN_005a8ac4(*(undefined4 *)(obj + 0x2a8),uVar5,autoalign);
         }
         else if (buttonid == 2) {
-          puVar4 = GetDMScriptRoot();
-          puVar4 = GetGUIRoot(*(undefined **)(puVar4 + 0x4c));
+          pDVar2 = GetDMScriptRoot();
+          puVar4 = GetGUIRoot((undefined *)pDVar2->submanager);
           uVar5 = FUN_0057e6a0(*(undefined4 *)(puVar4 + 0x268),source);
-          FUN_005a8a1c(*(undefined4 *)(puVar2 + 0x2a8),uVar5,autoalign);
+          FUN_005a8a1c(*(undefined4 *)(obj + 0x2a8),uVar5,autoalign);
         }
       }
     }
     else if (buttonid == 0) {
-      puVar4 = GetDMScriptRoot();
-      puVar4 = GetGUIRoot(*(undefined **)(puVar4 + 0x4c));
+      pDVar2 = GetDMScriptRoot();
+      puVar4 = GetGUIRoot((undefined *)pDVar2->submanager);
       uVar5 = FUN_0057e6a0(*(undefined4 *)(puVar4 + 0x268),source);
-      FUN_005a8b6c(puVar2,uVar5,autoalign);
+      FUN_005a8b6c(obj,uVar5,autoalign);
     }
     else if (buttonid == 1) {
-      puVar4 = GetDMScriptRoot();
-      puVar4 = GetGUIRoot(*(undefined **)(puVar4 + 0x4c));
+      pDVar2 = GetDMScriptRoot();
+      puVar4 = GetGUIRoot((undefined *)pDVar2->submanager);
       uVar5 = FUN_0057e6a0(*(undefined4 *)(puVar4 + 0x268),source);
-      FUN_005a8ac4(puVar2,uVar5,autoalign);
+      FUN_005a8ac4(obj,uVar5,autoalign);
     }
     else if (buttonid == 2) {
-      puVar4 = GetDMScriptRoot();
-      puVar4 = GetGUIRoot(*(undefined **)(puVar4 + 0x4c));
+      pDVar2 = GetDMScriptRoot();
+      puVar4 = GetGUIRoot((undefined *)pDVar2->submanager);
       uVar5 = FUN_0057e6a0(*(undefined4 *)(puVar4 + 0x268),source);
-      FUN_005a8a1c(puVar2,uVar5,autoalign);
+      FUN_005a8a1c(obj,uVar5,autoalign);
     }
   }
   else {
     switch(buttonid) {
     case 0:
-      puVar4 = GetDMScriptRoot();
-      puVar4 = GetGUIRoot(*(undefined **)(puVar4 + 0x4c));
+      pDVar2 = GetDMScriptRoot();
+      puVar4 = GetGUIRoot((undefined *)pDVar2->submanager);
       uVar5 = FUN_0057e6a0(*(undefined4 *)(puVar4 + 0x268),source);
-      uVar3 = FUN_005a9d1c(puVar2);
+      uVar3 = FUN_005a9d1c(obj);
       FUN_005a8b6c(uVar3,uVar5,autoalign);
       break;
     case 1:
-      puVar4 = GetDMScriptRoot();
-      puVar4 = GetGUIRoot(*(undefined **)(puVar4 + 0x4c));
+      pDVar2 = GetDMScriptRoot();
+      puVar4 = GetGUIRoot((undefined *)pDVar2->submanager);
       uVar5 = FUN_0057e6a0(*(undefined4 *)(puVar4 + 0x268),source);
-      uVar3 = FUN_005a9d1c(puVar2);
+      uVar3 = FUN_005a9d1c(obj);
       FUN_005a8ac4(uVar3,uVar5,autoalign);
       break;
     case 2:
-      puVar4 = GetDMScriptRoot();
-      puVar4 = GetGUIRoot(*(undefined **)(puVar4 + 0x4c));
+      pDVar2 = GetDMScriptRoot();
+      puVar4 = GetGUIRoot((undefined *)pDVar2->submanager);
       uVar5 = FUN_0057e6a0(*(undefined4 *)(puVar4 + 0x268),source);
-      uVar3 = FUN_005a9d1c(puVar2);
+      uVar3 = FUN_005a9d1c(obj);
       FUN_005a8a1c(uVar3,uVar5,autoalign);
       break;
     case 3:
-      puVar4 = GetDMScriptRoot();
-      puVar4 = GetGUIRoot(*(undefined **)(puVar4 + 0x4c));
+      pDVar2 = GetDMScriptRoot();
+      puVar4 = GetGUIRoot((undefined *)pDVar2->submanager);
       uVar5 = FUN_0057e6a0(*(undefined4 *)(puVar4 + 0x268),source);
-      uVar3 = func_0x005a9d8c(puVar2);
+      uVar3 = func_0x005a9d8c(obj);
       FUN_005a8b6c(uVar3,uVar5,autoalign);
       break;
     case 4:
-      puVar4 = GetDMScriptRoot();
-      puVar4 = GetGUIRoot(*(undefined **)(puVar4 + 0x4c));
+      pDVar2 = GetDMScriptRoot();
+      puVar4 = GetGUIRoot((undefined *)pDVar2->submanager);
       uVar5 = FUN_0057e6a0(*(undefined4 *)(puVar4 + 0x268),source);
-      uVar3 = func_0x005a9d8c(puVar2);
+      uVar3 = func_0x005a9d8c(obj);
       FUN_005a8ac4(uVar3,uVar5,autoalign);
       break;
     case 5:
-      puVar4 = GetDMScriptRoot();
-      puVar4 = GetGUIRoot(*(undefined **)(puVar4 + 0x4c));
+      pDVar2 = GetDMScriptRoot();
+      puVar4 = GetGUIRoot((undefined *)pDVar2->submanager);
       uVar5 = FUN_0057e6a0(*(undefined4 *)(puVar4 + 0x268),source);
-      uVar3 = func_0x005a9d8c(puVar2);
+      uVar3 = func_0x005a9d8c(obj);
       FUN_005a8a1c(uVar3,uVar5,autoalign);
     }
   }
@@ -289,14 +296,15 @@ void __stdcall SetGUIScrollEnabled(int index,bool enabled)
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
+  undefined *obj;
   
-  puVar2 = GetDMScriptRoot();
-  puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
-  if (puVar2 != (undefined *)0x0) {
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005a8e74);
+  pDVar2 = GetDMScriptRoot();
+  obj = (undefined *)GetCollectionItemByIndex(pDVar2,index);
+  if (obj != (undefined *)0x0) {
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_005a8e74);
     if (bVar1) {
-      puVar2[0x278] = enabled;
+      obj[0x278] = enabled;
     }
   }
   return;

@@ -92,7 +92,7 @@ bool __stdcall SteamwrapSetCallbacksFunc(int index,char *func)
 
 
 // --- SteamwrapSetMiniDumpComment  @006f8c30  body=36  c=0/1 ---
-//   callees: FUN_004058c0
+//   callees: _PChar_NullToEmpty
 
 
 /* DWS-native: procedure SteamwrapSetMiniDumpComment(const msg: string) */
@@ -101,7 +101,7 @@ void __stdcall SteamwrapSetMiniDumpComment(char *msg)
 
 {
   if (*(int *)PTR_DAT_008fcc80 != 0) {
-    FUN_004058c0(msg);
+    _PChar_NullToEmpty(msg);
     (**(code **)PTR_DAT_008fcc80)();
   }
   return;

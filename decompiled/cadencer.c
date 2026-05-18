@@ -26,7 +26,7 @@
 void __stdcall CadencerProgress(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_1c;
   undefined1 *puStack_18;
@@ -36,10 +36,10 @@ void __stdcall CadencerProgress(void)
   puStack_18 = &LAB_006b3c01;
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(puVar1 + 0x4c) != 0) {
-    puVar1 = GetDMScriptRoot();
-    _TCadencer_Progress(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x70));
+  pDVar1 = GetDMScriptRoot();
+  if (pDVar1->submanager != (TGameSubManager *)0x0) {
+    pDVar1 = GetDMScriptRoot();
+    _TCadencer_Progress(pDVar1->submanager->cadencer);
   }
   *in_FS_OFFSET = uStack_1c;
   return;
@@ -55,7 +55,7 @@ void __stdcall CadencerProgress(void)
 void __stdcall CadencerProgressDeltaTime(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_1c;
   undefined1 *puStack_18;
@@ -65,10 +65,10 @@ void __stdcall CadencerProgressDeltaTime(void)
   puStack_18 = &LAB_006b3b51;
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(puVar1 + 0x4c) != 0) {
-    puVar1 = GetDMScriptRoot();
-    FUN_0050ae4c(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x70));
+  pDVar1 = GetDMScriptRoot();
+  if (pDVar1->submanager != (TGameSubManager *)0x0) {
+    pDVar1 = GetDMScriptRoot();
+    FUN_0050ae4c(pDVar1->submanager->cadencer);
   }
   *in_FS_OFFSET = uStack_1c;
   return;
@@ -84,7 +84,7 @@ void __stdcall CadencerProgressDeltaTime(void)
 void __stdcall CadencerReset(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_1c;
   undefined1 *puStack_18;
@@ -94,10 +94,10 @@ void __stdcall CadencerReset(void)
   puStack_18 = &LAB_006b3ba9;
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(puVar1 + 0x4c) != 0) {
-    puVar1 = GetDMScriptRoot();
-    FUN_0050b6f8(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x70));
+  pDVar1 = GetDMScriptRoot();
+  if (pDVar1->submanager != (TGameSubManager *)0x0) {
+    pDVar1 = GetDMScriptRoot();
+    FUN_0050b6f8(pDVar1->submanager->cadencer);
   }
   *in_FS_OFFSET = uStack_1c;
   return;
@@ -113,12 +113,12 @@ void __stdcall CadencerReset(void)
 void __stdcall CadencerRestart(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(puVar1 + 0x4c) != 0) {
-    puVar1 = GetDMScriptRoot();
-    FUN_0050b72c(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x70));
+  pDVar1 = GetDMScriptRoot();
+  if (pDVar1->submanager != (TGameSubManager *)0x0) {
+    pDVar1 = GetDMScriptRoot();
+    FUN_0050b72c(pDVar1->submanager->cadencer);
   }
   return;
 }
@@ -133,12 +133,12 @@ void __stdcall CadencerRestart(void)
 int __stdcall GetCadencerMode(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(puVar1 + 0x4c) != 0) {
-    puVar1 = GetDMScriptRoot();
-    return (uint)*(byte *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x70) + 0x48);
+  pDVar1 = GetDMScriptRoot();
+  if (pDVar1->submanager != (TGameSubManager *)0x0) {
+    pDVar1 = GetDMScriptRoot();
+    return (uint)pDVar1->submanager->cadencer->mode_byte;
   }
   return 1;
 }
@@ -153,12 +153,12 @@ int __stdcall GetCadencerMode(void)
 int __stdcall GetCadencerSleepLength(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(puVar1 + 0x4c) != 0) {
-    puVar1 = GetDMScriptRoot();
-    return *(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x70) + 0x44);
+  pDVar1 = GetDMScriptRoot();
+  if (pDVar1->submanager != (TGameSubManager *)0x0) {
+    pDVar1 = GetDMScriptRoot();
+    return pDVar1->submanager->cadencer->sleep_length_ms;
   }
   return -1;
 }
@@ -173,14 +173,14 @@ int __stdcall GetCadencerSleepLength(void)
 float __stdcall GetCadencerTimeMultiplier(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(puVar1 + 0x4c) != 0) {
-    puVar1 = GetDMScriptRoot();
-    puVar1 = *(undefined **)(*(int *)(puVar1 + 0x4c) + 0x70);
+  pDVar1 = GetDMScriptRoot();
+  if (pDVar1->submanager != (TGameSubManager *)0x0) {
+    pDVar1 = GetDMScriptRoot();
+    pDVar1 = (DMScriptRoot *)pDVar1->submanager->cadencer;
   }
-  return (float)puVar1;
+  return (float)pDVar1;
 }
 
 
@@ -193,12 +193,12 @@ float __stdcall GetCadencerTimeMultiplier(void)
 void __stdcall SetCadencerMode(int v)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(puVar1 + 0x4c) != 0) {
-    puVar1 = GetDMScriptRoot();
-    FUN_0050ae20(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x70),(undefined1)v);
+  pDVar1 = GetDMScriptRoot();
+  if (pDVar1->submanager != (TGameSubManager *)0x0) {
+    pDVar1 = GetDMScriptRoot();
+    FUN_0050ae20(pDVar1->submanager->cadencer,(undefined1)v);
   }
   return;
 }
@@ -213,12 +213,12 @@ void __stdcall SetCadencerMode(int v)
 void __stdcall SetCadencerSleepLength(int v)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(puVar1 + 0x4c) != 0) {
-    puVar1 = GetDMScriptRoot();
-    *(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x70) + 0x44) = v;
+  pDVar1 = GetDMScriptRoot();
+  if (pDVar1->submanager != (TGameSubManager *)0x0) {
+    pDVar1 = GetDMScriptRoot();
+    pDVar1->submanager->cadencer->sleep_length_ms = v;
   }
   return;
 }
@@ -233,16 +233,16 @@ void __stdcall SetCadencerSleepLength(int v)
 void __stdcall SetCadencerTimeMultiplier(float v)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   undefined4 extraout_ECX;
   undefined4 extraout_EDX;
   double dVar2;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(puVar1 + 0x4c) != 0) {
+  pDVar1 = GetDMScriptRoot();
+  if (pDVar1->submanager != (TGameSubManager *)0x0) {
     dVar2 = (double)v;
-    puVar1 = GetDMScriptRoot();
-    FUN_0050ad44(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x70),extraout_EDX,extraout_ECX,dVar2);
+    pDVar1 = GetDMScriptRoot();
+    FUN_0050ad44(pDVar1->submanager->cadencer,extraout_EDX,extraout_ECX,dVar2);
   }
   return;
 }

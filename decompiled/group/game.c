@@ -56,10 +56,11 @@ bool __stdcall GetGroupGameObjectExistsByHandle(int grhandle,char *basename)
 
 {
   undefined1 uVar1;
+  DMScriptRoot *root;
   undefined *puVar2;
   
-  puVar2 = GetDMScriptRoot();
-  puVar2 = ResolveTaggedHandle(puVar2,grhandle);
+  root = GetDMScriptRoot();
+  puVar2 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar2 == (undefined *)0x0) {
     uVar1 = 0;
   }
@@ -80,11 +81,12 @@ bool __stdcall GetGroupGameObjectExistsByHandle(int grhandle,char *basename)
 int __stdcall GetGroupGameObjectHandleByGridColRow(int grhandle,int col,int row)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 == (undefined *)0x0) {
     iVar2 = 0;
   }
@@ -107,11 +109,12 @@ GetGroupGameObjectHandleByGridColRowNearest
           (int grhandle,int col,int row,bool colnearest,bool rownearest)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 == (undefined *)0x0) {
     iVar2 = 0;
   }
@@ -133,17 +136,17 @@ bool __stdcall GetGroupGameObjectsGridIsGameObjectInColByHandle(int grhandle,int
 
 {
   undefined1 uVar1;
-  undefined *puVar2;
-  undefined *root;
-  TGameObject *pTVar3;
+  DMScriptRoot *pDVar2;
+  undefined *puVar3;
+  TGameObject *pTVar4;
   
-  puVar2 = GetDMScriptRoot();
-  puVar2 = ResolveTaggedHandle(puVar2,grhandle);
-  root = GetDMScriptRoot();
-  pTVar3 = ValidateGameObjectHandle(root,gohandle);
+  pDVar2 = GetDMScriptRoot();
+  puVar3 = ResolveTaggedHandle((undefined *)pDVar2,grhandle);
+  pDVar2 = GetDMScriptRoot();
+  pTVar4 = ValidateGameObjectHandle((undefined *)pDVar2,gohandle);
   uVar1 = 0;
-  if ((puVar2 != (undefined *)0x0) && (pTVar3 != (TGameObject *)0x0)) {
-    uVar1 = FUN_007c20f0(*(undefined4 *)(puVar2 + 0x14),pTVar3,index);
+  if ((puVar3 != (undefined *)0x0) && (pTVar4 != (TGameObject *)0x0)) {
+    uVar1 = FUN_007c20f0(*(undefined4 *)(puVar3 + 0x14),pTVar4,index);
   }
   return (bool)uVar1;
 }
@@ -160,17 +163,17 @@ bool __stdcall GetGroupGameObjectsGridIsGameObjectInRowByHandle(int grhandle,int
 
 {
   undefined1 uVar1;
-  undefined *puVar2;
-  undefined *root;
-  TGameObject *pTVar3;
+  DMScriptRoot *pDVar2;
+  undefined *puVar3;
+  TGameObject *pTVar4;
   
-  puVar2 = GetDMScriptRoot();
-  puVar2 = ResolveTaggedHandle(puVar2,grhandle);
-  root = GetDMScriptRoot();
-  pTVar3 = ValidateGameObjectHandle(root,gohandle);
+  pDVar2 = GetDMScriptRoot();
+  puVar3 = ResolveTaggedHandle((undefined *)pDVar2,grhandle);
+  pDVar2 = GetDMScriptRoot();
+  pTVar4 = ValidateGameObjectHandle((undefined *)pDVar2,gohandle);
   uVar1 = 0;
-  if ((puVar2 != (undefined *)0x0) && (pTVar3 != (TGameObject *)0x0)) {
-    uVar1 = FUN_007c2050(*(undefined4 *)(puVar2 + 0x14),pTVar3,index);
+  if ((puVar3 != (undefined *)0x0) && (pTVar4 != (TGameObject *)0x0)) {
+    uVar1 = FUN_007c2050(*(undefined4 *)(puVar3 + 0x14),pTVar4,index);
   }
   return (bool)uVar1;
 }
@@ -185,10 +188,11 @@ bool __stdcall GetGroupGameObjectsGridIsGameObjectInRowByHandle(int grhandle,int
 void __stdcall GroupGameObjectsGridDefragmantationByHandle(int grhandle)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 != (undefined *)0x0) {
     FUN_007c1998(*(undefined4 *)(puVar1 + 0x14));
   }
@@ -205,10 +209,11 @@ void __stdcall GroupGameObjectsGridDefragmantationByHandle(int grhandle)
 void __stdcall GroupGameObjectsGridDefragmantationHByHandle(int grhandle)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 != (undefined *)0x0) {
     FUN_007c1bd8(*(undefined4 *)(puVar1 + 0x14));
   }
@@ -225,11 +230,12 @@ void __stdcall GroupGameObjectsGridDefragmantationHByHandle(int grhandle)
 int __stdcall GroupGameObjectsGridGetColumnsByHandle(int grhandle)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 == (undefined *)0x0) {
     iVar2 = 1;
   }
@@ -249,11 +255,12 @@ int __stdcall GroupGameObjectsGridGetColumnsByHandle(int grhandle)
 int __stdcall GroupGameObjectsGridGetCountNullCellsHandle(int grhandle)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 == (undefined *)0x0) {
     iVar2 = 0;
   }
@@ -276,14 +283,14 @@ bool __stdcall GroupGameObjectsGridGetGameObjectHandlePosition(int gohandle,int 
 
 {
   bool bVar1;
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar2;
   int iVar3;
   short local_8;
   short sStack_6;
   
   root = GetDMScriptRoot();
-  pTVar2 = ValidateGameObjectHandle(root,gohandle);
+  pTVar2 = ValidateGameObjectHandle((undefined *)root,gohandle);
   if ((pTVar2 == (TGameObject *)0x0) || (pTVar2->group_struct == (undefined *)0x0)) {
     *col = -1;
     *row = -1;
@@ -315,12 +322,13 @@ bool __stdcall GroupGameObjectsGridGetGameObjectHandlePosition(int gohandle,int 
 char * __stdcall GroupGameObjectsGridGetGridFormatByHandle(int grhandle)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   char *pcVar2;
   int in_stack_00000008;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,in_stack_00000008);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,in_stack_00000008);
   pcVar2 = (char *)0x0;
   if (puVar1 != (undefined *)0x0) {
     pcVar2 = (char *)FUN_00847144(CONCAT31((int3)((uint)*(int *)(puVar1 + 0x14) >> 8),
@@ -342,10 +350,11 @@ bool __stdcall GroupGameObjectsGridGetIsDefragmentationNeededByHandle(int grhand
 
 {
   undefined1 uVar1;
+  DMScriptRoot *root;
   undefined *puVar2;
   
-  puVar2 = GetDMScriptRoot();
-  puVar2 = ResolveTaggedHandle(puVar2,grhandle);
+  root = GetDMScriptRoot();
+  puVar2 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar2 == (undefined *)0x0) {
     uVar1 = 0;
   }
@@ -367,10 +376,11 @@ bool __stdcall GroupGameObjectsGridGetIsDefragmentationNeededHByHandle(int grhan
 
 {
   undefined1 uVar1;
+  DMScriptRoot *root;
   undefined *puVar2;
   
-  puVar2 = GetDMScriptRoot();
-  puVar2 = ResolveTaggedHandle(puVar2,grhandle);
+  root = GetDMScriptRoot();
+  puVar2 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar2 == (undefined *)0x0) {
     uVar1 = 0;
   }
@@ -391,11 +401,12 @@ bool __stdcall GroupGameObjectsGridGetIsDefragmentationNeededHByHandle(int grhan
 bool __stdcall GroupGameObjectsGridGetNeedDefragmantationByHandle(int grhandle)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   undefined1 unaff_BL;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 != (undefined *)0x0) {
     unaff_BL = *(undefined1 *)(*(int *)(puVar1 + 0x14) + 0x38);
   }
@@ -412,11 +423,12 @@ bool __stdcall GroupGameObjectsGridGetNeedDefragmantationByHandle(int grhandle)
 int __stdcall GroupGameObjectsGridGetRowsByHandle(int grhandle)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 == (undefined *)0x0) {
     iVar2 = 1;
   }
@@ -436,10 +448,11 @@ int __stdcall GroupGameObjectsGridGetRowsByHandle(int grhandle)
 void __stdcall GroupGameObjectsGridInitialize(int grhandle,int rows,int cols)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 != (undefined *)0x0) {
     FUN_007c1578(*(undefined4 *)(puVar1 + 0x14),rows,cols);
   }
@@ -456,10 +469,11 @@ void __stdcall GroupGameObjectsGridInitialize(int grhandle,int rows,int cols)
 void __stdcall GroupGameObjectsGridRebuildByHandle(int grhandle)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 != (undefined *)0x0) {
     FUN_007c0540(*(undefined4 *)(puVar1 + 0x14));
   }
@@ -478,10 +492,11 @@ void __stdcall
 GroupGameObjectsGridRebuildExtByHandle(int grhandle,float x,float y,float dirx,float diry)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 != (undefined *)0x0) {
     FUN_007c0ff8(*(undefined4 *)(puVar1 + 0x14));
   }
@@ -498,10 +513,11 @@ GroupGameObjectsGridRebuildExtByHandle(int grhandle,float x,float y,float dirx,f
 void __stdcall GroupGameObjectsGridRebuildExtDefaultByHandle(int grhandle)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 != (undefined *)0x0) {
     FUN_007c0ff8(*(undefined4 *)(puVar1 + 0x14));
   }
@@ -519,10 +535,11 @@ void __stdcall GroupGameObjectsGridRebuildExtDefaultByHandle(int grhandle)
 void __stdcall GroupGameObjectsGridSetColumnsByHandle(int grhandle,int columns)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 != (undefined *)0x0) {
     FUN_007c2544(*(undefined4 *)(puVar1 + 0x14),columns);
   }
@@ -541,11 +558,11 @@ void __stdcall GroupGameObjectsGridSetGameObjectHandlePosition(int gohandle,int 
 
 {
   char cVar1;
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar2;
   
   root = GetDMScriptRoot();
-  pTVar2 = ValidateGameObjectHandle(root,gohandle);
+  pTVar2 = ValidateGameObjectHandle((undefined *)root,gohandle);
   if ((pTVar2 != (TGameObject *)0x0) && (pTVar2->group_struct != (undefined *)0x0)) {
     cVar1 = FUN_004a6b30();
     if (cVar1 != '\0') {
@@ -571,11 +588,12 @@ void __stdcall GroupGameObjectsGridSetGameObjectHandlePosition(int gohandle,int 
 void __stdcall GroupGameObjectsGridSetGridFormatByHandle(int grhandle,char *gridformat)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   undefined4 uVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 != (undefined *)0x0) {
     uVar2 = FUN_0084710c(gridformat);
     FUN_007c255c(*(undefined4 *)(puVar1 + 0x14),uVar2);
@@ -595,10 +613,11 @@ void __stdcall
 GroupGameObjectsGridSetNeedDefragmantationByHandle(int grhandle,bool needdefragmentation)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 != (undefined *)0x0) {
     *(bool *)(*(int *)(puVar1 + 0x14) + 0x38) = needdefragmentation;
   }
@@ -616,12 +635,13 @@ GroupGameObjectsGridSetNeedDefragmantationByHandle(int grhandle,bool needdefragm
 void __stdcall SetGroupGameObjectsBoolValueByHandle(int grhandle,char *key,bool value)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   int iVar2;
   undefined4 uVar3;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 != (undefined *)0x0) {
     iVar2 = _Group_GetCount(puVar1);
     iVar2 = iVar2 + -1;
@@ -648,12 +668,13 @@ void __stdcall SetGroupGameObjectsBoolValueByHandle(int grhandle,char *key,bool 
 void __stdcall SetGroupGameObjectsBoolValueIndByHandle(int grhandle,int index,bool value)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   int iVar2;
   undefined4 uVar3;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 != (undefined *)0x0) {
     iVar2 = _Group_GetCount(puVar1);
     iVar2 = iVar2 + -1;
@@ -680,12 +701,13 @@ void __stdcall SetGroupGameObjectsBoolValueIndByHandle(int grhandle,int index,bo
 void __stdcall SetGroupGameObjectsCurrentPointByHandle(int grhandle,int index)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   int iVar2;
   int iVar3;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 != (undefined *)0x0) {
     iVar2 = _Group_GetCount(puVar1);
     iVar2 = iVar2 + -1;
@@ -716,7 +738,7 @@ SetGroupGameObjectsDelayExecuteStateByHandle
   float10 fVar1;
   float10 fVar2;
   bool bVar3;
-  undefined *root;
+  DMScriptRoot *root;
   int iVar4;
   int iVar5;
   int iVar6;
@@ -750,7 +772,7 @@ SetGroupGameObjectsDelayExecuteStateByHandle
   uStack_48 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_48;
   root = GetDMScriptRoot();
-  local_8 = ResolveTaggedHandle(root,grhandle);
+  local_8 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (local_8 != (undefined *)0x0) {
     iVar6 = -1;
     local_24 = *(int *)(*(int *)(local_8 + 0x14) + 0x18) + -1;
@@ -898,7 +920,7 @@ SetGroupGameObjectsDelayExecuteStateByHandle
 
 
 // --- SetGroupGameObjectsExecuteStateByCollideTagByHandle  @00662f74  body=216  c=0/10 ---
-//   callees: FUN_00405498, FUN_007b1d58, FUN_007ca4f8, FUN_00863e74, GetDMScriptRoot, ResolveTaggedHandle, _Group_GetCount, _StateMachine_GetStateByName, ... +2 more
+//   callees: FUN_007b1d58, FUN_007ca4f8, FUN_00863e74, GetDMScriptRoot, ResolveTaggedHandle, _Group_GetCount, _StateMachine_GetStateByName, _System_IntfCopy, ... +2 more
 
 
 /* DWS-native: procedure SetGroupGameObjectsExecuteStateByCollideTagByHandle(grhandle: Integer;
@@ -909,6 +931,7 @@ SetGroupGameObjectsExecuteStateByCollideTagByHandle(int grhandle,int atag,char *
 
 {
   bool bVar1;
+  DMScriptRoot *root;
   undefined *puVar2;
   int iVar3;
   int iVar4;
@@ -927,10 +950,10 @@ SetGroupGameObjectsExecuteStateByCollideTagByHandle(int grhandle,int atag,char *
   puStack_24 = &LAB_0066304c;
   uStack_28 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_28;
-  FUN_00405498(&local_c,statename);
+  _System_IntfCopy(&local_c,statename);
   local_8 = 0xffffffff;
-  puVar2 = GetDMScriptRoot();
-  puVar2 = ResolveTaggedHandle(puVar2,grhandle);
+  root = GetDMScriptRoot();
+  puVar2 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar2 != (undefined *)0x0) {
     iVar3 = _Group_GetCount(puVar2);
     iVar3 = iVar3 + -1;
@@ -964,7 +987,7 @@ SetGroupGameObjectsExecuteStateByCollideTagByHandle(int grhandle,int atag,char *
 
 
 // --- SetGroupGameObjectsExecuteStateByHandle  @00662e98  body=202  c=0/10 ---
-//   callees: FUN_00405498, FUN_007b1d58, FUN_007ca4f8, FUN_00863e74, GetDMScriptRoot, ResolveTaggedHandle, _Group_GetCount, _StateMachine_GetStateByName, ... +2 more
+//   callees: FUN_007b1d58, FUN_007ca4f8, FUN_00863e74, GetDMScriptRoot, ResolveTaggedHandle, _Group_GetCount, _StateMachine_GetStateByName, _System_IntfCopy, ... +2 more
 
 
 /* DWS-native: procedure SetGroupGameObjectsExecuteStateByHandle(grhandle: Integer; const statename:
@@ -974,7 +997,7 @@ void __stdcall SetGroupGameObjectsExecuteStateByHandle(int grhandle,char *staten
 
 {
   bool bVar1;
-  undefined *root;
+  DMScriptRoot *root;
   int iVar2;
   int iVar3;
   undefined4 uVar4;
@@ -993,10 +1016,10 @@ void __stdcall SetGroupGameObjectsExecuteStateByHandle(int grhandle,char *staten
   puStack_24 = &LAB_00662f62;
   uStack_28 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_28;
-  FUN_00405498(&local_c,statename);
+  _System_IntfCopy(&local_c,statename);
   uVar4 = 0xffffffff;
   root = GetDMScriptRoot();
-  local_8 = ResolveTaggedHandle(root,grhandle);
+  local_8 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (local_8 != (undefined *)0x0) {
     iVar2 = _Group_GetCount(local_8);
     iVar2 = iVar2 + -1;
@@ -1037,13 +1060,14 @@ void __stdcall SetGroupGameObjectsExecuteStateByHandle(int grhandle,char *staten
 void __stdcall SetGroupGameObjectsExecuteStateResetTrackPointByHandle(int grhandle,char *statename)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   int iVar2;
   int iVar3;
   undefined4 uVar4;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 != (undefined *)0x0) {
     iVar2 = _Group_GetCount(puVar1);
     iVar2 = iVar2 + -1;
@@ -1073,6 +1097,7 @@ void __stdcall SetGroupGameObjectsExecuteStateResetTrackPointByHandle(int grhand
 void __stdcall SetGroupGameObjectsFloatValueByHandle(int grhandle,char *key,float value)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   int iVar2;
   undefined4 uVar3;
@@ -1080,8 +1105,8 @@ void __stdcall SetGroupGameObjectsFloatValueByHandle(int grhandle,char *key,floa
   undefined4 extraout_ECX_00;
   undefined4 uVar4;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 != (undefined *)0x0) {
     uVar4 = 0x6634a3;
     iVar2 = _Group_GetCount(puVar1);
@@ -1111,6 +1136,7 @@ void __stdcall SetGroupGameObjectsFloatValueByHandle(int grhandle,char *key,floa
 void __stdcall SetGroupGameObjectsFloatValueIndByHandle(int grhandle,int index,float value)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   int iVar2;
   undefined4 uVar3;
@@ -1118,8 +1144,8 @@ void __stdcall SetGroupGameObjectsFloatValueIndByHandle(int grhandle,int index,f
   undefined4 extraout_ECX_00;
   undefined4 uVar4;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 != (undefined *)0x0) {
     uVar4 = 0x6635e3;
     iVar2 = _Group_GetCount(puVar1);
@@ -1149,12 +1175,13 @@ void __stdcall SetGroupGameObjectsFloatValueIndByHandle(int grhandle,int index,f
 void __stdcall SetGroupGameObjectsIntValueByHandle(int grhandle,char *key,int value)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   int iVar2;
   undefined4 uVar3;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 != (undefined *)0x0) {
     iVar2 = _Group_GetCount(puVar1);
     iVar2 = iVar2 + -1;
@@ -1181,12 +1208,13 @@ void __stdcall SetGroupGameObjectsIntValueByHandle(int grhandle,char *key,int va
 void __stdcall SetGroupGameObjectsIntValueIndByHandle(int grhandle,int index,int value)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   int iVar2;
   undefined4 uVar3;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 != (undefined *)0x0) {
     iVar2 = _Group_GetCount(puVar1);
     iVar2 = iVar2 + -1;
@@ -1204,7 +1232,7 @@ void __stdcall SetGroupGameObjectsIntValueIndByHandle(int grhandle,int index,int
 
 
 // --- SetGroupGameObjectsSwitchToStateByHandle  @006633b0  body=111  c=0/7 ---
-//   callees: FUN_00405498, FUN_007b1d58, FUN_007ca2fc, GetDMScriptRoot, ResolveTaggedHandle, _Group_GetCount, _System_LStrClr
+//   callees: FUN_007b1d58, FUN_007ca2fc, GetDMScriptRoot, ResolveTaggedHandle, _Group_GetCount, _System_IntfCopy, _System_LStrClr
 
 
 /* DWS-native: procedure SetGroupGameObjectsSwitchToStateByHandle(grhandle: Integer; const
@@ -1213,6 +1241,7 @@ void __stdcall SetGroupGameObjectsIntValueIndByHandle(int grhandle,int index,int
 void __stdcall SetGroupGameObjectsSwitchToStateByHandle(int grhandle,char *statename)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   int iVar2;
   undefined4 uVar3;
@@ -1227,9 +1256,9 @@ void __stdcall SetGroupGameObjectsSwitchToStateByHandle(int grhandle,char *state
   puStack_18 = &LAB_0066341f;
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;
-  FUN_00405498(&local_8,statename);
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  _System_IntfCopy(&local_8,statename);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 != (undefined *)0x0) {
     iVar2 = _Group_GetCount(puVar1);
     iVar2 = iVar2 + -1;
@@ -1258,12 +1287,13 @@ void __stdcall SetGroupGameObjectsSwitchToStateByHandle(int grhandle,char *state
 void __stdcall SetGroupGameObjectsTrackPointClearByHandle(int grhandle)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   int iVar2;
   int iVar3;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 != (undefined *)0x0) {
     iVar2 = _Group_GetCount(puVar1);
     iVar2 = iVar2 + -1;
@@ -1289,12 +1319,13 @@ void __stdcall SetGroupGameObjectsTrackPointClearByHandle(int grhandle)
 void __stdcall SetGroupGameObjectsValueByHandle(int grhandle,char *key,char *value)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   int iVar2;
   undefined4 uVar3;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 != (undefined *)0x0) {
     iVar2 = _Group_GetCount(puVar1);
     iVar2 = iVar2 + -1;
@@ -1321,12 +1352,13 @@ void __stdcall SetGroupGameObjectsValueByHandle(int grhandle,char *key,char *val
 void __stdcall SetGroupGameObjectsValueIndByHandle(int grhandle,int index,char *value)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   int iVar2;
   undefined4 uVar3;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 != (undefined *)0x0) {
     iVar2 = _Group_GetCount(puVar1);
     iVar2 = iVar2 + -1;

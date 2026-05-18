@@ -51,11 +51,12 @@
 void __stdcall AddPlayerStretchBrushGroupHandle(int grhandle)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 != (undefined *)0x0) {
     iVar2 = FUN_007b049c(puVar1);
     iVar2 = FUN_0079b014(*(undefined4 *)(iVar2 + 0x48),puVar1);
@@ -77,12 +78,12 @@ void __stdcall AddPlayerStretchBrushGroupHandle(int grhandle)
 void __stdcall ApplyPlayerStretchBrush(int plhandle)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int iVar2;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if ((pTVar1 != (TPlayer *)0x0) && (*(char *)(*(int *)&pTVar1->field_0x48 + 8) != '\0')) {
     iVar2 = FUN_0079af6c(*(int *)&pTVar1->field_0x48);
     iVar2 = iVar2 + -1;
@@ -107,11 +108,11 @@ void __stdcall ApplyPlayerStretchBrush(int plhandle)
 void __stdcall ClearPlayerStretchBrushGroups(int plhandle)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar1 != (TPlayer *)0x0) {
     (**(code **)(**(int **)&pTVar1->field_0x48 + 0x14))();
   }
@@ -129,11 +130,11 @@ bool __stdcall GetPlayerStretchBrushAdditiveMode(int plhandle)
 
 {
   undefined1 uVar1;
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar2;
   
   root = GetDMScriptRoot();
-  pTVar2 = ValidatePlayerHandle(root,plhandle);
+  pTVar2 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar2 == (TPlayer *)0x0) {
     uVar1 = 0;
   }
@@ -154,11 +155,11 @@ bool __stdcall GetPlayerStretchBrushCompleted(int plhandle)
 
 {
   undefined1 uVar1;
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar2;
   
   root = GetDMScriptRoot();
-  pTVar2 = ValidatePlayerHandle(root,plhandle);
+  pTVar2 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar2 == (TPlayer *)0x0) {
     uVar1 = 0;
   }
@@ -178,11 +179,12 @@ bool __stdcall GetPlayerStretchBrushCompleted(int plhandle)
 int __stdcall GetPlayerStretchBrushGroupCols(int grhandle)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 == (undefined *)0x0) {
     iVar2 = 1;
   }
@@ -203,12 +205,12 @@ int __stdcall GetPlayerStretchBrushGroupCols(int grhandle)
 int __stdcall GetPlayerStretchBrushGroupHandleByIndex(int plhandle,int index)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int iVar2;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (((pTVar1 != (TPlayer *)0x0) && (-1 < index)) &&
      (iVar2 = FUN_0079af6c(*(undefined4 *)&pTVar1->field_0x48), index < iVar2)) {
     FUN_0079af38(*(undefined4 *)&pTVar1->field_0x48,index);
@@ -228,11 +230,12 @@ int __stdcall GetPlayerStretchBrushGroupHandleByIndex(int plhandle,int index)
 int __stdcall GetPlayerStretchBrushGroupRows(int grhandle)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 == (undefined *)0x0) {
     iVar2 = 1;
   }
@@ -252,11 +255,12 @@ int __stdcall GetPlayerStretchBrushGroupRows(int grhandle)
 float __stdcall GetPlayerStretchBrushGroupTargetAngle(int grhandle)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   float fVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 == (undefined *)0x0) {
     fVar2 = 0.0;
   }
@@ -276,11 +280,12 @@ float __stdcall GetPlayerStretchBrushGroupTargetAngle(int grhandle)
 float __stdcall GetPlayerStretchBrushGroupTargetPositionX(int grhandle)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   float fVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 == (undefined *)0x0) {
     fVar2 = 0.0;
   }
@@ -300,11 +305,12 @@ float __stdcall GetPlayerStretchBrushGroupTargetPositionX(int grhandle)
 float __stdcall GetPlayerStretchBrushGroupTargetPositionY(int grhandle)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   float fVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 == (undefined *)0x0) {
     fVar2 = 0.0;
   }
@@ -325,10 +331,11 @@ bool __stdcall GetPlayerStretchBrushGroupWallMode(int grhandle)
 
 {
   undefined1 uVar1;
+  DMScriptRoot *root;
   undefined *puVar2;
   
-  puVar2 = GetDMScriptRoot();
-  puVar2 = ResolveTaggedHandle(puVar2,grhandle);
+  root = GetDMScriptRoot();
+  puVar2 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar2 == (undefined *)0x0) {
     uVar1 = 0;
   }
@@ -348,12 +355,12 @@ bool __stdcall GetPlayerStretchBrushGroupWallMode(int grhandle)
 int __stdcall GetPlayerStretchBrushGroupsCount(int plhandle)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int iVar2;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar1 == (TPlayer *)0x0) {
     iVar2 = 0;
   }
@@ -374,11 +381,11 @@ int __stdcall GetPlayerStretchBrushGroupsCount(int plhandle)
 void __stdcall GetPlayerStretchBrushRestrictLTPoint(int plhandle,float *ltpointx,float *ltpointy)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar1 == (TPlayer *)0x0) {
     *ltpointx = 0.0;
     *ltpointy = 0.0;
@@ -401,11 +408,11 @@ bool __stdcall GetPlayerStretchBrushRestrictMode(int plhandle)
 
 {
   undefined1 uVar1;
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar2;
   
   root = GetDMScriptRoot();
-  pTVar2 = ValidatePlayerHandle(root,plhandle);
+  pTVar2 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar2 == (TPlayer *)0x0) {
     uVar1 = 0;
   }
@@ -426,11 +433,11 @@ bool __stdcall GetPlayerStretchBrushRestrictMode(int plhandle)
 void __stdcall GetPlayerStretchBrushRestrictRBPoint(int plhandle,float *rbpointx,float *rbpointy)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar1 == (TPlayer *)0x0) {
     *rbpointx = 0.0;
     *rbpointy = 0.0;
@@ -452,12 +459,12 @@ void __stdcall GetPlayerStretchBrushRestrictRBPoint(int plhandle,float *rbpointx
 int __stdcall GetPlayerStretchBrushRowsCount(int plhandle)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int iVar2;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar1 == (TPlayer *)0x0) {
     iVar2 = 0;
   }
@@ -481,11 +488,11 @@ GetPlayerStretchBrushUseOffset
 
 {
   int iVar1;
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar2;
   
   root = GetDMScriptRoot();
-  pTVar2 = ValidatePlayerHandle(root,plhandle);
+  pTVar2 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar2 != (TPlayer *)0x0) {
     iVar1 = *(int *)&pTVar2->field_0x48;
     *useoffset = *(bool *)(iVar1 + 0x30);
@@ -506,19 +513,21 @@ GetPlayerStretchBrushUseOffset
 int __stdcall GetPlayerStretchLogicLinesGO(int plhandle)
 
 {
-  undefined *puVar1;
-  TPlayer *pTVar2;
+  DMScriptRoot *root;
+  TPlayer *pTVar1;
+  TGameSubManager *submanager;
+  undefined *puVar2;
   int iVar3;
   
-  puVar1 = GetDMScriptRoot();
-  pTVar2 = ValidatePlayerHandle(puVar1,plhandle);
-  if (pTVar2 == (TPlayer *)0x0) {
+  root = GetDMScriptRoot();
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
+  if (pTVar1 == (TPlayer *)0x0) {
     iVar3 = 0;
   }
   else {
-    puVar1 = GetDMScriptRoot();
-    puVar1 = GetPlayersCollection(puVar1);
-    iVar3 = *(int *)(*(int *)(puVar1 + 0x48) + 0x4c);
+    submanager = (TGameSubManager *)GetDMScriptRoot();
+    puVar2 = GetPlayersCollection(submanager);
+    iVar3 = *(int *)(*(int *)(puVar2 + 0x48) + 0x4c);
   }
   return iVar3;
 }
@@ -533,22 +542,21 @@ int __stdcall GetPlayerStretchLogicLinesGO(int plhandle)
 void __stdcall PlayerStretchBrushRayTrace(int plhandle)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   TPlayer *pTVar2;
   
-  puVar1 = GetDMScriptRoot();
-  pTVar2 = ValidatePlayerHandle(puVar1,plhandle);
+  pDVar1 = GetDMScriptRoot();
+  pTVar2 = ValidatePlayerHandle((undefined *)pDVar1,plhandle);
   if (pTVar2 != (TPlayer *)0x0) {
-    puVar1 = GetDMScriptRoot();
-    FUN_0073fc60(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x68),*(undefined4 *)&pTVar2->field_0x48)
-    ;
+    pDVar1 = GetDMScriptRoot();
+    FUN_0073fc60(*(undefined4 *)&pDVar1->submanager->field_0x68,*(undefined4 *)&pTVar2->field_0x48);
   }
   return;
 }
 
 
 // --- ProcessPlayerStretchBrushLogicLines  @00695f74  body=200  c=0/6 ---
-//   callees: FUN_004a2144, FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection, ValidatePlayerHandle
+//   callees: FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection, ValidatePlayerHandle, _Vector_Init3Reversed
 
 
 /* DWS-native: function ProcessPlayerStretchBrushLogicLines(plhandle: Integer; fromx: Float; fromy:
@@ -560,35 +568,37 @@ ProcessPlayerStretchBrushLogicLines(int plhandle,float fromx,float fromy,float t
 {
   int *piVar1;
   undefined1 uVar2;
-  undefined *puVar3;
-  TPlayer *pTVar4;
+  DMScriptRoot *root;
+  TPlayer *pTVar3;
+  TGameSubManager *submanager;
+  undefined *puVar4;
   int local_10;
   int local_c;
   int local_8;
   
-  puVar3 = GetDMScriptRoot();
-  pTVar4 = ValidatePlayerHandle(puVar3,plhandle);
-  if (pTVar4 == (TPlayer *)0x0) {
+  root = GetDMScriptRoot();
+  pTVar3 = ValidatePlayerHandle((undefined *)root,plhandle);
+  if (pTVar3 == (TPlayer *)0x0) {
     uVar2 = 0;
   }
   else {
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    piVar1 = *(int **)(puVar3 + 0x48);
-    FUN_0079b1e0(*(undefined4 *)&pTVar4->field_0x48);
-    FUN_0079b24c(*(undefined4 *)&pTVar4->field_0x48);
-    FUN_0079b1e0(*(undefined4 *)&pTVar4->field_0x48);
-    FUN_0079b24c(*(undefined4 *)&pTVar4->field_0x48);
-    FUN_004a2144(&local_10);
+    submanager = (TGameSubManager *)GetDMScriptRoot();
+    puVar4 = GetPlayersCollection(submanager);
+    piVar1 = *(int **)(puVar4 + 0x48);
+    FUN_0079b1e0(*(undefined4 *)&pTVar3->field_0x48);
+    FUN_0079b24c(*(undefined4 *)&pTVar3->field_0x48);
+    FUN_0079b1e0(*(undefined4 *)&pTVar3->field_0x48);
+    FUN_0079b24c(*(undefined4 *)&pTVar3->field_0x48);
+    _Vector_Init3Reversed(&local_10);
     piVar1[8] = local_10;
     piVar1[9] = local_c;
     piVar1[10] = local_8;
-    FUN_004a2144(&local_10);
+    _Vector_Init3Reversed(&local_10);
     piVar1[0xb] = local_10;
     piVar1[0xc] = local_c;
     piVar1[0xd] = local_8;
-    (**(code **)(*piVar1 + 4))(piVar1,*(undefined4 *)&pTVar4->field_0x48);
-    uVar2 = *(undefined1 *)(*(int *)&pTVar4->field_0x48 + 8);
+    (**(code **)(*piVar1 + 4))(piVar1,*(undefined4 *)&pTVar3->field_0x48);
+    uVar2 = *(undefined1 *)(*(int *)&pTVar3->field_0x48 + 8);
   }
   return (bool)uVar2;
 }
@@ -603,11 +613,11 @@ ProcessPlayerStretchBrushLogicLines(int plhandle,float fromx,float fromy,float t
 void __stdcall SetPlayerStretchBrushAdditiveMode(int plhandle,bool aval)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar1 != (TPlayer *)0x0) {
     *(bool *)(*(int *)&pTVar1->field_0x48 + 0x14) = aval;
   }
@@ -624,11 +634,11 @@ void __stdcall SetPlayerStretchBrushAdditiveMode(int plhandle,bool aval)
 void __stdcall SetPlayerStretchBrushCompleted(int plhandle,bool value)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar1 != (TPlayer *)0x0) {
     *(bool *)(*(int *)&pTVar1->field_0x48 + 8) = value;
   }
@@ -645,10 +655,11 @@ void __stdcall SetPlayerStretchBrushCompleted(int plhandle,bool value)
 void __stdcall SetPlayerStretchBrushGroupCols(int grhandle,int cols)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 != (undefined *)0x0) {
     *(int *)(puVar1 + 0xe4) = cols;
   }
@@ -665,11 +676,12 @@ void __stdcall SetPlayerStretchBrushGroupCols(int grhandle,int cols)
 void __stdcall SetPlayerStretchBrushGroupHandle(int grhandle)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 != (undefined *)0x0) {
     iVar2 = FUN_007b049c(puVar1);
     (**(code **)(**(int **)(iVar2 + 0x48) + 0x14))();
@@ -689,13 +701,14 @@ void __stdcall SetPlayerStretchBrushGroupHandle(int grhandle)
 void __stdcall SetPlayerStretchBrushGroupTargetAngle(int grhandle,float angle)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   undefined4 local_10;
   undefined4 local_c;
   undefined4 local_8;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 != (undefined *)0x0) {
     *(float *)(puVar1 + 0xf4) = angle;
     FUN_00510464(&local_10);
@@ -708,7 +721,7 @@ void __stdcall SetPlayerStretchBrushGroupTargetAngle(int grhandle,float angle)
 
 
 // --- SetPlayerStretchBrushGroupTargetPosition  @0069541c  body=76  c=0/3 ---
-//   callees: FUN_004a2144, GetDMScriptRoot, ResolveTaggedHandle
+//   callees: GetDMScriptRoot, ResolveTaggedHandle, _Vector_Init3Reversed
 
 
 /* DWS-native: procedure SetPlayerStretchBrushGroupTargetPosition(grhandle: Integer; x: Float; z:
@@ -717,15 +730,16 @@ void __stdcall SetPlayerStretchBrushGroupTargetAngle(int grhandle,float angle)
 void __stdcall SetPlayerStretchBrushGroupTargetPosition(int grhandle,float x,float z)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   undefined4 local_10;
   undefined4 local_c;
   undefined4 local_8;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 != (undefined *)0x0) {
-    FUN_004a2144(&local_10);
+    _Vector_Init3Reversed(&local_10);
     *(undefined4 *)(puVar1 + 0xe8) = local_10;
     *(undefined4 *)(puVar1 + 0xec) = local_c;
     *(undefined4 *)(puVar1 + 0xf0) = local_8;
@@ -743,10 +757,11 @@ void __stdcall SetPlayerStretchBrushGroupTargetPosition(int grhandle,float x,flo
 void __stdcall SetPlayerStretchBrushGroupWallMode(int grhandle,bool aval)
 
 {
+  DMScriptRoot *root;
   undefined *puVar1;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  root = GetDMScriptRoot();
+  puVar1 = ResolveTaggedHandle((undefined *)root,grhandle);
   if (puVar1 != (undefined *)0x0) {
     puVar1[0x1a0] = aval;
   }
@@ -755,7 +770,7 @@ void __stdcall SetPlayerStretchBrushGroupWallMode(int grhandle,bool aval)
 
 
 // --- SetPlayerStretchBrushRestrictLTPoint  @006984e8  body=70  c=0/3 ---
-//   callees: FUN_004a2188, GetDMScriptRoot, ValidatePlayerHandle
+//   callees: GetDMScriptRoot, ValidatePlayerHandle, _Vector_Init3Reversed_Alt
 
 
 /* DWS-native: procedure SetPlayerStretchBrushRestrictLTPoint(plhandle: Integer; ltpointx, ltpointy:
@@ -765,16 +780,16 @@ void __stdcall SetPlayerStretchBrushRestrictLTPoint(int plhandle,float ltpointx,
 
 {
   int iVar1;
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar2;
   undefined4 local_10;
   undefined4 local_c;
   undefined4 local_8;
   
   root = GetDMScriptRoot();
-  pTVar2 = ValidatePlayerHandle(root,plhandle);
+  pTVar2 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar2 != (TPlayer *)0x0) {
-    FUN_004a2188(&local_10);
+    _Vector_Init3Reversed_Alt(&local_10);
     iVar1 = *(int *)&pTVar2->field_0x48;
     *(undefined4 *)(iVar1 + 0x18) = local_10;
     *(undefined4 *)(iVar1 + 0x1c) = local_c;
@@ -793,11 +808,11 @@ void __stdcall SetPlayerStretchBrushRestrictLTPoint(int plhandle,float ltpointx,
 void __stdcall SetPlayerStretchBrushRestrictMode(int plhandle,bool value)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar1 != (TPlayer *)0x0) {
     *(bool *)(*(int *)&pTVar1->field_0x48 + 0x15) = value;
   }
@@ -806,7 +821,7 @@ void __stdcall SetPlayerStretchBrushRestrictMode(int plhandle,bool value)
 
 
 // --- SetPlayerStretchBrushRestrictRBPoint  @00698530  body=70  c=0/3 ---
-//   callees: FUN_004a2188, GetDMScriptRoot, ValidatePlayerHandle
+//   callees: GetDMScriptRoot, ValidatePlayerHandle, _Vector_Init3Reversed_Alt
 
 
 /* DWS-native: procedure SetPlayerStretchBrushRestrictRBPoint(plhandle: Integer; rbpointx, rbpointy:
@@ -816,16 +831,16 @@ void __stdcall SetPlayerStretchBrushRestrictRBPoint(int plhandle,float rbpointx,
 
 {
   int iVar1;
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar2;
   undefined4 local_10;
   undefined4 local_c;
   undefined4 local_8;
   
   root = GetDMScriptRoot();
-  pTVar2 = ValidatePlayerHandle(root,plhandle);
+  pTVar2 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar2 != (TPlayer *)0x0) {
-    FUN_004a2188(&local_10);
+    _Vector_Init3Reversed_Alt(&local_10);
     iVar1 = *(int *)&pTVar2->field_0x48;
     *(undefined4 *)(iVar1 + 0x24) = local_10;
     *(undefined4 *)(iVar1 + 0x28) = local_c;
@@ -845,11 +860,11 @@ void __stdcall SetPlayerStretchBrushRestrictRBPoint(int plhandle,float rbpointx,
 void __stdcall SetPlayerStretchBrushRowPriority(int plhandle,int row,int priority)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar1 != (TPlayer *)0x0) {
     FUN_0079aff4(*(undefined4 *)&pTVar1->field_0x48,row,priority);
   }
@@ -866,11 +881,11 @@ void __stdcall SetPlayerStretchBrushRowPriority(int plhandle,int row,int priorit
 void __stdcall SetPlayerStretchBrushRowsCount(int plhandle,int count)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar1 != (TPlayer *)0x0) {
     FUN_0079afbc(*(undefined4 *)&pTVar1->field_0x48,count);
   }
@@ -891,11 +906,11 @@ SetPlayerStretchBrushUseOffset
 
 {
   int iVar1;
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar2;
   
   root = GetDMScriptRoot();
-  pTVar2 = ValidatePlayerHandle(root,plhandle);
+  pTVar2 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar2 != (TPlayer *)0x0) {
     iVar1 = *(int *)&pTVar2->field_0x48;
     *(bool *)(iVar1 + 0x30) = useoffset;
@@ -916,18 +931,20 @@ SetPlayerStretchBrushUseOffset
 void __stdcall SetPlayerStretchLogicLinesGO(int plhandle,int gohandle)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   TPlayer *pTVar2;
   TGameObject *pTVar3;
+  TGameSubManager *submanager;
+  undefined *puVar4;
   
-  puVar1 = GetDMScriptRoot();
-  pTVar2 = ValidatePlayerHandle(puVar1,plhandle);
+  pDVar1 = GetDMScriptRoot();
+  pTVar2 = ValidatePlayerHandle((undefined *)pDVar1,plhandle);
   if (pTVar2 != (TPlayer *)0x0) {
-    puVar1 = GetDMScriptRoot();
-    pTVar3 = ValidateGameObjectHandle(puVar1,gohandle);
-    puVar1 = GetDMScriptRoot();
-    puVar1 = GetPlayersCollection(puVar1);
-    *(TGameObject **)(*(int *)(puVar1 + 0x48) + 0x4c) = pTVar3;
+    pDVar1 = GetDMScriptRoot();
+    pTVar3 = ValidateGameObjectHandle((undefined *)pDVar1,gohandle);
+    submanager = (TGameSubManager *)GetDMScriptRoot();
+    puVar4 = GetPlayersCollection(submanager);
+    *(TGameObject **)(*(int *)(puVar4 + 0x48) + 0x4c) = pTVar3;
   }
   return;
 }

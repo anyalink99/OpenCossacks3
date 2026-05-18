@@ -314,7 +314,7 @@ void __stdcall SetBitmapFormat(int bitmap,int numbit)
 
 
 // --- SetBitmapPixel  @0061063c  body=259  c=0/6 ---
-//   callees: FUN_00432be8, FUN_00437600, FUN_004376ec, FUN_00437770, FUN_004a6a5c, FUN_008912cc
+//   callees: FUN_00432be8, FUN_00437600, FUN_004376ec, FUN_00437770, FUN_008912cc, _System_RoundFloatToInt
 
 
 /* DWS-native: procedure SetBitmapPixel(const bitmap, x, y: Integer; const r, g, b, a: Float) */
@@ -345,14 +345,14 @@ void __stdcall SetBitmapPixel(int bitmap,int x,int y,float r,float g,float b,flo
         cVar1 = FUN_004376ec(bitmap);
         if (cVar1 == '\a') {
           iVar3 = FUN_00437770(bitmap,y);
-          uVar2 = FUN_004a6a5c();
+          uVar2 = _System_RoundFloatToInt();
           iVar6 = x * 4;
           *(undefined1 *)(iVar3 + iVar6) = uVar2;
-          uVar2 = FUN_004a6a5c();
+          uVar2 = _System_RoundFloatToInt();
           *(undefined1 *)(iVar3 + 1 + iVar6) = uVar2;
-          uVar2 = FUN_004a6a5c();
+          uVar2 = _System_RoundFloatToInt();
           *(undefined1 *)(iVar3 + 2 + iVar6) = uVar2;
-          uVar2 = FUN_004a6a5c();
+          uVar2 = _System_RoundFloatToInt();
           *(undefined1 *)(iVar3 + 3 + iVar6) = uVar2;
         }
         else {

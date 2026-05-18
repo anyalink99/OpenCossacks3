@@ -24,10 +24,10 @@
 void __stdcall GUIProgressShortcuts(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
+  pDVar1 = GetDMScriptRoot();
+  GetGUIRoot((undefined *)pDVar1->submanager);
   FUN_007704c8();
   return;
 }
@@ -42,11 +42,12 @@ void __stdcall GUIProgressShortcuts(void)
 int __stdcall GetGUIProgressBarElementHandle(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-  return *(int *)(puVar1 + 0x13c);
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+  return *(int *)(puVar2 + 0x13c);
 }
 
 
@@ -59,11 +60,11 @@ int __stdcall GetGUIProgressBarElementHandle(void)
 int __stdcall GetGUIProgressControlPriority(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   uint uVar2;
   
-  puVar1 = GetDMScriptRoot();
-  GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
+  pDVar1 = GetDMScriptRoot();
+  GetGUIRoot((undefined *)pDVar1->submanager);
   uVar2 = FUN_0076b8a0();
   return uVar2 & 0x7f;
 }
@@ -79,10 +80,10 @@ bool __stdcall GetGUIProgressControlThread(void)
 
 {
   undefined1 uVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   
-  puVar2 = GetDMScriptRoot();
-  GetGUIRoot(*(undefined **)(puVar2 + 0x4c));
+  pDVar2 = GetDMScriptRoot();
+  GetGUIRoot((undefined *)pDVar2->submanager);
   uVar1 = FUN_0076b894();
   return (bool)uVar1;
 }
@@ -97,11 +98,12 @@ bool __stdcall GetGUIProgressControlThread(void)
 int __stdcall GetGUIProgressInterval(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
-  return *(int *)(puVar1 + 0x348);
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetGUIRoot((undefined *)pDVar1->submanager);
+  return *(int *)(puVar2 + 0x348);
 }
 
 
@@ -114,11 +116,12 @@ int __stdcall GetGUIProgressInterval(void)
 void __stdcall SetGUIProgressControlPriority(int v)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
-  FUN_0076b8b8(puVar1,(undefined1)v);
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetGUIRoot((undefined *)pDVar1->submanager);
+  FUN_0076b8b8(puVar2,(undefined1)v);
   return;
 }
 
@@ -132,11 +135,12 @@ void __stdcall SetGUIProgressControlPriority(int v)
 void __stdcall SetGUIProgressControlThread(bool v)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
-  FUN_0076b884(puVar1,v);
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetGUIRoot((undefined *)pDVar1->submanager);
+  FUN_0076b884(puVar2,v);
   return;
 }
 
@@ -150,11 +154,12 @@ void __stdcall SetGUIProgressControlThread(bool v)
 void __stdcall SetGUIProgressInterval(int val)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
-  *(int *)(puVar1 + 0x348) = val;
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetGUIRoot((undefined *)pDVar1->submanager);
+  *(int *)(puVar2 + 0x348) = val;
   return;
 }
 

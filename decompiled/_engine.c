@@ -20,11 +20,11 @@
    The chain (root + 0x4c) -> sub-manager -> field is how scripts reach map-gen state, AI-region
    state, etc. */
 
-undefined * GetDMScriptRoot(void)
+DMScriptRoot * GetDMScriptRoot(void)
 
 {
-  if (DAT_00905134 == (undefined *)0x0) {
-    DAT_00905134 = (undefined *)_TObject_Construct(&PTR_LAB_007055c8,1,"DMScript",0);
+  if (DAT_00905134 == (DMScriptRoot *)0x0) {
+    DAT_00905134 = (DMScriptRoot *)_TObject_Construct(&PTR_LAB_007055c8,1,"DMScript",0);
   }
   return DAT_00905134;
 }
@@ -38,11 +38,11 @@ undefined * GetDMScriptRoot(void)
    root.subAt0x4c); if (sub_mgr) return sub_mgr[0x60]; else return 0). Body size 14 bytes. Used in
    100+ Get*Player* DWS callbacks. */
 
-undefined * GetPlayersCollection(undefined *submanager)
+undefined * GetPlayersCollection(TGameSubManager *submanager)
 
 {
-  if (*(int *)(submanager + 0x4c) != 0) {
-    return *(undefined **)(*(int *)(submanager + 0x4c) + 0x60);
+  if (*(int *)&submanager->field_0x4c != 0) {
+    return *(undefined **)(*(int *)&submanager->field_0x4c + 0x60);
   }
   return (undefined *)0x0;
 }

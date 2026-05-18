@@ -429,7 +429,7 @@ int __stdcall SteamwrapGetAppInstallDir(int appid,char **folder,int folderpbuffe
 
 
 // --- SteamwrapGetAppOwner  @006face0  body=71  c=0/1 ---
-//   callees: FUN_00402e7c
+//   callees: _System_AllocMem
 
 
 /* DWS-native: procedure SteamwrapGetAppOwner(var steamid: pointer) */
@@ -444,7 +444,7 @@ void __stdcall SteamwrapGetAppOwner(undefined **steamid)
   
   if (*(int *)PTR_DAT_008fbaa8 != 0) {
     if (*steamid == (undefined *)0x0) {
-      puVar2 = (undefined *)FUN_00402e7c(8);
+      puVar2 = (undefined *)_System_AllocMem(8);
       *steamid = puVar2;
     }
     (**(code **)PTR_DAT_008fbaa8)();
@@ -704,7 +704,7 @@ SteamwrapGetDLCDataByIndex(int idlc,int *appid,bool *isavailable,char **name,int
 
 
 // --- SteamwrapGetDownloadedLeaderboardEntry  @006fa2b8  body=88  c=0/1 ---
-//   callees: FUN_00402e7c
+//   callees: _System_AllocMem
 
 
 /* DWS-native: function SteamwrapGetDownloadedLeaderboardEntry(const steamleaderboardentries:
@@ -728,7 +728,7 @@ SteamwrapGetDownloadedLeaderboardEntry
   }
   else {
     if (*leaderboardentry == (undefined *)0x0) {
-      puVar2 = (undefined *)FUN_00402e7c(0x20);
+      puVar2 = (undefined *)_System_AllocMem(0x20);
       *leaderboardentry = puVar2;
     }
     uVar1 = (**(code **)PTR_DAT_008fc6e8)();
@@ -851,7 +851,7 @@ int __stdcall SteamwrapGetGameBadgeLevel(int series,bool foil)
 
 
 // --- SteamwrapGetGlobalStatDouble  @006fa598  body=108  c=0/4 ---
-//   callees: FUN_00402e7c, _System_LStrAddRef, _System_LStrClr, thunk_FUN_004058cc
+//   callees: _System_AllocMem, _System_LStrAddRef, _System_LStrClr, thunk_FUN_004058cc
 
 
 /* DWS-native: function SteamwrapGetGlobalStatDouble(statname: string; var data: pointer): boolean
@@ -878,7 +878,7 @@ bool __stdcall SteamwrapGetGlobalStatDouble(char *statname,undefined **data)
     puStack_c = &stack0xfffffffc;
     if (*ppuVar1 == (undefined *)0x0) {
       puStack_c = &stack0xfffffffc;
-      puVar2 = (undefined *)FUN_00402e7c(8);
+      puVar2 = (undefined *)_System_AllocMem(8);
       *ppuVar1 = puVar2;
     }
     thunk_FUN_004058cc(&statname);
@@ -893,7 +893,7 @@ bool __stdcall SteamwrapGetGlobalStatDouble(char *statname,undefined **data)
 
 
 // --- SteamwrapGetGlobalStatHistoryDouble  @006fa694  body=112  c=0/4 ---
-//   callees: FUN_00402e7c, _System_LStrAddRef, _System_LStrClr, thunk_FUN_004058cc
+//   callees: _System_AllocMem, _System_LStrAddRef, _System_LStrClr, thunk_FUN_004058cc
 
 
 /* DWS-native: function SteamwrapGetGlobalStatHistoryDouble(statname: string; var data: pointer;
@@ -920,7 +920,7 @@ int __stdcall SteamwrapGetGlobalStatHistoryDouble(char *statname,undefined **dat
     puStack_c = &stack0xfffffffc;
     if (*ppuVar1 == (undefined *)0x0) {
       puStack_c = &stack0xfffffffc;
-      puVar2 = (undefined *)FUN_00402e7c(8);
+      puVar2 = (undefined *)_System_AllocMem(8);
       *ppuVar1 = puVar2;
     }
     thunk_FUN_004058cc(&statname);
@@ -935,7 +935,7 @@ int __stdcall SteamwrapGetGlobalStatHistoryDouble(char *statname,undefined **dat
 
 
 // --- SteamwrapGetGlobalStatHistoryInt64  @006fa614  body=112  c=0/4 ---
-//   callees: FUN_00402e7c, _System_LStrAddRef, _System_LStrClr, thunk_FUN_004058cc
+//   callees: _System_AllocMem, _System_LStrAddRef, _System_LStrClr, thunk_FUN_004058cc
 
 
 /* DWS-native: function SteamwrapGetGlobalStatHistoryInt64(statname: string; var data: pointer;
@@ -962,7 +962,7 @@ int __stdcall SteamwrapGetGlobalStatHistoryInt64(char *statname,undefined **data
     puStack_c = &stack0xfffffffc;
     if (*ppuVar1 == (undefined *)0x0) {
       puStack_c = &stack0xfffffffc;
-      puVar2 = (undefined *)FUN_00402e7c(8);
+      puVar2 = (undefined *)_System_AllocMem(8);
       *ppuVar1 = puVar2;
     }
     thunk_FUN_004058cc(&statname);
@@ -977,7 +977,7 @@ int __stdcall SteamwrapGetGlobalStatHistoryInt64(char *statname,undefined **data
 
 
 // --- SteamwrapGetGlobalStatInt64  @006fa51c  body=108  c=0/4 ---
-//   callees: FUN_00402e7c, _System_LStrAddRef, _System_LStrClr, thunk_FUN_004058cc
+//   callees: _System_AllocMem, _System_LStrAddRef, _System_LStrClr, thunk_FUN_004058cc
 
 
 /* DWS-native: function SteamwrapGetGlobalStatInt64(statname: string; var data: pointer): boolean */
@@ -1003,7 +1003,7 @@ bool __stdcall SteamwrapGetGlobalStatInt64(char *statname,undefined **data)
     puStack_c = &stack0xfffffffc;
     if (*ppuVar1 == (undefined *)0x0) {
       puStack_c = &stack0xfffffffc;
-      puVar2 = (undefined *)FUN_00402e7c(8);
+      puVar2 = (undefined *)_System_AllocMem(8);
       *ppuVar1 = puVar2;
     }
     thunk_FUN_004058cc(&statname);
@@ -1293,7 +1293,7 @@ int __stdcall SteamwrapGetNumAchievements(void)
 
 
 // --- SteamwrapGetNumberOfCurrentPlayers  @006fa3c0  body=55  c=0/1 ---
-//   callees: FUN_00402e7c
+//   callees: _System_AllocMem
 
 
 /* DWS-native: procedure SteamwrapGetNumberOfCurrentPlayers(var steamapicall: pointer) */
@@ -1308,7 +1308,7 @@ void __stdcall SteamwrapGetNumberOfCurrentPlayers(undefined **steamapicall)
   
   if (*(int *)PTR_DAT_008fc3dc != 0) {
     if (*steamapicall == (undefined *)0x0) {
-      puVar2 = (undefined *)FUN_00402e7c(8);
+      puVar2 = (undefined *)_System_AllocMem(8);
       *steamapicall = puVar2;
     }
     uVar3 = (**(code **)PTR_DAT_008fc3dc)();
@@ -1483,7 +1483,7 @@ bool __stdcall SteamwrapGetStatInt32(char *name,int *data)
 
 
 // --- SteamwrapGetSteamID  @006f93b8  body=71  c=0/1 ---
-//   callees: FUN_00402e7c
+//   callees: _System_AllocMem
 
 
 /* DWS-native: procedure SteamwrapGetSteamID(var steamid: pointer) */
@@ -1498,7 +1498,7 @@ void __stdcall SteamwrapGetSteamID(undefined **steamid)
   
   if (*(int *)PTR_DAT_008fba70 != 0) {
     if (*steamid == (undefined *)0x0) {
-      puVar2 = (undefined *)FUN_00402e7c(8);
+      puVar2 = (undefined *)_System_AllocMem(8);
       *steamid = puVar2;
     }
     (**(code **)PTR_DAT_008fba70)();

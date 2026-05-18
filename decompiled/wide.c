@@ -82,7 +82,7 @@ void __stdcall WideStringAssignString(int argres,char *str)
 
 
 // --- WideStringAssignStringCoded  @0060ef44  body=284  c=0/6 ---
-//   callees: FUN_004056c0, FUN_00405cf8, FUN_00405d84, FUN_004060ec, FUN_004a6e54, FUN_0060ef1c
+//   callees: FUN_00405cf8, FUN_00405d84, FUN_004060ec, FUN_004a6e54, FUN_0060ef1c, _System_LStrLen
 
 
 /* DWS-native: procedure WideStringAssignStringCoded(argres: Integer; const str: String) */
@@ -100,7 +100,7 @@ void __stdcall WideStringAssignStringCoded(int argres,char *str)
   int local_14;
   
   iVar5 = FUN_004a6e54(argres,0,0xff);
-  iVar6 = FUN_004056c0(str);
+  iVar6 = _System_LStrLen(str);
   if (iVar6 < 0) {
     iVar6 = iVar6 + 3;
   }
@@ -173,7 +173,7 @@ void __stdcall WideStringLoadStringLocaleTableItem(int argres,char *skey)
 
 {
   int iVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_18;
   undefined1 *puStack_14;
@@ -186,8 +186,8 @@ void __stdcall WideStringLoadStringLocaleTableItem(int argres,char *skey)
   uStack_18 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_18;
   iVar1 = FUN_004a6e54(argres,0,0xff);
-  puVar2 = GetDMScriptRoot();
-  FUN_005ddbe8(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x138),skey,&local_8);
+  pDVar2 = GetDMScriptRoot();
+  FUN_005ddbe8(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x138),skey,&local_8);
   FUN_00405cf8(&DAT_009044d0 + iVar1 * 4,local_8);
   *in_FS_OFFSET = uStack_18;
   puStack_10 = &LAB_0060ec2f;
@@ -208,7 +208,7 @@ void __stdcall WideStringLoadStringLocaleTableListItemByID(int argres,char *sid,
 
 {
   int iVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int *in_FS_OFFSET;
   char **ppcVar3;
   undefined4 uVar4;
@@ -225,8 +225,8 @@ void __stdcall WideStringLoadStringLocaleTableListItemByID(int argres,char *sid,
   iVar1 = FUN_004a6e54(argres,0,0xff);
   uVar4 = 0;
   ppcVar3 = &local_8;
-  puVar2 = GetDMScriptRoot();
-  FUN_005de22c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x13c),sid,skey,ppcVar3,
+  pDVar2 = GetDMScriptRoot();
+  FUN_005de22c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x13c),sid,skey,ppcVar3,
                uVar4);
   FUN_00405cf8(&DAT_009044d0 + iVar1 * 4,local_8);
   *in_FS_OFFSET = (int)ppcVar3;
@@ -247,7 +247,7 @@ void __stdcall WideStringLoadStringLocaleTableListItemByIndex(int argres,int ind
 
 {
   int iVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int *in_FS_OFFSET;
   char **ppcVar3;
   undefined4 uVar4;
@@ -264,8 +264,8 @@ void __stdcall WideStringLoadStringLocaleTableListItemByIndex(int argres,int ind
   iVar1 = FUN_004a6e54(argres,0,0xff);
   uVar4 = 0;
   ppcVar3 = &local_8;
-  puVar2 = GetDMScriptRoot();
-  FUN_005de18c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x13c),ind,skey,ppcVar3,
+  pDVar2 = GetDMScriptRoot();
+  FUN_005de18c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x13c),ind,skey,ppcVar3,
                uVar4);
   FUN_00405cf8(&DAT_009044d0 + iVar1 * 4,local_8);
   *in_FS_OFFSET = (int)ppcVar3;
@@ -337,7 +337,7 @@ void __stdcall WideStringLoadToStringCoded(char **str,int argres)
 
 
 // --- WideStringLoadWideLocaleTableItem  @0060eb48  body=104  c=0/5 ---
-//   callees: FUN_00405b48, FUN_00405b84, FUN_004a6e54, FUN_005ded98, GetDMScriptRoot
+//   callees: FUN_00405b84, FUN_004a6e54, FUN_005ded98, GetDMScriptRoot, _System_WStrClr
 
 
 /* DWS-native: procedure WideStringLoadWideLocaleTableItem(argres: Integer; const skey: String) */
@@ -347,7 +347,7 @@ void __stdcall WideStringLoadWideLocaleTableItem(int argres,char *skey)
 {
   undefined1 *puVar1;
   int iVar2;
-  undefined *puVar3;
+  DMScriptRoot *pDVar3;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_18;
   undefined1 *puStack_14;
@@ -360,20 +360,20 @@ void __stdcall WideStringLoadWideLocaleTableItem(int argres,char *skey)
   uStack_18 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_18;
   iVar2 = FUN_004a6e54(argres,0,0xff);
-  puVar3 = GetDMScriptRoot();
-  FUN_005ded98(*(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x50) + 0x140),skey,&local_8);
+  pDVar3 = GetDMScriptRoot();
+  FUN_005ded98(*(undefined4 *)(*(int *)&pDVar3->submanager->field_0x50 + 0x140),skey,&local_8);
   FUN_00405b84(&DAT_009044d0 + iVar2 * 4,local_8);
   puVar1 = puStack_10;
   *in_FS_OFFSET = uStack_18;
   puStack_10 = &LAB_0060ebb7;
   puStack_14 = (undefined1 *)0x60ebaf;
-  FUN_00405b48(&local_8,uStack_18,puVar1);
+  _System_WStrClr(&local_8,uStack_18,puVar1);
   return;
 }
 
 
 // --- WideStringLoadWideLocaleTableListItemByID  @0060ed30  body=108  c=0/5 ---
-//   callees: FUN_00405b48, FUN_00405b84, FUN_004a6e54, FUN_005df00c, GetDMScriptRoot
+//   callees: FUN_00405b84, FUN_004a6e54, FUN_005df00c, GetDMScriptRoot, _System_WStrClr
 
 
 /* DWS-native: procedure WideStringLoadWideLocaleTableListItemByID(argres: Integer; const sid, skey:
@@ -384,7 +384,7 @@ void __stdcall WideStringLoadWideLocaleTableListItemByID(int argres,char *sid,ch
 {
   undefined1 *puVar1;
   int iVar2;
-  undefined *puVar3;
+  DMScriptRoot *pDVar3;
   undefined4 *in_FS_OFFSET;
   undefined4 *puVar4;
   undefined4 uStack_18;
@@ -399,20 +399,20 @@ void __stdcall WideStringLoadWideLocaleTableListItemByID(int argres,char *sid,ch
   *in_FS_OFFSET = &uStack_18;
   iVar2 = FUN_004a6e54(argres,0,0xff);
   puVar4 = &local_8;
-  puVar3 = GetDMScriptRoot();
-  FUN_005df00c(*(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x50) + 0x144),sid,skey,puVar4);
+  pDVar3 = GetDMScriptRoot();
+  FUN_005df00c(*(undefined4 *)(*(int *)&pDVar3->submanager->field_0x50 + 0x144),sid,skey,puVar4);
   FUN_00405b84(&DAT_009044d0 + iVar2 * 4,local_8);
   puVar1 = puStack_10;
   *in_FS_OFFSET = uStack_18;
   puStack_10 = &LAB_0060eda3;
   puStack_14 = (undefined1 *)0x60ed9b;
-  FUN_00405b48(&local_8,uStack_18,puVar1);
+  _System_WStrClr(&local_8,uStack_18,puVar1);
   return;
 }
 
 
 // --- WideStringLoadWideLocaleTableListItemByIndex  @0060ec38  body=108  c=0/5 ---
-//   callees: FUN_00405b48, FUN_00405b84, FUN_004a6e54, FUN_005defc0, GetDMScriptRoot
+//   callees: FUN_00405b84, FUN_004a6e54, FUN_005defc0, GetDMScriptRoot, _System_WStrClr
 
 
 /* DWS-native: procedure WideStringLoadWideLocaleTableListItemByIndex(argres, ind: Integer; const
@@ -423,7 +423,7 @@ void __stdcall WideStringLoadWideLocaleTableListItemByIndex(int argres,int ind,c
 {
   undefined1 *puVar1;
   int iVar2;
-  undefined *puVar3;
+  DMScriptRoot *pDVar3;
   undefined4 *in_FS_OFFSET;
   undefined4 *puVar4;
   undefined4 uStack_18;
@@ -438,20 +438,20 @@ void __stdcall WideStringLoadWideLocaleTableListItemByIndex(int argres,int ind,c
   *in_FS_OFFSET = &uStack_18;
   iVar2 = FUN_004a6e54(argres,0,0xff);
   puVar4 = &local_8;
-  puVar3 = GetDMScriptRoot();
-  FUN_005defc0(*(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x50) + 0x144),ind,skey,puVar4);
+  pDVar3 = GetDMScriptRoot();
+  FUN_005defc0(*(undefined4 *)(*(int *)&pDVar3->submanager->field_0x50 + 0x144),ind,skey,puVar4);
   FUN_00405b84(&DAT_009044d0 + iVar2 * 4,local_8);
   puVar1 = puStack_10;
   *in_FS_OFFSET = uStack_18;
   puStack_10 = &LAB_0060ecab;
   puStack_14 = (undefined1 *)0x60eca3;
-  FUN_00405b48(&local_8,uStack_18,puVar1);
+  _System_WStrClr(&local_8,uStack_18,puVar1);
   return;
 }
 
 
 // --- WideStringReplace  @0060f134  body=175  c=0/4 ---
-//   callees: FUN_00405b48, FUN_00405b84, FUN_004a6e54, FUN_0053e138
+//   callees: FUN_00405b84, FUN_004a6e54, FUN_0053e138, _System_WStrClr
 
 
 /* DWS-native: procedure WideStringReplace(argres: Integer; argsource: Integer; argwhat: Integer;
@@ -487,7 +487,7 @@ void __stdcall WideStringReplace(int argres,int argsource,int argwhat,int argwit
                ,*(undefined4 *)(&DAT_009044d0 + iVar4 * 4),puVar6,0);
   FUN_00405b84(&DAT_009044d0 + iVar1 * 4,local_8);
   *in_FS_OFFSET = (int)puVar6;
-  FUN_00405b48(&local_8,puVar6,uVar5,&LAB_0060f1ea);
+  _System_WStrClr(&local_8,puVar6,uVar5,&LAB_0060f1ea);
   return;
 }
 

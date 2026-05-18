@@ -44,10 +44,10 @@
 void __stdcall DecalManagerClear(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_00710220(*(undefined4 *)(puVar1 + 0x4c));
+  pDVar1 = GetDMScriptRoot();
+  FUN_00710220(pDVar1->submanager);
   FUN_0080c5c4();
   return;
 }
@@ -62,11 +62,11 @@ void __stdcall DecalManagerClear(void)
 int __stdcall DecalManagerGetDecalCount(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_00710220(*(undefined4 *)(puVar1 + 0x4c));
+  pDVar1 = GetDMScriptRoot();
+  FUN_00710220(pDVar1->submanager);
   iVar2 = FUN_0080ca14();
   return iVar2;
 }
@@ -81,12 +81,12 @@ int __stdcall DecalManagerGetDecalCount(void)
 int __stdcall DecalManagerGetDecalHandleByIndex(int decindex)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   undefined4 uVar2;
   int iVar3;
   
-  puVar1 = GetDMScriptRoot();
-  uVar2 = FUN_00710220(*(undefined4 *)(puVar1 + 0x4c));
+  pDVar1 = GetDMScriptRoot();
+  uVar2 = FUN_00710220(pDVar1->submanager);
   iVar3 = FUN_0080c858(uVar2,decindex);
   return iVar3;
 }
@@ -101,7 +101,7 @@ int __stdcall DecalManagerGetDecalHandleByIndex(int decindex)
 int __stdcall DecalManagerGetDecalHandleByName(char *decname)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   undefined4 uVar2;
   char *pcVar3;
   undefined4 *in_FS_OFFSET;
@@ -115,8 +115,8 @@ int __stdcall DecalManagerGetDecalHandleByName(char *decname)
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
   puStack_c = &stack0xfffffffc;
-  puVar1 = GetDMScriptRoot();
-  uVar2 = FUN_00710220(*(undefined4 *)(puVar1 + 0x4c));
+  pDVar1 = GetDMScriptRoot();
+  uVar2 = FUN_00710220(pDVar1->submanager);
   FUN_0080c874(uVar2,decname);
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006b45aa;
@@ -135,7 +135,7 @@ int __stdcall DecalManagerGetDecalHandleByName(char *decname)
 int __stdcall DecalManagerGetDecalHandleByNameExt(char *decname,char *libmatname)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   undefined4 uVar2;
   char **array_ptr;
   undefined4 *in_FS_OFFSET;
@@ -151,8 +151,8 @@ int __stdcall DecalManagerGetDecalHandleByNameExt(char *decname,char *libmatname
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
   puStack_c = &stack0xfffffffc;
-  puVar1 = GetDMScriptRoot();
-  uVar2 = FUN_00710220(*(undefined4 *)(puVar1 + 0x4c));
+  pDVar1 = GetDMScriptRoot();
+  uVar2 = FUN_00710220(pDVar1->submanager);
   FUN_0080c904(uVar2,decname,libmatname);
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006b4612;
@@ -172,18 +172,18 @@ int __stdcall DecalManagerGetDecalHandleByNameExt(char *decname,char *libmatname
 int __stdcall DecalManagerGetDecalIndexByHandle(int dechnd)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   undefined4 uVar3;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706364(puVar1,dechnd);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706364(pDVar1,dechnd);
   if (iVar2 == 0) {
     iVar2 = -1;
   }
   else {
-    puVar1 = GetDMScriptRoot();
-    uVar3 = FUN_00710220(*(undefined4 *)(puVar1 + 0x4c));
+    pDVar1 = GetDMScriptRoot();
+    uVar3 = FUN_00710220(pDVar1->submanager);
     iVar2 = FUN_0080c9cc(uVar3,iVar2);
   }
   return iVar2;
@@ -199,11 +199,11 @@ int __stdcall DecalManagerGetDecalIndexByHandle(int dechnd)
 float __stdcall DecalManagerGetDecalMaxDist(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   float fVar2;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_00710220(*(undefined4 *)(puVar1 + 0x4c));
+  pDVar1 = GetDMScriptRoot();
+  FUN_00710220(pDVar1->submanager);
   fVar2 = (float)FUN_0080c370();
   return fVar2;
 }
@@ -218,12 +218,12 @@ float __stdcall DecalManagerGetDecalMaxDist(void)
 void __stdcall DecalManagerSetDecalMaxDist(float maxdist)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   undefined4 extraout_ECX;
   undefined4 extraout_EDX;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_00710220(*(undefined4 *)(puVar1 + 0x4c),extraout_EDX,extraout_ECX,maxdist);
+  pDVar1 = GetDMScriptRoot();
+  FUN_00710220(pDVar1->submanager,extraout_EDX,extraout_ECX,maxdist);
   FUN_0080c3fc();
   return;
 }
@@ -242,18 +242,19 @@ DecalSetManagerBuildConnections
           int randkey)
 
 {
-  int iVar1;
+  GlobalMapGenState *pGVar1;
   undefined4 uVar2;
-  undefined *puVar3;
+  DMScriptRoot *pDVar3;
   undefined4 uVar4;
+  undefined *puVar5;
   undefined4 *in_FS_OFFSET;
   undefined4 in_stack_ffffffe0;
-  undefined4 uVar6;
   undefined4 uVar7;
+  undefined4 uVar8;
   undefined4 uStack_10;
   undefined1 *puStack_c;
   undefined1 *puStack_8;
-  undefined3 uVar5;
+  undefined3 uVar6;
   
   puStack_8 = (undefined1 *)0x6b3e53;
   _System_LStrAddRef(decalsetname);
@@ -261,29 +262,29 @@ DecalSetManagerBuildConnections
   uStack_10 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_10;
   puStack_8 = &stack0xfffffffc;
-  puVar3 = GetDMScriptRoot();
-  if (*(int *)(puVar3 + 0x4c) != 0) {
+  pDVar3 = GetDMScriptRoot();
+  if (pDVar3->submanager != (TGameSubManager *)0x0) {
     if (randkey != 0) {
-      puVar3 = GetDMScriptRoot();
-      iVar1 = *(int *)(*(int *)(puVar3 + 0x4c) + 0x1b0);
-      *(int *)(iVar1 + 0x108) = randkey;
-      *(int *)(iVar1 + 0x10c) = randkey >> 0x1f;
-      puVar3 = (undefined *)randkey;
+      pDVar3 = GetDMScriptRoot();
+      pGVar1 = pDVar3->submanager->global_mapgen_state;
+      pGVar1->seed_lo = randkey;
+      pGVar1->seed_hi = randkey >> 0x1f;
+      pDVar3 = (DMScriptRoot *)randkey;
     }
+    uVar8 = 0;
     uVar7 = 0;
-    uVar6 = 0;
-    uVar5 = (undefined3)((uint)puVar3 >> 8);
-    uVar4 = CONCAT31(uVar5,switched);
-    in_stack_ffffffe0 = CONCAT31(uVar5,modifypatternmap);
-    puVar3 = GetDMScriptRoot();
-    uVar2 = *(undefined4 *)(puVar3 + 0x58);
-    puVar3 = GetDMScriptRoot();
-    FUN_00808580(*(undefined4 *)(*(int *)(puVar3 + 0x4c) + 0x1ac),decalsetname,uVar2,
-                 in_stack_ffffffe0,uVar4,uVar6,uVar7);
+    uVar6 = (undefined3)((uint)pDVar3 >> 8);
+    uVar4 = CONCAT31(uVar6,switched);
+    in_stack_ffffffe0 = CONCAT31(uVar6,modifypatternmap);
+    pDVar3 = GetDMScriptRoot();
+    uVar2 = *(undefined4 *)&pDVar3->field_0x58;
+    pDVar3 = GetDMScriptRoot();
+    FUN_00808580(*(undefined4 *)&pDVar3->submanager->field_0x1ac,decalsetname,uVar2,
+                 in_stack_ffffffe0,uVar4,uVar7,uVar8);
     if (updatehorizontexture != false) {
-      puVar3 = GetDMScriptRoot();
-      puVar3 = GetUIRootManager(*(undefined **)(puVar3 + 0x4c));
-      FUN_00778268(*(undefined4 *)(puVar3 + 0x144));
+      pDVar3 = GetDMScriptRoot();
+      puVar5 = GetUIRootManager((undefined *)pDVar3->submanager);
+      FUN_00778268(*(undefined4 *)(puVar5 + 0x144));
     }
   }
   *in_FS_OFFSET = in_stack_ffffffe0;
@@ -305,15 +306,16 @@ DecalSetManagerBuildConnections64
           int randkey0,int randkey1)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   undefined4 uVar2;
-  undefined3 uVar3;
+  undefined3 uVar4;
+  undefined *puVar3;
   undefined4 extraout_EDX;
   undefined4 *in_FS_OFFSET;
   undefined4 in_stack_ffffffe0;
-  undefined4 uVar4;
   undefined4 uVar5;
   undefined4 uVar6;
+  undefined4 uVar7;
   undefined4 uStack_10;
   undefined1 *puStack_c;
   undefined1 *puStack_8;
@@ -324,30 +326,30 @@ DecalSetManagerBuildConnections64
   uStack_10 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_10;
   puStack_8 = &stack0xfffffffc;
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(puVar1 + 0x4c) != 0) {
+  pDVar1 = GetDMScriptRoot();
+  if (pDVar1->submanager != (TGameSubManager *)0x0) {
     if ((randkey0 != 0) && (randkey1 != 0)) {
       uVar2 = _System_PackInt64(randkey0,randkey1);
-      uVar5 = extraout_EDX;
-      puVar1 = GetDMScriptRoot();
-      puVar1 = *(undefined **)(*(int *)(puVar1 + 0x4c) + 0x1b0);
-      *(undefined4 *)(puVar1 + 0x108) = uVar2;
-      *(undefined4 *)(puVar1 + 0x10c) = uVar5;
+      uVar6 = extraout_EDX;
+      pDVar1 = GetDMScriptRoot();
+      pDVar1 = (DMScriptRoot *)pDVar1->submanager->global_mapgen_state;
+      *(undefined4 *)&pDVar1->field_0x108 = uVar2;
+      *(undefined4 *)&pDVar1->field_0x10c = uVar6;
     }
-    uVar6 = 0;
-    uVar4 = 0;
-    uVar3 = (undefined3)((uint)puVar1 >> 8);
-    uVar2 = CONCAT31(uVar3,switched);
-    in_stack_ffffffe0 = CONCAT31(uVar3,modifypatternmap);
-    puVar1 = GetDMScriptRoot();
-    uVar5 = *(undefined4 *)(puVar1 + 0x58);
-    puVar1 = GetDMScriptRoot();
-    FUN_00808580(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x1ac),decalsetname,uVar5,
-                 in_stack_ffffffe0,uVar2,uVar4,uVar6);
+    uVar7 = 0;
+    uVar5 = 0;
+    uVar4 = (undefined3)((uint)pDVar1 >> 8);
+    uVar2 = CONCAT31(uVar4,switched);
+    in_stack_ffffffe0 = CONCAT31(uVar4,modifypatternmap);
+    pDVar1 = GetDMScriptRoot();
+    uVar6 = *(undefined4 *)&pDVar1->field_0x58;
+    pDVar1 = GetDMScriptRoot();
+    FUN_00808580(*(undefined4 *)&pDVar1->submanager->field_0x1ac,decalsetname,uVar6,
+                 in_stack_ffffffe0,uVar2,uVar5,uVar7);
     if (updatehorizontexture != false) {
-      puVar1 = GetDMScriptRoot();
-      puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-      FUN_00778268(*(undefined4 *)(puVar1 + 0x144));
+      pDVar1 = GetDMScriptRoot();
+      puVar3 = GetUIRootManager((undefined *)pDVar1->submanager);
+      FUN_00778268(*(undefined4 *)(puVar3 + 0x144));
     }
   }
   *in_FS_OFFSET = in_stack_ffffffe0;
@@ -365,11 +367,11 @@ DecalSetManagerBuildConnections64
 void __stdcall DoDecalPositionChangedByHandle(int dechnd)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int *piVar2;
   
-  puVar1 = GetDMScriptRoot();
-  piVar2 = (int *)FUN_00706364(puVar1,dechnd);
+  pDVar1 = GetDMScriptRoot();
+  piVar2 = (int *)FUN_00706364(pDVar1,dechnd);
   if (piVar2 != (int *)0x0) {
     (**(code **)(*piVar2 + 0xa4))(piVar2,piVar2[0x11]);
   }
@@ -386,11 +388,11 @@ void __stdcall DoDecalPositionChangedByHandle(int dechnd)
 void __stdcall DoDecalSeasonChangedByHandle(int dechnd)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706364(puVar1,dechnd);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706364(pDVar1,dechnd);
   if (iVar2 != 0) {
     FUN_0080b0cc();
   }
@@ -414,15 +416,15 @@ GetDecalDataByHandle
 
 {
   int iVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   float10 in_ST0;
   undefined3 in_stack_0000003d;
   undefined3 in_stack_00000041;
   undefined3 in_stack_00000045;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706364(puVar2,dechnd);
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_00706364(pDVar2,dechnd);
   if (iVar3 != 0) {
     *w = *(float *)(iVar3 + 0xb0);
     *(undefined4 *)h = *(undefined4 *)(iVar3 + 0xb4);
@@ -458,12 +460,12 @@ GetDecalDataByHandle
 char * __stdcall GetDecalMaterialNameByHandle(int handle)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   undefined4 in_stack_00000008;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706364(puVar1,in_stack_00000008);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706364(pDVar1,in_stack_00000008);
   if (iVar2 == 0) {
     handle = (int)_System_LStrClr((char **)handle);
   }
@@ -483,12 +485,12 @@ char * __stdcall GetDecalMaterialNameByHandle(int handle)
 char * __stdcall GetDecalNameByHandle(int dechnd)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   undefined4 in_stack_00000008;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706364(puVar1,in_stack_00000008);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706364(pDVar1,in_stack_00000008);
   if (iVar2 == 0) {
     dechnd = (int)_System_LStrClr((char **)dechnd);
   }
@@ -508,11 +510,11 @@ char * __stdcall GetDecalNameByHandle(int dechnd)
 int __stdcall GetDecalParentHndByHandle(int dechnd)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706364(puVar1,dechnd);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706364(pDVar1,dechnd);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -532,11 +534,11 @@ int __stdcall GetDecalParentHndByHandle(int dechnd)
 void __stdcall GetDecalPositionByHandle(int dechnd,float *x,float z)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706364(puVar1,dechnd);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706364(pDVar1,dechnd);
   if (iVar2 != 0) {
     iVar2 = *(int *)(iVar2 + 0x44);
     *x = *(float *)(iVar2 + 0x1c);
@@ -556,11 +558,11 @@ bool __stdcall GetDecalTexFlipVerticalByHandle(int dechnd)
 
 {
   undefined1 uVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706364(puVar2,dechnd);
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_00706364(pDVar2,dechnd);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
@@ -580,12 +582,12 @@ bool __stdcall GetDecalTexFlipVerticalByHandle(int dechnd)
 float __stdcall GetDecalTexRollAngleByHandle(int dechnd)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   float fVar3;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706364(puVar1,dechnd);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706364(pDVar1,dechnd);
   if (iVar2 == 0) {
     fVar3 = 0.0;
   }
@@ -606,11 +608,11 @@ bool __stdcall GetDecalVisibleByHandle(int dechnd)
 
 {
   undefined1 uVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706364(puVar2,dechnd);
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_00706364(pDVar2,dechnd);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
@@ -632,22 +634,23 @@ bool __stdcall IsDecalInCircle(float centerx,float centery,float radius,char *ma
 
 {
   undefined1 uVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
+  undefined *puVar3;
   undefined4 extraout_ECX;
-  float fVar3;
   float fVar4;
+  float fVar5;
   
-  fVar4 = centerx + 0.5;
-  fVar3 = centery + 0.5;
-  puVar2 = GetDMScriptRoot();
-  puVar2 = GetSoundManager(*(undefined **)(puVar2 + 0x4c));
-  uVar1 = FUN_00824ff0(puVar2,materialname,extraout_ECX,radius,fVar3,fVar4);
+  fVar5 = centerx + 0.5;
+  fVar4 = centery + 0.5;
+  pDVar2 = GetDMScriptRoot();
+  puVar3 = GetSoundManager((undefined *)pDVar2->submanager);
+  uVar1 = FUN_00824ff0(puVar3,materialname,extraout_ECX,radius,fVar4,fVar5);
   return (bool)uVar1;
 }
 
 
 // --- SetDecalDataByHandle  @006b415c  body=344  c=0/13 ---
-//   callees: FUN_004a2144, FUN_004ef2c0, FUN_00706364, FUN_0080a294, FUN_0080b208, FUN_0080b234, FUN_0080b24c, FUN_0080b264, ... +5 more
+//   callees: FUN_004ef2c0, FUN_00706364, FUN_0080a294, FUN_0080b208, FUN_0080b234, FUN_0080b24c, FUN_0080b264, FUN_00890d34, ... +5 more
 
 
 /* DWS-native: procedure SetDecalDataByHandle(dechnd: Integer; w, h, x, z, texoff0, texoff1, scale0,
@@ -661,7 +664,7 @@ SetDecalDataByHandle
           bool texscale,bool texoff,bool texoffrot,char *libmat,char *decname)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_20;
@@ -679,20 +682,20 @@ SetDecalDataByHandle
   uStack_20 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_20;
   puStack_18 = &stack0xfffffffc;
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706364(puVar1,dechnd);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706364(pDVar1,dechnd);
   if (iVar2 != 0) {
     FUN_0080b234(iVar2);
     FUN_0080b24c(iVar2);
     FUN_00890d34(*(undefined4 *)(iVar2 + 0x44),0);
     FUN_00890d34(*(undefined4 *)(iVar2 + 0x44),2);
-    FUN_004a2144(&local_10);
+    _Vector_Init3Reversed(&local_10);
     *(undefined4 *)(iVar2 + 0xb8) = local_10;
     *(undefined4 *)(iVar2 + 0xbc) = local_c;
     *(undefined4 *)(iVar2 + 0xc0) = local_8;
-    FUN_004a2144(&local_10);
+    _Vector_Init3Reversed(&local_10);
     FUN_0080b208(iVar2,&local_10);
-    FUN_004a2144(&local_10);
+    _Vector_Init3Reversed(&local_10);
     *(undefined4 *)(iVar2 + 0xd0) = local_10;
     *(undefined4 *)(iVar2 + 0xd4) = local_c;
     *(undefined4 *)(iVar2 + 0xd8) = local_8;
@@ -722,7 +725,7 @@ SetDecalDataByHandle
 void __stdcall SetDecalNameByHandle(int dechnd,char *decname)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_14;
@@ -735,8 +738,8 @@ void __stdcall SetDecalNameByHandle(int dechnd,char *decname)
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
   puStack_c = &stack0xfffffffc;
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706364(puVar1,dechnd);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706364(pDVar1,dechnd);
   if (iVar2 != 0) {
     _System_LStrAsg((char **)(iVar2 + 0xa8),decname);
   }
@@ -757,18 +760,18 @@ void __stdcall SetDecalNameByHandle(int dechnd,char *decname)
 void __stdcall SetDecalParentHndByHandle(int dechnd,int parenthnd)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   TGameObject *pTVar3;
   TGameObject *pTVar4;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706364(puVar1,dechnd);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706364(pDVar1,dechnd);
   if (iVar2 != 0) {
-    puVar1 = GetDMScriptRoot();
-    pTVar3 = ValidateGameObjectHandle(puVar1,*(int *)(iVar2 + 0xc));
-    puVar1 = GetDMScriptRoot();
-    pTVar4 = ValidateGameObjectHandle(puVar1,parenthnd);
+    pDVar1 = GetDMScriptRoot();
+    pTVar3 = ValidateGameObjectHandle((undefined *)pDVar1,*(int *)(iVar2 + 0xc));
+    pDVar1 = GetDMScriptRoot();
+    pTVar4 = ValidateGameObjectHandle((undefined *)pDVar1,parenthnd);
     if (pTVar3 != (TGameObject *)0x0) {
       *(undefined4 *)&pTVar3->field_0xd8 = 0;
       *(undefined4 *)(iVar2 + 0xc) = 0;
@@ -783,7 +786,7 @@ void __stdcall SetDecalParentHndByHandle(int dechnd,int parenthnd)
 
 
 // --- SetDecalPositionByHandle  @006b438c  body=65  c=0/4 ---
-//   callees: FUN_004a2144, FUN_00706364, FUN_00890d00, GetDMScriptRoot
+//   callees: FUN_00706364, FUN_00890d00, GetDMScriptRoot, _Vector_Init3Reversed
 
 
 /* DWS-native: procedure SetDecalPositionByHandle(dechnd: Integer; x, z: Float) */
@@ -792,15 +795,15 @@ void __stdcall SetDecalPositionByHandle(int dechnd,float x,float z)
 
 {
   undefined4 uVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   undefined1 local_10 [12];
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706364(puVar2,dechnd);
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_00706364(pDVar2,dechnd);
   if (iVar3 != 0) {
     uVar1 = *(undefined4 *)(iVar3 + 0x44);
-    FUN_004a2144(local_10);
+    _Vector_Init3Reversed(local_10);
     FUN_00890d00(uVar1,local_10);
   }
   return;
@@ -817,11 +820,11 @@ void __stdcall SetDecalPositionByHandle(int dechnd,float x,float z)
 void __stdcall SetDecalTexFlipVerticalByHandle(int dechnd,bool texflipvertical)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706364(puVar1,dechnd);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706364(pDVar1,dechnd);
   if (iVar2 != 0) {
     *(bool *)(iVar2 + 0x114) = texflipvertical;
   }
@@ -838,11 +841,11 @@ void __stdcall SetDecalTexFlipVerticalByHandle(int dechnd,bool texflipvertical)
 void __stdcall SetDecalTexRollAngleByHandle(int dechnd,float texrollangle)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706364(puVar1,dechnd);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706364(pDVar1,dechnd);
   if (iVar2 != 0) {
     FUN_0080a294();
   }
@@ -859,11 +862,11 @@ void __stdcall SetDecalTexRollAngleByHandle(int dechnd,float texrollangle)
 void __stdcall SetDecalVisibleByHandle(int dechnd,bool visible)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int *piVar2;
   
-  puVar1 = GetDMScriptRoot();
-  piVar2 = (int *)FUN_00706364(puVar1,dechnd);
+  pDVar1 = GetDMScriptRoot();
+  piVar2 = (int *)FUN_00706364(pDVar1,dechnd);
   if (piVar2 != (int *)0x0) {
     (**(code **)(*piVar2 + 0x38))(piVar2,visible);
   }

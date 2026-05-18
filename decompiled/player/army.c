@@ -72,14 +72,14 @@ GetPlayerArmyDirectPathToArmy(int plhandle,int armyindex,int toplhandle,int toar
 
 {
   undefined1 uVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   TPlayer *pTVar3;
   TPlayer *pTVar4;
   
-  puVar2 = GetDMScriptRoot();
-  pTVar3 = ValidatePlayerHandle(puVar2,plhandle);
-  puVar2 = GetDMScriptRoot();
-  pTVar4 = ValidatePlayerHandle(puVar2,toplhandle);
+  pDVar2 = GetDMScriptRoot();
+  pTVar3 = ValidatePlayerHandle((undefined *)pDVar2,plhandle);
+  pDVar2 = GetDMScriptRoot();
+  pTVar4 = ValidatePlayerHandle((undefined *)pDVar2,toplhandle);
   if ((pTVar3 == (TPlayer *)0x0) || (pTVar4 == (TPlayer *)0x0)) {
     uVar1 = 0;
   }
@@ -101,11 +101,11 @@ bool __stdcall GetPlayerArmyDirectPathToEnemyArmy(int plhandle,int armyindex,int
 
 {
   undefined1 uVar1;
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar2;
   
   root = GetDMScriptRoot();
-  pTVar2 = ValidatePlayerHandle(root,plhandle);
+  pTVar2 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar2 == (TPlayer *)0x0) {
     uVar1 = 0;
   }
@@ -127,12 +127,12 @@ void __stdcall
 GetPlayerArmyDirectionByHandle(int plhandle,int armyindex,bool enemyarmy,float *dirx,float *diry)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int iVar2;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   *dirx = 0.0;
   *diry = 0.0;
   if (pTVar1 != (TPlayer *)0x0) {
@@ -152,7 +152,7 @@ GetPlayerArmyDirectionByHandle(int plhandle,int armyindex,bool enemyarmy,float *
 
 
 // --- GetPlayerArmyDirectionToArmyByHandle  @0069673c  body=286  c=0/9 ---
-//   callees: FUN_004a2504, FUN_004a31fc, FUN_004a328c, FUN_004a6520, FUN_0050dbf0, FUN_00789cdc, FUN_0078a03c, GetDMScriptRoot, ... +1 more
+//   callees: FUN_004a31fc, FUN_004a328c, FUN_004a6520, FUN_0050dbf0, FUN_00789cdc, FUN_0078a03c, GetDMScriptRoot, ValidatePlayerHandle, ... +1 more
 
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -165,7 +165,7 @@ GetPlayerArmyDirectionToArmyByHandle
           float *angle)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   TPlayer *pTVar2;
   TPlayer *pTVar3;
   int iVar4;
@@ -179,11 +179,11 @@ GetPlayerArmyDirectionToArmyByHandle
   float local_c;
   int local_8;
   
-  puVar1 = GetDMScriptRoot();
-  pTVar2 = ValidatePlayerHandle(puVar1,plhandle);
+  pDVar1 = GetDMScriptRoot();
+  pTVar2 = ValidatePlayerHandle((undefined *)pDVar1,plhandle);
   local_8 = armyindex;
-  puVar1 = GetDMScriptRoot();
-  pTVar3 = ValidatePlayerHandle(puVar1,toplhandle);
+  pDVar1 = GetDMScriptRoot();
+  pTVar3 = ValidatePlayerHandle((undefined *)pDVar1,toplhandle);
   *dirx = 0.0;
   *diry = 1.0;
   *angle = 0.0;
@@ -193,7 +193,7 @@ GetPlayerArmyDirectionToArmyByHandle
     if ((iVar4 != 0) && (iVar5 != 0)) {
       FUN_00789cdc(iVar4,local_20);
       FUN_00789cdc(iVar5,local_2c);
-      FUN_004a2504(local_2c,local_20,&local_14);
+      _Vector_Subtract3(local_2c,local_20,&local_14);
       local_10 = 0;
       FUN_004a31fc(&local_14);
       if (in_ST0 <= _DAT_0069685c) {
@@ -218,7 +218,7 @@ GetPlayerArmyDirectionToArmyByHandle
 
 
 // --- GetPlayerArmyDirectionToEnemyArmyByHandle  @00697914  body=242  c=0/9 ---
-//   callees: FUN_004a2504, FUN_004a31fc, FUN_004a328c, FUN_004a6520, FUN_0050dbf0, FUN_00789cdc, FUN_0078a03c, GetDMScriptRoot, ... +1 more
+//   callees: FUN_004a31fc, FUN_004a328c, FUN_004a6520, FUN_0050dbf0, FUN_00789cdc, FUN_0078a03c, GetDMScriptRoot, ValidatePlayerHandle, ... +1 more
 
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -230,7 +230,7 @@ GetPlayerArmyDirectionToEnemyArmyByHandle
           (int plhandle,int armyindex,int enemyarmyindex,float *dirx,float *diry,float *angle)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int iVar2;
   int iVar3;
@@ -243,7 +243,7 @@ GetPlayerArmyDirectionToEnemyArmyByHandle
   float local_8;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   *dirx = 0.0;
   *diry = 1.0;
   *angle = 0.0;
@@ -253,7 +253,7 @@ GetPlayerArmyDirectionToEnemyArmyByHandle
     if ((iVar2 != 0) && (iVar3 != 0)) {
       FUN_00789cdc(iVar2,local_1c);
       FUN_00789cdc(iVar3,local_28);
-      FUN_004a2504(local_28,local_1c,&local_10);
+      _Vector_Subtract3(local_28,local_1c,&local_10);
       local_c = 0;
       FUN_004a31fc(&local_10);
       if (in_ST0 <= _DAT_00697a08) {
@@ -276,7 +276,7 @@ GetPlayerArmyDirectionToEnemyArmyByHandle
 
 
 // --- GetPlayerArmyDirectionToGroupByHandle  @00696868  body=356  c=0/13 ---
-//   callees: FUN_004a23f8, FUN_004a2504, FUN_004a328c, FUN_004a35d4, FUN_004a6520, FUN_0050dbf0, FUN_0078a03c, FUN_007b3c28, ... +5 more
+//   callees: FUN_004a23f8, FUN_004a328c, FUN_004a35d4, FUN_004a6520, FUN_0050dbf0, FUN_0078a03c, FUN_007b3c28, FUN_007b40c4, ... +5 more
 
 
 /* DWS-native: procedure GetPlayerArmyDirectionToGroupByHandle(plhandle: Integer; armyindex:
@@ -289,7 +289,7 @@ GetPlayerArmyDirectionToGroupByHandle
           float *angle)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   TPlayer *pTVar2;
   int iVar3;
   undefined4 uVar4;
@@ -307,10 +307,10 @@ GetPlayerArmyDirectionToGroupByHandle
   undefined *local_c;
   int local_8;
   
-  puVar1 = GetDMScriptRoot();
-  pTVar2 = ValidatePlayerHandle(puVar1,plhandle);
-  puVar1 = GetDMScriptRoot();
-  local_c = ResolveTaggedHandle(puVar1,togrhandle);
+  pDVar1 = GetDMScriptRoot();
+  pTVar2 = ValidatePlayerHandle((undefined *)pDVar1,plhandle);
+  pDVar1 = GetDMScriptRoot();
+  local_c = ResolveTaggedHandle((undefined *)pDVar1,togrhandle);
   *dirx = 0.0;
   *diry = 0.0;
   *angle = 0.0;
@@ -330,7 +330,7 @@ GetPlayerArmyDirectionToGroupByHandle
       if (-1 < iVar5 + -1) {
         local_8 = 0;
         do {
-          uVar4 = FUN_0089df30(*(undefined4 *)(iVar3 + 8),local_8);
+          uVar4 = _Collection_GetItem(*(undefined4 *)(iVar3 + 8),local_8);
           FUN_007b3c28(uVar4);
           FUN_007b40c4(uVar4,local_3c);
           FUN_004a23f8(&local_18,local_3c);
@@ -344,7 +344,7 @@ GetPlayerArmyDirectionToGroupByHandle
       local_24 = *(undefined4 *)(local_c + 0x48);
       local_20 = *(undefined4 *)(local_c + 0x4c);
       local_1c = *(undefined4 *)(local_c + 0x50);
-      FUN_004a2504(&local_24,&local_18,local_30);
+      _Vector_Subtract3(&local_24,&local_18,local_30);
       FUN_004a328c(local_30);
       *dirx = local_30[0];
       *diry = local_28;
@@ -371,16 +371,16 @@ GetPlayerArmyDistAndDirToArmyByHandle
           float *diry)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   TPlayer *pTVar2;
   TPlayer *pTVar3;
   float local_10 [2];
   float local_8;
   
-  puVar1 = GetDMScriptRoot();
-  pTVar2 = ValidatePlayerHandle(puVar1,plhandle);
-  puVar1 = GetDMScriptRoot();
-  pTVar3 = ValidatePlayerHandle(puVar1,toplhandle);
+  pDVar1 = GetDMScriptRoot();
+  pTVar2 = ValidatePlayerHandle((undefined *)pDVar1,plhandle);
+  pDVar1 = GetDMScriptRoot();
+  pTVar3 = ValidatePlayerHandle((undefined *)pDVar1,toplhandle);
   if ((pTVar2 == (TPlayer *)0x0) || (pTVar3 == (TPlayer *)0x0)) {
     *dist = 0.0;
     *dirx = 1.0;
@@ -407,13 +407,13 @@ GetPlayerArmyDistAndDirToEnemyArmyByHandle
           (int plhandle,int armyindex,int enemyarmyindex,float *dist,float *dirx,float *diry)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   float local_10 [2];
   float local_8;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar1 == (TPlayer *)0x0) {
     *dist = 0.0;
     *dirx = 1.0;
@@ -438,14 +438,14 @@ GetPlayerArmyDistAndDirToEnemyArmyByHandle
 float __stdcall GetPlayerArmyDistToEnemyArmyByHandle(int plhandle,int armyindex,int enemyarmyindex)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int iVar2;
   int iVar3;
   float fVar4;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar1 == (TPlayer *)0x0) {
     fVar4 = 0.0;
   }
@@ -474,15 +474,15 @@ float __stdcall
 GetPlayerArmyDistanceByHandle(int plhandle,int armyindex,int toplhandle,int toarmyindex)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   TPlayer *pTVar2;
   TPlayer *pTVar3;
   float fVar4;
   
-  puVar1 = GetDMScriptRoot();
-  pTVar2 = ValidatePlayerHandle(puVar1,plhandle);
-  puVar1 = GetDMScriptRoot();
-  pTVar3 = ValidatePlayerHandle(puVar1,toplhandle);
+  pDVar1 = GetDMScriptRoot();
+  pTVar2 = ValidatePlayerHandle((undefined *)pDVar1,plhandle);
+  pDVar1 = GetDMScriptRoot();
+  pTVar3 = ValidatePlayerHandle((undefined *)pDVar1,toplhandle);
   if ((pTVar2 == (TPlayer *)0x0) || (pTVar3 == (TPlayer *)0x0)) {
     fVar4 = 0.0;
   }
@@ -503,12 +503,12 @@ GetPlayerArmyDistanceByHandle(int plhandle,int armyindex,int toplhandle,int toar
 float __stdcall GetPlayerArmyDistanceToPointByHandle(int plhandle,int armyindex,float px,float pz)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   float fVar2;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar1 == (TPlayer *)0x0) {
     fVar2 = 0.0;
   }
@@ -520,7 +520,7 @@ float __stdcall GetPlayerArmyDistanceToPointByHandle(int plhandle,int armyindex,
 
 
 // --- GetPlayerArmyFloatValueByHandle  @00696e00  body=163  c=0/7 ---
-//   callees: FUN_00405498, FUN_0078a03c, FUN_008653e4, FUN_0089a5d4, GetDMScriptRoot, ValidatePlayerHandle, _System_LStrArrayClr
+//   callees: FUN_0078a03c, FUN_008653e4, FUN_0089a5d4, GetDMScriptRoot, ValidatePlayerHandle, _System_IntfCopy, _System_LStrArrayClr
 
 
 /* DWS-native: function GetPlayerArmyFloatValueByHandle(plhandle: Integer; armyindex: Integer;
@@ -530,7 +530,7 @@ float __stdcall
 GetPlayerArmyFloatValueByHandle(int plhandle,int armyindex,bool enemyarmy,char *name)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int iVar2;
   char **array_ptr;
@@ -551,7 +551,7 @@ GetPlayerArmyFloatValueByHandle(int plhandle,int armyindex,bool enemyarmy,char *
   uStack_24 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_24;
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (enemyarmy) {
     iVar2 = FUN_0078a03c(*(undefined4 *)&pTVar1->field_0x6c,armyindex);
   }
@@ -562,7 +562,7 @@ GetPlayerArmyFloatValueByHandle(int plhandle,int armyindex,bool enemyarmy,char *
     local_8 = 0.0;
   }
   else {
-    FUN_00405498(&local_c,name);
+    _System_IntfCopy(&local_c,name);
     FUN_008653e4(*(undefined4 *)(iVar2 + 0x9c),local_c,&local_10,0,0,0);
     FUN_0089a5d4(local_10);
     local_8 = (float)in_ST0;
@@ -587,7 +587,7 @@ float __stdcall
 GetPlayerArmyFloatValueIndByHandle(int plhandle,int armyindex,bool enemyarmy,int index)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int iVar2;
   char *pcVar3;
@@ -605,7 +605,7 @@ GetPlayerArmyFloatValueIndByHandle(int plhandle,int armyindex,bool enemyarmy,int
   uStack_20 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_20;
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (enemyarmy) {
     iVar2 = FUN_0078a03c(*(undefined4 *)&pTVar1->field_0x6c,armyindex);
   }
@@ -639,14 +639,14 @@ void __stdcall
 GetPlayerArmyFrontCenterByHandle(int plhandle,int armyindex,bool enemyarmy,float *posx,float *posz)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int iVar2;
   
   *posx = 0.0;
   *posz = 0.0;
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar1 != (TPlayer *)0x0) {
     if (enemyarmy) {
       iVar2 = FUN_0078a03c(*(undefined4 *)&pTVar1->field_0x6c,armyindex);
@@ -664,7 +664,7 @@ GetPlayerArmyFrontCenterByHandle(int plhandle,int armyindex,bool enemyarmy,float
 
 
 // --- GetPlayerArmyFrontCenterDirToArmyByHandle  @0069753c  body=277  c=0/9 ---
-//   callees: FUN_004a2504, FUN_004a31fc, FUN_004a328c, FUN_004a6520, FUN_0050dbf0, FUN_00789cdc, FUN_0078a03c, GetDMScriptRoot, ... +1 more
+//   callees: FUN_004a31fc, FUN_004a328c, FUN_004a6520, FUN_0050dbf0, FUN_00789cdc, FUN_0078a03c, GetDMScriptRoot, ValidatePlayerHandle, ... +1 more
 
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -678,7 +678,7 @@ GetPlayerArmyFrontCenterDirToArmyByHandle
           float *angle)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   TPlayer *pTVar2;
   TPlayer *pTVar3;
   int iVar4;
@@ -691,11 +691,11 @@ GetPlayerArmyFrontCenterDirToArmyByHandle
   float local_c;
   int local_8;
   
-  puVar1 = GetDMScriptRoot();
-  pTVar2 = ValidatePlayerHandle(puVar1,plhandle);
+  pDVar1 = GetDMScriptRoot();
+  pTVar2 = ValidatePlayerHandle((undefined *)pDVar1,plhandle);
   local_8 = armyindex;
-  puVar1 = GetDMScriptRoot();
-  pTVar3 = ValidatePlayerHandle(puVar1,toplhandle);
+  pDVar1 = GetDMScriptRoot();
+  pTVar3 = ValidatePlayerHandle((undefined *)pDVar1,toplhandle);
   *dirx = 0.0;
   *diry = 1.0;
   *angle = 0.0;
@@ -704,7 +704,7 @@ GetPlayerArmyFrontCenterDirToArmyByHandle
     iVar5 = FUN_0078a03c(*(undefined4 *)&pTVar3->field_0x68,toarmyindex);
     if ((iVar4 != 0) && (iVar5 != 0)) {
       FUN_00789cdc(iVar5,local_20);
-      FUN_004a2504(iVar4 + 0x84,local_20,&local_14);
+      _Vector_Subtract3(iVar4 + 0x84,local_20,&local_14);
       local_10 = 0;
       FUN_004a31fc(&local_14);
       if (in_ST0 <= _DAT_00697654) {
@@ -729,7 +729,7 @@ GetPlayerArmyFrontCenterDirToArmyByHandle
 
 
 // --- GetPlayerArmyFrontCenterDirToEnemyArmyByHandle  @00697a78  body=229  c=0/9 ---
-//   callees: FUN_004a2504, FUN_004a31fc, FUN_004a328c, FUN_004a6520, FUN_0050dbf0, FUN_00789cdc, FUN_0078a03c, GetDMScriptRoot, ... +1 more
+//   callees: FUN_004a31fc, FUN_004a328c, FUN_004a6520, FUN_0050dbf0, FUN_00789cdc, FUN_0078a03c, GetDMScriptRoot, ValidatePlayerHandle, ... +1 more
 
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -742,7 +742,7 @@ GetPlayerArmyFrontCenterDirToEnemyArmyByHandle
           (int plhandle,int armyindex,int enemyarmyindex,float *dirx,float *diry,float *angle)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int iVar2;
   int iVar3;
@@ -754,7 +754,7 @@ GetPlayerArmyFrontCenterDirToEnemyArmyByHandle
   float local_8;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   *dirx = 0.0;
   *diry = 1.0;
   *angle = 0.0;
@@ -763,7 +763,7 @@ GetPlayerArmyFrontCenterDirToEnemyArmyByHandle
     iVar3 = FUN_0078a03c(*(undefined4 *)&pTVar1->field_0x6c,enemyarmyindex);
     if ((iVar2 != 0) && (iVar3 != 0)) {
       FUN_00789cdc(iVar3,local_1c);
-      FUN_004a2504(iVar2 + 0x84,local_1c,&local_10);
+      _Vector_Subtract3(iVar2 + 0x84,local_1c,&local_10);
       local_c = 0;
       FUN_004a31fc(&local_10);
       if (in_ST0 <= _DAT_00697b60) {
@@ -797,15 +797,15 @@ GetPlayerArmyFrontCenterDistToArmyByHandle
           (int plhandle,int armyindex,int toplhandle,int toarmyindex)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   TPlayer *pTVar2;
   TPlayer *pTVar3;
   float fVar4;
   
-  puVar1 = GetDMScriptRoot();
-  pTVar2 = ValidatePlayerHandle(puVar1,plhandle);
-  puVar1 = GetDMScriptRoot();
-  pTVar3 = ValidatePlayerHandle(puVar1,toplhandle);
+  pDVar1 = GetDMScriptRoot();
+  pTVar2 = ValidatePlayerHandle((undefined *)pDVar1,plhandle);
+  pDVar1 = GetDMScriptRoot();
+  pTVar3 = ValidatePlayerHandle((undefined *)pDVar1,toplhandle);
   if ((pTVar2 == (TPlayer *)0x0) || (pTVar3 == (TPlayer *)0x0)) {
     fVar4 = 0.0;
   }
@@ -827,12 +827,12 @@ float __stdcall
 GetPlayerArmyFrontCenterDistToEnemyArmyByHandle(int plhandle,int armyindex,int enemyarmyindex)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   float fVar2;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar1 == (TPlayer *)0x0) {
     fVar2 = 0.0;
   }
@@ -844,7 +844,7 @@ GetPlayerArmyFrontCenterDistToEnemyArmyByHandle(int plhandle,int armyindex,int e
 
 
 // --- GetPlayerArmyHeightByHandle  @00696aac  body=109  c=0/5 ---
-//   callees: FUN_004a2504, FUN_004a31fc, FUN_0078a03c, GetDMScriptRoot, ValidatePlayerHandle
+//   callees: FUN_004a31fc, FUN_0078a03c, GetDMScriptRoot, ValidatePlayerHandle, _Vector_Subtract3
 
 
 /* DWS-native: function GetPlayerArmyHeightByHandle(plhandle: Integer; armyindex: Integer;
@@ -853,14 +853,14 @@ GetPlayerArmyFrontCenterDistToEnemyArmyByHandle(int plhandle,int armyindex,int e
 float __stdcall GetPlayerArmyHeightByHandle(int plhandle,int armyindex,bool enemyarmy)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int iVar2;
   float fVar3;
   undefined1 local_14 [16];
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar1 == (TPlayer *)0x0) {
     fVar3 = 0.0;
   }
@@ -875,7 +875,7 @@ float __stdcall GetPlayerArmyHeightByHandle(int plhandle,int armyindex,bool enem
       fVar3 = 0.0;
     }
     else {
-      FUN_004a2504(iVar2 + 0x18,iVar2 + 0x24,local_14);
+      _Vector_Subtract3(iVar2 + 0x18,iVar2 + 0x24,local_14);
       fVar3 = (float)FUN_004a31fc(local_14);
     }
   }
@@ -884,7 +884,7 @@ float __stdcall GetPlayerArmyHeightByHandle(int plhandle,int armyindex,bool enem
 
 
 // --- GetPlayerArmyIndexOfNameByHandle  @00696540  body=111  c=0/5 ---
-//   callees: FUN_00405498, FUN_0078a37c, GetDMScriptRoot, ValidatePlayerHandle, _System_LStrClr
+//   callees: FUN_0078a37c, GetDMScriptRoot, ValidatePlayerHandle, _System_IntfCopy, _System_LStrClr
 
 
 /* DWS-native: function GetPlayerArmyIndexOfNameByHandle(plhandle: Integer; const name: String;
@@ -893,7 +893,7 @@ float __stdcall GetPlayerArmyHeightByHandle(int plhandle,int armyindex,bool enem
 int __stdcall GetPlayerArmyIndexOfNameByHandle(int plhandle,char *name,bool enemyarmy)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   char *pcVar2;
   undefined4 *in_FS_OFFSET;
@@ -908,8 +908,8 @@ int __stdcall GetPlayerArmyIndexOfNameByHandle(int plhandle,char *name,bool enem
   uStack_18 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_18;
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
-  FUN_00405498(&local_8,name);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
+  _System_IntfCopy(&local_8,name);
   if (pTVar1 != (TPlayer *)0x0) {
     if (enemyarmy) {
       FUN_0078a37c(*(undefined4 *)&pTVar1->field_0x6c,local_8);
@@ -927,7 +927,7 @@ int __stdcall GetPlayerArmyIndexOfNameByHandle(int plhandle,char *name,bool enem
 
 
 // --- GetPlayerArmyIntValueByHandle  @00696cb0  body=152  c=0/7 ---
-//   callees: FUN_00405498, FUN_0040c9b4, FUN_0078a03c, FUN_008653e4, GetDMScriptRoot, ValidatePlayerHandle, _System_LStrArrayClr
+//   callees: FUN_0040c9b4, FUN_0078a03c, FUN_008653e4, GetDMScriptRoot, ValidatePlayerHandle, _System_IntfCopy, _System_LStrArrayClr
 
 
 /* DWS-native: function GetPlayerArmyIntValueByHandle(plhandle: Integer; armyindex: Integer;
@@ -936,7 +936,7 @@ int __stdcall GetPlayerArmyIndexOfNameByHandle(int plhandle,char *name,bool enem
 int __stdcall GetPlayerArmyIntValueByHandle(int plhandle,int armyindex,bool enemyarmy,char *name)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int iVar2;
   char **array_ptr;
@@ -954,7 +954,7 @@ int __stdcall GetPlayerArmyIntValueByHandle(int plhandle,int armyindex,bool enem
   uStack_20 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_20;
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (enemyarmy) {
     iVar2 = FUN_0078a03c(*(undefined4 *)&pTVar1->field_0x6c,armyindex);
   }
@@ -962,7 +962,7 @@ int __stdcall GetPlayerArmyIntValueByHandle(int plhandle,int armyindex,bool enem
     iVar2 = FUN_0078a03c(*(undefined4 *)&pTVar1->field_0x68,armyindex);
   }
   if ((pTVar1 != (TPlayer *)0x0) && (iVar2 != 0)) {
-    FUN_00405498(&local_8,name);
+    _System_IntfCopy(&local_8,name);
     FUN_008653e4(*(undefined4 *)(iVar2 + 0x9c),local_8,&local_c);
     FUN_0040c9b4(local_c,0);
   }
@@ -985,7 +985,7 @@ int __stdcall GetPlayerArmyIntValueByHandle(int plhandle,int armyindex,bool enem
 int __stdcall GetPlayerArmyIntValueIndByHandle(int plhandle,int armyindex,bool enemyarmy,int index)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int iVar2;
   char *pcVar3;
@@ -1001,7 +1001,7 @@ int __stdcall GetPlayerArmyIntValueIndByHandle(int plhandle,int armyindex,bool e
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (enemyarmy) {
     iVar2 = FUN_0078a03c(*(undefined4 *)&pTVar1->field_0x6c,armyindex);
   }
@@ -1030,14 +1030,14 @@ int __stdcall GetPlayerArmyIntValueIndByHandle(int plhandle,int armyindex,bool e
 char * __stdcall GetPlayerArmyNameOfIndex(int plhandle,int armyindex,bool enemyarmy)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int iVar2;
   undefined3 in_stack_0000000d;
   char in_stack_00000010;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,armyindex);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,armyindex);
   if (pTVar1 == (TPlayer *)0x0) {
     plhandle = (int)_System_LStrClr((char **)plhandle);
   }
@@ -1070,14 +1070,14 @@ void __stdcall
 GetPlayerArmyPositionByHandle(int plhandle,int armyindex,bool enemyarmy,float *posx,float *posy)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int iVar2;
   float local_10 [2];
   float local_8;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   *posx = 0.0;
   *posy = 0.0;
   if (pTVar1 != (TPlayer *)0x0) {
@@ -1109,15 +1109,15 @@ GetPlayerArmyRelativeQuarterByHandle
           (int plhandle,int armyindex,int toplhandle,int toarmyindex,float fov)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   TPlayer *pTVar2;
   TPlayer *pTVar3;
   uint uVar4;
   
-  puVar1 = GetDMScriptRoot();
-  pTVar2 = ValidatePlayerHandle(puVar1,plhandle);
-  puVar1 = GetDMScriptRoot();
-  pTVar3 = ValidatePlayerHandle(puVar1,toplhandle);
+  pDVar1 = GetDMScriptRoot();
+  pTVar2 = ValidatePlayerHandle((undefined *)pDVar1,plhandle);
+  pDVar1 = GetDMScriptRoot();
+  pTVar3 = ValidatePlayerHandle((undefined *)pDVar1,toplhandle);
   if ((pTVar2 == (TPlayer *)0x0) || (pTVar3 == (TPlayer *)0x0)) {
     uVar4 = 0;
   }
@@ -1141,12 +1141,12 @@ GetPlayerArmyRelativeQuarterToEnemyArmyByHandle
           (int plhandle,int armyindex,int enemyarmyindex,float fov)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   uint uVar2;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar1 == (TPlayer *)0x0) {
     uVar2 = 0;
   }
@@ -1170,26 +1170,27 @@ GetPlayerArmyRelativeQuarterToGroupByHandle
           (int plhandle,int armyindex,int togrhandle,float fov,bool enemyarmy)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   TPlayer *pTVar2;
-  uint uVar3;
+  undefined *puVar3;
+  uint uVar4;
   
-  puVar1 = GetDMScriptRoot();
-  pTVar2 = ValidatePlayerHandle(puVar1,plhandle);
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,togrhandle);
-  if ((pTVar2 == (TPlayer *)0x0) || (puVar1 == (undefined *)0x0)) {
-    uVar3 = 0;
+  pDVar1 = GetDMScriptRoot();
+  pTVar2 = ValidatePlayerHandle((undefined *)pDVar1,plhandle);
+  pDVar1 = GetDMScriptRoot();
+  puVar3 = ResolveTaggedHandle((undefined *)pDVar1,togrhandle);
+  if ((pTVar2 == (TPlayer *)0x0) || (puVar3 == (undefined *)0x0)) {
+    uVar4 = 0;
   }
   else if (enemyarmy) {
-    uVar3 = FUN_0078d138(*(undefined4 *)&pTVar2->field_0x6c,armyindex,puVar1,fov);
-    uVar3 = uVar3 & 0x7f;
+    uVar4 = FUN_0078d138(*(undefined4 *)&pTVar2->field_0x6c,armyindex,puVar3,fov);
+    uVar4 = uVar4 & 0x7f;
   }
   else {
-    uVar3 = FUN_0078d138(*(undefined4 *)&pTVar2->field_0x68,armyindex,puVar1,fov);
-    uVar3 = uVar3 & 0x7f;
+    uVar4 = FUN_0078d138(*(undefined4 *)&pTVar2->field_0x68,armyindex,puVar3,fov);
+    uVar4 = uVar4 & 0x7f;
   }
-  return uVar3;
+  return uVar4;
 }
 
 
@@ -1203,12 +1204,12 @@ GetPlayerArmyRelativeQuarterToGroupByHandle
 int __stdcall GetPlayerArmyStackCountByHandle(int plhandle,int armyindex,bool enemyarmy)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int iVar2;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar1 == (TPlayer *)0x0) {
     iVar2 = 0;
   }
@@ -1243,7 +1244,7 @@ GetPlayerArmyStackKeyValueByHandle
 
 {
   char cVar1;
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar2;
   int iVar3;
   undefined4 *in_FS_OFFSET;
@@ -1260,7 +1261,7 @@ GetPlayerArmyStackKeyValueByHandle
   uStack_20 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_20;
   root = GetDMScriptRoot();
-  pTVar2 = ValidatePlayerHandle(root,plhandle);
+  pTVar2 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar2 != (TPlayer *)0x0) {
     if (enemyarmy) {
       iVar3 = FUN_0078a03c(*(undefined4 *)&pTVar2->field_0x6c,armyindex);
@@ -1298,12 +1299,12 @@ GetPlayerArmyStretchPosByHandle(int plhandle,int armyindex,bool enemyarmy,float 
 
 {
   float fVar1;
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar2;
   int iVar3;
   
   root = GetDMScriptRoot();
-  pTVar2 = ValidatePlayerHandle(root,plhandle);
+  pTVar2 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar2 != (TPlayer *)0x0) {
     if (enemyarmy) {
       iVar3 = FUN_0078a03c(*(undefined4 *)&pTVar2->field_0x6c,armyindex);
@@ -1334,15 +1335,15 @@ GetPlayerArmyStretchPosDistAndDirToArmy
           float diry)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   TPlayer *pTVar2;
   TPlayer *pTVar3;
   undefined1 local_10 [12];
   
-  puVar1 = GetDMScriptRoot();
-  pTVar2 = ValidatePlayerHandle(puVar1,plhandle);
-  puVar1 = GetDMScriptRoot();
-  pTVar3 = ValidatePlayerHandle(puVar1,toplhandle);
+  pDVar1 = GetDMScriptRoot();
+  pTVar2 = ValidatePlayerHandle((undefined *)pDVar1,plhandle);
+  pDVar1 = GetDMScriptRoot();
+  pTVar3 = ValidatePlayerHandle((undefined *)pDVar1,toplhandle);
   if ((pTVar2 != (TPlayer *)0x0) && (pTVar3 != (TPlayer *)0x0)) {
     FUN_0078ca78(*(undefined4 *)&pTVar2->field_0x68,armyindex,pTVar3,local_10,&dist,toarmyindex);
   }
@@ -1362,13 +1363,13 @@ GetPlayerArmyStretchPosDistAndDirToEnemyArmy
           (int plhandle,int armyindex,int enemyarmyindex,float *dist,float *dirx,float *diry)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   float local_10 [2];
   float local_8;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar1 == (TPlayer *)0x0) {
     *dist = 0.0;
     *dirx = 1.0;
@@ -1393,14 +1394,14 @@ GetPlayerArmyStretchPosDistAndDirToEnemyArmy
 char * __stdcall GetPlayerArmyTagByHandle(int plhandle,int armyindex,bool enemyarmy)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int iVar2;
   undefined3 in_stack_0000000d;
   char in_stack_00000010;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,armyindex);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,armyindex);
   if (pTVar1 == (TPlayer *)0x0) {
     plhandle = (int)_System_LStrClr((char **)plhandle);
   }
@@ -1423,7 +1424,7 @@ char * __stdcall GetPlayerArmyTagByHandle(int plhandle,int armyindex,bool enemya
 
 
 // --- GetPlayerArmyValueByHandle  @00696b70  body=139  c=0/6 ---
-//   callees: FUN_00405498, FUN_0078a03c, FUN_008653e4, GetDMScriptRoot, ValidatePlayerHandle, _System_LStrClr
+//   callees: FUN_0078a03c, FUN_008653e4, GetDMScriptRoot, ValidatePlayerHandle, _System_IntfCopy, _System_LStrClr
 
 
 /* DWS-native: function GetPlayerArmyValueByHandle(plhandle: Integer; armyindex: Integer; enemyarmy:
@@ -1432,7 +1433,7 @@ char * __stdcall GetPlayerArmyTagByHandle(int plhandle,int armyindex,bool enemya
 char * __stdcall GetPlayerArmyValueByHandle(int plhandle,int armyindex,bool enemyarmy,char *name)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int iVar2;
   char *pcVar3;
@@ -1450,7 +1451,7 @@ char * __stdcall GetPlayerArmyValueByHandle(int plhandle,int armyindex,bool enem
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,armyindex);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,armyindex);
   if ((char)name == '\0') {
     iVar2 = FUN_0078a03c(*(undefined4 *)&pTVar1->field_0x68,_enemyarmy);
   }
@@ -1461,7 +1462,7 @@ char * __stdcall GetPlayerArmyValueByHandle(int plhandle,int armyindex,bool enem
     _System_LStrClr((char **)plhandle);
   }
   else {
-    FUN_00405498(&local_8,in_stack_00000014);
+    _System_IntfCopy(&local_8,in_stack_00000014);
     FUN_008653e4(*(undefined4 *)(iVar2 + 0x9c),local_8,plhandle);
   }
   *in_FS_OFFSET = uStack_1c;
@@ -1482,7 +1483,7 @@ char * __stdcall GetPlayerArmyValueByHandle(int plhandle,int armyindex,bool enem
 char * __stdcall GetPlayerArmyValueIndByHandle(int plhandle,int armyindex,bool enemyarmy,int index)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int iVar2;
   char *pcVar3;
@@ -1490,7 +1491,7 @@ char * __stdcall GetPlayerArmyValueIndByHandle(int plhandle,int armyindex,bool e
   undefined4 in_stack_00000014;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,armyindex);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,armyindex);
   if ((char)index == '\0') {
     iVar2 = FUN_0078a03c(*(undefined4 *)&pTVar1->field_0x68,_enemyarmy);
   }
@@ -1519,12 +1520,12 @@ GetPlayerArmyValueIndExistedByHandle(int plhandle,int armyindex,bool enemyarmy,i
 
 {
   undefined1 uVar1;
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar2;
   int iVar3;
   
   root = GetDMScriptRoot();
-  pTVar2 = ValidatePlayerHandle(root,plhandle);
+  pTVar2 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (enemyarmy) {
     iVar3 = FUN_0078a03c(*(undefined4 *)&pTVar2->field_0x6c,armyindex);
   }
@@ -1553,12 +1554,12 @@ GetPlayerArmyValueKeyExistedByHandle(int plhandle,int armyindex,bool enemyarmy,c
 
 {
   undefined1 uVar1;
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar2;
   int iVar3;
   
   root = GetDMScriptRoot();
-  pTVar2 = ValidatePlayerHandle(root,plhandle);
+  pTVar2 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (enemyarmy) {
     iVar3 = FUN_0078a03c(*(undefined4 *)&pTVar2->field_0x6c,armyindex);
   }
@@ -1576,7 +1577,7 @@ GetPlayerArmyValueKeyExistedByHandle(int plhandle,int armyindex,bool enemyarmy,c
 
 
 // --- GetPlayerArmyWidthByHandle  @00696a3c  body=109  c=0/5 ---
-//   callees: FUN_004a2504, FUN_004a31fc, FUN_0078a03c, GetDMScriptRoot, ValidatePlayerHandle
+//   callees: FUN_004a31fc, FUN_0078a03c, GetDMScriptRoot, ValidatePlayerHandle, _Vector_Subtract3
 
 
 /* DWS-native: function GetPlayerArmyWidthByHandle(plhandle: Integer; armyindex: Integer; enemyarmy:
@@ -1585,14 +1586,14 @@ GetPlayerArmyValueKeyExistedByHandle(int plhandle,int armyindex,bool enemyarmy,c
 float __stdcall GetPlayerArmyWidthByHandle(int plhandle,int armyindex,bool enemyarmy)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int iVar2;
   float fVar3;
   undefined1 local_14 [16];
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar1 == (TPlayer *)0x0) {
     fVar3 = 0.0;
   }
@@ -1607,7 +1608,7 @@ float __stdcall GetPlayerArmyWidthByHandle(int plhandle,int armyindex,bool enemy
       fVar3 = 0.0;
     }
     else {
-      FUN_004a2504(iVar2 + 0xc,iVar2 + 0x18,local_14);
+      _Vector_Subtract3(iVar2 + 0xc,iVar2 + 0x18,local_14);
       fVar3 = (float)FUN_004a31fc(local_14);
     }
   }
@@ -1616,7 +1617,7 @@ float __stdcall GetPlayerArmyWidthByHandle(int plhandle,int armyindex,bool enemy
 
 
 // --- PlayerArmyCheckLinePointToPoint  @00697e88  body=130  c=0/5 ---
-//   callees: FUN_0078a03c, FUN_007b55d0, FUN_0089df30, GetDMScriptRoot, ValidatePlayerHandle
+//   callees: FUN_0078a03c, FUN_007b55d0, GetDMScriptRoot, ValidatePlayerHandle, _Collection_GetItem
 
 
 /* DWS-native: function PlayerArmyCheckLinePointToPoint(plhandle: Integer; armyindex: Integer;
@@ -1627,7 +1628,7 @@ PlayerArmyCheckLinePointToPoint
           (int plhandle,int armyindex,bool enemyarmy,float x1,float y1,float x2,float y2)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int iVar2;
   undefined4 uVar3;
@@ -1637,7 +1638,7 @@ PlayerArmyCheckLinePointToPoint
   float local_10 [3];
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar1 == (TPlayer *)0x0) {
     unaff_BL = 1;
   }
@@ -1655,7 +1656,7 @@ PlayerArmyCheckLinePointToPoint
         local_1c[1] = 0.0;
         local_1c[2] = y2;
         uVar4 = 0x3f000000;
-        uVar3 = FUN_0089df30(*(int *)(iVar2 + 8),0);
+        uVar3 = _Collection_GetItem(*(int *)(iVar2 + 8),0);
         unaff_BL = FUN_007b55d0(uVar3,local_10,local_1c,uVar4);
       }
     }
@@ -1665,7 +1666,7 @@ PlayerArmyCheckLinePointToPoint
 
 
 // --- PlayerArmyCheckLineToEnemyArmy  @00697d6c  body=159  c=0/6 ---
-//   callees: FUN_00789cdc, FUN_0078a03c, FUN_007b55d0, FUN_0089df30, GetDMScriptRoot, ValidatePlayerHandle
+//   callees: FUN_00789cdc, FUN_0078a03c, FUN_007b55d0, GetDMScriptRoot, ValidatePlayerHandle, _Collection_GetItem
 
 
 /* DWS-native: function PlayerArmyCheckLineToEnemyArmy(plhandle: Integer; armyindex: Integer;
@@ -1674,7 +1675,7 @@ PlayerArmyCheckLinePointToPoint
 bool __stdcall PlayerArmyCheckLineToEnemyArmy(int plhandle,int armyindex,int enemyarmyindex)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int iVar2;
   int iVar3;
@@ -1687,7 +1688,7 @@ bool __stdcall PlayerArmyCheckLineToEnemyArmy(int plhandle,int armyindex,int ene
   undefined1 local_5;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar1 == (TPlayer *)0x0) {
     local_5 = 1;
   }
@@ -1704,7 +1705,7 @@ bool __stdcall PlayerArmyCheckLineToEnemyArmy(int plhandle,int armyindex,int ene
         local_c = *(undefined4 *)(iVar2 + 0x8c);
         FUN_00789cdc(iVar3,local_20);
         uVar5 = 0x3f000000;
-        uVar4 = FUN_0089df30(*(undefined4 *)(iVar2 + 8),0);
+        uVar4 = _Collection_GetItem(*(undefined4 *)(iVar2 + 8),0);
         local_5 = FUN_007b55d0(uVar4,&local_14,local_20,uVar5);
       }
     }
@@ -1714,7 +1715,7 @@ bool __stdcall PlayerArmyCheckLineToEnemyArmy(int plhandle,int armyindex,int ene
 
 
 // --- PlayerArmyCheckLineToPoint  @00697e0c  body=124  c=0/6 ---
-//   callees: FUN_00789cdc, FUN_0078a03c, FUN_007b55d0, FUN_0089df30, GetDMScriptRoot, ValidatePlayerHandle
+//   callees: FUN_00789cdc, FUN_0078a03c, FUN_007b55d0, GetDMScriptRoot, ValidatePlayerHandle, _Collection_GetItem
 
 
 /* DWS-native: function PlayerArmyCheckLineToPoint(plhandle: Integer; armyindex: Integer; enemyarmy:
@@ -1723,7 +1724,7 @@ bool __stdcall PlayerArmyCheckLineToEnemyArmy(int plhandle,int armyindex,int ene
 bool __stdcall PlayerArmyCheckLineToPoint(int plhandle,int armyindex,bool enemyarmy,float x,float y)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int iVar2;
   undefined4 uVar3;
@@ -1733,7 +1734,7 @@ bool __stdcall PlayerArmyCheckLineToPoint(int plhandle,int armyindex,bool enemya
   undefined1 local_10 [12];
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar1 == (TPlayer *)0x0) {
     unaff_BL = 1;
   }
@@ -1749,7 +1750,7 @@ bool __stdcall PlayerArmyCheckLineToPoint(int plhandle,int armyindex,bool enemya
         local_1c[1] = 0.0;
         local_1c[2] = y;
         uVar4 = 0x3f000000;
-        uVar3 = FUN_0089df30(*(undefined4 *)(iVar2 + 8),0);
+        uVar3 = _Collection_GetItem(*(undefined4 *)(iVar2 + 8),0);
         unaff_BL = FUN_007b55d0(uVar3,local_10,local_1c,uVar4);
       }
     }
@@ -1759,7 +1760,7 @@ bool __stdcall PlayerArmyCheckLineToPoint(int plhandle,int armyindex,bool enemya
 
 
 // --- PlayerArmyGroupSideLeftRight  @00698060  body=207  c=0/8 ---
-//   callees: FUN_004a2504, FUN_004a2a60, FUN_004a328c, FUN_00789cdc, FUN_0078a03c, FUN_0089df30, GetDMScriptRoot, ValidatePlayerHandle
+//   callees: FUN_004a2a60, FUN_004a328c, FUN_00789cdc, FUN_0078a03c, GetDMScriptRoot, ValidatePlayerHandle, _Collection_GetItem, _Vector_Subtract3
 
 
 /* DWS-native: function PlayerArmyGroupSideLeftRight(plhandle: Integer; armyindex: Integer;
@@ -1768,7 +1769,7 @@ bool __stdcall PlayerArmyCheckLineToPoint(int plhandle,int armyindex,bool enemya
 int __stdcall PlayerArmyGroupSideLeftRight(int plhandle,int armyindex,bool enemyarmy,int groupindex)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int iVar2;
   int iVar3;
@@ -1787,11 +1788,11 @@ int __stdcall PlayerArmyGroupSideLeftRight(int plhandle,int armyindex,bool enemy
   
   iVar4 = 0;
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar1 != (TPlayer *)0x0) {
     iVar2 = FUN_0078a03c(*(undefined4 *)&pTVar1->field_0x68,armyindex);
     if (iVar2 != 0) {
-      iVar3 = FUN_0089df30(*(undefined4 *)(iVar2 + 8),groupindex);
+      iVar3 = _Collection_GetItem(*(undefined4 *)(iVar2 + 8),groupindex);
       if (iVar3 != 0) {
         FUN_00789cdc(iVar2,local_10);
         local_28 = *(undefined4 *)(iVar3 + 0x48);
@@ -1801,7 +1802,7 @@ int __stdcall PlayerArmyGroupSideLeftRight(int plhandle,int armyindex,bool enemy
         local_14 = *(undefined4 *)(iVar2 + 0x74);
         local_18 = 0;
         FUN_004a328c(&local_1c);
-        FUN_004a2504(&local_28,local_10,local_34);
+        _Vector_Subtract3(&local_28,local_10,local_34);
         local_30 = 0;
         FUN_004a328c(local_34);
         FUN_004a2a60(&local_1c,local_34,local_40);
@@ -1828,7 +1829,7 @@ int __stdcall PlayerArmyGroupSideLeftRight(int plhandle,int armyindex,bool enemy
 void __stdcall PlayerArmySetNameByHandle(int plhandle,int armyindex,bool enemyarmy,char *name)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int iVar2;
   undefined4 *in_FS_OFFSET;
@@ -1843,7 +1844,7 @@ void __stdcall PlayerArmySetNameByHandle(int plhandle,int armyindex,bool enemyar
   *in_FS_OFFSET = &uStack_14;
   puStack_c = &stack0xfffffffc;
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar1 != (TPlayer *)0x0) {
     if (enemyarmy) {
       iVar2 = FUN_0078a03c(*(undefined4 *)&pTVar1->field_0x6c,armyindex);
@@ -1864,7 +1865,7 @@ void __stdcall PlayerArmySetNameByHandle(int plhandle,int armyindex,bool enemyar
 
 
 // --- PlayerArmyTestLineToEnemyArmy  @00697f0c  body=183  c=0/6 ---
-//   callees: FUN_00789cdc, FUN_0078a03c, FUN_007b59f8, FUN_0089df30, GetDMScriptRoot, ValidatePlayerHandle
+//   callees: FUN_00789cdc, FUN_0078a03c, FUN_007b59f8, GetDMScriptRoot, ValidatePlayerHandle, _Collection_GetItem
 
 
 /* DWS-native: function PlayerArmyTestLineToEnemyArmy(plhandle: Integer; armyindex: Integer;
@@ -1874,7 +1875,7 @@ bool __stdcall
 PlayerArmyTestLineToEnemyArmy(int plhandle,int armyindex,int enemyarmyindex,float *resx,float resy)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int iVar2;
   int iVar3;
@@ -1890,7 +1891,7 @@ PlayerArmyTestLineToEnemyArmy(int plhandle,int armyindex,int enemyarmyindex,floa
   undefined1 local_5;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar1 == (TPlayer *)0x0) {
     local_5 = 1;
   }
@@ -1908,7 +1909,7 @@ PlayerArmyTestLineToEnemyArmy(int plhandle,int armyindex,int enemyarmyindex,floa
         FUN_00789cdc(iVar3,local_20);
         pfVar6 = local_2c;
         uVar5 = 0x3f000000;
-        uVar4 = FUN_0089df30(*(undefined4 *)(iVar2 + 8),0);
+        uVar4 = _Collection_GetItem(*(undefined4 *)(iVar2 + 8),0);
         local_5 = FUN_007b59f8(uVar4,&local_14,local_20,uVar5,pfVar6);
         *resx = local_2c[0];
         *(undefined4 *)resy = local_24;
@@ -1920,7 +1921,7 @@ PlayerArmyTestLineToEnemyArmy(int plhandle,int armyindex,int enemyarmyindex,floa
 
 
 // --- PlayerArmyTestLineToPoint  @00697fc4  body=154  c=0/6 ---
-//   callees: FUN_004a2188, FUN_0078a03c, FUN_007b59f8, FUN_0089df30, GetDMScriptRoot, ValidatePlayerHandle
+//   callees: FUN_0078a03c, FUN_007b59f8, GetDMScriptRoot, ValidatePlayerHandle, _Collection_GetItem, _Vector_Init3Reversed_Alt
 
 
 /* DWS-native: function PlayerArmyTestLineToPoint(plhandle: Integer; armyindex: Integer; x, y:
@@ -1931,7 +1932,7 @@ PlayerArmyTestLineToPoint(int plhandle,int armyindex,float x,float y,float *resx
 
 {
   undefined1 uVar1;
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar2;
   int iVar3;
   undefined4 uVar4;
@@ -1945,7 +1946,7 @@ PlayerArmyTestLineToPoint(int plhandle,int armyindex,float x,float y,float *resx
   undefined4 local_8;
   
   root = GetDMScriptRoot();
-  pTVar2 = ValidatePlayerHandle(root,plhandle);
+  pTVar2 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar2 == (TPlayer *)0x0) {
     uVar1 = 1;
   }
@@ -1958,10 +1959,10 @@ PlayerArmyTestLineToPoint(int plhandle,int armyindex,float x,float y,float *resx
       local_10 = *(undefined4 *)(iVar3 + 0x84);
       local_c = *(undefined4 *)(iVar3 + 0x88);
       local_8 = *(undefined4 *)(iVar3 + 0x8c);
-      FUN_004a2188(local_1c);
+      _Vector_Init3Reversed_Alt(local_1c);
       pfVar6 = local_28;
       uVar5 = 0x3f000000;
-      uVar4 = FUN_0089df30(*(undefined4 *)(iVar3 + 8),0);
+      uVar4 = _Collection_GetItem(*(undefined4 *)(iVar3 + 8),0);
       uVar1 = FUN_007b59f8(uVar4,&local_10,local_1c,uVar5,pfVar6);
       *resx = local_28[0];
       *(undefined4 *)resy = local_20;
@@ -1972,7 +1973,7 @@ PlayerArmyTestLineToPoint(int plhandle,int armyindex,float x,float y,float *resx
 
 
 // --- SetPlayerArmyFloatValueByHandle  @00696eb8  body=165  c=0/7 ---
-//   callees: FUN_00405498, FUN_0078a03c, FUN_00865458, FUN_0089a60c, GetDMScriptRoot, ValidatePlayerHandle, _System_LStrClr
+//   callees: FUN_0078a03c, FUN_00865458, FUN_0089a60c, GetDMScriptRoot, ValidatePlayerHandle, _System_IntfCopy, _System_LStrClr
 
 
 /* DWS-native: procedure SetPlayerArmyFloatValueByHandle(plhandle: Integer; armyindex: Integer;
@@ -1982,7 +1983,7 @@ void __stdcall
 SetPlayerArmyFloatValueByHandle(int plhandle,int armyindex,bool enemyarmy,char *name,float value)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int iVar2;
   undefined4 *in_FS_OFFSET;
@@ -2005,7 +2006,7 @@ SetPlayerArmyFloatValueByHandle(int plhandle,int armyindex,bool enemyarmy,char *
   uStack_24 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_24;
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (enemyarmy) {
     iVar2 = FUN_0078a03c(*(undefined4 *)&pTVar1->field_0x6c,armyindex);
   }
@@ -2013,7 +2014,7 @@ SetPlayerArmyFloatValueByHandle(int plhandle,int armyindex,bool enemyarmy,char *
     iVar2 = FUN_0078a03c(*(undefined4 *)&pTVar1->field_0x68,armyindex);
   }
   if ((pTVar1 != (TPlayer *)0x0) && (iVar2 != 0)) {
-    FUN_00405498(&local_8,name);
+    _System_IntfCopy(&local_8,name);
     local_c = value;
     fVar3 = (float10)value;
     in_stack_ffffffd0 = SUB104(fVar3,0);
@@ -2040,7 +2041,7 @@ void __stdcall
 SetPlayerArmyFloatValueIndByHandle(int plhandle,int armyindex,bool enemyarmy,int index,float value)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int iVar2;
   undefined4 *in_FS_OFFSET;
@@ -2060,7 +2061,7 @@ SetPlayerArmyFloatValueIndByHandle(int plhandle,int armyindex,bool enemyarmy,int
   uStack_20 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_20;
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (enemyarmy) {
     iVar2 = FUN_0078a03c(*(undefined4 *)&pTVar1->field_0x6c,armyindex);
   }
@@ -2083,7 +2084,7 @@ SetPlayerArmyFloatValueIndByHandle(int plhandle,int armyindex,bool enemyarmy,int
 
 
 // --- SetPlayerArmyIntValueByHandle  @00696d5c  body=149  c=0/7 ---
-//   callees: FUN_00405498, FUN_0040c758, FUN_0078a03c, FUN_00865458, GetDMScriptRoot, ValidatePlayerHandle, _System_LStrArrayClr
+//   callees: FUN_0040c758, FUN_0078a03c, FUN_00865458, GetDMScriptRoot, ValidatePlayerHandle, _System_IntfCopy, _System_LStrArrayClr
 
 
 /* DWS-native: procedure SetPlayerArmyIntValueByHandle(plhandle: Integer; armyindex: Integer;
@@ -2093,7 +2094,7 @@ void __stdcall
 SetPlayerArmyIntValueByHandle(int plhandle,int armyindex,bool enemyarmy,char *name,int value)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int iVar2;
   undefined4 *in_FS_OFFSET;
@@ -2110,7 +2111,7 @@ SetPlayerArmyIntValueByHandle(int plhandle,int armyindex,bool enemyarmy,char *na
   uStack_20 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_20;
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (enemyarmy) {
     iVar2 = FUN_0078a03c(*(undefined4 *)&pTVar1->field_0x6c,armyindex);
   }
@@ -2118,7 +2119,7 @@ SetPlayerArmyIntValueByHandle(int plhandle,int armyindex,bool enemyarmy,char *na
     iVar2 = FUN_0078a03c(*(undefined4 *)&pTVar1->field_0x68,armyindex);
   }
   if ((pTVar1 != (TPlayer *)0x0) && (iVar2 != 0)) {
-    FUN_00405498(&local_8,name);
+    _System_IntfCopy(&local_8,name);
     FUN_0040c758(value,&local_c);
     FUN_00865458(*(undefined4 *)(iVar2 + 0x9c),local_8,local_c);
   }
@@ -2141,7 +2142,7 @@ void __stdcall
 SetPlayerArmyIntValueIndByHandle(int plhandle,int armyindex,bool enemyarmy,int index,int value)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int iVar2;
   undefined4 *in_FS_OFFSET;
@@ -2156,7 +2157,7 @@ SetPlayerArmyIntValueIndByHandle(int plhandle,int armyindex,bool enemyarmy,int i
   uStack_20 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_20;
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (enemyarmy) {
     iVar2 = FUN_0078a03c(*(undefined4 *)&pTVar1->field_0x6c,armyindex);
   }
@@ -2186,12 +2187,12 @@ void __stdcall
 SetPlayerArmyStretchPosByHandle(int plhandle,int armyindex,bool enemyarmy,float posx,float posz)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int iVar2;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar1 != (TPlayer *)0x0) {
     if (enemyarmy) {
       iVar2 = FUN_0078a03c(*(undefined4 *)&pTVar1->field_0x6c,armyindex);
@@ -2219,7 +2220,7 @@ SetPlayerArmyStretchPosByHandle(int plhandle,int armyindex,bool enemyarmy,float 
 void __stdcall SetPlayerArmyTagByHandle(int plhandle,int armyindex,bool enemyarmy,char *ctag)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int iVar2;
   undefined4 *in_FS_OFFSET;
@@ -2234,7 +2235,7 @@ void __stdcall SetPlayerArmyTagByHandle(int plhandle,int armyindex,bool enemyarm
   *in_FS_OFFSET = &uStack_14;
   puStack_c = &stack0xfffffffc;
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar1 != (TPlayer *)0x0) {
     if (enemyarmy) {
       iVar2 = FUN_0078a03c(*(undefined4 *)&pTVar1->field_0x6c,armyindex);
@@ -2253,7 +2254,7 @@ void __stdcall SetPlayerArmyTagByHandle(int plhandle,int armyindex,bool enemyarm
 
 
 // --- SetPlayerArmyValueByHandle  @00696c0c  body=147  c=0/6 ---
-//   callees: FUN_00405498, FUN_0078a03c, FUN_00865458, GetDMScriptRoot, ValidatePlayerHandle, _System_LStrArrayClr
+//   callees: FUN_0078a03c, FUN_00865458, GetDMScriptRoot, ValidatePlayerHandle, _System_IntfCopy, _System_LStrArrayClr
 
 
 /* DWS-native: procedure SetPlayerArmyValueByHandle(plhandle: Integer; armyindex: Integer;
@@ -2263,7 +2264,7 @@ void __stdcall
 SetPlayerArmyValueByHandle(int plhandle,int armyindex,bool enemyarmy,char *name,char *value)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int iVar2;
   undefined4 *in_FS_OFFSET;
@@ -2280,7 +2281,7 @@ SetPlayerArmyValueByHandle(int plhandle,int armyindex,bool enemyarmy,char *name,
   uStack_20 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_20;
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (enemyarmy) {
     iVar2 = FUN_0078a03c(*(undefined4 *)&pTVar1->field_0x6c,armyindex);
   }
@@ -2288,8 +2289,8 @@ SetPlayerArmyValueByHandle(int plhandle,int armyindex,bool enemyarmy,char *name,
     iVar2 = FUN_0078a03c(*(undefined4 *)&pTVar1->field_0x68,armyindex);
   }
   if ((pTVar1 != (TPlayer *)0x0) && (iVar2 != 0)) {
-    FUN_00405498(&local_8,name);
-    FUN_00405498(&local_c,value);
+    _System_IntfCopy(&local_8,name);
+    _System_IntfCopy(&local_c,value);
     FUN_00865458(*(undefined4 *)(iVar2 + 0x9c),local_8,local_c);
   }
   *in_FS_OFFSET = uStack_20;
@@ -2301,7 +2302,7 @@ SetPlayerArmyValueByHandle(int plhandle,int armyindex,bool enemyarmy,char *name,
 
 
 // --- SetPlayerArmyValueIndByHandle  @00696f6c  body=131  c=0/6 ---
-//   callees: FUN_00405498, FUN_0078a03c, FUN_00865418, GetDMScriptRoot, ValidatePlayerHandle, _System_LStrClr
+//   callees: FUN_0078a03c, FUN_00865418, GetDMScriptRoot, ValidatePlayerHandle, _System_IntfCopy, _System_LStrClr
 
 
 /* DWS-native: procedure SetPlayerArmyValueIndByHandle(plhandle: Integer; armyindex: Integer;
@@ -2311,7 +2312,7 @@ void __stdcall
 SetPlayerArmyValueIndByHandle(int plhandle,int armyindex,bool enemyarmy,int index,char *value)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int iVar2;
   undefined4 *in_FS_OFFSET;
@@ -2326,7 +2327,7 @@ SetPlayerArmyValueIndByHandle(int plhandle,int armyindex,bool enemyarmy,int inde
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (enemyarmy) {
     iVar2 = FUN_0078a03c(*(undefined4 *)&pTVar1->field_0x6c,armyindex);
   }
@@ -2334,7 +2335,7 @@ SetPlayerArmyValueIndByHandle(int plhandle,int armyindex,bool enemyarmy,int inde
     iVar2 = FUN_0078a03c(*(undefined4 *)&pTVar1->field_0x68,armyindex);
   }
   if ((pTVar1 != (TPlayer *)0x0) && (iVar2 != 0)) {
-    FUN_00405498(&local_8,value);
+    _System_IntfCopy(&local_8,value);
     FUN_00865418(*(undefined4 *)(iVar2 + 0x9c),index,local_8);
   }
   *in_FS_OFFSET = uStack_1c;

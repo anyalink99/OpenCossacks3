@@ -461,7 +461,7 @@ void __stdcall SetCameraTrackListEnable(bool enable)
 
 
 // --- SetCameraTrackMovementMode  @005ff0ac  body=108  c=0/7 ---
-//   callees: FUN_00405498, FUN_00597f8c, FUN_005999b0, FUN_0084709c, GetCameraTrackManager, GetDMScriptRoot, _System_LStrClr
+//   callees: FUN_00597f8c, FUN_005999b0, FUN_0084709c, GetCameraTrackManager, GetDMScriptRoot, _System_IntfCopy, _System_LStrClr
 
 
 /* DWS-native: procedure SetCameraTrackMovementMode(const name: String; const movementmode: String)
@@ -487,7 +487,7 @@ void __stdcall SetCameraTrackMovementMode(char *name,char *movementmode)
   GetDMScriptRoot();
   puVar1 = GetCameraTrackManager();
   if (puVar1 != (undefined *)0x0) {
-    FUN_00405498(&local_8,name);
+    _System_IntfCopy(&local_8,name);
     GetDMScriptRoot();
     puVar1 = GetCameraTrackManager();
     iVar2 = FUN_005999b0(puVar1,local_8);

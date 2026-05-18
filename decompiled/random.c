@@ -108,17 +108,17 @@ float __stdcall RandomExt(void)
 void __stdcall RandomHeightTerrain(int x,int y,bool round,int mb,float delta)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   uint uVar2;
   uint uVar3;
   undefined4 uVar4;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(puVar1 + 0x4c) != 0) {
+  pDVar1 = GetDMScriptRoot();
+  if (pDVar1->submanager != (TGameSubManager *)0x0) {
     uVar2 = (uint)round;
     uVar3 = mb & 0xff;
-    puVar1 = GetDMScriptRoot();
-    uVar4 = FUN_007101f8(*(undefined4 *)(puVar1 + 0x4c));
+    pDVar1 = GetDMScriptRoot();
+    uVar4 = FUN_007101f8(pDVar1->submanager);
     FUN_0080f978(uVar4,x,y,delta,uVar3,uVar2);
   }
   return;

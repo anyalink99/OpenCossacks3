@@ -109,14 +109,14 @@
 void __stdcall AddPlayerEnemyPlayerByHandle(int plhandle,int enemyplhandle)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   TPlayer *pTVar2;
   TPlayer *pTVar3;
   
-  puVar1 = GetDMScriptRoot();
-  pTVar2 = ValidatePlayerHandle(puVar1,plhandle);
-  puVar1 = GetDMScriptRoot();
-  pTVar3 = ValidatePlayerHandle(puVar1,enemyplhandle);
+  pDVar1 = GetDMScriptRoot();
+  pTVar2 = ValidatePlayerHandle((undefined *)pDVar1,plhandle);
+  pDVar1 = GetDMScriptRoot();
+  pTVar3 = ValidatePlayerHandle((undefined *)pDVar1,enemyplhandle);
   if ((pTVar2 != (TPlayer *)0x0) && (pTVar3 != (TPlayer *)0x0)) {
     FUN_0078eba4(pTVar2,pTVar3);
   }
@@ -133,14 +133,14 @@ void __stdcall AddPlayerEnemyPlayerByHandle(int plhandle,int enemyplhandle)
 void __stdcall AddPlayerFriendPlayerByHandle(int plhandle,int friendplhandle)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   TPlayer *pTVar2;
   TPlayer *pTVar3;
   
-  puVar1 = GetDMScriptRoot();
-  pTVar2 = ValidatePlayerHandle(puVar1,plhandle);
-  puVar1 = GetDMScriptRoot();
-  pTVar3 = ValidatePlayerHandle(puVar1,friendplhandle);
+  pDVar1 = GetDMScriptRoot();
+  pTVar2 = ValidatePlayerHandle((undefined *)pDVar1,plhandle);
+  pDVar1 = GetDMScriptRoot();
+  pTVar3 = ValidatePlayerHandle((undefined *)pDVar1,friendplhandle);
   if ((pTVar2 != (TPlayer *)0x0) && (pTVar3 != (TPlayer *)0x0)) {
     FUN_0078eb44(pTVar2,pTVar3);
   }
@@ -158,14 +158,14 @@ void __stdcall AddPlayerFriendPlayerByHandle(int plhandle,int friendplhandle)
 int __stdcall CreatePlayerFirst(char *playername,char *racename,char *controlmode)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   undefined4 uVar3;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0078fe5c(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60));
-  puVar1 = GetDMScriptRoot();
-  uVar3 = FUN_00710068(*(undefined4 *)(puVar1 + 0x4c));
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0078fe5c(pDVar1->submanager->players_collection);
+  pDVar1 = GetDMScriptRoot();
+  uVar3 = FUN_00710068(pDVar1->submanager);
   uVar3 = FUN_00572df0(uVar3,racename);
   FUN_0078e320(iVar2,uVar3);
   _System_LStrAsg((char **)(iVar2 + 0xc),playername);
@@ -185,15 +185,15 @@ int __stdcall CreatePlayerFirst(char *playername,char *racename,char *controlmod
 int __stdcall CreatePlayerInsert(char *playername,char *racename,char *controlmode,int index)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   undefined4 uVar3;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0078fe84(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60),index);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0078fe84(pDVar1->submanager->players_collection,index);
   if (iVar2 != 0) {
-    puVar1 = GetDMScriptRoot();
-    uVar3 = FUN_00710068(*(undefined4 *)(puVar1 + 0x4c));
+    pDVar1 = GetDMScriptRoot();
+    uVar3 = FUN_00710068(pDVar1->submanager);
     uVar3 = FUN_00572df0(uVar3,racename);
     FUN_0078e320(iVar2,uVar3);
     _System_LStrAsg((char **)(iVar2 + 0xc),playername);
@@ -213,17 +213,18 @@ int __stdcall CreatePlayerInsert(char *playername,char *racename,char *controlmo
 void __stdcall DeletePlayerByHandle(int plhandle)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   TPlayer *pTVar2;
+  undefined *puVar3;
   
-  puVar1 = GetDMScriptRoot();
-  pTVar2 = ValidatePlayerHandle(puVar1,plhandle);
+  pDVar1 = GetDMScriptRoot();
+  pTVar2 = ValidatePlayerHandle((undefined *)pDVar1,plhandle);
   if (pTVar2 != (TPlayer *)0x0) {
-    puVar1 = GetDMScriptRoot();
-    puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-    FUN_005d8460(*(undefined4 *)(puVar1 + 0xe8));
-    puVar1 = GetDMScriptRoot();
-    FUN_0078ff98(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60),pTVar2);
+    pDVar1 = GetDMScriptRoot();
+    puVar3 = GetUIRootManager((undefined *)pDVar1->submanager);
+    FUN_005d8460(*(undefined4 *)(puVar3 + 0xe8));
+    pDVar1 = GetDMScriptRoot();
+    FUN_0078ff98(pDVar1->submanager->players_collection,pTVar2);
   }
   return;
 }
@@ -238,14 +239,14 @@ void __stdcall DeletePlayerByHandle(int plhandle)
 void __stdcall DeletePlayerEnemyPlayerByHandle(int plhandle,int enemyplhandle)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   TPlayer *pTVar2;
   TPlayer *pTVar3;
   
-  puVar1 = GetDMScriptRoot();
-  pTVar2 = ValidatePlayerHandle(puVar1,plhandle);
-  puVar1 = GetDMScriptRoot();
-  pTVar3 = ValidatePlayerHandle(puVar1,enemyplhandle);
+  pDVar1 = GetDMScriptRoot();
+  pTVar2 = ValidatePlayerHandle((undefined *)pDVar1,plhandle);
+  pDVar1 = GetDMScriptRoot();
+  pTVar3 = ValidatePlayerHandle((undefined *)pDVar1,enemyplhandle);
   if ((pTVar2 != (TPlayer *)0x0) && (pTVar3 != (TPlayer *)0x0)) {
     FUN_0078ebc4(pTVar2,pTVar3);
   }
@@ -262,14 +263,14 @@ void __stdcall DeletePlayerEnemyPlayerByHandle(int plhandle,int enemyplhandle)
 void __stdcall DeletePlayerFriendPlayerByHandle(int plhandle,int friendplhandle)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   TPlayer *pTVar2;
   TPlayer *pTVar3;
   
-  puVar1 = GetDMScriptRoot();
-  pTVar2 = ValidatePlayerHandle(puVar1,plhandle);
-  puVar1 = GetDMScriptRoot();
-  pTVar3 = ValidatePlayerHandle(puVar1,friendplhandle);
+  pDVar1 = GetDMScriptRoot();
+  pTVar2 = ValidatePlayerHandle((undefined *)pDVar1,plhandle);
+  pDVar1 = GetDMScriptRoot();
+  pTVar3 = ValidatePlayerHandle((undefined *)pDVar1,friendplhandle);
   if ((pTVar2 != (TPlayer *)0x0) && (pTVar3 != (TPlayer *)0x0)) {
     FUN_0078eb64(pTVar2,pTVar3);
   }
@@ -288,11 +289,11 @@ bool __stdcall GetPlayerArmiesCalcNeededByHandle(int plhandle,bool enemyarmies)
 
 {
   undefined1 uVar1;
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar2;
   
   root = GetDMScriptRoot();
-  pTVar2 = ValidatePlayerHandle(root,plhandle);
+  pTVar2 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar2 == (TPlayer *)0x0) {
     uVar1 = 0;
   }
@@ -316,12 +317,12 @@ bool __stdcall GetPlayerArmiesCalcNeededByHandle(int plhandle,bool enemyarmies)
 int __stdcall GetPlayerArmiesCountByHandle(int plhandle,bool enemyarmies)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int iVar2;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar1 == (TPlayer *)0x0) {
     iVar2 = 0;
   }
@@ -345,11 +346,11 @@ bool __stdcall GetPlayerBoolValueByHandle(int plhandle,char *key)
 
 {
   undefined1 uVar1;
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar2;
   
   root = GetDMScriptRoot();
-  pTVar2 = ValidatePlayerHandle(root,plhandle);
+  pTVar2 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar2 == (TPlayer *)0x0) {
     uVar1 = 0;
   }
@@ -370,11 +371,11 @@ bool __stdcall GetPlayerBoolValueIndByHandle(int plhandle,int index)
 
 {
   undefined1 uVar1;
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar2;
   
   root = GetDMScriptRoot();
-  pTVar2 = ValidatePlayerHandle(root,plhandle);
+  pTVar2 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar2 == (TPlayer *)0x0) {
     uVar1 = 0;
   }
@@ -394,28 +395,29 @@ bool __stdcall GetPlayerBoolValueIndByHandle(int plhandle,int index)
 char * __stdcall GetPlayerControlMode(char *playername)
 
 {
-  undefined *puVar1;
-  int iVar2;
-  char *pcVar3;
+  TGameSubManager *pTVar1;
+  undefined *puVar2;
+  int iVar3;
+  char *pcVar4;
   undefined4 in_stack_00000008;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetPlayersCollection(puVar1);
-  if (puVar1 == (undefined *)0x0) {
-    iVar2 = 0;
+  pTVar1 = (TGameSubManager *)GetDMScriptRoot();
+  puVar2 = GetPlayersCollection(pTVar1);
+  if (puVar2 == (undefined *)0x0) {
+    iVar3 = 0;
   }
   else {
-    puVar1 = GetDMScriptRoot();
-    puVar1 = GetPlayersCollection(puVar1);
-    iVar2 = _PlayersCollection_FindByName(puVar1,in_stack_00000008);
+    pTVar1 = (TGameSubManager *)GetDMScriptRoot();
+    puVar2 = GetPlayersCollection(pTVar1);
+    iVar3 = _PlayersCollection_FindByName(puVar2,in_stack_00000008);
   }
-  if (iVar2 == 0) {
-    pcVar3 = (char *)_LocaleString_LookupByIndex(0,playername);
+  if (iVar3 == 0) {
+    pcVar4 = (char *)_LocaleString_LookupByIndex(0,playername);
   }
   else {
-    pcVar3 = (char *)_LocaleString_LookupByIndex(*(undefined1 *)(iVar2 + 0x1c),playername);
+    pcVar4 = (char *)_LocaleString_LookupByIndex(*(undefined1 *)(iVar3 + 0x1c),playername);
   }
-  return pcVar3;
+  return pcVar4;
 }
 
 
@@ -428,13 +430,13 @@ char * __stdcall GetPlayerControlMode(char *playername)
 char * __stdcall GetPlayerControlModeByHandle(int plhandle)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   char *pcVar2;
   int in_stack_00000008;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,in_stack_00000008);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,in_stack_00000008);
   if (pTVar1 == (TPlayer *)0x0) {
     pcVar2 = (char *)_LocaleString_LookupByIndex(0,plhandle);
   }
@@ -454,28 +456,29 @@ char * __stdcall GetPlayerControlModeByHandle(int plhandle)
 char * __stdcall GetPlayerControlModeByIndex(int playerindex)
 
 {
-  undefined *puVar1;
-  int iVar2;
-  char *pcVar3;
+  TGameSubManager *pTVar1;
+  undefined *puVar2;
+  int iVar3;
+  char *pcVar4;
   undefined4 in_stack_00000008;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetPlayersCollection(puVar1);
-  if (puVar1 == (undefined *)0x0) {
-    iVar2 = 0;
+  pTVar1 = (TGameSubManager *)GetDMScriptRoot();
+  puVar2 = GetPlayersCollection(pTVar1);
+  if (puVar2 == (undefined *)0x0) {
+    iVar3 = 0;
   }
   else {
-    puVar1 = GetDMScriptRoot();
-    puVar1 = GetPlayersCollection(puVar1);
-    iVar2 = FUN_0078f8e4(puVar1,in_stack_00000008);
+    pTVar1 = (TGameSubManager *)GetDMScriptRoot();
+    puVar2 = GetPlayersCollection(pTVar1);
+    iVar3 = FUN_0078f8e4(puVar2,in_stack_00000008);
   }
-  if (iVar2 == 0) {
-    pcVar3 = _System_LStrClr((char **)playerindex);
+  if (iVar3 == 0) {
+    pcVar4 = _System_LStrClr((char **)playerindex);
   }
   else {
-    pcVar3 = (char *)_LocaleString_LookupByIndex(*(undefined1 *)(iVar2 + 0x1c),playerindex);
+    pcVar4 = (char *)_LocaleString_LookupByIndex(*(undefined1 *)(iVar3 + 0x1c),playerindex);
   }
-  return pcVar3;
+  return pcVar4;
 }
 
 
@@ -488,12 +491,12 @@ char * __stdcall GetPlayerControlModeByIndex(int playerindex)
 int __stdcall GetPlayerControlModeIntByHandle(int plhandle)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   uint uVar2;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar1 == (TPlayer *)0x0) {
     uVar2 = 0;
   }
@@ -513,11 +516,12 @@ int __stdcall GetPlayerControlModeIntByHandle(int plhandle)
 int __stdcall GetPlayerCountOfEnemyPlayers(char *playername)
 
 {
+  TGameSubManager *submanager;
   undefined *puVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetPlayersCollection(puVar1);
+  submanager = (TGameSubManager *)GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(submanager);
   iVar2 = _PlayersCollection_FindByName(puVar1,playername);
   if (iVar2 == 0) {
     iVar2 = 0;
@@ -538,16 +542,18 @@ int __stdcall GetPlayerCountOfEnemyPlayers(char *playername)
 int __stdcall GetPlayerCountOfEnemyPlayersByHandle(int playerhandle)
 
 {
+  TGameSubManager *submanager;
   undefined *puVar1;
+  DMScriptRoot *root;
   TPlayer *pTVar2;
   int iVar3;
   
   iVar3 = 0;
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetPlayersCollection(puVar1);
+  submanager = (TGameSubManager *)GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(submanager);
   if (puVar1 != (undefined *)0x0) {
-    puVar1 = GetDMScriptRoot();
-    pTVar2 = ValidatePlayerHandle(puVar1,playerhandle);
+    root = GetDMScriptRoot();
+    pTVar2 = ValidatePlayerHandle((undefined *)root,playerhandle);
     if (pTVar2 != (TPlayer *)0x0) {
       iVar3 = FUN_0078ebd0();
     }
@@ -565,12 +571,12 @@ int __stdcall GetPlayerCountOfEnemyPlayersByHandle(int playerhandle)
 int __stdcall GetPlayerCountOfFriendPlayersByHandle(int playerhandle)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int iVar2;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,playerhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,playerhandle);
   if (pTVar1 == (TPlayer *)0x0) {
     iVar2 = 0;
   }
@@ -590,31 +596,32 @@ int __stdcall GetPlayerCountOfFriendPlayersByHandle(int playerhandle)
 int __stdcall GetPlayerCountOfGameObjects(char *playername)
 
 {
-  undefined *puVar1;
-  int iVar2;
+  TGameSubManager *pTVar1;
+  undefined *puVar2;
+  int iVar3;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetPlayersCollection(puVar1);
-  if (puVar1 == (undefined *)0x0) {
-    iVar2 = 0;
+  pTVar1 = (TGameSubManager *)GetDMScriptRoot();
+  puVar2 = GetPlayersCollection(pTVar1);
+  if (puVar2 == (undefined *)0x0) {
+    iVar3 = 0;
   }
   else {
-    puVar1 = GetDMScriptRoot();
-    puVar1 = GetPlayersCollection(puVar1);
-    iVar2 = _PlayersCollection_FindByName(puVar1,playername);
+    pTVar1 = (TGameSubManager *)GetDMScriptRoot();
+    puVar2 = GetPlayersCollection(pTVar1);
+    iVar3 = _PlayersCollection_FindByName(puVar2,playername);
   }
-  if (iVar2 == 0) {
-    iVar2 = 0;
+  if (iVar3 == 0) {
+    iVar3 = 0;
   }
   else {
-    iVar2 = FUN_0078edec();
+    iVar3 = FUN_0078edec();
   }
-  return iVar2;
+  return iVar3;
 }
 
 
 // --- GetPlayerCountOfGroupsByHandle  @00699d60  body=54  c=0/4 ---
-//   callees: FUN_00425ddc, GetDMScriptRoot, GetPlayersCollection, ValidatePlayerHandle
+//   callees: GetDMScriptRoot, GetPlayersCollection, ValidatePlayerHandle, _Collection_Count
 
 
 /* DWS-native: function GetPlayerCountOfGroupsByHandle(plhandle: Integer): Integer */
@@ -622,23 +629,25 @@ int __stdcall GetPlayerCountOfGameObjects(char *playername)
 int __stdcall GetPlayerCountOfGroupsByHandle(int plhandle)
 
 {
+  TGameSubManager *submanager;
   undefined *puVar1;
+  DMScriptRoot *root;
   TPlayer *pTVar2;
   int iVar3;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetPlayersCollection(puVar1);
+  submanager = (TGameSubManager *)GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(submanager);
   if (puVar1 == (undefined *)0x0) {
     iVar3 = 0;
   }
   else {
-    puVar1 = GetDMScriptRoot();
-    pTVar2 = ValidatePlayerHandle(puVar1,plhandle);
+    root = GetDMScriptRoot();
+    pTVar2 = ValidatePlayerHandle((undefined *)root,plhandle);
     if (pTVar2 == (TPlayer *)0x0) {
       iVar3 = 0;
     }
     else {
-      iVar3 = FUN_00425ddc(*(undefined4 *)&pTVar2->field_0x30);
+      iVar3 = _Collection_Count(*(undefined4 *)&pTVar2->field_0x30);
     }
   }
   return iVar3;
@@ -646,7 +655,7 @@ int __stdcall GetPlayerCountOfGroupsByHandle(int plhandle)
 
 
 // --- GetPlayerCountOfGroupsByName  @00699cec  body=102  c=0/6 ---
-//   callees: FUN_00425ddc, GetDMScriptRoot, GetPlayersCollection, _PlayersCollection_FindByName, _System_LStrAddRef, _System_LStrClr
+//   callees: GetDMScriptRoot, GetPlayersCollection, _Collection_Count, _PlayersCollection_FindByName, _System_LStrAddRef, _System_LStrClr
 
 
 /* DWS-native: function GetPlayerCountOfGroupsByName(plname: String): Integer */
@@ -654,9 +663,10 @@ int __stdcall GetPlayerCountOfGroupsByHandle(int plhandle)
 int __stdcall GetPlayerCountOfGroupsByName(char *plname)
 
 {
-  undefined *puVar1;
-  int iVar2;
-  char *pcVar3;
+  TGameSubManager *pTVar1;
+  undefined *puVar2;
+  int iVar3;
+  char *pcVar4;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_14;
   undefined1 *puStack_10;
@@ -668,21 +678,21 @@ int __stdcall GetPlayerCountOfGroupsByName(char *plname)
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
   puStack_c = &stack0xfffffffc;
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetPlayersCollection(puVar1);
-  if (puVar1 != (undefined *)0x0) {
-    puVar1 = GetDMScriptRoot();
-    puVar1 = GetPlayersCollection(puVar1);
-    iVar2 = _PlayersCollection_FindByName(puVar1,plname);
-    if (iVar2 != 0) {
-      FUN_00425ddc(*(undefined4 *)(iVar2 + 0x30));
+  pTVar1 = (TGameSubManager *)GetDMScriptRoot();
+  puVar2 = GetPlayersCollection(pTVar1);
+  if (puVar2 != (undefined *)0x0) {
+    pTVar1 = (TGameSubManager *)GetDMScriptRoot();
+    puVar2 = GetPlayersCollection(pTVar1);
+    iVar3 = _PlayersCollection_FindByName(puVar2,plname);
+    if (iVar3 != 0) {
+      _Collection_Count(*(undefined4 *)(iVar3 + 0x30));
     }
   }
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_00699d59;
   puStack_10 = (undefined1 *)0x699d51;
-  pcVar3 = _System_LStrClr(&plname);
-  return (int)pcVar3;
+  pcVar4 = _System_LStrClr(&plname);
+  return (int)pcVar4;
 }
 
 
@@ -695,16 +705,18 @@ int __stdcall GetPlayerCountOfGroupsByName(char *plname)
 float __stdcall GetPlayerCubeRandomValue(int playerhandle)
 
 {
+  TGameSubManager *submanager;
   undefined *puVar1;
+  DMScriptRoot *root;
   TPlayer *pTVar2;
   float fVar3;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetPlayersCollection(puVar1);
+  submanager = (TGameSubManager *)GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(submanager);
   fVar3 = 0.0;
   if (puVar1 != (undefined *)0x0) {
-    puVar1 = GetDMScriptRoot();
-    pTVar2 = ValidatePlayerHandle(puVar1,playerhandle);
+    root = GetDMScriptRoot();
+    pTVar2 = ValidatePlayerHandle((undefined *)root,playerhandle);
     fVar3 = 0.0;
     if (pTVar2 != (TPlayer *)0x0) {
       fVar3 = (float)FUN_0078e2bc();
@@ -724,13 +736,14 @@ int __stdcall GetPlayerCurrentPlHandle(void)
 
 {
   char cVar1;
+  DMScriptRoot *root;
   undefined *puVar2;
   
   GetDMScriptRoot();
   cVar1 = IsCurrentExecutionTargetPlayer();
   if (cVar1 != '\0') {
-    puVar2 = GetDMScriptRoot();
-    puVar2 = GetCurrentExecutionTarget(puVar2);
+    root = GetDMScriptRoot();
+    puVar2 = GetCurrentExecutionTarget((undefined *)root);
     return (int)puVar2;
   }
   return 0;
@@ -747,20 +760,21 @@ bool __stdcall GetPlayerEnabled(char *playername)
 
 {
   undefined1 uVar1;
-  undefined *puVar2;
-  int iVar3;
+  TGameSubManager *pTVar2;
+  undefined *puVar3;
+  int iVar4;
   
-  puVar2 = GetDMScriptRoot();
-  puVar2 = GetPlayersCollection(puVar2);
-  if (puVar2 == (undefined *)0x0) {
-    iVar3 = 0;
+  pTVar2 = (TGameSubManager *)GetDMScriptRoot();
+  puVar3 = GetPlayersCollection(pTVar2);
+  if (puVar3 == (undefined *)0x0) {
+    iVar4 = 0;
   }
   else {
-    puVar2 = GetDMScriptRoot();
-    puVar2 = GetPlayersCollection(puVar2);
-    iVar3 = _PlayersCollection_FindByName(puVar2,playername);
+    pTVar2 = (TGameSubManager *)GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(pTVar2);
+    iVar4 = _PlayersCollection_FindByName(puVar3,playername);
   }
-  if (iVar3 == 0) {
+  if (iVar4 == 0) {
     uVar1 = 0;
   }
   else {
@@ -781,12 +795,12 @@ float __stdcall
 GetPlayerEnemyArmyDistanceToPointByHandle(int plhandle,int armyindex,float px,float pz)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   float fVar2;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar1 == (TPlayer *)0x0) {
     fVar2 = 0.0;
   }
@@ -806,16 +820,18 @@ GetPlayerEnemyArmyDistanceToPointByHandle(int plhandle,int armyindex,float px,fl
 int __stdcall GetPlayerFirstCubeByHandle(int playerhandle)
 
 {
+  TGameSubManager *submanager;
   undefined *puVar1;
+  DMScriptRoot *root;
   TPlayer *pTVar2;
   int iVar3;
   
   iVar3 = 0;
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetPlayersCollection(puVar1);
+  submanager = (TGameSubManager *)GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(submanager);
   if (puVar1 != (undefined *)0x0) {
-    puVar1 = GetDMScriptRoot();
-    pTVar2 = ValidatePlayerHandle(puVar1,playerhandle);
+    root = GetDMScriptRoot();
+    pTVar2 = ValidatePlayerHandle((undefined *)root,playerhandle);
     if (pTVar2 != (TPlayer *)0x0) {
       iVar3 = *(int *)&pTVar2->field_0x50;
     }
@@ -833,12 +849,12 @@ int __stdcall GetPlayerFirstCubeByHandle(int playerhandle)
 float __stdcall GetPlayerFloatValueByHandle(int plhandle,char *key)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   float fVar2;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   fVar2 = 0.0;
   if (pTVar1 != (TPlayer *)0x0) {
     fVar2 = (float)FUN_00863fdc(pTVar1->state_machine,key);
@@ -856,12 +872,12 @@ float __stdcall GetPlayerFloatValueByHandle(int plhandle,char *key)
 float __stdcall GetPlayerFloatValueIndByHandle(int plhandle,int index)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   float fVar2;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar1 == (TPlayer *)0x0) {
     fVar2 = 0.0;
   }
@@ -883,12 +899,12 @@ int __stdcall
 GetPlayerGRHandleInArmyByHandle(int plhandle,int armyindex,int groupindex,bool enemyarmy)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int iVar2;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar1 == (TPlayer *)0x0) {
     iVar2 = 0;
   }
@@ -913,12 +929,12 @@ GetPlayerGRHandleInArmyByHandle(int plhandle,int armyindex,int groupindex,bool e
 char * __stdcall GetPlayerGlobalAfterLoadStateName(int plhnd)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int in_stack_00000008;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,in_stack_00000008);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,in_stack_00000008);
   if (pTVar1 == (TPlayer *)0x0) {
     plhnd = (int)_System_LStrClr((char **)plhnd);
   }
@@ -938,12 +954,12 @@ char * __stdcall GetPlayerGlobalAfterLoadStateName(int plhnd)
 char * __stdcall GetPlayerGlobalBeforeSaveStateName(int plhnd)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int in_stack_00000008;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,in_stack_00000008);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,in_stack_00000008);
   if (pTVar1 == (TPlayer *)0x0) {
     plhnd = (int)_System_LStrClr((char **)plhnd);
   }
@@ -964,11 +980,11 @@ char * __stdcall GetPlayerGlobalBeforeSaveStateName(int plhnd)
 int __stdcall GetPlayerGrHandle(char *playername,char *groupname)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00705ea4(puVar1,playername,groupname);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00705ea4(pDVar1,playername,groupname);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -989,12 +1005,12 @@ int __stdcall GetPlayerGrHandle(char *playername,char *groupname)
 int __stdcall GetPlayerGrHandleByHandle(int playerhandle,char *groupname)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int iVar2;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,playerhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,playerhandle);
   if (pTVar1 == (TPlayer *)0x0) {
     iVar2 = 0;
   }
@@ -1015,12 +1031,12 @@ int __stdcall GetPlayerGrHandleByHandle(int playerhandle,char *groupname)
 char * __stdcall GetPlayerGroupsAfterLoadStateName(int plhnd)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int in_stack_00000008;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,in_stack_00000008);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,in_stack_00000008);
   if (pTVar1 == (TPlayer *)0x0) {
     plhnd = (int)_System_LStrClr((char **)plhnd);
   }
@@ -1040,12 +1056,12 @@ char * __stdcall GetPlayerGroupsAfterLoadStateName(int plhnd)
 char * __stdcall GetPlayerGroupsBeforeSaveStateName(int plhnd)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int in_stack_00000008;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,in_stack_00000008);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,in_stack_00000008);
   if (pTVar1 == (TPlayer *)0x0) {
     plhnd = (int)_System_LStrClr((char **)plhnd);
   }
@@ -1066,12 +1082,12 @@ char * __stdcall GetPlayerGroupsBeforeSaveStateName(int plhnd)
 int __stdcall GetPlayerGroupsCountInArmyByHandle(int plhandle,int armyindex,bool enemyarmy)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int iVar2;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar1 == (TPlayer *)0x0) {
     iVar2 = 0;
   }
@@ -1094,23 +1110,24 @@ int __stdcall GetPlayerGroupsCountInArmyByHandle(int plhandle,int armyindex,bool
 int __stdcall GetPlayerHandleByIndex(int playerindex)
 
 {
-  undefined *puVar1;
-  int iVar2;
+  TGameSubManager *pTVar1;
+  undefined *puVar2;
+  int iVar3;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetPlayersCollection(puVar1);
-  if (puVar1 == (undefined *)0x0) {
-    iVar2 = 0;
+  pTVar1 = (TGameSubManager *)GetDMScriptRoot();
+  puVar2 = GetPlayersCollection(pTVar1);
+  if (puVar2 == (undefined *)0x0) {
+    iVar3 = 0;
   }
   else {
-    puVar1 = GetDMScriptRoot();
-    puVar1 = GetPlayersCollection(puVar1);
-    iVar2 = FUN_0078f8e4(puVar1,playerindex);
+    pTVar1 = (TGameSubManager *)GetDMScriptRoot();
+    puVar2 = GetPlayersCollection(pTVar1);
+    iVar3 = FUN_0078f8e4(puVar2,playerindex);
   }
-  if (iVar2 == 0) {
-    iVar2 = 0;
+  if (iVar3 == 0) {
+    iVar3 = 0;
   }
-  return iVar2;
+  return iVar3;
 }
 
 
@@ -1123,11 +1140,12 @@ int __stdcall GetPlayerHandleByIndex(int playerindex)
 int __stdcall GetPlayerHandleByName(char *playername)
 
 {
+  TGameSubManager *submanager;
   undefined *puVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetPlayersCollection(puVar1);
+  submanager = (TGameSubManager *)GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(submanager);
   iVar2 = _PlayersCollection_FindByName(puVar1,playername);
   return iVar2;
 }
@@ -1142,12 +1160,12 @@ int __stdcall GetPlayerHandleByName(char *playername)
 int __stdcall GetPlayerHandleInterfaceIO(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) != 0) {
-    puVar1 = GetDMScriptRoot();
-    return *(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0x108);
+  pDVar1 = GetDMScriptRoot();
+  if (*(int *)&pDVar1->submanager->field_0x68 != 0) {
+    pDVar1 = GetDMScriptRoot();
+    return *(int *)(*(int *)&pDVar1->submanager->field_0x68 + 0x108);
   }
   return 0;
 }
@@ -1162,13 +1180,13 @@ int __stdcall GetPlayerHandleInterfaceIO(void)
 int __stdcall GetPlayerIndexByHandle(int plhandle)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int iVar2;
   
   iVar2 = -1;
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar1 != (TPlayer *)0x0) {
     iVar2 = FUN_0078e2b0();
   }
@@ -1185,13 +1203,13 @@ int __stdcall GetPlayerIndexByHandle(int plhandle)
 int __stdcall GetPlayerIndexInterfaceIO(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) != 0) {
-    puVar1 = GetDMScriptRoot();
-    iVar2 = FUN_0078e2b0(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0x108));
+  pDVar1 = GetDMScriptRoot();
+  if (*(int *)&pDVar1->submanager->field_0x68 != 0) {
+    pDVar1 = GetDMScriptRoot();
+    iVar2 = FUN_0078e2b0(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x68 + 0x108));
     return iVar2;
   }
   return -1;
@@ -1207,12 +1225,12 @@ int __stdcall GetPlayerIndexInterfaceIO(void)
 int __stdcall GetPlayerIntValueByHandle(int plhandle,char *key)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int iVar2;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar1 == (TPlayer *)0x0) {
     iVar2 = 0;
   }
@@ -1232,12 +1250,12 @@ int __stdcall GetPlayerIntValueByHandle(int plhandle,char *key)
 int __stdcall GetPlayerIntValueIndByHandle(int plhandle,int index)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int iVar2;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar1 == (TPlayer *)0x0) {
     iVar2 = 0;
   }
@@ -1258,41 +1276,42 @@ char * __stdcall GetPlayerNameByControlMode(char *controlmode)
 
 {
   char cVar1;
-  undefined *puVar2;
-  char *pcVar3;
+  TGameSubManager *pTVar2;
+  undefined *puVar3;
   char *pcVar4;
-  int iVar5;
+  char *pcVar5;
+  int iVar6;
   undefined4 in_stack_00000008;
   
   _System_LStrClr((char **)controlmode);
   cVar1 = FUN_00846de4(in_stack_00000008);
-  puVar2 = GetDMScriptRoot();
-  puVar2 = GetPlayersCollection(puVar2);
-  pcVar3 = (char *)0x0;
-  if (puVar2 != (undefined *)0x0) {
-    puVar2 = GetDMScriptRoot();
-    GetPlayersCollection(puVar2);
-    pcVar3 = (char *)_PlayersCollection_Count();
-    if (-1 < (int)(pcVar3 + -1)) {
-      iVar5 = 0;
-      pcVar4 = pcVar3;
+  pTVar2 = (TGameSubManager *)GetDMScriptRoot();
+  puVar3 = GetPlayersCollection(pTVar2);
+  pcVar4 = (char *)0x0;
+  if (puVar3 != (undefined *)0x0) {
+    pTVar2 = (TGameSubManager *)GetDMScriptRoot();
+    GetPlayersCollection(pTVar2);
+    pcVar4 = (char *)_PlayersCollection_Count();
+    if (-1 < (int)(pcVar4 + -1)) {
+      iVar6 = 0;
+      pcVar5 = pcVar4;
       do {
-        puVar2 = GetDMScriptRoot();
-        puVar2 = GetPlayersCollection(puVar2);
-        pcVar3 = (char *)FUN_0078f8e4(puVar2,iVar5);
-        if (cVar1 == pcVar3[0x1c]) {
-          puVar2 = GetDMScriptRoot();
-          puVar2 = GetPlayersCollection(puVar2);
-          iVar5 = FUN_0078f8e4(puVar2,iVar5);
-          _System_LStrAsg((char **)controlmode,*(char **)(iVar5 + 0xc));
+        pTVar2 = (TGameSubManager *)GetDMScriptRoot();
+        puVar3 = GetPlayersCollection(pTVar2);
+        pcVar4 = (char *)FUN_0078f8e4(puVar3,iVar6);
+        if (cVar1 == pcVar4[0x1c]) {
+          pTVar2 = (TGameSubManager *)GetDMScriptRoot();
+          puVar3 = GetPlayersCollection(pTVar2);
+          iVar6 = FUN_0078f8e4(puVar3,iVar6);
+          _System_LStrAsg((char **)controlmode,*(char **)(iVar6 + 0xc));
           return controlmode;
         }
-        iVar5 = iVar5 + 1;
-        pcVar4 = pcVar4 + -1;
-      } while (pcVar4 != (char *)0x0);
+        iVar6 = iVar6 + 1;
+        pcVar5 = pcVar5 + -1;
+      } while (pcVar5 != (char *)0x0);
     }
   }
-  return pcVar3;
+  return pcVar4;
 }
 
 
@@ -1305,14 +1324,14 @@ char * __stdcall GetPlayerNameByControlMode(char *controlmode)
 char * __stdcall GetPlayerNameByHandle(int plhandle)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   char *pcVar2;
   int in_stack_00000008;
   
   _System_LStrClr((char **)plhandle);
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,in_stack_00000008);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,in_stack_00000008);
   pcVar2 = (char *)0x0;
   if (pTVar1 != (TPlayer *)0x0) {
     _System_LStrAsg((char **)plhandle,pTVar1->name);
@@ -1331,25 +1350,26 @@ char * __stdcall GetPlayerNameByHandle(int plhandle)
 char * __stdcall GetPlayerNameByIndex(int playerindex)
 
 {
-  undefined *puVar1;
-  int iVar2;
+  TGameSubManager *pTVar1;
+  undefined *puVar2;
+  int iVar3;
   undefined4 in_stack_00000008;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetPlayersCollection(puVar1);
-  if (puVar1 == (undefined *)0x0) {
-    iVar2 = 0;
+  pTVar1 = (TGameSubManager *)GetDMScriptRoot();
+  puVar2 = GetPlayersCollection(pTVar1);
+  if (puVar2 == (undefined *)0x0) {
+    iVar3 = 0;
   }
   else {
-    puVar1 = GetDMScriptRoot();
-    puVar1 = GetPlayersCollection(puVar1);
-    iVar2 = FUN_0078f8e4(puVar1,in_stack_00000008);
+    pTVar1 = (TGameSubManager *)GetDMScriptRoot();
+    puVar2 = GetPlayersCollection(pTVar1);
+    iVar3 = FUN_0078f8e4(puVar2,in_stack_00000008);
   }
-  if (iVar2 == 0) {
+  if (iVar3 == 0) {
     playerindex = (int)_System_LStrClr((char **)playerindex);
   }
   else {
-    _System_LStrAsg((char **)playerindex,*(char **)(iVar2 + 0xc));
+    _System_LStrAsg((char **)playerindex,*(char **)(iVar3 + 0xc));
   }
   return (char *)playerindex;
 }
@@ -1364,17 +1384,17 @@ char * __stdcall GetPlayerNameByIndex(int playerindex)
 char * __stdcall GetPlayerNameInterfaceIO(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   char **in_stack_00000004;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0x108) == 0) {
+  pDVar1 = GetDMScriptRoot();
+  if (*(int *)(*(int *)&pDVar1->submanager->field_0x68 + 0x108) == 0) {
     in_stack_00000004 = (char **)_System_LStrClr(in_stack_00000004);
   }
   else {
-    puVar1 = GetDMScriptRoot();
+    pDVar1 = GetDMScriptRoot();
     _System_LStrAsg(in_stack_00000004,
-                    *(char **)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0x108) + 0xc));
+                    *(char **)(*(int *)(*(int *)&pDVar1->submanager->field_0x68 + 0x108) + 0xc));
   }
   return (char *)in_stack_00000004;
 }
@@ -1389,12 +1409,12 @@ char * __stdcall GetPlayerNameInterfaceIO(void)
 int __stdcall GetPlayerRaceIndexByHandle(int plhnd)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int iVar2;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhnd);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhnd);
   if (pTVar1 == (TPlayer *)0x0) {
     iVar2 = 0;
   }
@@ -1414,12 +1434,12 @@ int __stdcall GetPlayerRaceIndexByHandle(int plhnd)
 char * __stdcall GetPlayerRaceNameByHandle(int plhandle)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int in_stack_00000008;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,in_stack_00000008);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,in_stack_00000008);
   if (pTVar1 == (TPlayer *)0x0) {
     plhandle = (int)_System_LStrClr((char **)plhandle);
   }
@@ -1439,12 +1459,12 @@ char * __stdcall GetPlayerRaceNameByHandle(int plhandle)
 int __stdcall GetPlayerRaceTagByHandle(int plhandle)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int iVar2;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar1 == (TPlayer *)0x0) {
     iVar2 = 0;
   }
@@ -1464,16 +1484,18 @@ int __stdcall GetPlayerRaceTagByHandle(int plhandle)
 int __stdcall GetPlayerSecondCubeByHandle(int playerhandle)
 
 {
+  TGameSubManager *submanager;
   undefined *puVar1;
+  DMScriptRoot *root;
   TPlayer *pTVar2;
   int iVar3;
   
   iVar3 = 0;
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetPlayersCollection(puVar1);
+  submanager = (TGameSubManager *)GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(submanager);
   if (puVar1 != (undefined *)0x0) {
-    puVar1 = GetDMScriptRoot();
-    pTVar2 = ValidatePlayerHandle(puVar1,playerhandle);
+    root = GetDMScriptRoot();
+    pTVar2 = ValidatePlayerHandle((undefined *)root,playerhandle);
     if (pTVar2 != (TPlayer *)0x0) {
       iVar3 = *(int *)&pTVar2->field_0x54;
     }
@@ -1491,12 +1513,12 @@ int __stdcall GetPlayerSecondCubeByHandle(int playerhandle)
 int __stdcall GetPlayerStateMachineHandle(int plhnd)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   TStateMachine *pTVar2;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhnd);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhnd);
   if (pTVar1 == (TPlayer *)0x0) {
     pTVar2 = (TStateMachine *)0x0;
   }
@@ -1517,24 +1539,25 @@ bool __stdcall GetPlayerStatic(char *playername)
 
 {
   undefined1 uVar1;
-  undefined *puVar2;
-  int iVar3;
+  TGameSubManager *pTVar2;
+  undefined *puVar3;
+  int iVar4;
   
-  puVar2 = GetDMScriptRoot();
-  puVar2 = GetPlayersCollection(puVar2);
-  if (puVar2 == (undefined *)0x0) {
-    iVar3 = 0;
+  pTVar2 = (TGameSubManager *)GetDMScriptRoot();
+  puVar3 = GetPlayersCollection(pTVar2);
+  if (puVar3 == (undefined *)0x0) {
+    iVar4 = 0;
   }
   else {
-    puVar2 = GetDMScriptRoot();
-    puVar2 = GetPlayersCollection(puVar2);
-    iVar3 = _PlayersCollection_FindByName(puVar2,playername);
+    pTVar2 = (TGameSubManager *)GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(pTVar2);
+    iVar4 = _PlayersCollection_FindByName(puVar3,playername);
   }
-  if (iVar3 == 0) {
+  if (iVar4 == 0) {
     uVar1 = 0;
   }
   else {
-    uVar1 = *(undefined1 *)(iVar3 + 0x7c);
+    uVar1 = *(undefined1 *)(iVar4 + 0x7c);
   }
   return (bool)uVar1;
 }
@@ -1549,13 +1572,13 @@ bool __stdcall GetPlayerStatic(char *playername)
 char * __stdcall GetPlayerValueByHandle(int plhandle,char *key)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   char *pcVar2;
   undefined4 in_stack_0000000c;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,(int)key);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,(int)key);
   pcVar2 = _System_LStrClr((char **)plhandle);
   if (pTVar1 != (TPlayer *)0x0) {
     pcVar2 = (char *)FUN_00863fb4(pTVar1->state_machine,in_stack_0000000c,plhandle);
@@ -1573,13 +1596,13 @@ char * __stdcall GetPlayerValueByHandle(int plhandle,char *key)
 char * __stdcall GetPlayerValueIndByHandle(int plhandle,int index)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   char *pcVar2;
   undefined4 in_stack_0000000c;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,index);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,index);
   if (pTVar1 == (TPlayer *)0x0) {
     pcVar2 = _System_LStrClr((char **)plhandle);
   }
@@ -1599,11 +1622,11 @@ char * __stdcall GetPlayerValueIndByHandle(int plhandle,int index)
 bool __stdcall IsPlayerByHandle(int plhandle)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   return pTVar1 != (TPlayer *)0x0;
 }
 
@@ -1617,13 +1640,13 @@ bool __stdcall IsPlayerByHandle(int plhandle)
 int __stdcall PlayerAddArmyByHandle(int plhandle,bool enemyarmy)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int iVar2;
   int unaff_ESI;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar1 != (TPlayer *)0x0) {
     if (enemyarmy) {
       FUN_0078a27c(*(undefined4 *)&pTVar1->field_0x6c);
@@ -1641,7 +1664,7 @@ int __stdcall PlayerAddArmyByHandle(int plhandle,bool enemyarmy)
 
 
 // --- PlayerAddGroupToArmyByHandle  @006976f8  body=142  c=0/6 ---
-//   callees: FUN_0078a03c, FUN_0089dd90, FUN_0089df38, GetDMScriptRoot, ResolveTaggedHandle, ValidatePlayerHandle
+//   callees: FUN_0078a03c, GetDMScriptRoot, ResolveTaggedHandle, ValidatePlayerHandle, _Collection_Add, _Collection_IndexOf
 
 
 /* DWS-native: function PlayerAddGroupToArmyByHandle(plhandle: Integer; armyindex: Integer;
@@ -1651,14 +1674,15 @@ int __stdcall
 PlayerAddGroupToArmyByHandle(int plhandle,int armyindex,bool enemyarmy,int grouphandle)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   TPlayer *pTVar2;
   int iVar3;
-  int iVar4;
+  undefined *puVar4;
+  int iVar5;
   
-  puVar1 = GetDMScriptRoot();
-  pTVar2 = ValidatePlayerHandle(puVar1,plhandle);
-  iVar4 = -1;
+  pDVar1 = GetDMScriptRoot();
+  pTVar2 = ValidatePlayerHandle((undefined *)pDVar1,plhandle);
+  iVar5 = -1;
   if (pTVar2 != (TPlayer *)0x0) {
     if (enemyarmy) {
       iVar3 = FUN_0078a03c(*(undefined4 *)&pTVar2->field_0x6c,armyindex);
@@ -1667,21 +1691,21 @@ PlayerAddGroupToArmyByHandle(int plhandle,int armyindex,bool enemyarmy,int group
       iVar3 = FUN_0078a03c(*(undefined4 *)&pTVar2->field_0x68,armyindex);
     }
     if (iVar3 != 0) {
-      puVar1 = GetDMScriptRoot();
-      puVar1 = ResolveTaggedHandle(puVar1,grouphandle);
-      if (puVar1 != (undefined *)0x0) {
-        iVar4 = FUN_0089df38(*(undefined4 *)(iVar3 + 8),puVar1);
-        if (iVar4 == -1) {
-          FUN_0089dd90(*(undefined4 *)(iVar3 + 8),puVar1);
+      pDVar1 = GetDMScriptRoot();
+      puVar4 = ResolveTaggedHandle((undefined *)pDVar1,grouphandle);
+      if (puVar4 != (undefined *)0x0) {
+        iVar5 = _Collection_IndexOf(*(undefined4 *)(iVar3 + 8),puVar4);
+        if (iVar5 == -1) {
+          _Collection_Add(*(undefined4 *)(iVar3 + 8),puVar4);
         }
         if (!enemyarmy) {
-          *(int *)(puVar1 + 0x154) = armyindex;
+          *(int *)(puVar4 + 0x154) = armyindex;
         }
-        iVar4 = FUN_0089df38(*(undefined4 *)(iVar3 + 8),puVar1);
+        iVar5 = _Collection_IndexOf(*(undefined4 *)(iVar3 + 8),puVar4);
       }
     }
   }
-  return iVar4;
+  return iVar5;
 }
 
 
@@ -1695,11 +1719,11 @@ PlayerAddGroupToArmyByHandle(int plhandle,int armyindex,bool enemyarmy,int group
 void __stdcall PlayerCalcGroupsInArmiesByHandle(int plhandle,bool enemyarmies)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar1 != (TPlayer *)0x0) {
     if (enemyarmies) {
       FUN_0078ac34(*(undefined4 *)&pTVar1->field_0x6c);
@@ -1722,11 +1746,11 @@ void __stdcall PlayerCalcGroupsInArmiesByHandle(int plhandle,bool enemyarmies)
 void __stdcall PlayerCalcRectangleInArmyByHandle(int plhandle,int armyindex,bool enemyarmy)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar1 != (TPlayer *)0x0) {
     if (enemyarmy) {
       FUN_0078b8a8(*(undefined4 *)&pTVar1->field_0x6c,armyindex,0);
@@ -1750,11 +1774,11 @@ void __stdcall
 PlayerCalcRectangleInArmyExtByHandle(int plhandle,int armyindex,bool enemyarmy,bool usedirection)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar1 != (TPlayer *)0x0) {
     if (enemyarmy) {
       FUN_0078b8a8(*(undefined4 *)&pTVar1->field_0x6c,armyindex,usedirection);
@@ -1777,11 +1801,11 @@ PlayerCalcRectangleInArmyExtByHandle(int plhandle,int armyindex,bool enemyarmy,b
 void __stdcall PlayerCalcRectanglesInArmiesByHandle(int plhandle,bool enemyarmies)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar1 != (TPlayer *)0x0) {
     if (enemyarmies) {
       FUN_0078ac04(*(undefined4 *)&pTVar1->field_0x6c,0);
@@ -1805,11 +1829,11 @@ void __stdcall
 PlayerCalcRectanglesInArmiesExtByHandle(int plhandle,bool enemyarmies,bool usedirection)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar1 != (TPlayer *)0x0) {
     if (enemyarmies) {
       FUN_0078ac04(*(undefined4 *)&pTVar1->field_0x6c,usedirection);
@@ -1831,14 +1855,16 @@ PlayerCalcRectanglesInArmiesExtByHandle(int plhandle,bool enemyarmies,bool usedi
 void __stdcall PlayerCastCubes2d6ByHandle(int playerhandle)
 
 {
+  TGameSubManager *submanager;
   undefined *puVar1;
+  DMScriptRoot *root;
   TPlayer *pTVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetPlayersCollection(puVar1);
+  submanager = (TGameSubManager *)GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(submanager);
   if (puVar1 != (undefined *)0x0) {
-    puVar1 = GetDMScriptRoot();
-    pTVar2 = ValidatePlayerHandle(puVar1,playerhandle);
+    root = GetDMScriptRoot();
+    pTVar2 = ValidatePlayerHandle((undefined *)root,playerhandle);
     if (pTVar2 != (TPlayer *)0x0) {
       FUN_0078ee74();
     }
@@ -1848,7 +1874,7 @@ void __stdcall PlayerCastCubes2d6ByHandle(int playerhandle)
 
 
 // --- PlayerExecuteStateByHandle  @006944a0  body=80  c=0/5 ---
-//   callees: FUN_00405498, FUN_008638e0, GetDMScriptRoot, ValidatePlayerHandle, _System_LStrClr
+//   callees: FUN_008638e0, GetDMScriptRoot, ValidatePlayerHandle, _System_IntfCopy, _System_LStrClr
 
 
 /* DWS-native: procedure PlayerExecuteStateByHandle(plhandle: Integer; const state: String) */
@@ -1856,7 +1882,7 @@ void __stdcall PlayerCastCubes2d6ByHandle(int playerhandle)
 void __stdcall PlayerExecuteStateByHandle(int plhandle,char *state)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_14;
@@ -1869,9 +1895,9 @@ void __stdcall PlayerExecuteStateByHandle(int plhandle,char *state)
   puStack_10 = &LAB_006944f0;
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
-  FUN_00405498(&local_8,state);
+  _System_IntfCopy(&local_8,state);
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar1 != (TPlayer *)0x0) {
     FUN_008638e0(pTVar1->state_machine,local_8);
   }
@@ -1884,7 +1910,7 @@ void __stdcall PlayerExecuteStateByHandle(int plhandle,char *state)
 
 
 // --- PlayerGetArmySegmentDistanceByHandle  @006993a8  body=147  c=0/7 ---
-//   callees: FUN_004a2144, FUN_004a6b30, FUN_00510324, FUN_0078a03c, FUN_0078a374, GetDMScriptRoot, ValidatePlayerHandle
+//   callees: FUN_004a6b30, FUN_00510324, FUN_0078a03c, FUN_0078a374, GetDMScriptRoot, ValidatePlayerHandle, _Vector_Init3Reversed
 
 
 /* DWS-native: function PlayerGetArmySegmentDistanceByHandle(plhandle: Integer; armyindex: Integer;
@@ -1895,7 +1921,7 @@ PlayerGetArmySegmentDistanceByHandle
           (int plhandle,int armyindex,bool enemyarmy,float x1,float z1,float x2,float z2)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   float fVar2;
   int iVar3;
@@ -1905,14 +1931,14 @@ PlayerGetArmySegmentDistanceByHandle
   
   local_8 = 0xbf800000;
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   fVar2 = 0.0;
   if (pTVar1 != (TPlayer *)0x0) {
     FUN_0078a374(*(undefined4 *)&pTVar1->field_0x68);
     fVar2 = (float)FUN_004a6b30();
     if (SUB41(fVar2,0) != '\0') {
-      FUN_004a2144(local_14);
-      FUN_004a2144(local_20);
+      _Vector_Init3Reversed(local_14);
+      _Vector_Init3Reversed(local_20);
       iVar3 = FUN_0078a03c(*(undefined4 *)&pTVar1->field_0x68,armyindex);
       fVar2 = (float)FUN_00510324(iVar3 + 0xc,local_14,local_20);
     }
@@ -1931,53 +1957,55 @@ void __stdcall PlayerMoveToPlayerByHandle(int plhandle,int toplhandle)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   TPlayer *pTVar3;
   TPlayer *pTVar4;
-  undefined4 uVar5;
-  int iVar6;
-  int iVar7;
+  TGameSubManager *pTVar5;
+  undefined *puVar6;
+  undefined4 uVar7;
+  int iVar8;
+  int iVar9;
   undefined4 local_8;
   
-  puVar2 = GetDMScriptRoot();
-  pTVar3 = ValidatePlayerHandle(puVar2,plhandle);
-  puVar2 = GetDMScriptRoot();
-  pTVar4 = ValidatePlayerHandle(puVar2,toplhandle);
+  pDVar2 = GetDMScriptRoot();
+  pTVar3 = ValidatePlayerHandle((undefined *)pDVar2,plhandle);
+  pDVar2 = GetDMScriptRoot();
+  pTVar4 = ValidatePlayerHandle((undefined *)pDVar2,toplhandle);
   if (((pTVar3 != (TPlayer *)0x0) && (pTVar4 != (TPlayer *)0x0)) && (pTVar4 != pTVar3)) {
     FUN_0078f770(pTVar3,pTVar4);
-    puVar2 = GetDMScriptRoot();
-    GetPlayersCollection(puVar2);
+    pTVar5 = (TGameSubManager *)GetDMScriptRoot();
+    GetPlayersCollection(pTVar5);
     local_8 = _PlayersCollection_Count();
     if (-1 < local_8 + -1) {
-      iVar7 = 0;
+      iVar9 = 0;
       do {
-        puVar2 = GetDMScriptRoot();
-        puVar2 = GetPlayersCollection(puVar2);
-        uVar5 = FUN_0078f8e4(puVar2,iVar7);
-        cVar1 = FUN_0078ebd8(uVar5,pTVar4);
+        pTVar5 = (TGameSubManager *)GetDMScriptRoot();
+        puVar6 = GetPlayersCollection(pTVar5);
+        uVar7 = FUN_0078f8e4(puVar6,iVar9);
+        cVar1 = FUN_0078ebd8(uVar7,pTVar4);
         if (cVar1 == '\0') {
-          puVar2 = GetDMScriptRoot();
-          puVar2 = GetPlayersCollection(puVar2);
-          uVar5 = FUN_0078f8e4(puVar2,iVar7);
-          cVar1 = FUN_0078ebd8(uVar5,pTVar3);
+          pTVar5 = (TGameSubManager *)GetDMScriptRoot();
+          puVar6 = GetPlayersCollection(pTVar5);
+          uVar7 = FUN_0078f8e4(puVar6,iVar9);
+          cVar1 = FUN_0078ebd8(uVar7,pTVar3);
           if (cVar1 != '\0') goto LAB_00698704;
         }
         else {
 LAB_00698704:
-          puVar2 = GetDMScriptRoot();
-          puVar2 = GetPlayersCollection(puVar2);
-          iVar6 = FUN_0078f8e4(puVar2,iVar7);
-          FUN_0078ac34(*(undefined4 *)(iVar6 + 0x6c));
-          puVar2 = GetDMScriptRoot();
-          puVar2 = GetPlayersCollection(puVar2);
-          iVar6 = FUN_0078f8e4(puVar2,iVar7);
-          FUN_0078ac04(*(undefined4 *)(iVar6 + 0x6c),0);
-          puVar2 = GetDMScriptRoot();
-          puVar2 = GetPlayersCollection(puVar2);
-          iVar6 = FUN_0078f8e4(puVar2,iVar7);
-          FUN_0078d5c8(*(undefined4 *)(iVar6 + 0x6c));
+          pTVar5 = (TGameSubManager *)GetDMScriptRoot();
+          puVar6 = GetPlayersCollection(pTVar5);
+          iVar8 = FUN_0078f8e4(puVar6,iVar9);
+          FUN_0078ac34(*(undefined4 *)(iVar8 + 0x6c));
+          pTVar5 = (TGameSubManager *)GetDMScriptRoot();
+          puVar6 = GetPlayersCollection(pTVar5);
+          iVar8 = FUN_0078f8e4(puVar6,iVar9);
+          FUN_0078ac04(*(undefined4 *)(iVar8 + 0x6c),0);
+          pTVar5 = (TGameSubManager *)GetDMScriptRoot();
+          puVar6 = GetPlayersCollection(pTVar5);
+          iVar8 = FUN_0078f8e4(puVar6,iVar9);
+          FUN_0078d5c8(*(undefined4 *)(iVar8 + 0x6c));
         }
-        iVar7 = iVar7 + 1;
+        iVar9 = iVar9 + 1;
         local_8 = local_8 + -1;
       } while (local_8 != 0);
     }
@@ -1996,12 +2024,12 @@ LAB_00698704:
 void __stdcall PlayerRemoveArmyByHandle(int plhandle,int armyindex,bool enemyarmy)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int iVar2;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar1 != (TPlayer *)0x0) {
     iVar2 = FUN_0078a374(*(undefined4 *)&pTVar1->field_0x68);
     if (armyindex < iVar2) {
@@ -2028,12 +2056,12 @@ void __stdcall
 PlayerRemoveGroupFromArmyByHandle(int plhandle,int armyindex,int groupindex,bool enemyarmy)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int iVar2;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar1 != (TPlayer *)0x0) {
     if (enemyarmy) {
       iVar2 = FUN_0078a03c(*(undefined4 *)&pTVar1->field_0x6c,armyindex);
@@ -2058,11 +2086,11 @@ PlayerRemoveGroupFromArmyByHandle(int plhandle,int armyindex,int groupindex,bool
 void __stdcall PlayerSaveCurrentArmiesRectanglesByHandle(int plhandle,bool enemyarmies)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar1 != (TPlayer *)0x0) {
     if (enemyarmies) {
       FUN_0078d5c8(*(undefined4 *)&pTVar1->field_0x6c);
@@ -2084,11 +2112,11 @@ void __stdcall PlayerSaveCurrentArmiesRectanglesByHandle(int plhandle,bool enemy
 void __stdcall PlayerSwitchToByHandle(int plhandle,char *state)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar1 != (TPlayer *)0x0) {
     FUN_0078f664(pTVar1,state);
   }
@@ -2106,11 +2134,11 @@ void __stdcall PlayerSwitchToByHandle(int plhandle,char *state)
 void __stdcall SetPlayerBoolValueByHandle(int plhandle,char *key,bool value)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar1 != (TPlayer *)0x0) {
     FUN_008641d8(pTVar1->state_machine,key,value);
   }
@@ -2128,11 +2156,11 @@ void __stdcall SetPlayerBoolValueByHandle(int plhandle,char *key,bool value)
 void __stdcall SetPlayerBoolValueIndByHandle(int plhandle,int index,bool value)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar1 != (TPlayer *)0x0) {
     FUN_0086444c(pTVar1->state_machine,index,value);
   }
@@ -2150,23 +2178,24 @@ void __stdcall SetPlayerBoolValueIndByHandle(int plhandle,int index,bool value)
 void __stdcall SetPlayerControlMode(char *playername,char *controlmode)
 
 {
-  undefined *puVar1;
-  int iVar2;
-  undefined4 uVar3;
+  TGameSubManager *pTVar1;
+  undefined *puVar2;
+  int iVar3;
+  undefined4 uVar4;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetPlayersCollection(puVar1);
-  if (puVar1 == (undefined *)0x0) {
-    iVar2 = 0;
+  pTVar1 = (TGameSubManager *)GetDMScriptRoot();
+  puVar2 = GetPlayersCollection(pTVar1);
+  if (puVar2 == (undefined *)0x0) {
+    iVar3 = 0;
   }
   else {
-    puVar1 = GetDMScriptRoot();
-    puVar1 = GetPlayersCollection(puVar1);
-    iVar2 = _PlayersCollection_FindByName(puVar1,playername);
+    pTVar1 = (TGameSubManager *)GetDMScriptRoot();
+    puVar2 = GetPlayersCollection(pTVar1);
+    iVar3 = _PlayersCollection_FindByName(puVar2,playername);
   }
-  if (iVar2 != 0) {
-    uVar3 = FUN_00846de4(controlmode);
-    FUN_0078e444(iVar2,uVar3);
+  if (iVar3 != 0) {
+    uVar4 = FUN_00846de4(controlmode);
+    FUN_0078e444(iVar3,uVar4);
   }
   return;
 }
@@ -2182,12 +2211,12 @@ void __stdcall SetPlayerControlMode(char *playername,char *controlmode)
 void __stdcall SetPlayerControlModeByHandle(int plhandle,char *controlmode)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   undefined4 uVar2;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar1 != (TPlayer *)0x0) {
     uVar2 = FUN_00846de4(controlmode);
     FUN_0078e444(pTVar1,uVar2);
@@ -2205,11 +2234,11 @@ void __stdcall SetPlayerControlModeByHandle(int plhandle,char *controlmode)
 void __stdcall SetPlayerControlModeIntByHandle(int plhandle,int controlmode)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar1 != (TPlayer *)0x0) {
     FUN_0078e444(pTVar1,controlmode & 0xff);
   }
@@ -2226,21 +2255,22 @@ void __stdcall SetPlayerControlModeIntByHandle(int plhandle,int controlmode)
 void __stdcall SetPlayerEnabled(char *playername,bool enabled)
 
 {
-  undefined *puVar1;
-  int iVar2;
+  TGameSubManager *pTVar1;
+  undefined *puVar2;
+  int iVar3;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetPlayersCollection(puVar1);
-  if (puVar1 == (undefined *)0x0) {
-    iVar2 = 0;
+  pTVar1 = (TGameSubManager *)GetDMScriptRoot();
+  puVar2 = GetPlayersCollection(pTVar1);
+  if (puVar2 == (undefined *)0x0) {
+    iVar3 = 0;
   }
   else {
-    puVar1 = GetDMScriptRoot();
-    puVar1 = GetPlayersCollection(puVar1);
-    iVar2 = _PlayersCollection_FindByName(puVar1,playername);
+    pTVar1 = (TGameSubManager *)GetDMScriptRoot();
+    puVar2 = GetPlayersCollection(pTVar1);
+    iVar3 = _PlayersCollection_FindByName(puVar2,playername);
   }
-  if (iVar2 != 0) {
-    *(bool *)(iVar2 + 0x44) = enabled;
+  if (iVar3 != 0) {
+    *(bool *)(iVar3 + 0x44) = enabled;
   }
   return;
 }
@@ -2256,12 +2286,12 @@ void __stdcall SetPlayerEnabled(char *playername,bool enabled)
 void __stdcall SetPlayerFloatValueByHandle(int plhandle,char *key,float value)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   undefined4 extraout_ECX;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar1 != (TPlayer *)0x0) {
     FUN_00864040(pTVar1->state_machine,key,extraout_ECX,value);
   }
@@ -2279,12 +2309,12 @@ void __stdcall SetPlayerFloatValueByHandle(int plhandle,char *key,float value)
 void __stdcall SetPlayerFloatValueIndByHandle(int plhandle,int index,float value)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   undefined4 extraout_ECX;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar1 != (TPlayer *)0x0) {
     FUN_0086429c(pTVar1->state_machine,index,extraout_ECX,value);
   }
@@ -2301,7 +2331,7 @@ void __stdcall SetPlayerFloatValueIndByHandle(int plhandle,int index,float value
 void __stdcall SetPlayerGlobalAfterLoadStateName(int plhnd,char *state)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_14;
@@ -2315,7 +2345,7 @@ void __stdcall SetPlayerGlobalAfterLoadStateName(int plhnd,char *state)
   *in_FS_OFFSET = &uStack_14;
   puStack_c = &stack0xfffffffc;
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhnd);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhnd);
   if (pTVar1 != (TPlayer *)0x0) {
     _System_LStrAsg((char **)&pTVar1->field_0x5c,state);
   }
@@ -2336,7 +2366,7 @@ void __stdcall SetPlayerGlobalAfterLoadStateName(int plhnd,char *state)
 void __stdcall SetPlayerGlobalBeforeSaveStateName(int plhnd,char *state)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_14;
@@ -2350,7 +2380,7 @@ void __stdcall SetPlayerGlobalBeforeSaveStateName(int plhnd,char *state)
   *in_FS_OFFSET = &uStack_14;
   puStack_c = &stack0xfffffffc;
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhnd);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhnd);
   if (pTVar1 != (TPlayer *)0x0) {
     _System_LStrAsg((char **)&pTVar1->field_0x58,state);
   }
@@ -2371,7 +2401,7 @@ void __stdcall SetPlayerGlobalBeforeSaveStateName(int plhnd,char *state)
 void __stdcall SetPlayerGroupsAfterLoadStateName(int plhnd,char *state)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_14;
@@ -2385,7 +2415,7 @@ void __stdcall SetPlayerGroupsAfterLoadStateName(int plhnd,char *state)
   *in_FS_OFFSET = &uStack_14;
   puStack_c = &stack0xfffffffc;
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhnd);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhnd);
   if (pTVar1 != (TPlayer *)0x0) {
     _System_LStrAsg((char **)&pTVar1->field_0x64,state);
   }
@@ -2406,7 +2436,7 @@ void __stdcall SetPlayerGroupsAfterLoadStateName(int plhnd,char *state)
 void __stdcall SetPlayerGroupsBeforeSaveStateName(int plhnd,char *state)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_14;
@@ -2420,7 +2450,7 @@ void __stdcall SetPlayerGroupsBeforeSaveStateName(int plhnd,char *state)
   *in_FS_OFFSET = &uStack_14;
   puStack_c = &stack0xfffffffc;
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhnd);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhnd);
   if (pTVar1 != (TPlayer *)0x0) {
     _System_LStrAsg((char **)&pTVar1->field_0x60,state);
   }
@@ -2441,14 +2471,14 @@ void __stdcall SetPlayerGroupsBeforeSaveStateName(int plhnd,char *state)
 void __stdcall SetPlayerHandleInterfaceIO(int plhandle)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   TPlayer *pTVar2;
   
-  puVar1 = GetDMScriptRoot();
-  pTVar2 = ValidatePlayerHandle(puVar1,plhandle);
+  pDVar1 = GetDMScriptRoot();
+  pTVar2 = ValidatePlayerHandle((undefined *)pDVar1,plhandle);
   if (pTVar2 != (TPlayer *)0x0) {
-    puVar1 = GetDMScriptRoot();
-    FUN_007408e4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x68),pTVar2);
+    pDVar1 = GetDMScriptRoot();
+    FUN_007408e4(*(undefined4 *)&pDVar1->submanager->field_0x68,pTVar2);
   }
   return;
 }
@@ -2464,11 +2494,11 @@ void __stdcall SetPlayerHandleInterfaceIO(int plhandle)
 void __stdcall SetPlayerIntValueByHandle(int plhandle,char *key,int value)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar1 != (TPlayer *)0x0) {
     FUN_008640f4(pTVar1->state_machine,key,value);
   }
@@ -2486,11 +2516,11 @@ void __stdcall SetPlayerIntValueByHandle(int plhandle,char *key,int value)
 void __stdcall SetPlayerIntValueIndByHandle(int plhandle,int index,int value)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar1 != (TPlayer *)0x0) {
     FUN_00864350(pTVar1->state_machine,index,value);
   }
@@ -2507,28 +2537,29 @@ void __stdcall SetPlayerIntValueIndByHandle(int plhandle,int index,int value)
 void __stdcall SetPlayerNameByIndex(int playerindex,char *newplayername)
 
 {
-  undefined *puVar1;
-  int iVar2;
+  TGameSubManager *pTVar1;
+  undefined *puVar2;
+  int iVar3;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetPlayersCollection(puVar1);
-  if (puVar1 == (undefined *)0x0) {
-    iVar2 = 0;
+  pTVar1 = (TGameSubManager *)GetDMScriptRoot();
+  puVar2 = GetPlayersCollection(pTVar1);
+  if (puVar2 == (undefined *)0x0) {
+    iVar3 = 0;
   }
   else {
-    puVar1 = GetDMScriptRoot();
-    puVar1 = GetPlayersCollection(puVar1);
-    iVar2 = FUN_0078f8e4(puVar1,playerindex);
+    pTVar1 = (TGameSubManager *)GetDMScriptRoot();
+    puVar2 = GetPlayersCollection(pTVar1);
+    iVar3 = FUN_0078f8e4(puVar2,playerindex);
   }
-  if (iVar2 != 0) {
-    _System_LStrAsg((char **)(iVar2 + 0xc),newplayername);
+  if (iVar3 != 0) {
+    _System_LStrAsg((char **)(iVar3 + 0xc),newplayername);
   }
   return;
 }
 
 
 // --- SetPlayerRaceIndexByHandle  @006983f8  body=101  c=0/6 ---
-//   callees: FUN_00425ddc, FUN_00572ddc, FUN_00710068, FUN_0078e320, GetDMScriptRoot, ValidatePlayerHandle
+//   callees: FUN_00572ddc, FUN_00710068, FUN_0078e320, GetDMScriptRoot, ValidatePlayerHandle, _Collection_Count
 
 
 /* DWS-native: procedure SetPlayerRaceIndexByHandle(const plhnd, raceindex: Integer) */
@@ -2536,31 +2567,32 @@ void __stdcall SetPlayerNameByIndex(int playerindex,char *newplayername)
 void __stdcall SetPlayerRaceIndexByHandle(int plhnd,int raceindex)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   TPlayer *pTVar2;
   int iVar3;
   undefined4 uVar4;
+  undefined *puVar5;
   
-  puVar1 = GetDMScriptRoot();
-  pTVar2 = ValidatePlayerHandle(puVar1,plhnd);
+  pDVar1 = GetDMScriptRoot();
+  pTVar2 = ValidatePlayerHandle((undefined *)pDVar1,plhnd);
   if (pTVar2 == (TPlayer *)0x0) {
     return;
   }
   if (-1 < raceindex) {
-    puVar1 = GetDMScriptRoot();
-    FUN_00710068(*(undefined4 *)(puVar1 + 0x4c));
-    iVar3 = FUN_00425ddc();
+    pDVar1 = GetDMScriptRoot();
+    FUN_00710068(pDVar1->submanager);
+    iVar3 = _Collection_Count();
     if (raceindex < iVar3) {
-      puVar1 = GetDMScriptRoot();
-      uVar4 = FUN_00710068(*(undefined4 *)(puVar1 + 0x4c));
-      puVar1 = (undefined *)FUN_00572ddc(uVar4,raceindex);
+      pDVar1 = GetDMScriptRoot();
+      uVar4 = FUN_00710068(pDVar1->submanager);
+      puVar5 = (undefined *)FUN_00572ddc(uVar4,raceindex);
       goto LAB_00698445;
     }
   }
-  puVar1 = (undefined *)0x0;
+  puVar5 = (undefined *)0x0;
 LAB_00698445:
-  if ((puVar1 != (undefined *)0x0) && (puVar1 != pTVar2->race_info)) {
-    FUN_0078e320(pTVar2,puVar1);
+  if ((puVar5 != (undefined *)0x0) && (puVar5 != pTVar2->race_info)) {
+    FUN_0078e320(pTVar2,puVar5);
   }
   return;
 }
@@ -2575,18 +2607,19 @@ LAB_00698445:
 void __stdcall SetPlayerRaceNameByHandle(int plhnd,char *racename)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   TPlayer *pTVar2;
   undefined4 uVar3;
+  undefined *puVar4;
   
-  puVar1 = GetDMScriptRoot();
-  pTVar2 = ValidatePlayerHandle(puVar1,plhnd);
+  pDVar1 = GetDMScriptRoot();
+  pTVar2 = ValidatePlayerHandle((undefined *)pDVar1,plhnd);
   if (pTVar2 != (TPlayer *)0x0) {
-    puVar1 = GetDMScriptRoot();
-    uVar3 = FUN_00710068(*(undefined4 *)(puVar1 + 0x4c));
-    puVar1 = (undefined *)FUN_00572df0(uVar3,racename);
-    if ((puVar1 != (undefined *)0x0) && (puVar1 != pTVar2->race_info)) {
-      FUN_0078e320(pTVar2,puVar1);
+    pDVar1 = GetDMScriptRoot();
+    uVar3 = FUN_00710068(pDVar1->submanager);
+    puVar4 = (undefined *)FUN_00572df0(uVar3,racename);
+    if ((puVar4 != (undefined *)0x0) && (puVar4 != pTVar2->race_info)) {
+      FUN_0078e320(pTVar2,puVar4);
     }
   }
   return;
@@ -2602,18 +2635,19 @@ void __stdcall SetPlayerRaceNameByHandle(int plhnd,char *racename)
 void __stdcall SetPlayerRaceTagByHandle(int plhnd,int racetag)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   TPlayer *pTVar2;
   undefined4 uVar3;
+  undefined *puVar4;
   
-  puVar1 = GetDMScriptRoot();
-  pTVar2 = ValidatePlayerHandle(puVar1,plhnd);
+  pDVar1 = GetDMScriptRoot();
+  pTVar2 = ValidatePlayerHandle((undefined *)pDVar1,plhnd);
   if (pTVar2 != (TPlayer *)0x0) {
-    puVar1 = GetDMScriptRoot();
-    uVar3 = FUN_00710068(*(undefined4 *)(puVar1 + 0x4c));
-    puVar1 = (undefined *)FUN_00572dd4(uVar3,racetag);
-    if ((puVar1 != (undefined *)0x0) && (puVar1 != pTVar2->race_info)) {
-      FUN_0078e320(pTVar2,puVar1);
+    pDVar1 = GetDMScriptRoot();
+    uVar3 = FUN_00710068(pDVar1->submanager);
+    puVar4 = (undefined *)FUN_00572dd4(uVar3,racetag);
+    if ((puVar4 != (undefined *)0x0) && (puVar4 != pTVar2->race_info)) {
+      FUN_0078e320(pTVar2,puVar4);
     }
   }
   return;
@@ -2629,21 +2663,22 @@ void __stdcall SetPlayerRaceTagByHandle(int plhnd,int racetag)
 void __stdcall SetPlayerStatic(char *playername,bool Static)
 
 {
-  undefined *puVar1;
-  int iVar2;
+  TGameSubManager *pTVar1;
+  undefined *puVar2;
+  int iVar3;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetPlayersCollection(puVar1);
-  if (puVar1 == (undefined *)0x0) {
-    iVar2 = 0;
+  pTVar1 = (TGameSubManager *)GetDMScriptRoot();
+  puVar2 = GetPlayersCollection(pTVar1);
+  if (puVar2 == (undefined *)0x0) {
+    iVar3 = 0;
   }
   else {
-    puVar1 = GetDMScriptRoot();
-    puVar1 = GetPlayersCollection(puVar1);
-    iVar2 = _PlayersCollection_FindByName(puVar1,playername);
+    pTVar1 = (TGameSubManager *)GetDMScriptRoot();
+    puVar2 = GetPlayersCollection(pTVar1);
+    iVar3 = _PlayersCollection_FindByName(puVar2,playername);
   }
-  if (iVar2 != 0) {
-    *(bool *)(iVar2 + 0x7c) = Static;
+  if (iVar3 != 0) {
+    *(bool *)(iVar3 + 0x7c) = Static;
   }
   return;
 }
@@ -2659,11 +2694,11 @@ void __stdcall SetPlayerStatic(char *playername,bool Static)
 void __stdcall SetPlayerValueByHandle(int plhandle,char *key,char *value)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar1 != (TPlayer *)0x0) {
     FUN_00863fd0(pTVar1->state_machine,key,value);
   }
@@ -2681,11 +2716,11 @@ void __stdcall SetPlayerValueByHandle(int plhandle,char *key,char *value)
 void __stdcall SetPlayerValueIndByHandle(int plhandle,int index,char *value)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhandle);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhandle);
   if (pTVar1 != (TPlayer *)0x0) {
     FUN_0086422c(pTVar1->state_machine,index,value);
   }

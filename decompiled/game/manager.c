@@ -37,12 +37,12 @@
 void __stdcall ClearGameManagerPickedObjects(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(puVar1 + 0x4c) != 0) {
-    puVar1 = GetDMScriptRoot();
-    (**(code **)(**(int **)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0xf0) + 0xc))();
+  pDVar1 = GetDMScriptRoot();
+  if (pDVar1->submanager != (TGameSubManager *)0x0) {
+    pDVar1 = GetDMScriptRoot();
+    (**(code **)(**(int **)(*(int *)&pDVar1->submanager->field_0x68 + 0xf0) + 0xc))();
   }
   return;
 }
@@ -57,10 +57,10 @@ void __stdcall ClearGameManagerPickedObjects(void)
 void __stdcall DoGameManagerSelectionRebuildGUI(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_00741c90(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x68));
+  pDVar1 = GetDMScriptRoot();
+  FUN_00741c90(*(undefined4 *)&pDVar1->submanager->field_0x68);
   return;
 }
 
@@ -74,10 +74,10 @@ void __stdcall DoGameManagerSelectionRebuildGUI(void)
 void __stdcall GameManagerBeginSelection(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_007425e0(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x68));
+  pDVar1 = GetDMScriptRoot();
+  FUN_007425e0(*(undefined4 *)&pDVar1->submanager->field_0x68);
   return;
 }
 
@@ -92,17 +92,17 @@ void __stdcall GameManagerCancelBrush(void)
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   undefined4 uVar3;
   
   bVar1 = GameManagerIsBrushMode();
   if (bVar1) {
-    puVar2 = GetDMScriptRoot();
-    uVar3 = FUN_00742070(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x68));
+    pDVar2 = GetDMScriptRoot();
+    uVar3 = FUN_00742070(*(undefined4 *)&pDVar2->submanager->field_0x68);
     FUN_00795ccc(uVar3,1);
   }
-  puVar2 = GetDMScriptRoot();
-  FUN_00742890(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x68),1);
+  pDVar2 = GetDMScriptRoot();
+  FUN_00742890(*(undefined4 *)&pDVar2->submanager->field_0x68,1);
   return;
 }
 
@@ -116,10 +116,10 @@ void __stdcall GameManagerCancelBrush(void)
 void __stdcall GameManagerCancelSelection(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_00742628(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x68),1);
+  pDVar1 = GetDMScriptRoot();
+  FUN_00742628(*(undefined4 *)&pDVar1->submanager->field_0x68,1);
   return;
 }
 
@@ -133,10 +133,10 @@ void __stdcall GameManagerCancelSelection(void)
 void __stdcall GameManagerEndSelection(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_00742600(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x68));
+  pDVar1 = GetDMScriptRoot();
+  FUN_00742600(*(undefined4 *)&pDVar1->submanager->field_0x68);
   return;
 }
 
@@ -152,13 +152,13 @@ bool __stdcall GameManagerIsBrushMode(void)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   
-  puVar2 = GetDMScriptRoot();
-  cVar1 = FUN_007415a0(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x68),2);
+  pDVar2 = GetDMScriptRoot();
+  cVar1 = FUN_007415a0(*(undefined4 *)&pDVar2->submanager->field_0x68,2);
   if (cVar1 == '\0') {
-    puVar2 = GetDMScriptRoot();
-    cVar1 = FUN_007415a0(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x68),1);
+    pDVar2 = GetDMScriptRoot();
+    cVar1 = FUN_007415a0(*(undefined4 *)&pDVar2->submanager->field_0x68,1);
     if (cVar1 == '\0') {
       return false;
     }
@@ -177,10 +177,10 @@ bool __stdcall GameManagerIsSelectionMode(void)
 
 {
   undefined1 uVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   
-  puVar2 = GetDMScriptRoot();
-  uVar1 = FUN_007415a0(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x68),3);
+  pDVar2 = GetDMScriptRoot();
+  uVar1 = FUN_007415a0(*(undefined4 *)&pDVar2->submanager->field_0x68,3);
   return (bool)uVar1;
 }
 
@@ -195,13 +195,13 @@ bool __stdcall GameManagerIsStretchBrushMode(void)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   
-  puVar2 = GetDMScriptRoot();
-  cVar1 = FUN_007415a0(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x68),2);
+  pDVar2 = GetDMScriptRoot();
+  cVar1 = FUN_007415a0(*(undefined4 *)&pDVar2->submanager->field_0x68,2);
   if (cVar1 != '\0') {
-    puVar2 = GetDMScriptRoot();
-    cVar1 = FUN_00742a48(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x68));
+    pDVar2 = GetDMScriptRoot();
+    cVar1 = FUN_00742a48(*(undefined4 *)&pDVar2->submanager->field_0x68);
     if (cVar1 != '\0') {
       return true;
     }
@@ -219,12 +219,12 @@ bool __stdcall GameManagerIsStretchBrushMode(void)
 void __stdcall GameManagerStartBrush(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_00742a2c(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x68),0);
-  puVar1 = GetDMScriptRoot();
-  FUN_00742688(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x68));
+  pDVar1 = GetDMScriptRoot();
+  FUN_00742a2c(*(undefined4 *)&pDVar1->submanager->field_0x68,0);
+  pDVar1 = GetDMScriptRoot();
+  FUN_00742688(*(undefined4 *)&pDVar1->submanager->field_0x68);
   return;
 }
 
@@ -239,11 +239,11 @@ void __stdcall GameManagerStartSelection(char *smode)
 
 {
   undefined4 uVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   
   uVar1 = FUN_00846f5c(smode);
-  puVar2 = GetDMScriptRoot();
-  FUN_00742518(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x68),uVar1);
+  pDVar2 = GetDMScriptRoot();
+  FUN_00742518(*(undefined4 *)&pDVar2->submanager->field_0x68,uVar1);
   return;
 }
 
@@ -257,16 +257,16 @@ void __stdcall GameManagerStartSelection(char *smode)
 char * __stdcall GetGameManagerPickingMode(void)
 
 {
-  undefined *puVar1;
-  char *pcVar2;
+  int iVar1;
+  DMScriptRoot *pDVar2;
+  char *pcVar3;
   undefined4 in_stack_00000004;
   
-  puVar1 = GetDMScriptRoot();
-  pcVar2 = (char *)FUN_00846f3c(CONCAT31((int3)((uint)*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) >> 8)
-                                         ,*(undefined1 *)
-                                           (*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0x119)),
+  pDVar2 = GetDMScriptRoot();
+  iVar1 = *(int *)&pDVar2->submanager->field_0x68;
+  pcVar3 = (char *)FUN_00846f3c(CONCAT31((int3)((uint)iVar1 >> 8),*(undefined1 *)(iVar1 + 0x119)),
                                 in_stack_00000004);
-  return pcVar2;
+  return pcVar3;
 }
 
 
@@ -279,10 +279,10 @@ char * __stdcall GetGameManagerPickingMode(void)
 bool __stdcall GetGameManagerRestrictSelection(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  return (bool)*(undefined1 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0x11b);
+  pDVar1 = GetDMScriptRoot();
+  return (bool)*(undefined1 *)(*(int *)&pDVar1->submanager->field_0x68 + 0x11b);
 }
 
 
@@ -295,10 +295,10 @@ bool __stdcall GetGameManagerRestrictSelection(void)
 bool __stdcall GetGameManagerSelectionRebuildGUICommands(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  return (bool)*(undefined1 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 400);
+  pDVar1 = GetDMScriptRoot();
+  return (bool)*(undefined1 *)(*(int *)&pDVar1->submanager->field_0x68 + 400);
 }
 
 
@@ -314,21 +314,21 @@ GetGameManagerSelectionSettings
           (bool *pickgroups,bool pickgamemanagerplayer,bool pickplayableObject,bool pickfrustum)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   undefined3 in_stack_00000009;
   undefined3 in_stack_0000000d;
   undefined3 in_stack_00000011;
   
-  puVar1 = GetDMScriptRoot();
-  *pickgroups = *(bool *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0xf0) + 0x10);
-  puVar1 = GetDMScriptRoot();
+  pDVar1 = GetDMScriptRoot();
+  *pickgroups = *(bool *)(*(int *)(*(int *)&pDVar1->submanager->field_0x68 + 0xf0) + 0x10);
+  pDVar1 = GetDMScriptRoot();
   *_pickgamemanagerplayer =
-       *(undefined1 *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0xf0) + 0x11);
-  puVar1 = GetDMScriptRoot();
+       *(undefined1 *)(*(int *)(*(int *)&pDVar1->submanager->field_0x68 + 0xf0) + 0x11);
+  pDVar1 = GetDMScriptRoot();
   *_pickplayableObject =
-       *(undefined1 *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0xf0) + 0x12);
-  puVar1 = GetDMScriptRoot();
-  *_pickfrustum = *(undefined1 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0x11a);
+       *(undefined1 *)(*(int *)(*(int *)&pDVar1->submanager->field_0x68 + 0xf0) + 0x12);
+  pDVar1 = GetDMScriptRoot();
+  *_pickfrustum = *(undefined1 *)(*(int *)&pDVar1->submanager->field_0x68 + 0x11a);
   return;
 }
 
@@ -342,11 +342,12 @@ GetGameManagerSelectionSettings
 bool __stdcall GetGameManagerSelectionUseStep(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-  return (bool)*(undefined1 *)(*(int *)(puVar1 + 200) + 0xd0);
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+  return (bool)*(undefined1 *)(*(int *)(puVar2 + 200) + 0xd0);
 }
 
 
@@ -359,10 +360,10 @@ bool __stdcall GetGameManagerSelectionUseStep(void)
 void __stdcall SetGameManagerRestrictSelection(bool value)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  *(bool *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0x11b) = value;
+  pDVar1 = GetDMScriptRoot();
+  *(bool *)(*(int *)&pDVar1->submanager->field_0x68 + 0x11b) = value;
   return;
 }
 
@@ -376,10 +377,10 @@ void __stdcall SetGameManagerRestrictSelection(bool value)
 void __stdcall SetGameManagerSelectionRebuildGUICommands(bool rebuild)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  *(bool *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 400) = rebuild;
+  pDVar1 = GetDMScriptRoot();
+  *(bool *)(*(int *)&pDVar1->submanager->field_0x68 + 400) = rebuild;
   return;
 }
 
@@ -396,17 +397,17 @@ SetGameManagerSelectionSettings
           (bool pickgroups,bool pickgamemanagerplayer,bool pickplayableObject,bool pickfrustum)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  *(bool *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0xf0) + 0x10) = pickgroups;
-  puVar1 = GetDMScriptRoot();
-  *(bool *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0xf0) + 0x11) =
-       pickgamemanagerplayer;
-  puVar1 = GetDMScriptRoot();
-  *(bool *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0xf0) + 0x12) = pickplayableObject;
-  puVar1 = GetDMScriptRoot();
-  *(bool *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0x11a) = pickfrustum;
+  pDVar1 = GetDMScriptRoot();
+  *(bool *)(*(int *)(*(int *)&pDVar1->submanager->field_0x68 + 0xf0) + 0x10) = pickgroups;
+  pDVar1 = GetDMScriptRoot();
+  *(bool *)(*(int *)(*(int *)&pDVar1->submanager->field_0x68 + 0xf0) + 0x11) = pickgamemanagerplayer
+  ;
+  pDVar1 = GetDMScriptRoot();
+  *(bool *)(*(int *)(*(int *)&pDVar1->submanager->field_0x68 + 0xf0) + 0x12) = pickplayableObject;
+  pDVar1 = GetDMScriptRoot();
+  *(bool *)(*(int *)&pDVar1->submanager->field_0x68 + 0x11a) = pickfrustum;
   return;
 }
 
@@ -420,11 +421,12 @@ SetGameManagerSelectionSettings
 void __stdcall SetGameManagerSelectionUseStep(bool value)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-  *(bool *)(*(int *)(puVar1 + 200) + 0xd0) = value;
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+  *(bool *)(*(int *)(puVar2 + 200) + 0xd0) = value;
   return;
 }
 
@@ -438,10 +440,10 @@ void __stdcall SetGameManagerSelectionUseStep(bool value)
 void __stdcall SetGameManagerStretchTargetMode(bool btargetmode)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_00742a2c(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x68),btargetmode);
+  pDVar1 = GetDMScriptRoot();
+  FUN_00742a2c(*(undefined4 *)&pDVar1->submanager->field_0x68,btargetmode);
   return;
 }
 

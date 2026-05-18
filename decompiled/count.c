@@ -19,7 +19,7 @@
 // =============================================================== //
 
 // --- CountGroup  @00660e14  body=59  c=0/4 ---
-//   callees: FUN_00425ddc, GetDMScriptRoot, GetPlayersCollection, _PlayersCollection_FindByName
+//   callees: GetDMScriptRoot, GetPlayersCollection, _Collection_Count, _PlayersCollection_FindByName
 
 
 /* DWS-native: function CountGroup(const playername: String): Integer */
@@ -27,31 +27,32 @@
 int __stdcall CountGroup(char *playername)
 
 {
-  undefined *puVar1;
-  int iVar2;
+  TGameSubManager *pTVar1;
+  undefined *puVar2;
+  int iVar3;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetPlayersCollection(puVar1);
-  if (puVar1 == (undefined *)0x0) {
-    iVar2 = 0;
+  pTVar1 = (TGameSubManager *)GetDMScriptRoot();
+  puVar2 = GetPlayersCollection(pTVar1);
+  if (puVar2 == (undefined *)0x0) {
+    iVar3 = 0;
   }
   else {
-    puVar1 = GetDMScriptRoot();
-    puVar1 = GetPlayersCollection(puVar1);
-    iVar2 = _PlayersCollection_FindByName(puVar1,playername);
+    pTVar1 = (TGameSubManager *)GetDMScriptRoot();
+    puVar2 = GetPlayersCollection(pTVar1);
+    iVar3 = _PlayersCollection_FindByName(puVar2,playername);
   }
-  if (iVar2 == 0) {
-    iVar2 = 0;
+  if (iVar3 == 0) {
+    iVar3 = 0;
   }
   else {
-    iVar2 = FUN_00425ddc(*(undefined4 *)(iVar2 + 0x30));
+    iVar3 = _Collection_Count(*(undefined4 *)(iVar3 + 0x30));
   }
-  return iVar2;
+  return iVar3;
 }
 
 
 // --- CountGroupByHandle  @00660e50  body=54  c=0/4 ---
-//   callees: FUN_00425ddc, GetDMScriptRoot, GetPlayersCollection, ValidatePlayerHandle
+//   callees: GetDMScriptRoot, GetPlayersCollection, ValidatePlayerHandle, _Collection_Count
 
 
 /* DWS-native: function CountGroupByHandle(playerhandle: Integer): Integer */
@@ -59,24 +60,26 @@ int __stdcall CountGroup(char *playername)
 int __stdcall CountGroupByHandle(int playerhandle)
 
 {
+  TGameSubManager *submanager;
   undefined *puVar1;
+  DMScriptRoot *root;
   TPlayer *pTVar2;
   int iVar3;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetPlayersCollection(puVar1);
+  submanager = (TGameSubManager *)GetDMScriptRoot();
+  puVar1 = GetPlayersCollection(submanager);
   if (puVar1 == (undefined *)0x0) {
     pTVar2 = (TPlayer *)0x0;
   }
   else {
-    puVar1 = GetDMScriptRoot();
-    pTVar2 = ValidatePlayerHandle(puVar1,playerhandle);
+    root = GetDMScriptRoot();
+    pTVar2 = ValidatePlayerHandle((undefined *)root,playerhandle);
   }
   if (pTVar2 == (TPlayer *)0x0) {
     iVar3 = 0;
   }
   else {
-    iVar3 = FUN_00425ddc(*(undefined4 *)&pTVar2->field_0x30);
+    iVar3 = _Collection_Count(*(undefined4 *)&pTVar2->field_0x30);
   }
   return iVar3;
 }
@@ -91,17 +94,17 @@ int __stdcall CountGroupByHandle(int playerhandle)
 int __stdcall CountLocaleTableList(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_005de0bc(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x13c));
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_005de0bc(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x50 + 0x13c));
   return iVar2;
 }
 
 
 // --- CountOfAIRegions  @006a9d60  body=36  c=0/3 ---
-//   callees: FUN_00425ddc, GetAIRegionManager, GetDMScriptRoot
+//   callees: GetAIRegionManager, GetDMScriptRoot, _Collection_Count
 
 
 /* DWS-native: function CountOfAIRegions(): Integer */
@@ -117,7 +120,7 @@ int __stdcall CountOfAIRegions(void)
   if (puVar1 != (undefined *)0x0) {
     GetDMScriptRoot();
     puVar1 = GetAIRegionManager();
-    iVar2 = FUN_00425ddc(*(undefined4 *)(puVar1 + 0x34));
+    iVar2 = _Collection_Count(*(undefined4 *)(puVar1 + 0x34));
     return iVar2;
   }
   return 0;
@@ -133,11 +136,11 @@ int __stdcall CountOfAIRegions(void)
 int __stdcall GetCountEditManagerPickedObjects(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0075e0f4(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 100) + 0x164));
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0075e0f4(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x64 + 0x164));
   return iVar2;
 }
 
@@ -151,11 +154,11 @@ int __stdcall GetCountEditManagerPickedObjects(void)
 int __stdcall GetCountGameManagerPickedObjects(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0075e0f4(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x68) + 0xf0));
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0075e0f4(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x68 + 0xf0));
   return iVar2;
 }
 
@@ -170,14 +173,14 @@ int __stdcall GetCountGameManagerPickedObjects(void)
 int __stdcall GetCountMeshesOfObjectByIndex(char *racename,int index)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   undefined4 uVar2;
   int iVar3;
   int iVar4;
   int iVar5;
   
-  puVar1 = GetDMScriptRoot();
-  uVar2 = FUN_00710068(*(undefined4 *)(puVar1 + 0x4c));
+  pDVar1 = GetDMScriptRoot();
+  uVar2 = FUN_00710068(pDVar1->submanager);
   iVar3 = FUN_00572df0(uVar2,racename);
   if (iVar3 == 0) {
     iVar3 = 0;
@@ -206,12 +209,12 @@ int __stdcall GetCountMeshesOfObjectByIndex(char *racename,int index)
 int __stdcall GetCountOfObjectsByRaceName(char *racename)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   undefined4 uVar2;
   int iVar3;
   
-  puVar1 = GetDMScriptRoot();
-  uVar2 = FUN_00710068(*(undefined4 *)(puVar1 + 0x4c));
+  pDVar1 = GetDMScriptRoot();
+  uVar2 = FUN_00710068(pDVar1->submanager);
   iVar3 = FUN_00572df0(uVar2,racename);
   if (iVar3 == 0) {
     iVar3 = 0;
@@ -232,16 +235,17 @@ int __stdcall GetCountOfObjectsByRaceName(char *racename)
 int __stdcall GetCountOfPlayers(void)
 
 {
-  undefined *puVar1;
-  int iVar2;
+  TGameSubManager *pTVar1;
+  undefined *puVar2;
+  int iVar3;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetPlayersCollection(puVar1);
-  if (puVar1 != (undefined *)0x0) {
-    puVar1 = GetDMScriptRoot();
-    GetPlayersCollection(puVar1);
-    iVar2 = _PlayersCollection_Count();
-    return iVar2;
+  pTVar1 = (TGameSubManager *)GetDMScriptRoot();
+  puVar2 = GetPlayersCollection(pTVar1);
+  if (puVar2 != (undefined *)0x0) {
+    pTVar1 = (TGameSubManager *)GetDMScriptRoot();
+    GetPlayersCollection(pTVar1);
+    iVar3 = _PlayersCollection_Count();
+    return iVar3;
   }
   return 0;
 }
@@ -256,13 +260,13 @@ int __stdcall GetCountOfPlayers(void)
 int __stdcall GetCountOfRaces(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int unaff_EBX;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(puVar1 + 0x4c) != 0) {
-    puVar1 = GetDMScriptRoot();
-    FUN_00710068(*(undefined4 *)(puVar1 + 0x4c));
+  pDVar1 = GetDMScriptRoot();
+  if (pDVar1->submanager != (TGameSubManager *)0x0) {
+    pDVar1 = GetDMScriptRoot();
+    FUN_00710068(pDVar1->submanager);
     unaff_EBX = FUN_00572ee0();
   }
   return unaff_EBX;
@@ -279,15 +283,15 @@ int __stdcall GetCountOfRaces(void)
 int __stdcall GetCountUseableMaterialsOfObjectByIndex(char *racename,int index,int indexmesh)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   undefined4 uVar2;
   int iVar3;
   int iVar4;
   int *piVar5;
   int iVar6;
   
-  puVar1 = GetDMScriptRoot();
-  uVar2 = FUN_00710068(*(undefined4 *)(puVar1 + 0x4c));
+  pDVar1 = GetDMScriptRoot();
+  uVar2 = FUN_00710068(pDVar1->submanager);
   iVar3 = FUN_00572df0(uVar2,racename);
   if (iVar3 == 0) {
     iVar3 = 0;

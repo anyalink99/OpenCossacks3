@@ -28,16 +28,16 @@ bool __stdcall GetPatternInvMaskStand(char *patternname)
 
 {
   undefined1 uVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  if (*(int *)(puVar2 + 0x4c) == 0) {
+  pDVar2 = GetDMScriptRoot();
+  if (pDVar2->submanager == (TGameSubManager *)0x0) {
     uVar1 = 0;
   }
   else {
-    puVar2 = GetDMScriptRoot();
-    iVar3 = FUN_0075d11c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x168),
+    pDVar2 = GetDMScriptRoot();
+    iVar3 = FUN_0075d11c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x168),
                          patternname);
     if (iVar3 == 0) {
       uVar1 = 0;
@@ -60,16 +60,16 @@ bool __stdcall GetPatternMapValue(int i,int j)
 
 {
   undefined1 uVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   
-  puVar2 = GetDMScriptRoot();
-  if (*(int *)(puVar2 + 0x4c) == 0) {
+  pDVar2 = GetDMScriptRoot();
+  if (pDVar2->submanager == (TGameSubManager *)0x0) {
     uVar1 = 0;
   }
   else {
-    puVar2 = GetDMScriptRoot();
+    pDVar2 = GetDMScriptRoot();
     uVar1 = FUN_00764dd4(*(undefined4 *)
-                          (*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x168) + 8),i,j);
+                          (*(int *)(*(int *)&pDVar2->submanager->field_0x50 + 0x168) + 8),i,j);
   }
   return (bool)uVar1;
 }
@@ -84,16 +84,16 @@ bool __stdcall GetPatternMapValue(int i,int j)
 int __stdcall GetPatternMaskHeight(char *patternname)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(puVar1 + 0x4c) == 0) {
+  pDVar1 = GetDMScriptRoot();
+  if (pDVar1->submanager == (TGameSubManager *)0x0) {
     iVar2 = 0;
   }
   else {
-    puVar1 = GetDMScriptRoot();
-    iVar2 = FUN_0075d11c(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x168),
+    pDVar1 = GetDMScriptRoot();
+    iVar2 = FUN_0075d11c(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x50 + 0x168),
                          patternname);
     if (iVar2 == 0) {
       iVar2 = 0;
@@ -116,16 +116,16 @@ bool __stdcall GetPatternMaskStand(char *patternname)
 
 {
   undefined1 uVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  if (*(int *)(puVar2 + 0x4c) == 0) {
+  pDVar2 = GetDMScriptRoot();
+  if (pDVar2->submanager == (TGameSubManager *)0x0) {
     uVar1 = 0;
   }
   else {
-    puVar2 = GetDMScriptRoot();
-    iVar3 = FUN_0075d11c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x168),
+    pDVar2 = GetDMScriptRoot();
+    iVar3 = FUN_0075d11c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x168),
                          patternname);
     if (iVar3 == 0) {
       uVar1 = 0;
@@ -148,16 +148,16 @@ bool __stdcall GetPatternMaskValue(char *patternname,int i,int j)
 
 {
   undefined1 uVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  if (*(int *)(puVar2 + 0x4c) == 0) {
+  pDVar2 = GetDMScriptRoot();
+  if (pDVar2->submanager == (TGameSubManager *)0x0) {
     uVar1 = 0;
   }
   else {
-    puVar2 = GetDMScriptRoot();
-    iVar3 = FUN_0075d11c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x168),
+    pDVar2 = GetDMScriptRoot();
+    iVar3 = FUN_0075d11c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x168),
                          patternname);
     if (iVar3 == 0) {
       uVar1 = 0;
@@ -179,16 +179,16 @@ bool __stdcall GetPatternMaskValue(char *patternname,int i,int j)
 int __stdcall GetPatternMaskWidth(char *patternname)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(puVar1 + 0x4c) == 0) {
+  pDVar1 = GetDMScriptRoot();
+  if (pDVar1->submanager == (TGameSubManager *)0x0) {
     iVar2 = 0;
   }
   else {
-    puVar1 = GetDMScriptRoot();
-    iVar2 = FUN_0075d11c(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x168),
+    pDVar1 = GetDMScriptRoot();
+    iVar2 = FUN_0075d11c(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x50 + 0x168),
                          patternname);
     if (iVar2 == 0) {
       iVar2 = 0;
@@ -210,17 +210,17 @@ int __stdcall GetPatternMaskWidth(char *patternname)
 float __stdcall GetPatternOffsetX(char *patternname)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   float fVar3;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(puVar1 + 0x4c) == 0) {
+  pDVar1 = GetDMScriptRoot();
+  if (pDVar1->submanager == (TGameSubManager *)0x0) {
     fVar3 = 0.0;
   }
   else {
-    puVar1 = GetDMScriptRoot();
-    iVar2 = FUN_0075d11c(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x168),
+    pDVar1 = GetDMScriptRoot();
+    iVar2 = FUN_0075d11c(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x50 + 0x168),
                          patternname);
     if (iVar2 == 0) {
       fVar3 = 0.0;
@@ -242,17 +242,17 @@ float __stdcall GetPatternOffsetX(char *patternname)
 float __stdcall GetPatternOffsetZ(char *patternname)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   float fVar3;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(puVar1 + 0x4c) == 0) {
+  pDVar1 = GetDMScriptRoot();
+  if (pDVar1->submanager == (TGameSubManager *)0x0) {
     fVar3 = 0.0;
   }
   else {
-    puVar1 = GetDMScriptRoot();
-    iVar2 = FUN_0075d11c(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x168),
+    pDVar1 = GetDMScriptRoot();
+    iVar2 = FUN_0075d11c(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x50 + 0x168),
                          patternname);
     if (iVar2 == 0) {
       fVar3 = 0.0;
@@ -274,16 +274,16 @@ float __stdcall GetPatternOffsetZ(char *patternname)
 char * __stdcall GetPatternPlayerName(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   char **in_stack_00000004;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(puVar1 + 0x4c) == 0) {
+  pDVar1 = GetDMScriptRoot();
+  if (pDVar1->submanager == (TGameSubManager *)0x0) {
     in_stack_00000004 = (char **)_System_LStrClr(in_stack_00000004);
   }
   else {
-    puVar1 = GetDMScriptRoot();
-    _System_LStrAsg(in_stack_00000004,*(char **)(*(int *)(puVar1 + 0x4c) + 0x48));
+    pDVar1 = GetDMScriptRoot();
+    _System_LStrAsg(in_stack_00000004,*(char **)&pDVar1->submanager->field_0x48);
   }
   return (char *)in_stack_00000004;
 }
@@ -299,16 +299,16 @@ void __stdcall ResetPatternMap(bool val)
 
 {
   int iVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   int iVar4;
   int local_c;
   int local_8;
   
-  puVar2 = GetDMScriptRoot();
-  if (*(int *)(puVar2 + 0x4c) != 0) {
-    puVar2 = GetDMScriptRoot();
-    iVar1 = *(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x168) + 8);
+  pDVar2 = GetDMScriptRoot();
+  if (pDVar2->submanager != (TGameSubManager *)0x0) {
+    pDVar2 = GetDMScriptRoot();
+    iVar1 = *(int *)(*(int *)(*(int *)&pDVar2->submanager->field_0x50 + 0x168) + 8);
     local_c = *(int *)(iVar1 + 0xa4);
     if (-1 < local_c + -1) {
       local_8 = 0;
@@ -340,7 +340,7 @@ void __stdcall ResetPatternMap(bool val)
 void __stdcall SetPatternPlayerName(char *name)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_10;
   undefined1 *puStack_c;
@@ -352,10 +352,10 @@ void __stdcall SetPatternPlayerName(char *name)
   uStack_10 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_10;
   puStack_8 = &stack0xfffffffc;
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(puVar1 + 0x4c) != 0) {
-    puVar1 = GetDMScriptRoot();
-    _System_LStrAsg((char **)(*(int *)(puVar1 + 0x4c) + 0x48),name);
+  pDVar1 = GetDMScriptRoot();
+  if (pDVar1->submanager != (TGameSubManager *)0x0) {
+    pDVar1 = GetDMScriptRoot();
+    _System_LStrAsg((char **)&pDVar1->submanager->field_0x48,name);
   }
   *in_FS_OFFSET = uStack_10;
   puStack_8 = &LAB_006b8164;

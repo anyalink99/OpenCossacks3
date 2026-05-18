@@ -28,13 +28,13 @@
 int __stdcall AddLocaleTableList(char *id,char *filename)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_005de0bc(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x13c));
-  puVar1 = GetDMScriptRoot();
-  FUN_005ddfd0(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x13c),id,filename);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_005de0bc(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x50 + 0x13c));
+  pDVar1 = GetDMScriptRoot();
+  FUN_005ddfd0(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x50 + 0x13c),id,filename);
   return iVar2;
 }
 
@@ -48,15 +48,15 @@ int __stdcall AddLocaleTableList(char *id,char *filename)
 void __stdcall DeleteLocaleTableList(int ind)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
   if (-1 < ind) {
-    puVar1 = GetDMScriptRoot();
-    iVar2 = FUN_005de0bc(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x13c));
+    pDVar1 = GetDMScriptRoot();
+    iVar2 = FUN_005de0bc(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x50 + 0x13c));
     if (ind < iVar2) {
-      puVar1 = GetDMScriptRoot();
-      FUN_005de0b0(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x13c),ind);
+      pDVar1 = GetDMScriptRoot();
+      FUN_005de0b0(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x50 + 0x13c),ind);
     }
   }
   return;
@@ -72,12 +72,12 @@ void __stdcall DeleteLocaleTableList(int ind)
 char * __stdcall GetLocaleTableFileName(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   char *pcVar2;
   undefined4 in_stack_00000004;
   
-  puVar1 = GetDMScriptRoot();
-  pcVar2 = (char *)FUN_00753d44(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x50),in_stack_00000004);
+  pDVar1 = GetDMScriptRoot();
+  pcVar2 = (char *)FUN_00753d44(*(undefined4 *)&pDVar1->submanager->field_0x50,in_stack_00000004);
   return pcVar2;
 }
 
@@ -91,12 +91,12 @@ char * __stdcall GetLocaleTableFileName(void)
 char * __stdcall GetLocaleTableItem(char *skey)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   char *pcVar2;
   undefined4 in_stack_00000008;
   
-  puVar1 = GetDMScriptRoot();
-  pcVar2 = (char *)FUN_005ddbe8(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x138),
+  pDVar1 = GetDMScriptRoot();
+  pcVar2 = (char *)FUN_005ddbe8(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x50 + 0x138),
                                 in_stack_00000008,skey);
   return pcVar2;
 }
@@ -111,12 +111,12 @@ char * __stdcall GetLocaleTableItem(char *skey)
 char * __stdcall GetLocaleTableListFileName(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   char *pcVar2;
   undefined4 in_stack_00000004;
   
-  puVar1 = GetDMScriptRoot();
-  pcVar2 = (char *)FUN_00753ca0(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x50),in_stack_00000004);
+  pDVar1 = GetDMScriptRoot();
+  pcVar2 = (char *)FUN_00753ca0(*(undefined4 *)&pDVar1->submanager->field_0x50,in_stack_00000004);
   return pcVar2;
 }
 
@@ -131,16 +131,16 @@ char * __stdcall GetLocaleTableListItemByID(char *sid,char *skey)
 
 {
   int iVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   undefined4 uVar3;
   char *pcVar4;
   undefined4 in_stack_0000000c;
   
-  puVar2 = GetDMScriptRoot();
-  iVar1 = *(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x13c);
+  pDVar2 = GetDMScriptRoot();
+  iVar1 = *(int *)(*(int *)&pDVar2->submanager->field_0x50 + 0x13c);
   uVar3 = CONCAT31((int3)((uint)iVar1 >> 8),*(undefined1 *)(iVar1 + 0x10));
-  puVar2 = GetDMScriptRoot();
-  pcVar4 = (char *)FUN_005de22c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x13c),
+  pDVar2 = GetDMScriptRoot();
+  pcVar4 = (char *)FUN_005de22c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x13c),
                                 skey,in_stack_0000000c,sid,uVar3);
   return pcVar4;
 }
@@ -157,16 +157,16 @@ char * __stdcall GetLocaleTableListItemByIndex(int ind,char *skey)
 
 {
   int iVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   undefined4 uVar3;
   char *pcVar4;
   undefined4 in_stack_0000000c;
   
-  puVar2 = GetDMScriptRoot();
-  iVar1 = *(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x13c);
+  pDVar2 = GetDMScriptRoot();
+  iVar1 = *(int *)(*(int *)&pDVar2->submanager->field_0x50 + 0x13c);
   uVar3 = CONCAT31((int3)((uint)iVar1 >> 8),*(undefined1 *)(iVar1 + 0x10));
-  puVar2 = GetDMScriptRoot();
-  pcVar4 = (char *)FUN_005de18c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x13c),
+  pDVar2 = GetDMScriptRoot();
+  pcVar4 = (char *)FUN_005de18c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x13c),
                                 skey,in_stack_0000000c,ind,uVar3);
   return pcVar4;
 }
@@ -181,15 +181,15 @@ char * __stdcall GetLocaleTableListItemByIndex(int ind,char *skey)
 bool __stdcall GetLocaleTableListUseTags(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  return (bool)*(undefined1 *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x13c) + 0x10);
+  pDVar1 = GetDMScriptRoot();
+  return (bool)*(undefined1 *)(*(int *)(*(int *)&pDVar1->submanager->field_0x50 + 0x13c) + 0x10);
 }
 
 
 // --- SaveLocaleTableList  @006ae85c  body=314  c=0/10 ---
-//   callees: FUN_00405498, FUN_005ddac8, FUN_005ddb8c, FUN_005dddb0, FUN_005de0bc, FUN_005de178, FUN_008467ec, GetDMScriptRoot, ... +2 more
+//   callees: FUN_005ddac8, FUN_005ddb8c, FUN_005dddb0, FUN_005de0bc, FUN_005de178, FUN_008467ec, GetDMScriptRoot, _System_IntfCopy, ... +2 more
 
 
 /* DWS-native: procedure SaveLocaleTableList(const ind: Integer; const filename: String) */
@@ -198,7 +198,7 @@ void __stdcall SaveLocaleTableList(int ind,char *filename)
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   undefined4 uVar4;
   undefined4 *in_FS_OFFSET;
@@ -217,38 +217,38 @@ void __stdcall SaveLocaleTableList(int ind,char *filename)
   uStack_20 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_20;
   if (-1 < ind) {
-    puVar2 = GetDMScriptRoot();
-    iVar3 = FUN_005de0bc(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x13c));
+    pDVar2 = GetDMScriptRoot();
+    iVar3 = FUN_005de0bc(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x13c));
     if (ind < iVar3) {
       if (filename == (char *)0x0) {
-        puVar2 = GetDMScriptRoot();
-        iVar3 = FUN_005de178(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x13c),ind);
-        FUN_00405498(&local_8,*(undefined4 *)(iVar3 + 8));
+        pDVar2 = GetDMScriptRoot();
+        iVar3 = FUN_005de178(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x13c),ind);
+        _System_IntfCopy(&local_8,*(undefined4 *)(iVar3 + 8));
       }
       else {
-        FUN_00405498(&local_8,filename);
+        _System_IntfCopy(&local_8,filename);
       }
       if (local_8 != 0) {
         FUN_008467ec(local_8,&local_c);
         bVar1 = _System_LStrEqu(local_c,"txt");
         if (bVar1) {
-          puVar2 = GetDMScriptRoot();
-          uVar4 = FUN_005de178(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x13c),ind
-                              );
+          pDVar2 = GetDMScriptRoot();
+          uVar4 = FUN_005de178(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x13c),ind)
+          ;
           FUN_005dddb0(uVar4,local_8);
         }
         else {
           FUN_008467ec(local_8,&local_10);
           bVar1 = _System_LStrEqu(local_10,"csv");
           if (bVar1) {
-            puVar2 = GetDMScriptRoot();
-            uVar4 = FUN_005de178(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x13c),
+            pDVar2 = GetDMScriptRoot();
+            uVar4 = FUN_005de178(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x13c),
                                  ind);
             FUN_005ddb8c(uVar4,local_8,1);
           }
           else {
-            puVar2 = GetDMScriptRoot();
-            uVar4 = FUN_005de178(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x13c),
+            pDVar2 = GetDMScriptRoot();
+            uVar4 = FUN_005de178(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x13c),
                                  ind);
             FUN_005ddac8(uVar4,local_8);
           }
@@ -273,10 +273,10 @@ void __stdcall SaveLocaleTableList(int ind,char *filename)
 void __stdcall SetLocaleTableFileName(char *val)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_00753cbc(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x50),val);
+  pDVar1 = GetDMScriptRoot();
+  FUN_00753cbc(*(undefined4 *)&pDVar1->submanager->field_0x50,val);
   return;
 }
 
@@ -290,10 +290,10 @@ void __stdcall SetLocaleTableFileName(char *val)
 void __stdcall SetLocaleTableListFileName(char *val)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_00753c18(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x50),val);
+  pDVar1 = GetDMScriptRoot();
+  FUN_00753c18(*(undefined4 *)&pDVar1->submanager->field_0x50,val);
   return;
 }
 
@@ -307,10 +307,10 @@ void __stdcall SetLocaleTableListFileName(char *val)
 void __stdcall SetLocaleTableListUseTags(bool val)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  *(bool *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x13c) + 0x10) = val;
+  pDVar1 = GetDMScriptRoot();
+  *(bool *)(*(int *)(*(int *)&pDVar1->submanager->field_0x50 + 0x13c) + 0x10) = val;
   return;
 }
 

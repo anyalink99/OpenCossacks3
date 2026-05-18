@@ -60,12 +60,11 @@ void __stdcall GetPFXPerlinPFXManagerAcceleration(char *managername,float *x,flo
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if (iVar3 != 0) {
     cVar1 = FUN_0075f3c0(iVar3);
     if (cVar1 == '\x01') {
@@ -89,12 +88,11 @@ float __stdcall GetPFXPerlinPFXManagerAspectRatio(char *managername)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if ((iVar3 != 0) && (cVar1 = FUN_0075f3c0(iVar3), cVar1 == '\x01')) {
     return *(float *)(*(int *)(iVar3 + 0x10) + 0xe8);
   }
@@ -112,13 +110,13 @@ char * __stdcall GetPFXPerlinPFXManagerBlendingMode(char *managername)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   char *pcVar4;
   undefined4 in_stack_00000008;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),
                        in_stack_00000008);
   if ((iVar3 != 0) && (cVar1 = FUN_0075f3c0(iVar3), cVar1 == '\x01')) {
     _System_LStrAsg((char **)managername,
@@ -141,12 +139,11 @@ float __stdcall GetPFXPerlinPFXManagerBrightness(char *managername)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if ((iVar3 != 0) && (cVar1 = FUN_0075f3c0(iVar3), cVar1 == '\x01')) {
     return *(float *)(*(int *)(iVar3 + 0x10) + 0x11c);
   }
@@ -164,13 +161,13 @@ char * __stdcall GetPFXPerlinPFXManagerColorMode(char *managername)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   char *pcVar4;
   undefined4 in_stack_00000008;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),
                        in_stack_00000008);
   if ((iVar3 != 0) && (cVar1 = FUN_0075f3c0(iVar3), cVar1 == '\x01')) {
     _System_LStrAsg((char **)managername,
@@ -193,12 +190,11 @@ bool __stdcall GetPFXPerlinPFXManagerExisted(char *managername)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if ((iVar3 != 0) && (cVar1 = FUN_0075f3c0(iVar3), cVar1 == '\x01')) {
     return true;
   }
@@ -216,12 +212,11 @@ float __stdcall GetPFXPerlinPFXManagerFriction(char *managername)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if ((iVar3 != 0) && (cVar1 = FUN_0075f3c0(iVar3), cVar1 == '\x01')) {
     return *(float *)(*(int *)(iVar3 + 0x10) + 0x6c);
   }
@@ -239,12 +234,11 @@ float __stdcall GetPFXPerlinPFXManagerGamma(char *managername)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if ((iVar3 != 0) && (cVar1 = FUN_0075f3c0(iVar3), cVar1 == '\x01')) {
     return *(float *)(*(int *)(iVar3 + 0x10) + 0x120);
   }
@@ -262,12 +256,11 @@ bool __stdcall GetPFXPerlinPFXManagerMixLSDiff0(char *managername)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if ((iVar3 != 0) && (cVar1 = FUN_0075f3c0(iVar3), cVar1 == '\x01')) {
     return (bool)*(undefined1 *)(*(int *)(iVar3 + 0x10) + 0xa0);
   }
@@ -285,12 +278,11 @@ float __stdcall GetPFXPerlinPFXManagerMixLSDiff0Factor(char *managername)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if ((iVar3 != 0) && (cVar1 = FUN_0075f3c0(iVar3), cVar1 == '\x01')) {
     return *(float *)(*(int *)(iVar3 + 0x10) + 0xa4);
   }
@@ -308,12 +300,11 @@ int __stdcall GetPFXPerlinPFXManagerNoiseAmplitude(char *managername)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if ((iVar3 != 0) && (cVar1 = FUN_0075f3c0(iVar3), cVar1 == '\x01')) {
     return *(int *)(*(int *)(iVar3 + 0x10) + 0x114);
   }
@@ -331,12 +322,11 @@ int __stdcall GetPFXPerlinPFXManagerNoiseScale(char *managername)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if ((iVar3 != 0) && (cVar1 = FUN_0075f3c0(iVar3), cVar1 == '\x01')) {
     return *(int *)(*(int *)(iVar3 + 0x10) + 0x110);
   }
@@ -354,12 +344,11 @@ int __stdcall GetPFXPerlinPFXManagerNoiseSeed(char *managername)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if ((iVar3 != 0) && (cVar1 = FUN_0075f3c0(iVar3), cVar1 == '\x01')) {
     return *(int *)(*(int *)(iVar3 + 0x10) + 0x10c);
   }
@@ -377,12 +366,11 @@ int __stdcall GetPFXPerlinPFXManagerParticleCount(char *managername)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if ((iVar3 != 0) && (cVar1 = FUN_0075f3c0(iVar3), cVar1 == '\x01')) {
     iVar3 = (**(code **)(**(int **)(iVar3 + 0x10) + 0x50))();
     return iVar3;
@@ -400,13 +388,12 @@ int __stdcall GetPFXPerlinPFXManagerParticleCount(char *managername)
 float __stdcall GetPFXPerlinPFXManagerParticleSize(char *managername)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   float fVar3;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x50 + 0x88),managername);
   fVar3 = 0.0;
   if ((iVar2 != 0) && (fVar3 = (float)FUN_0075f3c0(iVar2), SUB41(fVar3,0) == '\x01')) {
     fVar3 = *(float *)(*(int *)(iVar2 + 0x10) + 0x9c);
@@ -425,12 +412,11 @@ float __stdcall GetPFXPerlinPFXManagerRotation(char *managername)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if ((iVar3 != 0) && (cVar1 = FUN_0075f3c0(iVar3), cVar1 == '\x01')) {
     return *(float *)(*(int *)(iVar3 + 0x10) + 0xec);
   }
@@ -449,13 +435,13 @@ char * __stdcall GetPFXPerlinPFXManagerShareLibMaterialName(char *managername)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   char *pcVar4;
   undefined4 in_stack_00000008;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),
                        in_stack_00000008);
   if ((iVar3 != 0) && (cVar1 = FUN_0075f3c0(iVar3), cVar1 == '\x01')) {
     _System_LStrAsg((char **)managername,*(char **)(*(int *)(iVar3 + 0x10) + 0xf8));
@@ -476,12 +462,11 @@ float __stdcall GetPFXPerlinPFXManagerSmoothness(char *managername)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if ((iVar3 != 0) && (cVar1 = FUN_0075f3c0(iVar3), cVar1 == '\x01')) {
     return *(float *)(*(int *)(iVar3 + 0x10) + 0x118);
   }
@@ -500,13 +485,13 @@ char * __stdcall GetPFXPerlinPFXManagerSpritesPerTexture(char *managername)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   char *pcVar4;
   undefined4 in_stack_00000008;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),
                        in_stack_00000008);
   if ((iVar3 != 0) && (cVar1 = FUN_0075f3c0(iVar3), cVar1 == '\x01')) {
     _System_LStrAsg((char **)managername,
@@ -529,12 +514,11 @@ int __stdcall GetPFXPerlinPFXManagerTexMapSize(char *managername)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if ((iVar3 != 0) && (cVar1 = FUN_0075f3c0(iVar3), cVar1 == '\x01')) {
     return *(int *)(*(int *)(iVar3 + 0x10) + 0x108);
   }
@@ -552,12 +536,11 @@ bool __stdcall GetPFXPerlinPFXManagerZSort(char *managername)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if ((iVar3 != 0) && (cVar1 = FUN_0075f3c0(iVar3), cVar1 == '\x01')) {
     return (bool)*(undefined1 *)(*(int *)(iVar3 + 0x10) + 0x5e);
   }
@@ -575,12 +558,11 @@ bool __stdcall GetPFXPerlinPFXManagerZTest(char *managername)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if ((iVar3 != 0) && (cVar1 = FUN_0075f3c0(iVar3), cVar1 == '\x01')) {
     return (bool)*(undefined1 *)(*(int *)(iVar3 + 0x10) + 0x5c);
   }
@@ -599,15 +581,14 @@ void __stdcall SetPFXPerlinPFXManagerAcceleration(char *managername,float x,floa
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   undefined4 extraout_ECX;
   undefined4 extraout_ECX_00;
   undefined4 extraout_ECX_01;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if (iVar3 != 0) {
     cVar1 = FUN_0075f3c0(iVar3);
     if (cVar1 == '\x01') {
@@ -631,12 +612,11 @@ void __stdcall SetPFXPerlinPFXManagerAspectRatio(char *managername,float val)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if (iVar3 != 0) {
     cVar1 = FUN_0075f3c0(iVar3);
     if (cVar1 == '\x01') {
@@ -659,12 +639,11 @@ void __stdcall SetPFXPerlinPFXManagerBlendingMode(char *managername,char *val)
 {
   char cVar1;
   undefined1 uVar2;
-  undefined *puVar3;
+  DMScriptRoot *pDVar3;
   int iVar4;
   
-  puVar3 = GetDMScriptRoot();
-  iVar4 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar3 = GetDMScriptRoot();
+  iVar4 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar3->submanager->field_0x50 + 0x88),managername);
   if (iVar4 != 0) {
     cVar1 = FUN_0075f3c0(iVar4);
     if (cVar1 == '\x01') {
@@ -687,12 +666,11 @@ void __stdcall SetPFXPerlinPFXManagerBrightness(char *managername,float val)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if (iVar3 != 0) {
     cVar1 = FUN_0075f3c0(iVar3);
     if (cVar1 == '\x01') {
@@ -714,13 +692,12 @@ void __stdcall SetPFXPerlinPFXManagerColorMode(char *managername,char *val)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   undefined4 uVar4;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if (iVar3 != 0) {
     cVar1 = FUN_0075f3c0(iVar3);
     if (cVar1 == '\x01') {
@@ -744,12 +721,11 @@ void __stdcall SetPFXPerlinPFXManagerFriction(char *managername,float val)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if (iVar3 != 0) {
     cVar1 = FUN_0075f3c0(iVar3);
     if (cVar1 == '\x01') {
@@ -770,12 +746,11 @@ void __stdcall SetPFXPerlinPFXManagerGamma(char *managername,float val)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if (iVar3 != 0) {
     cVar1 = FUN_0075f3c0(iVar3);
     if (cVar1 == '\x01') {
@@ -797,12 +772,11 @@ void __stdcall SetPFXPerlinPFXManagerMixLSDiff0(char *managername,bool val)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if (iVar3 != 0) {
     cVar1 = FUN_0075f3c0(iVar3);
     if (cVar1 == '\x01') {
@@ -824,12 +798,11 @@ void __stdcall SetPFXPerlinPFXManagerMixLSDiff0Factor(char *managername,float va
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if (iVar3 != 0) {
     cVar1 = FUN_0075f3c0(iVar3);
     if (cVar1 == '\x01') {
@@ -851,12 +824,11 @@ void __stdcall SetPFXPerlinPFXManagerNoiseAmplitude(char *managername,int val)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if (iVar3 != 0) {
     cVar1 = FUN_0075f3c0(iVar3);
     if (cVar1 == '\x01') {
@@ -878,12 +850,11 @@ void __stdcall SetPFXPerlinPFXManagerNoiseScale(char *managername,int val)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if (iVar3 != 0) {
     cVar1 = FUN_0075f3c0(iVar3);
     if (cVar1 == '\x01') {
@@ -905,12 +876,11 @@ void __stdcall SetPFXPerlinPFXManagerNoiseSeed(char *managername,int val)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if (iVar3 != 0) {
     cVar1 = FUN_0075f3c0(iVar3);
     if (cVar1 == '\x01') {
@@ -932,12 +902,11 @@ void __stdcall SetPFXPerlinPFXManagerParticleSize(char *managername,float val)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if (iVar3 != 0) {
     cVar1 = FUN_0075f3c0(iVar3);
     if (cVar1 == '\x01') {
@@ -959,12 +928,11 @@ void __stdcall SetPFXPerlinPFXManagerRotation(char *managername,float val)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if (iVar3 != 0) {
     cVar1 = FUN_0075f3c0(iVar3);
     if (cVar1 == '\x01') {
@@ -986,12 +954,11 @@ void __stdcall SetPFXPerlinPFXManagerShareLibMaterialName(char *managername,char
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if (iVar3 != 0) {
     cVar1 = FUN_0075f3c0(iVar3);
     if (cVar1 == '\x01') {
@@ -1013,12 +980,11 @@ void __stdcall SetPFXPerlinPFXManagerSmoothness(char *managername,float val)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if (iVar3 != 0) {
     cVar1 = FUN_0075f3c0(iVar3);
     if (cVar1 == '\x01') {
@@ -1041,13 +1007,12 @@ void __stdcall SetPFXPerlinPFXManagerSpritesPerTexture(char *managername,char *v
 {
   int *piVar1;
   char cVar2;
-  undefined *puVar3;
+  DMScriptRoot *pDVar3;
   int iVar4;
   undefined4 uVar5;
   
-  puVar3 = GetDMScriptRoot();
-  iVar4 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar3 = GetDMScriptRoot();
+  iVar4 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar3->submanager->field_0x50 + 0x88),managername);
   if (iVar4 != 0) {
     cVar2 = FUN_0075f3c0(iVar4);
     if (cVar2 == '\x01') {
@@ -1071,12 +1036,11 @@ void __stdcall SetPFXPerlinPFXManagerTexMapSize(char *managername,int val)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if (iVar3 != 0) {
     cVar1 = FUN_0075f3c0(iVar3);
     if (cVar1 == '\x01') {
@@ -1098,12 +1062,11 @@ void __stdcall SetPFXPerlinPFXManagerZSort(char *managername,bool val)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if (iVar3 != 0) {
     cVar1 = FUN_0075f3c0(iVar3);
     if (cVar1 == '\x01') {
@@ -1125,12 +1088,11 @@ void __stdcall SetPFXPerlinPFXManagerZTest(char *managername,bool val)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),managername)
-  ;
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername);
   if (iVar3 != 0) {
     cVar1 = FUN_0075f3c0(iVar3);
     if (cVar1 == '\x01') {

@@ -1073,7 +1073,7 @@ undefined4 FUN_006eb640(int *param_1)
 
 
 // --- FUN_006ebbe0  @006ebbe0  body=98  c=1/5 ---
-//   callees: FUN_004048ec, FUN_006ebc44, FUN_00882c50, FUN_0089dd90, _System_FinalizeRecord
+//   callees: FUN_006ebc44, FUN_00882c50, _Collection_Add, _System_FinalizeRecord, _TObject_AfterConstructionFrame
 //   callers: DebugDrawLine
 
 
@@ -1088,14 +1088,14 @@ undefined * FUN_006ebbe0(undefined *param_1,char param_2)
   
   cVar2 = '\0';
   if (param_2 != '\0') {
-    param_1 = (undefined *)FUN_004048ec();
+    param_1 = (undefined *)_TObject_AfterConstructionFrame();
     cVar2 = extraout_DL;
   }
   FUN_00882c50(param_1,0);
   param_1[0x58] = 0;
   uVar1 = FUN_006ebc44(&PTR_LAB_006eb540,1,param_1);
   *(undefined4 *)(param_1 + 0xf8) = uVar1;
-  FUN_0089dd90(*(undefined4 *)(param_1 + 0x48),uVar1);
+  _Collection_Add(*(undefined4 *)(param_1 + 0x48),uVar1);
   if (cVar2 != '\0') {
     _System_FinalizeRecord(param_1);
     *in_FS_OFFSET = uStack_20;
@@ -1105,7 +1105,7 @@ undefined * FUN_006ebbe0(undefined *param_1,char param_2)
 
 
 // --- FUN_006ebc44  @006ebc44  body=83  c=1/4 ---
-//   callees: FUN_004048ec, FUN_00881a10, FUN_0089dd0c, _System_FinalizeRecord
+//   callees: FUN_00881a10, _Collection_Create, _System_FinalizeRecord, _TObject_AfterConstructionFrame
 //   callers: FUN_006ebbe0
 
 
@@ -1120,11 +1120,11 @@ undefined * FUN_006ebc44(undefined *param_1,char param_2)
   
   cVar2 = '\0';
   if (param_2 != '\0') {
-    param_1 = (undefined *)FUN_004048ec();
+    param_1 = (undefined *)_TObject_AfterConstructionFrame();
     cVar2 = extraout_DL;
   }
   FUN_00881a10(param_1,0);
-  iVar1 = FUN_0089dd0c(&PTR_FUN_0089d228,1);
+  iVar1 = _Collection_Create(&PTR_FUN_0089d228,1);
   *(int *)(param_1 + 0x48) = iVar1;
   *(undefined1 *)(iVar1 + 0x18) = 0;
   if (cVar2 != '\0') {
@@ -1262,7 +1262,7 @@ void FUN_006ecc98(HMODULE param_1,LPCSTR param_2)
 
 
 // --- FUN_006ecca0  @006ecca0  body=255  c=1/8 ---
-//   callees: FUN_004055f8, FUN_004056c0, FUN_004058c0, FUN_0040ceb0, FUN_006ecc98, FUN_006ece00, LoadLibraryA, _System_LStrArrayClr
+//   callees: FUN_004055f8, FUN_0040ceb0, FUN_006ecc98, FUN_006ece00, LoadLibraryA, _PChar_NullToEmpty, _System_LStrArrayClr, _System_LStrLen
 //   callers: SteamAPPLoad
 
 
@@ -1295,9 +1295,9 @@ void FUN_006ecca0(LPCSTR param_1)
   uStack_8 = 0;
   FUN_006ece00();
   FUN_004055f8(&local_c,param_1);
-  iVar2 = FUN_004056c0(local_c);
+  iVar2 = _System_LStrLen(local_c);
   if (iVar2 == 0) {
-    param_1 = (LPCSTR)FUN_004058c0(PTR_s_steamapp_dll_008fa4e4);
+    param_1 = (LPCSTR)_PChar_NullToEmpty(PTR_s_steamapp_dll_008fa4e4);
   }
   FUN_004055f8(&local_10,param_1);
   cVar1 = FUN_0040ceb0(local_10);
@@ -1549,7 +1549,7 @@ void FUN_006ed1e0(LPCSTR param_1)
 
 
 // --- FUN_006ed1f0  @006ed1f0  body=7662  c=2/9 ---
-//   callees: FUN_00405498, FUN_004056c0, FUN_004058c0, FUN_006ed1e0, FUN_006f3370, LoadLibraryA, _System_LStrAddRef, _System_LStrAsg, ... +1 more
+//   callees: FUN_006ed1e0, FUN_006f3370, LoadLibraryA, _PChar_NullToEmpty, _System_IntfCopy, _System_LStrAddRef, _System_LStrAsg, _System_LStrClr, ... +1 more
 //   callers: SteamwrapInit, SteamwrapInitSafe
 
 
@@ -1581,11 +1581,11 @@ void FUN_006ed1f0(char *param_1)
   puStack_28 = &stack0xfffffffc;
   puStack_1c = &stack0xfffffffc;
   FUN_006f3370();
-  iVar1 = FUN_004056c0(local_8);
+  iVar1 = _System_LStrLen(local_8);
   if (iVar1 == 0) {
-    FUN_00405498(&local_8,"steamwrap.dll");
+    _System_IntfCopy(&local_8,"steamwrap.dll");
   }
-  lpLibFileName = (LPCSTR)FUN_004058c0(local_8);
+  lpLibFileName = (LPCSTR)_PChar_NullToEmpty(local_8);
   DAT_008fa4f0 = LoadLibraryA(lpLibFileName);
   if (DAT_008fa4f0 == (HMODULE)0x0) {
     FUN_006f3370();

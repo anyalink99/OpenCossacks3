@@ -64,14 +64,15 @@
 void __stdcall GameObjectPFXClearByHandle(int gohandle)
 
 {
-  undefined *puVar1;
-  TGameObject *pTVar2;
+  DMScriptRoot *root;
+  TGameObject *pTVar1;
+  undefined *self;
   
-  puVar1 = GetDMScriptRoot();
-  pTVar2 = ValidateGameObjectHandle(puVar1,gohandle);
-  if (pTVar2 != (TGameObject *)0x0) {
-    puVar1 = (undefined *)FUN_004cc430(pTVar2);
-    BehaviourListClear(puVar1);
+  root = GetDMScriptRoot();
+  pTVar1 = ValidateGameObjectHandle((undefined *)root,gohandle);
+  if (pTVar1 != (TGameObject *)0x0) {
+    self = (undefined *)FUN_004cc430(pTVar1);
+    BehaviourListClear(self);
   }
   return;
 }
@@ -87,15 +88,15 @@ void __stdcall GameObjectPFXClearByHandle(int gohandle)
 void __stdcall GameObjectPFXCreateByHandle(int gohandle,char *managername,char *key)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   TGameObject *pTVar2;
   
-  puVar1 = GetDMScriptRoot();
-  pTVar2 = ValidateGameObjectHandle(puVar1,gohandle);
+  pDVar1 = GetDMScriptRoot();
+  pTVar2 = ValidateGameObjectHandle((undefined *)pDVar1,gohandle);
   if (pTVar2 != (TGameObject *)0x0) {
-    puVar1 = GetDMScriptRoot();
-    FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x88),pTVar2,managername
-                 ,key);
+    pDVar1 = GetDMScriptRoot();
+    FUN_007609a4(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x50 + 0x88),pTVar2,managername,
+                 key);
   }
   return;
 }
@@ -111,15 +112,15 @@ void __stdcall GameObjectPFXCreateByHandle(int gohandle,char *managername,char *
 void __stdcall GameObjectPFXDeleteByHandle(int gohandle,char *managername,char *key)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   TGameObject *pTVar2;
   
-  puVar1 = GetDMScriptRoot();
-  pTVar2 = ValidateGameObjectHandle(puVar1,gohandle);
+  pDVar1 = GetDMScriptRoot();
+  pTVar2 = ValidateGameObjectHandle((undefined *)pDVar1,gohandle);
   if (pTVar2 != (TGameObject *)0x0) {
-    puVar1 = GetDMScriptRoot();
-    FUN_00760b5c(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x88),pTVar2,managername
-                 ,key);
+    pDVar1 = GetDMScriptRoot();
+    FUN_00760b5c(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x50 + 0x88),pTVar2,managername,
+                 key);
   }
   return;
 }
@@ -138,19 +139,20 @@ GameObjectPFXDisabledIfOwnerInvisibleByHandle
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   TGameObject *pTVar3;
+  undefined *obj;
   
-  puVar2 = GetDMScriptRoot();
-  pTVar3 = ValidateGameObjectHandle(puVar2,gohandle);
+  pDVar2 = GetDMScriptRoot();
+  pTVar3 = ValidateGameObjectHandle((undefined *)pDVar2,gohandle);
   if (pTVar3 != (TGameObject *)0x0) {
-    puVar2 = GetDMScriptRoot();
-    puVar2 = (undefined *)
-             FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),pTVar3,
-                          managername,key);
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00887d60);
+    pDVar2 = GetDMScriptRoot();
+    obj = (undefined *)
+          FUN_007609a4(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),pTVar3,
+                       managername,key);
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_00887d60);
     if (bVar1) {
-      puVar2[0x34] = disabledifownerinvisible;
+      obj[0x34] = disabledifownerinvisible;
     }
   }
   return;
@@ -170,20 +172,21 @@ GameObjectPFXDispersionModeByHandle(int gohandle,char *managername,char *key,cha
 {
   bool bVar1;
   undefined1 uVar2;
-  undefined *puVar3;
+  DMScriptRoot *pDVar3;
   TGameObject *pTVar4;
+  undefined *obj;
   
-  puVar3 = GetDMScriptRoot();
-  pTVar4 = ValidateGameObjectHandle(puVar3,gohandle);
+  pDVar3 = GetDMScriptRoot();
+  pTVar4 = ValidateGameObjectHandle((undefined *)pDVar3,gohandle);
   if (pTVar4 != (TGameObject *)0x0) {
-    puVar3 = GetDMScriptRoot();
-    puVar3 = (undefined *)
-             FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x50) + 0x88),pTVar4,
-                          managername,key);
-    bVar1 = _System_IsClass(puVar3,(undefined *)&PTR_FUN_00887d60);
+    pDVar3 = GetDMScriptRoot();
+    obj = (undefined *)
+          FUN_007609a4(*(undefined4 *)(*(int *)&pDVar3->submanager->field_0x50 + 0x88),pTVar4,
+                       managername,key);
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_00887d60);
     if (bVar1) {
       uVar2 = FUN_00888aec(dispersionmode,0);
-      puVar3[0x32] = uVar2;
+      obj[0x32] = uVar2;
     }
   }
   return;
@@ -202,19 +205,20 @@ GameObjectPFXEffectScaleByHandle(int gohandle,char *managername,char *key,float 
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   TGameObject *pTVar3;
+  undefined *obj;
   
-  puVar2 = GetDMScriptRoot();
-  pTVar3 = ValidateGameObjectHandle(puVar2,gohandle);
+  pDVar2 = GetDMScriptRoot();
+  pTVar3 = ValidateGameObjectHandle((undefined *)pDVar2,gohandle);
   if (pTVar3 != (TGameObject *)0x0) {
-    puVar2 = GetDMScriptRoot();
-    puVar2 = (undefined *)
-             FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),pTVar3,
-                          managername,key);
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00887d60);
+    pDVar2 = GetDMScriptRoot();
+    obj = (undefined *)
+          FUN_007609a4(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),pTVar3,
+                       managername,key);
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_00887d60);
     if (bVar1) {
-      FUN_00889384(puVar2);
+      FUN_00889384(obj);
     }
   }
   return;
@@ -232,19 +236,20 @@ void __stdcall GameObjectPFXEnabledByHandle(int gohandle,char *managername,char 
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   TGameObject *pTVar3;
+  undefined *obj;
   
-  puVar2 = GetDMScriptRoot();
-  pTVar3 = ValidateGameObjectHandle(puVar2,gohandle);
+  pDVar2 = GetDMScriptRoot();
+  pTVar3 = ValidateGameObjectHandle((undefined *)pDVar2,gohandle);
   if (pTVar3 != (TGameObject *)0x0) {
-    puVar2 = GetDMScriptRoot();
-    puVar2 = (undefined *)
-             FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),pTVar3,
-                          managername,key);
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00887d60);
+    pDVar2 = GetDMScriptRoot();
+    obj = (undefined *)
+          FUN_007609a4(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),pTVar3,
+                       managername,key);
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_00887d60);
     if (bVar1) {
-      puVar2[0x33] = enabled;
+      obj[0x33] = enabled;
     }
   }
   return;
@@ -263,19 +268,20 @@ GameObjectPFXExpNumbParticlesByHandle(int gohandle,char *managername,char *key,i
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   TGameObject *pTVar3;
+  undefined *obj;
   
-  puVar2 = GetDMScriptRoot();
-  pTVar3 = ValidateGameObjectHandle(puVar2,gohandle);
+  pDVar2 = GetDMScriptRoot();
+  pTVar3 = ValidateGameObjectHandle((undefined *)pDVar2,gohandle);
   if (pTVar3 != (TGameObject *)0x0) {
-    puVar2 = GetDMScriptRoot();
-    puVar2 = (undefined *)
-             FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),pTVar3,
-                          managername,key);
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00887d60);
+    pDVar2 = GetDMScriptRoot();
+    obj = (undefined *)
+          FUN_007609a4(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),pTVar3,
+                       managername,key);
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_00887d60);
     if (bVar1) {
-      *(int *)(puVar2 + 0x54) = expnumbparticles;
+      *(int *)(obj + 0x54) = expnumbparticles;
     }
   }
   return;
@@ -297,21 +303,22 @@ GameObjectPFXInitialPositionByHandle
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   TGameObject *pTVar3;
+  undefined *obj;
   
-  puVar2 = GetDMScriptRoot();
-  pTVar3 = ValidateGameObjectHandle(puVar2,gohandle);
+  pDVar2 = GetDMScriptRoot();
+  pTVar3 = ValidateGameObjectHandle((undefined *)pDVar2,gohandle);
   if (pTVar3 != (TGameObject *)0x0) {
-    puVar2 = GetDMScriptRoot();
-    puVar2 = (undefined *)
-             FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),pTVar3,
-                          managername,key);
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00887d60);
+    pDVar2 = GetDMScriptRoot();
+    obj = (undefined *)
+          FUN_007609a4(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),pTVar3,
+                       managername,key);
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_00887d60);
     if (bVar1) {
-      FUN_00890d34(*(undefined4 *)(puVar2 + 0x1c),0);
-      FUN_00890d34(*(undefined4 *)(puVar2 + 0x1c),1);
-      FUN_00890d34(*(undefined4 *)(puVar2 + 0x1c),2);
+      FUN_00890d34(*(undefined4 *)(obj + 0x1c),0);
+      FUN_00890d34(*(undefined4 *)(obj + 0x1c),1);
+      FUN_00890d34(*(undefined4 *)(obj + 0x1c),2);
     }
   }
   return;
@@ -333,21 +340,22 @@ GameObjectPFXInitialVelocityByHandle
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   TGameObject *pTVar3;
+  undefined *obj;
   
-  puVar2 = GetDMScriptRoot();
-  pTVar3 = ValidateGameObjectHandle(puVar2,gohandle);
+  pDVar2 = GetDMScriptRoot();
+  pTVar3 = ValidateGameObjectHandle((undefined *)pDVar2,gohandle);
   if (pTVar3 != (TGameObject *)0x0) {
-    puVar2 = GetDMScriptRoot();
-    puVar2 = (undefined *)
-             FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),pTVar3,
-                          managername,key);
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00887d60);
+    pDVar2 = GetDMScriptRoot();
+    obj = (undefined *)
+          FUN_007609a4(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),pTVar3,
+                       managername,key);
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_00887d60);
     if (bVar1) {
-      FUN_00890d34(*(undefined4 *)(puVar2 + 0x18),0);
-      FUN_00890d34(*(undefined4 *)(puVar2 + 0x18),1);
-      FUN_00890d34(*(undefined4 *)(puVar2 + 0x18),2);
+      FUN_00890d34(*(undefined4 *)(obj + 0x18),0);
+      FUN_00890d34(*(undefined4 *)(obj + 0x18),1);
+      FUN_00890d34(*(undefined4 *)(obj + 0x18),2);
     }
   }
   return;
@@ -365,18 +373,18 @@ bool __stdcall GameObjectPFXIsCreatedHandle(int gohandle,char *managername,char 
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   TGameObject *pTVar3;
   int iVar4;
   bool bVar5;
   
   bVar5 = false;
-  puVar2 = GetDMScriptRoot();
-  pTVar3 = ValidateGameObjectHandle(puVar2,gohandle);
+  pDVar2 = GetDMScriptRoot();
+  pTVar3 = ValidateGameObjectHandle((undefined *)pDVar2,gohandle);
   if (pTVar3 != (TGameObject *)0x0) {
-    puVar2 = GetDMScriptRoot();
-    iVar4 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),
-                         managername);
+    pDVar2 = GetDMScriptRoot();
+    iVar4 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),managername
+                        );
     if (iVar4 != 0) {
       cVar1 = FUN_0075f3c0(iVar4);
       if (cVar1 == '\x01') {
@@ -457,19 +465,20 @@ GameObjectPFXMaxExpInitSpeedByHandle(int gohandle,char *managername,char *key,fl
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   TGameObject *pTVar3;
+  undefined *obj;
   
-  puVar2 = GetDMScriptRoot();
-  pTVar3 = ValidateGameObjectHandle(puVar2,gohandle);
+  pDVar2 = GetDMScriptRoot();
+  pTVar3 = ValidateGameObjectHandle((undefined *)pDVar2,gohandle);
   if (pTVar3 != (TGameObject *)0x0) {
-    puVar2 = GetDMScriptRoot();
-    puVar2 = (undefined *)
-             FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),pTVar3,
-                          managername,key);
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00887d60);
+    pDVar2 = GetDMScriptRoot();
+    obj = (undefined *)
+          FUN_007609a4(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),pTVar3,
+                       managername,key);
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_00887d60);
     if (bVar1) {
-      *(float *)(puVar2 + 0x50) = maxexpinitspeed;
+      *(float *)(obj + 0x50) = maxexpinitspeed;
     }
   }
   return;
@@ -488,19 +497,20 @@ GameObjectPFXMinExpInitSpeedByHandle(int gohandle,char *managername,char *key,fl
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   TGameObject *pTVar3;
+  undefined *obj;
   
-  puVar2 = GetDMScriptRoot();
-  pTVar3 = ValidateGameObjectHandle(puVar2,gohandle);
+  pDVar2 = GetDMScriptRoot();
+  pTVar3 = ValidateGameObjectHandle((undefined *)pDVar2,gohandle);
   if (pTVar3 != (TGameObject *)0x0) {
-    puVar2 = GetDMScriptRoot();
-    puVar2 = (undefined *)
-             FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),pTVar3,
-                          managername,key);
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00887d60);
+    pDVar2 = GetDMScriptRoot();
+    obj = (undefined *)
+          FUN_007609a4(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),pTVar3,
+                       managername,key);
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_00887d60);
     if (bVar1) {
-      *(float *)(puVar2 + 0x4c) = minexpinitspeed;
+      *(float *)(obj + 0x4c) = minexpinitspeed;
     }
   }
   return;
@@ -520,19 +530,20 @@ GameObjectPFXParticleIntervalByHandle
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   TGameObject *pTVar3;
+  undefined *obj;
   
-  puVar2 = GetDMScriptRoot();
-  pTVar3 = ValidateGameObjectHandle(puVar2,gohandle);
+  pDVar2 = GetDMScriptRoot();
+  pTVar3 = ValidateGameObjectHandle((undefined *)pDVar2,gohandle);
   if (pTVar3 != (TGameObject *)0x0) {
-    puVar2 = GetDMScriptRoot();
-    puVar2 = (undefined *)
-             FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),pTVar3,
-                          managername,key);
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00887d60);
+    pDVar2 = GetDMScriptRoot();
+    obj = (undefined *)
+          FUN_007609a4(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),pTVar3,
+                       managername,key);
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_00887d60);
     if (bVar1) {
-      FUN_0088a21c(puVar2);
+      FUN_0088a21c(obj);
     }
   }
   return;
@@ -552,19 +563,20 @@ GameObjectPFXPositionDispersionByHandle
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   TGameObject *pTVar3;
+  undefined *obj;
   
-  puVar2 = GetDMScriptRoot();
-  pTVar3 = ValidateGameObjectHandle(puVar2,gohandle);
+  pDVar2 = GetDMScriptRoot();
+  pTVar3 = ValidateGameObjectHandle((undefined *)pDVar2,gohandle);
   if (pTVar3 != (TGameObject *)0x0) {
-    puVar2 = GetDMScriptRoot();
-    puVar2 = (undefined *)
-             FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),pTVar3,
-                          managername,key);
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00887d60);
+    pDVar2 = GetDMScriptRoot();
+    obj = (undefined *)
+          FUN_007609a4(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),pTVar3,
+                       managername,key);
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_00887d60);
     if (bVar1) {
-      *(float *)(puVar2 + 0x28) = positiondispersion;
+      *(float *)(obj + 0x28) = positiondispersion;
     }
   }
   return;
@@ -586,21 +598,22 @@ GameObjectPFXPositionDispersionRangeByHandle
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   TGameObject *pTVar3;
+  undefined *obj;
   
-  puVar2 = GetDMScriptRoot();
-  pTVar3 = ValidateGameObjectHandle(puVar2,gohandle);
+  pDVar2 = GetDMScriptRoot();
+  pTVar3 = ValidateGameObjectHandle((undefined *)pDVar2,gohandle);
   if (pTVar3 != (TGameObject *)0x0) {
-    puVar2 = GetDMScriptRoot();
-    puVar2 = (undefined *)
-             FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),pTVar3,
-                          managername,key);
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00887d60);
+    pDVar2 = GetDMScriptRoot();
+    obj = (undefined *)
+          FUN_007609a4(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),pTVar3,
+                       managername,key);
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_00887d60);
     if (bVar1) {
-      FUN_00890d34(*(undefined4 *)(puVar2 + 0x20),0);
-      FUN_00890d34(*(undefined4 *)(puVar2 + 0x20),1);
-      FUN_00890d34(*(undefined4 *)(puVar2 + 0x20),2);
+      FUN_00890d34(*(undefined4 *)(obj + 0x20),0);
+      FUN_00890d34(*(undefined4 *)(obj + 0x20),1);
+      FUN_00890d34(*(undefined4 *)(obj + 0x20),2);
     }
   }
   return;
@@ -620,20 +633,21 @@ GameObjectPFXProgressModeByHandle(int gohandle,char *managername,char *key,char 
 {
   bool bVar1;
   undefined1 uVar2;
-  undefined *puVar3;
+  DMScriptRoot *pDVar3;
   TGameObject *pTVar4;
+  undefined *obj;
   
-  puVar3 = GetDMScriptRoot();
-  pTVar4 = ValidateGameObjectHandle(puVar3,gohandle);
+  pDVar3 = GetDMScriptRoot();
+  pTVar4 = ValidateGameObjectHandle((undefined *)pDVar3,gohandle);
   if (pTVar4 != (TGameObject *)0x0) {
-    puVar3 = GetDMScriptRoot();
-    puVar3 = (undefined *)
-             FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x50) + 0x88),pTVar4,
-                          managername,key);
-    bVar1 = _System_IsClass(puVar3,(undefined *)&PTR_FUN_00887d60);
+    pDVar3 = GetDMScriptRoot();
+    obj = (undefined *)
+          FUN_007609a4(*(undefined4 *)(*(int *)&pDVar3->submanager->field_0x50 + 0x88),pTVar4,
+                       managername,key);
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_00887d60);
     if (bVar1) {
       uVar2 = FUN_00888b3c(progressmode,0);
-      puVar3[0x48] = uVar2;
+      obj[0x48] = uVar2;
     }
   }
   return;
@@ -653,19 +667,20 @@ GameObjectPFXRotationDispersionByHandle
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   TGameObject *pTVar3;
+  undefined *obj;
   
-  puVar2 = GetDMScriptRoot();
-  pTVar3 = ValidateGameObjectHandle(puVar2,gohandle);
+  pDVar2 = GetDMScriptRoot();
+  pTVar3 = ValidateGameObjectHandle((undefined *)pDVar2,gohandle);
   if (pTVar3 != (TGameObject *)0x0) {
-    puVar2 = GetDMScriptRoot();
-    puVar2 = (undefined *)
-             FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),pTVar3,
-                          managername,key);
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00887d60);
+    pDVar2 = GetDMScriptRoot();
+    obj = (undefined *)
+          FUN_007609a4(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),pTVar3,
+                       managername,key);
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_00887d60);
     if (bVar1) {
-      *(float *)(puVar2 + 0x40) = rotationdispersion;
+      *(float *)(obj + 0x40) = rotationdispersion;
     }
   }
   return;
@@ -685,31 +700,32 @@ GameObjectPFXScaleByHandle(int gohandle,char *managername,char *key,float x,floa
 {
   int iVar1;
   bool bVar2;
-  undefined *puVar3;
+  DMScriptRoot *pDVar3;
   TGameObject *pTVar4;
+  undefined *obj;
   
-  puVar3 = GetDMScriptRoot();
-  pTVar4 = ValidateGameObjectHandle(puVar3,gohandle);
+  pDVar3 = GetDMScriptRoot();
+  pTVar4 = ValidateGameObjectHandle((undefined *)pDVar3,gohandle);
   if (pTVar4 != (TGameObject *)0x0) {
-    puVar3 = GetDMScriptRoot();
-    puVar3 = (undefined *)
-             FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x50) + 0x88),pTVar4,
-                          managername,key);
-    bVar2 = _System_IsClass(puVar3,(undefined *)&PTR_FUN_00887d60);
+    pDVar3 = GetDMScriptRoot();
+    obj = (undefined *)
+          FUN_007609a4(*(undefined4 *)(*(int *)&pDVar3->submanager->field_0x50 + 0x88),pTVar4,
+                       managername,key);
+    bVar2 = _System_IsClass(obj,(undefined *)&PTR_FUN_00887d60);
     if (bVar2) {
-      iVar1 = *(int *)(puVar3 + 0x1c);
+      iVar1 = *(int *)(obj + 0x1c);
       *(float *)(iVar1 + 0x1c) = *(float *)(iVar1 + 0x1c) * x;
       *(float *)(iVar1 + 0x20) = *(float *)(iVar1 + 0x20) * y;
       FUN_00890d34(iVar1,2);
-      iVar1 = *(int *)(puVar3 + 0x20);
+      iVar1 = *(int *)(obj + 0x20);
       *(float *)(iVar1 + 0x1c) = *(float *)(iVar1 + 0x1c) * x;
       *(float *)(iVar1 + 0x20) = *(float *)(iVar1 + 0x20) * y;
       FUN_00890d34(iVar1,2);
-      iVar1 = *(int *)(puVar3 + 0x18);
+      iVar1 = *(int *)(obj + 0x18);
       *(float *)(iVar1 + 0x1c) = *(float *)(iVar1 + 0x1c) * x;
       *(float *)(iVar1 + 0x20) = *(float *)(iVar1 + 0x20) * y;
       FUN_00890d34(iVar1,2);
-      *(float *)(puVar3 + 0x24) = ((x + y + z) * *(float *)(puVar3 + 0x24)) / 3.0;
+      *(float *)(obj + 0x24) = ((x + y + z) * *(float *)(obj + 0x24)) / 3.0;
     }
   }
   return;
@@ -728,19 +744,20 @@ GameObjectPFXSetLifeTimeByHandle(int gohandle,char *managername,char *key,float 
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   TGameObject *pTVar3;
+  undefined *obj;
   
-  puVar2 = GetDMScriptRoot();
-  pTVar3 = ValidateGameObjectHandle(puVar2,gohandle);
+  pDVar2 = GetDMScriptRoot();
+  pTVar3 = ValidateGameObjectHandle((undefined *)pDVar2,gohandle);
   if (pTVar3 != (TGameObject *)0x0) {
-    puVar2 = GetDMScriptRoot();
-    puVar2 = (undefined *)
-             FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),pTVar3,
-                          managername,key);
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00887d60);
+    pDVar2 = GetDMScriptRoot();
+    obj = (undefined *)
+          FUN_007609a4(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),pTVar3,
+                       managername,key);
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_00887d60);
     if (bVar1) {
-      *(float *)(puVar2 + 0x44) = lifetime;
+      *(float *)(obj + 0x44) = lifetime;
     }
   }
   return;
@@ -759,19 +776,20 @@ GameObjectPFXSleepTimeByHandle(int gohandle,char *managername,char *key,float sl
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   TGameObject *pTVar3;
+  undefined *obj;
   
-  puVar2 = GetDMScriptRoot();
-  pTVar3 = ValidateGameObjectHandle(puVar2,gohandle);
+  pDVar2 = GetDMScriptRoot();
+  pTVar3 = ValidateGameObjectHandle((undefined *)pDVar2,gohandle);
   if (pTVar3 != (TGameObject *)0x0) {
-    puVar2 = GetDMScriptRoot();
-    puVar2 = (undefined *)
-             FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),pTVar3,
-                          managername,key);
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00887d60);
+    pDVar2 = GetDMScriptRoot();
+    obj = (undefined *)
+          FUN_007609a4(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),pTVar3,
+                       managername,key);
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_00887d60);
     if (bVar1) {
-      *(float *)(puVar2 + 0x58) = sleeptime;
+      *(float *)(obj + 0x58) = sleeptime;
     }
   }
   return;
@@ -788,14 +806,14 @@ GameObjectPFXSleepTimeByHandle(int gohandle,char *managername,char *key,float sl
 void __stdcall GameObjectPFXSrcLibCreateByHandle(int gohandle,char *libsourcename,char *key)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   TGameObject *pTVar2;
   
-  puVar1 = GetDMScriptRoot();
-  pTVar2 = ValidateGameObjectHandle(puVar1,gohandle);
+  pDVar1 = GetDMScriptRoot();
+  pTVar2 = ValidateGameObjectHandle((undefined *)pDVar1,gohandle);
   if (pTVar2 != (TGameObject *)0x0) {
-    puVar1 = GetDMScriptRoot();
-    FUN_00761bf8(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x90),pTVar2,
+    pDVar1 = GetDMScriptRoot();
+    FUN_00761bf8(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x50 + 0x90),pTVar2,
                  libsourcename,key);
   }
   return;
@@ -815,19 +833,20 @@ GameObjectPFXVelocityDispersionByHandle
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   TGameObject *pTVar3;
+  undefined *obj;
   
-  puVar2 = GetDMScriptRoot();
-  pTVar3 = ValidateGameObjectHandle(puVar2,gohandle);
+  pDVar2 = GetDMScriptRoot();
+  pTVar3 = ValidateGameObjectHandle((undefined *)pDVar2,gohandle);
   if (pTVar3 != (TGameObject *)0x0) {
-    puVar2 = GetDMScriptRoot();
-    puVar2 = (undefined *)
-             FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88),pTVar3,
-                          managername,key);
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00887d60);
+    pDVar2 = GetDMScriptRoot();
+    obj = (undefined *)
+          FUN_007609a4(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),pTVar3,
+                       managername,key);
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_00887d60);
     if (bVar1) {
-      *(float *)(puVar2 + 0x24) = velocitydispersion;
+      *(float *)(obj + 0x24) = velocitydispersion;
     }
   }
   return;
@@ -847,20 +866,21 @@ GameObjectPFXVelocityModeByHandle(int gohandle,char *managername,char *key,char 
 {
   bool bVar1;
   undefined1 uVar2;
-  undefined *puVar3;
+  DMScriptRoot *pDVar3;
   TGameObject *pTVar4;
+  undefined *obj;
   
-  puVar3 = GetDMScriptRoot();
-  pTVar4 = ValidateGameObjectHandle(puVar3,gohandle);
+  pDVar3 = GetDMScriptRoot();
+  pTVar4 = ValidateGameObjectHandle((undefined *)pDVar3,gohandle);
   if (pTVar4 != (TGameObject *)0x0) {
-    puVar3 = GetDMScriptRoot();
-    puVar3 = (undefined *)
-             FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x50) + 0x88),pTVar4,
-                          managername,key);
-    bVar1 = _System_IsClass(puVar3,(undefined *)&PTR_FUN_00887d60);
+    pDVar3 = GetDMScriptRoot();
+    obj = (undefined *)
+          FUN_007609a4(*(undefined4 *)(*(int *)&pDVar3->submanager->field_0x50 + 0x88),pTVar4,
+                       managername,key);
+    bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_00887d60);
     if (bVar1) {
       uVar2 = FUN_00888a9c(velocitymode,0);
-      puVar3[0x30] = uVar2;
+      obj[0x30] = uVar2;
     }
   }
   return;
@@ -877,15 +897,16 @@ void __stdcall MyGameObjectPFXClear(void)
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
+  undefined *self;
   
-  puVar2 = GetDMScriptRoot();
-  bVar1 = IsCurrentExecutionTargetGameObject(puVar2);
+  pDVar2 = GetDMScriptRoot();
+  bVar1 = IsCurrentExecutionTargetGameObject((undefined *)pDVar2);
   if (bVar1) {
-    puVar2 = GetDMScriptRoot();
-    GetCurrentExecutionTarget(puVar2);
-    puVar2 = (undefined *)FUN_004cc430();
-    BehaviourListClear(puVar2);
+    pDVar2 = GetDMScriptRoot();
+    GetCurrentExecutionTarget((undefined *)pDVar2);
+    self = (undefined *)FUN_004cc430();
+    BehaviourListClear(self);
   }
   return;
 }
@@ -901,17 +922,17 @@ void __stdcall MyGameObjectPFXCreate(char *managername,char *key)
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   undefined *puVar3;
   
-  puVar2 = GetDMScriptRoot();
-  bVar1 = IsCurrentExecutionTargetGameObject(puVar2);
+  pDVar2 = GetDMScriptRoot();
+  bVar1 = IsCurrentExecutionTargetGameObject((undefined *)pDVar2);
   if (bVar1) {
-    puVar2 = GetDMScriptRoot();
-    puVar2 = GetCurrentExecutionTarget(puVar2);
-    puVar3 = GetDMScriptRoot();
-    FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x50) + 0x88),puVar2,managername
-                 ,key);
+    pDVar2 = GetDMScriptRoot();
+    puVar3 = GetCurrentExecutionTarget((undefined *)pDVar2);
+    pDVar2 = GetDMScriptRoot();
+    FUN_007609a4(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),puVar3,managername,
+                 key);
   }
   return;
 }
@@ -927,17 +948,17 @@ void __stdcall MyGameObjectPFXDelete(char *managername,char *key)
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   undefined *puVar3;
   
-  puVar2 = GetDMScriptRoot();
-  bVar1 = IsCurrentExecutionTargetGameObject(puVar2);
+  pDVar2 = GetDMScriptRoot();
+  bVar1 = IsCurrentExecutionTargetGameObject((undefined *)pDVar2);
   if (bVar1) {
-    puVar2 = GetDMScriptRoot();
-    puVar2 = GetCurrentExecutionTarget(puVar2);
-    puVar3 = GetDMScriptRoot();
-    FUN_00760b5c(*(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x50) + 0x88),puVar2,managername
-                 ,key);
+    pDVar2 = GetDMScriptRoot();
+    puVar3 = GetCurrentExecutionTarget((undefined *)pDVar2);
+    pDVar2 = GetDMScriptRoot();
+    FUN_00760b5c(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),puVar3,managername,
+                 key);
   }
   return;
 }
@@ -955,21 +976,21 @@ MyGameObjectPFXDisabledIfOwnerInvisible(char *managername,char *key,bool disable
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   undefined *puVar3;
   
-  puVar2 = GetDMScriptRoot();
-  bVar1 = IsCurrentExecutionTargetGameObject(puVar2);
+  pDVar2 = GetDMScriptRoot();
+  bVar1 = IsCurrentExecutionTargetGameObject((undefined *)pDVar2);
   if (bVar1) {
-    puVar2 = GetDMScriptRoot();
-    puVar2 = GetCurrentExecutionTarget(puVar2);
-    puVar3 = GetDMScriptRoot();
-    puVar2 = (undefined *)
-             FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x50) + 0x88),puVar2,
+    pDVar2 = GetDMScriptRoot();
+    puVar3 = GetCurrentExecutionTarget((undefined *)pDVar2);
+    pDVar2 = GetDMScriptRoot();
+    puVar3 = (undefined *)
+             FUN_007609a4(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),puVar3,
                           managername,key);
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00887d60);
+    bVar1 = _System_IsClass(puVar3,(undefined *)&PTR_FUN_00887d60);
     if (bVar1) {
-      puVar2[0x34] = disabledifownerinvisible;
+      puVar3[0x34] = disabledifownerinvisible;
     }
   }
   return;
@@ -988,22 +1009,22 @@ void __stdcall MyGameObjectPFXDispersionMode(char *managername,char *key,char *d
 {
   bool bVar1;
   undefined1 uVar2;
-  undefined *puVar3;
+  DMScriptRoot *pDVar3;
   undefined *puVar4;
   
-  puVar3 = GetDMScriptRoot();
-  bVar1 = IsCurrentExecutionTargetGameObject(puVar3);
+  pDVar3 = GetDMScriptRoot();
+  bVar1 = IsCurrentExecutionTargetGameObject((undefined *)pDVar3);
   if (bVar1) {
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetCurrentExecutionTarget(puVar3);
-    puVar4 = GetDMScriptRoot();
-    puVar3 = (undefined *)
-             FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(puVar4 + 0x4c) + 0x50) + 0x88),puVar3,
+    pDVar3 = GetDMScriptRoot();
+    puVar4 = GetCurrentExecutionTarget((undefined *)pDVar3);
+    pDVar3 = GetDMScriptRoot();
+    puVar4 = (undefined *)
+             FUN_007609a4(*(undefined4 *)(*(int *)&pDVar3->submanager->field_0x50 + 0x88),puVar4,
                           managername,key);
-    bVar1 = _System_IsClass(puVar3,(undefined *)&PTR_FUN_00887d60);
+    bVar1 = _System_IsClass(puVar4,(undefined *)&PTR_FUN_00887d60);
     if (bVar1) {
       uVar2 = FUN_00888aec(dispersionmode,0);
-      puVar3[0x32] = uVar2;
+      puVar4[0x32] = uVar2;
     }
   }
   return;
@@ -1021,21 +1042,21 @@ void __stdcall MyGameObjectPFXEffectScale(char *managername,char *key,float effe
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   undefined *puVar3;
   
-  puVar2 = GetDMScriptRoot();
-  bVar1 = IsCurrentExecutionTargetGameObject(puVar2);
+  pDVar2 = GetDMScriptRoot();
+  bVar1 = IsCurrentExecutionTargetGameObject((undefined *)pDVar2);
   if (bVar1) {
-    puVar2 = GetDMScriptRoot();
-    puVar2 = GetCurrentExecutionTarget(puVar2);
-    puVar3 = GetDMScriptRoot();
-    puVar2 = (undefined *)
-             FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x50) + 0x88),puVar2,
+    pDVar2 = GetDMScriptRoot();
+    puVar3 = GetCurrentExecutionTarget((undefined *)pDVar2);
+    pDVar2 = GetDMScriptRoot();
+    puVar3 = (undefined *)
+             FUN_007609a4(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),puVar3,
                           managername,key);
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00887d60);
+    bVar1 = _System_IsClass(puVar3,(undefined *)&PTR_FUN_00887d60);
     if (bVar1) {
-      FUN_00889384(puVar2);
+      FUN_00889384(puVar3);
     }
   }
   return;
@@ -1053,21 +1074,21 @@ void __stdcall MyGameObjectPFXEnabled(char *managername,char *key,bool enabled)
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   undefined *puVar3;
   
-  puVar2 = GetDMScriptRoot();
-  bVar1 = IsCurrentExecutionTargetGameObject(puVar2);
+  pDVar2 = GetDMScriptRoot();
+  bVar1 = IsCurrentExecutionTargetGameObject((undefined *)pDVar2);
   if (bVar1) {
-    puVar2 = GetDMScriptRoot();
-    puVar2 = GetCurrentExecutionTarget(puVar2);
-    puVar3 = GetDMScriptRoot();
-    puVar2 = (undefined *)
-             FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x50) + 0x88),puVar2,
+    pDVar2 = GetDMScriptRoot();
+    puVar3 = GetCurrentExecutionTarget((undefined *)pDVar2);
+    pDVar2 = GetDMScriptRoot();
+    puVar3 = (undefined *)
+             FUN_007609a4(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),puVar3,
                           managername,key);
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00887d60);
+    bVar1 = _System_IsClass(puVar3,(undefined *)&PTR_FUN_00887d60);
     if (bVar1) {
-      puVar2[0x33] = enabled;
+      puVar3[0x33] = enabled;
     }
   }
   return;
@@ -1085,26 +1106,26 @@ void __stdcall MyGameObjectPFXExpNumbParticles(char *managername,char *key,int e
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   undefined *puVar3;
   
-  puVar2 = GetDMScriptRoot();
-  bVar1 = IsCurrentExecutionTargetGameObject(puVar2);
+  pDVar2 = GetDMScriptRoot();
+  bVar1 = IsCurrentExecutionTargetGameObject((undefined *)pDVar2);
   if (bVar1) {
-    puVar2 = GetDMScriptRoot();
-    puVar2 = GetCurrentExecutionTarget(puVar2);
+    pDVar2 = GetDMScriptRoot();
+    puVar3 = GetCurrentExecutionTarget((undefined *)pDVar2);
   }
   else {
-    puVar2 = (undefined *)0x0;
+    puVar3 = (undefined *)0x0;
   }
-  if (puVar2 != (undefined *)0x0) {
-    puVar3 = GetDMScriptRoot();
-    puVar2 = (undefined *)
-             FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x50) + 0x88),puVar2,
+  if (puVar3 != (undefined *)0x0) {
+    pDVar2 = GetDMScriptRoot();
+    puVar3 = (undefined *)
+             FUN_007609a4(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),puVar3,
                           managername,key);
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00887d60);
+    bVar1 = _System_IsClass(puVar3,(undefined *)&PTR_FUN_00887d60);
     if (bVar1) {
-      *(int *)(puVar2 + 0x54) = expnumbparticles;
+      *(int *)(puVar3 + 0x54) = expnumbparticles;
     }
   }
   return;
@@ -1125,23 +1146,23 @@ MyGameObjectPFXInitialPosition
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   undefined *puVar3;
   
-  puVar2 = GetDMScriptRoot();
-  bVar1 = IsCurrentExecutionTargetGameObject(puVar2);
+  pDVar2 = GetDMScriptRoot();
+  bVar1 = IsCurrentExecutionTargetGameObject((undefined *)pDVar2);
   if (bVar1) {
-    puVar2 = GetDMScriptRoot();
-    puVar2 = GetCurrentExecutionTarget(puVar2);
-    puVar3 = GetDMScriptRoot();
-    puVar2 = (undefined *)
-             FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x50) + 0x88),puVar2,
+    pDVar2 = GetDMScriptRoot();
+    puVar3 = GetCurrentExecutionTarget((undefined *)pDVar2);
+    pDVar2 = GetDMScriptRoot();
+    puVar3 = (undefined *)
+             FUN_007609a4(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),puVar3,
                           managername,key);
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00887d60);
+    bVar1 = _System_IsClass(puVar3,(undefined *)&PTR_FUN_00887d60);
     if (bVar1) {
-      FUN_00890d34(*(undefined4 *)(puVar2 + 0x1c),0);
-      FUN_00890d34(*(undefined4 *)(puVar2 + 0x1c),1);
-      FUN_00890d34(*(undefined4 *)(puVar2 + 0x1c),2);
+      FUN_00890d34(*(undefined4 *)(puVar3 + 0x1c),0);
+      FUN_00890d34(*(undefined4 *)(puVar3 + 0x1c),1);
+      FUN_00890d34(*(undefined4 *)(puVar3 + 0x1c),2);
     }
   }
   return;
@@ -1162,23 +1183,23 @@ MyGameObjectPFXInitialVelocity
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   undefined *puVar3;
   
-  puVar2 = GetDMScriptRoot();
-  bVar1 = IsCurrentExecutionTargetGameObject(puVar2);
+  pDVar2 = GetDMScriptRoot();
+  bVar1 = IsCurrentExecutionTargetGameObject((undefined *)pDVar2);
   if (bVar1) {
-    puVar2 = GetDMScriptRoot();
-    puVar2 = GetCurrentExecutionTarget(puVar2);
-    puVar3 = GetDMScriptRoot();
-    puVar2 = (undefined *)
-             FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x50) + 0x88),puVar2,
+    pDVar2 = GetDMScriptRoot();
+    puVar3 = GetCurrentExecutionTarget((undefined *)pDVar2);
+    pDVar2 = GetDMScriptRoot();
+    puVar3 = (undefined *)
+             FUN_007609a4(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),puVar3,
                           managername,key);
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00887d60);
+    bVar1 = _System_IsClass(puVar3,(undefined *)&PTR_FUN_00887d60);
     if (bVar1) {
-      FUN_00890d34(*(undefined4 *)(puVar2 + 0x18),0);
-      FUN_00890d34(*(undefined4 *)(puVar2 + 0x18),1);
-      FUN_00890d34(*(undefined4 *)(puVar2 + 0x18),2);
+      FUN_00890d34(*(undefined4 *)(puVar3 + 0x18),0);
+      FUN_00890d34(*(undefined4 *)(puVar3 + 0x18),1);
+      FUN_00890d34(*(undefined4 *)(puVar3 + 0x18),2);
     }
   }
   return;
@@ -1197,88 +1218,89 @@ bool __stdcall MyGameObjectPFXIsCreated(char *managername,char *key)
 {
   bool bVar1;
   char cVar2;
-  undefined *puVar3;
+  DMScriptRoot *pDVar3;
   int iVar4;
-  bool bVar5;
+  undefined *puVar5;
+  bool bVar6;
   
-  bVar5 = false;
-  puVar3 = GetDMScriptRoot();
-  bVar1 = IsCurrentExecutionTargetGameObject(puVar3);
+  bVar6 = false;
+  pDVar3 = GetDMScriptRoot();
+  bVar1 = IsCurrentExecutionTargetGameObject((undefined *)pDVar3);
   if (bVar1) {
-    puVar3 = GetDMScriptRoot();
-    iVar4 = FUN_0076046c(*(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x50) + 0x88),
-                         managername);
+    pDVar3 = GetDMScriptRoot();
+    iVar4 = FUN_0076046c(*(undefined4 *)(*(int *)&pDVar3->submanager->field_0x50 + 0x88),managername
+                        );
     if (iVar4 != 0) {
       cVar2 = FUN_0075f3c0(iVar4);
       if (cVar2 == '\x01') {
-        puVar3 = GetDMScriptRoot();
-        puVar3 = GetCurrentExecutionTarget(puVar3);
-        iVar4 = FUN_00888a38(puVar3,key);
-        bVar5 = iVar4 != 0;
+        pDVar3 = GetDMScriptRoot();
+        puVar5 = GetCurrentExecutionTarget((undefined *)pDVar3);
+        iVar4 = FUN_00888a38(puVar5,key);
+        bVar6 = iVar4 != 0;
       }
       else {
         cVar2 = FUN_0075f3c0(iVar4);
         if (cVar2 == '\x02') {
-          puVar3 = GetDMScriptRoot();
-          puVar3 = GetCurrentExecutionTarget(puVar3);
-          iVar4 = FUN_00885498(puVar3,key);
-          bVar5 = iVar4 != 0;
+          pDVar3 = GetDMScriptRoot();
+          puVar5 = GetCurrentExecutionTarget((undefined *)pDVar3);
+          iVar4 = FUN_00885498(puVar5,key);
+          bVar6 = iVar4 != 0;
         }
         else {
           cVar2 = FUN_0075f3c0(iVar4);
           if (cVar2 == '\x03') {
-            puVar3 = GetDMScriptRoot();
-            puVar3 = GetCurrentExecutionTarget(puVar3);
-            iVar4 = FUN_008819ac(puVar3,key);
-            bVar5 = iVar4 != 0;
+            pDVar3 = GetDMScriptRoot();
+            puVar5 = GetCurrentExecutionTarget((undefined *)pDVar3);
+            iVar4 = FUN_008819ac(puVar5,key);
+            bVar6 = iVar4 != 0;
           }
           else {
             cVar2 = FUN_0075f3c0(iVar4);
             if (cVar2 == '\x04') {
-              puVar3 = GetDMScriptRoot();
-              puVar3 = GetCurrentExecutionTarget(puVar3);
-              iVar4 = FUN_008813ac(puVar3,key);
-              bVar5 = iVar4 != 0;
+              pDVar3 = GetDMScriptRoot();
+              puVar5 = GetCurrentExecutionTarget((undefined *)pDVar3);
+              iVar4 = FUN_008813ac(puVar5,key);
+              bVar6 = iVar4 != 0;
             }
             else {
               cVar2 = FUN_0075f3c0(iVar4);
               if (cVar2 == '\x05') {
-                puVar3 = GetDMScriptRoot();
-                puVar3 = GetCurrentExecutionTarget(puVar3);
-                iVar4 = FUN_00879928(puVar3,key);
-                bVar5 = iVar4 != 0;
+                pDVar3 = GetDMScriptRoot();
+                puVar5 = GetCurrentExecutionTarget((undefined *)pDVar3);
+                iVar4 = FUN_00879928(puVar5,key);
+                bVar6 = iVar4 != 0;
               }
               else {
                 cVar2 = FUN_0075f3c0(iVar4);
                 if (cVar2 == '\x06') {
-                  puVar3 = GetDMScriptRoot();
-                  puVar3 = GetCurrentExecutionTarget(puVar3);
-                  iVar4 = FUN_00805484(puVar3,key);
-                  bVar5 = iVar4 != 0;
+                  pDVar3 = GetDMScriptRoot();
+                  puVar5 = GetCurrentExecutionTarget((undefined *)pDVar3);
+                  iVar4 = FUN_00805484(puVar5,key);
+                  bVar6 = iVar4 != 0;
                 }
                 else {
                   cVar2 = FUN_0075f3c0(iVar4);
                   if (cVar2 == '\a') {
-                    puVar3 = GetDMScriptRoot();
-                    puVar3 = GetCurrentExecutionTarget(puVar3);
-                    iVar4 = FUN_0080184c(puVar3,key);
-                    bVar5 = iVar4 != 0;
+                    pDVar3 = GetDMScriptRoot();
+                    puVar5 = GetCurrentExecutionTarget((undefined *)pDVar3);
+                    iVar4 = FUN_0080184c(puVar5,key);
+                    bVar6 = iVar4 != 0;
                   }
                   else {
                     cVar2 = FUN_0075f3c0(iVar4);
                     if (cVar2 == '\b') {
-                      puVar3 = GetDMScriptRoot();
-                      puVar3 = GetCurrentExecutionTarget(puVar3);
-                      iVar4 = FUN_007fe3a8(puVar3,key);
-                      bVar5 = iVar4 != 0;
+                      pDVar3 = GetDMScriptRoot();
+                      puVar5 = GetCurrentExecutionTarget((undefined *)pDVar3);
+                      iVar4 = FUN_007fe3a8(puVar5,key);
+                      bVar6 = iVar4 != 0;
                     }
                     else {
                       cVar2 = FUN_0075f3c0(iVar4);
                       if (cVar2 == '\t') {
-                        puVar3 = GetDMScriptRoot();
-                        puVar3 = GetCurrentExecutionTarget(puVar3);
-                        iVar4 = FUN_007f8710(puVar3,key);
-                        bVar5 = iVar4 != 0;
+                        pDVar3 = GetDMScriptRoot();
+                        puVar5 = GetCurrentExecutionTarget((undefined *)pDVar3);
+                        iVar4 = FUN_007f8710(puVar5,key);
+                        bVar6 = iVar4 != 0;
                       }
                     }
                   }
@@ -1290,7 +1312,7 @@ bool __stdcall MyGameObjectPFXIsCreated(char *managername,char *key)
       }
     }
   }
-  return bVar5;
+  return bVar6;
 }
 
 
@@ -1305,26 +1327,26 @@ void __stdcall MyGameObjectPFXMaxExpInitSpeed(char *managername,char *key,float 
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   undefined *puVar3;
   
-  puVar2 = GetDMScriptRoot();
-  bVar1 = IsCurrentExecutionTargetGameObject(puVar2);
+  pDVar2 = GetDMScriptRoot();
+  bVar1 = IsCurrentExecutionTargetGameObject((undefined *)pDVar2);
   if (bVar1) {
-    puVar2 = GetDMScriptRoot();
-    puVar2 = GetCurrentExecutionTarget(puVar2);
+    pDVar2 = GetDMScriptRoot();
+    puVar3 = GetCurrentExecutionTarget((undefined *)pDVar2);
   }
   else {
-    puVar2 = (undefined *)0x0;
+    puVar3 = (undefined *)0x0;
   }
-  if (puVar2 != (undefined *)0x0) {
-    puVar3 = GetDMScriptRoot();
-    puVar2 = (undefined *)
-             FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x50) + 0x88),puVar2,
+  if (puVar3 != (undefined *)0x0) {
+    pDVar2 = GetDMScriptRoot();
+    puVar3 = (undefined *)
+             FUN_007609a4(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),puVar3,
                           managername,key);
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00887d60);
+    bVar1 = _System_IsClass(puVar3,(undefined *)&PTR_FUN_00887d60);
     if (bVar1) {
-      *(float *)(puVar2 + 0x50) = maxexpinitspeed;
+      *(float *)(puVar3 + 0x50) = maxexpinitspeed;
     }
   }
   return;
@@ -1342,26 +1364,26 @@ void __stdcall MyGameObjectPFXMinExpInitSpeed(char *managername,char *key,float 
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   undefined *puVar3;
   
-  puVar2 = GetDMScriptRoot();
-  bVar1 = IsCurrentExecutionTargetGameObject(puVar2);
+  pDVar2 = GetDMScriptRoot();
+  bVar1 = IsCurrentExecutionTargetGameObject((undefined *)pDVar2);
   if (bVar1) {
-    puVar2 = GetDMScriptRoot();
-    puVar2 = GetCurrentExecutionTarget(puVar2);
+    pDVar2 = GetDMScriptRoot();
+    puVar3 = GetCurrentExecutionTarget((undefined *)pDVar2);
   }
   else {
-    puVar2 = (undefined *)0x0;
+    puVar3 = (undefined *)0x0;
   }
-  if (puVar2 != (undefined *)0x0) {
-    puVar3 = GetDMScriptRoot();
-    puVar2 = (undefined *)
-             FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x50) + 0x88),puVar2,
+  if (puVar3 != (undefined *)0x0) {
+    pDVar2 = GetDMScriptRoot();
+    puVar3 = (undefined *)
+             FUN_007609a4(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),puVar3,
                           managername,key);
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00887d60);
+    bVar1 = _System_IsClass(puVar3,(undefined *)&PTR_FUN_00887d60);
     if (bVar1) {
-      *(float *)(puVar2 + 0x4c) = minexpinitspeed;
+      *(float *)(puVar3 + 0x4c) = minexpinitspeed;
     }
   }
   return;
@@ -1379,21 +1401,21 @@ void __stdcall MyGameObjectPFXParticleInterval(char *managername,char *key,float
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   undefined *puVar3;
   
-  puVar2 = GetDMScriptRoot();
-  bVar1 = IsCurrentExecutionTargetGameObject(puVar2);
+  pDVar2 = GetDMScriptRoot();
+  bVar1 = IsCurrentExecutionTargetGameObject((undefined *)pDVar2);
   if (bVar1) {
-    puVar2 = GetDMScriptRoot();
-    puVar2 = GetCurrentExecutionTarget(puVar2);
-    puVar3 = GetDMScriptRoot();
-    puVar2 = (undefined *)
-             FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x50) + 0x88),puVar2,
+    pDVar2 = GetDMScriptRoot();
+    puVar3 = GetCurrentExecutionTarget((undefined *)pDVar2);
+    pDVar2 = GetDMScriptRoot();
+    puVar3 = (undefined *)
+             FUN_007609a4(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),puVar3,
                           managername,key);
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00887d60);
+    bVar1 = _System_IsClass(puVar3,(undefined *)&PTR_FUN_00887d60);
     if (bVar1) {
-      FUN_0088a21c(puVar2);
+      FUN_0088a21c(puVar3);
     }
   }
   return;
@@ -1412,21 +1434,21 @@ MyGameObjectPFXPositionDispersion(char *managername,char *key,float positiondisp
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   undefined *puVar3;
   
-  puVar2 = GetDMScriptRoot();
-  bVar1 = IsCurrentExecutionTargetGameObject(puVar2);
+  pDVar2 = GetDMScriptRoot();
+  bVar1 = IsCurrentExecutionTargetGameObject((undefined *)pDVar2);
   if (bVar1) {
-    puVar2 = GetDMScriptRoot();
-    puVar2 = GetCurrentExecutionTarget(puVar2);
-    puVar3 = GetDMScriptRoot();
-    puVar2 = (undefined *)
-             FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x50) + 0x88),puVar2,
+    pDVar2 = GetDMScriptRoot();
+    puVar3 = GetCurrentExecutionTarget((undefined *)pDVar2);
+    pDVar2 = GetDMScriptRoot();
+    puVar3 = (undefined *)
+             FUN_007609a4(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),puVar3,
                           managername,key);
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00887d60);
+    bVar1 = _System_IsClass(puVar3,(undefined *)&PTR_FUN_00887d60);
     if (bVar1) {
-      *(float *)(puVar2 + 0x28) = positiondispersion;
+      *(float *)(puVar3 + 0x28) = positiondispersion;
     }
   }
   return;
@@ -1448,23 +1470,23 @@ MyGameObjectPFXPositionDispersionRange
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   undefined *puVar3;
   
-  puVar2 = GetDMScriptRoot();
-  bVar1 = IsCurrentExecutionTargetGameObject(puVar2);
+  pDVar2 = GetDMScriptRoot();
+  bVar1 = IsCurrentExecutionTargetGameObject((undefined *)pDVar2);
   if (bVar1) {
-    puVar2 = GetDMScriptRoot();
-    puVar2 = GetCurrentExecutionTarget(puVar2);
-    puVar3 = GetDMScriptRoot();
-    puVar2 = (undefined *)
-             FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x50) + 0x88),puVar2,
+    pDVar2 = GetDMScriptRoot();
+    puVar3 = GetCurrentExecutionTarget((undefined *)pDVar2);
+    pDVar2 = GetDMScriptRoot();
+    puVar3 = (undefined *)
+             FUN_007609a4(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),puVar3,
                           managername,key);
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00887d60);
+    bVar1 = _System_IsClass(puVar3,(undefined *)&PTR_FUN_00887d60);
     if (bVar1) {
-      FUN_00890d34(*(undefined4 *)(puVar2 + 0x20),0);
-      FUN_00890d34(*(undefined4 *)(puVar2 + 0x20),1);
-      FUN_00890d34(*(undefined4 *)(puVar2 + 0x20),2);
+      FUN_00890d34(*(undefined4 *)(puVar3 + 0x20),0);
+      FUN_00890d34(*(undefined4 *)(puVar3 + 0x20),1);
+      FUN_00890d34(*(undefined4 *)(puVar3 + 0x20),2);
     }
   }
   return;
@@ -1483,27 +1505,27 @@ void __stdcall MyGameObjectPFXProgressMode(char *managername,char *key,char *pro
 {
   bool bVar1;
   undefined1 uVar2;
-  undefined *puVar3;
+  DMScriptRoot *pDVar3;
   undefined *puVar4;
   
-  puVar3 = GetDMScriptRoot();
-  bVar1 = IsCurrentExecutionTargetGameObject(puVar3);
+  pDVar3 = GetDMScriptRoot();
+  bVar1 = IsCurrentExecutionTargetGameObject((undefined *)pDVar3);
   if (bVar1) {
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetCurrentExecutionTarget(puVar3);
+    pDVar3 = GetDMScriptRoot();
+    puVar4 = GetCurrentExecutionTarget((undefined *)pDVar3);
   }
   else {
-    puVar3 = (undefined *)0x0;
+    puVar4 = (undefined *)0x0;
   }
-  if (puVar3 != (undefined *)0x0) {
-    puVar4 = GetDMScriptRoot();
-    puVar3 = (undefined *)
-             FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(puVar4 + 0x4c) + 0x50) + 0x88),puVar3,
+  if (puVar4 != (undefined *)0x0) {
+    pDVar3 = GetDMScriptRoot();
+    puVar4 = (undefined *)
+             FUN_007609a4(*(undefined4 *)(*(int *)&pDVar3->submanager->field_0x50 + 0x88),puVar4,
                           managername,key);
-    bVar1 = _System_IsClass(puVar3,(undefined *)&PTR_FUN_00887d60);
+    bVar1 = _System_IsClass(puVar4,(undefined *)&PTR_FUN_00887d60);
     if (bVar1) {
       uVar2 = FUN_00888b3c(progressmode,0);
-      puVar3[0x48] = uVar2;
+      puVar4[0x48] = uVar2;
     }
   }
   return;
@@ -1522,21 +1544,21 @@ MyGameObjectPFXRotationDispersion(char *managername,char *key,float rotationdisp
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   undefined *puVar3;
   
-  puVar2 = GetDMScriptRoot();
-  bVar1 = IsCurrentExecutionTargetGameObject(puVar2);
+  pDVar2 = GetDMScriptRoot();
+  bVar1 = IsCurrentExecutionTargetGameObject((undefined *)pDVar2);
   if (bVar1) {
-    puVar2 = GetDMScriptRoot();
-    puVar2 = GetCurrentExecutionTarget(puVar2);
-    puVar3 = GetDMScriptRoot();
-    puVar2 = (undefined *)
-             FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x50) + 0x88),puVar2,
+    pDVar2 = GetDMScriptRoot();
+    puVar3 = GetCurrentExecutionTarget((undefined *)pDVar2);
+    pDVar2 = GetDMScriptRoot();
+    puVar3 = (undefined *)
+             FUN_007609a4(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),puVar3,
                           managername,key);
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00887d60);
+    bVar1 = _System_IsClass(puVar3,(undefined *)&PTR_FUN_00887d60);
     if (bVar1) {
-      *(float *)(puVar2 + 0x40) = rotationdispersion;
+      *(float *)(puVar3 + 0x40) = rotationdispersion;
     }
   }
   return;
@@ -1555,33 +1577,33 @@ void __stdcall MyGameObjectPFXScale(char *managername,char *key,float x,float y,
 {
   int iVar1;
   bool bVar2;
-  undefined *puVar3;
+  DMScriptRoot *pDVar3;
   undefined *puVar4;
   
-  puVar3 = GetDMScriptRoot();
-  bVar2 = IsCurrentExecutionTargetGameObject(puVar3);
+  pDVar3 = GetDMScriptRoot();
+  bVar2 = IsCurrentExecutionTargetGameObject((undefined *)pDVar3);
   if (bVar2) {
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetCurrentExecutionTarget(puVar3);
-    puVar4 = GetDMScriptRoot();
-    puVar3 = (undefined *)
-             FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(puVar4 + 0x4c) + 0x50) + 0x88),puVar3,
+    pDVar3 = GetDMScriptRoot();
+    puVar4 = GetCurrentExecutionTarget((undefined *)pDVar3);
+    pDVar3 = GetDMScriptRoot();
+    puVar4 = (undefined *)
+             FUN_007609a4(*(undefined4 *)(*(int *)&pDVar3->submanager->field_0x50 + 0x88),puVar4,
                           managername,key);
-    bVar2 = _System_IsClass(puVar3,(undefined *)&PTR_FUN_00887d60);
+    bVar2 = _System_IsClass(puVar4,(undefined *)&PTR_FUN_00887d60);
     if (bVar2) {
-      iVar1 = *(int *)(puVar3 + 0x1c);
+      iVar1 = *(int *)(puVar4 + 0x1c);
       *(float *)(iVar1 + 0x1c) = *(float *)(iVar1 + 0x1c) * x;
       *(float *)(iVar1 + 0x20) = *(float *)(iVar1 + 0x20) * y;
       FUN_00890d34(iVar1,2);
-      iVar1 = *(int *)(puVar3 + 0x20);
+      iVar1 = *(int *)(puVar4 + 0x20);
       *(float *)(iVar1 + 0x1c) = *(float *)(iVar1 + 0x1c) * x;
       *(float *)(iVar1 + 0x20) = *(float *)(iVar1 + 0x20) * y;
       FUN_00890d34(iVar1,2);
-      iVar1 = *(int *)(puVar3 + 0x18);
+      iVar1 = *(int *)(puVar4 + 0x18);
       *(float *)(iVar1 + 0x1c) = *(float *)(iVar1 + 0x1c) * x;
       *(float *)(iVar1 + 0x20) = *(float *)(iVar1 + 0x20) * y;
       FUN_00890d34(iVar1,2);
-      *(float *)(puVar3 + 0x24) = ((x + y + z) * *(float *)(puVar3 + 0x24)) / 3.0;
+      *(float *)(puVar4 + 0x24) = ((x + y + z) * *(float *)(puVar4 + 0x24)) / 3.0;
     }
   }
   return;
@@ -1599,21 +1621,21 @@ void __stdcall MyGameObjectPFXSetLifeTime(char *managername,char *key,float life
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   undefined *puVar3;
   
-  puVar2 = GetDMScriptRoot();
-  bVar1 = IsCurrentExecutionTargetGameObject(puVar2);
+  pDVar2 = GetDMScriptRoot();
+  bVar1 = IsCurrentExecutionTargetGameObject((undefined *)pDVar2);
   if (bVar1) {
-    puVar2 = GetDMScriptRoot();
-    puVar2 = GetCurrentExecutionTarget(puVar2);
-    puVar3 = GetDMScriptRoot();
-    puVar2 = (undefined *)
-             FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x50) + 0x88),puVar2,
+    pDVar2 = GetDMScriptRoot();
+    puVar3 = GetCurrentExecutionTarget((undefined *)pDVar2);
+    pDVar2 = GetDMScriptRoot();
+    puVar3 = (undefined *)
+             FUN_007609a4(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),puVar3,
                           managername,key);
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00887d60);
+    bVar1 = _System_IsClass(puVar3,(undefined *)&PTR_FUN_00887d60);
     if (bVar1) {
-      *(float *)(puVar2 + 0x44) = lifetime;
+      *(float *)(puVar3 + 0x44) = lifetime;
     }
   }
   return;
@@ -1631,26 +1653,26 @@ void __stdcall MyGameObjectPFXSleepTime(char *managername,char *key,float sleept
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   undefined *puVar3;
   
-  puVar2 = GetDMScriptRoot();
-  bVar1 = IsCurrentExecutionTargetGameObject(puVar2);
+  pDVar2 = GetDMScriptRoot();
+  bVar1 = IsCurrentExecutionTargetGameObject((undefined *)pDVar2);
   if (bVar1) {
-    puVar2 = GetDMScriptRoot();
-    puVar2 = GetCurrentExecutionTarget(puVar2);
+    pDVar2 = GetDMScriptRoot();
+    puVar3 = GetCurrentExecutionTarget((undefined *)pDVar2);
   }
   else {
-    puVar2 = (undefined *)0x0;
+    puVar3 = (undefined *)0x0;
   }
-  if (puVar2 != (undefined *)0x0) {
-    puVar3 = GetDMScriptRoot();
-    puVar2 = (undefined *)
-             FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x50) + 0x88),puVar2,
+  if (puVar3 != (undefined *)0x0) {
+    pDVar2 = GetDMScriptRoot();
+    puVar3 = (undefined *)
+             FUN_007609a4(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),puVar3,
                           managername,key);
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00887d60);
+    bVar1 = _System_IsClass(puVar3,(undefined *)&PTR_FUN_00887d60);
     if (bVar1) {
-      *(float *)(puVar2 + 0x58) = sleeptime;
+      *(float *)(puVar3 + 0x58) = sleeptime;
     }
   }
   return;
@@ -1668,16 +1690,16 @@ void __stdcall MyGameObjectPFXSrcLibCreate(char *libsourcename,char *key)
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   undefined *puVar3;
   
-  puVar2 = GetDMScriptRoot();
-  bVar1 = IsCurrentExecutionTargetGameObject(puVar2);
+  pDVar2 = GetDMScriptRoot();
+  bVar1 = IsCurrentExecutionTargetGameObject((undefined *)pDVar2);
   if (bVar1) {
-    puVar2 = GetDMScriptRoot();
-    puVar2 = GetCurrentExecutionTarget(puVar2);
-    puVar3 = GetDMScriptRoot();
-    FUN_00761bf8(*(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x50) + 0x90),puVar2,
+    pDVar2 = GetDMScriptRoot();
+    puVar3 = GetCurrentExecutionTarget((undefined *)pDVar2);
+    pDVar2 = GetDMScriptRoot();
+    FUN_00761bf8(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x90),puVar3,
                  libsourcename,key);
   }
   return;
@@ -1696,21 +1718,21 @@ MyGameObjectPFXVelocityDispersion(char *managername,char *key,float velocitydisp
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   undefined *puVar3;
   
-  puVar2 = GetDMScriptRoot();
-  bVar1 = IsCurrentExecutionTargetGameObject(puVar2);
+  pDVar2 = GetDMScriptRoot();
+  bVar1 = IsCurrentExecutionTargetGameObject((undefined *)pDVar2);
   if (bVar1) {
-    puVar2 = GetDMScriptRoot();
-    puVar2 = GetCurrentExecutionTarget(puVar2);
-    puVar3 = GetDMScriptRoot();
-    puVar2 = (undefined *)
-             FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x50) + 0x88),puVar2,
+    pDVar2 = GetDMScriptRoot();
+    puVar3 = GetCurrentExecutionTarget((undefined *)pDVar2);
+    pDVar2 = GetDMScriptRoot();
+    puVar3 = (undefined *)
+             FUN_007609a4(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x88),puVar3,
                           managername,key);
-    bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00887d60);
+    bVar1 = _System_IsClass(puVar3,(undefined *)&PTR_FUN_00887d60);
     if (bVar1) {
-      *(float *)(puVar2 + 0x24) = velocitydispersion;
+      *(float *)(puVar3 + 0x24) = velocitydispersion;
     }
   }
   return;
@@ -1729,22 +1751,22 @@ void __stdcall MyGameObjectPFXVelocityMode(char *managername,char *key,char *vel
 {
   bool bVar1;
   undefined1 uVar2;
-  undefined *puVar3;
+  DMScriptRoot *pDVar3;
   undefined *puVar4;
   
-  puVar3 = GetDMScriptRoot();
-  bVar1 = IsCurrentExecutionTargetGameObject(puVar3);
+  pDVar3 = GetDMScriptRoot();
+  bVar1 = IsCurrentExecutionTargetGameObject((undefined *)pDVar3);
   if (bVar1) {
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetCurrentExecutionTarget(puVar3);
-    puVar4 = GetDMScriptRoot();
-    puVar3 = (undefined *)
-             FUN_007609a4(*(undefined4 *)(*(int *)(*(int *)(puVar4 + 0x4c) + 0x50) + 0x88),puVar3,
+    pDVar3 = GetDMScriptRoot();
+    puVar4 = GetCurrentExecutionTarget((undefined *)pDVar3);
+    pDVar3 = GetDMScriptRoot();
+    puVar4 = (undefined *)
+             FUN_007609a4(*(undefined4 *)(*(int *)&pDVar3->submanager->field_0x50 + 0x88),puVar4,
                           managername,key);
-    bVar1 = _System_IsClass(puVar3,(undefined *)&PTR_FUN_00887d60);
+    bVar1 = _System_IsClass(puVar4,(undefined *)&PTR_FUN_00887d60);
     if (bVar1) {
       uVar2 = FUN_00888a9c(velocitymode,0);
-      puVar3[0x30] = uVar2;
+      puVar4[0x30] = uVar2;
     }
   }
   return;

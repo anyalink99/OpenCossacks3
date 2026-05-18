@@ -85,10 +85,10 @@
 void __stdcall ClearRecordManager(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  (**(code **)(**(int **)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0xfc) + 0x4c))();
+  pDVar1 = GetDMScriptRoot();
+  (**(code **)(**(int **)&pDVar1->submanager->record_manager->field_0xfc + 0x4c))();
   return;
 }
 
@@ -102,10 +102,10 @@ void __stdcall ClearRecordManager(void)
 bool __stdcall GetRecordEnabled(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  return (bool)*(undefined1 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x130);
+  pDVar1 = GetDMScriptRoot();
+  return (bool)pDVar1->submanager->record_manager->field_0x130;
 }
 
 
@@ -118,10 +118,10 @@ bool __stdcall GetRecordEnabled(void)
 bool __stdcall GetRecordGroupEnabled(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  return (bool)*(undefined1 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x131);
+  pDVar1 = GetDMScriptRoot();
+  return (bool)pDVar1->submanager->record_manager->field_0x131;
 }
 
 
@@ -134,10 +134,10 @@ bool __stdcall GetRecordGroupEnabled(void)
 bool __stdcall GetRecordInitializeEnabled(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  return (bool)*(undefined1 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x132);
+  pDVar1 = GetDMScriptRoot();
+  return (bool)pDVar1->submanager->record_manager->field_0x132;
 }
 
 
@@ -150,10 +150,10 @@ bool __stdcall GetRecordInitializeEnabled(void)
 int __stdcall GetRecordManagerGameMode(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  return (uint)*(byte *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0xf1);
+  pDVar1 = GetDMScriptRoot();
+  return (uint)(byte)pDVar1->submanager->record_manager->field_0xf1;
 }
 
 
@@ -166,17 +166,17 @@ int __stdcall GetRecordManagerGameMode(void)
 bool __stdcall RecordCustomBegin(char *state)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   undefined1 uVar2;
-  undefined *puVar3;
+  DMScriptRoot *pDVar3;
   undefined4 uVar4;
   
-  puVar3 = GetDMScriptRoot();
-  uVar4 = _StateMachine_GetStateByName(*(undefined4 *)(puVar3 + 0x50),state);
-  puVar3 = GetDMScriptRoot();
-  uVar1 = *(undefined4 *)(puVar3 + 0x50);
-  puVar3 = GetDMScriptRoot();
-  uVar2 = _RecordManager_BeginTagWrite(*(undefined4 *)(*(int *)(puVar3 + 0x4c) + 0x6c),uVar1,uVar4);
+  pDVar3 = GetDMScriptRoot();
+  uVar4 = _StateMachine_GetStateByName(pDVar3->exec_context,state);
+  pDVar3 = GetDMScriptRoot();
+  puVar1 = pDVar3->exec_context;
+  pDVar3 = GetDMScriptRoot();
+  uVar2 = _RecordManager_BeginTagWrite(pDVar3->submanager->record_manager,puVar1,uVar4);
   return (bool)uVar2;
 }
 
@@ -192,17 +192,18 @@ bool __stdcall RecordCustomBeginGUI(char *state)
 {
   undefined4 uVar1;
   undefined1 uVar2;
-  undefined *puVar3;
-  undefined4 uVar4;
+  DMScriptRoot *pDVar3;
+  undefined *puVar4;
+  undefined4 uVar5;
   
-  puVar3 = GetDMScriptRoot();
-  puVar3 = GetGUIRoot(*(undefined **)(puVar3 + 0x4c));
-  uVar4 = _StateMachine_GetStateByName(*(undefined4 *)(puVar3 + 0x2c0),state);
-  puVar3 = GetDMScriptRoot();
-  puVar3 = GetGUIRoot(*(undefined **)(puVar3 + 0x4c));
-  uVar1 = *(undefined4 *)(puVar3 + 0x2c0);
-  puVar3 = GetDMScriptRoot();
-  uVar2 = _RecordManager_BeginTagWrite(*(undefined4 *)(*(int *)(puVar3 + 0x4c) + 0x6c),uVar1,uVar4);
+  pDVar3 = GetDMScriptRoot();
+  puVar4 = GetGUIRoot((undefined *)pDVar3->submanager);
+  uVar5 = _StateMachine_GetStateByName(*(undefined4 *)(puVar4 + 0x2c0),state);
+  pDVar3 = GetDMScriptRoot();
+  puVar4 = GetGUIRoot((undefined *)pDVar3->submanager);
+  uVar1 = *(undefined4 *)(puVar4 + 0x2c0);
+  pDVar3 = GetDMScriptRoot();
+  uVar2 = _RecordManager_BeginTagWrite(pDVar3->submanager->record_manager,uVar1,uVar5);
   return (bool)uVar2;
 }
 
@@ -218,16 +219,16 @@ bool __stdcall RecordCustomBeginMap(char *state)
 {
   undefined4 uVar1;
   undefined1 uVar2;
-  undefined *puVar3;
+  DMScriptRoot *pDVar3;
   undefined4 uVar4;
   
-  puVar3 = GetDMScriptRoot();
+  pDVar3 = GetDMScriptRoot();
   uVar4 = _StateMachine_GetStateByName
-                    (*(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x5c) + 0x58),state);
-  puVar3 = GetDMScriptRoot();
-  uVar1 = *(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x5c) + 0x58);
-  puVar3 = GetDMScriptRoot();
-  uVar2 = _RecordManager_BeginTagWrite(*(undefined4 *)(*(int *)(puVar3 + 0x4c) + 0x6c),uVar1,uVar4);
+                    (*(undefined4 *)(pDVar3->submanager->path_pool_holder + 0x58),state);
+  pDVar3 = GetDMScriptRoot();
+  uVar1 = *(undefined4 *)(pDVar3->submanager->path_pool_holder + 0x58);
+  pDVar3 = GetDMScriptRoot();
+  uVar2 = _RecordManager_BeginTagWrite(pDVar3->submanager->record_manager,uVar1,uVar4);
   return (bool)uVar2;
 }
 
@@ -242,12 +243,12 @@ bool __stdcall RecordCustomBeginReadBitFields(void)
 
 {
   undefined1 uVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   
-  puVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x128) != 0) {
-    puVar2 = GetDMScriptRoot();
-    uVar1 = FUN_005b3e6c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x128));
+  pDVar2 = GetDMScriptRoot();
+  if (pDVar2->submanager->record_manager->read_stream != (undefined *)0x0) {
+    pDVar2 = GetDMScriptRoot();
+    uVar1 = FUN_005b3e6c(pDVar2->submanager->record_manager->read_stream);
     return (bool)uVar1;
   }
   return false;
@@ -265,20 +266,19 @@ bool __stdcall RecordCustomBeginStateMachine(int smhnd,char *state)
 
 {
   undefined1 uVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   TStateMachine *pTVar3;
   undefined4 uVar4;
   
-  puVar2 = GetDMScriptRoot();
-  pTVar3 = ValidateStateMachineHandle(puVar2,smhnd);
+  pDVar2 = GetDMScriptRoot();
+  pTVar3 = ValidateStateMachineHandle((undefined *)pDVar2,smhnd);
   if (pTVar3 == (TStateMachine *)0x0) {
     uVar1 = 0;
   }
   else {
     uVar4 = _StateMachine_GetStateByName(pTVar3,state);
-    puVar2 = GetDMScriptRoot();
-    uVar1 = _RecordManager_BeginTagWrite
-                      (*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x6c),pTVar3,uVar4);
+    pDVar2 = GetDMScriptRoot();
+    uVar1 = _RecordManager_BeginTagWrite(pDVar2->submanager->record_manager,pTVar3,uVar4);
   }
   return (bool)uVar1;
 }
@@ -295,47 +295,47 @@ bool __stdcall RecordCustomBeginTagObject(int taghnd,char *state)
 
 {
   TStateMachine *pTVar1;
-  undefined *puVar2;
-  undefined4 uVar3;
-  TGameObject *pTVar4;
-  undefined4 uVar5;
-  TPlayer *pTVar6;
+  DMScriptRoot *pDVar2;
+  undefined *puVar3;
+  undefined4 uVar4;
+  TGameObject *pTVar5;
+  undefined4 uVar6;
+  TPlayer *pTVar7;
   undefined4 in_ECX;
   undefined1 local_5;
   
   local_5 = (undefined1)((uint)in_ECX >> 0x18);
-  puVar2 = GetDMScriptRoot();
-  puVar2 = ResolveTaggedHandle(puVar2,taghnd);
-  if (puVar2 == (undefined *)0x0) {
-    puVar2 = GetDMScriptRoot();
-    pTVar4 = ValidateGameObjectHandle(puVar2,taghnd);
-    if (pTVar4 == (TGameObject *)0x0) {
-      puVar2 = GetDMScriptRoot();
-      pTVar6 = ValidatePlayerHandle(puVar2,taghnd);
-      if (pTVar6 == (TPlayer *)0x0) {
+  pDVar2 = GetDMScriptRoot();
+  puVar3 = ResolveTaggedHandle((undefined *)pDVar2,taghnd);
+  if (puVar3 == (undefined *)0x0) {
+    pDVar2 = GetDMScriptRoot();
+    pTVar5 = ValidateGameObjectHandle((undefined *)pDVar2,taghnd);
+    if (pTVar5 == (TGameObject *)0x0) {
+      pDVar2 = GetDMScriptRoot();
+      pTVar7 = ValidatePlayerHandle((undefined *)pDVar2,taghnd);
+      if (pTVar7 == (TPlayer *)0x0) {
         local_5 = 0;
       }
       else {
-        pTVar1 = pTVar6->state_machine;
-        uVar5 = _StateMachine_GetStateByName(pTVar1,state);
-        puVar2 = GetDMScriptRoot();
-        _RecordManager_BeginTagWrite(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x6c),pTVar1,uVar5);
+        pTVar1 = pTVar7->state_machine;
+        uVar6 = _StateMachine_GetStateByName(pTVar1,state);
+        pDVar2 = GetDMScriptRoot();
+        _RecordManager_BeginTagWrite(pDVar2->submanager->record_manager,pTVar1,uVar6);
       }
     }
     else {
-      uVar5 = _TGameObject_GetSyncContext(pTVar4);
-      uVar5 = _StateMachine_GetStateByName(uVar5,state);
-      uVar3 = _TGameObject_GetSyncContext(pTVar4);
-      puVar2 = GetDMScriptRoot();
-      _RecordManager_BeginTagWrite(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x6c),uVar3,uVar5);
+      uVar6 = _TGameObject_GetSyncContext(pTVar5);
+      uVar6 = _StateMachine_GetStateByName(uVar6,state);
+      uVar4 = _TGameObject_GetSyncContext(pTVar5);
+      pDVar2 = GetDMScriptRoot();
+      _RecordManager_BeginTagWrite(pDVar2->submanager->record_manager,uVar4,uVar6);
     }
   }
   else {
-    uVar5 = *(undefined4 *)(puVar2 + 0x18);
-    uVar3 = _StateMachine_GetStateByName(uVar5,state);
-    puVar2 = GetDMScriptRoot();
-    local_5 = _RecordManager_BeginTagWrite
-                        (*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x6c),uVar5,uVar3);
+    uVar6 = *(undefined4 *)(puVar3 + 0x18);
+    uVar4 = _StateMachine_GetStateByName(uVar6,state);
+    pDVar2 = GetDMScriptRoot();
+    local_5 = _RecordManager_BeginTagWrite(pDVar2->submanager->record_manager,uVar6,uVar4);
   }
   return (bool)local_5;
 }
@@ -350,10 +350,10 @@ bool __stdcall RecordCustomBeginTagObject(int taghnd,char *state)
 void __stdcall RecordCustomEnd(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_007337dc(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c));
+  pDVar1 = GetDMScriptRoot();
+  FUN_007337dc(pDVar1->submanager->record_manager);
   return;
 }
 
@@ -368,12 +368,12 @@ bool __stdcall RecordCustomEndReadBitFields(void)
 
 {
   undefined1 uVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   
-  puVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x128) != 0) {
-    puVar2 = GetDMScriptRoot();
-    uVar1 = FUN_005b3e78(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x128));
+  pDVar2 = GetDMScriptRoot();
+  if (pDVar2->submanager->record_manager->read_stream != (undefined *)0x0) {
+    pDVar2 = GetDMScriptRoot();
+    uVar1 = FUN_005b3e78(pDVar2->submanager->record_manager->read_stream);
     return (bool)uVar1;
   }
   return false;
@@ -389,13 +389,13 @@ bool __stdcall RecordCustomEndReadBitFields(void)
 int __stdcall RecordCustomGetReadPackageSize(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x128) != 0) {
-    puVar1 = GetDMScriptRoot();
-    iVar2 = FUN_005b3e30(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x128));
+  pDVar1 = GetDMScriptRoot();
+  if (pDVar1->submanager->record_manager->read_stream != (undefined *)0x0) {
+    pDVar1 = GetDMScriptRoot();
+    iVar2 = FUN_005b3e30(pDVar1->submanager->record_manager->read_stream);
     return iVar2;
   }
   return 0;
@@ -411,13 +411,13 @@ int __stdcall RecordCustomGetReadPackageSize(void)
 int __stdcall RecordCustomGetWritePackageSize(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x118) != 0) {
-    puVar1 = GetDMScriptRoot();
-    iVar2 = FUN_005b3e30(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x118));
+  pDVar1 = GetDMScriptRoot();
+  if (pDVar1->submanager->record_manager->write_stream != (undefined *)0x0) {
+    pDVar1 = GetDMScriptRoot();
+    iVar2 = FUN_005b3e30(pDVar1->submanager->record_manager->write_stream);
     return iVar2;
   }
   return 0;
@@ -434,12 +434,12 @@ bool __stdcall RecordCustomReadBit(void)
 
 {
   undefined1 uVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   
-  puVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x128) != 0) {
-    puVar2 = GetDMScriptRoot();
-    uVar1 = FUN_005b40e4(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x128));
+  pDVar2 = GetDMScriptRoot();
+  if (pDVar2->submanager->record_manager->read_stream != (undefined *)0x0) {
+    pDVar2 = GetDMScriptRoot();
+    uVar1 = FUN_005b40e4(pDVar2->submanager->record_manager->read_stream);
     return (bool)uVar1;
   }
   return false;
@@ -456,12 +456,12 @@ bool __stdcall RecordCustomReadBoolean(void)
 
 {
   undefined1 uVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   
-  puVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x128) != 0) {
-    puVar2 = GetDMScriptRoot();
-    uVar1 = FUN_005b40a8(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x128));
+  pDVar2 = GetDMScriptRoot();
+  if (pDVar2->submanager->record_manager->read_stream != (undefined *)0x0) {
+    pDVar2 = GetDMScriptRoot();
+    uVar1 = FUN_005b40a8(pDVar2->submanager->record_manager->read_stream);
     return (bool)uVar1;
   }
   return false;
@@ -479,16 +479,15 @@ bool __stdcall RecordCustomReadBuffer(undefined **buff,int buffsize)
 
 {
   undefined1 uVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   
-  puVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x128) == 0) {
+  pDVar2 = GetDMScriptRoot();
+  if (pDVar2->submanager->record_manager->read_stream == (undefined *)0x0) {
     uVar1 = 0;
   }
   else {
-    puVar2 = GetDMScriptRoot();
-    uVar1 = FUN_005b3e84(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x128),buff,
-                         buffsize);
+    pDVar2 = GetDMScriptRoot();
+    uVar1 = FUN_005b3e84(pDVar2->submanager->record_manager->read_stream,buff,buffsize);
   }
   return (bool)uVar1;
 }
@@ -504,12 +503,12 @@ byte __stdcall RecordCustomReadByte(void)
 
 {
   byte bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   
-  puVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x128) != 0) {
-    puVar2 = GetDMScriptRoot();
-    bVar1 = FUN_005b40bc(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x128));
+  pDVar2 = GetDMScriptRoot();
+  if (pDVar2->submanager->record_manager->read_stream != (undefined *)0x0) {
+    pDVar2 = GetDMScriptRoot();
+    bVar1 = FUN_005b40bc(pDVar2->submanager->record_manager->read_stream);
     return bVar1;
   }
   return 0;
@@ -525,16 +524,16 @@ byte __stdcall RecordCustomReadByte(void)
 float __stdcall RecordCustomReadFloat(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   float fVar2;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x128) == 0) {
+  pDVar1 = GetDMScriptRoot();
+  if (pDVar1->submanager->record_manager->read_stream == (undefined *)0x0) {
     fVar2 = 0.0;
   }
   else {
-    puVar1 = GetDMScriptRoot();
-    fVar2 = (float)FUN_005b4148(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x128));
+    pDVar1 = GetDMScriptRoot();
+    fVar2 = (float)FUN_005b4148(pDVar1->submanager->record_manager->read_stream);
   }
   return fVar2;
 }
@@ -549,13 +548,13 @@ float __stdcall RecordCustomReadFloat(void)
 int __stdcall RecordCustomReadInt24(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x128) != 0) {
-    puVar1 = GetDMScriptRoot();
-    iVar2 = FUN_005b4170(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x128));
+  pDVar1 = GetDMScriptRoot();
+  if (pDVar1->submanager->record_manager->read_stream != (undefined *)0x0) {
+    pDVar1 = GetDMScriptRoot();
+    iVar2 = FUN_005b4170(pDVar1->submanager->record_manager->read_stream);
     return iVar2;
   }
   return 0;
@@ -571,13 +570,13 @@ int __stdcall RecordCustomReadInt24(void)
 int __stdcall RecordCustomReadInteger(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x128) != 0) {
-    puVar1 = GetDMScriptRoot();
-    iVar2 = FUN_005b415c(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x128));
+  pDVar1 = GetDMScriptRoot();
+  if (pDVar1->submanager->record_manager->read_stream != (undefined *)0x0) {
+    pDVar1 = GetDMScriptRoot();
+    iVar2 = FUN_005b415c(pDVar1->submanager->record_manager->read_stream);
     return iVar2;
   }
   return 0;
@@ -593,17 +592,16 @@ int __stdcall RecordCustomReadInteger(void)
 float __stdcall RecordCustomReadPackedFloat(float minfloat,float maxfloat)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   float fVar2;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x128) == 0) {
+  pDVar1 = GetDMScriptRoot();
+  if (pDVar1->submanager->record_manager->read_stream == (undefined *)0x0) {
     fVar2 = 0.0;
   }
   else {
-    puVar1 = GetDMScriptRoot();
-    fVar2 = (float)_Stream_ReadPackedFloat
-                             (*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x128));
+    pDVar1 = GetDMScriptRoot();
+    fVar2 = (float)_Stream_ReadPackedFloat(pDVar1->submanager->record_manager->read_stream);
   }
   return fVar2;
 }
@@ -618,18 +616,18 @@ float __stdcall RecordCustomReadPackedFloat(float minfloat,float maxfloat)
 char * __stdcall RecordCustomReadShortString(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   char *pcVar2;
   char **in_stack_00000004;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x128) == 0) {
+  pDVar1 = GetDMScriptRoot();
+  if (pDVar1->submanager->record_manager->read_stream == (undefined *)0x0) {
     pcVar2 = _System_LStrClr(in_stack_00000004);
   }
   else {
-    puVar1 = GetDMScriptRoot();
-    pcVar2 = (char *)FUN_005b419c(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x128),
-                                  in_stack_00000004);
+    pDVar1 = GetDMScriptRoot();
+    pcVar2 = (char *)FUN_005b419c(pDVar1->submanager->record_manager->read_stream,in_stack_00000004)
+    ;
   }
   return pcVar2;
 }
@@ -644,13 +642,13 @@ char * __stdcall RecordCustomReadShortString(void)
 int __stdcall RecordCustomReadSmallInt(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x128) != 0) {
-    puVar1 = GetDMScriptRoot();
-    iVar2 = FUN_005b4180(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x128));
+  pDVar1 = GetDMScriptRoot();
+  if (pDVar1->submanager->record_manager->read_stream != (undefined *)0x0) {
+    pDVar1 = GetDMScriptRoot();
+    iVar2 = FUN_005b4180(pDVar1->submanager->record_manager->read_stream);
     return iVar2;
   }
   return 0;
@@ -666,18 +664,18 @@ int __stdcall RecordCustomReadSmallInt(void)
 char * __stdcall RecordCustomReadString(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   char *pcVar2;
   char **in_stack_00000004;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x128) == 0) {
+  pDVar1 = GetDMScriptRoot();
+  if (pDVar1->submanager->record_manager->read_stream == (undefined *)0x0) {
     pcVar2 = _System_LStrClr(in_stack_00000004);
   }
   else {
-    puVar1 = GetDMScriptRoot();
-    pcVar2 = (char *)FUN_005b4194(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x128),
-                                  in_stack_00000004);
+    pDVar1 = GetDMScriptRoot();
+    pcVar2 = (char *)FUN_005b4194(pDVar1->submanager->record_manager->read_stream,in_stack_00000004)
+    ;
   }
   return pcVar2;
 }
@@ -693,12 +691,12 @@ ushort __stdcall RecordCustomReadWord(void)
 
 {
   ushort uVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   
-  puVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x128) != 0) {
-    puVar2 = GetDMScriptRoot();
-    uVar1 = FUN_005b41a4(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x128));
+  pDVar2 = GetDMScriptRoot();
+  if (pDVar2->submanager->record_manager->read_stream != (undefined *)0x0) {
+    pDVar2 = GetDMScriptRoot();
+    uVar1 = FUN_005b41a4(pDVar2->submanager->record_manager->read_stream);
     return uVar1;
   }
   return 0;
@@ -715,13 +713,12 @@ bool __stdcall RecordCustomWriteBeginBitFields(void)
 
 {
   undefined1 uVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   
-  puVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118) != 0) {
-    puVar2 = GetDMScriptRoot();
-    uVar1 = _Stream_BeginBitfieldWrite
-                      (*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118));
+  pDVar2 = GetDMScriptRoot();
+  if (pDVar2->submanager->record_manager->write_stream != (undefined *)0x0) {
+    pDVar2 = GetDMScriptRoot();
+    uVar1 = _Stream_BeginBitfieldWrite(pDVar2->submanager->record_manager->write_stream);
     return (bool)uVar1;
   }
   return false;
@@ -738,16 +735,15 @@ bool __stdcall RecordCustomWriteBit(bool value)
 
 {
   undefined1 uVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   
-  puVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118) == 0) {
+  pDVar2 = GetDMScriptRoot();
+  if (pDVar2->submanager->record_manager->write_stream == (undefined *)0x0) {
     uVar1 = 0;
   }
   else {
-    puVar2 = GetDMScriptRoot();
-    uVar1 = _Stream_WriteBit(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118),value
-                            );
+    pDVar2 = GetDMScriptRoot();
+    uVar1 = _Stream_WriteBit(pDVar2->submanager->record_manager->write_stream,value);
   }
   return (bool)uVar1;
 }
@@ -763,16 +759,15 @@ bool __stdcall RecordCustomWriteBoolean(bool value)
 
 {
   undefined1 uVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   
-  puVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118) == 0) {
+  pDVar2 = GetDMScriptRoot();
+  if (pDVar2->submanager->record_manager->write_stream == (undefined *)0x0) {
     uVar1 = 0;
   }
   else {
-    puVar2 = GetDMScriptRoot();
-    uVar1 = _Stream_WriteByteVal
-                      (*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118),value);
+    pDVar2 = GetDMScriptRoot();
+    uVar1 = _Stream_WriteByteVal(pDVar2->submanager->record_manager->write_stream,value);
   }
   return (bool)uVar1;
 }
@@ -789,16 +784,15 @@ bool __stdcall RecordCustomWriteBuffer(undefined **buff,int buffsize)
 
 {
   undefined1 uVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   
-  puVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118) == 0) {
+  pDVar2 = GetDMScriptRoot();
+  if (pDVar2->submanager->record_manager->write_stream == (undefined *)0x0) {
     uVar1 = 0;
   }
   else {
-    puVar2 = GetDMScriptRoot();
-    uVar1 = _Stream_WriteBytes(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118),
-                               buff,buffsize);
+    pDVar2 = GetDMScriptRoot();
+    uVar1 = _Stream_WriteBytes(pDVar2->submanager->record_manager->write_stream,buff,buffsize);
   }
   return (bool)uVar1;
 }
@@ -814,16 +808,15 @@ bool __stdcall RecordCustomWriteByte(byte value)
 
 {
   undefined1 uVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   
-  puVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118) == 0) {
+  pDVar2 = GetDMScriptRoot();
+  if (pDVar2->submanager->record_manager->write_stream == (undefined *)0x0) {
     uVar1 = 0;
   }
   else {
-    puVar2 = GetDMScriptRoot();
-    uVar1 = _Stream_WriteByteDirect
-                      (*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118),value);
+    pDVar2 = GetDMScriptRoot();
+    uVar1 = _Stream_WriteByteDirect(pDVar2->submanager->record_manager->write_stream,value);
   }
   return (bool)uVar1;
 }
@@ -839,13 +832,12 @@ bool __stdcall RecordCustomWriteEndBitFields(void)
 
 {
   undefined1 uVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   
-  puVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118) != 0) {
-    puVar2 = GetDMScriptRoot();
-    uVar1 = _Stream_EndBitfieldWrite
-                      (*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118));
+  pDVar2 = GetDMScriptRoot();
+  if (pDVar2->submanager->record_manager->write_stream != (undefined *)0x0) {
+    pDVar2 = GetDMScriptRoot();
+    uVar1 = _Stream_EndBitfieldWrite(pDVar2->submanager->record_manager->write_stream);
     return (bool)uVar1;
   }
   return false;
@@ -862,18 +854,18 @@ bool __stdcall RecordCustomWriteFloat(float value)
 
 {
   undefined1 uVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   undefined4 extraout_ECX;
   undefined4 extraout_EDX;
   
-  puVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118) == 0) {
+  pDVar2 = GetDMScriptRoot();
+  if (pDVar2->submanager->record_manager->write_stream == (undefined *)0x0) {
     uVar1 = 0;
   }
   else {
-    puVar2 = GetDMScriptRoot();
-    uVar1 = _Stream_WriteFloat(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118),
-                               extraout_EDX,extraout_ECX,value);
+    pDVar2 = GetDMScriptRoot();
+    uVar1 = _Stream_WriteFloat(pDVar2->submanager->record_manager->write_stream,extraout_EDX,
+                               extraout_ECX,value);
   }
   return (bool)uVar1;
 }
@@ -889,16 +881,15 @@ bool __stdcall RecordCustomWriteInt24(int value)
 
 {
   undefined1 uVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   
-  puVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118) == 0) {
+  pDVar2 = GetDMScriptRoot();
+  if (pDVar2->submanager->record_manager->write_stream == (undefined *)0x0) {
     uVar1 = 0;
   }
   else {
-    puVar2 = GetDMScriptRoot();
-    uVar1 = _Stream_WriteInt24(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118),
-                               value);
+    pDVar2 = GetDMScriptRoot();
+    uVar1 = _Stream_WriteInt24(pDVar2->submanager->record_manager->write_stream,value);
   }
   return (bool)uVar1;
 }
@@ -914,16 +905,15 @@ bool __stdcall RecordCustomWriteInteger(int value)
 
 {
   undefined1 uVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   
-  puVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118) == 0) {
+  pDVar2 = GetDMScriptRoot();
+  if (pDVar2->submanager->record_manager->write_stream == (undefined *)0x0) {
     uVar1 = 0;
   }
   else {
-    puVar2 = GetDMScriptRoot();
-    uVar1 = _Stream_WriteUint32(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118),
-                                value);
+    pDVar2 = GetDMScriptRoot();
+    uVar1 = _Stream_WriteUint32(pDVar2->submanager->record_manager->write_stream,value);
   }
   return (bool)uVar1;
 }
@@ -940,19 +930,19 @@ bool __stdcall RecordCustomWritePackedFloat(float value,float minfloat,float max
 
 {
   undefined1 uVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   undefined4 extraout_ECX;
   undefined4 extraout_EDX;
   
-  puVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118) == 0) {
+  pDVar2 = GetDMScriptRoot();
+  if (pDVar2->submanager->record_manager->write_stream == (undefined *)0x0) {
     uVar1 = 0;
   }
   else {
-    puVar2 = GetDMScriptRoot();
+    pDVar2 = GetDMScriptRoot();
     uVar1 = _Stream_WritePackedFloat
-                      (*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118),
-                       extraout_EDX,extraout_ECX,maxfloat,minfloat,value);
+                      (pDVar2->submanager->record_manager->write_stream,extraout_EDX,extraout_ECX,
+                       maxfloat,minfloat,value);
   }
   return (bool)uVar1;
 }
@@ -968,15 +958,15 @@ bool __stdcall RecordCustomWriteShortString(char *value)
 
 {
   undefined1 uVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   
-  puVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118) == 0) {
+  pDVar2 = GetDMScriptRoot();
+  if (pDVar2->submanager->record_manager->write_stream == (undefined *)0x0) {
     uVar1 = 0;
   }
   else {
-    puVar2 = GetDMScriptRoot();
-    uVar1 = FUN_005b47f4(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118),value);
+    pDVar2 = GetDMScriptRoot();
+    uVar1 = FUN_005b47f4(pDVar2->submanager->record_manager->write_stream,value);
   }
   return (bool)uVar1;
 }
@@ -992,16 +982,15 @@ bool __stdcall RecordCustomWriteSmallInt(int value)
 
 {
   undefined1 uVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   
-  puVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118) == 0) {
+  pDVar2 = GetDMScriptRoot();
+  if (pDVar2->submanager->record_manager->write_stream == (undefined *)0x0) {
     uVar1 = 0;
   }
   else {
-    puVar2 = GetDMScriptRoot();
-    uVar1 = FUN_005b479c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118),
-                         (undefined2)value);
+    pDVar2 = GetDMScriptRoot();
+    uVar1 = FUN_005b479c(pDVar2->submanager->record_manager->write_stream,(undefined2)value);
   }
   return (bool)uVar1;
 }
@@ -1017,15 +1006,15 @@ bool __stdcall RecordCustomWriteString(char *value)
 
 {
   undefined1 uVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   
-  puVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118) == 0) {
+  pDVar2 = GetDMScriptRoot();
+  if (pDVar2->submanager->record_manager->write_stream == (undefined *)0x0) {
     uVar1 = 0;
   }
   else {
-    puVar2 = GetDMScriptRoot();
-    uVar1 = FUN_005b47b0(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118),value);
+    pDVar2 = GetDMScriptRoot();
+    uVar1 = FUN_005b47b0(pDVar2->submanager->record_manager->write_stream,value);
   }
   return (bool)uVar1;
 }
@@ -1041,15 +1030,15 @@ bool __stdcall RecordCustomWriteWord(ushort value)
 
 {
   undefined1 uVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   
-  puVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118) == 0) {
+  pDVar2 = GetDMScriptRoot();
+  if (pDVar2->submanager->record_manager->write_stream == (undefined *)0x0) {
     uVar1 = 0;
   }
   else {
-    puVar2 = GetDMScriptRoot();
-    uVar1 = FUN_005b4860(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118),value);
+    pDVar2 = GetDMScriptRoot();
+    uVar1 = FUN_005b4860(pDVar2->submanager->record_manager->write_stream,value);
   }
   return (bool)uVar1;
 }
@@ -1064,10 +1053,10 @@ bool __stdcall RecordCustomWriteWord(ushort value)
 int __stdcall RecordPackagesCount(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  return *(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0xfc) + 0xc);
+  pDVar1 = GetDMScriptRoot();
+  return *(int *)(*(int *)&pDVar1->submanager->record_manager->field_0xfc + 0xc);
 }
 
 
@@ -1080,10 +1069,10 @@ int __stdcall RecordPackagesCount(void)
 int __stdcall RecordPackagesCursor(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  return *(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x100);
+  pDVar1 = GetDMScriptRoot();
+  return *(int *)&pDVar1->submanager->record_manager->field_0x100;
 }
 
 
@@ -1096,17 +1085,17 @@ int __stdcall RecordPackagesCursor(void)
 int __stdcall RecordPackagesSize(int cursor)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00736774(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),cursor);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00736774(pDVar1->submanager->record_manager,cursor);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
   else {
-    puVar1 = GetDMScriptRoot();
-    FUN_00736774(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),cursor);
+    pDVar1 = GetDMScriptRoot();
+    FUN_00736774(pDVar1->submanager->record_manager,cursor);
     iVar2 = FUN_005b3e30();
   }
   return iVar2;
@@ -1122,11 +1111,11 @@ int __stdcall RecordPackagesSize(int cursor)
 int __stdcall RecordPackagesTotalSize(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007367a0(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c));
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007367a0(pDVar1->submanager->record_manager);
   return iVar2;
 }
 
@@ -1140,13 +1129,13 @@ int __stdcall RecordPackagesTotalSize(void)
 void __stdcall RecordSynchBegin(void)
 
 {
-  undefined4 uVar1;
-  undefined *puVar2;
+  undefined *puVar1;
+  DMScriptRoot *pDVar2;
   
-  puVar2 = GetDMScriptRoot();
-  uVar1 = *(undefined4 *)(puVar2 + 0x50);
-  puVar2 = GetDMScriptRoot();
-  FUN_00733828(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x6c),uVar1);
+  pDVar2 = GetDMScriptRoot();
+  puVar1 = pDVar2->exec_context;
+  pDVar2 = GetDMScriptRoot();
+  FUN_00733828(pDVar2->submanager->record_manager,puVar1);
   return;
 }
 
@@ -1160,34 +1149,34 @@ void __stdcall RecordSynchBegin(void)
 void __stdcall RecordSynchBeginByHandle(int handle)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   undefined *puVar2;
   TGameObject *pTVar3;
   undefined4 uVar4;
   TPlayer *pTVar5;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,handle);
-  if (puVar1 == (undefined *)0x0) {
-    puVar1 = GetDMScriptRoot();
-    pTVar3 = ValidateGameObjectHandle(puVar1,handle);
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = ResolveTaggedHandle((undefined *)pDVar1,handle);
+  if (puVar2 == (undefined *)0x0) {
+    pDVar1 = GetDMScriptRoot();
+    pTVar3 = ValidateGameObjectHandle((undefined *)pDVar1,handle);
     if (pTVar3 == (TGameObject *)0x0) {
-      puVar1 = GetDMScriptRoot();
-      pTVar5 = ValidatePlayerHandle(puVar1,handle);
+      pDVar1 = GetDMScriptRoot();
+      pTVar5 = ValidatePlayerHandle((undefined *)pDVar1,handle);
       if (pTVar5 != (TPlayer *)0x0) {
-        puVar1 = GetDMScriptRoot();
-        FUN_00733828(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),pTVar5->state_machine);
+        pDVar1 = GetDMScriptRoot();
+        FUN_00733828(pDVar1->submanager->record_manager,pTVar5->state_machine);
       }
     }
     else {
       uVar4 = _TGameObject_GetSyncContext(pTVar3);
-      puVar1 = GetDMScriptRoot();
-      FUN_00733828(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),uVar4);
+      pDVar1 = GetDMScriptRoot();
+      FUN_00733828(pDVar1->submanager->record_manager,uVar4);
     }
   }
   else {
-    puVar2 = GetDMScriptRoot();
-    FUN_00733828(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x6c),*(undefined4 *)(puVar1 + 0x18));
+    pDVar1 = GetDMScriptRoot();
+    FUN_00733828(pDVar1->submanager->record_manager,*(undefined4 *)(puVar2 + 0x18));
   }
   return;
 }
@@ -1203,13 +1192,14 @@ void __stdcall RecordSynchBeginGUI(void)
 
 {
   undefined4 uVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
+  undefined *puVar3;
   
-  puVar2 = GetDMScriptRoot();
-  puVar2 = GetGUIRoot(*(undefined **)(puVar2 + 0x4c));
-  uVar1 = *(undefined4 *)(puVar2 + 0x2c0);
-  puVar2 = GetDMScriptRoot();
-  FUN_00733828(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x6c),uVar1);
+  pDVar2 = GetDMScriptRoot();
+  puVar3 = GetGUIRoot((undefined *)pDVar2->submanager);
+  uVar1 = *(undefined4 *)(puVar3 + 0x2c0);
+  pDVar2 = GetDMScriptRoot();
+  FUN_00733828(pDVar2->submanager->record_manager,uVar1);
   return;
 }
 
@@ -1224,12 +1214,12 @@ void __stdcall RecordSynchBeginMAP(void)
 
 {
   undefined4 uVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   
-  puVar2 = GetDMScriptRoot();
-  uVar1 = *(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 0x58);
-  puVar2 = GetDMScriptRoot();
-  FUN_00733828(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x6c),uVar1);
+  pDVar2 = GetDMScriptRoot();
+  uVar1 = *(undefined4 *)(pDVar2->submanager->path_pool_holder + 0x58);
+  pDVar2 = GetDMScriptRoot();
+  FUN_00733828(pDVar2->submanager->record_manager,uVar1);
   return;
 }
 
@@ -1243,10 +1233,10 @@ void __stdcall RecordSynchBeginMAP(void)
 void __stdcall RecordSynchEnd(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_00733b68(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c));
+  pDVar1 = GetDMScriptRoot();
+  FUN_00733b68(pDVar1->submanager->record_manager);
   return;
 }
 
@@ -1260,10 +1250,10 @@ void __stdcall RecordSynchEnd(void)
 void __stdcall RecordSynchFloatRegister(int index)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_00733d50(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),index);
+  pDVar1 = GetDMScriptRoot();
+  FUN_00733d50(pDVar1->submanager->record_manager,index);
   return;
 }
 
@@ -1277,10 +1267,10 @@ void __stdcall RecordSynchFloatRegister(int index)
 void __stdcall RecordSynchIntRegister(int index)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_00733e7c(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),index);
+  pDVar1 = GetDMScriptRoot();
+  FUN_00733e7c(pDVar1->submanager->record_manager,index);
   return;
 }
 
@@ -1294,10 +1284,10 @@ void __stdcall RecordSynchIntRegister(int index)
 void __stdcall RecordSynchStackFloatByIndex(int index)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_00733c28(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),index,0);
+  pDVar1 = GetDMScriptRoot();
+  FUN_00733c28(pDVar1->submanager->record_manager,index,0);
   return;
 }
 
@@ -1311,10 +1301,10 @@ void __stdcall RecordSynchStackFloatByIndex(int index)
 void __stdcall RecordSynchStackFloatByIndexTestChanges(int index)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_00733c28(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),index,1);
+  pDVar1 = GetDMScriptRoot();
+  FUN_00733c28(pDVar1->submanager->record_manager,index,1);
   return;
 }
 
@@ -1328,13 +1318,13 @@ void __stdcall RecordSynchStackFloatByIndexTestChanges(int index)
 void __stdcall RecordSynchStackFloatByName(char *name)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   undefined4 uVar2;
   
-  puVar1 = GetDMScriptRoot();
-  uVar2 = FUN_00865338(*(undefined4 *)(*(int *)(puVar1 + 0x50) + 0x18),name);
-  puVar1 = GetDMScriptRoot();
-  FUN_00733c28(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),uVar2,0);
+  pDVar1 = GetDMScriptRoot();
+  uVar2 = FUN_00865338(*(undefined4 *)(pDVar1->exec_context + 0x18),name);
+  pDVar1 = GetDMScriptRoot();
+  FUN_00733c28(pDVar1->submanager->record_manager,uVar2,0);
   return;
 }
 
@@ -1348,13 +1338,13 @@ void __stdcall RecordSynchStackFloatByName(char *name)
 void __stdcall RecordSynchStackFloatByNameTestChanges(char *name)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   undefined4 uVar2;
   
-  puVar1 = GetDMScriptRoot();
-  uVar2 = FUN_00865338(*(undefined4 *)(*(int *)(puVar1 + 0x50) + 0x18),name);
-  puVar1 = GetDMScriptRoot();
-  FUN_00733c28(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),uVar2,1);
+  pDVar1 = GetDMScriptRoot();
+  uVar2 = FUN_00865338(*(undefined4 *)(pDVar1->exec_context + 0x18),name);
+  pDVar1 = GetDMScriptRoot();
+  FUN_00733c28(pDVar1->submanager->record_manager,uVar2,1);
   return;
 }
 
@@ -1368,10 +1358,10 @@ void __stdcall RecordSynchStackFloatByNameTestChanges(char *name)
 void __stdcall RecordSynchStackIntByIndex(int index)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_00733bb4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),index,0);
+  pDVar1 = GetDMScriptRoot();
+  FUN_00733bb4(pDVar1->submanager->record_manager,index,0);
   return;
 }
 
@@ -1385,10 +1375,10 @@ void __stdcall RecordSynchStackIntByIndex(int index)
 void __stdcall RecordSynchStackIntByIndexTestChanges(int index)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_00733bb4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),index,1);
+  pDVar1 = GetDMScriptRoot();
+  FUN_00733bb4(pDVar1->submanager->record_manager,index,1);
   return;
 }
 
@@ -1402,13 +1392,13 @@ void __stdcall RecordSynchStackIntByIndexTestChanges(int index)
 void __stdcall RecordSynchStackIntByName(char *name)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   undefined4 uVar2;
   
-  puVar1 = GetDMScriptRoot();
-  uVar2 = FUN_00865338(*(undefined4 *)(*(int *)(puVar1 + 0x50) + 0x18),name);
-  puVar1 = GetDMScriptRoot();
-  FUN_00733bb4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),uVar2,0);
+  pDVar1 = GetDMScriptRoot();
+  uVar2 = FUN_00865338(*(undefined4 *)(pDVar1->exec_context + 0x18),name);
+  pDVar1 = GetDMScriptRoot();
+  FUN_00733bb4(pDVar1->submanager->record_manager,uVar2,0);
   return;
 }
 
@@ -1422,13 +1412,13 @@ void __stdcall RecordSynchStackIntByName(char *name)
 void __stdcall RecordSynchStackIntByNameTestChanges(char *name)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   undefined4 uVar2;
   
-  puVar1 = GetDMScriptRoot();
-  uVar2 = FUN_00865338(*(undefined4 *)(*(int *)(puVar1 + 0x50) + 0x18),name);
-  puVar1 = GetDMScriptRoot();
-  FUN_00733bb4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),uVar2,1);
+  pDVar1 = GetDMScriptRoot();
+  uVar2 = FUN_00865338(*(undefined4 *)(pDVar1->exec_context + 0x18),name);
+  pDVar1 = GetDMScriptRoot();
+  FUN_00733bb4(pDVar1->submanager->record_manager,uVar2,1);
   return;
 }
 
@@ -1442,10 +1432,10 @@ void __stdcall RecordSynchStackIntByNameTestChanges(char *name)
 void __stdcall RecordSynchStackStringByIndex(int index)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_00733ca0(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),index,0);
+  pDVar1 = GetDMScriptRoot();
+  FUN_00733ca0(pDVar1->submanager->record_manager,index,0);
   return;
 }
 
@@ -1459,10 +1449,10 @@ void __stdcall RecordSynchStackStringByIndex(int index)
 void __stdcall RecordSynchStackStringByIndexTestChanges(int index)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_00733ca0(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),index,1);
+  pDVar1 = GetDMScriptRoot();
+  FUN_00733ca0(pDVar1->submanager->record_manager,index,1);
   return;
 }
 
@@ -1476,13 +1466,13 @@ void __stdcall RecordSynchStackStringByIndexTestChanges(int index)
 void __stdcall RecordSynchStackStringByName(char *name)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   undefined4 uVar2;
   
-  puVar1 = GetDMScriptRoot();
-  uVar2 = FUN_00865338(*(undefined4 *)(*(int *)(puVar1 + 0x50) + 0x18),name);
-  puVar1 = GetDMScriptRoot();
-  FUN_00733ca0(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),uVar2,0);
+  pDVar1 = GetDMScriptRoot();
+  uVar2 = FUN_00865338(*(undefined4 *)(pDVar1->exec_context + 0x18),name);
+  pDVar1 = GetDMScriptRoot();
+  FUN_00733ca0(pDVar1->submanager->record_manager,uVar2,0);
   return;
 }
 
@@ -1496,13 +1486,13 @@ void __stdcall RecordSynchStackStringByName(char *name)
 void __stdcall RecordSynchStackStringByNameTestChanges(char *name)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   undefined4 uVar2;
   
-  puVar1 = GetDMScriptRoot();
-  uVar2 = FUN_00865338(*(undefined4 *)(*(int *)(puVar1 + 0x50) + 0x18),name);
-  puVar1 = GetDMScriptRoot();
-  FUN_00733ca0(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),uVar2,1);
+  pDVar1 = GetDMScriptRoot();
+  uVar2 = FUN_00865338(*(undefined4 *)(pDVar1->exec_context + 0x18),name);
+  pDVar1 = GetDMScriptRoot();
+  FUN_00733ca0(pDVar1->submanager->record_manager,uVar2,1);
   return;
 }
 
@@ -1516,19 +1506,19 @@ void __stdcall RecordSynchStackStringByNameTestChanges(char *name)
 void __stdcall RecordSynchState(char *name)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   undefined4 uVar2;
   
   if (name == (char *)0x0) {
-    puVar1 = GetDMScriptRoot();
-    uVar2 = *(undefined4 *)(*(int *)(puVar1 + 0x50) + 0xc);
+    pDVar1 = GetDMScriptRoot();
+    uVar2 = *(undefined4 *)(pDVar1->exec_context + 0xc);
   }
   else {
-    puVar1 = GetDMScriptRoot();
-    uVar2 = _StateMachine_GetStateByName(*(undefined4 *)(puVar1 + 0x50),name);
+    pDVar1 = GetDMScriptRoot();
+    uVar2 = _StateMachine_GetStateByName(pDVar1->exec_context,name);
   }
-  puVar1 = GetDMScriptRoot();
-  FUN_007340e4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),uVar2);
+  pDVar1 = GetDMScriptRoot();
+  FUN_007340e4(pDVar1->submanager->record_manager,uVar2);
   return;
 }
 
@@ -1542,10 +1532,10 @@ void __stdcall RecordSynchState(char *name)
 void __stdcall RecordSynchStringRegister(int index)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_00733fb0(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),index);
+  pDVar1 = GetDMScriptRoot();
+  FUN_00733fb0(pDVar1->submanager->record_manager,index);
   return;
 }
 
@@ -1559,10 +1549,10 @@ void __stdcall RecordSynchStringRegister(int index)
 void __stdcall SetRecordEnabled(bool val)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  *(bool *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x130) = val;
+  pDVar1 = GetDMScriptRoot();
+  pDVar1->submanager->record_manager->field_0x130 = val;
   return;
 }
 
@@ -1576,10 +1566,10 @@ void __stdcall SetRecordEnabled(bool val)
 void __stdcall SetRecordGroupEnabled(bool val)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  *(bool *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x131) = val;
+  pDVar1 = GetDMScriptRoot();
+  pDVar1->submanager->record_manager->field_0x131 = val;
   return;
 }
 
@@ -1593,10 +1583,10 @@ void __stdcall SetRecordGroupEnabled(bool val)
 void __stdcall SetRecordInitializeEnabled(bool val)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  *(bool *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x132) = val;
+  pDVar1 = GetDMScriptRoot();
+  pDVar1->submanager->record_manager->field_0x132 = val;
   return;
 }
 

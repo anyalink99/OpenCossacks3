@@ -207,7 +207,7 @@ void FUN_008f07e4(undefined4 param_1)
 
 
 // --- FUN_008f0808  @008f0808  body=80  c=0/6 ---
-//   callees: FUN_004048ec, FUN_00474e04, FUN_00607e30, FUN_00607e5c, FUN_008f07b0, _System_FinalizeRecord
+//   callees: FUN_00474e04, FUN_00607e30, FUN_00607e5c, FUN_008f07b0, _System_FinalizeRecord, _TObject_AfterConstructionFrame
 
 
 undefined * FUN_008f0808(undefined *param_1,char param_2,undefined4 param_3)
@@ -221,7 +221,7 @@ undefined * FUN_008f0808(undefined *param_1,char param_2,undefined4 param_3)
   
   cVar1 = '\0';
   if (param_2 != '\0') {
-    param_1 = (undefined *)FUN_004048ec();
+    param_1 = (undefined *)_TObject_AfterConstructionFrame();
     param_3 = extraout_ECX;
     cVar1 = extraout_DL;
   }

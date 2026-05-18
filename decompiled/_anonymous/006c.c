@@ -1415,7 +1415,7 @@ void FUN_006cca7c(int param_1,undefined4 param_2)
 
 
 // --- FUN_006ccc24  @006ccc24  body=210  c=1/3 ---
-//   callees: FUN_004048ec, _System_FinalizeRecord, _System_FinallyHandler
+//   callees: _System_FinalizeRecord, _System_FinallyHandler, _TObject_AfterConstructionFrame
 //   callers: FUN_006d2b14
 
 
@@ -1434,7 +1434,7 @@ undefined * FUN_006ccc24(undefined *param_1,char param_2)
   bVar5 = 0;
   cVar2 = '\0';
   if (param_2 != '\0') {
-    param_1 = (undefined *)FUN_004048ec();
+    param_1 = (undefined *)_TObject_AfterConstructionFrame();
     cVar2 = extraout_DL;
   }
   puVar4 = (undefined4 *)(param_1 + (uint)bVar5 * -8 + 8);
@@ -3097,7 +3097,7 @@ void FUN_006cdc90(int param_1,undefined4 param_2,undefined4 param_3,undefined4 p
 
 
 // --- FUN_006cdd50  @006cdd50  body=89  c=1/3 ---
-//   callees: FUN_00406b74, FUN_00406b7c, FUN_00406d50
+//   callees: FUN_00406b74, FUN_00406d50, _Collection_HighIndex
 //   callers: FUN_006d2acc
 
 
@@ -3110,7 +3110,7 @@ void FUN_006cdd50(int param_1)
   while( true ) {
     iVar2 = FUN_00406b74(*(undefined4 *)(param_1 + 0x138));
     if (iVar2 < 1) break;
-    iVar2 = FUN_00406b7c(*(undefined4 *)(param_1 + 0x138));
+    iVar2 = _Collection_HighIndex(*(undefined4 *)(param_1 + 0x138));
     puVar1 = (undefined4 *)(*(int *)(param_1 + 0x138) + iVar2 * 8);
     (*(code *)*puVar1)(puVar1[1],param_1);
     iVar2 = FUN_00406b74(*(undefined4 *)(param_1 + 0x138));
@@ -3121,7 +3121,7 @@ void FUN_006cdd50(int param_1)
 
 
 // --- FUN_006cdfc0  @006cdfc0  body=411  c=0/9 ---
-//   callees: FUN_004a2338, FUN_004a3858, FUN_004a6a20, FUN_006cd560, FUN_006cd708, FUN_006cd744, FUN_006d2b5c, FUN_00872ce4, ... +1 more
+//   callees: FUN_004a3858, FUN_004a6a20, FUN_006cd560, FUN_006cd708, FUN_006cd744, FUN_006d2b5c, FUN_00872ce4, FUN_00872dbc, ... +1 more
 
 
 void FUN_006cdfc0(int param_1,double *param_2)
@@ -3197,7 +3197,7 @@ void FUN_006cdfc0(int param_1,double *param_2)
                     (float10)*(float *)(param_1 + 0x50));
       }
       if (1.0 <= *(float *)(param_1 + 0x50)) {
-        FUN_004a2338(param_1 + 0x40,param_1 + 0x34,&local_1c);
+        _Vector_Add3(param_1 + 0x40,param_1 + 0x34,&local_1c);
         *(undefined4 *)(param_1 + 0x40) = local_1c;
         *(undefined4 *)(param_1 + 0x44) = local_18;
         *(undefined4 *)(param_1 + 0x48) = local_14;

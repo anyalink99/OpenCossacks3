@@ -56,7 +56,7 @@ bool __stdcall StrExists(char *source,char *substr)
 
 
 // --- StrLength  @0060e034  body=15  c=0/1 ---
-//   callees: FUN_004056c0
+//   callees: _System_LStrLen
 
 
 /* DWS-native: function StrLength(const str: String): Integer */
@@ -66,7 +66,7 @@ int __stdcall StrLength(char *str)
 {
   int iVar1;
   
-  iVar1 = FUN_004056c0(str);
+  iVar1 = _System_LStrLen(str);
   return iVar1;
 }
 

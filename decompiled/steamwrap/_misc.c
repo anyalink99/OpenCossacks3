@@ -180,7 +180,7 @@ int __stdcall SteamwrapAppListGetNumInstalledApps(void)
 
 
 // --- SteamwrapAttachLeaderboardUGC  @006fa368  body=86  c=0/1 ---
-//   callees: FUN_00402e7c
+//   callees: _System_AllocMem
 
 
 /* DWS-native: procedure SteamwrapAttachLeaderboardUGC(const steamleaderboard: pointer; const ugc:
@@ -198,7 +198,7 @@ SteamwrapAttachLeaderboardUGC(undefined *steamleaderboard,undefined *ugc,undefin
   if (((*(int *)PTR_DAT_008fc15c != 0) && (steamleaderboard != (undefined *)0x0)) &&
      (ugc != (undefined *)0x0)) {
     if (*steamapicall == (undefined *)0x0) {
-      puVar2 = (undefined *)FUN_00402e7c(8);
+      puVar2 = (undefined *)_System_AllocMem(8);
       *steamapicall = puVar2;
     }
     uVar3 = (**(code **)PTR_DAT_008fc15c)();
@@ -326,7 +326,7 @@ SteamwrapDecompressVoice
 
 
 // --- SteamwrapDownloadLeaderboardEntries  @006fa210  body=84  c=0/1 ---
-//   callees: FUN_00402e7c
+//   callees: _System_AllocMem
 
 
 /* DWS-native: procedure SteamwrapDownloadLeaderboardEntries(const steamleaderboard: pointer;
@@ -345,7 +345,7 @@ SteamwrapDownloadLeaderboardEntries
   
   if ((*(int *)PTR_DAT_008fc760 != 0) && (steamleaderboard != (undefined *)0x0)) {
     if (*steamapicall == (undefined *)0x0) {
-      puVar2 = (undefined *)FUN_00402e7c(8);
+      puVar2 = (undefined *)_System_AllocMem(8);
       *steamapicall = puVar2;
     }
     uVar3 = (**(code **)PTR_DAT_008fc760)();
@@ -358,7 +358,7 @@ SteamwrapDownloadLeaderboardEntries
 
 
 // --- SteamwrapDownloadLeaderboardEntriesForUsers  @006fa264  body=82  c=0/1 ---
-//   callees: FUN_00402e7c
+//   callees: _System_AllocMem
 
 
 /* DWS-native: procedure SteamwrapDownloadLeaderboardEntriesForUsers(const steamleaderboard:
@@ -376,7 +376,7 @@ SteamwrapDownloadLeaderboardEntriesForUsers
   
   if ((*(int *)PTR_DAT_008fcd20 != 0) && (steamleaderboard != (undefined *)0x0)) {
     if (*steamapicall == (undefined *)0x0) {
-      puVar2 = (undefined *)FUN_00402e7c(8);
+      puVar2 = (undefined *)_System_AllocMem(8);
       *steamapicall = puVar2;
     }
     uVar3 = (**(code **)PTR_DAT_008fcd20)();
@@ -404,7 +404,7 @@ void __stdcall SteamwrapEndAuthSession(undefined *steamid)
 
 
 // --- SteamwrapFindLeaderboard  @006fa0ac  body=104  c=0/4 ---
-//   callees: FUN_00402e7c, _System_LStrAddRef, _System_LStrClr, thunk_FUN_004058cc
+//   callees: _System_AllocMem, _System_LStrAddRef, _System_LStrClr, thunk_FUN_004058cc
 
 
 /* DWS-native: procedure SteamwrapFindLeaderboard(leaderboardname: string; var steamapicall:
@@ -433,7 +433,7 @@ void __stdcall SteamwrapFindLeaderboard(char *leaderboardname,undefined **steama
     puStack_c = &stack0xfffffffc;
     if (*ppuVar2 == (undefined *)0x0) {
       puStack_c = &stack0xfffffffc;
-      puVar3 = (undefined *)FUN_00402e7c(8);
+      puVar3 = (undefined *)_System_AllocMem(8);
       *ppuVar2 = puVar3;
     }
     thunk_FUN_004058cc(&leaderboardname);
@@ -451,7 +451,7 @@ void __stdcall SteamwrapFindLeaderboard(char *leaderboardname,undefined **steama
 
 
 // --- SteamwrapFindOrCreateLeaderboard  @006fa02c  body=114  c=0/4 ---
-//   callees: FUN_00402e7c, _System_LStrAddRef, _System_LStrClr, thunk_FUN_004058cc
+//   callees: _System_AllocMem, _System_LStrAddRef, _System_LStrClr, thunk_FUN_004058cc
 
 
 /* DWS-native: procedure SteamwrapFindOrCreateLeaderboard(leaderboardname: string;
@@ -483,7 +483,7 @@ SteamwrapFindOrCreateLeaderboard
     puStack_c = &stack0xfffffffc;
     if (*ppuVar2 == (undefined *)0x0) {
       puStack_c = &stack0xfffffffc;
-      puVar3 = (undefined *)FUN_00402e7c(8);
+      puVar3 = (undefined *)_System_AllocMem(8);
       *ppuVar2 = puVar3;
     }
     thunk_FUN_004058cc(&leaderboardname);
@@ -821,7 +821,7 @@ bool __stdcall SteamwrapRequestCurrentStats(void)
 
 
 // --- SteamwrapRequestEncryptedAppTicket  @006f97a0  body=68  c=0/1 ---
-//   callees: FUN_00402e7c
+//   callees: _System_AllocMem
 
 
 /* DWS-native: procedure SteamwrapRequestEncryptedAppTicket(var datatoinclude: pointer;
@@ -839,7 +839,7 @@ SteamwrapRequestEncryptedAppTicket
   
   if (*(int *)PTR_DAT_008fba40 != 0) {
     if (*steamapicall == (undefined *)0x0) {
-      puVar2 = (undefined *)FUN_00402e7c(8);
+      puVar2 = (undefined *)_System_AllocMem(8);
       *steamapicall = puVar2;
     }
     uVar3 = (**(code **)PTR_DAT_008fba40)();
@@ -852,7 +852,7 @@ SteamwrapRequestEncryptedAppTicket
 
 
 // --- SteamwrapRequestGlobalAchievementPercentages  @006fa3f8  body=55  c=0/1 ---
-//   callees: FUN_00402e7c
+//   callees: _System_AllocMem
 
 
 /* DWS-native: procedure SteamwrapRequestGlobalAchievementPercentages(var steamapicall: pointer) */
@@ -867,7 +867,7 @@ void __stdcall SteamwrapRequestGlobalAchievementPercentages(undefined **steamapi
   
   if (*(int *)PTR_DAT_008fc1d8 != 0) {
     if (*steamapicall == (undefined *)0x0) {
-      puVar2 = (undefined *)FUN_00402e7c(8);
+      puVar2 = (undefined *)_System_AllocMem(8);
       *steamapicall = puVar2;
     }
     uVar3 = (**(code **)PTR_DAT_008fc1d8)();
@@ -880,7 +880,7 @@ void __stdcall SteamwrapRequestGlobalAchievementPercentages(undefined **steamapi
 
 
 // --- SteamwrapRequestGlobalStats  @006fa4e0  body=60  c=0/1 ---
-//   callees: FUN_00402e7c
+//   callees: _System_AllocMem
 
 
 /* DWS-native: procedure SteamwrapRequestGlobalStats(historydays: integer; var steamapicall:
@@ -896,7 +896,7 @@ void __stdcall SteamwrapRequestGlobalStats(int historydays,undefined **steamapic
   
   if (*(int *)PTR_DAT_008fc4ec != 0) {
     if (*steamapicall == (undefined *)0x0) {
-      puVar2 = (undefined *)FUN_00402e7c(8);
+      puVar2 = (undefined *)_System_AllocMem(8);
       *steamapicall = puVar2;
     }
     uVar3 = (**(code **)PTR_DAT_008fc4ec)();
@@ -909,7 +909,7 @@ void __stdcall SteamwrapRequestGlobalStats(int historydays,undefined **steamapic
 
 
 // --- SteamwrapRequestUserStats  @006f9ddc  body=72  c=0/1 ---
-//   callees: FUN_00402e7c
+//   callees: _System_AllocMem
 
 
 /* DWS-native: procedure SteamwrapRequestUserStats(const steamiduser: pointer; var steamapicall:
@@ -925,7 +925,7 @@ void __stdcall SteamwrapRequestUserStats(undefined *steamiduser,undefined **stea
   
   if ((*(int *)PTR_DAT_008fc630 != 0) && (steamiduser != (undefined *)0x0)) {
     if (*steamapicall == (undefined *)0x0) {
-      puVar2 = (undefined *)FUN_00402e7c(8);
+      puVar2 = (undefined *)_System_AllocMem(8);
       *steamapicall = puVar2;
     }
     uVar3 = (**(code **)PTR_DAT_008fc630)();
@@ -1207,7 +1207,7 @@ bool __stdcall SteamwrapUpdateAvgRateStat(char *name,float countthissession,floa
 
 
 // --- SteamwrapUploadLeaderboardScore  @006fa310  body=88  c=0/1 ---
-//   callees: FUN_00402e7c
+//   callees: _System_AllocMem
 
 
 /* DWS-native: procedure SteamwrapUploadLeaderboardScore(const steamleaderboard: pointer;
@@ -1227,7 +1227,7 @@ SteamwrapUploadLeaderboardScore
   
   if ((*(int *)PTR_DAT_008fbdd0 != 0) && (steamleaderboard != (undefined *)0x0)) {
     if (*steamapicall == (undefined *)0x0) {
-      puVar2 = (undefined *)FUN_00402e7c(8);
+      puVar2 = (undefined *)_System_AllocMem(8);
       *steamapicall = puVar2;
     }
     uVar3 = (**(code **)PTR_DAT_008fbdd0)();

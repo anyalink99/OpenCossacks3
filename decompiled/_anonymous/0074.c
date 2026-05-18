@@ -465,7 +465,7 @@ void FUN_007408e4(int param_1,undefined4 param_2)
 
 
 // --- FUN_00740950  @00740950  body=245  c=0/7 ---
-//   callees: FUN_004048ec, FUN_00741258, FUN_0075e52c, FUN_0084929c, FUN_00890780, FUN_0089dd0c, _System_FinalizeRecord
+//   callees: FUN_00741258, FUN_0075e52c, FUN_0084929c, FUN_00890780, _Collection_Create, _System_FinalizeRecord, _TObject_AfterConstructionFrame
 
 
 undefined * FUN_00740950(undefined *param_1,char param_2,undefined4 param_3)
@@ -481,14 +481,14 @@ undefined * FUN_00740950(undefined *param_1,char param_2,undefined4 param_3)
   
   cVar3 = '\0';
   if (param_2 != '\0') {
-    param_1 = (undefined *)FUN_004048ec();
+    param_1 = (undefined *)_TObject_AfterConstructionFrame();
     param_3 = extraout_ECX;
     cVar3 = extraout_DL;
   }
   *(undefined4 *)(param_1 + 0x10c) = 0x3f800000;
   *(undefined4 *)(param_1 + 0x110) = 0x3f000000;
   *(undefined4 *)(param_1 + 4) = param_3;
-  uVar1 = FUN_0089dd0c(&PTR_FUN_0089d228,1);
+  uVar1 = _Collection_Create(&PTR_FUN_0089d228,1);
   *(undefined4 *)(param_1 + 300) = uVar1;
   uVar1 = FUN_0075e52c(&PTR_FUN_0075de98,1,*(undefined4 *)(param_1 + 4));
   *(undefined4 *)(param_1 + 0xf0) = uVar1;
@@ -502,7 +502,7 @@ undefined * FUN_00740950(undefined *param_1,char param_2,undefined4 param_3)
   *(undefined4 *)(param_1 + 0x130) = 0;
   param_1[0x136] = 1;
   param_1[0x137] = 0;
-  iVar2 = FUN_0089dd0c(&PTR_FUN_0089d228,1);
+  iVar2 = _Collection_Create(&PTR_FUN_0089d228,1);
   *(int *)(param_1 + 0x18c) = iVar2;
   *(undefined1 *)(iVar2 + 0x18) = 0;
   param_1[400] = 1;
@@ -612,7 +612,7 @@ void FUN_00740ab8(int param_1)
         *(undefined4 *)(param_1 + 0xf8) = 0;
       }
       else {
-        FUN_00890d28(*(undefined4 *)(param_1 + 0x100),local_1c);
+        _TTransform_CopyPositionTo(*(undefined4 *)(param_1 + 0x100),local_1c);
         FUN_005f2a70(*(undefined4 *)(*(int *)(param_1 + 0xf0) + 8),local_1c);
         iVar6 = FUN_0075e0f4(*(undefined4 *)(param_1 + 0xf0));
         iVar6 = iVar6 + -1;
@@ -699,17 +699,17 @@ void FUN_00740ab8(int param_1)
   cVar1 = FUN_007415a0(param_1,7);
   if (cVar1 != '\0') {
     if ((*(int *)(param_1 + 0xf8) != 0) && (*(char *)(*(int *)(param_1 + 0xf8) + 0x1c) != '\0')) {
-      local_8 = (int *)FUN_0089dd0c(&PTR_FUN_0089d228,1);
+      local_8 = (int *)_Collection_Create(&PTR_FUN_0089d228,1);
       FUN_0075e7a4(*(undefined4 *)(param_1 + 0xf0),local_8);
       *(undefined4 *)(param_1 + 0xfc) = 0;
       iVar6 = local_8[3];
       if (-1 < iVar6 + -1) {
         iVar7 = 0;
         do {
-          puVar4 = (undefined *)FUN_0089df30(local_8,iVar7);
+          puVar4 = (undefined *)_Collection_GetItem(local_8,iVar7);
           bVar2 = _System_IsClass(puVar4,(undefined *)&PTR_FUN_007c31ac);
           if (bVar2) {
-            local_c = FUN_0089df30(local_8,iVar7);
+            local_c = _Collection_GetItem(local_8,iVar7);
             cVar1 = FUN_00849258(*(undefined4 *)(param_1 + 0xf8),local_c);
             if (cVar1 != '\0') {
               if (*(int *)(local_c + 0xac) == 0) {
@@ -1007,28 +1007,28 @@ void FUN_00741494(int param_1,char param_2)
 
 
 // --- FUN_007414a8  @007414a8  body=43  c=1/2 ---
-//   callees: FUN_004a2188, FUN_00890d00
+//   callees: FUN_00890d00, _Vector_Init3Reversed_Alt
 //   callers: FUN_00742688
 
 
 void FUN_007414a8(int param_1,undefined4 *param_2,undefined4 param_3)
 
 {
-  FUN_004a2188(param_1 + 0x78,param_2,param_3,-(float)param_2[1],0,*param_2);
+  _Vector_Init3Reversed_Alt(param_1 + 0x78,param_2,param_3,-(float)param_2[1],0,*param_2);
   FUN_00890d00(*(undefined4 *)(param_1 + 0x100),param_1 + 0x78);
   return;
 }
 
 
 // --- FUN_007414d4  @007414d4  body=27  c=2/1 ---
-//   callees: FUN_004a2188
+//   callees: _Vector_Init3Reversed_Alt
 //   callers: FUN_007415b4, FUN_00742688
 
 
 void FUN_007414d4(int param_1,undefined4 *param_2,undefined4 param_3)
 
 {
-  FUN_004a2188(param_1 + 0x84,param_2,param_3,-(float)param_2[1],0,*param_2);
+  _Vector_Init3Reversed_Alt(param_1 + 0x84,param_2,param_3,-(float)param_2[1],0,*param_2);
   return;
 }
 
@@ -1141,7 +1141,7 @@ undefined4 FUN_007415a0(int param_1,uint param_2)
 
 
 // --- FUN_007415b4  @007415b4  body=549  c=3/16 ---
-//   callees: FUN_004a6a5c, FUN_007406d0, FUN_007413d0, FUN_00741438, FUN_0074148c, FUN_007414d4, FUN_00741510, FUN_007415a0, ... +8 more
+//   callees: FUN_007406d0, FUN_007413d0, FUN_00741438, FUN_0074148c, FUN_007414d4, FUN_00741510, FUN_007415a0, FUN_00742094, ... +8 more
 //   callers: FUN_00716a2c, FUN_007417e4, FUN_0074191c
 
 
@@ -1182,10 +1182,10 @@ void FUN_007415b4(int param_1,undefined4 param_2,byte param_3,undefined4 param_4
       }
       iVar3 = FUN_007406d0(param_1);
       FUN_00776040(*(undefined4 *)(iVar3 + 700),param_5);
-      uVar2 = FUN_004a6a5c();
+      uVar2 = _System_RoundFloatToInt();
       iVar3 = FUN_007406d0(param_1);
       FUN_00776118(*(undefined4 *)(iVar3 + 700),param_4);
-      uVar4 = FUN_004a6a5c();
+      uVar4 = _System_RoundFloatToInt();
       uVar5 = FUN_007406d0(param_1);
       FUN_0076cd04(uVar5,0,local_6,uVar4,uVar2);
       return;
@@ -1231,7 +1231,7 @@ void FUN_007415b4(int param_1,undefined4 param_2,byte param_3,undefined4 param_4
 
 
 // --- FUN_007417e4  @007417e4  body=311  c=1/10 ---
-//   callees: FUN_004a6a5c, FUN_005a2464, FUN_007406d0, FUN_007415b4, FUN_0076c7f0, FUN_0076cd04, FUN_0076fe78, FUN_007704c8, ... +2 more
+//   callees: FUN_005a2464, FUN_007406d0, FUN_007415b4, FUN_0076c7f0, FUN_0076cd04, FUN_0076fe78, FUN_007704c8, FUN_00776040, ... +2 more
 //   callers: FUN_00716b80
 
 
@@ -1275,10 +1275,10 @@ void FUN_007417e4(int param_1,undefined4 param_2,uint param_3,undefined4 param_4
       *(undefined1 *)(param_1 + 0x129) = 2;
       iVar3 = FUN_007406d0(param_1);
       FUN_00776040(*(undefined4 *)(iVar3 + 700),param_5);
-      uVar4 = FUN_004a6a5c();
+      uVar4 = _System_RoundFloatToInt();
       iVar3 = FUN_007406d0(param_1);
       FUN_00776118(*(undefined4 *)(iVar3 + 700),param_4);
-      uVar5 = FUN_004a6a5c();
+      uVar5 = _System_RoundFloatToInt();
       uVar6 = FUN_007406d0(param_1);
       FUN_0076cd04(uVar6,0xffffffff,param_3 & 0xff,uVar5,uVar4);
     }
@@ -1292,7 +1292,7 @@ void FUN_007417e4(int param_1,undefined4 param_2,uint param_3,undefined4 param_4
 
 
 // --- FUN_0074191c  @0074191c  body=332  c=0/10 ---
-//   callees: FUN_004a6a5c, FUN_005a24b4, FUN_007406d0, FUN_007413d0, FUN_007413d4, FUN_007415b4, FUN_0076cd04, FUN_007704c8, ... +2 more
+//   callees: FUN_005a24b4, FUN_007406d0, FUN_007413d0, FUN_007413d4, FUN_007415b4, FUN_0076cd04, FUN_007704c8, FUN_00776040, ... +2 more
 
 
 void FUN_0074191c(int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
@@ -1370,10 +1370,10 @@ void FUN_0074191c(int param_1,undefined4 param_2,undefined4 param_3,undefined4 p
   else if (*(char *)(param_1 + 0x129) == '\x02') {
     iVar3 = FUN_007406d0(param_1);
     FUN_00776040(*(undefined4 *)(iVar3 + 700),param_5);
-    uVar4 = FUN_004a6a5c();
+    uVar4 = _System_RoundFloatToInt();
     iVar3 = FUN_007406d0(param_1);
     FUN_00776118(*(undefined4 *)(iVar3 + 700),param_4);
-    uVar5 = FUN_004a6a5c();
+    uVar5 = _System_RoundFloatToInt();
     uVar6 = FUN_007406d0(param_1);
     FUN_0076cd04(uVar6,1,param_3,uVar5,uVar4);
   }
@@ -1479,7 +1479,7 @@ void FUN_00741c54(undefined4 param_1,undefined4 param_2,undefined2 *param_3,unde
 
 
 // --- FUN_00741c90  @00741c90  body=894  c=5/22 ---
-//   callees: FUN_00425d38, FUN_00425ddc, FUN_004c9d70, FUN_004c9d90, FUN_004cfedc, FUN_004cfee0, FUN_00710070, FUN_007406d0, ... +14 more
+//   callees: FUN_00425d38, FUN_004cfedc, FUN_004cfee0, FUN_00710070, FUN_007406d0, FUN_0075df14, FUN_0075e0f4, FUN_0076f828, ... +14 more
 //   callers: DoGameManagerSelectionRebuildGUI, FUN_0073eff0, FUN_007422d0, FUN_00742600, FUN_0075e734
 
 
@@ -1510,11 +1510,11 @@ void FUN_00741c90(int param_1)
       if (iVar3 < 1) {
         FUN_00425d38(*(undefined4 *)(param_1 + 0xf4));
         iVar3 = FUN_007406d0(param_1);
-        iVar9 = FUN_004c9d90(*(undefined4 *)(iVar3 + 0x2b8));
+        iVar9 = _TGameObject_GetChildCount(*(undefined4 *)(iVar3 + 0x2b8));
         iVar9 = iVar9 + -1;
         if (-1 < iVar9) {
           do {
-            piVar4 = (int *)FUN_004c9d70(*(undefined4 *)(iVar3 + 0x2b8),iVar9);
+            piVar4 = (int *)_TGameObject_GetChildByIndex(*(undefined4 *)(iVar3 + 0x2b8),iVar9);
             bVar1 = _System_IsClass((undefined *)piVar4,(undefined *)&PTR_FUN_0057d538);
             if (bVar1) {
               (**(code **)(*piVar4 + 0x38))(piVar4,0);
@@ -1554,10 +1554,10 @@ void FUN_00741c90(int param_1)
           } while (iVar3 != 0);
         }
         bVar1 = false;
-        iVar3 = FUN_00425ddc(piVar4);
-        iVar9 = FUN_00425ddc(*(undefined4 *)(param_1 + 0xf4));
+        iVar3 = _Collection_Count(piVar4);
+        iVar9 = _Collection_Count(*(undefined4 *)(param_1 + 0xf4));
         if (iVar3 == iVar9) {
-          iVar3 = FUN_00425ddc(piVar4);
+          iVar3 = _Collection_Count(piVar4);
           if (-1 < iVar3 + -1) {
             iVar9 = 0;
             do {
@@ -1579,11 +1579,11 @@ void FUN_00741c90(int param_1)
           iVar3 = FUN_007406d0(param_1);
           (**(code **)(**(int **)(param_1 + 0xf4) + 8))(*(int **)(param_1 + 0xf4),piVar4);
           (**(code **)(**(int **)(param_1 + 300) + 0x48))();
-          iVar9 = FUN_004c9d90(*(undefined4 *)(iVar3 + 0x2b8));
+          iVar9 = _TGameObject_GetChildCount(*(undefined4 *)(iVar3 + 0x2b8));
           iVar9 = iVar9 + -1;
           if (-1 < iVar9) {
             do {
-              obj = (int *)FUN_004c9d70(*(undefined4 *)(iVar3 + 0x2b8),iVar9);
+              obj = (int *)_TGameObject_GetChildByIndex(*(undefined4 *)(iVar3 + 0x2b8),iVar9);
               bVar1 = _System_IsClass((undefined *)obj,(undefined *)&PTR_FUN_0057d538);
               if (bVar1) {
                 (**(code **)(*obj + 0x38))(obj,0);
@@ -1594,7 +1594,7 @@ void FUN_00741c90(int param_1)
               iVar9 = iVar9 + -1;
             } while (iVar9 != -1);
           }
-          iVar9 = FUN_00425ddc(*(undefined4 *)(param_1 + 0xf4));
+          iVar9 = _Collection_Count(*(undefined4 *)(param_1 + 0xf4));
           if (-1 < iVar9 + -1) {
             iVar6 = 0;
             do {
@@ -1687,14 +1687,14 @@ undefined1 FUN_00742094(int param_1)
 
 
 // --- FUN_0074209c  @0074209c  body=57  c=2/1 ---
-//   callees: FUN_004a2188
+//   callees: _Vector_Init3Reversed_Alt
 //   callers: FUN_007415b4, FUN_00742688
 
 
 void FUN_0074209c(int param_1,undefined4 *param_2,undefined4 param_3,undefined4 param_4)
 
 {
-  FUN_004a2188(param_1 + 200,param_2,param_3,-(float)param_2[1],0,*param_2);
+  _Vector_Init3Reversed_Alt(param_1 + 200,param_2,param_3,-(float)param_2[1],0,*param_2);
   *(undefined4 *)(param_1 + 0x9c) = param_3;
   *(undefined4 *)(param_1 + 0xa0) = param_4;
   return;
@@ -1702,7 +1702,7 @@ void FUN_0074209c(int param_1,undefined4 *param_2,undefined4 param_3,undefined4 
 
 
 // --- FUN_007420d8  @007420d8  body=480  c=1/15 ---
-//   callees: FUN_004a2144, FUN_004a215c, FUN_004a2188, FUN_004ca428, FUN_00716420, FUN_00717620, FUN_0073fa38, FUN_008216cc, ... +7 more
+//   callees: FUN_004a215c, FUN_004ca428, FUN_00716420, FUN_00717620, FUN_0073fa38, FUN_008216cc, FUN_0082176c, FUN_00890d00, ... +7 more
 //   callers: FUN_00742688
 
 
@@ -1728,7 +1728,7 @@ void FUN_007420d8(int param_1,undefined4 param_2,undefined4 param_3,undefined4 p
   undefined4 local_8;
   
   local_8 = param_3;
-  piVar3 = (int *)FUN_0089dd0c(&PTR_FUN_0089d228,1);
+  piVar3 = (int *)_Collection_Create(&PTR_FUN_0089d228,1);
   FUN_00717620(*(undefined4 *)(param_1 + 4),local_18);
   FUN_004a215c(local_18,&local_30);
   puVar9 = &local_30;
@@ -1746,22 +1746,22 @@ void FUN_007420d8(int param_1,undefined4 param_2,undefined4 param_3,undefined4 p
   FUN_008216cc(puVar4,piVar3,puVar9);
   cVar1 = (**(code **)(**(int **)(param_1 + 0x120) + 8))();
   if ((cVar1 == '\0') || (piVar3[3] == 0)) {
-    FUN_004a2188(param_1 + 0xbc);
+    _Vector_Init3Reversed_Alt(param_1 + 0xbc);
   }
   else {
-    puVar4 = (undefined *)FUN_0089df30(piVar3,0);
+    puVar4 = (undefined *)_Collection_GetItem(piVar3,0);
     bVar2 = _System_IsClass(puVar4,(undefined *)&PTR_FUN_007c31ac);
     if (bVar2) {
-      uVar5 = FUN_0089df30(piVar3,0);
+      uVar5 = _Collection_GetItem(piVar3,0);
       FUN_004ca428(uVar5,local_4c);
       FUN_004a215c(local_4c,local_24);
     }
     else {
       FUN_004a215c(local_18,local_24);
     }
-    FUN_004a2188(param_1 + 0xbc);
+    _Vector_Init3Reversed_Alt(param_1 + 0xbc);
   }
-  FUN_004a2144(&local_30);
+  _Vector_Init3Reversed(&local_30);
   puVar9 = &local_30;
   iVar8 = param_1 + 0x150;
   iVar6 = param_1 + 0x154;
@@ -1811,7 +1811,7 @@ void FUN_007422cc(void)
 
 
 // --- FUN_007422d0  @007422d0  body=477  c=1/15 ---
-//   callees: FUN_00425ddc, FUN_005a2438, FUN_007101f8, FUN_007406d0, FUN_00740868, FUN_00741c90, FUN_007703d4, FUN_0079ad10, ... +7 more
+//   callees: FUN_005a2438, FUN_007101f8, FUN_007406d0, FUN_00740868, FUN_00741c90, FUN_007703d4, FUN_0079ad10, FUN_007ab648, ... +7 more
 //   callers: FUN_00710080
 
 
@@ -1869,7 +1869,7 @@ void FUN_007422d0(int param_1)
   }
   *(undefined1 *)(param_1 + 0x118) = 1;
   if (*(int *)(param_1 + 0x108) != 0) {
-    iVar1 = FUN_00425ddc(*(undefined4 *)(*(int *)(param_1 + 0x108) + 0x30));
+    iVar1 = _Collection_Count(*(undefined4 *)(*(int *)(param_1 + 0x108) + 0x30));
     if (-1 < iVar1 + -1) {
       iVar6 = 0;
       do {
@@ -2193,13 +2193,13 @@ void FUN_00742918(int param_1)
   iVar4 = *(int *)(*(int *)(*(int *)(param_1 + 0xf0) + 8) + 0xc) + -1;
   if (-1 < iVar4) {
     do {
-      obj = (undefined *)FUN_0089df30(*(undefined4 *)(*(int *)(param_1 + 0xf0) + 8),iVar4);
+      obj = (undefined *)_Collection_GetItem(*(undefined4 *)(*(int *)(param_1 + 0xf0) + 8),iVar4);
       bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_007af634);
       if (bVar1) {
-        FUN_0089df30(*(undefined4 *)(*(int *)(param_1 + 0xf0) + 8),iVar4);
+        _Collection_GetItem(*(undefined4 *)(*(int *)(param_1 + 0xf0) + 8),iVar4);
         iVar2 = _Group_GetCount();
         if (0 < iVar2) {
-          uVar3 = FUN_0089df30(*(undefined4 *)(*(int *)(param_1 + 0xf0) + 8),iVar4);
+          uVar3 = _Collection_GetItem(*(undefined4 *)(*(int *)(param_1 + 0xf0) + 8),iVar4);
           (**(code **)(**(int **)(param_1 + 0x130) + 8))(*(int **)(param_1 + 0x130),uVar3);
         }
       }
@@ -3055,7 +3055,7 @@ void FUN_00743d9c(int param_1)
 
 
 // --- FUN_00743da8  @00743da8  body=63  c=2/4 ---
-//   callees: FUN_0042e490, FUN_00743de8, FUN_0089dd90, _System_FinallyHandler
+//   callees: FUN_0042e490, FUN_00743de8, _Collection_Add, _System_FinallyHandler
 //   callers: EditorBrushAddTargetObject, FUN_0073e750
 
 
@@ -3070,7 +3070,7 @@ void FUN_00743da8(int param_1,int param_2)
       FUN_0042e490(param_2,param_1);
       iVar1 = _System_FinallyHandler(&DAT_00742b44,1);
       *(int *)(iVar1 + 4) = param_2;
-      FUN_0089dd90(*(undefined4 *)(param_1 + 0xa0),iVar1);
+      _Collection_Add(*(undefined4 *)(param_1 + 0xa0),iVar1);
     }
   }
   return;
@@ -3078,7 +3078,7 @@ void FUN_00743da8(int param_1,int param_2)
 
 
 // --- FUN_00743de8  @00743de8  body=57  c=4/2 ---
-//   callees: FUN_00743e60, FUN_0089df30
+//   callees: FUN_00743e60, _Collection_GetItem
 //   callers: EditorBrushIndexOfTargetObject, FUN_00743da8, FUN_00743e6c, FUN_00743ea0
 
 
@@ -3093,7 +3093,7 @@ int FUN_00743de8(int param_1,int param_2)
   if (-1 < iVar1 + -1) {
     iVar3 = 0;
     do {
-      iVar2 = FUN_0089df30(*(undefined4 *)(param_1 + 0xa0),iVar3);
+      iVar2 = _Collection_GetItem(*(undefined4 *)(param_1 + 0xa0),iVar3);
       if (param_2 == *(int *)(iVar2 + 4)) {
         return iVar3;
       }
@@ -3106,7 +3106,7 @@ int FUN_00743de8(int param_1,int param_2)
 
 
 // --- FUN_00743e24  @00743e24  body=59  c=6/1 ---
-//   callees: FUN_0089df30
+//   callees: _Collection_GetItem
 //   callers: FUN_00742ec8, FUN_00743e6c, FUN_00743ed8, FUN_00744a0c, FUN_00744b50, FUN_00744bfc
 
 
@@ -3125,7 +3125,7 @@ undefined4 FUN_00743e24(int param_1,uint param_2)
   else if (uVar1 <= param_2) {
     return 0;
   }
-  uVar2 = FUN_0089df30(*(int *)(param_1 + 0xa0),param_2);
+  uVar2 = _Collection_GetItem(*(int *)(param_1 + 0xa0),param_2);
   return uVar2;
 }
 
@@ -3183,7 +3183,7 @@ void FUN_00743ea0(int param_1,undefined4 param_2,undefined4 param_3)
 
 
 // --- FUN_00743ed8  @00743ed8  body=1559  c=1/18 ---
-//   callees: FUN_004a215c, FUN_004a2414, FUN_004a368c, FUN_004a4814, FUN_004c4dd8, FUN_004c4e40, FUN_004c5304, FUN_004c5390, ... +10 more
+//   callees: FUN_004a215c, FUN_004a2414, FUN_004a4814, FUN_004c4dd8, FUN_004c4e40, FUN_004c5304, FUN_004c5390, FUN_004ca134, ... +10 more
 //   callers: FUN_00742ec8
 
 
@@ -3259,11 +3259,11 @@ FUN_00743ed8(int param_1,uint *param_2,undefined4 *param_3,undefined4 *param_4,u
       iVar5 = iVar5 + -1;
     } while (iVar5 != 0);
     if (*(char *)(local_8 + 0x132) == '\0') {
-      FUN_00890d28(*(undefined4 *)(*(int *)(iVar6 + 4) + 0x4c),&stack0xfffffe5c);
+      _TTransform_CopyPositionTo(*(undefined4 *)(*(int *)(iVar6 + 4) + 0x4c),&stack0xfffffe5c);
       *param_6 = local_1a4;
       param_6[1] = local_1a0;
       param_6[2] = local_19c;
-      FUN_00890d28(*(undefined4 *)(*(int *)(iVar6 + 4) + 0x48),&stack0xfffffe5c);
+      _TTransform_CopyPositionTo(*(undefined4 *)(*(int *)(iVar6 + 4) + 0x48),&stack0xfffffe5c);
       *param_5 = local_1a4;
       param_5[1] = local_1a0;
       param_5[2] = local_19c;
@@ -3391,19 +3391,19 @@ FUN_00743ed8(int param_1,uint *param_2,undefined4 *param_3,undefined4 *param_4,u
           iVar6 = local_18;
         } while (local_18 != -1);
       }
-      FUN_004a368c(param_7,&stack0xfffffe5c);
+      _Vector_Scale3(param_7,&stack0xfffffe5c);
       *param_7 = local_1a4;
       param_7[1] = local_1a0;
       param_7[2] = local_19c;
-      FUN_004a368c(param_6,&stack0xfffffe5c);
+      _Vector_Scale3(param_6,&stack0xfffffe5c);
       *param_6 = local_1a4;
       param_6[1] = local_1a0;
       param_6[2] = local_19c;
-      FUN_004a368c(param_5,&stack0xfffffe5c);
+      _Vector_Scale3(param_5,&stack0xfffffe5c);
       *param_5 = local_1a4;
       param_5[1] = local_1a0;
       param_5[2] = local_19c;
-      FUN_004a368c(param_4,&stack0xfffffe5c);
+      _Vector_Scale3(param_4,&stack0xfffffe5c);
       *param_4 = local_1a4;
       param_4[1] = local_1a0;
       param_4[2] = local_19c;
@@ -3434,7 +3434,7 @@ FUN_00743ed8(int param_1,uint *param_2,undefined4 *param_3,undefined4 *param_4,u
 
 
 // --- FUN_007444f4  @007444f4  body=53  c=1/2 ---
-//   callees: FUN_004a2338, FUN_004a368c
+//   callees: _Vector_Add3, _Vector_Scale3
 //   callers: FUN_00742ec8
 
 
@@ -3443,14 +3443,14 @@ void FUN_007444f4(int param_1,undefined4 param_2,undefined4 param_3,undefined4 p
 {
   undefined1 local_10 [12];
   
-  FUN_004a368c(param_3,local_10,param_3,*(undefined4 *)(param_1 + 0x10c));
-  FUN_004a2338(param_2,local_10,param_4);
+  _Vector_Scale3(param_3,local_10,param_3,*(undefined4 *)(param_1 + 0x10c));
+  _Vector_Add3(param_2,local_10,param_4);
   return;
 }
 
 
 // --- FUN_0074452c  @0074452c  body=53  c=1/2 ---
-//   callees: FUN_004a2338, FUN_004a368c
+//   callees: _Vector_Add3, _Vector_Scale3
 //   callers: FUN_00742ec8
 
 
@@ -3459,8 +3459,8 @@ void FUN_0074452c(int param_1,undefined4 param_2,undefined4 param_3,undefined4 p
 {
   undefined1 local_10 [12];
   
-  FUN_004a368c(param_3,local_10,param_3,*(undefined4 *)(param_1 + 0x10c));
-  FUN_004a2338(param_2,local_10,param_4);
+  _Vector_Scale3(param_3,local_10,param_3,*(undefined4 *)(param_1 + 0x10c));
+  _Vector_Add3(param_2,local_10,param_4);
   return;
 }
 
@@ -3501,7 +3501,7 @@ void FUN_00744564(undefined4 param_1,undefined4 *param_2,undefined4 param_3)
 
 
 // --- FUN_007445e8  @007445e8  body=275  c=1/6 ---
-//   callees: FUN_004a215c, FUN_004a21e8, FUN_004a2504, FUN_004a3308, FUN_004d1868, FUN_004d1b60
+//   callees: FUN_004a215c, FUN_004a3308, FUN_004d1868, FUN_004d1b60, _Vector_Init4Reversed, _Vector_Subtract3
 //   callers: FUN_00742ea0
 
 
@@ -3523,7 +3523,7 @@ void FUN_007445e8(int param_1,int param_2,int param_3)
     local_24 = param_2;
     local_20 = FUN_004d1868(uVar1,param_2,param_3,(float)param_2,param_3);
     local_20 = local_20 - param_3;
-    FUN_004a21e8(local_34);
+    _Vector_Init4Reversed(local_34);
     FUN_004d1b60(uVar1,local_34,local_44);
     FUN_004a215c(local_44,&local_50);
     *(undefined4 *)(param_1 + 0x140) = local_50;
@@ -3533,7 +3533,7 @@ void FUN_007445e8(int param_1,int param_2,int param_3)
     *(undefined4 *)(param_1 + 0x134) = local_50;
     *(undefined4 *)(param_1 + 0x138) = local_4c;
     *(undefined4 *)(param_1 + 0x13c) = local_48;
-    FUN_004a2504(param_1 + 0x140,param_1 + 0x134,local_1c);
+    _Vector_Subtract3(param_1 + 0x140,param_1 + 0x134,local_1c);
     FUN_004a3308(local_1c,&local_50);
     *(undefined4 *)(param_1 + 0x140) = local_50;
     *(undefined4 *)(param_1 + 0x144) = local_4c;
@@ -3607,7 +3607,7 @@ undefined4 FUN_0074476c(int param_1,undefined4 param_2,undefined4 *param_3)
 
 
 // --- FUN_007447c8  @007447c8  body=298  c=1/5 ---
-//   callees: FUN_004a2338, FUN_004a368c, FUN_004a3910, FUN_004a3b34, FUN_004a5b0c
+//   callees: FUN_004a3910, FUN_004a3b34, FUN_004a5b0c, _Vector_Add3, _Vector_Scale3
 //   callers: FUN_00742ec8
 
 
@@ -3647,17 +3647,17 @@ FUN_007447c8(int param_1,undefined4 param_2,undefined4 param_3,undefined4 *param
   
   local_9 = 0;
   local_8 = param_3;
-  FUN_004a368c(param_1 + 0x140,&local_58,param_3,0x461c4000);
-  FUN_004a2338(param_1 + 0x134,&local_58,local_4c);
+  _Vector_Scale3(param_1 + 0x140,&local_58,param_3,0x461c4000);
+  _Vector_Add3(param_1 + 0x134,&local_58,local_4c);
   iVar1 = 0x20;
   do {
     fVar3 = in_ST5;
     FUN_004a3b34(param_2,local_8,&local_28,(float)iVar1 * (*(float *)PTR_DAT_008fc790 / 32.0));
-    FUN_004a368c(&local_28,&local_58);
+    _Vector_Scale3(&local_28,&local_58);
     local_28 = local_58;
     local_24 = local_54;
     local_20 = local_50;
-    FUN_004a2338(&local_28,param_5,&local_58);
+    _Vector_Add3(&local_28,param_5,&local_58);
     local_28 = local_58;
     local_24 = local_54;
     local_20 = local_50;
@@ -3767,7 +3767,7 @@ undefined4 FUN_007449b0(int param_1,undefined4 param_2,undefined4 *param_3)
 
 
 // --- FUN_00744a0c  @00744a0c  body=233  c=1/7 ---
-//   callees: FUN_004a215c, FUN_004a2504, FUN_004ca360, FUN_004ca3b8, FUN_004ca538, FUN_00743e24, FUN_00743e60
+//   callees: FUN_004a215c, FUN_004ca360, FUN_004ca3b8, FUN_004ca538, FUN_00743e24, FUN_00743e60, _Vector_Subtract3
 //   callers: FUN_0073c330
 
 
@@ -3801,7 +3801,7 @@ void FUN_00744a0c(undefined4 param_1,int param_2)
       *(undefined4 *)(iVar2 + 0x2c) = local_2c;
       *(undefined4 *)(iVar2 + 0x30) = local_28;
       *(undefined4 *)(iVar2 + 0x34) = local_24;
-      FUN_004a2504(iVar2 + 0x14,param_2 + 0x88,&local_2c);
+      _Vector_Subtract3(iVar2 + 0x14,param_2 + 0x88,&local_2c);
       *(undefined4 *)(iVar2 + 8) = local_2c;
       *(undefined4 *)(iVar2 + 0xc) = local_28;
       *(undefined4 *)(iVar2 + 0x10) = local_24;
@@ -3825,7 +3825,7 @@ void FUN_00744af8(void)
 
 
 // --- FUN_00744afc  @00744afc  body=82  c=1/3 ---
-//   callees: FUN_004a2338, FUN_004ca4f8, FUN_00890d00
+//   callees: FUN_004ca4f8, FUN_00890d00, _Vector_Add3
 //   callers: FUN_00744b50
 
 
@@ -3836,7 +3836,7 @@ void FUN_00744afc(int param_1,undefined4 param_2,undefined4 param_3,int param_4)
   undefined1 local_1c [12];
   undefined1 local_10 [12];
   
-  FUN_004a2338(param_4 + -0xc,param_1 + 8,local_10);
+  _Vector_Add3(param_4 + -0xc,param_1 + 8,local_10);
   iVar1 = *(int *)(param_1 + 4);
   if (*(int *)(iVar1 + 0x58) == 0) {
     FUN_00890d00(*(undefined4 *)(iVar1 + 0x44),local_10);
@@ -3930,7 +3930,7 @@ void FUN_00744bfc(undefined4 param_1,int param_2)
 
 
 // --- FUN_0074516c  @0074516c  body=180  c=0/6 ---
-//   callees: FUN_004048ec, FUN_004a2188, FUN_00746ad8, FUN_0074a230, FUN_0089dd0c, _System_FinalizeRecord
+//   callees: FUN_00746ad8, FUN_0074a230, _Collection_Create, _System_FinalizeRecord, _TObject_AfterConstructionFrame, _Vector_Init3Reversed_Alt
 
 
 undefined * FUN_0074516c(undefined *param_1,char param_2)
@@ -3947,7 +3947,7 @@ undefined * FUN_0074516c(undefined *param_1,char param_2)
   
   cVar2 = '\0';
   if (param_2 != '\0') {
-    param_1 = (undefined *)FUN_004048ec();
+    param_1 = (undefined *)_TObject_AfterConstructionFrame();
     cVar2 = extraout_DL;
   }
   uVar1 = FUN_0074a230(&PTR_FUN_00748f48,1);
@@ -3961,14 +3961,14 @@ undefined * FUN_0074516c(undefined *param_1,char param_2)
   *(undefined4 *)(param_1 + 0x48) = 0;
   *(undefined4 *)(param_1 + 0x4c) = 0;
   *(undefined4 *)(param_1 + 0x50) = 0;
-  FUN_004a2188(&local_10);
+  _Vector_Init3Reversed_Alt(&local_10);
   *(undefined4 *)(param_1 + 0x5c) = local_10;
   *(undefined4 *)(param_1 + 0x60) = local_c;
   *(undefined4 *)(param_1 + 100) = local_8;
   param_1[0x69] = 1;
   param_1[0x6a] = 0;
   *(undefined4 *)(param_1 + 0x6c) = 0;
-  uVar1 = FUN_0089dd0c(&PTR_FUN_0089d228,1);
+  uVar1 = _Collection_Create(&PTR_FUN_0089d228,1);
   *(undefined4 *)(param_1 + 0x7c) = uVar1;
   if (cVar2 != '\0') {
     _System_FinalizeRecord(param_1);
@@ -3979,7 +3979,7 @@ undefined * FUN_0074516c(undefined *param_1,char param_2)
 
 
 // --- FUN_00745268  @00745268  body=48  c=3/2 ---
-//   callees: FUN_00425ddc, FUN_0074a008
+//   callees: FUN_0074a008, _Collection_Count
 //   callers: FUN_00745298, FUN_00745b10, FUN_007464e0
 
 
@@ -3990,10 +3990,10 @@ undefined4 FUN_00745268(int param_1)
   int iVar2;
   undefined4 uVar3;
   
-  iVar1 = FUN_00425ddc(*(undefined4 *)(*(int *)(param_1 + 0x34) + 0x1c));
+  iVar1 = _Collection_Count(*(undefined4 *)(*(int *)(param_1 + 0x34) + 0x1c));
   if (0 < iVar1) {
     iVar1 = *(int *)(param_1 + 0x34);
-    iVar2 = FUN_00425ddc(*(undefined4 *)(iVar1 + 0x1c));
+    iVar2 = _Collection_Count(*(undefined4 *)(iVar1 + 0x1c));
     uVar3 = FUN_0074a008(iVar1,iVar2 + -1);
     return uVar3;
   }
@@ -4094,7 +4094,7 @@ undefined4 FUN_00745340(int param_1)
 
 
 // --- FUN_00745378  @00745378  body=415  c=2/13 ---
-//   callees: FUN_004a21a0, FUN_004a6d10, FUN_004ca428, FUN_007101f8, FUN_0074a508, FUN_0075e0f4, FUN_007ca844, FUN_0080ffe0, ... +5 more
+//   callees: FUN_004a6d10, FUN_004ca428, FUN_007101f8, FUN_0074a508, FUN_0075e0f4, FUN_007ca844, FUN_0080ffe0, _Collection_GetItem, ... +5 more
 //   callers: FUN_0073e674, FUN_00745b10
 
 
@@ -4137,13 +4137,14 @@ void FUN_00745378(int param_1,char param_2)
       iVar4 = 0;
       do {
         obj = (undefined *)
-              FUN_0089df30(*(undefined4 *)
-                            (*(int *)(*(int *)(*(int *)(param_1 + 4) + 100) + 0x164) + 8),iVar4);
+              _Collection_GetItem(*(undefined4 *)
+                                   (*(int *)(*(int *)(*(int *)(param_1 + 4) + 100) + 0x164) + 8),
+                                  iVar4);
         bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_007c31ac);
         if (bVar1) {
-          local_c = FUN_0089df30(*(undefined4 *)
-                                  (*(int *)(*(int *)(*(int *)(param_1 + 4) + 100) + 0x164) + 8),
-                                 iVar4);
+          local_c = _Collection_GetItem(*(undefined4 *)
+                                         (*(int *)(*(int *)(*(int *)(param_1 + 4) + 100) + 0x164) +
+                                         8),iVar4);
         }
         iVar4 = iVar4 + 1;
         iVar2 = iVar2 + -1;
@@ -4160,7 +4161,7 @@ void FUN_00745378(int param_1,char param_2)
           *(undefined4 *)(param_1 + 0xc) = *(undefined4 *)(param_1 + 0x18);
           *(undefined4 *)(param_1 + 0x10) = *(undefined4 *)(param_1 + 0x1c);
           FUN_004ca428(local_c,local_20);
-          FUN_004a21a0(param_1 + 0x14,local_20);
+          _Vector_Copy3(param_1 + 0x14,local_20);
           FUN_004ca428(local_c,local_20);
           FUN_004ca428(local_c,local_30);
           FUN_007101f8(*(undefined4 *)(param_1 + 4));
@@ -4186,7 +4187,7 @@ void FUN_00745378(int param_1,char param_2)
 
 
 // --- FUN_00745528  @00745528  body=55  c=2/3 ---
-//   callees: FUN_00425ddc, FUN_0074a2b8, _PlayersCollection_FindByName
+//   callees: FUN_0074a2b8, _Collection_Count, _PlayersCollection_FindByName
 //   callers: FUN_00746b04, FUN_0074b1a8
 
 
@@ -4198,7 +4199,7 @@ undefined4 FUN_00745528(int param_1,int param_2)
   
   uVar2 = 0;
   if (-1 < param_2) {
-    iVar1 = FUN_00425ddc(*(undefined4 *)(param_1 + 0x30));
+    iVar1 = _Collection_Count(*(undefined4 *)(param_1 + 0x30));
     if (param_2 < iVar1) {
       iVar1 = FUN_0074a2b8(*(undefined4 *)(param_1 + 0x30),param_2);
       uVar2 = _PlayersCollection_FindByName
@@ -4359,7 +4360,7 @@ void FUN_00745654(undefined4 param_1,undefined4 param_2,char *param_3,undefined4
 
 
 // --- FUN_007456e4  @007456e4  body=932  c=3/28 ---
-//   callees: FUN_00405498, FUN_004a21a0, FUN_004a225c, FUN_004a2430, FUN_004a2a60, FUN_004a31fc, FUN_004a3528, FUN_004a3ac4, ... +20 more
+//   callees: FUN_004a225c, FUN_004a2430, FUN_004a2a60, FUN_004a31fc, FUN_004a3528, FUN_004a3ac4, FUN_004a6af8, FUN_004ca3b8, ... +20 more
 //   callers: FUN_00745a98, FUN_007464a4, FUN_007468c4
 
 
@@ -4455,9 +4456,9 @@ void FUN_007456e4(int param_1,int *param_2,int param_3)
             puVar6 = _TList_GetItem(*(undefined **)(local_10 + 0xc),iVar4);
             if (puVar6 != (undefined *)0x0) {
               puVar6 = _TList_GetItem(*(undefined **)(local_10 + 0xc),iVar4);
-              FUN_00405498(&local_20,*(undefined4 *)(puVar6 + 0xc));
+              _System_IntfCopy(&local_20,*(undefined4 *)(puVar6 + 0xc));
               puVar6 = _TList_GetItem(*(undefined **)(local_10 + 0xc),iVar4);
-              FUN_00405498(&local_24,*(undefined4 *)(puVar6 + 0x10));
+              _System_IntfCopy(&local_24,*(undefined4 *)(puVar6 + 0x10));
               FUN_007c5238(iVar1,local_24,
                            *(undefined4 *)(*(int *)(*(int *)(iVar1 + 0xa8) + 8) + 0x10),0,0,0,0,0,0,
                            0);
@@ -4467,7 +4468,7 @@ void FUN_007456e4(int param_1,int *param_2,int param_3)
               local_14 = _TList_GetItem(*(undefined **)(local_10 + 0xc),iVar4);
               FUN_004a225c(local_54);
               FUN_004ca3b8(iVar1,local_80);
-              FUN_004a21a0(local_60,local_80);
+              _Vector_Copy3(local_60,local_80);
               FUN_004a2a60(PTR_DAT_008fc834,local_60,local_6c);
               FUN_004a3528(PTR_DAT_008fc834,local_60);
               local_18 = (float)in_ST0;
@@ -4557,7 +4558,7 @@ void FUN_007456e4(int param_1,int *param_2,int param_3)
 
 
 // --- FUN_00745a98  @00745a98  body=70  c=2/5 ---
-//   callees: FUN_00425ddc, FUN_007455b0, FUN_007456e4, FUN_007492c4, FUN_00749d14
+//   callees: FUN_007455b0, FUN_007456e4, FUN_007492c4, FUN_00749d14, _Collection_Count
 //   callers: FUN_00745b10, FUN_007464e0
 
 
@@ -4570,7 +4571,7 @@ void FUN_00745a98(undefined4 param_1,int *param_2,int param_3)
   
   iVar1 = FUN_007455b0(param_1);
   iVar1 = FUN_00749d14(*(undefined4 *)(iVar1 + 0x1c),*(undefined4 *)(*param_2 + 0xc));
-  iVar2 = FUN_00425ddc(*(undefined4 *)(iVar1 + 0x48));
+  iVar2 = _Collection_Count(*(undefined4 *)(iVar1 + 0x48));
   if (param_3 < iVar2) {
     uVar3 = FUN_007492c4(*(undefined4 *)(iVar1 + 0x48),param_3);
     FUN_007456e4(param_1,param_2,uVar3);
@@ -4607,7 +4608,7 @@ void FUN_00745af4(undefined4 param_1,undefined4 *param_2,undefined4 *param_3)
 
 
 // --- FUN_00745b10  @00745b10  body=2398  c=2/41 ---
-//   callees: FUN_00425ddc, FUN_00439fbc, FUN_004a2188, FUN_004a21a0, FUN_004a21b4, FUN_004a225c, FUN_004a227c, FUN_004a2338, ... +33 more
+//   callees: FUN_00439fbc, FUN_004a21b4, FUN_004a225c, FUN_004a227c, FUN_004a23f8, FUN_004a31fc, FUN_004a328c, FUN_004a3308, ... +33 more
 //   callers: FUN_0073e674, FUN_007464a4
 
 
@@ -4709,13 +4710,13 @@ void FUN_00745b10(int param_1,char param_2)
       uVar13 = SUB42(local_b4,0);
       uStack_f6 = (undefined2)((uint)local_b4 >> 0x10);
       FUN_00745af4(param_1,param_1 + 0x14,local_c0);
-      FUN_004a2504(local_c0,CONCAT22(uStack_f6,uVar13),local_a8);
+      _Vector_Subtract3(local_c0,CONCAT22(uStack_f6,uVar13),local_a8);
       FUN_004a31fc(local_a8);
-      FUN_004a2188(&local_64);
+      _Vector_Init3Reversed_Alt(&local_64);
       local_58 = local_64;
       local_54 = local_60;
       local_50 = local_5c;
-      FUN_004a2504(&local_64,param_1 + 0x14,local_70);
+      _Vector_Subtract3(&local_64,param_1 + 0x14,local_70);
       local_6c = (undefined4 *)0x0;
       FUN_004a31fc(local_70);
       local_28 = (float)in_ST1;
@@ -4755,7 +4756,7 @@ void FUN_00745b10(int param_1,char param_2)
             FUN_004a227c(auStack_98 + 3,local_70);
             FUN_004ca360(local_40,local_d0);
             FUN_004a3ac4(auStack_98 + 3,local_d0);
-            FUN_004a21a0(local_70,auStack_98 + 3);
+            _Vector_Copy3(local_70,auStack_98 + 3);
             in_stack_ffffff04 = local_6c;
             FUN_004a225c(auStack_98 + 3);
             fVar12 = in_ST2;
@@ -4776,8 +4777,8 @@ void FUN_00745b10(int param_1,char param_2)
           }
           if (*(char *)(param_1 + 0x78) != '\0') {
             in_stack_ffffff04 = (undefined4 *)0x745de7;
-            FUN_004a368c(local_70,local_b4);
-            FUN_004a2338(param_1 + 0x14,local_b4,local_a8);
+            _Vector_Scale3(local_70,local_b4);
+            _Vector_Add3(param_1 + 0x14,local_b4,local_a8);
             FUN_004a21b4(&local_64,local_a8);
           }
         }
@@ -4796,8 +4797,8 @@ void FUN_00745b10(int param_1,char param_2)
         in_ST2 = in_ST3;
         if ((bVar1) && (*(char *)(param_1 + 0x78) != '\0')) {
           in_stack_ffffff04 = (undefined4 *)0x745e83;
-          FUN_004a368c(local_70,local_a8);
-          FUN_004a2338(param_1 + 0x14,local_a8,&local_64);
+          _Vector_Scale3(local_70,local_a8);
+          _Vector_Add3(param_1 + 0x14,local_a8,&local_64);
           local_58 = local_64;
           local_54 = local_60;
           local_50 = local_5c;
@@ -4816,7 +4817,7 @@ void FUN_00745b10(int param_1,char param_2)
         if (iVar8 == 0) goto LAB_00746450;
         iVar8 = FUN_0078edec(iVar6);
         iVar8 = FUN_0078e3e8(iVar6,iVar8 + -1);
-        FUN_00890d28(*(undefined4 *)(iVar8 + 0x44),&local_64);
+        _TTransform_CopyPositionTo(*(undefined4 *)(iVar8 + 0x44),&local_64);
         *(undefined4 *)(local_c + 0x54) = local_64;
         *(undefined4 *)(local_c + 0x58) = local_60;
         *(undefined4 *)(local_c + 0x5c) = local_5c;
@@ -4839,10 +4840,10 @@ void FUN_00745b10(int param_1,char param_2)
         _TGameObject_GetCustomName(uVar7,&local_d8);
         _System_LStrAsg((char **)CONCAT22(uStack_fe,uVar13),local_d8);
         uVar7 = *(undefined4 *)(*(int *)(param_1 + 0x34) + 0x1c);
-        iVar8 = FUN_00425ddc(uVar7);
+        iVar8 = _Collection_Count(uVar7);
         iVar8 = FUN_00749cec(uVar7,iVar8 + -1);
         *(undefined4 *)(iVar8 + 0x3c) = *(undefined4 *)(param_1 + 0x34);
-        iVar8 = FUN_00425ddc(uVar7);
+        iVar8 = _Collection_Count(uVar7);
         local_14 = FUN_00749cec(uVar7,iVar8 + -1);
         FUN_00745a98(param_1,&local_14,0);
         if (*(char *)(param_1 + 0x6a) != '\0') {
@@ -4865,9 +4866,9 @@ void FUN_00745b10(int param_1,char param_2)
           }
         }
         local_39 = '\x01';
-        FUN_004a2188(&local_58);
+        _Vector_Init3Reversed_Alt(&local_58);
         uVar7 = *(undefined4 *)(*(int *)(param_1 + 0x34) + 0x1c);
-        iVar8 = FUN_00425ddc(uVar7);
+        iVar8 = _Collection_Count(uVar7);
         FUN_00749cec(uVar7,iVar8 + -1);
         *(undefined4 *)(param_1 + 0x58) = 0;
         FUN_00745ae0(param_1);
@@ -4885,7 +4886,7 @@ void FUN_00745b10(int param_1,char param_2)
           local_10 = FUN_0074a508(*(undefined4 *)(param_1 + 0x30),*(undefined4 *)(param_1 + 0x20));
           puVar4 = puStack_ec;
           if ((local_10 != 0) && (iVar8 != 0)) {
-            FUN_004a2504(param_1 + 8,param_1 + 0x14,local_a8);
+            _Vector_Subtract3(param_1 + 8,param_1 + 0x14,local_a8);
             FUN_004a3308(local_a8,local_70);
             local_6c = (undefined4 *)0x0;
             FUN_004a328c(local_70);
@@ -4893,7 +4894,7 @@ void FUN_00745b10(int param_1,char param_2)
             uVar13 = SUB42(local_b4,0);
             uStack_fe = (undefined2)((uint)local_b4 >> 0x10);
             FUN_00745af4(param_1,param_1 + 0x14,local_c0);
-            FUN_004a2504(local_c0,CONCAT22(uStack_fe,uVar13),local_a8);
+            _Vector_Subtract3(local_c0,CONCAT22(uStack_fe,uVar13),local_a8);
             FUN_004a31fc(local_a8);
             local_2c = (float)in_ST2;
             local_34 = *(float *)(iVar8 + 0x34) / 2.0;
@@ -4902,8 +4903,8 @@ void FUN_00745b10(int param_1,char param_2)
             local_24 = FUN_00439fbc();
             local_30 = (float)local_24 * *(float *)(*(int *)(param_1 + 0x4c) + 0x34);
             local_38 = local_34 - ((local_30 - local_28) * local_34) / (local_2c - local_28);
-            FUN_004a368c(local_70,local_a8);
-            FUN_004a2338(param_1 + 0x14,local_a8,local_7c);
+            _Vector_Scale3(local_70,local_a8);
+            _Vector_Add3(param_1 + 0x14,local_a8,local_7c);
             FUN_004a6b7c();
             local_78 = (float)in_ST3;
             puVar4 = puStack_ec;
@@ -4918,26 +4919,26 @@ void FUN_00745b10(int param_1,char param_2)
                 local_44 = local_24;
                 local_20 = 0;
                 do {
-                  FUN_004a368c(local_70,local_b4);
-                  FUN_004a2338(local_7c,local_b4,local_a8);
+                  _Vector_Scale3(local_70,local_b4);
+                  _Vector_Add3(local_7c,local_b4,local_a8);
                   FUN_004a21b4(&local_64,local_a8);
                   if (*(char *)(param_1 + 0x78) == '\0') {
-                    FUN_004a368c(local_70,local_a8);
+                    _Vector_Scale3(local_70,local_a8);
                     FUN_004a23f8(&local_64,local_a8);
                   }
                   else {
-                    FUN_004a368c(local_70,local_a8);
+                    _Vector_Scale3(local_70,local_a8);
                     FUN_004a23f8(&local_64,local_a8);
                   }
                   FUN_00749ec4(*(undefined4 *)(*(int *)(param_1 + 0x34) + 0x1c),
                                *(undefined4 *)(param_1 + 0x4c));
                   local_48 = *(undefined4 *)(*(int *)(param_1 + 0x34) + 0x1c);
                   if (local_20 == 0) {
-                    iVar9 = FUN_00425ddc(local_48);
+                    iVar9 = _Collection_Count(local_48);
                     local_18 = FUN_00749cec(local_48,iVar9 + -1);
                   }
                   else if (local_24 + -1 == local_20) {
-                    iVar9 = FUN_00425ddc(local_48);
+                    iVar9 = _Collection_Count(local_48);
                     local_1c = FUN_00749cec(local_48,iVar9 + -1);
                   }
                   FUN_00745654(param_1,iVar6,*(undefined4 *)(*(int *)(iVar6 + 8) + 0x10),
@@ -4946,17 +4947,17 @@ void FUN_00745b10(int param_1,char param_2)
                   iVar9 = FUN_0078edec(iVar6);
                   uVar7 = FUN_0078e3e8(iVar6,iVar9 + -1);
                   FUN_004ca3d4(uVar7,auStack_98 + 3);
-                  iVar9 = FUN_00425ddc(*(undefined4 *)(*(int *)(param_1 + 0x34) + 0x1c));
+                  iVar9 = _Collection_Count(*(undefined4 *)(*(int *)(param_1 + 0x34) + 0x1c));
                   iVar9 = FUN_0074a008(*(undefined4 *)(param_1 + 0x34),iVar9 + -1);
                   iVar10 = FUN_0078edec(iVar6);
                   uVar7 = FUN_0078e3e8(iVar6,iVar10 + -1);
                   _TGameObject_GetCustomName(uVar7,&local_dc);
                   _System_LStrAsg((char **)(iVar9 + 0x2c),local_dc);
                   local_4c = *(undefined4 *)(*(int *)(param_1 + 0x34) + 0x1c);
-                  iVar9 = FUN_00425ddc(local_4c);
+                  iVar9 = _Collection_Count(local_4c);
                   iVar9 = FUN_00749cec(local_4c,iVar9 + -1);
                   *(undefined4 *)(iVar9 + 0x3c) = *(undefined4 *)(param_1 + 0x34);
-                  iVar9 = FUN_00425ddc(local_4c);
+                  iVar9 = _Collection_Count(local_4c);
                   local_14 = FUN_00749cec(local_4c,iVar9 + -1);
                   FUN_00745a98(param_1,&local_14,0);
                   if ((iVar8 != 0) && (*(char *)(iVar8 + 0x30) == '\0')) {
@@ -5013,7 +5014,7 @@ FUN_007464a4(undefined4 param_1,int param_2,undefined4 param_3,undefined4 param_
 
 
 // --- FUN_007464e0  @007464e0  body=972  c=1/28 ---
-//   callees: FUN_00425ddc, FUN_00439fbc, FUN_004a21b4, FUN_004a21c8, FUN_004a2338, FUN_004a23f8, FUN_004a2504, FUN_004a328c, ... +20 more
+//   callees: FUN_00439fbc, FUN_004a21b4, FUN_004a21c8, FUN_004a23f8, FUN_004a328c, FUN_004a3308, FUN_004a3b9c, FUN_004a6bec, ... +20 more
 //   callers: FUN_00726488
 
 
@@ -5069,7 +5070,7 @@ void FUN_007464e0(int param_1,int param_2,int param_3,int param_4)
   local_8 = param_2;
   if ((*(int *)(param_1 + 0x34) != 0) &&
      (iVar1 = FUN_00745560(param_1,*(undefined4 *)(*(int *)(param_1 + 0x34) + 0xc)), iVar1 != 0)) {
-    FUN_004a2504(local_8 + 0x54,param_3 + 0x54,&local_7c);
+    _Vector_Subtract3(local_8 + 0x54,param_3 + 0x54,&local_7c);
     FUN_004a3308(&local_7c,&local_4c);
     local_48 = 0;
     FUN_004a328c(&local_4c);
@@ -5080,12 +5081,12 @@ void FUN_007464e0(int param_1,int param_2,int param_3,int param_4)
     FUN_005103e0(local_8 + 0x54,param_3 + 0x54);
     local_c = (float)in_ST0;
     local_10 = (local_c - *(float *)(local_8 + 0x34) / 2.0) - *(float *)(param_3 + 0x34) / 2.0;
-    FUN_004a368c(&local_4c,&local_7c);
-    FUN_004a2338(param_3 + 0x54,&local_7c,local_64);
+    _Vector_Scale3(&local_4c,&local_7c);
+    _Vector_Add3(param_3 + 0x54,&local_7c,local_64);
     local_24 = FUN_00439fbc();
     local_14 = (float)local_24 * *(float *)(param_4 + 0x34);
-    FUN_004a368c(&local_4c,&local_7c);
-    FUN_004a2504(local_64,&local_7c,local_40);
+    _Vector_Scale3(&local_4c,&local_7c);
+    _Vector_Subtract3(local_64,&local_7c,local_40);
     FUN_004a6bec();
     local_3c = (float)in_ST1;
     local_10 = 0.0;
@@ -5096,15 +5097,15 @@ void FUN_007464e0(int param_1,int param_2,int param_3,int param_4)
       local_34 = local_24;
       local_20 = 0;
       do {
-        FUN_004a368c(&local_4c,local_88);
-        FUN_004a2338(local_40,local_88,&local_7c);
+        _Vector_Scale3(&local_4c,local_88);
+        _Vector_Add3(local_40,local_88,&local_7c);
         FUN_004a21b4(local_58,&local_7c);
         if (*(char *)(param_1 + 0x78) == '\0') {
-          FUN_004a368c(&local_4c,&local_7c);
+          _Vector_Scale3(&local_4c,&local_7c);
           FUN_004a23f8(local_58,&local_7c);
         }
         else {
-          FUN_004a368c(&local_4c,&local_7c);
+          _Vector_Scale3(&local_4c,&local_7c);
           FUN_004a23f8(local_58,&local_7c);
         }
         iVar2 = FUN_00749ec4(*(undefined4 *)(*(int *)(param_1 + 0x34) + 0x1c),param_4);
@@ -5118,7 +5119,7 @@ void FUN_007464e0(int param_1,int param_2,int param_3,int param_4)
         FUN_004a21c8(&local_70,local_98);
         local_28 = FUN_00745654(param_1,iVar1,*(undefined4 *)(*(int *)(iVar1 + 8) + 0x10),local_98,
                                 puVar5,uVar6);
-        FUN_00890d28(*(undefined4 *)(local_28 + 0x44),&local_7c);
+        _TTransform_CopyPositionTo(*(undefined4 *)(local_28 + 0x44),&local_7c);
         *(undefined4 *)(iVar2 + 0x54) = local_7c;
         *(undefined4 *)(iVar2 + 0x58) = local_78;
         *(undefined4 *)(iVar2 + 0x5c) = local_74;
@@ -5130,17 +5131,17 @@ void FUN_007464e0(int param_1,int param_2,int param_3,int param_4)
         uVar4 = FUN_0078e3e8(iVar1,iVar3 + -1);
         FUN_004ca3d4(uVar4,local_98);
         iVar3 = *(int *)(param_1 + 0x34);
-        iVar2 = FUN_00425ddc(*(undefined4 *)(iVar3 + 0x1c));
+        iVar2 = _Collection_Count(*(undefined4 *)(iVar3 + 0x1c));
         iVar3 = FUN_0074a008(iVar3,iVar2 + -1);
         iVar2 = FUN_0078edec(iVar1);
         uVar4 = FUN_0078e3e8(iVar1,iVar2 + -1);
         _TGameObject_GetCustomName(uVar4,&local_9c);
         _System_LStrAsg((char **)(iVar3 + 0x2c),local_9c);
         uVar4 = *(undefined4 *)(*(int *)(param_1 + 0x34) + 0x1c);
-        iVar3 = FUN_00425ddc(uVar4);
+        iVar3 = _Collection_Count(uVar4);
         iVar3 = FUN_00749cec(uVar4,iVar3 + -1);
         *(undefined4 *)(iVar3 + 0x3c) = *(undefined4 *)(param_1 + 0x34);
-        iVar3 = FUN_00425ddc(uVar4);
+        iVar3 = _Collection_Count(uVar4);
         local_1c = FUN_00749cec(uVar4,iVar3 + -1);
         FUN_00745a98(param_1,&local_1c,0);
         if (((local_18 != 0) && (*(char *)(local_18 + 0x30) == '\0')) &&
@@ -5204,7 +5205,7 @@ void FUN_007468c4(int param_1,int param_2,undefined4 param_3)
 
 
 // --- FUN_00746994  @00746994  body=323  c=1/7 ---
-//   callees: FUN_004a215c, FUN_004a21a0, FUN_004a35f4, FUN_004ca3b8, FUN_004ca3d4, FUN_004ca428, FUN_00745584
+//   callees: FUN_004a215c, FUN_004a35f4, FUN_004ca3b8, FUN_004ca3d4, FUN_004ca428, FUN_00745584, _Vector_Copy3
 //   callers: FUN_00726488
 
 
@@ -5227,7 +5228,7 @@ void FUN_00746994(undefined4 param_1,int param_2)
     FUN_004ca3b8(iVar1,local_48);
     FUN_004a35f4(local_48);
     FUN_004ca428(iVar1,local_2c);
-    FUN_004a21a0(local_38,local_2c);
+    _Vector_Copy3(local_38,local_2c);
     if (*(char *)(param_2 + 0x30) == '\0') {
       iVar3 = *(int *)(param_2 + 0x40);
       iVar4 = *(int *)(param_2 + 0x44);
@@ -5280,7 +5281,7 @@ void FUN_00746ad8(int param_1)
 
 
 // --- FUN_00746b04  @00746b04  body=274  c=2/10 ---
-//   callees: FUN_00405498, FUN_0040580c, FUN_00425ddc, FUN_004260dc, FUN_00745528, FUN_00749cec, FUN_0074a2b8, FUN_0078e3f4, ... +2 more
+//   callees: FUN_0040580c, FUN_004260dc, FUN_00745528, FUN_00749cec, FUN_0074a2b8, FUN_0078e3f4, _Collection_Count, _PlayersCollection_FindByName, ... +2 more
 //   callers: FUN_00746d94, FUN_0074702c
 
 
@@ -5308,14 +5309,14 @@ void FUN_00746b04(int param_1)
   *in_FS_OFFSET = &uStack_24;
   iVar6 = 0;
   do {
-    iVar2 = FUN_00425ddc(*(undefined4 *)(param_1 + 0x30));
+    iVar2 = _Collection_Count(*(undefined4 *)(param_1 + 0x30));
     if (iVar2 <= iVar6) {
-      local_c = FUN_00425ddc(*(undefined4 *)(param_1 + 0x30));
+      local_c = _Collection_Count(*(undefined4 *)(param_1 + 0x30));
       if (-1 < local_c + -1) {
         iVar6 = 0;
         do {
           iVar2 = FUN_0074a2b8(*(undefined4 *)(param_1 + 0x30),iVar6);
-          iVar2 = FUN_00425ddc(*(undefined4 *)(iVar2 + 0x1c));
+          iVar2 = _Collection_Count(*(undefined4 *)(iVar2 + 0x1c));
           iVar2 = iVar2 + -1;
           if (-1 < iVar2) {
             do {
@@ -5343,7 +5344,7 @@ void FUN_00746b04(int param_1)
       return;
     }
     iVar2 = FUN_0074a2b8(*(undefined4 *)(param_1 + 0x30),iVar6);
-    FUN_00405498(&local_8,*(undefined4 *)(iVar2 + 0x14));
+    _System_IntfCopy(&local_8,*(undefined4 *)(iVar2 + 0x14));
     iVar2 = _PlayersCollection_FindByName(*(undefined4 *)(*(int *)(param_1 + 4) + 0x60),local_8);
     uVar7 = iVar2 == 0;
     if ((bool)uVar7) {
@@ -5362,7 +5363,7 @@ LAB_00746b69:
 
 
 // --- FUN_00746c24  @00746c24  body=366  c=1/8 ---
-//   callees: FUN_00425ddc, FUN_007455b0, FUN_007492c4, FUN_007492ec, FUN_00749cec, FUN_0074a030, FUN_0074a2b8, _System_LStrAsg
+//   callees: FUN_007455b0, FUN_007492c4, FUN_007492ec, FUN_00749cec, FUN_0074a030, FUN_0074a2b8, _Collection_Count, _System_LStrAsg
 //   callers: FUN_0074702c
 
 
@@ -5380,7 +5381,7 @@ void FUN_00746c24(int param_1)
   undefined4 local_18;
   undefined4 local_14;
   
-  local_14 = FUN_00425ddc(*(undefined4 *)(param_1 + 0x30));
+  local_14 = _Collection_Count(*(undefined4 *)(param_1 + 0x30));
   if (-1 < local_14 + -1) {
     local_18 = 0;
     do {
@@ -5388,7 +5389,7 @@ void FUN_00746c24(int param_1)
       uVar1 = *(undefined4 *)(iVar2 + 0x1c);
       uVar3 = FUN_0074a2b8(*(undefined4 *)(param_1 + 0x30),local_18);
       *(undefined4 *)(param_1 + 0x34) = uVar3;
-      iVar2 = FUN_00425ddc(uVar1);
+      iVar2 = _Collection_Count(uVar1);
       if (-1 < iVar2 + -1) {
         iVar8 = 0;
         do {
@@ -5403,7 +5404,7 @@ void FUN_00746c24(int param_1)
               uVar3 = *(undefined4 *)(iVar4 + 0xc);
               uVar5 = FUN_007455b0(param_1);
               iVar4 = FUN_0074a030(uVar5,uVar3);
-              iVar4 = FUN_00425ddc(*(undefined4 *)(iVar4 + 0x48));
+              iVar4 = _Collection_Count(*(undefined4 *)(iVar4 + 0x48));
               if (0 < iVar4) {
                 iVar4 = FUN_00749cec(uVar1,iVar8);
                 uVar3 = *(undefined4 *)(iVar4 + 0x4c);
@@ -5444,7 +5445,7 @@ void FUN_00746c24(int param_1)
 
 
 // --- FUN_00746d94  @00746d94  body=648  c=2/7 ---
-//   callees: FUN_00425ddc, FUN_00746b04, FUN_0074a2b8, FUN_0074af84, FUN_00846a88, FUN_00846c28, FUN_0089df30
+//   callees: FUN_00746b04, FUN_0074a2b8, FUN_0074af84, FUN_00846a88, FUN_00846c28, _Collection_Count, _Collection_GetItem
 //   callers: FUN_00712448, FUN_007128a4
 
 
@@ -5462,7 +5463,7 @@ void FUN_00746d94(int param_1,int *param_2)
   
   FUN_00746b04(param_1);
   uVar2 = *(undefined4 *)(param_1 + 0x30);
-  iVar1 = FUN_00425ddc(uVar2);
+  iVar1 = _Collection_Count(uVar2);
   uVar2 = FUN_0074a2b8(uVar2,iVar1 + -1);
   *(undefined4 *)(param_1 + 0x34) = uVar2;
   if (param_2 != (int *)0x0) {
@@ -5541,7 +5542,7 @@ void FUN_00746d94(int param_1,int *param_2)
     if (-1 < iStack_20 + -1) {
       iStack_24 = 0;
       do {
-        iVar1 = FUN_0089df30(*(undefined4 *)(param_1 + 0x7c),iStack_24);
+        iVar1 = _Collection_GetItem(*(undefined4 *)(param_1 + 0x7c),iStack_24);
         FUN_00846a88(param_2,*(undefined4 *)(*(int *)(iVar1 + 0x10) + 0x2c));
         uStack_1c = *(undefined4 *)(iVar1 + 0x14);
         uStack_18 = *(undefined4 *)(iVar1 + 0x18);
@@ -5561,7 +5562,7 @@ void FUN_00746d94(int param_1,int *param_2)
 
 
 // --- FUN_0074702c  @0074702c  body=346  c=1/11 ---
-//   callees: FUN_00405498, FUN_00425ddc, FUN_007455b0, FUN_00746b04, FUN_00746c24, FUN_007492ec, FUN_00749cec, FUN_00749e2c, ... +3 more
+//   callees: FUN_007455b0, FUN_00746b04, FUN_00746c24, FUN_007492ec, FUN_00749cec, FUN_00749e2c, FUN_0074a030, FUN_0074a2b8, ... +3 more
 //   callers: FUN_00747194
 
 
@@ -5590,7 +5591,7 @@ void FUN_0074702c(int param_1)
   *in_FS_OFFSET = &uStack_2c;
   FUN_00746b04(param_1);
   FUN_00746c24(param_1);
-  local_10 = FUN_00425ddc(*(undefined4 *)(param_1 + 0x30));
+  local_10 = _Collection_Count(*(undefined4 *)(param_1 + 0x30));
   if (-1 < local_10 + -1) {
     local_c = 0;
     do {
@@ -5599,8 +5600,8 @@ void FUN_0074702c(int param_1)
       uVar3 = FUN_0074a2b8(*(undefined4 *)(param_1 + 0x30),local_c);
       *(undefined4 *)(param_1 + 0x34) = uVar3;
       iVar2 = FUN_0074a2b8(*(undefined4 *)(param_1 + 0x30),local_c);
-      FUN_00405498(&local_8,*(undefined4 *)(iVar2 + 0x14));
-      local_14 = FUN_00425ddc(uVar1);
+      _System_IntfCopy(&local_8,*(undefined4 *)(iVar2 + 0x14));
+      local_14 = _Collection_Count(uVar1);
       if (-1 < local_14 + -1) {
         iVar2 = 0;
         do {
@@ -5794,7 +5795,7 @@ void FUN_00747194(int param_1,int *param_2)
           _TObject_Free(local_10);
         }
         else {
-          FUN_0089dd90(*(undefined4 *)(param_1 + 0x7c),local_10);
+          _Collection_Add(*(undefined4 *)(param_1 + 0x7c),local_10);
           FUN_0074b1a8(local_10,param_1);
         }
         local_14 = local_14 + -1;
@@ -5829,7 +5830,7 @@ void FUN_0074753c(int param_1)
 
 
 // --- FUN_00747558  @00747558  body=168  c=6/6 ---
-//   callees: FUN_00425ddc, FUN_00749cec, FUN_0074a2b8, _System_LStrAddRef, _System_LStrClr, _System_LStrEqu
+//   callees: FUN_00749cec, FUN_0074a2b8, _Collection_Count, _System_LStrAddRef, _System_LStrClr, _System_LStrEqu
 //   callers: FUN_00734bfc, FUN_00747194, FUN_00747a50, GetGameObjectWallHandleByHandle, GetWallCollidedCount, GetWallMaxCollidedCount
 
 
@@ -5858,12 +5859,12 @@ void FUN_00747558(int param_1,char *param_2)
   uStack_30 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_30;
   puStack_28 = &stack0xfffffffc;
-  local_18 = FUN_00425ddc(*(undefined4 *)(local_8 + 0x30));
+  local_18 = _Collection_Count(*(undefined4 *)(local_8 + 0x30));
   if (-1 < local_18 + -1) {
     local_10 = 0;
     do {
       iVar2 = FUN_0074a2b8(*(undefined4 *)(local_8 + 0x30),local_10);
-      iVar3 = FUN_00425ddc(*(undefined4 *)(iVar2 + 0x1c));
+      iVar3 = _Collection_Count(*(undefined4 *)(iVar2 + 0x1c));
       if (-1 < iVar3 + -1) {
         iVar5 = 0;
         do {
@@ -5888,7 +5889,7 @@ LAB_007475ea:
 
 
 // --- FUN_00747610  @00747610  body=872  c=2/8 ---
-//   callees: FUN_004a2144, FUN_004a2338, FUN_004a2504, FUN_004a328c, FUN_004a368c, FUN_0050dff8, FUN_005103e0, FUN_0089df30
+//   callees: FUN_004a328c, FUN_0050dff8, FUN_005103e0, _Collection_GetItem, _Vector_Add3, _Vector_Init3Reversed, _Vector_Scale3, _Vector_Subtract3
 //   callers: FUN_0074797c, IsSegmentWallsIntersect
 
 
@@ -5960,26 +5961,26 @@ int FUN_00747610(int param_1,undefined4 *param_2,undefined4 *param_3,undefined4 
   if (-1 < local_24 + -1) {
     iVar6 = 0;
     do {
-      iVar4 = FUN_0089df30(*(undefined4 *)(param_1 + 0x7c),iVar6);
+      iVar4 = _Collection_GetItem(*(undefined4 *)(param_1 + 0x7c),iVar6);
       local_4c = *(undefined4 *)(iVar4 + 0x14);
       local_48 = *(undefined4 *)(iVar4 + 0x18);
       local_44 = *(undefined4 *)(iVar4 + 0x1c);
-      iVar4 = FUN_0089df30(*(undefined4 *)(param_1 + 0x7c),iVar6);
+      iVar4 = _Collection_GetItem(*(undefined4 *)(param_1 + 0x7c),iVar6);
       local_58 = *(undefined4 *)(iVar4 + 0x20);
       local_54 = *(undefined4 *)(iVar4 + 0x24);
       local_50 = *(undefined4 *)(iVar4 + 0x28);
-      FUN_004a2504(&local_58,&local_4c,local_64);
+      _Vector_Subtract3(&local_58,&local_4c,local_64);
       FUN_004a328c(local_64);
-      iVar4 = FUN_0089df30(*(undefined4 *)(param_1 + 0x7c),iVar6);
+      iVar4 = _Collection_GetItem(*(undefined4 *)(param_1 + 0x7c),iVar6);
       local_8 = *(float *)(*(int *)(iVar4 + 0x10) + 0x34) * 2.0;
       fVar8 = in_ST6;
-      FUN_004a368c(local_64,local_94);
-      FUN_004a2504(&local_4c,local_94,&local_88);
+      _Vector_Scale3(local_64,local_94);
+      _Vector_Subtract3(&local_4c,local_94,&local_88);
       local_4c = local_88;
       local_48 = local_84;
       local_44 = local_80;
-      FUN_004a368c(local_64,local_94);
-      FUN_004a2338(&local_58,local_94,&local_88);
+      _Vector_Scale3(local_64,local_94);
+      _Vector_Add3(&local_58,local_94,&local_88);
       local_58 = local_88;
       local_54 = local_84;
       local_50 = local_80;
@@ -5994,26 +5995,26 @@ int FUN_00747610(int param_1,undefined4 *param_2,undefined4 *param_3,undefined4 
           local_28 = iVar4;
           do {
             if (iVar5 != iVar6) {
-              iVar4 = FUN_0089df30(*(undefined4 *)(param_1 + 0x7c),iVar5);
+              iVar4 = _Collection_GetItem(*(undefined4 *)(param_1 + 0x7c),iVar5);
               local_70 = *(undefined4 *)(iVar4 + 0x14);
               local_6c = *(undefined4 *)(iVar4 + 0x18);
               local_68 = *(undefined4 *)(iVar4 + 0x1c);
-              iVar4 = FUN_0089df30(*(undefined4 *)(param_1 + 0x7c),iVar5);
+              iVar4 = _Collection_GetItem(*(undefined4 *)(param_1 + 0x7c),iVar5);
               local_7c = *(undefined4 *)(iVar4 + 0x20);
               local_78 = *(undefined4 *)(iVar4 + 0x24);
               local_74 = *(undefined4 *)(iVar4 + 0x28);
-              FUN_004a2504(&local_7c,&local_70,local_64);
+              _Vector_Subtract3(&local_7c,&local_70,local_64);
               FUN_004a328c(local_64);
-              iVar4 = FUN_0089df30(*(undefined4 *)(param_1 + 0x7c),iVar5);
+              iVar4 = _Collection_GetItem(*(undefined4 *)(param_1 + 0x7c),iVar5);
               local_8 = *(float *)(*(int *)(iVar4 + 0x10) + 0x34) * 2.0;
               fVar8 = in_ST6;
-              FUN_004a368c(local_64,local_94);
-              FUN_004a2504(&local_70,local_94,&local_88);
+              _Vector_Scale3(local_64,local_94);
+              _Vector_Subtract3(&local_70,local_94,&local_88);
               local_70 = local_88;
               local_6c = local_84;
               local_68 = local_80;
-              FUN_004a368c(local_64,local_94);
-              FUN_004a2338(&local_7c,local_94,&local_88);
+              _Vector_Scale3(local_64,local_94);
+              _Vector_Add3(&local_7c,local_94,&local_88);
               local_7c = local_88;
               local_78 = local_84;
               local_74 = local_80;
@@ -6033,7 +6034,7 @@ int FUN_00747610(int param_1,undefined4 *param_2,undefined4 *param_3,undefined4 
         }
         fVar7 = in_ST1;
         if ((local_1d & local_1e) != 0) {
-          FUN_004a2144(&local_88);
+          _Vector_Init3Reversed(&local_88);
           fVar7 = in_ST2;
           in_ST2 = in_ST3;
           in_ST3 = in_ST4;
@@ -6045,7 +6046,7 @@ int FUN_00747610(int param_1,undefined4 *param_2,undefined4 *param_3,undefined4 
           in_ST0 = in_ST1;
           if (bVar1) {
             fVar8 = in_ST6;
-            FUN_004a2144(&local_88);
+            _Vector_Init3Reversed(&local_88);
             in_ST0 = fVar7;
             fVar7 = in_ST2;
             in_ST2 = in_ST3;
@@ -6055,7 +6056,7 @@ int FUN_00747610(int param_1,undefined4 *param_2,undefined4 *param_3,undefined4 
             in_ST6 = fVar8;
             FUN_005103e0(&local_34,&local_88);
             local_1c = (float)in_ST1;
-            FUN_004a2144(&local_88);
+            _Vector_Init3Reversed(&local_88);
             *param_4 = local_88;
             param_4[1] = local_84;
             param_4[2] = local_80;
@@ -6073,7 +6074,7 @@ int FUN_00747610(int param_1,undefined4 *param_2,undefined4 *param_3,undefined4 
 
 
 // --- FUN_0074797c  @0074797c  body=209  c=1/2 ---
-//   callees: FUN_004a2144, FUN_00747610
+//   callees: FUN_00747610, _Vector_Init3Reversed
 //   callers: IsPointInsideCastle
 
 
@@ -6128,7 +6129,7 @@ undefined1 FUN_0074797c(int param_1,undefined4 *param_2)
           iVar5 = iVar5 + (uint)((uVar4 & 1) != 0);
         }
         local_14 = local_14 + iVar5;
-        FUN_004a2144(local_30);
+        _Vector_Init3Reversed(local_30);
         cVar3 = FUN_00747610(param_1,&local_3c,local_30,local_24);
         if (cVar3 == '\0') {
           return 0;
@@ -6145,7 +6146,7 @@ undefined1 FUN_0074797c(int param_1,undefined4 *param_2)
 
 
 // --- FUN_00747a50  @00747a50  body=1915  c=1/20 ---
-//   callees: FUN_004a2338, FUN_004a2504, FUN_004a27a4, FUN_004a328c, FUN_004a3528, FUN_004a368c, FUN_005103e0, FUN_00745584, ... +12 more
+//   callees: FUN_004a27a4, FUN_004a328c, FUN_004a3528, FUN_005103e0, FUN_00745584, FUN_00747558, FUN_007481e0, FUN_0074b02c, ... +12 more
 //   callers: BreakWallByGOHandle
 
 
@@ -6253,44 +6254,44 @@ void FUN_00747a50(int param_1,char *param_2)
         iVar2 = *(int *)(iVar4 + 0x40);
         if (iVar2 == 0) break;
       } while (*(char *)(iVar2 + 0x30) == '\0');
-      FUN_00890d28(*(undefined4 *)(local_20 + 0x44),&local_68);
+      _TTransform_CopyPositionTo(*(undefined4 *)(local_20 + 0x44),&local_68);
       puVar9 = &local_68;
-      FUN_00890d28(*(undefined4 *)(local_1c + 0x44),local_74);
-      FUN_004a2504(local_74,puVar9,local_38);
+      _TTransform_CopyPositionTo(*(undefined4 *)(local_1c + 0x44),local_74);
+      _Vector_Subtract3(local_74,puVar9,local_38);
       FUN_004a328c(local_38);
       if (local_14 == 0) {
         *(int *)(iVar5 + 0x10) = local_10;
-        FUN_00890d28(*(undefined4 *)(local_20 + 0x44),&local_68);
+        _TTransform_CopyPositionTo(*(undefined4 *)(local_20 + 0x44),&local_68);
         fVar7 = in_ST3;
         in_ST3 = in_ST5;
         FUN_005103e0(&local_68,iVar5 + 0x14);
         fVar1 = (float)in_ST0;
-        FUN_00890d28(*(undefined4 *)(local_20 + 0x44),&local_68);
+        _TTransform_CopyPositionTo(*(undefined4 *)(local_20 + 0x44),&local_68);
         in_ST0 = in_ST2;
         in_ST2 = in_ST4;
         FUN_005103e0(&local_68,iVar5 + 0x20);
         if (in_ST1 <= (float10)fVar1) {
           uVar10 = 0x40500000;
-          FUN_00890d28(*(undefined4 *)(local_20 + 0x44),local_74);
+          _TTransform_CopyPositionTo(*(undefined4 *)(local_20 + 0x44),local_74);
           FUN_004a27a4(local_74,PTR_DAT_008fc6bc,&local_68,uVar10);
           *(undefined4 *)(iVar5 + 0x20) = local_68;
           *(undefined4 *)(iVar5 + 0x24) = local_64;
           *(undefined4 *)(iVar5 + 0x28) = local_60;
-          FUN_004a368c(local_38,local_74);
-          FUN_004a2338(iVar5 + 0x20,local_74,&local_68);
+          _Vector_Scale3(local_38,local_74);
+          _Vector_Add3(iVar5 + 0x20,local_74,&local_68);
           *(undefined4 *)(iVar5 + 0x20) = local_68;
           *(undefined4 *)(iVar5 + 0x24) = local_64;
           *(undefined4 *)(iVar5 + 0x28) = local_60;
         }
         else {
           uVar10 = 0x40500000;
-          FUN_00890d28(*(undefined4 *)(local_20 + 0x44),local_74);
+          _TTransform_CopyPositionTo(*(undefined4 *)(local_20 + 0x44),local_74);
           FUN_004a27a4(local_74,PTR_DAT_008fc6bc,&local_68,uVar10);
           *(undefined4 *)(iVar5 + 0x14) = local_68;
           *(undefined4 *)(iVar5 + 0x18) = local_64;
           *(undefined4 *)(iVar5 + 0x1c) = local_60;
-          FUN_004a368c(local_38,local_74);
-          FUN_004a2338(iVar5 + 0x14,local_74,&local_68);
+          _Vector_Scale3(local_38,local_74);
+          _Vector_Add3(iVar5 + 0x14,local_74,&local_68);
           *(undefined4 *)(iVar5 + 0x14) = local_68;
           *(undefined4 *)(iVar5 + 0x18) = local_64;
           *(undefined4 *)(iVar5 + 0x1c) = local_60;
@@ -6298,13 +6299,13 @@ void FUN_00747a50(int param_1,char *param_2)
       }
       else if (iVar4 == *(int *)(iVar5 + 0x10)) {
         uVar10 = 0x40500000;
-        FUN_00890d28(*(undefined4 *)(local_20 + 0x44),local_74);
+        _TTransform_CopyPositionTo(*(undefined4 *)(local_20 + 0x44),local_74);
         FUN_004a27a4(local_74,PTR_DAT_008fc6bc,&local_68,uVar10);
         *(undefined4 *)(iVar5 + 0x20) = local_68;
         *(undefined4 *)(iVar5 + 0x24) = local_64;
         *(undefined4 *)(iVar5 + 0x28) = local_60;
-        FUN_004a368c(local_38,local_74);
-        FUN_004a2338(iVar5 + 0x20,local_74,&local_68);
+        _Vector_Scale3(local_38,local_74);
+        _Vector_Add3(iVar5 + 0x20,local_74,&local_68);
         *(undefined4 *)(iVar5 + 0x20) = local_68;
         *(undefined4 *)(iVar5 + 0x24) = local_64;
         *(undefined4 *)(iVar5 + 0x28) = local_60;
@@ -6313,13 +6314,13 @@ void FUN_00747a50(int param_1,char *param_2)
       else {
         *(int *)(iVar5 + 0x10) = local_10;
         uVar10 = 0x40500000;
-        FUN_00890d28(*(undefined4 *)(local_20 + 0x44),local_74);
+        _TTransform_CopyPositionTo(*(undefined4 *)(local_20 + 0x44),local_74);
         FUN_004a27a4(local_74,PTR_DAT_008fc6bc,&local_68,uVar10);
         *(undefined4 *)(iVar5 + 0x14) = local_68;
         *(undefined4 *)(iVar5 + 0x18) = local_64;
         *(undefined4 *)(iVar5 + 0x1c) = local_60;
-        FUN_004a368c(local_38,local_74);
-        FUN_004a2338(iVar5 + 0x14,local_74,&local_68);
+        _Vector_Scale3(local_38,local_74);
+        _Vector_Add3(iVar5 + 0x14,local_74,&local_68);
         *(undefined4 *)(iVar5 + 0x14) = local_68;
         *(undefined4 *)(iVar5 + 0x18) = local_64;
         *(undefined4 *)(iVar5 + 0x1c) = local_60;
@@ -6342,42 +6343,42 @@ void FUN_00747a50(int param_1,char *param_2)
         iVar2 = *(int *)(iVar4 + 0x44);
         if (iVar2 == 0) break;
       } while (*(char *)(iVar2 + 0x30) == '\0');
-      FUN_00890d28(*(undefined4 *)(local_24 + 0x44),&local_68);
+      _TTransform_CopyPositionTo(*(undefined4 *)(local_24 + 0x44),&local_68);
       puVar9 = &local_68;
-      FUN_00890d28(*(undefined4 *)(local_1c + 0x44),local_74);
-      FUN_004a2504(local_74,puVar9,local_38);
+      _TTransform_CopyPositionTo(*(undefined4 *)(local_1c + 0x44),local_74);
+      _Vector_Subtract3(local_74,puVar9,local_38);
       FUN_004a328c(local_38);
       if (local_10 == 0) {
         *(int *)(iVar6 + 0x10) = local_14;
-        FUN_00890d28(*(undefined4 *)(local_1c + 0x44),&local_68);
+        _TTransform_CopyPositionTo(*(undefined4 *)(local_1c + 0x44),&local_68);
         fVar8 = in_ST3;
         FUN_005103e0(&local_68,iVar6 + 0x14);
         fVar1 = (float)in_ST0;
-        FUN_00890d28(*(undefined4 *)(local_1c + 0x44),&local_68);
+        _TTransform_CopyPositionTo(*(undefined4 *)(local_1c + 0x44),&local_68);
         in_ST0 = in_ST2;
         FUN_005103e0(&local_68,iVar6 + 0x20);
         if (fVar7 <= (float10)fVar1) {
           uVar10 = 0x40500000;
-          FUN_00890d28(*(undefined4 *)(local_24 + 0x44),local_74);
+          _TTransform_CopyPositionTo(*(undefined4 *)(local_24 + 0x44),local_74);
           FUN_004a27a4(local_74,PTR_DAT_008fc6bc,&local_68,uVar10);
           *(undefined4 *)(iVar6 + 0x20) = local_68;
           *(undefined4 *)(iVar6 + 0x24) = local_64;
           *(undefined4 *)(iVar6 + 0x28) = local_60;
-          FUN_004a368c(local_38,local_74);
-          FUN_004a2338(iVar6 + 0x20,local_74,&local_68);
+          _Vector_Scale3(local_38,local_74);
+          _Vector_Add3(iVar6 + 0x20,local_74,&local_68);
           *(undefined4 *)(iVar6 + 0x20) = local_68;
           *(undefined4 *)(iVar6 + 0x24) = local_64;
           *(undefined4 *)(iVar6 + 0x28) = local_60;
         }
         else {
           uVar10 = 0x40500000;
-          FUN_00890d28(*(undefined4 *)(local_24 + 0x44),local_74);
+          _TTransform_CopyPositionTo(*(undefined4 *)(local_24 + 0x44),local_74);
           FUN_004a27a4(local_74,PTR_DAT_008fc6bc,&local_68,uVar10);
           *(undefined4 *)(iVar6 + 0x14) = local_68;
           *(undefined4 *)(iVar6 + 0x18) = local_64;
           *(undefined4 *)(iVar6 + 0x1c) = local_60;
-          FUN_004a368c(local_38,local_74);
-          FUN_004a2338(iVar6 + 0x14,local_74,&local_68);
+          _Vector_Scale3(local_38,local_74);
+          _Vector_Add3(iVar6 + 0x14,local_74,&local_68);
           *(undefined4 *)(iVar6 + 0x14) = local_68;
           *(undefined4 *)(iVar6 + 0x18) = local_64;
           *(undefined4 *)(iVar6 + 0x1c) = local_60;
@@ -6385,13 +6386,13 @@ void FUN_00747a50(int param_1,char *param_2)
       }
       else if (iVar4 == *(int *)(iVar6 + 0x10)) {
         uVar10 = 0x40500000;
-        FUN_00890d28(*(undefined4 *)(local_24 + 0x44),local_74);
+        _TTransform_CopyPositionTo(*(undefined4 *)(local_24 + 0x44),local_74);
         FUN_004a27a4(local_74,PTR_DAT_008fc6bc,&local_68,uVar10);
         *(undefined4 *)(iVar6 + 0x20) = local_68;
         *(undefined4 *)(iVar6 + 0x24) = local_64;
         *(undefined4 *)(iVar6 + 0x28) = local_60;
-        FUN_004a368c(local_38,local_74);
-        FUN_004a2338(iVar6 + 0x20,local_74,&local_68);
+        _Vector_Scale3(local_38,local_74);
+        _Vector_Add3(iVar6 + 0x20,local_74,&local_68);
         *(undefined4 *)(iVar6 + 0x20) = local_68;
         *(undefined4 *)(iVar6 + 0x24) = local_64;
         *(undefined4 *)(iVar6 + 0x28) = local_60;
@@ -6400,13 +6401,13 @@ void FUN_00747a50(int param_1,char *param_2)
       else {
         *(int *)(iVar6 + 0x10) = local_14;
         uVar10 = 0x40500000;
-        FUN_00890d28(*(undefined4 *)(local_24 + 0x44),local_74);
+        _TTransform_CopyPositionTo(*(undefined4 *)(local_24 + 0x44),local_74);
         FUN_004a27a4(local_74,PTR_DAT_008fc6bc,&local_68,uVar10);
         *(undefined4 *)(iVar6 + 0x14) = local_68;
         *(undefined4 *)(iVar6 + 0x18) = local_64;
         *(undefined4 *)(iVar6 + 0x1c) = local_60;
-        FUN_004a368c(local_38,local_74);
-        FUN_004a2338(iVar6 + 0x14,local_74,&local_68);
+        _Vector_Scale3(local_38,local_74);
+        _Vector_Add3(iVar6 + 0x14,local_74,&local_68);
         *(undefined4 *)(iVar6 + 0x14) = local_68;
         *(undefined4 *)(iVar6 + 0x18) = local_64;
         *(undefined4 *)(iVar6 + 0x1c) = local_60;
@@ -6414,9 +6415,9 @@ void FUN_00747a50(int param_1,char *param_2)
       }
     }
     if ((iVar5 != 0) && (iVar6 != 0)) {
-      FUN_004a2504(iVar5 + 0x14,iVar6 + 0x20,&local_68);
+      _Vector_Subtract3(iVar5 + 0x14,iVar6 + 0x20,&local_68);
       puVar9 = &local_68;
-      FUN_004a2504(iVar5 + 0x14,iVar6 + 0x14,local_74);
+      _Vector_Subtract3(iVar5 + 0x14,iVar6 + 0x14,local_74);
       FUN_004a3528(local_74,puVar9);
       if (in_ST0 < (float10)0.0) {
         local_44 = *(undefined4 *)(iVar6 + 0x20);
@@ -6432,9 +6433,9 @@ void FUN_00747a50(int param_1,char *param_2)
         *(undefined4 *)(iVar6 + 0x10) = *(undefined4 *)(iVar5 + 0x10);
         *(int *)(iVar5 + 0x10) = local_10;
       }
-      FUN_004a2504(iVar5 + 0x20,iVar6 + 0x20,&local_68);
+      _Vector_Subtract3(iVar5 + 0x20,iVar6 + 0x20,&local_68);
       puVar9 = &local_68;
-      FUN_004a2504(iVar5 + 0x20,iVar6 + 0x14,local_74);
+      _Vector_Subtract3(iVar5 + 0x20,iVar6 + 0x14,local_74);
       FUN_004a3528(local_74,puVar9);
       if (fVar8 < (float10)0.0) {
         local_44 = *(undefined4 *)(iVar6 + 0x14);
@@ -6458,7 +6459,7 @@ void FUN_00747a50(int param_1,char *param_2)
     }
     if (local_28 != 0) {
       FUN_0074b468(local_28,iVar5,iVar6);
-      uVar10 = FUN_0089df38(*(undefined4 *)(local_8 + 0x7c),local_28);
+      uVar10 = _Collection_IndexOf(*(undefined4 *)(local_8 + 0x7c),local_28);
       FUN_0089e128(*(undefined4 *)(local_8 + 0x7c),uVar10);
     }
     _TObject_Free(local_18);
@@ -6472,7 +6473,7 @@ void FUN_00747a50(int param_1,char *param_2)
 
 
 // --- FUN_007481e0  @007481e0  body=114  c=5/2 ---
-//   callees: FUN_00748254, FUN_0089df30
+//   callees: FUN_00748254, _Collection_GetItem
 //   callers: FUN_00734bfc, FUN_00747a50, GetGameObjectWallHandleByHandle, GetWallCollidedCount, GetWallMaxCollidedCount
 
 
@@ -6500,7 +6501,7 @@ int FUN_007481e0(int param_1,int param_2)
     iVar4 = *(int *)(*(int *)(param_1 + 0x7c) + 0xc) + -1;
     if (-1 < iVar4) {
       do {
-        iVar2 = FUN_0089df30(*(undefined4 *)(param_1 + 0x7c),iVar4);
+        iVar2 = _Collection_GetItem(*(undefined4 *)(param_1 + 0x7c),iVar4);
         if (iVar1 == *(int *)(iVar2 + 0x10)) {
           return iVar2;
         }
@@ -6517,7 +6518,7 @@ int FUN_007481e0(int param_1,int param_2)
 
 
 // --- FUN_00748254  @00748254  body=713  c=3/13 ---
-//   callees: FUN_004a2338, FUN_004a27a4, FUN_004a29d0, FUN_004a3564, FUN_004a368c, FUN_004a3b9c, FUN_00510528, FUN_00745584, ... +5 more
+//   callees: FUN_004a27a4, FUN_004a29d0, FUN_004a3564, FUN_004a3b9c, FUN_00510528, FUN_00745584, FUN_0074b02c, FUN_0074b1a8, ... +5 more
 //   callers: FUN_00745b10, FUN_007464e0, FUN_007481e0
 
 
@@ -6546,12 +6547,12 @@ int FUN_00748254(int param_1,undefined4 param_2,undefined4 param_3)
   (**(code **)(*piVar2 + 0x58))(piVar2,local_4c);
   iVar3 = FUN_00745584(param_1,param_2);
   iVar4 = FUN_00745584(param_1,param_3);
-  FUN_00890d28(piVar2[0x13],auStack_64);
+  _TTransform_CopyPositionTo(piVar2[0x13],auStack_64);
   FUN_004a3b9c(auStack_64);
   FUN_004a3564(auStack_64,auStack_58);
-  FUN_00890d28(*(undefined4 *)(iVar4 + 0x44),auStack_28);
+  _TTransform_CopyPositionTo(*(undefined4 *)(iVar4 + 0x44),auStack_28);
   puVar5 = auStack_28;
-  FUN_00890d28(*(undefined4 *)(iVar3 + 0x44),auStack_1c);
+  _TTransform_CopyPositionTo(*(undefined4 *)(iVar3 + 0x44),auStack_1c);
   FUN_00510528(auStack_1c,puVar5,&uStack_34);
   puVar6 = &uStack_34;
   FUN_007cc45c(iVar3,auStack_28);
@@ -6559,24 +6560,24 @@ int FUN_00748254(int param_1,undefined4 param_2,undefined4 param_3)
   if ((float10)0.0 <= in_ST0) {
     *(undefined4 *)(iVar1 + 0x10) = param_3;
     uVar7 = 0x40500000;
-    FUN_00890d28(*(undefined4 *)(iVar4 + 0x44),auStack_28);
+    _TTransform_CopyPositionTo(*(undefined4 *)(iVar4 + 0x44),auStack_28);
     FUN_004a27a4(auStack_28,PTR_DAT_008fc6bc,&uStack_34,uVar7);
     *(undefined4 *)(iVar1 + 0x14) = uStack_34;
     *(undefined4 *)(iVar1 + 0x18) = uStack_30;
     *(undefined4 *)(iVar1 + 0x1c) = uStack_2c;
-    FUN_004a368c(auStack_58,auStack_28);
-    FUN_004a2338(iVar1 + 0x14,auStack_28,&uStack_34);
+    _Vector_Scale3(auStack_58,auStack_28);
+    _Vector_Add3(iVar1 + 0x14,auStack_28,&uStack_34);
     *(undefined4 *)(iVar1 + 0x14) = uStack_34;
     *(undefined4 *)(iVar1 + 0x18) = uStack_30;
     *(undefined4 *)(iVar1 + 0x1c) = uStack_2c;
     uVar7 = 0x40500000;
-    FUN_00890d28(*(undefined4 *)(iVar3 + 0x44),auStack_28);
+    _TTransform_CopyPositionTo(*(undefined4 *)(iVar3 + 0x44),auStack_28);
     FUN_004a27a4(auStack_28,PTR_DAT_008fc6bc,&uStack_34,uVar7);
     *(undefined4 *)(iVar1 + 0x20) = uStack_34;
     *(undefined4 *)(iVar1 + 0x24) = uStack_30;
     *(undefined4 *)(iVar1 + 0x28) = uStack_2c;
-    FUN_004a368c(auStack_64,auStack_28);
-    FUN_004a2338(iVar1 + 0x20,auStack_28,&uStack_34);
+    _Vector_Scale3(auStack_64,auStack_28);
+    _Vector_Add3(iVar1 + 0x20,auStack_28,&uStack_34);
     *(undefined4 *)(iVar1 + 0x20) = uStack_34;
     *(undefined4 *)(iVar1 + 0x24) = uStack_30;
     *(undefined4 *)(iVar1 + 0x28) = uStack_2c;
@@ -6584,24 +6585,24 @@ int FUN_00748254(int param_1,undefined4 param_2,undefined4 param_3)
   else {
     *(undefined4 *)(iVar1 + 0x10) = param_2;
     uVar7 = 0x40500000;
-    FUN_00890d28(*(undefined4 *)(iVar3 + 0x44),auStack_28);
+    _TTransform_CopyPositionTo(*(undefined4 *)(iVar3 + 0x44),auStack_28);
     FUN_004a27a4(auStack_28,PTR_DAT_008fc6bc,&uStack_34,uVar7);
     *(undefined4 *)(iVar1 + 0x14) = uStack_34;
     *(undefined4 *)(iVar1 + 0x18) = uStack_30;
     *(undefined4 *)(iVar1 + 0x1c) = uStack_2c;
-    FUN_004a368c(auStack_64,auStack_28);
-    FUN_004a2338(iVar1 + 0x14,auStack_28,&uStack_34);
+    _Vector_Scale3(auStack_64,auStack_28);
+    _Vector_Add3(iVar1 + 0x14,auStack_28,&uStack_34);
     *(undefined4 *)(iVar1 + 0x14) = uStack_34;
     *(undefined4 *)(iVar1 + 0x18) = uStack_30;
     *(undefined4 *)(iVar1 + 0x1c) = uStack_2c;
     uVar7 = 0x40500000;
-    FUN_00890d28(*(undefined4 *)(iVar4 + 0x44),auStack_28);
+    _TTransform_CopyPositionTo(*(undefined4 *)(iVar4 + 0x44),auStack_28);
     FUN_004a27a4(auStack_28,PTR_DAT_008fc6bc,&uStack_34,uVar7);
     *(undefined4 *)(iVar1 + 0x20) = uStack_34;
     *(undefined4 *)(iVar1 + 0x24) = uStack_30;
     *(undefined4 *)(iVar1 + 0x28) = uStack_2c;
-    FUN_004a368c(auStack_58,auStack_28);
-    FUN_004a2338(iVar1 + 0x20,auStack_28,&uStack_34);
+    _Vector_Scale3(auStack_58,auStack_28);
+    _Vector_Add3(iVar1 + 0x20,auStack_28,&uStack_34);
     *(undefined4 *)(iVar1 + 0x20) = uStack_34;
     *(undefined4 *)(iVar1 + 0x24) = uStack_30;
     *(undefined4 *)(iVar1 + 0x28) = uStack_2c;
@@ -6654,7 +6655,7 @@ void FUN_00749118(undefined4 param_1)
 
 
 // --- FUN_00749260  @00749260  body=59  c=1/3 ---
-//   callees: FUN_004048ec, FUN_00425bd4, _System_FinalizeRecord
+//   callees: FUN_00425bd4, _System_FinalizeRecord, _TObject_AfterConstructionFrame
 //   callers: FUN_0074ac4c
 
 
@@ -6668,7 +6669,7 @@ undefined * FUN_00749260(undefined *param_1,char param_2)
   
   cVar1 = '\0';
   if (param_2 != '\0') {
-    param_1 = (undefined *)FUN_004048ec();
+    param_1 = (undefined *)_TObject_AfterConstructionFrame();
     cVar1 = extraout_DL;
   }
   FUN_00425bd4(param_1,0,&PTR_FUN_007485f0);
@@ -6681,7 +6682,7 @@ undefined * FUN_00749260(undefined *param_1,char param_2)
 
 
 // --- FUN_007492c4  @007492c4  body=38  c=5/2 ---
-//   callees: FUN_00425ddc, FUN_00425de4
+//   callees: FUN_00425de4, _Collection_Count
 //   callers: FUN_007456e4, FUN_00745a98, FUN_00746c24, FUN_007492ec, FUN_0074ac4c
 
 
@@ -6692,7 +6693,7 @@ undefined4 FUN_007492c4(undefined4 param_1,int param_2)
   undefined4 uVar2;
   
   if (-1 < param_2) {
-    iVar1 = FUN_00425ddc(param_1);
+    iVar1 = _Collection_Count(param_1);
     if (param_2 < iVar1) {
       uVar2 = FUN_00425de4(param_1,param_2);
       return uVar2;
@@ -6703,7 +6704,7 @@ undefined4 FUN_007492c4(undefined4 param_1,int param_2)
 
 
 // --- FUN_007492ec  @007492ec  body=118  c=3/5 ---
-//   callees: FUN_0040580c, FUN_00425ddc, FUN_007492c4, _System_LStrAddRef, _System_LStrClr
+//   callees: FUN_0040580c, FUN_007492c4, _Collection_Count, _System_LStrAddRef, _System_LStrClr
 //   callers: FUN_0072adc4, FUN_00746c24, FUN_0074702c
 
 
@@ -6727,7 +6728,7 @@ void FUN_007492ec(undefined4 param_1,char *param_2)
   uStack_24 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_24;
   puStack_1c = &stack0xfffffffc;
-  iVar1 = FUN_00425ddc(param_1);
+  iVar1 = _Collection_Count(param_1);
   if (-1 < iVar1 + -1) {
     iVar3 = 0;
     uVar4 = true;
@@ -6751,7 +6752,7 @@ void FUN_007492ec(undefined4 param_1,char *param_2)
 
 
 // --- FUN_00749374  @00749374  body=99  c=0/5 ---
-//   callees: FUN_004048ec, FUN_004259f0, FUN_0074961c, _System_FinalizeRecord, _System_LStrClr
+//   callees: FUN_004259f0, FUN_0074961c, _System_FinalizeRecord, _System_LStrClr, _TObject_AfterConstructionFrame
 
 
 undefined * FUN_00749374(undefined *param_1,char param_2)
@@ -6765,7 +6766,7 @@ undefined * FUN_00749374(undefined *param_1,char param_2)
   
   cVar2 = '\0';
   if (param_2 != '\0') {
-    param_1 = (undefined *)FUN_004048ec();
+    param_1 = (undefined *)_TObject_AfterConstructionFrame();
     cVar2 = extraout_DL;
   }
   FUN_004259f0(param_1,0);
@@ -6805,7 +6806,7 @@ void FUN_007493d8(void)
 
 
 // --- FUN_00749408  @00749408  body=41  c=1/2 ---
-//   callees: FUN_00425ddc, FUN_00425de4
+//   callees: FUN_00425de4, _Collection_Count
 //   callers: FUN_00749a58
 
 
@@ -6816,7 +6817,7 @@ undefined4 FUN_00749408(int param_1,int param_2)
   undefined4 uVar2;
   
   if (-1 < param_2) {
-    iVar1 = FUN_00425ddc(*(undefined4 *)(param_1 + 0x14));
+    iVar1 = _Collection_Count(*(undefined4 *)(param_1 + 0x14));
     if (param_2 < iVar1) {
       uVar2 = FUN_00425de4(*(undefined4 *)(param_1 + 0x14),param_2);
       return uVar2;
@@ -6857,7 +6858,7 @@ void FUN_00749434(int param_1,char *param_2)
 
 
 // --- FUN_007494c4  @007494c4  body=105  c=3/4 ---
-//   callees: FUN_00425ddc, FUN_007494c4, FUN_007496a4, FUN_00846a88
+//   callees: FUN_007494c4, FUN_007496a4, FUN_00846a88, _Collection_Count
 //   callers: FUN_007494c4, FUN_00749858, FUN_00749a88
 
 
@@ -6871,9 +6872,9 @@ void FUN_007494c4(int param_1,int *param_2,int param_3)
   local_10 = param_3;
   FUN_00846a88(param_2,*(undefined4 *)(param_1 + 0xc));
   FUN_00846a88(param_2,*(undefined4 *)(param_1 + 0x10));
-  local_10 = FUN_00425ddc(*(undefined4 *)(param_1 + 0x14));
+  local_10 = _Collection_Count(*(undefined4 *)(param_1 + 0x14));
   (**(code **)(*param_2 + 0x10))(param_2,&local_10,4);
-  iVar1 = FUN_00425ddc(*(undefined4 *)(param_1 + 0x14));
+  iVar1 = _Collection_Count(*(undefined4 *)(param_1 + 0x14));
   if (-1 < iVar1 + -1) {
     local_10 = 0;
     do {
@@ -6939,7 +6940,7 @@ void FUN_00749530(int param_1,int *param_2)
 
 
 // --- FUN_007495e4  @007495e4  body=53  c=2/3 ---
-//   callees: FUN_004048ec, FUN_00425bd4, _System_FinalizeRecord
+//   callees: FUN_00425bd4, _System_FinalizeRecord, _TObject_AfterConstructionFrame
 //   callers: FUN_0074961c, FUN_00749c2c
 
 
@@ -6953,7 +6954,7 @@ undefined * FUN_007495e4(undefined *param_1,char param_2)
   
   cVar1 = '\0';
   if (param_2 != '\0') {
-    param_1 = (undefined *)FUN_004048ec();
+    param_1 = (undefined *)_TObject_AfterConstructionFrame();
     cVar1 = extraout_DL;
   }
   FUN_00425bd4(param_1,0);
@@ -6966,7 +6967,7 @@ undefined * FUN_007495e4(undefined *param_1,char param_2)
 
 
 // --- FUN_0074961c  @0074961c  body=59  c=1/3 ---
-//   callees: FUN_004048ec, FUN_007495e4, _System_FinalizeRecord
+//   callees: FUN_007495e4, _System_FinalizeRecord, _TObject_AfterConstructionFrame
 //   callers: FUN_00749374
 
 
@@ -6980,7 +6981,7 @@ undefined * FUN_0074961c(undefined *param_1,char param_2)
   
   cVar1 = '\0';
   if (param_2 != '\0') {
-    param_1 = (undefined *)FUN_004048ec();
+    param_1 = (undefined *)_TObject_AfterConstructionFrame();
     cVar1 = extraout_DL;
   }
   FUN_007495e4(param_1,0,&PTR_FUN_007487d8);
@@ -6993,7 +6994,7 @@ undefined * FUN_0074961c(undefined *param_1,char param_2)
 
 
 // --- FUN_00749658  @00749658  body=76  c=0/5 ---
-//   callees: FUN_0040493c, FUN_00425c20, FUN_00425ddc, FUN_00425de4, _TObject_AfterConstruction
+//   callees: FUN_0040493c, FUN_00425c20, FUN_00425de4, _Collection_Count, _TObject_AfterConstruction
 
 
 void FUN_00749658(void)
@@ -7005,7 +7006,7 @@ void FUN_00749658(void)
   uint extraout_EDX;
   
   uVar1 = _TObject_AfterConstruction();
-  iVar2 = FUN_00425ddc(uVar1);
+  iVar2 = _Collection_Count(uVar1);
   iVar2 = iVar2 + -1;
   if (-1 < iVar2) {
     do {
@@ -7023,7 +7024,7 @@ void FUN_00749658(void)
 
 
 // --- FUN_007496a4  @007496a4  body=42  c=8/2 ---
-//   callees: FUN_00425ddc, FUN_00425de4
+//   callees: FUN_00425de4, _Collection_Count
 //   callers: FUN_007494c4, FUN_00749530, FUN_007496d0, FUN_00749758, FUN_007497b8, FUN_00749858, FUN_007498ac, FUN_0074a658
 
 
@@ -7035,7 +7036,7 @@ undefined4 FUN_007496a4(undefined4 param_1,int param_2)
   
   uVar2 = 0;
   if (-1 < param_2) {
-    iVar1 = FUN_00425ddc(param_1);
+    iVar1 = _Collection_Count(param_1);
     if (param_2 < iVar1) {
       uVar2 = FUN_00425de4(param_1,param_2);
     }
@@ -7045,7 +7046,7 @@ undefined4 FUN_007496a4(undefined4 param_1,int param_2)
 
 
 // --- FUN_007496d0  @007496d0  body=118  c=2/5 ---
-//   callees: FUN_0040580c, FUN_00425ddc, FUN_007496a4, _System_LStrAddRef, _System_LStrClr
+//   callees: FUN_0040580c, FUN_007496a4, _Collection_Count, _System_LStrAddRef, _System_LStrClr
 //   callers: FUN_00749434, FUN_007497b8
 
 
@@ -7069,7 +7070,7 @@ void FUN_007496d0(undefined4 param_1,char *param_2)
   uStack_24 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_24;
   puStack_1c = &stack0xfffffffc;
-  iVar1 = FUN_00425ddc(param_1);
+  iVar1 = _Collection_Count(param_1);
   if (-1 < iVar1 + -1) {
     iVar3 = 0;
     uVar4 = true;
@@ -7093,7 +7094,7 @@ void FUN_007496d0(undefined4 param_1,char *param_2)
 
 
 // --- FUN_00749758  @00749758  body=94  c=0/5 ---
-//   callees: FUN_00425ddc, FUN_00425de4, FUN_007496a4, FUN_00749850, _System_IsClass
+//   callees: FUN_00425de4, FUN_007496a4, FUN_00749850, _Collection_Count, _System_IsClass
 
 
 void FUN_00749758(undefined4 param_1,undefined *param_2)
@@ -7108,11 +7109,11 @@ void FUN_00749758(undefined4 param_1,undefined *param_2)
   
   bVar1 = _System_IsClass(param_2,(undefined *)&PTR_FUN_00748970);
   if (bVar1) {
-    iVar2 = FUN_00425ddc(param_2);
+    iVar2 = _Collection_Count(param_2);
     if (-1 < iVar2 + -1) {
       iVar6 = 0;
       do {
-        iVar3 = FUN_00425ddc(param_1);
+        iVar3 = _Collection_Count(param_1);
         if (iVar6 == iVar3) {
           FUN_00749850(param_1);
         }
@@ -7129,7 +7130,7 @@ void FUN_00749758(undefined4 param_1,undefined *param_2)
 
 
 // --- FUN_007497b8  @007497b8  body=133  c=2/6 ---
-//   callees: FUN_00425ddc, FUN_007496a4, FUN_007496d0, FUN_007497b8, _System_LStrAddRef, _System_LStrClr
+//   callees: FUN_007496a4, FUN_007496d0, FUN_007497b8, _Collection_Count, _System_LStrAddRef, _System_LStrClr
 //   callers: FUN_007497b8, FUN_0074ac4c
 
 
@@ -7154,7 +7155,7 @@ void FUN_007497b8(undefined4 param_1,char *param_2)
   puStack_1c = &stack0xfffffffc;
   iVar1 = FUN_007496d0(param_1,local_8);
   if (iVar1 == 0) {
-    iVar1 = FUN_00425ddc(param_1);
+    iVar1 = _Collection_Count(param_1);
     if (-1 < iVar1 + -1) {
       local_c = 0;
       iVar2 = 0;
@@ -7191,7 +7192,7 @@ void FUN_00749850(void)
 
 
 // --- FUN_00749858  @00749858  body=82  c=1/3 ---
-//   callees: FUN_00425ddc, FUN_007494c4, FUN_007496a4
+//   callees: FUN_007494c4, FUN_007496a4, _Collection_Count
 //   callers: FUN_00749a88
 
 
@@ -7203,9 +7204,9 @@ void FUN_00749858(undefined4 param_1,int *param_2,int param_3)
   int local_10;
   
   local_10 = param_3;
-  local_10 = FUN_00425ddc(param_1);
+  local_10 = _Collection_Count(param_1);
   (**(code **)(*param_2 + 0x10))(param_2,&local_10,4);
-  iVar1 = FUN_00425ddc(param_1);
+  iVar1 = _Collection_Count(param_1);
   if (-1 < iVar1 + -1) {
     local_10 = 0;
     do {
@@ -7220,7 +7221,7 @@ void FUN_00749858(undefined4 param_1,int *param_2,int param_3)
 
 
 // --- FUN_007498ac  @007498ac  body=77  c=1/5 ---
-//   callees: FUN_00425d38, FUN_00425ddc, FUN_00749530, FUN_007496a4, FUN_00749850
+//   callees: FUN_00425d38, FUN_00749530, FUN_007496a4, FUN_00749850, _Collection_Count
 //   callers: FUN_00749b60
 
 
@@ -7239,7 +7240,7 @@ void FUN_007498ac(undefined4 param_1,int *param_2,int param_3)
   if (-1 < iStack_10 + -1) {
     do {
       FUN_00749850(param_1);
-      iVar1 = FUN_00425ddc(param_1);
+      iVar1 = _Collection_Count(param_1);
       uVar2 = FUN_007496a4(param_1,iVar1 + -1);
       FUN_00749530(uVar2,param_2);
       iVar3 = iVar3 + -1;
@@ -7250,7 +7251,7 @@ void FUN_007498ac(undefined4 param_1,int *param_2,int param_3)
 
 
 // --- FUN_00749a58  @00749a58  body=45  c=1/2 ---
-//   callees: FUN_00425ddc, FUN_00749408
+//   callees: FUN_00749408, _Collection_Count
 //   callers: FUN_007456e4
 
 
@@ -7260,7 +7261,7 @@ void FUN_00749a58(int param_1)
   int iVar1;
   int *piVar2;
   
-  iVar1 = FUN_00425ddc(*(undefined4 *)(param_1 + 0x14));
+  iVar1 = _Collection_Count(*(undefined4 *)(param_1 + 0x14));
   iVar1 = iVar1 + -1;
   if (-1 < iVar1) {
     do {
@@ -7274,7 +7275,7 @@ void FUN_00749a58(int param_1)
 
 
 // --- FUN_00749a88  @00749a88  body=200  c=1/6 ---
-//   callees: FUN_00405498, FUN_007494c4, FUN_00749858, FUN_00846a88, _System_LStrArrayClr, _System_LStrClr
+//   callees: FUN_007494c4, FUN_00749858, FUN_00846a88, _System_IntfCopy, _System_LStrArrayClr, _System_LStrClr
 //   callers: FUN_00749ef4
 
 
@@ -7299,13 +7300,13 @@ void FUN_00749a88(int param_1,int *param_2)
   }
   else {
     puStack_1c = &stack0xfffffffc;
-    FUN_00405498(&local_8,*(undefined4 *)(*(int *)(param_1 + 0x40) + 0x2c));
+    _System_IntfCopy(&local_8,*(undefined4 *)(*(int *)(param_1 + 0x40) + 0x2c));
   }
   if (*(int *)(param_1 + 0x44) == 0) {
     _System_LStrClr(&local_c);
   }
   else {
-    FUN_00405498(&local_c,*(undefined4 *)(*(int *)(param_1 + 0x44) + 0x2c));
+    _System_IntfCopy(&local_c,*(undefined4 *)(*(int *)(param_1 + 0x44) + 0x2c));
   }
   (**(code **)(*param_2 + 0x10))(param_2,param_1 + 0x30,1);
   (**(code **)(*param_2 + 0x10))(param_2,param_1 + 0x34,4);
@@ -7369,7 +7370,7 @@ void FUN_00749b60(int param_1,int *param_2)
 
 
 // --- FUN_00749c2c  @00749c2c  body=59  c=0/3 ---
-//   callees: FUN_004048ec, FUN_007495e4, _System_FinalizeRecord
+//   callees: FUN_007495e4, _System_FinalizeRecord, _TObject_AfterConstructionFrame
 
 
 undefined * FUN_00749c2c(undefined *param_1,char param_2)
@@ -7382,7 +7383,7 @@ undefined * FUN_00749c2c(undefined *param_1,char param_2)
   
   cVar1 = '\0';
   if (param_2 != '\0') {
-    param_1 = (undefined *)FUN_004048ec();
+    param_1 = (undefined *)_TObject_AfterConstructionFrame();
     cVar1 = extraout_DL;
   }
   FUN_007495e4(param_1,0,&PTR_FUN_00748a38);
@@ -7395,7 +7396,7 @@ undefined * FUN_00749c2c(undefined *param_1,char param_2)
 
 
 // --- FUN_00749cec  @00749cec  body=38  c=20/2 ---
-//   callees: FUN_00425ddc, FUN_00425de4
+//   callees: FUN_00425de4, _Collection_Count
 //   callers: FUN_00745b10, FUN_007464e0, FUN_00746b04, FUN_00746c24, FUN_0074702c, FUN_00747558, FUN_00749d14, FUN_00749da0, ... +12 more
 
 
@@ -7406,7 +7407,7 @@ undefined4 FUN_00749cec(undefined4 param_1,int param_2)
   undefined4 uVar2;
   
   if (-1 < param_2) {
-    iVar1 = FUN_00425ddc(param_1);
+    iVar1 = _Collection_Count(param_1);
     if (param_2 < iVar1) {
       uVar2 = FUN_00425de4(param_1,param_2);
       return uVar2;
@@ -7417,7 +7418,7 @@ undefined4 FUN_00749cec(undefined4 param_1,int param_2)
 
 
 // --- FUN_00749d14  @00749d14  body=120  c=4/5 ---
-//   callees: FUN_0040580c, FUN_00425ddc, FUN_00749cec, _System_LStrAddRef, _System_LStrClr
+//   callees: FUN_0040580c, FUN_00749cec, _Collection_Count, _System_LStrAddRef, _System_LStrClr
 //   callers: FUN_0072adc4, FUN_00745298, FUN_00745a98, FUN_0074a030
 
 
@@ -7441,7 +7442,7 @@ void FUN_00749d14(undefined4 param_1,char *param_2)
   uStack_24 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_24;
   puStack_1c = &stack0xfffffffc;
-  iVar1 = FUN_00425ddc(param_1);
+  iVar1 = _Collection_Count(param_1);
   if (-1 < iVar1 + -1) {
     iVar3 = 0;
     uVar4 = true;
@@ -7466,7 +7467,7 @@ void FUN_00749d14(undefined4 param_1,char *param_2)
 
 
 // --- FUN_00749da0  @00749da0  body=120  c=1/5 ---
-//   callees: FUN_0040580c, FUN_00425ddc, FUN_00749cec, _System_LStrAddRef, _System_LStrClr
+//   callees: FUN_0040580c, FUN_00749cec, _Collection_Count, _System_LStrAddRef, _System_LStrClr
 //   callers: FUN_007456e4
 
 
@@ -7490,7 +7491,7 @@ void FUN_00749da0(undefined4 param_1,char *param_2)
   uStack_24 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_24;
   puStack_1c = &stack0xfffffffc;
-  iVar1 = FUN_00425ddc(param_1);
+  iVar1 = _Collection_Count(param_1);
   if (-1 < iVar1 + -1) {
     iVar3 = 0;
     uVar4 = true;
@@ -7515,7 +7516,7 @@ void FUN_00749da0(undefined4 param_1,char *param_2)
 
 
 // --- FUN_00749e2c  @00749e2c  body=120  c=1/5 ---
-//   callees: FUN_0040580c, FUN_00425ddc, FUN_00749cec, _System_LStrAddRef, _System_LStrClr
+//   callees: FUN_0040580c, FUN_00749cec, _Collection_Count, _System_LStrAddRef, _System_LStrClr
 //   callers: FUN_0074702c
 
 
@@ -7539,7 +7540,7 @@ void FUN_00749e2c(undefined4 param_1,char *param_2)
   uStack_24 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_24;
   puStack_1c = &stack0xfffffffc;
-  iVar1 = FUN_00425ddc(param_1);
+  iVar1 = _Collection_Count(param_1);
   if (-1 < iVar1 + -1) {
     iVar3 = 0;
     uVar4 = true;
@@ -7577,7 +7578,7 @@ void FUN_00749eb8(undefined4 param_1)
 
 
 // --- FUN_00749ec4  @00749ec4  body=46  c=2/3 ---
-//   callees: FUN_00425ddc, FUN_00749cec, FUN_00749eb8
+//   callees: FUN_00749cec, FUN_00749eb8, _Collection_Count
 //   callers: FUN_00745b10, FUN_007464e0
 
 
@@ -7589,7 +7590,7 @@ undefined4 FUN_00749ec4(undefined4 param_1,undefined4 param_2)
   int *piVar3;
   
   uVar1 = FUN_00749eb8(param_1);
-  iVar2 = FUN_00425ddc(param_1);
+  iVar2 = _Collection_Count(param_1);
   piVar3 = (int *)FUN_00749cec(param_1,iVar2 + -1);
   (**(code **)(*piVar3 + 8))(piVar3,param_2);
   return uVar1;
@@ -7597,7 +7598,7 @@ undefined4 FUN_00749ec4(undefined4 param_1,undefined4 param_2)
 
 
 // --- FUN_00749ef4  @00749ef4  body=83  c=1/3 ---
-//   callees: FUN_00425ddc, FUN_00749a88, FUN_00749cec
+//   callees: FUN_00749a88, FUN_00749cec, _Collection_Count
 //   callers: FUN_0074a10c
 
 
@@ -7609,9 +7610,9 @@ void FUN_00749ef4(undefined4 param_1,int *param_2)
   int iVar3;
   undefined4 local_10;
   
-  local_10 = FUN_00425ddc(param_1);
+  local_10 = _Collection_Count(param_1);
   (**(code **)(*param_2 + 0x10))(param_2,&local_10,4);
-  iVar1 = FUN_00425ddc(param_1);
+  iVar1 = _Collection_Count(param_1);
   if (-1 < iVar1 + -1) {
     iVar3 = 0;
     do {
@@ -7655,7 +7656,7 @@ void FUN_00749f48(undefined4 param_1,int *param_2)
 
 
 // --- FUN_0074a008  @0074a008  body=40  c=11/2 ---
-//   callees: FUN_00425ddc, FUN_00749cec
+//   callees: FUN_00749cec, _Collection_Count
 //   callers: FUN_00725a68, FUN_00725f28, FUN_00726108, FUN_007261b0, FUN_00726218, FUN_00726310, FUN_00726488, FUN_00727504, ... +3 more
 
 
@@ -7666,7 +7667,7 @@ undefined4 FUN_0074a008(int param_1,int param_2)
   undefined4 uVar2;
   
   if (-1 < param_2) {
-    iVar1 = FUN_00425ddc(*(undefined4 *)(param_1 + 0x1c));
+    iVar1 = _Collection_Count(*(undefined4 *)(param_1 + 0x1c));
     if (param_2 < iVar1) {
       uVar2 = FUN_00749cec(*(undefined4 *)(param_1 + 0x1c),param_2);
       return uVar2;
@@ -7744,7 +7745,7 @@ void FUN_0074a10c(int param_1,int *param_2)
 
 
 // --- FUN_0074a150  @0074a150  body=180  c=1/6 ---
-//   callees: FUN_00425ddc, FUN_00749cec, FUN_00749f48, FUN_00846a44, _System_LStrArrayClr, _System_LStrAsg
+//   callees: FUN_00749cec, FUN_00749f48, FUN_00846a44, _Collection_Count, _System_LStrArrayClr, _System_LStrAsg
 //   callers: FUN_0074afe0
 
 
@@ -7777,7 +7778,7 @@ void FUN_0074a150(int param_1,int *param_2)
   _System_LStrAsg((char **)(param_1 + 0x14),local_10);
   (**(code **)(*param_2 + 0xc))(param_2,param_1 + 0x18,4);
   FUN_00749f48(*(undefined4 *)(param_1 + 0x1c),param_2);
-  iVar1 = FUN_00425ddc(*(undefined4 *)(param_1 + 0x1c));
+  iVar1 = _Collection_Count(*(undefined4 *)(param_1 + 0x1c));
   if (-1 < iVar1 + -1) {
     iVar3 = 0;
     do {
@@ -7796,7 +7797,7 @@ void FUN_0074a150(int param_1,int *param_2)
 
 
 // --- FUN_0074a214  @0074a214  body=27  c=1/2 ---
-//   callees: FUN_00425ddc, FUN_00749cec
+//   callees: FUN_00749cec, _Collection_Count
 //   callers: FUN_00726488
 
 
@@ -7807,14 +7808,14 @@ void FUN_0074a214(int param_1)
   int iVar2;
   
   uVar1 = *(undefined4 *)(param_1 + 0x1c);
-  iVar2 = FUN_00425ddc(uVar1);
+  iVar2 = _Collection_Count(uVar1);
   FUN_00749cec(uVar1,iVar2 + -1);
   return;
 }
 
 
 // --- FUN_0074a230  @0074a230  body=59  c=2/3 ---
-//   callees: FUN_004048ec, FUN_00425bd4, _System_FinalizeRecord
+//   callees: FUN_00425bd4, _System_FinalizeRecord, _TObject_AfterConstructionFrame
 //   callers: FUN_0074516c, FUN_00747194
 
 
@@ -7828,7 +7829,7 @@ undefined * FUN_0074a230(undefined *param_1,char param_2)
   
   cVar1 = '\0';
   if (param_2 != '\0') {
-    param_1 = (undefined *)FUN_004048ec();
+    param_1 = (undefined *)_TObject_AfterConstructionFrame();
     cVar1 = extraout_DL;
   }
   FUN_00425bd4(param_1,0,&PTR_FUN_00748dc4);
@@ -7841,7 +7842,7 @@ undefined * FUN_0074a230(undefined *param_1,char param_2)
 
 
 // --- FUN_0074a26c  @0074a26c  body=76  c=0/5 ---
-//   callees: FUN_0040493c, FUN_00425c20, FUN_00425ddc, FUN_00425de4, _TObject_AfterConstruction
+//   callees: FUN_0040493c, FUN_00425c20, FUN_00425de4, _Collection_Count, _TObject_AfterConstruction
 
 
 void FUN_0074a26c(void)
@@ -7853,7 +7854,7 @@ void FUN_0074a26c(void)
   uint extraout_EDX;
   
   uVar1 = _TObject_AfterConstruction();
-  iVar2 = FUN_00425ddc(uVar1);
+  iVar2 = _Collection_Count(uVar1);
   iVar2 = iVar2 + -1;
   if (-1 < iVar2) {
     do {
@@ -7871,7 +7872,7 @@ void FUN_0074a26c(void)
 
 
 // --- FUN_0074a2b8  @0074a2b8  body=42  c=14/2 ---
-//   callees: FUN_00425ddc, FUN_00425de4
+//   callees: FUN_00425de4, _Collection_Count
 //   callers: FUN_00745528, FUN_00746b04, FUN_00746c24, FUN_00746d94, FUN_0074702c, FUN_00747558, FUN_0074a2e4, FUN_0074a444, ... +6 more
 
 
@@ -7883,7 +7884,7 @@ undefined4 FUN_0074a2b8(undefined4 param_1,int param_2)
   
   uVar2 = 0;
   if (-1 < param_2) {
-    iVar1 = FUN_00425ddc(param_1);
+    iVar1 = _Collection_Count(param_1);
     if (param_2 < iVar1) {
       uVar2 = FUN_00425de4(param_1,param_2);
     }
@@ -7893,7 +7894,7 @@ undefined4 FUN_0074a2b8(undefined4 param_1,int param_2)
 
 
 // --- FUN_0074a2e4  @0074a2e4  body=114  c=6/5 ---
-//   callees: FUN_0040580c, FUN_00425ddc, FUN_0074a2b8, _System_LStrAddRef, _System_LStrClr
+//   callees: FUN_0040580c, FUN_0074a2b8, _Collection_Count, _System_LStrAddRef, _System_LStrClr
 //   callers: FUN_0072adc4, FUN_007452d0, FUN_00745560, FUN_007455b0, FUN_00747194, FUN_0074ac4c
 
 
@@ -7917,7 +7918,7 @@ void FUN_0074a2e4(undefined4 param_1,char *param_2)
   uStack_20 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_20;
   puStack_18 = &stack0xfffffffc;
-  iVar1 = FUN_00425ddc(param_1);
+  iVar1 = _Collection_Count(param_1);
   if (-1 < iVar1 + -1) {
     iVar3 = 0;
     uVar4 = true;
@@ -7942,7 +7943,7 @@ void FUN_0074a2e4(undefined4 param_1,char *param_2)
 
 
 // --- FUN_0074a3d0  @0074a3d0  body=86  c=2/5 ---
-//   callees: FUN_0040570c, FUN_0040c758, FUN_00425c6c, FUN_00425ddc, _System_LStrClr
+//   callees: FUN_0040c758, FUN_00425c6c, _Collection_Count, _System_LStrClr, _System_LStrConcat
 //   callers: FUN_0074a658, FUN_0074afe0
 
 
@@ -7963,9 +7964,9 @@ void FUN_0074a3d0(undefined4 param_1)
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;
   iVar1 = FUN_00425c6c(param_1);
-  iVar2 = FUN_00425ddc(param_1);
+  iVar2 = _Collection_Count(param_1);
   FUN_0040c758(iVar2 + -1,&local_8);
-  FUN_0040570c(iVar1 + 0xc,"Castle",local_8);
+  _System_LStrConcat(iVar1 + 0xc,"Castle",local_8);
   *in_FS_OFFSET = uStack_1c;
   puStack_14 = &LAB_0074a42d;
   puStack_18 = (undefined1 *)0x74a425;
@@ -7975,7 +7976,7 @@ void FUN_0074a3d0(undefined4 param_1)
 
 
 // --- FUN_0074a444  @0074a444  body=179  c=3/6 ---
-//   callees: FUN_0040580c, FUN_00425ddc, FUN_00749cec, FUN_0074a2b8, _System_LStrAddRef, _System_LStrClr
+//   callees: FUN_0040580c, FUN_00749cec, FUN_0074a2b8, _Collection_Count, _System_LStrAddRef, _System_LStrClr
 //   callers: FUN_0072b7d8, FUN_007456e4, FUN_007468c4
 
 
@@ -8003,12 +8004,12 @@ void FUN_0074a444(undefined4 param_1,char *param_2)
   uStack_2c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_2c;
   puStack_24 = &stack0xfffffffc;
-  local_14 = FUN_00425ddc(local_8);
+  local_14 = _Collection_Count(local_8);
   if (-1 < local_14 + -1) {
     iVar4 = 0;
     do {
       iVar1 = FUN_0074a2b8(local_8,iVar4);
-      iVar1 = FUN_00425ddc(*(undefined4 *)(iVar1 + 0x1c));
+      iVar1 = _Collection_Count(*(undefined4 *)(iVar1 + 0x1c));
       if (-1 < iVar1 + -1) {
         iVar3 = 0;
         uVar5 = true;
@@ -8040,7 +8041,7 @@ LAB_0074a4e1:
 
 
 // --- FUN_0074a508  @0074a508  body=167  c=2/6 ---
-//   callees: FUN_0040580c, FUN_00425ddc, FUN_00749cec, FUN_0074a2b8, _System_LStrAddRef, _System_LStrClr
+//   callees: FUN_0040580c, FUN_00749cec, FUN_0074a2b8, _Collection_Count, _System_LStrAddRef, _System_LStrClr
 //   callers: FUN_00745378, FUN_00745b10
 
 
@@ -8069,13 +8070,13 @@ void FUN_0074a508(undefined4 param_1,char *param_2)
   uStack_30 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_30;
   puStack_28 = &stack0xfffffffc;
-  local_18 = FUN_00425ddc(local_8);
+  local_18 = _Collection_Count(local_8);
   if (-1 < local_18 + -1) {
     local_14 = 0;
     do {
       iVar2 = FUN_0074a2b8(local_8,local_14);
       uVar1 = *(undefined4 *)(iVar2 + 0x1c);
-      iVar2 = FUN_00425ddc(uVar1);
+      iVar2 = _Collection_Count(uVar1);
       if (-1 < iVar2 + -1) {
         iVar4 = 0;
         uVar5 = true;
@@ -8156,7 +8157,7 @@ void FUN_0074a5c0(undefined4 param_1,char *param_2)
 
 
 // --- FUN_0074a658  @0074a658  body=1124  c=1/25 ---
-//   callees: FUN_00405920, FUN_00405960, FUN_00405a04, FUN_0040cad0, FUN_00425ddc, FUN_00749118, FUN_00749434, FUN_007496a4, ... +17 more
+//   callees: FUN_00405960, FUN_00405a04, FUN_0040cad0, FUN_00749118, FUN_00749434, FUN_007496a4, FUN_00749850, FUN_00749cec, ... +17 more
 //   callers: FUN_0074a5c0
 
 
@@ -8209,50 +8210,50 @@ void FUN_0074a658(undefined4 param_1,undefined4 param_2)
   local_8 = param_1;
   local_c = (undefined *)FUN_008986c0(&PTR_FUN_00894eb4,1);
   FUN_0089917c(local_c,param_2);
-  local_30 = FUN_0089909c(local_c);
+  local_30 = _CollectionB_Count(local_c);
   if (-1 < local_30 + -1) {
     local_14 = 0;
     do {
       FUN_0074a3d0(local_8);
-      iVar3 = FUN_00425ddc(local_8);
+      iVar3 = _Collection_Count(local_8);
       iVar3 = FUN_0074a2b8(local_8,iVar3 + -1);
-      iVar4 = FUN_00425ddc(local_8);
+      iVar4 = _Collection_Count(local_8);
       *(int *)(iVar3 + 0x18) = iVar4 + -1;
-      local_10 = FUN_008990a4(local_c,local_14);
+      local_10 = _Collection_GetItemBounded(local_c,local_14);
       if (local_10 != 0) {
         cVar1 = FUN_00895f6c(local_10,&local_24,&DAT_0074aad4);
         if (cVar1 != '\0') {
-          iVar3 = FUN_00425ddc(local_8);
+          iVar3 = _Collection_Count(local_8);
           iVar3 = FUN_0074a2b8(local_8,iVar3 + -1);
           _System_LStrAsg((char **)(iVar3 + 0xc),local_24);
         }
         cVar1 = FUN_00895f6c(local_10,&local_24,"RaceName");
         if (cVar1 != '\0') {
-          iVar3 = FUN_00425ddc(local_8);
+          iVar3 = _Collection_Count(local_8);
           iVar3 = FUN_0074a2b8(local_8,iVar3 + -1);
           _System_LStrAsg((char **)(iVar3 + 0x10),local_24);
         }
         cVar1 = FUN_00895f6c(local_10,&local_24,"MainWallBlocks");
         if (cVar1 != '\0') {
           local_10 = FUN_008959f8(local_10,"MainWallBlocks");
-          local_34 = FUN_008959b0(local_10);
+          local_34 = _ParserCollection_Count(local_10);
           if (-1 < local_34 + -1) {
             local_18 = 0;
             do {
-              uVar5 = FUN_00895d5c(local_10,local_18);
+              uVar5 = _ParserCollection_GetItem(local_10,local_18);
               cVar1 = FUN_00895f6c(uVar5,&local_24,&DAT_0074aad4);
               fVar8 = in_ST0;
               if (cVar1 != '\0') {
-                iVar3 = FUN_00425ddc(local_8);
+                iVar3 = _Collection_Count(local_8);
                 iVar3 = FUN_0074a2b8(local_8,iVar3 + -1);
                 FUN_00749eb8(*(undefined4 *)(iVar3 + 0x1c));
-                iVar3 = FUN_00425ddc(local_8);
+                iVar3 = _Collection_Count(local_8);
                 iVar3 = FUN_0074a2b8(local_8,iVar3 + -1);
                 uVar6 = *(undefined4 *)(iVar3 + 0x1c);
-                iVar3 = FUN_00425ddc(uVar6);
+                iVar3 = _Collection_Count(uVar6);
                 local_20 = FUN_00749cec(uVar6,iVar3 + -1);
                 _System_LStrAsg((char **)(local_20 + 0xc),local_24);
-                iVar3 = FUN_00425ddc(local_8);
+                iVar3 = _Collection_Count(local_8);
                 uVar6 = FUN_0074a2b8(local_8,iVar3 + -1);
                 *(undefined4 *)(local_20 + 0x3c) = uVar6;
                 fVar8 = in_ST0;
@@ -8288,14 +8289,14 @@ void FUN_0074a658(undefined4 param_1,undefined4 param_2)
               cVar1 = FUN_00895f6c(uVar5,&local_24,"WallBlocks");
               if (cVar1 != '\0') {
                 uVar5 = FUN_008959f8(uVar5,"WallBlocks");
-                local_38 = FUN_008959b0(uVar5);
+                local_38 = _ParserCollection_Count(uVar5);
                 if (-1 < local_38 + -1) {
                   local_1c = 0;
                   do {
-                    uVar7 = FUN_00895d5c(uVar5,local_1c);
+                    uVar7 = _ParserCollection_GetItem(uVar5,local_1c);
                     FUN_00749850(*(undefined4 *)(local_20 + 0x14));
                     uVar6 = *(undefined4 *)(local_20 + 0x14);
-                    iVar3 = FUN_00425ddc(uVar6);
+                    iVar3 = _Collection_Count(uVar6);
                     iVar4 = FUN_007496a4(uVar6,iVar3 + -1);
                     cVar1 = FUN_00895f6c(uVar7,&local_28,"Parent");
                     iVar3 = local_20;
@@ -8303,7 +8304,7 @@ void FUN_0074a658(undefined4 param_1,undefined4 param_2)
                       while (iVar4 = FUN_00405a04(&DAT_0074ab80,local_28), 0 < iVar4) {
                         ppcVar10 = &local_2c;
                         iVar4 = FUN_00405a04(&DAT_0074ab80,local_28);
-                        FUN_00405920(local_28,1,iVar4 + -1,ppcVar10);
+                        _System_LStrSubStr(local_28,1,iVar4 + -1,ppcVar10);
                         uVar6 = FUN_00405a04(&DAT_0074ab80,local_28);
                         FUN_00405960(&local_28,1,uVar6);
                         iVar3 = FUN_00749434(iVar3,local_2c);
@@ -8313,7 +8314,7 @@ void FUN_0074a658(undefined4 param_1,undefined4 param_2)
                       }
                       FUN_00749850(*(undefined4 *)(iVar3 + 0x14));
                       uVar6 = *(undefined4 *)(iVar3 + 0x14);
-                      iVar3 = FUN_00425ddc(uVar6);
+                      iVar3 = _Collection_Count(uVar6);
                       iVar4 = FUN_007496a4(uVar6,iVar3 + -1);
                     }
                     cVar1 = FUN_00895f6c(uVar7,&local_24,&DAT_0074aad4);
@@ -8442,7 +8443,7 @@ void FUN_0074abb4(undefined4 param_1,char *param_2)
 
 
 // --- FUN_0074ac4c  @0074ac4c  body=726  c=1/21 ---
-//   callees: FUN_00405498, FUN_0040580c, FUN_00424ba4, FUN_00425c6c, FUN_00425ddc, FUN_00749260, FUN_007492c4, FUN_007497b8, ... +13 more
+//   callees: FUN_0040580c, FUN_00424ba4, FUN_00425c6c, FUN_00749260, FUN_007492c4, FUN_007497b8, FUN_0074a030, FUN_0074a2e4, ... +13 more
 //   callers: FUN_0074abb4
 
 
@@ -8485,11 +8486,11 @@ void FUN_0074ac4c(undefined4 param_1,undefined4 param_2)
   local_8 = param_1;
   local_1c = (int *)FUN_008986c0(&PTR_FUN_00894eb4,1);
   FUN_0089917c(local_1c,param_2);
-  local_34 = FUN_0089909c(local_1c);
+  local_34 = _CollectionB_Count(local_1c);
   if (-1 < local_34 + -1) {
     local_24 = 0;
     do {
-      local_10 = FUN_008990a4(local_1c,local_24);
+      local_10 = _Collection_GetItemBounded(local_1c,local_24);
       if (local_10 != 0) {
         cVar1 = FUN_00895f6c(local_10,&local_30,"CastleName");
         if (cVar1 == '\0') {
@@ -8501,11 +8502,11 @@ void FUN_0074ac4c(undefined4 param_1,undefined4 param_2)
         cVar1 = FUN_00895f6c(local_10,&local_30,"MainWallBlocks");
         if ((cVar1 != '\0') && (local_20 != 0)) {
           local_10 = FUN_008959f8(local_10,"MainWallBlocks");
-          local_38 = FUN_008959b0(local_10);
+          local_38 = _ParserCollection_Count(local_10);
           if (-1 < local_38 + -1) {
             local_28 = 0;
             do {
-              local_14 = FUN_00895d5c(local_10,local_28);
+              local_14 = _ParserCollection_GetItem(local_10,local_28);
               cVar1 = FUN_00895f6c(local_14,&local_30,&DAT_0074af64);
               if (cVar1 == '\0') {
                 iVar3 = 0;
@@ -8520,39 +8521,39 @@ void FUN_0074ac4c(undefined4 param_1,undefined4 param_2)
                   *(undefined4 *)(iVar3 + 0x48) = uVar4;
                 }
                 local_14 = FUN_008959f8(local_14,"BlockVariations");
-                local_3c = FUN_008959b0(local_14);
+                local_3c = _ParserCollection_Count(local_14);
                 if (-1 < local_3c + -1) {
                   local_2c = 0;
                   do {
-                    local_c = FUN_00895d5c(local_14,local_2c);
+                    local_c = _ParserCollection_GetItem(local_14,local_2c);
                     FUN_00425c6c(*(undefined4 *)(iVar3 + 0x48));
                     cVar1 = FUN_00895f6c(local_c,&local_30,&DAT_0074af64);
                     if (cVar1 != '\0') {
                       uVar4 = *(undefined4 *)(iVar3 + 0x48);
-                      iVar5 = FUN_00425ddc(uVar4);
+                      iVar5 = _Collection_Count(uVar4);
                       iVar5 = FUN_007492c4(uVar4,iVar5 + -1);
                       _System_LStrAsg((char **)(iVar5 + 0x10),local_30);
                     }
-                    iVar5 = FUN_008959b0(local_c);
+                    iVar5 = _ParserCollection_Count(local_c);
                     if (-1 < iVar5 + -1) {
                       iVar8 = 0;
                       do {
-                        iVar6 = FUN_00895d5c(local_c,iVar8);
+                        iVar6 = _ParserCollection_GetItem(local_c,iVar8);
                         bVar2 = _System_LStrEqu(*(char **)(iVar6 + 0x14),"name");
                         uVar9 = !bVar2;
                         if ((bool)uVar9) {
-                          local_18 = FUN_00895d5c(local_c,iVar8);
-                          FUN_00405498(&local_30,*(undefined4 *)(local_18 + 0x10));
+                          local_18 = _ParserCollection_GetItem(local_c,iVar8);
+                          _System_IntfCopy(&local_30,*(undefined4 *)(local_18 + 0x10));
                           uVar4 = *(undefined4 *)(iVar3 + 0x48);
                           FUN_0040580c(*(undefined4 *)(iVar3 + 0xc),local_30);
                           if ((bool)uVar9) {
-                            iVar6 = FUN_00425ddc(uVar4);
+                            iVar6 = _Collection_Count(uVar4);
                             iVar6 = FUN_007492c4(uVar4,iVar6 + -1);
                             FUN_00424ba4(*(undefined4 *)(iVar6 + 0xc),iVar3);
                           }
                           else {
                             uVar7 = FUN_007497b8(*(undefined4 *)(iVar3 + 0x14),local_30);
-                            iVar6 = FUN_00425ddc(uVar4);
+                            iVar6 = _Collection_Count(uVar4);
                             iVar6 = FUN_007492c4(uVar4,iVar6 + -1);
                             FUN_00424ba4(*(undefined4 *)(iVar6 + 0xc),uVar7);
                           }
@@ -8590,7 +8591,7 @@ void FUN_0074ac4c(undefined4 param_1,undefined4 param_2)
 
 
 // --- FUN_0074af84  @0074af84  body=89  c=1/3 ---
-//   callees: FUN_00425ddc, FUN_0074a10c, FUN_0074a2b8
+//   callees: FUN_0074a10c, FUN_0074a2b8, _Collection_Count
 //   callers: FUN_00746d94
 
 
@@ -8603,9 +8604,9 @@ void FUN_0074af84(undefined4 param_1,int *param_2)
   undefined4 local_10;
   
   if (param_2 != (int *)0x0) {
-    local_10 = FUN_00425ddc(param_1);
+    local_10 = _Collection_Count(param_1);
     (**(code **)(*param_2 + 0x10))(param_2,&local_10,4);
-    iVar1 = FUN_00425ddc(param_1);
+    iVar1 = _Collection_Count(param_1);
     if (-1 < iVar1 + -1) {
       iVar3 = 0;
       do {
@@ -8650,7 +8651,7 @@ void FUN_0074afe0(undefined4 param_1,int *param_2)
 
 
 // --- FUN_0074b02c  @0074b02c  body=46  c=3/2 ---
-//   callees: FUN_004048ec, _System_FinalizeRecord
+//   callees: _System_FinalizeRecord, _TObject_AfterConstructionFrame
 //   callers: FUN_00747194, FUN_00747a50, FUN_00748254
 
 
@@ -8664,7 +8665,7 @@ void FUN_0074b02c(undefined *param_1,char param_2)
   
   cVar1 = '\0';
   if (param_2 != '\0') {
-    param_1 = (undefined *)FUN_004048ec();
+    param_1 = (undefined *)_TObject_AfterConstructionFrame();
     cVar1 = extraout_DL;
   }
   *(undefined4 *)(param_1 + 4) = 0x3e800000;
@@ -8731,7 +8732,7 @@ undefined4 FUN_0074b088(int param_1,int param_2,int param_3)
 
 
 // --- FUN_0074b1a8  @0074b1a8  body=691  c=3/19 ---
-//   callees: FUN_00406b74, FUN_00406d50, FUN_00425ddc, FUN_004a215c, FUN_004a2338, FUN_004a2504, FUN_004a2a60, FUN_004a368c, ... +11 more
+//   callees: FUN_00406b74, FUN_00406d50, FUN_004a215c, FUN_004a2a60, FUN_004a3910, FUN_004a698c, FUN_004ca3b8, FUN_00745528, ... +11 more
 //   callers: FUN_00747194, FUN_00747a50, FUN_00748254
 
 
@@ -8764,7 +8765,7 @@ void FUN_0074b1a8(int param_1,int param_2)
   undefined1 local_1c [12];
   
   if (param_2 != 0) {
-    iVar1 = FUN_00425ddc(*(undefined4 *)(param_2 + 0x30));
+    iVar1 = _Collection_Count(*(undefined4 *)(param_2 + 0x30));
     if (-1 < iVar1 + -1) {
       iVar5 = 0;
       do {
@@ -8778,7 +8779,7 @@ void FUN_0074b1a8(int param_1,int param_2)
     if (unaff_EBP != 0) {
       FUN_004ca3b8(unaff_EBP,local_4c);
       FUN_004a215c(local_4c,local_58);
-      FUN_004a2504(param_1 + 0x14,param_1 + 0x20,&local_64);
+      _Vector_Subtract3(param_1 + 0x14,param_1 + 0x20,&local_64);
       local_60 = 0;
       FUN_004a2a60(&local_64,local_58,&local_3c);
       if (local_38 < 0.0) {
@@ -8840,12 +8841,12 @@ void FUN_0074b1a8(int param_1,int param_2)
           *(undefined4 *)(iVar3 + 4) = 0;
           local_24 = FUN_0074b068(param_1);
           local_20 = iVar5;
-          FUN_004a368c(local_70,&local_3c);
+          _Vector_Scale3(local_70,&local_3c);
           puVar6 = &local_3c;
           local_24 = iVar1;
-          FUN_004a368c(local_7c,local_1c);
-          FUN_004a2504(local_1c,puVar6,local_30);
-          FUN_004a2338(param_1 + 0x14,local_30,&local_3c);
+          _Vector_Scale3(local_7c,local_1c);
+          _Vector_Subtract3(local_1c,puVar6,local_30);
+          _Vector_Add3(param_1 + 0x14,local_30,&local_3c);
           iVar3 = *(int *)(*(int *)(*(int *)(param_1 + 0xc) + iVar1 * 4) + iVar5 * 4);
           *(undefined4 *)(iVar3 + 0x10) = local_3c;
           *(float *)(iVar3 + 0x14) = local_38;
@@ -9149,7 +9150,7 @@ void FUN_0074d3d8(int param_1,char *param_2)
 
 
 // --- FUN_0074d5c4  @0074d5c4  body=85  c=1/4 ---
-//   callees: FUN_0040570c, FUN_004c3618, _System_LStrAsg, _System_LStrClr
+//   callees: FUN_004c3618, _System_LStrAsg, _System_LStrClr, _System_LStrConcat
 //   callers: SetProjectOptionAsString
 
 
@@ -9168,7 +9169,7 @@ void FUN_0074d5c4(int param_1,char *param_2)
   puStack_18 = &LAB_0074d619;
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;
-  FUN_0040570c(&local_8,*(undefined4 *)(param_1 + 0xc),param_2);
+  _System_LStrConcat(&local_8,*(undefined4 *)(param_1 + 0xc),param_2);
   cVar1 = FUN_004c3618(local_8);
   if (cVar1 != '\0') {
     _System_LStrAsg((char **)(param_1 + 0x9c),param_2);
@@ -9182,7 +9183,7 @@ void FUN_0074d5c4(int param_1,char *param_2)
 
 
 // --- FUN_0074d634  @0074d634  body=85  c=1/4 ---
-//   callees: FUN_0040570c, FUN_004c3618, _System_LStrAsg, _System_LStrClr
+//   callees: FUN_004c3618, _System_LStrAsg, _System_LStrClr, _System_LStrConcat
 //   callers: SetProjectOptionAsString
 
 
@@ -9201,7 +9202,7 @@ void FUN_0074d634(int param_1,char *param_2)
   puStack_18 = &LAB_0074d689;
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;
-  FUN_0040570c(&local_8,*(undefined4 *)(param_1 + 0xc),param_2);
+  _System_LStrConcat(&local_8,*(undefined4 *)(param_1 + 0xc),param_2);
   cVar1 = FUN_004c3618(local_8);
   if (cVar1 != '\0') {
     _System_LStrAsg((char **)(param_1 + 0xa4),param_2);
@@ -9215,7 +9216,7 @@ void FUN_0074d634(int param_1,char *param_2)
 
 
 // --- FUN_0074d828  @0074d828  body=82  c=1/4 ---
-//   callees: FUN_0040570c, FUN_004c3618, _System_LStrAsg, _System_LStrClr
+//   callees: FUN_004c3618, _System_LStrAsg, _System_LStrClr, _System_LStrConcat
 //   callers: SetProjectOptionAsString
 
 
@@ -9234,7 +9235,7 @@ void FUN_0074d828(int param_1,char *param_2)
   puStack_18 = &LAB_0074d87a;
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;
-  FUN_0040570c(&local_8,*(undefined4 *)(param_1 + 0xc),param_2);
+  _System_LStrConcat(&local_8,*(undefined4 *)(param_1 + 0xc),param_2);
   cVar1 = FUN_004c3618(local_8);
   if (cVar1 != '\0') {
     _System_LStrAsg((char **)(param_1 + 100),param_2);
@@ -9248,7 +9249,7 @@ void FUN_0074d828(int param_1,char *param_2)
 
 
 // --- FUN_0074da28  @0074da28  body=82  c=2/4 ---
-//   callees: FUN_0040570c, FUN_004c3618, _System_LStrAsg, _System_LStrClr
+//   callees: FUN_004c3618, _System_LStrAsg, _System_LStrClr, _System_LStrConcat
 //   callers: FUN_007532ac, SetProjectOptionAsString
 
 
@@ -9267,7 +9268,7 @@ void FUN_0074da28(int param_1,char *param_2)
   puStack_18 = &LAB_0074da7a;
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;
-  FUN_0040570c(&local_8,*(undefined4 *)(param_1 + 0xc),param_2);
+  _System_LStrConcat(&local_8,*(undefined4 *)(param_1 + 0xc),param_2);
   cVar1 = FUN_004c3618(local_8);
   if (cVar1 != '\0') {
     _System_LStrAsg((char **)(param_1 + 0x24),param_2);
@@ -9281,7 +9282,7 @@ void FUN_0074da28(int param_1,char *param_2)
 
 
 // --- FUN_0074dcc4  @0074dcc4  body=82  c=1/4 ---
-//   callees: FUN_0040570c, FUN_004c3618, _System_LStrAsg, _System_LStrClr
+//   callees: FUN_004c3618, _System_LStrAsg, _System_LStrClr, _System_LStrConcat
 //   callers: SetProjectOptionAsString
 
 
@@ -9300,7 +9301,7 @@ void FUN_0074dcc4(int param_1,char *param_2)
   puStack_18 = &LAB_0074dd16;
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;
-  FUN_0040570c(&local_8,*(undefined4 *)(param_1 + 0xc),param_2);
+  _System_LStrConcat(&local_8,*(undefined4 *)(param_1 + 0xc),param_2);
   cVar1 = FUN_004c3618(local_8);
   if (cVar1 != '\0') {
     _System_LStrAsg((char **)(param_1 + 0x3c),param_2);
@@ -9314,7 +9315,7 @@ void FUN_0074dcc4(int param_1,char *param_2)
 
 
 // --- FUN_0074ddfc  @0074ddfc  body=113  c=0/5 ---
-//   callees: FUN_0040570c, FUN_004c3618, FUN_0082e948, _System_LStrArrayClr, _System_LStrAsg
+//   callees: FUN_004c3618, FUN_0082e948, _System_LStrArrayClr, _System_LStrAsg, _System_LStrConcat
 
 
 void FUN_0074ddfc(int param_1,char *param_2)
@@ -9334,10 +9335,10 @@ void FUN_0074ddfc(int param_1,char *param_2)
   puStack_1c = &LAB_0074de6d;
   uStack_20 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_20;
-  FUN_0040570c(&local_8,*(undefined4 *)(param_1 + 0xc),param_2);
+  _System_LStrConcat(&local_8,*(undefined4 *)(param_1 + 0xc),param_2);
   cVar1 = FUN_004c3618(local_8);
   if (cVar1 != '\0') {
-    FUN_0040570c(&local_c,*(undefined4 *)(param_1 + 0xc),param_2);
+    _System_LStrConcat(&local_c,*(undefined4 *)(param_1 + 0xc),param_2);
     FUN_0082e948(*(undefined4 *)(param_1 + 0x48),local_c);
     _System_LStrAsg((char **)(param_1 + 0x4c),param_2);
   }
@@ -9350,7 +9351,7 @@ void FUN_0074ddfc(int param_1,char *param_2)
 
 
 // --- FUN_0074e384  @0074e384  body=121  c=1/4 ---
-//   callees: FUN_0040570c, FUN_004c3618, FUN_00862854, _System_LStrArrayClr
+//   callees: FUN_004c3618, FUN_00862854, _System_LStrArrayClr, _System_LStrConcat
 //   callers: FUN_00750c70
 
 
@@ -9372,10 +9373,10 @@ void FUN_0074e384(int param_1,undefined4 param_2)
   puStack_1c = &LAB_0074e3fd;
   uStack_20 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_20;
-  FUN_0040570c(&local_8,*(undefined4 *)(param_1 + 0xc),param_2);
+  _System_LStrConcat(&local_8,*(undefined4 *)(param_1 + 0xc),param_2);
   cVar2 = FUN_004c3618(local_8);
   if (cVar2 != '\0') {
-    FUN_0040570c(&local_c,*(undefined4 *)(param_1 + 0xc),param_2);
+    _System_LStrConcat(&local_c,*(undefined4 *)(param_1 + 0xc),param_2);
     FUN_00862854(*(undefined4 *)(*(int *)(*(int *)(param_1 + 0x14) + 0x5c) + 0x58),local_c);
     iVar1 = *(int *)(*(int *)(param_1 + 0x14) + 0x5c);
     *(int *)(*(int *)(iVar1 + 0x58) + 0x10) = iVar1;
@@ -9716,7 +9717,7 @@ undefined4 FUN_0074e670(int param_1)
 
 
 // --- FUN_0074e67c  @0074e67c  body=1580  c=0/44 ---
-//   callees: FUN_004048ec, FUN_004f0e9c, FUN_004f2608, FUN_005442e4, FUN_00567efc, FUN_00567f40, FUN_00572d5c, FUN_00576ee4, ... +36 more
+//   callees: FUN_004f0e9c, FUN_004f2608, FUN_005442e4, FUN_00567efc, FUN_00567f40, FUN_00572d5c, FUN_00576ee4, FUN_00576f9c, ... +36 more
 
 
 undefined * FUN_0074e67c(undefined *param_1,char param_2,undefined4 param_3)
@@ -9732,7 +9733,7 @@ undefined * FUN_0074e67c(undefined *param_1,char param_2,undefined4 param_3)
   
   cVar3 = '\0';
   if (param_2 != '\0') {
-    param_1 = (undefined *)FUN_004048ec();
+    param_1 = (undefined *)_TObject_AfterConstructionFrame();
     param_3 = extraout_ECX;
     cVar3 = extraout_DL;
   }

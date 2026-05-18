@@ -30,27 +30,29 @@ bool __stdcall ProcessPlayerSLogicFrmAntiCover(int plhandle)
 
 {
   undefined1 uVar1;
-  undefined *puVar2;
-  TPlayer *pTVar3;
+  DMScriptRoot *root;
+  TPlayer *pTVar2;
+  TGameSubManager *submanager;
+  undefined *puVar3;
   
-  puVar2 = GetDMScriptRoot();
-  pTVar3 = ValidatePlayerHandle(puVar2,plhandle);
-  if (pTVar3 == (TPlayer *)0x0) {
+  root = GetDMScriptRoot();
+  pTVar2 = ValidatePlayerHandle((undefined *)root,plhandle);
+  if (pTVar2 == (TPlayer *)0x0) {
     uVar1 = 0;
   }
   else {
-    puVar2 = GetDMScriptRoot();
-    puVar2 = GetPlayersCollection(puVar2);
-    (**(code **)(**(int **)(puVar2 + 0x6c) + 4))
-              (*(int **)(puVar2 + 0x6c),*(undefined4 *)&pTVar3->field_0x48);
-    uVar1 = *(undefined1 *)(*(int *)&pTVar3->field_0x48 + 8);
+    submanager = (TGameSubManager *)GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(submanager);
+    (**(code **)(**(int **)(puVar3 + 0x6c) + 4))
+              (*(int **)(puVar3 + 0x6c),*(undefined4 *)&pTVar2->field_0x48);
+    uVar1 = *(undefined1 *)(*(int *)&pTVar2->field_0x48 + 8);
   }
   return (bool)uVar1;
 }
 
 
 // --- ProcessPlayerSLogicFrmClassicAttack  @006955f0  body=245  c=0/6 ---
-//   callees: FUN_004a2144, FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection, ValidatePlayerHandle
+//   callees: FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection, ValidatePlayerHandle, _Vector_Init3Reversed
 
 
 /* DWS-native: function ProcessPlayerSLogicFrmClassicAttack(plhandle: Integer; posx: Float; posy:
@@ -63,55 +65,57 @@ ProcessPlayerSLogicFrmClassicAttack
 {
   int iVar1;
   undefined1 uVar2;
-  undefined *puVar3;
-  TPlayer *pTVar4;
+  DMScriptRoot *root;
+  TPlayer *pTVar3;
+  TGameSubManager *pTVar4;
+  undefined *puVar5;
   undefined4 local_10;
   undefined4 local_c;
   undefined4 local_8;
   
-  puVar3 = GetDMScriptRoot();
-  pTVar4 = ValidatePlayerHandle(puVar3,plhandle);
-  if (pTVar4 == (TPlayer *)0x0) {
+  root = GetDMScriptRoot();
+  pTVar3 = ValidatePlayerHandle((undefined *)root,plhandle);
+  if (pTVar3 == (TPlayer *)0x0) {
     uVar2 = 0;
   }
   else {
-    FUN_0079b1e0(*(undefined4 *)&pTVar4->field_0x48);
-    FUN_0079b24c(*(undefined4 *)&pTVar4->field_0x48);
-    FUN_004a2144(&local_10);
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    iVar1 = *(int *)(puVar3 + 0x50);
+    FUN_0079b1e0(*(undefined4 *)&pTVar3->field_0x48);
+    FUN_0079b24c(*(undefined4 *)&pTVar3->field_0x48);
+    _Vector_Init3Reversed(&local_10);
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    iVar1 = *(int *)(puVar5 + 0x50);
     *(undefined4 *)(iVar1 + 0x28) = local_10;
     *(undefined4 *)(iVar1 + 0x2c) = local_c;
     *(undefined4 *)(iVar1 + 0x30) = local_8;
-    FUN_004a2144(&local_10);
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    iVar1 = *(int *)(puVar3 + 0x50);
+    _Vector_Init3Reversed(&local_10);
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    iVar1 = *(int *)(puVar5 + 0x50);
     *(undefined4 *)(iVar1 + 0x10) = local_10;
     *(undefined4 *)(iVar1 + 0x14) = local_c;
     *(undefined4 *)(iVar1 + 0x18) = local_8;
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    uVar2 = *(undefined1 *)(*(int *)(puVar3 + 0x50) + 0x1c);
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    *(bool *)(*(int *)(puVar3 + 0x50) + 0x1c) = usedirection;
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    (**(code **)(**(int **)(puVar3 + 0x50) + 4))
-              (*(int **)(puVar3 + 0x50),*(undefined4 *)&pTVar4->field_0x48);
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    *(undefined1 *)(*(int *)(puVar3 + 0x50) + 0x1c) = uVar2;
-    uVar2 = *(undefined1 *)(*(int *)&pTVar4->field_0x48 + 8);
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    uVar2 = *(undefined1 *)(*(int *)(puVar5 + 0x50) + 0x1c);
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    *(bool *)(*(int *)(puVar5 + 0x50) + 0x1c) = usedirection;
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    (**(code **)(**(int **)(puVar5 + 0x50) + 4))
+              (*(int **)(puVar5 + 0x50),*(undefined4 *)&pTVar3->field_0x48);
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    *(undefined1 *)(*(int *)(puVar5 + 0x50) + 0x1c) = uVar2;
+    uVar2 = *(undefined1 *)(*(int *)&pTVar3->field_0x48 + 8);
   }
   return (bool)uVar2;
 }
 
 
 // --- ProcessPlayerSLogicFrmClassicDefence  @006954f8  body=245  c=0/6 ---
-//   callees: FUN_004a2144, FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection, ValidatePlayerHandle
+//   callees: FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection, ValidatePlayerHandle, _Vector_Init3Reversed
 
 
 /* DWS-native: function ProcessPlayerSLogicFrmClassicDefence(plhandle: Integer; posx: Float; posy:
@@ -124,55 +128,57 @@ ProcessPlayerSLogicFrmClassicDefence
 {
   int iVar1;
   undefined1 uVar2;
-  undefined *puVar3;
-  TPlayer *pTVar4;
+  DMScriptRoot *root;
+  TPlayer *pTVar3;
+  TGameSubManager *pTVar4;
+  undefined *puVar5;
   undefined4 local_10;
   undefined4 local_c;
   undefined4 local_8;
   
-  puVar3 = GetDMScriptRoot();
-  pTVar4 = ValidatePlayerHandle(puVar3,plhandle);
-  if (pTVar4 == (TPlayer *)0x0) {
+  root = GetDMScriptRoot();
+  pTVar3 = ValidatePlayerHandle((undefined *)root,plhandle);
+  if (pTVar3 == (TPlayer *)0x0) {
     uVar2 = 0;
   }
   else {
-    FUN_0079b1e0(*(undefined4 *)&pTVar4->field_0x48);
-    FUN_0079b24c(*(undefined4 *)&pTVar4->field_0x48);
-    FUN_004a2144(&local_10);
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    iVar1 = *(int *)(puVar3 + 0x4c);
+    FUN_0079b1e0(*(undefined4 *)&pTVar3->field_0x48);
+    FUN_0079b24c(*(undefined4 *)&pTVar3->field_0x48);
+    _Vector_Init3Reversed(&local_10);
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    iVar1 = *(int *)(puVar5 + 0x4c);
     *(undefined4 *)(iVar1 + 0x28) = local_10;
     *(undefined4 *)(iVar1 + 0x2c) = local_c;
     *(undefined4 *)(iVar1 + 0x30) = local_8;
-    FUN_004a2144(&local_10);
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    iVar1 = *(int *)(puVar3 + 0x4c);
+    _Vector_Init3Reversed(&local_10);
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    iVar1 = *(int *)(puVar5 + 0x4c);
     *(undefined4 *)(iVar1 + 0x10) = local_10;
     *(undefined4 *)(iVar1 + 0x14) = local_c;
     *(undefined4 *)(iVar1 + 0x18) = local_8;
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    uVar2 = *(undefined1 *)(*(int *)(puVar3 + 0x4c) + 0x1c);
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    *(bool *)(*(int *)(puVar3 + 0x4c) + 0x1c) = usedirection;
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    (**(code **)(**(int **)(puVar3 + 0x4c) + 4))
-              (*(int **)(puVar3 + 0x4c),*(undefined4 *)&pTVar4->field_0x48);
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    *(undefined1 *)(*(int *)(puVar3 + 0x4c) + 0x1c) = uVar2;
-    uVar2 = *(undefined1 *)(*(int *)&pTVar4->field_0x48 + 8);
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    uVar2 = *(undefined1 *)(*(int *)(puVar5 + 0x4c) + 0x1c);
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    *(bool *)(*(int *)(puVar5 + 0x4c) + 0x1c) = usedirection;
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    (**(code **)(**(int **)(puVar5 + 0x4c) + 4))
+              (*(int **)(puVar5 + 0x4c),*(undefined4 *)&pTVar3->field_0x48);
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    *(undefined1 *)(*(int *)(puVar5 + 0x4c) + 0x1c) = uVar2;
+    uVar2 = *(undefined1 *)(*(int *)&pTVar3->field_0x48 + 8);
   }
   return (bool)uVar2;
 }
 
 
 // --- ProcessPlayerSLogicFrmDeepAttack  @006957e0  body=245  c=0/6 ---
-//   callees: FUN_004a2144, FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection, ValidatePlayerHandle
+//   callees: FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection, ValidatePlayerHandle, _Vector_Init3Reversed
 
 
 /* DWS-native: function ProcessPlayerSLogicFrmDeepAttack(plhandle: Integer; posx: Float; posy:
@@ -185,55 +191,57 @@ ProcessPlayerSLogicFrmDeepAttack
 {
   int iVar1;
   undefined1 uVar2;
-  undefined *puVar3;
-  TPlayer *pTVar4;
+  DMScriptRoot *root;
+  TPlayer *pTVar3;
+  TGameSubManager *pTVar4;
+  undefined *puVar5;
   undefined4 local_10;
   undefined4 local_c;
   undefined4 local_8;
   
-  puVar3 = GetDMScriptRoot();
-  pTVar4 = ValidatePlayerHandle(puVar3,plhandle);
-  if (pTVar4 == (TPlayer *)0x0) {
+  root = GetDMScriptRoot();
+  pTVar3 = ValidatePlayerHandle((undefined *)root,plhandle);
+  if (pTVar3 == (TPlayer *)0x0) {
     uVar2 = 0;
   }
   else {
-    FUN_0079b1e0(*(undefined4 *)&pTVar4->field_0x48);
-    FUN_0079b24c(*(undefined4 *)&pTVar4->field_0x48);
-    FUN_004a2144(&local_10);
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    iVar1 = *(int *)(puVar3 + 0x58);
+    FUN_0079b1e0(*(undefined4 *)&pTVar3->field_0x48);
+    FUN_0079b24c(*(undefined4 *)&pTVar3->field_0x48);
+    _Vector_Init3Reversed(&local_10);
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    iVar1 = *(int *)(puVar5 + 0x58);
     *(undefined4 *)(iVar1 + 0x28) = local_10;
     *(undefined4 *)(iVar1 + 0x2c) = local_c;
     *(undefined4 *)(iVar1 + 0x30) = local_8;
-    FUN_004a2144(&local_10);
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    iVar1 = *(int *)(puVar3 + 0x58);
+    _Vector_Init3Reversed(&local_10);
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    iVar1 = *(int *)(puVar5 + 0x58);
     *(undefined4 *)(iVar1 + 0x10) = local_10;
     *(undefined4 *)(iVar1 + 0x14) = local_c;
     *(undefined4 *)(iVar1 + 0x18) = local_8;
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    uVar2 = *(undefined1 *)(*(int *)(puVar3 + 0x58) + 0x1c);
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    *(bool *)(*(int *)(puVar3 + 0x58) + 0x1c) = usedirection;
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    (**(code **)(**(int **)(puVar3 + 0x58) + 4))
-              (*(int **)(puVar3 + 0x58),*(undefined4 *)&pTVar4->field_0x48);
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    *(undefined1 *)(*(int *)(puVar3 + 0x58) + 0x1c) = uVar2;
-    uVar2 = *(undefined1 *)(*(int *)&pTVar4->field_0x48 + 8);
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    uVar2 = *(undefined1 *)(*(int *)(puVar5 + 0x58) + 0x1c);
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    *(bool *)(*(int *)(puVar5 + 0x58) + 0x1c) = usedirection;
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    (**(code **)(**(int **)(puVar5 + 0x58) + 4))
+              (*(int **)(puVar5 + 0x58),*(undefined4 *)&pTVar3->field_0x48);
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    *(undefined1 *)(*(int *)(puVar5 + 0x58) + 0x1c) = uVar2;
+    uVar2 = *(undefined1 *)(*(int *)&pTVar3->field_0x48 + 8);
   }
   return (bool)uVar2;
 }
 
 
 // --- ProcessPlayerSLogicFrmDeepDefence  @006956e8  body=245  c=0/6 ---
-//   callees: FUN_004a2144, FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection, ValidatePlayerHandle
+//   callees: FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection, ValidatePlayerHandle, _Vector_Init3Reversed
 
 
 /* DWS-native: function ProcessPlayerSLogicFrmDeepDefence(plhandle: Integer; posx: Float; posy:
@@ -246,55 +254,57 @@ ProcessPlayerSLogicFrmDeepDefence
 {
   int iVar1;
   undefined1 uVar2;
-  undefined *puVar3;
-  TPlayer *pTVar4;
+  DMScriptRoot *root;
+  TPlayer *pTVar3;
+  TGameSubManager *pTVar4;
+  undefined *puVar5;
   undefined4 local_10;
   undefined4 local_c;
   undefined4 local_8;
   
-  puVar3 = GetDMScriptRoot();
-  pTVar4 = ValidatePlayerHandle(puVar3,plhandle);
-  if (pTVar4 == (TPlayer *)0x0) {
+  root = GetDMScriptRoot();
+  pTVar3 = ValidatePlayerHandle((undefined *)root,plhandle);
+  if (pTVar3 == (TPlayer *)0x0) {
     uVar2 = 0;
   }
   else {
-    FUN_0079b1e0(*(undefined4 *)&pTVar4->field_0x48);
-    FUN_0079b24c(*(undefined4 *)&pTVar4->field_0x48);
-    FUN_004a2144(&local_10);
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    iVar1 = *(int *)(puVar3 + 0x54);
+    FUN_0079b1e0(*(undefined4 *)&pTVar3->field_0x48);
+    FUN_0079b24c(*(undefined4 *)&pTVar3->field_0x48);
+    _Vector_Init3Reversed(&local_10);
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    iVar1 = *(int *)(puVar5 + 0x54);
     *(undefined4 *)(iVar1 + 0x28) = local_10;
     *(undefined4 *)(iVar1 + 0x2c) = local_c;
     *(undefined4 *)(iVar1 + 0x30) = local_8;
-    FUN_004a2144(&local_10);
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    iVar1 = *(int *)(puVar3 + 0x54);
+    _Vector_Init3Reversed(&local_10);
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    iVar1 = *(int *)(puVar5 + 0x54);
     *(undefined4 *)(iVar1 + 0x10) = local_10;
     *(undefined4 *)(iVar1 + 0x14) = local_c;
     *(undefined4 *)(iVar1 + 0x18) = local_8;
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    uVar2 = *(undefined1 *)(*(int *)(puVar3 + 0x54) + 0x1c);
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    *(bool *)(*(int *)(puVar3 + 0x54) + 0x1c) = usedirection;
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    (**(code **)(**(int **)(puVar3 + 0x54) + 4))
-              (*(int **)(puVar3 + 0x54),*(undefined4 *)&pTVar4->field_0x48);
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    *(undefined1 *)(*(int *)(puVar3 + 0x54) + 0x1c) = uVar2;
-    uVar2 = *(undefined1 *)(*(int *)&pTVar4->field_0x48 + 8);
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    uVar2 = *(undefined1 *)(*(int *)(puVar5 + 0x54) + 0x1c);
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    *(bool *)(*(int *)(puVar5 + 0x54) + 0x1c) = usedirection;
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    (**(code **)(**(int **)(puVar5 + 0x54) + 4))
+              (*(int **)(puVar5 + 0x54),*(undefined4 *)&pTVar3->field_0x48);
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    *(undefined1 *)(*(int *)(puVar5 + 0x54) + 0x1c) = uVar2;
+    uVar2 = *(undefined1 *)(*(int *)&pTVar3->field_0x48 + 8);
   }
   return (bool)uVar2;
 }
 
 
 // --- ProcessPlayerSLogicFrmLeftFlankAttack  @00695bc0  body=245  c=0/6 ---
-//   callees: FUN_004a2144, FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection, ValidatePlayerHandle
+//   callees: FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection, ValidatePlayerHandle, _Vector_Init3Reversed
 
 
 /* DWS-native: function ProcessPlayerSLogicFrmLeftFlankAttack(plhandle: Integer; posx: Float; posy:
@@ -307,55 +317,57 @@ ProcessPlayerSLogicFrmLeftFlankAttack
 {
   int iVar1;
   undefined1 uVar2;
-  undefined *puVar3;
-  TPlayer *pTVar4;
+  DMScriptRoot *root;
+  TPlayer *pTVar3;
+  TGameSubManager *pTVar4;
+  undefined *puVar5;
   undefined4 local_10;
   undefined4 local_c;
   undefined4 local_8;
   
-  puVar3 = GetDMScriptRoot();
-  pTVar4 = ValidatePlayerHandle(puVar3,plhandle);
-  if (pTVar4 == (TPlayer *)0x0) {
+  root = GetDMScriptRoot();
+  pTVar3 = ValidatePlayerHandle((undefined *)root,plhandle);
+  if (pTVar3 == (TPlayer *)0x0) {
     uVar2 = 0;
   }
   else {
-    FUN_0079b1e0(*(undefined4 *)&pTVar4->field_0x48);
-    FUN_0079b24c(*(undefined4 *)&pTVar4->field_0x48);
-    FUN_004a2144(&local_10);
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    iVar1 = *(int *)(puVar3 + 0x68);
+    FUN_0079b1e0(*(undefined4 *)&pTVar3->field_0x48);
+    FUN_0079b24c(*(undefined4 *)&pTVar3->field_0x48);
+    _Vector_Init3Reversed(&local_10);
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    iVar1 = *(int *)(puVar5 + 0x68);
     *(undefined4 *)(iVar1 + 0x28) = local_10;
     *(undefined4 *)(iVar1 + 0x2c) = local_c;
     *(undefined4 *)(iVar1 + 0x30) = local_8;
-    FUN_004a2144(&local_10);
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    iVar1 = *(int *)(puVar3 + 0x68);
+    _Vector_Init3Reversed(&local_10);
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    iVar1 = *(int *)(puVar5 + 0x68);
     *(undefined4 *)(iVar1 + 0x10) = local_10;
     *(undefined4 *)(iVar1 + 0x14) = local_c;
     *(undefined4 *)(iVar1 + 0x18) = local_8;
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    uVar2 = *(undefined1 *)(*(int *)(puVar3 + 0x68) + 0x1c);
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    *(bool *)(*(int *)(puVar3 + 0x68) + 0x1c) = usedirection;
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    (**(code **)(**(int **)(puVar3 + 0x68) + 4))
-              (*(int **)(puVar3 + 0x68),*(undefined4 *)&pTVar4->field_0x48);
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    *(undefined1 *)(*(int *)(puVar3 + 0x68) + 0x1c) = uVar2;
-    uVar2 = *(undefined1 *)(*(int *)&pTVar4->field_0x48 + 8);
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    uVar2 = *(undefined1 *)(*(int *)(puVar5 + 0x68) + 0x1c);
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    *(bool *)(*(int *)(puVar5 + 0x68) + 0x1c) = usedirection;
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    (**(code **)(**(int **)(puVar5 + 0x68) + 4))
+              (*(int **)(puVar5 + 0x68),*(undefined4 *)&pTVar3->field_0x48);
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    *(undefined1 *)(*(int *)(puVar5 + 0x68) + 0x1c) = uVar2;
+    uVar2 = *(undefined1 *)(*(int *)&pTVar3->field_0x48 + 8);
   }
   return (bool)uVar2;
 }
 
 
 // --- ProcessPlayerSLogicFrmLeftFlankDefence  @00695ac8  body=245  c=0/6 ---
-//   callees: FUN_004a2144, FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection, ValidatePlayerHandle
+//   callees: FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection, ValidatePlayerHandle, _Vector_Init3Reversed
 
 
 /* DWS-native: function ProcessPlayerSLogicFrmLeftFlankDefence(plhandle: Integer; posx: Float; posy:
@@ -368,55 +380,57 @@ ProcessPlayerSLogicFrmLeftFlankDefence
 {
   int iVar1;
   undefined1 uVar2;
-  undefined *puVar3;
-  TPlayer *pTVar4;
+  DMScriptRoot *root;
+  TPlayer *pTVar3;
+  TGameSubManager *pTVar4;
+  undefined *puVar5;
   undefined4 local_10;
   undefined4 local_c;
   undefined4 local_8;
   
-  puVar3 = GetDMScriptRoot();
-  pTVar4 = ValidatePlayerHandle(puVar3,plhandle);
-  if (pTVar4 == (TPlayer *)0x0) {
+  root = GetDMScriptRoot();
+  pTVar3 = ValidatePlayerHandle((undefined *)root,plhandle);
+  if (pTVar3 == (TPlayer *)0x0) {
     uVar2 = 0;
   }
   else {
-    FUN_0079b1e0(*(undefined4 *)&pTVar4->field_0x48);
-    FUN_0079b24c(*(undefined4 *)&pTVar4->field_0x48);
-    FUN_004a2144(&local_10);
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    iVar1 = *(int *)(puVar3 + 100);
+    FUN_0079b1e0(*(undefined4 *)&pTVar3->field_0x48);
+    FUN_0079b24c(*(undefined4 *)&pTVar3->field_0x48);
+    _Vector_Init3Reversed(&local_10);
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    iVar1 = *(int *)(puVar5 + 100);
     *(undefined4 *)(iVar1 + 0x28) = local_10;
     *(undefined4 *)(iVar1 + 0x2c) = local_c;
     *(undefined4 *)(iVar1 + 0x30) = local_8;
-    FUN_004a2144(&local_10);
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    iVar1 = *(int *)(puVar3 + 100);
+    _Vector_Init3Reversed(&local_10);
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    iVar1 = *(int *)(puVar5 + 100);
     *(undefined4 *)(iVar1 + 0x10) = local_10;
     *(undefined4 *)(iVar1 + 0x14) = local_c;
     *(undefined4 *)(iVar1 + 0x18) = local_8;
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    uVar2 = *(undefined1 *)(*(int *)(puVar3 + 100) + 0x1c);
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    *(bool *)(*(int *)(puVar3 + 100) + 0x1c) = usedirection;
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    (**(code **)(**(int **)(puVar3 + 100) + 4))
-              (*(int **)(puVar3 + 100),*(undefined4 *)&pTVar4->field_0x48);
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    *(undefined1 *)(*(int *)(puVar3 + 100) + 0x1c) = uVar2;
-    uVar2 = *(undefined1 *)(*(int *)&pTVar4->field_0x48 + 8);
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    uVar2 = *(undefined1 *)(*(int *)(puVar5 + 100) + 0x1c);
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    *(bool *)(*(int *)(puVar5 + 100) + 0x1c) = usedirection;
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    (**(code **)(**(int **)(puVar5 + 100) + 4))
+              (*(int **)(puVar5 + 100),*(undefined4 *)&pTVar3->field_0x48);
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    *(undefined1 *)(*(int *)(puVar5 + 100) + 0x1c) = uVar2;
+    uVar2 = *(undefined1 *)(*(int *)&pTVar3->field_0x48 + 8);
   }
   return (bool)uVar2;
 }
 
 
 // --- ProcessPlayerSLogicFrmLine  @00695cb8  body=245  c=0/6 ---
-//   callees: FUN_004a2144, FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection, ValidatePlayerHandle
+//   callees: FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection, ValidatePlayerHandle, _Vector_Init3Reversed
 
 
 /* DWS-native: function ProcessPlayerSLogicFrmLine(plhandle: Integer; posx: Float; posy: Float;
@@ -429,55 +443,57 @@ ProcessPlayerSLogicFrmLine
 {
   int iVar1;
   undefined1 uVar2;
-  undefined *puVar3;
-  TPlayer *pTVar4;
+  DMScriptRoot *root;
+  TPlayer *pTVar3;
+  TGameSubManager *pTVar4;
+  undefined *puVar5;
   undefined4 local_10;
   undefined4 local_c;
   undefined4 local_8;
   
-  puVar3 = GetDMScriptRoot();
-  pTVar4 = ValidatePlayerHandle(puVar3,plhandle);
-  if (pTVar4 == (TPlayer *)0x0) {
+  root = GetDMScriptRoot();
+  pTVar3 = ValidatePlayerHandle((undefined *)root,plhandle);
+  if (pTVar3 == (TPlayer *)0x0) {
     uVar2 = 0;
   }
   else {
-    FUN_0079b1e0(*(undefined4 *)&pTVar4->field_0x48);
-    FUN_0079b24c(*(undefined4 *)&pTVar4->field_0x48);
-    FUN_004a2144(&local_10);
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    iVar1 = *(int *)(puVar3 + 0x70);
+    FUN_0079b1e0(*(undefined4 *)&pTVar3->field_0x48);
+    FUN_0079b24c(*(undefined4 *)&pTVar3->field_0x48);
+    _Vector_Init3Reversed(&local_10);
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    iVar1 = *(int *)(puVar5 + 0x70);
     *(undefined4 *)(iVar1 + 0x28) = local_10;
     *(undefined4 *)(iVar1 + 0x2c) = local_c;
     *(undefined4 *)(iVar1 + 0x30) = local_8;
-    FUN_004a2144(&local_10);
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    iVar1 = *(int *)(puVar3 + 0x70);
+    _Vector_Init3Reversed(&local_10);
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    iVar1 = *(int *)(puVar5 + 0x70);
     *(undefined4 *)(iVar1 + 0x10) = local_10;
     *(undefined4 *)(iVar1 + 0x14) = local_c;
     *(undefined4 *)(iVar1 + 0x18) = local_8;
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    uVar2 = *(undefined1 *)(*(int *)(puVar3 + 0x70) + 0x1c);
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    *(bool *)(*(int *)(puVar3 + 0x70) + 0x1c) = usedirection;
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    (**(code **)(**(int **)(puVar3 + 0x70) + 4))
-              (*(int **)(puVar3 + 0x70),*(undefined4 *)&pTVar4->field_0x48);
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    *(undefined1 *)(*(int *)(puVar3 + 0x70) + 0x1c) = uVar2;
-    uVar2 = *(undefined1 *)(*(int *)&pTVar4->field_0x48 + 8);
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    uVar2 = *(undefined1 *)(*(int *)(puVar5 + 0x70) + 0x1c);
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    *(bool *)(*(int *)(puVar5 + 0x70) + 0x1c) = usedirection;
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    (**(code **)(**(int **)(puVar5 + 0x70) + 4))
+              (*(int **)(puVar5 + 0x70),*(undefined4 *)&pTVar3->field_0x48);
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    *(undefined1 *)(*(int *)(puVar5 + 0x70) + 0x1c) = uVar2;
+    uVar2 = *(undefined1 *)(*(int *)&pTVar3->field_0x48 + 8);
   }
   return (bool)uVar2;
 }
 
 
 // --- ProcessPlayerSLogicFrmPoint  @00695db0  body=245  c=0/6 ---
-//   callees: FUN_004a2144, FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection, ValidatePlayerHandle
+//   callees: FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection, ValidatePlayerHandle, _Vector_Init3Reversed
 
 
 /* DWS-native: function ProcessPlayerSLogicFrmPoint(plhandle: Integer; posx: Float; posy: Float;
@@ -490,55 +506,57 @@ ProcessPlayerSLogicFrmPoint
 {
   int iVar1;
   undefined1 uVar2;
-  undefined *puVar3;
-  TPlayer *pTVar4;
+  DMScriptRoot *root;
+  TPlayer *pTVar3;
+  TGameSubManager *pTVar4;
+  undefined *puVar5;
   undefined4 local_10;
   undefined4 local_c;
   undefined4 local_8;
   
-  puVar3 = GetDMScriptRoot();
-  pTVar4 = ValidatePlayerHandle(puVar3,plhandle);
-  if (pTVar4 == (TPlayer *)0x0) {
+  root = GetDMScriptRoot();
+  pTVar3 = ValidatePlayerHandle((undefined *)root,plhandle);
+  if (pTVar3 == (TPlayer *)0x0) {
     uVar2 = 0;
   }
   else {
-    FUN_0079b1e0(*(undefined4 *)&pTVar4->field_0x48);
-    FUN_0079b24c(*(undefined4 *)&pTVar4->field_0x48);
-    FUN_004a2144(&local_10);
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    iVar1 = *(int *)(puVar3 + 0x74);
+    FUN_0079b1e0(*(undefined4 *)&pTVar3->field_0x48);
+    FUN_0079b24c(*(undefined4 *)&pTVar3->field_0x48);
+    _Vector_Init3Reversed(&local_10);
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    iVar1 = *(int *)(puVar5 + 0x74);
     *(undefined4 *)(iVar1 + 0x28) = local_10;
     *(undefined4 *)(iVar1 + 0x2c) = local_c;
     *(undefined4 *)(iVar1 + 0x30) = local_8;
-    FUN_004a2144(&local_10);
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    iVar1 = *(int *)(puVar3 + 0x74);
+    _Vector_Init3Reversed(&local_10);
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    iVar1 = *(int *)(puVar5 + 0x74);
     *(undefined4 *)(iVar1 + 0x10) = local_10;
     *(undefined4 *)(iVar1 + 0x14) = local_c;
     *(undefined4 *)(iVar1 + 0x18) = local_8;
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    uVar2 = *(undefined1 *)(*(int *)(puVar3 + 0x74) + 0x1c);
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    *(bool *)(*(int *)(puVar3 + 0x74) + 0x1c) = usedirection;
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    (**(code **)(**(int **)(puVar3 + 0x74) + 4))
-              (*(int **)(puVar3 + 0x74),*(undefined4 *)&pTVar4->field_0x48);
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    *(undefined1 *)(*(int *)(puVar3 + 0x74) + 0x1c) = uVar2;
-    uVar2 = *(undefined1 *)(*(int *)&pTVar4->field_0x48 + 8);
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    uVar2 = *(undefined1 *)(*(int *)(puVar5 + 0x74) + 0x1c);
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    *(bool *)(*(int *)(puVar5 + 0x74) + 0x1c) = usedirection;
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    (**(code **)(**(int **)(puVar5 + 0x74) + 4))
+              (*(int **)(puVar5 + 0x74),*(undefined4 *)&pTVar3->field_0x48);
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    *(undefined1 *)(*(int *)(puVar5 + 0x74) + 0x1c) = uVar2;
+    uVar2 = *(undefined1 *)(*(int *)&pTVar3->field_0x48 + 8);
   }
   return (bool)uVar2;
 }
 
 
 // --- ProcessPlayerSLogicFrmPointDot  @00695ea8  body=141  c=0/6 ---
-//   callees: FUN_004a2144, FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection, ValidatePlayerHandle
+//   callees: FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection, ValidatePlayerHandle, _Vector_Init3Reversed
 
 
 /* DWS-native: function ProcessPlayerSLogicFrmPointDot(plhandle: Integer; posx: Float; posy: Float):
@@ -549,39 +567,41 @@ bool __stdcall ProcessPlayerSLogicFrmPointDot(int plhandle,float posx,float posy
 {
   int iVar1;
   undefined1 uVar2;
-  undefined *puVar3;
-  TPlayer *pTVar4;
+  DMScriptRoot *root;
+  TPlayer *pTVar3;
+  TGameSubManager *pTVar4;
+  undefined *puVar5;
   undefined4 local_10;
   undefined4 local_c;
   undefined4 local_8;
   
-  puVar3 = GetDMScriptRoot();
-  pTVar4 = ValidatePlayerHandle(puVar3,plhandle);
-  if (pTVar4 == (TPlayer *)0x0) {
+  root = GetDMScriptRoot();
+  pTVar3 = ValidatePlayerHandle((undefined *)root,plhandle);
+  if (pTVar3 == (TPlayer *)0x0) {
     uVar2 = 0;
   }
   else {
-    FUN_0079b1e0(*(undefined4 *)&pTVar4->field_0x48);
-    FUN_0079b24c(*(undefined4 *)&pTVar4->field_0x48);
-    FUN_004a2144(&local_10);
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    iVar1 = *(int *)(puVar3 + 0x78);
+    FUN_0079b1e0(*(undefined4 *)&pTVar3->field_0x48);
+    FUN_0079b24c(*(undefined4 *)&pTVar3->field_0x48);
+    _Vector_Init3Reversed(&local_10);
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    iVar1 = *(int *)(puVar5 + 0x78);
     *(undefined4 *)(iVar1 + 0x28) = local_10;
     *(undefined4 *)(iVar1 + 0x2c) = local_c;
     *(undefined4 *)(iVar1 + 0x30) = local_8;
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    (**(code **)(**(int **)(puVar3 + 0x78) + 4))
-              (*(int **)(puVar3 + 0x78),*(undefined4 *)&pTVar4->field_0x48);
-    uVar2 = *(undefined1 *)(*(int *)&pTVar4->field_0x48 + 8);
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    (**(code **)(**(int **)(puVar5 + 0x78) + 4))
+              (*(int **)(puVar5 + 0x78),*(undefined4 *)&pTVar3->field_0x48);
+    uVar2 = *(undefined1 *)(*(int *)&pTVar3->field_0x48 + 8);
   }
   return (bool)uVar2;
 }
 
 
 // --- ProcessPlayerSLogicFrmRightFlankAttack  @006959d0  body=245  c=0/6 ---
-//   callees: FUN_004a2144, FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection, ValidatePlayerHandle
+//   callees: FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection, ValidatePlayerHandle, _Vector_Init3Reversed
 
 
 /* DWS-native: function ProcessPlayerSLogicFrmRightFlankAttack(plhandle: Integer; posx: Float; posy:
@@ -594,55 +614,57 @@ ProcessPlayerSLogicFrmRightFlankAttack
 {
   int iVar1;
   undefined1 uVar2;
-  undefined *puVar3;
-  TPlayer *pTVar4;
+  DMScriptRoot *root;
+  TPlayer *pTVar3;
+  TGameSubManager *pTVar4;
+  undefined *puVar5;
   undefined4 local_10;
   undefined4 local_c;
   undefined4 local_8;
   
-  puVar3 = GetDMScriptRoot();
-  pTVar4 = ValidatePlayerHandle(puVar3,plhandle);
-  if (pTVar4 == (TPlayer *)0x0) {
+  root = GetDMScriptRoot();
+  pTVar3 = ValidatePlayerHandle((undefined *)root,plhandle);
+  if (pTVar3 == (TPlayer *)0x0) {
     uVar2 = 0;
   }
   else {
-    FUN_0079b1e0(*(undefined4 *)&pTVar4->field_0x48);
-    FUN_0079b24c(*(undefined4 *)&pTVar4->field_0x48);
-    FUN_004a2144(&local_10);
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    iVar1 = *(int *)(puVar3 + 0x60);
+    FUN_0079b1e0(*(undefined4 *)&pTVar3->field_0x48);
+    FUN_0079b24c(*(undefined4 *)&pTVar3->field_0x48);
+    _Vector_Init3Reversed(&local_10);
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    iVar1 = *(int *)(puVar5 + 0x60);
     *(undefined4 *)(iVar1 + 0x28) = local_10;
     *(undefined4 *)(iVar1 + 0x2c) = local_c;
     *(undefined4 *)(iVar1 + 0x30) = local_8;
-    FUN_004a2144(&local_10);
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    iVar1 = *(int *)(puVar3 + 0x60);
+    _Vector_Init3Reversed(&local_10);
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    iVar1 = *(int *)(puVar5 + 0x60);
     *(undefined4 *)(iVar1 + 0x10) = local_10;
     *(undefined4 *)(iVar1 + 0x14) = local_c;
     *(undefined4 *)(iVar1 + 0x18) = local_8;
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    uVar2 = *(undefined1 *)(*(int *)(puVar3 + 0x60) + 0x1c);
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    *(bool *)(*(int *)(puVar3 + 0x60) + 0x1c) = usedirection;
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    (**(code **)(**(int **)(puVar3 + 0x60) + 4))
-              (*(int **)(puVar3 + 0x60),*(undefined4 *)&pTVar4->field_0x48);
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    *(undefined1 *)(*(int *)(puVar3 + 0x60) + 0x1c) = uVar2;
-    uVar2 = *(undefined1 *)(*(int *)&pTVar4->field_0x48 + 8);
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    uVar2 = *(undefined1 *)(*(int *)(puVar5 + 0x60) + 0x1c);
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    *(bool *)(*(int *)(puVar5 + 0x60) + 0x1c) = usedirection;
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    (**(code **)(**(int **)(puVar5 + 0x60) + 4))
+              (*(int **)(puVar5 + 0x60),*(undefined4 *)&pTVar3->field_0x48);
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    *(undefined1 *)(*(int *)(puVar5 + 0x60) + 0x1c) = uVar2;
+    uVar2 = *(undefined1 *)(*(int *)&pTVar3->field_0x48 + 8);
   }
   return (bool)uVar2;
 }
 
 
 // --- ProcessPlayerSLogicFrmRightFlankDefence  @006958d8  body=245  c=0/6 ---
-//   callees: FUN_004a2144, FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection, ValidatePlayerHandle
+//   callees: FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection, ValidatePlayerHandle, _Vector_Init3Reversed
 
 
 /* DWS-native: function ProcessPlayerSLogicFrmRightFlankDefence(plhandle: Integer; posx: Float;
@@ -655,55 +677,57 @@ ProcessPlayerSLogicFrmRightFlankDefence
 {
   int iVar1;
   undefined1 uVar2;
-  undefined *puVar3;
-  TPlayer *pTVar4;
+  DMScriptRoot *root;
+  TPlayer *pTVar3;
+  TGameSubManager *pTVar4;
+  undefined *puVar5;
   undefined4 local_10;
   undefined4 local_c;
   undefined4 local_8;
   
-  puVar3 = GetDMScriptRoot();
-  pTVar4 = ValidatePlayerHandle(puVar3,plhandle);
-  if (pTVar4 == (TPlayer *)0x0) {
+  root = GetDMScriptRoot();
+  pTVar3 = ValidatePlayerHandle((undefined *)root,plhandle);
+  if (pTVar3 == (TPlayer *)0x0) {
     uVar2 = 0;
   }
   else {
-    FUN_0079b1e0(*(undefined4 *)&pTVar4->field_0x48);
-    FUN_0079b24c(*(undefined4 *)&pTVar4->field_0x48);
-    FUN_004a2144(&local_10);
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    iVar1 = *(int *)(puVar3 + 0x5c);
+    FUN_0079b1e0(*(undefined4 *)&pTVar3->field_0x48);
+    FUN_0079b24c(*(undefined4 *)&pTVar3->field_0x48);
+    _Vector_Init3Reversed(&local_10);
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    iVar1 = *(int *)(puVar5 + 0x5c);
     *(undefined4 *)(iVar1 + 0x28) = local_10;
     *(undefined4 *)(iVar1 + 0x2c) = local_c;
     *(undefined4 *)(iVar1 + 0x30) = local_8;
-    FUN_004a2144(&local_10);
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    iVar1 = *(int *)(puVar3 + 0x5c);
+    _Vector_Init3Reversed(&local_10);
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    iVar1 = *(int *)(puVar5 + 0x5c);
     *(undefined4 *)(iVar1 + 0x10) = local_10;
     *(undefined4 *)(iVar1 + 0x14) = local_c;
     *(undefined4 *)(iVar1 + 0x18) = local_8;
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    uVar2 = *(undefined1 *)(*(int *)(puVar3 + 0x5c) + 0x1c);
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    *(bool *)(*(int *)(puVar3 + 0x5c) + 0x1c) = usedirection;
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    (**(code **)(**(int **)(puVar3 + 0x5c) + 4))
-              (*(int **)(puVar3 + 0x5c),*(undefined4 *)&pTVar4->field_0x48);
-    puVar3 = GetDMScriptRoot();
-    puVar3 = GetPlayersCollection(puVar3);
-    *(undefined1 *)(*(int *)(puVar3 + 0x5c) + 0x1c) = uVar2;
-    uVar2 = *(undefined1 *)(*(int *)&pTVar4->field_0x48 + 8);
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    uVar2 = *(undefined1 *)(*(int *)(puVar5 + 0x5c) + 0x1c);
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    *(bool *)(*(int *)(puVar5 + 0x5c) + 0x1c) = usedirection;
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    (**(code **)(**(int **)(puVar5 + 0x5c) + 4))
+              (*(int **)(puVar5 + 0x5c),*(undefined4 *)&pTVar3->field_0x48);
+    pTVar4 = (TGameSubManager *)GetDMScriptRoot();
+    puVar5 = GetPlayersCollection(pTVar4);
+    *(undefined1 *)(*(int *)(puVar5 + 0x5c) + 0x1c) = uVar2;
+    uVar2 = *(undefined1 *)(*(int *)&pTVar3->field_0x48 + 8);
   }
   return (bool)uVar2;
 }
 
 
 // --- ProcessPlayerSLogicFrmRotate  @0069603c  body=129  c=0/5 ---
-//   callees: FUN_004a2144, FUN_007a1bb0, GetDMScriptRoot, GetPlayersCollection, ValidatePlayerHandle
+//   callees: FUN_007a1bb0, GetDMScriptRoot, GetPlayersCollection, ValidatePlayerHandle, _Vector_Init3Reversed
 
 
 /* DWS-native: procedure ProcessPlayerSLogicFrmRotate(plhandle: Integer; posx: Float; posy: Float;
@@ -715,27 +739,29 @@ ProcessPlayerSLogicFrmRotate
 
 {
   int iVar1;
-  undefined *puVar2;
-  TPlayer *pTVar3;
+  DMScriptRoot *root;
+  TPlayer *pTVar2;
+  TGameSubManager *submanager;
+  undefined *puVar3;
   undefined4 local_10;
   undefined4 local_c;
   undefined4 local_8;
   
-  puVar2 = GetDMScriptRoot();
-  pTVar3 = ValidatePlayerHandle(puVar2,plhandle);
-  if (pTVar3 != (TPlayer *)0x0) {
-    puVar2 = GetDMScriptRoot();
-    puVar2 = GetPlayersCollection(puVar2);
-    iVar1 = *(int *)(puVar2 + 0x7c);
-    FUN_004a2144(&local_10);
+  root = GetDMScriptRoot();
+  pTVar2 = ValidatePlayerHandle((undefined *)root,plhandle);
+  if (pTVar2 != (TPlayer *)0x0) {
+    submanager = (TGameSubManager *)GetDMScriptRoot();
+    puVar3 = GetPlayersCollection(submanager);
+    iVar1 = *(int *)(puVar3 + 0x7c);
+    _Vector_Init3Reversed(&local_10);
     *(undefined4 *)(iVar1 + 0x28) = local_10;
     *(undefined4 *)(iVar1 + 0x2c) = local_c;
     *(undefined4 *)(iVar1 + 0x30) = local_8;
-    FUN_004a2144(&local_10);
+    _Vector_Init3Reversed(&local_10);
     *(undefined4 *)(iVar1 + 0x10) = local_10;
     *(undefined4 *)(iVar1 + 0x14) = local_c;
     *(undefined4 *)(iVar1 + 0x18) = local_8;
-    FUN_007a1bb0(iVar1,*(undefined4 *)&pTVar3->field_0x48,changepos);
+    FUN_007a1bb0(iVar1,*(undefined4 *)&pTVar2->field_0x48,changepos);
   }
   return;
 }

@@ -32,12 +32,12 @@
 void __stdcall LanSetClientPlayerNameByIndex(int aindex,char *aname)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   uint uVar2;
   int iVar3;
   
-  puVar1 = GetDMScriptRoot();
-  uVar2 = FUN_005bab34(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c));
+  pDVar1 = GetDMScriptRoot();
+  uVar2 = FUN_005bab34(pDVar1->submanager->record_manager);
   if ((int)uVar2 < 0) {
     if ((int)uVar2 >> 0x1f < 1) {
       return;
@@ -46,8 +46,8 @@ void __stdcall LanSetClientPlayerNameByIndex(int aindex,char *aname)
   else if (uVar2 <= (uint)aindex) {
     return;
   }
-  puVar1 = GetDMScriptRoot();
-  iVar3 = FUN_005baae0(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),aindex);
+  pDVar1 = GetDMScriptRoot();
+  iVar3 = FUN_005baae0(pDVar1->submanager->record_manager,aindex);
   _System_LStrAsg((char **)(iVar3 + 4),aname);
   return;
 }
@@ -62,10 +62,10 @@ void __stdcall LanSetClientPlayerNameByIndex(int aindex,char *aname)
 void __stdcall LanSetCustErrCode(int val)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  *(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0xd0) = val;
+  pDVar1 = GetDMScriptRoot();
+  *(int *)&pDVar1->submanager->record_manager->field_0xd0 = val;
   return;
 }
 
@@ -79,10 +79,10 @@ void __stdcall LanSetCustErrCode(int val)
 void __stdcall LanSetCustErrHandler(bool val)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  *(bool *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0xc9) = val;
+  pDVar1 = GetDMScriptRoot();
+  pDVar1->submanager->record_manager->field_0xc9 = val;
   return;
 }
 
@@ -96,10 +96,10 @@ void __stdcall LanSetCustErrHandler(bool val)
 void __stdcall LanSetMyCDKey(char *akey)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  _System_LStrAsg((char **)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x94),akey);
+  pDVar1 = GetDMScriptRoot();
+  _System_LStrAsg((char **)&pDVar1->submanager->record_manager->field_0x94,akey);
   return;
 }
 
@@ -113,10 +113,10 @@ void __stdcall LanSetMyCDKey(char *akey)
 void __stdcall LanSetMyCountry(char *acountry)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  _System_LStrAsg((char **)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x90),acountry);
+  pDVar1 = GetDMScriptRoot();
+  _System_LStrAsg((char **)&pDVar1->submanager->record_manager->field_0x90,acountry);
   return;
 }
 
@@ -130,10 +130,10 @@ void __stdcall LanSetMyCountry(char *acountry)
 void __stdcall LanSetMyEmail(char *aemail)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  _System_LStrAsg((char **)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x88),aemail);
+  pDVar1 = GetDMScriptRoot();
+  _System_LStrAsg((char **)&pDVar1->submanager->record_manager->field_0x88,aemail);
   return;
 }
 
@@ -147,10 +147,10 @@ void __stdcall LanSetMyEmail(char *aemail)
 void __stdcall LanSetMyNick(char *anick)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_005b72c8(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),anick);
+  pDVar1 = GetDMScriptRoot();
+  FUN_005b72c8(pDVar1->submanager->record_manager,anick);
   return;
 }
 
@@ -164,10 +164,10 @@ void __stdcall LanSetMyNick(char *anick)
 void __stdcall LanSetMyPassword(char *apassword)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  _System_LStrAsg((char **)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x8c),apassword);
+  pDVar1 = GetDMScriptRoot();
+  _System_LStrAsg((char **)&pDVar1->submanager->record_manager->field_0x8c,apassword);
   return;
 }
 
@@ -181,10 +181,10 @@ void __stdcall LanSetMyPassword(char *apassword)
 void __stdcall LanSetMyProfInfo(char *ainfo)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  _System_LStrAsg((char **)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0xc0),ainfo);
+  pDVar1 = GetDMScriptRoot();
+  _System_LStrAsg((char **)&pDVar1->submanager->record_manager->field_0xc0,ainfo);
   return;
 }
 
@@ -198,10 +198,10 @@ void __stdcall LanSetMyProfInfo(char *ainfo)
 void __stdcall LanSetNoDelayOption(bool opt)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_005ba098(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),opt);
+  pDVar1 = GetDMScriptRoot();
+  FUN_005ba098(pDVar1->submanager->record_manager,opt);
   return;
 }
 
@@ -215,12 +215,12 @@ void __stdcall LanSetNoDelayOption(bool opt)
 void __stdcall LanSetOptimizedMinMaxFloat(float min,float max)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  *(float *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x140) = min;
-  puVar1 = GetDMScriptRoot();
-  *(float *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x144) = max;
+  pDVar1 = GetDMScriptRoot();
+  *(float *)(pDVar1->submanager->record_manager + 1) = min;
+  pDVar1 = GetDMScriptRoot();
+  *(float *)&pDVar1->submanager->record_manager[1].field_0x4 = max;
   return;
 }
 
@@ -248,10 +248,10 @@ void __stdcall LanSetOptimizedMinMaxFloatDef(float min,float max)
 void __stdcall LanSetOptimizedPackage(int val)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  *(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x13c) = val;
+  pDVar1 = GetDMScriptRoot();
+  *(int *)&pDVar1->submanager->record_manager->field_0x13c = val;
   return;
 }
 
@@ -278,10 +278,10 @@ void __stdcall LanSetOptimizedPackageDef(int val)
 void __stdcall LanSetSendDataThreadDeltaPriority(int deltapriority)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  *(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0xc4) + 0x48) = deltapriority;
+  pDVar1 = GetDMScriptRoot();
+  *(int *)(*(int *)&pDVar1->submanager->record_manager->field_0xc4 + 0x48) = deltapriority;
   return;
 }
 
@@ -295,10 +295,10 @@ void __stdcall LanSetSendDataThreadDeltaPriority(int deltapriority)
 void __stdcall LanSetSendDataThreadEnabled(bool threadsenabled)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  *(bool *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x6c) + 0x133) = threadsenabled;
+  pDVar1 = GetDMScriptRoot();
+  pDVar1->submanager->record_manager->field_0x133 = threadsenabled;
   return;
 }
 

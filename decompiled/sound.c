@@ -33,11 +33,11 @@
 float __stdcall GetSoundManagerHeightFactor(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   float fVar2;
   
-  puVar1 = GetDMScriptRoot();
-  fVar2 = (float)FUN_008353f8(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x88));
+  pDVar1 = GetDMScriptRoot();
+  fVar2 = (float)FUN_008353f8(*(undefined4 *)&pDVar1->submanager->field_0x88);
   return fVar2;
 }
 
@@ -51,11 +51,11 @@ float __stdcall GetSoundManagerHeightFactor(void)
 int __stdcall GetSoundManagerListenerHandle(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00835268(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x88));
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00835268(*(undefined4 *)&pDVar1->submanager->field_0x88);
   return iVar2;
 }
 
@@ -70,49 +70,49 @@ bool __stdcall GetSoundManagerMuteMode(char *svolumegroup)
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   undefined4 uVar4;
   undefined1 unaff_BL;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_008351cc(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x88));
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_008351cc(*(undefined4 *)&pDVar2->submanager->field_0x88);
   if (iVar3 == 0) {
     unaff_BL = 0;
   }
   else {
     bVar1 = _System_LStrEqu(svolumegroup,"svgMusic");
     if (bVar1) {
-      puVar2 = GetDMScriptRoot();
-      uVar4 = FUN_008351cc(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x88));
+      pDVar2 = GetDMScriptRoot();
+      uVar4 = FUN_008351cc(*(undefined4 *)&pDVar2->submanager->field_0x88);
       unaff_BL = FUN_005167b8(uVar4,2,0);
     }
     else {
       bVar1 = _System_LStrEqu(svolumegroup,"svgAmbient");
       if (bVar1) {
-        puVar2 = GetDMScriptRoot();
-        uVar4 = FUN_008351cc(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x88));
+        pDVar2 = GetDMScriptRoot();
+        uVar4 = FUN_008351cc(*(undefined4 *)&pDVar2->submanager->field_0x88);
         unaff_BL = FUN_005167b8(uVar4,1,0);
       }
       else {
         bVar1 = _System_LStrEqu(svolumegroup,"svgSFX");
         if (bVar1) {
-          puVar2 = GetDMScriptRoot();
-          uVar4 = FUN_008351cc(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x88));
+          pDVar2 = GetDMScriptRoot();
+          uVar4 = FUN_008351cc(*(undefined4 *)&pDVar2->submanager->field_0x88);
           unaff_BL = FUN_005167b8(uVar4,0,0);
         }
         else {
           bVar1 = _System_LStrEqu(svolumegroup,"svgVoice");
           if (bVar1) {
-            puVar2 = GetDMScriptRoot();
-            uVar4 = FUN_008351cc(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x88));
+            pDVar2 = GetDMScriptRoot();
+            uVar4 = FUN_008351cc(*(undefined4 *)&pDVar2->submanager->field_0x88);
             unaff_BL = FUN_005167b8(uVar4,4,0);
           }
           else {
             bVar1 = _System_LStrEqu(svolumegroup,"svgInterface");
             if (bVar1) {
-              puVar2 = GetDMScriptRoot();
-              uVar4 = FUN_008351cc(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x88));
+              pDVar2 = GetDMScriptRoot();
+              uVar4 = FUN_008351cc(*(undefined4 *)&pDVar2->submanager->field_0x88);
               unaff_BL = FUN_005167b8(uVar4,3,0);
             }
           }
@@ -135,48 +135,48 @@ bool __stdcall GetSoundManagerPauseMode(char *svolumegroup)
 {
   bool bVar1;
   undefined1 uVar2;
-  undefined *puVar3;
+  DMScriptRoot *pDVar3;
   int iVar4;
   undefined4 uVar5;
   
-  puVar3 = GetDMScriptRoot();
-  iVar4 = FUN_008351cc(*(undefined4 *)(*(int *)(puVar3 + 0x4c) + 0x88));
+  pDVar3 = GetDMScriptRoot();
+  iVar4 = FUN_008351cc(*(undefined4 *)&pDVar3->submanager->field_0x88);
   if (iVar4 == 0) {
     uVar2 = 0;
   }
   else {
     bVar1 = _System_LStrEqu(svolumegroup,"svgMusic");
     if (bVar1) {
-      puVar3 = GetDMScriptRoot();
-      uVar5 = FUN_008351cc(*(undefined4 *)(*(int *)(puVar3 + 0x4c) + 0x88));
+      pDVar3 = GetDMScriptRoot();
+      uVar5 = FUN_008351cc(*(undefined4 *)&pDVar3->submanager->field_0x88);
       uVar2 = FUN_005167b8(uVar5,2,1);
     }
     else {
       bVar1 = _System_LStrEqu(svolumegroup,"svgAmbient");
       if (bVar1) {
-        puVar3 = GetDMScriptRoot();
-        uVar5 = FUN_008351cc(*(undefined4 *)(*(int *)(puVar3 + 0x4c) + 0x88));
+        pDVar3 = GetDMScriptRoot();
+        uVar5 = FUN_008351cc(*(undefined4 *)&pDVar3->submanager->field_0x88);
         uVar2 = FUN_005167b8(uVar5,1,1);
       }
       else {
         bVar1 = _System_LStrEqu(svolumegroup,"svgSFX");
         if (bVar1) {
-          puVar3 = GetDMScriptRoot();
-          uVar5 = FUN_008351cc(*(undefined4 *)(*(int *)(puVar3 + 0x4c) + 0x88));
+          pDVar3 = GetDMScriptRoot();
+          uVar5 = FUN_008351cc(*(undefined4 *)&pDVar3->submanager->field_0x88);
           uVar2 = FUN_005167b8(uVar5,0,1);
         }
         else {
           bVar1 = _System_LStrEqu(svolumegroup,"svgVoice");
           if (bVar1) {
-            puVar3 = GetDMScriptRoot();
-            uVar5 = FUN_008351cc(*(undefined4 *)(*(int *)(puVar3 + 0x4c) + 0x88));
+            pDVar3 = GetDMScriptRoot();
+            uVar5 = FUN_008351cc(*(undefined4 *)&pDVar3->submanager->field_0x88);
             uVar2 = FUN_005167b8(uVar5,4,1);
           }
           else {
             bVar1 = _System_LStrEqu(svolumegroup,"svgInterface");
             if (bVar1) {
-              puVar3 = GetDMScriptRoot();
-              uVar5 = FUN_008351cc(*(undefined4 *)(*(int *)(puVar3 + 0x4c) + 0x88));
+              pDVar3 = GetDMScriptRoot();
+              uVar5 = FUN_008351cc(*(undefined4 *)&pDVar3->submanager->field_0x88);
               uVar2 = FUN_005167b8(uVar5,3,1);
             }
             else {
@@ -200,11 +200,11 @@ bool __stdcall GetSoundManagerPauseMode(char *svolumegroup)
 float __stdcall GetSoundManagerScaleFactor(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   float fVar2;
   
-  puVar1 = GetDMScriptRoot();
-  fVar2 = (float)FUN_00835438(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x88));
+  pDVar1 = GetDMScriptRoot();
+  fVar2 = (float)FUN_00835438(*(undefined4 *)&pDVar1->submanager->field_0x88);
   return fVar2;
 }
 
@@ -218,12 +218,12 @@ float __stdcall GetSoundManagerScaleFactor(void)
 void __stdcall SetSoundManagerHeightFactor(float afactor)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   undefined4 extraout_ECX;
   undefined4 extraout_EDX;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_0083541c(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x88),extraout_EDX,extraout_ECX,afactor);
+  pDVar1 = GetDMScriptRoot();
+  FUN_0083541c(*(undefined4 *)&pDVar1->submanager->field_0x88,extraout_EDX,extraout_ECX,afactor);
   return;
 }
 
@@ -238,7 +238,7 @@ void __stdcall SetSoundManagerMuteMode(char *svolumegroup,bool amute)
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   undefined3 extraout_var;
   undefined4 uVar4;
@@ -248,46 +248,46 @@ void __stdcall SetSoundManagerMuteMode(char *svolumegroup,bool amute)
   undefined3 extraout_var_02;
   undefined3 extraout_var_03;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_008351cc(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x88));
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_008351cc(*(undefined4 *)&pDVar2->submanager->field_0x88);
   if (iVar3 != 0) {
     bVar1 = _System_LStrEqu(svolumegroup,"svgMusic");
     if (bVar1) {
       uVar4 = CONCAT31(extraout_var,amute);
-      puVar2 = GetDMScriptRoot();
-      uVar5 = FUN_008351cc(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x88));
+      pDVar2 = GetDMScriptRoot();
+      uVar5 = FUN_008351cc(*(undefined4 *)&pDVar2->submanager->field_0x88);
       FUN_005167d8(uVar5,2,0,uVar4);
     }
     else {
       bVar1 = _System_LStrEqu(svolumegroup,"svgAmbient");
       if (bVar1) {
         uVar4 = CONCAT31(extraout_var_00,amute);
-        puVar2 = GetDMScriptRoot();
-        uVar5 = FUN_008351cc(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x88));
+        pDVar2 = GetDMScriptRoot();
+        uVar5 = FUN_008351cc(*(undefined4 *)&pDVar2->submanager->field_0x88);
         FUN_005167d8(uVar5,1,0,uVar4);
       }
       else {
         bVar1 = _System_LStrEqu(svolumegroup,"svgSFX");
         if (bVar1) {
           uVar4 = CONCAT31(extraout_var_01,amute);
-          puVar2 = GetDMScriptRoot();
-          uVar5 = FUN_008351cc(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x88));
+          pDVar2 = GetDMScriptRoot();
+          uVar5 = FUN_008351cc(*(undefined4 *)&pDVar2->submanager->field_0x88);
           FUN_005167d8(uVar5,0,0,uVar4);
         }
         else {
           bVar1 = _System_LStrEqu(svolumegroup,"svgVoice");
           if (bVar1) {
             uVar4 = CONCAT31(extraout_var_02,amute);
-            puVar2 = GetDMScriptRoot();
-            uVar5 = FUN_008351cc(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x88));
+            pDVar2 = GetDMScriptRoot();
+            uVar5 = FUN_008351cc(*(undefined4 *)&pDVar2->submanager->field_0x88);
             FUN_005167d8(uVar5,4,0,uVar4);
           }
           else {
             bVar1 = _System_LStrEqu(svolumegroup,"svgInterface");
             if (bVar1) {
               uVar4 = CONCAT31(extraout_var_03,amute);
-              puVar2 = GetDMScriptRoot();
-              uVar5 = FUN_008351cc(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x88));
+              pDVar2 = GetDMScriptRoot();
+              uVar5 = FUN_008351cc(*(undefined4 *)&pDVar2->submanager->field_0x88);
               FUN_005167d8(uVar5,3,0,uVar4);
             }
           }
@@ -309,7 +309,7 @@ void __stdcall SetSoundManagerPauseMode(char *svolumegroup,bool apause)
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   undefined3 extraout_var;
   undefined4 uVar4;
@@ -319,46 +319,46 @@ void __stdcall SetSoundManagerPauseMode(char *svolumegroup,bool apause)
   undefined3 extraout_var_02;
   undefined3 extraout_var_03;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_008351cc(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x88));
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_008351cc(*(undefined4 *)&pDVar2->submanager->field_0x88);
   if (iVar3 != 0) {
     bVar1 = _System_LStrEqu(svolumegroup,"svgMusic");
     if (bVar1) {
       uVar4 = CONCAT31(extraout_var,apause);
-      puVar2 = GetDMScriptRoot();
-      uVar5 = FUN_008351cc(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x88));
+      pDVar2 = GetDMScriptRoot();
+      uVar5 = FUN_008351cc(*(undefined4 *)&pDVar2->submanager->field_0x88);
       FUN_005167d8(uVar5,2,1,uVar4);
     }
     else {
       bVar1 = _System_LStrEqu(svolumegroup,"svgAmbient");
       if (bVar1) {
         uVar4 = CONCAT31(extraout_var_00,apause);
-        puVar2 = GetDMScriptRoot();
-        uVar5 = FUN_008351cc(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x88));
+        pDVar2 = GetDMScriptRoot();
+        uVar5 = FUN_008351cc(*(undefined4 *)&pDVar2->submanager->field_0x88);
         FUN_005167d8(uVar5,1,1,uVar4);
       }
       else {
         bVar1 = _System_LStrEqu(svolumegroup,"svgSFX");
         if (bVar1) {
           uVar4 = CONCAT31(extraout_var_01,apause);
-          puVar2 = GetDMScriptRoot();
-          uVar5 = FUN_008351cc(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x88));
+          pDVar2 = GetDMScriptRoot();
+          uVar5 = FUN_008351cc(*(undefined4 *)&pDVar2->submanager->field_0x88);
           FUN_005167d8(uVar5,0,1,uVar4);
         }
         else {
           bVar1 = _System_LStrEqu(svolumegroup,"svgVoice");
           if (bVar1) {
             uVar4 = CONCAT31(extraout_var_02,apause);
-            puVar2 = GetDMScriptRoot();
-            uVar5 = FUN_008351cc(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x88));
+            pDVar2 = GetDMScriptRoot();
+            uVar5 = FUN_008351cc(*(undefined4 *)&pDVar2->submanager->field_0x88);
             FUN_005167d8(uVar5,4,1,uVar4);
           }
           else {
             bVar1 = _System_LStrEqu(svolumegroup,"svgInterface");
             if (bVar1) {
               uVar4 = CONCAT31(extraout_var_03,apause);
-              puVar2 = GetDMScriptRoot();
-              uVar5 = FUN_008351cc(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x88));
+              pDVar2 = GetDMScriptRoot();
+              uVar5 = FUN_008351cc(*(undefined4 *)&pDVar2->submanager->field_0x88);
               FUN_005167d8(uVar5,3,1,uVar4);
             }
           }
@@ -379,18 +379,18 @@ void __stdcall SetSoundManagerPauseMode(char *svolumegroup,bool apause)
 void __stdcall SetSoundManagerScaleFactor(float afactor)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   undefined4 extraout_ECX;
   undefined4 extraout_EDX;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_0083545c(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x88),extraout_EDX,extraout_ECX,afactor);
+  pDVar1 = GetDMScriptRoot();
+  FUN_0083545c(*(undefined4 *)&pDVar1->submanager->field_0x88,extraout_EDX,extraout_ECX,afactor);
   return;
 }
 
 
 // --- SoundManagerPreloadAmbientThreads  @006bc80c  body=224  c=0/8 ---
-//   callees: FUN_00425ddc, FUN_00514d0c, FUN_007102a4, FUN_00834e0c, FUN_008351cc, FUN_00836280, FUN_008364a4, GetDMScriptRoot
+//   callees: FUN_00514d0c, FUN_007102a4, FUN_00834e0c, FUN_008351cc, FUN_00836280, FUN_008364a4, GetDMScriptRoot, _Collection_Count
 
 
 /* DWS-native: function SoundManagerPreloadAmbientThreads: Boolean */
@@ -399,7 +399,7 @@ bool __stdcall SoundManagerPreloadAmbientThreads(void)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   undefined4 uVar4;
   int iVar5;
@@ -407,34 +407,34 @@ bool __stdcall SoundManagerPreloadAmbientThreads(void)
   int iVar7;
   int *piVar8;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_008351cc(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x88));
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_008351cc(*(undefined4 *)&pDVar2->submanager->field_0x88);
   if (iVar3 != 0) {
-    puVar2 = GetDMScriptRoot();
-    FUN_007102a4(*(undefined4 *)(puVar2 + 0x4c));
+    pDVar2 = GetDMScriptRoot();
+    FUN_007102a4(pDVar2->submanager);
     iVar3 = FUN_008364a4();
     iVar3 = iVar3 + -1;
     if (-1 < iVar3) {
       do {
-        puVar2 = GetDMScriptRoot();
-        uVar4 = FUN_007102a4(*(undefined4 *)(puVar2 + 0x4c));
+        pDVar2 = GetDMScriptRoot();
+        uVar4 = FUN_007102a4(pDVar2->submanager);
         iVar5 = FUN_00836280(uVar4,iVar3);
-        iVar6 = FUN_00425ddc(*(undefined4 *)(iVar5 + 8));
+        iVar6 = _Collection_Count(*(undefined4 *)(iVar5 + 8));
         iVar6 = iVar6 + -1;
         if (-1 < iVar6) {
           do {
             iVar7 = FUN_00834e0c(*(undefined4 *)(iVar5 + 8),iVar6);
             uVar4 = *(undefined4 *)(iVar7 + 0x10);
-            puVar2 = GetDMScriptRoot();
-            iVar7 = FUN_007102a4(*(undefined4 *)(puVar2 + 0x4c));
+            pDVar2 = GetDMScriptRoot();
+            iVar7 = FUN_007102a4(pDVar2->submanager);
             iVar7 = FUN_00514d0c(*(undefined4 *)(*(int *)(iVar7 + 0x10) + 0x30),uVar4);
             if (iVar7 != 0) {
-              puVar2 = GetDMScriptRoot();
-              piVar8 = (int *)FUN_008351cc(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x88));
+              pDVar2 = GetDMScriptRoot();
+              piVar8 = (int *)FUN_008351cc(*(undefined4 *)&pDVar2->submanager->field_0x88);
               cVar1 = (**(code **)(*piVar8 + 0x44))(piVar8,*(undefined4 *)(iVar7 + 0x14));
               if (cVar1 == '\0') {
-                puVar2 = GetDMScriptRoot();
-                piVar8 = (int *)FUN_008351cc(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x88));
+                pDVar2 = GetDMScriptRoot();
+                piVar8 = (int *)FUN_008351cc(*(undefined4 *)&pDVar2->submanager->field_0x88);
                 (**(code **)(*piVar8 + 0x48))(piVar8,iVar7);
               }
             }
@@ -459,17 +459,17 @@ bool __stdcall SoundManagerPreloadLibrary(char *slibrary)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   int iVar4;
   int iVar5;
   int *piVar6;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00862030(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x78),slibrary);
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_00862030(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x78),slibrary);
   if (iVar3 != 0) {
-    puVar2 = GetDMScriptRoot();
-    iVar4 = FUN_008351cc(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x88));
+    pDVar2 = GetDMScriptRoot();
+    iVar4 = FUN_008351cc(*(undefined4 *)&pDVar2->submanager->field_0x88);
     if (iVar4 != 0) {
       iVar4 = FUN_00861964(*(undefined4 *)(iVar3 + 0xc));
       iVar4 = iVar4 + -1;
@@ -477,12 +477,12 @@ bool __stdcall SoundManagerPreloadLibrary(char *slibrary)
         do {
           iVar5 = FUN_008618dc(*(undefined4 *)(iVar3 + 0xc),iVar4);
           if (iVar5 != 0) {
-            puVar2 = GetDMScriptRoot();
-            piVar6 = (int *)FUN_008351cc(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x88));
+            pDVar2 = GetDMScriptRoot();
+            piVar6 = (int *)FUN_008351cc(*(undefined4 *)&pDVar2->submanager->field_0x88);
             cVar1 = (**(code **)(*piVar6 + 0x44))(piVar6,*(undefined4 *)(iVar5 + 0x14));
             if (cVar1 == '\0') {
-              puVar2 = GetDMScriptRoot();
-              piVar6 = (int *)FUN_008351cc(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x88));
+              pDVar2 = GetDMScriptRoot();
+              piVar6 = (int *)FUN_008351cc(*(undefined4 *)&pDVar2->submanager->field_0x88);
               (**(code **)(*piVar6 + 0x48))(piVar6,iVar5);
               *(undefined1 *)(iVar5 + 0x45) = 1;
             }
@@ -506,31 +506,31 @@ bool __stdcall SoundManagerPreloadSource(char *slibrary,char *ssoundname)
 
 {
   char cVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   int iVar4;
   int *piVar5;
   undefined1 local_5;
   
   local_5 = 0;
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00862030(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x78),slibrary);
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_00862030(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x78),slibrary);
   if (iVar3 != 0) {
-    puVar2 = GetDMScriptRoot();
-    iVar4 = FUN_008351cc(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x88));
+    pDVar2 = GetDMScriptRoot();
+    iVar4 = FUN_008351cc(*(undefined4 *)&pDVar2->submanager->field_0x88);
     if (iVar4 != 0) {
       iVar3 = FUN_00514d0c(*(undefined4 *)(*(int *)(iVar3 + 0xc) + 0x30),ssoundname);
       if (iVar3 != 0) {
-        puVar2 = GetDMScriptRoot();
-        piVar5 = (int *)FUN_008351cc(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x88));
+        pDVar2 = GetDMScriptRoot();
+        piVar5 = (int *)FUN_008351cc(*(undefined4 *)&pDVar2->submanager->field_0x88);
         cVar1 = (**(code **)(*piVar5 + 0x44))(piVar5,*(undefined4 *)(iVar3 + 0x14));
         if (cVar1 == '\0') {
-          puVar2 = GetDMScriptRoot();
-          piVar5 = (int *)FUN_008351cc(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x88));
+          pDVar2 = GetDMScriptRoot();
+          piVar5 = (int *)FUN_008351cc(*(undefined4 *)&pDVar2->submanager->field_0x88);
           (**(code **)(*piVar5 + 0x48))(piVar5,iVar3);
         }
-        puVar2 = GetDMScriptRoot();
-        piVar5 = (int *)FUN_008351cc(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x88));
+        pDVar2 = GetDMScriptRoot();
+        piVar5 = (int *)FUN_008351cc(*(undefined4 *)&pDVar2->submanager->field_0x88);
         local_5 = (**(code **)(*piVar5 + 0x44))(piVar5,*(undefined4 *)(iVar3 + 0x14));
         *(undefined1 *)(iVar3 + 0x45) = 1;
       }
@@ -541,7 +541,7 @@ bool __stdcall SoundManagerPreloadSource(char *slibrary,char *ssoundname)
 
 
 // --- SoundManagerRequestAmbientThreads  @006bc8ec  body=132  c=0/7 ---
-//   callees: FUN_00425ddc, FUN_00514d0c, FUN_007102a4, FUN_00834e0c, FUN_00836280, FUN_008364a4, GetDMScriptRoot
+//   callees: FUN_00514d0c, FUN_007102a4, FUN_00834e0c, FUN_00836280, FUN_008364a4, GetDMScriptRoot, _Collection_Count
 
 
 /* DWS-native: function SoundManagerRequestAmbientThreads(): Boolean */
@@ -549,30 +549,30 @@ bool __stdcall SoundManagerPreloadSource(char *slibrary,char *ssoundname)
 bool __stdcall SoundManagerRequestAmbientThreads(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   undefined4 uVar3;
   int iVar4;
   int iVar5;
   int iVar6;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_007102a4(*(undefined4 *)(puVar1 + 0x4c));
+  pDVar1 = GetDMScriptRoot();
+  FUN_007102a4(pDVar1->submanager);
   iVar2 = FUN_008364a4();
   iVar2 = iVar2 + -1;
   if (-1 < iVar2) {
     do {
-      puVar1 = GetDMScriptRoot();
-      uVar3 = FUN_007102a4(*(undefined4 *)(puVar1 + 0x4c));
+      pDVar1 = GetDMScriptRoot();
+      uVar3 = FUN_007102a4(pDVar1->submanager);
       iVar4 = FUN_00836280(uVar3,iVar2);
-      iVar5 = FUN_00425ddc(*(undefined4 *)(iVar4 + 8));
+      iVar5 = _Collection_Count(*(undefined4 *)(iVar4 + 8));
       iVar5 = iVar5 + -1;
       if (-1 < iVar5) {
         do {
           iVar6 = FUN_00834e0c(*(undefined4 *)(iVar4 + 8),iVar5);
           uVar3 = *(undefined4 *)(iVar6 + 0x10);
-          puVar1 = GetDMScriptRoot();
-          iVar6 = FUN_007102a4(*(undefined4 *)(puVar1 + 0x4c));
+          pDVar1 = GetDMScriptRoot();
+          iVar6 = FUN_007102a4(pDVar1->submanager);
           iVar6 = FUN_00514d0c(*(undefined4 *)(*(int *)(iVar6 + 0x10) + 0x30),uVar3);
           if (iVar6 != 0) {
             *(undefined1 *)(iVar6 + 0x45) = 1;
@@ -596,11 +596,11 @@ bool __stdcall SoundManagerRequestAmbientThreads(void)
 bool __stdcall SoundManagerRequestSource(char *slibrary,char *ssoundname)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00862030(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x78),slibrary);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00862030(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x50 + 0x78),slibrary);
   if (iVar2 != 0) {
     iVar2 = FUN_00514d0c(*(undefined4 *)(*(int *)(iVar2 + 0xc) + 0x30),ssoundname);
     if (iVar2 != 0) {
@@ -612,7 +612,7 @@ bool __stdcall SoundManagerRequestSource(char *slibrary,char *ssoundname)
 
 
 // --- SoundManagerUnloadAmbientThreads  @006bc970  body=135  c=0/8 ---
-//   callees: FUN_00425ddc, FUN_00514c80, FUN_00514d0c, FUN_007102a4, FUN_00834e0c, FUN_00836280, FUN_008364a4, GetDMScriptRoot
+//   callees: FUN_00514c80, FUN_00514d0c, FUN_007102a4, FUN_00834e0c, FUN_00836280, FUN_008364a4, GetDMScriptRoot, _Collection_Count
 
 
 /* DWS-native: function SoundManagerUnloadAmbientThreads(): Boolean */
@@ -620,30 +620,30 @@ bool __stdcall SoundManagerRequestSource(char *slibrary,char *ssoundname)
 bool __stdcall SoundManagerUnloadAmbientThreads(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   undefined4 uVar3;
   int iVar4;
   int iVar5;
   int iVar6;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_007102a4(*(undefined4 *)(puVar1 + 0x4c));
+  pDVar1 = GetDMScriptRoot();
+  FUN_007102a4(pDVar1->submanager);
   iVar2 = FUN_008364a4();
   iVar2 = iVar2 + -1;
   if (-1 < iVar2) {
     do {
-      puVar1 = GetDMScriptRoot();
-      uVar3 = FUN_007102a4(*(undefined4 *)(puVar1 + 0x4c));
+      pDVar1 = GetDMScriptRoot();
+      uVar3 = FUN_007102a4(pDVar1->submanager);
       iVar4 = FUN_00836280(uVar3,iVar2);
-      iVar5 = FUN_00425ddc(*(undefined4 *)(iVar4 + 8));
+      iVar5 = _Collection_Count(*(undefined4 *)(iVar4 + 8));
       iVar5 = iVar5 + -1;
       if (-1 < iVar5) {
         do {
           iVar6 = FUN_00834e0c(*(undefined4 *)(iVar4 + 8),iVar5);
           uVar3 = *(undefined4 *)(iVar6 + 0x10);
-          puVar1 = GetDMScriptRoot();
-          iVar6 = FUN_007102a4(*(undefined4 *)(puVar1 + 0x4c));
+          pDVar1 = GetDMScriptRoot();
+          iVar6 = FUN_007102a4(pDVar1->submanager);
           iVar6 = FUN_00514d0c(*(undefined4 *)(*(int *)(iVar6 + 0x10) + 0x30),uVar3);
           if (iVar6 != 0) {
             FUN_00514c80(iVar6,0);
@@ -667,13 +667,13 @@ bool __stdcall SoundManagerUnloadAmbientThreads(void)
 void __stdcall SoundManagerUnloadLibrary(char *slibrary)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   int iVar3;
   int iVar4;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00862030(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x78),slibrary);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00862030(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x50 + 0x78),slibrary);
   if (iVar2 != 0) {
     iVar3 = FUN_00861964(*(undefined4 *)(iVar2 + 0xc));
     iVar3 = iVar3 + -1;
@@ -700,11 +700,11 @@ void __stdcall SoundManagerUnloadLibrary(char *slibrary)
 void __stdcall SoundManagerUnloadSource(char *slibrary,char *ssoundname)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00862030(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x78),slibrary);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00862030(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x50 + 0x78),slibrary);
   if (iVar2 != 0) {
     iVar2 = FUN_00514d0c(*(undefined4 *)(*(int *)(iVar2 + 0xc) + 0x30),ssoundname);
     if (iVar2 != 0) {

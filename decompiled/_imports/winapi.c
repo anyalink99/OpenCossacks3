@@ -1,6 +1,6 @@
 // =============================================================== //
 // Bucket: _imports/winapi
-// Functions: 854
+// Functions: 878
 // =============================================================== //
 //
 // Table of contents:
@@ -594,12 +594,25 @@
 //   WriteFile                                                    @ 00401340  body=6, c=1/0
 //   _Behaviour_GetBaseObject                                     @ 004cc5c8  body=14, c=76/0
 //   _Behaviour_GetIndex                                          @ 004c45e8  body=21, c=4/1
+//   _CollectionB_Count                                           @ 0089909c  body=7, c=74/0
+//   _Collection_Add                                              @ 0089dd90  body=44, c=259/1
+//   _Collection_BaseInit                                         @ 0089d73c  body=53, c=7/3
+//   _Collection_Count                                            @ 00425ddc  body=7, c=379/0
+//   _Collection_Create                                           @ 0089dd0c  body=64, c=154/3
+//   _Collection_GetItem                                          @ 0089df30  body=7, c=333/0
+//   _Collection_GetItemBounded                                   @ 008990a4  body=39, c=125/2
+//   _Collection_HighIndex                                        @ 00406b7c  body=7, c=151/1
+//   _Collection_IndexOf                                          @ 0089df38  body=71, c=89/0
+//   _Collection_SetCapacity                                      @ 0089e0c8  body=38, c=11/1
 //   _GetLocaleInfoLanguageA                                      @ 00407b38  body=102, c=0/4
 //   _GroupStruct_GetHandle                                       @ 007b03c0  body=60, c=34/3
 //   _Group_GetCount                                              @ 007b1f4c  body=7, c=68/0
 //   _Group_GetRadius                                             @ 007bfc9c  body=124, c=1/4
 //   _LoadStringResourceA                                         @ 00407ae0  body=87, c=129/4
 //   _LocaleString_LookupByIndex                                  @ 00846dc4  body=29, c=3/1
+//   _PChar_NullToEmpty                                           @ 004058c0  body=11, c=187/0
+//   _ParserCollection_Count                                      @ 008959b0  body=7, c=142/0
+//   _ParserCollection_GetItem                                    @ 00895d5c  body=19, c=137/1
 //   _PathThread_Clean                                            @ 007d75b8  body=15, c=3/1
 //   _PathThread_GetCount                                         @ 007d761c  body=18, c=2/1
 //   _PathThread_IsSuspended                                      @ 007d75a8  body=14, c=1/0
@@ -634,6 +647,8 @@
 //   _TGUIWorkerThread_Create                                     @ 00771524  body=71, c=1/4
 //   _TGameObject_DoFastFrmAnimProgressChildren                   @ 007c4ea4  body=71, c=1/3
 //   _TGameObject_GetBaseName                                     @ 007c7db8  body=59, c=18/3
+//   _TGameObject_GetChildByIndex                                 @ 004c9d70  body=31, c=95/1
+//   _TGameObject_GetChildCount                                   @ 004c9d90  body=14, c=114/0
 //   _TGameObject_GetCollisionRadius                              @ 007cdacc  body=41, c=2/2
 //   _TGameObject_GetCustomName                                   @ 007c7d48  body=59, c=26/3
 //   _TGameObject_GetStateName                                    @ 007c342c  body=44, c=2/4
@@ -642,6 +657,7 @@
 //   _THeartbeatThread_Create                                     @ 005b2240  body=123, c=1/4
 //   _TList_GetItem                                               @ 00424d50  body=39, c=257/1
 //   _TObject_AfterConstruction                                   @ 00404954  body=15, c=121/0
+//   _TObject_AfterConstructionFrame                              @ 004048ec  body=41, c=770/0
 //   _TObject_Construct                                           @ 005192f8  body=77, c=1/3
 //   _TObject_Free                                                @ 00404574  body=12, c=629/0
 //   _TPathDataThreadPool_Create                                  @ 005b4fdc  body=400, c=1/15
@@ -651,6 +667,7 @@
 //   _TThread_Create                                              @ 0042de98  body=170, c=7/9
 //   _TThread_Destroy                                             @ 0042df68  body=102, c=1/9
 //   _TThread_ThreadProc                                          @ 0042ddf0  body=129, c=0/3
+//   _TTransform_CopyPositionTo                                   @ 00890d28  body=10, c=102/1
 //   _Topology_AddPathGameObject                                  @ 007dc60c  body=36, c=1/2
 //   _Topology_Build                                              @ 007dcbc0  body=419, c=3/11
 //   _Topology_BuildZoneGraph                                     @ 007dd27c  body=648, c=2/11
@@ -667,6 +684,13 @@
 //   _Topology_SetCellPathIndex                                   @ 007db07c  body=66, c=7/1
 //   _Topology_SetCellZoneIndex                                   @ 007daff8  body=66, c=5/1
 //   _Topology_UpdateRect                                         @ 007de2c0  body=2237, c=1/20
+//   _Vector_Add3                                                 @ 004a2338  body=25, c=119/0
+//   _Vector_Copy3                                                @ 004a21a0  body=17, c=44/0
+//   _Vector_Init3Reversed                                        @ 004a2144  body=24, c=154/0
+//   _Vector_Init3Reversed_Alt                                    @ 004a2188  body=24, c=95/0
+//   _Vector_Init4Reversed                                        @ 004a21e8  body=30, c=91/0
+//   _Vector_Scale3                                               @ 004a368c  body=32, c=124/0
+//   _Vector_Subtract3                                            @ 004a2504  body=25, c=174/0
 //   _World_IsCellWalkable                                        @ 0084a7d8  body=280, c=21/0
 //   accept                                                       @ 005a2f48  body=6, c=1/0
 //   bind                                                         @ 005a2f50  body=6, c=1/0
@@ -8138,7 +8162,7 @@ BOOL __stdcall ResetEvent(HANDLE hEvent)
 
 
 // --- ResolveTaggedHandle  @007060d8  body=156  c=371/3 ---
-//   callees: FUN_00425ddc, FUN_0078f8e4, FUN_007c00f0
+//   callees: FUN_0078f8e4, FUN_007c00f0, _Collection_Count
 //   callers: AddPlayerStretchBrushGroupHandle, ApplyGroupStretchBrush, CalcGroupUnitsMinMaxDistanceByHandle, DeleteUserStretchGroupByGroupHandle, ... +367 more
 
 
@@ -8169,7 +8193,7 @@ undefined * ResolveTaggedHandle(undefined *root,int packed_handle)
     local_8 = packed_handle & 0x7fff7fff;
     iVar1 = FUN_0078f8e4(*(undefined4 *)(*(int *)(root + 0x4c) + 0x60),(short)local_8);
     if ((iVar1 != 0) && (-1 < (int)local_8)) {
-      iVar2 = FUN_00425ddc(*(undefined4 *)(iVar1 + 0x30));
+      iVar2 = _Collection_Count(*(undefined4 *)(iVar1 + 0x30));
       if (local_8._2_2_ < iVar2) {
         puVar3 = (undefined *)FUN_007c00f0(*(undefined4 *)(iVar1 + 0x30),local_8._2_2_);
         goto LAB_00706162;
@@ -9690,7 +9714,7 @@ BSTR __stdcall SysAllocStringLen(OLECHAR *strIn,UINT ui)
 
 
 // --- SysFreeString  @00401428  body=6  c=4/0 ---
-//   callers: FUN_00405b38, FUN_00405b48, FUN_00405b60, FUN_00405c3c
+//   callers: FUN_00405b38, FUN_00405b60, FUN_00405c3c, _System_WStrClr
 
 
 void __stdcall SysFreeString(BSTR bstrString)
@@ -9704,7 +9728,7 @@ void __stdcall SysFreeString(BSTR bstrString)
 
 
 // --- SysFreeString  @00401428  body=6  c=4/0 ---
-//   callers: FUN_00405b38, FUN_00405b48, FUN_00405b60, FUN_00405c3c
+//   callers: FUN_00405b38, FUN_00405b60, FUN_00405c3c, _System_WStrClr
 
 
 void __stdcall SysFreeString(BSTR bstrString)
@@ -10689,6 +10713,243 @@ undefined4 _Behaviour_GetIndex(int param_1)
 }
 
 
+// --- _CollectionB_Count  @0089909c  body=7  c=74/0 ---
+//   callers: AmbientThreadListImportFile, FUN_004f1a78, FUN_004f26dc, FUN_00543620, ... +70 more
+
+
+/* anonymous-named: Count for a sibling collection class with items-container at obj.+4 (vs +8 in
+   _Collection_Count). Returns *(*(obj+4)+0xc). Used by Parser and similar wrappers. */
+
+undefined4 _CollectionB_Count(int param_1)
+
+{
+  return *(undefined4 *)(*(int *)(param_1 + 4) + 0xc);
+}
+
+
+// --- _Collection_Add  @0089dd90  body=44  c=259/1 ---
+//   callees: _Collection_SetCapacity
+//   callers: AddFOWObjects, AddFOWPlayers, DebugDrawLine, FUN_004c9e8c, ... +255 more
+
+
+/* anonymous-named: Generic Add: grows capacity if needed (via FUN_0089e0c8), appends value,
+   increments count, returns old count (insertion index). Collection layout: +8 items, +0xc count,
+   +0x10 capacity, +0x14 grow_amount. */
+
+int _Collection_Add(int param_1,undefined4 param_2)
+
+{
+  int iVar1;
+  
+  iVar1 = *(int *)(param_1 + 0xc);
+  if (iVar1 == *(int *)(param_1 + 0x10)) {
+    _Collection_SetCapacity(param_1,*(int *)(param_1 + 0x10) + *(int *)(param_1 + 0x14));
+  }
+  *(undefined4 *)(*(int *)(param_1 + 8) + iVar1 * 4) = param_2;
+  *(int *)(param_1 + 0xc) = *(int *)(param_1 + 0xc) + 1;
+  return iVar1;
+}
+
+
+// --- _Collection_BaseInit  @0089d73c  body=53  c=7/3 ---
+//   callees: _System_FinalizeRecord, _System_FinallyHandler, _TObject_AfterConstructionFrame
+//   callers: FUN_004a943c, FUN_004f7318, FUN_004f7b1c, FUN_004f8b4c, FUN_0050631c, FUN_00888df4, _Collection_Create
+
+
+/* anonymous-named: Base-class init helper for _Collection (and siblings). Sets up SEH finally
+   frame, calls _TObject_AfterConstructionFrame if needed. Wraps the parent-class constructor for
+   the _Collection hierarchy. */
+
+undefined * _Collection_BaseInit(undefined *param_1,char param_2)
+
+{
+  char extraout_DL;
+  char cVar1;
+  undefined4 *in_FS_OFFSET;
+  undefined4 uStack_18;
+  
+  cVar1 = '\0';
+  if (param_2 != '\0') {
+    param_1 = (undefined *)_TObject_AfterConstructionFrame();
+    cVar1 = extraout_DL;
+  }
+  _System_FinallyHandler(param_1,0);
+  if (cVar1 != '\0') {
+    _System_FinalizeRecord(param_1);
+    *in_FS_OFFSET = uStack_18;
+  }
+  return param_1;
+}
+
+
+// --- _Collection_Count  @00425ddc  body=7  c=379/0 ---
+//   callers: CountGroup, CountGroupByHandle, CountOfAIRegions, FUN_00424a64, ... +375 more
+
+
+/* anonymous-named: Generic count getter for a TList-like collection-owner: returns
+   *(int*)(*(obj+8)+8). Pattern: obj has items-collection at +8, count at +8 of that. 379+ callers
+   â CountOf*/CountGroup* delegate here. */
+
+undefined4 _Collection_Count(int param_1)
+
+{
+  return *(undefined4 *)(*(int *)(param_1 + 8) + 8);
+}
+
+
+// --- _Collection_Create  @0089dd0c  body=64  c=154/3 ---
+//   callees: _Collection_BaseInit, _System_FinalizeRecord, _TObject_AfterConstructionFrame
+//   callers: FUN_004c9e6c, FUN_004c9e8c, FUN_004cbba0, FUN_004cbfb4, ... +150 more
+
+
+/* anonymous-named: Generic constructor for the same collection: +0x18 = 1, +0x14 grow_amount = 16,
+   FUN_0089d73c inits storage. */
+
+undefined * _Collection_Create(undefined *param_1,char param_2)
+
+{
+  char extraout_DL;
+  char cVar1;
+  undefined4 *in_FS_OFFSET;
+  undefined4 uStack_18;
+  
+  cVar1 = '\0';
+  if (param_2 != '\0') {
+    param_1 = (undefined *)_TObject_AfterConstructionFrame();
+    cVar1 = extraout_DL;
+  }
+  param_1[0x18] = 1;
+  _Collection_BaseInit(param_1,0);
+  *(undefined4 *)(param_1 + 0x14) = 0x10;
+  if (cVar1 != '\0') {
+    _System_FinalizeRecord(param_1);
+    *in_FS_OFFSET = uStack_18;
+  }
+  return param_1;
+}
+
+
+// --- _Collection_GetItem  @0089df30  body=7  c=333/0 ---
+//   callers: ArrayGetValueByIndex, DebugDrawClean, FUN_004cab18, FUN_004cbc90, ... +329 more
+
+
+/* anonymous-named: Generic Items[i] for the same collection: returns (*(obj+8))[idx]. 333+ callers
+   â *ByIndex DWS functions delegate here. */
+
+undefined4 _Collection_GetItem(int param_1,int param_2)
+
+{
+  return *(undefined4 *)(*(int *)(param_1 + 8) + param_2 * 4);
+}
+
+
+// --- _Collection_GetItemBounded  @008990a4  body=39  c=125/2 ---
+//   callees: _CollectionB_Count, _Collection_GetItem
+//   callers: AmbientThreadListImportFile, FUN_004f1a78, FUN_004f26dc, FUN_0051186c, ... +121 more
+
+
+/* anonymous-named: Bounds-checked Items[i] for a _Collection-like object: if 0 <= idx < count,
+   returns items[idx]; else returns 0. 125+ callers. */
+
+undefined4 _Collection_GetItemBounded(int param_1,int param_2)
+
+{
+  int iVar1;
+  undefined4 uVar2;
+  
+  if (-1 < param_2) {
+    iVar1 = _CollectionB_Count(param_1);
+    if (param_2 < iVar1) {
+      uVar2 = _Collection_GetItem(*(undefined4 *)(param_1 + 4),param_2);
+      return uVar2;
+    }
+  }
+  return 0;
+}
+
+
+// --- _Collection_HighIndex  @00406b7c  body=7  c=151/1 ---
+//   callees: FUN_00406b74
+//   callers: FUN_0040cb60, FUN_0042087c, FUN_004a0844, FUN_004a0d74, ... +147 more
+
+
+/* anonymous-named: Returns Count-1 for a collection (Delphi High(Items)). Wraps FUN_00406b74 and
+   subtracts 1. 151+ callers. */
+
+int _Collection_HighIndex(void)
+
+{
+  int iVar1;
+  
+  iVar1 = FUN_00406b74();
+  return iVar1 + -1;
+}
+
+
+// --- _Collection_IndexOf  @0089df38  body=71  c=89/0 ---
+//   callers: AddFOWObjects, AddFOWPlayers, ArrayGetIndexByValue, FUN_004cb730, ... +85 more
+
+
+/* anonymous-named: Linear search through a _Collection's items: iterate (*(obj+8)) comparing each
+   to param_2. Returns 0-based index or -1. 90+ callers. */
+
+int _Collection_IndexOf(int param_1,int param_2)
+
+{
+  int iVar1;
+  int iVar2;
+  int *piVar3;
+  bool bVar4;
+  int local_14;
+  
+  iVar1 = *(int *)(param_1 + 0xc);
+  bVar4 = iVar1 == 0;
+  if (iVar1 < 1) {
+    local_14 = -1;
+  }
+  else {
+    iVar2 = iVar1;
+    piVar3 = *(int **)(param_1 + 8);
+    do {
+      if (iVar2 == 0) break;
+      iVar2 = iVar2 + -1;
+      bVar4 = param_2 == *piVar3;
+      piVar3 = piVar3 + 1;
+    } while (!bVar4);
+    if (bVar4) {
+      local_14 = (iVar1 - iVar2) + -1;
+    }
+    else {
+      local_14 = -1;
+    }
+  }
+  return local_14;
+}
+
+
+// --- _Collection_SetCapacity  @0089e0c8  body=38  c=11/1 ---
+//   callees: FUN_00402ecc
+//   callers: FUN_00731e9c, FUN_00774038, FUN_0078ef74, FUN_00828694, ... +7 more
+
+
+/* anonymous-named: Resize the items buffer of a _Collection: realloc to N*4 bytes, update +0x10
+   capacity, truncate +0xc count if it exceeded N. Called from _Collection_Add when count ==
+   capacity to grow. */
+
+void _Collection_SetCapacity(int param_1,int param_2)
+
+{
+  if (param_2 != *(int *)(param_1 + 0x10)) {
+    if (param_2 < *(int *)(param_1 + 0xc)) {
+      *(int *)(param_1 + 0xc) = param_2;
+    }
+    FUN_00402ecc(param_1 + 8,param_2 << 2);
+    *(int *)(param_1 + 0x10) = param_2;
+  }
+  return;
+}
+
+
 // --- _GetLocaleInfoLanguageA  @00407b38  body=102  c=0/4 ---
 //   callees: FUN_00403c80, FUN_00405670, GetLocaleInfoA, _System_LStrClr
 
@@ -10835,6 +11096,54 @@ void _LocaleString_LookupByIndex(byte param_1,char **param_2)
 
 {
   _System_LStrAsg(param_2,*(char **)(PTR_PTR_008fbcbc + (uint)param_1 * 4));
+  return;
+}
+
+
+// --- _PChar_NullToEmpty  @004058c0  body=11  c=187/0 ---
+//   callers: AddProcAddress, FUN_00403780, FUN_00407940, FUN_004079ec, ... +183 more
+
+
+/* anonymous-named: Returns param if non-null, else &DAT_004058c5 (static empty string). Used by API
+   wrappers (LoadLibrary, GetProcAddress, OpenURL) to avoid passing NULL to WinAPI expecting PChar.
+    */
+
+undefined * _PChar_NullToEmpty(undefined *param_1)
+
+{
+  if (param_1 != (undefined *)0x0) {
+    return param_1;
+  }
+  return &DAT_004058c5;
+}
+
+
+// --- _ParserCollection_Count  @008959b0  body=7  c=142/0 ---
+//   callers: FUN_004eed04, FUN_004eee8c, FUN_0050c7bc, FUN_00546dbc, ... +138 more
+
+
+/* anonymous-named: Like _Collection_Count but for the Parser-class collection: items at obj.+0xc,
+   count at +0xc of that. Used by all ParserGet*Count/index. */
+
+undefined4 _ParserCollection_Count(int param_1)
+
+{
+  return *(undefined4 *)(*(int *)(param_1 + 0xc) + 0xc);
+}
+
+
+// --- _ParserCollection_GetItem  @00895d5c  body=19  c=137/1 ---
+//   callees: _Collection_GetItem
+//   callers: FUN_004eed04, FUN_004eee8c, FUN_0050c7bc, FUN_00546dbc, ... +133 more
+
+
+/* anonymous-named: Like _Collection_GetItem but for the Parser collection: items at obj.+0xc. Used
+   by ParserGet*ByIndex. */
+
+void _ParserCollection_GetItem(int param_1,undefined4 param_2)
+
+{
+  _Collection_GetItem(*(undefined4 *)(param_1 + 0xc),param_2);
   return;
 }
 
@@ -11167,7 +11476,7 @@ undefined * _ResolveBehaviourHandle(undefined *param_1)
 
 
 // --- _StateMachine_GetStateByIndex  @00863aa0  body=39  c=35/2 ---
-//   callees: FUN_0089df30, _StateMachine_GetStateCount
+//   callees: _Collection_GetItem, _StateMachine_GetStateCount
 //   callers: FUN_0056a9b4, FUN_00618c64, FUN_00705ca0, FUN_00732414, ... +31 more
 
 
@@ -11182,7 +11491,7 @@ undefined4 _StateMachine_GetStateByIndex(int param_1,int param_2)
   if (-1 < param_2) {
     iVar1 = _StateMachine_GetStateCount(param_1);
     if (param_2 < iVar1) {
-      uVar2 = FUN_0089df30(*(undefined4 *)(param_1 + 0x14),param_2);
+      uVar2 = _Collection_GetItem(*(undefined4 *)(param_1 + 0x14),param_2);
       return uVar2;
     }
   }
@@ -11522,7 +11831,7 @@ void _Stream_WriteInt24(undefined4 param_1,undefined4 param_2)
 
 
 // --- _Stream_WritePackedFloat  @005b46e0  body=116  c=8/2 ---
-//   callees: FUN_004a6a5c, _Stream_WriteBytes
+//   callees: _Stream_WriteBytes, _System_RoundFloatToInt
 //   callers: FUN_007324dc, FUN_00732a2c, FUN_00732bdc, FUN_00732ef8, FUN_00733230, FUN_007333ac, FUN_00733828, RecordCustomWritePackedFloat
 
 
@@ -11548,7 +11857,7 @@ void _Stream_WritePackedFloat
   else {
     local_8 = 1.0;
   }
-  local_a = FUN_004a6a5c();
+  local_a = _System_RoundFloatToInt();
   _Stream_WriteBytes(param_1,&local_a,2);
   return;
 }
@@ -11802,7 +12111,7 @@ void _TCadencer_QueryFreshTime(int param_1)
 
 
 // --- _TConnectionWorkerThread_Create  @005acc04  body=65  c=1/3 ---
-//   callees: FUN_004048ec, _System_FinalizeRecord, _TThread_Create
+//   callees: _System_FinalizeRecord, _TObject_AfterConstructionFrame, _TThread_Create
 //   callers: FUN_005ac8bc
 
 
@@ -11821,7 +12130,7 @@ _TConnectionWorkerThread_Create
   
   cVar1 = '\0';
   if (param_2 != '\0') {
-    param_1 = (undefined *)FUN_004048ec();
+    param_1 = (undefined *)_TObject_AfterConstructionFrame();
     cVar1 = extraout_DL;
   }
   *(undefined4 *)(param_1 + 0x40) = param_4;
@@ -11835,7 +12144,7 @@ _TConnectionWorkerThread_Create
 
 
 // --- _TDWSScriptEvalThread_Create  @007058d0  body=62  c=1/3 ---
-//   callees: FUN_004048ec, _System_FinalizeRecord, _TThread_Create
+//   callees: _System_FinalizeRecord, _TObject_AfterConstructionFrame, _TThread_Create
 //   callers: FUN_0070ad00
 
 
@@ -11854,7 +12163,7 @@ undefined * _TDWSScriptEvalThread_Create(undefined *param_1,char param_2,undefin
   
   cVar1 = '\0';
   if (param_2 != '\0') {
-    param_1 = (undefined *)FUN_004048ec();
+    param_1 = (undefined *)_TObject_AfterConstructionFrame();
     param_3 = extraout_ECX;
     cVar1 = extraout_DL;
   }
@@ -11870,7 +12179,7 @@ undefined * _TDWSScriptEvalThread_Create(undefined *param_1,char param_2,undefin
 
 
 // --- _TGUIWorkerThread_Create  @00771524  body=71  c=1/4 ---
-//   callees: FUN_004048ec, FUN_0042e0d4, _System_FinalizeRecord, _TThread_Create
+//   callees: FUN_0042e0d4, _System_FinalizeRecord, _TObject_AfterConstructionFrame, _TThread_Create
 //   callers: FUN_0076b808
 
 
@@ -11888,7 +12197,7 @@ undefined * _TGUIWorkerThread_Create(undefined *param_1,char param_2,undefined4 
   
   cVar1 = '\0';
   if (param_2 != '\0') {
-    param_1 = (undefined *)FUN_004048ec();
+    param_1 = (undefined *)_TObject_AfterConstructionFrame();
     param_3 = extraout_ECX;
     cVar1 = extraout_DL;
   }
@@ -11905,7 +12214,7 @@ undefined * _TGUIWorkerThread_Create(undefined *param_1,char param_2,undefined4 
 
 
 // --- _TGameObject_DoFastFrmAnimProgressChildren  @007c4ea4  body=71  c=1/3 ---
-//   callees: FUN_004c9d70, FUN_004c9d90, FUN_00568ff8
+//   callees: FUN_00568ff8, _TGameObject_GetChildByIndex, _TGameObject_GetChildCount
 //   callers: GameObjectDoFastFrmAnimProgressChildrenByHandle
 
 
@@ -11921,12 +12230,12 @@ void _TGameObject_DoFastFrmAnimProgressChildren(int param_1,undefined4 param_2)
   int iVar3;
   
   FUN_00568ff8(*(undefined4 *)(param_1 + 0xa4),param_2);
-  iVar1 = FUN_004c9d90(param_1);
+  iVar1 = _TGameObject_GetChildCount(param_1);
   iVar1 = iVar1 + -1;
   if (0 < iVar1) {
     iVar3 = 1;
     do {
-      iVar2 = FUN_004c9d70(param_1,iVar3);
+      iVar2 = _TGameObject_GetChildByIndex(param_1,iVar3);
       FUN_00568ff8(*(undefined4 *)(iVar2 + 0xa4),param_2);
       iVar3 = iVar3 + 1;
       iVar1 = iVar1 + -1;
@@ -11957,6 +12266,46 @@ void _TGameObject_GetBaseName(int param_1,char **param_2)
     _System_LStrAsg(param_2,*(char **)(*(int *)(*(int *)(param_1 + 200) + 8) + 0x14));
   }
   return;
+}
+
+
+// --- _TGameObject_GetChildByIndex  @004c9d70  body=31  c=95/1 ---
+//   callees: _Collection_GetItem
+//   callers: DebugTextClean, DebugTextDelete, DebugTextIndexByID, DebugTextReadByIndex, ... +91 more
+
+
+/* anonymous-named: Returns child GameObject at index i: if go.+0x60 (children-list) is non-null,
+   delegates to _Collection_GetItem. 114+ callers â TGameObject hierarchy traversal. */
+
+undefined4 _TGameObject_GetChildByIndex(int param_1,undefined4 param_2)
+
+{
+  undefined4 uVar1;
+  
+  if (*(int *)(param_1 + 0x60) == 0) {
+    uVar1 = 0;
+  }
+  else {
+    uVar1 = _Collection_GetItem(*(int *)(param_1 + 0x60),param_2);
+  }
+  return uVar1;
+}
+
+
+// --- _TGameObject_GetChildCount  @004c9d90  body=14  c=114/0 ---
+//   callers: DebugTextClean, DebugTextCount, DebugTextDelete, DebugTextIndexByID, ... +110 more
+
+
+/* anonymous-named: Returns child count of TGameObject: if go.+0x60 is non-null, returns its count
+   (+0xc); else 0. 114+ callers. */
+
+undefined4 _TGameObject_GetChildCount(int param_1)
+
+{
+  if (*(int *)(param_1 + 0x60) != 0) {
+    return *(undefined4 *)(*(int *)(param_1 + 0x60) + 0xc);
+  }
+  return 0;
 }
 
 
@@ -12074,7 +12423,7 @@ undefined4 _TGameObject_IsSyncContextValid(int param_1)
 
 
 // --- _THeartbeatThread_Create  @005b2240  body=123  c=1/4 ---
-//   callees: FUN_004048ec, FUN_0043c67c, _System_FinalizeRecord, _TThread_Create
+//   callees: FUN_0043c67c, _System_FinalizeRecord, _TObject_AfterConstructionFrame, _TThread_Create
 //   callers: FUN_005b2d80
 
 
@@ -12098,7 +12447,7 @@ undefined * _THeartbeatThread_Create(undefined *param_1,char param_2,undefined4 
   cVar2 = '\0';
   if (param_2 != '\0') {
     puStack_2c = (undefined1 *)0x5b2255;
-    param_1 = (undefined *)FUN_004048ec();
+    param_1 = (undefined *)_TObject_AfterConstructionFrame();
     param_3 = extraout_ECX;
     cVar2 = extraout_DL;
   }
@@ -12157,8 +12506,29 @@ int * _TObject_AfterConstruction(int *param_1,char param_2)
 }
 
 
+// --- _TObject_AfterConstructionFrame  @004048ec  body=41  c=770/0 ---
+//   callers: FUN_00410dd4, FUN_00410e10, FUN_00410e90, FUN_00410ecc, ... +766 more
+
+
+/* anonymous-named: Delphi RTL constructor-prologue SEH frame. If param_2 (init-instance flag) >= 0,
+   calls vtable[-0xc] = AfterConstruction. 770+ callers (every TObject-descendant constructor). */
+
+void _TObject_AfterConstructionFrame
+               (int param_1,char param_2,undefined4 param_3,undefined4 param_4,undefined4 param_5)
+
+{
+  int *in_FS_OFFSET;
+  
+  if (-1 < param_2) {
+    (**(code **)(param_1 + -0xc))();
+  }
+  *in_FS_OFFSET = (int)&param_4;
+  return;
+}
+
+
 // --- _TObject_Construct  @005192f8  body=77  c=1/3 ---
-//   callees: FUN_004048ec, FUN_0051ff3c, _System_FinalizeRecord
+//   callees: FUN_0051ff3c, _System_FinalizeRecord, _TObject_AfterConstructionFrame
 //   callers: GetDMScriptRoot
 
 
@@ -12178,7 +12548,7 @@ _TObject_Construct(undefined *param_1,char param_2,undefined4 param_3,undefined4
   
   cVar1 = '\0';
   if (param_2 != '\0') {
-    param_1 = (undefined *)FUN_004048ec();
+    param_1 = (undefined *)_TObject_AfterConstructionFrame();
     cVar1 = extraout_DL;
     param_3 = extraout_ECX;
   }
@@ -12210,7 +12580,7 @@ void _TObject_Free(undefined *obj)
 
 
 // --- _TPathDataThreadPool_Create  @005b4fdc  body=400  c=1/15 ---
-//   callees: FUN_004048ec, FUN_005a3d98, FUN_005a3da0, FUN_005ad394, FUN_005ad70c, FUN_005ad72c, FUN_005b2650, FUN_005b2bb8, ... +7 more
+//   callees: FUN_005a3d98, FUN_005a3da0, FUN_005ad394, FUN_005ad70c, FUN_005ad72c, FUN_005b2650, FUN_005b2bb8, FUN_005b7278, ... +7 more
 //   callers: FUN_00736a88
 
 
@@ -12233,7 +12603,7 @@ void _TPathDataThreadPool_Create(int *param_1,char param_2,int param_3)
   local_8 = (char *)0x0;
   if (param_2 != '\0') {
     puStack_24 = (undefined1 *)0x5b4fef;
-    param_1 = (int *)FUN_004048ec();
+    param_1 = (int *)_TObject_AfterConstructionFrame();
     param_3 = extraout_ECX;
   }
   puStack_28 = &LAB_005b516c;
@@ -12246,9 +12616,9 @@ void _TPathDataThreadPool_Create(int *param_1,char param_2,int param_3)
   iVar1 = (**(code **)(*param_1 + 0x30))();
   param_1[9] = iVar1;
   *(undefined1 *)(param_1 + 7) = 0;
-  iVar1 = FUN_0089dd0c(&PTR_FUN_0089d228,1);
+  iVar1 = _Collection_Create(&PTR_FUN_0089d228,1);
   param_1[5] = iVar1;
-  iVar1 = FUN_0089dd0c(&PTR_FUN_0089d228,1);
+  iVar1 = _Collection_Create(&PTR_FUN_0089d228,1);
   param_1[6] = iVar1;
   iVar1 = FUN_005b2bb8(&PTR_FUN_005b29e4,1,0);
   param_1[3] = iVar1;
@@ -12294,7 +12664,7 @@ void _TPathDataThreadPool_Create(int *param_1,char param_2,int param_3)
 
 
 // --- _TPathDataWorkerThread_Create  @005bb228  body=105  c=1/6 ---
-//   callees: FUN_004048ec, FUN_0042e0d4, FUN_0042e2ec, FUN_0089dd0c, _System_FinalizeRecord, _TThread_Create
+//   callees: FUN_0042e0d4, FUN_0042e2ec, _Collection_Create, _System_FinalizeRecord, _TObject_AfterConstructionFrame, _TThread_Create
 //   callers: _TPathDataThreadPool_Create
 
 
@@ -12314,11 +12684,11 @@ undefined * _TPathDataWorkerThread_Create(undefined *param_1,char param_2)
   
   cVar2 = '\0';
   if (param_2 != '\0') {
-    param_1 = (undefined *)FUN_004048ec();
+    param_1 = (undefined *)_TObject_AfterConstructionFrame();
     cVar2 = extraout_DL;
   }
   _TThread_Create(param_1,0,1);
-  iVar1 = FUN_0089dd0c(&PTR_FUN_0089d228,1);
+  iVar1 = _Collection_Create(&PTR_FUN_0089d228,1);
   *(int *)(param_1 + 0x40) = iVar1;
   *(undefined1 *)(iVar1 + 0x18) = 0;
   FUN_0042e0d4(param_1,1);
@@ -12334,7 +12704,7 @@ undefined * _TPathDataWorkerThread_Create(undefined *param_1,char param_2)
 
 
 // --- _TPlayerWorkerThread_Create  @007910c0  body=71  c=1/4 ---
-//   callees: FUN_004048ec, FUN_0042e0d4, _System_FinalizeRecord, _TThread_Create
+//   callees: FUN_0042e0d4, _System_FinalizeRecord, _TObject_AfterConstructionFrame, _TThread_Create
 //   callers: FUN_0078fa3c
 
 
@@ -12353,7 +12723,7 @@ undefined * _TPlayerWorkerThread_Create(undefined *param_1,char param_2,undefine
   
   cVar1 = '\0';
   if (param_2 != '\0') {
-    param_1 = (undefined *)FUN_004048ec();
+    param_1 = (undefined *)_TObject_AfterConstructionFrame();
     param_3 = extraout_ECX;
     cVar1 = extraout_DL;
   }
@@ -12370,7 +12740,7 @@ undefined * _TPlayerWorkerThread_Create(undefined *param_1,char param_2,undefine
 
 
 // --- _TServerWorkerThread_Create  @005acc64  body=117  c=0/7 ---
-//   callees: FUN_004048ec, FUN_0042e0d4, FUN_0042e2ec, FUN_0043c63c, FUN_005acd14, _System_FinalizeRecord, _TThread_Create
+//   callees: FUN_0042e0d4, FUN_0042e2ec, FUN_0043c63c, FUN_005acd14, _System_FinalizeRecord, _TObject_AfterConstructionFrame, _TThread_Create
 
 
 /* anonymous-named: Constructor for a server worker thread base. Sets up a critical section (+0x4c),
@@ -12389,7 +12759,7 @@ _TServerWorkerThread_Create(undefined *param_1,char param_2,char param_3,undefin
   
   cVar2 = '\0';
   if (param_2 != '\0') {
-    param_1 = (undefined *)FUN_004048ec();
+    param_1 = (undefined *)_TObject_AfterConstructionFrame();
     cVar2 = extraout_DL;
     param_3 = extraout_CL;
   }
@@ -12411,7 +12781,7 @@ _TServerWorkerThread_Create(undefined *param_1,char param_2,char param_3,undefin
 
 
 // --- _TThread_Create  @0042de98  body=170  c=7/9 ---
-//   callees: FUN_004048ec, FUN_00404d54, FUN_00410598, FUN_00410ecc, FUN_0042dc38, GetLastError, _System_BeginThread, _System_FinallyHandler, ... +1 more
+//   callees: FUN_00410598, FUN_00410ecc, FUN_0042dc38, GetLastError, _System_AssertNotNull, _System_BeginThread, _System_FinallyHandler, _System_LStrClr, ... +1 more
 //   callers: _TConnectionWorkerThread_Create, _TDWSScriptEvalThread_Create, _TGUIWorkerThread_Create, _THeartbeatThread_Create, _TPathDataWorkerThread_Create, _TPlayerWorkerThread_Create, _TServerWorkerThread_Create
 
 
@@ -12439,7 +12809,7 @@ void _TThread_Create(int param_1,char param_2,undefined1 param_3)
   local_5 = 0;
   if (param_2 != '\0') {
     puStack_30 = (undefined1 *)0x42deb1;
-    param_1 = FUN_004048ec();
+    param_1 = _TObject_AfterConstructionFrame();
     local_5 = extraout_DL;
     param_3 = extraout_CL;
   }
@@ -12459,7 +12829,7 @@ void _TThread_Create(int param_1,char param_2,undefined1 param_3)
     local_10 = local_14;
     local_c = 0xb;
     FUN_00410ecc(&DAT_0042322c,1,PTR_PTR_008fcb7c,0,&local_10);
-    FUN_00404d54();
+    _System_AssertNotNull();
   }
   *in_FS_OFFSET = uStack_38;
   puStack_30 = &LAB_0042df49;
@@ -12562,8 +12932,25 @@ void _TThread_ThreadProc(int *param_1)
 }
 
 
+// --- _TTransform_CopyPositionTo  @00890d28  body=10  c=102/1 ---
+//   callees: _Vector_Copy3
+//   callers: FUN_0055ce08, FUN_00598138, FUN_00598860, FUN_00598904, ... +98 more
+
+
+/* anonymous-named: Copy position vector from a TTransform (+0x1c..+0x24) to an output 3-vector via
+   _Vector_Copy3. 95+ callers â every place a transform's world position needs to be extracted.
+    */
+
+void _TTransform_CopyPositionTo(int param_1,undefined4 param_2)
+
+{
+  _Vector_Copy3(param_2,param_1 + 0x1c);
+  return;
+}
+
+
 // --- _Topology_AddPathGameObject  @007dc60c  body=36  c=1/2 ---
-//   callees: FUN_0089dd90, _System_IsClass
+//   callees: _Collection_Add, _System_IsClass
 //   callers: TopologyAddPathGameObjectByHandle
 
 
@@ -12578,14 +12965,14 @@ void _Topology_AddPathGameObject(int param_1,undefined *param_2)
   
   bVar1 = _System_IsClass(param_2,(undefined *)&PTR_FUN_007c31ac);
   if (bVar1) {
-    FUN_0089dd90(*(undefined4 *)(param_1 + 0x38),param_2);
+    _Collection_Add(*(undefined4 *)(param_1 + 0x38),param_2);
   }
   return;
 }
 
 
 // --- _Topology_Build  @007dcbc0  body=419  c=3/11 ---
-//   callees: FUN_00406b7c, FUN_00406d50, _Topology_BuildZoneGraph, _Topology_ClassifyTilesIntoZones, _Topology_ComputeBypassMap, _Topology_ComputeConnections, _Topology_ComputeZoneWeights, _Topology_FinalizeZones, ... +3 more
+//   callees: FUN_00406d50, _Collection_HighIndex, _Topology_BuildZoneGraph, _Topology_ClassifyTilesIntoZones, _Topology_ComputeBypassMap, _Topology_ComputeConnections, _Topology_ComputeZoneWeights, _Topology_FinalizeZones, ... +3 more
 //   callers: FUN_00714940, FUN_007160b8, TopologyBuild
 
 
@@ -12634,7 +13021,7 @@ void _Topology_Build(int param_1)
   _Topology_ComputeConnections(param_1);
   _Topology_ComputeZoneWeights(param_1);
   _Topology_FinalizeZones(param_1,1);
-  local_24 = FUN_00406b7c(*(undefined4 *)(param_1 + 0x4c));
+  local_24 = _Collection_HighIndex(*(undefined4 *)(param_1 + 0x4c));
   if (-1 < local_24) {
     local_24 = local_24 + 1;
     iVar4 = 0;
@@ -12656,7 +13043,7 @@ void _Topology_Build(int param_1)
 
 
 // --- _Topology_BuildZoneGraph  @007dd27c  body=648  c=2/11 ---
-//   callees: FUN_00406b7c, FUN_004a6b30, FUN_007db03c, FUN_007db18c, FUN_007db1c4, FUN_007dc5ac, FUN_007dd194, FUN_007dd22c, ... +3 more
+//   callees: FUN_004a6b30, FUN_007db03c, FUN_007db18c, FUN_007db1c4, FUN_007dc5ac, FUN_007dd194, FUN_007dd22c, _Collection_HighIndex, ... +3 more
 //   callers: _Topology_Build, _Topology_UpdateRect
 
 
@@ -12694,11 +13081,11 @@ void _Topology_BuildZoneGraph(int param_1,int param_2,int param_3,int param_4,in
           cVar1 = FUN_007db1c4(param_1,local_1c,iVar5);
           if ((cVar1 == '\0') &&
              (iVar2 = _Topology_GetCellZoneIndex(param_1,local_1c,iVar5), iVar2 < 0)) {
-            FUN_00406b7c(*(undefined4 *)(param_1 + 0x4c));
+            _Collection_HighIndex(*(undefined4 *)(param_1 + 0x4c));
             cVar1 = FUN_004a6b30();
             if (cVar1 == '\0') {
               FUN_007dc5ac(param_1);
-              local_c = FUN_00406b7c(*(undefined4 *)(param_1 + 0x4c));
+              local_c = _Collection_HighIndex(*(undefined4 *)(param_1 + 0x4c));
             }
             else {
               local_c = local_20;
@@ -12755,7 +13142,7 @@ void _Topology_BuildZoneGraph(int param_1,int param_2,int param_3,int param_4,in
 
 
 // --- _Topology_ClassifyTilesIntoZones  @007dcdf0  body=928  c=2/8 ---
-//   callees: FUN_00406b7c, FUN_00439fec, FUN_007db1c4, FUN_007dc5ac, FUN_007dcd68, _Topology_GetCellZoneIndex, _Topology_SetCellPathIndex, _Topology_SetCellZoneIndex
+//   callees: FUN_00439fec, FUN_007db1c4, FUN_007dc5ac, FUN_007dcd68, _Collection_HighIndex, _Topology_GetCellZoneIndex, _Topology_SetCellPathIndex, _Topology_SetCellZoneIndex
 //   callers: _Topology_Build, _Topology_UpdateRect
 
 
@@ -12796,7 +13183,8 @@ void _Topology_ClassifyTilesIntoZones(int param_1,int param_2,int param_3,int pa
   }
   iVar7 = *(int *)(param_1 + 4) / (int)uVar1;
   iVar8 = *(int *)(param_1 + 8) / (int)uVar1;
-  local_54 = FUN_00406b7c(*(undefined4 *)(param_1 + 0x4c),*(int *)(param_1 + 8) % (int)uVar1);
+  local_54 = _Collection_HighIndex
+                       (*(undefined4 *)(param_1 + 0x4c),*(int *)(param_1 + 8) % (int)uVar1);
   if (-1 < local_54) {
     local_54 = local_54 + 1;
     iVar12 = 0;
@@ -12836,7 +13224,7 @@ void _Topology_ClassifyTilesIntoZones(int param_1,int param_2,int param_3,int pa
                                                 ((longlong)*(int *)(param_1 + 0xc) * (longlong)iVar8
                                                 ) >> 0x20));
             *(undefined1 *)(iVar11 + 0x32) = 1;
-            uVar4 = FUN_00406b7c(*(undefined4 *)(param_1 + 0x4c));
+            uVar4 = _Collection_HighIndex(*(undefined4 *)(param_1 + 0x4c));
             _Topology_SetCellZoneIndex(param_1,iVar10,iVar9,uVar4);
             _Topology_SetCellPathIndex(param_1,iVar10,iVar9,0);
           }
@@ -12958,7 +13346,7 @@ void _Topology_ComputeBypassMap(int param_1,int param_2,int param_3,int param_4,
 
 
 // --- _Topology_ComputeConnections  @007dd574  body=1465  c=2/10 ---
-//   callees: FUN_00406b7c, FUN_00439fbc, FUN_00439fec, FUN_004a6e54, FUN_007db03c, FUN_007db18c, FUN_007db1c4, FUN_007dd50c, ... +2 more
+//   callees: FUN_00439fbc, FUN_00439fec, FUN_004a6e54, FUN_007db03c, FUN_007db18c, FUN_007db1c4, FUN_007dd50c, _Collection_HighIndex, ... +2 more
 //   callers: _Topology_Build, _Topology_UpdateRect
 
 
@@ -13003,7 +13391,7 @@ void _Topology_ComputeConnections
   iVar13 = FUN_004a6e54(uVar10,0,*(int *)(param_1 + 8) + -1);
   uVar10 = FUN_00439fbc();
   iVar14 = FUN_004a6e54(uVar10,0,*(int *)(param_1 + 8) + -1);
-  local_28 = FUN_00406b7c(*(undefined4 *)(param_1 + 0x4c));
+  local_28 = _Collection_HighIndex(*(undefined4 *)(param_1 + 0x4c));
   if (-1 < local_28) {
     local_28 = local_28 + 1;
     local_c = 0;
@@ -13013,7 +13401,7 @@ void _Topology_ComputeConnections
       local_28 = local_28 + -1;
     } while (local_28 != 0);
   }
-  local_28 = FUN_00406b7c(*(undefined4 *)(param_1 + 0x4c));
+  local_28 = _Collection_HighIndex(*(undefined4 *)(param_1 + 0x4c));
   if (-1 < local_28) {
     local_28 = local_28 + 1;
     local_c = 0;
@@ -13054,7 +13442,7 @@ void _Topology_ComputeConnections
       local_28 = local_28 + -1;
     } while (local_28 != 0);
   }
-  local_28 = FUN_00406b7c(*(undefined4 *)(param_1 + 0x4c));
+  local_28 = _Collection_HighIndex(*(undefined4 *)(param_1 + 0x4c));
   if (-1 < local_28) {
     local_28 = local_28 + 1;
     local_c = 0;
@@ -13110,7 +13498,7 @@ void _Topology_ComputeConnections
       local_28 = local_28 + -1;
     } while (local_28 != 0);
   }
-  local_28 = FUN_00406b7c(*(undefined4 *)(param_1 + 0x4c));
+  local_28 = _Collection_HighIndex(*(undefined4 *)(param_1 + 0x4c));
   if (-1 < local_28) {
     local_28 = local_28 + 1;
     local_c = 0;
@@ -13170,7 +13558,7 @@ void _Topology_ComputeConnections
 
 
 // --- _Topology_ComputeZoneWeights  @007ddd78  body=81  c=1/3 ---
-//   callees: FUN_00406b7c, FUN_00406d50, FUN_007ddbf0
+//   callees: FUN_00406d50, FUN_007ddbf0, _Collection_HighIndex
 //   callers: _Topology_Build
 
 
@@ -13183,7 +13571,7 @@ void _Topology_ComputeZoneWeights(int param_1)
   int iVar1;
   int iVar2;
   
-  iVar1 = FUN_00406b7c(*(undefined4 *)(param_1 + 0x4c));
+  iVar1 = _Collection_HighIndex(*(undefined4 *)(param_1 + 0x4c));
   if (-1 < iVar1) {
     iVar1 = iVar1 + 1;
     iVar2 = 0;
@@ -13199,7 +13587,7 @@ void _Topology_ComputeZoneWeights(int param_1)
 
 
 // --- _Topology_FinalizeZones  @007dde58  body=469  c=3/3 ---
-//   callees: FUN_00406b7c, FUN_00406d50, FUN_007dddcc
+//   callees: FUN_00406d50, FUN_007dddcc, _Collection_HighIndex
 //   callers: FUN_007db17c, _Topology_Build, _Topology_UpdateRect
 
 
@@ -13220,20 +13608,21 @@ void _Topology_FinalizeZones(int param_1,char param_2)
   int local_1c;
   int local_14;
   
-  local_14 = FUN_00406b7c(*(undefined4 *)(param_1 + 0x4c));
+  local_14 = _Collection_HighIndex(*(undefined4 *)(param_1 + 0x4c));
   if (-1 < local_14) {
     do {
       *(undefined1 *)(*(int *)(*(int *)(param_1 + 0x4c) + local_14 * 4) + 0x2f) = 0;
       local_14 = local_14 + -1;
     } while (local_14 != -1);
   }
-  local_1c = FUN_00406b7c(*(undefined4 *)(param_1 + 0x4c));
+  local_1c = _Collection_HighIndex(*(undefined4 *)(param_1 + 0x4c));
   if (-1 < local_1c) {
     do {
       if ((param_2 != '\0') ||
-         (iVar1 = FUN_00406b7c(*(undefined4 *)
-                                (*(int *)(*(int *)(param_1 + 0x4c) + local_1c * 4) + 0x58)),
-         iVar1 < 0)) {
+         (iVar1 = _Collection_HighIndex
+                            (*(undefined4 *)
+                              (*(int *)(*(int *)(param_1 + 0x4c) + local_1c * 4) + 0x58)), iVar1 < 0
+         )) {
         iVar1 = *(int *)(param_1 + 0x30) * 2 + 1;
         FUN_00406d50(*(int *)(*(int *)(param_1 + 0x4c) + local_1c * 4) + 0x58,&DAT_007d9d7c,1,
                      iVar1 * iVar1);
@@ -13245,8 +13634,9 @@ void _Topology_FinalizeZones(int param_1,char param_2)
           } while (local_20 != 0);
         }
         FUN_00406d50(*(int *)(*(int *)(param_1 + 0x4c) + local_1c * 4) + 0x58,&DAT_007d9d7c,1,0);
-        local_14 = FUN_00406b7c(*(undefined4 *)
-                                 (*(int *)(*(int *)(param_1 + 0x4c) + local_1c * 4) + 0x58));
+        local_14 = _Collection_HighIndex
+                             (*(undefined4 *)
+                               (*(int *)(*(int *)(param_1 + 0x4c) + local_1c * 4) + 0x58));
         if (-1 < local_14) {
           do {
             *(undefined1 *)
@@ -13265,7 +13655,7 @@ void _Topology_FinalizeZones(int param_1,char param_2)
 
 
 // --- _Topology_FindPathAroundCollision  @007dfe14  body=1049  c=2/12 ---
-//   callees: FUN_00406d50, FUN_00439fec, FUN_004a2144, FUN_004a3910, FUN_004a6b30, FUN_0050fba0, FUN_007d93cc, FUN_007df0f4, ... +4 more
+//   callees: FUN_00406d50, FUN_00439fec, FUN_004a3910, FUN_004a6b30, FUN_0050fba0, FUN_007d93cc, FUN_007df0f4, FUN_007df278, ... +4 more
 //   callers: FUN_007db9c8, TopologyGetPathAroundCollision
 
 
@@ -13311,8 +13701,8 @@ undefined1 _Topology_FindPathAroundCollision(int param_1,undefined4 param_2)
   local_8 = param_2;
   FUN_00406d50(param_2,&DAT_007d9d04,1,0);
   local_5d = 0;
-  FUN_004a2144(local_1c);
-  FUN_004a2144(local_5c);
+  _Vector_Init3Reversed(local_1c);
+  _Vector_Init3Reversed(local_5c);
   iVar7 = *(int *)(local_10 + 0x14);
   cVar2 = FUN_004a6b30();
   if ((((cVar2 != '\0') && (cVar2 = FUN_004a6b30(), cVar2 != '\0')) &&
@@ -13601,7 +13991,7 @@ _Topology_FloodSearch(int param_1,int param_2,int param_3,int *param_4,int *para
 
 
 // --- _Topology_GetCellZoneIndex  @007dafb8  body=62  c=21/1 ---
-//   callees: FUN_00406b7c
+//   callees: _Collection_HighIndex
 //   callers: FUN_00776850, FUN_007d6460, FUN_007dc87c, FUN_007dc8e0, ... +17 more
 
 
@@ -13613,9 +14003,10 @@ undefined4 _Topology_GetCellZoneIndex(int param_1,int param_2,int param_3)
 {
   int iVar1;
   
-  if ((((-1 < param_2) && (iVar1 = FUN_00406b7c(*(undefined4 *)(param_1 + 0x44)), param_2 <= iVar1))
-      && (-1 < param_3)) &&
-     (iVar1 = FUN_00406b7c(*(undefined4 *)(*(int *)(param_1 + 0x44) + param_2 * 4)),
+  if ((((-1 < param_2) &&
+       (iVar1 = _Collection_HighIndex(*(undefined4 *)(param_1 + 0x44)), param_2 <= iVar1)) &&
+      (-1 < param_3)) &&
+     (iVar1 = _Collection_HighIndex(*(undefined4 *)(*(int *)(param_1 + 0x44) + param_2 * 4)),
      param_3 <= iVar1)) {
     return *(undefined4 *)(*(int *)(*(int *)(param_1 + 0x44) + param_2 * 4) + param_3 * 4);
   }
@@ -13641,7 +14032,7 @@ undefined4 _Topology_GetWorld(int param_1)
 
 
 // --- _Topology_PostBuildFinalize  @007dc710  body=362  c=2/4 ---
-//   callees: FUN_00406b7c, FUN_004a96c4, FUN_004aa56c, FUN_004aa618
+//   callees: FUN_004a96c4, FUN_004aa56c, FUN_004aa618, _Collection_HighIndex
 //   callers: _Topology_Build, _Topology_UpdateRect
 
 
@@ -13662,7 +14053,7 @@ void _Topology_PostBuildFinalize(int param_1)
   undefined4 local_14;
   undefined4 uStack_10;
   
-  iVar3 = FUN_00406b7c(*(undefined4 *)(param_1 + 0x4c));
+  iVar3 = _Collection_HighIndex(*(undefined4 *)(param_1 + 0x4c));
   iVar5 = iVar3 + 1;
   if (-1 < iVar3) {
     local_24 = 0;
@@ -13695,8 +14086,9 @@ void _Topology_PostBuildFinalize(int param_1)
             uStack_10 = (iVar3 - uStack_20) + 1;
             do {
               iVar3 = FUN_004aa618(*(undefined4 *)(param_1 + 0x40),uStack_20);
-              iVar4 = FUN_00406b7c(*(undefined4 *)
-                                    (*(int *)(*(int *)(param_1 + 0x4c) + iVar3 * 4) + 0x54));
+              iVar4 = _Collection_HighIndex
+                                (*(undefined4 *)
+                                  (*(int *)(*(int *)(param_1 + 0x4c) + iVar3 * 4) + 0x54));
               if (-1 < iVar4) {
                 do {
                   iVar1 = *(int *)(*(int *)(*(int *)(*(int *)(param_1 + 0x4c) + iVar3 * 4) + 0x54) +
@@ -13730,7 +14122,7 @@ void _Topology_PostBuildFinalize(int param_1)
 
 
 // --- _Topology_SetCellPathIndex  @007db07c  body=66  c=7/1 ---
-//   callees: FUN_00406b7c
+//   callees: _Collection_HighIndex
 //   callers: FUN_007dd194, FUN_007dd50c, _Topology_Build, _Topology_BuildZoneGraph, _Topology_ClassifyTilesIntoZones, _Topology_ComputeConnections, _Topology_UpdateRect
 
 
@@ -13743,9 +14135,9 @@ void _Topology_SetCellPathIndex(int param_1,int param_2,int param_3,undefined4 p
   int iVar1;
   
   if (-1 < param_2) {
-    iVar1 = FUN_00406b7c(*(undefined4 *)(param_1 + 0x48));
+    iVar1 = _Collection_HighIndex(*(undefined4 *)(param_1 + 0x48));
     if ((param_2 <= iVar1) && (-1 < param_3)) {
-      iVar1 = FUN_00406b7c(*(undefined4 *)(*(int *)(param_1 + 0x48) + param_2 * 4));
+      iVar1 = _Collection_HighIndex(*(undefined4 *)(*(int *)(param_1 + 0x48) + param_2 * 4));
       if (param_3 <= iVar1) {
         *(undefined4 *)(*(int *)(*(int *)(param_1 + 0x48) + param_2 * 4) + param_3 * 4) = param_4;
       }
@@ -13756,7 +14148,7 @@ void _Topology_SetCellPathIndex(int param_1,int param_2,int param_3,undefined4 p
 
 
 // --- _Topology_SetCellZoneIndex  @007daff8  body=66  c=5/1 ---
-//   callees: FUN_00406b7c
+//   callees: _Collection_HighIndex
 //   callers: FUN_007dd194, _Topology_Build, _Topology_BuildZoneGraph, _Topology_ClassifyTilesIntoZones, _Topology_UpdateRect
 
 
@@ -13769,9 +14161,9 @@ void _Topology_SetCellZoneIndex(int param_1,int param_2,int param_3,undefined4 p
   int iVar1;
   
   if (-1 < param_2) {
-    iVar1 = FUN_00406b7c(*(undefined4 *)(param_1 + 0x44));
+    iVar1 = _Collection_HighIndex(*(undefined4 *)(param_1 + 0x44));
     if ((param_2 <= iVar1) && (-1 < param_3)) {
-      iVar1 = FUN_00406b7c(*(undefined4 *)(*(int *)(param_1 + 0x44) + param_2 * 4));
+      iVar1 = _Collection_HighIndex(*(undefined4 *)(*(int *)(param_1 + 0x44) + param_2 * 4));
       if (param_3 <= iVar1) {
         *(undefined4 *)(*(int *)(*(int *)(param_1 + 0x44) + param_2 * 4) + param_3 * 4) = param_4;
       }
@@ -13782,7 +14174,7 @@ void _Topology_SetCellZoneIndex(int param_1,int param_2,int param_3,undefined4 p
 
 
 // --- _Topology_UpdateRect  @007de2c0  body=2237  c=1/20 ---
-//   callees: FUN_00406488, FUN_00406b7c, FUN_00406d50, FUN_004a6d10, FUN_004a6d18, FUN_004a6e54, FUN_007d9bf4, FUN_007da3b4, ... +12 more
+//   callees: FUN_00406488, FUN_00406d50, FUN_004a6d10, FUN_004a6d18, FUN_004a6e54, FUN_007d9bf4, FUN_007da3b4, FUN_007ddbf0, ... +12 more
 //   callers: TopologyUpdate
 
 
@@ -13842,7 +14234,7 @@ void _Topology_UpdateRect
     if (*(char *)(*(int *)(local_8 + 0x14) + 100) != '\0') {
       FUN_007d9bf4(*(int *)(local_8 + 0x14));
     }
-    local_98 = FUN_00406b7c(*(undefined4 *)(local_8 + 0x4c));
+    local_98 = _Collection_HighIndex(*(undefined4 *)(local_8 + 0x4c));
     if (-1 < local_98) {
       local_98 = local_98 + 1;
       iVar11 = 0;
@@ -13854,7 +14246,7 @@ void _Topology_UpdateRect
         local_98 = local_98 + -1;
       } while (local_98 != 0);
     }
-    local_70 = FUN_00406b7c(*(undefined4 *)(local_8 + 0x4c));
+    local_70 = _Collection_HighIndex(*(undefined4 *)(local_8 + 0x4c));
     local_70 = local_70 + 1;
     local_74 = -1;
     if (local_c <= iVar5) {
@@ -13898,7 +14290,7 @@ void _Topology_UpdateRect
           iVar10 = 0;
           do {
             iVar7 = _Topology_GetCellZoneIndex(local_8,iVar11,iVar10);
-            iVar8 = FUN_00406b7c(*(undefined4 *)(local_8 + 0x4c));
+            iVar8 = _Collection_HighIndex(*(undefined4 *)(local_8 + 0x4c));
             if ((iVar8 < iVar7) ||
                ((-1 < iVar7 &&
                 (*(char *)(*(int *)(*(int *)(local_8 + 0x4c) + iVar7 * 4) + 0x31) != '\0')))) {
@@ -13935,8 +14327,9 @@ void _Topology_UpdateRect
         iVar11 = *(int *)(*(int *)(local_8 + 0x4c) + local_70 * 4);
         if (*(char *)(iVar11 + 0x31) != '\0') {
           FUN_007da3b4(iVar11,&local_38,&local_3c,&local_44,&local_40);
-          iVar9 = FUN_00406b7c(*(undefined4 *)
-                                (*(int *)(*(int *)(local_8 + 0x4c) + local_70 * 4) + 0x54));
+          iVar9 = _Collection_HighIndex
+                            (*(undefined4 *)
+                              (*(int *)(*(int *)(local_8 + 0x4c) + local_70 * 4) + 0x54));
           if (-1 < iVar9) {
             do {
               FUN_007da3b4(*(undefined4 *)
@@ -13954,7 +14347,7 @@ void _Topology_UpdateRect
     _Topology_ClassifyTilesIntoZones(local_8,local_28,local_2c,local_34,local_30);
     _Topology_BuildZoneGraph(local_8,local_28,local_2c,local_34,local_30);
     _Topology_ComputeConnections(local_8);
-    local_98 = FUN_00406b7c(*(undefined4 *)(local_8 + 0x4c));
+    local_98 = _Collection_HighIndex(*(undefined4 *)(local_8 + 0x4c));
     if (-1 < local_98) {
       local_98 = local_98 + 1;
       iVar11 = 0;
@@ -13963,7 +14356,7 @@ void _Topology_UpdateRect
         *(undefined1 *)(iVar9 + 0x2c) = 0;
         bVar3 = false;
         if (*(char *)(iVar9 + 0x31) == '\0') {
-          iVar10 = FUN_00406b7c(*(undefined4 *)(iVar9 + 0x54));
+          iVar10 = _Collection_HighIndex(*(undefined4 *)(iVar9 + 0x54));
           if (-1 < iVar10) {
             iVar10 = iVar10 + 1;
             iVar7 = 0;
@@ -13978,7 +14371,7 @@ void _Topology_UpdateRect
               iVar10 = iVar10 + -1;
             } while (iVar10 != 0);
           }
-          iVar10 = FUN_00406b7c(*(undefined4 *)(iVar9 + 0x58));
+          iVar10 = _Collection_HighIndex(*(undefined4 *)(iVar9 + 0x58));
           if (-1 < iVar10) {
             iVar10 = iVar10 + 1;
             iVar7 = 0;
@@ -14008,19 +14401,19 @@ void _Topology_UpdateRect
         local_98 = local_98 + -1;
       } while (local_98 != 0);
     }
-    local_98 = FUN_00406b7c(*(undefined4 *)(local_8 + 0x4c));
+    local_98 = _Collection_HighIndex(*(undefined4 *)(local_8 + 0x4c));
     if (-1 < local_98) {
       local_98 = local_98 + 1;
       iVar11 = 0;
       do {
         iVar9 = *(int *)(*(int *)(local_8 + 0x4c) + iVar11 * 4);
-        iVar10 = FUN_00406b7c(*(undefined4 *)(iVar9 + 0x54));
+        iVar10 = _Collection_HighIndex(*(undefined4 *)(iVar9 + 0x54));
         if (-1 < iVar10) {
           do {
             if (*(char *)(*(int *)(*(int *)(local_8 + 0x4c) +
                                   *(int *)(*(int *)(iVar9 + 0x54) + iVar10 * 0x1c) * 4) + 0x2c) !=
                 '\0') {
-              iVar7 = FUN_00406b7c(*(undefined4 *)(iVar9 + 0x54));
+              iVar7 = _Collection_HighIndex(*(undefined4 *)(iVar9 + 0x54));
               *(int *)(iVar9 + 8) = iVar7 + 1;
               if (iVar10 <= iVar7 + -1) {
                 iVar7 = ((iVar7 + -1) - iVar10) + 1;
@@ -14145,6 +14538,128 @@ void _Topology_UpdateRect
     _Topology_PostBuildFinalize(local_8);
     *(undefined4 *)(*(int *)(*(int *)(local_8 + 0x14) + 0x54) + 0x14) = uVar1;
   }
+  return;
+}
+
+
+// --- _Vector_Add3  @004a2338  body=25  c=119/0 ---
+//   callers: FUN_004a597c, FUN_004a5a20, FUN_004a5b0c, FUN_004a8448, ... +115 more
+
+
+/* anonymous-named: 3D vector addition: dst[i] = a[i] + b[i]. 119+ callers. */
+
+void _Vector_Add3(float *param_1,float *param_2,float *param_3)
+
+{
+  *param_3 = *param_1 + *param_2;
+  param_3[1] = param_1[1] + param_2[1];
+  param_3[2] = param_1[2] + param_2[2];
+  return;
+}
+
+
+// --- _Vector_Copy3  @004a21a0  body=17  c=44/0 ---
+//   callers: FUN_004a5218, FUN_004c5304, FUN_00553f4c, FUN_0055dcac, ... +40 more
+
+
+/* anonymous-named: 3D vector copy: dst[i] = src[i] for i=0..2. 43+ callers. */
+
+void _Vector_Copy3(undefined4 *param_1,undefined4 *param_2)
+
+{
+  *param_1 = *param_2;
+  param_1[1] = param_2[1];
+  param_1[2] = param_2[2];
+  return;
+}
+
+
+// --- _Vector_Init3Reversed  @004a2144  body=24  c=154/0 ---
+//   callers: AddNewDecalByLibName, ArrayAffineVectorPush, ArrayAffineVectorSetValueByIndex, DebugDrawAxis, ... +150 more
+
+
+/* anonymous-named: Initialise 3D vector from 3 floats passed in REVERSE order on stack (Delphi
+   convention): dst[0]=p6, dst[1]=p5, dst[2]=p4. 154+ callers. */
+
+void _Vector_Init3Reversed
+               (undefined4 *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+               undefined4 param_5,undefined4 param_6)
+
+{
+  *param_1 = param_6;
+  param_1[1] = param_5;
+  param_1[2] = param_4;
+  return;
+}
+
+
+// --- _Vector_Init3Reversed_Alt  @004a2188  body=24  c=95/0 ---
+//   callers: CameraInfoLoadWithProperties, CameraInfoSaveWithProperties, FUN_004d1aa0, FUN_004d1ddc, ... +91 more
+
+
+/* anonymous-named: Identical body to _Vector_Init3Reversed (0x004a2144) â duplicate function
+   not merged by linker. dst[0]=p6, dst[1]=p5, dst[2]=p4. 95+ callers prefer this address. */
+
+void _Vector_Init3Reversed_Alt
+               (undefined4 *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+               undefined4 param_5,undefined4 param_6)
+
+{
+  *param_1 = param_6;
+  param_1[1] = param_5;
+  param_1[2] = param_4;
+  return;
+}
+
+
+// --- _Vector_Init4Reversed  @004a21e8  body=30  c=91/0 ---
+//   callers: AddGUIListBoxTabProperty, BehaviourInertiaApplyForce, BehaviourInertiaApplyTranslationAcceleration, BehaviourInertiaSurfaceBounce, ... +87 more
+
+
+/* anonymous-named: Initialise 4D vector dst from 4 floats passed in REVERSE order: dst[0]=p7,
+   dst[1]=p6, dst[2]=p5, dst[3]=p4. Used for RGBA colours, 4-component uniforms. 91+ callers. */
+
+void _Vector_Init4Reversed
+               (undefined4 *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+               undefined4 param_5,undefined4 param_6,undefined4 param_7)
+
+{
+  *param_1 = param_7;
+  param_1[1] = param_6;
+  param_1[2] = param_5;
+  param_1[3] = param_4;
+  return;
+}
+
+
+// --- _Vector_Scale3  @004a368c  body=32  c=124/0 ---
+//   callers: FUN_004a5218, FUN_004a597c, FUN_004a5a20, FUN_004a5b0c, ... +120 more
+
+
+/* anonymous-named: 3D vector scale: dst[i] = src[i] * scalar. 124+ callers. */
+
+void _Vector_Scale3(float *param_1,float *param_2,undefined4 param_3,float param_4)
+
+{
+  *param_2 = *param_1 * param_4;
+  param_2[1] = param_1[1] * param_4;
+  param_2[2] = param_1[2] * param_4;
+  return;
+}
+
+
+// --- _Vector_Subtract3  @004a2504  body=25  c=174/0 ---
+//   callers: CameraInfoLoadWithProperties, CameraInfoSaveWithProperties, FUN_004a597c, FUN_004a5a20, ... +170 more
+
+
+/* anonymous-named: 3D vector subtraction: dst[i] = a[i] - b[i] for i=0..2. 174+ callers. */
+
+void _Vector_Subtract3(float *param_1,float *param_2,float *param_3)
+
+{
+  *param_3 = *param_1 - *param_2;
+  param_3[1] = param_1[1] - param_2[1];
+  param_3[2] = param_1[2] - param_2[2];
   return;
 }
 
@@ -16610,17 +17125,17 @@ int thunk_FUN_004058cc(int *param_1)
   
   iVar3 = *param_1;
   if ((iVar3 != 0) && (*(int *)(iVar3 + -8) != 1)) {
-    iVar2 = FUN_004054c4(*(undefined4 *)(iVar3 + -4));
+    iVar2 = _System_LStrAlloc(*(undefined4 *)(iVar3 + -4));
     iVar3 = *param_1;
     *param_1 = iVar2;
-    FUN_00403104(iVar3,iVar2,*(undefined4 *)(iVar3 + -4));
+    _System_MoveMem(iVar3,iVar2,*(undefined4 *)(iVar3 + -4));
     if (0 < *(int *)(iVar3 + -8)) {
       LOCK();
       piVar1 = (int *)(iVar3 + -8);
       *piVar1 = *piVar1 + -1;
       UNLOCK();
       if (*piVar1 == 0) {
-        FUN_00402eac(iVar3 + -8);
+        _System_FreeMem(iVar3 + -8);
       }
     }
     iVar3 = *param_1;
@@ -16642,17 +17157,17 @@ int thunk_FUN_004058cc(int *param_1)
   
   iVar3 = *param_1;
   if ((iVar3 != 0) && (*(int *)(iVar3 + -8) != 1)) {
-    iVar2 = FUN_004054c4(*(undefined4 *)(iVar3 + -4));
+    iVar2 = _System_LStrAlloc(*(undefined4 *)(iVar3 + -4));
     iVar3 = *param_1;
     *param_1 = iVar2;
-    FUN_00403104(iVar3,iVar2,*(undefined4 *)(iVar3 + -4));
+    _System_MoveMem(iVar3,iVar2,*(undefined4 *)(iVar3 + -4));
     if (0 < *(int *)(iVar3 + -8)) {
       LOCK();
       piVar1 = (int *)(iVar3 + -8);
       *piVar1 = *piVar1 + -1;
       UNLOCK();
       if (*piVar1 == 0) {
-        FUN_00402eac(iVar3 + -8);
+        _System_FreeMem(iVar3 + -8);
       }
     }
     iVar3 = *param_1;
@@ -16715,7 +17230,7 @@ char ** thunk_FUN_00406270(char **param_1,char *param_2,int param_3)
     }
     else if (cVar1 == '\v') {
       if (param_3 < 2) {
-        FUN_00405b48();
+        _System_WStrClr();
       }
       else {
         FUN_00405b60(param_1,param_3);

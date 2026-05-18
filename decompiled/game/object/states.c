@@ -31,12 +31,12 @@
 int __stdcall GetGameObjectStatesTagByHandle(int gohandle)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar1;
   int iVar2;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateGameObjectHandle(root,gohandle);
+  pTVar1 = ValidateGameObjectHandle((undefined *)root,gohandle);
   if (pTVar1 == (TGameObject *)0x0) {
     iVar2 = 0;
   }
@@ -56,12 +56,12 @@ int __stdcall GetGameObjectStatesTagByHandle(int gohandle)
 bool __stdcall GetGameObjectStatesTagForceUpdateByHandle(int gohandle)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar1;
   bool bVar2;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateGameObjectHandle(root,gohandle);
+  pTVar1 = ValidateGameObjectHandle((undefined *)root,gohandle);
   if (pTVar1 == (TGameObject *)0x0) {
     bVar2 = false;
   }
@@ -81,12 +81,12 @@ bool __stdcall GetGameObjectStatesTagForceUpdateByHandle(int gohandle)
 bool __stdcall GetGameObjectStatesTagUpdateRECByHandle(int gohnd)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar1;
   bool bVar2;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateGameObjectHandle(root,gohnd);
+  pTVar1 = ValidateGameObjectHandle((undefined *)root,gohnd);
   if (pTVar1 == (TGameObject *)0x0) {
     bVar2 = false;
   }
@@ -106,12 +106,12 @@ bool __stdcall GetGameObjectStatesTagUpdateRECByHandle(int gohnd)
 bool __stdcall GetGameObjectStatesTagUpdateSTAByHandle(int gohnd)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar1;
   bool bVar2;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateGameObjectHandle(root,gohnd);
+  pTVar1 = ValidateGameObjectHandle((undefined *)root,gohnd);
   if (pTVar1 == (TGameObject *)0x0) {
     bVar2 = false;
   }
@@ -131,12 +131,12 @@ bool __stdcall GetGameObjectStatesTagUpdateSTAByHandle(int gohnd)
 bool __stdcall GetGameObjectStatesTagUpdateSTOByHandle(int gohnd)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar1;
   bool bVar2;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateGameObjectHandle(root,gohnd);
+  pTVar1 = ValidateGameObjectHandle((undefined *)root,gohnd);
   if (pTVar1 == (TGameObject *)0x0) {
     bVar2 = false;
   }
@@ -156,12 +156,12 @@ bool __stdcall GetGameObjectStatesTagUpdateSTOByHandle(int gohnd)
 bool __stdcall GetGameObjectStatesTagUpdateSTPByHandle(int gohnd)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar1;
   bool bVar2;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateGameObjectHandle(root,gohnd);
+  pTVar1 = ValidateGameObjectHandle((undefined *)root,gohnd);
   if (pTVar1 == (TGameObject *)0x0) {
     bVar2 = false;
   }
@@ -181,12 +181,12 @@ bool __stdcall GetGameObjectStatesTagUpdateSTPByHandle(int gohnd)
 bool __stdcall GetGameObjectStatesTagUpdateTSByHandle(int gohnd)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar1;
   bool bVar2;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateGameObjectHandle(root,gohnd);
+  pTVar1 = ValidateGameObjectHandle((undefined *)root,gohnd);
   if (pTVar1 == (TGameObject *)0x0) {
     bVar2 = false;
   }
@@ -206,11 +206,11 @@ bool __stdcall GetGameObjectStatesTagUpdateTSByHandle(int gohnd)
 void __stdcall SetGameObjectStatesTagByHandle(int gohandle,int astatestag)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar1;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateGameObjectHandle(root,gohandle);
+  pTVar1 = ValidateGameObjectHandle((undefined *)root,gohandle);
   if (pTVar1 != (TGameObject *)0x0) {
     FUN_007cee7c(pTVar1,astatestag);
   }
@@ -227,11 +227,11 @@ void __stdcall SetGameObjectStatesTagByHandle(int gohandle,int astatestag)
 void __stdcall SetGameObjectStatesTagDirectByHandle(int gohnd,int statestag)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar1;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateGameObjectHandle(root,gohnd);
+  pTVar1 = ValidateGameObjectHandle((undefined *)root,gohnd);
   if (pTVar1 != (TGameObject *)0x0) {
     pTVar1->states_tag = statestag;
   }
@@ -248,11 +248,11 @@ void __stdcall SetGameObjectStatesTagDirectByHandle(int gohnd,int statestag)
 void __stdcall SetGameObjectStatesTagForceUpdateByHandle(int gohandle)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar1;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateGameObjectHandle(root,gohandle);
+  pTVar1 = ValidateGameObjectHandle((undefined *)root,gohandle);
   if (pTVar1 != (TGameObject *)0x0) {
     pTVar1->field_0x190 = pTVar1->field_0x190 | 8;
   }
@@ -270,11 +270,11 @@ void __stdcall SetGameObjectStatesTagForceUpdateByHandle(int gohandle)
 void __stdcall SetGameObjectStatesTagUpdateRECByHandle(int gohnd,bool val)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar1;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateGameObjectHandle(root,gohnd);
+  pTVar1 = ValidateGameObjectHandle((undefined *)root,gohnd);
   if (pTVar1 != (TGameObject *)0x0) {
     if (val) {
       pTVar1->field_0x190 = pTVar1->field_0x190 | 0x10;
@@ -297,11 +297,11 @@ void __stdcall SetGameObjectStatesTagUpdateRECByHandle(int gohnd,bool val)
 void __stdcall SetGameObjectStatesTagUpdateSTAByHandle(int gohnd,bool val)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar1;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateGameObjectHandle(root,gohnd);
+  pTVar1 = ValidateGameObjectHandle((undefined *)root,gohnd);
   if (pTVar1 != (TGameObject *)0x0) {
     if (val) {
       pTVar1->field_0x190 = pTVar1->field_0x190 | 4;
@@ -324,11 +324,11 @@ void __stdcall SetGameObjectStatesTagUpdateSTAByHandle(int gohnd,bool val)
 void __stdcall SetGameObjectStatesTagUpdateSTOByHandle(int gohnd,bool val)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar1;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateGameObjectHandle(root,gohnd);
+  pTVar1 = ValidateGameObjectHandle((undefined *)root,gohnd);
   if (pTVar1 != (TGameObject *)0x0) {
     if (val) {
       pTVar1->field_0x190 = pTVar1->field_0x190 | 1;
@@ -351,11 +351,11 @@ void __stdcall SetGameObjectStatesTagUpdateSTOByHandle(int gohnd,bool val)
 void __stdcall SetGameObjectStatesTagUpdateSTPByHandle(int gohnd,bool val)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar1;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateGameObjectHandle(root,gohnd);
+  pTVar1 = ValidateGameObjectHandle((undefined *)root,gohnd);
   if (pTVar1 != (TGameObject *)0x0) {
     if (val) {
       pTVar1->field_0x190 = pTVar1->field_0x190 | 2;
@@ -378,11 +378,11 @@ void __stdcall SetGameObjectStatesTagUpdateSTPByHandle(int gohnd,bool val)
 void __stdcall SetGameObjectStatesTagUpdateTSByHandle(int gohnd,bool val)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar1;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateGameObjectHandle(root,gohnd);
+  pTVar1 = ValidateGameObjectHandle((undefined *)root,gohnd);
   if (pTVar1 != (TGameObject *)0x0) {
     if (val) {
       pTVar1->field_0x190 = pTVar1->field_0x190 | 8;

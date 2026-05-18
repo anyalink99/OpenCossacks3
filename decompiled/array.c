@@ -40,10 +40,10 @@
 void __stdcall ArrayAffineVectorClear(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_004a96c4(*(undefined4 *)(puVar1 + 0x58));
+  pDVar1 = GetDMScriptRoot();
+  FUN_004a96c4(*(undefined4 *)&pDVar1->field_0x58);
   return;
 }
 
@@ -57,13 +57,13 @@ void __stdcall ArrayAffineVectorClear(void)
 void __stdcall ArrayAffineVectorDeleteByIndex(int index)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
   if (-1 < index) {
-    puVar1 = GetDMScriptRoot();
-    if (index < *(int *)(*(int *)(puVar1 + 0x58) + 8)) {
-      puVar1 = GetDMScriptRoot();
-      FUN_004a96e8(*(undefined4 *)(puVar1 + 0x58),index);
+    pDVar1 = GetDMScriptRoot();
+    if (index < *(int *)(*(int *)&pDVar1->field_0x58 + 8)) {
+      pDVar1 = GetDMScriptRoot();
+      FUN_004a96e8(*(undefined4 *)&pDVar1->field_0x58,index);
     }
   }
   return;
@@ -79,15 +79,15 @@ void __stdcall ArrayAffineVectorDeleteByIndex(int index)
 void __stdcall ArrayAffineVectorDeleteByRange(int index0,int index1)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
   if (-1 < index0) {
-    puVar1 = GetDMScriptRoot();
-    if ((index0 < *(int *)(*(int *)(puVar1 + 0x58) + 8)) && (-1 < index1)) {
-      puVar1 = GetDMScriptRoot();
-      if (index1 < *(int *)(*(int *)(puVar1 + 0x58) + 8)) {
-        puVar1 = GetDMScriptRoot();
-        FUN_004a9728(*(undefined4 *)(puVar1 + 0x58),index0,index1 - index0);
+    pDVar1 = GetDMScriptRoot();
+    if ((index0 < *(int *)(*(int *)&pDVar1->field_0x58 + 8)) && (-1 < index1)) {
+      pDVar1 = GetDMScriptRoot();
+      if (index1 < *(int *)(*(int *)&pDVar1->field_0x58 + 8)) {
+        pDVar1 = GetDMScriptRoot();
+        FUN_004a9728(*(undefined4 *)&pDVar1->field_0x58,index0,index1 - index0);
       }
     }
   }
@@ -104,10 +104,10 @@ void __stdcall ArrayAffineVectorDeleteByRange(int index0,int index1)
 int __stdcall ArrayAffineVectorGetCount(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  return *(int *)(*(int *)(puVar1 + 0x58) + 8);
+  pDVar1 = GetDMScriptRoot();
+  return *(int *)(*(int *)&pDVar1->field_0x58 + 8);
 }
 
 
@@ -121,16 +121,16 @@ int __stdcall ArrayAffineVectorGetCount(void)
 void __stdcall ArrayAffineVectorGetValueByIndex(int index,float *x,float *y,float *z)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   float local_10;
   float local_c;
   float local_8;
   
   if (-1 < index) {
-    puVar1 = GetDMScriptRoot();
-    if (index < *(int *)(*(int *)(puVar1 + 0x58) + 8)) {
-      puVar1 = GetDMScriptRoot();
-      FUN_004a9d98(*(undefined4 *)(puVar1 + 0x58),index,&local_10);
+    pDVar1 = GetDMScriptRoot();
+    if (index < *(int *)(*(int *)&pDVar1->field_0x58 + 8)) {
+      pDVar1 = GetDMScriptRoot();
+      FUN_004a9d98(*(undefined4 *)&pDVar1->field_0x58,index,&local_10);
       *x = local_10;
       *y = local_c;
       *z = local_8;
@@ -149,13 +149,13 @@ void __stdcall ArrayAffineVectorGetValueByIndex(int index,float *x,float *y,floa
 void __stdcall ArrayAffineVectorPop(float *x,float *y,float *z)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   float local_10;
   float local_c;
   float local_8;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_004a9ea0(*(undefined4 *)(puVar1 + 0x58),&local_10);
+  pDVar1 = GetDMScriptRoot();
+  FUN_004a9ea0(*(undefined4 *)&pDVar1->field_0x58,&local_10);
   *x = local_10;
   *y = local_c;
   *z = local_8;
@@ -164,7 +164,7 @@ void __stdcall ArrayAffineVectorPop(float *x,float *y,float *z)
 
 
 // --- ArrayAffineVectorPush  @006c33fc  body=47  c=0/3 ---
-//   callees: FUN_004a2144, FUN_004a9e98, GetDMScriptRoot
+//   callees: FUN_004a9e98, GetDMScriptRoot, _Vector_Init3Reversed
 
 
 /* DWS-native: procedure ArrayAffineVectorPush(x, y, z: Float) */
@@ -172,16 +172,16 @@ void __stdcall ArrayAffineVectorPop(float *x,float *y,float *z)
 void __stdcall ArrayAffineVectorPush(float x,float y,float z)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   undefined4 in_ECX;
   undefined4 in_EDX;
   undefined1 *puVar2;
   undefined1 local_10 [12];
   
-  FUN_004a2144(local_10,in_EDX,in_ECX,z,y,x);
+  _Vector_Init3Reversed(local_10,in_EDX,in_ECX,z,y,x);
   puVar2 = local_10;
-  puVar1 = GetDMScriptRoot();
-  FUN_004a9e98(*(undefined4 *)(puVar1 + 0x58),puVar2);
+  pDVar1 = GetDMScriptRoot();
+  FUN_004a9e98(*(undefined4 *)&pDVar1->field_0x58,puVar2);
   return;
 }
 
@@ -195,16 +195,16 @@ void __stdcall ArrayAffineVectorPush(float x,float y,float z)
 void __stdcall ArrayAffineVectorSetCount(int count)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_004a95b4(*(undefined4 *)(puVar1 + 0x58),count);
+  pDVar1 = GetDMScriptRoot();
+  FUN_004a95b4(*(undefined4 *)&pDVar1->field_0x58,count);
   return;
 }
 
 
 // --- ArrayAffineVectorSetValueByIndex  @006c3460  body=71  c=0/3 ---
-//   callees: FUN_004a2144, FUN_004a9e64, GetDMScriptRoot
+//   callees: FUN_004a9e64, GetDMScriptRoot, _Vector_Init3Reversed
 
 
 /* DWS-native: procedure ArrayAffineVectorSetValueByIndex(index: Integer; x, y, z: Float) */
@@ -212,15 +212,15 @@ void __stdcall ArrayAffineVectorSetCount(int count)
 void __stdcall ArrayAffineVectorSetValueByIndex(int index,float x,float y,float z)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   undefined1 local_10 [12];
   
   if (-1 < index) {
-    puVar1 = GetDMScriptRoot();
-    if (index < *(int *)(*(int *)(puVar1 + 0x58) + 8)) {
-      FUN_004a2144(local_10);
-      puVar1 = GetDMScriptRoot();
-      FUN_004a9e64(*(undefined4 *)(puVar1 + 0x58),index,local_10);
+    pDVar1 = GetDMScriptRoot();
+    if (index < *(int *)(*(int *)&pDVar1->field_0x58 + 8)) {
+      _Vector_Init3Reversed(local_10);
+      pDVar1 = GetDMScriptRoot();
+      FUN_004a9e64(*(undefined4 *)&pDVar1->field_0x58,index,local_10);
     }
   }
   return;
@@ -236,15 +236,15 @@ void __stdcall ArrayAffineVectorSetValueByIndex(int index,float x,float y,float 
 void __stdcall ArrayAffineVectorSwap(int index0,int index1)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
   if (-1 < index0) {
-    puVar1 = GetDMScriptRoot();
-    if ((index0 < *(int *)(*(int *)(puVar1 + 0x58) + 8)) && (-1 < index1)) {
-      puVar1 = GetDMScriptRoot();
-      if (index1 < *(int *)(*(int *)(puVar1 + 0x58) + 8)) {
-        puVar1 = GetDMScriptRoot();
-        FUN_004a9770(*(undefined4 *)(puVar1 + 0x58),index0,index1);
+    pDVar1 = GetDMScriptRoot();
+    if ((index0 < *(int *)(*(int *)&pDVar1->field_0x58 + 8)) && (-1 < index1)) {
+      pDVar1 = GetDMScriptRoot();
+      if (index1 < *(int *)(*(int *)&pDVar1->field_0x58 + 8)) {
+        pDVar1 = GetDMScriptRoot();
+        FUN_004a9770(*(undefined4 *)&pDVar1->field_0x58,index0,index1);
       }
     }
   }
@@ -261,10 +261,10 @@ void __stdcall ArrayAffineVectorSwap(int index0,int index1)
 void __stdcall ArrayClear(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  (**(code **)(**(int **)(puVar1 + 0x54) + 0x48))();
+  pDVar1 = GetDMScriptRoot();
+  (**(code **)(**(int **)&pDVar1->field_0x54 + 0x48))();
   return;
 }
 
@@ -278,13 +278,13 @@ void __stdcall ArrayClear(void)
 void __stdcall ArrayDeleteItemByIndex(int index)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
   if (-1 < index) {
-    puVar1 = GetDMScriptRoot();
-    if (index < *(int *)(*(int *)(puVar1 + 0x54) + 0xc)) {
-      puVar1 = GetDMScriptRoot();
-      FUN_0089de54(*(undefined4 *)(puVar1 + 0x54),index);
+    pDVar1 = GetDMScriptRoot();
+    if (index < *(int *)(*(int *)&pDVar1->field_0x54 + 0xc)) {
+      pDVar1 = GetDMScriptRoot();
+      FUN_0089de54(*(undefined4 *)&pDVar1->field_0x54,index);
     }
   }
   return;
@@ -300,15 +300,15 @@ void __stdcall ArrayDeleteItemByIndex(int index)
 void __stdcall ArrayDeleteItemsByRange(int index1,int index2)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
   if (-1 < index1) {
-    puVar1 = GetDMScriptRoot();
-    if ((index1 < *(int *)(*(int *)(puVar1 + 0x54) + 0xc)) && (-1 < index2)) {
-      puVar1 = GetDMScriptRoot();
-      if ((index2 < *(int *)(*(int *)(puVar1 + 0x54) + 0xc)) && (index1 < index2)) {
-        puVar1 = GetDMScriptRoot();
-        FUN_0089de84(*(undefined4 *)(puVar1 + 0x54),index1,index2 - index1);
+    pDVar1 = GetDMScriptRoot();
+    if ((index1 < *(int *)(*(int *)&pDVar1->field_0x54 + 0xc)) && (-1 < index2)) {
+      pDVar1 = GetDMScriptRoot();
+      if ((index2 < *(int *)(*(int *)&pDVar1->field_0x54 + 0xc)) && (index1 < index2)) {
+        pDVar1 = GetDMScriptRoot();
+        FUN_0089de84(*(undefined4 *)&pDVar1->field_0x54,index1,index2 - index1);
       }
     }
   }
@@ -325,37 +325,40 @@ void __stdcall ArrayDeleteItemsByRange(int index1,int index2)
 void __stdcall ArrayFlip(void)
 
 {
-  int iVar1;
-  undefined4 uVar2;
-  int iVar3;
-  undefined *puVar4;
-  int iVar5;
+  uint uVar1;
+  int iVar2;
+  undefined4 uVar3;
+  int iVar4;
+  DMScriptRoot *pDVar5;
+  int iVar6;
   
-  puVar4 = GetDMScriptRoot();
-  if (0 < *(int *)(*(int *)(puVar4 + 0x54) + 0xc)) {
-    puVar4 = GetDMScriptRoot();
-    iVar5 = (int)*(uint *)(*(int *)(puVar4 + 0x54) + 0xc) >> 1;
-    if (iVar5 < 0) {
-      iVar5 = iVar5 + (uint)((*(uint *)(*(int *)(puVar4 + 0x54) + 0xc) & 1) != 0);
+  pDVar5 = GetDMScriptRoot();
+  if (0 < *(int *)(*(int *)&pDVar5->field_0x54 + 0xc)) {
+    pDVar5 = GetDMScriptRoot();
+    uVar1 = *(uint *)(*(int *)&pDVar5->field_0x54 + 0xc);
+    iVar6 = (int)uVar1 >> 1;
+    if (iVar6 < 0) {
+      iVar6 = iVar6 + (uint)((uVar1 & 1) != 0);
     }
-    iVar5 = iVar5 + -1;
-    if (-1 < iVar5) {
+    iVar6 = iVar6 + -1;
+    if (-1 < iVar6) {
       do {
-        puVar4 = GetDMScriptRoot();
-        iVar1 = *(int *)(*(int *)(puVar4 + 0x54) + 0xc);
-        puVar4 = GetDMScriptRoot();
-        uVar2 = *(undefined4 *)(*(int *)(*(int *)(puVar4 + 0x54) + 8) + ((iVar1 + -1) - iVar5) * 4);
-        puVar4 = GetDMScriptRoot();
-        iVar1 = *(int *)(*(int *)(puVar4 + 0x54) + 0xc);
-        puVar4 = GetDMScriptRoot();
-        iVar3 = *(int *)(*(int *)(puVar4 + 0x54) + 8);
-        puVar4 = GetDMScriptRoot();
-        *(undefined4 *)(iVar3 + ((iVar1 + -1) - iVar5) * 4) =
-             *(undefined4 *)(*(int *)(*(int *)(puVar4 + 0x54) + 8) + iVar5 * 4);
-        puVar4 = GetDMScriptRoot();
-        *(undefined4 *)(*(int *)(*(int *)(puVar4 + 0x54) + 8) + iVar5 * 4) = uVar2;
-        iVar5 = iVar5 + -1;
-      } while (iVar5 != -1);
+        pDVar5 = GetDMScriptRoot();
+        iVar2 = *(int *)(*(int *)&pDVar5->field_0x54 + 0xc);
+        pDVar5 = GetDMScriptRoot();
+        uVar3 = *(undefined4 *)
+                 (*(int *)(*(int *)&pDVar5->field_0x54 + 8) + ((iVar2 + -1) - iVar6) * 4);
+        pDVar5 = GetDMScriptRoot();
+        iVar2 = *(int *)(*(int *)&pDVar5->field_0x54 + 0xc);
+        pDVar5 = GetDMScriptRoot();
+        iVar4 = *(int *)(*(int *)&pDVar5->field_0x54 + 8);
+        pDVar5 = GetDMScriptRoot();
+        *(undefined4 *)(iVar4 + ((iVar2 + -1) - iVar6) * 4) =
+             *(undefined4 *)(*(int *)(*(int *)&pDVar5->field_0x54 + 8) + iVar6 * 4);
+        pDVar5 = GetDMScriptRoot();
+        *(undefined4 *)(*(int *)(*(int *)&pDVar5->field_0x54 + 8) + iVar6 * 4) = uVar3;
+        iVar6 = iVar6 + -1;
+      } while (iVar6 != -1);
     }
   }
   return;
@@ -371,15 +374,15 @@ void __stdcall ArrayFlip(void)
 int __stdcall ArrayGetCount(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  return *(int *)(*(int *)(puVar1 + 0x54) + 0xc);
+  pDVar1 = GetDMScriptRoot();
+  return *(int *)(*(int *)&pDVar1->field_0x54 + 0xc);
 }
 
 
 // --- ArrayGetIndexByValue  @006c3668  body=23  c=0/2 ---
-//   callees: FUN_0089df38, GetDMScriptRoot
+//   callees: GetDMScriptRoot, _Collection_IndexOf
 
 
 /* DWS-native: function ArrayGetIndexByValue(value: Integer): Integer */
@@ -387,17 +390,17 @@ int __stdcall ArrayGetCount(void)
 int __stdcall ArrayGetIndexByValue(int value)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0089df38(*(undefined4 *)(puVar1 + 0x54),value);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = _Collection_IndexOf(*(undefined4 *)&pDVar1->field_0x54,value);
   return iVar2;
 }
 
 
 // --- ArrayGetValueByIndex  @006c3638  body=48  c=0/2 ---
-//   callees: FUN_0089df30, GetDMScriptRoot
+//   callees: GetDMScriptRoot, _Collection_GetItem
 
 
 /* DWS-native: function ArrayGetValueByIndex(index: Integer): Integer */
@@ -405,13 +408,13 @@ int __stdcall ArrayGetIndexByValue(int value)
 int __stdcall ArrayGetValueByIndex(int index)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  if ((-1 < index) && (puVar1 = GetDMScriptRoot(), index < *(int *)(*(int *)(puVar1 + 0x54) + 0xc)))
-  {
-    puVar1 = GetDMScriptRoot();
-    iVar2 = FUN_0089df30(*(undefined4 *)(puVar1 + 0x54),index);
+  if ((-1 < index) &&
+     (pDVar1 = GetDMScriptRoot(), index < *(int *)(*(int *)&pDVar1->field_0x54 + 0xc))) {
+    pDVar1 = GetDMScriptRoot();
+    iVar2 = _Collection_GetItem(*(undefined4 *)&pDVar1->field_0x54,index);
     return iVar2;
   }
   return 0;
@@ -427,11 +430,11 @@ int __stdcall ArrayGetValueByIndex(int index)
 int __stdcall ArrayPopValue(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_0089e560(*(undefined4 *)(puVar1 + 0x54));
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_0089e560(*(undefined4 *)&pDVar1->field_0x54);
   return iVar2;
 }
 
@@ -445,10 +448,10 @@ int __stdcall ArrayPopValue(void)
 void __stdcall ArrayPushValue(int value)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_0089e558(*(undefined4 *)(puVar1 + 0x54),value);
+  pDVar1 = GetDMScriptRoot();
+  FUN_0089e558(*(undefined4 *)&pDVar1->field_0x54,value);
   return;
 }
 
@@ -463,20 +466,20 @@ void __stdcall ArraySetCount(int count)
 
 {
   int iVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   
-  puVar2 = GetDMScriptRoot();
-  if (*(int *)(*(int *)(puVar2 + 0x54) + 0xc) < count) {
-    puVar2 = GetDMScriptRoot();
-    iVar1 = *(int *)(*(int *)(puVar2 + 0x54) + 0xc);
-    puVar2 = GetDMScriptRoot();
-    FUN_0089ddbc(*(undefined4 *)(puVar2 + 0x54),count - iVar1);
+  pDVar2 = GetDMScriptRoot();
+  if (*(int *)(*(int *)&pDVar2->field_0x54 + 0xc) < count) {
+    pDVar2 = GetDMScriptRoot();
+    iVar1 = *(int *)(*(int *)&pDVar2->field_0x54 + 0xc);
+    pDVar2 = GetDMScriptRoot();
+    FUN_0089ddbc(*(undefined4 *)&pDVar2->field_0x54,count - iVar1);
   }
   else {
-    puVar2 = GetDMScriptRoot();
-    iVar1 = *(int *)(*(int *)(puVar2 + 0x54) + 0xc);
-    puVar2 = GetDMScriptRoot();
-    FUN_0089de84(*(undefined4 *)(puVar2 + 0x54),count,iVar1 - count);
+    pDVar2 = GetDMScriptRoot();
+    iVar1 = *(int *)(*(int *)&pDVar2->field_0x54 + 0xc);
+    pDVar2 = GetDMScriptRoot();
+    FUN_0089de84(*(undefined4 *)&pDVar2->field_0x54,count,iVar1 - count);
   }
   return;
 }
@@ -491,10 +494,10 @@ void __stdcall ArraySetCount(int count)
 void __stdcall ArraySetDirectCount(int count)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_0089e0f0(*(undefined4 *)(puVar1 + 0x54),count);
+  pDVar1 = GetDMScriptRoot();
+  FUN_0089e0f0(*(undefined4 *)&pDVar1->field_0x54,count);
   return;
 }
 
@@ -508,13 +511,13 @@ void __stdcall ArraySetDirectCount(int count)
 void __stdcall ArraySetValueByIndex(int index,int value)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
   if (-1 < index) {
-    puVar1 = GetDMScriptRoot();
-    if (index < *(int *)(*(int *)(puVar1 + 0x54) + 0xc)) {
-      puVar1 = GetDMScriptRoot();
-      FUN_0089e030(*(undefined4 *)(puVar1 + 0x54),index,value);
+    pDVar1 = GetDMScriptRoot();
+    if (index < *(int *)(*(int *)&pDVar1->field_0x54 + 0xc)) {
+      pDVar1 = GetDMScriptRoot();
+      FUN_0089e030(*(undefined4 *)&pDVar1->field_0x54,index,value);
     }
   }
   return;
@@ -533,38 +536,39 @@ void __stdcall ArraySort(bool grow)
   int iVar1;
   undefined4 uVar2;
   undefined4 uVar3;
-  undefined *puVar4;
+  DMScriptRoot *pDVar4;
   int iVar5;
   int iVar6;
   int iVar7;
   int local_c;
   
-  puVar4 = GetDMScriptRoot();
-  if (0 < *(int *)(*(int *)(puVar4 + 0x54) + 0xc)) {
+  pDVar4 = GetDMScriptRoot();
+  if (0 < *(int *)(*(int *)&pDVar4->field_0x54 + 0xc)) {
     if (grow) {
-      puVar4 = GetDMScriptRoot();
-      if (-1 < *(int *)(*(int *)(puVar4 + 0x54) + 0xc) + -2) {
-        local_c = *(int *)(*(int *)(puVar4 + 0x54) + 0xc) + -1;
+      pDVar4 = GetDMScriptRoot();
+      local_c = *(int *)(*(int *)&pDVar4->field_0x54 + 0xc);
+      if (-1 < local_c + -2) {
+        local_c = local_c + -1;
         iVar6 = 0;
         do {
           iVar5 = iVar6 + 1;
-          puVar4 = GetDMScriptRoot();
-          iVar7 = *(int *)(*(int *)(puVar4 + 0x54) + 0xc) + -1;
+          pDVar4 = GetDMScriptRoot();
+          iVar7 = *(int *)(*(int *)&pDVar4->field_0x54 + 0xc) + -1;
           if (iVar5 <= iVar7) {
             iVar7 = (iVar7 - iVar5) + 1;
             do {
-              puVar4 = GetDMScriptRoot();
-              iVar1 = *(int *)(*(int *)(*(int *)(puVar4 + 0x54) + 8) + iVar6 * 4);
-              puVar4 = GetDMScriptRoot();
-              if (iVar1 < *(int *)(*(int *)(*(int *)(puVar4 + 0x54) + 8) + iVar5 * 4)) {
-                puVar4 = GetDMScriptRoot();
-                uVar2 = *(undefined4 *)(*(int *)(*(int *)(puVar4 + 0x54) + 8) + iVar6 * 4);
-                puVar4 = GetDMScriptRoot();
-                uVar3 = *(undefined4 *)(*(int *)(*(int *)(puVar4 + 0x54) + 8) + iVar5 * 4);
-                puVar4 = GetDMScriptRoot();
-                *(undefined4 *)(*(int *)(*(int *)(puVar4 + 0x54) + 8) + iVar6 * 4) = uVar3;
-                puVar4 = GetDMScriptRoot();
-                *(undefined4 *)(*(int *)(*(int *)(puVar4 + 0x54) + 8) + iVar5 * 4) = uVar2;
+              pDVar4 = GetDMScriptRoot();
+              iVar1 = *(int *)(*(int *)(*(int *)&pDVar4->field_0x54 + 8) + iVar6 * 4);
+              pDVar4 = GetDMScriptRoot();
+              if (iVar1 < *(int *)(*(int *)(*(int *)&pDVar4->field_0x54 + 8) + iVar5 * 4)) {
+                pDVar4 = GetDMScriptRoot();
+                uVar2 = *(undefined4 *)(*(int *)(*(int *)&pDVar4->field_0x54 + 8) + iVar6 * 4);
+                pDVar4 = GetDMScriptRoot();
+                uVar3 = *(undefined4 *)(*(int *)(*(int *)&pDVar4->field_0x54 + 8) + iVar5 * 4);
+                pDVar4 = GetDMScriptRoot();
+                *(undefined4 *)(*(int *)(*(int *)&pDVar4->field_0x54 + 8) + iVar6 * 4) = uVar3;
+                pDVar4 = GetDMScriptRoot();
+                *(undefined4 *)(*(int *)(*(int *)&pDVar4->field_0x54 + 8) + iVar5 * 4) = uVar2;
               }
               iVar5 = iVar5 + 1;
               iVar7 = iVar7 + -1;
@@ -576,29 +580,30 @@ void __stdcall ArraySort(bool grow)
       }
     }
     else {
-      puVar4 = GetDMScriptRoot();
-      if (-1 < *(int *)(*(int *)(puVar4 + 0x54) + 0xc) + -2) {
-        local_c = *(int *)(*(int *)(puVar4 + 0x54) + 0xc) + -1;
+      pDVar4 = GetDMScriptRoot();
+      local_c = *(int *)(*(int *)&pDVar4->field_0x54 + 0xc);
+      if (-1 < local_c + -2) {
+        local_c = local_c + -1;
         iVar6 = 0;
         do {
           iVar5 = iVar6 + 1;
-          puVar4 = GetDMScriptRoot();
-          iVar7 = *(int *)(*(int *)(puVar4 + 0x54) + 0xc) + -1;
+          pDVar4 = GetDMScriptRoot();
+          iVar7 = *(int *)(*(int *)&pDVar4->field_0x54 + 0xc) + -1;
           if (iVar5 <= iVar7) {
             iVar7 = (iVar7 - iVar5) + 1;
             do {
-              puVar4 = GetDMScriptRoot();
-              iVar1 = *(int *)(*(int *)(*(int *)(puVar4 + 0x54) + 8) + iVar6 * 4);
-              puVar4 = GetDMScriptRoot();
-              if (*(int *)(*(int *)(*(int *)(puVar4 + 0x54) + 8) + iVar5 * 4) < iVar1) {
-                puVar4 = GetDMScriptRoot();
-                uVar2 = *(undefined4 *)(*(int *)(*(int *)(puVar4 + 0x54) + 8) + iVar6 * 4);
-                puVar4 = GetDMScriptRoot();
-                uVar3 = *(undefined4 *)(*(int *)(*(int *)(puVar4 + 0x54) + 8) + iVar5 * 4);
-                puVar4 = GetDMScriptRoot();
-                *(undefined4 *)(*(int *)(*(int *)(puVar4 + 0x54) + 8) + iVar6 * 4) = uVar3;
-                puVar4 = GetDMScriptRoot();
-                *(undefined4 *)(*(int *)(*(int *)(puVar4 + 0x54) + 8) + iVar5 * 4) = uVar2;
+              pDVar4 = GetDMScriptRoot();
+              iVar1 = *(int *)(*(int *)(*(int *)&pDVar4->field_0x54 + 8) + iVar6 * 4);
+              pDVar4 = GetDMScriptRoot();
+              if (*(int *)(*(int *)(*(int *)&pDVar4->field_0x54 + 8) + iVar5 * 4) < iVar1) {
+                pDVar4 = GetDMScriptRoot();
+                uVar2 = *(undefined4 *)(*(int *)(*(int *)&pDVar4->field_0x54 + 8) + iVar6 * 4);
+                pDVar4 = GetDMScriptRoot();
+                uVar3 = *(undefined4 *)(*(int *)(*(int *)&pDVar4->field_0x54 + 8) + iVar5 * 4);
+                pDVar4 = GetDMScriptRoot();
+                *(undefined4 *)(*(int *)(*(int *)&pDVar4->field_0x54 + 8) + iVar6 * 4) = uVar3;
+                pDVar4 = GetDMScriptRoot();
+                *(undefined4 *)(*(int *)(*(int *)&pDVar4->field_0x54 + 8) + iVar5 * 4) = uVar2;
               }
               iVar5 = iVar5 + 1;
               iVar7 = iVar7 + -1;
@@ -623,15 +628,15 @@ void __stdcall ArraySort(bool grow)
 void __stdcall ArraySwapValues(int index1,int index2)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
   if (-1 < index1) {
-    puVar1 = GetDMScriptRoot();
-    if ((index1 < *(int *)(*(int *)(puVar1 + 0x54) + 0xc)) && (-1 < index2)) {
-      puVar1 = GetDMScriptRoot();
-      if (index2 < *(int *)(*(int *)(puVar1 + 0x54) + 0xc)) {
-        puVar1 = GetDMScriptRoot();
-        FUN_0089dec0(*(undefined4 *)(puVar1 + 0x54),index1,index2);
+    pDVar1 = GetDMScriptRoot();
+    if ((index1 < *(int *)(*(int *)&pDVar1->field_0x54 + 0xc)) && (-1 < index2)) {
+      pDVar1 = GetDMScriptRoot();
+      if (index2 < *(int *)(*(int *)&pDVar1->field_0x54 + 0xc)) {
+        pDVar1 = GetDMScriptRoot();
+        FUN_0089dec0(*(undefined4 *)&pDVar1->field_0x54,index1,index2);
       }
     }
   }

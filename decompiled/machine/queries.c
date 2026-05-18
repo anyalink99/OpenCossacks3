@@ -27,11 +27,11 @@
 int __stdcall QueryMachineQueriesAdd(int querieshandle)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00705f28(puVar1,querieshandle);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00705f28(pDVar1,querieshandle);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -51,11 +51,11 @@ int __stdcall QueryMachineQueriesAdd(int querieshandle)
 void __stdcall QueryMachineQueriesClear(int querieshandle)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00705f28(puVar1,querieshandle);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00705f28(pDVar1,querieshandle);
   if (iVar2 != 0) {
     FUN_005e26f0();
   }
@@ -72,11 +72,11 @@ void __stdcall QueryMachineQueriesClear(int querieshandle)
 int __stdcall QueryMachineQueriesCount(int querieshandle)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00705f28(puVar1,querieshandle);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00705f28(pDVar1,querieshandle);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -96,11 +96,11 @@ int __stdcall QueryMachineQueriesCount(int querieshandle)
 void __stdcall QueryMachineQueriesDelete(int querieshandle,int index)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00705f28(puVar1,querieshandle);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00705f28(pDVar1,querieshandle);
   if (iVar2 != 0) {
     FUN_005e263c(iVar2,index);
   }
@@ -118,11 +118,11 @@ void __stdcall QueryMachineQueriesDelete(int querieshandle,int index)
 int __stdcall QueryMachineQueriesGetByID(int querieshandle,char *cid)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00705f28(puVar1,querieshandle);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00705f28(pDVar1,querieshandle);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -143,11 +143,11 @@ int __stdcall QueryMachineQueriesGetByID(int querieshandle,char *cid)
 int __stdcall QueryMachineQueriesGetByIndex(int querieshandle,int index)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00705f28(puVar1,querieshandle);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00705f28(pDVar1,querieshandle);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -168,11 +168,11 @@ int __stdcall QueryMachineQueriesGetByIndex(int querieshandle,int index)
 int __stdcall QueryMachineQueriesGetOrAddByID(int querieshandle,char *cid)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00705f28(puVar1,querieshandle);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00705f28(pDVar1,querieshandle);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -193,14 +193,14 @@ int __stdcall QueryMachineQueriesGetOrAddByID(int querieshandle,char *cid)
 int __stdcall QueryMachineQueriesIndexOfByHandle(int querieshandle,int queryhandle)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   int iVar3;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00705f28(puVar1,querieshandle);
-  puVar1 = GetDMScriptRoot();
-  iVar3 = FUN_00705fb8(puVar1,queryhandle);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00705f28(pDVar1,querieshandle);
+  pDVar1 = GetDMScriptRoot();
+  iVar3 = FUN_00705fb8(pDVar1,queryhandle);
   if ((iVar2 == 0) || (iVar3 == 0)) {
     iVar2 = -1;
   }
@@ -221,11 +221,11 @@ int __stdcall QueryMachineQueriesIndexOfByHandle(int querieshandle,int queryhand
 int __stdcall QueryMachineQueriesIndexOfByID(int querieshandle,char *cid)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00705f28(puVar1,querieshandle);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00705f28(pDVar1,querieshandle);
   if (iVar2 == 0) {
     iVar2 = -1;
   }
@@ -245,11 +245,11 @@ int __stdcall QueryMachineQueriesIndexOfByID(int querieshandle,char *cid)
 int __stdcall QueryMachineQueriesInsert(int querieshandle,int index)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00705f28(puVar1,querieshandle);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00705f28(pDVar1,querieshandle);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -270,14 +270,14 @@ int __stdcall QueryMachineQueriesInsert(int querieshandle,int index)
 int __stdcall QueryMachineQueriesRemove(int querieshandle,int queryhandle)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   int iVar3;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00705f28(puVar1,querieshandle);
-  puVar1 = GetDMScriptRoot();
-  iVar3 = FUN_00705fb8(puVar1,queryhandle);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00705f28(pDVar1,querieshandle);
+  pDVar1 = GetDMScriptRoot();
+  iVar3 = FUN_00705fb8(pDVar1,queryhandle);
   if ((iVar2 == 0) || (iVar3 == 0)) {
     iVar2 = -1;
   }

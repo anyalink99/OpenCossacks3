@@ -35,13 +35,13 @@ void __stdcall GameObjectAnimationControllerStatesExclude(int gohandle,int state
 
 {
   int iVar1;
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar2;
   bool bVar3;
   byte local_8 [4];
   
   root = GetDMScriptRoot();
-  pTVar2 = ValidateGameObjectHandle(root,gohandle);
+  pTVar2 = ValidateGameObjectHandle((undefined *)root,gohandle);
   if (pTVar2 != (TGameObject *)0x0) {
     iVar1 = *(int *)&pTVar2->field_0xd4;
     bVar3 = (byte)state < 7;
@@ -68,13 +68,13 @@ void __stdcall GameObjectAnimationControllerStatesInclude(int gohandle,int state
 
 {
   int iVar1;
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar2;
   bool bVar3;
   byte local_8 [4];
   
   root = GetDMScriptRoot();
-  pTVar2 = ValidateGameObjectHandle(root,gohandle);
+  pTVar2 = ValidateGameObjectHandle((undefined *)root,gohandle);
   if (pTVar2 != (TGameObject *)0x0) {
     iVar1 = *(int *)&pTVar2->field_0xd4;
     bVar3 = (byte)state < 7;
@@ -101,11 +101,11 @@ bool __stdcall GetGameObjectAnimationControlerEnabledByHandle(int gohandle)
 
 {
   undefined1 uVar1;
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar2;
   
   root = GetDMScriptRoot();
-  pTVar2 = ValidateGameObjectHandle(root,gohandle);
+  pTVar2 = ValidateGameObjectHandle((undefined *)root,gohandle);
   if (pTVar2 == (TGameObject *)0x0) {
     uVar1 = 0;
   }
@@ -127,7 +127,7 @@ int __stdcall GetGameObjectAnimationCycleCountFrameByHandle(int gohandle,char *n
 
 {
   undefined4 uVar1;
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar2;
   int iVar3;
   int iVar4;
@@ -140,7 +140,7 @@ int __stdcall GetGameObjectAnimationCycleCountFrameByHandle(int gohandle,char *n
   
   local_8 = 0;
   root = GetDMScriptRoot();
-  pTVar2 = ValidateGameObjectHandle(root,gohandle);
+  pTVar2 = ValidateGameObjectHandle((undefined *)root,gohandle);
   if ((pTVar2 != (TGameObject *)0x0) && (*(int *)&pTVar2->field_0xd4 != 0)) {
     iVar3 = FUN_0086eb38(*(undefined4 *)(*(int *)&pTVar2->field_0xd4 + 0xc),name);
     if (iVar3 != 0) {
@@ -178,13 +178,13 @@ int __stdcall GetGameObjectAnimationCycleCountFrameByHandle(int gohandle,char *n
 int __stdcall GetGameObjectAnimationCycleIndexByName(int gohandle,char *animname)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar1;
   undefined4 uVar2;
   int iVar3;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateGameObjectHandle(root,gohandle);
+  pTVar1 = ValidateGameObjectHandle((undefined *)root,gohandle);
   if (pTVar1 == (TGameObject *)0x0) {
     iVar3 = -1;
   }
@@ -206,7 +206,7 @@ int __stdcall GetGameObjectAnimationCycleIndexByName(int gohandle,char *animname
 int __stdcall GetGameObjectAnimationCycleLeftFrameByHandle(int gohandle)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar1;
   int iVar2;
   int iVar3;
@@ -224,7 +224,7 @@ int __stdcall GetGameObjectAnimationCycleLeftFrameByHandle(int gohandle)
   
   local_8 = 0;
   root = GetDMScriptRoot();
-  pTVar1 = ValidateGameObjectHandle(root,gohandle);
+  pTVar1 = ValidateGameObjectHandle((undefined *)root,gohandle);
   if ((pTVar1 != (TGameObject *)0x0) && (*(int *)&pTVar1->field_0xd4 != 0)) {
     iVar2 = FUN_0086f740(*(undefined4 *)&pTVar1->field_0xd4);
     if (iVar2 != 0) {
@@ -275,13 +275,13 @@ int __stdcall GetGameObjectAnimationCycleLeftFrameByHandle(int gohandle)
 char * __stdcall GetGameObjectAnimationCycleNameByHandle(int gohandle)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar1;
   char *pcVar2;
   int in_stack_00000008;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateGameObjectHandle(root,in_stack_00000008);
+  pTVar1 = ValidateGameObjectHandle((undefined *)root,in_stack_00000008);
   if (pTVar1 == (TGameObject *)0x0) {
     pcVar2 = _System_LStrClr((char **)gohandle);
   }
@@ -302,7 +302,7 @@ char * __stdcall GetGameObjectAnimationCycleNameByHandle(int gohandle)
 char * __stdcall GetGameObjectAnimationCycleNameByIndex(int gohandle,int animindex)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar1;
   int iVar2;
   undefined4 uVar3;
@@ -310,7 +310,7 @@ char * __stdcall GetGameObjectAnimationCycleNameByIndex(int gohandle,int animind
   int in_stack_0000000c;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateGameObjectHandle(root,animindex);
+  pTVar1 = ValidateGameObjectHandle((undefined *)root,animindex);
   if (((pTVar1 != (TGameObject *)0x0) && (iVar2 = FUN_007cbe5c(pTVar1), iVar2 != 0)) &&
      (-1 < in_stack_0000000c)) {
     FUN_007cbe5c(pTVar1);
@@ -336,12 +336,12 @@ char * __stdcall GetGameObjectAnimationCycleNameByIndex(int gohandle,int animind
 char * __stdcall GetGameObjectAnimationCyclesListByHandle(int gohnd)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar1;
   int in_stack_00000008;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateGameObjectHandle(root,in_stack_00000008);
+  pTVar1 = ValidateGameObjectHandle((undefined *)root,in_stack_00000008);
   if (((pTVar1 == (TGameObject *)0x0) || (*(int *)&pTVar1->field_0xd4 == 0)) ||
      (*(int *)(*(int *)&pTVar1->field_0xd4 + 0xc) == 0)) {
     gohnd = (int)_System_LStrClr((char **)gohnd);
@@ -362,13 +362,13 @@ char * __stdcall GetGameObjectAnimationCyclesListByHandle(int gohnd)
 char * __stdcall GetGameObjectAnimationCyclesModeByHandle(int gohandle)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar1;
   char *pcVar2;
   int in_stack_00000008;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateGameObjectHandle(root,in_stack_00000008);
+  pTVar1 = ValidateGameObjectHandle((undefined *)root,in_stack_00000008);
   if (pTVar1 == (TGameObject *)0x0) {
     pcVar2 = _System_LStrClr((char **)gohandle);
   }
@@ -390,14 +390,14 @@ char * __stdcall GetGameObjectAnimationCyclesModeByHandle(int gohandle)
 char * __stdcall GetGameObjectAnimationModeByHandle(int gohandle)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar1;
   undefined4 uVar2;
   char *pcVar3;
   int in_stack_00000008;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateGameObjectHandle(root,in_stack_00000008);
+  pTVar1 = ValidateGameObjectHandle((undefined *)root,in_stack_00000008);
   if (pTVar1 == (TGameObject *)0x0) {
     pcVar3 = (char *)FUN_00846e1c(0,gohandle);
   }
@@ -418,12 +418,12 @@ char * __stdcall GetGameObjectAnimationModeByHandle(int gohandle)
 int __stdcall GetGameObjectAnimationModeIntByHandle(int hnd)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar1;
   uint uVar2;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateGameObjectHandle(root,hnd);
+  pTVar1 = ValidateGameObjectHandle((undefined *)root,hnd);
   if (pTVar1 == (TGameObject *)0x0) {
     uVar2 = 0;
   }
@@ -445,11 +445,11 @@ int __stdcall GetGameObjectAnimationModeIntByHandle(int hnd)
 void __stdcall SetGameObjectAnimationControlerEnabledByHandle(int gohandle,bool enabled)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar1;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateGameObjectHandle(root,gohandle);
+  pTVar1 = ValidateGameObjectHandle((undefined *)root,gohandle);
   if (pTVar1 != (TGameObject *)0x0) {
     FUN_0086ee2c(*(undefined4 *)&pTVar1->field_0xd4,enabled);
   }
@@ -467,21 +467,21 @@ void __stdcall SetGameObjectAnimationControlerEnabledByHandle(int gohandle,bool 
 void __stdcall SetGameObjectAnimationCyclesListByHandle(int gohnd,char *animcycleslibname)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   TGameObject *pTVar2;
   int iVar3;
   
-  puVar1 = GetDMScriptRoot();
-  pTVar2 = ValidateGameObjectHandle(puVar1,gohnd);
+  pDVar1 = GetDMScriptRoot();
+  pTVar2 = ValidateGameObjectHandle((undefined *)pDVar1,gohnd);
   if ((pTVar2 != (TGameObject *)0x0) && (*(int *)&pTVar2->field_0xd4 != 0)) {
-    puVar1 = GetDMScriptRoot();
-    iVar3 = FUN_00870094(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x154),
+    pDVar1 = GetDMScriptRoot();
+    iVar3 = FUN_00870094(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x50 + 0x154),
                          animcycleslibname);
     *(int *)(*(int *)&pTVar2->field_0xd4 + 0xc) = iVar3;
     if (iVar3 == 0) {
-      puVar1 = GetDMScriptRoot();
+      pDVar1 = GetDMScriptRoot();
       *(undefined4 *)(*(int *)&pTVar2->field_0xd4 + 0xc) =
-           *(undefined4 *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x154) + 0xc);
+           *(undefined4 *)(*(int *)(*(int *)&pDVar1->submanager->field_0x50 + 0x154) + 0xc);
     }
   }
   return;
@@ -498,12 +498,12 @@ void __stdcall SetGameObjectAnimationCyclesListByHandle(int gohnd,char *animcycl
 void __stdcall SetGameObjectAnimationCyclesModeByHandle(int gohandle,char *animationcyclesmode)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar1;
   undefined4 uVar2;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateGameObjectHandle(root,gohandle);
+  pTVar1 = ValidateGameObjectHandle((undefined *)root,gohandle);
   if (pTVar1 != (TGameObject *)0x0) {
     uVar2 = FUN_00846e94(animationcyclesmode);
     FUN_0086f168(*(undefined4 *)&pTVar1->field_0xd4,uVar2);
@@ -522,12 +522,12 @@ void __stdcall SetGameObjectAnimationCyclesModeByHandle(int gohandle,char *anima
 void __stdcall SetGameObjectAnimationModeByHandle(int gohandle,char *animationmode)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar1;
   undefined4 uVar2;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateGameObjectHandle(root,gohandle);
+  pTVar1 = ValidateGameObjectHandle((undefined *)root,gohandle);
   if (pTVar1 != (TGameObject *)0x0) {
     uVar2 = FUN_00846e3c(animationmode);
     FUN_007c7794(pTVar1,uVar2);
@@ -545,11 +545,11 @@ void __stdcall SetGameObjectAnimationModeByHandle(int gohandle,char *animationmo
 void __stdcall SetGameObjectAnimationModeIntByHandle(int hnd,int mode)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar1;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateGameObjectHandle(root,hnd);
+  pTVar1 = ValidateGameObjectHandle((undefined *)root,hnd);
   if (pTVar1 != (TGameObject *)0x0) {
     FUN_007c7794(pTVar1,mode & 0xff);
   }

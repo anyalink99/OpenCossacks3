@@ -25,11 +25,12 @@
 void __stdcall GUIClearAllPlayersGroupDataViewerSelection(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-  FUN_005d84a8(*(undefined4 *)(puVar1 + 0xe8));
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+  FUN_005d84a8(*(undefined4 *)(puVar2 + 0xe8));
   return;
 }
 
@@ -43,11 +44,12 @@ void __stdcall GUIClearAllPlayersGroupDataViewerSelection(void)
 void __stdcall GUIClearDataViewerZones(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-  FUN_00425d38(*(undefined4 *)(*(int *)(puVar1 + 0xe8) + 0xb8));
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+  FUN_00425d38(*(undefined4 *)(*(int *)(puVar2 + 0xe8) + 0xb8));
   return;
 }
 
@@ -61,10 +63,10 @@ void __stdcall GUIClearDataViewerZones(void)
 void __stdcall GUIClearDelayStates(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
+  pDVar1 = GetDMScriptRoot();
+  GetGUIRoot((undefined *)pDVar1->submanager);
   FUN_00770dd0();
   return;
 }
@@ -79,10 +81,10 @@ void __stdcall GUIClearDelayStates(void)
 void __stdcall GUIClearElements(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
+  pDVar1 = GetDMScriptRoot();
+  GetGUIRoot((undefined *)pDVar1->submanager);
   FUN_0076fd10();
   return;
 }
@@ -97,11 +99,12 @@ void __stdcall GUIClearElements(void)
 void __stdcall GUIClearGroupDataViewer(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-  FUN_00425d38(*(undefined4 *)(*(int *)(puVar1 + 0xe8) + 0xa4));
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+  FUN_00425d38(*(undefined4 *)(*(int *)(puVar2 + 0xe8) + 0xa4));
   return;
 }
 
@@ -115,14 +118,15 @@ void __stdcall GUIClearGroupDataViewer(void)
 void __stdcall GUIClearGroupDataViewerCurrentSelection(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-  if (*(int *)(*(int *)(puVar1 + 0xe8) + 0xf8) != 0) {
-    puVar1 = GetDMScriptRoot();
-    puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-    FUN_005d89b8(*(undefined4 *)(*(int *)(puVar1 + 0xe8) + 0xf8));
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+  if (*(int *)(*(int *)(puVar2 + 0xe8) + 0xf8) != 0) {
+    pDVar1 = GetDMScriptRoot();
+    puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+    FUN_005d89b8(*(undefined4 *)(*(int *)(puVar2 + 0xe8) + 0xf8));
   }
   return;
 }
@@ -137,11 +141,12 @@ void __stdcall GUIClearGroupDataViewerCurrentSelection(void)
 void __stdcall GUIClearGroupDataViewerFixed(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-  FUN_00425d38(*(undefined4 *)(*(int *)(puVar1 + 0xe8) + 0xac));
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+  FUN_00425d38(*(undefined4 *)(*(int *)(puVar2 + 0xe8) + 0xac));
   return;
 }
 
@@ -155,11 +160,12 @@ void __stdcall GUIClearGroupDataViewerFixed(void)
 void __stdcall GUIClearGroupDataViewerZones(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-  FUN_00425d38(*(undefined4 *)(*(int *)(puVar1 + 0xe8) + 0xb4));
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+  FUN_00425d38(*(undefined4 *)(*(int *)(puVar2 + 0xe8) + 0xb4));
   return;
 }
 
@@ -173,11 +179,12 @@ void __stdcall GUIClearGroupDataViewerZones(void)
 void __stdcall GUIClearPlayerDataViewerZones(void)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
-  FUN_00425d38(*(undefined4 *)(*(int *)(puVar1 + 0xe8) + 0xb8));
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
+  FUN_00425d38(*(undefined4 *)(*(int *)(puVar2 + 0xe8) + 0xb8));
   return;
 }
 

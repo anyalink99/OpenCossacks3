@@ -19,7 +19,7 @@
 // =============================================================== //
 
 // --- VectorAngle  @0060e48c  body=88  c=0/4 ---
-//   callees: FUN_004a2144, FUN_004a3528, FUN_004a6520, FUN_004a67b8
+//   callees: FUN_004a3528, FUN_004a6520, FUN_004a67b8, _Vector_Init3Reversed
 
 
 /* DWS-native: function VectorAngle(x1, y1, z1: Float; x2, y2, z2: Float): Float */
@@ -33,8 +33,8 @@ float __stdcall VectorAngle(float x1,float y1,float z1,float x2,float y2,float z
   undefined1 local_20 [12];
   undefined1 local_14 [16];
   
-  FUN_004a2144(local_14,in_EDX,in_ECX,z1,y1,x1);
-  FUN_004a2144(local_20);
+  _Vector_Init3Reversed(local_14,in_EDX,in_ECX,z1,y1,x1);
+  _Vector_Init3Reversed(local_20);
   FUN_004a3528(local_14,local_20);
   FUN_004a67b8();
   fVar1 = (float)FUN_004a6520();
@@ -43,7 +43,7 @@ float __stdcall VectorAngle(float x1,float y1,float z1,float x2,float y2,float z
 
 
 // --- VectorCross  @0060e524  body=84  c=0/2 ---
-//   callees: FUN_004a2144, FUN_004a2a60
+//   callees: FUN_004a2a60, _Vector_Init3Reversed
 
 
 /* DWS-native: procedure VectorCross(x1, y1, z1: Float; x2, y2, z2: Float; var rx, ry, rz: Float) */
@@ -60,8 +60,8 @@ VectorCross(float x1,float y1,float z1,float x2,float y2,float z2,float *rx,floa
   undefined1 local_1c [12];
   undefined1 local_10 [12];
   
-  FUN_004a2144(local_10,in_EDX,in_ECX,z1,y1,x1);
-  FUN_004a2144(local_1c);
+  _Vector_Init3Reversed(local_10,in_EDX,in_ECX,z1,y1,x1);
+  _Vector_Init3Reversed(local_1c);
   FUN_004a2a60(local_10,local_1c,&local_28);
   *rx = local_28;
   *(undefined4 *)ry = local_24;
@@ -71,7 +71,7 @@ VectorCross(float x1,float y1,float z1,float x2,float y2,float z2,float *rx,floa
 
 
 // --- VectorDistance  @0060e578  body=64  c=0/2 ---
-//   callees: FUN_004a2144, FUN_004a3910
+//   callees: FUN_004a3910, _Vector_Init3Reversed
 
 
 /* DWS-native: function VectorDistance(x1, y1, z1: Float; x2, y2, z2: Float): Float */
@@ -85,15 +85,15 @@ float __stdcall VectorDistance(float x1,float y1,float z1,float x2,float y2,floa
   undefined1 local_20 [12];
   undefined1 local_14 [16];
   
-  FUN_004a2144(local_14,in_EDX,in_ECX,z1,y1,x1);
-  FUN_004a2144(local_20);
+  _Vector_Init3Reversed(local_14,in_EDX,in_ECX,z1,y1,x1);
+  _Vector_Init3Reversed(local_20);
   fVar1 = (float)FUN_004a3910(local_14,local_20);
   return fVar1;
 }
 
 
 // --- VectorDot  @0060e4e4  body=64  c=0/2 ---
-//   callees: FUN_004a2144, FUN_004a29d0
+//   callees: FUN_004a29d0, _Vector_Init3Reversed
 
 
 /* DWS-native: function VectorDot(x1, y1, z1: Float; x2, y2, z2: Float): Float */
@@ -107,8 +107,8 @@ float __stdcall VectorDot(float x1,float y1,float z1,float x2,float y2,float z2)
   undefined1 local_20 [12];
   undefined1 local_14 [16];
   
-  FUN_004a2144(local_14,in_EDX,in_ECX,z1,y1,x1);
-  FUN_004a2144(local_20);
+  _Vector_Init3Reversed(local_14,in_EDX,in_ECX,z1,y1,x1);
+  _Vector_Init3Reversed(local_20);
   fVar1 = (float)FUN_004a29d0(local_14,local_20);
   return fVar1;
 }
@@ -166,7 +166,7 @@ void __stdcall VectorNormalize(float *x,float y,float z)
 
 
 // --- VectorReflect  @0060e7f4  body=89  c=0/2 ---
-//   callees: FUN_004a2144, FUN_004a3a10
+//   callees: FUN_004a3a10, _Vector_Init3Reversed
 
 
 /* DWS-native: procedure VectorReflect(var vx, vy, vz: Float; nx, ny, nz: Float) */
@@ -183,9 +183,9 @@ void __stdcall VectorReflect(float *vx,float vy,float vz,float nx,float ny,float
   undefined4 local_c;
   undefined4 local_8;
   
-  FUN_004a2144(local_1c,in_EDX,in_ECX,nz,ny,nx);
+  _Vector_Init3Reversed(local_1c,in_EDX,in_ECX,nz,ny,nx);
   puVar1 = local_1c;
-  FUN_004a2144(local_28);
+  _Vector_Init3Reversed(local_28);
   FUN_004a3a10(local_28,puVar1,&local_10);
   *vx = local_10;
   *(undefined4 *)vy = local_c;
@@ -195,7 +195,7 @@ void __stdcall VectorReflect(float *vx,float vy,float vz,float nx,float ny,float
 
 
 // --- VectorRotateAxis  @0060e704  body=120  c=0/3 ---
-//   callees: FUN_004a2144, FUN_004a3b34, FUN_004a64e4
+//   callees: FUN_004a3b34, FUN_004a64e4, _Vector_Init3Reversed
 
 
 /* DWS-native: procedure VectorRotateAxis(var x, y, z: Float; axisx, axisy, axisz: Float; angle:
@@ -214,8 +214,8 @@ VectorRotateAxis(float *x,float y,float z,float axisx,float axisy,float axisz,fl
   undefined1 local_1c [12];
   undefined1 local_10 [12];
   
-  FUN_004a2144(local_10,in_EDX,in_ECX,*(undefined4 *)z,*(undefined4 *)y,*x);
-  FUN_004a2144(local_1c);
+  _Vector_Init3Reversed(local_10,in_EDX,in_ECX,*(undefined4 *)z,*(undefined4 *)y,*x);
+  _Vector_Init3Reversed(local_1c);
   FUN_004a64e4();
   FUN_004a3b34(local_10,local_1c,&local_28,(float)in_ST0);
   *x = local_28;
@@ -226,7 +226,7 @@ VectorRotateAxis(float *x,float y,float z,float axisx,float axisy,float axisz,fl
 
 
 // --- VectorRotateX  @0060e5d8  body=100  c=0/3 ---
-//   callees: FUN_004a2144, FUN_004a3be4, FUN_004a64e4
+//   callees: FUN_004a3be4, FUN_004a64e4, _Vector_Init3Reversed
 
 
 /* DWS-native: procedure VectorRotateX(var x1, y1, z1: Float; angle: Float) */
@@ -243,7 +243,7 @@ void __stdcall VectorRotateX(float *x1,float y1,float z1,float angle)
   undefined4 local_14;
   undefined1 local_10 [12];
   
-  FUN_004a2144(local_10,in_EDX,in_ECX,*(undefined4 *)z1,*(undefined4 *)y1,*x1);
+  _Vector_Init3Reversed(local_10,in_EDX,in_ECX,*(undefined4 *)z1,*(undefined4 *)y1,*x1);
   FUN_004a64e4();
   FUN_004a3be4(local_10,&local_1c,extraout_ECX,(float)in_ST0);
   *x1 = local_1c;
@@ -254,7 +254,7 @@ void __stdcall VectorRotateX(float *x1,float y1,float z1,float angle)
 
 
 // --- VectorRotateY  @0060e63c  body=100  c=0/3 ---
-//   callees: FUN_004a2144, FUN_004a3c30, FUN_004a64e4
+//   callees: FUN_004a3c30, FUN_004a64e4, _Vector_Init3Reversed
 
 
 /* DWS-native: procedure VectorRotateY(var x1, y1, z1: Float; angle: Float) */
@@ -271,7 +271,7 @@ void __stdcall VectorRotateY(float *x1,float y1,float z1,float angle)
   undefined4 local_14;
   undefined1 local_10 [12];
   
-  FUN_004a2144(local_10,in_EDX,in_ECX,*(undefined4 *)z1,*(undefined4 *)y1,*x1);
+  _Vector_Init3Reversed(local_10,in_EDX,in_ECX,*(undefined4 *)z1,*(undefined4 *)y1,*x1);
   FUN_004a64e4();
   FUN_004a3c30(local_10,&local_1c,extraout_ECX,(float)in_ST0);
   *x1 = local_1c;
@@ -282,7 +282,7 @@ void __stdcall VectorRotateY(float *x1,float y1,float z1,float angle)
 
 
 // --- VectorRotateZ  @0060e6a0  body=100  c=0/3 ---
-//   callees: FUN_004a2144, FUN_004a3cc8, FUN_004a64e4
+//   callees: FUN_004a3cc8, FUN_004a64e4, _Vector_Init3Reversed
 
 
 /* DWS-native: procedure VectorRotateZ(var x1, y1, z1: Float; angle: Float) */
@@ -299,7 +299,7 @@ void __stdcall VectorRotateZ(float *x1,float y1,float z1,float angle)
   undefined4 local_14;
   undefined1 local_10 [12];
   
-  FUN_004a2144(local_10,in_EDX,in_ECX,*(undefined4 *)z1,*(undefined4 *)y1,*x1);
+  _Vector_Init3Reversed(local_10,in_EDX,in_ECX,*(undefined4 *)z1,*(undefined4 *)y1,*x1);
   FUN_004a64e4();
   FUN_004a3cc8(local_10,&local_1c,extraout_ECX,(float)in_ST0);
   *x1 = local_1c;

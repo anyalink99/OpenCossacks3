@@ -128,17 +128,17 @@ int __stdcall GetSndAmbientThreadCurrentRange(int thread)
 int __stdcall GetSndAmbientThreadHandleByName(char *name)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   undefined4 uVar3;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(puVar1 + 0x4c) == 0) {
+  pDVar1 = GetDMScriptRoot();
+  if (pDVar1->submanager == (TGameSubManager *)0x0) {
     iVar2 = 0;
   }
   else {
-    puVar1 = GetDMScriptRoot();
-    uVar3 = FUN_007102a4(*(undefined4 *)(puVar1 + 0x4c));
+    pDVar1 = GetDMScriptRoot();
+    uVar3 = FUN_007102a4(pDVar1->submanager);
     iVar2 = FUN_00836294(uVar3,name);
   }
   return iVar2;
@@ -912,10 +912,10 @@ void __stdcall SetSndAmbientThreadSetPlaying(bool value,int thread)
 void __stdcall SetSndAmbientThreadSetPlayingFade(int thread,bool playing,float fadetime)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  if ((*(int *)(puVar1 + 0x4c) != 0) && (thread != 0)) {
+  pDVar1 = GetDMScriptRoot();
+  if ((pDVar1->submanager != (TGameSubManager *)0x0) && (thread != 0)) {
     if (fadetime <= 0.0) {
       FUN_008364d0(thread,playing,0,0);
     }
@@ -938,12 +938,12 @@ void __stdcall
 SetSndAmbientThreadSetPlayingFade2(int thread,float fadein,char *fadewith,float fadeout)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   undefined4 uVar2;
   int iVar3;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(puVar1 + 0x4c) != 0) {
+  pDVar1 = GetDMScriptRoot();
+  if (pDVar1->submanager != (TGameSubManager *)0x0) {
     if (thread != 0) {
       if (fadein <= 0.0) {
         FUN_008364d0(thread,1,0,0);
@@ -952,8 +952,8 @@ SetSndAmbientThreadSetPlayingFade2(int thread,float fadein,char *fadewith,float 
         FUN_008364d0(thread,1,1,fadein);
       }
     }
-    puVar1 = GetDMScriptRoot();
-    uVar2 = FUN_007102a4(*(undefined4 *)(puVar1 + 0x4c));
+    pDVar1 = GetDMScriptRoot();
+    uVar2 = FUN_007102a4(pDVar1->submanager);
     iVar3 = FUN_00836294(uVar2,fadewith);
     if (iVar3 != 0) {
       if (fadeout <= 0.0) {
@@ -1406,21 +1406,21 @@ void __stdcall SetSndSoundVolume(float value,int sound)
 int __stdcall SndGetOrCreateAmbientThread(char *name)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   undefined4 uVar3;
   
-  puVar1 = GetDMScriptRoot();
-  if (*(int *)(puVar1 + 0x4c) == 0) {
+  pDVar1 = GetDMScriptRoot();
+  if (pDVar1->submanager == (TGameSubManager *)0x0) {
     iVar2 = 0;
   }
   else {
-    puVar1 = GetDMScriptRoot();
-    uVar3 = FUN_007102a4(*(undefined4 *)(puVar1 + 0x4c));
+    pDVar1 = GetDMScriptRoot();
+    uVar3 = FUN_007102a4(pDVar1->submanager);
     iVar2 = FUN_00836294(uVar3,name);
     if (iVar2 == 0) {
-      puVar1 = GetDMScriptRoot();
-      uVar3 = FUN_007102a4(*(undefined4 *)(puVar1 + 0x4c));
+      pDVar1 = GetDMScriptRoot();
+      uVar3 = FUN_007102a4(pDVar1->submanager);
       iVar2 = FUN_008360e0(uVar3,name);
     }
   }
@@ -1439,17 +1439,17 @@ int __stdcall SndGetOrCreateSound(int emittertag,char *libraryname,int owner)
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   int iVar4;
   
   iVar4 = 0;
-  puVar2 = GetDMScriptRoot();
-  if ((*(int *)(puVar2 + 0x4c) != 0) &&
+  pDVar2 = GetDMScriptRoot();
+  if ((pDVar2->submanager != (TGameSubManager *)0x0) &&
      (bVar1 = _System_IsClass((undefined *)owner,(undefined *)&PTR_FUN_004c659c), bVar1)) {
-    puVar2 = GetDMScriptRoot();
-    iVar3 = FUN_00862030(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x78),
-                         libraryname);
+    pDVar2 = GetDMScriptRoot();
+    iVar3 = FUN_00862030(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0x78),libraryname
+                        );
     if (iVar3 != 0) {
       iVar4 = FUN_005149b0(emittertag,owner);
       if (iVar4 != 0) {

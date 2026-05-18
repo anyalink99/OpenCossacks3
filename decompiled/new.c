@@ -16,7 +16,7 @@
 // =============================================================== //
 
 // --- AddNewDecalByLibName  @006b3fc0  body=171  c=0/9 ---
-//   callees: FUN_004a2144, FUN_00710220, FUN_0080a294, FUN_0080c5d0, FUN_0080c680, FUN_00890d00, GetDMScriptRoot, ValidateGameObjectHandle, ... +1 more
+//   callees: FUN_00710220, FUN_0080a294, FUN_0080c5d0, FUN_0080c680, FUN_00890d00, GetDMScriptRoot, ValidateGameObjectHandle, _System_LStrAsg, ... +1 more
 
 
 /* DWS-native: function AddNewDecalByLibName(const parenthnd: Integer; const x, z, texrollangle:
@@ -27,20 +27,20 @@ AddNewDecalByLibName
           (int parenthnd,float x,float z,float texrollangle,char *libdecalname,char *decalname)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   undefined4 uVar2;
   int iVar3;
   TGameObject *pTVar4;
   undefined1 local_10 [12];
   
   if (libdecalname == (char *)0x0) {
-    puVar1 = GetDMScriptRoot();
-    FUN_00710220(*(undefined4 *)(puVar1 + 0x4c));
+    pDVar1 = GetDMScriptRoot();
+    FUN_00710220(pDVar1->submanager);
     iVar3 = FUN_0080c5d0();
   }
   else {
-    puVar1 = GetDMScriptRoot();
-    uVar2 = FUN_00710220(*(undefined4 *)(puVar1 + 0x4c));
+    pDVar1 = GetDMScriptRoot();
+    uVar2 = FUN_00710220(pDVar1->submanager);
     iVar3 = FUN_0080c680(uVar2,libdecalname);
   }
   if (iVar3 != 0) {
@@ -48,15 +48,15 @@ AddNewDecalByLibName
       _System_LStrAsg((char **)(iVar3 + 0xa8),decalname);
     }
     FUN_0080a294(iVar3);
-    FUN_004a2144(local_10);
+    _Vector_Init3Reversed(local_10);
     FUN_00890d00(*(undefined4 *)(iVar3 + 0x44),local_10);
     if (parenthnd != 0) {
-      puVar1 = GetDMScriptRoot();
-      pTVar4 = ValidateGameObjectHandle(puVar1,parenthnd);
+      pDVar1 = GetDMScriptRoot();
+      pTVar4 = ValidateGameObjectHandle((undefined *)pDVar1,parenthnd);
       if (pTVar4 != (TGameObject *)0x0) {
         *(int *)&pTVar4->field_0xd8 = iVar3;
         *(TGameObject **)(iVar3 + 0xc) = pTVar4;
-        (**(code **)(*(int *)pTVar4 + 0xa4))(pTVar4,pTVar4->transform);
+        (*(code *)pTVar4->vtable->AfterPositionChanged)(pTVar4,pTVar4->transform);
       }
     }
   }
@@ -74,18 +74,19 @@ AddNewDecalByLibName
 int __stdcall AddNewElementByClassNameParent(char *elementname,char *classname,int tag,int parent)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
+  undefined *puVar3;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = GetCollectionItemByIndex(puVar1,parent);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = GetCollectionItemByIndex(pDVar1,parent);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
   else {
-    puVar1 = GetDMScriptRoot();
-    puVar1 = GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
-    iVar2 = FUN_0076fa18(puVar1,elementname,classname,iVar2,tag);
+    pDVar1 = GetDMScriptRoot();
+    puVar3 = GetGUIRoot((undefined *)pDVar1->submanager);
+    iVar2 = FUN_0076fa18(puVar3,elementname,classname,iVar2,tag);
   }
   return iVar2;
 }
@@ -101,12 +102,12 @@ int __stdcall AddNewElementByClassNameParent(char *elementname,char *classname,i
 int __stdcall AddNewElementContainer(char *elementname,int parent)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int *piVar2;
   int iVar3;
   
-  puVar1 = GetDMScriptRoot();
-  piVar2 = (int *)GetCollectionItemByIndex(puVar1,parent);
+  pDVar1 = GetDMScriptRoot();
+  piVar2 = (int *)GetCollectionItemByIndex(pDVar1,parent);
   if (piVar2 == (int *)0x0) {
     iVar3 = 0;
   }
@@ -128,20 +129,21 @@ int __stdcall AddNewElementLayer(int index,char *buttonname)
 
 {
   bool bVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
+  undefined *obj;
   undefined *puVar3;
   int unaff_ESI;
   
-  puVar2 = GetDMScriptRoot();
-  if (*(int *)(puVar2 + 0x4c) != 0) {
-    puVar2 = GetDMScriptRoot();
-    puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,index);
-    if (puVar2 != (undefined *)0x0) {
-      bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_0057d538);
+  pDVar2 = GetDMScriptRoot();
+  if (pDVar2->submanager != (TGameSubManager *)0x0) {
+    pDVar2 = GetDMScriptRoot();
+    obj = (undefined *)GetCollectionItemByIndex(pDVar2,index);
+    if (obj != (undefined *)0x0) {
+      bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_0057d538);
       if (bVar1) {
-        puVar3 = GetDMScriptRoot();
-        puVar3 = GetGUIRoot(*(undefined **)(puVar3 + 0x4c));
-        FUN_0076fc88(puVar3,puVar2,buttonname);
+        pDVar2 = GetDMScriptRoot();
+        puVar3 = GetGUIRoot((undefined *)pDVar2->submanager);
+        FUN_0076fc88(puVar3,obj,buttonname);
       }
     }
   }
@@ -159,18 +161,19 @@ int __stdcall AddNewElementLayer(int index,char *buttonname)
 int __stdcall AddNewElementParent(char *buttonname,char *elementname,int tag,int parent)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
+  undefined *puVar3;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = GetCollectionItemByIndex(puVar1,parent);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = GetCollectionItemByIndex(pDVar1,parent);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
   else {
-    puVar1 = GetDMScriptRoot();
-    puVar1 = GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
-    iVar2 = FUN_0076f918(puVar1,buttonname,elementname,iVar2,tag);
+    pDVar1 = GetDMScriptRoot();
+    puVar3 = GetGUIRoot((undefined *)pDVar1->submanager);
+    iVar2 = FUN_0076f918(puVar3,buttonname,elementname,iVar2,tag);
   }
   return iVar2;
 }
@@ -186,13 +189,14 @@ int __stdcall AddNewElementParent(char *buttonname,char *elementname,int tag,int
 int __stdcall AddNewElementTop(char *buttonname,char *elementname,int tag)
 
 {
-  undefined *puVar1;
-  int iVar2;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
+  int iVar3;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
-  iVar2 = FUN_0076f8fc(puVar1,buttonname,elementname,tag);
-  return iVar2;
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetGUIRoot((undefined *)pDVar1->submanager);
+  iVar3 = FUN_0076f8fc(puVar2,buttonname,elementname,tag);
+  return iVar3;
 }
 
 
@@ -206,13 +210,14 @@ int __stdcall AddNewElementTop(char *buttonname,char *elementname,int tag)
 int __stdcall AddNewElementTopByClassName(char *elementname,char *classname,int tag)
 
 {
-  undefined *puVar1;
-  int iVar2;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
+  int iVar3;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
-  iVar2 = FUN_0076f9fc(puVar1,elementname,classname,tag);
-  return iVar2;
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetGUIRoot((undefined *)pDVar1->submanager);
+  iVar3 = FUN_0076f9fc(puVar2,elementname,classname,tag);
+  return iVar3;
 }
 
 
@@ -225,16 +230,16 @@ int __stdcall AddNewElementTopByClassName(char *elementname,char *classname,int 
 void __stdcall NewMap(int awidth,int aheight,int atilebrush)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  *(undefined1 *)(*(int *)(puVar1 + 0x4c) + 0x154) = 1;
-  puVar1 = GetDMScriptRoot();
-  *(int *)(*(int *)(puVar1 + 0x4c) + 0x158) = awidth;
-  puVar1 = GetDMScriptRoot();
-  *(int *)(*(int *)(puVar1 + 0x4c) + 0x15c) = aheight;
-  puVar1 = GetDMScriptRoot();
-  *(int *)(*(int *)(puVar1 + 0x4c) + 0x160) = atilebrush;
+  pDVar1 = GetDMScriptRoot();
+  pDVar1->submanager->field_0x154 = 1;
+  pDVar1 = GetDMScriptRoot();
+  *(int *)&pDVar1->submanager->field_0x158 = awidth;
+  pDVar1 = GetDMScriptRoot();
+  *(int *)&pDVar1->submanager->field_0x15c = aheight;
+  pDVar1 = GetDMScriptRoot();
+  *(int *)&pDVar1->submanager->field_0x160 = atilebrush;
   return;
 }
 

@@ -51,10 +51,10 @@ void __stdcall MachineLibrarySaveSerialsToFile(char *filename)
 void __stdcall MachineLibraryToSerialTypes(bool clean)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   
-  puVar1 = GetDMScriptRoot();
-  FUN_0070bef0(puVar1,clean);
+  pDVar1 = GetDMScriptRoot();
+  FUN_0070bef0(pDVar1,clean);
   return;
 }
 
@@ -259,16 +259,16 @@ void __stdcall QueryMachineExecuteState(char *state,int exechandle,char *execeve
 
 {
   undefined4 uVar1;
-  undefined *puVar2;
+  DMScriptRoot *pDVar2;
   int iVar3;
   undefined4 uVar4;
   
   uVar1 = FUN_00895358(PTR_PTR_008fcb94,7,execevent,0);
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00705fb8(puVar2,exechandle);
+  pDVar2 = GetDMScriptRoot();
+  iVar3 = FUN_00705fb8(pDVar2,exechandle);
   if (iVar3 == 0) {
-    puVar2 = GetDMScriptRoot();
-    iVar3 = FUN_00705f70(puVar2,exechandle);
+    pDVar2 = GetDMScriptRoot();
+    iVar3 = FUN_00705f70(pDVar2,exechandle);
     if (iVar3 == 0) {
       GetDMScriptRoot();
       uVar4 = FUN_00705e48();
@@ -315,11 +315,11 @@ bool __stdcall QueryMachineIsExecutedEvent(void)
 bool __stdcall QueryMachineIsQueryHandle(int handle)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00705fb8(puVar1,handle);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00705fb8(pDVar1,handle);
   return iVar2 != 0;
 }
 
@@ -333,11 +333,11 @@ bool __stdcall QueryMachineIsQueryHandle(int handle)
 bool __stdcall QueryMachineIsResultHandle(int handle)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00705f70(puVar1,handle);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00705f70(pDVar1,handle);
   return iVar2 != 0;
 }
 

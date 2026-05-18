@@ -59,12 +59,12 @@
 float __stdcall GetLibActorDistanceMaxByHandle(int libactorhandle)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   float fVar3;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007063f4(puVar1,libactorhandle);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007063f4(pDVar1,libactorhandle);
   if (iVar2 == 0) {
     fVar3 = 0.0;
   }
@@ -84,11 +84,11 @@ float __stdcall GetLibActorDistanceMaxByHandle(int libactorhandle)
 int __stdcall GetLibActorDynamicUniformsCountByHandle(int libactorhandle)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007063f4(puVar1,libactorhandle);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007063f4(pDVar1,libactorhandle);
   if ((iVar2 == 0) || (*(int *)(iVar2 + 0x1b4) == 0)) {
     iVar2 = 0;
   }
@@ -114,12 +114,12 @@ GetLibActorDynamicUniformsDataByHandleByIndex
           float uv3x,float uv3y,float uv3z,float uv3w)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   int iVar3;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007063f4(puVar1,libactorhandle);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007063f4(pDVar1,libactorhandle);
   if (((iVar2 != 0) && (*(int *)(iVar2 + 0x1b4) != 0)) && (-1 < dynuniind)) {
     iVar3 = FUN_00859110(*(undefined4 *)(iVar2 + 0x1b4));
     if (dynuniind < iVar3) {
@@ -156,7 +156,7 @@ GetLibActorDynamicUniformsDataByHandleByIndex
 int __stdcall GetLibActorHandleByLibActorName(char *libactorname)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   char *pcVar2;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_14;
@@ -169,8 +169,8 @@ int __stdcall GetLibActorHandleByLibActorName(char *libactorname)
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
   puStack_c = &stack0xfffffffc;
-  puVar1 = GetDMScriptRoot();
-  FUN_00567e5c(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0xa0),libactorname);
+  pDVar1 = GetDMScriptRoot();
+  FUN_00567e5c(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x50 + 0xa0),libactorname);
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006b4c63;
   puStack_10 = (undefined1 *)0x6b4c5b;
@@ -180,7 +180,7 @@ int __stdcall GetLibActorHandleByLibActorName(char *libactorname)
 
 
 // --- GetLibActorImpCoronasAddByHandleByIndex  @006b5efc  body=104  c=0/6 ---
-//   callees: FUN_00425ddc, FUN_0055e65c, FUN_0056554c, FUN_005658f4, FUN_007063f4, GetDMScriptRoot
+//   callees: FUN_0055e65c, FUN_0056554c, FUN_005658f4, FUN_007063f4, GetDMScriptRoot, _Collection_Count
 
 
 /* DWS-native: function GetLibActorImpCoronasAddByHandleByIndex(libactorhandle,
@@ -190,18 +190,18 @@ int __stdcall
 GetLibActorImpCoronasAddByHandleByIndex(int libactorhandle,int lodactorcollectionindex)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   int iVar3;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007063f4(puVar1,libactorhandle);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007063f4(pDVar1,libactorhandle);
   if (((iVar2 != 0) && (-1 < lodactorcollectionindex)) &&
      (iVar3 = FUN_0056554c(iVar2), lodactorcollectionindex < iVar3)) {
     iVar2 = FUN_005658f4(iVar2,lodactorcollectionindex);
     if ((*(char *)(iVar2 + 0x20) != '\0') && (*(int *)(iVar2 + 0x1c) != 0)) {
       FUN_0055e65c(*(undefined4 *)(*(int *)(iVar2 + 0x1c) + 0x78));
-      iVar2 = FUN_00425ddc(*(undefined4 *)(*(int *)(iVar2 + 0x1c) + 0x78));
+      iVar2 = _Collection_Count(*(undefined4 *)(*(int *)(iVar2 + 0x1c) + 0x78));
       return iVar2 + -1;
     }
     return -1;
@@ -211,7 +211,7 @@ GetLibActorImpCoronasAddByHandleByIndex(int libactorhandle,int lodactorcollectio
 
 
 // --- GetLibActorImpCoronasCountByHandleByIndex  @006b5f64  body=88  c=0/5 ---
-//   callees: FUN_00425ddc, FUN_0056554c, FUN_005658f4, FUN_007063f4, GetDMScriptRoot
+//   callees: FUN_0056554c, FUN_005658f4, FUN_007063f4, GetDMScriptRoot, _Collection_Count
 
 
 /* DWS-native: function GetLibActorImpCoronasCountByHandleByIndex(libactorhandle,
@@ -221,17 +221,17 @@ int __stdcall
 GetLibActorImpCoronasCountByHandleByIndex(int libactorhandle,int lodactorcollectionindex)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   int iVar3;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007063f4(puVar1,libactorhandle);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007063f4(pDVar1,libactorhandle);
   if (((iVar2 != 0) && (-1 < lodactorcollectionindex)) &&
      (iVar3 = FUN_0056554c(iVar2), lodactorcollectionindex < iVar3)) {
     iVar2 = FUN_005658f4(iVar2,lodactorcollectionindex);
     if ((*(char *)(iVar2 + 0x20) != '\0') && (*(int *)(iVar2 + 0x1c) != 0)) {
-      iVar2 = FUN_00425ddc(*(undefined4 *)(*(int *)(iVar2 + 0x1c) + 0x78));
+      iVar2 = _Collection_Count(*(undefined4 *)(*(int *)(iVar2 + 0x1c) + 0x78));
       return iVar2;
     }
     return 0;
@@ -241,7 +241,7 @@ GetLibActorImpCoronasCountByHandleByIndex(int libactorhandle,int lodactorcollect
 
 
 // --- GetLibActorImpCoronasDataByHandleByIndex  @006b5fbc  body=137  c=0/6 ---
-//   callees: FUN_00425ddc, FUN_0055e6ac, FUN_0056554c, FUN_005658f4, FUN_007063f4, GetDMScriptRoot
+//   callees: FUN_0055e6ac, FUN_0056554c, FUN_005658f4, FUN_007063f4, GetDMScriptRoot, _Collection_Count
 
 
 /* DWS-native: procedure GetLibActorImpCoronasDataByHandleByIndex(libactorhandle,
@@ -253,19 +253,19 @@ GetLibActorImpCoronasDataByHandleByIndex
           int *samples)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   int iVar3;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007063f4(puVar1,libactorhandle);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007063f4(pDVar1,libactorhandle);
   if ((iVar2 != 0) && (-1 < lodactorcollectionindex)) {
     iVar3 = FUN_0056554c(iVar2);
     if (lodactorcollectionindex < iVar3) {
       iVar2 = FUN_005658f4(iVar2,lodactorcollectionindex);
       if (((*(char *)(iVar2 + 0x20) != '\0') && (*(int *)(iVar2 + 0x1c) != 0)) &&
          (-1 < coronasindex)) {
-        iVar3 = FUN_00425ddc(*(undefined4 *)(*(int *)(iVar2 + 0x1c) + 0x78));
+        iVar3 = _Collection_Count(*(undefined4 *)(*(int *)(iVar2 + 0x1c) + 0x78));
         if (coronasindex < iVar3) {
           iVar3 = FUN_0055e6ac(*(undefined4 *)(*(int *)(iVar2 + 0x1c) + 0x78),coronasindex);
           *elevation = *(float *)(iVar3 + 0x10);
@@ -295,15 +295,15 @@ GetLibActorImpDataByHndByInd
           float alptresh,float mindist)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   int iVar3;
   undefined3 in_stack_0000002d;
   undefined3 in_stack_00000031;
   undefined3 in_stack_00000035;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007063f4(puVar1,hnd);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007063f4(pDVar1,hnd);
   if ((iVar2 != 0) && (-1 < ind)) {
     iVar3 = FUN_0056554c(iVar2);
     if (ind < iVar3) {
@@ -351,11 +351,11 @@ GetLibActorImpDataByHndByInd
 int __stdcall GetLibActorLODActorCollectionCountByHandle(int libactorhandle)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007063f4(puVar1,libactorhandle);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007063f4(pDVar1,libactorhandle);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -377,12 +377,12 @@ int __stdcall
 GetLibActorLODActorCollectionCountLODByHandleByIndex(int libactorhandle,int lodactorcollectionindex)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   int iVar3;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007063f4(puVar1,libactorhandle);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007063f4(pDVar1,libactorhandle);
   if (((iVar2 != 0) && (-1 < lodactorcollectionindex)) &&
      (iVar3 = FUN_0056554c(iVar2), lodactorcollectionindex < iVar3)) {
     FUN_005658f4(iVar2,lodactorcollectionindex);
@@ -405,13 +405,13 @@ GetLibActorLODActorCollectionDistanceMaxByHandleByIndex
           (int libactorhandle,int lodactorcollectionindex,int lodindex)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   int iVar3;
   undefined4 uVar4;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007063f4(puVar1,libactorhandle);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007063f4(pDVar1,libactorhandle);
   if (((iVar2 != 0) && (-1 < lodactorcollectionindex)) &&
      (iVar3 = FUN_0056554c(iVar2), lodactorcollectionindex < iVar3)) {
     uVar4 = FUN_005658f4(iVar2,lodactorcollectionindex);
@@ -437,13 +437,13 @@ GetLibActorLODActorCollectionDistanceMinByHandleByIndex
           (int libactorhandle,int lodactorcollectionindex,int lodindex)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   int iVar3;
   undefined4 uVar4;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007063f4(puVar1,libactorhandle);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007063f4(pDVar1,libactorhandle);
   if (((iVar2 != 0) && (-1 < lodactorcollectionindex)) &&
      (iVar3 = FUN_0056554c(iVar2), lodactorcollectionindex < iVar3)) {
     uVar4 = FUN_005658f4(iVar2,lodactorcollectionindex);
@@ -470,12 +470,12 @@ GetLibActorLODActorCollectionImposterSamplesPerAxisByHandleByIndex
           (int libactorhandle,int lodactorcollectionindex,int *x,int *y)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   int iVar3;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007063f4(puVar1,libactorhandle);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007063f4(pDVar1,libactorhandle);
   if ((iVar2 != 0) && (-1 < lodactorcollectionindex)) {
     iVar3 = FUN_0056554c(iVar2);
     if (lodactorcollectionindex < iVar3) {
@@ -504,13 +504,13 @@ GetLibActorLODActorCollectionImposterTextureFillRatioByHandleByIndex
           (int libactorhandle,int lodactorcollectionindex)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   int iVar3;
   float fVar4;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007063f4(puVar1,libactorhandle);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007063f4(pDVar1,libactorhandle);
   if (((iVar2 != 0) && (-1 < lodactorcollectionindex)) &&
      (iVar3 = FUN_0056554c(iVar2), lodactorcollectionindex < iVar3)) {
     iVar2 = FUN_005658f4(iVar2,lodactorcollectionindex);
@@ -537,12 +537,12 @@ GetLibActorLODActorCollectionImposterTextureSizeByHandleByIndex
           (int libactorhandle,int lodactorcollectionindex,int *x,int *y)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   int iVar3;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007063f4(puVar1,libactorhandle);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007063f4(pDVar1,libactorhandle);
   if ((iVar2 != 0) && (-1 < lodactorcollectionindex)) {
     iVar3 = FUN_0056554c(iVar2);
     if (lodactorcollectionindex < iVar3) {
@@ -570,12 +570,12 @@ GetLibActorLODActorCollectionImpostoredByHandleByIndex
           (int libactorhandle,int lodactorcollectionindex)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   int iVar3;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007063f4(puVar1,libactorhandle);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007063f4(pDVar1,libactorhandle);
   if (((iVar2 != 0) && (-1 < lodactorcollectionindex)) &&
      (iVar3 = FUN_0056554c(iVar2), lodactorcollectionindex < iVar3)) {
     iVar2 = FUN_005658f4(iVar2,lodactorcollectionindex);
@@ -599,11 +599,11 @@ GetLibActorMeshPoolDataByHandle
           float *childpoolmaxdist)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007063f4(puVar1,libactorhandle);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007063f4(pDVar1,libactorhandle);
   if (iVar2 != 0) {
     *pooled = *(bool *)(iVar2 + 0x188);
     *childpooled = (uint)*(byte *)(iVar2 + 0x189);
@@ -630,13 +630,13 @@ GetLibActorShaderLODDataByHandleByIndex
           float mindistim,float maxdistim)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   int iVar3;
   undefined3 in_stack_0000001d;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007063f4(puVar1,libactorhnd);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007063f4(pDVar1,libactorhnd);
   if ((iVar2 != 0) && (-1 < shaderlodlistind)) {
     iVar3 = FUN_00546b4c(*(undefined4 *)(iVar2 + 0x1ac));
     if (shaderlodlistind < iVar3) {
@@ -665,11 +665,11 @@ GetLibActorShaderLODDataByHandleByIndex
 int __stdcall GetLibActorShaderLODListCountByHandle(int libactorhandle)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007063f4(puVar1,libactorhandle);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007063f4(pDVar1,libactorhandle);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -692,11 +692,11 @@ GetLibActorShaderLODListDataByHandle
           (int libactorhandle,bool *enabled,int *childpooled,float *childpoolmax)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007063f4(puVar1,libactorhandle);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007063f4(pDVar1,libactorhandle);
   if (iVar2 != 0) {
     iVar2 = *(int *)(iVar2 + 0x1ac);
     *enabled = *(bool *)(iVar2 + 0x28);
@@ -716,11 +716,11 @@ GetLibActorShaderLODListDataByHandle
 int __stdcall GetLibMaterialShaderTexExCount(int mathnd)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706484(puVar1,mathnd);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706484(pDVar1,mathnd);
   if ((iVar2 == 0) || (*(int *)(iVar2 + 0x80) == 0)) {
     iVar2 = 0;
   }
@@ -740,12 +740,12 @@ int __stdcall GetLibMaterialShaderTexExCount(int mathnd)
 int __stdcall GetLibMaterialTextureFormat(int mathnd)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   uint uVar3;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706484(puVar1,mathnd);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706484(pDVar1,mathnd);
   if (iVar2 == 0) {
     uVar3 = 0;
   }
@@ -766,11 +766,11 @@ int __stdcall GetLibMaterialTextureFormat(int mathnd)
 void __stdcall LibActorDestroyImposterHandlesByHandle(int libactorhandle)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007063f4(puVar1,libactorhandle);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007063f4(pDVar1,libactorhandle);
   if (iVar2 != 0) {
     FUN_005673d0();
   }
@@ -787,11 +787,11 @@ void __stdcall LibActorDestroyImposterHandlesByHandle(int libactorhandle)
 int __stdcall LibActorDynamicUniformsAddByHandle(int libactorhandle)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007063f4(puVar1,libactorhandle);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007063f4(pDVar1,libactorhandle);
   if ((iVar2 == 0) || (*(int *)(iVar2 + 0x1b4) == 0)) {
     iVar2 = -1;
   }
@@ -813,11 +813,11 @@ int __stdcall LibActorDynamicUniformsAddByHandle(int libactorhandle)
 void __stdcall LibActorDynamicUniformsClearByHandle(int libactorhandle)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007063f4(puVar1,libactorhandle);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007063f4(pDVar1,libactorhandle);
   if ((iVar2 != 0) && (*(int *)(iVar2 + 0x1b4) != 0)) {
     FUN_008590d4(*(undefined4 *)(iVar2 + 0x1b4));
   }
@@ -834,11 +834,11 @@ void __stdcall LibActorDynamicUniformsClearByHandle(int libactorhandle)
 void __stdcall LibActorGetMeshPoolDistIMByHandle(int libactorhandle)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007063f4(puVar1,libactorhandle);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007063f4(pDVar1,libactorhandle);
   if (iVar2 != 0) {
     FUN_00567064();
   }
@@ -855,7 +855,7 @@ void __stdcall LibActorGetMeshPoolDistIMByHandle(int libactorhandle)
 void __stdcall LibActorLoadByHandle(int libactorhandle,char *filename)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   int iVar3;
   undefined4 uVar4;
@@ -873,22 +873,22 @@ void __stdcall LibActorLoadByHandle(int libactorhandle,char *filename)
   uStack_24 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_24;
   puStack_1c = &stack0xfffffffc;
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007063f4(puVar1,libactorhandle);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007063f4(pDVar1,libactorhandle);
   if (iVar2 != 0) {
-    puVar1 = GetDMScriptRoot();
-    local_c = _PlayersCollection_Count(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60));
+    pDVar1 = GetDMScriptRoot();
+    local_c = _PlayersCollection_Count(pDVar1->submanager->players_collection);
     if (-1 < local_c + -1) {
       iVar6 = 0;
       do {
-        puVar1 = GetDMScriptRoot();
-        FUN_0078f8e4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60),iVar6);
+        pDVar1 = GetDMScriptRoot();
+        FUN_0078f8e4(pDVar1->submanager->players_collection,iVar6);
         iVar3 = FUN_0078edec();
         if (-1 < iVar3 + -1) {
           iVar5 = 0;
           do {
-            puVar1 = GetDMScriptRoot();
-            uVar4 = FUN_0078f8e4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60),iVar6);
+            pDVar1 = GetDMScriptRoot();
+            uVar4 = FUN_0078f8e4(pDVar1->submanager->players_collection,iVar6);
             uVar4 = FUN_0078e3e8(uVar4,iVar5);
             FUN_007cee34(uVar4,iVar2);
             iVar5 = iVar5 + 1;
@@ -902,19 +902,19 @@ void __stdcall LibActorLoadByHandle(int libactorhandle,char *filename)
     FUN_00567e0c(*(undefined4 *)(iVar2 + 0x1c0));
     FUN_00567ac4(*(undefined4 *)(iVar2 + 0x1c0),filename);
     FUN_00567db0(*(undefined4 *)(iVar2 + 0x1c0));
-    puVar1 = GetDMScriptRoot();
-    local_c = _PlayersCollection_Count(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60));
+    pDVar1 = GetDMScriptRoot();
+    local_c = _PlayersCollection_Count(pDVar1->submanager->players_collection);
     if (-1 < local_c + -1) {
       iVar6 = 0;
       do {
-        puVar1 = GetDMScriptRoot();
-        FUN_0078f8e4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60),iVar6);
+        pDVar1 = GetDMScriptRoot();
+        FUN_0078f8e4(pDVar1->submanager->players_collection,iVar6);
         iVar3 = FUN_0078edec();
         if (-1 < iVar3 + -1) {
           iVar5 = 0;
           do {
-            puVar1 = GetDMScriptRoot();
-            uVar4 = FUN_0078f8e4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60),iVar6);
+            pDVar1 = GetDMScriptRoot();
+            uVar4 = FUN_0078f8e4(pDVar1->submanager->players_collection,iVar6);
             uVar4 = FUN_0078e3e8(uVar4,iVar5);
             FUN_007cedec(uVar4,iVar2);
             iVar5 = iVar5 + 1;
@@ -943,11 +943,11 @@ void __stdcall LibActorLoadByHandle(int libactorhandle,char *filename)
 void __stdcall LibActorPrepareDistanceMaxByHandle(int libactorhandle)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007063f4(puVar1,libactorhandle);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007063f4(pDVar1,libactorhandle);
   if (iVar2 != 0) {
     FUN_00567430();
   }
@@ -964,7 +964,7 @@ void __stdcall LibActorPrepareDistanceMaxByHandle(int libactorhandle)
 void __stdcall LibActorReloadByHandle(int libactorhandle)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   int iVar3;
   undefined4 uVar4;
@@ -972,22 +972,22 @@ void __stdcall LibActorReloadByHandle(int libactorhandle)
   int iVar6;
   int local_c;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007063f4(puVar1,libactorhandle);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007063f4(pDVar1,libactorhandle);
   if (iVar2 != 0) {
-    puVar1 = GetDMScriptRoot();
-    local_c = _PlayersCollection_Count(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60));
+    pDVar1 = GetDMScriptRoot();
+    local_c = _PlayersCollection_Count(pDVar1->submanager->players_collection);
     if (-1 < local_c + -1) {
       iVar6 = 0;
       do {
-        puVar1 = GetDMScriptRoot();
-        FUN_0078f8e4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60),iVar6);
+        pDVar1 = GetDMScriptRoot();
+        FUN_0078f8e4(pDVar1->submanager->players_collection,iVar6);
         iVar3 = FUN_0078edec();
         if (-1 < iVar3 + -1) {
           iVar5 = 0;
           do {
-            puVar1 = GetDMScriptRoot();
-            uVar4 = FUN_0078f8e4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60),iVar6);
+            pDVar1 = GetDMScriptRoot();
+            uVar4 = FUN_0078f8e4(pDVar1->submanager->players_collection,iVar6);
             uVar4 = FUN_0078e3e8(uVar4,iVar5);
             FUN_007cee34(uVar4,iVar2);
             iVar5 = iVar5 + 1;
@@ -1000,19 +1000,19 @@ void __stdcall LibActorReloadByHandle(int libactorhandle)
     }
     FUN_00567e0c(*(undefined4 *)(iVar2 + 0x1c0));
     FUN_00567db0(*(undefined4 *)(iVar2 + 0x1c0));
-    puVar1 = GetDMScriptRoot();
-    local_c = _PlayersCollection_Count(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60));
+    pDVar1 = GetDMScriptRoot();
+    local_c = _PlayersCollection_Count(pDVar1->submanager->players_collection);
     if (-1 < local_c + -1) {
       iVar6 = 0;
       do {
-        puVar1 = GetDMScriptRoot();
-        FUN_0078f8e4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60),iVar6);
+        pDVar1 = GetDMScriptRoot();
+        FUN_0078f8e4(pDVar1->submanager->players_collection,iVar6);
         iVar3 = FUN_0078edec();
         if (-1 < iVar3 + -1) {
           iVar5 = 0;
           do {
-            puVar1 = GetDMScriptRoot();
-            uVar4 = FUN_0078f8e4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60),iVar6);
+            pDVar1 = GetDMScriptRoot();
+            uVar4 = FUN_0078f8e4(pDVar1->submanager->players_collection,iVar6);
             uVar4 = FUN_0078e3e8(uVar4,iVar5);
             FUN_007cedec(uVar4,iVar2);
             iVar5 = iVar5 + 1;
@@ -1037,7 +1037,7 @@ void __stdcall LibActorReloadByHandle(int libactorhandle)
 void __stdcall LibActorRequestPoolsByHandle(int libactorhandle)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   int iVar3;
   undefined4 uVar4;
@@ -1045,22 +1045,22 @@ void __stdcall LibActorRequestPoolsByHandle(int libactorhandle)
   int iVar6;
   int local_c;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007063f4(puVar1,libactorhandle);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007063f4(pDVar1,libactorhandle);
   if (iVar2 != 0) {
-    puVar1 = GetDMScriptRoot();
-    local_c = _PlayersCollection_Count(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60));
+    pDVar1 = GetDMScriptRoot();
+    local_c = _PlayersCollection_Count(pDVar1->submanager->players_collection);
     if (-1 < local_c + -1) {
       iVar6 = 0;
       do {
-        puVar1 = GetDMScriptRoot();
-        FUN_0078f8e4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60),iVar6);
+        pDVar1 = GetDMScriptRoot();
+        FUN_0078f8e4(pDVar1->submanager->players_collection,iVar6);
         iVar3 = FUN_0078edec();
         if (-1 < iVar3 + -1) {
           iVar5 = 0;
           do {
-            puVar1 = GetDMScriptRoot();
-            uVar4 = FUN_0078f8e4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60),iVar6);
+            pDVar1 = GetDMScriptRoot();
+            uVar4 = FUN_0078f8e4(pDVar1->submanager->players_collection,iVar6);
             uVar4 = FUN_0078e3e8(uVar4,iVar5);
             FUN_007cee34(uVar4,iVar2);
             iVar5 = iVar5 + 1;
@@ -1071,19 +1071,19 @@ void __stdcall LibActorRequestPoolsByHandle(int libactorhandle)
         local_c = local_c + -1;
       } while (local_c != 0);
     }
-    puVar1 = GetDMScriptRoot();
-    local_c = _PlayersCollection_Count(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60));
+    pDVar1 = GetDMScriptRoot();
+    local_c = _PlayersCollection_Count(pDVar1->submanager->players_collection);
     if (-1 < local_c + -1) {
       iVar6 = 0;
       do {
-        puVar1 = GetDMScriptRoot();
-        FUN_0078f8e4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60),iVar6);
+        pDVar1 = GetDMScriptRoot();
+        FUN_0078f8e4(pDVar1->submanager->players_collection,iVar6);
         iVar3 = FUN_0078edec();
         if (-1 < iVar3 + -1) {
           iVar5 = 0;
           do {
-            puVar1 = GetDMScriptRoot();
-            uVar4 = FUN_0078f8e4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60),iVar6);
+            pDVar1 = GetDMScriptRoot();
+            uVar4 = FUN_0078f8e4(pDVar1->submanager->players_collection,iVar6);
             uVar4 = FUN_0078e3e8(uVar4,iVar5);
             FUN_007cedec(uVar4,iVar2);
             iVar5 = iVar5 + 1;
@@ -1108,7 +1108,7 @@ void __stdcall LibActorRequestPoolsByHandle(int libactorhandle)
 void __stdcall LibActorSaveByHandle(int libactorhandle,char *filename)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int *piVar2;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_10;
@@ -1121,8 +1121,8 @@ void __stdcall LibActorSaveByHandle(int libactorhandle,char *filename)
   uStack_10 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_10;
   puStack_8 = &stack0xfffffffc;
-  puVar1 = GetDMScriptRoot();
-  piVar2 = (int *)FUN_007063f4(puVar1,libactorhandle);
+  pDVar1 = GetDMScriptRoot();
+  piVar2 = (int *)FUN_007063f4(pDVar1,libactorhandle);
   if (piVar2 != (int *)0x0) {
     (**(code **)(*piVar2 + 0xd4))(piVar2,filename);
   }
@@ -1143,11 +1143,11 @@ void __stdcall LibActorSaveByHandle(int libactorhandle,char *filename)
 int __stdcall LibActorShaderLODListAddByHandle(int libactorhandle)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007063f4(puVar1,libactorhandle);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007063f4(pDVar1,libactorhandle);
   if (iVar2 == 0) {
     iVar2 = -1;
   }
@@ -1172,11 +1172,11 @@ LibActorShaderLODListCalcMinMaxByHandle
           (int libactorhandle,float *min,float max,float minim,float maxim)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007063f4(puVar1,libactorhandle);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007063f4(pDVar1,libactorhandle);
   if (iVar2 != 0) {
     FUN_00546c34(*(undefined4 *)(iVar2 + 0x1ac));
   }
@@ -1193,11 +1193,11 @@ LibActorShaderLODListCalcMinMaxByHandle
 void __stdcall LibActorShaderLODListClearByHandle(int libactorhandle)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007063f4(puVar1,libactorhandle);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007063f4(pDVar1,libactorhandle);
   if (iVar2 != 0) {
     FUN_00546b10(*(undefined4 *)(iVar2 + 0x1ac));
   }
@@ -1214,11 +1214,11 @@ void __stdcall LibActorShaderLODListClearByHandle(int libactorhandle)
 void __stdcall SetLibActorDistanceMaxByHandle(int libactorhandle,float distmax)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007063f4(puVar1,libactorhandle);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007063f4(pDVar1,libactorhandle);
   if (iVar2 != 0) {
     FUN_00565834();
   }
@@ -1241,7 +1241,7 @@ SetLibActorDynamicUniformsDataByHandleByIndex
           float uv3x,float uv3y,float uv3z,float uv3w)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   int iVar3;
   undefined4 *puVar4;
@@ -1253,8 +1253,8 @@ SetLibActorDynamicUniformsDataByHandleByIndex
   undefined1 local_14 [16];
   
   bVar6 = 0;
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007063f4(puVar1,libactorhandle);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007063f4(pDVar1,libactorhandle);
   if (((iVar2 != 0) && (*(int *)(iVar2 + 0x1b4) != 0)) && (-1 < dynuniind)) {
     iVar3 = FUN_00859110(*(undefined4 *)(iVar2 + 0x1b4));
     if (dynuniind < iVar3) {
@@ -1278,7 +1278,7 @@ SetLibActorDynamicUniformsDataByHandleByIndex
 
 
 // --- SetLibActorImpCoronasDataByHandleByIndex  @006b6048  body=137  c=0/8 ---
-//   callees: FUN_00425ddc, FUN_0055e5b4, FUN_0055e5e0, FUN_0055e6ac, FUN_0056554c, FUN_005658f4, FUN_007063f4, GetDMScriptRoot
+//   callees: FUN_0055e5b4, FUN_0055e5e0, FUN_0055e6ac, FUN_0056554c, FUN_005658f4, FUN_007063f4, GetDMScriptRoot, _Collection_Count
 
 
 /* DWS-native: procedure SetLibActorImpCoronasDataByHandleByIndex(libactorhandle,
@@ -1290,21 +1290,21 @@ SetLibActorImpCoronasDataByHandleByIndex
           int samples)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   int iVar3;
   undefined4 uVar4;
   undefined4 extraout_ECX;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007063f4(puVar1,libactorhandle);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007063f4(pDVar1,libactorhandle);
   if ((iVar2 != 0) && (-1 < lodactorcollectionindex)) {
     iVar3 = FUN_0056554c(iVar2);
     if (lodactorcollectionindex < iVar3) {
       iVar2 = FUN_005658f4(iVar2,lodactorcollectionindex);
       if (((*(char *)(iVar2 + 0x20) != '\0') && (*(int *)(iVar2 + 0x1c) != 0)) &&
          (-1 < coronasindex)) {
-        iVar3 = FUN_00425ddc(*(undefined4 *)(*(int *)(iVar2 + 0x1c) + 0x78));
+        iVar3 = _Collection_Count(*(undefined4 *)(*(int *)(iVar2 + 0x1c) + 0x78));
         if (coronasindex < iVar3) {
           FUN_0055e6ac(*(undefined4 *)(*(int *)(iVar2 + 0x1c) + 0x78),coronasindex,extraout_ECX,
                        elevation);
@@ -1335,7 +1335,7 @@ SetLibActorImpDataByHndByInd
           float alptresh,float mindist)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   int iVar3;
   int iVar4;
@@ -1344,26 +1344,26 @@ SetLibActorImpDataByHndByInd
   int iVar7;
   int local_10;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007063f4(puVar1,hnd);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007063f4(pDVar1,hnd);
   if ((iVar2 != 0) && (-1 < ind)) {
     iVar3 = FUN_0056554c(iVar2);
     if (ind < iVar3) {
       iVar3 = FUN_005658f4(iVar2,ind);
       if ((*(char *)(iVar3 + 0x20) != '\0') && (*(int *)(iVar3 + 0x1c) != 0)) {
-        puVar1 = GetDMScriptRoot();
-        local_10 = _PlayersCollection_Count(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60));
+        pDVar1 = GetDMScriptRoot();
+        local_10 = _PlayersCollection_Count(pDVar1->submanager->players_collection);
         if (-1 < local_10 + -1) {
           iVar7 = 0;
           do {
-            puVar1 = GetDMScriptRoot();
-            FUN_0078f8e4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60),iVar7);
+            pDVar1 = GetDMScriptRoot();
+            FUN_0078f8e4(pDVar1->submanager->players_collection,iVar7);
             iVar4 = FUN_0078edec();
             if (-1 < iVar4 + -1) {
               iVar6 = 0;
               do {
-                puVar1 = GetDMScriptRoot();
-                uVar5 = FUN_0078f8e4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60),iVar7);
+                pDVar1 = GetDMScriptRoot();
+                uVar5 = FUN_0078f8e4(pDVar1->submanager->players_collection,iVar7);
                 uVar5 = FUN_0078e3e8(uVar5,iVar6);
                 FUN_007cee34(uVar5,iVar2);
                 iVar6 = iVar6 + 1;
@@ -1422,19 +1422,19 @@ SetLibActorImpDataByHndByInd
         *(float *)(*(int *)(iVar3 + 0x1c) + 0x44) = alptresh;
         FUN_0055e228();
         (**(code **)(**(int **)(iVar3 + 0x1c) + 0x34))(*(int **)(iVar3 + 0x1c),iVar2);
-        puVar1 = GetDMScriptRoot();
-        local_10 = _PlayersCollection_Count(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60));
+        pDVar1 = GetDMScriptRoot();
+        local_10 = _PlayersCollection_Count(pDVar1->submanager->players_collection);
         if (-1 < local_10 + -1) {
           iVar3 = 0;
           do {
-            puVar1 = GetDMScriptRoot();
-            FUN_0078f8e4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60),iVar3);
+            pDVar1 = GetDMScriptRoot();
+            FUN_0078f8e4(pDVar1->submanager->players_collection,iVar3);
             iVar7 = FUN_0078edec();
             if (-1 < iVar7 + -1) {
               iVar4 = 0;
               do {
-                puVar1 = GetDMScriptRoot();
-                uVar5 = FUN_0078f8e4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60),iVar3);
+                pDVar1 = GetDMScriptRoot();
+                uVar5 = FUN_0078f8e4(pDVar1->submanager->players_collection,iVar3);
                 uVar5 = FUN_0078e3e8(uVar5,iVar4);
                 FUN_007cedec(uVar5,iVar2);
                 iVar4 = iVar4 + 1;
@@ -1464,15 +1464,15 @@ SetLibActorLODActorCollectionDistanceMinMaxByHandleByIndex
           (int libactorhandle,int lodactorcollectionindex,int lodindex,float min,float max)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   int iVar3;
   undefined4 uVar4;
   undefined4 extraout_ECX;
   undefined4 extraout_ECX_00;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007063f4(puVar1,libactorhandle);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007063f4(pDVar1,libactorhandle);
   if ((iVar2 != 0) && (-1 < lodactorcollectionindex)) {
     iVar3 = FUN_0056554c(iVar2);
     if (lodactorcollectionindex < iVar3) {
@@ -1504,7 +1504,7 @@ SetLibActorLODActorCollectionImpostoredByHandleByIndex
           (int libactorhandle,int lodactorcollectionindex,bool impostored)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   int iVar3;
   int iVar4;
@@ -1512,24 +1512,24 @@ SetLibActorLODActorCollectionImpostoredByHandleByIndex
   int iVar6;
   int local_c;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007063f4(puVar1,libactorhandle);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007063f4(pDVar1,libactorhandle);
   if ((iVar2 != 0) && (-1 < lodactorcollectionindex)) {
     iVar3 = FUN_0056554c(iVar2);
     if (lodactorcollectionindex < iVar3) {
-      puVar1 = GetDMScriptRoot();
-      local_c = _PlayersCollection_Count(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60));
+      pDVar1 = GetDMScriptRoot();
+      local_c = _PlayersCollection_Count(pDVar1->submanager->players_collection);
       if (-1 < local_c + -1) {
         iVar3 = 0;
         do {
-          puVar1 = GetDMScriptRoot();
-          FUN_0078f8e4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60),iVar3);
+          pDVar1 = GetDMScriptRoot();
+          FUN_0078f8e4(pDVar1->submanager->players_collection,iVar3);
           iVar4 = FUN_0078edec();
           if (-1 < iVar4 + -1) {
             iVar6 = 0;
             do {
-              puVar1 = GetDMScriptRoot();
-              uVar5 = FUN_0078f8e4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60),iVar3);
+              pDVar1 = GetDMScriptRoot();
+              uVar5 = FUN_0078f8e4(pDVar1->submanager->players_collection,iVar3);
               uVar5 = FUN_0078e3e8(uVar5,iVar6);
               FUN_007cee34(uVar5,iVar2);
               iVar6 = iVar6 + 1;
@@ -1542,19 +1542,19 @@ SetLibActorLODActorCollectionImpostoredByHandleByIndex
       }
       uVar5 = FUN_005658f4(iVar2,lodactorcollectionindex);
       FUN_00562988(uVar5,impostored);
-      puVar1 = GetDMScriptRoot();
-      local_c = _PlayersCollection_Count(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60));
+      pDVar1 = GetDMScriptRoot();
+      local_c = _PlayersCollection_Count(pDVar1->submanager->players_collection);
       if (-1 < local_c + -1) {
         iVar3 = 0;
         do {
-          puVar1 = GetDMScriptRoot();
-          FUN_0078f8e4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60),iVar3);
+          pDVar1 = GetDMScriptRoot();
+          FUN_0078f8e4(pDVar1->submanager->players_collection,iVar3);
           iVar4 = FUN_0078edec();
           if (-1 < iVar4 + -1) {
             iVar6 = 0;
             do {
-              puVar1 = GetDMScriptRoot();
-              uVar5 = FUN_0078f8e4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60),iVar3);
+              pDVar1 = GetDMScriptRoot();
+              uVar5 = FUN_0078f8e4(pDVar1->submanager->players_collection,iVar3);
               uVar5 = FUN_0078e3e8(uVar5,iVar6);
               FUN_007cedec(uVar5,iVar2);
               iVar6 = iVar6 + 1;
@@ -1584,7 +1584,7 @@ SetLibActorMeshPoolDataByHandle
           float childpoolmaxdist)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   int iVar3;
   undefined4 uVar4;
@@ -1592,22 +1592,22 @@ SetLibActorMeshPoolDataByHandle
   int iVar6;
   int local_c;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007063f4(puVar1,libactorhandle);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007063f4(pDVar1,libactorhandle);
   if (iVar2 != 0) {
-    puVar1 = GetDMScriptRoot();
-    local_c = _PlayersCollection_Count(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60));
+    pDVar1 = GetDMScriptRoot();
+    local_c = _PlayersCollection_Count(pDVar1->submanager->players_collection);
     if (-1 < local_c + -1) {
       iVar6 = 0;
       do {
-        puVar1 = GetDMScriptRoot();
-        FUN_0078f8e4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60),iVar6);
+        pDVar1 = GetDMScriptRoot();
+        FUN_0078f8e4(pDVar1->submanager->players_collection,iVar6);
         iVar3 = FUN_0078edec();
         if (-1 < iVar3 + -1) {
           iVar5 = 0;
           do {
-            puVar1 = GetDMScriptRoot();
-            uVar4 = FUN_0078f8e4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60),iVar6);
+            pDVar1 = GetDMScriptRoot();
+            uVar4 = FUN_0078f8e4(pDVar1->submanager->players_collection,iVar6);
             uVar4 = FUN_0078e3e8(uVar4,iVar5);
             FUN_007cee34(uVar4,iVar2);
             iVar5 = iVar5 + 1;
@@ -1623,19 +1623,19 @@ SetLibActorMeshPoolDataByHandle
     FUN_00565864(iVar2);
     FUN_00565894(iVar2);
     FUN_005658c4(iVar2);
-    puVar1 = GetDMScriptRoot();
-    local_c = _PlayersCollection_Count(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60));
+    pDVar1 = GetDMScriptRoot();
+    local_c = _PlayersCollection_Count(pDVar1->submanager->players_collection);
     if (-1 < local_c + -1) {
       iVar6 = 0;
       do {
-        puVar1 = GetDMScriptRoot();
-        FUN_0078f8e4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60),iVar6);
+        pDVar1 = GetDMScriptRoot();
+        FUN_0078f8e4(pDVar1->submanager->players_collection,iVar6);
         iVar3 = FUN_0078edec();
         if (-1 < iVar3 + -1) {
           iVar5 = 0;
           do {
-            puVar1 = GetDMScriptRoot();
-            uVar4 = FUN_0078f8e4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60),iVar6);
+            pDVar1 = GetDMScriptRoot();
+            uVar4 = FUN_0078f8e4(pDVar1->submanager->players_collection,iVar6);
             uVar4 = FUN_0078e3e8(uVar4,iVar5);
             FUN_007cedec(uVar4,iVar2);
             iVar5 = iVar5 + 1;
@@ -1666,7 +1666,7 @@ SetLibActorShaderLODDataByHandleByIndex
           float mindistim,float maxdistim)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   int iVar3;
   int iVar4;
@@ -1675,24 +1675,24 @@ SetLibActorShaderLODDataByHandleByIndex
   undefined3 in_stack_0000001d;
   int local_c;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007063f4(puVar1,libactorhnd);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007063f4(pDVar1,libactorhnd);
   if ((iVar2 != 0) && (-1 < shaderlodlistind)) {
     iVar3 = FUN_00546b4c(*(undefined4 *)(iVar2 + 0x1ac));
     if (shaderlodlistind < iVar3) {
-      puVar1 = GetDMScriptRoot();
-      local_c = _PlayersCollection_Count(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60));
+      pDVar1 = GetDMScriptRoot();
+      local_c = _PlayersCollection_Count(pDVar1->submanager->players_collection);
       if (-1 < local_c + -1) {
         iVar3 = 0;
         do {
-          puVar1 = GetDMScriptRoot();
-          FUN_0078f8e4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60),iVar3);
+          pDVar1 = GetDMScriptRoot();
+          FUN_0078f8e4(pDVar1->submanager->players_collection,iVar3);
           iVar4 = FUN_0078edec();
           if (-1 < iVar4 + -1) {
             iVar6 = 0;
             do {
-              puVar1 = GetDMScriptRoot();
-              uVar5 = FUN_0078f8e4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60),iVar3);
+              pDVar1 = GetDMScriptRoot();
+              uVar5 = FUN_0078f8e4(pDVar1->submanager->players_collection,iVar3);
               uVar5 = FUN_0078e3e8(uVar5,iVar6);
               FUN_007cee34(uVar5,iVar2);
               iVar6 = iVar6 + 1;
@@ -1715,19 +1715,19 @@ SetLibActorShaderLODDataByHandleByIndex
       FUN_005465b8(iVar3);
       FUN_00546c34(*(undefined4 *)(iVar2 + 0x1ac));
       FUN_00565834(iVar2);
-      puVar1 = GetDMScriptRoot();
-      local_c = _PlayersCollection_Count(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60));
+      pDVar1 = GetDMScriptRoot();
+      local_c = _PlayersCollection_Count(pDVar1->submanager->players_collection);
       if (-1 < local_c + -1) {
         iVar3 = 0;
         do {
-          puVar1 = GetDMScriptRoot();
-          FUN_0078f8e4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60),iVar3);
+          pDVar1 = GetDMScriptRoot();
+          FUN_0078f8e4(pDVar1->submanager->players_collection,iVar3);
           iVar4 = FUN_0078edec();
           if (-1 < iVar4 + -1) {
             iVar6 = 0;
             do {
-              puVar1 = GetDMScriptRoot();
-              uVar5 = FUN_0078f8e4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60),iVar3);
+              pDVar1 = GetDMScriptRoot();
+              uVar5 = FUN_0078f8e4(pDVar1->submanager->players_collection,iVar3);
               uVar5 = FUN_0078e3e8(uVar5,iVar6);
               FUN_007cedec(uVar5,iVar2);
               iVar6 = iVar6 + 1;
@@ -1756,7 +1756,7 @@ SetLibActorShaderLODListDataByHandle
           (int libactorhandle,bool enabled,int childpooled,float childpoolmax)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   int iVar3;
   undefined4 uVar4;
@@ -1764,22 +1764,22 @@ SetLibActorShaderLODListDataByHandle
   int iVar6;
   int local_c;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007063f4(puVar1,libactorhandle);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_007063f4(pDVar1,libactorhandle);
   if (iVar2 != 0) {
-    puVar1 = GetDMScriptRoot();
-    local_c = _PlayersCollection_Count(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60));
+    pDVar1 = GetDMScriptRoot();
+    local_c = _PlayersCollection_Count(pDVar1->submanager->players_collection);
     if (-1 < local_c + -1) {
       iVar6 = 0;
       do {
-        puVar1 = GetDMScriptRoot();
-        FUN_0078f8e4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60),iVar6);
+        pDVar1 = GetDMScriptRoot();
+        FUN_0078f8e4(pDVar1->submanager->players_collection,iVar6);
         iVar3 = FUN_0078edec();
         if (-1 < iVar3 + -1) {
           iVar5 = 0;
           do {
-            puVar1 = GetDMScriptRoot();
-            uVar4 = FUN_0078f8e4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60),iVar6);
+            pDVar1 = GetDMScriptRoot();
+            uVar4 = FUN_0078f8e4(pDVar1->submanager->players_collection,iVar6);
             uVar4 = FUN_0078e3e8(uVar4,iVar5);
             FUN_007cee34(uVar4,iVar2);
             iVar5 = iVar5 + 1;
@@ -1794,19 +1794,19 @@ SetLibActorShaderLODListDataByHandle
     *(bool *)(iVar6 + 0x28) = enabled;
     *(undefined1 *)(iVar6 + 0x29) = (undefined1)childpooled;
     FUN_005469b4();
-    puVar1 = GetDMScriptRoot();
-    local_c = _PlayersCollection_Count(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60));
+    pDVar1 = GetDMScriptRoot();
+    local_c = _PlayersCollection_Count(pDVar1->submanager->players_collection);
     if (-1 < local_c + -1) {
       iVar6 = 0;
       do {
-        puVar1 = GetDMScriptRoot();
-        FUN_0078f8e4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60),iVar6);
+        pDVar1 = GetDMScriptRoot();
+        FUN_0078f8e4(pDVar1->submanager->players_collection,iVar6);
         iVar3 = FUN_0078edec();
         if (-1 < iVar3 + -1) {
           iVar5 = 0;
           do {
-            puVar1 = GetDMScriptRoot();
-            uVar4 = FUN_0078f8e4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x60),iVar6);
+            pDVar1 = GetDMScriptRoot();
+            uVar4 = FUN_0078f8e4(pDVar1->submanager->players_collection,iVar6);
             uVar4 = FUN_0078e3e8(uVar4,iVar5);
             FUN_007cedec(uVar4,iVar2);
             iVar5 = iVar5 + 1;

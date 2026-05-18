@@ -29,11 +29,11 @@
 int __stdcall GetStateOwnerStateMachineHandle(int statehnd)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706048(puVar1,statehnd);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706048(pDVar1,statehnd);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -53,11 +53,12 @@ int __stdcall GetStateOwnerStateMachineHandle(int statehnd)
 void __stdcall SetStateOnCameraDistance(char *state)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
-  _System_LStrAsg((char **)(puVar1 + 0x314),state);
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetGUIRoot((undefined *)pDVar1->submanager);
+  _System_LStrAsg((char **)(puVar2 + 0x314),state);
   return;
 }
 
@@ -71,11 +72,12 @@ void __stdcall SetStateOnCameraDistance(char *state)
 void __stdcall SetStateOnCameraRotate(char *state)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
+  undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  puVar1 = GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
-  _System_LStrAsg((char **)(puVar1 + 0x310),state);
+  pDVar1 = GetDMScriptRoot();
+  puVar2 = GetGUIRoot((undefined *)pDVar1->submanager);
+  _System_LStrAsg((char **)(puVar2 + 0x310),state);
   return;
 }
 
@@ -89,15 +91,15 @@ void __stdcall SetStateOnCameraRotate(char *state)
 void __stdcall StateDirectExecuteByHnd(int smhnd,int statehnd)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int *piVar2;
   TStateMachine *pTVar3;
   
-  puVar1 = GetDMScriptRoot();
-  piVar2 = (int *)FUN_00706048(puVar1,statehnd);
+  pDVar1 = GetDMScriptRoot();
+  piVar2 = (int *)FUN_00706048(pDVar1,statehnd);
   if (piVar2 != (int *)0x0) {
-    puVar1 = GetDMScriptRoot();
-    pTVar3 = ValidateStateMachineHandle(puVar1,smhnd);
+    pDVar1 = GetDMScriptRoot();
+    pTVar3 = ValidateStateMachineHandle((undefined *)pDVar1,smhnd);
     if (pTVar3 != (TStateMachine *)0x0) {
       (**(code **)(*piVar2 + 0x14))(piVar2,pTVar3);
     }
@@ -115,15 +117,15 @@ void __stdcall StateDirectExecuteByHnd(int smhnd,int statehnd)
 void __stdcall StateDirectExecuteTagByHnd(int smhnd,int statehnd,int taghandle)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int *piVar2;
   TStateMachine *pTVar3;
   
-  puVar1 = GetDMScriptRoot();
-  piVar2 = (int *)FUN_00706048(puVar1,statehnd);
+  pDVar1 = GetDMScriptRoot();
+  piVar2 = (int *)FUN_00706048(pDVar1,statehnd);
   if (piVar2 != (int *)0x0) {
-    puVar1 = GetDMScriptRoot();
-    pTVar3 = ValidateStateMachineHandle(puVar1,smhnd);
+    pDVar1 = GetDMScriptRoot();
+    pTVar3 = ValidateStateMachineHandle((undefined *)pDVar1,smhnd);
     if (pTVar3 != (TStateMachine *)0x0) {
       (**(code **)(*piVar2 + 0x18))(piVar2,pTVar3,taghandle);
     }
@@ -141,15 +143,15 @@ void __stdcall StateDirectExecuteTagByHnd(int smhnd,int statehnd,int taghandle)
 void __stdcall StateExecuteByHnd(int smhnd,int statehnd)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int *piVar2;
   TStateMachine *pTVar3;
   
-  puVar1 = GetDMScriptRoot();
-  piVar2 = (int *)FUN_00706048(puVar1,statehnd);
+  pDVar1 = GetDMScriptRoot();
+  piVar2 = (int *)FUN_00706048(pDVar1,statehnd);
   if (piVar2 != (int *)0x0) {
-    puVar1 = GetDMScriptRoot();
-    pTVar3 = ValidateStateMachineHandle(puVar1,smhnd);
+    pDVar1 = GetDMScriptRoot();
+    pTVar3 = ValidateStateMachineHandle((undefined *)pDVar1,smhnd);
     if (pTVar3 != (TStateMachine *)0x0) {
       (**(code **)(*piVar2 + 0xc))(piVar2,pTVar3);
     }
@@ -167,15 +169,15 @@ void __stdcall StateExecuteByHnd(int smhnd,int statehnd)
 void __stdcall StateExecuteTagByHnd(int smhnd,int statehnd,int taghandle)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int *piVar2;
   TStateMachine *pTVar3;
   
-  puVar1 = GetDMScriptRoot();
-  piVar2 = (int *)FUN_00706048(puVar1,statehnd);
+  pDVar1 = GetDMScriptRoot();
+  piVar2 = (int *)FUN_00706048(pDVar1,statehnd);
   if (piVar2 != (int *)0x0) {
-    puVar1 = GetDMScriptRoot();
-    pTVar3 = ValidateStateMachineHandle(puVar1,smhnd);
+    pDVar1 = GetDMScriptRoot();
+    pTVar3 = ValidateStateMachineHandle((undefined *)pDVar1,smhnd);
     if (pTVar3 != (TStateMachine *)0x0) {
       (**(code **)(*piVar2 + 0x10))(piVar2,pTVar3,taghandle);
     }
@@ -193,30 +195,31 @@ void __stdcall StateExecuteTagByHnd(int smhnd,int statehnd,int taghandle)
 undefined * __stdcall StateGetArgDataByInd(int smhnd,int statehnd,int argind)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   TStateMachine *pTVar3;
   undefined4 uVar4;
+  undefined *puVar5;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706048(puVar1,statehnd);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706048(pDVar1,statehnd);
   if (iVar2 == 0) {
-    puVar1 = (undefined *)0x0;
+    puVar5 = (undefined *)0x0;
   }
   else {
-    puVar1 = GetDMScriptRoot();
-    pTVar3 = ValidateStateMachineHandle(puVar1,smhnd);
+    pDVar1 = GetDMScriptRoot();
+    pTVar3 = ValidateStateMachineHandle((undefined *)pDVar1,smhnd);
     if ((((pTVar3 == (TStateMachine *)0x0) || (*(int *)&pTVar3->field_0x1c == 0)) ||
         (*(int *)(iVar2 + 0x2c) == 0)) ||
        ((argind < 0 || (*(int *)(*(int *)(iVar2 + 0x2c) + 8) <= argind)))) {
-      puVar1 = (undefined *)0x0;
+      puVar5 = (undefined *)0x0;
     }
     else {
       uVar4 = FUN_004aa618(*(undefined4 *)(iVar2 + 0x2c),argind);
-      puVar1 = (undefined *)FUN_00866b98(*(undefined4 *)&pTVar3->field_0x1c,uVar4);
+      puVar5 = (undefined *)FUN_00866b98(*(undefined4 *)&pTVar3->field_0x1c,uVar4);
     }
   }
-  return puVar1;
+  return puVar5;
 }
 
 
@@ -230,11 +233,11 @@ undefined * __stdcall StateGetArgDataByInd(int smhnd,int statehnd,int argind)
 int __stdcall StateGetArgIndByKey(int statehnd,char *key,int size)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706048(puVar1,statehnd);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706048(pDVar1,statehnd);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -256,13 +259,13 @@ void __stdcall
 StateGetArgInfoByInd(int statehnd,int argind,char **key,int *size,char **typ,bool *enbl)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   int iVar3;
   undefined4 uVar4;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706048(puVar1,statehnd);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706048(pDVar1,statehnd);
   if ((((iVar2 != 0) && (iVar3 = FUN_008647a0(iVar2), iVar3 != 0)) &&
       (iVar3 = FUN_008647a0(iVar2), *(int *)(iVar3 + 0x1c) != 0)) &&
      (((*(int *)(iVar2 + 0x2c) != 0 && (-1 < argind)) &&
@@ -300,15 +303,15 @@ StateGetArgInfoByInd(int statehnd,int argind,char **key,int *size,char **typ,boo
 char * __stdcall StateGetArgKeyByInd(int statehnd,int argind)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   int iVar3;
   undefined4 uVar4;
   char *pcVar5;
   int in_stack_0000000c;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706048(puVar1,argind);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706048(pDVar1,argind);
   if ((((iVar2 != 0) && (iVar3 = FUN_008647a0(iVar2), iVar3 != 0)) &&
       (iVar3 = FUN_008647a0(iVar2), *(int *)(iVar3 + 0x1c) != 0)) &&
      (((*(int *)(iVar2 + 0x2c) != 0 && (-1 < in_stack_0000000c)) &&
@@ -337,11 +340,11 @@ char * __stdcall StateGetArgKeyByInd(int statehnd,int argind)
 int __stdcall StateGetArgsCount(int statehnd)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706048(puVar1,statehnd);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706048(pDVar1,statehnd);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -353,7 +356,7 @@ int __stdcall StateGetArgsCount(int statehnd)
 
 
 // --- StateSetArgDataByInd  @006c5230  body=129  c=0/7 ---
-//   callees: FUN_00403104, FUN_004aa618, FUN_00706048, FUN_00866bb4, FUN_00866d3c, GetDMScriptRoot, ValidateStateMachineHandle
+//   callees: FUN_004aa618, FUN_00706048, FUN_00866bb4, FUN_00866d3c, GetDMScriptRoot, ValidateStateMachineHandle, _System_MoveMem
 
 
 /* DWS-native: procedure StateSetArgDataByInd(const smhnd, statehnd, argind: Integer; data: Pointer)
@@ -362,16 +365,16 @@ int __stdcall StateGetArgsCount(int statehnd)
 void __stdcall StateSetArgDataByInd(int smhnd,int statehnd,int argind,undefined *data)
 
 {
-  undefined *puVar1;
+  DMScriptRoot *pDVar1;
   int iVar2;
   TStateMachine *pTVar3;
   undefined4 uVar4;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706048(puVar1,statehnd);
+  pDVar1 = GetDMScriptRoot();
+  iVar2 = FUN_00706048(pDVar1,statehnd);
   if (iVar2 != 0) {
-    puVar1 = GetDMScriptRoot();
-    pTVar3 = ValidateStateMachineHandle(puVar1,smhnd);
+    pDVar1 = GetDMScriptRoot();
+    pTVar3 = ValidateStateMachineHandle((undefined *)pDVar1,smhnd);
     if ((((pTVar3 != (TStateMachine *)0x0) && (*(int *)&pTVar3->field_0x1c != 0)) &&
         (*(int *)(iVar2 + 0x2c) != 0)) &&
        ((-1 < argind && (argind < *(int *)(*(int *)(iVar2 + 0x2c) + 8))))) {
@@ -379,7 +382,7 @@ void __stdcall StateSetArgDataByInd(int smhnd,int statehnd,int argind,undefined 
       iVar2 = FUN_00866d3c(*(undefined4 *)&pTVar3->field_0x1c,uVar4);
       if (iVar2 != 0) {
         uVar4 = FUN_00866bb4(*(undefined4 *)&pTVar3->field_0x1c,uVar4);
-        FUN_00403104(data,uVar4,*(undefined4 *)(iVar2 + 8));
+        _System_MoveMem(data,uVar4,*(undefined4 *)(iVar2 + 8));
       }
     }
   }

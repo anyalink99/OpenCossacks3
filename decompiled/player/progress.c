@@ -38,11 +38,11 @@ bool __stdcall GetPlayerProgressOnEditByHandle(int plhnd)
 
 {
   undefined1 uVar1;
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar2;
   
   root = GetDMScriptRoot();
-  pTVar2 = ValidatePlayerHandle(root,plhnd);
+  pTVar2 = ValidatePlayerHandle((undefined *)root,plhnd);
   if (pTVar2 == (TPlayer *)0x0) {
     uVar1 = 0;
   }
@@ -63,11 +63,11 @@ bool __stdcall GetPlayerProgressOnLanByHandle(int plhnd)
 
 {
   undefined1 uVar1;
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar2;
   
   root = GetDMScriptRoot();
-  pTVar2 = ValidatePlayerHandle(root,plhnd);
+  pTVar2 = ValidatePlayerHandle((undefined *)root,plhnd);
   if (pTVar2 == (TPlayer *)0x0) {
     uVar1 = 0;
   }
@@ -88,11 +88,11 @@ bool __stdcall GetPlayerProgressOnceByHandle(int plhnd)
 
 {
   undefined1 uVar1;
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar2;
   
   root = GetDMScriptRoot();
-  pTVar2 = ValidatePlayerHandle(root,plhnd);
+  pTVar2 = ValidatePlayerHandle((undefined *)root,plhnd);
   if (pTVar2 == (TPlayer *)0x0) {
     uVar1 = 0;
   }
@@ -113,11 +113,11 @@ bool __stdcall GetPlayerProgressSectionAutoClear(int plhnd)
 
 {
   char cVar1;
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar2;
   
   root = GetDMScriptRoot();
-  pTVar2 = ValidatePlayerHandle(root,plhnd);
+  pTVar2 = ValidatePlayerHandle((undefined *)root,plhnd);
   if ((pTVar2 != (TPlayer *)0x0) && (cVar1 = FUN_0078e460(pTVar2), cVar1 != '\0')) {
     return true;
   }
@@ -134,12 +134,12 @@ bool __stdcall GetPlayerProgressSectionAutoClear(int plhnd)
 int __stdcall GetPlayerProgressSectionAutoClearInterval(int plhnd)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int iVar2;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhnd);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhnd);
   if (pTVar1 == (TPlayer *)0x0) {
     iVar2 = 0;
   }
@@ -159,12 +159,12 @@ int __stdcall GetPlayerProgressSectionAutoClearInterval(int plhnd)
 int __stdcall GetPlayerProgressSectionCount(int plhnd)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int iVar2;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhnd);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhnd);
   if (pTVar1 == (TPlayer *)0x0) {
     iVar2 = 0;
   }
@@ -184,12 +184,12 @@ int __stdcall GetPlayerProgressSectionCount(int plhnd)
 int __stdcall GetPlayerProgressSectionCountGOByIndex(int plhnd,int psindex)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int iVar2;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhnd);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhnd);
   if ((pTVar1 != (TPlayer *)0x0) &&
      (iVar2 = FUN_0078ddfc(*(undefined4 *)&pTVar1->field_0x18,psindex), iVar2 != 0)) {
     FUN_0078ddfc(*(undefined4 *)&pTVar1->field_0x18,psindex);
@@ -210,13 +210,13 @@ int __stdcall GetPlayerProgressSectionCountGOByIndex(int plhnd,int psindex)
 int __stdcall GetPlayerProgressSectionGOHandleByIndex(int plhnd,int psindex,int goindex)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int iVar2;
   undefined4 uVar3;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhnd);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhnd);
   if ((pTVar1 != (TPlayer *)0x0) &&
      (iVar2 = FUN_0078ddfc(*(undefined4 *)&pTVar1->field_0x18,psindex), iVar2 != 0)) {
     uVar3 = FUN_0078ddfc(*(undefined4 *)&pTVar1->field_0x18,psindex);
@@ -237,12 +237,12 @@ int __stdcall GetPlayerProgressSectionGOHandleByIndex(int plhnd,int psindex,int 
 int __stdcall GetPlayerProgressSectionIndexByInterval(int plhnd,int psinterval)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int iVar2;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhnd);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhnd);
   if (pTVar1 == (TPlayer *)0x0) {
     iVar2 = -1;
   }
@@ -262,12 +262,12 @@ int __stdcall GetPlayerProgressSectionIndexByInterval(int plhnd,int psinterval)
 int __stdcall GetPlayerProgressSectionIntervalByIndex(int plhnd,int psindex)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int iVar2;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhnd);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhnd);
   if ((pTVar1 != (TPlayer *)0x0) &&
      (iVar2 = FUN_0078ddfc(*(undefined4 *)&pTVar1->field_0x18,psindex), iVar2 != 0)) {
     iVar2 = FUN_0078ddfc(*(undefined4 *)&pTVar1->field_0x18,psindex);
@@ -298,12 +298,12 @@ int __stdcall GetPlayerProgressSectionMax(void)
 int __stdcall GetPlayerProgressSectionMaxByHandle(int plhnd)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int iVar2;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhnd);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhnd);
   if (pTVar1 == (TPlayer *)0x0) {
     iVar2 = *(int *)PTR_DAT_008fc5ec;
   }
@@ -324,7 +324,7 @@ int __stdcall GetPlayerProgressSectionMaxByHandle(int plhnd)
 char * __stdcall GetPlayerProgressSectionOnReachedFuncByIndex(int plhnd,int psindex)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int iVar2;
   undefined4 uVar3;
@@ -332,7 +332,7 @@ char * __stdcall GetPlayerProgressSectionOnReachedFuncByIndex(int plhnd,int psin
   undefined4 in_stack_0000000c;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,psindex);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,psindex);
   if ((pTVar1 != (TPlayer *)0x0) &&
      (iVar2 = FUN_0078ddfc(*(undefined4 *)&pTVar1->field_0x18,in_stack_0000000c), iVar2 != 0)) {
     uVar3 = FUN_0078ddfc(*(undefined4 *)&pTVar1->field_0x18,in_stack_0000000c);
@@ -353,11 +353,11 @@ char * __stdcall GetPlayerProgressSectionOnReachedFuncByIndex(int plhnd,int psin
 void __stdcall SetPlayerProgressOnEditByHandle(int plhnd,bool val)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhnd);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhnd);
   if (pTVar1 != (TPlayer *)0x0) {
     pTVar1->field_0x7e = val;
   }
@@ -374,11 +374,11 @@ void __stdcall SetPlayerProgressOnEditByHandle(int plhnd,bool val)
 void __stdcall SetPlayerProgressOnLanByHandle(int plhnd,bool val)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhnd);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhnd);
   if (pTVar1 != (TPlayer *)0x0) {
     pTVar1->field_0x7d = val;
   }
@@ -395,11 +395,11 @@ void __stdcall SetPlayerProgressOnLanByHandle(int plhnd,bool val)
 void __stdcall SetPlayerProgressOnceByHandle(int plhnd,bool val)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhnd);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhnd);
   if (pTVar1 != (TPlayer *)0x0) {
     pTVar1->field_0x7f = val;
   }
@@ -416,11 +416,11 @@ void __stdcall SetPlayerProgressOnceByHandle(int plhnd,bool val)
 void __stdcall SetPlayerProgressSectionAutoClear(int plhnd,bool val)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhnd);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhnd);
   if (pTVar1 != (TPlayer *)0x0) {
     FUN_0078e450(pTVar1,val);
   }
@@ -437,11 +437,11 @@ void __stdcall SetPlayerProgressSectionAutoClear(int plhnd,bool val)
 void __stdcall SetPlayerProgressSectionAutoClearInterval(int plhnd,int val)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhnd);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhnd);
   if (pTVar1 != (TPlayer *)0x0) {
     FUN_0078e458(pTVar1,val);
   }
@@ -458,22 +458,23 @@ void __stdcall SetPlayerProgressSectionAutoClearInterval(int plhnd,int val)
 void __stdcall SetPlayerProgressSectionMax(int val)
 
 {
-  undefined *puVar1;
+  TGameSubManager *pTVar1;
   int iVar2;
-  int iVar3;
+  undefined *puVar3;
   int iVar4;
+  int iVar5;
   
-  puVar1 = GetDMScriptRoot();
-  GetPlayersCollection(puVar1);
+  pTVar1 = (TGameSubManager *)GetDMScriptRoot();
+  GetPlayersCollection(pTVar1);
   iVar2 = _PlayersCollection_Count();
   if (-1 < iVar2 + -1) {
-    iVar4 = 0;
+    iVar5 = 0;
     do {
-      puVar1 = GetDMScriptRoot();
-      puVar1 = GetPlayersCollection(puVar1);
-      iVar3 = FUN_0078f8e4(puVar1,iVar4);
-      *(int *)(*(int *)(iVar3 + 0x18) + 0x20) = val;
-      iVar4 = iVar4 + 1;
+      pTVar1 = (TGameSubManager *)GetDMScriptRoot();
+      puVar3 = GetPlayersCollection(pTVar1);
+      iVar4 = FUN_0078f8e4(puVar3,iVar5);
+      *(int *)(*(int *)(iVar4 + 0x18) + 0x20) = val;
+      iVar5 = iVar5 + 1;
       iVar2 = iVar2 + -1;
     } while (iVar2 != 0);
   }
@@ -491,11 +492,11 @@ void __stdcall SetPlayerProgressSectionMax(int val)
 void __stdcall SetPlayerProgressSectionMaxByHandle(int plhnd,int val)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhnd);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhnd);
   if (pTVar1 != (TPlayer *)0x0) {
     *(int *)(*(int *)&pTVar1->field_0x18 + 0x20) = val;
   }
@@ -513,7 +514,7 @@ void __stdcall SetPlayerProgressSectionMaxByHandle(int plhnd,int val)
 void __stdcall SetPlayerProgressSectionOnReachedFuncByIndex(int plhnd,int psindex,char *psfunc)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TPlayer *pTVar1;
   int iVar2;
   undefined4 uVar3;
@@ -529,7 +530,7 @@ void __stdcall SetPlayerProgressSectionOnReachedFuncByIndex(int plhnd,int psinde
   *in_FS_OFFSET = &uStack_18;
   puStack_10 = &stack0xfffffffc;
   root = GetDMScriptRoot();
-  pTVar1 = ValidatePlayerHandle(root,plhnd);
+  pTVar1 = ValidatePlayerHandle((undefined *)root,plhnd);
   if (pTVar1 != (TPlayer *)0x0) {
     iVar2 = FUN_0078ddfc(*(undefined4 *)&pTVar1->field_0x18,psindex);
     if (iVar2 != 0) {
