@@ -691,6 +691,18 @@ NAMES = [
      "Returns the new seed in EAX, which `Random()` interprets as float. "
      "This is INDEPENDENT of the 64-bit RandomKey seed used by SetRandomKey "
      "and RandomExt (DAT_009048d4/d8)."),
+
+    # === Phase 14: replay storage investigation (Session topic 5) ===
+    ("0x007145d4", "_Replay_AtomicSaveToFile",
+     "Atomic save of the entire in-RAM replay buffer to a file. Only "
+     "caller: UserProfileSaveReplay. Suspends UI + PathDataThread pool "
+     "before dump (to avoid mid-write races), creates a file-writer "
+     "object via FUN_004c32fc, delegates the actual buffer copy to "
+     "FUN_00714660, frees writer, resumes UI+threads."),
+
+    # === Phase 14b: desync investigation helpers (referenced from systems/desync_sources.md) ===
+    # No new naming — existing names cover what's needed. Document references
+    # in finding doc only.
 ]
 
 

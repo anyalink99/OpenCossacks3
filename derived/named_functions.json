@@ -250,6 +250,14 @@
       "n_callers": 5
     }, 
     {
+      "plate": "anonymous-named: Atomic save of the entire in-RAM replay buffer to a file. Only caller: UserProfileSaveReplay. Suspends UI + PathDataThread pool before dump (to avoid mid-write races), creates a file-writer object via FUN_004c32fc, delegates the actual buffer copy to FUN_00714660, frees writer, resumes UI+threads.", 
+      "n_callees": 7, 
+      "body_size": 124, 
+      "name": "_Replay_AtomicSaveToFile", 
+      "addr": "007145d4", 
+      "n_callers": 1
+    }, 
+    {
       "plate": "anonymous-named: Resolve a behaviour handle to its TBehaviour pointer (or 0). All Get/SetBehaviour* DWS functions call this first. Same pattern as ValidateGameObjectHandle but for TBehaviour.", 
       "n_callees": 1, 
       "body_size": 58, 
@@ -46154,6 +46162,6 @@
       "n_callers": 1
     }
   ], 
-  "named_functions": 5769, 
-  "anonymous_functions": 15290
+  "named_functions": 5770, 
+  "anonymous_functions": 15289
 }

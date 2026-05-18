@@ -9626,21 +9626,6 @@
       ], 
       "addr": "0042a464"
     }, 
-    "FUN_007145d4": {
-      "callees": [
-        "FUN_004c32fc", 
-        "FUN_00714660", 
-        "FUN_00717b14", 
-        "FUN_00717b2c", 
-        "_PathThread_Resume", 
-        "_PathThread_Suspend", 
-        "_TObject_Free"
-      ], 
-      "callers": [
-        "UserProfileSaveReplay"
-      ], 
-      "addr": "007145d4"
-    }, 
     "SetGUIListBoxItemTag": {
       "callees": [
         "FUN_005f5ebc", 
@@ -9707,9 +9692,9 @@
         "FUN_007102ac", 
         "FUN_0071228c", 
         "FUN_00714270", 
-        "FUN_007145d4", 
         "FUN_007160b8", 
-        "FUN_00717ab0"
+        "FUN_00717ab0", 
+        "_Replay_AtomicSaveToFile"
       ], 
       "addr": "00717b2c"
     }, 
@@ -10201,8 +10186,8 @@
         "FUN_0071228c", 
         "FUN_007130a0", 
         "FUN_00714270", 
-        "FUN_007145d4", 
-        "FUN_007160b8"
+        "FUN_007160b8", 
+        "_Replay_AtomicSaveToFile"
       ], 
       "addr": "00717b14"
     }, 
@@ -29492,7 +29477,6 @@
         "FUN_005e044c", 
         "FUN_00711178", 
         "FUN_0071228c", 
-        "FUN_007145d4", 
         "FUN_00714660", 
         "FUN_0071a6cc", 
         "FUN_0071cdfc", 
@@ -29555,7 +29539,8 @@
         "OpenFileStreamForRead", 
         "OpenFileStreamForWrite", 
         "OpenFileWrite", 
-        "SavePresetStatsToBMP"
+        "SavePresetStatsToBMP", 
+        "_Replay_AtomicSaveToFile"
       ], 
       "addr": "004c32fc"
     }, 
@@ -45746,10 +45731,10 @@
         "FUN_0040d0a4", 
         "FUN_004c322c", 
         "FUN_00712e88", 
-        "FUN_007145d4", 
         "FUN_00738260", 
         "FUN_00738834", 
         "GetDMScriptRoot", 
+        "_Replay_AtomicSaveToFile", 
         "_System_LStrArrayClr"
       ], 
       "callers": [], 
@@ -59881,8 +59866,8 @@
         "FUN_0071228c", 
         "FUN_007130a0", 
         "FUN_00714270", 
-        "FUN_007145d4", 
-        "PathDataThreadResume"
+        "PathDataThreadResume", 
+        "_Replay_AtomicSaveToFile"
       ], 
       "addr": "007d750c"
     }, 
@@ -112172,6 +112157,21 @@
         "FUN_0041f674"
       ], 
       "addr": "0041e8cc"
+    }, 
+    "_Replay_AtomicSaveToFile": {
+      "callees": [
+        "FUN_004c32fc", 
+        "FUN_00714660", 
+        "FUN_00717b14", 
+        "FUN_00717b2c", 
+        "_PathThread_Resume", 
+        "_PathThread_Suspend", 
+        "_TObject_Free"
+      ], 
+      "callers": [
+        "UserProfileSaveReplay"
+      ], 
+      "addr": "007145d4"
     }, 
     "FUN_00835ee4": {
       "callees": [
@@ -193809,8 +193809,8 @@
         "FUN_0071228c", 
         "FUN_007130a0", 
         "FUN_00714270", 
-        "FUN_007145d4", 
-        "PathDataThreadSuspend"
+        "PathDataThreadSuspend", 
+        "_Replay_AtomicSaveToFile"
       ], 
       "addr": "007d74f4"
     }, 
@@ -243025,7 +243025,7 @@
         "_TObject_Free"
       ], 
       "callers": [
-        "FUN_007145d4"
+        "_Replay_AtomicSaveToFile"
       ], 
       "addr": "00714660"
     }, 

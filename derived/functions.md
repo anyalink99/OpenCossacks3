@@ -3,14 +3,14 @@
 Сгенерировано из `derived/named_functions.json` + `derived/function_categories.json` скриптом `tooling/BuildFunctionIndex.py`. **Не редактировать вручную.**
 
 - **Всего функций в exe:** 21059
-- **Названо:** 5769
-- **Анонимных (`FUN_xxxxxxxx`):** 15290
+- **Названо:** 5770
+- **Анонимных (`FUN_xxxxxxxx`):** 15289
 - **Покрытие именами:** 27.4%
 
 ## Содержание (по бакетам)
 
 - [`game/object`](#gameobject) — 932 функций
-- [`_imports/winapi`](#_importswinapi) — 878 функций
+- [`_imports/winapi`](#_importswinapi) — 879 функций
 - [`gui/element`](#guielement) — 155 функций
 - [`lan/public`](#lanpublic) — 90 функций
 - [`ai`](#ai) — 78 функций
@@ -2095,6 +2095,7 @@
 | `_Group_GetRadius` | `007bfc9c` | 124 | 1 | 4 | anonymous-named: Compute TGroup's bounding radius (likely max distance from center to any member). Used by GroupGetRadi… |
 | `_PathThread_IsSuspended` | `007d75a8` | 14 | 1 | 0 | anonymous-named: Returns the byte at inner+0xe â the suspended flag. |
 | `_PathThread_Terminate` | `007d7598` | 15 | 1 | 1 | anonymous-named: Call FUN_0084e1d0(inner) â terminate the thread cleanly. |
+| `_Replay_AtomicSaveToFile` | `007145d4` | 124 | 1 | 7 | anonymous-named: Atomic save of the entire in-RAM replay buffer to a file. Only caller: UserProfileSaveReplay. Suspends… |
 | `_Stream_ReadPackedFloat` | `005b40f4` | 26 | 1 | 1 | anonymous-named: Read 2-byte packed float. Symmetric to _Stream_WritePackedFloat. Reads uint16, converts back to float… |
 | `_TConnectionWorkerThread_Create` | `005acc04` | 65 | 1 | 3 | anonymous-named: Constructor for a network connection worker (class @ PTR_FUN_005aa4b4). Created when owner.+0x58 == 1… |
 | `_TDWSScriptEvalThread_Create` | `007058d0` | 62 | 1 | 3 | anonymous-named: Constructor for the DWS script-evaluator thread (class @ LAB_007058a0). DWS-native EvaluateCodeThread… |

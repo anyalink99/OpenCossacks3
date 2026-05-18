@@ -282,6 +282,15 @@
     {
       "sub": "winapi", 
       "sub2": "", 
+      "body_size": 124, 
+      "top": "_imports", 
+      "name": "_Replay_AtomicSaveToFile", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "007145d4"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
       "body_size": 58, 
       "top": "_imports", 
       "name": "_ResolveBehaviourHandle", 
@@ -52013,7 +52022,7 @@
     "machine/queries": 11, 
     "reg": 10, 
     "player/progress": 21, 
-    "_imports/winapi": 878, 
+    "_imports/winapi": 879, 
     "group/action": 9, 
     "new": 8, 
     "camera/_misc": 68, 
@@ -52079,6 +52088,6 @@
     "gui/element", 
     "game/object/my"
   ], 
-  "total_named": 5769, 
+  "total_named": 5770, 
   "total_buckets": 146
 }
