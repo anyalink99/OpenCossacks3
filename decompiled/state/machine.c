@@ -1504,13 +1504,13 @@ void __stdcall StateMachineLoadGlobal(void)
 void __stdcall StateMachineRegisterUnitsToLog(bool funcs,bool consts,bool vars,bool types)
 
 {
-  undefined *obj;
-  DMScriptRoot *pDVar1;
-  int iVar2;
-  int *piVar3;
-  int iVar4;
+  TCollection_Internal *self;
+  DMScriptRoot *value;
+  undefined *puVar1;
+  int *piVar2;
+  int iVar3;
   undefined4 unaff_ESI;
-  int iVar5;
+  int iVar4;
   undefined4 *in_FS_OFFSET;
   char *local_48;
   undefined1 local_44 [4];
@@ -1527,28 +1527,28 @@ void __stdcall StateMachineRegisterUnitsToLog(bool funcs,bool consts,bool vars,b
   int local_8;
   
   local_20 = &stack0xfffffffc;
-  iVar4 = 8;
+  iVar3 = 8;
   do {
-    iVar4 = iVar4 + -1;
-  } while (iVar4 != 0);
+    iVar3 = iVar3 + -1;
+  } while (iVar3 != 0);
   local_24 = &LAB_006c482e;
   local_28 = *in_FS_OFFSET;
   *in_FS_OFFSET = &local_28;
   local_2c = (char *)0x1;
   local_30 = 0x6c4691;
-  obj = (undefined *)FUN_0051fcfc(&PTR_FUN_0051eb58,1,0);
+  self = (TCollection_Internal *)FUN_0051fcfc(&PTR_FUN_0051eb58,1,0);
   local_2c = (char *)0x6c4699;
-  pDVar1 = GetDMScriptRoot();
+  value = GetDMScriptRoot();
   local_2c = (char *)0x6c46a3;
-  _Collection_Add(obj,pDVar1);
-  local_10 = *(int *)(obj + 0xc);
+  _Collection_Add(self,(undefined *)value);
+  local_10 = self->count;
   if (-1 < local_10 + -1) {
     local_8 = 0;
     do {
       local_2c = (char *)0x6c46c8;
-      iVar4 = _Collection_GetItem(obj,local_8);
+      puVar1 = _Collection_GetItem(self,local_8);
       local_2c = "---- ";
-      local_30 = *(undefined4 *)(iVar4 + 4);
+      local_30 = *(undefined4 *)(puVar1 + 4);
       local_34 = " ----";
       local_38 = 0x6c46e4;
       FUN_00405780(&stack0xffffffe8,3);
@@ -1558,76 +1558,76 @@ void __stdcall StateMachineRegisterUnitsToLog(bool funcs,bool consts,bool vars,b
         local_2c = (char *)0x6c4702;
         FUN_008ce9bc("---- Function ----",&stack0xffffffe4);
         local_2c = (char *)0x6c4709;
-        iVar2 = FUN_005200b4(iVar4);
-        if (-1 < iVar2 + -1) {
-          iVar5 = 0;
+        iVar3 = FUN_005200b4(puVar1);
+        if (-1 < iVar3 + -1) {
+          iVar4 = 0;
           do {
             local_2c = (char *)0x6c471c;
-            piVar3 = (int *)FUN_0052008c(iVar4,iVar5);
+            piVar2 = (int *)FUN_0052008c(puVar1,iVar4);
             local_2c = (char *)0x6c4724;
-            (**(code **)(*piVar3 + 0x1c))(piVar3,&local_24);
+            (**(code **)(*piVar2 + 0x1c))(piVar2,&local_24);
             local_2c = (char *)0x6c472f;
             FUN_008ce9bc(local_24,&local_20);
-            iVar5 = iVar5 + 1;
-            iVar2 = iVar2 + -1;
-          } while (iVar2 != 0);
+            iVar4 = iVar4 + 1;
+            iVar3 = iVar3 + -1;
+          } while (iVar3 != 0);
         }
       }
       if (consts) {
         local_2c = (char *)0x6c4746;
         FUN_008ce9bc("---- Constants ----",&local_28);
         local_2c = (char *)0x6c474d;
-        iVar2 = FUN_005200f0(iVar4);
-        if (-1 < iVar2 + -1) {
-          iVar5 = 0;
+        iVar3 = FUN_005200f0(puVar1);
+        if (-1 < iVar3 + -1) {
+          iVar4 = 0;
           do {
             local_2c = (char *)0x6c4760;
-            piVar3 = (int *)FUN_005200c8(iVar4,iVar5);
+            piVar2 = (int *)FUN_005200c8(puVar1,iVar4);
             local_2c = (char *)0x6c4768;
-            (**(code **)(*piVar3 + 0x1c))(piVar3,&local_30);
+            (**(code **)(*piVar2 + 0x1c))(piVar2,&local_30);
             local_2c = (char *)0x6c4773;
             FUN_008ce9bc(local_30,&local_2c);
-            iVar5 = iVar5 + 1;
-            iVar2 = iVar2 + -1;
-          } while (iVar2 != 0);
+            iVar4 = iVar4 + 1;
+            iVar3 = iVar3 + -1;
+          } while (iVar3 != 0);
         }
       }
       if (vars) {
         local_2c = (char *)0x6c478a;
         FUN_008ce9bc("---- Variables ----",&local_34);
         local_2c = (char *)0x6c4791;
-        iVar2 = FUN_0051944c(iVar4);
-        if (-1 < iVar2 + -1) {
-          iVar5 = 0;
+        iVar3 = FUN_0051944c(puVar1);
+        if (-1 < iVar3 + -1) {
+          iVar4 = 0;
           do {
             local_2c = (char *)0x6c47a4;
-            piVar3 = (int *)FUN_00519424(iVar4,iVar5);
+            piVar2 = (int *)FUN_00519424(puVar1,iVar4);
             local_2c = (char *)0x6c47ac;
-            (**(code **)(*piVar3 + 0x1c))(piVar3,&local_3c);
+            (**(code **)(*piVar2 + 0x1c))(piVar2,&local_3c);
             local_2c = (char *)0x6c47b7;
             FUN_008ce9bc(local_3c,&local_38);
-            iVar5 = iVar5 + 1;
-            iVar2 = iVar2 + -1;
-          } while (iVar2 != 0);
+            iVar4 = iVar4 + 1;
+            iVar3 = iVar3 + -1;
+          } while (iVar3 != 0);
         }
       }
       if (types) {
         local_2c = (char *)0x6c47ce;
         FUN_008ce9bc("---- Types ----",local_40);
         local_2c = (char *)0x6c47d5;
-        iVar2 = FUN_0052012c(iVar4);
-        if (-1 < iVar2 + -1) {
-          iVar5 = 0;
+        iVar3 = FUN_0052012c(puVar1);
+        if (-1 < iVar3 + -1) {
+          iVar4 = 0;
           do {
             local_2c = (char *)0x6c47e8;
-            piVar3 = (int *)FUN_00520104(iVar4,iVar5);
+            piVar2 = (int *)FUN_00520104(puVar1,iVar4);
             local_2c = (char *)0x6c47f0;
-            (**(code **)(*piVar3 + 0x1c))(piVar3,&local_48);
+            (**(code **)(*piVar2 + 0x1c))(piVar2,&local_48);
             local_2c = (char *)0x6c47fb;
             FUN_008ce9bc(local_48,local_44);
-            iVar5 = iVar5 + 1;
-            iVar2 = iVar2 + -1;
-          } while (iVar2 != 0);
+            iVar4 = iVar4 + 1;
+            iVar3 = iVar3 + -1;
+          } while (iVar3 != 0);
         }
       }
       local_8 = local_8 + 1;
@@ -1635,7 +1635,7 @@ void __stdcall StateMachineRegisterUnitsToLog(bool funcs,bool consts,bool vars,b
     } while (local_10 != 0);
   }
   local_2c = (char *)0x6c4813;
-  _TObject_Free(obj);
+  _TObject_Free((undefined *)self);
   *in_FS_OFFSET = local_28;
   local_20 = &LAB_006c4835;
   local_24 = (undefined1 *)0x6c482d;

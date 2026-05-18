@@ -65,7 +65,8 @@ int __stdcall GetResourceLODActorLibraryCount(void)
   int iVar2;
   
   pDVar1 = GetDMScriptRoot();
-  iVar2 = _Collection_Count(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x50 + 0xa0));
+  iVar2 = _Collection_Count(*(TCollection_Internal **)
+                             (*(int *)&pDVar1->submanager->field_0x50 + 0xa0));
   return iVar2;
 }
 
@@ -255,7 +256,8 @@ void __stdcall ResourceLODActorLibraryFullReload(void)
     } while (iVar3 != 0);
   }
   pDVar2 = GetDMScriptRoot();
-  iVar3 = _Collection_Count(*(undefined4 *)(*(int *)&pDVar2->submanager->field_0x50 + 0xa0));
+  iVar3 = _Collection_Count(*(TCollection_Internal **)
+                             (*(int *)&pDVar2->submanager->field_0x50 + 0xa0));
   if (-1 < iVar3 + -1) {
     iVar7 = 0;
     do {

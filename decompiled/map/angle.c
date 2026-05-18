@@ -144,7 +144,7 @@ int __stdcall MapAngleCollisionTagCount(void)
   
   pDVar1 = GetDMScriptRoot();
   iVar2 = FUN_00739c20(pDVar1->submanager->path_pool_holder);
-  iVar2 = _Collection_Count(*(undefined4 *)(iVar2 + 0x118));
+  iVar2 = _Collection_Count(*(TCollection_Internal **)(iVar2 + 0x118));
   return iVar2;
 }
 

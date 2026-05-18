@@ -367,7 +367,7 @@ undefined * FUN_00460770(undefined *param_1,char param_2,undefined4 param_3)
 void FUN_004607ac(int param_1)
 
 {
-  _Collection_Count(*(undefined4 *)(param_1 + 0xc));
+  _Collection_Count(*(TCollection_Internal **)(param_1 + 0xc));
   return;
 }
 

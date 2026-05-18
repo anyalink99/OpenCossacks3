@@ -104,6 +104,26 @@ def main():
     print("  +0x08 int   count")
     print("  +0x0c int   capacity")
 
+    # === TCollection_Internal — наш кастомный TList-вариант ===
+    # Это собственный контейнер cossacks.exe (не Delphi TList). Layout
+    # выведен из _Collection_Create/_Add/_GetItem/_SetCapacity/_IndexOf.
+    # Используется десятками wrapper-классов (Parser, Sound, etc.).
+    # Отличия от Delphi TList: items по +8 (не +4), count по +0xc
+    # (не +8), capacity по +0x10, grow_amount по +0x14.
+    tcoll = get_or_create_struct(dtm, "/Cossacks", "TCollection_Internal", 0x20)
+    add_field(tcoll, 0x08, PointerDataType(PointerDataType()), "items")
+    add_field(tcoll, 0x0c, IntegerDataType(), "count")
+    add_field(tcoll, 0x10, IntegerDataType(), "capacity")
+    add_field(tcoll, 0x14, IntegerDataType(), "grow_amount")
+    add_field(tcoll, 0x18, ByteDataType(), "init_flag")
+    print()
+    print("Defined TCollection_Internal (size 0x20):")
+    print("  +0x08 ptr*  items  (allocated buffer of length capacity*4)")
+    print("  +0x0c int   count")
+    print("  +0x10 int   capacity")
+    print("  +0x14 int   grow_amount  (default 16, used by _SetCapacity)")
+    print("  +0x18 byte  init_flag")
+
     # === TTransform: position/rotation/scale sub-struct ===
     # Used by TGameObject.+0x44 → TTransform
     # Position fields confirmed from GetGameObjectPositionX/Y/Z.

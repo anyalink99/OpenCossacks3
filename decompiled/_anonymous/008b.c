@@ -7472,13 +7472,13 @@ void FUN_008bc9d8(int param_1,undefined4 param_2)
 
 {
   char cVar1;
-  undefined *obj;
+  TCollection_Internal *self;
   int iVar2;
   undefined4 uVar3;
   undefined4 uVar4;
   int iVar5;
   int iVar6;
-  undefined *obj_00;
+  undefined *obj;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_28;
   undefined1 *puStack_24;
@@ -7492,25 +7492,25 @@ void FUN_008bc9d8(int param_1,undefined4 param_2)
     puStack_20 = (undefined1 *)0x8bc9fb;
     FUN_0042af10(param_2);
     puStack_20 = (undefined1 *)0x8bca09;
-    obj = (undefined *)FUN_008a7cfc(&PTR_FUN_008a6f88,1,0);
+    self = (TCollection_Internal *)FUN_008a7cfc(&PTR_FUN_008a6f88,1,0);
     puStack_24 = &LAB_008bcab3;
     uStack_28 = *in_FS_OFFSET;
     *in_FS_OFFSET = &uStack_28;
     puStack_20 = &stack0xfffffffc;
-    FUN_004295c8(param_2,obj);
-    local_10 = _Collection_Count(obj);
+    FUN_004295c8(param_2,self);
+    local_10 = _Collection_Count(self);
     if (-1 < local_10 + -1) {
       local_c = 0;
       do {
-        iVar2 = FUN_008a7e98(obj,local_c);
+        iVar2 = FUN_008a7e98(self,local_c);
         uVar3 = FUN_008a7c0c(iVar2);
         uVar4 = FUN_008a7a28(iVar2);
         iVar5 = FUN_008a7e34(*(undefined4 *)(param_1 + 0x2e0),uVar4,uVar3);
         if (-1 < iVar5) {
           iVar6 = FUN_008a7e98(*(undefined4 *)(param_1 + 0x2e0),iVar5);
           if (*(short *)(iVar6 + 0x14) == *(short *)(iVar2 + 0x14)) {
-            obj_00 = (undefined *)FUN_008a7e98(*(undefined4 *)(param_1 + 0x2e0),iVar5);
-            _TObject_Free(obj_00);
+            obj = (undefined *)FUN_008a7e98(*(undefined4 *)(param_1 + 0x2e0),iVar5);
+            _TObject_Free(obj);
           }
         }
         local_c = local_c + 1;
@@ -7520,7 +7520,7 @@ void FUN_008bc9d8(int param_1,undefined4 param_2)
     *in_FS_OFFSET = uStack_28;
     puStack_20 = (undefined1 *)0x8bcaba;
     puStack_24 = (undefined1 *)0x8bcab2;
-    _TObject_Free(obj);
+    _TObject_Free((undefined *)self);
     return;
   }
   return;

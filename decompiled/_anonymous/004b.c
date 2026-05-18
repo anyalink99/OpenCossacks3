@@ -1612,7 +1612,7 @@ void FUN_004be880(void)
 void FUN_004be8a8(void)
 
 {
-  undefined4 uVar1;
+  int iVar1;
   
   DAT_00902e48 = DAT_00902e48 + -1;
   if ((DAT_00902e48 == 0) && (DAT_00902e4c != DAT_00902e04)) {
@@ -1630,8 +1630,8 @@ void FUN_004be8a8(void)
       FUN_004bebc8();
       break;
     case '\x05':
-      uVar1 = _Collection_HighIndex(DAT_00902e54);
-      FUN_004bed68(DAT_00902e54,uVar1);
+      iVar1 = _Collection_HighIndex(DAT_00902e54);
+      FUN_004bed68(DAT_00902e54,iVar1);
     }
   }
   return;
@@ -1664,7 +1664,7 @@ void FUN_004be960(void)
 
 {
   int iVar1;
-  undefined4 uVar2;
+  int iVar2;
   
   iVar1 = FUN_00406b74(DAT_00902e50);
   switch(*(undefined1 *)(DAT_00902e50 + iVar1 + -1)) {
@@ -1681,8 +1681,8 @@ void FUN_004be960(void)
     FUN_004bebc8();
     break;
   case 5:
-    uVar2 = _Collection_HighIndex(DAT_00902e54);
-    FUN_004bed68(DAT_00902e54,uVar2);
+    iVar2 = _Collection_HighIndex(DAT_00902e54);
+    FUN_004bed68(DAT_00902e54,iVar2);
   }
   FUN_00406d50(&DAT_00902e50,&DAT_004bde40,1,iVar1 + -1);
   return;
@@ -1719,7 +1719,7 @@ void FUN_004be9f0(void)
 void FUN_004be9f8(uint param_1)
 
 {
-  undefined4 uVar1;
+  int iVar1;
   
   switch(param_1 & 0x7f) {
   case 1:
@@ -1735,8 +1735,8 @@ void FUN_004be9f8(uint param_1)
     FUN_004bebc8();
     return;
   case 5:
-    uVar1 = _Collection_HighIndex(DAT_00902e54);
-    FUN_004bed68(DAT_00902e54,uVar1);
+    iVar1 = _Collection_HighIndex(DAT_00902e54);
+    FUN_004bed68(DAT_00902e54,iVar1);
   }
   return;
 }
@@ -1956,39 +1956,38 @@ void FUN_004beea8(uint param_1)
 {
   undefined1 *puVar1;
   int iVar2;
-  undefined4 uVar3;
-  int iVar4;
+  int iVar3;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_1c;
   undefined1 *puStack_18;
   undefined1 *puStack_14;
-  int local_8;
+  TCollection_Internal *local_8;
   
   puStack_14 = &stack0xfffffffc;
-  local_8 = 0;
+  local_8 = (TCollection_Internal *)0x0;
   puStack_18 = &LAB_004bef40;
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;
-  iVar4 = 0;
+  iVar3 = 0;
   iVar2 = 0;
   do {
     if ((1 << ((byte)iVar2 & 0x1f) & param_1) != 0) {
-      iVar4 = iVar4 + 1;
+      iVar3 = iVar3 + 1;
     }
     iVar2 = iVar2 + 1;
   } while (iVar2 != 8);
-  FUN_00406d50(&local_8,&DAT_004bee88,1,iVar4);
-  iVar4 = 0;
+  FUN_00406d50(&local_8,&DAT_004bee88,1,iVar3);
+  iVar3 = 0;
   iVar2 = 0;
   do {
     if ((1 << ((byte)iVar2 & 0x1f) & param_1) != 0) {
-      *(int *)(local_8 + iVar4 * 4) = iVar2 + 0x84c0;
-      iVar4 = iVar4 + 1;
+      *(int *)(&local_8->field_0x0 + iVar3 * 4) = iVar2 + 0x84c0;
+      iVar3 = iVar3 + 1;
     }
     iVar2 = iVar2 + 1;
   } while (iVar2 != 8);
-  uVar3 = _Collection_HighIndex(local_8);
-  FUN_004bed68(local_8,uVar3);
+  iVar2 = _Collection_HighIndex(local_8);
+  FUN_004bed68(local_8,iVar2);
   puVar1 = puStack_14;
   *in_FS_OFFSET = uStack_1c;
   puStack_14 = &LAB_004bef47;

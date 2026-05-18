@@ -656,61 +656,60 @@ void FUN_004a0844(int param_1,int *param_2)
 
 {
   int *piVar1;
-  short sVar2;
-  undefined2 uVar3;
+  undefined2 uVar2;
+  undefined4 uVar3;
   undefined4 uVar4;
-  undefined4 uVar5;
-  int iVar6;
+  int iVar5;
   int local_18;
   int local_14;
   
-  local_14 = _Collection_HighIndex(*(undefined4 *)(param_1 + 4));
+  local_14 = _Collection_HighIndex(*(TCollection_Internal **)(param_1 + 4));
   if (-1 < local_14) {
     local_14 = local_14 + 1;
     local_18 = 0;
     do {
       piVar1 = (int *)(*(int *)(param_1 + 4) + local_18 * 0x2a);
-      uVar4 = FUN_00427c64(param_2);
-      *(undefined4 *)(*(int *)(param_1 + 8) + 0x2a + local_18 * 0x3a) = uVar4;
+      uVar3 = FUN_00427c64(param_2);
+      *(undefined4 *)(*(int *)(param_1 + 8) + 0x2a + local_18 * 0x3a) = uVar3;
       (**(code **)(*param_2 + 0x10))(param_2,piVar1,4);
       if (*piVar1 == 0x4034b50) {
         (**(code **)(*param_2 + 0x10))(param_2,piVar1 + 1,0x1a);
-        uVar4 = _PChar_NullToEmpty(*(undefined4 *)((int)piVar1 + 0x1e));
-        (**(code **)(*param_2 + 0x10))(param_2,uVar4,*(undefined2 *)((int)piVar1 + 0x1a));
-        uVar4 = _PChar_NullToEmpty(*(undefined4 *)((int)piVar1 + 0x22));
-        (**(code **)(*param_2 + 0x10))(param_2,uVar4,(short)piVar1[7]);
-        uVar4 = _PChar_NullToEmpty(*(undefined4 *)((int)piVar1 + 0x26));
-        (**(code **)(*param_2 + 0x10))(param_2,uVar4,*(undefined4 *)((int)piVar1 + 0x12));
+        uVar3 = _PChar_NullToEmpty(*(undefined4 *)((int)piVar1 + 0x1e));
+        (**(code **)(*param_2 + 0x10))(param_2,uVar3,*(undefined2 *)((int)piVar1 + 0x1a));
+        uVar3 = _PChar_NullToEmpty(*(undefined4 *)((int)piVar1 + 0x22));
+        (**(code **)(*param_2 + 0x10))(param_2,uVar3,(short)piVar1[7]);
+        uVar3 = _PChar_NullToEmpty(*(undefined4 *)((int)piVar1 + 0x26));
+        (**(code **)(*param_2 + 0x10))(param_2,uVar3,*(undefined4 *)((int)piVar1 + 0x12));
       }
       local_18 = local_18 + 1;
       local_14 = local_14 + -1;
     } while (local_14 != 0);
   }
-  uVar4 = FUN_00427c64(param_2);
-  *(undefined4 *)(param_1 + 0x1c) = uVar4;
-  local_14 = _Collection_HighIndex(*(undefined4 *)(param_1 + 8));
+  uVar3 = FUN_00427c64(param_2);
+  *(undefined4 *)(param_1 + 0x1c) = uVar3;
+  local_14 = _Collection_HighIndex(*(TCollection_Internal **)(param_1 + 8));
   if (-1 < local_14) {
     local_14 = local_14 + 1;
     local_18 = 0;
     do {
-      iVar6 = *(int *)(param_1 + 8) + local_18 * 0x3a;
-      (**(code **)(*param_2 + 0x10))(param_2,iVar6,4);
-      (**(code **)(*param_2 + 0x10))(param_2,iVar6 + 4,2);
-      (**(code **)(*param_2 + 0x10))(param_2,iVar6 + 6,0x1a);
-      (**(code **)(*param_2 + 0x10))(param_2,iVar6 + 0x20,2);
-      (**(code **)(*param_2 + 0x10))(param_2,iVar6 + 0x22,2);
-      (**(code **)(*param_2 + 0x10))(param_2,iVar6 + 0x24,2);
-      (**(code **)(*param_2 + 0x10))(param_2,iVar6 + 0x26,4);
-      (**(code **)(*param_2 + 0x10))(param_2,iVar6 + 0x2a,4);
-      uVar4 = _System_LStrLen(*(undefined4 *)(iVar6 + 0x2e));
-      uVar5 = _PChar_NullToEmpty(*(undefined4 *)(iVar6 + 0x2e));
-      (**(code **)(*param_2 + 0x10))(param_2,uVar5,uVar4);
-      uVar4 = _System_LStrLen(*(undefined4 *)(iVar6 + 0x32));
-      uVar5 = _PChar_NullToEmpty(*(undefined4 *)(iVar6 + 0x32));
-      (**(code **)(*param_2 + 0x10))(param_2,uVar5,uVar4);
-      uVar4 = _System_LStrLen(*(undefined4 *)(iVar6 + 0x36));
-      uVar5 = _PChar_NullToEmpty(*(undefined4 *)(iVar6 + 0x36));
-      (**(code **)(*param_2 + 0x10))(param_2,uVar5,uVar4);
+      iVar5 = *(int *)(param_1 + 8) + local_18 * 0x3a;
+      (**(code **)(*param_2 + 0x10))(param_2,iVar5,4);
+      (**(code **)(*param_2 + 0x10))(param_2,iVar5 + 4,2);
+      (**(code **)(*param_2 + 0x10))(param_2,iVar5 + 6,0x1a);
+      (**(code **)(*param_2 + 0x10))(param_2,iVar5 + 0x20,2);
+      (**(code **)(*param_2 + 0x10))(param_2,iVar5 + 0x22,2);
+      (**(code **)(*param_2 + 0x10))(param_2,iVar5 + 0x24,2);
+      (**(code **)(*param_2 + 0x10))(param_2,iVar5 + 0x26,4);
+      (**(code **)(*param_2 + 0x10))(param_2,iVar5 + 0x2a,4);
+      uVar3 = _System_LStrLen(*(undefined4 *)(iVar5 + 0x2e));
+      uVar4 = _PChar_NullToEmpty(*(undefined4 *)(iVar5 + 0x2e));
+      (**(code **)(*param_2 + 0x10))(param_2,uVar4,uVar3);
+      uVar3 = _System_LStrLen(*(undefined4 *)(iVar5 + 0x32));
+      uVar4 = _PChar_NullToEmpty(*(undefined4 *)(iVar5 + 0x32));
+      (**(code **)(*param_2 + 0x10))(param_2,uVar4,uVar3);
+      uVar3 = _System_LStrLen(*(undefined4 *)(iVar5 + 0x36));
+      uVar4 = _PChar_NullToEmpty(*(undefined4 *)(iVar5 + 0x36));
+      (**(code **)(*param_2 + 0x10))(param_2,uVar4,uVar3);
       local_18 = local_18 + 1;
       local_14 = local_14 + -1;
     } while (local_14 != 0);
@@ -718,18 +717,18 @@ void FUN_004a0844(int param_1,int *param_2)
   *(undefined4 *)(param_1 + 0xc) = 0x6054b50;
   *(undefined2 *)(param_1 + 0x10) = 0;
   *(undefined2 *)(param_1 + 0x12) = 0;
-  sVar2 = _Collection_HighIndex(*(undefined4 *)(param_1 + 4));
-  *(short *)(param_1 + 0x14) = sVar2 + 1;
-  sVar2 = _Collection_HighIndex(*(undefined4 *)(param_1 + 4));
-  *(short *)(param_1 + 0x16) = sVar2 + 1;
-  iVar6 = FUN_00427c64(param_2);
-  *(int *)(param_1 + 0x18) = iVar6 - *(int *)(param_1 + 0x1c);
-  uVar3 = _System_LStrLen(*(undefined4 *)(param_1 + 0x24));
-  *(undefined2 *)(param_1 + 0x20) = uVar3;
+  iVar5 = _Collection_HighIndex(*(TCollection_Internal **)(param_1 + 4));
+  *(short *)(param_1 + 0x14) = (short)iVar5 + 1;
+  iVar5 = _Collection_HighIndex(*(TCollection_Internal **)(param_1 + 4));
+  *(short *)(param_1 + 0x16) = (short)iVar5 + 1;
+  iVar5 = FUN_00427c64(param_2);
+  *(int *)(param_1 + 0x18) = iVar5 - *(int *)(param_1 + 0x1c);
+  uVar2 = _System_LStrLen(*(undefined4 *)(param_1 + 0x24));
+  *(undefined2 *)(param_1 + 0x20) = uVar2;
   (**(code **)(*param_2 + 0x10))(param_2,param_1 + 0xc,0x16);
-  uVar4 = _System_LStrLen(*(undefined4 *)(param_1 + 0x24));
-  uVar5 = _PChar_NullToEmpty(*(undefined4 *)(param_1 + 0x24));
-  (**(code **)(*param_2 + 0x10))(param_2,uVar5,uVar4);
+  uVar3 = _System_LStrLen(*(undefined4 *)(param_1 + 0x24));
+  uVar4 = _PChar_NullToEmpty(*(undefined4 *)(param_1 + 0x24));
+  (**(code **)(*param_2 + 0x10))(param_2,uVar4,uVar3);
   return;
 }
 
@@ -893,7 +892,7 @@ void FUN_004a0d74(int param_1,int param_2,char **param_3)
   local_8 = param_1;
   if (-1 < param_2) {
     puStack_40 = (undefined1 *)0x4a0dac;
-    iVar2 = _Collection_HighIndex(*(undefined4 *)(param_1 + 4));
+    iVar2 = _Collection_HighIndex(*(TCollection_Internal **)(param_1 + 4));
     puVar1 = puStack_34;
     if (local_c <= iVar2) goto LAB_004a0dc7;
   }
@@ -955,7 +954,7 @@ void FUN_004a0f60(int param_1,int param_2,undefined4 param_3,undefined4 param_4)
   undefined1 *puStack_28;
   
   puStack_28 = (undefined1 *)0x4a0f7d;
-  iVar1 = _Collection_HighIndex(*(undefined4 *)(param_1 + 4));
+  iVar1 = _Collection_HighIndex(*(TCollection_Internal **)(param_1 + 4));
   if (iVar1 < param_2) {
     puStack_28 = (undefined1 *)0x4a0f93;
     FUN_00410dd4(&DAT_0040af60,1,"Index out of range.");
@@ -1002,19 +1001,19 @@ void FUN_004a1174(int param_1,char *param_2,undefined4 param_3)
   byte bVar9;
   
   bVar9 = 0;
-  _Collection_HighIndex(*(undefined4 *)(param_1 + 4));
+  _Collection_HighIndex(*(TCollection_Internal **)(param_1 + 4));
   FUN_00406d50(param_1 + 4,&DAT_004a06d0,1);
   FUN_00406b74(*(undefined4 *)(param_1 + 4));
   FUN_00406d50(param_1 + 8,&DAT_004a06f4,1);
-  iVar4 = _Collection_HighIndex(*(undefined4 *)(param_1 + 4));
+  iVar4 = _Collection_HighIndex(*(TCollection_Internal **)(param_1 + 4));
   _System_LStrAsg((char **)(*(int *)(param_1 + 4) + 0x1e + iVar4 * 0x2a),param_2);
-  iVar4 = _Collection_HighIndex(*(undefined4 *)(param_1 + 4));
+  iVar4 = _Collection_HighIndex(*(TCollection_Internal **)(param_1 + 4));
   _System_LStrClr((char **)(*(int *)(param_1 + 4) + 0x26 + iVar4 * 0x2a));
-  iVar4 = _Collection_HighIndex(*(undefined4 *)(param_1 + 4));
+  iVar4 = _Collection_HighIndex(*(TCollection_Internal **)(param_1 + 4));
   _System_LStrClr((char **)(*(int *)(param_1 + 4) + 0x22 + iVar4 * 0x2a));
-  iVar4 = _Collection_HighIndex(*(undefined4 *)(param_1 + 4));
+  iVar4 = _Collection_HighIndex(*(TCollection_Internal **)(param_1 + 4));
   *(undefined4 *)(*(int *)(param_1 + 4) + iVar4 * 0x2a) = 0x4034b50;
-  iVar4 = _Collection_HighIndex(*(undefined4 *)(param_1 + 4));
+  iVar4 = _Collection_HighIndex(*(TCollection_Internal **)(param_1 + 4));
   puVar2 = (undefined2 *)(*(int *)(param_1 + 4) + 4 + iVar4 * 0x2a);
   *puVar2 = 0x14;
   puVar2[1] = 0;
@@ -1025,17 +1024,17 @@ void FUN_004a1174(int param_1,char *param_2,undefined4 param_3)
   *(undefined4 *)(puVar2 + 5) = 0;
   *(undefined4 *)(puVar2 + 7) = 0;
   *(undefined4 *)(puVar2 + 9) = 0;
-  iVar4 = _Collection_HighIndex(*(undefined4 *)(param_1 + 4));
+  iVar4 = _Collection_HighIndex(*(TCollection_Internal **)(param_1 + 4));
   uVar3 = _System_LStrLen(*(undefined4 *)(*(int *)(param_1 + 4) + 0x1e + iVar4 * 0x2a));
   puVar2[0xb] = uVar3;
-  iVar4 = _Collection_HighIndex(*(undefined4 *)(param_1 + 4));
+  iVar4 = _Collection_HighIndex(*(TCollection_Internal **)(param_1 + 4));
   uVar3 = _System_LStrLen(*(undefined4 *)(*(int *)(param_1 + 4) + 0x22 + iVar4 * 0x2a));
   puVar2[0xc] = uVar3;
-  iVar4 = _Collection_HighIndex(*(undefined4 *)(param_1 + 4));
+  iVar4 = _Collection_HighIndex(*(TCollection_Internal **)(param_1 + 4));
   puVar1 = (undefined4 *)(*(int *)(param_1 + 8) + iVar4 * 0x3a);
   *puVar1 = 0x2014b50;
   *(undefined2 *)(puVar1 + 1) = 0x14;
-  iVar4 = _Collection_HighIndex(*(undefined4 *)(param_1 + 4));
+  iVar4 = _Collection_HighIndex(*(TCollection_Internal **)(param_1 + 4));
   puVar7 = (undefined4 *)(*(int *)(param_1 + 4) + 4 + iVar4 * 0x2a);
   puVar8 = (undefined4 *)((int)puVar1 + 6);
   for (iVar6 = 6; iVar6 != 0; iVar6 = iVar6 + -1) {
@@ -1049,10 +1048,10 @@ void FUN_004a1174(int param_1,char *param_2,undefined4 param_3)
   *(undefined2 *)(puVar1 + 9) = 0;
   *(undefined4 *)((int)puVar1 + 0x26) = param_3;
   *(undefined4 *)((int)puVar1 + 0x2a) = 0;
-  iVar4 = _Collection_HighIndex(*(undefined4 *)(param_1 + 4));
+  iVar4 = _Collection_HighIndex(*(TCollection_Internal **)(param_1 + 4));
   _System_LStrAsg((char **)((int)puVar1 + 0x2e),
                   *(char **)(*(int *)(param_1 + 4) + 0x1e + iVar4 * 0x2a));
-  iVar4 = _Collection_HighIndex(*(undefined4 *)(param_1 + 4));
+  iVar4 = _Collection_HighIndex(*(TCollection_Internal **)(param_1 + 4));
   _System_LStrAsg((char **)((int)puVar1 + 0x32),
                   *(char **)(*(int *)(param_1 + 4) + 0x22 + iVar4 * 0x2a));
   _System_LStrClr((char **)((int)puVar1 + 0x36));
@@ -1070,7 +1069,7 @@ int FUN_004a1330(int param_1)
 {
   int iVar1;
   
-  iVar1 = _Collection_HighIndex(*(undefined4 *)(param_1 + 4));
+  iVar1 = _Collection_HighIndex(*(TCollection_Internal **)(param_1 + 4));
   return iVar1 + 1;
 }
 

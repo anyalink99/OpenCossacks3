@@ -394,7 +394,7 @@ int __stdcall ArrayGetIndexByValue(int value)
   int iVar2;
   
   pDVar1 = GetDMScriptRoot();
-  iVar2 = _Collection_IndexOf(*(undefined4 *)&pDVar1->field_0x54,value);
+  iVar2 = _Collection_IndexOf(*(TCollection_Internal **)&pDVar1->field_0x54,(undefined *)value);
   return iVar2;
 }
 
@@ -409,13 +409,13 @@ int __stdcall ArrayGetValueByIndex(int index)
 
 {
   DMScriptRoot *pDVar1;
-  int iVar2;
+  undefined *puVar2;
   
   if ((-1 < index) &&
      (pDVar1 = GetDMScriptRoot(), index < *(int *)(*(int *)&pDVar1->field_0x54 + 0xc))) {
     pDVar1 = GetDMScriptRoot();
-    iVar2 = _Collection_GetItem(*(undefined4 *)&pDVar1->field_0x54,index);
-    return iVar2;
+    puVar2 = _Collection_GetItem(*(TCollection_Internal **)&pDVar1->field_0x54,index);
+    return (int)puVar2;
   }
   return 0;
 }

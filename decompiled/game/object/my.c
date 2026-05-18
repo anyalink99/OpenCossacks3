@@ -862,48 +862,49 @@ GameObjectMyMoveAround(float pitchdelta,float turndelta,float anx,float any,floa
 void __stdcall GameObjectMyParentToChild(int togohandle)
 
 {
-  int iVar1;
-  bool bVar2;
-  DMScriptRoot *pDVar3;
-  int *piVar4;
-  TGameObject *pTVar5;
-  int iVar6;
-  int iVar7;
+  int idx;
+  TCollection_Internal *self;
+  bool bVar1;
+  DMScriptRoot *pDVar2;
+  int *piVar3;
+  TGameObject *pTVar4;
+  int iVar5;
+  undefined *puVar6;
   
-  pDVar3 = GetDMScriptRoot();
-  bVar2 = IsCurrentExecutionTargetGameObject((undefined *)pDVar3);
-  if (bVar2) {
-    pDVar3 = GetDMScriptRoot();
-    piVar4 = (int *)GetCurrentExecutionTarget((undefined *)pDVar3);
-    pDVar3 = GetDMScriptRoot();
-    pTVar5 = ValidateGameObjectHandle((undefined *)pDVar3,togohandle);
-    if ((piVar4 != (int *)0x0) && (pTVar5 != (TGameObject *)0x0)) {
-      FUN_007ced58(piVar4);
-      iVar1 = piVar4[0x5d];
-      (**(code **)(*piVar4 + 0x84))(piVar4,pTVar5);
-      pDVar3 = GetDMScriptRoot();
-      iVar6 = FUN_007101ec(pDVar3->submanager);
-      iVar6 = *(int *)(*(int *)(*(int *)(iVar6 + 0x34) + 0xb0) + 400);
-      if ((0 < iVar1) && (iVar1 < *(int *)(iVar6 + 0xc))) {
-        iVar7 = _Collection_GetItem(iVar6,iVar1);
-        if (iVar7 == 0) {
-          FUN_0089e030(iVar6,iVar1,piVar4);
-          piVar4[0x5d] = iVar1;
+  pDVar2 = GetDMScriptRoot();
+  bVar1 = IsCurrentExecutionTargetGameObject((undefined *)pDVar2);
+  if (bVar1) {
+    pDVar2 = GetDMScriptRoot();
+    piVar3 = (int *)GetCurrentExecutionTarget((undefined *)pDVar2);
+    pDVar2 = GetDMScriptRoot();
+    pTVar4 = ValidateGameObjectHandle((undefined *)pDVar2,togohandle);
+    if ((piVar3 != (int *)0x0) && (pTVar4 != (TGameObject *)0x0)) {
+      FUN_007ced58(piVar3);
+      idx = piVar3[0x5d];
+      (**(code **)(*piVar3 + 0x84))(piVar3,pTVar4);
+      pDVar2 = GetDMScriptRoot();
+      iVar5 = FUN_007101ec(pDVar2->submanager);
+      self = *(TCollection_Internal **)(*(int *)(*(int *)(iVar5 + 0x34) + 0xb0) + 400);
+      if ((0 < idx) && (idx < self->count)) {
+        puVar6 = _Collection_GetItem(self,idx);
+        if (puVar6 == (undefined *)0x0) {
+          FUN_0089e030(self,idx,piVar3);
+          piVar3[0x5d] = idx;
         }
       }
-      *(undefined1 *)(piVar4 + 0x28) = 0;
-      *(undefined1 *)(piVar4 + 0x43) = 1;
-      if (piVar4[0x2a] != 0) {
-        FUN_0078ed30(piVar4[0x2a],piVar4);
+      *(undefined1 *)(piVar3 + 0x28) = 0;
+      *(undefined1 *)(piVar3 + 0x43) = 1;
+      if (piVar3[0x2a] != 0) {
+        FUN_0078ed30(piVar3[0x2a],piVar3);
       }
-      piVar4[0x26] = 0;
-      FUN_007ced34(piVar4);
-      if (*(int *)(*(int *)(*(int *)&pTVar5->field_0xa4 + 0xa0) + 0x1b8) !=
-          *(int *)(*(int *)(piVar4[0x29] + 0xa0) + 0x1b8)) {
+      piVar3[0x26] = 0;
+      FUN_007ced34(piVar3);
+      if (*(int *)(*(int *)(*(int *)&pTVar4->field_0xa4 + 0xa0) + 0x1b8) !=
+          *(int *)(*(int *)(piVar3[0x29] + 0xa0) + 0x1b8)) {
         FUN_0056a364();
       }
-      FUN_004c9df0(piVar4,1);
-      FUN_007cfda0(pTVar5);
+      FUN_004c9df0(piVar3,1);
+      FUN_007cfda0(pTVar4);
     }
   }
   return;

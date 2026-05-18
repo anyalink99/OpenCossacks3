@@ -4427,15 +4427,15 @@ char * __stdcall GetBuildVersion(void)
 void __stdcall GetCastlePlayerBounds(int plhandle,float *minx,float maxx,float miny,float maxy)
 
 {
-  undefined4 uVar1;
-  undefined *puVar2;
-  bool bVar3;
-  DMScriptRoot *pDVar4;
-  TPlayer *pTVar5;
+  TCollection_Internal *self;
+  undefined *puVar1;
+  bool bVar2;
+  DMScriptRoot *pDVar3;
+  TPlayer *pTVar4;
+  int iVar5;
   int iVar6;
   int iVar7;
-  int iVar8;
-  undefined1 uVar9;
+  undefined1 uVar8;
   float10 in_ST0;
   float10 in_ST1;
   float10 in_ST2;
@@ -4448,36 +4448,37 @@ void __stdcall GetCastlePlayerBounds(int plhandle,float *minx,float maxx,float m
   float local_10;
   int local_c;
   
-  pDVar4 = GetDMScriptRoot();
-  pTVar5 = ValidatePlayerHandle((undefined *)pDVar4,plhandle);
-  bVar3 = false;
-  if (pTVar5 != (TPlayer *)0x0) {
+  pDVar3 = GetDMScriptRoot();
+  pTVar4 = ValidatePlayerHandle((undefined *)pDVar3,plhandle);
+  bVar2 = false;
+  if (pTVar4 != (TPlayer *)0x0) {
     *minx = 3.4e+38;
     *(undefined4 *)maxx = 0xff7fc99e;
     *(undefined4 *)miny = 0x7f7fc99e;
     *(undefined4 *)maxy = 0xff7fc99e;
-    pDVar4 = GetDMScriptRoot();
-    local_14 = _Collection_Count(*(undefined4 *)(*(int *)&pDVar4->submanager->field_0x168 + 0x30));
+    pDVar3 = GetDMScriptRoot();
+    local_14 = _Collection_Count(*(TCollection_Internal **)
+                                  (*(int *)&pDVar3->submanager->field_0x168 + 0x30));
     if (-1 < local_14 + -1) {
-      uVar9 = local_14 == 0;
+      uVar8 = local_14 == 0;
       local_c = 0;
       do {
-        pDVar4 = GetDMScriptRoot();
-        iVar6 = FUN_0074a2b8(*(undefined4 *)(*(int *)&pDVar4->submanager->field_0x168 + 0x30),
+        pDVar3 = GetDMScriptRoot();
+        iVar5 = FUN_0074a2b8(*(undefined4 *)(*(int *)&pDVar3->submanager->field_0x168 + 0x30),
                              local_c);
-        FUN_0040580c(*(undefined4 *)(iVar6 + 0x14),pTVar5->name);
-        if ((bool)uVar9) {
-          pDVar4 = GetDMScriptRoot();
-          iVar6 = FUN_0074a2b8(*(undefined4 *)(*(int *)&pDVar4->submanager->field_0x168 + 0x30),
+        FUN_0040580c(*(undefined4 *)(iVar5 + 0x14),pTVar4->name);
+        if ((bool)uVar8) {
+          pDVar3 = GetDMScriptRoot();
+          iVar5 = FUN_0074a2b8(*(undefined4 *)(*(int *)&pDVar3->submanager->field_0x168 + 0x30),
                                local_c);
-          uVar1 = *(undefined4 *)(iVar6 + 0x1c);
-          iVar6 = _Collection_Count(uVar1);
-          if (iVar6 < 1) {
+          self = *(TCollection_Internal **)(iVar5 + 0x1c);
+          iVar5 = _Collection_Count(self);
+          if (iVar5 < 1) {
             local_10 = 0.0;
           }
           else {
-            iVar6 = FUN_00749cec(uVar1,0);
-            FUN_0078e3f4(pTVar5,*(undefined4 *)(iVar6 + 0x2c));
+            iVar5 = FUN_00749cec(self,0);
+            FUN_0078e3f4(pTVar4,*(undefined4 *)(iVar5 + 0x2c));
             FUN_004ca7dc();
             local_10 = (float)in_ST0;
             in_ST0 = in_ST1;
@@ -4488,56 +4489,56 @@ void __stdcall GetCastlePlayerBounds(int plhandle,float *minx,float maxx,float m
             in_ST5 = in_ST6;
             in_ST6 = in_ST7;
           }
-          iVar6 = _Collection_Count(uVar1);
-          if (-1 < iVar6 + -1) {
-            iVar8 = 0;
+          iVar5 = _Collection_Count(self);
+          if (-1 < iVar5 + -1) {
+            iVar7 = 0;
             do {
-              iVar7 = FUN_00749cec(uVar1,iVar8);
-              if (*(float *)(iVar7 + 0x54) < *minx) {
-                iVar7 = FUN_00749cec(uVar1,iVar8);
-                *minx = *(float *)(iVar7 + 0x54);
+              iVar6 = FUN_00749cec(self,iVar7);
+              if (*(float *)(iVar6 + 0x54) < *minx) {
+                iVar6 = FUN_00749cec(self,iVar7);
+                *minx = *(float *)(iVar6 + 0x54);
               }
-              iVar7 = FUN_00749cec(uVar1,iVar8);
-              if (*(float *)maxx < *(float *)(iVar7 + 0x54)) {
-                iVar7 = FUN_00749cec(uVar1,iVar8);
-                *(undefined4 *)maxx = *(undefined4 *)(iVar7 + 0x54);
+              iVar6 = FUN_00749cec(self,iVar7);
+              if (*(float *)maxx < *(float *)(iVar6 + 0x54)) {
+                iVar6 = FUN_00749cec(self,iVar7);
+                *(undefined4 *)maxx = *(undefined4 *)(iVar6 + 0x54);
               }
-              iVar7 = FUN_00749cec(uVar1,iVar8);
-              if (*(float *)(iVar7 + 0x5c) < *(float *)miny) {
-                iVar7 = FUN_00749cec(uVar1,iVar8);
-                *(undefined4 *)miny = *(undefined4 *)(iVar7 + 0x5c);
+              iVar6 = FUN_00749cec(self,iVar7);
+              if (*(float *)(iVar6 + 0x5c) < *(float *)miny) {
+                iVar6 = FUN_00749cec(self,iVar7);
+                *(undefined4 *)miny = *(undefined4 *)(iVar6 + 0x5c);
               }
-              iVar7 = FUN_00749cec(uVar1,iVar8);
-              if (*(float *)maxy < *(float *)(iVar7 + 0x5c)) {
-                iVar7 = FUN_00749cec(uVar1,iVar8);
-                *(undefined4 *)maxy = *(undefined4 *)(iVar7 + 0x5c);
+              iVar6 = FUN_00749cec(self,iVar7);
+              if (*(float *)maxy < *(float *)(iVar6 + 0x5c)) {
+                iVar6 = FUN_00749cec(self,iVar7);
+                *(undefined4 *)maxy = *(undefined4 *)(iVar6 + 0x5c);
               }
-              iVar8 = iVar8 + 1;
-              iVar6 = iVar6 + -1;
-            } while (iVar6 != 0);
+              iVar7 = iVar7 + 1;
+              iVar5 = iVar5 + -1;
+            } while (iVar5 != 0);
           }
           *minx = *minx - local_10;
           *(float *)maxx = *(float *)maxx + local_10;
           *(float *)miny = *(float *)miny - local_10;
           *(float *)maxy = *(float *)maxy + local_10;
-          bVar3 = true;
+          bVar2 = true;
           in_ST7 = in_ST6;
         }
         local_c = local_c + 1;
         local_14 = local_14 + -1;
-        uVar9 = local_14 == 0;
-      } while (!(bool)uVar9);
+        uVar8 = local_14 == 0;
+      } while (!(bool)uVar8);
     }
   }
-  if (!bVar3) {
-    pDVar4 = GetDMScriptRoot();
-    puVar2 = pDVar4->submanager->path_pool_holder;
-    iVar6 = *(int *)(puVar2 + 8);
-    *minx = (float)-iVar6 / 2.0;
-    *(float *)maxx = (float)iVar6 / 2.0;
-    iVar6 = *(int *)(puVar2 + 0xc);
-    *(float *)miny = (float)-iVar6 / 2.0;
-    *(float *)maxy = (float)iVar6 / 2.0;
+  if (!bVar2) {
+    pDVar3 = GetDMScriptRoot();
+    puVar1 = pDVar3->submanager->path_pool_holder;
+    iVar5 = *(int *)(puVar1 + 8);
+    *minx = (float)-iVar5 / 2.0;
+    *(float *)maxx = (float)iVar5 / 2.0;
+    iVar5 = *(int *)(puVar1 + 0xc);
+    *(float *)miny = (float)-iVar5 / 2.0;
+    *(float *)maxy = (float)iVar5 / 2.0;
   }
   return;
 }
@@ -4552,26 +4553,26 @@ void __stdcall GetCastlePlayerBounds(int plhandle,float *minx,float maxx,float m
 int __stdcall GetCastlePlayerOuterBarbakanHandle(int plhandle)
 
 {
-  undefined *puVar1;
-  bool bVar2;
-  float10 fVar3;
-  char cVar4;
-  DMScriptRoot *pDVar5;
+  bool bVar1;
+  float10 fVar2;
+  char cVar3;
+  DMScriptRoot *pDVar4;
+  int iVar5;
   int iVar6;
-  int iVar7;
+  undefined *puVar7;
   uint uVar8;
   undefined4 *puVar9;
-  int iVar10;
-  undefined1 uVar11;
+  int idx;
+  undefined1 uVar10;
   float10 in_ST0;
-  float10 fVar12;
+  float10 fVar11;
   float10 in_ST1;
   float10 in_ST2;
   float10 in_ST3;
   float10 in_ST4;
   float10 in_ST5;
   float10 in_ST6;
-  float10 fVar13;
+  float10 fVar12;
   undefined1 local_c8 [16];
   undefined1 local_b8 [12];
   float local_ac;
@@ -4593,7 +4594,7 @@ int __stdcall GetCastlePlayerOuterBarbakanHandle(int plhandle)
   undefined4 local_40;
   int local_38;
   int local_34;
-  undefined4 local_30;
+  TCollection_Internal *local_30;
   int local_2c;
   char local_25;
   float local_24;
@@ -4605,87 +4606,88 @@ int __stdcall GetCastlePlayerOuterBarbakanHandle(int plhandle)
   TPlayer *local_c;
   int local_8;
   
-  pDVar5 = GetDMScriptRoot();
-  local_c = ValidatePlayerHandle((undefined *)pDVar5,plhandle);
+  pDVar4 = GetDMScriptRoot();
+  local_c = ValidatePlayerHandle((undefined *)pDVar4,plhandle);
   local_8 = 0;
   if (local_c != (TPlayer *)0x0) {
-    pDVar5 = GetDMScriptRoot();
-    puVar1 = pDVar5->submanager->path_pool_holder;
-    local_a8 = (float)-*(int *)(puVar1 + 8);
-    local_ac = (float)-*(int *)(puVar1 + 0xc);
+    pDVar4 = GetDMScriptRoot();
+    puVar7 = pDVar4->submanager->path_pool_holder;
+    local_a8 = (float)-*(int *)(puVar7 + 8);
+    local_ac = (float)-*(int *)(puVar7 + 0xc);
     _Vector_Init3Reversed_Alt(local_a4);
-    local_a8 = (float)-*(int *)(puVar1 + 8);
+    local_a8 = (float)-*(int *)(puVar7 + 8);
     _Vector_Init3Reversed_Alt(local_98);
     _Vector_Init3Reversed_Alt(local_8c);
-    local_a8 = (float)-*(int *)(puVar1 + 0xc);
-    fVar13 = in_ST6;
+    local_a8 = (float)-*(int *)(puVar7 + 0xc);
+    fVar12 = in_ST6;
     _Vector_Init3Reversed_Alt(local_80);
     local_24 = -1.0;
-    pDVar5 = GetDMScriptRoot();
-    local_2c = _Collection_Count(*(undefined4 *)(*(int *)&pDVar5->submanager->field_0x168 + 0x30));
+    pDVar4 = GetDMScriptRoot();
+    local_2c = _Collection_Count(*(TCollection_Internal **)
+                                  (*(int *)&pDVar4->submanager->field_0x168 + 0x30));
     if (-1 < local_2c + -1) {
-      uVar11 = local_2c == 0;
+      uVar10 = local_2c == 0;
       local_10 = 0;
       do {
-        pDVar5 = GetDMScriptRoot();
-        iVar6 = FUN_0074a2b8(*(undefined4 *)(*(int *)&pDVar5->submanager->field_0x168 + 0x30),
+        pDVar4 = GetDMScriptRoot();
+        iVar5 = FUN_0074a2b8(*(undefined4 *)(*(int *)&pDVar4->submanager->field_0x168 + 0x30),
                              local_10);
-        FUN_0040580c(*(undefined4 *)(iVar6 + 0x14),local_c->name);
-        if ((bool)uVar11) {
-          pDVar5 = GetDMScriptRoot();
-          iVar6 = FUN_0074a2b8(*(undefined4 *)(*(int *)&pDVar5->submanager->field_0x168 + 0x30),
+        FUN_0040580c(*(undefined4 *)(iVar5 + 0x14),local_c->name);
+        if ((bool)uVar10) {
+          pDVar4 = GetDMScriptRoot();
+          iVar5 = FUN_0074a2b8(*(undefined4 *)(*(int *)&pDVar4->submanager->field_0x168 + 0x30),
                                local_10);
-          local_30 = *(undefined4 *)(iVar6 + 0x1c);
-          iVar6 = _Collection_Count(local_30);
-          if (-1 < iVar6 + -1) {
+          local_30 = *(TCollection_Internal **)(iVar5 + 0x1c);
+          iVar5 = _Collection_Count(local_30);
+          if (-1 < iVar5 + -1) {
             local_14 = 0;
-            local_34 = iVar6;
+            local_34 = iVar5;
             do {
-              iVar6 = FUN_00749cec(local_30,local_14);
-              if (*(char *)(iVar6 + 0x30) == '\x02') {
+              iVar5 = FUN_00749cec(local_30,local_14);
+              if (*(char *)(iVar5 + 0x30) == '\x02') {
                 local_25 = '\0';
-                iVar6 = FUN_00749cec(local_30,local_14);
-                iVar7 = FUN_0078e3f4(local_c,*(undefined4 *)(iVar6 + 0x2c));
-                pDVar5 = GetDMScriptRoot();
-                iVar6 = *(int *)(*(int *)(*(int *)&pDVar5->submanager->field_0x168 + 0x7c) + 0xc);
-                if (-1 < iVar6 + -1) {
-                  iVar10 = 0;
-                  fVar12 = in_ST3;
-                  fVar3 = in_ST5;
-                  local_38 = iVar6;
+                iVar5 = FUN_00749cec(local_30,local_14);
+                iVar6 = FUN_0078e3f4(local_c,*(undefined4 *)(iVar5 + 0x2c));
+                pDVar4 = GetDMScriptRoot();
+                iVar5 = *(int *)(*(int *)(*(int *)&pDVar4->submanager->field_0x168 + 0x7c) + 0xc);
+                if (-1 < iVar5 + -1) {
+                  idx = 0;
+                  fVar11 = in_ST3;
+                  fVar2 = in_ST5;
+                  local_38 = iVar5;
                   do {
-                    in_ST5 = fVar13;
-                    in_ST3 = fVar3;
-                    pDVar5 = GetDMScriptRoot();
-                    iVar6 = _Collection_GetItem(*(undefined4 *)
-                                                 (*(int *)&pDVar5->submanager->field_0x168 + 0x7c),
-                                                iVar10);
-                    _TTransform_CopyPositionTo(*(undefined4 *)(iVar7 + 0x44),local_b8);
-                    FUN_005103e0(iVar6 + 0x14,local_b8);
+                    in_ST5 = fVar12;
+                    in_ST3 = fVar2;
+                    pDVar4 = GetDMScriptRoot();
+                    puVar7 = _Collection_GetItem(*(TCollection_Internal **)
+                                                  (*(int *)&pDVar4->submanager->field_0x168 + 0x7c),
+                                                 idx);
+                    _TTransform_CopyPositionTo(*(undefined4 *)(iVar6 + 0x44),local_b8);
+                    FUN_005103e0(puVar7 + 0x14,local_b8);
                     local_a8 = (float)in_ST0;
                     in_ST0 = in_ST2;
                     in_ST2 = in_ST4;
                     in_ST4 = in_ST6;
                     in_ST6 = in_ST5;
-                    FUN_004ca7dc(iVar7);
-                    bVar2 = in_ST1 <= (float10)local_a8;
-                    in_ST1 = fVar12;
-                    fVar13 = in_ST6;
-                    if (bVar2) {
-                      _TTransform_CopyPositionTo(*(undefined4 *)(iVar7 + 0x44),local_b8);
+                    FUN_004ca7dc(iVar6);
+                    bVar1 = in_ST1 <= (float10)local_a8;
+                    in_ST1 = fVar11;
+                    fVar12 = in_ST6;
+                    if (bVar1) {
+                      _TTransform_CopyPositionTo(*(undefined4 *)(iVar6 + 0x44),local_b8);
                       in_ST1 = in_ST3;
                       in_ST3 = in_ST5;
-                      in_ST5 = fVar13;
-                      FUN_005103e0(iVar6 + 0x20,local_b8);
+                      in_ST5 = fVar12;
+                      FUN_005103e0(puVar7 + 0x20,local_b8);
                       local_ac = (float)in_ST0;
                       in_ST0 = in_ST2;
                       in_ST2 = in_ST4;
                       in_ST4 = in_ST6;
                       in_ST6 = in_ST5;
-                      FUN_004ca7dc(iVar7);
-                      fVar13 = in_ST6;
-                      if (fVar12 <= (float10)local_ac) {
-                        _Vector_Subtract3(iVar6 + 0x14,iVar6 + 0x20,local_44);
+                      FUN_004ca7dc(iVar6);
+                      fVar12 = in_ST6;
+                      if (fVar11 <= (float10)local_ac) {
+                        _Vector_Subtract3(puVar7 + 0x14,puVar7 + 0x20,local_44);
                         local_40 = 0;
                         FUN_004a328c(local_44);
                         in_ST0 = in_ST2;
@@ -4693,68 +4695,68 @@ int __stdcall GetCastlePlayerOuterBarbakanHandle(int plhandle)
                         in_ST2 = in_ST4;
                         in_ST3 = in_ST5;
                         in_ST4 = in_ST6;
-                        in_ST5 = fVar13;
-                        FUN_004ca7dc(iVar7);
+                        in_ST5 = fVar12;
+                        FUN_004ca7dc(iVar6);
                         in_ST6 = in_ST5;
                         _Vector_Scale3(local_44,local_b8);
-                        _Vector_Add3(iVar6 + 0x14,local_b8,&local_50);
-                        FUN_004ca7dc(iVar7);
+                        _Vector_Add3(puVar7 + 0x14,local_b8,&local_50);
+                        FUN_004ca7dc(iVar6);
                         _Vector_Scale3(local_44,local_b8);
-                        _Vector_Add3(iVar6 + 0x20,local_b8,&local_5c);
-                        _TTransform_CopyPositionTo(*(undefined4 *)(iVar7 + 0x44),local_68);
-                        FUN_004ca3b8(iVar7,local_c8);
+                        _Vector_Add3(puVar7 + 0x20,local_b8,&local_5c);
+                        _TTransform_CopyPositionTo(*(undefined4 *)(iVar6 + 0x44),local_68);
+                        FUN_004ca3b8(iVar6,local_c8);
                         FUN_004a215c(local_c8,local_44);
                         FUN_004a359c(local_44);
                         local_40 = 0;
                         FUN_004a328c(local_44);
-                        pDVar5 = GetDMScriptRoot();
-                        puVar1 = pDVar5->submanager->path_pool_holder;
-                        local_a8 = (float)(*(int *)(puVar1 + 8) + *(int *)(puVar1 + 0xc));
-                        fVar13 = in_ST6;
+                        pDVar4 = GetDMScriptRoot();
+                        puVar7 = pDVar4->submanager->path_pool_holder;
+                        local_a8 = (float)(*(int *)(puVar7 + 8) + *(int *)(puVar7 + 0xc));
+                        fVar12 = in_ST6;
                         _Vector_Scale3(local_44,local_b8);
                         _Vector_Add3(local_68,local_b8,local_74);
-                        cVar4 = FUN_0050dff8(&local_18,&local_1c);
-                        if (cVar4 != '\0') {
+                        cVar3 = FUN_0050dff8(&local_18,&local_1c);
+                        if (cVar3 != '\0') {
                           local_25 = '\x01';
                           break;
                         }
                       }
                     }
-                    iVar10 = iVar10 + 1;
+                    idx = idx + 1;
                     local_38 = local_38 + -1;
-                    fVar12 = in_ST3;
-                    fVar3 = in_ST5;
+                    fVar11 = in_ST3;
+                    fVar2 = in_ST5;
                   } while (local_38 != 0);
                 }
                 if (local_25 == '\0') {
                   local_20 = 0.0;
-                  iVar6 = 0;
+                  iVar5 = 0;
                   puVar9 = local_a4;
                   do {
                     local_50 = *puVar9;
                     local_4c = puVar9[1];
                     local_48 = puVar9[2];
-                    uVar8 = iVar6 + 1U & 0x80000003;
+                    uVar8 = iVar5 + 1U & 0x80000003;
                     if ((int)uVar8 < 0) {
                       uVar8 = (uVar8 - 1 | 0xfffffffc) + 1;
                     }
                     local_5c = local_a4[uVar8 * 3];
                     local_58 = local_a4[uVar8 * 3 + 1];
                     local_54 = local_a4[uVar8 * 3 + 2];
-                    cVar4 = FUN_0050dff8(&local_18,&local_1c);
-                    if (cVar4 != '\0') {
+                    cVar3 = FUN_0050dff8(&local_18,&local_1c);
+                    if (cVar3 != '\0') {
                       local_20 = SQRT((local_18 - local_68[0]) * (local_18 - local_68[0]) +
                                       (local_1c - local_60) * (local_1c - local_60));
                       in_ST6 = in_ST5;
                       break;
                     }
-                    iVar6 = iVar6 + 1;
+                    iVar5 = iVar5 + 1;
                     puVar9 = puVar9 + 3;
-                  } while (iVar6 != 4);
-                  fVar13 = in_ST6;
+                  } while (iVar5 != 4);
+                  fVar12 = in_ST6;
                   if (local_24 < local_20) {
                     local_24 = local_20;
-                    local_8 = iVar7;
+                    local_8 = iVar6;
                   }
                 }
               }
@@ -4765,8 +4767,8 @@ int __stdcall GetCastlePlayerOuterBarbakanHandle(int plhandle)
         }
         local_10 = local_10 + 1;
         local_2c = local_2c + -1;
-        uVar11 = local_2c == 0;
-      } while (!(bool)uVar11);
+        uVar10 = local_2c == 0;
+      } while (!(bool)uVar10);
     }
   }
   return local_8;
@@ -4928,11 +4930,10 @@ void __stdcall GetDecalsInArea(int x,int y,float rad)
   bool bVar1;
   DMScriptRoot *pDVar2;
   undefined *puVar3;
-  int iVar4;
   undefined4 extraout_ECX;
-  int iVar5;
-  float fVar6;
-  float fVar7;
+  int idx;
+  float fVar4;
+  float fVar5;
   
   pDVar2 = GetDMScriptRoot();
   if (pDVar2->submanager == (TGameSubManager *)0x0) {
@@ -4942,31 +4943,31 @@ void __stdcall GetDecalsInArea(int x,int y,float rad)
   else {
     pDVar2 = GetDMScriptRoot();
     (**(code **)(**(int **)&pDVar2->field_0x54 + 0x48))();
-    fVar7 = (float)x + 0.5;
-    fVar6 = (float)y + 0.5;
+    fVar5 = (float)x + 0.5;
+    fVar4 = (float)y + 0.5;
     pDVar2 = GetDMScriptRoot();
     puVar3 = GetSoundManager((undefined *)pDVar2->submanager);
     pDVar2 = GetDMScriptRoot();
-    FUN_008231c0(puVar3,*(undefined4 *)&pDVar2->field_0x54,extraout_ECX,rad,fVar6,fVar7);
+    FUN_008231c0(puVar3,*(undefined4 *)&pDVar2->field_0x54,extraout_ECX,rad,fVar4,fVar5);
     pDVar2 = GetDMScriptRoot();
-    iVar5 = *(int *)(*(int *)&pDVar2->field_0x54 + 0xc) + -1;
-    if (-1 < iVar5) {
+    idx = *(int *)(*(int *)&pDVar2->field_0x54 + 0xc) + -1;
+    if (-1 < idx) {
       do {
         pDVar2 = GetDMScriptRoot();
-        iVar4 = _Collection_GetItem(*(undefined4 *)&pDVar2->field_0x54,iVar5);
-        if (iVar4 == 0) {
+        puVar3 = _Collection_GetItem(*(TCollection_Internal **)&pDVar2->field_0x54,idx);
+        if (puVar3 == (undefined *)0x0) {
 LAB_006b1bbd:
           pDVar2 = GetDMScriptRoot();
-          FUN_0089de54(*(undefined4 *)&pDVar2->field_0x54,iVar5);
+          FUN_0089de54(*(undefined4 *)&pDVar2->field_0x54,idx);
         }
         else {
           pDVar2 = GetDMScriptRoot();
-          puVar3 = (undefined *)_Collection_GetItem(*(undefined4 *)&pDVar2->field_0x54,iVar5);
+          puVar3 = _Collection_GetItem(*(TCollection_Internal **)&pDVar2->field_0x54,idx);
           bVar1 = _System_IsClass(puVar3,(undefined *)&PTR_FUN_00809788);
           if (!bVar1) goto LAB_006b1bbd;
         }
-        iVar5 = iVar5 + -1;
-      } while (iVar5 != -1);
+        idx = idx + -1;
+      } while (idx != -1);
     }
   }
   return;
@@ -5551,7 +5552,7 @@ int __stdcall GetGroupsListGroupHandleByIndex(int aindex)
   if ((-1 < aindex) &&
      (pDVar1 = GetDMScriptRoot(), aindex < *(int *)(*(int *)&pDVar1->field_0x60 + 0xc))) {
     pDVar1 = GetDMScriptRoot();
-    _Collection_GetItem(*(undefined4 *)&pDVar1->field_0x60,aindex);
+    _Collection_GetItem(*(TCollection_Internal **)&pDVar1->field_0x60,aindex);
     iVar2 = _GroupStruct_GetHandle();
     return iVar2;
   }
@@ -6197,7 +6198,8 @@ char * __stdcall GetLightPatternID(int index)
   pDVar1 = GetDMScriptRoot();
   if ((pDVar1->submanager != (TGameSubManager *)0x0) && (-1 < in_stack_00000008)) {
     pDVar1 = GetDMScriptRoot();
-    iVar2 = _Collection_Count(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x50 + 0x188));
+    iVar2 = _Collection_Count(*(TCollection_Internal **)
+                               (*(int *)&pDVar1->submanager->field_0x50 + 0x188));
     if (in_stack_00000008 < iVar2) {
       pDVar1 = GetDMScriptRoot();
       iVar2 = FUN_007e9e34(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x50 + 0x188),
@@ -6226,7 +6228,8 @@ int __stdcall GetLightPatternsCount(void)
   pDVar1 = GetDMScriptRoot();
   if (pDVar1->submanager != (TGameSubManager *)0x0) {
     pDVar1 = GetDMScriptRoot();
-    iVar2 = _Collection_Count(*(undefined4 *)(*(int *)&pDVar1->submanager->field_0x50 + 0x188));
+    iVar2 = _Collection_Count(*(TCollection_Internal **)
+                               (*(int *)&pDVar1->submanager->field_0x50 + 0x188));
     return iVar2;
   }
   return 0;
@@ -8266,10 +8269,10 @@ bool __stdcall
 GetWallExtentsByIndex(int wallindex,float *leftx,float leftz,float rightx,float rightz)
 
 {
-  char cVar1;
-  DMScriptRoot *pDVar2;
-  int iVar3;
-  int iVar4;
+  int iVar1;
+  char cVar2;
+  DMScriptRoot *pDVar3;
+  undefined *puVar4;
   bool local_5;
   
   local_5 = false;
@@ -8277,21 +8280,21 @@ GetWallExtentsByIndex(int wallindex,float *leftx,float leftz,float rightx,float 
   *(undefined4 *)leftz = 0;
   *(undefined4 *)rightx = 0;
   *(undefined4 *)rightz = 0;
-  pDVar2 = GetDMScriptRoot();
-  if (pDVar2->submanager != (TGameSubManager *)0x0) {
-    pDVar2 = GetDMScriptRoot();
-    iVar4 = *(int *)&pDVar2->submanager->field_0x168;
-    cVar1 = FUN_004a6b30();
-    if (cVar1 != '\0') {
+  pDVar3 = GetDMScriptRoot();
+  if (pDVar3->submanager != (TGameSubManager *)0x0) {
+    pDVar3 = GetDMScriptRoot();
+    iVar1 = *(int *)&pDVar3->submanager->field_0x168;
+    cVar2 = FUN_004a6b30();
+    if (cVar2 != '\0') {
       local_5 = true;
-      iVar3 = _Collection_GetItem(*(undefined4 *)(iVar4 + 0x7c),wallindex);
-      *leftx = *(float *)(iVar3 + 0x14);
-      iVar3 = _Collection_GetItem(*(undefined4 *)(iVar4 + 0x7c),wallindex);
-      *(undefined4 *)leftz = *(undefined4 *)(iVar3 + 0x1c);
-      iVar3 = _Collection_GetItem(*(undefined4 *)(iVar4 + 0x7c),wallindex);
-      *(undefined4 *)rightx = *(undefined4 *)(iVar3 + 0x20);
-      iVar4 = _Collection_GetItem(*(undefined4 *)(iVar4 + 0x7c),wallindex);
-      *(undefined4 *)rightz = *(undefined4 *)(iVar4 + 0x28);
+      puVar4 = _Collection_GetItem(*(TCollection_Internal **)(iVar1 + 0x7c),wallindex);
+      *leftx = *(float *)(puVar4 + 0x14);
+      puVar4 = _Collection_GetItem(*(TCollection_Internal **)(iVar1 + 0x7c),wallindex);
+      *(undefined4 *)leftz = *(undefined4 *)(puVar4 + 0x1c);
+      puVar4 = _Collection_GetItem(*(TCollection_Internal **)(iVar1 + 0x7c),wallindex);
+      *(undefined4 *)rightx = *(undefined4 *)(puVar4 + 0x20);
+      puVar4 = _Collection_GetItem(*(TCollection_Internal **)(iVar1 + 0x7c),wallindex);
+      *(undefined4 *)rightz = *(undefined4 *)(puVar4 + 0x28);
     }
   }
   return local_5;
@@ -8357,10 +8360,10 @@ void __stdcall GetWallNearestPoint(float posx,float posy,float *resx,float resy)
 {
   int iVar1;
   DMScriptRoot *pDVar2;
-  int iVar3;
+  undefined *puVar3;
   undefined4 in_ECX;
+  int idx;
   int iVar4;
-  int iVar5;
   float10 in_ST0;
   float10 in_ST1;
   float10 in_ST2;
@@ -8387,18 +8390,18 @@ void __stdcall GetWallNearestPoint(float posx,float posy,float *resx,float resy)
   _Vector_Init3Reversed(local_30,0,in_ECX,posy,0,posx);
   pDVar2 = GetDMScriptRoot();
   iVar1 = *(int *)&pDVar2->submanager->field_0x168;
-  iVar5 = *(int *)(*(int *)(iVar1 + 0x7c) + 0xc);
-  if (-1 < iVar5 + -1) {
-    iVar4 = 0;
+  iVar4 = *(int *)(*(int *)(iVar1 + 0x7c) + 0xc);
+  if (-1 < iVar4 + -1) {
+    idx = 0;
     do {
-      iVar3 = _Collection_GetItem(*(undefined4 *)(iVar1 + 0x7c),iVar4);
-      local_18 = *(undefined4 *)(iVar3 + 0x14);
-      local_14 = *(undefined4 *)(iVar3 + 0x18);
-      local_10 = *(undefined4 *)(iVar3 + 0x1c);
-      iVar3 = _Collection_GetItem(*(undefined4 *)(iVar1 + 0x7c),iVar4);
-      local_24 = *(undefined4 *)(iVar3 + 0x20);
-      local_20 = *(undefined4 *)(iVar3 + 0x24);
-      local_1c = *(undefined4 *)(iVar3 + 0x28);
+      puVar3 = _Collection_GetItem(*(TCollection_Internal **)(iVar1 + 0x7c),idx);
+      local_18 = *(undefined4 *)(puVar3 + 0x14);
+      local_14 = *(undefined4 *)(puVar3 + 0x18);
+      local_10 = *(undefined4 *)(puVar3 + 0x1c);
+      puVar3 = _Collection_GetItem(*(TCollection_Internal **)(iVar1 + 0x7c),idx);
+      local_24 = *(undefined4 *)(puVar3 + 0x20);
+      local_20 = *(undefined4 *)(puVar3 + 0x24);
+      local_1c = *(undefined4 *)(puVar3 + 0x28);
       FUN_004a5a20(local_30,&local_18,&local_24,local_3c);
       FUN_004a3910(local_30,local_3c);
       local_c = (float)in_ST0;
@@ -8407,8 +8410,8 @@ void __stdcall GetWallNearestPoint(float posx,float posy,float *resx,float resy)
         *(undefined4 *)resy = local_34;
         local_8 = local_c;
       }
-      iVar4 = iVar4 + 1;
-      iVar5 = iVar5 + -1;
+      idx = idx + 1;
+      iVar4 = iVar4 + -1;
       in_ST0 = in_ST1;
       in_ST1 = in_ST2;
       in_ST2 = in_ST3;
@@ -8416,7 +8419,7 @@ void __stdcall GetWallNearestPoint(float posx,float posy,float *resx,float resy)
       in_ST4 = in_ST5;
       in_ST5 = in_ST6;
       in_ST6 = in_ST7;
-    } while (iVar5 != 0);
+    } while (iVar4 != 0);
   }
   return;
 }
@@ -8434,10 +8437,10 @@ void __stdcall GetWallNearestPointAndIndex(float posx,float posy,float *resx,flo
 {
   int iVar1;
   DMScriptRoot *pDVar2;
-  int iVar3;
+  undefined *puVar3;
   undefined4 in_ECX;
+  int idx;
   int iVar4;
-  int iVar5;
   float10 in_ST0;
   float10 in_ST1;
   float10 in_ST2;
@@ -8465,29 +8468,29 @@ void __stdcall GetWallNearestPointAndIndex(float posx,float posy,float *resx,flo
   _Vector_Init3Reversed(local_30,0,in_ECX,posy,0,posx);
   pDVar2 = GetDMScriptRoot();
   iVar1 = *(int *)&pDVar2->submanager->field_0x168;
-  iVar5 = *(int *)(*(int *)(iVar1 + 0x7c) + 0xc);
-  if (-1 < iVar5 + -1) {
-    iVar4 = 0;
+  iVar4 = *(int *)(*(int *)(iVar1 + 0x7c) + 0xc);
+  if (-1 < iVar4 + -1) {
+    idx = 0;
     do {
-      iVar3 = _Collection_GetItem(*(undefined4 *)(iVar1 + 0x7c),iVar4);
-      local_18 = *(undefined4 *)(iVar3 + 0x14);
-      local_14 = *(undefined4 *)(iVar3 + 0x18);
-      local_10 = *(undefined4 *)(iVar3 + 0x1c);
-      iVar3 = _Collection_GetItem(*(undefined4 *)(iVar1 + 0x7c),iVar4);
-      local_24 = *(undefined4 *)(iVar3 + 0x20);
-      local_20 = *(undefined4 *)(iVar3 + 0x24);
-      local_1c = *(undefined4 *)(iVar3 + 0x28);
+      puVar3 = _Collection_GetItem(*(TCollection_Internal **)(iVar1 + 0x7c),idx);
+      local_18 = *(undefined4 *)(puVar3 + 0x14);
+      local_14 = *(undefined4 *)(puVar3 + 0x18);
+      local_10 = *(undefined4 *)(puVar3 + 0x1c);
+      puVar3 = _Collection_GetItem(*(TCollection_Internal **)(iVar1 + 0x7c),idx);
+      local_24 = *(undefined4 *)(puVar3 + 0x20);
+      local_20 = *(undefined4 *)(puVar3 + 0x24);
+      local_1c = *(undefined4 *)(puVar3 + 0x28);
       FUN_004a5a20(local_30,&local_18,&local_24,local_3c);
       FUN_004a3910(local_30,local_3c);
       local_c = (float)in_ST0;
       if (local_c < local_8) {
-        *index = iVar4;
+        *index = idx;
         *resx = local_3c[0];
         *(undefined4 *)resy = local_34;
         local_8 = local_c;
       }
-      iVar4 = iVar4 + 1;
-      iVar5 = iVar5 + -1;
+      idx = idx + 1;
+      iVar4 = iVar4 + -1;
       in_ST0 = in_ST1;
       in_ST1 = in_ST2;
       in_ST2 = in_ST3;
@@ -8495,7 +8498,7 @@ void __stdcall GetWallNearestPointAndIndex(float posx,float posy,float *resx,flo
       in_ST4 = in_ST5;
       in_ST5 = in_ST6;
       in_ST6 = in_ST7;
-    } while (iVar5 != 0);
+    } while (iVar4 != 0);
   }
   return;
 }
@@ -10425,7 +10428,7 @@ bool __stdcall PreloadAmbientThread(int thread)
     bVar3 = false;
   }
   else {
-    iVar4 = _Collection_Count(*(undefined4 *)(thread + 8));
+    iVar4 = _Collection_Count(*(TCollection_Internal **)(thread + 8));
     iVar4 = iVar4 + -1;
     if (-1 < iVar4) {
       do {
@@ -11474,7 +11477,7 @@ bool __stdcall RequestAmbientThread(int thread)
     bVar2 = false;
   }
   else {
-    iVar3 = _Collection_Count(*(undefined4 *)(thread + 8));
+    iVar3 = _Collection_Count(*(TCollection_Internal **)(thread + 8));
     iVar3 = iVar3 + -1;
     if (-1 < iVar3) {
       do {
@@ -12613,7 +12616,7 @@ void __stdcall SetFullAmbientSoundVolume(float value)
       pDVar1 = GetDMScriptRoot();
       uVar3 = FUN_007102a4(pDVar1->submanager);
       iVar4 = FUN_00836280(uVar3,iVar2);
-      iVar5 = _Collection_Count(*(undefined4 *)(iVar4 + 8));
+      iVar5 = _Collection_Count(*(TCollection_Internal **)(iVar4 + 8));
       iVar5 = iVar5 + -1;
       uVar3 = extraout_ECX;
       if (-1 < iVar5) {
@@ -13864,8 +13867,8 @@ StandPatternAdv(int plhandle,char *patternname,float standx,float standz,float r
       FUN_0075c228(iVar3,pTVar4,0,rotangle,standz,standx);
       if (makegr) {
         if (grname == (char *)0x0) {
-          uVar5 = _Collection_Count(*(undefined4 *)&pTVar4->field_0x30);
-          FUN_0040c758(uVar5,&local_18);
+          iVar3 = _Collection_Count(*(TCollection_Internal **)&pTVar4->field_0x30);
+          FUN_0040c758(iVar3,&local_18);
           _System_LStrConcat(&local_10,"group.",local_18);
         }
         else {
@@ -14033,8 +14036,8 @@ StandPatternWithAngleAdv
       FUN_00755f30(iVar3,pTVar4,0,maxangle,minangle,rotangle,standz,standx);
       if (makegr) {
         if (grname == (char *)0x0) {
-          uVar5 = _Collection_Count(*(undefined4 *)&pTVar4->field_0x30);
-          FUN_0040c758(uVar5,&local_18);
+          iVar3 = _Collection_Count(*(TCollection_Internal **)&pTVar4->field_0x30);
+          FUN_0040c758(iVar3,&local_18);
           _System_LStrConcat(&local_10,"group.",local_18);
         }
         else {
@@ -14259,15 +14262,15 @@ bool __stdcall TraceLineQuadTree(float stx,float stz,float endx,float endz,int p
   char cVar2;
   undefined1 uVar3;
   DMScriptRoot *pDVar4;
-  undefined4 uVar5;
+  int iVar5;
   undefined1 local_20 [12];
   undefined1 local_14 [12];
   undefined4 local_8;
   
   pDVar4 = GetDMScriptRoot();
   iVar1 = *(int *)(pDVar4->submanager->path_pool_holder + 4);
-  uVar5 = _Collection_HighIndex(*(undefined4 *)(iVar1 + 0x68));
-  cVar2 = FUN_0050fba0(quadtree,0,uVar5);
+  iVar5 = _Collection_HighIndex(*(TCollection_Internal **)(iVar1 + 0x68));
+  cVar2 = FUN_0050fba0(quadtree,0,iVar5);
   if (cVar2 == '\0') {
     uVar3 = 0;
   }
@@ -14300,7 +14303,7 @@ TraceLineQuadTreeExt
   char cVar2;
   undefined1 uVar3;
   DMScriptRoot *pDVar4;
-  undefined4 uVar5;
+  int iVar5;
   undefined4 local_38 [2];
   undefined4 local_30;
   float local_2c [2];
@@ -14311,8 +14314,8 @@ TraceLineQuadTreeExt
   
   pDVar4 = GetDMScriptRoot();
   iVar1 = *(int *)(pDVar4->submanager->path_pool_holder + 4);
-  uVar5 = _Collection_HighIndex(*(undefined4 *)(iVar1 + 0x68));
-  cVar2 = FUN_0050fba0(quadtree,0,uVar5);
+  iVar5 = _Collection_HighIndex(*(TCollection_Internal **)(iVar1 + 0x68));
+  cVar2 = FUN_0050fba0(quadtree,0,iVar5);
   if (cVar2 == '\0') {
     uVar3 = 0;
     *resnearx = 0.0;
@@ -14413,7 +14416,7 @@ bool __stdcall UnloadAmbientThread(int thread)
     bVar2 = false;
   }
   else {
-    iVar3 = _Collection_Count(*(undefined4 *)(thread + 8));
+    iVar3 = _Collection_Count(*(TCollection_Internal **)(thread + 8));
     iVar3 = iVar3 + -1;
     if (-1 < iVar3) {
       do {

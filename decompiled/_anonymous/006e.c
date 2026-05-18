@@ -1080,23 +1080,23 @@ undefined4 FUN_006eb640(int *param_1)
 undefined * FUN_006ebbe0(undefined *param_1,char param_2)
 
 {
-  undefined4 uVar1;
+  undefined *value;
   char extraout_DL;
-  char cVar2;
+  char cVar1;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_20;
   
-  cVar2 = '\0';
+  cVar1 = '\0';
   if (param_2 != '\0') {
     param_1 = (undefined *)_TObject_AfterConstructionFrame();
-    cVar2 = extraout_DL;
+    cVar1 = extraout_DL;
   }
   FUN_00882c50(param_1,0);
   param_1[0x58] = 0;
-  uVar1 = FUN_006ebc44(&PTR_LAB_006eb540,1,param_1);
-  *(undefined4 *)(param_1 + 0xf8) = uVar1;
-  _Collection_Add(*(undefined4 *)(param_1 + 0x48),uVar1);
-  if (cVar2 != '\0') {
+  value = (undefined *)FUN_006ebc44(&PTR_LAB_006eb540,1,param_1);
+  *(undefined **)(param_1 + 0xf8) = value;
+  _Collection_Add(*(TCollection_Internal **)(param_1 + 0x48),value);
+  if (cVar1 != '\0') {
     _System_FinalizeRecord(param_1);
     *in_FS_OFFSET = uStack_20;
   }

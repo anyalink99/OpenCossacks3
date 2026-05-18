@@ -325,7 +325,7 @@ bool __stdcall GetStretchGridValueByGroupHandle(int grhandle,int row,int col)
             return false;
           }
           iVar6 = FUN_0079ac88(*(undefined4 *)(iVar3 + 0xa0),iVar5);
-          iVar6 = _Collection_HighIndex(*(undefined4 *)(iVar6 + 0x6c));
+          iVar6 = _Collection_HighIndex(*(TCollection_Internal **)(iVar6 + 0x6c));
           if (iVar6 < row) {
             return false;
           }
@@ -333,7 +333,8 @@ bool __stdcall GetStretchGridValueByGroupHandle(int grhandle,int row,int col)
             return false;
           }
           iVar6 = FUN_0079ac88(*(undefined4 *)(iVar3 + 0xa0),iVar5);
-          iVar6 = _Collection_HighIndex(*(undefined4 *)(*(int *)(iVar6 + 0x6c) + row * 4));
+          iVar6 = _Collection_HighIndex
+                            (*(TCollection_Internal **)(*(int *)(iVar6 + 0x6c) + row * 4));
           if (iVar6 < col) {
             return false;
           }
@@ -634,7 +635,7 @@ void __stdcall SetStretchGridValueByGroupHandle(int grhandle,int row,int col,boo
             return;
           }
           iVar6 = FUN_0079ac88(*(undefined4 *)(iVar3 + 0xa0),iVar5);
-          iVar6 = _Collection_HighIndex(*(undefined4 *)(iVar6 + 0x6c));
+          iVar6 = _Collection_HighIndex(*(TCollection_Internal **)(iVar6 + 0x6c));
           if (iVar6 < row) {
             return;
           }
@@ -642,7 +643,8 @@ void __stdcall SetStretchGridValueByGroupHandle(int grhandle,int row,int col,boo
             return;
           }
           iVar6 = FUN_0079ac88(*(undefined4 *)(iVar3 + 0xa0),iVar5);
-          iVar6 = _Collection_HighIndex(*(undefined4 *)(*(int *)(iVar6 + 0x6c) + row * 4));
+          iVar6 = _Collection_HighIndex
+                            (*(TCollection_Internal **)(*(int *)(iVar6 + 0x6c) + row * 4));
           if (iVar6 < col) {
             return;
           }

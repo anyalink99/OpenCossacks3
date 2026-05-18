@@ -214,6 +214,31 @@ def main():
     SIGS.append(("GetPlayersCollection", PointerDataType(), [
         ("submanager", _struct_ptr(dtm, "TGameSubManager")),
     ]))
+    # _Collection_* helpers — type the receiver as TCollection_Internal* so
+    # the +0xc count / +0x10 capacity / +0x14 grow chains in callers turn
+    # into named field accesses (obj->count, obj->capacity, etc.).
+    SIGS.append(("_Collection_Count", IntegerDataType(), [
+        ("self", _struct_ptr(dtm, "TCollection_Internal")),
+    ]))
+    SIGS.append(("_Collection_GetItem", PointerDataType(), [
+        ("self", _struct_ptr(dtm, "TCollection_Internal")),
+        ("idx", IntegerDataType()),
+    ]))
+    SIGS.append(("_Collection_Add", IntegerDataType(), [
+        ("self", _struct_ptr(dtm, "TCollection_Internal")),
+        ("value", PointerDataType()),
+    ]))
+    SIGS.append(("_Collection_SetCapacity", VoidDataType(), [
+        ("self", _struct_ptr(dtm, "TCollection_Internal")),
+        ("new_capacity", IntegerDataType()),
+    ]))
+    SIGS.append(("_Collection_IndexOf", IntegerDataType(), [
+        ("self", _struct_ptr(dtm, "TCollection_Internal")),
+        ("value", PointerDataType()),
+    ]))
+    SIGS.append(("_Collection_HighIndex", IntegerDataType(), [
+        ("self", _struct_ptr(dtm, "TCollection_Internal")),
+    ]))
 
     # Build index by name
     name_idx = {}

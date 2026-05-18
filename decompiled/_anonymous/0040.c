@@ -12371,20 +12371,19 @@ undefined4 FUN_0040cb60(undefined4 param_1,undefined1 *param_2)
 
 {
   undefined4 uVar1;
-  undefined1 *puVar2;
+  int iVar2;
   float10 local_14;
   undefined4 local_8;
   
-  puVar2 = &stack0xfffffffc;
   local_8 = param_1;
   uVar1 = FUN_0040eb0c(param_1,&local_14);
   if ((char)uVar1 == '\0') {
     FUN_0040ca40();
-    uVar1 = _Collection_HighIndex(DAT_008ff9ac);
-    uVar1 = FUN_0040cb24(DAT_008ff9ac,uVar1);
+    iVar2 = _Collection_HighIndex(DAT_008ff9ac);
+    uVar1 = FUN_0040cb24(DAT_008ff9ac,iVar2);
     if ((char)uVar1 == '\0') {
-      uVar1 = _Collection_HighIndex(DAT_008ff9b0,uVar1,puVar2,&stack0xfffffffc);
-      uVar1 = FUN_0040cb24(DAT_008ff9b0,uVar1);
+      iVar2 = _Collection_HighIndex(DAT_008ff9b0);
+      uVar1 = FUN_0040cb24(DAT_008ff9b0,iVar2);
       if ((char)uVar1 != '\0') {
         *param_2 = 0;
       }

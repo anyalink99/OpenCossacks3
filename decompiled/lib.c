@@ -201,7 +201,7 @@ GetLibActorImpCoronasAddByHandleByIndex(int libactorhandle,int lodactorcollectio
     iVar2 = FUN_005658f4(iVar2,lodactorcollectionindex);
     if ((*(char *)(iVar2 + 0x20) != '\0') && (*(int *)(iVar2 + 0x1c) != 0)) {
       FUN_0055e65c(*(undefined4 *)(*(int *)(iVar2 + 0x1c) + 0x78));
-      iVar2 = _Collection_Count(*(undefined4 *)(*(int *)(iVar2 + 0x1c) + 0x78));
+      iVar2 = _Collection_Count(*(TCollection_Internal **)(*(int *)(iVar2 + 0x1c) + 0x78));
       return iVar2 + -1;
     }
     return -1;
@@ -231,7 +231,7 @@ GetLibActorImpCoronasCountByHandleByIndex(int libactorhandle,int lodactorcollect
      (iVar3 = FUN_0056554c(iVar2), lodactorcollectionindex < iVar3)) {
     iVar2 = FUN_005658f4(iVar2,lodactorcollectionindex);
     if ((*(char *)(iVar2 + 0x20) != '\0') && (*(int *)(iVar2 + 0x1c) != 0)) {
-      iVar2 = _Collection_Count(*(undefined4 *)(*(int *)(iVar2 + 0x1c) + 0x78));
+      iVar2 = _Collection_Count(*(TCollection_Internal **)(*(int *)(iVar2 + 0x1c) + 0x78));
       return iVar2;
     }
     return 0;
@@ -265,7 +265,7 @@ GetLibActorImpCoronasDataByHandleByIndex
       iVar2 = FUN_005658f4(iVar2,lodactorcollectionindex);
       if (((*(char *)(iVar2 + 0x20) != '\0') && (*(int *)(iVar2 + 0x1c) != 0)) &&
          (-1 < coronasindex)) {
-        iVar3 = _Collection_Count(*(undefined4 *)(*(int *)(iVar2 + 0x1c) + 0x78));
+        iVar3 = _Collection_Count(*(TCollection_Internal **)(*(int *)(iVar2 + 0x1c) + 0x78));
         if (coronasindex < iVar3) {
           iVar3 = FUN_0055e6ac(*(undefined4 *)(*(int *)(iVar2 + 0x1c) + 0x78),coronasindex);
           *elevation = *(float *)(iVar3 + 0x10);
@@ -1304,7 +1304,7 @@ SetLibActorImpCoronasDataByHandleByIndex
       iVar2 = FUN_005658f4(iVar2,lodactorcollectionindex);
       if (((*(char *)(iVar2 + 0x20) != '\0') && (*(int *)(iVar2 + 0x1c) != 0)) &&
          (-1 < coronasindex)) {
-        iVar3 = _Collection_Count(*(undefined4 *)(*(int *)(iVar2 + 0x1c) + 0x78));
+        iVar3 = _Collection_Count(*(TCollection_Internal **)(*(int *)(iVar2 + 0x1c) + 0x78));
         if (coronasindex < iVar3) {
           FUN_0055e6ac(*(undefined4 *)(*(int *)(iVar2 + 0x1c) + 0x78),coronasindex,extraout_ECX,
                        elevation);

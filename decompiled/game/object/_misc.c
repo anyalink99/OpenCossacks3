@@ -2113,44 +2113,45 @@ void __stdcall GameObjectMoveByHandle(int gohandle,float distance)
 void __stdcall GameObjectParentToChild(int gohandle,int togohandle)
 
 {
-  int iVar1;
-  DMScriptRoot *pDVar2;
+  int idx;
+  TCollection_Internal *self;
+  DMScriptRoot *pDVar1;
+  TGameObject *pTVar2;
   TGameObject *pTVar3;
-  TGameObject *pTVar4;
-  int iVar5;
-  int iVar6;
+  int iVar4;
+  undefined *puVar5;
   
-  pDVar2 = GetDMScriptRoot();
-  pTVar3 = ValidateGameObjectHandle((undefined *)pDVar2,gohandle);
-  pDVar2 = GetDMScriptRoot();
-  pTVar4 = ValidateGameObjectHandle((undefined *)pDVar2,togohandle);
-  if ((pTVar3 != (TGameObject *)0x0) && (pTVar4 != (TGameObject *)0x0)) {
-    FUN_007ced58(pTVar3);
-    iVar1 = pTVar3->unique_id;
-    (**(code **)&pTVar3->vtable->field_0x84)(pTVar3,pTVar4);
-    pDVar2 = GetDMScriptRoot();
-    iVar5 = FUN_007101ec(pDVar2->submanager);
-    iVar5 = *(int *)(*(int *)(*(int *)(iVar5 + 0x34) + 0xb0) + 400);
-    if ((0 < iVar1) && (iVar1 < *(int *)(iVar5 + 0xc))) {
-      iVar6 = _Collection_GetItem(iVar5,iVar1);
-      if (iVar6 == 0) {
-        FUN_0089e030(iVar5,iVar1,pTVar3);
-        pTVar3->unique_id = iVar1;
+  pDVar1 = GetDMScriptRoot();
+  pTVar2 = ValidateGameObjectHandle((undefined *)pDVar1,gohandle);
+  pDVar1 = GetDMScriptRoot();
+  pTVar3 = ValidateGameObjectHandle((undefined *)pDVar1,togohandle);
+  if ((pTVar2 != (TGameObject *)0x0) && (pTVar3 != (TGameObject *)0x0)) {
+    FUN_007ced58(pTVar2);
+    idx = pTVar2->unique_id;
+    (**(code **)&pTVar2->vtable->field_0x84)(pTVar2,pTVar3);
+    pDVar1 = GetDMScriptRoot();
+    iVar4 = FUN_007101ec(pDVar1->submanager);
+    self = *(TCollection_Internal **)(*(int *)(*(int *)(iVar4 + 0x34) + 0xb0) + 400);
+    if ((0 < idx) && (idx < self->count)) {
+      puVar5 = _Collection_GetItem(self,idx);
+      if (puVar5 == (undefined *)0x0) {
+        FUN_0089e030(self,idx,pTVar2);
+        pTVar2->unique_id = idx;
       }
     }
-    pTVar3->collision_radius_uses_vector = 0;
-    pTVar3->field_0x10c = 1;
-    if (pTVar3->player_handle != 0) {
-      FUN_0078ed30(pTVar3->player_handle,pTVar3);
+    pTVar2->collision_radius_uses_vector = 0;
+    pTVar2->field_0x10c = 1;
+    if (pTVar2->player_handle != 0) {
+      FUN_0078ed30(pTVar2->player_handle,pTVar2);
     }
-    pTVar3->collision_data = (undefined *)0x0;
-    FUN_007ced34(pTVar3);
-    if (*(int *)(*(int *)(*(int *)&pTVar4->field_0xa4 + 0xa0) + 0x1b8) !=
-        *(int *)(*(int *)(*(int *)&pTVar3->field_0xa4 + 0xa0) + 0x1b8)) {
+    pTVar2->collision_data = (undefined *)0x0;
+    FUN_007ced34(pTVar2);
+    if (*(int *)(*(int *)(*(int *)&pTVar3->field_0xa4 + 0xa0) + 0x1b8) !=
+        *(int *)(*(int *)(*(int *)&pTVar2->field_0xa4 + 0xa0) + 0x1b8)) {
       FUN_0056a364();
     }
-    FUN_004c9df0(pTVar3,1);
-    FUN_007cfda0(pTVar4);
+    FUN_004c9df0(pTVar2,1);
+    FUN_007cfda0(pTVar3);
   }
   return;
 }
@@ -5140,13 +5141,13 @@ int __stdcall GetGameObjectListByIndex(int index)
 
 {
   DMScriptRoot *pDVar1;
-  int iVar2;
+  undefined *puVar2;
   
   if ((-1 < index) &&
      (pDVar1 = GetDMScriptRoot(), index < *(int *)(*(int *)&pDVar1->field_0x64 + 0xc))) {
     pDVar1 = GetDMScriptRoot();
-    iVar2 = _Collection_GetItem(*(undefined4 *)&pDVar1->field_0x64,index);
-    return iVar2;
+    puVar2 = _Collection_GetItem(*(TCollection_Internal **)&pDVar1->field_0x64,index);
+    return (int)puVar2;
   }
   return 0;
 }

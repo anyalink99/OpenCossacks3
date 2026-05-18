@@ -8193,7 +8193,7 @@ undefined * ResolveTaggedHandle(undefined *root,int packed_handle)
     local_8 = packed_handle & 0x7fff7fff;
     iVar1 = FUN_0078f8e4(*(undefined4 *)(*(int *)(root + 0x4c) + 0x60),(short)local_8);
     if ((iVar1 != 0) && (-1 < (int)local_8)) {
-      iVar2 = _Collection_Count(*(undefined4 *)(iVar1 + 0x30));
+      iVar2 = _Collection_Count(*(TCollection_Internal **)(iVar1 + 0x30));
       if (local_8._2_2_ < iVar2) {
         puVar3 = (undefined *)FUN_007c00f0(*(undefined4 *)(iVar1 + 0x30),local_8._2_2_);
         goto LAB_00706162;
@@ -10736,17 +10736,17 @@ undefined4 _CollectionB_Count(int param_1)
    increments count, returns old count (insertion index). Collection layout: +8 items, +0xc count,
    +0x10 capacity, +0x14 grow_amount. */
 
-int _Collection_Add(int param_1,undefined4 param_2)
+int _Collection_Add(TCollection_Internal *self,undefined *value)
 
 {
   int iVar1;
   
-  iVar1 = *(int *)(param_1 + 0xc);
-  if (iVar1 == *(int *)(param_1 + 0x10)) {
-    _Collection_SetCapacity(param_1,*(int *)(param_1 + 0x10) + *(int *)(param_1 + 0x14));
+  iVar1 = self->count;
+  if (iVar1 == self->capacity) {
+    _Collection_SetCapacity(self,self->capacity + self->grow_amount);
   }
-  *(undefined4 *)(*(int *)(param_1 + 8) + iVar1 * 4) = param_2;
-  *(int *)(param_1 + 0xc) = *(int *)(param_1 + 0xc) + 1;
+  self->items[iVar1] = value;
+  self->count = self->count + 1;
   return iVar1;
 }
 
@@ -10790,10 +10790,10 @@ undefined * _Collection_BaseInit(undefined *param_1,char param_2)
    *(int*)(*(obj+8)+8). Pattern: obj has items-collection at +8, count at +8 of that. 379+ callers
    â CountOf*/CountGroup* delegate here. */
 
-undefined4 _Collection_Count(int param_1)
+int _Collection_Count(TCollection_Internal *self)
 
 {
-  return *(undefined4 *)(*(int *)(param_1 + 8) + 8);
+  return (int)self->items[2];
 }
 
 
@@ -10836,10 +10836,10 @@ undefined * _Collection_Create(undefined *param_1,char param_2)
 /* anonymous-named: Generic Items[i] for the same collection: returns (*(obj+8))[idx]. 333+ callers
    â *ByIndex DWS functions delegate here. */
 
-undefined4 _Collection_GetItem(int param_1,int param_2)
+undefined * _Collection_GetItem(TCollection_Internal *self,int idx)
 
 {
-  return *(undefined4 *)(*(int *)(param_1 + 8) + param_2 * 4);
+  return self->items[idx];
 }
 
 
@@ -10851,20 +10851,20 @@ undefined4 _Collection_GetItem(int param_1,int param_2)
 /* anonymous-named: Bounds-checked Items[i] for a _Collection-like object: if 0 <= idx < count,
    returns items[idx]; else returns 0. 125+ callers. */
 
-undefined4 _Collection_GetItemBounded(int param_1,int param_2)
+undefined * _Collection_GetItemBounded(int param_1,int param_2)
 
 {
   int iVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   
   if (-1 < param_2) {
     iVar1 = _CollectionB_Count(param_1);
     if (param_2 < iVar1) {
-      uVar2 = _Collection_GetItem(*(undefined4 *)(param_1 + 4),param_2);
-      return uVar2;
+      puVar2 = _Collection_GetItem(*(TCollection_Internal **)(param_1 + 4),param_2);
+      return puVar2;
     }
   }
-  return 0;
+  return (undefined *)0x0;
 }
 
 
@@ -10876,7 +10876,7 @@ undefined4 _Collection_GetItemBounded(int param_1,int param_2)
 /* anonymous-named: Returns Count-1 for a collection (Delphi High(Items)). Wraps FUN_00406b74 and
    subtracts 1. 151+ callers. */
 
-int _Collection_HighIndex(void)
+int _Collection_HighIndex(TCollection_Internal *self)
 
 {
   int iVar1;
@@ -10893,28 +10893,28 @@ int _Collection_HighIndex(void)
 /* anonymous-named: Linear search through a _Collection's items: iterate (*(obj+8)) comparing each
    to param_2. Returns 0-based index or -1. 90+ callers. */
 
-int _Collection_IndexOf(int param_1,int param_2)
+int _Collection_IndexOf(TCollection_Internal *self,undefined *value)
 
 {
   int iVar1;
   int iVar2;
-  int *piVar3;
+  undefined **ppuVar3;
   bool bVar4;
   int local_14;
   
-  iVar1 = *(int *)(param_1 + 0xc);
+  iVar1 = self->count;
   bVar4 = iVar1 == 0;
   if (iVar1 < 1) {
     local_14 = -1;
   }
   else {
     iVar2 = iVar1;
-    piVar3 = *(int **)(param_1 + 8);
+    ppuVar3 = self->items;
     do {
       if (iVar2 == 0) break;
       iVar2 = iVar2 + -1;
-      bVar4 = param_2 == *piVar3;
-      piVar3 = piVar3 + 1;
+      bVar4 = value == *ppuVar3;
+      ppuVar3 = ppuVar3 + 1;
     } while (!bVar4);
     if (bVar4) {
       local_14 = (iVar1 - iVar2) + -1;
@@ -10936,15 +10936,15 @@ int _Collection_IndexOf(int param_1,int param_2)
    capacity, truncate +0xc count if it exceeded N. Called from _Collection_Add when count ==
    capacity to grow. */
 
-void _Collection_SetCapacity(int param_1,int param_2)
+void _Collection_SetCapacity(TCollection_Internal *self,int new_capacity)
 
 {
-  if (param_2 != *(int *)(param_1 + 0x10)) {
-    if (param_2 < *(int *)(param_1 + 0xc)) {
-      *(int *)(param_1 + 0xc) = param_2;
+  if (new_capacity != self->capacity) {
+    if (new_capacity < self->count) {
+      self->count = new_capacity;
     }
-    FUN_00402ecc(param_1 + 8,param_2 << 2);
-    *(int *)(param_1 + 0x10) = param_2;
+    FUN_00402ecc(&self->items,new_capacity << 2);
+    self->capacity = new_capacity;
   }
   return;
 }
@@ -11140,10 +11140,10 @@ undefined4 _ParserCollection_Count(int param_1)
 /* anonymous-named: Like _Collection_GetItem but for the Parser collection: items at obj.+0xc. Used
    by ParserGet*ByIndex. */
 
-void _ParserCollection_GetItem(int param_1,undefined4 param_2)
+void _ParserCollection_GetItem(int param_1,int param_2)
 
 {
-  _Collection_GetItem(*(undefined4 *)(param_1 + 0xc),param_2);
+  _Collection_GetItem(*(TCollection_Internal **)(param_1 + 0xc),param_2);
   return;
 }
 
@@ -11482,20 +11482,20 @@ undefined * _ResolveBehaviourHandle(undefined *param_1)
 
 /* anonymous-named: Get state record by index. Returns ptr to state record. */
 
-undefined4 _StateMachine_GetStateByIndex(int param_1,int param_2)
+undefined * _StateMachine_GetStateByIndex(int param_1,int param_2)
 
 {
   int iVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   
   if (-1 < param_2) {
     iVar1 = _StateMachine_GetStateCount(param_1);
     if (param_2 < iVar1) {
-      uVar2 = _Collection_GetItem(*(undefined4 *)(param_1 + 0x14),param_2);
-      return uVar2;
+      puVar2 = _Collection_GetItem(*(TCollection_Internal **)(param_1 + 0x14),param_2);
+      return puVar2;
     }
   }
-  return 0;
+  return (undefined *)0x0;
 }
 
 
@@ -12277,18 +12277,18 @@ void _TGameObject_GetBaseName(int param_1,char **param_2)
 /* anonymous-named: Returns child GameObject at index i: if go.+0x60 (children-list) is non-null,
    delegates to _Collection_GetItem. 114+ callers â TGameObject hierarchy traversal. */
 
-undefined4 _TGameObject_GetChildByIndex(int param_1,undefined4 param_2)
+undefined * _TGameObject_GetChildByIndex(int param_1,int param_2)
 
 {
-  undefined4 uVar1;
+  undefined *puVar1;
   
-  if (*(int *)(param_1 + 0x60) == 0) {
-    uVar1 = 0;
+  if (*(TCollection_Internal **)(param_1 + 0x60) == (TCollection_Internal *)0x0) {
+    puVar1 = (undefined *)0x0;
   }
   else {
-    uVar1 = _Collection_GetItem(*(int *)(param_1 + 0x60),param_2);
+    puVar1 = _Collection_GetItem(*(TCollection_Internal **)(param_1 + 0x60),param_2);
   }
-  return uVar1;
+  return puVar1;
 }
 
 
@@ -12965,7 +12965,7 @@ void _Topology_AddPathGameObject(int param_1,undefined *param_2)
   
   bVar1 = _System_IsClass(param_2,(undefined *)&PTR_FUN_007c31ac);
   if (bVar1) {
-    _Collection_Add(*(undefined4 *)(param_1 + 0x38),param_2);
+    _Collection_Add(*(TCollection_Internal **)(param_1 + 0x38),param_2);
   }
   return;
 }
@@ -13021,7 +13021,7 @@ void _Topology_Build(int param_1)
   _Topology_ComputeConnections(param_1);
   _Topology_ComputeZoneWeights(param_1);
   _Topology_FinalizeZones(param_1,1);
-  local_24 = _Collection_HighIndex(*(undefined4 *)(param_1 + 0x4c));
+  local_24 = _Collection_HighIndex(*(TCollection_Internal **)(param_1 + 0x4c));
   if (-1 < local_24) {
     local_24 = local_24 + 1;
     iVar4 = 0;
@@ -13081,11 +13081,11 @@ void _Topology_BuildZoneGraph(int param_1,int param_2,int param_3,int param_4,in
           cVar1 = FUN_007db1c4(param_1,local_1c,iVar5);
           if ((cVar1 == '\0') &&
              (iVar2 = _Topology_GetCellZoneIndex(param_1,local_1c,iVar5), iVar2 < 0)) {
-            _Collection_HighIndex(*(undefined4 *)(param_1 + 0x4c));
+            _Collection_HighIndex(*(TCollection_Internal **)(param_1 + 0x4c));
             cVar1 = FUN_004a6b30();
             if (cVar1 == '\0') {
               FUN_007dc5ac(param_1);
-              local_c = _Collection_HighIndex(*(undefined4 *)(param_1 + 0x4c));
+              local_c = _Collection_HighIndex(*(TCollection_Internal **)(param_1 + 0x4c));
             }
             else {
               local_c = local_20;
@@ -13159,7 +13159,7 @@ void _Topology_ClassifyTilesIntoZones(int param_1,int param_2,int param_3,int pa
   uint uVar1;
   undefined4 uVar2;
   char cVar3;
-  undefined2 uVar4;
+  int iVar4;
   int iVar5;
   int iVar6;
   int iVar7;
@@ -13168,71 +13168,70 @@ void _Topology_ClassifyTilesIntoZones(int param_1,int param_2,int param_3,int pa
   int iVar10;
   int iVar11;
   int iVar12;
-  int iVar13;
+  undefined2 uVar13;
   undefined2 uStack_6a;
   int local_54;
   
   uVar1 = *(uint *)(param_1 + 0xc);
-  iVar5 = (int)uVar1 >> 1;
+  iVar4 = (int)uVar1 >> 1;
+  if (iVar4 < 0) {
+    iVar4 = iVar4 + (uint)((uVar1 & 1) != 0);
+  }
+  iVar5 = (int)*(uint *)(param_1 + 0xc) >> 1;
   if (iVar5 < 0) {
-    iVar5 = iVar5 + (uint)((uVar1 & 1) != 0);
+    iVar5 = iVar5 + (uint)((*(uint *)(param_1 + 0xc) & 1) != 0);
   }
-  iVar6 = (int)*(uint *)(param_1 + 0xc) >> 1;
-  if (iVar6 < 0) {
-    iVar6 = iVar6 + (uint)((*(uint *)(param_1 + 0xc) & 1) != 0);
-  }
-  iVar7 = *(int *)(param_1 + 4) / (int)uVar1;
-  iVar8 = *(int *)(param_1 + 8) / (int)uVar1;
-  local_54 = _Collection_HighIndex
-                       (*(undefined4 *)(param_1 + 0x4c),*(int *)(param_1 + 8) % (int)uVar1);
+  iVar6 = *(int *)(param_1 + 4) / (int)uVar1;
+  iVar7 = *(int *)(param_1 + 8) / (int)uVar1;
+  local_54 = _Collection_HighIndex(*(TCollection_Internal **)(param_1 + 0x4c));
   if (-1 < local_54) {
     local_54 = local_54 + 1;
-    iVar12 = 0;
+    iVar11 = 0;
     do {
-      iVar13 = *(int *)(*(int *)(param_1 + 0x4c) + iVar12 * 4);
-      if (*(char *)(iVar13 + 0x32) != '\0') {
+      iVar12 = *(int *)(*(int *)(param_1 + 0x4c) + iVar11 * 4);
+      if (*(char *)(iVar12 + 0x32) != '\0') {
+        iVar8 = FUN_00439fec();
         iVar9 = FUN_00439fec();
-        iVar10 = FUN_00439fec();
-        if ((((param_2 <= iVar9) && (iVar9 <= param_5)) && (param_3 <= iVar10)) &&
-           (((iVar10 <= param_4 && (cVar3 = FUN_007db1c4(param_1,iVar9,iVar10), cVar3 == '\0')) &&
-            (iVar11 = _Topology_GetCellZoneIndex(param_1,iVar9,iVar10), iVar11 < 0)))) {
-          _Topology_SetCellZoneIndex(param_1,iVar9,iVar10,(short)iVar12);
-          _Topology_SetCellPathIndex(param_1,iVar9,iVar10,0);
-          *(undefined4 *)(iVar13 + 0x14) = *(undefined4 *)(iVar13 + 0xc);
-          *(undefined4 *)(iVar13 + 0x18) = *(undefined4 *)(iVar13 + 0x10);
+        if ((((param_2 <= iVar8) && (iVar8 <= param_5)) && (param_3 <= iVar9)) &&
+           (((iVar9 <= param_4 && (cVar3 = FUN_007db1c4(param_1,iVar8,iVar9), cVar3 == '\0')) &&
+            (iVar10 = _Topology_GetCellZoneIndex(param_1,iVar8,iVar9), iVar10 < 0)))) {
+          _Topology_SetCellZoneIndex(param_1,iVar8,iVar9,(short)iVar11);
+          _Topology_SetCellPathIndex(param_1,iVar8,iVar9,0);
+          *(undefined4 *)(iVar12 + 0x14) = *(undefined4 *)(iVar12 + 0xc);
+          *(undefined4 *)(iVar12 + 0x18) = *(undefined4 *)(iVar12 + 0x10);
         }
       }
-      iVar12 = iVar12 + 1;
+      iVar11 = iVar11 + 1;
       local_54 = local_54 + -1;
     } while (local_54 != 0);
   }
-  if (-1 < iVar8) {
-    local_54 = iVar8 + 1;
-    iVar8 = 0;
+  if (-1 < iVar7) {
+    local_54 = iVar7 + 1;
+    iVar7 = 0;
     do {
-      if (-1 < iVar7) {
-        iVar13 = iVar7 + 1;
-        iVar12 = 0;
+      if (-1 < iVar6) {
+        iVar12 = iVar6 + 1;
+        iVar11 = 0;
         do {
-          iVar10 = *(int *)(param_1 + 0xc) * iVar12 + iVar5;
-          iVar9 = *(int *)(param_1 + 0xc) * iVar8 + iVar6;
-          if (((param_2 <= iVar10) && (iVar10 <= param_5)) &&
-             ((param_3 <= iVar9 &&
-              (((iVar9 <= param_4 && (cVar3 = FUN_007db1c4(param_1,iVar10,iVar9), cVar3 == '\0')) &&
-               (iVar11 = _Topology_GetCellZoneIndex(param_1,iVar10,iVar9), iVar11 < 0)))))) {
-            iVar11 = FUN_007dc5ac(param_1,(int)((ulonglong)
-                                                ((longlong)*(int *)(param_1 + 0xc) * (longlong)iVar8
+          iVar9 = *(int *)(param_1 + 0xc) * iVar11 + iVar4;
+          iVar8 = *(int *)(param_1 + 0xc) * iVar7 + iVar5;
+          if (((param_2 <= iVar9) && (iVar9 <= param_5)) &&
+             ((param_3 <= iVar8 &&
+              (((iVar8 <= param_4 && (cVar3 = FUN_007db1c4(param_1,iVar9,iVar8), cVar3 == '\0')) &&
+               (iVar10 = _Topology_GetCellZoneIndex(param_1,iVar9,iVar8), iVar10 < 0)))))) {
+            iVar10 = FUN_007dc5ac(param_1,(int)((ulonglong)
+                                                ((longlong)*(int *)(param_1 + 0xc) * (longlong)iVar7
                                                 ) >> 0x20));
-            *(undefined1 *)(iVar11 + 0x32) = 1;
-            uVar4 = _Collection_HighIndex(*(undefined4 *)(param_1 + 0x4c));
-            _Topology_SetCellZoneIndex(param_1,iVar10,iVar9,uVar4);
-            _Topology_SetCellPathIndex(param_1,iVar10,iVar9,0);
+            *(undefined1 *)(iVar10 + 0x32) = 1;
+            iVar10 = _Collection_HighIndex(*(TCollection_Internal **)(param_1 + 0x4c));
+            _Topology_SetCellZoneIndex(param_1,iVar9,iVar8,(short)iVar10);
+            _Topology_SetCellPathIndex(param_1,iVar9,iVar8,0);
           }
-          iVar12 = iVar12 + 1;
-          iVar13 = iVar13 + -1;
-        } while (iVar13 != 0);
+          iVar11 = iVar11 + 1;
+          iVar12 = iVar12 + -1;
+        } while (iVar12 != 0);
       }
-      iVar8 = iVar8 + 1;
+      iVar7 = iVar7 + 1;
       local_54 = local_54 + -1;
     } while (local_54 != 0);
   }
@@ -13240,43 +13239,43 @@ void _Topology_ClassifyTilesIntoZones(int param_1,int param_2,int param_3,int pa
     local_54 = (param_5 - param_2) + 1;
     do {
       if (param_3 <= param_4) {
-        iVar6 = (param_4 - param_3) + 1;
-        iVar5 = param_3;
+        iVar5 = (param_4 - param_3) + 1;
+        iVar4 = param_3;
         do {
-          iVar7 = _Topology_GetCellZoneIndex(param_1,param_2,iVar5);
-          if ((iVar7 < 0) && (cVar3 = FUN_007db1c4(param_1,param_2,iVar5), cVar3 == '\0')) {
-            uVar4 = SUB42(&stack0xfffffffc,0);
+          iVar6 = _Topology_GetCellZoneIndex(param_1,param_2,iVar4);
+          if ((iVar6 < 0) && (cVar3 = FUN_007db1c4(param_1,param_2,iVar4), cVar3 == '\0')) {
+            uVar13 = SUB42(&stack0xfffffffc,0);
             uStack_6a = (undefined2)((uint)&stack0xfffffffc >> 0x10);
-            FUN_007dcd68(param_2 + -1,iVar5);
-            uVar2 = CONCAT22(uStack_6a,uVar4);
-            uVar4 = SUB42(&stack0xfffffffc,0);
+            FUN_007dcd68(param_2 + -1,iVar4);
+            uVar2 = CONCAT22(uStack_6a,uVar13);
+            uVar13 = SUB42(&stack0xfffffffc,0);
             uStack_6a = (undefined2)((uint)&stack0xfffffffc >> 0x10);
-            FUN_007dcd68(param_2 + 1,iVar5,uVar2);
-            uVar2 = CONCAT22(uStack_6a,uVar4);
-            uVar4 = SUB42(&stack0xfffffffc,0);
+            FUN_007dcd68(param_2 + 1,iVar4,uVar2);
+            uVar2 = CONCAT22(uStack_6a,uVar13);
+            uVar13 = SUB42(&stack0xfffffffc,0);
             uStack_6a = (undefined2)((uint)&stack0xfffffffc >> 0x10);
-            FUN_007dcd68(param_2,iVar5 + -1,uVar2);
-            uVar2 = CONCAT22(uStack_6a,uVar4);
-            uVar4 = SUB42(&stack0xfffffffc,0);
+            FUN_007dcd68(param_2,iVar4 + -1,uVar2);
+            uVar2 = CONCAT22(uStack_6a,uVar13);
+            uVar13 = SUB42(&stack0xfffffffc,0);
             uStack_6a = (undefined2)((uint)&stack0xfffffffc >> 0x10);
-            FUN_007dcd68(param_2,iVar5 + 1,uVar2);
-            uVar2 = CONCAT22(uStack_6a,uVar4);
-            uVar4 = SUB42(&stack0xfffffffc,0);
+            FUN_007dcd68(param_2,iVar4 + 1,uVar2);
+            uVar2 = CONCAT22(uStack_6a,uVar13);
+            uVar13 = SUB42(&stack0xfffffffc,0);
             uStack_6a = (undefined2)((uint)&stack0xfffffffc >> 0x10);
-            FUN_007dcd68(param_2 + -1,iVar5 + -1,uVar2);
-            uVar2 = CONCAT22(uStack_6a,uVar4);
-            uVar4 = SUB42(&stack0xfffffffc,0);
+            FUN_007dcd68(param_2 + -1,iVar4 + -1,uVar2);
+            uVar2 = CONCAT22(uStack_6a,uVar13);
+            uVar13 = SUB42(&stack0xfffffffc,0);
             uStack_6a = (undefined2)((uint)&stack0xfffffffc >> 0x10);
-            FUN_007dcd68(param_2 + -1,iVar5 + 1,uVar2);
-            uVar2 = CONCAT22(uStack_6a,uVar4);
-            uVar4 = SUB42(&stack0xfffffffc,0);
+            FUN_007dcd68(param_2 + -1,iVar4 + 1,uVar2);
+            uVar2 = CONCAT22(uStack_6a,uVar13);
+            uVar13 = SUB42(&stack0xfffffffc,0);
             uStack_6a = (undefined2)((uint)&stack0xfffffffc >> 0x10);
-            FUN_007dcd68(param_2 + 1,iVar5 + -1,uVar2);
-            FUN_007dcd68(param_2 + 1,iVar5 + 1,CONCAT22(uStack_6a,uVar4),(short)&stack0xfffffffc);
+            FUN_007dcd68(param_2 + 1,iVar4 + -1,uVar2);
+            FUN_007dcd68(param_2 + 1,iVar4 + 1,CONCAT22(uStack_6a,uVar13),(short)&stack0xfffffffc);
           }
-          iVar5 = iVar5 + 1;
-          iVar6 = iVar6 + -1;
-        } while (iVar6 != 0);
+          iVar4 = iVar4 + 1;
+          iVar5 = iVar5 + -1;
+        } while (iVar5 != 0);
       }
       param_2 = param_2 + 1;
       local_54 = local_54 + -1;
@@ -13391,7 +13390,7 @@ void _Topology_ComputeConnections
   iVar13 = FUN_004a6e54(uVar10,0,*(int *)(param_1 + 8) + -1);
   uVar10 = FUN_00439fbc();
   iVar14 = FUN_004a6e54(uVar10,0,*(int *)(param_1 + 8) + -1);
-  local_28 = _Collection_HighIndex(*(undefined4 *)(param_1 + 0x4c));
+  local_28 = _Collection_HighIndex(*(TCollection_Internal **)(param_1 + 0x4c));
   if (-1 < local_28) {
     local_28 = local_28 + 1;
     local_c = 0;
@@ -13401,7 +13400,7 @@ void _Topology_ComputeConnections
       local_28 = local_28 + -1;
     } while (local_28 != 0);
   }
-  local_28 = _Collection_HighIndex(*(undefined4 *)(param_1 + 0x4c));
+  local_28 = _Collection_HighIndex(*(TCollection_Internal **)(param_1 + 0x4c));
   if (-1 < local_28) {
     local_28 = local_28 + 1;
     local_c = 0;
@@ -13442,7 +13441,7 @@ void _Topology_ComputeConnections
       local_28 = local_28 + -1;
     } while (local_28 != 0);
   }
-  local_28 = _Collection_HighIndex(*(undefined4 *)(param_1 + 0x4c));
+  local_28 = _Collection_HighIndex(*(TCollection_Internal **)(param_1 + 0x4c));
   if (-1 < local_28) {
     local_28 = local_28 + 1;
     local_c = 0;
@@ -13498,7 +13497,7 @@ void _Topology_ComputeConnections
       local_28 = local_28 + -1;
     } while (local_28 != 0);
   }
-  local_28 = _Collection_HighIndex(*(undefined4 *)(param_1 + 0x4c));
+  local_28 = _Collection_HighIndex(*(TCollection_Internal **)(param_1 + 0x4c));
   if (-1 < local_28) {
     local_28 = local_28 + 1;
     local_c = 0;
@@ -13571,7 +13570,7 @@ void _Topology_ComputeZoneWeights(int param_1)
   int iVar1;
   int iVar2;
   
-  iVar1 = _Collection_HighIndex(*(undefined4 *)(param_1 + 0x4c));
+  iVar1 = _Collection_HighIndex(*(TCollection_Internal **)(param_1 + 0x4c));
   if (-1 < iVar1) {
     iVar1 = iVar1 + 1;
     iVar2 = 0;
@@ -13608,19 +13607,19 @@ void _Topology_FinalizeZones(int param_1,char param_2)
   int local_1c;
   int local_14;
   
-  local_14 = _Collection_HighIndex(*(undefined4 *)(param_1 + 0x4c));
+  local_14 = _Collection_HighIndex(*(TCollection_Internal **)(param_1 + 0x4c));
   if (-1 < local_14) {
     do {
       *(undefined1 *)(*(int *)(*(int *)(param_1 + 0x4c) + local_14 * 4) + 0x2f) = 0;
       local_14 = local_14 + -1;
     } while (local_14 != -1);
   }
-  local_1c = _Collection_HighIndex(*(undefined4 *)(param_1 + 0x4c));
+  local_1c = _Collection_HighIndex(*(TCollection_Internal **)(param_1 + 0x4c));
   if (-1 < local_1c) {
     do {
       if ((param_2 != '\0') ||
          (iVar1 = _Collection_HighIndex
-                            (*(undefined4 *)
+                            (*(TCollection_Internal **)
                               (*(int *)(*(int *)(param_1 + 0x4c) + local_1c * 4) + 0x58)), iVar1 < 0
          )) {
         iVar1 = *(int *)(param_1 + 0x30) * 2 + 1;
@@ -13635,7 +13634,7 @@ void _Topology_FinalizeZones(int param_1,char param_2)
         }
         FUN_00406d50(*(int *)(*(int *)(param_1 + 0x4c) + local_1c * 4) + 0x58,&DAT_007d9d7c,1,0);
         local_14 = _Collection_HighIndex
-                             (*(undefined4 *)
+                             (*(TCollection_Internal **)
                                (*(int *)(*(int *)(param_1 + 0x4c) + local_1c * 4) + 0x58));
         if (-1 < local_14) {
           do {
@@ -14004,9 +14003,10 @@ undefined4 _Topology_GetCellZoneIndex(int param_1,int param_2,int param_3)
   int iVar1;
   
   if ((((-1 < param_2) &&
-       (iVar1 = _Collection_HighIndex(*(undefined4 *)(param_1 + 0x44)), param_2 <= iVar1)) &&
-      (-1 < param_3)) &&
-     (iVar1 = _Collection_HighIndex(*(undefined4 *)(*(int *)(param_1 + 0x44) + param_2 * 4)),
+       (iVar1 = _Collection_HighIndex(*(TCollection_Internal **)(param_1 + 0x44)), param_2 <= iVar1)
+       ) && (-1 < param_3)) &&
+     (iVar1 = _Collection_HighIndex
+                        (*(TCollection_Internal **)(*(int *)(param_1 + 0x44) + param_2 * 4)),
      param_3 <= iVar1)) {
     return *(undefined4 *)(*(int *)(*(int *)(param_1 + 0x44) + param_2 * 4) + param_3 * 4);
   }
@@ -14053,7 +14053,7 @@ void _Topology_PostBuildFinalize(int param_1)
   undefined4 local_14;
   undefined4 uStack_10;
   
-  iVar3 = _Collection_HighIndex(*(undefined4 *)(param_1 + 0x4c));
+  iVar3 = _Collection_HighIndex(*(TCollection_Internal **)(param_1 + 0x4c));
   iVar5 = iVar3 + 1;
   if (-1 < iVar3) {
     local_24 = 0;
@@ -14087,7 +14087,7 @@ void _Topology_PostBuildFinalize(int param_1)
             do {
               iVar3 = FUN_004aa618(*(undefined4 *)(param_1 + 0x40),uStack_20);
               iVar4 = _Collection_HighIndex
-                                (*(undefined4 *)
+                                (*(TCollection_Internal **)
                                   (*(int *)(*(int *)(param_1 + 0x4c) + iVar3 * 4) + 0x54));
               if (-1 < iVar4) {
                 do {
@@ -14135,9 +14135,10 @@ void _Topology_SetCellPathIndex(int param_1,int param_2,int param_3,undefined4 p
   int iVar1;
   
   if (-1 < param_2) {
-    iVar1 = _Collection_HighIndex(*(undefined4 *)(param_1 + 0x48));
+    iVar1 = _Collection_HighIndex(*(TCollection_Internal **)(param_1 + 0x48));
     if ((param_2 <= iVar1) && (-1 < param_3)) {
-      iVar1 = _Collection_HighIndex(*(undefined4 *)(*(int *)(param_1 + 0x48) + param_2 * 4));
+      iVar1 = _Collection_HighIndex
+                        (*(TCollection_Internal **)(*(int *)(param_1 + 0x48) + param_2 * 4));
       if (param_3 <= iVar1) {
         *(undefined4 *)(*(int *)(*(int *)(param_1 + 0x48) + param_2 * 4) + param_3 * 4) = param_4;
       }
@@ -14161,9 +14162,10 @@ void _Topology_SetCellZoneIndex(int param_1,int param_2,int param_3,undefined4 p
   int iVar1;
   
   if (-1 < param_2) {
-    iVar1 = _Collection_HighIndex(*(undefined4 *)(param_1 + 0x44));
+    iVar1 = _Collection_HighIndex(*(TCollection_Internal **)(param_1 + 0x44));
     if ((param_2 <= iVar1) && (-1 < param_3)) {
-      iVar1 = _Collection_HighIndex(*(undefined4 *)(*(int *)(param_1 + 0x44) + param_2 * 4));
+      iVar1 = _Collection_HighIndex
+                        (*(TCollection_Internal **)(*(int *)(param_1 + 0x44) + param_2 * 4));
       if (param_3 <= iVar1) {
         *(undefined4 *)(*(int *)(*(int *)(param_1 + 0x44) + param_2 * 4) + param_3 * 4) = param_4;
       }
@@ -14234,7 +14236,7 @@ void _Topology_UpdateRect
     if (*(char *)(*(int *)(local_8 + 0x14) + 100) != '\0') {
       FUN_007d9bf4(*(int *)(local_8 + 0x14));
     }
-    local_98 = _Collection_HighIndex(*(undefined4 *)(local_8 + 0x4c));
+    local_98 = _Collection_HighIndex(*(TCollection_Internal **)(local_8 + 0x4c));
     if (-1 < local_98) {
       local_98 = local_98 + 1;
       iVar11 = 0;
@@ -14246,7 +14248,7 @@ void _Topology_UpdateRect
         local_98 = local_98 + -1;
       } while (local_98 != 0);
     }
-    local_70 = _Collection_HighIndex(*(undefined4 *)(local_8 + 0x4c));
+    local_70 = _Collection_HighIndex(*(TCollection_Internal **)(local_8 + 0x4c));
     local_70 = local_70 + 1;
     local_74 = -1;
     if (local_c <= iVar5) {
@@ -14290,7 +14292,7 @@ void _Topology_UpdateRect
           iVar10 = 0;
           do {
             iVar7 = _Topology_GetCellZoneIndex(local_8,iVar11,iVar10);
-            iVar8 = _Collection_HighIndex(*(undefined4 *)(local_8 + 0x4c));
+            iVar8 = _Collection_HighIndex(*(TCollection_Internal **)(local_8 + 0x4c));
             if ((iVar8 < iVar7) ||
                ((-1 < iVar7 &&
                 (*(char *)(*(int *)(*(int *)(local_8 + 0x4c) + iVar7 * 4) + 0x31) != '\0')))) {
@@ -14328,7 +14330,7 @@ void _Topology_UpdateRect
         if (*(char *)(iVar11 + 0x31) != '\0') {
           FUN_007da3b4(iVar11,&local_38,&local_3c,&local_44,&local_40);
           iVar9 = _Collection_HighIndex
-                            (*(undefined4 *)
+                            (*(TCollection_Internal **)
                               (*(int *)(*(int *)(local_8 + 0x4c) + local_70 * 4) + 0x54));
           if (-1 < iVar9) {
             do {
@@ -14347,7 +14349,7 @@ void _Topology_UpdateRect
     _Topology_ClassifyTilesIntoZones(local_8,local_28,local_2c,local_34,local_30);
     _Topology_BuildZoneGraph(local_8,local_28,local_2c,local_34,local_30);
     _Topology_ComputeConnections(local_8);
-    local_98 = _Collection_HighIndex(*(undefined4 *)(local_8 + 0x4c));
+    local_98 = _Collection_HighIndex(*(TCollection_Internal **)(local_8 + 0x4c));
     if (-1 < local_98) {
       local_98 = local_98 + 1;
       iVar11 = 0;
@@ -14356,7 +14358,7 @@ void _Topology_UpdateRect
         *(undefined1 *)(iVar9 + 0x2c) = 0;
         bVar3 = false;
         if (*(char *)(iVar9 + 0x31) == '\0') {
-          iVar10 = _Collection_HighIndex(*(undefined4 *)(iVar9 + 0x54));
+          iVar10 = _Collection_HighIndex(*(TCollection_Internal **)(iVar9 + 0x54));
           if (-1 < iVar10) {
             iVar10 = iVar10 + 1;
             iVar7 = 0;
@@ -14371,7 +14373,7 @@ void _Topology_UpdateRect
               iVar10 = iVar10 + -1;
             } while (iVar10 != 0);
           }
-          iVar10 = _Collection_HighIndex(*(undefined4 *)(iVar9 + 0x58));
+          iVar10 = _Collection_HighIndex(*(TCollection_Internal **)(iVar9 + 0x58));
           if (-1 < iVar10) {
             iVar10 = iVar10 + 1;
             iVar7 = 0;
@@ -14401,19 +14403,19 @@ void _Topology_UpdateRect
         local_98 = local_98 + -1;
       } while (local_98 != 0);
     }
-    local_98 = _Collection_HighIndex(*(undefined4 *)(local_8 + 0x4c));
+    local_98 = _Collection_HighIndex(*(TCollection_Internal **)(local_8 + 0x4c));
     if (-1 < local_98) {
       local_98 = local_98 + 1;
       iVar11 = 0;
       do {
         iVar9 = *(int *)(*(int *)(local_8 + 0x4c) + iVar11 * 4);
-        iVar10 = _Collection_HighIndex(*(undefined4 *)(iVar9 + 0x54));
+        iVar10 = _Collection_HighIndex(*(TCollection_Internal **)(iVar9 + 0x54));
         if (-1 < iVar10) {
           do {
             if (*(char *)(*(int *)(*(int *)(local_8 + 0x4c) +
                                   *(int *)(*(int *)(iVar9 + 0x54) + iVar10 * 0x1c) * 4) + 0x2c) !=
                 '\0') {
-              iVar7 = _Collection_HighIndex(*(undefined4 *)(iVar9 + 0x54));
+              iVar7 = _Collection_HighIndex(*(TCollection_Internal **)(iVar9 + 0x54));
               *(int *)(iVar9 + 8) = iVar7 + 1;
               if (iVar10 <= iVar7 + -1) {
                 iVar7 = ((iVar7 + -1) - iVar10) + 1;

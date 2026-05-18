@@ -47,11 +47,13 @@ void __stdcall AddFOWObjects(int hnd)
   
   pDVar1 = GetDMScriptRoot();
   puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
-  iVar3 = _Collection_IndexOf(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x118) + 200) + 0x44),hnd);
+  iVar3 = _Collection_IndexOf(*(TCollection_Internal **)
+                               (*(int *)(*(int *)(puVar2 + 0x118) + 200) + 0x44),(undefined *)hnd);
   if (iVar3 == -1) {
     pDVar1 = GetDMScriptRoot();
     puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
-    _Collection_Add(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x118) + 200) + 0x44),hnd);
+    _Collection_Add(*(TCollection_Internal **)(*(int *)(*(int *)(puVar2 + 0x118) + 200) + 0x44),
+                    (undefined *)hnd);
   }
   return;
 }
@@ -72,11 +74,13 @@ void __stdcall AddFOWPlayers(int hnd)
   
   pDVar1 = GetDMScriptRoot();
   puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
-  iVar3 = _Collection_IndexOf(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x118) + 200) + 0x40),hnd);
+  iVar3 = _Collection_IndexOf(*(TCollection_Internal **)
+                               (*(int *)(*(int *)(puVar2 + 0x118) + 200) + 0x40),(undefined *)hnd);
   if (iVar3 == -1) {
     pDVar1 = GetDMScriptRoot();
     puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
-    _Collection_Add(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x118) + 200) + 0x40),hnd);
+    _Collection_Add(*(TCollection_Internal **)(*(int *)(*(int *)(puVar2 + 0x118) + 200) + 0x40),
+                    (undefined *)hnd);
   }
   return;
 }

@@ -3110,7 +3110,7 @@ void FUN_006cdd50(int param_1)
   while( true ) {
     iVar2 = FUN_00406b74(*(undefined4 *)(param_1 + 0x138));
     if (iVar2 < 1) break;
-    iVar2 = _Collection_HighIndex(*(undefined4 *)(param_1 + 0x138));
+    iVar2 = _Collection_HighIndex(*(TCollection_Internal **)(param_1 + 0x138));
     puVar1 = (undefined4 *)(*(int *)(param_1 + 0x138) + iVar2 * 8);
     (*(code *)*puVar1)(puVar1[1],param_1);
     iVar2 = FUN_00406b74(*(undefined4 *)(param_1 + 0x138));

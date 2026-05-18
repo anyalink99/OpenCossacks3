@@ -647,7 +647,7 @@ int __stdcall GetPlayerCountOfGroupsByHandle(int plhandle)
       iVar3 = 0;
     }
     else {
-      iVar3 = _Collection_Count(*(undefined4 *)&pTVar2->field_0x30);
+      iVar3 = _Collection_Count(*(TCollection_Internal **)&pTVar2->field_0x30);
     }
   }
   return iVar3;
@@ -685,7 +685,7 @@ int __stdcall GetPlayerCountOfGroupsByName(char *plname)
     puVar2 = GetPlayersCollection(pTVar1);
     iVar3 = _PlayersCollection_FindByName(puVar2,plname);
     if (iVar3 != 0) {
-      _Collection_Count(*(undefined4 *)(iVar3 + 0x30));
+      _Collection_Count(*(TCollection_Internal **)(iVar3 + 0x30));
     }
   }
   *in_FS_OFFSET = uStack_14;
@@ -1677,12 +1677,12 @@ PlayerAddGroupToArmyByHandle(int plhandle,int armyindex,bool enemyarmy,int group
   DMScriptRoot *pDVar1;
   TPlayer *pTVar2;
   int iVar3;
-  undefined *puVar4;
-  int iVar5;
+  undefined *value;
+  int iVar4;
   
   pDVar1 = GetDMScriptRoot();
   pTVar2 = ValidatePlayerHandle((undefined *)pDVar1,plhandle);
-  iVar5 = -1;
+  iVar4 = -1;
   if (pTVar2 != (TPlayer *)0x0) {
     if (enemyarmy) {
       iVar3 = FUN_0078a03c(*(undefined4 *)&pTVar2->field_0x6c,armyindex);
@@ -1692,20 +1692,20 @@ PlayerAddGroupToArmyByHandle(int plhandle,int armyindex,bool enemyarmy,int group
     }
     if (iVar3 != 0) {
       pDVar1 = GetDMScriptRoot();
-      puVar4 = ResolveTaggedHandle((undefined *)pDVar1,grouphandle);
-      if (puVar4 != (undefined *)0x0) {
-        iVar5 = _Collection_IndexOf(*(undefined4 *)(iVar3 + 8),puVar4);
-        if (iVar5 == -1) {
-          _Collection_Add(*(undefined4 *)(iVar3 + 8),puVar4);
+      value = ResolveTaggedHandle((undefined *)pDVar1,grouphandle);
+      if (value != (undefined *)0x0) {
+        iVar4 = _Collection_IndexOf(*(TCollection_Internal **)(iVar3 + 8),value);
+        if (iVar4 == -1) {
+          _Collection_Add(*(TCollection_Internal **)(iVar3 + 8),value);
         }
         if (!enemyarmy) {
-          *(int *)(puVar4 + 0x154) = armyindex;
+          *(int *)(value + 0x154) = armyindex;
         }
-        iVar5 = _Collection_IndexOf(*(undefined4 *)(iVar3 + 8),puVar4);
+        iVar4 = _Collection_IndexOf(*(TCollection_Internal **)(iVar3 + 8),value);
       }
     }
   }
-  return iVar5;
+  return iVar4;
 }
 
 
@@ -2569,6 +2569,7 @@ void __stdcall SetPlayerRaceIndexByHandle(int plhnd,int raceindex)
 {
   DMScriptRoot *pDVar1;
   TPlayer *pTVar2;
+  TCollection_Internal *self;
   int iVar3;
   undefined4 uVar4;
   undefined *puVar5;
@@ -2580,8 +2581,8 @@ void __stdcall SetPlayerRaceIndexByHandle(int plhnd,int raceindex)
   }
   if (-1 < raceindex) {
     pDVar1 = GetDMScriptRoot();
-    FUN_00710068(pDVar1->submanager);
-    iVar3 = _Collection_Count();
+    self = (TCollection_Internal *)FUN_00710068(pDVar1->submanager);
+    iVar3 = _Collection_Count(self);
     if (raceindex < iVar3) {
       pDVar1 = GetDMScriptRoot();
       uVar4 = FUN_00710068(pDVar1->submanager);

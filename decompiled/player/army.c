@@ -292,7 +292,7 @@ GetPlayerArmyDirectionToGroupByHandle
   DMScriptRoot *pDVar1;
   TPlayer *pTVar2;
   int iVar3;
-  undefined4 uVar4;
+  undefined *puVar4;
   int iVar5;
   float10 in_ST1;
   undefined1 local_3c [12];
@@ -330,9 +330,9 @@ GetPlayerArmyDirectionToGroupByHandle
       if (-1 < iVar5 + -1) {
         local_8 = 0;
         do {
-          uVar4 = _Collection_GetItem(*(undefined4 *)(iVar3 + 8),local_8);
-          FUN_007b3c28(uVar4);
-          FUN_007b40c4(uVar4,local_3c);
+          puVar4 = _Collection_GetItem(*(TCollection_Internal **)(iVar3 + 8),local_8);
+          FUN_007b3c28(puVar4);
+          FUN_007b40c4(puVar4,local_3c);
           FUN_004a23f8(&local_18,local_3c);
           local_8 = local_8 + 1;
           iVar5 = iVar5 + -1;
@@ -1631,7 +1631,7 @@ PlayerArmyCheckLinePointToPoint
   DMScriptRoot *root;
   TPlayer *pTVar1;
   int iVar2;
-  undefined4 uVar3;
+  undefined *puVar3;
   undefined1 unaff_BL;
   undefined4 uVar4;
   float local_1c [3];
@@ -1645,7 +1645,7 @@ PlayerArmyCheckLinePointToPoint
   else {
     iVar2 = FUN_0078a03c(*(undefined4 *)&pTVar1->field_0x68,armyindex);
     if (iVar2 != 0) {
-      if (*(int *)(*(int *)(iVar2 + 8) + 0xc) < 1) {
+      if ((*(TCollection_Internal **)(iVar2 + 8))->count < 1) {
         unaff_BL = 1;
       }
       else {
@@ -1656,8 +1656,8 @@ PlayerArmyCheckLinePointToPoint
         local_1c[1] = 0.0;
         local_1c[2] = y2;
         uVar4 = 0x3f000000;
-        uVar3 = _Collection_GetItem(*(int *)(iVar2 + 8),0);
-        unaff_BL = FUN_007b55d0(uVar3,local_10,local_1c,uVar4);
+        puVar3 = _Collection_GetItem(*(TCollection_Internal **)(iVar2 + 8),0);
+        unaff_BL = FUN_007b55d0(puVar3,local_10,local_1c,uVar4);
       }
     }
   }
@@ -1679,7 +1679,7 @@ bool __stdcall PlayerArmyCheckLineToEnemyArmy(int plhandle,int armyindex,int ene
   TPlayer *pTVar1;
   int iVar2;
   int iVar3;
-  undefined4 uVar4;
+  undefined *puVar4;
   undefined4 uVar5;
   undefined1 local_20 [12];
   undefined4 local_14;
@@ -1705,8 +1705,8 @@ bool __stdcall PlayerArmyCheckLineToEnemyArmy(int plhandle,int armyindex,int ene
         local_c = *(undefined4 *)(iVar2 + 0x8c);
         FUN_00789cdc(iVar3,local_20);
         uVar5 = 0x3f000000;
-        uVar4 = _Collection_GetItem(*(undefined4 *)(iVar2 + 8),0);
-        local_5 = FUN_007b55d0(uVar4,&local_14,local_20,uVar5);
+        puVar4 = _Collection_GetItem(*(TCollection_Internal **)(iVar2 + 8),0);
+        local_5 = FUN_007b55d0(puVar4,&local_14,local_20,uVar5);
       }
     }
   }
@@ -1727,7 +1727,7 @@ bool __stdcall PlayerArmyCheckLineToPoint(int plhandle,int armyindex,bool enemya
   DMScriptRoot *root;
   TPlayer *pTVar1;
   int iVar2;
-  undefined4 uVar3;
+  undefined *puVar3;
   undefined1 unaff_BL;
   undefined4 uVar4;
   float local_1c [3];
@@ -1750,8 +1750,8 @@ bool __stdcall PlayerArmyCheckLineToPoint(int plhandle,int armyindex,bool enemya
         local_1c[1] = 0.0;
         local_1c[2] = y;
         uVar4 = 0x3f000000;
-        uVar3 = _Collection_GetItem(*(undefined4 *)(iVar2 + 8),0);
-        unaff_BL = FUN_007b55d0(uVar3,local_10,local_1c,uVar4);
+        puVar3 = _Collection_GetItem(*(TCollection_Internal **)(iVar2 + 8),0);
+        unaff_BL = FUN_007b55d0(puVar3,local_10,local_1c,uVar4);
       }
     }
   }
@@ -1772,7 +1772,7 @@ int __stdcall PlayerArmyGroupSideLeftRight(int plhandle,int armyindex,bool enemy
   DMScriptRoot *root;
   TPlayer *pTVar1;
   int iVar2;
-  int iVar3;
+  undefined *puVar3;
   int iVar4;
   undefined1 local_40 [4];
   float local_3c;
@@ -1792,12 +1792,12 @@ int __stdcall PlayerArmyGroupSideLeftRight(int plhandle,int armyindex,bool enemy
   if (pTVar1 != (TPlayer *)0x0) {
     iVar2 = FUN_0078a03c(*(undefined4 *)&pTVar1->field_0x68,armyindex);
     if (iVar2 != 0) {
-      iVar3 = _Collection_GetItem(*(undefined4 *)(iVar2 + 8),groupindex);
-      if (iVar3 != 0) {
+      puVar3 = _Collection_GetItem(*(TCollection_Internal **)(iVar2 + 8),groupindex);
+      if (puVar3 != (undefined *)0x0) {
         FUN_00789cdc(iVar2,local_10);
-        local_28 = *(undefined4 *)(iVar3 + 0x48);
-        local_24 = *(undefined4 *)(iVar3 + 0x4c);
-        local_20 = *(undefined4 *)(iVar3 + 0x50);
+        local_28 = *(undefined4 *)(puVar3 + 0x48);
+        local_24 = *(undefined4 *)(puVar3 + 0x4c);
+        local_20 = *(undefined4 *)(puVar3 + 0x50);
         local_1c = *(undefined4 *)(iVar2 + 0x6c);
         local_14 = *(undefined4 *)(iVar2 + 0x74);
         local_18 = 0;
@@ -1879,7 +1879,7 @@ PlayerArmyTestLineToEnemyArmy(int plhandle,int armyindex,int enemyarmyindex,floa
   TPlayer *pTVar1;
   int iVar2;
   int iVar3;
-  undefined4 uVar4;
+  undefined *puVar4;
   undefined4 uVar5;
   float *pfVar6;
   float local_2c [2];
@@ -1909,8 +1909,8 @@ PlayerArmyTestLineToEnemyArmy(int plhandle,int armyindex,int enemyarmyindex,floa
         FUN_00789cdc(iVar3,local_20);
         pfVar6 = local_2c;
         uVar5 = 0x3f000000;
-        uVar4 = _Collection_GetItem(*(undefined4 *)(iVar2 + 8),0);
-        local_5 = FUN_007b59f8(uVar4,&local_14,local_20,uVar5,pfVar6);
+        puVar4 = _Collection_GetItem(*(TCollection_Internal **)(iVar2 + 8),0);
+        local_5 = FUN_007b59f8(puVar4,&local_14,local_20,uVar5,pfVar6);
         *resx = local_2c[0];
         *(undefined4 *)resy = local_24;
       }
@@ -1935,7 +1935,7 @@ PlayerArmyTestLineToPoint(int plhandle,int armyindex,float x,float y,float *resx
   DMScriptRoot *root;
   TPlayer *pTVar2;
   int iVar3;
-  undefined4 uVar4;
+  undefined *puVar4;
   undefined4 uVar5;
   float *pfVar6;
   float local_28 [2];
@@ -1962,8 +1962,8 @@ PlayerArmyTestLineToPoint(int plhandle,int armyindex,float x,float y,float *resx
       _Vector_Init3Reversed_Alt(local_1c);
       pfVar6 = local_28;
       uVar5 = 0x3f000000;
-      uVar4 = _Collection_GetItem(*(undefined4 *)(iVar3 + 8),0);
-      uVar1 = FUN_007b59f8(uVar4,&local_10,local_1c,uVar5,pfVar6);
+      puVar4 = _Collection_GetItem(*(TCollection_Internal **)(iVar3 + 8),0);
+      uVar1 = FUN_007b59f8(puVar4,&local_10,local_1c,uVar5,pfVar6);
       *resx = local_28[0];
       *(undefined4 *)resy = local_20;
     }

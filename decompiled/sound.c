@@ -419,7 +419,7 @@ bool __stdcall SoundManagerPreloadAmbientThreads(void)
         pDVar2 = GetDMScriptRoot();
         uVar4 = FUN_007102a4(pDVar2->submanager);
         iVar5 = FUN_00836280(uVar4,iVar3);
-        iVar6 = _Collection_Count(*(undefined4 *)(iVar5 + 8));
+        iVar6 = _Collection_Count(*(TCollection_Internal **)(iVar5 + 8));
         iVar6 = iVar6 + -1;
         if (-1 < iVar6) {
           do {
@@ -565,7 +565,7 @@ bool __stdcall SoundManagerRequestAmbientThreads(void)
       pDVar1 = GetDMScriptRoot();
       uVar3 = FUN_007102a4(pDVar1->submanager);
       iVar4 = FUN_00836280(uVar3,iVar2);
-      iVar5 = _Collection_Count(*(undefined4 *)(iVar4 + 8));
+      iVar5 = _Collection_Count(*(TCollection_Internal **)(iVar4 + 8));
       iVar5 = iVar5 + -1;
       if (-1 < iVar5) {
         do {
@@ -636,7 +636,7 @@ bool __stdcall SoundManagerUnloadAmbientThreads(void)
       pDVar1 = GetDMScriptRoot();
       uVar3 = FUN_007102a4(pDVar1->submanager);
       iVar4 = FUN_00836280(uVar3,iVar2);
-      iVar5 = _Collection_Count(*(undefined4 *)(iVar4 + 8));
+      iVar5 = _Collection_Count(*(TCollection_Internal **)(iVar4 + 8));
       iVar5 = iVar5 + -1;
       if (-1 < iVar5) {
         do {

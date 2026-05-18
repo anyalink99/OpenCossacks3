@@ -854,7 +854,7 @@ void FUN_005a1f60(undefined4 param_1,undefined4 param_2)
 //   callers: FUN_00615270, FUN_006152d8, FUN_007744cc, SetGUIMiniMapPrimitiveName
 
 
-void FUN_005a1f74(undefined4 param_1,char *param_2)
+void FUN_005a1f74(TCollection_Internal *param_1,char *param_2)
 
 {
   bool bVar1;
@@ -866,7 +866,7 @@ void FUN_005a1f74(undefined4 param_1,char *param_2)
   undefined1 *puStack_20;
   undefined1 *puStack_1c;
   char *local_c;
-  undefined4 local_8;
+  TCollection_Internal *local_8;
   
   puStack_1c = (undefined1 *)0x5a1f8b;
   local_c = param_2;
@@ -1705,7 +1705,7 @@ undefined * FUN_005a4620(undefined *param_1,char param_2)
 //   callers: FUN_005a48d4
 
 
-void FUN_005a4684(undefined4 param_1)
+void FUN_005a4684(TCollection_Internal *param_1)
 
 {
   undefined4 uVar1;
@@ -1741,7 +1741,7 @@ void FUN_005a4684(undefined4 param_1)
 //   callers: FUN_005a47c0, FUN_005a48d4, FUN_005a91c4, FUN_0076c728, GetFormatFontFamilyCount, GetFormatFontFamilyIndexByStyle, GetFormatFontFamilyNameByIndex, GetFormatFontFamilyNameByStyle, ... +16 more
 
 
-void FUN_005a4734(undefined4 param_1,char *param_2)
+void FUN_005a4734(TCollection_Internal *param_1,char *param_2)
 
 {
   bool bVar1;
@@ -1818,7 +1818,7 @@ void FUN_005a47c0(undefined4 param_1,char *param_2)
 //   callers: DebugTextReadByIndex
 
 
-undefined4 FUN_005a4818(undefined4 param_1,int param_2)
+undefined4 FUN_005a4818(TCollection_Internal *param_1,int param_2)
 
 {
   int iVar1;
@@ -1897,7 +1897,7 @@ void FUN_005a4874(undefined4 param_1,undefined4 param_2)
 //   callers: FUN_005a4874
 
 
-void FUN_005a48d4(undefined4 param_1,int param_2)
+void FUN_005a48d4(TCollection_Internal *param_1,int param_2)
 
 {
   undefined *obj;
@@ -2239,7 +2239,7 @@ undefined * FUN_005a55a0(undefined *param_1,char param_2)
 //   callers: FUN_005a5720
 
 
-void FUN_005a560c(undefined4 param_1)
+void FUN_005a560c(TCollection_Internal *param_1)
 
 {
   int iVar1;
@@ -2272,7 +2272,7 @@ void FUN_005a560c(undefined4 param_1)
 //   callers: FUN_005a91c4, FUN_0076c728, GetGUIElementFontHeight, GetGUIElementFontTextFormatRect, GetGUIElementFontTextRect, GetGUIElementFontWideTextFormatRect, GetGUIElementFontWideTextRect, GetGUIFontCharOffsetX, ... +8 more
 
 
-undefined4 FUN_005a566c(undefined4 param_1,char *param_2)
+undefined4 FUN_005a566c(TCollection_Internal *param_1,char *param_2)
 
 {
   bool bVar1;
@@ -2698,7 +2698,7 @@ void FUN_005a65dc(int param_1,int param_2)
 //   callers: FUN_005a6a00
 
 
-void FUN_005a672c(int param_1)
+void FUN_005a672c(TCollection_Internal *param_1)
 
 {
   int iVar1;
@@ -2725,7 +2725,7 @@ void FUN_005a672c(int param_1)
   _System_LStrConcat(iVar1 + 0x10,"DefaultName",local_8);
   FUN_0040c758(iVar1,&local_10);
   _System_LStrConcat(&local_c,&LAB_005a67e4,local_10);
-  uVar3 = FUN_004f1ef4(*(undefined4 *)(param_1 + 0x20),local_c,0);
+  uVar3 = FUN_004f1ef4(*(undefined4 *)(param_1 + 1),local_c,0);
   *(undefined4 *)(iVar1 + 0x1c) = uVar3;
   *in_FS_OFFSET = 0;
   puStack_20 = &LAB_005a67be;
@@ -2785,7 +2785,7 @@ void FUN_005a68a8(undefined4 param_1,undefined4 param_2)
 //   callers: FUN_005a6ba0, GetGUICursorByName, GetGUIDirectCursorByName, GetGUIElementCursorByName
 
 
-undefined4 FUN_005a68c0(undefined4 param_1,int param_2)
+undefined4 FUN_005a68c0(TCollection_Internal *param_1,int param_2)
 
 {
   int iVar1;
@@ -2815,7 +2815,7 @@ undefined4 FUN_005a68c0(undefined4 param_1,int param_2)
 //   callers: GetGUICursorIndexByName, SetGUICursorByName, SetGUIDirectCursorByName, SetGUIElementCursorByName
 
 
-void FUN_005a6908(undefined4 param_1,char *param_2)
+void FUN_005a6908(TCollection_Internal *param_1,char *param_2)
 
 {
   int iVar1;

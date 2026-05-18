@@ -45,7 +45,7 @@ int __stdcall CountGroup(char *playername)
     iVar3 = 0;
   }
   else {
-    iVar3 = _Collection_Count(*(undefined4 *)(iVar3 + 0x30));
+    iVar3 = _Collection_Count(*(TCollection_Internal **)(iVar3 + 0x30));
   }
   return iVar3;
 }
@@ -79,7 +79,7 @@ int __stdcall CountGroupByHandle(int playerhandle)
     iVar3 = 0;
   }
   else {
-    iVar3 = _Collection_Count(*(undefined4 *)&pTVar2->field_0x30);
+    iVar3 = _Collection_Count(*(TCollection_Internal **)&pTVar2->field_0x30);
   }
   return iVar3;
 }
@@ -120,7 +120,7 @@ int __stdcall CountOfAIRegions(void)
   if (puVar1 != (undefined *)0x0) {
     GetDMScriptRoot();
     puVar1 = GetAIRegionManager();
-    iVar2 = _Collection_Count(*(undefined4 *)(puVar1 + 0x34));
+    iVar2 = _Collection_Count(*(TCollection_Internal **)(puVar1 + 0x34));
     return iVar2;
   }
   return 0;

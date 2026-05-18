@@ -5175,12 +5175,12 @@ void FUN_0044b604(undefined4 param_1)
 //   callers: FUN_0044b79c
 
 
-void FUN_0044b614(int param_1,undefined4 param_2)
+void FUN_0044b614(TCollection_Internal *param_1,undefined4 param_2)
 
 {
   int iVar1;
   
-  if (*(char *)(param_1 + 0x1d) != '\0') {
+  if (param_1->field_0x1d != '\0') {
     iVar1 = _Collection_Count(param_1);
     if (1 < iVar1) {
       iVar1 = _Collection_Count(param_1);
@@ -5652,7 +5652,7 @@ char FUN_0044c028(int param_1,int param_2,int *param_3)
   
   local_10 = param_3;
   if (-1 < param_2) {
-    iVar1 = _Collection_Count(*(undefined4 *)(param_1 + 0xd0));
+    iVar1 = _Collection_Count(*(TCollection_Internal **)(param_1 + 0xd0));
     if (param_2 < iVar1) {
       cVar3 = '\x01';
       goto LAB_0044c04c;

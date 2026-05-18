@@ -45,7 +45,7 @@ int FUN_006a9360(undefined4 *param_1,undefined4 param_2,undefined4 param_3,int p
   uStack_8 = param_1[2];
   GetDMScriptRoot();
   puVar2 = GetAIRegionManager();
-  iVar3 = _Collection_Count(*(undefined4 *)(puVar2 + 0x34));
+  iVar3 = _Collection_Count(*(TCollection_Internal **)(puVar2 + 0x34));
   if (-1 < iVar3 + -1) {
     iVar5 = 0;
     do {

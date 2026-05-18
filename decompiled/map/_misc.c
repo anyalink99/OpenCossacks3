@@ -491,7 +491,7 @@ int __stdcall GetMapCollisionTag(float x,float y,bool buselayers)
 
 {
   DMScriptRoot *pDVar1;
-  int iVar2;
+  undefined *puVar2;
   int iVar3;
   int iVar4;
   int iVar5;
@@ -526,18 +526,18 @@ int __stdcall GetMapCollisionTag(float x,float y,bool buselayers)
             iVar3 = 0;
             do {
               pDVar1 = GetDMScriptRoot();
-              iVar2 = _Collection_GetItem(*(undefined4 *)
-                                           (*(int *)(*(int *)(*(int *)(pDVar1->submanager->
-                                                                       path_pool_holder + 4) + 0xc)
-                                                    + local_8 * 4) + local_c * 4),iVar3);
-              if (iVar2 != 0) {
+              puVar2 = _Collection_GetItem(*(TCollection_Internal **)
+                                            (*(int *)(*(int *)(*(int *)(pDVar1->submanager->
+                                                                        path_pool_holder + 4) + 0xc)
+                                                     + local_8 * 4) + local_c * 4),iVar3);
+              if (puVar2 != (undefined *)0x0) {
                 pDVar1 = GetDMScriptRoot();
-                iVar2 = _Collection_GetItem(*(undefined4 *)
-                                             (*(int *)(*(int *)(*(int *)(pDVar1->submanager->
-                                                                         path_pool_holder + 4) + 0xc
-                                                               ) + local_8 * 4) + local_c * 4),iVar3
-                                           );
-                iVar4 = FUN_0043a1f4(iVar4,*(undefined4 *)(iVar2 + 0x14));
+                puVar2 = _Collection_GetItem(*(TCollection_Internal **)
+                                              (*(int *)(*(int *)(*(int *)(pDVar1->submanager->
+                                                                          path_pool_holder + 4) +
+                                                                0xc) + local_8 * 4) + local_c * 4),
+                                             iVar3);
+                iVar4 = FUN_0043a1f4(iVar4,*(undefined4 *)(puVar2 + 0x14));
               }
               iVar3 = iVar3 + 1;
               iVar5 = iVar5 + -1;
@@ -561,11 +561,12 @@ int __stdcall GetMapCollisionTag(float x,float y,bool buselayers)
 int __stdcall GetMapCollisionTagInRadius(float x,float y,int rad,bool buselayers)
 
 {
-  DMScriptRoot *pDVar1;
-  int iVar2;
-  int iVar3;
+  int iVar1;
+  DMScriptRoot *pDVar2;
+  undefined *puVar3;
   int iVar4;
   int iVar5;
+  int iVar6;
   float local_28 [3];
   int local_1c;
   int local_18;
@@ -577,55 +578,56 @@ int __stdcall GetMapCollisionTagInRadius(float x,float y,int rad,bool buselayers
   local_28[0] = x;
   local_28[1] = 0.0;
   local_28[2] = y;
-  pDVar1 = GetDMScriptRoot();
-  FUN_007d9374(*(undefined4 *)(pDVar1->submanager->path_pool_holder + 4),local_28,&local_10);
+  pDVar2 = GetDMScriptRoot();
+  FUN_007d9374(*(undefined4 *)(pDVar2->submanager->path_pool_holder + 4),local_28,&local_10);
   local_8 = 0;
-  iVar3 = -rad;
-  if (iVar3 <= rad) {
+  iVar4 = -rad;
+  if (iVar4 <= rad) {
     local_18 = rad * 2 + 1;
     do {
-      iVar4 = -rad;
-      if (iVar4 <= rad) {
-        iVar5 = rad * 2 + 1;
+      iVar5 = -rad;
+      if (iVar5 <= rad) {
+        iVar6 = rad * 2 + 1;
         do {
-          if (-1 < local_c + iVar3) {
-            pDVar1 = GetDMScriptRoot();
-            if ((local_c + iVar3 < *(int *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 8))
-               && (-1 < local_10 + iVar4)) {
-              pDVar1 = GetDMScriptRoot();
-              if (local_10 + iVar4 <
-                  *(int *)(*(int *)(pDVar1->submanager->path_pool_holder + 4) + 4)) {
-                pDVar1 = GetDMScriptRoot();
+          if (-1 < local_c + iVar4) {
+            pDVar2 = GetDMScriptRoot();
+            if ((local_c + iVar4 < *(int *)(*(int *)(pDVar2->submanager->path_pool_holder + 4) + 8))
+               && (-1 < local_10 + iVar5)) {
+              pDVar2 = GetDMScriptRoot();
+              if (local_10 + iVar5 <
+                  *(int *)(*(int *)(pDVar2->submanager->path_pool_holder + 4) + 4)) {
+                pDVar2 = GetDMScriptRoot();
                 local_8 = FUN_0043a1f4(local_8,*(undefined4 *)
-                                                (*(int *)(*(int *)(*(int *)(*(int *)(pDVar1->
+                                                (*(int *)(*(int *)(*(int *)(*(int *)(pDVar2->
                                                   submanager->path_pool_holder + 4) + 0xc) +
-                                                  (local_c + iVar3) * 4) + (local_10 + iVar4) * 4) +
+                                                  (local_c + iVar4) * 4) + (local_10 + iVar5) * 4) +
                                                 0x1c));
                 if (buselayers) {
-                  pDVar1 = GetDMScriptRoot();
-                  iVar2 = *(int *)(*(int *)(*(int *)(*(int *)(*(int *)(pDVar1->submanager->
+                  pDVar2 = GetDMScriptRoot();
+                  iVar1 = *(int *)(*(int *)(*(int *)(*(int *)(*(int *)(pDVar2->submanager->
                                                                        path_pool_holder + 4) + 0xc)
-                                                    + (local_c + iVar3) * 4) +
-                                           (local_10 + iVar4) * 4) + 0xc);
-                  if (-1 < iVar2 + -1) {
+                                                    + (local_c + iVar4) * 4) +
+                                           (local_10 + iVar5) * 4) + 0xc);
+                  if (-1 < iVar1 + -1) {
                     local_14 = 0;
-                    local_1c = iVar2;
+                    local_1c = iVar1;
                     do {
-                      pDVar1 = GetDMScriptRoot();
-                      iVar2 = _Collection_GetItem(*(undefined4 *)
-                                                   (*(int *)(*(int *)(*(int *)(pDVar1->submanager->
-                                                                               path_pool_holder + 4)
-                                                                     + 0xc) + (local_c + iVar3) * 4)
-                                                   + (local_10 + iVar4) * 4),local_14);
-                      if (iVar2 != 0) {
-                        pDVar1 = GetDMScriptRoot();
-                        iVar2 = _Collection_GetItem(*(undefined4 *)
-                                                     (*(int *)(*(int *)(*(int *)(pDVar1->submanager
-                                                                                 ->path_pool_holder
-                                                                                + 4) + 0xc) +
-                                                              (local_c + iVar3) * 4) +
-                                                     (local_10 + iVar4) * 4),local_14);
-                        local_8 = FUN_0043a1f4(local_8,*(undefined4 *)(iVar2 + 0x14));
+                      pDVar2 = GetDMScriptRoot();
+                      puVar3 = _Collection_GetItem(*(TCollection_Internal **)
+                                                    (*(int *)(*(int *)(*(int *)(pDVar2->submanager->
+                                                                                path_pool_holder + 4
+                                                                               ) + 0xc) +
+                                                             (local_c + iVar4) * 4) +
+                                                    (local_10 + iVar5) * 4),local_14);
+                      if (puVar3 != (undefined *)0x0) {
+                        pDVar2 = GetDMScriptRoot();
+                        puVar3 = _Collection_GetItem(*(TCollection_Internal **)
+                                                      (*(int *)(*(int *)(*(int *)(pDVar2->submanager
+                                                                                  ->path_pool_holder
+                                                                                 + 4) + 0xc) +
+                                                               (local_c + iVar4) * 4) +
+                                                      (local_10 + iVar5) * 4),local_14);
+                        local_8 = FUN_0043a1f4(local_8,*(undefined4 *)(puVar3 + 0x14));
                       }
                       local_14 = local_14 + 1;
                       local_1c = local_1c + -1;
@@ -635,11 +637,11 @@ int __stdcall GetMapCollisionTagInRadius(float x,float y,int rad,bool buselayers
               }
             }
           }
-          iVar4 = iVar4 + 1;
-          iVar5 = iVar5 + -1;
-        } while (iVar5 != 0);
+          iVar5 = iVar5 + 1;
+          iVar6 = iVar6 + -1;
+        } while (iVar6 != 0);
       }
-      iVar3 = iVar3 + 1;
+      iVar4 = iVar4 + 1;
       local_18 = local_18 + -1;
     } while (local_18 != 0);
   }
@@ -1898,27 +1900,26 @@ GetMapNeeded(char **filen,char *zonen,char *presetn,int *w,int h,int c,int k0,in
 int __stdcall GetMapNextUniqId(void)
 
 {
-  undefined4 uVar1;
+  int iVar1;
   DMScriptRoot *pDVar2;
   undefined *puVar3;
-  int iVar4;
   
   pDVar2 = GetDMScriptRoot();
   puVar3 = GetSoundManager((undefined *)pDVar2->submanager);
   if (0 < *(int *)(puVar3 + 0x198)) {
     pDVar2 = GetDMScriptRoot();
     puVar3 = GetSoundManager((undefined *)pDVar2->submanager);
-    iVar4 = *(int *)(puVar3 + 0x198);
+    iVar1 = *(int *)(puVar3 + 0x198);
     pDVar2 = GetDMScriptRoot();
     puVar3 = GetSoundManager((undefined *)pDVar2->submanager);
-    if (iVar4 < *(int *)(*(int *)(puVar3 + 400) + 0xc)) {
+    if (iVar1 < *(int *)(*(int *)(puVar3 + 400) + 0xc)) {
       pDVar2 = GetDMScriptRoot();
       puVar3 = GetSoundManager((undefined *)pDVar2->submanager);
-      uVar1 = *(undefined4 *)(puVar3 + 0x198);
+      iVar1 = *(int *)(puVar3 + 0x198);
       pDVar2 = GetDMScriptRoot();
       puVar3 = GetSoundManager((undefined *)pDVar2->submanager);
-      iVar4 = _Collection_GetItem(*(undefined4 *)(puVar3 + 400),uVar1);
-      if (iVar4 == 0) {
+      puVar3 = _Collection_GetItem(*(TCollection_Internal **)(puVar3 + 400),iVar1);
+      if (puVar3 == (undefined *)0x0) {
         pDVar2 = GetDMScriptRoot();
         puVar3 = GetSoundManager((undefined *)pDVar2->submanager);
         return *(int *)(puVar3 + 0x198);
@@ -2627,7 +2628,6 @@ int __stdcall MapUniqueGOListByIndex(int index)
 {
   DMScriptRoot *pDVar1;
   undefined *puVar2;
-  int iVar3;
   
   if (0 < index) {
     pDVar1 = GetDMScriptRoot();
@@ -2635,8 +2635,8 @@ int __stdcall MapUniqueGOListByIndex(int index)
     if (index < *(int *)(*(int *)(puVar2 + 400) + 0xc)) {
       pDVar1 = GetDMScriptRoot();
       puVar2 = GetSoundManager((undefined *)pDVar1->submanager);
-      iVar3 = _Collection_GetItem(*(undefined4 *)(puVar2 + 400),index);
-      return iVar3;
+      puVar2 = _Collection_GetItem(*(TCollection_Internal **)(puVar2 + 400),index);
+      return (int)puVar2;
     }
   }
   return 0;

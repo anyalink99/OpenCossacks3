@@ -50,7 +50,7 @@ int __stdcall GUIGetDataViewerZoneCount(void)
   
   pDVar1 = GetDMScriptRoot();
   puVar2 = GetUIRootManager((undefined *)pDVar1->submanager);
-  iVar3 = _Collection_Count(*(undefined4 *)(*(int *)(puVar2 + 0xe8) + 0xb8));
+  iVar3 = _Collection_Count(*(TCollection_Internal **)(*(int *)(puVar2 + 0xe8) + 0xb8));
   return iVar3;
 }
 

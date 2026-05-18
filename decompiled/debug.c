@@ -170,23 +170,24 @@ void __stdcall DebugDrawClean(char *name)
 
 {
   bool bVar1;
-  int iVar2;
-  int iVar3;
+  undefined *puVar2;
+  int idx;
   
   if ((DAT_008fa4dc != 0) &&
-     (iVar3 = *(int *)(*(int *)(*(int *)(DAT_008fa4dc + 0xf8) + 0x48) + 0xc) + -1, -1 < iVar3)) {
+     (idx = *(int *)(*(int *)(*(int *)(DAT_008fa4dc + 0xf8) + 0x48) + 0xc) + -1, -1 < idx)) {
     do {
       if (name == (char *)0x0) {
 LAB_006ebd7f:
-        FUN_0089e128(*(undefined4 *)(*(int *)(DAT_008fa4dc + 0xf8) + 0x48),iVar3);
+        FUN_0089e128(*(undefined4 *)(*(int *)(DAT_008fa4dc + 0xf8) + 0x48),idx);
       }
       else {
-        iVar2 = _Collection_GetItem(*(undefined4 *)(*(int *)(DAT_008fa4dc + 0xf8) + 0x48),iVar3);
-        bVar1 = _System_LStrEqu(*(char **)(iVar2 + 0x2c),name);
+        puVar2 = _Collection_GetItem(*(TCollection_Internal **)
+                                      (*(int *)(DAT_008fa4dc + 0xf8) + 0x48),idx);
+        bVar1 = _System_LStrEqu(*(char **)(puVar2 + 0x2c),name);
         if (bVar1) goto LAB_006ebd7f;
       }
-      iVar3 = iVar3 + -1;
-    } while (iVar3 != -1);
+      idx = idx + -1;
+    } while (idx != -1);
   }
   return;
 }
@@ -206,7 +207,7 @@ DebugDrawLine(char *name,float x1,float y1,float z1,float x2,float y2,float z2,f
 
 {
   DMScriptRoot *pDVar1;
-  int iVar2;
+  undefined *value;
   
   if (DAT_008fa4dc == 0) {
     DAT_008fa4dc = FUN_006ebbe0(&PTR_FUN_006eb5a4,1,0);
@@ -214,19 +215,19 @@ DebugDrawLine(char *name,float x1,float y1,float z1,float x2,float y2,float z2,f
     FUN_00883154(DAT_008fa4dc,
                  *(undefined4 *)(*(int *)(*(int *)&pDVar1->submanager->field_0x50 + 0x88) + 0x28));
   }
-  iVar2 = _System_FinallyHandler(&DAT_006eb4d4,1);
-  _System_LStrAsg((char **)(iVar2 + 0x2c),name);
-  *(float *)(iVar2 + 4) = x1;
-  *(float *)(iVar2 + 8) = y1;
-  *(float *)(iVar2 + 0xc) = z1;
-  *(float *)(iVar2 + 0x10) = x2;
-  *(float *)(iVar2 + 0x14) = y2;
-  *(float *)(iVar2 + 0x18) = z2;
-  *(float *)(iVar2 + 0x1c) = r;
-  *(float *)(iVar2 + 0x20) = g;
-  *(float *)(iVar2 + 0x24) = b;
-  *(undefined4 *)(iVar2 + 0x28) = 0x3f800000;
-  _Collection_Add(*(undefined4 *)(*(int *)(DAT_008fa4dc + 0xf8) + 0x48),iVar2);
+  value = (undefined *)_System_FinallyHandler(&DAT_006eb4d4,1);
+  _System_LStrAsg((char **)(value + 0x2c),name);
+  *(float *)(value + 4) = x1;
+  *(float *)(value + 8) = y1;
+  *(float *)(value + 0xc) = z1;
+  *(float *)(value + 0x10) = x2;
+  *(float *)(value + 0x14) = y2;
+  *(float *)(value + 0x18) = z2;
+  *(float *)(value + 0x1c) = r;
+  *(float *)(value + 0x20) = g;
+  *(float *)(value + 0x24) = b;
+  *(undefined4 *)(value + 0x28) = 0x3f800000;
+  _Collection_Add(*(TCollection_Internal **)(*(int *)(DAT_008fa4dc + 0xf8) + 0x48),value);
   return;
 }
 

@@ -3692,8 +3692,8 @@ int * FUN_005060a0(int *param_1,char param_2,int param_3)
   param_1[2] = param_3;
   param_1[5] = -1;
   (**(code **)(*param_1 + 0xc))(param_1,0);
-  if (param_1[2] != 0) {
-    _Collection_Add(param_1[2],param_1);
+  if ((TCollection_Internal *)param_1[2] != (TCollection_Internal *)0x0) {
+    _Collection_Add((TCollection_Internal *)param_1[2],(undefined *)param_1);
   }
   if (cVar1 != '\0') {
     _System_FinalizeRecord((undefined *)param_1);
@@ -7542,7 +7542,7 @@ void FUN_0050cf2c(int param_1,int param_2)
          puVar4[(uint)bVar6 * -2 + 1];
     FUN_0089667c(param_2,&stack0xffffffcc,"ColorOuter",4);
     local_10 = FUN_00895430(param_2,"LifeColors");
-    iVar2 = _Collection_Count(*(undefined4 *)(param_1 + 0x88));
+    iVar2 = _Collection_Count(*(TCollection_Internal **)(param_1 + 0x88));
     if (-1 < iVar2 + -1) {
       iVar5 = 0;
       local_24 = iVar2;
