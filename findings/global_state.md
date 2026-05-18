@@ -12,8 +12,20 @@
 
 ## 1. `DMScriptRoot` — корень всех цепочек
 
-Singleton TdwsUnit с pascal-именем `'DMScript'`. Возвращается
-`GetDMScriptRoot` (`0x705944`). Хранится в `DAT_00905134`.
+Singleton TdwsUnit (DWScript component) с pascal-именем `'DMScript'`.
+Возвращается `GetDMScriptRoot` (`0x705944`). Хранится в `DAT_00905134`.
+
+> **Что лежит до +0x4c.** Диапазон `+0x0..+0x4b` — это **framework-поля
+> TdwsUnit + ancestor'ы** (TComponent → TPersistent → TObject). По
+> исходникам DWScript master (`Source/dwsComp.pas`, class `TdwsUnit =
+> class(TdwsAbstractStaticUnit)`, ~стр. 1267): 18 private-полей
+> (FArrays, FClasses, FConstants, FEnumerations, FSets, FForwards,
+> FFunctions, FDelegates, FInstances, FRecords, FInterfaces,
+> FSynonyms, FVariables, FOperators, FTable, FOnAfterInitUnitTable,
+> FParseName, FDependencies) + TComponent base. Точные byte-offset'ы
+> зависят от версии DWS, скомпилированной в `cossacks.exe`, и для
+> gameplay-анализа не нужны — GSC не читает эти поля напрямую, **весь
+> кастомный код у них с `+0x4c`**.
 
 | Offset | Тип | Что | Где разобрано |
 |---:|---|---|---|

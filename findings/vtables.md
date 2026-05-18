@@ -146,6 +146,23 @@ _TObject_Free(behaviour);
 Чтобы найти VMT нового класса: открой `Validate{Class}Handle` в Ghidra,
 посмотри на второй аргумент `_System_IsClass` — это VMT.
 
+## Зарегистрированные struct'ы VMT в `/Cossacks/`
+
+| Struct | Заполненные слоты | Назначение |
+|---|---|---|
+| `TGameObject_VTable` | +0x04 Destroy, +0x30 Progress, +0xa4 AfterPositionChanged, +0xa8 BeforePositionChanged | Применён к `TGameObject.+0x0` — calls автоматически декомпилируются как `go->vtable->Method()` |
+| `TBehaviour_VTable` | +0x54 GetIntProperty, +0x58 GetFloatProperty | Полиморфные property-методы |
+| `TThread_VTable` | +0x04 Execute | Универсальный Delphi-стандарт |
+| `TStateMachine_VTable` | **+0x04 Destroy (skeleton)** | Готов для добавления (ExecuteState, SwitchToState и др. — по мере открытий) |
+| `TPlayer_VTable` | **+0x04 Destroy (skeleton)** | Готов для добавления |
+| `TAIRegion_VTable` | **+0x04 Destroy (skeleton)** | Готов для добавления |
+
+Skeleton-vtable'ы определены без заполненных слотов — это пустая
+шаблонная структура с правильным именем и базовым `Destroy`. Когда
+тематическая сессия натыкается на virtual call на этом классе, **сразу
+добавляет в `tooling/TypeStructs.py`** новый слот в соответствующий
+`T*_VTable` + обновляет здесь.
+
 ## Перекрёстные ссылки
 
 - `findings/struct_layouts.md` §6 (TGameObject), §8a (TPlayer), §4 (TStateMachine)

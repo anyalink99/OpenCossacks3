@@ -43,42 +43,47 @@ if "%1"=="sync" (
     )
 )
 
-echo === 1/8 NameKnownAnonymous ===
+echo === 1/9 NameKnownAnonymous ===
 call "%GHIDRA%" "%PROJDIR%" %PROJNAME% -process %BIN% -noanalysis ^
     -scriptPath "%SCRIPTS%" -postScript NameKnownAnonymous.py
 if errorlevel 1 goto fail
 
-echo === 2/8 TypeStructs ===
+echo === 2/9 TypeStructs ===
 call "%GHIDRA%" "%PROJDIR%" %PROJNAME% -process %BIN% -noanalysis ^
     -scriptPath "%SCRIPTS%" -postScript TypeStructs.py
 if errorlevel 1 goto fail
 
-echo === 3/8 TypeRTLHelpers ===
+echo === 3/9 TypeRTLHelpers ===
 call "%GHIDRA%" "%PROJDIR%" %PROJNAME% -process %BIN% -noanalysis ^
     -scriptPath "%SCRIPTS%" -postScript TypeRTLHelpers.py
 if errorlevel 1 goto fail
 
-echo === 4/8 ExportDWSFunctions (named_functions.json) ===
+echo === 4/9 ExportDWSFunctions (named_functions.json) ===
 call "%GHIDRA%" "%PROJDIR%" %PROJNAME% -process %BIN% -noanalysis ^
     -scriptPath "%SCRIPTS%" -postScript ExportDWSFunctions.py
 if errorlevel 1 goto fail
 
-echo === 5/8 ExportAnonymousCandidates (anonymous_candidates.json) ===
+echo === 5/9 ExportAnonymousCandidates (anonymous_candidates.json) ===
 call "%GHIDRA%" "%PROJDIR%" %PROJNAME% -process %BIN% -noanalysis ^
     -scriptPath "%SCRIPTS%" -postScript ExportAnonymousCandidates.py
 if errorlevel 1 goto fail
 
-echo === 6/8 CategoriseNamedFunctions (function_categories.json) ===
+echo === 6/9 CategoriseNamedFunctions (function_categories.json) ===
 call "%GHIDRA%" "%PROJDIR%" %PROJNAME% -process %BIN% -noanalysis ^
     -scriptPath "%SCRIPTS%" -postScript CategoriseNamedFunctions.py
 if errorlevel 1 goto fail
 
-echo === 7/8 ExportXrefs (xrefs.json) ===
+echo === 7/9 ExportXrefs (xrefs.json) ===
 call "%GHIDRA%" "%PROJDIR%" %PROJNAME% -process %BIN% -noanalysis ^
     -scriptPath "%SCRIPTS%" -postScript ExportXrefs.py
 if errorlevel 1 goto fail
 
-echo === 8/8 BuildFunctionIndex (functions.md) ===
+echo === 8/9 ExportGlobalRefs (data_globals.json) ===
+call "%GHIDRA%" "%PROJDIR%" %PROJNAME% -process %BIN% -noanalysis ^
+    -scriptPath "%SCRIPTS%" -postScript ExportGlobalRefs.py
+if errorlevel 1 goto fail
+
+echo === 9/9 BuildFunctionIndex (functions.md) ===
 python "%SCRIPTS%\BuildFunctionIndex.py"
 if errorlevel 1 goto fail
 

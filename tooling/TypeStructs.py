@@ -429,6 +429,27 @@ def main():
     print("Defined TThread_VTable (size 0x40):")
     print("  +0x04 fnptr  Execute  (universal Delphi TThread Execute entry)")
 
+    # Vtable shells for classes whose virtual slots we know about but haven't
+    # enumerated in full. At minimum Destroy at +0x04 (Delphi standard).
+    # Populate further as findings/vtables.md picks up new slots.
+    tsm_vmt = get_or_create_struct(dtm, "/Cossacks", "TStateMachine_VTable", 0x100)
+    add_field(tsm_vmt, 0x04, PointerDataType(), "Destroy")
+    print()
+    print("Defined TStateMachine_VTable (size 0x100, skeleton):")
+    print("  +0x04 fnptr  Destroy  (Delphi standard; add more slots as discovered)")
+
+    tplayer_vmt = get_or_create_struct(dtm, "/Cossacks", "TPlayer_VTable", 0x100)
+    add_field(tplayer_vmt, 0x04, PointerDataType(), "Destroy")
+    print()
+    print("Defined TPlayer_VTable (size 0x100, skeleton):")
+    print("  +0x04 fnptr  Destroy  (Delphi standard; add more slots as discovered)")
+
+    tair_vmt = get_or_create_struct(dtm, "/Cossacks", "TAIRegion_VTable", 0x100)
+    add_field(tair_vmt, 0x04, PointerDataType(), "Destroy")
+    print()
+    print("Defined TAIRegion_VTable (size 0x100, skeleton):")
+    print("  +0x04 fnptr  Destroy  (Delphi standard; add more slots as discovered)")
+
     # Apply vtable type to TGameObject.+0x0 (the vtable pointer field).
     # This makes calls like (*go->vtable->Progress)() decompile naturally.
     tgo_vmt_dt = dtm.getDataType("/Cossacks/TGameObject_VTable")

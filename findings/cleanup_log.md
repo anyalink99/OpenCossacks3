@@ -8,6 +8,100 @@
 Каждая запись — что сделано, какими скриптами, какой эффект до/после
 на примере.
 
+## 2026-05-18 (поздний) — Инфра-капстоун: измерения, cascade-typing, vtable structs
+
+Серия сессий по «причёсыванию шума» в декомпиляциях + установка
+базы для тематических раскопок без re-discovery workflow'а.
+
+### Главное событие — cascade `GetDMScriptRoot → DMScriptRoot*`
+
+Одной правильной сигнатурой убрали **38.1% raw field accesses** в
+названных декомпиляциях (6132 → 3795). Конкретно `+0x4c`
+(`DMScriptRoot.submanager`) упал с 2201 до 102 occurrences. Это
+валидировало стратегию «типизируй корневые getter'ы — остальное
+распространяется само».
+
+Дальнейшие типизации (TCollection_Internal struct + 6 сигнатур)
+дали ещё -1.8%. Easy cascade'ы saturated, дальше прогресс per-theme.
+
+### Добавлено
+
+**Tooling:**
+- `apply_all.bat` — единая точка входа: NameKnown → TypeStructs →
+  TypeRTLHelpers → 4 export'а → ExportGlobalRefs → BuildFunctionIndex
+  (9 шагов, 2-3 мин). Заменяет ручную последовательность headless'ов.
+- `DetectFieldOffsets.py` + `derived/field_offsets.md` — частотная
+  карта raw `*(type *)(... + 0xNN)` паттернов.
+- `DetectVtableCalls.py` + `derived/vtable_calls.md` — то же для
+  vtable-вызовов.
+- `ExportGlobalRefs.py` + `derived/data_globals.json` — top-500
+  DAT-globals по refcount (7397 всего).
+- `ExportXrefs.py` + `derived/xrefs.json` — call graph.
+- `BuildFunctionIndex.py` + `derived/functions.md` — browsable
+  markdown индекс по бакетам.
+
+**Новые typed structs в `/Cossacks/`:**
+- TGameSubManager (cadencer, record_mgr, players, mapgen, MapRequest).
+- TRecordManager (write_stream/read_stream).
+- TCollection_Internal (cossacks-specific TList: +8 items, +0xc count,
+  +0x10 cap, +0x14 grow).
+- TGameObject_VTable / TBehaviour_VTable / TThread_VTable — populated.
+- TStateMachine_VTable / TPlayer_VTable / TAIRegion_VTable — skeleton.
+
+**Сигнатуры (TypeRTLHelpers):**
+- `GetDMScriptRoot → DMScriptRoot*` (THE cascade)
+- `GetPlayersCollection(TGameSubManager*)`
+- `_Collection_*` family — все принимают `TCollection_Internal*`
+
+**Найдено + названо ~40 анонимных функций** (RTL helpers, Collection
+family, vector ops, _TGameObject children helpers, TThread descendants,
+Topology phases). Покрытие: 5732 → 5769 (+37).
+
+**Decompiled state:**
+- 26 MB декомпиляций в репо (15 326 анонимных в `_anonymous/<addr>.c`,
+  все 5769 именованных в bucket'ах, `_scratch/` архив запросов).
+- DecompileAll прогнан дважды для refresh.
+
+**Findings docs (новые/обновлённые):**
+- `findings/global_state.md` — навигационный хаб DMScriptRoot +
+  DAT-globals + VMT-адреса; footnote про TdwsUnit framework (по
+  DWScript source `dwsComp.pas`).
+- `findings/vtables.md` — описание заполненных + skeleton vtable
+  struct'ов.
+- `findings/data_globals_registry.md` — roadmap для именования globals.
+- `findings/decompilation_handbook.md` §11 — методология именования
+  FUN_xxx (6 сигналов, anti-patterns, iteration policy).
+- `findings/threading_model.md`, `findings/collision_and_cadencer.md`,
+  `findings/pathfinding.md` (extended) — три тематических deep-dive'а
+  закрыли вопросы по нагрузке ядер, quantum tunneling, юнитам в воду.
+
+### Что НЕ удалось
+
+- **Big-bang noise reduction после первого cascade'а** — easy gains
+  кончились. Следующие проходы дают -2..-5% за typing batch.
+- **DAT_xxx massive naming** — это per-symbol работа. Сделана
+  только инфра + 7 опознанных глобалов; top-30 candidates в
+  `data_globals_registry.md` как roadmap.
+- **Точная типизация TdwsUnit полей (+0x0..+0x4b)** — без version-
+  matched DWS-сборки точные byte offset'ы не воспроизвести; не нужно
+  для gameplay-анализа.
+
+### Метрика читабельности
+
+- Named functions: 5732 → **5769** (27.4% coverage).
+- Typed structs: 9 → **17** (вкл. 6 vtable struct'ов).
+- Raw field accesses в named bucket'ах: **6132 → 3728 (-39.2%)**.
+- `apply_all.bat` атомарно собирает всё за 2-3 минуты.
+
+### Готовность к тематическим раскопкам
+
+Инфра в состоянии где **любая тематическая сессия не требует prep-work**:
+выбираешь тему → `run_decompile.bat` → анализ → правки в
+`NameKnownAnonymous.py` / `TypeStructs.py` → `apply_all.bat` → коммит.
+Per-session наименование структур и vtable-слотов происходит как
+побочный продукт самой раскопки.
+
+
 ## 2026-05-18 — Первый cleanup-проход + self-correction по RNG
 
 Большая инфраструктурная сессия в два захода. Сначала — типизация
