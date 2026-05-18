@@ -1,18 +1,27 @@
 # -*- coding: utf-8 -*-
-# Bulk-decompile every named function, aggregating per bucket into a single .c.
+# Bulk-decompile EVERY function in the binary — both named and anonymous —
+# aggregating into bucketed .c files for offline grep/browse.
 #
-# Reads derived/function_categories.json. For each bucket (e.g.
-# `game/object/track`) writes ONE file `decompiled/game/object/track.c`
-# containing all functions of that bucket, with a table-of-contents at the top
-# and metadata headers before each function body.
+# Named functions (~5732 currently) go to per-semantic-bucket files:
+#   decompiled/game/object/track.c     (~145 such files)
+# Reads derived/function_categories.json for the bucket mapping.
 #
-# Result: ~145 .c files instead of 5618. Easier to browse — one file per
-# semantic cluster. Per-function lookup via grep or Read-with-offset.
+# Anonymous FUN_xxxxxxxx functions (~15327 currently) go to per-address-range
+# files in decompiled/_anonymous/:
+#   decompiled/_anonymous/0040.c       (functions in 0x00400000..0x0040ffff)
+#   decompiled/_anonymous/0070.c
+#   ...                                (~10 such files)
+# Critical for: (1) grepping anonymous bodies for a string/pattern,
+# (2) preserving the BEFORE-state when we rename FUN_xxx, (3) closing the
+# "where are anonymous functions stored?" gap.
+#
+# Each function block has a banner with addr/body-size/caller-callee counts
+# + a TOC at the top of the file.
 #
 # Re-runnable. Wipes existing decompiled/ tree first (so removed/renamed
 # functions don't leave stale files).
 #
-# Takes ~5-10 minutes for ~5600 functions.
+# Takes ~15-25 minutes for ~21000 functions total.
 #
 # @category Cossacks
 # @runtime Jython
@@ -42,9 +51,13 @@ def main():
     print("Plan: decompile {} functions across {} buckets (aggregated output)".format(
         len(funcs_meta), data["total_buckets"]))
 
-    # Wipe decompiled/ tree
+    # Wipe decompiled/ tree EXCEPT _scratch/ — that subdir is the archive
+    # of DecompileByName.py ad-hoc outputs, independent from this script.
+    PRESERVE = {"_scratch"}
     if os.path.exists(DECOMPILED_ROOT):
         for entry in os.listdir(DECOMPILED_ROOT):
+            if entry in PRESERVE:
+                continue
             full = os.path.join(DECOMPILED_ROOT, entry)
             if os.path.isdir(full):
                 shutil.rmtree(full, ignore_errors=True)
@@ -170,10 +183,102 @@ def main():
         total_buckets_written += 1
 
     print("=" * 60)
+    print("NAMED phase done:")
     print("Functions written: {}".format(total_funcs_written))
     print("Buckets written:   {}".format(total_buckets_written))
     print("Missing:           {}".format(missing))
     print("Failed:            {}".format(failed))
+    print("=" * 60)
+
+    # ===== Second pass: anonymous functions, bucketed by address range =====
+    print("\nANONYMOUS phase: bucketing by address-range high 16 bits...")
+    anon_by_bucket = {}
+    for f in fm.getFunctions(True):
+        name = f.getName()
+        if not name.startswith("FUN_"):
+            continue
+        addr_int = int(str(f.getEntryPoint()), 16)
+        # Bucket = top 16 bits as 4-hex string -> ~10 buckets for cossacks.exe
+        bucket_key = "{:04x}".format(addr_int >> 16)
+        anon_by_bucket.setdefault(bucket_key, []).append(f)
+
+    anon_out_dir = os.path.join(DECOMPILED_ROOT, "_anonymous")
+    if not os.path.isdir(anon_out_dir):
+        os.makedirs(anon_out_dir)
+
+    print("  {} anonymous functions across {} address-range buckets".format(
+        sum(len(v) for v in anon_by_bucket.values()), len(anon_by_bucket)))
+
+    anon_funcs_written = 0
+    anon_buckets_written = 0
+    anon_failed = 0
+    for bucket_key in sorted(anon_by_bucket.keys()):
+        if monitor.isCancelled():
+            break
+        funcs = sorted(anon_by_bucket[bucket_key],
+                       key=lambda f: int(str(f.getEntryPoint()), 16))
+
+        chunks = []
+        toc_lines = []
+        for func in funcs:
+            entry = func.getEntryPoint()
+            name = func.getName()
+
+            res = decomp.decompileFunction(func, 30, mon)
+            if not res.decompileCompleted():
+                anon_failed += 1
+                continue
+            code = res.getDecompiledFunction().getC()
+
+            body_size = int(func.getBody().getNumAddresses())
+            callers = func.getCallingFunctions(mon)
+            callees = func.getCalledFunctions(mon)
+            n_callers = len(callers) if callers is not None else 0
+            n_callees = len(callees) if callees is not None else 0
+            caller_names = sorted(c.getName() for c in (callers or []))[:8]
+            callee_names = sorted(c.getName() for c in (callees or []))[:8]
+
+            toc_lines.append("//   {:<24s} @ {}  body={}, c={}/{}".format(
+                name, str(entry), body_size, n_callers, n_callees))
+
+            banner = "// --- {}  @{}  body={}  c={}/{} ---".format(
+                name, str(entry), body_size, n_callers, n_callees)
+            block = [(banner + "\n").encode("utf-8")]
+            if callee_names:
+                tail = ", ... +{} more".format(n_callees - 8) if n_callees > 8 else ""
+                block.append(("//   callees: " + ", ".join(callee_names) + tail + "\n").encode("utf-8"))
+            if caller_names:
+                tail = ", ... +{} more".format(n_callers - 8) if n_callers > 8 else ""
+                block.append(("//   callers: " + ", ".join(caller_names) + tail + "\n").encode("utf-8"))
+            block.append(b"\n")
+            block.append(code.encode("utf-8"))
+            block.append(b"\n")
+            chunks.append(b"".join(block))
+            anon_funcs_written += 1
+
+        if not chunks:
+            continue
+
+        out_path = os.path.join(anon_out_dir, bucket_key + ".c")
+        with open(out_path, "wb") as fp:
+            fp.write(("// =============================================================== //\n").encode("utf-8"))
+            fp.write(("// Anonymous bucket: 0x{}xxxx  ({} functions)\n".format(
+                bucket_key, len(chunks))).encode("utf-8"))
+            fp.write(("// =============================================================== //\n//\n").encode("utf-8"))
+            fp.write("// Table of contents:\n".encode("utf-8"))
+            for line in toc_lines:
+                fp.write((line + "\n").encode("utf-8"))
+            fp.write("//\n".encode("utf-8"))
+            fp.write(("// =============================================================== //\n\n").encode("utf-8"))
+            for c in chunks:
+                fp.write(c)
+        anon_buckets_written += 1
+
+    print("=" * 60)
+    print("ANONYMOUS phase done:")
+    print("Functions written: {}".format(anon_funcs_written))
+    print("Buckets written:   {}".format(anon_buckets_written))
+    print("Failed:            {}".format(anon_failed))
 
 
 main()

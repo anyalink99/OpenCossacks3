@@ -161,7 +161,7 @@ void __stdcall ParserFreePlayer(int plhandle)
   root = GetDMScriptRoot();
   pTVar1 = ValidatePlayerHandle(root,plhandle);
   if (pTVar1 != (TPlayer *)0x0) {
-    FUN_00866140(*(undefined4 *)(pTVar1->variables + 0x18));
+    FUN_00866140(pTVar1->state_machine->variables);
   }
   return;
 }

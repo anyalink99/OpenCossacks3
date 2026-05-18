@@ -1144,7 +1144,7 @@ float __stdcall GroupGetPositionZByHandle(int grhandle)
 
 
 // --- GroupGetRadiusByHandle  @00661b60  body=38  c=0/3 ---
-//   callees: FUN_007bfc9c, GetDMScriptRoot, ResolveTaggedHandle
+//   callees: GetDMScriptRoot, ResolveTaggedHandle, _Group_GetRadius
 
 
 /* DWS-native: function GroupGetRadiusByHandle(grhandle: Integer): Float */
@@ -1159,7 +1159,7 @@ float __stdcall GroupGetRadiusByHandle(int grhandle)
   puVar1 = ResolveTaggedHandle(puVar1,grhandle);
   fVar2 = 0.0;
   if (puVar1 != (undefined *)0x0) {
-    fVar2 = (float)FUN_007bfc9c();
+    fVar2 = (float)_Group_GetRadius();
   }
   return fVar2;
 }

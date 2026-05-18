@@ -2555,7 +2555,7 @@ bool __stdcall GetGameObjectMyCollisionExecAsFunc(void)
 
 
 // --- GetGameObjectMyCollisionRadius  @0064d6b8  body=46  c=0/4 ---
-//   callees: FUN_007cdacc, GetCurrentExecutionTarget, GetDMScriptRoot, IsCurrentExecutionTargetGameObject
+//   callees: GetCurrentExecutionTarget, GetDMScriptRoot, IsCurrentExecutionTargetGameObject, _TGameObject_GetCollisionRadius
 
 
 /* DWS-native: function GetGameObjectMyCollisionRadius(): Float */
@@ -2572,7 +2572,7 @@ float __stdcall GetGameObjectMyCollisionRadius(void)
   if (bVar1) {
     puVar2 = GetDMScriptRoot();
     GetCurrentExecutionTarget(puVar2);
-    fVar3 = (float)FUN_007cdacc();
+    fVar3 = (float)_TGameObject_GetCollisionRadius();
   }
   else {
     fVar3 = 0.0;

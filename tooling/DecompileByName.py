@@ -28,6 +28,10 @@ from ghidra.util.task import ConsoleTaskMonitor
 
 REQUEST_PATH = r"C:\re\out\decompile_request.txt"
 OUT_DIR      = r"C:\re\out\decomp"
+# Mirror every decompile into the repo so ad-hoc requests aren't lost when
+# we rename their target (the named-bucket file would no longer contain
+# the original FUN_xxx body), and so we can grep historical scratch.
+ARCHIVE_DIR  = r"C:\projects\other\cossacks-deep\decompiled\_scratch"
 
 
 def safe_filename(name):
@@ -57,6 +61,8 @@ def main():
 
     if not os.path.isdir(OUT_DIR):
         os.makedirs(OUT_DIR)
+    if not os.path.isdir(ARCHIVE_DIR):
+        os.makedirs(ARCHIVE_DIR)
 
     fm = currentProgram.getFunctionManager()
     listing = currentProgram.getListing()
@@ -101,15 +107,27 @@ def main():
             suffix = "" if len(candidates) == 1 else "@" + str(entry)
             fname = "{}{}.c".format(safe_filename(query), suffix)
             out_path = os.path.join(OUT_DIR, fname)
+            header_lines = [
+                ("// addr:     " + str(entry) + "\n").encode("utf-8"),
+                ("// name:     " + func.getName() + "\n").encode("utf-8"),
+                ("// signature: " + (plate or "(none)").replace("\n", " ") + "\n").encode("utf-8"),
+                ("// body_size: " + str(func.getBody().getNumAddresses()) + "\n").encode("utf-8"),
+                ("// callers:   " + (", ".join(caller_names) if caller_names else "(none)") + "\n").encode("utf-8"),
+                ("// callees:   " + (", ".join(callee_names) if callee_names else "(none)") + "\n").encode("utf-8"),
+                b"// ----------------------------------------------------------------------\n\n",
+            ]
+            body_bytes = code.encode("utf-8")
             with open(out_path, "wb") as fp:
-                fp.write(("// addr:     " + str(entry) + "\n").encode("utf-8"))
-                fp.write(("// name:     " + func.getName() + "\n").encode("utf-8"))
-                fp.write(("// signature: " + (plate or "(none)").replace("\n", " ") + "\n").encode("utf-8"))
-                fp.write(("// body_size: " + str(func.getBody().getNumAddresses()) + "\n").encode("utf-8"))
-                fp.write(("// callers:   " + (", ".join(caller_names) if caller_names else "(none)") + "\n").encode("utf-8"))
-                fp.write(("// callees:   " + (", ".join(callee_names) if callee_names else "(none)") + "\n").encode("utf-8"))
-                fp.write(b"// ----------------------------------------------------------------------\n\n")
-                fp.write(code.encode("utf-8"))
+                for line in header_lines:
+                    fp.write(line)
+                fp.write(body_bytes)
+            # Mirror into the repo scratch archive so the body isn't lost
+            # when this FUN_xxx eventually gets renamed.
+            archive_path = os.path.join(ARCHIVE_DIR, fname)
+            with open(archive_path, "wb") as fp:
+                for line in header_lines:
+                    fp.write(line)
+                fp.write(body_bytes)
             print("  WROTE:   {} -> {}".format(query, fname))
             written += 1
 

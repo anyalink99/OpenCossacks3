@@ -230,7 +230,7 @@ int __stdcall BehaviourCreateWithKey(int gohnd,char *classname,char *key,bool us
 
 
 // --- BehaviourDestroy  @006dd66c  body=26  c=0/1 ---
-//   callees: FUN_006d87ec
+//   callees: _ResolveBehaviourHandle
 
 
 /* DWS-native: procedure BehaviourDestroy(behaviour: Integer) */
@@ -240,7 +240,7 @@ void __stdcall BehaviourDestroy(int behaviour)
 {
   int *piVar1;
   
-  piVar1 = (int *)FUN_006d87ec(behaviour);
+  piVar1 = (int *)_ResolveBehaviourHandle(behaviour);
   if (piVar1 != (int *)0x0) {
     (**(code **)(*piVar1 + -4))(piVar1,1);
   }
@@ -249,7 +249,7 @@ void __stdcall BehaviourDestroy(int behaviour)
 
 
 // --- BehaviourInertiaApplyForce  @006de9ac  body=83  c=0/5 ---
-//   callees: FUN_004a21e8, FUN_0050b6d4, FUN_005f2908, FUN_006d87a4, GetDMScriptRoot
+//   callees: FUN_004a21e8, FUN_005f2908, FUN_006d87a4, GetDMScriptRoot, _TCadencer_GetCurrentDelta
 
 
 /* DWS-native: procedure BehaviourInertiaApplyForce(behaviour: Integer; forcex, forcey, forcez,
@@ -269,7 +269,7 @@ BehaviourInertiaApplyForce(int behaviour,float forcex,float forcey,float forcez,
   iVar1 = FUN_006d87a4(behaviour);
   if (iVar1 != 0) {
     puVar2 = GetDMScriptRoot();
-    FUN_0050b6d4(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x70),&local_14);
+    _TCadencer_GetCurrentDelta(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x70),&local_14);
     FUN_004a21e8(local_24);
     FUN_005f2908(iVar1,local_24,extraout_ECX,local_14,local_10);
   }
@@ -278,7 +278,7 @@ BehaviourInertiaApplyForce(int behaviour,float forcex,float forcey,float forcez,
 
 
 // --- BehaviourInertiaApplyTorque  @006dea00  body=69  c=0/4 ---
-//   callees: FUN_0050b6d4, FUN_005f295c, FUN_006d87a4, GetDMScriptRoot
+//   callees: FUN_005f295c, FUN_006d87a4, GetDMScriptRoot, _TCadencer_GetCurrentDelta
 
 
 /* DWS-native: procedure BehaviourInertiaApplyTorque(behaviour: Integer; turntorque, rolltorque,
@@ -295,7 +295,7 @@ BehaviourInertiaApplyTorque(int behaviour,float turntorque,float rolltorque,floa
   iVar1 = FUN_006d87a4(behaviour);
   if (iVar1 != 0) {
     puVar2 = GetDMScriptRoot();
-    FUN_0050b6d4(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x70),local_14);
+    _TCadencer_GetCurrentDelta(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x70),local_14);
     FUN_005f295c(iVar1);
   }
   return;
@@ -303,7 +303,7 @@ BehaviourInertiaApplyTorque(int behaviour,float turntorque,float rolltorque,floa
 
 
 // --- BehaviourInertiaApplyTranslationAcceleration  @006de958  body=83  c=0/5 ---
-//   callees: FUN_004a21e8, FUN_0050b6d4, FUN_005f28c8, FUN_006d87a4, GetDMScriptRoot
+//   callees: FUN_004a21e8, FUN_005f28c8, FUN_006d87a4, GetDMScriptRoot, _TCadencer_GetCurrentDelta
 
 
 /* DWS-native: procedure BehaviourInertiaApplyTranslationAcceleration(behaviour: Integer; accelx,
@@ -324,7 +324,7 @@ BehaviourInertiaApplyTranslationAcceleration
   iVar1 = FUN_006d87a4(behaviour);
   if (iVar1 != 0) {
     puVar2 = GetDMScriptRoot();
-    FUN_0050b6d4(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x70),&local_14);
+    _TCadencer_GetCurrentDelta(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x70),&local_14);
     FUN_004a21e8(local_24);
     FUN_005f28c8(iVar1,local_24,extraout_ECX,local_14,local_10);
   }
@@ -378,7 +378,7 @@ BehaviourInertiaSurfaceBounce
 
 
 // --- GetBehaviourAffineVectorProperty  @006de884  body=60  c=0/1 ---
-//   callees: FUN_006d87ec
+//   callees: _ResolveBehaviourHandle
 
 
 /* DWS-native: procedure GetBehaviourAffineVectorProperty(behaviour: Integer; const name: String;
@@ -389,7 +389,7 @@ void __stdcall GetBehaviourAffineVectorProperty(int behaviour,char *name,float *
 {
   int *piVar1;
   
-  piVar1 = (int *)FUN_006d87ec(behaviour);
+  piVar1 = (int *)_ResolveBehaviourHandle(behaviour);
   if (piVar1 == (int *)0x0) {
     *x = 0.0;
     *(undefined4 *)y = 0;
@@ -403,7 +403,7 @@ void __stdcall GetBehaviourAffineVectorProperty(int behaviour,char *name,float *
 
 
 // --- GetBehaviourBaseObject  @006de538  body=34  c=0/2 ---
-//   callees: FUN_004cc5c8, FUN_006d87ec
+//   callees: _Behaviour_GetBaseObject, _ResolveBehaviourHandle
 
 
 /* DWS-native: function GetBehaviourBaseObject(behaviour: Integer): Integer */
@@ -413,19 +413,19 @@ int __stdcall GetBehaviourBaseObject(int behaviour)
 {
   int iVar1;
   
-  iVar1 = FUN_006d87ec(behaviour);
+  iVar1 = _ResolveBehaviourHandle(behaviour);
   if (iVar1 == 0) {
     iVar1 = 0;
   }
   else {
-    iVar1 = FUN_004cc5c8(iVar1);
+    iVar1 = _Behaviour_GetBaseObject(iVar1);
   }
   return iVar1;
 }
 
 
 // --- GetBehaviourBoolProperty  @006de79c  body=31  c=0/1 ---
-//   callees: FUN_006d87ec
+//   callees: _ResolveBehaviourHandle
 
 
 /* DWS-native: function GetBehaviourBoolProperty(behaviour: Integer; const name: String): Boolean */
@@ -436,7 +436,7 @@ bool __stdcall GetBehaviourBoolProperty(int behaviour,char *name)
   undefined1 uVar1;
   int *piVar2;
   
-  piVar2 = (int *)FUN_006d87ec(behaviour);
+  piVar2 = (int *)_ResolveBehaviourHandle(behaviour);
   if (piVar2 == (int *)0x0) {
     uVar1 = 0;
   }
@@ -547,7 +547,7 @@ int __stdcall GetBehaviourByKey(int gohnd,char *key)
 
 
 // --- GetBehaviourClassName  @006de470  body=71  c=0/4 ---
-//   callees: FUN_004044c4, FUN_00405664, FUN_006d87ec, _System_LStrClr
+//   callees: FUN_004044c4, FUN_00405664, _ResolveBehaviourHandle, _System_LStrClr
 
 
 /* DWS-native: function GetBehaviourClassName(behaviour: Integer): String */
@@ -560,7 +560,7 @@ char * __stdcall GetBehaviourClassName(int behaviour)
   undefined4 in_stack_00000008;
   undefined1 local_104 [256];
   
-  puVar1 = (undefined4 *)FUN_006d87ec(in_stack_00000008);
+  puVar1 = (undefined4 *)_ResolveBehaviourHandle(in_stack_00000008);
   if (puVar1 == (undefined4 *)0x0) {
     pcVar2 = _System_LStrClr((char **)behaviour);
   }
@@ -597,7 +597,7 @@ int __stdcall GetBehaviourCount(int gohnd)
 
 
 // --- GetBehaviourFloatProperty  @006de7dc  body=43  c=0/1 ---
-//   callees: FUN_006d87ec
+//   callees: _ResolveBehaviourHandle
 
 
 /* DWS-native: function GetBehaviourFloatProperty(behaviour: Integer; const name: String): Float */
@@ -608,7 +608,7 @@ float __stdcall GetBehaviourFloatProperty(int behaviour,char *name)
   int *piVar1;
   float fVar2;
   
-  piVar1 = (int *)FUN_006d87ec(behaviour);
+  piVar1 = (int *)_ResolveBehaviourHandle(behaviour);
   if (piVar1 == (int *)0x0) {
     fVar2 = 0.0;
   }
@@ -620,7 +620,7 @@ float __stdcall GetBehaviourFloatProperty(int behaviour,char *name)
 
 
 // --- GetBehaviourIndex  @006de438  body=28  c=0/2 ---
-//   callees: FUN_004c45e8, FUN_006d87ec
+//   callees: _Behaviour_GetIndex, _ResolveBehaviourHandle
 
 
 /* DWS-native: function GetBehaviourIndex(behaviour: Integer): Integer */
@@ -630,19 +630,19 @@ int __stdcall GetBehaviourIndex(int behaviour)
 {
   int iVar1;
   
-  iVar1 = FUN_006d87ec(behaviour);
+  iVar1 = _ResolveBehaviourHandle(behaviour);
   if (iVar1 == 0) {
     iVar1 = 0;
   }
   else {
-    iVar1 = FUN_004c45e8();
+    iVar1 = _Behaviour_GetIndex();
   }
   return iVar1;
 }
 
 
 // --- GetBehaviourIntProperty  @006de7bc  body=31  c=0/1 ---
-//   callees: FUN_006d87ec
+//   callees: _ResolveBehaviourHandle
 
 
 /* DWS-native: function GetBehaviourIntProperty(behaviour: Integer; const name: String): Integer */
@@ -653,7 +653,7 @@ int __stdcall GetBehaviourIntProperty(int behaviour,char *name)
   int *piVar1;
   int iVar2;
   
-  piVar1 = (int *)FUN_006d87ec(behaviour);
+  piVar1 = (int *)_ResolveBehaviourHandle(behaviour);
   if (piVar1 == (int *)0x0) {
     iVar2 = 0;
   }
@@ -665,7 +665,7 @@ int __stdcall GetBehaviourIntProperty(int behaviour,char *name)
 
 
 // --- GetBehaviourKey  @006de4b8  body=47  c=0/3 ---
-//   callees: FUN_006d87ec, _System_LStrAsg, _System_LStrClr
+//   callees: _ResolveBehaviourHandle, _System_LStrAsg, _System_LStrClr
 
 
 /* DWS-native: function GetBehaviourKey(behaviour: Integer): String */
@@ -676,7 +676,7 @@ char * __stdcall GetBehaviourKey(int behaviour)
   int iVar1;
   undefined4 in_stack_00000008;
   
-  iVar1 = FUN_006d87ec(in_stack_00000008);
+  iVar1 = _ResolveBehaviourHandle(in_stack_00000008);
   if (iVar1 == 0) {
     behaviour = (int)_System_LStrClr((char **)behaviour);
   }
@@ -688,7 +688,7 @@ char * __stdcall GetBehaviourKey(int behaviour)
 
 
 // --- GetBehaviourPropertiesToParser  @006de5a4  body=70  c=0/3 ---
-//   callees: FUN_006d87ec, FUN_00895878, GetDMScriptRoot
+//   callees: FUN_00895878, GetDMScriptRoot, _ResolveBehaviourHandle
 
 
 /* DWS-native: function GetBehaviourPropertiesToParser(behaviour: Integer): Boolean */
@@ -703,7 +703,7 @@ bool __stdcall GetBehaviourPropertiesToParser(int behaviour)
   bVar3 = false;
   puVar1 = GetDMScriptRoot();
   if (*(int *)(puVar1 + 0x74) != 0) {
-    piVar2 = (int *)FUN_006d87ec(behaviour);
+    piVar2 = (int *)_ResolveBehaviourHandle(behaviour);
     if (piVar2 != (int *)0x0) {
       puVar1 = GetDMScriptRoot();
       FUN_00895878(*(undefined4 *)(puVar1 + 0x74));
@@ -717,7 +717,7 @@ bool __stdcall GetBehaviourPropertiesToParser(int behaviour)
 
 
 // --- GetBehaviourPropertiesToParserByHandle  @006de628  body=63  c=0/3 ---
-//   callees: FUN_006d87ec, FUN_006d88c4, FUN_00895878
+//   callees: FUN_006d88c4, FUN_00895878, _ResolveBehaviourHandle
 
 
 /* DWS-native: function GetBehaviourPropertiesToParserByHandle(behaviour, parser: Integer): Boolean
@@ -733,7 +733,7 @@ bool __stdcall GetBehaviourPropertiesToParserByHandle(int behaviour,int parser)
   bVar3 = false;
   iVar1 = FUN_006d88c4(parser);
   if (iVar1 != 0) {
-    piVar2 = (int *)FUN_006d87ec(behaviour);
+    piVar2 = (int *)_ResolveBehaviourHandle(behaviour);
     if (piVar2 != (int *)0x0) {
       FUN_00895878(iVar1);
       (**(code **)(*piVar2 + 0x6c))(piVar2,iVar1);
@@ -745,7 +745,7 @@ bool __stdcall GetBehaviourPropertiesToParserByHandle(int behaviour,int parser)
 
 
 // --- GetBehaviourStringProperty  @006de808  body=49  c=0/2 ---
-//   callees: FUN_006d87ec, _System_LStrClr
+//   callees: _ResolveBehaviourHandle, _System_LStrClr
 
 
 /* DWS-native: function GetBehaviourStringProperty(behaviour: Integer; const name: String): String
@@ -758,7 +758,7 @@ char * __stdcall GetBehaviourStringProperty(int behaviour,char *name)
   char *pcVar2;
   undefined4 in_stack_0000000c;
   
-  piVar1 = (int *)FUN_006d87ec(name);
+  piVar1 = (int *)_ResolveBehaviourHandle(name);
   if (piVar1 == (int *)0x0) {
     pcVar2 = _System_LStrClr((char **)behaviour);
   }
@@ -793,7 +793,7 @@ bool __stdcall GetBehaviourUniqueItem(char *classname)
 
 
 // --- GetBehaviourVectorProperty  @006de83c  body=71  c=0/1 ---
-//   callees: FUN_006d87ec
+//   callees: _ResolveBehaviourHandle
 
 
 /* DWS-native: procedure GetBehaviourVectorProperty(behaviour: Integer; const name: String; var x,
@@ -804,7 +804,7 @@ void __stdcall GetBehaviourVectorProperty(int behaviour,char *name,float *x,floa
 {
   int *piVar1;
   
-  piVar1 = (int *)FUN_006d87ec(behaviour);
+  piVar1 = (int *)_ResolveBehaviourHandle(behaviour);
   if (piVar1 == (int *)0x0) {
     *x = 0.0;
     *(undefined4 *)y = 0;
@@ -837,7 +837,7 @@ bool __stdcall IsBehaviour(int handle)
 
 
 // --- SetBehaviourAffineVectorProperty  @006de778  body=36  c=0/1 ---
-//   callees: FUN_006d87ec
+//   callees: _ResolveBehaviourHandle
 
 
 /* DWS-native: procedure SetBehaviourAffineVectorProperty(behaviour: Integer; const name: String; x,
@@ -848,7 +848,7 @@ void __stdcall SetBehaviourAffineVectorProperty(int behaviour,char *name,float x
 {
   int *piVar1;
   
-  piVar1 = (int *)FUN_006d87ec(behaviour);
+  piVar1 = (int *)_ResolveBehaviourHandle(behaviour);
   if (piVar1 != (int *)0x0) {
     (**(code **)(*piVar1 + 0x4c))(piVar1,name,*piVar1,z,y,x);
   }
@@ -857,7 +857,7 @@ void __stdcall SetBehaviourAffineVectorProperty(int behaviour,char *name,float x
 
 
 // --- SetBehaviourBoolProperty  @006de69c  body=32  c=0/1 ---
-//   callees: FUN_006d87ec
+//   callees: _ResolveBehaviourHandle
 
 
 /* DWS-native: procedure SetBehaviourBoolProperty(behaviour: Integer; const name: String; value:
@@ -868,7 +868,7 @@ void __stdcall SetBehaviourBoolProperty(int behaviour,char *name,bool value)
 {
   int *piVar1;
   
-  piVar1 = (int *)FUN_006d87ec(behaviour);
+  piVar1 = (int *)_ResolveBehaviourHandle(behaviour);
   if (piVar1 != (int *)0x0) {
     (**(code **)(*piVar1 + 0x38))(piVar1,name,value);
   }
@@ -877,7 +877,7 @@ void __stdcall SetBehaviourBoolProperty(int behaviour,char *name,bool value)
 
 
 // --- SetBehaviourFloatProperty  @006de6dc  body=30  c=0/1 ---
-//   callees: FUN_006d87ec
+//   callees: _ResolveBehaviourHandle
 
 
 /* DWS-native: procedure SetBehaviourFloatProperty(behaviour: Integer; const name: String; value:
@@ -888,7 +888,7 @@ void __stdcall SetBehaviourFloatProperty(int behaviour,char *name,float value)
 {
   int *piVar1;
   
-  piVar1 = (int *)FUN_006d87ec(behaviour);
+  piVar1 = (int *)_ResolveBehaviourHandle(behaviour);
   if (piVar1 != (int *)0x0) {
     (**(code **)(*piVar1 + 0x40))(piVar1,name,*piVar1,value);
   }
@@ -897,7 +897,7 @@ void __stdcall SetBehaviourFloatProperty(int behaviour,char *name,float value)
 
 
 // --- SetBehaviourIndex  @006de454  body=27  c=0/2 ---
-//   callees: FUN_004c458c, FUN_006d87ec
+//   callees: FUN_004c458c, _ResolveBehaviourHandle
 
 
 /* DWS-native: procedure SetBehaviourIndex(behaviour, index: Integer) */
@@ -907,7 +907,7 @@ void __stdcall SetBehaviourIndex(int behaviour,int index)
 {
   int iVar1;
   
-  iVar1 = FUN_006d87ec(behaviour);
+  iVar1 = _ResolveBehaviourHandle(behaviour);
   if (iVar1 != 0) {
     FUN_004c458c(iVar1,index);
   }
@@ -916,7 +916,7 @@ void __stdcall SetBehaviourIndex(int behaviour,int index)
 
 
 // --- SetBehaviourIntProperty  @006de6bc  body=32  c=0/1 ---
-//   callees: FUN_006d87ec
+//   callees: _ResolveBehaviourHandle
 
 
 /* DWS-native: procedure SetBehaviourIntProperty(behaviour: Integer; const name: String; value:
@@ -927,7 +927,7 @@ void __stdcall SetBehaviourIntProperty(int behaviour,char *name,int value)
 {
   int *piVar1;
   
-  piVar1 = (int *)FUN_006d87ec(behaviour);
+  piVar1 = (int *)_ResolveBehaviourHandle(behaviour);
   if (piVar1 != (int *)0x0) {
     (**(code **)(*piVar1 + 0x3c))(piVar1,name,value);
   }
@@ -936,7 +936,7 @@ void __stdcall SetBehaviourIntProperty(int behaviour,char *name,int value)
 
 
 // --- SetBehaviourKey  @006de4e8  body=67  c=0/3 ---
-//   callees: FUN_006d87ec, _System_LStrAddRef, _System_LStrClr
+//   callees: _ResolveBehaviourHandle, _System_LStrAddRef, _System_LStrClr
 
 
 /* DWS-native: procedure SetBehaviourKey(behaviour: Integer; key: String) */
@@ -956,7 +956,7 @@ void __stdcall SetBehaviourKey(int behaviour,char *key)
   uStack_10 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_10;
   puStack_8 = &stack0xfffffffc;
-  piVar1 = (int *)FUN_006d87ec(behaviour);
+  piVar1 = (int *)_ResolveBehaviourHandle(behaviour);
   if (piVar1 != (int *)0x0) {
     (**(code **)(*piVar1 + 0xc))(piVar1,key);
   }
@@ -969,7 +969,7 @@ void __stdcall SetBehaviourKey(int behaviour,char *key)
 
 
 // --- SetBehaviourPropertiesFromParser  @006de5ec  body=57  c=0/2 ---
-//   callees: FUN_006d87ec, GetDMScriptRoot
+//   callees: GetDMScriptRoot, _ResolveBehaviourHandle
 
 
 /* DWS-native: function SetBehaviourPropertiesFromParser(behaviour: Integer): Boolean */
@@ -984,7 +984,7 @@ bool __stdcall SetBehaviourPropertiesFromParser(int behaviour)
   bVar3 = false;
   puVar1 = GetDMScriptRoot();
   if (*(int *)(puVar1 + 0x74) != 0) {
-    piVar2 = (int *)FUN_006d87ec(behaviour);
+    piVar2 = (int *)_ResolveBehaviourHandle(behaviour);
     if (piVar2 != (int *)0x0) {
       puVar1 = GetDMScriptRoot();
       (**(code **)(*piVar2 + 0x68))(piVar2,*(undefined4 *)(puVar1 + 0x74));
@@ -996,7 +996,7 @@ bool __stdcall SetBehaviourPropertiesFromParser(int behaviour)
 
 
 // --- SetBehaviourPropertiesFromParserByHandle  @006de668  body=50  c=0/2 ---
-//   callees: FUN_006d87ec, FUN_006d88c4
+//   callees: FUN_006d88c4, _ResolveBehaviourHandle
 
 
 /* DWS-native: function SetBehaviourPropertiesFromParserByHandle(behaviour, parser: Integer):
@@ -1012,7 +1012,7 @@ bool __stdcall SetBehaviourPropertiesFromParserByHandle(int behaviour,int parser
   bVar3 = false;
   iVar1 = FUN_006d88c4(parser);
   if (iVar1 != 0) {
-    piVar2 = (int *)FUN_006d87ec(behaviour);
+    piVar2 = (int *)_ResolveBehaviourHandle(behaviour);
     if (piVar2 != (int *)0x0) {
       (**(code **)(*piVar2 + 0x68))(piVar2,iVar1);
       bVar3 = true;
@@ -1023,7 +1023,7 @@ bool __stdcall SetBehaviourPropertiesFromParserByHandle(int behaviour,int parser
 
 
 // --- SetBehaviourStringProperty  @006de6fc  body=71  c=0/3 ---
-//   callees: FUN_006d87ec, _System_LStrAddRef, _System_LStrClr
+//   callees: _ResolveBehaviourHandle, _System_LStrAddRef, _System_LStrClr
 
 
 /* DWS-native: procedure SetBehaviourStringProperty(behaviour: Integer; const name: String; value:
@@ -1044,7 +1044,7 @@ void __stdcall SetBehaviourStringProperty(int behaviour,char *name,char *value)
   uStack_14 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_14;
   puStack_c = &stack0xfffffffc;
-  piVar1 = (int *)FUN_006d87ec(behaviour);
+  piVar1 = (int *)_ResolveBehaviourHandle(behaviour);
   if (piVar1 != (int *)0x0) {
     (**(code **)(*piVar1 + 0x44))(piVar1,name,value);
   }
@@ -1057,7 +1057,7 @@ void __stdcall SetBehaviourStringProperty(int behaviour,char *name,char *value)
 
 
 // --- SetBehaviourVectorProperty  @006de750  body=39  c=0/1 ---
-//   callees: FUN_006d87ec
+//   callees: _ResolveBehaviourHandle
 
 
 /* DWS-native: procedure SetBehaviourVectorProperty(behaviour: Integer; const name: String; x, y, z,
@@ -1068,7 +1068,7 @@ void __stdcall SetBehaviourVectorProperty(int behaviour,char *name,float x,float
 {
   int *piVar1;
   
-  piVar1 = (int *)FUN_006d87ec(behaviour);
+  piVar1 = (int *)_ResolveBehaviourHandle(behaviour);
   if (piVar1 != (int *)0x0) {
     (**(code **)(*piVar1 + 0x48))(piVar1,name,*piVar1,w,z,y,x);
   }

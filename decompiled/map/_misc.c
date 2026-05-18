@@ -753,7 +753,7 @@ int __stdcall GetMapInitMachineHandle(void)
 
 
 // --- GetMapIntValue  @006899f4  body=29  c=0/2 ---
-//   callees: GetDMScriptRoot, _VarsCollection_GetInt
+//   callees: GetDMScriptRoot, _StateMachine_GetVariableInt
 
 
 /* DWS-native: function GetMapIntValue(const key: String): Integer */
@@ -765,7 +765,7 @@ int __stdcall GetMapIntValue(char *key)
   int iVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = _VarsCollection_GetInt
+  iVar2 = _StateMachine_GetVariableInt
                     (*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 0x58),key);
   return iVar2;
 }

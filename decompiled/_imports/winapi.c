@@ -1,6 +1,6 @@
 // =============================================================== //
 // Bucket: _imports/winapi
-// Functions: 752
+// Functions: 854
 // =============================================================== //
 //
 // Table of contents:
@@ -8,6 +8,13 @@
 //   AddFontResourceA                                             @ 004084ac  body=6, c=1/0
 //   AdjustWindowRectEx                                           @ 004087a4  body=6, c=0/0
 //   BeginPaint                                                   @ 004087b4  body=6, c=3/0
+//   BehaviourClassByName                                         @ 004c4254  body=157, c=17/5
+//   BehaviourListAdd                                             @ 004c4a80  body=46, c=20/2
+//   BehaviourListAppendIndex                                     @ 004c49a8  body=19, c=34/1
+//   BehaviourListClear                                           @ 004c4b00  body=85, c=12/2
+//   BehaviourListFindByClass                                     @ 004c4ba0  body=77, c=9/2
+//   BehaviourListIndexOf                                         @ 004c4b58  body=69, c=21/2
+//   BehaviourListItemAt                                          @ 004cc8bc  body=18, c=11/1
 //   BitBlt                                                       @ 004084b4  body=6, c=5/0
 //   BringWindowToTop                                             @ 004087bc  body=6, c=0/0
 //   CLSIDFromProgID                                              @ 00421ba0  body=6, c=1/0
@@ -136,14 +143,19 @@
 //   FormatMessageW                                               @ 004081e4  body=6, c=1/0
 //   FrameRect                                                    @ 00408984  body=6, c=2/0
 //   FreeResource                                                 @ 0040820c  body=6, c=0/0
+//   GameObjectHasBehaviours                                      @ 004cc40c  body=11, c=20/0
 //   GdiFlush                                                     @ 0040857c  body=6, c=1/0
 //   GetACP                                                       @ 00408214  body=6, c=3/0
+//   GetAIRegionManager                                           @ 00705de0  body=18, c=39/1
 //   GetActiveObject                                              @ 00421bc0  body=6, c=0/0
 //   GetActiveWindow                                              @ 0040898c  body=6, c=3/0
 //   GetAsyncKeyState                                             @ 00408994  body=6, c=0/0
 //   GetBitmapBits                                                @ 00408584  body=6, c=0/0
 //   GetBrushOrgEx                                                @ 0040858c  body=6, c=0/0
 //   GetCPInfo                                                    @ 0040821c  body=6, c=1/0
+//   GetCameraInfoManager                                         @ 00710270  body=13, c=27/0
+//   GetCameraManager                                             @ 00710280  body=18, c=112/1
+//   GetCameraTrackManager                                        @ 00705df4  body=18, c=27/1
 //   GetCapture                                                   @ 0040899c  body=6, c=11/0
 //   GetCharABCWidthsA                                            @ 00408594  body=6, c=1/0
 //   GetCharWidthA                                                @ 0040859c  body=6, c=1/0
@@ -154,9 +166,11 @@
 //   GetClientRect                                                @ 004089cc  body=6, c=5/0
 //   GetClipBox                                                   @ 004085a4  body=6, c=1/0
 //   GetClipboardData                                             @ 004089d4  body=6, c=4/0
+//   GetCollectionItemByIndex                                     @ 007061c8  body=154, c=254/2
 //   GetCommandLineA                                              @ 00401388  body=6, c=2/0
 //   GetComputerNameA                                             @ 00408224  body=6, c=1/0
 //   GetConsoleScreenBufferInfo                                   @ 0040822c  body=6, c=1/0
+//   GetCurrentExecutionTarget                                    @ 00705d38  body=14, c=309/0
 //   GetCurrentPositionEx                                         @ 004085ac  body=6, c=1/0
 //   GetCurrentProcess                                            @ 00408234  body=6, c=6/0
 //   GetCurrentProcessId                                          @ 0040823c  body=6, c=6/0
@@ -191,6 +205,8 @@
 //   GetFullPathNameA                                             @ 00408274  body=6, c=1/0
 //   GetFullPathNameA                                             @ 00408274  body=6, c=1/0
 //   GetFullPathNameW                                             @ 00408284  body=6, c=1/0
+//   GetGUIRoot                                                   @ 00710248  body=13, c=265/0
+//   GetGameObjectBehaviours                                      @ 004cc3e4  body=40, c=49/1
 //   GetGlyphOutlineA                                             @ 004085f4  body=6, c=1/0
 //   GetGlyphOutlineW                                             @ 004085fc  body=6, c=2/0
 //   GetIconInfo                                                  @ 00408a24  body=6, c=2/0
@@ -233,6 +249,7 @@
 //   GetScrollInfo                                                @ 00408acc  body=6, c=0/0
 //   GetScrollPos                                                 @ 00408ad4  body=6, c=2/0
 //   GetScrollRange                                               @ 00408adc  body=6, c=1/0
+//   GetSoundManager                                              @ 00710238  body=13, c=59/0
 //   GetStartupInfoA                                              @ 004013b8  body=6, c=1/0
 //   GetStdHandle                                                 @ 00401308  body=6, c=2/0
 //   GetStdHandle                                                 @ 00401308  body=6, c=2/0
@@ -256,9 +273,11 @@
 //   GetTickCount                                                 @ 00401458  body=6, c=1/0
 //   GetTickCount                                                 @ 00401458  body=6, c=1/0
 //   GetTopWindow                                                 @ 00408b0c  body=6, c=1/0
+//   GetUIRootManager                                             @ 007101f0  body=7, c=188/0
 //   GetVersion                                                   @ 00401448  body=6, c=0/0
 //   GetVersion                                                   @ 00401448  body=6, c=0/0
 //   GetVersionExA                                                @ 00408304  body=6, c=1/0
+//   GetVisualEffectManager                                       @ 00705e08  body=62, c=61/1
 //   GetWinMetaFileBits                                           @ 00408664  body=6, c=1/0
 //   GetWindow                                                    @ 00408ab4  body=6, c=1/0
 //   GetWindow                                                    @ 00408ab4  body=6, c=1/0
@@ -336,6 +355,8 @@
 //   IsCharAlphaNumericA                                          @ 00408ba4  body=6, c=2/0
 //   IsChild                                                      @ 00408bac  body=6, c=3/0
 //   IsClipboardFormatAvailable                                   @ 00408bb4  body=6, c=1/0
+//   IsCurrentExecutionTargetGameObject                           @ 00705d48  body=33, c=298/2
+//   IsCurrentExecutionTargetPlayer                               @ 00705d90  body=33, c=2/2
 //   IsDialogMessageA                                             @ 00408bbc  body=6, c=1/0
 //   IsDialogMessageA                                             @ 00408bbc  body=6, c=1/0
 //   IsDialogMessageW                                             @ 00408bcc  body=6, c=1/0
@@ -425,6 +446,7 @@
 //   RemoveMenu                                                   @ 00408d04  body=6, c=1/0
 //   RemovePropA                                                  @ 00408d0c  body=6, c=2/0
 //   ResetEvent                                                   @ 004083cc  body=6, c=3/0
+//   ResolveTaggedHandle                                          @ 007060d8  body=156, c=371/3
 //   RestoreDC                                                    @ 004086cc  body=6, c=6/0
 //   ResumeThread                                                 @ 004083d4  body=6, c=1/0
 //   SFEncodeDT                                                   @ 00873690  body=526, c=1/0
@@ -533,7 +555,11 @@
 //   UnregisterClassW                                             @ 00408ea4  body=6, c=1/0
 //   UnregisterHotKey                                             @ 00408eac  body=6, c=1/0
 //   UpdateWindow                                                 @ 00408eb4  body=6, c=1/0
+//   ValidateAIRegionHandle                                       @ 0070631c  body=58, c=47/1
+//   ValidateGameObjectHandle                                     @ 00706090  body=58, c=687/1
+//   ValidatePlayerHandle                                         @ 00706180  body=58, c=220/1
 //   ValidateRect                                                 @ 00408ebc  body=6, c=1/0
+//   ValidateStateMachineHandle                                   @ 00706000  body=58, c=50/1
 //   VariantChangeType                                            @ 0041843c  body=6, c=0/0
 //   VariantClear                                                 @ 00418424  body=6, c=2/0
 //   VariantCopy                                                  @ 0041842c  body=6, c=2/0
@@ -566,6 +592,82 @@
 //   WindowFromPoint                                              @ 00408eec  body=6, c=3/0
 //   WriteFile                                                    @ 00401340  body=6, c=1/0
 //   WriteFile                                                    @ 00401340  body=6, c=1/0
+//   _Behaviour_GetBaseObject                                     @ 004cc5c8  body=14, c=76/0
+//   _Behaviour_GetIndex                                          @ 004c45e8  body=21, c=4/1
+//   _GetLocaleInfoLanguageA                                      @ 00407b38  body=102, c=0/4
+//   _GroupStruct_GetHandle                                       @ 007b03c0  body=60, c=34/3
+//   _Group_GetCount                                              @ 007b1f4c  body=7, c=68/0
+//   _Group_GetRadius                                             @ 007bfc9c  body=124, c=1/4
+//   _LoadStringResourceA                                         @ 00407ae0  body=87, c=129/4
+//   _LocaleString_LookupByIndex                                  @ 00846dc4  body=29, c=3/1
+//   _PathThread_Clean                                            @ 007d75b8  body=15, c=3/1
+//   _PathThread_GetCount                                         @ 007d761c  body=18, c=2/1
+//   _PathThread_IsSuspended                                      @ 007d75a8  body=14, c=1/0
+//   _PathThread_Resume                                           @ 007d750c  body=21, c=5/1
+//   _PathThread_Suspend                                          @ 007d74f4  body=21, c=5/1
+//   _PathThread_Terminate                                        @ 007d7598  body=15, c=1/1
+//   _PlayerCollection_IndexOfGameObject                          @ 0078edf8  body=9, c=2/1
+//   _PlayersCollection_Count                                     @ 0078fff4  body=7, c=27/0
+//   _PlayersCollection_FindByName                                @ 0078f90c  body=122, c=59/5
+//   _RecordManager_BeginTagWrite                                 @ 00733590  body=531, c=5/11
+//   _ResolveBehaviourHandle                                      @ 006d87ec  body=58, c=23/1
+//   _StateMachine_GetStateByIndex                                @ 00863aa0  body=39, c=35/2
+//   _StateMachine_GetStateByName                                 @ 00863c3c  body=203, c=41/5
+//   _StateMachine_GetStateCount                                  @ 00863b54  body=7, c=31/0
+//   _StateMachine_GetVariableInt                                 @ 0086409c  body=72, c=8/3
+//   _Stream_BeginBitfieldWrite                                   @ 005b4568  body=11, c=5/0
+//   _Stream_EndBitfieldWrite                                     @ 005b4574  body=31, c=5/1
+//   _Stream_ReadPackedFloat                                      @ 005b40f4  body=26, c=1/1
+//   _Stream_WriteBit                                             @ 005b4874  body=64, c=5/1
+//   _Stream_WriteByteDirect                                      @ 005b4838  body=18, c=14/1
+//   _Stream_WriteByteVal                                         @ 005b4760  body=18, c=6/1
+//   _Stream_WriteBytes                                           @ 005b4620  body=106, c=39/3
+//   _Stream_WriteFloat                                           @ 005b468c  body=20, c=11/1
+//   _Stream_WriteInt24                                           @ 005b4788  body=18, c=7/1
+//   _Stream_WritePackedFloat                                     @ 005b46e0  body=116, c=8/2
+//   _Stream_WriteUint32                                          @ 005b4774  body=18, c=35/1
+//   _TCadencer_GetCurrentDelta                                   @ 0050b6d4  body=36, c=9/0
+//   _TCadencer_Progress                                          @ 0050b090  body=1435, c=2/5
+//   _TCadencer_QueryFreshTime                                    @ 0050b6a8  body=43, c=2/1
+//   _TConnectionWorkerThread_Create                              @ 005acc04  body=65, c=1/3
+//   _TDWSScriptEvalThread_Create                                 @ 007058d0  body=62, c=1/3
+//   _TGUIWorkerThread_Create                                     @ 00771524  body=71, c=1/4
+//   _TGameObject_DoFastFrmAnimProgressChildren                   @ 007c4ea4  body=71, c=1/3
+//   _TGameObject_GetBaseName                                     @ 007c7db8  body=59, c=18/3
+//   _TGameObject_GetCollisionRadius                              @ 007cdacc  body=41, c=2/2
+//   _TGameObject_GetCustomName                                   @ 007c7d48  body=59, c=26/3
+//   _TGameObject_GetStateName                                    @ 007c342c  body=44, c=2/4
+//   _TGameObject_GetSyncContext                                  @ 007c32ec  body=32, c=70/1
+//   _TGameObject_IsSyncContextValid                              @ 007c330c  body=25, c=19/0
+//   _THeartbeatThread_Create                                     @ 005b2240  body=123, c=1/4
+//   _TList_GetItem                                               @ 00424d50  body=39, c=257/1
+//   _TObject_AfterConstruction                                   @ 00404954  body=15, c=121/0
+//   _TObject_Construct                                           @ 005192f8  body=77, c=1/3
+//   _TObject_Free                                                @ 00404574  body=12, c=629/0
+//   _TPathDataThreadPool_Create                                  @ 005b4fdc  body=400, c=1/15
+//   _TPathDataWorkerThread_Create                                @ 005bb228  body=105, c=1/6
+//   _TPlayerWorkerThread_Create                                  @ 007910c0  body=71, c=1/4
+//   _TServerWorkerThread_Create                                  @ 005acc64  body=117, c=0/7
+//   _TThread_Create                                              @ 0042de98  body=170, c=7/9
+//   _TThread_Destroy                                             @ 0042df68  body=102, c=1/9
+//   _TThread_ThreadProc                                          @ 0042ddf0  body=129, c=0/3
+//   _Topology_AddPathGameObject                                  @ 007dc60c  body=36, c=1/2
+//   _Topology_Build                                              @ 007dcbc0  body=419, c=3/11
+//   _Topology_BuildZoneGraph                                     @ 007dd27c  body=648, c=2/11
+//   _Topology_ClassifyTilesIntoZones                             @ 007dcdf0  body=928, c=2/8
+//   _Topology_ComputeBypassMap                                   @ 007dc66c  body=163, c=2/1
+//   _Topology_ComputeConnections                                 @ 007dd574  body=1465, c=2/10
+//   _Topology_ComputeZoneWeights                                 @ 007ddd78  body=81, c=1/3
+//   _Topology_FinalizeZones                                      @ 007dde58  body=469, c=3/3
+//   _Topology_FindPathAroundCollision                            @ 007dfe14  body=1049, c=2/12
+//   _Topology_FloodSearch                                        @ 007df9d0  body=1089, c=1/6
+//   _Topology_GetCellZoneIndex                                   @ 007dafb8  body=62, c=21/1
+//   _Topology_GetWorld                                           @ 007db0c0  body=14, c=6/0
+//   _Topology_PostBuildFinalize                                  @ 007dc710  body=362, c=2/4
+//   _Topology_SetCellPathIndex                                   @ 007db07c  body=66, c=7/1
+//   _Topology_SetCellZoneIndex                                   @ 007daff8  body=66, c=5/1
+//   _Topology_UpdateRect                                         @ 007de2c0  body=2237, c=1/20
+//   _World_IsCellWalkable                                        @ 0084a7d8  body=280, c=21/0
 //   accept                                                       @ 005a2f48  body=6, c=1/0
 //   bind                                                         @ 005a2f50  body=6, c=1/0
 //   closesocket                                                  @ 005a2f58  body=6, c=1/0
@@ -819,6 +921,214 @@ HDC __stdcall BeginPaint(HWND hWnd,LPPAINTSTRUCT lpPaint)
                     /* WARNING: Treating indirect jump as call */
   pHVar1 = BeginPaint(hWnd,lpPaint);
   return pHVar1;
+}
+
+
+// --- BehaviourClassByName  @004c4254  body=157  c=17/5 ---
+//   callees: FUN_004044c4, FUN_00405664, _System_LStrClr, _System_LStrEqu, _TList_GetItem
+//   callers: BaseObjectBehaviourCreate, BaseObjectBehaviourCreateWithKey, BaseObjectEffectCreate, BaseObjectEffectCreateWithKey, ... +13 more
+
+
+/* anonymous-named: Look up TBehaviourClass by name in global registry DAT_00902e70. Iterates
+   registry, compares string keys, returns class ref or 0. */
+
+undefined * BehaviourClassByName(char *classname)
+
+{
+  bool bVar1;
+  undefined *puVar2;
+  char *pcVar3;
+  int index;
+  int iVar4;
+  undefined4 *in_FS_OFFSET;
+  undefined4 uStack_124;
+  undefined1 *puStack_120;
+  undefined1 *puStack_11c;
+  undefined1 local_10c [256];
+  char *local_c;
+  undefined *local_8;
+  
+  puStack_11c = &stack0xfffffffc;
+  local_c = (char *)0x0;
+  puStack_120 = &LAB_004c42f1;
+  uStack_124 = *in_FS_OFFSET;
+  *in_FS_OFFSET = &uStack_124;
+  local_8 = (undefined *)0x0;
+  if ((DAT_00902e70 != (undefined *)0x0) && (iVar4 = *(int *)(DAT_00902e70 + 8), -1 < iVar4 + -1)) {
+    index = 0;
+    do {
+      puVar2 = _TList_GetItem(DAT_00902e70,index);
+      FUN_004044c4(puVar2,local_10c);
+      FUN_00405664(&local_c,local_10c);
+      bVar1 = _System_LStrEqu(local_c,classname);
+      if (bVar1) {
+        local_8 = _TList_GetItem(DAT_00902e70,index);
+        break;
+      }
+      index = index + 1;
+      iVar4 = iVar4 + -1;
+    } while (iVar4 != 0);
+  }
+  *in_FS_OFFSET = uStack_124;
+  puStack_11c = &LAB_004c42f8;
+  puStack_120 = (undefined1 *)0x4c42f0;
+  pcVar3 = _System_LStrClr(&local_c);
+  return pcVar3;
+}
+
+
+// --- BehaviourListAdd  @004c4a80  body=46  c=20/2 ---
+//   callees: BehaviourListAppendIndex, BehaviourListIndexOf
+//   callers: BaseObjectBehaviourCreate, BaseObjectBehaviourCreateWithKey, BaseObjectEffectCreate, BaseObjectEffectCreateWithKey, ... +16 more
+
+
+/* anonymous-named: Add behaviour to object's list. If not already present (via FUN_004c4b58), calls
+   behaviour's vtable[+0x1c] = AddToList method. Else appends index via FUN_004c49a8. */
+
+void BehaviourListAdd(undefined *list,undefined *behaviour)
+
+{
+  int iVar1;
+  
+  iVar1 = BehaviourListIndexOf(list,behaviour);
+  if (iVar1 < 0) {
+    (**(code **)(behaviour + 0x1c))(behaviour,1,list);
+  }
+  else {
+    BehaviourListAppendIndex(list,iVar1);
+  }
+  return;
+}
+
+
+// --- BehaviourListAppendIndex  @004c49a8  body=19  c=34/1 ---
+//   callees: _TList_GetItem
+//   callers: BehaviourListAdd, BehaviourListItemAt, FUN_004c4c94, FUN_004cc900, ... +30 more
+
+
+/* anonymous-named: Append (list_ptr, index_or_existing) to behaviour list. */
+
+void BehaviourListAppendIndex(int param_1,int param_2)
+
+{
+  _TList_GetItem(*(undefined **)(param_1 + 8),param_2);
+  return;
+}
+
+
+// --- BehaviourListClear  @004c4b00  body=85  c=12/2 ---
+//   callees: _TList_GetItem, _TObject_Free
+//   callers: BaseObjectBehaviourClear, BaseObjectEffectClear, BehaviourClear, EffectClear, ... +8 more
+
+
+/* anonymous-named: Iterate behaviour list, call parent's vtable[+0xc] for each, _TObject_Free each
+   behaviour, set count to 0. */
+
+void BehaviourListClear(undefined *self)
+
+{
+  undefined *obj;
+  undefined *puVar1;
+  int iVar2;
+  int index;
+  
+  iVar2 = *(int *)(*(int *)(self + 8) + 8);
+  if (-1 < iVar2 + -1) {
+    index = 0;
+    do {
+      obj = _TList_GetItem(*(undefined **)(self + 8),index);
+      puVar1 = _TList_GetItem(*(undefined **)(self + 8),index);
+      (**(code **)(*(int *)self + 0xc))(self,puVar1);
+      *(undefined4 *)(obj + 4) = 0;
+      _TObject_Free(obj);
+      index = index + 1;
+      iVar2 = iVar2 + -1;
+    } while (iVar2 != 0);
+  }
+  (**(code **)(**(int **)(self + 8) + 8))();
+  *(undefined4 *)(self + 0xc) = 0;
+  return;
+}
+
+
+// --- BehaviourListFindByClass  @004c4ba0  body=77  c=9/2 ---
+//   callees: _System_IsClass, _TList_GetItem
+//   callers: BaseObjectBehaviourCreate, BehaviourCreate, EffectHighlightRemove, GetBaseObjectBehaviourByClassName, ... +5 more
+
+
+/* anonymous-named: Find first behaviour of given class in object's behaviour list ((obj+8)+8
+   collection). Returns behaviour or 0. */
+
+undefined * BehaviourListFindByClass(undefined *obj,undefined *classref)
+
+{
+  bool bVar1;
+  undefined *puVar2;
+  int index;
+  int iVar3;
+  
+  iVar3 = *(int *)(*(int *)(obj + 8) + 8);
+  if (-1 < iVar3 + -1) {
+    index = 0;
+    do {
+      puVar2 = _TList_GetItem(*(undefined **)(obj + 8),index);
+      bVar1 = _System_IsClass(puVar2,classref);
+      if (bVar1) {
+        puVar2 = _TList_GetItem(*(undefined **)(obj + 8),index);
+        return puVar2;
+      }
+      index = index + 1;
+      iVar3 = iVar3 + -1;
+    } while (iVar3 != 0);
+  }
+  return (undefined *)0x0;
+}
+
+
+// --- BehaviourListIndexOf  @004c4b58  body=69  c=21/2 ---
+//   callees: _System_IsClass, _TList_GetItem
+//   callers: BehaviourListAdd, FUN_0051497c, FUN_005f1614, FUN_007f866c, ... +17 more
+
+
+/* anonymous-named: Find index of behaviour in list, or -1 if absent. */
+
+int BehaviourListIndexOf(undefined *list,undefined *behaviour)
+
+{
+  bool bVar1;
+  undefined *obj;
+  int index;
+  int iVar2;
+  
+  iVar2 = *(int *)(*(int *)(list + 8) + 8);
+  if (-1 < iVar2 + -1) {
+    index = 0;
+    do {
+      obj = _TList_GetItem(*(undefined **)(list + 8),index);
+      bVar1 = _System_IsClass(obj,behaviour);
+      if (bVar1) {
+        return index;
+      }
+      index = index + 1;
+      iVar2 = iVar2 + -1;
+    } while (iVar2 != 0);
+  }
+  return -1;
+}
+
+
+// --- BehaviourListItemAt  @004cc8bc  body=18  c=11/1 ---
+//   callees: BehaviourListAppendIndex
+//   callers: BaseObjectBehaviourCreateWithKey, BehaviourClearRequested, BehaviourCreateWithKey, FUN_0051497c, ... +7 more
+
+
+/* anonymous-named: Returns Nth behaviour from a behaviour-list. Index access. */
+
+void BehaviourListItemAt(undefined4 param_1,undefined4 param_2)
+
+{
+  BehaviourListAppendIndex(param_1,param_2);
+  return;
 }
 
 
@@ -1773,7 +2083,7 @@ HBRUSH __stdcall CreateSolidBrush(COLORREF color)
 
 
 // --- CreateThread  @00401350  body=6  c=1/0 ---
-//   callers: FUN_004053b4
+//   callers: _System_BeginThread
 
 
 HANDLE __stdcall
@@ -1793,7 +2103,7 @@ CreateThread(LPSECURITY_ATTRIBUTES lpThreadAttributes,SIZE_T dwStackSize,
 
 
 // --- CreateThread  @00401350  body=6  c=1/0 ---
-//   callers: FUN_004053b4
+//   callers: _System_BeginThread
 
 
 HANDLE __stdcall
@@ -2898,6 +3208,20 @@ BOOL __stdcall FreeResource(HGLOBAL hResData)
 }
 
 
+// --- GameObjectHasBehaviours  @004cc40c  body=11  c=20/0 ---
+//   callers: BaseObjectBehaviourClear, BehaviourClear, BehaviourClearRequested, FUN_007c965c, ... +16 more
+
+
+/* anonymous-named: Bool check: does this TGameObject have any behaviours attached? Used as guard
+   before Behaviour iteration. */
+
+bool GameObjectHasBehaviours(int param_1)
+
+{
+  return *(int *)(param_1 + 0x90) != 0;
+}
+
+
 // --- GdiFlush  @0040857c  body=6  c=1/0 ---
 //   callers: FUN_00437770
 
@@ -2927,6 +3251,28 @@ UINT __stdcall GetACP(void)
                     /* WARNING: Treating indirect jump as call */
   UVar1 = GetACP();
   return UVar1;
+}
+
+
+// --- GetAIRegionManager  @00705de0  body=18  c=39/1 ---
+//   callees: FUN_00710260
+//   callers: AIRegionDoClearObjects, AIRegionDoScanObjects, AIRegionDoUpdateObject, AIRegionFromParserStruct, ... +35 more
+
+
+/* anonymous-named: AIRegion collection. Returns AI manager submanager. Used by AIRegionDo*Objects
+   (without handle param) and CreateAIRegion. */
+
+undefined * GetAIRegionManager(void)
+
+{
+  int in_EAX;
+  undefined *puVar1;
+  
+  if (*(int *)(in_EAX + 0x4c) != 0) {
+    puVar1 = (undefined *)FUN_00710260(*(int *)(in_EAX + 0x4c));
+    return puVar1;
+  }
+  return (undefined *)0x0;
 }
 
 
@@ -3019,6 +3365,60 @@ BOOL __stdcall GetCPInfo(UINT CodePage,LPCPINFO lpCPInfo)
                     /* WARNING: Treating indirect jump as call */
   BVar1 = GetCPInfo(CodePage,lpCPInfo);
   return BVar1;
+}
+
+
+// --- GetCameraInfoManager  @00710270  body=13  c=27/0 ---
+//   callers: AddCameraInfo, CameraInfoAssignFromCamera, CameraInfoLoadToCurrentView, CameraInfoLoadWithProperties, ... +23 more
+
+
+/* anonymous-named: CameraInfo presets collection. Chain accessor on submanager. Used by all
+   CameraInfo*/AddCameraInfo/DeleteCameraInfo DWS funcs. */
+
+undefined * GetCameraInfoManager(undefined *submanager)
+
+{
+  return *(undefined **)(*(int *)(*(int *)(submanager + 0x58) + 0x34) + 0xbc);
+}
+
+
+// --- GetCameraManager  @00710280  body=18  c=112/1 ---
+//   callees: GetCameraInfoManager
+//   callers: CameraInfoLoadWithProperties, FUN_00710e88, FUN_007130a0, FUN_00714940, ... +108 more
+
+
+/* anonymous-named: Live Camera state manager. Chain accessor on submanager. Used by all
+   GetCamera*/SetCamera* DWS functions (camera/_misc bucket). */
+
+undefined * GetCameraManager(undefined *submanager)
+
+{
+  undefined *puVar1;
+  
+  puVar1 = GetCameraInfoManager(submanager);
+  return *(undefined **)(puVar1 + 0x11c);
+}
+
+
+// --- GetCameraTrackManager  @00705df4  body=18  c=27/1 ---
+//   callees: FUN_00710268
+//   callers: AddCameraTrack, AddCameraTrackPoint, CameraTrackClear, CameraTrackListClear, ... +23 more
+
+
+/* anonymous-named: Camera tracks collection. Used by AddCameraTrack and all *CameraTrack* DWS
+   functions. */
+
+undefined * GetCameraTrackManager(void)
+
+{
+  int in_EAX;
+  undefined *puVar1;
+  
+  if (*(int *)(in_EAX + 0x4c) != 0) {
+    puVar1 = (undefined *)FUN_00710268(*(int *)(in_EAX + 0x4c));
+    return puVar1;
+  }
+  return (undefined *)0x0;
 }
 
 
@@ -3181,6 +3581,62 @@ HANDLE __stdcall GetClipboardData(UINT uFormat)
 }
 
 
+// --- GetCollectionItemByIndex  @007061c8  body=154  c=254/2 ---
+//   callees: GetGUIRoot, _System_IsClass
+//   callers: AddGUIListBoxTabProperty, AddNewElementByClassNameParent, AddNewElementContainer, AddNewElementLayer, ... +250 more
+
+
+/* anonymous-named: Generic collection accessor: takes (root, index), returns item or 0. 270+
+   callers across many subsystems where indexed access is needed (GUI elements, group items, etc.).
+    */
+
+undefined * GetCollectionItemByIndex(int param_1,undefined *param_2)
+
+{
+  bool bVar1;
+  undefined *puVar2;
+  undefined4 *in_FS_OFFSET;
+  undefined4 uStack_1c;
+  undefined1 *puStack_18;
+  undefined1 *puStack_14;
+  
+  puStack_14 = &stack0xfffffffc;
+  puStack_18 = &LAB_0070625b;
+  uStack_1c = *in_FS_OFFSET;
+  *in_FS_OFFSET = &uStack_1c;
+  if (param_2 == (undefined *)0x0) {
+    param_2 = (undefined *)0x0;
+  }
+  else if (param_2 == (undefined *)0xffffffff) {
+    puStack_14 = &stack0xfffffffc;
+    puVar2 = GetGUIRoot(*(undefined **)(param_1 + 0x4c));
+    param_2 = *(undefined **)(puVar2 + 0x2b0);
+  }
+  else if (param_2 == (undefined *)0xfffffffe) {
+    puStack_14 = &stack0xfffffffc;
+    puVar2 = GetGUIRoot(*(undefined **)(param_1 + 0x4c));
+    param_2 = *(undefined **)(puVar2 + 0x2b4);
+  }
+  else if (param_2 == (undefined *)0xfffffffd) {
+    puStack_14 = &stack0xfffffffc;
+    puVar2 = GetGUIRoot(*(undefined **)(param_1 + 0x4c));
+    param_2 = *(undefined **)(puVar2 + 0x2b8);
+  }
+  else if (param_2 == (undefined *)0xfffffffc) {
+    puStack_14 = &stack0xfffffffc;
+    param_2 = GetGUIRoot(*(undefined **)(param_1 + 0x4c));
+  }
+  else {
+    bVar1 = _System_IsClass(param_2,(undefined *)&PTR_FUN_00867298);
+    if (!bVar1) {
+      param_2 = (undefined *)0x0;
+    }
+  }
+  *in_FS_OFFSET = uStack_1c;
+  return param_2;
+}
+
+
 // --- GetCommandLineA  @00401388  body=6  c=2/0 ---
 //   callers: FUN_004032a8, FUN_00403310
 
@@ -3228,6 +3684,25 @@ GetConsoleScreenBufferInfo
                     /* WARNING: Treating indirect jump as call */
   BVar1 = GetConsoleScreenBufferInfo(hConsoleOutput,lpConsoleScreenBufferInfo);
   return BVar1;
+}
+
+
+// --- GetCurrentExecutionTarget  @00705d38  body=14  c=309/0 ---
+//   callers: DoGameObjectProcLogic0AnimationReachedCav, DoGameObjectProcLogic0AnimationReachedCavArch, DoGameObjectProcLogic0AnimationReachedInf, DoGameObjectProcLogic0AnimationReachedInfArch, ... +305 more
+
+
+/* anonymous-named: Returns the 'current execution target' object stored in
+   DMScriptRoot.+0x50.+0x10. This is the implicit object context for GameObjectMy*, GroupGetMy*,
+   PlayerGetMy* DWS functions â set by the engine before invoking a SM-state handler. ~270
+   callers. */
+
+undefined * GetCurrentExecutionTarget(undefined *root)
+
+{
+  if (*(int *)(root + 0x50) != 0) {
+    return *(undefined **)(*(int *)(root + 0x50) + 0x10);
+  }
+  return (undefined *)0x0;
 }
 
 
@@ -3776,6 +4251,42 @@ GetFullPathNameW(LPCWSTR lpFileName,DWORD nBufferLength,LPWSTR lpBuffer,LPWSTR *
                     /* WARNING: Treating indirect jump as call */
   DVar1 = GetFullPathNameW(lpFileName,nBufferLength,lpBuffer,lpFilePart);
   return DVar1;
+}
+
+
+// --- GetGUIRoot  @00710248  body=13  c=265/0 ---
+//   callers: AddNewElementByClassNameParent, AddNewElementLayer, AddNewElementParent, AddNewElementTop, ... +261 more
+
+
+/* anonymous-named: GUI subsystem root. Chain: submanager.+0x58.+0x34.+0xcc. 270+ callers â
+   every GUI* DWS function. Note: takes the submanager (root.+0x4c) as parameter, not the root
+   itself. */
+
+undefined * GetGUIRoot(undefined *submanager)
+
+{
+  return *(undefined **)(*(int *)(*(int *)(submanager + 0x58) + 0x34) + 0xcc);
+}
+
+
+// --- GetGameObjectBehaviours  @004cc3e4  body=40  c=49/1 ---
+//   callees: FUN_004cc7cc
+//   callers: BaseObjectBehaviourClear, BaseObjectBehaviourCreate, BaseObjectBehaviourCreateWithKey, BaseObjectBehavioursAssign, ... +45 more
+
+
+/* anonymous-named: Returns the behaviour-list field from a TGameObject. Used by every Behaviour*
+   DWS function as the first step after handle validation. */
+
+undefined4 GetGameObjectBehaviours(int param_1)
+
+{
+  undefined4 uVar1;
+  
+  if (*(int *)(param_1 + 0x90) == 0) {
+    uVar1 = FUN_004cc7cc(&PTR_FUN_004c68f8,1,param_1);
+    *(undefined4 *)(param_1 + 0x90) = uVar1;
+  }
+  return *(undefined4 *)(param_1 + 0x90);
 }
 
 
@@ -4450,6 +4961,20 @@ BOOL __stdcall GetScrollRange(HWND hWnd,int nBar,LPINT lpMinPos,LPINT lpMaxPos)
 }
 
 
+// --- GetSoundManager  @00710238  body=13  c=59/0 ---
+//   callers: AddObjectToDestroyList, BehaviourClearRequested, ClearGameObjectsUniqId, EffectClearRequested, ... +55 more
+
+
+/* anonymous-named: Returns *(submanager+0x58+0x34) + 0xb0 â Sound submanager, derived from
+   UIRootManager. Used by Snd* and audio DWS functions. */
+
+undefined * GetSoundManager(undefined *submanager)
+
+{
+  return *(undefined **)(*(int *)(*(int *)(submanager + 0x58) + 0x34) + 0xb0);
+}
+
+
 // --- GetStartupInfoA  @004013b8  body=6  c=1/0 ---
 //   callers: FUN_00401460
 
@@ -4815,6 +5340,20 @@ HWND __stdcall GetTopWindow(HWND hWnd)
 }
 
 
+// --- GetUIRootManager  @007101f0  body=7  c=188/0 ---
+//   callers: AddFOWObjects, AddFOWPlayers, ClearFOWObjects, ClearFOWPlayers, ... +184 more
+
+
+/* anonymous-named: Returns *(submanager + 0x58) + 0x34. This is the base GUI/UI submanager from
+   which GUI root, Sound manager, etc. are reached. ~70 callers. */
+
+undefined * GetUIRootManager(undefined *submanager)
+
+{
+  return *(undefined **)(*(int *)(submanager + 0x58) + 0x34);
+}
+
+
 // --- GetVersion  @00401448  body=6  c=0/0 ---
 
 
@@ -4858,6 +5397,35 @@ BOOL __stdcall GetVersionExA(LPOSVERSIONINFOA lpVersionInformation)
                     /* WARNING: Treating indirect jump as call */
   BVar1 = GetVersionExA(lpVersionInformation);
   return BVar1;
+}
+
+
+// --- GetVisualEffectManager  @00705e08  body=62  c=61/1 ---
+//   callees: GetUIRootManager
+//   callers: GetAirActive, GetAirWeather, GetAirWeatherIntervalTarget, GetAirWeatherRandom, ... +57 more
+
+
+/* anonymous-named: Visual effects / clouds manager. Used by MakeRandomClouds and similar visual DWS
+   functions. */
+
+undefined4 GetVisualEffectManager(int param_1)
+
+{
+  undefined *puVar1;
+  undefined4 uVar2;
+  
+  uVar2 = 0;
+  if (*(undefined **)(param_1 + 0x4c) != (undefined *)0x0) {
+    puVar1 = GetUIRootManager(*(undefined **)(param_1 + 0x4c));
+    if (puVar1 != (undefined *)0x0) {
+      puVar1 = GetUIRootManager(*(undefined **)(param_1 + 0x4c));
+      if (*(int *)(puVar1 + 0xb8) != 0) {
+        puVar1 = GetUIRootManager(*(undefined **)(param_1 + 0x4c));
+        uVar2 = *(undefined4 *)(puVar1 + 0xb8);
+      }
+    }
+  }
+  return uVar2;
 }
 
 
@@ -6069,6 +6637,53 @@ BOOL __stdcall IsClipboardFormatAvailable(UINT format)
                     /* WARNING: Treating indirect jump as call */
   BVar1 = IsClipboardFormatAvailable(format);
   return BVar1;
+}
+
+
+// --- IsCurrentExecutionTargetGameObject  @00705d48  body=33  c=298/2 ---
+//   callees: GetCurrentExecutionTarget, _System_IsClass
+//   callers: DoGameObjectProcLogic0AnimationReachedCav, DoGameObjectProcLogic0AnimationReachedCavArch, DoGameObjectProcLogic0AnimationReachedInf, DoGameObjectProcLogic0AnimationReachedInfArch, ... +294 more
+
+
+/* anonymous-named: Bool guard: returns true if GetCurrentExecutionTarget() returns a valid
+   TGameObject pointer (uses _System_IsClass). Used at the top of every GameObjectMy* function as
+   'do we have a valid context'. */
+
+bool IsCurrentExecutionTargetGameObject(undefined *root)
+
+{
+  bool bVar1;
+  undefined *obj;
+  
+  obj = GetCurrentExecutionTarget(root);
+  bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_007c31ac);
+  if (bVar1) {
+    return true;
+  }
+  return false;
+}
+
+
+// --- IsCurrentExecutionTargetPlayer  @00705d90  body=33  c=2/2 ---
+//   callees: GetCurrentExecutionTarget, _System_IsClass
+//   callers: GetCurrentPlayerName, GetPlayerCurrentPlHandle
+
+
+/* anonymous-named: Bool guard: true if GetCurrentExecutionTarget(root) is a TPlayer (uses
+   _System_IsClass). Mirror of IsCurrentExecutionTargetGameObject for player context. */
+
+undefined4 IsCurrentExecutionTargetPlayer(undefined *param_1)
+
+{
+  bool bVar1;
+  undefined *obj;
+  
+  obj = GetCurrentExecutionTarget(param_1);
+  bVar1 = _System_IsClass(obj,&DAT_007899cc);
+  if (bVar1) {
+    return 1;
+  }
+  return 0;
 }
 
 
@@ -7519,6 +8134,55 @@ BOOL __stdcall ResetEvent(HANDLE hEvent)
                     /* WARNING: Treating indirect jump as call */
   BVar1 = ResetEvent(hEvent);
   return BVar1;
+}
+
+
+// --- ResolveTaggedHandle  @007060d8  body=156  c=371/3 ---
+//   callees: FUN_00425ddc, FUN_0078f8e4, FUN_007c00f0
+//   callers: AddPlayerStretchBrushGroupHandle, ApplyGroupStretchBrush, CalcGroupUnitsMinMaxDistanceByHandle, DeleteUserStretchGroupByGroupHandle, ... +367 more
+
+
+/* anonymous-named: Resolves a packed handle (high 16 = collection, low 16 = item) via the +0x60
+   submanager field. Both halves must have high bit set (0x8000) to be a valid tag-handle. ~390
+   callers from tagged Get*/Set* DWS functions and RecordCustomBeginTagObject. */
+
+undefined * ResolveTaggedHandle(undefined *root,int packed_handle)
+
+{
+  int iVar1;
+  int iVar2;
+  undefined *puVar3;
+  undefined4 *in_FS_OFFSET;
+  undefined4 uStack_20;
+  undefined1 *puStack_1c;
+  undefined1 *puStack_18;
+  undefined4 local_8;
+  
+  puStack_18 = &stack0xfffffffc;
+  puStack_1c = &LAB_0070616c;
+  uStack_20 = *in_FS_OFFSET;
+  *in_FS_OFFSET = &uStack_20;
+  local_8._0_2_ = (short)packed_handle;
+  if ((((int)(short)local_8 & 0x8000U) == 0x8000) &&
+     (local_8._2_2_ = (short)((uint)packed_handle >> 0x10), ((int)local_8._2_2_ & 0x8000U) == 0x8000
+     )) {
+    local_8 = packed_handle & 0x7fff7fff;
+    iVar1 = FUN_0078f8e4(*(undefined4 *)(*(int *)(root + 0x4c) + 0x60),(short)local_8);
+    if ((iVar1 != 0) && (-1 < (int)local_8)) {
+      iVar2 = FUN_00425ddc(*(undefined4 *)(iVar1 + 0x30));
+      if (local_8._2_2_ < iVar2) {
+        puVar3 = (undefined *)FUN_007c00f0(*(undefined4 *)(iVar1 + 0x30),local_8._2_2_);
+        goto LAB_00706162;
+      }
+    }
+    puVar3 = (undefined *)0x0;
+  }
+  else {
+    puVar3 = (undefined *)0x0;
+  }
+LAB_00706162:
+  *in_FS_OFFSET = uStack_20;
+  return puVar3;
 }
 
 
@@ -9325,6 +9989,98 @@ BOOL __stdcall UpdateWindow(HWND hWnd)
 }
 
 
+// --- ValidateAIRegionHandle  @0070631c  body=58  c=47/1 ---
+//   callees: _System_IsClass
+//   callers: AIRegionDoClearObjectsByHandle, AIRegionDoScanObjectsByHandle, AIRegionDoScanObjectsExtByHandle, AIRegionDoUpdateObject, ... +43 more
+
+
+/* anonymous-named: (handle is TAIRegion) ? handle : 0. Same pattern. ~30 callers from
+   AIRegion*ByHandle functions. */
+
+int ValidateAIRegionHandle(undefined *root,int handle)
+
+{
+  bool bVar1;
+  undefined4 *in_FS_OFFSET;
+  undefined4 uStack_1c;
+  undefined1 *puStack_18;
+  undefined1 *puStack_14;
+  
+  puStack_14 = &stack0xfffffffc;
+  puStack_18 = &LAB_0070634f;
+  uStack_1c = *in_FS_OFFSET;
+  *in_FS_OFFSET = &uStack_1c;
+  bVar1 = _System_IsClass((undefined *)handle,(undefined *)&PTR_FUN_007664ec);
+  if (!bVar1) {
+    handle = 0;
+  }
+  *in_FS_OFFSET = uStack_1c;
+  return handle;
+}
+
+
+// --- ValidateGameObjectHandle  @00706090  body=58  c=687/1 ---
+//   callees: _System_IsClass
+//   callers: AIRegionDoUpdateObject, AddNewDecalByLibName, AssignTrackPointFromParent, BehaviourClear, ... +683 more
+
+
+/* anonymous-named: (handle is TGameObject) ? handle : 0. Type-checked handle resolution. 687+
+   callers â used by every Get*ByHandle GameObject function as the first guard. Internally
+   calls _System_IsClass with PTR_FUN_007c31ac (TGameObject vtable). */
+
+TGameObject * ValidateGameObjectHandle(undefined *root,int handle)
+
+{
+  bool bVar1;
+  undefined4 *in_FS_OFFSET;
+  undefined4 uStack_1c;
+  undefined1 *puStack_18;
+  undefined1 *puStack_14;
+  
+  puStack_14 = &stack0xfffffffc;
+  puStack_18 = &LAB_007060c3;
+  uStack_1c = *in_FS_OFFSET;
+  *in_FS_OFFSET = &uStack_1c;
+  bVar1 = _System_IsClass((undefined *)handle,(undefined *)&PTR_FUN_007c31ac);
+  if (!bVar1) {
+    handle = 0;
+  }
+  *in_FS_OFFSET = uStack_1c;
+  return (TGameObject *)handle;
+}
+
+
+// --- ValidatePlayerHandle  @00706180  body=58  c=220/1 ---
+//   callees: _System_IsClass
+//   callers: AddPlayerEnemyPlayerByHandle, AddPlayerFriendPlayerByHandle, ApplyPlayerStretchBrush, ClearEnemyPlayersByHandle, ... +216 more
+
+
+/* anonymous-named: (handle is TPlayer) ? handle : 0. Same pattern as
+   ValidateGameObjectHandle/StateMachineHandle, but for class with vtable at DAT_007899cc. ~80
+   callers from Player* functions. */
+
+TPlayer * ValidatePlayerHandle(undefined *root,int handle)
+
+{
+  bool bVar1;
+  undefined4 *in_FS_OFFSET;
+  undefined4 uStack_1c;
+  undefined1 *puStack_18;
+  undefined1 *puStack_14;
+  
+  puStack_14 = &stack0xfffffffc;
+  puStack_18 = &LAB_007061b3;
+  uStack_1c = *in_FS_OFFSET;
+  *in_FS_OFFSET = &uStack_1c;
+  bVar1 = _System_IsClass((undefined *)handle,&DAT_007899cc);
+  if (!bVar1) {
+    handle = 0;
+  }
+  *in_FS_OFFSET = uStack_1c;
+  return (TPlayer *)handle;
+}
+
+
 // --- ValidateRect  @00408ebc  body=6  c=1/0 ---
 //   callers: FUN_005e9960
 
@@ -9338,6 +10094,36 @@ BOOL __stdcall ValidateRect(HWND hWnd,RECT *lpRect)
                     /* WARNING: Treating indirect jump as call */
   BVar1 = ValidateRect(hWnd,lpRect);
   return BVar1;
+}
+
+
+// --- ValidateStateMachineHandle  @00706000  body=58  c=50/1 ---
+//   callees: _System_IsClass
+//   callers: ArgumentsToSerialTypes, GetTagObjectByStateMachine, RecordCustomBeginStateMachine, StateDirectExecuteByHnd, ... +46 more
+
+
+/* anonymous-named: (handle is TStateMachine) ? handle : 0. Same pattern as ValidateGameObjectHandle
+   but for SM (DAT_008624a8 vtable). 50+ callers from all StateMachine* DWS functions. */
+
+TStateMachine * ValidateStateMachineHandle(undefined *root,int handle)
+
+{
+  bool bVar1;
+  undefined4 *in_FS_OFFSET;
+  undefined4 uStack_1c;
+  undefined1 *puStack_18;
+  undefined1 *puStack_14;
+  
+  puStack_14 = &stack0xfffffffc;
+  puStack_18 = &LAB_00706033;
+  uStack_1c = *in_FS_OFFSET;
+  *in_FS_OFFSET = &uStack_1c;
+  bVar1 = _System_IsClass((undefined *)handle,&DAT_008624a8);
+  if (!bVar1) {
+    handle = 0;
+  }
+  *in_FS_OFFSET = uStack_1c;
+  return (TStateMachine *)handle;
 }
 
 
@@ -9862,6 +10648,3611 @@ WriteFile(HANDLE hFile,LPCVOID lpBuffer,DWORD nNumberOfBytesToWrite,LPDWORD lpNu
                     /* WARNING: Treating indirect jump as call */
   BVar1 = WriteFile(hFile,lpBuffer,nNumberOfBytesToWrite,lpNumberOfBytesWritten,lpOverlapped);
   return BVar1;
+}
+
+
+// --- _Behaviour_GetBaseObject  @004cc5c8  body=14  c=76/0 ---
+//   callers: FUN_004cc5d8, FUN_005161d0, FUN_005165a8, FUN_00516c9c, ... +72 more
+
+
+/* anonymous-named: Return the TGameObject that owns this behaviour. Used by GetBehaviourBaseObject.
+    */
+
+undefined4 _Behaviour_GetBaseObject(int param_1)
+
+{
+  if (*(int *)(param_1 + 4) != 0) {
+    return *(undefined4 *)(*(int *)(param_1 + 4) + 4);
+  }
+  return 0;
+}
+
+
+// --- _Behaviour_GetIndex  @004c45e8  body=21  c=4/1 ---
+//   callees: FUN_00424dac
+//   callers: FUN_004c458c, FUN_004c4ab0, FUN_0062b754, GetBehaviourIndex
+
+
+/* anonymous-named: Return the behaviour's index in its parent's behaviour-list. Used by
+   GetBehaviourIndex. */
+
+undefined4 _Behaviour_GetIndex(int param_1)
+
+{
+  undefined4 uVar1;
+  
+  if (*(int *)(param_1 + 4) != 0) {
+    uVar1 = FUN_00424dac(*(undefined4 *)(*(int *)(param_1 + 4) + 8),param_1);
+    return uVar1;
+  }
+  return 0xffffffff;
+}
+
+
+// --- _GetLocaleInfoLanguageA  @00407b38  body=102  c=0/4 ---
+//   callees: FUN_00403c80, FUN_00405670, GetLocaleInfoA, _System_LStrClr
+
+
+/* anonymous-named: Wraps WinAPI GetLocaleInfoA with LOCALE_SISO639LANGNAME (0x1004) â returns
+   2-letter language code. */
+
+void _GetLocaleInfoLanguageA(LCID param_1)
+
+{
+  undefined4 *in_FS_OFFSET;
+  undefined4 uStack_24;
+  undefined1 *puStack_20;
+  undefined1 *puStack_1c;
+  char *local_14;
+  CHAR local_f [7];
+  undefined4 local_8;
+  
+  puStack_1c = &stack0xfffffffc;
+  local_14 = (char *)0x0;
+  puStack_20 = &LAB_00407b9e;
+  uStack_24 = *in_FS_OFFSET;
+  *in_FS_OFFSET = &uStack_24;
+  GetLocaleInfoA(param_1,0x1004,local_f,7);
+  FUN_00405670(&local_14,local_f,7);
+  FUN_00403c80(local_14,&local_8);
+  *in_FS_OFFSET = uStack_24;
+  puStack_1c = &LAB_00407ba5;
+  puStack_20 = (undefined1 *)0x407b9d;
+  _System_LStrClr(&local_14);
+  return;
+}
+
+
+// --- _GroupStruct_GetHandle  @007b03c0  body=60  c=34/3 ---
+//   callees: FUN_00425a7c, FUN_0078e2b0, FUN_007b049c
+//   callers: CreateGroup, CreateGroupByPlHandle, FUN_007681bc, FUN_007c965c, ... +30 more
+
+
+/* anonymous-named: Extract group handle from group-struct pointer (TGroup at TGameObject.+0xac).
+   Used by GetGameObjectGrHandleByHandle. */
+
+uint _GroupStruct_GetHandle(int param_1)
+
+{
+  undefined2 uVar1;
+  undefined2 uVar2;
+  undefined4 local_8;
+  
+  if (param_1 == 0) {
+    local_8 = 0;
+  }
+  else {
+    FUN_007b049c(param_1);
+    uVar1 = FUN_0078e2b0();
+    uVar2 = FUN_00425a7c(param_1);
+    local_8 = CONCAT22(uVar2,uVar1) | 0x80008000;
+  }
+  return local_8;
+}
+
+
+// --- _Group_GetCount  @007b1f4c  body=7  c=68/0 ---
+//   callers: CalcGroupUnitsMinMaxDistanceByHandle, CreatePoolGameObjectHandle, DoGroupProcLogic0, FUN_005d71a0, ... +64 more
+
+
+/* anonymous-named: Count of GameObjects in a TGroup. Used by GetGroupCountGameObjectsByHandle. */
+
+undefined4 _Group_GetCount(int param_1)
+
+{
+  return *(undefined4 *)(*(int *)(param_1 + 0x10) + 0xc);
+}
+
+
+// --- _Group_GetRadius  @007bfc9c  body=124  c=1/4 ---
+//   callees: FUN_004a3910, FUN_007be1c0, FUN_007be2ac, FUN_007be398
+//   callers: GroupGetRadiusByHandle
+
+
+/* anonymous-named: Compute TGroup's bounding radius (likely max distance from center to any
+   member). Used by GroupGetRadiusByHandle. */
+
+void _Group_GetRadius(undefined4 param_1)
+
+{
+  undefined1 local_34 [12];
+  undefined1 local_28 [12];
+  undefined1 local_1c [24];
+  
+  FUN_007be1c0(param_1,local_34);
+  FUN_007be2ac(param_1,local_28);
+  FUN_007be398(param_1,local_1c);
+  FUN_004a3910(local_34,local_28);
+  FUN_004a3910(local_34,local_1c);
+  return;
+}
+
+
+// --- _LoadStringResourceA  @00407ae0  body=87  c=129/4 ---
+//   callees: FUN_004054f0, FUN_004055f8, FUN_00406f64, LoadStringA
+//   callers: FUN_004050c0, FUN_004050e4, FUN_00410658, FUN_00410e90, ... +125 more
+
+
+/* anonymous-named: Wraps WinAPI LoadStringA â load string from resource by ID into buffer.
+   Used in locale-loading paths. */
+
+void _LoadStringResourceA(undefined4 *param_1,undefined4 param_2)
+
+{
+  HINSTANCE hInstance;
+  UINT uID;
+  undefined4 **lpBuffer;
+  int iVar1;
+  undefined4 *local_1008 [1024];
+  
+  lpBuffer = local_1008;
+  if (param_1 != (undefined4 *)0x0) {
+    local_1008[0] = param_1;
+    if ((int)param_1[1] < 0x10000) {
+      iVar1 = 0x1000;
+      uID = param_1[1];
+      hInstance = (HINSTANCE)FUN_00406f64(*(undefined4 *)*param_1);
+      iVar1 = LoadStringA(hInstance,uID,(LPSTR)lpBuffer,iVar1);
+      FUN_004054f0(param_2,local_1008,iVar1);
+    }
+    else {
+      FUN_004055f8(param_2,param_1[1]);
+    }
+  }
+  return;
+}
+
+
+// --- _LocaleString_LookupByIndex  @00846dc4  body=29  c=3/1 ---
+//   callees: _System_LStrAsg
+//   callers: GetPlayerControlMode, GetPlayerControlModeByHandle, GetPlayerControlModeByIndex
+
+
+/* anonymous-named: Returns localized string by index (or default if 0). Used in
+   GetPlayerControlMode to map mode-byte to readable string. */
+
+void _LocaleString_LookupByIndex(byte param_1,char **param_2)
+
+{
+  _System_LStrAsg(param_2,*(char **)(PTR_PTR_008fbcbc + (uint)param_1 * 4));
+  return;
+}
+
+
+// --- _PathThread_Clean  @007d75b8  body=15  c=3/1 ---
+//   callees: FUN_0084e1f8
+//   callers: FUN_00717b7c, FastClearPlayers, PathDataThreadSafeClean
+
+
+/* anonymous-named: Call FUN_0084e1f8(inner) â clear pending tasks. */
+
+void _PathThread_Clean(int param_1)
+
+{
+  if (*(int *)(param_1 + 0x58) != 0) {
+    FUN_0084e1f8(*(int *)(param_1 + 0x58));
+  }
+  return;
+}
+
+
+// --- _PathThread_GetCount  @007d761c  body=18  c=2/1 ---
+//   callees: FUN_0084e098
+//   callers: FUN_00717b7c, PathDataThreadCount
+
+
+/* anonymous-named: Read thread count via FUN_0084e098(inner). Returns 0 if inner null. */
+
+undefined4 _PathThread_GetCount(int param_1)
+
+{
+  undefined4 uVar1;
+  
+  if (*(int *)(param_1 + 0x58) != 0) {
+    uVar1 = FUN_0084e098(*(int *)(param_1 + 0x58));
+    return uVar1;
+  }
+  return 0;
+}
+
+
+// --- _PathThread_IsSuspended  @007d75a8  body=14  c=1/0 ---
+//   callers: PathDataThreadSuspended
+
+
+/* anonymous-named: Returns the byte at inner+0xe â the suspended flag. */
+
+undefined1 _PathThread_IsSuspended(int param_1)
+
+{
+  if (*(int *)(param_1 + 0x58) != 0) {
+    return *(undefined1 *)(*(int *)(param_1 + 0x58) + 0xe);
+  }
+  return 1;
+}
+
+
+// --- _PathThread_Resume  @007d750c  body=21  c=5/1 ---
+//   callees: FUN_0042e2ec
+//   callers: FUN_0071228c, FUN_007130a0, FUN_00714270, FUN_007145d4, PathDataThreadResume
+
+
+/* anonymous-named: Call FUN_0042e2ec on inner if it IS suspended (inner+0xe != 0). */
+
+void _PathThread_Resume(int param_1)
+
+{
+  int iVar1;
+  
+  iVar1 = *(int *)(param_1 + 0x58);
+  if ((iVar1 != 0) && (*(char *)(iVar1 + 0xe) != '\0')) {
+    FUN_0042e2ec(iVar1);
+  }
+  return;
+}
+
+
+// --- _PathThread_Suspend  @007d74f4  body=21  c=5/1 ---
+//   callees: FUN_0042e280
+//   callers: FUN_0071228c, FUN_007130a0, FUN_00714270, FUN_007145d4, PathDataThreadSuspend
+
+
+/* anonymous-named: Call FUN_0042e280 on inner if it's not already suspended (inner+0xe == 0). */
+
+void _PathThread_Suspend(int param_1)
+
+{
+  int iVar1;
+  
+  iVar1 = *(int *)(param_1 + 0x58);
+  if ((iVar1 != 0) && (*(char *)(iVar1 + 0xe) == '\0')) {
+    FUN_0042e280(iVar1);
+  }
+  return;
+}
+
+
+// --- _PathThread_Terminate  @007d7598  body=15  c=1/1 ---
+//   callees: FUN_0084e1d0
+//   callers: PathDataThreadTerminate
+
+
+/* anonymous-named: Call FUN_0084e1d0(inner) â terminate the thread cleanly. */
+
+void _PathThread_Terminate(int param_1)
+
+{
+  if (*(int *)(param_1 + 0x58) != 0) {
+    FUN_0084e1d0(*(int *)(param_1 + 0x58));
+  }
+  return;
+}
+
+
+// --- _PlayerCollection_IndexOfGameObject  @0078edf8  body=9  c=2/1 ---
+//   callees: FUN_0078e108
+//   callers: FUN_007c965c, GetGameObjectIndexByHandle
+
+
+/* anonymous-named: Player's collection: find GameObject's index in player's owned list. Used by
+   GetGameObjectIndexByHandle. */
+
+void _PlayerCollection_IndexOfGameObject(int param_1)
+
+{
+  FUN_0078e108(*(undefined4 *)(param_1 + 0x18));
+  return;
+}
+
+
+// --- _PlayersCollection_Count  @0078fff4  body=7  c=27/0 ---
+//   callers: FUN_007130a0, FUN_00714940, FUN_0077621c, FUN_0078e4c0, ... +23 more
+
+
+/* anonymous-named: Returns total number of players. Body: 5 bytes â trivial accessor. */
+
+undefined4 _PlayersCollection_Count(int param_1)
+
+{
+  return *(undefined4 *)(*(int *)(param_1 + 0x30) + 0xc);
+}
+
+
+// --- _PlayersCollection_FindByName  @0078f90c  body=122  c=59/5 ---
+//   callees: FUN_0078f8e4, _PlayersCollection_Count, _System_LStrAddRef, _System_LStrClr, _System_LStrEqu
+//   callers: CountGroup, CreateGroup, CreatePlayerGameObject, CreatePlayerGameObject2, ... +55 more
+
+
+/* anonymous-named: Find TPlayer in players-collection by name string. Called by
+   GetPlayerControlMode, GetPlayerStatic, GetPlayerCountOfGameObjects etc. when caller uses
+   player-name form. */
+
+void _PlayersCollection_FindByName(undefined4 param_1,char *param_2)
+
+{
+  bool bVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  undefined4 *in_FS_OFFSET;
+  undefined4 uStack_24;
+  undefined1 *puStack_20;
+  undefined1 *puStack_1c;
+  char *local_8;
+  
+  puStack_1c = (undefined1 *)0x78f922;
+  local_8 = param_2;
+  _System_LStrAddRef(param_2);
+  puStack_20 = &LAB_0078f986;
+  uStack_24 = *in_FS_OFFSET;
+  *in_FS_OFFSET = &uStack_24;
+  puStack_1c = &stack0xfffffffc;
+  iVar2 = _PlayersCollection_Count(param_1);
+  if (-1 < iVar2 + -1) {
+    iVar4 = 0;
+    do {
+      iVar3 = FUN_0078f8e4(param_1,iVar4);
+      bVar1 = _System_LStrEqu(*(char **)(iVar3 + 0xc),local_8);
+      if (bVar1) {
+        FUN_0078f8e4(param_1,iVar4);
+        break;
+      }
+      iVar4 = iVar4 + 1;
+      iVar2 = iVar2 + -1;
+    } while (iVar2 != 0);
+  }
+  *in_FS_OFFSET = uStack_24;
+  puStack_1c = &LAB_0078f98d;
+  puStack_20 = (undefined1 *)0x78f985;
+  _System_LStrClr(&local_8);
+  return;
+}
+
+
+// --- _RecordManager_BeginTagWrite  @00733590  body=531  c=5/11 ---
+//   callees: FUN_005b3d08, FUN_005b4544, FUN_00734134, FUN_00734178, FUN_007341a4, FUN_008ce250, GetGUIRoot, _StateMachine_GetStateCount, ... +3 more
+//   callers: RecordCustomBegin, RecordCustomBeginGUI, RecordCustomBeginMap, RecordCustomBeginStateMachine, RecordCustomBeginTagObject
+
+
+/* anonymous-named: Polymorphic tag-write entry point for RecordManager. Dispatches by object class
+   (TGameObject vs alternative TClass at PTR_FUN_007af634), opens binary write buffer at +0x118.
+   Used by RecordCustomBeginTagObject/StateMachine/GUI/Map and RecordSynchBegin* â core
+   sync/replay write entry. */
+
+undefined1 _RecordManager_BeginTagWrite(int param_1,int param_2,uint param_3)
+
+{
+  undefined *obj;
+  bool bVar1;
+  int iVar2;
+  undefined *puVar3;
+  undefined4 uVar4;
+  char cVar5;
+  uint local_18;
+  undefined1 local_14;
+  undefined1 local_13;
+  undefined1 local_12 [2];
+  
+  local_14 = 0;
+  local_18 = param_3;
+  if (*(int *)(param_1 + 0x118) == 0) {
+    if (((((param_2 != 0) && (*(int *)(param_2 + 0x10) != 0)) && (1 < *(byte *)(param_1 + 0xf1))) &&
+        ((*(char *)(param_1 + 0x130) != '\0' &&
+         ((*(char *)(param_1 + 0xf1) != '\x03' || (*(char *)(param_1 + 0xe8) == '\x03')))))) &&
+       ((-1 < (int)param_3 &&
+        (iVar2 = _StateMachine_GetStateCount(param_2), (int)local_18 <= iVar2 + -1)))) {
+      local_14 = 1;
+      obj = *(undefined **)(param_2 + 0x10);
+      bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_007c31ac);
+      if (bVar1) {
+        cVar5 = '\x02';
+      }
+      else {
+        bVar1 = _System_IsClass(obj,(undefined *)&PTR_FUN_007af634);
+        if (bVar1) {
+          cVar5 = '\x01';
+        }
+        else {
+          bVar1 = _System_IsClass(obj,&DAT_007899cc);
+          if (bVar1) {
+            cVar5 = '\x03';
+          }
+          else {
+            puVar3 = GetGUIRoot(*(undefined **)(param_1 + 0x70));
+            if (obj == puVar3) {
+              cVar5 = '\x04';
+            }
+            else if (*(int *)(*(int *)(param_1 + 0x70) + 0x5c) == *(int *)(param_2 + 0x10)) {
+              cVar5 = '\x05';
+            }
+            else {
+              cVar5 = '\0';
+            }
+          }
+        }
+      }
+      if (cVar5 == '\0') {
+        *(undefined4 *)(param_1 + 0x120) = 0;
+        *(undefined4 *)(param_1 + 0x11c) = 0;
+        *(undefined1 *)(param_1 + 0x124) = 0;
+      }
+      else {
+        uVar4 = FUN_005b3d08();
+        *(undefined4 *)(param_1 + 0x118) = uVar4;
+        FUN_005b4544(uVar4,0);
+        *(char *)(param_1 + 0x124) = cVar5;
+        *(int *)(param_1 + 0x11c) = param_2;
+        *(undefined4 *)(param_1 + 0x120) = *(undefined4 *)(param_2 + 0x10);
+        local_13 = 0;
+        _Stream_WriteBytes(*(undefined4 *)(param_1 + 0x118),&local_13,1);
+        _Stream_WriteBytes(*(undefined4 *)(param_1 + 0x118),param_1 + 0x124,1);
+        cVar5 = *(char *)(param_1 + 0x124);
+        if (cVar5 == '\x01') {
+          FUN_007341a4(param_1,*(undefined4 *)(param_1 + 0x118),*(undefined4 *)(param_1 + 0x120));
+        }
+        else if (cVar5 == '\x02') {
+          FUN_00734134(param_1,*(undefined4 *)(param_1 + 0x118),*(undefined4 *)(param_1 + 0x120));
+        }
+        else if (cVar5 == '\x03') {
+          FUN_00734178(param_1,*(undefined4 *)(param_1 + 0x118),*(undefined4 *)(param_1 + 0x120));
+        }
+        if (*(int *)(param_1 + 0x13c) < 1) {
+          _Stream_WriteBytes(*(undefined4 *)(param_1 + 0x118),&local_18,4);
+        }
+        else {
+          _Stream_WriteByteDirect(*(undefined4 *)(param_1 + 0x118),local_18 & 0xff);
+        }
+        local_12[0] = 0;
+        _Stream_WriteBytes(*(undefined4 *)(param_1 + 0x118),local_12,1);
+        local_14 = 1;
+      }
+    }
+  }
+  else {
+    FUN_008ce250(0,"TXRecordManager.BeginCustomPackage in progress");
+  }
+  return local_14;
+}
+
+
+// --- _ResolveBehaviourHandle  @006d87ec  body=58  c=23/1 ---
+//   callees: _System_IsClass
+//   callers: BehaviourDestroy, GetBehaviourAffineVectorProperty, GetBehaviourBaseObject, GetBehaviourBoolProperty, ... +19 more
+
+
+/* anonymous-named: Resolve a behaviour handle to its TBehaviour pointer (or 0). All
+   Get/SetBehaviour* DWS functions call this first. Same pattern as ValidateGameObjectHandle but for
+   TBehaviour. */
+
+undefined * _ResolveBehaviourHandle(undefined *param_1)
+
+{
+  bool bVar1;
+  undefined4 *in_FS_OFFSET;
+  undefined4 uStack_1c;
+  undefined1 *puStack_18;
+  undefined1 *puStack_14;
+  
+  puStack_14 = &stack0xfffffffc;
+  puStack_18 = &LAB_006d881f;
+  uStack_1c = *in_FS_OFFSET;
+  *in_FS_OFFSET = &uStack_1c;
+  bVar1 = _System_IsClass(param_1,(undefined *)&PTR_FUN_004c66f8);
+  if (!bVar1) {
+    param_1 = (undefined *)0x0;
+  }
+  *in_FS_OFFSET = uStack_1c;
+  return param_1;
+}
+
+
+// --- _StateMachine_GetStateByIndex  @00863aa0  body=39  c=35/2 ---
+//   callees: FUN_0089df30, _StateMachine_GetStateCount
+//   callers: FUN_0056a9b4, FUN_00618c64, FUN_00705ca0, FUN_00732414, ... +31 more
+
+
+/* anonymous-named: Get state record by index. Returns ptr to state record. */
+
+undefined4 _StateMachine_GetStateByIndex(int param_1,int param_2)
+
+{
+  int iVar1;
+  undefined4 uVar2;
+  
+  if (-1 < param_2) {
+    iVar1 = _StateMachine_GetStateCount(param_1);
+    if (param_2 < iVar1) {
+      uVar2 = FUN_0089df30(*(undefined4 *)(param_1 + 0x14),param_2);
+      return uVar2;
+    }
+  }
+  return 0;
+}
+
+
+// --- _StateMachine_GetStateByName  @00863c3c  body=203  c=41/5 ---
+//   callees: FUN_008cec54, _StateMachine_GetStateByIndex, _StateMachine_GetStateCount, _System_LStrClr, _System_LStrEqu
+//   callers: DoGroupProcLogic0, FUN_00617ffc, FUN_00618ca8, FUN_0073a744, ... +37 more
+
+
+/* anonymous-named: Lookup SM-state by name string. First short-circuits via current state index
+   (sm.+0x24), then iterates if no match. Used in RecordCustomBegin* and
+   StateMachineSwitchTo/Execute. State record layout: +0x08 = name (PChar). */
+
+void _StateMachine_GetStateByName(int param_1,char *param_2)
+
+{
+  bool bVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  int *in_FS_OFFSET;
+  char **ppcStack_38;
+  int iStack_34;
+  undefined1 *puStack_30;
+  undefined1 *puStack_2c;
+  undefined4 local_1c;
+  undefined1 local_18;
+  char *local_14;
+  undefined1 local_10;
+  char *local_c;
+  char *local_8;
+  
+  puStack_2c = &stack0xfffffffc;
+  local_c = (char *)0x0;
+  puStack_30 = &LAB_00863d07;
+  iStack_34 = *in_FS_OFFSET;
+  *in_FS_OFFSET = (int)&iStack_34;
+  local_8 = param_2;
+  iVar2 = _StateMachine_GetStateByIndex(param_1,*(undefined4 *)(param_1 + 0x24));
+  if (iVar2 != 0) {
+    ppcStack_38 = (char **)0x863c7c;
+    bVar1 = _System_LStrEqu(*(char **)(iVar2 + 8),local_8);
+    if (bVar1) goto LAB_00863cf1;
+  }
+  *(undefined4 *)(param_1 + 0x24) = 0xffffffff;
+  ppcStack_38 = (char **)0x863c8e;
+  iVar2 = _StateMachine_GetStateCount(param_1);
+  if (-1 < iVar2 + -1) {
+    iVar4 = 0;
+    do {
+      iVar3 = _StateMachine_GetStateByIndex(param_1,iVar4);
+      ppcStack_38 = (char **)0x863cac;
+      bVar1 = _System_LStrEqu(*(char **)(iVar3 + 8),local_8);
+      if (bVar1) {
+        *(int *)(param_1 + 0x24) = iVar4;
+        break;
+      }
+      iVar4 = iVar4 + 1;
+      iVar2 = iVar2 + -1;
+    } while (iVar2 != 0);
+  }
+  if ((*(int *)(param_1 + 0x24) == -1) && (local_8 != (char *)0x0)) {
+    ppcStack_38 = &local_c;
+    local_1c = *(undefined4 *)(param_1 + 0x20);
+    local_18 = 0xb;
+    local_14 = local_8;
+    local_10 = 0xb;
+    FUN_008cec54("error (%s): TXStateMachine.IndexOfState(%s)",&local_1c,1);
+  }
+LAB_00863cf1:
+  *in_FS_OFFSET = (int)ppcStack_38;
+  puStack_30 = &LAB_00863d0e;
+  iStack_34 = 0x863d06;
+  _System_LStrClr(&local_c);
+  return;
+}
+
+
+// --- _StateMachine_GetStateCount  @00863b54  body=7  c=31/0 ---
+//   callers: FUN_0056a9b4, FUN_00618c64, FUN_00705ca0, FUN_007359f0, ... +27 more
+
+
+/* anonymous-named: Return total state count in a TStateMachine. Used by
+   _StateMachine_GetStateByName as the loop bound. */
+
+undefined4 _StateMachine_GetStateCount(int param_1)
+
+{
+  return *(undefined4 *)(*(int *)(param_1 + 0x14) + 0xc);
+}
+
+
+// --- _StateMachine_GetVariableInt  @0086409c  body=72  c=8/3 ---
+//   callees: FUN_0040c9b4, FUN_008653e4, _System_LStrClr
+//   callers: GetGUIIntValue, GetGameObjectIntValueByHandle, GetGroupIntValueByHandle, GetIntValueByName, GetMapIntValue, GetPlayerIntValueByHandle, GetUserIntValue, StateMachineGetIntValueByName
+
+
+/* anonymous-named: Read int variable from a StateMachine's vars-collection (sm.+0x18). Takes (sm:
+   TStateMachine*, key: PChar). Earlier name _VarsCollection_GetInt was misleading: param is a SM,
+   not the vars-collection directly. Evidence: GetPlayerIntValueByHandle passes player.+0x24 (which
+   is TStateMachine* per RecordCustomBeginTagObject Player branch) to this fn. */
+
+void _StateMachine_GetVariableInt(int param_1,undefined4 param_2)
+
+{
+  undefined4 *in_FS_OFFSET;
+  undefined4 uStack_1c;
+  undefined1 *puStack_18;
+  undefined1 *puStack_14;
+  char *local_8;
+  
+  puStack_14 = &stack0xfffffffc;
+  local_8 = (char *)0x0;
+  puStack_18 = &LAB_008640e4;
+  uStack_1c = *in_FS_OFFSET;
+  *in_FS_OFFSET = &uStack_1c;
+  FUN_008653e4(*(undefined4 *)(param_1 + 0x18),param_2,&local_8);
+  FUN_0040c9b4(local_8,0);
+  *in_FS_OFFSET = uStack_1c;
+  puStack_14 = &LAB_008640eb;
+  puStack_18 = (undefined1 *)0x8640e3;
+  _System_LStrClr(&local_8);
+  return;
+}
+
+
+// --- _Stream_BeginBitfieldWrite  @005b4568  body=11  c=5/0 ---
+//   callers: FUN_007324dc, FUN_00732a2c, FUN_00732bdc, FUN_00732d8c, RecordCustomWriteBeginBitFields
+
+
+/* anonymous-named: Reset bitfield accumulator (+0x14) and mask (+0x15) to 0. Begins a bit-packing
+   run. */
+
+undefined4 _Stream_BeginBitfieldWrite(int param_1)
+
+{
+  *(undefined1 *)(param_1 + 0x14) = 0;
+  *(undefined1 *)(param_1 + 0x15) = 0;
+  return 1;
+}
+
+
+// --- _Stream_EndBitfieldWrite  @005b4574  body=31  c=5/1 ---
+//   callees: _Stream_WriteByteDirect
+//   callers: FUN_007324dc, FUN_00732a2c, FUN_00732bdc, FUN_00732d8c, RecordCustomWriteEndBitFields
+
+
+/* anonymous-named: Flush bitfield accumulator: if mask != 0 (have pending bits), writes the
+   accumulator byte via _Stream_WriteByteDirect. */
+
+undefined4 _Stream_EndBitfieldWrite(int param_1)
+
+{
+  undefined4 uVar1;
+  
+  uVar1 = 1;
+  if (*(char *)(param_1 + 0x15) != '\0') {
+    uVar1 = _Stream_WriteByteDirect(param_1,*(undefined1 *)(param_1 + 0x14));
+    *(undefined1 *)(param_1 + 0x14) = 0;
+    *(undefined1 *)(param_1 + 0x15) = 0;
+  }
+  return uVar1;
+}
+
+
+// --- _Stream_ReadPackedFloat  @005b40f4  body=26  c=1/1 ---
+//   callees: FUN_005b3f08
+//   callers: RecordCustomReadPackedFloat
+
+
+/* anonymous-named: Read 2-byte packed float. Symmetric to _Stream_WritePackedFloat. Reads uint16,
+   converts back to float via inverse normalization. */
+
+void _Stream_ReadPackedFloat
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+               undefined4 param_5)
+
+{
+  undefined4 local_8;
+  
+  local_8 = param_3;
+  FUN_005b3f08(param_1,&local_8,param_3,param_4,param_5);
+  return;
+}
+
+
+// --- _Stream_WriteBit  @005b4874  body=64  c=5/1 ---
+//   callees: _Stream_WriteByteDirect
+//   callers: FUN_007324dc, FUN_00732a2c, FUN_00732bdc, FUN_00732d8c, RecordCustomWriteBit
+
+
+/* anonymous-named: Set/clear bit in accumulator based on param_2. Auto-flushes when mask wraps (8
+   bits filled). */
+
+undefined4 _Stream_WriteBit(int param_1,char param_2)
+
+{
+  undefined4 uVar1;
+  
+  uVar1 = 1;
+  if (*(char *)(param_1 + 0x15) == '\0') {
+    *(undefined1 *)(param_1 + 0x15) = 1;
+  }
+  if (param_2 == '\0') {
+    *(byte *)(param_1 + 0x14) = *(byte *)(param_1 + 0x14) & ~*(byte *)(param_1 + 0x15);
+  }
+  else {
+    *(byte *)(param_1 + 0x14) = *(byte *)(param_1 + 0x14) | *(byte *)(param_1 + 0x15);
+  }
+  *(char *)(param_1 + 0x15) = *(char *)(param_1 + 0x15) << 1;
+  if (*(char *)(param_1 + 0x15) == '\0') {
+    uVar1 = _Stream_WriteByteDirect(param_1,*(undefined1 *)(param_1 + 0x14));
+    *(undefined1 *)(param_1 + 0x14) = 0;
+    *(undefined1 *)(param_1 + 0x15) = 0;
+  }
+  return uVar1;
+}
+
+
+// --- _Stream_WriteByteDirect  @005b4838  body=18  c=14/1 ---
+//   callees: _Stream_WriteBytes
+//   callers: FUN_005b47f4, FUN_005b53a8, FUN_005bac08, FUN_00733230, ... +10 more
+
+
+/* anonymous-named: Write 1 byte directly. Used by RecordCustomWriteByte and as the bitfield-flush
+   target. */
+
+void _Stream_WriteByteDirect(undefined4 param_1,undefined1 param_2,undefined4 param_3)
+
+{
+  undefined1 local_4;
+  undefined3 uStack_3;
+  
+  _local_4 = CONCAT31((int3)((uint)param_3 >> 8),param_2);
+  _Stream_WriteBytes(param_1,&local_4,1);
+  return;
+}
+
+
+// --- _Stream_WriteByteVal  @005b4760  body=18  c=6/1 ---
+//   callees: _Stream_WriteBytes
+//   callers: FUN_005b4d70, FUN_005b53a8, FUN_005bac08, FUN_00732ef8, FUN_00733124, RecordCustomWriteBoolean
+
+
+/* anonymous-named: Write 1 byte from value parameter (wraps to local then _Stream_WriteBytes). Used
+   by RecordCustomWriteBoolean. */
+
+void _Stream_WriteByteVal(undefined4 param_1,undefined1 param_2,undefined4 param_3)
+
+{
+  undefined1 local_4;
+  undefined3 uStack_3;
+  
+  _local_4 = CONCAT31((int3)((uint)param_3 >> 8),param_2);
+  _Stream_WriteBytes(param_1,&local_4,1);
+  return;
+}
+
+
+// --- _Stream_WriteBytes  @005b4620  body=106  c=39/3 ---
+//   callees: FUN_005b3dd4, FUN_005b3e48, FUN_005b4334
+//   callers: FUN_005b46a0, FUN_005b46ac, FUN_005b479c, FUN_005b47b0, ... +35 more
+
+
+/* anonymous-named: Core stream-write primitive. Takes (stream, data_ptr, length). Resizes via
+   FUN_005b4334 if needed, copies bytes to stream.buffer+stream.pos. All higher-level Write*
+   primitives delegate here. */
+
+undefined4 _Stream_WriteBytes(int param_1,int param_2,int param_3)
+
+{
+  int *piVar1;
+  char cVar2;
+  undefined4 uVar3;
+  int iVar4;
+  
+  cVar2 = FUN_005b3e48(param_1);
+  if (cVar2 == '\0') {
+    uVar3 = 0;
+  }
+  else {
+    iVar4 = FUN_005b3dd4(param_1);
+    if (iVar4 < *(int *)(param_1 + 0xc) + param_3) {
+      FUN_005b4334(param_1,*(int *)(param_1 + 0xc) + param_3);
+    }
+    iVar4 = param_3 + -1;
+    if (-1 < iVar4) {
+      do {
+        *(undefined1 *)(*(int *)(param_1 + 8) + *(int *)(param_1 + 0xc) + iVar4) =
+             *(undefined1 *)(param_2 + iVar4);
+        iVar4 = iVar4 + -1;
+      } while (iVar4 != -1);
+    }
+    *(int *)(param_1 + 0xc) = *(int *)(param_1 + 0xc) + param_3;
+    piVar1 = *(int **)(param_1 + 8);
+    *piVar1 = *(int *)(param_1 + 0xc) + -0xe;
+    uVar3 = CONCAT31((int3)((uint)piVar1 >> 8),1);
+  }
+  return uVar3;
+}
+
+
+// --- _Stream_WriteFloat  @005b468c  body=20  c=11/1 ---
+//   callees: _Stream_WriteBytes
+//   callers: FUN_007324dc, FUN_00732a2c, FUN_00732bdc, FUN_00732ef8, ... +7 more
+
+
+/* anonymous-named: Write 4 bytes (Float). Used by RecordCustomWriteFloat. */
+
+void _Stream_WriteFloat(undefined4 param_1)
+
+{
+  _Stream_WriteBytes(param_1,&stack0x00000004,4);
+  return;
+}
+
+
+// --- _Stream_WriteInt24  @005b4788  body=18  c=7/1 ---
+//   callees: _Stream_WriteBytes
+//   callers: FUN_007324dc, FUN_00732a2c, FUN_00732bdc, FUN_007333ac, FUN_00733828, FUN_00734134, RecordCustomWriteInt24
+
+
+/* anonymous-named: Write 3 bytes (Int24 nonstandard length). Used by RecordCustomWriteInt24. */
+
+void _Stream_WriteInt24(undefined4 param_1,undefined4 param_2)
+
+{
+  undefined4 local_4;
+  
+  local_4 = param_2;
+  _Stream_WriteBytes(param_1,&local_4,3);
+  return;
+}
+
+
+// --- _Stream_WritePackedFloat  @005b46e0  body=116  c=8/2 ---
+//   callees: FUN_004a6a5c, _Stream_WriteBytes
+//   callers: FUN_007324dc, FUN_00732a2c, FUN_00732bdc, FUN_00732ef8, FUN_00733230, FUN_007333ac, FUN_00733828, RecordCustomWritePackedFloat
+
+
+/* anonymous-named: Write 2-byte packed float. Body: normalize value to [0,1] via
+   (value-min)/(max-min), clamp, convert to uint16 via FUN_004a6a5c, write 2 bytes. Confirmed
+   format: PackedFloat = uint16 in [min,max] range â i.e. ~16 bits of precision over given
+   range. */
+
+void _Stream_WritePackedFloat
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,float param_4,float param_5
+               ,float param_6)
+
+{
+  undefined2 local_a;
+  float local_8;
+  
+  local_8 = (param_6 - param_5) / (param_4 - param_5);
+  if (local_8 <= 1.0) {
+    if (local_8 < 0.0) {
+      local_8 = 0.0;
+    }
+  }
+  else {
+    local_8 = 1.0;
+  }
+  local_a = FUN_004a6a5c();
+  _Stream_WriteBytes(param_1,&local_a,2);
+  return;
+}
+
+
+// --- _Stream_WriteUint32  @005b4774  body=18  c=35/1 ---
+//   callees: _Stream_WriteBytes
+//   callers: FUN_005b4d70, FUN_005b5254, FUN_005b53a8, FUN_005b56a8, ... +31 more
+
+
+/* anonymous-named: Write 4 bytes (Integer). Used by RecordCustomWriteInteger. */
+
+void _Stream_WriteUint32(undefined4 param_1,undefined4 param_2)
+
+{
+  undefined4 local_4;
+  
+  local_4 = param_2;
+  _Stream_WriteBytes(param_1,&local_4,4);
+  return;
+}
+
+
+// --- _TCadencer_GetCurrentDelta  @0050b6d4  body=36  c=9/0 ---
+//   callers: BehaviourInertiaApplyForce, BehaviourInertiaApplyTorque, BehaviourInertiaApplyTranslationAcceleration, FUN_007c34c8, ... +5 more
+
+
+/* anonymous-named: Copy 4 ints from cadencer.+0xc0..+0xcc into out_struct. Layout: out[0/1] =
+   current dt (double), out[2/3] = accumulated_time (double). Used by GameObjectDoProgressByHandle
+   and similar to pass cadencer's dt to per-unit Progress without re-querying. */
+
+void _TCadencer_GetCurrentDelta(int param_1,undefined4 *param_2)
+
+{
+  *param_2 = *(undefined4 *)(param_1 + 0xc0);
+  param_2[1] = *(undefined4 *)(param_1 + 0xc4);
+  param_2[2] = *(undefined4 *)(param_1 + 200);
+  param_2[3] = *(undefined4 *)(param_1 + 0xcc);
+  return;
+}
+
+
+// --- _TCadencer_Progress  @0050b090  body=1435  c=2/5 ---
+//   callees: FUN_00424dac, FUN_0047c6c8, FUN_004d06d4, Sleep, _TCadencer_QueryFreshTime
+//   callers: ApplicationInvalidate, CadencerProgress
+
+
+/* anonymous-named: TCadencer.Progress: the per-frame tick advancer. Reads OS timer, computes
+   elapsed = now - last; clamps to max_step (+0x60) to prevent spiral-of-death; if fixed-substep
+   mode (+0x70 > 0), subdivides elapsed into N steps of fixed dt and re-enters listener loop N
+   times. Listeners at +0x30 (TList); each vtable[+0x30](self, dt_struct) called per substep. Note:
+   per-unit Progress is NOT in the cadencer listener list â scripts call
+   GameObjectDoProgressByHandle explicitly with cadencer's current dt. */
+
+void _TCadencer_Progress(int param_1)
+
+{
+  uint uVar1;
+  int *piVar2;
+  int iVar3;
+  int extraout_ECX;
+  int iVar4;
+  undefined4 *in_FS_OFFSET;
+  float10 in_ST0;
+  undefined4 uStack_50;
+  undefined1 *puStack_4c;
+  undefined1 *puStack_48;
+  undefined4 uStack_44;
+  undefined1 *puStack_40;
+  undefined4 local_2c;
+  undefined4 local_28;
+  undefined4 local_24;
+  undefined4 local_20;
+  int local_18;
+  double local_14;
+  int local_8;
+  
+  if ((-1 < *(int *)(param_1 + 0x90)) && (*(char *)(param_1 + 0x40) != '\0')) {
+    local_8 = param_1;
+    if (-1 < (int)*(DWORD *)(param_1 + 0x44)) {
+      puStack_40 = (undefined1 *)0x50b0c8;
+      Sleep(*(DWORD *)(param_1 + 0x44));
+    }
+    if (*(char *)(local_8 + 0x48) != '\x01') {
+LAB_0050b0ff:
+      *(int *)(local_8 + 0x90) = *(int *)(local_8 + 0x90) + 1;
+      puStack_40 = &LAB_0050b62c;
+      uStack_44 = *in_FS_OFFSET;
+      *in_FS_OFFSET = &uStack_44;
+      uVar1 = *(uint *)(local_8 + 0xa0);
+      *(uint *)(local_8 + 0xa0) = uVar1 + 1;
+      *(uint *)(local_8 + 0xa4) = *(int *)(local_8 + 0xa4) + (uint)(0xfffffffe < uVar1);
+      if (*(char *)(local_8 + 0x98) == '\0') {
+        if (*(int *)(local_8 + 0xd0) < 1) {
+          puStack_48 = (undefined1 *)0x50b266;
+          _TCadencer_QueryFreshTime(local_8);
+          *(double *)(local_8 + 200) = (double)in_ST0;
+          *(double *)(local_8 + 0xc0) = *(double *)(local_8 + 200) - *(double *)(local_8 + 0xa8);
+          iVar3 = extraout_ECX;
+        }
+        else {
+          *(double *)(local_8 + 0xc0) =
+               (double)((1.0 / (float)*(int *)(local_8 + 0xd0)) * (float)*(double *)(local_8 + 0x38)
+                       );
+          *(double *)(local_8 + 200) = *(double *)(local_8 + 200) + *(double *)(local_8 + 0xc0);
+          iVar3 = local_8;
+        }
+      }
+      else {
+        if (*(int *)(local_8 + 0xd0) < 1) {
+          puStack_48 = (undefined1 *)0x50b17d;
+          _TCadencer_QueryFreshTime(local_8);
+          *(double *)(local_8 + 0xc0) = (double)(in_ST0 - (float10)*(double *)(local_8 + 200));
+        }
+        else {
+          *(double *)(local_8 + 0xc0) =
+               (double)((1.0 / (float)*(int *)(local_8 + 0xd0)) * (float)*(double *)(local_8 + 0x38)
+                       );
+        }
+        *(undefined4 *)(local_8 + 0x50) = *(undefined4 *)(local_8 + 200);
+        iVar3 = *(int *)(local_8 + 0xcc);
+        *(int *)(local_8 + 0x54) = iVar3;
+        *(double *)(local_8 + 0x58) =
+             *(double *)(local_8 + 0xc0) / *(double *)(local_8 + 0x38) + *(double *)(local_8 + 0x58)
+        ;
+        if (*(double *)(local_8 + 200) < *(double *)(local_8 + 0xc0)) {
+          *(undefined4 *)(local_8 + 0xc0) = *(undefined4 *)(local_8 + 200);
+          iVar3 = *(int *)(local_8 + 0xcc);
+          *(int *)(local_8 + 0xc4) = iVar3;
+        }
+        *(double *)(local_8 + 0xa8) = *(double *)(local_8 + 200) - *(double *)(local_8 + 0xc0);
+      }
+      if ((*(double *)(local_8 + 0x68) <= *(double *)(local_8 + 0xc0)) &&
+         (*(double *)(local_8 + 0x70) <= *(double *)(local_8 + 0xc0))) {
+        if ((0.0 < *(double *)(local_8 + 0x60)) &&
+           (*(double *)(local_8 + 0x60) < *(double *)(local_8 + 0xc0))) {
+          if (*(char *)(local_8 + 0x98) == '\0') {
+            *(double *)(local_8 + 0x58) =
+                 (*(double *)(local_8 + 0xc0) - *(double *)(local_8 + 0x60)) /
+                 *(double *)(local_8 + 0x38) + *(double *)(local_8 + 0x58);
+            *(undefined4 *)(local_8 + 0xc0) = *(undefined4 *)(local_8 + 0x60);
+            *(undefined4 *)(local_8 + 0xc4) = *(undefined4 *)(local_8 + 100);
+            *(double *)(local_8 + 200) = *(double *)(local_8 + 0xa8) + *(double *)(local_8 + 0xc0);
+          }
+          else {
+            *(undefined4 *)(local_8 + 0xc0) = *(undefined4 *)(local_8 + 0x60);
+            *(undefined4 *)(local_8 + 0xc4) = *(undefined4 *)(local_8 + 100);
+            *(double *)(local_8 + 0xa8) = *(double *)(local_8 + 200) - *(double *)(local_8 + 0xc0);
+          }
+          *(undefined4 *)(local_8 + 0x50) = *(undefined4 *)(local_8 + 200);
+          iVar3 = *(int *)(local_8 + 0xcc);
+          *(int *)(local_8 + 0x54) = iVar3;
+        }
+        local_14 = *(double *)(local_8 + 0xc0);
+        if (0.0 < *(double *)(local_8 + 0x70)) {
+          *(undefined4 *)(local_8 + 0xc0) = *(undefined4 *)(local_8 + 0x70);
+          iVar3 = *(int *)(local_8 + 0x74);
+          *(int *)(local_8 + 0xc4) = iVar3;
+        }
+        local_18 = 0;
+        if (((*(double *)(local_8 + 0xc0) <= local_14) && (*(short *)(local_8 + 0x82) != 0)) &&
+           ((*(byte *)(local_8 + 0x1c) & 0x10) == 0)) {
+          puStack_48 = *(undefined1 **)(local_8 + 0xc4);
+          puStack_4c = *(undefined1 **)(local_8 + 0xc0);
+          uStack_50 = *(undefined4 *)(local_8 + 0xcc);
+          (**(code **)(local_8 + 0x80))
+                    (*(undefined4 *)(local_8 + 0x84),local_8,iVar3,*(undefined4 *)(local_8 + 200));
+          local_18 = 1;
+        }
+        for (; *(double *)(local_8 + 0xc0) <= local_14;
+            local_14 = local_14 - *(double *)(local_8 + 0xc0)) {
+          local_18 = local_18 + 1;
+          *(double *)(local_8 + 0xa8) = *(double *)(local_8 + 0xa8) + *(double *)(local_8 + 0xc0);
+          if ((*(int *)(local_8 + 0x34) != 0) && (*(double *)(local_8 + 0xc0) != 0.0)) {
+            *(int *)(local_8 + 0x90) = -*(int *)(local_8 + 0x90);
+            puStack_4c = &LAB_0050b4de;
+            uStack_50 = *in_FS_OFFSET;
+            *in_FS_OFFSET = &uStack_50;
+            puStack_48 = &stack0xfffffffc;
+            FUN_004d06d4(*(undefined4 *)(local_8 + 0x34));
+            *in_FS_OFFSET = uStack_50;
+            *(int *)(local_8 + 0x90) = -*(int *)(local_8 + 0x90);
+            return;
+          }
+          local_2c = *(undefined4 *)(local_8 + 0xc0);
+          local_28 = *(undefined4 *)(local_8 + 0xc4);
+          local_24 = *(undefined4 *)(local_8 + 0xa8);
+          local_20 = *(undefined4 *)(local_8 + 0xac);
+          if ((*(char *)(local_8 + 0x98) == '\0') &&
+             ((*(int *)(local_8 + 0x30) != 0 &&
+              (iVar3 = *(int *)(*(int *)(local_8 + 0x30) + 8), -1 < iVar3 + -1)))) {
+            iVar4 = 0;
+            do {
+              if (*(int *)(*(int *)(*(int *)(local_8 + 0x30) + 4) + iVar4 * 4) != 0) {
+                piVar2 = *(int **)(*(int *)(*(int *)(local_8 + 0x30) + 4) + iVar4 * 4);
+                puStack_48 = (undefined1 *)0x50b558;
+                (**(code **)(*piVar2 + 0x30))(piVar2,&local_2c);
+              }
+              iVar4 = iVar4 + 1;
+              iVar3 = iVar3 + -1;
+            } while (iVar3 != 0);
+          }
+          if ((*(short *)(local_8 + 0x7a) != 0) && ((*(byte *)(local_8 + 0x1c) & 0x10) == 0)) {
+            puStack_48 = *(undefined1 **)(local_8 + 0xc4);
+            puStack_4c = *(undefined1 **)(local_8 + 0xc0);
+            uStack_50 = *(undefined4 *)(local_8 + 0xac);
+            (**(code **)(local_8 + 0x78))(*(undefined4 *)(local_8 + 0x7c),local_8);
+          }
+          if (*(double *)(local_8 + 0xc0) <= 0.0) break;
+        }
+        if ((0 < local_18) && (*(short *)(local_8 + 0x8a) != 0)) {
+          puStack_48 = *(undefined1 **)(local_8 + 0xc4);
+          puStack_4c = *(undefined1 **)(local_8 + 0xc0);
+          uStack_50 = *(undefined4 *)(local_8 + 0xcc);
+          (**(code **)(local_8 + 0x88))(*(undefined4 *)(local_8 + 0x8c),local_8);
+        }
+      }
+      *in_FS_OFFSET = uStack_44;
+      *(int *)(local_8 + 0x90) = *(int *)(local_8 + 0x90) + -1;
+      return;
+    }
+    FUN_0047c6c8(*(undefined4 *)PTR_DAT_008fc6ac);
+    if (DAT_00902ef8 != 0) {
+      iVar3 = FUN_00424dac(DAT_00902ef8,local_8);
+      if (-1 < iVar3) goto LAB_0050b0ff;
+    }
+  }
+  return;
+}
+
+
+// --- _TCadencer_QueryFreshTime  @0050b6a8  body=43  c=2/1 ---
+//   callees: FUN_0050b644
+//   callers: FUN_0050ae4c, _TCadencer_Progress
+
+
+/* anonymous-named: Refresh current timestamp from FUN_0050b644 (probably QueryPerformanceCounter
+   wrapper); store at +0x50 = (now - start_time) * time_multiplier (+0x38). */
+
+void _TCadencer_QueryFreshTime(int param_1)
+
+{
+  float10 in_ST0;
+  
+  FUN_0050b644(param_1);
+  *(double *)(param_1 + 0x50) =
+       (double)((in_ST0 - (float10)*(double *)(param_1 + 0x58)) *
+               (float10)*(double *)(param_1 + 0x38));
+  return;
+}
+
+
+// --- _TConnectionWorkerThread_Create  @005acc04  body=65  c=1/3 ---
+//   callees: FUN_004048ec, _System_FinalizeRecord, _TThread_Create
+//   callers: FUN_005ac8bc
+
+
+/* anonymous-named: Constructor for a network connection worker (class @ PTR_FUN_005aa4b4). Created
+   when owner.+0x58 == 1 (server-side). Stored at owner.+0x6c. One per connection. */
+
+undefined *
+_TConnectionWorkerThread_Create
+          (undefined *param_1,char param_2,undefined4 param_3,undefined4 param_4)
+
+{
+  char extraout_DL;
+  char cVar1;
+  undefined4 *in_FS_OFFSET;
+  undefined4 uStack_1c;
+  
+  cVar1 = '\0';
+  if (param_2 != '\0') {
+    param_1 = (undefined *)FUN_004048ec();
+    cVar1 = extraout_DL;
+  }
+  *(undefined4 *)(param_1 + 0x40) = param_4;
+  _TThread_Create(param_1,0);
+  if (cVar1 != '\0') {
+    _System_FinalizeRecord(param_1);
+    *in_FS_OFFSET = uStack_1c;
+  }
+  return param_1;
+}
+
+
+// --- _TDWSScriptEvalThread_Create  @007058d0  body=62  c=1/3 ---
+//   callees: FUN_004048ec, _System_FinalizeRecord, _TThread_Create
+//   callers: FUN_0070ad00
+
+
+/* anonymous-named: Constructor for the DWS script-evaluator thread (class @ LAB_007058a0).
+   DWS-native EvaluateCodeThread invokes this. Used when scripts want to run heavy DWS expression in
+   background. FreeOnTerminate=1. */
+
+undefined * _TDWSScriptEvalThread_Create(undefined *param_1,char param_2,undefined4 param_3)
+
+{
+  undefined4 extraout_ECX;
+  char extraout_DL;
+  char cVar1;
+  undefined4 *in_FS_OFFSET;
+  undefined4 uStack_18;
+  
+  cVar1 = '\0';
+  if (param_2 != '\0') {
+    param_1 = (undefined *)FUN_004048ec();
+    param_3 = extraout_ECX;
+    cVar1 = extraout_DL;
+  }
+  *(undefined4 *)(param_1 + 0x40) = param_3;
+  param_1[0xf] = 1;
+  _TThread_Create(param_1,0,0);
+  if (cVar1 != '\0') {
+    _System_FinalizeRecord(param_1);
+    *in_FS_OFFSET = uStack_18;
+  }
+  return param_1;
+}
+
+
+// --- _TGUIWorkerThread_Create  @00771524  body=71  c=1/4 ---
+//   callees: FUN_004048ec, FUN_0042e0d4, _System_FinalizeRecord, _TThread_Create
+//   callers: FUN_0076b808
+
+
+/* anonymous-named: Constructor for a GUI-area worker thread (class @ PTR_FUN_0076b6f0). Stored at
+   owner.+0x3a8 (lazy-init). High priority (4=HIGHEST). One per owner. */
+
+undefined * _TGUIWorkerThread_Create(undefined *param_1,char param_2,undefined4 param_3)
+
+{
+  undefined4 extraout_ECX;
+  char extraout_DL;
+  char cVar1;
+  undefined4 *in_FS_OFFSET;
+  undefined4 uStack_18;
+  
+  cVar1 = '\0';
+  if (param_2 != '\0') {
+    param_1 = (undefined *)FUN_004048ec();
+    param_3 = extraout_ECX;
+    cVar1 = extraout_DL;
+  }
+  *(undefined4 *)(param_1 + 0x40) = param_3;
+  param_1[0xf] = 0;
+  _TThread_Create(param_1,0,0);
+  FUN_0042e0d4(param_1,4);
+  if (cVar1 != '\0') {
+    _System_FinalizeRecord(param_1);
+    *in_FS_OFFSET = uStack_18;
+  }
+  return param_1;
+}
+
+
+// --- _TGameObject_DoFastFrmAnimProgressChildren  @007c4ea4  body=71  c=1/3 ---
+//   callees: FUN_004c9d70, FUN_004c9d90, FUN_00568ff8
+//   callers: GameObjectDoFastFrmAnimProgressChildrenByHandle
+
+
+/* anonymous-named: Progress animation on go.+0xa4 (primary anim ctx) + all children (via
+   FUN_004c9d70/FUN_004c9d90). Called from GameObjectDoFastFrmAnimProgressChildrenByHandle.
+   Delegates to FUN_00568ff8 â the actual anim-step function. */
+
+void _TGameObject_DoFastFrmAnimProgressChildren(int param_1,undefined4 param_2)
+
+{
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  
+  FUN_00568ff8(*(undefined4 *)(param_1 + 0xa4),param_2);
+  iVar1 = FUN_004c9d90(param_1);
+  iVar1 = iVar1 + -1;
+  if (0 < iVar1) {
+    iVar3 = 1;
+    do {
+      iVar2 = FUN_004c9d70(param_1,iVar3);
+      FUN_00568ff8(*(undefined4 *)(iVar2 + 0xa4),param_2);
+      iVar3 = iVar3 + 1;
+      iVar1 = iVar1 + -1;
+    } while (iVar1 != 0);
+  }
+  return;
+}
+
+
+// --- _TGameObject_GetBaseName  @007c7db8  body=59  c=18/3 ---
+//   callees: FUN_00846754, _System_LStrAsg, _System_LStrClr
+//   callers: FUN_006d5e54, FUN_007456e4, FUN_00768b18, FUN_0078f2f0, ... +14 more
+
+
+/* anonymous-named: TGameObject.BaseName accessor â race-prefixed base unit name. Called from
+   GetGameObjectBaseNameByHandle. */
+
+void _TGameObject_GetBaseName(int param_1,char **param_2)
+
+{
+  char cVar1;
+  
+  cVar1 = FUN_00846754(*(int *)(param_1 + 200),*(undefined4 *)(*(int *)(param_1 + 200) + 8));
+  if (cVar1 == '\0') {
+    _System_LStrClr(param_2);
+  }
+  else {
+    _System_LStrAsg(param_2,*(char **)(*(int *)(*(int *)(param_1 + 200) + 8) + 0x14));
+  }
+  return;
+}
+
+
+// --- _TGameObject_GetCollisionRadius  @007cdacc  body=41  c=2/2 ---
+//   callees: FUN_004ca7dc, FUN_0081f8a4
+//   callers: GetGameObjectCollisionRadiusByHandle, GetGameObjectMyCollisionRadius
+
+
+/* anonymous-named: Polymorphic collision-radius accessor. If go.+0xa0 byte flag is 0, returns
+   scalar radius via FUN_004ca7dc. Else, computes bbox radius from go.+0x98 vector via FUN_0081f8a4.
+   Called by GetGameObjectCollisionRadiusByHandle and GetGameObjectMyCollisionRadius. */
+
+void _TGameObject_GetCollisionRadius(int param_1,undefined4 param_2,undefined4 param_3)
+
+{
+  if (*(char *)(param_1 + 0xa0) == '\0') {
+    FUN_004ca7dc();
+  }
+  else {
+    FUN_0081f8a4(*(undefined4 *)(param_1 + 0x98),param_2,param_3,param_3);
+  }
+  return;
+}
+
+
+// --- _TGameObject_GetCustomName  @007c7d48  body=59  c=26/3 ---
+//   callees: FUN_00846754, _System_LStrAsg, _System_LStrClr
+//   callers: BreakWallByGOHandle, CreatePlayerGameObject, CreatePlayerGameObject2, FUN_0061ed34, ... +22 more
+
+
+/* anonymous-named: TGameObject.CustomName accessor â returns custom-name AnsiString. Called
+   from GetGameObjectCustomNameByHandle. */
+
+void _TGameObject_GetCustomName(int param_1,char **param_2)
+
+{
+  char cVar1;
+  
+  cVar1 = FUN_00846754(*(int *)(param_1 + 200),*(undefined4 *)(*(int *)(param_1 + 200) + 8));
+  if (cVar1 == '\0') {
+    _System_LStrClr(param_2);
+  }
+  else {
+    _System_LStrAsg(param_2,*(char **)(*(int *)(*(int *)(param_1 + 200) + 8) + 0xc));
+  }
+  return;
+}
+
+
+// --- _TGameObject_GetStateName  @007c342c  body=44  c=2/4 ---
+//   callees: FUN_00863b2c, _System_LStrClr, _TGameObject_GetSyncContext, _TGameObject_IsSyncContextValid
+//   callers: GetGameObjectMyStateName, GetGameObjectStateNameByHandle
+
+
+/* anonymous-named: TGameObject.StateName accessor â current SM-state name. Called from
+   GetGameObjectStateNameByHandle. */
+
+void _TGameObject_GetStateName(undefined4 param_1,char **param_2)
+
+{
+  char cVar1;
+  undefined4 uVar2;
+  
+  cVar1 = _TGameObject_IsSyncContextValid(param_1);
+  if (cVar1 != '\0') {
+    uVar2 = _TGameObject_GetSyncContext(param_1);
+    FUN_00863b2c(uVar2,param_2);
+    return;
+  }
+  _System_LStrClr(param_2);
+  return;
+}
+
+
+// --- _TGameObject_GetSyncContext  @007c32ec  body=32  c=70/1 ---
+//   callees: _TGameObject_IsSyncContextValid
+//   callers: FUN_0061804c, FUN_00618f68, FUN_007352b0, FUN_007359f0, ... +66 more
+
+
+/* anonymous-named: Get sync SM-handle for TGameObject via chain
+   go.+0xc8(sync_wrapper).+0x28(inner).+0x10(sm_handle). Returns 0 if context invalid (via
+   _TGameObject_IsSyncContextValid). 200+ callers â central to SM-state queries on objects. */
+
+undefined4 _TGameObject_GetSyncContext(int param_1)
+
+{
+  char cVar1;
+  
+  cVar1 = _TGameObject_IsSyncContextValid(param_1);
+  if (cVar1 != '\0') {
+    return *(undefined4 *)(*(int *)(*(int *)(param_1 + 200) + 0x28) + 0x10);
+  }
+  return 0;
+}
+
+
+// --- _TGameObject_IsSyncContextValid  @007c330c  body=25  c=19/0 ---
+//   callers: FUN_00760e40, FUN_007c37b4, GetGameObjectFloatValueByHandle, GetGameObjectIntValueByHandle, ... +15 more
+
+
+/* anonymous-named: Check that go.+0xc8.+0x28 is non-null and its +0x8 flag is set. Returns bool.
+   Used before _TGameObject_GetSyncContext. */
+
+undefined4 _TGameObject_IsSyncContextValid(int param_1)
+
+{
+  int iVar1;
+  
+  iVar1 = *(int *)(*(int *)(param_1 + 200) + 0x28);
+  if ((iVar1 != 0) && (*(char *)(iVar1 + 8) != '\0')) {
+    return 1;
+  }
+  return 0;
+}
+
+
+// --- _THeartbeatThread_Create  @005b2240  body=123  c=1/4 ---
+//   callees: FUN_004048ec, FUN_0043c67c, _System_FinalizeRecord, _TThread_Create
+//   callers: FUN_005b2d80
+
+
+/* anonymous-named: Constructor for a periodic timer/heartbeat thread. Configured by FUN_005b2d80
+   with +0x6c = 1000 (poll interval ms), +0x70 = callback. Used for server keep-alive / connection
+   liveness. */
+
+undefined * _THeartbeatThread_Create(undefined *param_1,char param_2,undefined4 param_3)
+
+{
+  undefined4 uVar1;
+  undefined4 extraout_ECX;
+  char extraout_DL;
+  char cVar2;
+  undefined4 *in_FS_OFFSET;
+  undefined4 uStack_34;
+  undefined1 *puStack_30;
+  undefined1 *puStack_2c;
+  undefined4 uStack_28;
+  
+  cVar2 = '\0';
+  if (param_2 != '\0') {
+    puStack_2c = (undefined1 *)0x5b2255;
+    param_1 = (undefined *)FUN_004048ec();
+    param_3 = extraout_ECX;
+    cVar2 = extraout_DL;
+  }
+  param_1[0x49] = (char)param_3;
+  puStack_2c = (undefined1 *)0x5b226f;
+  uVar1 = FUN_0043c67c(&LAB_0043c530,1);
+  *(undefined4 *)(param_1 + 0x44) = uVar1;
+  puStack_30 = &LAB_005b2299;
+  uStack_34 = *in_FS_OFFSET;
+  *in_FS_OFFSET = &uStack_34;
+  puStack_2c = &stack0xfffffffc;
+  _TThread_Create(param_1,0,param_3);
+  *in_FS_OFFSET = uStack_34;
+  if (cVar2 != '\0') {
+    puStack_2c = (undefined1 *)0x5b22c1;
+    _System_FinalizeRecord(param_1);
+    *in_FS_OFFSET = uStack_28;
+  }
+  return param_1;
+}
+
+
+// --- _TList_GetItem  @00424d50  body=39  c=257/1 ---
+//   callees: FUN_00424c8c
+//   callers: BehaviourClassByName, BehaviourListAppendIndex, BehaviourListClear, BehaviourListFindByClass, ... +253 more
+
+
+/* anonymous-named: Delphi TList.Items[index] â bounds-checked array access. Layout:
+   param_1[0]=vtable, [1]=items_ptr, [2]=count. ~250 callers. */
+
+undefined * _TList_GetItem(undefined *list,int index)
+
+{
+  if ((index < 0) || (*(int *)(list + 8) <= index)) {
+    FUN_00424c8c(*(undefined4 *)list,PTR_PTR_008fc920,index);
+  }
+  return *(undefined **)(*(int *)(list + 4) + index * 4);
+}
+
+
+// --- _TObject_AfterConstruction  @00404954  body=15  c=121/0 ---
+//   callers: FUN_00404564, FUN_00424b84, FUN_0042566c, FUN_00425a28, ... +117 more
+
+
+/* anonymous-named: Calls vtable[-0x18] if param>=1 â Delphi 'AfterConstruction' hook
+   (analogous to C++ post-ctor). */
+
+int * _TObject_AfterConstruction(int *param_1,char param_2)
+
+{
+  if (param_2 < '\x01') {
+    return param_1;
+  }
+  (**(code **)(*param_1 + -0x18))();
+  return param_1;
+}
+
+
+// --- _TObject_Construct  @005192f8  body=77  c=1/3 ---
+//   callees: FUN_004048ec, FUN_0051ff3c, _System_FinalizeRecord
+//   callers: GetDMScriptRoot
+
+
+/* anonymous-named: Generic Delphi TObject constructor wrapper with try-finally SEH. Takes
+   (vtable_ref, flag, name, init_arg). Used as factory for TdwsUnit, GameManager objects, and
+   various engine singletons. ~530 callers. */
+
+undefined *
+_TObject_Construct(undefined *param_1,char param_2,undefined4 param_3,undefined4 param_4)
+
+{
+  undefined4 extraout_ECX;
+  char extraout_DL;
+  char cVar1;
+  undefined4 *in_FS_OFFSET;
+  undefined4 uStack_1c;
+  
+  cVar1 = '\0';
+  if (param_2 != '\0') {
+    param_1 = (undefined *)FUN_004048ec();
+    cVar1 = extraout_DL;
+    param_3 = extraout_ECX;
+  }
+  FUN_0051ff3c(param_1,0,param_3,0,0,0,0,param_4,0x182);
+  if (cVar1 != '\0') {
+    _System_FinalizeRecord(param_1);
+    *in_FS_OFFSET = uStack_1c;
+  }
+  return param_1;
+}
+
+
+// --- _TObject_Free  @00404574  body=12  c=629/0 ---
+//   callers: AmbientThreadListImportFile, BehaviourListClear, CloseFile, CloseFileStream, ... +625 more
+
+
+/* anonymous-named: Delphi RTL TObject.Free analog: virtual destructor call via vtable[-4] (the
+   Destroy slot). Body: if (obj) (**vtable[-4])(obj, 1). 530+ callers â every TObject lifetime
+   termination. */
+
+void _TObject_Free(undefined *obj)
+
+{
+  if (obj != (undefined *)0x0) {
+    (**(code **)(*(int *)obj + -4))(obj,1);
+  }
+  return;
+}
+
+
+// --- _TPathDataThreadPool_Create  @005b4fdc  body=400  c=1/15 ---
+//   callees: FUN_004048ec, FUN_005a3d98, FUN_005a3da0, FUN_005ad394, FUN_005ad70c, FUN_005ad72c, FUN_005b2650, FUN_005b2bb8, ... +7 more
+//   callers: FUN_00736a88
+
+
+/* anonymous-named: Constructor for the pool owning all _TPathDataWorkerThread instances. Sets up:
+   2x TQueues (+0x14, +0x18), 2x processors (+0x0c, +0x10), TopologyEx manager (+0x74). Single
+   caller: FUN_00736a88 (PathfindingManager init from script startup). */
+
+void _TPathDataThreadPool_Create(int *param_1,char param_2,int param_3)
+
+{
+  int iVar1;
+  undefined4 uVar2;
+  int extraout_ECX;
+  undefined4 *in_FS_OFFSET;
+  undefined4 uStack_2c;
+  undefined1 *puStack_28;
+  undefined1 *puStack_24;
+  char *local_8;
+  
+  local_8 = (char *)0x0;
+  if (param_2 != '\0') {
+    puStack_24 = (undefined1 *)0x5b4fef;
+    param_1 = (int *)FUN_004048ec();
+    param_3 = extraout_ECX;
+  }
+  puStack_28 = &LAB_005b516c;
+  uStack_2c = *in_FS_OFFSET;
+  *in_FS_OFFSET = &uStack_2c;
+  param_1[0x1c] = param_3;
+  puStack_24 = &stack0xfffffffc;
+  iVar1 = (**(code **)(*param_1 + 0x2c))();
+  param_1[8] = iVar1;
+  iVar1 = (**(code **)(*param_1 + 0x30))();
+  param_1[9] = iVar1;
+  *(undefined1 *)(param_1 + 7) = 0;
+  iVar1 = FUN_0089dd0c(&PTR_FUN_0089d228,1);
+  param_1[5] = iVar1;
+  iVar1 = FUN_0089dd0c(&PTR_FUN_0089d228,1);
+  param_1[6] = iVar1;
+  iVar1 = FUN_005b2bb8(&PTR_FUN_005b29e4,1,0);
+  param_1[3] = iVar1;
+  iVar1 = FUN_005b2650(&PTR_FUN_005b30c4,1,0);
+  param_1[4] = iVar1;
+  iVar1 = FUN_005ad72c(&PTR_FUN_005aaabc,1,0);
+  param_1[1] = iVar1;
+  iVar1 = FUN_005ad394(&PTR_FUN_005aa76c,1,0);
+  param_1[2] = iVar1;
+  FUN_005b7278(param_1,0x7b23);
+  FUN_005b7298(param_1,0x7b24);
+  iVar1 = param_1[3];
+  *(int **)(iVar1 + 0x9c) = param_1;
+  *(undefined1 **)(iVar1 + 0x98) = &LAB_005ba80c;
+  iVar1 = param_1[2];
+  *(int **)(iVar1 + 0x8c) = param_1;
+  *(code **)(iVar1 + 0x88) = FUN_005b72ec;
+  FUN_005ad70c(param_1[1]);
+  uVar2 = FUN_005a3d98();
+  *(undefined4 *)(param_1[8] + 0x10) = uVar2;
+  uVar2 = FUN_005a3d98();
+  *(undefined4 *)(param_1[9] + 0x1c) = uVar2;
+  FUN_005a3da0(&local_8);
+  _System_LStrAsg((char **)(param_1[9] + 0x10),local_8);
+  iVar1 = FUN_008958c4(&PTR_FUN_00894e08,1,0);
+  param_1[0x1d] = iVar1;
+  iVar1 = _TPathDataWorkerThread_Create(&LAB_005b4c94,1);
+  param_1[0x31] = iVar1;
+  *(undefined1 *)(param_1 + 0x32) = 1;
+  *(undefined1 *)((int)param_1 + 0xc9) = 0;
+  param_1[0x33] = 0;
+  param_1[0x34] = 0;
+  *(undefined1 *)(param_1 + 0x35) = 0;
+  param_1[0x36] = 0;
+  param_1[0x37] = 0;
+  param_1[0x38] = 0;
+  *in_FS_OFFSET = uStack_2c;
+  puStack_24 = &LAB_005b5173;
+  puStack_28 = (undefined1 *)0x5b516b;
+  _System_LStrClr(&local_8);
+  return;
+}
+
+
+// --- _TPathDataWorkerThread_Create  @005bb228  body=105  c=1/6 ---
+//   callees: FUN_004048ec, FUN_0042e0d4, FUN_0042e2ec, FUN_0089dd0c, _System_FinalizeRecord, _TThread_Create
+//   callers: _TPathDataThreadPool_Create
+
+
+/* anonymous-named: TPathDataWorkerThread constructor (class @ LAB_005b4c94). Worker thread for
+   async pathfinding. Owns a TQueue at self.+0x40, sleeps 10ms when idle (self.+0x48 = 10), low
+   priority (1=LOWEST), FreeOnTerminate=0 (managed by pool). Pool spawns N â see
+   _TPathDataThreadPool_Create. */
+
+undefined * _TPathDataWorkerThread_Create(undefined *param_1,char param_2)
+
+{
+  int iVar1;
+  char extraout_DL;
+  char cVar2;
+  undefined4 *in_FS_OFFSET;
+  undefined4 uStack_1c;
+  
+  cVar2 = '\0';
+  if (param_2 != '\0') {
+    param_1 = (undefined *)FUN_004048ec();
+    cVar2 = extraout_DL;
+  }
+  _TThread_Create(param_1,0,1);
+  iVar1 = FUN_0089dd0c(&PTR_FUN_0089d228,1);
+  *(int *)(param_1 + 0x40) = iVar1;
+  *(undefined1 *)(iVar1 + 0x18) = 0;
+  FUN_0042e0d4(param_1,1);
+  param_1[0xf] = 0;
+  *(undefined4 *)(param_1 + 0x48) = 10;
+  FUN_0042e2ec(param_1);
+  if (cVar2 != '\0') {
+    _System_FinalizeRecord(param_1);
+    *in_FS_OFFSET = uStack_1c;
+  }
+  return param_1;
+}
+
+
+// --- _TPlayerWorkerThread_Create  @007910c0  body=71  c=1/4 ---
+//   callees: FUN_004048ec, FUN_0042e0d4, _System_FinalizeRecord, _TThread_Create
+//   callers: FUN_0078fa3c
+
+
+/* anonymous-named: Constructor for a per-player worker thread (class @ PTR_FUN_00789b38). Stored at
+   owner.+0xa8 (lazy-init). High priority (4=HIGHEST). Likely backs per-player AI / network
+   processing. */
+
+undefined * _TPlayerWorkerThread_Create(undefined *param_1,char param_2,undefined4 param_3)
+
+{
+  undefined4 extraout_ECX;
+  char extraout_DL;
+  char cVar1;
+  undefined4 *in_FS_OFFSET;
+  undefined4 uStack_18;
+  
+  cVar1 = '\0';
+  if (param_2 != '\0') {
+    param_1 = (undefined *)FUN_004048ec();
+    param_3 = extraout_ECX;
+    cVar1 = extraout_DL;
+  }
+  *(undefined4 *)(param_1 + 0x40) = param_3;
+  param_1[0xf] = 0;
+  _TThread_Create(param_1,0,0);
+  FUN_0042e0d4(param_1,4);
+  if (cVar1 != '\0') {
+    _System_FinalizeRecord(param_1);
+    *in_FS_OFFSET = uStack_18;
+  }
+  return param_1;
+}
+
+
+// --- _TServerWorkerThread_Create  @005acc64  body=117  c=0/7 ---
+//   callees: FUN_004048ec, FUN_0042e0d4, FUN_0042e2ec, FUN_0043c63c, FUN_005acd14, _System_FinalizeRecord, _TThread_Create
+
+
+/* anonymous-named: Constructor for a server worker thread base. Sets up a critical section (+0x4c),
+   priority HIGHEST. Has its own work queue. FreeOnTerminate=1. */
+
+undefined *
+_TServerWorkerThread_Create(undefined *param_1,char param_2,char param_3,undefined4 param_4)
+
+{
+  undefined4 uVar1;
+  char extraout_CL;
+  char extraout_DL;
+  char cVar2;
+  undefined4 *in_FS_OFFSET;
+  undefined4 uStack_20;
+  
+  cVar2 = '\0';
+  if (param_2 != '\0') {
+    param_1 = (undefined *)FUN_004048ec();
+    cVar2 = extraout_DL;
+    param_3 = extraout_CL;
+  }
+  param_1[0xf] = 1;
+  uVar1 = FUN_0043c63c(&PTR_LAB_0043c4cc,1);
+  *(undefined4 *)(param_1 + 0x4c) = uVar1;
+  _TThread_Create(param_1,0,1);
+  FUN_0042e0d4(param_1,4);
+  FUN_005acd14(param_1,param_4);
+  if (param_3 == '\0') {
+    FUN_0042e2ec(param_1);
+  }
+  if (cVar2 != '\0') {
+    _System_FinalizeRecord(param_1);
+    *in_FS_OFFSET = uStack_20;
+  }
+  return param_1;
+}
+
+
+// --- _TThread_Create  @0042de98  body=170  c=7/9 ---
+//   callees: FUN_004048ec, FUN_00404d54, FUN_00410598, FUN_00410ecc, FUN_0042dc38, GetLastError, _System_BeginThread, _System_FinallyHandler, ... +1 more
+//   callers: _TConnectionWorkerThread_Create, _TDWSScriptEvalThread_Create, _TGUIWorkerThread_Create, _THeartbeatThread_Create, _TPathDataWorkerThread_Create, _TPlayerWorkerThread_Create, _TServerWorkerThread_Create
+
+
+/* anonymous-named: Delphi RTL TThread.Create(self, suspended_flag). 170-byte body. Calls
+   _System_BeginThread with _TThread_ThreadProc + self pointer. 7 callers in cossacks.exe â
+   each is a distinct TThread descendant constructor. */
+
+void _TThread_Create(int param_1,char param_2,undefined1 param_3)
+
+{
+  int iVar1;
+  DWORD DVar2;
+  undefined1 extraout_CL;
+  undefined1 extraout_DL;
+  undefined4 *in_FS_OFFSET;
+  undefined4 uStack_38;
+  undefined1 *puStack_34;
+  undefined1 *puStack_30;
+  char *local_14;
+  char *local_10;
+  undefined1 local_c;
+  undefined1 local_5;
+  
+  local_14 = (char *)0x0;
+  local_5 = 0;
+  if (param_2 != '\0') {
+    puStack_30 = (undefined1 *)0x42deb1;
+    param_1 = FUN_004048ec();
+    local_5 = extraout_DL;
+    param_3 = extraout_CL;
+  }
+  puStack_34 = &LAB_0042df42;
+  uStack_38 = *in_FS_OFFSET;
+  *in_FS_OFFSET = &uStack_38;
+  puStack_30 = &stack0xfffffffc;
+  _System_FinallyHandler(param_1,0);
+  FUN_0042dc38();
+  *(undefined1 *)(param_1 + 0xe) = param_3;
+  *(undefined1 *)(param_1 + 0xc) = param_3;
+  iVar1 = _System_BeginThread(0,0,_TThread_ThreadProc,param_1 + 8,4,param_1);
+  *(int *)(param_1 + 4) = iVar1;
+  if (iVar1 == 0) {
+    DVar2 = GetLastError();
+    FUN_00410598(DVar2,&local_14);
+    local_10 = local_14;
+    local_c = 0xb;
+    FUN_00410ecc(&DAT_0042322c,1,PTR_PTR_008fcb7c,0,&local_10);
+    FUN_00404d54();
+  }
+  *in_FS_OFFSET = uStack_38;
+  puStack_30 = &LAB_0042df49;
+  puStack_34 = (undefined1 *)0x42df41;
+  _System_LStrClr(&local_14);
+  return;
+}
+
+
+// --- _TThread_Destroy  @0042df68  body=102  c=1/9 ---
+//   callees: CloseHandle, FUN_00404564, FUN_0040493c, FUN_0042dc44, FUN_0042e2ec, FUN_0042e314, FUN_0042e31c, _TObject_AfterConstruction, ... +1 more
+//   callers: FUN_005b22d8
+
+
+/* anonymous-named: Delphi RTL TThread.Destroy. Terminates the thread, resumes it if suspended (so
+   it can hit the termination check), closes the thread handle, frees the optional
+   Synchronize-context (+0x38). */
+
+void _TThread_Destroy(void)
+
+{
+  int iVar1;
+  uint extraout_EDX;
+  
+  iVar1 = _TObject_AfterConstruction();
+  if ((*(int *)(iVar1 + 8) != 0) && (*(char *)(iVar1 + 0x10) == '\0')) {
+    FUN_0042e314(iVar1);
+    if (*(char *)(iVar1 + 0xc) != '\0') {
+      FUN_0042e2ec(iVar1);
+    }
+    FUN_0042e31c(iVar1);
+  }
+  if (*(HANDLE *)(iVar1 + 4) != (HANDLE)0x0) {
+    CloseHandle(*(HANDLE *)(iVar1 + 4));
+  }
+  FUN_00404564(iVar1,extraout_EDX & 0xfffffffc);
+  _TObject_Free(*(undefined **)(iVar1 + 0x38));
+  FUN_0042dc44();
+  if ('\0' < (char)extraout_EDX) {
+    FUN_0040493c(iVar1);
+  }
+  return;
+}
+
+
+// --- _TThread_ThreadProc  @0042ddf0  body=129  c=0/3 ---
+//   callees: FUN_004053f8, FUN_0042dc2c, _TObject_Free
+
+
+/* anonymous-named: Universal Delphi thread procedure registered with CreateThread for every TThread
+   instance. Invokes instance.Execute via vtable[+4]; on return, marks +0x10 = 1 (terminated) and
+   frees self if FreeOnTerminate is set. */
+
+void _TThread_ThreadProc(int *param_1)
+
+{
+  char cVar1;
+  int iVar2;
+  undefined1 *puVar3;
+  undefined4 *in_FS_OFFSET;
+  undefined4 uStack_2c;
+  undefined1 *puStack_28;
+  undefined1 *puStack_24;
+  undefined4 uStack_20;
+  undefined1 *puStack_1c;
+  undefined1 *puStack_18;
+  
+  puStack_18 = &stack0xfffffffc;
+  puStack_1c = &LAB_0042de86;
+  uStack_20 = *in_FS_OFFSET;
+  *in_FS_OFFSET = &uStack_20;
+  puVar3 = &stack0xfffffffc;
+  if (*(char *)((int)param_1 + 0xd) == '\0') {
+    puStack_28 = &LAB_0042de31;
+    uStack_2c = *in_FS_OFFSET;
+    *in_FS_OFFSET = &uStack_2c;
+    puStack_24 = &stack0xfffffffc;
+    (**(code **)(*param_1 + 4))();
+    *in_FS_OFFSET = uStack_2c;
+    puVar3 = puStack_18;
+  }
+  puStack_18 = puVar3;
+  puVar3 = puStack_18;
+  *in_FS_OFFSET = uStack_20;
+  puStack_18 = &LAB_0042de8d;
+  cVar1 = *(char *)((int)param_1 + 0xf);
+  iVar2 = param_1[5];
+  puStack_1c = (undefined1 *)0x42de66;
+  (**(code **)*param_1)(param_1,(undefined4 *)*param_1,puVar3);
+  *(undefined1 *)(param_1 + 4) = 1;
+  puStack_1c = (undefined1 *)0x42de72;
+  FUN_0042dc2c();
+  if (cVar1 != '\0') {
+    puStack_1c = (undefined1 *)0x42de7e;
+    _TObject_Free((undefined *)param_1);
+  }
+  puStack_1c = (undefined1 *)0x42de85;
+  FUN_004053f8(iVar2);
+  return;
+}
+
+
+// --- _Topology_AddPathGameObject  @007dc60c  body=36  c=1/2 ---
+//   callees: FUN_0089dd90, _System_IsClass
+//   callers: TopologyAddPathGameObjectByHandle
+
+
+/* anonymous-named: Add a TGameObject to topology's dynamic-obstacles list (topology.+0x38).
+   Type-checked via _System_IsClass with PTR_FUN_007c31ac (TGameObject vtable). Called from script
+   via TopologyAddPathGameObjectByHandle when a unit becomes a path obstacle for other units. */
+
+void _Topology_AddPathGameObject(int param_1,undefined *param_2)
+
+{
+  bool bVar1;
+  
+  bVar1 = _System_IsClass(param_2,(undefined *)&PTR_FUN_007c31ac);
+  if (bVar1) {
+    FUN_0089dd90(*(undefined4 *)(param_1 + 0x38),param_2);
+  }
+  return;
+}
+
+
+// --- _Topology_Build  @007dcbc0  body=419  c=3/11 ---
+//   callees: FUN_00406b7c, FUN_00406d50, _Topology_BuildZoneGraph, _Topology_ClassifyTilesIntoZones, _Topology_ComputeBypassMap, _Topology_ComputeConnections, _Topology_ComputeZoneWeights, _Topology_FinalizeZones, ... +3 more
+//   callers: FUN_00714940, FUN_007160b8, TopologyBuild
+
+
+/* anonymous-named: Inner of TopologyBuild. Full rebuild: clears the entire bypass map, runs all 7
+   build phases (classify->graph->connections->weights->validate->bypass map->finalize). Expensive;
+   called at map load and from script via TopologyBuild(). */
+
+void _Topology_Build(int param_1)
+
+{
+  undefined4 uVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  int local_24;
+  
+  iVar4 = *(int *)(*(int *)(param_1 + 0x14) + 0x54);
+  uVar1 = *(undefined4 *)(iVar4 + 0x14);
+  *(undefined4 *)(iVar4 + 0x14) = *(undefined4 *)(param_1 + 0x18);
+  FUN_00406d50(param_1 + 0x4c,&DAT_007d9ed8,1,0);
+  local_24 = *(int *)(param_1 + 4);
+  if (-1 < local_24 + -1) {
+    iVar4 = 0;
+    do {
+      iVar2 = *(int *)(param_1 + 8);
+      if (-1 < iVar2 + -1) {
+        iVar3 = 0;
+        do {
+          _Topology_SetCellZoneIndex(param_1,iVar4,iVar3,0xffffffff);
+          _Topology_SetCellPathIndex(param_1,iVar4,iVar3,0xffffffff);
+          *(undefined4 *)(*(int *)(*(int *)(param_1 + 0x50) + iVar4 * 4) + iVar3 * 8) = 0xffffffff;
+          *(undefined4 *)(*(int *)(*(int *)(param_1 + 0x50) + iVar4 * 4) + 4 + iVar3 * 8) =
+               0xffffffff;
+          iVar3 = iVar3 + 1;
+          iVar2 = iVar2 + -1;
+        } while (iVar2 != 0);
+      }
+      iVar4 = iVar4 + 1;
+      local_24 = local_24 + -1;
+    } while (local_24 != 0);
+  }
+  *(undefined4 *)(param_1 + 0x34) = 0xffffffff;
+  _Topology_ClassifyTilesIntoZones
+            (param_1,0,0,*(int *)(param_1 + 8) + -1,*(int *)(param_1 + 4) + -1);
+  _Topology_BuildZoneGraph(param_1,0,0,*(int *)(param_1 + 8) + -1,*(int *)(param_1 + 4) + -1);
+  _Topology_ComputeConnections(param_1);
+  _Topology_ComputeZoneWeights(param_1);
+  _Topology_FinalizeZones(param_1,1);
+  local_24 = FUN_00406b7c(*(undefined4 *)(param_1 + 0x4c));
+  if (-1 < local_24) {
+    local_24 = local_24 + 1;
+    iVar4 = 0;
+    do {
+      iVar2 = *(int *)(*(int *)(param_1 + 0x4c) + iVar4 * 4);
+      *(undefined4 *)(iVar2 + 0x38) = 0x7fffffff;
+      *(undefined4 *)(iVar2 + 0x3c) = 0x80000001;
+      *(undefined4 *)(iVar2 + 0x40) = 0x7fffffff;
+      *(undefined4 *)(iVar2 + 0x44) = 0x80000001;
+      iVar4 = iVar4 + 1;
+      local_24 = local_24 + -1;
+    } while (local_24 != 0);
+  }
+  _Topology_ComputeBypassMap(param_1,0,0,*(int *)(param_1 + 8) + -1,*(int *)(param_1 + 4) + -1);
+  _Topology_PostBuildFinalize(param_1);
+  *(undefined4 *)(*(int *)(*(int *)(param_1 + 0x14) + 0x54) + 0x14) = uVar1;
+  return;
+}
+
+
+// --- _Topology_BuildZoneGraph  @007dd27c  body=648  c=2/11 ---
+//   callees: FUN_00406b7c, FUN_004a6b30, FUN_007db03c, FUN_007db18c, FUN_007db1c4, FUN_007dc5ac, FUN_007dd194, FUN_007dd22c, ... +3 more
+//   callers: _Topology_Build, _Topology_UpdateRect
+
+
+/* WARNING: Removing unreachable block (ram,0x007dd4d9) */
+/* anonymous-named: Build phase 2: compute zone-to-zone adjacency lists. For each boundary cell
+   between two zones, add neighbour links. */
+
+void _Topology_BuildZoneGraph(int param_1,int param_2,int param_3,int param_4,int param_5)
+
+{
+  char cVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  undefined1 *puVar6;
+  undefined1 *puVar7;
+  int local_3c;
+  int local_38;
+  int local_30;
+  int local_2c;
+  int local_20;
+  int local_1c;
+  int local_c;
+  
+  local_20 = FUN_007dd22c(0xffffffff,param_2,param_3,&stack0xfffffffc);
+  if (param_2 <= param_5) {
+    local_2c = (param_5 - param_2) + 1;
+    local_1c = param_2;
+    do {
+      if (param_3 <= param_4) {
+        local_30 = (param_4 - param_3) + 1;
+        iVar5 = param_3;
+        do {
+          cVar1 = FUN_007db1c4(param_1,local_1c,iVar5);
+          if ((cVar1 == '\0') &&
+             (iVar2 = _Topology_GetCellZoneIndex(param_1,local_1c,iVar5), iVar2 < 0)) {
+            FUN_00406b7c(*(undefined4 *)(param_1 + 0x4c));
+            cVar1 = FUN_004a6b30();
+            if (cVar1 == '\0') {
+              FUN_007dc5ac(param_1);
+              local_c = FUN_00406b7c(*(undefined4 *)(param_1 + 0x4c));
+            }
+            else {
+              local_c = local_20;
+              local_20 = FUN_007dd22c(local_20);
+            }
+            _Topology_SetCellZoneIndex(param_1,local_1c,iVar5,local_c);
+            _Topology_SetCellPathIndex(param_1,local_1c,iVar5,0);
+            if (-1 < *(int *)(param_1 + 0x10) + -1) {
+              iVar2 = 0;
+              local_38 = 1;
+              do {
+                iVar4 = 0;
+                local_3c = 1;
+                do {
+                  cVar1 = FUN_007db18c(param_1,local_1c + iVar2,iVar4 + iVar5);
+                  if (((cVar1 != '\0') &&
+                      (iVar3 = _Topology_GetCellZoneIndex(param_1,local_1c + iVar2,iVar4 + iVar5),
+                      iVar3 == local_c)) &&
+                     (iVar3 = FUN_007db03c(param_1,local_1c + iVar2,iVar4 + iVar5), iVar3 == 0)) {
+                    puVar6 = &stack0xfffffffc;
+                    FUN_007dd194(local_1c + iVar2 + 1,iVar4 + iVar5);
+                    puVar7 = &stack0xfffffffc;
+                    FUN_007dd194(local_1c + iVar2 + -1,iVar4 + iVar5,puVar6);
+                    puVar6 = &stack0xfffffffc;
+                    FUN_007dd194(local_1c + iVar2,iVar4 + iVar5 + 1,puVar7);
+                    puVar7 = &stack0xfffffffc;
+                    FUN_007dd194(local_1c + iVar2,iVar4 + iVar5 + -1,puVar6);
+                    puVar6 = &stack0xfffffffc;
+                    FUN_007dd194(local_1c + iVar2 + 1,iVar4 + 1 + iVar5,puVar7);
+                    puVar7 = &stack0xfffffffc;
+                    FUN_007dd194(local_1c + iVar2 + 1,iVar4 + iVar5 + -1,puVar6);
+                    puVar6 = &stack0xfffffffc;
+                    FUN_007dd194(local_1c + iVar2 + -1,iVar4 + 1 + iVar5,puVar7);
+                    FUN_007dd194(local_1c + iVar2 + -1,iVar4 + iVar5 + -1,puVar6,&stack0xfffffffc);
+                  }
+                  iVar4 = iVar4 + 1;
+                  local_3c = local_3c + -1;
+                } while (local_3c != 0);
+                iVar2 = iVar2 + 1;
+                local_38 = local_38 + -1;
+              } while (local_38 != 0);
+            }
+          }
+          iVar5 = iVar5 + 1;
+          local_30 = local_30 + -1;
+        } while (local_30 != 0);
+      }
+      local_1c = local_1c + 1;
+      local_2c = local_2c + -1;
+    } while (local_2c != 0);
+  }
+  return;
+}
+
+
+// --- _Topology_ClassifyTilesIntoZones  @007dcdf0  body=928  c=2/8 ---
+//   callees: FUN_00406b7c, FUN_00439fec, FUN_007db1c4, FUN_007dc5ac, FUN_007dcd68, _Topology_GetCellZoneIndex, _Topology_SetCellPathIndex, _Topology_SetCellZoneIndex
+//   callers: _Topology_Build, _Topology_UpdateRect
+
+
+/* WARNING: Removing unreachable block (ram,0x007dd139) */
+/* WARNING: Removing unreachable block (ram,0x007dd178) */
+/* anonymous-named: Build phase 1: place zones on a regular grid (zone_size in topology.+0xc), then
+   for each tile NOT yet assigned and NOT blocked (_Topology_IsCellBlocked), flood-fill the 8
+   neighbours into the current zone via _Topology_QueueCellForFlood. Each connected walkable region
+   becomes ONE zone. */
+
+void _Topology_ClassifyTilesIntoZones(int param_1,int param_2,int param_3,int param_4,int param_5)
+
+{
+  uint uVar1;
+  undefined4 uVar2;
+  char cVar3;
+  undefined2 uVar4;
+  int iVar5;
+  int iVar6;
+  int iVar7;
+  int iVar8;
+  int iVar9;
+  int iVar10;
+  int iVar11;
+  int iVar12;
+  int iVar13;
+  undefined2 uStack_6a;
+  int local_54;
+  
+  uVar1 = *(uint *)(param_1 + 0xc);
+  iVar5 = (int)uVar1 >> 1;
+  if (iVar5 < 0) {
+    iVar5 = iVar5 + (uint)((uVar1 & 1) != 0);
+  }
+  iVar6 = (int)*(uint *)(param_1 + 0xc) >> 1;
+  if (iVar6 < 0) {
+    iVar6 = iVar6 + (uint)((*(uint *)(param_1 + 0xc) & 1) != 0);
+  }
+  iVar7 = *(int *)(param_1 + 4) / (int)uVar1;
+  iVar8 = *(int *)(param_1 + 8) / (int)uVar1;
+  local_54 = FUN_00406b7c(*(undefined4 *)(param_1 + 0x4c),*(int *)(param_1 + 8) % (int)uVar1);
+  if (-1 < local_54) {
+    local_54 = local_54 + 1;
+    iVar12 = 0;
+    do {
+      iVar13 = *(int *)(*(int *)(param_1 + 0x4c) + iVar12 * 4);
+      if (*(char *)(iVar13 + 0x32) != '\0') {
+        iVar9 = FUN_00439fec();
+        iVar10 = FUN_00439fec();
+        if ((((param_2 <= iVar9) && (iVar9 <= param_5)) && (param_3 <= iVar10)) &&
+           (((iVar10 <= param_4 && (cVar3 = FUN_007db1c4(param_1,iVar9,iVar10), cVar3 == '\0')) &&
+            (iVar11 = _Topology_GetCellZoneIndex(param_1,iVar9,iVar10), iVar11 < 0)))) {
+          _Topology_SetCellZoneIndex(param_1,iVar9,iVar10,(short)iVar12);
+          _Topology_SetCellPathIndex(param_1,iVar9,iVar10,0);
+          *(undefined4 *)(iVar13 + 0x14) = *(undefined4 *)(iVar13 + 0xc);
+          *(undefined4 *)(iVar13 + 0x18) = *(undefined4 *)(iVar13 + 0x10);
+        }
+      }
+      iVar12 = iVar12 + 1;
+      local_54 = local_54 + -1;
+    } while (local_54 != 0);
+  }
+  if (-1 < iVar8) {
+    local_54 = iVar8 + 1;
+    iVar8 = 0;
+    do {
+      if (-1 < iVar7) {
+        iVar13 = iVar7 + 1;
+        iVar12 = 0;
+        do {
+          iVar10 = *(int *)(param_1 + 0xc) * iVar12 + iVar5;
+          iVar9 = *(int *)(param_1 + 0xc) * iVar8 + iVar6;
+          if (((param_2 <= iVar10) && (iVar10 <= param_5)) &&
+             ((param_3 <= iVar9 &&
+              (((iVar9 <= param_4 && (cVar3 = FUN_007db1c4(param_1,iVar10,iVar9), cVar3 == '\0')) &&
+               (iVar11 = _Topology_GetCellZoneIndex(param_1,iVar10,iVar9), iVar11 < 0)))))) {
+            iVar11 = FUN_007dc5ac(param_1,(int)((ulonglong)
+                                                ((longlong)*(int *)(param_1 + 0xc) * (longlong)iVar8
+                                                ) >> 0x20));
+            *(undefined1 *)(iVar11 + 0x32) = 1;
+            uVar4 = FUN_00406b7c(*(undefined4 *)(param_1 + 0x4c));
+            _Topology_SetCellZoneIndex(param_1,iVar10,iVar9,uVar4);
+            _Topology_SetCellPathIndex(param_1,iVar10,iVar9,0);
+          }
+          iVar12 = iVar12 + 1;
+          iVar13 = iVar13 + -1;
+        } while (iVar13 != 0);
+      }
+      iVar8 = iVar8 + 1;
+      local_54 = local_54 + -1;
+    } while (local_54 != 0);
+  }
+  if (param_2 <= param_5) {
+    local_54 = (param_5 - param_2) + 1;
+    do {
+      if (param_3 <= param_4) {
+        iVar6 = (param_4 - param_3) + 1;
+        iVar5 = param_3;
+        do {
+          iVar7 = _Topology_GetCellZoneIndex(param_1,param_2,iVar5);
+          if ((iVar7 < 0) && (cVar3 = FUN_007db1c4(param_1,param_2,iVar5), cVar3 == '\0')) {
+            uVar4 = SUB42(&stack0xfffffffc,0);
+            uStack_6a = (undefined2)((uint)&stack0xfffffffc >> 0x10);
+            FUN_007dcd68(param_2 + -1,iVar5);
+            uVar2 = CONCAT22(uStack_6a,uVar4);
+            uVar4 = SUB42(&stack0xfffffffc,0);
+            uStack_6a = (undefined2)((uint)&stack0xfffffffc >> 0x10);
+            FUN_007dcd68(param_2 + 1,iVar5,uVar2);
+            uVar2 = CONCAT22(uStack_6a,uVar4);
+            uVar4 = SUB42(&stack0xfffffffc,0);
+            uStack_6a = (undefined2)((uint)&stack0xfffffffc >> 0x10);
+            FUN_007dcd68(param_2,iVar5 + -1,uVar2);
+            uVar2 = CONCAT22(uStack_6a,uVar4);
+            uVar4 = SUB42(&stack0xfffffffc,0);
+            uStack_6a = (undefined2)((uint)&stack0xfffffffc >> 0x10);
+            FUN_007dcd68(param_2,iVar5 + 1,uVar2);
+            uVar2 = CONCAT22(uStack_6a,uVar4);
+            uVar4 = SUB42(&stack0xfffffffc,0);
+            uStack_6a = (undefined2)((uint)&stack0xfffffffc >> 0x10);
+            FUN_007dcd68(param_2 + -1,iVar5 + -1,uVar2);
+            uVar2 = CONCAT22(uStack_6a,uVar4);
+            uVar4 = SUB42(&stack0xfffffffc,0);
+            uStack_6a = (undefined2)((uint)&stack0xfffffffc >> 0x10);
+            FUN_007dcd68(param_2 + -1,iVar5 + 1,uVar2);
+            uVar2 = CONCAT22(uStack_6a,uVar4);
+            uVar4 = SUB42(&stack0xfffffffc,0);
+            uStack_6a = (undefined2)((uint)&stack0xfffffffc >> 0x10);
+            FUN_007dcd68(param_2 + 1,iVar5 + -1,uVar2);
+            FUN_007dcd68(param_2 + 1,iVar5 + 1,CONCAT22(uStack_6a,uVar4),(short)&stack0xfffffffc);
+          }
+          iVar5 = iVar5 + 1;
+          iVar6 = iVar6 + -1;
+        } while (iVar6 != 0);
+      }
+      param_2 = param_2 + 1;
+      local_54 = local_54 + -1;
+    } while (local_54 != 0);
+  }
+  return;
+}
+
+
+// --- _Topology_ComputeBypassMap  @007dc66c  body=163  c=2/1 ---
+//   callees: _Topology_GetCellZoneIndex
+//   callers: _Topology_Build, _Topology_UpdateRect
+
+
+/* anonymous-named: Build phase 6: compute the low-level bypass map (topology.+0x50) from the zone
+   graph. The bypass map is a 2D array of (zone_index, path_index) entries used for fine-grained
+   navigation within a zone or between adjacent zones. */
+
+void _Topology_ComputeBypassMap(int param_1,int param_2,int param_3,int param_4,int param_5)
+
+{
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  undefined4 local_14;
+  undefined4 local_10;
+  undefined4 local_c;
+  
+  if (param_2 <= param_5) {
+    local_10 = (param_5 - param_2) + 1;
+    local_c = param_2;
+    do {
+      if (param_3 <= param_4) {
+        local_14 = (param_4 - param_3) + 1;
+        iVar3 = param_3;
+        do {
+          iVar1 = _Topology_GetCellZoneIndex(param_1,local_c,iVar3);
+          if (-1 < iVar1) {
+            iVar2 = _Topology_GetCellZoneIndex(param_1,local_c,iVar3);
+            iVar1 = *(int *)(*(int *)(param_1 + 0x4c) + iVar2 * 4);
+            if (local_c < *(int *)(iVar1 + 0x38)) {
+              *(int *)(iVar1 + 0x38) = local_c;
+            }
+            iVar1 = *(int *)(*(int *)(param_1 + 0x4c) + iVar2 * 4);
+            if (*(int *)(iVar1 + 0x3c) < local_c) {
+              *(int *)(iVar1 + 0x3c) = local_c;
+            }
+            iVar1 = *(int *)(*(int *)(param_1 + 0x4c) + iVar2 * 4);
+            if (iVar3 < *(int *)(iVar1 + 0x40)) {
+              *(int *)(iVar1 + 0x40) = iVar3;
+            }
+            iVar1 = *(int *)(*(int *)(param_1 + 0x4c) + iVar2 * 4);
+            if (*(int *)(iVar1 + 0x44) < iVar3) {
+              *(int *)(iVar1 + 0x44) = iVar3;
+            }
+          }
+          iVar3 = iVar3 + 1;
+          local_14 = local_14 + -1;
+        } while (local_14 != 0);
+      }
+      local_c = local_c + 1;
+      local_10 = local_10 + -1;
+    } while (local_10 != 0);
+  }
+  return;
+}
+
+
+// --- _Topology_ComputeConnections  @007dd574  body=1465  c=2/10 ---
+//   callees: FUN_00406b7c, FUN_00439fbc, FUN_00439fec, FUN_004a6e54, FUN_007db03c, FUN_007db18c, FUN_007db1c4, FUN_007dd50c, ... +2 more
+//   callers: _Topology_Build, _Topology_UpdateRect
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* anonymous-named: Build phase 3: compute zone connection records (the actual paths between
+   adjacent zones along their shared boundary). */
+
+void _Topology_ComputeConnections
+               (int param_1,undefined4 param_2,undefined4 param_3,float param_4,float param_5,
+               float param_6,float param_7)
+
+{
+  char cVar1;
+  byte bVar2;
+  byte bVar3;
+  byte bVar4;
+  byte bVar5;
+  byte bVar6;
+  byte bVar7;
+  byte bVar8;
+  byte bVar9;
+  undefined4 uVar10;
+  int iVar11;
+  int iVar12;
+  int iVar13;
+  int iVar14;
+  int iVar15;
+  undefined4 uVar16;
+  byte bVar17;
+  int iVar18;
+  undefined4 local_30;
+  undefined4 local_2c;
+  undefined4 local_28;
+  undefined4 local_10;
+  undefined4 local_c;
+  
+  uVar10 = FUN_00439fec();
+  iVar11 = FUN_004a6e54(uVar10,0,*(int *)(param_1 + 4) + -1);
+  uVar10 = FUN_00439fbc();
+  iVar12 = FUN_004a6e54(uVar10,0,*(int *)(param_1 + 4) + -1);
+  uVar10 = FUN_00439fec();
+  iVar13 = FUN_004a6e54(uVar10,0,*(int *)(param_1 + 8) + -1);
+  uVar10 = FUN_00439fbc();
+  iVar14 = FUN_004a6e54(uVar10,0,*(int *)(param_1 + 8) + -1);
+  local_28 = FUN_00406b7c(*(undefined4 *)(param_1 + 0x4c));
+  if (-1 < local_28) {
+    local_28 = local_28 + 1;
+    local_c = 0;
+    do {
+      *(undefined1 *)(*(int *)(*(int *)(param_1 + 0x4c) + local_c * 4) + 0x2f) = 0;
+      local_c = local_c + 1;
+      local_28 = local_28 + -1;
+    } while (local_28 != 0);
+  }
+  local_28 = FUN_00406b7c(*(undefined4 *)(param_1 + 0x4c));
+  if (-1 < local_28) {
+    local_28 = local_28 + 1;
+    local_c = 0;
+    do {
+      iVar18 = *(int *)(*(int *)(param_1 + 0x4c) + local_c * 4);
+      if ((((param_7 <= *(float *)(iVar18 + 0xc)) && (*(float *)(iVar18 + 0xc) <= param_5)) &&
+          (param_6 <= *(float *)(iVar18 + 0x10))) && (*(float *)(iVar18 + 0x10) <= param_4)) {
+        *(undefined4 *)(iVar18 + 8) = 0;
+        *(undefined4 *)(iVar18 + 0x14) = 0;
+        *(undefined4 *)(iVar18 + 0x18) = 0;
+        *(undefined1 *)(iVar18 + 0x2f) = 1;
+      }
+      local_c = local_c + 1;
+      local_28 = local_28 + -1;
+    } while (local_28 != 0);
+  }
+  if (iVar11 <= iVar12) {
+    local_28 = (iVar12 - iVar11) + 1;
+    local_c = iVar11;
+    do {
+      if (iVar13 <= iVar14) {
+        local_2c = (iVar14 - iVar13) + 1;
+        iVar18 = iVar13;
+        do {
+          iVar15 = _Topology_GetCellZoneIndex(param_1,local_c,iVar18);
+          if ((-1 < iVar15) &&
+             (*(char *)(*(int *)(*(int *)(param_1 + 0x4c) + iVar15 * 4) + 0x2f) != '\0')) {
+            iVar15 = *(int *)(*(int *)(param_1 + 0x4c) + iVar15 * 4);
+            *(float *)(iVar15 + 0x14) = (float)local_c + *(float *)(iVar15 + 0x14);
+            *(float *)(iVar15 + 0x18) = (float)iVar18 + *(float *)(iVar15 + 0x18);
+            *(int *)(iVar15 + 8) = *(int *)(iVar15 + 8) + 1;
+          }
+          iVar18 = iVar18 + 1;
+          local_2c = local_2c + -1;
+        } while (local_2c != 0);
+      }
+      local_c = local_c + 1;
+      local_28 = local_28 + -1;
+    } while (local_28 != 0);
+  }
+  local_28 = FUN_00406b7c(*(undefined4 *)(param_1 + 0x4c));
+  if (-1 < local_28) {
+    local_28 = local_28 + 1;
+    local_c = 0;
+    do {
+      iVar18 = *(int *)(*(int *)(param_1 + 0x4c) + local_c * 4);
+      if ((*(char *)(iVar18 + 0x2f) != '\0') && (0 < *(int *)(iVar18 + 8))) {
+        *(float *)(iVar18 + 0x14) = *(float *)(iVar18 + 0x14) / (float)*(int *)(iVar18 + 8);
+        *(float *)(iVar18 + 0x18) = *(float *)(iVar18 + 0x18) / (float)*(int *)(iVar18 + 8);
+        *(float *)(iVar18 + 0x14) =
+             (*(float *)(iVar18 + 0x14) - (float)*(int *)(param_1 + 4) / 2.0) / 2.0;
+        *(float *)(iVar18 + 0x18) =
+             (*(float *)(iVar18 + 0x18) - (float)*(int *)(param_1 + 8) / 2.0) / 2.0;
+        iVar15 = FUN_00439fec();
+        if (ABS((float10)2.0 * (float10)*(float *)(iVar18 + 0x14) - (float10)iVar15) < _DAT_007ddb34
+           ) {
+          *(float *)(iVar18 + 0x14) = *(float *)(iVar18 + 0x14) + 0.25;
+        }
+        iVar15 = FUN_00439fec();
+        if (ABS((float10)2.0 * (float10)*(float *)(iVar18 + 0x18) - (float10)iVar15) < _DAT_007ddb34
+           ) {
+          *(float *)(iVar18 + 0x18) = *(float *)(iVar18 + 0x18) + 0.25;
+        }
+        uVar10 = FUN_00439fec();
+        uVar16 = FUN_00439fec();
+        cVar1 = FUN_007db1c4(param_1,uVar10,uVar16);
+        if (cVar1 != '\0') {
+          *(undefined4 *)(iVar18 + 0x14) = *(undefined4 *)(iVar18 + 0xc);
+          *(undefined4 *)(iVar18 + 0x18) = *(undefined4 *)(iVar18 + 0x10);
+        }
+      }
+      local_c = local_c + 1;
+      local_28 = local_28 + -1;
+    } while (local_28 != 0);
+  }
+  if (iVar11 <= iVar12) {
+    local_28 = (iVar12 - iVar11) + 1;
+    local_c = iVar11;
+    do {
+      if (iVar13 <= iVar14) {
+        local_2c = (iVar14 - iVar13) + 1;
+        iVar11 = iVar13;
+        do {
+          iVar12 = _Topology_GetCellZoneIndex(param_1,local_c,iVar11);
+          if ((-1 < iVar12) &&
+             (*(char *)(*(int *)(*(int *)(param_1 + 0x4c) + iVar12 * 4) + 0x2f) != '\0')) {
+            _Topology_SetCellPathIndex(param_1,local_c,iVar11,0xffff);
+          }
+          iVar11 = iVar11 + 1;
+          local_2c = local_2c + -1;
+        } while (local_2c != 0);
+      }
+      local_c = local_c + 1;
+      local_28 = local_28 + -1;
+    } while (local_28 != 0);
+  }
+  local_28 = FUN_00406b7c(*(undefined4 *)(param_1 + 0x4c));
+  if (-1 < local_28) {
+    local_28 = local_28 + 1;
+    local_c = 0;
+    do {
+      iVar11 = *(int *)(*(int *)(param_1 + 0x4c) + local_c * 4);
+      if ((*(char *)(iVar11 + 0x2f) != '\0') && (0 < *(int *)(iVar11 + 8))) {
+        iVar11 = FUN_00439fec();
+        iVar12 = FUN_00439fec();
+        _Topology_SetCellPathIndex(param_1,iVar11,iVar12,0);
+        local_10 = 0;
+        do {
+          bVar17 = 0;
+          iVar13 = iVar11 - local_10;
+          if (iVar13 <= iVar11 + local_10) {
+            local_2c = ((iVar11 + local_10) - iVar13) + 1;
+            do {
+              iVar14 = iVar12 - local_10;
+              if (iVar14 <= iVar12 + local_10) {
+                local_30 = ((iVar12 + local_10) - iVar14) + 1;
+                do {
+                  cVar1 = FUN_007db18c(param_1,iVar13,iVar14);
+                  if (cVar1 != '\0') {
+                    iVar18 = FUN_007db03c(param_1,iVar13,iVar14);
+                    if (iVar18 == local_10) {
+                      iVar18 = _Topology_GetCellZoneIndex(param_1,iVar13,iVar14);
+                      if (iVar18 == local_c) {
+                        bVar2 = FUN_007dd50c(iVar13,iVar14 + -1,local_c,local_10 + 1);
+                        bVar3 = FUN_007dd50c(iVar13,iVar14 + 1,local_c,local_10 + 1);
+                        bVar4 = FUN_007dd50c(iVar13 + -1,iVar14,local_c,local_10 + 1);
+                        bVar5 = FUN_007dd50c(iVar13 + 1,iVar14,local_c,local_10 + 1);
+                        bVar6 = FUN_007dd50c(iVar13 + -1,iVar14 + -1,local_c,local_10 + 1);
+                        bVar7 = FUN_007dd50c(iVar13 + -1,iVar14 + 1,local_c,local_10 + 1);
+                        bVar8 = FUN_007dd50c(iVar13 + 1,iVar14 + -1,local_c,local_10 + 1);
+                        bVar9 = FUN_007dd50c(iVar13 + 1,iVar14 + 1,local_c,local_10 + 1);
+                        bVar17 = bVar17 | bVar2 | bVar3 | bVar4 | bVar5 | bVar6 | bVar7 | bVar8 |
+                                 bVar9;
+                      }
+                    }
+                  }
+                  iVar14 = iVar14 + 1;
+                  local_30 = local_30 + -1;
+                } while (local_30 != 0);
+              }
+              iVar13 = iVar13 + 1;
+              local_2c = local_2c + -1;
+            } while (local_2c != 0);
+          }
+          local_10 = local_10 + 1;
+        } while (bVar17 != 0);
+      }
+      local_c = local_c + 1;
+      local_28 = local_28 + -1;
+    } while (local_28 != 0);
+  }
+  return;
+}
+
+
+// --- _Topology_ComputeZoneWeights  @007ddd78  body=81  c=1/3 ---
+//   callees: FUN_00406b7c, FUN_00406d50, FUN_007ddbf0
+//   callers: _Topology_Build
+
+
+/* anonymous-named: Build phase 4: compute weight/cost for each zone (based on size, internal
+   obstacles, etc.) for use in A* over the zone graph. */
+
+void _Topology_ComputeZoneWeights(int param_1)
+
+{
+  int iVar1;
+  int iVar2;
+  
+  iVar1 = FUN_00406b7c(*(undefined4 *)(param_1 + 0x4c));
+  if (-1 < iVar1) {
+    iVar1 = iVar1 + 1;
+    iVar2 = 0;
+    do {
+      FUN_00406d50(*(int *)(*(int *)(param_1 + 0x4c) + iVar2 * 4) + 0x54,&DAT_007d9d58,1,0);
+      iVar2 = iVar2 + 1;
+      iVar1 = iVar1 + -1;
+    } while (iVar1 != 0);
+  }
+  FUN_007ddbf0(param_1,0,0,*(int *)(param_1 + 8) + -1,*(int *)(param_1 + 4) + -1);
+  return;
+}
+
+
+// --- _Topology_FinalizeZones  @007dde58  body=469  c=3/3 ---
+//   callees: FUN_00406b7c, FUN_00406d50, FUN_007dddcc
+//   callers: FUN_007db17c, _Topology_Build, _Topology_UpdateRect
+
+
+/* WARNING: Removing unreachable block (ram,0x007ddf2e) */
+/* WARNING: Removing unreachable block (ram,0x007ddf31) */
+/* WARNING: Removing unreachable block (ram,0x007ddf5e) */
+/* WARNING: Removing unreachable block (ram,0x007ddf83) */
+/* WARNING: Removing unreachable block (ram,0x007ddf92) */
+/* WARNING: Removing unreachable block (ram,0x007ddf98) */
+/* anonymous-named: Build phase 5: validate / optimise zone structures. Takes a boolean (1 = full
+   validation, 0 = incremental from TopologyUpdate). */
+
+void _Topology_FinalizeZones(int param_1,char param_2)
+
+{
+  int iVar1;
+  int local_20;
+  int local_1c;
+  int local_14;
+  
+  local_14 = FUN_00406b7c(*(undefined4 *)(param_1 + 0x4c));
+  if (-1 < local_14) {
+    do {
+      *(undefined1 *)(*(int *)(*(int *)(param_1 + 0x4c) + local_14 * 4) + 0x2f) = 0;
+      local_14 = local_14 + -1;
+    } while (local_14 != -1);
+  }
+  local_1c = FUN_00406b7c(*(undefined4 *)(param_1 + 0x4c));
+  if (-1 < local_1c) {
+    do {
+      if ((param_2 != '\0') ||
+         (iVar1 = FUN_00406b7c(*(undefined4 *)
+                                (*(int *)(*(int *)(param_1 + 0x4c) + local_1c * 4) + 0x58)),
+         iVar1 < 0)) {
+        iVar1 = *(int *)(param_1 + 0x30) * 2 + 1;
+        FUN_00406d50(*(int *)(*(int *)(param_1 + 0x4c) + local_1c * 4) + 0x58,&DAT_007d9d7c,1,
+                     iVar1 * iVar1);
+        FUN_007dddcc(local_1c,local_1c,0,&stack0xfffffffc);
+        local_20 = *(int *)(param_1 + 0x30);
+        if (0 < local_20) {
+          do {
+            local_20 = local_20 + -1;
+          } while (local_20 != 0);
+        }
+        FUN_00406d50(*(int *)(*(int *)(param_1 + 0x4c) + local_1c * 4) + 0x58,&DAT_007d9d7c,1,0);
+        local_14 = FUN_00406b7c(*(undefined4 *)
+                                 (*(int *)(*(int *)(param_1 + 0x4c) + local_1c * 4) + 0x58));
+        if (-1 < local_14) {
+          do {
+            *(undefined1 *)
+             (*(int *)(*(int *)(param_1 + 0x4c) +
+                      *(int *)(*(int *)(*(int *)(*(int *)(param_1 + 0x4c) + local_1c * 4) + 0x58) +
+                              local_14 * 8) * 4) + 0x2f) = 0;
+            local_14 = local_14 + -1;
+          } while (local_14 != -1);
+        }
+      }
+      local_1c = local_1c + -1;
+    } while (local_1c != -1);
+  }
+  return;
+}
+
+
+// --- _Topology_FindPathAroundCollision  @007dfe14  body=1049  c=2/12 ---
+//   callees: FUN_00406d50, FUN_00439fec, FUN_004a2144, FUN_004a3910, FUN_004a6b30, FUN_0050fba0, FUN_007d93cc, FUN_007df0f4, ... +4 more
+//   callers: FUN_007db9c8, TopologyGetPathAroundCollision
+
+
+/* anonymous-named: Inner of TopologyGetPathAroundCollision(xS,yS,xE,yE). Walks a 3x3 neighbourhood
+   of the start/end tiles to find walkable seed; then runs a flood-search (FUN_007df9d0) until
+   reaching the end. If end unreachable directly, splits along a midpoint and recurses. The 3x3
+   fallback is what makes units 'creep' into water tiles when all dry neighbours are occupied by
+   other units/buildings. */
+
+undefined1 _Topology_FindPathAroundCollision(int param_1,undefined4 param_2)
+
+{
+  undefined4 uVar1;
+  char cVar2;
+  int iVar3;
+  int iVar4;
+  uint uVar5;
+  int iVar6;
+  int iVar7;
+  float10 in_ST0;
+  float10 in_ST1;
+  undefined2 uVar8;
+  undefined2 uStack_8a;
+  undefined4 local_74;
+  undefined4 local_70;
+  undefined4 local_6c;
+  int local_68;
+  int local_64;
+  undefined1 local_5d;
+  undefined1 local_5c [12];
+  undefined1 local_50 [20];
+  undefined1 local_3c [4];
+  undefined1 local_38 [8];
+  int local_30;
+  int local_2c [2];
+  int local_24;
+  int local_20;
+  undefined1 local_1c [12];
+  int local_10;
+  undefined4 local_8;
+  
+  local_10 = param_1;
+  local_8 = param_2;
+  FUN_00406d50(param_2,&DAT_007d9d04,1,0);
+  local_5d = 0;
+  FUN_004a2144(local_1c);
+  FUN_004a2144(local_5c);
+  iVar7 = *(int *)(local_10 + 0x14);
+  cVar2 = FUN_004a6b30();
+  if ((((cVar2 != '\0') && (cVar2 = FUN_004a6b30(), cVar2 != '\0')) &&
+      (cVar2 = FUN_004a6b30(), cVar2 != '\0')) && (cVar2 = FUN_004a6b30(), cVar2 != '\0')) {
+    local_2c[0] = FUN_00439fec();
+    iVar4 = (int)*(uint *)(iVar7 + 4) >> 1;
+    if (iVar4 < 0) {
+      iVar4 = iVar4 + (uint)((*(uint *)(iVar7 + 4) & 1) != 0);
+    }
+    local_2c[0] = local_2c[0] + iVar4;
+    local_30 = FUN_00439fec();
+    iVar4 = (int)*(uint *)(iVar7 + 8) >> 1;
+    if (iVar4 < 0) {
+      iVar4 = iVar4 + (uint)((*(uint *)(iVar7 + 8) & 1) != 0);
+    }
+    local_30 = local_30 + iVar4;
+    local_20 = FUN_00439fec();
+    iVar4 = (int)*(uint *)(iVar7 + 4) >> 1;
+    if (iVar4 < 0) {
+      iVar4 = iVar4 + (uint)((*(uint *)(iVar7 + 4) & 1) != 0);
+    }
+    local_20 = local_20 + iVar4;
+    local_24 = FUN_00439fec();
+    iVar4 = (int)*(uint *)(iVar7 + 8) >> 1;
+    if (iVar4 < 0) {
+      iVar4 = iVar4 + (uint)((*(uint *)(iVar7 + 8) & 1) != 0);
+    }
+    local_24 = local_24 + iVar4;
+    local_64 = -1;
+    local_68 = -1;
+    iVar4 = -1;
+    do {
+      iVar6 = -1;
+      do {
+        if (((iVar4 != 0) || (iVar6 != 0)) &&
+           ((cVar2 = FUN_0050fba0(local_2c[0] + iVar4,0,*(int *)(local_10 + 4) + -1), cVar2 != '\0'
+            && ((cVar2 = FUN_0050fba0(local_30 + iVar6,0,*(int *)(local_10 + 8) + -1), cVar2 != '\0'
+                && (cVar2 = _World_IsCellWalkable
+                                      (*(undefined4 *)(iVar7 + 0x54),local_2c[0] + iVar4,
+                                       local_30 + iVar6), cVar2 == '\0')))))) {
+          local_64 = local_2c[0] + iVar4;
+          local_68 = local_30 + iVar6;
+        }
+        iVar6 = iVar6 + 1;
+      } while (iVar6 != 2);
+      iVar4 = iVar4 + 1;
+    } while (iVar4 != 2);
+    if ((-1 < local_64) && (-1 < local_68)) {
+      local_74 = 0xffffffff;
+      iVar4 = FUN_007df278(local_2c,&local_30,&local_74,(short)&stack0xfffffffc);
+      iVar6 = FUN_007df278(&local_20,&local_24,&local_74,(short)&stack0xfffffffc);
+      if ((iVar4 < 0) || (iVar6 < 0)) {
+        *(int *)(local_10 + 0x34) = *(int *)(local_10 + 0x34) + 1;
+        uVar1 = *(undefined4 *)(local_10 + 0x34);
+        cVar2 = _Topology_FloodSearch(local_2c[0],local_30,uVar1,&local_70,&local_6c);
+        if (cVar2 == '\0') {
+          _Topology_FloodSearch(local_6c,local_70,uVar1,local_3c,local_38);
+        }
+      }
+      local_74 = 0xffffffff;
+      iVar4 = FUN_007df278(local_2c,&local_30,&local_74,(short)&stack0xfffffffc);
+      uVar8 = SUB42(&stack0xfffffffc,0);
+      uStack_8a = (undefined2)((uint)&stack0xfffffffc >> 0x10);
+      iVar6 = FUN_007df278(&local_20,&local_24,&local_74);
+      if ((iVar4 < 0) || (iVar6 < 0)) {
+        FUN_007df0f4();
+        FUN_007df0f4();
+      }
+      else {
+        uVar5 = local_2c[0] - local_20 >> 0x1f;
+        if (((int)((local_2c[0] - local_20 ^ uVar5) - uVar5) < 2) &&
+           (uVar5 = local_30 - local_24 >> 0x1f, (int)((local_30 - local_24 ^ uVar5) - uVar5) < 2))
+        {
+          FUN_007df0f4();
+          FUN_007d93cc(iVar7,local_30,local_2c[0],(short)local_50);
+          FUN_004a3910(local_1c,local_50);
+          if ((float10)0.0 < in_ST0) {
+            FUN_007df0f4();
+          }
+          FUN_007d93cc(iVar7,local_24,local_20,(short)local_50);
+          FUN_004a3910(local_5c,local_50);
+          if ((float10)0.0 < in_ST1) {
+            FUN_007df0f4();
+          }
+          FUN_007df0f4();
+          return 1;
+        }
+        if (iVar4 < iVar6) {
+          iVar7 = -1;
+        }
+        else {
+          iVar7 = 1;
+        }
+        iVar3 = FUN_007df3fc(iVar7,local_74,CONCAT22(uStack_8a,uVar8),(short)&stack0xfffffffc);
+        if ((iVar3 == 0) ||
+           (uVar5 = iVar6 - iVar4 >> 0x1f, (int)((iVar6 - iVar4 ^ uVar5) - uVar5) < iVar3)) {
+          iVar3 = FUN_007df3fc(-iVar7,local_74,iVar3,(short)&stack0xfffffffc);
+        }
+        local_5d = 0 < iVar3;
+      }
+    }
+  }
+  return local_5d;
+}
+
+
+// --- _Topology_FloodSearch  @007df9d0  body=1089  c=1/6 ---
+//   callees: FUN_004a6d10, FUN_004a6d18, FUN_0050fba0, FUN_007df160, _Topology_GetWorld, _World_IsCellWalkable
+//   callers: _Topology_FindPathAroundCollision
+
+
+/* anonymous-named: Greedy BFS-like flood from (start_x, start_y) toward (end_x, end_y) marking the
+   bypass map cells. For each step, scans the 3x3 neighbourhood, picks the cell that maximises
+   Chebyshev distance toward the goal AND passes _World_IsCellWalkable + line test FUN_007df160.
+   Returns the next cell to step into. */
+
+undefined1
+_Topology_FloodSearch(int param_1,int param_2,int param_3,int *param_4,int *param_5,int param_6)
+
+{
+  bool bVar1;
+  char cVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  undefined4 uVar7;
+  uint uVar8;
+  uint uVar9;
+  int iVar10;
+  int local_44;
+  int local_34;
+  int local_30;
+  int local_2c;
+  int local_28;
+  int local_24;
+  int local_20;
+  int local_1c;
+  int local_18;
+  undefined1 local_11;
+  
+  cVar2 = FUN_0050fba0(param_1,0,*(int *)(*(int *)(param_6 + -0xc) + 4) + -1);
+  if ((cVar2 == '\0') ||
+     (cVar2 = FUN_0050fba0(param_2,0,*(int *)(*(int *)(param_6 + -0xc) + 8) + -1), cVar2 == '\0')) {
+    local_11 = 0;
+    *param_5 = local_20;
+    *param_4 = local_24;
+  }
+  else {
+    local_28 = -1;
+    local_2c = -1;
+    *param_5 = -1;
+    *param_4 = -1;
+    local_1c = 0;
+    local_11 = 1;
+    local_24 = param_2;
+    local_20 = param_1;
+    while (*(int *)(*(int *)(*(int *)(*(int *)(param_6 + -0xc) + 0x50) + local_20 * 4) + 4 +
+                   local_24 * 8) < 0) {
+      *(int *)(*(int *)(*(int *)(*(int *)(param_6 + -0xc) + 0x50) + local_20 * 4) + 4 + local_24 * 8
+              ) = local_1c;
+      *(int *)(*(int *)(*(int *)(*(int *)(param_6 + -0xc) + 0x50) + local_20 * 4) + local_24 * 8) =
+           param_3;
+      local_1c = local_1c + 1;
+      bVar1 = false;
+      local_30 = -1;
+      local_34 = -1;
+      local_18 = 0;
+      iVar3 = FUN_004a6d18(local_20 + -1,0);
+      iVar4 = FUN_004a6d10(local_20 + 1,*(int *)(*(int *)(param_6 + -0xc) + 4) + -1);
+      iVar5 = FUN_004a6d18(local_24 + -1,0);
+      iVar6 = FUN_004a6d10(local_24 + 1,*(int *)(*(int *)(param_6 + -0xc) + 8) + -1);
+      if (iVar3 <= iVar4) {
+        local_44 = (iVar4 - iVar3) + 1;
+        do {
+          if (iVar5 <= iVar6) {
+            iVar10 = (iVar6 - iVar5) + 1;
+            iVar4 = iVar5;
+            do {
+              if (((iVar3 != local_20) || (iVar4 != local_24)) &&
+                 (uVar8 = iVar3 - local_28 >> 0x1f, uVar9 = iVar4 - local_2c >> 0x1f,
+                 1 < (int)(((iVar3 - local_28 ^ uVar8) - uVar8) +
+                          ((iVar4 - local_2c ^ uVar9) - uVar9)))) {
+                uVar7 = _Topology_GetWorld(*(undefined4 *)(param_6 + -0xc));
+                cVar2 = _World_IsCellWalkable(uVar7,iVar3,iVar4);
+                if (((cVar2 != '\0') &&
+                    (uVar8 = iVar3 - local_20 >> 0x1f, uVar9 = iVar4 - local_24 >> 0x1f,
+                    local_18 <
+                    (int)(((iVar3 - local_20 ^ uVar8) - uVar8) +
+                         ((iVar4 - local_24 ^ uVar9) - uVar9)))) &&
+                   (cVar2 = FUN_007df160(local_20,local_24,iVar3,iVar4), cVar2 != '\0')) {
+                  uVar8 = iVar3 - local_20 >> 0x1f;
+                  uVar9 = iVar4 - local_24 >> 0x1f;
+                  local_18 = ((iVar3 - local_20 ^ uVar8) - uVar8) +
+                             ((iVar4 - local_24 ^ uVar9) - uVar9);
+                  bVar1 = true;
+                  local_34 = iVar4;
+                  local_30 = iVar3;
+                }
+              }
+              iVar4 = iVar4 + 1;
+              iVar10 = iVar10 + -1;
+            } while (iVar10 != 0);
+          }
+          iVar3 = iVar3 + 1;
+          local_44 = local_44 + -1;
+        } while (local_44 != 0);
+      }
+      if (((!bVar1) ||
+          (0 < *(int *)(*(int *)(*(int *)(*(int *)(param_6 + -0xc) + 0x50) + local_30 * 4) + 4 +
+                       local_34 * 8))) ||
+         ((iVar3 = *(int *)(*(int *)(*(int *)(*(int *)(param_6 + -0xc) + 0x50) + local_30 * 4) +
+                           local_34 * 8), -1 < iVar3 && (iVar3 != param_3)))) {
+        cVar2 = FUN_0050fba0(param_1,1,*(int *)(*(int *)(param_6 + -0xc) + 4) + -2);
+        if ((cVar2 == '\0') ||
+           (cVar2 = FUN_0050fba0(param_2,1,*(int *)(*(int *)(param_6 + -0xc) + 8) + -2),
+           cVar2 == '\0')) {
+          cVar2 = FUN_0050fba0(local_30,1,*(int *)(*(int *)(param_6 + -0xc) + 4) + -2);
+          if (cVar2 == '\0') {
+            return 1;
+          }
+          cVar2 = FUN_0050fba0(local_34,1,*(int *)(*(int *)(param_6 + -0xc) + 8) + -2);
+          if (cVar2 == '\0') {
+            return 1;
+          }
+        }
+        *param_5 = local_20;
+        *param_4 = local_24;
+        local_1c = *(int *)(*(int *)(*(int *)(*(int *)(param_6 + -0xc) + 0x50) + *param_5 * 4) + 4 +
+                           *param_4 * 8);
+        *(undefined4 *)
+         (*(int *)(*(int *)(*(int *)(param_6 + -0xc) + 0x50) + *param_5 * 4) + *param_4 * 8) =
+             0xffffffff;
+        *(undefined4 *)
+         (*(int *)(*(int *)(*(int *)(param_6 + -0xc) + 0x50) + *param_5 * 4) + 4 + *param_4 * 8) =
+             0xffffffff;
+        local_20 = *param_5;
+        local_24 = *param_4;
+        local_1c = local_1c + -1;
+        if (local_1c < 0) {
+          return 0;
+        }
+        do {
+          iVar3 = FUN_004a6d18(local_20 + -1,0);
+          iVar4 = FUN_004a6d10(local_20 + 1,*(int *)(*(int *)(param_6 + -0xc) + 4) + -1);
+          iVar5 = FUN_004a6d18(local_24 + -1,0);
+          iVar6 = FUN_004a6d10(local_24 + 1,*(int *)(*(int *)(param_6 + -0xc) + 8) + -1);
+          if (iVar3 <= iVar4) {
+            local_44 = (iVar4 - iVar3) + 1;
+            do {
+              if (iVar5 <= iVar6) {
+                iVar10 = (iVar6 - iVar5) + 1;
+                iVar4 = iVar5;
+                do {
+                  if (*(int *)(*(int *)(*(int *)(*(int *)(param_6 + -0xc) + 0x50) + iVar3 * 4) + 4 +
+                              iVar4 * 8) == local_1c) {
+                    *(undefined4 *)
+                     (*(int *)(*(int *)(*(int *)(param_6 + -0xc) + 0x50) + iVar3 * 4) + iVar4 * 8) =
+                         0xffffffff;
+                    *(undefined4 *)
+                     (*(int *)(*(int *)(*(int *)(param_6 + -0xc) + 0x50) + iVar3 * 4) + 4 +
+                     iVar4 * 8) = 0xffffffff;
+                    local_24 = iVar4;
+                    local_20 = iVar3;
+                  }
+                  iVar4 = iVar4 + 1;
+                  iVar10 = iVar10 + -1;
+                } while (iVar10 != 0);
+              }
+              iVar3 = iVar3 + 1;
+              local_44 = local_44 + -1;
+            } while (local_44 != 0);
+          }
+          local_1c = local_1c + -1;
+        } while (local_1c != -1);
+        return 0;
+      }
+      local_28 = local_20;
+      local_2c = local_24;
+      local_20 = local_30;
+      local_24 = local_34;
+    }
+  }
+  return local_11;
+}
+
+
+// --- _Topology_GetCellZoneIndex  @007dafb8  body=62  c=21/1 ---
+//   callees: FUN_00406b7c
+//   callers: FUN_00776850, FUN_007d6460, FUN_007dc87c, FUN_007dc8e0, ... +17 more
+
+
+/* anonymous-named: Returns the zone index of cell (x, y), or -1 if cell has no zone (blocked /
+   outside). */
+
+undefined4 _Topology_GetCellZoneIndex(int param_1,int param_2,int param_3)
+
+{
+  int iVar1;
+  
+  if ((((-1 < param_2) && (iVar1 = FUN_00406b7c(*(undefined4 *)(param_1 + 0x44)), param_2 <= iVar1))
+      && (-1 < param_3)) &&
+     (iVar1 = FUN_00406b7c(*(undefined4 *)(*(int *)(param_1 + 0x44) + param_2 * 4)),
+     param_3 <= iVar1)) {
+    return *(undefined4 *)(*(int *)(*(int *)(param_1 + 0x44) + param_2 * 4) + param_3 * 4);
+  }
+  return 0xffffffff;
+}
+
+
+// --- _Topology_GetWorld  @007db0c0  body=14  c=6/0 ---
+//   callers: FUN_007df160, FUN_007e0d8c, FUN_007e3680, TopologyGetPathExt, _Topology_FloodSearch, _Topology_UpdateRect
+
+
+/* anonymous-named: Returns topology.+0x14, the TWorldGrid* that the walkability predicate operates
+   on. */
+
+undefined4 _Topology_GetWorld(int param_1)
+
+{
+  if (*(int *)(param_1 + 0x14) != 0) {
+    return *(undefined4 *)(*(int *)(param_1 + 0x14) + 0x54);
+  }
+  return 0;
+}
+
+
+// --- _Topology_PostBuildFinalize  @007dc710  body=362  c=2/4 ---
+//   callees: FUN_00406b7c, FUN_004a96c4, FUN_004aa56c, FUN_004aa618
+//   callers: _Topology_Build, _Topology_UpdateRect
+
+
+/* anonymous-named: Build phase 7: final pass after bypass map is computed. Likely reconnects
+   floating zones or marks complete-ness flag. */
+
+void _Topology_PostBuildFinalize(int param_1)
+
+{
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  undefined4 local_24;
+  undefined4 uStack_20;
+  undefined4 uStack_18;
+  undefined4 local_14;
+  undefined4 uStack_10;
+  
+  iVar3 = FUN_00406b7c(*(undefined4 *)(param_1 + 0x4c));
+  iVar5 = iVar3 + 1;
+  if (-1 < iVar3) {
+    local_24 = 0;
+    local_14 = iVar5;
+    do {
+      iVar4 = *(int *)(*(int *)(param_1 + 0x4c) + local_24 * 4);
+      *(undefined4 *)(iVar4 + 0x4c) = 0xffffffff;
+      *(undefined1 *)(iVar4 + 0x2f) = 0;
+      local_24 = local_24 + 1;
+      local_14 = local_14 + -1;
+    } while (local_14 != 0);
+  }
+  (**(code **)(**(int **)(param_1 + 0x40) + 0x40))(*(int **)(param_1 + 0x40),iVar5);
+  uStack_18 = 0;
+  if (-1 < iVar3) {
+    local_24 = 0;
+    local_14 = iVar5;
+    do {
+      iVar3 = *(int *)(*(int *)(param_1 + 0x4c) + local_24 * 4);
+      if ((0 < *(int *)(iVar3 + 8)) && (*(int *)(iVar3 + 0x4c) < 0)) {
+        *(int *)(iVar3 + 0x4c) = uStack_18;
+        *(undefined1 *)(iVar3 + 0x2f) = 1;
+        FUN_004a96c4(*(undefined4 *)(param_1 + 0x40));
+        FUN_004aa56c(*(undefined4 *)(param_1 + 0x40),local_24);
+        iVar3 = 0;
+        uStack_20 = 0;
+        do {
+          iVar5 = *(int *)(*(int *)(param_1 + 0x40) + 8);
+          if (uStack_20 <= iVar3) {
+            uStack_10 = (iVar3 - uStack_20) + 1;
+            do {
+              iVar3 = FUN_004aa618(*(undefined4 *)(param_1 + 0x40),uStack_20);
+              iVar4 = FUN_00406b7c(*(undefined4 *)
+                                    (*(int *)(*(int *)(param_1 + 0x4c) + iVar3 * 4) + 0x54));
+              if (-1 < iVar4) {
+                do {
+                  iVar1 = *(int *)(*(int *)(*(int *)(*(int *)(param_1 + 0x4c) + iVar3 * 4) + 0x54) +
+                                  iVar4 * 0x1c);
+                  iVar2 = *(int *)(*(int *)(param_1 + 0x4c) + iVar1 * 4);
+                  if (*(char *)(iVar2 + 0x2f) == '\0') {
+                    *(int *)(iVar2 + 0x4c) = uStack_18;
+                    *(undefined1 *)(iVar2 + 0x2f) = 1;
+                    FUN_004aa56c(*(undefined4 *)(param_1 + 0x40),iVar1);
+                  }
+                  iVar4 = iVar4 + -1;
+                } while (iVar4 != -1);
+              }
+              uStack_20 = uStack_20 + 1;
+              uStack_10 = uStack_10 + -1;
+            } while (uStack_10 != 0);
+          }
+          iVar3 = *(int *)(*(int *)(param_1 + 0x40) + 8) + -1;
+          uStack_20 = iVar5;
+        } while (iVar5 <= iVar3);
+        uStack_18 = uStack_18 + 1;
+      }
+      local_24 = local_24 + 1;
+      local_14 = local_14 + -1;
+    } while (local_14 != 0);
+  }
+  FUN_004a96c4(*(undefined4 *)(param_1 + 0x40));
+  (**(code **)(**(int **)(param_1 + 0x40) + 0x40))(*(int **)(param_1 + 0x40),0);
+  return;
+}
+
+
+// --- _Topology_SetCellPathIndex  @007db07c  body=66  c=7/1 ---
+//   callees: FUN_00406b7c
+//   callers: FUN_007dd194, FUN_007dd50c, _Topology_Build, _Topology_BuildZoneGraph, _Topology_ClassifyTilesIntoZones, _Topology_ComputeConnections, _Topology_UpdateRect
+
+
+/* anonymous-named: Sets the bypass map path-index for cell (x, y) (second half of the bypass map
+   entry). */
+
+void _Topology_SetCellPathIndex(int param_1,int param_2,int param_3,undefined4 param_4)
+
+{
+  int iVar1;
+  
+  if (-1 < param_2) {
+    iVar1 = FUN_00406b7c(*(undefined4 *)(param_1 + 0x48));
+    if ((param_2 <= iVar1) && (-1 < param_3)) {
+      iVar1 = FUN_00406b7c(*(undefined4 *)(*(int *)(param_1 + 0x48) + param_2 * 4));
+      if (param_3 <= iVar1) {
+        *(undefined4 *)(*(int *)(*(int *)(param_1 + 0x48) + param_2 * 4) + param_3 * 4) = param_4;
+      }
+    }
+  }
+  return;
+}
+
+
+// --- _Topology_SetCellZoneIndex  @007daff8  body=66  c=5/1 ---
+//   callees: FUN_00406b7c
+//   callers: FUN_007dd194, _Topology_Build, _Topology_BuildZoneGraph, _Topology_ClassifyTilesIntoZones, _Topology_UpdateRect
+
+
+/* anonymous-named: Sets the zone index for cell (x, y) in topology's tile->zone lookup. Used during
+   build/update phases. */
+
+void _Topology_SetCellZoneIndex(int param_1,int param_2,int param_3,undefined4 param_4)
+
+{
+  int iVar1;
+  
+  if (-1 < param_2) {
+    iVar1 = FUN_00406b7c(*(undefined4 *)(param_1 + 0x44));
+    if ((param_2 <= iVar1) && (-1 < param_3)) {
+      iVar1 = FUN_00406b7c(*(undefined4 *)(*(int *)(param_1 + 0x44) + param_2 * 4));
+      if (param_3 <= iVar1) {
+        *(undefined4 *)(*(int *)(*(int *)(param_1 + 0x44) + param_2 * 4) + param_3 * 4) = param_4;
+      }
+    }
+  }
+  return;
+}
+
+
+// --- _Topology_UpdateRect  @007de2c0  body=2237  c=1/20 ---
+//   callees: FUN_00406488, FUN_00406b7c, FUN_00406d50, FUN_004a6d10, FUN_004a6d18, FUN_004a6e54, FUN_007d9bf4, FUN_007da3b4, ... +12 more
+//   callers: TopologyUpdate
+
+
+/* anonymous-named: Inner of TopologyUpdate(minx,miny,maxx,maxy). Re-runs the build phases on the
+   dirty rectangle: re-classify tiles, rebuild zone graph for affected zones, recompute weights and
+   bypass map. Critical for keeping pathfind correct after wall/palisade placement. */
+
+void _Topology_UpdateRect
+               (int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+               undefined4 param_5)
+
+{
+  undefined4 uVar1;
+  undefined4 uVar2;
+  bool bVar3;
+  char cVar4;
+  int iVar5;
+  int iVar6;
+  int iVar7;
+  int iVar8;
+  int iVar9;
+  int iVar10;
+  int iVar11;
+  int local_98;
+  int local_74;
+  int local_70;
+  int local_6c;
+  int local_68;
+  undefined4 local_44;
+  undefined4 local_40;
+  int local_3c;
+  int local_38;
+  int local_34;
+  int local_30;
+  int local_2c;
+  int local_28;
+  int local_24;
+  int local_20;
+  int local_1c;
+  int local_18;
+  int local_14;
+  int local_10;
+  int local_c;
+  int local_8;
+  
+  local_10 = param_3;
+  local_c = param_2;
+  local_8 = param_1;
+  local_c = FUN_004a6e54(param_2,0,*(int *)(param_1 + 4) + -1);
+  local_10 = FUN_004a6e54(local_10,0,*(int *)(local_8 + 8) + -1);
+  iVar5 = FUN_004a6e54(param_5,0,*(int *)(local_8 + 4) + -1);
+  iVar6 = FUN_004a6e54(param_4,0,*(int *)(local_8 + 8) + -1);
+  if ((local_c <= iVar5) && (local_10 <= iVar6)) {
+    iVar11 = *(int *)(*(int *)(local_8 + 0x14) + 0x54);
+    uVar1 = *(undefined4 *)(iVar11 + 0x14);
+    *(undefined4 *)(iVar11 + 0x14) = *(undefined4 *)(local_8 + 0x18);
+    if (*(char *)(*(int *)(local_8 + 0x14) + 100) != '\0') {
+      FUN_007d9bf4(*(int *)(local_8 + 0x14));
+    }
+    local_98 = FUN_00406b7c(*(undefined4 *)(local_8 + 0x4c));
+    if (-1 < local_98) {
+      local_98 = local_98 + 1;
+      iVar11 = 0;
+      do {
+        iVar9 = *(int *)(*(int *)(local_8 + 0x4c) + iVar11 * 4);
+        *(undefined1 *)(iVar9 + 0x31) = 0;
+        *(bool *)(iVar9 + 0x2f) = *(int *)(iVar9 + 8) == 0;
+        iVar11 = iVar11 + 1;
+        local_98 = local_98 + -1;
+      } while (local_98 != 0);
+    }
+    local_70 = FUN_00406b7c(*(undefined4 *)(local_8 + 0x4c));
+    local_70 = local_70 + 1;
+    local_74 = -1;
+    if (local_c <= iVar5) {
+      local_98 = (iVar5 - local_c) + 1;
+      iVar11 = local_c;
+      do {
+        if (local_10 <= iVar6) {
+          iVar10 = (iVar6 - local_10) + 1;
+          iVar9 = local_10;
+          do {
+            iVar7 = _Topology_GetCellZoneIndex(local_8,iVar11,iVar9);
+            if (-1 < iVar7) {
+              iVar8 = *(int *)(*(int *)(local_8 + 0x4c) + iVar7 * 4);
+              *(undefined1 *)(iVar8 + 0x31) = 1;
+              *(undefined1 *)(iVar8 + 0x2f) = 1;
+              if (iVar7 < local_70) {
+                local_70 = iVar7;
+              }
+              if (local_74 < iVar7) {
+                local_74 = iVar7;
+              }
+            }
+            iVar9 = iVar9 + 1;
+            iVar10 = iVar10 + -1;
+          } while (iVar10 != 0);
+        }
+        iVar11 = iVar11 + 1;
+        local_98 = local_98 + -1;
+      } while (local_98 != 0);
+    }
+    local_28 = *(int *)(local_8 + 4) + -1;
+    local_30 = 0;
+    local_2c = *(int *)(local_8 + 8) + -1;
+    local_34 = 0;
+    local_98 = *(int *)(local_8 + 4);
+    if (-1 < local_98 + -1) {
+      iVar11 = 0;
+      do {
+        iVar9 = *(int *)(local_8 + 8);
+        if (-1 < iVar9 + -1) {
+          iVar10 = 0;
+          do {
+            iVar7 = _Topology_GetCellZoneIndex(local_8,iVar11,iVar10);
+            iVar8 = FUN_00406b7c(*(undefined4 *)(local_8 + 0x4c));
+            if ((iVar8 < iVar7) ||
+               ((-1 < iVar7 &&
+                (*(char *)(*(int *)(*(int *)(local_8 + 0x4c) + iVar7 * 4) + 0x31) != '\0')))) {
+              _Topology_SetCellZoneIndex(local_8,iVar11,iVar10,0xffffffff);
+              _Topology_SetCellPathIndex(local_8,iVar11,iVar10,0xffffffff);
+              if (iVar11 < local_28) {
+                local_28 = iVar11;
+              }
+              if (local_30 < iVar11) {
+                local_30 = iVar11;
+              }
+              if (iVar10 < local_2c) {
+                local_2c = iVar10;
+              }
+              if (local_34 < iVar10) {
+                local_34 = iVar10;
+              }
+            }
+            iVar10 = iVar10 + 1;
+            iVar9 = iVar9 + -1;
+          } while (iVar9 != 0);
+        }
+        iVar11 = iVar11 + 1;
+        local_98 = local_98 + -1;
+      } while (local_98 != 0);
+    }
+    local_38 = *(int *)(local_8 + 4) + -1;
+    local_40 = 0;
+    local_3c = *(int *)(local_8 + 8) + -1;
+    local_44 = 0;
+    if (local_70 <= local_74) {
+      local_98 = (local_74 - local_70) + 1;
+      do {
+        iVar11 = *(int *)(*(int *)(local_8 + 0x4c) + local_70 * 4);
+        if (*(char *)(iVar11 + 0x31) != '\0') {
+          FUN_007da3b4(iVar11,&local_38,&local_3c,&local_44,&local_40);
+          iVar9 = FUN_00406b7c(*(undefined4 *)
+                                (*(int *)(*(int *)(local_8 + 0x4c) + local_70 * 4) + 0x54));
+          if (-1 < iVar9) {
+            do {
+              FUN_007da3b4(*(undefined4 *)
+                            (*(int *)(local_8 + 0x4c) +
+                            *(int *)(*(int *)(iVar11 + 0x54) + iVar9 * 0x1c) * 4),&local_38,
+                           &local_3c,&local_44,&local_40);
+              iVar9 = iVar9 + -1;
+            } while (iVar9 != -1);
+          }
+        }
+        local_70 = local_70 + 1;
+        local_98 = local_98 + -1;
+      } while (local_98 != 0);
+    }
+    _Topology_ClassifyTilesIntoZones(local_8,local_28,local_2c,local_34,local_30);
+    _Topology_BuildZoneGraph(local_8,local_28,local_2c,local_34,local_30);
+    _Topology_ComputeConnections(local_8);
+    local_98 = FUN_00406b7c(*(undefined4 *)(local_8 + 0x4c));
+    if (-1 < local_98) {
+      local_98 = local_98 + 1;
+      iVar11 = 0;
+      do {
+        iVar9 = *(int *)(*(int *)(local_8 + 0x4c) + iVar11 * 4);
+        *(undefined1 *)(iVar9 + 0x2c) = 0;
+        bVar3 = false;
+        if (*(char *)(iVar9 + 0x31) == '\0') {
+          iVar10 = FUN_00406b7c(*(undefined4 *)(iVar9 + 0x54));
+          if (-1 < iVar10) {
+            iVar10 = iVar10 + 1;
+            iVar7 = 0;
+            do {
+              if (*(char *)(*(int *)(*(int *)(local_8 + 0x4c) +
+                                    *(int *)(*(int *)(iVar9 + 0x54) + iVar7 * 0x1c) * 4) + 0x31) !=
+                  '\0') {
+                *(undefined1 *)(iVar9 + 0x2c) = 1;
+                break;
+              }
+              iVar7 = iVar7 + 1;
+              iVar10 = iVar10 + -1;
+            } while (iVar10 != 0);
+          }
+          iVar10 = FUN_00406b7c(*(undefined4 *)(iVar9 + 0x58));
+          if (-1 < iVar10) {
+            iVar10 = iVar10 + 1;
+            iVar7 = 0;
+            do {
+              if (*(char *)(*(int *)(*(int *)(local_8 + 0x4c) +
+                                    *(int *)(*(int *)(iVar9 + 0x58) + iVar7 * 8) * 4) + 0x31) !=
+                  '\0') {
+                bVar3 = true;
+                break;
+              }
+              iVar7 = iVar7 + 1;
+              iVar10 = iVar10 + -1;
+            } while (iVar10 != 0);
+          }
+        }
+        else {
+          *(undefined1 *)(iVar9 + 0x2c) = 1;
+          bVar3 = true;
+        }
+        if (*(char *)(iVar9 + 0x2c) != '\0') {
+          FUN_00406d50(iVar9 + 0x54,&DAT_007d9d58,1,0);
+        }
+        if (bVar3) {
+          FUN_00406d50(iVar9 + 0x58,&DAT_007d9d7c,1,0);
+        }
+        iVar11 = iVar11 + 1;
+        local_98 = local_98 + -1;
+      } while (local_98 != 0);
+    }
+    local_98 = FUN_00406b7c(*(undefined4 *)(local_8 + 0x4c));
+    if (-1 < local_98) {
+      local_98 = local_98 + 1;
+      iVar11 = 0;
+      do {
+        iVar9 = *(int *)(*(int *)(local_8 + 0x4c) + iVar11 * 4);
+        iVar10 = FUN_00406b7c(*(undefined4 *)(iVar9 + 0x54));
+        if (-1 < iVar10) {
+          do {
+            if (*(char *)(*(int *)(*(int *)(local_8 + 0x4c) +
+                                  *(int *)(*(int *)(iVar9 + 0x54) + iVar10 * 0x1c) * 4) + 0x2c) !=
+                '\0') {
+              iVar7 = FUN_00406b7c(*(undefined4 *)(iVar9 + 0x54));
+              *(int *)(iVar9 + 8) = iVar7 + 1;
+              if (iVar10 <= iVar7 + -1) {
+                iVar7 = ((iVar7 + -1) - iVar10) + 1;
+                local_14 = iVar10;
+                do {
+                  FUN_00406488(*(int *)(iVar9 + 0x54) + local_14 * 0x1c,
+                               *(int *)(iVar9 + 0x54) + 0x1c + local_14 * 0x1c,&DAT_007d9d34);
+                  local_14 = local_14 + 1;
+                  iVar7 = iVar7 + -1;
+                } while (iVar7 != 0);
+              }
+              FUN_00406d50(iVar9 + 0x54,&DAT_007d9d58,1,*(int *)(iVar9 + 8) + -1);
+            }
+            iVar10 = iVar10 + -1;
+          } while (iVar10 != -1);
+        }
+        iVar11 = iVar11 + 1;
+        local_98 = local_98 + -1;
+      } while (local_98 != 0);
+    }
+    local_28 = *(int *)(local_8 + 4) + -1;
+    local_30 = 0;
+    local_2c = *(int *)(local_8 + 8) + -1;
+    local_34 = 0;
+    local_98 = *(int *)(local_8 + 4);
+    if (-1 < local_98 + -1) {
+      iVar11 = 0;
+      do {
+        iVar9 = *(int *)(local_8 + 8);
+        if (-1 < iVar9 + -1) {
+          iVar10 = 0;
+          do {
+            iVar7 = _Topology_GetCellZoneIndex(local_8,iVar11,iVar10);
+            if ((-1 < iVar7) &&
+               (*(char *)(*(int *)(*(int *)(local_8 + 0x4c) + iVar7 * 4) + 0x2c) != '\0')) {
+              if (iVar11 < local_28) {
+                local_28 = iVar11;
+              }
+              if (local_30 < iVar11) {
+                local_30 = iVar11;
+              }
+              if (iVar10 < local_2c) {
+                local_2c = iVar10;
+              }
+              if (local_34 < iVar10) {
+                local_34 = iVar10;
+              }
+            }
+            iVar10 = iVar10 + 1;
+            iVar9 = iVar9 + -1;
+          } while (iVar9 != 0);
+        }
+        iVar11 = iVar11 + 1;
+        local_98 = local_98 + -1;
+      } while (local_98 != 0);
+    }
+    FUN_007ddbf0(local_8,local_28,local_2c,local_34,local_30);
+    _Topology_FinalizeZones(local_8,0);
+    iVar11 = _Topology_GetWorld(local_8);
+    *(undefined4 *)(iVar11 + 0x14) = *(undefined4 *)(local_8 + 0x1c);
+    iVar11 = FUN_004a6d18(local_c + -1,0);
+    iVar5 = FUN_004a6d10(iVar5 + 1,*(int *)(local_8 + 4) + -1);
+    iVar9 = FUN_004a6d18(local_10 + -1,0);
+    iVar6 = FUN_004a6d10(iVar6 + 1,*(int *)(local_8 + 8) + -1);
+    if (iVar11 <= iVar5) {
+      local_98 = (iVar5 - iVar11) + 1;
+      do {
+        if (iVar9 <= iVar6) {
+          iVar10 = (iVar6 - iVar9) + 1;
+          iVar5 = iVar9;
+          do {
+            iVar7 = *(int *)(*(int *)(*(int *)(local_8 + 0x50) + iVar11 * 4) + 4 + iVar5 * 8);
+            if (-1 < iVar7) {
+              uVar2 = *(undefined4 *)(*(int *)(*(int *)(local_8 + 0x50) + iVar11 * 4) + iVar5 * 8);
+              *(undefined4 *)(*(int *)(*(int *)(local_8 + 0x50) + iVar11 * 4) + iVar5 * 8) =
+                   0xffffffff;
+              *(undefined4 *)(*(int *)(*(int *)(local_8 + 0x50) + iVar11 * 4) + 4 + iVar5 * 8) =
+                   0xffffffff;
+              local_68 = iVar7 + 1;
+              local_6c = 1;
+              local_1c = iVar5;
+              local_18 = iVar11;
+              while (local_68 != iVar7) {
+                local_20 = -1;
+                local_24 = -1;
+                cVar4 = FUN_007de200(local_18,local_1c,uVar2,&local_24,&local_20,local_68);
+                if (cVar4 == '\0') {
+                  if (iVar7 == 0) break;
+                  cVar4 = FUN_007de200(local_18,local_1c,uVar2,&local_24,&local_20,0);
+                  if (cVar4 == '\0') {
+                    if ((iVar7 < 1) ||
+                       (cVar4 = FUN_007de200(iVar11,iVar5,uVar2,&local_24,&local_20,iVar7 + -1),
+                       cVar4 == '\0')) break;
+                    local_68 = iVar7 + -1;
+                    local_6c = -local_6c;
+                  }
+                  else {
+                    local_68 = 0;
+                  }
+                }
+                if ((-1 < local_20) && (-1 < local_24)) {
+                  *(undefined4 *)(*(int *)(*(int *)(local_8 + 0x50) + local_20 * 4) + local_24 * 8)
+                       = 0xffffffff;
+                  *(undefined4 *)
+                   (*(int *)(*(int *)(local_8 + 0x50) + local_20 * 4) + 4 + local_24 * 8) =
+                       0xffffffff;
+                  local_68 = local_68 + local_6c;
+                  local_1c = local_24;
+                  local_18 = local_20;
+                }
+              }
+            }
+            iVar5 = iVar5 + 1;
+            iVar10 = iVar10 + -1;
+          } while (iVar10 != 0);
+        }
+        iVar11 = iVar11 + 1;
+        local_98 = local_98 + -1;
+      } while (local_98 != 0);
+    }
+    _Topology_ComputeBypassMap(local_8,local_38,local_3c,local_44,local_40);
+    _Topology_PostBuildFinalize(local_8);
+    *(undefined4 *)(*(int *)(*(int *)(local_8 + 0x14) + 0x54) + 0x14) = uVar1;
+  }
+  return;
+}
+
+
+// --- _World_IsCellWalkable  @0084a7d8  body=280  c=21/0 ---
+//   callers: FUN_007a13a0, FUN_007b5434, FUN_007b55d0, FUN_007b59f8, ... +17 more
+
+
+/* anonymous-named: Walkability predicate. Signature (world: TWorldGrid*, x, y: int) -> bool.
+   Returns 1 if cell at (x,y) is walkable for the query class encoded in world.+0x14 (cmp_val) +
+   world.+0x28 (cmp_mode: 0/1 = always walkable, 2 = blocked if cell_class<=cmp, 3 = <, 4 = !=, 5 =
+   > only, 6 = >=, 7 = =). cell+0x1c = tile_class; if ==1 always walkable. cell+0x8/+0xc = occupier
+   list; checked the same way. */
+
+undefined4 _World_IsCellWalkable(int param_1,int param_2,int param_3)
+
+{
+  int iVar1;
+  int iVar2;
+  
+  if (param_2 < 0) {
+    return 0;
+  }
+  if (*(int *)(*(int *)(param_1 + 4) + 4) <= param_2) {
+    return 0;
+  }
+  if (param_3 < 0) {
+    return 0;
+  }
+  if (param_3 < *(int *)(*(int *)(param_1 + 4) + 8)) {
+    iVar2 = *(int *)(*(int *)(*(int *)(*(int *)(param_1 + 4) + 0xc) + param_3 * 4) + param_2 * 4);
+    iVar1 = *(int *)(iVar2 + 0x1c);
+    if (iVar1 != 1) {
+      switch(*(undefined1 *)(param_1 + 0x28)) {
+      case 2:
+        if (iVar1 <= *(int *)(param_1 + 0x14)) {
+          return 0;
+        }
+        break;
+      case 3:
+        if (iVar1 < *(int *)(param_1 + 0x14)) {
+          return 0;
+        }
+        break;
+      case 4:
+        if (iVar1 != *(int *)(param_1 + 0x14)) {
+          return 0;
+        }
+        break;
+      case 5:
+        if (*(int *)(param_1 + 0x14) < iVar1) {
+          return 0;
+        }
+        break;
+      case 6:
+        if (*(int *)(param_1 + 0x14) <= iVar1) {
+          return 0;
+        }
+        break;
+      case 7:
+        if (iVar1 == *(int *)(param_1 + 0x14)) {
+          return 0;
+        }
+      }
+      iVar1 = *(int *)(iVar2 + 8);
+      iVar2 = *(int *)(iVar2 + 0xc) + -1;
+      if (-1 < iVar2) {
+        do {
+          if (param_1 != *(int *)(iVar1 + iVar2 * 4)) {
+            switch(*(undefined1 *)(param_1 + 0x28)) {
+            case 2:
+              if (*(int *)(*(int *)(iVar1 + iVar2 * 4) + 0x14) <= *(int *)(param_1 + 0x14)) {
+                return 0;
+              }
+              break;
+            case 3:
+              if (*(int *)(*(int *)(iVar1 + iVar2 * 4) + 0x14) < *(int *)(param_1 + 0x14)) {
+                return 0;
+              }
+              break;
+            case 4:
+              if (*(int *)(*(int *)(iVar1 + iVar2 * 4) + 0x14) != *(int *)(param_1 + 0x14)) {
+                return 0;
+              }
+              break;
+            case 5:
+              if (*(int *)(param_1 + 0x14) < *(int *)(*(int *)(iVar1 + iVar2 * 4) + 0x14)) {
+                return 0;
+              }
+              break;
+            case 6:
+              if (*(int *)(param_1 + 0x14) <= *(int *)(*(int *)(iVar1 + iVar2 * 4) + 0x14)) {
+                return 0;
+              }
+              break;
+            case 7:
+              if (*(int *)(*(int *)(iVar1 + iVar2 * 4) + 0x14) == *(int *)(param_1 + 0x14)) {
+                return 0;
+              }
+            }
+          }
+          iVar2 = iVar2 + -1;
+        } while (iVar2 != -1);
+      }
+    }
+    return 1;
+  }
+  return 0;
 }
 
 

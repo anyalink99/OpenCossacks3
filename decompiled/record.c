@@ -294,48 +294,48 @@ bool __stdcall RecordCustomBeginStateMachine(int smhnd,char *state)
 bool __stdcall RecordCustomBeginTagObject(int taghnd,char *state)
 
 {
-  undefined *puVar1;
-  undefined4 uVar2;
-  TGameObject *pTVar3;
-  undefined4 uVar4;
-  TPlayer *pTVar5;
-  undefined *puVar6;
+  TStateMachine *pTVar1;
+  undefined *puVar2;
+  undefined4 uVar3;
+  TGameObject *pTVar4;
+  undefined4 uVar5;
+  TPlayer *pTVar6;
   undefined4 in_ECX;
   undefined1 local_5;
   
   local_5 = (undefined1)((uint)in_ECX >> 0x18);
-  puVar1 = GetDMScriptRoot();
-  puVar1 = ResolveTaggedHandle(puVar1,taghnd);
-  if (puVar1 == (undefined *)0x0) {
-    puVar1 = GetDMScriptRoot();
-    pTVar3 = ValidateGameObjectHandle(puVar1,taghnd);
-    if (pTVar3 == (TGameObject *)0x0) {
-      puVar1 = GetDMScriptRoot();
-      pTVar5 = ValidatePlayerHandle(puVar1,taghnd);
-      if (pTVar5 == (TPlayer *)0x0) {
+  puVar2 = GetDMScriptRoot();
+  puVar2 = ResolveTaggedHandle(puVar2,taghnd);
+  if (puVar2 == (undefined *)0x0) {
+    puVar2 = GetDMScriptRoot();
+    pTVar4 = ValidateGameObjectHandle(puVar2,taghnd);
+    if (pTVar4 == (TGameObject *)0x0) {
+      puVar2 = GetDMScriptRoot();
+      pTVar6 = ValidatePlayerHandle(puVar2,taghnd);
+      if (pTVar6 == (TPlayer *)0x0) {
         local_5 = 0;
       }
       else {
-        puVar1 = pTVar5->variables;
-        uVar4 = _StateMachine_GetStateByName(puVar1,state);
-        puVar6 = GetDMScriptRoot();
-        _RecordManager_BeginTagWrite(*(undefined4 *)(*(int *)(puVar6 + 0x4c) + 0x6c),puVar1,uVar4);
+        pTVar1 = pTVar6->state_machine;
+        uVar5 = _StateMachine_GetStateByName(pTVar1,state);
+        puVar2 = GetDMScriptRoot();
+        _RecordManager_BeginTagWrite(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x6c),pTVar1,uVar5);
       }
     }
     else {
-      uVar4 = _TGameObject_GetSyncContext(pTVar3);
-      uVar4 = _StateMachine_GetStateByName(uVar4,state);
-      uVar2 = _TGameObject_GetSyncContext(pTVar3);
-      puVar1 = GetDMScriptRoot();
-      _RecordManager_BeginTagWrite(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),uVar2,uVar4);
+      uVar5 = _TGameObject_GetSyncContext(pTVar4);
+      uVar5 = _StateMachine_GetStateByName(uVar5,state);
+      uVar3 = _TGameObject_GetSyncContext(pTVar4);
+      puVar2 = GetDMScriptRoot();
+      _RecordManager_BeginTagWrite(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x6c),uVar3,uVar5);
     }
   }
   else {
-    uVar4 = *(undefined4 *)(puVar1 + 0x18);
-    uVar2 = _StateMachine_GetStateByName(uVar4,state);
-    puVar1 = GetDMScriptRoot();
+    uVar5 = *(undefined4 *)(puVar2 + 0x18);
+    uVar3 = _StateMachine_GetStateByName(uVar5,state);
+    puVar2 = GetDMScriptRoot();
     local_5 = _RecordManager_BeginTagWrite
-                        (*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),uVar4,uVar2);
+                        (*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x6c),uVar5,uVar3);
   }
   return (bool)local_5;
 }
@@ -1176,7 +1176,7 @@ void __stdcall RecordSynchBeginByHandle(int handle)
       pTVar5 = ValidatePlayerHandle(puVar1,handle);
       if (pTVar5 != (TPlayer *)0x0) {
         puVar1 = GetDMScriptRoot();
-        FUN_00733828(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),pTVar5->variables);
+        FUN_00733828(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x6c),pTVar5->state_machine);
       }
     }
     else {

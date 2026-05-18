@@ -325,7 +325,7 @@ int __stdcall ParserCreatePlayer(int plhandle)
     *(undefined4 *)(puVar1 + 0x74) = 0;
   }
   else {
-    uVar3 = FUN_00866120(*(undefined4 *)(pTVar2->variables + 0x18));
+    uVar3 = FUN_00866120(pTVar2->state_machine->variables);
     puVar1 = GetDMScriptRoot();
     *(undefined4 *)(puVar1 + 0x74) = uVar3;
   }

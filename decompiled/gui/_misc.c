@@ -1495,7 +1495,7 @@ float __stdcall GetGUIHintWaitDelay(void)
 
 
 // --- GetGUIIntValue  @00673f18  body=34  c=0/3 ---
-//   callees: GetDMScriptRoot, GetGUIRoot, _VarsCollection_GetInt
+//   callees: GetDMScriptRoot, GetGUIRoot, _StateMachine_GetVariableInt
 
 
 /* DWS-native: function GetGUIIntValue(const key: String): Integer */
@@ -1508,7 +1508,7 @@ int __stdcall GetGUIIntValue(char *key)
   
   puVar1 = GetDMScriptRoot();
   puVar1 = GetGUIRoot(*(undefined **)(puVar1 + 0x4c));
-  iVar2 = _VarsCollection_GetInt(*(undefined4 *)(puVar1 + 0x2c0),key);
+  iVar2 = _StateMachine_GetVariableInt(*(undefined4 *)(puVar1 + 0x2c0),key);
   return iVar2;
 }
 

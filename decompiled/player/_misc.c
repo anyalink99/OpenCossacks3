@@ -354,7 +354,7 @@ bool __stdcall GetPlayerBoolValueByHandle(int plhandle,char *key)
     uVar1 = 0;
   }
   else {
-    uVar1 = FUN_0086414c(pTVar2->variables,key);
+    uVar1 = FUN_0086414c(pTVar2->state_machine,key);
   }
   return (bool)uVar1;
 }
@@ -379,7 +379,7 @@ bool __stdcall GetPlayerBoolValueIndByHandle(int plhandle,int index)
     uVar1 = 0;
   }
   else {
-    uVar1 = FUN_008643a8(pTVar2->variables,index);
+    uVar1 = FUN_008643a8(pTVar2->state_machine,index);
   }
   return (bool)uVar1;
 }
@@ -841,7 +841,7 @@ float __stdcall GetPlayerFloatValueByHandle(int plhandle,char *key)
   pTVar1 = ValidatePlayerHandle(root,plhandle);
   fVar2 = 0.0;
   if (pTVar1 != (TPlayer *)0x0) {
-    fVar2 = (float)FUN_00863fdc(pTVar1->variables,key);
+    fVar2 = (float)FUN_00863fdc(pTVar1->state_machine,key);
   }
   return fVar2;
 }
@@ -866,7 +866,7 @@ float __stdcall GetPlayerFloatValueIndByHandle(int plhandle,int index)
     fVar2 = 0.0;
   }
   else {
-    fVar2 = (float)FUN_00864238(pTVar1->variables,index);
+    fVar2 = (float)FUN_00864238(pTVar1->state_machine,index);
   }
   return fVar2;
 }
@@ -1199,7 +1199,7 @@ int __stdcall GetPlayerIndexInterfaceIO(void)
 
 
 // --- GetPlayerIntValueByHandle  @00694270  body=39  c=0/3 ---
-//   callees: GetDMScriptRoot, ValidatePlayerHandle, _VarsCollection_GetInt
+//   callees: GetDMScriptRoot, ValidatePlayerHandle, _StateMachine_GetVariableInt
 
 
 /* DWS-native: function GetPlayerIntValueByHandle(plhandle: Integer; const key: String): Integer */
@@ -1217,7 +1217,7 @@ int __stdcall GetPlayerIntValueByHandle(int plhandle,char *key)
     iVar2 = 0;
   }
   else {
-    iVar2 = _VarsCollection_GetInt(pTVar1->variables,key);
+    iVar2 = _StateMachine_GetVariableInt(pTVar1->state_machine,key);
   }
   return iVar2;
 }
@@ -1242,7 +1242,7 @@ int __stdcall GetPlayerIntValueIndByHandle(int plhandle,int index)
     iVar2 = 0;
   }
   else {
-    iVar2 = FUN_008642f8(pTVar1->variables,index);
+    iVar2 = FUN_008642f8(pTVar1->state_machine,index);
   }
   return iVar2;
 }
@@ -1491,18 +1491,19 @@ int __stdcall GetPlayerSecondCubeByHandle(int playerhandle)
 int __stdcall GetPlayerStateMachineHandle(int plhnd)
 
 {
-  undefined *puVar1;
-  TPlayer *pTVar2;
+  undefined *root;
+  TPlayer *pTVar1;
+  TStateMachine *pTVar2;
   
-  puVar1 = GetDMScriptRoot();
-  pTVar2 = ValidatePlayerHandle(puVar1,plhnd);
-  if (pTVar2 == (TPlayer *)0x0) {
-    puVar1 = (undefined *)0x0;
+  root = GetDMScriptRoot();
+  pTVar1 = ValidatePlayerHandle(root,plhnd);
+  if (pTVar1 == (TPlayer *)0x0) {
+    pTVar2 = (TStateMachine *)0x0;
   }
   else {
-    puVar1 = pTVar2->variables;
+    pTVar2 = pTVar1->state_machine;
   }
-  return (int)puVar1;
+  return (int)pTVar2;
 }
 
 
@@ -1557,7 +1558,7 @@ char * __stdcall GetPlayerValueByHandle(int plhandle,char *key)
   pTVar1 = ValidatePlayerHandle(root,(int)key);
   pcVar2 = _System_LStrClr((char **)plhandle);
   if (pTVar1 != (TPlayer *)0x0) {
-    pcVar2 = (char *)FUN_00863fb4(pTVar1->variables,in_stack_0000000c,plhandle);
+    pcVar2 = (char *)FUN_00863fb4(pTVar1->state_machine,in_stack_0000000c,plhandle);
   }
   return pcVar2;
 }
@@ -1583,7 +1584,7 @@ char * __stdcall GetPlayerValueIndByHandle(int plhandle,int index)
     pcVar2 = _System_LStrClr((char **)plhandle);
   }
   else {
-    pcVar2 = (char *)FUN_00864210(pTVar1->variables,in_stack_0000000c,plhandle);
+    pcVar2 = (char *)FUN_00864210(pTVar1->state_machine,in_stack_0000000c,plhandle);
   }
   return pcVar2;
 }
@@ -1872,7 +1873,7 @@ void __stdcall PlayerExecuteStateByHandle(int plhandle,char *state)
   root = GetDMScriptRoot();
   pTVar1 = ValidatePlayerHandle(root,plhandle);
   if (pTVar1 != (TPlayer *)0x0) {
-    FUN_008638e0(pTVar1->variables,local_8);
+    FUN_008638e0(pTVar1->state_machine,local_8);
   }
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006944f7;
@@ -2111,7 +2112,7 @@ void __stdcall SetPlayerBoolValueByHandle(int plhandle,char *key,bool value)
   root = GetDMScriptRoot();
   pTVar1 = ValidatePlayerHandle(root,plhandle);
   if (pTVar1 != (TPlayer *)0x0) {
-    FUN_008641d8(pTVar1->variables,key,value);
+    FUN_008641d8(pTVar1->state_machine,key,value);
   }
   return;
 }
@@ -2133,7 +2134,7 @@ void __stdcall SetPlayerBoolValueIndByHandle(int plhandle,int index,bool value)
   root = GetDMScriptRoot();
   pTVar1 = ValidatePlayerHandle(root,plhandle);
   if (pTVar1 != (TPlayer *)0x0) {
-    FUN_0086444c(pTVar1->variables,index,value);
+    FUN_0086444c(pTVar1->state_machine,index,value);
   }
   return;
 }
@@ -2262,7 +2263,7 @@ void __stdcall SetPlayerFloatValueByHandle(int plhandle,char *key,float value)
   root = GetDMScriptRoot();
   pTVar1 = ValidatePlayerHandle(root,plhandle);
   if (pTVar1 != (TPlayer *)0x0) {
-    FUN_00864040(pTVar1->variables,key,extraout_ECX,value);
+    FUN_00864040(pTVar1->state_machine,key,extraout_ECX,value);
   }
   return;
 }
@@ -2285,7 +2286,7 @@ void __stdcall SetPlayerFloatValueIndByHandle(int plhandle,int index,float value
   root = GetDMScriptRoot();
   pTVar1 = ValidatePlayerHandle(root,plhandle);
   if (pTVar1 != (TPlayer *)0x0) {
-    FUN_0086429c(pTVar1->variables,index,extraout_ECX,value);
+    FUN_0086429c(pTVar1->state_machine,index,extraout_ECX,value);
   }
   return;
 }
@@ -2469,7 +2470,7 @@ void __stdcall SetPlayerIntValueByHandle(int plhandle,char *key,int value)
   root = GetDMScriptRoot();
   pTVar1 = ValidatePlayerHandle(root,plhandle);
   if (pTVar1 != (TPlayer *)0x0) {
-    FUN_008640f4(pTVar1->variables,key,value);
+    FUN_008640f4(pTVar1->state_machine,key,value);
   }
   return;
 }
@@ -2491,7 +2492,7 @@ void __stdcall SetPlayerIntValueIndByHandle(int plhandle,int index,int value)
   root = GetDMScriptRoot();
   pTVar1 = ValidatePlayerHandle(root,plhandle);
   if (pTVar1 != (TPlayer *)0x0) {
-    FUN_00864350(pTVar1->variables,index,value);
+    FUN_00864350(pTVar1->state_machine,index,value);
   }
   return;
 }
@@ -2664,7 +2665,7 @@ void __stdcall SetPlayerValueByHandle(int plhandle,char *key,char *value)
   root = GetDMScriptRoot();
   pTVar1 = ValidatePlayerHandle(root,plhandle);
   if (pTVar1 != (TPlayer *)0x0) {
-    FUN_00863fd0(pTVar1->variables,key,value);
+    FUN_00863fd0(pTVar1->state_machine,key,value);
   }
   return;
 }
@@ -2686,7 +2687,7 @@ void __stdcall SetPlayerValueIndByHandle(int plhandle,int index,char *value)
   root = GetDMScriptRoot();
   pTVar1 = ValidatePlayerHandle(root,plhandle);
   if (pTVar1 != (TPlayer *)0x0) {
-    FUN_0086422c(pTVar1->variables,index,value);
+    FUN_0086422c(pTVar1->state_machine,index,value);
   }
   return;
 }

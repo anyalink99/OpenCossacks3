@@ -1,0 +1,36 @@
+// addr:     008986c0
+// name:     FUN_008986c0
+// signature: (none)
+// body_size: 82
+// callers:   AmbientThreadListImportFile, FUN_004f1a78, FUN_004f26dc, FUN_0051186c, FUN_00543620, FUN_00544548, FUN_00562f24, FUN_0056457c, FUN_00568110, FUN_00568408, FUN_0056abdc, FUN_0056ad00, FUN_00573038, FUN_00573fe4, FUN_005766a0, FUN_005770b0, FUN_0057e970, FUN_0058a8c8, FUN_0058b88c, FUN_0058dec4, FUN_0058ed74, FUN_005903f8, FUN_00591c3c, FUN_00592c64, FUN_00595730, FUN_00596f48, FUN_0059b23c, FUN_0059e0d4, FUN_0059ead4, FUN_005a1470, FUN_005a48d4, FUN_005a5720, FUN_005a6a00, FUN_005a9488, FUN_005d3260, FUN_005d6200, FUN_005dcb74, FUN_005dd3ec, FUN_005dd668, FUN_005dd780, FUN_005de590, FUN_005df068, FUN_005df73c, FUN_005e04ac, FUN_005e2b68, FUN_005e3518, FUN_005e3574, FUN_005e36e4, FUN_005e37f8, FUN_005e3a6c, FUN_005e3d34, FUN_005e40e8, FUN_005e4594, FUN_0070746c, FUN_00707ddc, FUN_0070816c, FUN_007098a8, FUN_0070c77c, FUN_0070c7f0, FUN_007111e4, FUN_007130a0, FUN_0071a72c, FUN_0071ce94, FUN_00729de0, FUN_0072a338, FUN_0072a648, FUN_0072aa74, FUN_0072b110, FUN_0072da28, FUN_0072f9b8, FUN_007318ec, FUN_007375ec, FUN_0073791c, FUN_0074a658, FUN_0074ac4c, FUN_0074f95c, FUN_00750c70, FUN_0075d23c, FUN_0075d340, FUN_0075d4c0, FUN_0075d640, FUN_0075d7c0, FUN_00760d44, FUN_00761c94, FUN_00769188, FUN_007691d0, FUN_0076ec94, FUN_007707d0, FUN_00770834, FUN_007759d4, FUN_00775cb0, FUN_007994dc, FUN_007aa988, FUN_007aa9d0, FUN_007aea0c, FUN_007e7a34, FUN_007e9ec8, FUN_00806e20, FUN_008079e0, FUN_0080c0fc, FUN_0082e6e0, FUN_00835544, FUN_0084631c, FUN_008509ec, FUN_00853448, FUN_0085b350, FUN_00861390, FUN_008613d8, FUN_008619d0, FUN_00862120, FUN_00862fd4, FUN_0086333c, FUN_00864da0, FUN_0086eb98, FUN_008700b8, FUN_00870bdc, FUN_008716f0, FUN_0087278c, FUN_00873308, FUN_00891ee0, FUN_00893dc4, FUN_00893ed8, FUN_008944c0, FUN_0089489c, FUN_00894f34, FUN_0089f6e8, FUN_008d225c, FUN_008d2f14, FUN_008e7e74, FUN_008e998c, ParserLoadFromFile, ParserLoadFromFileByHandle, ParserSaveToFile, ParserSaveToFileByHandle, SaveClassToFile
+// callees:   FUN_004048ec, FUN_0089dd0c, _System_FinalizeRecord
+// ----------------------------------------------------------------------
+
+
+undefined * FUN_008986c0(undefined *param_1,char param_2)
+
+{
+  int iVar1;
+  char extraout_DL;
+  char cVar2;
+  undefined4 *in_FS_OFFSET;
+  undefined4 uStack_1c;
+  
+  cVar2 = '\0';
+  if (param_2 != '\0') {
+    param_1 = (undefined *)FUN_004048ec();
+    cVar2 = extraout_DL;
+  }
+  *(undefined4 *)(param_1 + 0xc) = 0xffffffff;
+  iVar1 = FUN_0089dd0c(&PTR_FUN_0089d228,1);
+  *(int *)(param_1 + 4) = iVar1;
+  *(undefined1 *)(iVar1 + 0x18) = 0;
+  param_1[8] = 1;
+  param_1[9] = 1;
+  if (cVar2 != '\0') {
+    _System_FinalizeRecord(param_1);
+    *in_FS_OFFSET = uStack_1c;
+  }
+  return param_1;
+}
+

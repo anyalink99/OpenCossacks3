@@ -240,7 +240,7 @@ int __stdcall CreateGroupByPlHandle(int playerhandle,char *groupname)
 
 
 // --- DoGroupProcLogic0  @0066592c  body=279  c=0/9 ---
-//   callees: FUN_007b1d58, FUN_007b1f4c, FUN_007ca4f8, FUN_00863e74, GetDMScriptRoot, ResolveTaggedHandle, _StateMachine_GetStateByName, _System_LStrClr, ... +1 more
+//   callees: FUN_007b1d58, FUN_007ca4f8, FUN_00863e74, GetDMScriptRoot, ResolveTaggedHandle, _Group_GetCount, _StateMachine_GetStateByName, _System_LStrClr, ... +1 more
 
 
 /* DWS-native: procedure DoGroupProcLogic0(grhandle, grattackhandle: Integer; const state: String)
@@ -275,9 +275,9 @@ void __stdcall DoGroupProcLogic0(int grhandle,int grattackhandle,char *state)
   puVar2 = GetDMScriptRoot();
   local_c = ResolveTaggedHandle(puVar2,grattackhandle);
   if ((local_8 != (undefined *)0x0) && (local_c != (undefined *)0x0)) {
-    local_18 = FUN_007b1f4c(local_c);
+    local_18 = _Group_GetCount(local_c);
     local_14 = 0xffffffff;
-    iVar3 = FUN_007b1f4c(local_8);
+    iVar3 = _Group_GetCount(local_8);
     if (-1 < iVar3 + -1) {
       iVar5 = 0;
       do {
@@ -808,7 +808,7 @@ int __stdcall GetGroupControlModeIntByHandle(int grhandle)
 
 
 // --- GetGroupCountGameObjectsByHandle  @00660da4  body=33  c=0/3 ---
-//   callees: FUN_007b1f4c, GetDMScriptRoot, ResolveTaggedHandle
+//   callees: GetDMScriptRoot, ResolveTaggedHandle, _Group_GetCount
 
 
 /* DWS-native: function GetGroupCountGameObjectsByHandle(grhandle: Integer): Integer */
@@ -825,7 +825,7 @@ int __stdcall GetGroupCountGameObjectsByHandle(int grhandle)
     iVar2 = 0;
   }
   else {
-    iVar2 = FUN_007b1f4c();
+    iVar2 = _Group_GetCount();
   }
   return iVar2;
 }
@@ -1169,7 +1169,7 @@ bool __stdcall GetGroupEnabledByHandle(int grhandle)
 
 
 // --- GetGroupEndPointsCount  @00665620  body=125  c=0/6 ---
-//   callees: FUN_007b1d58, FUN_007b1f4c, FUN_007d1824, FUN_007d1cf8, GetDMScriptRoot, ResolveTaggedHandle
+//   callees: FUN_007b1d58, FUN_007d1824, FUN_007d1cf8, GetDMScriptRoot, ResolveTaggedHandle, _Group_GetCount
 
 
 /* DWS-native: function GetGroupEndPointsCount(grhandle: Integer): Integer */
@@ -1191,7 +1191,7 @@ int __stdcall GetGroupEndPointsCount(int grhandle)
   }
   else {
     local_8 = 0;
-    iVar3 = FUN_007b1f4c(puVar2);
+    iVar3 = _Group_GetCount(puVar2);
     if (-1 < iVar3 + -1) {
       local_c = 0;
       do {
@@ -1772,7 +1772,7 @@ int __stdcall GetGroupIndexByHandle(int grhandle)
 
 
 // --- GetGroupIntValueByHandle  @00662068  body=39  c=0/3 ---
-//   callees: GetDMScriptRoot, ResolveTaggedHandle, _VarsCollection_GetInt
+//   callees: GetDMScriptRoot, ResolveTaggedHandle, _StateMachine_GetVariableInt
 
 
 /* DWS-native: function GetGroupIntValueByHandle(grhandle: Integer; const key: String): Integer */
@@ -1789,7 +1789,7 @@ int __stdcall GetGroupIntValueByHandle(int grhandle,char *key)
     iVar2 = 0;
   }
   else {
-    iVar2 = _VarsCollection_GetInt(*(undefined4 *)(puVar1 + 0x18),key);
+    iVar2 = _StateMachine_GetVariableInt(*(undefined4 *)(puVar1 + 0x18),key);
   }
   return iVar2;
 }
@@ -3473,7 +3473,7 @@ void __stdcall GroupExecuteStateByHandle(int grhandle,char *state)
 
 
 // --- GroupExecuteStateForCirclesByHandle  @00664d60  body=304  c=0/13 ---
-//   callees: FUN_004a6a5c, FUN_005103e0, FUN_007b1d58, FUN_007b1f4c, FUN_007bed44, FUN_007ca4f8, FUN_00863e74, FUN_00890d28, ... +5 more
+//   callees: FUN_004a6a5c, FUN_005103e0, FUN_007b1d58, FUN_007bed44, FUN_007ca4f8, FUN_00863e74, FUN_00890d28, GetDMScriptRoot, ... +5 more
 
 
 /* DWS-native: procedure GroupExecuteStateForCirclesByHandle(grhandle: Integer; const state: String)
@@ -3520,7 +3520,7 @@ void __stdcall GroupExecuteStateForCirclesByHandle(int grhandle,char *state)
     FUN_007bed44(puVar2);
     local_10 = (float)in_ST0;
     fVar6 = in_ST7;
-    iVar3 = FUN_007b1f4c(puVar2);
+    iVar3 = _Group_GetCount(puVar2);
     iVar3 = iVar3 + -1;
     if (-1 < iVar3) {
       do {
@@ -4009,7 +4009,7 @@ void __stdcall SetGroupCollectingPointsMinAngleByHandle(int grhandle,float amina
 
 
 // --- SetGroupCollidedStateNameByHandle  @00662ca4  body=111  c=0/7 ---
-//   callees: FUN_00405498, FUN_007b1d58, FUN_007b1f4c, FUN_007ce44c, GetDMScriptRoot, ResolveTaggedHandle, _System_LStrClr
+//   callees: FUN_00405498, FUN_007b1d58, FUN_007ce44c, GetDMScriptRoot, ResolveTaggedHandle, _Group_GetCount, _System_LStrClr
 
 
 /* DWS-native: procedure SetGroupCollidedStateNameByHandle(grhandle: Integer; const statename:
@@ -4036,7 +4036,7 @@ void __stdcall SetGroupCollidedStateNameByHandle(int grhandle,char *statename)
   puVar1 = GetDMScriptRoot();
   puVar1 = ResolveTaggedHandle(puVar1,grhandle);
   if (puVar1 != (undefined *)0x0) {
-    iVar2 = FUN_007b1f4c(puVar1);
+    iVar2 = _Group_GetCount(puVar1);
     iVar2 = iVar2 + -1;
     if (-1 < iVar2) {
       do {
@@ -4055,7 +4055,7 @@ void __stdcall SetGroupCollidedStateNameByHandle(int grhandle,char *statename)
 
 
 // --- SetGroupCollisionDetectionByHandle  @00663a14  body=78  c=0/5 ---
-//   callees: FUN_007b1d58, FUN_007b1f4c, FUN_0081fe20, GetDMScriptRoot, ResolveTaggedHandle
+//   callees: FUN_007b1d58, FUN_0081fe20, GetDMScriptRoot, ResolveTaggedHandle, _Group_GetCount
 
 
 /* DWS-native: procedure SetGroupCollisionDetectionByHandle(grhandle: Integer; collisiondetection:
@@ -4072,7 +4072,7 @@ void __stdcall SetGroupCollisionDetectionByHandle(int grhandle,bool collisiondet
   puVar1 = GetDMScriptRoot();
   puVar1 = ResolveTaggedHandle(puVar1,grhandle);
   if (puVar1 != (undefined *)0x0) {
-    iVar2 = FUN_007b1f4c(puVar1);
+    iVar2 = _Group_GetCount(puVar1);
     iVar2 = iVar2 + -1;
     if (-1 < iVar2) {
       do {
@@ -4108,7 +4108,7 @@ void __stdcall SetGroupCollisionPriorityByHandle(int grhandle,int collisionprior
 
 
 // --- SetGroupCollisionStateNamesByHandle  @00662da4  body=89  c=0/6 ---
-//   callees: FUN_007b1d58, FUN_007b1f4c, FUN_007ce44c, FUN_007ce4cc, GetDMScriptRoot, ResolveTaggedHandle
+//   callees: FUN_007b1d58, FUN_007ce44c, FUN_007ce4cc, GetDMScriptRoot, ResolveTaggedHandle, _Group_GetCount
 
 
 /* DWS-native: procedure SetGroupCollisionStateNamesByHandle(grhandle: Integer; const
@@ -4125,7 +4125,7 @@ SetGroupCollisionStateNamesByHandle(int grhandle,char *collidedstatename,char *u
   puVar1 = GetDMScriptRoot();
   puVar1 = ResolveTaggedHandle(puVar1,grhandle);
   if (puVar1 != (undefined *)0x0) {
-    iVar2 = FUN_007b1f4c(puVar1);
+    iVar2 = _Group_GetCount(puVar1);
     iVar2 = iVar2 + -1;
     if (-1 < iVar2) {
       do {
@@ -4737,7 +4737,7 @@ void __stdcall SetGroupTestPriorityOptionByHandle(int grhandle,char *tpo)
 
 
 // --- SetGroupUncollidedStateNameByHandle  @00662d24  body=111  c=0/7 ---
-//   callees: FUN_00405498, FUN_007b1d58, FUN_007b1f4c, FUN_007ce4cc, GetDMScriptRoot, ResolveTaggedHandle, _System_LStrClr
+//   callees: FUN_00405498, FUN_007b1d58, FUN_007ce4cc, GetDMScriptRoot, ResolveTaggedHandle, _Group_GetCount, _System_LStrClr
 
 
 /* DWS-native: procedure SetGroupUncollidedStateNameByHandle(grhandle: Integer; const statename:
@@ -4764,7 +4764,7 @@ void __stdcall SetGroupUncollidedStateNameByHandle(int grhandle,char *statename)
   puVar1 = GetDMScriptRoot();
   puVar1 = ResolveTaggedHandle(puVar1,grhandle);
   if (puVar1 != (undefined *)0x0) {
-    iVar2 = FUN_007b1f4c(puVar1);
+    iVar2 = _Group_GetCount(puVar1);
     iVar2 = iVar2 + -1;
     if (-1 < iVar2) {
       do {

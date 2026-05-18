@@ -39,7 +39,7 @@ int __stdcall GetGameObjectStateCollisionObjectByHandle(int gohandle)
     iVar2 = 0;
   }
   else {
-    iVar2 = *(int *)&pTVar1->field_0xb4;
+    iVar2 = pTVar1->state_collision_object_handle;
   }
   return iVar2;
 }
@@ -265,7 +265,7 @@ void __stdcall SetGameObjectStateCollisionObjectByHandle(int gohandle,int goscoh
   puVar1 = GetDMScriptRoot();
   pTVar3 = ValidateGameObjectHandle(puVar1,goscohandle);
   if (pTVar2 != (TGameObject *)0x0) {
-    *(TGameObject **)&pTVar2->field_0xb4 = pTVar3;
+    pTVar2->state_collision_object_handle = (int)pTVar3;
   }
   return;
 }

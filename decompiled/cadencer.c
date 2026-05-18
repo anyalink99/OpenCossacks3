@@ -18,7 +18,7 @@
 // =============================================================== //
 
 // --- CadencerProgress  @006b3bc8  body=62  c=0/2 ---
-//   callees: FUN_0050b090, GetDMScriptRoot
+//   callees: GetDMScriptRoot, _TCadencer_Progress
 
 
 /* DWS-native: procedure CadencerProgress */
@@ -39,7 +39,7 @@ void __stdcall CadencerProgress(void)
   puVar1 = GetDMScriptRoot();
   if (*(int *)(puVar1 + 0x4c) != 0) {
     puVar1 = GetDMScriptRoot();
-    FUN_0050b090(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x70));
+    _TCadencer_Progress(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x70));
   }
   *in_FS_OFFSET = uStack_1c;
   return;

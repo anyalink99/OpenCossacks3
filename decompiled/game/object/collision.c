@@ -41,7 +41,7 @@ bool __stdcall GetGameObjectCollisionDetectionByHandle(int gohandle)
     uVar1 = 0;
   }
   else {
-    uVar1 = *(undefined1 *)(*(int *)&pTVar2->field_0x98 + 0x28);
+    uVar1 = pTVar2->collision_data[0x28];
   }
   return (bool)uVar1;
 }
@@ -78,19 +78,19 @@ bool __stdcall GetGameObjectCollisionExecAsFuncByHandle(int hnd)
 bool __stdcall GetGameObjectCollisionInertiaByHandle(int gohandle)
 
 {
-  undefined1 uVar1;
+  byte bVar1;
   undefined *root;
   TGameObject *pTVar2;
   
   root = GetDMScriptRoot();
   pTVar2 = ValidateGameObjectHandle(root,gohandle);
   if (pTVar2 == (TGameObject *)0x0) {
-    uVar1 = 0;
+    bVar1 = 0;
   }
   else {
-    uVar1 = pTVar2->field_0x19c;
+    bVar1 = pTVar2->collision_inertia;
   }
-  return (bool)uVar1;
+  return (bool)bVar1;
 }
 
 
@@ -232,7 +232,7 @@ int __stdcall GetGameObjectCollisionPriorityByHandle(int gohandle)
 
 
 // --- GetGameObjectCollisionRadiusByHandle  @0064d6e8  body=45  c=0/3 ---
-//   callees: FUN_007cdacc, GetDMScriptRoot, ValidateGameObjectHandle
+//   callees: GetDMScriptRoot, ValidateGameObjectHandle, _TGameObject_GetCollisionRadius
 
 
 /* DWS-native: function GetGameObjectCollisionRadiusByHandle(gohandle: Integer): Float */
@@ -250,7 +250,7 @@ float __stdcall GetGameObjectCollisionRadiusByHandle(int gohandle)
     fVar2 = 0.0;
   }
   else {
-    fVar2 = (float)FUN_007cdacc();
+    fVar2 = (float)_TGameObject_GetCollisionRadius();
   }
   return fVar2;
 }
@@ -272,7 +272,7 @@ void __stdcall SetGameObjectCollisionDetectionByHandle(int gohandle,bool collisi
   root = GetDMScriptRoot();
   pTVar1 = ValidateGameObjectHandle(root,gohandle);
   if (pTVar1 != (TGameObject *)0x0) {
-    FUN_0081fdcc(*(undefined4 *)&pTVar1->field_0x98,collisiondetection);
+    FUN_0081fdcc(pTVar1->collision_data,collisiondetection);
   }
   return;
 }

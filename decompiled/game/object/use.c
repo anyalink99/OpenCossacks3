@@ -36,8 +36,8 @@ bool __stdcall GetGameObjectUseCameraCollisionByHandle(int gohnd)
   root = GetDMScriptRoot();
   pTVar3 = ValidateGameObjectHandle(root,gohnd);
   if ((pTVar3 != (TGameObject *)0x0) &&
-     (bVar1 = _System_IsClass(*(undefined **)&pTVar3->field_0x98,&DAT_0081eca4), bVar1)) {
-    uVar2 = FUN_0081ffe0(*(undefined4 *)&pTVar3->field_0x98);
+     (bVar1 = _System_IsClass(pTVar3->collision_data,&DAT_0081eca4), bVar1)) {
+    uVar2 = FUN_0081ffe0(pTVar3->collision_data);
     return (bool)uVar2;
   }
   return false;
@@ -61,8 +61,8 @@ bool __stdcall GetGameObjectUseCustAABBinSPByHandle(int gohnd)
   root = GetDMScriptRoot();
   pTVar3 = ValidateGameObjectHandle(root,gohnd);
   if ((pTVar3 != (TGameObject *)0x0) &&
-     (bVar1 = _System_IsClass(*(undefined **)&pTVar3->field_0x98,&DAT_0081eca4), bVar1)) {
-    uVar2 = FUN_0081ffc4(*(undefined4 *)&pTVar3->field_0x98);
+     (bVar1 = _System_IsClass(pTVar3->collision_data,&DAT_0081eca4), bVar1)) {
+    uVar2 = FUN_0081ffc4(pTVar3->collision_data);
     return (bool)uVar2;
   }
   return false;
@@ -86,8 +86,8 @@ bool __stdcall GetGameObjectUseCustTransformedByHandle(int gohnd)
   root = GetDMScriptRoot();
   pTVar3 = ValidateGameObjectHandle(root,gohnd);
   if ((pTVar3 != (TGameObject *)0x0) &&
-     (bVar1 = _System_IsClass(*(undefined **)&pTVar3->field_0x98,&DAT_0081eca4), bVar1)) {
-    uVar2 = FUN_00820050(*(undefined4 *)&pTVar3->field_0x98);
+     (bVar1 = _System_IsClass(pTVar3->collision_data,&DAT_0081eca4), bVar1)) {
+    uVar2 = FUN_00820050(pTVar3->collision_data);
     return (bool)uVar2;
   }
   return false;
@@ -162,8 +162,8 @@ bool __stdcall GetGameObjectUseNoSPCullByHandle(int gohnd)
   root = GetDMScriptRoot();
   pTVar3 = ValidateGameObjectHandle(root,gohnd);
   if ((pTVar3 != (TGameObject *)0x0) &&
-     (bVar1 = _System_IsClass(*(undefined **)&pTVar3->field_0x98,&DAT_0081eca4), bVar1)) {
-    uVar2 = FUN_00820028(*(undefined4 *)&pTVar3->field_0x98);
+     (bVar1 = _System_IsClass(pTVar3->collision_data,&DAT_0081eca4), bVar1)) {
+    uVar2 = FUN_00820028(pTVar3->collision_data);
     return (bool)uVar2;
   }
   return false;
@@ -187,9 +187,9 @@ void __stdcall SetGameObjectUseCameraCollisionByHandle(int gohnd,bool val)
   root = GetDMScriptRoot();
   pTVar2 = ValidateGameObjectHandle(root,gohnd);
   if (pTVar2 != (TGameObject *)0x0) {
-    bVar1 = _System_IsClass(*(undefined **)&pTVar2->field_0x98,&DAT_0081eca4);
+    bVar1 = _System_IsClass(pTVar2->collision_data,&DAT_0081eca4);
     if (bVar1) {
-      FUN_0081ffcc(*(undefined4 *)&pTVar2->field_0x98,val);
+      FUN_0081ffcc(pTVar2->collision_data,val);
     }
   }
   return;
@@ -212,9 +212,9 @@ void __stdcall SetGameObjectUseCustAABBinSPByHandle(int gohnd,bool val)
   root = GetDMScriptRoot();
   pTVar2 = ValidateGameObjectHandle(root,gohnd);
   if (pTVar2 != (TGameObject *)0x0) {
-    bVar1 = _System_IsClass(*(undefined **)&pTVar2->field_0x98,&DAT_0081eca4);
+    bVar1 = _System_IsClass(pTVar2->collision_data,&DAT_0081eca4);
     if (bVar1) {
-      FUN_0081ff94(*(undefined4 *)&pTVar2->field_0x98,val);
+      FUN_0081ff94(pTVar2->collision_data,val);
     }
   }
   return;
@@ -238,9 +238,9 @@ void __stdcall SetGameObjectUseCustTransformedByHandle(int gohnd,bool val)
   root = GetDMScriptRoot();
   pTVar2 = ValidateGameObjectHandle(root,gohnd);
   if (pTVar2 != (TGameObject *)0x0) {
-    bVar1 = _System_IsClass(*(undefined **)&pTVar2->field_0x98,&DAT_0081eca4);
+    bVar1 = _System_IsClass(pTVar2->collision_data,&DAT_0081eca4);
     if (bVar1) {
-      FUN_00820030(*(undefined4 *)&pTVar2->field_0x98,val);
+      FUN_00820030(pTVar2->collision_data,val);
     }
   }
   return;
@@ -306,9 +306,9 @@ void __stdcall SetGameObjectUseNoSPCullByHandle(int gohnd,bool val)
   root = GetDMScriptRoot();
   pTVar2 = ValidateGameObjectHandle(root,gohnd);
   if (pTVar2 != (TGameObject *)0x0) {
-    bVar1 = _System_IsClass(*(undefined **)&pTVar2->field_0x98,&DAT_0081eca4);
+    bVar1 = _System_IsClass(pTVar2->collision_data,&DAT_0081eca4);
     if (bVar1) {
-      FUN_0081ffe8(*(undefined4 *)&pTVar2->field_0x98,val);
+      FUN_0081ffe8(pTVar2->collision_data,val);
     }
   }
   return;

@@ -646,7 +646,7 @@ void __stdcall AmbientThreadListImportFile(char *afromfile)
 
 
 // --- ApplicationInvalidate  @006b4688  body=87  c=0/5 ---
-//   callees: FUN_0050b090, FUN_0057d060, FUN_0057d10c, FUN_0057d1ec, GetDMScriptRoot
+//   callees: FUN_0057d060, FUN_0057d10c, FUN_0057d1ec, GetDMScriptRoot, _TCadencer_Progress
 
 
 /* DWS-native: function ApplicationInvalidate(const framespersecond: Float): Boolean */
@@ -665,7 +665,7 @@ bool __stdcall ApplicationInvalidate(float framespersecond)
   }
   else {
     puVar1 = GetDMScriptRoot();
-    FUN_0050b090(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x70));
+    _TCadencer_Progress(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x70));
     puVar1 = GetDMScriptRoot();
     FUN_0057d060(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x54));
   }
@@ -1153,7 +1153,7 @@ void __stdcall BreakWallByGOHandle(int gohandle)
 
 
 // --- CalcGroupUnitsMinMaxDistanceByHandle  @006657a0  body=256  c=0/4 ---
-//   callees: FUN_007b1d58, FUN_007b1f4c, GetDMScriptRoot, ResolveTaggedHandle
+//   callees: FUN_007b1d58, GetDMScriptRoot, ResolveTaggedHandle, _Group_GetCount
 
 
 /* DWS-native: procedure CalcGroupUnitsMinMaxDistanceByHandle(grhandle: Integer; var amin, amax:
@@ -1174,7 +1174,7 @@ void __stdcall CalcGroupUnitsMinMaxDistanceByHandle(int grhandle,float *amin,flo
     *(undefined4 *)amax = 0;
   }
   else {
-    iVar2 = FUN_007b1f4c(puVar1);
+    iVar2 = _Group_GetCount(puVar1);
     iVar2 = iVar2 + -1;
     if (-1 < iVar2) {
       do {
@@ -1836,8 +1836,8 @@ CreatePoolGameObjectHandle
   local_10 = positionx;
   local_c = positiony;
   local_8 = positionz;
-  if ((iVar4 != 0) && (iVar5 = FUN_007b1f4c(iVar4), 0 < iVar5)) {
-    iVar2 = FUN_007b1f4c(iVar4);
+  if ((iVar4 != 0) && (iVar5 = _Group_GetCount(iVar4), 0 < iVar5)) {
+    iVar2 = _Group_GetCount(iVar4);
     iVar2 = FUN_007b1d58(iVar4,iVar2 + -1);
     FUN_007b1dd0(iVar4,iVar2);
     FUN_00890d00(*(undefined4 *)(iVar2 + 0x44),&local_10);
@@ -5866,7 +5866,7 @@ int __stdcall GetIntValueByIndex(int index)
 
 
 // --- GetIntValueByName  @006c3200  body=23  c=0/2 ---
-//   callees: GetDMScriptRoot, _VarsCollection_GetInt
+//   callees: GetDMScriptRoot, _StateMachine_GetVariableInt
 
 
 /* DWS-native: function GetIntValueByName(const name: String): Integer */
@@ -5878,7 +5878,7 @@ int __stdcall GetIntValueByName(char *name)
   int iVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = _VarsCollection_GetInt(*(undefined4 *)(puVar1 + 0x50),name);
+  iVar2 = _StateMachine_GetVariableInt(*(undefined4 *)(puVar1 + 0x50),name);
   return iVar2;
 }
 

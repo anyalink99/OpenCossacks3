@@ -144,12 +144,12 @@ GetGameObjectRayCastAABBByHandle(int gohnd,float x1,float y1,float z1,float x2,f
   if (pTVar4 == (TGameObject *)0x0) {
     return (bool)unaff_BL;
   }
-  bVar2 = _System_IsClass(*(undefined **)&pTVar4->field_0x98,&DAT_0081eca4);
+  bVar2 = _System_IsClass(pTVar4->collision_data,&DAT_0081eca4);
   if (bVar2) {
     FUN_004a2144(local_10);
     FUN_004a2144(local_1c);
-    if (*(char *)(*(int *)&pTVar4->field_0x98 + 0x31) == '\x01') {
-      FUN_0081f95c(*(int *)&pTVar4->field_0x98,local_b4);
+    if (pTVar4->collision_data[0x31] == '\x01') {
+      FUN_0081f95c(pTVar4->collision_data,local_b4);
     }
     else {
       iVar1 = *(int *)&pTVar4->field_0xa4;

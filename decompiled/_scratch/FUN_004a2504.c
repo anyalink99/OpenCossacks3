@@ -1,0 +1,18 @@
+// addr:     004a2504
+// name:     FUN_004a2504
+// signature: (none)
+// body_size: 25
+// callers:   CameraInfoLoadWithProperties, CameraInfoSaveWithProperties, FUN_004a597c, FUN_004a5a20, FUN_004a6d20, FUN_004c5798, FUN_004f33e0, FUN_004f3e98, FUN_004fa014, FUN_0050e688, FUN_0050e6f8, FUN_0050ea00, FUN_0050f0bc, FUN_0050f524, FUN_00510414, FUN_00510c60, FUN_00510d6c, FUN_0055dcac, FUN_005811ec, FUN_00582914, FUN_00596fe0, FUN_0059a32c, FUN_0059b13c, FUN_0059d330, FUN_005d71a0, FUN_005d8a10, FUN_005d90c8, FUN_005d9a2c, FUN_005f2a70, FUN_00623f84, FUN_006241e8, FUN_00624398, FUN_00716634, FUN_00721234, FUN_007249ac, FUN_00726488, FUN_0073dc30, FUN_0073f45c, FUN_0073fa38, FUN_0073fd54, FUN_007445e8, FUN_00744a0c, FUN_00745b10, FUN_007464e0, FUN_00747610, FUN_00747a50, FUN_0074b1a8, FUN_00755f30, FUN_00763080, FUN_0078b3ac, FUN_0078b8a8, FUN_0078c3fc, FUN_0078c694, FUN_0078c888, FUN_0078ca78, FUN_0078cc6c, FUN_0078cf48, FUN_0078d138, FUN_0078d2a4, FUN_0078d690, FUN_007926d0, FUN_0079b0a0, FUN_0079b3a4, FUN_0079b7a8, FUN_0079bfa4, FUN_0079c934, FUN_0079deb0, FUN_0079f9fc, FUN_007a1170, FUN_007a13a0, FUN_007a182c, FUN_007a1bb0, FUN_007a68dc, FUN_007a7048, FUN_007a8124, FUN_007a8388, FUN_007ac598, FUN_007ac700, FUN_007acaf4, FUN_007ad3b8, FUN_007ad5d8, FUN_007ad800, FUN_007ae178, FUN_007ae2a4, FUN_007ae320, FUN_007aef44, FUN_007b2c40, FUN_007b3010, FUN_007b3490, FUN_007b4218, FUN_007b4578, FUN_007b4788, FUN_007b480c, FUN_007b493c, FUN_007b5d74, FUN_007b7264, FUN_007b7d4c, FUN_007be398, FUN_007be484, FUN_007be720, FUN_007be7f8, FUN_007bedc0, FUN_007bf7f0, FUN_007bf904, FUN_007c0e8c, FUN_007cc15c, FUN_007cc1b8, FUN_007cc638, FUN_007cc714, FUN_007cc808, FUN_007cc928, FUN_007cef80, FUN_007d0ce0, FUN_007d1618, FUN_007d31f8, FUN_007d4c44, FUN_007d4d78, FUN_007d5ddc, FUN_007d6348, FUN_007d6968, FUN_007db9c8, FUN_007e4ff8, FUN_007e59f0, FUN_007e5d78, FUN_007e5e64, FUN_008028ec, FUN_00808370, FUN_00808580, FUN_00810b70, FUN_00811284, FUN_00815ba0, FUN_008168a4, FUN_0081d3fc, FUN_0081d88c, FUN_0082176c, FUN_00821bb8, FUN_008242a8, FUN_00825714, FUN_00828914, FUN_0082943c, FUN_00829bc4, FUN_0082ad50, FUN_0082bc98, FUN_0082c320, FUN_0082c41c, FUN_0082c5c4, FUN_0082c86c, FUN_0082cf18, FUN_00847314, FUN_0084bc8c, FUN_0084c254, FUN_0084f83c, FUN_0084fa40, FUN_0085c8d4, FUN_00877100, FUN_00881b10, FUN_00881c40, FUN_0088a3f4, GetAngleToPosition, GetCastlePlayerOuterBarbakanHandle, GetPlayerArmyDirectionToArmyByHandle, GetPlayerArmyDirectionToEnemyArmyByHandle, GetPlayerArmyDirectionToGroupByHandle, GetPlayerArmyFrontCenterDirToArmyByHandle, GetPlayerArmyFrontCenterDirToEnemyArmyByHandle, GetPlayerArmyHeightByHandle, GetPlayerArmyWidthByHandle, GetPointDecalDistance, PlayerArmyGroupSideLeftRight, SetGameObjectArrowTargetCoordsAngleByHandle, SetGameObjectArrowTargetCoordsAngleExByHandle, SetGameObjectArrowTargetCoordsByHandle, SetGameObjectMyArrowTargetCoords, SetGameObjectMyArrowTargetCoordsAngle
+// callees:   (none)
+// ----------------------------------------------------------------------
+
+
+void FUN_004a2504(float *param_1,float *param_2,float *param_3)
+
+{
+  *param_3 = *param_1 - *param_2;
+  param_3[1] = param_1[1] - param_2[1];
+  param_3[2] = param_1[2] - param_2[2];
+  return;
+}
+

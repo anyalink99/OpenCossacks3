@@ -241,7 +241,7 @@ int __stdcall GroupGameObjectsGridGetColumnsByHandle(int grhandle)
 
 
 // --- GroupGameObjectsGridGetCountNullCellsHandle  @0066229c  body=45  c=0/3 ---
-//   callees: FUN_007b1f4c, GetDMScriptRoot, ResolveTaggedHandle
+//   callees: GetDMScriptRoot, ResolveTaggedHandle, _Group_GetCount
 
 
 /* DWS-native: function GroupGameObjectsGridGetCountNullCellsHandle(grhandle: Integer): Integer */
@@ -258,7 +258,7 @@ int __stdcall GroupGameObjectsGridGetCountNullCellsHandle(int grhandle)
     iVar2 = 0;
   }
   else {
-    iVar2 = FUN_007b1f4c(puVar1);
+    iVar2 = _Group_GetCount(puVar1);
     iVar2 = iVar2 - *(int *)(*(int *)(puVar1 + 0x14) + 0xc);
   }
   return iVar2;
@@ -607,7 +607,7 @@ GroupGameObjectsGridSetNeedDefragmantationByHandle(int grhandle,bool needdefragm
 
 
 // --- SetGroupGameObjectsBoolValueByHandle  @006634d0  body=80  c=0/6 ---
-//   callees: FUN_007b1d58, FUN_007b1f4c, FUN_008641d8, GetDMScriptRoot, ResolveTaggedHandle, _TGameObject_GetSyncContext
+//   callees: FUN_007b1d58, FUN_008641d8, GetDMScriptRoot, ResolveTaggedHandle, _Group_GetCount, _TGameObject_GetSyncContext
 
 
 /* DWS-native: procedure SetGroupGameObjectsBoolValueByHandle(grhandle: Integer; const key: String;
@@ -623,7 +623,7 @@ void __stdcall SetGroupGameObjectsBoolValueByHandle(int grhandle,char *key,bool 
   puVar1 = GetDMScriptRoot();
   puVar1 = ResolveTaggedHandle(puVar1,grhandle);
   if (puVar1 != (undefined *)0x0) {
-    iVar2 = FUN_007b1f4c(puVar1);
+    iVar2 = _Group_GetCount(puVar1);
     iVar2 = iVar2 + -1;
     if (-1 < iVar2) {
       do {
@@ -639,7 +639,7 @@ void __stdcall SetGroupGameObjectsBoolValueByHandle(int grhandle,char *key,bool 
 
 
 // --- SetGroupGameObjectsBoolValueIndByHandle  @00663660  body=80  c=0/6 ---
-//   callees: FUN_007b1d58, FUN_007b1f4c, FUN_0086444c, GetDMScriptRoot, ResolveTaggedHandle, _TGameObject_GetSyncContext
+//   callees: FUN_007b1d58, FUN_0086444c, GetDMScriptRoot, ResolveTaggedHandle, _Group_GetCount, _TGameObject_GetSyncContext
 
 
 /* DWS-native: procedure SetGroupGameObjectsBoolValueIndByHandle(grhandle: Integer; index: Integer;
@@ -655,7 +655,7 @@ void __stdcall SetGroupGameObjectsBoolValueIndByHandle(int grhandle,int index,bo
   puVar1 = GetDMScriptRoot();
   puVar1 = ResolveTaggedHandle(puVar1,grhandle);
   if (puVar1 != (undefined *)0x0) {
-    iVar2 = FUN_007b1f4c(puVar1);
+    iVar2 = _Group_GetCount(puVar1);
     iVar2 = iVar2 + -1;
     if (-1 < iVar2) {
       do {
@@ -671,7 +671,7 @@ void __stdcall SetGroupGameObjectsBoolValueIndByHandle(int grhandle,int index,bo
 
 
 // --- SetGroupGameObjectsCurrentPointByHandle  @00662e48  body=78  c=0/5 ---
-//   callees: FUN_007b1d58, FUN_007b1f4c, FUN_007d1d34, GetDMScriptRoot, ResolveTaggedHandle
+//   callees: FUN_007b1d58, FUN_007d1d34, GetDMScriptRoot, ResolveTaggedHandle, _Group_GetCount
 
 
 /* DWS-native: procedure SetGroupGameObjectsCurrentPointByHandle(grhandle: Integer; index: Integer)
@@ -687,7 +687,7 @@ void __stdcall SetGroupGameObjectsCurrentPointByHandle(int grhandle,int index)
   puVar1 = GetDMScriptRoot();
   puVar1 = ResolveTaggedHandle(puVar1,grhandle);
   if (puVar1 != (undefined *)0x0) {
-    iVar2 = FUN_007b1f4c(puVar1);
+    iVar2 = _Group_GetCount(puVar1);
     iVar2 = iVar2 + -1;
     if (-1 < iVar2) {
       do {
@@ -702,7 +702,7 @@ void __stdcall SetGroupGameObjectsCurrentPointByHandle(int grhandle,int index)
 
 
 // --- SetGroupGameObjectsDelayExecuteStateByHandle  @0066305c  body=759  c=0/13 ---
-//   callees: FUN_0078e2bc, FUN_0078ee24, FUN_007b049c, FUN_007b1d58, FUN_007b1f4c, FUN_007c126c, FUN_007ca388, FUN_00863e74, ... +5 more
+//   callees: FUN_0078e2bc, FUN_0078ee24, FUN_007b049c, FUN_007b1d58, FUN_007c126c, FUN_007ca388, FUN_00863e74, GetDMScriptRoot, ... +5 more
 
 
 /* DWS-native: procedure SetGroupGameObjectsDelayExecuteStateByHandle(grhandle: Integer; const
@@ -855,7 +855,7 @@ SetGroupGameObjectsDelayExecuteStateByHandle
       }
     }
     else {
-      iVar4 = FUN_007b1f4c(local_8);
+      iVar4 = _Group_GetCount(local_8);
       iVar4 = iVar4 + -1;
       if (-1 < iVar4) {
         do {
@@ -898,7 +898,7 @@ SetGroupGameObjectsDelayExecuteStateByHandle
 
 
 // --- SetGroupGameObjectsExecuteStateByCollideTagByHandle  @00662f74  body=216  c=0/10 ---
-//   callees: FUN_00405498, FUN_007b1d58, FUN_007b1f4c, FUN_007ca4f8, FUN_00863e74, GetDMScriptRoot, ResolveTaggedHandle, _StateMachine_GetStateByName, ... +2 more
+//   callees: FUN_00405498, FUN_007b1d58, FUN_007ca4f8, FUN_00863e74, GetDMScriptRoot, ResolveTaggedHandle, _Group_GetCount, _StateMachine_GetStateByName, ... +2 more
 
 
 /* DWS-native: procedure SetGroupGameObjectsExecuteStateByCollideTagByHandle(grhandle: Integer;
@@ -932,7 +932,7 @@ SetGroupGameObjectsExecuteStateByCollideTagByHandle(int grhandle,int atag,char *
   puVar2 = GetDMScriptRoot();
   puVar2 = ResolveTaggedHandle(puVar2,grhandle);
   if (puVar2 != (undefined *)0x0) {
-    iVar3 = FUN_007b1f4c(puVar2);
+    iVar3 = _Group_GetCount(puVar2);
     iVar3 = iVar3 + -1;
     if (-1 < iVar3) {
       do {
@@ -964,7 +964,7 @@ SetGroupGameObjectsExecuteStateByCollideTagByHandle(int grhandle,int atag,char *
 
 
 // --- SetGroupGameObjectsExecuteStateByHandle  @00662e98  body=202  c=0/10 ---
-//   callees: FUN_00405498, FUN_007b1d58, FUN_007b1f4c, FUN_007ca4f8, FUN_00863e74, GetDMScriptRoot, ResolveTaggedHandle, _StateMachine_GetStateByName, ... +2 more
+//   callees: FUN_00405498, FUN_007b1d58, FUN_007ca4f8, FUN_00863e74, GetDMScriptRoot, ResolveTaggedHandle, _Group_GetCount, _StateMachine_GetStateByName, ... +2 more
 
 
 /* DWS-native: procedure SetGroupGameObjectsExecuteStateByHandle(grhandle: Integer; const statename:
@@ -998,7 +998,7 @@ void __stdcall SetGroupGameObjectsExecuteStateByHandle(int grhandle,char *staten
   root = GetDMScriptRoot();
   local_8 = ResolveTaggedHandle(root,grhandle);
   if (local_8 != (undefined *)0x0) {
-    iVar2 = FUN_007b1f4c(local_8);
+    iVar2 = _Group_GetCount(local_8);
     iVar2 = iVar2 + -1;
     if (-1 < iVar2) {
       do {
@@ -1028,7 +1028,7 @@ void __stdcall SetGroupGameObjectsExecuteStateByHandle(int grhandle,char *staten
 
 
 // --- SetGroupGameObjectsExecuteStateResetTrackPointByHandle  @006636b0  body=114  c=0/7 ---
-//   callees: FUN_007b1d58, FUN_007b1f4c, FUN_007ca310, FUN_007d1d34, FUN_007d5ac0, GetDMScriptRoot, ResolveTaggedHandle
+//   callees: FUN_007b1d58, FUN_007ca310, FUN_007d1d34, FUN_007d5ac0, GetDMScriptRoot, ResolveTaggedHandle, _Group_GetCount
 
 
 /* DWS-native: procedure SetGroupGameObjectsExecuteStateResetTrackPointByHandle(grhandle: Integer;
@@ -1045,7 +1045,7 @@ void __stdcall SetGroupGameObjectsExecuteStateResetTrackPointByHandle(int grhand
   puVar1 = GetDMScriptRoot();
   puVar1 = ResolveTaggedHandle(puVar1,grhandle);
   if (puVar1 != (undefined *)0x0) {
-    iVar2 = FUN_007b1f4c(puVar1);
+    iVar2 = _Group_GetCount(puVar1);
     iVar2 = iVar2 + -1;
     if (-1 < iVar2) {
       do {
@@ -1064,7 +1064,7 @@ void __stdcall SetGroupGameObjectsExecuteStateResetTrackPointByHandle(int grhand
 
 
 // --- SetGroupGameObjectsFloatValueByHandle  @00663480  body=80  c=0/6 ---
-//   callees: FUN_007b1d58, FUN_007b1f4c, FUN_00864040, GetDMScriptRoot, ResolveTaggedHandle, _TGameObject_GetSyncContext
+//   callees: FUN_007b1d58, FUN_00864040, GetDMScriptRoot, ResolveTaggedHandle, _Group_GetCount, _TGameObject_GetSyncContext
 
 
 /* DWS-native: procedure SetGroupGameObjectsFloatValueByHandle(grhandle: Integer; const key: String;
@@ -1084,7 +1084,7 @@ void __stdcall SetGroupGameObjectsFloatValueByHandle(int grhandle,char *key,floa
   puVar1 = ResolveTaggedHandle(puVar1,grhandle);
   if (puVar1 != (undefined *)0x0) {
     uVar4 = 0x6634a3;
-    iVar2 = FUN_007b1f4c(puVar1);
+    iVar2 = _Group_GetCount(puVar1);
     iVar2 = iVar2 + -1;
     uVar3 = extraout_ECX;
     if (-1 < iVar2) {
@@ -1102,7 +1102,7 @@ void __stdcall SetGroupGameObjectsFloatValueByHandle(int grhandle,char *key,floa
 
 
 // --- SetGroupGameObjectsFloatValueIndByHandle  @006635c0  body=80  c=0/6 ---
-//   callees: FUN_007b1d58, FUN_007b1f4c, FUN_0086429c, GetDMScriptRoot, ResolveTaggedHandle, _TGameObject_GetSyncContext
+//   callees: FUN_007b1d58, FUN_0086429c, GetDMScriptRoot, ResolveTaggedHandle, _Group_GetCount, _TGameObject_GetSyncContext
 
 
 /* DWS-native: procedure SetGroupGameObjectsFloatValueIndByHandle(grhandle: Integer; index: Integer;
@@ -1122,7 +1122,7 @@ void __stdcall SetGroupGameObjectsFloatValueIndByHandle(int grhandle,int index,f
   puVar1 = ResolveTaggedHandle(puVar1,grhandle);
   if (puVar1 != (undefined *)0x0) {
     uVar4 = 0x6635e3;
-    iVar2 = FUN_007b1f4c(puVar1);
+    iVar2 = _Group_GetCount(puVar1);
     iVar2 = iVar2 + -1;
     uVar3 = extraout_ECX;
     if (-1 < iVar2) {
@@ -1140,7 +1140,7 @@ void __stdcall SetGroupGameObjectsFloatValueIndByHandle(int grhandle,int index,f
 
 
 // --- SetGroupGameObjectsIntValueByHandle  @00663430  body=80  c=0/6 ---
-//   callees: FUN_007b1d58, FUN_007b1f4c, FUN_008640f4, GetDMScriptRoot, ResolveTaggedHandle, _TGameObject_GetSyncContext
+//   callees: FUN_007b1d58, FUN_008640f4, GetDMScriptRoot, ResolveTaggedHandle, _Group_GetCount, _TGameObject_GetSyncContext
 
 
 /* DWS-native: procedure SetGroupGameObjectsIntValueByHandle(grhandle: Integer; const key: String;
@@ -1156,7 +1156,7 @@ void __stdcall SetGroupGameObjectsIntValueByHandle(int grhandle,char *key,int va
   puVar1 = GetDMScriptRoot();
   puVar1 = ResolveTaggedHandle(puVar1,grhandle);
   if (puVar1 != (undefined *)0x0) {
-    iVar2 = FUN_007b1f4c(puVar1);
+    iVar2 = _Group_GetCount(puVar1);
     iVar2 = iVar2 + -1;
     if (-1 < iVar2) {
       do {
@@ -1172,7 +1172,7 @@ void __stdcall SetGroupGameObjectsIntValueByHandle(int grhandle,char *key,int va
 
 
 // --- SetGroupGameObjectsIntValueIndByHandle  @00663570  body=80  c=0/6 ---
-//   callees: FUN_007b1d58, FUN_007b1f4c, FUN_00864350, GetDMScriptRoot, ResolveTaggedHandle, _TGameObject_GetSyncContext
+//   callees: FUN_007b1d58, FUN_00864350, GetDMScriptRoot, ResolveTaggedHandle, _Group_GetCount, _TGameObject_GetSyncContext
 
 
 /* DWS-native: procedure SetGroupGameObjectsIntValueIndByHandle(grhandle: Integer; index: Integer;
@@ -1188,7 +1188,7 @@ void __stdcall SetGroupGameObjectsIntValueIndByHandle(int grhandle,int index,int
   puVar1 = GetDMScriptRoot();
   puVar1 = ResolveTaggedHandle(puVar1,grhandle);
   if (puVar1 != (undefined *)0x0) {
-    iVar2 = FUN_007b1f4c(puVar1);
+    iVar2 = _Group_GetCount(puVar1);
     iVar2 = iVar2 + -1;
     if (-1 < iVar2) {
       do {
@@ -1204,7 +1204,7 @@ void __stdcall SetGroupGameObjectsIntValueIndByHandle(int grhandle,int index,int
 
 
 // --- SetGroupGameObjectsSwitchToStateByHandle  @006633b0  body=111  c=0/7 ---
-//   callees: FUN_00405498, FUN_007b1d58, FUN_007b1f4c, FUN_007ca2fc, GetDMScriptRoot, ResolveTaggedHandle, _System_LStrClr
+//   callees: FUN_00405498, FUN_007b1d58, FUN_007ca2fc, GetDMScriptRoot, ResolveTaggedHandle, _Group_GetCount, _System_LStrClr
 
 
 /* DWS-native: procedure SetGroupGameObjectsSwitchToStateByHandle(grhandle: Integer; const
@@ -1231,7 +1231,7 @@ void __stdcall SetGroupGameObjectsSwitchToStateByHandle(int grhandle,char *state
   puVar1 = GetDMScriptRoot();
   puVar1 = ResolveTaggedHandle(puVar1,grhandle);
   if (puVar1 != (undefined *)0x0) {
-    iVar2 = FUN_007b1f4c(puVar1);
+    iVar2 = _Group_GetCount(puVar1);
     iVar2 = iVar2 + -1;
     if (-1 < iVar2) {
       do {
@@ -1250,7 +1250,7 @@ void __stdcall SetGroupGameObjectsSwitchToStateByHandle(int grhandle,char *state
 
 
 // --- SetGroupGameObjectsTrackPointClearByHandle  @00663368  body=71  c=0/5 ---
-//   callees: FUN_007b1d58, FUN_007b1f4c, FUN_007d5ac0, GetDMScriptRoot, ResolveTaggedHandle
+//   callees: FUN_007b1d58, FUN_007d5ac0, GetDMScriptRoot, ResolveTaggedHandle, _Group_GetCount
 
 
 /* DWS-native: procedure SetGroupGameObjectsTrackPointClearByHandle(grhandle: Integer) */
@@ -1265,7 +1265,7 @@ void __stdcall SetGroupGameObjectsTrackPointClearByHandle(int grhandle)
   puVar1 = GetDMScriptRoot();
   puVar1 = ResolveTaggedHandle(puVar1,grhandle);
   if (puVar1 != (undefined *)0x0) {
-    iVar2 = FUN_007b1f4c(puVar1);
+    iVar2 = _Group_GetCount(puVar1);
     iVar2 = iVar2 + -1;
     if (-1 < iVar2) {
       do {
@@ -1280,7 +1280,7 @@ void __stdcall SetGroupGameObjectsTrackPointClearByHandle(int grhandle)
 
 
 // --- SetGroupGameObjectsValueByHandle  @00663520  body=80  c=0/6 ---
-//   callees: FUN_007b1d58, FUN_007b1f4c, FUN_00863fd0, GetDMScriptRoot, ResolveTaggedHandle, _TGameObject_GetSyncContext
+//   callees: FUN_007b1d58, FUN_00863fd0, GetDMScriptRoot, ResolveTaggedHandle, _Group_GetCount, _TGameObject_GetSyncContext
 
 
 /* DWS-native: procedure SetGroupGameObjectsValueByHandle(grhandle: Integer; const key: String;
@@ -1296,7 +1296,7 @@ void __stdcall SetGroupGameObjectsValueByHandle(int grhandle,char *key,char *val
   puVar1 = GetDMScriptRoot();
   puVar1 = ResolveTaggedHandle(puVar1,grhandle);
   if (puVar1 != (undefined *)0x0) {
-    iVar2 = FUN_007b1f4c(puVar1);
+    iVar2 = _Group_GetCount(puVar1);
     iVar2 = iVar2 + -1;
     if (-1 < iVar2) {
       do {
@@ -1312,7 +1312,7 @@ void __stdcall SetGroupGameObjectsValueByHandle(int grhandle,char *key,char *val
 
 
 // --- SetGroupGameObjectsValueIndByHandle  @00663610  body=80  c=0/6 ---
-//   callees: FUN_007b1d58, FUN_007b1f4c, FUN_0086422c, GetDMScriptRoot, ResolveTaggedHandle, _TGameObject_GetSyncContext
+//   callees: FUN_007b1d58, FUN_0086422c, GetDMScriptRoot, ResolveTaggedHandle, _Group_GetCount, _TGameObject_GetSyncContext
 
 
 /* DWS-native: procedure SetGroupGameObjectsValueIndByHandle(grhandle: Integer; index: Integer;
@@ -1328,7 +1328,7 @@ void __stdcall SetGroupGameObjectsValueIndByHandle(int grhandle,int index,char *
   puVar1 = GetDMScriptRoot();
   puVar1 = ResolveTaggedHandle(puVar1,grhandle);
   if (puVar1 != (undefined *)0x0) {
-    iVar2 = FUN_007b1f4c(puVar1);
+    iVar2 = _Group_GetCount(puVar1);
     iVar2 = iVar2 + -1;
     if (-1 < iVar2) {
       do {

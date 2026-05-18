@@ -265,19 +265,19 @@ bool __stdcall GetGameObjectIsObservationRotatingEndByHandle(int gohandle)
 bool __stdcall GetGameObjectIsParent(int gohandle)
 
 {
-  undefined1 uVar1;
+  byte bVar1;
   undefined *root;
   TGameObject *pTVar2;
   
   root = GetDMScriptRoot();
   pTVar2 = ValidateGameObjectHandle(root,gohandle);
   if (pTVar2 == (TGameObject *)0x0) {
-    uVar1 = 0;
+    bVar1 = 0;
   }
   else {
-    uVar1 = pTVar2->field_0xa0;
+    bVar1 = pTVar2->collision_radius_uses_vector;
   }
-  return (bool)uVar1;
+  return (bool)bVar1;
 }
 
 
@@ -325,14 +325,14 @@ bool __stdcall GetGameObjectIsVolumeClippedByHandle(int gohandle)
   if (pTVar3 == (TGameObject *)0x0) {
     bVar1 = false;
   }
-  else if (pTVar3->field_0xa0 == '\0') {
+  else if (pTVar3->collision_radius_uses_vector == 0) {
     bVar1 = false;
   }
   else {
     puVar2 = GetDMScriptRoot();
     iVar4 = FUN_007101ec(*(undefined4 *)(puVar2 + 0x4c));
     bVar1 = *(int *)(*(int *)(*(int *)(iVar4 + 0x34) + 0xb0) + 0x150) <=
-            *(int *)(*(int *)&pTVar3->field_0x98 + 0x10);
+            *(int *)(pTVar3->collision_data + 0x10);
   }
   return bVar1;
 }
