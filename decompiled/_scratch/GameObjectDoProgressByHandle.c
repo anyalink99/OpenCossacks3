@@ -3,7 +3,7 @@
 // signature: DWS-native: procedure GameObjectDoProgressByHandle(const gohnd: Integer)
 // body_size: 62
 // callers:   (none)
-// callees:   FUN_0050b6d4, GetDMScriptRoot, ValidateGameObjectHandle
+// callees:   GetDMScriptRoot, ValidateGameObjectHandle, _TCadencer_GetCurrentDelta
 // ----------------------------------------------------------------------
 
 
@@ -20,8 +20,8 @@ void __stdcall GameObjectDoProgressByHandle(int gohnd)
   pTVar2 = ValidateGameObjectHandle(puVar1,gohnd);
   if (pTVar2 != (TGameObject *)0x0) {
     puVar1 = GetDMScriptRoot();
-    FUN_0050b6d4(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x70),local_14);
-    (**(code **)(*(int *)pTVar2 + 0x30))(pTVar2,local_14);
+    _TCadencer_GetCurrentDelta(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x70),local_14);
+    (*(code *)pTVar2->vtable->Progress)(pTVar2,local_14);
   }
   return;
 }

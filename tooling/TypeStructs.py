@@ -131,6 +131,7 @@ def main():
     tgo = get_or_create_struct(dtm, "/Cossacks", "TGameObject", 0x200)
     ttrans_dt = dtm.getDataType("/Cossacks/TTransform")
     add_field(tgo, 0x44, PointerDataType(ttrans_dt) if ttrans_dt else PointerDataType(), "transform")
+    add_field(tgo, 0x60, PointerDataType(), "children_list")
     add_field(tgo, 0x64, BooleanDataType() if False else IntegerDataType(), "visible_byte")
     add_field(tgo, 0xa8, IntegerDataType(), "player_handle")
     add_field(tgo, 0xac, PointerDataType(), "group_struct")
@@ -318,20 +319,102 @@ def main():
     print("  +0x48  int    interval")
     print("  +0x6d  byte   scanmode")
 
-    # === DMScriptRoot: partial struct ===
-    # Top-fields confirmed across many findings:
-    #   +0x4c  ptr  → main submanager (the +0x5c PathPool / +0x6c RecordMgr live here)
-    #   +0x50  ptr  → current execution context (+0x10 = current target)
-    #   +0xe8  ptr  → secondary submanager
+    # === TGameSubManager: главный submanager ===
+    # Лежит в *(DMScriptRoot + 0x4c). Самый горячий объект в exe —
+    # практически весь gameplay-код доступается через него.
+    # Full chain map: findings/global_state.md §2.
+    trecmgr_ph = get_or_create_struct(dtm, "/Cossacks", "TRecordManager", 0x140)
+    add_field(trecmgr_ph, 0x118, PointerDataType(), "write_stream")
+    add_field(trecmgr_ph, 0x128, PointerDataType(), "read_stream")
+    print()
+    print("Defined TRecordManager (size 0x140):")
+    print("  +0x118 ptr  write_stream (current network/replay write buffer)")
+    print("  +0x128 ptr  read_stream  (current read buffer)")
+
+    tcad_dt = dtm.getDataType("/Cossacks/TCadencer")
+    trecmgr_dt = dtm.getDataType("/Cossacks/TRecordManager")
+    mapgen_dt = dtm.getDataType("/Cossacks/MapGenState")
+    gmapgen_dt = dtm.getDataType("/Cossacks/GlobalMapGenState")
+    tsubmgr = get_or_create_struct(dtm, "/Cossacks", "TGameSubManager", 0x200)
+    add_field(tsubmgr, 0x58, PointerDataType(), "ui_subsubmgr")
+    add_field(tsubmgr, 0x5c, PointerDataType(), "path_pool_holder")
+    add_field(tsubmgr, 0x60, PointerDataType(), "players_collection")
+    add_field(tsubmgr, 0x6c, PointerDataType(trecmgr_dt) if trecmgr_dt else PointerDataType(), "record_manager")
+    add_field(tsubmgr, 0x70, PointerDataType(tcad_dt) if tcad_dt else PointerDataType(), "cadencer")
+    add_field(tsubmgr, 0xea, ByteDataType(), "load_needed_flag")
+    add_field(tsubmgr, 0xec, PointerDataType(CharDataType()), "load_filename")
+    add_field(tsubmgr, 0xf1, ByteDataType(), "generate_needed_flag")
+    add_field(tsubmgr, 0x100, IntegerDataType(), "maprequest_width")
+    add_field(tsubmgr, 0x104, IntegerDataType(), "maprequest_height")
+    add_field(tsubmgr, 0x110, IntegerDataType(), "maprequest_seed_lo")
+    add_field(tsubmgr, 0x114, IntegerDataType(), "maprequest_seed_hi")
+    add_field(tsubmgr, 0x1a8, PointerDataType(mapgen_dt) if mapgen_dt else PointerDataType(), "mapgen_state")
+    add_field(tsubmgr, 0x1b0, PointerDataType(gmapgen_dt) if gmapgen_dt else PointerDataType(), "global_mapgen_state")
+    print()
+    print("Defined TGameSubManager (size 0x200):")
+    print("  +0x58  ptr             ui_subsubmgr (→ +0x34 UIRoot → +0xb0 Sound, +0xcc GUI)")
+    print("  +0x5c  ptr             path_pool_holder (→ +4 = PathDataThreadPool → +0x60 TTopology)")
+    print("  +0x60  ptr             players_collection")
+    print("  +0x6c  TRecordManager* record_manager")
+    print("  +0x70  TCadencer*      cadencer")
+    print("  +0xea..+0x150          inline MapRequest fields (load_needed, filename, w/h, seed, ...)")
+    print("  +0x1a8 MapGenState*    mapgen_state")
+    print("  +0x1b0 GlobalMapGenState* global_mapgen_state")
+
+    # === DMScriptRoot: расширенный struct ===
+    # Singleton TdwsUnit 'DMScript'. Корень всех глобальных цепочек.
+    # Lazy-init через GetDMScriptRoot (0x705944). Хранится в DAT_00905134.
+    tsubmgr_dt = dtm.getDataType("/Cossacks/TGameSubManager")
     dmsroot = get_or_create_struct(dtm, "/Cossacks", "DMScriptRoot", 0x200)
-    add_field(dmsroot, 0x4c, PointerDataType(), "submanager")
+    add_field(dmsroot, 0x4c, PointerDataType(tsubmgr_dt) if tsubmgr_dt else PointerDataType(), "submanager")
     add_field(dmsroot, 0x50, PointerDataType(), "exec_context")
     add_field(dmsroot, 0xe8, PointerDataType(), "submanager2")
     print()
     print("Defined DMScriptRoot (size 0x200):")
-    print("  +0x4c  ptr  submanager (main, holds Record/Path/AI/Camera managers)")
-    print("  +0x50  ptr  exec_context (+0x10 = current target)")
-    print("  +0xe8  ptr  submanager2 (secondary; 70+ usages)")
+    print("  +0x4c  TGameSubManager*  submanager (main — see TGameSubManager above)")
+    print("  +0x50  ptr               exec_context (+0x10 = current target)")
+    print("  +0xe8  ptr               submanager2 (secondary; visual effects branch)")
+
+    # === Vtable structs ===
+    # Define vtable layouts as structs of function pointers. After this,
+    # `(**(code **)(*go + 0x30))()` should decompile to `go->vtable->Progress()`
+    # provided we apply the vtable type to TGameObject.+0x0 (the vtable ptr).
+    #
+    # Slots we know are populated; gaps are intentional (Delphi VMT has many
+    # standard slots we haven't yet enumerated). Sizes chosen to cover known
+    # max-offset slot + headroom.
+    tgo_vmt = get_or_create_struct(dtm, "/Cossacks", "TGameObject_VTable", 0x100)
+    add_field(tgo_vmt, 0x04, PointerDataType(), "Destroy")
+    add_field(tgo_vmt, 0x30, PointerDataType(), "Progress")
+    add_field(tgo_vmt, 0xa4, PointerDataType(), "AfterPositionChanged")
+    add_field(tgo_vmt, 0xa8, PointerDataType(), "BeforePositionChanged")
+    print()
+    print("Defined TGameObject_VTable (size 0x100):")
+    print("  +0x04 fnptr  Destroy           (Delphi standard)")
+    print("  +0x30 fnptr  Progress          (called per-tick with dt_struct)")
+    print("  +0xa4 fnptr  AfterPositionChanged  (hook called by SetPosition)")
+    print("  +0xa8 fnptr  BeforePositionChanged (hook called by SetPosition)")
+
+    tbeh_vmt = get_or_create_struct(dtm, "/Cossacks", "TBehaviour_VTable", 0x80)
+    add_field(tbeh_vmt, 0x54, PointerDataType(), "GetIntProperty")
+    add_field(tbeh_vmt, 0x58, PointerDataType(), "GetFloatProperty")
+    print()
+    print("Defined TBehaviour_VTable (size 0x80):")
+    print("  +0x54 fnptr  GetIntProperty(self, name: PChar): Integer")
+    print("  +0x58 fnptr  GetFloatProperty(self, name: PChar): Float")
+
+    tthread_vmt = get_or_create_struct(dtm, "/Cossacks", "TThread_VTable", 0x40)
+    add_field(tthread_vmt, 0x04, PointerDataType(), "Execute")
+    print()
+    print("Defined TThread_VTable (size 0x40):")
+    print("  +0x04 fnptr  Execute  (universal Delphi TThread Execute entry)")
+
+    # Apply vtable type to TGameObject.+0x0 (the vtable pointer field).
+    # This makes calls like (*go->vtable->Progress)() decompile naturally.
+    tgo_vmt_dt = dtm.getDataType("/Cossacks/TGameObject_VTable")
+    add_field(tgo, 0x00, PointerDataType(tgo_vmt_dt) if tgo_vmt_dt else PointerDataType(), "vtable")
+    print()
+    print("Wired TGameObject.+0x0 = TGameObject_VTable* (vtable ptr)")
 
     print()
     print("Note: these are PARTIAL structs (only fields we've identified).")

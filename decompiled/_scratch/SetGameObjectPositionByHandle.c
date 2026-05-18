@@ -24,9 +24,9 @@ void __stdcall SetGameObjectPositionByHandle(int gohandle,float x,float y,float 
     pTVar1->position_x = x;
     pTVar1->position_y = y;
     pTVar1->position_z = z;
-    (**(code **)(*(int *)pTVar2 + 0xa8))();
+    (*(code *)pTVar2->vtable->BeforePositionChanged)();
     FUN_004c9f24(pTVar2);
-    (**(code **)(*(int *)pTVar2 + 0xa4))(pTVar2,pTVar2->transform);
+    (*(code *)pTVar2->vtable->AfterPositionChanged)(pTVar2,pTVar2->transform);
   }
   return;
 }

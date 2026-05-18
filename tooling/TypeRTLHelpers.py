@@ -205,6 +205,15 @@ def main():
         ("root", PointerDataType()),
         ("handle", IntegerDataType()),
     ]))
+    # GetDMScriptRoot → DMScriptRoot* — biggest cascade: every getter that
+    # starts with `root = GetDMScriptRoot()` then dereferences offsets becomes
+    # `root->submanager->cadencer` instead of `*(int*)(*(int*)(root+0x4c)+0x70)`.
+    SIGS.append(("GetDMScriptRoot", _struct_ptr(dtm, "DMScriptRoot"), []))
+    # GetPlayersCollection: param is the submanager → type as TGameSubManager*.
+    # Return stays untyped (the Players collection isn't itself a typed struct).
+    SIGS.append(("GetPlayersCollection", PointerDataType(), [
+        ("submanager", _struct_ptr(dtm, "TGameSubManager")),
+    ]))
 
     # Build index by name
     name_idx = {}

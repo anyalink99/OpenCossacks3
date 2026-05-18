@@ -12,15 +12,16 @@
 void __stdcall SetMapGeneratorRandomKey(int randkey0,int randkey1)
 
 {
-  undefined4 uVar1;
+  MapGenState *pMVar1;
   int iVar2;
-  undefined4 extraout_EDX;
+  DMScriptRoot *pDVar3;
+  int extraout_EDX;
   
-  uVar1 = _System_PackInt64(randkey0,randkey1);
-  iVar2 = GetDMScriptRoot();
-  iVar2 = *(int *)(*(int *)(iVar2 + 0x4c) + 0x1a8);
-  *(undefined4 *)(iVar2 + 0x18) = uVar1;
-  *(undefined4 *)(iVar2 + 0x1c) = extraout_EDX;
+  iVar2 = _System_PackInt64(randkey0,randkey1);
+  pDVar3 = GetDMScriptRoot();
+  pMVar1 = pDVar3->submanager->mapgen_state;
+  pMVar1->seed_lo = iVar2;
+  pMVar1->seed_hi = extraout_EDX;
   return;
 }
 

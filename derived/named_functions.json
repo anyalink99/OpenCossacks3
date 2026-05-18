@@ -18,6 +18,54 @@
       "n_callers": 4
     }, 
     {
+      "plate": "anonymous-named: Generic Add: grows capacity if needed (via FUN_0089e0c8), appends value, increments count, returns old count (insertion index). Collection layout: +8 items, +0xc count, +0x10 capacity, +0x14 grow_amount.", 
+      "n_callees": 1, 
+      "body_size": 44, 
+      "name": "_Collection_Add", 
+      "addr": "0089dd90", 
+      "n_callers": 259
+    }, 
+    {
+      "plate": "anonymous-named: Generic count getter for a TList-like collection-owner: returns *(int*)(*(obj+8)+8). Pattern: obj has items-collection at +8, count at +8 of that. 379+ callers \u00e2\u0080\u0094 CountOf*/CountGroup* delegate here.", 
+      "n_callees": 0, 
+      "body_size": 7, 
+      "name": "_Collection_Count", 
+      "addr": "00425ddc", 
+      "n_callers": 379
+    }, 
+    {
+      "plate": "anonymous-named: Generic constructor for the same collection: +0x18 = 1, +0x14 grow_amount = 16, FUN_0089d73c inits storage.", 
+      "n_callees": 3, 
+      "body_size": 64, 
+      "name": "_Collection_Create", 
+      "addr": "0089dd0c", 
+      "n_callers": 154
+    }, 
+    {
+      "plate": "anonymous-named: Generic Items[i] for the same collection: returns (*(obj+8))[idx]. 333+ callers \u00e2\u0080\u0094 *ByIndex DWS functions delegate here.", 
+      "n_callees": 0, 
+      "body_size": 7, 
+      "name": "_Collection_GetItem", 
+      "addr": "0089df30", 
+      "n_callers": 333
+    }, 
+    {
+      "plate": "anonymous-named: Bounds-checked Items[i] for a _Collection-like object: if 0 <= idx < count, returns items[idx]; else returns 0. 125+ callers.", 
+      "n_callees": 2, 
+      "body_size": 39, 
+      "name": "_Collection_GetItemBounded", 
+      "addr": "008990a4", 
+      "n_callers": 125
+    }, 
+    {
+      "plate": "anonymous-named: Returns Count-1 for a collection (Delphi High(Items)). Wraps FUN_00406b74 and subtracts 1. 151+ callers.", 
+      "n_callees": 1, 
+      "body_size": 7, 
+      "name": "_Collection_HighIndex", 
+      "addr": "00406b7c", 
+      "n_callers": 151
+    }, 
+    {
       "plate": "anonymous-named: Wraps WinAPI GetLocaleInfoA with LOCALE_SISO639LANGNAME (0x1004) \u00e2\u0080\u0094 returns 2-letter language code.", 
       "n_callees": 4, 
       "body_size": 102, 
@@ -66,6 +114,22 @@
       "n_callers": 3
     }, 
     {
+      "plate": "anonymous-named: Like _Collection_Count but for the Parser-class collection: items at obj.+0xc, count at +0xc of that. Used by all ParserGet*Count/index.", 
+      "n_callees": 0, 
+      "body_size": 7, 
+      "name": "_ParserCollection_Count", 
+      "addr": "008959b0", 
+      "n_callers": 142
+    }, 
+    {
+      "plate": "anonymous-named: Like _Collection_GetItem but for the Parser collection: items at obj.+0xc. Used by ParserGet*ByIndex.", 
+      "n_callees": 1, 
+      "body_size": 19, 
+      "name": "_ParserCollection_GetItem", 
+      "addr": "00895d5c", 
+      "n_callers": 137
+    }, 
+    {
       "plate": "anonymous-named: Call FUN_0084e1f8(inner) \u00e2\u0080\u0094 clear pending tasks.", 
       "n_callees": 1, 
       "body_size": 15, 
@@ -112,6 +176,14 @@
       "name": "_PathThread_Terminate", 
       "addr": "007d7598", 
       "n_callers": 1
+    }, 
+    {
+      "plate": "anonymous-named: Returns param if non-null, else &DAT_004058c5 (static empty string). Used by API wrappers (LoadLibrary, GetProcAddress, OpenURL) to avoid passing NULL to WinAPI expecting PChar.", 
+      "n_callees": 0, 
+      "body_size": 11, 
+      "name": "_PChar_NullToEmpty", 
+      "addr": "004058c0", 
+      "n_callers": 187
     }, 
     {
       "plate": "anonymous-named: Player's collection: find GameObject's index in player's owned list. Used by GetGameObjectIndexByHandle.", 
@@ -282,12 +354,36 @@
       "n_callers": 9
     }, 
     {
+      "plate": "anonymous-named: Delphi RTL System.GetMem allocator: calls PTR_FUN_008f2044 (FastMM allocator hook); raises OutOfMemory via FUN_00403064(1) on NULL. Confirmed: DWS GetMem wraps this. 91+ callers.", 
+      "n_callees": 2, 
+      "body_size": 45, 
+      "name": "_System_AllocMem", 
+      "addr": "00402e7c", 
+      "n_callers": 91
+    }, 
+    {
+      "plate": "anonymous-named: Delphi RTL: if param == 0, raises exception 0xd8 (object reference is nil); else dispatches via DAT_008fd014. 185+ callers.", 
+      "n_callees": 1, 
+      "body_size": 39, 
+      "name": "_System_AssertNotNull", 
+      "addr": "00404d54", 
+      "n_callers": 185
+    }, 
+    {
       "plate": "anonymous-named: Delphi RTL System.BeginThread: malloc'ate {user_proc, user_param}, call CreateThread with universal _System_ThreadWrapper as entry. Sets DAT_008fd04d = 1 (Delphi IsMultiThread flag). Sole caller of the CreateThread WinAPI import in the binary.", 
       "n_callees": 2, 
       "body_size": 66, 
       "name": "_System_BeginThread", 
       "addr": "004053b4", 
       "n_callers": 1
+    }, 
+    {
+      "plate": "anonymous-named: Delphi RTL System.FillChar: writes byte param_3 to param_2 bytes starting at param_1. Uses 4-byte dword writes then byte-tail. Confirmed: DWS FillMem wraps this. 94+ callers.", 
+      "n_callees": 0, 
+      "body_size": 31, 
+      "name": "_System_FillMem", 
+      "addr": "004039ec", 
+      "n_callers": 94
     }, 
     {
       "plate": "anonymous-named: Delphi RTL record-finalize helper: calls vtable[-0x1c] = vmtFinalize on the object. Used in countless cleanup paths. 700+ callers.", 
@@ -304,6 +400,22 @@
       "name": "_System_FinallyHandler", 
       "addr": "00404544", 
       "n_callers": 351
+    }, 
+    {
+      "plate": "anonymous-named: Delphi RTL System.FreeMem: calls PTR_FUN_008f2048 (FastMM free hook); raises InvalidPointer via FUN_00403064(2) on non-zero result. Confirmed: DWS FreeMem wraps this. 92+ callers.", 
+      "n_callees": 2, 
+      "body_size": 32, 
+      "name": "_System_FreeMem", 
+      "addr": "00402eac", 
+      "n_callers": 92
+    }, 
+    {
+      "plate": "anonymous-named: Delphi RTL interface-assignment with refcount: LOCK-prefixed atomic refcount inc on src, atomic swap into dest, LOCK-dec + Free old dest if zero. 173+ callers \u00e2\u0080\u0094 every interface field assignment.", 
+      "n_callees": 1, 
+      "body_size": 41, 
+      "name": "_System_IntfCopy", 
+      "addr": "00405498", 
+      "n_callers": 173
     }, 
     {
       "plate": "anonymous-named: Delphi RTL System.@IsClass: 'Obj is TClass' check. Returns non-zero if Obj's vtable matches TClass (or its descendant). Used everywhere \u00e2\u0080\u0094 handle validation, dynamic dispatch, type guards. ~700 callers.", 
@@ -346,12 +458,44 @@
       "n_callers": 1708
     }, 
     {
+      "plate": "anonymous-named: Delphi RTL AnsiString concatenation with refcount management. Handles alias-aware merge of param_2 + param_3 into *param_1 (4 cases: src1=nil, src2=nil, src1==dst, src2==dst, all-distinct). 121+ callers.", 
+      "n_callees": 2, 
+      "body_size": 48, 
+      "name": "_System_LStrConcat", 
+      "addr": "0040570c", 
+      "n_callers": 121
+    }, 
+    {
       "plate": "anonymous-named: AnsiString equality check. Returns 1 if equal, 0 otherwise. Compares length-prefix at (-4) first, then byte-compare via FUN_0040bddc. ~280 callers.", 
       "n_callees": 1, 
       "body_size": 35, 
       "name": "_System_LStrEqu", 
       "addr": "0040be30", 
       "n_callers": 343
+    }, 
+    {
+      "plate": "anonymous-named: Delphi RTL System.Length(AnsiString): returns *(s-4), 0 if nil. 382+ callers.", 
+      "n_callees": 0, 
+      "body_size": 8, 
+      "name": "_System_LStrLen", 
+      "addr": "004056c0", 
+      "n_callers": 382
+    }, 
+    {
+      "plate": "anonymous-named: Delphi RTL AnsiString System.Copy(s, start, len). Boundary-checked substring copy with refcount. 101+ callers (DWS SubStr delegates here).", 
+      "n_callees": 2, 
+      "body_size": 63, 
+      "name": "_System_LStrSubStr", 
+      "addr": "00405920", 
+      "n_callers": 101
+    }, 
+    {
+      "plate": "anonymous-named: Delphi RTL System.Move (memcpy with direction detection): copies param_3 bytes from param_1 to param_2. Handles overlapping src/dst by iterating backward when needed. Confirmed: DWS MoveMem wraps this.", 
+      "n_callees": 0, 
+      "body_size": 64, 
+      "name": "_System_MoveMem", 
+      "addr": "00403104", 
+      "n_callers": 98
     }, 
     {
       "plate": "anonymous-named: Delphi RTL 64-bit multiplication helper (System unit). Takes (mul_low, mul_high, ?, a_low, a_high), returns 64-bit product in EDX:EAX.", 
@@ -378,6 +522,14 @@
       "n_callers": 34
     }, 
     {
+      "plate": "anonymous-named: Returns (int)ROUND(float) \u00e2\u0080\u0094 Delphi RTL ROUND intrinsic (banker's). 159+ callers.", 
+      "n_callees": 0, 
+      "body_size": 16, 
+      "name": "_System_RoundFloatToInt", 
+      "addr": "004a6a5c", 
+      "n_callers": 159
+    }, 
+    {
       "plate": "anonymous-named: Delphi RTL universal CreateThread entry point. Reads {user_proc, user_param} from the heap struct allocated by _System_BeginThread, invokes user_proc(user_param). For TThread descendants, user_proc is _TThread_ThreadProc and user_param is the TThread instance.", 
       "n_callees": 2, 
       "body_size": 54, 
@@ -392,6 +544,14 @@
       "name": "_System_UnpackInt64", 
       "addr": "008484d0", 
       "n_callers": 5
+    }, 
+    {
+      "plate": "anonymous-named: Delphi RTL WideString clear: if *param != NULL, SysFreeString it and set *param = NULL. WideString refcount management via COM BSTR. 130+ callers.", 
+      "n_callees": 1, 
+      "body_size": 21, 
+      "name": "_System_WStrClr", 
+      "addr": "00405b48", 
+      "n_callers": 130
     }, 
     {
       "plate": "anonymous-named: Copy 4 ints from cadencer.+0xc0..+0xcc into out_struct. Layout: out[0/1] = current dt (double), out[2/3] = accumulated_time (double). Used by GameObjectDoProgressByHandle and similar to pass cadencer's dt to per-unit Progress without re-querying.", 
@@ -448,6 +608,22 @@
       "name": "_TGameObject_GetBaseName", 
       "addr": "007c7db8", 
       "n_callers": 18
+    }, 
+    {
+      "plate": "anonymous-named: Returns child GameObject at index i: if go.+0x60 (children-list) is non-null, delegates to _Collection_GetItem. 114+ callers \u00e2\u0080\u0094 TGameObject hierarchy traversal.", 
+      "n_callees": 1, 
+      "body_size": 31, 
+      "name": "_TGameObject_GetChildByIndex", 
+      "addr": "004c9d70", 
+      "n_callers": 95
+    }, 
+    {
+      "plate": "anonymous-named: Returns child count of TGameObject: if go.+0x60 is non-null, returns its count (+0xc); else 0. 114+ callers.", 
+      "n_callees": 0, 
+      "body_size": 14, 
+      "name": "_TGameObject_GetChildCount", 
+      "addr": "004c9d90", 
+      "n_callers": 114
     }, 
     {
       "plate": "anonymous-named: Polymorphic collision-radius accessor. If go.+0xa0 byte flag is 0, returns scalar radius via FUN_004ca7dc. Else, computes bbox radius from go.+0x98 vector via FUN_0081f8a4. Called by GetGameObjectCollisionRadiusByHandle and GetGameObjectMyCollisionRadius.", 
@@ -520,6 +696,14 @@
       "name": "_TObject_AfterConstruction", 
       "addr": "00404954", 
       "n_callers": 121
+    }, 
+    {
+      "plate": "anonymous-named: Delphi RTL constructor-prologue SEH frame. If param_2 (init-instance flag) >= 0, calls vtable[-0xc] = AfterConstruction. 770+ callers (every TObject-descendant constructor).", 
+      "n_callees": 0, 
+      "body_size": 41, 
+      "name": "_TObject_AfterConstructionFrame", 
+      "addr": "004048ec", 
+      "n_callers": 770
     }, 
     {
       "plate": "anonymous-named: Generic Delphi TObject constructor wrapper with try-finally SEH. Takes (vtable_ref, flag, name, init_arg). Used as factory for TdwsUnit, GameManager objects, and various engine singletons. ~530 callers.", 
@@ -720,6 +904,54 @@
       "name": "_TThread_ThreadProc", 
       "addr": "0042ddf0", 
       "n_callers": 0
+    }, 
+    {
+      "plate": "anonymous-named: 3D vector addition: dst[i] = a[i] + b[i]. 119+ callers.", 
+      "n_callees": 0, 
+      "body_size": 25, 
+      "name": "_Vector_Add3", 
+      "addr": "004a2338", 
+      "n_callers": 119
+    }, 
+    {
+      "plate": "anonymous-named: Initialise 3D vector from 3 floats passed in REVERSE order on stack (Delphi convention): dst[0]=p6, dst[1]=p5, dst[2]=p4. 154+ callers.", 
+      "n_callees": 0, 
+      "body_size": 24, 
+      "name": "_Vector_Init3Reversed", 
+      "addr": "004a2144", 
+      "n_callers": 154
+    }, 
+    {
+      "plate": "anonymous-named: Identical body to _Vector_Init3Reversed (0x004a2144) \u00e2\u0080\u0094 duplicate function not merged by linker. dst[0]=p6, dst[1]=p5, dst[2]=p4. 95+ callers prefer this address.", 
+      "n_callees": 0, 
+      "body_size": 24, 
+      "name": "_Vector_Init3Reversed_Alt", 
+      "addr": "004a2188", 
+      "n_callers": 95
+    }, 
+    {
+      "plate": "anonymous-named: Initialise 4D vector dst from 4 floats passed in REVERSE order: dst[0]=p7, dst[1]=p6, dst[2]=p5, dst[3]=p4. Used for RGBA colours, 4-component uniforms. 91+ callers.", 
+      "n_callees": 0, 
+      "body_size": 30, 
+      "name": "_Vector_Init4Reversed", 
+      "addr": "004a21e8", 
+      "n_callers": 91
+    }, 
+    {
+      "plate": "anonymous-named: 3D vector scale: dst[i] = src[i] * scalar. 124+ callers.", 
+      "n_callees": 0, 
+      "body_size": 32, 
+      "name": "_Vector_Scale3", 
+      "addr": "004a368c", 
+      "n_callers": 124
+    }, 
+    {
+      "plate": "anonymous-named: 3D vector subtraction: dst[i] = a[i] - b[i] for i=0..2. 174+ callers.", 
+      "n_callees": 0, 
+      "body_size": 25, 
+      "name": "_Vector_Subtract3", 
+      "addr": "004a2504", 
+      "n_callers": 174
     }, 
     {
       "plate": "anonymous-named: Walkability predicate. Signature (world: TWorldGrid*, x, y: int) -> bool. Returns 1 if cell at (x,y) is walkable for the query class encoded in world.+0x14 (cmp_val) + world.+0x28 (cmp_mode: 0/1 = always walkable, 2 = blocked if cell_class<=cmp, 3 = <, 4 = !=, 5 = > only, 6 = >=, 7 = =). cell+0x1c = tile_class; if ==1 always walkable. cell+0x8/+0xc = occupier list; checked the same way.", 
@@ -45858,6 +46090,6 @@
       "n_callers": 1
     }
   ], 
-  "named_functions": 5732, 
-  "anonymous_functions": 15327
+  "named_functions": 5761, 
+  "anonymous_functions": 15298
 }

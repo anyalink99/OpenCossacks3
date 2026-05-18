@@ -12,12 +12,12 @@
 float __stdcall GetGameObjectCollisionRadiusByHandle(int gohandle)
 
 {
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar1;
   float fVar2;
   
   root = GetDMScriptRoot();
-  pTVar1 = ValidateGameObjectHandle(root,gohandle);
+  pTVar1 = ValidateGameObjectHandle((undefined *)root,gohandle);
   if (pTVar1 == (TGameObject *)0x0) {
     fVar2 = 0.0;
   }

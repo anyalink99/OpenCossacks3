@@ -92,7 +92,8 @@ derived/                 канонические машинные артефа�
 | `ExportAnonymousCandidates.py` | `derived/anonymous_candidates.json` — топ-500 ещё анонимных `FUN_xxxxxxxx` с эвристикой |
 | `CategoriseNamedFunctions.py` | `derived/function_categories.json` — bucket-классификация по name-prefix |
 | `ExportXrefs.py` | `derived/xrefs.json` — call graph для всех 20992 функций (caller/callee имена) |
-| `BuildFunctionIndex.py` | `derived/functions.md` — browsable markdown index по бакетам (запускается CPython, без Ghidra) |
+| `BuildFunctionIndex.py` | `derived/functions.md` — browsable markdown index по бакетам (CPython, без Ghidra) |
+| `DetectVtableCalls.py` | `derived/vtable_calls.md` — частотная карта `(**(code **)(*X + 0xNN))()` паттернов в декомпиляциях; помогает заметить vtable-слоты которых ещё нет в `findings/vtables.md` (CPython) |
 | **Decompilation:** | |
 | `DecompileAll.py` | Bulk-декомпиляция всех именованных функций в `decompiled/<bucket>.c` (с TOC) |
 | `DecompileByName.py` | Batch-декомпиляция по списку имён из `C:\re\out\decompile_request.txt` → `C:\re\out\decomp\` |

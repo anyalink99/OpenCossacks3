@@ -11,12 +11,12 @@
    root.subAt0x4c); if (sub_mgr) return sub_mgr[0x60]; else return 0). Body size 14 bytes. Used in
    100+ Get*Player* DWS callbacks. */
 
-undefined4 GetPlayersCollection(int param_1)
+undefined * GetPlayersCollection(TGameSubManager *submanager)
 
 {
-  if (*(int *)(param_1 + 0x4c) != 0) {
-    return *(undefined4 *)(*(int *)(param_1 + 0x4c) + 0x60);
+  if (*(int *)&submanager->field_0x4c != 0) {
+    return *(undefined **)(*(int *)&submanager->field_0x4c + 0x60);
   }
-  return 0;
+  return (undefined *)0x0;
 }
 

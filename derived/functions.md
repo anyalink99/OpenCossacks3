@@ -3,14 +3,14 @@
 Сгенерировано из `derived/named_functions.json` + `derived/function_categories.json` скриптом `tooling/BuildFunctionIndex.py`. **Не редактировать вручную.**
 
 - **Всего функций в exe:** 21059
-- **Названо:** 5732
-- **Анонимных (`FUN_xxxxxxxx`):** 15327
-- **Покрытие именами:** 27.2%
+- **Названо:** 5761
+- **Анонимных (`FUN_xxxxxxxx`):** 15298
+- **Покрытие именами:** 27.4%
 
 ## Содержание (по бакетам)
 
 - [`game/object`](#gameobject) — 932 функций
-- [`_imports/winapi`](#_importswinapi) — 854 функций
+- [`_imports/winapi`](#_importswinapi) — 872 функций
 - [`gui/element`](#guielement) — 155 функций
 - [`lan/public`](#lanpublic) — 90 функций
 - [`ai`](#ai) — 78 функций
@@ -39,6 +39,7 @@
 - [`current`](#current) — 33 функций
 - [`parser/get`](#parserget) — 31 функций
 - [`decal`](#decal) — 28 функций
+- [`_rtl/system`](#_rtlsystem) — 26 функций
 - [`fow`](#fow) — 25 функций
 - [`gui/group`](#guigroup) — 25 функций
 - [`stretch`](#stretch) — 25 функций
@@ -67,7 +68,6 @@
 - [`lan/set`](#lanset) — 16 функций
 - [`log`](#log) — 16 функций
 - [`wide`](#wide) — 16 функций
-- [`_rtl/system`](#_rtlsystem) — 15 функций
 - [`parser/set`](#parserset) — 15 функций
 - [`steamwrap/is`](#steamwrapis) — 15 функций
 - [`trigger`](#trigger) — 15 функций
@@ -1625,20 +1625,38 @@
 
 | Имя | Addr | Размер | Callers | Callees | Описание |
 |---|---|---:|---:|---:|---|
+| `_TObject_AfterConstructionFrame` | `004048ec` | 41 | 770 | 0 | anonymous-named: Delphi RTL constructor-prologue SEH frame. If param_2 (init-instance flag) >= 0, calls vtable[-0xc] =… |
 | `ValidateGameObjectHandle` | `00706090` | 58 | 687 | 1 | anonymous-named: (handle is TGameObject) ? handle : 0. Type-checked handle resolution. 687+ callers â used by every G… |
 | `_TObject_Free` | `00404574` | 12 | 629 | 0 | anonymous-named: Delphi RTL TObject.Free analog: virtual destructor call via vtable[-4] (the Destroy slot). Body: if (o… |
+| `_Collection_Count` | `00425ddc` | 7 | 379 | 0 | anonymous-named: Generic count getter for a TList-like collection-owner: returns *(int*)(*(obj+8)+8). Pattern: obj has… |
 | `ResolveTaggedHandle` | `007060d8` | 156 | 371 | 3 | anonymous-named: Resolves a packed handle (high 16 = collection, low 16 = item) via the +0x60 submanager field. Both ha… |
+| `_Collection_GetItem` | `0089df30` | 7 | 333 | 0 | anonymous-named: Generic Items[i] for the same collection: returns (*(obj+8))[idx]. 333+ callers â *ByIndex DWS funct… |
 | `GetCurrentExecutionTarget` | `00705d38` | 14 | 309 | 0 | anonymous-named: Returns the 'current execution target' object stored in DMScriptRoot.+0x50.+0x10. This is the implicit… |
 | `IsCurrentExecutionTargetGameObject` | `00705d48` | 33 | 298 | 2 | anonymous-named: Bool guard: returns true if GetCurrentExecutionTarget() returns a valid TGameObject pointer (uses _Sys… |
 | `GetGUIRoot` | `00710248` | 13 | 265 | 0 | anonymous-named: GUI subsystem root. Chain: submanager.+0x58.+0x34.+0xcc. 270+ callers â every GUI* DWS function. Not… |
+| `_Collection_Add` | `0089dd90` | 44 | 259 | 1 | anonymous-named: Generic Add: grows capacity if needed (via FUN_0089e0c8), appends value, increments count, returns old… |
 | `_TList_GetItem` | `00424d50` | 39 | 257 | 1 | anonymous-named: Delphi TList.Items[index] â bounds-checked array access. Layout: param_1[0]=vtable, [1]=items_ptr, [… |
 | `GetCollectionItemByIndex` | `007061c8` | 154 | 254 | 2 | anonymous-named: Generic collection accessor: takes (root, index), returns item or 0. 270+ callers across many subsyste… |
 | `ValidatePlayerHandle` | `00706180` | 58 | 220 | 1 | anonymous-named: (handle is TPlayer) ? handle : 0. Same pattern as ValidateGameObjectHandle/StateMachineHandle, but for… |
 | `GetUIRootManager` | `007101f0` | 7 | 188 | 0 | anonymous-named: Returns *(submanager + 0x58) + 0x34. This is the base GUI/UI submanager from which GUI root, Sound man… |
+| `_PChar_NullToEmpty` | `004058c0` | 11 | 187 | 0 | anonymous-named: Returns param if non-null, else &DAT_004058c5 (static empty string). Used by API wrappers (LoadLibrary… |
+| `_Vector_Subtract3` | `004a2504` | 25 | 174 | 0 | anonymous-named: 3D vector subtraction: dst[i] = a[i] - b[i] for i=0..2. 174+ callers. |
+| `_Collection_Create` | `0089dd0c` | 64 | 154 | 3 | anonymous-named: Generic constructor for the same collection: +0x18 = 1, +0x14 grow_amount = 16, FUN_0089d73c inits sto… |
+| `_Vector_Init3Reversed` | `004a2144` | 24 | 154 | 0 | anonymous-named: Initialise 3D vector from 3 floats passed in REVERSE order on stack (Delphi convention): dst[0]=p6, ds… |
+| `_Collection_HighIndex` | `00406b7c` | 7 | 151 | 1 | anonymous-named: Returns Count-1 for a collection (Delphi High(Items)). Wraps FUN_00406b74 and subtracts 1. 151+ caller… |
+| `_ParserCollection_Count` | `008959b0` | 7 | 142 | 0 | anonymous-named: Like _Collection_Count but for the Parser-class collection: items at obj.+0xc, count at +0xc of that.… |
 | `SendMessageA` | `00408d2c` | 6 | 139 | 0 |  |
+| `_ParserCollection_GetItem` | `00895d5c` | 19 | 137 | 1 | anonymous-named: Like _Collection_GetItem but for the Parser collection: items at obj.+0xc. Used by ParserGet*ByIndex. |
 | `_LoadStringResourceA` | `00407ae0` | 87 | 129 | 4 | anonymous-named: Wraps WinAPI LoadStringA â load string from resource by ID into buffer. Used in locale-loading paths. |
+| `_Collection_GetItemBounded` | `008990a4` | 39 | 125 | 2 | anonymous-named: Bounds-checked Items[i] for a _Collection-like object: if 0 <= idx < count, returns items[idx]; else r… |
+| `_Vector_Scale3` | `004a368c` | 32 | 124 | 0 | anonymous-named: 3D vector scale: dst[i] = src[i] * scalar. 124+ callers. |
 | `_TObject_AfterConstruction` | `00404954` | 15 | 121 | 0 | anonymous-named: Calls vtable[-0x18] if param>=1 â Delphi 'AfterConstruction' hook (analogous to C++ post-ctor). |
+| `_Vector_Add3` | `004a2338` | 25 | 119 | 0 | anonymous-named: 3D vector addition: dst[i] = a[i] + b[i]. 119+ callers. |
+| `_TGameObject_GetChildCount` | `004c9d90` | 14 | 114 | 0 | anonymous-named: Returns child count of TGameObject: if go.+0x60 is non-null, returns its count (+0xc); else 0. 114+ ca… |
 | `GetCameraManager` | `00710280` | 18 | 112 | 1 | anonymous-named: Live Camera state manager. Chain accessor on submanager. Used by all GetCamera*/SetCamera* DWS functio… |
+| `_TGameObject_GetChildByIndex` | `004c9d70` | 31 | 95 | 1 | anonymous-named: Returns child GameObject at index i: if go.+0x60 (children-list) is non-null, delegates to _Collection… |
+| `_Vector_Init3Reversed_Alt` | `004a2188` | 24 | 95 | 0 | anonymous-named: Identical body to _Vector_Init3Reversed (0x004a2144) â duplicate function not merged by linker. dst[… |
+| `_Vector_Init4Reversed` | `004a21e8` | 30 | 91 | 0 | anonymous-named: Initialise 4D vector dst from 4 floats passed in REVERSE order: dst[0]=p7, dst[1]=p6, dst[2]=p5, dst[3… |
 | `thunk_FUN_004058cc` | `00405918` | 5 | 79 | 0 |  |
 | `_Behaviour_GetBaseObject` | `004cc5c8` | 14 | 76 | 0 | anonymous-named: Return the TGameObject that owns this behaviour. Used by GetBehaviourBaseObject. |
 | `glBegin` | `004afc6c` | 6 | 72 | 0 |  |
@@ -4206,6 +4224,37 @@
 | `SetDecalTexRollAngleByHandle` | `006b4400` | 32 | 0 | 3 | DWS-native: procedure SetDecalTexRollAngleByHandle(dechnd: Integer; texrollangle: Float) |
 | `SetDecalVisibleByHandle` | `006b63b8` | 32 | 0 | 2 | DWS-native: procedure SetDecalVisibleByHandle(dechnd: Integer; visible: Boolean) |
 
+## `_rtl/system` <a id='_rtlsystem'></a>
+
+| Имя | Addr | Размер | Callers | Callees | Описание |
+|---|---|---:|---:|---:|---|
+| `_System_LStrClr` | `00405400` | 35 | 1708 | 1 | anonymous-named: Delphi RTL System._LStrClr: clear AnsiString pointed to by param_1, decrement refcount at (str - 8), f… |
+| `_System_LStrAsg` | `00405454` | 67 | 1364 | 3 | anonymous-named: Delphi RTL System._LStrAsg: assign AnsiString src to *dest with refcount management. If src refcount i… |
+| `_System_IsClass` | `0040470c` | 33 | 739 | 1 | anonymous-named: Delphi RTL System.@IsClass: 'Obj is TClass' check. Returns non-zero if Obj's vtable matches TClass (or… |
+| `_System_FinalizeRecord` | `00404944` | 14 | 729 | 0 | anonymous-named: Delphi RTL record-finalize helper: calls vtable[-0x1c] = vmtFinalize on the object. Used in countless… |
+| `_System_LStrArrayClr` | `00405424` | 47 | 667 | 1 | anonymous-named: Loop variant of _System_LStrClr â clears an array of AnsiStrings with refcount decrement. Takes (arr… |
+| `_System_LStrLen` | `004056c0` | 8 | 382 | 0 | anonymous-named: Delphi RTL System.Length(AnsiString): returns *(s-4), 0 if nil. 382+ callers. |
+| `_System_LStrAddRef` | `004058b0` | 15 | 370 | 0 | anonymous-named: Atomic refcount increment for AnsiString (only if refcount >= 0, i.e. heap-allocated, not const). ~260… |
+| `_System_FinallyHandler` | `00404544` | 32 | 351 | 2 | anonymous-named: SEH 'finally' wrapper for Delphi try-finally. Calls _System_InitializeRecord and FUN_004048ec for unwi… |
+| `_System_LStrEqu` | `0040be30` | 35 | 343 | 1 | anonymous-named: AnsiString equality check. Returns 1 if equal, 0 otherwise. Compares length-prefix at (-4) first, then… |
+| `_System_AssertNotNull` | `00404d54` | 39 | 185 | 1 | anonymous-named: Delphi RTL: if param == 0, raises exception 0xd8 (object reference is nil); else dispatches via DAT_00… |
+| `_System_IntfCopy` | `00405498` | 41 | 173 | 1 | anonymous-named: Delphi RTL interface-assignment with refcount: LOCK-prefixed atomic refcount inc on src, atomic swap i… |
+| `_System_RoundFloatToInt` | `004a6a5c` | 16 | 159 | 0 | anonymous-named: Returns (int)ROUND(float) â Delphi RTL ROUND intrinsic (banker's). 159+ callers. |
+| `_System_WStrClr` | `00405b48` | 21 | 130 | 1 | anonymous-named: Delphi RTL WideString clear: if *param != NULL, SysFreeString it and set *param = NULL. WideString ref… |
+| `_System_LStrConcat` | `0040570c` | 48 | 121 | 2 | anonymous-named: Delphi RTL AnsiString concatenation with refcount management. Handles alias-aware merge of param_2 + p… |
+| `_System_LStrSubStr` | `00405920` | 63 | 101 | 2 | anonymous-named: Delphi RTL AnsiString System.Copy(s, start, len). Boundary-checked substring copy with refcount. 101+… |
+| `_System_MoveMem` | `00403104` | 64 | 98 | 0 | anonymous-named: Delphi RTL System.Move (memcpy with direction detection): copies param_3 bytes from param_1 to param_2… |
+| `_System_FillMem` | `004039ec` | 31 | 94 | 0 | anonymous-named: Delphi RTL System.FillChar: writes byte param_3 to param_2 bytes starting at param_1. Uses 4-byte dwor… |
+| `_System_FreeMem` | `00402eac` | 32 | 92 | 2 | anonymous-named: Delphi RTL System.FreeMem: calls PTR_FUN_008f2048 (FastMM free hook); raises InvalidPointer via FUN_00… |
+| `_System_AllocMem` | `00402e7c` | 45 | 91 | 2 | anonymous-named: Delphi RTL System.GetMem allocator: calls PTR_FUN_008f2044 (FastMM allocator hook); raises OutOfMemory… |
+| `_System_Random` | `00403a28` | 39 | 34 | 0 | anonymous-named: Delphi RTL System._Random â the 32-bit LCG that mutates the global RandSeed (DAT_009048d4/d8) and re… |
+| `_System_Mul64` | `00406718` | 35 | 12 | 0 | anonymous-named: Delphi RTL 64-bit multiplication helper (System unit). Takes (mul_low, mul_high, ?, a_low, a_high), re… |
+| `_System_Add64` | `004067b8` | 122 | 9 | 0 | anonymous-named: Delphi RTL 64-bit addition helper. Takes (a_low, a_high), returns 64-bit sum in EDX:EAX with carry pro… |
+| `_System_PackInt64` | `008484ac` | 34 | 8 | 0 | anonymous-named: Delphi RTL helper for packing two 32-bit halves into an Int64 in EDX:EAX (low + high -> Int64). |
+| `_System_UnpackInt64` | `008484d0` | 17 | 5 | 0 | anonymous-named: Delphi RTL helper for unpacking an Int64 in EDX:EAX into two 32-bit halves stored via var-pointer argu… |
+| `_System_BeginThread` | `004053b4` | 66 | 1 | 2 | anonymous-named: Delphi RTL System.BeginThread: malloc'ate {user_proc, user_param}, call CreateThread with universal _S… |
+| `_System_ThreadWrapper` | `0040537c` | 54 | 0 | 2 | anonymous-named: Delphi RTL universal CreateThread entry point. Reads {user_proc, user_param} from the heap struct allo… |
+
 ## `fow` <a id='fow'></a>
 
 | Имя | Addr | Размер | Callers | Callees | Описание |
@@ -4901,26 +4950,6 @@
 | `WideStringLoadWideLocaleTableListItemByIndex` | `0060ec38` | 108 | 0 | 5 | DWS-native: procedure WideStringLoadWideLocaleTableListItemByIndex(argres, ind: Integer; const skey: String) |
 | `WideStringReplace` | `0060f134` | 175 | 0 | 4 | DWS-native: procedure WideStringReplace(argres: Integer; argsource: Integer; argwhat: Integer; argwith: Integer) |
 | `WideStringToString` | `0060f21c` | 46 | 0 | 2 | DWS-native: function WideStringToString(arg, codepage: Integer): String |
-
-## `_rtl/system` <a id='_rtlsystem'></a>
-
-| Имя | Addr | Размер | Callers | Callees | Описание |
-|---|---|---:|---:|---:|---|
-| `_System_LStrClr` | `00405400` | 35 | 1708 | 1 | anonymous-named: Delphi RTL System._LStrClr: clear AnsiString pointed to by param_1, decrement refcount at (str - 8), f… |
-| `_System_LStrAsg` | `00405454` | 67 | 1364 | 3 | anonymous-named: Delphi RTL System._LStrAsg: assign AnsiString src to *dest with refcount management. If src refcount i… |
-| `_System_IsClass` | `0040470c` | 33 | 739 | 1 | anonymous-named: Delphi RTL System.@IsClass: 'Obj is TClass' check. Returns non-zero if Obj's vtable matches TClass (or… |
-| `_System_FinalizeRecord` | `00404944` | 14 | 729 | 0 | anonymous-named: Delphi RTL record-finalize helper: calls vtable[-0x1c] = vmtFinalize on the object. Used in countless… |
-| `_System_LStrArrayClr` | `00405424` | 47 | 667 | 1 | anonymous-named: Loop variant of _System_LStrClr â clears an array of AnsiStrings with refcount decrement. Takes (arr… |
-| `_System_LStrAddRef` | `004058b0` | 15 | 370 | 0 | anonymous-named: Atomic refcount increment for AnsiString (only if refcount >= 0, i.e. heap-allocated, not const). ~260… |
-| `_System_FinallyHandler` | `00404544` | 32 | 351 | 2 | anonymous-named: SEH 'finally' wrapper for Delphi try-finally. Calls _System_InitializeRecord and FUN_004048ec for unwi… |
-| `_System_LStrEqu` | `0040be30` | 35 | 343 | 1 | anonymous-named: AnsiString equality check. Returns 1 if equal, 0 otherwise. Compares length-prefix at (-4) first, then… |
-| `_System_Random` | `00403a28` | 39 | 34 | 0 | anonymous-named: Delphi RTL System._Random â the 32-bit LCG that mutates the global RandSeed (DAT_009048d4/d8) and re… |
-| `_System_Mul64` | `00406718` | 35 | 12 | 0 | anonymous-named: Delphi RTL 64-bit multiplication helper (System unit). Takes (mul_low, mul_high, ?, a_low, a_high), re… |
-| `_System_Add64` | `004067b8` | 122 | 9 | 0 | anonymous-named: Delphi RTL 64-bit addition helper. Takes (a_low, a_high), returns 64-bit sum in EDX:EAX with carry pro… |
-| `_System_PackInt64` | `008484ac` | 34 | 8 | 0 | anonymous-named: Delphi RTL helper for packing two 32-bit halves into an Int64 in EDX:EAX (low + high -> Int64). |
-| `_System_UnpackInt64` | `008484d0` | 17 | 5 | 0 | anonymous-named: Delphi RTL helper for unpacking an Int64 in EDX:EAX into two 32-bit halves stored via var-pointer argu… |
-| `_System_BeginThread` | `004053b4` | 66 | 1 | 2 | anonymous-named: Delphi RTL System.BeginThread: malloc'ate {user_proc, user_param}, call CreateThread with universal _S… |
-| `_System_ThreadWrapper` | `0040537c` | 54 | 0 | 2 | anonymous-named: Delphi RTL universal CreateThread entry point. Reads {user_proc, user_param} from the heap struct allo… |
 
 ## `parser/set` <a id='parserset'></a>
 

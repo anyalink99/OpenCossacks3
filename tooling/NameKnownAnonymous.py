@@ -545,6 +545,109 @@ NAMES = [
      "section (+0x4c), priority HIGHEST. Has its own work queue. "
      "FreeOnTerminate=1."),
 
+    # === Phase 13: Top-N anonymous by callers (RTL + collection patterns) ===
+    # Each of these appears in 100-770 call sites. Naming yields the biggest
+    # visual-cleanup-per-effort ratio of this session.
+    ("0x004048ec", "_TObject_AfterConstructionFrame",
+     "Delphi RTL constructor-prologue SEH frame. If param_2 (init-instance "
+     "flag) >= 0, calls vtable[-0xc] = AfterConstruction. 770+ callers (every "
+     "TObject-descendant constructor)."),
+    ("0x004056c0", "_System_LStrLen",
+     "Delphi RTL System.Length(AnsiString): returns *(s-4), 0 if nil. 382+ callers."),
+    ("0x00425ddc", "_Collection_Count",
+     "Generic count getter for a TList-like collection-owner: returns "
+     "*(int*)(*(obj+8)+8). Pattern: obj has items-collection at +8, count at "
+     "+8 of that. 379+ callers — CountOf*/CountGroup* delegate here."),
+    ("0x0089df30", "_Collection_GetItem",
+     "Generic Items[i] for the same collection: returns (*(obj+8))[idx]. "
+     "333+ callers — *ByIndex DWS functions delegate here."),
+    ("0x0089dd90", "_Collection_Add",
+     "Generic Add: grows capacity if needed (via FUN_0089e0c8), appends value, "
+     "increments count, returns old count (insertion index). Collection layout: "
+     "+8 items, +0xc count, +0x10 capacity, +0x14 grow_amount."),
+    ("0x0089dd0c", "_Collection_Create",
+     "Generic constructor for the same collection: +0x18 = 1, +0x14 "
+     "grow_amount = 16, FUN_0089d73c inits storage."),
+    ("0x00404d54", "_System_AssertNotNull",
+     "Delphi RTL: if param == 0, raises exception 0xd8 (object reference is "
+     "nil); else dispatches via DAT_008fd014. 185+ callers."),
+    ("0x004058c0", "_PChar_NullToEmpty",
+     "Returns param if non-null, else &DAT_004058c5 (static empty string). "
+     "Used by API wrappers (LoadLibrary, GetProcAddress, OpenURL) to avoid "
+     "passing NULL to WinAPI expecting PChar."),
+    ("0x00405498", "_System_IntfCopy",
+     "Delphi RTL interface-assignment with refcount: LOCK-prefixed atomic "
+     "refcount inc on src, atomic swap into dest, LOCK-dec + Free old dest "
+     "if zero. 173+ callers — every interface field assignment."),
+    ("0x004a2504", "_Vector_Subtract3",
+     "3D vector subtraction: dst[i] = a[i] - b[i] for i=0..2. 174+ callers."),
+    ("0x004a6a5c", "_System_RoundFloatToInt",
+     "Returns (int)ROUND(float) — Delphi RTL ROUND intrinsic (banker's). "
+     "159+ callers."),
+    ("0x004a2144", "_Vector_Init3Reversed",
+     "Initialise 3D vector from 3 floats passed in REVERSE order on stack "
+     "(Delphi convention): dst[0]=p6, dst[1]=p5, dst[2]=p4. 154+ callers."),
+    ("0x00406b7c", "_Collection_HighIndex",
+     "Returns Count-1 for a collection (Delphi High(Items)). Wraps "
+     "FUN_00406b74 and subtracts 1. 151+ callers."),
+    ("0x008959b0", "_ParserCollection_Count",
+     "Like _Collection_Count but for the Parser-class collection: items at "
+     "obj.+0xc, count at +0xc of that. Used by all ParserGet*Count/index."),
+    ("0x00895d5c", "_ParserCollection_GetItem",
+     "Like _Collection_GetItem but for the Parser collection: items at "
+     "obj.+0xc. Used by ParserGet*ByIndex."),
+    ("0x004c9d70", "_TGameObject_GetChildByIndex",
+     "Returns child GameObject at index i: if go.+0x60 (children-list) is "
+     "non-null, delegates to _Collection_GetItem. 114+ callers — TGameObject "
+     "hierarchy traversal."),
+    ("0x004c9d90", "_TGameObject_GetChildCount",
+     "Returns child count of TGameObject: if go.+0x60 is non-null, returns "
+     "its count (+0xc); else 0. 114+ callers."),
+
+    # === Phase 13b: more top-N anonymous (second pass through top-50) ===
+    ("0x00405b48", "_System_WStrClr",
+     "Delphi RTL WideString clear: if *param != NULL, SysFreeString it and "
+     "set *param = NULL. WideString refcount management via COM BSTR. "
+     "130+ callers."),
+    ("0x008990a4", "_Collection_GetItemBounded",
+     "Bounds-checked Items[i] for a _Collection-like object: if 0 <= idx < "
+     "count, returns items[idx]; else returns 0. 125+ callers."),
+    ("0x0040570c", "_System_LStrConcat",
+     "Delphi RTL AnsiString concatenation with refcount management. Handles "
+     "alias-aware merge of param_2 + param_3 into *param_1 (4 cases: src1=nil, "
+     "src2=nil, src1==dst, src2==dst, all-distinct). 121+ callers."),
+    ("0x004a368c", "_Vector_Scale3",
+     "3D vector scale: dst[i] = src[i] * scalar. 124+ callers."),
+    ("0x004a2338", "_Vector_Add3",
+     "3D vector addition: dst[i] = a[i] + b[i]. 119+ callers."),
+    ("0x00405920", "_System_LStrSubStr",
+     "Delphi RTL AnsiString System.Copy(s, start, len). Boundary-checked "
+     "substring copy with refcount. 101+ callers (DWS SubStr delegates here)."),
+    ("0x00403104", "_System_MoveMem",
+     "Delphi RTL System.Move (memcpy with direction detection): copies "
+     "param_3 bytes from param_1 to param_2. Handles overlapping src/dst by "
+     "iterating backward when needed. Confirmed: DWS MoveMem wraps this."),
+    ("0x00402e7c", "_System_AllocMem",
+     "Delphi RTL System.GetMem allocator: calls PTR_FUN_008f2044 (FastMM "
+     "allocator hook); raises OutOfMemory via FUN_00403064(1) on NULL. "
+     "Confirmed: DWS GetMem wraps this. 91+ callers."),
+    ("0x004039ec", "_System_FillMem",
+     "Delphi RTL System.FillChar: writes byte param_3 to param_2 bytes "
+     "starting at param_1. Uses 4-byte dword writes then byte-tail. "
+     "Confirmed: DWS FillMem wraps this. 94+ callers."),
+    ("0x00402eac", "_System_FreeMem",
+     "Delphi RTL System.FreeMem: calls PTR_FUN_008f2048 (FastMM free hook); "
+     "raises InvalidPointer via FUN_00403064(2) on non-zero result. "
+     "Confirmed: DWS FreeMem wraps this. 92+ callers."),
+    ("0x004a2188", "_Vector_Init3Reversed_Alt",
+     "Identical body to _Vector_Init3Reversed (0x004a2144) — duplicate "
+     "function not merged by linker. dst[0]=p6, dst[1]=p5, dst[2]=p4. "
+     "95+ callers prefer this address."),
+    ("0x004a21e8", "_Vector_Init4Reversed",
+     "Initialise 4D vector dst from 4 floats passed in REVERSE order: "
+     "dst[0]=p7, dst[1]=p6, dst[2]=p5, dst[3]=p4. Used for RGBA colours, "
+     "4-component uniforms. 91+ callers."),
+
     # === Delphi RTL System.Random (the classical 32-bit LCG) ===
     # IMPORTANT: this mutates DAT_008f2008 (System.RandSeed),
     # NOT DAT_009048d4 (which is the SetRandomKey/RandomExt 64-bit seed).
