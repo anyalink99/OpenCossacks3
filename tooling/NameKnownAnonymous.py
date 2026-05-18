@@ -195,6 +195,58 @@ NAMES = [
     ("0x004c49a8", "BehaviourListAppendIndex",
      "Append (list_ptr, index_or_existing) to behaviour list."),
 
+    # === Phase 4: stream write primitives (EconomyPackage layer) ===
+    # Stream object layout:
+    #   +0x08  data buffer ptr
+    #   +0x0c  current position/size
+    #   +0x14  bitfield accumulator byte
+    #   +0x15  bitfield mask byte
+    ("0x005b4620", "_Stream_WriteBytes",
+     "Core stream-write primitive. Takes (stream, data_ptr, length). "
+     "Resizes via FUN_005b4334 if needed, copies bytes to "
+     "stream.buffer+stream.pos. All higher-level Write* primitives "
+     "delegate here."),
+    ("0x005b4760", "_Stream_WriteByteVal",
+     "Write 1 byte from value parameter (wraps to local then "
+     "_Stream_WriteBytes). Used by RecordCustomWriteBoolean."),
+    ("0x005b4838", "_Stream_WriteByteDirect",
+     "Write 1 byte directly. Used by RecordCustomWriteByte and as the "
+     "bitfield-flush target."),
+    ("0x005b4774", "_Stream_WriteUint32",
+     "Write 4 bytes (Integer). Used by RecordCustomWriteInteger."),
+    ("0x005b4788", "_Stream_WriteInt24",
+     "Write 3 bytes (Int24 nonstandard length). Used by "
+     "RecordCustomWriteInt24."),
+    ("0x005b468c", "_Stream_WriteFloat",
+     "Write 4 bytes (Float). Used by RecordCustomWriteFloat."),
+    ("0x005b4568", "_Stream_BeginBitfieldWrite",
+     "Reset bitfield accumulator (+0x14) and mask (+0x15) to 0. Begins "
+     "a bit-packing run."),
+    ("0x005b4574", "_Stream_EndBitfieldWrite",
+     "Flush bitfield accumulator: if mask != 0 (have pending bits), "
+     "writes the accumulator byte via _Stream_WriteByteDirect."),
+    ("0x005b4874", "_Stream_WriteBit",
+     "Set/clear bit in accumulator based on param_2. Auto-flushes when "
+     "mask wraps (8 bits filled)."),
+
+    # === Phase 4: PathDataThread inner accessors ===
+    # All take (outer_thread_obj), read inner at outer+0x58.
+    # Inner thread layout:
+    #   +0x0e   is_suspended (bool/byte)
+    #   +0x58   priority field
+    ("0x007d761c", "_PathThread_GetCount",
+     "Read thread count via FUN_0084e098(inner). Returns 0 if inner null."),
+    ("0x007d74f4", "_PathThread_Suspend",
+     "Call FUN_0042e280 on inner if it's not already suspended (inner+0xe == 0)."),
+    ("0x007d750c", "_PathThread_Resume",
+     "Call FUN_0042e2ec on inner if it IS suspended (inner+0xe != 0)."),
+    ("0x007d75a8", "_PathThread_IsSuspended",
+     "Returns the byte at inner+0xe — the suspended flag."),
+    ("0x007d7598", "_PathThread_Terminate",
+     "Call FUN_0084e1d0(inner) — terminate the thread cleanly."),
+    ("0x007d75b8", "_PathThread_Clean",
+     "Call FUN_0084e1f8(inner) — clear pending tasks."),
+
     # === Delphi RTL helpers (64-bit math on 32-bit ISA) ===
     ("0x00406718", "_System_Mul64",
      "Delphi RTL 64-bit multiplication helper (System unit). "

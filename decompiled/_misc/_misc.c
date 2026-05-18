@@ -2837,7 +2837,7 @@ char * __stdcall ExtractFilePath(char *afile)
 
 
 // --- FastClearPlayers  @00699f90  body=32  c=0/2 ---
-//   callees: FUN_007d75b8, GetDMScriptRoot
+//   callees: GetDMScriptRoot, _PathThread_Clean
 
 
 /* DWS-native: procedure FastClearPlayers(const pathdatathreadsafeclean: Boolean) */
@@ -2849,7 +2849,7 @@ void __stdcall FastClearPlayers(bool pathdatathreadsafeclean)
   
   if (pathdatathreadsafeclean) {
     puVar1 = GetDMScriptRoot();
-    FUN_007d75b8(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4));
+    _PathThread_Clean(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4));
   }
   return;
 }

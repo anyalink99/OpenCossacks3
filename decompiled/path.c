@@ -21,7 +21,7 @@
 // =============================================================== //
 
 // --- PathDataThreadCount  @0068b1a4  body=20  c=0/2 ---
-//   callees: FUN_007d761c, GetDMScriptRoot
+//   callees: GetDMScriptRoot, _PathThread_GetCount
 
 
 /* DWS-native: function PathDataThreadCount : Integer */
@@ -33,7 +33,7 @@ int __stdcall PathDataThreadCount(void)
   int iVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007d761c(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4));
+  iVar2 = _PathThread_GetCount(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4));
   return iVar2;
 }
 
@@ -107,7 +107,7 @@ void __stdcall PathDataThreadMinPriority(int val)
 
 
 // --- PathDataThreadResume  @0068b074  body=20  c=0/2 ---
-//   callees: FUN_007d750c, GetDMScriptRoot
+//   callees: GetDMScriptRoot, _PathThread_Resume
 
 
 /* DWS-native: procedure PathDataThreadResume */
@@ -118,13 +118,13 @@ void __stdcall PathDataThreadResume(void)
   undefined *puVar1;
   
   puVar1 = GetDMScriptRoot();
-  FUN_007d750c(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4));
+  _PathThread_Resume(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4));
   return;
 }
 
 
 // --- PathDataThreadSafeClean  @0068b0b0  body=20  c=0/2 ---
-//   callees: FUN_007d75b8, GetDMScriptRoot
+//   callees: GetDMScriptRoot, _PathThread_Clean
 
 
 /* DWS-native: procedure PathDataThreadSafeClean */
@@ -135,7 +135,7 @@ void __stdcall PathDataThreadSafeClean(void)
   undefined *puVar1;
   
   puVar1 = GetDMScriptRoot();
-  FUN_007d75b8(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4));
+  _PathThread_Clean(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4));
   return;
 }
 
@@ -192,7 +192,7 @@ void __stdcall PathDataThreadStaticPriority(int val)
 
 
 // --- PathDataThreadSuspend  @0068b088  body=20  c=0/2 ---
-//   callees: FUN_007d74f4, GetDMScriptRoot
+//   callees: GetDMScriptRoot, _PathThread_Suspend
 
 
 /* DWS-native: procedure PathDataThreadSuspend */
@@ -203,13 +203,13 @@ void __stdcall PathDataThreadSuspend(void)
   undefined *puVar1;
   
   puVar1 = GetDMScriptRoot();
-  FUN_007d74f4(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4));
+  _PathThread_Suspend(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4));
   return;
 }
 
 
 // --- PathDataThreadSuspended  @0068b09c  body=20  c=0/2 ---
-//   callees: FUN_007d75a8, GetDMScriptRoot
+//   callees: GetDMScriptRoot, _PathThread_IsSuspended
 
 
 /* DWS-native: function PathDataThreadSuspended : Boolean */
@@ -221,13 +221,13 @@ bool __stdcall PathDataThreadSuspended(void)
   undefined *puVar2;
   
   puVar2 = GetDMScriptRoot();
-  uVar1 = FUN_007d75a8(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4));
+  uVar1 = _PathThread_IsSuspended(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4));
   return (bool)uVar1;
 }
 
 
 // --- PathDataThreadTerminate  @0068b060  body=20  c=0/2 ---
-//   callees: FUN_007d7598, GetDMScriptRoot
+//   callees: GetDMScriptRoot, _PathThread_Terminate
 
 
 /* DWS-native: procedure PathDataThreadTerminate */
@@ -238,7 +238,7 @@ void __stdcall PathDataThreadTerminate(void)
   undefined *puVar1;
   
   puVar1 = GetDMScriptRoot();
-  FUN_007d7598(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4));
+  _PathThread_Terminate(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4));
   return;
 }
 

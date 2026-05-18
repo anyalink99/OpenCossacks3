@@ -702,7 +702,7 @@ ushort __stdcall RecordCustomReadWord(void)
 
 
 // --- RecordCustomWriteBeginBitFields  @00685e14  body=46  c=0/2 ---
-//   callees: FUN_005b4568, GetDMScriptRoot
+//   callees: GetDMScriptRoot, _Stream_BeginBitfieldWrite
 
 
 /* DWS-native: function RecordCustomWriteBeginBitFields: Boolean */
@@ -716,7 +716,8 @@ bool __stdcall RecordCustomWriteBeginBitFields(void)
   puVar2 = GetDMScriptRoot();
   if (*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118) != 0) {
     puVar2 = GetDMScriptRoot();
-    uVar1 = FUN_005b4568(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118));
+    uVar1 = _Stream_BeginBitfieldWrite
+                      (*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118));
     return (bool)uVar1;
   }
   return false;
@@ -724,7 +725,7 @@ bool __stdcall RecordCustomWriteBeginBitFields(void)
 
 
 // --- RecordCustomWriteBit  @00685e44  body=56  c=0/2 ---
-//   callees: FUN_005b4874, GetDMScriptRoot
+//   callees: GetDMScriptRoot, _Stream_WriteBit
 
 
 /* DWS-native: function RecordCustomWriteBit(const value: Boolean): Boolean */
@@ -741,14 +742,15 @@ bool __stdcall RecordCustomWriteBit(bool value)
   }
   else {
     puVar2 = GetDMScriptRoot();
-    uVar1 = FUN_005b4874(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118),value);
+    uVar1 = _Stream_WriteBit(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118),value
+                            );
   }
   return (bool)uVar1;
 }
 
 
 // --- RecordCustomWriteBoolean  @0068603c  body=56  c=0/2 ---
-//   callees: FUN_005b4760, GetDMScriptRoot
+//   callees: GetDMScriptRoot, _Stream_WriteByteVal
 
 
 /* DWS-native: function RecordCustomWriteBoolean(const value: Boolean): Boolean */
@@ -765,14 +767,15 @@ bool __stdcall RecordCustomWriteBoolean(bool value)
   }
   else {
     puVar2 = GetDMScriptRoot();
-    uVar1 = FUN_005b4760(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118),value);
+    uVar1 = _Stream_WriteByteVal
+                      (*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118),value);
   }
   return (bool)uVar1;
 }
 
 
 // --- RecordCustomWriteBuffer  @006860ec  body=59  c=0/2 ---
-//   callees: FUN_005b4620, GetDMScriptRoot
+//   callees: GetDMScriptRoot, _Stream_WriteBytes
 
 
 /* DWS-native: function RecordCustomWriteBuffer(var buff: Pointer; const buffsize: Integer): Boolean
@@ -790,15 +793,15 @@ bool __stdcall RecordCustomWriteBuffer(undefined **buff,int buffsize)
   }
   else {
     puVar2 = GetDMScriptRoot();
-    uVar1 = FUN_005b4620(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118),buff,
-                         buffsize);
+    uVar1 = _Stream_WriteBytes(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118),
+                               buff,buffsize);
   }
   return (bool)uVar1;
 }
 
 
 // --- RecordCustomWriteByte  @00686004  body=56  c=0/2 ---
-//   callees: FUN_005b4838, GetDMScriptRoot
+//   callees: GetDMScriptRoot, _Stream_WriteByteDirect
 
 
 /* DWS-native: function RecordCustomWriteByte(const value: Byte): Boolean */
@@ -815,14 +818,15 @@ bool __stdcall RecordCustomWriteByte(byte value)
   }
   else {
     puVar2 = GetDMScriptRoot();
-    uVar1 = FUN_005b4838(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118),value);
+    uVar1 = _Stream_WriteByteDirect
+                      (*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118),value);
   }
   return (bool)uVar1;
 }
 
 
 // --- RecordCustomWriteEndBitFields  @00685e7c  body=46  c=0/2 ---
-//   callees: FUN_005b4574, GetDMScriptRoot
+//   callees: GetDMScriptRoot, _Stream_EndBitfieldWrite
 
 
 /* DWS-native: function RecordCustomWriteEndBitFields: Boolean */
@@ -836,7 +840,8 @@ bool __stdcall RecordCustomWriteEndBitFields(void)
   puVar2 = GetDMScriptRoot();
   if (*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118) != 0) {
     puVar2 = GetDMScriptRoot();
-    uVar1 = FUN_005b4574(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118));
+    uVar1 = _Stream_EndBitfieldWrite
+                      (*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118));
     return (bool)uVar1;
   }
   return false;
@@ -844,7 +849,7 @@ bool __stdcall RecordCustomWriteEndBitFields(void)
 
 
 // --- RecordCustomWriteFloat  @00686074  body=56  c=0/2 ---
-//   callees: FUN_005b468c, GetDMScriptRoot
+//   callees: GetDMScriptRoot, _Stream_WriteFloat
 
 
 /* DWS-native: function RecordCustomWriteFloat(const value: Float): Boolean */
@@ -863,15 +868,15 @@ bool __stdcall RecordCustomWriteFloat(float value)
   }
   else {
     puVar2 = GetDMScriptRoot();
-    uVar1 = FUN_005b468c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118),
-                         extraout_EDX,extraout_ECX,value);
+    uVar1 = _Stream_WriteFloat(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118),
+                               extraout_EDX,extraout_ECX,value);
   }
   return (bool)uVar1;
 }
 
 
 // --- RecordCustomWriteInt24  @00685f54  body=56  c=0/2 ---
-//   callees: FUN_005b4788, GetDMScriptRoot
+//   callees: GetDMScriptRoot, _Stream_WriteInt24
 
 
 /* DWS-native: function RecordCustomWriteInt24(const value: Integer): Boolean */
@@ -888,14 +893,15 @@ bool __stdcall RecordCustomWriteInt24(int value)
   }
   else {
     puVar2 = GetDMScriptRoot();
-    uVar1 = FUN_005b4788(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118),value);
+    uVar1 = _Stream_WriteInt24(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118),
+                               value);
   }
   return (bool)uVar1;
 }
 
 
 // --- RecordCustomWriteInteger  @00685f1c  body=56  c=0/2 ---
-//   callees: FUN_005b4774, GetDMScriptRoot
+//   callees: GetDMScriptRoot, _Stream_WriteUint32
 
 
 /* DWS-native: function RecordCustomWriteInteger(const value: Integer): Boolean */
@@ -912,7 +918,8 @@ bool __stdcall RecordCustomWriteInteger(int value)
   }
   else {
     puVar2 = GetDMScriptRoot();
-    uVar1 = FUN_005b4774(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118),value);
+    uVar1 = _Stream_WriteUint32(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x6c) + 0x118),
+                                value);
   }
   return (bool)uVar1;
 }
