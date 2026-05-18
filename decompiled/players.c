@@ -67,7 +67,7 @@ float __stdcall GetPlayersDistKoef(void)
 
 
 // --- GetPlayersGlobalStateMachineEnabled  @00698460  body=31  c=0/2 ---
-//   callees: FUN_00706180, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidatePlayerHandle
 
 
 /* DWS-native: function GetPlayersGlobalStateMachineEnabled(plhandle: Integer): Boolean */
@@ -76,16 +76,16 @@ bool __stdcall GetPlayersGlobalStateMachineEnabled(int plhandle)
 
 {
   undefined1 uVar1;
-  undefined *puVar2;
-  int iVar3;
+  undefined *root;
+  int iVar2;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706180(puVar2,plhandle);
-  if (iVar3 == 0) {
+  root = GetDMScriptRoot();
+  iVar2 = ValidatePlayerHandle(root,plhandle);
+  if (iVar2 == 0) {
     uVar1 = 0;
   }
   else {
-    uVar1 = *(undefined1 *)(iVar3 + 0x2c);
+    uVar1 = *(undefined1 *)(iVar2 + 0x2c);
   }
   return (bool)uVar1;
 }
@@ -241,7 +241,7 @@ void __stdcall SetPlayersDistKoef(float value)
 
 
 // --- SetPlayersGlobalStateMachineEnabled  @00698480  body=30  c=0/2 ---
-//   callees: FUN_00706180, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidatePlayerHandle
 
 
 /* DWS-native: procedure SetPlayersGlobalStateMachineEnabled(plhandle: Integer; enabled: boolean) */
@@ -249,13 +249,13 @@ void __stdcall SetPlayersDistKoef(float value)
 void __stdcall SetPlayersGlobalStateMachineEnabled(int plhandle,bool enabled)
 
 {
-  undefined *puVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(puVar1,plhandle);
-  if (iVar2 != 0) {
-    *(bool *)(iVar2 + 0x2c) = enabled;
+  root = GetDMScriptRoot();
+  iVar1 = ValidatePlayerHandle(root,plhandle);
+  if (iVar1 != 0) {
+    *(bool *)(iVar1 + 0x2c) = enabled;
   }
   return;
 }

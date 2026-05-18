@@ -17,7 +17,7 @@
 // =============================================================== //
 
 // --- GameObjectPCBAddPOByHandle  @00650bb8  body=91  c=0/5 ---
-//   callees: FUN_004c4a80, FUN_00614ea0, GetDMScriptRoot, GetGameObjectBehaviours, ValidateGameObjectHandle
+//   callees: BehaviourListAdd, FUN_00614ea0, GetDMScriptRoot, GetGameObjectBehaviours, ValidateGameObjectHandle
 
 
 /* DWS-native: function GameObjectPCBAddPOByHandle(gohandle: Integer; const go: Integer): Integer */
@@ -27,22 +27,21 @@ int __stdcall GameObjectPCBAddPOByHandle(int gohandle,int go)
 {
   undefined *puVar1;
   int iVar2;
-  undefined4 uVar3;
+  undefined *root;
   int in_ECX;
-  int iVar4;
   
   puVar1 = GetDMScriptRoot();
   iVar2 = ValidateGameObjectHandle(puVar1,gohandle);
-  iVar4 = 0;
+  puVar1 = (undefined *)0x0;
   if (iVar2 != 0) {
-    uVar3 = GetGameObjectBehaviours(iVar2);
-    iVar4 = FUN_004c4a80(uVar3,&PTR_FUN_00611de8);
+    puVar1 = (undefined *)GetGameObjectBehaviours(iVar2);
+    BehaviourListAdd(puVar1,(undefined *)&PTR_FUN_00611de8);
   }
-  if (iVar4 != 0) {
-    puVar1 = GetDMScriptRoot();
-    iVar2 = ValidateGameObjectHandle(puVar1,go);
+  if (puVar1 != (undefined *)0x0) {
+    root = GetDMScriptRoot();
+    iVar2 = ValidateGameObjectHandle(root,go);
     if (iVar2 != 0) {
-      FUN_00614ea0(iVar4,go);
+      FUN_00614ea0(puVar1,go);
     }
   }
   return in_ECX;
@@ -50,7 +49,7 @@ int __stdcall GameObjectPCBAddPOByHandle(int gohandle,int go)
 
 
 // --- GameObjectPCBClearPOByHandle  @00650c90  body=57  c=0/5 ---
-//   callees: FUN_004c4a80, FUN_00614ec4, GetDMScriptRoot, GetGameObjectBehaviours, ValidateGameObjectHandle
+//   callees: BehaviourListAdd, FUN_00614ec4, GetDMScriptRoot, GetGameObjectBehaviours, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure GameObjectPCBClearPOByHandle(gohandle: Integer) */
@@ -58,19 +57,17 @@ int __stdcall GameObjectPCBAddPOByHandle(int gohandle,int go)
 void __stdcall GameObjectPCBClearPOByHandle(int gohandle)
 
 {
-  undefined *root;
-  int iVar1;
+  undefined *puVar1;
   int iVar2;
-  undefined4 uVar3;
   
-  root = GetDMScriptRoot();
-  iVar1 = ValidateGameObjectHandle(root,gohandle);
-  iVar2 = 0;
-  if (iVar1 != 0) {
-    uVar3 = GetGameObjectBehaviours(iVar1);
-    iVar2 = FUN_004c4a80(uVar3,&PTR_FUN_00611de8);
-  }
+  puVar1 = GetDMScriptRoot();
+  iVar2 = ValidateGameObjectHandle(puVar1,gohandle);
+  puVar1 = (undefined *)0x0;
   if (iVar2 != 0) {
+    puVar1 = (undefined *)GetGameObjectBehaviours(iVar2);
+    BehaviourListAdd(puVar1,(undefined *)&PTR_FUN_00611de8);
+  }
+  if (puVar1 != (undefined *)0x0) {
     FUN_00614ec4();
   }
   return;
@@ -78,7 +75,7 @@ void __stdcall GameObjectPCBClearPOByHandle(int gohandle)
 
 
 // --- GameObjectPCBCountPOByHandle  @00650ccc  body=61  c=0/5 ---
-//   callees: FUN_004c4a80, FUN_00614ed0, GetDMScriptRoot, GetGameObjectBehaviours, ValidateGameObjectHandle
+//   callees: BehaviourListAdd, FUN_00614ed0, GetDMScriptRoot, GetGameObjectBehaviours, ValidateGameObjectHandle
 
 
 /* DWS-native: function GameObjectPCBCountPOByHandle(gohandle: Integer): Integer */
@@ -86,30 +83,28 @@ void __stdcall GameObjectPCBClearPOByHandle(int gohandle)
 int __stdcall GameObjectPCBCountPOByHandle(int gohandle)
 
 {
-  undefined *root;
-  int iVar1;
+  undefined *puVar1;
   int iVar2;
-  undefined4 uVar3;
   
-  root = GetDMScriptRoot();
-  iVar1 = ValidateGameObjectHandle(root,gohandle);
-  iVar2 = 0;
-  if (iVar1 != 0) {
-    uVar3 = GetGameObjectBehaviours(iVar1);
-    iVar2 = FUN_004c4a80(uVar3,&PTR_FUN_00611de8);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = ValidateGameObjectHandle(puVar1,gohandle);
+  puVar1 = (undefined *)0x0;
+  if (iVar2 != 0) {
+    puVar1 = (undefined *)GetGameObjectBehaviours(iVar2);
+    BehaviourListAdd(puVar1,(undefined *)&PTR_FUN_00611de8);
   }
-  if (iVar2 == 0) {
-    iVar1 = 0;
+  if (puVar1 == (undefined *)0x0) {
+    iVar2 = 0;
   }
   else {
-    iVar1 = FUN_00614ed0();
+    iVar2 = FUN_00614ed0();
   }
-  return iVar1;
+  return iVar2;
 }
 
 
 // --- GameObjectPCBDeletePOByHandle  @00650c14  body=60  c=0/5 ---
-//   callees: FUN_004c4a80, FUN_00614eac, GetDMScriptRoot, GetGameObjectBehaviours, ValidateGameObjectHandle
+//   callees: BehaviourListAdd, FUN_00614eac, GetDMScriptRoot, GetGameObjectBehaviours, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure GameObjectPCBDeletePOByHandle(gohandle: Integer; const index: Integer) */
@@ -117,27 +112,25 @@ int __stdcall GameObjectPCBCountPOByHandle(int gohandle)
 void __stdcall GameObjectPCBDeletePOByHandle(int gohandle,int index)
 
 {
-  undefined *root;
-  int iVar1;
+  undefined *puVar1;
   int iVar2;
-  undefined4 uVar3;
   
-  root = GetDMScriptRoot();
-  iVar1 = ValidateGameObjectHandle(root,gohandle);
-  iVar2 = 0;
-  if (iVar1 != 0) {
-    uVar3 = GetGameObjectBehaviours(iVar1);
-    iVar2 = FUN_004c4a80(uVar3,&PTR_FUN_00611de8);
-  }
+  puVar1 = GetDMScriptRoot();
+  iVar2 = ValidateGameObjectHandle(puVar1,gohandle);
+  puVar1 = (undefined *)0x0;
   if (iVar2 != 0) {
-    FUN_00614eac(iVar2,index);
+    puVar1 = (undefined *)GetGameObjectBehaviours(iVar2);
+    BehaviourListAdd(puVar1,(undefined *)&PTR_FUN_00611de8);
+  }
+  if (puVar1 != (undefined *)0x0) {
+    FUN_00614eac();
   }
   return;
 }
 
 
 // --- GameObjectPCBGetPOByHandle  @00650d68  body=70  c=0/5 ---
-//   callees: FUN_004c4a80, FUN_006148cc, GetDMScriptRoot, GetGameObjectBehaviours, ValidateGameObjectHandle
+//   callees: BehaviourListAdd, FUN_006148cc, GetDMScriptRoot, GetGameObjectBehaviours, ValidateGameObjectHandle
 
 
 /* DWS-native: function GameObjectPCBGetPOByHandle(gohandle: Integer; const index: integer): Integer
@@ -146,30 +139,28 @@ void __stdcall GameObjectPCBDeletePOByHandle(int gohandle,int index)
 int __stdcall GameObjectPCBGetPOByHandle(int gohandle,int index)
 
 {
-  undefined *root;
-  int iVar1;
-  undefined4 uVar2;
-  int iVar3;
+  undefined *puVar1;
+  int iVar2;
   
-  root = GetDMScriptRoot();
-  iVar1 = ValidateGameObjectHandle(root,gohandle);
-  iVar3 = 0;
-  if (iVar1 != 0) {
-    uVar2 = GetGameObjectBehaviours(iVar1);
-    iVar3 = FUN_004c4a80(uVar2,&PTR_FUN_00611de8);
+  puVar1 = GetDMScriptRoot();
+  iVar2 = ValidateGameObjectHandle(puVar1,gohandle);
+  puVar1 = (undefined *)0x0;
+  if (iVar2 != 0) {
+    puVar1 = (undefined *)GetGameObjectBehaviours(iVar2);
+    BehaviourListAdd(puVar1,(undefined *)&PTR_FUN_00611de8);
   }
-  if (iVar3 == 0) {
-    iVar1 = 0;
+  if (puVar1 == (undefined *)0x0) {
+    iVar2 = 0;
   }
   else {
-    iVar1 = FUN_006148cc(iVar3,index);
+    iVar2 = FUN_006148cc(puVar1,index);
   }
-  return iVar1;
+  return iVar2;
 }
 
 
 // --- GameObjectPCBIndexOfPOByHandle  @00650d0c  body=91  c=0/5 ---
-//   callees: FUN_004c4a80, FUN_00614ed8, GetDMScriptRoot, GetGameObjectBehaviours, ValidateGameObjectHandle
+//   callees: BehaviourListAdd, FUN_00614ed8, GetDMScriptRoot, GetGameObjectBehaviours, ValidateGameObjectHandle
 
 
 /* DWS-native: function GameObjectPCBIndexOfPOByHandle(gohandle: Integer; const go: Integer):
@@ -180,21 +171,20 @@ int __stdcall GameObjectPCBIndexOfPOByHandle(int gohandle,int go)
 {
   undefined *puVar1;
   int iVar2;
-  undefined4 uVar3;
-  int iVar4;
+  undefined *root;
   
   puVar1 = GetDMScriptRoot();
   iVar2 = ValidateGameObjectHandle(puVar1,gohandle);
-  iVar4 = 0;
+  puVar1 = (undefined *)0x0;
   if (iVar2 != 0) {
-    uVar3 = GetGameObjectBehaviours(iVar2);
-    iVar4 = FUN_004c4a80(uVar3,&PTR_FUN_00611de8);
+    puVar1 = (undefined *)GetGameObjectBehaviours(iVar2);
+    BehaviourListAdd(puVar1,(undefined *)&PTR_FUN_00611de8);
   }
-  if (iVar4 != 0) {
-    puVar1 = GetDMScriptRoot();
-    iVar2 = ValidateGameObjectHandle(puVar1,go);
+  if (puVar1 != (undefined *)0x0) {
+    root = GetDMScriptRoot();
+    iVar2 = ValidateGameObjectHandle(root,go);
     if (iVar2 != 0) {
-      iVar2 = FUN_00614ed8(iVar4,go);
+      iVar2 = FUN_00614ed8(puVar1,go);
       return iVar2;
     }
   }
@@ -203,7 +193,7 @@ int __stdcall GameObjectPCBIndexOfPOByHandle(int gohandle,int go)
 
 
 // --- GameObjectPCBRemovePOByHandle  @00650c50  body=64  c=0/5 ---
-//   callees: FUN_004c4a80, FUN_00614eb8, GetDMScriptRoot, GetGameObjectBehaviours, ValidateGameObjectHandle
+//   callees: BehaviourListAdd, FUN_00614eb8, GetDMScriptRoot, GetGameObjectBehaviours, ValidateGameObjectHandle
 
 
 /* DWS-native: function GameObjectPCBRemovePOByHandle(gohandle: Integer; const go: Integer): Integer
@@ -212,28 +202,26 @@ int __stdcall GameObjectPCBIndexOfPOByHandle(int gohandle,int go)
 int __stdcall GameObjectPCBRemovePOByHandle(int gohandle,int go)
 
 {
-  undefined *root;
-  int iVar1;
+  undefined *puVar1;
   int iVar2;
-  undefined4 uVar3;
   int unaff_ESI;
   
-  root = GetDMScriptRoot();
-  iVar1 = ValidateGameObjectHandle(root,gohandle);
-  iVar2 = 0;
-  if (iVar1 != 0) {
-    uVar3 = GetGameObjectBehaviours(iVar1);
-    iVar2 = FUN_004c4a80(uVar3,&PTR_FUN_00611de8);
-  }
+  puVar1 = GetDMScriptRoot();
+  iVar2 = ValidateGameObjectHandle(puVar1,gohandle);
+  puVar1 = (undefined *)0x0;
   if (iVar2 != 0) {
-    FUN_00614eb8(iVar2,go);
+    puVar1 = (undefined *)GetGameObjectBehaviours(iVar2);
+    BehaviourListAdd(puVar1,(undefined *)&PTR_FUN_00611de8);
+  }
+  if (puVar1 != (undefined *)0x0) {
+    FUN_00614eb8();
   }
   return unaff_ESI;
 }
 
 
 // --- GetGameObjectPCBFullProgressByHandle  @00650b7c  body=59  c=0/4 ---
-//   callees: FUN_004c4a80, GetDMScriptRoot, GetGameObjectBehaviours, ValidateGameObjectHandle
+//   callees: BehaviourListAdd, GetDMScriptRoot, GetGameObjectBehaviours, ValidateGameObjectHandle
 
 
 /* DWS-native: function GetGameObjectPCBFullProgressByHandle(gohandle: Integer): Boolean */
@@ -242,30 +230,28 @@ bool __stdcall GetGameObjectPCBFullProgressByHandle(int gohandle)
 
 {
   undefined1 uVar1;
-  undefined *root;
-  int iVar2;
+  undefined *puVar2;
   int iVar3;
-  undefined4 uVar4;
   
-  root = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(root,gohandle);
-  iVar3 = 0;
-  if (iVar2 != 0) {
-    uVar4 = GetGameObjectBehaviours(iVar2);
-    iVar3 = FUN_004c4a80(uVar4,&PTR_FUN_00611de8);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = ValidateGameObjectHandle(puVar2,gohandle);
+  puVar2 = (undefined *)0x0;
+  if (iVar3 != 0) {
+    puVar2 = (undefined *)GetGameObjectBehaviours(iVar3);
+    BehaviourListAdd(puVar2,(undefined *)&PTR_FUN_00611de8);
   }
-  if (iVar3 == 0) {
+  if (puVar2 == (undefined *)0x0) {
     uVar1 = 0;
   }
   else {
-    uVar1 = *(undefined1 *)(iVar3 + 0xc);
+    uVar1 = puVar2[0xc];
   }
   return (bool)uVar1;
 }
 
 
 // --- SetGameObjectPCBFullProgressByHandle  @00650b40  body=58  c=0/4 ---
-//   callees: FUN_004c4a80, GetDMScriptRoot, GetGameObjectBehaviours, ValidateGameObjectHandle
+//   callees: BehaviourListAdd, GetDMScriptRoot, GetGameObjectBehaviours, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure SetGameObjectPCBFullProgressByHandle(gohandle: Integer; const fullprogress:
@@ -274,20 +260,18 @@ bool __stdcall GetGameObjectPCBFullProgressByHandle(int gohandle)
 void __stdcall SetGameObjectPCBFullProgressByHandle(int gohandle,bool fullprogress)
 
 {
-  undefined *root;
-  int iVar1;
+  undefined *puVar1;
   int iVar2;
-  undefined4 uVar3;
   
-  root = GetDMScriptRoot();
-  iVar1 = ValidateGameObjectHandle(root,gohandle);
-  iVar2 = 0;
-  if (iVar1 != 0) {
-    uVar3 = GetGameObjectBehaviours(iVar1);
-    iVar2 = FUN_004c4a80(uVar3,&PTR_FUN_00611de8);
-  }
+  puVar1 = GetDMScriptRoot();
+  iVar2 = ValidateGameObjectHandle(puVar1,gohandle);
+  puVar1 = (undefined *)0x0;
   if (iVar2 != 0) {
-    *(bool *)(iVar2 + 0xc) = fullprogress;
+    puVar1 = (undefined *)GetGameObjectBehaviours(iVar2);
+    BehaviourListAdd(puVar1,(undefined *)&PTR_FUN_00611de8);
+  }
+  if (puVar1 != (undefined *)0x0) {
+    puVar1[0xc] = fullprogress;
   }
   return;
 }

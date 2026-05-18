@@ -967,7 +967,7 @@ void __stdcall GameObjectCancelDelayExecuteStateByHandle(int gohandle)
 
 
 // --- GameObjectChangeUniqIdByHandle  @00657114  body=51  c=0/4 ---
-//   callees: FUN_00710238, FUN_00828694, GetDMScriptRoot, ValidateGameObjectHandle
+//   callees: FUN_00828694, GetDMScriptRoot, GetSoundManager, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure GameObjectChangeUniqIdByHandle(const gohnd, newid: Integer) */
@@ -977,14 +977,13 @@ void __stdcall GameObjectChangeUniqIdByHandle(int gohnd,int newid)
 {
   undefined *puVar1;
   int iVar2;
-  undefined4 uVar3;
   
   puVar1 = GetDMScriptRoot();
   iVar2 = ValidateGameObjectHandle(puVar1,gohnd);
   if (iVar2 != 0) {
     puVar1 = GetDMScriptRoot();
-    uVar3 = FUN_00710238(*(undefined4 *)(puVar1 + 0x4c));
-    FUN_00828694(uVar3,iVar2,newid);
+    puVar1 = GetSoundManager(*(undefined **)(puVar1 + 0x4c));
+    FUN_00828694(puVar1,iVar2,newid);
   }
   return;
 }
@@ -1146,7 +1145,7 @@ void __stdcall GameObjectClearVariablesByHandle(int gohandle)
 
 
 // --- GameObjectCreateProgressStateMachineBehaviour  @00655c38  body=229  c=0/12 ---
-//   callees: FUN_004c49a8, FUN_0056a838, FUN_00618c1c, FUN_00618c34, FUN_00618ca8, FUN_00618d38, FUN_007c32ec, FUN_007d0280, ... +4 more
+//   callees: BehaviourListAppendIndex, FUN_0056a838, FUN_00618c1c, FUN_00618c34, FUN_00618ca8, FUN_00618d38, FUN_007c32ec, FUN_007d0280, ... +4 more
 
 
 /* DWS-native: function GameObjectCreateProgressStateMachineBehaviour(const gohandle: Integer; const
@@ -1174,10 +1173,10 @@ GameObjectCreateProgressStateMachineBehaviour
     iVar6 = *(int *)(iVar4 + 0xc) + -1;
     if (-1 < iVar6) {
       do {
-        puVar2 = (undefined *)FUN_004c49a8(iVar4,iVar6);
+        puVar2 = (undefined *)BehaviourListAppendIndex(iVar4,iVar6);
         bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00612210);
         if (bVar1) {
-          unaff_EBX = FUN_004c49a8(iVar4,iVar6);
+          unaff_EBX = BehaviourListAppendIndex(iVar4,iVar6);
           break;
         }
         iVar6 = iVar6 + -1;
@@ -1209,7 +1208,7 @@ GameObjectCreateProgressStateMachineBehaviour
 
 
 // --- GameObjectCreateTLFAnimationBehaviour  @00653548  body=228  c=0/7 ---
-//   callees: FUN_004c49a8, FUN_00622194, FUN_00622338, GetDMScriptRoot, GetGameObjectBehaviours, ValidateGameObjectHandle, _System_IsClass
+//   callees: BehaviourListAppendIndex, FUN_00622194, FUN_00622338, GetDMScriptRoot, GetGameObjectBehaviours, ValidateGameObjectHandle, _System_IsClass
 
 
 /* DWS-native: function GameObjectCreateTLFAnimationBehaviour(const gohandle, gobehhandle,
@@ -1242,12 +1241,12 @@ int __stdcall GameObjectCreateTLFAnimationBehaviour(int gohandle,int gobehhandle
     iVar9 = *(int *)(iVar6 + 0xc) + -1;
     if (-1 < iVar9) {
       do {
-        puVar2 = (undefined *)FUN_004c49a8(iVar6,iVar9);
+        puVar2 = (undefined *)BehaviourListAppendIndex(iVar6,iVar9);
         bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_00612d94);
         if (bVar1) {
-          iVar7 = FUN_004c49a8(iVar6,iVar9);
+          iVar7 = BehaviourListAppendIndex(iVar6,iVar9);
           if (iVar5 == *(int *)(iVar7 + 0x14)) {
-            local_10 = FUN_004c49a8(iVar6,iVar9);
+            local_10 = BehaviourListAppendIndex(iVar6,iVar9);
             break;
           }
         }
@@ -1267,7 +1266,7 @@ int __stdcall GameObjectCreateTLFAnimationBehaviour(int gohandle,int gobehhandle
 
 
 // --- GameObjectCreateTLFAnimationChildrenBehaviour  @00653390  body=228  c=0/7 ---
-//   callees: FUN_004c49a8, FUN_0062504c, FUN_006251f0, GetDMScriptRoot, GetGameObjectBehaviours, ValidateGameObjectHandle, _System_IsClass
+//   callees: BehaviourListAppendIndex, FUN_0062504c, FUN_006251f0, GetDMScriptRoot, GetGameObjectBehaviours, ValidateGameObjectHandle, _System_IsClass
 
 
 /* DWS-native: function GameObjectCreateTLFAnimationChildrenBehaviour(const gohandle, gobehhandle,
@@ -1301,12 +1300,12 @@ GameObjectCreateTLFAnimationChildrenBehaviour(int gohandle,int gobehhandle,int g
     iVar9 = *(int *)(iVar6 + 0xc) + -1;
     if (-1 < iVar9) {
       do {
-        puVar2 = (undefined *)FUN_004c49a8(iVar6,iVar9);
+        puVar2 = (undefined *)BehaviourListAppendIndex(iVar6,iVar9);
         bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_006130ec);
         if (bVar1) {
-          iVar7 = FUN_004c49a8(iVar6,iVar9);
+          iVar7 = BehaviourListAppendIndex(iVar6,iVar9);
           if (iVar5 == *(int *)(iVar7 + 0x14)) {
-            local_10 = FUN_004c49a8(iVar6,iVar9);
+            local_10 = BehaviourListAppendIndex(iVar6,iVar9);
             break;
           }
         }
@@ -1463,7 +1462,7 @@ void __stdcall GameObjectDestroyDecalByHandle(int gohnd)
 
 
 // --- GameObjectDestroyProgressStateMachineBehaviour  @00655d20  body=113  c=0/6 ---
-//   callees: FUN_004c49a8, GameObjectHasBehaviours, GetDMScriptRoot, GetGameObjectBehaviours, ValidateGameObjectHandle, _System_IsClass
+//   callees: BehaviourListAppendIndex, GameObjectHasBehaviours, GetDMScriptRoot, GetGameObjectBehaviours, ValidateGameObjectHandle, _System_IsClass
 
 
 /* DWS-native: procedure GameObjectDestroyProgressStateMachineBehaviour(const gohandle: Integer) */
@@ -1489,11 +1488,11 @@ void __stdcall GameObjectDestroyProgressStateMachineBehaviour(int gohandle)
       if (-1 < iVar5) {
         do {
           uVar6 = GetGameObjectBehaviours(iVar4);
-          puVar3 = (undefined *)FUN_004c49a8(uVar6,iVar5);
+          puVar3 = (undefined *)BehaviourListAppendIndex(uVar6,iVar5);
           bVar2 = _System_IsClass(puVar3,(undefined *)&PTR_FUN_00612210);
           if (bVar2) {
             uVar6 = GetGameObjectBehaviours(iVar4);
-            piVar7 = (int *)FUN_004c49a8(uVar6,iVar5);
+            piVar7 = (int *)BehaviourListAppendIndex(uVar6,iVar5);
             (**(code **)(*piVar7 + -4))(piVar7,1);
           }
           iVar5 = iVar5 + -1;
@@ -1506,7 +1505,7 @@ void __stdcall GameObjectDestroyProgressStateMachineBehaviour(int gohandle)
 
 
 // --- GameObjectDestroyTLFAnimationBehaviour  @0065380c  body=139  c=0/8 ---
-//   callees: FUN_004c49a8, FUN_006222d0, FUN_007cfda0, GameObjectHasBehaviours, GetDMScriptRoot, GetGameObjectBehaviours, ValidateGameObjectHandle, _System_IsClass
+//   callees: BehaviourListAppendIndex, FUN_006222d0, FUN_007cfda0, GameObjectHasBehaviours, GetDMScriptRoot, GetGameObjectBehaviours, ValidateGameObjectHandle, _System_IsClass
 
 
 /* DWS-native: procedure GameObjectDestroyTLFAnimationBehaviour(const gohandle: Integer) */
@@ -1532,14 +1531,14 @@ void __stdcall GameObjectDestroyTLFAnimationBehaviour(int gohandle)
       if (-1 < iVar5) {
         do {
           uVar6 = GetGameObjectBehaviours(iVar4);
-          puVar3 = (undefined *)FUN_004c49a8(uVar6,iVar5);
+          puVar3 = (undefined *)BehaviourListAppendIndex(uVar6,iVar5);
           bVar2 = _System_IsClass(puVar3,(undefined *)&PTR_FUN_00612d94);
           if (bVar2) {
             uVar6 = GetGameObjectBehaviours(iVar4);
-            FUN_004c49a8(uVar6,iVar5);
+            BehaviourListAppendIndex(uVar6,iVar5);
             FUN_006222d0();
             uVar6 = GetGameObjectBehaviours(iVar4);
-            piVar7 = (int *)FUN_004c49a8(uVar6,iVar5);
+            piVar7 = (int *)BehaviourListAppendIndex(uVar6,iVar5);
             (**(code **)(*piVar7 + -4))(piVar7,1);
           }
           iVar5 = iVar5 + -1;
@@ -1553,7 +1552,7 @@ void __stdcall GameObjectDestroyTLFAnimationBehaviour(int gohandle)
 
 
 // --- GameObjectDestroyTLFAnimationChildrenBehaviour  @006534c4  body=132  c=0/7 ---
-//   callees: FUN_004c49a8, FUN_00625188, GameObjectHasBehaviours, GetDMScriptRoot, GetGameObjectBehaviours, ValidateGameObjectHandle, _System_IsClass
+//   callees: BehaviourListAppendIndex, FUN_00625188, GameObjectHasBehaviours, GetDMScriptRoot, GetGameObjectBehaviours, ValidateGameObjectHandle, _System_IsClass
 
 
 /* DWS-native: procedure GameObjectDestroyTLFAnimationChildrenBehaviour(const gohandle: Integer) */
@@ -1579,14 +1578,14 @@ void __stdcall GameObjectDestroyTLFAnimationChildrenBehaviour(int gohandle)
       if (-1 < iVar5) {
         do {
           uVar6 = GetGameObjectBehaviours(iVar4);
-          puVar3 = (undefined *)FUN_004c49a8(uVar6,iVar5);
+          puVar3 = (undefined *)BehaviourListAppendIndex(uVar6,iVar5);
           bVar2 = _System_IsClass(puVar3,(undefined *)&PTR_FUN_006130ec);
           if (bVar2) {
             uVar6 = GetGameObjectBehaviours(iVar4);
-            FUN_004c49a8(uVar6,iVar5);
+            BehaviourListAppendIndex(uVar6,iVar5);
             FUN_00625188();
             uVar6 = GetGameObjectBehaviours(iVar4);
-            piVar7 = (int *)FUN_004c49a8(uVar6,iVar5);
+            piVar7 = (int *)BehaviourListAppendIndex(uVar6,iVar5);
             (**(code **)(*piVar7 + -4))(piVar7,1);
           }
           iVar5 = iVar5 + -1;
@@ -2001,7 +2000,7 @@ void __stdcall GameObjectLocalToAbsoluteByHandle(int gohandle,float *x,float y,f
 
 
 // --- GameObjectMakeUniqId  @0064ef24  body=52  c=0/4 ---
-//   callees: FUN_00710238, FUN_00828554, GetDMScriptRoot, ValidateGameObjectHandle
+//   callees: FUN_00828554, GetDMScriptRoot, GetSoundManager, ValidateGameObjectHandle
 
 
 /* DWS-native: function GameObjectMakeUniqId(gohandle: Integer): Integer */
@@ -2011,7 +2010,6 @@ int __stdcall GameObjectMakeUniqId(int gohandle)
 {
   undefined *puVar1;
   int iVar2;
-  undefined4 uVar3;
   
   puVar1 = GetDMScriptRoot();
   iVar2 = ValidateGameObjectHandle(puVar1,gohandle);
@@ -2020,8 +2018,8 @@ int __stdcall GameObjectMakeUniqId(int gohandle)
   }
   else {
     puVar1 = GetDMScriptRoot();
-    uVar3 = FUN_00710238(*(undefined4 *)(puVar1 + 0x4c));
-    iVar2 = FUN_00828554(uVar3,iVar2);
+    puVar1 = GetSoundManager(*(undefined **)(puVar1 + 0x4c));
+    iVar2 = FUN_00828554(puVar1,iVar2);
   }
   return iVar2;
 }
@@ -2664,7 +2662,7 @@ void __stdcall GameObjectSlideByHandle(int gohandle,float distance)
 
 
 // --- GameObjectSortRayCastList  @006aad2c  body=70  c=0/6 ---
-//   callees: FUN_004a215c, FUN_004ca428, FUN_00710238, FUN_008216cc, GetCameraManager, GetDMScriptRoot
+//   callees: FUN_004a215c, FUN_004ca428, FUN_008216cc, GetCameraManager, GetDMScriptRoot, GetSoundManager
 
 
 /* DWS-native: procedure GameObjectSortRayCastList */
@@ -2673,7 +2671,7 @@ void __stdcall GameObjectSortRayCastList(void)
 
 {
   undefined *puVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   undefined1 auStack_1c [12];
   undefined1 local_10 [16];
   
@@ -2682,9 +2680,9 @@ void __stdcall GameObjectSortRayCastList(void)
   FUN_004ca428(puVar1,local_10);
   FUN_004a215c(local_10,auStack_1c);
   puVar1 = GetDMScriptRoot();
-  uVar2 = FUN_00710238(*(undefined4 *)(puVar1 + 0x4c));
-  puVar1 = GetDMScriptRoot();
-  FUN_008216cc(uVar2,*(undefined4 *)(puVar1 + 0x5c),auStack_1c);
+  puVar1 = GetSoundManager(*(undefined **)(puVar1 + 0x4c));
+  puVar2 = GetDMScriptRoot();
+  FUN_008216cc(puVar1,*(undefined4 *)(puVar2 + 0x5c),auStack_1c);
   return;
 }
 
@@ -3579,7 +3577,7 @@ int __stdcall GetGameObjectCountCollidedObjectsByHandle(int gohandle)
 
 
 // --- GetGameObjectCountInTLFAnimationBehaviour  @006537bc  body=78  c=0/6 ---
-//   callees: FUN_004c4ba0, FUN_00622824, GameObjectHasBehaviours, GetDMScriptRoot, GetGameObjectBehaviours, ValidateGameObjectHandle
+//   callees: BehaviourListFindByClass, FUN_00622824, GameObjectHasBehaviours, GetDMScriptRoot, GetGameObjectBehaviours, ValidateGameObjectHandle
 
 
 /* DWS-native: function GetGameObjectCountInTLFAnimationBehaviour(const gohandle: Integer): Integer
@@ -3589,37 +3587,36 @@ int __stdcall GetGameObjectCountInTLFAnimationBehaviour(int gohandle)
 
 {
   char cVar1;
-  undefined *root;
-  int iVar2;
-  undefined4 uVar3;
+  undefined *puVar2;
+  int iVar3;
   
-  root = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(root,gohandle);
-  if (iVar2 == 0) {
-    iVar2 = 0;
+  puVar2 = GetDMScriptRoot();
+  iVar3 = ValidateGameObjectHandle(puVar2,gohandle);
+  if (iVar3 == 0) {
+    iVar3 = 0;
   }
   else {
-    cVar1 = GameObjectHasBehaviours(iVar2);
+    cVar1 = GameObjectHasBehaviours(iVar3);
     if (cVar1 == '\0') {
-      iVar2 = 0;
+      puVar2 = (undefined *)0x0;
     }
     else {
-      uVar3 = GetGameObjectBehaviours(iVar2);
-      iVar2 = FUN_004c4ba0(uVar3,&PTR_FUN_00612d94);
+      puVar2 = (undefined *)GetGameObjectBehaviours(iVar3);
+      puVar2 = BehaviourListFindByClass(puVar2,(undefined *)&PTR_FUN_00612d94);
     }
-    if (iVar2 == 0) {
-      iVar2 = 0;
+    if (puVar2 == (undefined *)0x0) {
+      iVar3 = 0;
     }
     else {
-      iVar2 = FUN_00622824();
+      iVar3 = FUN_00622824();
     }
   }
-  return iVar2;
+  return iVar3;
 }
 
 
 // --- GetGameObjectCountInTLFAnimationChildrenBehaviour  @00653474  body=78  c=0/6 ---
-//   callees: FUN_004c4ba0, FUN_006256ec, GameObjectHasBehaviours, GetDMScriptRoot, GetGameObjectBehaviours, ValidateGameObjectHandle
+//   callees: BehaviourListFindByClass, FUN_006256ec, GameObjectHasBehaviours, GetDMScriptRoot, GetGameObjectBehaviours, ValidateGameObjectHandle
 
 
 /* DWS-native: function GetGameObjectCountInTLFAnimationChildrenBehaviour(const gohandle: Integer):
@@ -3629,32 +3626,31 @@ int __stdcall GetGameObjectCountInTLFAnimationChildrenBehaviour(int gohandle)
 
 {
   char cVar1;
-  undefined *root;
-  int iVar2;
-  undefined4 uVar3;
+  undefined *puVar2;
+  int iVar3;
   
-  root = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(root,gohandle);
-  if (iVar2 == 0) {
-    iVar2 = 0;
+  puVar2 = GetDMScriptRoot();
+  iVar3 = ValidateGameObjectHandle(puVar2,gohandle);
+  if (iVar3 == 0) {
+    iVar3 = 0;
   }
   else {
-    cVar1 = GameObjectHasBehaviours(iVar2);
+    cVar1 = GameObjectHasBehaviours(iVar3);
     if (cVar1 == '\0') {
-      iVar2 = 0;
+      puVar2 = (undefined *)0x0;
     }
     else {
-      uVar3 = GetGameObjectBehaviours(iVar2);
-      iVar2 = FUN_004c4ba0(uVar3,&PTR_FUN_006130ec);
+      puVar2 = (undefined *)GetGameObjectBehaviours(iVar3);
+      puVar2 = BehaviourListFindByClass(puVar2,(undefined *)&PTR_FUN_006130ec);
     }
-    if (iVar2 == 0) {
-      iVar2 = 0;
+    if (puVar2 == (undefined *)0x0) {
+      iVar3 = 0;
     }
     else {
-      iVar2 = FUN_006256ec();
+      iVar3 = FUN_006256ec();
     }
   }
-  return iVar2;
+  return iVar3;
 }
 
 
@@ -4278,7 +4274,7 @@ void __stdcall GetGameObjectEulerFromMatrixByHandle(int gohnd,float *turn,float 
 
 
 // --- GetGameObjectExistPlayerInRadiusByHandle  @00655930  body=171  c=0/7 ---
-//   callees: FUN_004a396c, FUN_004ca428, FUN_00706180, FUN_0078e3e8, FUN_0078edec, GetDMScriptRoot, ValidateGameObjectHandle
+//   callees: FUN_004a396c, FUN_004ca428, FUN_0078e3e8, FUN_0078edec, GetDMScriptRoot, ValidateGameObjectHandle, ValidatePlayerHandle
 
 
 /* DWS-native: function GetGameObjectExistPlayerInRadiusByHandle(const gohandle, toplayerhnd:
@@ -4311,7 +4307,7 @@ bool __stdcall GetGameObjectExistPlayerInRadiusByHandle(int gohandle,int toplaye
   puVar1 = GetDMScriptRoot();
   local_c = ValidateGameObjectHandle(puVar1,gohandle);
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(puVar1,toplayerhnd);
+  iVar2 = ValidatePlayerHandle(puVar1,toplayerhnd);
   if ((local_c != 0) && (iVar2 != 0)) {
     local_10 = rad * rad;
     fVar5 = in_ST6;
@@ -4745,7 +4741,7 @@ char * __stdcall GetGameObjectGroupNameByHandle(int gohandle)
 
 
 // --- GetGameObjectHandleByCustomName  @0064e688  body=42  c=0/3 ---
-//   callees: FUN_00706180, FUN_0078e3f4, GetDMScriptRoot
+//   callees: FUN_0078e3f4, GetDMScriptRoot, ValidatePlayerHandle
 
 
 /* DWS-native: function GetGameObjectHandleByCustomName(const name: String; plhandle: Integer):
@@ -4754,23 +4750,23 @@ char * __stdcall GetGameObjectGroupNameByHandle(int gohandle)
 int __stdcall GetGameObjectHandleByCustomName(char *name,int plhandle)
 
 {
-  undefined *puVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(puVar1,plhandle);
-  if (iVar2 == 0) {
-    iVar2 = 0;
+  root = GetDMScriptRoot();
+  iVar1 = ValidatePlayerHandle(root,plhandle);
+  if (iVar1 == 0) {
+    iVar1 = 0;
   }
   else {
-    iVar2 = FUN_0078e3f4(iVar2,name);
+    iVar1 = FUN_0078e3f4(iVar1,name);
   }
-  return iVar2;
+  return iVar1;
 }
 
 
 // --- GetGameObjectHandleByIndex  @0064e6b4  body=42  c=0/3 ---
-//   callees: FUN_00706180, FUN_0078e3e8, GetDMScriptRoot
+//   callees: FUN_0078e3e8, GetDMScriptRoot, ValidatePlayerHandle
 
 
 /* DWS-native: function GetGameObjectHandleByIndex(index: Integer; plhandle: Integer): Integer */
@@ -4778,18 +4774,18 @@ int __stdcall GetGameObjectHandleByCustomName(char *name,int plhandle)
 int __stdcall GetGameObjectHandleByIndex(int index,int plhandle)
 
 {
-  undefined *puVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(puVar1,plhandle);
-  if (iVar2 == 0) {
-    iVar2 = 0;
+  root = GetDMScriptRoot();
+  iVar1 = ValidatePlayerHandle(root,plhandle);
+  if (iVar1 == 0) {
+    iVar1 = 0;
   }
   else {
-    iVar2 = FUN_0078e3e8(iVar2,index);
+    iVar1 = FUN_0078e3e8(iVar1,index);
   }
-  return iVar2;
+  return iVar1;
 }
 
 
@@ -5201,7 +5197,7 @@ int __stdcall GetGameObjectMoveRelativeQuarterByHandle(int gohandle)
 
 
 // --- GetGameObjectNearestToPlayerByHandle  @00655884  body=172  c=0/7 ---
-//   callees: FUN_004a396c, FUN_004ca428, FUN_00706180, FUN_0078e3e8, FUN_0078edec, GetDMScriptRoot, ValidateGameObjectHandle
+//   callees: FUN_004a396c, FUN_004ca428, FUN_0078e3e8, FUN_0078edec, GetDMScriptRoot, ValidateGameObjectHandle, ValidatePlayerHandle
 
 
 /* DWS-native: function GetGameObjectNearestToPlayerByHandle(const gohandle: Integer; toplayerhnd:
@@ -5234,7 +5230,7 @@ int __stdcall GetGameObjectNearestToPlayerByHandle(int gohandle,int toplayerhnd)
   puVar1 = GetDMScriptRoot();
   local_18 = ValidateGameObjectHandle(puVar1,gohandle);
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(puVar1,toplayerhnd);
+  iVar2 = ValidatePlayerHandle(puVar1,toplayerhnd);
   if ((local_18 != 0) && (iVar2 != 0)) {
     local_10 = 3.4e+38;
     iVar3 = FUN_0078edec(iVar2);
@@ -8998,7 +8994,7 @@ void __stdcall SetGameObjectPlayableObjectByHandle(int gohandle,bool playableobj
 
 
 // --- SetGameObjectPlayerHandleByHandle  @00655ab8  body=69  c=0/4 ---
-//   callees: FUN_00706180, FUN_0078ed10, GetDMScriptRoot, ValidateGameObjectHandle
+//   callees: FUN_0078ed10, GetDMScriptRoot, ValidateGameObjectHandle, ValidatePlayerHandle
 
 
 /* DWS-native: procedure SetGameObjectPlayerHandleByHandle(const gohandle, newplayerhandle: Integer)
@@ -9014,7 +9010,7 @@ void __stdcall SetGameObjectPlayerHandleByHandle(int gohandle,int newplayerhandl
   puVar1 = GetDMScriptRoot();
   iVar2 = ValidateGameObjectHandle(puVar1,gohandle);
   puVar1 = GetDMScriptRoot();
-  iVar3 = FUN_00706180(puVar1,newplayerhandle);
+  iVar3 = ValidatePlayerHandle(puVar1,newplayerhandle);
   if (((iVar2 != 0) && (iVar3 != 0)) && (*(int *)(iVar2 + 0xa8) != 0)) {
     FUN_0078ed10(*(undefined4 *)(iVar2 + 0xa8),iVar2,iVar3);
   }
@@ -9820,7 +9816,7 @@ void __stdcall SetGameObjectVisibleByHandle(int gohandle,bool visible)
 
 
 // --- SetGameObjectVisualPropertiesByHandle  @00655694  body=493  c=0/32 ---
-//   callees: FUN_004c4b00, FUN_004cc430, FUN_004cc458, FUN_00572df0, FUN_00573a00, FUN_00573ad8, FUN_00573f58, FUN_00710068, ... +24 more
+//   callees: BehaviourListClear, FUN_004cc430, FUN_004cc458, FUN_00572df0, FUN_00573a00, FUN_00573ad8, FUN_00573f58, FUN_00710068, ... +24 more
 
 
 /* DWS-native: procedure SetGameObjectVisualPropertiesByHandle(const gohandle: Integer; const
@@ -9870,13 +9866,13 @@ void __stdcall SetGameObjectVisualPropertiesByHandle(int gohandle,char *newrace,
       FUN_00890d28(piVar3[0x13],local_1c);
       cVar1 = GameObjectHasBehaviours(piVar3);
       if (cVar1 != '\0') {
-        GetGameObjectBehaviours(piVar3);
-        FUN_004c4b00();
+        puVar2 = (undefined *)GetGameObjectBehaviours(piVar3);
+        BehaviourListClear(puVar2);
       }
       cVar1 = FUN_004cc458(piVar3);
       if (cVar1 != '\0') {
-        FUN_004cc430(piVar3);
-        FUN_004c4b00();
+        puVar2 = (undefined *)FUN_004cc430(piVar3);
+        BehaviourListClear(puVar2);
       }
       FUN_007c39a0(piVar3);
       FUN_007ced58(piVar3);

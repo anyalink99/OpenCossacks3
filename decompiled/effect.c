@@ -26,7 +26,7 @@
 // =============================================================== //
 
 // --- EffectClear  @006ddf5c  body=51  c=0/5 ---
-//   callees: FUN_004c4b00, FUN_004cc430, FUN_004cc458, GetDMScriptRoot, ValidateGameObjectHandle
+//   callees: BehaviourListClear, FUN_004cc430, FUN_004cc458, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure EffectClear(gohnd: Integer) */
@@ -35,16 +35,16 @@ void __stdcall EffectClear(int gohnd)
 
 {
   char cVar1;
-  undefined *root;
-  int iVar2;
+  undefined *puVar2;
+  int iVar3;
   
-  root = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(root,gohnd);
-  if (iVar2 != 0) {
-    cVar1 = FUN_004cc458(iVar2);
+  puVar2 = GetDMScriptRoot();
+  iVar3 = ValidateGameObjectHandle(puVar2,gohnd);
+  if (iVar3 != 0) {
+    cVar1 = FUN_004cc458(iVar3);
     if (cVar1 != '\0') {
-      FUN_004cc430(iVar2);
-      FUN_004c4b00();
+      puVar2 = (undefined *)FUN_004cc430(iVar3);
+      BehaviourListClear(puVar2);
     }
   }
   return;
@@ -52,7 +52,7 @@ void __stdcall EffectClear(int gohnd)
 
 
 // --- EffectClearRequested  @006ddf90  body=101  c=0/7 ---
-//   callees: FUN_004cc430, FUN_004cc458, FUN_004ccca0, FUN_00710238, FUN_00828728, GetDMScriptRoot, ValidateGameObjectHandle
+//   callees: FUN_004cc430, FUN_004cc458, FUN_004ccca0, FUN_00828728, GetDMScriptRoot, GetSoundManager, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure EffectClearRequested(gohnd: Integer) */
@@ -65,7 +65,6 @@ void __stdcall EffectClearRequested(int gohnd)
   int iVar3;
   int iVar4;
   undefined4 uVar5;
-  undefined4 uVar6;
   
   puVar2 = GetDMScriptRoot();
   iVar3 = ValidateGameObjectHandle(puVar2,gohnd);
@@ -79,8 +78,8 @@ void __stdcall EffectClearRequested(int gohnd)
           uVar5 = FUN_004cc430(iVar3);
           uVar5 = FUN_004ccca0(uVar5,iVar4);
           puVar2 = GetDMScriptRoot();
-          uVar6 = FUN_00710238(*(undefined4 *)(puVar2 + 0x4c));
-          FUN_00828728(uVar6,uVar5);
+          puVar2 = GetSoundManager(*(undefined **)(puVar2 + 0x4c));
+          FUN_00828728(puVar2,uVar5);
           iVar4 = iVar4 + -1;
         } while (iVar4 != -1);
       }
@@ -91,7 +90,7 @@ void __stdcall EffectClearRequested(int gohnd)
 
 
 // --- EffectCreate  @006dddd4  body=157  c=0/7 ---
-//   callees: FUN_004c4254, FUN_004c4a74, FUN_004c4a80, FUN_004cc430, GetDMScriptRoot, ValidateGameObjectHandle, thunk_FUN_004047b0
+//   callees: BehaviourClassByName, BehaviourListAdd, FUN_004c4a74, FUN_004cc430, GetDMScriptRoot, ValidateGameObjectHandle, thunk_FUN_004047b0
 
 
 /* DWS-native: function EffectCreate(gohnd: Integer; const classname: String; uniq: Boolean;
@@ -103,47 +102,46 @@ int __stdcall EffectCreate(int gohnd,char *classname,bool uniq,bool usecurrentpa
   char cVar1;
   undefined *puVar2;
   int iVar3;
-  int iVar4;
+  int *piVar4;
   undefined4 uVar5;
-  int *piVar6;
-  int *piVar7;
+  int *list;
   
-  piVar7 = (int *)0x0;
+  list = (int *)0x0;
   puVar2 = GetDMScriptRoot();
   iVar3 = ValidateGameObjectHandle(puVar2,gohnd);
   if (iVar3 != 0) {
-    iVar4 = FUN_004c4254(classname);
-    if (iVar4 != 0) {
-      cVar1 = thunk_FUN_004047b0(iVar4,&PTR_FUN_004c66f8);
+    puVar2 = BehaviourClassByName(classname);
+    if (puVar2 != (undefined *)0x0) {
+      cVar1 = thunk_FUN_004047b0(puVar2,&PTR_FUN_004c66f8);
       if (cVar1 != '\0') {
         if (uniq) {
-          uVar5 = FUN_004cc430(iVar3);
-          piVar7 = (int *)FUN_004c4a80(uVar5,iVar4);
+          list = (int *)FUN_004cc430(iVar3);
+          BehaviourListAdd((undefined *)list,puVar2);
         }
         else {
-          piVar6 = (int *)FUN_004cc430(iVar3);
-          cVar1 = (**(code **)(*piVar6 + 0x18))(piVar6,iVar4);
+          piVar4 = (int *)FUN_004cc430(iVar3);
+          cVar1 = (**(code **)(*piVar4 + 0x18))(piVar4,puVar2);
           if (cVar1 != '\0') {
             uVar5 = FUN_004cc430(iVar3);
-            piVar7 = (int *)FUN_004c4a74(uVar5,iVar4);
+            list = (int *)FUN_004c4a74(uVar5,puVar2);
           }
         }
-        if (piVar7 != (int *)0x0) {
+        if (list != (int *)0x0) {
           if (usecurrentparser) {
             puVar2 = GetDMScriptRoot();
-            (**(code **)(*piVar7 + 0x68))(piVar7,*(undefined4 *)(puVar2 + 0x74));
+            (**(code **)(*list + 0x68))(list,*(undefined4 *)(puVar2 + 0x74));
           }
-          (**(code **)(*piVar7 + 0x70))();
+          (**(code **)(*list + 0x70))();
         }
       }
     }
   }
-  return (int)piVar7;
+  return (int)list;
 }
 
 
 // --- EffectCreateWithKey  @006dde74  body=230  c=0/9 ---
-//   callees: FUN_004c4254, FUN_004c4a74, FUN_004c4a80, FUN_004c4c38, FUN_004cc430, FUN_004ccca0, GetDMScriptRoot, ValidateGameObjectHandle, ... +1 more
+//   callees: BehaviourClassByName, BehaviourListAdd, FUN_004c4a74, FUN_004c4c38, FUN_004cc430, FUN_004ccca0, GetDMScriptRoot, ValidateGameObjectHandle, ... +1 more
 
 
 /* DWS-native: function EffectCreateWithKey(gohnd: Integer; const classname, key: String;
@@ -155,54 +153,53 @@ int __stdcall EffectCreateWithKey(int gohnd,char *classname,char *key,bool usecu
   char cVar1;
   undefined *puVar2;
   int iVar3;
-  int iVar4;
-  undefined4 uVar5;
-  int iVar6;
-  int *piVar7;
-  int *piVar8;
+  undefined4 uVar4;
+  int iVar5;
+  int *piVar6;
+  int *list;
   
-  piVar8 = (int *)0x0;
+  list = (int *)0x0;
   puVar2 = GetDMScriptRoot();
   iVar3 = ValidateGameObjectHandle(puVar2,gohnd);
   if (iVar3 != 0) {
-    iVar4 = FUN_004c4254(classname);
-    if (iVar4 != 0) {
-      cVar1 = thunk_FUN_004047b0(iVar4,&PTR_FUN_004c66f8);
+    puVar2 = BehaviourClassByName(classname);
+    if (puVar2 != (undefined *)0x0) {
+      cVar1 = thunk_FUN_004047b0(puVar2,&PTR_FUN_004c66f8);
       if (cVar1 != '\0') {
         if (key == (char *)0x0) {
-          uVar5 = FUN_004cc430(iVar3);
-          piVar8 = (int *)FUN_004c4a80(uVar5,iVar4);
+          list = (int *)FUN_004cc430(iVar3);
+          BehaviourListAdd((undefined *)list,puVar2);
         }
         else {
-          uVar5 = FUN_004cc430(iVar3);
-          iVar6 = FUN_004c4c38(uVar5,key,iVar4);
-          if (iVar6 < 0) {
-            piVar7 = (int *)FUN_004cc430(iVar3);
-            cVar1 = (**(code **)(*piVar7 + 0x18))(piVar7,iVar4);
+          uVar4 = FUN_004cc430(iVar3);
+          iVar5 = FUN_004c4c38(uVar4,key,puVar2);
+          if (iVar5 < 0) {
+            piVar6 = (int *)FUN_004cc430(iVar3);
+            cVar1 = (**(code **)(*piVar6 + 0x18))(piVar6,puVar2);
             if (cVar1 != '\0') {
-              uVar5 = FUN_004cc430(iVar3);
-              piVar8 = (int *)FUN_004c4a74(uVar5,iVar4);
-              if (piVar8 != (int *)0x0) {
-                (**(code **)(*piVar8 + 0xc))(piVar8,key);
+              uVar4 = FUN_004cc430(iVar3);
+              list = (int *)FUN_004c4a74(uVar4,puVar2);
+              if (list != (int *)0x0) {
+                (**(code **)(*list + 0xc))(list,key);
               }
             }
           }
           else {
-            uVar5 = FUN_004cc430(iVar3);
-            piVar8 = (int *)FUN_004ccca0(uVar5,iVar6);
+            uVar4 = FUN_004cc430(iVar3);
+            list = (int *)FUN_004ccca0(uVar4,iVar5);
           }
         }
-        if (piVar8 != (int *)0x0) {
+        if (list != (int *)0x0) {
           if (usecurrentparser) {
             puVar2 = GetDMScriptRoot();
-            (**(code **)(*piVar8 + 0x68))(piVar8,*(undefined4 *)(puVar2 + 0x74));
+            (**(code **)(*list + 0x68))(list,*(undefined4 *)(puVar2 + 0x74));
           }
-          (**(code **)(*piVar8 + 0x70))();
+          (**(code **)(*list + 0x70))();
         }
       }
     }
   }
-  return (int)piVar8;
+  return (int)list;
 }
 
 
@@ -284,7 +281,7 @@ EffectFireFXRingExplosion
 
 
 // --- EffectHighlightGetOrCreate  @006e06f0  body=264  c=0/11 ---
-//   callees: FUN_004058b0, FUN_004c4a74, FUN_004c4a80, FUN_004c4c38, FUN_004cc430, FUN_004ccca0, FUN_006d8050, FUN_007101f0, ... +3 more
+//   callees: BehaviourListAdd, FUN_004058b0, FUN_004c4a74, FUN_004c4c38, FUN_004cc430, FUN_004ccca0, FUN_006d8050, GetDMScriptRoot, ... +3 more
 
 
 /* DWS-native: function EffectHighlightGetOrCreate(hnd: Integer; key: String; visible: Boolean; mat:
@@ -300,7 +297,7 @@ int __stdcall EffectHighlightGetOrCreate(int hnd,char *key,bool visible,char *ma
   int iVar5;
   int *piVar6;
   char *pcVar7;
-  int *piVar8;
+  int *list;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_1c;
   undefined1 *puStack_18;
@@ -313,14 +310,14 @@ int __stdcall EffectHighlightGetOrCreate(int hnd,char *key,bool visible,char *ma
   puStack_18 = &LAB_006e07f8;
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;
-  piVar8 = (int *)0x0;
+  list = (int *)0x0;
   puStack_14 = &stack0xfffffffc;
   puVar2 = GetDMScriptRoot();
   iVar3 = ValidateGameObjectHandle(puVar2,hnd);
   if (iVar3 != 0) {
     if (key == (char *)0x0) {
-      uVar4 = FUN_004cc430(iVar3);
-      piVar8 = (int *)FUN_004c4a80(uVar4,&PTR_FUN_006c8ff8);
+      list = (int *)FUN_004cc430(iVar3);
+      BehaviourListAdd((undefined *)list,(undefined *)&PTR_FUN_006c8ff8);
     }
     else {
       uVar4 = FUN_004cc430(iVar3);
@@ -330,23 +327,23 @@ int __stdcall EffectHighlightGetOrCreate(int hnd,char *key,bool visible,char *ma
         cVar1 = (**(code **)(*piVar6 + 0x18))(piVar6,&PTR_FUN_006c8ff8);
         if (cVar1 != '\0') {
           uVar4 = FUN_004cc430(iVar3);
-          piVar8 = (int *)FUN_004c4a74(uVar4,&PTR_FUN_006c8ff8);
-          if (piVar8 != (int *)0x0) {
-            (**(code **)(*piVar8 + 0xc))(piVar8,key);
+          list = (int *)FUN_004c4a74(uVar4,&PTR_FUN_006c8ff8);
+          if (list != (int *)0x0) {
+            (**(code **)(*list + 0xc))(list,key);
           }
         }
       }
       else {
         uVar4 = FUN_004cc430(iVar3);
-        piVar8 = (int *)FUN_004ccca0(uVar4,iVar5);
+        list = (int *)FUN_004ccca0(uVar4,iVar5);
       }
     }
-    if (piVar8 != (int *)0x0) {
+    if (list != (int *)0x0) {
       puVar2 = GetDMScriptRoot();
-      iVar3 = FUN_007101f0(*(undefined4 *)(puVar2 + 0x4c));
-      piVar8[4] = *(int *)(iVar3 + 0xec);
-      FUN_006d8050(piVar8,mat);
-      *(bool *)(piVar8 + 6) = visible;
+      puVar2 = GetUIRootManager(*(undefined **)(puVar2 + 0x4c));
+      list[4] = *(int *)(puVar2 + 0xec);
+      FUN_006d8050(list,mat);
+      *(bool *)(list + 6) = visible;
     }
   }
   *in_FS_OFFSET = uStack_1c;
@@ -360,7 +357,7 @@ int __stdcall EffectHighlightGetOrCreate(int hnd,char *key,bool visible,char *ma
 
 
 // --- EffectHighlightRemove  @006e0808  body=175  c=0/10 ---
-//   callees: FUN_004058b0, FUN_004c4ba0, FUN_004c4c38, FUN_004cc430, FUN_004ccca0, FUN_005d9eb0, FUN_007101f0, GetDMScriptRoot, ... +2 more
+//   callees: BehaviourListFindByClass, FUN_004058b0, FUN_004c4c38, FUN_004cc430, FUN_004ccca0, FUN_005d9eb0, GetDMScriptRoot, GetUIRootManager, ... +2 more
 
 
 /* DWS-native: procedure EffectHighlightRemove(hnd: Integer; key: String) */
@@ -372,7 +369,7 @@ void __stdcall EffectHighlightRemove(int hnd,char *key)
   int iVar2;
   undefined4 uVar3;
   int iVar4;
-  int iVar5;
+  undefined *puVar5;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_1c;
   undefined1 *puStack_18;
@@ -383,27 +380,27 @@ void __stdcall EffectHighlightRemove(int hnd,char *key)
   puStack_18 = &LAB_006e08b7;
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;
-  iVar5 = 0;
+  puVar5 = (undefined *)0x0;
   puStack_14 = &stack0xfffffffc;
   puVar1 = GetDMScriptRoot();
   iVar2 = ValidateGameObjectHandle(puVar1,hnd);
   if (iVar2 != 0) {
     if (key == (char *)0x0) {
-      uVar3 = FUN_004cc430(iVar2);
-      iVar5 = FUN_004c4ba0(uVar3,&PTR_FUN_006c8ff8);
+      puVar1 = (undefined *)FUN_004cc430(iVar2);
+      puVar5 = BehaviourListFindByClass(puVar1,(undefined *)&PTR_FUN_006c8ff8);
     }
     else {
       uVar3 = FUN_004cc430(iVar2);
       iVar4 = FUN_004c4c38(uVar3,key,&PTR_FUN_006c8ff8);
       if (-1 < iVar4) {
         uVar3 = FUN_004cc430(iVar2);
-        iVar5 = FUN_004ccca0(uVar3,iVar4);
+        puVar5 = (undefined *)FUN_004ccca0(uVar3,iVar4);
       }
     }
-    if (iVar5 != 0) {
+    if (puVar5 != (undefined *)0x0) {
       puVar1 = GetDMScriptRoot();
-      iVar4 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-      FUN_005d9eb0(*(undefined4 *)(iVar4 + 0xec),iVar2,*(undefined4 *)(iVar5 + 0x14));
+      puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+      FUN_005d9eb0(*(undefined4 *)(puVar1 + 0xec),iVar2,*(undefined4 *)(puVar5 + 0x14));
     }
   }
   *in_FS_OFFSET = uStack_1c;
@@ -512,7 +509,7 @@ EffectSourcePFXRingExplosionXY
 
 
 // --- GetEffectByClassName  @006ddff8  body=94  c=0/7 ---
-//   callees: FUN_004c4254, FUN_004c4ba0, FUN_004cc430, FUN_004cc458, GetDMScriptRoot, ValidateGameObjectHandle, thunk_FUN_004047b0
+//   callees: BehaviourClassByName, BehaviourListFindByClass, FUN_004cc430, FUN_004cc458, GetDMScriptRoot, ValidateGameObjectHandle, thunk_FUN_004047b0
 
 
 /* DWS-native: function GetEffectByClassName(gohnd: Integer; const classname: String): Integer */
@@ -521,29 +518,27 @@ int __stdcall GetEffectByClassName(int gohnd,char *classname)
 
 {
   char cVar1;
-  undefined *root;
-  int iVar2;
+  undefined *puVar2;
   int iVar3;
-  undefined4 uVar4;
-  int iVar5;
+  undefined *puVar4;
   
-  iVar5 = 0;
-  root = GetDMScriptRoot();
-  iVar2 = ValidateGameObjectHandle(root,gohnd);
-  if (iVar2 != 0) {
-    cVar1 = FUN_004cc458(iVar2);
+  puVar4 = (undefined *)0x0;
+  puVar2 = GetDMScriptRoot();
+  iVar3 = ValidateGameObjectHandle(puVar2,gohnd);
+  if (iVar3 != 0) {
+    cVar1 = FUN_004cc458(iVar3);
     if (cVar1 != '\0') {
-      iVar3 = FUN_004c4254(classname);
-      if (iVar3 != 0) {
-        cVar1 = thunk_FUN_004047b0(iVar3,&PTR_FUN_004c66f8);
+      puVar2 = BehaviourClassByName(classname);
+      if (puVar2 != (undefined *)0x0) {
+        cVar1 = thunk_FUN_004047b0(puVar2,&PTR_FUN_004c66f8);
         if (cVar1 != '\0') {
-          uVar4 = FUN_004cc430(iVar2);
-          iVar5 = FUN_004c4ba0(uVar4,iVar3);
+          puVar4 = (undefined *)FUN_004cc430(iVar3);
+          puVar4 = BehaviourListFindByClass(puVar4,puVar2);
         }
       }
     }
   }
-  return iVar5;
+  return (int)puVar4;
 }
 
 

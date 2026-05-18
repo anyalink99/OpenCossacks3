@@ -426,7 +426,7 @@ void __stdcall TerrainBordersSmooth(void)
 
 
 // --- TerrainUpdate  @006b3720  body=138  c=0/4 ---
-//   callees: FUN_007101f0, FUN_00778268, FUN_0080d024, GetDMScriptRoot
+//   callees: FUN_00778268, FUN_0080d024, GetDMScriptRoot, GetUIRootManager
 
 
 /* DWS-native: procedure TerrainUpdate(const terrainupdate, horizontexture: Boolean) */
@@ -435,25 +435,24 @@ void __stdcall TerrainUpdate(bool terrainupdate,bool horizontexture)
 
 {
   undefined *puVar1;
-  int iVar2;
   
   puVar1 = GetDMScriptRoot();
   if (*(int *)(puVar1 + 0x4c) != 0) {
     if (terrainupdate) {
       puVar1 = GetDMScriptRoot();
-      iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-      FUN_0080d024(*(undefined4 *)(iVar2 + 0xb4));
+      puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+      FUN_0080d024(*(undefined4 *)(puVar1 + 0xb4));
     }
     if (horizontexture) {
       puVar1 = GetDMScriptRoot();
-      iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-      if (*(char *)(*(int *)(iVar2 + 0x144) + 0x104) != '\0') {
+      puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+      if (*(char *)(*(int *)(puVar1 + 0x144) + 0x104) != '\0') {
         puVar1 = GetDMScriptRoot();
-        iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-        *(undefined1 *)(*(int *)(*(int *)(iVar2 + 0xb4) + 0xcc) + 0x169) = 1;
+        puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+        *(undefined1 *)(*(int *)(*(int *)(puVar1 + 0xb4) + 0xcc) + 0x169) = 1;
         puVar1 = GetDMScriptRoot();
-        iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-        FUN_00778268(*(undefined4 *)(iVar2 + 0x144));
+        puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+        FUN_00778268(*(undefined4 *)(puVar1 + 0x144));
       }
     }
   }

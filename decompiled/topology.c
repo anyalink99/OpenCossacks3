@@ -112,7 +112,7 @@ void __stdcall TopologyAddPathGameObjectByHandle(int gohandle)
 
 
 // --- TopologyAddPathGroupByHandle  @006b6534  body=72  c=0/3 ---
-//   callees: FUN_007060d8, FUN_007dc63c, GetDMScriptRoot
+//   callees: FUN_007dc63c, GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: procedure TopologyAddPathGroupByHandle(grhandle: Integer) */
@@ -121,16 +121,16 @@ void __stdcall TopologyAddPathGroupByHandle(int grhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
+  undefined *puVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  if (iVar2 != 0) {
-    puVar1 = GetDMScriptRoot();
-    if (*(int *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60) != 0) {
-      puVar1 = GetDMScriptRoot();
-      FUN_007dc63c(*(undefined4 *)(*(int *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x5c) + 4) + 0x60),
-                   iVar2);
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  if (puVar1 != (undefined *)0x0) {
+    puVar2 = GetDMScriptRoot();
+    if (*(int *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) + 0x60) != 0) {
+      puVar2 = GetDMScriptRoot();
+      FUN_007dc63c(*(undefined4 *)(*(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x5c) + 4) + 0x60),
+                   puVar1);
     }
   }
   return;

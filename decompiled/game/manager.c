@@ -334,7 +334,7 @@ GetGameManagerSelectionSettings
 
 
 // --- GetGameManagerSelectionUseStep  @006ae5fc  body=26  c=0/2 ---
-//   callees: FUN_007101f0, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetUIRootManager
 
 
 /* DWS-native: function GetGameManagerSelectionUseStep(): boolean */
@@ -343,11 +343,10 @@ bool __stdcall GetGameManagerSelectionUseStep(void)
 
 {
   undefined *puVar1;
-  int iVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  return (bool)*(undefined1 *)(*(int *)(iVar2 + 200) + 0xd0);
+  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+  return (bool)*(undefined1 *)(*(int *)(puVar1 + 200) + 0xd0);
 }
 
 
@@ -413,7 +412,7 @@ SetGameManagerSelectionSettings
 
 
 // --- SetGameManagerSelectionUseStep  @006ae618  body=35  c=0/2 ---
-//   callees: FUN_007101f0, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetUIRootManager
 
 
 /* DWS-native: procedure SetGameManagerSelectionUseStep(value: boolean) */
@@ -422,11 +421,10 @@ void __stdcall SetGameManagerSelectionUseStep(bool value)
 
 {
   undefined *puVar1;
-  int iVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  *(bool *)(*(int *)(iVar2 + 200) + 0xd0) = value;
+  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+  *(bool *)(*(int *)(puVar1 + 200) + 0xd0) = value;
   return;
 }
 

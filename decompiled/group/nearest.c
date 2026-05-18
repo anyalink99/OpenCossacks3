@@ -16,7 +16,7 @@
 // =============================================================== //
 
 // --- GetGroupNearestEnemyIndexInDistByHandle  @0066444c  body=37  c=0/3 ---
-//   callees: FUN_007060d8, FUN_007b2910, GetDMScriptRoot
+//   callees: FUN_007b2910, GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GetGroupNearestEnemyIndexInDistByHandle(grhandle: Integer; dist: Float):
@@ -29,8 +29,8 @@ int __stdcall GetGroupNearestEnemyIndexInDistByHandle(int grhandle,float dist)
   int iVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  if (iVar2 == 0) {
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  if (puVar1 == (undefined *)0x0) {
     iVar2 = -1;
   }
   else {
@@ -41,7 +41,7 @@ int __stdcall GetGroupNearestEnemyIndexInDistByHandle(int grhandle,float dist)
 
 
 // --- GetGroupNearestEnemyIndexInFrontByHandle  @0066450c  body=37  c=0/3 ---
-//   callees: FUN_007060d8, FUN_007b2ab4, GetDMScriptRoot
+//   callees: FUN_007b2ab4, GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GetGroupNearestEnemyIndexInFrontByHandle(grhandle: Integer; dist: Float):
@@ -54,8 +54,8 @@ int __stdcall GetGroupNearestEnemyIndexInFrontByHandle(int grhandle,float dist)
   int iVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  if (iVar2 == 0) {
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  if (puVar1 == (undefined *)0x0) {
     iVar2 = -1;
   }
   else {
@@ -66,7 +66,7 @@ int __stdcall GetGroupNearestEnemyIndexInFrontByHandle(int grhandle,float dist)
 
 
 // --- GetGroupNearestEnemyIndexInMyFrontByHandle  @00664828  body=37  c=0/3 ---
-//   callees: FUN_007060d8, FUN_007b2b38, GetDMScriptRoot
+//   callees: FUN_007b2b38, GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GetGroupNearestEnemyIndexInMyFrontByHandle(grhandle: Integer; dist: Float):
@@ -79,8 +79,8 @@ int __stdcall GetGroupNearestEnemyIndexInMyFrontByHandle(int grhandle,float dist
   int iVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  if (iVar2 == 0) {
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  if (puVar1 == (undefined *)0x0) {
     iVar2 = -1;
   }
   else {
@@ -91,7 +91,7 @@ int __stdcall GetGroupNearestEnemyIndexInMyFrontByHandle(int grhandle,float dist
 
 
 // --- GetGroupNearestEnemyIndexInQuarterByHandle  @006643fc  body=40  c=0/3 ---
-//   callees: FUN_007060d8, FUN_007b2824, GetDMScriptRoot
+//   callees: FUN_007b2824, GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GetGroupNearestEnemyIndexInQuarterByHandle(grhandle: Integer; dist: Float;
@@ -105,19 +105,19 @@ int __stdcall GetGroupNearestEnemyIndexInQuarterByHandle(int grhandle,float dist
   undefined4 extraout_ECX;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  if (iVar2 == 0) {
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  if (puVar1 == (undefined *)0x0) {
     iVar2 = -1;
   }
   else {
-    iVar2 = FUN_007b2824(iVar2,rq & 0xff,extraout_ECX,dist);
+    iVar2 = FUN_007b2824(puVar1,rq & 0xff,extraout_ECX,dist);
   }
   return iVar2;
 }
 
 
 // --- GetGroupNearestFriendIndexInDistByHandle  @00664424  body=37  c=0/3 ---
-//   callees: FUN_007060d8, FUN_007b28a4, GetDMScriptRoot
+//   callees: FUN_007b28a4, GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GetGroupNearestFriendIndexInDistByHandle(grhandle: Integer; dist: Float):
@@ -130,8 +130,8 @@ int __stdcall GetGroupNearestFriendIndexInDistByHandle(int grhandle,float dist)
   int iVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  if (iVar2 == 0) {
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  if (puVar1 == (undefined *)0x0) {
     iVar2 = -1;
   }
   else {
@@ -142,7 +142,7 @@ int __stdcall GetGroupNearestFriendIndexInDistByHandle(int grhandle,float dist)
 
 
 // --- GetGroupNearestFriendIndexInQuarterByHandle  @006643d4  body=40  c=0/3 ---
-//   callees: FUN_007060d8, FUN_007b27a4, GetDMScriptRoot
+//   callees: FUN_007b27a4, GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GetGroupNearestFriendIndexInQuarterByHandle(grhandle: Integer; dist: Float;
@@ -156,19 +156,19 @@ int __stdcall GetGroupNearestFriendIndexInQuarterByHandle(int grhandle,float dis
   undefined4 extraout_ECX;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  if (iVar2 == 0) {
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  if (puVar1 == (undefined *)0x0) {
     iVar2 = -1;
   }
   else {
-    iVar2 = FUN_007b27a4(iVar2,rq & 0xff,extraout_ECX,dist);
+    iVar2 = FUN_007b27a4(puVar1,rq & 0xff,extraout_ECX,dist);
   }
   return iVar2;
 }
 
 
 // --- GetGroupNearestGameObjectByHandle  @0066120c  body=62  c=0/4 ---
-//   callees: FUN_007060d8, FUN_007be14c, GetDMScriptRoot, ValidateGameObjectHandle
+//   callees: FUN_007be14c, GetDMScriptRoot, ResolveTaggedHandle, ValidateGameObjectHandle
 
 
 /* DWS-native: function GetGroupNearestGameObjectByHandle(gohandle: Integer; resgrhandle: Integer):
@@ -179,17 +179,16 @@ int __stdcall GetGroupNearestGameObjectByHandle(int gohandle,int resgrhandle)
 {
   undefined *puVar1;
   int iVar2;
-  int iVar3;
   
   puVar1 = GetDMScriptRoot();
   iVar2 = ValidateGameObjectHandle(puVar1,gohandle);
   puVar1 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(puVar1,resgrhandle);
-  if ((iVar3 == 0) || (iVar2 == 0)) {
+  puVar1 = ResolveTaggedHandle(puVar1,resgrhandle);
+  if ((puVar1 == (undefined *)0x0) || (iVar2 == 0)) {
     iVar2 = 0;
   }
   else {
-    iVar2 = FUN_007be14c(iVar3,iVar2);
+    iVar2 = FUN_007be14c(puVar1,iVar2);
   }
   if (iVar2 == 0) {
     iVar2 = 0;
@@ -199,7 +198,7 @@ int __stdcall GetGroupNearestGameObjectByHandle(int gohandle,int resgrhandle)
 
 
 // --- GetGroupNearestObjectsByHandle  @006621d0  body=42  c=0/3 ---
-//   callees: FUN_007060d8, FUN_007bdf28, GetDMScriptRoot
+//   callees: FUN_007bdf28, GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GetGroupNearestObjectsByHandle(grhandle: Integer; index: Integer): Integer
@@ -212,12 +211,12 @@ int __stdcall GetGroupNearestObjectsByHandle(int grhandle,int index)
   int iVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  if (iVar2 == 0) {
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  if (puVar1 == (undefined *)0x0) {
     iVar2 = 0;
   }
   else {
-    iVar2 = FUN_007bdf28(iVar2,index);
+    iVar2 = FUN_007bdf28(puVar1,index);
   }
   return iVar2;
 }

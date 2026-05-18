@@ -74,7 +74,7 @@
 // =============================================================== //
 
 // --- DeleteUserStretchGroupByGroupHandle  @006ab734  body=122  c=0/4 ---
-//   callees: FUN_007060d8, FUN_0079af38, FUN_0079af6c, GetDMScriptRoot
+//   callees: FUN_0079af38, FUN_0079af6c, GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: procedure DeleteUserStretchGroupByGroupHandle(grhandle: Integer) */
@@ -84,29 +84,29 @@ void __stdcall DeleteUserStretchGroupByGroupHandle(int grhandle)
 {
   int *piVar1;
   undefined *puVar2;
-  int iVar3;
+  undefined *puVar3;
   int iVar4;
   int iVar5;
-  int iVar6;
   
   puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(puVar2,grhandle);
-  if (iVar3 != 0) {
-    puVar2 = GetDMScriptRoot();
-    iVar4 = FUN_0079af6c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x68) + 0x130));
+  puVar2 = ResolveTaggedHandle(puVar2,grhandle);
+  if (puVar2 != (undefined *)0x0) {
+    puVar3 = GetDMScriptRoot();
+    iVar4 = FUN_0079af6c(*(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x68) + 0x130));
     if (-1 < iVar4 + -1) {
-      iVar6 = 0;
+      iVar5 = 0;
       do {
-        puVar2 = GetDMScriptRoot();
-        iVar5 = FUN_0079af38(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x68) + 0x130),iVar6
-                            );
-        if (iVar3 == iVar5) {
+        puVar3 = GetDMScriptRoot();
+        puVar3 = (undefined *)
+                 FUN_0079af38(*(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x68) + 0x130),
+                              iVar5);
+        if (puVar2 == puVar3) {
           puVar2 = GetDMScriptRoot();
           piVar1 = *(int **)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x68) + 0x130);
-          (**(code **)(*piVar1 + 0x10))(piVar1,iVar6);
+          (**(code **)(*piVar1 + 0x10))(piVar1,iVar5);
           return;
         }
-        iVar6 = iVar6 + 1;
+        iVar5 = iVar5 + 1;
         iVar4 = iVar4 + -1;
       } while (iVar4 != 0);
     }

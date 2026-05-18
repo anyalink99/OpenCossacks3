@@ -567,7 +567,7 @@ bool __stdcall GetCameraFreeRotationMode(void)
 
 
 // --- GetCameraFrustumQuadrangle  @00600e98  body=144  c=0/2 ---
-//   callees: FUN_00710238, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetSoundManager
 
 
 /* DWS-native: procedure GetCameraFrustumQuadrangle(var x0 : Float; var y0 : Float; var z0 : Float;
@@ -582,10 +582,9 @@ GetCameraFrustumQuadrangle
 {
   undefined *puVar1;
   int iVar2;
-  int iVar3;
+  float *pfVar3;
   float *pfVar4;
-  float *pfVar5;
-  byte bVar6;
+  byte bVar5;
   float local_34;
   float local_30;
   float local_2c;
@@ -599,15 +598,15 @@ GetCameraFrustumQuadrangle
   float local_c;
   float local_8;
   
-  bVar6 = 0;
+  bVar5 = 0;
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00710238(*(undefined4 *)(puVar1 + 0x4c));
-  pfVar4 = (float *)(iVar2 + 0xe8);
-  pfVar5 = &local_34;
-  for (iVar3 = 0xc; iVar3 != 0; iVar3 = iVar3 + -1) {
-    *pfVar5 = *pfVar4;
-    pfVar4 = pfVar4 + (uint)bVar6 * -2 + 1;
-    pfVar5 = pfVar5 + (uint)bVar6 * -2 + 1;
+  puVar1 = GetSoundManager(*(undefined **)(puVar1 + 0x4c));
+  pfVar3 = (float *)(puVar1 + 0xe8);
+  pfVar4 = &local_34;
+  for (iVar2 = 0xc; iVar2 != 0; iVar2 = iVar2 + -1) {
+    *pfVar4 = *pfVar3;
+    pfVar3 = pfVar3 + (uint)bVar5 * -2 + 1;
+    pfVar4 = pfVar4 + (uint)bVar5 * -2 + 1;
   }
   *x0 = local_34;
   *y0 = local_30;

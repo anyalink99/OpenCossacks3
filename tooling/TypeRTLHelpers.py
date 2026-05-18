@@ -135,6 +135,44 @@ SIGS = [
     ("GetPlayersCollection", PointerDataType(), [
         ("submanager", PointerDataType()),
     ]),
+
+    # === Phase 3 — newly named ===
+    ("_TList_GetItem", PointerDataType(), [
+        ("list", PointerDataType()),
+        ("index", IntegerDataType()),
+    ]),
+    ("ResolveTaggedHandle", PointerDataType(), [
+        ("root", PointerDataType()),
+        ("packed_handle", IntegerDataType()),
+    ]),
+    ("ValidatePlayerHandle", IntegerDataType(), [
+        ("root", PointerDataType()),
+        ("handle", IntegerDataType()),
+    ]),
+    ("GetUIRootManager", PointerDataType(), [
+        ("submanager", PointerDataType()),
+    ]),
+    ("GetSoundManager", PointerDataType(), [
+        ("submanager", PointerDataType()),
+    ]),
+    ("BehaviourClassByName", PointerDataType(), [
+        ("classname", PointerDataType(CharDataType())),
+    ]),
+    ("BehaviourListFindByClass", PointerDataType(), [
+        ("obj", PointerDataType()),
+        ("classref", PointerDataType()),
+    ]),
+    ("BehaviourListClear", VoidDataType(), [
+        ("self", PointerDataType()),
+    ]),
+    ("BehaviourListAdd", VoidDataType(), [
+        ("list", PointerDataType()),
+        ("behaviour", PointerDataType()),
+    ]),
+    ("BehaviourListIndexOf", IntegerDataType(), [
+        ("list", PointerDataType()),
+        ("behaviour", PointerDataType()),
+    ]),
 ]
 
 

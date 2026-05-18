@@ -275,7 +275,7 @@ int __stdcall ParserCreateGameObject(int gohandle)
 
 
 // --- ParserCreateGroup  @006e9f38  body=82  c=0/4 ---
-//   callees: FUN_007060d8, FUN_00866120, FUN_00895878, GetDMScriptRoot
+//   callees: FUN_00866120, FUN_00895878, GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function ParserCreateGroup(const grhandle: Integer): Integer */
@@ -284,19 +284,18 @@ int __stdcall ParserCreateGroup(int grhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
-  undefined4 uVar3;
+  undefined4 uVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  if (iVar2 == 0) {
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  if (puVar1 == (undefined *)0x0) {
     puVar1 = GetDMScriptRoot();
     *(undefined4 *)(puVar1 + 0x74) = 0;
   }
   else {
-    uVar3 = FUN_00866120(*(undefined4 *)(*(int *)(iVar2 + 0x18) + 0x18));
+    uVar2 = FUN_00866120(*(undefined4 *)(*(int *)(puVar1 + 0x18) + 0x18));
     puVar1 = GetDMScriptRoot();
-    *(undefined4 *)(puVar1 + 0x74) = uVar3;
+    *(undefined4 *)(puVar1 + 0x74) = uVar2;
     puVar1 = GetDMScriptRoot();
     FUN_00895878(*(undefined4 *)(puVar1 + 0x74));
   }
@@ -306,7 +305,7 @@ int __stdcall ParserCreateGroup(int grhandle)
 
 
 // --- ParserCreatePlayer  @006e9f8c  body=69  c=0/3 ---
-//   callees: FUN_00706180, FUN_00866120, GetDMScriptRoot
+//   callees: FUN_00866120, GetDMScriptRoot, ValidatePlayerHandle
 
 
 /* DWS-native: function ParserCreatePlayer(const plhandle: Integer): Integer */
@@ -319,7 +318,7 @@ int __stdcall ParserCreatePlayer(int plhandle)
   undefined4 uVar3;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(puVar1,plhandle);
+  iVar2 = ValidatePlayerHandle(puVar1,plhandle);
   if (iVar2 == 0) {
     puVar1 = GetDMScriptRoot();
     *(undefined4 *)(puVar1 + 0x74) = 0;

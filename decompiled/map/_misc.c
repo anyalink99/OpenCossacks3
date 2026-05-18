@@ -1886,7 +1886,7 @@ GetMapNeeded(char **filen,char *zonen,char *presetn,int *w,int h,int c,int k0,in
 
 
 // --- GetMapNextUniqId  @0068b240  body=160  c=0/3 ---
-//   callees: FUN_00710238, FUN_0089df30, GetDMScriptRoot
+//   callees: FUN_0089df30, GetDMScriptRoot, GetSoundManager
 
 
 /* DWS-native: function GetMapNextUniqId: Integer */
@@ -1897,33 +1897,32 @@ int __stdcall GetMapNextUniqId(void)
   undefined4 uVar1;
   undefined *puVar2;
   int iVar3;
-  int iVar4;
   
   puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00710238(*(undefined4 *)(puVar2 + 0x4c));
-  if (0 < *(int *)(iVar3 + 0x198)) {
+  puVar2 = GetSoundManager(*(undefined **)(puVar2 + 0x4c));
+  if (0 < *(int *)(puVar2 + 0x198)) {
     puVar2 = GetDMScriptRoot();
-    iVar3 = FUN_00710238(*(undefined4 *)(puVar2 + 0x4c));
-    iVar3 = *(int *)(iVar3 + 0x198);
+    puVar2 = GetSoundManager(*(undefined **)(puVar2 + 0x4c));
+    iVar3 = *(int *)(puVar2 + 0x198);
     puVar2 = GetDMScriptRoot();
-    iVar4 = FUN_00710238(*(undefined4 *)(puVar2 + 0x4c));
-    if (iVar3 < *(int *)(*(int *)(iVar4 + 400) + 0xc)) {
+    puVar2 = GetSoundManager(*(undefined **)(puVar2 + 0x4c));
+    if (iVar3 < *(int *)(*(int *)(puVar2 + 400) + 0xc)) {
       puVar2 = GetDMScriptRoot();
-      iVar3 = FUN_00710238(*(undefined4 *)(puVar2 + 0x4c));
-      uVar1 = *(undefined4 *)(iVar3 + 0x198);
+      puVar2 = GetSoundManager(*(undefined **)(puVar2 + 0x4c));
+      uVar1 = *(undefined4 *)(puVar2 + 0x198);
       puVar2 = GetDMScriptRoot();
-      iVar3 = FUN_00710238(*(undefined4 *)(puVar2 + 0x4c));
-      iVar3 = FUN_0089df30(*(undefined4 *)(iVar3 + 400),uVar1);
+      puVar2 = GetSoundManager(*(undefined **)(puVar2 + 0x4c));
+      iVar3 = FUN_0089df30(*(undefined4 *)(puVar2 + 400),uVar1);
       if (iVar3 == 0) {
         puVar2 = GetDMScriptRoot();
-        iVar3 = FUN_00710238(*(undefined4 *)(puVar2 + 0x4c));
-        return *(int *)(iVar3 + 0x198);
+        puVar2 = GetSoundManager(*(undefined **)(puVar2 + 0x4c));
+        return *(int *)(puVar2 + 0x198);
       }
     }
   }
   puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00710238(*(undefined4 *)(puVar2 + 0x4c));
-  return *(int *)(*(int *)(iVar3 + 400) + 0xc);
+  puVar2 = GetSoundManager(*(undefined **)(puVar2 + 0x4c));
+  return *(int *)(*(int *)(puVar2 + 400) + 0xc);
 }
 
 
@@ -1947,7 +1946,7 @@ char * __stdcall GetMapUniqueId(void)
 
 
 // --- GetMapUseUniqNullIndex  @0068b2e0  body=20  c=0/2 ---
-//   callees: FUN_00710238, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetSoundManager
 
 
 /* DWS-native: function GetMapUseUniqNullIndex: Boolean */
@@ -1956,11 +1955,10 @@ bool __stdcall GetMapUseUniqNullIndex(void)
 
 {
   undefined *puVar1;
-  int iVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00710238(*(undefined4 *)(puVar1 + 0x4c));
-  return (bool)*(undefined1 *)(iVar2 + 0x19c);
+  puVar1 = GetSoundManager(*(undefined **)(puVar1 + 0x4c));
+  return (bool)puVar1[0x19c];
 }
 
 
@@ -2575,7 +2573,7 @@ void __stdcall MapStateAddCodeLine(char *state,char *codeline)
 
 
 // --- MapUniqIdCounter  @0068b1b8  body=20  c=0/2 ---
-//   callees: FUN_00710238, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetSoundManager
 
 
 /* DWS-native: function MapUniqIdCounter : Integer */
@@ -2584,16 +2582,15 @@ int __stdcall MapUniqIdCounter(void)
 
 {
   undefined *puVar1;
-  int iVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00710238(*(undefined4 *)(puVar1 + 0x4c));
-  return *(int *)(iVar2 + 0x194);
+  puVar1 = GetSoundManager(*(undefined **)(puVar1 + 0x4c));
+  return *(int *)(puVar1 + 0x194);
 }
 
 
 // --- MapUniqNullIndex  @0068b1cc  body=20  c=0/2 ---
-//   callees: FUN_00710238, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetSoundManager
 
 
 /* DWS-native: function MapUniqNullIndex : Integer */
@@ -2602,16 +2599,15 @@ int __stdcall MapUniqNullIndex(void)
 
 {
   undefined *puVar1;
-  int iVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00710238(*(undefined4 *)(puVar1 + 0x4c));
-  return *(int *)(iVar2 + 0x198);
+  puVar1 = GetSoundManager(*(undefined **)(puVar1 + 0x4c));
+  return *(int *)(puVar1 + 0x198);
 }
 
 
 // --- MapUniqueGOListByIndex  @0068b1f8  body=70  c=0/3 ---
-//   callees: FUN_00710238, FUN_0089df30, GetDMScriptRoot
+//   callees: FUN_0089df30, GetDMScriptRoot, GetSoundManager
 
 
 /* DWS-native: function MapUniqueGOListByIndex(index : Integer) : Integer */
@@ -2624,11 +2620,11 @@ int __stdcall MapUniqueGOListByIndex(int index)
   
   if (0 < index) {
     puVar1 = GetDMScriptRoot();
-    iVar2 = FUN_00710238(*(undefined4 *)(puVar1 + 0x4c));
-    if (index < *(int *)(*(int *)(iVar2 + 400) + 0xc)) {
+    puVar1 = GetSoundManager(*(undefined **)(puVar1 + 0x4c));
+    if (index < *(int *)(*(int *)(puVar1 + 400) + 0xc)) {
       puVar1 = GetDMScriptRoot();
-      iVar2 = FUN_00710238(*(undefined4 *)(puVar1 + 0x4c));
-      iVar2 = FUN_0089df30(*(undefined4 *)(iVar2 + 400),index);
+      puVar1 = GetSoundManager(*(undefined **)(puVar1 + 0x4c));
+      iVar2 = FUN_0089df30(*(undefined4 *)(puVar1 + 400),index);
       return iVar2;
     }
   }
@@ -2637,7 +2633,7 @@ int __stdcall MapUniqueGOListByIndex(int index)
 
 
 // --- MapUniqueGOListCount  @0068b1e0  body=23  c=0/2 ---
-//   callees: FUN_00710238, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetSoundManager
 
 
 /* DWS-native: function MapUniqueGOListCount : Integer */
@@ -2646,11 +2642,10 @@ int __stdcall MapUniqueGOListCount(void)
 
 {
   undefined *puVar1;
-  int iVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00710238(*(undefined4 *)(puVar1 + 0x4c));
-  return *(int *)(*(int *)(iVar2 + 400) + 0xc);
+  puVar1 = GetSoundManager(*(undefined **)(puVar1 + 0x4c));
+  return *(int *)(*(int *)(puVar1 + 400) + 0xc);
 }
 
 
@@ -2922,7 +2917,7 @@ SetMapNeeded(char *filen,char *zonen,char *presetn,int w,int h,int c,int k0,int 
 
 
 // --- SetMapUseUniqNullIndex  @0068b2f4  body=28  c=0/3 ---
-//   callees: FUN_00710238, FUN_0082202c, GetDMScriptRoot
+//   callees: FUN_0082202c, GetDMScriptRoot, GetSoundManager
 
 
 /* DWS-native: procedure SetMapUseUniqNullIndex(const val: Boolean) */
@@ -2931,11 +2926,10 @@ void __stdcall SetMapUseUniqNullIndex(bool val)
 
 {
   undefined *puVar1;
-  undefined4 uVar2;
   
   puVar1 = GetDMScriptRoot();
-  uVar2 = FUN_00710238(*(undefined4 *)(puVar1 + 0x4c));
-  FUN_0082202c(uVar2,val);
+  puVar1 = GetSoundManager(*(undefined **)(puVar1 + 0x4c));
+  FUN_0082202c(puVar1,val);
   return;
 }
 

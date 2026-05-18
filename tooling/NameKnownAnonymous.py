@@ -138,6 +138,63 @@ NAMES = [
      "SEH 'finally' wrapper for Delphi try-finally. Calls "
      "_System_InitializeRecord and FUN_004048ec for unwind. ~330 callers."),
 
+    # === Phase 3 ===
+    ("0x00424d50", "_TList_GetItem",
+     "Delphi TList.Items[index] — bounds-checked array access. "
+     "Layout: param_1[0]=vtable, [1]=items_ptr, [2]=count. ~250 callers."),
+
+    ("0x007060d8", "ResolveTaggedHandle",
+     "Resolves a packed handle (high 16 = collection, low 16 = item) "
+     "via the +0x60 submanager field. Both halves must have high bit "
+     "set (0x8000) to be a valid tag-handle. ~390 callers from tagged "
+     "Get*/Set* DWS functions and RecordCustomBeginTagObject."),
+
+    ("0x00706180", "ValidatePlayerHandle",
+     "(handle is TPlayer) ? handle : 0. Same pattern as "
+     "ValidateGameObjectHandle/StateMachineHandle, but for class with "
+     "vtable at DAT_007899cc. ~80 callers from Player* functions."),
+
+    ("0x007101f0", "GetUIRootManager",
+     "Returns *(submanager + 0x58) + 0x34. This is the base GUI/UI "
+     "submanager from which GUI root, Sound manager, etc. are reached. "
+     "~70 callers."),
+
+    ("0x00710238", "GetSoundManager",
+     "Returns *(submanager+0x58+0x34) + 0xb0 — Sound submanager, "
+     "derived from UIRootManager. Used by Snd* and audio DWS functions."),
+
+    ("0x005192f8", "_TObject_Construct",
+     "Generic Delphi TObject constructor wrapper with try-finally SEH. "
+     "Takes (vtable_ref, flag, name, init_arg). Used as factory for "
+     "TdwsUnit, GameManager objects, and various engine singletons. "
+     "~530 callers."),
+
+    ("0x00733590", "_RecordManager_BeginTagWrite",
+     "Polymorphic tag-write entry point for RecordManager. Dispatches "
+     "by object class (TGameObject vs alternative TClass at "
+     "PTR_FUN_007af634), opens binary write buffer at +0x118. Used by "
+     "RecordCustomBeginTagObject/StateMachine/GUI/Map and "
+     "RecordSynchBegin* — core sync/replay write entry."),
+
+    # === Behaviour internals ===
+    ("0x004c4254", "BehaviourClassByName",
+     "Look up TBehaviourClass by name in global registry DAT_00902e70. "
+     "Iterates registry, compares string keys, returns class ref or 0."),
+    ("0x004c4ba0", "BehaviourListFindByClass",
+     "Find first behaviour of given class in object's behaviour list "
+     "((obj+8)+8 collection). Returns behaviour or 0."),
+    ("0x004c4b00", "BehaviourListClear",
+     "Iterate behaviour list, call parent's vtable[+0xc] for each, "
+     "_TObject_Free each behaviour, set count to 0."),
+    ("0x004c4a80", "BehaviourListAdd",
+     "Add behaviour to object's list. If not already present (via "
+     "FUN_004c4b58), calls behaviour's vtable[+0x1c] = AddToList "
+     "method. Else appends index via FUN_004c49a8."),
+    ("0x004c4b58", "BehaviourListIndexOf",
+     "Find index of behaviour in list, or -1 if absent."),
+    ("0x004c49a8", "BehaviourListAppendIndex",
+     "Append (list_ptr, index_or_existing) to behaviour list."),
+
     # === Delphi RTL helpers (64-bit math on 32-bit ISA) ===
     ("0x00406718", "_System_Mul64",
      "Delphi RTL 64-bit multiplication helper (System unit). "

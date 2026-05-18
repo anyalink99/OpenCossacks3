@@ -539,9 +539,9 @@ DebugTextWrite(char *id,char *font,char *text,float x,float y,float z,float scal
   
   if (DAT_008fa4e0 == (int *)0x0) {
     puVar1 = GetDMScriptRoot();
-    iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-    DAT_008fa4e0 = (int *)(**(code **)(**(int **)(iVar2 + 0x158) + 0x6c))
-                                    (*(int **)(iVar2 + 0x158),&PTR_FUN_004c659c);
+    puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+    DAT_008fa4e0 = (int *)(**(code **)(**(int **)(puVar1 + 0x158) + 0x6c))
+                                    (*(int **)(puVar1 + 0x158),&PTR_FUN_004c659c);
     FUN_004cc3b4(DAT_008fa4e0,1);
     FUN_004cc3c0(DAT_008fa4e0,2);
     *(byte *)(DAT_008fa4e0 + 0xf) = *(byte *)(DAT_008fa4e0 + 0xf) | 8;

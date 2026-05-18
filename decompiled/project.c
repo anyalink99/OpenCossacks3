@@ -179,9 +179,9 @@ char * __stdcall GetProjectOptionAsString(char *aoption)
 {
   bool bVar1;
   undefined *puVar2;
-  int iVar3;
-  char *pcVar4;
-  uint uVar5;
+  char *pcVar3;
+  uint uVar4;
+  int iVar5;
   undefined3 extraout_var;
   char *in_stack_00000008;
   
@@ -189,83 +189,84 @@ char * __stdcall GetProjectOptionAsString(char *aoption)
   bVar1 = _System_LStrEqu(in_stack_00000008,"ShaderType");
   if (bVar1) {
     puVar2 = GetDMScriptRoot();
-    iVar3 = FUN_007101f0(*(undefined4 *)(puVar2 + 0x4c));
-    iVar3 = *(int *)(*(int *)(iVar3 + 0xc4) + 400);
-    pcVar4 = (char *)FUN_00858a24(CONCAT31((int3)((uint)iVar3 >> 8),*(undefined1 *)(iVar3 + 0x80)),
-                                  aoption);
+    puVar2 = GetUIRootManager(*(undefined **)(puVar2 + 0x4c));
+    pcVar3 = (char *)FUN_00858a24(CONCAT31((int3)((uint)*(int *)(*(int *)(puVar2 + 0xc4) + 400) >> 8
+                                                 ),*(undefined1 *)
+                                                    (*(int *)(*(int *)(puVar2 + 0xc4) + 400) + 0x80)
+                                          ),aoption);
   }
   else {
     bVar1 = _System_LStrEqu(in_stack_00000008,"HorizonRenderEnabled");
     if (bVar1) {
       puVar2 = GetDMScriptRoot();
-      iVar3 = FUN_007101f0(*(undefined4 *)(puVar2 + 0x4c));
-      pcVar4 = (char *)FUN_0040cbfc(CONCAT31((int3)((uint)*(int *)(iVar3 + 0x144) >> 8),
-                                             *(undefined1 *)(*(int *)(iVar3 + 0x144) + 0x104)),0,
+      puVar2 = GetUIRootManager(*(undefined **)(puVar2 + 0x4c));
+      pcVar3 = (char *)FUN_0040cbfc(CONCAT31((int3)((uint)*(int *)(puVar2 + 0x144) >> 8),
+                                             *(undefined1 *)(*(int *)(puVar2 + 0x144) + 0x104)),0,
                                     aoption);
     }
     else {
       bVar1 = _System_LStrEqu(in_stack_00000008,"TerrainBordersEnabled");
       if (bVar1) {
         puVar2 = GetDMScriptRoot();
-        iVar3 = FUN_007101f0(*(undefined4 *)(puVar2 + 0x4c));
-        pcVar4 = (char *)FUN_0040cbfc(CONCAT31((int3)((uint)*(int *)(iVar3 + 0x150) >> 8),
-                                               *(undefined1 *)(*(int *)(iVar3 + 0x150) + 0x15c)),0,
+        puVar2 = GetUIRootManager(*(undefined **)(puVar2 + 0x4c));
+        pcVar3 = (char *)FUN_0040cbfc(CONCAT31((int3)((uint)*(int *)(puVar2 + 0x150) >> 8),
+                                               *(undefined1 *)(*(int *)(puVar2 + 0x150) + 0x15c)),0,
                                       aoption);
       }
       else {
         bVar1 = _System_LStrEqu(in_stack_00000008,"TerrainBordersVisible");
         if (bVar1) {
           puVar2 = GetDMScriptRoot();
-          iVar3 = FUN_007101f0(*(undefined4 *)(puVar2 + 0x4c));
-          pcVar4 = (char *)FUN_0040cbfc(CONCAT31((int3)((uint)*(int *)(iVar3 + 0x150) >> 8),
-                                                 *(undefined1 *)(*(int *)(iVar3 + 0x150) + 100)),0,
+          puVar2 = GetUIRootManager(*(undefined **)(puVar2 + 0x4c));
+          pcVar3 = (char *)FUN_0040cbfc(CONCAT31((int3)((uint)*(int *)(puVar2 + 0x150) >> 8),
+                                                 *(undefined1 *)(*(int *)(puVar2 + 0x150) + 100)),0,
                                         aoption);
         }
         else {
           bVar1 = _System_LStrEqu(in_stack_00000008,"HDRType");
           if (bVar1) {
             puVar2 = GetDMScriptRoot();
-            iVar3 = FUN_007101f0(*(undefined4 *)(puVar2 + 0x4c));
-            pcVar4 = (char *)FUN_005da9dc(*(undefined1 *)(iVar3 + 0x14d),aoption);
+            puVar2 = GetUIRootManager(*(undefined **)(puVar2 + 0x4c));
+            pcVar3 = (char *)FUN_005da9dc(puVar2[0x14d],aoption);
           }
           else {
             bVar1 = _System_LStrEqu(in_stack_00000008,"DOFEnable");
             if (bVar1) {
               puVar2 = GetDMScriptRoot();
-              iVar3 = FUN_007101f0(*(undefined4 *)(puVar2 + 0x4c));
-              pcVar4 = (char *)FUN_0040cbfc(*(undefined1 *)(iVar3 + 0x160),0,aoption);
+              puVar2 = GetUIRootManager(*(undefined **)(puVar2 + 0x4c));
+              pcVar3 = (char *)FUN_0040cbfc(puVar2[0x160],0,aoption);
             }
             else {
               bVar1 = _System_LStrEqu(in_stack_00000008,"SSAOEnable");
               if (bVar1) {
                 puVar2 = GetDMScriptRoot();
-                iVar3 = FUN_007101f0(*(undefined4 *)(puVar2 + 0x4c));
-                pcVar4 = (char *)FUN_0040cbfc(*(undefined1 *)(iVar3 + 0x161),0,aoption);
+                puVar2 = GetUIRootManager(*(undefined **)(puVar2 + 0x4c));
+                pcVar3 = (char *)FUN_0040cbfc(puVar2[0x161],0,aoption);
               }
               else {
                 bVar1 = _System_LStrEqu(in_stack_00000008,"FXAAEnable");
                 if (bVar1) {
                   puVar2 = GetDMScriptRoot();
-                  iVar3 = FUN_007101f0(*(undefined4 *)(puVar2 + 0x4c));
-                  pcVar4 = (char *)FUN_0040cbfc(*(undefined1 *)(iVar3 + 0x162),0,aoption);
+                  puVar2 = GetUIRootManager(*(undefined **)(puVar2 + 0x4c));
+                  pcVar3 = (char *)FUN_0040cbfc(puVar2[0x162],0,aoption);
                 }
                 else {
                   bVar1 = _System_LStrEqu(in_stack_00000008,"AntiAliasing");
                   if (bVar1) {
                     puVar2 = GetDMScriptRoot();
-                    uVar5 = FUN_00717998(*(undefined4 *)(puVar2 + 0x4c));
+                    uVar4 = FUN_00717998(*(undefined4 *)(puVar2 + 0x4c));
                     _System_LStrAsg((char **)aoption,
-                                    *(char **)(PTR_PTR_008fbbdc + (uVar5 & 0x7f) * 4));
-                    pcVar4 = aoption;
+                                    *(char **)(PTR_PTR_008fbbdc + (uVar4 & 0x7f) * 4));
+                    pcVar3 = aoption;
                   }
                   else {
                     bVar1 = _System_LStrEqu(in_stack_00000008,"VSyncMode");
                     if (bVar1) {
                       puVar2 = GetDMScriptRoot();
-                      uVar5 = FUN_0057c9ec(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x54));
+                      uVar4 = FUN_0057c9ec(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x54));
                       _System_LStrAsg((char **)aoption,
-                                      *(char **)(PTR_PTR_008fc400 + (uVar5 & 0x7f) * 4));
-                      pcVar4 = aoption;
+                                      *(char **)(PTR_PTR_008fc400 + (uVar4 & 0x7f) * 4));
+                      pcVar3 = aoption;
                     }
                     else {
                       bVar1 = _System_LStrEqu(in_stack_00000008,"WaterReflection");
@@ -275,145 +276,143 @@ char * __stdcall GetProjectOptionAsString(char *aoption)
                                         *(char **)(PTR_PTR_008fbdec +
                                                   (uint)*(byte *)(*(int *)(*(int *)(*(int *)(puVar2 
                                                   + 0x4c) + 0x5c) + 0x28) + 4) * 4));
-                        pcVar4 = aoption;
+                        pcVar3 = aoption;
                       }
                       else {
                         bVar1 = _System_LStrEqu(in_stack_00000008,"TextureFilteringQuality");
                         if (bVar1) {
                           puVar2 = GetDMScriptRoot();
-                          uVar5 = FUN_0057d3a0(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x54));
+                          uVar4 = FUN_0057d3a0(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x54));
                           _System_LStrAsg((char **)aoption,
-                                          *(char **)(PTR_PTR_008fc2a4 + (uVar5 & 0x7f) * 4));
-                          pcVar4 = aoption;
+                                          *(char **)(PTR_PTR_008fc2a4 + (uVar4 & 0x7f) * 4));
+                          pcVar3 = aoption;
                         }
                         else {
                           bVar1 = _System_LStrEqu(in_stack_00000008,"DDSDetailLevel");
                           if (bVar1) {
-                            uVar5 = FUN_0088d8f0();
-                            pcVar4 = (char *)FUN_0040c758(uVar5 & 0x7f,aoption);
+                            uVar4 = FUN_0088d8f0();
+                            pcVar3 = (char *)FUN_0040c758(uVar4 & 0x7f,aoption);
                           }
                           else {
                             bVar1 = _System_LStrEqu(in_stack_00000008,"ShadowMapEnabled");
                             if (bVar1) {
                               puVar2 = GetDMScriptRoot();
-                              iVar3 = FUN_007101f0(*(undefined4 *)(puVar2 + 0x4c));
-                              pcVar4 = (char *)FUN_0040cbfc(*(undefined1 *)(iVar3 + 0xd3),0,aoption)
-                              ;
+                              puVar2 = GetUIRootManager(*(undefined **)(puVar2 + 0x4c));
+                              pcVar3 = (char *)FUN_0040cbfc(puVar2[0xd3],0,aoption);
                             }
                             else {
                               bVar1 = _System_LStrEqu(in_stack_00000008,"ShadowMap");
                               if (bVar1) {
                                 puVar2 = GetDMScriptRoot();
-                                iVar3 = FUN_007101f0(*(undefined4 *)(puVar2 + 0x4c));
-                                pcVar4 = (char *)FUN_0040c758(*(undefined4 *)
-                                                               (*(int *)(iVar3 + 0xc4) + 0xb4),
+                                puVar2 = GetUIRootManager(*(undefined **)(puVar2 + 0x4c));
+                                pcVar3 = (char *)FUN_0040c758(*(undefined4 *)
+                                                               (*(int *)(puVar2 + 0xc4) + 0xb4),
                                                               aoption);
                               }
                               else {
                                 bVar1 = _System_LStrEqu(in_stack_00000008,"PFX");
                                 if (bVar1) {
                                   puVar2 = GetDMScriptRoot();
-                                  iVar3 = *(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88);
-                                  pcVar4 = (char *)FUN_0040cbfc(CONCAT31((int3)((uint)iVar3 >> 8),
+                                  iVar5 = *(int *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x88);
+                                  pcVar3 = (char *)FUN_0040cbfc(CONCAT31((int3)((uint)iVar5 >> 8),
                                                                          *(undefined1 *)
-                                                                          (iVar3 + 0x18)),0,aoption)
+                                                                          (iVar5 + 0x18)),0,aoption)
                                   ;
                                 }
                                 else {
                                   bVar1 = _System_LStrEqu(in_stack_00000008,"CoverEnabled");
                                   if (bVar1) {
                                     puVar2 = GetDMScriptRoot();
-                                    iVar3 = FUN_007101f0(*(undefined4 *)(puVar2 + 0x4c));
-                                    iVar3 = *(int *)(*(int *)(iVar3 + 0xb4) + 0xcc);
-                                    pcVar4 = (char *)FUN_0040cbfc(CONCAT31((int3)((uint)iVar3 >> 8),
-                                                                           *(undefined1 *)
-                                                                            (iVar3 + 0x180)),0,
-                                                                  aoption);
+                                    puVar2 = GetUIRootManager(*(undefined **)(puVar2 + 0x4c));
+                                    pcVar3 = (char *)FUN_0040cbfc(CONCAT31((int3)((uint)*(int *)(*(
+                                                  int *)(puVar2 + 0xb4) + 0xcc) >> 8),
+                                                  *(undefined1 *)
+                                                   (*(int *)(*(int *)(puVar2 + 0xb4) + 0xcc) + 0x180
+                                                   )),0,aoption);
                                   }
                                   else {
                                     bVar1 = _System_LStrEqu(in_stack_00000008,"CoverPPLEnabled");
                                     if (bVar1) {
                                       puVar2 = GetDMScriptRoot();
-                                      iVar3 = FUN_007101f0(*(undefined4 *)(puVar2 + 0x4c));
-                                      iVar3 = *(int *)(*(int *)(iVar3 + 0xb4) + 0xcc);
-                                      pcVar4 = (char *)FUN_0040cbfc(CONCAT31((int3)((uint)iVar3 >> 8
-                                                                                   ),*(undefined1 *)
-                                                                                      (iVar3 + 0x181
-                                                                                      )),0,aoption);
+                                      puVar2 = GetUIRootManager(*(undefined **)(puVar2 + 0x4c));
+                                      pcVar3 = (char *)FUN_0040cbfc(CONCAT31((int3)((uint)*(int *)(*
+                                                  (int *)(puVar2 + 0xb4) + 0xcc) >> 8),
+                                                  *(undefined1 *)
+                                                   (*(int *)(*(int *)(puVar2 + 0xb4) + 0xcc) + 0x181
+                                                   )),0,aoption);
                                     }
                                     else {
                                       bVar1 = _System_LStrEqu(in_stack_00000008,
                                                               "SelfShadowingTerrain");
                                       if (bVar1) {
                                         puVar2 = GetDMScriptRoot();
-                                        iVar3 = FUN_007101f0(*(undefined4 *)(puVar2 + 0x4c));
-                                        iVar3 = *(int *)(*(int *)(iVar3 + 0xb4) + 0xcc);
-                                        pcVar4 = (char *)FUN_0040cbfc(CONCAT31((int3)((uint)iVar3 >>
-                                                                                     8),*(undefined1
-                                                                                          *)(iVar3 +
-                                                                                            0x184)),
-                                                                      0,aoption);
+                                        puVar2 = GetUIRootManager(*(undefined **)(puVar2 + 0x4c));
+                                        pcVar3 = (char *)FUN_0040cbfc(CONCAT31((int3)((uint)*(int *)
+                                                  (*(int *)(puVar2 + 0xb4) + 0xcc) >> 8),
+                                                  *(undefined1 *)
+                                                   (*(int *)(*(int *)(puVar2 + 0xb4) + 0xcc) + 0x184
+                                                   )),0,aoption);
                                       }
                                       else {
                                         bVar1 = _System_LStrEqu(in_stack_00000008,"svgMusic");
                                         if (bVar1) {
                                           puVar2 = GetDMScriptRoot();
-                                          iVar3 = FUN_008351cc(*(undefined4 *)
+                                          iVar5 = FUN_008351cc(*(undefined4 *)
                                                                 (*(int *)(puVar2 + 0x4c) + 0x88));
-                                          pcVar4 = (char *)0x0;
-                                          if (iVar3 != 0) {
+                                          pcVar3 = (char *)0x0;
+                                          if (iVar5 != 0) {
                                             puVar2 = GetDMScriptRoot();
                                             FUN_008351cc(*(undefined4 *)
                                                           (*(int *)(puVar2 + 0x4c) + 0x88));
                                             FUN_0051577c();
-                                            pcVar4 = (char *)FUN_0089a60c(aoption);
+                                            pcVar3 = (char *)FUN_0089a60c(aoption);
                                           }
                                         }
                                         else {
                                           bVar1 = _System_LStrEqu(in_stack_00000008,"svgAmbient");
                                           if (bVar1) {
                                             puVar2 = GetDMScriptRoot();
-                                            iVar3 = FUN_008351cc(*(undefined4 *)
+                                            iVar5 = FUN_008351cc(*(undefined4 *)
                                                                   (*(int *)(puVar2 + 0x4c) + 0x88));
-                                            pcVar4 = (char *)0x0;
-                                            if (iVar3 != 0) {
+                                            pcVar3 = (char *)0x0;
+                                            if (iVar5 != 0) {
                                               puVar2 = GetDMScriptRoot();
                                               FUN_008351cc(*(undefined4 *)
                                                             (*(int *)(puVar2 + 0x4c) + 0x88));
                                               FUN_00515770();
-                                              pcVar4 = (char *)FUN_0089a60c(aoption);
+                                              pcVar3 = (char *)FUN_0089a60c(aoption);
                                             }
                                           }
                                           else {
                                             bVar1 = _System_LStrEqu(in_stack_00000008,"svgSFX");
                                             if (bVar1) {
                                               puVar2 = GetDMScriptRoot();
-                                              iVar3 = FUN_008351cc(*(undefined4 *)
+                                              iVar5 = FUN_008351cc(*(undefined4 *)
                                                                     (*(int *)(puVar2 + 0x4c) + 0x88)
                                                                   );
-                                              pcVar4 = (char *)0x0;
-                                              if (iVar3 != 0) {
+                                              pcVar3 = (char *)0x0;
+                                              if (iVar5 != 0) {
                                                 puVar2 = GetDMScriptRoot();
                                                 FUN_008351cc(*(undefined4 *)
                                                               (*(int *)(puVar2 + 0x4c) + 0x88));
                                                 FUN_00515788();
-                                                pcVar4 = (char *)FUN_0089a60c(aoption);
+                                                pcVar3 = (char *)FUN_0089a60c(aoption);
                                               }
                                             }
                                             else {
                                               bVar1 = _System_LStrEqu(in_stack_00000008,"svgVoice");
                                               if (bVar1) {
                                                 puVar2 = GetDMScriptRoot();
-                                                iVar3 = FUN_008351cc(*(undefined4 *)
+                                                iVar5 = FUN_008351cc(*(undefined4 *)
                                                                       (*(int *)(puVar2 + 0x4c) +
                                                                       0x88));
-                                                pcVar4 = (char *)0x0;
-                                                if (iVar3 != 0) {
+                                                pcVar3 = (char *)0x0;
+                                                if (iVar5 != 0) {
                                                   puVar2 = GetDMScriptRoot();
                                                   FUN_008351cc(*(undefined4 *)
                                                                 (*(int *)(puVar2 + 0x4c) + 0x88));
                                                   FUN_00515794();
-                                                  pcVar4 = (char *)FUN_0089a60c(aoption);
+                                                  pcVar3 = (char *)FUN_0089a60c(aoption);
                                                 }
                                               }
                                               else {
@@ -421,16 +420,16 @@ char * __stdcall GetProjectOptionAsString(char *aoption)
                                                                         "svgInterface");
                                                 if (bVar1) {
                                                   puVar2 = GetDMScriptRoot();
-                                                  iVar3 = FUN_008351cc(*(undefined4 *)
+                                                  iVar5 = FUN_008351cc(*(undefined4 *)
                                                                         (*(int *)(puVar2 + 0x4c) +
                                                                         0x88));
-                                                  pcVar4 = (char *)0x0;
-                                                  if (iVar3 != 0) {
+                                                  pcVar3 = (char *)0x0;
+                                                  if (iVar5 != 0) {
                                                     puVar2 = GetDMScriptRoot();
                                                     FUN_008351cc(*(undefined4 *)
                                                                   (*(int *)(puVar2 + 0x4c) + 0x88));
                                                     FUN_00515720();
-                                                    pcVar4 = (char *)FUN_0089a60c(aoption);
+                                                    pcVar3 = (char *)FUN_0089a60c(aoption);
                                                   }
                                                 }
                                                 else {
@@ -438,16 +437,16 @@ char * __stdcall GetProjectOptionAsString(char *aoption)
                                                                           "Sound.Master");
                                                   if (bVar1) {
                                                     puVar2 = GetDMScriptRoot();
-                                                    iVar3 = FUN_008351cc(*(undefined4 *)
+                                                    iVar5 = FUN_008351cc(*(undefined4 *)
                                                                           (*(int *)(puVar2 + 0x4c) +
                                                                           0x88));
-                                                    pcVar4 = (char *)0x0;
-                                                    if (iVar3 != 0) {
+                                                    pcVar3 = (char *)0x0;
+                                                    if (iVar5 != 0) {
                                                       puVar2 = GetDMScriptRoot();
                                                       FUN_008351cc(*(undefined4 *)
                                                                     (*(int *)(puVar2 + 0x4c) + 0x88)
                                                                   );
-                                                      pcVar4 = (char *)FUN_0089a60c(aoption);
+                                                      pcVar3 = (char *)FUN_0089a60c(aoption);
                                                     }
                                                   }
                                                   else {
@@ -458,7 +457,7 @@ char * __stdcall GetProjectOptionAsString(char *aoption)
                                                       _System_LStrAsg((char **)aoption,
                                                                       *(char **)(*(int *)(*(int *)(
                                                   puVar2 + 0x4c) + 0x50) + 0x24));
-                                                  pcVar4 = aoption;
+                                                  pcVar3 = aoption;
                                                   }
                                                   else {
                                                     bVar1 = _System_LStrEqu(in_stack_00000008,
@@ -468,7 +467,7 @@ char * __stdcall GetProjectOptionAsString(char *aoption)
                                                       _System_LStrAsg((char **)aoption,
                                                                       *(char **)(*(int *)(*(int *)(
                                                   puVar2 + 0x4c) + 0x50) + 100));
-                                                  pcVar4 = aoption;
+                                                  pcVar3 = aoption;
                                                   }
                                                   else {
                                                     bVar1 = _System_LStrEqu(in_stack_00000008,
@@ -478,7 +477,7 @@ char * __stdcall GetProjectOptionAsString(char *aoption)
                                                       _System_LStrAsg((char **)aoption,
                                                                       *(char **)(*(int *)(*(int *)(
                                                   puVar2 + 0x4c) + 0x50) + 0x9c));
-                                                  pcVar4 = aoption;
+                                                  pcVar3 = aoption;
                                                   }
                                                   else {
                                                     bVar1 = _System_LStrEqu(in_stack_00000008,
@@ -488,7 +487,7 @@ char * __stdcall GetProjectOptionAsString(char *aoption)
                                                       _System_LStrAsg((char **)aoption,
                                                                       *(char **)(*(int *)(*(int *)(
                                                   puVar2 + 0x4c) + 0x50) + 0xa4));
-                                                  pcVar4 = aoption;
+                                                  pcVar3 = aoption;
                                                   }
                                                   else {
                                                     bVar1 = _System_LStrEqu(in_stack_00000008,
@@ -498,15 +497,15 @@ char * __stdcall GetProjectOptionAsString(char *aoption)
                                                       _System_LStrAsg((char **)aoption,
                                                                       *(char **)(*(int *)(*(int *)(
                                                   puVar2 + 0x4c) + 0x50) + 0x3c));
-                                                  pcVar4 = aoption;
+                                                  pcVar3 = aoption;
                                                   }
                                                   else {
                                                     bVar1 = _System_LStrEqu(in_stack_00000008,
                                                                             "UseMultithreadedMode");
-                                                    pcVar4 = (char *)CONCAT31(extraout_var,bVar1);
+                                                    pcVar3 = (char *)CONCAT31(extraout_var,bVar1);
                                                     if (bVar1) {
                                                       puVar2 = GetDMScriptRoot();
-                                                      pcVar4 = (char *)FUN_0040cbfc(CONCAT31((int3)(
+                                                      pcVar3 = (char *)FUN_0040cbfc(CONCAT31((int3)(
                                                   (uint)*(int *)(puVar2 + 0x4c) >> 8),
                                                   *(undefined1 *)(*(int *)(puVar2 + 0x4c) + 0x1d1)),
                                                   0,aoption);
@@ -541,7 +540,7 @@ char * __stdcall GetProjectOptionAsString(char *aoption)
       }
     }
   }
-  return pcVar4;
+  return pcVar3;
 }
 
 
@@ -940,56 +939,55 @@ bool __stdcall SetProjectOptionAsString(char *aoption,char *avalue)
   bool bVar5;
   undefined4 uVar6;
   undefined *puVar7;
-  int iVar8;
-  undefined4 uVar9;
-  uint uVar10;
+  uint uVar8;
+  int iVar9;
   
   bVar5 = false;
   bVar1 = _System_LStrEqu(aoption,"ShaderType");
   if (bVar1) {
     uVar6 = FUN_00858a40(avalue);
     puVar7 = GetDMScriptRoot();
-    iVar8 = FUN_007101f0(*(undefined4 *)(puVar7 + 0x4c));
-    FUN_0085ab08(*(undefined4 *)(*(int *)(iVar8 + 0xc4) + 400),uVar6);
+    puVar7 = GetUIRootManager(*(undefined **)(puVar7 + 0x4c));
+    FUN_0085ab08(*(undefined4 *)(*(int *)(puVar7 + 0xc4) + 400),uVar6);
   }
   else {
     bVar1 = _System_LStrEqu(aoption,"HDRType");
     if (bVar1) {
       uVar6 = FUN_005da9fc(avalue);
       puVar7 = GetDMScriptRoot();
-      uVar9 = FUN_007101f0(*(undefined4 *)(puVar7 + 0x4c));
-      FUN_005db274(uVar9,uVar6);
+      puVar7 = GetUIRootManager(*(undefined **)(puVar7 + 0x4c));
+      FUN_005db274(puVar7,uVar6);
     }
     else {
       bVar1 = _System_LStrEqu(aoption,"DOFEnable");
       if (bVar1) {
         uVar2 = FUN_0040cb04(avalue,1);
         puVar7 = GetDMScriptRoot();
-        iVar8 = FUN_007101f0(*(undefined4 *)(puVar7 + 0x4c));
-        *(undefined1 *)(iVar8 + 0x160) = uVar2;
+        puVar7 = GetUIRootManager(*(undefined **)(puVar7 + 0x4c));
+        puVar7[0x160] = uVar2;
       }
       else {
         bVar1 = _System_LStrEqu(aoption,"SSAOEnable");
         if (bVar1) {
           uVar2 = FUN_0040cb04(avalue,1);
           puVar7 = GetDMScriptRoot();
-          iVar8 = FUN_007101f0(*(undefined4 *)(puVar7 + 0x4c));
-          *(undefined1 *)(iVar8 + 0x161) = uVar2;
+          puVar7 = GetUIRootManager(*(undefined **)(puVar7 + 0x4c));
+          puVar7[0x161] = uVar2;
         }
         else {
           bVar1 = _System_LStrEqu(aoption,"FXAAEnable");
           if (bVar1) {
             uVar2 = FUN_0040cb04(avalue,1);
             puVar7 = GetDMScriptRoot();
-            iVar8 = FUN_007101f0(*(undefined4 *)(puVar7 + 0x4c));
-            *(undefined1 *)(iVar8 + 0x162) = uVar2;
+            puVar7 = GetUIRootManager(*(undefined **)(puVar7 + 0x4c));
+            puVar7[0x162] = uVar2;
           }
           else {
             bVar1 = _System_LStrEqu(aoption,"AntiAliasing");
             if (bVar1) {
               puVar7 = GetDMScriptRoot();
-              uVar10 = FUN_00717998(*(undefined4 *)(puVar7 + 0x4c));
-              uVar6 = FUN_00895358(PTR_PTR_008fbbdc,5,avalue,uVar10 & 0x7f);
+              uVar8 = FUN_00717998(*(undefined4 *)(puVar7 + 0x4c));
+              uVar6 = FUN_00895358(PTR_PTR_008fbbdc,5,avalue,uVar8 & 0x7f);
               puVar7 = GetDMScriptRoot();
               FUN_00717968(*(undefined4 *)(puVar7 + 0x4c),uVar6);
             }
@@ -997,8 +995,8 @@ bool __stdcall SetProjectOptionAsString(char *aoption,char *avalue)
               bVar1 = _System_LStrEqu(aoption,"VSyncMode");
               if (bVar1) {
                 puVar7 = GetDMScriptRoot();
-                uVar10 = FUN_0057c9ec(*(undefined4 *)(*(int *)(puVar7 + 0x4c) + 0x54));
-                uVar6 = FUN_00895358(PTR_PTR_008fc400,1,avalue,uVar10 & 0x7f);
+                uVar8 = FUN_0057c9ec(*(undefined4 *)(*(int *)(puVar7 + 0x4c) + 0x54));
+                uVar6 = FUN_00895358(PTR_PTR_008fc400,1,avalue,uVar8 & 0x7f);
                 puVar7 = GetDMScriptRoot();
                 FUN_0057c9f4(*(undefined4 *)(*(int *)(puVar7 + 0x4c) + 0x54),uVar6);
               }
@@ -1014,15 +1012,15 @@ bool __stdcall SetProjectOptionAsString(char *aoption,char *avalue)
                   FUN_00851d04(*(undefined4 *)(*(int *)(*(int *)(puVar7 + 0x4c) + 0x5c) + 0x28),
                                uVar6);
                   puVar7 = GetDMScriptRoot();
-                  iVar8 = FUN_007101f0(*(undefined4 *)(puVar7 + 0x4c));
-                  *(undefined1 *)(*(int *)(*(int *)(iVar8 + 0xb4) + 0xcc) + 0x169) = 1;
+                  puVar7 = GetUIRootManager(*(undefined **)(puVar7 + 0x4c));
+                  *(undefined1 *)(*(int *)(*(int *)(puVar7 + 0xb4) + 0xcc) + 0x169) = 1;
                 }
                 else {
                   bVar1 = _System_LStrEqu(aoption,"TextureFilteringQuality");
                   if (bVar1) {
                     puVar7 = GetDMScriptRoot();
-                    uVar10 = FUN_0057d3a0(*(undefined4 *)(*(int *)(puVar7 + 0x4c) + 0x54));
-                    cVar3 = FUN_00895358(PTR_PTR_008fc2a4,5,avalue,uVar10 & 0x7f);
+                    uVar8 = FUN_0057d3a0(*(undefined4 *)(*(int *)(puVar7 + 0x4c) + 0x54));
+                    cVar3 = FUN_00895358(PTR_PTR_008fc2a4,5,avalue,uVar8 & 0x7f);
                     puVar7 = GetDMScriptRoot();
                     cVar4 = FUN_0057d3a0(*(undefined4 *)(*(int *)(puVar7 + 0x4c) + 0x54));
                     if (cVar4 != cVar3) {
@@ -1049,34 +1047,34 @@ bool __stdcall SetProjectOptionAsString(char *aoption,char *avalue)
                       if (bVar1) {
                         uVar6 = FUN_0040cb04(avalue,1);
                         puVar7 = GetDMScriptRoot();
-                        uVar9 = FUN_007101f0(*(undefined4 *)(puVar7 + 0x4c));
-                        FUN_005dc58c(uVar9,uVar6);
+                        puVar7 = GetUIRootManager(*(undefined **)(puVar7 + 0x4c));
+                        FUN_005dc58c(puVar7,uVar6);
                       }
                       else {
                         bVar1 = _System_LStrEqu(aoption,"ShadowMap");
                         if (bVar1) {
                           uVar6 = FUN_0040c9b4(avalue,0x400);
                           puVar7 = GetDMScriptRoot();
-                          iVar8 = FUN_007101f0(*(undefined4 *)(puVar7 + 0x4c));
-                          FUN_0081c438(*(undefined4 *)(iVar8 + 0xc4),uVar6);
+                          puVar7 = GetUIRootManager(*(undefined **)(puVar7 + 0x4c));
+                          FUN_0081c438(*(undefined4 *)(puVar7 + 0xc4),uVar6);
                           uVar6 = FUN_0040c9b4(avalue,0x400);
                           puVar7 = GetDMScriptRoot();
-                          iVar8 = FUN_007101f0(*(undefined4 *)(puVar7 + 0x4c));
-                          FUN_0081c4a8(*(undefined4 *)(iVar8 + 0xc4),uVar6);
+                          puVar7 = GetUIRootManager(*(undefined **)(puVar7 + 0x4c));
+                          FUN_0081c4a8(*(undefined4 *)(puVar7 + 0xc4),uVar6);
                         }
                         else {
                           bVar1 = _System_LStrEqu(aoption,"HorizonRenderEnabled");
                           if (bVar1) {
                             uVar2 = FUN_0040cb04(avalue,1);
                             puVar7 = GetDMScriptRoot();
-                            iVar8 = FUN_007101f0(*(undefined4 *)(puVar7 + 0x4c));
-                            *(undefined1 *)(*(int *)(iVar8 + 0x144) + 0x104) = uVar2;
+                            puVar7 = GetUIRootManager(*(undefined **)(puVar7 + 0x4c));
+                            *(undefined1 *)(*(int *)(puVar7 + 0x144) + 0x104) = uVar2;
                             puVar7 = GetDMScriptRoot();
-                            iVar8 = FUN_007101f0(*(undefined4 *)(puVar7 + 0x4c));
-                            if (*(char *)(*(int *)(iVar8 + 0x144) + 0x104) != '\0') {
+                            puVar7 = GetUIRootManager(*(undefined **)(puVar7 + 0x4c));
+                            if (*(char *)(*(int *)(puVar7 + 0x144) + 0x104) != '\0') {
                               puVar7 = GetDMScriptRoot();
-                              iVar8 = FUN_007101f0(*(undefined4 *)(puVar7 + 0x4c));
-                              FUN_00778268(*(undefined4 *)(iVar8 + 0x144));
+                              puVar7 = GetUIRootManager(*(undefined **)(puVar7 + 0x4c));
+                              FUN_00778268(*(undefined4 *)(puVar7 + 0x144));
                             }
                           }
                           else {
@@ -1084,17 +1082,17 @@ bool __stdcall SetProjectOptionAsString(char *aoption,char *avalue)
                             if (bVar1) {
                               uVar6 = FUN_0040cb04(avalue,1);
                               puVar7 = GetDMScriptRoot();
-                              iVar8 = FUN_007101f0(*(undefined4 *)(puVar7 + 0x4c));
-                              FUN_007790e4(*(undefined4 *)(iVar8 + 0x150),uVar6);
+                              puVar7 = GetUIRootManager(*(undefined **)(puVar7 + 0x4c));
+                              FUN_007790e4(*(undefined4 *)(puVar7 + 0x150),uVar6);
                             }
                             else {
                               bVar1 = _System_LStrEqu(aoption,"TerrainBordersVisible");
                               if (bVar1) {
                                 uVar6 = FUN_0040cb04(avalue,1);
                                 puVar7 = GetDMScriptRoot();
-                                iVar8 = FUN_007101f0(*(undefined4 *)(puVar7 + 0x4c));
-                                (**(code **)(**(int **)(iVar8 + 0x150) + 0x38))
-                                          (*(int **)(iVar8 + 0x150),uVar6);
+                                puVar7 = GetUIRootManager(*(undefined **)(puVar7 + 0x4c));
+                                (**(code **)(**(int **)(puVar7 + 0x150) + 0x38))
+                                          (*(int **)(puVar7 + 0x150),uVar6);
                               }
                               else {
                                 bVar1 = _System_LStrEqu(aoption,"PFX");
@@ -1110,35 +1108,35 @@ bool __stdcall SetProjectOptionAsString(char *aoption,char *avalue)
                                   if (bVar1) {
                                     uVar2 = FUN_0040cb04(avalue,1);
                                     puVar7 = GetDMScriptRoot();
-                                    iVar8 = FUN_007101f0(*(undefined4 *)(puVar7 + 0x4c));
-                                    *(undefined1 *)(*(int *)(*(int *)(iVar8 + 0xb4) + 0xcc) + 0x180)
-                                         = uVar2;
+                                    puVar7 = GetUIRootManager(*(undefined **)(puVar7 + 0x4c));
+                                    *(undefined1 *)
+                                     (*(int *)(*(int *)(puVar7 + 0xb4) + 0xcc) + 0x180) = uVar2;
                                   }
                                   else {
                                     bVar1 = _System_LStrEqu(aoption,"CoverPPLEnabled");
                                     if (bVar1) {
                                       uVar2 = FUN_0040cb04(avalue,1);
                                       puVar7 = GetDMScriptRoot();
-                                      iVar8 = FUN_007101f0(*(undefined4 *)(puVar7 + 0x4c));
+                                      puVar7 = GetUIRootManager(*(undefined **)(puVar7 + 0x4c));
                                       *(undefined1 *)
-                                       (*(int *)(*(int *)(iVar8 + 0xb4) + 0xcc) + 0x181) = uVar2;
+                                       (*(int *)(*(int *)(puVar7 + 0xb4) + 0xcc) + 0x181) = uVar2;
                                     }
                                     else {
                                       bVar1 = _System_LStrEqu(aoption,"SelfShadowingTerrain");
                                       if (bVar1) {
                                         uVar2 = FUN_0040cb04(avalue,0);
                                         puVar7 = GetDMScriptRoot();
-                                        iVar8 = FUN_007101f0(*(undefined4 *)(puVar7 + 0x4c));
+                                        puVar7 = GetUIRootManager(*(undefined **)(puVar7 + 0x4c));
                                         *(undefined1 *)
-                                         (*(int *)(*(int *)(iVar8 + 0xb4) + 0xcc) + 0x184) = uVar2;
+                                         (*(int *)(*(int *)(puVar7 + 0xb4) + 0xcc) + 0x184) = uVar2;
                                       }
                                       else {
                                         bVar1 = _System_LStrEqu(aoption,"svgMusic");
                                         if (bVar1) {
                                           puVar7 = GetDMScriptRoot();
-                                          iVar8 = FUN_008351cc(*(undefined4 *)
+                                          iVar9 = FUN_008351cc(*(undefined4 *)
                                                                 (*(int *)(puVar7 + 0x4c) + 0x88));
-                                          if (iVar8 != 0) {
+                                          if (iVar9 != 0) {
                                             FUN_0089a5d4(avalue);
                                             puVar7 = GetDMScriptRoot();
                                             FUN_008351cc(*(undefined4 *)
@@ -1150,9 +1148,9 @@ bool __stdcall SetProjectOptionAsString(char *aoption,char *avalue)
                                           bVar1 = _System_LStrEqu(aoption,"svgAmbient");
                                           if (bVar1) {
                                             puVar7 = GetDMScriptRoot();
-                                            iVar8 = FUN_008351cc(*(undefined4 *)
+                                            iVar9 = FUN_008351cc(*(undefined4 *)
                                                                   (*(int *)(puVar7 + 0x4c) + 0x88));
-                                            if (iVar8 != 0) {
+                                            if (iVar9 != 0) {
                                               FUN_0089a5d4(avalue);
                                               puVar7 = GetDMScriptRoot();
                                               FUN_008351cc(*(undefined4 *)
@@ -1164,10 +1162,10 @@ bool __stdcall SetProjectOptionAsString(char *aoption,char *avalue)
                                             bVar1 = _System_LStrEqu(aoption,"svgSFX");
                                             if (bVar1) {
                                               puVar7 = GetDMScriptRoot();
-                                              iVar8 = FUN_008351cc(*(undefined4 *)
+                                              iVar9 = FUN_008351cc(*(undefined4 *)
                                                                     (*(int *)(puVar7 + 0x4c) + 0x88)
                                                                   );
-                                              if (iVar8 != 0) {
+                                              if (iVar9 != 0) {
                                                 FUN_0089a5d4(avalue);
                                                 puVar7 = GetDMScriptRoot();
                                                 FUN_008351cc(*(undefined4 *)
@@ -1179,10 +1177,10 @@ bool __stdcall SetProjectOptionAsString(char *aoption,char *avalue)
                                               bVar1 = _System_LStrEqu(aoption,"svgVoice");
                                               if (bVar1) {
                                                 puVar7 = GetDMScriptRoot();
-                                                iVar8 = FUN_008351cc(*(undefined4 *)
+                                                iVar9 = FUN_008351cc(*(undefined4 *)
                                                                       (*(int *)(puVar7 + 0x4c) +
                                                                       0x88));
-                                                if (iVar8 != 0) {
+                                                if (iVar9 != 0) {
                                                   FUN_0089a5d4(avalue);
                                                   puVar7 = GetDMScriptRoot();
                                                   FUN_008351cc(*(undefined4 *)
@@ -1194,10 +1192,10 @@ bool __stdcall SetProjectOptionAsString(char *aoption,char *avalue)
                                                 bVar1 = _System_LStrEqu(aoption,"svgInterface");
                                                 if (bVar1) {
                                                   puVar7 = GetDMScriptRoot();
-                                                  iVar8 = FUN_008351cc(*(undefined4 *)
+                                                  iVar9 = FUN_008351cc(*(undefined4 *)
                                                                         (*(int *)(puVar7 + 0x4c) +
                                                                         0x88));
-                                                  if (iVar8 != 0) {
+                                                  if (iVar9 != 0) {
                                                     FUN_0089a5d4(avalue);
                                                     puVar7 = GetDMScriptRoot();
                                                     FUN_008351cc(*(undefined4 *)
@@ -1209,10 +1207,10 @@ bool __stdcall SetProjectOptionAsString(char *aoption,char *avalue)
                                                   bVar1 = _System_LStrEqu(aoption,"Sound.Master");
                                                   if (bVar1) {
                                                     puVar7 = GetDMScriptRoot();
-                                                    iVar8 = FUN_008351cc(*(undefined4 *)
+                                                    iVar9 = FUN_008351cc(*(undefined4 *)
                                                                           (*(int *)(puVar7 + 0x4c) +
                                                                           0x88));
-                                                    if (iVar8 != 0) {
+                                                    if (iVar9 != 0) {
                                                       FUN_0089a5d4(avalue);
                                                       puVar7 = GetDMScriptRoot();
                                                       FUN_008351cc(*(undefined4 *)

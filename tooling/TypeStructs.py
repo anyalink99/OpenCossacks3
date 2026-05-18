@@ -72,6 +72,39 @@ def main():
     print("  +0x108 int   seed_lo")
     print("  +0x10c int   seed_hi")
 
+    # === TStateMachine: per-entity FSM object ===
+    # Fields confirmed from state/machine.c reads:
+    #   +0x08 — current state ptr (next deref +0x08 = state name PChar)
+    #   +0x10 — taghandle (execution context, set/cleared by ExecuteState)
+    #   +0x18 — variables collection ptr (passed to Variable Get/Set funcs)
+    # Size: at least 0x20; padded to 0x40 for safety.
+    from ghidra.program.model.data import PointerDataType
+    tsm = get_or_create_struct(dtm, "/Cossacks", "TStateMachine", 0x40)
+    add_field(tsm, 0x08, PointerDataType(), "current_state")
+    add_field(tsm, 0x10, IntegerDataType(), "taghandle")
+    add_field(tsm, 0x18, PointerDataType(), "variables")
+    print()
+    print("Defined TStateMachine (size 0x40):")
+    print("  +0x08 ptr  current_state")
+    print("  +0x10 int  taghandle")
+    print("  +0x18 ptr  variables")
+
+    # === TList: Delphi TList container ===
+    # Layout (standard Delphi TList from classes.pas):
+    #   +0x00  vtable
+    #   +0x04  items_ptr  (pointer to array of pointer)
+    #   +0x08  count
+    #   +0x0c  capacity
+    tlist = get_or_create_struct(dtm, "/Cossacks", "TList", 0x10)
+    add_field(tlist, 0x04, PointerDataType(PointerDataType()), "items")
+    add_field(tlist, 0x08, IntegerDataType(), "count")
+    add_field(tlist, 0x0c, IntegerDataType(), "capacity")
+    print()
+    print("Defined TList (size 0x10):")
+    print("  +0x04 ptr*  items")
+    print("  +0x08 int   count")
+    print("  +0x0c int   capacity")
+
     print()
     print("Note: these are PARTIAL structs (only fields we've identified).")
     print("Other offsets in these structures are not typed — that's intentional.")

@@ -56,7 +56,7 @@
 // =============================================================== //
 
 // --- GameObjectPFXClearByHandle  @0064b530  body=40  c=0/4 ---
-//   callees: FUN_004c4b00, FUN_004cc430, GetDMScriptRoot, ValidateGameObjectHandle
+//   callees: BehaviourListClear, FUN_004cc430, GetDMScriptRoot, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure GameObjectPFXClearByHandle(gohandle: Integer) */
@@ -64,14 +64,14 @@
 void __stdcall GameObjectPFXClearByHandle(int gohandle)
 
 {
-  undefined *root;
-  int iVar1;
+  undefined *puVar1;
+  int iVar2;
   
-  root = GetDMScriptRoot();
-  iVar1 = ValidateGameObjectHandle(root,gohandle);
-  if (iVar1 != 0) {
-    FUN_004cc430(iVar1);
-    FUN_004c4b00();
+  puVar1 = GetDMScriptRoot();
+  iVar2 = ValidateGameObjectHandle(puVar1,gohandle);
+  if (iVar2 != 0) {
+    puVar1 = (undefined *)FUN_004cc430(iVar2);
+    BehaviourListClear(puVar1);
   }
   return;
 }
@@ -867,7 +867,7 @@ GameObjectPFXVelocityModeByHandle(int gohandle,char *managername,char *key,char 
 
 
 // --- MyGameObjectPFXClear  @0064b994  body=35  c=0/5 ---
-//   callees: FUN_004c4b00, FUN_004cc430, GetCurrentExecutionTarget, GetDMScriptRoot, IsCurrentExecutionTargetGameObject
+//   callees: BehaviourListClear, FUN_004cc430, GetCurrentExecutionTarget, GetDMScriptRoot, IsCurrentExecutionTargetGameObject
 
 
 /* DWS-native: procedure MyGameObjectPFXClear() */
@@ -883,8 +883,8 @@ void __stdcall MyGameObjectPFXClear(void)
   if (bVar1) {
     puVar2 = GetDMScriptRoot();
     GetCurrentExecutionTarget(puVar2);
-    FUN_004cc430();
-    FUN_004c4b00();
+    puVar2 = (undefined *)FUN_004cc430();
+    BehaviourListClear(puVar2);
   }
   return;
 }

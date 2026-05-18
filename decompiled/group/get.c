@@ -66,7 +66,7 @@
 // =============================================================== //
 
 // --- GroupGetAbsoluteHeightByHandle  @00661c74  body=38  c=0/3 ---
-//   callees: FUN_007060d8, FUN_007beac4, GetDMScriptRoot
+//   callees: FUN_007beac4, GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GroupGetAbsoluteHeightByHandle(grhandle: Integer): Float */
@@ -75,21 +75,20 @@ float __stdcall GroupGetAbsoluteHeightByHandle(int grhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
-  float fVar3;
+  float fVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  fVar3 = 0.0;
-  if (iVar2 != 0) {
-    fVar3 = (float)FUN_007beac4();
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  fVar2 = 0.0;
+  if (puVar1 != (undefined *)0x0) {
+    fVar2 = (float)FUN_007beac4();
   }
-  return fVar3;
+  return fVar2;
 }
 
 
 // --- GroupGetAbsoluteWidthByHandle  @00661c9c  body=38  c=0/3 ---
-//   callees: FUN_007060d8, FUN_007beaec, GetDMScriptRoot
+//   callees: FUN_007beaec, GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GroupGetAbsoluteWidthByHandle(grhandle: Integer): Float */
@@ -98,21 +97,20 @@ float __stdcall GroupGetAbsoluteWidthByHandle(int grhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
-  float fVar3;
+  float fVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  fVar3 = 0.0;
-  if (iVar2 != 0) {
-    fVar3 = (float)FUN_007beaec();
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  fVar2 = 0.0;
+  if (puVar1 != (undefined *)0x0) {
+    fVar2 = (float)FUN_007beaec();
   }
-  return fVar3;
+  return fVar2;
 }
 
 
 // --- GroupGetAngleByHandle  @006616fc  body=38  c=0/2 ---
-//   callees: FUN_007060d8, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GroupGetAngleByHandle(grhandle: Integer): Float */
@@ -121,21 +119,20 @@ float __stdcall GroupGetAngleByHandle(int grhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
-  float fVar3;
+  float fVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  fVar3 = 0.0;
-  if (iVar2 != 0) {
-    fVar3 = *(float *)(iVar2 + 0x9c);
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  fVar2 = 0.0;
+  if (puVar1 != (undefined *)0x0) {
+    fVar2 = *(float *)(puVar1 + 0x9c);
   }
-  return fVar3;
+  return fVar2;
 }
 
 
 // --- GroupGetAngleToGroup  @00663ac4  body=70  c=0/3 ---
-//   callees: FUN_007060d8, FUN_007b480c, GetDMScriptRoot
+//   callees: FUN_007b480c, GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GroupGetAngleToGroup(grhandle: Integer; togrhandle: Integer): Float */
@@ -144,26 +141,25 @@ float __stdcall GroupGetAngleToGroup(int grhandle,int togrhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
-  int iVar3;
-  float fVar4;
+  undefined *puVar2;
+  float fVar3;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  puVar1 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(puVar1,togrhandle);
-  if ((iVar2 == 0) || (iVar3 == 0)) {
-    fVar4 = 0.0;
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  puVar2 = GetDMScriptRoot();
+  puVar2 = ResolveTaggedHandle(puVar2,togrhandle);
+  if ((puVar1 == (undefined *)0x0) || (puVar2 == (undefined *)0x0)) {
+    fVar3 = 0.0;
   }
   else {
-    fVar4 = (float)FUN_007b480c(iVar2,iVar3);
+    fVar3 = (float)FUN_007b480c(puVar1,puVar2);
   }
-  return fVar4;
+  return fVar3;
 }
 
 
 // --- GroupGetAngleViaCentralDirectionByHandle  @00663a64  body=45  c=0/3 ---
-//   callees: FUN_007060d8, FUN_007b48c8, GetDMScriptRoot
+//   callees: FUN_007b48c8, GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GroupGetAngleViaCentralDirectionByHandle(grhandle: Integer): Float */
@@ -172,23 +168,22 @@ float __stdcall GroupGetAngleViaCentralDirectionByHandle(int grhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
-  float fVar3;
+  float fVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  if (iVar2 == 0) {
-    fVar3 = 0.0;
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  if (puVar1 == (undefined *)0x0) {
+    fVar2 = 0.0;
   }
   else {
-    fVar3 = (float)FUN_007b48c8();
+    fVar2 = (float)FUN_007b48c8();
   }
-  return fVar3;
+  return fVar2;
 }
 
 
 // --- GroupGetBottomLeftCoordXByHandle  @00661a28  body=52  c=0/3 ---
-//   callees: FUN_007060d8, FUN_007be398, GetDMScriptRoot
+//   callees: FUN_007be398, GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GroupGetBottomLeftCoordXByHandle(grhandle: Integer): Float */
@@ -197,23 +192,22 @@ float __stdcall GroupGetBottomLeftCoordXByHandle(int grhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
-  float fVar3;
+  float fVar2;
   float local_14 [4];
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  fVar3 = 0.0;
-  if (iVar2 != 0) {
-    FUN_007be398(iVar2,local_14);
-    fVar3 = local_14[0];
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  fVar2 = 0.0;
+  if (puVar1 != (undefined *)0x0) {
+    FUN_007be398(puVar1,local_14);
+    fVar2 = local_14[0];
   }
-  return fVar3;
+  return fVar2;
 }
 
 
 // --- GroupGetBottomLeftCoordYByHandle  @00661a5c  body=52  c=0/3 ---
-//   callees: FUN_007060d8, FUN_007be398, GetDMScriptRoot
+//   callees: FUN_007be398, GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GroupGetBottomLeftCoordYByHandle(grhandle: Integer): Float */
@@ -222,24 +216,23 @@ float __stdcall GroupGetBottomLeftCoordYByHandle(int grhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
-  float fVar3;
+  float fVar2;
   undefined1 local_14 [4];
   float local_10;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  fVar3 = 0.0;
-  if (iVar2 != 0) {
-    FUN_007be398(iVar2,local_14);
-    fVar3 = local_10;
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  fVar2 = 0.0;
+  if (puVar1 != (undefined *)0x0) {
+    FUN_007be398(puVar1,local_14);
+    fVar2 = local_10;
   }
-  return fVar3;
+  return fVar2;
 }
 
 
 // --- GroupGetBottomLeftCoordZByHandle  @00661a90  body=52  c=0/3 ---
-//   callees: FUN_007060d8, FUN_007be398, GetDMScriptRoot
+//   callees: FUN_007be398, GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GroupGetBottomLeftCoordZByHandle(grhandle: Integer): Float */
@@ -248,24 +241,23 @@ float __stdcall GroupGetBottomLeftCoordZByHandle(int grhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
-  float fVar3;
+  float fVar2;
   undefined1 local_14 [8];
   float local_c;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  fVar3 = 0.0;
-  if (iVar2 != 0) {
-    FUN_007be398(iVar2,local_14);
-    fVar3 = local_c;
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  fVar2 = 0.0;
+  if (puVar1 != (undefined *)0x0) {
+    FUN_007be398(puVar1,local_14);
+    fVar2 = local_c;
   }
-  return fVar3;
+  return fVar2;
 }
 
 
 // --- GroupGetBottomRightCoordXByHandle  @00661ac4  body=52  c=0/3 ---
-//   callees: FUN_007060d8, FUN_007be484, GetDMScriptRoot
+//   callees: FUN_007be484, GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GroupGetBottomRightCoordXByHandle(grhandle: Integer): Float */
@@ -274,23 +266,22 @@ float __stdcall GroupGetBottomRightCoordXByHandle(int grhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
-  float fVar3;
+  float fVar2;
   float local_14 [4];
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  fVar3 = 0.0;
-  if (iVar2 != 0) {
-    FUN_007be484(iVar2,local_14);
-    fVar3 = local_14[0];
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  fVar2 = 0.0;
+  if (puVar1 != (undefined *)0x0) {
+    FUN_007be484(puVar1,local_14);
+    fVar2 = local_14[0];
   }
-  return fVar3;
+  return fVar2;
 }
 
 
 // --- GroupGetBottomRightCoordYByHandle  @00661af8  body=52  c=0/3 ---
-//   callees: FUN_007060d8, FUN_007be484, GetDMScriptRoot
+//   callees: FUN_007be484, GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GroupGetBottomRightCoordYByHandle(grhandle: Integer): Float */
@@ -299,24 +290,23 @@ float __stdcall GroupGetBottomRightCoordYByHandle(int grhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
-  float fVar3;
+  float fVar2;
   undefined1 local_14 [4];
   float local_10;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  fVar3 = 0.0;
-  if (iVar2 != 0) {
-    FUN_007be484(iVar2,local_14);
-    fVar3 = local_10;
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  fVar2 = 0.0;
+  if (puVar1 != (undefined *)0x0) {
+    FUN_007be484(puVar1,local_14);
+    fVar2 = local_10;
   }
-  return fVar3;
+  return fVar2;
 }
 
 
 // --- GroupGetBottomRightCoordZByHandle  @00661b2c  body=52  c=0/3 ---
-//   callees: FUN_007060d8, FUN_007be484, GetDMScriptRoot
+//   callees: FUN_007be484, GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GroupGetBottomRightCoordZByHandle(grhandle: Integer): Float */
@@ -325,24 +315,23 @@ float __stdcall GroupGetBottomRightCoordZByHandle(int grhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
-  float fVar3;
+  float fVar2;
   undefined1 local_14 [8];
   float local_c;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  fVar3 = 0.0;
-  if (iVar2 != 0) {
-    FUN_007be484(iVar2,local_14);
-    fVar3 = local_c;
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  fVar2 = 0.0;
+  if (puVar1 != (undefined *)0x0) {
+    FUN_007be484(puVar1,local_14);
+    fVar2 = local_c;
   }
-  return fVar3;
+  return fVar2;
 }
 
 
 // --- GroupGetCenterFirstColByHandle  @006642b0  body=73  c=0/3 ---
-//   callees: FUN_007060d8, FUN_007b436c, GetDMScriptRoot
+//   callees: FUN_007b436c, GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: procedure GroupGetCenterFirstColByHandle(grhandle: Integer; var x: Float; var z:
@@ -352,18 +341,17 @@ void __stdcall GroupGetCenterFirstColByHandle(int grhandle,float *x,float *z)
 
 {
   undefined *puVar1;
-  int iVar2;
   float local_10 [2];
   float local_8;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  if (iVar2 == 0) {
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  if (puVar1 == (undefined *)0x0) {
     *x = 0.0;
     *z = 0.0;
   }
   else {
-    FUN_007b436c(iVar2,local_10);
+    FUN_007b436c(puVar1,local_10);
     *x = local_10[0];
     *z = local_8;
   }
@@ -372,7 +360,7 @@ void __stdcall GroupGetCenterFirstColByHandle(int grhandle,float *x,float *z)
 
 
 // --- GroupGetCenterFirstRowByHandle  @00664218  body=73  c=0/3 ---
-//   callees: FUN_007060d8, FUN_007b40c4, GetDMScriptRoot
+//   callees: FUN_007b40c4, GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: procedure GroupGetCenterFirstRowByHandle(grhandle: Integer; var x: Float; var z:
@@ -382,18 +370,17 @@ void __stdcall GroupGetCenterFirstRowByHandle(int grhandle,float *x,float *z)
 
 {
   undefined *puVar1;
-  int iVar2;
   float local_10 [2];
   float local_8;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  if (iVar2 == 0) {
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  if (puVar1 == (undefined *)0x0) {
     *x = 0.0;
     *z = 0.0;
   }
   else {
-    FUN_007b40c4(iVar2,local_10);
+    FUN_007b40c4(puVar1,local_10);
     *x = local_10[0];
     *z = local_8;
   }
@@ -402,7 +389,7 @@ void __stdcall GroupGetCenterFirstRowByHandle(int grhandle,float *x,float *z)
 
 
 // --- GroupGetCenterFirstRowXByHandle  @00661f08  body=59  c=0/3 ---
-//   callees: FUN_007060d8, FUN_007b40c4, GetDMScriptRoot
+//   callees: FUN_007b40c4, GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GroupGetCenterFirstRowXByHandle(grhandle: Integer): Float */
@@ -411,23 +398,22 @@ float __stdcall GroupGetCenterFirstRowXByHandle(int grhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
   float local_14 [4];
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  if (iVar2 == 0) {
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  if (puVar1 == (undefined *)0x0) {
     local_14[0] = 0.0;
   }
   else {
-    FUN_007b40c4(iVar2,local_14);
+    FUN_007b40c4(puVar1,local_14);
   }
   return local_14[0];
 }
 
 
 // --- GroupGetCenterFirstRowZByHandle  @00661f44  body=59  c=0/3 ---
-//   callees: FUN_007060d8, FUN_007b40c4, GetDMScriptRoot
+//   callees: FUN_007b40c4, GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GroupGetCenterFirstRowZByHandle(grhandle: Integer): Float */
@@ -436,24 +422,23 @@ float __stdcall GroupGetCenterFirstRowZByHandle(int grhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
   undefined1 local_14 [8];
   float local_c;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  if (iVar2 == 0) {
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  if (puVar1 == (undefined *)0x0) {
     local_c = 0.0;
   }
   else {
-    FUN_007b40c4(iVar2,local_14);
+    FUN_007b40c4(puVar1,local_14);
   }
   return local_c;
 }
 
 
 // --- GroupGetCenterLastColByHandle  @006642fc  body=73  c=0/3 ---
-//   callees: FUN_007060d8, FUN_007b4414, GetDMScriptRoot
+//   callees: FUN_007b4414, GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: procedure GroupGetCenterLastColByHandle(grhandle: Integer; var x: Float; var z:
@@ -463,18 +448,17 @@ void __stdcall GroupGetCenterLastColByHandle(int grhandle,float *x,float *z)
 
 {
   undefined *puVar1;
-  int iVar2;
   float local_10 [2];
   float local_8;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  if (iVar2 == 0) {
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  if (puVar1 == (undefined *)0x0) {
     *x = 0.0;
     *z = 0.0;
   }
   else {
-    FUN_007b4414(iVar2,local_10);
+    FUN_007b4414(puVar1,local_10);
     *x = local_10[0];
     *z = local_8;
   }
@@ -483,7 +467,7 @@ void __stdcall GroupGetCenterLastColByHandle(int grhandle,float *x,float *z)
 
 
 // --- GroupGetCenterLastRowByHandle  @00664264  body=73  c=0/3 ---
-//   callees: FUN_007060d8, FUN_007b4218, GetDMScriptRoot
+//   callees: FUN_007b4218, GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: procedure GroupGetCenterLastRowByHandle(grhandle: Integer; var x: Float; var z:
@@ -493,18 +477,17 @@ void __stdcall GroupGetCenterLastRowByHandle(int grhandle,float *x,float *z)
 
 {
   undefined *puVar1;
-  int iVar2;
   float local_10 [2];
   float local_8;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  if (iVar2 == 0) {
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  if (puVar1 == (undefined *)0x0) {
     *x = 0.0;
     *z = 0.0;
   }
   else {
-    FUN_007b4218(iVar2,local_10);
+    FUN_007b4218(puVar1,local_10);
     *x = local_10[0];
     *z = local_8;
   }
@@ -513,7 +496,7 @@ void __stdcall GroupGetCenterLastRowByHandle(int grhandle,float *x,float *z)
 
 
 // --- GroupGetCenterLastRowXByHandle  @00661f80  body=59  c=0/3 ---
-//   callees: FUN_007060d8, FUN_007b4218, GetDMScriptRoot
+//   callees: FUN_007b4218, GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GroupGetCenterLastRowXByHandle(grhandle: Integer): Float */
@@ -522,23 +505,22 @@ float __stdcall GroupGetCenterLastRowXByHandle(int grhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
   float local_14 [4];
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  if (iVar2 == 0) {
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  if (puVar1 == (undefined *)0x0) {
     local_14[0] = 0.0;
   }
   else {
-    FUN_007b4218(iVar2,local_14);
+    FUN_007b4218(puVar1,local_14);
   }
   return local_14[0];
 }
 
 
 // --- GroupGetCenterLastRowZByHandle  @00661fbc  body=59  c=0/3 ---
-//   callees: FUN_007060d8, FUN_007b4218, GetDMScriptRoot
+//   callees: FUN_007b4218, GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GroupGetCenterLastRowZByHandle(grhandle: Integer): Float */
@@ -547,24 +529,23 @@ float __stdcall GroupGetCenterLastRowZByHandle(int grhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
   undefined1 local_14 [8];
   float local_c;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  if (iVar2 == 0) {
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  if (puVar1 == (undefined *)0x0) {
     local_c = 0.0;
   }
   else {
-    FUN_007b4218(iVar2,local_14);
+    FUN_007b4218(puVar1,local_14);
   }
   return local_c;
 }
 
 
 // --- GroupGetCentralPositionXByHandle  @00661488  body=35  c=0/2 ---
-//   callees: FUN_007060d8, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GroupGetCentralPositionXByHandle(grhandle: Integer): Float */
@@ -573,21 +554,20 @@ float __stdcall GroupGetCentralPositionXByHandle(int grhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
-  float fVar3;
+  float fVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  fVar3 = 0.0;
-  if (iVar2 != 0) {
-    fVar3 = *(float *)(iVar2 + 0x48);
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  fVar2 = 0.0;
+  if (puVar1 != (undefined *)0x0) {
+    fVar2 = *(float *)(puVar1 + 0x48);
   }
-  return fVar3;
+  return fVar2;
 }
 
 
 // --- GroupGetCentralPositionYByHandle  @006614ac  body=35  c=0/2 ---
-//   callees: FUN_007060d8, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GroupGetCentralPositionYByHandle(grhandle: Integer): Float */
@@ -596,21 +576,20 @@ float __stdcall GroupGetCentralPositionYByHandle(int grhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
-  float fVar3;
+  float fVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  fVar3 = 0.0;
-  if (iVar2 != 0) {
-    fVar3 = *(float *)(iVar2 + 0x4c);
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  fVar2 = 0.0;
+  if (puVar1 != (undefined *)0x0) {
+    fVar2 = *(float *)(puVar1 + 0x4c);
   }
-  return fVar3;
+  return fVar2;
 }
 
 
 // --- GroupGetCentralPositionZByHandle  @006614d0  body=35  c=0/2 ---
-//   callees: FUN_007060d8, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GroupGetCentralPositionZByHandle(grhandle: Integer): Float */
@@ -619,21 +598,20 @@ float __stdcall GroupGetCentralPositionZByHandle(int grhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
-  float fVar3;
+  float fVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  fVar3 = 0.0;
-  if (iVar2 != 0) {
-    fVar3 = *(float *)(iVar2 + 0x50);
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  fVar2 = 0.0;
+  if (puVar1 != (undefined *)0x0) {
+    fVar2 = *(float *)(puVar1 + 0x50);
   }
-  return fVar3;
+  return fVar2;
 }
 
 
 // --- GroupGetDesignTimeByHandle  @006612cc  body=31  c=0/2 ---
-//   callees: FUN_007060d8, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GroupGetDesignTimeByHandle(grhandle: Integer): Boolean */
@@ -642,20 +620,19 @@ bool __stdcall GroupGetDesignTimeByHandle(int grhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
   undefined1 unaff_BL;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  if (iVar2 != 0) {
-    unaff_BL = *(undefined1 *)(iVar2 + 0x61);
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  if (puVar1 != (undefined *)0x0) {
+    unaff_BL = puVar1[0x61];
   }
   return (bool)unaff_BL;
 }
 
 
 // --- GroupGetDirectPathByHandle  @00661884  body=34  c=0/2 ---
-//   callees: FUN_007060d8, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GroupGetDirectPathByHandle(grhandle: Integer): Boolean */
@@ -665,22 +642,21 @@ bool __stdcall GroupGetDirectPathByHandle(int grhandle)
 {
   undefined1 uVar1;
   undefined *puVar2;
-  int iVar3;
   
   puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(puVar2,grhandle);
-  if (iVar3 == 0) {
+  puVar2 = ResolveTaggedHandle(puVar2,grhandle);
+  if (puVar2 == (undefined *)0x0) {
     uVar1 = 0;
   }
   else {
-    uVar1 = *(undefined1 *)(iVar3 + 0xa1);
+    uVar1 = puVar2[0xa1];
   }
   return (bool)uVar1;
 }
 
 
 // --- GroupGetDirectPathColPointCancel  @006618a8  body=34  c=0/2 ---
-//   callees: FUN_007060d8, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GroupGetDirectPathColPointCancel(grhandle: Integer): Boolean */
@@ -690,22 +666,21 @@ bool __stdcall GroupGetDirectPathColPointCancel(int grhandle)
 {
   undefined1 uVar1;
   undefined *puVar2;
-  int iVar3;
   
   puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(puVar2,grhandle);
-  if (iVar3 == 0) {
+  puVar2 = ResolveTaggedHandle(puVar2,grhandle);
+  if (puVar2 == (undefined *)0x0) {
     uVar1 = 0;
   }
   else {
-    uVar1 = *(undefined1 *)(iVar3 + 0xa2);
+    uVar1 = puVar2[0xa2];
   }
   return (bool)uVar1;
 }
 
 
 // --- GroupGetDirectionXByHandle  @00661764  body=35  c=0/2 ---
-//   callees: FUN_007060d8, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GroupGetDirectionXByHandle(grhandle: Integer): Float */
@@ -714,21 +689,20 @@ float __stdcall GroupGetDirectionXByHandle(int grhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
-  float fVar3;
+  float fVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  fVar3 = 0.0;
-  if (iVar2 != 0) {
-    fVar3 = *(float *)(iVar2 + 0x70);
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  fVar2 = 0.0;
+  if (puVar1 != (undefined *)0x0) {
+    fVar2 = *(float *)(puVar1 + 0x70);
   }
-  return fVar3;
+  return fVar2;
 }
 
 
 // --- GroupGetDirectionYByHandle  @00661788  body=35  c=0/2 ---
-//   callees: FUN_007060d8, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GroupGetDirectionYByHandle(grhandle: Integer): Float */
@@ -737,21 +711,20 @@ float __stdcall GroupGetDirectionYByHandle(int grhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
-  float fVar3;
+  float fVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  fVar3 = 0.0;
-  if (iVar2 != 0) {
-    fVar3 = *(float *)(iVar2 + 0x74);
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  fVar2 = 0.0;
+  if (puVar1 != (undefined *)0x0) {
+    fVar2 = *(float *)(puVar1 + 0x74);
   }
-  return fVar3;
+  return fVar2;
 }
 
 
 // --- GroupGetDirectionZByHandle  @006617ac  body=35  c=0/2 ---
-//   callees: FUN_007060d8, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GroupGetDirectionZByHandle(grhandle: Integer): Float */
@@ -760,21 +733,20 @@ float __stdcall GroupGetDirectionZByHandle(int grhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
-  float fVar3;
+  float fVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  fVar3 = 0.0;
-  if (iVar2 != 0) {
-    fVar3 = *(float *)(iVar2 + 0x78);
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  fVar2 = 0.0;
+  if (puVar1 != (undefined *)0x0) {
+    fVar2 = *(float *)(puVar1 + 0x78);
   }
-  return fVar3;
+  return fVar2;
 }
 
 
 // --- GroupGetDistanceByHandle  @00661cc4  body=70  c=0/3 ---
-//   callees: FUN_007060d8, FUN_007beb40, GetDMScriptRoot
+//   callees: FUN_007beb40, GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GroupGetDistanceByHandle(grhandle: Integer; grhandletarget: Integer): Float
@@ -784,26 +756,25 @@ float __stdcall GroupGetDistanceByHandle(int grhandle,int grhandletarget)
 
 {
   undefined *puVar1;
-  int iVar2;
-  int iVar3;
-  float fVar4;
+  undefined *puVar2;
+  float fVar3;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  puVar1 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(puVar1,grhandletarget);
-  if ((iVar2 == 0) || (iVar3 == 0)) {
-    fVar4 = 0.0;
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  puVar2 = GetDMScriptRoot();
+  puVar2 = ResolveTaggedHandle(puVar2,grhandletarget);
+  if ((puVar1 == (undefined *)0x0) || (puVar2 == (undefined *)0x0)) {
+    fVar3 = 0.0;
   }
   else {
-    fVar4 = (float)FUN_007beb40(iVar2,iVar3);
+    fVar3 = (float)FUN_007beb40(puVar1,puVar2);
   }
-  return fVar4;
+  return fVar3;
 }
 
 
 // --- GroupGetFindPathByHandle  @00661860  body=34  c=0/2 ---
-//   callees: FUN_007060d8, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GroupGetFindPathByHandle(grhandle: Integer): Boolean */
@@ -813,22 +784,21 @@ bool __stdcall GroupGetFindPathByHandle(int grhandle)
 {
   undefined1 uVar1;
   undefined *puVar2;
-  int iVar3;
   
   puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(puVar2,grhandle);
-  if (iVar3 == 0) {
+  puVar2 = ResolveTaggedHandle(puVar2,grhandle);
+  if (puVar2 == (undefined *)0x0) {
     uVar1 = 0;
   }
   else {
-    uVar1 = *(undefined1 *)(iVar3 + 0xa0);
+    uVar1 = puVar2[0xa0];
   }
   return (bool)uVar1;
 }
 
 
 // --- GroupGetInvertAngleViaCentralDirectionByHandle  @00663a94  body=47  c=0/3 ---
-//   callees: FUN_007060d8, FUN_007b4644, GetDMScriptRoot
+//   callees: FUN_007b4644, GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GroupGetInvertAngleViaCentralDirectionByHandle(grhandle: Integer): Float */
@@ -837,23 +807,22 @@ float __stdcall GroupGetInvertAngleViaCentralDirectionByHandle(int grhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
-  float fVar3;
+  float fVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  if (iVar2 == 0) {
-    fVar3 = 0.0;
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  if (puVar1 == (undefined *)0x0) {
+    fVar2 = 0.0;
   }
   else {
-    fVar3 = (float)FUN_007b4644();
+    fVar2 = (float)FUN_007b4644();
   }
-  return fVar3;
+  return fVar2;
 }
 
 
 // --- GroupGetIsEnemyByHandle  @00662018  body=78  c=0/4 ---
-//   callees: FUN_007060d8, FUN_0078ebd8, FUN_007b049c, GetDMScriptRoot
+//   callees: FUN_0078ebd8, FUN_007b049c, GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GroupGetIsEnemyByHandle(grhandle: Integer; enemygrhandle: Integer): Boolean
@@ -864,27 +833,26 @@ bool __stdcall GroupGetIsEnemyByHandle(int grhandle,int enemygrhandle)
 {
   undefined1 uVar1;
   undefined *puVar2;
-  int iVar3;
-  int iVar4;
+  undefined *puVar3;
+  undefined4 uVar4;
   undefined4 uVar5;
-  undefined4 uVar6;
   
   uVar1 = 0;
   puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(puVar2,grhandle);
-  puVar2 = GetDMScriptRoot();
-  iVar4 = FUN_007060d8(puVar2,enemygrhandle);
-  if ((iVar3 != 0) && (iVar4 != 0)) {
-    uVar5 = FUN_007b049c(iVar4);
-    uVar6 = FUN_007b049c(iVar3);
-    uVar1 = FUN_0078ebd8(uVar6,uVar5);
+  puVar2 = ResolveTaggedHandle(puVar2,grhandle);
+  puVar3 = GetDMScriptRoot();
+  puVar3 = ResolveTaggedHandle(puVar3,enemygrhandle);
+  if ((puVar2 != (undefined *)0x0) && (puVar3 != (undefined *)0x0)) {
+    uVar4 = FUN_007b049c(puVar3);
+    uVar5 = FUN_007b049c(puVar2);
+    uVar1 = FUN_0078ebd8(uVar5,uVar4);
   }
   return (bool)uVar1;
 }
 
 
 // --- GroupGetMinXByHandle  @00660fac  body=38  c=0/2 ---
-//   callees: FUN_007060d8, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GroupGetMinXByHandle(grhandle: Integer): Float */
@@ -893,21 +861,20 @@ float __stdcall GroupGetMinXByHandle(int grhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
-  float fVar3;
+  float fVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  fVar3 = 0.0;
-  if (iVar2 != 0) {
-    fVar3 = *(float *)(iVar2 + 0x88);
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  fVar2 = 0.0;
+  if (puVar1 != (undefined *)0x0) {
+    fVar2 = *(float *)(puVar1 + 0x88);
   }
-  return fVar3;
+  return fVar2;
 }
 
 
 // --- GroupGetMinYByHandle  @00660fd4  body=38  c=0/2 ---
-//   callees: FUN_007060d8, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GroupGetMinYByHandle(grhandle: Integer): Float */
@@ -916,21 +883,20 @@ float __stdcall GroupGetMinYByHandle(int grhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
-  float fVar3;
+  float fVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  fVar3 = 0.0;
-  if (iVar2 != 0) {
-    fVar3 = *(float *)(iVar2 + 0x8c);
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  fVar2 = 0.0;
+  if (puVar1 != (undefined *)0x0) {
+    fVar2 = *(float *)(puVar1 + 0x8c);
   }
-  return fVar3;
+  return fVar2;
 }
 
 
 // --- GroupGetMovementModeByHandle  @0066104c  body=42  c=0/3 ---
-//   callees: FUN_007060d8, FUN_0084707c, GetDMScriptRoot
+//   callees: FUN_0084707c, GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GroupGetMovementModeByHandle(grhandle: Integer): String */
@@ -939,22 +905,21 @@ char * __stdcall GroupGetMovementModeByHandle(int grhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
-  char *pcVar3;
-  undefined4 in_stack_00000008;
+  char *pcVar2;
+  int in_stack_00000008;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,in_stack_00000008);
-  pcVar3 = (char *)0x0;
-  if (iVar2 != 0) {
-    pcVar3 = (char *)FUN_0084707c(*(undefined1 *)(iVar2 + 0x99),grhandle);
+  puVar1 = ResolveTaggedHandle(puVar1,in_stack_00000008);
+  pcVar2 = (char *)0x0;
+  if (puVar1 != (undefined *)0x0) {
+    pcVar2 = (char *)FUN_0084707c(puVar1[0x99],grhandle);
   }
-  return pcVar3;
+  return pcVar2;
 }
 
 
 // --- GroupGetNearestObjectsInAreaByHandle  @006621a4  body=41  c=0/3 ---
-//   callees: FUN_007060d8, FUN_007bdf6c, GetDMScriptRoot
+//   callees: FUN_007bdf6c, GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: procedure GroupGetNearestObjectsInAreaByHandle(grhandle: Integer; x: Float; y: Float;
@@ -965,11 +930,10 @@ GroupGetNearestObjectsInAreaByHandle(int grhandle,float x,float y,float width,fl
 
 {
   undefined *puVar1;
-  int iVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  if (iVar2 != 0) {
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  if (puVar1 != (undefined *)0x0) {
     FUN_007bdf6c();
   }
   return;
@@ -977,7 +941,7 @@ GroupGetNearestObjectsInAreaByHandle(int grhandle,float x,float y,float width,fl
 
 
 // --- GroupGetNearestPointByHandle  @00661744  body=31  c=0/2 ---
-//   callees: FUN_007060d8, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GroupGetNearestPointByHandle(grhandle: Integer): Boolean */
@@ -986,20 +950,19 @@ bool __stdcall GroupGetNearestPointByHandle(int grhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
   undefined1 unaff_BL;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  if (iVar2 != 0) {
-    unaff_BL = *(undefined1 *)(iVar2 + 0x60);
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  if (puVar1 != (undefined *)0x0) {
+    unaff_BL = puVar1[0x60];
   }
   return (bool)unaff_BL;
 }
 
 
 // --- GroupGetOffsetXByHandle  @00660ffc  body=38  c=0/2 ---
-//   callees: FUN_007060d8, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GroupGetOffsetXByHandle(grhandle: Integer): Float */
@@ -1008,21 +971,20 @@ float __stdcall GroupGetOffsetXByHandle(int grhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
-  float fVar3;
+  float fVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  fVar3 = 0.0;
-  if (iVar2 != 0) {
-    fVar3 = *(float *)(iVar2 + 0x90);
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  fVar2 = 0.0;
+  if (puVar1 != (undefined *)0x0) {
+    fVar2 = *(float *)(puVar1 + 0x90);
   }
-  return fVar3;
+  return fVar2;
 }
 
 
 // --- GroupGetOffsetYByHandle  @00661024  body=38  c=0/2 ---
-//   callees: FUN_007060d8, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GroupGetOffsetYByHandle(grhandle: Integer): Float */
@@ -1031,21 +993,20 @@ float __stdcall GroupGetOffsetYByHandle(int grhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
-  float fVar3;
+  float fVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  fVar3 = 0.0;
-  if (iVar2 != 0) {
-    fVar3 = *(float *)(iVar2 + 0x94);
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  fVar2 = 0.0;
+  if (puVar1 != (undefined *)0x0) {
+    fVar2 = *(float *)(puVar1 + 0x94);
   }
-  return fVar3;
+  return fVar2;
 }
 
 
 // --- GroupGetPermitHeightReflectionByHandle  @006617f4  body=34  c=0/2 ---
-//   callees: FUN_007060d8, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GroupGetPermitHeightReflectionByHandle(grhandle: Integer): Boolean */
@@ -1054,20 +1015,19 @@ bool __stdcall GroupGetPermitHeightReflectionByHandle(int grhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
   undefined1 unaff_BL;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  if (iVar2 != 0) {
-    unaff_BL = *(undefined1 *)(iVar2 + 0xb9);
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  if (puVar1 != (undefined *)0x0) {
+    unaff_BL = puVar1[0xb9];
   }
   return (bool)unaff_BL;
 }
 
 
 // --- GroupGetPermitWidthReflectionByHandle  @006617d0  body=34  c=0/2 ---
-//   callees: FUN_007060d8, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GroupGetPermitWidthReflectionByHandle(grhandle: Integer): Boolean */
@@ -1076,20 +1036,19 @@ bool __stdcall GroupGetPermitWidthReflectionByHandle(int grhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
   undefined1 unaff_BL;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  if (iVar2 != 0) {
-    unaff_BL = *(undefined1 *)(iVar2 + 0xb8);
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  if (puVar1 != (undefined *)0x0) {
+    unaff_BL = puVar1[0xb8];
   }
   return (bool)unaff_BL;
 }
 
 
 // --- GroupGetPickedByHandle  @00661db8  body=34  c=0/2 ---
-//   callees: FUN_007060d8, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GroupGetPickedByHandle(grhandle: Integer): Boolean */
@@ -1099,22 +1058,21 @@ bool __stdcall GroupGetPickedByHandle(int grhandle)
 {
   undefined1 uVar1;
   undefined *puVar2;
-  int iVar3;
   
   puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(puVar2,grhandle);
-  if (iVar3 == 0) {
+  puVar2 = ResolveTaggedHandle(puVar2,grhandle);
+  if (puVar2 == (undefined *)0x0) {
     uVar1 = 0;
   }
   else {
-    uVar1 = *(undefined1 *)(iVar3 + 0xc9);
+    uVar1 = puVar2[0xc9];
   }
   return (bool)uVar1;
 }
 
 
 // --- GroupGetPositionXByHandle  @00661b88  body=42  c=0/2 ---
-//   callees: FUN_007060d8, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GroupGetPositionXByHandle(grhandle: Integer): Float */
@@ -1123,23 +1081,22 @@ float __stdcall GroupGetPositionXByHandle(int grhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
-  float fVar3;
+  float fVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  if (iVar2 == 0) {
-    fVar3 = 0.0;
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  if (puVar1 == (undefined *)0x0) {
+    fVar2 = 0.0;
   }
   else {
-    fVar3 = *(float *)(iVar2 + 100);
+    fVar2 = *(float *)(puVar1 + 100);
   }
-  return fVar3;
+  return fVar2;
 }
 
 
 // --- GroupGetPositionYByHandle  @00661bb4  body=42  c=0/2 ---
-//   callees: FUN_007060d8, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GroupGetPositionYByHandle(grhandle: Integer): Float */
@@ -1148,23 +1105,22 @@ float __stdcall GroupGetPositionYByHandle(int grhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
-  float fVar3;
+  float fVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  if (iVar2 == 0) {
-    fVar3 = 0.0;
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  if (puVar1 == (undefined *)0x0) {
+    fVar2 = 0.0;
   }
   else {
-    fVar3 = *(float *)(iVar2 + 0x68);
+    fVar2 = *(float *)(puVar1 + 0x68);
   }
-  return fVar3;
+  return fVar2;
 }
 
 
 // --- GroupGetPositionZByHandle  @00661be0  body=42  c=0/2 ---
-//   callees: FUN_007060d8, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GroupGetPositionZByHandle(grhandle: Integer): Float */
@@ -1173,23 +1129,22 @@ float __stdcall GroupGetPositionZByHandle(int grhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
-  float fVar3;
+  float fVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  if (iVar2 == 0) {
-    fVar3 = 0.0;
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  if (puVar1 == (undefined *)0x0) {
+    fVar2 = 0.0;
   }
   else {
-    fVar3 = *(float *)(iVar2 + 0x6c);
+    fVar2 = *(float *)(puVar1 + 0x6c);
   }
-  return fVar3;
+  return fVar2;
 }
 
 
 // --- GroupGetRadiusByHandle  @00661b60  body=38  c=0/3 ---
-//   callees: FUN_007060d8, FUN_007bfc9c, GetDMScriptRoot
+//   callees: FUN_007bfc9c, GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GroupGetRadiusByHandle(grhandle: Integer): Float */
@@ -1198,21 +1153,20 @@ float __stdcall GroupGetRadiusByHandle(int grhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
-  float fVar3;
+  float fVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  fVar3 = 0.0;
-  if (iVar2 != 0) {
-    fVar3 = (float)FUN_007bfc9c();
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  fVar2 = 0.0;
+  if (puVar1 != (undefined *)0x0) {
+    fVar2 = (float)FUN_007bfc9c();
   }
-  return fVar3;
+  return fVar2;
 }
 
 
 // --- GroupGetRandomOffsetByHandle  @00661514  body=34  c=0/2 ---
-//   callees: FUN_007060d8, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GroupGetRandomOffsetByHandle(grhandle: Integer): Boolean */
@@ -1221,20 +1175,19 @@ bool __stdcall GroupGetRandomOffsetByHandle(int grhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
   undefined1 unaff_BL;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  if (iVar2 != 0) {
-    unaff_BL = *(undefined1 *)(iVar2 + 0x98);
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  if (puVar1 != (undefined *)0x0) {
+    unaff_BL = puVar1[0x98];
   }
   return (bool)unaff_BL;
 }
 
 
 // --- GroupGetStaticGridByHandle  @00665b9c  body=34  c=0/2 ---
-//   callees: FUN_007060d8, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GroupGetStaticGridByHandle(grhandle: Integer): Boolean */
@@ -1244,22 +1197,21 @@ bool __stdcall GroupGetStaticGridByHandle(int grhandle)
 {
   undefined1 uVar1;
   undefined *puVar2;
-  int iVar3;
   
   puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(puVar2,grhandle);
-  if (iVar3 == 0) {
+  puVar2 = ResolveTaggedHandle(puVar2,grhandle);
+  if (puVar2 == (undefined *)0x0) {
     uVar1 = 0;
   }
   else {
-    uVar1 = *(undefined1 *)(*(int *)(iVar3 + 0x14) + 0x60);
+    uVar1 = *(undefined1 *)(*(int *)(puVar2 + 0x14) + 0x60);
   }
   return (bool)uVar1;
 }
 
 
 // --- GroupGetTopLeftCoordXByHandle  @006618f0  body=52  c=0/3 ---
-//   callees: FUN_007060d8, FUN_007be1c0, GetDMScriptRoot
+//   callees: FUN_007be1c0, GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GroupGetTopLeftCoordXByHandle(grhandle: Integer): Float */
@@ -1268,23 +1220,22 @@ float __stdcall GroupGetTopLeftCoordXByHandle(int grhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
-  float fVar3;
+  float fVar2;
   float local_14 [4];
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  fVar3 = 0.0;
-  if (iVar2 != 0) {
-    FUN_007be1c0(iVar2,local_14);
-    fVar3 = local_14[0];
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  fVar2 = 0.0;
+  if (puVar1 != (undefined *)0x0) {
+    FUN_007be1c0(puVar1,local_14);
+    fVar2 = local_14[0];
   }
-  return fVar3;
+  return fVar2;
 }
 
 
 // --- GroupGetTopLeftCoordYByHandle  @00661924  body=52  c=0/3 ---
-//   callees: FUN_007060d8, FUN_007be1c0, GetDMScriptRoot
+//   callees: FUN_007be1c0, GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GroupGetTopLeftCoordYByHandle(grhandle: Integer): Float */
@@ -1293,24 +1244,23 @@ float __stdcall GroupGetTopLeftCoordYByHandle(int grhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
-  float fVar3;
+  float fVar2;
   undefined1 local_14 [4];
   float local_10;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  fVar3 = 0.0;
-  if (iVar2 != 0) {
-    FUN_007be1c0(iVar2,local_14);
-    fVar3 = local_10;
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  fVar2 = 0.0;
+  if (puVar1 != (undefined *)0x0) {
+    FUN_007be1c0(puVar1,local_14);
+    fVar2 = local_10;
   }
-  return fVar3;
+  return fVar2;
 }
 
 
 // --- GroupGetTopLeftCoordZByHandle  @00661958  body=52  c=0/3 ---
-//   callees: FUN_007060d8, FUN_007be1c0, GetDMScriptRoot
+//   callees: FUN_007be1c0, GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GroupGetTopLeftCoordZByHandle(grhandle: Integer): Float */
@@ -1319,24 +1269,23 @@ float __stdcall GroupGetTopLeftCoordZByHandle(int grhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
-  float fVar3;
+  float fVar2;
   undefined1 local_14 [8];
   float local_c;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  fVar3 = 0.0;
-  if (iVar2 != 0) {
-    FUN_007be1c0(iVar2,local_14);
-    fVar3 = local_c;
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  fVar2 = 0.0;
+  if (puVar1 != (undefined *)0x0) {
+    FUN_007be1c0(puVar1,local_14);
+    fVar2 = local_c;
   }
-  return fVar3;
+  return fVar2;
 }
 
 
 // --- GroupGetTopRightCoordXByHandle  @0066198c  body=52  c=0/3 ---
-//   callees: FUN_007060d8, FUN_007be2ac, GetDMScriptRoot
+//   callees: FUN_007be2ac, GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GroupGetTopRightCoordXByHandle(grhandle: Integer): Float */
@@ -1345,23 +1294,22 @@ float __stdcall GroupGetTopRightCoordXByHandle(int grhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
-  float fVar3;
+  float fVar2;
   float local_14 [4];
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  fVar3 = 0.0;
-  if (iVar2 != 0) {
-    FUN_007be2ac(iVar2,local_14);
-    fVar3 = local_14[0];
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  fVar2 = 0.0;
+  if (puVar1 != (undefined *)0x0) {
+    FUN_007be2ac(puVar1,local_14);
+    fVar2 = local_14[0];
   }
-  return fVar3;
+  return fVar2;
 }
 
 
 // --- GroupGetTopRightCoordYByHandle  @006619c0  body=52  c=0/3 ---
-//   callees: FUN_007060d8, FUN_007be2ac, GetDMScriptRoot
+//   callees: FUN_007be2ac, GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GroupGetTopRightCoordYByHandle(grhandle: Integer): Float */
@@ -1370,24 +1318,23 @@ float __stdcall GroupGetTopRightCoordYByHandle(int grhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
-  float fVar3;
+  float fVar2;
   undefined1 local_14 [4];
   float local_10;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  fVar3 = 0.0;
-  if (iVar2 != 0) {
-    FUN_007be2ac(iVar2,local_14);
-    fVar3 = local_10;
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  fVar2 = 0.0;
+  if (puVar1 != (undefined *)0x0) {
+    FUN_007be2ac(puVar1,local_14);
+    fVar2 = local_10;
   }
-  return fVar3;
+  return fVar2;
 }
 
 
 // --- GroupGetTopRightCoordZByHandle  @006619f4  body=52  c=0/3 ---
-//   callees: FUN_007060d8, FUN_007be2ac, GetDMScriptRoot
+//   callees: FUN_007be2ac, GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GroupGetTopRightCoordZByHandle(grhandle: Integer): Float */
@@ -1396,24 +1343,23 @@ float __stdcall GroupGetTopRightCoordZByHandle(int grhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
-  float fVar3;
+  float fVar2;
   undefined1 local_14 [8];
   float local_c;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  fVar3 = 0.0;
-  if (iVar2 != 0) {
-    FUN_007be2ac(iVar2,local_14);
-    fVar3 = local_c;
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  fVar2 = 0.0;
+  if (puVar1 != (undefined *)0x0) {
+    FUN_007be2ac(puVar1,local_14);
+    fVar2 = local_c;
   }
-  return fVar3;
+  return fVar2;
 }
 
 
 // --- GroupGetTrackAngleByIndex  @006650b0  body=53  c=0/3 ---
-//   callees: FUN_007060d8, FUN_007b5364, GetDMScriptRoot
+//   callees: FUN_007b5364, GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GroupGetTrackAngleByIndex(grhandle: Integer; aindex: Integer; var aangle:
@@ -1424,23 +1370,22 @@ bool __stdcall GroupGetTrackAngleByIndex(int grhandle,int aindex,float *aangle)
 {
   undefined1 uVar1;
   undefined *puVar2;
-  int iVar3;
   
   uVar1 = 0;
   puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(puVar2,grhandle);
-  if (iVar3 == 0) {
+  puVar2 = ResolveTaggedHandle(puVar2,grhandle);
+  if (puVar2 == (undefined *)0x0) {
     *aangle = 0.0;
   }
   else {
-    uVar1 = FUN_007b5364(iVar3,aindex,aangle);
+    uVar1 = FUN_007b5364(puVar2,aindex,aangle);
   }
   return (bool)uVar1;
 }
 
 
 // --- GroupGetTrackColsByIndex  @006650e8  body=53  c=0/3 ---
-//   callees: FUN_007060d8, FUN_007b53c0, GetDMScriptRoot
+//   callees: FUN_007b53c0, GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GroupGetTrackColsByIndex(grhandle: Integer; aindex: Integer; var acols:
@@ -1451,23 +1396,22 @@ bool __stdcall GroupGetTrackColsByIndex(int grhandle,int aindex,int *acols)
 {
   undefined1 uVar1;
   undefined *puVar2;
-  int iVar3;
   
   uVar1 = 0;
   puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(puVar2,grhandle);
-  if (iVar3 == 0) {
+  puVar2 = ResolveTaggedHandle(puVar2,grhandle);
+  if (puVar2 == (undefined *)0x0) {
     *acols = 0;
   }
   else {
-    uVar1 = FUN_007b53c0(iVar3,aindex,acols);
+    uVar1 = FUN_007b53c0(puVar2,aindex,acols);
   }
   return (bool)uVar1;
 }
 
 
 // --- GroupGetTrackPositionByIndex  @00665048  body=101  c=0/3 ---
-//   callees: FUN_007060d8, FUN_007b52ec, GetDMScriptRoot
+//   callees: FUN_007b52ec, GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GroupGetTrackPositionByIndex(grhandle: Integer; aindex: Integer; var ax, az:
@@ -1477,7 +1421,6 @@ bool __stdcall GroupGetTrackPositionByIndex(int grhandle,int aindex,float *ax,fl
 
 {
   undefined *puVar1;
-  int iVar2;
   float local_14;
   undefined4 local_10;
   undefined4 local_c;
@@ -1487,12 +1430,12 @@ bool __stdcall GroupGetTrackPositionByIndex(int grhandle,int aindex,float *ax,fl
   *(undefined4 *)az = 0;
   local_5 = 0;
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  if (iVar2 != 0) {
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  if (puVar1 != (undefined *)0x0) {
     local_14 = *(float *)PTR_DAT_008fc308;
     local_10 = *(undefined4 *)(PTR_DAT_008fc308 + 4);
     local_c = *(undefined4 *)(PTR_DAT_008fc308 + 8);
-    local_5 = FUN_007b52ec(iVar2,aindex,&local_14);
+    local_5 = FUN_007b52ec(puVar1,aindex,&local_14);
     *ax = local_14;
     *(undefined4 *)az = local_c;
   }
@@ -1501,7 +1444,7 @@ bool __stdcall GroupGetTrackPositionByIndex(int grhandle,int aindex,float *ax,fl
 
 
 // --- GroupGetTrackPositionCount  @00665120  body=33  c=0/3 ---
-//   callees: FUN_007060d8, FUN_007b5424, GetDMScriptRoot
+//   callees: FUN_007b5424, GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GroupGetTrackPositionCount(grhandle: Integer): Integer */
@@ -1513,8 +1456,8 @@ int __stdcall GroupGetTrackPositionCount(int grhandle)
   int iVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  if (iVar2 == 0) {
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  if (puVar1 == (undefined *)0x0) {
     iVar2 = 0;
   }
   else {

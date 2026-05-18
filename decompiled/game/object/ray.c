@@ -23,7 +23,7 @@
 // =============================================================== //
 
 // --- GameObjectRayCast  @006aaaa8  body=65  c=0/3 ---
-//   callees: FUN_00710238, FUN_008233f4, GetDMScriptRoot
+//   callees: FUN_008233f4, GetDMScriptRoot, GetSoundManager
 
 
 /* DWS-native: function GameObjectRayCast(x: Float; z: Float): Integer */
@@ -32,22 +32,22 @@ int __stdcall GameObjectRayCast(float x,float z)
 
 {
   undefined *puVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   undefined4 extraout_ECX;
   
   puVar1 = GetDMScriptRoot();
   (**(code **)(**(int **)(puVar1 + 0x5c) + 0x48))();
   puVar1 = GetDMScriptRoot();
-  uVar2 = FUN_00710238(*(undefined4 *)(puVar1 + 0x4c));
-  puVar1 = GetDMScriptRoot();
-  FUN_008233f4(uVar2,*(undefined4 *)(puVar1 + 0x5c),extraout_ECX,z,x);
+  puVar1 = GetSoundManager(*(undefined **)(puVar1 + 0x4c));
+  puVar2 = GetDMScriptRoot();
+  FUN_008233f4(puVar1,*(undefined4 *)(puVar2 + 0x5c),extraout_ECX,z,x);
   puVar1 = GetDMScriptRoot();
   return *(int *)(*(int *)(puVar1 + 0x5c) + 0xc);
 }
 
 
 // --- GameObjectRayCastByRadius  @006aaaec  body=68  c=0/3 ---
-//   callees: FUN_00710238, FUN_008231c0, GetDMScriptRoot
+//   callees: FUN_008231c0, GetDMScriptRoot, GetSoundManager
 
 
 /* DWS-native: function GameObjectRayCastByRadius(x, y, radius: Float): Integer */
@@ -56,22 +56,22 @@ int __stdcall GameObjectRayCastByRadius(float x,float y,float radius)
 
 {
   undefined *puVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   undefined4 extraout_ECX;
   
   puVar1 = GetDMScriptRoot();
   (**(code **)(**(int **)(puVar1 + 0x5c) + 0x48))();
   puVar1 = GetDMScriptRoot();
-  uVar2 = FUN_00710238(*(undefined4 *)(puVar1 + 0x4c));
-  puVar1 = GetDMScriptRoot();
-  FUN_008231c0(uVar2,*(undefined4 *)(puVar1 + 0x5c),extraout_ECX,radius,y,x);
+  puVar1 = GetSoundManager(*(undefined **)(puVar1 + 0x4c));
+  puVar2 = GetDMScriptRoot();
+  FUN_008231c0(puVar1,*(undefined4 *)(puVar2 + 0x5c),extraout_ECX,radius,y,x);
   puVar1 = GetDMScriptRoot();
   return *(int *)(*(int *)(puVar1 + 0x5c) + 0xc);
 }
 
 
 // --- GameObjectRayCastMouseRay  @006aab30  body=163  c=0/7 ---
-//   callees: FUN_004a215c, FUN_004ca428, FUN_00710238, FUN_00717620, FUN_0082176c, GetCameraManager, GetDMScriptRoot
+//   callees: FUN_004a215c, FUN_004ca428, FUN_00717620, FUN_0082176c, GetCameraManager, GetDMScriptRoot, GetSoundManager
 
 
 /* DWS-native: function GameObjectRayCastMouseRay: Integer */
@@ -80,7 +80,7 @@ int __stdcall GameObjectRayCastMouseRay(void)
 
 {
   undefined *puVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   undefined1 *puVar3;
   undefined4 uStack_38;
   undefined4 uStack_34;
@@ -100,9 +100,9 @@ int __stdcall GameObjectRayCastMouseRay(void)
   FUN_004ca428(puVar1,auStack_10);
   FUN_004a215c(auStack_10,auStack_1c);
   puVar1 = GetDMScriptRoot();
-  uVar2 = FUN_00710238(*(undefined4 *)(puVar1 + 0x4c));
-  puVar1 = GetDMScriptRoot();
-  FUN_0082176c(uVar2,*(undefined4 *)(puVar1 + 0x5c),auStack_1c,puVar3);
+  puVar1 = GetSoundManager(*(undefined **)(puVar1 + 0x4c));
+  puVar2 = GetDMScriptRoot();
+  FUN_0082176c(puVar1,*(undefined4 *)(puVar2 + 0x5c),auStack_1c,puVar3);
   *(undefined4 *)PTR_DAT_008fc508 = uStack_38;
   *(undefined4 *)PTR_DAT_008fbe6c = uStack_34;
   *(undefined4 *)PTR_DAT_008fbf40 = uStack_30;

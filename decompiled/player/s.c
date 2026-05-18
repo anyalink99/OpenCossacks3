@@ -21,7 +21,7 @@
 // =============================================================== //
 
 // --- ProcessPlayerSLogicFrmAntiCover  @00695f38  body=59  c=0/3 ---
-//   callees: FUN_00706180, GetDMScriptRoot, GetPlayersCollection
+//   callees: GetDMScriptRoot, GetPlayersCollection, ValidatePlayerHandle
 
 
 /* DWS-native: function ProcessPlayerSLogicFrmAntiCover(plhandle: Integer): Boolean */
@@ -34,7 +34,7 @@ bool __stdcall ProcessPlayerSLogicFrmAntiCover(int plhandle)
   int iVar3;
   
   puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706180(puVar2,plhandle);
+  iVar3 = ValidatePlayerHandle(puVar2,plhandle);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
@@ -50,7 +50,7 @@ bool __stdcall ProcessPlayerSLogicFrmAntiCover(int plhandle)
 
 
 // --- ProcessPlayerSLogicFrmClassicAttack  @006955f0  body=245  c=0/6 ---
-//   callees: FUN_004a2144, FUN_00706180, FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection
+//   callees: FUN_004a2144, FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection, ValidatePlayerHandle
 
 
 /* DWS-native: function ProcessPlayerSLogicFrmClassicAttack(plhandle: Integer; posx: Float; posy:
@@ -70,7 +70,7 @@ ProcessPlayerSLogicFrmClassicAttack
   undefined4 local_8;
   
   puVar3 = GetDMScriptRoot();
-  iVar4 = FUN_00706180(puVar3,plhandle);
+  iVar4 = ValidatePlayerHandle(puVar3,plhandle);
   if (iVar4 == 0) {
     uVar2 = 0;
   }
@@ -111,7 +111,7 @@ ProcessPlayerSLogicFrmClassicAttack
 
 
 // --- ProcessPlayerSLogicFrmClassicDefence  @006954f8  body=245  c=0/6 ---
-//   callees: FUN_004a2144, FUN_00706180, FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection
+//   callees: FUN_004a2144, FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection, ValidatePlayerHandle
 
 
 /* DWS-native: function ProcessPlayerSLogicFrmClassicDefence(plhandle: Integer; posx: Float; posy:
@@ -131,7 +131,7 @@ ProcessPlayerSLogicFrmClassicDefence
   undefined4 local_8;
   
   puVar3 = GetDMScriptRoot();
-  iVar4 = FUN_00706180(puVar3,plhandle);
+  iVar4 = ValidatePlayerHandle(puVar3,plhandle);
   if (iVar4 == 0) {
     uVar2 = 0;
   }
@@ -172,7 +172,7 @@ ProcessPlayerSLogicFrmClassicDefence
 
 
 // --- ProcessPlayerSLogicFrmDeepAttack  @006957e0  body=245  c=0/6 ---
-//   callees: FUN_004a2144, FUN_00706180, FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection
+//   callees: FUN_004a2144, FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection, ValidatePlayerHandle
 
 
 /* DWS-native: function ProcessPlayerSLogicFrmDeepAttack(plhandle: Integer; posx: Float; posy:
@@ -192,7 +192,7 @@ ProcessPlayerSLogicFrmDeepAttack
   undefined4 local_8;
   
   puVar3 = GetDMScriptRoot();
-  iVar4 = FUN_00706180(puVar3,plhandle);
+  iVar4 = ValidatePlayerHandle(puVar3,plhandle);
   if (iVar4 == 0) {
     uVar2 = 0;
   }
@@ -233,7 +233,7 @@ ProcessPlayerSLogicFrmDeepAttack
 
 
 // --- ProcessPlayerSLogicFrmDeepDefence  @006956e8  body=245  c=0/6 ---
-//   callees: FUN_004a2144, FUN_00706180, FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection
+//   callees: FUN_004a2144, FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection, ValidatePlayerHandle
 
 
 /* DWS-native: function ProcessPlayerSLogicFrmDeepDefence(plhandle: Integer; posx: Float; posy:
@@ -253,7 +253,7 @@ ProcessPlayerSLogicFrmDeepDefence
   undefined4 local_8;
   
   puVar3 = GetDMScriptRoot();
-  iVar4 = FUN_00706180(puVar3,plhandle);
+  iVar4 = ValidatePlayerHandle(puVar3,plhandle);
   if (iVar4 == 0) {
     uVar2 = 0;
   }
@@ -294,7 +294,7 @@ ProcessPlayerSLogicFrmDeepDefence
 
 
 // --- ProcessPlayerSLogicFrmLeftFlankAttack  @00695bc0  body=245  c=0/6 ---
-//   callees: FUN_004a2144, FUN_00706180, FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection
+//   callees: FUN_004a2144, FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection, ValidatePlayerHandle
 
 
 /* DWS-native: function ProcessPlayerSLogicFrmLeftFlankAttack(plhandle: Integer; posx: Float; posy:
@@ -314,7 +314,7 @@ ProcessPlayerSLogicFrmLeftFlankAttack
   undefined4 local_8;
   
   puVar3 = GetDMScriptRoot();
-  iVar4 = FUN_00706180(puVar3,plhandle);
+  iVar4 = ValidatePlayerHandle(puVar3,plhandle);
   if (iVar4 == 0) {
     uVar2 = 0;
   }
@@ -355,7 +355,7 @@ ProcessPlayerSLogicFrmLeftFlankAttack
 
 
 // --- ProcessPlayerSLogicFrmLeftFlankDefence  @00695ac8  body=245  c=0/6 ---
-//   callees: FUN_004a2144, FUN_00706180, FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection
+//   callees: FUN_004a2144, FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection, ValidatePlayerHandle
 
 
 /* DWS-native: function ProcessPlayerSLogicFrmLeftFlankDefence(plhandle: Integer; posx: Float; posy:
@@ -375,7 +375,7 @@ ProcessPlayerSLogicFrmLeftFlankDefence
   undefined4 local_8;
   
   puVar3 = GetDMScriptRoot();
-  iVar4 = FUN_00706180(puVar3,plhandle);
+  iVar4 = ValidatePlayerHandle(puVar3,plhandle);
   if (iVar4 == 0) {
     uVar2 = 0;
   }
@@ -416,7 +416,7 @@ ProcessPlayerSLogicFrmLeftFlankDefence
 
 
 // --- ProcessPlayerSLogicFrmLine  @00695cb8  body=245  c=0/6 ---
-//   callees: FUN_004a2144, FUN_00706180, FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection
+//   callees: FUN_004a2144, FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection, ValidatePlayerHandle
 
 
 /* DWS-native: function ProcessPlayerSLogicFrmLine(plhandle: Integer; posx: Float; posy: Float;
@@ -436,7 +436,7 @@ ProcessPlayerSLogicFrmLine
   undefined4 local_8;
   
   puVar3 = GetDMScriptRoot();
-  iVar4 = FUN_00706180(puVar3,plhandle);
+  iVar4 = ValidatePlayerHandle(puVar3,plhandle);
   if (iVar4 == 0) {
     uVar2 = 0;
   }
@@ -477,7 +477,7 @@ ProcessPlayerSLogicFrmLine
 
 
 // --- ProcessPlayerSLogicFrmPoint  @00695db0  body=245  c=0/6 ---
-//   callees: FUN_004a2144, FUN_00706180, FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection
+//   callees: FUN_004a2144, FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection, ValidatePlayerHandle
 
 
 /* DWS-native: function ProcessPlayerSLogicFrmPoint(plhandle: Integer; posx: Float; posy: Float;
@@ -497,7 +497,7 @@ ProcessPlayerSLogicFrmPoint
   undefined4 local_8;
   
   puVar3 = GetDMScriptRoot();
-  iVar4 = FUN_00706180(puVar3,plhandle);
+  iVar4 = ValidatePlayerHandle(puVar3,plhandle);
   if (iVar4 == 0) {
     uVar2 = 0;
   }
@@ -538,7 +538,7 @@ ProcessPlayerSLogicFrmPoint
 
 
 // --- ProcessPlayerSLogicFrmPointDot  @00695ea8  body=141  c=0/6 ---
-//   callees: FUN_004a2144, FUN_00706180, FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection
+//   callees: FUN_004a2144, FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection, ValidatePlayerHandle
 
 
 /* DWS-native: function ProcessPlayerSLogicFrmPointDot(plhandle: Integer; posx: Float; posy: Float):
@@ -556,7 +556,7 @@ bool __stdcall ProcessPlayerSLogicFrmPointDot(int plhandle,float posx,float posy
   undefined4 local_8;
   
   puVar3 = GetDMScriptRoot();
-  iVar4 = FUN_00706180(puVar3,plhandle);
+  iVar4 = ValidatePlayerHandle(puVar3,plhandle);
   if (iVar4 == 0) {
     uVar2 = 0;
   }
@@ -581,7 +581,7 @@ bool __stdcall ProcessPlayerSLogicFrmPointDot(int plhandle,float posx,float posy
 
 
 // --- ProcessPlayerSLogicFrmRightFlankAttack  @006959d0  body=245  c=0/6 ---
-//   callees: FUN_004a2144, FUN_00706180, FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection
+//   callees: FUN_004a2144, FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection, ValidatePlayerHandle
 
 
 /* DWS-native: function ProcessPlayerSLogicFrmRightFlankAttack(plhandle: Integer; posx: Float; posy:
@@ -601,7 +601,7 @@ ProcessPlayerSLogicFrmRightFlankAttack
   undefined4 local_8;
   
   puVar3 = GetDMScriptRoot();
-  iVar4 = FUN_00706180(puVar3,plhandle);
+  iVar4 = ValidatePlayerHandle(puVar3,plhandle);
   if (iVar4 == 0) {
     uVar2 = 0;
   }
@@ -642,7 +642,7 @@ ProcessPlayerSLogicFrmRightFlankAttack
 
 
 // --- ProcessPlayerSLogicFrmRightFlankDefence  @006958d8  body=245  c=0/6 ---
-//   callees: FUN_004a2144, FUN_00706180, FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection
+//   callees: FUN_004a2144, FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection, ValidatePlayerHandle
 
 
 /* DWS-native: function ProcessPlayerSLogicFrmRightFlankDefence(plhandle: Integer; posx: Float;
@@ -662,7 +662,7 @@ ProcessPlayerSLogicFrmRightFlankDefence
   undefined4 local_8;
   
   puVar3 = GetDMScriptRoot();
-  iVar4 = FUN_00706180(puVar3,plhandle);
+  iVar4 = ValidatePlayerHandle(puVar3,plhandle);
   if (iVar4 == 0) {
     uVar2 = 0;
   }
@@ -703,7 +703,7 @@ ProcessPlayerSLogicFrmRightFlankDefence
 
 
 // --- ProcessPlayerSLogicFrmRotate  @0069603c  body=129  c=0/5 ---
-//   callees: FUN_004a2144, FUN_00706180, FUN_007a1bb0, GetDMScriptRoot, GetPlayersCollection
+//   callees: FUN_004a2144, FUN_007a1bb0, GetDMScriptRoot, GetPlayersCollection, ValidatePlayerHandle
 
 
 /* DWS-native: procedure ProcessPlayerSLogicFrmRotate(plhandle: Integer; posx: Float; posy: Float;
@@ -722,7 +722,7 @@ ProcessPlayerSLogicFrmRotate
   undefined4 local_8;
   
   puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706180(puVar2,plhandle);
+  iVar3 = ValidatePlayerHandle(puVar2,plhandle);
   if (iVar3 != 0) {
     puVar2 = GetDMScriptRoot();
     puVar2 = GetPlayersCollection(puVar2);

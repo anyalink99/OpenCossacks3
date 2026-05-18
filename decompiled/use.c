@@ -88,7 +88,7 @@ bool __stdcall GetUseSoundManagerListenerAsCamera(void)
 
 
 // --- GetUseSoundManagerListenerAsObject  @006bbdc4  body=46  c=0/3 ---
-//   callees: FUN_007101f0, FUN_00835268, GetDMScriptRoot
+//   callees: FUN_00835268, GetDMScriptRoot, GetUIRootManager
 
 
 /* DWS-native: function GetUseSoundManagerListenerAsObject : Boolean */
@@ -98,13 +98,12 @@ bool __stdcall GetUseSoundManagerListenerAsObject(void)
 {
   undefined *puVar1;
   int iVar2;
-  int iVar3;
   
   puVar1 = GetDMScriptRoot();
   iVar2 = FUN_00835268(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x88));
   puVar1 = GetDMScriptRoot();
-  iVar3 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  return iVar2 == *(int *)(iVar3 + 0xc0);
+  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+  return iVar2 == *(int *)(puVar1 + 0xc0);
 }
 
 
@@ -176,7 +175,7 @@ void __stdcall SetUseProgressPlayersThread(bool val)
 
 
 // --- SetUseSoundManagerListenerAsCamera  @006bbd68  body=89  c=0/4 ---
-//   callees: FUN_007101f0, FUN_0083524c, GetCameraManager, GetDMScriptRoot
+//   callees: FUN_0083524c, GetCameraManager, GetDMScriptRoot, GetUIRootManager
 
 
 /* DWS-native: procedure SetUseSoundManagerListenerAsCamera(const val : Boolean) */
@@ -187,7 +186,6 @@ void __stdcall SetUseSoundManagerListenerAsCamera(bool val)
   undefined4 uVar1;
   undefined *puVar2;
   undefined *puVar3;
-  int iVar4;
   
   if (val) {
     puVar2 = GetDMScriptRoot();
@@ -197,8 +195,8 @@ void __stdcall SetUseSoundManagerListenerAsCamera(bool val)
   }
   else {
     puVar2 = GetDMScriptRoot();
-    iVar4 = FUN_007101f0(*(undefined4 *)(puVar2 + 0x4c));
-    uVar1 = *(undefined4 *)(iVar4 + 0xc0);
+    puVar2 = GetUIRootManager(*(undefined **)(puVar2 + 0x4c));
+    uVar1 = *(undefined4 *)(puVar2 + 0xc0);
     puVar2 = GetDMScriptRoot();
     FUN_0083524c(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x88),uVar1);
   }
@@ -207,7 +205,7 @@ void __stdcall SetUseSoundManagerListenerAsCamera(bool val)
 
 
 // --- SetUseSoundManagerListenerAsObject  @006bbdf4  body=89  c=0/4 ---
-//   callees: FUN_007101f0, FUN_0083524c, GetCameraManager, GetDMScriptRoot
+//   callees: FUN_0083524c, GetCameraManager, GetDMScriptRoot, GetUIRootManager
 
 
 /* DWS-native: procedure SetUseSoundManagerListenerAsObject(const val : Boolean) */
@@ -217,21 +215,20 @@ void __stdcall SetUseSoundManagerListenerAsObject(bool val)
 {
   undefined4 uVar1;
   undefined *puVar2;
-  int iVar3;
-  undefined *puVar4;
+  undefined *puVar3;
   
   if (val) {
     puVar2 = GetDMScriptRoot();
-    iVar3 = FUN_007101f0(*(undefined4 *)(puVar2 + 0x4c));
-    uVar1 = *(undefined4 *)(iVar3 + 0xc0);
+    puVar2 = GetUIRootManager(*(undefined **)(puVar2 + 0x4c));
+    uVar1 = *(undefined4 *)(puVar2 + 0xc0);
     puVar2 = GetDMScriptRoot();
     FUN_0083524c(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x88),uVar1);
   }
   else {
     puVar2 = GetDMScriptRoot();
     puVar2 = GetCameraManager(*(undefined **)(puVar2 + 0x4c));
-    puVar4 = GetDMScriptRoot();
-    FUN_0083524c(*(undefined4 *)(*(int *)(puVar4 + 0x4c) + 0x88),puVar2);
+    puVar3 = GetDMScriptRoot();
+    FUN_0083524c(*(undefined4 *)(*(int *)(puVar3 + 0x4c) + 0x88),puVar2);
   }
   return;
 }

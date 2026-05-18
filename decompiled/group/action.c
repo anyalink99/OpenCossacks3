@@ -116,7 +116,7 @@ int __stdcall GetGroupActionIntValueByName(int grhandle,int aaction,char *aname)
 
 
 // --- GetGroupActionValueByName  @00665344  body=75  c=3/5 ---
-//   callees: FUN_007060d8, FUN_007b519c, FUN_008653e4, GetDMScriptRoot, _System_LStrClr
+//   callees: FUN_007b519c, FUN_008653e4, GetDMScriptRoot, ResolveTaggedHandle, _System_LStrClr
 //   callers: GetGroupActionBoolValueByName, GetGroupActionFloatValueByName, GetGroupActionIntValueByName
 
 
@@ -132,12 +132,12 @@ char * __stdcall GetGroupActionValueByName(int grhandle,int aaction,char *aname)
   undefined4 in_stack_00000010;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,aaction);
-  if (iVar2 == 0) {
+  puVar1 = ResolveTaggedHandle(puVar1,aaction);
+  if (puVar1 == (undefined *)0x0) {
     pcVar3 = _System_LStrClr((char **)grhandle);
   }
   else {
-    iVar2 = FUN_007b519c(iVar2,aname);
+    iVar2 = FUN_007b519c(puVar1,aname);
     if (iVar2 == 0) {
       pcVar3 = _System_LStrClr((char **)grhandle);
     }
@@ -150,7 +150,7 @@ char * __stdcall GetGroupActionValueByName(int grhandle,int aaction,char *aname)
 
 
 // --- GroupActionRemoveByIndex  @00665304  body=32  c=0/3 ---
-//   callees: FUN_007060d8, FUN_007b51d8, GetDMScriptRoot
+//   callees: FUN_007b51d8, GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: procedure GroupActionRemoveByIndex(grhandle: Integer; aaction: Integer) */
@@ -159,12 +159,11 @@ void __stdcall GroupActionRemoveByIndex(int grhandle,int aaction)
 
 {
   undefined *puVar1;
-  int iVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  if (iVar2 != 0) {
-    FUN_007b51d8(iVar2,aaction);
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  if (puVar1 != (undefined *)0x0) {
+    FUN_007b51d8(puVar1,aaction);
   }
   return;
 }
@@ -260,7 +259,7 @@ void __stdcall SetGroupActionIntValueByName(int grhandle,int aaction,char *aname
 
 
 // --- SetGroupActionValueByName  @006654b0  body=87  c=3/6 ---
-//   callees: FUN_004058b0, FUN_007060d8, FUN_007b519c, FUN_00865458, GetDMScriptRoot, _System_LStrClr
+//   callees: FUN_004058b0, FUN_007b519c, FUN_00865458, GetDMScriptRoot, ResolveTaggedHandle, _System_LStrClr
 //   callers: SetGroupActionBoolValueByName, SetGroupActionFloatValueByName, SetGroupActionIntValueByName
 
 
@@ -284,9 +283,9 @@ void __stdcall SetGroupActionValueByName(int grhandle,int aaction,char *aname,ch
   *in_FS_OFFSET = &uStack_10;
   puStack_8 = &stack0xfffffffc;
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  if (iVar2 != 0) {
-    iVar2 = FUN_007b519c(iVar2,aaction);
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  if (puVar1 != (undefined *)0x0) {
+    iVar2 = FUN_007b519c(puVar1,aaction);
     if (iVar2 != 0) {
       FUN_00865458(iVar2,aname,avalue);
     }

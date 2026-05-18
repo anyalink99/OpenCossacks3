@@ -230,7 +230,7 @@ void __stdcall DecalManagerSetDecalMaxDist(float maxdist)
 
 
 // --- DecalSetManagerBuildConnections  @006b3e48  body=168  c=0/6 ---
-//   callees: FUN_004058b0, FUN_007101f0, FUN_00778268, FUN_00808580, GetDMScriptRoot, _System_LStrClr
+//   callees: FUN_004058b0, FUN_00778268, FUN_00808580, GetDMScriptRoot, GetUIRootManager, _System_LStrClr
 
 
 /* DWS-native: procedure DecalSetManagerBuildConnections(decalsetname: String; switched,
@@ -242,10 +242,10 @@ DecalSetManagerBuildConnections
           int randkey)
 
 {
-  undefined4 uVar1;
-  undefined *puVar2;
-  undefined4 uVar3;
-  int iVar4;
+  int iVar1;
+  undefined4 uVar2;
+  undefined *puVar3;
+  undefined4 uVar4;
   undefined4 *in_FS_OFFSET;
   undefined4 in_stack_ffffffe0;
   undefined4 uVar6;
@@ -261,29 +261,29 @@ DecalSetManagerBuildConnections
   uStack_10 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_10;
   puStack_8 = &stack0xfffffffc;
-  puVar2 = GetDMScriptRoot();
-  if (*(int *)(puVar2 + 0x4c) != 0) {
+  puVar3 = GetDMScriptRoot();
+  if (*(int *)(puVar3 + 0x4c) != 0) {
     if (randkey != 0) {
-      puVar2 = GetDMScriptRoot();
-      iVar4 = *(int *)(*(int *)(puVar2 + 0x4c) + 0x1b0);
-      *(int *)(iVar4 + 0x108) = randkey;
-      *(int *)(iVar4 + 0x10c) = randkey >> 0x1f;
-      puVar2 = (undefined *)randkey;
+      puVar3 = GetDMScriptRoot();
+      iVar1 = *(int *)(*(int *)(puVar3 + 0x4c) + 0x1b0);
+      *(int *)(iVar1 + 0x108) = randkey;
+      *(int *)(iVar1 + 0x10c) = randkey >> 0x1f;
+      puVar3 = (undefined *)randkey;
     }
     uVar7 = 0;
     uVar6 = 0;
-    uVar5 = (undefined3)((uint)puVar2 >> 8);
-    uVar3 = CONCAT31(uVar5,switched);
+    uVar5 = (undefined3)((uint)puVar3 >> 8);
+    uVar4 = CONCAT31(uVar5,switched);
     in_stack_ffffffe0 = CONCAT31(uVar5,modifypatternmap);
-    puVar2 = GetDMScriptRoot();
-    uVar1 = *(undefined4 *)(puVar2 + 0x58);
-    puVar2 = GetDMScriptRoot();
-    FUN_00808580(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x1ac),decalsetname,uVar1,
-                 in_stack_ffffffe0,uVar3,uVar6,uVar7);
+    puVar3 = GetDMScriptRoot();
+    uVar2 = *(undefined4 *)(puVar3 + 0x58);
+    puVar3 = GetDMScriptRoot();
+    FUN_00808580(*(undefined4 *)(*(int *)(puVar3 + 0x4c) + 0x1ac),decalsetname,uVar2,
+                 in_stack_ffffffe0,uVar4,uVar6,uVar7);
     if (updatehorizontexture != false) {
-      puVar2 = GetDMScriptRoot();
-      iVar4 = FUN_007101f0(*(undefined4 *)(puVar2 + 0x4c));
-      FUN_00778268(*(undefined4 *)(iVar4 + 0x144));
+      puVar3 = GetDMScriptRoot();
+      puVar3 = GetUIRootManager(*(undefined **)(puVar3 + 0x4c));
+      FUN_00778268(*(undefined4 *)(puVar3 + 0x144));
     }
   }
   *in_FS_OFFSET = in_stack_ffffffe0;
@@ -293,7 +293,7 @@ DecalSetManagerBuildConnections
 
 
 // --- DecalSetManagerBuildConnections64  @006b3efc  body=183  c=0/7 ---
-//   callees: FUN_004058b0, FUN_007101f0, FUN_00778268, FUN_00808580, GetDMScriptRoot, _System_LStrClr, _System_PackInt64
+//   callees: FUN_004058b0, FUN_00778268, FUN_00808580, GetDMScriptRoot, GetUIRootManager, _System_LStrClr, _System_PackInt64
 
 
 /* DWS-native: procedure DecalSetManagerBuildConnections64(decalsetname: String; switched,
@@ -307,14 +307,13 @@ DecalSetManagerBuildConnections64
 {
   undefined *puVar1;
   undefined4 uVar2;
-  undefined3 uVar4;
-  int iVar3;
+  undefined3 uVar3;
   undefined4 extraout_EDX;
   undefined4 *in_FS_OFFSET;
   undefined4 in_stack_ffffffe0;
+  undefined4 uVar4;
   undefined4 uVar5;
   undefined4 uVar6;
-  undefined4 uVar7;
   undefined4 uStack_10;
   undefined1 *puStack_c;
   undefined1 *puStack_8;
@@ -329,26 +328,26 @@ DecalSetManagerBuildConnections64
   if (*(int *)(puVar1 + 0x4c) != 0) {
     if ((randkey0 != 0) && (randkey1 != 0)) {
       uVar2 = _System_PackInt64(randkey0,randkey1);
-      uVar6 = extraout_EDX;
+      uVar5 = extraout_EDX;
       puVar1 = GetDMScriptRoot();
       puVar1 = *(undefined **)(*(int *)(puVar1 + 0x4c) + 0x1b0);
       *(undefined4 *)(puVar1 + 0x108) = uVar2;
-      *(undefined4 *)(puVar1 + 0x10c) = uVar6;
+      *(undefined4 *)(puVar1 + 0x10c) = uVar5;
     }
-    uVar7 = 0;
-    uVar5 = 0;
-    uVar4 = (undefined3)((uint)puVar1 >> 8);
-    uVar2 = CONCAT31(uVar4,switched);
-    in_stack_ffffffe0 = CONCAT31(uVar4,modifypatternmap);
+    uVar6 = 0;
+    uVar4 = 0;
+    uVar3 = (undefined3)((uint)puVar1 >> 8);
+    uVar2 = CONCAT31(uVar3,switched);
+    in_stack_ffffffe0 = CONCAT31(uVar3,modifypatternmap);
     puVar1 = GetDMScriptRoot();
-    uVar6 = *(undefined4 *)(puVar1 + 0x58);
+    uVar5 = *(undefined4 *)(puVar1 + 0x58);
     puVar1 = GetDMScriptRoot();
-    FUN_00808580(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x1ac),decalsetname,uVar6,
-                 in_stack_ffffffe0,uVar2,uVar5,uVar7);
+    FUN_00808580(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x1ac),decalsetname,uVar5,
+                 in_stack_ffffffe0,uVar2,uVar4,uVar6);
     if (updatehorizontexture != false) {
       puVar1 = GetDMScriptRoot();
-      iVar3 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-      FUN_00778268(*(undefined4 *)(iVar3 + 0x144));
+      puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+      FUN_00778268(*(undefined4 *)(puVar1 + 0x144));
     }
   }
   *in_FS_OFFSET = in_stack_ffffffe0;
@@ -623,7 +622,7 @@ bool __stdcall GetDecalVisibleByHandle(int dechnd)
 
 
 // --- IsDecalInCircle  @006b1c48  body=63  c=0/3 ---
-//   callees: FUN_00710238, FUN_00824ff0, GetDMScriptRoot
+//   callees: FUN_00824ff0, GetDMScriptRoot, GetSoundManager
 
 
 /* DWS-native: function IsDecalInCircle(const centerx, centery, radius: Float; const materialname:
@@ -634,16 +633,15 @@ bool __stdcall IsDecalInCircle(float centerx,float centery,float radius,char *ma
 {
   undefined1 uVar1;
   undefined *puVar2;
-  undefined4 uVar3;
   undefined4 extraout_ECX;
+  float fVar3;
   float fVar4;
-  float fVar5;
   
-  fVar5 = centerx + 0.5;
-  fVar4 = centery + 0.5;
+  fVar4 = centerx + 0.5;
+  fVar3 = centery + 0.5;
   puVar2 = GetDMScriptRoot();
-  uVar3 = FUN_00710238(*(undefined4 *)(puVar2 + 0x4c));
-  uVar1 = FUN_00824ff0(uVar3,materialname,extraout_ECX,radius,fVar4,fVar5);
+  puVar2 = GetSoundManager(*(undefined **)(puVar2 + 0x4c));
+  uVar1 = FUN_00824ff0(puVar2,materialname,extraout_ECX,radius,fVar3,fVar4);
   return (bool)uVar1;
 }
 

@@ -16,7 +16,7 @@
 // =============================================================== //
 
 // --- ClearGameObjectsUniqId  @0064ef10  body=19  c=0/3 ---
-//   callees: FUN_00710238, FUN_00828630, GetDMScriptRoot
+//   callees: FUN_00828630, GetDMScriptRoot, GetSoundManager
 
 
 /* DWS-native: procedure ClearGameObjectsUniqId */
@@ -27,7 +27,7 @@ void __stdcall ClearGameObjectsUniqId(void)
   undefined *puVar1;
   
   puVar1 = GetDMScriptRoot();
-  FUN_00710238(*(undefined4 *)(puVar1 + 0x4c));
+  GetSoundManager(*(undefined **)(puVar1 + 0x4c));
   FUN_00828630();
   return;
 }
@@ -67,7 +67,7 @@ int __stdcall GetGameObjectsBetweenGroupHandle(int gohandle,int targetgohandle)
 
 
 // --- GetGameObjectsInArea  @006b18cc  body=161  c=0/6 ---
-//   callees: FUN_004058b0, FUN_00710238, FUN_0078f90c, FUN_00823a60, GetDMScriptRoot, _System_LStrClr
+//   callees: FUN_004058b0, FUN_0078f90c, FUN_00823a60, GetDMScriptRoot, GetSoundManager, _System_LStrClr
 
 
 /* DWS-native: procedure GetGameObjectsInArea(const x, y: Integer; const rad: Float; playername:
@@ -78,7 +78,7 @@ void __stdcall GetGameObjectsInArea(int x,int y,float rad,char *playername)
 {
   undefined *puVar1;
   undefined4 uVar2;
-  undefined4 uVar3;
+  undefined *puVar3;
   undefined4 *in_FS_OFFSET;
   undefined4 uVar4;
   float fVar5;
@@ -103,9 +103,9 @@ void __stdcall GetGameObjectsInArea(int x,int y,float rad,char *playername)
     fVar5 = (float)y + 0.5;
     uVar4 = 1;
     puVar1 = GetDMScriptRoot();
-    uVar3 = FUN_00710238(*(undefined4 *)(puVar1 + 0x4c));
-    puVar1 = GetDMScriptRoot();
-    FUN_00823a60(uVar3,*(undefined4 *)(puVar1 + 0x54),0,uVar2,uVar4,rad,fVar5,fVar6);
+    puVar1 = GetSoundManager(*(undefined **)(puVar1 + 0x4c));
+    puVar3 = GetDMScriptRoot();
+    FUN_00823a60(puVar1,*(undefined4 *)(puVar3 + 0x54),0,uVar2,uVar4,rad,fVar5,fVar6);
   }
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006b1974;
@@ -116,7 +116,7 @@ void __stdcall GetGameObjectsInArea(int x,int y,float rad,char *playername)
 
 
 // --- GetGameObjectsInAreaByHandle  @006b1a0c  body=83  c=0/4 ---
-//   callees: FUN_00706180, FUN_00710238, FUN_00823a60, GetDMScriptRoot
+//   callees: FUN_00823a60, GetDMScriptRoot, GetSoundManager, ValidatePlayerHandle
 
 
 /* DWS-native: procedure GetGameObjectsInAreaByHandle(const x, y, rad: Float; plhnd: Integer) */
@@ -126,26 +126,26 @@ void __stdcall GetGameObjectsInAreaByHandle(float x,float y,float rad,int plhnd)
 {
   undefined *puVar1;
   int iVar2;
-  undefined4 uVar3;
+  undefined *puVar3;
   undefined4 uVar4;
   
   puVar1 = GetDMScriptRoot();
   (**(code **)(**(int **)(puVar1 + 0x54) + 0x48))();
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(puVar1,plhnd);
+  iVar2 = ValidatePlayerHandle(puVar1,plhnd);
   if (iVar2 != 0) {
     uVar4 = 1;
     puVar1 = GetDMScriptRoot();
-    uVar3 = FUN_00710238(*(undefined4 *)(puVar1 + 0x4c));
-    puVar1 = GetDMScriptRoot();
-    FUN_00823a60(uVar3,*(undefined4 *)(puVar1 + 0x54),0,iVar2,uVar4,rad,y,x);
+    puVar1 = GetSoundManager(*(undefined **)(puVar1 + 0x4c));
+    puVar3 = GetDMScriptRoot();
+    FUN_00823a60(puVar1,*(undefined4 *)(puVar3 + 0x54),0,iVar2,uVar4,rad,y,x);
   }
   return;
 }
 
 
 // --- GetGameObjectsInAreaFloat  @006b1980  body=128  c=0/6 ---
-//   callees: FUN_004058b0, FUN_00710238, FUN_0078f90c, FUN_00823a60, GetDMScriptRoot, _System_LStrClr
+//   callees: FUN_004058b0, FUN_0078f90c, FUN_00823a60, GetDMScriptRoot, GetSoundManager, _System_LStrClr
 
 
 /* DWS-native: procedure GetGameObjectsInAreaFloat(const x, y: Float; const rad: Float; playername:
@@ -156,7 +156,7 @@ void __stdcall GetGameObjectsInAreaFloat(float x,float y,float rad,char *playern
 {
   undefined *puVar1;
   int iVar2;
-  undefined4 uVar3;
+  undefined *puVar3;
   undefined4 *in_FS_OFFSET;
   undefined4 uVar4;
   undefined4 uStack_14;
@@ -176,9 +176,9 @@ void __stdcall GetGameObjectsInAreaFloat(float x,float y,float rad,char *playern
   if (iVar2 != 0) {
     uVar4 = 1;
     puVar1 = GetDMScriptRoot();
-    uVar3 = FUN_00710238(*(undefined4 *)(puVar1 + 0x4c));
-    puVar1 = GetDMScriptRoot();
-    FUN_00823a60(uVar3,*(undefined4 *)(puVar1 + 0x54),0,iVar2,uVar4,rad,y,x);
+    puVar1 = GetSoundManager(*(undefined **)(puVar1 + 0x4c));
+    puVar3 = GetDMScriptRoot();
+    FUN_00823a60(puVar1,*(undefined4 *)(puVar3 + 0x54),0,iVar2,uVar4,rad,y,x);
   }
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006b1a07;
@@ -189,7 +189,7 @@ void __stdcall GetGameObjectsInAreaFloat(float x,float y,float rad,char *playern
 
 
 // --- GetGameObjectsInRadius  @006b1a60  body=128  c=0/4 ---
-//   callees: FUN_00706180, FUN_00710238, FUN_00823584, GetDMScriptRoot
+//   callees: FUN_00823584, GetDMScriptRoot, GetSoundManager, ValidatePlayerHandle
 
 
 /* DWS-native: procedure GetGameObjectsInRadius(x, y, r: Float; justcollision, justvisible: Boolean;
@@ -204,8 +204,8 @@ GetGameObjectsInRadius
 
 {
   undefined *puVar1;
-  undefined4 uVar2;
-  undefined4 uVar3;
+  int iVar2;
+  int iVar3;
   uint uVar4;
   uint uVar5;
   uint uVar6;
@@ -213,14 +213,14 @@ GetGameObjectsInRadius
   uint uVar8;
   uint uVar9;
   uint uVar10;
-  undefined4 uVar11;
+  undefined *puVar11;
   
   puVar1 = GetDMScriptRoot();
   (**(code **)(**(int **)(puVar1 + 100) + 0x48))();
   puVar1 = GetDMScriptRoot();
-  uVar2 = FUN_00706180(puVar1,justplayerhnd);
+  iVar2 = ValidatePlayerHandle(puVar1,justplayerhnd);
   puVar1 = GetDMScriptRoot();
-  uVar3 = FUN_00706180(puVar1,justsrcplayerhnd);
+  iVar3 = ValidatePlayerHandle(puVar1,justsrcplayerhnd);
   uVar4 = (uint)justvisible;
   uVar5 = (uint)justenemy;
   uVar6 = (uint)justfriend;
@@ -229,10 +229,10 @@ GetGameObjectsInRadius
   uVar9 = (uint)justnotfriend;
   uVar10 = (uint)justnotneutral;
   puVar1 = GetDMScriptRoot();
-  uVar11 = FUN_00710238(*(undefined4 *)(puVar1 + 0x4c));
-  puVar1 = GetDMScriptRoot();
-  FUN_00823584(uVar11,*(undefined4 *)(puVar1 + 100),justcollision,uVar10,uVar9,uVar8,uVar7,uVar6,
-               uVar5,uVar3,justracetag,uVar2,uVar4,r,y,x);
+  puVar1 = GetSoundManager(*(undefined **)(puVar1 + 0x4c));
+  puVar11 = GetDMScriptRoot();
+  FUN_00823584(puVar1,*(undefined4 *)(puVar11 + 100),justcollision,uVar10,uVar9,uVar8,uVar7,uVar6,
+               uVar5,iVar3,justracetag,iVar2,uVar4,r,y,x);
   return;
 }
 

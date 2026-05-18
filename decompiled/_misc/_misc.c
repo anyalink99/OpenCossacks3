@@ -545,7 +545,7 @@ float __stdcall Abs(float val)
 
 
 // --- AddObjectToDestroyList  @006b4660  body=28  c=0/3 ---
-//   callees: FUN_00710238, FUN_00828728, GetDMScriptRoot
+//   callees: FUN_00828728, GetDMScriptRoot, GetSoundManager
 
 
 /* DWS-native: procedure AddObjectToDestroyList(handle: Integer) */
@@ -554,11 +554,10 @@ void __stdcall AddObjectToDestroyList(int handle)
 
 {
   undefined *puVar1;
-  undefined4 uVar2;
   
   puVar1 = GetDMScriptRoot();
-  uVar2 = FUN_00710238(*(undefined4 *)(puVar1 + 0x4c));
-  FUN_00828728(uVar2,handle);
+  puVar1 = GetSoundManager(*(undefined **)(puVar1 + 0x4c));
+  FUN_00828728(puVar1,handle);
   return;
 }
 
@@ -1154,7 +1153,7 @@ void __stdcall BreakWallByGOHandle(int gohandle)
 
 
 // --- CalcGroupUnitsMinMaxDistanceByHandle  @006657a0  body=256  c=0/4 ---
-//   callees: FUN_007060d8, FUN_007b1d58, FUN_007b1f4c, GetDMScriptRoot
+//   callees: FUN_007b1d58, FUN_007b1f4c, GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: procedure CalcGroupUnitsMinMaxDistanceByHandle(grhandle: Integer; var amin, amax:
@@ -1166,48 +1165,47 @@ void __stdcall CalcGroupUnitsMinMaxDistanceByHandle(int grhandle,float *amin,flo
   undefined *puVar1;
   int iVar2;
   int iVar3;
-  int iVar4;
-  undefined4 uVar5;
+  undefined4 uVar4;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  if (iVar2 == 0) {
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  if (puVar1 == (undefined *)0x0) {
     *amin = 0.0;
     *(undefined4 *)amax = 0;
   }
   else {
-    iVar3 = FUN_007b1f4c(iVar2);
-    iVar3 = iVar3 + -1;
-    if (-1 < iVar3) {
+    iVar2 = FUN_007b1f4c(puVar1);
+    iVar2 = iVar2 + -1;
+    if (-1 < iVar2) {
       do {
-        iVar4 = FUN_007b1d58(iVar2,iVar3);
-        iVar4 = *(int *)(iVar4 + 0xcc);
-        if ((*(int *)(iVar2 + 0x188) == 0) ||
-           (*(float *)(iVar4 + 0xf8) < *(float *)(*(int *)(*(int *)(iVar2 + 0x188) + 0xcc) + 0xf8)))
-        {
-          uVar5 = FUN_007b1d58(iVar2,iVar3);
-          *(undefined4 *)(iVar2 + 0x188) = uVar5;
+        iVar3 = FUN_007b1d58(puVar1,iVar2);
+        iVar3 = *(int *)(iVar3 + 0xcc);
+        if ((*(int *)(puVar1 + 0x188) == 0) ||
+           (*(float *)(iVar3 + 0xf8) < *(float *)(*(int *)(*(int *)(puVar1 + 0x188) + 0xcc) + 0xf8))
+           ) {
+          uVar4 = FUN_007b1d58(puVar1,iVar2);
+          *(undefined4 *)(puVar1 + 0x188) = uVar4;
         }
-        if ((*(int *)(iVar2 + 0x18c) == 0) ||
-           (*(float *)(*(int *)(*(int *)(iVar2 + 0x18c) + 0xcc) + 0xf8) < *(float *)(iVar4 + 0xf8)))
-        {
-          uVar5 = FUN_007b1d58(iVar2,iVar3);
-          *(undefined4 *)(iVar2 + 0x18c) = uVar5;
+        if ((*(int *)(puVar1 + 0x18c) == 0) ||
+           (*(float *)(*(int *)(*(int *)(puVar1 + 0x18c) + 0xcc) + 0xf8) < *(float *)(iVar3 + 0xf8))
+           ) {
+          uVar4 = FUN_007b1d58(puVar1,iVar2);
+          *(undefined4 *)(puVar1 + 0x18c) = uVar4;
         }
-        iVar3 = iVar3 + -1;
-      } while (iVar3 != -1);
+        iVar2 = iVar2 + -1;
+      } while (iVar2 != -1);
     }
-    if (*(int *)(iVar2 + 0x188) == 0) {
+    if (*(int *)(puVar1 + 0x188) == 0) {
       *amin = 0.0;
     }
     else {
-      *amin = *(float *)(*(int *)(*(int *)(iVar2 + 0x188) + 0xcc) + 0xf8);
+      *amin = *(float *)(*(int *)(*(int *)(puVar1 + 0x188) + 0xcc) + 0xf8);
     }
-    if (*(int *)(iVar2 + 0x18c) == 0) {
+    if (*(int *)(puVar1 + 0x18c) == 0) {
       *(undefined4 *)amax = 0;
     }
     else {
-      *(undefined4 *)amax = *(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x18c) + 0xcc) + 0xf8);
+      *(undefined4 *)amax = *(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x18c) + 0xcc) + 0xf8);
     }
   }
   return;
@@ -1385,7 +1383,7 @@ void __stdcall ClearEditManagerPickedObjects(void)
 
 
 // --- ClearFriendPlayersByHandle  @006982d0  body=29  c=0/3 ---
-//   callees: FUN_00706180, FUN_0078eb38, GetDMScriptRoot
+//   callees: FUN_0078eb38, GetDMScriptRoot, ValidatePlayerHandle
 
 
 /* DWS-native: procedure ClearFriendPlayersByHandle(plhandle: Integer) */
@@ -1393,12 +1391,12 @@ void __stdcall ClearEditManagerPickedObjects(void)
 void __stdcall ClearFriendPlayersByHandle(int plhandle)
 
 {
-  undefined *puVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(puVar1,plhandle);
-  if (iVar2 != 0) {
+  root = GetDMScriptRoot();
+  iVar1 = ValidatePlayerHandle(root,plhandle);
+  if (iVar1 != 0) {
     FUN_0078eb38();
   }
   return;
@@ -2255,7 +2253,7 @@ int __stdcall DefaultSystemCodePage(void)
 
 
 // --- DelFOWObjects  @006b8344  body=43  c=0/3 ---
-//   callees: FUN_007101f0, FUN_0089e038, GetDMScriptRoot
+//   callees: FUN_0089e038, GetDMScriptRoot, GetUIRootManager
 
 
 /* DWS-native: procedure DelFOWObjects(hnd: Integer) */
@@ -2264,11 +2262,10 @@ void __stdcall DelFOWObjects(int hnd)
 
 {
   undefined *puVar1;
-  int iVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  FUN_0089e038(*(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x118) + 200) + 0x44),hnd);
+  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+  FUN_0089e038(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x118) + 200) + 0x44),hnd);
   return;
 }
 
@@ -3480,7 +3477,7 @@ void __stdcall FreeToPoolGameObjectHandle(int gohandle)
 
 
 // --- FreeToPoolGameObjectTimeoutHandle  @00655058  body=52  c=0/4 ---
-//   callees: FUN_004c4a80, GetDMScriptRoot, GetGameObjectBehaviours, ValidateGameObjectHandle
+//   callees: BehaviourListAdd, GetDMScriptRoot, GetGameObjectBehaviours, ValidateGameObjectHandle
 
 
 /* DWS-native: procedure FreeToPoolGameObjectTimeoutHandle(gohandle: Integer; Timeout: Float) */
@@ -3488,16 +3485,15 @@ void __stdcall FreeToPoolGameObjectHandle(int gohandle)
 void __stdcall FreeToPoolGameObjectTimeoutHandle(int gohandle,float Timeout)
 
 {
-  undefined *root;
-  int iVar1;
-  undefined4 uVar2;
+  undefined *puVar1;
+  int iVar2;
   
-  root = GetDMScriptRoot();
-  iVar1 = ValidateGameObjectHandle(root,gohandle);
-  if (iVar1 != 0) {
-    uVar2 = GetGameObjectBehaviours(iVar1);
-    iVar1 = FUN_004c4a80(uVar2,&PTR_FUN_00611bfc);
-    *(float *)(iVar1 + 0xc) = Timeout;
+  puVar1 = GetDMScriptRoot();
+  iVar2 = ValidateGameObjectHandle(puVar1,gohandle);
+  if (iVar2 != 0) {
+    puVar1 = (undefined *)GetGameObjectBehaviours(iVar2);
+    BehaviourListAdd(puVar1,(undefined *)&PTR_FUN_00611bfc);
+    *(float *)(puVar1 + 0xc) = Timeout;
   }
   return;
 }
@@ -3889,7 +3885,7 @@ void __stdcall GenerateMapRandKey(int *randkey0,int *randkey1)
 
 
 // --- GetAbsSoundManagerListenerAsObject  @006bbee0  body=43  c=0/2 ---
-//   callees: FUN_007101f0, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetUIRootManager
 
 
 /* DWS-native: function GetAbsSoundManagerListenerAsObject : Boolean */
@@ -3898,15 +3894,14 @@ bool __stdcall GetAbsSoundManagerListenerAsObject(void)
 
 {
   undefined *puVar1;
-  int iVar2;
-  int iVar3;
+  undefined *puVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  iVar2 = *(int *)(*(int *)(iVar2 + 0xc0) + 0x58);
-  puVar1 = GetDMScriptRoot();
-  iVar3 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  return iVar2 == iVar3;
+  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+  puVar1 = *(undefined **)(*(int *)(puVar1 + 0xc0) + 0x58);
+  puVar2 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager(*(undefined **)(puVar2 + 0x4c));
+  return puVar1 == puVar2;
 }
 
 
@@ -3975,7 +3970,7 @@ GetAngleToPosition(float x,float y,float z,float tx,float ty,float tz,float null
 
 
 // --- GetAngleViaDirectionByHandle  @0066223c  body=45  c=0/3 ---
-//   callees: FUN_007060d8, FUN_007b45d0, GetDMScriptRoot
+//   callees: FUN_007b45d0, GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GetAngleViaDirectionByHandle(grhandle: Integer): Float */
@@ -3984,18 +3979,17 @@ float __stdcall GetAngleViaDirectionByHandle(int grhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
-  float fVar3;
+  float fVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  if (iVar2 == 0) {
-    fVar3 = 0.0;
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  if (puVar1 == (undefined *)0x0) {
+    fVar2 = 0.0;
   }
   else {
-    fVar3 = (float)FUN_007b45d0();
+    fVar2 = (float)FUN_007b45d0();
   }
-  return fVar3;
+  return fVar2;
 }
 
 
@@ -4273,7 +4267,7 @@ LAB_006aec2b:
 
 
 // --- GetBehavioursCanAdd  @006dd5a0  body=74  c=0/4 ---
-//   callees: FUN_004c4254, FUN_006d890c, GetGameObjectBehaviours, thunk_FUN_004047b0
+//   callees: BehaviourClassByName, FUN_006d890c, GetGameObjectBehaviours, thunk_FUN_004047b0
 
 
 /* DWS-native: function GetBehavioursCanAdd(objhnd: Integer; const classname: String): Boolean */
@@ -4283,16 +4277,16 @@ bool __stdcall GetBehavioursCanAdd(int objhnd,char *classname)
 {
   char cVar1;
   undefined1 uVar2;
-  int iVar3;
+  undefined *puVar3;
   int iVar4;
   int *piVar5;
   
-  iVar3 = FUN_004c4254(classname);
+  puVar3 = BehaviourClassByName(classname);
   iVar4 = FUN_006d890c(objhnd);
-  if (((iVar4 != 0) && (iVar3 != 0)) &&
-     (cVar1 = thunk_FUN_004047b0(iVar3,&PTR_FUN_004c66f8), cVar1 != '\0')) {
+  if (((iVar4 != 0) && (puVar3 != (undefined *)0x0)) &&
+     (cVar1 = thunk_FUN_004047b0(puVar3,&PTR_FUN_004c66f8), cVar1 != '\0')) {
     piVar5 = (int *)GetGameObjectBehaviours(iVar4);
-    uVar2 = (**(code **)(*piVar5 + 0x18))(piVar5,iVar3);
+    uVar2 = (**(code **)(*piVar5 + 0x18))(piVar5,puVar3);
     return (bool)uVar2;
   }
   return false;
@@ -4400,7 +4394,7 @@ char * __stdcall GetBuildVersion(void)
 
 
 // --- GetCastlePlayerBounds  @00698b8c  body=600  c=0/8 ---
-//   callees: FUN_0040580c, FUN_00425ddc, FUN_004ca7dc, FUN_00706180, FUN_00749cec, FUN_0074a2b8, FUN_0078e3f4, GetDMScriptRoot
+//   callees: FUN_0040580c, FUN_00425ddc, FUN_004ca7dc, FUN_00749cec, FUN_0074a2b8, FUN_0078e3f4, GetDMScriptRoot, ValidatePlayerHandle
 
 
 /* DWS-native: procedure GetCastlePlayerBounds(plhandle: Integer; var minx, maxx, miny, maxy: Float)
@@ -4430,7 +4424,7 @@ void __stdcall GetCastlePlayerBounds(int plhandle,float *minx,float maxx,float m
   int local_c;
   
   puVar3 = GetDMScriptRoot();
-  iVar4 = FUN_00706180(puVar3,plhandle);
+  iVar4 = ValidatePlayerHandle(puVar3,plhandle);
   bVar2 = false;
   if (iVar4 != 0) {
     *minx = 3.4e+38;
@@ -4586,7 +4580,7 @@ int __stdcall GetCastlePlayerOuterBarbakanHandle(int plhandle)
   int local_8;
   
   puVar4 = GetDMScriptRoot();
-  local_c = FUN_00706180(puVar4,plhandle);
+  local_c = ValidatePlayerHandle(puVar4,plhandle);
   local_8 = 0;
   if (local_c != 0) {
     puVar4 = GetDMScriptRoot();
@@ -4834,7 +4828,7 @@ bool __stdcall GetDEPExcepted(void)
 
 
 // --- GetDOFEnable  @006afafc  body=34  c=0/2 ---
-//   callees: FUN_007101f0, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetUIRootManager
 
 
 /* DWS-native: function GetDOFEnable(): Boolean */
@@ -4843,13 +4837,12 @@ bool __stdcall GetDOFEnable(void)
 
 {
   undefined *puVar1;
-  int iVar2;
   
   puVar1 = GetDMScriptRoot();
   if (*(int *)(puVar1 + 0x4c) != 0) {
     puVar1 = GetDMScriptRoot();
-    iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-    return (bool)*(undefined1 *)(iVar2 + 0x160);
+    puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+    return (bool)puVar1[0x160];
   }
   return false;
 }
@@ -4896,7 +4889,7 @@ int __stdcall GetDay(void)
 
 
 // --- GetDecalsInArea  @006b1b1c  body=202  c=0/6 ---
-//   callees: FUN_00710238, FUN_008231c0, FUN_0089de54, FUN_0089df30, GetDMScriptRoot, _System_IsClass
+//   callees: FUN_008231c0, FUN_0089de54, FUN_0089df30, GetDMScriptRoot, GetSoundManager, _System_IsClass
 
 
 /* DWS-native: procedure GetDecalsInArea(const x, y: Integer; const rad: Float) */
@@ -4906,7 +4899,7 @@ void __stdcall GetDecalsInArea(int x,int y,float rad)
 {
   bool bVar1;
   undefined *puVar2;
-  undefined4 uVar3;
+  undefined *puVar3;
   int iVar4;
   undefined4 extraout_ECX;
   int iVar5;
@@ -4924,9 +4917,9 @@ void __stdcall GetDecalsInArea(int x,int y,float rad)
     fVar7 = (float)x + 0.5;
     fVar6 = (float)y + 0.5;
     puVar2 = GetDMScriptRoot();
-    uVar3 = FUN_00710238(*(undefined4 *)(puVar2 + 0x4c));
-    puVar2 = GetDMScriptRoot();
-    FUN_008231c0(uVar3,*(undefined4 *)(puVar2 + 0x54),extraout_ECX,rad,fVar6,fVar7);
+    puVar2 = GetSoundManager(*(undefined **)(puVar2 + 0x4c));
+    puVar3 = GetDMScriptRoot();
+    FUN_008231c0(puVar2,*(undefined4 *)(puVar3 + 0x54),extraout_ECX,rad,fVar6,fVar7);
     puVar2 = GetDMScriptRoot();
     iVar5 = *(int *)(*(int *)(puVar2 + 0x54) + 0xc) + -1;
     if (-1 < iVar5) {
@@ -5053,7 +5046,7 @@ char * __stdcall GetDisplayMode(void)
 
 
 // --- GetEffectsCanAdd  @006dd5ec  body=74  c=0/4 ---
-//   callees: FUN_004c4254, FUN_004cc430, FUN_006d890c, thunk_FUN_004047b0
+//   callees: BehaviourClassByName, FUN_004cc430, FUN_006d890c, thunk_FUN_004047b0
 
 
 /* DWS-native: function GetEffectsCanAdd(objhnd: Integer; const classname: String): Boolean */
@@ -5063,16 +5056,16 @@ bool __stdcall GetEffectsCanAdd(int objhnd,char *classname)
 {
   char cVar1;
   undefined1 uVar2;
-  int iVar3;
+  undefined *puVar3;
   int iVar4;
   int *piVar5;
   
-  iVar3 = FUN_004c4254(classname);
+  puVar3 = BehaviourClassByName(classname);
   iVar4 = FUN_006d890c(objhnd);
-  if (((iVar4 != 0) && (iVar3 != 0)) &&
-     (cVar1 = thunk_FUN_004047b0(iVar3,&PTR_FUN_004c66f8), cVar1 != '\0')) {
+  if (((iVar4 != 0) && (puVar3 != (undefined *)0x0)) &&
+     (cVar1 = thunk_FUN_004047b0(puVar3,&PTR_FUN_004c66f8), cVar1 != '\0')) {
     piVar5 = (int *)FUN_004cc430(iVar4);
-    uVar2 = (**(code **)(*piVar5 + 0x18))(piVar5,iVar3);
+    uVar2 = (**(code **)(*piVar5 + 0x18))(piVar5,puVar3);
     return (bool)uVar2;
   }
   return false;
@@ -5080,7 +5073,7 @@ bool __stdcall GetEffectsCanAdd(int objhnd,char *classname)
 
 
 // --- GetFOWLOSData  @006b8524  body=54  c=0/3 ---
-//   callees: FUN_007101f0, FUN_00762324, GetDMScriptRoot
+//   callees: FUN_00762324, GetDMScriptRoot, GetUIRootManager
 
 
 /* DWS-native: function GetFOWLOSData(x, z: Float): Integer */
@@ -5091,14 +5084,12 @@ int __stdcall GetFOWLOSData(float x,float z)
   undefined *puVar1;
   int iVar2;
   undefined4 extraout_ECX;
-  undefined4 extraout_ECX_00;
   undefined4 extraout_EDX;
-  undefined4 extraout_EDX_00;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c),extraout_EDX,extraout_ECX,z,x);
-  iVar2 = FUN_00762324(*(undefined4 *)(*(int *)(iVar2 + 0x118) + 200),extraout_EDX_00,
-                       extraout_ECX_00,z,x);
+  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+  iVar2 = FUN_00762324(*(undefined4 *)(*(int *)(puVar1 + 0x118) + 200),extraout_EDX,extraout_ECX,z,x
+                      );
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -5110,7 +5101,7 @@ int __stdcall GetFOWLOSData(float x,float z)
 
 
 // --- GetFXAAEnable  @006afb94  body=34  c=0/2 ---
-//   callees: FUN_007101f0, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetUIRootManager
 
 
 /* DWS-native: function GetFXAAEnable(): Boolean */
@@ -5119,13 +5110,12 @@ bool __stdcall GetFXAAEnable(void)
 
 {
   undefined *puVar1;
-  int iVar2;
   
   puVar1 = GetDMScriptRoot();
   if (*(int *)(puVar1 + 0x4c) != 0) {
     puVar1 = GetDMScriptRoot();
-    iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-    return (bool)*(undefined1 *)(iVar2 + 0x162);
+    puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+    return (bool)puVar1[0x162];
   }
   return false;
 }
@@ -5337,7 +5327,7 @@ int __stdcall GetFormatMap(void)
 
 
 // --- GetFriendPlayerHandleByIndex  @00694fd8  body=99  c=0/6 ---
-//   callees: FUN_00706180, FUN_0078e380, FUN_0078eb70, FUN_0078f90c, GetDMScriptRoot, GetPlayersCollection
+//   callees: FUN_0078e380, FUN_0078eb70, FUN_0078f90c, GetDMScriptRoot, GetPlayersCollection, ValidatePlayerHandle
 
 
 /* DWS-native: function GetFriendPlayerHandleByIndex(playerhandle: Integer; index: Integer): Integer
@@ -5357,7 +5347,7 @@ int __stdcall GetFriendPlayerHandleByIndex(int playerhandle,int index)
   puVar2 = GetPlayersCollection(puVar2);
   if (puVar2 != (undefined *)0x0) {
     puVar2 = GetDMScriptRoot();
-    iVar3 = FUN_00706180(puVar2,playerhandle);
+    iVar3 = ValidatePlayerHandle(puVar2,playerhandle);
     if ((iVar3 != 0) && (-1 < index)) {
       iVar4 = FUN_0078eb70(iVar3);
       if (index < iVar4) {
@@ -5413,7 +5403,7 @@ int __stdcall GetGRHandleByIndex(char *playername,int groupindex)
 
 
 // --- GetGRHandleByPlayerHandleByIndex  @00660f34  body=70  c=0/5 ---
-//   callees: FUN_00706180, FUN_007b03c0, FUN_007c00f0, GetDMScriptRoot, GetPlayersCollection
+//   callees: FUN_007b03c0, FUN_007c00f0, GetDMScriptRoot, GetPlayersCollection, ValidatePlayerHandle
 
 
 /* DWS-native: function GetGRHandleByPlayerHandleByIndex(playerhandle: Integer; groupindex:
@@ -5432,7 +5422,7 @@ int __stdcall GetGRHandleByPlayerHandleByIndex(int playerhandle,int groupindex)
   }
   else {
     puVar1 = GetDMScriptRoot();
-    iVar2 = FUN_00706180(puVar1,playerhandle);
+    iVar2 = ValidatePlayerHandle(puVar1,playerhandle);
   }
   if (iVar2 == 0) {
     iVar2 = 0;
@@ -5451,7 +5441,7 @@ int __stdcall GetGRHandleByPlayerHandleByIndex(int playerhandle,int groupindex)
 
 
 // --- GetGUPProgressBarFullScreen  @00676510  body=26  c=0/2 ---
-//   callees: FUN_007101f0, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetUIRootManager
 
 
 /* DWS-native: function GetGUPProgressBarFullScreen(): Boolean */
@@ -5460,11 +5450,10 @@ bool __stdcall GetGUPProgressBarFullScreen(void)
 
 {
   undefined *puVar1;
-  int iVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  return (bool)*(undefined1 *)(*(int *)(iVar2 + 0x13c) + 0x28c);
+  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+  return (bool)*(undefined1 *)(*(int *)(puVar1 + 0x13c) + 0x28c);
 }
 
 
@@ -5529,7 +5518,7 @@ int __stdcall GetGroupsListGroupHandleByIndex(int aindex)
 
 
 // --- GetGroupsListInArea  @00664c44  body=126  c=0/3 ---
-//   callees: FUN_00710238, FUN_00823ca4, GetDMScriptRoot
+//   callees: FUN_00823ca4, GetDMScriptRoot, GetSoundManager
 
 
 /* DWS-native: procedure GetGroupsListInArea(x: Float; y: Float; width: Float; height: Float) */
@@ -5538,7 +5527,7 @@ void __stdcall GetGroupsListInArea(float x,float y,float width,float height)
 
 {
   undefined *puVar1;
-  undefined4 uVar2;
+  undefined *puVar2;
   float fVar3;
   float fVar4;
   float fVar5;
@@ -5551,9 +5540,9 @@ void __stdcall GetGroupsListInArea(float x,float y,float width,float height)
   fVar4 = width / 2.0 + x;
   fVar3 = height / 2.0 + y;
   puVar1 = GetDMScriptRoot();
-  uVar2 = FUN_00710238(*(undefined4 *)(puVar1 + 0x4c));
-  puVar1 = GetDMScriptRoot();
-  FUN_00823ca4(uVar2,*(undefined4 *)(puVar1 + 0x60),0,fVar3,fVar4,fVar5,fVar6);
+  puVar1 = GetSoundManager(*(undefined **)(puVar1 + 0x4c));
+  puVar2 = GetDMScriptRoot();
+  FUN_00823ca4(puVar1,*(undefined4 *)(puVar2 + 0x60),0,fVar3,fVar4,fVar5,fVar6);
   return;
 }
 
@@ -5746,7 +5735,7 @@ float __stdcall GetHeightData(int x,int y)
 
 
 // --- GetHighlightRenderSettings  @006e055c  body=214  c=0/2 ---
-//   callees: FUN_007101f0, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetUIRootManager
 
 
 /* DWS-native: procedure GetHighlightRenderSettings(var size, dirx, diry, dirz: Float; var texs:
@@ -5758,30 +5747,29 @@ GetHighlightRenderSettings
 
 {
   undefined *puVar1;
-  int iVar2;
   undefined3 in_stack_0000001d;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  *size = *(float *)(*(int *)(iVar2 + 0xec) + 0xa0);
+  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+  *size = *(float *)(*(int *)(puVar1 + 0xec) + 0xa0);
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  *(undefined4 *)dirx = *(undefined4 *)(*(int *)(iVar2 + 0xec) + 0xa4);
+  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+  *(undefined4 *)dirx = *(undefined4 *)(*(int *)(puVar1 + 0xec) + 0xa4);
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  *(undefined4 *)diry = *(undefined4 *)(*(int *)(iVar2 + 0xec) + 0xa8);
+  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+  *(undefined4 *)diry = *(undefined4 *)(*(int *)(puVar1 + 0xec) + 0xa8);
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  *(undefined4 *)dirz = *(undefined4 *)(*(int *)(iVar2 + 0xec) + 0xac);
+  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+  *(undefined4 *)dirz = *(undefined4 *)(*(int *)(puVar1 + 0xec) + 0xac);
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  *texs = *(int *)(*(int *)(iVar2 + 0xec) + 0xb4);
+  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+  *texs = *(int *)(*(int *)(puVar1 + 0xec) + 0xb4);
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  *scaling = *(bool *)(*(int *)(iVar2 + 0xec) + 0xb0);
+  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+  *scaling = *(bool *)(*(int *)(puVar1 + 0xec) + 0xb0);
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  *_visible = *(undefined1 *)(*(int *)(iVar2 + 0xec) + 100);
+  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+  *_visible = *(undefined1 *)(*(int *)(puVar1 + 0xec) + 100);
   return;
 }
 
@@ -5892,7 +5880,7 @@ int __stdcall GetIntValueByName(char *name)
 
 
 // --- GetInvertAngleViaDirectionByHandle  @0066226c  body=47  c=0/3 ---
-//   callees: FUN_007060d8, FUN_007b4644, GetDMScriptRoot
+//   callees: FUN_007b4644, GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GetInvertAngleViaDirectionByHandle(grhandle: Integer): Float */
@@ -5901,18 +5889,17 @@ float __stdcall GetInvertAngleViaDirectionByHandle(int grhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
-  float fVar3;
+  float fVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  if (iVar2 == 0) {
-    fVar3 = 0.0;
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  if (puVar1 == (undefined *)0x0) {
+    fVar2 = 0.0;
   }
   else {
-    fVar3 = (float)FUN_007b4644();
+    fVar2 = (float)FUN_007b4644();
   }
-  return fVar3;
+  return fVar2;
 }
 
 
@@ -5950,7 +5937,7 @@ bool __stdcall GetIsFriendPlayers(char *playername1,char *playername2)
 
 
 // --- GetIsFriendPlayersByHandle  @00694d0c  body=72  c=0/4 ---
-//   callees: FUN_00706180, FUN_0078eb78, GetDMScriptRoot, GetPlayersCollection
+//   callees: FUN_0078eb78, GetDMScriptRoot, GetPlayersCollection, ValidatePlayerHandle
 
 
 /* DWS-native: function GetIsFriendPlayersByHandle(playerhandle1: Integer; playerhandle2: Integer):
@@ -5962,18 +5949,18 @@ bool __stdcall GetIsFriendPlayersByHandle(int playerhandle1,int playerhandle2)
   undefined1 uVar1;
   undefined *puVar2;
   int iVar3;
-  undefined4 uVar4;
+  int iVar4;
   
   uVar1 = 0;
   puVar2 = GetDMScriptRoot();
   puVar2 = GetPlayersCollection(puVar2);
   if (puVar2 != (undefined *)0x0) {
     puVar2 = GetDMScriptRoot();
-    iVar3 = FUN_00706180(puVar2,playerhandle1);
+    iVar3 = ValidatePlayerHandle(puVar2,playerhandle1);
     puVar2 = GetDMScriptRoot();
-    uVar4 = FUN_00706180(puVar2,playerhandle2);
+    iVar4 = ValidatePlayerHandle(puVar2,playerhandle2);
     if (iVar3 != 0) {
-      uVar1 = FUN_0078eb78(iVar3,uVar4);
+      uVar1 = FUN_0078eb78(iVar3,iVar4);
     }
   }
   return (bool)uVar1;
@@ -6304,7 +6291,7 @@ bool __stdcall GetMeshUseableOfObjectByIndex(char *racename,int index,int indexm
 
 
 // --- GetMinMaxGridCols  @006637e4  body=45  c=0/2 ---
-//   callees: FUN_007060d8, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: procedure GetMinMaxGridCols(grhandle: Integer; var mincol: Integer; var maxcol:
@@ -6313,15 +6300,15 @@ bool __stdcall GetMeshUseableOfObjectByIndex(char *racename,int index,int indexm
 void __stdcall GetMinMaxGridCols(int grhandle,int *mincol,int *maxcol)
 
 {
-  undefined *puVar1;
-  int iVar2;
+  int iVar1;
+  undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  if (iVar2 != 0) {
-    iVar2 = *(int *)(iVar2 + 0x14);
-    *mincol = *(int *)(iVar2 + 0x30);
-    *maxcol = *(int *)(iVar2 + 0x34);
+  puVar2 = GetDMScriptRoot();
+  puVar2 = ResolveTaggedHandle(puVar2,grhandle);
+  if (puVar2 != (undefined *)0x0) {
+    iVar1 = *(int *)(puVar2 + 0x14);
+    *mincol = *(int *)(iVar1 + 0x30);
+    *maxcol = *(int *)(iVar1 + 0x34);
   }
   return;
 }
@@ -6483,7 +6470,7 @@ char * __stdcall GetOSErrorMessage(int code)
 
 
 // --- GetObjectBasedVisibilityCulling  @006b38d4  body=24  c=0/2 ---
-//   callees: FUN_00710238, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetSoundManager
 
 
 /* DWS-native: function GetObjectBasedVisibilityCulling: Boolean */
@@ -6492,11 +6479,10 @@ bool __stdcall GetObjectBasedVisibilityCulling(void)
 
 {
   undefined *puVar1;
-  int iVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00710238(*(undefined4 *)(puVar1 + 0x4c));
-  return *(char *)(iVar2 + 0x149) == '\x02';
+  puVar1 = GetSoundManager(*(undefined **)(puVar1 + 0x4c));
+  return puVar1[0x149] == '\x02';
 }
 
 
@@ -6525,7 +6511,7 @@ char * __stdcall GetObjectClassNameByHandle(int ahandle)
 
 
 // --- GetOrAddPlayerProgressSectionByInterval  @0069a4f8  body=40  c=0/3 ---
-//   callees: FUN_00706180, FUN_0078dd40, GetDMScriptRoot
+//   callees: FUN_0078dd40, GetDMScriptRoot, ValidatePlayerHandle
 
 
 /* DWS-native: function GetOrAddPlayerProgressSectionByInterval(plhnd, psinterval: Integer): Integer
@@ -6534,18 +6520,18 @@ char * __stdcall GetObjectClassNameByHandle(int ahandle)
 int __stdcall GetOrAddPlayerProgressSectionByInterval(int plhnd,int psinterval)
 
 {
-  undefined *puVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(puVar1,plhnd);
-  if (iVar2 == 0) {
-    iVar2 = -1;
+  root = GetDMScriptRoot();
+  iVar1 = ValidatePlayerHandle(root,plhnd);
+  if (iVar1 == 0) {
+    iVar1 = -1;
   }
   else {
-    iVar2 = FUN_0078dd40(*(undefined4 *)(iVar2 + 0x18),psinterval);
+    iVar1 = FUN_0078dd40(*(undefined4 *)(iVar1 + 0x18),psinterval);
   }
-  return iVar2;
+  return iVar1;
 }
 
 
@@ -6625,7 +6611,7 @@ int __stdcall GetOrCreateTrackNodeList(int index)
 
 
 // --- GetPerfLanRecv  @006b89b0  body=43  c=0/3 ---
-//   callees: FUN_005bbcc0, FUN_007101f0, GetDMScriptRoot
+//   callees: FUN_005bbcc0, GetDMScriptRoot, GetUIRootManager
 
 
 /* DWS-native: function GetPerfLanRecv(index: integer): Float */
@@ -6634,18 +6620,17 @@ float __stdcall GetPerfLanRecv(int index)
 
 {
   undefined *puVar1;
-  int iVar2;
-  float fVar3;
+  float fVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  fVar3 = (float)FUN_005bbcc0(*(undefined4 *)(iVar2 + 0x134),index);
-  return fVar3;
+  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+  fVar2 = (float)FUN_005bbcc0(*(undefined4 *)(puVar1 + 0x134),index);
+  return fVar2;
 }
 
 
 // --- GetPerfLanSend  @006b8984  body=43  c=0/3 ---
-//   callees: FUN_005bbcc0, FUN_007101f0, GetDMScriptRoot
+//   callees: FUN_005bbcc0, GetDMScriptRoot, GetUIRootManager
 
 
 /* DWS-native: function GetPerfLanSend(index: integer): Float */
@@ -6654,18 +6639,17 @@ float __stdcall GetPerfLanSend(int index)
 
 {
   undefined *puVar1;
-  int iVar2;
-  float fVar3;
+  float fVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  fVar3 = (float)FUN_005bbcc0(*(undefined4 *)(iVar2 + 0x130),index);
-  return fVar3;
+  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+  fVar2 = (float)FUN_005bbcc0(*(undefined4 *)(puVar1 + 0x130),index);
+  return fVar2;
 }
 
 
 // --- GetPerfProgress  @006b8958  body=43  c=0/3 ---
-//   callees: FUN_005bbcc0, FUN_007101f0, GetDMScriptRoot
+//   callees: FUN_005bbcc0, GetDMScriptRoot, GetUIRootManager
 
 
 /* DWS-native: function GetPerfProgress(index: integer): Float */
@@ -6674,18 +6658,17 @@ float __stdcall GetPerfProgress(int index)
 
 {
   undefined *puVar1;
-  int iVar2;
-  float fVar3;
+  float fVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  fVar3 = (float)FUN_005bbcc0(*(undefined4 *)(iVar2 + 300),index);
-  return fVar3;
+  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+  fVar2 = (float)FUN_005bbcc0(*(undefined4 *)(puVar1 + 300),index);
+  return fVar2;
 }
 
 
 // --- GetPerfRender  @006b892c  body=43  c=0/3 ---
-//   callees: FUN_005bbcc0, FUN_007101f0, GetDMScriptRoot
+//   callees: FUN_005bbcc0, GetDMScriptRoot, GetUIRootManager
 
 
 /* DWS-native: function GetPerfRender(index: integer): Float */
@@ -6694,18 +6677,17 @@ float __stdcall GetPerfRender(int index)
 
 {
   undefined *puVar1;
-  int iVar2;
-  float fVar3;
+  float fVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  fVar3 = (float)FUN_005bbcc0(*(undefined4 *)(iVar2 + 0x128),index);
-  return fVar3;
+  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+  fVar2 = (float)FUN_005bbcc0(*(undefined4 *)(puVar1 + 0x128),index);
+  return fVar2;
 }
 
 
 // --- GetPerfTotal  @006b8900  body=43  c=0/3 ---
-//   callees: FUN_005bbcc0, FUN_007101f0, GetDMScriptRoot
+//   callees: FUN_005bbcc0, GetDMScriptRoot, GetUIRootManager
 
 
 /* DWS-native: function GetPerfTotal(index: integer): Float */
@@ -6714,13 +6696,12 @@ float __stdcall GetPerfTotal(int index)
 
 {
   undefined *puVar1;
-  int iVar2;
-  float fVar3;
+  float fVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  fVar3 = (float)FUN_005bbcc0(*(undefined4 *)(iVar2 + 0x124),index);
-  return fVar3;
+  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+  fVar2 = (float)FUN_005bbcc0(*(undefined4 *)(puVar1 + 0x124),index);
+  return fVar2;
 }
 
 
@@ -6827,7 +6808,7 @@ float __stdcall GetPointDecalDistance(int dhandle,float x,float y)
 
 
 // --- GetPosSoundManagerListenerAsObject  @006bbe50  body=97  c=0/2 ---
-//   callees: FUN_007101f0, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetUIRootManager
 
 
 /* DWS-native: procedure GetPosSoundManagerListenerAsObject(var x : Float; var y : Float; var z :
@@ -6837,17 +6818,16 @@ void __stdcall GetPosSoundManagerListenerAsObject(float *x,float *y,float *z)
 
 {
   undefined *puVar1;
-  int iVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  *x = *(float *)(*(int *)(*(int *)(iVar2 + 0xc0) + 0x44) + 0x1c);
+  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+  *x = *(float *)(*(int *)(*(int *)(puVar1 + 0xc0) + 0x44) + 0x1c);
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  *y = *(float *)(*(int *)(*(int *)(iVar2 + 0xc0) + 0x44) + 0x20);
+  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+  *y = *(float *)(*(int *)(*(int *)(puVar1 + 0xc0) + 0x44) + 0x20);
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  *z = *(float *)(*(int *)(*(int *)(iVar2 + 0xc0) + 0x44) + 0x24);
+  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+  *z = *(float *)(*(int *)(*(int *)(puVar1 + 0xc0) + 0x44) + 0x24);
   return;
 }
 
@@ -7424,7 +7404,7 @@ bool __stdcall GetRiverMapValue(int i,int j)
 
 
 // --- GetSSAOEnable  @006afb48  body=34  c=0/2 ---
-//   callees: FUN_007101f0, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetUIRootManager
 
 
 /* DWS-native: function GetSSAOEnable(): Boolean */
@@ -7433,13 +7413,12 @@ bool __stdcall GetSSAOEnable(void)
 
 {
   undefined *puVar1;
-  int iVar2;
   
   puVar1 = GetDMScriptRoot();
   if (*(int *)(puVar1 + 0x4c) != 0) {
     puVar1 = GetDMScriptRoot();
-    iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-    return (bool)*(undefined1 *)(iVar2 + 0x161);
+    puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+    return (bool)puVar1[0x161];
   }
   return false;
 }
@@ -8092,7 +8071,7 @@ int __stdcall GetVirtualProtectFails(void)
 
 
 // --- GetVisibilityCulling  @006b3884  body=24  c=0/2 ---
-//   callees: FUN_00710238, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetSoundManager
 
 
 /* DWS-native: function GetVisibilityCulling: Boolean */
@@ -8101,11 +8080,10 @@ bool __stdcall GetVisibilityCulling(void)
 
 {
   undefined *puVar1;
-  int iVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00710238(*(undefined4 *)(puVar1 + 0x4c));
-  return *(char *)(iVar2 + 0x149) == '\x01';
+  puVar1 = GetSoundManager(*(undefined **)(puVar1 + 0x4c));
+  return puVar1[0x149] == '\x01';
 }
 
 
@@ -9046,7 +9024,7 @@ bool __stdcall IsAppInDEPExceptionList(void)
 
 
 // --- IsChildInCircle  @006b1bec  body=88  c=0/4 ---
-//   callees: FUN_00710238, FUN_0078f90c, FUN_00824da0, GetDMScriptRoot
+//   callees: FUN_0078f90c, FUN_00824da0, GetDMScriptRoot, GetSoundManager
 
 
 /* DWS-native: function IsChildInCircle(const centerx, centery, radius: Float; const playername,
@@ -9059,17 +9037,16 @@ IsChildInCircle(float centerx,float centery,float radius,char *playername,char *
   undefined1 uVar1;
   undefined *puVar2;
   undefined4 uVar3;
-  undefined4 uVar4;
+  float fVar4;
   float fVar5;
-  float fVar6;
   
   puVar2 = GetDMScriptRoot();
   uVar3 = FUN_0078f90c(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x60),playername);
-  fVar6 = centerx + 0.5;
-  fVar5 = centery + 0.5;
+  fVar5 = centerx + 0.5;
+  fVar4 = centery + 0.5;
   puVar2 = GetDMScriptRoot();
-  uVar4 = FUN_00710238(*(undefined4 *)(puVar2 + 0x4c));
-  uVar1 = FUN_00824da0(uVar4,uVar3,basename,radius,fVar5,fVar6);
+  puVar2 = GetSoundManager(*(undefined **)(puVar2 + 0x4c));
+  uVar1 = FUN_00824da0(puVar2,uVar3,basename,radius,fVar4,fVar5);
   return (bool)uVar1;
 }
 
@@ -10406,7 +10383,7 @@ bool __stdcall PreloadAmbientThread(int thread)
 
 
 // --- PrepareSpaceChildren  @006b2464  body=30  c=0/3 ---
-//   callees: FUN_00710238, FUN_00828254, GetDMScriptRoot
+//   callees: FUN_00828254, GetDMScriptRoot, GetSoundManager
 
 
 /* DWS-native: procedure PrepareSpaceChildren */
@@ -10419,7 +10396,7 @@ void __stdcall PrepareSpaceChildren(void)
   puVar1 = GetDMScriptRoot();
   if (*(int *)(puVar1 + 0x4c) != 0) {
     puVar1 = GetDMScriptRoot();
-    FUN_00710238(*(undefined4 *)(puVar1 + 0x4c));
+    GetSoundManager(*(undefined **)(puVar1 + 0x4c));
     FUN_00828254();
   }
   return;
@@ -10946,7 +10923,7 @@ RegisterGUIShortcutIgnoreShift
 
 
 // --- ReloadGUILoadProgressBar  @0067652c  body=114  c=0/4 ---
-//   callees: FUN_005dcbec, FUN_007101f0, GetDMScriptRoot, _System_LStrClr
+//   callees: FUN_005dcbec, GetDMScriptRoot, GetUIRootManager, _System_LStrClr
 
 
 /* DWS-native: procedure ReloadGUILoadProgressBar() */
@@ -10957,7 +10934,6 @@ void __stdcall ReloadGUILoadProgressBar(void)
   undefined4 uVar1;
   char *pcVar2;
   undefined *puVar3;
-  int iVar4;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_14;
   undefined1 *puStack_10;
@@ -10975,8 +10951,8 @@ void __stdcall ReloadGUILoadProgressBar(void)
   FUN_005dcbec(*(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x50) + 0x108),uVar1,&local_8);
   pcVar2 = local_8;
   puVar3 = GetDMScriptRoot();
-  iVar4 = FUN_007101f0(*(undefined4 *)(puVar3 + 0x4c));
-  (**(code **)(**(int **)(iVar4 + 0x13c) + 0x170))(*(int **)(iVar4 + 0x13c),pcVar2);
+  puVar3 = GetUIRootManager(*(undefined **)(puVar3 + 0x4c));
+  (**(code **)(**(int **)(puVar3 + 0x13c) + 0x170))(*(int **)(puVar3 + 0x13c),pcVar2);
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_006765a5;
   puStack_10 = (undefined1 *)0x67659d;
@@ -10986,7 +10962,7 @@ void __stdcall ReloadGUILoadProgressBar(void)
 
 
 // --- ReloadGUISaveProgressBar  @006765a8  body=114  c=0/4 ---
-//   callees: FUN_005dcbec, FUN_007101f0, GetDMScriptRoot, _System_LStrClr
+//   callees: FUN_005dcbec, GetDMScriptRoot, GetUIRootManager, _System_LStrClr
 
 
 /* DWS-native: procedure ReloadGUISaveProgressBar() */
@@ -10997,7 +10973,6 @@ void __stdcall ReloadGUISaveProgressBar(void)
   undefined4 uVar1;
   char *pcVar2;
   undefined *puVar3;
-  int iVar4;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_14;
   undefined1 *puStack_10;
@@ -11015,8 +10990,8 @@ void __stdcall ReloadGUISaveProgressBar(void)
   FUN_005dcbec(*(undefined4 *)(*(int *)(*(int *)(puVar3 + 0x4c) + 0x50) + 0x108),uVar1,&local_8);
   pcVar2 = local_8;
   puVar3 = GetDMScriptRoot();
-  iVar4 = FUN_007101f0(*(undefined4 *)(puVar3 + 0x4c));
-  (**(code **)(**(int **)(iVar4 + 0x13c) + 0x170))(*(int **)(iVar4 + 0x13c),pcVar2);
+  puVar3 = GetUIRootManager(*(undefined **)(puVar3 + 0x4c));
+  (**(code **)(**(int **)(puVar3 + 0x13c) + 0x170))(*(int **)(puVar3 + 0x13c),pcVar2);
   *in_FS_OFFSET = uStack_14;
   puStack_c = &LAB_00676621;
   puStack_10 = (undefined1 *)0x676619;
@@ -11026,7 +11001,7 @@ void __stdcall ReloadGUISaveProgressBar(void)
 
 
 // --- ReloadGameObjectBaseName  @0064826c  body=321  c=0/19 ---
-//   callees: FUN_004c4b00, FUN_004cc430, FUN_004cc458, FUN_00572df0, FUN_00573a00, FUN_00573ad8, FUN_00573f58, FUN_00710068, ... +11 more
+//   callees: BehaviourListClear, FUN_004cc430, FUN_004cc458, FUN_00572df0, FUN_00573a00, FUN_00573ad8, FUN_00573f58, FUN_00710068, ... +11 more
 
 
 /* DWS-native: procedure ReloadGameObjectBaseName(gohandle: Integer; const aracename, anewbase:
@@ -11081,13 +11056,13 @@ void __stdcall ReloadGameObjectBaseName(int gohandle,char *aracename,char *anewb
     if (iVar4 != 0) {
       cVar1 = GameObjectHasBehaviours(piVar3);
       if (cVar1 != '\0') {
-        GetGameObjectBehaviours(piVar3);
-        FUN_004c4b00();
+        puVar2 = (undefined *)GetGameObjectBehaviours(piVar3);
+        BehaviourListClear(puVar2);
       }
       cVar1 = FUN_004cc458(piVar3);
       if (cVar1 != '\0') {
-        FUN_004cc430(piVar3);
-        FUN_004c4b00();
+        puVar2 = (undefined *)FUN_004cc430(piVar3);
+        BehaviourListClear(puVar2);
       }
       uVar5 = FUN_00573a00(iVar4);
       FUN_007c76b8(piVar3,uVar5);
@@ -11138,7 +11113,7 @@ void __stdcall ReloadGameObjectLodActorByHandle(int gohandle,char *asubfrom,char
 
 
 // --- ReloadGameObjectProperties  @00648194  body=214  c=0/14 ---
-//   callees: FUN_004c4b00, FUN_004cc430, FUN_004cc458, FUN_00572df0, FUN_00573ad8, FUN_00573f58, FUN_00710068, FUN_007c65a4, ... +6 more
+//   callees: BehaviourListClear, FUN_004cc430, FUN_004cc458, FUN_00572df0, FUN_00573ad8, FUN_00573f58, FUN_00710068, FUN_007c65a4, ... +6 more
 
 
 /* DWS-native: procedure ReloadGameObjectProperties(gohandle: Integer; const aracename, anewbase:
@@ -11180,13 +11155,13 @@ void __stdcall ReloadGameObjectProperties(int gohandle,char *aracename,char *ane
     if (iVar4 != 0) {
       cVar1 = GameObjectHasBehaviours(iVar3);
       if (cVar1 != '\0') {
-        GetGameObjectBehaviours(iVar3);
-        FUN_004c4b00();
+        puVar2 = (undefined *)GetGameObjectBehaviours(iVar3);
+        BehaviourListClear(puVar2);
       }
       cVar1 = FUN_004cc458(iVar3);
       if (cVar1 != '\0') {
-        FUN_004cc430(iVar3);
-        FUN_004c4b00();
+        puVar2 = (undefined *)FUN_004cc430(iVar3);
+        BehaviourListClear(puVar2);
       }
       iVar6 = FUN_00573ad8(iVar4);
       FUN_007c65a4(iVar3,*(undefined4 *)(iVar6 + 0x20));
@@ -11366,7 +11341,7 @@ void __stdcall RemoveGUIMiniMapPrimitive(int index)
 
 
 // --- RemoveGroupByHandle  @00660df4  body=31  c=0/2 ---
-//   callees: FUN_007060d8, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: procedure RemoveGroupByHandle(grhandle: Integer) */
@@ -11374,13 +11349,13 @@ void __stdcall RemoveGUIMiniMapPrimitive(int index)
 void __stdcall RemoveGroupByHandle(int grhandle)
 
 {
-  undefined *puVar1;
-  int *piVar2;
+  undefined *root;
+  int *piVar1;
   
-  puVar1 = GetDMScriptRoot();
-  piVar2 = (int *)FUN_007060d8(puVar1,grhandle);
-  if (piVar2 != (int *)0x0) {
-    (**(code **)(*piVar2 + -4))(piVar2,1);
+  root = GetDMScriptRoot();
+  piVar1 = (int *)ResolveTaggedHandle(root,grhandle);
+  if (piVar1 != (int *)0x0) {
+    (**(code **)(*piVar1 + -4))(piVar1,1);
   }
   return;
 }
@@ -12151,7 +12126,7 @@ void __stdcall SerializedToSerialTypes(bool clean)
 
 
 // --- SetAbsSoundManagerListenerAsObject  @006bbf0c  body=93  c=0/4 ---
-//   callees: FUN_004cb720, FUN_007101f0, GetCameraManager, GetDMScriptRoot
+//   callees: FUN_004cb720, GetCameraManager, GetDMScriptRoot, GetUIRootManager
 
 
 /* DWS-native: procedure SetAbsSoundManagerListenerAsObject(const val : Boolean) */
@@ -12160,23 +12135,21 @@ void __stdcall SetAbsSoundManagerListenerAsObject(bool val)
 
 {
   undefined *puVar1;
-  undefined4 uVar2;
-  int iVar3;
-  undefined *puVar4;
+  undefined *puVar2;
   
   if (val) {
     puVar1 = GetDMScriptRoot();
-    uVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-    puVar1 = GetDMScriptRoot();
-    iVar3 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-    FUN_004cb720(*(undefined4 *)(iVar3 + 0xc0),uVar2);
+    puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+    puVar2 = GetDMScriptRoot();
+    puVar2 = GetUIRootManager(*(undefined **)(puVar2 + 0x4c));
+    FUN_004cb720(*(undefined4 *)(puVar2 + 0xc0),puVar1);
   }
   else {
     puVar1 = GetDMScriptRoot();
     puVar1 = GetCameraManager(*(undefined **)(puVar1 + 0x4c));
-    puVar4 = GetDMScriptRoot();
-    iVar3 = FUN_007101f0(*(undefined4 *)(puVar4 + 0x4c));
-    FUN_004cb720(*(undefined4 *)(iVar3 + 0xc0),puVar1);
+    puVar2 = GetDMScriptRoot();
+    puVar2 = GetUIRootManager(*(undefined **)(puVar2 + 0x4c));
+    FUN_004cb720(*(undefined4 *)(puVar2 + 0xc0),puVar1);
   }
   return;
 }
@@ -12356,7 +12329,7 @@ void __stdcall SetClipCursor(bool val)
 
 
 // --- SetDOFEnable  @006afb20  body=40  c=0/2 ---
-//   callees: FUN_007101f0, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetUIRootManager
 
 
 /* DWS-native: procedure SetDOFEnable(const val: Boolean) */
@@ -12365,13 +12338,12 @@ void __stdcall SetDOFEnable(bool val)
 
 {
   undefined *puVar1;
-  int iVar2;
   
   puVar1 = GetDMScriptRoot();
   if (*(int *)(puVar1 + 0x4c) != 0) {
     puVar1 = GetDMScriptRoot();
-    iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-    *(bool *)(iVar2 + 0x160) = val;
+    puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+    puVar1[0x160] = val;
   }
   return;
 }
@@ -12439,7 +12411,7 @@ void __stdcall SetDisplayMode(char *mode)
 
 
 // --- SetFXAAEnable  @006afbb8  body=40  c=0/2 ---
-//   callees: FUN_007101f0, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetUIRootManager
 
 
 /* DWS-native: procedure SetFXAAEnable(const val: Boolean) */
@@ -12448,13 +12420,12 @@ void __stdcall SetFXAAEnable(bool val)
 
 {
   undefined *puVar1;
-  int iVar2;
   
   puVar1 = GetDMScriptRoot();
   if (*(int *)(puVar1 + 0x4c) != 0) {
     puVar1 = GetDMScriptRoot();
-    iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-    *(bool *)(iVar2 + 0x162) = val;
+    puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+    puVar1[0x162] = val;
   }
   return;
 }
@@ -12594,7 +12565,7 @@ void __stdcall SetFullScreenMode(int amode)
 
 
 // --- SetGUPProgressBarFullScreen  @006764ec  body=35  c=0/2 ---
-//   callees: FUN_007101f0, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetUIRootManager
 
 
 /* DWS-native: procedure SetGUPProgressBarFullScreen(value: Boolean) */
@@ -12603,11 +12574,10 @@ void __stdcall SetGUPProgressBarFullScreen(bool value)
 
 {
   undefined *puVar1;
-  int iVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  *(bool *)(*(int *)(iVar2 + 0x13c) + 0x28c) = value;
+  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+  *(bool *)(*(int *)(puVar1 + 0x13c) + 0x28c) = value;
   return;
 }
 
@@ -12684,7 +12654,7 @@ void __stdcall SetHeightData(int x,int y,float cheightvalue)
 
 
 // --- SetHighlightRenderSettings  @006e0634  body=186  c=0/3 ---
-//   callees: FUN_004a2144, FUN_007101f0, GetDMScriptRoot
+//   callees: FUN_004a2144, GetDMScriptRoot, GetUIRootManager
 
 
 /* DWS-native: procedure SetHighlightRenderSettings(const size, dirx, diry, dirz: Float; texs:
@@ -12695,31 +12665,31 @@ SetHighlightRenderSettings
           (float size,float dirx,float diry,float dirz,int texs,bool scaling,bool visible)
 
 {
-  undefined *puVar1;
-  int iVar2;
+  int iVar1;
+  undefined *puVar2;
   undefined4 local_10;
   undefined4 local_c;
   undefined4 local_8;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  *(float *)(*(int *)(iVar2 + 0xec) + 0xa0) = size;
+  puVar2 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager(*(undefined **)(puVar2 + 0x4c));
+  *(float *)(*(int *)(puVar2 + 0xec) + 0xa0) = size;
   FUN_004a2144(&local_10);
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  iVar2 = *(int *)(iVar2 + 0xec);
-  *(undefined4 *)(iVar2 + 0xa4) = local_10;
-  *(undefined4 *)(iVar2 + 0xa8) = local_c;
-  *(undefined4 *)(iVar2 + 0xac) = local_8;
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  *(int *)(*(int *)(iVar2 + 0xec) + 0xb4) = texs;
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  *(bool *)(*(int *)(iVar2 + 0xec) + 0xb0) = scaling;
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  (**(code **)(**(int **)(iVar2 + 0xec) + 0x38))(*(int **)(iVar2 + 0xec),visible);
+  puVar2 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager(*(undefined **)(puVar2 + 0x4c));
+  iVar1 = *(int *)(puVar2 + 0xec);
+  *(undefined4 *)(iVar1 + 0xa4) = local_10;
+  *(undefined4 *)(iVar1 + 0xa8) = local_c;
+  *(undefined4 *)(iVar1 + 0xac) = local_8;
+  puVar2 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager(*(undefined **)(puVar2 + 0x4c));
+  *(int *)(*(int *)(puVar2 + 0xec) + 0xb4) = texs;
+  puVar2 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager(*(undefined **)(puVar2 + 0x4c));
+  *(bool *)(*(int *)(puVar2 + 0xec) + 0xb0) = scaling;
+  puVar2 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager(*(undefined **)(puVar2 + 0x4c));
+  (**(code **)(**(int **)(puVar2 + 0xec) + 0x38))(*(int **)(puVar2 + 0xec),visible);
   return;
 }
 
@@ -12903,7 +12873,7 @@ void __stdcall SetLightPatternByIndex(int index)
 
 
 // --- SetMinMaxGridCols  @006637bc  body=39  c=0/2 ---
-//   callees: FUN_007060d8, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: procedure SetMinMaxGridCols(grhandle: Integer; mincol: Integer; maxcol: Integer) */
@@ -12911,15 +12881,15 @@ void __stdcall SetLightPatternByIndex(int index)
 void __stdcall SetMinMaxGridCols(int grhandle,int mincol,int maxcol)
 
 {
-  undefined *puVar1;
-  int iVar2;
+  int iVar1;
+  undefined *puVar2;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  if (iVar2 != 0) {
-    iVar2 = *(int *)(iVar2 + 0x14);
-    *(int *)(iVar2 + 0x30) = mincol;
-    *(int *)(iVar2 + 0x34) = maxcol;
+  puVar2 = GetDMScriptRoot();
+  puVar2 = ResolveTaggedHandle(puVar2,grhandle);
+  if (puVar2 != (undefined *)0x0) {
+    iVar1 = *(int *)(puVar2 + 0x14);
+    *(int *)(iVar1 + 0x30) = mincol;
+    *(int *)(iVar1 + 0x34) = maxcol;
   }
   return;
 }
@@ -13039,7 +13009,7 @@ void __stdcall SetOGLTextureLODBias(float bias)
 
 
 // --- SetObjectBasedVisibilityCulling  @006b389c  body=55  c=0/3 ---
-//   callees: FUN_00710238, FUN_00822024, GetDMScriptRoot
+//   callees: FUN_00822024, GetDMScriptRoot, GetSoundManager
 
 
 /* DWS-native: procedure SetObjectBasedVisibilityCulling(const val: Boolean) */
@@ -13048,17 +13018,16 @@ void __stdcall SetObjectBasedVisibilityCulling(bool val)
 
 {
   undefined *puVar1;
-  undefined4 uVar2;
   
   if (val) {
     puVar1 = GetDMScriptRoot();
-    uVar2 = FUN_00710238(*(undefined4 *)(puVar1 + 0x4c));
-    FUN_00822024(uVar2,2);
+    puVar1 = GetSoundManager(*(undefined **)(puVar1 + 0x4c));
+    FUN_00822024(puVar1,2);
   }
   else {
     puVar1 = GetDMScriptRoot();
-    uVar2 = FUN_00710238(*(undefined4 *)(puVar1 + 0x4c));
-    FUN_00822024(uVar2,1);
+    puVar1 = GetSoundManager(*(undefined **)(puVar1 + 0x4c));
+    FUN_00822024(puVar1,1);
   }
   return;
 }
@@ -13117,7 +13086,7 @@ void __stdcall SetPickedObjectsTargetPosition(float x,float y,float z)
 
 
 // --- SetPosSoundManagerListenerAsObject  @006bbeb4  body=43  c=0/3 ---
-//   callees: FUN_007101f0, FUN_00890ca4, GetDMScriptRoot
+//   callees: FUN_00890ca4, GetDMScriptRoot, GetUIRootManager
 
 
 /* DWS-native: procedure SetPosSoundManagerListenerAsObject(const x, y, z : Float) */
@@ -13126,16 +13095,12 @@ void __stdcall SetPosSoundManagerListenerAsObject(float x,float y,float z)
 
 {
   undefined *puVar1;
-  int iVar2;
   undefined4 extraout_ECX;
-  undefined4 extraout_ECX_00;
   undefined4 extraout_EDX;
-  undefined4 extraout_EDX_00;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c),extraout_EDX,extraout_ECX,z,y,x);
-  FUN_00890ca4(*(undefined4 *)(*(int *)(iVar2 + 0xc0) + 0x44),extraout_EDX_00,extraout_ECX_00,z,y,x)
-  ;
+  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+  FUN_00890ca4(*(undefined4 *)(*(int *)(puVar1 + 0xc0) + 0x44),extraout_EDX,extraout_ECX,z,y,x);
   return;
 }
 
@@ -13212,7 +13177,7 @@ void __stdcall SetProgressingPauseMode(bool value)
 
 
 // --- SetSSAOEnable  @006afb6c  body=40  c=0/2 ---
-//   callees: FUN_007101f0, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetUIRootManager
 
 
 /* DWS-native: procedure SetSSAOEnable(const val: Boolean) */
@@ -13221,13 +13186,12 @@ void __stdcall SetSSAOEnable(bool val)
 
 {
   undefined *puVar1;
-  int iVar2;
   
   puVar1 = GetDMScriptRoot();
   if (*(int *)(puVar1 + 0x4c) != 0) {
     puVar1 = GetDMScriptRoot();
-    iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-    *(bool *)(iVar2 + 0x161) = val;
+    puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+    puVar1[0x161] = val;
   }
   return;
 }
@@ -13484,7 +13448,7 @@ void __stdcall SetVarsCount(int count)
 
 
 // --- SetVisibilityCulling  @006b384c  body=55  c=0/3 ---
-//   callees: FUN_00710238, FUN_00822024, GetDMScriptRoot
+//   callees: FUN_00822024, GetDMScriptRoot, GetSoundManager
 
 
 /* DWS-native: procedure SetVisibilityCulling(const val: Boolean) */
@@ -13493,17 +13457,16 @@ void __stdcall SetVisibilityCulling(bool val)
 
 {
   undefined *puVar1;
-  undefined4 uVar2;
   
   if (val) {
     puVar1 = GetDMScriptRoot();
-    uVar2 = FUN_00710238(*(undefined4 *)(puVar1 + 0x4c));
-    FUN_00822024(uVar2,1);
+    puVar1 = GetSoundManager(*(undefined **)(puVar1 + 0x4c));
+    FUN_00822024(puVar1,1);
   }
   else {
     puVar1 = GetDMScriptRoot();
-    uVar2 = FUN_00710238(*(undefined4 *)(puVar1 + 0x4c));
-    FUN_00822024(uVar2,0);
+    puVar1 = GetSoundManager(*(undefined **)(puVar1 + 0x4c));
+    FUN_00822024(puVar1,0);
   }
   return;
 }
@@ -13723,7 +13686,7 @@ float __stdcall Sqrt(float val)
 
 
 // --- StandPattern  @006b28d8  body=88  c=0/4 ---
-//   callees: FUN_00706180, FUN_0075c228, FUN_0075d11c, GetDMScriptRoot
+//   callees: FUN_0075c228, FUN_0075d11c, GetDMScriptRoot, ValidatePlayerHandle
 
 
 /* DWS-native: procedure StandPattern(const plhandle: Integer; const patternname: String; const
@@ -13742,7 +13705,7 @@ void __stdcall StandPattern(int plhandle,char *patternname,float standx,float st
     iVar2 = FUN_0075d11c(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x168),
                          patternname);
     puVar1 = GetDMScriptRoot();
-    iVar3 = FUN_00706180(puVar1,plhandle);
+    iVar3 = ValidatePlayerHandle(puVar1,plhandle);
     if ((iVar2 != 0) && (iVar3 != 0)) {
       FUN_0075c228(iVar2,iVar3,0,rotangle,standz,standx);
     }
@@ -13752,7 +13715,7 @@ void __stdcall StandPattern(int plhandle,char *patternname,float standx,float st
 
 
 // --- StandPatternAdv  @006b2930  body=525  c=0/19 ---
-//   callees: FUN_00405498, FUN_0040570c, FUN_004058b0, FUN_0040c758, FUN_00425ddc, FUN_00706180, FUN_0075c228, FUN_0075d11c, ... +11 more
+//   callees: FUN_00405498, FUN_0040570c, FUN_004058b0, FUN_0040c758, FUN_00425ddc, FUN_0075c228, FUN_0075d11c, FUN_0078e3e8, ... +11 more
 
 
 /* DWS-native: function StandPatternAdv(const plhandle: Integer; const patternname: String; const
@@ -13800,7 +13763,7 @@ StandPatternAdv(int plhandle,char *patternname,float standx,float standz,float r
     iVar3 = FUN_0075d11c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x168),
                          patternname);
     puVar2 = GetDMScriptRoot();
-    iVar4 = FUN_00706180(puVar2,plhandle);
+    iVar4 = ValidatePlayerHandle(puVar2,plhandle);
     if ((iVar3 != 0) && (iVar4 != 0)) {
       local_8 = FUN_0078edec(iVar4);
       FUN_0075c228(iVar3,iVar4,0,rotangle,standz,standx);
@@ -13888,7 +13851,7 @@ StandPatternAdv(int plhandle,char *patternname,float standx,float standz,float r
 
 
 // --- StandPatternWithAngle  @006b2878  body=94  c=0/4 ---
-//   callees: FUN_00706180, FUN_00755f30, FUN_0075d11c, GetDMScriptRoot
+//   callees: FUN_00755f30, FUN_0075d11c, GetDMScriptRoot, ValidatePlayerHandle
 
 
 /* DWS-native: procedure StandPatternWithAngle(const plhandle: Integer; const patternname: String;
@@ -13910,7 +13873,7 @@ StandPatternWithAngle
     iVar2 = FUN_0075d11c(*(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x4c) + 0x50) + 0x168),
                          patternname);
     puVar1 = GetDMScriptRoot();
-    iVar3 = FUN_00706180(puVar1,plhandle);
+    iVar3 = ValidatePlayerHandle(puVar1,plhandle);
     if ((iVar2 != 0) && (iVar3 != 0)) {
       FUN_00755f30(iVar2,iVar3,0,maxangle,minangle,rotangle,standz,standx);
     }
@@ -13920,7 +13883,7 @@ StandPatternWithAngle
 
 
 // --- StandPatternWithAngleAdv  @006b2b60  body=531  c=0/19 ---
-//   callees: FUN_00405498, FUN_0040570c, FUN_004058b0, FUN_0040c758, FUN_00425ddc, FUN_00706180, FUN_00755f30, FUN_0075d11c, ... +11 more
+//   callees: FUN_00405498, FUN_0040570c, FUN_004058b0, FUN_0040c758, FUN_00425ddc, FUN_00755f30, FUN_0075d11c, FUN_0078e3e8, ... +11 more
 
 
 /* DWS-native: function StandPatternWithAngleAdv(const plhandle: Integer; const patternname: String;
@@ -13969,7 +13932,7 @@ StandPatternWithAngleAdv
     iVar3 = FUN_0075d11c(*(undefined4 *)(*(int *)(*(int *)(puVar2 + 0x4c) + 0x50) + 0x168),
                          patternname);
     puVar2 = GetDMScriptRoot();
-    iVar4 = FUN_00706180(puVar2,plhandle);
+    iVar4 = ValidatePlayerHandle(puVar2,plhandle);
     if ((iVar3 != 0) && (iVar4 != 0)) {
       local_8 = FUN_0078edec(iVar4);
       FUN_00755f30(iVar3,iVar4,0,maxangle,minangle,rotangle,standz,standx);

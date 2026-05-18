@@ -16,7 +16,7 @@
 // =============================================================== //
 
 // --- ClearEnemyPlayersByHandle  @006982b0  body=29  c=0/3 ---
-//   callees: FUN_00706180, FUN_0078eb98, GetDMScriptRoot
+//   callees: FUN_0078eb98, GetDMScriptRoot, ValidatePlayerHandle
 
 
 /* DWS-native: procedure ClearEnemyPlayersByHandle(plhandle: Integer) */
@@ -24,12 +24,12 @@
 void __stdcall ClearEnemyPlayersByHandle(int plhandle)
 
 {
-  undefined *puVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(puVar1,plhandle);
-  if (iVar2 != 0) {
+  root = GetDMScriptRoot();
+  iVar1 = ValidatePlayerHandle(root,plhandle);
+  if (iVar1 != 0) {
     FUN_0078eb98();
   }
   return;
@@ -37,7 +37,7 @@ void __stdcall ClearEnemyPlayersByHandle(int plhandle)
 
 
 // --- GetEnemyGroupBetweenGroupByHandle  @00663fbc  body=71  c=0/4 ---
-//   callees: FUN_007060d8, FUN_007b03c0, FUN_007b32ac, GetDMScriptRoot
+//   callees: FUN_007b03c0, FUN_007b32ac, GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GetEnemyGroupBetweenGroupByHandle(grhandle: Integer; togrhandle: Integer):
@@ -47,31 +47,31 @@ int __stdcall GetEnemyGroupBetweenGroupByHandle(int grhandle,int togrhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
+  undefined *puVar2;
   int iVar3;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  puVar1 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(puVar1,togrhandle);
-  if ((iVar2 == 0) || (iVar3 == 0)) {
-    iVar2 = 0;
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  puVar2 = GetDMScriptRoot();
+  puVar2 = ResolveTaggedHandle(puVar2,togrhandle);
+  if ((puVar1 == (undefined *)0x0) || (puVar2 == (undefined *)0x0)) {
+    iVar3 = 0;
   }
   else {
-    iVar2 = FUN_007b32ac(iVar2,iVar3);
-    if (iVar2 == 0) {
-      iVar2 = 0;
+    iVar3 = FUN_007b32ac(puVar1,puVar2);
+    if (iVar3 == 0) {
+      iVar3 = 0;
     }
     else {
-      iVar2 = FUN_007b03c0();
+      iVar3 = FUN_007b03c0();
     }
   }
-  return iVar2;
+  return iVar3;
 }
 
 
 // --- GetEnemyGroupBetweenGroupInMyFOVByHandle  @0066404c  body=74  c=0/4 ---
-//   callees: FUN_007060d8, FUN_007b03c0, FUN_007b3490, GetDMScriptRoot
+//   callees: FUN_007b03c0, FUN_007b3490, GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GetEnemyGroupBetweenGroupInMyFOVByHandle(grhandle: Integer; togrhandle:
@@ -81,32 +81,32 @@ int __stdcall GetEnemyGroupBetweenGroupInMyFOVByHandle(int grhandle,int togrhand
 
 {
   undefined *puVar1;
-  int iVar2;
+  undefined *puVar2;
   int iVar3;
   undefined4 extraout_ECX;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  puVar1 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(puVar1,togrhandle);
-  if ((iVar2 == 0) || (iVar3 == 0)) {
-    iVar2 = 0;
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  puVar2 = GetDMScriptRoot();
+  puVar2 = ResolveTaggedHandle(puVar2,togrhandle);
+  if ((puVar1 == (undefined *)0x0) || (puVar2 == (undefined *)0x0)) {
+    iVar3 = 0;
   }
   else {
-    iVar2 = FUN_007b3490(iVar2,iVar3,extraout_ECX,afov);
-    if (iVar2 == 0) {
-      iVar2 = 0;
+    iVar3 = FUN_007b3490(puVar1,puVar2,extraout_ECX,afov);
+    if (iVar3 == 0) {
+      iVar3 = 0;
     }
     else {
-      iVar2 = FUN_007b03c0();
+      iVar3 = FUN_007b03c0();
     }
   }
-  return iVar2;
+  return iVar3;
 }
 
 
 // --- GetEnemyGroupBetweenGroupLineByHandle  @00664004  body=71  c=0/4 ---
-//   callees: FUN_007060d8, FUN_007b03c0, FUN_007b3334, GetDMScriptRoot
+//   callees: FUN_007b03c0, FUN_007b3334, GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GetEnemyGroupBetweenGroupLineByHandle(grhandle: Integer; togrhandle:
@@ -116,31 +116,31 @@ int __stdcall GetEnemyGroupBetweenGroupLineByHandle(int grhandle,int togrhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
+  undefined *puVar2;
   int iVar3;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  puVar1 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(puVar1,togrhandle);
-  if ((iVar2 == 0) || (iVar3 == 0)) {
-    iVar2 = 0;
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  puVar2 = GetDMScriptRoot();
+  puVar2 = ResolveTaggedHandle(puVar2,togrhandle);
+  if ((puVar1 == (undefined *)0x0) || (puVar2 == (undefined *)0x0)) {
+    iVar3 = 0;
   }
   else {
-    iVar2 = FUN_007b3334(iVar2,iVar3);
-    if (iVar2 == 0) {
-      iVar2 = 0;
+    iVar3 = FUN_007b3334(puVar1,puVar2);
+    if (iVar3 == 0) {
+      iVar3 = 0;
     }
     else {
-      iVar2 = FUN_007b03c0();
+      iVar3 = FUN_007b03c0();
     }
   }
-  return iVar2;
+  return iVar3;
 }
 
 
 // --- GetEnemyPlayerHandleByIndex  @00694f50  body=99  c=0/6 ---
-//   callees: FUN_00706180, FUN_0078e3a8, FUN_0078ebd0, FUN_0078f90c, GetDMScriptRoot, GetPlayersCollection
+//   callees: FUN_0078e3a8, FUN_0078ebd0, FUN_0078f90c, GetDMScriptRoot, GetPlayersCollection, ValidatePlayerHandle
 
 
 /* DWS-native: function GetEnemyPlayerHandleByIndex(playerhandle: Integer; index: Integer): Integer
@@ -160,7 +160,7 @@ int __stdcall GetEnemyPlayerHandleByIndex(int playerhandle,int index)
   puVar2 = GetPlayersCollection(puVar2);
   if (puVar2 != (undefined *)0x0) {
     puVar2 = GetDMScriptRoot();
-    iVar3 = FUN_00706180(puVar2,playerhandle);
+    iVar3 = ValidatePlayerHandle(puVar2,playerhandle);
     if ((iVar3 != 0) && (-1 < index)) {
       iVar4 = FUN_0078ebd0(iVar3);
       if (index < iVar4) {
@@ -241,7 +241,7 @@ bool __stdcall GetIsEnemyPlayers(char *playername1,char *playername2)
 
 
 // --- GetIsEnemyPlayersByHandle  @00694d54  body=72  c=0/4 ---
-//   callees: FUN_00706180, FUN_0078ebd8, GetDMScriptRoot, GetPlayersCollection
+//   callees: FUN_0078ebd8, GetDMScriptRoot, GetPlayersCollection, ValidatePlayerHandle
 
 
 /* DWS-native: function GetIsEnemyPlayersByHandle(playerhandle1: Integer; playerhandle2: Integer):
@@ -253,18 +253,18 @@ bool __stdcall GetIsEnemyPlayersByHandle(int playerhandle1,int playerhandle2)
   undefined1 uVar1;
   undefined *puVar2;
   int iVar3;
-  undefined4 uVar4;
+  int iVar4;
   
   uVar1 = 0;
   puVar2 = GetDMScriptRoot();
   puVar2 = GetPlayersCollection(puVar2);
   if (puVar2 != (undefined *)0x0) {
     puVar2 = GetDMScriptRoot();
-    iVar3 = FUN_00706180(puVar2,playerhandle1);
+    iVar3 = ValidatePlayerHandle(puVar2,playerhandle1);
     puVar2 = GetDMScriptRoot();
-    uVar4 = FUN_00706180(puVar2,playerhandle2);
+    iVar4 = ValidatePlayerHandle(puVar2,playerhandle2);
     if (iVar3 != 0) {
-      uVar1 = FUN_0078ebd8(iVar3,uVar4);
+      uVar1 = FUN_0078ebd8(iVar3,iVar4);
     }
   }
   return (bool)uVar1;

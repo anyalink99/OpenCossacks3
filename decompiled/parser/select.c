@@ -197,7 +197,7 @@ int __stdcall ParserSelectGameObject(int gohandle)
 
 
 // --- ParserSelectGroup  @006e9e3c  body=65  c=0/2 ---
-//   callees: FUN_007060d8, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function ParserSelectGroup(const grhandle: Integer): Integer */
@@ -206,17 +206,17 @@ int __stdcall ParserSelectGroup(int grhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
+  undefined *puVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  if (iVar2 == 0) {
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  if (puVar1 == (undefined *)0x0) {
     puVar1 = GetDMScriptRoot();
     *(undefined4 *)(puVar1 + 0x74) = 0;
   }
   else {
-    puVar1 = GetDMScriptRoot();
-    *(undefined4 *)(puVar1 + 0x74) = *(undefined4 *)(*(int *)(*(int *)(iVar2 + 0x18) + 0x18) + 8);
+    puVar2 = GetDMScriptRoot();
+    *(undefined4 *)(puVar2 + 0x74) = *(undefined4 *)(*(int *)(*(int *)(puVar1 + 0x18) + 0x18) + 8);
   }
   puVar1 = GetDMScriptRoot();
   return *(int *)(puVar1 + 0x74);
@@ -245,7 +245,7 @@ int __stdcall ParserSelectMap(void)
 
 
 // --- ParserSelectPlayer  @006e9e80  body=65  c=0/2 ---
-//   callees: FUN_00706180, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidatePlayerHandle
 
 
 /* DWS-native: function ParserSelectPlayer(const plhandle: Integer): Integer */
@@ -257,7 +257,7 @@ int __stdcall ParserSelectPlayer(int plhandle)
   int iVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(puVar1,plhandle);
+  iVar2 = ValidatePlayerHandle(puVar1,plhandle);
   if (iVar2 == 0) {
     puVar1 = GetDMScriptRoot();
     *(undefined4 *)(puVar1 + 0x74) = 0;

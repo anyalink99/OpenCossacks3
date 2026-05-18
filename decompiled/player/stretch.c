@@ -43,7 +43,7 @@
 // =============================================================== //
 
 // --- AddPlayerStretchBrushGroupHandle  @006950c8  body=66  c=0/4 ---
-//   callees: FUN_007060d8, FUN_0079b014, FUN_007b049c, GetDMScriptRoot
+//   callees: FUN_0079b014, FUN_007b049c, GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: procedure AddPlayerStretchBrushGroupHandle(grhandle: Integer) */
@@ -53,16 +53,15 @@ void __stdcall AddPlayerStretchBrushGroupHandle(int grhandle)
 {
   undefined *puVar1;
   int iVar2;
-  int iVar3;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  if (iVar2 != 0) {
-    iVar3 = FUN_007b049c(iVar2);
-    iVar3 = FUN_0079b014(*(undefined4 *)(iVar3 + 0x48),iVar2);
-    if (iVar3 < 0) {
-      iVar3 = FUN_007b049c(iVar2);
-      (**(code **)(**(int **)(iVar3 + 0x48) + 8))(*(int **)(iVar3 + 0x48),iVar2);
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  if (puVar1 != (undefined *)0x0) {
+    iVar2 = FUN_007b049c(puVar1);
+    iVar2 = FUN_0079b014(*(undefined4 *)(iVar2 + 0x48),puVar1);
+    if (iVar2 < 0) {
+      iVar2 = FUN_007b049c(puVar1);
+      (**(code **)(**(int **)(iVar2 + 0x48) + 8))(*(int **)(iVar2 + 0x48),puVar1);
     }
   }
   return;
@@ -70,7 +69,7 @@ void __stdcall AddPlayerStretchBrushGroupHandle(int grhandle)
 
 
 // --- ApplyPlayerStretchBrush  @00695168  body=75  c=0/5 ---
-//   callees: FUN_00706180, FUN_0079af38, FUN_0079af6c, FUN_007b50b8, GetDMScriptRoot
+//   callees: FUN_0079af38, FUN_0079af6c, FUN_007b50b8, GetDMScriptRoot, ValidatePlayerHandle
 
 
 /* DWS-native: procedure ApplyPlayerStretchBrush(plhandle: Integer) */
@@ -78,21 +77,21 @@ void __stdcall AddPlayerStretchBrushGroupHandle(int grhandle)
 void __stdcall ApplyPlayerStretchBrush(int plhandle)
 
 {
-  undefined *puVar1;
+  undefined *root;
+  int iVar1;
   int iVar2;
-  int iVar3;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(puVar1,plhandle);
-  if ((iVar2 != 0) && (*(char *)(*(int *)(iVar2 + 0x48) + 8) != '\0')) {
-    iVar3 = FUN_0079af6c(*(int *)(iVar2 + 0x48));
-    iVar3 = iVar3 + -1;
-    if (-1 < iVar3) {
+  root = GetDMScriptRoot();
+  iVar1 = ValidatePlayerHandle(root,plhandle);
+  if ((iVar1 != 0) && (*(char *)(*(int *)(iVar1 + 0x48) + 8) != '\0')) {
+    iVar2 = FUN_0079af6c(*(int *)(iVar1 + 0x48));
+    iVar2 = iVar2 + -1;
+    if (-1 < iVar2) {
       do {
-        FUN_0079af38(*(undefined4 *)(iVar2 + 0x48),iVar3);
+        FUN_0079af38(*(undefined4 *)(iVar1 + 0x48),iVar2);
         FUN_007b50b8();
-        iVar3 = iVar3 + -1;
-      } while (iVar3 != -1);
+        iVar2 = iVar2 + -1;
+      } while (iVar2 != -1);
     }
   }
   return;
@@ -100,7 +99,7 @@ void __stdcall ApplyPlayerStretchBrush(int plhandle)
 
 
 // --- ClearPlayerStretchBrushGroups  @00695148  body=32  c=0/2 ---
-//   callees: FUN_00706180, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidatePlayerHandle
 
 
 /* DWS-native: procedure ClearPlayerStretchBrushGroups(plhandle: Integer) */
@@ -108,20 +107,20 @@ void __stdcall ApplyPlayerStretchBrush(int plhandle)
 void __stdcall ClearPlayerStretchBrushGroups(int plhandle)
 
 {
-  undefined *puVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(puVar1,plhandle);
-  if (iVar2 != 0) {
-    (**(code **)(**(int **)(iVar2 + 0x48) + 0x14))();
+  root = GetDMScriptRoot();
+  iVar1 = ValidatePlayerHandle(root,plhandle);
+  if (iVar1 != 0) {
+    (**(code **)(**(int **)(iVar1 + 0x48) + 0x14))();
   }
   return;
 }
 
 
 // --- GetPlayerStretchBrushAdditiveMode  @006954d4  body=34  c=0/2 ---
-//   callees: FUN_00706180, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidatePlayerHandle
 
 
 /* DWS-native: function GetPlayerStretchBrushAdditiveMode(plhandle: Integer): Boolean */
@@ -130,23 +129,23 @@ bool __stdcall GetPlayerStretchBrushAdditiveMode(int plhandle)
 
 {
   undefined1 uVar1;
-  undefined *puVar2;
-  int iVar3;
+  undefined *root;
+  int iVar2;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706180(puVar2,plhandle);
-  if (iVar3 == 0) {
+  root = GetDMScriptRoot();
+  iVar2 = ValidatePlayerHandle(root,plhandle);
+  if (iVar2 == 0) {
     uVar1 = 0;
   }
   else {
-    uVar1 = *(undefined1 *)(*(int *)(iVar3 + 0x48) + 0x14);
+    uVar1 = *(undefined1 *)(*(int *)(iVar2 + 0x48) + 0x14);
   }
   return (bool)uVar1;
 }
 
 
 // --- GetPlayerStretchBrushCompleted  @00695270  body=34  c=0/2 ---
-//   callees: FUN_00706180, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidatePlayerHandle
 
 
 /* DWS-native: function GetPlayerStretchBrushCompleted(plhandle: Integer): Boolean */
@@ -155,23 +154,23 @@ bool __stdcall GetPlayerStretchBrushCompleted(int plhandle)
 
 {
   undefined1 uVar1;
-  undefined *puVar2;
-  int iVar3;
+  undefined *root;
+  int iVar2;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706180(puVar2,plhandle);
-  if (iVar3 == 0) {
+  root = GetDMScriptRoot();
+  iVar2 = ValidatePlayerHandle(root,plhandle);
+  if (iVar2 == 0) {
     uVar1 = 0;
   }
   else {
-    uVar1 = *(undefined1 *)(*(int *)(iVar3 + 0x48) + 8);
+    uVar1 = *(undefined1 *)(*(int *)(iVar2 + 0x48) + 8);
   }
   return (bool)uVar1;
 }
 
 
 // --- GetPlayerStretchBrushGroupCols  @006952b8  body=37  c=0/2 ---
-//   callees: FUN_007060d8, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GetPlayerStretchBrushGroupCols(grhandle: Integer): Integer */
@@ -183,19 +182,19 @@ int __stdcall GetPlayerStretchBrushGroupCols(int grhandle)
   int iVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  if (iVar2 == 0) {
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  if (puVar1 == (undefined *)0x0) {
     iVar2 = 1;
   }
   else {
-    iVar2 = *(int *)(iVar2 + 0xe4);
+    iVar2 = *(int *)(puVar1 + 0xe4);
   }
   return iVar2;
 }
 
 
 // --- GetPlayerStretchBrushGroupHandleByIndex  @00695228  body=72  c=0/5 ---
-//   callees: FUN_00706180, FUN_0079af38, FUN_0079af6c, FUN_007b03c0, GetDMScriptRoot
+//   callees: FUN_0079af38, FUN_0079af6c, FUN_007b03c0, GetDMScriptRoot, ValidatePlayerHandle
 
 
 /* DWS-native: function GetPlayerStretchBrushGroupHandleByIndex(plhandle: Integer; index: Integer):
@@ -204,24 +203,24 @@ int __stdcall GetPlayerStretchBrushGroupCols(int grhandle)
 int __stdcall GetPlayerStretchBrushGroupHandleByIndex(int plhandle,int index)
 
 {
-  undefined *puVar1;
+  undefined *root;
+  int iVar1;
   int iVar2;
-  int iVar3;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(puVar1,plhandle);
-  if (((iVar2 != 0) && (-1 < index)) &&
-     (iVar3 = FUN_0079af6c(*(undefined4 *)(iVar2 + 0x48)), index < iVar3)) {
-    FUN_0079af38(*(undefined4 *)(iVar2 + 0x48),index);
-    iVar2 = FUN_007b03c0();
-    return iVar2;
+  root = GetDMScriptRoot();
+  iVar1 = ValidatePlayerHandle(root,plhandle);
+  if (((iVar1 != 0) && (-1 < index)) &&
+     (iVar2 = FUN_0079af6c(*(undefined4 *)(iVar1 + 0x48)), index < iVar2)) {
+    FUN_0079af38(*(undefined4 *)(iVar1 + 0x48),index);
+    iVar1 = FUN_007b03c0();
+    return iVar1;
   }
   return 0;
 }
 
 
 // --- GetPlayerStretchBrushGroupRows  @006952e0  body=36  c=0/3 ---
-//   callees: FUN_007060d8, FUN_007b4f2c, GetDMScriptRoot
+//   callees: FUN_007b4f2c, GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GetPlayerStretchBrushGroupRows(grhandle: Integer): Integer */
@@ -233,8 +232,8 @@ int __stdcall GetPlayerStretchBrushGroupRows(int grhandle)
   int iVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  if (iVar2 == 0) {
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  if (puVar1 == (undefined *)0x0) {
     iVar2 = 1;
   }
   else {
@@ -245,7 +244,7 @@ int __stdcall GetPlayerStretchBrushGroupRows(int grhandle)
 
 
 // --- GetPlayerStretchBrushGroupTargetAngle  @00695304  body=45  c=0/2 ---
-//   callees: FUN_007060d8, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GetPlayerStretchBrushGroupTargetAngle(grhandle: Integer): Float */
@@ -254,23 +253,22 @@ float __stdcall GetPlayerStretchBrushGroupTargetAngle(int grhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
-  float fVar3;
+  float fVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  if (iVar2 == 0) {
-    fVar3 = 0.0;
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  if (puVar1 == (undefined *)0x0) {
+    fVar2 = 0.0;
   }
   else {
-    fVar3 = *(float *)(iVar2 + 0xf4);
+    fVar2 = *(float *)(puVar1 + 0xf4);
   }
-  return fVar3;
+  return fVar2;
 }
 
 
 // --- GetPlayerStretchBrushGroupTargetPositionX  @00695334  body=47  c=0/2 ---
-//   callees: FUN_007060d8, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GetPlayerStretchBrushGroupTargetPositionX(grhandle: Integer): Float */
@@ -279,23 +277,22 @@ float __stdcall GetPlayerStretchBrushGroupTargetPositionX(int grhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
-  float fVar3;
+  float fVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  if (iVar2 == 0) {
-    fVar3 = 0.0;
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  if (puVar1 == (undefined *)0x0) {
+    fVar2 = 0.0;
   }
   else {
-    fVar3 = *(float *)(iVar2 + 0xe8);
+    fVar2 = *(float *)(puVar1 + 0xe8);
   }
-  return fVar3;
+  return fVar2;
 }
 
 
 // --- GetPlayerStretchBrushGroupTargetPositionY  @00695364  body=47  c=0/2 ---
-//   callees: FUN_007060d8, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GetPlayerStretchBrushGroupTargetPositionY(grhandle: Integer): Float */
@@ -304,23 +301,22 @@ float __stdcall GetPlayerStretchBrushGroupTargetPositionY(int grhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
-  float fVar3;
+  float fVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  if (iVar2 == 0) {
-    fVar3 = 0.0;
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  if (puVar1 == (undefined *)0x0) {
+    fVar2 = 0.0;
   }
   else {
-    fVar3 = *(float *)(iVar2 + 0xf0);
+    fVar2 = *(float *)(puVar1 + 0xf0);
   }
-  return fVar3;
+  return fVar2;
 }
 
 
 // --- GetPlayerStretchBrushGroupWallMode  @0069548c  body=34  c=0/2 ---
-//   callees: FUN_007060d8, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GetPlayerStretchBrushGroupWallMode(grhandle: Integer): Boolean */
@@ -330,22 +326,21 @@ bool __stdcall GetPlayerStretchBrushGroupWallMode(int grhandle)
 {
   undefined1 uVar1;
   undefined *puVar2;
-  int iVar3;
   
   puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_007060d8(puVar2,grhandle);
-  if (iVar3 == 0) {
+  puVar2 = ResolveTaggedHandle(puVar2,grhandle);
+  if (puVar2 == (undefined *)0x0) {
     uVar1 = 0;
   }
   else {
-    uVar1 = *(undefined1 *)(iVar3 + 0x1a0);
+    uVar1 = puVar2[0x1a0];
   }
   return (bool)uVar1;
 }
 
 
 // --- GetPlayerStretchBrushGroupsCount  @00695294  body=36  c=0/3 ---
-//   callees: FUN_00706180, FUN_0079af6c, GetDMScriptRoot
+//   callees: FUN_0079af6c, GetDMScriptRoot, ValidatePlayerHandle
 
 
 /* DWS-native: function GetPlayerStretchBrushGroupsCount(plhandle: Integer): Integer */
@@ -353,23 +348,23 @@ bool __stdcall GetPlayerStretchBrushGroupWallMode(int grhandle)
 int __stdcall GetPlayerStretchBrushGroupsCount(int plhandle)
 
 {
-  undefined *puVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(puVar1,plhandle);
-  if (iVar2 == 0) {
-    iVar2 = 0;
+  root = GetDMScriptRoot();
+  iVar1 = ValidatePlayerHandle(root,plhandle);
+  if (iVar1 == 0) {
+    iVar1 = 0;
   }
   else {
-    iVar2 = FUN_0079af6c(*(undefined4 *)(iVar2 + 0x48));
+    iVar1 = FUN_0079af6c(*(undefined4 *)(iVar1 + 0x48));
   }
-  return iVar2;
+  return iVar1;
 }
 
 
 // --- GetPlayerStretchBrushRestrictLTPoint  @00698578  body=60  c=0/2 ---
-//   callees: FUN_00706180, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidatePlayerHandle
 
 
 /* DWS-native: procedure GetPlayerStretchBrushRestrictLTPoint(plhandle: Integer; var ltpointx:
@@ -378,25 +373,25 @@ int __stdcall GetPlayerStretchBrushGroupsCount(int plhandle)
 void __stdcall GetPlayerStretchBrushRestrictLTPoint(int plhandle,float *ltpointx,float *ltpointy)
 
 {
-  undefined *puVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(puVar1,plhandle);
-  if (iVar2 == 0) {
+  root = GetDMScriptRoot();
+  iVar1 = ValidatePlayerHandle(root,plhandle);
+  if (iVar1 == 0) {
     *ltpointx = 0.0;
     *ltpointy = 0.0;
   }
   else {
-    *ltpointx = *(float *)(*(int *)(iVar2 + 0x48) + 0x18);
-    *ltpointy = *(float *)(*(int *)(iVar2 + 0x48) + 0x20);
+    *ltpointx = *(float *)(*(int *)(iVar1 + 0x48) + 0x18);
+    *ltpointy = *(float *)(*(int *)(iVar1 + 0x48) + 0x20);
   }
   return;
 }
 
 
 // --- GetPlayerStretchBrushRestrictMode  @006984c4  body=34  c=0/2 ---
-//   callees: FUN_00706180, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidatePlayerHandle
 
 
 /* DWS-native: function GetPlayerStretchBrushRestrictMode(plhandle: Integer): Boolean */
@@ -405,23 +400,23 @@ bool __stdcall GetPlayerStretchBrushRestrictMode(int plhandle)
 
 {
   undefined1 uVar1;
-  undefined *puVar2;
-  int iVar3;
+  undefined *root;
+  int iVar2;
   
-  puVar2 = GetDMScriptRoot();
-  iVar3 = FUN_00706180(puVar2,plhandle);
-  if (iVar3 == 0) {
+  root = GetDMScriptRoot();
+  iVar2 = ValidatePlayerHandle(root,plhandle);
+  if (iVar2 == 0) {
     uVar1 = 0;
   }
   else {
-    uVar1 = *(undefined1 *)(*(int *)(iVar3 + 0x48) + 0x15);
+    uVar1 = *(undefined1 *)(*(int *)(iVar2 + 0x48) + 0x15);
   }
   return (bool)uVar1;
 }
 
 
 // --- GetPlayerStretchBrushRestrictRBPoint  @006985b4  body=60  c=0/2 ---
-//   callees: FUN_00706180, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidatePlayerHandle
 
 
 /* DWS-native: procedure GetPlayerStretchBrushRestrictRBPoint(plhandle: Integer; var rbpointx:
@@ -430,25 +425,25 @@ bool __stdcall GetPlayerStretchBrushRestrictMode(int plhandle)
 void __stdcall GetPlayerStretchBrushRestrictRBPoint(int plhandle,float *rbpointx,float *rbpointy)
 
 {
-  undefined *puVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(puVar1,plhandle);
-  if (iVar2 == 0) {
+  root = GetDMScriptRoot();
+  iVar1 = ValidatePlayerHandle(root,plhandle);
+  if (iVar1 == 0) {
     *rbpointx = 0.0;
     *rbpointy = 0.0;
   }
   else {
-    *rbpointx = *(float *)(*(int *)(iVar2 + 0x48) + 0x24);
-    *rbpointy = *(float *)(*(int *)(iVar2 + 0x48) + 0x2c);
+    *rbpointx = *(float *)(*(int *)(iVar1 + 0x48) + 0x24);
+    *rbpointy = *(float *)(*(int *)(iVar1 + 0x48) + 0x2c);
   }
   return;
 }
 
 
 // --- GetPlayerStretchBrushRowsCount  @0069507c  body=36  c=0/3 ---
-//   callees: FUN_00706180, FUN_0079afac, GetDMScriptRoot
+//   callees: FUN_0079afac, GetDMScriptRoot, ValidatePlayerHandle
 
 
 /* DWS-native: function GetPlayerStretchBrushRowsCount(plhandle: Integer): Integer */
@@ -456,23 +451,23 @@ void __stdcall GetPlayerStretchBrushRestrictRBPoint(int plhandle,float *rbpointx
 int __stdcall GetPlayerStretchBrushRowsCount(int plhandle)
 
 {
-  undefined *puVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(puVar1,plhandle);
-  if (iVar2 == 0) {
-    iVar2 = 0;
+  root = GetDMScriptRoot();
+  iVar1 = ValidatePlayerHandle(root,plhandle);
+  if (iVar1 == 0) {
+    iVar1 = 0;
   }
   else {
-    iVar2 = FUN_0079afac(*(undefined4 *)(iVar2 + 0x48));
+    iVar1 = FUN_0079afac(*(undefined4 *)(iVar1 + 0x48));
   }
-  return iVar2;
+  return iVar1;
 }
 
 
 // --- GetPlayerStretchBrushUseOffset  @006988c8  body=61  c=0/2 ---
-//   callees: FUN_00706180, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidatePlayerHandle
 
 
 /* DWS-native: procedure GetPlayerStretchBrushUseOffset(plhandle: Integer; var useoffset: Boolean;
@@ -483,24 +478,24 @@ GetPlayerStretchBrushUseOffset
           (int plhandle,bool *useoffset,float *offsetx,float *offsety,float *offsetz)
 
 {
-  undefined *puVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(puVar1,plhandle);
-  if (iVar2 != 0) {
-    iVar2 = *(int *)(iVar2 + 0x48);
-    *useoffset = *(bool *)(iVar2 + 0x30);
-    *offsetx = *(float *)(iVar2 + 0x34);
-    *offsety = *(float *)(iVar2 + 0x38);
-    *offsetz = *(float *)(iVar2 + 0x3c);
+  root = GetDMScriptRoot();
+  iVar1 = ValidatePlayerHandle(root,plhandle);
+  if (iVar1 != 0) {
+    iVar1 = *(int *)(iVar1 + 0x48);
+    *useoffset = *(bool *)(iVar1 + 0x30);
+    *offsetx = *(float *)(iVar1 + 0x34);
+    *offsety = *(float *)(iVar1 + 0x38);
+    *offsetz = *(float *)(iVar1 + 0x3c);
   }
   return;
 }
 
 
 // --- GetPlayerStretchLogicLinesGO  @0069929c  body=44  c=0/3 ---
-//   callees: FUN_00706180, GetDMScriptRoot, GetPlayersCollection
+//   callees: GetDMScriptRoot, GetPlayersCollection, ValidatePlayerHandle
 
 
 /* DWS-native: function GetPlayerStretchLogicLinesGO(plhandle: Integer): Integer */
@@ -512,7 +507,7 @@ int __stdcall GetPlayerStretchLogicLinesGO(int plhandle)
   int iVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(puVar1,plhandle);
+  iVar2 = ValidatePlayerHandle(puVar1,plhandle);
   if (iVar2 == 0) {
     iVar2 = 0;
   }
@@ -526,7 +521,7 @@ int __stdcall GetPlayerStretchLogicLinesGO(int plhandle)
 
 
 // --- PlayerStretchBrushRayTrace  @006951f8  body=47  c=0/3 ---
-//   callees: FUN_00706180, FUN_0073fc60, GetDMScriptRoot
+//   callees: FUN_0073fc60, GetDMScriptRoot, ValidatePlayerHandle
 
 
 /* DWS-native: procedure PlayerStretchBrushRayTrace(plhandle: Integer) */
@@ -538,7 +533,7 @@ void __stdcall PlayerStretchBrushRayTrace(int plhandle)
   int iVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(puVar1,plhandle);
+  iVar2 = ValidatePlayerHandle(puVar1,plhandle);
   if (iVar2 != 0) {
     puVar1 = GetDMScriptRoot();
     FUN_0073fc60(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x68),*(undefined4 *)(iVar2 + 0x48));
@@ -548,7 +543,7 @@ void __stdcall PlayerStretchBrushRayTrace(int plhandle)
 
 
 // --- ProcessPlayerStretchBrushLogicLines  @00695f74  body=200  c=0/6 ---
-//   callees: FUN_004a2144, FUN_00706180, FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection
+//   callees: FUN_004a2144, FUN_0079b1e0, FUN_0079b24c, GetDMScriptRoot, GetPlayersCollection, ValidatePlayerHandle
 
 
 /* DWS-native: function ProcessPlayerStretchBrushLogicLines(plhandle: Integer; fromx: Float; fromy:
@@ -567,7 +562,7 @@ ProcessPlayerStretchBrushLogicLines(int plhandle,float fromx,float fromy,float t
   int local_8;
   
   puVar3 = GetDMScriptRoot();
-  iVar4 = FUN_00706180(puVar3,plhandle);
+  iVar4 = ValidatePlayerHandle(puVar3,plhandle);
   if (iVar4 == 0) {
     uVar2 = 0;
   }
@@ -595,7 +590,7 @@ ProcessPlayerStretchBrushLogicLines(int plhandle,float fromx,float fromy,float t
 
 
 // --- SetPlayerStretchBrushAdditiveMode  @006954b0  body=33  c=0/2 ---
-//   callees: FUN_00706180, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidatePlayerHandle
 
 
 /* DWS-native: procedure SetPlayerStretchBrushAdditiveMode(plhandle: Integer; aval: Boolean) */
@@ -603,20 +598,20 @@ ProcessPlayerStretchBrushLogicLines(int plhandle,float fromx,float fromy,float t
 void __stdcall SetPlayerStretchBrushAdditiveMode(int plhandle,bool aval)
 
 {
-  undefined *puVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(puVar1,plhandle);
-  if (iVar2 != 0) {
-    *(bool *)(*(int *)(iVar2 + 0x48) + 0x14) = aval;
+  root = GetDMScriptRoot();
+  iVar1 = ValidatePlayerHandle(root,plhandle);
+  if (iVar1 != 0) {
+    *(bool *)(*(int *)(iVar1 + 0x48) + 0x14) = aval;
   }
   return;
 }
 
 
 // --- SetPlayerStretchBrushCompleted  @006951d4  body=33  c=0/2 ---
-//   callees: FUN_00706180, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidatePlayerHandle
 
 
 /* DWS-native: procedure SetPlayerStretchBrushCompleted(plhandle: Integer; value: Boolean) */
@@ -624,20 +619,20 @@ void __stdcall SetPlayerStretchBrushAdditiveMode(int plhandle,bool aval)
 void __stdcall SetPlayerStretchBrushCompleted(int plhandle,bool value)
 
 {
-  undefined *puVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(puVar1,plhandle);
-  if (iVar2 != 0) {
-    *(bool *)(*(int *)(iVar2 + 0x48) + 8) = value;
+  root = GetDMScriptRoot();
+  iVar1 = ValidatePlayerHandle(root,plhandle);
+  if (iVar1 != 0) {
+    *(bool *)(*(int *)(iVar1 + 0x48) + 8) = value;
   }
   return;
 }
 
 
 // --- SetPlayerStretchBrushGroupCols  @00695394  body=33  c=0/2 ---
-//   callees: FUN_007060d8, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: procedure SetPlayerStretchBrushGroupCols(grhandle: Integer; cols: Integer) */
@@ -646,19 +641,18 @@ void __stdcall SetPlayerStretchBrushGroupCols(int grhandle,int cols)
 
 {
   undefined *puVar1;
-  int iVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  if (iVar2 != 0) {
-    *(int *)(iVar2 + 0xe4) = cols;
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  if (puVar1 != (undefined *)0x0) {
+    *(int *)(puVar1 + 0xe4) = cols;
   }
   return;
 }
 
 
 // --- SetPlayerStretchBrushGroupHandle  @0069510c  body=60  c=0/3 ---
-//   callees: FUN_007060d8, FUN_007b049c, GetDMScriptRoot
+//   callees: FUN_007b049c, GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: procedure SetPlayerStretchBrushGroupHandle(grhandle: Integer) */
@@ -668,22 +662,21 @@ void __stdcall SetPlayerStretchBrushGroupHandle(int grhandle)
 {
   undefined *puVar1;
   int iVar2;
-  int iVar3;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  if (iVar2 != 0) {
-    iVar3 = FUN_007b049c(iVar2);
-    (**(code **)(**(int **)(iVar3 + 0x48) + 0x14))();
-    iVar3 = FUN_007b049c(iVar2);
-    (**(code **)(**(int **)(iVar3 + 0x48) + 8))(*(int **)(iVar3 + 0x48),iVar2);
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  if (puVar1 != (undefined *)0x0) {
+    iVar2 = FUN_007b049c(puVar1);
+    (**(code **)(**(int **)(iVar2 + 0x48) + 0x14))();
+    iVar2 = FUN_007b049c(puVar1);
+    (**(code **)(**(int **)(iVar2 + 0x48) + 8))(*(int **)(iVar2 + 0x48),puVar1);
   }
   return;
 }
 
 
 // --- SetPlayerStretchBrushGroupTargetAngle  @006953b8  body=96  c=0/3 ---
-//   callees: FUN_00510464, FUN_007060d8, GetDMScriptRoot
+//   callees: FUN_00510464, GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: procedure SetPlayerStretchBrushGroupTargetAngle(grhandle: Integer; angle: Float) */
@@ -692,26 +685,25 @@ void __stdcall SetPlayerStretchBrushGroupTargetAngle(int grhandle,float angle)
 
 {
   undefined *puVar1;
-  int iVar2;
   undefined4 local_10;
   undefined4 local_c;
   undefined4 local_8;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  if (iVar2 != 0) {
-    *(float *)(iVar2 + 0xf4) = angle;
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  if (puVar1 != (undefined *)0x0) {
+    *(float *)(puVar1 + 0xf4) = angle;
     FUN_00510464(&local_10);
-    *(undefined4 *)(iVar2 + 0xf8) = local_10;
-    *(undefined4 *)(iVar2 + 0xfc) = local_c;
-    *(undefined4 *)(iVar2 + 0x100) = local_8;
+    *(undefined4 *)(puVar1 + 0xf8) = local_10;
+    *(undefined4 *)(puVar1 + 0xfc) = local_c;
+    *(undefined4 *)(puVar1 + 0x100) = local_8;
   }
   return;
 }
 
 
 // --- SetPlayerStretchBrushGroupTargetPosition  @0069541c  body=76  c=0/3 ---
-//   callees: FUN_004a2144, FUN_007060d8, GetDMScriptRoot
+//   callees: FUN_004a2144, GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: procedure SetPlayerStretchBrushGroupTargetPosition(grhandle: Integer; x: Float; z:
@@ -721,25 +713,24 @@ void __stdcall SetPlayerStretchBrushGroupTargetPosition(int grhandle,float x,flo
 
 {
   undefined *puVar1;
-  int iVar2;
   undefined4 local_10;
   undefined4 local_c;
   undefined4 local_8;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  if (iVar2 != 0) {
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  if (puVar1 != (undefined *)0x0) {
     FUN_004a2144(&local_10);
-    *(undefined4 *)(iVar2 + 0xe8) = local_10;
-    *(undefined4 *)(iVar2 + 0xec) = local_c;
-    *(undefined4 *)(iVar2 + 0xf0) = local_8;
+    *(undefined4 *)(puVar1 + 0xe8) = local_10;
+    *(undefined4 *)(puVar1 + 0xec) = local_c;
+    *(undefined4 *)(puVar1 + 0xf0) = local_8;
   }
   return;
 }
 
 
 // --- SetPlayerStretchBrushGroupWallMode  @00695468  body=33  c=0/2 ---
-//   callees: FUN_007060d8, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: procedure SetPlayerStretchBrushGroupWallMode(grhandle: Integer; aval: Boolean) */
@@ -748,19 +739,18 @@ void __stdcall SetPlayerStretchBrushGroupWallMode(int grhandle,bool aval)
 
 {
   undefined *puVar1;
-  int iVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  if (iVar2 != 0) {
-    *(bool *)(iVar2 + 0x1a0) = aval;
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  if (puVar1 != (undefined *)0x0) {
+    puVar1[0x1a0] = aval;
   }
   return;
 }
 
 
 // --- SetPlayerStretchBrushRestrictLTPoint  @006984e8  body=70  c=0/3 ---
-//   callees: FUN_004a2188, FUN_00706180, GetDMScriptRoot
+//   callees: FUN_004a2188, GetDMScriptRoot, ValidatePlayerHandle
 
 
 /* DWS-native: procedure SetPlayerStretchBrushRestrictLTPoint(plhandle: Integer; ltpointx, ltpointy:
@@ -769,27 +759,27 @@ void __stdcall SetPlayerStretchBrushGroupWallMode(int grhandle,bool aval)
 void __stdcall SetPlayerStretchBrushRestrictLTPoint(int plhandle,float ltpointx,float ltpointy)
 
 {
-  undefined *puVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   undefined4 local_10;
   undefined4 local_c;
   undefined4 local_8;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(puVar1,plhandle);
-  if (iVar2 != 0) {
+  root = GetDMScriptRoot();
+  iVar1 = ValidatePlayerHandle(root,plhandle);
+  if (iVar1 != 0) {
     FUN_004a2188(&local_10);
-    iVar2 = *(int *)(iVar2 + 0x48);
-    *(undefined4 *)(iVar2 + 0x18) = local_10;
-    *(undefined4 *)(iVar2 + 0x1c) = local_c;
-    *(undefined4 *)(iVar2 + 0x20) = local_8;
+    iVar1 = *(int *)(iVar1 + 0x48);
+    *(undefined4 *)(iVar1 + 0x18) = local_10;
+    *(undefined4 *)(iVar1 + 0x1c) = local_c;
+    *(undefined4 *)(iVar1 + 0x20) = local_8;
   }
   return;
 }
 
 
 // --- SetPlayerStretchBrushRestrictMode  @006984a0  body=33  c=0/2 ---
-//   callees: FUN_00706180, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidatePlayerHandle
 
 
 /* DWS-native: procedure SetPlayerStretchBrushRestrictMode(plhandle: Integer; value: Boolean) */
@@ -797,20 +787,20 @@ void __stdcall SetPlayerStretchBrushRestrictLTPoint(int plhandle,float ltpointx,
 void __stdcall SetPlayerStretchBrushRestrictMode(int plhandle,bool value)
 
 {
-  undefined *puVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(puVar1,plhandle);
-  if (iVar2 != 0) {
-    *(bool *)(*(int *)(iVar2 + 0x48) + 0x15) = value;
+  root = GetDMScriptRoot();
+  iVar1 = ValidatePlayerHandle(root,plhandle);
+  if (iVar1 != 0) {
+    *(bool *)(*(int *)(iVar1 + 0x48) + 0x15) = value;
   }
   return;
 }
 
 
 // --- SetPlayerStretchBrushRestrictRBPoint  @00698530  body=70  c=0/3 ---
-//   callees: FUN_004a2188, FUN_00706180, GetDMScriptRoot
+//   callees: FUN_004a2188, GetDMScriptRoot, ValidatePlayerHandle
 
 
 /* DWS-native: procedure SetPlayerStretchBrushRestrictRBPoint(plhandle: Integer; rbpointx, rbpointy:
@@ -819,27 +809,27 @@ void __stdcall SetPlayerStretchBrushRestrictMode(int plhandle,bool value)
 void __stdcall SetPlayerStretchBrushRestrictRBPoint(int plhandle,float rbpointx,float rbpointy)
 
 {
-  undefined *puVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   undefined4 local_10;
   undefined4 local_c;
   undefined4 local_8;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(puVar1,plhandle);
-  if (iVar2 != 0) {
+  root = GetDMScriptRoot();
+  iVar1 = ValidatePlayerHandle(root,plhandle);
+  if (iVar1 != 0) {
     FUN_004a2188(&local_10);
-    iVar2 = *(int *)(iVar2 + 0x48);
-    *(undefined4 *)(iVar2 + 0x24) = local_10;
-    *(undefined4 *)(iVar2 + 0x28) = local_c;
-    *(undefined4 *)(iVar2 + 0x2c) = local_8;
+    iVar1 = *(int *)(iVar1 + 0x48);
+    *(undefined4 *)(iVar1 + 0x24) = local_10;
+    *(undefined4 *)(iVar1 + 0x28) = local_c;
+    *(undefined4 *)(iVar1 + 0x2c) = local_8;
   }
   return;
 }
 
 
 // --- SetPlayerStretchBrushRowPriority  @006950a0  body=38  c=0/3 ---
-//   callees: FUN_00706180, FUN_0079aff4, GetDMScriptRoot
+//   callees: FUN_0079aff4, GetDMScriptRoot, ValidatePlayerHandle
 
 
 /* DWS-native: procedure SetPlayerStretchBrushRowPriority(plhandle: Integer; row: Integer; priority:
@@ -848,20 +838,20 @@ void __stdcall SetPlayerStretchBrushRestrictRBPoint(int plhandle,float rbpointx,
 void __stdcall SetPlayerStretchBrushRowPriority(int plhandle,int row,int priority)
 
 {
-  undefined *puVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(puVar1,plhandle);
-  if (iVar2 != 0) {
-    FUN_0079aff4(*(undefined4 *)(iVar2 + 0x48),row,priority);
+  root = GetDMScriptRoot();
+  iVar1 = ValidatePlayerHandle(root,plhandle);
+  if (iVar1 != 0) {
+    FUN_0079aff4(*(undefined4 *)(iVar1 + 0x48),row,priority);
   }
   return;
 }
 
 
 // --- SetPlayerStretchBrushRowsCount  @00695058  body=35  c=0/3 ---
-//   callees: FUN_00706180, FUN_0079afbc, GetDMScriptRoot
+//   callees: FUN_0079afbc, GetDMScriptRoot, ValidatePlayerHandle
 
 
 /* DWS-native: procedure SetPlayerStretchBrushRowsCount(plhandle: Integer; count: Integer) */
@@ -869,20 +859,20 @@ void __stdcall SetPlayerStretchBrushRowPriority(int plhandle,int row,int priorit
 void __stdcall SetPlayerStretchBrushRowsCount(int plhandle,int count)
 
 {
-  undefined *puVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(puVar1,plhandle);
-  if (iVar2 != 0) {
-    FUN_0079afbc(*(undefined4 *)(iVar2 + 0x48),count);
+  root = GetDMScriptRoot();
+  iVar1 = ValidatePlayerHandle(root,plhandle);
+  if (iVar1 != 0) {
+    FUN_0079afbc(*(undefined4 *)(iVar1 + 0x48),count);
   }
   return;
 }
 
 
 // --- SetPlayerStretchBrushUseOffset  @00698894  body=51  c=0/2 ---
-//   callees: FUN_00706180, GetDMScriptRoot
+//   callees: GetDMScriptRoot, ValidatePlayerHandle
 
 
 /* DWS-native: procedure SetPlayerStretchBrushUseOffset(plhandle: Integer; useoffset: Boolean;
@@ -893,24 +883,24 @@ SetPlayerStretchBrushUseOffset
           (int plhandle,bool useoffset,float offsetx,float offsety,float offsetz)
 
 {
-  undefined *puVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(puVar1,plhandle);
-  if (iVar2 != 0) {
-    iVar2 = *(int *)(iVar2 + 0x48);
-    *(bool *)(iVar2 + 0x30) = useoffset;
-    *(float *)(iVar2 + 0x34) = offsetx;
-    *(float *)(iVar2 + 0x38) = offsety;
-    *(float *)(iVar2 + 0x3c) = offsetz;
+  root = GetDMScriptRoot();
+  iVar1 = ValidatePlayerHandle(root,plhandle);
+  if (iVar1 != 0) {
+    iVar1 = *(int *)(iVar1 + 0x48);
+    *(bool *)(iVar1 + 0x30) = useoffset;
+    *(float *)(iVar1 + 0x34) = offsetx;
+    *(float *)(iVar1 + 0x38) = offsety;
+    *(float *)(iVar1 + 0x3c) = offsetz;
   }
   return;
 }
 
 
 // --- SetPlayerStretchLogicLinesGO  @006992c8  body=57  c=0/4 ---
-//   callees: FUN_00706180, GetDMScriptRoot, GetPlayersCollection, ValidateGameObjectHandle
+//   callees: GetDMScriptRoot, GetPlayersCollection, ValidateGameObjectHandle, ValidatePlayerHandle
 
 
 /* DWS-native: procedure SetPlayerStretchLogicLinesGO(plhandle: Integer; gohandle: Integer) */
@@ -922,7 +912,7 @@ void __stdcall SetPlayerStretchLogicLinesGO(int plhandle,int gohandle)
   int iVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(puVar1,plhandle);
+  iVar2 = ValidatePlayerHandle(puVar1,plhandle);
   if (iVar2 != 0) {
     puVar1 = GetDMScriptRoot();
     iVar2 = ValidateGameObjectHandle(puVar1,gohandle);

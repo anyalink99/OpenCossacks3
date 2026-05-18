@@ -59,7 +59,7 @@ int __stdcall GUIGroupHUDCollectionAddGameObject(int aindex,int agameobject)
 
 
 // --- GUIGroupHUDCollectionAddGroup  @0067ac90  body=71  c=0/5 ---
-//   callees: FUN_005f391c, FUN_007060d8, GetCollectionItemByIndex, GetDMScriptRoot, _System_IsClass
+//   callees: FUN_005f391c, GetCollectionItemByIndex, GetDMScriptRoot, ResolveTaggedHandle, _System_IsClass
 
 
 /* DWS-native: function GUIGroupHUDCollectionAddGroup(aindex: Integer; agroup: Integer):Integer */
@@ -70,17 +70,16 @@ int __stdcall GUIGroupHUDCollectionAddGroup(int aindex,int agroup)
   bool bVar1;
   undefined *puVar2;
   undefined *puVar3;
-  undefined4 uVar4;
-  int iVar5;
+  int iVar4;
   
   puVar2 = GetDMScriptRoot();
   puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,aindex);
   if ((puVar2 != (undefined *)0x0) &&
      (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f2fa0), bVar1)) {
     puVar3 = GetDMScriptRoot();
-    uVar4 = FUN_007060d8(puVar3,agroup);
-    iVar5 = FUN_005f391c(puVar2,uVar4);
-    return iVar5;
+    puVar3 = ResolveTaggedHandle(puVar3,agroup);
+    iVar4 = FUN_005f391c(puVar2,puVar3);
+    return iVar4;
   }
   return 0;
 }
@@ -137,7 +136,7 @@ void __stdcall GUIGroupHUDCollectionDeleteGameObject(int aindex,int agameobject)
 
 
 // --- GUIGroupHUDCollectionDeleteGroup  @0067acd8  body=67  c=0/5 ---
-//   callees: FUN_005f3a94, FUN_007060d8, GetCollectionItemByIndex, GetDMScriptRoot, _System_IsClass
+//   callees: FUN_005f3a94, GetCollectionItemByIndex, GetDMScriptRoot, ResolveTaggedHandle, _System_IsClass
 
 
 /* DWS-native: procedure GUIGroupHUDCollectionDeleteGroup(aindex: Integer; agroup: Integer) */
@@ -148,7 +147,6 @@ void __stdcall GUIGroupHUDCollectionDeleteGroup(int aindex,int agroup)
   bool bVar1;
   undefined *puVar2;
   undefined *puVar3;
-  undefined4 uVar4;
   
   puVar2 = GetDMScriptRoot();
   puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,aindex);
@@ -156,8 +154,8 @@ void __stdcall GUIGroupHUDCollectionDeleteGroup(int aindex,int agroup)
     bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f2fa0);
     if (bVar1) {
       puVar3 = GetDMScriptRoot();
-      uVar4 = FUN_007060d8(puVar3,agroup);
-      FUN_005f3a94(puVar2,uVar4);
+      puVar3 = ResolveTaggedHandle(puVar3,agroup);
+      FUN_005f3a94(puVar2,puVar3);
     }
   }
   return;
@@ -165,7 +163,7 @@ void __stdcall GUIGroupHUDCollectionDeleteGroup(int aindex,int agroup)
 
 
 // --- GUIGroupHUDCollectionDeletePlayer  @0067ad1c  body=67  c=0/5 ---
-//   callees: FUN_005f3aac, FUN_00706180, GetCollectionItemByIndex, GetDMScriptRoot, _System_IsClass
+//   callees: FUN_005f3aac, GetCollectionItemByIndex, GetDMScriptRoot, ValidatePlayerHandle, _System_IsClass
 
 
 /* DWS-native: procedure GUIGroupHUDCollectionDeletePlayer(aindex: Integer; aplayer: Integer) */
@@ -175,17 +173,17 @@ void __stdcall GUIGroupHUDCollectionDeletePlayer(int aindex,int aplayer)
 {
   bool bVar1;
   undefined *puVar2;
-  undefined *puVar3;
-  undefined4 uVar4;
+  undefined *root;
+  int iVar3;
   
   puVar2 = GetDMScriptRoot();
   puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,aindex);
   if (puVar2 != (undefined *)0x0) {
     bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f2fa0);
     if (bVar1) {
-      puVar3 = GetDMScriptRoot();
-      uVar4 = FUN_00706180(puVar3,aplayer);
-      FUN_005f3aac(puVar2,uVar4);
+      root = GetDMScriptRoot();
+      iVar3 = ValidatePlayerHandle(root,aplayer);
+      FUN_005f3aac(puVar2,iVar3);
     }
   }
   return;
@@ -242,7 +240,7 @@ int __stdcall GetGUIGroupHUDCollectionItemByGameObject(int aindex,int agameobjec
 
 
 // --- GetGUIGroupHUDCollectionItemByGroup  @0067ac48  body=71  c=0/5 ---
-//   callees: FUN_005f3b58, FUN_007060d8, GetCollectionItemByIndex, GetDMScriptRoot, _System_IsClass
+//   callees: FUN_005f3b58, GetCollectionItemByIndex, GetDMScriptRoot, ResolveTaggedHandle, _System_IsClass
 
 
 /* DWS-native: function GetGUIGroupHUDCollectionItemByGroup(aindex: Integer; agroup:
@@ -254,17 +252,16 @@ int __stdcall GetGUIGroupHUDCollectionItemByGroup(int aindex,int agroup)
   bool bVar1;
   undefined *puVar2;
   undefined *puVar3;
-  undefined4 uVar4;
-  int iVar5;
+  int iVar4;
   
   puVar2 = GetDMScriptRoot();
   puVar2 = (undefined *)GetCollectionItemByIndex(puVar2,aindex);
   if ((puVar2 != (undefined *)0x0) &&
      (bVar1 = _System_IsClass(puVar2,(undefined *)&PTR_FUN_005f2fa0), bVar1)) {
     puVar3 = GetDMScriptRoot();
-    uVar4 = FUN_007060d8(puVar3,agroup);
-    iVar5 = FUN_005f3b58(puVar2,uVar4);
-    return iVar5;
+    puVar3 = ResolveTaggedHandle(puVar3,agroup);
+    iVar4 = FUN_005f3b58(puVar2,puVar3);
+    return iVar4;
   }
   return 0;
 }

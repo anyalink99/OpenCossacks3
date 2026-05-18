@@ -126,7 +126,7 @@ void __stdcall ParserFreeGameObject(int gohandle)
 
 
 // --- ParserFreeGroup  @006ea014  body=35  c=0/3 ---
-//   callees: FUN_007060d8, FUN_00866140, GetDMScriptRoot
+//   callees: FUN_00866140, GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: procedure ParserFreeGroup(const grhandle: Integer) */
@@ -135,19 +135,18 @@ void __stdcall ParserFreeGroup(int grhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  if (iVar2 != 0) {
-    FUN_00866140(*(undefined4 *)(*(int *)(iVar2 + 0x18) + 0x18));
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  if (puVar1 != (undefined *)0x0) {
+    FUN_00866140(*(undefined4 *)(*(int *)(puVar1 + 0x18) + 0x18));
   }
   return;
 }
 
 
 // --- ParserFreePlayer  @006ea038  body=35  c=0/3 ---
-//   callees: FUN_00706180, FUN_00866140, GetDMScriptRoot
+//   callees: FUN_00866140, GetDMScriptRoot, ValidatePlayerHandle
 
 
 /* DWS-native: procedure ParserFreePlayer(const plhandle: Integer) */
@@ -155,13 +154,13 @@ void __stdcall ParserFreeGroup(int grhandle)
 void __stdcall ParserFreePlayer(int plhandle)
 
 {
-  undefined *puVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(puVar1,plhandle);
-  if (iVar2 != 0) {
-    FUN_00866140(*(undefined4 *)(*(int *)(iVar2 + 0x24) + 0x18));
+  root = GetDMScriptRoot();
+  iVar1 = ValidatePlayerHandle(root,plhandle);
+  if (iVar1 != 0) {
+    FUN_00866140(*(undefined4 *)(*(int *)(iVar1 + 0x24) + 0x18));
   }
   return;
 }

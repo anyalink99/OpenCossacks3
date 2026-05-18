@@ -34,7 +34,7 @@ void __stdcall GUIProgressShortcuts(void)
 
 
 // --- GetGUIProgressBarElementHandle  @006764d8  body=20  c=0/2 ---
-//   callees: FUN_007101f0, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetUIRootManager
 
 
 /* DWS-native: function GetGUIProgressBarElementHandle(): Integer */
@@ -43,11 +43,10 @@ int __stdcall GetGUIProgressBarElementHandle(void)
 
 {
   undefined *puVar1;
-  int iVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  return *(int *)(iVar2 + 0x13c);
+  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+  return *(int *)(puVar1 + 0x13c);
 }
 
 

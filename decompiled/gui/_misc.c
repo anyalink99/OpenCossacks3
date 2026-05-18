@@ -159,7 +159,7 @@ void __stdcall GUIBaseControlClear(void)
 
 
 // --- GUIBuildRestrictPlayerDataViewerZones  @0067b91c  body=31  c=0/3 ---
-//   callees: FUN_005d957c, FUN_007101f0, GetDMScriptRoot
+//   callees: FUN_005d957c, GetDMScriptRoot, GetUIRootManager
 
 
 /* DWS-native: procedure GUIBuildRestrictPlayerDataViewerZones */
@@ -168,11 +168,10 @@ void __stdcall GUIBuildRestrictPlayerDataViewerZones(void)
 
 {
   undefined *puVar1;
-  int iVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  FUN_005d957c(*(undefined4 *)(*(int *)(iVar2 + 0xe8) + 0xb8));
+  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+  FUN_005d957c(*(undefined4 *)(*(int *)(puVar1 + 0xe8) + 0xb8));
   return;
 }
 
@@ -197,7 +196,7 @@ int __stdcall GUICountDelayStates(void)
 
 
 // --- GUIDataViewerZonePointListAdd  @0067bbf0  body=61  c=0/4 ---
-//   callees: FUN_004a9d04, FUN_005d9008, FUN_007101f0, GetDMScriptRoot
+//   callees: FUN_004a9d04, FUN_005d9008, GetDMScriptRoot, GetUIRootManager
 
 
 /* DWS-native: procedure GUIDataViewerZonePointListAdd(cindex: Integer; x, y, z: Float) */
@@ -209,8 +208,8 @@ void __stdcall GUIDataViewerZonePointListAdd(int cindex,float x,float y,float z)
   int iVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  iVar2 = FUN_005d9008(*(undefined4 *)(*(int *)(iVar2 + 0xe8) + 0xb8),cindex);
+  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+  iVar2 = FUN_005d9008(*(undefined4 *)(*(int *)(puVar1 + 0xe8) + 0xb8),cindex);
   if (iVar2 != 0) {
     FUN_004a9d04(*(undefined4 *)(iVar2 + 0x30));
   }
@@ -219,7 +218,7 @@ void __stdcall GUIDataViewerZonePointListAdd(int cindex,float x,float y,float z)
 
 
 // --- GUIDataViewerZonePointListClear  @0067bbbc  body=52  c=0/4 ---
-//   callees: FUN_004a96c4, FUN_005d9008, FUN_007101f0, GetDMScriptRoot
+//   callees: FUN_004a96c4, FUN_005d9008, GetDMScriptRoot, GetUIRootManager
 
 
 /* DWS-native: procedure GUIDataViewerZonePointListClear(cindex: Integer) */
@@ -231,8 +230,8 @@ void __stdcall GUIDataViewerZonePointListClear(int cindex)
   int iVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  iVar2 = FUN_005d9008(*(undefined4 *)(*(int *)(iVar2 + 0xe8) + 0xb8),cindex);
+  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+  iVar2 = FUN_005d9008(*(undefined4 *)(*(int *)(puVar1 + 0xe8) + 0xb8),cindex);
   if (iVar2 != 0) {
     FUN_004a96c4(*(undefined4 *)(iVar2 + 0x30));
   }
@@ -241,7 +240,7 @@ void __stdcall GUIDataViewerZonePointListClear(int cindex)
 
 
 // --- GUIDeleteDataViewerZone  @0067bb48  body=49  c=0/4 ---
-//   callees: FUN_005d9008, FUN_007101f0, GetDMScriptRoot, _TObject_Free
+//   callees: FUN_005d9008, GetDMScriptRoot, GetUIRootManager, _TObject_Free
 
 
 /* DWS-native: procedure GUIDeleteDataViewerZone(cindex: Integer) */
@@ -250,11 +249,10 @@ void __stdcall GUIDeleteDataViewerZone(int cindex)
 
 {
   undefined *puVar1;
-  int iVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  puVar1 = (undefined *)FUN_005d9008(*(undefined4 *)(*(int *)(iVar2 + 0xe8) + 0xb8),cindex);
+  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+  puVar1 = (undefined *)FUN_005d9008(*(undefined4 *)(*(int *)(puVar1 + 0xe8) + 0xb8),cindex);
   if (puVar1 != (undefined *)0x0) {
     _TObject_Free(puVar1);
   }
@@ -263,7 +261,7 @@ void __stdcall GUIDeleteDataViewerZone(int cindex)
 
 
 // --- GUIDeleteGroupDataViewer  @00678d64  body=60  c=0/4 ---
-//   callees: FUN_005d70d0, FUN_007060d8, FUN_007101f0, GetDMScriptRoot
+//   callees: FUN_005d70d0, GetDMScriptRoot, GetUIRootManager, ResolveTaggedHandle
 
 
 /* DWS-native: procedure GUIDeleteGroupDataViewer(agrhandle:integer) */
@@ -272,22 +270,21 @@ void __stdcall GUIDeleteGroupDataViewer(int agrhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
-  int iVar3;
+  undefined *puVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,agrhandle);
-  if (iVar2 != 0) {
-    puVar1 = GetDMScriptRoot();
-    iVar3 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-    FUN_005d70d0(*(undefined4 *)(*(int *)(iVar3 + 0xe8) + 0xa4),iVar2);
+  puVar1 = ResolveTaggedHandle(puVar1,agrhandle);
+  if (puVar1 != (undefined *)0x0) {
+    puVar2 = GetDMScriptRoot();
+    puVar2 = GetUIRootManager(*(undefined **)(puVar2 + 0x4c));
+    FUN_005d70d0(*(undefined4 *)(*(int *)(puVar2 + 0xe8) + 0xa4),puVar1);
   }
   return;
 }
 
 
 // --- GUIDeleteGroupDataViewerCurrentSelection  @006790f8  body=84  c=0/4 ---
-//   callees: FUN_005d89a0, FUN_007060d8, FUN_007101f0, GetDMScriptRoot
+//   callees: FUN_005d89a0, GetDMScriptRoot, GetUIRootManager, ResolveTaggedHandle
 
 
 /* DWS-native: procedure GUIDeleteGroupDataViewerCurrentSelection(agrhandle:integer) */
@@ -296,24 +293,23 @@ void __stdcall GUIDeleteGroupDataViewerCurrentSelection(int agrhandle)
 
 {
   undefined *puVar1;
-  undefined4 uVar2;
-  int iVar3;
+  undefined *puVar2;
   
   puVar1 = GetDMScriptRoot();
-  uVar2 = FUN_007060d8(puVar1,agrhandle);
-  puVar1 = GetDMScriptRoot();
-  iVar3 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  if (*(int *)(*(int *)(iVar3 + 0xe8) + 0xf8) != 0) {
-    puVar1 = GetDMScriptRoot();
-    iVar3 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-    FUN_005d89a0(*(undefined4 *)(*(int *)(iVar3 + 0xe8) + 0xf8),uVar2);
+  puVar1 = ResolveTaggedHandle(puVar1,agrhandle);
+  puVar2 = GetDMScriptRoot();
+  puVar2 = GetUIRootManager(*(undefined **)(puVar2 + 0x4c));
+  if (*(int *)(*(int *)(puVar2 + 0xe8) + 0xf8) != 0) {
+    puVar2 = GetDMScriptRoot();
+    puVar2 = GetUIRootManager(*(undefined **)(puVar2 + 0x4c));
+    FUN_005d89a0(*(undefined4 *)(*(int *)(puVar2 + 0xe8) + 0xf8),puVar1);
   }
   return;
 }
 
 
 // --- GUIDeleteGroupDataViewerFixed  @00678e28  body=98  c=0/5 ---
-//   callees: FUN_004260dc, FUN_005d715c, FUN_007060d8, FUN_007101f0, GetDMScriptRoot
+//   callees: FUN_004260dc, FUN_005d715c, GetDMScriptRoot, GetUIRootManager, ResolveTaggedHandle
 
 
 /* DWS-native: procedure GUIDeleteGroupDataViewerFixed(agrhandle:integer) */
@@ -322,19 +318,19 @@ void __stdcall GUIDeleteGroupDataViewerFixed(int agrhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
+  undefined *puVar2;
   int iVar3;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,agrhandle);
-  if (iVar2 != 0) {
-    puVar1 = GetDMScriptRoot();
-    iVar3 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-    iVar2 = FUN_005d715c(*(undefined4 *)(*(int *)(iVar3 + 0xe8) + 0xac),iVar2);
-    if (-1 < iVar2) {
+  puVar1 = ResolveTaggedHandle(puVar1,agrhandle);
+  if (puVar1 != (undefined *)0x0) {
+    puVar2 = GetDMScriptRoot();
+    puVar2 = GetUIRootManager(*(undefined **)(puVar2 + 0x4c));
+    iVar3 = FUN_005d715c(*(undefined4 *)(*(int *)(puVar2 + 0xe8) + 0xac),puVar1);
+    if (-1 < iVar3) {
       puVar1 = GetDMScriptRoot();
-      iVar3 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-      FUN_004260dc(*(undefined4 *)(*(int *)(iVar3 + 0xe8) + 0xac),iVar2);
+      puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+      FUN_004260dc(*(undefined4 *)(*(int *)(puVar1 + 0xe8) + 0xac),iVar3);
     }
   }
   return;
@@ -342,7 +338,7 @@ void __stdcall GUIDeleteGroupDataViewerFixed(int agrhandle)
 
 
 // --- GUIDeleteGroupDataViewerZone  @00678f6c  body=65  c=0/5 ---
-//   callees: FUN_005d7808, FUN_007060d8, FUN_007101f0, GetDMScriptRoot, _TObject_Free
+//   callees: FUN_005d7808, GetDMScriptRoot, GetUIRootManager, ResolveTaggedHandle, _TObject_Free
 
 
 /* DWS-native: procedure GUIDeleteGroupDataViewerZone(agrhandle:integer) */
@@ -351,15 +347,14 @@ void __stdcall GUIDeleteGroupDataViewerZone(int agrhandle)
 
 {
   undefined *puVar1;
-  int iVar2;
-  int iVar3;
+  undefined *puVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,agrhandle);
-  if (iVar2 != 0) {
-    puVar1 = GetDMScriptRoot();
-    iVar3 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-    puVar1 = (undefined *)FUN_005d7808(*(undefined4 *)(*(int *)(iVar3 + 0xe8) + 0xb4),iVar2);
+  puVar1 = ResolveTaggedHandle(puVar1,agrhandle);
+  if (puVar1 != (undefined *)0x0) {
+    puVar2 = GetDMScriptRoot();
+    puVar2 = GetUIRootManager(*(undefined **)(puVar2 + 0x4c));
+    puVar1 = (undefined *)FUN_005d7808(*(undefined4 *)(*(int *)(puVar2 + 0xe8) + 0xb4),puVar1);
     _TObject_Free(puVar1);
   }
   return;
@@ -367,7 +362,7 @@ void __stdcall GUIDeleteGroupDataViewerZone(int agrhandle)
 
 
 // --- GUIDeletePlayerDataViewerZone  @0067b84c  body=101  c=0/5 ---
-//   callees: FUN_005d8fd8, FUN_00706180, FUN_007101f0, GetDMScriptRoot, _TObject_Free
+//   callees: FUN_005d8fd8, GetDMScriptRoot, GetUIRootManager, ValidatePlayerHandle, _TObject_Free
 
 
 /* DWS-native: procedure GUIDeletePlayerDataViewerZone(cplhandle: Integer) */
@@ -380,15 +375,15 @@ void __stdcall GUIDeletePlayerDataViewerZone(int cplhandle)
   int iVar3;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(puVar1,cplhandle);
+  iVar2 = ValidatePlayerHandle(puVar1,cplhandle);
   if (iVar2 != 0) {
     puVar1 = GetDMScriptRoot();
-    iVar3 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-    iVar3 = FUN_005d8fd8(*(undefined4 *)(*(int *)(iVar3 + 0xe8) + 0xb8),iVar2);
+    puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+    iVar3 = FUN_005d8fd8(*(undefined4 *)(*(int *)(puVar1 + 0xe8) + 0xb8),iVar2);
     if (iVar3 != 0) {
       puVar1 = GetDMScriptRoot();
-      iVar3 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-      puVar1 = (undefined *)FUN_005d8fd8(*(undefined4 *)(*(int *)(iVar3 + 0xe8) + 0xb8),iVar2);
+      puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+      puVar1 = (undefined *)FUN_005d8fd8(*(undefined4 *)(*(int *)(puVar1 + 0xe8) + 0xb8),iVar2);
       _TObject_Free(puVar1);
     }
   }
@@ -470,7 +465,7 @@ int __stdcall GUIFindDelayState(char *state)
 
 
 // --- GUIFullClearGroupDataViewer  @00678f14  body=25  c=0/3 ---
-//   callees: FUN_005d8460, FUN_007101f0, GetDMScriptRoot
+//   callees: FUN_005d8460, GetDMScriptRoot, GetUIRootManager
 
 
 /* DWS-native: procedure GUIFullClearGroupDataViewer */
@@ -479,11 +474,10 @@ void __stdcall GUIFullClearGroupDataViewer(void)
 
 {
   undefined *puVar1;
-  int iVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  FUN_005d8460(*(undefined4 *)(iVar2 + 0xe8));
+  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+  FUN_005d8460(*(undefined4 *)(puVar1 + 0xe8));
   return;
 }
 
@@ -754,7 +748,7 @@ void __stdcall GUIResetFonts(void)
 
 
 // --- GUISetupDataViewerZone  @0067bc30  body=131  c=0/2 ---
-//   callees: FUN_007101f0, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetUIRootManager
 
 
 /* DWS-native: procedure GUISetupDataViewerZone(raycastenabled: Boolean; size, offset, step: Float)
@@ -764,20 +758,19 @@ void __stdcall GUISetupDataViewerZone(bool raycastenabled,float size,float offse
 
 {
   undefined *puVar1;
-  int iVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  *(bool *)(*(int *)(*(int *)(iVar2 + 0xe8) + 0xb8) + 0x1c) = raycastenabled;
+  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+  *(bool *)(*(int *)(*(int *)(puVar1 + 0xe8) + 0xb8) + 0x1c) = raycastenabled;
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  *(float *)(*(int *)(*(int *)(iVar2 + 0xe8) + 0xb8) + 0x20) = size;
+  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+  *(float *)(*(int *)(*(int *)(puVar1 + 0xe8) + 0xb8) + 0x20) = size;
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  *(float *)(*(int *)(*(int *)(iVar2 + 0xe8) + 0xb8) + 0x24) = offset;
+  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+  *(float *)(*(int *)(*(int *)(puVar1 + 0xe8) + 0xb8) + 0x24) = offset;
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  *(float *)(*(int *)(*(int *)(iVar2 + 0xe8) + 0xb8) + 0x28) = step;
+  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+  *(float *)(*(int *)(*(int *)(puVar1 + 0xe8) + 0xb8) + 0x28) = step;
   return;
 }
 
@@ -1632,7 +1625,7 @@ bool __stdcall GetGUIMinimapUnderMouse(void)
 
 
 // --- GetGUIMinimapZoom  @0067639c  body=34  c=0/2 ---
-//   callees: FUN_007101f0, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetUIRootManager
 
 
 /* DWS-native: function GetGUIMinimapZoom(): Float */
@@ -1641,11 +1634,10 @@ float __stdcall GetGUIMinimapZoom(void)
 
 {
   undefined *puVar1;
-  int iVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  return *(float *)(*(int *)(iVar2 + 0x11c) + 0x210);
+  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+  return *(float *)(*(int *)(puVar1 + 0x11c) + 0x210);
 }
 
 
@@ -2974,7 +2966,7 @@ void __stdcall SetGUILoadProgressBarActiveName(char *name)
 
 
 // --- SetGUIMinimapZoom  @00676378  body=35  c=0/2 ---
-//   callees: FUN_007101f0, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetUIRootManager
 
 
 /* DWS-native: procedure SetGUIMinimapZoom(zoom: Float) */
@@ -2983,11 +2975,10 @@ void __stdcall SetGUIMinimapZoom(float zoom)
 
 {
   undefined *puVar1;
-  int iVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  *(float *)(*(int *)(iVar2 + 0x11c) + 0x210) = zoom;
+  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+  *(float *)(*(int *)(puVar1 + 0x11c) + 0x210) = zoom;
   return;
 }
 
@@ -3185,7 +3176,7 @@ void __stdcall SetGUIVisibleStretchBrushRender(bool brender)
 
 
 // --- SetGUIVisibleStretchBrushVisualizer  @006769d0  body=143  c=0/8 ---
-//   callees: FUN_00706180, FUN_007415a0, FUN_00742070, FUN_00742a2c, FUN_00795ccc, FUN_00795d20, FUN_00795e18, GetDMScriptRoot
+//   callees: FUN_007415a0, FUN_00742070, FUN_00742a2c, FUN_00795ccc, FUN_00795d20, FUN_00795e18, GetDMScriptRoot, ValidatePlayerHandle
 
 
 /* DWS-native: procedure SetGUIVisibleStretchBrushVisualizer(plhandle: Integer; busetarget: Boolean)
@@ -3203,7 +3194,7 @@ void __stdcall SetGUIVisibleStretchBrushVisualizer(int plhandle,bool busetarget)
   cVar1 = FUN_007415a0(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x68),2);
   if (cVar1 == '\0') {
     puVar2 = GetDMScriptRoot();
-    iVar3 = FUN_00706180(puVar2,plhandle);
+    iVar3 = ValidatePlayerHandle(puVar2,plhandle);
     if (iVar3 == 0) {
       puVar2 = GetDMScriptRoot();
       uVar4 = FUN_00742070(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x68));

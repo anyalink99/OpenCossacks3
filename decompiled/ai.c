@@ -2023,7 +2023,7 @@ void __stdcall SetAIRegionScanObjectsByHandle(int reghnd,bool scanobj)
 
 
 // --- SetAIRegionScanPlayerByHandle  @006af548  body=50  c=0/4 ---
-//   callees: FUN_00706180, FUN_00766dc8, GetDMScriptRoot, ValidateAIRegionHandle
+//   callees: FUN_00766dc8, GetDMScriptRoot, ValidateAIRegionHandle, ValidatePlayerHandle
 
 
 /* DWS-native: procedure SetAIRegionScanPlayerByHandle(const reghnd, plhnd: Integer) */
@@ -2033,14 +2033,14 @@ void __stdcall SetAIRegionScanPlayerByHandle(int reghnd,int plhnd)
 {
   undefined *puVar1;
   int iVar2;
-  undefined4 uVar3;
+  int iVar3;
   
   puVar1 = GetDMScriptRoot();
   iVar2 = ValidateAIRegionHandle(puVar1,reghnd);
   if (iVar2 != 0) {
     puVar1 = GetDMScriptRoot();
-    uVar3 = FUN_00706180(puVar1,plhnd);
-    FUN_00766dc8(iVar2,uVar3);
+    iVar3 = ValidatePlayerHandle(puVar1,plhnd);
+    FUN_00766dc8(iVar2,iVar3);
   }
   return;
 }

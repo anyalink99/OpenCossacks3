@@ -16,7 +16,7 @@
 // =============================================================== //
 
 // --- ClearPlayerGameObjectsByHandle  @00699ccc  body=29  c=0/3 ---
-//   callees: FUN_00706180, FUN_0078edbc, GetDMScriptRoot
+//   callees: FUN_0078edbc, GetDMScriptRoot, ValidatePlayerHandle
 
 
 /* DWS-native: procedure ClearPlayerGameObjectsByHandle(plhandle: Integer) */
@@ -24,12 +24,12 @@
 void __stdcall ClearPlayerGameObjectsByHandle(int plhandle)
 
 {
-  undefined *puVar1;
-  int iVar2;
+  undefined *root;
+  int iVar1;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(puVar1,plhandle);
-  if (iVar2 != 0) {
+  root = GetDMScriptRoot();
+  iVar1 = ValidatePlayerHandle(root,plhandle);
+  if (iVar1 != 0) {
     FUN_0078edbc();
   }
   return;
@@ -170,7 +170,7 @@ CreatePlayerGameObjectHandle
 
 
 // --- CreatePlayerGameObjectHandleByHandle  @00694e10  body=88  c=0/3 ---
-//   callees: FUN_00706180, FUN_0078ec3c, GetDMScriptRoot
+//   callees: FUN_0078ec3c, GetDMScriptRoot, ValidatePlayerHandle
 
 
 /* DWS-native: function CreatePlayerGameObjectHandleByHandle(const playerhandle: Integer; const
@@ -183,31 +183,31 @@ CreatePlayerGameObjectHandleByHandle
           float positionz)
 
 {
-  undefined *puVar1;
+  undefined *root;
+  int iVar1;
   int iVar2;
-  int iVar3;
   float local_10;
   float local_c;
   float local_8;
   
-  puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_00706180(puVar1,playerhandle);
-  iVar3 = 0;
-  if (iVar2 != 0) {
+  root = GetDMScriptRoot();
+  iVar1 = ValidatePlayerHandle(root,playerhandle);
+  iVar2 = 0;
+  if (iVar1 != 0) {
     local_10 = positionx;
     local_c = positiony;
     local_8 = positionz;
-    iVar2 = FUN_0078ec3c(iVar2,racename,basename,0,0,0,0,0,0,0,&local_10);
-    if (iVar2 != 0) {
-      iVar3 = iVar2;
+    iVar1 = FUN_0078ec3c(iVar1,racename,basename,0,0,0,0,0,0,0,&local_10);
+    if (iVar1 != 0) {
+      iVar2 = iVar1;
     }
   }
-  return iVar3;
+  return iVar2;
 }
 
 
 // --- GetPlayerGameObjectsCountByHandle  @00696294  body=51  c=0/4 ---
-//   callees: FUN_00706180, FUN_0078edec, GetDMScriptRoot, GetPlayersCollection
+//   callees: FUN_0078edec, GetDMScriptRoot, GetPlayersCollection, ValidatePlayerHandle
 
 
 /* DWS-native: function GetPlayerGameObjectsCountByHandle(playerhandle: Integer): Integer */
@@ -224,7 +224,7 @@ int __stdcall GetPlayerGameObjectsCountByHandle(int playerhandle)
   puVar1 = GetPlayersCollection(puVar1);
   if (puVar1 != (undefined *)0x0) {
     puVar1 = GetDMScriptRoot();
-    iVar2 = FUN_00706180(puVar1,playerhandle);
+    iVar2 = ValidatePlayerHandle(puVar1,playerhandle);
     if (iVar2 != 0) {
       iVar3 = FUN_0078edec();
     }

@@ -51,7 +51,7 @@ int __stdcall CountGroup(char *playername)
 
 
 // --- CountGroupByHandle  @00660e50  body=54  c=0/4 ---
-//   callees: FUN_00425ddc, FUN_00706180, GetDMScriptRoot, GetPlayersCollection
+//   callees: FUN_00425ddc, GetDMScriptRoot, GetPlayersCollection, ValidatePlayerHandle
 
 
 /* DWS-native: function CountGroupByHandle(playerhandle: Integer): Integer */
@@ -69,7 +69,7 @@ int __stdcall CountGroupByHandle(int playerhandle)
   }
   else {
     puVar1 = GetDMScriptRoot();
-    iVar2 = FUN_00706180(puVar1,playerhandle);
+    iVar2 = ValidatePlayerHandle(puVar1,playerhandle);
   }
   if (iVar2 == 0) {
     iVar2 = 0;

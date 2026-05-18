@@ -687,7 +687,7 @@ int __stdcall EditorGetCaptureMode(void)
 
 
 // --- EditorGetWorldViewerCollisionColor  @005fb4d4  body=127  c=0/2 ---
-//   callees: FUN_007101f0, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetUIRootManager
 
 
 /* DWS-native: procedure EditorGetWorldViewerCollisionColor(var r, g, b, a: Float) */
@@ -696,26 +696,25 @@ void __stdcall EditorGetWorldViewerCollisionColor(float *r,float g,float b,float
 
 {
   undefined *puVar1;
-  int iVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  *r = *(float *)(*(int *)(iVar2 + 0xd8) + 0xb0);
+  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+  *r = *(float *)(*(int *)(puVar1 + 0xd8) + 0xb0);
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  *(undefined4 *)g = *(undefined4 *)(*(int *)(iVar2 + 0xd8) + 0xb4);
+  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+  *(undefined4 *)g = *(undefined4 *)(*(int *)(puVar1 + 0xd8) + 0xb4);
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  *(undefined4 *)b = *(undefined4 *)(*(int *)(iVar2 + 0xd8) + 0xb8);
+  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+  *(undefined4 *)b = *(undefined4 *)(*(int *)(puVar1 + 0xd8) + 0xb8);
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  *(undefined4 *)a = *(undefined4 *)(*(int *)(iVar2 + 0xd8) + 0xbc);
+  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+  *(undefined4 *)a = *(undefined4 *)(*(int *)(puVar1 + 0xd8) + 0xbc);
   return;
 }
 
 
 // --- EditorGetWorldViewerCollisionOffset  @005fb444  body=34  c=0/2 ---
-//   callees: FUN_007101f0, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetUIRootManager
 
 
 /* DWS-native: function EditorGetWorldViewerCollisionOffset: Float */
@@ -724,16 +723,15 @@ float __stdcall EditorGetWorldViewerCollisionOffset(void)
 
 {
   undefined *puVar1;
-  int iVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  return *(float *)(*(int *)(iVar2 + 0xd8) + 0xac);
+  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+  return *(float *)(*(int *)(puVar1 + 0xd8) + 0xac);
 }
 
 
 // --- EditorGetWorldViewerCollisionVisible  @005fb3c4  body=26  c=0/2 ---
-//   callees: FUN_007101f0, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetUIRootManager
 
 
 /* DWS-native: function EditorGetWorldViewerCollisionVisible: Boolean */
@@ -742,16 +740,15 @@ bool __stdcall EditorGetWorldViewerCollisionVisible(void)
 
 {
   undefined *puVar1;
-  int iVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  return (bool)*(undefined1 *)(*(int *)(iVar2 + 0xd8) + 0xd8);
+  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+  return (bool)*(undefined1 *)(*(int *)(puVar1 + 0xd8) + 0xd8);
 }
 
 
 // --- EditorGetWorldViewerTopologyColor  @005fb594  body=127  c=0/2 ---
-//   callees: FUN_007101f0, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetUIRootManager
 
 
 /* DWS-native: procedure EditorGetWorldViewerTopologyColor(var r, g, b, a: Float) */
@@ -760,26 +757,25 @@ void __stdcall EditorGetWorldViewerTopologyColor(float *r,float g,float b,float 
 
 {
   undefined *puVar1;
-  int iVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  *r = *(float *)(*(int *)(iVar2 + 0xd8) + 200);
+  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+  *r = *(float *)(*(int *)(puVar1 + 0xd8) + 200);
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  *(undefined4 *)g = *(undefined4 *)(*(int *)(iVar2 + 0xd8) + 0xcc);
+  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+  *(undefined4 *)g = *(undefined4 *)(*(int *)(puVar1 + 0xd8) + 0xcc);
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  *(undefined4 *)b = *(undefined4 *)(*(int *)(iVar2 + 0xd8) + 0xd0);
+  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+  *(undefined4 *)b = *(undefined4 *)(*(int *)(puVar1 + 0xd8) + 0xd0);
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  *(undefined4 *)a = *(undefined4 *)(*(int *)(iVar2 + 0xd8) + 0xd4);
+  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+  *(undefined4 *)a = *(undefined4 *)(*(int *)(puVar1 + 0xd8) + 0xd4);
   return;
 }
 
 
 // --- EditorGetWorldViewerTopologyOffset  @005fb48c  body=34  c=0/2 ---
-//   callees: FUN_007101f0, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetUIRootManager
 
 
 /* DWS-native: function EditorGetWorldViewerTopologyOffset: Float */
@@ -788,16 +784,15 @@ float __stdcall EditorGetWorldViewerTopologyOffset(void)
 
 {
   undefined *puVar1;
-  int iVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  return *(float *)(*(int *)(iVar2 + 0xd8) + 0xc4);
+  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+  return *(float *)(*(int *)(puVar1 + 0xd8) + 0xc4);
 }
 
 
 // --- EditorGetWorldViewerTopologyVisible  @005fb404  body=26  c=0/2 ---
-//   callees: FUN_007101f0, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetUIRootManager
 
 
 /* DWS-native: function EditorGetWorldViewerTopologyVisible: Boolean */
@@ -806,16 +801,15 @@ bool __stdcall EditorGetWorldViewerTopologyVisible(void)
 
 {
   undefined *puVar1;
-  int iVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  return (bool)*(undefined1 *)(*(int *)(iVar2 + 0xd8) + 0xd9);
+  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+  return (bool)*(undefined1 *)(*(int *)(puVar1 + 0xd8) + 0xd9);
 }
 
 
 // --- EditorGetWorldViewerVisible  @005fb388  body=23  c=0/2 ---
-//   callees: FUN_007101f0, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetUIRootManager
 
 
 /* DWS-native: function EditorGetWorldViewerVisible: Boolean */
@@ -824,11 +818,10 @@ bool __stdcall EditorGetWorldViewerVisible(void)
 
 {
   undefined *puVar1;
-  int iVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  return (bool)*(undefined1 *)(*(int *)(iVar2 + 0xd8) + 100);
+  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+  return (bool)*(undefined1 *)(*(int *)(puVar1 + 0xd8) + 100);
 }
 
 
@@ -1190,7 +1183,7 @@ void __stdcall EditorSetWindowSize(int left,int top,int width,int height)
 
 
 // --- EditorSetWorldViewerCollisionColor  @005fb554  body=61  c=0/4 ---
-//   callees: FUN_004a21e8, FUN_007101f0, FUN_00777604, GetDMScriptRoot
+//   callees: FUN_004a21e8, FUN_00777604, GetDMScriptRoot, GetUIRootManager
 
 
 /* DWS-native: procedure EditorSetWorldViewerCollisionColor(r, g, b, a: Float) */
@@ -1199,23 +1192,22 @@ void __stdcall EditorSetWorldViewerCollisionColor(float r,float g,float b,float 
 
 {
   undefined *puVar1;
-  int iVar2;
   undefined4 in_ECX;
   undefined4 in_EDX;
-  undefined1 *puVar3;
+  undefined1 *puVar2;
   undefined1 local_14 [16];
   
   FUN_004a21e8(local_14,in_EDX,in_ECX,a,b,g,r);
-  puVar3 = local_14;
+  puVar2 = local_14;
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  FUN_00777604(*(undefined4 *)(iVar2 + 0xd8),puVar3);
+  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+  FUN_00777604(*(undefined4 *)(puVar1 + 0xd8),puVar2);
   return;
 }
 
 
 // --- EditorSetWorldViewerCollisionOffset  @005fb468  body=34  c=0/3 ---
-//   callees: FUN_007101f0, FUN_007775f4, GetDMScriptRoot
+//   callees: FUN_007775f4, GetDMScriptRoot, GetUIRootManager
 
 
 /* DWS-native: procedure EditorSetWorldViewerCollisionOffset(val: Float) */
@@ -1224,21 +1216,18 @@ void __stdcall EditorSetWorldViewerCollisionOffset(float val)
 
 {
   undefined *puVar1;
-  int iVar2;
   undefined4 extraout_ECX;
-  undefined4 extraout_ECX_00;
   undefined4 extraout_EDX;
-  undefined4 extraout_EDX_00;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c),extraout_EDX,extraout_ECX,val);
-  FUN_007775f4(*(undefined4 *)(iVar2 + 0xd8),extraout_EDX_00,extraout_ECX_00,val);
+  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+  FUN_007775f4(*(undefined4 *)(puVar1 + 0xd8),extraout_EDX,extraout_ECX,val);
   return;
 }
 
 
 // --- EditorSetWorldViewerCollisionVisible  @005fb3e0  body=35  c=0/2 ---
-//   callees: FUN_007101f0, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetUIRootManager
 
 
 /* DWS-native: procedure EditorSetWorldViewerCollisionVisible(val: Boolean) */
@@ -1247,17 +1236,16 @@ void __stdcall EditorSetWorldViewerCollisionVisible(bool val)
 
 {
   undefined *puVar1;
-  int iVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  *(bool *)(*(int *)(iVar2 + 0xd8) + 0xd8) = val;
+  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+  *(bool *)(*(int *)(puVar1 + 0xd8) + 0xd8) = val;
   return;
 }
 
 
 // --- EditorSetWorldViewerTopologyColor  @005fb614  body=61  c=0/4 ---
-//   callees: FUN_004a21e8, FUN_007101f0, FUN_00777634, GetDMScriptRoot
+//   callees: FUN_004a21e8, FUN_00777634, GetDMScriptRoot, GetUIRootManager
 
 
 /* DWS-native: procedure EditorSetWorldViewerTopologyColor(r, g, b, a: Float) */
@@ -1266,23 +1254,22 @@ void __stdcall EditorSetWorldViewerTopologyColor(float r,float g,float b,float a
 
 {
   undefined *puVar1;
-  int iVar2;
   undefined4 in_ECX;
   undefined4 in_EDX;
-  undefined1 *puVar3;
+  undefined1 *puVar2;
   undefined1 local_14 [16];
   
   FUN_004a21e8(local_14,in_EDX,in_ECX,a,b,g,r);
-  puVar3 = local_14;
+  puVar2 = local_14;
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  FUN_00777634(*(undefined4 *)(iVar2 + 0xd8),puVar3);
+  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+  FUN_00777634(*(undefined4 *)(puVar1 + 0xd8),puVar2);
   return;
 }
 
 
 // --- EditorSetWorldViewerTopologyOffset  @005fb4b0  body=34  c=0/3 ---
-//   callees: FUN_007101f0, FUN_00777624, GetDMScriptRoot
+//   callees: FUN_00777624, GetDMScriptRoot, GetUIRootManager
 
 
 /* DWS-native: procedure EditorSetWorldViewerTopologyOffset(val: Float) */
@@ -1291,21 +1278,18 @@ void __stdcall EditorSetWorldViewerTopologyOffset(float val)
 
 {
   undefined *puVar1;
-  int iVar2;
   undefined4 extraout_ECX;
-  undefined4 extraout_ECX_00;
   undefined4 extraout_EDX;
-  undefined4 extraout_EDX_00;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c),extraout_EDX,extraout_ECX,val);
-  FUN_00777624(*(undefined4 *)(iVar2 + 0xd8),extraout_EDX_00,extraout_ECX_00,val);
+  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+  FUN_00777624(*(undefined4 *)(puVar1 + 0xd8),extraout_EDX,extraout_ECX,val);
   return;
 }
 
 
 // --- EditorSetWorldViewerTopologyVisible  @005fb420  body=35  c=0/2 ---
-//   callees: FUN_007101f0, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetUIRootManager
 
 
 /* DWS-native: procedure EditorSetWorldViewerTopologyVisible(val: Boolean) */
@@ -1314,17 +1298,16 @@ void __stdcall EditorSetWorldViewerTopologyVisible(bool val)
 
 {
   undefined *puVar1;
-  int iVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  *(bool *)(*(int *)(iVar2 + 0xd8) + 0xd9) = val;
+  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+  *(bool *)(*(int *)(puVar1 + 0xd8) + 0xd9) = val;
   return;
 }
 
 
 // --- EditorSetWorldViewerVisible  @005fb3a0  body=34  c=0/2 ---
-//   callees: FUN_007101f0, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetUIRootManager
 
 
 /* DWS-native: procedure EditorSetWorldViewerVisible(val: Boolean) */
@@ -1333,11 +1316,10 @@ void __stdcall EditorSetWorldViewerVisible(bool val)
 
 {
   undefined *puVar1;
-  int iVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  (**(code **)(**(int **)(iVar2 + 0xd8) + 0x38))(*(int **)(iVar2 + 0xd8),val);
+  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+  (**(code **)(**(int **)(puVar1 + 0xd8) + 0x38))(*(int **)(puVar1 + 0xd8),val);
   return;
 }
 

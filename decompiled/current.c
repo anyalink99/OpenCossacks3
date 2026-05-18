@@ -190,7 +190,7 @@ int __stdcall GetCurrentGameMapType(void)
 
 
 // --- GetCurrentHDRIndex  @006af940  body=26  c=0/2 ---
-//   callees: FUN_007101f0, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetUIRootManager
 
 
 /* DWS-native: function GetCurrentHDRIndex: Integer */
@@ -199,11 +199,10 @@ int __stdcall GetCurrentHDRIndex(void)
 
 {
   undefined *puVar1;
-  int iVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  return *(int *)(*(int *)(*(int *)(iVar2 + 0x148) + 0x68) + 8);
+  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+  return *(int *)(*(int *)(*(int *)(puVar1 + 0x148) + 0x68) + 8);
 }
 
 
@@ -264,7 +263,7 @@ void __stdcall GetCurrentMouseWorldCoord(float *arayx,float arayy,float arayz)
 
 
 // --- GetCurrentPHDRIndex  @006af984  body=26  c=0/2 ---
-//   callees: FUN_007101f0, GetDMScriptRoot
+//   callees: GetDMScriptRoot, GetUIRootManager
 
 
 /* DWS-native: function GetCurrentPHDRIndex: Integer */
@@ -273,11 +272,10 @@ int __stdcall GetCurrentPHDRIndex(void)
 
 {
   undefined *puVar1;
-  int iVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  return *(int *)(*(int *)(*(int *)(iVar2 + 0x148) + 0x68) + 8);
+  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+  return *(int *)(*(int *)(*(int *)(puVar1 + 0x148) + 0x68) + 8);
 }
 
 
@@ -612,7 +610,7 @@ void __stdcall SetCurrentGameMapType(int val)
 
 
 // --- SetCurrentHDRIndex  @006af918  body=37  c=0/3 ---
-//   callees: FUN_005d61b0, FUN_007101f0, GetDMScriptRoot
+//   callees: FUN_005d61b0, GetDMScriptRoot, GetUIRootManager
 
 
 /* DWS-native: procedure SetCurrentHDRIndex(hdrindex: Integer) */
@@ -621,17 +619,16 @@ void __stdcall SetCurrentHDRIndex(int hdrindex)
 
 {
   undefined *puVar1;
-  int iVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  FUN_005d61b0(*(undefined4 *)(*(int *)(iVar2 + 0x148) + 0x68),hdrindex);
+  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+  FUN_005d61b0(*(undefined4 *)(*(int *)(puVar1 + 0x148) + 0x68),hdrindex);
   return;
 }
 
 
 // --- SetCurrentPHDRIndex  @006af95c  body=37  c=0/3 ---
-//   callees: FUN_005d61b0, FUN_007101f0, GetDMScriptRoot
+//   callees: FUN_005d61b0, GetDMScriptRoot, GetUIRootManager
 
 
 /* DWS-native: procedure SetCurrentPHDRIndex(phdrindex: Integer) */
@@ -640,11 +637,10 @@ void __stdcall SetCurrentPHDRIndex(int phdrindex)
 
 {
   undefined *puVar1;
-  int iVar2;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007101f0(*(undefined4 *)(puVar1 + 0x4c));
-  FUN_005d61b0(*(undefined4 *)(*(int *)(iVar2 + 0x148) + 0x68),phdrindex);
+  puVar1 = GetUIRootManager(*(undefined **)(puVar1 + 0x4c));
+  FUN_005d61b0(*(undefined4 *)(*(int *)(puVar1 + 0x148) + 0x68),phdrindex);
   return;
 }
 

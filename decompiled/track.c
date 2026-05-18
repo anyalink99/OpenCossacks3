@@ -440,7 +440,7 @@ char * __stdcall GetTrackNodeNameByIndex(int index)
 
 
 // --- GetTrackNodeNeighbourHandleByHandleByIndex  @0068a8cc  body=43  c=0/3 ---
-//   callees: FUN_00424d50, FUN_007063ac, GetDMScriptRoot
+//   callees: FUN_007063ac, GetDMScriptRoot, _TList_GetItem
 
 
 /* DWS-native: function GetTrackNodeNeighbourHandleByHandleByIndex(const tnhandle, index : Integer)
@@ -455,12 +455,12 @@ int __stdcall GetTrackNodeNeighbourHandleByHandleByIndex(int tnhandle,int index)
   puVar1 = GetDMScriptRoot();
   iVar2 = FUN_007063ac(puVar1,tnhandle);
   if (iVar2 == 0) {
-    iVar2 = 0;
+    puVar1 = (undefined *)0x0;
   }
   else {
-    iVar2 = FUN_00424d50(*(undefined4 *)(iVar2 + 0x28),index);
+    puVar1 = _TList_GetItem(*(undefined **)(iVar2 + 0x28),index);
   }
-  return iVar2;
+  return (int)puVar1;
 }
 
 

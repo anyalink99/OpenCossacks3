@@ -294,7 +294,7 @@ int __stdcall GetStretchGameObject(void)
 
 
 // --- GetStretchGridValueByGroupHandle  @006ab320  body=217  c=0/5 ---
-//   callees: FUN_00406b7c, FUN_007060d8, FUN_00742070, FUN_0079ac88, GetDMScriptRoot
+//   callees: FUN_00406b7c, FUN_00742070, FUN_0079ac88, GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: function GetStretchGridValueByGroupHandle(grhandle, row, col: Integer): Boolean */
@@ -303,42 +303,42 @@ bool __stdcall GetStretchGridValueByGroupHandle(int grhandle,int row,int col)
 
 {
   undefined *puVar1;
-  int iVar2;
+  undefined *puVar2;
   int iVar3;
   int iVar4;
   int iVar5;
   int iVar6;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  if (iVar2 != 0) {
-    puVar1 = GetDMScriptRoot();
-    iVar3 = FUN_00742070(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x68));
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  if (puVar1 != (undefined *)0x0) {
+    puVar2 = GetDMScriptRoot();
+    iVar3 = FUN_00742070(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x68));
     iVar6 = *(int *)(*(int *)(iVar3 + 0xa0) + 0xc);
     if (-1 < iVar6) {
       iVar6 = iVar6 + 1;
       iVar5 = 0;
       do {
         iVar4 = FUN_0079ac88(*(undefined4 *)(iVar3 + 0xa0),iVar5);
-        if (*(int *)(iVar4 + 4) == iVar2) {
+        if (*(undefined **)(iVar4 + 4) == puVar1) {
           if (row < 0) {
             return false;
           }
-          iVar2 = FUN_0079ac88(*(undefined4 *)(iVar3 + 0xa0),iVar5);
-          iVar2 = FUN_00406b7c(*(undefined4 *)(iVar2 + 0x6c));
-          if (iVar2 < row) {
+          iVar6 = FUN_0079ac88(*(undefined4 *)(iVar3 + 0xa0),iVar5);
+          iVar6 = FUN_00406b7c(*(undefined4 *)(iVar6 + 0x6c));
+          if (iVar6 < row) {
             return false;
           }
           if (col < 0) {
             return false;
           }
-          iVar2 = FUN_0079ac88(*(undefined4 *)(iVar3 + 0xa0),iVar5);
-          iVar2 = FUN_00406b7c(*(undefined4 *)(*(int *)(iVar2 + 0x6c) + row * 4));
-          if (iVar2 < col) {
+          iVar6 = FUN_0079ac88(*(undefined4 *)(iVar3 + 0xa0),iVar5);
+          iVar6 = FUN_00406b7c(*(undefined4 *)(*(int *)(iVar6 + 0x6c) + row * 4));
+          if (iVar6 < col) {
             return false;
           }
-          iVar2 = FUN_0079ac88(*(undefined4 *)(iVar3 + 0xa0),iVar5);
-          return (bool)*(undefined1 *)(*(int *)(*(int *)(iVar2 + 0x6c) + row * 4) + col);
+          iVar6 = FUN_0079ac88(*(undefined4 *)(iVar3 + 0xa0),iVar5);
+          return (bool)*(undefined1 *)(*(int *)(*(int *)(iVar6 + 0x6c) + row * 4) + col);
         }
         iVar5 = iVar5 + 1;
         iVar6 = iVar6 + -1;
@@ -602,7 +602,7 @@ void __stdcall SetStretchBrushUseGrid(bool value)
 
 
 // --- SetStretchGridValueByGroupHandle  @006ab3fc  body=207  c=0/5 ---
-//   callees: FUN_00406b7c, FUN_007060d8, FUN_00742070, FUN_0079ac88, GetDMScriptRoot
+//   callees: FUN_00406b7c, FUN_00742070, FUN_0079ac88, GetDMScriptRoot, ResolveTaggedHandle
 
 
 /* DWS-native: procedure SetStretchGridValueByGroupHandle(grhandle, row, col: Integer; val: Boolean)
@@ -612,42 +612,42 @@ void __stdcall SetStretchGridValueByGroupHandle(int grhandle,int row,int col,boo
 
 {
   undefined *puVar1;
-  int iVar2;
+  undefined *puVar2;
   int iVar3;
   int iVar4;
   int iVar5;
   int iVar6;
   
   puVar1 = GetDMScriptRoot();
-  iVar2 = FUN_007060d8(puVar1,grhandle);
-  if (iVar2 != 0) {
-    puVar1 = GetDMScriptRoot();
-    iVar3 = FUN_00742070(*(undefined4 *)(*(int *)(puVar1 + 0x4c) + 0x68));
+  puVar1 = ResolveTaggedHandle(puVar1,grhandle);
+  if (puVar1 != (undefined *)0x0) {
+    puVar2 = GetDMScriptRoot();
+    iVar3 = FUN_00742070(*(undefined4 *)(*(int *)(puVar2 + 0x4c) + 0x68));
     iVar6 = *(int *)(*(int *)(iVar3 + 0xa0) + 0xc);
     if (-1 < iVar6) {
       iVar6 = iVar6 + 1;
       iVar5 = 0;
       do {
         iVar4 = FUN_0079ac88(*(undefined4 *)(iVar3 + 0xa0),iVar5);
-        if (*(int *)(iVar4 + 4) == iVar2) {
+        if (*(undefined **)(iVar4 + 4) == puVar1) {
           if (row < 0) {
             return;
           }
-          iVar2 = FUN_0079ac88(*(undefined4 *)(iVar3 + 0xa0),iVar5);
-          iVar2 = FUN_00406b7c(*(undefined4 *)(iVar2 + 0x6c));
-          if (iVar2 < row) {
+          iVar6 = FUN_0079ac88(*(undefined4 *)(iVar3 + 0xa0),iVar5);
+          iVar6 = FUN_00406b7c(*(undefined4 *)(iVar6 + 0x6c));
+          if (iVar6 < row) {
             return;
           }
           if (col < 0) {
             return;
           }
-          iVar2 = FUN_0079ac88(*(undefined4 *)(iVar3 + 0xa0),iVar5);
-          iVar2 = FUN_00406b7c(*(undefined4 *)(*(int *)(iVar2 + 0x6c) + row * 4));
-          if (iVar2 < col) {
+          iVar6 = FUN_0079ac88(*(undefined4 *)(iVar3 + 0xa0),iVar5);
+          iVar6 = FUN_00406b7c(*(undefined4 *)(*(int *)(iVar6 + 0x6c) + row * 4));
+          if (iVar6 < col) {
             return;
           }
-          iVar2 = FUN_0079ac88(*(undefined4 *)(iVar3 + 0xa0),iVar5);
-          *(bool *)(*(int *)(*(int *)(iVar2 + 0x6c) + row * 4) + col) = val;
+          iVar6 = FUN_0079ac88(*(undefined4 *)(iVar3 + 0xa0),iVar5);
+          *(bool *)(*(int *)(*(int *)(iVar6 + 0x6c) + row * 4) + col) = val;
           return;
         }
         iVar5 = iVar5 + 1;
