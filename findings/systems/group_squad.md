@@ -191,12 +191,12 @@ action имеет per-name typed values:
 
 ## Перекрёстные ссылки
 
-- `findings/state_machine.md` — group имеет свой SM
+- `findings/systems/state_machine.md` — group имеет свой SM
   (`GroupSMHandle / GroupSMHandleByRaceInd`), используется для
   group action handler'ов.
-- `findings/ai_region.md` — AIRegion отслеживает Groups (`GetAIRegionCountOfGroups`)
+- `findings/systems/ai_region.md` — AIRegion отслеживает Groups (`GetAIRegionCountOfGroups`)
   и реагирует на их движение.
-- `findings/behaviour_components.md` — group по структуре похожа на
+- `findings/systems/behaviour_components.md` — group по структуре похожа на
   большой Behaviour, но это отдельная архитектура с собственным API.
 - Публичный `internals/engine/rtti_class_map.md` — `TGroup*` классы.
 - Публичный `docs/recon/world/combat/formations.md` — поведенческий

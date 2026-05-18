@@ -150,9 +150,9 @@
 
 ## Перекрёстные ссылки
 
-- `findings/state_machine.md` — AIRegion использует SM для handler'ов
+- `findings/systems/state_machine.md` — AIRegion использует SM для handler'ов
   (OnInclude/Declude/Notify/Progress).
-- `findings/engine_overview.md` §2.5 — AIRegion упомянут как одна из
+- `findings/meta/engine_overview.md` §2.5 — AIRegion упомянут как одна из
   трёх параллельных систем (GameObject / LibActor / AIRegion).
 - Публичный `internals/engine/rtti_class_map.md` — `TXAIRegion*` (5
   классов) — RTTI-карта.

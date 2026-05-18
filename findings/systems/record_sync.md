@@ -221,7 +221,7 @@ value = minfloat + (raw / 65535.0) * (maxfloat - minfloat)
   декомпиляцией.
 - Публичный `internals/data/replay_format.md` — формат `.osw`-файла,
   который теперь понятен на уровне источника (буфер `RecordManager`).
-- `findings/state_machine.md` — RecordCustom использует SM как
+- `findings/systems/state_machine.md` — RecordCustom использует SM как
   context (`Begin(state: String)`).
-- `findings/struct_layouts.md` — `+0x4c → +0x6c` это RecordManager
+- `findings/meta/struct_layouts.md` — `+0x4c → +0x6c` это RecordManager
   chain.

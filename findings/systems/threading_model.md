@@ -194,7 +194,7 @@ Lake и т.п.), потому что main thread — bottleneck.
 
 ## Перекрёстные ссылки
 
-- `findings/pathfinding.md` — детали PathDataWorker'ов на high level.
-- `findings/collision_and_cadencer.md` — main thread'ный cadencer.
+- `findings/systems/pathfinding.md` — детали PathDataWorker'ов на high level.
+- `findings/systems/collision_and_cadencer.md` — main thread'ный cadencer.
 - Public `internals/engine/native_api.md` — DWS API для контроля
   pathfind-пула (PathDataThread*).

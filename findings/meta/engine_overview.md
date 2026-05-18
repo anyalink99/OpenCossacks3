@@ -218,7 +218,7 @@ Singleton по адресу из `FUN_00705944`. Главные ветки в н
 
 ### 5.2. RNG (13 native, **разобрано полностью**)
 
-См. `findings/rng_implementation.md`. Кратко:
+См. `findings/systems/rng_implementation.md`. Кратко:
 - Глобальный 64-битный seed в `DAT_009048d4/d8` (= `System.RandSeed`).
 - Два map-seed'а внутри GameManager.
 - `Random` и `RandomExt` — два алгоритма, один и тот же seed.
@@ -302,11 +302,11 @@ AI-стратегии боя для формаций: `Classic`, `Deep`, `LeftFl
 
 ## 8. Что почитать дальше внутри этого репо
 
-- `findings/decompilation_handbook.md` — практическое руководство по
+- `findings/meta/decompilation_handbook.md` — практическое руководство по
   процессу декомпиляции: как формулировать запросы, что писать в
   request-файл, как интерпретировать output, какие конкретно идиомы
   Delphi/Ghidra мы видим.
-- `findings/rng_implementation.md` — образец «закрытой» темы: пример
+- `findings/systems/rng_implementation.md` — образец «закрытой» темы: пример
   того, как маленький, тематически ограниченный набор декомпиляций
   даёт цельную модель подсистемы.
 

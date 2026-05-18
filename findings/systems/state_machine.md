@@ -155,7 +155,7 @@ SM. Используются для констант, общих счётчик�
    `RandomExt`, `SetPlayerResource` и т. п. Это значит, что SM как
    интерпретатор знает, что такое DWS-native. Цепочка: SM-state →
    bytecode-op → call DWS-native (через паттерн регистрации, который
-   мы документировали в `engine_overview.md` §3). Это уже механизм
+   мы документировали в `../meta/engine_overview.md` §3). Это уже механизм
    DWS-engine, не самой SM.
 
 2. **Где живут per-unit SM-state'ы в памяти?** Гипотеза: внутри
@@ -171,7 +171,7 @@ SM. Используются для констант, общих счётчик�
 
 ## Перекрёстные ссылки
 
-- `findings/engine_overview.md` §2.1 — общий singleton GameManager (теперь DMScriptRoot)
-- `findings/struct_layouts.md` — layout DMScriptRoot
+- `findings/meta/engine_overview.md` §2.1 — общий singleton GameManager (теперь DMScriptRoot)
+- `findings/meta/struct_layouts.md` — layout DMScriptRoot
 - `decompiled/state/machine.c` — все 74 функции
 - Публичный `internals/scripts/structure.md` — общая структура DMScript из открытых исходников

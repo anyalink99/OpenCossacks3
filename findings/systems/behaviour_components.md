@@ -149,7 +149,7 @@ GO). `FUN_004cc40c` — `_GameObjectHasBehaviours` (boolean check).
 
 - Публичный `internals/engine/rtti_class_map.md` — `TXBehaviour*` (22
   класса) — полный список classes.
-- `findings/struct_layouts.md` — `+0x4c → ?` поле в behaviour'ах
+- `findings/meta/struct_layouts.md` — `+0x4c → ?` поле в behaviour'ах
   (хранится в TBehaviour.+7).
-- `findings/state_machine.md` — Behaviour может содержать SM, к которому
+- `findings/systems/state_machine.md` — Behaviour может содержать SM, к которому
   обращается через property `state_machine_handle` (гипотеза).

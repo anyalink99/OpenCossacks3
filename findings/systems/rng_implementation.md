@@ -254,6 +254,6 @@ by handle → вернуть некоторое float-поле игрока`. Э
   RNG-хранилищ.
 - Публичный `internals/engine/determinism_audit.md` §1 — короткое
   упоминание, что seed'ы у `Random` и `RandomExt` разные.
-- `cleanup_log.md` — журнал cleanup-проходов с self-correction
+- `../meta/cleanup_log.md` — журнал cleanup-проходов с self-correction
   history.
 - `decompiled/rng/` — сырые `.c`-файлы по адресам в этой статье.

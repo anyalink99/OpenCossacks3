@@ -206,16 +206,16 @@ CameraTrack — это **последовательность waypoint'ов**, �
 2. **Точные значения `ControlMode`, `MovementMode`** — нужно глянуть
    call sites в скриптах либо в реальных вызовах в game-script'ах.
 3. **Влияет ли камера на gameplay-RNG?** Если `OnCameraRotate` event
-   (см. `findings/gui_event_dispatch.md`) триггерит SM-state, который
+   (см. `findings/systems/gui_event_dispatch.md`) триггерит SM-state, который
    зовёт `Random()` — это потенциальный sync-bug в multiplayer.
 4. **DynCamera + ElasticCamera** — детальный разбор моделей, если будет
    интересно для модов.
 
 ## Перекрёстные ссылки
 
-- `findings/gui_event_dispatch.md` — `OnCameraRotate`, `OnCameraDistance`
+- `findings/systems/gui_event_dispatch.md` — `OnCameraRotate`, `OnCameraDistance`
   events дают скриптам перехватить ввод камеры.
-- `findings/struct_layouts.md` — submanager имеет 3 camera-related
+- `findings/meta/struct_layouts.md` — submanager имеет 3 camera-related
   поля, не задокументированы.
 - Публичный `internals/engine/animation_system.md` — animation system
   работает с камерой через ту же `.aaf`/`.acl` модель.

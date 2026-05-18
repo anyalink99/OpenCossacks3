@@ -63,16 +63,16 @@ Topology phases). Покрытие: 5732 → 5769 (+37).
 - DecompileAll прогнан дважды для refresh.
 
 **Findings docs (новые/обновлённые):**
-- `findings/global_state.md` — навигационный хаб DMScriptRoot +
+- `findings/meta/global_state.md` — навигационный хаб DMScriptRoot +
   DAT-globals + VMT-адреса; footnote про TdwsUnit framework (по
   DWScript source `dwsComp.pas`).
-- `findings/vtables.md` — описание заполненных + skeleton vtable
+- `findings/meta/vtables.md` — описание заполненных + skeleton vtable
   struct'ов.
-- `findings/data_globals_registry.md` — roadmap для именования globals.
-- `findings/decompilation_handbook.md` §11 — методология именования
+- `findings/meta/data_globals_registry.md` — roadmap для именования globals.
+- `findings/meta/decompilation_handbook.md` §11 — методология именования
   FUN_xxx (6 сигналов, anti-patterns, iteration policy).
-- `findings/threading_model.md`, `findings/collision_and_cadencer.md`,
-  `findings/pathfinding.md` (extended) — три тематических deep-dive'а
+- `findings/systems/threading_model.md`, `findings/systems/collision_and_cadencer.md`,
+  `findings/systems/pathfinding.md` (extended) — три тематических deep-dive'а
   закрыли вопросы по нагрузке ядер, quantum tunneling, юнитам в воду.
 
 ### Что НЕ удалось
@@ -170,7 +170,7 @@ seed'ом `DAT_009048d4`. То есть `Random()` и `RandomExt()` действ
 **на разных seed'ах**, как и говорила оригинальная модель.
 
 **Откат и финальная версия:**
-- Публичный `rng_implementation.md`: убраны «Поправлено по RE»-блоки в
+- Публичный `../systems/rng_implementation.md`: убраны «Поправлено по RE»-блоки в
   §3, §4, §7, §8. Восстановлена корректная модель «4 независимых
   seed-хранилища». Добавлен «История правок» блок с честным признанием.
 - Публичный `native_api.md` §2.4: таблица переписана обратно к 4
@@ -178,7 +178,7 @@ seed'ом `DAT_009048d4`. То есть `Random()` и `RandomExt()` действ
   GlobalMapGen).
 - Публичный `determinism_audit.md` §1: блок-предупреждение перефразирован:
   seed'ы у `Random` и `RandomExt` **разные**.
-- Приватный `findings/rng_implementation.md`: полностью переписан с
+- Приватный `findings/systems/rng_implementation.md`: полностью переписан с
   финальной картиной (адреса, цепочки, формула `seed * 0x8088405 + 1`
   для Delphi-LCG). Сохранена «История правок» секция чтобы при
   будущих изменениях можно было понять, как мы дошли до текущего
@@ -388,7 +388,7 @@ float __stdcall RandomExt(void)
    `seed_hi` @ +0x1c) и `GlobalMapGenState` (`seed_lo` @ +0x108,
    `seed_hi` @ +0x10c). **Не auto-применяются** к переменным — это
    разовая ручная операция в Ghidra или отдельный pass.
-4. **`findings/struct_layouts.md`** (новый) — карта верхнего уровня
+4. **`findings/meta/struct_layouts.md`** (новый) — карта верхнего уровня
    `DMScriptRoot`: 180 полей, топ-горячие offsets, 2-уровневые
    chain'ы. Не претендует на полноту — растёт по мере конкретных
    расследований.
@@ -429,7 +429,7 @@ float __stdcall RandomExt(void)
    Серьёзная работа; имеет смысл, когда копаем подсистему, где это даст
    уведомительный выигрыш.
 3. **Декомпиляция следующей подсистемы** (см. follow-up'ы в
-   `findings/rng_implementation.md` §8):
+   `findings/systems/rng_implementation.md` §8):
    - `_DoGenerate` (карта-генератор; проверить, не падает ли в `Random()`).
    - `PathDataThread*` (асинхронный pathfind; проверить race-условия).
    - net-handlers для seed-sync.

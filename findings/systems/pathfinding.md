@@ -273,10 +273,10 @@ for di in [-1, 0, 1]:
 
 ## Перекрёстные ссылки
 
-- `findings/rng_implementation.md` §8 — pathfinding указан как открытый
+- `findings/systems/rng_implementation.md` §8 — pathfinding указан как открытый
   follow-up по рассинхронам.
-- `findings/struct_layouts.md` — `+0x4c → +0x5c` это #1 chain.
-- `findings/state_machine.md` — SM вызывается с current-GO контекстом
+- `findings/meta/struct_layouts.md` — `+0x4c → +0x5c` это #1 chain.
+- `findings/systems/state_machine.md` — SM вызывается с current-GO контекстом
   из tick-loop'а, тот же контекст используется в `GameObjectMy*Path*`.
 - Публичный `internals/engine/server_sync_architecture.md` —
   server-authoritative модель (потенциально pathfind на хосте

@@ -51,15 +51,15 @@ Singleton TdwsUnit (DWScript component) с pascal-именем `'DMScript'`.
 |---:|---|---|---|
 | `+0x50` | ? | 233 usages, не разобран | — |
 | `+0x58` | `TUIRootSubmanager*` | Корень UI-цепочки. `+0x58.+0x34 = UIRootManager`, `+0x58.+0x34.+0xb0 = SoundManager`, `+0x58.+0x34.+0xcc = GUI root` | `GetUIRootManager`, `GetSoundManager`, `GetGUIRoot` |
-| `+0x5c` | `void*` | **Самое горячее поле**: 358 двух-уровневых usages. Контейнер, держащий PathDataThread pool + Topology | `pathfinding.md` |
-| `+0x5c → +4` | `TPathDataThreadPool*` | Пул async path-worker'ов | `threading_model.md` §1 |
-| `+0x5c → +4 → +0x60` | `TTopology*` | Zone-graph + bypass map для pathfind'а | `pathfinding.md` §«Второй уровень» |
+| `+0x5c` | `void*` | **Самое горячее поле**: 358 двух-уровневых usages. Контейнер, держащий PathDataThread pool + Topology | `../systems/pathfinding.md` |
+| `+0x5c → +4` | `TPathDataThreadPool*` | Пул async path-worker'ов | `../systems/threading_model.md` §1 |
+| `+0x5c → +4 → +0x60` | `TTopology*` | Zone-graph + bypass map для pathfind'а | `../systems/pathfinding.md` §«Второй уровень» |
 | `+0x60` | `TPlayersCollection*` | Список TPlayer'ов | `GetPlayersCollection` |
 | `+0x68` | ? | 106 usages, не разобран | — |
-| `+0x6c` | `TRecordManager*` | Sync + replay write/read. **`+0x6c.+0x118` = write stream**, **`+0x6c.+0x128` = read stream** | `record_sync.md` |
-| `+0x70` | `TCadencer*` | Per-frame tick controller. `+0xc0` = current dt | `collision_and_cadencer.md` |
-| `+0x1a8` | `TMapGenState*` | Seed map-генератора (`+0x18/+0x1c` = lo/hi половины 64-bit seed'а) | `rng_implementation.md` §4 |
-| `+0x1b0` | `TGlobalMapGenState*` | Глобальный map-gen (`+0x108/+0x10c` = seed) | `rng_implementation.md` §4 |
+| `+0x6c` | `TRecordManager*` | Sync + replay write/read. **`+0x6c.+0x118` = write stream**, **`+0x6c.+0x128` = read stream** | `../systems/record_sync.md` |
+| `+0x70` | `TCadencer*` | Per-frame tick controller. `+0xc0` = current dt | `../systems/collision_and_cadencer.md` |
+| `+0x1a8` | `TMapGenState*` | Seed map-генератора (`+0x18/+0x1c` = lo/hi половины 64-bit seed'а) | `../systems/rng_implementation.md` §4 |
+| `+0x1b0` | `TGlobalMapGenState*` | Глобальный map-gen (`+0x108/+0x10c` = seed) | `../systems/rng_implementation.md` §4 |
 
 **`MapRequest` block** — inline-поля submanager'а `+0xea..+0x150` (29
 полей: filename'ы, w/h, seed, season/water indices, GUI/script file
@@ -141,11 +141,11 @@ GetDMScriptRoot()
 
 ## 8. Перекрёстные ссылки
 
-- `findings/struct_layouts.md` — детальные layout'ы конкретных структур (TGameObject, TPlayer, TStateMachine, TGroup, …)
-- `findings/vtables.md` — слоты VMT для тех же классов
-- `findings/rng_implementation.md` §4 — MapGenState + GlobalMapGenState
-- `findings/pathfinding.md` — Topology subsystem
-- `findings/collision_and_cadencer.md` — TCadencer
-- `findings/record_sync.md` — RecordManager + streams
-- `findings/threading_model.md` — TThread descendants
-- `findings/engine_overview.md` — общая карта подсистем
+- `findings/meta/struct_layouts.md` — детальные layout'ы конкретных структур (TGameObject, TPlayer, TStateMachine, TGroup, …)
+- `findings/meta/vtables.md` — слоты VMT для тех же классов
+- `findings/systems/rng_implementation.md` §4 — MapGenState + GlobalMapGenState
+- `findings/systems/pathfinding.md` — Topology subsystem
+- `findings/systems/collision_and_cadencer.md` — TCadencer
+- `findings/systems/record_sync.md` — RecordManager + streams
+- `findings/systems/threading_model.md` — TThread descendants
+- `findings/meta/engine_overview.md` — общая карта подсистем

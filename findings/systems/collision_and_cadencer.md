@@ -231,9 +231,9 @@ raycast'а между старой и новой точкой.
 
 ## Перекрёстные ссылки
 
-- `findings/pathfinding.md` — pathfind возвращает waypoints, по которым
+- `findings/systems/pathfinding.md` — pathfind возвращает waypoints, по которым
   integrator ходит; walkability predicate описан там же.
-- `findings/struct_layouts.md` — TGameObject (расширен collision-полями),
+- `findings/meta/struct_layouts.md` — TGameObject (расширен collision-полями),
   TCadencer (новый).
 - `decompiled/cadencer.c` — script-facing wrappers.
 - Public `internals/engine/ticks_and_subticks.md` — тики vs subticks

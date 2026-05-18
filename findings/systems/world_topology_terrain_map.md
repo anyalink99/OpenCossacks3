@@ -199,7 +199,7 @@ rocks, water, etc.
 
 ### Map RNG (уже разобрано)
 
-- `GetMapGeneratorRandomKey` — см. `findings/rng_implementation.md`
+- `GetMapGeneratorRandomKey` — см. `findings/systems/rng_implementation.md`
 
 ### Versioning
 
@@ -250,11 +250,11 @@ rocks, water, etc.
 
 ## Перекрёстные ссылки
 
-- `findings/pathfinding.md` — PathDataThread pool делает per-task work;
+- `findings/systems/pathfinding.md` — PathDataThread pool делает per-task work;
   Topology поставляет ему задачи на уровне зон.
-- `findings/ai_region.md` — AIRegion работает на той же карте, но это
+- `findings/systems/ai_region.md` — AIRegion работает на той же карте, но это
   spatial trigger zones, не нав-граф. Разные системы.
-- `findings/rng_implementation.md` §3-§4 — MapGenerator seed
+- `findings/systems/rng_implementation.md` §3-§4 — MapGenerator seed
   определяет генерацию карты, после которой возможно построение
   Topology.
 - Публичный `docs/recon/world/map/map_generation_pipeline.md` —

@@ -145,9 +145,9 @@ DMScriptRoot
 
 ## Перекрёстные ссылки
 
-- `findings/state_machine.md` — handlers — это SM-state'ы, которые
+- `findings/systems/state_machine.md` — handlers — это SM-state'ы, которые
   выполняются при срабатывании события.
-- `findings/struct_layouts.md` — chain `+0x4c → +?` (GUI root) не
+- `findings/meta/struct_layouts.md` — chain `+0x4c → +?` (GUI root) не
   задокументирован, требует декомпиляции `FUN_00710248`.
 - Публичный `internals/engine/server_sync_architecture.md` —
   `OnBeforeCmdExecute` может быть точкой валидации команд перед

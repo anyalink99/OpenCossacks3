@@ -352,8 +352,8 @@ private engine state).
 
 ## 5. Перекрёстные ссылки
 
-- `findings/rng_implementation.md` §4 — где описаны `MapGenState` и
+- `findings/systems/rng_implementation.md` §4 — где описаны `MapGenState` и
   `GlobalMapGenState` в контексте RNG.
-- `findings/engine_overview.md` §2.1 — общее описание singleton'а.
+- `findings/meta/engine_overview.md` §2.1 — общее описание singleton'а.
 - `decompiled/map.c`, `decompiled/_misc/_misc.c` — самые частые callers
   цепочек.

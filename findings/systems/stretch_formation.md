@@ -132,10 +132,10 @@
 
 ## Перекрёстные ссылки
 
-- `findings/group_squad.md` — Group ← в Group живут юниты; brush
+- `findings/systems/group_squad.md` — Group ← в Group живут юниты; brush
   оперирует Group целиком.
-- `findings/pathfinding.md` — apply brush → submit pathfind tasks.
-- `findings/gui_event_dispatch.md` — `OnPressGUI / OnUnPressGUI` и
+- `findings/systems/pathfinding.md` — apply brush → submit pathfind tasks.
+- `findings/systems/gui_event_dispatch.md` — `OnPressGUI / OnUnPressGUI` и
   selection events связаны с началом и завершением brush'а.
 - Публичный `docs/recon/world/combat/formations.md` — поведенческое
   описание формаций.

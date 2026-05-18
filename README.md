@@ -42,33 +42,53 @@ derived/                 канонические машинные артефа�
 
 ### `findings/`
 
-Одна `.md` на одну тему. Структура: TL;DR → карта адресов → разделы по
-конкретным функциям/механизмам → выводы и открытые вопросы → перекрёстные
-ссылки.
+Разделено на **две принципиально разные категории**, чтобы не смешивать
+уровни абстракции:
 
-Текущий набор (по тематическим группам):
+```
+findings/
+  meta/      — cross-cutting reference: справочники, методология, индексы
+  systems/   — per-subsystem deep-dives: разбор конкретных подсистем игры
+```
 
-**Меta / справочники (читать первым в новой сессии):**
-- `decompilation_handbook.md` — как читать декомпиляцию, идиомы Delphi/Ghidra
-- `engine_overview.md` — карта движка верхнего уровня
-- `struct_layouts.md` — layout-ы ключевых структур (TGameObject, TPlayer, TStateMachine, TGroup, TBehaviour, TAIRegion, TTopology, TCadencer, MapGenState и др.)
-- `vtables.md` — что лежит по конкретным offset'ам VMT для часто встречающихся классов (`vmt[+0x30]` = Progress у TGameObject и т.п.)
-- `cleanup_log.md` — журнал cleanup-проходов с примерами «до и после»
+#### `findings/meta/` — справочники и методология
 
-**Закрытые подсистемы:**
-- `rng_implementation.md` — четыре независимых seed-хранилища, `Random` vs `RandomExt`
-- `threading_model.md` — все 7 TThread descendants в exe + CPU-нагрузка
-- `collision_and_cadencer.md` — TCadencer, per-tick loop, «quantum tunneling» на слабых ПК
-- `pathfinding.md` — двухуровневый pathfind (zone-graph + bypass map), walkability predicate, «юниты в воду»
-- `record_sync.md` — RecordManager + PackedFloat + sync packet format
-- `state_machine.md` — TStateMachine, как state-handler'ы исполняются
-- `group_squad.md` — TGroup, отрядная логика
-- `behaviour_components.md` — class registry + per-class virtual methods
-- `ai_region.md` — TAIRegion
-- `world_topology_terrain_map.md` — terrain grid, world coordinates
-- `camera_system.md` — TCamera + tracks
-- `gui_event_dispatch.md` — GUI event pipeline
-- `stretch_formation.md` — boid-style formation logic
+Читать **первым** в новой сессии. Cross-subsystem-материал; служит
+навигационным фундаментом для всех тематических раскопок.
+
+| Документ | Назначение |
+|---|---|
+| `engine_overview.md` | Карта движка верхнего уровня |
+| `global_state.md` | DMScriptRoot chain + DAT-globals + VMT-адреса — навигационный хаб |
+| `struct_layouts.md` | Layout всех типизированных структур (TGameObject, TPlayer, TStateMachine, TCadencer, TTopology, MapGenState, …) |
+| `vtables.md` | VMT-слоты по классам (`vmt[+0x30] = Progress` и т. п.) + список зарегистрированных vtable struct'ов |
+| `data_globals_registry.md` | DAT_xxx инвентарь + roadmap для именования |
+| `decompilation_handbook.md` | Как читать декомпиляцию, идиомы Delphi/Ghidra, **§11 — методология именования FUN_xxx** |
+| `cleanup_log.md` | Журнал cleanup-проходов с метрикой до/после |
+
+Структура каждого: обзор → таблицы → перекрёстные ссылки.
+
+#### `findings/systems/` — тематические deep-dives
+
+Одна `.md` на одну подсистему. Структура: TL;DR → карта адресов → разделы
+по функциям/механизмам → выводы → перекрёстные ссылки. Новые сессии
+дополняют **этот** каталог.
+
+| Подсистема | Что разобрано |
+|---|---|
+| `rng_implementation.md` | Четыре независимых seed-хранилища, `Random` vs `RandomExt` |
+| `threading_model.md` | Все 7 TThread descendants + CPU-нагрузка |
+| `collision_and_cadencer.md` | TCadencer per-tick loop, «quantum tunneling» |
+| `pathfinding.md` | Двухуровневый pathfind, walkability predicate, «юниты в воду» |
+| `record_sync.md` | RecordManager + PackedFloat + sync-packet format |
+| `state_machine.md` | TStateMachine, как state-handler'ы исполняются |
+| `group_squad.md` | TGroup, отрядная логика |
+| `behaviour_components.md` | Class registry + per-class virtual methods |
+| `ai_region.md` | TAIRegion |
+| `world_topology_terrain_map.md` | Terrain grid, world coordinates |
+| `camera_system.md` | TCamera + tracks |
+| `gui_event_dispatch.md` | GUI event pipeline |
+| `stretch_formation.md` | Boid-style formation logic |
 
 ### `tooling/`
 
@@ -93,7 +113,7 @@ derived/                 канонические машинные артефа�
 | `CategoriseNamedFunctions.py` | `derived/function_categories.json` — bucket-классификация по name-prefix |
 | `ExportXrefs.py` | `derived/xrefs.json` — call graph для всех 20992 функций (caller/callee имена) |
 | `BuildFunctionIndex.py` | `derived/functions.md` — browsable markdown index по бакетам (CPython, без Ghidra) |
-| `DetectVtableCalls.py` | `derived/vtable_calls.md` — частотная карта `(**(code **)(*X + 0xNN))()` паттернов в декомпиляциях; помогает заметить vtable-слоты которых ещё нет в `findings/vtables.md` (CPython) |
+| `DetectVtableCalls.py` | `derived/vtable_calls.md` — частотная карта `(**(code **)(*X + 0xNN))()` паттернов в декомпиляциях; помогает заметить vtable-слоты которых ещё нет в `findings/meta/vtables.md` (CPython) |
 | **Decompilation:** | |
 | `DecompileAll.py` | Bulk-декомпиляция всех именованных функций в `decompiled/<bucket>.c` (с TOC) |
 | `DecompileByName.py` | Batch-декомпиляция по списку имён из `C:\re\out\decompile_request.txt` → `C:\re\out\decomp\` |
@@ -164,9 +184,10 @@ Ghidra-проекты не в git: 200 MB бинарного блоба, мен�
 7. **Применить + переэкспортировать** — `tooling/apply_all.bat`. Это
    обновит `derived/` (включая `functions.md` и `xrefs.json`) с
    новыми именами.
-8. **Написать finding** — `findings/<topic>.md` по шаблону из
-   `decompilation_handbook.md` §9. Сослаться на `vtables.md` и
-   `struct_layouts.md` при новых открытиях по vtable/полям.
+8. **Написать finding** — `findings/systems/<topic>.md` по шаблону из
+   `findings/meta/decompilation_handbook.md` §9. Сослаться на
+   `findings/meta/vtables.md` и `findings/meta/struct_layouts.md` при
+   новых открытиях по vtable/полям.
 9. **Закоммитить** — `git commit -m "topic: ..."`.
 
 ### Стандартная пересборка после правки `tooling/`
@@ -234,7 +255,7 @@ Export'ы + BuildFunctionIndex). ~2-3 минуты. Работает на `_ro` 
    → BuildFunctionIndex`. Все наши осмысленные имена + структуры +
    индексы за один заход.
 
-Полный цикл — ≈10 минут. Подробности и журнал — в `findings/cleanup_log.md`.
+Полный цикл — ≈10 минут. Подробности и журнал — в `findings/meta/cleanup_log.md`.
 
 ## Quick-reference: «где это лежит?»
 
@@ -244,14 +265,14 @@ Export'ы + BuildFunctionIndex). ~2-3 минуты. Работает на `_ro` 
 | Все функции в bucket'е | `derived/functions.md` (browsable) |
 | Кто зовёт X / что X зовёт | `derived/xrefs.json` (по имени → callers/callees) |
 | Какие FUN_xxx стоит назвать дальше | `derived/anonymous_candidates.json` |
-| Layout структуры TXxx | `findings/struct_layouts.md` |
-| Что значит `vmt[+0xNN]` | `findings/vtables.md` |
+| Layout структуры TXxx | `findings/meta/struct_layouts.md` |
+| Что значит `vmt[+0xNN]` | `findings/meta/vtables.md` |
 | Сама декомпиляция функции | `decompiled/<bucket>.c` (one-shot: `tooling/run_decompile.bat`) |
-| Полная картина подсистемы | `findings/<topic>.md` |
+| Полная картина подсистемы | `findings/systems/<topic>.md` |
 
 ## Язык
 
 Все документы — **на русском**. Технические термины (RTTI, vtable, RVA,
 LCG, xref) остаются как есть. Имена функций и адреса — латиницей и
-шестнадцатеричные. См. также `findings/decompilation_handbook.md` про
+шестнадцатеричные. См. также `findings/meta/decompilation_handbook.md` про
 стиль и соглашения.

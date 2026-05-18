@@ -165,7 +165,7 @@ Skeleton-vtable'ы определены без заполненных слото
 
 ## Перекрёстные ссылки
 
-- `findings/struct_layouts.md` §6 (TGameObject), §8a (TPlayer), §4 (TStateMachine)
-- `findings/threading_model.md` — Execute для всех 7 TThread descendants
-- `findings/collision_and_cadencer.md` — TCadencer listener loop
-- `findings/behaviour_components.md` — TBehaviour class registry
+- `findings/meta/struct_layouts.md` §6 (TGameObject), §8a (TPlayer), §4 (TStateMachine)
+- `findings/systems/threading_model.md` — Execute для всех 7 TThread descendants
+- `findings/systems/collision_and_cadencer.md` — TCadencer listener loop
+- `findings/systems/behaviour_components.md` — TBehaviour class registry
