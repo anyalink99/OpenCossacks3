@@ -33,13 +33,17 @@ cd /d "%ROOT%"
 
 echo.
 echo === Staging to dist/ ===
-if exist dist rmdir /s /q dist
-mkdir dist
+REM Preserve user's c3patch.ini if it exists (host writes new schema-defaults
+REM into it on plugin load; loosing user customisations is rude). Plugins/
+REM directory is wiped to remove DLLs from removed plugins.
+if exist dist\plugins rmdir /s /q dist\plugins
+if not exist dist mkdir dist
 mkdir dist\plugins
 copy /y loader\c3patch.exe dist\c3patch.exe >nul
 copy /y gui\c3patch_gui.exe dist\c3patch_gui.exe >nul
 copy /y host\c3patch.dll dist\c3patch.dll >nul
-copy /y c3patch.ini.example dist\c3patch.ini >nul
+copy /y c3patch.ini.example dist\c3patch.ini.example >nul
+if not exist dist\c3patch.ini copy /y c3patch.ini.example dist\c3patch.ini >nul
 copy /y dist-readme.md dist\README.md >nul 2>nul
 
 for /d %%P in (plugins\*) do (

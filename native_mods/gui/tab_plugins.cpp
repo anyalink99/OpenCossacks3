@@ -1,3 +1,14 @@
+// tab_plugins.cpp — schema-driven UI.
+//
+// На init: читаем [loader] plugins= из c3patch.ini, LoadLibrary каждый
+// DLL, GetProcAddress c3plugin_get_schema → собираем список схем.
+// Render: итерируем схемы, для каждого поля рендерим контрол по type.
+// На commit: WritePrivateProfileString в INI.
+//
+// Если плагин не экспортирует c3plugin_get_schema — он не показывается
+// в GUI (но host'ом всё равно может быть загружен). Это нормально для
+// legacy плагинов или служебных DLL.
+
 #include "tab_plugins.h"
 
 #include <windows.h>
@@ -6,231 +17,11 @@
 
 #include "imgui/imgui.h"
 #include "ini_helper.h"
+#include "../shared/c3_plugin.h"
 
 namespace tab_plugins {
 
-// ── Schema definitions ──────────────────────────────────────────────
-
-enum FieldKind {
-    FK_BOOL,           // checkbox
-    FK_INT_INPUT,      // integer input with +/- buttons (Enter / focus-loss commits)
-    FK_FLOAT_INPUT,    // float input with +/- buttons
-    FK_INT_ENUM,       // combo, int-valued
-    FK_STRING_ENUM,    // combo, string-valued (writes string to INI)
-    FK_STRING_FREE,    // free-text input (empty string = «не трогать»)
-    FK_PEACETIME_SPECIAL, // game_settings.peacetime: preset combo + custom override
-};
-
-// Forward decl — used by load_plugin() but defined later (near draw_peacetime).
-static void peacetime_load_from(int v);
-
-struct Field {
-    const char *key;
-    const char *label;
-    const char *tooltip;
-    FieldKind   kind;
-    // numeric defaults / ranges
-    float       fmin, fmax, fdef, fstep;
-    int         imin, imax, idef;
-    bool        bdef;
-    // for enums
-    const char *const *enum_labels;   // null-terminated array of labels
-    const int        *enum_int_vals;  // for INT_ENUM
-    const char *const *enum_str_vals; // for STRING_ENUM (if NULL, use labels)
-    const char *sdef;
-};
-
-// ── game_settings ────────────────────────────────────────────────────
-//
-// Для STRING_ENUM-полей: LABELS — что показывается в combo, VALUES —
-// что пишется в INI. «не трогать» → пустая строка в INI (плагин
-// интерпретирует пусто как «использовать lobby-настройку»).
-static const char *G_FOW_LABELS[]            = { "(не трогать)", "off", "on", nullptr };
-static const char *G_FOW_VALUES[]            = { "",             "off", "on" };
-static const char *G_YES_NO_DEFAULT_LABELS[] = { "(не трогать)", "no", "yes", nullptr };
-static const char *G_YES_NO_DEFAULT_VALUES[] = { "",             "no", "yes" };
-static const char *G_LIMIT_LABELS[]   = { "(не трогать)", "500", "750", "1000", "1500", "2200", "3000", "5000", "8000", nullptr };
-static const char *G_LIMIT_VALUES[]   = { "",             "500", "750", "1000", "1500", "2200", "3000", "5000", "8000" };
-static const char *G_STARTUNITS_LABELS[] = {
-    "(не трогать)", "default", "small_army", "medium_army", "large_army",
-    "towers", "cannons", "cannons_and_howitzers", "barrack17", "barrack18",
-    "village", "log_cabins", "union", "peasant_slot", "different_nations", nullptr
-};
-static const char *G_STARTUNITS_VALUES[] = {
-    "", "default", "small_army", "medium_army", "large_army",
-    "towers", "cannons", "cannons_and_howitzers", "barrack17", "barrack18",
-    "village", "log_cabins", "union", "peasant_slot", "different_nations"
-};
-
-static const Field FIELDS_GAME_SETTINGS[] = {
-    {"starting_resources", "Стартовые ресурсы",
-     "Дать каждому игроку N каждого ресурса. 0 = не трогать.",
-     FK_INT_INPUT, 0,0,0,0,  0, 999999, 0, false, nullptr,nullptr,nullptr,nullptr},
-
-    {"peacetime", "Peacetime",
-     "Стандартные lobby-варианты + Custom value (наш обход — любое число минут через прямую запись в gfloat_peacetime).",
-     FK_PEACETIME_SPECIAL, 0,0,0,0, 0,0,-1, false, nullptr,nullptr,nullptr,nullptr},
-
-    {"fow", "Fog of War",
-     "off = вся карта видна (баллоны становятся неактуальны).",
-     FK_STRING_ENUM, 0,0,0,0, 0,0,0, false,
-     G_FOW_LABELS, nullptr, G_FOW_VALUES, ""},
-
-    {"balloons", "Балloons (lobby)", "",
-     FK_STRING_ENUM, 0,0,0,0, 0,0,0, false,
-     G_YES_NO_DEFAULT_LABELS, nullptr, G_YES_NO_DEFAULT_VALUES, ""},
-
-    {"cannons", "Cannons (lobby)",
-     "no также отключает башни и стены (engine ограничение).",
-     FK_STRING_ENUM, 0,0,0,0, 0,0,0, false,
-     G_YES_NO_DEFAULT_LABELS, nullptr, G_YES_NO_DEFAULT_VALUES, ""},
-
-    {"century18", "Century 18 (старт)",
-     "yes = старт в 18 веке вместо 17.",
-     FK_STRING_ENUM, 0,0,0,0, 0,0,0, false,
-     G_YES_NO_DEFAULT_LABELS, nullptr, G_YES_NO_DEFAULT_VALUES, ""},
-
-    {"limit", "Лимит юнитов",
-     "Только перечисленные числа допустимы.",
-     FK_STRING_ENUM, 0,0,0,0, 0,0,0, false,
-     G_LIMIT_LABELS, nullptr, G_LIMIT_VALUES, ""},
-
-    {"startingunits", "Стартовая армия", "",
-     FK_STRING_ENUM, 0,0,0,0, 0,0,0, false,
-     G_STARTUNITS_LABELS, nullptr, G_STARTUNITS_VALUES, ""},
-};
-
-// ── balance_tweaks ───────────────────────────────────────────────────
-static const Field FIELDS_BALANCE[] = {
-    {"buildtime",    "Время постройки/производства",
-     "Множитель. 0.5 = 2× быстрее. 1.0 = no-op.",
-     FK_FLOAT_INPUT, 0.1f, 5.0f, 1.0f, 0.05f, 0,0,0, false, nullptr,nullptr,nullptr,nullptr},
-    {"hp",           "Max HP",
-     "Множитель макс. HP всех юнитов и зданий.",
-     FK_FLOAT_INPUT, 0.1f, 10.0f, 1.0f, 0.1f, 0,0,0, false, nullptr,nullptr,nullptr,nullptr},
-    {"damage",       "Урон оружия",
-     "Множитель base damage всех типов оружия.",
-     FK_FLOAT_INPUT, 0.1f, 10.0f, 1.0f, 0.1f, 0,0,0, false, nullptr,nullptr,nullptr,nullptr},
-    {"attack_speed", "Скорость атак",
-     "> 1.0 = чаще атакуют. Делит cooldown между ударами.",
-     FK_FLOAT_INPUT, 0.1f, 5.0f, 1.0f, 0.05f, 0,0,0, false, nullptr,nullptr,nullptr,nullptr},
-    {"vision",       "Радиус обзора",
-     "Множитель vision у юнитов и зданий (включая башни).",
-     FK_FLOAT_INPUT, 0.1f, 5.0f, 1.0f, 0.1f, 0,0,0, false, nullptr,nullptr,nullptr,nullptr},
-    {"cost",         "Стоимость",
-     "Множитель цены по всем ресурсам.",
-     FK_FLOAT_INPUT, 0.1f, 5.0f, 1.0f, 0.05f, 0,0,0, false, nullptr,nullptr,nullptr,nullptr},
-};
-
-// ── cheats ───────────────────────────────────────────────────────────
-static const Field FIELDS_CHEATS[] = {
-    {"switch_player",     "Switch player  (Alt+1..8)",
-     "Взять контроль над союзником (AFK / вышел).",
-     FK_BOOL, 0,0,0,0,0,0,0, false, nullptr,nullptr,nullptr,nullptr},
-    {"peace_mode",        "Peace mode  (Ctrl+W)",
-     "Toggle стрельбы.",
-     FK_BOOL, 0,0,0,0,0,0,0, false, nullptr,nullptr,nullptr,nullptr},
-    {"no_fog_of_war",     "No fog of war",
-     "Cheat-механизм, отдельно от game_settings.fow.",
-     FK_BOOL, 0,0,0,0,0,0,0, false, nullptr,nullptr,nullptr,nullptr},
-    {"place_units",       "Place units  (P)",
-     "Editor-панель размещения юнитов (любая нация).",
-     FK_BOOL, 0,0,0,0,0,0,0, false, nullptr,nullptr,nullptr,nullptr},
-    {"no_speed_limit",    "No speed limit",
-     "Editor-only. Может ломать MP-sync.",
-     FK_BOOL, 0,0,0,0,0,0,0, false, nullptr,nullptr,nullptr,nullptr},
-    {"copy_paste",        "Copy/paste",
-     "Editor-only.",
-     FK_BOOL, 0,0,0,0,0,0,0, false, nullptr,nullptr,nullptr,nullptr},
-    {"move_units",        "Move units (force)",
-     "Editor-only.",
-     FK_BOOL, 0,0,0,0,0,0,0, false, nullptr,nullptr,nullptr,nullptr},
-    {"show_all_missions", "Show all missions",
-     "Кампания/single-player.",
-     FK_BOOL, 0,0,0,0,0,0,0, false, nullptr,nullptr,nullptr,nullptr},
-};
-
-// ── hp_bars ──────────────────────────────────────────────────────────
-static const Field FIELDS_HP_BARS[] = {
-    {"width", "Ширина полоски (world units)", "",
-     FK_FLOAT_INPUT, 0.3f, 5.0f, 1.5f, 0.1f, 0,0,0, false, nullptr,nullptr,nullptr,nullptr},
-    {"height_offset", "Высота над юнитом (world units)", "",
-     FK_FLOAT_INPUT, 0.0f, 5.0f, 1.5f, 0.1f, 0,0,0, false, nullptr,nullptr,nullptr,nullptr},
-    {"show_buildings", "Над зданиями",
-     "По умолчанию — только над юнитами.",
-     FK_BOOL, 0,0,0,0,0,0,0, false, nullptr,nullptr,nullptr,nullptr},
-    {"update_ms", "Частота обновления (ms)",
-     "Floor 30ms в плагине. Меньше → плавнее, дороже.",
-     FK_INT_INPUT, 0,0,0,0,  30, 5000, 150, false, nullptr,nullptr,nullptr,nullptr},
-};
-
-// ── unit_groups ──────────────────────────────────────────────────────
-static const int ALIGN_VALUES[] = { 0, 1, 2 };
-static const char *ALIGN_LABELS[] = { "0 — left/top", "1 — center", "2 — right/bottom", nullptr };
-
-static const Field FIELDS_UNIT_GROUPS[] = {
-    {"height_offset", "Высота над группой", "",
-     FK_FLOAT_INPUT, 0.5f, 5.0f, 2.5f, 0.1f, 0,0,0, false, nullptr,nullptr,nullptr,nullptr},
-    {"text_scale", "Масштаб текста", "",
-     FK_FLOAT_INPUT, 0.005f, 0.1f, 0.03f, 0.005f, 0,0,0, false, nullptr,nullptr,nullptr,nullptr},
-    {"update_ms", "Частота обновления (ms)",
-     "Floor 100ms в плагине.",
-     FK_INT_INPUT, 0,0,0,0,  100, 5000, 250, false, nullptr,nullptr,nullptr,nullptr},
-    {"min_group", "Мин. размер группы (не показывать ниже)", "",
-     FK_INT_INPUT, 0,0,0,0,  1, 20, 2, false, nullptr,nullptr,nullptr,nullptr},
-    {"text_align", "Выравнивание по горизонтали", "",
-     FK_INT_ENUM, 0,0,0,0, 0,0,2, false, ALIGN_LABELS, ALIGN_VALUES, nullptr, nullptr},
-    {"text_layout", "Выравнивание по вертикали", "",
-     FK_INT_ENUM, 0,0,0,0, 0,0,2, false, ALIGN_LABELS, ALIGN_VALUES, nullptr, nullptr},
-    {"shadow_enabled", "Тень для читаемости",
-     "Отключить если рендерится поверх текста.",
-     FK_BOOL, 0,0,0,0,0,0,0, true, nullptr,nullptr,nullptr,nullptr},
-    {"shadow_offset_x", "Тень — offset X (world)", "",
-     FK_FLOAT_INPUT, -0.5f, 0.5f, 0.03f, 0.01f, 0,0,0, false, nullptr,nullptr,nullptr,nullptr},
-    {"shadow_offset_y", "Тень — offset Y (world)", "",
-     FK_FLOAT_INPUT, -0.5f, 0.5f, -0.06f, 0.01f, 0,0,0, false, nullptr,nullptr,nullptr,nullptr},
-    {"shadow_offset_z", "Тень — offset Z (world)", "",
-     FK_FLOAT_INPUT, -0.5f, 0.5f, -0.06f, 0.01f, 0,0,0, false, nullptr,nullptr,nullptr,nullptr},
-};
-
-// ── Plugin list ──────────────────────────────────────────────────────
-struct Plugin {
-    const char *section;
-    const char *title;
-    const char *description;
-    const Field *fields;
-    int field_count;
-};
-
-static const Plugin PLUGINS[] = {
-    {"game_settings", "Game settings",
-     "Lobby-настройки + peacetime + fow + стартовые ресурсы. Apply на старте каждого матча.",
-     FIELDS_GAME_SETTINGS, sizeof(FIELDS_GAME_SETTINGS)/sizeof(Field)},
-
-    {"balance_tweaks", "Balance tweaks",
-     "Глобальные множители для unit/building статов. Apply на старте матча.",
-     FIELDS_BALANCE, sizeof(FIELDS_BALANCE)/sizeof(Field)},
-
-    {"cheats", "Cheats",
-     "Разблокирует встроенные gProfile.bCheat* флаги cossacks (недоступны через UI стока).",
-     FIELDS_CHEATS, sizeof(FIELDS_CHEATS)/sizeof(Field)},
-
-    {"hp_bars", "HP bars (визуал)",
-     "Полоски HP над юнитами через DebugDrawLine.",
-     FIELDS_HP_BARS, sizeof(FIELDS_HP_BARS)/sizeof(Field)},
-
-    {"unit_groups", "Unit groups (визуал)",
-     "Над группами same-type юнитов показывает count / DPS / HP.",
-     FIELDS_UNIT_GROUPS, sizeof(FIELDS_UNIT_GROUPS)/sizeof(Field)},
-};
-
-static const int N_PLUGINS = sizeof(PLUGINS) / sizeof(Plugin);
-
-// ── Live state (mirrored from INI) ──────────────────────────────────
-//
-// Храним отдельно от Field, потому что Field — const-schema.
-// Для каждого плагина и его полей кэшируем текущее значение в живом
-// виде (bool/int/float/string), draw() рисует через эти ссылки.
+// ── Loaded-plugin registry ──────────────────────────────────────────
 
 struct LiveField {
     union {
@@ -238,53 +29,201 @@ struct LiveField {
         int   i;
         float f;
     } v;
-    char s[64];  // для STRING_*
+    char s[64];
 };
 
-struct LivePlugin {
-    bool      enabled;
-    LiveField fields[20];  // достаточно для текущих плагинов
+struct LoadedPlugin {
+    HMODULE                  hmod;
+    const c3::PluginSchema  *schema;
+    LiveField               *live;       // parallel to schema->fields
 };
 
-static LivePlugin g_state[N_PLUGINS];
+constexpr int MAX_PLUGINS = 16;
+static LoadedPlugin g_plugins[MAX_PLUGINS];
+static int          g_plugin_count = 0;
 
-static void load_plugin(int idx) {
-    const Plugin &p = PLUGINS[idx];
-    LivePlugin   &s = g_state[idx];
-    s.enabled = ini::get_bool(p.section, "enabled", false);
-    for (int i = 0; i < p.field_count; i++) {
-        const Field &f = p.fields[i];
-        LiveField   &lf = s.fields[i];
-        switch (f.kind) {
-        case FK_BOOL:
-            lf.v.b = ini::get_bool(p.section, f.key, f.bdef);
-            break;
-        case FK_INT_INPUT:
-        case FK_INT_ENUM:
-            lf.v.i = ini::get_int(p.section, f.key, f.idef);
-            break;
-        case FK_FLOAT_INPUT:
-            lf.v.f = ini::get_float(p.section, f.key, f.fdef);
-            break;
-        case FK_STRING_ENUM:
-        case FK_STRING_FREE:
-            ini::get_string(p.section, f.key, f.sdef ? f.sdef : "",
-                             lf.s, sizeof(lf.s));
-            break;
-        case FK_PEACETIME_SPECIAL: {
-            int v = ini::get_int(p.section, f.key, f.idef);
-            peacetime_load_from(v);
-            break;
+// Peacetime special state (per-plugin in case multiple plugins want it;
+// for now only game_settings uses it, single instance OK).
+static const int   PT_PRESET_VALS[]   = { -1, 0, 10, 20, 30, 45, 60, 90 };
+static const char *PT_PRESET_LABELS[] = {
+    "(don't touch)", "off (0)", "10 minutes", "20 minutes",
+    "30 minutes", "45 minutes", "60 minutes", "90 minutes", nullptr
+};
+static const int   PT_PRESET_COUNT    = (int)(sizeof(PT_PRESET_VALS)/sizeof(int));
+
+struct PeacetimeState {
+    int  preset_idx;
+    bool custom_on;
+    int  custom_min;
+};
+static PeacetimeState g_pt = { 0, false, 25 };
+
+static void peacetime_load_from(int v) {
+    for (int i = 0; i < PT_PRESET_COUNT; i++) {
+        if (PT_PRESET_VALS[i] == v) {
+            g_pt.preset_idx = i;
+            g_pt.custom_on  = false;
+            return;
         }
+    }
+    g_pt.custom_on   = true;
+    g_pt.custom_min  = v;
+    g_pt.preset_idx  = 0;
+}
+static int peacetime_effective() {
+    return g_pt.custom_on ? g_pt.custom_min : PT_PRESET_VALS[g_pt.preset_idx];
+}
+
+// ── Plugin discovery + load ─────────────────────────────────────────
+
+static int split_csv(char *s, const char **out, int max_out) {
+    int n = 0; char *p = s;
+    while (*p && n < max_out) {
+        while (*p == ' ' || *p == '\t') p++;
+        if (!*p) break;
+        out[n++] = p;
+        while (*p && *p != ',') p++;
+        if (*p == ',') *p++ = '\0';
+    }
+    for (int i = 0; i < n; i++) {
+        char *e = (char*)out[i] + strlen(out[i]);
+        while (e > out[i] && (e[-1] == ' ' || e[-1] == '\t' || e[-1] == '\r'))
+            *--e = '\0';
+    }
+    return n;
+}
+
+static void load_live_field(const c3::PluginField &f, LiveField &lf,
+                             const char *section) {
+    switch (f.type) {
+    case c3::FT_BOOL:
+        lf.v.b = ini::get_bool(section, f.key, f.bdef);
+        break;
+    case c3::FT_INT:
+    case c3::FT_INT_ENUM:
+        lf.v.i = ini::get_int(section, f.key, f.idef);
+        break;
+    case c3::FT_FLOAT:
+        lf.v.f = ini::get_float(section, f.key, f.fdef);
+        break;
+    case c3::FT_STRING:
+    case c3::FT_STRING_ENUM:
+        ini::get_string(section, f.key, f.sdef ? f.sdef : "",
+                         lf.s, sizeof(lf.s));
+        break;
+    case c3::FT_PEACETIME_SPECIAL: {
+        int v = ini::get_int(section, f.key, f.idef);
+        peacetime_load_from(v);
+        lf.v.i = v;
+        break;
+    }
+    }
+}
+
+// Same logic as host's apply_schema_defaults (see host/host.cpp). Done
+// in GUI too so that launching only the GUI (without Cossacks) populates
+// missing defaults.
+static void apply_schema_defaults(const c3::PluginSchema *schema) {
+    if (!schema || !schema->section) return;
+    for (int i = 0; i < schema->field_count; i++) {
+        const c3::PluginField &f = schema->fields[i];
+        char existing[64];
+        DWORD got = GetPrivateProfileStringA(schema->section, f.key, "\x01",
+                                              existing, sizeof(existing),
+                                              ini::get_path());
+        if (got == 1 && existing[0] == '\x01') {
+            char val[64];
+            switch (f.type) {
+            case c3::FT_BOOL: strcpy_s(val, sizeof(val), f.bdef ? "1" : "0"); break;
+            case c3::FT_INT: case c3::FT_INT_ENUM: case c3::FT_PEACETIME_SPECIAL:
+                snprintf(val, sizeof(val), "%d", f.idef); break;
+            case c3::FT_FLOAT:
+                snprintf(val, sizeof(val), "%g", f.fdef); break;
+            case c3::FT_STRING: case c3::FT_STRING_ENUM:
+                strncpy_s(val, sizeof(val), f.sdef ? f.sdef : "", _TRUNCATE); break;
+            }
+            WritePrivateProfileStringA(schema->section, f.key, val, ini::get_path());
         }
     }
 }
 
-void init() {
-    for (int i = 0; i < N_PLUGINS; i++) load_plugin(i);
+static void load_all_state() {
+    for (int p = 0; p < g_plugin_count; p++) {
+        LoadedPlugin &lp = g_plugins[p];
+        if (!lp.schema) continue;
+        for (int i = 0; i < lp.schema->field_count; i++) {
+            load_live_field(lp.schema->fields[i], lp.live[i],
+                             lp.schema->section);
+        }
+    }
 }
 
-// ── Draw helpers ─────────────────────────────────────────────────────
+static void discover_plugins() {
+    // Free anything previously loaded
+    for (int i = 0; i < g_plugin_count; i++) {
+        if (g_plugins[i].live) {
+            free(g_plugins[i].live);
+            g_plugins[i].live = nullptr;
+        }
+        if (g_plugins[i].hmod) FreeLibrary(g_plugins[i].hmod);
+    }
+    g_plugin_count = 0;
+
+    char ini_path_copy[MAX_PATH];
+    strncpy_s(ini_path_copy, sizeof(ini_path_copy), ini::get_path(), _TRUNCATE);
+    // dirname
+    char *slash = strrchr(ini_path_copy, '\\');
+    if (!slash) return;
+    *(slash + 1) = '\0';
+    char ini_dir[MAX_PATH];
+    strncpy_s(ini_dir, sizeof(ini_dir), ini_path_copy, _TRUNCATE);
+
+    char csv[4096];
+    DWORD n = GetPrivateProfileStringA("loader", "plugins", "",
+                                        csv, sizeof(csv), ini::get_path());
+    if (n == 0) return;
+
+    const char *tokens[MAX_PLUGINS];
+    int ntok = split_csv(csv, tokens, MAX_PLUGINS);
+
+    for (int i = 0; i < ntok && g_plugin_count < MAX_PLUGINS; i++) {
+        const char *rel = tokens[i];
+        char full[MAX_PATH];
+        if (rel[0] == '\\' || (strlen(rel) > 1 && rel[1] == ':')) {
+            strcpy_s(full, sizeof(full), rel);
+        } else {
+            snprintf(full, sizeof(full), "%s%s", ini_dir, rel);
+        }
+        HMODULE hmod = LoadLibraryA(full);
+        if (!hmod) continue;
+        auto schema_fn = (c3::PluginGetSchemaFn)GetProcAddress(hmod,
+                                            C3_PLUGIN_EXPORT_SCHEMA);
+        if (!schema_fn) {
+            FreeLibrary(hmod);
+            continue;
+        }
+        const c3::PluginSchema *schema = schema_fn();
+        if (!schema || !schema->section) {
+            FreeLibrary(hmod);
+            continue;
+        }
+        LoadedPlugin &lp = g_plugins[g_plugin_count++];
+        lp.hmod   = hmod;
+        lp.schema = schema;
+        lp.live   = (LiveField*)calloc(schema->field_count, sizeof(LiveField));
+
+        apply_schema_defaults(schema);  // write missing keys to INI
+    }
+
+    load_all_state();
+}
+
+void init() {
+    discover_plugins();
+}
+
+// ── Drawing ─────────────────────────────────────────────────────────
+
 static void tooltip_if(const char *t) {
     if (t && *t && ImGui::IsItemHovered()) {
         ImGui::BeginTooltip();
@@ -295,56 +234,20 @@ static void tooltip_if(const char *t) {
     }
 }
 
-// ── Peacetime special handler ────────────────────────────────────────
-//
-// Combo с lobby-пресетами + чекбокс «Custom value» + numeric input.
-// На диск пишется ОДНО поле `peacetime` (int): -1 = не трогать,
-// 0 = выкл, N > 0 = N минут (наш обход через прямой gfloat_peacetime
-// override; lobby всё равно ограничен enum'ом — direct write обходит).
-//
-// State (custom_enabled, custom_value) живёт только в GUI-памяти.
-// При init() реконструируется из значения `peacetime` в INI:
-// если совпало с одним из presets — preset; иначе custom.
-
-static const int   PT_PRESET_VALS[]   = { -1, 0, 10, 20, 30, 45, 60, 90 };
-static const char *PT_PRESET_LABELS[] = {
-    "(не трогать)", "выкл (0)", "10 минут", "20 минут",
-    "30 минут", "45 минут", "60 минут", "90 минут", nullptr
-};
-static const int   PT_PRESET_COUNT    = (int)(sizeof(PT_PRESET_VALS)/sizeof(int));
-
-static int  g_pt_preset_idx  = 0;
-static bool g_pt_custom_on   = false;
-static int  g_pt_custom_min  = 25;
-
-static void peacetime_load_from(int v) {
-    for (int i = 0; i < PT_PRESET_COUNT; i++) {
-        if (PT_PRESET_VALS[i] == v) {
-            g_pt_preset_idx = i;
-            g_pt_custom_on  = false;
-            return;
-        }
-    }
-    g_pt_custom_on   = true;
-    g_pt_custom_min  = v;
-    g_pt_preset_idx  = 0;
+static const char *label_of(const c3::PluginField &f) {
+    return (f.label && *f.label) ? f.label : f.key;
 }
 
-static int peacetime_effective_value() {
-    return g_pt_custom_on ? g_pt_custom_min : PT_PRESET_VALS[g_pt_preset_idx];
-}
-
-static void draw_peacetime(const Plugin &p, const Field &f) {
+static void draw_peacetime_special(const c3::PluginField &f,
+                                    const char *section) {
     bool committed = false;
-
-    // Preset combo
     ImGui::SetNextItemWidth(180);
-    ImGui::BeginDisabled(g_pt_custom_on);
-    if (ImGui::BeginCombo("##pt_preset", PT_PRESET_LABELS[g_pt_preset_idx])) {
+    ImGui::BeginDisabled(g_pt.custom_on);
+    if (ImGui::BeginCombo("##pt_preset", PT_PRESET_LABELS[g_pt.preset_idx])) {
         for (int i = 0; PT_PRESET_LABELS[i]; i++) {
-            bool sel = (i == g_pt_preset_idx);
+            bool sel = (i == g_pt.preset_idx);
             if (ImGui::Selectable(PT_PRESET_LABELS[i], sel)) {
-                g_pt_preset_idx = i;
+                g_pt.preset_idx = i;
                 committed = true;
             }
             if (sel) ImGui::SetItemDefaultFocus();
@@ -353,81 +256,69 @@ static void draw_peacetime(const Plugin &p, const Field &f) {
     }
     ImGui::EndDisabled();
     ImGui::SameLine();
-    ImGui::TextUnformatted(f.label);
-    if (f.tooltip && *f.tooltip && ImGui::IsItemHovered()) {
-        ImGui::BeginTooltip();
-        ImGui::PushTextWrapPos(ImGui::GetFontSize() * 35.0f);
-        ImGui::TextUnformatted(f.tooltip);
-        ImGui::PopTextWrapPos();
-        ImGui::EndTooltip();
-    }
+    ImGui::TextUnformatted(label_of(f));
+    tooltip_if(f.tooltip);
 
-    // Custom row
     ImGui::Indent();
-    if (ImGui::Checkbox("Custom value (наш обход)", &g_pt_custom_on)) {
+    if (ImGui::Checkbox("Custom value (our override)", &g_pt.custom_on))
         committed = true;
-    }
     if (ImGui::IsItemHovered())
-        ImGui::SetTooltip("Прямая запись в gfloat_peacetime — позволяет любое число минут,\n"
-                          "минуя lobby-enum (10/20/30/...).");
+        ImGui::SetTooltip("Direct gfloat_peacetime override - any number of\n"
+                          "minutes, bypassing lobby enum (10/20/30/...).");
     ImGui::SameLine();
-    ImGui::BeginDisabled(!g_pt_custom_on);
+    ImGui::BeginDisabled(!g_pt.custom_on);
     ImGui::SetNextItemWidth(120);
-    if (ImGui::InputInt("##pt_custom_min", &g_pt_custom_min, 1, 5,
-                         ImGuiInputTextFlags_EnterReturnsTrue)) {
+    if (ImGui::InputInt("##pt_custom_min", &g_pt.custom_min, 1, 5,
+                         ImGuiInputTextFlags_EnterReturnsTrue))
         committed = true;
-    }
     if (ImGui::IsItemDeactivatedAfterEdit()) committed = true;
-    if (g_pt_custom_min < 0)    g_pt_custom_min = 0;
-    if (g_pt_custom_min > 9999) g_pt_custom_min = 9999;
+    if (g_pt.custom_min < 0)    g_pt.custom_min = 0;
+    if (g_pt.custom_min > 9999) g_pt.custom_min = 9999;
     ImGui::SameLine();
-    ImGui::TextDisabled("мин");
+    ImGui::TextDisabled("min");
     ImGui::EndDisabled();
     ImGui::Unindent();
 
-    if (committed) {
-        ini::set_int(p.section, f.key, peacetime_effective_value());
-    }
+    if (committed) ini::set_int(section, f.key, peacetime_effective());
 }
 
-static void draw_field(const Plugin &p, const Field &f, LiveField &lf) {
+static void draw_field(const c3::PluginField &f, LiveField &lf,
+                        const char *section) {
     ImGui::PushID(f.key);
     bool committed = false;
+    const char *lab = label_of(f);
 
-    switch (f.kind) {
-    case FK_BOOL:
-        if (ImGui::Checkbox(f.label, &lf.v.b)) committed = true;
+    switch (f.type) {
+    case c3::FT_BOOL:
+        if (ImGui::Checkbox(lab, &lf.v.b)) committed = true;
         break;
-    case FK_INT_INPUT: {
+    case c3::FT_INT:
         ImGui::SetNextItemWidth(180);
-        // step=1, step_fast=10 (Ctrl-click hold accelerates)
-        ImGui::InputInt(f.label, &lf.v.i, 1, 10,
+        ImGui::InputInt(lab, &lf.v.i, 1, 10,
                          ImGuiInputTextFlags_EnterReturnsTrue);
         if (ImGui::IsItemDeactivatedAfterEdit()) committed = true;
-        // clamp в bounds после edit'а
-        if (lf.v.i < f.imin) lf.v.i = f.imin;
-        if (lf.v.i > f.imax) lf.v.i = f.imax;
+        if (f.imax > f.imin) {
+            if (lf.v.i < f.imin) lf.v.i = f.imin;
+            if (lf.v.i > f.imax) lf.v.i = f.imax;
+        }
         break;
-    }
-    case FK_FLOAT_INPUT: {
+    case c3::FT_FLOAT:
         ImGui::SetNextItemWidth(180);
-        ImGui::InputFloat(f.label, &lf.v.f, f.fstep, f.fstep * 10.0f, "%.3g",
+        ImGui::InputFloat(lab, &lf.v.f, f.fstep, f.fstep * 10.0f, "%.3g",
                            ImGuiInputTextFlags_EnterReturnsTrue);
         if (ImGui::IsItemDeactivatedAfterEdit()) committed = true;
-        if (lf.v.f < f.fmin) lf.v.f = f.fmin;
-        if (lf.v.f > f.fmax) lf.v.f = f.fmax;
+        if (f.fmax > f.fmin) {
+            if (lf.v.f < f.fmin) lf.v.f = f.fmin;
+            if (lf.v.f > f.fmax) lf.v.f = f.fmax;
+        }
         break;
-    }
-    case FK_PEACETIME_SPECIAL:
-        draw_peacetime(p, f);
-        ImGui::PopID();
-        return;
-    case FK_INT_ENUM: {
+    case c3::FT_INT_ENUM: {
+        if (!f.enum_labels || !f.enum_int_vals) break;
         int sel = 0;
         for (int k = 0; f.enum_labels[k]; k++)
             if (f.enum_int_vals[k] == lf.v.i) { sel = k; break; }
         ImGui::SetNextItemWidth(220);
-        if (ImGui::BeginCombo(f.label, f.enum_labels[sel])) {
+        if (ImGui::BeginCombo(lab, f.enum_labels[sel])) {
             for (int k = 0; f.enum_labels[k]; k++) {
                 bool is_sel = (k == sel);
                 if (ImGui::Selectable(f.enum_labels[k], is_sel)) {
@@ -440,12 +331,13 @@ static void draw_field(const Plugin &p, const Field &f, LiveField &lf) {
         }
         break;
     }
-    case FK_STRING_ENUM: {
+    case c3::FT_STRING_ENUM: {
+        if (!f.enum_labels || !f.enum_str_vals) break;
         int sel = 0;
         for (int k = 0; f.enum_labels[k]; k++)
             if (strcmp(f.enum_str_vals[k], lf.s) == 0) { sel = k; break; }
         ImGui::SetNextItemWidth(220);
-        if (ImGui::BeginCombo(f.label, f.enum_labels[sel])) {
+        if (ImGui::BeginCombo(lab, f.enum_labels[sel])) {
             for (int k = 0; f.enum_labels[k]; k++) {
                 bool is_sel = (k == sel);
                 if (ImGui::Selectable(f.enum_labels[k], is_sel)) {
@@ -458,31 +350,34 @@ static void draw_field(const Plugin &p, const Field &f, LiveField &lf) {
         }
         break;
     }
-    case FK_STRING_FREE:
+    case c3::FT_STRING:
         ImGui::SetNextItemWidth(220);
-        ImGui::InputText(f.label, lf.s, sizeof(lf.s));
+        ImGui::InputText(lab, lf.s, sizeof(lf.s));
         if (ImGui::IsItemDeactivatedAfterEdit()) committed = true;
         break;
+    case c3::FT_PEACETIME_SPECIAL:
+        draw_peacetime_special(f, section);
+        ImGui::PopID();
+        return;
     }
     tooltip_if(f.tooltip);
 
     if (committed) {
-        switch (f.kind) {
-        case FK_BOOL:         ini::set_bool  (p.section, f.key, lf.v.b); break;
-        case FK_INT_INPUT:
-        case FK_INT_ENUM:     ini::set_int   (p.section, f.key, lf.v.i); break;
-        case FK_FLOAT_INPUT:   ini::set_float (p.section, f.key, lf.v.f); break;
-        case FK_STRING_ENUM:
-        case FK_STRING_FREE:  ini::set_string(p.section, f.key, lf.s);   break;
+        switch (f.type) {
+        case c3::FT_BOOL:       ini::set_bool  (section, f.key, lf.v.b); break;
+        case c3::FT_INT:
+        case c3::FT_INT_ENUM:   ini::set_int   (section, f.key, lf.v.i); break;
+        case c3::FT_FLOAT:      ini::set_float (section, f.key, lf.v.f); break;
+        case c3::FT_STRING:
+        case c3::FT_STRING_ENUM: ini::set_string(section, f.key, lf.s); break;
+        case c3::FT_PEACETIME_SPECIAL: break;  // handled by draw_peacetime_special
         }
     }
-
     ImGui::PopID();
 }
 
 void draw() {
-    ImGui::TextDisabled("Изменения сохраняются в c3patch.ini автоматически.");
-    ImGui::TextDisabled("Плагины подхватят их в течение ~1.5 сек (поллинг INI).");
+    ImGui::TextDisabled("Changes auto-save to c3patch.ini; plugins pick them up via INI poll within ~1.5 sec.");
     ImGui::Spacing();
     ImGui::Separator();
     ImGui::Spacing();
@@ -490,42 +385,64 @@ void draw() {
     ImGui::BeginChild("##plugins_scroll", ImVec2(0, -ImGui::GetFrameHeightWithSpacing()),
                        false, ImGuiWindowFlags_HorizontalScrollbar);
 
-    for (int i = 0; i < N_PLUGINS; i++) {
-        const Plugin &p = PLUGINS[i];
-        LivePlugin   &s = g_state[i];
+    if (g_plugin_count == 0) {
+        ImGui::TextWrapped("No plugins loaded. Check that c3patch.ini has [loader] plugins= "
+                           "set to existing DLLs that export c3plugin_get_schema.");
+    }
 
-        ImGui::PushID(p.section);
-        // Header: checkbox + plugin name
-        if (ImGui::Checkbox("##en", &s.enabled)) {
-            ini::set_bool(p.section, "enabled", s.enabled);
+    for (int p = 0; p < g_plugin_count; p++) {
+        LoadedPlugin &lp = g_plugins[p];
+        if (!lp.schema) continue;
+        const c3::PluginSchema *s = lp.schema;
+        ImGui::PushID(s->section);
+
+        // Find the "enabled" field (if any) so we can show its checkbox in the header
+        int enabled_idx = -1;
+        for (int i = 0; i < s->field_count; i++) {
+            if (strcmp(s->fields[i].key, "enabled") == 0) {
+                enabled_idx = i;
+                break;
+            }
         }
-        ImGui::SameLine();
-        bool open = ImGui::CollapsingHeader(p.title,
+        if (enabled_idx >= 0 && s->fields[enabled_idx].type == c3::FT_BOOL) {
+            if (ImGui::Checkbox("##en", &lp.live[enabled_idx].v.b)) {
+                ini::set_bool(s->section, s->fields[enabled_idx].key,
+                              lp.live[enabled_idx].v.b);
+            }
+            ImGui::SameLine();
+        }
+        bool open = ImGui::CollapsingHeader(s->section,
             ImGuiTreeNodeFlags_DefaultOpen);
 
         if (open) {
-            ImGui::TextDisabled("%s", p.description);
+            if (s->description && *s->description)
+                ImGui::TextDisabled("%s", s->description);
             ImGui::Spacing();
 
-            ImGui::BeginDisabled(!s.enabled);
+            bool body_enabled = (enabled_idx < 0) || lp.live[enabled_idx].v.b;
+            ImGui::BeginDisabled(!body_enabled);
             ImGui::Indent();
-            for (int k = 0; k < p.field_count; k++)
-                draw_field(p, p.fields[k], s.fields[k]);
+            for (int i = 0; i < s->field_count; i++) {
+                if (i == enabled_idx) continue;  // already in header
+                draw_field(s->fields[i], lp.live[i], s->section);
+            }
             ImGui::Unindent();
             ImGui::EndDisabled();
             ImGui::Spacing();
         }
         ImGui::PopID();
     }
-
     ImGui::EndChild();
 
-    // Reload-from-disk кнопка (если юзер правит INI руками снаружи)
-    if (ImGui::Button("Перечитать INI с диска")) {
-        for (int i = 0; i < N_PLUGINS; i++) load_plugin(i);
+    if (ImGui::Button("Reload from INI")) {
+        load_all_state();
     }
     ImGui::SameLine();
-    ImGui::TextDisabled("(если редактировал INI снаружи)");
+    if (ImGui::Button("Re-scan plugin list")) {
+        discover_plugins();
+    }
+    ImGui::SameLine();
+    ImGui::TextDisabled("(reload if INI edited externally; re-scan if plugin DLL added/removed)");
 }
 
 }  // namespace tab_plugins

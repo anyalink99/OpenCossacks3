@@ -325,6 +325,53 @@ if wp <> nil then
 
 Или каскадом `if-continue` (как в основной DPS-петле unit_groups).
 
+## 6.7. Vectored Exception Handler для подавления engine-bug popup'ов
+
+Когда engine-баг приводит к Delphi-handled AV (Cossacks ловит через
+`Application.ShowException` → модальный popup, замораживающий игру до
+OK) — корректировать сам engine-код мы обычно не можем. Но можно
+поставить **Vectored Exception Handler** в нашей DLL, который
+срабатывает ДО Delphi-handler'а и swallow'ит конкретное исключение.
+
+Pattern (см. `native_mods/host/host.cpp` для боевого примера с
+frustum-cull `0x4A585D`):
+
+```cpp
+constexpr DWORD64 KNOWN_BUG_ADDR = 0x004A585D;
+static float g_safe_buffer[4] = {0,0,0,0};
+
+LONG CALLBACK veh_handler(EXCEPTION_POINTERS *info) {
+    auto er = info->ExceptionRecord;
+    if (er->ExceptionCode != EXCEPTION_ACCESS_VIOLATION) return EXCEPTION_CONTINUE_SEARCH;
+    if ((uintptr_t)er->ExceptionAddress != KNOWN_BUG_ADDR) return EXCEPTION_CONTINUE_SEARCH;
+    // Подменяем регистр на валидный pointer, retry инструкцию:
+    info->ContextRecord->Esi = (DWORD)(uintptr_t)g_safe_buffer;
+    return EXCEPTION_CONTINUE_EXECUTION;
+}
+
+// В DllMain DLL_PROCESS_ATTACH:
+g_veh_handle = AddVectoredExceptionHandler(/*first=*/1, veh_handler);
+// В DLL_PROCESS_DETACH:
+RemoveVectoredExceptionHandler(g_veh_handle);
+```
+
+Правила:
+- **Filter жёстко по `ExceptionAddress`** — не подавлять «все AV»
+  иначе скроем настоящие баги в своём коде.
+- **`CONTINUE_EXECUTION` retry'ит инструкцию** с обновлённым context'ом
+  — choose такую подмену чтобы computation продолжилась корректно.
+- **Не skip инструкции** через `Eip += instr_size` — оставляет FPU/
+  stack inconsistent. Лучше valid retry с подменой регистра.
+- **Log только первое срабатывание + каждое N-ное** — popup'ы могут
+  спамить десятки раз/сек, лог нельзя засорять.
+- **Подсматривай в decomp** какой регистр держит проблемный pointer
+  и что считается «безопасным» дефолтом (обычно нулевой буфер).
+
+Когда применять: engine-bug, root-cause недоступен (либо приватный
+RE-долг слишком большой), но точный crash-site и регистр известны.
+
+См. `systems/frustum_cull_math.md` §"Workaround v2" — наш реальный кейс.
+
 ## 6.6. Crash signature `Read of 0x00000030` ≠ TObjWeapon.damage
 
 Эта же AV-сигнатура (`Access violation at 0x004A585D, Read of
@@ -349,6 +396,110 @@ callers через function pointers отсутствуют — нужен runti
 делалось четыре «фикса» nil-проверок weapon[w]/maxhp которые ничего
 не решали. Если этот AV вылез — не лезть автоматом в weapon code,
 сначала проверить timing (свежий ACTIVE-transition?).
+
+## 6.8. Env-объекты (деревья/камни/поля) — итерация и доступ
+
+**Где живут.** Env-объекты (`leaftree`, `spruce`, `pine`, `oak`, `stones`,
+`rocks`, `field`, mines типа `minegold`/`minecoal`/`mineiron`) — это
+полноценные TObj, но **они НЕ принадлежат игровому игроку**. Поэтому
+итерация `for i := 0 to GetPlayerGameObjectsCountByHandle(plh)-1 do ...`
+их НЕ возвращает. (Mines — исключение: они buildings, owned by player
+который их построил.)
+
+**Где находить env.** Глобал `gResGrid : array [0..159][0..159] of
+TResGridList` — spatial index с pre-aggregated stats:
+
+```pascal
+gResGrid[gx][gy].fResCount[restype]                  // # ресурсов в ячейке
+gResGrid[gx][gy].fWorkerCount[plInd][restype]        // workers per player per restype
+gResGrid[gx][gy].GetCount                            // # объектов в ячейке
+gResGrid[gx][gy].Get(idx)                            // handle конкретного env-объекта
+```
+
+`gc_resgrid_size = 4` (тайла на ячейку), `gc_resgrid_countx = 160`,
+`gc_resgrid_county = 160` → grid 640×640 тайлов (map area).
+
+**Max concurrent attackers** per restype — глобальные константы:
+
+| restype | константа | значение |
+|---|---|---|
+| `wood` | `gc_gameplay_resource_maxattackers_wood` | **2** |
+| `stone` | `gc_gameplay_resource_maxattackers_stone` | **3** |
+| `food` | `gc_gameplay_resource_maxattackers_food` | **3** |
+| `none` | `gc_gameplay_resource_maxattackers_none` | 4 |
+
+Так что cap для cluster = `fResCount[type] × maxattackers_type`.
+
+**Per-object access.** Если нужны конкретные fields, через
+`_misc_GetObjectArgData(hnd, gc_argenv_res)` — возвращает `TRes`-указатель:
+
+```pascal
+type TRes = record
+   baseid: Integer;
+   hp: Integer;          // current HP остатка
+   itype: Integer;       // restype (wood/stone/food)
+   radius: Integer;
+   worktransorm: Integer;
+   timetransormlast: Float;
+   resgrid: Integer;
+   brised: Boolean;
+end;
+```
+
+Список «текущие peasants на этом дереве» — `gc_argenv_attlist`:
+```pascal
+pAtt := _misc_GetObjectArgData(hnd, gc_argenv_attlist);
+if pAtt <> nil then cur := TIntegerList(pAtt).GetCount;
+```
+
+**NB про координаты для DebugTextWrite.** Если text-позиция Y не
+совпадает с реальной высотой terrain'а — render-pass дико взбрыкивает
+frustum-cull'ом и текст НЕ рисуется (плюс VEH'у работа). Брать Y
+ТОЛЬКО из реального env-объекта: `GetGameObjectPositionYByHandle(hnd) + offset`.
+Фиксированный `y := 5` не работает, даже если X/Z валидны.
+
+## 6.9. DWS `var` — НИКАКИХ statements между ними на top-level
+
+Top-level vars в DWS-evaled scripts должны идти **ОДНИМ блоком** без
+вкраплений statement'ов. Иначе скрипт молча НЕ исполняется (compile
+возвращает true, но execution dies до первого Log()).
+
+**Bad** (silently dies, no error):
+```pascal
+DebugTextClean('');
+var x: Integer;
+x := 0;            // <-- statement BETWEEN var declarations
+var y: Integer;    // <-- DWS не handle'ит
+for ...
+```
+
+**Good** (unit_groups pattern):
+```pascal
+DebugTextClean('');
+gIntegerList.Clear;
+const X = 1;
+var x, y: Integer;
+var p: Pointer;
+for ...
+```
+
+Statements → const → var → for. Внутри `begin...end` блоков inline-var
+с init работает (`var z: Integer = 5`), но на top-level НЕТ.
+
+**Diagnostic**: если `safe_eval: SLOW dispatch ...` появляется но
+`compile FAILED` НЕ появляется и DWS-Log'и тишина — почти точно это
+правило нарушено.
+
+## 6.10. DWS evaled script — `Log()` на top-level не fires если script ниже неправилен
+
+Если script содержит compile-OK-runtime-bad construction (например
+top-level var-with-init), даже **первая инструкция `Log('start')`
+не выполняется**. Похоже DWS делает 2-phase processing (parse → run)
+и если runtime-prepare упирается в проблему, выполнение не стартует
+вообще.
+
+Diagnostic checkpoints типа `Log('checkpoint 1')` в начале скрипта
+помогают только если ВЕСЬ скрипт «прошел» runtime-prepare.
 
 ## 7. Перекрёстные ссылки
 

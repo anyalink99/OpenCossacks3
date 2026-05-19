@@ -75,10 +75,68 @@ typedef void  (*PluginInitFn)(const HostApi *api);
 typedef void  (*PluginTickFn)(void);
 typedef void  (*PluginShutdownFn)(void);
 
+// ── Self-describing schema (для INI auto-population + GUI rendering) ─
+//
+// Каждый плагин экспортирует `c3plugin_get_schema()` — статический
+// const PluginSchema*. Host при загрузке:
+//   1. Зовёт get_schema
+//   2. Для каждого field: если ключа НЕТ в INI — пишет default
+//   3. Если есть — не трогает (preserve user customisations)
+//
+// GUI (отдельный процесс c3patch_gui.exe):
+//   1. Читает [loader] plugins= из INI
+//   2. LoadLibrary каждый plugin DLL
+//   3. GetProcAddress get_schema → рендерит UI
+//   4. На commit'е поля — WritePrivateProfile прямо в INI
+//
+// IMPORTANT: schema export не должен зависеть от HostApi (не звать
+// g_api ничего). Это чисто статика, отдаваемая до init.
+
+enum FieldType {
+    FT_BOOL,                // checkbox / 0|1
+    FT_INT,                 // numeric integer
+    FT_FLOAT,               // numeric float
+    FT_STRING,              // free-text
+    FT_INT_ENUM,            // discrete int values, enum_int_vals + enum_labels
+    FT_STRING_ENUM,         // discrete string values, enum_str_vals + enum_labels
+    FT_PEACETIME_SPECIAL,   // ad-hoc widget (preset combo + custom checkbox)
+                            //   stored as one int in INI; GUI знает как рендерить
+};
+
+struct PluginField {
+    const char *key;            // INI key (required)
+    const char *label;          // GUI label (NULL → use key)
+    const char *tooltip;        // GUI tooltip (NULL → none)
+    FieldType   type;
+    // Defaults (exactly one used depending on type):
+    bool        bdef;
+    int         idef;
+    float       fdef;
+    const char *sdef;
+    // Numeric bounds (FT_INT, FT_FLOAT):
+    float       fmin, fmax, fstep;
+    int         imin, imax;
+    // Enums (FT_*_ENUM):
+    const char *const *enum_labels;     // null-terminated array of labels
+    const int         *enum_int_vals;   // for FT_INT_ENUM, same count as labels-1
+    const char *const *enum_str_vals;   // for FT_STRING_ENUM
+};
+
+struct PluginSchema {
+    int                schema_version;  // = 1 for now (forward-compat)
+    const char        *section;         // INI section name (usually = plugin name)
+    const char        *description;     // long description for GUI section header
+    const PluginField *fields;
+    int                field_count;
+};
+
+typedef const PluginSchema * (*PluginGetSchemaFn)(void);
+
 // Magic export names (host ищет через GetProcAddress).
 #define C3_PLUGIN_EXPORT_MANIFEST  "c3plugin_manifest"
 #define C3_PLUGIN_EXPORT_INIT      "c3plugin_init"
 #define C3_PLUGIN_EXPORT_TICK      "c3plugin_tick"
 #define C3_PLUGIN_EXPORT_SHUTDOWN  "c3plugin_shutdown"
+#define C3_PLUGIN_EXPORT_SCHEMA    "c3plugin_get_schema"
 
 }  // namespace c3

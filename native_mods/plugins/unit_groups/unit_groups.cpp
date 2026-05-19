@@ -53,7 +53,11 @@ void read_cfg() {
 void build_apply(char *out, size_t out_size) {
     char shadow_call[512] = "";
     if (g_cfg.shadow_enabled) {
+        // Per-id clean+write: предохраняет от accumulation БЕЗ
+        // DebugTextClean('') который стирал бы entries других плагинов
+        // (resource_chunks и т.д.). См. modding_lessons §«flicker fix».
         snprintf(shadow_call, sizeof(shadow_call),
+            "      DebugTextClean('us'+IntToStr(key)); "
             "      DebugTextWrite('us'+IntToStr(key), 'sans14', txt, "
             "                     cx+%g, cy+%g, cz+%g, "
             "                     %g, %g, %g, %g, %g, %d, %d); ",
@@ -64,7 +68,13 @@ void build_apply(char *out, size_t out_size) {
     }
 
     snprintf(out, out_size,
-        "DebugTextClean(''); "
+        // NB: НЕ зовём DebugTextClean('') — это стирало бы entries
+        // соседних text-плагинов. Per-entry: DebugTextClean(id);
+        // DebugTextWrite(id, ...). Каждый плагин владеет своим prefix'ом
+        // (ug/us), стирает только свои id, не трогает чужие.
+        // Trade-off: stale entries от destroyed-objects persist
+        // до перезапуска. GUI Actions tab имеет «Force flush» (TODO).
+        "gIntegerList.Clear; "
         "gIntegerList.Clear; "
         "const KEY_PLAYER_MULT = 100000; "
         "const KEY_CID_MULT = 1024; "
@@ -148,6 +158,7 @@ void build_apply(char *out, size_t out_size) {
         "        pg := gKeyColor[colorIdx][1]; "
         "        pb := gKeyColor[colorIdx][2]; "
         "      end else begin pr := 1; pg := 1; pb := 1; end; "
+        "      DebugTextClean('ug'+IntToStr(key)); "
         "      DebugTextWrite('ug'+IntToStr(key), 'sans14', txt, "
         "                     cx, cy, cz, %g, pr, pg, pb, 1.0, %d, %d); "
         "%s"
@@ -160,12 +171,64 @@ void build_apply(char *out, size_t out_size) {
         shadow_call);
 }
 
+// ── Schema ──────────────────────────────────────────────────────────
+static const int   UG_ALIGN_VALUES[] = { 0, 1, 2 };
+static const char *UG_ALIGN_LABELS[] = { "0 - left/top", "1 - center", "2 - right/bottom", nullptr };
+
+static const c3::PluginField FIELDS[] = {
+    {"enabled", "Enabled",
+     "Over groups of same-type units, show count / DPS / HP.",
+     c3::FT_BOOL, false,0,0,nullptr, 0,0,0, 0,0, nullptr,nullptr,nullptr},
+
+    {"height_offset", "Height above group (world)", "",
+     c3::FT_FLOAT, false,0,2.5f,nullptr, 0.5f,5.0f,0.1f, 0,0, nullptr,nullptr,nullptr},
+
+    {"text_scale", "Text scale", "",
+     c3::FT_FLOAT, false,0,0.03f,nullptr, 0.005f,0.1f,0.005f, 0,0, nullptr,nullptr,nullptr},
+
+    {"update_ms", "Update interval (ms)", "Plugin floors at 100ms.",
+     c3::FT_INT, false,250,0,nullptr, 0,0,0, 100,5000, nullptr,nullptr,nullptr},
+
+    {"min_group", "Min group size", "Don't show for groups smaller than this.",
+     c3::FT_INT, false,2,0,nullptr, 0,0,0, 1,20, nullptr,nullptr,nullptr},
+
+    {"text_align", "Horizontal alignment", "",
+     c3::FT_INT_ENUM, false,2,0,nullptr, 0,0,0, 0,0,
+     UG_ALIGN_LABELS, UG_ALIGN_VALUES, nullptr},
+
+    {"text_layout", "Vertical alignment", "",
+     c3::FT_INT_ENUM, false,2,0,nullptr, 0,0,0, 0,0,
+     UG_ALIGN_LABELS, UG_ALIGN_VALUES, nullptr},
+
+    {"shadow_enabled", "Shadow for readability",
+     "Disable if shadow ends up rendered on top of text.",
+     c3::FT_BOOL, true,0,0,nullptr, 0,0,0, 0,0, nullptr,nullptr,nullptr},
+
+    {"shadow_offset_x", "Shadow offset X (world)", "",
+     c3::FT_FLOAT, false,0,0.03f,nullptr, -0.5f,0.5f,0.01f, 0,0, nullptr,nullptr,nullptr},
+
+    {"shadow_offset_y", "Shadow offset Y (world)", "",
+     c3::FT_FLOAT, false,0,-0.06f,nullptr, -0.5f,0.5f,0.01f, 0,0, nullptr,nullptr,nullptr},
+
+    {"shadow_offset_z", "Shadow offset Z (world)", "",
+     c3::FT_FLOAT, false,0,-0.06f,nullptr, -0.5f,0.5f,0.01f, 0,0, nullptr,nullptr,nullptr},
+};
+static const c3::PluginSchema SCHEMA = {
+    1, "unit_groups",
+    "Over groups of same-type visible units (your team), shows count / total DPS / avg HP.",
+    FIELDS, sizeof(FIELDS)/sizeof(FIELDS[0])
+};
+
 }  // namespace
 
 // Mutable manifest — interval_ms обновляется из INI update_ms в tick().
 static c3::PluginManifest g_manifest = {"unit_groups", "1.0.0", 250, 1};
 
 extern "C" {
+
+__declspec(dllexport) const c3::PluginSchema *c3plugin_get_schema(void) {
+    return &SCHEMA;
+}
 
 __declspec(dllexport) const c3::PluginManifest *c3plugin_manifest(void) {
     return &g_manifest;

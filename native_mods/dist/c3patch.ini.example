@@ -28,7 +28,7 @@
 [loader]
 ; Список плагинов для инъекции. Путь относительно c3patch.exe.
 ; Удали путь из списка чтобы отключить плагин на уровне loader'а.
-plugins = plugins/game_settings.dll, plugins/balance_tweaks.dll, plugins/cheats.dll, plugins/hp_bars.dll, plugins/unit_groups.dll
+plugins = plugins/game_settings.dll, plugins/balance_tweaks.dll, plugins/cheats.dll, plugins/hp_bars.dll, plugins/unit_groups.dll, plugins/resource_chunks.dll
 
 ; ─────────────────────────────────────────────────────────────────────
 [game_settings]
@@ -154,6 +154,33 @@ shadow_offset_x = 0.03
 shadow_offset_y = -0.06
 shadow_offset_z = -0.06
 shadow_r = 0.0    ; цвет тени RGBA (0..1)
+shadow_g = 0.0
+shadow_b = 0.0
+shadow_a = 1.0
+
+; ─────────────────────────────────────────────────────────────────────
+[resource_chunks]
+; Над каждой шахтой (Phase 1: только peasantabsorber-buildings) показывает
+; "N/M" — текущие крестьяне внутри / максимальная вместимость (с учётом
+; mine upgrades). Цвет = цвет владельца.
+;
+; ⚠ ВАЖНО: пока конфликтует с unit_groups (оба используют DebugTextClean('')
+; → текст плагинов flicker'ит). На v1 рекомендуется один из двух.
+enabled = 1
+
+height_offset = 3.0    ; выше unit_groups
+text_scale    = 0.04   ; чуть крупнее unit_groups
+update_ms     = 500    ; шахты не меняются часто → 2 FPS достаточно
+
+; Alignment текста (см. unit_groups для значений):
+text_align    = 2
+text_layout   = 2
+
+shadow_enabled  = 1
+shadow_offset_x = 0.03
+shadow_offset_y = -0.06
+shadow_offset_z = -0.06
+shadow_r = 0.0
 shadow_g = 0.0
 shadow_b = 0.0
 shadow_a = 1.0

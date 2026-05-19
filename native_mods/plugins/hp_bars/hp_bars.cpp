@@ -86,6 +86,32 @@ void build_apply(char *out, size_t out_size) {
         g_cfg.width / 2.0f, g_cfg.width / 2.0f, g_cfg.height_offset);
 }
 
+// ── Schema ──────────────────────────────────────────────────────────
+static const c3::PluginField FIELDS[] = {
+    {"enabled", "Enabled",
+     "Draw HP bars over units (and optionally buildings).",
+     c3::FT_BOOL, false,0,0,nullptr, 0,0,0, 0,0, nullptr,nullptr,nullptr},
+
+    {"width", "Bar width (world units)", "",
+     c3::FT_FLOAT, false,0,1.5f,nullptr, 0.3f,5.0f,0.1f, 0,0, nullptr,nullptr,nullptr},
+
+    {"height_offset", "Bar height above unit (world)", "",
+     c3::FT_FLOAT, false,0,1.5f,nullptr, 0.0f,5.0f,0.1f, 0,0, nullptr,nullptr,nullptr},
+
+    {"show_buildings", "Show over buildings",
+     "By default only over units.",
+     c3::FT_BOOL, false,0,0,nullptr, 0,0,0, 0,0, nullptr,nullptr,nullptr},
+
+    {"update_ms", "Update interval (ms)",
+     "Plugin floors at 30ms. Lower = smoother, more expensive.",
+     c3::FT_INT, false,150,0,nullptr, 0,0,0, 30,5000, nullptr,nullptr,nullptr},
+};
+static const c3::PluginSchema SCHEMA = {
+    1, "hp_bars",
+    "HP bars over units rendered via DebugDrawLine (green/red split).",
+    FIELDS, sizeof(FIELDS)/sizeof(FIELDS[0])
+};
+
 }  // namespace
 
 // Манифест MUTABLE — interval_ms обновляется из INI update_ms в tick().
@@ -93,6 +119,10 @@ void build_apply(char *out, size_t out_size) {
 static c3::PluginManifest g_manifest = {"hp_bars", "1.0.0", 150, 1};
 
 extern "C" {
+
+__declspec(dllexport) const c3::PluginSchema *c3plugin_get_schema(void) {
+    return &SCHEMA;
+}
 
 __declspec(dllexport) const c3::PluginManifest *c3plugin_manifest(void) {
     return &g_manifest;

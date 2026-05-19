@@ -50,6 +50,110 @@ volatile bool g_shutting_down = false;
 HANDLE        g_worker_thread = nullptr;
 HWND          g_main_hwnd     = nullptr;
 
+// ── Known engine-bug AV suppression (Vectored Exception Handler) ───
+//
+// Семейство движковых AV-багов которые Delphi показывает modal-popup'ом,
+// замораживая игру. Каждый bug-site имеет:
+//   - точный адрес инструкции
+//   - регистр который надо подменить на валидный pointer (наш zero-buffer)
+//
+// VEH ловит AV до Delphi-handler'а. На матчинговом адресе подменяет
+// указанный регистр в ContextRecord на адрес 256-байтного нулевого
+// буфера и `EXCEPTION_CONTINUE_EXECUTION` → инструкция перевыполняется,
+// читает 0, computation продолжается с garbage-but-finite результатом.
+//
+// Подробные диагнозы каждого AV: см. cossacks-deep/findings/systems/.
+
+enum RegToPatch { REG_ESI, REG_EDI, REG_EAX, REG_EDX, REG_ECX, REG_EBX };
+
+struct KnownAv {
+    DWORD64    addr;
+    RegToPatch reg;
+    const char *finding_doc;
+};
+
+static const KnownAv g_known_avs[] = {
+    {0x004A585D, REG_ESI, "frustum_cull_math.md"},   // fmul [esi] in _Plane_SignedDistance
+    {0x004C9F33, REG_EAX, "(undocumented yet)"},     // push [eax+0x1c]
+    {0x004A4617, REG_ECX, "(undocumented yet)"},     // fstp [ecx] in matrix*vec
+};
+static const int g_known_avs_count = sizeof(g_known_avs)/sizeof(g_known_avs[0]);
+
+// 256 zero bytes — достаточно для большинства offset-reads (плоскость,
+// matrix, vec*N). 16 байт было мало для AV которые читают [reg+0x1c].
+static char g_zero_buf[256] = {0};
+
+static LONG g_av_suppression_count[g_known_avs_count] = {0};
+static PVOID g_veh_handle = nullptr;
+
+static LONG g_nil_call_count = 0;
+
+LONG CALLBACK veh_handler(EXCEPTION_POINTERS *info) {
+    EXCEPTION_RECORD *er = info->ExceptionRecord;
+    if (er->ExceptionCode != EXCEPTION_ACCESS_VIOLATION) {
+        return EXCEPTION_CONTINUE_SEARCH;
+    }
+    DWORD64 ip = (DWORD64)(uintptr_t)er->ExceptionAddress;
+
+    // ── Nil-CALL handling: EIP == 0, execute-violation ──
+    // Случается когда code делает `call [ptr]` где ptr = nil. EIP уходит
+    // в 0, OS raises AV с ExceptionInformation[0]=8 (execute), [1]=0.
+    // Не можем patch'ить регистр — instruction pointer уже потерян.
+    // Simulate "function returned": ESP содержит return-address от CALL,
+    // pop её → Eip, ESP += 4, Eax := 0. Caller продолжает как если бы
+    // вызов вернул nil/zero (стандартная failure semantic).
+    if (ip == 0
+        && er->NumberParameters >= 2
+        && er->ExceptionInformation[0] == 8   // execute violation
+        && er->ExceptionInformation[1] == 0)  // at address 0
+    {
+        CONTEXT *ctx = info->ContextRecord;
+        DWORD *esp = (DWORD*)(uintptr_t)ctx->Esp;
+        if (esp) {
+            ctx->Eip = *esp;       // return-addr from stack top
+            ctx->Esp += 4;         // pop return-addr (cdecl/stdcall)
+            ctx->Eax = 0;          // "returned 0"
+            LONG cur = InterlockedIncrement(&g_nil_call_count);
+            if (cur == 1) {
+                c3::log_line("[host] suppressed nil-call AV (EIP=0); "
+                             "simulated return; further silent\n");
+            } else if ((cur % 200) == 0) {
+                c3::log_line("[host] suppressed nil-call AV: %d total\n", cur);
+            }
+            return EXCEPTION_CONTINUE_EXECUTION;
+        }
+        return EXCEPTION_CONTINUE_SEARCH;
+    }
+
+    int match = -1;
+    for (int i = 0; i < g_known_avs_count; i++) {
+        if (g_known_avs[i].addr == ip) { match = i; break; }
+    }
+    if (match < 0) return EXCEPTION_CONTINUE_SEARCH;
+
+    DWORD safe_ptr = (DWORD)(uintptr_t)g_zero_buf;
+    CONTEXT *ctx = info->ContextRecord;
+    switch (g_known_avs[match].reg) {
+        case REG_ESI: ctx->Esi = safe_ptr; break;
+        case REG_EDI: ctx->Edi = safe_ptr; break;
+        case REG_EAX: ctx->Eax = safe_ptr; break;
+        case REG_EDX: ctx->Edx = safe_ptr; break;
+        case REG_ECX: ctx->Ecx = safe_ptr; break;
+        case REG_EBX: ctx->Ebx = safe_ptr; break;
+    }
+
+    LONG cur = InterlockedIncrement(&g_av_suppression_count[match]);
+    if (cur == 1) {
+        c3::log_line("[host] suppressed engine AV at 0x%llx "
+                     "(see findings/systems/%s); further silent\n",
+                     (unsigned long long)ip, g_known_avs[match].finding_doc);
+    } else if ((cur % 200) == 0) {
+        c3::log_line("[host] suppressed AV 0x%llx: %d total\n",
+                     (unsigned long long)ip, cur);
+    }
+    return EXCEPTION_CONTINUE_EXECUTION;
+}
+
 // ── HostApi impl ────────────────────────────────────────────────────
 
 void api_log(const char *plugin_name, const char *fmt, ...) {
@@ -106,6 +210,48 @@ c3::HostApi g_host_api = {
 
 // ── Plugin loading ─────────────────────────────────────────────────
 
+// Если ключа НЕТ в [section] — пишем default из schema. Если есть —
+// не трогаем (preserve user customisations). Так INI авто-заполняется
+// при добавлении плагина / нового поля в существующий плагин.
+void apply_schema_defaults(const c3::PluginSchema *schema) {
+    if (!schema || !schema->section || !schema->fields) return;
+    for (int i = 0; i < schema->field_count; i++) {
+        const c3::PluginField &f = schema->fields[i];
+        if (!f.key) continue;
+
+        char existing[64];
+        DWORD got = GetPrivateProfileStringA(schema->section, f.key,
+                                              "\x01", // sentinel = «not present»
+                                              existing, sizeof(existing),
+                                              g_ini_path);
+        // GetPrivateProfileString returns length of value. Если ключ
+        // отсутствует, оно возвращает наш sentinel "\x01" (длина 1).
+        if (got == 1 && existing[0] == '\x01') {
+            char val[64];
+            switch (f.type) {
+            case c3::FT_BOOL:
+                strcpy_s(val, sizeof(val), f.bdef ? "1" : "0");
+                break;
+            case c3::FT_INT:
+            case c3::FT_INT_ENUM:
+            case c3::FT_PEACETIME_SPECIAL:
+                snprintf(val, sizeof(val), "%d", f.idef);
+                break;
+            case c3::FT_FLOAT:
+                snprintf(val, sizeof(val), "%g", f.fdef);
+                break;
+            case c3::FT_STRING:
+            case c3::FT_STRING_ENUM:
+                strncpy_s(val, sizeof(val), f.sdef ? f.sdef : "", _TRUNCATE);
+                break;
+            }
+            WritePrivateProfileStringA(schema->section, f.key, val, g_ini_path);
+            c3::log_line("[host]   default-write [%s] %s = %s\n",
+                         schema->section, f.key, val);
+        }
+    }
+}
+
 void load_plugin(const char *full_dll_path) {
     if (g_plugin_count >= MAX_PLUGINS) {
         c3::log_line("[host] MAX_PLUGINS exceeded, skipping %s\n", full_dll_path);
@@ -142,6 +288,21 @@ void load_plugin(const char *full_dll_path) {
     c3::log_line("[host] loaded plugin: %s v%s (interval %dms, run_in_menu=%d)\n",
                  m->name, m->version ? m->version : "?",
                  m->interval_ms, m->run_in_menu);
+
+    // Schema-driven INI default-write (если плагин экспортирует
+    // c3plugin_get_schema). Делаем ДО init чтобы плагин при первом
+    // read_cfg() уже видел свои дефолты в INI.
+    auto schema_fn = (c3::PluginGetSchemaFn)GetProcAddress(hmod, C3_PLUGIN_EXPORT_SCHEMA);
+    if (schema_fn) {
+        const c3::PluginSchema *schema = schema_fn();
+        if (schema) {
+            c3::log_line("[host]   schema: %s, %d field(s)\n",
+                         schema->section, schema->field_count);
+            apply_schema_defaults(schema);
+        }
+    } else {
+        c3::log_line("[host]   no schema export (legacy plugin)\n");
+    }
 
     LoadedPlugin &p = g_plugins[g_plugin_count++];
     p.hmod         = hmod;
@@ -341,6 +502,12 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD reason, LPVOID) {
         }
         c3::ensure_log_bridge_installed();
 
+        // Vectored Exception Handler для подавления frustum-cull AV-popup'а
+        // (см. comment у veh_handler выше). Регистрируем FIRST=TRUE — наш
+        // handler приоритетнее любых других.
+        g_veh_handle = AddVectoredExceptionHandler(1, veh_handler);
+        c3::log_line("[host] VEH installed for frustum-cull AV suppression\n");
+
         // Resolve INI path (next to host DLL, since DLL is in same dir as
         // c3patch.exe — both live in dist/).
         char dll_path[MAX_PATH];
@@ -362,6 +529,10 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD reason, LPVOID) {
             WaitForSingleObject(g_worker_thread, 200);
             CloseHandle(g_worker_thread);
             g_worker_thread = nullptr;
+        }
+        if (g_veh_handle) {
+            RemoveVectoredExceptionHandler(g_veh_handle);
+            g_veh_handle = nullptr;
         }
     }
     return TRUE;

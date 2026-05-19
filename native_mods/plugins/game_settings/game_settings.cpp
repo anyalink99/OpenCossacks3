@@ -137,9 +137,82 @@ void build_revert(char *out, size_t out_size) {
     #undef APPEND
 }
 
+// ── Schema ──────────────────────────────────────────────────────────
+//
+// STRING_ENUM-поля: LABELS — что показывается в GUI, VALUES — что
+// пишется в INI. «не трогать» → пустая строка в INI (плагин её
+// интерпретирует как «использовать lobby-настройку»).
+
+static const char *GS_FOW_LABELS[]      = { "(don't touch)", "off", "on", nullptr };
+static const char *GS_FOW_VALUES[]      = { "",              "off", "on" };
+static const char *GS_YESNO_LABELS[]    = { "(don't touch)", "no", "yes", nullptr };
+static const char *GS_YESNO_VALUES[]    = { "",              "no", "yes" };
+static const char *GS_LIMIT_LABELS[]    = { "(don't touch)", "500", "750", "1000", "1500", "2200", "3000", "5000", "8000", nullptr };
+static const char *GS_LIMIT_VALUES[]    = { "",              "500", "750", "1000", "1500", "2200", "3000", "5000", "8000" };
+static const char *GS_STARTUNITS_LABELS[] = {
+    "(don't touch)", "default", "small_army", "medium_army", "large_army",
+    "towers", "cannons", "cannons_and_howitzers", "barrack17", "barrack18",
+    "village", "log_cabins", "union", "peasant_slot", "different_nations", nullptr
+};
+static const char *GS_STARTUNITS_VALUES[] = {
+    "", "default", "small_army", "medium_army", "large_army",
+    "towers", "cannons", "cannons_and_howitzers", "barrack17", "barrack18",
+    "village", "log_cabins", "union", "peasant_slot", "different_nations"
+};
+
+static const c3::PluginField FIELDS[] = {
+    {"enabled", "Enabled", "Apply lobby-overrides when match starts.",
+     c3::FT_BOOL, false,0,0,nullptr, 0,0,0, 0,0, nullptr,nullptr,nullptr},
+
+    {"starting_resources", "Starting resources",
+     "Give each player N of every resource. 0 = don't touch.",
+     c3::FT_INT, false,0,0,nullptr, 0,0,0, 0,999999, nullptr,nullptr,nullptr},
+
+    {"peacetime", "Peacetime",
+     "Standard lobby presets + 'Custom value' (our override - any number of minutes via direct gfloat_peacetime).",
+     c3::FT_PEACETIME_SPECIAL, false,-1,0,nullptr, 0,0,0, 0,0, nullptr,nullptr,nullptr},
+
+    {"fow", "Fog of War",
+     "off = whole map visible (balloons become useless).",
+     c3::FT_STRING_ENUM, false,0,0,"", 0,0,0, 0,0,
+     GS_FOW_LABELS, nullptr, GS_FOW_VALUES},
+
+    {"balloons", "Balloons (lobby)", "",
+     c3::FT_STRING_ENUM, false,0,0,"", 0,0,0, 0,0,
+     GS_YESNO_LABELS, nullptr, GS_YESNO_VALUES},
+
+    {"cannons", "Cannons (lobby)",
+     "'no' also disables towers and walls (engine limitation).",
+     c3::FT_STRING_ENUM, false,0,0,"", 0,0,0, 0,0,
+     GS_YESNO_LABELS, nullptr, GS_YESNO_VALUES},
+
+    {"century18", "Century 18 (start era)",
+     "yes = start in 18th century instead of 17th.",
+     c3::FT_STRING_ENUM, false,0,0,"", 0,0,0, 0,0,
+     GS_YESNO_LABELS, nullptr, GS_YESNO_VALUES},
+
+    {"limit", "Unit limit",
+     "Only listed values are accepted.",
+     c3::FT_STRING_ENUM, false,0,0,"", 0,0,0, 0,0,
+     GS_LIMIT_LABELS, nullptr, GS_LIMIT_VALUES},
+
+    {"startingunits", "Starting army", "",
+     c3::FT_STRING_ENUM, false,0,0,"", 0,0,0, 0,0,
+     GS_STARTUNITS_LABELS, nullptr, GS_STARTUNITS_VALUES},
+};
+static const c3::PluginSchema SCHEMA = {
+    1, "game_settings",
+    "Lobby settings + peacetime + FOW + starting resources. Applied at match start.",
+    FIELDS, sizeof(FIELDS)/sizeof(FIELDS[0])
+};
+
 }  // namespace
 
 extern "C" {
+
+__declspec(dllexport) const c3::PluginSchema *c3plugin_get_schema(void) {
+    return &SCHEMA;
+}
 
 __declspec(dllexport) const c3::PluginManifest *c3plugin_manifest(void) {
     static const c3::PluginManifest m = {

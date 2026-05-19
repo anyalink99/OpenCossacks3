@@ -102,9 +102,49 @@ void build_revert(char *out, size_t out_size) {
         inv(g_applied.damage), inv(g_applied.attack_speed), inv(g_applied.cost));
 }
 
+// ── Schema ──────────────────────────────────────────────────────────
+static const c3::PluginField FIELDS[] = {
+    {"enabled", "Enabled",
+     "Apply multipliers when match starts.",
+     c3::FT_BOOL, false,0,0,nullptr, 0,0,0, 0,0, nullptr,nullptr,nullptr},
+
+    {"buildtime", "Build / production time",
+     "Multiplier. 0.5 = 2x faster. 1.0 = no-op.",
+     c3::FT_FLOAT, false,0,1.0f,nullptr, 0.1f,5.0f,0.05f, 0,0, nullptr,nullptr,nullptr},
+
+    {"hp", "Max HP",
+     "Max HP multiplier for all units and buildings.",
+     c3::FT_FLOAT, false,0,1.0f,nullptr, 0.1f,10.0f,0.1f, 0,0, nullptr,nullptr,nullptr},
+
+    {"damage", "Weapon damage",
+     "Base damage multiplier for all weapon types.",
+     c3::FT_FLOAT, false,0,1.0f,nullptr, 0.1f,10.0f,0.1f, 0,0, nullptr,nullptr,nullptr},
+
+    {"attack_speed", "Attack speed",
+     "> 1.0 = attack more often (divides weapon pause).",
+     c3::FT_FLOAT, false,0,1.0f,nullptr, 0.1f,5.0f,0.05f, 0,0, nullptr,nullptr,nullptr},
+
+    {"vision", "Vision radius",
+     "Vision multiplier for units and buildings (including towers).",
+     c3::FT_FLOAT, false,0,1.0f,nullptr, 0.1f,5.0f,0.1f, 0,0, nullptr,nullptr,nullptr},
+
+    {"cost", "Cost",
+     "Multiplier for unit/building cost across all resources.",
+     c3::FT_FLOAT, false,0,1.0f,nullptr, 0.1f,5.0f,0.05f, 0,0, nullptr,nullptr,nullptr},
+};
+static const c3::PluginSchema SCHEMA = {
+    1, "balance_tweaks",
+    "Global multipliers for unit/building stats. Applied at match start.",
+    FIELDS, sizeof(FIELDS)/sizeof(FIELDS[0])
+};
+
 }  // namespace
 
 extern "C" {
+
+__declspec(dllexport) const c3::PluginSchema *c3plugin_get_schema(void) {
+    return &SCHEMA;
+}
 
 __declspec(dllexport) const c3::PluginManifest *c3plugin_manifest(void) {
     static const c3::PluginManifest m = {"balance_tweaks", "1.0.0", 1500, 0};

@@ -56,9 +56,56 @@ void build_script(char *out, size_t out_size, const Cfg &c) {
     #undef APPEND
 }
 
+// ── Schema for INI auto-population + GUI ────────────────────────────
+static const c3::PluginField FIELDS[] = {
+    {"enabled", "Enabled", "Apply selected cheat flags when in match.",
+     c3::FT_BOOL, false,0,0,nullptr, 0,0,0, 0,0, nullptr,nullptr,nullptr},
+
+    {"switch_player", "Switch player  (Alt+1..8)",
+     "Take control of an AFK / left ally. Most-requested community cheat.",
+     c3::FT_BOOL, false,0,0,nullptr, 0,0,0, 0,0, nullptr,nullptr,nullptr},
+
+    {"peace_mode", "Peace mode  (Ctrl+W)",
+     "Toggle whether units fire weapons.",
+     c3::FT_BOOL, false,0,0,nullptr, 0,0,0, 0,0, nullptr,nullptr,nullptr},
+
+    {"no_fog_of_war", "No fog of war",
+     "Cheat mechanism, separate from game_settings.fow.",
+     c3::FT_BOOL, false,0,0,nullptr, 0,0,0, 0,0, nullptr,nullptr,nullptr},
+
+    {"place_units", "Place units  (P)",
+     "Editor-style unit placement panel (any nation).",
+     c3::FT_BOOL, false,0,0,nullptr, 0,0,0, 0,0, nullptr,nullptr,nullptr},
+
+    {"no_speed_limit", "No speed limit",
+     "Editor-only. Can break MP sync.",
+     c3::FT_BOOL, false,0,0,nullptr, 0,0,0, 0,0, nullptr,nullptr,nullptr},
+
+    {"copy_paste", "Copy / paste",
+     "Editor-only.",
+     c3::FT_BOOL, false,0,0,nullptr, 0,0,0, 0,0, nullptr,nullptr,nullptr},
+
+    {"move_units", "Move units (force)",
+     "Editor-only.",
+     c3::FT_BOOL, false,0,0,nullptr, 0,0,0, 0,0, nullptr,nullptr,nullptr},
+
+    {"show_all_missions", "Show all missions",
+     "Campaign / single-player.",
+     c3::FT_BOOL, false,0,0,nullptr, 0,0,0, 0,0, nullptr,nullptr,nullptr},
+};
+static const c3::PluginSchema SCHEMA = {
+    1, "cheats",
+    "Unlocks built-in gProfile.bCheat* flags (not exposed in stock UI).",
+    FIELDS, sizeof(FIELDS)/sizeof(FIELDS[0])
+};
+
 }  // anonymous namespace
 
 extern "C" {
+
+__declspec(dllexport) const c3::PluginSchema *c3plugin_get_schema(void) {
+    return &SCHEMA;
+}
 
 __declspec(dllexport) const c3::PluginManifest *c3plugin_manifest(void) {
     static const c3::PluginManifest m = {

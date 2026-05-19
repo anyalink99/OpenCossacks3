@@ -133,10 +133,59 @@ frustum в `param_1 + 0xFC` из view/projection matrices через
 stack-buffer корраптится up-stream). Точный исток без runtime
 debugger'а static-analysis'ом не пробивается.
 
-**Workaround для c3patch:** не вызывать визуальные плагины
-(`hp_bars`, `unit_groups`) первые ~2 сек после перехода
-`GetProjectModeInt() == 2`. Эмпирически крах случался при первом
-тике после ACTIVE — settle-delay скрывает гонку.
+**Workaround для c3patch (v1, недостаточный):** не вызывать визуальные
+плагины (`hp_bars`, `unit_groups`) первые ~2 сек после перехода
+`GetProjectModeInt() == 2`. Эмпирически НЕ помогает — AV срабатывает
+не только на первом тике, может много раз за матч.
+
+## Workaround v2: Vectored Exception Handler (РАБОТАЕТ)
+
+Cossacks ловит этот AV через свой Delphi-handler (`Application.ShowException`)
+и показывает модальный popup, замораживая игру до OK. Не fatal — игра
+не падает, но UX ужасный (особенно когда «много раз за матч»).
+
+Решение в `c3patch.dll` (`native_mods/host/host.cpp`):
+
+```cpp
+LONG CALLBACK veh_handler(EXCEPTION_POINTERS *info) {
+    if (info->ExceptionRecord->ExceptionCode != EXCEPTION_ACCESS_VIOLATION)
+        return EXCEPTION_CONTINUE_SEARCH;
+    if ((uintptr_t)info->ExceptionRecord->ExceptionAddress != 0x004A585D)
+        return EXCEPTION_CONTINUE_SEARCH;
+    // Подсовываем валидный {0,0,0} Vec3 в ESI, instruction перевыполнится.
+    info->ContextRecord->Esi = (DWORD)(uintptr_t)g_zero_point;
+    return EXCEPTION_CONTINUE_EXECUTION;
+}
+
+// В DllMain:
+AddVectoredExceptionHandler(1, veh_handler);
+```
+
+Effect:
+- VEH ставится FIRST=1 → приоритетнее SEH/Delphi.
+- Срабатывает ТОЛЬКО на точном адресе `0x4A585D`, любые другие AV
+  пропускает через `CONTINUE_SEARCH` (штатное поведение).
+- При срабатывании: подменяет ESI на адрес статичного `{0,0,0,0}` Vec3,
+  возвращает `CONTINUE_EXECUTION`. Инструкция `fmul [esi]` перевыполняется,
+  читает 0.0, computation продолжается. Frustum-cull даст
+  `dot(normal, zero) + d = d` → знак `d` решает «inside/outside».
+  Эффект: объект иногда рендерится, иногда нет, но без AV.
+- Popup'а нет, игра не паузится.
+
+Confirmed working 2026-05-19: `[host] suppressed frustum-cull AV at
+0x4a585d ...` в логе, popup не появляется ни разу за матч.
+
+Edge cases:
+- Если ESI должен указывать на 12-байтовую Vec3, а наш буфер 16 — ок,
+  лишние 4 байта тоже нули.
+- FPU state остаётся консистентным (нет skip'а инструкции, просто
+  retry с валидным указателем).
+- Любая ДРУГАЯ frustum-related AV (другой адрес, другая инструкция,
+  крах в `_Frustum_TestAABB` напр.) не подавляется — popup появится.
+  Если такое возникнет, добавить адрес в filter.
+
+Pattern переиспользуем для других engine-bugs которые мы не можем
+исправить root-cause'ом: VEH с filter по exception address.
 
 ## Связанные документы
 
