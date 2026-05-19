@@ -100,8 +100,27 @@ int APIENTRY WinMain(HINSTANCE hInst, HINSTANCE, LPSTR, int) {
     io.IniFilename = NULL;  // не сохраняем layout (нам не нужно)
     ImGui::StyleColorsDark();
 
+    // Грузим Segoe UI с диапазоном кириллицы — дефолтный ImGui-font
+    // только ASCII, без этого русский текст превращается в `?`.
+    // segoeui.ttf есть на любом Vista+. Fallback на default — если файла
+    // нет (нестандартный Windows), будет ASCII-only.
+    ImFontConfig fcfg;
+    fcfg.OversampleH = 2;
+    fcfg.OversampleV = 2;
+    ImFont *font = io.Fonts->AddFontFromFileTTF(
+        "C:\\Windows\\Fonts\\segoeui.ttf", 16.0f, &fcfg,
+        io.Fonts->GetGlyphRangesCyrillic());
+    if (!font) io.Fonts->AddFontDefault();
+
     ImGui_ImplWin32_Init(hwnd);
     ImGui_ImplDX11_Init(g_pd3dDevice, g_pd3dDeviceContext);
+
+    // Auto-inject: если Cossacks запущен при старте и host не загружен,
+    // инжектим сразу — матчит поведение console-loader'а. Также
+    // отслеживаем новые запуски игры в main loop.
+    DWORD last_seen_pid     = 0;
+    DWORD last_inject_check = 0;
+    char  last_inject_msg[256] = {};
 
     int current_tab = 0;  // 0=plugins, 1=log, 2=actions
 
@@ -124,11 +143,33 @@ int APIENTRY WinMain(HINSTANCE hInst, HINSTANCE, LPSTR, int) {
             CreateRenderTarget();
         }
 
+        // ── Auto-inject check (~раз в 1.5 сек) ───────────────────────
+        DWORD now_ms = GetTickCount();
+        if (now_ms - last_inject_check > 1500) {
+            last_inject_check = now_ms;
+            DWORD pid = injector::find_cossacks_pid();
+            if (pid && pid != last_seen_pid) {
+                last_seen_pid = pid;
+                if (!injector::is_dll_loaded(pid, "c3patch.dll")) {
+                    char err[256];
+                    if (injector::inject_dll(pid, g_host_dll, err, sizeof(err))) {
+                        snprintf(last_inject_msg, sizeof(last_inject_msg),
+                                 "Auto-inject OK -> PID %lu", pid);
+                    } else {
+                        snprintf(last_inject_msg, sizeof(last_inject_msg),
+                                 "Auto-inject FAILED: %s", err);
+                    }
+                }
+            } else if (!pid) {
+                last_seen_pid = 0;  // игра закрылась — позволим re-inject при перезапуске
+            }
+        }
+
         ImGui_ImplDX11_NewFrame();
         ImGui_ImplWin32_NewFrame();
         ImGui::NewFrame();
 
-        // Заполняем всё окно одной dockspace-window'кой (без borders/title)
+        // Заполняем всё окно одной root-window'кой (без borders/title)
         ImGuiViewport *vp = ImGui::GetMainViewport();
         ImGui::SetNextWindowPos(vp->Pos);
         ImGui::SetNextWindowSize(vp->Size);
@@ -137,7 +178,12 @@ int APIENTRY WinMain(HINSTANCE hInst, HINSTANCE, LPSTR, int) {
             ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoCollapse |
             ImGuiWindowFlags_NoBringToFrontOnFocus | ImGuiWindowFlags_NoScrollbar);
 
-        // Tab bar
+        // Резервируем место под status bar внизу — child с -status_h
+        // даёт TabBar и его контенту точно вычислимый remaining height
+        // без перекрытия status'а.
+        float status_h = ImGui::GetFrameHeightWithSpacing() + 4.0f;
+        ImGui::BeginChild("##main_area", ImVec2(0, -status_h), false, 0);
+
         if (ImGui::BeginTabBar("##tabs")) {
             if (ImGui::BeginTabItem("Плагины")) {
                 current_tab = 0;
@@ -156,23 +202,27 @@ int APIENTRY WinMain(HINSTANCE hInst, HINSTANCE, LPSTR, int) {
             }
             ImGui::EndTabBar();
         }
+        ImGui::EndChild();
 
-        // Status bar (нижняя строка)
-        ImGui::SetCursorPosY(ImGui::GetWindowHeight() - ImGui::GetTextLineHeightWithSpacing() - 8);
+        // ── Status bar ───────────────────────────────────────────────
         ImGui::Separator();
         DWORD pid = injector::find_cossacks_pid();
         if (pid) {
             bool host_loaded = injector::is_dll_loaded(pid, "c3patch.dll");
             if (host_loaded) {
                 ImGui::TextColored(ImVec4(0.4f, 1.0f, 0.4f, 1.0f),
-                    "Cossacks PID %lu — c3patch.dll загружен", pid);
+                    "Cossacks PID %lu - c3patch.dll загружен", pid);
             } else {
                 ImGui::TextColored(ImVec4(1.0f, 0.7f, 0.2f, 1.0f),
-                    "Cossacks PID %lu — c3patch.dll НЕ загружен (вкладка «Действия» → Inject)", pid);
+                    "Cossacks PID %lu - c3patch.dll НЕ загружен (auto-inject пытается, или Действия -> Inject)", pid);
             }
         } else {
             ImGui::TextColored(ImVec4(0.7f, 0.7f, 0.7f, 1.0f),
-                "Cossacks не запущен — запустить через Steam, дойти до меню");
+                "Cossacks не запущен (запусти через Steam, GUI авто-инжектит при появлении процесса)");
+        }
+        if (last_inject_msg[0]) {
+            ImGui::SameLine();
+            ImGui::TextDisabled("  |  %s", last_inject_msg);
         }
         (void)current_tab;
 

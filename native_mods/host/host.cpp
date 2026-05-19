@@ -46,6 +46,10 @@ int          g_plugin_count = 0;
 HMODULE      g_self = nullptr;
 char         g_ini_path[MAX_PATH] = {};
 
+volatile bool g_shutting_down = false;
+HANDLE        g_worker_thread = nullptr;
+HWND          g_main_hwnd     = nullptr;
+
 // ── HostApi impl ────────────────────────────────────────────────────
 
 void api_log(const char *plugin_name, const char *fmt, ...) {
@@ -218,6 +222,39 @@ void _call_plugin_tick_seh(c3::PluginTickFn fn, const char *name) {
     }
 }
 
+// ── Main-window detection ────────────────────────────────────────────
+//
+// При старте game-процесса находим cossacks main HWND. В worker-loop'е
+// каждые ~500ms проверяем IsWindow(g_main_hwnd) — если окно исчезло,
+// значит game завершается (Application.Terminate уничтожает форму
+// ДО того как Halt запустит FinalizeUnits/FastMM uninstall). Ставим
+// g_shutting_down → worker корректно завершается ДО Delphi-finalize,
+// и FastMM-warning «FreeMem after uninstall» не появится.
+//
+// Кэшируем HWND; при пропаже пробуем re-find (на случай legitimate
+// recreate при fullscreen toggle / device reset). Только если новый
+// тоже не найден — считаем что shutdown реально начался.
+
+BOOL CALLBACK find_main_window_cb(HWND hwnd, LPARAM lparam) {
+    DWORD pid = 0;
+    GetWindowThreadProcessId(hwnd, &pid);
+    if (pid != GetCurrentProcessId()) return TRUE;
+    if (GetParent(hwnd) != nullptr)   return TRUE;
+    if (!IsWindowVisible(hwnd))       return TRUE;
+    RECT r;
+    if (!GetClientRect(hwnd, &r))     return TRUE;
+    // Hosting окно cossacks занимает экран — фильтруем мелочь (тoolbox'ы).
+    if ((r.right - r.left) < 200 || (r.bottom - r.top) < 200) return TRUE;
+    *(HWND*)lparam = hwnd;
+    return FALSE;
+}
+
+HWND find_main_window() {
+    HWND result = nullptr;
+    EnumWindows(find_main_window_cb, (LPARAM)&result);
+    return result;
+}
+
 // ── Main host loop ──────────────────────────────────────────────────
 unsigned __stdcall host_worker(void *) {
     c3::log_line("[host] worker started tid=%lu\n", GetCurrentThreadId());
@@ -230,8 +267,31 @@ unsigned __stdcall host_worker(void *) {
         return 0;
     }
 
-    for (;;) {
+    DWORD last_wcheck = 0;
+
+    while (!g_shutting_down) {
         DWORD now = GetTickCount();
+
+        // ── Main-window watch (≈ каждые 500ms) ──
+        if (now - last_wcheck > 500) {
+            last_wcheck = now;
+            if (!g_main_hwnd) {
+                g_main_hwnd = find_main_window();
+            } else if (!IsWindow(g_main_hwnd)) {
+                HWND nw = find_main_window();
+                if (nw) {
+                    c3::log_line("[host] main hwnd recreated: %p -> %p\n",
+                                 g_main_hwnd, nw);
+                    g_main_hwnd = nw;
+                } else {
+                    c3::log_line("[host] main hwnd gone, worker exiting "
+                                 "(graceful pre-FastMM-uninstall stop)\n");
+                    g_shutting_down = true;
+                    break;
+                }
+            }
+        }
+
         int mode = c3::GetProjectModeInt()();
         bool in_world = (mode == 1) || (mode == 2);
 
@@ -260,6 +320,8 @@ unsigned __stdcall host_worker(void *) {
         if (next_due_in < 10) next_due_in = 10;  // never busy-loop
         Sleep(next_due_in);
     }
+    c3::log_line("[host] worker exited cleanly\n");
+    return 0;
 }
 
 }  // anonymous namespace
@@ -288,7 +350,19 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD reason, LPVOID) {
         snprintf(g_ini_path, sizeof(g_ini_path), "%sc3patch.ini", dll_path);
         c3::log_line("[host] ini_path=%s\n", g_ini_path);
 
-        _beginthreadex(nullptr, 0, host_worker, nullptr, 0, nullptr);
+        g_worker_thread = (HANDLE)_beginthreadex(nullptr, 0, host_worker,
+                                                  nullptr, 0, nullptr);
+    } else if (reason == DLL_PROCESS_DETACH) {
+        // Backup signal — если worker не успел поймать main-hwnd-исчезновение
+        // (например shutdown через TerminateProcess), DllMain'е всё равно
+        // ставим flag. Ждать здесь долго нельзя — DLL detach в loader lock'е.
+        g_shutting_down = true;
+        if (g_worker_thread) {
+            // 200 ms — достаточно чтобы worker докрутил sleep + вышел.
+            WaitForSingleObject(g_worker_thread, 200);
+            CloseHandle(g_worker_thread);
+            g_worker_thread = nullptr;
+        }
     }
     return TRUE;
 }

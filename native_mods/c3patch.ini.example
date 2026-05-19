@@ -34,22 +34,25 @@ plugins = plugins/game_settings.dll, plugins/balance_tweaks.dll, plugins/cheats.
 [game_settings]
 ; «Настройки игры» — то что игрок воспринимает как lobby-опции.
 ; Применяется на старте каждого матча.
+;
+; Все поля по умолчанию = «не трогать» (использовать lobby-настройку).
+; Конфигурировать через c3patch_gui.exe → вкладка «Плагины».
 enabled = 1
 
 ; ── Стартовые ресурсы ──
 ; Положительное число = дать всем игрокам N каждого ресурса.
 ; 0 (или удалить строку) = не трогать дефолтные настройки lobby.
-starting_resources = 50000
+starting_resources = 0
 
 ; ── Peacetime в МИНУТАХ ──
 ; Direct write в gfloat_peacetime, минует enum-ограничение lobby.
 ; Любое число минут (10, 25, 100, ...). 0 = выключить peacetime.
 ; -1 (или удалить строку) = не трогать.
-peacetime = 20
+peacetime = -1
 
 ; ── Fog of War: on / off / (пусто = не трогать) ──
 ; «off» = все игроки видят всю карту, баллоны становятся неактуальны.
-fow = off
+fow =
 
 ; ── Lobby enum-настройки (yes/no/(пусто=не трогать)) ──
 balloons  =      ; баллоны
@@ -58,8 +61,8 @@ century18 =      ; стартовая эра 18 век
 
 ; ── Лимит юнитов ──
 ; Допустимо: 500, 750, 1000, 1500, 2200, 3000, 5000, 8000.
-; Другие значения = не трогать.
-limit = 8000
+; Пусто = не трогать.
+limit =
 
 ; ── Стартовая армия ──
 ; default / small_army / medium_army / large_army / towers / cannons /
@@ -74,9 +77,11 @@ startingunits =
 ;
 ; NOTE: unit_speed пока не реализован. walkintervalfactor контролирует
 ; только анимацию, не actual movement. TODO для следующей версии.
+; Все множители по умолчанию = 1.0 (no-op). Конфигурировать через
+; c3patch_gui.exe или прямой edit этой секции.
 enabled = 1
 
-buildtime    = 0.5    ; время постройки/производства (0.5 = 2x быстрее)
+buildtime    = 1.0    ; время постройки/производства (0.5 = 2x быстрее)
 hp           = 1.0    ; max HP юнитов и зданий
 damage       = 1.0    ; урон оружия
 attack_speed = 1.0    ; частота атак (> 1.0 = чаще)
@@ -91,7 +96,7 @@ enabled = 1
 
 ; Alt+1..8 / Num0..9 → переключение управляемого игрока (взять контроль
 ; над союзником который AFK / вышел). Главный «community-requested» cheat.
-switch_player = 1
+switch_player = 0
 
 ; Ctrl+W → toggle peace mode (стрелять/нет).
 peace_mode = 0
@@ -138,8 +143,8 @@ min_group     = 2      ; не показывать для одиночек (1 ю
 
 ; Alignment текста относительно анкер-позиции (центра группы):
 ;   0 = left/top, 1 = center, 2 = right/bottom
-text_align    = 1      ; 1 = центр по горизонтали (текст по центру группы)
-text_layout   = 1      ; 1 = центр по вертикали
+text_align    = 2
+text_layout   = 2
 
 ; Тень для читаемости. Если рендерится поверх текста — отключи или
 ; поменяй offset/color. shadow_offset_y < 0 = тень снизу (мировые

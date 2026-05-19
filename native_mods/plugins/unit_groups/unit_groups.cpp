@@ -15,8 +15,8 @@ struct Cfg {
     float height_offset = 2.5f;
     float text_scale    = 0.03f;
     int   min_group     = 2;
-    int   text_align    = 1;
-    int   text_layout   = 1;
+    int   text_align    = 2;
+    int   text_layout   = 2;
     bool  shadow_enabled  = true;
     float shadow_offset_x = 0.03f;
     float shadow_offset_y = -0.06f;
@@ -27,14 +27,19 @@ struct Cfg {
 Cfg g_cfg;
 DWORD g_last_ini_check = 0;
 bool g_was_active = false;
+DWORD g_active_since_ms = 0;
+
+// См. findings/systems/frustum_cull_math.md — крах frustum-cull при
+// первом тике после mode==2. Workaround: settle-delay.
+static const DWORD SETTLE_MS = 2500;
 
 void read_cfg() {
     g_cfg.enabled       = g_api->config_bool ("unit_groups", "enabled",       false);
     g_cfg.height_offset = g_api->config_float("unit_groups", "height_offset", 2.5f);
     g_cfg.text_scale    = g_api->config_float("unit_groups", "text_scale",    0.03f);
     g_cfg.min_group     = g_api->config_int  ("unit_groups", "min_group",     2);
-    g_cfg.text_align    = g_api->config_int  ("unit_groups", "text_align",    1);
-    g_cfg.text_layout   = g_api->config_int  ("unit_groups", "text_layout",   1);
+    g_cfg.text_align    = g_api->config_int  ("unit_groups", "text_align",    2);
+    g_cfg.text_layout   = g_api->config_int  ("unit_groups", "text_layout",   2);
     g_cfg.shadow_enabled  = g_api->config_bool ("unit_groups", "shadow_enabled",  true);
     g_cfg.shadow_offset_x = g_api->config_float("unit_groups", "shadow_offset_x", 0.03f);
     g_cfg.shadow_offset_y = g_api->config_float("unit_groups", "shadow_offset_y", -0.06f);
@@ -126,8 +131,12 @@ void build_apply(char *out, size_t out_size) {
         "      end; "
         "      if perUnitDps = 0 then begin "
         "        wp := gPlayer[plInd].objbase[cid][id].weapon[0]; "
-        "        if (wp <> nil) and (TObjWeapon(wp).damage > 0) then "
-        "          perUnitDps := TObjWeapon(wp).damage / DEFAULT_MELEE_PAUSE; "
+        // NB: вложенные if'ы, НЕ комбинированное `(wp<>nil) and
+        // (TObjWeapon(wp).damage > 0)` — DWS по умолчанию делает full
+        // boolean eval, второй чек дёргает .damage у nil-wp → AV.
+        "        if wp <> nil then "
+        "          if TObjWeapon(wp).damage > 0 then "
+        "            perUnitDps := TObjWeapon(wp).damage / DEFAULT_MELEE_PAUSE; "
         "      end; "
         "      var totalDps: Integer = round(perUnitDps * n); "
         "      var txt: String = IntToStr(n) + ' | DPS ' + IntToStr(totalDps) "
@@ -184,10 +193,14 @@ __declspec(dllexport) void c3plugin_tick(void) {
     if (active != g_was_active) {
         g_api->log("unit_groups", "state: %s (mode=%d)\n",
                    active ? "ACTIVE" : "INACTIVE", mode);
+        if (active) g_active_since_ms = now;
         if (!active) {
             g_api->safe_eval("unit_groups", "DebugTextClean('');");
         }
         g_was_active = active;
+    }
+    if (active && (now - g_active_since_ms) < SETTLE_MS) {
+        return;  // settle delay — см. comment у SETTLE_MS
     }
     if (active) {
         char buf[8192];

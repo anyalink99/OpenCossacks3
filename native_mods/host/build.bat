@@ -10,7 +10,7 @@ if errorlevel 1 (
     exit /b 1
 )
 
-cl /nologo /LD /MT /O2 /W3 /EHsc host.cpp /Fe:c3patch.dll /link /SUBSYSTEM:WINDOWS
+cl /nologo /LD /MT /O2 /W3 /EHsc host.cpp /Fe:c3patch.dll /link /SUBSYSTEM:WINDOWS user32.lib
 
 if errorlevel 1 (
     echo BUILD FAILED.

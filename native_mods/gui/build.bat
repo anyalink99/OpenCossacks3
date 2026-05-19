@@ -1,5 +1,10 @@
 @echo off
-REM Build c3patch_gui.exe - 32-bit Win32 + DX11 + ImGui EXE.
+REM Build c3patch_gui.exe - 32-bit Win32 + DX11 + ImGui EXE with manifest.
+REM
+REM /MANIFEST:NO disables cl-generated default; mt.exe embeds our custom
+REM manifest as resource ID 1 below. Manifest declares asInvoker +
+REM supportedOS list, which suppresses the Windows Program Compatibility
+REM Assistant "this program might not have installed correctly" popup.
 
 setlocal
 cd /d "%~dp0"
@@ -20,10 +25,16 @@ set SRC=main.cpp ini_helper.cpp injector.cpp tab_plugins.cpp tab_log.cpp tab_act
 set CFLAGS=/nologo /O2 /W3 /EHsc /MT /DNDEBUG /Iimgui
 
 cl %CFLAGS% %SRC% /Fe:c3patch_gui.exe ^
-   /link /SUBSYSTEM:WINDOWS /OPT:REF /OPT:ICF
+   /link /SUBSYSTEM:WINDOWS /OPT:REF /OPT:ICF /MANIFEST:NO
 
 if errorlevel 1 (
     echo BUILD FAILED.
+    exit /b 1
+)
+
+mt.exe -nologo -manifest c3patch_gui.manifest -outputresource:c3patch_gui.exe;1
+if errorlevel 1 (
+    echo MT.EXE FAILED to embed manifest.
     exit /b 1
 )
 
@@ -32,6 +43,6 @@ del imgui\*.obj 2>nul
 del imgui\backends\*.obj 2>nul
 
 echo.
-echo BUILT: c3patch_gui.exe
+echo BUILT: c3patch_gui.exe with embedded manifest
 dir /b c3patch_gui.exe
 endlocal

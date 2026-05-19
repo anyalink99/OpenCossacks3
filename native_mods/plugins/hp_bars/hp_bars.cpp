@@ -21,6 +21,13 @@ struct Cfg {
 Cfg g_cfg;
 DWORD g_last_ini_check = 0;
 bool g_was_active = false;
+DWORD g_active_since_ms = 0;
+
+// Settle-delay: пропускаем первые N миллисекунд после ACTIVE-transition.
+// Эмпирически крах frustum-cull (см. findings/systems/frustum_cull_math.md)
+// случается на первом тике после mode==2 — engine ещё не успел развернуть
+// scene/render state.
+static const DWORD SETTLE_MS = 2500;
 
 void read_cfg() {
     g_cfg.enabled        = g_api->config_bool ("hp_bars", "enabled",        false);
@@ -114,10 +121,14 @@ __declspec(dllexport) void c3plugin_tick(void) {
 
     if (active != g_was_active) {
         g_api->log("hp_bars", "state: %s\n", active ? "ACTIVE" : "INACTIVE");
+        if (active) g_active_since_ms = now;
         if (!active) {
             g_api->safe_eval("hp_bars", "DebugDrawClean('');");
         }
         g_was_active = active;
+    }
+    if (active && (now - g_active_since_ms) < SETTLE_MS) {
+        return;  // settle delay
     }
     if (active) {
         char buf[4096];

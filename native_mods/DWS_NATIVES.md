@@ -226,6 +226,17 @@ if TObjWeapon(wp).damage <= 0     then continue;
 if TObjWeapon(wp).pause  <= 0     then continue;
 ```
 
+**NB: DWS не делает short-circuit boolean.** Комбинированное
+`if (wp <> nil) and (TObjWeapon(wp).damage > 0) then ...` крашит
+с тем же `Read of 0x00000030` потому что DWS вычисляет ОБА операнда
+`and`, и второй лезет в `.damage` у nil-pointer. Только отдельные
+`if-continue` или вложенные `if`:
+
+```pascal
+if wp <> nil then
+  if TObjWeapon(wp).damage > 0 then ...
+```
+
 Дополнительно — Pascal `try/except end;` вокруг внутреннего цикла
 (ловит Delphi-исключения; native AV ловит SEH в `safe_eval`, см. §1).
 
