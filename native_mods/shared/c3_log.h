@@ -1,20 +1,17 @@
 // c3_log.h — общий логгер для мод-DLL.
 //
-// Пишет в C:\Temp\cossacks_inject.log в append-mode. Используется и для
-// диагностики во время разработки, и для пользовательских bug-report'ов
-// (юзер прикладывает файл к сообщению).
-//
-// fopen_s с modeстрокой "a" — Windows CRT по умолчанию деnies write при
-// concurrent доступе. Если несколько мод-DLL пишут одновременно или
-// внешние tail -F-наблюдатели открывают файл — могут быть ошибки. Для
-// надёжности — переключить на CreateFile с FILE_SHARE_*, но пока fopen
-// хватает.
+// Пишет в C:\Temp\cossacks_inject.log через CreateFileA с явным
+// FILE_SHARE_READ|WRITE|DELETE. fopen_s ломался когда несколько
+// плагинов параллельно держали файл (Windows lock-on-append), и
+// последующие writes молча fail'или → workers «зависали» после
+// первой записи.
 
 #pragma once
 
 #include <windows.h>
 #include <stdio.h>
 #include <stdarg.h>
+#include <string.h>
 #include <time.h>
 
 namespace c3 {
@@ -22,14 +19,28 @@ namespace c3 {
 inline const char* default_log_path() { return "C:\\Temp\\cossacks_inject.log"; }
 
 inline void log_line(const char *fmt, ...) {
-    FILE *fp = nullptr;
-    if (fopen_s(&fp, default_log_path(), "a") != 0 || !fp) return;
-
+    char buf[2048];
     va_list ap;
     va_start(ap, fmt);
-    vfprintf(fp, fmt, ap);
+    int len = vsnprintf(buf, sizeof(buf), fmt, ap);
     va_end(ap);
-    fclose(fp);
+    if (len <= 0) return;
+    if (len >= (int)sizeof(buf)) len = (int)sizeof(buf) - 1;
+
+    HANDLE h = CreateFileA(
+        default_log_path(),
+        FILE_APPEND_DATA,
+        FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
+        nullptr,
+        OPEN_ALWAYS,
+        FILE_ATTRIBUTE_NORMAL,
+        nullptr
+    );
+    if (h == INVALID_HANDLE_VALUE) return;
+
+    DWORD written = 0;
+    WriteFile(h, buf, (DWORD)len, &written, nullptr);
+    CloseHandle(h);
 }
 
 inline void log_attach_banner(const char *mod_name) {
