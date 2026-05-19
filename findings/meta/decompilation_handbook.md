@@ -55,6 +55,37 @@ Ghidra, какие повторяющиеся идиомы Delphi видны в 
 └───────────────────────────────────────────────────────────────┘
 ```
 
+### 1.5. **СНАЧАЛА проверь существующее в `decompiled/`** ⚠️
+
+Пройдено несколько сессий с впустую перегоняемыми декомпиляциями. Правило:
+
+```bash
+# 1. Анонимные FUN_xxx — ВСЕ уже декомпилены в _anonymous/<4-hex-prefix>.c
+grep -l "FUN_004a585d" cossacks-deep/decompiled/_anonymous/*.c
+# даст: cossacks-deep/decompiled/_anonymous/004a.c (содержит все FUN_004a*)
+
+# 2. Named DWS-natives — выборочно в корне decompiled/ (Random.c, etc) или в _scratch/
+ls cossacks-deep/decompiled/Random.c cossacks-deep/decompiled/_scratch/Random.c 2>/dev/null
+
+# 3. Если ни там ни там — только тогда run DecompileByName
+```
+
+**Что декомпилировано прямо сейчас в репо:**
+
+| Где | Содержит |
+|---|---|
+| `decompiled/_anonymous/0040.c..00xx.c` | ВСЕ FUN_xxx (любой address). Покрытие = 100% unnamed функций. |
+| `decompiled/<NamedFunc>.c` (корень) | ~50 named functions выбранных past сессиями (Random, GetGameObjectXxx, и т.д.) |
+| `decompiled/_scratch/` | Fresh декомпиляции из недавних `DecompileByName.py` запусков |
+
+**Когда нужен DecompileByName.py:**
+- Хочу новую named DWS-native, которой нет ни в корне `decompiled/` ни в `_scratch/`
+- Хочу с актуальной Ghidra-разметкой (если переименовали что-то в Ghidra UI и нужна свежая декомпиляция)
+
+**Не нужен:**
+- Любой `FUN_xxx` — 100% уже в `_anonymous/<prefix>.c`
+- Любая ранее запрошенная named — уже в одном из двух мест
+
 ## 2. Формирование request-файла
 
 `C:\re\out\decompile_request.txt` — текстовый файл, одно имя функции на

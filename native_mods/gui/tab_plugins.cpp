@@ -33,9 +33,11 @@ struct LiveField {
 };
 
 struct LoadedPlugin {
-    HMODULE                  hmod;
-    const c3::PluginSchema  *schema;
-    LiveField               *live;       // parallel to schema->fields
+    // hmod удалён — DLL unload'ится через FreeLibrary сразу после копии
+    // schema. Это освобождает файл, чтобы plugins/*.dll можно было
+    // пересобирать без закрытия GUI.
+    c3::PluginSchema  *schema_owned;  // глубокая копия в GUI heap
+    LiveField         *live;          // parallel to schema->fields
 };
 
 constexpr int MAX_PLUGINS = 16;
@@ -150,22 +152,95 @@ static void apply_schema_defaults(const c3::PluginSchema *schema) {
 static void load_all_state() {
     for (int p = 0; p < g_plugin_count; p++) {
         LoadedPlugin &lp = g_plugins[p];
-        if (!lp.schema) continue;
-        for (int i = 0; i < lp.schema->field_count; i++) {
-            load_live_field(lp.schema->fields[i], lp.live[i],
-                             lp.schema->section);
+        if (!lp.schema_owned) continue;
+        for (int i = 0; i < lp.schema_owned->field_count; i++) {
+            load_live_field(lp.schema_owned->fields[i], lp.live[i],
+                             lp.schema_owned->section);
         }
     }
 }
 
+// Deep-copy schema из DLL-owned памяти в GUI heap. После этого DLL
+// можно безопасно FreeLibrary'ть. Owned-копия живёт до следующего
+// discover_plugins() — там free_schema() её освободит.
+static c3::PluginSchema *copy_schema(const c3::PluginSchema *src) {
+    if (!src) return nullptr;
+    c3::PluginSchema *dst = (c3::PluginSchema*)calloc(1, sizeof(*dst));
+    dst->schema_version = src->schema_version;
+    dst->section = _strdup(src->section ? src->section : "");
+    dst->description = _strdup(src->description ? src->description : "");
+    dst->field_count = src->field_count;
+    c3::PluginField *fields = (c3::PluginField*)calloc(src->field_count,
+                                                         sizeof(c3::PluginField));
+    for (int i = 0; i < src->field_count; i++) {
+        const c3::PluginField &sf = src->fields[i];
+        c3::PluginField &df = fields[i];
+        df = sf;
+        df.key     = _strdup(sf.key     ? sf.key     : "");
+        df.label   = sf.label   ? _strdup(sf.label)   : nullptr;
+        df.tooltip = sf.tooltip ? _strdup(sf.tooltip) : nullptr;
+        df.sdef    = sf.sdef    ? _strdup(sf.sdef)    : nullptr;
+        if (sf.enum_labels) {
+            int n = 0;
+            while (sf.enum_labels[n]) n++;
+            char **labels = (char**)calloc(n + 1, sizeof(char*));
+            for (int j = 0; j < n; j++) labels[j] = _strdup(sf.enum_labels[j]);
+            df.enum_labels = (const char *const *)labels;
+            if (sf.enum_int_vals) {
+                int *ints = (int*)malloc(n * sizeof(int));
+                memcpy(ints, sf.enum_int_vals, n * sizeof(int));
+                df.enum_int_vals = ints;
+            }
+            if (sf.enum_str_vals) {
+                char **strs = (char**)calloc(n, sizeof(char*));
+                for (int j = 0; j < n; j++) strs[j] = _strdup(sf.enum_str_vals[j]);
+                df.enum_str_vals = (const char *const *)strs;
+            }
+        }
+    }
+    dst->fields = fields;
+    return dst;
+}
+
+static void free_schema(c3::PluginSchema *s) {
+    if (!s) return;
+    free((void*)s->section);
+    free((void*)s->description);
+    for (int i = 0; i < s->field_count; i++) {
+        c3::PluginField *f = (c3::PluginField*)&s->fields[i];
+        free((void*)f->key);
+        free((void*)f->label);
+        free((void*)f->tooltip);
+        free((void*)f->sdef);
+        if (f->enum_labels) {
+            int n = 0;
+            while (f->enum_labels[n]) n++;
+            for (int j = 0; j < n; j++) free((void*)f->enum_labels[j]);
+            free((void*)f->enum_labels);
+        }
+        if (f->enum_int_vals) free((void*)f->enum_int_vals);
+        if (f->enum_str_vals) {
+            int n = 0;
+            while (f->enum_labels && f->enum_labels[n]) n++;
+            for (int j = 0; j < n; j++) free((void*)f->enum_str_vals[j]);
+            free((void*)f->enum_str_vals);
+        }
+    }
+    free((void*)s->fields);
+    free(s);
+}
+
 static void discover_plugins() {
-    // Free anything previously loaded
+    // Free anything previously loaded (schemas + live arrays)
     for (int i = 0; i < g_plugin_count; i++) {
         if (g_plugins[i].live) {
             free(g_plugins[i].live);
             g_plugins[i].live = nullptr;
         }
-        if (g_plugins[i].hmod) FreeLibrary(g_plugins[i].hmod);
+        if (g_plugins[i].schema_owned) {
+            free_schema(g_plugins[i].schema_owned);
+            g_plugins[i].schema_owned = nullptr;
+        }
     }
     g_plugin_count = 0;
 
@@ -207,12 +282,16 @@ static void discover_plugins() {
             FreeLibrary(hmod);
             continue;
         }
-        LoadedPlugin &lp = g_plugins[g_plugin_count++];
-        lp.hmod   = hmod;
-        lp.schema = schema;
-        lp.live   = (LiveField*)calloc(schema->field_count, sizeof(LiveField));
+        // Deep-copy → own memory → можно FreeLibrary СРАЗУ.
+        c3::PluginSchema *owned = copy_schema(schema);
+        FreeLibrary(hmod);
+        if (!owned) continue;
 
-        apply_schema_defaults(schema);  // write missing keys to INI
+        LoadedPlugin &lp = g_plugins[g_plugin_count++];
+        lp.schema_owned = owned;
+        lp.live = (LiveField*)calloc(owned->field_count, sizeof(LiveField));
+
+        apply_schema_defaults(owned);  // write missing keys to INI
     }
 
     load_all_state();
@@ -392,8 +471,8 @@ void draw() {
 
     for (int p = 0; p < g_plugin_count; p++) {
         LoadedPlugin &lp = g_plugins[p];
-        if (!lp.schema) continue;
-        const c3::PluginSchema *s = lp.schema;
+        if (!lp.schema_owned) continue;
+        const c3::PluginSchema *s = lp.schema_owned;
         ImGui::PushID(s->section);
 
         // Find the "enabled" field (if any) so we can show its checkbox in the header

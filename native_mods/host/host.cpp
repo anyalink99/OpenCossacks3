@@ -25,6 +25,7 @@
 #include "../shared/c3_eval.h"
 #include "../shared/c3_log.h"
 #include "../shared/c3_log_bridge.h"
+#include "../shared/c3_debugtext_bridge.h"
 #include "../shared/c3_config.h"
 #include "../shared/c3_version.h"
 #include "../shared/c3_plugin.h"
@@ -38,6 +39,15 @@ struct LoadedPlugin {
     c3::PluginTickFn         tick_fn;
     c3::PluginShutdownFn     shutdown_fn;
     DWORD                    last_tick_ms;
+    // Per-plugin debug-mode (verbose tick logging). Включается через
+    // INI key `_debug = 1` в plugin section. Host читает в tick loop.
+    bool                     debug_mode;
+    DWORD                    last_debug_check_ms;
+    char                     full_dll_path[MAX_PATH];  // для hot-reload
+    // Perf-stats
+    DWORD                    tick_count;
+    DWORD                    tick_total_ms;
+    DWORD                    tick_max_ms;
 };
 
 constexpr int MAX_PLUGINS = 32;
@@ -76,6 +86,7 @@ static const KnownAv g_known_avs[] = {
     {0x004A585D, REG_ESI, "frustum_cull_math.md"},   // fmul [esi] in _Plane_SignedDistance
     {0x004C9F33, REG_EAX, "(undocumented yet)"},     // push [eax+0x1c]
     {0x004A4617, REG_ECX, "(undocumented yet)"},     // fstp [ecx] in matrix*vec
+    {0x0053DBFA, REG_EAX, "(undocumented yet)"},     // fld [eax+0x24]
 };
 static const int g_known_avs_count = sizeof(g_known_avs)/sizeof(g_known_avs[0]);
 
@@ -87,6 +98,166 @@ static LONG g_av_suppression_count[g_known_avs_count] = {0};
 static PVOID g_veh_handle = nullptr;
 
 static LONG g_nil_call_count = 0;
+static LONG g_driver_av_count = 0;
+
+// Определяем, лежит ли IP внутри известного «3rd-party» модуля
+// (графический драйвер и т.п.) — там Cossacks передаёт nil/garbage,
+// драйвер AV'ит, но root-cause в стоковом cossacks-коде который мы
+// не можем фиксить. По именам модулей safe-список.
+static bool is_thirdparty_av_module(DWORD64 ip, char *out_modname, size_t outlen) {
+    HMODULE hMod = nullptr;
+    if (!GetModuleHandleExA(
+            GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS |
+            GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
+            (LPCSTR)(uintptr_t)ip, &hMod) || !hMod) {
+        if (out_modname && outlen) out_modname[0] = '\0';
+        return false;
+    }
+    char path[MAX_PATH];
+    DWORD len = GetModuleFileNameA(hMod, path, sizeof(path));
+    if (len == 0) {
+        if (out_modname && outlen) out_modname[0] = '\0';
+        return false;
+    }
+    // basename only
+    const char *base = strrchr(path, '\\');
+    base = base ? base + 1 : path;
+    if (out_modname && outlen) strncpy_s(out_modname, outlen, base, _TRUNCATE);
+    // Whitelist of 3rd-party modules where we suppress AV
+    static const char *prefixes[] = {
+        "nvoglv",        // NVIDIA OpenGL
+        "atioglx",       // AMD OpenGL
+        "atig",          // AMD legacy
+        "ig9icd",        // Intel modern
+        "ig8icd",        // Intel
+        "ig7icd",        // Intel
+        "ig4icd",        // Intel legacy
+        nullptr
+    };
+    for (int i = 0; prefixes[i]; i++) {
+        if (_strnicmp(base, prefixes[i], strlen(prefixes[i])) == 0) return true;
+    }
+    return false;
+}
+
+// ── Crash bundle ───────────────────────────────────────────────────
+//
+// На каждый новый exception-address пишу detailed report в
+// dist/crashes/<timestamp>_<addr>.txt чтобы можно было быстро
+// диагностировать (особенно НЕопознанные AV которые VEH не покрывает).
+//
+// Limit: первые 10 unique IP'ов per host lifetime чтобы не флудить диск.
+static const int MAX_CRASH_REPORTS = 10;
+static DWORD64 g_reported_ips[MAX_CRASH_REPORTS] = {};
+static int g_reported_count = 0;
+
+static bool already_reported(DWORD64 ip) {
+    for (int i = 0; i < g_reported_count; i++)
+        if (g_reported_ips[i] == ip) return true;
+    if (g_reported_count >= MAX_CRASH_REPORTS) return true;
+    g_reported_ips[g_reported_count++] = ip;
+    return false;
+}
+
+static void write_crash_bundle(EXCEPTION_POINTERS *info, const char *handled_by) {
+    EXCEPTION_RECORD *er = info->ExceptionRecord;
+    CONTEXT *ctx = info->ContextRecord;
+    DWORD64 ip = (DWORD64)(uintptr_t)er->ExceptionAddress;
+
+    // Resolve module
+    char modname[MAX_PATH] = "?";
+    DWORD64 mod_offset = 0;
+    HMODULE hMod = nullptr;
+    if (GetModuleHandleExA(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS |
+                            GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
+                            (LPCSTR)(uintptr_t)ip, &hMod) && hMod) {
+        char path[MAX_PATH];
+        if (GetModuleFileNameA(hMod, path, sizeof(path)) > 0) {
+            const char *base = strrchr(path, '\\');
+            strncpy_s(modname, sizeof(modname), base ? base + 1 : path, _TRUNCATE);
+        }
+        mod_offset = ip - (DWORD64)(uintptr_t)hMod;
+    }
+
+    // Build crash file path: dist/crashes/<ts>_0xADDR.txt
+    char dll_dir[MAX_PATH];
+    GetModuleFileNameA(g_self, dll_dir, sizeof(dll_dir));
+    char *slash = strrchr(dll_dir, '\\');
+    if (slash) *(slash + 1) = '\0';
+    char crash_dir[MAX_PATH];
+    snprintf(crash_dir, sizeof(crash_dir), "%scrashes", dll_dir);
+    CreateDirectoryA(crash_dir, nullptr);
+
+    SYSTEMTIME st;
+    GetLocalTime(&st);
+    char fname[MAX_PATH];
+    snprintf(fname, sizeof(fname),
+        "%s\\%04d-%02d-%02d_%02d%02d%02d_0x%08lx.txt",
+        crash_dir, st.wYear, st.wMonth, st.wDay,
+        st.wHour, st.wMinute, st.wSecond,
+        (unsigned long)ip);
+
+    HANDLE h = CreateFileA(fname, GENERIC_WRITE,
+                            FILE_SHARE_READ | FILE_SHARE_WRITE,
+                            nullptr, CREATE_ALWAYS,
+                            FILE_ATTRIBUTE_NORMAL, nullptr);
+    if (h == INVALID_HANDLE_VALUE) return;
+
+    char buf[4096];
+    int len = snprintf(buf, sizeof(buf),
+        "Crash bundle %04d-%02d-%02d %02d:%02d:%02d (PID %lu)\n"
+        "==============================================================\n"
+        "Handled by: %s\n"
+        "Exception:  0x%08lx (%s)\n"
+        "Address:    0x%llx in %s+0x%llx\n"
+        "Info[0]:    %llu (%s)\n"
+        "Info[1]:    0x%llx (faulting address)\n"
+        "\n"
+        "Registers:\n"
+        "  EAX=%08lx  EBX=%08lx  ECX=%08lx  EDX=%08lx\n"
+        "  ESI=%08lx  EDI=%08lx  EBP=%08lx  ESP=%08lx\n"
+        "  EIP=%08lx  EFL=%08lx\n"
+        "\n"
+        "Stack dump (first 64 bytes from ESP):\n",
+        st.wYear, st.wMonth, st.wDay, st.wHour, st.wMinute, st.wSecond,
+        GetCurrentProcessId(),
+        handled_by,
+        er->ExceptionCode,
+        er->ExceptionCode == EXCEPTION_ACCESS_VIOLATION ? "ACCESS_VIOLATION" : "?",
+        (unsigned long long)ip, modname, (unsigned long long)mod_offset,
+        (unsigned long long)(er->NumberParameters >= 1 ? er->ExceptionInformation[0] : 0),
+        er->NumberParameters >= 1 && er->ExceptionInformation[0] == 0 ? "read" :
+        er->NumberParameters >= 1 && er->ExceptionInformation[0] == 1 ? "write" :
+        er->NumberParameters >= 1 && er->ExceptionInformation[0] == 8 ? "execute" : "?",
+        (unsigned long long)(er->NumberParameters >= 2 ? er->ExceptionInformation[1] : 0),
+        ctx->Eax, ctx->Ebx, ctx->Ecx, ctx->Edx,
+        ctx->Esi, ctx->Edi, ctx->Ebp, ctx->Esp,
+        ctx->Eip, ctx->EFlags);
+    DWORD written;
+    WriteFile(h, buf, len, &written, nullptr);
+
+    // Stack dump (64 bytes / 16 dwords)
+    DWORD *esp = (DWORD*)(uintptr_t)ctx->Esp;
+    if (esp) {
+        __try {
+            for (int i = 0; i < 16; i++) {
+                len = snprintf(buf, sizeof(buf),
+                    "  [esp+0x%02x] 0x%08lx\n", i * 4, esp[i]);
+                WriteFile(h, buf, len, &written, nullptr);
+            }
+        } __except (EXCEPTION_EXECUTE_HANDLER) {
+            const char *msg = "  (stack dump faulted)\n";
+            WriteFile(h, msg, (DWORD)strlen(msg), &written, nullptr);
+        }
+    }
+
+    const char *footer = "\nSee findings/meta/modding_lessons.md §6.7 for VEH-pattern\n"
+                          "and engine_bugs/ for known engine AV catalog.\n";
+    WriteFile(h, footer, (DWORD)strlen(footer), &written, nullptr);
+    CloseHandle(h);
+
+    c3::log_line("[host] crash bundle saved: %s\n", fname);
+}
 
 LONG CALLBACK veh_handler(EXCEPTION_POINTERS *info) {
     EXCEPTION_RECORD *er = info->ExceptionRecord;
@@ -94,6 +265,37 @@ LONG CALLBACK veh_handler(EXCEPTION_POINTERS *info) {
         return EXCEPTION_CONTINUE_SEARCH;
     }
     DWORD64 ip = (DWORD64)(uintptr_t)er->ExceptionAddress;
+
+    // Crash bundle для каждого нового IP (handled или нет — все равно
+    // полезно для диагностики).
+    if (!already_reported(ip)) {
+        write_crash_bundle(info, "(deciding...)");
+    }
+
+    // ── Driver-module AV ──
+    // AV in graphics driver (nvoglv32, atioglxx, ig*icd, etc) — cossacks
+    // feeds nil/garbage to GL, driver crashes. Simulate "GL call returned":
+    // pop return addr to EIP, EAX:=0, ESP += 4. Same trick as nil-call AV.
+    char modname[64];
+    if (is_thirdparty_av_module(ip, modname, sizeof(modname))) {
+        CONTEXT *ctx = info->ContextRecord;
+        DWORD *esp = (DWORD*)(uintptr_t)ctx->Esp;
+        if (esp) {
+            ctx->Eip = *esp;
+            ctx->Esp += 4;
+            ctx->Eax = 0;
+            LONG cur = InterlockedIncrement(&g_driver_av_count);
+            if (cur == 1) {
+                c3::log_line("[host] suppressed driver AV in %s at 0x%llx; "
+                             "simulated return; further silent\n",
+                             modname, (unsigned long long)ip);
+            } else if ((cur % 200) == 0) {
+                c3::log_line("[host] suppressed driver AV: %d total\n", cur);
+            }
+            return EXCEPTION_CONTINUE_EXECUTION;
+        }
+        return EXCEPTION_CONTINUE_SEARCH;
+    }
 
     // ── Nil-CALL handling: EIP == 0, execute-violation ──
     // Случается когда code делает `call [ptr]` где ptr = nil. EIP уходит
@@ -311,6 +513,12 @@ void load_plugin(const char *full_dll_path) {
     p.tick_fn      = tick_fn;
     p.shutdown_fn  = shutdown_fn;
     p.last_tick_ms = 0;
+    p.debug_mode   = false;
+    p.last_debug_check_ms = 0;
+    p.tick_count = 0;
+    p.tick_total_ms = 0;
+    p.tick_max_ms = 0;
+    strncpy_s(p.full_dll_path, sizeof(p.full_dll_path), full_dll_path, _TRUNCATE);
 
     init_fn(&g_host_api);
 }
@@ -368,6 +576,84 @@ void load_all_plugins_from_ini() {
         }
         load_plugin(full_path);
     }
+}
+
+// ── Hot-reload plugin ───────────────────────────────────────────────
+//
+// Перезагружает DLL плагина: shutdown → FreeLibrary → LoadLibrary →
+// re-resolve exports → schema-defaults → init. Вызывается между
+// тиками (worker-thread single-threaded, безопасно).
+//
+// Триггер: INI-флаг `[plugin_name] _reload = 1`. После перезагрузки
+// host записывает `_reload = 0`. GUI Actions tab может выставлять
+// флаг по кнопке.
+//
+// На failure (LoadLibrary не удалось / missing exports) — plugin
+// остаётся в старом состоянии (hmod nullptr → tick'и пропускаются
+// безопасно).
+void reload_plugin(int idx) {
+    LoadedPlugin &p = g_plugins[idx];
+    const char *name = p.manifest ? p.manifest->name : "?";
+    c3::log_line("[host] reloading plugin '%s' from %s\n", name, p.full_dll_path);
+
+    // 1. Shutdown
+    if (p.shutdown_fn) {
+        __try { p.shutdown_fn(); }
+        __except (EXCEPTION_EXECUTE_HANDLER) {
+            c3::log_line("[host] reload: shutdown_fn AV (code=0x%08lx)\n",
+                         GetExceptionCode());
+        }
+    }
+    // 2. Free
+    if (p.hmod) {
+        FreeLibrary(p.hmod);
+        p.hmod = nullptr;
+        p.manifest = nullptr;
+        p.init_fn = nullptr;
+        p.tick_fn = nullptr;
+        p.shutdown_fn = nullptr;
+    }
+    Sleep(50);  // дать OS освободить файл-handle
+    // 3. Load fresh
+    HMODULE hmod = LoadLibraryA(p.full_dll_path);
+    if (!hmod) {
+        c3::log_line("[host] reload FAILED: LoadLibrary err=%lu\n", GetLastError());
+        return;
+    }
+    auto manifest_fn = (c3::PluginManifestFn)GetProcAddress(hmod, C3_PLUGIN_EXPORT_MANIFEST);
+    auto init_fn     = (c3::PluginInitFn)    GetProcAddress(hmod, C3_PLUGIN_EXPORT_INIT);
+    auto tick_fn     = (c3::PluginTickFn)    GetProcAddress(hmod, C3_PLUGIN_EXPORT_TICK);
+    auto shutdown_fn = (c3::PluginShutdownFn)GetProcAddress(hmod, C3_PLUGIN_EXPORT_SHUTDOWN);
+    if (!manifest_fn || !init_fn || !tick_fn) {
+        c3::log_line("[host] reload FAILED: missing exports\n");
+        FreeLibrary(hmod);
+        return;
+    }
+    const c3::PluginManifest *m = manifest_fn();
+    if (!m || !m->name) {
+        c3::log_line("[host] reload FAILED: invalid manifest\n");
+        FreeLibrary(hmod);
+        return;
+    }
+    p.hmod = hmod;
+    p.manifest = m;
+    p.init_fn = init_fn;
+    p.tick_fn = tick_fn;
+    p.shutdown_fn = shutdown_fn;
+    p.last_tick_ms = 0;
+    p.tick_count = 0;
+    p.tick_total_ms = 0;
+    p.tick_max_ms = 0;
+    // 4. Re-apply schema defaults
+    auto schema_fn = (c3::PluginGetSchemaFn)GetProcAddress(hmod, C3_PLUGIN_EXPORT_SCHEMA);
+    if (schema_fn) {
+        const c3::PluginSchema *schema = schema_fn();
+        if (schema) apply_schema_defaults(schema);
+    }
+    // 5. Init
+    init_fn(&g_host_api);
+    c3::log_line("[host] reload OK: '%s' v%s interval=%dms\n",
+                 m->name, m->version ? m->version : "?", m->interval_ms);
 }
 
 // SEH-guard вокруг plugin tick. Любой crash в C++-коде плагина (или
@@ -460,6 +746,17 @@ unsigned __stdcall host_worker(void *) {
 
         for (int i = 0; i < g_plugin_count; i++) {
             LoadedPlugin &p = g_plugins[i];
+            // skip dead-after-failed-reload plugins
+            if (!p.hmod || !p.manifest) continue;
+
+            // Hot-reload check: INI key `_reload = 1` → reload + clear.
+            if (c3::config_bool(p.manifest->name, "_reload", false, g_ini_path)) {
+                reload_plugin(i);
+                WritePrivateProfileStringA(p.manifest->name, "_reload",
+                                            "0", g_ini_path);
+                continue;  // skip tick this iteration, next time
+            }
+
             // skip menu-only plugins when not in world
             if (!in_world && !p.manifest->run_in_menu) continue;
 
@@ -469,7 +766,27 @@ unsigned __stdcall host_worker(void *) {
 
             DWORD remaining;
             if (p.last_tick_ms == 0 || elapsed >= interval) {
+                // Re-read _debug toggle ~every 1.5sec (per-plugin INI key).
+                if (now - p.last_debug_check_ms > 1500 || p.last_debug_check_ms == 0) {
+                    p.last_debug_check_ms = now;
+                    p.debug_mode = c3::config_bool(p.manifest->name, "_debug",
+                                                    false, g_ini_path);
+                }
+                DWORD t0 = GetTickCount();
+                if (p.debug_mode) {
+                    c3::log_line("[%s] tick start\n", p.manifest->name);
+                }
                 _call_plugin_tick_seh(p.tick_fn, p.manifest->name);
+                DWORD took = GetTickCount() - t0;
+                p.tick_count++;
+                p.tick_total_ms += took;
+                if (took > p.tick_max_ms) p.tick_max_ms = took;
+                if (p.debug_mode) {
+                    c3::log_line("[%s] tick done in %lums (avg %lums, max %lums, count %lu)\n",
+                                 p.manifest->name, took,
+                                 p.tick_total_ms / (p.tick_count ? p.tick_count : 1),
+                                 p.tick_max_ms, p.tick_count);
+                }
                 p.last_tick_ms = now;
                 remaining = interval;  // next fire due in `interval` ms
             } else {
@@ -501,6 +818,12 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD reason, LPVOID) {
             return TRUE;
         }
         c3::ensure_log_bridge_installed();
+        // NB: c3_debugtext_bridge UNINSTALLED — наш __stdcall-hook
+        // ломает Delphi register-call float convention (x/y/z/scale/rgba
+        // через FPU stack у Delphi, не через regular stack). Из-за этого
+        // координаты приходят garbage'ом и текст уезжает. Правильный hook
+        // требует чистого ASM с FPU-state preservation. TODO V2.
+        // c3::ensure_debugtext_bridge_installed();
 
         // Vectored Exception Handler для подавления frustum-cull AV-popup'а
         // (см. comment у veh_handler выше). Регистрируем FIRST=TRUE — наш

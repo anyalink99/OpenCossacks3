@@ -1,8 +1,24 @@
-# dev/ — dev-only инжекторы для отладки
+# dev/ — dev-only инструменты
 
-Python-инжекторы для разработки плагинов. Конечный пользователь
-использует `c3patch.exe` loader; эти скрипты — только для dev-workflow
-(быстрая инъекция нового билда DLL без перепаковки через build_all.bat).
+Mod-author'ские утилиты: scaffolding нового плагина, dev-injectors,
+test DLL. Конечный пользователь использует `c3patch_gui.exe`; эти
+скрипты — только для dev-workflow.
+
+## `gen_plugin.bat <name>` — scaffold нового плагина
+
+```bat
+cd dev
+gen_plugin.bat my_plugin
+```
+
+Создаёт `plugins/my_plugin/{build.bat, my_plugin.cpp}` со skeleton'ом
+который имеет:
+- `c3plugin_manifest/init/tick/shutdown/get_schema` exports
+- Cfg struct + read_cfg() + tick body со state-machine guard
+- Static FIELDS[] + SCHEMA (для GUI auto-discovery)
+- `build_apply()` skeleton с TODO для DWS-pascal скрипта
+
+После создания: `MODDING_GUIDE.md` §1 «Quick start» — следующие шаги.
 
 ## Скрипты
 

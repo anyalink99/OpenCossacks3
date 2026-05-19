@@ -36,27 +36,66 @@
   пишут → второй ждёт первого, может зависнуть/упасть. Использовать
   `CreateFileA` с `FILE_SHARE_READ|WRITE|DELETE` (см. `shared/c3_log.h`).
 
-## 2. Debug-rendering: что работает, что нет
+## 2. Debug-rendering native API
 
-| Native | Работает? | Особенности |
+Две отдельные коллекции, не пересекаются:
+- **Lines** в `DAT_008fa4dc` — `DebugDrawLine/Box/Sphere/Clean`
+- **Text** в `DAT_008fa4e0` — `DebugTextWrite/Clean/IndexByID/WriteByIndex/Delete`
+
+### Line API
+
+| Native | Что делает | Кэш |
 |---|---|---|
-| `DebugDrawLine(name, x1y1z1, x2y2z2, r,g,b)` | ✓ | Хранит линию в `DAT_008fa4dc`. Same name **НЕ заменяет**, а **добавляет** (накопление trail'ов). Очистка `DebugDrawClean(name)` или `DebugDrawClean('')` для всех. |
-| `DebugDrawBox(name, x,y,z, size, r,g,b)` | ✓ | Внутри вызывает 12× DebugDrawLine для рёбер куба. Также накапливает. |
-| `DebugDrawSphere(name, x,y,z, radius, slices, stacks, r,g,b)` | ✓ probably | Аналогично. |
-| `DebugDrawClean(name)` | ✓ | `name=''` → удаляет ВСЕ debug-draw entries. `name='foo'` → удаляет матчинг (LStrEqu compare). |
-| `DebugTextWrite(id, font, text, x,y,z, scale, r,g,b,a, align, layout)` | ✓ | Работает в release! Font должен быть валидным (`'sans14'`, `'sans10'`, etc., см. §3). Если font не найден — `FUN_005a47c0` возвращает 0, функция silent return. Coords в world-space. Scale — множитель размера шрифта (0.03 = нормальный subtitle, 1.0 = огромный). |
-| `DebugTextClean(id)` | ✓ | Отдельная коллекция `DAT_008fa4e0`, **не пересекается с line-collection**. `id=''` → очистить все тексты. |
+| `DebugDrawLine(name, x1y1z1, x2y2z2, r,g,b)` | Рисует линию в world-space | Same name **НЕ заменяет**, а **добавляет** (накопление). Чисти руками. |
+| `DebugDrawBox(name, x,y,z, size, r,g,b)` | 12× DebugDrawLine для рёбер куба | То же. |
+| `DebugDrawSphere(name, x,y,z, radius, slices, stacks, r,g,b)` | Wireframe sphere | То же. |
+| `DebugDrawClean(name)` | `name=''` → ВСЕ entries. `name='foo'` → матчинг по LStrEqu (exact id). | Нет prefix-match. |
 
-### Race между line-cleaners
+### Text API
 
-Если два плагина пишут лайны и оба делают `DebugDrawClean('')` на
-своих тиках — они стирают линии друг друга. **Trail-free hp_bars
-работал благодаря `DebugDrawClean('')`**, но это конфликтует с любым
-другим плагином использующим линии. Решения:
-- Названия с уникальным prefix + `DebugDrawClean('prefix_N')` для своих
-- Один плагин, объединяющий все linе-drawing
-- Использовать text-collection (`DebugTextWrite`) вместо линий — она
-  separate от line-collection
+| Native | Что делает | Семантика |
+|---|---|---|
+| `DebugTextWrite(id, font, text, x,y,z, scale, r,g,b,a, align, layout)` | World-space text | **Стоково: ADDS** новую entry каждый вызов (даже с тем же id). С нашим хуком c3_debugtext_bridge.h становится REPLACE-by-id (см. §6.11). |
+| `DebugTextClean(id)` | `id=''` → ВСЕ entries. `id='foo'` → exact match. | Нет prefix-match. |
+| `DebugTextIndexByID(id)` | Linear scan: возвращает индекс entry по id, или -1. | Полезно для нашего hook'а. |
+| `DebugTextWriteByIndex(idx, id, font, text, ...)` | Обновляет existing entry на месте (in-place). | Не создаёт новую — модифицирует. |
+| `DebugTextDelete(idx)` | Удаляет entry по индексу. | |
+| `DebugTextCount` | Возвращает число entries. | |
+| `DebugTextReadByIndex(idx)` | Читает поля existing entry. | |
+
+**Font** — string из набора: `'sans10'..'sans21'`, `'serif12'`.
+Если font не найден — silent no-op (см. §3 для полного списка).
+Scale ~0.03 для subtitle-size, 1.0 = огромный screen-filling.
+World-space coords. Align/layout: `1,1` = центрирован вокруг (x,y,z).
+
+### Cleanup-стратегии — НЕ использовать `Clean('')` если есть второй text-плагин
+
+`DebugTextClean('')` стирает ВСЁ — entries чужих плагинов тоже. Если
+в проекте два text-плагина, оба зовут `Clean('')` на своих тиках →
+flicker (alternating wipe).
+
+Стратегии (по убыванию надёжности):
+
+1. **С хуком c3_debugtext_bridge установленным** (он по дефолту
+   ставится в host'е) → каждый плагин просто зовёт
+   `DebugTextWrite(id, ...)` со стабильным id. Hook делает атомарный
+   replace-by-id. Никакого `Clean` не нужно. **Recommended**.
+
+2. **Без хука** (если плагин запускается вне нашего host'а) — per-id
+   `DebugTextClean(id); DebugTextWrite(id, ...)` пара. Каждый плагин
+   стирает только свои id (по prefix-конвенции). Trade-off: между
+   Clean и Write окно ~1-2 ms когда entry физически отсутствует →
+   render-thread может read'нуть в этот момент → один пропавший
+   frame. Видимо как лёгкое мигание при движении камеры.
+
+3. **На transition ACTIVE→INACTIVE** можно сделать `Clean('')` —
+   мы выходим в menu, все плагины тоже выйдут и сами re-clean'ятся
+   при следующем входе.
+
+Для **lines** аналогично: hp_bars владеет линиями. Других line-плагинов
+пока нет, поэтому `DebugDrawClean('')` в hp_bars безопасен. Если
+добавятся ещё line-плагины — придётся ввести per-id cleanup или хук
+аналогичный c3_debugtext_bridge для линий.
 
 ## 3. Шрифты для DebugTextWrite
 
@@ -186,13 +225,11 @@ gObjProp[cid][id].walkintervalfactor  // anim-speed (НЕ movement speed!)
   без шума. Multi-direction outline (4-8 копий) шумит.
 - Empirical default: `offset = (0.03, -0.06, -0.06)` — тень снизу+вниз
   по depth.
-- Порядок вызовов важен: если рендер «later-on-top», main первый +
-  shadow второй = shadow перекрывает. Если «earlier-on-top» — наоборот.
-  Эмпирически в C3 первая отрисовка ниже, последняя на верху.
-  → Main draw первый, shadow second значит **shadow ON TOP**.
-  Для shadow ПОД текстом: main SECOND.
-- Cleanup: `DebugTextClean('')` чистит ВЕСЬ text-collection. ВКЛ для
-  multi-frame redraw.
+- Порядок вызовов важен: render «earlier-on-top» в C3 — первая
+  отрисовка ВЫШЕ финально. Значит для shadow-ПОД-текстом писать
+  shadow FIRST, main SECOND.
+- Cleanup: см. §2 «Cleanup-стратегии». С c3_debugtext_bridge хуком
+  просто стабильный id, без `Clean` calls.
 
 ### DPS-расчёт для разных типов юнитов
 
@@ -489,6 +526,30 @@ Statements → const → var → for. Внутри `begin...end` блоков in
 **Diagnostic**: если `safe_eval: SLOW dispatch ...` появляется но
 `compile FAILED` НЕ появляется и DWS-Log'и тишина — почти точно это
 правило нарушено.
+
+## 6.11. c3_debugtext_bridge — атомарный replace-by-id для DebugTextWrite
+
+Hook на `DebugTextWrite (0x6ec710)` в `shared/c3_debugtext_bridge.h`,
+устанавливается в host'е (`c3patch.dll`) при инжекте. Меняет семантику:
+
+- **Без хука**: каждый вызов ADDS новую entry в DAT_008fa4e0, даже если
+  entry с таким id уже есть. Плагин вынужден делать `Clean(id); Write(id)`
+  пару, что race-prone (render-thread может попасть в окно когда entry
+  нет в коллекции).
+
+- **С хуком**: handler сначала зовёт `DebugTextIndexByID(id)`. Если
+  entry с таким id уже есть → `DebugTextWriteByIndex(idx, ...)` —
+  in-place update. Если нет → fallthrough к оригинальной DebugTextWrite
+  через trampoline (создаёт новую).
+
+Плагины могут писать `DebugTextWrite('myid', font, txt, ...)` без
+предварительного Clean, без потенциального flicker'а. Same-id calls
+обновляют existing entry атомарно (entry никогда не исчезает из
+коллекции — render видит её в каком-то state).
+
+Pattern переиспользуем для других engine-нативов которые надо сделать
+idempotent. Шаблон в `c3_log_bridge.h` (хук на `Log`); copy-paste +
+adjust addresses/signatures.
 
 ## 6.10. DWS evaled script — `Log()` на top-level не fires если script ниже неправилен
 
