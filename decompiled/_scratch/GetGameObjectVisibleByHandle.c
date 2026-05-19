@@ -13,11 +13,11 @@ bool __stdcall GetGameObjectVisibleByHandle(int gohandle)
 
 {
   undefined1 uVar1;
-  undefined *root;
+  DMScriptRoot *root;
   TGameObject *pTVar2;
   
   root = GetDMScriptRoot();
-  pTVar2 = ValidateGameObjectHandle(root,gohandle);
+  pTVar2 = ValidateGameObjectHandle((undefined *)root,gohandle);
   if (pTVar2 == (TGameObject *)0x0) {
     uVar1 = 0;
   }

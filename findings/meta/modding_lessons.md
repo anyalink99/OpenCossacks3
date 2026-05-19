@@ -303,6 +303,53 @@ Outer try — на случай если итерация сама взорвё�
 DWS log, который мы из C-плагина не видим — нужен pipe-bridge,
 TODO).
 
+## 6.5. DWS boolean — full eval, не short-circuit
+
+DWS по умолчанию вычисляет **оба** операнда `and`/`or`, не как
+Delphi C-style short-circuit (`and then`/`or else`). Это значит:
+
+```pascal
+// БАГ: краш если wp = nil — второй операнд всё равно дёргает .damage
+if (wp <> nil) and (TObjWeapon(wp).damage > 0) then ...
+```
+
+**Правило:** если правая часть `and`/`or` дёргает поле через
+указатель — нельзя комбинировать с nil-чеком в одном `and`. Только
+вложенными `if`:
+
+```pascal
+if wp <> nil then
+  if TObjWeapon(wp).damage > 0 then
+    perUnitDps := TObjWeapon(wp).damage / DEFAULT_MELEE_PAUSE;
+```
+
+Или каскадом `if-continue` (как в основной DPS-петле unit_groups).
+
+## 6.6. Crash signature `Read of 0x00000030` ≠ TObjWeapon.damage
+
+Эта же AV-сигнатура (`Access violation at 0x004A585D, Read of
+0x00000030`) приходит от совсем другой подсистемы — frustum-cull.
+Подробное разбирательство и raw-disassembly: см.
+[`systems/frustum_cull_math.md`](../systems/frustum_cull_math.md).
+
+Краткая разница:
+- `0x4A585D` — это `fmul dword ptr [esi]` в `_Plane_SignedDistance`.
+  `esi = 0x30` ⇒ point-pointer есть constant value 0x30, не nil-deref
+  weapon-структуры.
+- Срабатывает на **первом тике** после `GetProjectModeInt() == 2`,
+  когда сцена ещё не развёрнута.
+
+**Workaround**: SETTLE_MS = 2500 ms задержки в hp_bars/unit_groups
+после ACTIVE-transition. Эмпирический, не root-cause — точный
+caller-chain через статический Ghidra не пробивается (4 direct call'а
+`_Frustum_TestPoint` все передают валидные `&local_<vec3>`, indirect
+callers через function pointers отсутствуют — нужен runtime debugger).
+
+**Опасность misdiagnosis**: при той же сигнатуре в прошлых сессиях
+делалось четыре «фикса» nil-проверок weapon[w]/maxhp которые ничего
+не решали. Если этот AV вылез — не лезть автоматом в weapon code,
+сначала проверить timing (свежий ACTIVE-transition?).
+
 ## 7. Перекрёстные ссылки
 
 - `decompiled/debug.c` — DebugDraw*/DebugText* implementations
