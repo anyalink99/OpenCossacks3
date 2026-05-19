@@ -397,6 +397,266 @@ float api_config_float(const char *section, const char *key, float fallback) {
     return (end == buf) ? fallback : v;
 }
 
+// ── R3a: iterate game state ────────────────────────────────────────
+// Все native-функции вызываются через знакомые адреса из c3_addrs.h.
+// Wrapper'ы обеспечивают C++-friendly интерфейс для плагинов.
+
+typedef int   (__stdcall *GetPlayerHandleByIndexFn)(int idx);
+typedef int   (__stdcall *GetPlayerGameObjectsCountByHandleFn)(int plh);
+typedef int   (__stdcall *GetGameObjectHandleByIndexFn)(int idx, int plh);
+typedef float (__stdcall *GetGameObjectPositionXByHandleFn)(int hnd);
+typedef float (__stdcall *GetGameObjectPositionYByHandleFn)(int hnd);
+typedef float (__stdcall *GetGameObjectPositionZByHandleFn)(int hnd);
+typedef bool  (__stdcall *GetGameObjectVisibleByHandleFn)(int hnd);
+typedef bool  (__stdcall *GetGameObjectPlayableObjectByHandleFn)(int hnd);
+
+int api_get_player_count() { return 12; /* gc_MaxPlayerCount */ }
+
+int api_get_player_handle(int idx) {
+    return ((GetPlayerHandleByIndexFn)C3_FN_GetPlayerHandleByIndex)(idx);
+}
+
+int api_get_unit_count(int plh) {
+    return ((GetPlayerGameObjectsCountByHandleFn)0x00696294)(plh);
+}
+
+int api_get_unit_handle(int plh, int idx) {
+    return ((GetGameObjectHandleByIndexFn)0x0064e6b4)(idx, plh);
+}
+
+float api_get_unit_pos_x(int hnd) {
+    return ((GetGameObjectPositionXByHandleFn)0x006477dc)(hnd);
+}
+
+float api_get_unit_pos_y(int hnd) {
+    return ((GetGameObjectPositionYByHandleFn)0x00646abc)(hnd);
+}
+
+float api_get_unit_pos_z(int hnd) {
+    return ((GetGameObjectPositionZByHandleFn)0x00646aec)(hnd);
+}
+
+bool api_get_unit_visible(int hnd) {
+    return ((GetGameObjectVisibleByHandleFn)0x0064d718)(hnd);
+}
+
+bool api_get_unit_playable(int hnd) {
+    return ((GetGameObjectPlayableObjectByHandleFn)0x0064ac80)(hnd);
+}
+
+int api_get_project_mode_int() {
+    return c3::GetProjectModeInt()();
+}
+
+// ── R3b: Hotkey API ────────────────────────────────────────────────
+// Side-thread polls GetAsyncKeyState ~50ms. Detect edge press → call
+// registered callback. Callbacks runs on hotkey thread; should be fast
+// (delegate heavy work via publish() to plugin tick).
+
+struct Hotkey {
+    bool                     used;
+    char                     name[32];
+    int                      vk_code;
+    int                      mods;       // bitmask HOTKEY_MOD_*
+    c3::HotkeyCallback       cb;
+    void                    *user_data;
+    bool                     was_pressed;
+};
+constexpr int MAX_HOTKEYS = 64;
+static Hotkey g_hotkeys[MAX_HOTKEYS] = {};
+static CRITICAL_SECTION g_hotkey_lock;
+static bool g_hotkey_lock_inited = false;
+static HANDLE g_hotkey_thread = nullptr;
+
+int api_register_hotkey(const char *name, int vk, int mods,
+                         c3::HotkeyCallback cb, void *ud) {
+    if (!cb || !name) return -1;
+    if (!g_hotkey_lock_inited) {
+        InitializeCriticalSection(&g_hotkey_lock);
+        g_hotkey_lock_inited = true;
+    }
+    EnterCriticalSection(&g_hotkey_lock);
+    int id = -1;
+    for (int i = 0; i < MAX_HOTKEYS; i++) {
+        if (!g_hotkeys[i].used) {
+            g_hotkeys[i].used = true;
+            strncpy_s(g_hotkeys[i].name, sizeof(g_hotkeys[i].name), name, _TRUNCATE);
+            g_hotkeys[i].vk_code = vk;
+            g_hotkeys[i].mods = mods;
+            g_hotkeys[i].cb = cb;
+            g_hotkeys[i].user_data = ud;
+            g_hotkeys[i].was_pressed = false;
+            id = i;
+            break;
+        }
+    }
+    LeaveCriticalSection(&g_hotkey_lock);
+    c3::log_line("[host] register_hotkey '%s' vk=0x%02x mods=%d -> id=%d\n",
+                 name, vk, mods, id);
+    return id;
+}
+
+void api_unregister_hotkey(int id) {
+    if (id < 0 || id >= MAX_HOTKEYS) return;
+    EnterCriticalSection(&g_hotkey_lock);
+    g_hotkeys[id].used = false;
+    g_hotkeys[id].cb = nullptr;
+    LeaveCriticalSection(&g_hotkey_lock);
+}
+
+// ── R3c+d: Event subscription + cross-plugin pub/sub ──────────────
+// Built-in events: "on_tick", "on_match_start", "on_match_end", "on_second"
+// — публикуются host'ом. Plugins могут также публиковать любые custom
+// topic'и через publish() — это R3d (cross-plugin messaging).
+// На уровне data-model нет разделения: все callbacks хранятся в одном
+// списке topic→[subscribers]. Built-in topic'и просто host публикует.
+
+struct Subscriber {
+    bool                used;
+    char                topic[64];
+    void               *cb;          // EventCallback или MessageCallback
+    void               *user_data;
+    bool                is_event;    // event API vs message API (different sig)
+};
+constexpr int MAX_SUBSCRIBERS = 256;
+static Subscriber g_subs[MAX_SUBSCRIBERS] = {};
+static CRITICAL_SECTION g_sub_lock;
+static bool g_sub_lock_inited = false;
+
+static void ensure_sub_lock() {
+    if (!g_sub_lock_inited) {
+        InitializeCriticalSection(&g_sub_lock);
+        g_sub_lock_inited = true;
+    }
+}
+
+static void dispatch(const char *topic, const void *data, int size, bool is_event_path) {
+    ensure_sub_lock();
+    EnterCriticalSection(&g_sub_lock);
+    // collect matching subs into local array (to release lock before calling)
+    void *cbs[MAX_SUBSCRIBERS];
+    void *uds[MAX_SUBSCRIBERS];
+    bool  is_ev[MAX_SUBSCRIBERS];
+    int n = 0;
+    for (int i = 0; i < MAX_SUBSCRIBERS; i++) {
+        if (g_subs[i].used && strcmp(g_subs[i].topic, topic) == 0) {
+            cbs[n] = g_subs[i].cb;
+            uds[n] = g_subs[i].user_data;
+            is_ev[n] = g_subs[i].is_event;
+            n++;
+        }
+    }
+    LeaveCriticalSection(&g_sub_lock);
+    for (int i = 0; i < n; i++) {
+        __try {
+            if (is_ev[i]) {
+                ((c3::EventCallback)cbs[i])(topic, data, size, uds[i]);
+            } else {
+                ((c3::MessageCallback)cbs[i])(topic, data, size, uds[i]);
+            }
+        } __except (EXCEPTION_EXECUTE_HANDLER) {
+            c3::log_line("[host] subscriber callback AV for topic '%s'\n", topic);
+        }
+    }
+}
+
+void api_subscribe_event(const char *event, c3::EventCallback cb, void *ud) {
+    if (!event || !cb) return;
+    ensure_sub_lock();
+    EnterCriticalSection(&g_sub_lock);
+    for (int i = 0; i < MAX_SUBSCRIBERS; i++) {
+        if (!g_subs[i].used) {
+            g_subs[i].used = true;
+            strncpy_s(g_subs[i].topic, sizeof(g_subs[i].topic), event, _TRUNCATE);
+            g_subs[i].cb = (void*)cb;
+            g_subs[i].user_data = ud;
+            g_subs[i].is_event = true;
+            break;
+        }
+    }
+    LeaveCriticalSection(&g_sub_lock);
+}
+
+void api_unsubscribe_event(const char *event, c3::EventCallback cb) {
+    ensure_sub_lock();
+    EnterCriticalSection(&g_sub_lock);
+    for (int i = 0; i < MAX_SUBSCRIBERS; i++) {
+        if (g_subs[i].used && g_subs[i].is_event
+            && (void*)cb == g_subs[i].cb
+            && strcmp(g_subs[i].topic, event) == 0) {
+            g_subs[i].used = false;
+        }
+    }
+    LeaveCriticalSection(&g_sub_lock);
+}
+
+void api_publish(const char *topic, const void *data, int size) {
+    if (!topic) return;
+    dispatch(topic, data, size, false);
+}
+
+void api_subscribe_msg(const char *topic, c3::MessageCallback cb, void *ud) {
+    if (!topic || !cb) return;
+    ensure_sub_lock();
+    EnterCriticalSection(&g_sub_lock);
+    for (int i = 0; i < MAX_SUBSCRIBERS; i++) {
+        if (!g_subs[i].used) {
+            g_subs[i].used = true;
+            strncpy_s(g_subs[i].topic, sizeof(g_subs[i].topic), topic, _TRUNCATE);
+            g_subs[i].cb = (void*)cb;
+            g_subs[i].user_data = ud;
+            g_subs[i].is_event = false;
+            break;
+        }
+    }
+    LeaveCriticalSection(&g_sub_lock);
+}
+
+void api_unsubscribe_msg(const char *topic, c3::MessageCallback cb) {
+    ensure_sub_lock();
+    EnterCriticalSection(&g_sub_lock);
+    for (int i = 0; i < MAX_SUBSCRIBERS; i++) {
+        if (g_subs[i].used && !g_subs[i].is_event
+            && (void*)cb == g_subs[i].cb
+            && strcmp(g_subs[i].topic, topic) == 0) {
+            g_subs[i].used = false;
+        }
+    }
+    LeaveCriticalSection(&g_sub_lock);
+}
+
+unsigned __stdcall hotkey_poll_thread(void *) {
+    while (!g_shutting_down) {
+        Sleep(40);
+        if (!g_hotkey_lock_inited) continue;
+        bool ctrl  = (GetAsyncKeyState(VK_CONTROL) & 0x8000) != 0;
+        bool shift = (GetAsyncKeyState(VK_SHIFT)   & 0x8000) != 0;
+        bool alt   = (GetAsyncKeyState(VK_MENU)    & 0x8000) != 0;
+        int cur_mods = (ctrl ? c3::HOTKEY_MOD_CTRL : 0)
+                     | (shift ? c3::HOTKEY_MOD_SHIFT : 0)
+                     | (alt ? c3::HOTKEY_MOD_ALT : 0);
+        EnterCriticalSection(&g_hotkey_lock);
+        for (int i = 0; i < MAX_HOTKEYS; i++) {
+            if (!g_hotkeys[i].used) continue;
+            bool pressed = (GetAsyncKeyState(g_hotkeys[i].vk_code) & 0x8000) != 0;
+            if (pressed && !g_hotkeys[i].was_pressed
+                && cur_mods == g_hotkeys[i].mods) {
+                c3::HotkeyCallback cb = g_hotkeys[i].cb;
+                void *ud = g_hotkeys[i].user_data;
+                LeaveCriticalSection(&g_hotkey_lock);
+                __try { if (cb) cb(ud); }
+                __except (EXCEPTION_EXECUTE_HANDLER) {
+                    c3::log_line("[host] hotkey callback AV (id=%d)\n", i);
+                }
+                EnterCriticalSection(&g_hotkey_lock);
+            }
+            g_hotkeys[i].was_pressed = pressed;
+        }
+        LeaveCriticalSection(&g_hotkey_lock);
+    }
+    return 0;
+}
+
 c3::HostApi g_host_api = {
     /* api_version    */ c3::HOST_API_VERSION,
     /* log            */ api_log,
@@ -408,6 +668,24 @@ c3::HostApi g_host_api = {
     /* config_float   */ api_config_float,
     /* ini_path       */ g_ini_path,
     /* host_self      */ nullptr,
+    // R3 extensions:
+    /* get_player_count */    api_get_player_count,
+    /* get_player_handle */   api_get_player_handle,
+    /* get_unit_count */      api_get_unit_count,
+    /* get_unit_handle */     api_get_unit_handle,
+    /* get_unit_pos_x */      api_get_unit_pos_x,
+    /* get_unit_pos_y */      api_get_unit_pos_y,
+    /* get_unit_pos_z */      api_get_unit_pos_z,
+    /* get_unit_visible */    api_get_unit_visible,
+    /* get_unit_playable */   api_get_unit_playable,
+    /* get_project_mode_int*/ api_get_project_mode_int,
+    /* register_hotkey */     api_register_hotkey,
+    /* unregister_hotkey */   api_unregister_hotkey,
+    /* subscribe_event */     api_subscribe_event,
+    /* unsubscribe_event */   api_unsubscribe_event,
+    /* publish */             api_publish,
+    /* subscribe_msg */       api_subscribe_msg,
+    /* unsubscribe_msg */     api_unsubscribe_msg,
 };
 
 // ── Plugin loading ─────────────────────────────────────────────────
@@ -715,9 +993,62 @@ unsigned __stdcall host_worker(void *) {
     }
 
     DWORD last_wcheck = 0;
+    int   last_mode = -1;
+    DWORD last_second_ms = 0;
 
     while (!g_shutting_down) {
         DWORD now = GetTickCount();
+
+        // R3c built-in events ─────────────────────────────────────────
+        int cur_mode = c3::GetProjectModeInt()();
+        if (cur_mode != last_mode) {
+            if (last_mode == 0 && cur_mode == 2) {
+                dispatch("on_match_start", nullptr, 0, true);
+            } else if (last_mode == 2 && cur_mode == 0) {
+                dispatch("on_match_end", nullptr, 0, true);
+            }
+            last_mode = cur_mode;
+        }
+        if (now - last_second_ms >= 1000) {
+            last_second_ms = now;
+            dispatch("on_second", nullptr, 0, true);
+        }
+        dispatch("on_tick", nullptr, 0, true);
+
+        // R3e inline-script: GUI writes script → dist/inline_script.dws.
+        // Host reads, eval'ит через safe_eval, удаляет. Output идёт в
+        // c3patch.log через [dws_log] bridge.
+        {
+            char dll_dir[MAX_PATH];
+            GetModuleFileNameA(g_self, dll_dir, MAX_PATH);
+            char *slash = strrchr(dll_dir, '\\');
+            if (slash) *(slash + 1) = '\0';
+            char inline_path[MAX_PATH];
+            snprintf(inline_path, sizeof(inline_path), "%sinline_script.dws", dll_dir);
+            HANDLE h = CreateFileA(inline_path, GENERIC_READ,
+                                    FILE_SHARE_READ | FILE_SHARE_WRITE,
+                                    nullptr, OPEN_EXISTING,
+                                    FILE_ATTRIBUTE_NORMAL, nullptr);
+            if (h != INVALID_HANDLE_VALUE) {
+                DWORD size = GetFileSize(h, nullptr);
+                if (size > 0 && size < 64 * 1024) {
+                    char *buf = (char*)malloc(size + 1);
+                    DWORD got = 0;
+                    if (ReadFile(h, buf, size, &got, nullptr) && got > 0) {
+                        buf[got] = '\0';
+                        CloseHandle(h);
+                        DeleteFileA(inline_path);
+                        c3::log_line("[host] inline-script: eval'ing %lu bytes\n", got);
+                        c3::safe_eval("_inline", buf);
+                    } else {
+                        CloseHandle(h);
+                    }
+                    free(buf);
+                } else {
+                    CloseHandle(h);
+                }
+            }
+        }
 
         // ── Main-window watch (≈ каждые 500ms) ──
         if (now - last_wcheck > 500) {
@@ -842,6 +1173,9 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD reason, LPVOID) {
 
         g_worker_thread = (HANDLE)_beginthreadex(nullptr, 0, host_worker,
                                                   nullptr, 0, nullptr);
+        // R3b: hotkey polling thread
+        g_hotkey_thread = (HANDLE)_beginthreadex(nullptr, 0, hotkey_poll_thread,
+                                                  nullptr, 0, nullptr);
     } else if (reason == DLL_PROCESS_DETACH) {
         // Backup signal — если worker не успел поймать main-hwnd-исчезновение
         // (например shutdown через TerminateProcess), DllMain'е всё равно
@@ -852,6 +1186,11 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD reason, LPVOID) {
             WaitForSingleObject(g_worker_thread, 200);
             CloseHandle(g_worker_thread);
             g_worker_thread = nullptr;
+        }
+        if (g_hotkey_thread) {
+            WaitForSingleObject(g_hotkey_thread, 200);
+            CloseHandle(g_hotkey_thread);
+            g_hotkey_thread = nullptr;
         }
         if (g_veh_handle) {
             RemoveVectoredExceptionHandler(g_veh_handle);

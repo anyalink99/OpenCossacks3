@@ -6,6 +6,7 @@ Single entry point для разработчиков плагинов. Если 
 
 ## Содержание
 
+0. [Что c3patch умеет сегодня](#0-что-c3patch-умеет-сегодня) — overview platform'ы
 1. [Quick start](#1-quick-start--новый-плагин-за-5-минут) — новый плагин за 5 минут
 2. [Plugin contract](#2-plugin-contract) — что обязан экспортировать DLL
 3. [Schema](#3-schema-self-describing-настройки) — self-describing настройки
@@ -16,6 +17,56 @@ Single entry point для разработчиков плагинов. Если 
 8. [Troubleshooting](#8-troubleshooting) — когда что-то сломалось
 9. [Dev tools](#9-dev-tools) — gen_plugin / build_all / логи
 10. [Distribution](#10-distribution) — как раздать community
+11. [Scripts vs Plugins](#11-scripts-vs-plugins--что-когда-использовать) — что когда использовать
+12. [Hot-reload + debug-mode](#12-hot-reload--debug-mode-dev-workflow) — dev workflow
+
+---
+
+## 0. Что c3patch умеет сегодня
+
+**Платформа** — DLL-инжектор для Cossacks 3, с host'ом который:
+- Загружает множество plugin'ов из одного `c3patch.dll`
+- Каждый плагин self-describing через schema → INI и GUI автогенерятся
+- Ловит engine-bugs (Access Violations внутри cossacks.exe и GPU
+  драйверов) через Vectored Exception Handler — popup'ы не появляются
+- Поддерживает hot-reload плагинов без перезапуска игры
+- Корректно завершается до Halt → FastMM → ExitProcess (без warning'а
+  про FreeMem)
+- Предоставляет 4 типа intra-mod коммуникации: hotkeys, events
+  (`on_tick/on_match_start/...`), pub/sub messaging, prebuilt
+  HostApi (iterate units, config IO, log)
+
+**GUI** (`c3patch_gui.exe`) — Win32 + DX11 + ImGui:
+- Авто-инжектит c3patch.dll при появлении PID Cossacks
+- 4 tab'a: Плагины (schema-driven UI), Лог (live tail с подсветкой),
+  Действия (inject/open log/INI), Скрипты (inline DWS-pascal editor)
+- Не блокирует plugin DLL'и (deep-copy schema → FreeLibrary)
+
+**6 stock плагинов** (можно отключить, заменить, дополнить):
+
+| Plugin | Что делает |
+|---|---|
+| `game_settings` | Override lobby: peacetime / FOW / стартовые ресурсы / limit / startingunits |
+| `balance_tweaks` | Множители HP / damage / attack speed / vision / cost / buildtime |
+| `cheats` | Разблокирует gProfile.bCheat* (switch player, peace mode, no-fog, etc) |
+| `hp_bars` | HP-полоски над юнитами (DebugDrawLine) |
+| `unit_groups` | Текст N / DPS / HP над группами same-type юнитов |
+| `resource_chunks` | Текст N/M (current/max peasants) над шахтами, деревьями, камнями |
+
+**Distribution**: build_all → `dist/` (loader + host + GUI + plugins +
+INI) → zip → готовый community release.
+
+**Что НЕ умеет** (roadmap):
+- Engine-event subscriptions через native-хуки (`OnUnitDied/
+  OnDamageDealt` ещё не реализованы — пока только built-in: tick / match /
+  second)
+- Networking/multiplayer-mod-sync (rated-safe режим, fingerprint
+  exchange между игроками)
+- Auto-update механизм
+- Installer (NSIS/Inno)
+- Plugin marketplace
+
+---
 
 ---
 
@@ -107,6 +158,8 @@ GUI отрисует новый widget без правок где-либо ещ�
 
 В `init(api)` сохрани указатель. Доступно:
 
+Базовые методы (api_version=1):
+
 ```cpp
 api->log(plugin_name, fmt, ...);      // printf-style в c3patch.log
 api->safe_eval(name, script);          // запустить DWS-pascal код, см. §5
@@ -119,11 +172,76 @@ api->ini_path;                         // путь к c3patch.ini
 api->host_self;                        // HMODULE c3patch.dll
 ```
 
-⚠️ TODO HostApi extensions (Round 3 архитектуры):
-- iterate units напрямую через HostApi (без DWS)
-- hotkey registration
-- event subscriptions (OnUnitDied и т.п.)
-- cross-plugin messaging
+R3 extensions (api_version >= 2):
+
+**Iterate game state без DWS-eval** — быстрее чем `safe_eval`, можно
+в hot path плагина:
+
+```cpp
+int n = api->get_player_count();                  // 12
+for (int pi = 0; pi < n; pi++) {
+    int plh = api->get_player_handle(pi);
+    if (!plh) continue;
+    int cnt = api->get_unit_count(plh);
+    for (int ui = 0; ui < cnt; ui++) {
+        int hnd = api->get_unit_handle(plh, ui);
+        if (!api->get_unit_visible(hnd)) continue;
+        float x = api->get_unit_pos_x(hnd);
+        ...
+    }
+}
+```
+
+Доступно: `get_player_count/handle`, `get_unit_count/handle`,
+`get_unit_pos_x/y/z`, `get_unit_visible`, `get_unit_playable`,
+`get_project_mode_int`. Для TObj-derived полей (cid/id/hp/pl)
+пока через DWS-eval (раскроем offsets в V2).
+
+**Hotkey API** — регистрация callback'а на клавишу:
+
+```cpp
+void my_callback(void *user_data) {
+    g_api->log("my_plugin", "F5 pressed!\n");
+}
+
+// В init():
+int id = api->register_hotkey("my_hotkey", VK_F5,
+                               c3::HOTKEY_MOD_CTRL,  // или _NONE/_SHIFT/_ALT
+                               my_callback, nullptr);
+```
+
+Callback бежит на отдельной hotkey-poll-thread (~40ms latency). Должен
+быть быстрым. Если нужна тяжёлая работа — `publish("my_event", ...)` и
+плагин подпишется на следующем tick'е.
+
+**Event subscriptions** — built-in events host publish'ит автоматически:
+
+```cpp
+void on_match_start(const char *event, const void *data, int size, void *ud) {
+    g_api->log("my_plugin", "match started!\n");
+}
+
+// В init():
+api->subscribe_event("on_match_start", on_match_start, nullptr);
+```
+
+Topics: `on_tick`, `on_match_start`, `on_match_end`, `on_second`.
+TODO дополнить engine-event'ами через хуки natives:
+`OnUnitDied/OnBuildingCompleted/OnDamageDealt`.
+
+**Cross-plugin messaging** — pub/sub любых custom topic'ов:
+
+```cpp
+// Плагин A publish'ит:
+api->publish("damage_dealt", &damage_data, sizeof(damage_data));
+
+// Плагин B подписан:
+void on_damage(const char *topic, const void *data, int size, void *ud) {
+    auto *d = (DamageData*)data;
+    // рисуем floating-damage-number...
+}
+api->subscribe_msg("damage_dealt", on_damage, nullptr);
+```
 
 ## 5. DWS-eval'ed скрипты — главное оружие
 
@@ -318,6 +436,104 @@ Python скрипты для injection при разработке (как ал�
    auto-injects при запуске Cossacks.
 
 ---
+
+## 11. Scripts vs Plugins — что когда использовать
+
+GUI имеет вкладку «Скрипты» — multiline editor для inline DWS-pascal.
+Жмёшь Run → код записывается в `dist/inline_script.dws`, host
+подхватывает на следующем worker-tick'е и eval'ит через `safe_eval`.
+Output от `Log('...')` идёт в `c3patch.log` (видно в Лог-вкладке).
+
+**Scripts могут делать многое из того что plugins**, но не всё:
+
+| Возможность | Scripts | Plugins |
+|---|---|---|
+| Запустить DWS-pascal | ✓ | ✓ |
+| Доступ к gPlayer / gMap / gObjProp | ✓ | ✓ |
+| Любые DWS-natives (DebugTextWrite, etc) | ✓ | ✓ |
+| One-shot выполнение | ✓ | ✗ |
+| **Persistent state** между тиками | ✗ (каждый Run — fresh eval) | ✓ (globals в C++) |
+| **Периодический tick** | ✗ (нужна руками re-Run или таймер в скрипте) | ✓ (`c3plugin_tick` interval_ms) |
+| **INI config + GUI controls** | ✗ | ✓ (через schema) |
+| **HostApi** (hotkey/event/messaging) | ✗ (no C++ side) | ✓ |
+| **Hot-reload** через INI flag | n/a (script переписывается между Run) | ✓ (`_reload=1`) |
+| **Crash isolation** через SEH | ✓ через VEH | ✓ через VEH + per-tick SEH |
+| **Уровень готовности** | Прототип / эксперимент | Production / релиз |
+
+**Когда использовать Scripts:**
+- Быстрый one-shot эксперимент («дай мне 999999 золота прямо сейчас»)
+- Тестирование DWS-паттерна перед обёрткой в plugin
+- Debug-инспекция game-state'а («что у TObj.individual.addpeasantabsorber?»)
+- Прототип идеи для будущего плагина
+
+**Когда нужен Plugin:**
+- Любая фича которая должна работать каждый тик / каждый матч
+- Любая фича с настройками которые user меняет
+- Любая фича использующая hotkey / event / messaging
+- Любое distribution для community
+
+**Workflow перехода Script → Plugin:**
+
+1. Прототипировал в Scripts tab — работает
+2. `dev/gen_plugin.bat my_plugin` — scaffold
+3. Перенёс DWS-код из script'а в `build_apply()`
+4. Добавил FIELDS[] в schema под нужные настройки
+5. `plugin_<name>/build.bat` → dll → `dist/plugins/`
+6. В GUI: «Re-scan plugin list» → твой плагин появился с UI
+
+## 12. Hot-reload + debug-mode — dev workflow
+
+С R2-фичами цикл разработки плагина стал:
+
+**Старый workflow** (до hot-reload):
+```
+edit plugin .cpp → close Cossacks → build → start Cossacks via Steam →
+дойти до матча → проверить → close → ...
+```
+~30 сек на итерацию.
+
+**Новый workflow** (с hot-reload):
+```
+edit plugin .cpp → build → write [plugin] _reload=1 в c3patch.ini →
+host подхватит → ~3 сек на итерацию
+```
+
+**Подробности:**
+
+- **GUI больше не блокирует plugin DLL'и** — после `LoadLibrary` GUI
+  сразу deep-copy'ит schema в свой heap и `FreeLibrary`. Можно
+  пересобирать plugin'ы пока GUI открыт.
+- **`_reload = 1`** в plugin-секции INI — host видит, делает
+  `shutdown_fn → FreeLibrary → LoadLibrary → init_fn` для этого
+  плагина. После reload — обнуляет `_reload` обратно в 0. В логе
+  `[host] reload OK: 'plugin_name'`.
+- **`_debug = 1`** — host пишет `[plugin] tick start / tick done in Xms
+  (avg Y, max Z, count N)` в лог на каждый тик. Сразу видно если плагин
+  тормозит / падает.
+- **Crash bundle** в `dist/crashes/<ts>_0xADDR.txt` — для каждого
+  нового exception address полный dump: registers, stack, module info.
+  Лимит 10 unique IP'ов per host-lifetime (anti-flood). Удобно для
+  диагностики НЕопознанных AV'ов которые ещё не в нашем VEH-списке.
+
+**Полезные команды:**
+
+```bat
+:: Hot-reload одного плагина
+echo. >> dist\c3patch.ini
+echo [hp_bars]>> dist\c3patch.ini
+echo _reload = 1>> dist\c3patch.ini
+
+:: Включить verbose-tick-log для одного плагина
+echo. >> dist\c3patch.ini
+echo [resource_chunks]>> dist\c3patch.ini
+echo _debug = 1>> dist\c3patch.ini
+
+:: Tail лог в отдельном окне
+powershell Get-Content dist\c3patch.log -Wait -Tail 30
+```
+
+Или просто открой `c3patch.ini` в Notepad, добавь ключ, save — host
+заметит через ~1.5 сек.
 
 ## Связанные документы
 

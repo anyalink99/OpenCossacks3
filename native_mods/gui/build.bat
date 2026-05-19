@@ -18,7 +18,7 @@ if errorlevel 1 (
 REM /MT static-link CRT, /O2 release, /W3 warnings, /EHsc C++ exceptions.
 REM /DNDEBUG disables asserts in ImGui.
 
-set SRC=main.cpp ini_helper.cpp injector.cpp tab_plugins.cpp tab_log.cpp tab_actions.cpp ^
+set SRC=main.cpp ini_helper.cpp injector.cpp tab_plugins.cpp tab_log.cpp tab_actions.cpp tab_scripts.cpp ^
         imgui\imgui.cpp imgui\imgui_draw.cpp imgui\imgui_tables.cpp imgui\imgui_widgets.cpp ^
         imgui\backends\imgui_impl_win32.cpp imgui\backends\imgui_impl_dx11.cpp
 

@@ -26,6 +26,7 @@
 #include "tab_plugins.h"
 #include "tab_log.h"
 #include "tab_actions.h"
+#include "tab_scripts.h"
 
 #pragma comment(lib, "d3d11.lib")
 #pragma comment(lib, "dxgi.lib")
@@ -70,6 +71,7 @@ int APIENTRY WinMain(HINSTANCE hInst, HINSTANCE, LPSTR, int) {
     tab_plugins::init();
     tab_log::init(g_log_path);
     tab_actions::init(g_host_dll, g_ini_path);
+    tab_scripts::init(g_exe_dir);
 
     // Создаём window.
     WNDCLASSEXA wc = { sizeof(wc), CS_CLASSDC, WndProc, 0L, 0L,
@@ -198,6 +200,11 @@ int APIENTRY WinMain(HINSTANCE hInst, HINSTANCE, LPSTR, int) {
             if (ImGui::BeginTabItem("Действия")) {
                 current_tab = 2;
                 tab_actions::draw();
+                ImGui::EndTabItem();
+            }
+            if (ImGui::BeginTabItem("Скрипты")) {
+                current_tab = 3;
+                tab_scripts::draw();
                 ImGui::EndTabItem();
             }
             ImGui::EndTabBar();

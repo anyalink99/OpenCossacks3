@@ -28,6 +28,28 @@
 
 namespace c3 {
 
+// ── R3 callback types (forward — referenced by HostApi struct) ─────
+
+typedef void (*HotkeyCallback)(void *user_data);
+
+// Built-in events host publishes: "on_tick", "on_match_start",
+// "on_match_end", "on_second". Plus any custom topic published via
+// `publish()` from any plugin (overlap with MessageCallback dispatch).
+typedef void (*EventCallback)(const char *event, const void *data,
+                               int data_size, void *user_data);
+
+// Cross-plugin pub/sub callback.
+typedef void (*MessageCallback)(const char *topic, const void *data,
+                                 int data_size, void *user_data);
+
+// Hotkey modifier flags (bit mask).
+enum HotkeyMod {
+    HOTKEY_MOD_NONE  = 0,
+    HOTKEY_MOD_CTRL  = 1,
+    HOTKEY_MOD_SHIFT = 2,
+    HOTKEY_MOD_ALT   = 4,
+};
+
 // ── Plugin manifest ────────────────────────────────────────────────
 struct PluginManifest {
     const char *name;              // имя плагина для лога ("cheats")
@@ -65,9 +87,48 @@ struct HostApi {
     // HMODULE host'а (c3patch.dll), на случай если plugin'у нужно
     // что-то от него (rare).
     HMODULE host_self;
+
+    // ── R3 EXTENSIONS (api_version >= 2) ─────────────────────────────
+    // Старые плагины с api_version=1 не вызывают эти методы → safe.
+
+    // R3a — Iterate game state без DWS-eval. Все методы — wrappers
+    // вокруг DWS-natives, но callable из C++.
+    int   (*get_player_count)();                              // gc_MaxPlayerCount = 12
+    int   (*get_player_handle)(int idx);                      // 0 = no such player
+    int   (*get_unit_count)(int plh);                         // # objects this player owns
+    int   (*get_unit_handle)(int plh, int idx);               // hnd of nth object
+    float (*get_unit_pos_x)(int hnd);
+    float (*get_unit_pos_y)(int hnd);
+    float (*get_unit_pos_z)(int hnd);
+    bool  (*get_unit_visible)(int hnd);
+    bool  (*get_unit_playable)(int hnd);
+    int   (*get_project_mode_int)();                          // duplicate of get_project_mode
+
+    // R3b — Hotkey API. vk_code = Windows virtual-key code (VK_*),
+    // mods = bitmask of HOTKEY_MOD_*. Callback runs on hotkey-poll
+    // thread (NOT plugin tick thread) — keep fast.
+    // Returns hotkey ID (>= 0) or -1 on failure (too many).
+    int   (*register_hotkey)(const char *name, int vk_code, int mods,
+                              HotkeyCallback cb, void *user_data);
+    void  (*unregister_hotkey)(int hotkey_id);
+
+    // R3c — Event subscription. Built-in events: "on_tick",
+    // "on_match_start", "on_match_end", "on_second".
+    // Callback runs on host worker thread.
+    void  (*subscribe_event)(const char *event, EventCallback cb,
+                              void *user_data);
+    void  (*unsubscribe_event)(const char *event, EventCallback cb);
+
+    // R3d — Cross-plugin pub/sub. Plugins can publish to ANY topic,
+    // subscribe to ANY topic. data/size copy-by-reference (callback
+    // must copy if needed beyond callback duration).
+    void  (*publish)(const char *topic, const void *data, int data_size);
+    void  (*subscribe_msg)(const char *topic, MessageCallback cb,
+                            void *user_data);
+    void  (*unsubscribe_msg)(const char *topic, MessageCallback cb);
 };
 
-const int HOST_API_VERSION = 1;
+const int HOST_API_VERSION = 2;
 
 // ── Plugin export signatures ───────────────────────────────────────
 typedef const PluginManifest* (*PluginManifestFn)(void);
