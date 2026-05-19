@@ -84,6 +84,7 @@ static void build_script_with_factors(char *out, size_t out_size,
             "for i := 0 to gc_MaxPlayerCount-1 do "
             "  for j := 0 to gc_MaxCountryCount-1 do "
             "    for k := 0 to gc_country_maxmembers-1 do begin "
+            "      try "  // per-entry try/except
         );
         if (buildtime_f != 1.0f) {
             APPEND("      gPlayer[i].objbase[j][k].buildtime := "
@@ -94,15 +95,19 @@ static void build_script_with_factors(char *out, size_t out_size,
                    "        round(gPlayer[i].objbase[j][k].maxhp * %g); ", hp_f);
         }
         if (damage_f != 1.0f) {
+            // Nil-check: после апгрейдов часть weapon-слотов = nil →
+            // доступ к .damage крашит на read offset 0x30.
             APPEND("      for w := 0 to gc_obj_MaxWeapon-1 do "
-                   "        gPlayer[i].objbase[j][k].weapon[w].damage := "
-                   "          round(gPlayer[i].objbase[j][k].weapon[w].damage * %g); ",
+                   "        if gPlayer[i].objbase[j][k].weapon[w] <> nil then "
+                   "          gPlayer[i].objbase[j][k].weapon[w].damage := "
+                   "            round(gPlayer[i].objbase[j][k].weapon[w].damage * %g); ",
                    damage_f);
         }
         if (atkspd_f != 1.0f) {
             APPEND("      for w := 0 to gc_obj_MaxWeapon-1 do "
-                   "        gPlayer[i].objbase[j][k].weapon[w].pause := "
-                   "          gPlayer[i].objbase[j][k].weapon[w].pause / %g; ",
+                   "        if gPlayer[i].objbase[j][k].weapon[w] <> nil then "
+                   "          gPlayer[i].objbase[j][k].weapon[w].pause := "
+                   "            gPlayer[i].objbase[j][k].weapon[w].pause / %g; ",
                    atkspd_f);
         }
         if (cost_f != 1.0f) {
@@ -111,6 +116,7 @@ static void build_script_with_factors(char *out, size_t out_size,
                    "          round(gPlayer[i].objbase[j][k].price[r] * %g); ",
                    cost_f);
         }
+        APPEND("      except end; ");  // per-entry except
         APPEND("    end; ");
     }
     #undef APPEND
@@ -143,6 +149,7 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD reason, LPVOID) {
     if (reason == DLL_PROCESS_ATTACH) {
         DisableThreadLibraryCalls(hModule);
         g_self = hModule;
+        c3::set_log_path_near_dll(hModule);
         c3::log_attach_banner("balance_tweaks.dll");
         if (!c3::verify_game_version()) return TRUE;
         _beginthreadex(nullptr, 0, worker, nullptr, 0, nullptr);

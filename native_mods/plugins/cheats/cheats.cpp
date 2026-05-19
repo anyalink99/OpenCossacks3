@@ -103,6 +103,7 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD reason, LPVOID) {
     if (reason == DLL_PROCESS_ATTACH) {
         DisableThreadLibraryCalls(hModule);
         g_self = hModule;
+        c3::set_log_path_near_dll(hModule);
         c3::log_attach_banner("cheats.dll");
         if (!c3::verify_game_version()) return TRUE;
         _beginthreadex(nullptr, 0, worker, nullptr, 0, nullptr);

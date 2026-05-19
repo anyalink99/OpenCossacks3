@@ -1,21 +1,21 @@
 // unit_groups.cpp — над каждой «естественной группой» юнитов
-// показывает count / total damage / avg HP.
+// показывает count / total DPS / avg HP цветом игрока.
 //
-// Группа = все юниты ОДНОГО типа (cid, id) у локального игрока, которые
-// сейчас в frustum'е камеры. Это та же логика что double-click в C3
-// (`_misc_SelectAllUnitsOfType` фильтрует через
-// `GetGameObjectIsVolumeClippedByHandle` = «не за пределами frustum'а»).
-// То есть это ровно то выделение которое получил бы игрок daлбкликом
-// по любому юниту этого типа на экране.
+// Группа = same (player, cid, id) + visible-on-screen. Per-player
+// чтобы союзники с разными апгрейдами/цветами рендерились отдельно.
+// (Это близко к C3 double-click semantic + расширение на per-player.)
 //
 // Расчёт:
 //   count      = N (юнитов в группе)
-//   total_dmg  = сумма damage всех weapon-слотов одного юнита × N
-//                (учитывает upgrades — они пишут в objbase.weapon.damage)
-//   avg_hp     = sum(TObj.hp) / N
+//   total_DPS  = sum(weapon[w].damage / weapon[w].pause) per юнит × N
+//                (учитывает upgrades — они меняют objbase.weapon.damage
+//                для конкретного игрока)
+//   avg_HP     = sum(TObj.hp) / N
+//   color      = gKeyColor[gMap.players[plInd].color] (R,G,B 0..1)
 //
-// Текст рендерится в world-space над центром масс группы через
-// DebugTextWrite.
+// Лимит k weapon[w] = nil — после некоторых апгрейдов отдельные слоты
+// = nil. Без nil-check'а — access violation на read 0x30 (damage
+// field offset в TObjWeapon).
 
 #include <windows.h>
 #include <stdio.h>
@@ -30,10 +30,21 @@
 
 struct Cfg {
     bool  enabled       = false;
-    float height_offset = 2.5f;   // выше hp_bars (1.5) но чтоб не далеко
-    float text_scale    = 0.03f;  // ~3% размера debug-шрифта (1.0 был огромный)
+    float height_offset = 2.5f;
+    float text_scale    = 0.03f;
     int   update_ms     = 250;
     int   min_group     = 2;
+    // Тень (читаемость текста). align/layout: 0=left/top, 1=center, 2=right/bottom.
+    bool  shadow_enabled  = true;
+    float shadow_offset_x = 0.03f;
+    float shadow_offset_y = -0.06f;  // negative = вниз
+    float shadow_offset_z = -0.06f;
+    float shadow_r = 0.0f;
+    float shadow_g = 0.0f;
+    float shadow_b = 0.0f;
+    float shadow_a = 1.0f;
+    int   text_align  = 1;  // 1 = центр по горизонтали
+    int   text_layout = 1;  // 1 = центр по вертикали
 };
 
 static Cfg     g_cfg;
@@ -57,150 +68,172 @@ static void read_cfg() {
     if (!found) { g_cfg = {}; return; }
 
     g_cfg.enabled       = c3::config_bool("unit_groups", "enabled",       false, ini);
-    g_cfg.height_offset = ini_float      ("unit_groups", "height_offset", 3.0f,  ini);
-    g_cfg.text_scale    = ini_float      ("unit_groups", "text_scale",    1.0f,  ini);
+    g_cfg.height_offset = ini_float      ("unit_groups", "height_offset", 2.5f,  ini);
+    g_cfg.text_scale    = ini_float      ("unit_groups", "text_scale",    0.03f, ini);
     g_cfg.update_ms     = c3::config_int ("unit_groups", "update_ms",     250,   ini);
     g_cfg.min_group     = c3::config_int ("unit_groups", "min_group",     2,     ini);
+    g_cfg.shadow_enabled  = c3::config_bool("unit_groups", "shadow_enabled",  true,   ini);
+    g_cfg.shadow_offset_x = ini_float      ("unit_groups", "shadow_offset_x", 0.03f,  ini);
+    g_cfg.shadow_offset_y = ini_float      ("unit_groups", "shadow_offset_y", -0.06f, ini);
+    g_cfg.shadow_offset_z = ini_float      ("unit_groups", "shadow_offset_z", -0.06f, ini);
+    g_cfg.shadow_r = ini_float("unit_groups", "shadow_r", 0.0f, ini);
+    g_cfg.shadow_g = ini_float("unit_groups", "shadow_g", 0.0f, ini);
+    g_cfg.shadow_b = ini_float("unit_groups", "shadow_b", 0.0f, ini);
+    g_cfg.shadow_a = ini_float("unit_groups", "shadow_a", 1.0f, ini);
+    g_cfg.text_align  = c3::config_int("unit_groups", "text_align",  1, ini);
+    g_cfg.text_layout = c3::config_int("unit_groups", "text_layout", 1, ini);
     if (g_cfg.update_ms < 100)  g_cfg.update_ms = 100;
     if (g_cfg.update_ms > 5000) g_cfg.update_ms = 5000;
 }
 
-// ── Pascal-скрипт ───────────────────────────────────────────────────
-//
-// Использует фиксированные размеры массивов (gc_MaxCountryCount × 256).
-// 256 чтобы покрыть все возможные unit-id'ы (gc_country_maxmembers
-// может быть до 256). Память для arrays: 16×256 × (Integer+3×Float+Integer) ≈
-// 16×256×24 = ~100KB stack — может быть проблема, но DWS вроде позволяет.
-
 static void build_apply(char *out, size_t out_size) {
-    // v4: группировка через gIntegerList (heap-аллокация — не на stack
-    // как огромные 2D-массивы которые крашили worker thread).
-    //
-    // Алгоритм O(N²):
-    //   gIntegerList хранит «уже обработанные» ключи (cid*256+id).
-    //   Для каждого visible-unit'а:
-    //     key := cid*256 + id
-    //     если key not in gIntegerList → новая группа:
-    //       inner-loop по всем visible-units same (cid, id) →
-    //         накапливаем sumX/sumY/sumZ/sumHp/count/totalDmg
-    //       рисуем text в centroid
-    //       gIntegerList.Add(key)
-    //
-    // Для типичных матчей (<200 visible units) ~ 40000 операций per tick
-    // → дёшево.
+    // Заранее собираем shadow-fragment (или пустую строку если отключён).
+    char shadow_call[512] = "";
+    if (g_cfg.shadow_enabled) {
+        snprintf(shadow_call, sizeof(shadow_call),
+            "      DebugTextWrite('us'+IntToStr(key), 'sans14', txt, "
+            "                     cx+%g, cy+%g, cz+%g, "
+            "                     %g, %g, %g, %g, %g, %d, %d); ",
+            g_cfg.shadow_offset_x, g_cfg.shadow_offset_y, g_cfg.shadow_offset_z,
+            g_cfg.text_scale,
+            g_cfg.shadow_r, g_cfg.shadow_g, g_cfg.shadow_b, g_cfg.shadow_a,
+            g_cfg.text_align, g_cfg.text_layout);
+    }
+
     snprintf(out, out_size,
         "DebugTextClean(''); "
         "gIntegerList.Clear; "
-        "const KEY_MULT = 1024; "
+        "const KEY_PLAYER_MULT = 100000; "
+        "const KEY_CID_MULT = 1024; "
         "var plInd, i, count, hnd, key, cid, id: Integer; "
         "var pObj: Pointer; "
-        // Локальный игрок — чьи stats показываем (это игрок чей UI у нас)
-        "var myPlHnd: Integer = GetPlayerHandleInterfaceIO; "
-        "var myPlInd: Integer = GetPlayerIndexByHandle(myPlHnd); "
-        "if myPlInd < 0 then myPlInd := 0; "
+        // Внешний try/except теперь в c3::safe_eval. Оставляем inner
+        // per-unit try чтобы один проблемный юнит не пропускал остальных
+        // в этом тике.
         "for plInd := 0 to gc_MaxPlayerCount-1 do begin "
         "  var plh: Integer = GetPlayerHandleByIndex(plInd); "
         "  if plh = 0 then continue; "
         "  count := GetPlayerGameObjectsCountByHandle(plh); "
         "  for i := 0 to count-1 do begin "
+        "  try "
         "    hnd := GetGameObjectHandleByIndex(i, plh); "
+        "    if hnd = 0 then continue; "
         "    if not GetGameObjectPlayableObjectByHandle(hnd) then continue; "
         "    if not GetGameObjectVisibleByHandle(hnd) then continue; "
         "    pObj := _unit_GetTObj(hnd); "
         "    if pObj = nil then continue; "
+        "    if TObj(pObj).hp <= 0 then continue; "
         "    cid := TObj(pObj).cid; "
         "    id := TObj(pObj).id; "
+        "    if (cid < 0) or (cid >= gc_MaxCountryCount) then continue; "
+        "    if (id < 0) or (id >= gc_country_maxmembers) then continue; "
         "    if gObjProp[cid][id].bbuilding then continue; "
-        "    key := cid * KEY_MULT + id; "
+        // Группировка per-player per-(cid,id)
+        "    key := plInd * KEY_PLAYER_MULT + cid * KEY_CID_MULT + id; "
         "    if gIntegerList.IndexOf(key) >= 0 then continue; "
         "    gIntegerList.Add(key); "
-        // Inner loop: find all same-type visible units, accumulate.
+        // Inner loop: same player, same (cid, id), visible.
         "    var n: Integer = 0; "
         "    var sumX, sumY, sumZ: Float; "
         "    var sumHp: Integer = 0; "
-        "    var p2, i2, h2, c2: Integer; "
+        "    var i2, h2: Integer; "
         "    var pObj2: Pointer; "
-        "    for p2 := 0 to gc_MaxPlayerCount-1 do begin "
-        "      var plh2: Integer = GetPlayerHandleByIndex(p2); "
-        "      if plh2 = 0 then continue; "
-        "      c2 := GetPlayerGameObjectsCountByHandle(plh2); "
-        "      for i2 := 0 to c2-1 do begin "
-        "        h2 := GetGameObjectHandleByIndex(i2, plh2); "
-        "        if not GetGameObjectPlayableObjectByHandle(h2) then continue; "
-        "        if not GetGameObjectVisibleByHandle(h2) then continue; "
-        "        pObj2 := _unit_GetTObj(h2); "
-        "        if pObj2 = nil then continue; "
-        "        if (TObj(pObj2).cid <> cid) or (TObj(pObj2).id <> id) then continue; "
-        "        n := n + 1; "
-        "        sumX := sumX + GetGameObjectPositionXByHandle(h2); "
-        "        sumY := sumY + GetGameObjectPositionYByHandle(h2); "
-        "        sumZ := sumZ + GetGameObjectPositionZByHandle(h2); "
-        "        sumHp := sumHp + TObj(pObj2).hp; "
-        "      end; "
+        "    for i2 := 0 to count-1 do begin "
+        "      h2 := GetGameObjectHandleByIndex(i2, plh); "
+        "      if h2 = 0 then continue; "
+        "      if not GetGameObjectPlayableObjectByHandle(h2) then continue; "
+        "      if not GetGameObjectVisibleByHandle(h2) then continue; "
+        "      pObj2 := _unit_GetTObj(h2); "
+        "      if pObj2 = nil then continue; "
+        "      if TObj(pObj2).hp <= 0 then continue; "
+        "      if (TObj(pObj2).cid <> cid) or (TObj(pObj2).id <> id) then continue; "
+        "      n := n + 1; "
+        "      sumX := sumX + GetGameObjectPositionXByHandle(h2); "
+        "      sumY := sumY + GetGameObjectPositionYByHandle(h2); "
+        "      sumZ := sumZ + GetGameObjectPositionZByHandle(h2); "
+        "      sumHp := sumHp + TObj(pObj2).hp; "
         "    end; "
         "    if n >= %d then begin "
         "      var cx: Float = sumX / n; "
         "      var cy: Float = sumY / n + %g; "
         "      var cz: Float = sumZ / n; "
         "      var avghp: Integer = sumHp div n; "
-        // Total damage = sum-of-weapons на одного юнита × n. Damage
-        // берём из objbase ИГРОКА которого юнит (используем plInd
-        // от outer-loop — этот игрок имеет хотя бы один юнит этой группы).
-        // Используем myPlInd (локального игрока) — damage учитывает
-        // ЕГО апгрейды. Иначе показываем stats от случайного владельца
-        // первого юнита группы.
-        // Nil-check на weapon[w]: после некоторых апгрейдов часть
-        // weapon-слотов = nil → раньше крашили на read 0x30 (damage offset).
-        "      var perUnitDmg: Integer = 0; "
+        "      var maxhp: Integer = gPlayer[plInd].objbase[cid][id].maxhp; "
+        // DPS-selection: предпочитаем RANGED weapon (pause>0). Если нет
+        // ranged — fallback на weapon[0] с default melee pause.
+        // - Гренадер: weapon[0]=мушкет (pause>0) → берём мушкет
+        // - Польский мушкетёр: weapon[0]=штык (pause=0), weapon[1]=мушкет
+        //   (pause>0) → берём мушкет
+        // - Пикинер: только weapon[0]=pike (pause=0) → fallback с
+        //   DEFAULT_MELEE_PAUSE
+        // Nil-check защищает от crash после апгрейдов.
+        "      const DEFAULT_MELEE_PAUSE = 1.5; "
+        "      var perUnitDps: Float = 0; "
         "      var w: Integer; "
-        "      for w := 0 to gc_obj_MaxWeapon-1 do "
-        "        if gPlayer[myPlInd].objbase[cid][id].weapon[w] <> nil then "
-        "          perUnitDmg := perUnitDmg + gPlayer[myPlInd].objbase[cid][id].weapon[w].damage; "
-        "      var totalDmg: Integer = perUnitDmg * n; "
-        "      var txt: String = IntToStr(n) + ' | DMG ' + IntToStr(totalDmg) + ' | HP ' + IntToStr(avghp); "
+        "      var wp: Pointer; "
+        "      for w := 0 to gc_obj_MaxWeapon-1 do begin "
+        "        wp := gPlayer[plInd].objbase[cid][id].weapon[w]; "
+        "        if wp = nil then continue; "
+        "        if TObjWeapon(wp).damage <= 0 then continue; "
+        "        if TObjWeapon(wp).pause <= 0 then continue; "
+        "        perUnitDps := TObjWeapon(wp).damage / TObjWeapon(wp).pause; "
+        "        break; "
+        "      end; "
+        "      if perUnitDps = 0 then begin "
+        "        wp := gPlayer[plInd].objbase[cid][id].weapon[0]; "
+        "        if (wp <> nil) and (TObjWeapon(wp).damage > 0) then begin "
+        "          perUnitDps := TObjWeapon(wp).damage / DEFAULT_MELEE_PAUSE; "
+        "        end; "
+        "      end; "
+        "      var totalDps: Integer = round(perUnitDps * n); "
+        "      var txt: String = IntToStr(n) + ' | DPS ' + IntToStr(totalDps) "
+        "                      + ' | HP ' + IntToStr(avghp) + '/' + IntToStr(maxhp); "
+        // Цвет игрока: gMap.players[plInd].color → gKeyColor[idx]
+        "      var colorIdx: Integer = gMap.players[plInd].color; "
+        "      var pr, pg, pb: Float; "
+        "      if (colorIdx >= 0) and (colorIdx < gc_MaxColorCount) then begin "
+        "        pr := gKeyColor[colorIdx][0]; "
+        "        pg := gKeyColor[colorIdx][1]; "
+        "        pb := gKeyColor[colorIdx][2]; "
+        "      end else begin "
+        "        pr := 1; pg := 1; pb := 1; "
+        "      end; "
+        // Order: main FIRST, shadow SECOND. Если рендер за «later=above» —
+        // shadow на верху; если за «later=below» — shadow внизу. Это
+        // эмпирически. align/layout = центрирование позиции anchor'а.
         "      DebugTextWrite('ug'+IntToStr(key), 'sans14', txt, "
-        "                     cx, cy, cz, %g, 1.0, 1.0, 1.0, 1.0, 0, 0); "
+        "                     cx, cy, cz, %g, pr, pg, pb, 1.0, %d, %d); "
+        "%s"  // shadow optional
         "    end; "
+        "  except end; "  // per-unit inner try/except (внешний — в safe_eval)
         "  end; "
         "end; ",
-        g_cfg.min_group, g_cfg.height_offset, g_cfg.text_scale);
+        g_cfg.min_group, g_cfg.height_offset,
+        g_cfg.text_scale, g_cfg.text_align, g_cfg.text_layout,
+        shadow_call);
 }
 
 static unsigned __stdcall worker(void*) {
     c3::log_line("[unit_groups] worker started tid=%lu\n", GetCurrentThreadId());
     Sleep(2000);
-    c3::log_line("[unit_groups] post-sleep, entering loop\n");
 
     bool was_active = false;
 
     for (;;) {
         DWORD now = GetTickCount();
         if (now - g_last_ini_check > 1500 || g_last_ini_check == 0) {
-            c3::log_line("[unit_groups] reading config\n");
             read_cfg();
-            c3::log_line("[unit_groups] config read, enabled=%d\n", (int)g_cfg.enabled);
             g_last_ini_check = now;
         }
-        c3::log_line("[unit_groups] calling GetProjectModeInt\n");
         int mode = c3::GetProjectModeInt()();
-        c3::log_line("[unit_groups] GetProjectModeInt returned %d\n", mode);
-        // mode: 0=menu, 1=editor, 2=match. Visual overlays активны в обоих.
         bool in_world = (mode == 1) || (mode == 2);
         bool active = in_world && g_cfg.enabled;
-        bool in_match = in_world;  // alias для совместимости с heartbeat-логом
-
-        // Heartbeat: каждые ~5 сек логируем что worker жив и что видит
-        static int hb_counter = 0;
-        if ((hb_counter++ % 10) == 0) {
-            c3::log_line("[unit_groups] heartbeat: enabled=%d mode=%d in_match=%d active=%d\n",
-                         (int)g_cfg.enabled, mode, (int)in_match, (int)active);
-        }
 
         if (active != was_active) {
-            c3::log_line("[unit_groups] state: %s\n", active ? "ACTIVE" : "INACTIVE");
+            c3::log_line("[unit_groups] state: %s (mode=%d)\n",
+                         active ? "ACTIVE" : "INACTIVE", mode);
             if (!active) {
-                // Cleanup text on disable
-                c3::EvaluateCodeThread()(c3::make_delphi_string("DebugTextClean('');"));
+                c3::safe_eval("unit_groups", "DebugTextClean('');");
             }
             was_active = active;
         }
@@ -208,13 +241,7 @@ static unsigned __stdcall worker(void*) {
         if (active) {
             char buf[8192];
             build_apply(buf, sizeof(buf));
-            bool ok = c3::EvaluateCodeThread()(c3::make_delphi_string(buf));
-            static int log_counter = 0;
-            // Логируем результат каждый ~5 секунд (избегаем спама)
-            if ((log_counter++ % 20) == 0) {
-                c3::log_line("[unit_groups] eval returned %d (script len=%zu)\n",
-                             (int)ok, strlen(buf));
-            }
+            c3::safe_eval("unit_groups", buf);
             Sleep(g_cfg.update_ms);
         } else {
             Sleep(500);
@@ -226,6 +253,7 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD reason, LPVOID) {
     if (reason == DLL_PROCESS_ATTACH) {
         DisableThreadLibraryCalls(hModule);
         g_self = hModule;
+        c3::set_log_path_near_dll(hModule);
         c3::log_attach_banner("unit_groups.dll");
         if (!c3::verify_game_version()) return TRUE;
         _beginthreadex(nullptr, 0, worker, nullptr, 0, nullptr);

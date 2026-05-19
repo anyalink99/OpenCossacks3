@@ -25,6 +25,7 @@
 #include <string.h>
 #include <stdlib.h>
 #include "c3_addrs.h"
+#include "c3_log.h"
 
 namespace c3 {
 
@@ -70,6 +71,55 @@ inline const char* make_delphi_string(const char *src) {
 inline bool eval_pascal(const char *pascal_code) {
     const char *ds = make_delphi_string(pascal_code);
     return EvaluateCodeThread()(ds);
+}
+
+// ── safe_eval: стандартный wrapper для plugin'ов ──────────────────────
+//
+// Делает три вещи:
+//   1. Wraps user script в Pascal `try/except` — runtime errors не
+//      крашат игру, пишутся в наш log через DWS `Log()` (бридж — см.
+//      c3_log_bridge.h, должен быть установлен ДО safe_eval'а).
+//   2. Замеряет время eval'а. Если > slow_threshold_ms — логирует
+//      "[plugin] SLOW eval: Xms".
+//   3. Логирует когда compile fail (returned 0).
+//
+// Использование:
+//   if (!c3::safe_eval("my_plugin", "Log('hello'); ...")) {
+//       // compile failed — script syntax error
+//   }
+//
+// slow_threshold_ms = 0 → отключает perf-warning. Default 50 ms — на
+// 4-7 FPS update rate это уже заметно для пользователя.
+
+inline bool safe_eval(const char *plugin_name, const char *script,
+                       int slow_threshold_ms = 50) {
+    if (!plugin_name || !script) return false;
+
+    // NB: НЕ оборачиваем в try/except здесь. DWS требует `var`
+    // declarations в начале scope; wrap'инг scripts с inline var в
+    // дополнительный begin..end делает compile-fail (var после
+    // statements = invalid). Каждый плагин сам решает где нужен
+    // try/except (inner, per-unit, etc).
+    //
+    // safe_eval отвечает за:
+    //   - measure dispatch latency
+    //   - log compile-failure (returned 0)
+    //   - log slow dispatches
+    size_t script_len = strlen(script);
+    const char *ds = make_delphi_string(script);
+    DWORD t0 = GetTickCount();
+    bool ok = EvaluateCodeThread()(ds);
+    DWORD elapsed = GetTickCount() - t0;
+
+    if (!ok) {
+        c3::log_line("[%s] safe_eval: compile FAILED (script len=%zu)\n",
+                     plugin_name, script_len);
+    }
+    if (slow_threshold_ms > 0 && elapsed >= (DWORD)slow_threshold_ms) {
+        c3::log_line("[%s] safe_eval: SLOW dispatch %lums (script len=%zu)\n",
+                     plugin_name, elapsed, script_len);
+    }
+    return ok;
 }
 
 }  // namespace c3

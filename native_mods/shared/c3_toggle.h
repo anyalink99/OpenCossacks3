@@ -88,17 +88,16 @@ inline void toggle_worker_loop(
         // Revert старое если что-то было применено
         if (applied) {
             char rev[8192]; rev[0] = '\0';
-            // Передаём applied_cfg как «было применено» — restoreS used the
-            // currently-applied values, not the new ones.
+            // Передаём applied_cfg как «было применено» — revert юзает
+            // currently-applied values, не новые.
             Cfg new_cfg_backup = g_cfg;
             g_cfg = applied_cfg;
             build_revert_script(rev, sizeof(rev));
             g_cfg = new_cfg_backup;
 
             if (rev[0]) {
-                log_line("[%s] reverting: %s\n", plugin_name, rev);
-                bool ok = c3::EvaluateCodeThread()(c3::make_delphi_string(rev));
-                log_line("[%s] revert eval returned %d\n", plugin_name, (int)ok);
+                log_line("[%s] reverting\n", plugin_name);
+                c3::safe_eval(plugin_name, rev);
             }
             applied = false;
         }
@@ -108,9 +107,8 @@ inline void toggle_worker_loop(
             char ap[8192]; ap[0] = '\0';
             build_apply_script(ap, sizeof(ap));
             if (ap[0]) {
-                log_line("[%s] applying: %s\n", plugin_name, ap);
-                bool ok = c3::EvaluateCodeThread()(c3::make_delphi_string(ap));
-                log_line("[%s] apply eval returned %d\n", plugin_name, (int)ok);
+                log_line("[%s] applying\n", plugin_name);
+                c3::safe_eval(plugin_name, ap);
             }
             applied_cfg = g_cfg;
             applied = true;

@@ -167,7 +167,143 @@ gObjProp[cid][id].walkintervalfactor  // anim-speed (НЕ movement speed!)
 Для game-state mod'ов (give_resources, balance_tweaks, peacetime) —
 `mode == 2` (в editor пусто без test-play).
 
-## 6. Перекрёстные ссылки
+## 6. Visual overlays — практика
+
+### Текст в world-space — gotcha и решения
+
+**Centering**: `DebugTextWrite(id, font, txt, x,y,z, scale, r,g,b,a, align, layout)`.
+По умолчанию `align=0, layout=0` — анкер в left/top. Текст рисуется
+ВПРАВО+ВНИЗ от (x,y,z). Чтобы centered around (x,y,z) — передавать
+`align=1, layout=1`.
+
+**Color**: пишется в R,G,B,A floats 0..1. Цвет конкретного игрока:
+- `gMap.players[plInd].color` — integer color index
+- `gKeyColor[colorIdx][0..2]` — RGB triplet floats. Bounds check
+  через `gc_MaxColorCount`.
+
+**Shadow для читаемости**:
+- Одна тёмная копия чуть смещённая (X, -Y, ±Z) — даёт лёгкий outline
+  без шума. Multi-direction outline (4-8 копий) шумит.
+- Empirical default: `offset = (0.03, -0.06, -0.06)` — тень снизу+вниз
+  по depth.
+- Порядок вызовов важен: если рендер «later-on-top», main первый +
+  shadow второй = shadow перекрывает. Если «earlier-on-top» — наоборот.
+  Эмпирически в C3 первая отрисовка ниже, последняя на верху.
+  → Main draw первый, shadow second значит **shadow ON TOP**.
+  Для shadow ПОД текстом: main SECOND.
+- Cleanup: `DebugTextClean('')` чистит ВЕСЬ text-collection. ВКЛ для
+  multi-frame redraw.
+
+### DPS-расчёт для разных типов юнитов
+
+Поля weapon[w] в `gPlayer[pl].objbase[cid][id].weapon[]`:
+- `damage: Integer` — урон за атаку
+- `pause: Float` — пауза между атаками (g-сек). **Для melee = 0**
+  (timing из анимации `.acl`, не из скрипта)
+
+DPS-стратегия:
+1. Пробуем найти ranged weapon: первый с `pause > 0` и `damage > 0` →
+   DPS = damage / pause
+2. Если ни одного ranged — fallback на weapon[0] с DEFAULT_MELEE_PAUSE
+   (1.5 сек — эмпирический разумный default)
+3. **Не использовать только weapon[0]**: у польского мушкетёра
+   weapon[0] = штык (мели pause=0), weapon[1] = мушкет (ranged) —
+   нужен второй. У гренадера weapon[0] = мушкет (ranged) — нужен первый.
+
+```pascal
+const DEFAULT_MELEE_PAUSE = 1.5;
+var perUnitDps: Float = 0;
+var w: Integer; var wp: Pointer;
+for w := 0 to gc_obj_MaxWeapon-1 do begin
+   wp := gPlayer[plInd].objbase[cid][id].weapon[w];
+   if wp = nil then continue;
+   if TObjWeapon(wp).damage <= 0 then continue;
+   if TObjWeapon(wp).pause <= 0 then continue;  // skip melee для поиска ranged
+   perUnitDps := TObjWeapon(wp).damage / TObjWeapon(wp).pause;
+   break;
+end;
+if perUnitDps = 0 then begin  // fallback на melee
+   wp := gPlayer[plInd].objbase[cid][id].weapon[0];
+   if (wp <> nil) and (TObjWeapon(wp).damage > 0) then
+      perUnitDps := TObjWeapon(wp).damage / DEFAULT_MELEE_PAUSE;
+end;
+```
+
+### Defensive patterns
+
+Юнит может умереть mid-iteration → pObj невалидный → access violation.
+Защита:
+```pascal
+if hnd = 0 then continue;
+pObj := _unit_GetTObj(hnd);
+if pObj = nil then continue;
+if TObj(pObj).hp <= 0 then continue;  // dying unit
+cid := TObj(pObj).cid; id := TObj(pObj).id;
+if (cid < 0) or (cid >= gc_MaxCountryCount) then continue;
+if (id < 0) or (id >= gc_country_maxmembers) then continue;
+```
+
+### DWS strict `var` placement — нельзя авто-wrap'ать чужие scripts
+
+DWS Pascal требует чтобы `var` declarations были **в начале scope**.
+Конкретно: внутри `begin..end` блока — после первого statement
+вставить `var x: Integer;` = compile-error.
+
+Пример того, как это сломало `c3::safe_eval` v1:
+```pascal
+// user написал:
+gMap.settings.X := 8;
+var i: Integer;
+for i := ... do ...
+
+// safe_eval v1 авто-wrap'ал в:
+try begin
+  gMap.settings.X := 8;     // statement
+  var i: Integer;            // <-- var ПОСЛЕ statement → compile fail!
+  for i := ... do ...
+end except ... end
+```
+
+`EvaluateCodeThread` возвращает 1 потому что **dispatch** в worker
+прошёл — но сам compile падает silently внутри worker'а и script не
+выполняется. Внешне выглядит как «всё OK но эффекта нет».
+
+**Правило**: НЕ оборачивать user scripts в дополнительные begin..end
+или try..except автоматически. Каждый плагин должен сам решать
+где нужны inner try/except. `safe_eval` теперь только passthrough +
+perf metrics + log на compile-fail.
+
+Если очень нужно wrap: либо preprocess script (вытащить var
+declarations в начало wrapped block), либо использовать procedure-
+based wrapping (`procedure Inner; begin ... end; Inner();` — но
+тогда globals scope теряется?).
+
+### try/except в DWS Pascal — главное оружие против random crashes
+
+DWS поддерживает Delphi-style try/except. **Без него любая uncaught
+exception в evalled-script вызывает игровой error-dialog «Access
+violation at 0x..., read of 0x...» и stop simulation**.
+
+Wrap всю per-unit логику:
+```pascal
+try
+   for ...iterate units... do begin
+      try
+         ... per-unit work ...
+      except end;
+   end;
+except end;
+```
+
+Inner try — пропускает проблемный юнит, продолжаем остальных.
+Outer try — на случай если итерация сама взорвётся.
+
+**Цена**: exceptions silently swallowed. Для debug — добавить
+`Log(e.Message)` в except clause (но `Log()` пишет во внутренний
+DWS log, который мы из C-плагина не видим — нужен pipe-bridge,
+TODO).
+
+## 7. Перекрёстные ссылки
 
 - `decompiled/debug.c` — DebugDraw*/DebugText* implementations
 - `decompiled/_misc/_misc.c` — EvaluateCode/Thread implementations

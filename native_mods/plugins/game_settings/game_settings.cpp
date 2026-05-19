@@ -18,6 +18,7 @@
 #include "../../shared/c3_addrs.h"
 #include "../../shared/c3_eval.h"
 #include "../../shared/c3_log.h"
+#include "../../shared/c3_log_bridge.h"
 #include "../../shared/c3_config.h"
 #include "../../shared/c3_version.h"
 #include "../../shared/c3_toggle.h"
@@ -186,8 +187,12 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD reason, LPVOID) {
     if (reason == DLL_PROCESS_ATTACH) {
         DisableThreadLibraryCalls(hModule);
         g_self = hModule;
+        c3::set_log_path_near_dll(hModule);
         c3::log_attach_banner("game_settings.dll");
         if (!c3::verify_game_version()) return TRUE;
+        // Install DWS Log() bridge — все Log(...) из скриптов теперь
+        // попадают в наш cossacks_inject.log с префиксом [dws_log].
+        c3::ensure_log_bridge_installed();
         _beginthreadex(nullptr, 0, worker, nullptr, 0, nullptr);
     }
     return TRUE;

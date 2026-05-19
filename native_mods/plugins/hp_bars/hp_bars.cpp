@@ -175,7 +175,7 @@ static unsigned __stdcall worker(void*) {
                 // Cleanup при переходе ACTIVE → INACTIVE
                 char clean_buf[1024];
                 build_clean(clean_buf, sizeof(clean_buf));
-                c3::EvaluateCodeThread()(c3::make_delphi_string(clean_buf));
+                c3::safe_eval("hp_bars", clean_buf);
             }
             was_active = active;
         }
@@ -183,7 +183,7 @@ static unsigned __stdcall worker(void*) {
         if (active) {
             char buf[4096];
             build_apply(buf, sizeof(buf));
-            c3::EvaluateCodeThread()(c3::make_delphi_string(buf));
+            c3::safe_eval("hp_bars", buf);
             Sleep(g_cfg.update_ms);
         } else {
             Sleep(500);
@@ -195,6 +195,7 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD reason, LPVOID) {
     if (reason == DLL_PROCESS_ATTACH) {
         DisableThreadLibraryCalls(hModule);
         g_self = hModule;
+        c3::set_log_path_near_dll(hModule);
         c3::log_attach_banner("hp_bars.dll");
         if (!c3::verify_game_version()) return TRUE;
         _beginthreadex(nullptr, 0, worker, nullptr, 0, nullptr);
