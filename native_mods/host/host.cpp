@@ -88,6 +88,8 @@ static const KnownAv g_known_avs[] = {
     {0x004A4617, REG_ECX, "(undocumented yet)"},     // fstp [ecx] in matrix*vec
     {0x0053DBFA, REG_EAX, "(undocumented yet)"},     // fld [eax+0x24]
     {0x0053C340, REG_EAX, "0x0053C340_font_charwidth_nil.md"}, // mov [eax+0x44]; nil-font on early tick
+    {0x0053D33E, REG_EAX, "0x0053D33E_text_layout_wild_ptr.md"}, // FUN_0053D314 line-count helper; wild ptr in text-layout
+    {0x0053D37A, REG_EAX, "0x0053D33E_text_layout_wild_ptr.md"}, // same func, second read site [eax+0x48]
 };
 static const int g_known_avs_count = sizeof(g_known_avs)/sizeof(g_known_avs[0]);
 
