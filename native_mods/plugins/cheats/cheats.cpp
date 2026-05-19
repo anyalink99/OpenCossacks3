@@ -1,30 +1,14 @@
-// cheats.cpp — разблокирует встроенные cheat-флаги cossacks.exe.
-// Runtime toggle: edit c3patch.ini → save → в течение ~1.5 сек плагин
-// re-apply'нет (или revert'нет если enabled=0).
-//
-// Поля TProfile.bCheat* (classes.script:5130):
-//   bCheatPlaceUnits       — клавиша P в игре → editor-style панель
-//                            размещения юнитов
-//   bCheatNoFogOfWar       — отключить FOW (cheat-механизм)
-//   bCheatSwitchPlayer     — Alt+1..8 / Num0..9 → переключение
-//                            управляемого игрока
-//   bCheatPeaceMode        — Ctrl+W → toggle peace mode
-//   bCheatNoSpeedLimit, bCheatCopyPaste, bCheatMoveUnits,
-//   bCheatShowAllMissions  — editor-только
-//
-// Revert: установить все cheat-флаги в false (дефолтное состояние).
-// Это true revert — после отката всё как из коробки.
+// cheats.cpp — разблокирует gProfile.bCheat* флаги.
+// Host-based plugin: экспортирует c3plugin_* функции, host вызывает.
 
 #include <windows.h>
 #include <stdio.h>
 #include <string.h>
-#include <process.h>
-#include "../../shared/c3_addrs.h"
-#include "../../shared/c3_eval.h"
-#include "../../shared/c3_log.h"
-#include "../../shared/c3_config.h"
-#include "../../shared/c3_version.h"
-#include "../../shared/c3_toggle.h"
+#include "../../shared/c3_plugin.h"
+
+namespace {
+
+const c3::HostApi *g_api = nullptr;
 
 struct Cfg {
     bool enabled            = false;
@@ -38,75 +22,120 @@ struct Cfg {
     bool show_all_missions  = false;
 };
 
-static Cfg     g_cfg;
-static HMODULE g_self;
+Cfg g_cfg;
+Cfg g_applied;
+bool g_applied_any = false;
+DWORD g_last_ini_check = 0;
+bool g_first_match_seen = false;
 
-static void read_cfg(HMODULE self) {
-    char ini[MAX_PATH];
-    bool found = c3::config_path_near_exe(ini, sizeof(ini))
-              || c3::config_path_near_dll(self, ini, sizeof(ini));
-    if (!found) { g_cfg = {}; return; }
-
-    g_cfg.enabled           = c3::config_bool("cheats", "enabled",           false, ini);
-    g_cfg.switch_player     = c3::config_bool("cheats", "switch_player",     false, ini);
-    g_cfg.peace_mode        = c3::config_bool("cheats", "peace_mode",        false, ini);
-    g_cfg.no_fog_of_war     = c3::config_bool("cheats", "no_fog_of_war",     false, ini);
-    g_cfg.no_speed_limit    = c3::config_bool("cheats", "no_speed_limit",    false, ini);
-    g_cfg.place_units       = c3::config_bool("cheats", "place_units",       false, ini);
-    g_cfg.copy_paste        = c3::config_bool("cheats", "copy_paste",        false, ini);
-    g_cfg.move_units        = c3::config_bool("cheats", "move_units",        false, ini);
-    g_cfg.show_all_missions = c3::config_bool("cheats", "show_all_missions", false, ini);
+void read_cfg() {
+    g_cfg.enabled           = g_api->config_bool("cheats", "enabled",           false);
+    g_cfg.switch_player     = g_api->config_bool("cheats", "switch_player",     false);
+    g_cfg.peace_mode        = g_api->config_bool("cheats", "peace_mode",        false);
+    g_cfg.no_fog_of_war     = g_api->config_bool("cheats", "no_fog_of_war",     false);
+    g_cfg.no_speed_limit    = g_api->config_bool("cheats", "no_speed_limit",    false);
+    g_cfg.place_units       = g_api->config_bool("cheats", "place_units",       false);
+    g_cfg.copy_paste        = g_api->config_bool("cheats", "copy_paste",        false);
+    g_cfg.move_units        = g_api->config_bool("cheats", "move_units",        false);
+    g_cfg.show_all_missions = g_api->config_bool("cheats", "show_all_missions", false);
 }
 
-static void build_apply(char *out, size_t out_size) {
+void build_script(char *out, size_t out_size, const Cfg &c) {
     size_t off = 0;
     #define APPEND(...) off += (size_t)snprintf(out + off, out_size - off, __VA_ARGS__)
-    #define SET(field, val) if (val) APPEND("gProfile." field " := true; ")
-    SET("bCheatSwitchPlayer",    g_cfg.switch_player);
-    SET("bCheatPeaceMode",       g_cfg.peace_mode);
-    SET("bCheatNoFogOfWar",      g_cfg.no_fog_of_war);
-    SET("bCheatNoSpeedLimit",    g_cfg.no_speed_limit);
-    SET("bCheatPlaceUnits",      g_cfg.place_units);
-    SET("bCheatCopyPaste",       g_cfg.copy_paste);
-    SET("bCheatMoveUnits",       g_cfg.move_units);
-    SET("bCheatShowAllMissions", g_cfg.show_all_missions);
+    #define SET(field, val, b) APPEND("gProfile." field " := %s; ", (val) ? "true" : "false")
+    SET("bCheatSwitchPlayer",    c.switch_player,     true);
+    SET("bCheatPeaceMode",       c.peace_mode,        true);
+    SET("bCheatNoFogOfWar",      c.no_fog_of_war,     true);
+    SET("bCheatNoSpeedLimit",    c.no_speed_limit,    true);
+    SET("bCheatPlaceUnits",      c.place_units,       true);
+    SET("bCheatCopyPaste",       c.copy_paste,        true);
+    SET("bCheatMoveUnits",       c.move_units,        true);
+    SET("bCheatShowAllMissions", c.show_all_missions, true);
     #undef SET
     #undef APPEND
 }
 
-static void build_revert(char *out, size_t out_size) {
-    // True revert: сбросить ВСЕ cheat-флаги в дефолтное false. Для cheat-
-    // плагина не имеет смысла «частичный revert» — мы их разблокировали,
-    // теперь блокируем все.
-    snprintf(out, out_size,
-        "gProfile.bCheatSwitchPlayer    := false; "
-        "gProfile.bCheatPeaceMode       := false; "
-        "gProfile.bCheatNoFogOfWar      := false; "
-        "gProfile.bCheatNoSpeedLimit    := false; "
-        "gProfile.bCheatPlaceUnits      := false; "
-        "gProfile.bCheatCopyPaste       := false; "
-        "gProfile.bCheatMoveUnits       := false; "
-        "gProfile.bCheatShowAllMissions := false; "
-    );
+}  // anonymous namespace
+
+extern "C" {
+
+__declspec(dllexport) const c3::PluginManifest *c3plugin_manifest(void) {
+    static const c3::PluginManifest m = {
+        /* name        */ "cheats",
+        /* version     */ "1.0.0",
+        /* interval_ms */ 1500,
+        /* run_in_menu */ 0,
+    };
+    return &m;
 }
 
-static unsigned __stdcall worker(void*) {
-    c3::toggle_worker_loop<Cfg>(
-        "cheats", g_self, g_cfg,
-        &read_cfg, &build_apply, &build_revert,
-        [](const Cfg &c) { return c.enabled; }
-    );
-    return 0;
+__declspec(dllexport) void c3plugin_init(const c3::HostApi *api) {
+    g_api = api;
+    g_api->log("cheats", "init\n");
 }
 
-BOOL APIENTRY DllMain(HMODULE hModule, DWORD reason, LPVOID) {
+__declspec(dllexport) void c3plugin_tick(void) {
+    DWORD now = GetTickCount();
+    if (now - g_last_ini_check > 1500 || g_last_ini_check == 0) {
+        read_cfg();
+        g_last_ini_check = now;
+    }
+    int mode = g_api->get_project_mode();
+    bool in_match = (mode == 2);
+
+    if (!in_match) {
+        if (g_applied_any || g_first_match_seen) {
+            g_api->log("cheats", "match ended, reset\n");
+            g_applied_any = false;
+            g_first_match_seen = false;
+            g_applied = {};
+        }
+        return;
+    }
+    g_first_match_seen = true;
+
+    bool want_enabled = g_cfg.enabled;
+    bool config_changed = memcmp(&g_cfg, &g_applied, sizeof(Cfg)) != 0;
+    if (!config_changed && g_applied_any == want_enabled) return;
+
+    // Revert old (set all flags false)
+    if (g_applied_any) {
+        char rev[512];
+        snprintf(rev, sizeof(rev),
+            "gProfile.bCheatSwitchPlayer := false; "
+            "gProfile.bCheatPeaceMode := false; "
+            "gProfile.bCheatNoFogOfWar := false; "
+            "gProfile.bCheatNoSpeedLimit := false; "
+            "gProfile.bCheatPlaceUnits := false; "
+            "gProfile.bCheatCopyPaste := false; "
+            "gProfile.bCheatMoveUnits := false; "
+            "gProfile.bCheatShowAllMissions := false; ");
+        g_api->log("cheats", "reverting\n");
+        g_api->safe_eval("cheats", rev);
+        g_applied_any = false;
+    }
+
+    if (want_enabled) {
+        char ap[1024];
+        build_script(ap, sizeof(ap), g_cfg);
+        g_api->log("cheats", "applying\n");
+        g_api->safe_eval("cheats", ap);
+        g_applied = g_cfg;
+        g_applied_any = true;
+    }
+}
+
+__declspec(dllexport) void c3plugin_shutdown(void) {
+    g_api->log("cheats", "shutdown\n");
+}
+
+}  // extern "C"
+
+// Минимальный DllMain — /MT requires entry point even если ничего не делаем.
+BOOL APIENTRY DllMain(HMODULE, DWORD reason, LPVOID) {
     if (reason == DLL_PROCESS_ATTACH) {
-        DisableThreadLibraryCalls(hModule);
-        g_self = hModule;
-        c3::set_log_path_near_dll(hModule);
-        c3::log_attach_banner("cheats.dll");
-        if (!c3::verify_game_version()) return TRUE;
-        _beginthreadex(nullptr, 0, worker, nullptr, 0, nullptr);
+        DisableThreadLibraryCalls(nullptr);
     }
     return TRUE;
 }

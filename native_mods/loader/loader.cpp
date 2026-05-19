@@ -166,14 +166,33 @@ int main(int argc, char **argv) {
 
     int total = 0, ok = 0;
 
-    // --dll explicit override mode
+    // --dll explicit override mode (legacy / debug)
     if (override_dll) {
         printf("Injecting (explicit --dll): %s\n", override_dll);
         if (inject_dll(h_proc, load_lib, override_dll)) ok++;
         total++;
     } else {
-        // Read [loader] plugins=... from INI
-        DWORD attrs = GetFileAttributesA(ini_path);
+        // Host-based mode: инжектим ТОЛЬКО c3patch.dll (host).
+        // Host сам загружает плагины из plugins/*.dll читая
+        // [loader] plugins= в c3patch.ini.
+        char host_dll[MAX_PATH];
+        snprintf(host_dll, sizeof(host_dll), "%sc3patch.dll", exe_dir);
+        DWORD attrs = GetFileAttributesA(host_dll);
+        if (attrs != INVALID_FILE_ATTRIBUTES) {
+            printf("Injecting host: %s\n", host_dll);
+            if (inject_dll(h_proc, load_lib, host_dll)) ok++;
+            total++;
+            CloseHandle(h_proc);
+            printf("\n");
+            if (ok == total) printf("OK: %d/%d injected.\n", ok, total);
+            else             printf("PARTIAL: %d/%d injected.\n", ok, total);
+            return (ok == total) ? 0 : 7;
+        }
+
+        // Fallback к legacy mode (если c3patch.dll отсутствует — старая
+        // структура с individual plugin DLL'ами).
+        printf("(host c3patch.dll not found, falling back to legacy multi-DLL mode)\n");
+        attrs = GetFileAttributesA(ini_path);
         if (attrs == INVALID_FILE_ATTRIBUTES) {
             fprintf(stderr, "ERROR: INI not found: %s\n"
                             "Copy c3patch.ini.example -> c3patch.ini and edit.\n",

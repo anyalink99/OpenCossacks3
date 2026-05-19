@@ -91,27 +91,45 @@ inline bool eval_pascal(const char *pascal_code) {
 // slow_threshold_ms = 0 → отключает perf-warning. Default 50 ms — на
 // 4-7 FPS update rate это уже заметно для пользователя.
 
+// SEH-guard вокруг EvaluateCodeThread. Возвращает result; при native AV
+// (или любом SEH-исключении) — пишет в *out_seh_code код исключения и
+// возвращает false. Изолировано в отдельной функции, потому что MSVC
+// не разрешает смешивать __try/__except с C++ scope, требующим unwind.
+inline bool _eval_with_seh(EvaluateCodeThreadFn fn, const char *ds,
+                            DWORD *out_seh_code) {
+    *out_seh_code = 0;
+    __try {
+        return fn(ds);
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
+        *out_seh_code = GetExceptionCode();
+        return false;
+    }
+}
+
 inline bool safe_eval(const char *plugin_name, const char *script,
                        int slow_threshold_ms = 50) {
     if (!plugin_name || !script) return false;
 
-    // NB: НЕ оборачиваем в try/except здесь. DWS требует `var`
-    // declarations в начале scope; wrap'инг scripts с inline var в
-    // дополнительный begin..end делает compile-fail (var после
-    // statements = invalid). Каждый плагин сам решает где нужен
-    // try/except (inner, per-unit, etc).
-    //
-    // safe_eval отвечает за:
-    //   - measure dispatch latency
-    //   - log compile-failure (returned 0)
-    //   - log slow dispatches
+    // NB: НЕ оборачиваем в DWS try/except здесь. DWS требует `var`
+    // declarations в начале scope; обёртка в дополнительный begin..end
+    // делает compile-fail (var после statements = invalid). Каждый
+    // плагин сам решает где нужен `try/except` в pascal-коде (per-unit
+    // и т.д.). Здесь же делаем SEH-защиту от native access violations
+    // — если что-то прорвалось через DWS-уровень (или вообще hit'нуло
+    // native callback), просто логируем и идём дальше, не показывая
+    // системный crash-dialog.
     size_t script_len = strlen(script);
     const char *ds = make_delphi_string(script);
     DWORD t0 = GetTickCount();
-    bool ok = EvaluateCodeThread()(ds);
+    DWORD seh_code = 0;
+    bool ok = _eval_with_seh(EvaluateCodeThread(), ds, &seh_code);
     DWORD elapsed = GetTickCount() - t0;
 
-    if (!ok) {
+    if (seh_code) {
+        c3::log_line("[%s] safe_eval: NATIVE EXCEPTION code=0x%08lx "
+                     "(script len=%zu, dispatch %lums)\n",
+                     plugin_name, seh_code, script_len, elapsed);
+    } else if (!ok) {
         c3::log_line("[%s] safe_eval: compile FAILED (script len=%zu)\n",
                      plugin_name, script_len);
     }
