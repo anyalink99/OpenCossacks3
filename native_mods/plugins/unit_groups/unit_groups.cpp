@@ -12,11 +12,13 @@ const c3::HostApi *g_api = nullptr;
 
 struct Cfg {
     bool  enabled       = false;
-    float height_offset = 2.5f;
+    float offset_x      = 1.2f;   // text X offset (world units)
+    float height_offset = 2.4f;   // text Y offset (world units; legacy name)
+    float offset_z      = 0.0f;   // text Z offset (world units)
     float text_scale    = 0.03f;
     int   min_group     = 2;
-    int   text_align    = 2;
-    int   text_layout   = 2;
+    int   text_align    = 1;      // 1=center horizontally over anchor
+    int   text_layout   = 1;      // 1=center vertically on anchor
     bool  shadow_enabled  = true;
     float shadow_offset_x = 0.03f;
     float shadow_offset_y = -0.06f;
@@ -35,11 +37,13 @@ static const DWORD SETTLE_MS = 2500;
 
 void read_cfg() {
     g_cfg.enabled       = g_api->config_bool ("unit_groups", "enabled",       false);
-    g_cfg.height_offset = g_api->config_float("unit_groups", "height_offset", 2.5f);
+    g_cfg.offset_x      = g_api->config_float("unit_groups", "offset_x",      1.2f);
+    g_cfg.height_offset = g_api->config_float("unit_groups", "height_offset", 2.4f);
+    g_cfg.offset_z      = g_api->config_float("unit_groups", "offset_z",      0.0f);
     g_cfg.text_scale    = g_api->config_float("unit_groups", "text_scale",    0.03f);
     g_cfg.min_group     = g_api->config_int  ("unit_groups", "min_group",     2);
-    g_cfg.text_align    = g_api->config_int  ("unit_groups", "text_align",    2);
-    g_cfg.text_layout   = g_api->config_int  ("unit_groups", "text_layout",   2);
+    g_cfg.text_align    = g_api->config_int  ("unit_groups", "text_align",    1);
+    g_cfg.text_layout   = g_api->config_int  ("unit_groups", "text_layout",   1);
     g_cfg.shadow_enabled  = g_api->config_bool ("unit_groups", "shadow_enabled",  true);
     g_cfg.shadow_offset_x = g_api->config_float("unit_groups", "shadow_offset_x", 0.03f);
     g_cfg.shadow_offset_y = g_api->config_float("unit_groups", "shadow_offset_y", -0.06f);
@@ -122,9 +126,9 @@ void build_apply(char *out, size_t out_size) {
         "      sumHp := sumHp + TObj(pObj2).hp; "
         "    end; "
         "    if n >= %d then begin "
-        "      var cx: Float = sumX / n; "
+        "      var cx: Float = sumX / n + %g; "
         "      var cy: Float = sumY / n + %g; "
-        "      var cz: Float = sumZ / n; "
+        "      var cz: Float = sumZ / n + %g; "
         "      var avghp: Integer = sumHp div n; "
         "      var maxhp: Integer = gPlayer[plInd].objbase[cid][id].maxhp; "
         "      const DEFAULT_MELEE_PAUSE = 1.5; "
@@ -166,7 +170,8 @@ void build_apply(char *out, size_t out_size) {
         "  except end; "
         "  end; "
         "end; ",
-        g_cfg.min_group, g_cfg.height_offset,
+        g_cfg.min_group,
+        g_cfg.offset_x, g_cfg.height_offset, g_cfg.offset_z,
         g_cfg.text_scale, g_cfg.text_align, g_cfg.text_layout,
         shadow_call);
 }
@@ -180,8 +185,17 @@ static const c3::PluginField FIELDS[] = {
      "Over groups of same-type units, show count / DPS / HP.",
      c3::FT_BOOL, false,0,0,nullptr, 0,0,0, 0,0, nullptr,nullptr,nullptr},
 
-    {"height_offset", "Height above group (world)", "",
-     c3::FT_FLOAT, false,0,2.5f,nullptr, 0.5f,5.0f,0.1f, 0,0, nullptr,nullptr,nullptr},
+    {"offset_x", "Text offset X (world)",
+     "Horizontal offset of text from group anchor. 0 = no shift.",
+     c3::FT_FLOAT, false,0,1.2f,nullptr, -5.0f,5.0f,0.1f, 0,0, nullptr,nullptr,nullptr},
+
+    {"height_offset", "Text offset Y (world; above group)",
+     "Vertical offset above group center. Legacy name kept for backward compat.",
+     c3::FT_FLOAT, false,0,2.4f,nullptr, -5.0f,5.0f,0.1f, 0,0, nullptr,nullptr,nullptr},
+
+    {"offset_z", "Text offset Z (world)",
+     "Depth offset of text from group anchor. 0 = no shift.",
+     c3::FT_FLOAT, false,0,0.0f,nullptr, -5.0f,5.0f,0.1f, 0,0, nullptr,nullptr,nullptr},
 
     {"text_scale", "Text scale", "",
      c3::FT_FLOAT, false,0,0.03f,nullptr, 0.005f,0.1f,0.005f, 0,0, nullptr,nullptr,nullptr},
@@ -193,11 +207,11 @@ static const c3::PluginField FIELDS[] = {
      c3::FT_INT, false,2,0,nullptr, 0,0,0, 1,20, nullptr,nullptr,nullptr},
 
     {"text_align", "Horizontal alignment", "",
-     c3::FT_INT_ENUM, false,2,0,nullptr, 0,0,0, 0,0,
+     c3::FT_INT_ENUM, false,1,0,nullptr, 0,0,0, 0,0,
      UG_ALIGN_LABELS, UG_ALIGN_VALUES, nullptr},
 
     {"text_layout", "Vertical alignment", "",
-     c3::FT_INT_ENUM, false,2,0,nullptr, 0,0,0, 0,0,
+     c3::FT_INT_ENUM, false,1,0,nullptr, 0,0,0, 0,0,
      UG_ALIGN_LABELS, UG_ALIGN_VALUES, nullptr},
 
     {"shadow_enabled", "Shadow for readability",

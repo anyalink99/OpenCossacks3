@@ -23,10 +23,12 @@ const c3::HostApi *g_api = nullptr;
 
 struct Cfg {
     bool  enabled       = false;
-    float height_offset = 3.0f;   // выше unit_groups (2.5)
+    float offset_x      = -1.0f;  // text X offset (world units)
+    float height_offset = 1.8f;   // text Y offset (world units; legacy name)
+    float offset_z      = 0.0f;   // text Z offset (world units)
     float text_scale    = 0.04f;  // чуть крупнее unit_groups
-    int   text_align    = 1;
-    int   text_layout   = 1;
+    int   text_align    = 1;      // 1=center horizontally over anchor
+    int   text_layout   = 1;      // 1=center vertically on anchor
     // Phase 2a: какие типы ресурсов показывать
     bool  show_mines     = true;   // peasantabsorber buildings (gold/iron/coal mines)
     bool  show_trees     = true;   // wood env-objects (max=2)
@@ -54,7 +56,9 @@ bool g_was_active = false;
 
 void read_cfg() {
     g_cfg.enabled       = g_api->config_bool ("resource_chunks", "enabled",       false);
-    g_cfg.height_offset = g_api->config_float("resource_chunks", "height_offset", 3.0f);
+    g_cfg.offset_x      = g_api->config_float("resource_chunks", "offset_x",      -1.0f);
+    g_cfg.height_offset = g_api->config_float("resource_chunks", "height_offset", 1.8f);
+    g_cfg.offset_z      = g_api->config_float("resource_chunks", "offset_z",      0.0f);
     g_cfg.text_scale    = g_api->config_float("resource_chunks", "text_scale",    0.04f);
     g_cfg.text_align    = g_api->config_int  ("resource_chunks", "text_align",    1);
     g_cfg.text_layout   = g_api->config_int  ("resource_chunks", "text_layout",   1);
@@ -131,9 +135,9 @@ void build_apply(char *out, size_t out_size) {
         "    pInside := _misc_GetObjectArgData(hnd, gc_argunit_inside); "
         "    cur := 0; "
         "    if pInside <> nil then cur := TIntegerList(pInside).GetCount; "
-        "    x := GetGameObjectPositionXByHandle(hnd); "
+        "    x := GetGameObjectPositionXByHandle(hnd) + %g; "
         "    y := GetGameObjectPositionYByHandle(hnd) + %g; "
-        "    z := GetGameObjectPositionZByHandle(hnd); "
+        "    z := GetGameObjectPositionZByHandle(hnd) + %g; "
         "    var txt: String = IntToStr(cur) + '/' + IntToStr(max_cap); "
         "    var colorIdx: Integer = gMap.players[plInd].color; "
         "    if (colorIdx >= 0) and (colorIdx < gc_MaxColorCount) then begin "
@@ -167,9 +171,9 @@ void build_apply(char *out, size_t out_size) {
         // Position from first object in cell (real X/Y/Z).
         "    firstHnd := gResGrid[gx][gy].Get(0); "
         "    if firstHnd = 0 then continue; "
-        "    fx := GetGameObjectPositionXByHandle(firstHnd); "
+        "    fx := GetGameObjectPositionXByHandle(firstHnd) + %g; "
         "    fy := GetGameObjectPositionYByHandle(firstHnd); "
-        "    fz := GetGameObjectPositionZByHandle(firstHnd); "
+        "    fz := GetGameObjectPositionZByHandle(firstHnd) + %g; "
         "    if resW > 0 then begin "
         "      maxW := resW * gc_gameplay_resource_maxattackers_wood; "
         "      DebugTextClean('rcw'+IntToStr(gx*1000+gy)); "
@@ -187,11 +191,14 @@ void build_apply(char *out, size_t out_size) {
         "  except end; "
         "  end; "
         "end; ",
-        g_cfg.height_offset, shadow_call,
+        // mines: x+%g, y+%g, z+%g  → offset_x, height_offset, offset_z
+        g_cfg.offset_x, g_cfg.height_offset, g_cfg.offset_z, shadow_call,
         g_cfg.text_scale, g_cfg.text_align, g_cfg.text_layout,
-        // env wood
+        // env: fx (already has offset_x added), fz (already has offset_z added)
+        g_cfg.offset_x, g_cfg.offset_z,
+        // env wood: fy + height_offset
         g_cfg.height_offset, g_cfg.text_scale, g_cfg.text_align, g_cfg.text_layout,
-        // env stone (Y offset slightly higher to avoid overlap with wood)
+        // env stone: fy + height_offset + 1.5 (avoid overlap with wood)
         g_cfg.height_offset + 1.5f, g_cfg.text_scale, g_cfg.text_align, g_cfg.text_layout);
 }
 
@@ -204,8 +211,17 @@ static const c3::PluginField FIELDS[] = {
      "Show 'current/max peasants' over mines (phase 1 - mines only).",
      c3::FT_BOOL, false,0,0,nullptr, 0,0,0, 0,0, nullptr,nullptr,nullptr},
 
-    {"height_offset", "Height above mine (world)", "",
-     c3::FT_FLOAT, false,0,3.0f,nullptr, 0.5f,5.0f,0.1f, 0,0, nullptr,nullptr,nullptr},
+    {"offset_x", "Text offset X (world)",
+     "Horizontal offset of text from resource anchor. 0 = no shift.",
+     c3::FT_FLOAT, false,0,-1.0f,nullptr, -5.0f,5.0f,0.1f, 0,0, nullptr,nullptr,nullptr},
+
+    {"height_offset", "Text offset Y (world; above resource)",
+     "Vertical offset above resource. Legacy name kept for backward compat.",
+     c3::FT_FLOAT, false,0,1.8f,nullptr, -5.0f,5.0f,0.1f, 0,0, nullptr,nullptr,nullptr},
+
+    {"offset_z", "Text offset Z (world)",
+     "Depth offset of text from resource anchor. 0 = no shift.",
+     c3::FT_FLOAT, false,0,0.0f,nullptr, -5.0f,5.0f,0.1f, 0,0, nullptr,nullptr,nullptr},
 
     {"text_scale", "Text scale", "",
      c3::FT_FLOAT, false,0,0.04f,nullptr, 0.005f,0.1f,0.005f, 0,0, nullptr,nullptr,nullptr},
@@ -235,11 +251,11 @@ static const c3::PluginField FIELDS[] = {
      c3::FT_BOOL, true,0,0,nullptr, 0,0,0, 0,0, nullptr,nullptr,nullptr},
 
     {"text_align", "Horizontal alignment", "",
-     c3::FT_INT_ENUM, false,2,0,nullptr, 0,0,0, 0,0,
+     c3::FT_INT_ENUM, false,1,0,nullptr, 0,0,0, 0,0,
      RC_ALIGN_LABELS, RC_ALIGN_VALUES, nullptr},
 
     {"text_layout", "Vertical alignment", "",
-     c3::FT_INT_ENUM, false,2,0,nullptr, 0,0,0, 0,0,
+     c3::FT_INT_ENUM, false,1,0,nullptr, 0,0,0, 0,0,
      RC_ALIGN_LABELS, RC_ALIGN_VALUES, nullptr},
 
     {"shadow_enabled", "Shadow for readability", "",

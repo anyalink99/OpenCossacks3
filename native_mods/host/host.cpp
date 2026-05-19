@@ -87,6 +87,7 @@ static const KnownAv g_known_avs[] = {
     {0x004C9F33, REG_EAX, "(undocumented yet)"},     // push [eax+0x1c]
     {0x004A4617, REG_ECX, "(undocumented yet)"},     // fstp [ecx] in matrix*vec
     {0x0053DBFA, REG_EAX, "(undocumented yet)"},     // fld [eax+0x24]
+    {0x0053C340, REG_EAX, "0x0053C340_font_charwidth_nil.md"}, // mov [eax+0x44]; nil-font on early tick
 };
 static const int g_known_avs_count = sizeof(g_known_avs)/sizeof(g_known_avs[0]);
 

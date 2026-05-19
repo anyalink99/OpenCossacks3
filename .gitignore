@@ -21,3 +21,7 @@ tooling/scratch/
 # на случай если кто-то по ошибке создаст папку внутри:
 snapshots/
 
+# c3patch runtime артефакты в dist/
+native_mods/dist/crashes/
+native_mods/dist/c3patch_trade_state.cfg
+native_mods/dist/inline_script.dws

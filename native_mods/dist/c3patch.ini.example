@@ -28,7 +28,7 @@
 [loader]
 ; Список плагинов для инъекции. Путь относительно c3patch.exe.
 ; Удали путь из списка чтобы отключить плагин на уровне loader'а.
-plugins = plugins/game_settings.dll, plugins/balance_tweaks.dll, plugins/cheats.dll, plugins/hp_bars.dll, plugins/unit_groups.dll, plugins/resource_chunks.dll
+plugins = plugins/game_settings.dll, plugins/balance_tweaks.dll, plugins/cheats.dll, plugins/hp_bars.dll, plugins/unit_groups.dll, plugins/resource_chunks.dll, plugins/trade.dll
 
 ; ─────────────────────────────────────────────────────────────────────
 [game_settings]
@@ -136,15 +136,18 @@ update_ms      = 150   ; частота обновления (мс). 150 = ~7 FP
 ; Учитываются только юниты ЛОКАЛЬНОГО игрока (не союзников и не врагов).
 enabled = 1
 
-height_offset = 2.5    ; выше hp_bars (1.5) чтоб не перекрывать
+; ── Text position offsets от анкера (центра группы) в world units ──
+offset_x      = 1.2    ; X-сдвиг (camera-right)
+height_offset = 2.4    ; Y-сдвиг (вверх; legacy-имя, оно же offset_y)
+offset_z      = 0.0    ; Z-сдвиг (глубина)
 text_scale    = 0.03   ; масштаб текста (~3% размера debug-шрифта)
 update_ms     = 250    ; обновлять реже чем hp_bars — текст не нужен плавный
 min_group     = 2      ; не показывать для одиночек (1 юнит = не группа)
 
 ; Alignment текста относительно анкер-позиции (центра группы):
 ;   0 = left/top, 1 = center, 2 = right/bottom
-text_align    = 2
-text_layout   = 2
+text_align    = 1
+text_layout   = 1
 
 ; Тень для читаемости. Если рендерится поверх текста — отключи или
 ; поменяй offset/color. shadow_offset_y < 0 = тень снизу (мировые
@@ -168,13 +171,16 @@ shadow_a = 1.0
 ; → текст плагинов flicker'ит). На v1 рекомендуется один из двух.
 enabled = 1
 
-height_offset = 3.0    ; выше unit_groups
+; ── Text position offsets от анкера (mine/tree/stone center) ──
+offset_x      = -1.0   ; X-сдвиг (camera-left чуть-чуть)
+height_offset = 1.8    ; Y-сдвиг (вверх; legacy-имя, оно же offset_y)
+offset_z      = 0.0    ; Z-сдвиг (глубина)
 text_scale    = 0.04   ; чуть крупнее unit_groups
 update_ms     = 500    ; шахты не меняются часто → 2 FPS достаточно
 
 ; Alignment текста (см. unit_groups для значений):
-text_align    = 2
-text_layout   = 2
+text_align    = 1
+text_layout   = 1
 
 shadow_enabled  = 1
 shadow_offset_x = 0.03
@@ -184,3 +190,26 @@ shadow_r = 0.0
 shadow_g = 0.0
 shadow_b = 0.0
 shadow_a = 1.0
+
+; ─────────────────────────────────────────────────────────────────────
+[trade]
+; Снимает ally-фильтр в стандартном диалоге передачи ресурсов
+; (Game menu → «Передать ресурсы»). После активации:
+;   - кнопка в меню активна даже без союзников;
+;   - в списке игроков dropdown'а появляются ВСЕ существующие игроки
+;     (enemies помечены префиксом «[!]»).
+;
+; Хук runtime-only: каждый тик плагин eval'ит DWS-snippet, который
+; через GetGUIElementTopIndexByName находит открытый диалог и
+; пересобирает combobox. Файлы игры не модифицируются.
+;
+; ⚠ Меняет sim-state (передача врагу = расход с одного и приход на
+; другой gPlayer[].res[]) → НЕ для rated MP и не против немоднутых
+; оппонентов (у них плагина нет — будет mismatch).
+enabled = 1
+
+; ── Multiplier (v2 TODO) ──
+; Зарезервировано: курс отдачи. 1.0 = 1:1, 1.5 = bonus, 0.5 = tax.
+; В v1 ещё не применяется (нужен delta-tracking gPlayer.res[] чтобы
+; отличить trade от market-сделки/добычи). Можно прописывать заранее.
+multiplier = 1.0
