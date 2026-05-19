@@ -11,7 +11,7 @@ QoL-опции которые комьюнити давно просит (50 000
 | Я кто | Куда смотреть |
 |---|---|
 | **Пользователь** хочу установить | [`dist/README.md`](dist-readme.md) (генерируется build_all.bat) или просто скачать готовый релиз |
-| **Разработчик** хочу написать плагин | [`ARCHITECTURE.md`](ARCHITECTURE.md) + [`plugins/README.md`](plugins/README.md) |
+| **Разработчик** хочу написать плагин | [`ARCHITECTURE.md`](ARCHITECTURE.md) + [`plugins/README.md`](plugins/README.md) + [`DWS_NATIVES.md`](DWS_NATIVES.md) (что есть из DWS-API) |
 | **Claude** в новой сессии | [`ARCHITECTURE.md`](ARCHITECTURE.md) — главный design doc |
 
 ## Что есть сейчас
