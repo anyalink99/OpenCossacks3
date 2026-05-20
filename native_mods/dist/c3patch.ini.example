@@ -137,16 +137,26 @@ update_ms      = 150   ; частота обновления (мс). 150 = ~7 FP
 enabled = 1
 
 ; ── Text position offsets от анкера (центра группы) в world units ──
-offset_x      = 1.2    ; X-сдвиг (camera-right)
-height_offset = 2.4    ; Y-сдвиг (вверх; legacy-имя, оно же offset_y)
+offset_x      = 0.0    ; X-сдвиг
+height_offset = 2.0    ; Y-сдвиг (вверх; legacy-имя, оно же offset_y)
 offset_z      = 0.0    ; Z-сдвиг (глубина)
+
+; ── DebugTextWrite drift compensation ──
+; Engine-bug: текст уезжает по экрану пропорционально world-X от
+; центра карты (engine domains text-position через какой-то
+; перспективный фактор который мы передаём как `world*(1-drift)`).
+; 0.035 эмпирически убивает ~95% drift'а. Дилить если на твоей карте
+; не совпадает.
+drift_x       = 0.035
+drift_z       = 0.0
+
 text_scale    = 0.03   ; масштаб текста (~3% размера debug-шрифта)
 update_ms     = 250    ; обновлять реже чем hp_bars — текст не нужен плавный
 min_group     = 2      ; не показывать для одиночек (1 юнит = не группа)
 
 ; Alignment текста относительно анкер-позиции (центра группы):
 ;   0 = left/top, 1 = center, 2 = right/bottom
-text_align    = 1
+text_align    = 2
 text_layout   = 1
 
 ; Тень для читаемости. Если рендерится поверх текста — отключи или
@@ -172,9 +182,14 @@ shadow_a = 1.0
 enabled = 1
 
 ; ── Text position offsets от анкера (mine/tree/stone center) ──
-offset_x      = -1.0   ; X-сдвиг (camera-left чуть-чуть)
-height_offset = 1.8    ; Y-сдвиг (вверх; legacy-имя, оно же offset_y)
+offset_x      = 0.0    ; X-сдвиг
+height_offset = 2.0    ; Y-сдвиг (вверх; legacy-имя, оно же offset_y)
 offset_z      = 0.0    ; Z-сдвиг (глубина)
+
+; ── DebugTextWrite drift compensation (см. unit_groups для деталей) ──
+drift_x       = 0.035
+drift_z       = 0.0
+
 text_scale    = 0.04   ; чуть крупнее unit_groups
 update_ms     = 500    ; шахты не меняются часто → 2 FPS достаточно
 

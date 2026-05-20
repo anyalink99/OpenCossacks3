@@ -23,9 +23,16 @@ const c3::HostApi *g_api = nullptr;
 
 struct Cfg {
     bool  enabled       = false;
-    float offset_x      = -1.0f;  // text X offset (world units)
-    float height_offset = 1.8f;   // text Y offset (world units; legacy name)
+    float offset_x      = 0.0f;   // text X offset (world units)
+    float height_offset = 2.0f;   // text Y offset (world units; legacy name)
     float offset_z      = 0.0f;   // text Z offset (world units)
+    // Empirical drift compensation: engine's DebugTextWrite adds a
+    // small "factor*world_x" outward shift to text screen-position
+    // (intrinsic engine bug, this API never used in match-mode).
+    // Pass `world_pos * (1 - drift_*)` → text projects back to correct
+    // location. 0.035 = empirically dialed-in (kills ~95% of drift).
+    float drift_x       = 0.035f;
+    float drift_z       = 0.0f;
     float text_scale    = 0.04f;  // чуть крупнее unit_groups
     int   text_align    = 1;      // 1=center horizontally over anchor
     int   text_layout   = 1;      // 1=center vertically on anchor
@@ -56,9 +63,11 @@ bool g_was_active = false;
 
 void read_cfg() {
     g_cfg.enabled       = g_api->config_bool ("resource_chunks", "enabled",       false);
-    g_cfg.offset_x      = g_api->config_float("resource_chunks", "offset_x",      -1.0f);
-    g_cfg.height_offset = g_api->config_float("resource_chunks", "height_offset", 1.8f);
+    g_cfg.offset_x      = g_api->config_float("resource_chunks", "offset_x",      0.0f);
+    g_cfg.height_offset = g_api->config_float("resource_chunks", "height_offset", 2.0f);
     g_cfg.offset_z      = g_api->config_float("resource_chunks", "offset_z",      0.0f);
+    g_cfg.drift_x       = g_api->config_float("resource_chunks", "drift_x",       0.035f);
+    g_cfg.drift_z       = g_api->config_float("resource_chunks", "drift_z",       0.0f);
     g_cfg.text_scale    = g_api->config_float("resource_chunks", "text_scale",    0.04f);
     g_cfg.text_align    = g_api->config_int  ("resource_chunks", "text_align",    1);
     g_cfg.text_layout   = g_api->config_int  ("resource_chunks", "text_layout",   1);
@@ -109,6 +118,7 @@ void build_apply(char *out, size_t out_size) {
         "var x, y, z, pr, pg, pb: Float; "
         "var gx, gy, resW, resS, workW, workS, pl, maxW, maxS, firstHnd: Integer; "
         "var cx, cz, fx, fy, fz: Float; "
+
         // ── MINE iteration (per-player) ──
         "for plInd := 0 to gc_MaxPlayerCount-1 do begin "
         "  var plh: Integer = GetPlayerHandleByIndex(plInd); "
@@ -135,9 +145,9 @@ void build_apply(char *out, size_t out_size) {
         "    pInside := _misc_GetObjectArgData(hnd, gc_argunit_inside); "
         "    cur := 0; "
         "    if pInside <> nil then cur := TIntegerList(pInside).GetCount; "
-        "    x := GetGameObjectPositionXByHandle(hnd) + %g; "
+        "    x := GetGameObjectPositionXByHandle(hnd) * (1 - %g) + %g; "
         "    y := GetGameObjectPositionYByHandle(hnd) + %g; "
-        "    z := GetGameObjectPositionZByHandle(hnd) + %g; "
+        "    z := GetGameObjectPositionZByHandle(hnd) * (1 - %g) + %g; "
         "    var txt: String = IntToStr(cur) + '/' + IntToStr(max_cap); "
         "    var colorIdx: Integer = gMap.players[plInd].color; "
         "    if (colorIdx >= 0) and (colorIdx < gc_MaxColorCount) then begin "
@@ -171,9 +181,9 @@ void build_apply(char *out, size_t out_size) {
         // Position from first object in cell (real X/Y/Z).
         "    firstHnd := gResGrid[gx][gy].Get(0); "
         "    if firstHnd = 0 then continue; "
-        "    fx := GetGameObjectPositionXByHandle(firstHnd) + %g; "
+        "    fx := GetGameObjectPositionXByHandle(firstHnd) * (1 - %g) + %g; "
         "    fy := GetGameObjectPositionYByHandle(firstHnd); "
-        "    fz := GetGameObjectPositionZByHandle(firstHnd) + %g; "
+        "    fz := GetGameObjectPositionZByHandle(firstHnd) * (1 - %g) + %g; "
         "    if resW > 0 then begin "
         "      maxW := resW * gc_gameplay_resource_maxattackers_wood; "
         "      DebugTextClean('rcw'+IntToStr(gx*1000+gy)); "
@@ -191,11 +201,11 @@ void build_apply(char *out, size_t out_size) {
         "  except end; "
         "  end; "
         "end; ",
-        // mines: x+%g, y+%g, z+%g  → offset_x, height_offset, offset_z
-        g_cfg.offset_x, g_cfg.height_offset, g_cfg.offset_z, shadow_call,
+        // mines: x = pos_x*(1-drift_x) + offset_x  →  drift_x, offset_x, height_offset, drift_z, offset_z
+        g_cfg.drift_x, g_cfg.offset_x, g_cfg.height_offset, g_cfg.drift_z, g_cfg.offset_z, shadow_call,
         g_cfg.text_scale, g_cfg.text_align, g_cfg.text_layout,
-        // env: fx (already has offset_x added), fz (already has offset_z added)
-        g_cfg.offset_x, g_cfg.offset_z,
+        // env: fx = pos_x*(1-drift_x) + offset_x
+        g_cfg.drift_x, g_cfg.offset_x, g_cfg.drift_z, g_cfg.offset_z,
         // env wood: fy + height_offset
         g_cfg.height_offset, g_cfg.text_scale, g_cfg.text_align, g_cfg.text_layout,
         // env stone: fy + height_offset + 1.5 (avoid overlap with wood)
@@ -213,15 +223,25 @@ static const c3::PluginField FIELDS[] = {
 
     {"offset_x", "Text offset X (world)",
      "Horizontal offset of text from resource anchor. 0 = no shift.",
-     c3::FT_FLOAT, false,0,-1.0f,nullptr, -5.0f,5.0f,0.1f, 0,0, nullptr,nullptr,nullptr},
+     c3::FT_FLOAT, false,0,0.0f,nullptr, -5.0f,5.0f,0.1f, 0,0, nullptr,nullptr,nullptr},
 
     {"height_offset", "Text offset Y (world; above resource)",
      "Vertical offset above resource. Legacy name kept for backward compat.",
-     c3::FT_FLOAT, false,0,1.8f,nullptr, -5.0f,5.0f,0.1f, 0,0, nullptr,nullptr,nullptr},
+     c3::FT_FLOAT, false,0,2.0f,nullptr, -5.0f,5.0f,0.1f, 0,0, nullptr,nullptr,nullptr},
 
     {"offset_z", "Text offset Z (world)",
      "Depth offset of text from resource anchor. 0 = no shift.",
      c3::FT_FLOAT, false,0,0.0f,nullptr, -5.0f,5.0f,0.1f, 0,0, nullptr,nullptr,nullptr},
+
+    {"drift_x", "Drift compensation X",
+     "Engine DebugTextWrite has a bug: text shifts in screen-X proportional to world_x "
+     "(drift away from map center on edges). Pass world_x*(1-drift_x) to compensate. "
+     "0.035 empirically kills ~95% of the drift. Dial if needed.",
+     c3::FT_FLOAT, false,0,0.035f,nullptr, -0.5f,0.5f,0.005f, 0,0, nullptr,nullptr,nullptr},
+
+    {"drift_z", "Drift compensation Z",
+     "Same as drift_x but for world_z (depth) axis. Empirically 0 was fine.",
+     c3::FT_FLOAT, false,0,0.0f,nullptr, -0.5f,0.5f,0.005f, 0,0, nullptr,nullptr,nullptr},
 
     {"text_scale", "Text scale", "",
      c3::FT_FLOAT, false,0,0.04f,nullptr, 0.005f,0.1f,0.005f, 0,0, nullptr,nullptr,nullptr},
