@@ -40,12 +40,15 @@ void build_apply(char *out, size_t out_size) {
     const char *building_filter = g_cfg.show_buildings
         ? ""
         : "if gObjProp[cid][id].bbuilding then continue; ";
+    // NB: НЕ зовём DebugDrawClean('') — это wildcard, стирает entries
+    // ВСЕХ плагинов (range_circles flickers, etc). Per-id clean+write
+    // как в unit_groups / resource_chunks.
+    // Trade-off: stale entries dead-юнитов persist до перезапуска.
     snprintf(out, out_size,
         "var i, j, count, hnd, maxhp, pl, cid, id: Integer; "
         "var pObj: Pointer; "
         "var x, y, z, hp_ratio, px1, px2, py, pz, split: Float; "
         "var plhnd: Integer; "
-        "DebugDrawClean(''); "
         "for i := 0 to gc_MaxPlayerCount-1 do begin "
         "  plhnd := GetPlayerHandleByIndex(i); "
         "  if plhnd = 0 then continue; "
@@ -77,6 +80,8 @@ void build_apply(char *out, size_t out_size) {
         "    py := y + %g; "
         "    pz := z; "
         "    split := px1 + (px2 - px1) * hp_ratio; "
+        "    DebugDrawClean('hg'+IntToStr(hnd)); "
+        "    DebugDrawClean('hr'+IntToStr(hnd)); "
         "    DebugDrawLine('hg'+IntToStr(hnd), px1, py, pz, split, py, pz, 0, 1, 0); "
         "    DebugDrawLine('hr'+IntToStr(hnd), split, py, pz, px2, py, pz, 1, 0, 0); "
         "  except end; "
@@ -152,8 +157,25 @@ __declspec(dllexport) void c3plugin_tick(void) {
     if (active != g_was_active) {
         g_api->log("hp_bars", "state: %s\n", active ? "ACTIVE" : "INACTIVE");
         if (active) g_active_since_ms = now;
+        // При disable стираем все hp_bars-entries по prefix'у hg* / hr*.
+        // НЕ зовём DebugDrawClean('') — это wildcard и стёр бы entries
+        // других плагинов (range_circles и т.п.).
         if (!active) {
-            g_api->safe_eval("hp_bars", "DebugDrawClean('');");
+            g_api->safe_eval("hp_bars",
+                "try "
+                "var i, j, count, hnd, plhnd : Integer; "
+                "for i := 0 to gc_MaxPlayerCount-1 do begin "
+                "  plhnd := GetPlayerHandleByIndex(i); "
+                "  if plhnd = 0 then continue; "
+                "  count := GetPlayerGameObjectsCountByHandle(plhnd); "
+                "  for j := 0 to count-1 do begin "
+                "    hnd := GetGameObjectHandleByIndex(j, plhnd); "
+                "    if hnd = 0 then continue; "
+                "    DebugDrawClean('hg'+IntToStr(hnd)); "
+                "    DebugDrawClean('hr'+IntToStr(hnd)); "
+                "  end; "
+                "end; "
+                "except end; ");
         }
         g_was_active = active;
     }

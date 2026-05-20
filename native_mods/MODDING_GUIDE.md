@@ -42,7 +42,7 @@ Single entry point для разработчиков плагинов. Если 
   Действия (inject/open log/INI), Скрипты (inline DWS-pascal editor)
 - Не блокирует plugin DLL'и (deep-copy schema → FreeLibrary)
 
-**7 stock плагинов** (можно отключить, заменить, дополнить):
+**8 stock плагинов** (можно отключить, заменить, дополнить):
 
 | Plugin | Что делает |
 |---|---|
@@ -53,6 +53,7 @@ Single entry point для разработчиков плагинов. Если 
 | `unit_groups` | Текст N / DPS / HP над группами same-type юнитов |
 | `resource_chunks` | Текст N/M (current/max peasants) над шахтами, деревьями, камнями |
 | `trade` | Снимает ally-фильтр диалога «Передать ресурсы» (GUI-hook через DWS-eval) |
+| `range_circles` | Attack-range окружность над selected unit'ом, обтягивает terrain |
 
 **Distribution**: build_all → `dist/` (loader + host + GUI + plugins +
 INI) → zip → готовый community release.

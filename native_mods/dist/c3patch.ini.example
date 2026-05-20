@@ -28,7 +28,7 @@
 [loader]
 ; Список плагинов для инъекции. Путь относительно c3patch.exe.
 ; Удали путь из списка чтобы отключить плагин на уровне loader'а.
-plugins = plugins/game_settings.dll, plugins/balance_tweaks.dll, plugins/cheats.dll, plugins/hp_bars.dll, plugins/unit_groups.dll, plugins/resource_chunks.dll, plugins/trade.dll
+plugins = plugins/game_settings.dll, plugins/balance_tweaks.dll, plugins/cheats.dll, plugins/hp_bars.dll, plugins/unit_groups.dll, plugins/resource_chunks.dll, plugins/trade.dll, plugins/range_circles.dll
 
 ; ─────────────────────────────────────────────────────────────────────
 [game_settings]
@@ -173,13 +173,10 @@ shadow_a = 1.0
 
 ; ─────────────────────────────────────────────────────────────────────
 [resource_chunks]
-; Над каждой шахтой (Phase 1: только peasantabsorber-buildings) показывает
-; "N/M" — текущие крестьяне внутри / максимальная вместимость (с учётом
-; mine upgrades). Цвет = цвет владельца.
-;
-; ⚠ ВАЖНО: пока конфликтует с unit_groups (оба используют DebugTextClean('')
-; → текст плагинов flicker'ит). На v1 рекомендуется один из двух.
-enabled = 1
+; Над каждой шахтой показывает "N/M" (крестьяне / макс-вместимость).
+; ⚠ ВРЕМЕННО ОТКЛЮЧЁН (2026-05-20): flicker + giant-text + триггерит
+; engine text-layout AV (валит игру). Чинится — пока enabled=0.
+enabled = 0
 
 ; ── Text position offsets от анкера (mine/tree/stone center) ──
 offset_x      = 0.0    ; X-сдвиг
@@ -228,3 +225,22 @@ enabled = 1
 ; В v1 ещё не применяется (нужен delta-tracking gPlayer.res[] чтобы
 ; отличить trade от market-сделки/добычи). Можно прописывать заранее.
 multiplier = 1.0
+
+; ─────────────────────────────────────────────────────────────────────
+[range_circles]
+; Attack-range окружность над selected unit'ами (terrain-hugging + high-ground).
+; ⚠ ВРЕМЕННО ОТКЛЮЧЁН (2026-05-20): render-gate — круг видно только при
+; зажатом RMB, без него застывает. Нужен RE render-loop'а. Пока enabled=0.
+enabled = 0
+
+segments  = 48     ; resolution круга (8..256)
+max_units = 8      ; cap на selection (cleanup-пул)
+
+; ── Цвет линии (0..1) ──
+color_r = 1.0
+color_g = 1.0
+color_b = 0.0
+
+; lift линии над terrain. Меньше ~0.5 = z-fight: круг видно только во
+; время RMB-hold (engine рисует overlay-pass без depth-test). 1.0 safe.
+y_lift = 1.0

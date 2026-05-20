@@ -87,10 +87,20 @@ static const KnownAv g_known_avs[] = {
     {0x004C9F33, REG_EAX, "(undocumented yet)"},     // push [eax+0x1c]
     {0x004A4617, REG_ECX, "(undocumented yet)"},     // fstp [ecx] in matrix*vec
     {0x0053DBFA, REG_EAX, "(undocumented yet)"},     // fld [eax+0x24]
-    {0x0053C340, REG_EAX, "0x0053C340_font_charwidth_nil.md"}, // mov [eax+0x44]; nil-font on early tick
-    {0x0053D33E, REG_EAX, "0x0053D33E_text_layout_wild_ptr.md"}, // FUN_0053D314 line-count helper; wild ptr in text-layout
-    {0x0053D37A, REG_EAX, "0x0053D33E_text_layout_wild_ptr.md"}, // same func, second read site [eax+0x48]
+    {0x0053C340, REG_EAX, "0x0053C340_font_charwidth_nil.md"}, // mov [eax+0x44]; nil-font (verified EAX=0)
+    // 0x53D33E/0x53D37A REMOVED — ни REG_EAX ни REG_EBX не разрывают loop
+    // (cap=1000 каждый раз достигается → modal). Single-register patch
+    // тут недостаточен (вероятно chained deref или caller retry-loop).
+    // Корень: text-layout AV триггерится нашими text-плагинами
+    // (resource_chunks env-iteration). Лечим выключением плагина-триггера,
+    // не suppression'ом. Переоткрыть после Ghidra asm-анализа FUN_0053D314.
 };
+
+// Hard cap на per-AV suppression count. Защита от infinite loop'ов
+// когда наш patched register не покрывает реальный nil-reg → engine
+// re-derefит nil → AV снова → loop → CPU starvation → crash.
+// При превышении: молча падаем в SEH chain (modal popup как обычно).
+static const LONG MAX_SUPPRESS_PER_AV = 1000;
 static const int g_known_avs_count = sizeof(g_known_avs)/sizeof(g_known_avs[0]);
 
 // 256 zero bytes — достаточно для большинства offset-reads (плоскость,
@@ -336,6 +346,19 @@ LONG CALLBACK veh_handler(EXCEPTION_POINTERS *info) {
     }
     if (match < 0) return EXCEPTION_CONTINUE_SEARCH;
 
+    // Safety cap: если этого AV уже было > MAX_SUPPRESS_PER_AV — наш
+    // patched register не покрывает реальный nil-reg → infinite loop.
+    // Сдаёмся, пускаем в SEH chain (modal popup как раньше).
+    LONG cur = InterlockedIncrement(&g_av_suppression_count[match]);
+    if (cur > MAX_SUPPRESS_PER_AV) {
+        if (cur == MAX_SUPPRESS_PER_AV + 1) {
+            c3::log_line("[host] AV 0x%llx exceeded cap (%d) — suppression "
+                         "abandoned (register guess wrong?); falling to SEH\n",
+                         (unsigned long long)ip, MAX_SUPPRESS_PER_AV);
+        }
+        return EXCEPTION_CONTINUE_SEARCH;
+    }
+
     DWORD safe_ptr = (DWORD)(uintptr_t)g_zero_buf;
     CONTEXT *ctx = info->ContextRecord;
     switch (g_known_avs[match].reg) {
@@ -347,7 +370,6 @@ LONG CALLBACK veh_handler(EXCEPTION_POINTERS *info) {
         case REG_EBX: ctx->Ebx = safe_ptr; break;
     }
 
-    LONG cur = InterlockedIncrement(&g_av_suppression_count[match]);
     if (cur == 1) {
         c3::log_line("[host] suppressed engine AV at 0x%llx "
                      "(see findings/systems/%s); further silent\n",

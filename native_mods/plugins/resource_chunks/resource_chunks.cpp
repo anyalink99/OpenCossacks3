@@ -1,6 +1,20 @@
 // resource_chunks.cpp - host-based plugin: над каждым ресурс-чанком
 // показывает "N/M" (current peasants / max-cap).
 //
+// ⚠⚠⚠ TODO / KNOWN-BROKEN (2026-05-20) ⚠⚠⚠
+// Плагин disabled по умолчанию. Проблемы требующие фикса:
+//   1. FLICKER: текст N/M жёстко моргает (особенно env wood/stone).
+//   2. GIANT TEXT: иногда цифра рендерится на весь экран — вероятно
+//      env-iteration берёт stale handle из gResGrid.Get(0) → garbage
+//      позиция → проекция уезжает в бесконечность.
+//   3. ENGINE AV: триггерит text-layout AV 0x53D33E/0x53D37A в cossacks.exe
+//      (FUN_0053D314) — не suppress'ится одним register-patch'ем, валит
+//      игру. Скорее всего связано с #2 (bad text entry → layout на nil-struct).
+// Чинить: (a) валидировать env-handle перед position-read, (b) понять
+//   почему giant-scale, (c) Ghidra-анализ FUN_0053D314 для корректного
+//   AV-fix ИЛИ предотвращения. Mines-only режим (show_trees=0 show_stones=0)
+//   возможно стабильнее — не проверено.
+//
 // Phase 1: только МINES (peasantabsorber > 0, bbuilding == true).
 //   - max  = gObjProp[cid][id].peasantabsorber + TObj(mine).individual.addpeasantabsorber
 //   - cur  = TIntegerList(_misc_GetObjectArgData(hnd, gc_argunit_inside)).Count

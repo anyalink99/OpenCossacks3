@@ -1,5 +1,13 @@
 # AV 0x53D33E + 0x53D37A — text-layout helper, два read-site через nil/wild param_1
 
+> ⚠ **WORKAROUND REVERTED 2026-05-20.** Suppression была патчила EAX→g_zero_buf,
+> но реальный nil-reg оказался **EBX** (или EDI — обе нулевые в крах-дампе),
+> а не EAX. После patch'а EAX engine re-deref'ит nil EBX → AV снова → infinite
+> loop → 800k+ suppressions / сессию → CPU starvation → crashes.
+> 0x53D33E/0x53D37A удалены из `g_known_avs[]`. Пока правильный reg не
+> подтверждён через Ghidra asm-просмотр, suppression не работает.
+> Раздражает modal-dialog при попадании AV, зато не валит игру.
+
 **Module**: cossacks.exe
 **Instruction** (предположительно): чтение `[reg + offset]` где reg = wild value
 **Effective address**: 0x44C10000 (наблюдалось)
