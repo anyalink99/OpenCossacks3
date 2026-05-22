@@ -42,7 +42,7 @@ Single entry point для разработчиков плагинов. Если 
   Действия (inject/open log/INI), Скрипты (inline DWS-pascal editor)
 - Не блокирует plugin DLL'и (deep-copy schema → FreeLibrary)
 
-**8 stock плагинов** (можно отключить, заменить, дополнить):
+**10 stock плагинов** (можно отключить, заменить, дополнить):
 
 | Plugin | Что делает |
 |---|---|
@@ -54,6 +54,8 @@ Single entry point для разработчиков плагинов. Если 
 | `resource_chunks` | Текст N/M (current/max peasants) над шахтами, деревьями, камнями |
 | `trade` | Снимает ally-фильтр диалога «Передать ресурсы» (GUI-hook через DWS-eval) |
 | `range_circles` | Attack-range окружность над selected unit'ом, обтягивает terrain |
+| `cadencer_cap` | Клампит cadencer max_step — гасит dt-спайк (alt-tab/slow-PC), меньше desync |
+| `pause_on_alttab` | Alt-tab → встроенная synchronized MP-пауза (WritePause), ноль рассинхрона |
 
 **Distribution**: build_all → `dist/` (loader + host + GUI + plugins +
 INI) → zip → готовый community release.

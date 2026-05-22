@@ -23,6 +23,7 @@
 #define C3_FN_EvaluateFileThread   0x006c4a48  // function (const filename: String): Boolean
 
 // ── Game state queries ────────────────────────────────────────────────
+#define C3_FN_GetDMScriptRoot      0x00705944  // function: DMScriptRoot* (singleton)
 #define C3_FN_GetProjectModeInt    0x006aa420  // function: Integer  (2 = в матче)
 #define C3_FN_GetGameTime          0x006ac7f4  // function: Float
 #define C3_FN_GetPlayerHandleByIndex 0x006948a0  // function(index: Int): Int (0 = нет)

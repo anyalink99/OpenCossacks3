@@ -28,7 +28,7 @@
 [loader]
 ; Список плагинов для инъекции. Путь относительно c3patch.exe.
 ; Удали путь из списка чтобы отключить плагин на уровне loader'а.
-plugins = plugins/game_settings.dll, plugins/balance_tweaks.dll, plugins/cheats.dll, plugins/hp_bars.dll, plugins/unit_groups.dll, plugins/resource_chunks.dll, plugins/trade.dll, plugins/range_circles.dll
+plugins = plugins/game_settings.dll, plugins/balance_tweaks.dll, plugins/cheats.dll, plugins/hp_bars.dll, plugins/unit_groups.dll, plugins/resource_chunks.dll, plugins/trade.dll, plugins/range_circles.dll, plugins/cadencer_cap.dll, plugins/pause_on_alttab.dll
 
 ; ─────────────────────────────────────────────────────────────────────
 [game_settings]
@@ -244,3 +244,23 @@ color_b = 0.0
 ; lift линии над terrain. Меньше ~0.5 = z-fight: круг видно только во
 ; время RMB-hold (engine рисует overlay-pass без depth-test). 1.0 safe.
 y_lift = 1.0
+
+
+; ─────────────────────────────────────────────────────────────────────
+[cadencer_cap]
+; Клампит cadencer max_step (cad+0x60) → dt-спайк после alt-tab (и на
+; слабых ПК) не вызывает catch-up спираль → меньше desync / tunneling.
+; Чинит alt-tab desync в dmWindowFullScreen. Raw-write в sim-struct.
+; ⚠ EXPERIMENTAL / sim-affecting. Default off. Recovery: enabled=0.
+; Подробно: findings/systems/alttab_fullscreen.md
+enabled = 0
+max_step_ms = 100   ; потолок одного dt-шага (мс game-time)
+
+; ─────────────────────────────────────────────────────────────────────
+[pause_on_alttab]
+; Alt-tab → встроенная synchronized-пауза C3 (WritePause) у ВСЕХ игроков
+; → матч замирает синхронно, рассинхрон структурно невозможен. Возврат
+; фокуса → снятие паузы. Движок rate-лимитит (4 паузы / 120 сек).
+; Альтернатива cadencer_cap для MP (лучше для co-op/casual). Default off.
+; Подробно: findings/systems/alttab_fullscreen.md
+enabled = 0
