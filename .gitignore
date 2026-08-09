@@ -25,3 +25,7 @@ snapshots/
 native_mods/dist/crashes/
 native_mods/dist/c3patch_trade_state.cfg
 native_mods/dist/inline_script.dws
+
+# Python bytecode caches anywhere in the research/tooling tree
+__pycache__/
+*.pyc
