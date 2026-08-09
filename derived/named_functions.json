@@ -3802,6 +3802,14 @@
       "n_callers": 5
     }, 
     {
+      "plate": "anonymous-named: Per-object scene model draw dispatch. Branches on object type at +0x3b (type 3 => glPushMatrix + special transform path), sets up the model transform (FUN_00553344/FUN_00553484), and replays the object's display list via glCallList (or vtable draw +0x4c/+0x90). Caller: FUN_0055385c. NOTE: this is the GENERIC object renderer, NOT water \u00e2\u0080\u0094 an earlier water_edge marker mistakenly hooked it.", 
+      "n_callees": 9, 
+      "body_size": 577, 
+      "name": "DrawSceneObjectModel", 
+      "addr": "00553610", 
+      "n_callers": 1
+    }, 
+    {
       "plate": null, 
       "n_callees": 0, 
       "body_size": 6, 
@@ -4520,6 +4528,14 @@
       "name": "EndPlayingCurrentScenario", 
       "addr": "006acbc8", 
       "n_callers": 0
+    }, 
+    {
+      "plate": "anonymous-named: Lazy GL texture upload for a TGLTexture-like object. If handle (param_1[2], i.e. +8) is 0 and a GL context exists, calls the vtable creator (*param_1+4) to allocate the GL texture id, stores it at +8, caches the context at +4, and registers the texture in the active context's live-texture list (FUN_00424ba4). 38 callers \u00e2\u0080\u0094 the engine's universal 'make sure this texture exists on the GPU' helper, called right before a raw glBindTexture(). GL id lives at texObj+8.", 
+      "n_callees": 2, 
+      "body_size": 78, 
+      "name": "EnsureTextureUploaded", 
+      "addr": "004c06c0", 
+      "n_callers": 38
     }, 
     {
       "plate": null, 
@@ -20810,6 +20826,14 @@
       "n_callers": 0
     }, 
     {
+      "plate": "anonymous-named: Computes the water-surface height at a topology cell by walking the water-field list (submanager+0x5c -> +0x24) and taking the max field offsetY that covers the cell. Caller: RayCastWater. Height query only \u00e2\u0080\u0094 does not render.", 
+      "n_callees": 9, 
+      "body_size": 382, 
+      "name": "GetWaterFieldHeightAtCell", 
+      "addr": "00811f68", 
+      "n_callers": 1
+    }, 
+    {
       "plate": "DWS-native: procedure GetWin32VideoControllerInfo(const parser: integer)", 
       "n_callees": 12, 
       "body_size": 972, 
@@ -31962,6 +31986,22 @@
       "n_callers": 0
     }, 
     {
+      "plate": "anonymous-named: Top-level terrain+water render pass (called via vtable; 25 callees). When water reflection is enabled: sets up the reflection texture (SetupWaterReflectionTexture), renders the terrain mesh (RenderTerrainMesh) into it, copies the framebuffer into the reflection target (glBindTexture+glCopyTexSubImage2D, +0xa4), then the water surface itself is drawn through the deferred queue FUN_0088f318 using the water mesh at +0xb0. Reflection plane uses glTexGen projective texturing \u00e2\u0080\u0094 there is NO static water bitmap.", 
+      "n_callees": 25, 
+      "body_size": 947, 
+      "name": "RenderTerrainAndWaterPass", 
+      "addr": "0081e438", 
+      "n_callers": 0
+    }, 
+    {
+      "plate": "anonymous-named: Main terrain mesh renderer (2895 bytes, 34 callees). Only caller: RenderTerrainAndWaterPass, invoked after shadow/reflection setup as the primary scene-geometry draw. Walks the terrain tile grid and emits the textured landscape geometry.", 
+      "n_callees": 34, 
+      "body_size": 2895, 
+      "name": "RenderTerrainMesh", 
+      "addr": "0081d88c", 
+      "n_callers": 1
+    }, 
+    {
       "plate": "DWS-native: function RequestAmbientThread(thread: Integer): Boolean", 
       "n_callees": 5, 
       "body_size": 93, 
@@ -40898,6 +40938,14 @@
       "n_callers": 0
     }, 
     {
+      "plate": "anonymous-named: Allocates + configures the planar-reflection texture object for the water surface (stored at renderMgr+0xa4; second optional target at +0xa8). Binds via EnsureTextureUploaded, sizes it with glTexImage2D, sets wrap/filter, and installs glTexGeni eye-linear texgen so the reflected scene projects onto the water plane. Gated by dirty flag +0x18c. Called from RenderTerrainAndWaterPass.", 
+      "n_callees": 15, 
+      "body_size": 858, 
+      "name": "SetupWaterReflectionTexture", 
+      "addr": "0081c04c", 
+      "n_callers": 1
+    }, 
+    {
       "plate": "DWS-native: procedure SetUseMultithreadedMode(const val: boolean)", 
       "n_callees": 2, 
       "body_size": 23, 
@@ -46162,6 +46210,6 @@
       "n_callers": 1
     }
   ], 
-  "named_functions": 5770, 
-  "anonymous_functions": 15289
+  "named_functions": 5776, 
+  "anonymous_functions": 15283
 }

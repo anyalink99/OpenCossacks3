@@ -21,12 +21,28 @@ archive/*/*.exp
 archive/*/*.lib
 archive/*/*.pdb
 archive/*/*.ilk
+replay/controller/*.obj
+replay/controller/*.exp
+replay/controller/*.lib
+replay/controller/*.pdb
+replay/controller/*.ilk
+replay/gui/*.obj
+replay/gui/*.pdb
+replay/gui/*.ilk
+replay/tests/*.obj
+replay/tests/*.exe
+replay/tests/*.dll
+replay/tests/*.exp
+replay/tests/*.lib
+replay/tests/*.log
 
 # Скомпилированные dll/exe в source-папках не коммитим — берём из dist/
 loader/*.exe
 plugins/*/*.dll
 dev/*.dll
 archive/*/*.dll
+replay/controller/*.dll
+replay/gui/*.exe
 
 # dist/ — КОММИТИМ: это release-артефакты которые юзер скачивает
 # с github (через Releases или прямо из main). Не gitignore'им dist/.

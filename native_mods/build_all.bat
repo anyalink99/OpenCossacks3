@@ -21,6 +21,11 @@ call "%ROOT%gui\build.bat"
 if errorlevel 1 ( echo FAILED: gui & exit /b 1 )
 
 echo.
+echo === Building replay controller (c3replay.exe) ===
+call "%ROOT%replay\build.bat"
+if errorlevel 1 ( echo FAILED: replay controller & exit /b 1 )
+
+echo.
 echo === Building plugins ===
 for /d %%P in ("%ROOT%plugins\*") do (
     if exist "%%P\build.bat" (
@@ -42,6 +47,8 @@ mkdir dist\plugins
 copy /y loader\c3patch.exe dist\c3patch.exe >nul
 copy /y gui\c3patch_gui.exe dist\c3patch_gui.exe >nul
 copy /y host\c3patch.dll dist\c3patch.dll >nul
+copy /y replay\gui\c3replay.exe dist\c3replay.exe >nul
+if exist dist\replay_controller.dll del /q dist\replay_controller.dll
 copy /y c3patch.ini.example dist\c3patch.ini.example >nul
 if not exist dist\c3patch.ini copy /y c3patch.ini.example dist\c3patch.ini >nul
 copy /y dist-readme.md dist\README.md >nul 2>nul

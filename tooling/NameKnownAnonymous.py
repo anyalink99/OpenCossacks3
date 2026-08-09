@@ -703,6 +703,54 @@ NAMES = [
     # === Phase 14b: desync investigation helpers (referenced from systems/desync_sources.md) ===
     # No new naming — existing names cover what's needed. Document references
     # in finding doc only.
+
+    # === Phase 15: Terrain / water rendering (water_edge plugin investigation) ===
+    # Found while answering "can we put the engine's water on a custom GL quad
+    # beyond the map edge". Key conclusion: engine water is a PLANAR REFLECTION
+    # surface (render-to-texture + projective texgen), not a tiling texture.
+    # See findings/systems/water_rendering.md.
+    ("0x004c06c0", "EnsureTextureUploaded",
+     "Lazy GL texture upload for a TGLTexture-like object. If handle "
+     "(param_1[2], i.e. +8) is 0 and a GL context exists, calls the "
+     "vtable creator (*param_1+4) to allocate the GL texture id, stores "
+     "it at +8, caches the context at +4, and registers the texture in "
+     "the active context's live-texture list (FUN_00424ba4). 38 callers — "
+     "the engine's universal 'make sure this texture exists on the GPU' "
+     "helper, called right before a raw glBindTexture(). GL id lives at "
+     "texObj+8."),
+    ("0x0081e438", "RenderTerrainAndWaterPass",
+     "Top-level terrain+water render pass (called via vtable; 25 callees). "
+     "When water reflection is enabled: sets up the reflection texture "
+     "(SetupWaterReflectionTexture), renders the terrain mesh "
+     "(RenderTerrainMesh) into it, copies the framebuffer into the "
+     "reflection target (glBindTexture+glCopyTexSubImage2D, +0xa4), then "
+     "the water surface itself is drawn through the deferred queue "
+     "FUN_0088f318 using the water mesh at +0xb0. Reflection plane uses "
+     "glTexGen projective texturing — there is NO static water bitmap."),
+    ("0x0081c04c", "SetupWaterReflectionTexture",
+     "Allocates + configures the planar-reflection texture object for the "
+     "water surface (stored at renderMgr+0xa4; second optional target at "
+     "+0xa8). Binds via EnsureTextureUploaded, sizes it with glTexImage2D, "
+     "sets wrap/filter, and installs glTexGeni eye-linear texgen so the "
+     "reflected scene projects onto the water plane. Gated by dirty flag "
+     "+0x18c. Called from RenderTerrainAndWaterPass."),
+    ("0x0081d88c", "RenderTerrainMesh",
+     "Main terrain mesh renderer (2895 bytes, 34 callees). Only caller: "
+     "RenderTerrainAndWaterPass, invoked after shadow/reflection setup as "
+     "the primary scene-geometry draw. Walks the terrain tile grid and "
+     "emits the textured landscape geometry."),
+    ("0x00553610", "DrawSceneObjectModel",
+     "Per-object scene model draw dispatch. Branches on object type at "
+     "+0x3b (type 3 => glPushMatrix + special transform path), sets up "
+     "the model transform (FUN_00553344/FUN_00553484), and replays the "
+     "object's display list via glCallList (or vtable draw +0x4c/+0x90). "
+     "Caller: FUN_0055385c. NOTE: this is the GENERIC object renderer, "
+     "NOT water — an earlier water_edge marker mistakenly hooked it."),
+    ("0x00811f68", "GetWaterFieldHeightAtCell",
+     "Computes the water-surface height at a topology cell by walking the "
+     "water-field list (submanager+0x5c -> +0x24) and taking the max "
+     "field offsetY that covers the cell. Caller: RayCastWater. Height "
+     "query only — does not render."),
 ]
 
 

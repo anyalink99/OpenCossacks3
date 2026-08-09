@@ -24,6 +24,26 @@ DWORD find_pid_by_name(const char *exe_name) {
     return pid;
 }
 
+bool is_process_named(DWORD pid, const char *exe_name) {
+    if (!pid || !exe_name || !*exe_name) return false;
+    HANDLE h_snap = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
+    if (h_snap == INVALID_HANDLE_VALUE) return false;
+    PROCESSENTRY32 pe;
+    pe.dwSize = sizeof(pe);
+    bool found = false;
+    if (Process32First(h_snap, &pe)) {
+        do {
+            if (pe.th32ProcessID == pid &&
+                _stricmp(pe.szExeFile, exe_name) == 0) {
+                found = true;
+                break;
+            }
+        } while (Process32Next(h_snap, &pe));
+    }
+    CloseHandle(h_snap);
+    return found;
+}
+
 bool inject_dll(DWORD pid, const char *dll_path,
                  char *err_buf, size_t err_buf_len) {
     #define ERR(...) do { if (err_buf) snprintf(err_buf, err_buf_len, __VA_ARGS__); } while (0)
@@ -102,6 +122,26 @@ bool is_dll_loaded(DWORD pid, const char *dll_basename) {
     if (Module32First(h_snap, &me)) {
         do {
             if (_stricmp(me.szModule, dll_basename) == 0) { found = true; break; }
+        } while (Module32Next(h_snap, &me));
+    }
+    CloseHandle(h_snap);
+    return found;
+}
+
+bool is_dll_loaded_prefix(DWORD pid, const char *dll_prefix) {
+    if (!pid || !dll_prefix || !*dll_prefix) return false;
+    size_t prefix_len = strlen(dll_prefix);
+    HANDLE h_snap = CreateToolhelp32Snapshot(TH32CS_SNAPMODULE, pid);
+    if (h_snap == INVALID_HANDLE_VALUE) return false;
+    MODULEENTRY32 me;
+    me.dwSize = sizeof(me);
+    bool found = false;
+    if (Module32First(h_snap, &me)) {
+        do {
+            if (_strnicmp(me.szModule, dll_prefix, prefix_len) == 0) {
+                found = true;
+                break;
+            }
         } while (Module32Next(h_snap, &me));
     }
     CloseHandle(h_snap);

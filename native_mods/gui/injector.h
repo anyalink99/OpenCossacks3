@@ -13,6 +13,9 @@ namespace injector {
 // Возвращает PID процесса по имени (case-insensitive). 0 = не найден.
 DWORD find_pid_by_name(const char *exe_name);
 
+// True only while this exact PID still belongs to the requested executable.
+bool is_process_named(DWORD pid, const char *exe_name);
+
 // Возвращает PID cossacks.exe или 0 если игра не запущена.
 inline DWORD find_cossacks_pid() { return find_pid_by_name("cossacks.exe"); }
 
@@ -24,5 +27,9 @@ bool inject_dll(DWORD pid, const char *dll_path,
 // Проверяет, загружена ли DLL с базовым именем (например "c3patch.dll")
 // в процесс. Полезно для status-bar'а: "host injected" / "not injected".
 bool is_dll_loaded(DWORD pid, const char *dll_basename);
+
+// Checks module basenames by case-insensitive prefix. Used to avoid loading a
+// second controller build into a process that already contains another one.
+bool is_dll_loaded_prefix(DWORD pid, const char *dll_prefix);
 
 }  // namespace injector

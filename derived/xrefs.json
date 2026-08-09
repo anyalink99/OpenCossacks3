@@ -4118,9 +4118,9 @@
       "callees": [], 
       "callers": [
         "FUN_004eb910", 
-        "FUN_0081c04c", 
         "FUN_0081e7ec", 
-        "FUN_00826df0"
+        "FUN_00826df0", 
+        "SetupWaterReflectionTexture"
       ], 
       "addr": "004afc3c"
     }, 
@@ -4983,10 +4983,10 @@
         "FUN_005d2b9c", 
         "FUN_005d2c68", 
         "FUN_00814ef8", 
-        "FUN_0081c04c", 
         "FUN_0082f5cc", 
         "FUN_00855dc4", 
-        "FUN_0088d04c"
+        "FUN_0088d04c", 
+        "SetupWaterReflectionTexture"
       ], 
       "addr": "004afc4c"
     }, 
@@ -7328,7 +7328,7 @@
         "FUN_00506204", 
         "FUN_00545148", 
         "FUN_0055d070", 
-        "FUN_0081c04c"
+        "SetupWaterReflectionTexture"
       ], 
       "addr": "004afe44"
     }, 
@@ -8761,6 +8761,29 @@
       "callers": [], 
       "addr": "00677928"
     }, 
+    "SetupWaterReflectionTexture": {
+      "callees": [
+        "EnsureTextureUploaded", 
+        "FUN_004a225c", 
+        "FUN_004c05a4", 
+        "FUN_004c0710", 
+        "glBindTexture", 
+        "glDisable", 
+        "glEnable", 
+        "glLoadIdentity", 
+        "glMatrixMode", 
+        "glTexEnvi", 
+        "glTexGeni", 
+        "glTexImage2D", 
+        "glTexParameterf", 
+        "glTexParameterfv", 
+        "glTexParameteri"
+      ], 
+      "callers": [
+        "RenderTerrainAndWaterPass"
+      ], 
+      "addr": "0081c04c"
+    }, 
     "FUN_008ad3d8": {
       "callees": [
         "FUN_0048bd5c", 
@@ -8886,8 +8909,8 @@
         "FUN_0055f5b0", 
         "FUN_005d1c60", 
         "FUN_0077c264", 
-        "FUN_0081e438", 
-        "FUN_008575d4"
+        "FUN_008575d4", 
+        "RenderTerrainAndWaterPass"
       ], 
       "addr": "004afb1c"
     }, 
@@ -9427,11 +9450,11 @@
     }, 
     "FUN_004fe168": {
       "callees": [
+        "EnsureTextureUploaded", 
         "FUN_0040bc58", 
         "FUN_004a95b4", 
         "FUN_004a9e64", 
         "FUN_004c05a4", 
-        "FUN_004c06c0", 
         "FUN_004f93d8", 
         "FUN_004f93f0", 
         "FUN_00509074", 
@@ -10957,6 +10980,23 @@
       ], 
       "addr": "00520250"
     }, 
+    "DrawSceneObjectModel": {
+      "callees": [
+        "FUN_004fb530", 
+        "FUN_00552380", 
+        "FUN_00553344", 
+        "FUN_00553484", 
+        "FUN_00553588", 
+        "FUN_005535d0", 
+        "glCallList", 
+        "glPopMatrix", 
+        "glPushMatrix"
+      ], 
+      "callers": [
+        "FUN_0055385c"
+      ], 
+      "addr": "00553610"
+    }, 
     "GetGameObjectMyTileInPosition": {
       "callees": [
         "FUN_007ce6a4", 
@@ -12333,13 +12373,13 @@
         "FUN_005d2234", 
         "FUN_00816258", 
         "FUN_00816f70", 
-        "FUN_0081c04c", 
         "FUN_0081e7ec", 
         "FUN_0081eba4", 
         "FUN_008564a0", 
         "FUN_0088ef90", 
         "FUN_0088f040", 
-        "FUN_0088f0f0"
+        "FUN_0088f0f0", 
+        "SetupWaterReflectionTexture"
       ], 
       "addr": "004afb8c"
     }, 
@@ -16712,7 +16752,7 @@
         "FUN_004cdd9c", 
         "FUN_0055f5b0", 
         "FUN_005922d4", 
-        "FUN_0081d88c"
+        "RenderTerrainMesh"
       ], 
       "addr": "004afda4"
     }, 
@@ -18806,12 +18846,12 @@
     }, 
     "FUN_005811ec": {
       "callees": [
+        "EnsureTextureUploaded", 
         "FUN_004a22f4", 
         "FUN_004a2a08", 
         "FUN_004a3d40", 
         "FUN_004bfa1c", 
         "FUN_004c05a4", 
-        "FUN_004c06c0", 
         "FUN_004c08d0", 
         "FUN_004c08ec", 
         "FUN_004c0900", 
@@ -19148,6 +19188,37 @@
         "FUN_008cc0ec"
       ], 
       "addr": "0048fa58"
+    }, 
+    "RenderTerrainAndWaterPass": {
+      "callees": [
+        "FUN_004c151c", 
+        "FUN_004c15a4", 
+        "FUN_004c18c0", 
+        "FUN_004c1a40", 
+        "FUN_0081c3ac", 
+        "FUN_0081c518", 
+        "FUN_0081c5d8", 
+        "FUN_0081e3fc", 
+        "FUN_0085aae4", 
+        "FUN_0085ab7c", 
+        "FUN_0088ef90", 
+        "FUN_0088efe8", 
+        "FUN_0088f0e0", 
+        "FUN_0088f1b8", 
+        "FUN_0088f244", 
+        "FUN_0088f2d0", 
+        "FUN_0088f318", 
+        "FUN_0088fc48", 
+        "RenderTerrainMesh", 
+        "SetupWaterReflectionTexture", 
+        "glBindTexture", 
+        "glClear", 
+        "glColorMask", 
+        "glCopyTexSubImage2D", 
+        "glGetFloatv"
+      ], 
+      "callers": [], 
+      "addr": "0081e438"
     }, 
     "FUN_0086d218": {
       "callees": [
@@ -19923,8 +19994,8 @@
     }, 
     "FUN_0077cb30": {
       "callees": [
+        "EnsureTextureUploaded", 
         "FUN_004c05a4", 
-        "FUN_004c06c0", 
         "FUN_004c0710", 
         "glCallList", 
         "glEndList", 
@@ -21491,7 +21562,7 @@
       "callers": [
         "FUN_005dbe14", 
         "FUN_00776850", 
-        "FUN_0081d88c"
+        "RenderTerrainMesh"
       ], 
       "addr": "0082ac38"
     }, 
@@ -22896,7 +22967,6 @@
         "FUN_00815ba0", 
         "FUN_008168a4", 
         "FUN_0081d3fc", 
-        "FUN_0081d88c", 
         "FUN_0082176c", 
         "FUN_00821bb8", 
         "FUN_008242a8", 
@@ -22932,6 +23002,7 @@
         "GetPlayerArmyWidthByHandle", 
         "GetPointDecalDistance", 
         "PlayerArmyGroupSideLeftRight", 
+        "RenderTerrainMesh", 
         "SetGameObjectArrowTargetCoordsAngleByHandle", 
         "SetGameObjectArrowTargetCoordsAngleExByHandle", 
         "SetGameObjectArrowTargetCoordsByHandle", 
@@ -30637,8 +30708,8 @@
     }, 
     "FUN_0077ca80": {
       "callees": [
+        "EnsureTextureUploaded", 
         "FUN_004c05a4", 
-        "FUN_004c06c0", 
         "FUN_004c0710", 
         "glCallList", 
         "glEndList", 
@@ -33127,37 +33198,6 @@
       ], 
       "callers": [], 
       "addr": "0051d224"
-    }, 
-    "FUN_0081e438": {
-      "callees": [
-        "FUN_004c151c", 
-        "FUN_004c15a4", 
-        "FUN_004c18c0", 
-        "FUN_004c1a40", 
-        "FUN_0081c04c", 
-        "FUN_0081c3ac", 
-        "FUN_0081c518", 
-        "FUN_0081c5d8", 
-        "FUN_0081d88c", 
-        "FUN_0081e3fc", 
-        "FUN_0085aae4", 
-        "FUN_0085ab7c", 
-        "FUN_0088ef90", 
-        "FUN_0088efe8", 
-        "FUN_0088f0e0", 
-        "FUN_0088f1b8", 
-        "FUN_0088f244", 
-        "FUN_0088f2d0", 
-        "FUN_0088f318", 
-        "FUN_0088fc48", 
-        "glBindTexture", 
-        "glClear", 
-        "glColorMask", 
-        "glCopyTexSubImage2D", 
-        "glGetFloatv"
-      ], 
-      "callers": [], 
-      "addr": "0081e438"
     }, 
     "SetGameObjectMyUniform4f": {
       "callees": [
@@ -38105,9 +38145,9 @@
         "FUN_00851cb8"
       ], 
       "callers": [
-        "FUN_00811f68", 
         "GetWater", 
-        "GetWaterExt"
+        "GetWaterExt", 
+        "GetWaterFieldHeightAtCell"
       ], 
       "addr": "0073b660"
     }, 
@@ -38267,13 +38307,13 @@
         "FUN_005d2234", 
         "FUN_00816258", 
         "FUN_00816f70", 
-        "FUN_0081c04c", 
         "FUN_0081e9cc", 
         "FUN_0081eaa8", 
         "FUN_008564a0", 
         "FUN_0088efe8", 
         "FUN_0088f088", 
-        "FUN_0088f148"
+        "FUN_0088f148", 
+        "SetupWaterReflectionTexture"
       ], 
       "addr": "004afb6c"
     }, 
@@ -40229,7 +40269,7 @@
       "callers": [
         "FUN_004cdbdc", 
         "FUN_0055f5b0", 
-        "FUN_0081d88c"
+        "RenderTerrainMesh"
       ], 
       "addr": "004afee4"
     }, 
@@ -42340,8 +42380,8 @@
         "FUN_005d1fa4", 
         "FUN_00774cec", 
         "FUN_0077c264", 
-        "FUN_0081d88c", 
-        "FUN_0081e3fc"
+        "FUN_0081e3fc", 
+        "RenderTerrainMesh"
       ], 
       "addr": "004afc5c"
     }, 
@@ -43819,13 +43859,13 @@
     }, 
     "FUN_00582914": {
       "callees": [
+        "EnsureTextureUploaded", 
         "FUN_004a22f4", 
         "FUN_004a2a08", 
         "FUN_004a35d4", 
         "FUN_004a3d40", 
         "FUN_004bfa1c", 
         "FUN_004c05a4", 
-        "FUN_004c06c0", 
         "FUN_004c08d0", 
         "FUN_004c08ec", 
         "FUN_004c0900", 
@@ -45796,15 +45836,15 @@
         "FUN_007829a4", 
         "FUN_0080a2e8", 
         "FUN_00814ef8", 
-        "FUN_0081d88c", 
-        "FUN_0081e438", 
         "FUN_00822480", 
         "FUN_00869330", 
         "FUN_00875028", 
         "FUN_00877478", 
         "FUN_0087aa58", 
         "FUN_00883fa4", 
-        "FUN_00886cf0"
+        "FUN_00886cf0", 
+        "RenderTerrainAndWaterPass", 
+        "RenderTerrainMesh"
       ], 
       "addr": "004afbbc"
     }, 
@@ -50760,29 +50800,6 @@
       ], 
       "addr": "008c5d3c"
     }, 
-    "FUN_0081c04c": {
-      "callees": [
-        "FUN_004a225c", 
-        "FUN_004c05a4", 
-        "FUN_004c06c0", 
-        "FUN_004c0710", 
-        "glBindTexture", 
-        "glDisable", 
-        "glEnable", 
-        "glLoadIdentity", 
-        "glMatrixMode", 
-        "glTexEnvi", 
-        "glTexGeni", 
-        "glTexImage2D", 
-        "glTexParameterf", 
-        "glTexParameterfv", 
-        "glTexParameteri"
-      ], 
-      "callers": [
-        "FUN_0081e438"
-      ], 
-      "addr": "0081c04c"
-    }, 
     "FUN_00862fd4": {
       "callees": [
         "FUN_008628bc", 
@@ -50909,6 +50926,7 @@
         "TlsGetValue"
       ], 
       "callers": [
+        "EnsureTextureUploaded", 
         "FUN_00402f84", 
         "FUN_00402fa4", 
         "FUN_00403018", 
@@ -50926,7 +50944,6 @@
         "FUN_004c030c", 
         "FUN_004c0464", 
         "FUN_004c04c8", 
-        "FUN_004c06c0", 
         "FUN_004c0710", 
         "FUN_005aad90", 
         "FUN_008e503c", 
@@ -54933,6 +54950,48 @@
       ], 
       "addr": "0052085c"
     }, 
+    "RenderTerrainMesh": {
+      "callees": [
+        "FUN_004a227c", 
+        "FUN_004a229c", 
+        "FUN_004a238c", 
+        "FUN_004a257c", 
+        "FUN_004a2888", 
+        "FUN_004a31fc", 
+        "FUN_004a3224", 
+        "FUN_004a3418", 
+        "FUN_004a3528", 
+        "FUN_004a35f4", 
+        "FUN_004a59e8", 
+        "FUN_004cd2f4", 
+        "FUN_0050ea00", 
+        "FUN_0050f0bc", 
+        "FUN_0050f524", 
+        "FUN_0050fed0", 
+        "FUN_0081c6c0", 
+        "FUN_0081d2fc", 
+        "FUN_0081d3fc", 
+        "FUN_00828914", 
+        "FUN_0082ac38", 
+        "FUN_0082b4f4", 
+        "FUN_0082b850", 
+        "_Vector_Copy3", 
+        "_Vector_Scale3", 
+        "_Vector_Subtract3", 
+        "glGetFloatv", 
+        "glLoadIdentity", 
+        "glMatrixMode", 
+        "glMultMatrixf", 
+        "glOrtho", 
+        "glPushMatrix", 
+        "glViewport", 
+        "gluLookAt"
+      ], 
+      "callers": [
+        "RenderTerrainAndWaterPass"
+      ], 
+      "addr": "0081d88c"
+    }, 
     "FUN_00578178": {
       "callees": [
         "FUN_00406d50"
@@ -55873,11 +55932,11 @@
     }, 
     "FUN_004fd314": {
       "callees": [
+        "EnsureTextureUploaded", 
         "FUN_0040bc58", 
         "FUN_004a95b4", 
         "FUN_004a9e64", 
         "FUN_004c05a4", 
-        "FUN_004c06c0", 
         "FUN_00509074", 
         "FUN_0088f1a0", 
         "glBegin", 
@@ -58267,8 +58326,8 @@
         "FUN_007ce60c", 
         "FUN_0080d62c", 
         "FUN_0080ddd8", 
-        "FUN_00811f68", 
-        "FUN_00815868"
+        "FUN_00815868", 
+        "GetWaterFieldHeightAtCell"
       ], 
       "addr": "0082f214"
     }, 
@@ -58434,6 +58493,53 @@
         "FUN_008ede08"
       ], 
       "addr": "0042e9b8"
+    }, 
+    "EnsureTextureUploaded": {
+      "callees": [
+        "FUN_00407d4c", 
+        "FUN_00424ba4"
+      ], 
+      "callers": [
+        "FUN_004c05e0", 
+        "FUN_004c11d8", 
+        "FUN_004c18c0", 
+        "FUN_004c1a40", 
+        "FUN_004c98b8", 
+        "FUN_004eb694", 
+        "FUN_004ed0d8", 
+        "FUN_004fd314", 
+        "FUN_004fe168", 
+        "FUN_00501420", 
+        "FUN_005022ec", 
+        "FUN_005034d8", 
+        "FUN_00504308", 
+        "FUN_005406d8", 
+        "FUN_00540df0", 
+        "FUN_00552748", 
+        "FUN_00552870", 
+        "FUN_00574a28", 
+        "FUN_005811ec", 
+        "FUN_00581c48", 
+        "FUN_00582914", 
+        "FUN_005d29cc", 
+        "FUN_005d2ad4", 
+        "FUN_005d2b9c", 
+        "FUN_005d2c68", 
+        "FUN_0077ca80", 
+        "FUN_0077cb30", 
+        "FUN_007827e4", 
+        "FUN_00782894", 
+        "FUN_00818920", 
+        "FUN_00819e58", 
+        "FUN_0081a8e4", 
+        "FUN_0082f5cc", 
+        "FUN_00855dc4", 
+        "FUN_00859ab0", 
+        "FUN_00875544", 
+        "FUN_0088d04c", 
+        "SetupWaterReflectionTexture"
+      ], 
+      "addr": "004c06c0"
     }, 
     "FUN_00777cd0": {
       "callees": [
@@ -58950,7 +59056,7 @@
     "FUN_0073b5e8": {
       "callees": [], 
       "callers": [
-        "FUN_00811f68"
+        "GetWaterFieldHeightAtCell"
       ], 
       "addr": "0073b5e8"
     }, 
@@ -59925,10 +60031,10 @@
       ], 
       "callers": [
         "FUN_0081d3fc", 
-        "FUN_0081d88c", 
         "FUN_0082b518", 
         "FUN_0082b594", 
-        "FUN_0082b65c"
+        "FUN_0082b65c", 
+        "RenderTerrainMesh"
       ], 
       "addr": "0050ea00"
     }, 
@@ -63342,7 +63448,7 @@
         "glViewport"
       ], 
       "callers": [
-        "FUN_0081e438"
+        "RenderTerrainAndWaterPass"
       ], 
       "addr": "0081e3fc"
     }, 
@@ -65632,7 +65738,6 @@
         "FUN_00813ac8", 
         "FUN_00813ff0", 
         "FUN_00814ef8", 
-        "FUN_0081e438", 
         "FUN_00822480", 
         "FUN_00825fe0", 
         "FUN_008575d4", 
@@ -65641,7 +65746,8 @@
         "FUN_00875028", 
         "FUN_00877624", 
         "FUN_00883fa4", 
-        "FUN_00886cf0"
+        "FUN_00886cf0", 
+        "RenderTerrainAndWaterPass"
       ], 
       "addr": "0088f0e0"
     }, 
@@ -66032,9 +66138,9 @@
         "FUN_0073b9a8", 
         "FUN_0073b9f8", 
         "FUN_0073ba20", 
-        "FUN_00811f68", 
         "GetWater", 
         "GetWaterExt", 
+        "GetWaterFieldHeightAtCell", 
         "WaterFieldAdd", 
         "WaterFieldGetCoord", 
         "WaterFieldGetCount", 
@@ -66728,8 +66834,6 @@
         "FUN_00801680", 
         "FUN_00805300", 
         "FUN_008139a0", 
-        "FUN_0081c04c", 
-        "FUN_0081d88c", 
         "FUN_0081e3fc", 
         "FUN_0081e7ec", 
         "FUN_0081e9cc", 
@@ -66742,7 +66846,9 @@
         "FUN_00887240", 
         "FUN_0088f8f0", 
         "FUN_0088f918", 
-        "FUN_0088f940"
+        "FUN_0088f940", 
+        "RenderTerrainMesh", 
+        "SetupWaterReflectionTexture"
       ], 
       "addr": "004afd74"
     }, 
@@ -67865,12 +67971,12 @@
       "callers": [
         "FUN_004ed0d8", 
         "FUN_0055f5b0", 
-        "FUN_0081c04c", 
-        "FUN_0081e438", 
         "FUN_0082f5cc", 
         "FUN_00855dc4", 
         "FUN_0088d04c", 
-        "FUN_0088f8a8"
+        "FUN_0088f8a8", 
+        "RenderTerrainAndWaterPass", 
+        "SetupWaterReflectionTexture"
       ], 
       "addr": "004afb0c"
     }, 
@@ -68539,7 +68645,6 @@
         "FUN_007f0244", 
         "FUN_008139a0", 
         "FUN_00814ef8", 
-        "FUN_0081e438", 
         "FUN_0081eaa8", 
         "FUN_00825fe0", 
         "FUN_00826288", 
@@ -68549,7 +68654,8 @@
         "FUN_008272e0", 
         "FUN_00827688", 
         "FUN_00827814", 
-        "FUN_0085224c"
+        "FUN_0085224c", 
+        "RenderTerrainAndWaterPass"
       ], 
       "addr": "0088f244"
     }, 
@@ -70801,7 +70907,7 @@
         "_Vector_Subtract3"
       ], 
       "callers": [
-        "FUN_0081d88c"
+        "RenderTerrainMesh"
       ], 
       "addr": "0081d3fc"
     }, 
@@ -71581,12 +71687,12 @@
         "FUN_00801680", 
         "FUN_00805300", 
         "FUN_00811468", 
-        "FUN_0081d88c", 
         "FUN_0081e7ec", 
         "FUN_00869330", 
         "FUN_0087dc5c", 
         "FUN_00881260", 
-        "FUN_00887240"
+        "FUN_00887240", 
+        "RenderTerrainMesh"
       ], 
       "addr": "004afd7c"
     }, 
@@ -72293,8 +72399,8 @@
     }, 
     "FUN_004c11d8": {
       "callees": [
+        "EnsureTextureUploaded", 
         "FUN_004b004c", 
-        "FUN_004c06c0", 
         "glGetIntegerv"
       ], 
       "callers": [
@@ -75154,8 +75260,8 @@
     }, 
     "FUN_00859ab0": {
       "callees": [
+        "EnsureTextureUploaded", 
         "FUN_004b03b8", 
-        "FUN_004c06c0", 
         "FUN_004c0710", 
         "FUN_004c0c9c", 
         "FUN_004c0eb4", 
@@ -78815,7 +78921,7 @@
     }, 
     "FUN_005d29cc": {
       "callees": [
-        "FUN_004c06c0", 
+        "EnsureTextureUploaded", 
         "FUN_004c0710", 
         "FUN_004c10ec", 
         "FUN_004c10fc", 
@@ -79586,7 +79692,7 @@
         "FUN_004a6c14"
       ], 
       "callers": [
-        "FUN_0081d88c"
+        "RenderTerrainMesh"
       ], 
       "addr": "0081d2fc"
     }, 
@@ -80390,7 +80496,7 @@
     }, 
     "FUN_004eb694": {
       "callees": [
-        "FUN_004c06c0"
+        "EnsureTextureUploaded"
       ], 
       "callers": [
         "FUN_004eb760"
@@ -80929,7 +81035,7 @@
       "callees": [], 
       "callers": [
         "FUN_0081d3fc", 
-        "FUN_0081d88c"
+        "RenderTerrainMesh"
       ], 
       "addr": "0050fed0"
     }, 
@@ -84030,23 +84136,6 @@
       ], 
       "addr": "00483e8c"
     }, 
-    "FUN_00811f68": {
-      "callees": [
-        "FUN_004a6aa0", 
-        "FUN_0073b5e8", 
-        "FUN_0073b660", 
-        "FUN_0073b8dc", 
-        "FUN_0073b9f8", 
-        "FUN_0082229c", 
-        "FUN_0082f214", 
-        "FUN_0085135c", 
-        "_System_IsClass"
-      ], 
-      "callers": [
-        "RayCastWater"
-      ], 
-      "addr": "00811f68"
-    }, 
     "FUN_005cf908": {
       "callees": [
         "FUN_005cf6a4"
@@ -85156,7 +85245,7 @@
         "FUN_004c0710"
       ], 
       "callers": [
-        "FUN_0081e438"
+        "RenderTerrainAndWaterPass"
       ], 
       "addr": "0081c3ac"
     }, 
@@ -86012,11 +86101,11 @@
     }, 
     "FUN_00504308": {
       "callees": [
+        "EnsureTextureUploaded", 
         "FUN_0040bc58", 
         "FUN_004a95b4", 
         "FUN_004a9e64", 
         "FUN_004c05a4", 
-        "FUN_004c06c0", 
         "FUN_004f83cc", 
         "FUN_004f93d8", 
         "FUN_004f93f0", 
@@ -86139,8 +86228,8 @@
     }, 
     "FUN_0082f5cc": {
       "callees": [
+        "EnsureTextureUploaded", 
         "FUN_00402ecc", 
-        "FUN_004c06c0", 
         "FUN_004c0710", 
         "FUN_0082f060", 
         "FUN_0082f114", 
@@ -86513,8 +86602,8 @@
         "FUN_00774038", 
         "FUN_0077919c", 
         "FUN_008127e0", 
-        "FUN_0081e438", 
-        "FUN_00855d5c"
+        "FUN_00855d5c", 
+        "RenderTerrainAndWaterPass"
       ], 
       "addr": "004c151c"
     }, 
@@ -88955,8 +89044,8 @@
         "FUN_005d2fac", 
         "FUN_005d3018", 
         "FUN_0077c264", 
-        "FUN_0081e438", 
-        "FUN_008575d4"
+        "FUN_008575d4", 
+        "RenderTerrainAndWaterPass"
       ], 
       "addr": "0088f2d0"
     }, 
@@ -89833,9 +89922,9 @@
       "callers": [
         "FUN_0073b9a8", 
         "FUN_0073ba20", 
-        "FUN_00811f68", 
         "GetWater", 
         "GetWaterExt", 
+        "GetWaterFieldHeightAtCell", 
         "WaterFieldGetCoord", 
         "WaterFieldGetNameByIndex", 
         "WaterFieldGetOffsetY", 
@@ -91666,8 +91755,8 @@
         "FUN_005d2fac", 
         "FUN_005d3018", 
         "FUN_0077c264", 
-        "FUN_0081e438", 
-        "FUN_008575d4"
+        "FUN_008575d4", 
+        "RenderTerrainAndWaterPass"
       ], 
       "addr": "0088f318"
     }, 
@@ -92414,7 +92503,7 @@
         "glMultMatrixf"
       ], 
       "callers": [
-        "FUN_00553610"
+        "DrawSceneObjectModel"
       ], 
       "addr": "00553344"
     }, 
@@ -94037,7 +94126,6 @@
         "FUN_007cae88", 
         "FUN_007cef80", 
         "FUN_0081c638", 
-        "FUN_0081d88c", 
         "FUN_0081f87c", 
         "FUN_00822f50", 
         "FUN_008231c0", 
@@ -94059,6 +94147,7 @@
         "FUN_0088a694", 
         "FUN_00890c98", 
         "FUN_00890e88", 
+        "RenderTerrainMesh", 
         "_TTransform_CopyPositionTo"
       ], 
       "addr": "004a21a0"
@@ -96554,7 +96643,6 @@
         "FUN_007f0244", 
         "FUN_008139a0", 
         "FUN_00814ef8", 
-        "FUN_0081e438", 
         "FUN_0081eba4", 
         "FUN_00825fe0", 
         "FUN_00826288", 
@@ -96564,7 +96652,8 @@
         "FUN_008272e0", 
         "FUN_00827688", 
         "FUN_00827814", 
-        "FUN_008520a8"
+        "FUN_008520a8", 
+        "RenderTerrainAndWaterPass"
       ], 
       "addr": "0088f1b8"
     }, 
@@ -98831,7 +98920,7 @@
     "FUN_004c15a4": {
       "callees": [], 
       "callers": [
-        "FUN_0081e438"
+        "RenderTerrainAndWaterPass"
       ], 
       "addr": "004c15a4"
     }, 
@@ -99735,8 +99824,8 @@
         "_System_RoundFloatToInt"
       ], 
       "callers": [
-        "FUN_0081e438", 
-        "FUN_0081ea78"
+        "FUN_0081ea78", 
+        "RenderTerrainAndWaterPass"
       ], 
       "addr": "0081c5d8"
     }, 
@@ -100149,7 +100238,7 @@
         "glMultMatrixf"
       ], 
       "callers": [
-        "FUN_00553610"
+        "DrawSceneObjectModel"
       ], 
       "addr": "00553484"
     }, 
@@ -100488,7 +100577,7 @@
     }, 
     "FUN_0088d04c": {
       "callees": [
-        "FUN_004c06c0", 
+        "EnsureTextureUploaded", 
         "FUN_004c2214", 
         "FUN_004c29a4", 
         "FUN_004ef158", 
@@ -102020,11 +102109,11 @@
     }, 
     "FUN_00818920": {
       "callees": [
+        "EnsureTextureUploaded", 
         "FUN_00406270", 
         "FUN_0043a1f4", 
         "FUN_004a3308", 
         "FUN_004c05a4", 
-        "FUN_004c06c0", 
         "FUN_0081827c", 
         "FUN_0081831c", 
         "FUN_00818428", 
@@ -105091,6 +105180,7 @@
     "glCallList": {
       "callees": [], 
       "callers": [
+        "DrawSceneObjectModel", 
         "FUN_004cbf58", 
         "FUN_004cd11c", 
         "FUN_004ceb38", 
@@ -105102,7 +105192,6 @@
         "FUN_005034d8", 
         "FUN_00504308", 
         "FUN_0053f830", 
-        "FUN_00553610", 
         "FUN_00574db0", 
         "FUN_0077ca80", 
         "FUN_0077cb30", 
@@ -108047,7 +108136,7 @@
         "FUN_0088fc8c"
       ], 
       "callers": [
-        "FUN_00553610"
+        "DrawSceneObjectModel"
       ], 
       "addr": "00553588"
     }, 
@@ -109686,23 +109775,6 @@
       "callers": [], 
       "addr": "0064872c"
     }, 
-    "FUN_00553610": {
-      "callees": [
-        "FUN_004fb530", 
-        "FUN_00552380", 
-        "FUN_00553344", 
-        "FUN_00553484", 
-        "FUN_00553588", 
-        "FUN_005535d0", 
-        "glCallList", 
-        "glPopMatrix", 
-        "glPushMatrix"
-      ], 
-      "callers": [
-        "FUN_0055385c"
-      ], 
-      "addr": "00553610"
-    }, 
     "TopologySetTopologyQuadTree": {
       "callees": [
         "GetDMScriptRoot"
@@ -111202,7 +111274,7 @@
         "FUN_004a69d8"
       ], 
       "callers": [
-        "FUN_0081e438"
+        "RenderTerrainAndWaterPass"
       ], 
       "addr": "0081c518"
     }, 
@@ -112284,48 +112356,6 @@
         "FUN_00768194"
       ], 
       "addr": "00768134"
-    }, 
-    "FUN_0081d88c": {
-      "callees": [
-        "FUN_004a227c", 
-        "FUN_004a229c", 
-        "FUN_004a238c", 
-        "FUN_004a257c", 
-        "FUN_004a2888", 
-        "FUN_004a31fc", 
-        "FUN_004a3224", 
-        "FUN_004a3418", 
-        "FUN_004a3528", 
-        "FUN_004a35f4", 
-        "FUN_004a59e8", 
-        "FUN_004cd2f4", 
-        "FUN_0050ea00", 
-        "FUN_0050f0bc", 
-        "FUN_0050f524", 
-        "FUN_0050fed0", 
-        "FUN_0081c6c0", 
-        "FUN_0081d2fc", 
-        "FUN_0081d3fc", 
-        "FUN_00828914", 
-        "FUN_0082ac38", 
-        "FUN_0082b4f4", 
-        "FUN_0082b850", 
-        "_Vector_Copy3", 
-        "_Vector_Scale3", 
-        "_Vector_Subtract3", 
-        "glGetFloatv", 
-        "glLoadIdentity", 
-        "glMatrixMode", 
-        "glMultMatrixf", 
-        "glOrtho", 
-        "glPushMatrix", 
-        "glViewport", 
-        "gluLookAt"
-      ], 
-      "callers": [
-        "FUN_0081e438"
-      ], 
-      "addr": "0081d88c"
     }, 
     "FUN_0040eb28": {
       "callees": [
@@ -114311,7 +114341,7 @@
     }, 
     "FUN_005d2ad4": {
       "callees": [
-        "FUN_004c06c0", 
+        "EnsureTextureUploaded", 
         "FUN_004c0710", 
         "FUN_004c18c0", 
         "FUN_0088f8a8", 
@@ -114478,7 +114508,7 @@
         "FUN_0088f7bc"
       ], 
       "callers": [
-        "FUN_00553610"
+        "DrawSceneObjectModel"
       ], 
       "addr": "005535d0"
     }, 
@@ -115958,7 +115988,7 @@
         "FUN_004fae10"
       ], 
       "callers": [
-        "FUN_00553610"
+        "DrawSceneObjectModel"
       ], 
       "addr": "00552380"
     }, 
@@ -117789,7 +117819,7 @@
     }, 
     "FUN_005d2b9c": {
       "callees": [
-        "FUN_004c06c0", 
+        "EnsureTextureUploaded", 
         "FUN_005d316c", 
         "FUN_0088f8a8", 
         "glTexImage2D", 
@@ -118004,7 +118034,7 @@
         "FUN_004fb2f0"
       ], 
       "callers": [
-        "FUN_00553610", 
+        "DrawSceneObjectModel", 
         "FUN_00566078"
       ], 
       "addr": "004fb530"
@@ -122962,8 +122992,8 @@
     }, 
     "FUN_004c05e0": {
       "callees": [
+        "EnsureTextureUploaded", 
         "FUN_00410dd4", 
-        "FUN_004c06c0", 
         "_System_AssertNotNull", 
         "_System_FinalizeRecord", 
         "_TObject_AfterConstructionFrame"
@@ -123120,7 +123150,7 @@
         "FUN_0050e24c"
       ], 
       "callers": [
-        "FUN_0081d88c"
+        "RenderTerrainMesh"
       ], 
       "addr": "0081c6c0"
     }, 
@@ -123696,12 +123726,12 @@
         "FUN_00819e58", 
         "FUN_0081a85c", 
         "FUN_0081a8e4", 
-        "FUN_0081c04c", 
         "FUN_0082e998", 
         "FUN_00855d90", 
         "FUN_00859958", 
         "FUN_008753b8", 
-        "FUN_0088ce30"
+        "FUN_0088ce30", 
+        "SetupWaterReflectionTexture"
       ], 
       "addr": "004c05a4"
     }, 
@@ -123887,7 +123917,7 @@
     }, 
     "FUN_004c18c0": {
       "callees": [
-        "FUN_004c06c0", 
+        "EnsureTextureUploaded", 
         "FUN_004c10fc", 
         "FUN_004c110c", 
         "FUN_004c1564", 
@@ -123913,8 +123943,8 @@
         "FUN_00789008", 
         "FUN_007890a4", 
         "FUN_00789140", 
-        "FUN_0081e438", 
-        "FUN_00855dc4"
+        "FUN_00855dc4", 
+        "RenderTerrainAndWaterPass"
       ], 
       "addr": "004c18c0"
     }, 
@@ -126096,8 +126126,8 @@
     }, 
     "FUN_0055385c": {
       "callees": [
+        "DrawSceneObjectModel", 
         "FUN_004ef468", 
-        "FUN_00553610", 
         "FUN_0088f0f0", 
         "FUN_0088f148"
       ], 
@@ -126505,7 +126535,7 @@
     }, 
     "FUN_005d2c68": {
       "callees": [
-        "FUN_004c06c0", 
+        "EnsureTextureUploaded", 
         "FUN_004c0710", 
         "FUN_004c18c0", 
         "FUN_0088f8a8", 
@@ -126852,6 +126882,7 @@
     "glPopMatrix": {
       "callees": [], 
       "callers": [
+        "DrawSceneObjectModel", 
         "FUN_004cbd38", 
         "FUN_004ce23c", 
         "FUN_004d08bc", 
@@ -126861,7 +126892,6 @@
         "FUN_0053f830", 
         "FUN_00541270", 
         "FUN_00541310", 
-        "FUN_00553610", 
         "FUN_0055f5b0", 
         "FUN_005811ec", 
         "FUN_005827f0", 
@@ -127761,7 +127791,7 @@
     }, 
     "FUN_00581c48": {
       "callees": [
-        "FUN_004c06c0", 
+        "EnsureTextureUploaded", 
         "FUN_004d1860", 
         "FUN_004d1868", 
         "FUN_00580a44", 
@@ -128382,7 +128412,7 @@
       "callers": [
         "FUN_004d1608", 
         "FUN_0055f5b0", 
-        "FUN_0081e438"
+        "RenderTerrainAndWaterPass"
       ], 
       "addr": "004afb44"
     }, 
@@ -128676,7 +128706,6 @@
         "FUN_00789008", 
         "FUN_007890a4", 
         "FUN_00789140", 
-        "FUN_0081c04c", 
         "FUN_0081c3ac", 
         "FUN_0082f5cc", 
         "FUN_00855dc4", 
@@ -128686,7 +128715,8 @@
         "FUN_00859ab0", 
         "FUN_00859ca0", 
         "FUN_00875644", 
-        "FUN_00875770"
+        "FUN_00875770", 
+        "SetupWaterReflectionTexture"
       ], 
       "addr": "004c0710"
     }, 
@@ -129242,6 +129272,23 @@
       ], 
       "addr": "0057b3bc"
     }, 
+    "GetWaterFieldHeightAtCell": {
+      "callees": [
+        "FUN_004a6aa0", 
+        "FUN_0073b5e8", 
+        "FUN_0073b660", 
+        "FUN_0073b8dc", 
+        "FUN_0073b9f8", 
+        "FUN_0082229c", 
+        "FUN_0082f214", 
+        "FUN_0085135c", 
+        "_System_IsClass"
+      ], 
+      "callers": [
+        "RayCastWater"
+      ], 
+      "addr": "00811f68"
+    }, 
     "FUN_006cdbe4": {
       "callees": [
         "FUN_006cd708", 
@@ -129761,8 +129808,8 @@
     }, 
     "FUN_007827e4": {
       "callees": [
+        "EnsureTextureUploaded", 
         "FUN_004c05a4", 
-        "FUN_004c06c0", 
         "FUN_004c0710", 
         "glCallList", 
         "glEndList", 
@@ -131087,11 +131134,11 @@
     }, 
     "FUN_005034d8": {
       "callees": [
+        "EnsureTextureUploaded", 
         "FUN_0040bc58", 
         "FUN_004a95b4", 
         "FUN_004a9e64", 
         "FUN_004c05a4", 
-        "FUN_004c06c0", 
         "FUN_004f83cc", 
         "FUN_00509074", 
         "FUN_0088f1a0", 
@@ -132086,53 +132133,6 @@
         "SetDecalVisibleByHandle"
       ], 
       "addr": "00706364"
-    }, 
-    "FUN_004c06c0": {
-      "callees": [
-        "FUN_00407d4c", 
-        "FUN_00424ba4"
-      ], 
-      "callers": [
-        "FUN_004c05e0", 
-        "FUN_004c11d8", 
-        "FUN_004c18c0", 
-        "FUN_004c1a40", 
-        "FUN_004c98b8", 
-        "FUN_004eb694", 
-        "FUN_004ed0d8", 
-        "FUN_004fd314", 
-        "FUN_004fe168", 
-        "FUN_00501420", 
-        "FUN_005022ec", 
-        "FUN_005034d8", 
-        "FUN_00504308", 
-        "FUN_005406d8", 
-        "FUN_00540df0", 
-        "FUN_00552748", 
-        "FUN_00552870", 
-        "FUN_00574a28", 
-        "FUN_005811ec", 
-        "FUN_00581c48", 
-        "FUN_00582914", 
-        "FUN_005d29cc", 
-        "FUN_005d2ad4", 
-        "FUN_005d2b9c", 
-        "FUN_005d2c68", 
-        "FUN_0077ca80", 
-        "FUN_0077cb30", 
-        "FUN_007827e4", 
-        "FUN_00782894", 
-        "FUN_00818920", 
-        "FUN_00819e58", 
-        "FUN_0081a8e4", 
-        "FUN_0081c04c", 
-        "FUN_0082f5cc", 
-        "FUN_00855dc4", 
-        "FUN_00859ab0", 
-        "FUN_00875544", 
-        "FUN_0088d04c"
-      ], 
-      "addr": "004c06c0"
     }, 
     "FUN_0043ab3c": {
       "callees": [
@@ -138175,11 +138175,11 @@
     }, 
     "FUN_005022ec": {
       "callees": [
+        "EnsureTextureUploaded", 
         "FUN_0040bc58", 
         "FUN_004a95b4", 
         "FUN_004a9e64", 
         "FUN_004c05a4", 
-        "FUN_004c06c0", 
         "FUN_004f7cc8", 
         "FUN_004f8404", 
         "FUN_004f93d8", 
@@ -140087,8 +140087,8 @@
     "RayCastWater": {
       "callees": [
         "FUN_007101f8", 
-        "FUN_00811f68", 
-        "GetDMScriptRoot"
+        "GetDMScriptRoot", 
+        "GetWaterFieldHeightAtCell"
       ], 
       "callers": [], 
       "addr": "006afe80"
@@ -142179,7 +142179,7 @@
     }, 
     "FUN_00552748": {
       "callees": [
-        "FUN_004c06c0", 
+        "EnsureTextureUploaded", 
         "FUN_004fb2f0", 
         "FUN_004fb73c", 
         "_Collection_GetItem", 
@@ -144903,8 +144903,8 @@
     }, 
     "FUN_00782894": {
       "callees": [
+        "EnsureTextureUploaded", 
         "FUN_004c05a4", 
-        "FUN_004c06c0", 
         "FUN_004c0710", 
         "glCallList", 
         "glEndList", 
@@ -146025,6 +146025,7 @@
     "FUN_00424ba4": {
       "callees": [], 
       "callers": [
+        "EnsureTextureUploaded", 
         "FUN_004237d8", 
         "FUN_004238b4", 
         "FUN_00423a14", 
@@ -146078,7 +146079,6 @@
         "FUN_004c0250", 
         "FUN_004c02cc", 
         "FUN_004c030c", 
-        "FUN_004c06c0", 
         "FUN_004c1c80", 
         "FUN_004c41ec", 
         "FUN_004c4304", 
@@ -146162,11 +146162,11 @@
     }, 
     "FUN_00819e58": {
       "callees": [
+        "EnsureTextureUploaded", 
         "FUN_00406270", 
         "FUN_0043a1f4", 
         "FUN_004a3308", 
         "FUN_004c05a4", 
-        "FUN_004c06c0", 
         "FUN_00818824", 
         "FUN_0081a85c", 
         "FUN_0081af84", 
@@ -146546,7 +146546,6 @@
         "FUN_007d5ddc", 
         "FUN_00808370", 
         "FUN_00808580", 
-        "FUN_0081d88c", 
         "FUN_0082176c", 
         "FUN_00821bb8", 
         "FUN_00828914", 
@@ -146568,7 +146567,8 @@
         "FUN_0088a3f4", 
         "GetCastlePlayerOuterBarbakanHandle", 
         "GetPointDecalDistance", 
-        "GetSLogicTestLineDistance"
+        "GetSLogicTestLineDistance", 
+        "RenderTerrainMesh"
       ], 
       "addr": "004a368c"
     }, 
@@ -147676,12 +147676,12 @@
         "FUN_005dc27c", 
         "FUN_00774cec", 
         "FUN_0077c264", 
-        "FUN_0081c04c", 
-        "FUN_0081d88c", 
         "FUN_0081e7ec", 
         "FUN_0085756c", 
         "FUN_00869330", 
-        "FUN_0088f940"
+        "FUN_0088f940", 
+        "RenderTerrainMesh", 
+        "SetupWaterReflectionTexture"
       ], 
       "addr": "004afd4c"
     }, 
@@ -149332,6 +149332,7 @@
       "callees": [
         "CreateCompatibleDC", 
         "DeleteDC", 
+        "EnsureTextureUploaded", 
         "FUN_00406698", 
         "FUN_00406d50", 
         "FUN_00410dd4", 
@@ -149343,7 +149344,6 @@
         "FUN_00431a74", 
         "FUN_00431b18", 
         "FUN_004c05a4", 
-        "FUN_004c06c0", 
         "FUN_005405f4", 
         "FUN_005406c0", 
         "FUN_0089e0f0", 
@@ -149839,8 +149839,8 @@
     }, 
     "FUN_00552870": {
       "callees": [
+        "EnsureTextureUploaded", 
         "FUN_004c05a4", 
-        "FUN_004c06c0", 
         "FUN_004fb024", 
         "FUN_004fb0c0", 
         "FUN_004fb2f0", 
@@ -153271,7 +153271,7 @@
         "FUN_007af50c", 
         "FUN_007ce56c", 
         "FUN_007ce60c", 
-        "FUN_00811f68"
+        "GetWaterFieldHeightAtCell"
       ], 
       "addr": "0085135c"
     }, 
@@ -156158,7 +156158,7 @@
         "_Vector_Subtract3"
       ], 
       "callers": [
-        "FUN_0081d88c"
+        "RenderTerrainMesh"
       ], 
       "addr": "00828914"
     }, 
@@ -161852,7 +161852,7 @@
         "FUN_0082b1f0"
       ], 
       "callers": [
-        "FUN_0081d88c"
+        "RenderTerrainMesh"
       ], 
       "addr": "0082b4f4"
     }, 
@@ -162536,7 +162536,7 @@
     }, 
     "FUN_004c1a40": {
       "callees": [
-        "FUN_004c06c0", 
+        "EnsureTextureUploaded", 
         "FUN_004c10fc", 
         "FUN_004c110c", 
         "FUN_004c1564", 
@@ -162549,7 +162549,7 @@
         "FUN_004c189c"
       ], 
       "callers": [
-        "FUN_0081e438"
+        "RenderTerrainAndWaterPass"
       ], 
       "addr": "004c1a40"
     }, 
@@ -162803,11 +162803,11 @@
     }, 
     "FUN_00501420": {
       "callees": [
+        "EnsureTextureUploaded", 
         "FUN_0040bc58", 
         "FUN_004a95b4", 
         "FUN_004a9e64", 
         "FUN_004c05a4", 
-        "FUN_004c06c0", 
         "FUN_004f7cc8", 
         "FUN_004f8404", 
         "FUN_00509074", 
@@ -166213,7 +166213,7 @@
     }, 
     "FUN_00875544": {
       "callees": [
-        "FUN_004c06c0", 
+        "EnsureTextureUploaded", 
         "FUN_004cec00", 
         "glCallList", 
         "glEndList", 
@@ -171439,7 +171439,6 @@
         "FUN_007f0244", 
         "FUN_008139a0", 
         "FUN_00814ef8", 
-        "FUN_0081e438", 
         "FUN_0081eba4", 
         "FUN_00825fe0", 
         "FUN_00826288", 
@@ -171447,7 +171446,8 @@
         "FUN_00826fa0", 
         "FUN_008272e0", 
         "FUN_00827688", 
-        "FUN_00827814"
+        "FUN_00827814", 
+        "RenderTerrainAndWaterPass"
       ], 
       "addr": "0085ab7c"
     }, 
@@ -173234,9 +173234,9 @@
         "FUN_00789008", 
         "FUN_007890a4", 
         "FUN_00789140", 
-        "FUN_0081c04c", 
         "FUN_0082f5cc", 
-        "FUN_00855dc4"
+        "FUN_00855dc4", 
+        "SetupWaterReflectionTexture"
       ], 
       "addr": "004afc34"
     }, 
@@ -173458,7 +173458,7 @@
         "FUN_00515e98", 
         "FUN_0073f45c", 
         "FUN_007a8fdc", 
-        "FUN_0081d88c"
+        "RenderTerrainMesh"
       ], 
       "addr": "004cd2f4"
     }, 
@@ -174103,12 +174103,12 @@
         "FUN_006d26b0", 
         "FUN_007f0244", 
         "FUN_008139a0", 
-        "FUN_0081e438", 
         "FUN_00825fe0", 
         "FUN_00826770", 
         "FUN_00826fa0", 
         "FUN_00827688", 
-        "FUN_0085abf8"
+        "FUN_0085abf8", 
+        "RenderTerrainAndWaterPass"
       ], 
       "addr": "0085aae4"
     }, 
@@ -174940,10 +174940,10 @@
         "FUN_007ff2e0", 
         "FUN_00810b70", 
         "FUN_0081c6c0", 
-        "FUN_0081d88c", 
         "FUN_0087e704", 
         "FUN_00890bdc", 
-        "RayCastTerrain"
+        "RayCastTerrain", 
+        "RenderTerrainMesh"
       ], 
       "addr": "004a3224"
     }, 
@@ -176068,7 +176068,7 @@
     "glTexParameterfv": {
       "callees": [], 
       "callers": [
-        "FUN_0081c04c"
+        "SetupWaterReflectionTexture"
       ], 
       "addr": "004afc44"
     }, 
@@ -176868,7 +176868,7 @@
       ], 
       "callers": [
         "FUN_007829a4", 
-        "FUN_0081e438"
+        "RenderTerrainAndWaterPass"
       ], 
       "addr": "0088fc48"
     }, 
@@ -178330,8 +178330,8 @@
         "FUN_004be068", 
         "FUN_004be398", 
         "FUN_004ec3f0", 
-        "FUN_0081c04c", 
-        "FUN_0081e7ec"
+        "FUN_0081e7ec", 
+        "SetupWaterReflectionTexture"
       ], 
       "addr": "004afe5c"
     }, 
@@ -179609,7 +179609,7 @@
     }, 
     "FUN_00855dc4": {
       "callees": [
-        "FUN_004c06c0", 
+        "EnsureTextureUploaded", 
         "FUN_004c0710", 
         "FUN_004c18c0", 
         "FUN_00855fd8", 
@@ -185711,7 +185711,6 @@
         "FUN_007db9c8", 
         "FUN_007de030", 
         "FUN_0081d3fc", 
-        "FUN_0081d88c", 
         "FUN_0082176c", 
         "FUN_00821bb8", 
         "FUN_008242a8", 
@@ -185731,7 +185730,8 @@
         "GetPlayerArmyFrontCenterDirToArmyByHandle", 
         "GetPlayerArmyFrontCenterDirToEnemyArmyByHandle", 
         "GetPlayerArmyHeightByHandle", 
-        "GetPlayerArmyWidthByHandle"
+        "GetPlayerArmyWidthByHandle", 
+        "RenderTerrainMesh"
       ], 
       "addr": "004a31fc"
     }, 
@@ -187584,7 +187584,7 @@
     }, 
     "FUN_004c98b8": {
       "callees": [
-        "FUN_004c06c0", 
+        "EnsureTextureUploaded", 
         "glEndList", 
         "glNewList"
       ], 
@@ -190309,8 +190309,8 @@
     }, 
     "FUN_0081a8e4": {
       "callees": [
-        "FUN_004c05a4", 
-        "FUN_004c06c0"
+        "EnsureTextureUploaded", 
+        "FUN_004c05a4"
       ], 
       "callers": [
         "FUN_00814ef8", 
@@ -191514,10 +191514,10 @@
         "FUN_007ff2e0", 
         "FUN_00815ba0", 
         "FUN_008168a4", 
-        "FUN_0081d88c", 
         "FUN_0087e704", 
         "FUN_00885958", 
         "FUN_00890b8c", 
+        "RenderTerrainMesh", 
         "ScreenToWorldRayCast"
       ], 
       "addr": "004a3418"
@@ -191908,7 +191908,7 @@
       ], 
       "callers": [
         "FUN_0081d3fc", 
-        "FUN_0081d88c"
+        "RenderTerrainMesh"
       ], 
       "addr": "0050f0bc"
     }, 
@@ -192607,7 +192607,7 @@
         "FUN_005811ec", 
         "FUN_00582914", 
         "FUN_005db3fc", 
-        "FUN_0081e438"
+        "RenderTerrainAndWaterPass"
       ], 
       "addr": "004afb34"
     }, 
@@ -196239,8 +196239,8 @@
         "FUN_0078b8a8", 
         "FUN_0079cad8", 
         "FUN_007b7d4c", 
-        "FUN_0081d88c", 
-        "FUN_0082bc98"
+        "FUN_0082bc98", 
+        "RenderTerrainMesh"
       ], 
       "addr": "004a59e8"
     }, 
@@ -199830,11 +199830,11 @@
         "FUN_007e5e64", 
         "FUN_00810b70", 
         "FUN_0081d3fc", 
-        "FUN_0081d88c", 
         "FUN_0082bc98", 
         "FUN_0082c86c", 
         "GetAngleToPosition", 
         "MapDrawCustomMaskCollisionInGameObject", 
+        "RenderTerrainMesh", 
         "VectorAngle"
       ], 
       "addr": "004a3528"
@@ -202297,7 +202297,7 @@
         "FUN_004a6bec"
       ], 
       "callers": [
-        "FUN_0081d88c"
+        "RenderTerrainMesh"
       ], 
       "addr": "0082b850"
     }, 
@@ -204655,7 +204655,6 @@
         "FUN_007cca84", 
         "FUN_007cef80", 
         "FUN_007cfed0", 
-        "FUN_0081d88c", 
         "FUN_0082abe0", 
         "FUN_0084f3f0", 
         "FUN_0084f640", 
@@ -204676,7 +204675,8 @@
         "FUN_0088f764", 
         "FUN_0088f778", 
         "FUN_0088f78c", 
-        "FUN_0088f7bc"
+        "FUN_0088f7bc", 
+        "RenderTerrainMesh"
       ], 
       "addr": "004a229c"
     }, 
@@ -205416,9 +205416,9 @@
         "FUN_00815ba0", 
         "FUN_008168a4", 
         "FUN_0081c638", 
-        "FUN_0081d88c", 
         "FUN_0082a7b4", 
-        "FUN_0084f2c4"
+        "FUN_0084f2c4", 
+        "RenderTerrainMesh"
       ], 
       "addr": "004a227c"
     }, 
@@ -206114,7 +206114,6 @@
         "FUN_008168a4", 
         "FUN_00816f70", 
         "FUN_0081ab9c", 
-        "FUN_0081c04c", 
         "FUN_0081c6c0", 
         "FUN_0082af0c", 
         "FUN_0084f2c4", 
@@ -206126,7 +206125,8 @@
         "FUN_00890c60", 
         "SetGUIElementVisibleProperties", 
         "SetLibActorDynamicUniformsDataByHandleByIndex", 
-        "SetTerrainColorData"
+        "SetTerrainColorData", 
+        "SetupWaterReflectionTexture"
       ], 
       "addr": "004a225c"
     }, 
@@ -211503,10 +211503,10 @@
         "FUN_00810b70", 
         "FUN_0081c638", 
         "FUN_0081c6c0", 
-        "FUN_0081d88c", 
         "FUN_00875664", 
         "FUN_00885958", 
-        "FUN_00885ae4"
+        "FUN_00885ae4", 
+        "RenderTerrainMesh"
       ], 
       "addr": "004a35f4"
     }, 
@@ -213746,10 +213746,10 @@
         "FUN_007cf588", 
         "FUN_00810b70", 
         "FUN_0081c6c0", 
-        "FUN_0081d88c", 
         "FUN_00875664", 
         "FUN_00885958", 
         "FUN_00885ae4", 
+        "RenderTerrainMesh", 
         "ScreenToWorldRayCast"
       ], 
       "addr": "004a238c"
@@ -215548,7 +215548,6 @@
         "FUN_0081197c", 
         "FUN_00811e70", 
         "FUN_00811ed4", 
-        "FUN_00811f68", 
         "FUN_00815868", 
         "FUN_00815ba0", 
         "FUN_00816258", 
@@ -215561,6 +215560,7 @@
         "GetMapMaxHeightInRect", 
         "GetMapMinHeightInRect", 
         "GetMapMinMaxHeightInRect", 
+        "GetWaterFieldHeightAtCell", 
         "TopologyGetDistValue", 
         "TopologyGetZoneIndex", 
         "TopologyUpdate"
@@ -217464,10 +217464,10 @@
       ], 
       "callers": [
         "FUN_0081d3fc", 
-        "FUN_0081d88c", 
         "FUN_0082b518", 
         "FUN_0082b594", 
-        "FUN_0082b65c"
+        "FUN_0082b65c", 
+        "RenderTerrainMesh"
       ], 
       "addr": "0050f524"
     }, 
@@ -221801,12 +221801,12 @@
         "FUN_007ff2e0", 
         "FUN_008028ec", 
         "FUN_0081c6c0", 
-        "FUN_0081d88c", 
         "FUN_0082a7b4", 
         "FUN_0082bbf0", 
         "FUN_00831410", 
         "FUN_0084f640", 
         "RayCastTerrain", 
+        "RenderTerrainMesh", 
         "ScreenToWorldRayCast"
       ], 
       "addr": "004a257c"
@@ -223777,7 +223777,6 @@
         "FUN_00813ac8", 
         "FUN_00813ff0", 
         "FUN_00814ef8", 
-        "FUN_0081e438", 
         "FUN_00822480", 
         "FUN_008575d4", 
         "FUN_00867dcc", 
@@ -223785,7 +223784,8 @@
         "FUN_00877478", 
         "FUN_008804a4", 
         "FUN_008890f0", 
-        "FUN_008891ac"
+        "FUN_008891ac", 
+        "RenderTerrainAndWaterPass"
       ], 
       "addr": "0088ef90"
     }, 
@@ -230300,6 +230300,7 @@
       "callees": [
         "CreateCompatibleDC", 
         "DeleteDC", 
+        "EnsureTextureUploaded", 
         "FUN_00405d84", 
         "FUN_00406134", 
         "FUN_00431678", 
@@ -230308,7 +230309,6 @@
         "FUN_00431a74", 
         "FUN_00431b18", 
         "FUN_004c05a4", 
-        "FUN_004c06c0", 
         "FUN_004c0710", 
         "FUN_0089e030", 
         "GetGlyphOutlineW", 
@@ -231927,6 +231927,7 @@
     "glPushMatrix": {
       "callees": [], 
       "callers": [
+        "DrawSceneObjectModel", 
         "FUN_004cbd38", 
         "FUN_004ce23c", 
         "FUN_004cec00", 
@@ -231937,7 +231938,6 @@
         "FUN_0053f830", 
         "FUN_00541270", 
         "FUN_00541310", 
-        "FUN_00553610", 
         "FUN_0055f5b0", 
         "FUN_005811ec", 
         "FUN_00581c48", 
@@ -231961,7 +231961,6 @@
         "FUN_00805300", 
         "FUN_00811468", 
         "FUN_008139a0", 
-        "FUN_0081d88c", 
         "FUN_0081e7ec", 
         "FUN_00826b30", 
         "FUN_00856530", 
@@ -231972,7 +231971,8 @@
         "FUN_00881260", 
         "FUN_00883fa4", 
         "FUN_00886cf0", 
-        "FUN_00887240"
+        "FUN_00887240", 
+        "RenderTerrainMesh"
       ], 
       "addr": "004afdcc"
     }, 
@@ -242470,7 +242470,6 @@
         "FUN_00813ac8", 
         "FUN_00813ff0", 
         "FUN_00814ef8", 
-        "FUN_0081e438", 
         "FUN_00822480", 
         "FUN_00856530", 
         "FUN_00875028", 
@@ -242478,7 +242477,8 @@
         "FUN_008804a4", 
         "FUN_00886cf0", 
         "FUN_008890f0", 
-        "FUN_008891ac"
+        "FUN_008891ac", 
+        "RenderTerrainAndWaterPass"
       ], 
       "addr": "0088efe8"
     }, 
@@ -247021,8 +247021,8 @@
         "FUN_005f28c8", 
         "FUN_005f2908", 
         "FUN_0081c6c0", 
-        "FUN_0081d88c", 
-        "FUN_00885cb0"
+        "FUN_00885cb0", 
+        "RenderTerrainMesh"
       ], 
       "addr": "004a2888"
     }, 
@@ -247081,8 +247081,8 @@
     }, 
     "FUN_00574a28": {
       "callees": [
+        "EnsureTextureUploaded", 
         "FUN_004c05a4", 
-        "FUN_004c06c0", 
         "FUN_0089e030", 
         "FUN_0089e0f0", 
         "_Collection_Create", 
@@ -249964,11 +249964,11 @@
         "FUN_008222c8"
       ], 
       "callers": [
-        "FUN_00811f68", 
         "FUN_0082176c", 
         "FUN_00821bb8", 
         "FUN_008233f4", 
-        "FUN_008238cc"
+        "FUN_008238cc", 
+        "GetWaterFieldHeightAtCell"
       ], 
       "addr": "0082229c"
     }, 
@@ -250169,7 +250169,7 @@
     }, 
     "FUN_004ed0d8": {
       "callees": [
-        "FUN_004c06c0", 
+        "EnsureTextureUploaded", 
         "glBindTexture"
       ], 
       "callers": [

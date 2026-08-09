@@ -59,6 +59,7 @@ struct AnsiStringHeader {
 inline const char* make_delphi_string(const char *src) {
     size_t len = strlen(src);
     char *blob = (char*)malloc(sizeof(AnsiStringHeader) + len + 1);
+    if (!blob) return nullptr;
     AnsiStringHeader *h = (AnsiStringHeader*)blob;
     h->refcount = -1;
     h->length   = (int32_t)len;
@@ -70,6 +71,7 @@ inline const char* make_delphi_string(const char *src) {
 // Удобный one-liner: эвал произвольного pascal-кода в worker-потоке.
 inline bool eval_pascal(const char *pascal_code) {
     const char *ds = make_delphi_string(pascal_code);
+    if (!ds) return false;
     return EvaluateCodeThread()(ds);
 }
 
@@ -120,6 +122,11 @@ inline bool safe_eval(const char *plugin_name, const char *script,
     // системный crash-dialog.
     size_t script_len = strlen(script);
     const char *ds = make_delphi_string(script);
+    if (!ds) {
+        c3::log_line("[%s] safe_eval: Delphi string allocation FAILED (script len=%zu)\n",
+                     plugin_name, script_len);
+        return false;
+    }
     DWORD t0 = GetTickCount();
     DWORD seh_code = 0;
     bool ok = _eval_with_seh(EvaluateCodeThread(), ds, &seh_code);

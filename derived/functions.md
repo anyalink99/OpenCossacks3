@@ -3,14 +3,14 @@
 Сгенерировано из `derived/named_functions.json` + `derived/function_categories.json` скриптом `tooling/BuildFunctionIndex.py`. **Не редактировать вручную.**
 
 - **Всего функций в exe:** 21059
-- **Названо:** 5770
-- **Анонимных (`FUN_xxxxxxxx`):** 15289
+- **Названо:** 5776
+- **Анонимных (`FUN_xxxxxxxx`):** 15283
 - **Покрытие именами:** 27.4%
 
 ## Содержание (по бакетам)
 
 - [`game/object`](#gameobject) — 932 функций
-- [`_imports/winapi`](#_importswinapi) — 879 функций
+- [`_imports/winapi`](#_importswinapi) — 885 функций
 - [`gui/element`](#guielement) — 155 функций
 - [`lan/public`](#lanpublic) — 90 функций
 - [`ai`](#ai) — 78 функций
@@ -1680,6 +1680,7 @@
 | `_StateMachine_GetStateByName` | `00863c3c` | 203 | 41 | 5 | anonymous-named: Lookup SM-state by name string. First short-circuits via current state index (sm.+0x24), then iterates… |
 | `_Stream_WriteBytes` | `005b4620` | 106 | 39 | 3 | anonymous-named: Core stream-write primitive. Takes (stream, data_ptr, length). Resizes via FUN_005b4334 if needed, cop… |
 | `GetAIRegionManager` | `00705de0` | 18 | 39 | 1 | anonymous-named: AIRegion collection. Returns AI manager submanager. Used by AIRegionDo*Objects (without handle param)… |
+| `EnsureTextureUploaded` | `004c06c0` | 78 | 38 | 2 | anonymous-named: Lazy GL texture upload for a TGLTexture-like object. If handle (param_1[2], i.e. +8) is 0 and a GL con… |
 | `_StateMachine_GetStateByIndex` | `00863aa0` | 39 | 35 | 2 | anonymous-named: Get state record by index. Returns ptr to state record. |
 | `_Stream_WriteUint32` | `005b4774` | 18 | 35 | 1 | anonymous-named: Write 4 bytes (Integer). Used by RecordCustomWriteInteger. |
 | `glVertex3fv` | `004afe9c` | 6 | 35 | 0 |  |
@@ -2154,6 +2155,7 @@
 | `DispatchMessageW` | `004088d4` | 6 | 1 | 0 |  |
 | `DragAcceptFiles` | `0043dc14` | 6 | 1 | 0 |  |
 | `DrawIcon` | `004088f4` | 6 | 1 | 0 |  |
+| `DrawSceneObjectModel` | `00553610` | 577 | 1 | 9 | anonymous-named: Per-object scene model draw dispatch. Branches on object type at +0x3b (type 3 => glPushMatrix + speci… |
 | `DrawTextA` | `00408914` | 6 | 1 | 0 |  |
 | `DrawTextW` | `0040891c` | 6 | 1 | 0 |  |
 | `EnableScrollBar` | `00408934` | 6 | 1 | 0 |  |
@@ -2220,6 +2222,7 @@
 | `GetTickCount` | `00401458` | 6 | 1 | 0 |  |
 | `GetTopWindow` | `00408b0c` | 6 | 1 | 0 |  |
 | `GetVersionExA` | `00408304` | 6 | 1 | 0 |  |
+| `GetWaterFieldHeightAtCell` | `00811f68` | 382 | 1 | 9 | anonymous-named: Computes the water-surface height at a topology cell by walking the water-field list (submanager+0x5c… |
 | `GetWindow` | `00408ab4` | 6 | 1 | 0 |  |
 | `GetWindowTextA` | `00408b44` | 6 | 1 | 0 |  |
 | `GetWindowTextLengthW` | `00408b54` | 6 | 1 | 0 |  |
@@ -2347,6 +2350,7 @@
 | `RegQueryInfoKeyA` | `004080ec` | 6 | 1 | 0 |  |
 | `RegSetValueExA` | `004080fc` | 6 | 1 | 0 |  |
 | `RemoveMenu` | `00408d04` | 6 | 1 | 0 |  |
+| `RenderTerrainMesh` | `0081d88c` | 2895 | 1 | 34 | anonymous-named: Main terrain mesh renderer (2895 bytes, 34 callees). Only caller: RenderTerrainAndWaterPass, invoked a… |
 | `ResumeThread` | `004083d4` | 6 | 1 | 0 |  |
 | `SafeArrayCreate` | `00418888` | 6 | 1 | 0 |  |
 | `ScreenToClient` | `00408d14` | 6 | 1 | 0 |  |
@@ -2374,6 +2378,7 @@
 | `SetScrollPos` | `00408dcc` | 6 | 1 | 0 |  |
 | `SetThreadLocale` | `00408414` | 6 | 1 | 0 |  |
 | `SetThreadPriority` | `0040841c` | 6 | 1 | 0 |  |
+| `SetupWaterReflectionTexture` | `0081c04c` | 858 | 1 | 15 | anonymous-named: Allocates + configures the planar-reflection texture object for the water surface (stored at renderMgr… |
 | `SetViewportExtEx` | `00408754` | 6 | 1 | 0 |  |
 | `SetViewportOrgEx` | `0040875c` | 6 | 1 | 0 |  |
 | `SetWindowExtEx` | `0040876c` | 6 | 1 | 0 |  |
@@ -2491,6 +2496,7 @@
 | `PlaySoundA` | `00512968` | 6 | 0 | 0 |  |
 | `PostMessageW` | `00408cac` | 6 | 0 | 0 |  |
 | `RegisterClipboardFormatA` | `00408cdc` | 6 | 0 | 0 |  |
+| `RenderTerrainAndWaterPass` | `0081e438` | 947 | 0 | 25 | anonymous-named: Top-level terrain+water render pass (called via vtable; 25 callees). When water reflection is enabled:… |
 | `select` | `005a2fb8` | 6 | 0 | 0 |  |
 | `SetBrushOrgEx` | `00408704` | 6 | 0 | 0 |  |
 | `SetPixelFormat` | `0040872c` | 6 | 0 | 0 |  |

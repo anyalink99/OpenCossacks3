@@ -4278,6 +4278,15 @@
     {
       "sub": "winapi", 
       "sub2": "", 
+      "body_size": 577, 
+      "top": "_imports", 
+      "name": "DrawSceneObjectModel", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "00553610"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
       "body_size": 6, 
       "top": "_imports", 
       "name": "DrawTextA", 
@@ -5084,6 +5093,15 @@
       "name": "EndPlayingCurrentScenario", 
       "rel_dir": "_misc/_misc", 
       "addr": "006acbc8"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 78, 
+      "top": "_imports", 
+      "name": "EnsureTextureUploaded", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "004c06c0"
     }, 
     {
       "sub": "winapi", 
@@ -23410,6 +23428,15 @@
       "addr": "006b2048"
     }, 
     {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 382, 
+      "top": "_imports", 
+      "name": "GetWaterFieldHeightAtCell", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "00811f68"
+    }, 
+    {
       "sub": "", 
       "sub2": "", 
       "body_size": 972, 
@@ -35956,6 +35983,24 @@
       "addr": "0060fb70"
     }, 
     {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 947, 
+      "top": "_imports", 
+      "name": "RenderTerrainAndWaterPass", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "0081e438"
+    }, 
+    {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 2895, 
+      "top": "_imports", 
+      "name": "RenderTerrainMesh", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "0081d88c"
+    }, 
+    {
       "sub": "", 
       "sub2": "", 
       "body_size": 93, 
@@ -46009,6 +46054,15 @@
       "addr": "006de920"
     }, 
     {
+      "sub": "winapi", 
+      "sub2": "", 
+      "body_size": 858, 
+      "top": "_imports", 
+      "name": "SetupWaterReflectionTexture", 
+      "rel_dir": "_imports/winapi", 
+      "addr": "0081c04c"
+    }, 
+    {
       "sub": "", 
       "sub2": "", 
       "body_size": 23, 
@@ -52022,7 +52076,7 @@
     "machine/queries": 11, 
     "reg": 10, 
     "player/progress": 21, 
-    "_imports/winapi": 879, 
+    "_imports/winapi": 885, 
     "group/action": 9, 
     "new": 8, 
     "camera/_misc": 68, 
@@ -52088,6 +52142,6 @@
     "gui/element", 
     "game/object/my"
   ], 
-  "total_named": 5770, 
+  "total_named": 5776, 
   "total_buckets": 146
 }
