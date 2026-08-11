@@ -19,6 +19,9 @@ QoL-опции которые комьюнити давно просит (50 000
 - **replay/**: однофайловый `c3replay.exe` со встроенным контроллером — внешний
   таймлайн для уже открытого реплея: play/pause, скорости, шаги и перемотка в
   обе стороны. Пользовательская инструкция и устройство: [`replay/README.md`](replay/README.md).
+- **agent/**: однофайловый `c3agent.exe` — локальный MCP-сервер для
+  непрерывного наблюдения и управления одиночным матчем без паузы. Инструменты,
+  ограничения и настройка клиента: [`agent/README.md`](agent/README.md).
 - **loader**: `c3patch.exe` — user-facing инжектор, читает `c3patch.ini`,
   инжектит все enabled-плагины в работающий cossacks.exe.
 - **plugins/give_resources**: настраиваемое количество стартовых ресурсов
@@ -37,7 +40,7 @@ build_all.bat
 
 Перебирает loader + все плагины, стейджит в `dist/`. После сборки в
 `dist/` лежит готовый к раздаче набор: `c3patch.exe`, `c3patch.ini`,
-`plugins/*.dll`, а также автономный однофайловый `c3replay.exe`.
+`plugins/*.dll`, а также автономные однофайловые `c3replay.exe` и `c3agent.exe`.
 
 Требования: MSVC 2022 Community с workload «Desktop development
 with C++» (нужен 32-bit cl.exe + mt.exe + vcvars32).

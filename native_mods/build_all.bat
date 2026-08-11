@@ -26,6 +26,11 @@ call "%ROOT%replay\build.bat"
 if errorlevel 1 ( echo FAILED: replay controller & exit /b 1 )
 
 echo.
+echo === Building live agent bridge (c3agent.exe) ===
+call "%ROOT%agent\build.bat"
+if errorlevel 1 ( echo FAILED: live agent bridge & exit /b 1 )
+
+echo.
 echo === Building plugins ===
 for /d %%P in ("%ROOT%plugins\*") do (
     if exist "%%P\build.bat" (
@@ -48,6 +53,7 @@ copy /y loader\c3patch.exe dist\c3patch.exe >nul
 copy /y gui\c3patch_gui.exe dist\c3patch_gui.exe >nul
 copy /y host\c3patch.dll dist\c3patch.dll >nul
 copy /y replay\gui\c3replay.exe dist\c3replay.exe >nul
+copy /y agent\server\c3agent.exe dist\c3agent.exe >nul
 if exist dist\replay_controller.dll del /q dist\replay_controller.dll
 copy /y c3patch.ini.example dist\c3patch.ini.example >nul
 if not exist dist\c3patch.ini copy /y c3patch.ini.example dist\c3patch.ini >nul

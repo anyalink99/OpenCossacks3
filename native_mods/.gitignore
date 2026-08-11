@@ -29,6 +29,15 @@ replay/controller/*.ilk
 replay/gui/*.obj
 replay/gui/*.pdb
 replay/gui/*.ilk
+agent/controller/*.obj
+agent/controller/*.exp
+agent/controller/*.lib
+agent/controller/*.pdb
+agent/controller/*.ilk
+agent/server/*.obj
+agent/server/*.res
+agent/server/*.pdb
+agent/server/*.ilk
 replay/tests/*.obj
 replay/tests/*.exe
 replay/tests/*.dll
@@ -43,6 +52,8 @@ dev/*.dll
 archive/*/*.dll
 replay/controller/*.dll
 replay/gui/*.exe
+agent/controller/*.dll
+agent/server/*.exe
 
 # dist/ — КОММИТИМ: это release-артефакты которые юзер скачивает
 # с github (через Releases или прямо из main). Не gitignore'им dist/.
