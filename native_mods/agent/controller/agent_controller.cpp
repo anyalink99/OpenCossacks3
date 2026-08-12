@@ -32,6 +32,16 @@ static volatile LONG g_state = c3agent::STATE_STARTING;
 static volatile LONG g_error = c3agent::C3A_OK;
 static volatile LONG g_supported_build = 1;
 static char g_message[256] = "Waiting for the Cossacks 3 engine";
+static c3agent::Command g_economy_policy = {};
+static bool g_economy_micro_enabled = false;
+static DWORD g_last_economy_micro_tick = 0;
+static DWORD g_last_build_queue_tick = 0;
+static std::vector<std::string> g_build_queue;
+static int32_t g_active_building = 0;
+static int32_t g_micro_primary_resource = 0;
+static int32_t g_micro_last_reassigned = 0;
+static int32_t g_micro_last_mine_upgrades = 0;
+static int32_t g_micro_last_claimed_mine = 0;
 
 struct MainThreadEvalRequest {
     const char *delphi;
@@ -171,6 +181,18 @@ static void read_basic_state(c3agent::Response *response) {
               _TRUNCATE);
 }
 
+static void fill_micro_response(c3agent::Response *response) {
+    if (!response) return;
+    response->micro_enabled = g_economy_micro_enabled ? 1 : 0;
+    response->micro_food_target = g_economy_policy.amount;
+    response->micro_primary_resource = g_micro_primary_resource;
+    response->micro_build_queue = (int32_t)g_build_queue.size();
+    response->micro_active_building = g_active_building;
+    response->micro_last_reassigned = g_micro_last_reassigned;
+    response->micro_last_mine_upgrades = g_micro_last_mine_upgrades;
+    response->micro_last_claimed_mine = g_micro_last_claimed_mine;
+}
+
 static void init_response(const c3agent::Command &command,
                           c3agent::Response *response) {
     memset(response, 0, sizeof(*response));
@@ -180,6 +202,7 @@ static void init_response(const c3agent::Command &command,
     response->request_id = command.request_id;
     response->player_index = -1;
     read_basic_state(response);
+    fill_micro_response(response);
 }
 
 static void fail_response(c3agent::Response *response, uint32_t error,
@@ -230,6 +253,9 @@ static bool validate_command(const c3agent::Command &command,
     case c3agent::CMD_GET_STATUS:
     case c3agent::CMD_GET_MACRO_STATUS:
     case c3agent::CMD_GET_EVENTS:
+    case c3agent::CMD_GET_MICRO_STATUS:
+    case c3agent::CMD_STOP_ECONOMY_MICRO:
+    case c3agent::CMD_CLEAR_BUILD_QUEUE:
         return true;
     case c3agent::CMD_GET_TERRITORY_STATUS:
         if (!finite_coordinate(command.x) || !finite_coordinate(command.z)) {
@@ -282,8 +308,27 @@ static bool validate_command(const c3agent::Command &command,
     case c3agent::CMD_OPTIMIZE_PEASANTS:
         if (command.amount < 0 || command.amount > 200 ||
             command.resource_type < 0 || command.resource_type > 100 ||
-            command.target_handle < 1 || command.target_handle > 25) {
+            command.target_handle < 1 || command.target_handle > 25 ||
+            (command.flags & ~(c3agent::COMMAND_FLAG_CONTINUOUS |
+                               c3agent::COMMAND_FLAG_AUTO_MINE_UPGRADES |
+                               c3agent::COMMAND_FLAG_AUTO_CLAIM_MINES)) != 0 ||
+            ((command.flags & c3agent::COMMAND_FLAG_AUTO_CLAIM_MINES) &&
+             (!finite_coordinate(command.radius) || command.radius < 10.0f ||
+              command.radius > 160.0f))) {
             strcpy_s(error, error_size, "Invalid Peasant optimizer policy");
+            return false;
+        }
+        return true;
+    case c3agent::CMD_ENQUEUE_BUILDING:
+        if (!valid_sid(command.sid) || command.amount < 1 || command.amount > 32 ||
+            is_mine_sid(command.sid)) {
+            strcpy_s(error, error_size, "A non-Mine building SID and count 1..32 are required");
+            return false;
+        }
+        return true;
+    case c3agent::CMD_BUILD_QUEUE_STEP:
+        if (command.target_handle <= 0 && !valid_sid(command.sid)) {
+            strcpy_s(error, error_size, "Queued construction needs an active handle or building SID");
             return false;
         }
         return true;
@@ -361,7 +406,7 @@ static bool validate_command(const c3agent::Command &command,
         return false;
     }
     if (command.type < c3agent::CMD_GET_STATUS ||
-        command.type > c3agent::CMD_GET_TERRITORY_STATUS) {
+        command.type > c3agent::CMD_BUILD_QUEUE_STEP) {
         strcpy_s(error, error_size, "Unknown command type");
         return false;
     }
@@ -897,19 +942,23 @@ static std::string build_action_script(const c3agent::Command &command,
         "upgplaceInd, upgid, i, j, dummyHnd, miscPlHnd, usage, resType, resultCode, capacity, "
         "insideCount, freeSlots, ring, dx, dz, otherPl, otherHnd, otherCount, k, scanGridX, scanGridY, "
         "goCount, mineAssigned, buildAssigned, foodAssigned, woodAssigned, stoneAssigned, foodCount, "
-        "takeCount, desiredWood, desiredStone, anchorHnd, millHnd, existingBuilders, cancelAmount : Integer; "
-        "var pobj, targetObj, pres, pInside : Pointer; var ok, allowed, canplace, found, threatened : Boolean; "
+        "takeCount, desiredWood, desiredStone, anchorHnd, millHnd, existingBuilders, cancelAmount, "
+        "countryCid, primaryRes, stoneUpgradeCount, mineUpgradesStarted, claimedMine, bestIndex, "
+        "claimHnd, claimRes, fieldId, fieldQueued, access, queueHasUpgrade, econUpgradesStarted : Integer; "
+        "var pobj, targetObj, pres, pInside : Pointer; var ok, allowed, canplace, found, threatened, woodBoost : Boolean; "
         "var buildX, buildZ, centerX, centerZ, candidateX, candidateZ, distX, distZ, "
-        "anchorX, anchorZ, millX, millZ, woodX, woodZ, stoneX, stoneZ : Float; "
+        "anchorX, anchorZ, millX, millZ, woodX, woodZ, stoneX, stoneZ, targetX, targetZ, "
+        "bestDist, currentDist, bestClaimDist, woodBestDist, stoneBestDist : Float; "
         "var list, workList, resList : TIntegerList; var squads : TPtrList; var sid, producerSid : String; "
         "begin plHnd := GetPlayerHandleInterfaceIO(); plInd := GetPlayerIndexByHandle(plHnd); "
-        "accepted := 0; resultHnd := 0; resType := 0; resultCode := 0; ok := false; allowed := false; ");
+        "accepted := 0; resultHnd := 0; resType := 0; resultCode := 0; primaryRes := 0; "
+        "mineUpgradesStarted := 0; claimedMine := 0; ok := false; allowed := false; ");
     std::string script(header);
     append_handle_validation(&script, command);
 
     // Optimizer scripts are intentionally self-contained and can be large.
     // Leave enough room so _snprintf_s cannot silently truncate valid DWS.
-    char action[32768];
+    char action[65536];
     switch (command.type) {
     case c3agent::CMD_GET_TERRITORY_STATUS:
         _snprintf_s(action, sizeof(action), _TRUNCATE,
@@ -1055,7 +1104,7 @@ static std::string build_action_script(const c3agent::Command &command,
             "capacity := gObjProp[TObj(targetObj).cid][TObj(targetObj).id].peasantabsorber+"
             "TObj(targetObj).individual.addpeasantabsorber; insideCount := 0; "
             "pInside := _misc_GetObjectArgData(%ld, gc_argunit_inside); if pInside<>nil then insideCount := TIntegerList(pInside).GetCount; "
-            "freeSlots := capacity-insideCount; if freeSlots<0 then freeSlots := 0; resultCode := 3; "
+            "freeSlots := capacity-insideCount-TObj(targetObj).insidereserved; if freeSlots<0 then freeSlots := 0; resultCode := 3; "
             "while list.GetCount>freeSlots do list.Delete(list.GetCount-1); accepted := list.GetCount; "
             "if (accepted>0) and (resType>0) then begin _player_OrderUnitsToGoInside(plInd, list, squads, %ld, true, true); "
             "resultHnd := %ld; ok := true; resultCode := 0; end; end; ",
@@ -1098,56 +1147,235 @@ static std::string build_action_script(const c3agent::Command &command,
     case c3agent::CMD_OPTIMIZE_PEASANTS:
         _snprintf_s(action, sizeof(action), _TRUNCATE,
             "mineAssigned := 0; buildAssigned := 0; foodAssigned := 0; woodAssigned := 0; stoneAssigned := 0; "
-            "anchorHnd := 0; millHnd := 0; foodCount := 0; goCount := GetPlayerGameObjectsCountByHandle(plHnd); "
+            "econUpgradesStarted := 0; anchorHnd := 0; millHnd := 0; countryCid := -1; "
+            "woodBoost := false; stoneUpgradeCount := 0; goCount := GetPlayerGameObjectsCountByHandle(plHnd); "
             "for i := 0 to goCount-1 do begin hnd := GetGameObjectHandleByIndex(i, plHnd); pobj := _unit_GetTObj(hnd); "
             "if pobj<>nil then begin usage := gObjProp[TObj(pobj).cid][TObj(pobj).id].usage; "
+            "if countryCid<0 then countryCid := TObj(pobj).cid; "
             "if gObjProp[TObj(pobj).cid][TObj(pobj).id].bbuilding then begin "
             "if TObj(pobj).bbuilt and ((usage=gc_obj_usage_storage) or (usage=gc_obj_usage_center)) and (anchorHnd=0) then anchorHnd := hnd; "
             "if TObj(pobj).bbuilt and (usage=gc_obj_usage_mill) and (millHnd=0) then millHnd := hnd; end "
-            "else if usage=gc_obj_usage_peasant then begin "
-            "if TObj(pobj).orders[0].itype=gc_obj_order_type_none then list.Add(hnd) "
-            "else if TObj(pobj).orders[0].itype=gc_obj_order_type_gainres then begin "
-            "if TObj(pobj).orders[0].info.restype=gc_resource_type_food then begin "
-            "if foodCount<%ld then foodCount := foodCount+1 else list.Add(hnd); end else list.Add(hnd); end; end; end; end; "
+            "else if (usage=gc_obj_usage_peasant) and ((TObj(pobj).orders[0].itype=gc_obj_order_type_none) or "
+            "(TObj(pobj).orders[0].itype=gc_obj_order_type_gainres)) then list.Add(hnd); end; end; "
+            "if countryCid>=0 then for k := 0 to gc_country_maxupgradecount-1 do "
+            "if gPlayer[plInd].upgstate[countryCid][k].done then begin "
+            "if (gCountry[countryCid].upgrade[k].itype=gc_upg_type_effectwoodperc) and "
+            "(gCountry[countryCid].upgrade[k].value>=100) then woodBoost := true; "
+            "if (gCountry[countryCid].upgrade[k].itype=gc_upg_type_effectstoneperc) and "
+            "(gCountry[countryCid].upgrade[k].value>=100) then stoneUpgradeCount := stoneUpgradeCount+1; end; "
+            "if stoneUpgradeCount>=2 then primaryRes := gc_resource_type_stone "
+            "else if woodBoost then primaryRes := gc_resource_type_wood else primaryRes := gc_resource_type_none; "
+
+            // Start the four mandatory economy lines (Mill Food, Academy Wood,
+            // Blacksmith fields, and both Academy Stone upgrades) as soon as
+            // their real access and resource checks permit it.
             "for i := 0 to goCount-1 do begin hnd := GetGameObjectHandleByIndex(i, plHnd); targetObj := _unit_GetTObj(hnd); "
             "if (targetObj<>nil) and TObj(targetObj).bbuilt and "
-            "(gObjProp[TObj(targetObj).cid][TObj(targetObj).id].usage=gc_obj_usage_mine) and (list.GetCount>0) then begin "
+            "gObjProp[TObj(targetObj).cid][TObj(targetObj).id].bbuilding then begin "
+            "cid := TObj(targetObj).cid; producerSid := gObjProp[cid][TObj(targetObj).id].sid; "
+            "upgplaceInd := _country_GetUpgradePlaceIndexBySID(cid, producerSid, false); queueHasUpgrade := 0; "
+            "for j := 0 to gc_obj_MaxOrderCount-1 do if TObj(targetObj).orders[j].itype=gc_obj_order_type_performupgrade then queueHasUpgrade := 1; "
+            "found := false; if (upgplaceInd>=0) and (queueHasUpgrade=0) then "
+            "for k := 0 to gc_country_upgradeplace_maxcount-1 do if not found then begin "
+            "sid := gCountry[cid].upgradeplace[upgplaceInd].upgrade[k]; if sid<>'' then begin "
+            "upgid := _country_GetUpgradeIndexByUpgradeID(cid, sid, false); allowed := false; "
+            "if upgid>=0 then begin usage := gCountry[cid].upgrade[upgid].itype; "
+            "if (usage=gc_upg_type_effectfood) and (gCountry[cid].upgrade[upgid].value>=140) then allowed := true; "
+            "if (usage=gc_upg_type_effectwoodperc) and (gCountry[cid].upgrade[upgid].value>=100) then allowed := true; "
+            "if (usage=gc_upg_type_fieldlifeperc) and (Round(gCountry[cid].upgrade[upgid].value)=100) then allowed := true; "
+            "if (usage=gc_upg_type_effectstoneperc) and (gCountry[cid].upgrade[upgid].value>=100) then allowed := true; "
+            "if allowed and (not gPlayer[plInd].upgstate[cid][upgid].done) and "
+            "(not gPlayer[plInd].upgstate[cid][upgid].inprogress) and gPlayer[plInd].upgstate[cid][upgid].enabled and "
+            "(_player_CheckAccessControlRequirements(plHnd, cid, sid)=gc_result_checkaccesscontrolreq_ok) and "
+            "_unit_CanApplyUpgradeCostBySID(plHnd, cid, sid) then begin workList.Clear; workList.Add(hnd); "
+            "if _unit_MakeUpgrade(plHnd, workList, upgid, true, true) then begin found := true; econUpgradesStarted := econUpgradesStarted+1; end; end; end; end; end; end; end; end; "
+
+            // Fill and cheaply expand every completed Mine. insidereserved is
+            // counted so repeated pulses do not over-order peasants in transit.
+            "for i := 0 to goCount-1 do begin hnd := GetGameObjectHandleByIndex(i, plHnd); targetObj := _unit_GetTObj(hnd); "
+            "if (targetObj<>nil) and TObj(targetObj).bbuilt and "
+            "(gObjProp[TObj(targetObj).cid][TObj(targetObj).id].usage=gc_obj_usage_mine) then begin "
             "capacity := gObjProp[TObj(targetObj).cid][TObj(targetObj).id].peasantabsorber+TObj(targetObj).individual.addpeasantabsorber; "
+            "if (%ld<>0) and (capacity<=5) then begin cid := TObj(targetObj).cid; producerSid := gObjProp[cid][TObj(targetObj).id].sid; "
+            "upgplaceInd := _country_GetUpgradePlaceIndexBySID(cid, producerSid, false); queueHasUpgrade := 0; "
+            "for j := 0 to gc_obj_MaxOrderCount-1 do if TObj(targetObj).orders[j].itype=gc_obj_order_type_performupgrade then queueHasUpgrade := 1; "
+            "found := false; if (upgplaceInd>=0) and (queueHasUpgrade=0) then "
+            "for k := 0 to gc_country_upgradeplace_maxcount-1 do if not found then begin sid := gCountry[cid].upgradeplace[upgplaceInd].upgrade[k]; "
+            "if sid<>'' then begin upgid := _country_GetUpgradeIndexByUpgradeID(cid, sid, false); if (upgid>=0) and "
+            "(gCountry[cid].upgrade[upgid].itype=gc_upg_type_single_inside_mine) and "
+            "(Round(gCountry[cid].upgrade[upgid].value)=5) and "
+            "(_player_CheckAccessControlRequirements(plHnd, cid, sid)=gc_result_checkaccesscontrolreq_ok) and "
+            "_unit_CanApplyUpgradeCostBySID(plHnd, cid, sid) then begin workList.Clear; workList.Add(hnd); "
+            "if _unit_MakeUpgrade(plHnd, workList, upgid, true, true) then begin found := true; mineUpgradesStarted := mineUpgradesStarted+1; end; end; end; end; end; end; "
             "insideCount := 0; pInside := _misc_GetObjectArgData(hnd, gc_argunit_inside); "
-            "if pInside<>nil then insideCount := TIntegerList(pInside).GetCount; freeSlots := capacity-insideCount; "
-            "workList.Clear; while (freeSlots>0) and (list.GetCount>0) do begin workList.Add(list.Get(list.GetCount-1)); "
-            "list.Delete(list.GetCount-1); freeSlots := freeSlots-1; mineAssigned := mineAssigned+1; end; "
+            "if pInside<>nil then insideCount := TIntegerList(pInside).GetCount; freeSlots := capacity-insideCount-TObj(targetObj).insidereserved; "
+            "targetX := GetGameObjectPositionXByHandle(hnd); targetZ := GetGameObjectPositionZByHandle(hnd); "
+            "workList.Clear; while (freeSlots>0) and (list.GetCount>0) do begin bestIndex := -1; bestDist := 1.0E30; "
+            "for j := 0 to list.GetCount-1 do begin distX := GetGameObjectPositionXByHandle(list.Get(j))-targetX; "
+            "distZ := GetGameObjectPositionZByHandle(list.Get(j))-targetZ; currentDist := distX*distX+distZ*distZ; "
+            "if currentDist<bestDist then begin bestDist := currentDist; bestIndex := j; end; end; "
+            "if bestIndex>=0 then begin workList.Add(list.Get(bestIndex)); list.Delete(bestIndex); "
+            "freeSlots := freeSlots-1; mineAssigned := mineAssigned+1; end else freeSlots := 0; end; "
             "if workList.GetCount>0 then _player_OrderUnitsToGoInside(plInd, workList, squads, hnd, true, true); end; end; "
+
+            // Use the geographically nearest available Peasants for every
+            // unfinished building, independent of their current resource.
             "for i := 0 to goCount-1 do begin hnd := GetGameObjectHandleByIndex(i, plHnd); targetObj := _unit_GetTObj(hnd); "
             "if (targetObj<>nil) and (not TObj(targetObj).bbuilt) and "
             "gObjProp[TObj(targetObj).cid][TObj(targetObj).id].bbuilding and (list.GetCount>0) then begin "
             "existingBuilders := 0; for j := 0 to goCount-1 do begin otherHnd := GetGameObjectHandleByIndex(j, plHnd); pobj := _unit_GetTObj(otherHnd); "
             "if (pobj<>nil) and (TObj(pobj).orders[0].itype=gc_obj_order_type_build) and "
             "(TObj(pobj).orders[0].info.trg=hnd) then existingBuilders := existingBuilders+1; end; "
+            "targetX := GetGameObjectPositionXByHandle(hnd); targetZ := GetGameObjectPositionZByHandle(hnd); "
             "workList.Clear; takeCount := %ld-existingBuilders; while (takeCount>0) and (list.GetCount>0) do begin "
-            "workList.Add(list.Get(list.GetCount-1)); list.Delete(list.GetCount-1); takeCount := takeCount-1; buildAssigned := buildAssigned+1; end; "
+            "bestIndex := -1; bestDist := 1.0E30; for j := 0 to list.GetCount-1 do begin "
+            "distX := GetGameObjectPositionXByHandle(list.Get(j))-targetX; distZ := GetGameObjectPositionZByHandle(list.Get(j))-targetZ; "
+            "currentDist := distX*distX+distZ*distZ; if currentDist<bestDist then begin bestDist := currentDist; bestIndex := j; end; end; "
+            "if bestIndex>=0 then begin workList.Add(list.Get(bestIndex)); list.Delete(bestIndex); takeCount := takeCount-1; "
+            "buildAssigned := buildAssigned+1; end else takeCount := 0; end; "
             "if workList.GetCount>0 then _player_OrderUnitsToBuild(workList, hnd, true, false, true); end; end; "
+
+            // Keep at most the requested Food workers. Construction may take
+            // them; the closest remaining candidates refill the quota.
+            "foodCount := 0; for i := list.GetCount-1 downto 0 do begin pobj := _unit_GetTObj(list.Get(i)); "
+            "if (pobj<>nil) and (TObj(pobj).orders[0].itype=gc_obj_order_type_gainres) and "
+            "(TObj(pobj).orders[0].info.restype=gc_resource_type_food) and (foodCount<%ld) then begin "
+            "foodCount := foodCount+1; list.Delete(i); end; end; "
             "if millHnd<>0 then begin millX := GetGameObjectPositionXByHandle(millHnd); millZ := GetGameObjectPositionZByHandle(millHnd); "
             "workList.Clear; takeCount := %ld-foodCount; while (takeCount>0) and (list.GetCount>0) do begin "
-            "workList.Add(list.Get(list.GetCount-1)); list.Delete(list.GetCount-1); takeCount := takeCount-1; foodAssigned := foodAssigned+1; end; "
+            "bestIndex := -1; bestDist := 1.0E30; for j := 0 to list.GetCount-1 do begin "
+            "distX := GetGameObjectPositionXByHandle(list.Get(j))-millX; distZ := GetGameObjectPositionZByHandle(list.Get(j))-millZ; "
+            "currentDist := distX*distX+distZ*distZ; if currentDist<bestDist then begin bestDist := currentDist; bestIndex := j; end; end; "
+            "if bestIndex>=0 then begin workList.Add(list.Get(bestIndex)); list.Delete(bestIndex); takeCount := takeCount-1; "
+            "foodAssigned := foodAssigned+1; end else takeCount := 0; end; "
             "if workList.GetCount>0 then _player_OrderUnitsListToGainRes(workList, millX, millZ, gc_resource_type_food, true); end; "
+
+            // Infinite field planting starts only after the mandatory Mill
+            // Food upgrade, so research can never sit behind an infinite queue.
+            "if (millHnd<>0) and (countryCid>=0) then begin found := false; for k := 0 to gc_country_maxupgradecount-1 do "
+            "if gPlayer[plInd].upgstate[countryCid][k].done and "
+            "(gCountry[countryCid].upgrade[k].itype=gc_upg_type_effectfood) and "
+            "(gCountry[countryCid].upgrade[k].value>=140) then found := true; "
+            "if found then begin targetObj := _unit_GetTObj(millHnd); cid := TObj(targetObj).cid; fieldId := _unit_ConvertObjSIDToID(cid, 'field'); "
+            "fieldQueued := 0; for j := 0 to gc_obj_MaxOrderCount-1 do if (TObj(targetObj).orders[j].itype=gc_obj_order_type_produce) and "
+            "(TObj(targetObj).orders[j].info.produceid=fieldId) then fieldQueued := 1; "
+            "if (fieldId>0) and (fieldQueued=0) then begin workList.Clear; workList.Add(millHnd); "
+            "_unit_ProduceUnit(plHnd, workList, cid, fieldId, gc_obj_order_produce_infinite, true, true, true); end; end; end; "
+
             "if anchorHnd<>0 then begin anchorX := GetGameObjectPositionXByHandle(anchorHnd); anchorZ := GetGameObjectPositionZByHandle(anchorHnd); "
-            "woodX := anchorX; woodZ := anchorZ; stoneX := anchorX; stoneZ := anchorZ; "
+            "woodX := anchorX; woodZ := anchorZ; stoneX := anchorX; stoneZ := anchorZ; woodBestDist := 1.0E30; stoneBestDist := 1.0E30; "
             "resList.Clear; _misc_MakeListEnvironmentInRadius(anchorX, anchorZ, 120, true, false, true, true, false, resList); "
             "for i := 0 to resList.GetCount-1 do begin pres := _res_GetTRes(resList.Get(i)); if pres<>nil then begin "
-            "if TRes(pres).itype=gc_resource_type_wood then begin woodX := GetGameObjectPositionXByHandle(resList.Get(i)); woodZ := GetGameObjectPositionZByHandle(resList.Get(i)); end "
-            "else if TRes(pres).itype=gc_resource_type_stone then begin stoneX := GetGameObjectPositionXByHandle(resList.Get(i)); stoneZ := GetGameObjectPositionZByHandle(resList.Get(i)); end; end; end; "
-            "desiredWood := (list.GetCount*%ld) div 100; desiredStone := list.GetCount-desiredWood; "
+            "targetX := GetGameObjectPositionXByHandle(resList.Get(i)); targetZ := GetGameObjectPositionZByHandle(resList.Get(i)); "
+            "distX := targetX-anchorX; distZ := targetZ-anchorZ; currentDist := distX*distX+distZ*distZ; "
+            "if (TRes(pres).itype=gc_resource_type_wood) and (currentDist<woodBestDist) then begin woodBestDist := currentDist; woodX := targetX; woodZ := targetZ; end "
+            "else if (TRes(pres).itype=gc_resource_type_stone) and (currentDist<stoneBestDist) then begin stoneBestDist := currentDist; stoneX := targetX; stoneZ := targetZ; end; end; end; "
+            "if primaryRes=gc_resource_type_wood then begin desiredWood := list.GetCount; desiredStone := 0; end "
+            "else if primaryRes=gc_resource_type_stone then begin desiredWood := 0; desiredStone := list.GetCount; end "
+            "else begin desiredWood := (list.GetCount*%ld) div 100; desiredStone := list.GetCount-desiredWood; end; "
             "workList.Clear; while (desiredWood>0) and (list.GetCount>0) do begin workList.Add(list.Get(list.GetCount-1)); "
             "list.Delete(list.GetCount-1); desiredWood := desiredWood-1; woodAssigned := woodAssigned+1; end; "
             "if workList.GetCount>0 then _player_OrderUnitsListToGainRes(workList, woodX, woodZ, gc_resource_type_wood, true); "
             "workList.Clear; while (desiredStone>0) and (list.GetCount>0) do begin workList.Add(list.Get(list.GetCount-1)); "
             "list.Delete(list.GetCount-1); desiredStone := desiredStone-1; stoneAssigned := stoneAssigned+1; end; "
-            "if workList.GetCount>0 then _player_OrderUnitsListToGainRes(workList, stoneX, stoneZ, gc_resource_type_stone, true); end; "
+            "if workList.GetCount>0 then _player_OrderUnitsListToGainRes(workList, stoneX, stoneZ, gc_resource_type_stone, true); "
+            "for i := 0 to goCount-1 do begin hnd := GetGameObjectHandleByIndex(i, plHnd); pobj := _unit_GetTObj(hnd); "
+            "if (pobj<>nil) and TObj(pobj).bbuilt and "
+            "(gObjProp[TObj(pobj).cid][TObj(pobj).id].usage=gc_obj_usage_center) and gObjProp[TObj(pobj).cid][TObj(pobj).id].bcansetrally then begin "
+            "if primaryRes=gc_resource_type_stone then begin if (not TObj(pobj).brally) or (Abs(TObj(pobj).rallyx-stoneX)>1) or "
+            "(Abs(TObj(pobj).rallyy-stoneZ)>1) then _unit_SetRallyPoint(hnd, stoneX, stoneZ, true, true); end "
+            "else if (not TObj(pobj).brally) or (Abs(TObj(pobj).rallyx-woodX)>1) or "
+            "(Abs(TObj(pobj).rallyy-woodZ)>1) then _unit_SetRallyPoint(hnd, woodX, woodZ, true, true); end; end; end; "
+
+            // Claim one safe, visible, unoccupied nearby deposit per pulse.
+            "if (%ld<>0) and (anchorHnd<>0) then begin resList.Clear; "
+            "_misc_MakeListEnvironmentInRadius(anchorX, anchorZ, %.3f, true, false, false, false, true, resList); "
+            "claimHnd := 0; bestClaimDist := 1.0E30; for i := 0 to resList.GetCount-1 do begin pres := _res_GetTRes(resList.Get(i)); "
+            "if (pres<>nil) and TRes(pres).brised and ((TRes(pres).itype=gc_resource_type_gold) or "
+            "(TRes(pres).itype=gc_resource_type_iron) or (TRes(pres).itype=gc_resource_type_coal)) then begin "
+            "targetX := GetGameObjectPositionXByHandle(resList.Get(i)); targetZ := GetGameObjectPositionZByHandle(resList.Get(i)); "
+            "allowed := false; if _misc_PosToScanGridIndices(targetX, targetZ, scanGridX, scanGridY) then "
+            "allowed := _misc_IsCorrectScanCellOwner(plInd, scanGridX, scanGridY); "
+            "threatened := false; if allowed then for otherPl := 0 to gc_MaxPlayerCount-1 do if (otherPl<>plInd) and "
+            "gMap.players[otherPl].bexists then begin otherHnd := GetPlayerHandleByIndex(otherPl); "
+            "if GetIsEnemyPlayersByHandle(plHnd,otherHnd) then begin otherCount := GetPlayerGameObjectsCountByHandle(otherHnd); "
+            "for k := 0 to otherCount-1 do begin hnd := GetGameObjectHandleByIndex(k,otherHnd); "
+            "if (not GetFOWEnable()) or (GetFOWLOSData(GetGameObjectPositionXByHandle(hnd),GetGameObjectPositionZByHandle(hnd))>0) then begin "
+            "distX := GetGameObjectPositionXByHandle(hnd)-targetX; distZ := GetGameObjectPositionZByHandle(hnd)-targetZ; "
+            "if distX*distX+distZ*distZ<1225 then threatened := true; end; end; end; end; "
+            "distX := targetX-anchorX; distZ := targetZ-anchorZ; currentDist := distX*distX+distZ*distZ; "
+            "if allowed and (not threatened) and (currentDist<bestClaimDist) then begin bestClaimDist := currentDist; claimHnd := resList.Get(i); end; end; end; "
+            "if claimHnd<>0 then begin pres := _res_GetTRes(claimHnd); claimRes := TRes(pres).itype; sid := ''; "
+            "case claimRes of gc_resource_type_gold: sid := 'eurgol'; gc_resource_type_iron: sid := 'euriro'; "
+            "gc_resource_type_coal: sid := 'eurcoa'; end; targetX := GetGameObjectPositionXByHandle(claimHnd); "
+            "targetZ := GetGameObjectPositionZByHandle(claimHnd); list.Clear; "
+            "for i := 0 to goCount-1 do begin hnd := GetGameObjectHandleByIndex(i, plHnd); pobj := _unit_GetTObj(hnd); "
+            "if (pobj<>nil) and (gObjProp[TObj(pobj).cid][TObj(pobj).id].usage=gc_obj_usage_peasant) and "
+            "((TObj(pobj).orders[0].itype=gc_obj_order_type_none) or (TObj(pobj).orders[0].itype=gc_obj_order_type_gainres)) then list.Add(hnd); end; "
+            "workList.Clear; takeCount := 25; while (takeCount>0) and (list.GetCount>0) do begin bestIndex := -1; bestDist := 1.0E30; "
+            "for j := 0 to list.GetCount-1 do begin distX := GetGameObjectPositionXByHandle(list.Get(j))-targetX; "
+            "distZ := GetGameObjectPositionZByHandle(list.Get(j))-targetZ; currentDist := distX*distX+distZ*distZ; "
+            "if currentDist<bestDist then begin bestDist := currentDist; bestIndex := j; end; end; if bestIndex>=0 then begin "
+            "workList.Add(list.Get(bestIndex)); list.Delete(bestIndex); takeCount := takeCount-1; end else takeCount := 0; end; "
+            "if workList.GetCount>0 then begin pobj := _unit_GetTObj(workList.Get(0)); cid := TObj(pobj).cid; "
+            "id := _unit_ConvertObjSIDToID(cid, sid); producerSid := 'eurgol'; "
+            "if (id>0) and (_player_CheckAccessControlRequirements(plHnd, cid, producerSid)=gc_result_checkaccesscontrolreq_ok) and "
+            "_unit_CanApplyCostByID(cid, id, plInd) then claimedMine := _player_ConstructBuildingList(plHnd, cid, sid, targetX, targetZ, workList, true, true); end; end; end; "
             "accepted := mineAssigned+buildAssigned+foodAssigned+woodAssigned+stoneAssigned; resultHnd := mineAssigned; "
-            "resType := buildAssigned; resultCode := list.GetCount; ok := true; ",
-            (long)command.amount, (long)command.target_handle,
-            (long)command.amount, (long)command.resource_type);
+            "resType := buildAssigned; resultCode := 0; ok := true; ",
+            (long)((command.flags & c3agent::COMMAND_FLAG_AUTO_MINE_UPGRADES) != 0),
+            (long)command.target_handle, (long)command.amount, (long)command.amount,
+            (long)command.resource_type,
+            (long)((command.flags & c3agent::COMMAND_FLAG_AUTO_CLAIM_MINES) != 0),
+            command.radius);
+        break;
+    case c3agent::CMD_BUILD_QUEUE_STEP:
+        _snprintf_s(action, sizeof(action), _TRUNCATE,
+            "resultCode := 0; targetObj := _unit_GetTObj(%ld); "
+            "if (targetObj<>nil) and (TObj(targetObj).pl=plInd) and (not TObj(targetObj).bbuilt) then begin "
+            "resultHnd := %ld; resultCode := 1; ok := true; end else begin sid := '%s'; "
+            "if sid='' then ok := true else begin anchorHnd := 0; countryCid := -1; goCount := GetPlayerGameObjectsCountByHandle(plHnd); "
+            "for i := 0 to goCount-1 do begin hnd := GetGameObjectHandleByIndex(i, plHnd); pobj := _unit_GetTObj(hnd); "
+            "if pobj<>nil then begin usage := gObjProp[TObj(pobj).cid][TObj(pobj).id].usage; "
+            "if TObj(pobj).bbuilt and gObjProp[TObj(pobj).cid][TObj(pobj).id].bbuilding and "
+            "((usage=gc_obj_usage_center) or (usage=gc_obj_usage_storage) or (usage=gc_obj_usage_mill)) and (anchorHnd=0) then anchorHnd := hnd; "
+            "if (usage=gc_obj_usage_peasant) and ((TObj(pobj).orders[0].itype=gc_obj_order_type_none) or "
+            "(TObj(pobj).orders[0].itype=gc_obj_order_type_gainres)) then begin list.Add(hnd); if countryCid<0 then countryCid := TObj(pobj).cid; end; end; end; "
+            "if (anchorHnd<>0) and (countryCid>=0) and (list.GetCount>0) then begin anchorX := GetGameObjectPositionXByHandle(anchorHnd); "
+            "anchorZ := GetGameObjectPositionZByHandle(anchorHnd); workList.Clear; takeCount := 25; "
+            "while (takeCount>0) and (list.GetCount>0) do begin bestIndex := -1; bestDist := 1.0E30; "
+            "for j := 0 to list.GetCount-1 do begin distX := GetGameObjectPositionXByHandle(list.Get(j))-anchorX; "
+            "distZ := GetGameObjectPositionZByHandle(list.Get(j))-anchorZ; currentDist := distX*distX+distZ*distZ; "
+            "if currentDist<bestDist then begin bestDist := currentDist; bestIndex := j; end; end; "
+            "if bestIndex>=0 then begin workList.Add(list.Get(bestIndex)); list.Delete(bestIndex); takeCount := takeCount-1; end else takeCount := 0; end; "
+            "pobj := _unit_GetTObj(workList.Get(0)); cid := TObj(pobj).cid; producerId := TObj(pobj).id; "
+            "producerSid := gObjProp[cid][producerId].sid; fixedInd := _country_GetFixedProduceIndexBySID(cid, producerSid, false); "
+            "id := _unit_ConvertObjSIDToID(cid, sid); resultCode := 3; if (id>0) and gObjProp[cid][id].bbuilding and "
+            "(gObjProp[cid][id].usage<>gc_obj_usage_mine) and (fixedInd>=0) and "
+            "(_country_GetFixedProduceBuildIndexBySID(cid, fixedInd, sid)>=0) and "
+            "(_player_CheckAccessControlRequirements(plHnd, cid, sid)=gc_result_checkaccesscontrolreq_ok) and "
+            "_unit_CanApplyCostByID(cid, id, plInd) then begin found := false; miscPlHnd := GetPlayerHandleByIndex(gc_playerind_misc); "
+            "usage := gObjProp[cid][id].usage; ring := 0; while (ring<=20) and (not found) do begin dx := -ring; "
+            "while (dx<=ring) and (not found) do begin dz := -ring; while (dz<=ring) and (not found) do begin "
+            "if (ring=0) or (Abs(dx)=ring) or (Abs(dz)=ring) then begin candidateX := Floor(anchorX)+0.5+dx; "
+            "candidateZ := Floor(anchorZ)+0.5+dz; if IsPositionInMapWorld(candidateX,0,candidateZ) then begin allowed := false; "
+            "if _misc_PosToScanGridIndices(candidateX,candidateZ,scanGridX,scanGridY) then "
+            "allowed := _misc_IsCorrectScanCellOwner(plInd,scanGridX,scanGridY); if allowed then begin "
+            "dummyHnd := _player_CreateConstructionDummyBySID(miscPlHnd,cid,sid,candidateX,candidateZ); canplace := false; "
+            "if dummyHnd<>0 then begin canplace := _misc_CanPlaceBuilding(dummyHnd,plInd,usage,candidateX,candidateZ, "
+            "gc_path_mincoldist,0.26,0.5,gc_path_minemincoldist,true); GameObjectDestroyByHandle(dummyHnd); end; "
+            "if canplace then begin found := true; buildX := candidateX; buildZ := candidateZ; end; end; end; end; "
+            "dz := dz+1; end; dx := dx+1; end; ring := ring+1; end; "
+            "if found then begin threatened := false; for otherPl := 0 to gc_MaxPlayerCount-1 do if (otherPl<>plInd) and "
+            "gMap.players[otherPl].bexists then begin otherHnd := GetPlayerHandleByIndex(otherPl); "
+            "if GetIsEnemyPlayersByHandle(plHnd,otherHnd) then begin otherCount := GetPlayerGameObjectsCountByHandle(otherHnd); "
+            "for k := 0 to otherCount-1 do begin hnd := GetGameObjectHandleByIndex(k,otherHnd); "
+            "if (not GetFOWEnable()) or (GetFOWLOSData(GetGameObjectPositionXByHandle(hnd),GetGameObjectPositionZByHandle(hnd))>0) then begin "
+            "distX := GetGameObjectPositionXByHandle(hnd)-buildX; distZ := GetGameObjectPositionZByHandle(hnd)-buildZ; "
+            "if distX*distX+distZ*distZ<1225 then threatened := true; end; end; end; end; "
+            "if not threatened then begin resultHnd := _player_ConstructBuildingList(plHnd,cid,sid,buildX,buildZ,workList,true,true); "
+            "if resultHnd<>0 then resultCode := 2; end; end; end; end; ok := true; end; end; ",
+            (long)command.target_handle, (long)command.target_handle, command.sid);
         break;
     case c3agent::CMD_BUILD_NEAR:
         _snprintf_s(action, sizeof(action), _TRUNCATE,
@@ -1238,8 +1466,10 @@ static std::string build_action_script(const c3agent::Command &command,
     char footer[1024];
     _snprintf_s(footer, sizeof(footer), _TRUNCATE,
         "fs := OpenFileWrite('%s'); if ok then "
-        "WriteString(fs, 'A|1|'+IntToStr(accepted)+'|'+IntToStr(resultHnd)+'|'+IntToStr(resType)+'|'+IntToStr(resultCode)) "
-        "else WriteString(fs, 'A|0|'+IntToStr(accepted)+'|'+IntToStr(resultHnd)+'|'+IntToStr(resType)+'|'+IntToStr(resultCode)); "
+        "WriteString(fs, 'A|1|'+IntToStr(accepted)+'|'+IntToStr(resultHnd)+'|'+IntToStr(resType)+'|'+IntToStr(resultCode)+'|' +"
+        "IntToStr(primaryRes)+'|'+IntToStr(mineUpgradesStarted)+'|'+IntToStr(claimedMine)) "
+        "else WriteString(fs, 'A|0|'+IntToStr(accepted)+'|'+IntToStr(resultHnd)+'|'+IntToStr(resType)+'|'+IntToStr(resultCode)+'|' +"
+        "IntToStr(primaryRes)+'|'+IntToStr(mineUpgradesStarted)+'|'+IntToStr(claimedMine)); "
         "CloseFile(fs); end;", path.c_str());
     script.append(footer);
     return script;
@@ -1430,6 +1660,9 @@ static bool parse_action(const std::vector<std::string> &records,
     response->result_handle = to_int(f[3]);
     if (f.size() >= 5) response->result_resource_type = to_int(f[4]);
     if (f.size() >= 6) response->result_code = to_int(f[5]);
+    if (f.size() >= 7) response->micro_primary_resource = to_int(f[6]);
+    if (f.size() >= 8) response->micro_last_mine_upgrades = to_int(f[7]);
+    if (f.size() >= 9) response->micro_last_claimed_mine = to_int(f[8]);
     return to_int(f[1]) != 0;
 }
 
@@ -1575,7 +1808,56 @@ static void handle_command(const c3agent::Command &command,
         }
         return;
     }
+    if (command.type == c3agent::CMD_GET_MICRO_STATUS) {
+        response->error_code = c3agent::C3A_OK;
+        strcpy_s(response->message, "Economy microcontroller status captured");
+        fill_micro_response(response);
+        return;
+    }
+    if (command.type == c3agent::CMD_STOP_ECONOMY_MICRO) {
+        g_economy_micro_enabled = false;
+        response->error_code = c3agent::C3A_OK;
+        strcpy_s(response->message, "Continuous economy microcontroller stopped");
+        fill_micro_response(response);
+        return;
+    }
+    if (command.type == c3agent::CMD_CLEAR_BUILD_QUEUE) {
+        g_build_queue.clear();
+        response->error_code = c3agent::C3A_OK;
+        strcpy_s(response->message, "Queued construction plan cleared");
+        fill_micro_response(response);
+        return;
+    }
+    if (command.type == c3agent::CMD_ENQUEUE_BUILDING) {
+        if (g_build_queue.size() + (size_t)command.amount > 256) {
+            response->error_code = c3agent::C3A_ERR_BAD_COMMAND;
+            strcpy_s(response->message, "Construction plan is limited to 256 queued buildings");
+            fill_micro_response(response);
+            return;
+        }
+        for (int32_t i = 0; i < command.amount; ++i)
+            g_build_queue.push_back(command.sid);
+        response->accepted_handles = (uint32_t)command.amount;
+        response->error_code = c3agent::C3A_OK;
+        strcpy_s(response->message, "Building appended to the persistent construction plan");
+        fill_micro_response(response);
+        return;
+    }
     execute_eval_command(command, response);
+    if (command.type == c3agent::CMD_OPTIMIZE_PEASANTS &&
+        response->error_code == c3agent::C3A_OK) {
+        if (command.flags & c3agent::COMMAND_FLAG_CONTINUOUS) {
+            g_economy_policy = command;
+            g_economy_policy.flags &= ~c3agent::COMMAND_FLAG_CONTINUOUS;
+            g_economy_micro_enabled = true;
+            g_last_economy_micro_tick = GetTickCount();
+        }
+        g_micro_primary_resource = response->micro_primary_resource;
+        g_micro_last_reassigned = (int32_t)response->accepted_handles;
+        g_micro_last_mine_upgrades = response->micro_last_mine_upgrades;
+        g_micro_last_claimed_mine = response->micro_last_claimed_mine;
+        fill_micro_response(response);
+    }
 }
 
 static bool create_pipe() {
@@ -1628,6 +1910,60 @@ static void service_pipe(bool *connected) {
     }
 }
 
+static void service_background_micro() {
+    DWORD now = GetTickCount();
+    if ((g_active_building || !g_build_queue.empty()) &&
+        now - g_last_build_queue_tick >= 750) {
+        c3agent::Command command = {};
+        command.magic = c3agent::PROTOCOL_MAGIC;
+        command.version = c3agent::PROTOCOL_VERSION;
+        command.size = sizeof(command);
+        command.type = c3agent::CMD_BUILD_QUEUE_STEP;
+        command.request_id = 0x70000000u | (now & 0x0fffffffu);
+        command.target_handle = g_active_building;
+        if (!g_build_queue.empty())
+            strncpy_s(command.sid, sizeof(command.sid),
+                      g_build_queue.front().c_str(), _TRUNCATE);
+        c3agent::Response response = {};
+        handle_command(command, &response);
+        if (response.error_code == c3agent::C3A_OK) {
+            if (response.result_code == 1) {
+                g_active_building = response.result_handle;
+            } else if (response.result_code == 2 && response.result_handle > 0) {
+                g_active_building = response.result_handle;
+                if (!g_build_queue.empty()) g_build_queue.erase(g_build_queue.begin());
+                c3::log_line("[c3agent] queued building started handle=%ld remaining=%zu\n",
+                             (long)g_active_building, g_build_queue.size());
+            } else if (response.result_code == 0 || response.result_code == 3) {
+                g_active_building = 0;
+            }
+        } else if (response.error_code != c3agent::C3A_ERR_NOT_IN_MATCH) {
+            c3::log_line("[c3agent] construction queue pulse failed: %s\n",
+                         response.message);
+        }
+        g_last_build_queue_tick = now;
+    }
+    if (g_economy_micro_enabled && now - g_last_economy_micro_tick >= 1500) {
+        c3agent::Command command = g_economy_policy;
+        command.magic = c3agent::PROTOCOL_MAGIC;
+        command.version = c3agent::PROTOCOL_VERSION;
+        command.size = sizeof(command);
+        command.request_id = 0x60000000u | (now & 0x0fffffffu);
+        c3agent::Response response = {};
+        handle_command(command, &response);
+        if (response.error_code == c3agent::C3A_OK) {
+            g_micro_primary_resource = response.micro_primary_resource;
+            g_micro_last_reassigned = (int32_t)response.accepted_handles;
+            g_micro_last_mine_upgrades = response.micro_last_mine_upgrades;
+            g_micro_last_claimed_mine = response.micro_last_claimed_mine;
+        } else if (response.error_code != c3agent::C3A_ERR_NOT_IN_MATCH) {
+            c3::log_line("[c3agent] economy micro pulse failed: %s\n",
+                         response.message);
+        }
+        g_last_economy_micro_tick = now;
+    }
+}
+
 static unsigned __stdcall worker_main(void*) {
     bool connected = false;
     if (!create_pipe()) {
@@ -1651,6 +1987,8 @@ static unsigned __stdcall worker_main(void*) {
             set_message("c3agent controller is ready");
             c3::log_line("[c3agent] engine initialized, live bridge ready\n");
         }
+        if (InterlockedCompareExchange(&g_state, 0, 0) == c3agent::STATE_READY)
+            service_background_micro();
     }
     if (g_pipe != INVALID_HANDLE_VALUE) {
         DisconnectNamedPipe(g_pipe);

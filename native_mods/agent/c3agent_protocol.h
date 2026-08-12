@@ -9,7 +9,7 @@
 namespace c3agent {
 
 static const uint32_t PROTOCOL_MAGIC = 0x33474143u; // "CAG3"
-static const uint32_t PROTOCOL_VERSION = 6;
+static const uint32_t PROTOCOL_VERSION = 7;
 static const uint32_t MAX_COMMAND_HANDLES = 256;
 static const uint32_t MAX_RESPONSE_UNITS = 192;
 static const uint32_t MAX_RESPONSE_PLAYERS = 8;
@@ -42,6 +42,17 @@ enum CommandType : uint32_t {
     CMD_ASSIST_CONSTRUCTION = 23,
     CMD_CANCEL_PRODUCTION = 24,
     CMD_OPTIMIZE_PEASANTS = 25,
+    CMD_GET_MICRO_STATUS = 26,
+    CMD_STOP_ECONOMY_MICRO = 27,
+    CMD_ENQUEUE_BUILDING = 28,
+    CMD_CLEAR_BUILD_QUEUE = 29,
+    CMD_BUILD_QUEUE_STEP = 30,
+};
+
+enum CommandFlags : uint32_t {
+    COMMAND_FLAG_CONTINUOUS = 1u << 0,
+    COMMAND_FLAG_AUTO_MINE_UPGRADES = 1u << 1,
+    COMMAND_FLAG_AUTO_CLAIM_MINES = 1u << 2,
 };
 
 enum ObserveScope : uint32_t {
@@ -202,6 +213,14 @@ struct Response {
     int32_t result_handle;
     int32_t result_resource_type;
     int32_t result_code;
+    int32_t micro_enabled;
+    int32_t micro_food_target;
+    int32_t micro_primary_resource;
+    int32_t micro_build_queue;
+    int32_t micro_active_building;
+    int32_t micro_last_reassigned;
+    int32_t micro_last_mine_upgrades;
+    int32_t micro_last_claimed_mine;
     int32_t game_mode;
     int32_t victory_state;
     int32_t population_used;
@@ -245,7 +264,7 @@ static_assert(sizeof(UnitState) == 168, "c3agent UnitState wire size changed");
 static_assert(sizeof(PlayerState) == 32, "c3agent PlayerState wire size changed");
 static_assert(sizeof(QueueState) == 84, "c3agent QueueState wire size changed");
 static_assert(sizeof(EventState) == 204, "c3agent EventState wire size changed");
-static_assert(sizeof(Response) == 42740, "c3agent Response wire size changed");
+static_assert(sizeof(Response) == 42772, "c3agent Response wire size changed");
 
 inline void make_pipe_name(uint32_t pid, char *out, uint32_t out_size) {
     if (!out || out_size == 0) return;

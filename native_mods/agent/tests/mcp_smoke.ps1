@@ -16,6 +16,8 @@ $requests = @(
     '{"jsonrpc":"2.0","id":8,"method":"tools/call","params":{"name":"execute_batch","arguments":{"commands":[]}}}'
     '{"jsonrpc":"2.0","id":9,"method":"tools/call","params":{"name":"optimize_peasants","arguments":{"max_builders":26}}}'
     '{"jsonrpc":"2.0","id":10,"method":"tools/call","params":{"name":"cancel_production","arguments":{"building_handles":[1],"unit_sid":"bad sid"}}}'
+    '{"jsonrpc":"2.0","id":11,"method":"tools/call","params":{"name":"optimize_peasants","arguments":{"claim_radius":161}}}'
+    '{"jsonrpc":"2.0","id":12,"method":"tools/call","params":{"name":"queue_building","arguments":{"building_sid":"eurgol"}}}'
 )
 
 $lines = @($requests | & $exe)
@@ -28,11 +30,11 @@ $messages = @($lines | ForEach-Object { $_ | ConvertFrom-Json })
 if ($messages[0].result.serverInfo.name -ne 'c3agent') {
     throw 'initialize response has the wrong server name'
 }
-if (@($messages[1].result.tools).Count -lt 24) {
+if (@($messages[1].result.tools).Count -lt 28) {
     throw 'tools/list returned an incomplete tool set'
 }
 $toolNames = @($messages[1].result.tools | ForEach-Object { $_.name })
-foreach ($requiredTool in @('macro_status', 'poll_events', 'territory_status', 'execute_batch', 'observe_queues', 'build_near', 'build_mine', 'fill_mine', 'assist_construction', 'optimize_peasants', 'cancel_production')) {
+foreach ($requiredTool in @('macro_status', 'economy_micro_status', 'stop_economy_micro', 'queue_building', 'clear_build_queue', 'poll_events', 'territory_status', 'execute_batch', 'observe_queues', 'build_near', 'build_mine', 'fill_mine', 'assist_construction', 'optimize_peasants', 'cancel_production')) {
     if ($requiredTool -notin $toolNames) { throw "tools/list is missing $requiredTool" }
 }
 if ($null -eq $messages[2].result) { throw 'ping did not return a result' }
@@ -56,6 +58,12 @@ if (-not $messages[8].result.isError) {
 }
 if (-not $messages[9].result.isError) {
     throw 'invalid cancellation SID was not rejected'
+}
+if (-not $messages[10].result.isError) {
+    throw 'invalid automatic Mine claim radius was not rejected'
+}
+if (-not $messages[11].result.isError) {
+    throw 'generic Mine SID entered the construction queue'
 }
 $attackTool = $messages[1].result.tools | Where-Object { $_.name -eq 'attack_units' }
 if ($attackTool.inputSchema.properties.handles.maxItems -ne 4096) {

@@ -402,7 +402,8 @@ enum PayloadKind {
     PAYLOAD_QUEUES,
     PAYLOAD_EVENTS,
     PAYLOAD_TERRITORY,
-    PAYLOAD_OPTIMIZE
+    PAYLOAD_OPTIMIZE,
+    PAYLOAD_MICRO
 };
 
 static const char *resource_name(int type) {
@@ -525,6 +526,11 @@ static std::string response_json(const c3agent::Response &response,
             << ",\"workers_inside\":" << response.mine_workers
             << ",\"capacity\":" << response.mine_capacity
             << ",\"free_slots\":" << (response.mine_capacity - response.mine_workers)
+            << "},\"microcontroller\":{\"enabled\":" << (response.micro_enabled ? "true" : "false")
+            << ",\"food_target\":" << response.micro_food_target
+            << ",\"primary_resource\":" << json_quote(resource_name(response.micro_primary_resource))
+            << ",\"queued_buildings\":" << response.micro_build_queue
+            << ",\"active_building\":" << response.micro_active_building
             << "},\"hazards\":{\"famine\":" << (response.famine ? "true" : "false")
             << ",\"mercenary_rebellion\":" << (response.rebellion ? "true" : "false")
             << ",\"under_attack\":"
@@ -738,7 +744,19 @@ static std::string response_json(const c3agent::Response &response,
         out << ",\"reassigned_peasants\":" << response.accepted_handles
             << ",\"sent_to_mines\":" << response.result_handle
             << ",\"sent_to_construction\":" << response.result_resource_type
-            << ",\"unassigned_candidates\":" << response.result_code;
+            << ",\"primary_resource\":" << json_quote(resource_name(response.micro_primary_resource))
+            << ",\"mine_upgrades_started\":" << response.micro_last_mine_upgrades
+            << ",\"claimed_mine_handle\":" << response.micro_last_claimed_mine
+            << ",\"continuous\":" << (response.micro_enabled ? "true" : "false");
+    } else if (payload_kind == PAYLOAD_MICRO) {
+        out << ",\"microcontroller\":{\"enabled\":" << (response.micro_enabled ? "true" : "false")
+            << ",\"food_target\":" << response.micro_food_target
+            << ",\"primary_resource\":" << json_quote(resource_name(response.micro_primary_resource))
+            << ",\"queued_buildings\":" << response.micro_build_queue
+            << ",\"active_building\":" << response.micro_active_building
+            << ",\"last_reassigned\":" << response.micro_last_reassigned
+            << ",\"last_mine_upgrades\":" << response.micro_last_mine_upgrades
+            << ",\"last_claimed_mine\":" << response.micro_last_claimed_mine << '}';
     } else if (response.accepted_handles || response.result_handle) {
         out << ",\"accepted_handles\":" << response.accepted_handles
             << ",\"result_handle\":" << response.result_handle;
@@ -865,6 +883,33 @@ static bool build_tool_command(const std::string &name, const Json *args,
         *payload_kind = PAYLOAD_MACRO;
         return true;
     }
+    if (name == "economy_micro_status" ||
+        name == "stop_economy_micro" ||
+        name == "clear_build_queue") {
+        command->type = name == "economy_micro_status"
+            ? c3agent::CMD_GET_MICRO_STATUS
+            : name == "stop_economy_micro"
+                ? c3agent::CMD_STOP_ECONOMY_MICRO
+                : c3agent::CMD_CLEAR_BUILD_QUEUE;
+        *payload_kind = PAYLOAD_MICRO;
+        return true;
+    }
+    if (name == "queue_building") {
+        command->type = c3agent::CMD_ENQUEUE_BUILDING;
+        *payload_kind = PAYLOAD_MICRO;
+        std::string sid;
+        double count = 1;
+        if (!string_arg(args, "building_sid", &sid, true, error) ||
+            !number_arg(args, "count", &count, false, error)) return false;
+        if (!valid_sid(sid) || is_mine_sid(sid) || !_finite(count) ||
+            floor(count) != count || count < 1 || count > 32) {
+            *error = "building_sid must be a non-Mine SID and count must be 1..32";
+            return false;
+        }
+        command->amount = (int32_t)count;
+        strncpy_s(command->sid, sizeof(command->sid), sid.c_str(), _TRUNCATE);
+        return true;
+    }
     if (name == "territory_status") {
         command->type = c3agent::CMD_GET_TERRITORY_STATUS;
         *payload_kind = PAYLOAD_TERRITORY;
@@ -965,21 +1010,32 @@ static bool build_tool_command(const std::string &name, const Json *args,
         command->type = c3agent::CMD_OPTIMIZE_PEASANTS;
         *payload_kind = PAYLOAD_OPTIMIZE;
         double food_workers = 20, wood_percent = 80, max_builders = 25;
+        double claim_radius = 100;
+        bool continuous = true, auto_mine_upgrades = true, auto_claim_mines = true;
         if (!number_arg(args, "food_workers", &food_workers, false, error) ||
             !number_arg(args, "wood_percent", &wood_percent, false, error) ||
-            !number_arg(args, "max_builders", &max_builders, false, error)) return false;
+            !number_arg(args, "max_builders", &max_builders, false, error) ||
+            !number_arg(args, "claim_radius", &claim_radius, false, error) ||
+            !bool_arg(args, "continuous", &continuous, false, error) ||
+            !bool_arg(args, "auto_mine_upgrades", &auto_mine_upgrades, false, error) ||
+            !bool_arg(args, "auto_claim_mines", &auto_claim_mines, false, error)) return false;
         if (!_finite(food_workers) || floor(food_workers) != food_workers ||
             food_workers < 0 || food_workers > 200 || !_finite(wood_percent) ||
             floor(wood_percent) != wood_percent || wood_percent < 0 ||
             wood_percent > 100 || !_finite(max_builders) ||
             floor(max_builders) != max_builders || max_builders < 1 ||
-            max_builders > 25) {
-            *error = "food_workers must be 0..200, wood_percent 0..100, and max_builders 1..25";
+            max_builders > 25 || !_finite(claim_radius) ||
+            claim_radius < 10 || claim_radius > 160) {
+            *error = "food_workers must be 0..200, wood_percent 0..100, max_builders 1..25, and claim_radius 10..160";
             return false;
         }
         command->amount = (int32_t)food_workers;
         command->resource_type = (int32_t)wood_percent;
         command->target_handle = (int32_t)max_builders;
+        command->radius = (float)claim_radius;
+        if (continuous) command->flags |= c3agent::COMMAND_FLAG_CONTINUOUS;
+        if (auto_mine_upgrades) command->flags |= c3agent::COMMAND_FLAG_AUTO_MINE_UPGRADES;
+        if (auto_claim_mines) command->flags |= c3agent::COMMAND_FLAG_AUTO_CLAIM_MINES;
         return true;
     }
     if (name == "assist_construction") {
@@ -1156,6 +1212,10 @@ static const char *tools_json() {
     return R"JSON({"tools":[
 {"name":"session_state","description":"Connect to the running Cossacks 3 process and report the live match, result, population, worker, Mine, player, and alert summary. The simulation is never paused.","inputSchema":{"type":"object","additionalProperties":false,"properties":{}}},
 {"name":"macro_status","description":"Read the compact economy and combat dashboard used for frequent macro decisions: population, idle Peasants, Mine occupancy, visible enemies, players, victory state, and actionable alerts.","inputSchema":{"type":"object","additionalProperties":false,"properties":{}}},
+{"name":"economy_micro_status","description":"Read the persistent native economy microcontroller policy, last worker allocation, automatic Mine work, and sequential construction queue state.","inputSchema":{"type":"object","additionalProperties":false,"properties":{}}},
+{"name":"stop_economy_micro","description":"Stop continuous native worker, field, Mine, and mandatory economy-upgrade management without clearing the construction queue.","inputSchema":{"type":"object","additionalProperties":false,"properties":{}}},
+{"name":"queue_building","description":"Append one or more non-Mine buildings to a persistent sequential construction plan. The controller waits for the active project to finish, picks the nearest 25 available Peasants regardless of gathered resource, then starts the next compact safe project.","inputSchema":{"type":"object","additionalProperties":false,"required":["building_sid"],"properties":{"building_sid":{"type":"string","pattern":"^[A-Za-z0-9_.-]+$"},"count":{"type":"integer","minimum":1,"maximum":32,"default":1}}}},
+{"name":"clear_build_queue","description":"Remove buildings that have not yet started from the persistent construction plan. An already active construction is not cancelled.","inputSchema":{"type":"object","additionalProperties":false,"properties":{}}},
 {"name":"poll_events","description":"Poll the engine's eight-slot UI notification buffer plus persistent famine, mercenary rebellion, resource income/upkeep, and recent attack alarm state. Call every 3-5 real seconds because ordinary UI messages live about eight seconds; repeated active messages keep the same event_key for deduplication.","inputSchema":{"type":"object","additionalProperties":false,"properties":{}}},
 {"name":"territory_status","description":"Query the engine's exact peace-time scan-grid ownership rule for a world position. safe_during_peace is the same check used by the game to decide whether crossing or constructing there is lethal.","inputSchema":{"type":"object","additionalProperties":false,"required":["x","z"],"properties":{"x":{"type":"number"},"z":{"type":"number"}}}},
 {"name":"execute_batch","description":"Execute up to 32 allow-listed MCP operations sequentially in one call and return every native result in order. Use this for precomputed opening steps and independent macro orders; handles are not substituted between steps, and the simulation keeps running.","inputSchema":{"type":"object","additionalProperties":false,"required":["commands"],"properties":{"commands":{"type":"array","minItems":1,"maxItems":32,"items":{"type":"object","additionalProperties":false,"required":["name","arguments"],"properties":{"name":{"type":"string"},"arguments":{"type":"object"}}}},"stop_on_error":{"type":"boolean","default":true}}}},
@@ -1174,7 +1234,7 @@ static const char *tools_json() {
 {"name":"build_mine","description":"Safely construct the correct Gold, Iron, or Coal Mine on a visible deposit handle. The Mine SID and exact position are derived from the deposit and cannot be forged.","inputSchema":{"type":"object","additionalProperties":false,"required":["worker_handles","deposit_handle"],"properties":{"worker_handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"deposit_handle":{"type":"integer","minimum":1}}}},
 {"name":"fill_mine","description":"Send only as many owned Peasants as there are currently free worker slots in an owned completed Mine. Returns the validated Mine resource type.","inputSchema":{"type":"object","additionalProperties":false,"required":["worker_handles","mine_handle"],"properties":{"worker_handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"mine_handle":{"type":"integer","minimum":1}}}},
 {"name":"assist_construction","description":"Attach up to 25 owned Peasants to an existing unfinished owned building through the native build order.","inputSchema":{"type":"object","additionalProperties":false,"required":["worker_handles","building_handle"],"properties":{"worker_handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"building_handle":{"type":"integer","minimum":1},"max_builders":{"type":"integer","minimum":1,"maximum":25,"default":25}}}},
-{"name":"optimize_peasants","description":"Controller-side worker dispatcher. Reassigns idle and non-Food gatherers in priority order: fill every owned completed Mine, attach up to 25 to unfinished buildings, maintain the requested Food workforce, then split the remainder between Wood and Stone.","inputSchema":{"type":"object","additionalProperties":false,"properties":{"food_workers":{"type":"integer","minimum":0,"maximum":200,"default":20},"wood_percent":{"type":"integer","minimum":0,"maximum":100,"default":80},"max_builders":{"type":"integer","minimum":1,"maximum":25,"default":25}}}},
+{"name":"optimize_peasants","description":"Run and normally enable the persistent native economy microcontroller. Every 1.5 seconds it takes the nearest Peasants from any ordinary resource for Mine vacancies and construction, caps Food at 20, returns finished builders to gathering, defaults new Peasants to Wood after the +100% Wood upgrade and to Stone after both Academy Stone upgrades, plants fields, starts mandatory economy research, cheaply upgrades every Mine to 10 places, and claims safe nearby deposits.","inputSchema":{"type":"object","additionalProperties":false,"properties":{"food_workers":{"type":"integer","minimum":0,"maximum":200,"default":20},"wood_percent":{"type":"integer","minimum":0,"maximum":100,"default":80},"max_builders":{"type":"integer","minimum":1,"maximum":25,"default":25},"continuous":{"type":"boolean","default":true},"auto_mine_upgrades":{"type":"boolean","default":true},"auto_claim_mines":{"type":"boolean","default":true},"claim_radius":{"type":"number","minimum":10,"maximum":160,"default":100}}}},
 {"name":"trade_resources","description":"Use an owned completed market to sell one resource and buy another through the game's normal dynamic exchange rates. Returns the bought amount.","inputSchema":{"type":"object","additionalProperties":false,"required":["market_handle","sell_resource","buy_resource","amount"],"properties":{"market_handle":{"type":"integer","minimum":1},"sell_resource":{"type":"string","enum":["food","wood","stone","gold","iron","coal"]},"buy_resource":{"type":"string","enum":["food","wood","stone","gold","iron","coal"]},"amount":{"type":"integer","minimum":1}}}},
 {"name":"set_rally_point","description":"Set the native rally point of owned completed town centers or production buildings. Peasants rallied onto a nearby resource automatically begin gathering it.","inputSchema":{"type":"object","additionalProperties":false,"required":["building_handles","x","z"],"properties":{"building_handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"x":{"type":"number"},"z":{"type":"number"}}}},
 {"name":"research","description":"Start an available normal upgrade by SID in one or more owned buildings of the matching type.","inputSchema":{"type":"object","additionalProperties":false,"required":["building_handles","upgrade_sid"],"properties":{"building_handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"upgrade_sid":{"type":"string","pattern":"^[A-Za-z0-9_.-]+$"}}}},
@@ -1307,8 +1367,8 @@ static void process_request(const Json &request) {
         if (requested && requested->type == Json::STRING) protocol = requested->string;
         send_result(*id, "{\"protocolVersion\":" + json_quote(protocol) +
             ",\"capabilities\":{\"tools\":{\"listChanged\":false}},"
-            "\"serverInfo\":{\"name\":\"c3agent\",\"version\":\"0.5.0\"},"
-            "\"instructions\":\"Controls an already running Cossacks 3 live match without pausing it. Read macro_status and poll_events frequently, use optimize_peasants to fill Mines and construction before gathering, query territory_status near the peace border, verify production through observe_queues, and use build_mine for deposits. Handles can become stale as units die.\"}");
+            "\"serverInfo\":{\"name\":\"c3agent\",\"version\":\"0.6.0\"},"
+            "\"instructions\":\"Controls an already running Cossacks 3 live match without pausing it. Enable optimize_peasants once for continuous native economy management, submit dependent building sequences with queue_building, read macro_status and poll_events frequently, audit military upgrades, query territory_status near the peace border, and verify production through observe_queues. Handles can become stale as units die.\"}");
         return;
     }
     if (method->string == "ping") { send_result(*id, "{}"); return; }
