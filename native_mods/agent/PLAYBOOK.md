@@ -16,8 +16,8 @@ game seconds and after every important event:
    repeated UI messages by `event_key`; persistent hazards must be handled on
    every cycle until clear.
 2. Act on critical alerts first: active attack/capture, famine, mercenary
-   rebellion, missing firing resources, population, idle Peasants, and empty
-   Mine slots.
+   rebellion, active peace time, missing firing resources, population, idle
+   Peasants, and empty Mine slots.
 3. Inspect relevant objects instead of paging the entire world when possible.
 4. After `produce` or `research`, call `observe_queues` on the affected
    buildings. "Accepted" only means that the command reached the simulation;
@@ -30,6 +30,27 @@ game seconds and after every important event:
 
 Never issue a second macro command from stale state merely because the first
 command returned successfully. Time advances during every observation.
+
+Use `execute_batch` for independent commands that were already decided from
+the same fresh observation. Commands execute in array order and every native
+result is returned. Do not batch a step that needs a handle or completion
+result produced by an earlier step; observe it before submitting the dependent
+stage.
+
+## Peace time and lethal borders
+
+- `macro_status.peace` and `poll_events.peace` are authoritative. C3Agent
+  normalizes the engine countdown to `seconds_remaining`.
+- Never issue an offensive order while `peace.active=true`. Protocol v5 also
+  rejects `attack_move` and `attack_units` as a final safety guard.
+- Before staging, gathering, setting a rally point, or constructing near a
+  border, call `territory_status` for the intended coordinate. It reads the
+  engine's `gScanGrid` owner and reports `safe_during_peace` using the same
+  ownership rule as the game.
+- Protocol v5 rejects movement, gathering, rally points, explicit buildings,
+  Mines, and `build_near` candidates beyond the exact lethal peace border.
+  This is a final guard, not a replacement for planning inside friendly space.
+- Cross only after both `peace.active=false` and `seconds_remaining=0`.
 
 ## Notifications and emergencies
 
@@ -62,6 +83,8 @@ The default economic opening is:
 3. Build a Storehouse, then a Market.
 4. Build the second Town Hall, trade genuine surplus resources when required,
    then build the third Town Hall.
+   Three Town Halls are the normal early-game ceiling. A fourth is a late-game
+   investment, not part of the standard opening.
 5. The instant each of the first three Town Halls completes, enable native
    infinite Peasant production in it. Do not wait for all three. Verify every
    Town Hall queue with `observe_queues`.
@@ -91,6 +114,9 @@ means lost work time even when it is technically safe.
   destination for unallocated Peasants, but split them across several forests.
 - Put a Storehouse close to each substantial forest/stone cluster. Prefer
   several working clusters over one congested cluster.
+- A remote gather order is incomplete until a nearby Storehouse or Town Hall
+  is verified. Prefer the cheap Storehouse instead of adding a fourth early
+  Town Hall merely as a drop-off point.
 - Reassign construction crews immediately after their building finishes.
 - Move Town Hall rally points as the economy changes. Do not leave all Town
   Halls pointed at an exhausted field.
@@ -100,6 +126,8 @@ means lost work time even when it is technically safe.
 - Never pass `eurgol`, `euriro`, or `eurcoa` to `build` or `build_near`.
 - Observe a visible ore deposit and call `build_mine` with its handle. The MCP
   derives the correct Gold/Iron/Coal Mine SID and exact position.
+- Gold deposits receive Gold Mines, Iron deposits Iron Mines, and Coal
+  deposits Coal Mines. Never substitute a type to obtain a preferred resource.
 - Build on all reasonably safe deposits, but do not send an undefended economy
   into visible enemy territory.
 - Call `macro_status` to see total occupied and available Mine slots. Use

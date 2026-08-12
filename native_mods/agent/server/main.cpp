@@ -400,7 +400,8 @@ enum PayloadKind {
     PAYLOAD_TRADE,
     PAYLOAD_MACRO,
     PAYLOAD_QUEUES,
-    PAYLOAD_EVENTS
+    PAYLOAD_EVENTS,
+    PAYLOAD_TERRITORY
 };
 
 static const char *resource_name(int type) {
@@ -432,6 +433,8 @@ static const char *action_result_name(int code) {
     case c3agent::ACTION_RESULT_ENEMY_THREAT: return "visible_enemy_within_35_cells";
     case c3agent::ACTION_RESULT_NO_FREE_MINE_SLOTS: return "mine_has_no_free_worker_slots";
     case c3agent::ACTION_RESULT_INVALID_DEPOSIT_OR_MINE: return "invalid_or_hidden_deposit_or_mine";
+    case c3agent::ACTION_RESULT_PEACE_MODE_ACTIVE: return "peace_mode_active_attack_rejected";
+    case c3agent::ACTION_RESULT_PEACE_BORDER_UNSAFE: return "peace_border_unsafe_command_rejected";
     default: return "none";
     }
 }
@@ -526,6 +529,8 @@ static std::string response_json(const c3agent::Response &response,
             << ",\"under_attack\":"
             << ((response.last_attack_time > response.event_clock &&
                  (response.alarm_event == 3 || response.alarm_event == 4)) ? "true" : "false")
+            << "},\"peace\":{\"active\":" << (response.peace_mode ? "true" : "false")
+            << ",\"seconds_remaining\":" << response.peace_time_remaining
             << "},\"resource_flow\":";
         append_resource_flow(&out, response);
         out << ",\"players\":[";
@@ -549,6 +554,11 @@ static std::string response_json(const c3agent::Response &response,
             out << json_quote("match_won"); alert = true;
         } else if (response.victory_state == 2) {
             out << json_quote("match_lost"); alert = true;
+        }
+        if (response.peace_mode) {
+            if (alert) out << ',';
+            out << json_quote("peace_time_active_do_not_cross_border_or_attack");
+            alert = true;
         }
         if (response.population_capacity > 0 &&
             response.population_used * 100 >= response.population_capacity * 80) {
@@ -690,6 +700,8 @@ static std::string response_json(const c3agent::Response &response,
             << (response.famine ? "true" : "false")
             << ",\"mercenary_rebellion\":" << (response.rebellion ? "true" : "false")
             << ",\"under_attack_or_capture\":" << (under_attack ? "true" : "false")
+            << "},\"peace\":{\"active\":" << (response.peace_mode ? "true" : "false")
+            << ",\"seconds_remaining\":" << response.peace_time_remaining
             << "},\"latest_alarm\":{\"active\":" << (active_alarm ? "true" : "false")
             << ",\"event\":" << json_quote(alarm_event_name(response.alarm_event))
             << ",\"event_id\":" << response.alarm_event
@@ -714,6 +726,10 @@ static std::string response_json(const c3agent::Response &response,
                 << ",\"allows_duplicates\":" << ((event.flags & 1) ? "true" : "false") << '}';
         }
         out << ']';
+    } else if (payload_kind == PAYLOAD_TERRITORY) {
+        out << ",\"position_owner_index\":" << response.result_handle
+            << ",\"safe_during_peace\":"
+            << (response.result_resource_type ? "true" : "false");
     } else if (payload_kind == PAYLOAD_TRADE) {
         out << ",\"accepted_handles\":" << response.accepted_handles
             << ",\"bought_amount\":" << response.result_handle;
@@ -841,6 +857,21 @@ static bool build_tool_command(const std::string &name, const Json *args,
     if (name == "session_state" || name == "macro_status") {
         command->type = c3agent::CMD_GET_MACRO_STATUS;
         *payload_kind = PAYLOAD_MACRO;
+        return true;
+    }
+    if (name == "territory_status") {
+        command->type = c3agent::CMD_GET_TERRITORY_STATUS;
+        *payload_kind = PAYLOAD_TERRITORY;
+        double x = 0, z = 0;
+        if (!number_arg(args, "x", &x, true, error) ||
+            !number_arg(args, "z", &z, true, error)) return false;
+        if (!_finite(x) || !_finite(z) || x <= -1000000.0 ||
+            x >= 1000000.0 || z <= -1000000.0 || z >= 1000000.0) {
+            *error = "Map coordinates are outside the supported range";
+            return false;
+        }
+        command->x = (float)x;
+        command->z = (float)z;
         return true;
     }
     if (name == "poll_events") {
@@ -1065,18 +1096,20 @@ static const char *tools_json() {
 {"name":"session_state","description":"Connect to the running Cossacks 3 process and report the live match, result, population, worker, Mine, player, and alert summary. The simulation is never paused.","inputSchema":{"type":"object","additionalProperties":false,"properties":{}}},
 {"name":"macro_status","description":"Read the compact economy and combat dashboard used for frequent macro decisions: population, idle Peasants, Mine occupancy, visible enemies, players, victory state, and actionable alerts.","inputSchema":{"type":"object","additionalProperties":false,"properties":{}}},
 {"name":"poll_events","description":"Poll the engine's eight-slot UI notification buffer plus persistent famine, mercenary rebellion, resource income/upkeep, and recent attack alarm state. Call every 3-5 real seconds because ordinary UI messages live about eight seconds; repeated active messages keep the same event_key for deduplication.","inputSchema":{"type":"object","additionalProperties":false,"properties":{}}},
+{"name":"territory_status","description":"Query the engine's exact peace-time scan-grid ownership rule for a world position. safe_during_peace is the same check used by the game to decide whether crossing or constructing there is lethal.","inputSchema":{"type":"object","additionalProperties":false,"required":["x","z"],"properties":{"x":{"type":"number"},"z":{"type":"number"}}}},
+{"name":"execute_batch","description":"Execute up to 32 allow-listed MCP operations sequentially in one call and return every native result in order. Use this for precomputed opening steps and independent macro orders; handles are not substituted between steps, and the simulation keeps running.","inputSchema":{"type":"object","additionalProperties":false,"required":["commands"],"properties":{"commands":{"type":"array","minItems":1,"maxItems":32,"items":{"type":"object","additionalProperties":false,"required":["name","arguments"],"properties":{"name":{"type":"string"},"arguments":{"type":"object"}}}},"stop_on_error":{"type":"boolean","default":true}}}},
 {"name":"observe_units","description":"Read a paginated live snapshot. Enemy units are returned only while currently visible through fog of war. The game keeps running during observation.","inputSchema":{"type":"object","additionalProperties":false,"properties":{"scope":{"type":"string","enum":["own","visible_enemies","own_and_visible_enemies"],"default":"own_and_visible_enemies"},"offset":{"type":"integer","minimum":0,"default":0},"limit":{"type":"integer","minimum":1,"maximum":192,"default":192}}}},
 {"name":"observe_resources","description":"Find currently fog-visible food, wood, stone, gold, iron, and coal nodes around a world position while the simulation keeps running.","inputSchema":{"type":"object","additionalProperties":false,"required":["x","z"],"properties":{"x":{"type":"number"},"z":{"type":"number"},"radius":{"type":"number","exclusiveMinimum":0,"maximum":500,"default":80},"offset":{"type":"integer","minimum":0,"default":0},"limit":{"type":"integer","minimum":1,"maximum":192,"default":192}}}},
 {"name":"available_options","description":"List the normal build or production options, current access state, costs, and build time for one owned worker or production building.","inputSchema":{"type":"object","additionalProperties":false,"required":["producer_handle"],"properties":{"producer_handle":{"type":"integer","minimum":1}}}},
 {"name":"available_upgrades","description":"List the normal research options, localized names, effects, access state, costs, and duration for one owned research building.","inputSchema":{"type":"object","additionalProperties":false,"required":["building_handle"],"properties":{"building_handle":{"type":"integer","minimum":1}}}},
 {"name":"observe_queues","description":"Inspect the actual native production and research queues of up to sixteen owned buildings, including finite/infinite amount, progress, queue occupancy, and detected block reason.","inputSchema":{"type":"object","additionalProperties":false,"required":["building_handles"],"properties":{"building_handles":{"type":"array","minItems":1,"maxItems":16,"items":{"type":"integer","minimum":1}}}}},
-{"name":"move_units","description":"Issue a normal movement order to owned unit handles while the match continues.","inputSchema":{"type":"object","additionalProperties":false,"required":["handles","x","z"],"properties":{"handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"x":{"type":"number"},"z":{"type":"number"}}}},
+{"name":"move_units","description":"Issue a normal movement order to owned unit handles while the match continues. During peace, exact scan-grid border checks reject lethal destinations.","inputSchema":{"type":"object","additionalProperties":false,"required":["handles","x","z"],"properties":{"handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"x":{"type":"number"},"z":{"type":"number"}}}},
 {"name":"attack_move","description":"Issue an attack-move order to owned units at world coordinates.","inputSchema":{"type":"object","additionalProperties":false,"required":["handles","x","z"],"properties":{"handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"x":{"type":"number"},"z":{"type":"number"}}}},
 {"name":"attack_units","description":"Order owned units to attack a currently valid enemy handle.","inputSchema":{"type":"object","additionalProperties":false,"required":["handles","target_handle"],"properties":{"handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"target_handle":{"type":"integer","minimum":1}}}},
 {"name":"gather","description":"Order owned workers to find and gather a resource near world coordinates.","inputSchema":{"type":"object","additionalProperties":false,"required":["handles","resource","x","z"],"properties":{"handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"resource":{"type":"string","enum":["food","wood","stone","gold","iron","coal"]},"x":{"type":"number"},"z":{"type":"number"}}}},
 {"name":"produce","description":"Queue a finite count or enable the game's native infinite production for a unit in owned production buildings.","inputSchema":{"type":"object","additionalProperties":false,"required":["building_handles","unit_sid"],"properties":{"building_handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"unit_sid":{"type":"string","pattern":"^[A-Za-z0-9_.-]+$"},"count":{"type":"integer","minimum":1,"maximum":1000,"default":1},"infinite":{"type":"boolean","default":false}}}},
 {"name":"build","description":"Construct a non-Mine building at explicit coordinates after the same native collision and placement check used by the normal UI. Returns the new building handle only when actually created.","inputSchema":{"type":"object","additionalProperties":false,"required":["worker_handles","building_sid","x","z"],"properties":{"worker_handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"building_sid":{"type":"string","pattern":"^[A-Za-z0-9_]+$"},"x":{"type":"number"},"z":{"type":"number"}}}},
-{"name":"build_near","description":"Find the nearest legal compact non-Mine building site around the selected workers using the native placement check. Rejects a site within 35 cells of a visible enemy to avoid undefended economic construction in enemy territory.","inputSchema":{"type":"object","additionalProperties":false,"required":["worker_handles","building_sid"],"properties":{"worker_handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"building_sid":{"type":"string","pattern":"^[A-Za-z0-9_]+$"},"search_radius":{"type":"integer","minimum":1,"maximum":40,"default":20}}}},
+{"name":"build_near","description":"Find the nearest legal compact non-Mine building site around the selected workers using native placement and exact peace-border checks. Rejects a site within 35 cells of a visible enemy.","inputSchema":{"type":"object","additionalProperties":false,"required":["worker_handles","building_sid"],"properties":{"worker_handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"building_sid":{"type":"string","pattern":"^[A-Za-z0-9_]+$"},"search_radius":{"type":"integer","minimum":1,"maximum":40,"default":20}}}},
 {"name":"build_mine","description":"Safely construct the correct Gold, Iron, or Coal Mine on a visible deposit handle. The Mine SID and exact position are derived from the deposit and cannot be forged.","inputSchema":{"type":"object","additionalProperties":false,"required":["worker_handles","deposit_handle"],"properties":{"worker_handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"deposit_handle":{"type":"integer","minimum":1}}}},
 {"name":"fill_mine","description":"Send only as many owned Peasants as there are currently free worker slots in an owned completed Mine. Returns the validated Mine resource type.","inputSchema":{"type":"object","additionalProperties":false,"required":["worker_handles","mine_handle"],"properties":{"worker_handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"mine_handle":{"type":"integer","minimum":1}}}},
 {"name":"trade_resources","description":"Use an owned completed market to sell one resource and buy another through the game's normal dynamic exchange rates. Returns the bought amount.","inputSchema":{"type":"object","additionalProperties":false,"required":["market_handle","sell_resource","buy_resource","amount"],"properties":{"market_handle":{"type":"integer","minimum":1},"sell_resource":{"type":"string","enum":["food","wood","stone","gold","iron","coal"]},"buy_resource":{"type":"string","enum":["food","wood","stone","gold","iron","coal"]},"amount":{"type":"integer","minimum":1}}}},
@@ -1133,8 +1166,8 @@ static void process_request(const Json &request) {
         if (requested && requested->type == Json::STRING) protocol = requested->string;
         send_result(*id, "{\"protocolVersion\":" + json_quote(protocol) +
             ",\"capabilities\":{\"tools\":{\"listChanged\":false}},"
-            "\"serverInfo\":{\"name\":\"c3agent\",\"version\":\"0.3.0\"},"
-            "\"instructions\":\"Controls an already running Cossacks 3 live match without pausing it. Read macro_status and poll_events frequently, verify production through observe_queues, use build_near for compact safe construction, and use build_mine instead of generic build for deposits. Handles can become stale as units die.\"}");
+            "\"serverInfo\":{\"name\":\"c3agent\",\"version\":\"0.4.0\"},"
+            "\"instructions\":\"Controls an already running Cossacks 3 live match without pausing it. Read macro_status and poll_events frequently, query territory_status when planning near the peace border, verify production through observe_queues, use build_near for compact safe construction, and use build_mine instead of generic build for deposits. Handles can become stale as units die.\"}");
         return;
     }
     if (method->string == "ping") { send_result(*id, "{}"); return; }
@@ -1147,6 +1180,72 @@ static void process_request(const Json &request) {
     const Json *name = params ? params->get("name") : nullptr;
     if (!name || name->type != Json::STRING) {
         send_error(id, -32602, "tools/call requires a tool name");
+        return;
+    }
+    if (name->string == "execute_batch") {
+        const Json *args = arguments_of(request);
+        const Json *commands = args ? args->get("commands") : nullptr;
+        if (!commands || commands->type != Json::ARRAY || commands->array.empty() ||
+            commands->array.size() > 32) {
+            send_tool_result(*id,
+                "{\"ok\":false,\"message\":\"commands must contain 1..32 operations\"}", true);
+            return;
+        }
+        bool stop_on_error = true;
+        const Json *stop = args->get("stop_on_error");
+        if (stop) {
+            if (stop->type != Json::BOOL) {
+                send_tool_result(*id,
+                    "{\"ok\":false,\"message\":\"stop_on_error must be boolean\"}", true);
+                return;
+            }
+            stop_on_error = stop->boolean;
+        }
+        std::ostringstream batch;
+        batch << "{\"ok\":true,\"requested\":" << commands->array.size()
+              << ",\"executed\":";
+        std::ostringstream results;
+        results << '[';
+        size_t executed = 0;
+        bool all_ok = true;
+        for (size_t i = 0; i < commands->array.size(); ++i) {
+            const Json &item = commands->array[i];
+            const Json *inner_name = item.get("name");
+            const Json *inner_args = item.get("arguments");
+            std::string inner_error;
+            c3agent::Command inner_command = {};
+            c3agent::Response inner_response = {};
+            PayloadKind inner_payload = PAYLOAD_STATUS;
+            bool valid = item.type == Json::OBJECT && inner_name &&
+                inner_name->type == Json::STRING && inner_name->string != "execute_batch" &&
+                inner_args && inner_args->type == Json::OBJECT &&
+                build_tool_command(inner_name->string, inner_args, &inner_command,
+                                   &inner_payload, &inner_error);
+            bool requested = valid &&
+                g_runtime.request(&inner_command, &inner_response, &inner_error);
+            bool ok = requested && inner_response.error_code == c3agent::C3A_OK;
+            if (executed) results << ',';
+            results << "{\"index\":" << i << ",\"name\":"
+                    << json_quote(inner_name && inner_name->type == Json::STRING
+                                      ? inner_name->string : "")
+                    << ",\"ok\":" << (ok ? "true" : "false")
+                    << ",\"response\":";
+            if (requested) results << response_json(inner_response, inner_payload);
+            else results << "{\"ok\":false,\"message\":" << json_quote(inner_error) << '}';
+            results << '}';
+            ++executed;
+            if (!ok) {
+                all_ok = false;
+                if (stop_on_error) break;
+            }
+        }
+        results << ']';
+        batch << executed << ",\"stopped_early\":"
+              << (executed < commands->array.size() ? "true" : "false")
+              << ",\"results\":" << results.str() << '}';
+        std::string payload = batch.str();
+        if (!all_ok) payload.replace(6, 4, "false");
+        send_tool_result(*id, payload, !all_ok);
         return;
     }
     c3agent::Command command = {};

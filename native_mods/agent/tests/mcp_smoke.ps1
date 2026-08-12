@@ -13,6 +13,7 @@ $requests = @(
     '{"jsonrpc":"2.0","id":5,"method":"tools/call","params":{"name":"trade_resources","arguments":{"market_handle":1,"sell_resource":"wood","buy_resource":"wood","amount":100}}}'
     '{"jsonrpc":"2.0","id":6,"method":"tools/call","params":{"name":"build","arguments":{"worker_handles":[1],"building_sid":"eurgol","x":0,"z":0}}}'
     '{"jsonrpc":"2.0","id":7,"method":"tools/call","params":{"name":"build_mine","arguments":{"worker_handles":[1],"deposit_handle":0}}}'
+    '{"jsonrpc":"2.0","id":8,"method":"tools/call","params":{"name":"execute_batch","arguments":{"commands":[]}}}'
 )
 
 $lines = @($requests | & $exe)
@@ -29,7 +30,7 @@ if (@($messages[1].result.tools).Count -lt 21) {
     throw 'tools/list returned an incomplete tool set'
 }
 $toolNames = @($messages[1].result.tools | ForEach-Object { $_.name })
-foreach ($requiredTool in @('macro_status', 'poll_events', 'observe_queues', 'build_near', 'build_mine', 'fill_mine')) {
+foreach ($requiredTool in @('macro_status', 'poll_events', 'territory_status', 'execute_batch', 'observe_queues', 'build_near', 'build_mine', 'fill_mine')) {
     if ($requiredTool -notin $toolNames) { throw "tools/list is missing $requiredTool" }
 }
 if ($null -eq $messages[2].result) { throw 'ping did not return a result' }
@@ -44,5 +45,8 @@ if (-not $messages[5].result.isError) {
 }
 if (-not $messages[6].result.isError) {
     throw 'invalid deposit handle was not rejected'
+}
+if (-not $messages[7].result.isError) {
+    throw 'empty command batch was not rejected'
 }
 Write-Host 'c3agent MCP smoke test OK'
