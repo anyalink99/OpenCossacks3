@@ -401,7 +401,8 @@ enum PayloadKind {
     PAYLOAD_MACRO,
     PAYLOAD_QUEUES,
     PAYLOAD_EVENTS,
-    PAYLOAD_TERRITORY
+    PAYLOAD_TERRITORY,
+    PAYLOAD_OPTIMIZE
 };
 
 static const char *resource_name(int type) {
@@ -733,6 +734,11 @@ static std::string response_json(const c3agent::Response &response,
     } else if (payload_kind == PAYLOAD_TRADE) {
         out << ",\"accepted_handles\":" << response.accepted_handles
             << ",\"bought_amount\":" << response.result_handle;
+    } else if (payload_kind == PAYLOAD_OPTIMIZE) {
+        out << ",\"reassigned_peasants\":" << response.accepted_handles
+            << ",\"sent_to_mines\":" << response.result_handle
+            << ",\"sent_to_construction\":" << response.result_resource_type
+            << ",\"unassigned_candidates\":" << response.result_code;
     } else if (response.accepted_handles || response.result_handle) {
         out << ",\"accepted_handles\":" << response.accepted_handles
             << ",\"result_handle\":" << response.result_handle;
@@ -955,6 +961,61 @@ static bool build_tool_command(const std::string &name, const Json *args,
         }
         return true;
     }
+    if (name == "optimize_peasants") {
+        command->type = c3agent::CMD_OPTIMIZE_PEASANTS;
+        *payload_kind = PAYLOAD_OPTIMIZE;
+        double food_workers = 20, wood_percent = 80, max_builders = 25;
+        if (!number_arg(args, "food_workers", &food_workers, false, error) ||
+            !number_arg(args, "wood_percent", &wood_percent, false, error) ||
+            !number_arg(args, "max_builders", &max_builders, false, error)) return false;
+        if (!_finite(food_workers) || floor(food_workers) != food_workers ||
+            food_workers < 0 || food_workers > 200 || !_finite(wood_percent) ||
+            floor(wood_percent) != wood_percent || wood_percent < 0 ||
+            wood_percent > 100 || !_finite(max_builders) ||
+            floor(max_builders) != max_builders || max_builders < 1 ||
+            max_builders > 25) {
+            *error = "food_workers must be 0..200, wood_percent 0..100, and max_builders 1..25";
+            return false;
+        }
+        command->amount = (int32_t)food_workers;
+        command->resource_type = (int32_t)wood_percent;
+        command->target_handle = (int32_t)max_builders;
+        return true;
+    }
+    if (name == "assist_construction") {
+        command->type = c3agent::CMD_ASSIST_CONSTRUCTION;
+        if (!handles_arg(args, "worker_handles", command, error)) return false;
+        double target = 0, max_builders = 25;
+        if (!number_arg(args, "building_handle", &target, true, error) ||
+            !number_arg(args, "max_builders", &max_builders, false, error) ||
+            !_finite(target) || target <= 0 || target > INT32_MAX ||
+            floor(target) != target || !_finite(max_builders) ||
+            max_builders < 1 || max_builders > 25 || floor(max_builders) != max_builders) {
+            if (error->empty()) *error = "building_handle must be positive and max_builders must be 1..25";
+            return false;
+        }
+        command->target_handle = (int32_t)target;
+        command->amount = (int32_t)max_builders;
+        return true;
+    }
+    if (name == "cancel_production") {
+        command->type = c3agent::CMD_CANCEL_PRODUCTION;
+        if (!handles_arg(args, "building_handles", command, error)) return false;
+        std::string sid;
+        double count = 1;
+        bool all = true;
+        if (!string_arg(args, "unit_sid", &sid, true, error) ||
+            !number_arg(args, "count", &count, false, error) ||
+            !bool_arg(args, "all", &all, false, error)) return false;
+        if (!valid_sid(sid) || !_finite(count) || count < 1 ||
+            count > 1000 || floor(count) != count) {
+            *error = "unit_sid is invalid or count is not an integer from 1 to 1000";
+            return false;
+        }
+        command->amount = all ? -1 : (int32_t)count;
+        strncpy_s(command->sid, sizeof(command->sid), sid.c_str(), _TRUNCATE);
+        return true;
+    }
     if (name == "build_mine" || name == "fill_mine") {
         command->type = name == "build_mine"
             ? c3agent::CMD_BUILD_MINE : c3agent::CMD_FILL_MINE;
@@ -1103,19 +1164,22 @@ static const char *tools_json() {
 {"name":"available_options","description":"List the normal build or production options, current access state, costs, and build time for one owned worker or production building.","inputSchema":{"type":"object","additionalProperties":false,"required":["producer_handle"],"properties":{"producer_handle":{"type":"integer","minimum":1}}}},
 {"name":"available_upgrades","description":"List the normal research options, localized names, effects, access state, costs, and duration for one owned research building.","inputSchema":{"type":"object","additionalProperties":false,"required":["building_handle"],"properties":{"building_handle":{"type":"integer","minimum":1}}}},
 {"name":"observe_queues","description":"Inspect the actual native production and research queues of up to sixteen owned buildings, including finite/infinite amount, progress, queue occupancy, and detected block reason.","inputSchema":{"type":"object","additionalProperties":false,"required":["building_handles"],"properties":{"building_handles":{"type":"array","minItems":1,"maxItems":16,"items":{"type":"integer","minimum":1}}}}},
-{"name":"move_units","description":"Issue a normal movement order to owned unit handles while the match continues. During peace, exact scan-grid border checks reject lethal destinations.","inputSchema":{"type":"object","additionalProperties":false,"required":["handles","x","z"],"properties":{"handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"x":{"type":"number"},"z":{"type":"number"}}}},
-{"name":"attack_move","description":"Issue an attack-move order to owned units. During peace it remains allowed on own or neutral scan-grid territory and is rejected only across the lethal enemy border.","inputSchema":{"type":"object","additionalProperties":false,"required":["handles","x","z"],"properties":{"handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"x":{"type":"number"},"z":{"type":"number"}}}},
-{"name":"attack_units","description":"Order owned units to attack a currently valid enemy handle. During peace, enemies on own or neutral territory can still be attacked; only targets beyond the lethal enemy border are rejected.","inputSchema":{"type":"object","additionalProperties":false,"required":["handles","target_handle"],"properties":{"handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"target_handle":{"type":"integer","minimum":1}}}},
-{"name":"gather","description":"Order owned workers to find and gather a resource near world coordinates.","inputSchema":{"type":"object","additionalProperties":false,"required":["handles","resource","x","z"],"properties":{"handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"resource":{"type":"string","enum":["food","wood","stone","gold","iron","coal"]},"x":{"type":"number"},"z":{"type":"number"}}}},
+{"name":"move_units","description":"Issue a normal movement order to owned unit handles while the match continues. Groups above 256 are transparently chunked. During peace, exact scan-grid border checks reject lethal destinations.","inputSchema":{"type":"object","additionalProperties":false,"required":["handles","x","z"],"properties":{"handles":{"type":"array","minItems":1,"maxItems":4096,"items":{"type":"integer","minimum":1}},"x":{"type":"number"},"z":{"type":"number"}}}},
+{"name":"attack_move","description":"Issue an attack-move order to owned units, transparently chunking groups above 256. During peace it remains allowed on own or neutral scan-grid territory and is rejected only across the lethal enemy border.","inputSchema":{"type":"object","additionalProperties":false,"required":["handles","x","z"],"properties":{"handles":{"type":"array","minItems":1,"maxItems":4096,"items":{"type":"integer","minimum":1}},"x":{"type":"number"},"z":{"type":"number"}}}},
+{"name":"attack_units","description":"Order owned units to attack a currently valid enemy handle, transparently chunking groups above 256. During peace, enemies on own or neutral territory can still be attacked; only targets beyond the lethal enemy border are rejected.","inputSchema":{"type":"object","additionalProperties":false,"required":["handles","target_handle"],"properties":{"handles":{"type":"array","minItems":1,"maxItems":4096,"items":{"type":"integer","minimum":1}},"target_handle":{"type":"integer","minimum":1}}}},
+{"name":"gather","description":"Order owned workers to find and gather a resource near world coordinates. Groups above 256 are transparently chunked.","inputSchema":{"type":"object","additionalProperties":false,"required":["handles","resource","x","z"],"properties":{"handles":{"type":"array","minItems":1,"maxItems":4096,"items":{"type":"integer","minimum":1}},"resource":{"type":"string","enum":["food","wood","stone","gold","iron","coal"]},"x":{"type":"number"},"z":{"type":"number"}}}},
 {"name":"produce","description":"Queue a finite count or enable the game's native infinite production for a unit in owned production buildings.","inputSchema":{"type":"object","additionalProperties":false,"required":["building_handles","unit_sid"],"properties":{"building_handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"unit_sid":{"type":"string","pattern":"^[A-Za-z0-9_.-]+$"},"count":{"type":"integer","minimum":1,"maximum":1000,"default":1},"infinite":{"type":"boolean","default":false}}}},
 {"name":"build","description":"Construct a non-Mine building at explicit coordinates after the same native collision and placement check used by the normal UI. Returns the new building handle only when actually created.","inputSchema":{"type":"object","additionalProperties":false,"required":["worker_handles","building_sid","x","z"],"properties":{"worker_handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"building_sid":{"type":"string","pattern":"^[A-Za-z0-9_]+$"},"x":{"type":"number"},"z":{"type":"number"}}}},
 {"name":"build_near","description":"Find the nearest legal compact non-Mine building site around the selected workers using native placement and exact peace-border checks. Rejects a site within 35 cells of a visible enemy.","inputSchema":{"type":"object","additionalProperties":false,"required":["worker_handles","building_sid"],"properties":{"worker_handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"building_sid":{"type":"string","pattern":"^[A-Za-z0-9_]+$"},"search_radius":{"type":"integer","minimum":1,"maximum":40,"default":20}}}},
 {"name":"build_mine","description":"Safely construct the correct Gold, Iron, or Coal Mine on a visible deposit handle. The Mine SID and exact position are derived from the deposit and cannot be forged.","inputSchema":{"type":"object","additionalProperties":false,"required":["worker_handles","deposit_handle"],"properties":{"worker_handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"deposit_handle":{"type":"integer","minimum":1}}}},
 {"name":"fill_mine","description":"Send only as many owned Peasants as there are currently free worker slots in an owned completed Mine. Returns the validated Mine resource type.","inputSchema":{"type":"object","additionalProperties":false,"required":["worker_handles","mine_handle"],"properties":{"worker_handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"mine_handle":{"type":"integer","minimum":1}}}},
+{"name":"assist_construction","description":"Attach up to 25 owned Peasants to an existing unfinished owned building through the native build order.","inputSchema":{"type":"object","additionalProperties":false,"required":["worker_handles","building_handle"],"properties":{"worker_handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"building_handle":{"type":"integer","minimum":1},"max_builders":{"type":"integer","minimum":1,"maximum":25,"default":25}}}},
+{"name":"optimize_peasants","description":"Controller-side worker dispatcher. Reassigns idle and non-Food gatherers in priority order: fill every owned completed Mine, attach up to 25 to unfinished buildings, maintain the requested Food workforce, then split the remainder between Wood and Stone.","inputSchema":{"type":"object","additionalProperties":false,"properties":{"food_workers":{"type":"integer","minimum":0,"maximum":200,"default":20},"wood_percent":{"type":"integer","minimum":0,"maximum":100,"default":80},"max_builders":{"type":"integer","minimum":1,"maximum":25,"default":25}}}},
 {"name":"trade_resources","description":"Use an owned completed market to sell one resource and buy another through the game's normal dynamic exchange rates. Returns the bought amount.","inputSchema":{"type":"object","additionalProperties":false,"required":["market_handle","sell_resource","buy_resource","amount"],"properties":{"market_handle":{"type":"integer","minimum":1},"sell_resource":{"type":"string","enum":["food","wood","stone","gold","iron","coal"]},"buy_resource":{"type":"string","enum":["food","wood","stone","gold","iron","coal"]},"amount":{"type":"integer","minimum":1}}}},
 {"name":"set_rally_point","description":"Set the native rally point of owned completed town centers or production buildings. Peasants rallied onto a nearby resource automatically begin gathering it.","inputSchema":{"type":"object","additionalProperties":false,"required":["building_handles","x","z"],"properties":{"building_handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"x":{"type":"number"},"z":{"type":"number"}}}},
 {"name":"research","description":"Start an available normal upgrade by SID in one or more owned buildings of the matching type.","inputSchema":{"type":"object","additionalProperties":false,"required":["building_handles","upgrade_sid"],"properties":{"building_handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"upgrade_sid":{"type":"string","pattern":"^[A-Za-z0-9_.-]+$"}}}},
-{"name":"stop_units","description":"Stop owned units and clear their active orders through the normal recorded command path.","inputSchema":{"type":"object","additionalProperties":false,"required":["handles"],"properties":{"handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}}}}}
+{"name":"cancel_production","description":"Cancel an owned building's matching unit production order. By default removes the entire finite or infinite order; set all=false and count to remove only a finite number.","inputSchema":{"type":"object","additionalProperties":false,"required":["building_handles","unit_sid"],"properties":{"building_handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"unit_sid":{"type":"string","pattern":"^[A-Za-z0-9_.-]+$"},"count":{"type":"integer","minimum":1,"maximum":1000,"default":1},"all":{"type":"boolean","default":true}}}},
+{"name":"stop_units","description":"Stop owned units and clear their active orders through the normal recorded command path. Groups above 256 are transparently chunked.","inputSchema":{"type":"object","additionalProperties":false,"required":["handles"],"properties":{"handles":{"type":"array","minItems":1,"maxItems":4096,"items":{"type":"integer","minimum":1}}}}}
 ]})JSON";
 }
 
@@ -1149,6 +1213,83 @@ static void send_tool_result(const Json &id, const std::string &payload,
     send_result(id, result);
 }
 
+static const char *chunked_handle_key(const std::string &name) {
+    if (name == "move_units" || name == "attack_move" ||
+        name == "attack_units" || name == "gather" ||
+        name == "stop_units") return "handles";
+    return nullptr;
+}
+
+static bool process_chunked_group_order(const Json &id, const std::string &name,
+                                        const Json *args) {
+    const char *key = chunked_handle_key(name);
+    const Json *handles = key && args ? args->get(key) : nullptr;
+    if (!handles || handles->type != Json::ARRAY ||
+        handles->array.size() <= c3agent::MAX_COMMAND_HANDLES) return false;
+    if (handles->array.size() > 4096) {
+        send_tool_result(id,
+            "{\"ok\":false,\"message\":\"At most 4096 handles are accepted per group order\"}",
+            true);
+        return true;
+    }
+    for (size_t i = 0; i < handles->array.size(); ++i) {
+        if (handles->array[i].type != Json::NUMBER ||
+            floor(handles->array[i].number) != handles->array[i].number ||
+            handles->array[i].number <= 0 ||
+            handles->array[i].number > INT32_MAX) {
+            send_tool_result(id,
+                "{\"ok\":false,\"message\":\"Every handle must be a positive 32-bit integer\"}",
+                true);
+            return true;
+        }
+    }
+    std::ostringstream results;
+    results << '[';
+    size_t accepted = 0;
+    size_t chunks = 0;
+    bool all_ok = true;
+    for (size_t offset = 0; offset < handles->array.size();
+         offset += c3agent::MAX_COMMAND_HANDLES) {
+        size_t end = offset + (size_t)c3agent::MAX_COMMAND_HANDLES;
+        if (end > handles->array.size()) end = handles->array.size();
+        Json chunk_args = *args;
+        Json &chunk_handles = chunk_args.object[key];
+        chunk_handles.array.assign(handles->array.begin() + offset,
+                                   handles->array.begin() + end);
+        c3agent::Command command = {};
+        c3agent::Response response = {};
+        PayloadKind payload = PAYLOAD_STATUS;
+        std::string error;
+        bool requested = build_tool_command(name, &chunk_args, &command,
+                                             &payload, &error) &&
+                         g_runtime.request(&command, &response, &error);
+        bool ok = requested && response.error_code == c3agent::C3A_OK;
+        if (chunks) results << ',';
+        results << "{\"offset\":" << offset
+                << ",\"count\":" << (end - offset)
+                << ",\"ok\":" << (ok ? "true" : "false")
+                << ",\"response\":";
+        if (requested) {
+            results << response_json(response, payload);
+            accepted += response.accepted_handles;
+        } else {
+            results << "{\"ok\":false,\"message\":" << json_quote(error) << '}';
+        }
+        results << '}';
+        ++chunks;
+        if (!ok) { all_ok = false; break; }
+    }
+    results << ']';
+    std::ostringstream payload;
+    payload << "{\"ok\":" << (all_ok ? "true" : "false")
+            << ",\"requested_handles\":" << handles->array.size()
+            << ",\"chunks_executed\":" << chunks
+            << ",\"accepted_handles\":" << accepted
+            << ",\"results\":" << results.str() << '}';
+    send_tool_result(id, payload.str(), !all_ok);
+    return true;
+}
+
 static void process_request(const Json &request) {
     const Json *method = request.get("method");
     const Json *id = request.get("id");
@@ -1166,8 +1307,8 @@ static void process_request(const Json &request) {
         if (requested && requested->type == Json::STRING) protocol = requested->string;
         send_result(*id, "{\"protocolVersion\":" + json_quote(protocol) +
             ",\"capabilities\":{\"tools\":{\"listChanged\":false}},"
-            "\"serverInfo\":{\"name\":\"c3agent\",\"version\":\"0.4.1\"},"
-            "\"instructions\":\"Controls an already running Cossacks 3 live match without pausing it. Read macro_status and poll_events frequently, query territory_status when planning near the peace border, verify production through observe_queues, use build_near for compact safe construction, and use build_mine instead of generic build for deposits. Handles can become stale as units die.\"}");
+            "\"serverInfo\":{\"name\":\"c3agent\",\"version\":\"0.5.0\"},"
+            "\"instructions\":\"Controls an already running Cossacks 3 live match without pausing it. Read macro_status and poll_events frequently, use optimize_peasants to fill Mines and construction before gathering, query territory_status near the peace border, verify production through observe_queues, and use build_mine for deposits. Handles can become stale as units die.\"}");
         return;
     }
     if (method->string == "ping") { send_result(*id, "{}"); return; }
@@ -1248,6 +1389,8 @@ static void process_request(const Json &request) {
         send_tool_result(*id, payload, !all_ok);
         return;
     }
+    if (process_chunked_group_order(*id, name->string, arguments_of(request)))
+        return;
     c3agent::Command command = {};
     PayloadKind payload_kind = PAYLOAD_STATUS;
     std::string error;

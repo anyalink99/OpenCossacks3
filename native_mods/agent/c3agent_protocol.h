@@ -9,7 +9,7 @@
 namespace c3agent {
 
 static const uint32_t PROTOCOL_MAGIC = 0x33474143u; // "CAG3"
-static const uint32_t PROTOCOL_VERSION = 5;
+static const uint32_t PROTOCOL_VERSION = 6;
 static const uint32_t MAX_COMMAND_HANDLES = 256;
 static const uint32_t MAX_RESPONSE_UNITS = 192;
 static const uint32_t MAX_RESPONSE_PLAYERS = 8;
@@ -39,6 +39,9 @@ enum CommandType : uint32_t {
     CMD_BUILD_NEAR = 20,
     CMD_GET_EVENTS = 21,
     CMD_GET_TERRITORY_STATUS = 22,
+    CMD_ASSIST_CONSTRUCTION = 23,
+    CMD_CANCEL_PRODUCTION = 24,
+    CMD_OPTIMIZE_PEASANTS = 25,
 };
 
 enum ObserveScope : uint32_t {

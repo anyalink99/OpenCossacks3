@@ -14,6 +14,8 @@ $requests = @(
     '{"jsonrpc":"2.0","id":6,"method":"tools/call","params":{"name":"build","arguments":{"worker_handles":[1],"building_sid":"eurgol","x":0,"z":0}}}'
     '{"jsonrpc":"2.0","id":7,"method":"tools/call","params":{"name":"build_mine","arguments":{"worker_handles":[1],"deposit_handle":0}}}'
     '{"jsonrpc":"2.0","id":8,"method":"tools/call","params":{"name":"execute_batch","arguments":{"commands":[]}}}'
+    '{"jsonrpc":"2.0","id":9,"method":"tools/call","params":{"name":"optimize_peasants","arguments":{"max_builders":26}}}'
+    '{"jsonrpc":"2.0","id":10,"method":"tools/call","params":{"name":"cancel_production","arguments":{"building_handles":[1],"unit_sid":"bad sid"}}}'
 )
 
 $lines = @($requests | & $exe)
@@ -26,11 +28,11 @@ $messages = @($lines | ForEach-Object { $_ | ConvertFrom-Json })
 if ($messages[0].result.serverInfo.name -ne 'c3agent') {
     throw 'initialize response has the wrong server name'
 }
-if (@($messages[1].result.tools).Count -lt 21) {
+if (@($messages[1].result.tools).Count -lt 24) {
     throw 'tools/list returned an incomplete tool set'
 }
 $toolNames = @($messages[1].result.tools | ForEach-Object { $_.name })
-foreach ($requiredTool in @('macro_status', 'poll_events', 'territory_status', 'execute_batch', 'observe_queues', 'build_near', 'build_mine', 'fill_mine')) {
+foreach ($requiredTool in @('macro_status', 'poll_events', 'territory_status', 'execute_batch', 'observe_queues', 'build_near', 'build_mine', 'fill_mine', 'assist_construction', 'optimize_peasants', 'cancel_production')) {
     if ($requiredTool -notin $toolNames) { throw "tools/list is missing $requiredTool" }
 }
 if ($null -eq $messages[2].result) { throw 'ping did not return a result' }
@@ -48,5 +50,15 @@ if (-not $messages[6].result.isError) {
 }
 if (-not $messages[7].result.isError) {
     throw 'empty command batch was not rejected'
+}
+if (-not $messages[8].result.isError) {
+    throw 'invalid Peasant optimizer policy was not rejected'
+}
+if (-not $messages[9].result.isError) {
+    throw 'invalid cancellation SID was not rejected'
+}
+$attackTool = $messages[1].result.tools | Where-Object { $_.name -eq 'attack_units' }
+if ($attackTool.inputSchema.properties.handles.maxItems -ne 4096) {
+    throw 'large army group schema is not enabled'
 }
 Write-Host 'c3agent MCP smoke test OK'

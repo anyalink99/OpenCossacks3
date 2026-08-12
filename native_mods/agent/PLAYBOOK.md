@@ -50,7 +50,7 @@ stage.
   border, call `territory_status` for the intended coordinate. It reads the
   engine's `gScanGrid` owner and reports `safe_during_peace` using the same
   ownership rule as the game.
-- Protocol v5 rejects movement, gathering, rally points, explicit buildings,
+- Protocol v6 rejects movement, gathering, rally points, explicit buildings,
   Mines, and `build_near` candidates beyond the exact lethal peace border.
   This is a final guard, not a replacement for planning inside friendly space.
 - Cross only after both `peace.active=false` and `seconds_remaining=0`.
@@ -123,6 +123,12 @@ means lost work time even when it is technically safe.
 - Reassign construction crews immediately after their building finishes.
 - Move Town Hall rally points as the economy changes. Do not leave all Town
   Halls pointed at an exhausted field.
+- Request 25 Peasants for every new building. The engine will use only the
+  supported builder slots, while the controller must keep attaching newly
+  produced or newly idle Peasants until those slots are full. Priority for an
+  available Peasant is: a free Mine slot, an unfinished building that lacks
+  builders, then the current resource bottleneck. Use `optimize_peasants`
+  frequently; persistent idle Peasants are a controller failure.
 
 ## Mines
 
@@ -176,7 +182,11 @@ means lost work time even when it is technically safe.
   cost, resource composition, useful output per game second, and present army
   needs.
 - Build a Diplomatic Center relatively early when affordable. Mercenaries are
-  recruited quickly, and Grenadiers provide early building destruction.
+  recruited quickly. Its default composition is infinite Rundaširs as the
+  main fast-produced fighting force and one finite batch of roughly 15
+  Grenadiers for building destruction. Do not leave Grenadiers on infinite
+  production: their Gold upkeep can destroy the economy. Verify and cancel an
+  accidental infinite order immediately.
 - Verify every infinite order with `observe_queues`. If an order is blocked,
   resolve its reported population, resource, access, or capturer condition.
 - Use `available_upgrades` on Academy, Blacksmith, Mill, Mines, Barracks,

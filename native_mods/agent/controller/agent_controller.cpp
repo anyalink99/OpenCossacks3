@@ -266,8 +266,24 @@ static bool validate_command(const c3agent::Command &command,
         return true;
     case c3agent::CMD_BUILD_MINE:
     case c3agent::CMD_FILL_MINE:
+    case c3agent::CMD_ASSIST_CONSTRUCTION:
         if (command.handle_count == 0 || command.target_handle <= 0) {
-            strcpy_s(error, error_size, "Workers and a positive Mine/deposit handle are required");
+            strcpy_s(error, error_size, "Workers and a positive target handle are required");
+            return false;
+        }
+        return true;
+    case c3agent::CMD_CANCEL_PRODUCTION:
+        if (command.handle_count == 0 || !valid_sid(command.sid) ||
+            (command.amount != -1 && (command.amount < 1 || command.amount > 1000))) {
+            strcpy_s(error, error_size, "Buildings, a unit SID, and cancellation count are required");
+            return false;
+        }
+        return true;
+    case c3agent::CMD_OPTIMIZE_PEASANTS:
+        if (command.amount < 0 || command.amount > 200 ||
+            command.resource_type < 0 || command.resource_type > 100 ||
+            command.target_handle < 1 || command.target_handle > 25) {
+            strcpy_s(error, error_size, "Invalid Peasant optimizer policy");
             return false;
         }
         return true;
@@ -879,16 +895,21 @@ static std::string build_action_script(const c3agent::Command &command,
     _snprintf_s(header, sizeof(header), _TRUNCATE,
         "var fs, plHnd, plInd, hnd, accepted, resultHnd, cid, id, producerId, fixedInd, "
         "upgplaceInd, upgid, i, j, dummyHnd, miscPlHnd, usage, resType, resultCode, capacity, "
-        "insideCount, freeSlots, ring, dx, dz, otherPl, otherHnd, otherCount, k, scanGridX, scanGridY : Integer; "
+        "insideCount, freeSlots, ring, dx, dz, otherPl, otherHnd, otherCount, k, scanGridX, scanGridY, "
+        "goCount, mineAssigned, buildAssigned, foodAssigned, woodAssigned, stoneAssigned, foodCount, "
+        "takeCount, desiredWood, desiredStone, anchorHnd, millHnd, existingBuilders, cancelAmount : Integer; "
         "var pobj, targetObj, pres, pInside : Pointer; var ok, allowed, canplace, found, threatened : Boolean; "
-        "var buildX, buildZ, centerX, centerZ, candidateX, candidateZ, distX, distZ : Float; "
-        "var list : TIntegerList; var squads : TPtrList; var sid, producerSid : String; "
+        "var buildX, buildZ, centerX, centerZ, candidateX, candidateZ, distX, distZ, "
+        "anchorX, anchorZ, millX, millZ, woodX, woodZ, stoneX, stoneZ : Float; "
+        "var list, workList, resList : TIntegerList; var squads : TPtrList; var sid, producerSid : String; "
         "begin plHnd := GetPlayerHandleInterfaceIO(); plInd := GetPlayerIndexByHandle(plHnd); "
         "accepted := 0; resultHnd := 0; resType := 0; resultCode := 0; ok := false; allowed := false; ");
     std::string script(header);
     append_handle_validation(&script, command);
 
-    char action[16384];
+    // Optimizer scripts are intentionally self-contained and can be large.
+    // Leave enough room so _snprintf_s cannot silently truncate valid DWS.
+    char action[32768];
     switch (command.type) {
     case c3agent::CMD_GET_TERRITORY_STATUS:
         _snprintf_s(action, sizeof(action), _TRUNCATE,
@@ -1036,12 +1057,97 @@ static std::string build_action_script(const c3agent::Command &command,
             "pInside := _misc_GetObjectArgData(%ld, gc_argunit_inside); if pInside<>nil then insideCount := TIntegerList(pInside).GetCount; "
             "freeSlots := capacity-insideCount; if freeSlots<0 then freeSlots := 0; resultCode := 3; "
             "while list.GetCount>freeSlots do list.Delete(list.GetCount-1); accepted := list.GetCount; "
-            "if (accepted>0) and (resType>0) then begin buildX := GetGameObjectPositionXByHandle(%ld); "
-            "buildZ := GetGameObjectPositionZByHandle(%ld); _player_OrderUnitsListToGainRes(list, buildX, buildZ, resType, true); "
+            "if (accepted>0) and (resType>0) then begin _player_OrderUnitsToGoInside(plInd, list, squads, %ld, true, true); "
             "resultHnd := %ld; ok := true; resultCode := 0; end; end; ",
             (long)command.target_handle, (long)command.target_handle,
-            (long)command.target_handle, (long)command.target_handle,
+            (long)command.target_handle,
             (long)command.target_handle);
+        break;
+    case c3agent::CMD_ASSIST_CONSTRUCTION:
+        _snprintf_s(action, sizeof(action), _TRUNCATE,
+            "resultCode := 4; targetObj := _unit_GetTObj(%ld); "
+            "if (targetObj<>nil) and (TObj(targetObj).pl=plInd) and (not TObj(targetObj).bbuilt) and "
+            "gObjProp[TObj(targetObj).cid][TObj(targetObj).id].bbuilding then begin "
+            "for i := list.GetCount-1 downto 0 do begin pobj := _unit_GetTObj(list.Get(i)); "
+            "if (pobj=nil) or (gObjProp[TObj(pobj).cid][TObj(pobj).id].usage<>gc_obj_usage_peasant) "
+            "then list.Delete(i); end; existingBuilders := 0; goCount := GetPlayerGameObjectsCountByHandle(plHnd); "
+            "for i := 0 to goCount-1 do begin otherHnd := GetGameObjectHandleByIndex(i, plHnd); pobj := _unit_GetTObj(otherHnd); "
+            "if (pobj<>nil) and (TObj(pobj).orders[0].itype=gc_obj_order_type_build) and "
+            "(TObj(pobj).orders[0].info.trg=%ld) then existingBuilders := existingBuilders+1; end; "
+            "takeCount := %ld-existingBuilders; if takeCount<0 then takeCount := 0; "
+            "while list.GetCount>takeCount do list.Delete(list.GetCount-1); "
+            "accepted := list.GetCount; if accepted>0 then begin "
+            "_player_OrderUnitsToBuild(list, %ld, true, false, true); resultHnd := %ld; ok := true; resultCode := 0; end; end; ",
+            (long)command.target_handle, (long)command.target_handle, (long)command.amount,
+            (long)command.target_handle, (long)command.target_handle);
+        break;
+    case c3agent::CMD_CANCEL_PRODUCTION:
+        _snprintf_s(action, sizeof(action), _TRUNCATE,
+            "accepted := 0; sid := '%s'; for i := 0 to list.GetCount-1 do begin hnd := list.Get(i); "
+            "pobj := _unit_GetTObj(hnd); if pobj<>nil then begin cid := TObj(pobj).cid; "
+            "id := _unit_ConvertObjSIDToID(cid, sid); found := false; cancelAmount := %ld; "
+            "if id>0 then for j := 0 to gc_obj_MaxOrderCount-1 do "
+            "if (TObj(pobj).orders[j].itype=gc_obj_order_type_produce) and "
+            "(TObj(pobj).orders[j].info.produceid=id) then begin found := true; "
+            "if cancelAmount=-1 then begin cancelAmount := TObj(pobj).orders[j].info.amount; "
+            "if cancelAmount<=0 then cancelAmount := -1; end; end; "
+            "if found then begin _unit_CancelUnitProduction(hnd, cid, id, cancelAmount, false); "
+            "accepted := accepted+1; end; end; end; "
+            "ok := accepted>0; ", command.sid, (long)command.amount);
+        break;
+    case c3agent::CMD_OPTIMIZE_PEASANTS:
+        _snprintf_s(action, sizeof(action), _TRUNCATE,
+            "mineAssigned := 0; buildAssigned := 0; foodAssigned := 0; woodAssigned := 0; stoneAssigned := 0; "
+            "anchorHnd := 0; millHnd := 0; foodCount := 0; goCount := GetPlayerGameObjectsCountByHandle(plHnd); "
+            "for i := 0 to goCount-1 do begin hnd := GetGameObjectHandleByIndex(i, plHnd); pobj := _unit_GetTObj(hnd); "
+            "if pobj<>nil then begin usage := gObjProp[TObj(pobj).cid][TObj(pobj).id].usage; "
+            "if gObjProp[TObj(pobj).cid][TObj(pobj).id].bbuilding then begin "
+            "if TObj(pobj).bbuilt and ((usage=gc_obj_usage_storage) or (usage=gc_obj_usage_center)) and (anchorHnd=0) then anchorHnd := hnd; "
+            "if TObj(pobj).bbuilt and (usage=gc_obj_usage_mill) and (millHnd=0) then millHnd := hnd; end "
+            "else if usage=gc_obj_usage_peasant then begin "
+            "if TObj(pobj).orders[0].itype=gc_obj_order_type_none then list.Add(hnd) "
+            "else if TObj(pobj).orders[0].itype=gc_obj_order_type_gainres then begin "
+            "if TObj(pobj).orders[0].info.restype=gc_resource_type_food then begin "
+            "if foodCount<%ld then foodCount := foodCount+1 else list.Add(hnd); end else list.Add(hnd); end; end; end; end; "
+            "for i := 0 to goCount-1 do begin hnd := GetGameObjectHandleByIndex(i, plHnd); targetObj := _unit_GetTObj(hnd); "
+            "if (targetObj<>nil) and TObj(targetObj).bbuilt and "
+            "(gObjProp[TObj(targetObj).cid][TObj(targetObj).id].usage=gc_obj_usage_mine) and (list.GetCount>0) then begin "
+            "capacity := gObjProp[TObj(targetObj).cid][TObj(targetObj).id].peasantabsorber+TObj(targetObj).individual.addpeasantabsorber; "
+            "insideCount := 0; pInside := _misc_GetObjectArgData(hnd, gc_argunit_inside); "
+            "if pInside<>nil then insideCount := TIntegerList(pInside).GetCount; freeSlots := capacity-insideCount; "
+            "workList.Clear; while (freeSlots>0) and (list.GetCount>0) do begin workList.Add(list.Get(list.GetCount-1)); "
+            "list.Delete(list.GetCount-1); freeSlots := freeSlots-1; mineAssigned := mineAssigned+1; end; "
+            "if workList.GetCount>0 then _player_OrderUnitsToGoInside(plInd, workList, squads, hnd, true, true); end; end; "
+            "for i := 0 to goCount-1 do begin hnd := GetGameObjectHandleByIndex(i, plHnd); targetObj := _unit_GetTObj(hnd); "
+            "if (targetObj<>nil) and (not TObj(targetObj).bbuilt) and "
+            "gObjProp[TObj(targetObj).cid][TObj(targetObj).id].bbuilding and (list.GetCount>0) then begin "
+            "existingBuilders := 0; for j := 0 to goCount-1 do begin otherHnd := GetGameObjectHandleByIndex(j, plHnd); pobj := _unit_GetTObj(otherHnd); "
+            "if (pobj<>nil) and (TObj(pobj).orders[0].itype=gc_obj_order_type_build) and "
+            "(TObj(pobj).orders[0].info.trg=hnd) then existingBuilders := existingBuilders+1; end; "
+            "workList.Clear; takeCount := %ld-existingBuilders; while (takeCount>0) and (list.GetCount>0) do begin "
+            "workList.Add(list.Get(list.GetCount-1)); list.Delete(list.GetCount-1); takeCount := takeCount-1; buildAssigned := buildAssigned+1; end; "
+            "if workList.GetCount>0 then _player_OrderUnitsToBuild(workList, hnd, true, false, true); end; end; "
+            "if millHnd<>0 then begin millX := GetGameObjectPositionXByHandle(millHnd); millZ := GetGameObjectPositionZByHandle(millHnd); "
+            "workList.Clear; takeCount := %ld-foodCount; while (takeCount>0) and (list.GetCount>0) do begin "
+            "workList.Add(list.Get(list.GetCount-1)); list.Delete(list.GetCount-1); takeCount := takeCount-1; foodAssigned := foodAssigned+1; end; "
+            "if workList.GetCount>0 then _player_OrderUnitsListToGainRes(workList, millX, millZ, gc_resource_type_food, true); end; "
+            "if anchorHnd<>0 then begin anchorX := GetGameObjectPositionXByHandle(anchorHnd); anchorZ := GetGameObjectPositionZByHandle(anchorHnd); "
+            "woodX := anchorX; woodZ := anchorZ; stoneX := anchorX; stoneZ := anchorZ; "
+            "resList.Clear; _misc_MakeListEnvironmentInRadius(anchorX, anchorZ, 120, true, false, true, true, false, resList); "
+            "for i := 0 to resList.GetCount-1 do begin pres := _res_GetTRes(resList.Get(i)); if pres<>nil then begin "
+            "if TRes(pres).itype=gc_resource_type_wood then begin woodX := GetGameObjectPositionXByHandle(resList.Get(i)); woodZ := GetGameObjectPositionZByHandle(resList.Get(i)); end "
+            "else if TRes(pres).itype=gc_resource_type_stone then begin stoneX := GetGameObjectPositionXByHandle(resList.Get(i)); stoneZ := GetGameObjectPositionZByHandle(resList.Get(i)); end; end; end; "
+            "desiredWood := (list.GetCount*%ld) div 100; desiredStone := list.GetCount-desiredWood; "
+            "workList.Clear; while (desiredWood>0) and (list.GetCount>0) do begin workList.Add(list.Get(list.GetCount-1)); "
+            "list.Delete(list.GetCount-1); desiredWood := desiredWood-1; woodAssigned := woodAssigned+1; end; "
+            "if workList.GetCount>0 then _player_OrderUnitsListToGainRes(workList, woodX, woodZ, gc_resource_type_wood, true); "
+            "workList.Clear; while (desiredStone>0) and (list.GetCount>0) do begin workList.Add(list.Get(list.GetCount-1)); "
+            "list.Delete(list.GetCount-1); desiredStone := desiredStone-1; stoneAssigned := stoneAssigned+1; end; "
+            "if workList.GetCount>0 then _player_OrderUnitsListToGainRes(workList, stoneX, stoneZ, gc_resource_type_stone, true); end; "
+            "accepted := mineAssigned+buildAssigned+foodAssigned+woodAssigned+stoneAssigned; resultHnd := mineAssigned; "
+            "resType := buildAssigned; resultCode := list.GetCount; ok := true; ",
+            (long)command.amount, (long)command.target_handle,
+            (long)command.amount, (long)command.resource_type);
         break;
     case c3agent::CMD_BUILD_NEAR:
         _snprintf_s(action, sizeof(action), _TRUNCATE,
