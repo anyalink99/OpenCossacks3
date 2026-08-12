@@ -8,6 +8,7 @@
 #include <algorithm>
 #include <iostream>
 #include <map>
+#include <set>
 #include <sstream>
 #include <string>
 #include <vector>
@@ -305,6 +306,9 @@ static bool file_matches_blob(const char *path, const unsigned char *data,
 
 class BridgeRuntime {
 public:
+    BridgeRuntime() { InitializeCriticalSection(&lock_); }
+    ~BridgeRuntime() { DeleteCriticalSection(&lock_); }
+
     bool initialize(std::string *error) {
         HMODULE module = GetModuleHandleA(nullptr);
         HRSRC resource = FindResourceA(module,
@@ -372,13 +376,15 @@ public:
 
     bool request(c3agent::Command *command, c3agent::Response *response,
                  std::string *error) {
-        if (!ensure_connected(error)) return false;
-        command->request_id = client_.next_request_id();
-        if (!client_.request(*command, response)) {
-            *error = client_.last_error();
-            return false;
+        EnterCriticalSection(&lock_);
+        bool ok = ensure_connected(error);
+        if (ok) {
+            command->request_id = client_.next_request_id();
+            ok = client_.request(*command, response);
+            if (!ok) *error = client_.last_error();
         }
-        return true;
+        LeaveCriticalSection(&lock_);
+        return ok;
     }
 
     const char *controller_path() const { return controller_path_; }
@@ -387,6 +393,7 @@ private:
     char controller_path_[MAX_PATH] = {};
     char controller_basename_[MAX_PATH] = {};
     AgentClient client_;
+    CRITICAL_SECTION lock_;
 };
 
 static BridgeRuntime g_runtime;
@@ -401,9 +408,7 @@ enum PayloadKind {
     PAYLOAD_MACRO,
     PAYLOAD_QUEUES,
     PAYLOAD_EVENTS,
-    PAYLOAD_TERRITORY,
-    PAYLOAD_OPTIMIZE,
-    PAYLOAD_MICRO
+    PAYLOAD_TERRITORY
 };
 
 static const char *resource_name(int type) {
@@ -526,11 +531,6 @@ static std::string response_json(const c3agent::Response &response,
             << ",\"workers_inside\":" << response.mine_workers
             << ",\"capacity\":" << response.mine_capacity
             << ",\"free_slots\":" << (response.mine_capacity - response.mine_workers)
-            << "},\"microcontroller\":{\"enabled\":" << (response.micro_enabled ? "true" : "false")
-            << ",\"food_target\":" << response.micro_food_target
-            << ",\"primary_resource\":" << json_quote(resource_name(response.micro_primary_resource))
-            << ",\"queued_buildings\":" << response.micro_build_queue
-            << ",\"active_building\":" << response.micro_active_building
             << "},\"hazards\":{\"famine\":" << (response.famine ? "true" : "false")
             << ",\"mercenary_rebellion\":" << (response.rebellion ? "true" : "false")
             << ",\"under_attack\":"
@@ -678,7 +678,15 @@ static std::string response_json(const c3agent::Response &response,
                 << ",\"state\":" << json_quote(u.state)
                 << ",\"order\":{\"type\":" << u.order_type
                 << ",\"target_handle\":" << u.order_target
-                << ",\"x\":" << u.order_x << ",\"z\":" << u.order_z << "}}";
+                << ",\"resource_type\":" << u.order_resource_type
+                << ",\"activity\":" << u.activity
+                << ",\"x\":" << u.order_x << ",\"z\":" << u.order_z << '}';
+            if (u.usage == 7) {
+                out << ",\"mine\":{\"inside\":" << u.inside_count
+                    << ",\"capacity\":" << u.inside_capacity
+                    << ",\"reserved\":" << u.inside_reserved << '}';
+            }
+            out << '}';
         }
         out << ']';
     } else if (payload_kind == PAYLOAD_QUEUES) {
@@ -740,23 +748,6 @@ static std::string response_json(const c3agent::Response &response,
     } else if (payload_kind == PAYLOAD_TRADE) {
         out << ",\"accepted_handles\":" << response.accepted_handles
             << ",\"bought_amount\":" << response.result_handle;
-    } else if (payload_kind == PAYLOAD_OPTIMIZE) {
-        out << ",\"reassigned_peasants\":" << response.accepted_handles
-            << ",\"sent_to_mines\":" << response.result_handle
-            << ",\"sent_to_construction\":" << response.result_resource_type
-            << ",\"primary_resource\":" << json_quote(resource_name(response.micro_primary_resource))
-            << ",\"mine_upgrades_started\":" << response.micro_last_mine_upgrades
-            << ",\"claimed_mine_handle\":" << response.micro_last_claimed_mine
-            << ",\"continuous\":" << (response.micro_enabled ? "true" : "false");
-    } else if (payload_kind == PAYLOAD_MICRO) {
-        out << ",\"microcontroller\":{\"enabled\":" << (response.micro_enabled ? "true" : "false")
-            << ",\"food_target\":" << response.micro_food_target
-            << ",\"primary_resource\":" << json_quote(resource_name(response.micro_primary_resource))
-            << ",\"queued_buildings\":" << response.micro_build_queue
-            << ",\"active_building\":" << response.micro_active_building
-            << ",\"last_reassigned\":" << response.micro_last_reassigned
-            << ",\"last_mine_upgrades\":" << response.micro_last_mine_upgrades
-            << ",\"last_claimed_mine\":" << response.micro_last_claimed_mine << '}';
     } else if (response.accepted_handles || response.result_handle) {
         out << ",\"accepted_handles\":" << response.accepted_handles
             << ",\"result_handle\":" << response.result_handle;
@@ -873,6 +864,992 @@ static bool is_mine_sid(const std::string &sid) {
     return sid == "eurgol" || sid == "euriro" || sid == "eurcoa";
 }
 
+struct MicroPolicy {
+    int food_workers = 20;
+    int wood_percent = 80;
+    int max_builders = 25;
+    int default_resource = 2;
+};
+
+enum WorkerMode {
+    WORKER_MODE_FREE = 0,
+    WORKER_MODE_ECONOMIC = 1,
+};
+
+enum PlanAction {
+    PLAN_BUILD = 1,
+    PLAN_RESEARCH = 2,
+    PLAN_PRODUCE = 3,
+    PLAN_SET_RALLY = 4,
+};
+
+enum PlanState {
+    PLAN_PENDING = 0,
+    PLAN_RUNNING = 1,
+    PLAN_DONE = 2,
+};
+
+struct PlanStep {
+    std::string id;
+    std::vector<std::string> after;
+    PlanAction action = PLAN_BUILD;
+    PlanState state = PLAN_PENDING;
+    std::string building_sid;
+    std::string building_step_id;
+    std::string item_sid;
+    std::string near_building_sid;
+    std::string near_step_id;
+    int count = 1;
+    int builders = 25;
+    bool infinite = false;
+    bool has_position = false;
+    float x = 0;
+    float z = 0;
+    int resource_type = 0;
+    int32_t active_handle = 0;
+};
+
+static float distance_squared(float ax, float az, float bx, float bz) {
+    float dx = ax - bx, dz = az - bz;
+    return dx * dx + dz * dz;
+}
+
+static void micro_log(const std::string &message) {
+    char temp[MAX_PATH] = {};
+    if (!GetTempPathA(sizeof(temp), temp)) return;
+    char path[MAX_PATH] = {};
+    _snprintf_s(path, sizeof(path), _TRUNCATE,
+                "%sc3agent-runtime\\c3micro.log", temp);
+    FILE *file = nullptr;
+    if (fopen_s(&file, path, "ab") != 0 || !file) return;
+    SYSTEMTIME now = {};
+    GetLocalTime(&now);
+    fprintf(file, "[%04u-%02u-%02u %02u:%02u:%02u] %s\r\n",
+            now.wYear, now.wMonth, now.wDay, now.wHour, now.wMinute,
+            now.wSecond, message.c_str());
+    fclose(file);
+}
+
+class ExternalMicrocontroller {
+public:
+    ExternalMicrocontroller() {
+        InitializeCriticalSection(&lock_);
+        stop_event_ = CreateEventA(nullptr, TRUE, FALSE, nullptr);
+        wake_event_ = CreateEventA(nullptr, FALSE, FALSE, nullptr);
+    }
+
+    ~ExternalMicrocontroller() {
+        if (stop_event_) SetEvent(stop_event_);
+        if (wake_event_) SetEvent(wake_event_);
+        if (thread_) {
+            WaitForSingleObject(thread_, 5000);
+            CloseHandle(thread_);
+        }
+        if (wake_event_) CloseHandle(wake_event_);
+        if (stop_event_) CloseHandle(stop_event_);
+        DeleteCriticalSection(&lock_);
+    }
+
+    void configure(const MicroPolicy &policy, WorkerMode mode, bool run_once) {
+        EnterCriticalSection(&lock_);
+        policy_ = policy;
+        worker_mode_ = mode;
+        pending_once_ = run_once;
+        last_error_.clear();
+        LeaveCriticalSection(&lock_);
+        ensure_thread();
+        SetEvent(wake_event_);
+        micro_log(mode == WORKER_MODE_ECONOMIC
+            ? "worker mode changed to economic"
+            : "worker mode changed to free");
+    }
+
+    void stop() {
+        EnterCriticalSection(&lock_);
+        worker_mode_ = WORKER_MODE_FREE;
+        pending_once_ = false;
+        LeaveCriticalSection(&lock_);
+        micro_log("worker mode changed to free");
+    }
+
+    bool enqueue(const std::string &sid, int count, std::string *error) {
+        std::vector<PlanStep> steps;
+        std::string previous;
+        EnterCriticalSection(&lock_);
+        for (size_t i = plan_.size(); i > 0; --i) {
+            if (plan_[i - 1].state != PLAN_DONE) {
+                previous = plan_[i - 1].id;
+                break;
+            }
+        }
+        LeaveCriticalSection(&lock_);
+        for (int i = 0; i < count; ++i) {
+            PlanStep step;
+            std::ostringstream id;
+            EnterCriticalSection(&lock_);
+            uint64_t generated = next_generated_id_++;
+            LeaveCriticalSection(&lock_);
+            id << "queued_build_" << generated;
+            step.id = id.str();
+            step.action = PLAN_BUILD;
+            step.building_sid = sid;
+            if (!previous.empty()) step.after.push_back(previous);
+            previous = step.id;
+            steps.push_back(step);
+        }
+        return enqueue_steps(steps, error);
+    }
+
+    bool enqueue_steps(const std::vector<PlanStep> &steps,
+                       std::string *error) {
+        EnterCriticalSection(&lock_);
+        if (plan_.size() + steps.size() > 256) {
+            LeaveCriticalSection(&lock_);
+            *error = "Execution plan is limited to 256 queued steps";
+            return false;
+        }
+        std::set<std::string> ids;
+        for (size_t i = 0; i < plan_.size(); ++i) ids.insert(plan_[i].id);
+        for (size_t i = 0; i < steps.size(); ++i) {
+            if (steps[i].id.empty() || ids.find(steps[i].id) != ids.end()) {
+                LeaveCriticalSection(&lock_);
+                *error = "Every plan step id must be non-empty and unique";
+                return false;
+            }
+            ids.insert(steps[i].id);
+        }
+        for (size_t i = 0; i < steps.size(); ++i) {
+            for (size_t j = 0; j < steps[i].after.size(); ++j) {
+                if (steps[i].after[j] == steps[i].id ||
+                    ids.find(steps[i].after[j]) == ids.end()) {
+                    LeaveCriticalSection(&lock_);
+                    *error = "Every after dependency must reference another known step id";
+                    return false;
+                }
+            }
+            if ((!steps[i].building_step_id.empty() &&
+                 ids.find(steps[i].building_step_id) == ids.end()) ||
+                (!steps[i].near_step_id.empty() &&
+                 ids.find(steps[i].near_step_id) == ids.end())) {
+                LeaveCriticalSection(&lock_);
+                *error = "building_step_id and near_step_id must reference known step ids";
+                return false;
+            }
+            for (int reference_kind = 0; reference_kind < 2; ++reference_kind) {
+                const std::string &reference = reference_kind == 0
+                    ? steps[i].building_step_id : steps[i].near_step_id;
+                if (reference.empty()) continue;
+                bool is_build = false;
+                for (size_t p = 0; p < plan_.size(); ++p)
+                    if (plan_[p].id == reference) {
+                        is_build = plan_[p].action == PLAN_BUILD; break;
+                    }
+                for (size_t p = 0; p < steps.size(); ++p)
+                    if (steps[p].id == reference) {
+                        is_build = steps[p].action == PLAN_BUILD; break;
+                    }
+                if (!is_build) {
+                    LeaveCriticalSection(&lock_);
+                    *error = "building_step_id and near_step_id must reference build actions";
+                    return false;
+                }
+            }
+        }
+        plan_.insert(plan_.end(), steps.begin(), steps.end());
+        LeaveCriticalSection(&lock_);
+        ensure_thread();
+        SetEvent(wake_event_);
+        return true;
+    }
+
+    void clear_queue() {
+        EnterCriticalSection(&lock_);
+        plan_.clear();
+        LeaveCriticalSection(&lock_);
+    }
+
+    std::string status_json(const char *message = "External microcontroller status") {
+        EnterCriticalSection(&lock_);
+        std::ostringstream out;
+        out << "{\"ok\":true,\"message\":" << json_quote(message)
+            << ",\"microcontroller\":{\"architecture\":\"external_process\""
+            << ",\"worker_mode\":" << json_quote(
+                worker_mode_ == WORKER_MODE_ECONOMIC ? "economic" : "free")
+            << ",\"enabled\":" << (worker_mode_ == WORKER_MODE_ECONOMIC ? "true" : "false")
+            << ",\"food_target\":" << policy_.food_workers
+            << ",\"default_resource\":" << json_quote(resource_name(policy_.default_resource))
+            << ",\"queued_steps\":";
+        size_t queued = 0, running = 0, completed = 0;
+        for (size_t i = 0; i < plan_.size(); ++i) {
+            if (plan_[i].state == PLAN_DONE) ++completed;
+            else {
+                ++queued;
+                if (plan_[i].state == PLAN_RUNNING) ++running;
+            }
+        }
+        out << queued << ",\"running_steps\":" << running
+            << ",\"completed_steps\":" << completed
+            << ",\"last_reassigned\":" << last_reassigned_
+            << ",\"last_game_time\":" << last_game_time_
+            << ",\"cycles\":" << cycles_
+            << ",\"last_error\":" << json_quote(last_error_)
+            << ",\"steps\":[";
+        bool first = true;
+        for (size_t i = 0; i < plan_.size(); ++i) {
+            const PlanStep &step = plan_[i];
+            if (step.state == PLAN_DONE) continue;
+            if (!first) out << ',';
+            first = false;
+            const char *action = step.action == PLAN_BUILD ? "build" :
+                step.action == PLAN_RESEARCH ? "research" :
+                step.action == PLAN_PRODUCE ? "produce" : "set_rally";
+            out << "{\"id\":" << json_quote(step.id)
+                << ",\"action\":" << json_quote(action)
+                << ",\"state\":" << json_quote(
+                    step.state == PLAN_RUNNING ? "running" : "pending")
+                << ",\"building_sid\":" << json_quote(step.building_sid)
+                << ",\"building_step_id\":" << json_quote(step.building_step_id)
+                << ",\"item_sid\":" << json_quote(step.item_sid)
+                << ",\"builders\":" << step.builders
+                << ",\"near_building_sid\":" << json_quote(step.near_building_sid)
+                << ",\"near_step_id\":" << json_quote(step.near_step_id)
+                << ",\"resource\":" << json_quote(resource_name(step.resource_type))
+                << ",\"after\":[";
+            for (size_t d = 0; d < step.after.size(); ++d) {
+                if (d) out << ',';
+                out << json_quote(step.after[d]);
+            }
+            out << ']'
+                << ",\"active_handle\":" << step.active_handle << '}';
+        }
+        out << "]}}";
+        std::string result = out.str();
+        LeaveCriticalSection(&lock_);
+        return result;
+    }
+
+private:
+    CRITICAL_SECTION lock_;
+    HANDLE stop_event_ = nullptr;
+    HANDLE wake_event_ = nullptr;
+    HANDLE thread_ = nullptr;
+    MicroPolicy policy_;
+    WorkerMode worker_mode_ = WORKER_MODE_FREE;
+    bool pending_once_ = false;
+    std::vector<PlanStep> plan_;
+    uint64_t next_generated_id_ = 1;
+    int last_reassigned_ = 0;
+    float last_game_time_ = 0;
+    uint64_t cycles_ = 0;
+    std::string last_error_;
+
+    bool has_unfinished_plan_locked() const {
+        for (size_t i = 0; i < plan_.size(); ++i)
+            if (plan_[i].state != PLAN_DONE) return true;
+        return false;
+    }
+
+    int planned_builder_limit(int32_t building_handle, int fallback) {
+        EnterCriticalSection(&lock_);
+        for (size_t i = 0; i < plan_.size(); ++i)
+            if (plan_[i].action == PLAN_BUILD &&
+                plan_[i].active_handle == building_handle &&
+                plan_[i].state != PLAN_DONE) {
+                int result = plan_[i].builders;
+                LeaveCriticalSection(&lock_);
+                return result;
+            }
+        LeaveCriticalSection(&lock_);
+        return fallback;
+    }
+
+    static DWORD WINAPI thread_entry(void *context) {
+        static_cast<ExternalMicrocontroller*>(context)->thread_loop();
+        return 0;
+    }
+
+    void ensure_thread() {
+        EnterCriticalSection(&lock_);
+        if (!thread_) thread_ = CreateThread(nullptr, 0, thread_entry,
+                                             this, 0, nullptr);
+        LeaveCriticalSection(&lock_);
+    }
+
+    void thread_loop() {
+        HANDLE events[2] = { stop_event_, wake_event_ };
+        for (;;) {
+            DWORD wait = WaitForMultipleObjects(2, events, FALSE, 3000);
+            if (wait == WAIT_OBJECT_0) return;
+            bool should_run = false;
+            EnterCriticalSection(&lock_);
+            should_run = worker_mode_ == WORKER_MODE_ECONOMIC ||
+                         pending_once_ || has_unfinished_plan_locked();
+            LeaveCriticalSection(&lock_);
+            if (should_run) run_cycle();
+        }
+    }
+
+    bool request(c3agent::Command *command, c3agent::Response *response,
+                 std::string *error) {
+        if (!g_runtime.request(command, response, error)) return false;
+        if (response->error_code != c3agent::C3A_OK) {
+            *error = response->message;
+            return false;
+        }
+        return true;
+    }
+
+    bool observe_world(std::vector<c3agent::UnitState> *units,
+                       c3agent::Response *summary, std::string *error) {
+        uint32_t offset = 0;
+        for (int page = 0; page < 32; ++page) {
+            c3agent::Command command = {};
+            command.type = c3agent::CMD_OBSERVE;
+            command.scope = c3agent::SCOPE_OWN_AND_VISIBLE_ENEMIES;
+            command.offset = offset;
+            command.limit = c3agent::MAX_RESPONSE_UNITS;
+            c3agent::Response response = {};
+            if (!request(&command, &response, error)) return false;
+            if (page == 0) *summary = response;
+            units->insert(units->end(), response.units,
+                          response.units + response.returned_units);
+            offset += response.returned_units;
+            if (!response.returned_units || offset >= response.total_units) break;
+        }
+        return true;
+    }
+
+    bool observe_resources(float x, float z, float radius,
+                           std::vector<c3agent::UnitState> *resources,
+                           std::string *error) {
+        uint32_t offset = 0;
+        for (int page = 0; page < 8; ++page) {
+            c3agent::Command command = {};
+            command.type = c3agent::CMD_OBSERVE_RESOURCES;
+            command.x = x; command.z = z; command.radius = radius;
+            command.offset = offset;
+            command.limit = c3agent::MAX_RESPONSE_UNITS;
+            c3agent::Response response = {};
+            if (!request(&command, &response, error)) return false;
+            resources->insert(resources->end(), response.units,
+                              response.units + response.returned_units);
+            offset += response.returned_units;
+            if (!response.returned_units || offset >= response.total_units) break;
+        }
+        return true;
+    }
+
+    static std::vector<int32_t> take_nearest(
+            std::vector<const c3agent::UnitState*> *workers,
+            float x, float z, int count) {
+        std::vector<int32_t> result;
+        while (count-- > 0 && !workers->empty()) {
+            size_t best = 0;
+            float best_distance = distance_squared((*workers)[0]->x,
+                                                   (*workers)[0]->z, x, z);
+            for (size_t i = 1; i < workers->size(); ++i) {
+                float candidate = distance_squared((*workers)[i]->x,
+                                                   (*workers)[i]->z, x, z);
+                if (candidate < best_distance) {
+                    best = i; best_distance = candidate;
+                }
+            }
+            result.push_back((*workers)[best]->handle);
+            workers->erase(workers->begin() + best);
+        }
+        return result;
+    }
+
+    bool send_handles(uint32_t type, const std::vector<int32_t> &handles,
+                      int32_t target, int resource, float x, float z,
+                      const char *sid, c3agent::Response *response,
+                      std::string *error) {
+        if (handles.empty()) return false;
+        c3agent::Command command = {};
+        command.type = type;
+        command.handle_count = (uint32_t)std::min<size_t>(handles.size(), 256);
+        for (uint32_t i = 0; i < command.handle_count; ++i)
+            command.handles[i] = handles[i];
+        command.target_handle = target;
+        command.resource_type = resource;
+        command.x = x; command.z = z;
+        if (sid) strncpy_s(command.sid, sizeof(command.sid), sid, _TRUNCATE);
+        return request(&command, response, error);
+    }
+
+    bool dependencies_satisfied_locked(const PlanStep &step) const {
+        for (size_t d = 0; d < step.after.size(); ++d) {
+            bool done = false;
+            for (size_t i = 0; i < plan_.size(); ++i)
+                if (plan_[i].id == step.after[d]) {
+                    done = plan_[i].state == PLAN_DONE;
+                    break;
+                }
+            if (!done) return false;
+        }
+        return true;
+    }
+
+    bool get_step(const std::string &id, PlanStep *step) {
+        EnterCriticalSection(&lock_);
+        for (size_t i = 0; i < plan_.size(); ++i)
+            if (plan_[i].id == id) {
+                *step = plan_[i];
+                LeaveCriticalSection(&lock_);
+                return true;
+            }
+        LeaveCriticalSection(&lock_);
+        return false;
+    }
+
+    void update_step(const PlanStep &step) {
+        EnterCriticalSection(&lock_);
+        for (size_t i = 0; i < plan_.size(); ++i)
+            if (plan_[i].id == step.id) {
+                plan_[i] = step;
+                break;
+            }
+        LeaveCriticalSection(&lock_);
+    }
+
+    void complete_step(const std::string &id) {
+        EnterCriticalSection(&lock_);
+        for (size_t i = 0; i < plan_.size(); ++i)
+            if (plan_[i].id == id) {
+                plan_[i].state = PLAN_DONE;
+                break;
+            }
+        LeaveCriticalSection(&lock_);
+    }
+
+    const c3agent::UnitState *find_completed_building(
+            const std::vector<c3agent::UnitState> &units,
+            const std::string &sid) const {
+        for (size_t i = 0; i < units.size(); ++i)
+            if (!(units[i].flags & c3agent::UNIT_ENEMY) &&
+                (units[i].flags & c3agent::UNIT_BUILDING) &&
+                (units[i].flags & c3agent::UNIT_BUILT) &&
+                sid == units[i].sid) return &units[i];
+        return nullptr;
+    }
+
+    const c3agent::UnitState *find_unit_by_handle(
+            const std::vector<c3agent::UnitState> &units,
+            int32_t handle, bool require_built) const {
+        for (size_t i = 0; i < units.size(); ++i)
+            if (units[i].handle == handle &&
+                (!require_built || (units[i].flags & c3agent::UNIT_BUILT)))
+                return &units[i];
+        return nullptr;
+    }
+
+    const c3agent::UnitState *resolve_building(
+            const std::vector<c3agent::UnitState> &units,
+            const PlanStep &step, bool require_built) {
+        if (!step.building_step_id.empty()) {
+            PlanStep source;
+            if (!get_step(step.building_step_id, &source) ||
+                source.action != PLAN_BUILD || !source.active_handle) return nullptr;
+            return find_unit_by_handle(units, source.active_handle, require_built);
+        }
+        return require_built ? find_completed_building(units, step.building_sid) :
+            find_completed_building(units, step.building_sid);
+    }
+
+    const c3agent::UnitState *resolve_near_anchor(
+            const std::vector<c3agent::UnitState> &units,
+            const PlanStep &step,
+            const c3agent::UnitState *fallback) {
+        if (!step.near_step_id.empty()) {
+            PlanStep source;
+            if (get_step(step.near_step_id, &source) && source.active_handle) {
+                const c3agent::UnitState *unit = find_unit_by_handle(
+                    units, source.active_handle, false);
+                if (unit) return unit;
+            }
+        }
+        if (!step.near_building_sid.empty()) {
+            const c3agent::UnitState *building = find_completed_building(
+                units, step.near_building_sid);
+            if (building) return building;
+        }
+        return fallback;
+    }
+
+    void execute_one_step(const std::string &id,
+                          const std::vector<c3agent::UnitState> &units,
+                          std::vector<const c3agent::UnitState*> *workers,
+                          const c3agent::UnitState *anchor,
+                          std::string *error) {
+        PlanStep step;
+        if (!get_step(id, &step) || step.state == PLAN_DONE) return;
+        if (step.action == PLAN_BUILD) {
+            if (step.active_handle) {
+                const c3agent::UnitState *building = find_unit_by_handle(
+                    units, step.active_handle, false);
+                if (building && (building->flags & c3agent::UNIT_BUILT))
+                    complete_step(step.id);
+                else if (!building) {
+                    step.active_handle = 0;
+                    step.state = PLAN_PENDING;
+                    update_step(step);
+                }
+                return;
+            }
+            const c3agent::UnitState *build_anchor = resolve_near_anchor(
+                units, step, anchor);
+            if (workers->empty()) return;
+            if (!build_anchor) build_anchor = (*workers)[0];
+            std::vector<int32_t> selected = take_nearest(
+                workers, build_anchor->x, build_anchor->z, step.builders);
+            c3agent::Command build = {};
+            build.type = c3agent::CMD_BUILD_NEAR;
+            build.radius = 20;
+            build.handle_count = (uint32_t)selected.size();
+            for (uint32_t i = 0; i < build.handle_count; ++i)
+                build.handles[i] = selected[i];
+            strncpy_s(build.sid, sizeof(build.sid),
+                      step.building_sid.c_str(), _TRUNCATE);
+            c3agent::Response action = {};
+            if (request(&build, &action, error) && action.result_handle > 0) {
+                step.active_handle = action.result_handle;
+                step.state = PLAN_RUNNING;
+                update_step(step);
+            }
+            return;
+        }
+
+        const c3agent::UnitState *building = resolve_building(units, step, true);
+        if (!building) return;
+        if (step.action == PLAN_RESEARCH) {
+            c3agent::Command query = {};
+            query.type = c3agent::CMD_GET_UPGRADES;
+            query.handle_count = 1;
+            query.handles[0] = building->handle;
+            c3agent::Response upgrades = {};
+            if (!request(&query, &upgrades, error)) return;
+            for (uint32_t i = 0; i < upgrades.returned_units; ++i) {
+                const c3agent::UnitState &upgrade = upgrades.units[i];
+                if (step.item_sid != upgrade.sid) continue;
+                if (upgrade.flags & c3agent::UPGRADE_DONE) {
+                    complete_step(step.id);
+                    return;
+                }
+                if ((upgrade.flags & c3agent::UPGRADE_IN_PROGRESS) ||
+                    !(upgrade.flags & c3agent::UPGRADE_ENABLED) ||
+                    upgrade.player_index != 0) return;
+                c3agent::Command research = {};
+                research.type = c3agent::CMD_RESEARCH;
+                research.handle_count = 1;
+                research.handles[0] = building->handle;
+                strncpy_s(research.sid, sizeof(research.sid),
+                          step.item_sid.c_str(), _TRUNCATE);
+                c3agent::Response action = {};
+                if (request(&research, &action, error)) {
+                    step.state = PLAN_RUNNING;
+                    update_step(step);
+                }
+                return;
+            }
+            return;
+        }
+
+        if (step.action == PLAN_PRODUCE) {
+            c3agent::Command produce = {};
+            produce.type = c3agent::CMD_PRODUCE;
+            produce.handle_count = 1;
+            produce.handles[0] = building->handle;
+            produce.amount = step.infinite ? -1 : step.count;
+            strncpy_s(produce.sid, sizeof(produce.sid),
+                      step.item_sid.c_str(), _TRUNCATE);
+            c3agent::Response action = {};
+            if (request(&produce, &action, error)) complete_step(step.id);
+            return;
+        }
+
+        if (step.action == PLAN_SET_RALLY) {
+            float x = step.x, z = step.z;
+            if (!step.has_position) {
+                const c3agent::UnitState *reference_anchor = resolve_near_anchor(
+                    units, step, building);
+                if (!reference_anchor || !step.resource_type) return;
+                std::vector<c3agent::UnitState> resources;
+                if (!observe_resources(reference_anchor->x, reference_anchor->z,
+                                       80, &resources, error))
+                    return;
+                const c3agent::UnitState *best = nullptr;
+                for (size_t i = 0; i < resources.size(); ++i)
+                    if (resources[i].usage == step.resource_type &&
+                        (!best || distance_squared(resources[i].x, resources[i].z,
+                         reference_anchor->x, reference_anchor->z) <
+                         distance_squared(best->x, best->z,
+                         reference_anchor->x, reference_anchor->z)))
+                        best = &resources[i];
+                if (!best) return;
+                x = best->x; z = best->z;
+            }
+            std::vector<int32_t> handles(1, building->handle);
+            c3agent::Response action = {};
+            if (send_handles(c3agent::CMD_SET_RALLY, handles, 0, 0,
+                             x, z, nullptr, &action, error))
+                complete_step(step.id);
+        }
+    }
+
+    void execute_ready_steps(const std::vector<c3agent::UnitState> &units,
+                             std::vector<const c3agent::UnitState*> *workers,
+                             const c3agent::UnitState *anchor,
+                             std::string *error) {
+        std::vector<std::string> ready;
+        EnterCriticalSection(&lock_);
+        for (size_t i = 0; i < plan_.size(); ++i)
+            if (plan_[i].state != PLAN_DONE &&
+                dependencies_satisfied_locked(plan_[i]))
+                ready.push_back(plan_[i].id);
+        LeaveCriticalSection(&lock_);
+        for (size_t i = 0; i < ready.size(); ++i)
+            execute_one_step(ready[i], units, workers, anchor, error);
+    }
+
+    void run_cycle() {
+        MicroPolicy policy;
+        bool economic = false;
+        EnterCriticalSection(&lock_);
+        policy = policy_;
+        economic = worker_mode_ == WORKER_MODE_ECONOMIC;
+        LeaveCriticalSection(&lock_);
+
+        std::vector<c3agent::UnitState> units;
+        c3agent::Response summary = {};
+        std::string error;
+        if (!observe_world(&units, &summary, &error)) {
+            EnterCriticalSection(&lock_); last_error_ = error; LeaveCriticalSection(&lock_);
+            return;
+        }
+
+        std::vector<const c3agent::UnitState*> workers, mines, unfinished;
+        const c3agent::UnitState *anchor = nullptr, *mill = nullptr;
+        for (size_t i = 0; i < units.size(); ++i) {
+            const c3agent::UnitState &unit = units[i];
+            if (unit.flags & c3agent::UNIT_ENEMY) continue;
+            if (unit.usage == 23 &&
+                (unit.activity == c3agent::UNIT_ACTIVITY_IDLE ||
+                 unit.activity == c3agent::UNIT_ACTIVITY_GATHER)) workers.push_back(&unit);
+            if (unit.flags & c3agent::UNIT_BUILDING) {
+                if (!(unit.flags & c3agent::UNIT_BUILT)) unfinished.push_back(&unit);
+                if ((unit.flags & c3agent::UNIT_BUILT) && unit.usage == 7) mines.push_back(&unit);
+                if ((unit.flags & c3agent::UNIT_BUILT) && unit.usage == 1 && !mill) mill = &unit;
+                if ((unit.flags & c3agent::UNIT_BUILT) &&
+                    (unit.usage == 3 || unit.usage == 4) && !anchor) anchor = &unit;
+            }
+        }
+
+        int reassigned = 0;
+        execute_ready_steps(units, &workers, anchor, &error);
+
+        if (economic) {
+            for (size_t i = 0; i < mines.size(); ++i) {
+                int free_slots = mines[i]->inside_capacity - mines[i]->inside_count -
+                                 mines[i]->inside_reserved;
+                std::vector<int32_t> selected = take_nearest(&workers,
+                    mines[i]->x, mines[i]->z, free_slots > 0 ? free_slots : 0);
+                c3agent::Response action = {};
+                if (send_handles(c3agent::CMD_FILL_MINE, selected,
+                                 mines[i]->handle, 0, 0, 0, nullptr,
+                                 &action, &error)) reassigned += action.accepted_handles;
+            }
+
+            for (size_t i = 0; i < unfinished.size(); ++i) {
+                int builders = 0;
+                for (size_t j = 0; j < units.size(); ++j)
+                    if (units[j].usage == 23 &&
+                        units[j].activity == c3agent::UNIT_ACTIVITY_BUILD &&
+                        units[j].order_target == unfinished[i]->handle) ++builders;
+                int builder_limit = planned_builder_limit(
+                    unfinished[i]->handle, policy.max_builders);
+                std::vector<int32_t> selected = take_nearest(&workers,
+                    unfinished[i]->x, unfinished[i]->z,
+                    builder_limit > builders ? builder_limit - builders : 0);
+                c3agent::Response action = {};
+                if (send_handles(c3agent::CMD_ASSIST_CONSTRUCTION, selected,
+                                 unfinished[i]->handle, 0, 0, 0, nullptr,
+                                 &action, &error)) reassigned += action.accepted_handles;
+            }
+        }
+
+        std::vector<c3agent::UnitState> resources;
+        if (economic && anchor)
+            observe_resources(anchor->x, anchor->z, 120,
+                              &resources, &error);
+        const c3agent::UnitState *wood_node = nullptr, *stone_node = nullptr;
+        for (size_t i = 0; i < resources.size(); ++i) {
+            if (resources[i].usage == 2 && (!wood_node ||
+                distance_squared(resources[i].x, resources[i].z, anchor->x, anchor->z) <
+                distance_squared(wood_node->x, wood_node->z, anchor->x, anchor->z))) wood_node = &resources[i];
+            if (resources[i].usage == 3 && (!stone_node ||
+                distance_squared(resources[i].x, resources[i].z, anchor->x, anchor->z) <
+                distance_squared(stone_node->x, stone_node->z, anchor->x, anchor->z))) stone_node = &resources[i];
+        }
+
+        int primary = policy.default_resource;
+
+        if (economic && mill) {
+            std::vector<const c3agent::UnitState*> food_workers;
+            for (size_t i = 0; i < workers.size(); ++i)
+                if (workers[i]->activity == c3agent::UNIT_ACTIVITY_GATHER &&
+                    workers[i]->order_resource_type == 1) food_workers.push_back(workers[i]);
+            int keep = std::min<int>(policy.food_workers, food_workers.size());
+            for (int i = 0; i < keep; ++i) {
+                for (size_t j = 0; j < workers.size(); ++j)
+                    if (workers[j]->handle == food_workers[i]->handle) {
+                        workers.erase(workers.begin() + j); break;
+                    }
+            }
+            std::vector<int32_t> selected = take_nearest(&workers, mill->x, mill->z,
+                                                         policy.food_workers - keep);
+            c3agent::Response action = {};
+            if (send_handles(c3agent::CMD_GATHER, selected, 0, 1,
+                             mill->x, mill->z, nullptr, &action, &error))
+                reassigned += action.accepted_handles;
+        }
+
+        if (economic && anchor && !workers.empty()) {
+            if (primary == 3 && stone_node) {
+                std::vector<int32_t> selected = take_nearest(&workers,
+                    stone_node->x, stone_node->z, (int)workers.size());
+                c3agent::Response action = {};
+                if (send_handles(c3agent::CMD_GATHER, selected, 0, 3,
+                    stone_node->x, stone_node->z, nullptr, &action, &error))
+                    reassigned += action.accepted_handles;
+            } else if (primary == 2 && wood_node) {
+                std::vector<int32_t> selected = take_nearest(&workers,
+                    wood_node->x, wood_node->z, (int)workers.size());
+                c3agent::Response action = {};
+                if (send_handles(c3agent::CMD_GATHER, selected, 0, 2,
+                    wood_node->x, wood_node->z, nullptr, &action, &error))
+                    reassigned += action.accepted_handles;
+            } else {
+                int wood_count = (int)workers.size() * policy.wood_percent / 100;
+                if (wood_node) {
+                    std::vector<int32_t> selected = take_nearest(&workers,
+                        wood_node->x, wood_node->z, wood_count);
+                    c3agent::Response action = {};
+                    if (send_handles(c3agent::CMD_GATHER, selected, 0, 2,
+                        wood_node->x, wood_node->z, nullptr, &action, &error))
+                        reassigned += action.accepted_handles;
+                }
+                if (stone_node && !workers.empty()) {
+                    std::vector<int32_t> selected = take_nearest(&workers,
+                        stone_node->x, stone_node->z, (int)workers.size());
+                    c3agent::Response action = {};
+                    if (send_handles(c3agent::CMD_GATHER, selected, 0, 3,
+                        stone_node->x, stone_node->z, nullptr, &action, &error))
+                        reassigned += action.accepted_handles;
+                }
+            }
+        }
+
+        EnterCriticalSection(&lock_);
+        last_reassigned_ = reassigned;
+        last_game_time_ = summary.game_time;
+        ++cycles_;
+        last_error_ = error;
+        pending_once_ = false;
+        LeaveCriticalSection(&lock_);
+    }
+};
+
+static ExternalMicrocontroller g_micro;
+
+static bool parse_micro_policy(const Json *args, MicroPolicy *policy,
+                               WorkerMode *mode, std::string *error) {
+    double food = 20, wood = 80, builders = 25;
+    std::string mode_name = "economic";
+    std::string default_resource = "wood";
+    if (!number_arg(args, "food_workers", &food, false, error) ||
+        !number_arg(args, "wood_percent", &wood, false, error) ||
+        !number_arg(args, "max_builders", &builders, false, error) ||
+        !string_arg(args, "default_resource", &default_resource, false, error) ||
+        !string_arg(args, "mode", &mode_name, false, error)) return false;
+    if (!_finite(food) || floor(food) != food || food < 0 || food > 200 ||
+        !_finite(wood) || floor(wood) != wood || wood < 0 || wood > 100 ||
+        !_finite(builders) || floor(builders) != builders || builders < 1 ||
+        builders > 25 || (mode_name != "economic" && mode_name != "free") ||
+                         (default_resource != "wood" &&
+                          default_resource != "stone" &&
+                          default_resource != "split")) {
+        *error = "mode must be economic/free; food_workers 0..200, wood_percent 0..100, max_builders 1..25, and default_resource wood/stone/split required";
+        return false;
+    }
+    policy->food_workers = (int)food;
+    policy->wood_percent = (int)wood;
+    policy->max_builders = (int)builders;
+    policy->default_resource = default_resource == "stone" ? 3 :
+                               default_resource == "split" ? 0 : 2;
+    *mode = mode_name == "economic" ? WORKER_MODE_ECONOMIC : WORKER_MODE_FREE;
+    return true;
+}
+
+static bool parse_plan_steps(const Json *args, std::vector<PlanStep> *steps,
+                             std::string *error) {
+    const Json *items = args ? args->get("steps") : nullptr;
+    if (!items || items->type != Json::ARRAY || items->array.empty() ||
+        items->array.size() > 64) {
+        *error = "steps must contain 1..64 deterministic plan operations";
+        return false;
+    }
+    std::set<std::string> batch_ids;
+    for (size_t i = 0; i < items->array.size(); ++i) {
+        const Json &item = items->array[i];
+        std::string id, action, building_sid, building_step_id, item_sid;
+        std::string near_building_sid, near_step_id, resource;
+        double count = 1;
+        double builders = 25;
+        double x = 0, z = 0;
+        bool infinite = false;
+        if (item.type != Json::OBJECT ||
+            !string_arg(&item, "id", &id, true, error) ||
+            !string_arg(&item, "action", &action, true, error) ||
+            !valid_sid(id) || batch_ids.find(id) != batch_ids.end()) {
+            if (error->empty()) *error = "Every plan step needs a unique valid id";
+            return false;
+        }
+        batch_ids.insert(id);
+        PlanStep step;
+        step.id = id;
+        const Json *after = item.get("after");
+        if (after) {
+            if (after->type != Json::ARRAY || after->array.size() > 64) {
+                *error = "after must be an array of at most 64 step ids";
+                return false;
+            }
+            for (size_t d = 0; d < after->array.size(); ++d) {
+                if (after->array[d].type != Json::STRING ||
+                    !valid_sid(after->array[d].string)) {
+                    *error = "Every after dependency must be a valid step id";
+                    return false;
+                }
+                step.after.push_back(after->array[d].string);
+            }
+        } else if (!steps->empty()) {
+            // Backward-compatible shorthand: omitted `after` means sequential.
+            step.after.push_back(steps->back().id);
+        }
+
+        string_arg(&item, "building_sid", &building_sid, false, error);
+        string_arg(&item, "building_step_id", &building_step_id, false, error);
+        string_arg(&item, "near_building_sid", &near_building_sid, false, error);
+        string_arg(&item, "near_step_id", &near_step_id, false, error);
+        if (!error->empty() || (!building_sid.empty() && !valid_sid(building_sid)) ||
+            (!building_step_id.empty() && !valid_sid(building_step_id)) ||
+            (!near_building_sid.empty() && !valid_sid(near_building_sid)) ||
+            (!near_step_id.empty() && !valid_sid(near_step_id))) {
+            if (error->empty()) *error = "Plan SID and step references must be valid";
+            return false;
+        }
+        step.building_sid = building_sid;
+        step.building_step_id = building_step_id;
+        step.near_building_sid = near_building_sid;
+        step.near_step_id = near_step_id;
+        if (!building_step_id.empty() &&
+            std::find(step.after.begin(), step.after.end(), building_step_id) == step.after.end())
+            step.after.push_back(building_step_id);
+        if (!near_step_id.empty() &&
+            std::find(step.after.begin(), step.after.end(), near_step_id) == step.after.end())
+            step.after.push_back(near_step_id);
+
+        if (action == "build") {
+            if (building_sid.empty() || is_mine_sid(building_sid) ||
+                !number_arg(&item, "builders", &builders, false, error) ||
+                !_finite(builders) || floor(builders) != builders ||
+                builders < 1 || builders > 25) {
+                if (error->empty()) *error = "Build steps require a non-Mine building_sid and builders 1..25";
+                return false;
+            }
+            step.action = PLAN_BUILD;
+            step.builders = (int)builders;
+        } else if (action == "research") {
+            if (building_sid.empty() == building_step_id.empty()) {
+                *error = "Research requires exactly one of building_sid or building_step_id";
+                return false;
+            }
+            if (!string_arg(&item, "upgrade_sid", &item_sid, true, error) ||
+                !valid_sid(item_sid)) return false;
+            step.action = PLAN_RESEARCH;
+            step.item_sid = item_sid;
+        } else if (action == "produce") {
+            if (building_sid.empty() == building_step_id.empty()) {
+                *error = "Produce requires exactly one of building_sid or building_step_id";
+                return false;
+            }
+            if (!string_arg(&item, "unit_sid", &item_sid, true, error) ||
+                !number_arg(&item, "count", &count, false, error) ||
+                !bool_arg(&item, "infinite", &infinite, false, error) ||
+                !valid_sid(item_sid) || !_finite(count) || floor(count) != count ||
+                count < 1 || count > 1000) return false;
+            step.action = PLAN_PRODUCE;
+            step.item_sid = item_sid;
+            step.count = (int)count;
+            step.infinite = infinite;
+        } else if (action == "set_rally") {
+            if (building_sid.empty() == building_step_id.empty()) {
+                *error = "set_rally requires exactly one of building_sid or building_step_id";
+                return false;
+            }
+            const Json *x_arg = item.get("x"), *z_arg = item.get("z");
+            if ((x_arg != nullptr) != (z_arg != nullptr)) {
+                *error = "set_rally requires both x and z, or neither";
+                return false;
+            }
+            step.action = PLAN_SET_RALLY;
+            if (x_arg) {
+                if (!number_arg(&item, "x", &x, true, error) ||
+                    !number_arg(&item, "z", &z, true, error) ||
+                    !_finite(x) || !_finite(z)) return false;
+                step.has_position = true;
+                step.x = (float)x; step.z = (float)z;
+            } else {
+                if (!string_arg(&item, "resource", &resource, true, error))
+                    return false;
+                step.resource_type = resource_type(resource);
+                if (step.resource_type < 1) {
+                    *error = "set_rally resource must be food/wood/stone/gold/iron/coal";
+                    return false;
+                }
+            }
+        } else {
+            *error = "Plan action must be build, research, produce, or set_rally";
+            return false;
+        }
+        steps->push_back(step);
+        if (steps->size() > 256) {
+            *error = "Expanded execution plan exceeds 256 steps";
+            return false;
+        }
+    }
+    // Reject dependency cycles contained in this submitted batch.
+    std::set<std::string> resolved;
+    bool progress = true;
+    while (resolved.size() < steps->size() && progress) {
+        progress = false;
+        for (size_t i = 0; i < steps->size(); ++i) {
+            if (resolved.find((*steps)[i].id) != resolved.end()) continue;
+            bool ready = true;
+            for (size_t d = 0; d < (*steps)[i].after.size(); ++d)
+                if (batch_ids.find((*steps)[i].after[d]) != batch_ids.end() &&
+                    resolved.find((*steps)[i].after[d]) == resolved.end()) {
+                    ready = false; break;
+                }
+            if (ready) { resolved.insert((*steps)[i].id); progress = true; }
+        }
+    }
+    if (resolved.size() != steps->size()) {
+        *error = "Plan dependencies contain a cycle";
+        return false;
+    }
+    return true;
+}
+
 static bool build_tool_command(const std::string &name, const Json *args,
                                c3agent::Command *command,
                                PayloadKind *payload_kind, std::string *error) {
@@ -881,33 +1858,6 @@ static bool build_tool_command(const std::string &name, const Json *args,
     if (name == "session_state" || name == "macro_status") {
         command->type = c3agent::CMD_GET_MACRO_STATUS;
         *payload_kind = PAYLOAD_MACRO;
-        return true;
-    }
-    if (name == "economy_micro_status" ||
-        name == "stop_economy_micro" ||
-        name == "clear_build_queue") {
-        command->type = name == "economy_micro_status"
-            ? c3agent::CMD_GET_MICRO_STATUS
-            : name == "stop_economy_micro"
-                ? c3agent::CMD_STOP_ECONOMY_MICRO
-                : c3agent::CMD_CLEAR_BUILD_QUEUE;
-        *payload_kind = PAYLOAD_MICRO;
-        return true;
-    }
-    if (name == "queue_building") {
-        command->type = c3agent::CMD_ENQUEUE_BUILDING;
-        *payload_kind = PAYLOAD_MICRO;
-        std::string sid;
-        double count = 1;
-        if (!string_arg(args, "building_sid", &sid, true, error) ||
-            !number_arg(args, "count", &count, false, error)) return false;
-        if (!valid_sid(sid) || is_mine_sid(sid) || !_finite(count) ||
-            floor(count) != count || count < 1 || count > 32) {
-            *error = "building_sid must be a non-Mine SID and count must be 1..32";
-            return false;
-        }
-        command->amount = (int32_t)count;
-        strncpy_s(command->sid, sizeof(command->sid), sid.c_str(), _TRUNCATE);
         return true;
     }
     if (name == "territory_status") {
@@ -1004,38 +1954,6 @@ static bool build_tool_command(const std::string &name, const Json *args,
             *error = "At most sixteen buildings can be inspected per call";
             return false;
         }
-        return true;
-    }
-    if (name == "optimize_peasants") {
-        command->type = c3agent::CMD_OPTIMIZE_PEASANTS;
-        *payload_kind = PAYLOAD_OPTIMIZE;
-        double food_workers = 20, wood_percent = 80, max_builders = 25;
-        double claim_radius = 100;
-        bool continuous = true, auto_mine_upgrades = true, auto_claim_mines = true;
-        if (!number_arg(args, "food_workers", &food_workers, false, error) ||
-            !number_arg(args, "wood_percent", &wood_percent, false, error) ||
-            !number_arg(args, "max_builders", &max_builders, false, error) ||
-            !number_arg(args, "claim_radius", &claim_radius, false, error) ||
-            !bool_arg(args, "continuous", &continuous, false, error) ||
-            !bool_arg(args, "auto_mine_upgrades", &auto_mine_upgrades, false, error) ||
-            !bool_arg(args, "auto_claim_mines", &auto_claim_mines, false, error)) return false;
-        if (!_finite(food_workers) || floor(food_workers) != food_workers ||
-            food_workers < 0 || food_workers > 200 || !_finite(wood_percent) ||
-            floor(wood_percent) != wood_percent || wood_percent < 0 ||
-            wood_percent > 100 || !_finite(max_builders) ||
-            floor(max_builders) != max_builders || max_builders < 1 ||
-            max_builders > 25 || !_finite(claim_radius) ||
-            claim_radius < 10 || claim_radius > 160) {
-            *error = "food_workers must be 0..200, wood_percent 0..100, max_builders 1..25, and claim_radius 10..160";
-            return false;
-        }
-        command->amount = (int32_t)food_workers;
-        command->resource_type = (int32_t)wood_percent;
-        command->target_handle = (int32_t)max_builders;
-        command->radius = (float)claim_radius;
-        if (continuous) command->flags |= c3agent::COMMAND_FLAG_CONTINUOUS;
-        if (auto_mine_upgrades) command->flags |= c3agent::COMMAND_FLAG_AUTO_MINE_UPGRADES;
-        if (auto_claim_mines) command->flags |= c3agent::COMMAND_FLAG_AUTO_CLAIM_MINES;
         return true;
     }
     if (name == "assist_construction") {
@@ -1212,10 +2130,13 @@ static const char *tools_json() {
     return R"JSON({"tools":[
 {"name":"session_state","description":"Connect to the running Cossacks 3 process and report the live match, result, population, worker, Mine, player, and alert summary. The simulation is never paused.","inputSchema":{"type":"object","additionalProperties":false,"properties":{}}},
 {"name":"macro_status","description":"Read the compact economy and combat dashboard used for frequent macro decisions: population, idle Peasants, Mine occupancy, visible enemies, players, victory state, and actionable alerts.","inputSchema":{"type":"object","additionalProperties":false,"properties":{}}},
-{"name":"economy_micro_status","description":"Read the persistent native economy microcontroller policy, last worker allocation, automatic Mine work, and sequential construction queue state.","inputSchema":{"type":"object","additionalProperties":false,"properties":{}}},
-{"name":"stop_economy_micro","description":"Stop continuous native worker, field, Mine, and mandatory economy-upgrade management without clearing the construction queue.","inputSchema":{"type":"object","additionalProperties":false,"properties":{}}},
-{"name":"queue_building","description":"Append one or more non-Mine buildings to a persistent sequential construction plan. The controller waits for the active project to finish, picks the nearest 25 available Peasants regardless of gathered resource, then starts the next compact safe project.","inputSchema":{"type":"object","additionalProperties":false,"required":["building_sid"],"properties":{"building_sid":{"type":"string","pattern":"^[A-Za-z0-9_.-]+$"},"count":{"type":"integer","minimum":1,"maximum":32,"default":1}}}},
-{"name":"clear_build_queue","description":"Remove buildings that have not yet started from the persistent construction plan. An already active construction is not cancelled.","inputSchema":{"type":"object","additionalProperties":false,"properties":{}}},
+{"name":"economy_micro_status","description":"Read the external deterministic executor's worker policy, ordered plan, cycle count, and last error. It never selects buildings, Mines, units, or upgrades strategically.","inputSchema":{"type":"object","additionalProperties":false,"properties":{}}},
+{"name":"stop_economy_micro","description":"Compatibility command that switches Peasant mechanics to free mode. The deterministic plan continues running.","inputSchema":{"type":"object","additionalProperties":false,"properties":{}}},
+{"name":"set_peasant_mode","description":"Switch Peasant mechanics explicitly. economic fills existing Mine vacancies, assists existing construction and allocates workers using the supplied policy; free disables all automatic worker reassignment while the exact execution plan keeps running.","inputSchema":{"type":"object","additionalProperties":false,"required":["mode"],"properties":{"mode":{"type":"string","enum":["economic","free"]},"food_workers":{"type":"integer","minimum":0,"maximum":200,"default":20},"default_resource":{"type":"string","enum":["wood","stone","split"],"default":"wood"},"wood_percent":{"type":"integer","minimum":0,"maximum":100,"default":80},"max_builders":{"type":"integer","minimum":1,"maximum":25,"default":25}}}},
+{"name":"queue_building","description":"Convenience command that appends explicitly requested non-Mine build steps to the deterministic external plan.","inputSchema":{"type":"object","additionalProperties":false,"required":["building_sid"],"properties":{"building_sid":{"type":"string","pattern":"^[A-Za-z0-9_.-]+$"},"count":{"type":"integer","minimum":1,"maximum":32,"default":1}}}},
+{"name":"queue_plan","description":"Append an exact deterministic dependency graph. Every step has a unique id; omitted after means sequential after the previous submitted step, while after:[] starts a root that may run in parallel. Actions are build, research, produce, and set_rally. References to building_step_id target the exact building created by that build step. The executor never invents a step.","inputSchema":{"type":"object","additionalProperties":false,"required":["steps"],"properties":{"steps":{"type":"array","minItems":1,"maxItems":64,"items":{"type":"object","additionalProperties":false,"required":["id","action"],"properties":{"id":{"type":"string","pattern":"^[A-Za-z0-9_.-]+$"},"after":{"type":"array","maxItems":64,"items":{"type":"string","pattern":"^[A-Za-z0-9_.-]+$"}},"action":{"type":"string","enum":["build","research","produce","set_rally"]},"building_sid":{"type":"string","pattern":"^[A-Za-z0-9_.-]+$"},"building_step_id":{"type":"string","pattern":"^[A-Za-z0-9_.-]+$"},"near_building_sid":{"type":"string","pattern":"^[A-Za-z0-9_.-]+$"},"near_step_id":{"type":"string","pattern":"^[A-Za-z0-9_.-]+$"},"builders":{"type":"integer","minimum":1,"maximum":25,"default":25},"upgrade_sid":{"type":"string","pattern":"^[A-Za-z0-9_.-]+$"},"unit_sid":{"type":"string","pattern":"^[A-Za-z0-9_.-]+$"},"count":{"type":"integer","minimum":1,"maximum":1000,"default":1},"infinite":{"type":"boolean","default":false},"x":{"type":"number"},"z":{"type":"number"},"resource":{"type":"string","enum":["food","wood","stone","gold","iron","coal"]}}}}}}},
+{"name":"clear_plan","description":"Clear every uncompleted step from the deterministic external execution plan. An atomic command already accepted by the game is not undone.","inputSchema":{"type":"object","additionalProperties":false,"properties":{}}},
+{"name":"clear_build_queue","description":"Clear every uncompleted step from the external execution plan. An atomic command already accepted by the game is not undone.","inputSchema":{"type":"object","additionalProperties":false,"properties":{}}},
 {"name":"poll_events","description":"Poll the engine's eight-slot UI notification buffer plus persistent famine, mercenary rebellion, resource income/upkeep, and recent attack alarm state. Call every 3-5 real seconds because ordinary UI messages live about eight seconds; repeated active messages keep the same event_key for deduplication.","inputSchema":{"type":"object","additionalProperties":false,"properties":{}}},
 {"name":"territory_status","description":"Query the engine's exact peace-time scan-grid ownership rule for a world position. safe_during_peace is the same check used by the game to decide whether crossing or constructing there is lethal.","inputSchema":{"type":"object","additionalProperties":false,"required":["x","z"],"properties":{"x":{"type":"number"},"z":{"type":"number"}}}},
 {"name":"execute_batch","description":"Execute up to 32 allow-listed MCP operations sequentially in one call and return every native result in order. Use this for precomputed opening steps and independent macro orders; handles are not substituted between steps, and the simulation keeps running.","inputSchema":{"type":"object","additionalProperties":false,"required":["commands"],"properties":{"commands":{"type":"array","minItems":1,"maxItems":32,"items":{"type":"object","additionalProperties":false,"required":["name","arguments"],"properties":{"name":{"type":"string"},"arguments":{"type":"object"}}}},"stop_on_error":{"type":"boolean","default":true}}}},
@@ -1234,7 +2155,7 @@ static const char *tools_json() {
 {"name":"build_mine","description":"Safely construct the correct Gold, Iron, or Coal Mine on a visible deposit handle. The Mine SID and exact position are derived from the deposit and cannot be forged.","inputSchema":{"type":"object","additionalProperties":false,"required":["worker_handles","deposit_handle"],"properties":{"worker_handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"deposit_handle":{"type":"integer","minimum":1}}}},
 {"name":"fill_mine","description":"Send only as many owned Peasants as there are currently free worker slots in an owned completed Mine. Returns the validated Mine resource type.","inputSchema":{"type":"object","additionalProperties":false,"required":["worker_handles","mine_handle"],"properties":{"worker_handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"mine_handle":{"type":"integer","minimum":1}}}},
 {"name":"assist_construction","description":"Attach up to 25 owned Peasants to an existing unfinished owned building through the native build order.","inputSchema":{"type":"object","additionalProperties":false,"required":["worker_handles","building_handle"],"properties":{"worker_handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"building_handle":{"type":"integer","minimum":1},"max_builders":{"type":"integer","minimum":1,"maximum":25,"default":25}}}},
-{"name":"optimize_peasants","description":"Run and normally enable the persistent native economy microcontroller. Every 1.5 seconds it takes the nearest Peasants from any ordinary resource for Mine vacancies and construction, caps Food at 20, returns finished builders to gathering, defaults new Peasants to Wood after the +100% Wood upgrade and to Stone after both Academy Stone upgrades, plants fields, starts mandatory economy research, cheaply upgrades every Mine to 10 places, and claims safe nearby deposits.","inputSchema":{"type":"object","additionalProperties":false,"properties":{"food_workers":{"type":"integer","minimum":0,"maximum":200,"default":20},"wood_percent":{"type":"integer","minimum":0,"maximum":100,"default":80},"max_builders":{"type":"integer","minimum":1,"maximum":25,"default":25},"continuous":{"type":"boolean","default":true},"auto_mine_upgrades":{"type":"boolean","default":true},"auto_claim_mines":{"type":"boolean","default":true},"claim_radius":{"type":"number","minimum":10,"maximum":160,"default":100}}}},
+{"name":"optimize_peasants","description":"Compatibility alias for set_peasant_mode with economic as the default mode. It never constructs a building, changes a rally point, orders an upgrade, or starts production itself.","inputSchema":{"type":"object","additionalProperties":false,"properties":{"mode":{"type":"string","enum":["economic","free"],"default":"economic"},"food_workers":{"type":"integer","minimum":0,"maximum":200,"default":20},"default_resource":{"type":"string","enum":["wood","stone","split"],"default":"wood"},"wood_percent":{"type":"integer","minimum":0,"maximum":100,"default":80},"max_builders":{"type":"integer","minimum":1,"maximum":25,"default":25}}}},
 {"name":"trade_resources","description":"Use an owned completed market to sell one resource and buy another through the game's normal dynamic exchange rates. Returns the bought amount.","inputSchema":{"type":"object","additionalProperties":false,"required":["market_handle","sell_resource","buy_resource","amount"],"properties":{"market_handle":{"type":"integer","minimum":1},"sell_resource":{"type":"string","enum":["food","wood","stone","gold","iron","coal"]},"buy_resource":{"type":"string","enum":["food","wood","stone","gold","iron","coal"]},"amount":{"type":"integer","minimum":1}}}},
 {"name":"set_rally_point","description":"Set the native rally point of owned completed town centers or production buildings. Peasants rallied onto a nearby resource automatically begin gathering it.","inputSchema":{"type":"object","additionalProperties":false,"required":["building_handles","x","z"],"properties":{"building_handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"x":{"type":"number"},"z":{"type":"number"}}}},
 {"name":"research","description":"Start an available normal upgrade by SID in one or more owned buildings of the matching type.","inputSchema":{"type":"object","additionalProperties":false,"required":["building_handles","upgrade_sid"],"properties":{"building_handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"upgrade_sid":{"type":"string","pattern":"^[A-Za-z0-9_.-]+$"}}}},
@@ -1367,8 +2288,8 @@ static void process_request(const Json &request) {
         if (requested && requested->type == Json::STRING) protocol = requested->string;
         send_result(*id, "{\"protocolVersion\":" + json_quote(protocol) +
             ",\"capabilities\":{\"tools\":{\"listChanged\":false}},"
-            "\"serverInfo\":{\"name\":\"c3agent\",\"version\":\"0.6.0\"},"
-            "\"instructions\":\"Controls an already running Cossacks 3 live match without pausing it. Enable optimize_peasants once for continuous native economy management, submit dependent building sequences with queue_building, read macro_status and poll_events frequently, audit military upgrades, query territory_status near the peace border, and verify production through observe_queues. Handles can become stale as units die.\"}");
+            "\"serverInfo\":{\"name\":\"c3agent\",\"version\":\"0.8.0\"},"
+            "\"instructions\":\"Controls an already running Cossacks 3 live match without pausing it. The DLL is an atomic bridge. The external microcontroller is a deterministic executor, never a strategist: select economic/free Peasant mode explicitly and submit an exact dependency graph of build/research/produce/set_rally steps with queue_plan. Independent steps may run concurrently. The agent remains responsible for selecting every building, Mine, upgrade, unit, rally target, and resource transition.\"}");
         return;
     }
     if (method->string == "ping") { send_result(*id, "{}"); return; }
@@ -1381,6 +2302,75 @@ static void process_request(const Json &request) {
     const Json *name = params ? params->get("name") : nullptr;
     if (!name || name->type != Json::STRING) {
         send_error(id, -32602, "tools/call requires a tool name");
+        return;
+    }
+    if (name->string == "economy_micro_status") {
+        send_tool_result(*id, g_micro.status_json(), false);
+        return;
+    }
+    if (name->string == "stop_economy_micro") {
+        g_micro.stop();
+        send_tool_result(*id, g_micro.status_json("Peasant mode changed to free"), false);
+        return;
+    }
+    if (name->string == "clear_build_queue" || name->string == "clear_plan") {
+        g_micro.clear_queue();
+        send_tool_result(*id, g_micro.status_json("External execution plan cleared"), false);
+        return;
+    }
+    if (name->string == "queue_plan") {
+        std::vector<PlanStep> steps;
+        std::string error;
+        if (!parse_plan_steps(arguments_of(request), &steps, &error) ||
+            !g_micro.enqueue_steps(steps, &error)) {
+            send_tool_result(*id, "{\"ok\":false,\"message\":" +
+                             json_quote(error) + "}", true);
+            return;
+        }
+        send_tool_result(*id, g_micro.status_json(
+            "Deterministic dependency plan appended"), false);
+        return;
+    }
+    if (name->string == "queue_building") {
+        const Json *args = arguments_of(request);
+        std::string sid, error;
+        double count = 1;
+        if (!string_arg(args, "building_sid", &sid, true, &error) ||
+            !number_arg(args, "count", &count, false, &error) ||
+            !valid_sid(sid) || is_mine_sid(sid) || !_finite(count) ||
+            floor(count) != count || count < 1 || count > 32) {
+            if (error.empty()) error = "building_sid must be a non-Mine SID and count 1..32";
+            send_tool_result(*id, "{\"ok\":false,\"message\":" +
+                             json_quote(error) + "}", true);
+            return;
+        }
+        bool ok = g_micro.enqueue(sid, (int)count, &error);
+        send_tool_result(*id, ok ? g_micro.status_json("Building appended to external construction queue")
+                                : "{\"ok\":false,\"message\":" + json_quote(error) + "}", !ok);
+        return;
+    }
+    if (name->string == "optimize_peasants" ||
+        name->string == "set_peasant_mode") {
+        MicroPolicy policy;
+        WorkerMode mode = WORKER_MODE_ECONOMIC;
+        std::string error;
+        const Json *micro_args = arguments_of(request);
+        if (name->string == "set_peasant_mode" &&
+            (!micro_args || !micro_args->get("mode"))) {
+            send_tool_result(*id,
+                "{\"ok\":false,\"message\":\"Missing argument: mode\"}", true);
+            return;
+        }
+        if (!parse_micro_policy(micro_args, &policy,
+                                &mode, &error)) {
+            send_tool_result(*id, "{\"ok\":false,\"message\":" +
+                             json_quote(error) + "}", true);
+            return;
+        }
+        g_micro.configure(policy, mode, false);
+        send_tool_result(*id, g_micro.status_json(
+            mode == WORKER_MODE_ECONOMIC ? "Peasant mode changed to economic"
+                                         : "Peasant mode changed to free"), false);
         return;
     }
     if (name->string == "execute_batch") {

@@ -50,7 +50,7 @@ stage.
   border, call `territory_status` for the intended coordinate. It reads the
   engine's `gScanGrid` owner and reports `safe_during_peace` using the same
   ownership rule as the game.
-- Protocol v7 rejects movement, gathering, rally points, explicit buildings,
+- Protocol v8 rejects movement, gathering, rally points, explicit buildings,
   Mines, and `build_near` candidates beyond the exact lethal peace border.
   This is a final guard, not a replacement for planning inside friendly space.
 - Cross only after both `peace.active=false` and `seconds_remaining=0`.
@@ -99,13 +99,13 @@ The default economic opening is:
 8. Add military production according to marginal value rather than a fixed
    number of each building.
 
-At match start, enable `optimize_peasants` once with continuous mode and queue
-the dependent opening stages with `queue_building` instead of waiting for the
-agent to remember each transition. A queue means "start the next affordable,
-safe compact project after the active one completes"; it does not reserve
-resources and it never starts two queued projects simultaneously. Typical
-stages are Storehouse -> Market -> second Town Hall -> third Town Hall, with
-Mill and other already-started projects accounted for before enqueueing.
+At match start, switch Peasants to `economic` mode and submit the exact opening
+as a `queue_plan` dependency graph. Every step has an `id`; `after: []` roots
+may start concurrently, while dependent steps wait only for the named IDs.
+Use `builders` to reserve the intended initial crews, such as 12 for the first
+Town Hall and 6 for the Mill. Target a newly constructed building through
+`building_step_id`, not an ambiguous nation SID. The executor never invents a
+building, upgrade, unit, rally target, or dependency.
 
 Use `build_near` for ordinary base buildings. It searches outward from the
 selected builders and uses the game's real placement check. Select builders
@@ -114,18 +114,18 @@ means lost work time even when it is technically safe.
 
 ## Peasant economy
 
-- Enable the continuous native economy microcontroller once at the beginning
-  of the match. Inspect `economy_micro_status` after major transitions. Stop it
-  explicitly only for a deliberate manual economy experiment.
+- Select `economic` Peasant mode at the beginning of the match. Use `free` when
+  no automatic worker reassignment is desired; this does not stop the explicit
+  dependency plan. Inspect `economy_micro_status` after major transitions.
 - Treat idle Peasants as a critical loss of income. The controller rebalances
-  every 1.5 real seconds; persistent idle workers after two pulses require an
+  every 3 real seconds; persistent idle workers after two pulses require an
   immediate diagnosis rather than another identical order.
 - Do not rally hundreds of Peasants to one field. Twenty workers around the
   Mill is the normal hard ceiling, not a target to exceed when Food is low.
-- The controller maintains infinite field planting after the mandatory Mill
-  +140% upgrade. Until then, research takes precedence over an infinite field
-  queue. If fields are nevertheless exhausted, move workers away; do not leave
-  them walking to nonexistent Wheat.
+- The agent must queue the exact Mill +140% upgrade SID and any infinite field
+  production explicitly. The executor only preserves the declared dependencies.
+  If fields are exhausted, move workers away; do not leave them walking to
+  nonexistent Wheat.
 - Once the Academy +100% Wood gathering upgrade completes, every Peasant not
   needed by a Mine, construction, or the twenty-worker Food reserve defaults
   to Wood. Town Hall rally points move to the nearest Wood cluster.
@@ -140,8 +140,9 @@ means lost work time even when it is technically safe.
 - Reassign construction crews immediately after their building finishes. The
   persistent controller does this by admitting ordinary gatherers back into
   its pool on the next pulse.
-- Move Town Hall rally points as the economy changes. Do not leave all Town
-  Halls pointed at an exhausted field.
+- Move Town Hall rally points as the economy changes using explicit `set_rally`
+  plan steps. A step may name exact coordinates or an exact resource type near
+  a named build step. Worker mode never chooses or changes a rally point itself.
 - Request 25 Peasants for every new building. The controller takes the nearest
   eligible Peasants regardless of which ordinary resource they currently
   gather, and keeps attaching new or newly free workers until the supported
@@ -164,10 +165,10 @@ means lost work time even when it is technically safe.
   Coal deposit still present at game minute 10 is a macro failure.
 - Call `macro_status` to see total occupied and available Mine slots. Use
   `fill_mine` so only the number of Peasants that fit are sent.
-- Every completed Mine receives its cheap first capacity upgrade from five to
-  ten places as soon as it is affordable, then the controller fills the new
-  places. Trading surplus resources for this first upgrade is normally worth
-  doing. Later Mine upgrades remain strategic decisions.
+- Every completed Mine should receive its cheap first capacity upgrade from five
+  to ten places as soon as it is affordable. The agent selects and queues the
+  exact upgrade SID; worker micro then fills the new places. Trading surplus
+  resources for it is normally worth doing. Later Mine upgrades remain strategic.
 - Captured Mines must be checked for ownership, occupancy, and empty queues.
 
 ## Construction safety and density
@@ -223,12 +224,13 @@ means lost work time even when it is technically safe.
   buildings, access requirements, and resources allow: the Mill upgrade for
   **+140% Food gathering**, the Academy upgrade for **+100% Wood gathering**,
   and the Blacksmith upgrade for **+100% field count and Food efficiency**.
-  The continuous controller identifies them by engine effect rather than
-  nation-specific SID, starts them when access and cost permit, and verifies
-  completion from the country upgrade state. It then takes both Academy Stone
-  gathering upgrades. After these, the agent should favor construction speed
-  when the build plan is large and upgrades for the army actually being
-  produced.
+  The agent identifies them through `available_upgrades`, queues their exact
+  SIDs, and verifies completion. It likewise chooses both Academy Stone
+  gathering upgrades. The executor never scans for or selects an upgrade by
+  effect. After Wood completes, the agent explicitly selects Wood as the worker
+  default; after both Stone upgrades it explicitly selects Stone. Then favor
+  construction speed when the build plan is large and upgrades for the army
+  actually being produced.
 - Preserve enough Iron and Coal for firearm ammunition before spending on
   optional upgrades.
 

@@ -32,16 +32,6 @@ static volatile LONG g_state = c3agent::STATE_STARTING;
 static volatile LONG g_error = c3agent::C3A_OK;
 static volatile LONG g_supported_build = 1;
 static char g_message[256] = "Waiting for the Cossacks 3 engine";
-static c3agent::Command g_economy_policy = {};
-static bool g_economy_micro_enabled = false;
-static DWORD g_last_economy_micro_tick = 0;
-static DWORD g_last_build_queue_tick = 0;
-static std::vector<std::string> g_build_queue;
-static int32_t g_active_building = 0;
-static int32_t g_micro_primary_resource = 0;
-static int32_t g_micro_last_reassigned = 0;
-static int32_t g_micro_last_mine_upgrades = 0;
-static int32_t g_micro_last_claimed_mine = 0;
 
 struct MainThreadEvalRequest {
     const char *delphi;
@@ -181,18 +171,6 @@ static void read_basic_state(c3agent::Response *response) {
               _TRUNCATE);
 }
 
-static void fill_micro_response(c3agent::Response *response) {
-    if (!response) return;
-    response->micro_enabled = g_economy_micro_enabled ? 1 : 0;
-    response->micro_food_target = g_economy_policy.amount;
-    response->micro_primary_resource = g_micro_primary_resource;
-    response->micro_build_queue = (int32_t)g_build_queue.size();
-    response->micro_active_building = g_active_building;
-    response->micro_last_reassigned = g_micro_last_reassigned;
-    response->micro_last_mine_upgrades = g_micro_last_mine_upgrades;
-    response->micro_last_claimed_mine = g_micro_last_claimed_mine;
-}
-
 static void init_response(const c3agent::Command &command,
                           c3agent::Response *response) {
     memset(response, 0, sizeof(*response));
@@ -202,7 +180,6 @@ static void init_response(const c3agent::Command &command,
     response->request_id = command.request_id;
     response->player_index = -1;
     read_basic_state(response);
-    fill_micro_response(response);
 }
 
 static void fail_response(c3agent::Response *response, uint32_t error,
@@ -253,9 +230,6 @@ static bool validate_command(const c3agent::Command &command,
     case c3agent::CMD_GET_STATUS:
     case c3agent::CMD_GET_MACRO_STATUS:
     case c3agent::CMD_GET_EVENTS:
-    case c3agent::CMD_GET_MICRO_STATUS:
-    case c3agent::CMD_STOP_ECONOMY_MICRO:
-    case c3agent::CMD_CLEAR_BUILD_QUEUE:
         return true;
     case c3agent::CMD_GET_TERRITORY_STATUS:
         if (!finite_coordinate(command.x) || !finite_coordinate(command.z)) {
@@ -302,33 +276,6 @@ static bool validate_command(const c3agent::Command &command,
         if (command.handle_count == 0 || !valid_sid(command.sid) ||
             (command.amount != -1 && (command.amount < 1 || command.amount > 1000))) {
             strcpy_s(error, error_size, "Buildings, a unit SID, and cancellation count are required");
-            return false;
-        }
-        return true;
-    case c3agent::CMD_OPTIMIZE_PEASANTS:
-        if (command.amount < 0 || command.amount > 200 ||
-            command.resource_type < 0 || command.resource_type > 100 ||
-            command.target_handle < 1 || command.target_handle > 25 ||
-            (command.flags & ~(c3agent::COMMAND_FLAG_CONTINUOUS |
-                               c3agent::COMMAND_FLAG_AUTO_MINE_UPGRADES |
-                               c3agent::COMMAND_FLAG_AUTO_CLAIM_MINES)) != 0 ||
-            ((command.flags & c3agent::COMMAND_FLAG_AUTO_CLAIM_MINES) &&
-             (!finite_coordinate(command.radius) || command.radius < 10.0f ||
-              command.radius > 160.0f))) {
-            strcpy_s(error, error_size, "Invalid Peasant optimizer policy");
-            return false;
-        }
-        return true;
-    case c3agent::CMD_ENQUEUE_BUILDING:
-        if (!valid_sid(command.sid) || command.amount < 1 || command.amount > 32 ||
-            is_mine_sid(command.sid)) {
-            strcpy_s(error, error_size, "A non-Mine building SID and count 1..32 are required");
-            return false;
-        }
-        return true;
-    case c3agent::CMD_BUILD_QUEUE_STEP:
-        if (command.target_handle <= 0 && !valid_sid(command.sid)) {
-            strcpy_s(error, error_size, "Queued construction needs an active handle or building SID");
             return false;
         }
         return true;
@@ -406,7 +353,7 @@ static bool validate_command(const c3agent::Command &command,
         return false;
     }
     if (command.type < c3agent::CMD_GET_STATUS ||
-        command.type > c3agent::CMD_BUILD_QUEUE_STEP) {
+        command.type > c3agent::CMD_CANCEL_PRODUCTION) {
         strcpy_s(error, error_size, "Unknown command type");
         return false;
     }
@@ -569,8 +516,9 @@ static std::string build_observe_script(const c3agent::Command &command,
     }
     _snprintf_s(prefix, sizeof(prefix), _TRUNCATE,
         "var fs, myPlHnd, myPlInd, plCount, plInd, plHnd, goCount, i, hnd, "
-        "matchCount, emitted, unitFlags, maxhp, ordType, ordTarget : Integer; "
-        "var pobj : Pointer; var includeObj, enemyObj : Boolean; "
+        "matchCount, emitted, unitFlags, maxhp, ordType, ordTarget, ordRes, activity, "
+        "insideCount, insideCapacity, insideReserved : Integer; "
+        "var pobj, pInside : Pointer; var includeObj, enemyObj : Boolean; "
         "var ordX, ordZ : Float; begin "
         "fs := OpenFileWrite('%s'); myPlHnd := GetPlayerHandleInterfaceIO(); "
         "myPlInd := GetPlayerIndexByHandle(myPlHnd); matchCount := 0; "
@@ -590,6 +538,15 @@ static std::string build_observe_script(const c3agent::Command &command,
         "if TObj(pobj).bbuilt then unitFlags := unitFlags+8; if enemyObj then unitFlags := unitFlags+16; "
         "maxhp := gPlayer[TObj(pobj).pl].objbase[TObj(pobj).cid][TObj(pobj).id].maxhp; "
         "ordType := TObj(pobj).orders[0].itype; ordTarget := TObj(pobj).orders[0].info.trg; "
+        "ordRes := TObj(pobj).orders[0].info.restype; activity := 0; "
+        "if ordType=gc_obj_order_type_none then activity := 1 "
+        "else if ordType=gc_obj_order_type_gainres then activity := 2 "
+        "else if ordType=gc_obj_order_type_build then activity := 3; "
+        "insideCount := 0; insideCapacity := 0; insideReserved := 0; "
+        "if gObjProp[TObj(pobj).cid][TObj(pobj).id].usage=gc_obj_usage_mine then begin "
+        "insideCapacity := gObjProp[TObj(pobj).cid][TObj(pobj).id].peasantabsorber+TObj(pobj).individual.addpeasantabsorber; "
+        "insideReserved := TObj(pobj).insidereserved; pInside := _misc_GetObjectArgData(hnd, gc_argunit_inside); "
+        "if pInside<>nil then insideCount := TIntegerList(pInside).GetCount; end; "
         "ordX := TObj(pobj).orders[0].info.x; ordZ := TObj(pobj).orders[0].info.y; "
         "WriteString(fs, 'U|'+IntToStr(hnd)+'|'+IntToStr(GetGameObjectUniqueIdByHandle(hnd))+'|'+"
         "IntToStr(plHnd)+'|'+IntToStr(plInd)+'|'+IntToStr(TObj(pobj).cid)+'|'+IntToStr(TObj(pobj).id)+'|'+"
@@ -598,7 +555,8 @@ static std::string build_observe_script(const c3agent::Command &command,
         "IntToStr(Round(GetGameObjectPositionXByHandle(hnd)*1000))+'|'+"
         "IntToStr(Round(GetGameObjectPositionYByHandle(hnd)*1000))+'|'+"
         "IntToStr(Round(GetGameObjectPositionZByHandle(hnd)*1000))+'|'+IntToStr(ordType)+'|'+"
-        "IntToStr(ordTarget)+'|'+IntToStr(Round(ordX*1000))+'|'+IntToStr(Round(ordZ*1000))+'|'+"
+        "IntToStr(ordTarget)+'|'+IntToStr(ordRes)+'|'+IntToStr(activity)+'|'+IntToStr(insideCount)+'|'+"
+        "IntToStr(insideCapacity)+'|'+IntToStr(insideReserved)+'|'+IntToStr(Round(ordX*1000))+'|'+IntToStr(Round(ordZ*1000))+'|'+"
         "gObjProp[TObj(pobj).cid][TObj(pobj).id].sid+'|'+GetGameObjectStateNameByHandle(hnd)); "
         "emitted := emitted+1; end; end; matchCount := matchCount+1; end; end; end; end; end; "
         "if (myPlInd>=0) and (myPlInd<gc_MaxPlayerCount) then "
@@ -945,7 +903,7 @@ static std::string build_action_script(const c3agent::Command &command,
         "takeCount, desiredWood, desiredStone, anchorHnd, millHnd, existingBuilders, cancelAmount, "
         "countryCid, primaryRes, stoneUpgradeCount, mineUpgradesStarted, claimedMine, bestIndex, "
         "claimHnd, claimRes, fieldId, fieldQueued, access, queueHasUpgrade, econUpgradesStarted : Integer; "
-        "var pobj, targetObj, pres, pInside : Pointer; var ok, allowed, canplace, found, threatened, woodBoost : Boolean; "
+        "var pobj, targetObj, pres, pInside : Pointer; var ok, allowed, canplace, found, threatened, woodBoost, foodBoost : Boolean; "
         "var buildX, buildZ, centerX, centerZ, candidateX, candidateZ, distX, distZ, "
         "anchorX, anchorZ, millX, millZ, woodX, woodZ, stoneX, stoneZ, targetX, targetZ, "
         "bestDist, currentDist, bestClaimDist, woodBestDist, stoneBestDist : Float; "
@@ -1144,11 +1102,12 @@ static std::string build_action_script(const c3agent::Command &command,
             "accepted := accepted+1; end; end; end; "
             "ok := accepted>0; ", command.sid, (long)command.amount);
         break;
+#if 0 // Persistent policy belongs to c3agent.exe, never to the injected bridge.
     case c3agent::CMD_OPTIMIZE_PEASANTS:
         _snprintf_s(action, sizeof(action), _TRUNCATE,
             "mineAssigned := 0; buildAssigned := 0; foodAssigned := 0; woodAssigned := 0; stoneAssigned := 0; "
             "econUpgradesStarted := 0; anchorHnd := 0; millHnd := 0; countryCid := -1; "
-            "woodBoost := false; stoneUpgradeCount := 0; goCount := GetPlayerGameObjectsCountByHandle(plHnd); "
+            "woodBoost := false; foodBoost := false; stoneUpgradeCount := 0; goCount := GetPlayerGameObjectsCountByHandle(plHnd); "
             "for i := 0 to goCount-1 do begin hnd := GetGameObjectHandleByIndex(i, plHnd); pobj := _unit_GetTObj(hnd); "
             "if pobj<>nil then begin usage := gObjProp[TObj(pobj).cid][TObj(pobj).id].usage; "
             "if countryCid<0 then countryCid := TObj(pobj).cid; "
@@ -1157,15 +1116,6 @@ static std::string build_action_script(const c3agent::Command &command,
             "if TObj(pobj).bbuilt and (usage=gc_obj_usage_mill) and (millHnd=0) then millHnd := hnd; end "
             "else if (usage=gc_obj_usage_peasant) and ((TObj(pobj).orders[0].itype=gc_obj_order_type_none) or "
             "(TObj(pobj).orders[0].itype=gc_obj_order_type_gainres)) then list.Add(hnd); end; end; "
-            "if countryCid>=0 then for k := 0 to gc_country_maxupgradecount-1 do "
-            "if gPlayer[plInd].upgstate[countryCid][k].done then begin "
-            "if (gCountry[countryCid].upgrade[k].itype=gc_upg_type_effectwoodperc) and "
-            "(gCountry[countryCid].upgrade[k].value>=100) then woodBoost := true; "
-            "if (gCountry[countryCid].upgrade[k].itype=gc_upg_type_effectstoneperc) and "
-            "(gCountry[countryCid].upgrade[k].value>=100) then stoneUpgradeCount := stoneUpgradeCount+1; end; "
-            "if stoneUpgradeCount>=2 then primaryRes := gc_resource_type_stone "
-            "else if woodBoost then primaryRes := gc_resource_type_wood else primaryRes := gc_resource_type_none; "
-
             // Start the four mandatory economy lines (Mill Food, Academy Wood,
             // Blacksmith fields, and both Academy Stone upgrades) as soon as
             // their real access and resource checks permit it.
@@ -1180,6 +1130,10 @@ static std::string build_action_script(const c3agent::Command &command,
             "sid := gCountry[cid].upgradeplace[upgplaceInd].upgrade[k]; if sid<>'' then begin "
             "upgid := _country_GetUpgradeIndexByUpgradeID(cid, sid, false); allowed := false; "
             "if upgid>=0 then begin usage := gCountry[cid].upgrade[upgid].itype; "
+            "if gPlayer[plInd].upgstate[cid][upgid].done then begin "
+            "if (usage=gc_upg_type_effectfood) and (gCountry[cid].upgrade[upgid].value>=140) then foodBoost := true; "
+            "if (usage=gc_upg_type_effectwoodperc) and (gCountry[cid].upgrade[upgid].value>=100) then woodBoost := true; "
+            "if (usage=gc_upg_type_effectstoneperc) and (gCountry[cid].upgrade[upgid].value>=100) then stoneUpgradeCount := stoneUpgradeCount+1; end; "
             "if (usage=gc_upg_type_effectfood) and (gCountry[cid].upgrade[upgid].value>=140) then allowed := true; "
             "if (usage=gc_upg_type_effectwoodperc) and (gCountry[cid].upgrade[upgid].value>=100) then allowed := true; "
             "if (usage=gc_upg_type_fieldlifeperc) and (Round(gCountry[cid].upgrade[upgid].value)=100) then allowed := true; "
@@ -1188,7 +1142,9 @@ static std::string build_action_script(const c3agent::Command &command,
             "(not gPlayer[plInd].upgstate[cid][upgid].inprogress) and gPlayer[plInd].upgstate[cid][upgid].enabled and "
             "(_player_CheckAccessControlRequirements(plHnd, cid, sid)=gc_result_checkaccesscontrolreq_ok) and "
             "_unit_CanApplyUpgradeCostBySID(plHnd, cid, sid) then begin workList.Clear; workList.Add(hnd); "
-            "if _unit_MakeUpgrade(plHnd, workList, upgid, true, true) then begin found := true; econUpgradesStarted := econUpgradesStarted+1; end; end; end; end; end; end; end; end; "
+            "if _unit_MakeUpgrade(plHnd, workList, upgid, true, true) then begin found := true; econUpgradesStarted := econUpgradesStarted+1; end; end; end; end; end; end; end; "
+            "if stoneUpgradeCount>=2 then primaryRes := gc_resource_type_stone "
+            "else if woodBoost then primaryRes := gc_resource_type_wood else primaryRes := gc_resource_type_none; "
 
             // Fill and cheaply expand every completed Mine. insidereserved is
             // counted so repeated pulses do not over-order peasants in transit.
@@ -1206,7 +1162,7 @@ static std::string build_action_script(const c3agent::Command &command,
             "(Round(gCountry[cid].upgrade[upgid].value)=5) and "
             "(_player_CheckAccessControlRequirements(plHnd, cid, sid)=gc_result_checkaccesscontrolreq_ok) and "
             "_unit_CanApplyUpgradeCostBySID(plHnd, cid, sid) then begin workList.Clear; workList.Add(hnd); "
-            "if _unit_MakeUpgrade(plHnd, workList, upgid, true, true) then begin found := true; mineUpgradesStarted := mineUpgradesStarted+1; end; end; end; end; end; end; "
+            "if _unit_MakeUpgrade(plHnd, workList, upgid, true, true) then begin found := true; mineUpgradesStarted := mineUpgradesStarted+1; end; end; end; end; end; "
             "insideCount := 0; pInside := _misc_GetObjectArgData(hnd, gc_argunit_inside); "
             "if pInside<>nil then insideCount := TIntegerList(pInside).GetCount; freeSlots := capacity-insideCount-TObj(targetObj).insidereserved; "
             "targetX := GetGameObjectPositionXByHandle(hnd); targetZ := GetGameObjectPositionZByHandle(hnd); "
@@ -1252,15 +1208,11 @@ static std::string build_action_script(const c3agent::Command &command,
 
             // Infinite field planting starts only after the mandatory Mill
             // Food upgrade, so research can never sit behind an infinite queue.
-            "if (millHnd<>0) and (countryCid>=0) then begin found := false; for k := 0 to gc_country_maxupgradecount-1 do "
-            "if gPlayer[plInd].upgstate[countryCid][k].done and "
-            "(gCountry[countryCid].upgrade[k].itype=gc_upg_type_effectfood) and "
-            "(gCountry[countryCid].upgrade[k].value>=140) then found := true; "
-            "if found then begin targetObj := _unit_GetTObj(millHnd); cid := TObj(targetObj).cid; fieldId := _unit_ConvertObjSIDToID(cid, 'field'); "
+            "if (millHnd<>0) and foodBoost then begin targetObj := _unit_GetTObj(millHnd); cid := TObj(targetObj).cid; fieldId := _unit_ConvertObjSIDToID(cid, 'field'); "
             "fieldQueued := 0; for j := 0 to gc_obj_MaxOrderCount-1 do if (TObj(targetObj).orders[j].itype=gc_obj_order_type_produce) and "
             "(TObj(targetObj).orders[j].info.produceid=fieldId) then fieldQueued := 1; "
             "if (fieldId>0) and (fieldQueued=0) then begin workList.Clear; workList.Add(millHnd); "
-            "_unit_ProduceUnit(plHnd, workList, cid, fieldId, gc_obj_order_produce_infinite, true, true, true); end; end; end; "
+            "_unit_ProduceUnit(plHnd, workList, cid, fieldId, gc_obj_order_produce_infinite, true, true, true); end; end; "
 
             "if anchorHnd<>0 then begin anchorX := GetGameObjectPositionXByHandle(anchorHnd); anchorZ := GetGameObjectPositionZByHandle(anchorHnd); "
             "woodX := anchorX; woodZ := anchorZ; stoneX := anchorX; stoneZ := anchorZ; woodBestDist := 1.0E30; stoneBestDist := 1.0E30; "
@@ -1304,7 +1256,7 @@ static std::string build_action_script(const c3agent::Command &command,
             "distX := GetGameObjectPositionXByHandle(hnd)-targetX; distZ := GetGameObjectPositionZByHandle(hnd)-targetZ; "
             "if distX*distX+distZ*distZ<1225 then threatened := true; end; end; end; end; "
             "distX := targetX-anchorX; distZ := targetZ-anchorZ; currentDist := distX*distX+distZ*distZ; "
-            "if allowed and (not threatened) and (currentDist<bestClaimDist) then begin bestClaimDist := currentDist; claimHnd := resList.Get(i); end; end; end; "
+            "if allowed and (not threatened) and (currentDist<bestClaimDist) then begin bestClaimDist := currentDist; claimHnd := resList.Get(i); end; end; "
             "if claimHnd<>0 then begin pres := _res_GetTRes(claimHnd); claimRes := TRes(pres).itype; sid := ''; "
             "case claimRes of gc_resource_type_gold: sid := 'eurgol'; gc_resource_type_iron: sid := 'euriro'; "
             "gc_resource_type_coal: sid := 'eurcoa'; end; targetX := GetGameObjectPositionXByHandle(claimHnd); "
@@ -1377,6 +1329,7 @@ static std::string build_action_script(const c3agent::Command &command,
             "if resultHnd<>0 then resultCode := 2; end; end; end; end; ok := true; end; end; ",
             (long)command.target_handle, (long)command.target_handle, command.sid);
         break;
+#endif
     case c3agent::CMD_BUILD_NEAR:
         _snprintf_s(action, sizeof(action), _TRUNCATE,
             "if list.GetCount>0 then begin pobj := _unit_GetTObj(list.Get(0)); if pobj<>nil then begin "
@@ -1481,7 +1434,7 @@ static bool parse_observation(const std::vector<std::string> &records,
     for (size_t index = 0; index < records.size(); ++index) {
         std::vector<std::string> f = split_record(records[index]);
         if (f.empty()) continue;
-        if (f[0] == "U" && f.size() >= 21 &&
+        if (f[0] == "U" && f.size() >= 26 &&
             response->returned_units < c3agent::MAX_RESPONSE_UNITS) {
             c3agent::UnitState &unit =
                 response->units[response->returned_units++];
@@ -1501,10 +1454,15 @@ static bool parse_observation(const std::vector<std::string> &records,
             unit.z = fixed_to_float(f[14]);
             unit.order_type = to_int(f[15]);
             unit.order_target = to_int(f[16]);
-            unit.order_x = fixed_to_float(f[17]);
-            unit.order_z = fixed_to_float(f[18]);
-            strncpy_s(unit.sid, sizeof(unit.sid), f[19].c_str(), _TRUNCATE);
-            strncpy_s(unit.state, sizeof(unit.state), f[20].c_str(), _TRUNCATE);
+            unit.order_resource_type = to_int(f[17]);
+            unit.activity = to_int(f[18]);
+            unit.inside_count = to_int(f[19]);
+            unit.inside_capacity = to_int(f[20]);
+            unit.inside_reserved = to_int(f[21]);
+            unit.order_x = fixed_to_float(f[22]);
+            unit.order_z = fixed_to_float(f[23]);
+            strncpy_s(unit.sid, sizeof(unit.sid), f[24].c_str(), _TRUNCATE);
+            strncpy_s(unit.state, sizeof(unit.state), f[25].c_str(), _TRUNCATE);
         } else if (f[0] == "R" && f.size() >= 6 &&
                    response->returned_units < c3agent::MAX_RESPONSE_UNITS) {
             c3agent::UnitState &resource =
@@ -1660,9 +1618,6 @@ static bool parse_action(const std::vector<std::string> &records,
     response->result_handle = to_int(f[3]);
     if (f.size() >= 5) response->result_resource_type = to_int(f[4]);
     if (f.size() >= 6) response->result_code = to_int(f[5]);
-    if (f.size() >= 7) response->micro_primary_resource = to_int(f[6]);
-    if (f.size() >= 8) response->micro_last_mine_upgrades = to_int(f[7]);
-    if (f.size() >= 9) response->micro_last_claimed_mine = to_int(f[8]);
     return to_int(f[1]) != 0;
 }
 
@@ -1808,56 +1763,7 @@ static void handle_command(const c3agent::Command &command,
         }
         return;
     }
-    if (command.type == c3agent::CMD_GET_MICRO_STATUS) {
-        response->error_code = c3agent::C3A_OK;
-        strcpy_s(response->message, "Economy microcontroller status captured");
-        fill_micro_response(response);
-        return;
-    }
-    if (command.type == c3agent::CMD_STOP_ECONOMY_MICRO) {
-        g_economy_micro_enabled = false;
-        response->error_code = c3agent::C3A_OK;
-        strcpy_s(response->message, "Continuous economy microcontroller stopped");
-        fill_micro_response(response);
-        return;
-    }
-    if (command.type == c3agent::CMD_CLEAR_BUILD_QUEUE) {
-        g_build_queue.clear();
-        response->error_code = c3agent::C3A_OK;
-        strcpy_s(response->message, "Queued construction plan cleared");
-        fill_micro_response(response);
-        return;
-    }
-    if (command.type == c3agent::CMD_ENQUEUE_BUILDING) {
-        if (g_build_queue.size() + (size_t)command.amount > 256) {
-            response->error_code = c3agent::C3A_ERR_BAD_COMMAND;
-            strcpy_s(response->message, "Construction plan is limited to 256 queued buildings");
-            fill_micro_response(response);
-            return;
-        }
-        for (int32_t i = 0; i < command.amount; ++i)
-            g_build_queue.push_back(command.sid);
-        response->accepted_handles = (uint32_t)command.amount;
-        response->error_code = c3agent::C3A_OK;
-        strcpy_s(response->message, "Building appended to the persistent construction plan");
-        fill_micro_response(response);
-        return;
-    }
     execute_eval_command(command, response);
-    if (command.type == c3agent::CMD_OPTIMIZE_PEASANTS &&
-        response->error_code == c3agent::C3A_OK) {
-        if (command.flags & c3agent::COMMAND_FLAG_CONTINUOUS) {
-            g_economy_policy = command;
-            g_economy_policy.flags &= ~c3agent::COMMAND_FLAG_CONTINUOUS;
-            g_economy_micro_enabled = true;
-            g_last_economy_micro_tick = GetTickCount();
-        }
-        g_micro_primary_resource = response->micro_primary_resource;
-        g_micro_last_reassigned = (int32_t)response->accepted_handles;
-        g_micro_last_mine_upgrades = response->micro_last_mine_upgrades;
-        g_micro_last_claimed_mine = response->micro_last_claimed_mine;
-        fill_micro_response(response);
-    }
 }
 
 static bool create_pipe() {
@@ -1910,60 +1816,6 @@ static void service_pipe(bool *connected) {
     }
 }
 
-static void service_background_micro() {
-    DWORD now = GetTickCount();
-    if ((g_active_building || !g_build_queue.empty()) &&
-        now - g_last_build_queue_tick >= 750) {
-        c3agent::Command command = {};
-        command.magic = c3agent::PROTOCOL_MAGIC;
-        command.version = c3agent::PROTOCOL_VERSION;
-        command.size = sizeof(command);
-        command.type = c3agent::CMD_BUILD_QUEUE_STEP;
-        command.request_id = 0x70000000u | (now & 0x0fffffffu);
-        command.target_handle = g_active_building;
-        if (!g_build_queue.empty())
-            strncpy_s(command.sid, sizeof(command.sid),
-                      g_build_queue.front().c_str(), _TRUNCATE);
-        c3agent::Response response = {};
-        handle_command(command, &response);
-        if (response.error_code == c3agent::C3A_OK) {
-            if (response.result_code == 1) {
-                g_active_building = response.result_handle;
-            } else if (response.result_code == 2 && response.result_handle > 0) {
-                g_active_building = response.result_handle;
-                if (!g_build_queue.empty()) g_build_queue.erase(g_build_queue.begin());
-                c3::log_line("[c3agent] queued building started handle=%ld remaining=%zu\n",
-                             (long)g_active_building, g_build_queue.size());
-            } else if (response.result_code == 0 || response.result_code == 3) {
-                g_active_building = 0;
-            }
-        } else if (response.error_code != c3agent::C3A_ERR_NOT_IN_MATCH) {
-            c3::log_line("[c3agent] construction queue pulse failed: %s\n",
-                         response.message);
-        }
-        g_last_build_queue_tick = now;
-    }
-    if (g_economy_micro_enabled && now - g_last_economy_micro_tick >= 1500) {
-        c3agent::Command command = g_economy_policy;
-        command.magic = c3agent::PROTOCOL_MAGIC;
-        command.version = c3agent::PROTOCOL_VERSION;
-        command.size = sizeof(command);
-        command.request_id = 0x60000000u | (now & 0x0fffffffu);
-        c3agent::Response response = {};
-        handle_command(command, &response);
-        if (response.error_code == c3agent::C3A_OK) {
-            g_micro_primary_resource = response.micro_primary_resource;
-            g_micro_last_reassigned = (int32_t)response.accepted_handles;
-            g_micro_last_mine_upgrades = response.micro_last_mine_upgrades;
-            g_micro_last_claimed_mine = response.micro_last_claimed_mine;
-        } else if (response.error_code != c3agent::C3A_ERR_NOT_IN_MATCH) {
-            c3::log_line("[c3agent] economy micro pulse failed: %s\n",
-                         response.message);
-        }
-        g_last_economy_micro_tick = now;
-    }
-}
-
 static unsigned __stdcall worker_main(void*) {
     bool connected = false;
     if (!create_pipe()) {
@@ -1987,8 +1839,6 @@ static unsigned __stdcall worker_main(void*) {
             set_message("c3agent controller is ready");
             c3::log_line("[c3agent] engine initialized, live bridge ready\n");
         }
-        if (InterlockedCompareExchange(&g_state, 0, 0) == c3agent::STATE_READY)
-            service_background_micro();
     }
     if (g_pipe != INVALID_HANDLE_VALUE) {
         DisconnectNamedPipe(g_pipe);
