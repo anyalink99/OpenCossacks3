@@ -15,9 +15,10 @@ game seconds and after every important event:
 1. Call `macro_status`; use the latest `poll_events` result. Deduplicate
    repeated UI messages by `event_key`; persistent hazards must be handled on
    every cycle until clear.
-2. Act on critical alerts first: active attack/capture, famine, mercenary
+2. Act on critical alerts first: famine, active attack/capture, mercenary
    rebellion, active peace time, missing firing resources, population, idle
-   Peasants, and empty Mine slots.
+   Peasants, and empty Mine slots. Famine takes precedence over ordinary macro
+   and offensive orders because units are already dying.
 3. Inspect relevant objects instead of paging the entire world when possible.
 4. After `produce` or `research`, call `observe_queues` on the affected
    buildings. "Accepted" only means that the command reached the simulation;
@@ -65,8 +66,12 @@ stage.
   `argument2`: for resource failures they identify what was missing and which
   attempted action raised the message.
 - `persistent_hazards.famine` comes directly from the player state. Treat it as
-  an emergency: units are dying. Restore positive Food immediately by moving
-  workers, planting fields, pausing optional Food spending, or trading.
+  an emergency: units are dying. Immediately buy Food at the Market, queue new
+  fields, move enough workers to viable fields, and build another Mill when the
+  existing field cluster cannot support current consumption. Do these in
+  parallel where possible and verify on the next control cycle that Food stock
+  and flow recovered. Never acknowledge famine and continue an ordinary macro
+  plan while it remains active.
 - `persistent_hazards.mercenary_rebellion` means Gold upkeep failed and
   mercenaries can defect. Buy or gather Gold immediately and stop optional Gold
   expenditure until the state clears.
@@ -85,7 +90,10 @@ The default economic opening is:
 2. Send approximately 6 Peasants to the Mill.
 3. Build a Storehouse, then a Market.
 4. Build the second Town Hall, trade genuine surplus resources when required,
-   then build the third Town Hall.
+   then build the third Town Hall. All three opening Town Halls must be complete
+   by game time 2:00. Treat a missing third Town Hall at 2:00 as a critical
+   opening failure: assign the maximum builders, trade immediately, and stop
+   optional spending until the deadline is recovered.
    Three Town Halls are the normal early-game ceiling. A fourth is a late-game
    investment, not part of the standard opening.
 5. The instant each of the first three Town Halls completes, enable native
@@ -122,6 +130,10 @@ means lost work time even when it is technically safe.
   immediate diagnosis rather than another identical order.
 - Do not rally hundreds of Peasants to one field. Twenty workers around the
   Mill is the normal hard ceiling, not a target to exceed when Food is low.
+- Inspect Food stock, Food flow, usable fields, and famine state every macro
+  cycle. Keep field production active. If twenty effective workers plus the
+  current fields cannot feed continuous production, immediately buy Food and
+  add another Mill/field cluster instead of waiting for famine.
 - The agent must queue the exact Mill +140% upgrade SID and any infinite field
   production explicitly. The executor only preserves the declared dependencies.
   If fields are exhausted, move workers away; do not leave them walking to
@@ -160,15 +172,25 @@ means lost work time even when it is technically safe.
 - The UI exposes `eurgol` as the generic Mine button, then rewrites the SID to
   `euriro` or `eurcoa` after inspecting the deposit. Access checks therefore
   belong to the generic button; construction and costs use the rewritten SID.
-- Build on all reasonably safe deposits, but do not send an undefended economy
-  into visible enemy territory. Any safe visible unoccupied Gold, Iron, or
-  Coal deposit still present at game minute 10 is a macro failure.
+- Immediately after the three-Town-Hall opening, scan the full safe area around
+  the base and count every visible unoccupied deposit. Build correctly typed
+  Mines on **all** reasonably safe nearby deposits as the next expansion
+  priority; do not stop after obtaining one Mine of each type. If twelve safe
+  deposits surround the base, the objective is twelve Mines, not three.
+- Occupy deposits before researching Mine capacity. A safe nearby unoccupied
+  deposit represents an entire missing income stream and has priority over the
+  first upgrade of a Mine already owned. Only begin routine Mine upgrades after
+  all currently safe nearby deposits are claimed or actively under construction.
+- Do not send an undefended economy into visible enemy territory. Any safe
+  nearby deposit that remains unclaimed after the opening construction wave is
+  a macro failure; game minute 10 is far too late to discover it.
 - Call `macro_status` to see total occupied and available Mine slots. Use
   `fill_mine` so only the number of Peasants that fit are sent.
-- Every completed Mine should receive its cheap first capacity upgrade from five
-  to ten places as soon as it is affordable. The agent selects and queues the
-  exact upgrade SID; worker micro then fills the new places. Trading surplus
-  resources for it is normally worth doing. Later Mine upgrades remain strategic.
+- After all safe nearby deposits are occupied or being built, every completed
+  Mine should receive its cheap first capacity upgrade from five to ten places
+  as soon as it is affordable. The agent selects and queues the exact upgrade
+  SID; worker micro then fills the new places. Trading surplus resources for it
+  is normally worth doing. Later Mine upgrades remain strategic.
 - Captured Mines must be checked for ownership, occupancy, and empty queues.
 
 ## Construction safety and density
@@ -204,6 +226,11 @@ means lost work time even when it is technically safe.
 - Compare Barracks, Stable, Diplomatic Center, and Artillery Depot by marginal
   cost, resource composition, useful output per game second, and present army
   needs.
+- Idle stockpiles are lost tempo. When resources can fund another useful
+  production queue, build it now rather than waiting for an abstract future
+  need. This explicitly includes second, third, and fourth Stables when they are
+  affordable and cheaper than the next useful Barracks. Every new producer must
+  immediately receive its intended infinite queue.
 - Build a Diplomatic Center relatively early when affordable. Mercenaries are
   recruited quickly. Its default composition is infinite Rundaširs as the
   main fast-produced fighting force and one finite batch of roughly 15
@@ -239,8 +266,17 @@ means lost work time even when it is technically safe.
 Maintain a short explicit plan: the next two buildings/upgrades, the army being
 produced, and the resource bottleneck for that plan.
 
-- Trade genuine surpluses into the bottleneck; do not buy everything merely
-  because Gold is high.
+- Resources that sit unused are lost production time. On every macro cycle,
+  classify each large stockpile as a near-term reserve, ammunition/upkeep
+  reserve, or spendable surplus. Every spendable surplus must immediately fund
+  Mines, production buildings, units, mandatory upgrades, housing, fields, or a
+  Market trade toward the next planned purchase.
+- If the economy is only slightly short of a useful building, Mine, upgrade,
+  emergency Food purchase, or production requirement, trade immediately. Do
+  not wait several cycles for natural income while other resources accumulate.
+- Trade genuine surpluses into the bottleneck. Preserve only an explicit
+  near-term build reserve and the Iron/Coal/Gold needed for ammunition and
+  upkeep; an unlabelled large balance is not a strategy.
 - Re-evaluate after each large trade because Market rates change.
 - Keep ammunition reserves for a firearm army.
 - If one production building has an expensive scaled cost, consider another
