@@ -10,6 +10,9 @@ $requests = @(
     '{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}'
     '{"jsonrpc":"2.0","id":3,"method":"ping","params":{}}'
     '{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"available_options","arguments":{"producer_handle":1.5}}}'
+    '{"jsonrpc":"2.0","id":5,"method":"tools/call","params":{"name":"trade_resources","arguments":{"market_handle":1,"sell_resource":"wood","buy_resource":"wood","amount":100}}}'
+    '{"jsonrpc":"2.0","id":6,"method":"tools/call","params":{"name":"build","arguments":{"worker_handles":[1],"building_sid":"eurgol","x":0,"z":0}}}'
+    '{"jsonrpc":"2.0","id":7,"method":"tools/call","params":{"name":"build_mine","arguments":{"worker_handles":[1],"deposit_handle":0}}}'
 )
 
 $lines = @($requests | & $exe)
@@ -22,12 +25,24 @@ $messages = @($lines | ForEach-Object { $_ | ConvertFrom-Json })
 if ($messages[0].result.serverInfo.name -ne 'c3agent') {
     throw 'initialize response has the wrong server name'
 }
-if (@($messages[1].result.tools).Count -lt 10) {
+if (@($messages[1].result.tools).Count -lt 21) {
     throw 'tools/list returned an incomplete tool set'
+}
+$toolNames = @($messages[1].result.tools | ForEach-Object { $_.name })
+foreach ($requiredTool in @('macro_status', 'poll_events', 'observe_queues', 'build_near', 'build_mine', 'fill_mine')) {
+    if ($requiredTool -notin $toolNames) { throw "tools/list is missing $requiredTool" }
 }
 if ($null -eq $messages[2].result) { throw 'ping did not return a result' }
 if (-not $messages[3].result.isError) {
     throw 'invalid producer handle was not rejected'
 }
-
+if (-not $messages[4].result.isError) {
+    throw 'trade of a resource into itself was not rejected'
+}
+if (-not $messages[5].result.isError) {
+    throw 'generic Mine construction was not rejected'
+}
+if (-not $messages[6].result.isError) {
+    throw 'invalid deposit handle was not rejected'
+}
 Write-Host 'c3agent MCP smoke test OK'

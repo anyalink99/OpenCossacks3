@@ -13,6 +13,8 @@
 #include "../../shared/c3_log.h"
 #include "../../shared/c3_version.h"
 
+#pragma comment(lib, "user32.lib")
+
 namespace {
 
 static const uintptr_t DMSCRIPT_ROOT_SINGLETON = 0x00905134;
@@ -23,15 +25,93 @@ static HMODULE g_self = nullptr;
 static HANDLE g_worker = nullptr;
 static HANDLE g_stop_event = nullptr;
 static HANDLE g_pipe = INVALID_HANDLE_VALUE;
+static HWND g_main_window = nullptr;
+static WNDPROC g_original_wndproc = nullptr;
+static UINT g_eval_message = 0;
 static volatile LONG g_state = c3agent::STATE_STARTING;
 static volatile LONG g_error = c3agent::C3A_OK;
 static volatile LONG g_supported_build = 1;
 static char g_message[256] = "Waiting for the Cossacks 3 engine";
 
+struct MainThreadEvalRequest {
+    const char *delphi;
+    DWORD seh_code;
+    bool completed;
+};
+
 typedef float (__stdcall *GetGameTimeFn)(void);
 typedef bool (__stdcall *IsLanGameFn)(void);
 typedef int (__stdcall *GetPlayerHandleInterfaceIOFn)(void);
 typedef int (__stdcall *GetPlayerIndexByHandleFn)(int);
+
+static bool evaluate_code_sync_seh(const char *delphi, DWORD *seh_code) {
+    if (seh_code) *seh_code = 0;
+    __try {
+        c3::EvaluateCode()(delphi);
+        return true;
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
+        if (seh_code) *seh_code = GetExceptionCode();
+        return false;
+    }
+}
+
+static LRESULT CALLBACK agent_window_proc(HWND window, UINT message,
+                                           WPARAM wparam, LPARAM lparam) {
+    if (g_eval_message && message == g_eval_message) {
+        MainThreadEvalRequest *request =
+            reinterpret_cast<MainThreadEvalRequest*>(lparam);
+        if (!request || !request->delphi) return 0;
+        bool ok = evaluate_code_sync_seh(request->delphi,
+                                         &request->seh_code);
+        request->completed = true;
+        return ok ? 1 : 0;
+    }
+    return CallWindowProcA(g_original_wndproc, window, message,
+                           wparam, lparam);
+}
+
+static BOOL CALLBACK find_main_window_callback(HWND window, LPARAM lparam) {
+    DWORD process_id = 0;
+    GetWindowThreadProcessId(window, &process_id);
+    if (process_id != GetCurrentProcessId() || GetParent(window) != nullptr ||
+        !IsWindowVisible(window)) return TRUE;
+    char title[64] = {};
+    GetWindowTextA(window, title, sizeof(title));
+    // The borderless/fullscreen host reports a 0x0 client and window rect even
+    // while actively rendering. The stable top-level title is a safer identity
+    // than geometry for this build.
+    if (_stricmp(title, "Cossacks 3") != 0) return TRUE;
+    *reinterpret_cast<HWND*>(lparam) = window;
+    return FALSE;
+}
+
+static bool ensure_main_window_subclassed() {
+    if (g_main_window && IsWindow(g_main_window) &&
+        reinterpret_cast<WNDPROC>(GetWindowLongPtrA(
+            g_main_window, GWLP_WNDPROC)) == agent_window_proc) return true;
+
+    HWND window = nullptr;
+    EnumWindows(find_main_window_callback,
+                reinterpret_cast<LPARAM>(&window));
+    if (!window) return false;
+
+    if (!g_eval_message) {
+        g_eval_message = RegisterWindowMessageA(
+            "C3Agent.MainThreadEvaluate.2C8276E1");
+        if (!g_eval_message) return false;
+    }
+
+    SetLastError(ERROR_SUCCESS);
+    LONG_PTR previous = SetWindowLongPtrA(
+        window, GWLP_WNDPROC,
+        reinterpret_cast<LONG_PTR>(agent_window_proc));
+    if (!previous && GetLastError() != ERROR_SUCCESS) return false;
+    g_main_window = window;
+    g_original_wndproc = reinterpret_cast<WNDPROC>(previous);
+    c3::log_line("[c3agent] main-window dispatch installed hwnd=%p tid=%lu\n",
+                 window, GetWindowThreadProcessId(window, nullptr));
+    return g_original_wndproc != nullptr;
+}
 
 static void set_message(const char *message) {
     strncpy_s(g_message, sizeof(g_message), message ? message : "", _TRUNCATE);
@@ -118,9 +198,16 @@ static bool valid_sid(const char *sid) {
     for (size_t i = 0; i < length; ++i) {
         unsigned char c = (unsigned char)sid[i];
         if (!((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') ||
-              (c >= '0' && c <= '9') || c == '_')) return false;
+              (c >= '0' && c <= '9') || c == '_' || c == '.' ||
+              c == '-')) return false;
     }
     return true;
+}
+
+static bool is_mine_sid(const char *sid) {
+    return sid && (_stricmp(sid, "eurgol") == 0 ||
+                   _stricmp(sid, "euriro") == 0 ||
+                   _stricmp(sid, "eurcoa") == 0);
 }
 
 static bool finite_coordinate(float value) {
@@ -141,6 +228,8 @@ static bool validate_command(const c3agent::Command &command,
     }
     switch (command.type) {
     case c3agent::CMD_GET_STATUS:
+    case c3agent::CMD_GET_MACRO_STATUS:
+    case c3agent::CMD_GET_EVENTS:
         return true;
     case c3agent::CMD_OBSERVE:
         if (command.scope > c3agent::SCOPE_OWN_AND_VISIBLE_ENEMIES) {
@@ -157,8 +246,34 @@ static bool validate_command(const c3agent::Command &command,
         }
         return true;
     case c3agent::CMD_GET_OPTIONS:
+    case c3agent::CMD_GET_UPGRADES:
         if (command.handle_count != 1 || command.handles[0] <= 0) {
-            strcpy_s(error, error_size, "Exactly one owned producer handle is required");
+            strcpy_s(error, error_size, "Exactly one owned building handle is required");
+            return false;
+        }
+        return true;
+    case c3agent::CMD_GET_QUEUES:
+        if (command.handle_count == 0 || command.handle_count > 16) {
+            strcpy_s(error, error_size, "One to sixteen owned building handles are required");
+            return false;
+        }
+        return true;
+    case c3agent::CMD_BUILD_MINE:
+    case c3agent::CMD_FILL_MINE:
+        if (command.handle_count == 0 || command.target_handle <= 0) {
+            strcpy_s(error, error_size, "Workers and a positive Mine/deposit handle are required");
+            return false;
+        }
+        return true;
+    case c3agent::CMD_BUILD_NEAR:
+        if (!valid_sid(command.sid) || command.handle_count == 0 ||
+            !finite_coordinate(command.radius) || command.radius < 1.0f ||
+            command.radius > 40.0f) {
+            strcpy_s(error, error_size, "Workers, a building SID, and search radius 1..40 are required");
+            return false;
+        }
+        if (is_mine_sid(command.sid)) {
+            strcpy_s(error, error_size, "Mines must be built with build_mine");
             return false;
         }
         return true;
@@ -166,6 +281,7 @@ static bool validate_command(const c3agent::Command &command,
     case c3agent::CMD_ATTACK_MOVE:
     case c3agent::CMD_GATHER:
     case c3agent::CMD_BUILD:
+    case c3agent::CMD_SET_RALLY:
         if (!finite_coordinate(command.x) || !finite_coordinate(command.z)) {
             strcpy_s(error, error_size, "Invalid map coordinates");
             return false;
@@ -174,19 +290,34 @@ static bool validate_command(const c3agent::Command &command,
     default:
         break;
     }
-    if (command.type >= c3agent::CMD_MOVE &&
-        command.type <= c3agent::CMD_STOP && command.handle_count == 0) {
+    if ((command.type == c3agent::CMD_MOVE ||
+         command.type == c3agent::CMD_ATTACK ||
+         command.type == c3agent::CMD_ATTACK_MOVE ||
+         command.type == c3agent::CMD_GATHER ||
+         command.type == c3agent::CMD_PRODUCE ||
+         command.type == c3agent::CMD_BUILD ||
+         command.type == c3agent::CMD_STOP ||
+         command.type == c3agent::CMD_SET_RALLY ||
+         command.type == c3agent::CMD_RESEARCH) &&
+        command.handle_count == 0) {
         strcpy_s(error, error_size, "At least one unit handle is required");
         return false;
     }
     if ((command.type == c3agent::CMD_PRODUCE ||
-         command.type == c3agent::CMD_BUILD) && !valid_sid(command.sid)) {
+         command.type == c3agent::CMD_BUILD ||
+         command.type == c3agent::CMD_RESEARCH) && !valid_sid(command.sid)) {
         strcpy_s(error, error_size, "Invalid unit/building SID");
         return false;
     }
+    if (command.type == c3agent::CMD_BUILD && is_mine_sid(command.sid)) {
+        strcpy_s(error, error_size,
+                 "Generic Mine construction is forbidden; use build_mine with a deposit handle");
+        return false;
+    }
     if (command.type == c3agent::CMD_PRODUCE &&
+        command.amount != -1 &&
         (command.amount < 1 || command.amount > 1000)) {
-        strcpy_s(error, error_size, "Production count must be 1..1000");
+        strcpy_s(error, error_size, "Production count must be infinite or 1..1000");
         return false;
     }
     if (command.type == c3agent::CMD_GATHER &&
@@ -198,8 +329,17 @@ static bool validate_command(const c3agent::Command &command,
         strcpy_s(error, error_size, "A positive target handle is required");
         return false;
     }
+    if (command.type == c3agent::CMD_TRADE &&
+        (command.handle_count != 1 || command.handles[0] <= 0 ||
+         command.resource_type < 1 || command.resource_type > 6 ||
+         command.target_handle < 1 || command.target_handle > 6 ||
+         command.resource_type == command.target_handle ||
+         command.amount < 1)) {
+        strcpy_s(error, error_size, "Invalid market, resource pair, or trade amount");
+        return false;
+    }
     if (command.type < c3agent::CMD_GET_STATUS ||
-        command.type > c3agent::CMD_GET_OPTIONS) {
+        command.type > c3agent::CMD_BUILD_NEAR) {
         strcpy_s(error, error_size, "Unknown command type");
         return false;
     }
@@ -245,9 +385,22 @@ static bool make_result_path(uint32_t request_id, char *path,
 static bool dispatch_script(const std::string &script, DWORD *seh_code) {
     const char *delphi = c3::make_delphi_string(script.c_str());
     if (!delphi) return false;
-    bool ok = c3::_eval_with_seh(c3::EvaluateCodeThread(), delphi, seh_code);
-    // EvaluateCodeThread compiles the source synchronously and hands an owned
-    // program object to TDWSScriptEvalThread before returning.
+    bool ok = false;
+    if (ensure_main_window_subclassed()) {
+        MainThreadEvalRequest request = { delphi, 0, false };
+        DWORD_PTR message_result = 0;
+        LRESULT sent = SendMessageTimeoutA(
+            g_main_window, g_eval_message, 0,
+            reinterpret_cast<LPARAM>(&request),
+            SMTO_ABORTIFHUNG | SMTO_BLOCK, 5000, &message_result);
+        ok = sent != 0 && request.completed && message_result != 0;
+        if (seh_code) *seh_code = request.seh_code;
+    } else if (seh_code) {
+        *seh_code = ERROR_INVALID_WINDOW_HANDLE;
+    }
+    // All game-state access must run on the window/simulation thread. The old
+    // EvaluateCodeThread path created a TDWSScriptEvalThread which could race
+    // renderer spatial-list traversal while a building was being inserted.
     free((char*)delphi - sizeof(c3::AnsiStringHeader));
     return ok;
 }
@@ -463,6 +616,234 @@ static std::string build_options_script(const c3agent::Command &command,
     return std::string(source);
 }
 
+static std::string build_upgrades_script(const c3agent::Command &command,
+                                         const char *result_path) {
+    char source[8192];
+    std::string path = pascal_path(result_path);
+    _snprintf_s(source, sizeof(source), _TRUNCATE,
+        "var fs, myPlHnd, myPlInd, hnd, cid, producerId, upgplaceInd, i, upgind, access, "
+        "matchCount, doneInt, progressInt, enabledInt : Integer; "
+        "var pobj : Pointer; var upgsid, upgname, producerSid : String; begin "
+        "fs := OpenFileWrite('%s'); myPlHnd := GetPlayerHandleInterfaceIO(); "
+        "myPlInd := GetPlayerIndexByHandle(myPlHnd); matchCount := 0; hnd := %ld; "
+        "pobj := _unit_GetTObj(hnd); if (pobj<>nil) and (TObj(pobj).pl=myPlInd) then begin "
+        "cid := TObj(pobj).cid; producerId := TObj(pobj).id; "
+        "producerSid := gObjProp[cid][producerId].sid; "
+        "upgplaceInd := _country_GetUpgradePlaceIndexBySID(cid, producerSid, false); "
+        "if upgplaceInd>=0 then for i := 0 to gc_country_upgradeplace_maxcount-1 do begin "
+        "upgsid := gCountry[cid].upgradeplace[upgplaceInd].upgrade[i]; "
+        "if upgsid<>'' then begin upgind := _country_GetUpgradeIndexByUpgradeID(cid, upgsid, false); "
+        "if upgind>=0 then begin access := _player_CheckAccessControlRequirements(myPlHnd, cid, upgsid); "
+        "doneInt := 0; if gPlayer[myPlInd].upgstate[cid][upgind].done then doneInt := 1; "
+        "progressInt := 0; if gPlayer[myPlInd].upgstate[cid][upgind].inprogress then progressInt := 1; "
+        "enabledInt := 0; if gPlayer[myPlInd].upgstate[cid][upgind].enabled then enabledInt := 1; "
+        "upgname := ''; _country_GetUpgradeNameBySID(cid, upgsid, upgname); "
+        "WriteString(fs, 'G|'+upgsid+'|'+IntToStr(upgind)+'|' +"
+        "IntToStr(gCountry[cid].upgrade[upgind].itype)+'|'+IntToStr(gCountry[cid].upgrade[upgind].level)+'|' +"
+        "IntToStr(access)+'|'+IntToStr(gCountry[cid].upgrade[upgind].price[gc_resource_type_food])+'|' +"
+        "IntToStr(gCountry[cid].upgrade[upgind].price[gc_resource_type_wood])+'|' +"
+        "IntToStr(gCountry[cid].upgrade[upgind].price[gc_resource_type_stone])+'|' +"
+        "IntToStr(gCountry[cid].upgrade[upgind].price[gc_resource_type_gold])+'|' +"
+        "IntToStr(gCountry[cid].upgrade[upgind].price[gc_resource_type_iron])+'|' +"
+        "IntToStr(gCountry[cid].upgrade[upgind].price[gc_resource_type_coal])+'|' +"
+        "IntToStr(Round(gCountry[cid].upgrade[upgind].time*1000))+'|' +"
+        "IntToStr(Round(gCountry[cid].upgrade[upgind].value))+'|'+IntToStr(doneInt)+'|' +"
+        "IntToStr(progressInt)+'|'+IntToStr(enabledInt)+'|'+upgname); "
+        "matchCount := matchCount+1; end; end; end; end; "
+        "if (myPlInd>=0) and (myPlInd<gc_MaxPlayerCount) then "
+        "WriteString(fs, 'S|'+IntToStr(Round(GetGameTime()*1000))+'|'+IntToStr(myPlHnd)+'|'+IntToStr(myPlInd)+'|' +"
+        "IntToStr(not gPlayer[myPlInd].res[gc_resource_type_food])+'|'+IntToStr(not gPlayer[myPlInd].res[gc_resource_type_wood])+'|' +"
+        "IntToStr(not gPlayer[myPlInd].res[gc_resource_type_stone])+'|'+IntToStr(not gPlayer[myPlInd].res[gc_resource_type_gold])+'|' +"
+        "IntToStr(not gPlayer[myPlInd].res[gc_resource_type_iron])+'|'+IntToStr(not gPlayer[myPlInd].res[gc_resource_type_coal])+'|'+IntToStr(matchCount)) "
+        "else WriteString(fs, 'E|no_current_player'); CloseFile(fs); end;",
+        path.c_str(), (long)command.handles[0]);
+    return std::string(source);
+}
+
+static std::string build_macro_script(const char *result_path) {
+    char source[16384];
+    std::string path = pascal_path(result_path);
+    _snprintf_s(source, sizeof(source), _TRUNCATE,
+        "var fs, myPlHnd, myPlInd, plInd, plHnd, goCount, i, hnd, flags, "
+        "popCap, totalPeasants, idlePeasants, gatheringPeasants, buildingPeasants, "
+        "ownedUnits, ownedBuildings, enemyUnits, enemyBuildings, ownedMines, "
+        "mineWorkers, mineCapacity, baseCapacity, cap, insideCount, playerCount, resType, "
+        "foodWorkers, woodWorkers, stoneWorkers, goldWorkers, ironWorkers, coalWorkers, "
+        "famineInt, rebellionInt : Integer; "
+        "var pobj, pInside : Pointer; var enemyObj, visibleObj : Boolean; begin "
+        "fs := OpenFileWrite('%s'); myPlHnd := GetPlayerHandleInterfaceIO(); "
+        "myPlInd := GetPlayerIndexByHandle(myPlHnd); playerCount := 0; "
+        "if (myPlInd>=0) and (myPlInd<gc_MaxPlayerCount) then begin "
+        "popCap := gPlayer[myPlInd].farm; case gMap.settings.additional.limit of "
+        "1: popCap := Min(popCap, gc_mapsettings_limit_1); "
+        "2: popCap := Min(popCap, gc_mapsettings_limit_2); "
+        "3: popCap := Min(popCap, gc_mapsettings_limit_3); "
+        "4: popCap := Min(popCap, gc_mapsettings_limit_4); "
+        "5: popCap := Min(popCap, gc_mapsettings_limit_5); "
+        "6: popCap := Min(popCap, gc_mapsettings_limit_6); "
+        "7: popCap := Min(popCap, gc_mapsettings_limit_7); "
+        "8: popCap := Min(popCap, gc_mapsettings_limit_8); end; "
+        "goCount := GetPlayerGameObjectsCountByHandle(myPlHnd); "
+        "for i := 0 to goCount-1 do begin hnd := GetGameObjectHandleByIndex(i, myPlHnd); "
+        "pobj := _unit_GetTObj(hnd); if pobj<>nil then begin "
+        "if gObjProp[TObj(pobj).cid][TObj(pobj).id].bbuilding then begin "
+        "ownedBuildings := ownedBuildings+1; "
+        "if gObjProp[TObj(pobj).cid][TObj(pobj).id].usage=gc_obj_usage_mine then begin "
+        "ownedMines := ownedMines+1; baseCapacity := gObjProp[TObj(pobj).cid][TObj(pobj).id].peasantabsorber; "
+        "cap := baseCapacity+TObj(pobj).individual.addpeasantabsorber; "
+        "mineCapacity := mineCapacity+cap; pInside := _misc_GetObjectArgData(hnd, gc_argunit_inside); "
+        "if pInside<>nil then begin insideCount := TIntegerList(pInside).GetCount; "
+        "mineWorkers := mineWorkers+insideCount; end; end; end else begin "
+        "ownedUnits := ownedUnits+1; if gObjProp[TObj(pobj).cid][TObj(pobj).id].usage=gc_obj_usage_peasant then begin "
+        "totalPeasants := totalPeasants+1; "
+        "if TObj(pobj).orders[0].itype=gc_obj_order_type_none then idlePeasants := idlePeasants+1 "
+        "else if TObj(pobj).orders[0].itype=gc_obj_order_type_gainres then begin "
+        "gatheringPeasants := gatheringPeasants+1; resType := TObj(pobj).orders[0].info.restype; "
+        "case resType of gc_resource_type_food: foodWorkers := foodWorkers+1; "
+        "gc_resource_type_wood: woodWorkers := woodWorkers+1; gc_resource_type_stone: stoneWorkers := stoneWorkers+1; "
+        "gc_resource_type_gold: goldWorkers := goldWorkers+1; gc_resource_type_iron: ironWorkers := ironWorkers+1; "
+        "gc_resource_type_coal: coalWorkers := coalWorkers+1; end; end "
+        "else if TObj(pobj).orders[0].itype=gc_obj_order_type_gotomine then gatheringPeasants := gatheringPeasants+1 "
+        "else if (TObj(pobj).orders[0].itype=gc_obj_order_type_build) or "
+        "(TObj(pobj).orders[0].itype=gc_obj_order_type_repair) then buildingPeasants := buildingPeasants+1; "
+        "end; end; end; end; "
+        "for plInd := 0 to gc_MaxPlayerCount-1 do begin plHnd := GetPlayerHandleByIndex(plInd); "
+        "if gMap.players[plInd].bexists then begin flags := 1; "
+        "if gMap.players[plInd].bhuman then flags := flags+2; "
+        "if gPlayer[plInd].bai then flags := flags+8; "
+        "if (plInd<>myPlInd) and GetIsEnemyPlayersByHandle(myPlHnd, plHnd) then flags := flags+4; "
+        "goCount := GetPlayerGameObjectsCountByHandle(plHnd); "
+        "WriteString(fs, 'P|'+IntToStr(plHnd)+'|'+IntToStr(plInd)+'|'+IntToStr(gMap.players[plInd].cid)+'|' +"
+        "IntToStr(gMap.players[plInd].team)+'|'+IntToStr(gMap.players[plInd].color)+'|' +"
+        "IntToStr(gPlayer[plInd].victorystate)+'|'+IntToStr(goCount)+'|'+IntToStr(flags)); "
+        "playerCount := playerCount+1; "
+        "if (plInd<>myPlInd) and GetIsEnemyPlayersByHandle(myPlHnd, plHnd) then "
+        "for i := 0 to goCount-1 do begin hnd := GetGameObjectHandleByIndex(i, plHnd); "
+        "pobj := _unit_GetTObj(hnd); if pobj<>nil then begin visibleObj := (not GetFOWEnable()) or "
+        "(GetFOWLOSData(GetGameObjectPositionXByHandle(hnd), GetGameObjectPositionZByHandle(hnd))>0); "
+        "if visibleObj then begin if gObjProp[TObj(pobj).cid][TObj(pobj).id].bbuilding "
+        "then enemyBuildings := enemyBuildings+1 else enemyUnits := enemyUnits+1; end; end; end; end; end; "
+        "famineInt := 0; if gPlayer[myPlInd].bfamine then famineInt := 1; "
+        "rebellionInt := 0; if gPlayer[myPlInd].brebellion then rebellionInt := 1; "
+        "WriteString(fs, 'H|'+IntToStr(Round(GetCurrentTime*1000))+'|'+IntToStr(famineInt)+'|'+IntToStr(rebellionInt)+'|' +"
+        "IntToStr(Round(gPlayer[myPlInd].lastattacktime*1000))+'|'+IntToStr(gint_gui_alarmevent)+'|' +"
+        "IntToStr(Round(gfloat_gui_alarmx*1000))+'|'+IntToStr(Round(gfloat_gui_alarmz*1000))+'|' +"
+        "IntToStr(gPlayer[myPlInd].counter.resincome[gc_resource_type_food])+'|'+IntToStr(gPlayer[myPlInd].counter.resincome[gc_resource_type_wood])+'|' +"
+        "IntToStr(gPlayer[myPlInd].counter.resincome[gc_resource_type_stone])+'|'+IntToStr(gPlayer[myPlInd].counter.resincome[gc_resource_type_gold])+'|' +"
+        "IntToStr(gPlayer[myPlInd].counter.resincome[gc_resource_type_iron])+'|'+IntToStr(gPlayer[myPlInd].counter.resincome[gc_resource_type_coal])+'|' +"
+        "IntToStr(gPlayer[myPlInd].counter.resconsume[gc_resource_type_food])+'|'+IntToStr(gPlayer[myPlInd].counter.resconsume[gc_resource_type_wood])+'|' +"
+        "IntToStr(gPlayer[myPlInd].counter.resconsume[gc_resource_type_stone])+'|'+IntToStr(gPlayer[myPlInd].counter.resconsume[gc_resource_type_gold])+'|' +"
+        "IntToStr(gPlayer[myPlInd].counter.resconsume[gc_resource_type_iron])+'|'+IntToStr(gPlayer[myPlInd].counter.resconsume[gc_resource_type_coal])); "
+        "WriteString(fs, 'M|'+IntToStr(Round(GetGameTime()*1000))+'|'+IntToStr(myPlHnd)+'|'+IntToStr(myPlInd)+'|' +"
+        "IntToStr(gInterface.gamemode)+'|'+IntToStr(gPlayer[myPlInd].victorystate)+'|' +"
+        "IntToStr(gPlayer[myPlInd].counter.farmused)+'|'+IntToStr(popCap)+'|'+IntToStr(totalPeasants)+'|' +"
+        "IntToStr(idlePeasants)+'|'+IntToStr(gatheringPeasants)+'|'+IntToStr(buildingPeasants)+'|' +"
+        "IntToStr(foodWorkers)+'|'+IntToStr(woodWorkers)+'|'+IntToStr(stoneWorkers)+'|'+IntToStr(goldWorkers)+'|' +"
+        "IntToStr(ironWorkers)+'|'+IntToStr(coalWorkers)+'|'+IntToStr(ownedUnits)+'|'+IntToStr(ownedBuildings)+'|' +"
+        "IntToStr(enemyUnits)+'|'+IntToStr(enemyBuildings)+'|' +"
+        "IntToStr(ownedMines)+'|'+IntToStr(mineWorkers)+'|'+IntToStr(mineCapacity)+'|' +"
+        "IntToStr(not gPlayer[myPlInd].res[gc_resource_type_food])+'|'+IntToStr(not gPlayer[myPlInd].res[gc_resource_type_wood])+'|' +"
+        "IntToStr(not gPlayer[myPlInd].res[gc_resource_type_stone])+'|'+IntToStr(not gPlayer[myPlInd].res[gc_resource_type_gold])+'|' +"
+        "IntToStr(not gPlayer[myPlInd].res[gc_resource_type_iron])+'|'+IntToStr(not gPlayer[myPlInd].res[gc_resource_type_coal])+'|'+IntToStr(playerCount)); "
+        "end else WriteString(fs, 'E|no_current_player'); CloseFile(fs); end;",
+        path.c_str());
+    return std::string(source);
+}
+
+static std::string build_events_script(const char *result_path) {
+    char source[12288];
+    std::string path = pascal_path(result_path);
+    _snprintf_s(source, sizeof(source), _TRUNCATE,
+        "var fs, myPlHnd, myPlInd, i, duplicateInt, famineInt, rebellionInt : Integer; "
+        "var arg1, arg2 : String; begin fs := OpenFileWrite('%s'); "
+        "myPlHnd := GetPlayerHandleInterfaceIO(); myPlInd := GetPlayerIndexByHandle(myPlHnd); "
+        "if (myPlInd>=0) and (myPlInd<gc_MaxPlayerCount) then begin "
+        "for i := 0 to gLogMessages.count-1 do if (i<%lu) and "
+        "(gLogMessages.msg[i].id<>gc_logmessagesid_none) then begin "
+        "duplicateInt := 0; if gLogMessages.msg[i].ballowdublicates then duplicateInt := 1; "
+        "arg1 := StrReplace(gLogMessages.msg[i].s1, '|', '/'); "
+        "arg2 := StrReplace(gLogMessages.msg[i].s2, '|', '/'); "
+        "WriteString(fs, 'N|'+IntToStr(gLogMessages.msg[i].id)+'|' +"
+        "IntToStr(Round(gLogMessages.msg[i].time*1000))+'|'+IntToStr(duplicateInt)+'|'+arg1+'|'+arg2); end; "
+        "famineInt := 0; if gPlayer[myPlInd].bfamine then famineInt := 1; "
+        "rebellionInt := 0; if gPlayer[myPlInd].brebellion then rebellionInt := 1; "
+        "WriteString(fs, 'H|'+IntToStr(Round(GetCurrentTime*1000))+'|'+IntToStr(famineInt)+'|'+IntToStr(rebellionInt)+'|' +"
+        "IntToStr(Round(gPlayer[myPlInd].lastattacktime*1000))+'|'+IntToStr(gint_gui_alarmevent)+'|' +"
+        "IntToStr(Round(gfloat_gui_alarmx*1000))+'|'+IntToStr(Round(gfloat_gui_alarmz*1000))+'|' +"
+        "IntToStr(gPlayer[myPlInd].counter.resincome[gc_resource_type_food])+'|'+IntToStr(gPlayer[myPlInd].counter.resincome[gc_resource_type_wood])+'|' +"
+        "IntToStr(gPlayer[myPlInd].counter.resincome[gc_resource_type_stone])+'|'+IntToStr(gPlayer[myPlInd].counter.resincome[gc_resource_type_gold])+'|' +"
+        "IntToStr(gPlayer[myPlInd].counter.resincome[gc_resource_type_iron])+'|'+IntToStr(gPlayer[myPlInd].counter.resincome[gc_resource_type_coal])+'|' +"
+        "IntToStr(gPlayer[myPlInd].counter.resconsume[gc_resource_type_food])+'|'+IntToStr(gPlayer[myPlInd].counter.resconsume[gc_resource_type_wood])+'|' +"
+        "IntToStr(gPlayer[myPlInd].counter.resconsume[gc_resource_type_stone])+'|'+IntToStr(gPlayer[myPlInd].counter.resconsume[gc_resource_type_gold])+'|' +"
+        "IntToStr(gPlayer[myPlInd].counter.resconsume[gc_resource_type_iron])+'|'+IntToStr(gPlayer[myPlInd].counter.resconsume[gc_resource_type_coal])); "
+        "WriteString(fs, 'S|'+IntToStr(Round(GetGameTime()*1000))+'|'+IntToStr(myPlHnd)+'|'+IntToStr(myPlInd)+'|' +"
+        "IntToStr(not gPlayer[myPlInd].res[gc_resource_type_food])+'|'+IntToStr(not gPlayer[myPlInd].res[gc_resource_type_wood])+'|' +"
+        "IntToStr(not gPlayer[myPlInd].res[gc_resource_type_stone])+'|'+IntToStr(not gPlayer[myPlInd].res[gc_resource_type_gold])+'|' +"
+        "IntToStr(not gPlayer[myPlInd].res[gc_resource_type_iron])+'|'+IntToStr(not gPlayer[myPlInd].res[gc_resource_type_coal])+'|' +"
+        "IntToStr(gLogMessages.count)); end else WriteString(fs, 'E|no_current_player'); CloseFile(fs); end;",
+        path.c_str(), (unsigned long)c3agent::MAX_RESPONSE_EVENTS);
+    return std::string(source);
+}
+
+static std::string build_queues_script(const c3agent::Command &command,
+                                       const char *result_path) {
+    std::string path = pascal_path(result_path);
+    char header[4096];
+    _snprintf_s(header, sizeof(header), _TRUNCATE,
+        "var fs, myPlHnd, myPlInd, hnd, i, j, cid, itemCid, itemId, queueCount, "
+        "emitted, blockReason, popCap : Integer; var pobj : Pointer; "
+        "var sid : String; begin fs := OpenFileWrite('%s'); "
+        "myPlHnd := GetPlayerHandleInterfaceIO(); myPlInd := GetPlayerIndexByHandle(myPlHnd); "
+        "emitted := 0; popCap := gPlayer[myPlInd].farm; case gMap.settings.additional.limit of "
+        "1: popCap := Min(popCap, gc_mapsettings_limit_1); 2: popCap := Min(popCap, gc_mapsettings_limit_2); "
+        "3: popCap := Min(popCap, gc_mapsettings_limit_3); 4: popCap := Min(popCap, gc_mapsettings_limit_4); "
+        "5: popCap := Min(popCap, gc_mapsettings_limit_5); 6: popCap := Min(popCap, gc_mapsettings_limit_6); "
+        "7: popCap := Min(popCap, gc_mapsettings_limit_7); 8: popCap := Min(popCap, gc_mapsettings_limit_8); end; ",
+        path.c_str());
+    std::string script(header);
+    char body[4096];
+    for (uint32_t n = 0; n < command.handle_count; ++n) {
+        _snprintf_s(body, sizeof(body), _TRUNCATE,
+            "hnd := %ld; pobj := _unit_GetTObj(hnd); if (pobj<>nil) and "
+            "(TObj(pobj).pl=myPlInd) and gObjProp[TObj(pobj).cid][TObj(pobj).id].bbuilding then begin "
+            "cid := TObj(pobj).cid; queueCount := 0; for j := 0 to gc_obj_MaxOrderCount-1 do "
+            "if TObj(pobj).orders[j].itype<>gc_obj_order_type_none then queueCount := queueCount+1; "
+            "for j := 0 to gc_obj_MaxOrderCount-1 do if (emitted<%lu) and "
+            "(TObj(pobj).orders[j].itype<>gc_obj_order_type_none) then begin "
+            "itemCid := 0; itemId := 0; sid := ''; blockReason := 0; "
+            "if TObj(pobj).orders[j].itype=gc_obj_order_type_produce then begin "
+            "itemCid := TObj(pobj).orders[j].info.upgradeid; itemId := TObj(pobj).orders[j].info.produceid; "
+            "if itemId>0 then sid := gObjProp[itemCid][itemId].sid; "
+            "if (j=0) and (gPlayer[myPlInd].counter.farmused>=popCap) and "
+            "(not gObjProp[itemCid][itemId].bbuilding) and "
+            "(gObjProp[itemCid][itemId].usage<>gc_obj_usage_field) then blockReason := 1 "
+            "else if (j=0) and _unit_CheckCapturersStopProduce(hnd) then blockReason := 3 "
+            "else if (j=0) and (TObj(pobj).orders[j].info.amount=gc_obj_order_produce_infinite) and "
+            "(TObj(pobj).orders[j].info.progress=0) and (not _unit_CanApplyCostByID(itemCid, itemId, myPlInd)) "
+            "then blockReason := 2 "
+            "else if _player_CheckAccessControlRequirements(myPlHnd, itemCid, sid)<>gc_result_checkaccesscontrolreq_ok "
+            "then blockReason := 4; end else if TObj(pobj).orders[j].itype=gc_obj_order_type_performupgrade then begin "
+            "itemCid := cid; itemId := TObj(pobj).orders[j].info.upgradeid; "
+            "_country_GetUpgradeSIDByUpgradeID(itemCid, itemId, sid); end; "
+            "WriteString(fs, 'Q|'+IntToStr(hnd)+'|'+IntToStr(j)+'|'+IntToStr(TObj(pobj).orders[j].itype)+'|' +"
+            "IntToStr(itemCid)+'|'+IntToStr(itemId)+'|'+IntToStr(TObj(pobj).orders[j].info.amount)+'|' +"
+            "IntToStr(Round(TObj(pobj).orders[j].info.progress*1000))+'|'+IntToStr(blockReason)+'|' +"
+            "IntToStr(queueCount)+'|'+sid); emitted := emitted+1; end; end; ",
+            (long)command.handles[n],
+            (unsigned long)c3agent::MAX_RESPONSE_QUEUES);
+        script.append(body);
+    }
+    char footer[2048];
+    _snprintf_s(footer, sizeof(footer), _TRUNCATE,
+        "WriteString(fs, 'S|'+IntToStr(Round(GetGameTime()*1000))+'|'+IntToStr(myPlHnd)+'|'+IntToStr(myPlInd)+'|' +"
+        "IntToStr(not gPlayer[myPlInd].res[gc_resource_type_food])+'|'+IntToStr(not gPlayer[myPlInd].res[gc_resource_type_wood])+'|' +"
+        "IntToStr(not gPlayer[myPlInd].res[gc_resource_type_stone])+'|'+IntToStr(not gPlayer[myPlInd].res[gc_resource_type_gold])+'|' +"
+        "IntToStr(not gPlayer[myPlInd].res[gc_resource_type_iron])+'|'+IntToStr(not gPlayer[myPlInd].res[gc_resource_type_coal])+'|' +"
+        "IntToStr(emitted)); CloseFile(fs); end;");
+    script.append(footer);
+    return script;
+}
+
 static void append_handle_validation(std::string *script,
                                      const c3agent::Command &command) {
     char line[256];
@@ -482,15 +863,18 @@ static std::string build_action_script(const c3agent::Command &command,
     char header[2048];
     std::string path = pascal_path(result_path);
     _snprintf_s(header, sizeof(header), _TRUNCATE,
-        "var fs, plHnd, plInd, hnd, accepted, resultHnd, cid, id, producerId, fixedInd, i : Integer; "
-        "var pobj, targetObj : Pointer; var ok : Boolean; "
+        "var fs, plHnd, plInd, hnd, accepted, resultHnd, cid, id, producerId, fixedInd, "
+        "upgplaceInd, upgid, i, j, dummyHnd, miscPlHnd, usage, resType, resultCode, capacity, "
+        "insideCount, freeSlots, ring, dx, dz, otherPl, otherHnd, otherCount, k : Integer; "
+        "var pobj, targetObj, pres, pInside : Pointer; var ok, allowed, canplace, found, threatened : Boolean; "
+        "var buildX, buildZ, centerX, centerZ, candidateX, candidateZ, distX, distZ : Float; "
         "var list : TIntegerList; var squads : TPtrList; var sid, producerSid : String; "
         "begin plHnd := GetPlayerHandleInterfaceIO(); plInd := GetPlayerIndexByHandle(plHnd); "
-        "accepted := 0; resultHnd := 0; ok := false; ");
+        "accepted := 0; resultHnd := 0; resType := 0; resultCode := 0; ok := false; allowed := false; ");
     std::string script(header);
     append_handle_validation(&script, command);
 
-    char action[4096];
+    char action[16384];
     switch (command.type) {
     case c3agent::CMD_MOVE:
         _snprintf_s(action, sizeof(action), _TRUNCATE,
@@ -524,7 +908,13 @@ static std::string build_action_script(const c3agent::Command &command,
             "if accepted>0 then begin _player_OrderUnitsListToGainRes(list, %.6f, %.6f, %ld, true); ok := true; end; ",
             command.x, command.z, (long)command.resource_type);
         break;
-    case c3agent::CMD_PRODUCE:
+    case c3agent::CMD_PRODUCE: {
+        char amount_text[40];
+        if (command.amount == -1)
+            strcpy_s(amount_text, "gc_obj_order_produce_infinite");
+        else
+            _snprintf_s(amount_text, sizeof(amount_text), _TRUNCATE,
+                        "%ld", (long)command.amount);
         _snprintf_s(action, sizeof(action), _TRUNCATE,
             "if list.GetCount>0 then begin pobj := _unit_GetTObj(list.Get(0)); "
             "if pobj<>nil then begin cid := TObj(pobj).cid; producerId := TObj(pobj).id; "
@@ -537,9 +927,10 @@ static std::string build_action_script(const c3agent::Command &command,
             "for i := list.GetCount-1 downto 0 do begin pobj := _unit_GetTObj(list.Get(i)); "
             "if (pobj=nil) or (TObj(pobj).cid<>cid) or (TObj(pobj).id<>producerId) then list.Delete(i); end; "
             "accepted := list.GetCount; if accepted>0 then "
-            "ok := _unit_ProduceUnit(plHnd, list, cid, id, %ld, true, true, true); end; end; end; ",
-            command.sid, (long)command.amount);
+            "ok := _unit_ProduceUnit(plHnd, list, cid, id, %s, true, true, true); end; end; end; ",
+            command.sid, amount_text);
         break;
+    }
     case c3agent::CMD_BUILD:
         _snprintf_s(action, sizeof(action), _TRUNCATE,
             "if list.GetCount>0 then begin pobj := _unit_GetTObj(list.Get(0)); "
@@ -547,19 +938,147 @@ static std::string build_action_script(const c3agent::Command &command,
             "producerSid := gObjProp[cid][producerId].sid; sid := '%s'; "
             "fixedInd := _country_GetFixedProduceIndexBySID(cid, producerSid, false); "
             "id := _unit_ConvertObjSIDToID(cid, sid); "
-            "if (id>0) and gObjProp[cid][id].bbuilding and IsPositionInMapWorld(%.6f, 0, %.6f) and (fixedInd>=0) and "
+            "if (id>0) and gObjProp[cid][id].bbuilding and "
+            "(gObjProp[cid][id].usage<>gc_obj_usage_mine) and IsPositionInMapWorld(%.6f, 0, %.6f) and (fixedInd>=0) and "
             "(_country_GetFixedProduceBuildIndexBySID(cid, fixedInd, sid)>=0) and "
             "(_player_CheckAccessControlRequirements(plHnd, cid, sid)=gc_result_checkaccesscontrolreq_ok) then begin "
             "for i := list.GetCount-1 downto 0 do begin pobj := _unit_GetTObj(list.Get(i)); "
             "if (pobj=nil) or (TObj(pobj).cid<>cid) or (TObj(pobj).id<>producerId) then list.Delete(i); end; "
-            "accepted := list.GetCount; if accepted>0 then begin "
+            "accepted := list.GetCount; canplace := false; miscPlHnd := GetPlayerHandleByIndex(gc_playerind_misc); "
+            "dummyHnd := _player_CreateConstructionDummyBySID(miscPlHnd, cid, sid, %.6f, %.6f); "
+            "if dummyHnd<>0 then begin usage := gObjProp[cid][id].usage; "
+            "canplace := _misc_CanPlaceBuilding(dummyHnd, plInd, usage, %.6f, %.6f, "
+            "gc_path_mincoldist, 0.26, 0.5, gc_path_minemincoldist, true); "
+            "GameObjectDestroyByHandle(dummyHnd); end; if not canplace then resultCode := 1; "
+            "if (accepted>0) and canplace then begin "
             "resultHnd := _player_ConstructBuildingList(plHnd, cid, sid, %.6f, %.6f, list, true, true); "
             "ok := resultHnd<>0; end; end; end; end; ",
-            command.sid, command.x, command.z, command.x, command.z);
+            command.sid, command.x, command.z,
+            command.x, command.z, command.x, command.z,
+            command.x, command.z);
+        break;
+    case c3agent::CMD_BUILD_MINE:
+        _snprintf_s(action, sizeof(action), _TRUNCATE,
+            "resultCode := 4; pres := _res_GetTRes(%ld); if (list.GetCount>0) and (pres<>nil) and TRes(pres).brised and "
+            "((not GetFOWEnable()) or (GetFOWLOSData(GetGameObjectPositionXByHandle(%ld), "
+            "GetGameObjectPositionZByHandle(%ld))>0)) then begin resType := TRes(pres).itype; sid := ''; "
+            "case resType of gc_resource_type_gold: sid := 'eurgol'; "
+            "gc_resource_type_iron: sid := 'euriro'; gc_resource_type_coal: sid := 'eurcoa'; end; "
+            "if sid<>'' then begin resultCode := 1; pobj := _unit_GetTObj(list.Get(0)); if pobj<>nil then begin "
+            "cid := TObj(pobj).cid; producerId := TObj(pobj).id; producerSid := gObjProp[cid][producerId].sid; "
+            "fixedInd := _country_GetFixedProduceIndexBySID(cid, producerSid, false); id := _unit_ConvertObjSIDToID(cid, sid); "
+            "if (id>0) and (fixedInd>=0) and (_country_GetFixedProduceBuildIndexBySID(cid, fixedInd, sid)>=0) and "
+            "(_player_CheckAccessControlRequirements(plHnd, cid, sid)=gc_result_checkaccesscontrolreq_ok) then begin "
+            "for i := list.GetCount-1 downto 0 do begin pobj := _unit_GetTObj(list.Get(i)); "
+            "if (pobj=nil) or (TObj(pobj).cid<>cid) or (TObj(pobj).id<>producerId) then list.Delete(i); end; "
+            "buildX := GetGameObjectPositionXByHandle(%ld); buildZ := GetGameObjectPositionZByHandle(%ld); "
+            "miscPlHnd := GetPlayerHandleByIndex(gc_playerind_misc); canplace := false; "
+            "dummyHnd := _player_CreateConstructionDummyBySID(miscPlHnd, cid, sid, buildX, buildZ); "
+            "if dummyHnd<>0 then begin canplace := _misc_CanPlaceBuilding(dummyHnd, plInd, gc_obj_usage_mine, "
+            "buildX, buildZ, 0, 0.26, 0, -1, true); GameObjectDestroyByHandle(dummyHnd); end; "
+            "accepted := list.GetCount; if (accepted>0) and canplace then begin "
+            "resultHnd := _player_ConstructBuildingList(plHnd, cid, sid, buildX, buildZ, list, true, true); "
+            "ok := resultHnd<>0; if ok then resultCode := 0; end; end; end; end; end; ",
+            (long)command.target_handle, (long)command.target_handle,
+            (long)command.target_handle, (long)command.target_handle,
+            (long)command.target_handle);
+        break;
+    case c3agent::CMD_FILL_MINE:
+        _snprintf_s(action, sizeof(action), _TRUNCATE,
+            "resultCode := 4; targetObj := _unit_GetTObj(%ld); if (targetObj<>nil) and (TObj(targetObj).pl=plInd) and "
+            "TObj(targetObj).bbuilt and (gObjProp[TObj(targetObj).cid][TObj(targetObj).id].usage=gc_obj_usage_mine) then begin "
+            "sid := gObjProp[TObj(targetObj).cid][TObj(targetObj).id].sid; resType := 0; "
+            "if sid='eurgol' then resType := gc_resource_type_gold else if sid='euriro' then resType := gc_resource_type_iron "
+            "else if sid='eurcoa' then resType := gc_resource_type_coal; "
+            "for i := list.GetCount-1 downto 0 do begin pobj := _unit_GetTObj(list.Get(i)); "
+            "if (pobj=nil) or (gObjProp[TObj(pobj).cid][TObj(pobj).id].usage<>gc_obj_usage_peasant) then list.Delete(i); end; "
+            "capacity := gObjProp[TObj(targetObj).cid][TObj(targetObj).id].peasantabsorber+"
+            "TObj(targetObj).individual.addpeasantabsorber; insideCount := 0; "
+            "pInside := _misc_GetObjectArgData(%ld, gc_argunit_inside); if pInside<>nil then insideCount := TIntegerList(pInside).GetCount; "
+            "freeSlots := capacity-insideCount; if freeSlots<0 then freeSlots := 0; resultCode := 3; "
+            "while list.GetCount>freeSlots do list.Delete(list.GetCount-1); accepted := list.GetCount; "
+            "if (accepted>0) and (resType>0) then begin buildX := GetGameObjectPositionXByHandle(%ld); "
+            "buildZ := GetGameObjectPositionZByHandle(%ld); _player_OrderUnitsListToGainRes(list, buildX, buildZ, resType, true); "
+            "resultHnd := %ld; ok := true; resultCode := 0; end; end; ",
+            (long)command.target_handle, (long)command.target_handle,
+            (long)command.target_handle, (long)command.target_handle,
+            (long)command.target_handle);
+        break;
+    case c3agent::CMD_BUILD_NEAR:
+        _snprintf_s(action, sizeof(action), _TRUNCATE,
+            "if list.GetCount>0 then begin pobj := _unit_GetTObj(list.Get(0)); if pobj<>nil then begin "
+            "cid := TObj(pobj).cid; producerId := TObj(pobj).id; producerSid := gObjProp[cid][producerId].sid; sid := '%s'; "
+            "fixedInd := _country_GetFixedProduceIndexBySID(cid, producerSid, false); id := _unit_ConvertObjSIDToID(cid, sid); "
+            "if (id>0) and gObjProp[cid][id].bbuilding and (gObjProp[cid][id].usage<>gc_obj_usage_mine) and "
+            "(fixedInd>=0) and (_country_GetFixedProduceBuildIndexBySID(cid, fixedInd, sid)>=0) and "
+            "(_player_CheckAccessControlRequirements(plHnd, cid, sid)=gc_result_checkaccesscontrolreq_ok) then begin "
+            "resultCode := 1; "
+            "centerX := 0; centerZ := 0; for i := list.GetCount-1 downto 0 do begin pobj := _unit_GetTObj(list.Get(i)); "
+            "if (pobj=nil) or (TObj(pobj).cid<>cid) or (TObj(pobj).id<>producerId) then list.Delete(i) "
+            "else begin centerX := centerX+GetGameObjectPositionXByHandle(list.Get(i)); "
+            "centerZ := centerZ+GetGameObjectPositionZByHandle(list.Get(i)); end; end; accepted := list.GetCount; "
+            "if accepted>0 then begin centerX := centerX/accepted; centerZ := centerZ/accepted; found := false; "
+            "miscPlHnd := GetPlayerHandleByIndex(gc_playerind_misc); usage := gObjProp[cid][id].usage; ring := 0; "
+            "while (ring<=%ld) and (not found) do begin dx := -ring; while (dx<=ring) and (not found) do begin "
+            "dz := -ring; while (dz<=ring) and (not found) do begin if (ring=0) or (Abs(dx)=ring) or (Abs(dz)=ring) then begin "
+            "candidateX := Floor(centerX)+0.5+dx; candidateZ := Floor(centerZ)+0.5+dz; "
+            "if IsPositionInMapWorld(candidateX, 0, candidateZ) then begin canplace := false; "
+            "dummyHnd := _player_CreateConstructionDummyBySID(miscPlHnd, cid, sid, candidateX, candidateZ); "
+            "if dummyHnd<>0 then begin canplace := _misc_CanPlaceBuilding(dummyHnd, plInd, usage, candidateX, candidateZ, "
+            "gc_path_mincoldist, 0.26, 0.5, gc_path_minemincoldist, true); GameObjectDestroyByHandle(dummyHnd); end; "
+            "if canplace then begin found := true; buildX := candidateX; buildZ := candidateZ; end; end; end; "
+            "dz := dz+1; end; dx := dx+1; end; ring := ring+1; end; "
+            "if found then begin threatened := false; for otherPl := 0 to gc_MaxPlayerCount-1 do if (otherPl<>plInd) and "
+            "gMap.players[otherPl].bexists then begin otherHnd := GetPlayerHandleByIndex(otherPl); "
+            "if GetIsEnemyPlayersByHandle(plHnd, otherHnd) then begin otherCount := GetPlayerGameObjectsCountByHandle(otherHnd); "
+            "for k := 0 to otherCount-1 do begin hnd := GetGameObjectHandleByIndex(k, otherHnd); "
+            "if (not GetFOWEnable()) or (GetFOWLOSData(GetGameObjectPositionXByHandle(hnd), GetGameObjectPositionZByHandle(hnd))>0) then begin "
+            "distX := GetGameObjectPositionXByHandle(hnd)-buildX; distZ := GetGameObjectPositionZByHandle(hnd)-buildZ; "
+            "if distX*distX+distZ*distZ<1225 then threatened := true; end; end; end; end; "
+            "if threatened then resultCode := 2 else begin resultHnd := _player_ConstructBuildingList(plHnd, cid, sid, buildX, buildZ, list, true, true); "
+            "ok := resultHnd<>0; if ok then resultCode := 0; end; end; end; end; end; end; ",
+            command.sid, (long)command.radius);
         break;
     case c3agent::CMD_STOP:
         _snprintf_s(action, sizeof(action), _TRUNCATE,
             "if list.GetCount>0 then begin _player_StopSelectedUnits(plInd, list, squads, true); ok := true; end; ");
+        break;
+    case c3agent::CMD_TRADE:
+        _snprintf_s(action, sizeof(action), _TRUNCATE,
+            "if list.GetCount=1 then begin pobj := _unit_GetTObj(list.Get(0)); "
+            "if pobj<>nil then begin cid := TObj(pobj).cid; id := TObj(pobj).id; "
+            "if TObj(pobj).bbuilt and gObjProp[cid][id].bmarket then begin "
+            "resultHnd := _res_MarketTradeResources(plHnd, %ld, %ld, %ld); "
+            "accepted := 1; ok := resultHnd>0; end; end; end; ",
+            (long)command.resource_type, (long)command.target_handle,
+            (long)command.amount);
+        break;
+    case c3agent::CMD_SET_RALLY:
+        _snprintf_s(action, sizeof(action), _TRUNCATE,
+            "accepted := 0; for i := list.GetCount-1 downto 0 do begin "
+            "pobj := _unit_GetTObj(list.Get(i)); if pobj<>nil then begin "
+            "cid := TObj(pobj).cid; id := TObj(pobj).id; "
+            "if TObj(pobj).bbuilt and gObjProp[cid][id].bcansetrally then begin "
+            "_unit_SetRallyPoint(list.Get(i), %.6f, %.6f, true, true); "
+            "accepted := accepted+1; end; end; end; ok := accepted>0; ",
+            command.x, command.z);
+        break;
+    case c3agent::CMD_RESEARCH:
+        _snprintf_s(action, sizeof(action), _TRUNCATE,
+            "if list.GetCount>0 then begin pobj := _unit_GetTObj(list.Get(0)); "
+            "if pobj<>nil then begin cid := TObj(pobj).cid; producerId := TObj(pobj).id; "
+            "producerSid := gObjProp[cid][producerId].sid; sid := '%s'; "
+            "upgplaceInd := _country_GetUpgradePlaceIndexBySID(cid, producerSid, false); "
+            "upgid := _country_GetUpgradeIndexByUpgradeID(cid, sid, false); allowed := false; "
+            "if upgplaceInd>=0 then for i := 0 to gc_country_upgradeplace_maxcount-1 do "
+            "if gCountry[cid].upgradeplace[upgplaceInd].upgrade[i]=sid then allowed := true; "
+            "if allowed and (upgid>=0) and "
+            "(_player_CheckAccessControlRequirements(plHnd, cid, sid)=gc_result_checkaccesscontrolreq_ok) then begin "
+            "for i := list.GetCount-1 downto 0 do begin pobj := _unit_GetTObj(list.Get(i)); "
+            "if (pobj=nil) or (TObj(pobj).cid<>cid) or (TObj(pobj).id<>producerId) "
+            "then list.Delete(i); end; accepted := list.GetCount; "
+            "if accepted>0 then ok := _unit_MakeUpgrade(plHnd, list, upgid, true, true); "
+            "end; end; end; ", command.sid);
         break;
     default:
         action[0] = 0;
@@ -569,8 +1088,8 @@ static std::string build_action_script(const c3agent::Command &command,
     char footer[1024];
     _snprintf_s(footer, sizeof(footer), _TRUNCATE,
         "fs := OpenFileWrite('%s'); if ok then "
-        "WriteString(fs, 'A|1|'+IntToStr(accepted)+'|'+IntToStr(resultHnd)) "
-        "else WriteString(fs, 'A|0|'+IntToStr(accepted)+'|'+IntToStr(resultHnd)); "
+        "WriteString(fs, 'A|1|'+IntToStr(accepted)+'|'+IntToStr(resultHnd)+'|'+IntToStr(resType)+'|'+IntToStr(resultCode)) "
+        "else WriteString(fs, 'A|0|'+IntToStr(accepted)+'|'+IntToStr(resultHnd)+'|'+IntToStr(resType)+'|'+IntToStr(resultCode)); "
         "CloseFile(fs); end;", path.c_str());
     script.append(footer);
     return script;
@@ -638,6 +1157,104 @@ static bool parse_observation(const std::vector<std::string> &records,
             option.country_id = to_int(f[10]);  // iron
             option.unique_id = to_int(f[11]);   // coal
             option.build_progress = fixed_to_float(f[12]);
+        } else if (f[0] == "G" && f.size() >= 18 &&
+                   response->returned_units < c3agent::MAX_RESPONSE_UNITS) {
+            c3agent::UnitState &upgrade =
+                response->units[response->returned_units++];
+            strncpy_s(upgrade.sid, sizeof(upgrade.sid),
+                      f[1].c_str(), _TRUNCATE);
+            upgrade.object_id = to_int(f[2]);
+            upgrade.usage = to_int(f[3]);
+            upgrade.order_z = (float)to_int(f[4]); // level
+            upgrade.player_index = to_int(f[5]);  // access-result code
+            upgrade.hp = to_int(f[6]);            // food
+            upgrade.max_hp = to_int(f[7]);        // wood
+            upgrade.order_type = to_int(f[8]);    // stone
+            upgrade.order_target = to_int(f[9]);  // gold
+            upgrade.country_id = to_int(f[10]);   // iron
+            upgrade.unique_id = to_int(f[11]);    // coal
+            upgrade.build_progress = fixed_to_float(f[12]);
+            upgrade.order_x = (float)to_int(f[13]); // effect value
+            if (to_int(f[14])) upgrade.flags |= c3agent::UPGRADE_DONE;
+            if (to_int(f[15])) upgrade.flags |= c3agent::UPGRADE_IN_PROGRESS;
+            if (to_int(f[16])) upgrade.flags |= c3agent::UPGRADE_ENABLED;
+            strncpy_s(upgrade.state, sizeof(upgrade.state),
+                      f[17].c_str(), _TRUNCATE);
+        } else if (f[0] == "P" && f.size() >= 9 &&
+                   response->player_count < c3agent::MAX_RESPONSE_PLAYERS) {
+            c3agent::PlayerState &player =
+                response->players[response->player_count++];
+            player.player_handle = to_int(f[1]);
+            player.player_index = to_int(f[2]);
+            player.country_id = to_int(f[3]);
+            player.team = to_int(f[4]);
+            player.color = to_int(f[5]);
+            player.victory_state = to_int(f[6]);
+            player.total_objects = to_int(f[7]);
+            player.flags = (uint32_t)to_int(f[8]);
+        } else if (f[0] == "Q" && f.size() >= 11 &&
+                   response->queue_count < c3agent::MAX_RESPONSE_QUEUES) {
+            c3agent::QueueState &queue =
+                response->queues[response->queue_count++];
+            queue.building_handle = to_int(f[1]);
+            queue.slot = to_int(f[2]);
+            queue.order_type = to_int(f[3]);
+            queue.item_country_id = to_int(f[4]);
+            queue.item_id = to_int(f[5]);
+            queue.amount = to_int(f[6]);
+            queue.progress = fixed_to_float(f[7]);
+            queue.block_reason = to_int(f[8]);
+            queue.queue_count = to_int(f[9]);
+            strncpy_s(queue.sid, sizeof(queue.sid), f[10].c_str(), _TRUNCATE);
+        } else if (f[0] == "N" && f.size() >= 6 &&
+                   response->event_count < c3agent::MAX_RESPONSE_EVENTS) {
+            c3agent::EventState &event =
+                response->events[response->event_count++];
+            event.id = to_int(f[1]);
+            event.time = fixed_to_float(f[2]);
+            event.flags = (uint32_t)to_int(f[3]);
+            strncpy_s(event.argument1, sizeof(event.argument1),
+                      f[4].c_str(), _TRUNCATE);
+            strncpy_s(event.argument2, sizeof(event.argument2),
+                      f[5].c_str(), _TRUNCATE);
+        } else if (f[0] == "H" && f.size() >= 20) {
+            response->event_clock = fixed_to_float(f[1]);
+            response->famine = to_int(f[2]);
+            response->rebellion = to_int(f[3]);
+            response->last_attack_time = fixed_to_float(f[4]);
+            response->alarm_event = to_int(f[5]);
+            response->alarm_x = fixed_to_float(f[6]);
+            response->alarm_z = fixed_to_float(f[7]);
+            for (int r = 0; r < 6; ++r)
+                response->resource_income[r] = to_int(f[8 + r]);
+            for (int r = 0; r < 6; ++r)
+                response->resource_consumption[r] = to_int(f[14 + r]);
+        } else if (f[0] == "M" && f.size() >= 32) {
+            response->game_time = fixed_to_float(f[1]);
+            response->player_handle = to_int(f[2]);
+            response->player_index = to_int(f[3]);
+            response->game_mode = to_int(f[4]);
+            response->victory_state = to_int(f[5]);
+            response->population_used = to_int(f[6]);
+            response->population_capacity = to_int(f[7]);
+            response->total_peasants = to_int(f[8]);
+            response->idle_peasants = to_int(f[9]);
+            response->gathering_peasants = to_int(f[10]);
+            response->building_peasants = to_int(f[11]);
+            for (int r = 0; r < 6; ++r)
+                response->peasant_jobs[r] = to_int(f[12 + r]);
+            response->owned_units = to_int(f[18]);
+            response->owned_buildings = to_int(f[19]);
+            response->visible_enemy_units = to_int(f[20]);
+            response->visible_enemy_buildings = to_int(f[21]);
+            response->owned_mines = to_int(f[22]);
+            response->mine_workers = to_int(f[23]);
+            response->mine_capacity = to_int(f[24]);
+            for (int r = 0; r < 6; ++r)
+                response->resources[r] = to_int(f[25 + r]);
+            response->total_units =
+                (uint32_t)(response->owned_units + response->owned_buildings);
+            summary = true;
         } else if (f[0] == "S" && f.size() >= 11) {
             response->game_time = fixed_to_float(f[1]);
             response->player_handle = to_int(f[2]);
@@ -659,6 +1276,8 @@ static bool parse_action(const std::vector<std::string> &records,
     if (f.size() < 4 || f[0] != "A") return false;
     response->accepted_handles = (uint32_t)to_int(f[2]);
     response->result_handle = to_int(f[3]);
+    if (f.size() >= 5) response->result_resource_type = to_int(f[4]);
+    if (f.size() >= 6) response->result_code = to_int(f[5]);
     return to_int(f[1]) != 0;
 }
 
@@ -690,6 +1309,14 @@ static void execute_eval_command(const c3agent::Command &command,
         script = build_resource_script(command, result_path);
     else if (command.type == c3agent::CMD_GET_OPTIONS)
         script = build_options_script(command, result_path);
+    else if (command.type == c3agent::CMD_GET_UPGRADES)
+        script = build_upgrades_script(command, result_path);
+    else if (command.type == c3agent::CMD_GET_MACRO_STATUS)
+        script = build_macro_script(result_path);
+    else if (command.type == c3agent::CMD_GET_EVENTS)
+        script = build_events_script(result_path);
+    else if (command.type == c3agent::CMD_GET_QUEUES)
+        script = build_queues_script(command, result_path);
     else
         script = build_action_script(command, result_path);
     DWORD seh_code = 0;
@@ -710,7 +1337,11 @@ static void execute_eval_command(const c3agent::Command &command,
     std::vector<unsigned char> raw;
     DWORD timeout = (command.type == c3agent::CMD_OBSERVE ||
                      command.type == c3agent::CMD_OBSERVE_RESOURCES ||
-                     command.type == c3agent::CMD_GET_OPTIONS)
+                     command.type == c3agent::CMD_GET_OPTIONS ||
+                     command.type == c3agent::CMD_GET_UPGRADES ||
+                     command.type == c3agent::CMD_GET_MACRO_STATUS ||
+                     command.type == c3agent::CMD_GET_EVENTS ||
+                     command.type == c3agent::CMD_GET_QUEUES)
                   ? 3000 : 2000;
     if (!read_completed_result(result_path, &raw, timeout)) {
         fail_response(response, c3agent::C3A_ERR_EVAL_TIMEOUT,
@@ -728,7 +1359,11 @@ static void execute_eval_command(const c3agent::Command &command,
     bool ok = false;
     if (command.type == c3agent::CMD_OBSERVE ||
         command.type == c3agent::CMD_OBSERVE_RESOURCES ||
-        command.type == c3agent::CMD_GET_OPTIONS) {
+        command.type == c3agent::CMD_GET_OPTIONS ||
+        command.type == c3agent::CMD_GET_UPGRADES ||
+        command.type == c3agent::CMD_GET_MACRO_STATUS ||
+        command.type == c3agent::CMD_GET_EVENTS ||
+        command.type == c3agent::CMD_GET_QUEUES) {
         response->offset = command.offset;
         ok = parse_observation(records, response);
         if (ok) {
@@ -745,7 +1380,11 @@ static void execute_eval_command(const c3agent::Command &command,
         fail_response(response, c3agent::C3A_ERR_BAD_COMMAND,
                       (command.type == c3agent::CMD_OBSERVE ||
                        command.type == c3agent::CMD_OBSERVE_RESOURCES ||
-                       command.type == c3agent::CMD_GET_OPTIONS)
+                       command.type == c3agent::CMD_GET_OPTIONS ||
+                       command.type == c3agent::CMD_GET_UPGRADES ||
+                       command.type == c3agent::CMD_GET_MACRO_STATUS ||
+                       command.type == c3agent::CMD_GET_EVENTS ||
+                       command.type == c3agent::CMD_GET_QUEUES)
                           ? "Could not capture the requested live state"
                           : "The game rejected the command or its handles");
     }

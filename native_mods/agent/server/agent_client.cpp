@@ -79,7 +79,11 @@ bool AgentClient::request(const c3agent::Command &input,
             disconnect();
             return false;
         }
-        if (available >= sizeof(*response)) break;
+        // Named-pipe message writes are atomic. A complete response from an
+        // older controller can be smaller than the current Response struct;
+        // read its header immediately so this is reported as a version
+        // mismatch instead of a misleading five-second timeout.
+        if (available >= sizeof(uint32_t) * 4) break;
         if (GetTickCount() - started > 5000) {
             strcpy_s(last_error_, "Agent controller response timed out");
             disconnect();
@@ -87,9 +91,19 @@ bool AgentClient::request(const c3agent::Command &input,
         }
         Sleep(1);
     }
+    memset(response, 0, sizeof(*response));
     DWORD got = 0;
-    if (!ReadFile(pipe_, response, sizeof(*response), &got, nullptr) ||
-        got != sizeof(*response)) {
+    BOOL read_ok = ReadFile(pipe_, response, sizeof(*response), &got, nullptr);
+    if (!read_ok || got != sizeof(*response)) {
+        if (got >= sizeof(uint32_t) * 4 &&
+            response->magic == c3agent::PROTOCOL_MAGIC) {
+            _snprintf_s(last_error_, sizeof(last_error_), _TRUNCATE,
+                        "Agent controller protocol mismatch (game has v%lu, server needs v%lu); restart Cossacks 3 once",
+                        (unsigned long)response->version,
+                        (unsigned long)c3agent::PROTOCOL_VERSION);
+            disconnect();
+            return false;
+        }
         _snprintf_s(last_error_, sizeof(last_error_), _TRUNCATE,
                     "Agent IPC read failed (Win32 %lu)", GetLastError());
         disconnect();
@@ -106,4 +120,3 @@ bool AgentClient::request(const c3agent::Command &input,
     last_error_[0] = 0;
     return true;
 }
-

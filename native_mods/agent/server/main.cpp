@@ -395,24 +395,186 @@ enum PayloadKind {
     PAYLOAD_STATUS,
     PAYLOAD_UNITS,
     PAYLOAD_RESOURCES,
-    PAYLOAD_OPTIONS
+    PAYLOAD_OPTIONS,
+    PAYLOAD_UPGRADES,
+    PAYLOAD_TRADE,
+    PAYLOAD_MACRO,
+    PAYLOAD_QUEUES,
+    PAYLOAD_EVENTS
 };
+
+static const char *resource_name(int type) {
+    static const char *names[] = {
+        "none", "food", "wood", "stone", "gold", "iron", "coal"
+    };
+    return type >= 1 && type <= 6 ? names[type] : "none";
+}
+
+static const char *victory_name(int state) {
+    if (state == 1) return "won";
+    if (state == 2) return "lost";
+    return "in_progress";
+}
+
+static const char *queue_block_name(int reason) {
+    switch (reason) {
+    case c3agent::QUEUE_BLOCKED_POPULATION: return "population";
+    case c3agent::QUEUE_BLOCKED_RESOURCES: return "resources";
+    case c3agent::QUEUE_BLOCKED_CAPTURER: return "nearby_enemy_capturer";
+    case c3agent::QUEUE_BLOCKED_ACCESS: return "access_requirements";
+    default: return "none";
+    }
+}
+
+static const char *action_result_name(int code) {
+    switch (code) {
+    case c3agent::ACTION_RESULT_NO_LEGAL_SITE: return "no_legal_build_site";
+    case c3agent::ACTION_RESULT_ENEMY_THREAT: return "visible_enemy_within_35_cells";
+    case c3agent::ACTION_RESULT_NO_FREE_MINE_SLOTS: return "mine_has_no_free_worker_slots";
+    case c3agent::ACTION_RESULT_INVALID_DEPOSIT_OR_MINE: return "invalid_or_hidden_deposit_or_mine";
+    default: return "none";
+    }
+}
+
+static const char *event_name(int id) {
+    static const char *names[] = {
+        "none", "famine", "terrain_prevents_shot", "obstacle_prevents_shot",
+        "not_enough_resource", "not_enough_housing", "population_limit_reached",
+        "cannot_shoot_no_gold", "cannot_shoot_no_coal_or_iron", "gold_exhausted",
+        "upgrade_completed", "object_captured", "building_destroyed", "building_completed",
+        "ship_completed", "custom", "low_food", "low_gold", "low_ammunition",
+        "unit_information", "alarm_attack", "alarm_capture", "alarm_attacked",
+        "alarm_captured"
+    };
+    return id >= 0 && id <= 23 ? names[id] : "unknown";
+}
+
+static const char *alarm_event_name(int id) {
+    switch (id) {
+    case 1: return "attack";
+    case 2: return "capture";
+    case 3: return "attacked";
+    case 4: return "captured";
+    default: return "none";
+    }
+}
+
+static void append_resource_flow(std::ostringstream *out,
+                                 const c3agent::Response &response) {
+    static const char *names[] = {"food", "wood", "stone", "gold", "iron", "coal"};
+    *out << '{';
+    for (int i = 0; i < 6; ++i) {
+        if (i) *out << ',';
+        *out << json_quote(names[i]) << ":{\"income\":" << response.resource_income[i]
+             << ",\"consumption\":" << response.resource_consumption[i]
+             << ",\"net\":" << (response.resource_income[i] - response.resource_consumption[i]) << '}';
+    }
+    *out << '}';
+}
 
 static std::string response_json(const c3agent::Response &response,
                                  PayloadKind payload_kind) {
     std::ostringstream out;
+    bool live_match = response.project_mode == 2 &&
+        (payload_kind != PAYLOAD_MACRO || response.game_mode == 1);
     out << "{\"ok\":" << (response.error_code == c3agent::C3A_OK ? "true" : "false")
         << ",\"error_code\":" << response.error_code
         << ",\"message\":" << json_quote(response.message)
         << ",\"process_id\":" << response.process_id
         << ",\"controller_state\":" << response.controller_state
         << ",\"project_mode\":" << response.project_mode
-        << ",\"in_live_match\":" << (response.project_mode == 2 ? "true" : "false")
+        << ",\"in_live_match\":" << (live_match ? "true" : "false")
         << ",\"game_time\":" << response.game_time
         << ",\"player_handle\":" << response.player_handle
         << ",\"player_index\":" << response.player_index;
+    if (payload_kind == PAYLOAD_MACRO) {
+        out << ",\"game_mode\":" << response.game_mode
+            << ",\"match_result\":"
+            << json_quote(response.project_mode == 2
+                              ? victory_name(response.victory_state)
+                              : "not_in_match")
+            << ",\"victory_state\":" << response.victory_state
+            << ",\"resources\":{\"food\":" << response.resources[0]
+            << ",\"wood\":" << response.resources[1]
+            << ",\"stone\":" << response.resources[2]
+            << ",\"gold\":" << response.resources[3]
+            << ",\"iron\":" << response.resources[4]
+            << ",\"coal\":" << response.resources[5] << "}"
+            << ",\"population\":{\"used\":" << response.population_used
+            << ",\"capacity\":" << response.population_capacity
+            << ",\"free\":" << (response.population_capacity - response.population_used)
+            << "},\"peasants\":{\"total\":" << response.total_peasants
+            << ",\"idle\":" << response.idle_peasants
+            << ",\"gathering_or_entering_mine\":" << response.gathering_peasants
+            << ",\"building_or_repairing\":" << response.building_peasants
+            << ",\"gather_orders_by_resource\":{\"food\":" << response.peasant_jobs[0]
+            << ",\"wood\":" << response.peasant_jobs[1]
+            << ",\"stone\":" << response.peasant_jobs[2]
+            << ",\"gold\":" << response.peasant_jobs[3]
+            << ",\"iron\":" << response.peasant_jobs[4]
+            << ",\"coal\":" << response.peasant_jobs[5] << "}}"
+            << ",\"forces\":{\"own_units\":" << response.owned_units
+            << ",\"own_buildings\":" << response.owned_buildings
+            << ",\"visible_enemy_units\":" << response.visible_enemy_units
+            << ",\"visible_enemy_buildings\":" << response.visible_enemy_buildings << "}"
+            << ",\"mines\":{\"count\":" << response.owned_mines
+            << ",\"workers_inside\":" << response.mine_workers
+            << ",\"capacity\":" << response.mine_capacity
+            << ",\"free_slots\":" << (response.mine_capacity - response.mine_workers)
+            << "},\"hazards\":{\"famine\":" << (response.famine ? "true" : "false")
+            << ",\"mercenary_rebellion\":" << (response.rebellion ? "true" : "false")
+            << ",\"under_attack\":"
+            << ((response.last_attack_time > response.event_clock &&
+                 (response.alarm_event == 3 || response.alarm_event == 4)) ? "true" : "false")
+            << "},\"resource_flow\":";
+        append_resource_flow(&out, response);
+        out << ",\"players\":[";
+        for (uint32_t i = 0; i < response.player_count; ++i) {
+            if (i) out << ',';
+            const c3agent::PlayerState &p = response.players[i];
+            out << "{\"handle\":" << p.player_handle
+                << ",\"index\":" << p.player_index
+                << ",\"country_id\":" << p.country_id
+                << ",\"team\":" << p.team
+                << ",\"color\":" << p.color
+                << ",\"human\":" << ((p.flags & c3agent::PLAYER_HUMAN) ? "true" : "false")
+                << ",\"enemy\":" << ((p.flags & c3agent::PLAYER_ENEMY) ? "true" : "false")
+                << ",\"ai\":" << ((p.flags & c3agent::PLAYER_AI) ? "true" : "false")
+                << ",\"objects\":" << p.total_objects
+                << ",\"result\":" << json_quote(victory_name(p.victory_state)) << '}';
+        }
+        out << "],\"alerts\":[";
+        bool alert = false;
+        if (response.victory_state == 1) {
+            out << json_quote("match_won"); alert = true;
+        } else if (response.victory_state == 2) {
+            out << json_quote("match_lost"); alert = true;
+        }
+        if (response.population_capacity > 0 &&
+            response.population_used * 100 >= response.population_capacity * 80) {
+            if (alert) out << ','; out << json_quote("build_housing_before_population_cap"); alert = true;
+        }
+        if (response.idle_peasants >= 10 &&
+            response.idle_peasants * 20 >= response.total_peasants) {
+            if (alert) out << ','; out << json_quote("reassign_idle_peasants"); alert = true;
+        }
+        if (response.mine_capacity > response.mine_workers) {
+            if (alert) out << ','; out << json_quote("fill_or_upgrade_mines"); alert = true;
+        }
+        if (response.famine) {
+            if (alert) out << ','; out << json_quote("famine_units_are_dying"); alert = true;
+        }
+        if (response.rebellion) {
+            if (alert) out << ','; out << json_quote("gold_upkeep_failed_mercenaries_rebelling"); alert = true;
+        }
+        if (response.last_attack_time > response.event_clock &&
+            (response.alarm_event == 3 || response.alarm_event == 4)) {
+            if (alert) out << ','; out << json_quote("under_attack_or_being_captured");
+        }
+        out << ']';
+    }
     if (payload_kind == PAYLOAD_UNITS || payload_kind == PAYLOAD_RESOURCES ||
-        payload_kind == PAYLOAD_OPTIONS) {
+        payload_kind == PAYLOAD_OPTIONS || payload_kind == PAYLOAD_UPGRADES) {
         out << ",\"resources\":{\"food\":" << response.resources[0]
             << ",\"wood\":" << response.resources[1]
             << ",\"stone\":" << response.resources[2]
@@ -427,7 +589,9 @@ static std::string response_json(const c3agent::Response &response,
             << "},\"" << (payload_kind == PAYLOAD_RESOURCES
                               ? "resource_nodes"
                               : payload_kind == PAYLOAD_OPTIONS
-                                  ? "options" : "units") << "\":[";
+                                  ? "options"
+                                  : payload_kind == PAYLOAD_UPGRADES
+                                      ? "upgrades" : "units") << "\":[";
         for (uint32_t i = 0; i < response.returned_units; ++i) {
             if (i) out << ',';
             const c3agent::UnitState &u = response.units[i];
@@ -456,6 +620,30 @@ static std::string response_json(const c3agent::Response &response,
                     << ",\"build_time\":" << u.build_progress << '}';
                 continue;
             }
+            if (payload_kind == PAYLOAD_UPGRADES) {
+                out << "{\"sid\":" << json_quote(u.sid)
+                    << ",\"name\":" << json_quote(u.state)
+                    << ",\"upgrade_id\":" << u.object_id
+                    << ",\"type\":" << u.usage
+                    << ",\"level\":" << (int)u.order_z
+                    << ",\"effect_value\":" << (int)u.order_x
+                    << ",\"available_now\":" << (u.player_index == 0 ? "true" : "false")
+                    << ",\"access_result\":" << u.player_index
+                    << ",\"done\":"
+                    << ((u.flags & c3agent::UPGRADE_DONE) ? "true" : "false")
+                    << ",\"in_progress\":"
+                    << ((u.flags & c3agent::UPGRADE_IN_PROGRESS) ? "true" : "false")
+                    << ",\"enabled\":"
+                    << ((u.flags & c3agent::UPGRADE_ENABLED) ? "true" : "false")
+                    << ",\"cost\":{\"food\":" << u.hp
+                    << ",\"wood\":" << u.max_hp
+                    << ",\"stone\":" << u.order_type
+                    << ",\"gold\":" << u.order_target
+                    << ",\"iron\":" << u.country_id
+                    << ",\"coal\":" << u.unique_id << "}"
+                    << ",\"research_time\":" << u.build_progress << '}';
+                continue;
+            }
             out << "{\"handle\":" << u.handle
                 << ",\"unique_id\":" << u.unique_id
                 << ",\"player_handle\":" << u.player_handle
@@ -476,9 +664,68 @@ static std::string response_json(const c3agent::Response &response,
                 << ",\"x\":" << u.order_x << ",\"z\":" << u.order_z << "}}";
         }
         out << ']';
+    } else if (payload_kind == PAYLOAD_QUEUES) {
+        out << ",\"queue_entries\":[";
+        for (uint32_t i = 0; i < response.queue_count; ++i) {
+            if (i) out << ',';
+            const c3agent::QueueState &q = response.queues[i];
+            out << "{\"building_handle\":" << q.building_handle
+                << ",\"slot\":" << q.slot
+                << ",\"order_type\":" << q.order_type
+                << ",\"sid\":" << json_quote(q.sid)
+                << ",\"item_country_id\":" << q.item_country_id
+                << ",\"item_id\":" << q.item_id
+                << ",\"amount\":" << q.amount
+                << ",\"infinite\":" << (q.amount == -1 ? "true" : "false")
+                << ",\"progress\":" << q.progress
+                << ",\"blocked_reason\":" << json_quote(queue_block_name(q.block_reason))
+                << ",\"building_queue_count\":" << q.queue_count << '}';
+        }
+        out << ']';
+    } else if (payload_kind == PAYLOAD_EVENTS) {
+        bool active_alarm = response.last_attack_time > response.event_clock;
+        bool under_attack = active_alarm &&
+            (response.alarm_event == 3 || response.alarm_event == 4);
+        out << ",\"persistent_hazards\":{\"famine\":"
+            << (response.famine ? "true" : "false")
+            << ",\"mercenary_rebellion\":" << (response.rebellion ? "true" : "false")
+            << ",\"under_attack_or_capture\":" << (under_attack ? "true" : "false")
+            << "},\"latest_alarm\":{\"active\":" << (active_alarm ? "true" : "false")
+            << ",\"event\":" << json_quote(alarm_event_name(response.alarm_event))
+            << ",\"event_id\":" << response.alarm_event
+            << ",\"position\":{\"x\":" << response.alarm_x << ",\"z\":" << response.alarm_z << "}"
+            << ",\"seconds_remaining\":"
+            << (active_alarm ? response.last_attack_time - response.event_clock : 0) << '}'
+            << ",\"resource_flow\":";
+        append_resource_flow(&out, response);
+        out << ",\"active_ui_messages\":[";
+        for (uint32_t i = 0; i < response.event_count; ++i) {
+            if (i) out << ',';
+            const c3agent::EventState &event = response.events[i];
+            std::ostringstream key;
+            key << event.id << ':' << event.time << ':'
+                << event.argument1 << ':' << event.argument2;
+            out << "{\"event_key\":" << json_quote(key.str())
+                << ",\"id\":" << event.id
+                << ",\"type\":" << json_quote(event_name(event.id))
+                << ",\"time\":" << event.time
+                << ",\"argument1\":" << json_quote(event.argument1)
+                << ",\"argument2\":" << json_quote(event.argument2)
+                << ",\"allows_duplicates\":" << ((event.flags & 1) ? "true" : "false") << '}';
+        }
+        out << ']';
+    } else if (payload_kind == PAYLOAD_TRADE) {
+        out << ",\"accepted_handles\":" << response.accepted_handles
+            << ",\"bought_amount\":" << response.result_handle;
     } else if (response.accepted_handles || response.result_handle) {
         out << ",\"accepted_handles\":" << response.accepted_handles
             << ",\"result_handle\":" << response.result_handle;
+        if (response.result_resource_type)
+            out << ",\"resource_type\":"
+                << json_quote(resource_name(response.result_resource_type));
+        if (response.result_code)
+            out << ",\"result_reason\":"
+                << json_quote(action_result_name(response.result_code));
     }
     out << '}';
     return out.str();
@@ -518,6 +765,21 @@ static bool string_arg(const Json *args, const char *key, std::string *value,
         return false;
     }
     *value = arg->string;
+    return true;
+}
+
+static bool bool_arg(const Json *args, const char *key, bool *value,
+                     bool required, std::string *error) {
+    const Json *arg = args ? args->get(key) : nullptr;
+    if (!arg) {
+        if (required) *error = std::string("Missing argument: ") + key;
+        return !required;
+    }
+    if (arg->type != Json::BOOL) {
+        *error = std::string("Argument must be boolean: ") + key;
+        return false;
+    }
+    *value = arg->boolean;
     return true;
 }
 
@@ -561,9 +823,14 @@ static bool valid_sid(const std::string &sid) {
     for (size_t i = 0; i < sid.size(); ++i) {
         unsigned char c = (unsigned char)sid[i];
         if (!((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') ||
-              (c >= '0' && c <= '9') || c == '_')) return false;
+              (c >= '0' && c <= '9') || c == '_' || c == '.' ||
+              c == '-')) return false;
     }
     return true;
+}
+
+static bool is_mine_sid(const std::string &sid) {
+    return sid == "eurgol" || sid == "euriro" || sid == "eurcoa";
 }
 
 static bool build_tool_command(const std::string &name, const Json *args,
@@ -571,8 +838,14 @@ static bool build_tool_command(const std::string &name, const Json *args,
                                PayloadKind *payload_kind, std::string *error) {
     memset(command, 0, sizeof(*command));
     *payload_kind = PAYLOAD_STATUS;
-    if (name == "session_state") {
-        command->type = c3agent::CMD_GET_STATUS;
+    if (name == "session_state" || name == "macro_status") {
+        command->type = c3agent::CMD_GET_MACRO_STATUS;
+        *payload_kind = PAYLOAD_MACRO;
+        return true;
+    }
+    if (name == "poll_events") {
+        command->type = c3agent::CMD_GET_EVENTS;
+        *payload_kind = PAYLOAD_EVENTS;
         return true;
     }
     if (name == "observe_units") {
@@ -622,28 +895,103 @@ static bool build_tool_command(const std::string &name, const Json *args,
         command->limit = (uint32_t)limit;
         return true;
     }
-    if (name == "available_options") {
-        command->type = c3agent::CMD_GET_OPTIONS;
-        *payload_kind = PAYLOAD_OPTIONS;
+    if (name == "available_options" || name == "available_upgrades") {
+        command->type = name == "available_options"
+            ? c3agent::CMD_GET_OPTIONS : c3agent::CMD_GET_UPGRADES;
+        *payload_kind = name == "available_options"
+            ? PAYLOAD_OPTIONS : PAYLOAD_UPGRADES;
         double handle = 0;
-        if (!number_arg(args, "producer_handle", &handle, true, error) ||
+        const char *key = name == "available_options"
+            ? "producer_handle" : "building_handle";
+        if (!number_arg(args, key, &handle, true, error) ||
             !_finite(handle) || handle <= 0 || handle > INT32_MAX ||
             floor(handle) != handle) {
             if (error->empty())
-                *error = "producer_handle must be a positive 32-bit integer";
+                *error = std::string(key) + " must be a positive 32-bit integer";
             return false;
         }
         command->handle_count = 1;
         command->handles[0] = (int32_t)handle;
         return true;
     }
-    const char *handle_key = (name == "produce") ? "building_handles" :
+    if (name == "observe_queues") {
+        command->type = c3agent::CMD_GET_QUEUES;
+        *payload_kind = PAYLOAD_QUEUES;
+        if (!handles_arg(args, "building_handles", command, error)) return false;
+        if (command->handle_count > 16) {
+            *error = "At most sixteen buildings can be inspected per call";
+            return false;
+        }
+        return true;
+    }
+    if (name == "build_mine" || name == "fill_mine") {
+        command->type = name == "build_mine"
+            ? c3agent::CMD_BUILD_MINE : c3agent::CMD_FILL_MINE;
+        if (!handles_arg(args, "worker_handles", command, error)) return false;
+        double target = 0;
+        const char *key = name == "build_mine" ? "deposit_handle" : "mine_handle";
+        if (!number_arg(args, key, &target, true, error) || !_finite(target) ||
+            target <= 0 || target > INT32_MAX || floor(target) != target) {
+            if (error->empty()) *error = std::string(key) + " must be a positive integer";
+            return false;
+        }
+        command->target_handle = (int32_t)target;
+        return true;
+    }
+    if (name == "build_near") {
+        command->type = c3agent::CMD_BUILD_NEAR;
+        if (!handles_arg(args, "worker_handles", command, error)) return false;
+        std::string sid;
+        double radius = 20;
+        if (!string_arg(args, "building_sid", &sid, true, error) ||
+            !number_arg(args, "search_radius", &radius, false, error)) return false;
+        if (!valid_sid(sid) || is_mine_sid(sid)) {
+            *error = "building_sid must be a non-Mine SID; use build_mine for deposits";
+            return false;
+        }
+        if (!_finite(radius) || radius < 1 || radius > 40 || floor(radius) != radius) {
+            *error = "search_radius must be an integer from 1 to 40";
+            return false;
+        }
+        command->radius = (float)radius;
+        strncpy_s(command->sid, sizeof(command->sid), sid.c_str(), _TRUNCATE);
+        return true;
+    }
+    if (name == "trade_resources") {
+        command->type = c3agent::CMD_TRADE;
+        *payload_kind = PAYLOAD_TRADE;
+        double market = 0, amount = 0;
+        std::string sell_resource, buy_resource;
+        if (!number_arg(args, "market_handle", &market, true, error) ||
+            !number_arg(args, "amount", &amount, true, error) ||
+            !string_arg(args, "sell_resource", &sell_resource, true, error) ||
+            !string_arg(args, "buy_resource", &buy_resource, true, error))
+            return false;
+        command->resource_type = resource_type(sell_resource);
+        command->target_handle = resource_type(buy_resource);
+        if (!_finite(market) || market <= 0 || market > INT32_MAX ||
+            floor(market) != market || !_finite(amount) || amount < 1 ||
+            amount > INT32_MAX || floor(amount) != amount ||
+            command->resource_type < 1 || command->target_handle < 1 ||
+            command->resource_type == command->target_handle) {
+            *error = "Invalid market handle, resource pair, or amount";
+            return false;
+        }
+        command->handle_count = 1;
+        command->handles[0] = (int32_t)market;
+        command->amount = (int32_t)amount;
+        return true;
+    }
+    const char *handle_key = (name == "produce" ||
+                              name == "set_rally_point" ||
+                              name == "research") ? "building_handles" :
                              (name == "build") ? "worker_handles" : "handles";
     if (!handles_arg(args, handle_key, command, error)) return false;
     double x = 0, z = 0, count = 0, target = 0;
     std::string sid;
     if (name == "move_units" || name == "attack_move" ||
-        name == "gather" || name == "build") {
+        name == "gather" || name == "build" ||
+        name == "set_rally_point") {
         if (!number_arg(args, "x", &x, true, error) ||
             !number_arg(args, "z", &z, true, error)) return false;
         if (!_finite(x) || !_finite(z) || x <= -1000000.0 ||
@@ -672,23 +1020,38 @@ static bool build_tool_command(const std::string &name, const Json *args,
         if (command->resource_type < 0) { *error = "Unknown resource name"; return false; }
     } else if (name == "produce") {
         command->type = c3agent::CMD_PRODUCE;
+        bool infinite = false;
+        count = 1;
         if (!string_arg(args, "unit_sid", &sid, true, error) ||
-            !number_arg(args, "count", &count, true, error)) return false;
+            !number_arg(args, "count", &count, false, error) ||
+            !bool_arg(args, "infinite", &infinite, false, error)) return false;
         if (!valid_sid(sid)) {
-            *error = "unit_sid must contain 1..63 ASCII letters, digits, or underscores";
+            *error = "unit_sid must contain 1..63 safe SID characters";
             return false;
         }
         if (count < 1 || count > 1000 || floor(count) != count) {
             *error = "count must be an integer from 1 to 1000";
             return false;
         }
-        command->amount = (int32_t)count;
+        command->amount = infinite ? -1 : (int32_t)count;
         strncpy_s(command->sid, sizeof(command->sid), sid.c_str(), _TRUNCATE);
     } else if (name == "build") {
         command->type = c3agent::CMD_BUILD;
         if (!string_arg(args, "building_sid", &sid, true, error)) return false;
+        if (!valid_sid(sid) || is_mine_sid(sid)) {
+            *error = is_mine_sid(sid)
+                ? "Mines must be built with build_mine and a deposit handle"
+                : "building_sid must contain 1..63 safe SID characters";
+            return false;
+        }
+        strncpy_s(command->sid, sizeof(command->sid), sid.c_str(), _TRUNCATE);
+    } else if (name == "set_rally_point") {
+        command->type = c3agent::CMD_SET_RALLY;
+    } else if (name == "research") {
+        command->type = c3agent::CMD_RESEARCH;
+        if (!string_arg(args, "upgrade_sid", &sid, true, error)) return false;
         if (!valid_sid(sid)) {
-            *error = "building_sid must contain 1..63 ASCII letters, digits, or underscores";
+            *error = "upgrade_sid must contain 1..63 safe SID characters";
             return false;
         }
         strncpy_s(command->sid, sizeof(command->sid), sid.c_str(), _TRUNCATE);
@@ -699,16 +1062,26 @@ static bool build_tool_command(const std::string &name, const Json *args,
 
 static const char *tools_json() {
     return R"JSON({"tools":[
-{"name":"session_state","description":"Connect to the running Cossacks 3 process and report whether a live match is controllable. The simulation is never paused.","inputSchema":{"type":"object","additionalProperties":false,"properties":{}}},
+{"name":"session_state","description":"Connect to the running Cossacks 3 process and report the live match, result, population, worker, Mine, player, and alert summary. The simulation is never paused.","inputSchema":{"type":"object","additionalProperties":false,"properties":{}}},
+{"name":"macro_status","description":"Read the compact economy and combat dashboard used for frequent macro decisions: population, idle Peasants, Mine occupancy, visible enemies, players, victory state, and actionable alerts.","inputSchema":{"type":"object","additionalProperties":false,"properties":{}}},
+{"name":"poll_events","description":"Poll the engine's eight-slot UI notification buffer plus persistent famine, mercenary rebellion, resource income/upkeep, and recent attack alarm state. Call every 3-5 real seconds because ordinary UI messages live about eight seconds; repeated active messages keep the same event_key for deduplication.","inputSchema":{"type":"object","additionalProperties":false,"properties":{}}},
 {"name":"observe_units","description":"Read a paginated live snapshot. Enemy units are returned only while currently visible through fog of war. The game keeps running during observation.","inputSchema":{"type":"object","additionalProperties":false,"properties":{"scope":{"type":"string","enum":["own","visible_enemies","own_and_visible_enemies"],"default":"own_and_visible_enemies"},"offset":{"type":"integer","minimum":0,"default":0},"limit":{"type":"integer","minimum":1,"maximum":192,"default":192}}}},
 {"name":"observe_resources","description":"Find currently fog-visible food, wood, stone, gold, iron, and coal nodes around a world position while the simulation keeps running.","inputSchema":{"type":"object","additionalProperties":false,"required":["x","z"],"properties":{"x":{"type":"number"},"z":{"type":"number"},"radius":{"type":"number","exclusiveMinimum":0,"maximum":500,"default":80},"offset":{"type":"integer","minimum":0,"default":0},"limit":{"type":"integer","minimum":1,"maximum":192,"default":192}}}},
 {"name":"available_options","description":"List the normal build or production options, current access state, costs, and build time for one owned worker or production building.","inputSchema":{"type":"object","additionalProperties":false,"required":["producer_handle"],"properties":{"producer_handle":{"type":"integer","minimum":1}}}},
+{"name":"available_upgrades","description":"List the normal research options, localized names, effects, access state, costs, and duration for one owned research building.","inputSchema":{"type":"object","additionalProperties":false,"required":["building_handle"],"properties":{"building_handle":{"type":"integer","minimum":1}}}},
+{"name":"observe_queues","description":"Inspect the actual native production and research queues of up to sixteen owned buildings, including finite/infinite amount, progress, queue occupancy, and detected block reason.","inputSchema":{"type":"object","additionalProperties":false,"required":["building_handles"],"properties":{"building_handles":{"type":"array","minItems":1,"maxItems":16,"items":{"type":"integer","minimum":1}}}}},
 {"name":"move_units","description":"Issue a normal movement order to owned unit handles while the match continues.","inputSchema":{"type":"object","additionalProperties":false,"required":["handles","x","z"],"properties":{"handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"x":{"type":"number"},"z":{"type":"number"}}}},
 {"name":"attack_move","description":"Issue an attack-move order to owned units at world coordinates.","inputSchema":{"type":"object","additionalProperties":false,"required":["handles","x","z"],"properties":{"handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"x":{"type":"number"},"z":{"type":"number"}}}},
 {"name":"attack_units","description":"Order owned units to attack a currently valid enemy handle.","inputSchema":{"type":"object","additionalProperties":false,"required":["handles","target_handle"],"properties":{"handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"target_handle":{"type":"integer","minimum":1}}}},
 {"name":"gather","description":"Order owned workers to find and gather a resource near world coordinates.","inputSchema":{"type":"object","additionalProperties":false,"required":["handles","resource","x","z"],"properties":{"handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"resource":{"type":"string","enum":["food","wood","stone","gold","iron","coal"]},"x":{"type":"number"},"z":{"type":"number"}}}},
-{"name":"produce","description":"Queue units in owned production buildings using an internal SID such as peasant or pikeman.","inputSchema":{"type":"object","additionalProperties":false,"required":["building_handles","unit_sid","count"],"properties":{"building_handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"unit_sid":{"type":"string","pattern":"^[A-Za-z0-9_]+$"},"count":{"type":"integer","minimum":1,"maximum":1000}}}},
-{"name":"build","description":"Construct a building with owned workers using an internal building SID and world coordinates. Returns the new building handle when accepted.","inputSchema":{"type":"object","additionalProperties":false,"required":["worker_handles","building_sid","x","z"],"properties":{"worker_handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"building_sid":{"type":"string","pattern":"^[A-Za-z0-9_]+$"},"x":{"type":"number"},"z":{"type":"number"}}}},
+{"name":"produce","description":"Queue a finite count or enable the game's native infinite production for a unit in owned production buildings.","inputSchema":{"type":"object","additionalProperties":false,"required":["building_handles","unit_sid"],"properties":{"building_handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"unit_sid":{"type":"string","pattern":"^[A-Za-z0-9_.-]+$"},"count":{"type":"integer","minimum":1,"maximum":1000,"default":1},"infinite":{"type":"boolean","default":false}}}},
+{"name":"build","description":"Construct a non-Mine building at explicit coordinates after the same native collision and placement check used by the normal UI. Returns the new building handle only when actually created.","inputSchema":{"type":"object","additionalProperties":false,"required":["worker_handles","building_sid","x","z"],"properties":{"worker_handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"building_sid":{"type":"string","pattern":"^[A-Za-z0-9_]+$"},"x":{"type":"number"},"z":{"type":"number"}}}},
+{"name":"build_near","description":"Find the nearest legal compact non-Mine building site around the selected workers using the native placement check. Rejects a site within 35 cells of a visible enemy to avoid undefended economic construction in enemy territory.","inputSchema":{"type":"object","additionalProperties":false,"required":["worker_handles","building_sid"],"properties":{"worker_handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"building_sid":{"type":"string","pattern":"^[A-Za-z0-9_]+$"},"search_radius":{"type":"integer","minimum":1,"maximum":40,"default":20}}}},
+{"name":"build_mine","description":"Safely construct the correct Gold, Iron, or Coal Mine on a visible deposit handle. The Mine SID and exact position are derived from the deposit and cannot be forged.","inputSchema":{"type":"object","additionalProperties":false,"required":["worker_handles","deposit_handle"],"properties":{"worker_handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"deposit_handle":{"type":"integer","minimum":1}}}},
+{"name":"fill_mine","description":"Send only as many owned Peasants as there are currently free worker slots in an owned completed Mine. Returns the validated Mine resource type.","inputSchema":{"type":"object","additionalProperties":false,"required":["worker_handles","mine_handle"],"properties":{"worker_handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"mine_handle":{"type":"integer","minimum":1}}}},
+{"name":"trade_resources","description":"Use an owned completed market to sell one resource and buy another through the game's normal dynamic exchange rates. Returns the bought amount.","inputSchema":{"type":"object","additionalProperties":false,"required":["market_handle","sell_resource","buy_resource","amount"],"properties":{"market_handle":{"type":"integer","minimum":1},"sell_resource":{"type":"string","enum":["food","wood","stone","gold","iron","coal"]},"buy_resource":{"type":"string","enum":["food","wood","stone","gold","iron","coal"]},"amount":{"type":"integer","minimum":1}}}},
+{"name":"set_rally_point","description":"Set the native rally point of owned completed town centers or production buildings. Peasants rallied onto a nearby resource automatically begin gathering it.","inputSchema":{"type":"object","additionalProperties":false,"required":["building_handles","x","z"],"properties":{"building_handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"x":{"type":"number"},"z":{"type":"number"}}}},
+{"name":"research","description":"Start an available normal upgrade by SID in one or more owned buildings of the matching type.","inputSchema":{"type":"object","additionalProperties":false,"required":["building_handles","upgrade_sid"],"properties":{"building_handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"upgrade_sid":{"type":"string","pattern":"^[A-Za-z0-9_.-]+$"}}}},
 {"name":"stop_units","description":"Stop owned units and clear their active orders through the normal recorded command path.","inputSchema":{"type":"object","additionalProperties":false,"required":["handles"],"properties":{"handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}}}}}
 ]})JSON";
 }
@@ -760,8 +1133,8 @@ static void process_request(const Json &request) {
         if (requested && requested->type == Json::STRING) protocol = requested->string;
         send_result(*id, "{\"protocolVersion\":" + json_quote(protocol) +
             ",\"capabilities\":{\"tools\":{\"listChanged\":false}},"
-            "\"serverInfo\":{\"name\":\"c3agent\",\"version\":\"0.1.0\"},"
-            "\"instructions\":\"Controls an already running Cossacks 3 live match without pausing it. Observe before acting; handles can become stale as units die.\"}");
+            "\"serverInfo\":{\"name\":\"c3agent\",\"version\":\"0.3.0\"},"
+            "\"instructions\":\"Controls an already running Cossacks 3 live match without pausing it. Read macro_status and poll_events frequently, verify production through observe_queues, use build_near for compact safe construction, and use build_mine instead of generic build for deposits. Handles can become stale as units die.\"}");
         return;
     }
     if (method->string == "ping") { send_result(*id, "{}"); return; }

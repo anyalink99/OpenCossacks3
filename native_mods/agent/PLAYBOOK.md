@@ -1,0 +1,199 @@
+# C3Agent autonomous playbook
+
+This is the operating contract for an agent playing a live single-player
+Cossacks 3 match through `c3agent.exe`. The game never pauses. Re-observe
+often, use only currently returned handles, and continue until
+`session_state.match_result` reports `won` or `lost`.
+
+## Control loop
+
+Run `poll_events` every 3-5 real seconds: ordinary UI messages remain active
+for about eight seconds and this prevents transient resource/ammunition errors
+from being missed. Run the heavier compact macro cycle roughly every 10-20
+game seconds and after every important event:
+
+1. Call `macro_status`; use the latest `poll_events` result. Deduplicate
+   repeated UI messages by `event_key`; persistent hazards must be handled on
+   every cycle until clear.
+2. Act on critical alerts first: active attack/capture, famine, mercenary
+   rebellion, missing firing resources, population, idle Peasants, and empty
+   Mine slots.
+3. Inspect relevant objects instead of paging the entire world when possible.
+4. After `produce` or `research`, call `observe_queues` on the affected
+   buildings. "Accepted" only means that the command reached the simulation;
+   the queue is the source of truth.
+5. After construction, observe the returned building handle and its builders.
+   Confirm ownership, progress, and safety. Reassign builders as soon as the
+   project completes.
+6. Record material decisions, corrections, engine anomalies, and the final
+   result in a new file under `playtests/`.
+
+Never issue a second macro command from stale state merely because the first
+command returned successfully. Time advances during every observation.
+
+## Notifications and emergencies
+
+- `poll_events` reads the same eight-slot `gLogMessages` buffer that drives the
+  game's visible notifications. It reports famine, terrain/obstacle shooting
+  failures, missing resources, missing housing, population limit, missing Gold
+  or ammunition, completed upgrades/buildings, captures, destruction, low
+  Food/Gold/ammunition, and attack/capture alarms. Preserve `argument1` and
+  `argument2`: for resource failures they identify what was missing and which
+  attempted action raised the message.
+- `persistent_hazards.famine` comes directly from the player state. Treat it as
+  an emergency: units are dying. Restore positive Food immediately by moving
+  workers, planting fields, pausing optional Food spending, or trading.
+- `persistent_hazards.mercenary_rebellion` means Gold upkeep failed and
+  mercenaries can defect. Buy or gather Gold immediately and stop optional Gold
+  expenditure until the state clears.
+- An `under_attack_or_capture` alarm includes the last engine alarm position.
+  Observe around it, protect workers and production, and redirect a suitable
+  force; do not merely acknowledge the message.
+- `not_enough_resource`, `cannot_shoot_no_gold`, and
+  `cannot_shoot_no_coal_or_iron` require a plan correction. Use the supplied
+  arguments and `resource_flow`, then gather or trade for the actual bottleneck.
+
+## Standard opening
+
+The default economic opening is:
+
+1. Send approximately 12 Peasants to the first Town Hall.
+2. Send approximately 6 Peasants to the Mill.
+3. Build a Storehouse, then a Market.
+4. Build the second Town Hall, trade genuine surplus resources when required,
+   then build the third Town Hall.
+5. The instant each of the first three Town Halls completes, enable native
+   infinite Peasant production in it. Do not wait for all three. Verify every
+   Town Hall queue with `observe_queues`.
+6. Keep housing ahead of production. Start new Houses before population usage
+   reaches 80%; do not wait for a blocked queue.
+7. Build Blacksmith and Academy. A Cathedral is not a prerequisite for the
+   17th-century Barracks. Build the Cathedral and Artillery Depot when pursuing
+   the ordinary 18th-century transition or another plan that needs them.
+8. Add military production according to marginal value rather than a fixed
+   number of each building.
+
+Use `build_near` for ordinary base buildings. It searches outward from the
+selected builders and uses the game's real placement check. Select builders
+that are already close to the intended district. A distant construction site
+means lost work time even when it is technically safe.
+
+## Peasant economy
+
+- Treat idle Peasants as a critical loss of income. Check them every macro
+  cycle and assign them to the current bottleneck.
+- Do not rally hundreds of Peasants to one field. About twenty workers around
+  one active Mill field is a practical initial ceiling.
+- When the field cannot support more workers, use the Mill's field-production
+  option to plant more Wheat and research Mill/food upgrades. Move the surplus
+  to Wood in the meantime.
+- After the Academy Wood-efficiency upgrade, Wood is usually the best default
+  destination for unallocated Peasants, but split them across several forests.
+- Put a Storehouse close to each substantial forest/stone cluster. Prefer
+  several working clusters over one congested cluster.
+- Reassign construction crews immediately after their building finishes.
+- Move Town Hall rally points as the economy changes. Do not leave all Town
+  Halls pointed at an exhausted field.
+
+## Mines
+
+- Never pass `eurgol`, `euriro`, or `eurcoa` to `build` or `build_near`.
+- Observe a visible ore deposit and call `build_mine` with its handle. The MCP
+  derives the correct Gold/Iron/Coal Mine SID and exact position.
+- Build on all reasonably safe deposits, but do not send an undefended economy
+  into visible enemy territory.
+- Call `macro_status` to see total occupied and available Mine slots. Use
+  `fill_mine` so only the number of Peasants that fit are sent.
+- Inspect `available_upgrades` on Mines, improve Mine capacity and output, and
+  fill the newly opened slots.
+- Captured Mines must be checked for ownership, occupancy, and empty queues.
+
+## Construction safety and density
+
+- Keep the economic base dense. Choose workers near the desired district and
+  let `build_near` take the closest legal position.
+- Its visible-enemy safety radius is a guardrail, not a substitute for
+  strategy. Observe enemy buildings and armies before expanding east/forward.
+- An economic building near an enemy base is forbidden unless the action is an
+  explicit defended forward-base plan.
+- The first playtest's Storehouse at `(46, -57)` is the failure pattern: it was
+  closer to the orange base, its builders were attacked/displaced, ownership
+  changed, and endangered Peasants had to be recalled.
+- After beginning a project, confirm the returned handle exists, remains owned,
+  gains build progress, and still has living builders.
+
+## Production and research
+
+- Every completed building that can produce units must immediately receive a
+  useful native infinite unit order. This includes every Town Hall, Barracks,
+  Stable, Diplomatic Center, Artillery Depot, and other unit producer. Pick the
+  unit that fits the current plan, issue `produce` with `infinite: true`, and
+  verify it with `observe_queues`. Research-only and purely economic buildings
+  do not have a unit queue and are not covered by this rule.
+- Infinite Peasant production in all Town Halls is the default throughout the
+  match. Prevent starvation and queue stalls with food, housing, and active
+  worker assignment; do not silently solve those failures by leaving a newly
+  completed Town Hall idle.
+- For each new military production queue, compare current `available_options`
+  costs and training times. A new Barracks that has become much more expensive
+  than a new Stable may be the worse purchase even if the army wants infantry:
+  each building adds only one principal queue.
+- Compare Barracks, Stable, Diplomatic Center, and Artillery Depot by marginal
+  cost, resource composition, useful output per game second, and present army
+  needs.
+- Build a Diplomatic Center relatively early when affordable. Mercenaries are
+  recruited quickly, and Grenadiers provide early building destruction.
+- Verify every infinite order with `observe_queues`. If an order is blocked,
+  resolve its reported population, resource, access, or capturer condition.
+- Use `available_upgrades` on Academy, Blacksmith, Mill, Mines, Barracks,
+  Stables, Town Halls, and Artillery Depots. Do not research only global Academy
+  firearm upgrades; unit-specific recruitment-building upgrades matter.
+- Three economy upgrades are mandatory and must be taken as early as their
+  buildings, access requirements, and resources allow: the Mill upgrade for
+  **+140% Food gathering**, the Academy upgrade for **+100% Wood gathering**,
+  and the Blacksmith upgrade for **+100% field count and Food efficiency**.
+  Inspect `available_upgrades` to identify their nation-specific SIDs, start
+  them ahead of optional research, and verify completion. After these, favor
+  construction speed when the build plan is large and upgrades for the army
+  actually being produced.
+- Preserve enough Iron and Coal for firearm ammunition before spending on
+  optional upgrades.
+
+## Market and resource planning
+
+Maintain a short explicit plan: the next two buildings/upgrades, the army being
+produced, and the resource bottleneck for that plan.
+
+- Trade genuine surpluses into the bottleneck; do not buy everything merely
+  because Gold is high.
+- Re-evaluate after each large trade because Market rates change.
+- Keep ammunition reserves for a firearm army.
+- If one production building has an expensive scaled cost, consider another
+  type of queue before trading heavily just to force the original plan.
+
+## Combat and victory
+
+- Stage the main army, use attack-move for a route through hostile forces, and
+  refresh reinforcement orders regularly.
+- Kill exposed enemy Peasants and deny production/economy.
+- Ordinary eligible combat units can capture Mines by approaching them.
+  Peasants and artillery are not Mine capturers.
+- Do not assume Musketeers or Dragoons can finish every building. Bring
+  Bombards/cannon-class artillery or Grenadiers before the base siege.
+- Inspect the remaining enemy units, Peasants, Town Halls, production
+  buildings, and Mines. Destroy the necessary centres and siege-only targets;
+  capture Mines with combat units.
+- Continue until the engine's victory state reports `won`. Eliminating the
+  visible army alone is not victory.
+
+## Playtest logging
+
+Create one immutable Markdown file per match:
+
+`playtests/YYYY-MM-DD-game-NN-short-description.md`
+
+Start from `playtests/TEMPLATE.md`. Include the build/controller version,
+settings, timeline of important decisions, all user corrections, crashes or
+rejected/silent commands, strategic errors, engine/MCP anomalies, recovery,
+result, and concrete requirements for the next revision. Never overwrite an
+older game's report with lessons from a newer match.

@@ -9,9 +9,12 @@
 namespace c3agent {
 
 static const uint32_t PROTOCOL_MAGIC = 0x33474143u; // "CAG3"
-static const uint32_t PROTOCOL_VERSION = 1;
+static const uint32_t PROTOCOL_VERSION = 4;
 static const uint32_t MAX_COMMAND_HANDLES = 256;
 static const uint32_t MAX_RESPONSE_UNITS = 192;
+static const uint32_t MAX_RESPONSE_PLAYERS = 8;
+static const uint32_t MAX_RESPONSE_QUEUES = 96;
+static const uint32_t MAX_RESPONSE_EVENTS = 8;
 
 enum CommandType : uint32_t {
     CMD_GET_STATUS = 1,
@@ -25,6 +28,16 @@ enum CommandType : uint32_t {
     CMD_STOP = 9,
     CMD_OBSERVE_RESOURCES = 10,
     CMD_GET_OPTIONS = 11,
+    CMD_TRADE = 12,
+    CMD_SET_RALLY = 13,
+    CMD_GET_UPGRADES = 14,
+    CMD_RESEARCH = 15,
+    CMD_GET_MACRO_STATUS = 16,
+    CMD_GET_QUEUES = 17,
+    CMD_BUILD_MINE = 18,
+    CMD_FILL_MINE = 19,
+    CMD_BUILD_NEAR = 20,
+    CMD_GET_EVENTS = 21,
 };
 
 enum ObserveScope : uint32_t {
@@ -58,6 +71,32 @@ enum UnitFlags : uint32_t {
     UNIT_BUILT = 1u << 3,
     UNIT_ENEMY = 1u << 4,
     UNIT_RESOURCE = 1u << 5,
+    UPGRADE_DONE = 1u << 6,
+    UPGRADE_IN_PROGRESS = 1u << 7,
+    UPGRADE_ENABLED = 1u << 8,
+};
+
+enum PlayerFlags : uint32_t {
+    PLAYER_EXISTS = 1u << 0,
+    PLAYER_HUMAN = 1u << 1,
+    PLAYER_ENEMY = 1u << 2,
+    PLAYER_AI = 1u << 3,
+};
+
+enum QueueBlockReason : int32_t {
+    QUEUE_NOT_BLOCKED = 0,
+    QUEUE_BLOCKED_POPULATION = 1,
+    QUEUE_BLOCKED_RESOURCES = 2,
+    QUEUE_BLOCKED_CAPTURER = 3,
+    QUEUE_BLOCKED_ACCESS = 4,
+};
+
+enum ActionResultCode : int32_t {
+    ACTION_RESULT_NONE = 0,
+    ACTION_RESULT_NO_LEGAL_SITE = 1,
+    ACTION_RESULT_ENEMY_THREAT = 2,
+    ACTION_RESULT_NO_FREE_MINE_SLOTS = 3,
+    ACTION_RESULT_INVALID_DEPOSIT_OR_MINE = 4,
 };
 
 #pragma pack(push, 1)
@@ -105,6 +144,38 @@ struct UnitState {
     char state[48];
 };
 
+struct PlayerState {
+    int32_t player_handle;
+    int32_t player_index;
+    int32_t country_id;
+    int32_t team;
+    int32_t color;
+    int32_t victory_state;
+    int32_t total_objects;
+    uint32_t flags;
+};
+
+struct QueueState {
+    int32_t building_handle;
+    int32_t slot;
+    int32_t order_type;
+    int32_t item_country_id;
+    int32_t item_id;
+    int32_t amount;
+    float progress;
+    int32_t block_reason;
+    int32_t queue_count;
+    char sid[48];
+};
+
+struct EventState {
+    int32_t id;
+    float time;
+    uint32_t flags;
+    char argument1[96];
+    char argument2[96];
+};
+
 struct Response {
     uint32_t magic;
     uint32_t version;
@@ -123,6 +194,39 @@ struct Response {
     uint32_t offset;
     uint32_t accepted_handles;
     int32_t result_handle;
+    int32_t result_resource_type;
+    int32_t result_code;
+    int32_t game_mode;
+    int32_t victory_state;
+    int32_t population_used;
+    int32_t population_capacity;
+    int32_t total_peasants;
+    int32_t idle_peasants;
+    int32_t gathering_peasants;
+    int32_t building_peasants;
+    int32_t peasant_jobs[6]; // food, wood, stone, gold, iron, coal orders
+    int32_t owned_units;
+    int32_t owned_buildings;
+    int32_t visible_enemy_units;
+    int32_t visible_enemy_buildings;
+    int32_t owned_mines;
+    int32_t mine_workers;
+    int32_t mine_capacity;
+    int32_t famine;
+    int32_t rebellion;
+    float event_clock;
+    float last_attack_time;
+    int32_t alarm_event;
+    float alarm_x;
+    float alarm_z;
+    int32_t resource_income[6];
+    int32_t resource_consumption[6];
+    uint32_t player_count;
+    PlayerState players[MAX_RESPONSE_PLAYERS];
+    uint32_t queue_count;
+    QueueState queues[MAX_RESPONSE_QUEUES];
+    uint32_t event_count;
+    EventState events[MAX_RESPONSE_EVENTS];
     UnitState units[MAX_RESPONSE_UNITS];
     char message[256];
 };
@@ -130,7 +234,10 @@ struct Response {
 
 static_assert(sizeof(Command) == 1152, "c3agent Command wire size changed");
 static_assert(sizeof(UnitState) == 168, "c3agent UnitState wire size changed");
-static_assert(sizeof(Response) == 32600, "c3agent Response wire size changed");
+static_assert(sizeof(PlayerState) == 32, "c3agent PlayerState wire size changed");
+static_assert(sizeof(QueueState) == 84, "c3agent QueueState wire size changed");
+static_assert(sizeof(EventState) == 204, "c3agent EventState wire size changed");
+static_assert(sizeof(Response) == 42732, "c3agent Response wire size changed");
 
 inline void make_pipe_name(uint32_t pid, char *out, uint32_t out_size) {
     if (!out || out_size == 0) return;
