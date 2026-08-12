@@ -131,6 +131,9 @@ means lost work time even when it is technically safe.
   derives the correct Gold/Iron/Coal Mine SID and exact position.
 - Gold deposits receive Gold Mines, Iron deposits Iron Mines, and Coal
   deposits Coal Mines. Never substitute a type to obtain a preferred resource.
+- The UI exposes `eurgol` as the generic Mine button, then rewrites the SID to
+  `euriro` or `eurcoa` after inspecting the deposit. Access checks therefore
+  belong to the generic button; construction and costs use the rewritten SID.
 - Build on all reasonably safe deposits, but do not send an undefended economy
   into visible enemy territory.
 - Call `macro_status` to see total occupied and available Mine slots. Use
