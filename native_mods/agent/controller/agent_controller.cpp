@@ -907,18 +907,26 @@ static std::string build_action_script(const c3agent::Command &command,
         break;
     case c3agent::CMD_ATTACK_MOVE:
         _snprintf_s(action, sizeof(action), _TRUNCATE,
-            "if gbool_peacemode then resultCode := 5 else if list.GetCount>0 then begin _player_SetUnitsPosition(plInd, "
+            "allowed := true; if gbool_peacemode then begin allowed := false; "
+            "if _misc_PosToScanGridIndices(%.6f, %.6f, scanGridX, scanGridY) then "
+            "allowed := _misc_IsCorrectScanCellOwner(plInd, scanGridX, scanGridY); end; "
+            "if not allowed then resultCode := 6 else if list.GetCount>0 then begin _player_SetUnitsPosition(plInd, "
             "gc_obj_order_move_mode_attack, list, %.6f, %.6f, 0, -1); ok := true; end; ",
-            command.x, command.z);
+            command.x, command.z, command.x, command.z);
         break;
     case c3agent::CMD_ATTACK:
         _snprintf_s(action, sizeof(action), _TRUNCATE,
-            "targetObj := _unit_GetTObj(%ld); if gbool_peacemode then resultCode := 5 else if (list.GetCount>0) and "
+            "targetObj := _unit_GetTObj(%ld); allowed := true; if gbool_peacemode then begin allowed := false; "
+            "if targetObj<>nil then if _misc_PosToScanGridIndices(GetGameObjectPositionXByHandle(%ld), "
+            "GetGameObjectPositionZByHandle(%ld), scanGridX, scanGridY) then "
+            "allowed := _misc_IsCorrectScanCellOwner(plInd, scanGridX, scanGridY); end; "
+            "if not allowed then resultCode := 6 else if (list.GetCount>0) and "
             "(targetObj<>nil) and GetIsEnemyPlayersByHandle(plHnd, "
             "GetGameObjectPlayerHandleByHandle(%ld)) and "
             "((not GetFOWEnable()) or (GetFOWLOSData(GetGameObjectPositionXByHandle(%ld), "
             "GetGameObjectPositionZByHandle(%ld))>0)) then begin "
             "_player_OrderUnitsToAttack(plInd, %ld, list, squads, true, true); ok := true; end; ",
+            (long)command.target_handle, (long)command.target_handle,
             (long)command.target_handle, (long)command.target_handle,
             (long)command.target_handle, (long)command.target_handle,
             (long)command.target_handle);

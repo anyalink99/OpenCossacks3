@@ -41,8 +41,11 @@ stage.
 
 - `macro_status.peace` and `poll_events.peace` are authoritative. C3Agent
   normalizes the engine countdown to `seconds_remaining`.
-- Never issue an offensive order while `peace.active=true`. Protocol v5 also
-  rejects `attack_move` and `attack_units` as a final safety guard.
+- Treat active peace as a border constraint, not a blanket ceasefire. Combat
+  on own or neutral territory is legal and may be necessary when an enemy
+  crosses inward. Before attacking toward a position, verify it with
+  `territory_status`; offensive commands are rejected only when their target
+  lies beyond the lethal enemy border.
 - Before staging, gathering, setting a rally point, or constructing near a
   border, call `territory_status` for the intended coordinate. It reads the
   engine's `gScanGrid` owner and reports `safe_during_peace` using the same

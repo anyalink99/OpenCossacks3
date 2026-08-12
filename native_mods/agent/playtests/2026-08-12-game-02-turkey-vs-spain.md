@@ -62,11 +62,11 @@ without checking peace time. Leading units reached roughly `x=-43`; the user
 intervened before the lethal boundary. All combat units were recalled to
 `(-72,70)`, and offensive orders were withheld until after 15:00.
 
-Protocol v5 now exposes native peace state and normalized remaining seconds,
-emits a macro alert, and rejects attack/attack-move while peace is active. A
-post-match engine-script audit found the exact `gScanGrid` ownership rule;
-`territory_status` now exposes it and unsafe movement, gathering, rally, Mine,
-and construction commands are rejected before execution.
+Protocol v5 now exposes native peace state and normalized remaining seconds
+and emits a macro alert. A post-match engine-script audit found the exact
+`gScanGrid` ownership rule; `territory_status` now exposes it and commands are
+rejected only when their destination or target is beyond the lethal enemy
+border. Attacks on own or neutral territory remain legal during peace.
 
 ### Mine construction failure
 
@@ -140,7 +140,7 @@ There was no allied army protecting the agent in this match.
 
 ## Implemented immediately after the match
 
-1. Protocol v5 peace telemetry and offensive-order guard.
+1. Protocol v5 peace telemetry and coordinate-aware lethal-border guard.
 2. Correct typed-Mine construction without the false generic deposit collision
    rejection.
 3. `execute_batch`: up to 32 sequential allow-listed operations with ordered

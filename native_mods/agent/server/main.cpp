@@ -557,7 +557,7 @@ static std::string response_json(const c3agent::Response &response,
         }
         if (response.peace_mode) {
             if (alert) out << ',';
-            out << json_quote("peace_time_active_do_not_cross_border_or_attack");
+            out << json_quote("peace_time_active_check_territory_before_crossing_or_attacking");
             alert = true;
         }
         if (response.population_capacity > 0 &&
@@ -1104,8 +1104,8 @@ static const char *tools_json() {
 {"name":"available_upgrades","description":"List the normal research options, localized names, effects, access state, costs, and duration for one owned research building.","inputSchema":{"type":"object","additionalProperties":false,"required":["building_handle"],"properties":{"building_handle":{"type":"integer","minimum":1}}}},
 {"name":"observe_queues","description":"Inspect the actual native production and research queues of up to sixteen owned buildings, including finite/infinite amount, progress, queue occupancy, and detected block reason.","inputSchema":{"type":"object","additionalProperties":false,"required":["building_handles"],"properties":{"building_handles":{"type":"array","minItems":1,"maxItems":16,"items":{"type":"integer","minimum":1}}}}},
 {"name":"move_units","description":"Issue a normal movement order to owned unit handles while the match continues. During peace, exact scan-grid border checks reject lethal destinations.","inputSchema":{"type":"object","additionalProperties":false,"required":["handles","x","z"],"properties":{"handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"x":{"type":"number"},"z":{"type":"number"}}}},
-{"name":"attack_move","description":"Issue an attack-move order to owned units at world coordinates.","inputSchema":{"type":"object","additionalProperties":false,"required":["handles","x","z"],"properties":{"handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"x":{"type":"number"},"z":{"type":"number"}}}},
-{"name":"attack_units","description":"Order owned units to attack a currently valid enemy handle.","inputSchema":{"type":"object","additionalProperties":false,"required":["handles","target_handle"],"properties":{"handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"target_handle":{"type":"integer","minimum":1}}}},
+{"name":"attack_move","description":"Issue an attack-move order to owned units. During peace it remains allowed on own or neutral scan-grid territory and is rejected only across the lethal enemy border.","inputSchema":{"type":"object","additionalProperties":false,"required":["handles","x","z"],"properties":{"handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"x":{"type":"number"},"z":{"type":"number"}}}},
+{"name":"attack_units","description":"Order owned units to attack a currently valid enemy handle. During peace, enemies on own or neutral territory can still be attacked; only targets beyond the lethal enemy border are rejected.","inputSchema":{"type":"object","additionalProperties":false,"required":["handles","target_handle"],"properties":{"handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"target_handle":{"type":"integer","minimum":1}}}},
 {"name":"gather","description":"Order owned workers to find and gather a resource near world coordinates.","inputSchema":{"type":"object","additionalProperties":false,"required":["handles","resource","x","z"],"properties":{"handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"resource":{"type":"string","enum":["food","wood","stone","gold","iron","coal"]},"x":{"type":"number"},"z":{"type":"number"}}}},
 {"name":"produce","description":"Queue a finite count or enable the game's native infinite production for a unit in owned production buildings.","inputSchema":{"type":"object","additionalProperties":false,"required":["building_handles","unit_sid"],"properties":{"building_handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"unit_sid":{"type":"string","pattern":"^[A-Za-z0-9_.-]+$"},"count":{"type":"integer","minimum":1,"maximum":1000,"default":1},"infinite":{"type":"boolean","default":false}}}},
 {"name":"build","description":"Construct a non-Mine building at explicit coordinates after the same native collision and placement check used by the normal UI. Returns the new building handle only when actually created.","inputSchema":{"type":"object","additionalProperties":false,"required":["worker_handles","building_sid","x","z"],"properties":{"worker_handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"building_sid":{"type":"string","pattern":"^[A-Za-z0-9_]+$"},"x":{"type":"number"},"z":{"type":"number"}}}},
@@ -1166,7 +1166,7 @@ static void process_request(const Json &request) {
         if (requested && requested->type == Json::STRING) protocol = requested->string;
         send_result(*id, "{\"protocolVersion\":" + json_quote(protocol) +
             ",\"capabilities\":{\"tools\":{\"listChanged\":false}},"
-            "\"serverInfo\":{\"name\":\"c3agent\",\"version\":\"0.4.0\"},"
+            "\"serverInfo\":{\"name\":\"c3agent\",\"version\":\"0.4.1\"},"
             "\"instructions\":\"Controls an already running Cossacks 3 live match without pausing it. Read macro_status and poll_events frequently, query territory_status when planning near the peace border, verify production through observe_queues, use build_near for compact safe construction, and use build_mine instead of generic build for deposits. Handles can become stale as units die.\"}");
         return;
     }
