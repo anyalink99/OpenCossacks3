@@ -29,3 +29,10 @@ native_mods/dist/inline_script.dws
 # Python bytecode caches anywhere in the research/tooling tree
 __pycache__/
 *.pyc
+
+# Reproducible c3ai benchmark/training outputs (local and potentially large)
+c3ai/training/artifacts/
+
+# Local C3AI build outputs; the distributable EXE is staged in native_mods/dist/
+c3ai/c3agent/controller/agent_controller.dll
+c3ai/c3agent/server/c3agent.exe

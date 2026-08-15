@@ -2,7 +2,7 @@ $ErrorActionPreference = 'Stop'
 
 $exe = Join-Path $PSScriptRoot '..\server\c3agent.exe'
 if (-not (Test-Path $exe)) {
-    throw "Build c3agent.exe first: native_mods\agent\build.bat"
+    throw "Build c3agent.exe first: c3ai\c3agent\build.bat"
 }
 
 # The injected DLL is a thin atomic bridge. Persistent policy, timers and
@@ -43,6 +43,7 @@ $requests = @(
     '{"jsonrpc":"2.0","id":18,"method":"tools/call","params":{"name":"economy_micro_status","arguments":{}}}'
     '{"jsonrpc":"2.0","id":19,"method":"tools/call","params":{"name":"queue_plan","arguments":{"steps":[{"id":"cycle_a","action":"build","building_sid":"eursto","after":["cycle_b"]},{"id":"cycle_b","action":"build","building_sid":"eurmar","after":["cycle_a"]}]}}}'
     '{"jsonrpc":"2.0","id":20,"method":"tools/call","params":{"name":"clear_plan","arguments":{}}}'
+    '{"jsonrpc":"2.0","id":21,"method":"tools/call","params":{"name":"set_simulation_control","arguments":{"enabled":true,"speed_multiplier":25}}}'
 )
 
 $lines = @($requests | & $exe)
@@ -55,14 +56,14 @@ $messages = @($lines | ForEach-Object { $_ | ConvertFrom-Json })
 if ($messages[0].result.serverInfo.name -ne 'c3agent') {
     throw 'initialize response has the wrong server name'
 }
-if ($messages[0].result.serverInfo.version -ne '0.8.0') {
+if ($messages[0].result.serverInfo.version -ne '0.9.0') {
     throw 'initialize response has the wrong server version'
 }
-if (@($messages[1].result.tools).Count -lt 28) {
+if (@($messages[1].result.tools).Count -lt 30) {
     throw 'tools/list returned an incomplete tool set'
 }
 $toolNames = @($messages[1].result.tools | ForEach-Object { $_.name })
-foreach ($requiredTool in @('macro_status', 'economy_micro_status', 'stop_economy_micro', 'set_peasant_mode', 'queue_building', 'queue_plan', 'clear_plan', 'clear_build_queue', 'poll_events', 'territory_status', 'execute_batch', 'observe_queues', 'build_near', 'build_mine', 'fill_mine', 'assist_construction', 'optimize_peasants', 'cancel_production')) {
+foreach ($requiredTool in @('simulation_status', 'set_simulation_control', 'macro_status', 'economy_micro_status', 'stop_economy_micro', 'set_peasant_mode', 'queue_building', 'queue_plan', 'clear_plan', 'clear_build_queue', 'poll_events', 'territory_status', 'execute_batch', 'observe_queues', 'build_near', 'build_mine', 'fill_mine', 'assist_construction', 'optimize_peasants', 'cancel_production')) {
     if ($requiredTool -notin $toolNames) { throw "tools/list is missing $requiredTool" }
 }
 if ($null -eq $messages[2].result) { throw 'ping did not return a result' }
@@ -114,6 +115,7 @@ if ($freeStatus.microcontroller.worker_mode -ne 'free' -or
 }
 if (-not $messages[18].result.isError) { throw 'cyclic dependency plan was accepted' }
 if ($messages[19].result.isError) { throw 'clear_plan was rejected' }
+if (-not $messages[20].result.isError) { throw 'unsafe simulation speed was accepted' }
 $attackTool = $messages[1].result.tools | Where-Object { $_.name -eq 'attack_units' }
 if ($attackTool.inputSchema.properties.handles.maxItems -ne 4096) {
     throw 'large army group schema is not enabled'

@@ -9,7 +9,7 @@
 namespace c3agent {
 
 static const uint32_t PROTOCOL_MAGIC = 0x33474143u; // "CAG3"
-static const uint32_t PROTOCOL_VERSION = 8;
+static const uint32_t PROTOCOL_VERSION = 9;
 static const uint32_t MAX_COMMAND_HANDLES = 256;
 static const uint32_t MAX_RESPONSE_UNITS = 192;
 static const uint32_t MAX_RESPONSE_PLAYERS = 8;
@@ -41,6 +41,13 @@ enum CommandType : uint32_t {
     CMD_GET_TERRITORY_STATUS = 22,
     CMD_ASSIST_CONSTRUCTION = 23,
     CMD_CANCEL_PRODUCTION = 24,
+    CMD_GET_SIMULATION = 25,
+    CMD_SET_SIMULATION = 26,
+};
+
+enum SimulationFlags : uint32_t {
+    SIMULATION_BACKGROUND_PROGRESS = 1u << 0,
+    SIMULATION_DISABLE = 1u << 1,
 };
 
 enum ObserveScope : uint32_t {
@@ -239,6 +246,13 @@ struct Response {
     int32_t alarm_event;
     float alarm_x;
     float alarm_z;
+    uint64_t monotonic_time_ms;
+    float engine_speed_multiplier;
+    float requested_speed_multiplier;
+    float achieved_speed_multiplier;
+    int32_t simulation_control_active;
+    int32_t background_progress_enabled;
+    int32_t window_foreground;
     int32_t resource_income[6];
     int32_t resource_consumption[6];
     uint32_t player_count;
@@ -257,7 +271,7 @@ static_assert(sizeof(UnitState) == 188, "c3agent UnitState wire size changed");
 static_assert(sizeof(PlayerState) == 32, "c3agent PlayerState wire size changed");
 static_assert(sizeof(QueueState) == 84, "c3agent QueueState wire size changed");
 static_assert(sizeof(EventState) == 204, "c3agent EventState wire size changed");
-static_assert(sizeof(Response) == 46580, "c3agent Response wire size changed");
+static_assert(sizeof(Response) == 46612, "c3agent Response wire size changed");
 
 inline void make_pipe_name(uint32_t pid, char *out, uint32_t out_size) {
     if (!out || out_size == 0) return;

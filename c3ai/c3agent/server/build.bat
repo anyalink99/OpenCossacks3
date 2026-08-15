@@ -9,7 +9,7 @@ rc.exe /nologo /fo c3agent.res c3agent.rc
 if errorlevel 1 ( echo RESOURCE BUILD FAILED & exit /b 1 )
 
 cl /nologo /O2 /W4 /EHsc /MT /DNDEBUG /utf-8 main.cpp agent_client.cpp ^
-   ..\..\gui\injector.cpp c3agent.res /Fe:c3agent.exe ^
+   ..\..\..\native_mods\gui\injector.cpp c3agent.res /Fe:c3agent.exe ^
    /link /SUBSYSTEM:CONSOLE /OPT:REF /OPT:ICF
 if errorlevel 1 ( echo BUILD FAILED: c3agent.exe & exit /b 1 )
 

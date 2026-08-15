@@ -25,4 +25,3 @@ private:
     uint32_t next_request_id_;
     char last_error_[256];
 };
-

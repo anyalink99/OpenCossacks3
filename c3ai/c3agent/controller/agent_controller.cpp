@@ -8,10 +8,10 @@
 #include <vector>
 
 #include "../c3agent_protocol.h"
-#include "../../shared/c3_addrs.h"
-#include "../../shared/c3_eval.h"
-#include "../../shared/c3_log.h"
-#include "../../shared/c3_version.h"
+#include "../../../native_mods/shared/c3_addrs.h"
+#include "../../../native_mods/shared/c3_eval.h"
+#include "../../../native_mods/shared/c3_log.h"
+#include "../../../native_mods/shared/c3_version.h"
 
 #pragma comment(lib, "user32.lib")
 
@@ -32,6 +32,16 @@ static volatile LONG g_state = c3agent::STATE_STARTING;
 static volatile LONG g_error = c3agent::C3A_OK;
 static volatile LONG g_supported_build = 1;
 static char g_message[256] = "Waiting for the Cossacks 3 engine";
+static volatile LONG g_simulation_control_active = 0;
+static volatile LONG g_background_progress_enabled = 0;
+static volatile LONG g_requested_speed_milli = 1000;
+static volatile LONG g_achieved_speed_milli = 0;
+static float g_original_engine_speed = 10.0f;
+static bool g_have_original_engine_speed = false;
+static ULONGLONG g_last_rate_wall_ms = 0;
+static float g_last_rate_game_time = 0.0f;
+static bool g_have_rate_sample = false;
+static ULONGLONG g_last_control_enforce_ms = 0;
 
 struct MainThreadEvalRequest {
     const char *delphi;
@@ -125,6 +135,204 @@ static bool engine_root_is_initialized() {
     }
 }
 
+static bool is_network_game_guarded();
+
+static bool read_runtime_objects(void **sub_out, void **cadencer_out) {
+    if (sub_out) *sub_out = nullptr;
+    if (cadencer_out) *cadencer_out = nullptr;
+    __try {
+        void *root = *(void**)DMSCRIPT_ROOT_SINGLETON;
+        if (!root) return false;
+        void *sub = *(void**)((char*)root + 0x4c);
+        if (!sub) return false;
+        void *cadencer = *(void**)((char*)sub + 0x70);
+        if (sub_out) *sub_out = sub;
+        if (cadencer_out) *cadencer_out = cadencer;
+        return true;
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
+        return false;
+    }
+}
+
+static bool get_engine_speed(float *multiplier) {
+    if (!multiplier) return false;
+    void *sub = nullptr;
+    if (!read_runtime_objects(&sub, nullptr)) return false;
+    __try {
+        void *ui_holder = *(void**)((char*)sub + 0x58);
+        void *ui_root = ui_holder ? *(void**)((char*)ui_holder + 0x34) : nullptr;
+        void *environment = ui_root ? *(void**)((char*)ui_root + 0xb8) : nullptr;
+        void *time_state = environment ? *(void**)((char*)environment + 0xa4) : nullptr;
+        if (!time_state) return false;
+        float factor = *(float*)((char*)time_state + 0x14);
+        if (!_finite(factor) || factor <= 0.0f || factor > 1000.0f) return false;
+        *multiplier = factor / 10.0f;
+        return true;
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
+        return false;
+    }
+}
+
+static bool set_engine_speed(float multiplier) {
+    if (!_finite(multiplier) || multiplier < 0.1f || multiplier > 20.0f)
+        return false;
+    void *sub = nullptr;
+    if (!read_runtime_objects(&sub, nullptr)) return false;
+    __try {
+        void *ui_holder = *(void**)((char*)sub + 0x58);
+        void *ui_root = ui_holder ? *(void**)((char*)ui_holder + 0x34) : nullptr;
+        void *environment = ui_root ? *(void**)((char*)ui_root + 0xb8) : nullptr;
+        void *time_state = environment ? *(void**)((char*)environment + 0xa4) : nullptr;
+        if (!time_state) return false;
+        *(float*)((char*)time_state + 0x14) = multiplier * 10.0f;
+        return true;
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
+        return false;
+    }
+}
+
+static HWND find_game_window() {
+    if (g_main_window && IsWindow(g_main_window)) return g_main_window;
+    HWND window = nullptr;
+    EnumWindows(find_main_window_callback, reinterpret_cast<LPARAM>(&window));
+    return window;
+}
+
+static void restore_cadencer_focus_state() {
+    void *cadencer = nullptr;
+    if (!read_runtime_objects(nullptr, &cadencer) || !cadencer) return;
+    HWND window = find_game_window();
+    unsigned char active = window && GetForegroundWindow() == window ? 1 : 0;
+    __try {
+        *(unsigned char*)((char*)cadencer + 0x40) = active;
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
+    }
+}
+
+static void disable_simulation_control(const char *reason) {
+    if (InterlockedExchange(&g_simulation_control_active, 0)) {
+        if (g_have_original_engine_speed) {
+            set_engine_speed(g_original_engine_speed / 10.0f);
+        }
+        restore_cadencer_focus_state();
+        c3::log_line("[c3agent] simulation control disabled: %s\n",
+                     reason ? reason : "requested");
+    }
+    InterlockedExchange(&g_background_progress_enabled, 0);
+    InterlockedExchange(&g_requested_speed_milli, 1000);
+    InterlockedExchange(&g_achieved_speed_milli, 0);
+    g_have_original_engine_speed = false;
+    g_have_rate_sample = false;
+    g_last_rate_wall_ms = 0;
+    g_last_control_enforce_ms = 0;
+}
+
+static bool enable_simulation_control(float multiplier, bool background,
+                                      char *error, size_t error_size) {
+    if (!_finite(multiplier) || multiplier < 0.1f || multiplier > 20.0f) {
+        strcpy_s(error, error_size, "Speed multiplier must be between 0.1 and 20");
+        return false;
+    }
+    if (!engine_root_is_initialized() || c3::GetProjectModeInt()() != 2) {
+        strcpy_s(error, error_size, "Open a live single-player/skirmish match");
+        return false;
+    }
+    if (is_network_game_guarded()) {
+        strcpy_s(error, error_size, "Simulation control is forbidden in network matches");
+        return false;
+    }
+    if (!InterlockedCompareExchange(&g_simulation_control_active, 0, 0)) {
+        float current = 0.0f;
+        if (!get_engine_speed(&current)) {
+            strcpy_s(error, error_size, "Could not read the engine speed state");
+            return false;
+        }
+        g_original_engine_speed = current * 10.0f;
+        g_have_original_engine_speed = true;
+    }
+    if (!set_engine_speed(multiplier)) {
+        strcpy_s(error, error_size, "Could not write the engine speed state");
+        return false;
+    }
+    InterlockedExchange(&g_requested_speed_milli,
+                        (LONG)(multiplier * 1000.0f + 0.5f));
+    InterlockedExchange(&g_background_progress_enabled, background ? 1 : 0);
+    InterlockedExchange(&g_simulation_control_active, 1);
+    InterlockedExchange(&g_achieved_speed_milli, 0);
+    g_have_rate_sample = false;
+    g_last_rate_wall_ms = 0;
+    g_last_control_enforce_ms = 0;
+    c3::log_line("[c3agent] simulation control enabled: %.2fx background=%d\n",
+                 multiplier, background ? 1 : 0);
+    return true;
+}
+
+static void update_achieved_simulation_rate() {
+    ULONGLONG now = GetTickCount64();
+    if (g_last_rate_wall_ms && now - g_last_rate_wall_ms < 250) return;
+    int mode = 0;
+    float game_time = 0.0f;
+    __try {
+        if (engine_root_is_initialized()) {
+            mode = c3::GetProjectModeInt()();
+            if (mode == 2) game_time = ((GetGameTimeFn)C3_FN_GetGameTime)();
+        }
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
+        mode = 0;
+    }
+    if (mode != 2 || !_finite(game_time) || game_time < 0.0f) {
+        g_have_rate_sample = false;
+        g_last_rate_wall_ms = now;
+        InterlockedExchange(&g_achieved_speed_milli, 0);
+        return;
+    }
+    if (g_have_rate_sample && game_time >= g_last_rate_game_time &&
+        now > g_last_rate_wall_ms) {
+        float rate = (game_time - g_last_rate_game_time) * 1000.0f /
+                     (float)(now - g_last_rate_wall_ms);
+        if (_finite(rate) && rate >= 0.0f && rate < 100.0f) {
+            LONG previous = InterlockedCompareExchange(&g_achieved_speed_milli, 0, 0);
+            LONG sample = (LONG)(rate * 1000.0f + 0.5f);
+            LONG smoothed = previous > 0 ? (previous * 3 + sample) / 4 : sample;
+            InterlockedExchange(&g_achieved_speed_milli, smoothed);
+        }
+    }
+    g_last_rate_game_time = game_time;
+    g_last_rate_wall_ms = now;
+    g_have_rate_sample = true;
+}
+
+static void maintain_simulation_control() {
+    update_achieved_simulation_rate();
+    if (!InterlockedCompareExchange(&g_simulation_control_active, 0, 0)) return;
+    int mode = 0;
+    __try {
+        mode = engine_root_is_initialized() ? c3::GetProjectModeInt()() : 0;
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
+        mode = 0;
+    }
+    if (mode != 2 || is_network_game_guarded()) {
+        disable_simulation_control("match ended or network mode detected");
+        return;
+    }
+    ULONGLONG now = GetTickCount64();
+    if (!g_last_control_enforce_ms || now - g_last_control_enforce_ms >= 100) {
+        float requested = (float)InterlockedCompareExchange(
+            &g_requested_speed_milli, 0, 0) / 1000.0f;
+        set_engine_speed(requested);
+        g_last_control_enforce_ms = now;
+    }
+    if (InterlockedCompareExchange(&g_background_progress_enabled, 0, 0)) {
+        void *cadencer = nullptr;
+        if (read_runtime_objects(nullptr, &cadencer) && cadencer) {
+            __try {
+                *(unsigned char*)((char*)cadencer + 0x40) = 1;
+            } __except (EXCEPTION_EXECUTE_HANDLER) {
+            }
+        }
+    }
+}
+
 static bool is_network_game_guarded() {
     __try {
         return ((IsLanGameFn)C3_FN_IsLanGame)();
@@ -137,6 +345,19 @@ static bool is_network_game_guarded() {
 static void read_basic_state(c3agent::Response *response) {
     if (!response) return;
     response->process_id = GetCurrentProcessId();
+    response->monotonic_time_ms = GetTickCount64();
+    response->simulation_control_active =
+        (int32_t)InterlockedCompareExchange(&g_simulation_control_active, 0, 0);
+    response->background_progress_enabled =
+        (int32_t)InterlockedCompareExchange(&g_background_progress_enabled, 0, 0);
+    response->requested_speed_multiplier =
+        (float)InterlockedCompareExchange(&g_requested_speed_milli, 0, 0) / 1000.0f;
+    response->achieved_speed_multiplier =
+        (float)InterlockedCompareExchange(&g_achieved_speed_milli, 0, 0) / 1000.0f;
+    HWND window = find_game_window();
+    response->window_foreground = window && GetForegroundWindow() == window ? 1 : 0;
+    float engine_speed = 0.0f;
+    if (get_engine_speed(&engine_speed)) response->engine_speed_multiplier = engine_speed;
     response->controller_state = (uint32_t)InterlockedCompareExchange(&g_state, 0, 0);
     response->error_code = (uint32_t)InterlockedCompareExchange(&g_error, 0, 0);
     if (!InterlockedCompareExchange(&g_supported_build, 0, 0) ||
@@ -228,8 +449,22 @@ static bool validate_command(const c3agent::Command &command,
     }
     switch (command.type) {
     case c3agent::CMD_GET_STATUS:
+    case c3agent::CMD_GET_SIMULATION:
     case c3agent::CMD_GET_MACRO_STATUS:
     case c3agent::CMD_GET_EVENTS:
+        return true;
+    case c3agent::CMD_SET_SIMULATION:
+        if (command.flags & ~(c3agent::SIMULATION_BACKGROUND_PROGRESS |
+                              c3agent::SIMULATION_DISABLE)) {
+            strcpy_s(error, error_size, "Unknown simulation-control flags");
+            return false;
+        }
+        if (!(command.flags & c3agent::SIMULATION_DISABLE) &&
+            (!finite_coordinate(command.x) || command.x < 0.1f ||
+             command.x > 20.0f)) {
+            strcpy_s(error, error_size, "Speed multiplier must be between 0.1 and 20");
+            return false;
+        }
         return true;
     case c3agent::CMD_GET_TERRITORY_STATUS:
         if (!finite_coordinate(command.x) || !finite_coordinate(command.z)) {
@@ -353,7 +588,7 @@ static bool validate_command(const c3agent::Command &command,
         return false;
     }
     if (command.type < c3agent::CMD_GET_STATUS ||
-        command.type > c3agent::CMD_CANCEL_PRODUCTION) {
+        command.type > c3agent::CMD_SET_SIMULATION) {
         strcpy_s(error, error_size, "Unknown command type");
         return false;
     }
@@ -1744,7 +1979,8 @@ static void handle_command(const c3agent::Command &command,
         fail_response(response, c3agent::C3A_ERR_BAD_COMMAND, validation);
         return;
     }
-    if (command.type == c3agent::CMD_GET_STATUS) {
+    if (command.type == c3agent::CMD_GET_STATUS ||
+        command.type == c3agent::CMD_GET_SIMULATION) {
         if (response->project_mode == 2 && response->player_handle != 0) {
             if (!is_network_game_guarded()) {
                 response->controller_state = c3agent::STATE_READY;
@@ -1761,6 +1997,32 @@ static void handle_command(const c3agent::Command &command,
             strcpy_s(response->message,
                      "Controller is ready; open a live match");
         }
+        return;
+    }
+    if (command.type == c3agent::CMD_SET_SIMULATION) {
+        if (command.flags & c3agent::SIMULATION_DISABLE) {
+            disable_simulation_control("client request");
+            read_basic_state(response);
+            response->controller_state = c3agent::STATE_READY;
+            response->error_code = c3agent::C3A_OK;
+            response->accepted_handles = 1;
+            strcpy_s(response->message,
+                     "Simulation control disabled and engine speed restored");
+            return;
+        }
+        char control_error[160] = {};
+        if (!enable_simulation_control(
+                command.x,
+                (command.flags & c3agent::SIMULATION_BACKGROUND_PROGRESS) != 0,
+                control_error, sizeof(control_error))) {
+            fail_response(response, c3agent::C3A_ERR_BAD_COMMAND, control_error);
+            return;
+        }
+        read_basic_state(response);
+        response->controller_state = c3agent::STATE_READY;
+        response->error_code = c3agent::C3A_OK;
+        response->accepted_handles = 1;
+        strcpy_s(response->message, "Simulation control applied");
         return;
     }
     execute_eval_command(command, response);
@@ -1793,6 +2055,7 @@ static void service_pipe(bool *connected) {
         if (!PeekNamedPipe(g_pipe, nullptr, 0, nullptr, &available, nullptr)) {
             DisconnectNamedPipe(g_pipe);
             *connected = false;
+            disable_simulation_control("client disconnected");
             return;
         }
         if (available < sizeof(c3agent::Command)) return;
@@ -1802,6 +2065,7 @@ static void service_pipe(bool *connected) {
             got != sizeof(command)) {
             DisconnectNamedPipe(g_pipe);
             *connected = false;
+            disable_simulation_control("client disconnected while reading");
             return;
         }
         c3agent::Response response;
@@ -1811,6 +2075,7 @@ static void service_pipe(bool *connected) {
             sent != sizeof(response)) {
             DisconnectNamedPipe(g_pipe);
             *connected = false;
+            disable_simulation_control("client disconnected while writing");
             return;
         }
     }
@@ -1832,6 +2097,7 @@ static unsigned __stdcall worker_main(void*) {
     }
     while (WaitForSingleObject(g_stop_event, 10) == WAIT_TIMEOUT) {
         service_pipe(&connected);
+        maintain_simulation_control();
         if (InterlockedCompareExchange(&g_state, 0, 0) ==
             c3agent::STATE_STARTING && engine_root_is_initialized()) {
             InterlockedExchange(&g_state, c3agent::STATE_READY);
@@ -1840,6 +2106,7 @@ static unsigned __stdcall worker_main(void*) {
             c3::log_line("[c3agent] engine initialized, live bridge ready\n");
         }
     }
+    disable_simulation_control("controller shutdown");
     if (g_pipe != INVALID_HANDLE_VALUE) {
         DisconnectNamedPipe(g_pipe);
         CloseHandle(g_pipe);

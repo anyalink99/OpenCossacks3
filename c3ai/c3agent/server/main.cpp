@@ -13,7 +13,7 @@
 #include <string>
 #include <vector>
 
-#include "../../gui/injector.h"
+#include "../../../native_mods/gui/injector.h"
 #include "agent_client.h"
 #include "resource.h"
 
@@ -400,6 +400,7 @@ static BridgeRuntime g_runtime;
 
 enum PayloadKind {
     PAYLOAD_STATUS,
+    PAYLOAD_SIMULATION,
     PAYLOAD_UNITS,
     PAYLOAD_RESOURCES,
     PAYLOAD_OPTIONS,
@@ -496,7 +497,22 @@ static std::string response_json(const c3agent::Response &response,
         << ",\"in_live_match\":" << (live_match ? "true" : "false")
         << ",\"game_time\":" << response.game_time
         << ",\"player_handle\":" << response.player_handle
-        << ",\"player_index\":" << response.player_index;
+        << ",\"player_index\":" << response.player_index
+        << ",\"simulation\":{\"monotonic_time_ms\":" << response.monotonic_time_ms
+        << ",\"engine_speed_multiplier\":" << response.engine_speed_multiplier
+        << ",\"requested_speed_multiplier\":" << response.requested_speed_multiplier
+        << ",\"achieved_speed_multiplier\":" << response.achieved_speed_multiplier
+        << ",\"efficiency\":"
+        << (response.requested_speed_multiplier > 0.0f
+                ? response.achieved_speed_multiplier /
+                      response.requested_speed_multiplier
+                : 0.0f)
+        << ",\"control_active\":"
+        << (response.simulation_control_active ? "true" : "false")
+        << ",\"background_progress\":"
+        << (response.background_progress_enabled ? "true" : "false")
+        << ",\"window_foreground\":"
+        << (response.window_foreground ? "true" : "false") << '}';
     if (payload_kind == PAYLOAD_MACRO) {
         out << ",\"game_mode\":" << response.game_mode
             << ",\"match_result\":"
@@ -1855,6 +1871,34 @@ static bool build_tool_command(const std::string &name, const Json *args,
                                PayloadKind *payload_kind, std::string *error) {
     memset(command, 0, sizeof(*command));
     *payload_kind = PAYLOAD_STATUS;
+    if (name == "simulation_status") {
+        command->type = c3agent::CMD_GET_SIMULATION;
+        *payload_kind = PAYLOAD_SIMULATION;
+        return true;
+    }
+    if (name == "set_simulation_control") {
+        bool enabled = true;
+        bool background = true;
+        double speed = 1.0;
+        if (!bool_arg(args, "enabled", &enabled, true, error) ||
+            !bool_arg(args, "background_progress", &background, false, error) ||
+            !number_arg(args, "speed_multiplier", &speed, false, error))
+            return false;
+        command->type = c3agent::CMD_SET_SIMULATION;
+        *payload_kind = PAYLOAD_SIMULATION;
+        if (!enabled) {
+            command->flags = c3agent::SIMULATION_DISABLE;
+            return true;
+        }
+        if (!_finite(speed) || speed < 0.1 || speed > 20.0) {
+            *error = "speed_multiplier must be between 0.1 and 20";
+            return false;
+        }
+        command->x = (float)speed;
+        if (background)
+            command->flags |= c3agent::SIMULATION_BACKGROUND_PROGRESS;
+        return true;
+    }
     if (name == "session_state" || name == "macro_status") {
         command->type = c3agent::CMD_GET_MACRO_STATUS;
         *payload_kind = PAYLOAD_MACRO;
@@ -2126,15 +2170,19 @@ static bool build_tool_command(const std::string &name, const Json *args,
     return true;
 }
 
-static const char *tools_json() {
-    return R"JSON({"tools":[
-{"name":"session_state","description":"Connect to the running Cossacks 3 process and report the live match, result, population, worker, Mine, player, and alert summary. The simulation is never paused.","inputSchema":{"type":"object","additionalProperties":false,"properties":{}}},
-{"name":"macro_status","description":"Read the compact economy and combat dashboard used for frequent macro decisions: population, idle Peasants, Mine occupancy, visible enemies, players, victory state, and actionable alerts.","inputSchema":{"type":"object","additionalProperties":false,"properties":{}}},
+static std::string tools_json() {
+    std::string result = R"JSON({"tools":[
+    {"name":"session_state","description":"Connect to the running Cossacks 3 process and report the live match, result, population, worker, Mine, player, and alert summary. The simulation is never paused.","inputSchema":{"type":"object","additionalProperties":false,"properties":{}}},
+    {"name":"simulation_status","description":"Read lightweight live-simulation telemetry without a full world scan: game and monotonic clocks, configured engine speed, achieved game-seconds per real second, efficiency, focus, and background-progress control state.","inputSchema":{"type":"object","additionalProperties":false,"properties":{}}},
+    {"name":"set_simulation_control","description":"Explicitly configure accelerated time for a live single-player match. background_progress keeps the cadencer active while Cossacks is not focused. The original speed and focus-derived cadencer state are restored when disabled, when the match ends, or when the MCP client disconnects. Never available in network matches.","inputSchema":{"type":"object","additionalProperties":false,"required":["enabled"],"properties":{"enabled":{"type":"boolean"},"speed_multiplier":{"type":"number","minimum":0.1,"maximum":20.0,"default":1.0},"background_progress":{"type":"boolean","default":true}}}},
+    {"name":"macro_status","description":"Read the compact economy and combat dashboard used for frequent macro decisions: population, idle Peasants, Mine occupancy, visible enemies, players, victory state, and actionable alerts.","inputSchema":{"type":"object","additionalProperties":false,"properties":{}}},
 {"name":"economy_micro_status","description":"Read the external deterministic executor's worker policy, ordered plan, cycle count, and last error. It never selects buildings, Mines, units, or upgrades strategically.","inputSchema":{"type":"object","additionalProperties":false,"properties":{}}},
 {"name":"stop_economy_micro","description":"Compatibility command that switches Peasant mechanics to free mode. The deterministic plan continues running.","inputSchema":{"type":"object","additionalProperties":false,"properties":{}}},
 {"name":"set_peasant_mode","description":"Switch Peasant mechanics explicitly. economic fills existing Mine vacancies, assists existing construction and allocates workers using the supplied policy; free disables all automatic worker reassignment while the exact execution plan keeps running.","inputSchema":{"type":"object","additionalProperties":false,"required":["mode"],"properties":{"mode":{"type":"string","enum":["economic","free"]},"food_workers":{"type":"integer","minimum":0,"maximum":200,"default":20},"default_resource":{"type":"string","enum":["wood","stone","split"],"default":"wood"},"wood_percent":{"type":"integer","minimum":0,"maximum":100,"default":80},"max_builders":{"type":"integer","minimum":1,"maximum":25,"default":25}}}},
 {"name":"queue_building","description":"Convenience command that appends explicitly requested non-Mine build steps to the deterministic external plan.","inputSchema":{"type":"object","additionalProperties":false,"required":["building_sid"],"properties":{"building_sid":{"type":"string","pattern":"^[A-Za-z0-9_.-]+$"},"count":{"type":"integer","minimum":1,"maximum":32,"default":1}}}},
 {"name":"queue_plan","description":"Append an exact deterministic dependency graph. Every step has a unique id; omitted after means sequential after the previous submitted step, while after:[] starts a root that may run in parallel. Actions are build, research, produce, and set_rally. References to building_step_id target the exact building created by that build step. The executor never invents a step.","inputSchema":{"type":"object","additionalProperties":false,"required":["steps"],"properties":{"steps":{"type":"array","minItems":1,"maxItems":64,"items":{"type":"object","additionalProperties":false,"required":["id","action"],"properties":{"id":{"type":"string","pattern":"^[A-Za-z0-9_.-]+$"},"after":{"type":"array","maxItems":64,"items":{"type":"string","pattern":"^[A-Za-z0-9_.-]+$"}},"action":{"type":"string","enum":["build","research","produce","set_rally"]},"building_sid":{"type":"string","pattern":"^[A-Za-z0-9_.-]+$"},"building_step_id":{"type":"string","pattern":"^[A-Za-z0-9_.-]+$"},"near_building_sid":{"type":"string","pattern":"^[A-Za-z0-9_.-]+$"},"near_step_id":{"type":"string","pattern":"^[A-Za-z0-9_.-]+$"},"builders":{"type":"integer","minimum":1,"maximum":25,"default":25},"upgrade_sid":{"type":"string","pattern":"^[A-Za-z0-9_.-]+$"},"unit_sid":{"type":"string","pattern":"^[A-Za-z0-9_.-]+$"},"count":{"type":"integer","minimum":1,"maximum":1000,"default":1},"infinite":{"type":"boolean","default":false},"x":{"type":"number"},"z":{"type":"number"},"resource":{"type":"string","enum":["food","wood","stone","gold","iron","coal"]}}}}}}},
+)JSON";
+    result += R"JSON(
 {"name":"clear_plan","description":"Clear every uncompleted step from the deterministic external execution plan. An atomic command already accepted by the game is not undone.","inputSchema":{"type":"object","additionalProperties":false,"properties":{}}},
 {"name":"clear_build_queue","description":"Clear every uncompleted step from the external execution plan. An atomic command already accepted by the game is not undone.","inputSchema":{"type":"object","additionalProperties":false,"properties":{}}},
 {"name":"poll_events","description":"Poll the engine's eight-slot UI notification buffer plus persistent famine, mercenary rebellion, resource income/upkeep, and recent attack alarm state. Call every 3-5 real seconds because ordinary UI messages live about eight seconds; repeated active messages keep the same event_key for deduplication.","inputSchema":{"type":"object","additionalProperties":false,"properties":{}}},
@@ -2162,6 +2210,7 @@ static const char *tools_json() {
 {"name":"cancel_production","description":"Cancel an owned building's matching unit production order. By default removes the entire finite or infinite order; set all=false and count to remove only a finite number.","inputSchema":{"type":"object","additionalProperties":false,"required":["building_handles","unit_sid"],"properties":{"building_handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"unit_sid":{"type":"string","pattern":"^[A-Za-z0-9_.-]+$"},"count":{"type":"integer","minimum":1,"maximum":1000,"default":1},"all":{"type":"boolean","default":true}}}},
 {"name":"stop_units","description":"Stop owned units and clear their active orders through the normal recorded command path. Groups above 256 are transparently chunked.","inputSchema":{"type":"object","additionalProperties":false,"required":["handles"],"properties":{"handles":{"type":"array","minItems":1,"maxItems":4096,"items":{"type":"integer","minimum":1}}}}}
 ]})JSON";
+    return result;
 }
 
 static void write_line(const std::string &line) {
@@ -2288,7 +2337,7 @@ static void process_request(const Json &request) {
         if (requested && requested->type == Json::STRING) protocol = requested->string;
         send_result(*id, "{\"protocolVersion\":" + json_quote(protocol) +
             ",\"capabilities\":{\"tools\":{\"listChanged\":false}},"
-            "\"serverInfo\":{\"name\":\"c3agent\",\"version\":\"0.8.0\"},"
+            "\"serverInfo\":{\"name\":\"c3agent\",\"version\":\"0.9.0\"},"
             "\"instructions\":\"Controls an already running Cossacks 3 live match without pausing it. The DLL is an atomic bridge. The external microcontroller is a deterministic executor, never a strategist: select economic/free Peasant mode explicitly and submit an exact dependency graph of build/research/produce/set_rally steps with queue_plan. Independent steps may run concurrently. The agent remains responsible for selecting every building, Mine, upgrade, unit, rally target, and resource transition.\"}");
         return;
     }
@@ -2457,7 +2506,8 @@ static void process_request(const Json &request) {
         return;
     }
     bool is_error = response.error_code != c3agent::C3A_OK &&
-                    name->string != "session_state";
+                    name->string != "session_state" &&
+                    name->string != "simulation_status";
     send_tool_result(*id, response_json(response, payload_kind), is_error);
 }
 
