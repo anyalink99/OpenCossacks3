@@ -106,8 +106,11 @@ static bool ensure_main_window_subclassed() {
     if (!window) return false;
 
     if (!g_eval_message) {
-        g_eval_message = RegisterWindowMessageA(
-            "C3Agent.MainThreadEvaluate.2C8276E1");
+        char message_name[96];
+        _snprintf_s(message_name, sizeof(message_name), _TRUNCATE,
+                    "C3Agent.MainThreadEvaluate.2C8276E1.v%lu",
+                    (unsigned long)c3agent::PROTOCOL_VERSION);
+        g_eval_message = RegisterWindowMessageA(message_name);
         if (!g_eval_message) return false;
     }
 
@@ -466,6 +469,15 @@ static bool validate_command(const c3agent::Command &command,
             return false;
         }
         return true;
+    case c3agent::CMD_START_SKIRMISH:
+        if (command.resource_type < 0 || command.resource_type > 23 ||
+            command.target_handle < 0 || command.target_handle > 23 ||
+            command.amount < 0 || command.amount > 4 ||
+            command.scope > 3) {
+            strcpy_s(error, error_size, "Invalid skirmish configuration");
+            return false;
+        }
+        return true;
     case c3agent::CMD_GET_TERRITORY_STATUS:
         if (!finite_coordinate(command.x) || !finite_coordinate(command.z)) {
             strcpy_s(error, error_size, "Invalid territory coordinates");
@@ -588,7 +600,7 @@ static bool validate_command(const c3agent::Command &command,
         return false;
     }
     if (command.type < c3agent::CMD_GET_STATUS ||
-        command.type > c3agent::CMD_SET_SIMULATION) {
+        command.type > c3agent::CMD_START_SKIRMISH) {
         strcpy_s(error, error_size, "Unknown command type");
         return false;
     }
@@ -1856,10 +1868,46 @@ static bool parse_action(const std::vector<std::string> &records,
     return to_int(f[1]) != 0;
 }
 
+static std::string build_start_skirmish_script(
+        const c3agent::Command &command, const char *result_path) {
+    char source[8192];
+    std::string path = pascal_path(result_path);
+    _snprintf_s(source, sizeof(source), _TRUNCATE,
+        "var fs, i : Integer; var playerSid, enemySid : String; begin "
+        "fs := OpenFileWrite('%s'); "
+        "if gInterface.gamemode<>gc_gamemode_mainmenu then begin "
+        "WriteString(fs, 'A|0|0|0|0|0|not_in_main_menu'); CloseFile(fs); end "
+        "else begin "
+        "_map_ResetMapSettings(gMap, True, False, True, False, False, False); "
+        "for i := 0 to gc_MaxPlayerCount-1 do gMap.players[i].color := i; "
+        "gMap.players[0].bexists := True; gMap.players[0].bhuman := True; "
+        "gMap.players[0].bai := False; gMap.players[0].bclosed := False; "
+        "gMap.players[0].cid := %ld; _country_GetSIDByID(%ld, playerSid); "
+        "gMap.players[0].csid := playerSid; gMap.players[0].team := 1; "
+        "gMap.players[1].bexists := True; gMap.players[1].bhuman := False; "
+        "gMap.players[1].bai := True; gMap.players[1].bclosed := False; "
+        "gMap.players[1].aidifficulty := %ld; gMap.players[1].cid := %ld; "
+        "_country_GetSIDByID(%ld, enemySid); gMap.players[1].csid := enemySid; "
+        "gMap.players[1].team := 2; gMap.players[1].color := 1; "
+        "gMap.settings.gen.mapsize := %lu; gMap.settings.gen.season := 0; "
+        "gMap.settings.gen.relieftype := 3; gMap.settings.gen.resourcestart := 2; "
+        "gMap.settings.gen.resourcemines := 1; gMap.settings.additional.teams := 1; "
+        "gMap.bbattle := False; gMap.brating := False; "
+        "WriteString(fs, 'A|1|1|0|0|0|skirmish_requested'); CloseFile(fs); "
+        "GUIExecuteState('DoNewGame'); end; end;",
+        path.c_str(),
+        (long)command.resource_type, (long)command.resource_type,
+        (long)command.amount,
+        (long)command.target_handle, (long)command.target_handle,
+        (unsigned long)command.scope);
+    return std::string(source);
+}
+
 static void execute_eval_command(const c3agent::Command &command,
                                  c3agent::Response *response) {
-    if (response->project_mode != 2 || response->player_handle == 0 ||
-        response->player_index < 0) {
+    const bool bootstrap = command.type == c3agent::CMD_START_SKIRMISH;
+    if (!bootstrap && (response->project_mode != 2 ||
+        response->player_handle == 0 || response->player_index < 0)) {
         fail_response(response, c3agent::C3A_ERR_NOT_IN_MATCH,
                       "Open a live single-player/skirmish match");
         response->controller_state = c3agent::STATE_NOT_IN_MATCH;
@@ -1878,7 +1926,9 @@ static void execute_eval_command(const c3agent::Command &command,
         return;
     }
     std::string script;
-    if (command.type == c3agent::CMD_OBSERVE)
+    if (command.type == c3agent::CMD_START_SKIRMISH)
+        script = build_start_skirmish_script(command, result_path);
+    else if (command.type == c3agent::CMD_OBSERVE)
         script = build_observe_script(command, result_path);
     else if (command.type == c3agent::CMD_OBSERVE_RESOURCES)
         script = build_resource_script(command, result_path);
@@ -1947,8 +1997,9 @@ static void execute_eval_command(const c3agent::Command &command,
     } else {
         ok = parse_action(records, response);
         if (ok) {
-            strcpy_s(response->message,
-                     "Command accepted by the running simulation");
+            strcpy_s(response->message, bootstrap
+                ? "Single-player skirmish launch requested through the game state machine"
+                : "Command accepted by the running simulation");
         }
     }
     if (!ok) {
@@ -2023,6 +2074,10 @@ static void handle_command(const c3agent::Command &command,
         response->error_code = c3agent::C3A_OK;
         response->accepted_handles = 1;
         strcpy_s(response->message, "Simulation control applied");
+        return;
+    }
+    if (command.type == c3agent::CMD_START_SKIRMISH) {
+        execute_eval_command(command, response);
         return;
     }
     execute_eval_command(command, response);

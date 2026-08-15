@@ -1,4 +1,4 @@
-# C3Agent protocol v9
+# C3Agent protocol v12
 
 Документ описывает внутренний контракт между `c3agent.exe` и
 `agent_controller.dll`. Публичный клиент использует MCP JSON-RPC; бинарные
@@ -11,12 +11,13 @@
 3. EXE извлекает встроенную DLL с hash-именем в `%TEMP%\c3agent-runtime` и
    инжектирует её, если совместимого pipe ещё нет.
 4. DLL проверяет сигнатуру поддержанного build и создаёт
-   `\\.\pipe\c3agent_<pid>`.
+   `\\.\pipe\c3agent_v<version>_<pid>`.
 5. EXE держит один последовательный `AgentClient`; command и response — по
    одному атомарному message-mode сообщению.
-6. Закрытие pipe выключает simulation control. Повторное подключение возможно,
-   но новая версия протокола требует одного перезапуска игры, чтобы выгрузить
-   старую DLL.
+6. Закрытие pipe выключает simulation control. Новая версия использует новое
+   имя pipe и зарегистрированного оконного сообщения, поэтому может быть
+   hot-load-инжектирована рядом со старой DLL; старый контроллер остаётся
+   неактивным до завершения `cossacks.exe`.
 
 Named pipe локальный, имеет один instance и не предназначен для нескольких
 конкурирующих writers. MCP-сервер сериализует native-запросы, в том числе
@@ -27,7 +28,7 @@ Named pipe локальный, имеет один instance и не предна
 Источник истины — [`c3agent_protocol.h`](c3agent_protocol.h). Все структуры
 `#pragma pack(push, 1)`, little-endian, фиксированного размера:
 
-| Структура | v9 size | Назначение |
+| Структура | v12 size | Назначение |
 |---|---:|---|
 | `Command` | 1152 | тип операции, bounded handles, координаты, SID и параметры |
 | `UnitState` | 188 | один объект наблюдения |
@@ -51,18 +52,24 @@ Named pipe локальный, имеет один instance и не предна
 строительство, рынок, rally, исследования, очереди, шахты, события, мирную
 границу, помощь стройке и отмену производства.
 
-В v9 добавлены:
+Команды управления средой:
 
 | ID | Enum | Семантика |
 |---:|---|---|
 | 25 | `CMD_GET_SIMULATION` | лёгкий status без DWS-обхода объектов |
 | 26 | `CMD_SET_SIMULATION` | opt-in speed и background cadence либо disable |
+| 27 | `CMD_START_SKIRMISH` | настройка offline random map и штатный переход `DoNewGame` |
 
 `CMD_SET_SIMULATION` использует `Command.x` как multiplier 0.1–20.0 и flags
 `SIMULATION_BACKGROUND_PROGRESS` / `SIMULATION_DISABLE`. Контроллер повторно
 проверяет диапазон и сетевой режим, даже если JSON уже проверен EXE.
 
-## Simulation telemetry v9
+`CMD_START_SKIRMISH` доступна только из `gc_gamemode_mainmenu`, повторно
+проверяет offline/network guard и вызывает штатный GUI state machine. Ответ
+означает принятие запуска, а не окончание генерации: клиент опрашивает
+`session_state` до `game_mode=1` и ненулевого `own_units`.
+
+## Simulation telemetry v12
 
 Базовая часть каждого `Response` содержит:
 

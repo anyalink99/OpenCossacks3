@@ -12,7 +12,7 @@
 собирать демонстрации агента, обучать модель imitation learning, а затем
 улучшать её reinforcement learning и self-play.
 
-Текущая runtime-версия — **c3agent 0.9.0 / protocol v9**. Изменения по версиям:
+Текущая runtime-версия — **c3agent 0.12.0 / protocol v12**. Изменения по версиям:
 [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Что уже работает
@@ -24,8 +24,8 @@
   партий и ошибок;
 - [`training/c3env_benchmark.py`](training/c3env_benchmark.py) — первый
   воспроизводимый тест скорости живой симуляции на 1/2/5/10/20x;
-- протокол v9: явное ускорение только одиночного матча, лёгкая телеметрия
-  фактической скорости и восстановление исходного состояния при отключении.
+- протокол v12: запуск skirmish из главного меню целиком через инжект, явное
+  ускорение одиночного матча, телеметрия и hot-load новой версии контроллера.
 
 ## Структура
 
@@ -36,7 +36,7 @@ c3ai/
   CHANGELOG.md              версии C3AI runtime и структуры проекта
   c3agent/
     README.md               MCP API, сборка, эксплуатация
-    PROTOCOL.md             IPC v9, lifecycle и threading contract
+    PROTOCOL.md             IPC v12, lifecycle и threading contract
     PLAYBOOK.md             стратегические правила для teacher/агентов
     c3agent_protocol.h      фиксированный IPC-протокол EXE ↔ DLL
     controller/             атомарный адаптер внутри cossacks.exe
@@ -62,7 +62,9 @@ build.bat
 powershell -ExecutionPolicy Bypass -File tests\mcp_smoke.ps1
 ```
 
-После ручного запуска одиночного матча можно измерить ускорение:
+Матч можно запустить инструментом `start_skirmish`, не используя экран,
+клавиатуру или мышь. После того как `session_state` вернёт `game_mode=1` и
+ненулевое число своих юнитов, можно измерить ускорение:
 
 ```bat
 cd C:\projects\other\cossacks-deep

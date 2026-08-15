@@ -9,7 +9,7 @@
 namespace c3agent {
 
 static const uint32_t PROTOCOL_MAGIC = 0x33474143u; // "CAG3"
-static const uint32_t PROTOCOL_VERSION = 9;
+static const uint32_t PROTOCOL_VERSION = 12;
 static const uint32_t MAX_COMMAND_HANDLES = 256;
 static const uint32_t MAX_RESPONSE_UNITS = 192;
 static const uint32_t MAX_RESPONSE_PLAYERS = 8;
@@ -43,6 +43,7 @@ enum CommandType : uint32_t {
     CMD_CANCEL_PRODUCTION = 24,
     CMD_GET_SIMULATION = 25,
     CMD_SET_SIMULATION = 26,
+    CMD_START_SKIRMISH = 27,
 };
 
 enum SimulationFlags : uint32_t {
@@ -276,10 +277,11 @@ static_assert(sizeof(Response) == 46612, "c3agent Response wire size changed");
 inline void make_pipe_name(uint32_t pid, char *out, uint32_t out_size) {
     if (!out || out_size == 0) return;
 #if defined(_MSC_VER)
-    _snprintf_s(out, out_size, _TRUNCATE, "\\\\.\\pipe\\c3agent_%lu",
-                (unsigned long)pid);
+    _snprintf_s(out, out_size, _TRUNCATE, "\\\\.\\pipe\\c3agent_v%lu_%lu",
+                (unsigned long)PROTOCOL_VERSION, (unsigned long)pid);
 #else
-    snprintf(out, out_size, "\\\\.\\pipe\\c3agent_%lu", (unsigned long)pid);
+    snprintf(out, out_size, "\\\\.\\pipe\\c3agent_v%u_%lu",
+             PROTOCOL_VERSION, (unsigned long)pid);
 #endif
 }
 

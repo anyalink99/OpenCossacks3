@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Measure Cossacks 3 live-simulation throughput through c3agent MCP.
 
-The benchmark intentionally uses only Python's standard library. Start a
-single-player match manually, then run this file from the cossacks-deep root.
+The benchmark intentionally uses only Python's standard library. A match may
+be started manually or through c3agent.start_skirmish before running it.
 """
 
 from __future__ import annotations
@@ -184,10 +184,19 @@ def wait_for_match(client: McpClient, timeout: float) -> dict[str, Any]:
     last_message = ""
     while time.monotonic() < deadline:
         try:
-            status = client.call_tool("simulation_status")
-            if status.get("in_live_match"):
+            status = client.call_tool("session_state")
+            forces = status.get("forces", {})
+            if (
+                status.get("in_live_match")
+                and status.get("game_mode") == 1
+                and int(forces.get("own_units", 0)) > 0
+            ):
                 return status
-            last_message = status.get("message", "not in a live match")
+            last_message = (
+                "map generation is still in progress"
+                if status.get("game_mode") == 1
+                else status.get("message", "not in a live match")
+            )
         except McpError as error:
             last_message = str(error)
         remaining = max(0, int(deadline - time.monotonic()))
@@ -222,7 +231,13 @@ def phase(
     achieved_samples: list[float] = []
     efficiency_samples: list[float] = []
     final = initial
+    deadline = start_wall + max(120.0, target_game_seconds * 4.0)
     while float(final["game_time"]) - start_game < target_game_seconds:
+        if time.monotonic() >= deadline:
+            raise McpError(
+                f"simulation stalled at requested {factor:g}x for "
+                f"{time.monotonic() - start_wall:.1f}s"
+            )
         time.sleep(poll_seconds)
         final = client.call_tool("simulation_status")
         if not final.get("in_live_match"):

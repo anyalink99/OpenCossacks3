@@ -353,10 +353,6 @@ public:
         if (client_.connect()) return true;
 
         bool current_loaded = injector::is_dll_loaded(pid, controller_basename_);
-        if (!current_loaded && injector::is_dll_loaded_prefix(pid, "agent_controller_")) {
-            *error = "Cossacks contains an older c3agent controller; restart the game once";
-            return false;
-        }
         if (!current_loaded) {
             char inject_error[300] = {};
             if (!injector::inject_dll(pid, controller_path_, inject_error,
@@ -417,6 +413,34 @@ static const char *resource_name(int type) {
         "none", "food", "wood", "stone", "gold", "iron", "coal"
     };
     return type >= 1 && type <= 6 ? names[type] : "none";
+}
+
+static int country_id_from_sid(const std::string &sid) {
+    static const char *countries[] = {
+        "aus", "fra", "eng", "spa", "rus", "ukr", "pol", "swe",
+        "pru", "ven", "tur", "alg", "mis", "net", "den", "por",
+        "pie", "sax", "bav", "hun", "swi", "sco", "tat", "lit"
+    };
+    for (int i = 0; i < 24; ++i)
+        if (_stricmp(sid.c_str(), countries[i]) == 0) return i;
+    return -1;
+}
+
+static int difficulty_id(const std::string &name) {
+    static const char *names[] = {
+        "easy", "normal", "hard", "very_hard", "impossible"
+    };
+    for (int i = 0; i < 5; ++i)
+        if (name == names[i]) return i;
+    return -1;
+}
+
+static int map_size_id(const std::string &name) {
+    if (name == "small") return 0;
+    if (name == "medium") return 1;
+    if (name == "large") return 2;
+    if (name == "tiny") return 3;
+    return -1;
 }
 
 static const char *victory_name(int state) {
@@ -1899,6 +1923,32 @@ static bool build_tool_command(const std::string &name, const Json *args,
             command->flags |= c3agent::SIMULATION_BACKGROUND_PROGRESS;
         return true;
     }
+    if (name == "start_skirmish") {
+        std::string player_country = "pru";
+        std::string opponent_country = "rus";
+        std::string difficulty = "normal";
+        std::string map_size = "tiny";
+        if (!string_arg(args, "player_country", &player_country, false, error) ||
+            !string_arg(args, "opponent_country", &opponent_country, false, error) ||
+            !string_arg(args, "ai_difficulty", &difficulty, false, error) ||
+            !string_arg(args, "map_size", &map_size, false, error))
+            return false;
+        int player_id = country_id_from_sid(player_country);
+        int opponent_id = country_id_from_sid(opponent_country);
+        int difficulty_value = difficulty_id(difficulty);
+        int size_value = map_size_id(map_size);
+        if (player_id < 0 || opponent_id < 0 || difficulty_value < 0 ||
+            size_value < 0) {
+            *error = "Unknown country SID, AI difficulty, or map size";
+            return false;
+        }
+        command->type = c3agent::CMD_START_SKIRMISH;
+        command->resource_type = player_id;
+        command->target_handle = opponent_id;
+        command->amount = difficulty_value;
+        command->scope = (uint32_t)size_value;
+        return true;
+    }
     if (name == "session_state" || name == "macro_status") {
         command->type = c3agent::CMD_GET_MACRO_STATUS;
         *payload_kind = PAYLOAD_MACRO;
@@ -2175,6 +2225,7 @@ static std::string tools_json() {
     {"name":"session_state","description":"Connect to the running Cossacks 3 process and report the live match, result, population, worker, Mine, player, and alert summary. The simulation is never paused.","inputSchema":{"type":"object","additionalProperties":false,"properties":{}}},
     {"name":"simulation_status","description":"Read lightweight live-simulation telemetry without a full world scan: game and monotonic clocks, configured engine speed, achieved game-seconds per real second, efficiency, focus, and background-progress control state.","inputSchema":{"type":"object","additionalProperties":false,"properties":{}}},
     {"name":"set_simulation_control","description":"Explicitly configure accelerated time for a live single-player match. background_progress keeps the cadencer active while Cossacks is not focused. The original speed and focus-derived cadencer state are restored when disabled, when the match ends, or when the MCP client disconnects. Never available in network matches.","inputSchema":{"type":"object","additionalProperties":false,"required":["enabled"],"properties":{"enabled":{"type":"boolean"},"speed_multiplier":{"type":"number","minimum":0.1,"maximum":20.0,"default":1.0},"background_progress":{"type":"boolean","default":true}}}},
+    {"name":"start_skirmish","description":"Request a configured single-player random-map match through the game's own menu state machine, without keyboard, mouse, or screen capture. Valid in the main menu (including its background project) and never in LAN/network state. Poll session_state until game_mode is 1 and own_units is nonzero before issuing gameplay commands.","inputSchema":{"type":"object","additionalProperties":false,"properties":{"player_country":{"type":"string","enum":["aus","fra","eng","spa","rus","ukr","pol","swe","pru","ven","tur","alg","mis","net","den","por","pie","sax","bav","hun","swi","sco","tat","lit"],"default":"pru"},"opponent_country":{"type":"string","enum":["aus","fra","eng","spa","rus","ukr","pol","swe","pru","ven","tur","alg","mis","net","den","por","pie","sax","bav","hun","swi","sco","tat","lit"],"default":"rus"},"ai_difficulty":{"type":"string","enum":["easy","normal","hard","very_hard","impossible"],"default":"normal"},"map_size":{"type":"string","enum":["tiny","small","medium","large"],"default":"tiny"}}}},
     {"name":"macro_status","description":"Read the compact economy and combat dashboard used for frequent macro decisions: population, idle Peasants, Mine occupancy, visible enemies, players, victory state, and actionable alerts.","inputSchema":{"type":"object","additionalProperties":false,"properties":{}}},
 {"name":"economy_micro_status","description":"Read the external deterministic executor's worker policy, ordered plan, cycle count, and last error. It never selects buildings, Mines, units, or upgrades strategically.","inputSchema":{"type":"object","additionalProperties":false,"properties":{}}},
 {"name":"stop_economy_micro","description":"Compatibility command that switches Peasant mechanics to free mode. The deterministic plan continues running.","inputSchema":{"type":"object","additionalProperties":false,"properties":{}}},
@@ -2337,7 +2388,7 @@ static void process_request(const Json &request) {
         if (requested && requested->type == Json::STRING) protocol = requested->string;
         send_result(*id, "{\"protocolVersion\":" + json_quote(protocol) +
             ",\"capabilities\":{\"tools\":{\"listChanged\":false}},"
-            "\"serverInfo\":{\"name\":\"c3agent\",\"version\":\"0.9.0\"},"
+            "\"serverInfo\":{\"name\":\"c3agent\",\"version\":\"0.12.0\"},"
             "\"instructions\":\"Controls an already running Cossacks 3 live match without pausing it. The DLL is an atomic bridge. The external microcontroller is a deterministic executor, never a strategist: select economic/free Peasant mode explicitly and submit an exact dependency graph of build/research/produce/set_rally steps with queue_plan. Independent steps may run concurrently. The agent remains responsible for selecting every building, Mine, upgrade, unit, rally target, and resource transition.\"}");
         return;
     }
