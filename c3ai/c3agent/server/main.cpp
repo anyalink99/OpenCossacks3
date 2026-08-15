@@ -507,6 +507,85 @@ static void append_resource_flow(std::ostringstream *out,
     *out << '}';
 }
 
+static bool populate_approaching_enemy(
+        c3agent::Response *events,
+        const c3agent::Response &own,
+        const c3agent::Response &enemies) {
+    if (!events) return false;
+    events->approaching_enemy_units = 0;
+    events->approaching_enemy_x = 0.0f;
+    events->approaching_enemy_z = 0.0f;
+    events->approaching_enemy_distance = 0.0f;
+    events->approaching_enemy_direct_attack = 0;
+    events->approaching_enemy_scan_complete = 0;
+
+    const c3agent::UnitState *base = nullptr;
+    std::map<int32_t, const c3agent::UnitState*> owned;
+    for (uint32_t i = 0; i < own.returned_units; ++i) {
+        const c3agent::UnitState &unit = own.units[i];
+        owned[unit.handle] = &unit;
+        bool completed_building =
+            (unit.flags & c3agent::UNIT_BUILDING) &&
+            (unit.flags & c3agent::UNIT_BUILT);
+        if (!completed_building) continue;
+        if (!base || (unit.usage == 3 && base->usage != 3))
+            base = &unit; // prefer the first gc_obj_usage_center
+    }
+    if (!base) return false;
+
+    float nearest_sq = 0.0f;
+    for (uint32_t i = 0; i < enemies.returned_units; ++i) {
+        const c3agent::UnitState &unit = enemies.units[i];
+        if (!(unit.flags & c3agent::UNIT_ENEMY) ||
+            (unit.flags & c3agent::UNIT_BUILDING) || unit.usage == 23)
+            continue; // buildings and Peasants are not an approaching army
+
+        float dx = unit.x - base->x;
+        float dz = unit.z - base->z;
+        float current_sq = dx * dx + dz * dz;
+        bool moving_toward = false;
+        bool direct_attack = false;
+        float destination_x = unit.order_x;
+        float destination_z = unit.order_z;
+        bool has_destination = unit.order_type == 1 || // move
+            unit.order_type == 5 ||                    // patrol
+            unit.order_type == 6 ||                    // attack point
+            unit.order_type == 7;                      // continue attack point
+
+        if (unit.order_type == 2) { // attack object
+            std::map<int32_t, const c3agent::UnitState*>::const_iterator target =
+                owned.find(unit.order_target);
+            if (target != owned.end()) {
+                destination_x = target->second->x;
+                destination_z = target->second->z;
+                has_destination = true;
+                direct_attack = true;
+            }
+        }
+        if (has_destination) {
+            float target_dx = destination_x - base->x;
+            float target_dz = destination_z - base->z;
+            float destination_sq = target_dx * target_dx + target_dz * target_dz;
+            moving_toward = direct_attack || destination_sq + 25.0f < current_sq;
+        }
+        if (!moving_toward) continue;
+
+        ++events->approaching_enemy_units;
+        if (direct_attack) events->approaching_enemy_direct_attack = 1;
+        if (nearest_sq == 0.0f || current_sq < nearest_sq) {
+            nearest_sq = current_sq;
+            events->approaching_enemy_x = unit.x;
+            events->approaching_enemy_z = unit.z;
+        }
+    }
+    if (nearest_sq > 0.0f)
+        events->approaching_enemy_distance = sqrtf(nearest_sq);
+    events->approaching_enemy_scan_complete =
+        own.total_units <= own.returned_units &&
+        enemies.total_units <= enemies.returned_units ? 1 : 0;
+    return true;
+}
+
 static std::string response_json(const c3agent::Response &response,
                                  PayloadKind payload_kind) {
     std::ostringstream out;
@@ -535,6 +614,14 @@ static std::string response_json(const c3agent::Response &response,
         << (response.simulation_control_active ? "true" : "false")
         << ",\"background_progress\":"
         << (response.background_progress_enabled ? "true" : "false")
+        << ",\"paused\":"
+        << (response.progressing_paused ? "true" : "false")
+        << ",\"cadencer_active\":"
+        << (response.cadencer_active ? "true" : "false")
+        << ",\"cadencer_progress_depth\":"
+        << response.cadencer_progress_depth
+        << ",\"window_minimized\":"
+        << (response.window_minimized ? "true" : "false")
         << ",\"window_foreground\":"
         << (response.window_foreground ? "true" : "false") << '}';
     if (payload_kind == PAYLOAD_MACRO) {
@@ -751,10 +838,15 @@ static std::string response_json(const c3agent::Response &response,
         bool active_alarm = response.last_attack_time > response.event_clock;
         bool under_attack = active_alarm &&
             (response.alarm_event == 3 || response.alarm_event == 4);
+        bool approaching_enemy = response.approaching_enemy_units > 0 &&
+            (response.approaching_enemy_units >= 3 ||
+             response.approaching_enemy_direct_attack ||
+             response.approaching_enemy_distance <= 35.0f);
         out << ",\"persistent_hazards\":{\"famine\":"
             << (response.famine ? "true" : "false")
             << ",\"mercenary_rebellion\":" << (response.rebellion ? "true" : "false")
             << ",\"under_attack_or_capture\":" << (under_attack ? "true" : "false")
+            << ",\"enemy_army_approaching\":" << (approaching_enemy ? "true" : "false")
             << "},\"peace\":{\"active\":" << (response.peace_mode ? "true" : "false")
             << ",\"seconds_remaining\":" << response.peace_time_remaining
             << "},\"latest_alarm\":{\"active\":" << (active_alarm ? "true" : "false")
@@ -763,6 +855,17 @@ static std::string response_json(const c3agent::Response &response,
             << ",\"position\":{\"x\":" << response.alarm_x << ",\"z\":" << response.alarm_z << "}"
             << ",\"seconds_remaining\":"
             << (active_alarm ? response.last_attack_time - response.event_clock : 0) << '}'
+            << ",\"approaching_enemy_army\":{\"active\":"
+            << (approaching_enemy ? "true" : "false")
+            << ",\"scan_complete\":"
+            << (response.approaching_enemy_scan_complete ? "true" : "false")
+            << ",\"visible_units_moving_toward_base\":"
+            << response.approaching_enemy_units
+            << ",\"nearest_position\":{\"x\":" << response.approaching_enemy_x
+            << ",\"z\":" << response.approaching_enemy_z << "}"
+            << ",\"distance_to_base\":" << response.approaching_enemy_distance
+            << ",\"direct_attack_order\":"
+            << (response.approaching_enemy_direct_attack ? "true" : "false") << '}'
             << ",\"resource_flow\":";
         append_resource_flow(&out, response);
         out << ",\"active_ui_messages\":[";
@@ -1949,6 +2052,13 @@ static bool build_tool_command(const std::string &name, const Json *args,
         command->scope = (uint32_t)size_value;
         return true;
     }
+    if (name == "set_game_paused") {
+        bool paused = false;
+        if (!bool_arg(args, "paused", &paused, true, error)) return false;
+        command->type = c3agent::CMD_SET_PAUSE;
+        command->amount = paused ? 1 : 0;
+        return true;
+    }
     if (name == "session_state" || name == "macro_status") {
         command->type = c3agent::CMD_GET_MACRO_STATUS;
         *payload_kind = PAYLOAD_MACRO;
@@ -2226,6 +2336,7 @@ static std::string tools_json() {
     {"name":"simulation_status","description":"Read lightweight live-simulation telemetry without a full world scan: game and monotonic clocks, configured engine speed, achieved game-seconds per real second, efficiency, focus, and background-progress control state.","inputSchema":{"type":"object","additionalProperties":false,"properties":{}}},
     {"name":"set_simulation_control","description":"Explicitly configure accelerated time for a live single-player match. background_progress keeps the cadencer active while Cossacks is not focused. The original speed and focus-derived cadencer state are restored when disabled, when the match ends, or when the MCP client disconnects. Never available in network matches.","inputSchema":{"type":"object","additionalProperties":false,"required":["enabled"],"properties":{"enabled":{"type":"boolean"},"speed_multiplier":{"type":"number","minimum":0.1,"maximum":20.0,"default":1.0},"background_progress":{"type":"boolean","default":true}}}},
     {"name":"start_skirmish","description":"Request a configured single-player random-map match through the game's own menu state machine, without keyboard, mouse, or screen capture. Valid in the main menu (including its background project) and never in LAN/network state. Poll session_state until game_mode is 1 and own_units is nonzero before issuing gameplay commands.","inputSchema":{"type":"object","additionalProperties":false,"properties":{"player_country":{"type":"string","enum":["aus","fra","eng","spa","rus","ukr","pol","swe","pru","ven","tur","alg","mis","net","den","por","pie","sax","bav","hun","swi","sco","tat","lit"],"default":"pru"},"opponent_country":{"type":"string","enum":["aus","fra","eng","spa","rus","ukr","pol","swe","pru","ven","tur","alg","mis","net","den","por","pie","sax","bav","hun","swi","sco","tat","lit"],"default":"rus"},"ai_difficulty":{"type":"string","enum":["easy","normal","hard","very_hard","impossible"],"default":"normal"},"map_size":{"type":"string","enum":["tiny","small","medium","large"],"default":"tiny"}}}},
+    {"name":"set_game_paused","description":"Explicitly pause or resume the progressing clock of a live offline match through the engine state, without keyboard input. Use simulation.paused to distinguish a paused match from a stopped background cadencer. Never available in network matches.","inputSchema":{"type":"object","additionalProperties":false,"required":["paused"],"properties":{"paused":{"type":"boolean"}}}},
     {"name":"macro_status","description":"Read the compact economy and combat dashboard used for frequent macro decisions: population, idle Peasants, Mine occupancy, visible enemies, players, victory state, and actionable alerts.","inputSchema":{"type":"object","additionalProperties":false,"properties":{}}},
 {"name":"economy_micro_status","description":"Read the external deterministic executor's worker policy, ordered plan, cycle count, and last error. It never selects buildings, Mines, units, or upgrades strategically.","inputSchema":{"type":"object","additionalProperties":false,"properties":{}}},
 {"name":"stop_economy_micro","description":"Compatibility command that switches Peasant mechanics to free mode. The deterministic plan continues running.","inputSchema":{"type":"object","additionalProperties":false,"properties":{}}},
@@ -2236,7 +2347,7 @@ static std::string tools_json() {
     result += R"JSON(
 {"name":"clear_plan","description":"Clear every uncompleted step from the deterministic external execution plan. An atomic command already accepted by the game is not undone.","inputSchema":{"type":"object","additionalProperties":false,"properties":{}}},
 {"name":"clear_build_queue","description":"Clear every uncompleted step from the external execution plan. An atomic command already accepted by the game is not undone.","inputSchema":{"type":"object","additionalProperties":false,"properties":{}}},
-{"name":"poll_events","description":"Poll the engine's eight-slot UI notification buffer plus persistent famine, mercenary rebellion, resource income/upkeep, and recent attack alarm state. Call every 3-5 real seconds because ordinary UI messages live about eight seconds; repeated active messages keep the same event_key for deduplication.","inputSchema":{"type":"object","additionalProperties":false,"properties":{}}},
+{"name":"poll_events","description":"Poll the engine's eight-slot UI notification buffer plus persistent famine, mercenary rebellion, resource income/upkeep, recent attack alarms, and the synthetic enemy_army_approaching early warning derived only from currently fog-visible enemy orders. Call every 3-5 real seconds because ordinary UI messages live about eight seconds; repeated active messages keep the same event_key for deduplication.","inputSchema":{"type":"object","additionalProperties":false,"properties":{}}},
 {"name":"territory_status","description":"Query the engine's exact peace-time scan-grid ownership rule for a world position. safe_during_peace is the same check used by the game to decide whether crossing or constructing there is lethal.","inputSchema":{"type":"object","additionalProperties":false,"required":["x","z"],"properties":{"x":{"type":"number"},"z":{"type":"number"}}}},
 {"name":"execute_batch","description":"Execute up to 32 allow-listed MCP operations sequentially in one call and return every native result in order. Use this for precomputed opening steps and independent macro orders; handles are not substituted between steps, and the simulation keeps running.","inputSchema":{"type":"object","additionalProperties":false,"required":["commands"],"properties":{"commands":{"type":"array","minItems":1,"maxItems":32,"items":{"type":"object","additionalProperties":false,"required":["name","arguments"],"properties":{"name":{"type":"string"},"arguments":{"type":"object"}}}},"stop_on_error":{"type":"boolean","default":true}}}},
 {"name":"observe_units","description":"Read a paginated live snapshot. Enemy units are returned only while currently visible through fog of war. The game keeps running during observation.","inputSchema":{"type":"object","additionalProperties":false,"properties":{"scope":{"type":"string","enum":["own","visible_enemies","own_and_visible_enemies"],"default":"own_and_visible_enemies"},"offset":{"type":"integer","minimum":0,"default":0},"limit":{"type":"integer","minimum":1,"maximum":192,"default":192}}}},
@@ -2388,7 +2499,7 @@ static void process_request(const Json &request) {
         if (requested && requested->type == Json::STRING) protocol = requested->string;
         send_result(*id, "{\"protocolVersion\":" + json_quote(protocol) +
             ",\"capabilities\":{\"tools\":{\"listChanged\":false}},"
-            "\"serverInfo\":{\"name\":\"c3agent\",\"version\":\"0.12.0\"},"
+            "\"serverInfo\":{\"name\":\"c3agent\",\"version\":\"0.18.0\"},"
             "\"instructions\":\"Controls an already running Cossacks 3 live match without pausing it. The DLL is an atomic bridge. The external microcontroller is a deterministic executor, never a strategist: select economic/free Peasant mode explicitly and submit an exact dependency graph of build/research/produce/set_rally steps with queue_plan. Independent steps may run concurrently. The agent remains responsible for selecting every building, Mine, upgrade, unit, rally target, and resource transition.\"}");
         return;
     }
@@ -2556,6 +2667,31 @@ static void process_request(const Json &request) {
                          json_quote(error) + "}", true);
         return;
     }
+    if (name->string == "poll_events" &&
+        response.error_code == c3agent::C3A_OK) {
+        c3agent::Command own_command = {};
+        own_command.type = c3agent::CMD_OBSERVE;
+        own_command.scope = c3agent::SCOPE_OWN;
+        own_command.limit = c3agent::MAX_RESPONSE_UNITS;
+        c3agent::Command enemy_command = {};
+        enemy_command.type = c3agent::CMD_OBSERVE;
+        enemy_command.scope = c3agent::SCOPE_VISIBLE_ENEMIES;
+        enemy_command.limit = c3agent::MAX_RESPONSE_UNITS;
+        c3agent::Response own_response = {};
+        c3agent::Response enemy_response = {};
+        std::string observation_error;
+        bool own_ok = g_runtime.request(
+            &own_command, &own_response, &observation_error) &&
+            own_response.error_code == c3agent::C3A_OK;
+        bool enemy_ok = g_runtime.request(
+            &enemy_command, &enemy_response, &observation_error) &&
+            enemy_response.error_code == c3agent::C3A_OK;
+        if (own_ok && enemy_ok)
+            populate_approaching_enemy(
+                &response, own_response, enemy_response);
+        else
+            response.approaching_enemy_scan_complete = 0;
+    }
     bool is_error = response.error_code != c3agent::C3A_OK &&
                     name->string != "session_state" &&
                     name->string != "simulation_status";
@@ -2634,6 +2770,32 @@ int main(int argc, char **argv) {
             resource_type("iron") != 5 || resource_type("coal") != 6 ||
             resource_type("none") != -1) {
             std::cerr << "c3agent self-test FAILED: resource ID mapping\n";
+            return 1;
+        }
+        c3agent::Response events = {};
+        c3agent::Response own = {};
+        c3agent::Response enemies = {};
+        own.total_units = own.returned_units = 1;
+        own.units[0].handle = 100;
+        own.units[0].usage = 3;
+        own.units[0].flags = c3agent::UNIT_BUILDING | c3agent::UNIT_BUILT;
+        enemies.total_units = enemies.returned_units = 3;
+        for (uint32_t i = 0; i < enemies.returned_units; ++i) {
+            enemies.units[i].handle = 200 + (int32_t)i;
+            enemies.units[i].flags = c3agent::UNIT_ENEMY;
+            enemies.units[i].usage = 1;
+            enemies.units[i].x = 50.0f + (float)i;
+            enemies.units[i].order_type = 1;
+            enemies.units[i].order_x = 0.0f;
+            enemies.units[i].order_z = 0.0f;
+        }
+        if (!populate_approaching_enemy(&events, own, enemies) ||
+            events.approaching_enemy_units != 3 ||
+            events.approaching_enemy_distance != 50.0f ||
+            !events.approaching_enemy_scan_complete ||
+            response_json(events, PAYLOAD_EVENTS).find(
+                "\"enemy_army_approaching\":true") == std::string::npos) {
+            std::cerr << "c3agent self-test FAILED: approaching enemy alert\n";
             return 1;
         }
         std::cout << "c3agent self-test OK\n"

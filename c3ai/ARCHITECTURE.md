@@ -77,12 +77,12 @@ reward function или модели.
 
 ## Скорость симуляции
 
-Протокол v12 сохраняет явный `set_simulation_control` с диапазоном 0.1–20x и
+Протокол v18 сохраняет явный `set_simulation_control` с диапазоном 0.1–20x и
 `simulation_status`. Ускорение:
 
 - разрешено только в живом одиночном матче;
 - не скрывает реальную производительность: возвращается achieved multiplier;
-- может продолжать cadencer без фокуса окна;
+- пока требует реального foreground для подтверждённого продвижения времени;
 - автоматически снимается при завершении матча, disconnect или остановке
   сервера, восстанавливая исходный engine factor.
 
@@ -107,7 +107,8 @@ benchmark — gate перед следующими инвестициями. Е�
 ### M0 — измеримый simulator control (выполнен)
 
 - top-level `c3ai` и документация;
-- протокол v12, injection-only reset из меню, скорость/background progress;
+- протокол v18, injection-only reset/pause/resume, скорость и телеметрия
+  неподдержанного background progress;
 - benchmark 1/2/5/10/20x и JSON-отчёт.
 
 ### M1 — dataset contract

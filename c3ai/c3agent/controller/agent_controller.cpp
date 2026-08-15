@@ -20,6 +20,7 @@ namespace {
 static const uintptr_t DMSCRIPT_ROOT_SINGLETON = 0x00905134;
 static const uintptr_t GET_PLAYER_HANDLE_INTERFACE_IO = 0x00694a08;
 static const uintptr_t GET_PLAYER_INDEX_BY_HANDLE = 0x006962fc;
+static const uintptr_t GET_PROGRESSING_PAUSE_MODE = 0x006acca8;
 
 static HMODULE g_self = nullptr;
 static HANDLE g_worker = nullptr;
@@ -36,6 +37,7 @@ static volatile LONG g_simulation_control_active = 0;
 static volatile LONG g_background_progress_enabled = 0;
 static volatile LONG g_requested_speed_milli = 1000;
 static volatile LONG g_achieved_speed_milli = 0;
+static volatile LONG g_restore_minimized_window = 0;
 static float g_original_engine_speed = 10.0f;
 static bool g_have_original_engine_speed = false;
 static ULONGLONG g_last_rate_wall_ms = 0;
@@ -53,6 +55,7 @@ typedef float (__stdcall *GetGameTimeFn)(void);
 typedef bool (__stdcall *IsLanGameFn)(void);
 typedef int (__stdcall *GetPlayerHandleInterfaceIOFn)(void);
 typedef int (__stdcall *GetPlayerIndexByHandleFn)(int);
+typedef bool (__stdcall *GetProgressingPauseModeFn)(void);
 
 static bool evaluate_code_sync_seh(const char *delphi, DWORD *seh_code) {
     if (seh_code) *seh_code = 0;
@@ -194,11 +197,49 @@ static bool set_engine_speed(float multiplier) {
     }
 }
 
+static bool get_progressing_paused(bool *paused) {
+    if (!paused || !engine_root_is_initialized()) return false;
+    __try {
+        *paused = ((GetProgressingPauseModeFn)GET_PROGRESSING_PAUSE_MODE)();
+        return true;
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
+        return false;
+    }
+}
+
+static bool read_cadencer_state(int *active, int *progress_depth) {
+    void *cadencer = nullptr;
+    if (!read_runtime_objects(nullptr, &cadencer) || !cadencer) return false;
+    __try {
+        if (active) *active = *(unsigned char*)((char*)cadencer + 0x40) ? 1 : 0;
+        if (progress_depth) *progress_depth = *(int*)((char*)cadencer + 0x90);
+        return true;
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
+        return false;
+    }
+}
+
 static HWND find_game_window() {
     if (g_main_window && IsWindow(g_main_window)) return g_main_window;
     HWND window = nullptr;
     EnumWindows(find_main_window_callback, reinterpret_cast<LPARAM>(&window));
     return window;
+}
+
+static void ensure_background_window_available() {
+    HWND window = find_game_window();
+    if (!window || !IsIconic(window)) return;
+    InterlockedExchange(&g_restore_minimized_window, 1);
+    // A minimized borderless Cossacks window stops calling the cadencer even
+    // when its active byte is forced. Restore it behind the current app and
+    // never request focus; this keeps injection-only background runs alive.
+    ShowWindowAsync(window, SW_SHOWNOACTIVATE);
+}
+
+static void restore_original_window_state() {
+    if (!InterlockedExchange(&g_restore_minimized_window, 0)) return;
+    HWND window = find_game_window();
+    if (window) ShowWindowAsync(window, SW_SHOWMINNOACTIVE);
 }
 
 static void restore_cadencer_focus_state() {
@@ -218,6 +259,7 @@ static void disable_simulation_control(const char *reason) {
             set_engine_speed(g_original_engine_speed / 10.0f);
         }
         restore_cadencer_focus_state();
+        restore_original_window_state();
         c3::log_line("[c3agent] simulation control disabled: %s\n",
                      reason ? reason : "requested");
     }
@@ -265,6 +307,7 @@ static bool enable_simulation_control(float multiplier, bool background,
     g_have_rate_sample = false;
     g_last_rate_wall_ms = 0;
     g_last_control_enforce_ms = 0;
+    if (background) ensure_background_window_available();
     c3::log_line("[c3agent] simulation control enabled: %.2fx background=%d\n",
                  multiplier, background ? 1 : 0);
     return true;
@@ -326,6 +369,9 @@ static void maintain_simulation_control() {
         g_last_control_enforce_ms = now;
     }
     if (InterlockedCompareExchange(&g_background_progress_enabled, 0, 0)) {
+        ensure_background_window_available();
+        HWND window = find_game_window();
+        if (window) PostMessageA(window, WM_NULL, 0, 0);
         void *cadencer = nullptr;
         if (read_runtime_objects(nullptr, &cadencer) && cadencer) {
             __try {
@@ -359,6 +405,12 @@ static void read_basic_state(c3agent::Response *response) {
         (float)InterlockedCompareExchange(&g_achieved_speed_milli, 0, 0) / 1000.0f;
     HWND window = find_game_window();
     response->window_foreground = window && GetForegroundWindow() == window ? 1 : 0;
+    response->window_minimized = window && IsIconic(window) ? 1 : 0;
+    bool paused = false;
+    if (get_progressing_paused(&paused))
+        response->progressing_paused = paused ? 1 : 0;
+    read_cadencer_state(&response->cadencer_active,
+                        &response->cadencer_progress_depth);
     float engine_speed = 0.0f;
     if (get_engine_speed(&engine_speed)) response->engine_speed_multiplier = engine_speed;
     response->controller_state = (uint32_t)InterlockedCompareExchange(&g_state, 0, 0);
@@ -475,6 +527,12 @@ static bool validate_command(const c3agent::Command &command,
             command.amount < 0 || command.amount > 4 ||
             command.scope > 3) {
             strcpy_s(error, error_size, "Invalid skirmish configuration");
+            return false;
+        }
+        return true;
+    case c3agent::CMD_SET_PAUSE:
+        if (command.amount != 0 && command.amount != 1) {
+            strcpy_s(error, error_size, "Pause state must be zero or one");
             return false;
         }
         return true;
@@ -600,7 +658,7 @@ static bool validate_command(const c3agent::Command &command,
         return false;
     }
     if (command.type < c3agent::CMD_GET_STATUS ||
-        command.type > c3agent::CMD_START_SKIRMISH) {
+        command.type > c3agent::CMD_SET_PAUSE) {
         strcpy_s(error, error_size, "Unknown command type");
         return false;
     }
@@ -1126,12 +1184,13 @@ static std::string build_queues_script(const c3agent::Command &command,
 
 static void append_handle_validation(std::string *script,
                                      const c3agent::Command &command) {
-    char line[256];
+    char line[512];
     for (uint32_t i = 0; i < command.handle_count; ++i) {
         if (command.handles[i] <= 0) continue;
         _snprintf_s(line, sizeof(line), _TRUNCATE,
-            "hnd := %ld; pobj := _unit_GetTObj(hnd); "
-            "if (pobj<>nil) and (TObj(pobj).pl=plInd) then begin "
+            "hnd := %ld; found := false; for j := 0 to goCount-1 do "
+            "if GetGameObjectHandleByIndex(j, plHnd)=hnd then found := true; "
+            "if found then begin "
             "list.Add(hnd); accepted := accepted+1; end; ",
             (long)command.handles[i]);
         script->append(line);
@@ -1159,6 +1218,9 @@ static std::string build_action_script(const c3agent::Command &command,
         "accepted := 0; resultHnd := 0; resType := 0; resultCode := 0; primaryRes := 0; "
         "mineUpgradesStarted := 0; claimedMine := 0; ok := false; allowed := false; ");
     std::string script(header);
+    script.append(
+        "goCount := GetPlayerGameObjectsCountByHandle(plHnd); "
+        "if (plInd>=0) and (gPlayer[plInd].victorystate=0) then begin ");
     append_handle_validation(&script, command);
 
     // Optimizer scripts are intentionally self-contained and can be large.
@@ -1319,20 +1381,24 @@ static std::string build_action_script(const c3agent::Command &command,
         break;
     case c3agent::CMD_ASSIST_CONSTRUCTION:
         _snprintf_s(action, sizeof(action), _TRUNCATE,
-            "resultCode := 4; targetObj := _unit_GetTObj(%ld); "
+            "resultCode := 4; found := false; for i := 0 to goCount-1 do "
+            "if GetGameObjectHandleByIndex(i, plHnd)=%ld then found := true; "
+            "targetObj := nil; if found then targetObj := _unit_GetTObj(%ld); "
             "if (targetObj<>nil) and (TObj(targetObj).pl=plInd) and (not TObj(targetObj).bbuilt) and "
             "gObjProp[TObj(targetObj).cid][TObj(targetObj).id].bbuilding then begin "
             "for i := list.GetCount-1 downto 0 do begin pobj := _unit_GetTObj(list.Get(i)); "
             "if (pobj=nil) or (gObjProp[TObj(pobj).cid][TObj(pobj).id].usage<>gc_obj_usage_peasant) "
             "then list.Delete(i); end; existingBuilders := 0; goCount := GetPlayerGameObjectsCountByHandle(plHnd); "
             "for i := 0 to goCount-1 do begin otherHnd := GetGameObjectHandleByIndex(i, plHnd); pobj := _unit_GetTObj(otherHnd); "
-            "if (pobj<>nil) and (TObj(pobj).orders[0].itype=gc_obj_order_type_build) and "
+            "if (pobj<>nil) and (gObjProp[TObj(pobj).cid][TObj(pobj).id].usage=gc_obj_usage_peasant) and "
+            "(TObj(pobj).orders[0].itype=gc_obj_order_type_build) and "
             "(TObj(pobj).orders[0].info.trg=%ld) then existingBuilders := existingBuilders+1; end; "
             "takeCount := %ld-existingBuilders; if takeCount<0 then takeCount := 0; "
             "while list.GetCount>takeCount do list.Delete(list.GetCount-1); "
             "accepted := list.GetCount; if accepted>0 then begin "
             "_player_OrderUnitsToBuild(list, %ld, true, false, true); resultHnd := %ld; ok := true; resultCode := 0; end; end; ",
-            (long)command.target_handle, (long)command.target_handle, (long)command.amount,
+            (long)command.target_handle, (long)command.target_handle,
+            (long)command.target_handle, (long)command.amount,
             (long)command.target_handle, (long)command.target_handle);
         break;
     case c3agent::CMD_CANCEL_PRODUCTION:
@@ -1665,7 +1731,7 @@ static std::string build_action_script(const c3agent::Command &command,
     script.append(action);
     char footer[1024];
     _snprintf_s(footer, sizeof(footer), _TRUNCATE,
-        "fs := OpenFileWrite('%s'); if ok then "
+        "end else resultCode := 4; fs := OpenFileWrite('%s'); if ok then "
         "WriteString(fs, 'A|1|'+IntToStr(accepted)+'|'+IntToStr(resultHnd)+'|'+IntToStr(resType)+'|'+IntToStr(resultCode)+'|' +"
         "IntToStr(primaryRes)+'|'+IntToStr(mineUpgradesStarted)+'|'+IntToStr(claimedMine)) "
         "else WriteString(fs, 'A|0|'+IntToStr(accepted)+'|'+IntToStr(resultHnd)+'|'+IntToStr(resType)+'|'+IntToStr(resultCode)+'|' +"
@@ -1802,6 +1868,12 @@ static bool parse_observation(const std::vector<std::string> &records,
                       f[4].c_str(), _TRUNCATE);
             strncpy_s(event.argument2, sizeof(event.argument2),
                       f[5].c_str(), _TRUNCATE);
+        } else if (f[0] == "T" && f.size() >= 6) {
+            response->approaching_enemy_units = to_int(f[1]);
+            response->approaching_enemy_x = fixed_to_float(f[2]);
+            response->approaching_enemy_z = fixed_to_float(f[3]);
+            response->approaching_enemy_distance = fixed_to_float(f[4]);
+            response->approaching_enemy_direct_attack = to_int(f[5]);
         } else if (f[0] == "H" && f.size() >= 22) {
             response->event_clock = fixed_to_float(f[1]);
             response->famine = to_int(f[2]);
@@ -1903,6 +1975,19 @@ static std::string build_start_skirmish_script(
     return std::string(source);
 }
 
+static std::string build_pause_script(const c3agent::Command &command,
+                                      const char *result_path) {
+    char source[1024];
+    std::string path = pascal_path(result_path);
+    _snprintf_s(source, sizeof(source), _TRUNCATE,
+        "var fs : Integer; begin SetProgressingPauseMode(%s); "
+        "fs := OpenFileWrite('%s'); "
+        "WriteString(fs, 'A|1|1|0|0|0|pause_state_applied'); "
+        "CloseFile(fs); end;",
+        command.amount ? "True" : "False", path.c_str());
+    return std::string(source);
+}
+
 static void execute_eval_command(const c3agent::Command &command,
                                  c3agent::Response *response) {
     const bool bootstrap = command.type == c3agent::CMD_START_SKIRMISH;
@@ -1928,6 +2013,8 @@ static void execute_eval_command(const c3agent::Command &command,
     std::string script;
     if (command.type == c3agent::CMD_START_SKIRMISH)
         script = build_start_skirmish_script(command, result_path);
+    else if (command.type == c3agent::CMD_SET_PAUSE)
+        script = build_pause_script(command, result_path);
     else if (command.type == c3agent::CMD_OBSERVE)
         script = build_observe_script(command, result_path);
     else if (command.type == c3agent::CMD_OBSERVE_RESOURCES)
@@ -1999,6 +2086,8 @@ static void execute_eval_command(const c3agent::Command &command,
         if (ok) {
             strcpy_s(response->message, bootstrap
                 ? "Single-player skirmish launch requested through the game state machine"
+                : command.type == c3agent::CMD_SET_PAUSE
+                ? (command.amount ? "Live simulation paused" : "Live simulation resumed")
                 : "Command accepted by the running simulation");
         }
     }

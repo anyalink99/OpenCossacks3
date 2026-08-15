@@ -45,6 +45,7 @@ $requests = @(
     '{"jsonrpc":"2.0","id":20,"method":"tools/call","params":{"name":"clear_plan","arguments":{}}}'
     '{"jsonrpc":"2.0","id":21,"method":"tools/call","params":{"name":"set_simulation_control","arguments":{"enabled":true,"speed_multiplier":25}}}'
     '{"jsonrpc":"2.0","id":22,"method":"tools/call","params":{"name":"start_skirmish","arguments":{"player_country":"unknown"}}}'
+    '{"jsonrpc":"2.0","id":23,"method":"tools/call","params":{"name":"set_game_paused","arguments":{"paused":"no"}}}'
 )
 
 $lines = @($requests | & $exe)
@@ -57,14 +58,14 @@ $messages = @($lines | ForEach-Object { $_ | ConvertFrom-Json })
 if ($messages[0].result.serverInfo.name -ne 'c3agent') {
     throw 'initialize response has the wrong server name'
 }
-if ($messages[0].result.serverInfo.version -ne '0.12.0') {
+if ($messages[0].result.serverInfo.version -ne '0.18.0') {
     throw 'initialize response has the wrong server version'
 }
 if (@($messages[1].result.tools).Count -lt 30) {
     throw 'tools/list returned an incomplete tool set'
 }
 $toolNames = @($messages[1].result.tools | ForEach-Object { $_.name })
-foreach ($requiredTool in @('simulation_status', 'set_simulation_control', 'start_skirmish', 'macro_status', 'economy_micro_status', 'stop_economy_micro', 'set_peasant_mode', 'queue_building', 'queue_plan', 'clear_plan', 'clear_build_queue', 'poll_events', 'territory_status', 'execute_batch', 'observe_queues', 'build_near', 'build_mine', 'fill_mine', 'assist_construction', 'optimize_peasants', 'cancel_production')) {
+foreach ($requiredTool in @('simulation_status', 'set_simulation_control', 'start_skirmish', 'set_game_paused', 'macro_status', 'economy_micro_status', 'stop_economy_micro', 'set_peasant_mode', 'queue_building', 'queue_plan', 'clear_plan', 'clear_build_queue', 'poll_events', 'territory_status', 'execute_batch', 'observe_queues', 'build_near', 'build_mine', 'fill_mine', 'assist_construction', 'optimize_peasants', 'cancel_production')) {
     if ($requiredTool -notin $toolNames) { throw "tools/list is missing $requiredTool" }
 }
 if ($null -eq $messages[2].result) { throw 'ping did not return a result' }
@@ -118,6 +119,7 @@ if (-not $messages[18].result.isError) { throw 'cyclic dependency plan was accep
 if ($messages[19].result.isError) { throw 'clear_plan was rejected' }
 if (-not $messages[20].result.isError) { throw 'unsafe simulation speed was accepted' }
 if (-not $messages[21].result.isError) { throw 'unknown skirmish country was accepted' }
+if (-not $messages[22].result.isError) { throw 'non-boolean pause state was accepted' }
 $attackTool = $messages[1].result.tools | Where-Object { $_.name -eq 'attack_units' }
 if ($attackTool.inputSchema.properties.handles.maxItems -ne 4096) {
     throw 'large army group schema is not enabled'

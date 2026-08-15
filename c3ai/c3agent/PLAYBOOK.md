@@ -15,10 +15,11 @@ game seconds and after every important event:
 1. Call `macro_status`; use the latest `poll_events` result. Deduplicate
    repeated UI messages by `event_key`; persistent hazards must be handled on
    every cycle until clear.
-2. Act on critical alerts first: famine, active attack/capture, mercenary
-   rebellion, active peace time, missing firing resources, population, idle
-   Peasants, and empty Mine slots. Famine takes precedence over ordinary macro
-   and offensive orders because units are already dying.
+2. Act on critical alerts first: famine, an approaching enemy army, active
+   attack/capture, mercenary rebellion, active peace time, missing firing
+   resources, population, idle Peasants, and empty Mine slots. Famine takes
+   precedence over ordinary macro and offensive orders because units are
+   already dying.
 3. Inspect relevant objects instead of paging the entire world when possible.
 4. After `produce` or `research`, call `observe_queues` on the affected
    buildings. "Accepted" only means that the command reached the simulation;
@@ -78,6 +79,13 @@ stage.
 - An `under_attack_or_capture` alarm includes the last engine alarm position.
   Observe around it, protect workers and production, and redirect a suitable
   force; do not merely acknowledge the message.
+- `persistent_hazards.enemy_army_approaching` is an earlier synthetic warning:
+  currently visible enemy combat units have move/attack/patrol destinations
+  leading toward the completed opening Town Hall. Immediately inspect
+  `approaching_enemy_army.nearest_position`, cancel unsafe forward building,
+  gather the army on the approach route, protect workers, and start any
+  affordable emergency production. A false value is not proof of safety when
+  `scan_complete=false` or fog hides the enemy.
 - `not_enough_resource`, `cannot_shoot_no_gold`, and
   `cannot_shoot_no_coal_or_iron` require a plan correction. Use the supplied
   arguments and `resource_flow`, then gather or trade for the actual bottleneck.
@@ -89,11 +97,16 @@ The default economic opening is:
 1. Send approximately 12 Peasants to the first Town Hall.
 2. Send approximately 6 Peasants to the Mill.
 3. Build a Storehouse, then a Market.
-4. Build the second Town Hall, trade genuine surplus resources when required,
-   then build the third Town Hall. All three opening Town Halls must be complete
-   by game time 2:00. Treat a missing third Town Hall at 2:00 as a critical
-   opening failure: assign the maximum builders, trade immediately, and stop
-   optional spending until the deadline is recovered.
+4. Build the second Town Hall, then use the completed Market immediately to fund
+   the third Town Hall instead of waiting for Wood and Stone income. In the
+   standard opening, sell all starting Coal and almost all starting Iron,
+   retaining only the explicit Iron reserve required by the next planned
+   buildings, and buy the missing Wood and Stone. Starting Coal is ammunition
+   and late-upgrade capital, not an opening reserve; buy or mine it again before
+   firearm production becomes relevant. All three opening Town Halls must be
+   complete by game time 2:00. Treat a missing third Town Hall at 2:00 as a
+   critical opening failure: assign the maximum builders, trade immediately,
+   and stop optional spending until the deadline is recovered.
    Three Town Halls are the normal early-game ceiling. A fourth is a late-game
    investment, not part of the standard opening.
 5. The instant each of the first three Town Halls completes, enable native
@@ -274,6 +287,13 @@ produced, and the resource bottleneck for that plan.
 - If the economy is only slightly short of a useful building, Mine, upgrade,
   emergency Food purchase, or production requirement, trade immediately. Do
   not wait several cycles for natural income while other resources accumulate.
+- The third opening Town Hall is a mandatory scripted Market conversion, not a
+  conditional emergency trade: sell all starting Coal and nearly all starting
+  Iron for its missing Wood and Stone as soon as the Market and second Town Hall
+  are complete. Preserve only a calculated Iron reserve for the next building
+  dependencies. Re-establish ammunition reserves from Mines or later Market
+  trades before ranged troops need to fire, normally toward the end of peace
+  time.
 - Trade genuine surpluses into the bottleneck. Preserve only an explicit
   near-term build reserve and the Iron/Coal/Gold needed for ammunition and
   upkeep; an unlabelled large balance is not a strategy.

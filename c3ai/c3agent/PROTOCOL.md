@@ -1,4 +1,4 @@
-# C3Agent protocol v12
+# C3Agent protocol v18
 
 Документ описывает внутренний контракт между `c3agent.exe` и
 `agent_controller.dll`. Публичный клиент использует MCP JSON-RPC; бинарные
@@ -28,14 +28,14 @@ Named pipe локальный, имеет один instance и не предна
 Источник истины — [`c3agent_protocol.h`](c3agent_protocol.h). Все структуры
 `#pragma pack(push, 1)`, little-endian, фиксированного размера:
 
-| Структура | v12 size | Назначение |
+| Структура | v18 size | Назначение |
 |---|---:|---|
 | `Command` | 1152 | тип операции, bounded handles, координаты, SID и параметры |
 | `UnitState` | 188 | один объект наблюдения |
 | `PlayerState` | 32 | игрок/команда/исход |
 | `QueueState` | 84 | слот производства или исследования |
 | `EventState` | 204 | штатное UI-уведомление |
-| `Response` | 46612 | header, macro/simulation telemetry и bounded payload arrays |
+| `Response` | 46652 | header, macro/simulation/threat telemetry и bounded payload arrays |
 
 Каждый message содержит magic `CAG3`, `version`, полный `size` и `request_id`.
 Несовпадение любого поля является protocol mismatch; структуры не расширяются
@@ -59,6 +59,7 @@ Named pipe локальный, имеет один instance и не предна
 | 25 | `CMD_GET_SIMULATION` | лёгкий status без DWS-обхода объектов |
 | 26 | `CMD_SET_SIMULATION` | opt-in speed и background cadence либо disable |
 | 27 | `CMD_START_SKIRMISH` | настройка offline random map и штатный переход `DoNewGame` |
+| 28 | `CMD_SET_PAUSE` | явный pause/resume progressing clock одиночного матча |
 
 `CMD_SET_SIMULATION` использует `Command.x` как multiplier 0.1–20.0 и flags
 `SIMULATION_BACKGROUND_PROGRESS` / `SIMULATION_DISABLE`. Контроллер повторно
@@ -69,7 +70,24 @@ Named pipe локальный, имеет один instance и не предна
 означает принятие запуска, а не окончание генерации: клиент опрашивает
 `session_state` до `game_mode=1` и ненулевого `own_units`.
 
-## Simulation telemetry v12
+## Threat telemetry v18
+
+При `poll_events` внешний EXE объединяет `CMD_GET_EVENTS` с двумя bounded
+`CMD_OBSERVE`: собственные объекты и видимые враги. Он выбирает собственный
+завершённый ГЦ как центр базы, исключает здания и крестьян противника и
+проверяет приказы `move`, `patrol`, `attackpoint`, `continueattackpoint` и
+`attackobj`. Приказ считается направленным к базе, если его цель как минимум на
+5 мировых клеток ближе к ГЦ; прямая атака собственного объекта считается
+угрозой без этого порога. DLL лишь возвращает fog-safe атомарные снимки и не
+хранит историю или стратегию.
+
+`Response` передаёт число таких видимых боевых юнитов, позицию ближайшего,
+дистанцию до базы, флаг прямого приказа атаки и полноту bounded scan. MCP публикует
+`enemy_army_approaching`, когда видна группа от трёх юнитов, хотя бы один имеет
+прямой приказ атаки либо ближайший находится не дальше 35 клеток. Это раннее
+предупреждение, а не штатный сигнал уже нанесённого урона.
+
+## Simulation telemetry v18
 
 Базовая часть каждого `Response` содержит:
 
@@ -80,6 +98,17 @@ Named pipe локальный, имеет один instance и не предна
 - `achieved_speed_multiplier` — EWMA приращения game time / wall time;
 - `simulation_control_active`, `background_progress_enabled`;
 - `window_foreground`.
+- `progressing_paused` — отдельная движковая пауза, не cadencer/focus state.
+- `cadencer_active`, `cadencer_progress_depth` — focus gate и re-entrancy
+  guard игрового тика для диагностики остановившейся симуляции.
+- `window_minimized` — отдельный `IsIconic` state. Background control временно
+  восстанавливает такое окно без фокуса и возвращает минимизацию при disable.
+
+Экспериментальный background control может поддержать active byte и отправить
+`WM_NULL`, но проверка 2026-08-15 показала состояние
+`cadencer_active=true` при неподвижном `game_time`. Поэтому продолжение без
+реального foreground пока считается неподдержанным; worker не имеет права
+вызывать игровой tick напрямую.
 
 MCP добавляет производное `efficiency = achieved / requested`. Это telemetry,
 а не обещание: CPU/render/pathfinding могут не позволить получить requested

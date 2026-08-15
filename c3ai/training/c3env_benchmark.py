@@ -339,6 +339,7 @@ def main() -> int:
         report["server"] = initialize.get("serverInfo")
         status = wait_for_match(client, args.wait_seconds)
         print(f"Connected to cossacks.exe PID {status['process_id']} at game t={status['game_time']:.1f}")
+        client.call_tool("set_game_paused", {"paused": False})
         for factor in args.factors:
             print(f"Benchmarking {factor:g}x ...", flush=True)
             result = phase(
