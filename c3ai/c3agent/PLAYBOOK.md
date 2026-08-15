@@ -5,6 +5,21 @@ Cossacks 3 match through `c3agent.exe`. The game never pauses. Re-observe
 often, use only currently returned handles, and continue until
 `session_state.match_result` reports `won` or `lost`.
 
+## Mandatory decision chain
+
+Every strategic action must belong to an explicit chain:
+
+`immediate goal -> blocker -> feasible alternatives -> fastest profitable`
+`resolution -> action -> observed verification`.
+
+This is the primary decision rule, not optional commentary. Before spending,
+constructing, researching, trading, changing worker allocation, or moving an
+army, name the current immediate goal and its blocker. Compare waiting, Market
+trade, gathering, a Mine, another production queue, or a prerequisite building
+by time-to-goal and opportunity cost. Choose the fastest sound route, execute
+it, verify the result, then declare the next goal. Never emit disconnected
+commands merely because each one is individually useful.
+
 ## Control loop
 
 Run `poll_events` every 3-5 real seconds: ordinary UI messages remain active
@@ -20,14 +35,16 @@ game seconds and after every important event:
    resources, population, idle Peasants, and empty Mine slots. Famine takes
    precedence over ordinary macro and offensive orders because units are
    already dying.
-3. Inspect relevant objects instead of paging the entire world when possible.
-4. After `produce` or `research`, call `observe_queues` on the affected
+3. State the current decision chain: goal, blocker, alternatives, chosen
+   resolution, next action, and the observation that will verify completion.
+4. Inspect relevant objects instead of paging the entire world when possible.
+5. After `produce` or `research`, call `observe_queues` on the affected
    buildings. "Accepted" only means that the command reached the simulation;
    the queue is the source of truth.
-5. After construction, observe the returned building handle and its builders.
+6. After construction, observe the returned building handle and its builders.
    Confirm ownership, progress, and safety. Reassign builders as soon as the
    project completes.
-6. Record material decisions, corrections, engine anomalies, and the final
+7. Record material decisions, corrections, engine anomalies, and the final
    result in a new file under `playtests/`.
 
 Never issue a second macro command from stale state merely because the first
@@ -168,7 +185,8 @@ means lost work time even when it is technically safe.
 - Move Town Hall rally points as the economy changes using explicit `set_rally`
   plan steps. A step may name exact coordinates or an exact resource type near
   a named build step. Worker mode never chooses or changes a rally point itself.
-- Request 25 Peasants for every new building. The controller takes the nearest
+- Request 25 Peasants for every new non-Mine building. A Mine is the sole
+  exception and always receives exactly five builders. The controller takes the nearest
   eligible Peasants regardless of which ordinary resource they currently
   gather, and keeps attaching new or newly free workers until the supported
   builder slots are full. Priority is: a free Mine slot, an unfinished
@@ -178,6 +196,9 @@ means lost work time even when it is technically safe.
 ## Mines
 
 - Never pass `eurgol`, `euriro`, or `eurcoa` to `build` or `build_near`.
+- Construct every Mine with exactly five Peasants: no fewer and never 25. Mine
+  capacity and its optimal construction crew are both five at the opening
+  level. Generic construction assistance must preserve this cap.
 - Observe a visible ore deposit and call `build_mine` with its handle. The MCP
   derives the correct Gold/Iron/Coal Mine SID and exact position.
 - Gold deposits receive Gold Mines, Iron deposits Iron Mines, and Coal
@@ -279,6 +300,20 @@ means lost work time even when it is technically safe.
 Maintain a short explicit plan: the next two buildings/upgrades, the army being
 produced, and the resource bottleneck for that plan.
 
+- Before every macro action, state the immediate goal, its blocking resource or
+  prerequisite, and the fastest valid way to remove that block. Example:
+  `goal=Blacksmith -> missing Iron -> abundant Food -> trade Food for Iron ->`
+  `build Blacksmith now`. Do not choose a slower Mine-income path merely because
+  the missing resource is mineable when a safe surplus trade completes the
+  critical prerequisite immediately.
+- Prefer prerequisite buildings that unlock early parallel production queues.
+  The Blacksmith is an early critical goal because it unlocks Barracks and
+  Stables; delaying it delays every unit those queues could already have made.
+- A Wood gather destination is not operational until a nearby Storehouse or
+  Town Hall drop-off exists. Build the cheap Storehouse at the forest cluster
+  before committing the main Wood workforce there; long return walks invalidate
+  the apparent worker count.
+
 - Resources that sit unused are lost production time. On every macro cycle,
   classify each large stockpile as a near-term reserve, ammunition/upkeep
   reserve, or spendable surplus. Every spendable surplus must immediately fund
@@ -304,6 +339,19 @@ produced, and the resource bottleneck for that plan.
 
 ## Combat and victory
 
+- Poll threats throughout peace time and combat; peace prevents some hostile
+  actions but does not justify blindness. A negative approach result is trusted
+  only when the full paginated scan completed. Any sudden loss of Peasants,
+  buildings, or Mines is an independent emergency signal even if the engine UI
+  alarm is silent.
+- When the AI captures one of our buildings, immediately observe its handle:
+  recapture it if it remains, otherwise rebuild the lost function. The AI often
+  burns captured buildings and deliberately blows captured Mines, so a vanished
+  handle must not be treated as a harmless ownership transition.
+- Use higher simulation speed in safe macro phases, especially during peace
+  time. Reduce it for close combat control or when achieved-speed telemetry
+  reports a stall; a requested multiplier or active cadencer is not evidence
+  that game time is advancing.
 - Stage the main army, use attack-move for a route through hostile forces, and
   refresh reinforcement orders regularly.
 - Kill exposed enemy Peasants and deny production/economy.

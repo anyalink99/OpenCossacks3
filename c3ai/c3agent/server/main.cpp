@@ -227,7 +227,43 @@ private:
     }
 };
 
-static std::string json_quote(const std::string &value) {
+static bool valid_utf8(const std::string &value) {
+    int remaining = 0;
+    for (size_t i = 0; i < value.size(); ++i) {
+        unsigned char c = (unsigned char)value[i];
+        if (!remaining) {
+            if (c <= 0x7f) continue;
+            if (c >= 0xc2 && c <= 0xdf) remaining = 1;
+            else if (c >= 0xe0 && c <= 0xef) remaining = 2;
+            else if (c >= 0xf0 && c <= 0xf4) remaining = 3;
+            else return false;
+        } else {
+            if ((c & 0xc0) != 0x80) return false;
+            --remaining;
+        }
+    }
+    return remaining == 0;
+}
+
+static std::string localized_text_utf8(const std::string &value) {
+    if (value.empty() || valid_utf8(value)) return value;
+    int wide_size = MultiByteToWideChar(1251, 0, value.data(),
+                                        (int)value.size(), nullptr, 0);
+    if (wide_size <= 0) return std::string();
+    std::vector<wchar_t> wide((size_t)wide_size);
+    MultiByteToWideChar(1251, 0, value.data(), (int)value.size(),
+                        wide.data(), wide_size);
+    int utf8_size = WideCharToMultiByte(CP_UTF8, 0, wide.data(), wide_size,
+                                        nullptr, 0, nullptr, nullptr);
+    if (utf8_size <= 0) return std::string();
+    std::string result((size_t)utf8_size, '\0');
+    WideCharToMultiByte(CP_UTF8, 0, wide.data(), wide_size, &result[0],
+                        utf8_size, nullptr, nullptr);
+    return result;
+}
+
+static std::string json_quote(const std::string &raw_value) {
+    const std::string value = localized_text_utf8(raw_value);
     std::ostringstream out;
     out << '"';
     static const char hex[] = "0123456789abcdef";
@@ -281,6 +317,97 @@ static std::string json_dump(const Json &value) {
         return out.str();
     }
     return "null";
+}
+
+static std::string trace_file_path(const char *filename) {
+    char temp[MAX_PATH] = {};
+    if (!GetTempPathA(sizeof(temp), temp)) return std::string();
+    char directory[MAX_PATH] = {};
+    _snprintf_s(directory, sizeof(directory), _TRUNCATE,
+                "%sc3agent-runtime", temp);
+    CreateDirectoryA(directory, nullptr);
+    char path[MAX_PATH] = {};
+    _snprintf_s(path, sizeof(path), _TRUNCATE,
+                "%s\\%s", directory, filename);
+    return std::string(path);
+}
+
+static void trace_json(const char *filename, const std::string &fields) {
+    std::string path = trace_file_path(filename);
+    if (path.empty()) return;
+    HANDLE mutex = CreateMutexA(nullptr, FALSE,
+                                "Local\\C3AgentJsonlTraceWriter");
+    if (mutex) WaitForSingleObject(mutex, 2000);
+    FILE *file = nullptr;
+    if (fopen_s(&file, path.c_str(), "ab") == 0 && file) {
+        SYSTEMTIME now = {};
+        GetLocalTime(&now);
+        fprintf(file,
+            "{\"timestamp\":\"%04u-%02u-%02uT%02u:%02u:%02u.%03u\",%s}\r\n",
+            now.wYear, now.wMonth, now.wDay, now.wHour, now.wMinute,
+            now.wSecond, now.wMilliseconds, fields.c_str());
+        fclose(file);
+    }
+    if (mutex) {
+        ReleaseMutex(mutex);
+        CloseHandle(mutex);
+    }
+}
+
+static void launch_trace_window(const char *title, const char *filename,
+                                const char *color) {
+    if (FindWindowA(nullptr, title)) return;
+    std::string path = trace_file_path(filename);
+    if (path.empty()) return;
+    HANDLE file = CreateFileA(path.c_str(), FILE_APPEND_DATA,
+                              FILE_SHARE_READ | FILE_SHARE_WRITE, nullptr,
+                              OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
+    if (file != INVALID_HANDLE_VALUE) CloseHandle(file);
+
+    std::ostringstream command;
+    command << "powershell.exe -NoLogo -NoProfile -NoExit -ExecutionPolicy Bypass "
+            << "-Command \"$Host.UI.RawUI.WindowTitle='" << title
+            << "'; $Host.UI.RawUI.ForegroundColor='" << color
+            << "'; [Console]::OutputEncoding=[Text.UTF8Encoding]::new($false); "
+            << "Write-Host 'Live JSONL: " << path << "'; "
+            << "Get-Content -LiteralPath '" << path
+            << "' -Encoding UTF8 -Tail 120 -Wait\"";
+    std::string mutable_command = command.str();
+    std::vector<char> buffer(mutable_command.begin(), mutable_command.end());
+    buffer.push_back('\0');
+    STARTUPINFOA startup = {};
+    startup.cb = sizeof(startup);
+    PROCESS_INFORMATION process = {};
+    if (CreateProcessA(nullptr, buffer.data(), nullptr, nullptr, FALSE,
+                       CREATE_NEW_CONSOLE, nullptr, nullptr,
+                       &startup, &process)) {
+        CloseHandle(process.hThread);
+        CloseHandle(process.hProcess);
+    }
+}
+
+static void ensure_trace_windows() {
+    char disabled[8] = {};
+    if (GetEnvironmentVariableA("C3AGENT_NO_TRACE_WINDOWS", disabled,
+                                sizeof(disabled)) > 0) return;
+    const char *commands_title = "C3Agent - Commands and Microcontroller";
+    const char *observations_title = "C3Agent - Observations and Input";
+    if (!FindWindowA(nullptr, commands_title) &&
+        !FindWindowA(nullptr, observations_title)) {
+        const char *files[] = { "commands.jsonl", "observations.jsonl" };
+        for (size_t i = 0; i < 2; ++i) {
+            std::string path = trace_file_path(files[i]);
+            HANDLE file = CreateFileA(path.c_str(), GENERIC_WRITE,
+                                      FILE_SHARE_READ | FILE_SHARE_WRITE,
+                                      nullptr, CREATE_ALWAYS,
+                                      FILE_ATTRIBUTE_NORMAL, nullptr);
+            if (file != INVALID_HANDLE_VALUE) CloseHandle(file);
+        }
+    }
+    launch_trace_window(commands_title,
+                        "commands.jsonl", "Green");
+    launch_trace_window(observations_title,
+                        "observations.jsonl", "Cyan");
 }
 
 static bool file_matches_blob(const char *path, const unsigned char *data,
@@ -394,6 +521,59 @@ private:
 
 static BridgeRuntime g_runtime;
 
+struct AssetLossTracker {
+    bool initialized = false;
+    int32_t player_handle = 0;
+    float game_time = 0.0f;
+    float active_until = 0.0f;
+    int32_t peasants = 0;
+    int32_t buildings = 0;
+    int32_t mines = 0;
+    int32_t lost_peasants = 0;
+    int32_t lost_buildings = 0;
+    int32_t lost_mines = 0;
+};
+
+static AssetLossTracker g_asset_loss;
+
+static void update_asset_loss(c3agent::Response *response) {
+    if (!response || response->project_mode != 2 || response->player_handle == 0 ||
+        response->victory_state != 0) {
+        g_asset_loss = AssetLossTracker();
+        return;
+    }
+    bool reset = !g_asset_loss.initialized ||
+        g_asset_loss.player_handle != response->player_handle ||
+        response->game_time < g_asset_loss.game_time;
+    if (!reset && response->game_time > g_asset_loss.game_time) {
+        int32_t lost_peasants = g_asset_loss.peasants > response->total_peasants
+            ? g_asset_loss.peasants - response->total_peasants : 0;
+        int32_t lost_buildings = g_asset_loss.buildings > response->owned_buildings
+            ? g_asset_loss.buildings - response->owned_buildings : 0;
+        int32_t lost_mines = g_asset_loss.mines > response->owned_mines
+            ? g_asset_loss.mines - response->owned_mines : 0;
+        if (lost_peasants >= 3 || lost_buildings > 0 || lost_mines > 0) {
+            g_asset_loss.lost_peasants = lost_peasants;
+            g_asset_loss.lost_buildings = lost_buildings;
+            g_asset_loss.lost_mines = lost_mines;
+            g_asset_loss.active_until = response->game_time + 20.0f;
+        }
+    }
+    g_asset_loss.initialized = true;
+    g_asset_loss.player_handle = response->player_handle;
+    g_asset_loss.game_time = response->game_time;
+    g_asset_loss.peasants = response->total_peasants;
+    g_asset_loss.buildings = response->owned_buildings;
+    g_asset_loss.mines = response->owned_mines;
+    response->asset_loss_or_capture_active =
+        response->game_time < g_asset_loss.active_until ? 1 : 0;
+    if (response->asset_loss_or_capture_active) {
+        response->recent_lost_peasants = g_asset_loss.lost_peasants;
+        response->recent_lost_buildings = g_asset_loss.lost_buildings;
+        response->recent_lost_mines = g_asset_loss.lost_mines;
+    }
+}
+
 enum PayloadKind {
     PAYLOAD_STATUS,
     PAYLOAD_SIMULATION,
@@ -407,6 +587,91 @@ enum PayloadKind {
     PAYLOAD_EVENTS,
     PAYLOAD_TERRITORY
 };
+
+static const char *command_type_name(uint32_t type) {
+    switch (type) {
+    case c3agent::CMD_GET_STATUS: return "get_status";
+    case c3agent::CMD_OBSERVE: return "observe_units";
+    case c3agent::CMD_MOVE: return "move";
+    case c3agent::CMD_ATTACK: return "attack";
+    case c3agent::CMD_ATTACK_MOVE: return "attack_move";
+    case c3agent::CMD_GATHER: return "gather";
+    case c3agent::CMD_PRODUCE: return "produce";
+    case c3agent::CMD_BUILD: return "build";
+    case c3agent::CMD_STOP: return "stop";
+    case c3agent::CMD_OBSERVE_RESOURCES: return "observe_resources";
+    case c3agent::CMD_GET_OPTIONS: return "available_options";
+    case c3agent::CMD_TRADE: return "trade";
+    case c3agent::CMD_SET_RALLY: return "set_rally";
+    case c3agent::CMD_GET_UPGRADES: return "available_upgrades";
+    case c3agent::CMD_RESEARCH: return "research";
+    case c3agent::CMD_GET_MACRO_STATUS: return "macro_status";
+    case c3agent::CMD_GET_QUEUES: return "observe_queues";
+    case c3agent::CMD_BUILD_MINE: return "build_mine";
+    case c3agent::CMD_FILL_MINE: return "fill_mine";
+    case c3agent::CMD_BUILD_NEAR: return "build_near";
+    case c3agent::CMD_GET_EVENTS: return "poll_events";
+    case c3agent::CMD_GET_TERRITORY_STATUS: return "territory_status";
+    case c3agent::CMD_ASSIST_CONSTRUCTION: return "assist_construction";
+    case c3agent::CMD_CANCEL_PRODUCTION: return "cancel_production";
+    case c3agent::CMD_GET_SIMULATION: return "simulation_status";
+    case c3agent::CMD_SET_SIMULATION: return "set_simulation";
+    case c3agent::CMD_START_SKIRMISH: return "start_skirmish";
+    case c3agent::CMD_SET_PAUSE: return "set_pause";
+    default: return "unknown";
+    }
+}
+
+static bool is_observation_command(uint32_t type) {
+    return type == c3agent::CMD_GET_STATUS ||
+           type == c3agent::CMD_OBSERVE ||
+           type == c3agent::CMD_OBSERVE_RESOURCES ||
+           type == c3agent::CMD_GET_OPTIONS ||
+           type == c3agent::CMD_GET_UPGRADES ||
+           type == c3agent::CMD_GET_MACRO_STATUS ||
+           type == c3agent::CMD_GET_QUEUES ||
+           type == c3agent::CMD_GET_EVENTS ||
+           type == c3agent::CMD_GET_TERRITORY_STATUS ||
+           type == c3agent::CMD_GET_SIMULATION;
+}
+
+static bool is_observation_tool(const std::string &name) {
+    return name == "session_state" || name == "macro_status" ||
+           name == "simulation_status" || name == "poll_events" ||
+           name == "observe_units" || name == "observe_resources" ||
+           name == "available_options" || name == "available_upgrades" ||
+           name == "observe_queues" || name == "territory_status" ||
+           name == "economy_micro_status";
+}
+
+static void trace_native_command(const c3agent::Command &command,
+                                 const char *source,
+                                 const char *direction) {
+    std::ostringstream fields;
+    fields << "\"source\":" << json_quote(source)
+           << ",\"direction\":" << json_quote(direction)
+           << ",\"command\":" << json_quote(command_type_name(command.type))
+           << ",\"request_id\":" << command.request_id
+           << ",\"handle_count\":" << command.handle_count
+           << ",\"handles\":[";
+    for (uint32_t i = 0; i < command.handle_count; ++i) {
+        if (i) fields << ',';
+        fields << command.handles[i];
+    }
+    fields << "],\"target_handle\":" << command.target_handle
+           << ",\"sid\":" << json_quote(command.sid)
+           << ",\"amount\":" << command.amount
+           << ",\"resource_type\":" << command.resource_type
+           << ",\"position\":{\"x\":" << command.x
+           << ",\"z\":" << command.z << "}"
+           << ",\"radius\":" << command.radius
+           << ",\"scope\":" << command.scope
+           << ",\"offset\":" << command.offset
+           << ",\"limit\":" << command.limit;
+    trace_json(is_observation_command(command.type)
+                   ? "observations.jsonl" : "commands.jsonl",
+               fields.str());
+}
 
 static const char *resource_name(int type) {
     static const char *names[] = {
@@ -441,6 +706,23 @@ static int map_size_id(const std::string &name) {
     if (name == "large") return 2;
     if (name == "tiny") return 3;
     return -1;
+}
+
+static int peace_time_id(int minutes) {
+    switch (minutes) {
+    case 0: return 0;
+    case 10: return 1;
+    case 15: return 11;
+    case 20: return 2;
+    case 30: return 3;
+    case 45: return 4;
+    case 60: return 5;
+    case 90: return 6;
+    case 120: return 7;
+    case 180: return 8;
+    case 240: return 9;
+    default: return -1;
+    }
 }
 
 static const char *victory_name(int state) {
@@ -622,6 +904,10 @@ static std::string response_json(const c3agent::Response &response,
         << response.cadencer_progress_depth
         << ",\"window_minimized\":"
         << (response.window_minimized ? "true" : "false")
+        << ",\"background_progress_stalled\":"
+        << (response.background_progress_stalled ? "true" : "false")
+        << ",\"background_stall_duration_ms\":"
+        << response.background_stall_duration_ms
         << ",\"window_foreground\":"
         << (response.window_foreground ? "true" : "false") << '}';
     if (payload_kind == PAYLOAD_MACRO) {
@@ -663,7 +949,14 @@ static std::string response_json(const c3agent::Response &response,
             << ",\"under_attack\":"
             << ((response.last_attack_time > response.event_clock &&
                  (response.alarm_event == 3 || response.alarm_event == 4)) ? "true" : "false")
-            << "},\"peace\":{\"active\":" << (response.peace_mode ? "true" : "false")
+            << ",\"asset_loss_or_capture\":"
+            << (response.asset_loss_or_capture_active ? "true" : "false")
+            << "},\"recent_asset_loss\":{\"peasants\":"
+            << response.recent_lost_peasants
+            << ",\"buildings\":" << response.recent_lost_buildings
+            << ",\"mines\":" << response.recent_lost_mines
+            << ",\"cause\":\"capture_or_destruction_requires_observation\"}"
+            << ",\"peace\":{\"active\":" << (response.peace_mode ? "true" : "false")
             << ",\"seconds_remaining\":" << response.peace_time_remaining
             << "},\"resource_flow\":";
         append_resource_flow(&out, response);
@@ -710,6 +1003,16 @@ static std::string response_json(const c3agent::Response &response,
         }
         if (response.rebellion) {
             if (alert) out << ','; out << json_quote("gold_upkeep_failed_mercenaries_rebelling"); alert = true;
+        }
+        if (response.asset_loss_or_capture_active) {
+            if (alert) out << ',';
+            out << json_quote("assets_lost_or_captured_defend_recapture_or_rebuild");
+            alert = true;
+        }
+        if (response.background_progress_stalled) {
+            if (alert) out << ',';
+            out << json_quote("background_progress_stalled_focus_game_or_disable_control");
+            alert = true;
         }
         if (response.last_attack_time > response.event_clock &&
             (response.alarm_event == 3 || response.alarm_event == 4)) {
@@ -847,6 +1150,10 @@ static std::string response_json(const c3agent::Response &response,
             << ",\"mercenary_rebellion\":" << (response.rebellion ? "true" : "false")
             << ",\"under_attack_or_capture\":" << (under_attack ? "true" : "false")
             << ",\"enemy_army_approaching\":" << (approaching_enemy ? "true" : "false")
+            << ",\"asset_loss_or_capture\":"
+            << (response.asset_loss_or_capture_active ? "true" : "false")
+            << ",\"background_progress_stalled\":"
+            << (response.background_progress_stalled ? "true" : "false")
             << "},\"peace\":{\"active\":" << (response.peace_mode ? "true" : "false")
             << ",\"seconds_remaining\":" << response.peace_time_remaining
             << "},\"latest_alarm\":{\"active\":" << (active_alarm ? "true" : "false")
@@ -866,6 +1173,11 @@ static std::string response_json(const c3agent::Response &response,
             << ",\"distance_to_base\":" << response.approaching_enemy_distance
             << ",\"direct_attack_order\":"
             << (response.approaching_enemy_direct_attack ? "true" : "false") << '}'
+            << ",\"recent_asset_loss\":{\"peasants\":"
+            << response.recent_lost_peasants
+            << ",\"buildings\":" << response.recent_lost_buildings
+            << ",\"mines\":" << response.recent_lost_mines
+            << ",\"cause\":\"capture_or_destruction_requires_observation\"}"
             << ",\"resource_flow\":";
         append_resource_flow(&out, response);
         out << ",\"active_ui_messages\":[";
@@ -903,6 +1215,45 @@ static std::string response_json(const c3agent::Response &response,
     }
     out << '}';
     return out.str();
+}
+
+static PayloadKind payload_for_command(uint32_t type) {
+    switch (type) {
+    case c3agent::CMD_GET_SIMULATION: return PAYLOAD_SIMULATION;
+    case c3agent::CMD_OBSERVE: return PAYLOAD_UNITS;
+    case c3agent::CMD_OBSERVE_RESOURCES: return PAYLOAD_RESOURCES;
+    case c3agent::CMD_GET_OPTIONS: return PAYLOAD_OPTIONS;
+    case c3agent::CMD_GET_UPGRADES: return PAYLOAD_UPGRADES;
+    case c3agent::CMD_GET_MACRO_STATUS: return PAYLOAD_MACRO;
+    case c3agent::CMD_GET_QUEUES: return PAYLOAD_QUEUES;
+    case c3agent::CMD_GET_EVENTS: return PAYLOAD_EVENTS;
+    case c3agent::CMD_GET_TERRITORY_STATUS: return PAYLOAD_TERRITORY;
+    default: return PAYLOAD_STATUS;
+    }
+}
+
+static void trace_native_response(const c3agent::Command &command,
+                                  const c3agent::Response &response,
+                                  const char *source) {
+    std::ostringstream fields;
+    fields << "\"source\":" << json_quote(source)
+           << ",\"direction\":\"game_to_controller\""
+           << ",\"command\":" << json_quote(command_type_name(command.type))
+           << ",\"request_id\":" << command.request_id;
+    if (is_observation_command(command.type)) {
+        fields << ",\"response\":"
+               << response_json(response, payload_for_command(command.type));
+        trace_json("observations.jsonl", fields.str());
+    } else {
+        fields << ",\"ok\":"
+               << (response.error_code == c3agent::C3A_OK ? "true" : "false")
+               << ",\"error_code\":" << response.error_code
+               << ",\"accepted_handles\":" << response.accepted_handles
+               << ",\"result_handle\":" << response.result_handle
+               << ",\"result_code\":" << response.result_code
+               << ",\"message\":" << json_quote(response.message);
+        trace_json("commands.jsonl", fields.str());
+    }
 }
 
 static const Json *arguments_of(const Json &request) {
@@ -1334,7 +1685,16 @@ private:
 
     bool request(c3agent::Command *command, c3agent::Response *response,
                  std::string *error) {
-        if (!g_runtime.request(command, response, error)) return false;
+        trace_native_command(*command, "microcontroller", "controller_to_game");
+        if (!g_runtime.request(command, response, error)) {
+            trace_json(is_observation_command(command->type)
+                           ? "observations.jsonl" : "commands.jsonl",
+                "\"source\":\"microcontroller\",\"direction\":\"bridge_error\","
+                "\"command\":" + json_quote(command_type_name(command->type)) +
+                ",\"message\":" + json_quote(*error));
+            return false;
+        }
+        trace_native_response(*command, *response, "microcontroller");
         if (response->error_code != c3agent::C3A_OK) {
             *error = response->message;
             return false;
@@ -1708,8 +2068,9 @@ private:
                     if (units[j].usage == 23 &&
                         units[j].activity == c3agent::UNIT_ACTIVITY_BUILD &&
                         units[j].order_target == unfinished[i]->handle) ++builders;
-                int builder_limit = planned_builder_limit(
-                    unfinished[i]->handle, policy.max_builders);
+                int builder_limit = unfinished[i]->usage == 7
+                    ? 5 : planned_builder_limit(
+                        unfinished[i]->handle, policy.max_builders);
                 std::vector<int32_t> selected = take_nearest(&workers,
                     unfinished[i]->x, unfinished[i]->z,
                     builder_limit > builders ? builder_limit - builders : 0);
@@ -2031,18 +2392,23 @@ static bool build_tool_command(const std::string &name, const Json *args,
         std::string opponent_country = "rus";
         std::string difficulty = "normal";
         std::string map_size = "tiny";
+        double peace_time_minutes = 0.0;
         if (!string_arg(args, "player_country", &player_country, false, error) ||
             !string_arg(args, "opponent_country", &opponent_country, false, error) ||
             !string_arg(args, "ai_difficulty", &difficulty, false, error) ||
-            !string_arg(args, "map_size", &map_size, false, error))
+            !string_arg(args, "map_size", &map_size, false, error) ||
+            !number_arg(args, "peace_time_minutes", &peace_time_minutes, false, error))
             return false;
         int player_id = country_id_from_sid(player_country);
         int opponent_id = country_id_from_sid(opponent_country);
         int difficulty_value = difficulty_id(difficulty);
         int size_value = map_size_id(map_size);
+        int peace_value = _finite(peace_time_minutes) &&
+            floor(peace_time_minutes) == peace_time_minutes
+            ? peace_time_id((int)peace_time_minutes) : -1;
         if (player_id < 0 || opponent_id < 0 || difficulty_value < 0 ||
-            size_value < 0) {
-            *error = "Unknown country SID, AI difficulty, or map size";
+            size_value < 0 || peace_value < 0) {
+            *error = "Unknown country SID, AI difficulty, map size, or peace time";
             return false;
         }
         command->type = c3agent::CMD_START_SKIRMISH;
@@ -2050,6 +2416,7 @@ static bool build_tool_command(const std::string &name, const Json *args,
         command->target_handle = opponent_id;
         command->amount = difficulty_value;
         command->scope = (uint32_t)size_value;
+        command->flags = (uint32_t)peace_value;
         return true;
     }
     if (name == "set_game_paused") {
@@ -2198,6 +2565,10 @@ static bool build_tool_command(const std::string &name, const Json *args,
         command->type = name == "build_mine"
             ? c3agent::CMD_BUILD_MINE : c3agent::CMD_FILL_MINE;
         if (!handles_arg(args, "worker_handles", command, error)) return false;
+        if (name == "build_mine" && command->handle_count != 5) {
+            *error = "build_mine requires exactly five Peasant handles";
+            return false;
+        }
         double target = 0;
         const char *key = name == "build_mine" ? "deposit_handle" : "mine_handle";
         if (!number_arg(args, key, &target, true, error) || !_finite(target) ||
@@ -2334,8 +2705,8 @@ static std::string tools_json() {
     std::string result = R"JSON({"tools":[
     {"name":"session_state","description":"Connect to the running Cossacks 3 process and report the live match, result, population, worker, Mine, player, and alert summary. The simulation is never paused.","inputSchema":{"type":"object","additionalProperties":false,"properties":{}}},
     {"name":"simulation_status","description":"Read lightweight live-simulation telemetry without a full world scan: game and monotonic clocks, configured engine speed, achieved game-seconds per real second, efficiency, focus, and background-progress control state.","inputSchema":{"type":"object","additionalProperties":false,"properties":{}}},
-    {"name":"set_simulation_control","description":"Explicitly configure accelerated time for a live single-player match. background_progress keeps the cadencer active while Cossacks is not focused. The original speed and focus-derived cadencer state are restored when disabled, when the match ends, or when the MCP client disconnects. Never available in network matches.","inputSchema":{"type":"object","additionalProperties":false,"required":["enabled"],"properties":{"enabled":{"type":"boolean"},"speed_multiplier":{"type":"number","minimum":0.1,"maximum":20.0,"default":1.0},"background_progress":{"type":"boolean","default":true}}}},
-    {"name":"start_skirmish","description":"Request a configured single-player random-map match through the game's own menu state machine, without keyboard, mouse, or screen capture. Valid in the main menu (including its background project) and never in LAN/network state. Poll session_state until game_mode is 1 and own_units is nonzero before issuing gameplay commands.","inputSchema":{"type":"object","additionalProperties":false,"properties":{"player_country":{"type":"string","enum":["aus","fra","eng","spa","rus","ukr","pol","swe","pru","ven","tur","alg","mis","net","den","por","pie","sax","bav","hun","swi","sco","tat","lit"],"default":"pru"},"opponent_country":{"type":"string","enum":["aus","fra","eng","spa","rus","ukr","pol","swe","pru","ven","tur","alg","mis","net","den","por","pie","sax","bav","hun","swi","sco","tat","lit"],"default":"rus"},"ai_difficulty":{"type":"string","enum":["easy","normal","hard","very_hard","impossible"],"default":"normal"},"map_size":{"type":"string","enum":["tiny","small","medium","large"],"default":"tiny"}}}},
+    {"name":"set_simulation_control","description":"Explicitly configure accelerated time for a live single-player match. background_progress requests an unfocused cadencer and telemetry reports background_progress_stalled if game time still stops. The original speed and focus-derived cadencer state are restored when disabled, when the match ends, or when the MCP client disconnects. Never available in network matches.","inputSchema":{"type":"object","additionalProperties":false,"required":["enabled"],"properties":{"enabled":{"type":"boolean"},"speed_multiplier":{"type":"number","minimum":0.1,"maximum":20.0,"default":1.0},"background_progress":{"type":"boolean","default":true}}}},
+    {"name":"start_skirmish","description":"Request a configured single-player random-map match through the game's own menu state machine, without keyboard, mouse, or screen capture. Valid in the main menu (including its background project) and never in LAN/network state. Poll session_state until game_mode is 1 and own_units is nonzero before issuing gameplay commands.","inputSchema":{"type":"object","additionalProperties":false,"properties":{"player_country":{"type":"string","enum":["aus","fra","eng","spa","rus","ukr","pol","swe","pru","ven","tur","alg","mis","net","den","por","pie","sax","bav","hun","swi","sco","tat","lit"],"default":"pru"},"opponent_country":{"type":"string","enum":["aus","fra","eng","spa","rus","ukr","pol","swe","pru","ven","tur","alg","mis","net","den","por","pie","sax","bav","hun","swi","sco","tat","lit"],"default":"rus"},"ai_difficulty":{"type":"string","enum":["easy","normal","hard","very_hard","impossible"],"default":"normal"},"map_size":{"type":"string","enum":["tiny","small","medium","large"],"default":"tiny"},"peace_time_minutes":{"type":"integer","enum":[0,10,15,20,30,45,60,90,120,180,240],"default":0}}}},
     {"name":"set_game_paused","description":"Explicitly pause or resume the progressing clock of a live offline match through the engine state, without keyboard input. Use simulation.paused to distinguish a paused match from a stopped background cadencer. Never available in network matches.","inputSchema":{"type":"object","additionalProperties":false,"required":["paused"],"properties":{"paused":{"type":"boolean"}}}},
     {"name":"macro_status","description":"Read the compact economy and combat dashboard used for frequent macro decisions: population, idle Peasants, Mine occupancy, visible enemies, players, victory state, and actionable alerts.","inputSchema":{"type":"object","additionalProperties":false,"properties":{}}},
 {"name":"economy_micro_status","description":"Read the external deterministic executor's worker policy, ordered plan, cycle count, and last error. It never selects buildings, Mines, units, or upgrades strategically.","inputSchema":{"type":"object","additionalProperties":false,"properties":{}}},
@@ -2362,7 +2733,7 @@ static std::string tools_json() {
 {"name":"produce","description":"Queue a finite count or enable the game's native infinite production for a unit in owned production buildings.","inputSchema":{"type":"object","additionalProperties":false,"required":["building_handles","unit_sid"],"properties":{"building_handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"unit_sid":{"type":"string","pattern":"^[A-Za-z0-9_.-]+$"},"count":{"type":"integer","minimum":1,"maximum":1000,"default":1},"infinite":{"type":"boolean","default":false}}}},
 {"name":"build","description":"Construct a non-Mine building at explicit coordinates after the same native collision and placement check used by the normal UI. Returns the new building handle only when actually created.","inputSchema":{"type":"object","additionalProperties":false,"required":["worker_handles","building_sid","x","z"],"properties":{"worker_handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"building_sid":{"type":"string","pattern":"^[A-Za-z0-9_]+$"},"x":{"type":"number"},"z":{"type":"number"}}}},
 {"name":"build_near","description":"Find the nearest legal compact non-Mine building site around the selected workers using native placement and exact peace-border checks. Rejects a site within 35 cells of a visible enemy.","inputSchema":{"type":"object","additionalProperties":false,"required":["worker_handles","building_sid"],"properties":{"worker_handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"building_sid":{"type":"string","pattern":"^[A-Za-z0-9_]+$"},"search_radius":{"type":"integer","minimum":1,"maximum":40,"default":20}}}},
-{"name":"build_mine","description":"Safely construct the correct Gold, Iron, or Coal Mine on a visible deposit handle. The Mine SID and exact position are derived from the deposit and cannot be forged.","inputSchema":{"type":"object","additionalProperties":false,"required":["worker_handles","deposit_handle"],"properties":{"worker_handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"deposit_handle":{"type":"integer","minimum":1}}}},
+{"name":"build_mine","description":"Safely construct the correct Gold, Iron, or Coal Mine on a visible deposit handle using exactly five Peasants. The Mine SID and exact position are derived from the deposit and cannot be forged.","inputSchema":{"type":"object","additionalProperties":false,"required":["worker_handles","deposit_handle"],"properties":{"worker_handles":{"type":"array","minItems":5,"maxItems":5,"items":{"type":"integer","minimum":1}},"deposit_handle":{"type":"integer","minimum":1}}}},
 {"name":"fill_mine","description":"Send only as many owned Peasants as there are currently free worker slots in an owned completed Mine. Returns the validated Mine resource type.","inputSchema":{"type":"object","additionalProperties":false,"required":["worker_handles","mine_handle"],"properties":{"worker_handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"mine_handle":{"type":"integer","minimum":1}}}},
 {"name":"assist_construction","description":"Attach up to 25 owned Peasants to an existing unfinished owned building through the native build order.","inputSchema":{"type":"object","additionalProperties":false,"required":["worker_handles","building_handle"],"properties":{"worker_handles":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"integer","minimum":1}},"building_handle":{"type":"integer","minimum":1},"max_builders":{"type":"integer","minimum":1,"maximum":25,"default":25}}}},
 {"name":"optimize_peasants","description":"Compatibility alias for set_peasant_mode with economic as the default mode. It never constructs a building, changes a rally point, orders an upgrade, or starts production itself.","inputSchema":{"type":"object","additionalProperties":false,"properties":{"mode":{"type":"string","enum":["economic","free"],"default":"economic"},"food_workers":{"type":"integer","minimum":0,"maximum":200,"default":20},"default_resource":{"type":"string","enum":["wood","stone","split"],"default":"wood"},"wood_percent":{"type":"integer","minimum":0,"maximum":100,"default":80},"max_builders":{"type":"integer","minimum":1,"maximum":25,"default":25}}}},
@@ -2499,8 +2870,8 @@ static void process_request(const Json &request) {
         if (requested && requested->type == Json::STRING) protocol = requested->string;
         send_result(*id, "{\"protocolVersion\":" + json_quote(protocol) +
             ",\"capabilities\":{\"tools\":{\"listChanged\":false}},"
-            "\"serverInfo\":{\"name\":\"c3agent\",\"version\":\"0.18.0\"},"
-            "\"instructions\":\"Controls an already running Cossacks 3 live match without pausing it. The DLL is an atomic bridge. The external microcontroller is a deterministic executor, never a strategist: select economic/free Peasant mode explicitly and submit an exact dependency graph of build/research/produce/set_rally steps with queue_plan. Independent steps may run concurrently. The agent remains responsible for selecting every building, Mine, upgrade, unit, rally target, and resource transition.\"}");
+            "\"serverInfo\":{\"name\":\"c3agent\",\"version\":\"0.20.0\"},"
+            "\"instructions\":\"Controls an already running Cossacks 3 live match without pausing it. Every strategic action must follow the explicit chain: immediate goal, blocker, feasible alternatives, fastest profitable resolution, action, observed verification. The DLL is an atomic bridge. The external microcontroller is a deterministic executor, never a strategist: select economic/free Peasant mode explicitly and submit an exact dependency graph of build/research/produce/set_rally steps with queue_plan. Independent steps may run concurrently. The agent remains responsible for selecting every building, Mine, upgrade, unit, rally target, and resource transition.\"}");
         return;
     }
     if (method->string == "ping") { send_result(*id, "{}"); return; }
@@ -2516,7 +2887,11 @@ static void process_request(const Json &request) {
         return;
     }
     if (name->string == "economy_micro_status") {
-        send_tool_result(*id, g_micro.status_json(), false);
+        std::string status = g_micro.status_json();
+        trace_json("observations.jsonl",
+            "\"source\":\"mcp\",\"direction\":\"response\","
+            "\"tool\":\"economy_micro_status\",\"response\":" + status);
+        send_tool_result(*id, status, false);
         return;
     }
     if (name->string == "stop_economy_micro") {
@@ -2669,33 +3044,81 @@ static void process_request(const Json &request) {
     }
     if (name->string == "poll_events" &&
         response.error_code == c3agent::C3A_OK) {
-        c3agent::Command own_command = {};
-        own_command.type = c3agent::CMD_OBSERVE;
-        own_command.scope = c3agent::SCOPE_OWN;
-        own_command.limit = c3agent::MAX_RESPONSE_UNITS;
-        c3agent::Command enemy_command = {};
-        enemy_command.type = c3agent::CMD_OBSERVE;
-        enemy_command.scope = c3agent::SCOPE_VISIBLE_ENEMIES;
-        enemy_command.limit = c3agent::MAX_RESPONSE_UNITS;
         c3agent::Response own_response = {};
         c3agent::Response enemy_response = {};
         std::string observation_error;
-        bool own_ok = g_runtime.request(
-            &own_command, &own_response, &observation_error) &&
-            own_response.error_code == c3agent::C3A_OK;
-        bool enemy_ok = g_runtime.request(
-            &enemy_command, &enemy_response, &observation_error) &&
-            enemy_response.error_code == c3agent::C3A_OK;
+        auto collect_threat_units = [&](uint32_t scope, bool buildings,
+                                        c3agent::Response *collected) {
+            uint32_t offset = 0;
+            uint32_t selected = 0;
+            bool complete = true;
+            for (;;) {
+                c3agent::Command page_command = {};
+                page_command.type = c3agent::CMD_OBSERVE;
+                page_command.scope = scope;
+                page_command.offset = offset;
+                page_command.limit = c3agent::MAX_RESPONSE_UNITS;
+                c3agent::Response page = {};
+                if (!g_runtime.request(&page_command, &page, &observation_error) ||
+                    page.error_code != c3agent::C3A_OK) return false;
+                for (uint32_t i = 0; i < page.returned_units; ++i) {
+                    const c3agent::UnitState &unit = page.units[i];
+                    bool keep = buildings
+                        ? (unit.flags & c3agent::UNIT_BUILDING) != 0
+                        : (unit.flags & c3agent::UNIT_BUILDING) == 0 &&
+                          unit.usage != 23;
+                    if (!keep) continue;
+                    if (selected < c3agent::MAX_RESPONSE_UNITS)
+                        collected->units[selected] = unit;
+                    else
+                        complete = false;
+                    ++selected;
+                }
+                offset += page.returned_units;
+                if (!page.returned_units || offset >= page.total_units) break;
+            }
+            collected->returned_units = selected < c3agent::MAX_RESPONSE_UNITS
+                ? selected : c3agent::MAX_RESPONSE_UNITS;
+            collected->total_units = complete ? collected->returned_units
+                                              : selected;
+            return true;
+        };
+        bool own_ok = collect_threat_units(c3agent::SCOPE_OWN, true,
+                                           &own_response);
+        bool enemy_ok = collect_threat_units(c3agent::SCOPE_VISIBLE_ENEMIES,
+                                             false, &enemy_response);
         if (own_ok && enemy_ok)
             populate_approaching_enemy(
                 &response, own_response, enemy_response);
         else
             response.approaching_enemy_scan_complete = 0;
+
+        c3agent::Command macro_command = {};
+        macro_command.type = c3agent::CMD_GET_MACRO_STATUS;
+        c3agent::Response macro_response = {};
+        if (g_runtime.request(&macro_command, &macro_response,
+                              &observation_error) &&
+            macro_response.error_code == c3agent::C3A_OK) {
+            update_asset_loss(&macro_response);
+            response.asset_loss_or_capture_active =
+                macro_response.asset_loss_or_capture_active;
+            response.recent_lost_peasants = macro_response.recent_lost_peasants;
+            response.recent_lost_buildings = macro_response.recent_lost_buildings;
+            response.recent_lost_mines = macro_response.recent_lost_mines;
+        }
     }
+    if (payload_kind == PAYLOAD_MACRO) update_asset_loss(&response);
     bool is_error = response.error_code != c3agent::C3A_OK &&
                     name->string != "session_state" &&
                     name->string != "simulation_status";
-    send_tool_result(*id, response_json(response, payload_kind), is_error);
+    std::string payload = response_json(response, payload_kind);
+    if (is_observation_tool(name->string)) {
+        trace_json("observations.jsonl",
+            "\"source\":\"mcp\",\"direction\":\"response\","
+            "\"tool\":" + json_quote(name->string) +
+            ",\"response\":" + payload);
+    }
+    send_tool_result(*id, payload, is_error);
 }
 
 static int run_stdio() {
@@ -2709,6 +3132,21 @@ static int run_stdio() {
             send_error(nullptr, -32700, error.empty() ? "Parse error" : error);
             continue;
         }
+        const Json *method = request.get("method");
+        const Json *params = request.get("params");
+        const Json *name = params ? params->get("name") : nullptr;
+        std::string tool = name && name->type == Json::STRING
+            ? name->string : std::string();
+        std::ostringstream trace;
+        trace << "\"source\":\"mcp\",\"direction\":\"request\""
+              << ",\"method\":"
+              << json_quote(method && method->type == Json::STRING
+                                ? method->string : "")
+              << ",\"tool\":" << json_quote(tool)
+              << ",\"request\":" << json_dump(request);
+        trace_json(is_observation_tool(tool)
+                       ? "observations.jsonl" : "commands.jsonl",
+                   trace.str());
         process_request(request);
     }
     return 0;
@@ -2759,6 +3197,14 @@ int main(int argc, char **argv) {
     SetConsoleOutputCP(CP_UTF8);
     SetConsoleCP(CP_UTF8);
     std::ios::sync_with_stdio(false);
+    if (argc == 1) {
+        ensure_trace_windows();
+        std::ostringstream started;
+        started << "\"source\":\"c3agent\",\"direction\":\"lifecycle\","
+                << "\"event\":\"server_started\",\"process_id\":"
+                << GetCurrentProcessId();
+        trace_json("commands.jsonl", started.str());
+    }
     std::string error;
     if (!g_runtime.initialize(&error)) {
         fprintf(stderr, "c3agent: %s\n", error.c_str());
@@ -2770,6 +3216,40 @@ int main(int argc, char **argv) {
             resource_type("iron") != 5 || resource_type("coal") != 6 ||
             resource_type("none") != -1) {
             std::cerr << "c3agent self-test FAILED: resource ID mapping\n";
+            return 1;
+        }
+        if (peace_time_id(0) != 0 || peace_time_id(15) != 11 ||
+            peace_time_id(240) != 9 || peace_time_id(12) != -1) {
+            std::cerr << "c3agent self-test FAILED: peace-time ID mapping\n";
+            return 1;
+        }
+        std::string cp1251_name("\xcf\xf0\xee\xe2\xe5\xf0\xea\xe0", 8);
+        std::string encoded_name = json_quote(cp1251_name);
+        if (!valid_utf8(encoded_name) ||
+            encoded_name.find("\xd0\x9f\xd1\x80") == std::string::npos) {
+            std::cerr << "c3agent self-test FAILED: CP1251 JSON conversion\n";
+            return 1;
+        }
+        g_asset_loss = AssetLossTracker();
+        c3agent::Response economy_before = {};
+        economy_before.project_mode = 2;
+        economy_before.player_handle = 1;
+        economy_before.game_time = 100.0f;
+        economy_before.total_peasants = 50;
+        economy_before.owned_buildings = 12;
+        economy_before.owned_mines = 5;
+        update_asset_loss(&economy_before);
+        c3agent::Response economy_after = economy_before;
+        economy_after.game_time = 101.0f;
+        economy_after.total_peasants = 40;
+        economy_after.owned_buildings = 10;
+        economy_after.owned_mines = 4;
+        update_asset_loss(&economy_after);
+        if (!economy_after.asset_loss_or_capture_active ||
+            economy_after.recent_lost_peasants != 10 ||
+            economy_after.recent_lost_buildings != 2 ||
+            economy_after.recent_lost_mines != 1) {
+            std::cerr << "c3agent self-test FAILED: asset-loss alert\n";
             return 1;
         }
         c3agent::Response events = {};

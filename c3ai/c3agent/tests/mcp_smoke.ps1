@@ -48,7 +48,13 @@ $requests = @(
     '{"jsonrpc":"2.0","id":23,"method":"tools/call","params":{"name":"set_game_paused","arguments":{"paused":"no"}}}'
 )
 
-$lines = @($requests | & $exe)
+$oldTraceWindowSetting = $env:C3AGENT_NO_TRACE_WINDOWS
+$env:C3AGENT_NO_TRACE_WINDOWS = '1'
+try {
+    $lines = @($requests | & $exe)
+} finally {
+    $env:C3AGENT_NO_TRACE_WINDOWS = $oldTraceWindowSetting
+}
 if ($LASTEXITCODE -ne 0) { throw "c3agent exited with $LASTEXITCODE" }
 if ($lines.Count -ne $requests.Count) {
     throw "Expected $($requests.Count) JSON lines, got $($lines.Count)"
@@ -58,7 +64,7 @@ $messages = @($lines | ForEach-Object { $_ | ConvertFrom-Json })
 if ($messages[0].result.serverInfo.name -ne 'c3agent') {
     throw 'initialize response has the wrong server name'
 }
-if ($messages[0].result.serverInfo.version -ne '0.18.0') {
+if ($messages[0].result.serverInfo.version -ne '0.20.0') {
     throw 'initialize response has the wrong server version'
 }
 if (@($messages[1].result.tools).Count -lt 30) {

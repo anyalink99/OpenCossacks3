@@ -41,6 +41,7 @@ static volatile LONG g_restore_minimized_window = 0;
 static float g_original_engine_speed = 10.0f;
 static bool g_have_original_engine_speed = false;
 static ULONGLONG g_last_rate_wall_ms = 0;
+static ULONGLONG g_last_game_progress_wall_ms = 0;
 static float g_last_rate_game_time = 0.0f;
 static bool g_have_rate_sample = false;
 static ULONGLONG g_last_control_enforce_ms = 0;
@@ -269,6 +270,7 @@ static void disable_simulation_control(const char *reason) {
     g_have_original_engine_speed = false;
     g_have_rate_sample = false;
     g_last_rate_wall_ms = 0;
+    g_last_game_progress_wall_ms = 0;
     g_last_control_enforce_ms = 0;
 }
 
@@ -306,6 +308,7 @@ static bool enable_simulation_control(float multiplier, bool background,
     InterlockedExchange(&g_achieved_speed_milli, 0);
     g_have_rate_sample = false;
     g_last_rate_wall_ms = 0;
+    g_last_game_progress_wall_ms = GetTickCount64();
     g_last_control_enforce_ms = 0;
     if (background) ensure_background_window_available();
     c3::log_line("[c3agent] simulation control enabled: %.2fx background=%d\n",
@@ -332,6 +335,8 @@ static void update_achieved_simulation_rate() {
         InterlockedExchange(&g_achieved_speed_milli, 0);
         return;
     }
+    if (!g_have_rate_sample || game_time > g_last_rate_game_time + 0.001f)
+        g_last_game_progress_wall_ms = now;
     if (g_have_rate_sample && game_time >= g_last_rate_game_time &&
         now > g_last_rate_wall_ms) {
         float rate = (game_time - g_last_rate_game_time) * 1000.0f /
@@ -409,6 +414,14 @@ static void read_basic_state(c3agent::Response *response) {
     bool paused = false;
     if (get_progressing_paused(&paused))
         response->progressing_paused = paused ? 1 : 0;
+    if (response->simulation_control_active &&
+        response->background_progress_enabled && !response->progressing_paused &&
+        g_last_game_progress_wall_ms &&
+        response->monotonic_time_ms > g_last_game_progress_wall_ms + 2000) {
+        response->background_progress_stalled = 1;
+        response->background_stall_duration_ms =
+            response->monotonic_time_ms - g_last_game_progress_wall_ms;
+    }
     read_cadencer_state(&response->cadencer_active,
                         &response->cadencer_progress_depth);
     float engine_speed = 0.0f;
@@ -1351,6 +1364,7 @@ static std::string build_action_script(const c3agent::Command &command,
             "(_player_CheckAccessControlRequirements(plHnd, cid, producerSid)=gc_result_checkaccesscontrolreq_ok) then begin "
             "for i := list.GetCount-1 downto 0 do begin pobj := _unit_GetTObj(list.Get(i)); "
             "if (pobj=nil) or (TObj(pobj).cid<>cid) or (TObj(pobj).id<>producerId) then list.Delete(i); end; "
+            "while list.GetCount>5 do list.Delete(list.GetCount-1); "
             "buildX := GetGameObjectPositionXByHandle(%ld); buildZ := GetGameObjectPositionZByHandle(%ld); "
             "accepted := list.GetCount; if accepted>0 then begin "
             "resultHnd := _player_ConstructBuildingList(plHnd, cid, sid, buildX, buildZ, list, true, true); "
@@ -1393,7 +1407,8 @@ static std::string build_action_script(const c3agent::Command &command,
             "if (pobj<>nil) and (gObjProp[TObj(pobj).cid][TObj(pobj).id].usage=gc_obj_usage_peasant) and "
             "(TObj(pobj).orders[0].itype=gc_obj_order_type_build) and "
             "(TObj(pobj).orders[0].info.trg=%ld) then existingBuilders := existingBuilders+1; end; "
-            "takeCount := %ld-existingBuilders; if takeCount<0 then takeCount := 0; "
+            "takeCount := %ld; if (gObjProp[TObj(targetObj).cid][TObj(targetObj).id].usage=gc_obj_usage_mine) "
+            "and (takeCount>5) then takeCount := 5; takeCount := takeCount-existingBuilders; if takeCount<0 then takeCount := 0; "
             "while list.GetCount>takeCount do list.Delete(list.GetCount-1); "
             "accepted := list.GetCount; if accepted>0 then begin "
             "_player_OrderUnitsToBuild(list, %ld, true, false, true); resultHnd := %ld; ok := true; resultCode := 0; end; end; ",
@@ -1964,6 +1979,7 @@ static std::string build_start_skirmish_script(
         "gMap.settings.gen.mapsize := %lu; gMap.settings.gen.season := 0; "
         "gMap.settings.gen.relieftype := 3; gMap.settings.gen.resourcestart := 2; "
         "gMap.settings.gen.resourcemines := 1; gMap.settings.additional.teams := 1; "
+        "gMap.settings.additional.peacetime := %lu; "
         "gMap.bbattle := False; gMap.brating := False; "
         "WriteString(fs, 'A|1|1|0|0|0|skirmish_requested'); CloseFile(fs); "
         "GUIExecuteState('DoNewGame'); end; end;",
@@ -1971,7 +1987,7 @@ static std::string build_start_skirmish_script(
         (long)command.resource_type, (long)command.resource_type,
         (long)command.amount,
         (long)command.target_handle, (long)command.target_handle,
-        (unsigned long)command.scope);
+        (unsigned long)command.scope, (unsigned long)command.flags);
     return std::string(source);
 }
 

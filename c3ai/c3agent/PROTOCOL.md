@@ -1,4 +1,4 @@
-# C3Agent protocol v18
+# C3Agent protocol v20
 
 Документ описывает внутренний контракт между `c3agent.exe` и
 `agent_controller.dll`. Публичный клиент использует MCP JSON-RPC; бинарные
@@ -28,14 +28,14 @@ Named pipe локальный, имеет один instance и не предна
 Источник истины — [`c3agent_protocol.h`](c3agent_protocol.h). Все структуры
 `#pragma pack(push, 1)`, little-endian, фиксированного размера:
 
-| Структура | v18 size | Назначение |
+| Структура | v20 size | Назначение |
 |---|---:|---|
 | `Command` | 1152 | тип операции, bounded handles, координаты, SID и параметры |
 | `UnitState` | 188 | один объект наблюдения |
 | `PlayerState` | 32 | игрок/команда/исход |
 | `QueueState` | 84 | слот производства или исследования |
 | `EventState` | 204 | штатное UI-уведомление |
-| `Response` | 46652 | header, macro/simulation/threat telemetry и bounded payload arrays |
+| `Response` | 46680 | header, macro/simulation/threat/loss telemetry и bounded payload arrays |
 
 Каждый message содержит magic `CAG3`, `version`, полный `size` и `request_id`.
 Несовпадение любого поля является protocol mismatch; структуры не расширяются
@@ -70,7 +70,7 @@ Named pipe локальный, имеет один instance и не предна
 означает принятие запуска, а не окончание генерации: клиент опрашивает
 `session_state` до `game_mode=1` и ненулевого `own_units`.
 
-## Threat telemetry v18
+## Threat telemetry v20
 
 При `poll_events` внешний EXE объединяет `CMD_GET_EVENTS` с двумя bounded
 `CMD_OBSERVE`: собственные объекты и видимые враги. Он выбирает собственный
@@ -87,7 +87,7 @@ Named pipe локальный, имеет один instance и не предна
 прямой приказ атаки либо ближайший находится не дальше 35 клеток. Это раннее
 предупреждение, а не штатный сигнал уже нанесённого урона.
 
-## Simulation telemetry v18
+## Simulation telemetry v20
 
 Базовая часть каждого `Response` содержит:
 
@@ -97,6 +97,12 @@ Named pipe локальный, имеет один instance и не предна
 - `requested_speed_multiplier` — цель active control;
 - `achieved_speed_multiplier` — EWMA приращения game time / wall time;
 - `simulation_control_active`, `background_progress_enabled`;
+- `background_progress_stalled`, `background_stall_duration_ms`: истинная
+  проверка движения игровых часов; `cadencer_active` сам по себе не считается
+  доказательством фонового прогресса;
+- `asset_loss_or_capture_active` и последние дельты крестьян/зданий/шахт:
+  независимый аварийный сигнал, когда UI alarm пропущен. Причина остается
+  `capture_or_destruction` до проверки handle через observation.
 - `window_foreground`.
 - `progressing_paused` — отдельная движковая пауза, не cadencer/focus state.
 - `cadencer_active`, `cadencer_progress_depth` — focus gate и re-entrancy
