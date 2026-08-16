@@ -545,11 +545,13 @@ static void update_asset_loss(c3agent::Response *response) {
     bool reset = !g_asset_loss.initialized ||
         g_asset_loss.player_handle != response->player_handle ||
         response->game_time < g_asset_loss.game_time;
+    int32_t strategic_buildings = response->owned_functional_buildings +
+        response->owned_houses;
     if (!reset && response->game_time > g_asset_loss.game_time) {
         int32_t lost_peasants = g_asset_loss.peasants > response->total_peasants
             ? g_asset_loss.peasants - response->total_peasants : 0;
-        int32_t lost_buildings = g_asset_loss.buildings > response->owned_buildings
-            ? g_asset_loss.buildings - response->owned_buildings : 0;
+        int32_t lost_buildings = g_asset_loss.buildings > strategic_buildings
+            ? g_asset_loss.buildings - strategic_buildings : 0;
         int32_t lost_mines = g_asset_loss.mines > response->owned_mines
             ? g_asset_loss.mines - response->owned_mines : 0;
         if (lost_peasants >= 3 || lost_buildings > 0 || lost_mines > 0) {
@@ -563,7 +565,7 @@ static void update_asset_loss(c3agent::Response *response) {
     g_asset_loss.player_handle = response->player_handle;
     g_asset_loss.game_time = response->game_time;
     g_asset_loss.peasants = response->total_peasants;
-    g_asset_loss.buildings = response->owned_buildings;
+    g_asset_loss.buildings = strategic_buildings;
     g_asset_loss.mines = response->owned_mines;
     response->asset_loss_or_capture_active =
         response->game_time < g_asset_loss.active_until ? 1 : 0;
@@ -571,6 +573,10 @@ static void update_asset_loss(c3agent::Response *response) {
         response->recent_lost_peasants = g_asset_loss.lost_peasants;
         response->recent_lost_buildings = g_asset_loss.lost_buildings;
         response->recent_lost_mines = g_asset_loss.lost_mines;
+    } else {
+        response->recent_lost_peasants = 0;
+        response->recent_lost_buildings = 0;
+        response->recent_lost_mines = 0;
     }
 }
 
@@ -776,6 +782,25 @@ static const char *alarm_event_name(int id) {
     }
 }
 
+static const char *alarm_category_name(int id) {
+    switch (id) {
+    case 1: return "combat_contact";
+    case 2: return "capture_contact";
+    case 3: return "own_asset_under_attack";
+    case 4: return "own_asset_captured";
+    default: return "none";
+    }
+}
+
+static const char *structure_class_name(uint32_t flags) {
+    if (!(flags & c3agent::UNIT_BUILDING)) return "not_a_structure";
+    if (flags & c3agent::UNIT_STRUCTURE_HOUSE) return "house";
+    if (flags & c3agent::UNIT_STRUCTURE_GATE) return "gate";
+    if (flags & c3agent::UNIT_STRUCTURE_WALL) return "wall";
+    if (flags & c3agent::UNIT_STRUCTURE_FIELD) return "field";
+    return "functional_building";
+}
+
 static void append_resource_flow(std::ostringstream *out,
                                  const c3agent::Response &response) {
     static const char *names[] = {"food", "wood", "stone", "gold", "iron", "coal"};
@@ -789,10 +814,11 @@ static void append_resource_flow(std::ostringstream *out,
     *out << '}';
 }
 
-static bool populate_approaching_enemy(
+static bool populate_approaching_enemy_from_units(
         c3agent::Response *events,
-        const c3agent::Response &own,
-        const c3agent::Response &enemies) {
+        const c3agent::UnitState *own_units, size_t own_count,
+        const c3agent::UnitState *enemy_units, size_t enemy_count,
+        bool scan_complete) {
     if (!events) return false;
     events->approaching_enemy_units = 0;
     events->approaching_enemy_x = 0.0f;
@@ -803,8 +829,8 @@ static bool populate_approaching_enemy(
 
     const c3agent::UnitState *base = nullptr;
     std::map<int32_t, const c3agent::UnitState*> owned;
-    for (uint32_t i = 0; i < own.returned_units; ++i) {
-        const c3agent::UnitState &unit = own.units[i];
+    for (size_t i = 0; i < own_count; ++i) {
+        const c3agent::UnitState &unit = own_units[i];
         owned[unit.handle] = &unit;
         bool completed_building =
             (unit.flags & c3agent::UNIT_BUILDING) &&
@@ -816,8 +842,8 @@ static bool populate_approaching_enemy(
     if (!base) return false;
 
     float nearest_sq = 0.0f;
-    for (uint32_t i = 0; i < enemies.returned_units; ++i) {
-        const c3agent::UnitState &unit = enemies.units[i];
+    for (size_t i = 0; i < enemy_count; ++i) {
+        const c3agent::UnitState &unit = enemy_units[i];
         if (!(unit.flags & c3agent::UNIT_ENEMY) ||
             (unit.flags & c3agent::UNIT_BUILDING) || unit.usage == 23)
             continue; // buildings and Peasants are not an approaching army
@@ -862,10 +888,19 @@ static bool populate_approaching_enemy(
     }
     if (nearest_sq > 0.0f)
         events->approaching_enemy_distance = sqrtf(nearest_sq);
-    events->approaching_enemy_scan_complete =
-        own.total_units <= own.returned_units &&
-        enemies.total_units <= enemies.returned_units ? 1 : 0;
+    events->approaching_enemy_scan_complete = scan_complete ? 1 : 0;
     return true;
+}
+
+static bool populate_approaching_enemy(
+        c3agent::Response *events,
+        const c3agent::Response &own,
+        const c3agent::Response &enemies) {
+    bool complete = own.total_units <= own.returned_units &&
+        enemies.total_units <= enemies.returned_units;
+    return populate_approaching_enemy_from_units(
+        events, own.units, own.returned_units,
+        enemies.units, enemies.returned_units, complete);
 }
 
 static std::string response_json(const c3agent::Response &response,
@@ -938,8 +973,20 @@ static std::string response_json(const c3agent::Response &response,
             << ",\"coal\":" << response.peasant_jobs[5] << "}}"
             << ",\"forces\":{\"own_units\":" << response.owned_units
             << ",\"own_buildings\":" << response.owned_buildings
+            << ",\"own_structures_total\":" << response.owned_buildings
+            << ",\"own_structures\":{\"functional_buildings\":" << response.owned_functional_buildings
+            << ",\"houses\":" << response.owned_houses
+            << ",\"walls\":" << response.owned_walls
+            << ",\"gates\":" << response.owned_gates
+            << ",\"fields\":" << response.owned_fields << "}"
             << ",\"visible_enemy_units\":" << response.visible_enemy_units
-            << ",\"visible_enemy_buildings\":" << response.visible_enemy_buildings << "}"
+            << ",\"visible_enemy_buildings\":" << response.visible_enemy_buildings
+            << ",\"visible_enemy_structures_total\":" << response.visible_enemy_buildings
+            << ",\"visible_enemy_structures\":{\"functional_buildings\":" << response.visible_enemy_functional_buildings
+            << ",\"houses\":" << response.visible_enemy_houses
+            << ",\"walls\":" << response.visible_enemy_walls
+            << ",\"gates\":" << response.visible_enemy_gates
+            << ",\"fields\":" << response.visible_enemy_fields << "}}"
             << ",\"mines\":{\"count\":" << response.owned_mines
             << ",\"workers_inside\":" << response.mine_workers
             << ",\"capacity\":" << response.mine_capacity
@@ -1017,6 +1064,11 @@ static std::string response_json(const c3agent::Response &response,
         if (response.last_attack_time > response.event_clock &&
             (response.alarm_event == 3 || response.alarm_event == 4)) {
             if (alert) out << ','; out << json_quote("under_attack_or_being_captured");
+            alert = true;
+        } else if (response.last_attack_time > response.event_clock &&
+                   (response.alarm_event == 1 || response.alarm_event == 2)) {
+            if (alert) out << ',';
+            out << json_quote("combat_or_capture_contact_observe_alarm_position");
         }
         out << ']';
     }
@@ -1031,6 +1083,9 @@ static std::string response_json(const c3agent::Response &response,
             << ",\"pagination\":{\"offset\":" << response.offset
             << ",\"returned\":" << response.returned_units
             << ",\"total\":" << response.total_units
+            << ",\"snapshot_generation\":" << response.snapshot_generation
+            << ",\"page_atomic\":true"
+            << ",\"next_page_requires_same_generation\":true"
             << ",\"has_more\":"
             << (response.offset + response.returned_units < response.total_units ? "true" : "false")
             << "},\"" << (payload_kind == PAYLOAD_RESOURCES
@@ -1101,6 +1156,7 @@ static std::string response_json(const c3agent::Response &response,
                 << ",\"usage\":" << u.usage
                 << ",\"enemy\":" << ((u.flags & c3agent::UNIT_ENEMY) ? "true" : "false")
                 << ",\"building\":" << ((u.flags & c3agent::UNIT_BUILDING) ? "true" : "false")
+                << ",\"structure_class\":" << json_quote(structure_class_name(u.flags))
                 << ",\"built\":" << ((u.flags & c3agent::UNIT_BUILT) ? "true" : "false")
                 << ",\"hp\":" << u.hp << ",\"max_hp\":" << u.max_hp
                 << ",\"build_progress\":" << u.build_progress
@@ -1141,6 +1197,8 @@ static std::string response_json(const c3agent::Response &response,
         bool active_alarm = response.last_attack_time > response.event_clock;
         bool under_attack = active_alarm &&
             (response.alarm_event == 3 || response.alarm_event == 4);
+        bool combat_contact = active_alarm &&
+            (response.alarm_event == 1 || response.alarm_event == 2);
         bool approaching_enemy = response.approaching_enemy_units > 0 &&
             (response.approaching_enemy_units >= 3 ||
              response.approaching_enemy_direct_attack ||
@@ -1149,6 +1207,7 @@ static std::string response_json(const c3agent::Response &response,
             << (response.famine ? "true" : "false")
             << ",\"mercenary_rebellion\":" << (response.rebellion ? "true" : "false")
             << ",\"under_attack_or_capture\":" << (under_attack ? "true" : "false")
+            << ",\"combat_or_capture_contact\":" << (combat_contact ? "true" : "false")
             << ",\"enemy_army_approaching\":" << (approaching_enemy ? "true" : "false")
             << ",\"asset_loss_or_capture\":"
             << (response.asset_loss_or_capture_active ? "true" : "false")
@@ -1158,6 +1217,7 @@ static std::string response_json(const c3agent::Response &response,
             << ",\"seconds_remaining\":" << response.peace_time_remaining
             << "},\"latest_alarm\":{\"active\":" << (active_alarm ? "true" : "false")
             << ",\"event\":" << json_quote(alarm_event_name(response.alarm_event))
+            << ",\"category\":" << json_quote(alarm_category_name(response.alarm_event))
             << ",\"event_id\":" << response.alarm_event
             << ",\"position\":{\"x\":" << response.alarm_x << ",\"z\":" << response.alarm_z << "}"
             << ",\"seconds_remaining\":"
@@ -1705,6 +1765,8 @@ private:
     bool observe_world(std::vector<c3agent::UnitState> *units,
                        c3agent::Response *summary, std::string *error) {
         uint32_t offset = 0;
+        uint64_t generation = 0;
+        uint32_t total = 0;
         for (int page = 0; page < 32; ++page) {
             c3agent::Command command = {};
             command.type = c3agent::CMD_OBSERVE;
@@ -1713,7 +1775,15 @@ private:
             command.limit = c3agent::MAX_RESPONSE_UNITS;
             c3agent::Response response = {};
             if (!request(&command, &response, error)) return false;
-            if (page == 0) *summary = response;
+            if (page == 0) {
+                *summary = response;
+                generation = response.snapshot_generation;
+                total = response.total_units;
+            } else if (response.snapshot_generation != generation ||
+                       response.total_units != total) {
+                *error = "World changed during paginated observation; retry from a fresh snapshot";
+                return false;
+            }
             units->insert(units->end(), response.units,
                           response.units + response.returned_units);
             offset += response.returned_units;
@@ -1726,6 +1796,8 @@ private:
                            std::vector<c3agent::UnitState> *resources,
                            std::string *error) {
         uint32_t offset = 0;
+        uint64_t generation = 0;
+        uint32_t total = 0;
         for (int page = 0; page < 8; ++page) {
             c3agent::Command command = {};
             command.type = c3agent::CMD_OBSERVE_RESOURCES;
@@ -1734,6 +1806,14 @@ private:
             command.limit = c3agent::MAX_RESPONSE_UNITS;
             c3agent::Response response = {};
             if (!request(&command, &response, error)) return false;
+            if (page == 0) {
+                generation = response.snapshot_generation;
+                total = response.total_units;
+            } else if (response.snapshot_generation != generation ||
+                       response.total_units != total) {
+                *error = "Resources changed during paginated observation; retry from a fresh snapshot";
+                return false;
+            }
             resources->insert(resources->end(), response.units,
                               response.units + response.returned_units);
             offset += response.returned_units;
@@ -2461,16 +2541,26 @@ static bool build_tool_command(const std::string &name, const Json *args,
         else if (scope == "own_and_visible_enemies") command->scope = c3agent::SCOPE_OWN_AND_VISIBLE_ENEMIES;
         else { *error = "scope must be own, visible_enemies, or own_and_visible_enemies"; return false; }
         double offset = 0, limit = c3agent::MAX_RESPONSE_UNITS;
+        double expected_generation = 0;
         if (!number_arg(args, "offset", &offset, false, error) ||
-            !number_arg(args, "limit", &limit, false, error)) return false;
+            !number_arg(args, "limit", &limit, false, error) ||
+            !number_arg(args, "expected_snapshot_generation",
+                        &expected_generation, false, error)) return false;
         if (!_finite(offset) || !_finite(limit) || offset < 0 ||
             offset > UINT32_MAX || floor(offset) != offset ||
-            limit < 1 || limit > c3agent::MAX_RESPONSE_UNITS || floor(limit) != limit) {
-            *error = "offset must be non-negative and limit must be 1..192";
+            limit < 1 || limit > c3agent::MAX_RESPONSE_UNITS || floor(limit) != limit ||
+            !_finite(expected_generation) || expected_generation < 0 ||
+            expected_generation > UINT32_MAX || floor(expected_generation) != expected_generation) {
+            *error = "offset and expected_snapshot_generation must be non-negative integers; limit must be 1..192";
+            return false;
+        }
+        if (offset > 0 && expected_generation == 0) {
+            *error = "expected_snapshot_generation is required when offset is greater than zero";
             return false;
         }
         command->offset = (uint32_t)offset;
         command->limit = (uint32_t)limit;
+        command->flags = (uint32_t)expected_generation;
         return true;
     }
     if (name == "observe_resources") {
@@ -2721,7 +2811,7 @@ static std::string tools_json() {
 {"name":"poll_events","description":"Poll the engine's eight-slot UI notification buffer plus persistent famine, mercenary rebellion, resource income/upkeep, recent attack alarms, and the synthetic enemy_army_approaching early warning derived only from currently fog-visible enemy orders. Call every 3-5 real seconds because ordinary UI messages live about eight seconds; repeated active messages keep the same event_key for deduplication.","inputSchema":{"type":"object","additionalProperties":false,"properties":{}}},
 {"name":"territory_status","description":"Query the engine's exact peace-time scan-grid ownership rule for a world position. safe_during_peace is the same check used by the game to decide whether crossing or constructing there is lethal.","inputSchema":{"type":"object","additionalProperties":false,"required":["x","z"],"properties":{"x":{"type":"number"},"z":{"type":"number"}}}},
 {"name":"execute_batch","description":"Execute up to 32 allow-listed MCP operations sequentially in one call and return every native result in order. Use this for precomputed opening steps and independent macro orders; handles are not substituted between steps, and the simulation keeps running.","inputSchema":{"type":"object","additionalProperties":false,"required":["commands"],"properties":{"commands":{"type":"array","minItems":1,"maxItems":32,"items":{"type":"object","additionalProperties":false,"required":["name","arguments"],"properties":{"name":{"type":"string"},"arguments":{"type":"object"}}}},"stop_on_error":{"type":"boolean","default":true}}}},
-{"name":"observe_units","description":"Read a paginated live snapshot. Enemy units are returned only while currently visible through fog of war. The game keeps running during observation.","inputSchema":{"type":"object","additionalProperties":false,"properties":{"scope":{"type":"string","enum":["own","visible_enemies","own_and_visible_enemies"],"default":"own_and_visible_enemies"},"offset":{"type":"integer","minimum":0,"default":0},"limit":{"type":"integer","minimum":1,"maximum":192,"default":192}}}},
+{"name":"observe_units","description":"Read one atomic page of a live snapshot. Enemy units are returned only while currently visible through fog of war. Pass the first page's snapshot_generation as expected_snapshot_generation on every later page; cross-frame pagination is rejected instead of silently merging simulation states.","inputSchema":{"type":"object","additionalProperties":false,"properties":{"scope":{"type":"string","enum":["own","visible_enemies","own_and_visible_enemies"],"default":"own_and_visible_enemies"},"offset":{"type":"integer","minimum":0,"default":0},"limit":{"type":"integer","minimum":1,"maximum":192,"default":192},"expected_snapshot_generation":{"type":"integer","minimum":0,"maximum":4294967295,"default":0}}}},
 {"name":"observe_resources","description":"Find currently fog-visible food, wood, stone, gold, iron, and coal nodes around a world position while the simulation keeps running.","inputSchema":{"type":"object","additionalProperties":false,"required":["x","z"],"properties":{"x":{"type":"number"},"z":{"type":"number"},"radius":{"type":"number","exclusiveMinimum":0,"maximum":500,"default":80},"offset":{"type":"integer","minimum":0,"default":0},"limit":{"type":"integer","minimum":1,"maximum":192,"default":192}}}},
 {"name":"available_options","description":"List the normal build or production options, current access state, costs, and build time for one owned worker or production building.","inputSchema":{"type":"object","additionalProperties":false,"required":["producer_handle"],"properties":{"producer_handle":{"type":"integer","minimum":1}}}},
 {"name":"available_upgrades","description":"List the normal research options, localized names, effects, access state, costs, and duration for one owned research building.","inputSchema":{"type":"object","additionalProperties":false,"required":["building_handle"],"properties":{"building_handle":{"type":"integer","minimum":1}}}},
@@ -2870,7 +2960,7 @@ static void process_request(const Json &request) {
         if (requested && requested->type == Json::STRING) protocol = requested->string;
         send_result(*id, "{\"protocolVersion\":" + json_quote(protocol) +
             ",\"capabilities\":{\"tools\":{\"listChanged\":false}},"
-            "\"serverInfo\":{\"name\":\"c3agent\",\"version\":\"0.20.0\"},"
+            "\"serverInfo\":{\"name\":\"c3agent\",\"version\":\"0.25.0\"},"
             "\"instructions\":\"Controls an already running Cossacks 3 live match without pausing it. Every strategic action must follow the explicit chain: immediate goal, blocker, feasible alternatives, fastest profitable resolution, action, observed verification. The DLL is an atomic bridge. The external microcontroller is a deterministic executor, never a strategist: select economic/free Peasant mode explicitly and submit an exact dependency graph of build/research/produce/set_rally steps with queue_plan. Independent steps may run concurrently. The agent remains responsible for selecting every building, Mine, upgrade, unit, rally target, and resource transition.\"}");
         return;
     }
@@ -3042,54 +3132,67 @@ static void process_request(const Json &request) {
                          json_quote(error) + "}", true);
         return;
     }
+    if (name->string == "observe_units" && command.flags != 0 &&
+        response.error_code == c3agent::C3A_OK &&
+        response.snapshot_generation != command.flags) {
+        std::ostringstream stale;
+        stale << "{\"ok\":false,\"error\":\"stale_snapshot\""
+              << ",\"message\":\"Requested generation is not the current immutable snapshot; restart at offset 0\""
+              << ",\"expected_snapshot_generation\":" << command.flags
+              << ",\"actual_snapshot_generation\":"
+              << response.snapshot_generation << '}';
+        send_tool_result(*id, stale.str(), true);
+        return;
+    }
     if (name->string == "poll_events" &&
         response.error_code == c3agent::C3A_OK) {
-        c3agent::Response own_response = {};
-        c3agent::Response enemy_response = {};
+        std::vector<c3agent::UnitState> own_buildings;
+        std::vector<c3agent::UnitState> enemy_combat_units;
         std::string observation_error;
-        auto collect_threat_units = [&](uint32_t scope, bool buildings,
-                                        c3agent::Response *collected) {
+        auto collect_threat_world = [&]() {
             uint32_t offset = 0;
-            uint32_t selected = 0;
+            uint64_t generation = 0;
+            uint32_t total = 0;
             bool complete = true;
             for (;;) {
                 c3agent::Command page_command = {};
                 page_command.type = c3agent::CMD_OBSERVE;
-                page_command.scope = scope;
+                page_command.scope = c3agent::SCOPE_OWN_AND_VISIBLE_ENEMIES;
                 page_command.offset = offset;
                 page_command.limit = c3agent::MAX_RESPONSE_UNITS;
                 c3agent::Response page = {};
                 if (!g_runtime.request(&page_command, &page, &observation_error) ||
                     page.error_code != c3agent::C3A_OK) return false;
+                if (offset == 0) {
+                    generation = page.snapshot_generation;
+                    total = page.total_units;
+                } else if (page.snapshot_generation != generation ||
+                           page.total_units != total) {
+                    complete = false;
+                }
                 for (uint32_t i = 0; i < page.returned_units; ++i) {
                     const c3agent::UnitState &unit = page.units[i];
-                    bool keep = buildings
-                        ? (unit.flags & c3agent::UNIT_BUILDING) != 0
-                        : (unit.flags & c3agent::UNIT_BUILDING) == 0 &&
-                          unit.usage != 23;
-                    if (!keep) continue;
-                    if (selected < c3agent::MAX_RESPONSE_UNITS)
-                        collected->units[selected] = unit;
-                    else
-                        complete = false;
-                    ++selected;
+                    if (!(unit.flags & c3agent::UNIT_ENEMY) &&
+                        (unit.flags & c3agent::UNIT_BUILDING))
+                        own_buildings.push_back(unit);
+                    else if ((unit.flags & c3agent::UNIT_ENEMY) &&
+                             !(unit.flags & c3agent::UNIT_BUILDING) &&
+                             unit.usage != 23)
+                        enemy_combat_units.push_back(unit);
                 }
                 offset += page.returned_units;
                 if (!page.returned_units || offset >= page.total_units) break;
             }
-            collected->returned_units = selected < c3agent::MAX_RESPONSE_UNITS
-                ? selected : c3agent::MAX_RESPONSE_UNITS;
-            collected->total_units = complete ? collected->returned_units
-                                              : selected;
-            return true;
+            return complete;
         };
-        bool own_ok = collect_threat_units(c3agent::SCOPE_OWN, true,
-                                           &own_response);
-        bool enemy_ok = collect_threat_units(c3agent::SCOPE_VISIBLE_ENEMIES,
-                                             false, &enemy_response);
-        if (own_ok && enemy_ok)
-            populate_approaching_enemy(
-                &response, own_response, enemy_response);
+        bool threat_scan_ok = collect_threat_world();
+        if (threat_scan_ok)
+            populate_approaching_enemy_from_units(
+                &response,
+                own_buildings.empty() ? nullptr : own_buildings.data(),
+                own_buildings.size(),
+                enemy_combat_units.empty() ? nullptr : enemy_combat_units.data(),
+                enemy_combat_units.size(), true);
         else
             response.approaching_enemy_scan_complete = 0;
 
@@ -3237,12 +3340,16 @@ int main(int argc, char **argv) {
         economy_before.game_time = 100.0f;
         economy_before.total_peasants = 50;
         economy_before.owned_buildings = 12;
+        economy_before.owned_functional_buildings = 10;
+        economy_before.owned_houses = 2;
         economy_before.owned_mines = 5;
         update_asset_loss(&economy_before);
         c3agent::Response economy_after = economy_before;
         economy_after.game_time = 101.0f;
         economy_after.total_peasants = 40;
         economy_after.owned_buildings = 10;
+        economy_after.owned_functional_buildings = 8;
+        economy_after.owned_houses = 2;
         economy_after.owned_mines = 4;
         update_asset_loss(&economy_after);
         if (!economy_after.asset_loss_or_capture_active ||
@@ -3250,6 +3357,30 @@ int main(int argc, char **argv) {
             economy_after.recent_lost_buildings != 2 ||
             economy_after.recent_lost_mines != 1) {
             std::cerr << "c3agent self-test FAILED: asset-loss alert\n";
+            return 1;
+        }
+        g_asset_loss = AssetLossTracker();
+        c3agent::Response palisade_before = economy_after;
+        palisade_before.game_time = 200.0f;
+        palisade_before.owned_buildings = 20;
+        palisade_before.owned_walls = 10;
+        update_asset_loss(&palisade_before);
+        c3agent::Response palisade_after = palisade_before;
+        palisade_after.game_time = 201.0f;
+        palisade_after.owned_buildings = 13;
+        palisade_after.owned_walls = 3;
+        update_asset_loss(&palisade_after);
+        if (palisade_after.asset_loss_or_capture_active ||
+            palisade_after.recent_lost_buildings != 0) {
+            std::cerr << "c3agent self-test FAILED: wall loss changed strategic building delta\n";
+            return 1;
+        }
+        c3agent::UnitState wall = {};
+        wall.flags = c3agent::UNIT_BUILDING | c3agent::UNIT_STRUCTURE_WALL;
+        if (strcmp(structure_class_name(wall.flags), "wall") != 0 ||
+            strcmp(alarm_category_name(1), "combat_contact") != 0 ||
+            strcmp(alarm_category_name(3), "own_asset_under_attack") != 0) {
+            std::cerr << "c3agent self-test FAILED: structure/alarm classification\n";
             return 1;
         }
         c3agent::Response events = {};

@@ -9,7 +9,7 @@
 namespace c3agent {
 
 static const uint32_t PROTOCOL_MAGIC = 0x33474143u; // "CAG3"
-static const uint32_t PROTOCOL_VERSION = 20;
+static const uint32_t PROTOCOL_VERSION = 25;
 static const uint32_t MAX_COMMAND_HANDLES = 256;
 static const uint32_t MAX_RESPONSE_UNITS = 192;
 static const uint32_t MAX_RESPONSE_PLAYERS = 8;
@@ -86,6 +86,11 @@ enum UnitFlags : uint32_t {
     UPGRADE_DONE = 1u << 6,
     UPGRADE_IN_PROGRESS = 1u << 7,
     UPGRADE_ENABLED = 1u << 8,
+    UNIT_STRUCTURE_HOUSE = 1u << 9,
+    UNIT_STRUCTURE_WALL = 1u << 10,
+    UNIT_STRUCTURE_GATE = 1u << 11,
+    UNIT_STRUCTURE_FIELD = 1u << 12,
+    UNIT_STRUCTURE_FUNCTIONAL = 1u << 13,
 };
 
 enum UnitActivity : int32_t {
@@ -219,6 +224,7 @@ struct Response {
     uint32_t total_units;
     uint32_t returned_units;
     uint32_t offset;
+    uint64_t snapshot_generation;
     uint32_t accepted_handles;
     int32_t result_handle;
     int32_t result_resource_type;
@@ -236,6 +242,16 @@ struct Response {
     int32_t owned_buildings;
     int32_t visible_enemy_units;
     int32_t visible_enemy_buildings;
+    int32_t owned_functional_buildings;
+    int32_t owned_houses;
+    int32_t owned_walls;
+    int32_t owned_gates;
+    int32_t owned_fields;
+    int32_t visible_enemy_functional_buildings;
+    int32_t visible_enemy_houses;
+    int32_t visible_enemy_walls;
+    int32_t visible_enemy_gates;
+    int32_t visible_enemy_fields;
     int32_t owned_mines;
     int32_t mine_workers;
     int32_t mine_capacity;
@@ -289,7 +305,7 @@ static_assert(sizeof(UnitState) == 188, "c3agent UnitState wire size changed");
 static_assert(sizeof(PlayerState) == 32, "c3agent PlayerState wire size changed");
 static_assert(sizeof(QueueState) == 84, "c3agent QueueState wire size changed");
 static_assert(sizeof(EventState) == 204, "c3agent EventState wire size changed");
-static_assert(sizeof(Response) == 46680, "c3agent Response wire size changed");
+static_assert(sizeof(Response) == 46728, "c3agent Response wire size changed");
 
 inline void make_pipe_name(uint32_t pid, char *out, uint32_t out_size) {
     if (!out || out_size == 0) return;

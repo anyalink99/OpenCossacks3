@@ -46,6 +46,21 @@ static float g_last_rate_game_time = 0.0f;
 static bool g_have_rate_sample = false;
 static ULONGLONG g_last_control_enforce_ms = 0;
 
+struct ObservationCache {
+    bool valid = false;
+    uint32_t scope = 0;
+    int32_t player_handle = 0;
+    uint64_t generation = 0;
+    float x = 0.0f;
+    float z = 0.0f;
+    float radius = 0.0f;
+    int32_t resources[6] = {};
+    std::vector<c3agent::UnitState> units;
+};
+
+static ObservationCache g_unit_snapshot;
+static ObservationCache g_resource_snapshot;
+
 struct MainThreadEvalRequest {
     const char *delphi;
     DWORD seh_code;
@@ -809,6 +824,10 @@ static std::string build_observe_script(const c3agent::Command &command,
     uint32_t limit = command.limit;
     if (!limit || limit > c3agent::MAX_RESPONSE_UNITS)
         limit = c3agent::MAX_RESPONSE_UNITS;
+    // Offset zero captures the complete filtered registry in one simulation-
+    // thread evaluation. Later pages are served from the immutable native
+    // cache and never run this script again.
+    if (command.offset == 0) limit = 0x7fffffffu;
     // The observation program is intentionally self-contained. Keep enough
     // room for the full source: truncating DWS here produces a silent compile
     // failure in the game and looks like an IPC timeout to the MCP client.
@@ -852,7 +871,16 @@ static std::string build_observe_script(const c3agent::Command &command,
         "if (matchCount>=%lu) and (emitted<%lu) then begin "
         "pobj := _unit_GetTObj(hnd); if pobj<>nil then begin "
         "unitFlags := 0; if GetGameObjectVisibleByHandle(hnd) then unitFlags := unitFlags+1; "
-        "unitFlags := unitFlags+2; if gObjProp[TObj(pobj).cid][TObj(pobj).id].bbuilding then unitFlags := unitFlags+4; "
+        "unitFlags := unitFlags+2; if gObjProp[TObj(pobj).cid][TObj(pobj).id].bbuilding then begin "
+        "unitFlags := unitFlags+4; if gObjProp[TObj(pobj).cid][TObj(pobj).id].usage=gc_obj_usage_field then unitFlags := unitFlags+4096 "
+        "else if gObjProp[TObj(pobj).cid][TObj(pobj).id].usage=gc_obj_usage_farm then unitFlags := unitFlags+512 "
+        "else if (gObjProp[TObj(pobj).cid][TObj(pobj).id].usage=gc_obj_usage_weakwall) or "
+        "(gObjProp[TObj(pobj).cid][TObj(pobj).id].usage=gc_obj_usage_hardwall) then begin "
+        "if (gObjProp[TObj(pobj).cid][TObj(pobj).id].sid='ukrwga') or "
+        "(gObjProp[TObj(pobj).cid][TObj(pobj).id].sid='eursga') or "
+        "(gObjProp[TObj(pobj).cid][TObj(pobj).id].sid='russga') or "
+        "(gObjProp[TObj(pobj).cid][TObj(pobj).id].sid='tursga') "
+        "then unitFlags := unitFlags+2048 else unitFlags := unitFlags+1024; end else unitFlags := unitFlags+8192; end; "
         "if TObj(pobj).bbuilt then unitFlags := unitFlags+8; if enemyObj then unitFlags := unitFlags+16; "
         "maxhp := gPlayer[TObj(pobj).pl].objbase[TObj(pobj).cid][TObj(pobj).id].maxhp; "
         "ordType := TObj(pobj).orders[0].itype; ordTarget := TObj(pobj).orders[0].info.trg; "
@@ -893,6 +921,7 @@ static std::string build_resource_script(const c3agent::Command &command,
     uint32_t limit = command.limit;
     if (!limit || limit > c3agent::MAX_RESPONSE_UNITS)
         limit = c3agent::MAX_RESPONSE_UNITS;
+    if (command.offset == 0) limit = 0x7fffffffu;
     char source[8192];
     std::string path = pascal_path(result_path);
     _snprintf_s(source, sizeof(source), _TRUNCATE,
@@ -1010,10 +1039,12 @@ static std::string build_macro_script(const char *result_path) {
         "var fs, myPlHnd, myPlInd, plInd, plHnd, goCount, i, hnd, flags, "
         "popCap, totalPeasants, idlePeasants, gatheringPeasants, buildingPeasants, "
         "ownedUnits, ownedBuildings, enemyUnits, enemyBuildings, ownedMines, "
+        "ownedFunctional, ownedHouses, ownedWalls, ownedGates, ownedFields, "
+        "enemyFunctional, enemyHouses, enemyWalls, enemyGates, enemyFields, usage, "
         "mineWorkers, mineCapacity, baseCapacity, cap, insideCount, playerCount, resType, "
         "foodWorkers, woodWorkers, stoneWorkers, goldWorkers, ironWorkers, coalWorkers, "
         "famineInt, rebellionInt, peaceModeInt, peaceRemainingMs : Integer; "
-        "var pobj, pInside : Pointer; var enemyObj, visibleObj : Boolean; begin "
+        "var pobj, pInside : Pointer; var enemyObj, visibleObj : Boolean; var sid : String; begin "
         "fs := OpenFileWrite('%s'); myPlHnd := GetPlayerHandleInterfaceIO(); "
         "myPlInd := GetPlayerIndexByHandle(myPlHnd); playerCount := 0; "
         "if (myPlInd>=0) and (myPlInd<gc_MaxPlayerCount) then begin "
@@ -1030,8 +1061,15 @@ static std::string build_macro_script(const char *result_path) {
         "for i := 0 to goCount-1 do begin hnd := GetGameObjectHandleByIndex(i, myPlHnd); "
         "pobj := _unit_GetTObj(hnd); if pobj<>nil then begin "
         "if gObjProp[TObj(pobj).cid][TObj(pobj).id].bbuilding then begin "
-        "ownedBuildings := ownedBuildings+1; "
-        "if gObjProp[TObj(pobj).cid][TObj(pobj).id].usage=gc_obj_usage_mine then begin "
+        "ownedBuildings := ownedBuildings+1; usage := gObjProp[TObj(pobj).cid][TObj(pobj).id].usage; "
+        "sid := gObjProp[TObj(pobj).cid][TObj(pobj).id].sid; "
+        "if usage=gc_obj_usage_field then ownedFields := ownedFields+1 "
+        "else if usage=gc_obj_usage_farm then ownedHouses := ownedHouses+1 "
+        "else if (usage=gc_obj_usage_weakwall) or (usage=gc_obj_usage_hardwall) then begin "
+        "if (sid='ukrwga') or (sid='eursga') or (sid='russga') or (sid='tursga') "
+        "then ownedGates := ownedGates+1 else ownedWalls := ownedWalls+1; end "
+        "else ownedFunctional := ownedFunctional+1; "
+        "if usage=gc_obj_usage_mine then begin "
         "ownedMines := ownedMines+1; baseCapacity := gObjProp[TObj(pobj).cid][TObj(pobj).id].peasantabsorber; "
         "cap := baseCapacity+TObj(pobj).individual.addpeasantabsorber; "
         "mineCapacity := mineCapacity+cap; pInside := _misc_GetObjectArgData(hnd, gc_argunit_inside); "
@@ -1064,8 +1102,15 @@ static std::string build_macro_script(const char *result_path) {
         "for i := 0 to goCount-1 do begin hnd := GetGameObjectHandleByIndex(i, plHnd); "
         "pobj := _unit_GetTObj(hnd); if pobj<>nil then begin visibleObj := (not GetFOWEnable()) or "
         "(GetFOWLOSData(GetGameObjectPositionXByHandle(hnd), GetGameObjectPositionZByHandle(hnd))>0); "
-        "if visibleObj then begin if gObjProp[TObj(pobj).cid][TObj(pobj).id].bbuilding "
-        "then enemyBuildings := enemyBuildings+1 else enemyUnits := enemyUnits+1; end; end; end; end; end; "
+        "if visibleObj then begin if gObjProp[TObj(pobj).cid][TObj(pobj).id].bbuilding then begin "
+        "enemyBuildings := enemyBuildings+1; usage := gObjProp[TObj(pobj).cid][TObj(pobj).id].usage; "
+        "sid := gObjProp[TObj(pobj).cid][TObj(pobj).id].sid; "
+        "if usage=gc_obj_usage_field then enemyFields := enemyFields+1 "
+        "else if usage=gc_obj_usage_farm then enemyHouses := enemyHouses+1 "
+        "else if (usage=gc_obj_usage_weakwall) or (usage=gc_obj_usage_hardwall) then begin "
+        "if (sid='ukrwga') or (sid='eursga') or (sid='russga') or (sid='tursga') "
+        "then enemyGates := enemyGates+1 else enemyWalls := enemyWalls+1; end "
+        "else enemyFunctional := enemyFunctional+1; end else enemyUnits := enemyUnits+1; end; end; end; end; end; "
         "famineInt := 0; if gPlayer[myPlInd].bfamine then famineInt := 1; "
         "rebellionInt := 0; if gPlayer[myPlInd].brebellion then rebellionInt := 1; "
         "peaceModeInt := 0; peaceRemainingMs := 0; if gbool_peacemode then begin "
@@ -1088,6 +1133,8 @@ static std::string build_macro_script(const char *result_path) {
         "IntToStr(foodWorkers)+'|'+IntToStr(woodWorkers)+'|'+IntToStr(stoneWorkers)+'|'+IntToStr(goldWorkers)+'|' +"
         "IntToStr(ironWorkers)+'|'+IntToStr(coalWorkers)+'|'+IntToStr(ownedUnits)+'|'+IntToStr(ownedBuildings)+'|' +"
         "IntToStr(enemyUnits)+'|'+IntToStr(enemyBuildings)+'|' +"
+        "IntToStr(ownedFunctional)+'|'+IntToStr(ownedHouses)+'|'+IntToStr(ownedWalls)+'|'+IntToStr(ownedGates)+'|'+IntToStr(ownedFields)+'|' +"
+        "IntToStr(enemyFunctional)+'|'+IntToStr(enemyHouses)+'|'+IntToStr(enemyWalls)+'|'+IntToStr(enemyGates)+'|'+IntToStr(enemyFields)+'|' +"
         "IntToStr(ownedMines)+'|'+IntToStr(mineWorkers)+'|'+IntToStr(mineCapacity)+'|' +"
         "IntToStr(not gPlayer[myPlInd].res[gc_resource_type_food])+'|'+IntToStr(not gPlayer[myPlInd].res[gc_resource_type_wood])+'|' +"
         "IntToStr(not gPlayer[myPlInd].res[gc_resource_type_stone])+'|'+IntToStr(not gPlayer[myPlInd].res[gc_resource_type_gold])+'|' +"
@@ -1903,7 +1950,7 @@ static bool parse_observation(const std::vector<std::string> &records,
                 response->resource_consumption[r] = to_int(f[14 + r]);
             response->peace_mode = to_int(f[20]);
             response->peace_time_remaining = fixed_to_float(f[21]);
-        } else if (f[0] == "M" && f.size() >= 32) {
+        } else if (f[0] == "M" && f.size() >= 42) {
             response->game_time = fixed_to_float(f[1]);
             response->player_handle = to_int(f[2]);
             response->player_index = to_int(f[3]);
@@ -1921,11 +1968,21 @@ static bool parse_observation(const std::vector<std::string> &records,
             response->owned_buildings = to_int(f[19]);
             response->visible_enemy_units = to_int(f[20]);
             response->visible_enemy_buildings = to_int(f[21]);
-            response->owned_mines = to_int(f[22]);
-            response->mine_workers = to_int(f[23]);
-            response->mine_capacity = to_int(f[24]);
+            response->owned_functional_buildings = to_int(f[22]);
+            response->owned_houses = to_int(f[23]);
+            response->owned_walls = to_int(f[24]);
+            response->owned_gates = to_int(f[25]);
+            response->owned_fields = to_int(f[26]);
+            response->visible_enemy_functional_buildings = to_int(f[27]);
+            response->visible_enemy_houses = to_int(f[28]);
+            response->visible_enemy_walls = to_int(f[29]);
+            response->visible_enemy_gates = to_int(f[30]);
+            response->visible_enemy_fields = to_int(f[31]);
+            response->owned_mines = to_int(f[32]);
+            response->mine_workers = to_int(f[33]);
+            response->mine_capacity = to_int(f[34]);
             for (int r = 0; r < 6; ++r)
-                response->resources[r] = to_int(f[25 + r]);
+                response->resources[r] = to_int(f[35 + r]);
             response->total_units =
                 (uint32_t)(response->owned_units + response->owned_buildings);
             summary = true;
@@ -1940,7 +1997,48 @@ static bool parse_observation(const std::vector<std::string> &records,
             return false;
         }
     }
+    if (summary)
+        response->snapshot_generation =
+            (uint64_t)(response->game_time * 1000.0f + 0.5f);
     return summary;
+}
+
+static void collect_snapshot_units(const std::vector<std::string> &records,
+                                   char marker,
+                                   std::vector<c3agent::UnitState> *units) {
+    units->clear();
+    for (size_t i = 0; i < records.size(); ++i) {
+        if (records[i].size() < 2 || records[i][0] != marker ||
+            records[i][1] != '|') continue;
+        c3agent::Response item = {};
+        std::vector<std::string> one(1, records[i]);
+        parse_observation(one, &item);
+        if (item.returned_units == 1) units->push_back(item.units[0]);
+    }
+}
+
+static bool fill_snapshot_page(const ObservationCache &cache,
+                               const c3agent::Command &command,
+                               c3agent::Response *response) {
+    if (!cache.valid || cache.player_handle != response->player_handle ||
+        command.offset > cache.units.size()) return false;
+    uint32_t limit = command.limit;
+    if (!limit || limit > c3agent::MAX_RESPONSE_UNITS)
+        limit = c3agent::MAX_RESPONSE_UNITS;
+    size_t remaining = cache.units.size() - command.offset;
+    uint32_t returned = remaining < limit ? (uint32_t)remaining : limit;
+    if (returned)
+        memcpy(response->units, cache.units.data() + command.offset,
+               returned * sizeof(c3agent::UnitState));
+    response->offset = command.offset;
+    response->returned_units = returned;
+    response->total_units = (uint32_t)cache.units.size();
+    response->snapshot_generation = cache.generation;
+    response->game_time = (float)cache.generation / 1000.0f;
+    memcpy(response->resources, cache.resources, sizeof(cache.resources));
+    response->error_code = c3agent::C3A_OK;
+    strcpy_s(response->message, "Immutable observation snapshot page returned");
+    return true;
 }
 
 static bool parse_action(const std::vector<std::string> &records,
@@ -2019,6 +2117,26 @@ static void execute_eval_command(const c3agent::Command &command,
                       "c3agent controls single-player matches only");
         return;
     }
+    if (command.type == c3agent::CMD_OBSERVE && command.offset > 0) {
+        if (!g_unit_snapshot.valid || g_unit_snapshot.scope != command.scope ||
+            !fill_snapshot_page(g_unit_snapshot, command, response)) {
+            fail_response(response, c3agent::C3A_ERR_BAD_COMMAND,
+                          "Unit snapshot expired; restart observation at offset 0");
+        }
+        return;
+    }
+    if (command.type == c3agent::CMD_OBSERVE_RESOURCES && command.offset > 0) {
+        bool same_query = g_resource_snapshot.valid &&
+            g_resource_snapshot.x == command.x &&
+            g_resource_snapshot.z == command.z &&
+            g_resource_snapshot.radius == command.radius;
+        if (!same_query ||
+            !fill_snapshot_page(g_resource_snapshot, command, response)) {
+            fail_response(response, c3agent::C3A_ERR_BAD_COMMAND,
+                          "Resource snapshot expired; restart observation at offset 0");
+        }
+        return;
+    }
     char result_path[MAX_PATH];
     if (!make_result_path(command.request_id, result_path,
                           sizeof(result_path))) {
@@ -2070,7 +2188,9 @@ static void execute_eval_command(const c3agent::Command &command,
                      command.type == c3agent::CMD_GET_MACRO_STATUS ||
                      command.type == c3agent::CMD_GET_EVENTS ||
                      command.type == c3agent::CMD_GET_QUEUES)
-                  ? 3000 : 2000;
+                  ? ((command.type == c3agent::CMD_OBSERVE ||
+                      command.type == c3agent::CMD_OBSERVE_RESOURCES) ? 5000 : 3000)
+                  : 2000;
     if (!read_completed_result(result_path, &raw, timeout)) {
         fail_response(response, c3agent::C3A_ERR_EVAL_TIMEOUT,
                       "The live game command timed out");
@@ -2094,8 +2214,42 @@ static void execute_eval_command(const c3agent::Command &command,
         command.type == c3agent::CMD_GET_QUEUES) {
         response->offset = command.offset;
         ok = parse_observation(records, response);
+        if (ok && command.type == c3agent::CMD_OBSERVE && command.offset == 0) {
+            collect_snapshot_units(records, 'U', &g_unit_snapshot.units);
+            if (g_unit_snapshot.units.size() != response->total_units) {
+                ok = false;
+                g_unit_snapshot.valid = false;
+            } else {
+                g_unit_snapshot.valid = true;
+                g_unit_snapshot.scope = command.scope;
+                g_unit_snapshot.player_handle = response->player_handle;
+                g_unit_snapshot.generation = response->snapshot_generation;
+                memcpy(g_unit_snapshot.resources, response->resources,
+                       sizeof(g_unit_snapshot.resources));
+                ok = fill_snapshot_page(g_unit_snapshot, command, response);
+            }
+        } else if (ok && command.type == c3agent::CMD_OBSERVE_RESOURCES &&
+                   command.offset == 0) {
+            collect_snapshot_units(records, 'R', &g_resource_snapshot.units);
+            if (g_resource_snapshot.units.size() != response->total_units) {
+                ok = false;
+                g_resource_snapshot.valid = false;
+            } else {
+                g_resource_snapshot.valid = true;
+                g_resource_snapshot.player_handle = response->player_handle;
+                g_resource_snapshot.generation = response->snapshot_generation;
+                memcpy(g_resource_snapshot.resources, response->resources,
+                       sizeof(g_resource_snapshot.resources));
+                g_resource_snapshot.x = command.x;
+                g_resource_snapshot.z = command.z;
+                g_resource_snapshot.radius = command.radius;
+                ok = fill_snapshot_page(g_resource_snapshot, command, response);
+            }
+        }
         if (ok) {
-            strcpy_s(response->message, "Live observation captured");
+            if (command.type != c3agent::CMD_OBSERVE &&
+                command.type != c3agent::CMD_OBSERVE_RESOURCES)
+                strcpy_s(response->message, "Live observation captured");
         }
     } else {
         ok = parse_action(records, response);

@@ -1,4 +1,4 @@
-# C3Agent protocol v20
+# C3Agent protocol v25
 
 Документ описывает внутренний контракт между `c3agent.exe` и
 `agent_controller.dll`. Публичный клиент использует MCP JSON-RPC; бинарные
@@ -28,14 +28,14 @@ Named pipe локальный, имеет один instance и не предна
 Источник истины — [`c3agent_protocol.h`](c3agent_protocol.h). Все структуры
 `#pragma pack(push, 1)`, little-endian, фиксированного размера:
 
-| Структура | v20 size | Назначение |
+| Структура | v25 size | Назначение |
 |---|---:|---|
 | `Command` | 1152 | тип операции, bounded handles, координаты, SID и параметры |
 | `UnitState` | 188 | один объект наблюдения |
 | `PlayerState` | 32 | игрок/команда/исход |
 | `QueueState` | 84 | слот производства или исследования |
 | `EventState` | 204 | штатное UI-уведомление |
-| `Response` | 46680 | header, macro/simulation/threat/loss telemetry и bounded payload arrays |
+| `Response` | 46728 | header, snapshot/macro/simulation/threat/loss telemetry и bounded payload arrays |
 
 Каждый message содержит magic `CAG3`, `version`, полный `size` и `request_id`.
 Несовпадение любого поля является protocol mismatch; структуры не расширяются
@@ -70,10 +70,26 @@ Named pipe локальный, имеет один instance и не предна
 означает принятие запуска, а не окончание генерации: клиент опрашивает
 `session_state` до `game_mode=1` и ненулевого `own_units`.
 
-## Threat telemetry v20
+## Snapshot integrity and structure classes v25
 
-При `poll_events` внешний EXE объединяет `CMD_GET_EVENTS` с двумя bounded
-`CMD_OBSERVE`: собственные объекты и видимые враги. Он выбирает собственный
+Кждый `CMD_OBSERVE` с offset 0 атомарно обходит весь выбранный реестр
+на simulation thread, сохраняет immutable snapshot в DLL и возвращает
+`snapshot_generation`, равный игровому
+времени атомарной DWS-страницы в миллисекундах. Публичный
+`observe_units` принимает `expected_snapshot_generation` для второй и
+последующих страниц. Игра может продолжаться: все страницы всё равно берутся
+из одного кэша. `stale_snapshot` возвращается, если клиент передал токен другого
+снимка или кэш был заменён новым offset-0 запросом.
+
+`UnitState.flags` классифицирует строения как functional building, House,
+wall, gate или field. `macro_status` считает эти категории отдельно;
+потеря секций стены не выдаётся за разрушение экономической базы.
+
+## Threat telemetry v25
+
+При `poll_events` внешний EXE объединяет `CMD_GET_EVENTS` с одним immutable
+`CMD_OBSERVE` общего scope, содержащим собственные объекты и видимых врагов одного кадра.
+Он выбирает собственный
 завершённый ГЦ как центр базы, исключает здания и крестьян противника и
 проверяет приказы `move`, `patrol`, `attackpoint`, `continueattackpoint` и
 `attackobj`. Приказ считается направленным к базе, если его цель как минимум на
@@ -82,12 +98,17 @@ Named pipe локальный, имеет один instance и не предна
 хранит историю или стратегию.
 
 `Response` передаёт число таких видимых боевых юнитов, позицию ближайшего,
-дистанцию до базы, флаг прямого приказа атаки и полноту bounded scan. MCP публикует
+дистанцию до базы, флаг прямого приказа атаки и полноту scan. MCP публикует
 `enemy_army_approaching`, когда видна группа от трёх юнитов, хотя бы один имеет
 прямой приказ атаки либо ближайший находится не дальше 35 клеток. Это раннее
 предупреждение, а не штатный сигнал уже нанесённого урона.
 
-## Simulation telemetry v20
+Alarm ID 1/2 публикуется как `combat_contact` / `capture_contact`,
+а ID 3/4 — как `own_asset_under_attack` / `own_asset_captured`. Так бой у
+вражеского частокола не помечается как атака на нашу базу, но и не
+теряется как незначащее событие.
+
+## Simulation telemetry v25
 
 Базовая часть каждого `Response` содержит:
 

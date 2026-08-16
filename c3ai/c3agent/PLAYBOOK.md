@@ -337,6 +337,28 @@ produced, and the resource bottleneck for that plan.
 - If one production building has an expensive scaled cost, consider another
   type of queue before trading heavily just to force the original plan.
 
+## Nation-specific openings
+
+Universal economic rules do not imply a universal military build. Select a
+nation profile only after verifying its actual building costs, access rules,
+training times, and unit roster.
+
+### Russia: early Pikeman mass
+
+- A demonstrated Russian opening completes three Town Halls before 2:00 while
+  adding four Russian Barracks by roughly 3:30. All Town Halls run infinite
+  Peasants and all four Barracks run infinite Pikemen immediately.
+- This is a Russia-specific way to buy early military mass cheaply. Do not copy
+  the fixed four-Barracks/Pikeman count to nations where the next Barracks is
+  expensive, prerequisites differ, or a Stable/Diplomatic Center supplies a
+  better marginal queue.
+- Continue economic scaling during the mass: occupy nearby Mines before their
+  upgrades, place forest Storehouses before assigning the main Wood workforce,
+  and add Stables, Diplomatic Center, and artillery before peace expires when
+  resources support them.
+- Palisade is useful staging and map-control infrastructure in this profile, but
+  report its segments separately from fields and functional buildings.
+
 ## Combat and victory
 
 - Poll threats throughout peace time and combat; peace prevents some hostile

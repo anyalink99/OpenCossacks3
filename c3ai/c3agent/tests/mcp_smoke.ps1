@@ -64,7 +64,7 @@ $messages = @($lines | ForEach-Object { $_ | ConvertFrom-Json })
 if ($messages[0].result.serverInfo.name -ne 'c3agent') {
     throw 'initialize response has the wrong server name'
 }
-if ($messages[0].result.serverInfo.version -ne '0.20.0') {
+if ($messages[0].result.serverInfo.version -ne '0.25.0') {
     throw 'initialize response has the wrong server version'
 }
 if (@($messages[1].result.tools).Count -lt 30) {
@@ -73,6 +73,10 @@ if (@($messages[1].result.tools).Count -lt 30) {
 $toolNames = @($messages[1].result.tools | ForEach-Object { $_.name })
 foreach ($requiredTool in @('simulation_status', 'set_simulation_control', 'start_skirmish', 'set_game_paused', 'macro_status', 'economy_micro_status', 'stop_economy_micro', 'set_peasant_mode', 'queue_building', 'queue_plan', 'clear_plan', 'clear_build_queue', 'poll_events', 'territory_status', 'execute_batch', 'observe_queues', 'build_near', 'build_mine', 'fill_mine', 'assist_construction', 'optimize_peasants', 'cancel_production')) {
     if ($requiredTool -notin $toolNames) { throw "tools/list is missing $requiredTool" }
+}
+$observeTool = $messages[1].result.tools | Where-Object { $_.name -eq 'observe_units' }
+if ($null -eq $observeTool.inputSchema.properties.expected_snapshot_generation) {
+    throw 'observe_units does not expose snapshot consistency'
 }
 if ($null -eq $messages[2].result) { throw 'ping did not return a result' }
 if (-not $messages[3].result.isError) {
