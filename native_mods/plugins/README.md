@@ -8,6 +8,7 @@
 
 | Plugin | Что делает | Конфиг |
 |---|---|---|
+| [`anticheat`](anticheat/README.md) | Защита от злоумышленников, которые вторгаются в идущий матч | `[anticheat] enabled=0/1`; логирование: `log_kills`, `log_roster`, `log_allow`, `log_system` |
 | [`give_resources`](give_resources/) | Заливает кастомное количество ресурсов всем игрокам при старте каждого матча | `[give_resources] amount=N enabled=0/1` |
 
 ## Как написать новый плагин
