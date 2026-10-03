@@ -42,6 +42,7 @@ function AABBContainsAABB(const Main, Test: TAABB): TSpaceContains; // @addr $00
 function AABBContainsBSphere(const Main: TAABB; const Test: TBSphere): TSpaceContains; // @addr $004C5608
 function BSphereContainsAABB(const Main: TBSphere; const Test: TAABB): TSpaceContains; // @addr $004C5628
 function ClipToAABB(const Vector: TAffineVector; const BB: TAABB): TAffineVector; // @addr $004C5720 @ida "void __usercall $name(void *Vector@<eax>, void *BB@<edx>, void *Dest@<ecx>);"
+function BBIntersectsRay(const BB: THmgBoundingBox; const Origin, Target: TAffineVector): Boolean; // @addr $004C5798
 procedure ExchangeAABBYZ(var BB: TAABB); // @addr $004C5A50
 implementation
 { @routine $004C4D90 SetPlanBB }
@@ -284,6 +285,37 @@ begin
   if Result[2] > BB.Max[2] then Result[2] := BB.Max[2];
 end;
 { @end $004C5720 }
+{ @routine $004C5798 BBIntersectsRay }
+function BBIntersectsRay(const BB: THmgBoundingBox; const Origin, Target: TAffineVector): Boolean;
+var Front, Back: array[0..3] of TAffineVector;
+    Direction: TAffineVector;
+    I: Integer;
+begin
+  Direction := VectorSubtract3(Target, Origin);
+  NormalizeVector3(Direction);
+  for I := 0 to 3 do
+  begin
+    Front[I] := AffineVectorFromVector(BB[I]);
+    Back[I] := AffineVectorFromVector(BB[I+4]);
+  end;
+  if RayCastTriangleIntersect(VectorMake(Origin), VectorMake(Direction), Front[0], Front[1], Front[2]) then
+  begin Result := True; Exit; end;
+  if RayCastTriangleIntersect(VectorMake(Origin), VectorMake(Direction), Front[0], Front[2], Front[3]) then
+  begin Result := True; Exit; end;
+  if RayCastTriangleIntersect(VectorMake(Origin), VectorMake(Direction), Back[0], Back[1], Back[2]) then
+  begin Result := True; Exit; end;
+  if RayCastTriangleIntersect(VectorMake(Origin), VectorMake(Direction), Back[0], Back[2], Back[3]) then
+  begin Result := True; Exit; end;
+  for I := 0 to 3 do
+  begin
+    if RayCastTriangleIntersect(VectorMake(Origin), VectorMake(Direction), Front[I], Front[(I+1) mod 4], Back[I]) then
+    begin Result := True; Exit; end;
+    if RayCastTriangleIntersect(VectorMake(Origin), VectorMake(Direction), Back[I], Back[(I+1) mod 4], Front[(I+1) mod 4]) then
+    begin Result := True; Exit; end;
+  end;
+  Result := False;
+end;
+{ @end $004C5798 }
 { @routine $004C5A50 ExchangeAABBYZ }
 procedure ExchangeAABBYZ(var BB: TAABB);
 var Temp: Single;
