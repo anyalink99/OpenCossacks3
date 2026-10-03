@@ -625,7 +625,21 @@ impl<'a> Emitter<'a> {
             }
         }
         let members = self.member_bodies.get(&key).cloned().unwrap_or_default();
-        for (member, d) in members {
+        // Class declaration order controls the dynamic-dispatch table. Method
+        // implementation order is independent and must not reorder that table.
+        let mut ordered_members = Vec::new();
+        for method in methods(d)? {
+            let member = string(&method.data,"method_name");
+            if let Some((name,body)) = members.iter().find(|(name,_)| name.eq_ignore_ascii_case(member)) {
+                ordered_members.push((name.clone(),body.clone()));
+            }
+        }
+        for (name,body) in &members {
+            if !ordered_members.iter().any(|(member,_)| member.eq_ignore_ascii_case(name)) {
+                ordered_members.push((name.clone(),body.clone()));
+            }
+        }
+        for (member, d) in ordered_members {
             if d.kind == "class" && implemented.contains(&member.to_lowercase()) {
                 continue;
             }

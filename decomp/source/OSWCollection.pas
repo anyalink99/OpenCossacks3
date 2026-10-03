@@ -132,13 +132,15 @@ end;
 { @routine $004C458C TOSWCollectionItem_MoveTo }
 procedure TOSWCollectionItem.MoveTo(NewIndex: Integer);
 var
-  OldIndex: Integer;
+  OldIndex, ListCount: Integer;
 begin
   if FOwner <> nil then
   begin
     OldIndex := FOwner.FList.IndexOf(Self);
     if NewIndex < 0 then NewIndex := 0;
-    if FOwner.FList.Count <= NewIndex then NewIndex := FOwner.FList.Count - 1;
+    ListCount := FOwner.FList.Count;
+    if ListCount <= NewIndex then
+      NewIndex := ListCount - 1;
     if NewIndex <> Index then
     begin
       FOwner.FList.Delete(OldIndex);
@@ -532,6 +534,8 @@ begin
   Result := FOwner;
 end;
 { @end $004C49BC }
+// @unit-initialization $004C4D88
+// @unit-finalization $004C4D3C
 initialization
 finalization
   if Assigned(CollectionItemClasses) then

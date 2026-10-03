@@ -44,13 +44,23 @@ pub fn select(project: &Project, selectors: &[String]) -> Result<Vec<Selection>>
             entry: None,
         });
     }
-    if selectors.is_empty() {
-        return Ok(available);
-    }
     let entries = unit_entries::entries(project)?
         .into_iter()
         .map(|e| (e.name().to_lowercase(), e))
         .collect::<BTreeMap<_, _>>();
+    // Explicitly annotated compiler-generated unit entries are recovered code,
+    // not merely opt-in selectors. Include them in a full fresh comparison.
+    for entry in entries.values() {
+        ensure!(!available.iter().any(|body| body.address == entry.address),
+            "Unit entry overlaps a declared recovered body at {:#x}",entry.address);
+        available.push(Selection {
+            address:entry.address,name:entry.name(),unit:entry.unit.clone(),
+            source:entry.source.clone(),program:false,entry:Some(entry.clone()),
+        });
+    }
+    if selectors.is_empty() {
+        return Ok(available);
+    }
     let mut selected = indexmap::IndexMap::new();
     for selector in selectors {
         let path = Path::new(selector);
@@ -362,6 +372,9 @@ pub fn command(
         "source_inputs":source_inputs,
         "settings_sha256":format!("{:x}",Sha256::digest(serde_json::to_vec(&project.settings)?)),
         "library_catalog_sha256":format!("{:x}",Sha256::digest(serde_json::to_vec(&project.library.data)?)),
+        "linked_addresses":results.linked.iter().map(|(rebuilt,native)|json!({
+            "rebuilt":rebuilt,"native":native
+        })).collect::<Vec<_>>(),
         "functions":results.rows.iter().map(|(unit,address,comparison)|json!({
             "unit":unit,"address":address,"comparison":comparison
         })).collect::<Vec<_>>()

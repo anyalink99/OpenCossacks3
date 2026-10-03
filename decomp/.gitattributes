@@ -1,0 +1,10 @@
+# Evidence records hash compiler inputs byte-for-byte. Keep checkouts stable
+# across Windows and Unix instead of silently converting their line endings.
+*.pas text eol=lf
+*.dpr text eol=lf
+*.inc text eol=lf
+*.rs text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.toml text eol=lf
+*.json text eol=lf

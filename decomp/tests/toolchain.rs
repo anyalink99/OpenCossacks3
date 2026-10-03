@@ -21,21 +21,29 @@ type
   TBase = class // @size 4
   protected
     function GetOwner: Pointer; dynamic; // @addr $1000
+    function GetOther: Pointer; dynamic; // @addr $1010
   end;
   TChild = class(TBase) // @size 8
   private
     FName: AnsiString; // @offset 4
   protected
     function GetOwner: Pointer; override; // @addr $1100
+    function GetOther: Pointer; override; // @addr $1110
   public
     function ReadName: AnsiString; // @addr $1200
   published
     property Name: AnsiString read FName;
   end;
 implementation
+{ @routine $1010 TBase_GetOther }
+function TBase.GetOther: Pointer; begin Result := nil; end;
+{ @end $1010 }
 { @routine $1000 TBase_GetOwner }
 function TBase.GetOwner: Pointer; begin Result := nil; end;
 { @end $1000 }
+{ @routine $1110 TChild_GetOther }
+function TChild.GetOther: Pointer; begin Result := Self; end;
+{ @end $1110 }
 { @routine $1100 TChild_GetOwner }
 function TChild.GetOwner: Pointer; begin Result := Self; end;
 { @end $1100 }
@@ -52,6 +60,49 @@ end.
     assert!(text.contains("protected\n  function GetOwner: Pointer; dynamic;"));
     assert!(text.contains("protected\n  function GetOwner: Pointer; override;"));
     assert!(text.contains("published\n  property Name: AnsiString read FName;"));
+    let interface = text.split_once("implementation").unwrap().0;
+    for class in ["TBase = class", "TChild = class"] {
+        let declaration = interface.split_once(class).unwrap().1.split_once("end;").unwrap().0;
+        assert!(declaration.find("function GetOwner").unwrap() < declaration.find("function GetOther").unwrap());
+    }
+    assert!(text.contains("TBase.ClassName;") && text.contains("TChild.ClassName;"));
+    let layout = fixture.0.join("layout");
+    Emitter::new(&mut project)?.write_units(&layout, false)?;
+    let text = fs::read_to_string(layout.join("Owners.pas"))?;
+    assert!(!text.contains("LinkRecoveredTypes"));
+    Ok(())
+}
+
+#[test]
+fn annotated_unit_entries_participate_in_default_matching() -> Result<()> {
+    let fixture = Fixture::new("unit-entry-selection")?;
+    fs::write(fixture.0.join("source/State.pas"), r#"unit State;
+interface
+procedure Tick; // @addr $1000
+implementation
+{ @routine $1000 Tick }
+procedure Tick; begin end;
+{ @end $1000 }
+// @unit-initialization $1100
+// @unit-finalization $1200
+initialization
+finalization
+end.
+"#)?;
+    let project = Project::open(&fixture.0)?;
+    let selected = session::select(&project, &[])?;
+    assert_eq!(selected.len(), 3);
+    for section in ["initialization", "finalization"] {
+        assert!(selected.iter().any(|s| s.name == format!("State.{section}") && s.entry.is_some()));
+        let explicit = session::select(&project, &[format!("State.{section}")])?;
+        assert_eq!(explicit.len(), 1);
+        assert!(explicit[0].entry.is_some());
+    }
+    assert_eq!(session::select(&project, &[fixture.0.join("source/State.pas").to_string_lossy().into_owned()])?.len(), 3);
+    let text = fs::read_to_string(fixture.0.join("source/State.pas"))?;
+    fs::write(fixture.0.join("source/State.pas"), text.replace("$1100", "$1000"))?;
+    let project = Project::open(&fixture.0)?;
+    assert!(session::select(&project, &[]).is_err());
     Ok(())
 }
 impl Fixture {
@@ -160,6 +211,7 @@ fn generated_units_preserve_initializers_and_source_ownership() -> Result<()> {
     fs::write(
         fixture.0.join("source/State.pas"),
         include_str!("delphi/initialized_globals/State.pas")
+            .replace("\r\n", "\n")
             .replace(
                 "function ReadState: Cardinal;\nbegin",
                 "function ReadState: Cardinal;\nvar Cossacks: record Value: Cardinal; end;\nbegin",
@@ -235,7 +287,7 @@ begin ProgramHelper; end.
     assert!(!generated.contains("CossacksSupport"));
     assert!(!generated.contains("SysUtils"));
     assert!(!generated.contains("Math"));
-    assert!(!generated.contains("uses Cossacks;"));
+    assert!(!generated.contains("uses Cossacks;"), "{generated}");
     assert!(generated.contains("Value is Expected") && generated.contains("Value is LocalClass"));
     assert!(generated.contains("TObject.ClassName;"));
     assert!(

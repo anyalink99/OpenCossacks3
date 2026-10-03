@@ -376,7 +376,7 @@ impl Emitter<'_> {
             }
             // An is/as operand may be a class-reference variable. Only type
             // names can be referenced by the unit-level retention procedure.
-            let tested_classes = source
+            let mut tested_classes = source
                 .tested_classes
                 .iter()
                 .filter(|name| {
@@ -385,7 +385,20 @@ impl Emitter<'_> {
                         .types
                         .contains_key(&name.to_lowercase())
                 })
-                .collect::<Vec<_>>();
+                .cloned()
+                .collect::<BTreeSet<_>>();
+            // A workbench can reference only instance method addresses, which
+            // D7 retains without their concrete class VMT. Retain the class as
+            // well when it owns recovered bodies so its ABI can be verified.
+            // The final game must obtain these references from its real callers.
+            if retain_all {
+                for declaration in self.project.compiler.types.values().filter(|d| {
+                    d.kind == "class" && owner(d) == own &&
+                    self.member_bodies.get(&d.name.to_lowercase()).is_some_and(|b| !b.is_empty())
+                }) {
+                    tested_classes.insert(declaration.name.clone());
+                }
+            }
             if !tested_classes.is_empty() {
                 let anchor = "LinkRecoveredTypes";
                 unit.interface.push(format!("procedure {anchor};"));
