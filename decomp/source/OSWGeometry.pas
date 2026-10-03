@@ -57,7 +57,410 @@ procedure NormalizeQuaternion(var Quaternion: TQuaternion); // @addr $004A5E10
 function QuaternionToMatrix(Quaternion: TQuaternion): TMatrix; // @addr $004A5F08 @ida "void __usercall $name(void *Quaternion@<eax>, void *Dest@<edx>);"
 function VectorNorm3(const Vector: TAffineVector): Single; // @addr $004A3264
 procedure ScaleVectorScalar(var Vector: TAffineVector; const Factor: Single); // @addr $004A35D4
+procedure VectorSubtract3Into(const A, B: TAffineVector; var Dest: TAffineVector); // @addr $004A2520
+function VectorDot3(const A, B: TAffineVector): Single; // @addr $004A29D0
+function VectorScale3(const Vector: TAffineVector; Factor: Single): TAffineVector; // @addr $004A368C @ida "void __usercall $name(void *Vector@<eax>, float Factor, void *Dest@<edx>);"
+function VectorAdd3(const A, B: TAffineVector): TAffineVector; // @addr $004A2338 @ida "void __usercall $name(void *A@<eax>, void *B@<edx>, void *Dest@<ecx>);"
+function VectorDistance3(const A, B: TAffineVector): Single; // @addr $004A3910
+procedure SegmentSegmentClosestPoint(const S0Start, S0Stop, S1Start, S1Stop: TAffineVector; var Closest0, Closest1: TAffineVector); // @addr $004A5B0C
+function SegmentSegmentDistance(const S0Start, S0Stop, S1Start, S1Stop: TAffineVector): Single; // @addr $004A5D98
+function PointLineClosestPoint(const Point, LinePoint, LineDirection: TAffineVector): TAffineVector; // @addr $004A597C @ida "void __usercall $name(void *Point@<eax>, void *LinePoint@<edx>, void *LineDirection@<ecx>, void *Dest);"
+function PointLineDistance(const Point, LinePoint, LineDirection: TAffineVector): Single; // @addr $004A59E8
+function PointSegmentClosestPoint(const Point, SegmentStart, SegmentStop: TAffineVector): TAffineVector; // @addr $004A5A20 @ida "void __usercall $name(void *Point@<eax>, void *SegmentStart@<edx>, void *SegmentStop@<ecx>, void *Dest);"
+function PointSegmentDistance(const Point, SegmentStart, SegmentStop: TAffineVector): Single; // @addr $004A5AD4
+procedure VectorSubtract4Into(const A, B: TVector; var Dest: TVector); // @addr $004A25C4
+function PointProject(const Point, Origin, Direction: TVector): Single; // @addr $004A2A40
+function VectorDistanceSquared4(const A, B: TVector): Single; // @addr $004A396C
+function PlaneEvaluatePoint(const Plane, Point: TVector): Single; // @addr $004A5810
+procedure CombineVector4(var Dest: TVector; const Vector: TVector; var Factor: Single); // @addr $004A280C
+function RayCastPlaneIntersect(const RayStart, RayVector, PlanePoint, PlaneNormal: TVector; IntersectPoint: PVector = nil): Boolean; // @addr $004A74DC
+function RayCastSphereIntersect(const RayStart, RayVector, SphereCenter: TVector; const SphereRadius: Single; var Intersect1, Intersect2: TVector): Integer; // @addr $004A76EC
+function IntersectLinePlane(const Point, Direction, Plane: TVector; IntersectPoint: PVector = nil): Integer; // @addr $004A7BE0
 implementation
+{ @routine $004A25C4 VectorSubtract4Into }
+procedure VectorSubtract4Into(const A, B: TVector; var Dest: TVector);
+asm
+  TEST vSIMD, 1
+  JZ @@FPU
+  MOVQ MM0, [EAX]
+  DB $0F,$0F,$02,$9A // PFSUB MM0, [EDX]
+  MOVQ [ECX], MM0
+  MOVQ MM1, [EAX+8]
+  DB $0F,$0F,$4A,$08,$9A // PFSUB MM1, [EDX+8]
+  MOVQ [ECX+8], MM1
+  DB $0F,$0E // FEMMS
+  RET
+@@FPU:
+  FLD DWORD PTR [EAX]
+  FSUB DWORD PTR [EDX]
+  FSTP DWORD PTR [ECX]
+  FLD DWORD PTR [EAX+4]
+  FSUB DWORD PTR [EDX+4]
+  FSTP DWORD PTR [ECX+4]
+  FLD DWORD PTR [EAX+8]
+  FSUB DWORD PTR [EDX+8]
+  FSTP DWORD PTR [ECX+8]
+  FLD DWORD PTR [EAX+12]
+  FSUB DWORD PTR [EDX+12]
+  FSTP DWORD PTR [ECX+12]
+end;
+{ @end $004A25C4 }
+{ @routine $004A2A40 PointProject }
+function PointProject(const Point, Origin, Direction: TVector): Single;
+asm
+  FLD DWORD PTR [EAX]
+  FSUB DWORD PTR [EDX]
+  FMUL DWORD PTR [ECX]
+  FLD DWORD PTR [EAX+4]
+  FSUB DWORD PTR [EDX+4]
+  FMUL DWORD PTR [ECX+4]
+  FADDP ST(1), ST(0)
+  FLD DWORD PTR [EAX+8]
+  FSUB DWORD PTR [EDX+8]
+  FMUL DWORD PTR [ECX+8]
+  FADDP ST(1), ST(0)
+end;
+{ @end $004A2A40 }
+{ @routine $004A396C VectorDistanceSquared4 }
+function VectorDistanceSquared4(const A, B: TVector): Single;
+asm
+  // The native homogeneous overload intentionally ignores W.
+  FLD DWORD PTR [EAX]
+  FSUB DWORD PTR [EDX]
+  FMUL ST(0), ST(0)
+  FLD DWORD PTR [EAX+4]
+  FSUB DWORD PTR [EDX+4]
+  FMUL ST(0), ST(0)
+  FADDP ST(1), ST(0)
+  FLD DWORD PTR [EAX+8]
+  FSUB DWORD PTR [EDX+8]
+  FMUL ST(0), ST(0)
+  FADDP ST(1), ST(0)
+end;
+{ @end $004A396C }
+{ @routine $004A5810 PlaneEvaluatePoint }
+function PlaneEvaluatePoint(const Plane, Point: TVector): Single;
+asm
+  FLD DWORD PTR [EAX]
+  FMUL DWORD PTR [EDX]
+  FLD DWORD PTR [EAX+4]
+  FMUL DWORD PTR [EDX+4]
+  FADDP ST(1), ST(0)
+  FLD DWORD PTR [EAX+8]
+  FMUL DWORD PTR [EDX+8]
+  FADDP ST(1), ST(0)
+  FLD DWORD PTR [EAX+12]
+  FADDP ST(1), ST(0)
+end;
+{ @end $004A5810 }
+{ @routine $004A280C CombineVector4 }
+procedure CombineVector4(var Dest: TVector; const Vector: TVector; var Factor: Single);
+asm
+  TEST vSIMD, 1
+  JZ @@FPU
+  MOVD MM2, [ECX]
+  PUNPCKLDQ MM2, MM2
+  MOVQ MM0, [EDX]
+  DB $0F,$0F,$C2,$B4 // PFMUL MM0, MM2
+  DB $0F,$0F,$00,$9E // PFADD MM0, [EAX]
+  MOVQ [EAX], MM0
+  MOVQ MM1, [EDX+8]
+  DB $0F,$0F,$CA,$B4 // PFMUL MM1, MM2
+  DB $0F,$0F,$48,$08,$9E // PFADD MM1, [EAX+8]
+  MOVQ [EAX+8], MM1
+  DB $0F,$0E // FEMMS
+  RET
+@@FPU:
+  FLD DWORD PTR [EDX]
+  FMUL DWORD PTR [ECX]
+  FADD DWORD PTR [EAX]
+  FSTP DWORD PTR [EAX]
+  FLD DWORD PTR [EDX+4]
+  FMUL DWORD PTR [ECX]
+  FADD DWORD PTR [EAX+4]
+  FSTP DWORD PTR [EAX+4]
+  FLD DWORD PTR [EDX+8]
+  FMUL DWORD PTR [ECX]
+  FADD DWORD PTR [EAX+8]
+  FSTP DWORD PTR [EAX+8]
+  FLD DWORD PTR [EDX+12]
+  FMUL DWORD PTR [ECX]
+  FADD DWORD PTR [EAX+12]
+  FSTP DWORD PTR [EAX+12]
+end;
+{ @end $004A280C }
+{ @routine $004A74DC RayCastPlaneIntersect }
+function RayCastPlaneIntersect(const RayStart, RayVector, PlanePoint, PlaneNormal: TVector; IntersectPoint: PVector): Boolean;
+var Offset: TVector;
+    T, D: Single;
+begin
+  D := VectorDot4(RayVector, PlaneNormal);
+  Result := (D > EPSILON2) or (D < -EPSILON2);
+  if Result and Assigned(IntersectPoint) then begin
+    VectorSubtract4Into(PlanePoint, RayStart, Offset);
+    D := 1/D;
+    T := VectorDot4(Offset, PlaneNormal)*D;
+    if T > 0 then
+      VectorCombine(RayStart, RayVector, T, IntersectPoint^)
+    else
+      Result := False;
+  end;
+end;
+{ @end $004A74DC }
+{ @routine $004A76EC RayCastSphereIntersect }
+function RayCastSphereIntersect(const RayStart, RayVector, SphereCenter: TVector; const SphereRadius: Single; var Intersect1, Intersect2: TVector): Integer;
+var Projection, D2: Single;
+    Bits: Integer;
+    ProjectedPoint: TVector;
+begin
+  Projection := PointProject(SphereCenter, RayStart, RayVector);
+  VectorCombine(RayStart, RayVector, Projection, ProjectedPoint);
+  D2 := SphereRadius*SphereRadius - VectorDistanceSquared4(SphereCenter, ProjectedPoint);
+  // Preserve the native signed bit-pattern tests, including their behaviour
+  // for negative zero and non-finite values; do not replace with D2 >= 0.
+  Bits := PInteger(@D2)^;
+  if Bits >= 0 then begin
+    if Bits = 0 then begin
+      if PInteger(@Projection)^ > 0 then begin
+        VectorCombine(RayStart, RayVector, Projection, Intersect1);
+        Result := 1;
+        Exit;
+      end;
+    end else if Bits > 0 then begin
+      D2 := Sqrt(D2);
+      if Projection >= D2 then begin
+        VectorCombine(RayStart, RayVector, Projection-D2, Intersect1);
+        VectorCombine(RayStart, RayVector, Projection+D2, Intersect2);
+        Result := 2;
+        Exit;
+      end else if Projection+D2 >= 0 then begin
+        VectorCombine(RayStart, RayVector, Projection+D2, Intersect1);
+        Result := 1;
+        Exit;
+      end;
+    end;
+  end;
+  Result := 0;
+end;
+{ @end $004A76EC }
+{ @routine $004A7BE0 IntersectLinePlane }
+function IntersectLinePlane(const Point, Direction, Plane: TVector; IntersectPoint: PVector): Integer;
+var A, B: Extended;
+    T: Single;
+begin
+  A := VectorDot4(Plane, Direction);
+  B := PlaneEvaluatePoint(Plane, Point);
+  if A = 0 then begin
+    if B = 0 then
+      Result := -1
+    else
+      Result := 0;
+  end else begin
+    if Assigned(IntersectPoint) then begin
+      T := -B/A;
+      IntersectPoint^ := Point;
+      CombineVector4(IntersectPoint^, Direction, T);
+    end;
+    Result := 1;
+  end;
+end;
+{ @end $004A7BE0 }
+{ @routine $004A2520 VectorSubtract3Into }
+procedure VectorSubtract3Into(const A, B: TAffineVector; var Dest: TAffineVector);
+asm
+  FLD DWORD PTR [EAX]
+  FSUB DWORD PTR [EDX]
+  FSTP DWORD PTR [ECX]
+  FLD DWORD PTR [EAX+4]
+  FSUB DWORD PTR [EDX+4]
+  FSTP DWORD PTR [ECX+4]
+  FLD DWORD PTR [EAX+8]
+  FSUB DWORD PTR [EDX+8]
+  FSTP DWORD PTR [ECX+8]
+end;
+{ @end $004A2520 }
+{ @routine $004A29D0 VectorDot3 }
+function VectorDot3(const A, B: TAffineVector): Single;
+asm
+  FLD DWORD PTR [EAX]
+  FMUL DWORD PTR [EDX]
+  FLD DWORD PTR [EAX+4]
+  FMUL DWORD PTR [EDX+4]
+  FADDP ST(1), ST(0)
+  FLD DWORD PTR [EAX+8]
+  FMUL DWORD PTR [EDX+8]
+  FADDP ST(1), ST(0)
+end;
+{ @end $004A29D0 }
+{ @routine $004A368C VectorScale3 }
+function VectorScale3(const Vector: TAffineVector; Factor: Single): TAffineVector;
+asm
+  FLD DWORD PTR [EAX]
+  FMUL Factor
+  FSTP DWORD PTR [EDX]
+  FLD DWORD PTR [EAX+4]
+  FMUL Factor
+  FSTP DWORD PTR [EDX+4]
+  FLD DWORD PTR [EAX+8]
+  FMUL Factor
+  FSTP DWORD PTR [EDX+8]
+end;
+{ @end $004A368C }
+{ @routine $004A2338 VectorAdd3 }
+function VectorAdd3(const A, B: TAffineVector): TAffineVector;
+asm
+  FLD DWORD PTR [EAX]
+  FADD DWORD PTR [EDX]
+  FSTP DWORD PTR [ECX]
+  FLD DWORD PTR [EAX+4]
+  FADD DWORD PTR [EDX+4]
+  FSTP DWORD PTR [ECX+4]
+  FLD DWORD PTR [EAX+8]
+  FADD DWORD PTR [EDX+8]
+  FSTP DWORD PTR [ECX+8]
+end;
+{ @end $004A2338 }
+{ @routine $004A3910 VectorDistance3 }
+function VectorDistance3(const A, B: TAffineVector): Single;
+asm
+  FLD DWORD PTR [EAX]
+  FSUB DWORD PTR [EDX]
+  FMUL ST(0), ST(0)
+  FLD DWORD PTR [EAX+4]
+  FSUB DWORD PTR [EDX+4]
+  FMUL ST(0), ST(0)
+  FADDP ST(1), ST(0)
+  FLD DWORD PTR [EAX+8]
+  FSUB DWORD PTR [EDX+8]
+  FMUL ST(0), ST(0)
+  FADDP ST(1), ST(0)
+  FSQRT
+end;
+{ @end $004A3910 }
+{ @routine $004A5B0C SegmentSegmentClosestPoint }
+procedure SegmentSegmentClosestPoint(const S0Start, S0Stop, S1Start, S1Stop: TAffineVector; var Closest0, Closest1: TAffineVector);
+const SmallNumber = 0.000000001;
+var
+  U, V, W: TAffineVector;
+  A, B, C, D, E, Denominator, SC, SN, SD, TC, TN, TD: Single;
+begin
+  VectorSubtract3Into(S0Stop, S0Start, U);
+  VectorSubtract3Into(S1Stop, S1Start, V);
+  VectorSubtract3Into(S0Start, S1Start, W);
+  A := VectorDot3(U, U);
+  B := VectorDot3(U, V);
+  C := VectorDot3(V, V);
+  D := VectorDot3(U, W);
+  E := VectorDot3(V, W);
+  Denominator := A*C - B*B;
+  SD := Denominator;
+  TD := Denominator;
+  if Denominator < SmallNumber then begin
+    SN := 0;
+    SD := 1;
+    TN := E;
+    TD := C;
+  end else begin
+    SN := B*E - C*D;
+    TN := A*E - B*D;
+    if SN < 0 then begin
+      SN := 0;
+      TN := E;
+      TD := C;
+    end else if SN > SD then begin
+      SN := SD;
+      TN := E + B;
+      TD := C;
+    end;
+  end;
+  if TN < 0 then begin
+    TN := 0;
+    if -D < 0 then
+      SN := 0
+    else if -D > A then
+      SN := SD
+    else begin
+      SN := -D;
+      SD := A;
+    end;
+  end else if TN > TD then begin
+    TN := TD;
+    if -D + B < 0 then
+      SN := 0
+    else if -D + B > A then
+      SN := SD
+    else begin
+      SN := -D + B;
+      SD := A;
+    end;
+  end;
+  if Abs(SN) < SmallNumber then
+    SC := 0
+  else
+    SC := SN/SD;
+  if Abs(TN) < SmallNumber then
+    TC := 0
+  else
+    TC := TN/TD;
+  Closest0 := VectorAdd3(S0Start, VectorScale3(U, SC));
+  Closest1 := VectorAdd3(S1Start, VectorScale3(V, TC));
+end;
+{ @end $004A5B0C }
+{ @routine $004A5D98 SegmentSegmentDistance }
+function SegmentSegmentDistance(const S0Start, S0Stop, S1Start, S1Stop: TAffineVector): Single;
+var Closest0, Closest1: TAffineVector;
+begin
+  SegmentSegmentClosestPoint(S0Start, S0Stop, S1Start, S1Stop, Closest0, Closest1);
+  Result := VectorDistance3(Closest0, Closest1);
+end;
+{ @end $004A5D98 }
+{ @routine $004A597C PointLineClosestPoint }
+function PointLineClosestPoint(const Point, LinePoint, LineDirection: TAffineVector): TAffineVector;
+var Offset: TAffineVector;
+    Numerator, Denominator, Factor: Double;
+begin
+  Offset := VectorSubtract3(Point, LinePoint);
+  Numerator := VectorDot3(Offset, LineDirection);
+  Denominator := VectorDot3(LineDirection, LineDirection);
+  Factor := Numerator/Denominator;
+  Result := VectorAdd3(LinePoint, VectorScale3(LineDirection, Factor));
+end;
+{ @end $004A597C }
+{ @routine $004A59E8 PointLineDistance }
+function PointLineDistance(const Point, LinePoint, LineDirection: TAffineVector): Single;
+var Closest: TAffineVector;
+begin
+  Closest := PointLineClosestPoint(Point, LinePoint, LineDirection);
+  Result := VectorDistance3(Point, Closest);
+end;
+{ @end $004A59E8 }
+{ @routine $004A5A20 PointSegmentClosestPoint }
+function PointSegmentClosestPoint(const Point, SegmentStart, SegmentStop: TAffineVector): TAffineVector;
+var Offset, Direction: TAffineVector;
+    Numerator, Denominator, Factor: Double;
+begin
+  Direction := VectorSubtract3(SegmentStop, SegmentStart);
+  Offset := VectorSubtract3(Point, SegmentStart);
+  Numerator := VectorDot3(Offset, Direction);
+  Denominator := VectorDot3(Direction, Direction);
+  Factor := Numerator/Denominator;
+  // The game uses Double intermediates and an inline clamp, unlike the
+  // inspected library revision's Single intermediates and ClampValue call.
+  if Factor > 1 then
+    Factor := 1
+  else if Factor < 0 then
+    Factor := 0;
+  Result := VectorAdd3(SegmentStart, VectorScale3(Direction, Factor));
+end;
+{ @end $004A5A20 }
+{ @routine $004A5AD4 PointSegmentDistance }
+function PointSegmentDistance(const Point, SegmentStart, SegmentStop: TAffineVector): Single;
+var Closest: TAffineVector;
+begin
+  Closest := PointSegmentClosestPoint(Point, SegmentStart, SegmentStop);
+  Result := VectorDistance3(Point, Closest);
+end;
+{ @end $004A5AD4 }
 { @routine $004A3264 VectorNorm3 }
 function VectorNorm3(const Vector: TAffineVector): Single;
 asm
