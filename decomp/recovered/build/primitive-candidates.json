@@ -1,0 +1,3602 @@
+[
+  {
+    "name": "sub_004C0804",
+    "va": 4982788,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Byte;",
+      "body": "Result := $1;"
+    },
+    "native_sha256": "e18aacce29affcdddaa5f641ac1ec12552e0fe9d066e6408941b1792818b8619",
+    "file_offset": 785412
+  },
+  {
+    "name": "sub_004C15B8",
+    "va": 4986296,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 788920
+  },
+  {
+    "name": "sub_004C3D9C",
+    "va": 4996508,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := C3PU32(Cardinal(A) + $4)^;"
+    },
+    "native_sha256": "0c8ac313e7ca7a0625cd5bf5acef15732353176c9b3fb5902b78bb07726b6cd5",
+    "file_offset": 799132
+  },
+  {
+    "name": "sub_004C5CE0",
+    "va": 5004512,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Cardinal;",
+      "body": "Result := 0;"
+    },
+    "native_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+    "file_offset": 807136
+  },
+  {
+    "name": "sub_004C5CE4",
+    "va": 5004516,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Cardinal;",
+      "body": "Result := 0;"
+    },
+    "native_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+    "file_offset": 807140
+  },
+  {
+    "name": "sub_004C99EC",
+    "va": 5020140,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Cardinal;",
+      "body": "Result := 0;"
+    },
+    "native_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+    "file_offset": 822764
+  },
+  {
+    "name": "sub_004C9A0C",
+    "va": 5020172,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 822796
+  },
+  {
+    "name": "sub_004CACA0",
+    "va": 5024928,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := C3PU32(Cardinal(A) + $58)^;"
+    },
+    "native_sha256": "b14342b8e6b77354d50351a54b5755f11a2dfc82fe65a24dea3bd433b9341dc4",
+    "file_offset": 827552
+  },
+  {
+    "name": "sub_004CC3B0",
+    "va": 5030832,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Byte;",
+      "body": "Result := C3PU8(Cardinal(A) + $64)^;"
+    },
+    "native_sha256": "61214f16370bf376ee056d2664080bfac5cc9fd71dd9dcec9a6a4963e963c5d9",
+    "file_offset": 833456
+  },
+  {
+    "name": "sub_004CC514",
+    "va": 5031188,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Cardinal;",
+      "body": "Result := 0;"
+    },
+    "native_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+    "file_offset": 833812
+  },
+  {
+    "name": "sub_004CC5F8",
+    "va": 5031416,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 834040
+  },
+  {
+    "name": "sub_004CC720",
+    "va": 5031712,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 834336
+  },
+  {
+    "name": "sub_004CC724",
+    "va": 5031716,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 834340
+  },
+  {
+    "name": "sub_004CC728",
+    "va": 5031720,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Cardinal;",
+      "body": "Result := 0;"
+    },
+    "native_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+    "file_offset": 834344
+  },
+  {
+    "name": "sub_004CC738",
+    "va": 5031736,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Cardinal;",
+      "body": "Result := 0;"
+    },
+    "native_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+    "file_offset": 834360
+  },
+  {
+    "name": "sub_004CC784",
+    "va": 5031812,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 834436
+  },
+  {
+    "name": "sub_004CC790",
+    "va": 5031824,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 834448
+  },
+  {
+    "name": "sub_004CCB3C",
+    "va": 5032764,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Cardinal;",
+      "body": "Result := 0;"
+    },
+    "native_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+    "file_offset": 835388
+  },
+  {
+    "name": "sub_004CCB40",
+    "va": 5032768,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Cardinal;",
+      "body": "Result := 0;"
+    },
+    "native_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+    "file_offset": 835392
+  },
+  {
+    "name": "sub_004CCB44",
+    "va": 5032772,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Cardinal;",
+      "body": "Result := 0;"
+    },
+    "native_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+    "file_offset": 835396
+  },
+  {
+    "name": "sub_004CCB48",
+    "va": 5032776,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Cardinal;",
+      "body": "Result := 0;"
+    },
+    "native_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+    "file_offset": 835400
+  },
+  {
+    "name": "sub_004CCB4C",
+    "va": 5032780,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 835404
+  },
+  {
+    "name": "sub_004CCB50",
+    "va": 5032784,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 835408
+  },
+  {
+    "name": "sub_004CCB54",
+    "va": 5032788,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 835412
+  },
+  {
+    "name": "sub_004CCB58",
+    "va": 5032792,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 835416
+  },
+  {
+    "name": "sub_004CCB5C",
+    "va": 5032796,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 835420
+  },
+  {
+    "name": "sub_004CCB60",
+    "va": 5032800,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 835424
+  },
+  {
+    "name": "sub_004CCB64",
+    "va": 5032804,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 835428
+  },
+  {
+    "name": "sub_004CCB98",
+    "va": 5032856,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Byte;",
+      "body": "Result := $1;"
+    },
+    "native_sha256": "e18aacce29affcdddaa5f641ac1ec12552e0fe9d066e6408941b1792818b8619",
+    "file_offset": 835480
+  },
+  {
+    "name": "sub_004CCB9C",
+    "va": 5032860,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Byte;",
+      "body": "Result := $1;"
+    },
+    "native_sha256": "e18aacce29affcdddaa5f641ac1ec12552e0fe9d066e6408941b1792818b8619",
+    "file_offset": 835484
+  },
+  {
+    "name": "sub_004CCBA0",
+    "va": 5032864,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Byte;",
+      "body": "Result := $1;"
+    },
+    "native_sha256": "e18aacce29affcdddaa5f641ac1ec12552e0fe9d066e6408941b1792818b8619",
+    "file_offset": 835488
+  },
+  {
+    "name": "sub_004CD228",
+    "va": 5034536,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Byte;",
+      "body": "Result := $1;"
+    },
+    "native_sha256": "e18aacce29affcdddaa5f641ac1ec12552e0fe9d066e6408941b1792818b8619",
+    "file_offset": 837160
+  },
+  {
+    "name": "sub_004CEE64",
+    "va": 5041764,
+    "size": 7,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Byte;",
+      "body": "Result := C3PU8(Cardinal(A) + $B8)^;"
+    },
+    "native_sha256": "bb13c1fd6be4413fa1f359ebd0f92389e79a941eb81845e23940b39fb5ad02e2",
+    "file_offset": 844388
+  },
+  {
+    "name": "sub_004CF694",
+    "va": 5043860,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Cardinal;",
+      "body": "Result := 0;"
+    },
+    "native_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+    "file_offset": 846484
+  },
+  {
+    "name": "sub_004CF698",
+    "va": 5043864,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Cardinal;",
+      "body": "Result := 0;"
+    },
+    "native_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+    "file_offset": 846488
+  },
+  {
+    "name": "sub_004D1860",
+    "va": 5052512,
+    "size": 7,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := C3PU32(Cardinal(A) + $108)^;"
+    },
+    "native_sha256": "49f35a883eb526f1068112985ba252c4437723e9804543061bf6bc7d7fa411df",
+    "file_offset": 855136
+  },
+  {
+    "name": "sub_004D1868",
+    "va": 5052520,
+    "size": 7,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := C3PU32(Cardinal(A) + $10C)^;"
+    },
+    "native_sha256": "5182c335dd1529bd88a7e6233983d5a8f1af30b0a134f65f8e5285b89f57a02a",
+    "file_offset": 855144
+  },
+  {
+    "name": "sub_004D2BB0",
+    "va": 5057456,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 860080
+  },
+  {
+    "name": "sub_004D2BB4",
+    "va": 5057460,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 860084
+  },
+  {
+    "name": "sub_004D30F0",
+    "va": 5058800,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 861424
+  },
+  {
+    "name": "sub_004D5560",
+    "va": 5068128,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Cardinal;",
+      "body": "Result := 0;"
+    },
+    "native_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+    "file_offset": 870752
+  },
+  {
+    "name": "sub_004D5564",
+    "va": 5068132,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 870756
+  },
+  {
+    "name": "sub_004E0F54",
+    "va": 5115732,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 918356
+  },
+  {
+    "name": "sub_004E9BEC",
+    "va": 5151724,
+    "size": 4,
+    "template": {
+      "kind": "scalar_arithmetic",
+      "declaration": "function {name}(A: Cardinal): Cardinal;",
+      "body": "Result := A + $18;"
+    },
+    "native_sha256": "fde08a1f5faa778d3cbc914a1110b3e2bfd5f181ac18c99d91d3e09962e0c017",
+    "file_offset": 954348
+  },
+  {
+    "name": "sub_004EA108",
+    "va": 5153032,
+    "size": 6,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Cardinal;",
+      "body": "Result := $DE1;"
+    },
+    "native_sha256": "3034cabbaac5df2ee676717c9b3332609b4e5902a471e00f7342f2575f62c106",
+    "file_offset": 955656
+  },
+  {
+    "name": "sub_004EA124",
+    "va": 5153060,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 955684
+  },
+  {
+    "name": "sub_004EA128",
+    "va": 5153064,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Cardinal;",
+      "body": "Result := 0;"
+    },
+    "native_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+    "file_offset": 955688
+  },
+  {
+    "name": "sub_004EA250",
+    "va": 5153360,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 955984
+  },
+  {
+    "name": "sub_004EA2E8",
+    "va": 5153512,
+    "size": 6,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Cardinal;",
+      "body": "Result := $DE1;"
+    },
+    "native_sha256": "3034cabbaac5df2ee676717c9b3332609b4e5902a471e00f7342f2575f62c106",
+    "file_offset": 956136
+  },
+  {
+    "name": "sub_004EA2F0",
+    "va": 5153520,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 956144
+  },
+  {
+    "name": "sub_004EA308",
+    "va": 5153544,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 956168
+  },
+  {
+    "name": "sub_004EA3FC",
+    "va": 5153788,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := C3PU32(Cardinal(A) + $2C)^;"
+    },
+    "native_sha256": "230acf55c6b87c903b26f8fa5e4a3ce10122cd5c8c9d37b3138fb96eb17df33d",
+    "file_offset": 956412
+  },
+  {
+    "name": "sub_004EA41C",
+    "va": 5153820,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := C3PU32(Cardinal(A) + $30)^;"
+    },
+    "native_sha256": "b1f78350364b7ae92562dc63780855a9489afb11af33f4f82a0cfec8d5e39459",
+    "file_offset": 956444
+  },
+  {
+    "name": "sub_004EB550",
+    "va": 5158224,
+    "size": 6,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Cardinal;",
+      "body": "Result := $8513;"
+    },
+    "native_sha256": "25b0f570b086160b6ec13d6fcb7755bbba854018f090953e731ca58db9eb03e5",
+    "file_offset": 960848
+  },
+  {
+    "name": "sub_004EB68C",
+    "va": 5158540,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 961164
+  },
+  {
+    "name": "sub_004EB690",
+    "va": 5158544,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 961168
+  },
+  {
+    "name": "sub_004EB7E8",
+    "va": 5158888,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 961512
+  },
+  {
+    "name": "sub_004EB8E4",
+    "va": 5159140,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Cardinal;",
+      "body": "Result := 0;"
+    },
+    "native_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+    "file_offset": 961764
+  },
+  {
+    "name": "sub_004EB8E8",
+    "va": 5159144,
+    "size": 6,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Cardinal;",
+      "body": "Result := $3E8;"
+    },
+    "native_sha256": "d6b62d9c267add611eed3d0030efe3311965e46abc02049708231a321b9dd0b4",
+    "file_offset": 961768
+  },
+  {
+    "name": "sub_004EE5EC",
+    "va": 5170668,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := C3PU32(Cardinal(A) + $4)^;"
+    },
+    "native_sha256": "0c8ac313e7ca7a0625cd5bf5acef15732353176c9b3fb5902b78bb07726b6cd5",
+    "file_offset": 973292
+  },
+  {
+    "name": "sub_004EE804",
+    "va": 5171204,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := C3PU32(Cardinal(A) + $18)^;"
+    },
+    "native_sha256": "efb482a04b0cbb00f7af68a92c91125eaee3ee997e317a89888535156cee0fe4",
+    "file_offset": 973828
+  },
+  {
+    "name": "sub_004F2210",
+    "va": 5186064,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := C3PU32(Cardinal(A) + $2C)^;"
+    },
+    "native_sha256": "230acf55c6b87c903b26f8fa5e4a3ce10122cd5c8c9d37b3138fb96eb17df33d",
+    "file_offset": 988688
+  },
+  {
+    "name": "sub_004F2230",
+    "va": 5186096,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := C3PU32(Cardinal(A) + $30)^;"
+    },
+    "native_sha256": "b1f78350364b7ae92562dc63780855a9489afb11af33f4f82a0cfec8d5e39459",
+    "file_offset": 988720
+  },
+  {
+    "name": "sub_004F24EC",
+    "va": 5186796,
+    "size": 6,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Cardinal;",
+      "body": "Result := $84F5;"
+    },
+    "native_sha256": "4a533647634421445a3783906ec48531085638a19b9690a36b53da09f5b0327f",
+    "file_offset": 989420
+  },
+  {
+    "name": "sub_004F2C14",
+    "va": 5188628,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := C3PU32(Cardinal(A) + $18)^;"
+    },
+    "native_sha256": "efb482a04b0cbb00f7af68a92c91125eaee3ee997e317a89888535156cee0fe4",
+    "file_offset": 991252
+  },
+  {
+    "name": "sub_004F2C28",
+    "va": 5188648,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := C3PU32(Cardinal(A) + $18)^;"
+    },
+    "native_sha256": "efb482a04b0cbb00f7af68a92c91125eaee3ee997e317a89888535156cee0fe4",
+    "file_offset": 991272
+  },
+  {
+    "name": "sub_00506314",
+    "va": 5268244,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 1070868
+  },
+  {
+    "name": "sub_00506318",
+    "va": 5268248,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 1070872
+  },
+  {
+    "name": "sub_00509210",
+    "va": 5280272,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Byte);",
+      "body": "C3PU8(Cardinal(A) + $C)^ := Value;"
+    },
+    "native_sha256": "bde15ae736dd4ed1f5dbb9ad60050dbe7bfa64b971f88b0b3d2365faa75342e6",
+    "file_offset": 1082896
+  },
+  {
+    "name": "sub_00509C98",
+    "va": 5282968,
+    "size": 7,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := C3PU32(Cardinal(A) + $D4)^;"
+    },
+    "native_sha256": "37e607a8ec5ffc7c1324c1f5edec6ff290083be0da2fd541e0aec20a5b99ea1a",
+    "file_offset": 1085592
+  },
+  {
+    "name": "sub_0050AE48",
+    "va": 5287496,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Byte);",
+      "body": "C3PU8(Cardinal(A) + $49)^ := Value;"
+    },
+    "native_sha256": "b77485090c873591c465ebf1fe9006cf88b535926f0f14028848946247d98694",
+    "file_offset": 1090120
+  },
+  {
+    "name": "sub_00511110",
+    "va": 5312784,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Byte;",
+      "body": "Result := $1;"
+    },
+    "native_sha256": "e18aacce29affcdddaa5f641ac1ec12552e0fe9d066e6408941b1792818b8619",
+    "file_offset": 1115408
+  },
+  {
+    "name": "sub_0051311C",
+    "va": 5320988,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := C3PU32(Cardinal(A) + $4)^;"
+    },
+    "native_sha256": "0c8ac313e7ca7a0625cd5bf5acef15732353176c9b3fb5902b78bb07726b6cd5",
+    "file_offset": 1123612
+  },
+  {
+    "name": "sub_005134B8",
+    "va": 5321912,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := C3PU32(Cardinal(A) + $28)^;"
+    },
+    "native_sha256": "7ad03bf6fb5db3a2b5f198fcdfd32c35f119d1fee7789cf73df80920a6307337",
+    "file_offset": 1124536
+  },
+  {
+    "name": "sub_00513564",
+    "va": 5322084,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 1124708
+  },
+  {
+    "name": "sub_0051358C",
+    "va": 5322124,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Cardinal;",
+      "body": "Result := 0;"
+    },
+    "native_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+    "file_offset": 1124748
+  },
+  {
+    "name": "sub_00513590",
+    "va": 5322128,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Cardinal;",
+      "body": "Result := 0;"
+    },
+    "native_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+    "file_offset": 1124752
+  },
+  {
+    "name": "sub_005136EC",
+    "va": 5322476,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 1125100
+  },
+  {
+    "name": "sub_00513714",
+    "va": 5322516,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Cardinal;",
+      "body": "Result := 0;"
+    },
+    "native_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+    "file_offset": 1125140
+  },
+  {
+    "name": "sub_00513718",
+    "va": 5322520,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Cardinal;",
+      "body": "Result := 0;"
+    },
+    "native_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+    "file_offset": 1125144
+  },
+  {
+    "name": "sub_00514CDC",
+    "va": 5328092,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := C3PU32(Cardinal(A) + $18)^;"
+    },
+    "native_sha256": "efb482a04b0cbb00f7af68a92c91125eaee3ee997e317a89888535156cee0fe4",
+    "file_offset": 1130716
+  },
+  {
+    "name": "sub_005158B0",
+    "va": 5331120,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Byte;",
+      "body": "Result := $1;"
+    },
+    "native_sha256": "e18aacce29affcdddaa5f641ac1ec12552e0fe9d066e6408941b1792818b8619",
+    "file_offset": 1133744
+  },
+  {
+    "name": "sub_00515E20",
+    "va": 5332512,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Byte);",
+      "body": "C3PU8(Cardinal(A) + $C)^ := Value;"
+    },
+    "native_sha256": "bde15ae736dd4ed1f5dbb9ad60050dbe7bfa64b971f88b0b3d2365faa75342e6",
+    "file_offset": 1135136
+  },
+  {
+    "name": "sub_00516030",
+    "va": 5333040,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 1135664
+  },
+  {
+    "name": "sub_00516034",
+    "va": 5333044,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 1135668
+  },
+  {
+    "name": "sub_00516038",
+    "va": 5333048,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 1135672
+  },
+  {
+    "name": "sub_0051603C",
+    "va": 5333052,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Cardinal);",
+      "body": "C3PU32(Cardinal(A) + $C)^ := Value;"
+    },
+    "native_sha256": "388188d525064b2abffe42b7e0e591c90ce6207953225d260a6ef9b4087c7c34",
+    "file_offset": 1135676
+  },
+  {
+    "name": "sub_005161C0",
+    "va": 5333440,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Cardinal;",
+      "body": "Result := 0;"
+    },
+    "native_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+    "file_offset": 1136064
+  },
+  {
+    "name": "sub_005161C4",
+    "va": 5333444,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Cardinal;",
+      "body": "Result := 0;"
+    },
+    "native_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+    "file_offset": 1136068
+  },
+  {
+    "name": "sub_005161C8",
+    "va": 5333448,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 1136072
+  },
+  {
+    "name": "sub_005161CC",
+    "va": 5333452,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Cardinal;",
+      "body": "Result := 0;"
+    },
+    "native_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+    "file_offset": 1136076
+  },
+  {
+    "name": "sub_00516590",
+    "va": 5334416,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 1137040
+  },
+  {
+    "name": "sub_005165A4",
+    "va": 5334436,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 1137060
+  },
+  {
+    "name": "sub_005167A8",
+    "va": 5334952,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Cardinal;",
+      "body": "Result := 0;"
+    },
+    "native_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+    "file_offset": 1137576
+  },
+  {
+    "name": "sub_005167AC",
+    "va": 5334956,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Cardinal;",
+      "body": "Result := 0;"
+    },
+    "native_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+    "file_offset": 1137580
+  },
+  {
+    "name": "sub_005167B0",
+    "va": 5334960,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Cardinal;",
+      "body": "Result := 0;"
+    },
+    "native_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+    "file_offset": 1137584
+  },
+  {
+    "name": "sub_005167B4",
+    "va": 5334964,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Cardinal;",
+      "body": "Result := 0;"
+    },
+    "native_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+    "file_offset": 1137588
+  },
+  {
+    "name": "sub_00516980",
+    "va": 5335424,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Byte;",
+      "body": "Result := C3PU8(Cardinal(A) + $14)^;"
+    },
+    "native_sha256": "31d5e3229784b55e87b7f12b7ce995d6c5651299f723225fe1bd3f7c61a88c21",
+    "file_offset": 1138048
+  },
+  {
+    "name": "sub_00516A78",
+    "va": 5335672,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Cardinal;",
+      "body": "Result := 0;"
+    },
+    "native_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+    "file_offset": 1138296
+  },
+  {
+    "name": "sub_00516A7C",
+    "va": 5335676,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 1138300
+  },
+  {
+    "name": "sub_0051705C",
+    "va": 5337180,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Cardinal;",
+      "body": "Result := 0;"
+    },
+    "native_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+    "file_offset": 1139804
+  },
+  {
+    "name": "sub_00517060",
+    "va": 5337184,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Cardinal;",
+      "body": "Result := 0;"
+    },
+    "native_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+    "file_offset": 1139808
+  },
+  {
+    "name": "sub_0051937C",
+    "va": 5346172,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Byte;",
+      "body": "Result := $2;"
+    },
+    "native_sha256": "4500d4b3ef171798a43029a1bb05cd3a5a45cb853a53708d0ac30101d7a60c9e",
+    "file_offset": 1148796
+  },
+  {
+    "name": "sub_0051B288",
+    "va": 5354120,
+    "size": 4,
+    "template": {
+      "kind": "scalar_arithmetic",
+      "declaration": "function {name}(A: Cardinal): Cardinal;",
+      "body": "Result := A and $7F;"
+    },
+    "native_sha256": "daa97c7f7fd44be30010cdb9b0b87b96aea46b3ef3cfa5e6da88833451ab78c0",
+    "file_offset": 1156744
+  },
+  {
+    "name": "sub_0051B4EC",
+    "va": 5354732,
+    "size": 3,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := C3PU32(Cardinal(A) + $0)^;"
+    },
+    "native_sha256": "2f1077715974fe5c7be1e9eb34dd222d3b53fed99b35c99567b9178a4b4e67ff",
+    "file_offset": 1157356
+  },
+  {
+    "name": "sub_0051B528",
+    "va": 5354792,
+    "size": 4,
+    "template": {
+      "kind": "scalar_arithmetic",
+      "declaration": "function {name}(A: Cardinal): Cardinal;",
+      "body": "Result := A and $7F;"
+    },
+    "native_sha256": "daa97c7f7fd44be30010cdb9b0b87b96aea46b3ef3cfa5e6da88833451ab78c0",
+    "file_offset": 1157416
+  },
+  {
+    "name": "sub_0051CC74",
+    "va": 5360756,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Cardinal;",
+      "body": "Result := 0;"
+    },
+    "native_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+    "file_offset": 1163380
+  },
+  {
+    "name": "sub_0051CC78",
+    "va": 5360760,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 1163384
+  },
+  {
+    "name": "sub_0051CC7C",
+    "va": 5360764,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Cardinal;",
+      "body": "Result := 0;"
+    },
+    "native_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+    "file_offset": 1163388
+  },
+  {
+    "name": "sub_0051CC9C",
+    "va": 5360796,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Cardinal;",
+      "body": "Result := 0;"
+    },
+    "native_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+    "file_offset": 1163420
+  },
+  {
+    "name": "sub_0051D3F8",
+    "va": 5362680,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := C3PU32(Cardinal(A) + $70)^;"
+    },
+    "native_sha256": "1f56e2592ea29b7fa54b5d6aa231631c3b69e182c249a8abe8e59392eec1bbbc",
+    "file_offset": 1165304
+  },
+  {
+    "name": "sub_0051D47C",
+    "va": 5362812,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Cardinal);",
+      "body": "C3PU32(Cardinal(A) + $7C)^ := Value;"
+    },
+    "native_sha256": "cadd246fd39899fde2267d8fb5fade51b19991c68077a68e1bd6e5564a6c69ff",
+    "file_offset": 1165436
+  },
+  {
+    "name": "sub_0051D480",
+    "va": 5362816,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Cardinal);",
+      "body": "C3PU32(Cardinal(A) + $78)^ := Value;"
+    },
+    "native_sha256": "6ddf7d603f2130a64fe10868a7525f1add593f5b1a2c7d3b8c4c34f2e69231ee",
+    "file_offset": 1165440
+  },
+  {
+    "name": "sub_0051DD04",
+    "va": 5364996,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Byte;",
+      "body": "Result := $6;"
+    },
+    "native_sha256": "e03b26f4cba154265695b7f3ea9cf004167402a7faab0dcfac199e2dc2ccb1c2",
+    "file_offset": 1167620
+  },
+  {
+    "name": "sub_0051F140",
+    "va": 5370176,
+    "size": 6,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Cardinal;",
+      "body": "Result := $40;"
+    },
+    "native_sha256": "723df933eda7d61fc05ca08afd21570004fa576d70811cd7f6bdfe8a19515f97",
+    "file_offset": 1172800
+  },
+  {
+    "name": "sub_0051F988",
+    "va": 5372296,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Cardinal;",
+      "body": "Result := 0;"
+    },
+    "native_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+    "file_offset": 1174920
+  },
+  {
+    "name": "sub_0051FB98",
+    "va": 5372824,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Cardinal;",
+      "body": "Result := 0;"
+    },
+    "native_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+    "file_offset": 1175448
+  },
+  {
+    "name": "sub_0051FBD0",
+    "va": 5372880,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Cardinal;",
+      "body": "Result := 0;"
+    },
+    "native_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+    "file_offset": 1175504
+  },
+  {
+    "name": "sub_0051FFE0",
+    "va": 5373920,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Byte;",
+      "body": "Result := $6;"
+    },
+    "native_sha256": "e03b26f4cba154265695b7f3ea9cf004167402a7faab0dcfac199e2dc2ccb1c2",
+    "file_offset": 1176544
+  },
+  {
+    "name": "sub_0052074C",
+    "va": 5375820,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Byte;",
+      "body": "Result := $5;"
+    },
+    "native_sha256": "e30d8aed71180a520ca2ad30a7ecc3f7f91cd43c1eb22d9d905450ae8d88a78f",
+    "file_offset": 1178444
+  },
+  {
+    "name": "sub_00520A20",
+    "va": 5376544,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Byte;",
+      "body": "Result := $4;"
+    },
+    "native_sha256": "39463c45b864cac64152aa3a18d47796f786076b4dc806dae766b5b989d0b558",
+    "file_offset": 1179168
+  },
+  {
+    "name": "sub_00520B70",
+    "va": 5376880,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Byte;",
+      "body": "Result := $7;"
+    },
+    "native_sha256": "cb091da8b7759a83c5db07077aab18914ac7aa64bc51eb6a159f0f123bc4c219",
+    "file_offset": 1179504
+  },
+  {
+    "name": "sub_00520D6C",
+    "va": 5377388,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Byte;",
+      "body": "Result := $3;"
+    },
+    "native_sha256": "56cb5863a2bdf097bc7eefd31fe36bfa4c3c5d3df55b713c5e1a643692999251",
+    "file_offset": 1180012
+  },
+  {
+    "name": "sub_00521F30",
+    "va": 5381936,
+    "size": 4,
+    "template": {
+      "kind": "scalar_arithmetic",
+      "declaration": "function {name}(A: Cardinal): Cardinal;",
+      "body": "Result := A + $20;"
+    },
+    "native_sha256": "67f71f47fc575b80276033060e5ce8dc9b09bb4cf98630c1b295c2558c97a2c4",
+    "file_offset": 1184560
+  },
+  {
+    "name": "sub_0052ED60",
+    "va": 5434720,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Byte;",
+      "body": "Result := $1;"
+    },
+    "native_sha256": "e18aacce29affcdddaa5f641ac1ec12552e0fe9d066e6408941b1792818b8619",
+    "file_offset": 1237344
+  },
+  {
+    "name": "sub_0052F5C4",
+    "va": 5436868,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Byte;",
+      "body": "Result := $1;"
+    },
+    "native_sha256": "e18aacce29affcdddaa5f641ac1ec12552e0fe9d066e6408941b1792818b8619",
+    "file_offset": 1239492
+  },
+  {
+    "name": "sub_0053DF84",
+    "va": 5496708,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Cardinal;",
+      "body": "Result := 0;"
+    },
+    "native_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+    "file_offset": 1299332
+  },
+  {
+    "name": "sub_0054216C",
+    "va": 5513580,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 1316204
+  },
+  {
+    "name": "sub_0054446C",
+    "va": 5522540,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 1325164
+  },
+  {
+    "name": "sub_00552478",
+    "va": 5579896,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 1382520
+  },
+  {
+    "name": "sub_0055392C",
+    "va": 5585196,
+    "size": 7,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := C3PU32(Cardinal(A) + $E0)^;"
+    },
+    "native_sha256": "f4799df7af90c60077a1c9ebd32d3b9a6533e5c3445c01d358064fc8553edb02",
+    "file_offset": 1387820
+  },
+  {
+    "name": "sub_00553934",
+    "va": 5585204,
+    "size": 7,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Cardinal);",
+      "body": "C3PU32(Cardinal(A) + $E0)^ := Value;"
+    },
+    "native_sha256": "8ae30d092743c4b8c881085ef532f0fccdd062e49d749217e20408f48e5366cd",
+    "file_offset": 1387828
+  },
+  {
+    "name": "sub_00556034",
+    "va": 5595188,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := C3PU32(Cardinal(A) + $28)^;"
+    },
+    "native_sha256": "7ad03bf6fb5db3a2b5f198fcdfd32c35f119d1fee7789cf73df80920a6307337",
+    "file_offset": 1397812
+  },
+  {
+    "name": "sub_00556CD4",
+    "va": 5598420,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 1401044
+  },
+  {
+    "name": "sub_005596D0",
+    "va": 5609168,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 1411792
+  },
+  {
+    "name": "sub_0055CE04",
+    "va": 5623300,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Cardinal);",
+      "body": "C3PU32(Cardinal(A) + $10)^ := Value;"
+    },
+    "native_sha256": "7512ac878b9a19b75c1707a0da68ac8390f932b5c855fdc8bd893fc0c98d022c",
+    "file_offset": 1425924
+  },
+  {
+    "name": "sub_0055F494",
+    "va": 5633172,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 1435796
+  },
+  {
+    "name": "sub_00567A6C",
+    "va": 5667436,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 1470060
+  },
+  {
+    "name": "sub_00567A70",
+    "va": 5667440,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 1470064
+  },
+  {
+    "name": "sub_0056DD68",
+    "va": 5692776,
+    "size": 7,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Byte;",
+      "body": "Result := C3PU8(Cardinal(A) + $85)^;"
+    },
+    "native_sha256": "6157274b063e0091bbce7bbed9ebfe117e4146c395fe6c09466d1998be72ddbf",
+    "file_offset": 1495400
+  },
+  {
+    "name": "sub_0057145C",
+    "va": 5706844,
+    "size": 7,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Byte;",
+      "body": "Result := C3PU8(Cardinal(A) + $87)^;"
+    },
+    "native_sha256": "cdba2de638c6af410a6e76321ea1293db233611d5c46b23a842f9bf422321b99",
+    "file_offset": 1509468
+  },
+  {
+    "name": "sub_00571464",
+    "va": 5706852,
+    "size": 7,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Byte;",
+      "body": "Result := C3PU8(Cardinal(A) + $85)^;"
+    },
+    "native_sha256": "6157274b063e0091bbce7bbed9ebfe117e4146c395fe6c09466d1998be72ddbf",
+    "file_offset": 1509476
+  },
+  {
+    "name": "sub_0057146C",
+    "va": 5706860,
+    "size": 7,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Byte;",
+      "body": "Result := C3PU8(Cardinal(A) + $86)^;"
+    },
+    "native_sha256": "83a1ef06eb9053bc69447d68877b8f3445b3fe9b0f333ca49c4691e7ca56daac",
+    "file_offset": 1509484
+  },
+  {
+    "name": "sub_00571474",
+    "va": 5706868,
+    "size": 7,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := C3PU32(Cardinal(A) + $88)^;"
+    },
+    "native_sha256": "8ccde81ca5c1878e979304fb1a46d7fe7e19301efb4758d06f68469a4aa476c5",
+    "file_offset": 1509492
+  },
+  {
+    "name": "sub_005719E4",
+    "va": 5708260,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 1510884
+  },
+  {
+    "name": "sub_00571F34",
+    "va": 5709620,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 1512244
+  },
+  {
+    "name": "sub_00571FAC",
+    "va": 5709740,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := C3PU32(Cardinal(A) + $20)^;"
+    },
+    "native_sha256": "f08bd60f2cb7f0d2f33d8700ac080aa995e18d3dd7d12fa4fcecaa3133360afc",
+    "file_offset": 1512364
+  },
+  {
+    "name": "sub_00572B74",
+    "va": 5712756,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := C3PU32(Cardinal(A) + $4)^;"
+    },
+    "native_sha256": "0c8ac313e7ca7a0625cd5bf5acef15732353176c9b3fb5902b78bb07726b6cd5",
+    "file_offset": 1515380
+  },
+  {
+    "name": "sub_00573AD8",
+    "va": 5716696,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := C3PU32(Cardinal(A) + $10)^;"
+    },
+    "native_sha256": "4d61074dcbb11c0c40a26dd8b195f71f478a90dee6d467302358f3ed18e674c7",
+    "file_offset": 1519320
+  },
+  {
+    "name": "sub_00573DD8",
+    "va": 5717464,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := C3PU32(Cardinal(A) + $1C)^;"
+    },
+    "native_sha256": "112acba3938e62ddb188fe9e6565b3d2c32c2d70a46ec89161829de00daa1fbe",
+    "file_offset": 1520088
+  },
+  {
+    "name": "sub_00576E04",
+    "va": 5729796,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 1532420
+  },
+  {
+    "name": "sub_00576E30",
+    "va": 5729840,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Cardinal);",
+      "body": "C3PU32(Cardinal(A) + $1C)^ := Value;"
+    },
+    "native_sha256": "dbc9bad245f863b2ab1584ac24741604cd4b25f7105c3979aa8dd5e34a476343",
+    "file_offset": 1532464
+  },
+  {
+    "name": "sub_005794B8",
+    "va": 5739704,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := C3PU32(Cardinal(A) + $4C)^;"
+    },
+    "native_sha256": "775fbcb038dfe8d50b55daf0d50e09bfa28ea56012119b6c2f4fd20b565c34f4",
+    "file_offset": 1542328
+  },
+  {
+    "name": "sub_0057B0F4",
+    "va": 5746932,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 1549556
+  },
+  {
+    "name": "sub_0057C5A4",
+    "va": 5752228,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := C3PU32(Cardinal(A) + $48)^;"
+    },
+    "native_sha256": "319cf4123ac6badae9fbcb16b3723c3749d8272def8f13e6817cb0328d7cba25",
+    "file_offset": 1554852
+  },
+  {
+    "name": "sub_0057C964",
+    "va": 5753188,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Byte;",
+      "body": "Result := C3PU8(Cardinal(A) + $3C)^;"
+    },
+    "native_sha256": "4141e661fc9838ea83be2932156515c773382bbd2f32abc316ffe6518e90c7fa",
+    "file_offset": 1555812
+  },
+  {
+    "name": "sub_0057C998",
+    "va": 5753240,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := C3PU32(Cardinal(A) + $40)^;"
+    },
+    "native_sha256": "3e09b2be2828de5acf1b078b30c1d4a6c244d622e0457d1e1dd0fd455a2185bb",
+    "file_offset": 1555864
+  },
+  {
+    "name": "sub_0057C9EC",
+    "va": 5753324,
+    "size": 7,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Byte;",
+      "body": "Result := C3PU8(Cardinal(A) + $B9)^;"
+    },
+    "native_sha256": "5a84d63dfcab9f62f57b22310e1edee5cdba0078e085b17b890561168823f593",
+    "file_offset": 1555948
+  },
+  {
+    "name": "sub_0057D3A8",
+    "va": 5755816,
+    "size": 7,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Byte;",
+      "body": "Result := C3PU8(Cardinal(A) + $B8)^;"
+    },
+    "native_sha256": "bb13c1fd6be4413fa1f359ebd0f92389e79a941eb81845e23940b39fb5ad02e2",
+    "file_offset": 1558440
+  },
+  {
+    "name": "sub_0058B680",
+    "va": 5813888,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Byte);",
+      "body": "C3PU8(Cardinal(A) + $18)^ := Value;"
+    },
+    "native_sha256": "6c2dd892eb169f31110d0078019d30f1a7399cac10acecaf9ceea5d36d450e8b",
+    "file_offset": 1616512
+  },
+  {
+    "name": "sub_0058B684",
+    "va": 5813892,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Byte);",
+      "body": "C3PU8(Cardinal(A) + $19)^ := Value;"
+    },
+    "native_sha256": "4b55071a8c88130adc5a9690993d82dfff131fa805a4112a5be580857089748e",
+    "file_offset": 1616516
+  },
+  {
+    "name": "sub_0058B688",
+    "va": 5813896,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Byte);",
+      "body": "C3PU8(Cardinal(A) + $1A)^ := Value;"
+    },
+    "native_sha256": "30ce006c6a8e32d587c91248fe04560ba4e0701682409261cf4aa6dd2b67123e",
+    "file_offset": 1616520
+  },
+  {
+    "name": "sub_0058B69C",
+    "va": 5813916,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Cardinal);",
+      "body": "C3PU32(Cardinal(A) + $20)^ := Value;"
+    },
+    "native_sha256": "c37a058c16b05cb0bda407f798e941336d7cf3fb0e6eab21221300c4c6020a77",
+    "file_offset": 1616540
+  },
+  {
+    "name": "sub_0058B6A0",
+    "va": 5813920,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Cardinal);",
+      "body": "C3PU32(Cardinal(A) + $24)^ := Value;"
+    },
+    "native_sha256": "fad101e140b125a48510bc375f344504f6345ed4b1352561a7e4f7bec2624f22",
+    "file_offset": 1616544
+  },
+  {
+    "name": "sub_0058B6A4",
+    "va": 5813924,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Cardinal);",
+      "body": "C3PU32(Cardinal(A) + $28)^ := Value;"
+    },
+    "native_sha256": "6a2bfee719a8715a5721799542b26ce452fc138830b0a14c0439fefce9ca80c9",
+    "file_offset": 1616548
+  },
+  {
+    "name": "sub_0058B6A8",
+    "va": 5813928,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Cardinal);",
+      "body": "C3PU32(Cardinal(A) + $2C)^ := Value;"
+    },
+    "native_sha256": "6b2c1eaabcd7ab6ae3900f98b52427116ee0d1ceecec0cb278a77d517e4a798b",
+    "file_offset": 1616552
+  },
+  {
+    "name": "sub_0058DE50",
+    "va": 5824080,
+    "size": 7,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Cardinal);",
+      "body": "C3PU32(Cardinal(A) + $C0)^ := Value;"
+    },
+    "native_sha256": "85d48f14786d6738d6439fd0b517a353c700bc034f471d81b1166074618e1715",
+    "file_offset": 1626704
+  },
+  {
+    "name": "sub_0058EBFC",
+    "va": 5827580,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Byte);",
+      "body": "C3PU8(Cardinal(A) + $16)^ := Value;"
+    },
+    "native_sha256": "4518bf34ab4004aa946f1b4c63c03a98da6186cecbbcd39cd2ac9a0edaf94691",
+    "file_offset": 1630204
+  },
+  {
+    "name": "sub_0058EC00",
+    "va": 5827584,
+    "size": 5,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Word);",
+      "body": "C3PU16(Cardinal(A) + $12)^ := Value;"
+    },
+    "native_sha256": "a8a9298dff9c39ff0ffb3b3ae6b207461ff2e5e1ebf045391361f8c9be32255e",
+    "file_offset": 1630208
+  },
+  {
+    "name": "sub_0058EC08",
+    "va": 5827592,
+    "size": 5,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Word);",
+      "body": "C3PU16(Cardinal(A) + $14)^ := Value;"
+    },
+    "native_sha256": "41bc93c25f9234e6abfd22c2d9098af7510646912be7bd17028c3dbf1cbccf7b",
+    "file_offset": 1630216
+  },
+  {
+    "name": "sub_0058ED04",
+    "va": 5827844,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Byte);",
+      "body": "C3PU8(Cardinal(A) + $3A)^ := Value;"
+    },
+    "native_sha256": "4c3a6034a3bb9e09a1c9da91c14bd1716a162d5aee7f3e1a29addf320724965e",
+    "file_offset": 1630468
+  },
+  {
+    "name": "sub_005909D4",
+    "va": 5835220,
+    "size": 7,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Byte);",
+      "body": "C3PU8(Cardinal(A) + $A8)^ := Value;"
+    },
+    "native_sha256": "4e1cfd33c3df07a52884b7bf04bbb0951eb88524a5aebf8c315da58a2530e1c6",
+    "file_offset": 1637844
+  },
+  {
+    "name": "sub_00592BB4",
+    "va": 5843892,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 1646516
+  },
+  {
+    "name": "sub_00592BB8",
+    "va": 5843896,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Cardinal);",
+      "body": "C3PU32(Cardinal(A) + $4)^ := Value;"
+    },
+    "native_sha256": "7cd8f07356da5535eba9de5ec8d04d44123e563a52759362c0929508c172a217",
+    "file_offset": 1646520
+  },
+  {
+    "name": "sub_00593D24",
+    "va": 5848356,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 1650980
+  },
+  {
+    "name": "sub_00593D40",
+    "va": 5848384,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 1651008
+  },
+  {
+    "name": "sub_00593D44",
+    "va": 5848388,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := C3PU32(Cardinal(A) + $30)^;"
+    },
+    "native_sha256": "b1f78350364b7ae92562dc63780855a9489afb11af33f4f82a0cfec8d5e39459",
+    "file_offset": 1651012
+  },
+  {
+    "name": "sub_00593D48",
+    "va": 5848392,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := C3PU32(Cardinal(A) + $2C)^;"
+    },
+    "native_sha256": "230acf55c6b87c903b26f8fa5e4a3ce10122cd5c8c9d37b3138fb96eb17df33d",
+    "file_offset": 1651016
+  },
+  {
+    "name": "sub_00595074",
+    "va": 5853300,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Cardinal);",
+      "body": "C3PU32(Cardinal(A) + $6C)^ := Value;"
+    },
+    "native_sha256": "212947648a3e7040c99b7faad6e8b0ee57ea84e31bc418b8e909fd71b4db655e",
+    "file_offset": 1655924
+  },
+  {
+    "name": "sub_00597E0C",
+    "va": 5864972,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := C3PU32(Cardinal(A) + $1C)^;"
+    },
+    "native_sha256": "112acba3938e62ddb188fe9e6565b3d2c32c2d70a46ec89161829de00daa1fbe",
+    "file_offset": 1667596
+  },
+  {
+    "name": "sub_00597F88",
+    "va": 5865352,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Byte;",
+      "body": "Result := C3PU8(Cardinal(A) + $10)^;"
+    },
+    "native_sha256": "9c2f7e97640c03ee5b46585436fd1efc652e802ac9532dd5f253a42e2e96676d",
+    "file_offset": 1667976
+  },
+  {
+    "name": "sub_00599888",
+    "va": 5871752,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Cardinal);",
+      "body": "C3PU32(Cardinal(A) + $3C)^ := Value;"
+    },
+    "native_sha256": "09b4daeeacc758d832021e446c04930ed69198a82eb97cc856dda6ac3545c1a1",
+    "file_offset": 1674376
+  },
+  {
+    "name": "sub_0059988C",
+    "va": 5871756,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Cardinal);",
+      "body": "C3PU32(Cardinal(A) + $40)^ := Value;"
+    },
+    "native_sha256": "354bf294f59ee689fbf234d8fa87f9e16c44f3fb7d78feeb193af2ad59785ae6",
+    "file_offset": 1674380
+  },
+  {
+    "name": "sub_00599900",
+    "va": 5871872,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Byte);",
+      "body": "C3PU8(Cardinal(A) + $38)^ := Value;"
+    },
+    "native_sha256": "6a3bdb95cb594a65ffd39caab4c6705af7dac60837ec4b0edf28a1d46d9e574d",
+    "file_offset": 1674496
+  },
+  {
+    "name": "sub_0059A328",
+    "va": 5874472,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Byte;",
+      "body": "Result := $1;"
+    },
+    "native_sha256": "e18aacce29affcdddaa5f641ac1ec12552e0fe9d066e6408941b1792818b8619",
+    "file_offset": 1677096
+  },
+  {
+    "name": "sub_005A5784",
+    "va": 5920644,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := C3PU32(Cardinal(A) + $4)^;"
+    },
+    "native_sha256": "0c8ac313e7ca7a0625cd5bf5acef15732353176c9b3fb5902b78bb07726b6cd5",
+    "file_offset": 1723268
+  },
+  {
+    "name": "sub_005A68BC",
+    "va": 5925052,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Byte);",
+      "body": "C3PU8(Cardinal(A) + $1C)^ := Value;"
+    },
+    "native_sha256": "e2de34bf48847028a9e1ea089c7b14d862ff3b87eb0db8abcdc352074f0361b8",
+    "file_offset": 1727676
+  },
+  {
+    "name": "sub_005A9D14",
+    "va": 5938452,
+    "size": 7,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Cardinal);",
+      "body": "C3PU32(Cardinal(A) + $268)^ := Value;"
+    },
+    "native_sha256": "a00cb1345271de89577ec302bc01772b9b4c769de72159bc871489541de74a81",
+    "file_offset": 1741076
+  },
+  {
+    "name": "sub_005AB078",
+    "va": 5943416,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 1746040
+  },
+  {
+    "name": "sub_005AB340",
+    "va": 5944128,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 1746752
+  },
+  {
+    "name": "sub_005B06A8",
+    "va": 5965480,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := C3PU32(Cardinal(A) + $4)^;"
+    },
+    "native_sha256": "0c8ac313e7ca7a0625cd5bf5acef15732353176c9b3fb5902b78bb07726b6cd5",
+    "file_offset": 1768104
+  },
+  {
+    "name": "sub_005B20C4",
+    "va": 5972164,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 1774788
+  },
+  {
+    "name": "sub_005B20C8",
+    "va": 5972168,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 1774792
+  },
+  {
+    "name": "sub_005B20CC",
+    "va": 5972172,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 1774796
+  },
+  {
+    "name": "sub_005B20D0",
+    "va": 5972176,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 1774800
+  },
+  {
+    "name": "sub_005BA710",
+    "va": 6006544,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 1809168
+  },
+  {
+    "name": "sub_005BA714",
+    "va": 6006548,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 1809172
+  },
+  {
+    "name": "sub_005BAD70",
+    "va": 6008176,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 1810800
+  },
+  {
+    "name": "sub_005D56E8",
+    "va": 6117096,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 1919720
+  },
+  {
+    "name": "sub_005E600C",
+    "va": 6184972,
+    "size": 7,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := C3PU32(Cardinal(A) + $208)^;"
+    },
+    "native_sha256": "99e201d2133b558ac29055a709fffa6b38d7b11ad28e0ca60adae947aad7e8af",
+    "file_offset": 1987596
+  },
+  {
+    "name": "sub_005E6344",
+    "va": 6185796,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Byte;",
+      "body": "Result := $1;"
+    },
+    "native_sha256": "e18aacce29affcdddaa5f641ac1ec12552e0fe9d066e6408941b1792818b8619",
+    "file_offset": 1988420
+  },
+  {
+    "name": "sub_005E92F8",
+    "va": 6198008,
+    "size": 7,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Cardinal);",
+      "body": "C3PU32(Cardinal(A) + $240)^ := Value;"
+    },
+    "native_sha256": "291c2a1e6be94c5592f502e7efe4db5691f85c77428b7e8ce6ab7ca4301fa275",
+    "file_offset": 2000632
+  },
+  {
+    "name": "sub_005E9300",
+    "va": 6198016,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 2000640
+  },
+  {
+    "name": "sub_005EA0BC",
+    "va": 6201532,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Byte;",
+      "body": "Result := $1;"
+    },
+    "native_sha256": "e18aacce29affcdddaa5f641ac1ec12552e0fe9d066e6408941b1792818b8619",
+    "file_offset": 2004156
+  },
+  {
+    "name": "sub_005EA0C0",
+    "va": 6201536,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Byte;",
+      "body": "Result := $1;"
+    },
+    "native_sha256": "e18aacce29affcdddaa5f641ac1ec12552e0fe9d066e6408941b1792818b8619",
+    "file_offset": 2004160
+  },
+  {
+    "name": "sub_005EA0C4",
+    "va": 6201540,
+    "size": 7,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Byte;",
+      "body": "Result := C3PU8(Cardinal(A) + $219)^;"
+    },
+    "native_sha256": "943f98d6746a6f37ed309132f1343e062e1fd302890bd6b27af849dc66a94664",
+    "file_offset": 2004164
+  },
+  {
+    "name": "sub_005EA1A0",
+    "va": 6201760,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Cardinal;",
+      "body": "Result := 0;"
+    },
+    "native_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+    "file_offset": 2004384
+  },
+  {
+    "name": "sub_005EA1A4",
+    "va": 6201764,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Cardinal;",
+      "body": "Result := 0;"
+    },
+    "native_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+    "file_offset": 2004388
+  },
+  {
+    "name": "sub_005EA51C",
+    "va": 6202652,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 2005276
+  },
+  {
+    "name": "sub_005EA5A4",
+    "va": 6202788,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 2005412
+  },
+  {
+    "name": "sub_005EA5A8",
+    "va": 6202792,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Byte;",
+      "body": "Result := $1;"
+    },
+    "native_sha256": "e18aacce29affcdddaa5f641ac1ec12552e0fe9d066e6408941b1792818b8619",
+    "file_offset": 2005416
+  },
+  {
+    "name": "sub_005EA5AC",
+    "va": 6202796,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 2005420
+  },
+  {
+    "name": "sub_005F1B3C",
+    "va": 6232892,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Byte;",
+      "body": "Result := $1;"
+    },
+    "native_sha256": "e18aacce29affcdddaa5f641ac1ec12552e0fe9d066e6408941b1792818b8619",
+    "file_offset": 2035516
+  },
+  {
+    "name": "sub_005F6DB8",
+    "va": 6254008,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 2056632
+  },
+  {
+    "name": "sub_005FAD18",
+    "va": 6270232,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 2072856
+  },
+  {
+    "name": "sub_005FB37C",
+    "va": 6271868,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 2074492
+  },
+  {
+    "name": "sub_005FB380",
+    "va": 6271872,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 2074496
+  },
+  {
+    "name": "sub_005FB384",
+    "va": 6271876,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 2074500
+  },
+  {
+    "name": "sub_00604B30",
+    "va": 6310704,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := C3PU32(Cardinal(A) + $18)^;"
+    },
+    "native_sha256": "efb482a04b0cbb00f7af68a92c91125eaee3ee997e317a89888535156cee0fe4",
+    "file_offset": 2113328
+  },
+  {
+    "name": "sub_00605908",
+    "va": 6314248,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := C3PU32(Cardinal(A) + $18)^;"
+    },
+    "native_sha256": "efb482a04b0cbb00f7af68a92c91125eaee3ee997e317a89888535156cee0fe4",
+    "file_offset": 2116872
+  },
+  {
+    "name": "sub_00605954",
+    "va": 6314324,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 2116948
+  },
+  {
+    "name": "sub_00605E44",
+    "va": 6315588,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Byte;",
+      "body": "Result := $1;"
+    },
+    "native_sha256": "e18aacce29affcdddaa5f641ac1ec12552e0fe9d066e6408941b1792818b8619",
+    "file_offset": 2118212
+  },
+  {
+    "name": "sub_0060EB1C",
+    "va": 6351644,
+    "size": 6,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Cardinal;",
+      "body": "Result := $1;"
+    },
+    "native_sha256": "2db31f4e09597946e56e859813bfdad7046d457c32332c3a882654d1e3ffdf67",
+    "file_offset": 2154268
+  },
+  {
+    "name": "sub_00613DF0",
+    "va": 6372848,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Byte;",
+      "body": "Result := $1;"
+    },
+    "native_sha256": "e18aacce29affcdddaa5f641ac1ec12552e0fe9d066e6408941b1792818b8619",
+    "file_offset": 2175472
+  },
+  {
+    "name": "sub_00614A1C",
+    "va": 6375964,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Byte;",
+      "body": "Result := $1;"
+    },
+    "native_sha256": "e18aacce29affcdddaa5f641ac1ec12552e0fe9d066e6408941b1792818b8619",
+    "file_offset": 2178588
+  },
+  {
+    "name": "sub_00615588",
+    "va": 6378888,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Byte;",
+      "body": "Result := $1;"
+    },
+    "native_sha256": "e18aacce29affcdddaa5f641ac1ec12552e0fe9d066e6408941b1792818b8619",
+    "file_offset": 2181512
+  },
+  {
+    "name": "sub_006181F4",
+    "va": 6390260,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Cardinal;",
+      "body": "Result := 0;"
+    },
+    "native_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+    "file_offset": 2192884
+  },
+  {
+    "name": "sub_00618EA8",
+    "va": 6393512,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Byte;",
+      "body": "Result := $1;"
+    },
+    "native_sha256": "e18aacce29affcdddaa5f641ac1ec12552e0fe9d066e6408941b1792818b8619",
+    "file_offset": 2196136
+  },
+  {
+    "name": "sub_0061992C",
+    "va": 6396204,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Byte;",
+      "body": "Result := $1;"
+    },
+    "native_sha256": "e18aacce29affcdddaa5f641ac1ec12552e0fe9d066e6408941b1792818b8619",
+    "file_offset": 2198828
+  },
+  {
+    "name": "sub_0061AB34",
+    "va": 6400820,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Cardinal;",
+      "body": "Result := 0;"
+    },
+    "native_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+    "file_offset": 2203444
+  },
+  {
+    "name": "sub_0061EB40",
+    "va": 6417216,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Cardinal;",
+      "body": "Result := 0;"
+    },
+    "native_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+    "file_offset": 2219840
+  },
+  {
+    "name": "sub_0061EED8",
+    "va": 6418136,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Cardinal;",
+      "body": "Result := 0;"
+    },
+    "native_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+    "file_offset": 2220760
+  },
+  {
+    "name": "sub_0061F000",
+    "va": 6418432,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 2221056
+  },
+  {
+    "name": "sub_0061F470",
+    "va": 6419568,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Byte;",
+      "body": "Result := $1;"
+    },
+    "native_sha256": "e18aacce29affcdddaa5f641ac1ec12552e0fe9d066e6408941b1792818b8619",
+    "file_offset": 2222192
+  },
+  {
+    "name": "sub_0062063C",
+    "va": 6424124,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Byte;",
+      "body": "Result := $1;"
+    },
+    "native_sha256": "e18aacce29affcdddaa5f641ac1ec12552e0fe9d066e6408941b1792818b8619",
+    "file_offset": 2226748
+  },
+  {
+    "name": "sub_00621838",
+    "va": 6428728,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Byte;",
+      "body": "Result := $1;"
+    },
+    "native_sha256": "e18aacce29affcdddaa5f641ac1ec12552e0fe9d066e6408941b1792818b8619",
+    "file_offset": 2231352
+  },
+  {
+    "name": "sub_0062259C",
+    "va": 6432156,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Cardinal;",
+      "body": "Result := 0;"
+    },
+    "native_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+    "file_offset": 2234780
+  },
+  {
+    "name": "sub_00625464",
+    "va": 6444132,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Cardinal;",
+      "body": "Result := 0;"
+    },
+    "native_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+    "file_offset": 2246756
+  },
+  {
+    "name": "sub_006262DC",
+    "va": 6447836,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Byte;",
+      "body": "Result := $1;"
+    },
+    "native_sha256": "e18aacce29affcdddaa5f641ac1ec12552e0fe9d066e6408941b1792818b8619",
+    "file_offset": 2250460
+  },
+  {
+    "name": "sub_00627168",
+    "va": 6451560,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Byte;",
+      "body": "Result := $1;"
+    },
+    "native_sha256": "e18aacce29affcdddaa5f641ac1ec12552e0fe9d066e6408941b1792818b8619",
+    "file_offset": 2254184
+  },
+  {
+    "name": "sub_006275B4",
+    "va": 6452660,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Byte;",
+      "body": "Result := $1;"
+    },
+    "native_sha256": "e18aacce29affcdddaa5f641ac1ec12552e0fe9d066e6408941b1792818b8619",
+    "file_offset": 2255284
+  },
+  {
+    "name": "sub_00628A80",
+    "va": 6457984,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Byte;",
+      "body": "Result := $1;"
+    },
+    "native_sha256": "e18aacce29affcdddaa5f641ac1ec12552e0fe9d066e6408941b1792818b8619",
+    "file_offset": 2260608
+  },
+  {
+    "name": "sub_0062A024",
+    "va": 6463524,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Byte;",
+      "body": "Result := $1;"
+    },
+    "native_sha256": "e18aacce29affcdddaa5f641ac1ec12552e0fe9d066e6408941b1792818b8619",
+    "file_offset": 2266148
+  },
+  {
+    "name": "sub_0062A7F8",
+    "va": 6465528,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Byte;",
+      "body": "Result := $1;"
+    },
+    "native_sha256": "e18aacce29affcdddaa5f641ac1ec12552e0fe9d066e6408941b1792818b8619",
+    "file_offset": 2268152
+  },
+  {
+    "name": "sub_00675850",
+    "va": 6772816,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Cardinal;",
+      "body": "Result := 0;"
+    },
+    "native_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+    "file_offset": 2575440
+  },
+  {
+    "name": "sub_006B467C",
+    "va": 7030396,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Cardinal;",
+      "body": "Result := 0;"
+    },
+    "native_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+    "file_offset": 2833020
+  },
+  {
+    "name": "sub_006B4680",
+    "va": 7030400,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Byte;",
+      "body": "Result := $1;"
+    },
+    "native_sha256": "e18aacce29affcdddaa5f641ac1ec12552e0fe9d066e6408941b1792818b8619",
+    "file_offset": 2833024
+  },
+  {
+    "name": "sub_006B4684",
+    "va": 7030404,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Cardinal;",
+      "body": "Result := 0;"
+    },
+    "native_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+    "file_offset": 2833028
+  },
+  {
+    "name": "sub_006BCEDC",
+    "va": 7065308,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Cardinal;",
+      "body": "Result := 0;"
+    },
+    "native_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+    "file_offset": 2867932
+  },
+  {
+    "name": "sub_006C9AFC",
+    "va": 7117564,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Byte;",
+      "body": "Result := $1;"
+    },
+    "native_sha256": "e18aacce29affcdddaa5f641ac1ec12552e0fe9d066e6408941b1792818b8619",
+    "file_offset": 2920188
+  },
+  {
+    "name": "sub_006CBBD4",
+    "va": 7125972,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Byte;",
+      "body": "Result := $1;"
+    },
+    "native_sha256": "e18aacce29affcdddaa5f641ac1ec12552e0fe9d066e6408941b1792818b8619",
+    "file_offset": 2928596
+  },
+  {
+    "name": "sub_006CC124",
+    "va": 7127332,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Byte;",
+      "body": "Result := $1;"
+    },
+    "native_sha256": "e18aacce29affcdddaa5f641ac1ec12552e0fe9d066e6408941b1792818b8619",
+    "file_offset": 2929956
+  },
+  {
+    "name": "sub_006CE3F4",
+    "va": 7136244,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Byte;",
+      "body": "Result := $1;"
+    },
+    "native_sha256": "e18aacce29affcdddaa5f641ac1ec12552e0fe9d066e6408941b1792818b8619",
+    "file_offset": 2938868
+  },
+  {
+    "name": "sub_006D335C",
+    "va": 7156572,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Byte;",
+      "body": "Result := $1;"
+    },
+    "native_sha256": "e18aacce29affcdddaa5f641ac1ec12552e0fe9d066e6408941b1792818b8619",
+    "file_offset": 2959196
+  },
+  {
+    "name": "sub_006D5964",
+    "va": 7166308,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Byte;",
+      "body": "Result := $1;"
+    },
+    "native_sha256": "e18aacce29affcdddaa5f641ac1ec12552e0fe9d066e6408941b1792818b8619",
+    "file_offset": 2968932
+  },
+  {
+    "name": "sub_006D5A88",
+    "va": 7166600,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Byte;",
+      "body": "Result := $1;"
+    },
+    "native_sha256": "e18aacce29affcdddaa5f641ac1ec12552e0fe9d066e6408941b1792818b8619",
+    "file_offset": 2969224
+  },
+  {
+    "name": "sub_006D5A90",
+    "va": 7166608,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Byte;",
+      "body": "Result := C3PU8(Cardinal(A) + $10)^;"
+    },
+    "native_sha256": "9c2f7e97640c03ee5b46585436fd1efc652e802ac9532dd5f253a42e2e96676d",
+    "file_offset": 2969232
+  },
+  {
+    "name": "sub_006D6AC8",
+    "va": 7170760,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Byte;",
+      "body": "Result := $1;"
+    },
+    "native_sha256": "e18aacce29affcdddaa5f641ac1ec12552e0fe9d066e6408941b1792818b8619",
+    "file_offset": 2973384
+  },
+  {
+    "name": "sub_006D81D0",
+    "va": 7176656,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Cardinal;",
+      "body": "Result := 0;"
+    },
+    "native_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+    "file_offset": 2979280
+  },
+  {
+    "name": "sub_006ECBE8",
+    "va": 7261160,
+    "size": 3,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := C3PU32(Cardinal(A) + $0)^;"
+    },
+    "native_sha256": "2f1077715974fe5c7be1e9eb34dd222d3b53fed99b35c99567b9178a4b4e67ff",
+    "file_offset": 3063784
+  },
+  {
+    "name": "sub_006ECC0C",
+    "va": 7261196,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Byte;",
+      "body": "Result := C3PU8(Cardinal(A) + $7)^;"
+    },
+    "native_sha256": "b273775db720d14fe71dcddcd07f39643e44aa7bad7e6ec6bee318e935cb3aaa",
+    "file_offset": 3063820
+  },
+  {
+    "name": "sub_007047AC",
+    "va": 7358380,
+    "size": 7,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Byte;",
+      "body": "Result := C3PU8(Cardinal(A) + $298)^;"
+    },
+    "native_sha256": "7824d857c7f5f0b06a6836d7e0dc728f412bc86fb8905425b6a690d02bb0d6ab",
+    "file_offset": 3161004
+  },
+  {
+    "name": "sub_00705D34",
+    "va": 7363892,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Cardinal);",
+      "body": "C3PU32(Cardinal(A) + $4C)^ := Value;"
+    },
+    "native_sha256": "adfed54cd9250e36a9d6dc20d43a6764d379465453b83f527d9418a278ff70f9",
+    "file_offset": 3166516
+  },
+  {
+    "name": "sub_007101EC",
+    "va": 7406060,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := C3PU32(Cardinal(A) + $58)^;"
+    },
+    "native_sha256": "b14342b8e6b77354d50351a54b5755f11a2dfc82fe65a24dea3bd433b9341dc4",
+    "file_offset": 3208684
+  },
+  {
+    "name": "sub_00721230",
+    "va": 7475760,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 3278384
+  },
+  {
+    "name": "sub_0072C0C0",
+    "va": 7520448,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 3323072
+  },
+  {
+    "name": "sub_00735B64",
+    "va": 7560036,
+    "size": 7,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Byte);",
+      "body": "C3PU8(Cardinal(A) + $F1)^ := Value;"
+    },
+    "native_sha256": "5833eeef1244ae2c9397e58bdeffebd18ecba55b587d16b02d477ff79994675a",
+    "file_offset": 3362660
+  },
+  {
+    "name": "sub_00736B08",
+    "va": 7564040,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := C3PU32(Cardinal(A) + $20)^;"
+    },
+    "native_sha256": "f08bd60f2cb7f0d2f33d8700ac080aa995e18d3dd7d12fa4fcecaa3133360afc",
+    "file_offset": 3366664
+  },
+  {
+    "name": "sub_007370E4",
+    "va": 7565540,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 3368164
+  },
+  {
+    "name": "sub_007370E8",
+    "va": 7565544,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 3368168
+  },
+  {
+    "name": "sub_007370EC",
+    "va": 7565548,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 3368172
+  },
+  {
+    "name": "sub_0073E6C0",
+    "va": 7595712,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Byte);",
+      "body": "C3PU8(Cardinal(A) + $C)^ := Value;"
+    },
+    "native_sha256": "bde15ae736dd4ed1f5dbb9ad60050dbe7bfa64b971f88b0b3d2365faa75342e6",
+    "file_offset": 3398336
+  },
+  {
+    "name": "sub_0073EA68",
+    "va": 7596648,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Byte;",
+      "body": "Result := C3PU8(Cardinal(A) + $50)^;"
+    },
+    "native_sha256": "ef3df9e16a19f2f6cca8119ddaa9f3868babda822271a2521c611b1b662f5b43",
+    "file_offset": 3399272
+  },
+  {
+    "name": "sub_00740768",
+    "va": 7604072,
+    "size": 7,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Byte);",
+      "body": "C3PU8(Cardinal(A) + $104)^ := Value;"
+    },
+    "native_sha256": "7c7db07bb1b68a2207170ae98e0b7dddad250e77be694d0e809d5f9972f7451b",
+    "file_offset": 3406696
+  },
+  {
+    "name": "sub_007413D0",
+    "va": 7607248,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Byte;",
+      "body": "Result := C3PU8(Cardinal(A) + $4C)^;"
+    },
+    "native_sha256": "e104cd740187dc76796e37ee3ea20d553e1a4d25c8725d2037dd0f4dd2f3471f",
+    "file_offset": 3409872
+  },
+  {
+    "name": "sub_0074148C",
+    "va": 7607436,
+    "size": 7,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Byte;",
+      "body": "Result := C3PU8(Cardinal(A) + $90)^;"
+    },
+    "native_sha256": "d059c6dca11598afb6221c35b3438fa3d3d60e8f6d7fefeed39c8df10f3cf4cb",
+    "file_offset": 3410060
+  },
+  {
+    "name": "sub_0074206C",
+    "va": 7610476,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 3413100
+  },
+  {
+    "name": "sub_00742094",
+    "va": 7610516,
+    "size": 7,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Byte;",
+      "body": "Result := C3PU8(Cardinal(A) + $D4)^;"
+    },
+    "native_sha256": "9e41e0ec6a48d477dbebd11d51f1c0e0669c15ef392e2c563e744be63453ad3e",
+    "file_offset": 3413140
+  },
+  {
+    "name": "sub_007422CC",
+    "va": 7611084,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 3413708
+  },
+  {
+    "name": "sub_00742E9C",
+    "va": 7614108,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 3416732
+  },
+  {
+    "name": "sub_00744AF8",
+    "va": 7621368,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 3423992
+  },
+  {
+    "name": "sub_007604F8",
+    "va": 7734520,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := C3PU32(Cardinal(A) + $1C)^;"
+    },
+    "native_sha256": "112acba3938e62ddb188fe9e6565b3d2c32c2d70a46ec89161829de00daa1fbe",
+    "file_offset": 3537144
+  },
+  {
+    "name": "sub_0076110C",
+    "va": 7737612,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 3540236
+  },
+  {
+    "name": "sub_00761110",
+    "va": 7737616,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 3540240
+  },
+  {
+    "name": "sub_0076A0B4",
+    "va": 7774388,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 3577012
+  },
+  {
+    "name": "sub_0076AFC4",
+    "va": 7778244,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 3580868
+  },
+  {
+    "name": "sub_007707C8",
+    "va": 7800776,
+    "size": 7,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Cardinal);",
+      "body": "C3PU32(Cardinal(A) + $35C)^ := Value;"
+    },
+    "native_sha256": "26bf983b12cab5d50f30bd545b8d95efc0ebaf3d65354d36ed1c992ef8b0e3d1",
+    "file_offset": 3603400
+  },
+  {
+    "name": "sub_00771CDC",
+    "va": 7806172,
+    "size": 7,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Cardinal);",
+      "body": "C3PU32(Cardinal(A) + $18C)^ := Value;"
+    },
+    "native_sha256": "cefe84a5059dabe7c742f2ef8f3e953de22c406719fbbb1b356fb9c8b4088b5f",
+    "file_offset": 3608796
+  },
+  {
+    "name": "sub_00771CE4",
+    "va": 7806180,
+    "size": 7,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := C3PU32(Cardinal(A) + $18C)^;"
+    },
+    "native_sha256": "14eb2aa251670b9435ad41df4f319180126c5c6d0a2bcb0defc2d0815a6a266c",
+    "file_offset": 3608804
+  },
+  {
+    "name": "sub_007775DC",
+    "va": 7828956,
+    "size": 7,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Cardinal);",
+      "body": "C3PU32(Cardinal(A) + $A0)^ := Value;"
+    },
+    "native_sha256": "c9988b01aeca1a2c164c9c582272fc40f83efcd2f730509617612256e40be0c9",
+    "file_offset": 3631580
+  },
+  {
+    "name": "sub_007775E4",
+    "va": 7828964,
+    "size": 7,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Cardinal);",
+      "body": "C3PU32(Cardinal(A) + $A4)^ := Value;"
+    },
+    "native_sha256": "df92c3c92b7b7aa69d84780eb8eee6da8fa0090b0715530f76e1da42c2ec01f9",
+    "file_offset": 3631588
+  },
+  {
+    "name": "sub_007775EC",
+    "va": 7828972,
+    "size": 7,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Cardinal);",
+      "body": "C3PU32(Cardinal(A) + $A8)^ := Value;"
+    },
+    "native_sha256": "18fc88a193d67566487286ad84270e8002416ad20cf0eaf6b4381dd3c8b23a33",
+    "file_offset": 3631596
+  },
+  {
+    "name": "sub_0078E444",
+    "va": 7922756,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Byte);",
+      "body": "C3PU8(Cardinal(A) + $1C)^ := Value;"
+    },
+    "native_sha256": "e2de34bf48847028a9e1ea089c7b14d862ff3b87eb0db8abcdc352074f0361b8",
+    "file_offset": 3725380
+  },
+  {
+    "name": "sub_00792420",
+    "va": 7939104,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Byte;",
+      "body": "Result := $1;"
+    },
+    "native_sha256": "e18aacce29affcdddaa5f641ac1ec12552e0fe9d066e6408941b1792818b8619",
+    "file_offset": 3741728
+  },
+  {
+    "name": "sub_007926CC",
+    "va": 7939788,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Byte;",
+      "body": "Result := $1;"
+    },
+    "native_sha256": "e18aacce29affcdddaa5f641ac1ec12552e0fe9d066e6408941b1792818b8619",
+    "file_offset": 3742412
+  },
+  {
+    "name": "sub_0079D220",
+    "va": 7983648,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 3786272
+  },
+  {
+    "name": "sub_007A1050",
+    "va": 7999568,
+    "size": 1,
+    "template": {
+      "kind": "empty",
+      "declaration": "procedure {name};",
+      "body": ""
+    },
+    "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+    "file_offset": 3802192
+  },
+  {
+    "name": "sub_007A2390",
+    "va": 8004496,
+    "size": 3,
+    "template": {
+      "kind": "constant",
+      "declaration": "function {name}: Cardinal;",
+      "body": "Result := 0;"
+    },
+    "native_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+    "file_offset": 3807120
+  },
+  {
+    "name": "sub_007A8C0C",
+    "va": 8031244,
+    "size": 7,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Byte);",
+      "body": "C3PU8(Cardinal(A) + $1C8)^ := Value;"
+    },
+    "native_sha256": "a19ed9c011f90239d7d374b0e60c827bb625141fe5032122bb6abeb4deb0322e",
+    "file_offset": 3833868
+  },
+  {
+    "name": "sub_007B1F54",
+    "va": 8068948,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Cardinal);",
+      "body": "C3PU32(Cardinal(A) + $34)^ := Value;"
+    },
+    "native_sha256": "c769c20d426336d37d01ebe44ec5d66d97e5eaa8cac994cda816410df850956e",
+    "file_offset": 3871572
+  }
+]

@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "status": "verified_candidates",
+  "seconds": 4.281,
+  "recognized_pool": 6,
+  "candidates": 6,
+  "accepted_bodies": 0,
+  "accepted_native_bytes": 0,
+  "accepted_patterns": {},
+  "blocked_reasons": {
+    "incomplete_decode": 6
+  },
+  "accepted": [],
+  "blocked": [
+    {
+      "name": "sub_00742054",
+      "va": 7610452,
+      "reason": "incomplete_decode",
+      "detail": "incomplete_decode: 0x403458",
+      "pattern": "constant_field_set"
+    },
+    {
+      "name": "sub_005D1EE8",
+      "va": 6102760,
+      "reason": "incomplete_decode",
+      "detail": "incomplete_decode: 0x403470",
+      "pattern": "constant_field_set"
+    },
+    {
+      "name": "sub_0051B4CC",
+      "va": 5354700,
+      "reason": "incomplete_decode",
+      "detail": "incomplete_decode: 0x403484",
+      "pattern": "constant_field_set"
+    },
+    {
+      "name": "sub_0052137C",
+      "va": 5378940,
+      "reason": "incomplete_decode",
+      "detail": "incomplete_decode: 0x403498",
+      "pattern": "constant_field_set"
+    },
+    {
+      "name": "sub_0052D7C4",
+      "va": 5429188,
+      "reason": "incomplete_decode",
+      "detail": "incomplete_decode: 0x4034a8",
+      "pattern": "constant_field_set"
+    },
+    {
+      "name": "sub_0051B298",
+      "va": 5354136,
+      "reason": "incomplete_decode",
+      "detail": "incomplete_decode: 0x4034b8",
+      "pattern": "constant_field_set"
+    }
+  ],
+  "runtime_tested": false,
+  "claim": "Generated Pascal primitives; original prototypes/names are unknown; exact native bodies required"
+}

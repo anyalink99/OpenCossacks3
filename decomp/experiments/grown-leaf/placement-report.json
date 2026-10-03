@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "status": "experimental_edited_image_built",
+  "baseline_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "sha256": "977b370d477ab089d32f31ddef85fbb2c36f484ce694ebee3b0378d03993c302",
+  "function": "sub_00553934",
+  "layer": "primitives-fields",
+  "placement": {
+    "entry_va": 5585204,
+    "old_size": 7,
+    "new_size": 15,
+    "entry_thunk_hex": "e9c7c643009090",
+    "section": {
+      "va": 10027008,
+      "rva": 5832704,
+      "raw_offset": 5768192,
+      "raw_size": 512,
+      "code_size": 15,
+      "size_of_image": 5836800
+    },
+    "entry_checks": {
+      "indexed_spans_checked": 23290,
+      "relocated_pointers_checked": 118840,
+      "unknown_indirect_entries_proven_absent": false
+    }
+  },
+  "compiled_body_sha256": "30ebe421ef30d4658e1d5766293f4b8cde2fe678cb42dfd7e103496f2205a3a9",
+  "source_sha256": {
+    "pascal-primitives-fields/C3NativePrimitives.pas": "d3348cc842a2907104fb3c19281ef21083863297c9d962f26511e8c498f04701",
+    "pascal-primitives-fields/C3Primitives.dpr": "ec568b584484006cbfe1efb348699ace9522a40540ed14e4bb2947a0bd3c6931"
+  },
+  "output": "C:\\projects\\other\\cossacks-deep\\decomp\\.local\\grown-leaf\\build\\cossacks.grown-cpu.exe",
+  "whole_file_byte_exact": false,
+  "runtime_tested": false,
+  "equivalence_proven": false,
+  "scope": "Generated call-free x86 primitives only; unknown indirect callers remain a risk",
+  "placed_leaf_verification": {
+    "windows_sec_image_mapped": true,
+    "entry_thunk_equal_to_compiled_body": true,
+    "completed_cases": 64,
+    "reason_code": 0,
+    "game_initializers_executed": false,
+    "worker_sha256": "ad7f89f689767dc11c43a992752a4e8da506db08271fe14c6233a48326d8c8a0"
+  }
+}

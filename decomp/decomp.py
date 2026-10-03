@@ -12,8 +12,29 @@ sys.path.insert(0, str(ROOT / 'toolchain' / 'c3'))
 def main():
     os.chdir(ROOT)
     if len(sys.argv) < 2:
-        sys.exit('Usage: python decomp.py setup|inventory|index|fingerprint|disasm|metadata|facts|supplement|seh|rtl|progress|check|build|match|verify|mixed')
+        sys.exit('Usage: python decomp.py setup|inventory|index|fingerprint|disasm|metadata|facts|supplement|seh|rtl|progress|check|build|match|verify|mixed|batch|primitives|library-batch|behavior|pipeline|out-of-line|runtime')
     command, args = sys.argv[1], sys.argv[2:]
+    if command == 'pipeline':
+        from pipeline import main as pipeline
+        return pipeline(args)
+    if command == 'out-of-line':
+        from out_of_line import main as out_of_line
+        return out_of_line(args)
+    if command == 'behavior':
+        from behavior_batch import main as behavior
+        return behavior(args)
+    if command == 'library-batch':
+        from library_batch import main as library_batch
+        return library_batch(args)
+    if command == 'primitives':
+        from primitive_recovery import main as primitives
+        return primitives(args)
+    if command == 'runtime':
+        from runtime_verify import main as runtime
+        return runtime(args)
+    if command == 'batch':
+        from batch_recovery import main as batch
+        return batch(args)
     if command == 'mixed':
         from fixed_image import main as mixed
         return mixed(args)

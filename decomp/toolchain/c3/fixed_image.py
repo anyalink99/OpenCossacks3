@@ -21,6 +21,7 @@ import zipfile
 import capstone
 from capstone.x86 import X86_OP_IMM, X86_OP_REG
 import pefile
+from address_link import load_pe
 
 ROOT = Path(__file__).resolve().parents[2]
 TARGET = '1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040'
@@ -289,7 +290,7 @@ def export_project(binary, index_path, project, nasm, workers=4, expected=TARGET
         raise ValueError('Export directory is not empty; use a new directory to preserve edits')
     (project / 'asm').mkdir(parents=True, exist_ok=True)
     (project / 'build').mkdir()
-    pe = pefile.PE(data=original)
+    pe = load_pe(original)
     instructions, analysis = decode_index(pe, index)
     print('Decoded %d distinct indexed instructions; exporting mixed project' % len(instructions), flush=True)
     # The opaque template has ZEROES at every indexed instruction, including
@@ -384,16 +385,20 @@ def compile_pascal(project, settings):
     for item in settings.get('compiler_support', []):
         if digest(dependency(item['path']).read_bytes()) != item['sha256']:
             raise ValueError('Delphi compiler support file changed: ' + item['path'])
-    directory = project / 'pascal'
+    directory = inside(project, settings.get('source_directory', 'pascal'))
+    entry = settings.get('entry_point', 'Cossacks.dpr')
+    output_image = settings.get('output_image', 'Cossacks.exe')
+    if Path(entry).name != entry or Path(output_image).name != output_image:
+        raise ValueError('Pascal entry/output must be local filenames')
     (directory / 'build').mkdir(exist_ok=True)
     flags = ['-B','-Q','-GD','-Ebuild','-Nbuild','-U'+str(dependency(settings['library_directory'])),
-             '-$O+','-$R-','-$Q-','-$B-','Cossacks.dpr']
+             '-$O+','-$R-','-$Q-','-$B-',entry]
     result = subprocess.run([str(compiler), *flags], cwd=directory, capture_output=True,
                             text=True, errors='replace')
     (directory / 'build/compiler.log').write_text(result.stdout + result.stderr, encoding='utf-8')
     if result.returncode:
         raise RuntimeError('Pascal compilation failed:\n' + result.stdout + result.stderr)
-    return pefile.PE(str(directory / 'build/Cossacks.exe'))
+    return load_pe((directory / 'build' / output_image).read_bytes())
 
 
 def reference_free(code, address, pe):
@@ -422,7 +427,7 @@ def export_pascal(project):
     reference = (ROOT / 'game/cossacks.exe').read_bytes()
     if digest(reference) != manifest['original_sha256']:
         raise ValueError('Pascal integration reference differs from mixed project')
-    native = pefile.PE(data=reference)
+    native = load_pe(reference)
     session = json.loads((ROOT / '.local/match/session.json').read_text(encoding='utf-8'))
     if session['reference_sha256'] != manifest['original_sha256']:
         raise ValueError('Matching session belongs to another game')
@@ -472,35 +477,80 @@ def export_pascal(project):
     return settings
 
 
+def pascal_sets(manifest):
+    return ([manifest['pascal']] if manifest.get('pascal') else []) + manifest.get('pascal_layers', [])
+
+
 def apply_pascal(project, manifest, rebuilt, allow_changes):
-    settings = manifest.get('pascal')
-    if not settings:
+    settings_list = pascal_sets(manifest)
+    if not settings_list:
         return dict(manifest['coverage'])
-    for source in settings['sources']:
-        if not allow_changes and digest(inside(project, source['path']).read_bytes()) != source['sha256']:
-            raise ValueError('Pascal source changed: pass --allow-changes')
-    compiled = compile_pascal(project, settings)
-    total, instructions, opaque_bytes, opaque_instructions = 0, 0, 0, 0
-    for row in settings['functions']:
-        target = exported_body(compiled, row['name'])
-        code = compiled.get_data(target - compiled.OPTIONAL_HEADER.ImageBase, row['size'])
-        if not reference_free(code, target, compiled):
-            raise ValueError('Pascal edit introduces unproven external references: ' + row['name'])
-        if not allow_changes and digest(code) != row['baseline_sha256']:
-            raise ValueError('Pascal function differs from verified baseline: ' + row['name'])
-        # An inline edit cannot grow/shrink a function. Read and verify the
-        # complete CFG within the original slot; an overflow fails cfg().
-        rebuilt[row['file_offset']:row['file_offset'] + row['size']] = code
-        total += row['size']
-        instructions += row['instructions']
-        for chunk in manifest['chunks']:
-            for fallback in chunk['fallbacks']:
-                if row['va'] <= fallback['va'] < row['va'] + row['size']:
-                    opaque_bytes += fallback['size']
-                    opaque_instructions += 1
+    total, instructions, opaque_bytes, opaque_instructions, bodies = 0, 0, 0, 0, 0
+    stock_bytes, stock_bodies = 0, 0
+    owned = []
+    layout = pefile.PE(data=bytes(rebuilt), fast_load=True)
+    for settings in settings_list:
+        for source in settings['sources']:
+            if not allow_changes and digest(inside(project, source['path']).read_bytes()) != source['sha256']:
+                raise ValueError('Pascal source changed: pass --allow-changes')
+        compiled = compile_pascal(project, settings)
+        mapped = None
+        if any('map_symbol' in r for r in settings['functions']):
+            from library_batch import map_entries, unique_names
+            from rtl_catalog import canonical
+            directory = inside(project, settings.get('source_directory', 'pascal'))
+            map_path = directory / 'build' / (Path(settings.get('entry_point', 'Cossacks.dpr')).stem + '.map')
+            mapped = unique_names(map_entries(map_path.read_text(encoding='utf-8'), compiled))
+        for row in settings['functions']:
+            offset, end = row['file_offset'], row['file_offset'] + row['size']
+            if offset < 0 or end > len(rebuilt) or end <= offset:
+                raise ValueError('Invalid Pascal output range')
+            if any(offset < b and end > a for a, b in owned):
+                raise ValueError('Pascal layers have overlapping output ranges')
+            # The file offset must represent this VA in the pinned PE layout,
+            # not an arbitrary header/data overwrite selected by a manifest.
+            expected = layout.get_offset_from_rva(row['va'] - manifest['image_base'])
+            if expected != offset:
+                raise ValueError('Pascal VA/file offset mismatch')
+            owned.append((offset, end))
+            if 'map_symbol' in row:
+                target = mapped.get(canonical(row['map_symbol']))
+                if target is None:
+                    raise ValueError('Linked library symbol no longer unique: ' + row['name'])
+            else:
+                try:
+                    target = exported_body(compiled, row['name'])
+                except ValueError:
+                    if 'link_proof' not in row:
+                        raise
+                    target = row['link_proof']['compiled_va']
+            code = compiled.get_data(target - compiled.OPTIONAL_HEADER.ImageBase, row['size'])
+            if 'link_proof' in row:
+                from address_link import replay_link
+                code = replay_link(code, target, compiled, row['va'], row['link_proof'], allow_changes)
+            elif not reference_free(code, target, compiled):
+                raise ValueError('Pascal edit introduces unproven external references: ' + row['name'])
+            if not allow_changes and digest(code) != row['baseline_sha256']:
+                raise ValueError('Pascal function differs from verified baseline: ' + row['name'])
+            # A fixed-slot edit cannot grow/shrink a function; CFG and reference
+            # validation reject overflow or an unproven new dependency.
+            rebuilt[offset:end] = code
+            total += row['size']
+            instructions += row['instructions']
+            bodies += 1
+            if settings.get('origin') == 'stock_dcu':
+                stock_bytes += row['size']
+                stock_bodies += 1
+            for chunk in manifest['chunks']:
+                for fallback in chunk['fallbacks']:
+                    if row['va'] <= fallback['va'] < row['va'] + row['size']:
+                        opaque_bytes += fallback['size']
+                        opaque_instructions += 1
     result = dict(manifest['coverage'])
-    result['pascal_recompiled_bodies'] = len(settings['functions'])
-    result['pascal_recompiled_bytes'] = total
+    result['pascal_recompiled_bodies'] = bodies - stock_bodies
+    result['pascal_recompiled_bytes'] = total - stock_bytes
+    result['stock_dcu_linked_bodies'] = stock_bodies
+    result['stock_dcu_linked_bytes'] = stock_bytes
     result['nasm_reassembled_bytes'] -= total - opaque_bytes
     result['nasm_reassembled_instructions'] -= instructions - opaque_instructions
     result['opaque_indexed_instruction_bytes'] -= opaque_bytes
@@ -534,9 +584,11 @@ def publish_project(project, destination, nasm):
             raise ValueError('Assembly source changed after baseline build')
         copy(source, chunk['source'])
     copy(nasm, 'tools/nasm.exe')
-    copy(nasm.parent / 'LICENSE', 'tools/NASM-LICENSE')
-    if 'pascal' in manifest:
-        settings = manifest['pascal']
+    license_path=next((p for p in (nasm.parent/'LICENSE',nasm.parent/'NASM-LICENSE') if p.is_file()),None)
+    if license_path is None:
+        raise ValueError('NASM license file not found beside the compiler')
+    copy(license_path, 'tools/NASM-LICENSE')
+    for settings in pascal_sets(manifest):
         for item in settings['sources']:
             source = inside(project, item['path'])
             if digest(source.read_bytes()) != item['sha256']:
@@ -573,6 +625,18 @@ def publish_project(project, destination, nasm):
         settings['libraries'] = libraries
         settings['library_directory'] = 'tools/Delphi7/lib'
     copy(executable, 'build/cossacks.exe')
+    # Curated evidence is part of the portable project, not hidden in .local.
+    # Generated candidate contracts are needed to validate later source edits.
+    for pattern in ('*-report.json','*-candidates.json','batch-state.json','batch-events.jsonl',
+                    'pipeline-state.json','pipeline-events.jsonl'):
+        for source in sorted((project/'build').glob(pattern)):
+            copy(source,'build/'+source.name)
+    worker=ROOT/'.local/behavior-worker/behavior_worker.exe'
+    if worker.is_file():
+        copy(worker,'tools/behavior_worker.exe')
+    pe_worker=ROOT/'.local/behavior-worker/pe_leaf_worker.exe'
+    if pe_worker.is_file():
+        copy(pe_worker,'tools/pe_leaf_worker.exe')
     if (project / 'build/source-edit-proof.json').is_file():
         copy(project / 'build/source-edit-proof.json', 'build/source-edit-proof.json')
         test_image = project / 'build/cossacks.source-edit-test.exe'
@@ -628,7 +692,7 @@ def build_project(project, nasm, output=None, allow_changes=False, workers=4):
     if not allow_changes and not exact:
         raise ValueError('Whole-file byte identity failed; no EXE written')
     # Parse, but do not rewrite, headers. No loader/import/SEH/address layout changes.
-    pe = pefile.PE(data=bytes(rebuilt))
+    pe = pefile.PE(data=bytes(rebuilt), fast_load=True)
     if pe.OPTIONAL_HEADER.ImageBase != manifest['image_base']:
         raise ValueError('Image base changed')
     output = (output or project / 'build/cossacks.exe').resolve()

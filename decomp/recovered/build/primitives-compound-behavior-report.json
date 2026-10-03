@@ -1,0 +1,4294 @@
+{
+  "schema": 1,
+  "reference_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "worker_sha256": "33909941d9c945243de266bf1b0b8d556e472aed199b1fa75bf64d45760809c7",
+  "test_plan_sha256": "6676488aff9281f65e1f77bc48e72c341d58e5f0160a18d06c07e2f01b005630",
+  "compiled_image_sha256": "416600ed485b97fec9d1037cc1589cefb236720d82f1a442766d190334717747",
+  "candidate_bodies": 225,
+  "tested_bodies": 225,
+  "equal_in_tests": 219,
+  "unequal_in_tests": 6,
+  "excluded_reasons": {},
+  "cases_per_body": 64,
+  "executed_cases": 14022,
+  "results": [
+    {
+      "va": 7610452,
+      "equal": false,
+      "completed_cases": 1,
+      "reason_code": 3,
+      "failed_case": 0,
+      "native_regs": [
+        7798784,
+        2147483648,
+        1266736665,
+        530
+      ],
+      "candidate_regs": [
+        7798784,
+        7798784,
+        1266736665,
+        530
+      ]
+    },
+    {
+      "va": 7830064,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        3450313439,
+        4095949309,
+        4035370515,
+        2707
+      ],
+      "candidate_regs": [
+        3450313439,
+        4095949309,
+        4035370515,
+        2707
+      ]
+    },
+    {
+      "va": 6102760,
+      "equal": false,
+      "completed_cases": 1,
+      "reason_code": 3,
+      "failed_case": 0,
+      "native_regs": [
+        7798784,
+        2147483648,
+        4118154967,
+        643
+      ],
+      "candidate_regs": [
+        7798784,
+        7798784,
+        4118154967,
+        643
+      ]
+    },
+    {
+      "va": 5354700,
+      "equal": false,
+      "completed_cases": 1,
+      "reason_code": 3,
+      "failed_case": 0,
+      "native_regs": [
+        7798784,
+        2147483648,
+        2003185491,
+        663
+      ],
+      "candidate_regs": [
+        7798784,
+        7798784,
+        2003185491,
+        663
+      ]
+    },
+    {
+      "va": 5672048,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        1254993001,
+        609235317,
+        1840154890,
+        2759
+      ],
+      "candidate_regs": [
+        1254993001,
+        609235317,
+        1840154890,
+        2759
+      ]
+    },
+    {
+      "va": 7919704,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        7799444,
+        3074179438,
+        3710009894,
+        2583
+      ],
+      "candidate_regs": [
+        7799444,
+        3074179438,
+        3710009894,
+        2583
+      ]
+    },
+    {
+      "va": 8185084,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        7799158,
+        1984124350,
+        2187846468,
+        515
+      ],
+      "candidate_regs": [
+        7799158,
+        1984124350,
+        2187846468,
+        515
+      ]
+    },
+    {
+      "va": 8192664,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        7799256,
+        2252315119,
+        3578408622,
+        2755
+      ],
+      "candidate_regs": [
+        7799256,
+        2252315119,
+        3578408622,
+        2755
+      ]
+    },
+    {
+      "va": 8192748,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        7799052,
+        4131307030,
+        510768104,
+        2566
+      ],
+      "candidate_regs": [
+        7799052,
+        4131307030,
+        510768104,
+        2566
+      ]
+    },
+    {
+      "va": 8192780,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        7799231,
+        3110136323,
+        540793459,
+        2755
+      ],
+      "candidate_regs": [
+        7799231,
+        3110136323,
+        540793459,
+        2755
+      ]
+    },
+    {
+      "va": 8192864,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        7799202,
+        266108335,
+        2370989819,
+        2583
+      ],
+      "candidate_regs": [
+        7799202,
+        266108335,
+        2370989819,
+        2583
+      ]
+    },
+    {
+      "va": 8192896,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        7799069,
+        3728851389,
+        682902086,
+        530
+      ],
+      "candidate_regs": [
+        7799069,
+        3728851389,
+        682902086,
+        530
+      ]
+    },
+    {
+      "va": 8192980,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        7799188,
+        2159717475,
+        1944222200,
+        598
+      ],
+      "candidate_regs": [
+        7799188,
+        2159717475,
+        1944222200,
+        598
+      ]
+    },
+    {
+      "va": 8193012,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        7799138,
+        2923488836,
+        3817856768,
+        727
+      ],
+      "candidate_regs": [
+        7799138,
+        2923488836,
+        3817856768,
+        727
+      ]
+    },
+    {
+      "va": 8193096,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        7799244,
+        2994907566,
+        290739413,
+        2642
+      ],
+      "candidate_regs": [
+        7799244,
+        2994907566,
+        290739413,
+        2642
+      ]
+    },
+    {
+      "va": 8193128,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        7799176,
+        2625168265,
+        2168058413,
+        2771
+      ],
+      "candidate_regs": [
+        7799176,
+        2625168265,
+        2168058413,
+        2771
+      ]
+    },
+    {
+      "va": 8193160,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        7799106,
+        1306877851,
+        618651280,
+        726
+      ],
+      "candidate_regs": [
+        7799106,
+        1306877851,
+        618651280,
+        726
+      ]
+    },
+    {
+      "va": 8193244,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        7799195,
+        320746053,
+        2139743534,
+        658
+      ],
+      "candidate_regs": [
+        7799195,
+        320746053,
+        2139743534,
+        658
+      ]
+    },
+    {
+      "va": 8193276,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        7799161,
+        1038383202,
+        4024714198,
+        531
+      ],
+      "candidate_regs": [
+        7799161,
+        1038383202,
+        4024714198,
+        531
+      ]
+    },
+    {
+      "va": 8193360,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        7799188,
+        3942445564,
+        3970578493,
+        643
+      ],
+      "candidate_regs": [
+        7799188,
+        3942445564,
+        3970578493,
+        643
+      ]
+    },
+    {
+      "va": 5742508,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        1371971839,
+        2087750376,
+        3365548990,
+        2754
+      ],
+      "candidate_regs": [
+        1371971839,
+        2087750376,
+        3365548990,
+        2754
+      ]
+    },
+    {
+      "va": 5743284,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        2561449591,
+        1118540820,
+        889752576,
+        710
+      ],
+      "candidate_regs": [
+        2561449591,
+        1118540820,
+        889752576,
+        710
+      ]
+    },
+    {
+      "va": 7406072,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        3741417671,
+        3309585264,
+        3899054405,
+        2690
+      ],
+      "candidate_regs": [
+        3741417671,
+        3309585264,
+        3899054405,
+        2690
+      ]
+    },
+    {
+      "va": 7406120,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        3619532582,
+        1652752688,
+        1443171362,
+        2690
+      ],
+      "candidate_regs": [
+        3619532582,
+        1652752688,
+        1443171362,
+        2690
+      ]
+    },
+    {
+      "va": 7406136,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        1258518501,
+        3508195198,
+        2522622852,
+        594
+      ],
+      "candidate_regs": [
+        1258518501,
+        3508195198,
+        2522622852,
+        594
+      ]
+    },
+    {
+      "va": 7406152,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        222846149,
+        2321355156,
+        631189955,
+        530
+      ],
+      "candidate_regs": [
+        222846149,
+        2321355156,
+        631189955,
+        530
+      ]
+    },
+    {
+      "va": 7406192,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        1879134757,
+        310005078,
+        566540158,
+        643
+      ],
+      "candidate_regs": [
+        1879134757,
+        310005078,
+        566540158,
+        643
+      ]
+    },
+    {
+      "va": 7406228,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        1191871386,
+        2592312733,
+        2369476773,
+        2770
+      ],
+      "candidate_regs": [
+        1191871386,
+        2592312733,
+        2369476773,
+        2770
+      ]
+    },
+    {
+      "va": 7435444,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        992661870,
+        3552331715,
+        868566593,
+        519
+      ],
+      "candidate_regs": [
+        992661870,
+        3552331715,
+        868566593,
+        519
+      ]
+    },
+    {
+      "va": 7435712,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        7799098,
+        3476059973,
+        4207821449,
+        518
+      ],
+      "candidate_regs": [
+        7799098,
+        3476059973,
+        4207821449,
+        518
+      ]
+    },
+    {
+      "va": 7661120,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        7799057,
+        2427680162,
+        1055792769,
+        726
+      ],
+      "candidate_regs": [
+        7799057,
+        2427680162,
+        1055792769,
+        726
+      ]
+    },
+    {
+      "va": 7661152,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        7799222,
+        2375814330,
+        2372017503,
+        2643
+      ],
+      "candidate_regs": [
+        7799222,
+        2375814330,
+        2372017503,
+        2643
+      ]
+    },
+    {
+      "va": 7830048,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        3238463271,
+        26133846,
+        4255732036,
+        2566
+      ],
+      "candidate_regs": [
+        3238463271,
+        26133846,
+        4255732036,
+        2566
+      ]
+    },
+    {
+      "va": 8139560,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        7799079,
+        2186362558,
+        357770205,
+        579
+      ],
+      "candidate_regs": [
+        7799079,
+        2186362558,
+        357770205,
+        579
+      ]
+    },
+    {
+      "va": 8139652,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        753582877,
+        3414843175,
+        2377194768,
+        2579
+      ],
+      "candidate_regs": [
+        753582877,
+        3414843175,
+        2377194768,
+        2579
+      ]
+    },
+    {
+      "va": 8156316,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        2241740305,
+        3647217132,
+        32481408,
+        663
+      ],
+      "candidate_regs": [
+        2241740305,
+        3647217132,
+        32481408,
+        663
+      ]
+    },
+    {
+      "va": 8156840,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        1821847712,
+        1615305741,
+        3943221294,
+        514
+      ],
+      "candidate_regs": [
+        1821847712,
+        1615305741,
+        3943221294,
+        514
+      ]
+    },
+    {
+      "va": 8156908,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        3219433409,
+        4130821964,
+        2265316675,
+        663
+      ],
+      "candidate_regs": [
+        3219433409,
+        4130821964,
+        2265316675,
+        663
+      ]
+    },
+    {
+      "va": 8156940,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        1856837685,
+        1902651835,
+        4289790228,
+        599
+      ],
+      "candidate_regs": [
+        1856837685,
+        1902651835,
+        4289790228,
+        599
+      ]
+    },
+    {
+      "va": 8156972,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        4102006448,
+        2912296805,
+        2703983448,
+        722
+      ],
+      "candidate_regs": [
+        4102006448,
+        2912296805,
+        2703983448,
+        722
+      ]
+    },
+    {
+      "va": 8157004,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        3543462394,
+        3465360614,
+        1781128494,
+        2754
+      ],
+      "candidate_regs": [
+        3543462394,
+        3465360614,
+        1781128494,
+        2754
+      ]
+    },
+    {
+      "va": 8157060,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        7798981,
+        763828839,
+        397950274,
+        2562
+      ],
+      "candidate_regs": [
+        7798981,
+        763828839,
+        397950274,
+        2562
+      ]
+    },
+    {
+      "va": 8157856,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        2149859333,
+        1916359399,
+        1423328373,
+        595
+      ],
+      "candidate_regs": [
+        2149859333,
+        1916359399,
+        1423328373,
+        595
+      ]
+    },
+    {
+      "va": 8158420,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        1220398975,
+        460677083,
+        2705495068,
+        598
+      ],
+      "candidate_regs": [
+        1220398975,
+        460677083,
+        2705495068,
+        598
+      ]
+    },
+    {
+      "va": 8501524,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        1296504018,
+        3463368885,
+        2608278441,
+        642
+      ],
+      "candidate_regs": [
+        1296504018,
+        3463368885,
+        2608278441,
+        642
+      ]
+    },
+    {
+      "va": 8501552,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        772404993,
+        3499058383,
+        3200631364,
+        578
+      ],
+      "candidate_regs": [
+        772404993,
+        3499058383,
+        3200631364,
+        578
+      ]
+    },
+    {
+      "va": 5378940,
+      "equal": false,
+      "completed_cases": 1,
+      "reason_code": 3,
+      "failed_case": 0,
+      "native_regs": [
+        7798784,
+        2147483648,
+        1529176497,
+        2578
+      ],
+      "candidate_regs": [
+        7798784,
+        7798784,
+        1529176497,
+        2578
+      ]
+    },
+    {
+      "va": 5429188,
+      "equal": false,
+      "completed_cases": 1,
+      "reason_code": 3,
+      "failed_case": 0,
+      "native_regs": [
+        7798784,
+        2147483648,
+        3371614683,
+        2583
+      ],
+      "candidate_regs": [
+        7798784,
+        7798784,
+        3371614683,
+        2583
+      ]
+    },
+    {
+      "va": 5057424,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        999900438,
+        3544885238,
+        1899012524,
+        710
+      ],
+      "candidate_regs": [
+        999900438,
+        3544885238,
+        1899012524,
+        710
+      ]
+    },
+    {
+      "va": 5156680,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        1918028854,
+        3881904269,
+        2356010773,
+        2706
+      ],
+      "candidate_regs": [
+        1918028854,
+        3881904269,
+        2356010773,
+        2706
+      ]
+    },
+    {
+      "va": 5156692,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        3283897543,
+        3952650615,
+        678491052,
+        2630
+      ],
+      "candidate_regs": [
+        3283897543,
+        3952650615,
+        678491052,
+        2630
+      ]
+    },
+    {
+      "va": 5752308,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        1478493015,
+        542827948,
+        3775144123,
+        594
+      ],
+      "candidate_regs": [
+        1478493015,
+        542827948,
+        3775144123,
+        594
+      ]
+    },
+    {
+      "va": 5752400,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        7798933,
+        2825725475,
+        2575388311,
+        598
+      ],
+      "candidate_regs": [
+        7798933,
+        2825725475,
+        2575388311,
+        598
+      ]
+    },
+    {
+      "va": 5952628,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        7798831,
+        1653395457,
+        3910993063,
+        2563
+      ],
+      "candidate_regs": [
+        7798831,
+        1653395457,
+        3910993063,
+        2563
+      ]
+    },
+    {
+      "va": 5952768,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        7798958,
+        4279621804,
+        3289329452,
+        723
+      ],
+      "candidate_regs": [
+        7798958,
+        4279621804,
+        3289329452,
+        723
+      ]
+    },
+    {
+      "va": 5952888,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        454780670,
+        980182196,
+        1772963561,
+        2643
+      ],
+      "candidate_regs": [
+        454780670,
+        980182196,
+        1772963561,
+        2643
+      ]
+    },
+    {
+      "va": 5975364,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        1981602820,
+        2919011323,
+        3489557370,
+        2642
+      ],
+      "candidate_regs": [
+        1981602820,
+        2919011323,
+        3489557370,
+        2642
+      ]
+    },
+    {
+      "va": 6140572,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        7799249,
+        3635047738,
+        883003452,
+        2695
+      ],
+      "candidate_regs": [
+        7799249,
+        3635047738,
+        883003452,
+        2695
+      ]
+    },
+    {
+      "va": 6250860,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        3877403217,
+        3356759690,
+        309006056,
+        595
+      ],
+      "candidate_regs": [
+        3877403217,
+        3356759690,
+        309006056,
+        595
+      ]
+    },
+    {
+      "va": 7596564,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        1084524680,
+        2564099719,
+        431731365,
+        2578
+      ],
+      "candidate_regs": [
+        1084524680,
+        2564099719,
+        431731365,
+        2578
+      ]
+    },
+    {
+      "va": 7618144,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        436745032,
+        3542566726,
+        1111281281,
+        2711
+      ],
+      "candidate_regs": [
+        436745032,
+        3542566726,
+        1111281281,
+        2711
+      ]
+    },
+    {
+      "va": 7661044,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        7798792,
+        1741532453,
+        2672158257,
+        2770
+      ],
+      "candidate_regs": [
+        7798792,
+        1741532453,
+        2672158257,
+        2770
+      ]
+    },
+    {
+      "va": 7661068,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        7798791,
+        3865619338,
+        2418791110,
+        2583
+      ],
+      "candidate_regs": [
+        7798791,
+        3865619338,
+        2418791110,
+        2583
+      ]
+    },
+    {
+      "va": 7661092,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        7799032,
+        1666264122,
+        2619319665,
+        515
+      ],
+      "candidate_regs": [
+        7799032,
+        1666264122,
+        2619319665,
+        515
+      ]
+    },
+    {
+      "va": 7661168,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        519922652,
+        2851327294,
+        3671639956,
+        643
+      ],
+      "candidate_regs": [
+        519922652,
+        2851327294,
+        3671639956,
+        643
+      ]
+    },
+    {
+      "va": 7803060,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        4066914545,
+        3353144418,
+        272672778,
+        2754
+      ],
+      "candidate_regs": [
+        4066914545,
+        3353144418,
+        272672778,
+        2754
+      ]
+    },
+    {
+      "va": 7816656,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        1884495729,
+        3011728821,
+        4287020239,
+        706
+      ],
+      "candidate_regs": [
+        1884495729,
+        3011728821,
+        4287020239,
+        706
+      ]
+    },
+    {
+      "va": 7922412,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        7799177,
+        2674842622,
+        3325429558,
+        2710
+      ],
+      "candidate_regs": [
+        7799177,
+        2674842622,
+        3325429558,
+        2710
+      ]
+    },
+    {
+      "va": 7927996,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        1926149231,
+        219551850,
+        226284423,
+        2563
+      ],
+      "candidate_regs": [
+        1926149231,
+        219551850,
+        226284423,
+        2563
+      ]
+    },
+    {
+      "va": 7928008,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        3965979325,
+        2084178084,
+        2566672467,
+        2562
+      ],
+      "candidate_regs": [
+        3965979325,
+        2084178084,
+        2566672467,
+        2562
+      ]
+    },
+    {
+      "va": 8081808,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        443672314,
+        2028894370,
+        1219889343,
+        647
+      ],
+      "candidate_regs": [
+        443672314,
+        2028894370,
+        1219889343,
+        647
+      ]
+    },
+    {
+      "va": 8082468,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        3193685420,
+        4130470968,
+        4284843139,
+        2643
+      ],
+      "candidate_regs": [
+        3193685420,
+        4130470968,
+        4284843139,
+        2643
+      ]
+    },
+    {
+      "va": 8118100,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        1402895134,
+        3452322075,
+        3108069065,
+        519
+      ],
+      "candidate_regs": [
+        1402895134,
+        3452322075,
+        3108069065,
+        519
+      ]
+    },
+    {
+      "va": 8488748,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        655580159,
+        3626543154,
+        1761565189,
+        658
+      ],
+      "candidate_regs": [
+        655580159,
+        3626543154,
+        1761565189,
+        658
+      ]
+    },
+    {
+      "va": 8833220,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        3043063041,
+        3489852355,
+        572744382,
+        518
+      ],
+      "candidate_regs": [
+        3043063041,
+        3489852355,
+        572744382,
+        518
+      ]
+    },
+    {
+      "va": 8949988,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        2311061701,
+        991452727,
+        722103640,
+        2562
+      ],
+      "candidate_regs": [
+        2311061701,
+        991452727,
+        722103640,
+        2562
+      ]
+    },
+    {
+      "va": 9130612,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        2209293396,
+        1022095173,
+        1634637636,
+        2631
+      ],
+      "candidate_regs": [
+        2209293396,
+        1022095173,
+        1634637636,
+        2631
+      ]
+    },
+    {
+      "va": 9176860,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        4166940083,
+        4288930975,
+        3845711335,
+        2695
+      ],
+      "candidate_regs": [
+        4166940083,
+        4288930975,
+        3845711335,
+        2695
+      ]
+    },
+    {
+      "va": 5354136,
+      "equal": false,
+      "completed_cases": 1,
+      "reason_code": 3,
+      "failed_case": 0,
+      "native_regs": [
+        7798784,
+        2147483648,
+        1979917684,
+        2626
+      ],
+      "candidate_regs": [
+        7798784,
+        7798784,
+        1979917684,
+        2626
+      ]
+    },
+    {
+      "va": 7399976,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        7798784,
+        3878565378,
+        472037461,
+        707
+      ],
+      "candidate_regs": [
+        7798784,
+        3878565378,
+        472037461,
+        707
+      ]
+    },
+    {
+      "va": 8464344,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        7798784,
+        3830436245,
+        3520244683,
+        2646
+      ],
+      "candidate_regs": [
+        7798784,
+        3830436245,
+        3520244683,
+        2646
+      ]
+    },
+    {
+      "va": 9172924,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        7798784,
+        866485949,
+        3980298116,
+        515
+      ],
+      "candidate_regs": [
+        7798784,
+        866485949,
+        3980298116,
+        515
+      ]
+    },
+    {
+      "va": 9351656,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        7798784,
+        4082106365,
+        2595974405,
+        642
+      ],
+      "candidate_regs": [
+        7798784,
+        4082106365,
+        2595974405,
+        642
+      ]
+    },
+    {
+      "va": 5005496,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        655795387,
+        29948999,
+        3594682247,
+        2710
+      ],
+      "candidate_regs": [
+        655795387,
+        29948999,
+        3594682247,
+        2710
+      ]
+    },
+    {
+      "va": 5172324,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        3994313475,
+        1592772699,
+        1534824073,
+        598
+      ],
+      "candidate_regs": [
+        3994313475,
+        1592772699,
+        1534824073,
+        598
+      ]
+    },
+    {
+      "va": 5199536,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        111422394,
+        3477896318,
+        1487937535,
+        2642
+      ],
+      "candidate_regs": [
+        111422394,
+        3477896318,
+        1487937535,
+        2642
+      ]
+    },
+    {
+      "va": 5224752,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        2085027748,
+        2557086626,
+        4208640653,
+        2754
+      ],
+      "candidate_regs": [
+        2085027748,
+        2557086626,
+        4208640653,
+        2754
+      ]
+    },
+    {
+      "va": 5346380,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        2205555048,
+        2808660792,
+        1593576287,
+        534
+      ],
+      "candidate_regs": [
+        2205555048,
+        2808660792,
+        1593576287,
+        534
+      ]
+    },
+    {
+      "va": 5360788,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        1576895418,
+        471891812,
+        1783768770,
+        583
+      ],
+      "candidate_regs": [
+        1576895418,
+        471891812,
+        1783768770,
+        583
+      ]
+    },
+    {
+      "va": 5372288,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        551162971,
+        578954160,
+        3094743434,
+        515
+      ],
+      "candidate_regs": [
+        551162971,
+        578954160,
+        3094743434,
+        515
+      ]
+    },
+    {
+      "va": 5374072,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        3446792064,
+        464134168,
+        2861102668,
+        710
+      ],
+      "candidate_regs": [
+        3446792064,
+        464134168,
+        2861102668,
+        710
+      ]
+    },
+    {
+      "va": 5374132,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        3007998154,
+        2127176139,
+        1687735026,
+        531
+      ],
+      "candidate_regs": [
+        3007998154,
+        2127176139,
+        1687735026,
+        531
+      ]
+    },
+    {
+      "va": 5374192,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        1803376624,
+        3330520285,
+        3004290801,
+        726
+      ],
+      "candidate_regs": [
+        1803376624,
+        3330520285,
+        3004290801,
+        726
+      ]
+    },
+    {
+      "va": 5374252,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        622421142,
+        1751890621,
+        4173246787,
+        514
+      ],
+      "candidate_regs": [
+        622421142,
+        1751890621,
+        4173246787,
+        514
+      ]
+    },
+    {
+      "va": 5377940,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        461277917,
+        3074458601,
+        1082392215,
+        727
+      ],
+      "candidate_regs": [
+        461277917,
+        3074458601,
+        1082392215,
+        727
+      ]
+    },
+    {
+      "va": 5382612,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        2156287817,
+        4029905294,
+        2136750063,
+        2775
+      ],
+      "candidate_regs": [
+        2156287817,
+        4029905294,
+        2136750063,
+        2775
+      ]
+    },
+    {
+      "va": 5383628,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        2008703669,
+        2451120520,
+        1931946268,
+        726
+      ],
+      "candidate_regs": [
+        2008703669,
+        2451120520,
+        1931946268,
+        726
+      ]
+    },
+    {
+      "va": 5433836,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        2436217927,
+        380031471,
+        1609671650,
+        646
+      ],
+      "candidate_regs": [
+        2436217927,
+        380031471,
+        1609671650,
+        646
+      ]
+    },
+    {
+      "va": 5489164,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        3283263662,
+        3782239513,
+        1471499760,
+        2647
+      ],
+      "candidate_regs": [
+        3283263662,
+        3782239513,
+        1471499760,
+        2647
+      ]
+    },
+    {
+      "va": 5498192,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        339231348,
+        586463882,
+        17935192,
+        2759
+      ],
+      "candidate_regs": [
+        339231348,
+        586463882,
+        17935192,
+        2759
+      ]
+    },
+    {
+      "va": 5532492,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        3909293498,
+        2215347905,
+        1856522664,
+        646
+      ],
+      "candidate_regs": [
+        3909293498,
+        2215347905,
+        1856522664,
+        646
+      ]
+    },
+    {
+      "va": 5642060,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        1816775545,
+        1035149051,
+        2481350765,
+        530
+      ],
+      "candidate_regs": [
+        1816775545,
+        1035149051,
+        2481350765,
+        530
+      ]
+    },
+    {
+      "va": 5645364,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        746957744,
+        407898772,
+        961692853,
+        663
+      ],
+      "candidate_regs": [
+        746957744,
+        407898772,
+        961692853,
+        663
+      ]
+    },
+    {
+      "va": 5667576,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        560788922,
+        947311380,
+        2693816798,
+        707
+      ],
+      "candidate_regs": [
+        560788922,
+        947311380,
+        2693816798,
+        707
+      ]
+    },
+    {
+      "va": 5667584,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        959801874,
+        979299117,
+        6041264,
+        727
+      ],
+      "candidate_regs": [
+        959801874,
+        979299117,
+        6041264,
+        727
+      ]
+    },
+    {
+      "va": 5679412,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        2549288946,
+        3248558015,
+        3934612756,
+        2631
+      ],
+      "candidate_regs": [
+        2549288946,
+        3248558015,
+        3934612756,
+        2631
+      ]
+    },
+    {
+      "va": 5712748,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        1346177407,
+        3612602545,
+        2180318835,
+        2566
+      ],
+      "candidate_regs": [
+        1346177407,
+        3612602545,
+        2180318835,
+        2566
+      ]
+    },
+    {
+      "va": 5712760,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        744443035,
+        2163305412,
+        482221312,
+        583
+      ],
+      "candidate_regs": [
+        744443035,
+        2163305412,
+        482221312,
+        583
+      ]
+    },
+    {
+      "va": 5716964,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        2110735337,
+        2773234094,
+        1279648338,
+        727
+      ],
+      "candidate_regs": [
+        2110735337,
+        2773234094,
+        1279648338,
+        727
+      ]
+    },
+    {
+      "va": 5720576,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        1165666826,
+        658088814,
+        2044277316,
+        2566
+      ],
+      "candidate_regs": [
+        1165666826,
+        658088814,
+        2044277316,
+        2566
+      ]
+    },
+    {
+      "va": 5726492,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        1842552831,
+        3223107777,
+        3079854883,
+        594
+      ],
+      "candidate_regs": [
+        1842552831,
+        3223107777,
+        3079854883,
+        594
+      ]
+    },
+    {
+      "va": 5726800,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        1659847310,
+        812439321,
+        4219201950,
+        2770
+      ],
+      "candidate_regs": [
+        1659847310,
+        812439321,
+        4219201950,
+        2770
+      ]
+    },
+    {
+      "va": 5754456,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        95022747,
+        1075421581,
+        4046407865,
+        519
+      ],
+      "candidate_regs": [
+        95022747,
+        1075421581,
+        4046407865,
+        519
+      ]
+    },
+    {
+      "va": 5754476,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        285040599,
+        1992266944,
+        14486707,
+        2774
+      ],
+      "candidate_regs": [
+        285040599,
+        1992266944,
+        14486707,
+        2774
+      ]
+    },
+    {
+      "va": 5754496,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        7798844,
+        750122284,
+        3491215524,
+        2695
+      ],
+      "candidate_regs": [
+        7798844,
+        750122284,
+        3491215524,
+        2695
+      ]
+    },
+    {
+      "va": 5790244,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        230455595,
+        236984252,
+        2519051063,
+        2646
+      ],
+      "candidate_regs": [
+        230455595,
+        236984252,
+        2519051063,
+        2646
+      ]
+    },
+    {
+      "va": 5861076,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        3212737002,
+        223942597,
+        3684016821,
+        2774
+      ],
+      "candidate_regs": [
+        3212737002,
+        223942597,
+        3684016821,
+        2774
+      ]
+    },
+    {
+      "va": 5872388,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        3985337343,
+        3254479309,
+        881945132,
+        2566
+      ],
+      "candidate_regs": [
+        3985337343,
+        3254479309,
+        881945132,
+        2566
+      ]
+    },
+    {
+      "va": 5949044,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        3872808894,
+        176926452,
+        2516007582,
+        2630
+      ],
+      "candidate_regs": [
+        3872808894,
+        176926452,
+        2516007582,
+        2630
+      ]
+    },
+    {
+      "va": 5977644,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        4148159193,
+        1372872188,
+        2535303657,
+        723
+      ],
+      "candidate_regs": [
+        4148159193,
+        1372872188,
+        2535303657,
+        723
+      ]
+    },
+    {
+      "va": 5977780,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        1417725977,
+        231485731,
+        4142566967,
+        2691
+      ],
+      "candidate_regs": [
+        1417725977,
+        231485731,
+        4142566967,
+        2691
+      ]
+    },
+    {
+      "va": 5978460,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        2726993035,
+        138868683,
+        20999700,
+        727
+      ],
+      "candidate_regs": [
+        2726993035,
+        138868683,
+        20999700,
+        727
+      ]
+    },
+    {
+      "va": 6007464,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        2783108802,
+        2809233960,
+        1907228658,
+        659
+      ],
+      "candidate_regs": [
+        2783108802,
+        2809233960,
+        1907228658,
+        659
+      ]
+    },
+    {
+      "va": 6007604,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        3463365232,
+        2744060635,
+        408763793,
+        2694
+      ],
+      "candidate_regs": [
+        3463365232,
+        2744060635,
+        408763793,
+        2694
+      ]
+    },
+    {
+      "va": 6009608,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        284057955,
+        1785081902,
+        538404351,
+        707
+      ],
+      "candidate_regs": [
+        284057955,
+        1785081902,
+        538404351,
+        707
+      ]
+    },
+    {
+      "va": 6152380,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        825792319,
+        3220255739,
+        2823682236,
+        531
+      ],
+      "candidate_regs": [
+        825792319,
+        3220255739,
+        2823682236,
+        531
+      ]
+    },
+    {
+      "va": 6158024,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        3530331453,
+        2959125414,
+        127081644,
+        2631
+      ],
+      "candidate_regs": [
+        3530331453,
+        2959125414,
+        127081644,
+        2631
+      ]
+    },
+    {
+      "va": 6166960,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        1192577910,
+        981277326,
+        3166590232,
+        2774
+      ],
+      "candidate_regs": [
+        1192577910,
+        981277326,
+        3166590232,
+        2774
+      ]
+    },
+    {
+      "va": 6170344,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        3489122739,
+        4201685763,
+        738604395,
+        726
+      ],
+      "candidate_regs": [
+        3489122739,
+        4201685763,
+        738604395,
+        726
+      ]
+    },
+    {
+      "va": 6225340,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        2213680671,
+        748528345,
+        2149521914,
+        514
+      ],
+      "candidate_regs": [
+        2213680671,
+        748528345,
+        2149521914,
+        514
+      ]
+    },
+    {
+      "va": 6377168,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        961758649,
+        132312794,
+        487193350,
+        2642
+      ],
+      "candidate_regs": [
+        961758649,
+        132312794,
+        487193350,
+        2642
+      ]
+    },
+    {
+      "va": 6389376,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        2116946828,
+        1855186919,
+        1603196112,
+        2578
+      ],
+      "candidate_regs": [
+        2116946828,
+        1855186919,
+        1603196112,
+        2578
+      ]
+    },
+    {
+      "va": 6432804,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        3958893297,
+        823240734,
+        2254383351,
+        663
+      ],
+      "candidate_regs": [
+        3958893297,
+        823240734,
+        2254383351,
+        663
+      ]
+    },
+    {
+      "va": 6444780,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        2465448348,
+        778941408,
+        2586706664,
+        723
+      ],
+      "candidate_regs": [
+        2465448348,
+        778941408,
+        2586706664,
+        723
+      ]
+    },
+    {
+      "va": 6463232,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        3641270090,
+        2743912737,
+        1874229973,
+        2755
+      ],
+      "candidate_regs": [
+        3641270090,
+        2743912737,
+        1874229973,
+        2755
+      ]
+    },
+    {
+      "va": 6469500,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        2635379392,
+        393232003,
+        78286003,
+        647
+      ],
+      "candidate_regs": [
+        2635379392,
+        393232003,
+        78286003,
+        647
+      ]
+    },
+    {
+      "va": 7154524,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        2187900940,
+        1289472249,
+        2371531131,
+        707
+      ],
+      "candidate_regs": [
+        2187900940,
+        1289472249,
+        2371531131,
+        707
+      ]
+    },
+    {
+      "va": 7170012,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        578838890,
+        1096500570,
+        401745378,
+        711
+      ],
+      "candidate_regs": [
+        578838890,
+        1096500570,
+        401745378,
+        711
+      ]
+    },
+    {
+      "va": 7405672,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        3932419298,
+        4077410453,
+        4215936920,
+        710
+      ],
+      "candidate_regs": [
+        3932419298,
+        4077410453,
+        4215936920,
+        710
+      ]
+    },
+    {
+      "va": 7406064,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        2930768804,
+        2498153899,
+        3877825346,
+        2695
+      ],
+      "candidate_regs": [
+        2930768804,
+        2498153899,
+        3877825346,
+        2695
+      ]
+    },
+    {
+      "va": 7406088,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        257917680,
+        2057937709,
+        2538122539,
+        727
+      ],
+      "candidate_regs": [
+        257917680,
+        2057937709,
+        2538122539,
+        727
+      ]
+    },
+    {
+      "va": 7406096,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        1001679936,
+        2079792036,
+        2298030917,
+        2567
+      ],
+      "candidate_regs": [
+        1001679936,
+        2079792036,
+        2298030917,
+        2567
+      ]
+    },
+    {
+      "va": 7406112,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        3876170440,
+        2938781180,
+        4197252982,
+        2647
+      ],
+      "candidate_regs": [
+        3876170440,
+        2938781180,
+        4197252982,
+        2647
+      ]
+    },
+    {
+      "va": 7406168,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        898392046,
+        1496308860,
+        4137789612,
+        662
+      ],
+      "candidate_regs": [
+        898392046,
+        1496308860,
+        4137789612,
+        662
+      ]
+    },
+    {
+      "va": 7406176,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        3533851982,
+        2131451989,
+        1933112181,
+        2582
+      ],
+      "candidate_regs": [
+        3533851982,
+        2131451989,
+        1933112181,
+        2582
+      ]
+    },
+    {
+      "va": 7406184,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        913686157,
+        2381511204,
+        2222226591,
+        710
+      ],
+      "candidate_regs": [
+        913686157,
+        2381511204,
+        2222226591,
+        710
+      ]
+    },
+    {
+      "va": 7406244,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        1825173674,
+        2174789506,
+        1061488746,
+        2694
+      ],
+      "candidate_regs": [
+        1825173674,
+        2174789506,
+        1061488746,
+        2694
+      ]
+    },
+    {
+      "va": 7576608,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        359488122,
+        1415308418,
+        834513927,
+        2579
+      ],
+      "candidate_regs": [
+        359488122,
+        1415308418,
+        834513927,
+        2579
+      ]
+    },
+    {
+      "va": 7583964,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        3618245785,
+        2266973612,
+        2599730521,
+        534
+      ],
+      "candidate_regs": [
+        3618245785,
+        2266973612,
+        2599730521,
+        534
+      ]
+    },
+    {
+      "va": 7682060,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        3411105179,
+        3975996864,
+        2027905442,
+        535
+      ],
+      "candidate_regs": [
+        3411105179,
+        3975996864,
+        2027905442,
+        535
+      ]
+    },
+    {
+      "va": 7717744,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        874258177,
+        1933481248,
+        2462218317,
+        642
+      ],
+      "candidate_regs": [
+        874258177,
+        1933481248,
+        2462218317,
+        642
+      ]
+    },
+    {
+      "va": 7717752,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        3406073908,
+        1438533738,
+        182157395,
+        2643
+      ],
+      "candidate_regs": [
+        3406073908,
+        1438533738,
+        182157395,
+        2643
+      ]
+    },
+    {
+      "va": 7717760,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        21249915,
+        3812135422,
+        3521251037,
+        579
+      ],
+      "candidate_regs": [
+        21249915,
+        3812135422,
+        3521251037,
+        579
+      ]
+    },
+    {
+      "va": 7721416,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        4211393166,
+        544986031,
+        466471848,
+        598
+      ],
+      "candidate_regs": [
+        4211393166,
+        544986031,
+        466471848,
+        598
+      ]
+    },
+    {
+      "va": 7725300,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        2385452240,
+        2262966566,
+        2585168101,
+        578
+      ],
+      "candidate_regs": [
+        2385452240,
+        2262966566,
+        2585168101,
+        578
+      ]
+    },
+    {
+      "va": 7731512,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        2706930223,
+        1713156425,
+        4136158003,
+        2758
+      ],
+      "candidate_regs": [
+        2706930223,
+        1713156425,
+        4136158003,
+        2758
+      ]
+    },
+    {
+      "va": 7731552,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        1681665919,
+        3228467449,
+        507818209,
+        2631
+      ],
+      "candidate_regs": [
+        1681665919,
+        3228467449,
+        507818209,
+        2631
+      ]
+    },
+    {
+      "va": 7731592,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        989791500,
+        3842167993,
+        1293993235,
+        658
+      ],
+      "candidate_regs": [
+        989791500,
+        3842167993,
+        1293993235,
+        658
+      ]
+    },
+    {
+      "va": 7731632,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        1808695988,
+        1878717928,
+        431637547,
+        2582
+      ],
+      "candidate_regs": [
+        1808695988,
+        1878717928,
+        431637547,
+        2582
+      ]
+    },
+    {
+      "va": 7731672,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        209737197,
+        457863433,
+        4161014844,
+        2647
+      ],
+      "candidate_regs": [
+        209737197,
+        457863433,
+        4161014844,
+        2647
+      ]
+    },
+    {
+      "va": 7731712,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        878389235,
+        2150555295,
+        610238273,
+        2770
+      ],
+      "candidate_regs": [
+        878389235,
+        2150555295,
+        610238273,
+        2770
+      ]
+    },
+    {
+      "va": 7731752,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        3400695461,
+        1617917263,
+        1444714412,
+        2770
+      ],
+      "candidate_regs": [
+        3400695461,
+        1617917263,
+        1444714412,
+        2770
+      ]
+    },
+    {
+      "va": 7731792,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        2239549618,
+        1744219342,
+        4287204057,
+        2706
+      ],
+      "candidate_regs": [
+        2239549618,
+        1744219342,
+        4287204057,
+        2706
+      ]
+    },
+    {
+      "va": 7731832,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        1929031678,
+        2832218755,
+        1602331939,
+        659
+      ],
+      "candidate_regs": [
+        1929031678,
+        2832218755,
+        1602331939,
+        659
+      ]
+    },
+    {
+      "va": 7766000,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        76917972,
+        3020941711,
+        1861979920,
+        534
+      ],
+      "candidate_regs": [
+        76917972,
+        3020941711,
+        1861979920,
+        534
+      ]
+    },
+    {
+      "va": 7766220,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        3008038420,
+        1678609730,
+        1628525968,
+        2627
+      ],
+      "candidate_regs": [
+        3008038420,
+        1678609730,
+        1628525968,
+        2627
+      ]
+    },
+    {
+      "va": 7906164,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        834597103,
+        108074026,
+        3128724560,
+        2755
+      ],
+      "candidate_regs": [
+        834597103,
+        108074026,
+        3128724560,
+        2755
+      ]
+    },
+    {
+      "va": 7920596,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        4090965197,
+        4285266875,
+        2206706965,
+        711
+      ],
+      "candidate_regs": [
+        4090965197,
+        4285266875,
+        2206706965,
+        711
+      ]
+    },
+    {
+      "va": 7921400,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        1777118806,
+        2984098219,
+        3690168639,
+        2647
+      ],
+      "candidate_regs": [
+        1777118806,
+        2984098219,
+        3690168639,
+        2647
+      ]
+    },
+    {
+      "va": 7921920,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        3949894018,
+        3181544072,
+        1401780817,
+        594
+      ],
+      "candidate_regs": [
+        3949894018,
+        3181544072,
+        1401780817,
+        594
+      ]
+    },
+    {
+      "va": 7922784,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        7798993,
+        1519131656,
+        4171456846,
+        2627
+      ],
+      "candidate_regs": [
+        7798993,
+        1519131656,
+        4171456846,
+        2627
+      ]
+    },
+    {
+      "va": 7922792,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        1238591476,
+        1681322601,
+        4111099348,
+        2694
+      ],
+      "candidate_regs": [
+        1238591476,
+        1681322601,
+        4111099348,
+        2694
+      ]
+    },
+    {
+      "va": 7924592,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        2676665263,
+        2389158861,
+        416873986,
+        2630
+      ],
+      "candidate_regs": [
+        2676665263,
+        2389158861,
+        416873986,
+        2630
+      ]
+    },
+    {
+      "va": 7924688,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        4156783836,
+        3547067573,
+        308103979,
+        599
+      ],
+      "candidate_regs": [
+        4156783836,
+        3547067573,
+        308103979,
+        599
+      ]
+    },
+    {
+      "va": 7929844,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        3331380233,
+        2233787812,
+        731727084,
+        2758
+      ],
+      "candidate_regs": [
+        3331380233,
+        2233787812,
+        731727084,
+        2758
+      ]
+    },
+    {
+      "va": 7974764,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        1499063106,
+        3666910519,
+        4025822252,
+        2710
+      ],
+      "candidate_regs": [
+        1499063106,
+        3666910519,
+        4025822252,
+        2710
+      ]
+    },
+    {
+      "va": 8014604,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        813953710,
+        3178805890,
+        4013776214,
+        2711
+      ],
+      "candidate_regs": [
+        813953710,
+        3178805890,
+        4013776214,
+        2711
+      ]
+    },
+    {
+      "va": 8015496,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        2299629293,
+        2874040858,
+        2259624476,
+        2562
+      ],
+      "candidate_regs": [
+        2299629293,
+        2874040858,
+        2259624476,
+        2562
+      ]
+    },
+    {
+      "va": 8062108,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        90982428,
+        1397006663,
+        719879377,
+        578
+      ],
+      "candidate_regs": [
+        90982428,
+        1397006663,
+        719879377,
+        578
+      ]
+    },
+    {
+      "va": 8068940,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        700916236,
+        483263971,
+        1379102874,
+        2754
+      ],
+      "candidate_regs": [
+        700916236,
+        483263971,
+        1379102874,
+        2754
+      ]
+    },
+    {
+      "va": 8199712,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        1451580598,
+        2044881772,
+        2775700555,
+        2647
+      ],
+      "candidate_regs": [
+        1451580598,
+        2044881772,
+        2775700555,
+        2647
+      ]
+    },
+    {
+      "va": 8285828,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        3237855833,
+        3314173963,
+        501655438,
+        647
+      ],
+      "candidate_regs": [
+        3237855833,
+        3314173963,
+        501655438,
+        647
+      ]
+    },
+    {
+      "va": 8440340,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        3226964881,
+        2365700188,
+        4215721593,
+        2711
+      ],
+      "candidate_regs": [
+        3226964881,
+        2365700188,
+        4215721593,
+        2711
+      ]
+    },
+    {
+      "va": 8488988,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        1674343643,
+        2833139355,
+        1638909245,
+        2707
+      ],
+      "candidate_regs": [
+        1674343643,
+        2833139355,
+        1638909245,
+        2707
+      ]
+    },
+    {
+      "va": 8518596,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        1737556602,
+        3156600628,
+        414158325,
+        727
+      ],
+      "candidate_regs": [
+        1737556602,
+        3156600628,
+        414158325,
+        727
+      ]
+    },
+    {
+      "va": 8578012,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        50877081,
+        932325824,
+        669516341,
+        2690
+      ],
+      "candidate_regs": [
+        50877081,
+        932325824,
+        669516341,
+        2690
+      ]
+    },
+    {
+      "va": 8610980,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        4114782627,
+        3490182219,
+        4284408460,
+        579
+      ],
+      "candidate_regs": [
+        4114782627,
+        3490182219,
+        4284408460,
+        579
+      ]
+    },
+    {
+      "va": 8646792,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        4151687273,
+        2178087146,
+        120923693,
+        2647
+      ],
+      "candidate_regs": [
+        4151687273,
+        2178087146,
+        120923693,
+        2647
+      ]
+    },
+    {
+      "va": 8666716,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        1135290257,
+        2780589546,
+        673580202,
+        2707
+      ],
+      "candidate_regs": [
+        1135290257,
+        2780589546,
+        673580202,
+        2707
+      ]
+    },
+    {
+      "va": 8667824,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        1358267566,
+        4176869676,
+        3185246788,
+        2567
+      ],
+      "candidate_regs": [
+        1358267566,
+        4176869676,
+        3185246788,
+        2567
+      ]
+    },
+    {
+      "va": 8708248,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        2035443952,
+        321024314,
+        4255574200,
+        706
+      ],
+      "candidate_regs": [
+        2035443952,
+        321024314,
+        4255574200,
+        706
+      ]
+    },
+    {
+      "va": 8729796,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        2298816873,
+        2155020681,
+        3892864168,
+        2566
+      ],
+      "candidate_regs": [
+        2298816873,
+        2155020681,
+        3892864168,
+        2566
+      ]
+    },
+    {
+      "va": 8753424,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        1610906938,
+        1589867527,
+        942803174,
+        2643
+      ],
+      "candidate_regs": [
+        1610906938,
+        1589867527,
+        942803174,
+        2643
+      ]
+    },
+    {
+      "va": 8756852,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        2585543097,
+        3183409598,
+        866654138,
+        2711
+      ],
+      "candidate_regs": [
+        2585543097,
+        3183409598,
+        866654138,
+        2711
+      ]
+    },
+    {
+      "va": 8759396,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        820839399,
+        2849183686,
+        2925393971,
+        598
+      ],
+      "candidate_regs": [
+        820839399,
+        2849183686,
+        2925393971,
+        598
+      ]
+    },
+    {
+      "va": 8786476,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        2009897603,
+        2036962662,
+        862674948,
+        2707
+      ],
+      "candidate_regs": [
+        2009897603,
+        2036962662,
+        862674948,
+        2707
+      ]
+    },
+    {
+      "va": 8797012,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        2824550823,
+        2983412011,
+        3879729104,
+        2642
+      ],
+      "candidate_regs": [
+        2824550823,
+        2983412011,
+        3879729104,
+        2642
+      ]
+    },
+    {
+      "va": 8840676,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        85888261,
+        3720164611,
+        414218541,
+        2567
+      ],
+      "candidate_regs": [
+        85888261,
+        3720164611,
+        414218541,
+        2567
+      ]
+    },
+    {
+      "va": 8847536,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        1743418143,
+        747291086,
+        3805563255,
+        2754
+      ],
+      "candidate_regs": [
+        1743418143,
+        747291086,
+        3805563255,
+        2754
+      ]
+    },
+    {
+      "va": 8856104,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        2327698738,
+        3234875825,
+        4113016066,
+        2755
+      ],
+      "candidate_regs": [
+        2327698738,
+        3234875825,
+        4113016066,
+        2755
+      ]
+    },
+    {
+      "va": 8857292,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        2840722279,
+        1109634179,
+        3251190810,
+        2775
+      ],
+      "candidate_regs": [
+        2840722279,
+        1109634179,
+        3251190810,
+        2775
+      ]
+    },
+    {
+      "va": 8925588,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        1702068754,
+        2845229813,
+        1220745265,
+        659
+      ],
+      "candidate_regs": [
+        1702068754,
+        2845229813,
+        1220745265,
+        659
+      ]
+    },
+    {
+      "va": 8925632,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        3731840363,
+        2021631090,
+        314958666,
+        662
+      ],
+      "candidate_regs": [
+        3731840363,
+        2021631090,
+        314958666,
+        662
+      ]
+    },
+    {
+      "va": 8949504,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        952818941,
+        747550061,
+        3192809468,
+        2566
+      ],
+      "candidate_regs": [
+        952818941,
+        747550061,
+        3192809468,
+        2566
+      ]
+    },
+    {
+      "va": 8991644,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        1686339580,
+        34282184,
+        1259824705,
+        582
+      ],
+      "candidate_regs": [
+        1686339580,
+        34282184,
+        1259824705,
+        582
+      ]
+    },
+    {
+      "va": 9001392,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        2166751241,
+        2610489726,
+        1348087429,
+        2626
+      ],
+      "candidate_regs": [
+        2166751241,
+        2610489726,
+        1348087429,
+        2626
+      ]
+    },
+    {
+      "va": 9015452,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        954845646,
+        1108058156,
+        4157169227,
+        2563
+      ],
+      "candidate_regs": [
+        954845646,
+        1108058156,
+        4157169227,
+        2563
+      ]
+    },
+    {
+      "va": 9031128,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        80113223,
+        2385236638,
+        2071297250,
+        598
+      ],
+      "candidate_regs": [
+        80113223,
+        2385236638,
+        2071297250,
+        598
+      ]
+    },
+    {
+      "va": 9047088,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        1888191058,
+        3254855739,
+        130108600,
+        2771
+      ],
+      "candidate_regs": [
+        1888191058,
+        3254855739,
+        130108600,
+        2771
+      ]
+    },
+    {
+      "va": 9047096,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        852958249,
+        4240164442,
+        174606370,
+        2582
+      ],
+      "candidate_regs": [
+        852958249,
+        4240164442,
+        174606370,
+        2582
+      ]
+    },
+    {
+      "va": 9047104,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        1602156518,
+        2473919364,
+        1404492486,
+        2707
+      ],
+      "candidate_regs": [
+        1602156518,
+        2473919364,
+        1404492486,
+        2707
+      ]
+    },
+    {
+      "va": 9047124,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        7798818,
+        2845409292,
+        2861683904,
+        582
+      ],
+      "candidate_regs": [
+        7798818,
+        2845409292,
+        2861683904,
+        582
+      ]
+    },
+    {
+      "va": 9071592,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        165526448,
+        4096037542,
+        2826719838,
+        2759
+      ],
+      "candidate_regs": [
+        165526448,
+        4096037542,
+        2826719838,
+        2759
+      ]
+    },
+    {
+      "va": 9245544,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        2900487566,
+        2733469137,
+        3854435642,
+        598
+      ],
+      "candidate_regs": [
+        2900487566,
+        2733469137,
+        3854435642,
+        598
+      ]
+    },
+    {
+      "va": 9035476,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        1560925929,
+        2002071407,
+        2242666579,
+        642
+      ],
+      "candidate_regs": [
+        1560925929,
+        2002071407,
+        2242666579,
+        642
+      ]
+    },
+    {
+      "va": 5510940,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        7798784,
+        142744532,
+        888109864,
+        2631
+      ],
+      "candidate_regs": [
+        7798784,
+        142744532,
+        888109864,
+        2631
+      ]
+    },
+    {
+      "va": 7775004,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        7798784,
+        705173446,
+        921220222,
+        2759
+      ],
+      "candidate_regs": [
+        7798784,
+        705173446,
+        921220222,
+        2759
+      ]
+    },
+    {
+      "va": 7775792,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        7798784,
+        4004136655,
+        1745701686,
+        2755
+      ],
+      "candidate_regs": [
+        7798784,
+        4004136655,
+        1745701686,
+        2755
+      ]
+    },
+    {
+      "va": 7776668,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        7798784,
+        3091391807,
+        2018221805,
+        2758
+      ],
+      "candidate_regs": [
+        7798784,
+        3091391807,
+        2018221805,
+        2758
+      ]
+    },
+    {
+      "va": 8014444,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        7798784,
+        306217264,
+        1320583267,
+        2774
+      ],
+      "candidate_regs": [
+        7798784,
+        306217264,
+        1320583267,
+        2774
+      ]
+    },
+    {
+      "va": 8014472,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        7798784,
+        2913201531,
+        3515894493,
+        658
+      ],
+      "candidate_regs": [
+        7798784,
+        2913201531,
+        3515894493,
+        658
+      ]
+    },
+    {
+      "va": 9174200,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        7798784,
+        60855791,
+        850579777,
+        646
+      ],
+      "candidate_regs": [
+        7798784,
+        60855791,
+        850579777,
+        646
+      ]
+    },
+    {
+      "va": 9248008,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        7798784,
+        3970567811,
+        37568510,
+        2775
+      ],
+      "candidate_regs": [
+        7798784,
+        3970567811,
+        37568510,
+        2775
+      ]
+    },
+    {
+      "va": 9248016,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        7798784,
+        1203965579,
+        3831352770,
+        530
+      ],
+      "candidate_regs": [
+        7798784,
+        1203965579,
+        3831352770,
+        530
+      ]
+    },
+    {
+      "va": 9248024,
+      "equal": true,
+      "completed_cases": 64,
+      "reason_code": 0,
+      "failed_case": 0,
+      "native_regs": [
+        7798784,
+        303322916,
+        2263085276,
+        2690
+      ],
+      "candidate_regs": [
+        7798784,
+        303322916,
+        2263085276,
+        2690
+      ]
+    }
+  ],
+  "excluded": [],
+  "scope": "Real x86 CPU, registers EAX/EDX/ECX, condition flags, owned memory, fault detection; no x87/SEH/calls/replay tests and no all-input equivalence claim",
+  "auto_install": false
+}

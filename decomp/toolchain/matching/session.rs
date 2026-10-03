@@ -113,6 +113,7 @@ pub struct SessionResult {
     pub symbol_seconds: f64,
     pub compare_seconds: f64,
     pub implemented_interfaces: Vec<serde_json::Value>,
+    pub linked_spans: Vec<serde_json::Value>,
 }
 pub fn compare(
     project: &mut Project,
@@ -238,6 +239,15 @@ pub fn compare(
         candidates.push((owner, address));
     }
     symbols.refresh();
+    // Fixed-address linking may resolve a field inside a declared global, but
+    // must never guess its owner by proximity. Export explicit typed bounds.
+    let linked_spans = symbols.linked.iter().filter_map(|(&rebuilt, &native)| {
+        let storage = symbols.evidence.sizes.get(&native);
+        let constant = symbols.evidence.constants.get(&native);
+        let (size, kind) = storage.map(|n| (*n, "declared_storage"))
+            .or_else(|| constant.map(|n| (*n, "declared_constant")))?;
+        (size > 0).then(|| json!({"rebuilt":rebuilt,"native":native,"size":size,"kind":kind}))
+    }).collect::<Vec<_>>();
     let symbol_seconds = start.elapsed().as_secs_f64();
     let start = Instant::now();
     let mut rows = Vec::new();
@@ -316,6 +326,7 @@ pub fn compare(
         symbol_seconds,
         compare_seconds: start.elapsed().as_secs_f64(),
         implemented_interfaces,
+        linked_spans,
     })
 }
 pub fn command(
@@ -383,6 +394,7 @@ pub fn command(
         "linked_addresses":results.linked.iter().map(|(rebuilt,native)|json!({
             "rebuilt":rebuilt,"native":native
         })).collect::<Vec<_>>(),
+        "linked_spans":results.linked_spans,
         "functions":results.rows.iter().map(|(unit,address,comparison)|json!({
             "unit":unit,"address":address,"comparison":comparison
         })).collect::<Vec<_>>()

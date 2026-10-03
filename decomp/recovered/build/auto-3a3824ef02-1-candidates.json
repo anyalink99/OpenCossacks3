@@ -1,0 +1,176 @@
+[
+  {
+    "name": "sub_00742054",
+    "va": 7610452,
+    "size": 21,
+    "template": {
+      "kind": "constant_field_set",
+      "fields": [
+        {
+          "name": "C3Field32_010C",
+          "offset": 268,
+          "type": "Cardinal"
+        },
+        {
+          "name": "C3Field32_0110",
+          "offset": 272,
+          "type": "Cardinal"
+        }
+      ],
+      "declaration": "procedure {name}(A: Pointer);",
+      "body": "PC3Field32_010C(A)^.Value := $3F800000;\n  PC3Field32_0110(A)^.Value := $3F000000;"
+    },
+    "native_sha256": "dc51183e5267081ff7afc87e8fcafadac302303909150d24d230a77100d83b06",
+    "file_offset": 3413076
+  },
+  {
+    "name": "sub_005D1EE8",
+    "va": 6102760,
+    "size": 17,
+    "template": {
+      "kind": "constant_field_set",
+      "fields": [
+        {
+          "name": "C3Field8_0055",
+          "offset": 85,
+          "type": "Byte"
+        },
+        {
+          "name": "C3Field8_0056",
+          "offset": 86,
+          "type": "Byte"
+        },
+        {
+          "name": "C3Field8_0057",
+          "offset": 87,
+          "type": "Byte"
+        },
+        {
+          "name": "C3Field8_0054",
+          "offset": 84,
+          "type": "Byte"
+        }
+      ],
+      "declaration": "procedure {name}(A: Pointer);",
+      "body": "PC3Field8_0055(A)^.Value := $1;\n  PC3Field8_0056(A)^.Value := $1;\n  PC3Field8_0057(A)^.Value := $1;\n  PC3Field8_0054(A)^.Value := $1;"
+    },
+    "native_sha256": "64f7104e52ca5aa0bc7c694cd0048af745c0cefba28f0f6fe18f1ebad2b6686a",
+    "file_offset": 1905384
+  },
+  {
+    "name": "sub_0051B4CC",
+    "va": 5354700,
+    "size": 16,
+    "template": {
+      "kind": "constant_field_set",
+      "fields": [
+        {
+          "name": "C3Field8_0000",
+          "offset": 0,
+          "type": "Byte"
+        },
+        {
+          "name": "C3Field8_0001",
+          "offset": 1,
+          "type": "Byte"
+        },
+        {
+          "name": "C3Field8_0002",
+          "offset": 2,
+          "type": "Byte"
+        },
+        {
+          "name": "C3Field8_0003",
+          "offset": 3,
+          "type": "Byte"
+        }
+      ],
+      "declaration": "procedure {name}(A: Pointer);",
+      "body": "PC3Field8_0000(A)^.Value := $0;\n  PC3Field8_0001(A)^.Value := $0;\n  PC3Field8_0002(A)^.Value := $0;\n  PC3Field8_0003(A)^.Value := $0;"
+    },
+    "native_sha256": "a213a07db984f54a0ce9fb15fd8141d34d6fd3626e67915cfc5188b24fddfd9b",
+    "file_offset": 1157324
+  },
+  {
+    "name": "sub_0052137C",
+    "va": 5378940,
+    "size": 12,
+    "template": {
+      "kind": "constant_field_set",
+      "fields": [
+        {
+          "name": "C3Field8_0000",
+          "offset": 0,
+          "type": "Byte"
+        },
+        {
+          "name": "C3Field8_0001",
+          "offset": 1,
+          "type": "Byte"
+        },
+        {
+          "name": "C3Field8_0002",
+          "offset": 2,
+          "type": "Byte"
+        }
+      ],
+      "declaration": "procedure {name}(A: Pointer);",
+      "body": "PC3Field8_0000(A)^.Value := $0;\n  PC3Field8_0001(A)^.Value := $0;\n  PC3Field8_0002(A)^.Value := $0;"
+    },
+    "native_sha256": "d15662e9f4062ab49e587e5b9f2d8aec5983933561bd94fa52df45534a7eb8b6",
+    "file_offset": 1181564
+  },
+  {
+    "name": "sub_0052D7C4",
+    "va": 5429188,
+    "size": 12,
+    "template": {
+      "kind": "constant_field_set",
+      "fields": [
+        {
+          "name": "C3Field8_0000",
+          "offset": 0,
+          "type": "Byte"
+        },
+        {
+          "name": "C3Field8_0001",
+          "offset": 1,
+          "type": "Byte"
+        },
+        {
+          "name": "C3Field8_0002",
+          "offset": 2,
+          "type": "Byte"
+        }
+      ],
+      "declaration": "procedure {name}(A: Pointer);",
+      "body": "PC3Field8_0000(A)^.Value := $0;\n  PC3Field8_0001(A)^.Value := $0;\n  PC3Field8_0002(A)^.Value := $0;"
+    },
+    "native_sha256": "d15662e9f4062ab49e587e5b9f2d8aec5983933561bd94fa52df45534a7eb8b6",
+    "file_offset": 1231812
+  },
+  {
+    "name": "sub_0051B298",
+    "va": 5354136,
+    "size": 8,
+    "template": {
+      "kind": "constant_field_set",
+      "fields": [
+        {
+          "name": "C3Field8_0000",
+          "offset": 0,
+          "type": "Byte"
+        },
+        {
+          "name": "C3Field8_0001",
+          "offset": 1,
+          "type": "Byte"
+        }
+      ],
+      "declaration": "procedure {name}(A: Pointer);",
+      "body": "PC3Field8_0000(A)^.Value := $0;\n  PC3Field8_0001(A)^.Value := $0;"
+    },
+    "native_sha256": "f098b5f9b7a632ac4b703730beea038d0278bed6712c3f117b2f4e7600369e08",
+    "file_offset": 1156760
+  }
+]

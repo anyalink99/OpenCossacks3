@@ -13,3 +13,7 @@
 *.exe binary
 *.dll binary
 *.dcu binary
+# These first-pilot sources are byte-hash-pinned evidence. Their intentionally
+# empty generated bodies contain indentation; do not silently reformat them.
+recovered/pascal-primitives/C3NativePrimitives.pas whitespace=-blank-at-eol
+recovered/pascal-primitives-access/C3NativePrimitives.pas whitespace=-blank-at-eol

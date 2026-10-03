@@ -1,0 +1,2603 @@
+[
+  {
+    "name": "sub_00553934",
+    "va": 5585204,
+    "size": 7,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Cardinal);",
+      "body": "PC3Field32_00E0(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field32_00E0",
+        "offset": 224,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "8ae30d092743c4b8c881085ef532f0fccdd062e49d749217e20408f48e5366cd",
+    "file_offset": 1387828
+  },
+  {
+    "name": "sub_0058DE50",
+    "va": 5824080,
+    "size": 7,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Cardinal);",
+      "body": "PC3Field32_00C0(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field32_00C0",
+        "offset": 192,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "85d48f14786d6738d6439fd0b517a353c700bc034f471d81b1166074618e1715",
+    "file_offset": 1626704
+  },
+  {
+    "name": "sub_005909D4",
+    "va": 5835220,
+    "size": 7,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Byte);",
+      "body": "PC3Field8_00A8(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field8_00A8",
+        "offset": 168,
+        "type": "Byte"
+      }
+    },
+    "native_sha256": "4e1cfd33c3df07a52884b7bf04bbb0951eb88524a5aebf8c315da58a2530e1c6",
+    "file_offset": 1637844
+  },
+  {
+    "name": "sub_005A9D14",
+    "va": 5938452,
+    "size": 7,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Cardinal);",
+      "body": "PC3Field32_0268(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field32_0268",
+        "offset": 616,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "a00cb1345271de89577ec302bc01772b9b4c769de72159bc871489541de74a81",
+    "file_offset": 1741076
+  },
+  {
+    "name": "sub_005E92F8",
+    "va": 6198008,
+    "size": 7,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Cardinal);",
+      "body": "PC3Field32_0240(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field32_0240",
+        "offset": 576,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "291c2a1e6be94c5592f502e7efe4db5691f85c77428b7e8ce6ab7ca4301fa275",
+    "file_offset": 2000632
+  },
+  {
+    "name": "sub_00735B64",
+    "va": 7560036,
+    "size": 7,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Byte);",
+      "body": "PC3Field8_00F1(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field8_00F1",
+        "offset": 241,
+        "type": "Byte"
+      }
+    },
+    "native_sha256": "5833eeef1244ae2c9397e58bdeffebd18ecba55b587d16b02d477ff79994675a",
+    "file_offset": 3362660
+  },
+  {
+    "name": "sub_00740768",
+    "va": 7604072,
+    "size": 7,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Byte);",
+      "body": "PC3Field8_0104(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field8_0104",
+        "offset": 260,
+        "type": "Byte"
+      }
+    },
+    "native_sha256": "7c7db07bb1b68a2207170ae98e0b7dddad250e77be694d0e809d5f9972f7451b",
+    "file_offset": 3406696
+  },
+  {
+    "name": "sub_007707C8",
+    "va": 7800776,
+    "size": 7,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Cardinal);",
+      "body": "PC3Field32_035C(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field32_035C",
+        "offset": 860,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "26bf983b12cab5d50f30bd545b8d95efc0ebaf3d65354d36ed1c992ef8b0e3d1",
+    "file_offset": 3603400
+  },
+  {
+    "name": "sub_00771CDC",
+    "va": 7806172,
+    "size": 7,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Cardinal);",
+      "body": "PC3Field32_018C(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field32_018C",
+        "offset": 396,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "cefe84a5059dabe7c742f2ef8f3e953de22c406719fbbb1b356fb9c8b4088b5f",
+    "file_offset": 3608796
+  },
+  {
+    "name": "sub_007775DC",
+    "va": 7828956,
+    "size": 7,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Cardinal);",
+      "body": "PC3Field32_00A0(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field32_00A0",
+        "offset": 160,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "c9988b01aeca1a2c164c9c582272fc40f83efcd2f730509617612256e40be0c9",
+    "file_offset": 3631580
+  },
+  {
+    "name": "sub_007775E4",
+    "va": 7828964,
+    "size": 7,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Cardinal);",
+      "body": "PC3Field32_00A4(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field32_00A4",
+        "offset": 164,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "df92c3c92b7b7aa69d84780eb8eee6da8fa0090b0715530f76e1da42c2ec01f9",
+    "file_offset": 3631588
+  },
+  {
+    "name": "sub_007775EC",
+    "va": 7828972,
+    "size": 7,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Cardinal);",
+      "body": "PC3Field32_00A8(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field32_00A8",
+        "offset": 168,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "18fc88a193d67566487286ad84270e8002416ad20cf0eaf6b4381dd3c8b23a33",
+    "file_offset": 3631596
+  },
+  {
+    "name": "sub_007A8C0C",
+    "va": 8031244,
+    "size": 7,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Byte);",
+      "body": "PC3Field8_01C8(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field8_01C8",
+        "offset": 456,
+        "type": "Byte"
+      }
+    },
+    "native_sha256": "a19ed9c011f90239d7d374b0e60c827bb625141fe5032122bb6abeb4deb0322e",
+    "file_offset": 3833868
+  },
+  {
+    "name": "sub_007BDF10",
+    "va": 8118032,
+    "size": 7,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Byte);",
+      "body": "PC3Field8_0099(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field8_0099",
+        "offset": 153,
+        "type": "Byte"
+      }
+    },
+    "native_sha256": "c9af739a6d6f8e30c984449048184a234dacc19af05158b1df2056e4807b941d",
+    "file_offset": 3920656
+  },
+  {
+    "name": "sub_00803094",
+    "va": 8401044,
+    "size": 7,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Cardinal);",
+      "body": "PC3Field32_DBF0(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field32_DBF0",
+        "offset": 56304,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "23890aa768f3be72943221b5b9e4967ff064f56e859907913694c070d5cdc866",
+    "file_offset": 4203668
+  },
+  {
+    "name": "sub_0080309C",
+    "va": 8401052,
+    "size": 7,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Byte);",
+      "body": "PC3Field8_DBF4(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field8_DBF4",
+        "offset": 56308,
+        "type": "Byte"
+      }
+    },
+    "native_sha256": "372ac77d1d6b728575db3a89b180dee9fb0a852f02b635dce4ce75c412db1b3c",
+    "file_offset": 4203676
+  },
+  {
+    "name": "sub_008030E4",
+    "va": 8401124,
+    "size": 7,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Byte);",
+      "body": "PC3Field8_00D0(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field8_00D0",
+        "offset": 208,
+        "type": "Byte"
+      }
+    },
+    "native_sha256": "9d5b2ca96f2691ea751868fd5083b72e96e9026ebc6fa2038fb9beb6e1741e97",
+    "file_offset": 4203748
+  },
+  {
+    "name": "sub_00803148",
+    "va": 8401224,
+    "size": 7,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Byte);",
+      "body": "PC3Field8_DBFC(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field8_DBFC",
+        "offset": 56316,
+        "type": "Byte"
+      }
+    },
+    "native_sha256": "f57b455e6a35d842fe41e3afb2853185cf2f968dc6a79150c0a13cc52cee06c9",
+    "file_offset": 4203848
+  },
+  {
+    "name": "sub_008133C8",
+    "va": 8467400,
+    "size": 7,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Cardinal);",
+      "body": "PC3Field32_00AC(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field32_00AC",
+        "offset": 172,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "b077857556ae3f480af81dbd16193d8255b1051817e472330c5e155bfbe788dd",
+    "file_offset": 4270024
+  },
+  {
+    "name": "sub_00822024",
+    "va": 8527908,
+    "size": 7,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Byte);",
+      "body": "PC3Field8_0149(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field8_0149",
+        "offset": 329,
+        "type": "Byte"
+      }
+    },
+    "native_sha256": "0e7e1fbc2eeea4c1245f08318381dacd07fdbdaa4175dfe3766c92696ad80725",
+    "file_offset": 4330532
+  },
+  {
+    "name": "sub_008687C0",
+    "va": 8816576,
+    "size": 7,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Cardinal);",
+      "body": "PC3Field32_00A8(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field32_00A8",
+        "offset": 168,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "18fc88a193d67566487286ad84270e8002416ad20cf0eaf6b4381dd3c8b23a33",
+    "file_offset": 4619200
+  },
+  {
+    "name": "sub_008687C8",
+    "va": 8816584,
+    "size": 7,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Cardinal);",
+      "body": "PC3Field32_00AC(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field32_00AC",
+        "offset": 172,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "b077857556ae3f480af81dbd16193d8255b1051817e472330c5e155bfbe788dd",
+    "file_offset": 4619208
+  },
+  {
+    "name": "sub_0086BF38",
+    "va": 8830776,
+    "size": 7,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Cardinal);",
+      "body": "PC3Field32_0194(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field32_0194",
+        "offset": 404,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "4a407b71f917b61ffcebfedf34511690f85ba660c2f63191d09a019f98630653",
+    "file_offset": 4633400
+  },
+  {
+    "name": "sub_0086BF40",
+    "va": 8830784,
+    "size": 7,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Cardinal);",
+      "body": "PC3Field32_0198(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field32_0198",
+        "offset": 408,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "5f1840db2ce09e44a432e382cbf71e1936047315f8d1b734623abe17726db861",
+    "file_offset": 4633408
+  },
+  {
+    "name": "sub_00876C54",
+    "va": 8875092,
+    "size": 7,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Byte);",
+      "body": "PC3Field8_00BE(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field8_00BE",
+        "offset": 190,
+        "type": "Byte"
+      }
+    },
+    "native_sha256": "b52f7bf7a5eba342a0e249e0569b083a8ec63d433753fbddb8863e18f3f3ae1c",
+    "file_offset": 4677716
+  },
+  {
+    "name": "sub_00876C5C",
+    "va": 8875100,
+    "size": 7,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Byte);",
+      "body": "PC3Field8_00BF(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field8_00BF",
+        "offset": 191,
+        "type": "Byte"
+      }
+    },
+    "native_sha256": "2eae440d0829a28650ef893ee49268e9c7ebf674287d45610ff5bf6f65456fee",
+    "file_offset": 4677724
+  },
+  {
+    "name": "sub_00876C64",
+    "va": 8875108,
+    "size": 7,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Byte);",
+      "body": "PC3Field8_00BC(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field8_00BC",
+        "offset": 188,
+        "type": "Byte"
+      }
+    },
+    "native_sha256": "6aaf561e73d43ce67af37eba0a80386884f568ba335b66f39ef444c76c350823",
+    "file_offset": 4677732
+  },
+  {
+    "name": "sub_00876C6C",
+    "va": 8875116,
+    "size": 7,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Byte);",
+      "body": "PC3Field8_00BD(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field8_00BD",
+        "offset": 189,
+        "type": "Byte"
+      }
+    },
+    "native_sha256": "1f4222d9db4092f9aa1ee78935fd8aa8648d3ecdd3900f3e5058d39b07a460c2",
+    "file_offset": 4677740
+  },
+  {
+    "name": "sub_008BCF18",
+    "va": 9162520,
+    "size": 7,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Byte);",
+      "body": "PC3Field8_02F2(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field8_02F2",
+        "offset": 754,
+        "type": "Byte"
+      }
+    },
+    "native_sha256": "4763345176142f47c315d424da137934bb77dda9a5a7f21db5115160bf81940e",
+    "file_offset": 4965144
+  },
+  {
+    "name": "sub_008BCF20",
+    "va": 9162528,
+    "size": 7,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Byte);",
+      "body": "PC3Field8_02F3(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field8_02F3",
+        "offset": 755,
+        "type": "Byte"
+      }
+    },
+    "native_sha256": "0e276fe79f0a7818f159a862211a45a4c89142e6b99c1fbed22680470b38f950",
+    "file_offset": 4965152
+  },
+  {
+    "name": "sub_0058EC00",
+    "va": 5827584,
+    "size": 5,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Word);",
+      "body": "PC3Field16_0012(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field16_0012",
+        "offset": 18,
+        "type": "Word"
+      }
+    },
+    "native_sha256": "a8a9298dff9c39ff0ffb3b3ae6b207461ff2e5e1ebf045391361f8c9be32255e",
+    "file_offset": 1630208
+  },
+  {
+    "name": "sub_0058EC08",
+    "va": 5827592,
+    "size": 5,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Word);",
+      "body": "PC3Field16_0014(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field16_0014",
+        "offset": 20,
+        "type": "Word"
+      }
+    },
+    "native_sha256": "41bc93c25f9234e6abfd22c2d9098af7510646912be7bd17028c3dbf1cbccf7b",
+    "file_offset": 1630216
+  },
+  {
+    "name": "sub_00509210",
+    "va": 5280272,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Byte);",
+      "body": "PC3Field8_000C(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field8_000C",
+        "offset": 12,
+        "type": "Byte"
+      }
+    },
+    "native_sha256": "bde15ae736dd4ed1f5dbb9ad60050dbe7bfa64b971f88b0b3d2365faa75342e6",
+    "file_offset": 1082896
+  },
+  {
+    "name": "sub_0050AE48",
+    "va": 5287496,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Byte);",
+      "body": "PC3Field8_0049(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field8_0049",
+        "offset": 73,
+        "type": "Byte"
+      }
+    },
+    "native_sha256": "b77485090c873591c465ebf1fe9006cf88b535926f0f14028848946247d98694",
+    "file_offset": 1090120
+  },
+  {
+    "name": "sub_00515E20",
+    "va": 5332512,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Byte);",
+      "body": "PC3Field8_000C(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field8_000C",
+        "offset": 12,
+        "type": "Byte"
+      }
+    },
+    "native_sha256": "bde15ae736dd4ed1f5dbb9ad60050dbe7bfa64b971f88b0b3d2365faa75342e6",
+    "file_offset": 1135136
+  },
+  {
+    "name": "sub_0051603C",
+    "va": 5333052,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Cardinal);",
+      "body": "PC3Field32_000C(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field32_000C",
+        "offset": 12,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "388188d525064b2abffe42b7e0e591c90ce6207953225d260a6ef9b4087c7c34",
+    "file_offset": 1135676
+  },
+  {
+    "name": "sub_0051D47C",
+    "va": 5362812,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Cardinal);",
+      "body": "PC3Field32_007C(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field32_007C",
+        "offset": 124,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "cadd246fd39899fde2267d8fb5fade51b19991c68077a68e1bd6e5564a6c69ff",
+    "file_offset": 1165436
+  },
+  {
+    "name": "sub_0051D480",
+    "va": 5362816,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Cardinal);",
+      "body": "PC3Field32_0078(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field32_0078",
+        "offset": 120,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "6ddf7d603f2130a64fe10868a7525f1add593f5b1a2c7d3b8c4c34f2e69231ee",
+    "file_offset": 1165440
+  },
+  {
+    "name": "sub_0055CE04",
+    "va": 5623300,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Cardinal);",
+      "body": "PC3Field32_0010(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field32_0010",
+        "offset": 16,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "7512ac878b9a19b75c1707a0da68ac8390f932b5c855fdc8bd893fc0c98d022c",
+    "file_offset": 1425924
+  },
+  {
+    "name": "sub_00576E30",
+    "va": 5729840,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Cardinal);",
+      "body": "PC3Field32_001C(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field32_001C",
+        "offset": 28,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "dbc9bad245f863b2ab1584ac24741604cd4b25f7105c3979aa8dd5e34a476343",
+    "file_offset": 1532464
+  },
+  {
+    "name": "sub_0058B680",
+    "va": 5813888,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Byte);",
+      "body": "PC3Field8_0018(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field8_0018",
+        "offset": 24,
+        "type": "Byte"
+      }
+    },
+    "native_sha256": "6c2dd892eb169f31110d0078019d30f1a7399cac10acecaf9ceea5d36d450e8b",
+    "file_offset": 1616512
+  },
+  {
+    "name": "sub_0058B684",
+    "va": 5813892,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Byte);",
+      "body": "PC3Field8_0019(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field8_0019",
+        "offset": 25,
+        "type": "Byte"
+      }
+    },
+    "native_sha256": "4b55071a8c88130adc5a9690993d82dfff131fa805a4112a5be580857089748e",
+    "file_offset": 1616516
+  },
+  {
+    "name": "sub_0058B688",
+    "va": 5813896,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Byte);",
+      "body": "PC3Field8_001A(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field8_001A",
+        "offset": 26,
+        "type": "Byte"
+      }
+    },
+    "native_sha256": "30ce006c6a8e32d587c91248fe04560ba4e0701682409261cf4aa6dd2b67123e",
+    "file_offset": 1616520
+  },
+  {
+    "name": "sub_0058B69C",
+    "va": 5813916,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Cardinal);",
+      "body": "PC3Field32_0020(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field32_0020",
+        "offset": 32,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "c37a058c16b05cb0bda407f798e941336d7cf3fb0e6eab21221300c4c6020a77",
+    "file_offset": 1616540
+  },
+  {
+    "name": "sub_0058B6A0",
+    "va": 5813920,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Cardinal);",
+      "body": "PC3Field32_0024(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field32_0024",
+        "offset": 36,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "fad101e140b125a48510bc375f344504f6345ed4b1352561a7e4f7bec2624f22",
+    "file_offset": 1616544
+  },
+  {
+    "name": "sub_0058B6A4",
+    "va": 5813924,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Cardinal);",
+      "body": "PC3Field32_0028(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field32_0028",
+        "offset": 40,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "6a2bfee719a8715a5721799542b26ce452fc138830b0a14c0439fefce9ca80c9",
+    "file_offset": 1616548
+  },
+  {
+    "name": "sub_0058B6A8",
+    "va": 5813928,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Cardinal);",
+      "body": "PC3Field32_002C(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field32_002C",
+        "offset": 44,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "6b2c1eaabcd7ab6ae3900f98b52427116ee0d1ceecec0cb278a77d517e4a798b",
+    "file_offset": 1616552
+  },
+  {
+    "name": "sub_0058EBFC",
+    "va": 5827580,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Byte);",
+      "body": "PC3Field8_0016(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field8_0016",
+        "offset": 22,
+        "type": "Byte"
+      }
+    },
+    "native_sha256": "4518bf34ab4004aa946f1b4c63c03a98da6186cecbbcd39cd2ac9a0edaf94691",
+    "file_offset": 1630204
+  },
+  {
+    "name": "sub_0058ED04",
+    "va": 5827844,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Byte);",
+      "body": "PC3Field8_003A(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field8_003A",
+        "offset": 58,
+        "type": "Byte"
+      }
+    },
+    "native_sha256": "4c3a6034a3bb9e09a1c9da91c14bd1716a162d5aee7f3e1a29addf320724965e",
+    "file_offset": 1630468
+  },
+  {
+    "name": "sub_00592BB8",
+    "va": 5843896,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Cardinal);",
+      "body": "PC3Field32_0004(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field32_0004",
+        "offset": 4,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "7cd8f07356da5535eba9de5ec8d04d44123e563a52759362c0929508c172a217",
+    "file_offset": 1646520
+  },
+  {
+    "name": "sub_00595074",
+    "va": 5853300,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Cardinal);",
+      "body": "PC3Field32_006C(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field32_006C",
+        "offset": 108,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "212947648a3e7040c99b7faad6e8b0ee57ea84e31bc418b8e909fd71b4db655e",
+    "file_offset": 1655924
+  },
+  {
+    "name": "sub_00599888",
+    "va": 5871752,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Cardinal);",
+      "body": "PC3Field32_003C(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field32_003C",
+        "offset": 60,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "09b4daeeacc758d832021e446c04930ed69198a82eb97cc856dda6ac3545c1a1",
+    "file_offset": 1674376
+  },
+  {
+    "name": "sub_0059988C",
+    "va": 5871756,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Cardinal);",
+      "body": "PC3Field32_0040(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field32_0040",
+        "offset": 64,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "354bf294f59ee689fbf234d8fa87f9e16c44f3fb7d78feeb193af2ad59785ae6",
+    "file_offset": 1674380
+  },
+  {
+    "name": "sub_00599900",
+    "va": 5871872,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Byte);",
+      "body": "PC3Field8_0038(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field8_0038",
+        "offset": 56,
+        "type": "Byte"
+      }
+    },
+    "native_sha256": "6a3bdb95cb594a65ffd39caab4c6705af7dac60837ec4b0edf28a1d46d9e574d",
+    "file_offset": 1674496
+  },
+  {
+    "name": "sub_005A68BC",
+    "va": 5925052,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Byte);",
+      "body": "PC3Field8_001C(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field8_001C",
+        "offset": 28,
+        "type": "Byte"
+      }
+    },
+    "native_sha256": "e2de34bf48847028a9e1ea089c7b14d862ff3b87eb0db8abcdc352074f0361b8",
+    "file_offset": 1727676
+  },
+  {
+    "name": "sub_00705D34",
+    "va": 7363892,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Cardinal);",
+      "body": "PC3Field32_004C(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field32_004C",
+        "offset": 76,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "adfed54cd9250e36a9d6dc20d43a6764d379465453b83f527d9418a278ff70f9",
+    "file_offset": 3166516
+  },
+  {
+    "name": "sub_0073E6C0",
+    "va": 7595712,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Byte);",
+      "body": "PC3Field8_000C(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field8_000C",
+        "offset": 12,
+        "type": "Byte"
+      }
+    },
+    "native_sha256": "bde15ae736dd4ed1f5dbb9ad60050dbe7bfa64b971f88b0b3d2365faa75342e6",
+    "file_offset": 3398336
+  },
+  {
+    "name": "sub_0078E444",
+    "va": 7922756,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Byte);",
+      "body": "PC3Field8_001C(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field8_001C",
+        "offset": 28,
+        "type": "Byte"
+      }
+    },
+    "native_sha256": "e2de34bf48847028a9e1ea089c7b14d862ff3b87eb0db8abcdc352074f0361b8",
+    "file_offset": 3725380
+  },
+  {
+    "name": "sub_007B1F54",
+    "va": 8068948,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Cardinal);",
+      "body": "PC3Field32_0034(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field32_0034",
+        "offset": 52,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "c769c20d426336d37d01ebe44ec5d66d97e5eaa8cac994cda816410df850956e",
+    "file_offset": 3871572
+  },
+  {
+    "name": "sub_007B5430",
+    "va": 8082480,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Byte);",
+      "body": "PC3Field8_0061(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field8_0061",
+        "offset": 97,
+        "type": "Byte"
+      }
+    },
+    "native_sha256": "d69e29fe52f36a2ca825381cc9d0c747ac89a0cca09fed1b1ca9e3470e80bfe0",
+    "file_offset": 3885104
+  },
+  {
+    "name": "sub_0080C9E4",
+    "va": 8440292,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Cardinal);",
+      "body": "PC3Field32_000C(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field32_000C",
+        "offset": 12,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "388188d525064b2abffe42b7e0e591c90ce6207953225d260a6ef9b4087c7c34",
+    "file_offset": 4242916
+  },
+  {
+    "name": "sub_00860F78",
+    "va": 8785784,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Byte);",
+      "body": "PC3Field8_003C(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field8_003C",
+        "offset": 60,
+        "type": "Byte"
+      }
+    },
+    "native_sha256": "83bde67279c7861b7b08cef3f2844671cb1f87da230c96ab46820b3c1a820d37",
+    "file_offset": 4588408
+  },
+  {
+    "name": "sub_0086479C",
+    "va": 8800156,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Cardinal);",
+      "body": "PC3Field32_0004(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field32_0004",
+        "offset": 4,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "7cd8f07356da5535eba9de5ec8d04d44123e563a52759362c0929508c172a217",
+    "file_offset": 4602780
+  },
+  {
+    "name": "sub_0086FD30",
+    "va": 8846640,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Cardinal);",
+      "body": "PC3Field32_0040(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field32_0040",
+        "offset": 64,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "354bf294f59ee689fbf234d8fa87f9e16c44f3fb7d78feeb193af2ad59785ae6",
+    "file_offset": 4649264
+  },
+  {
+    "name": "sub_008BCFAC",
+    "va": 9162668,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Cardinal);",
+      "body": "PC3Field32_0008(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field32_0008",
+        "offset": 8,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "bf253b97f296f935beaebdf9a40bcbbdcaabdcdb22cadec97da85fdf7bb6e358",
+    "file_offset": 4965292
+  },
+  {
+    "name": "sub_008BFCB4",
+    "va": 9174196,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Byte);",
+      "body": "PC3Field8_0069(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field8_0069",
+        "offset": 105,
+        "type": "Byte"
+      }
+    },
+    "native_sha256": "03abaeb0c385dfb3a1ef866950cb1f182d6ae6546c35571999bb843691d0eb83",
+    "file_offset": 4976820
+  },
+  {
+    "name": "sub_008DE828",
+    "va": 9300008,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Cardinal);",
+      "body": "PC3Field32_001C(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field32_001C",
+        "offset": 28,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "dbc9bad245f863b2ab1584ac24741604cd4b25f7105c3979aa8dd5e34a476343",
+    "file_offset": 5102632
+  },
+  {
+    "name": "sub_008E71C8",
+    "va": 9335240,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Byte);",
+      "body": "PC3Field8_0048(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field8_0048",
+        "offset": 72,
+        "type": "Byte"
+      }
+    },
+    "native_sha256": "5a3ff5a08f613a40721c360aa86a44ee909a818480dcbe55597321e1e4832901",
+    "file_offset": 5137864
+  },
+  {
+    "name": "sub_008E71E4",
+    "va": 9335268,
+    "size": 4,
+    "template": {
+      "kind": "field_set",
+      "declaration": "procedure {name}(A: Pointer; Value: Byte);",
+      "body": "PC3Field8_0040(A)^.Value := Value;",
+      "field": {
+        "name": "C3Field8_0040",
+        "offset": 64,
+        "type": "Byte"
+      }
+    },
+    "native_sha256": "0724b4b31465055500dbe9862f6aae0ae58ad9d4325598c65a89fcc671fbc469",
+    "file_offset": 5137892
+  },
+  {
+    "name": "sub_004CEE64",
+    "va": 5041764,
+    "size": 7,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Byte;",
+      "body": "Result := PC3Field8_00B8(A)^.Value;",
+      "field": {
+        "name": "C3Field8_00B8",
+        "offset": 184,
+        "type": "Byte"
+      }
+    },
+    "native_sha256": "bb13c1fd6be4413fa1f359ebd0f92389e79a941eb81845e23940b39fb5ad02e2",
+    "file_offset": 844388
+  },
+  {
+    "name": "sub_004D1860",
+    "va": 5052512,
+    "size": 7,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := PC3Field32_0108(A)^.Value;",
+      "field": {
+        "name": "C3Field32_0108",
+        "offset": 264,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "49f35a883eb526f1068112985ba252c4437723e9804543061bf6bc7d7fa411df",
+    "file_offset": 855136
+  },
+  {
+    "name": "sub_004D1868",
+    "va": 5052520,
+    "size": 7,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := PC3Field32_010C(A)^.Value;",
+      "field": {
+        "name": "C3Field32_010C",
+        "offset": 268,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "5182c335dd1529bd88a7e6233983d5a8f1af30b0a134f65f8e5285b89f57a02a",
+    "file_offset": 855144
+  },
+  {
+    "name": "sub_00509C98",
+    "va": 5282968,
+    "size": 7,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := PC3Field32_00D4(A)^.Value;",
+      "field": {
+        "name": "C3Field32_00D4",
+        "offset": 212,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "37e607a8ec5ffc7c1324c1f5edec6ff290083be0da2fd541e0aec20a5b99ea1a",
+    "file_offset": 1085592
+  },
+  {
+    "name": "sub_0055392C",
+    "va": 5585196,
+    "size": 7,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := PC3Field32_00E0(A)^.Value;",
+      "field": {
+        "name": "C3Field32_00E0",
+        "offset": 224,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "f4799df7af90c60077a1c9ebd32d3b9a6533e5c3445c01d358064fc8553edb02",
+    "file_offset": 1387820
+  },
+  {
+    "name": "sub_0056DD68",
+    "va": 5692776,
+    "size": 7,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Byte;",
+      "body": "Result := PC3Field8_0085(A)^.Value;",
+      "field": {
+        "name": "C3Field8_0085",
+        "offset": 133,
+        "type": "Byte"
+      }
+    },
+    "native_sha256": "6157274b063e0091bbce7bbed9ebfe117e4146c395fe6c09466d1998be72ddbf",
+    "file_offset": 1495400
+  },
+  {
+    "name": "sub_0057145C",
+    "va": 5706844,
+    "size": 7,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Byte;",
+      "body": "Result := PC3Field8_0087(A)^.Value;",
+      "field": {
+        "name": "C3Field8_0087",
+        "offset": 135,
+        "type": "Byte"
+      }
+    },
+    "native_sha256": "cdba2de638c6af410a6e76321ea1293db233611d5c46b23a842f9bf422321b99",
+    "file_offset": 1509468
+  },
+  {
+    "name": "sub_00571464",
+    "va": 5706852,
+    "size": 7,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Byte;",
+      "body": "Result := PC3Field8_0085(A)^.Value;",
+      "field": {
+        "name": "C3Field8_0085",
+        "offset": 133,
+        "type": "Byte"
+      }
+    },
+    "native_sha256": "6157274b063e0091bbce7bbed9ebfe117e4146c395fe6c09466d1998be72ddbf",
+    "file_offset": 1509476
+  },
+  {
+    "name": "sub_0057146C",
+    "va": 5706860,
+    "size": 7,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Byte;",
+      "body": "Result := PC3Field8_0086(A)^.Value;",
+      "field": {
+        "name": "C3Field8_0086",
+        "offset": 134,
+        "type": "Byte"
+      }
+    },
+    "native_sha256": "83a1ef06eb9053bc69447d68877b8f3445b3fe9b0f333ca49c4691e7ca56daac",
+    "file_offset": 1509484
+  },
+  {
+    "name": "sub_00571474",
+    "va": 5706868,
+    "size": 7,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := PC3Field32_0088(A)^.Value;",
+      "field": {
+        "name": "C3Field32_0088",
+        "offset": 136,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "8ccde81ca5c1878e979304fb1a46d7fe7e19301efb4758d06f68469a4aa476c5",
+    "file_offset": 1509492
+  },
+  {
+    "name": "sub_0057C9EC",
+    "va": 5753324,
+    "size": 7,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Byte;",
+      "body": "Result := PC3Field8_00B9(A)^.Value;",
+      "field": {
+        "name": "C3Field8_00B9",
+        "offset": 185,
+        "type": "Byte"
+      }
+    },
+    "native_sha256": "5a84d63dfcab9f62f57b22310e1edee5cdba0078e085b17b890561168823f593",
+    "file_offset": 1555948
+  },
+  {
+    "name": "sub_0057D3A8",
+    "va": 5755816,
+    "size": 7,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Byte;",
+      "body": "Result := PC3Field8_00B8(A)^.Value;",
+      "field": {
+        "name": "C3Field8_00B8",
+        "offset": 184,
+        "type": "Byte"
+      }
+    },
+    "native_sha256": "bb13c1fd6be4413fa1f359ebd0f92389e79a941eb81845e23940b39fb5ad02e2",
+    "file_offset": 1558440
+  },
+  {
+    "name": "sub_005E600C",
+    "va": 6184972,
+    "size": 7,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := PC3Field32_0208(A)^.Value;",
+      "field": {
+        "name": "C3Field32_0208",
+        "offset": 520,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "99e201d2133b558ac29055a709fffa6b38d7b11ad28e0ca60adae947aad7e8af",
+    "file_offset": 1987596
+  },
+  {
+    "name": "sub_005EA0C4",
+    "va": 6201540,
+    "size": 7,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Byte;",
+      "body": "Result := PC3Field8_0219(A)^.Value;",
+      "field": {
+        "name": "C3Field8_0219",
+        "offset": 537,
+        "type": "Byte"
+      }
+    },
+    "native_sha256": "943f98d6746a6f37ed309132f1343e062e1fd302890bd6b27af849dc66a94664",
+    "file_offset": 2004164
+  },
+  {
+    "name": "sub_007047AC",
+    "va": 7358380,
+    "size": 7,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Byte;",
+      "body": "Result := PC3Field8_0298(A)^.Value;",
+      "field": {
+        "name": "C3Field8_0298",
+        "offset": 664,
+        "type": "Byte"
+      }
+    },
+    "native_sha256": "7824d857c7f5f0b06a6836d7e0dc728f412bc86fb8905425b6a690d02bb0d6ab",
+    "file_offset": 3161004
+  },
+  {
+    "name": "sub_0074148C",
+    "va": 7607436,
+    "size": 7,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Byte;",
+      "body": "Result := PC3Field8_0090(A)^.Value;",
+      "field": {
+        "name": "C3Field8_0090",
+        "offset": 144,
+        "type": "Byte"
+      }
+    },
+    "native_sha256": "d059c6dca11598afb6221c35b3438fa3d3d60e8f6d7fefeed39c8df10f3cf4cb",
+    "file_offset": 3410060
+  },
+  {
+    "name": "sub_00742094",
+    "va": 7610516,
+    "size": 7,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Byte;",
+      "body": "Result := PC3Field8_00D4(A)^.Value;",
+      "field": {
+        "name": "C3Field8_00D4",
+        "offset": 212,
+        "type": "Byte"
+      }
+    },
+    "native_sha256": "9e41e0ec6a48d477dbebd11d51f1c0e0669c15ef392e2c563e744be63453ad3e",
+    "file_offset": 3413140
+  },
+  {
+    "name": "sub_00771CE4",
+    "va": 7806180,
+    "size": 7,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := PC3Field32_018C(A)^.Value;",
+      "field": {
+        "name": "C3Field32_018C",
+        "offset": 396,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "14eb2aa251670b9435ad41df4f319180126c5c6d0a2bcb0defc2d0815a6a266c",
+    "file_offset": 3608804
+  },
+  {
+    "name": "sub_0081EA70",
+    "va": 8514160,
+    "size": 7,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := PC3Field32_00B4(A)^.Value;",
+      "field": {
+        "name": "C3Field32_00B4",
+        "offset": 180,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "090cc8f469a3450a4ec48dec686fce3d9ee45a2bdc58962c680ebf826bc11c35",
+    "file_offset": 4316784
+  },
+  {
+    "name": "sub_00834564",
+    "va": 8602980,
+    "size": 7,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := PC3Field32_00A0(A)^.Value;",
+      "field": {
+        "name": "C3Field32_00A0",
+        "offset": 160,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "766fdcaa213a9086eba92377c8ef081965e474f3b5d1e6738db82b22d000ed3f",
+    "file_offset": 4405604
+  },
+  {
+    "name": "sub_008345BC",
+    "va": 8603068,
+    "size": 7,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Byte;",
+      "body": "Result := PC3Field8_00A4(A)^.Value;",
+      "field": {
+        "name": "C3Field8_00A4",
+        "offset": 164,
+        "type": "Byte"
+      }
+    },
+    "native_sha256": "3836b04b3032b20a7194a862f1c8342d395a3f54a705f18b3ed34c251083e7db",
+    "file_offset": 4405692
+  },
+  {
+    "name": "sub_00834614",
+    "va": 8603156,
+    "size": 7,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Byte;",
+      "body": "Result := PC3Field8_00A5(A)^.Value;",
+      "field": {
+        "name": "C3Field8_00A5",
+        "offset": 165,
+        "type": "Byte"
+      }
+    },
+    "native_sha256": "8ee7f7d81d59b465296ad8df7ff581f4b695f3c3272dc6b84aae2d16c97fde4d",
+    "file_offset": 4405780
+  },
+  {
+    "name": "sub_0083466C",
+    "va": 8603244,
+    "size": 7,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Byte;",
+      "body": "Result := PC3Field8_00A6(A)^.Value;",
+      "field": {
+        "name": "C3Field8_00A6",
+        "offset": 166,
+        "type": "Byte"
+      }
+    },
+    "native_sha256": "5bd0019ee6a78df2777518df7b04c6b766cd939a57376dca0cb82fb86c8fa7c9",
+    "file_offset": 4405868
+  },
+  {
+    "name": "sub_0088F9F4",
+    "va": 8976884,
+    "size": 7,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Byte;",
+      "body": "Result := PC3Field8_00B8(A)^.Value;",
+      "field": {
+        "name": "C3Field8_00B8",
+        "offset": 184,
+        "type": "Byte"
+      }
+    },
+    "native_sha256": "bb13c1fd6be4413fa1f359ebd0f92389e79a941eb81845e23940b39fb5ad02e2",
+    "file_offset": 4779508
+  },
+  {
+    "name": "sub_008BB7CC",
+    "va": 9156556,
+    "size": 7,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Byte;",
+      "body": "Result := PC3Field8_0264(A)^.Value;",
+      "field": {
+        "name": "C3Field8_0264",
+        "offset": 612,
+        "type": "Byte"
+      }
+    },
+    "native_sha256": "0e5f29a7fd8096fcb9cdbe7b7e95b2fc74e7f74acc0a8bfbd0fe981b56d0c0b1",
+    "file_offset": 4959180
+  },
+  {
+    "name": "sub_008BFCA4",
+    "va": 9174180,
+    "size": 7,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := PC3Field32_0E88(A)^.Value;",
+      "field": {
+        "name": "C3Field32_0E88",
+        "offset": 3720,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "d1a3bfaf3e3a7535c71457146ca96e78f1d1a49892ec8f2f77bdf88fadd36775",
+    "file_offset": 4976804
+  },
+  {
+    "name": "sub_008C0AB0",
+    "va": 9177776,
+    "size": 7,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := PC3Field32_0250(A)^.Value;",
+      "field": {
+        "name": "C3Field32_0250",
+        "offset": 592,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "33db138472ca451e5a8523471822a1641ca131d645f87a37c09dbbfbe83cc4e1",
+    "file_offset": 4980400
+  },
+  {
+    "name": "sub_008DE714",
+    "va": 9299732,
+    "size": 7,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := PC3Field32_0298(A)^.Value;",
+      "field": {
+        "name": "C3Field32_0298",
+        "offset": 664,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "0f60e5b3a65fa3ec8539ac23038d327921ffaa291cbeffe269aedddbfd2dc9bc",
+    "file_offset": 5102356
+  },
+  {
+    "name": "sub_008BFCAC",
+    "va": 9174188,
+    "size": 5,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := PC3Field8_0069(A)^.Value;",
+      "field": {
+        "name": "C3Field8_0069",
+        "offset": 105,
+        "type": "Byte"
+      }
+    },
+    "native_sha256": "f6919350817529eebb7f04c96fe03c225f65c47f277a09229ece39a4ac7af3db",
+    "file_offset": 4976812
+  },
+  {
+    "name": "sub_004C3D9C",
+    "va": 4996508,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := PC3Field32_0004(A)^.Value;",
+      "field": {
+        "name": "C3Field32_0004",
+        "offset": 4,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "0c8ac313e7ca7a0625cd5bf5acef15732353176c9b3fb5902b78bb07726b6cd5",
+    "file_offset": 799132
+  },
+  {
+    "name": "sub_004CACA0",
+    "va": 5024928,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := PC3Field32_0058(A)^.Value;",
+      "field": {
+        "name": "C3Field32_0058",
+        "offset": 88,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "b14342b8e6b77354d50351a54b5755f11a2dfc82fe65a24dea3bd433b9341dc4",
+    "file_offset": 827552
+  },
+  {
+    "name": "sub_004CC3B0",
+    "va": 5030832,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Byte;",
+      "body": "Result := PC3Field8_0064(A)^.Value;",
+      "field": {
+        "name": "C3Field8_0064",
+        "offset": 100,
+        "type": "Byte"
+      }
+    },
+    "native_sha256": "61214f16370bf376ee056d2664080bfac5cc9fd71dd9dcec9a6a4963e963c5d9",
+    "file_offset": 833456
+  },
+  {
+    "name": "sub_004EA3FC",
+    "va": 5153788,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := PC3Field32_002C(A)^.Value;",
+      "field": {
+        "name": "C3Field32_002C",
+        "offset": 44,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "230acf55c6b87c903b26f8fa5e4a3ce10122cd5c8c9d37b3138fb96eb17df33d",
+    "file_offset": 956412
+  },
+  {
+    "name": "sub_004EA41C",
+    "va": 5153820,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := PC3Field32_0030(A)^.Value;",
+      "field": {
+        "name": "C3Field32_0030",
+        "offset": 48,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "b1f78350364b7ae92562dc63780855a9489afb11af33f4f82a0cfec8d5e39459",
+    "file_offset": 956444
+  },
+  {
+    "name": "sub_004EE5EC",
+    "va": 5170668,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := PC3Field32_0004(A)^.Value;",
+      "field": {
+        "name": "C3Field32_0004",
+        "offset": 4,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "0c8ac313e7ca7a0625cd5bf5acef15732353176c9b3fb5902b78bb07726b6cd5",
+    "file_offset": 973292
+  },
+  {
+    "name": "sub_004EE804",
+    "va": 5171204,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := PC3Field32_0018(A)^.Value;",
+      "field": {
+        "name": "C3Field32_0018",
+        "offset": 24,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "efb482a04b0cbb00f7af68a92c91125eaee3ee997e317a89888535156cee0fe4",
+    "file_offset": 973828
+  },
+  {
+    "name": "sub_004F2210",
+    "va": 5186064,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := PC3Field32_002C(A)^.Value;",
+      "field": {
+        "name": "C3Field32_002C",
+        "offset": 44,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "230acf55c6b87c903b26f8fa5e4a3ce10122cd5c8c9d37b3138fb96eb17df33d",
+    "file_offset": 988688
+  },
+  {
+    "name": "sub_004F2230",
+    "va": 5186096,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := PC3Field32_0030(A)^.Value;",
+      "field": {
+        "name": "C3Field32_0030",
+        "offset": 48,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "b1f78350364b7ae92562dc63780855a9489afb11af33f4f82a0cfec8d5e39459",
+    "file_offset": 988720
+  },
+  {
+    "name": "sub_004F2C14",
+    "va": 5188628,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := PC3Field32_0018(A)^.Value;",
+      "field": {
+        "name": "C3Field32_0018",
+        "offset": 24,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "efb482a04b0cbb00f7af68a92c91125eaee3ee997e317a89888535156cee0fe4",
+    "file_offset": 991252
+  },
+  {
+    "name": "sub_004F2C28",
+    "va": 5188648,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := PC3Field32_0018(A)^.Value;",
+      "field": {
+        "name": "C3Field32_0018",
+        "offset": 24,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "efb482a04b0cbb00f7af68a92c91125eaee3ee997e317a89888535156cee0fe4",
+    "file_offset": 991272
+  },
+  {
+    "name": "sub_0051311C",
+    "va": 5320988,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := PC3Field32_0004(A)^.Value;",
+      "field": {
+        "name": "C3Field32_0004",
+        "offset": 4,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "0c8ac313e7ca7a0625cd5bf5acef15732353176c9b3fb5902b78bb07726b6cd5",
+    "file_offset": 1123612
+  },
+  {
+    "name": "sub_005134B8",
+    "va": 5321912,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := PC3Field32_0028(A)^.Value;",
+      "field": {
+        "name": "C3Field32_0028",
+        "offset": 40,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "7ad03bf6fb5db3a2b5f198fcdfd32c35f119d1fee7789cf73df80920a6307337",
+    "file_offset": 1124536
+  },
+  {
+    "name": "sub_00514CDC",
+    "va": 5328092,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := PC3Field32_0018(A)^.Value;",
+      "field": {
+        "name": "C3Field32_0018",
+        "offset": 24,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "efb482a04b0cbb00f7af68a92c91125eaee3ee997e317a89888535156cee0fe4",
+    "file_offset": 1130716
+  },
+  {
+    "name": "sub_00516980",
+    "va": 5335424,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Byte;",
+      "body": "Result := PC3Field8_0014(A)^.Value;",
+      "field": {
+        "name": "C3Field8_0014",
+        "offset": 20,
+        "type": "Byte"
+      }
+    },
+    "native_sha256": "31d5e3229784b55e87b7f12b7ce995d6c5651299f723225fe1bd3f7c61a88c21",
+    "file_offset": 1138048
+  },
+  {
+    "name": "sub_0051D3F8",
+    "va": 5362680,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := PC3Field32_0070(A)^.Value;",
+      "field": {
+        "name": "C3Field32_0070",
+        "offset": 112,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "1f56e2592ea29b7fa54b5d6aa231631c3b69e182c249a8abe8e59392eec1bbbc",
+    "file_offset": 1165304
+  },
+  {
+    "name": "sub_00556034",
+    "va": 5595188,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := PC3Field32_0028(A)^.Value;",
+      "field": {
+        "name": "C3Field32_0028",
+        "offset": 40,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "7ad03bf6fb5db3a2b5f198fcdfd32c35f119d1fee7789cf73df80920a6307337",
+    "file_offset": 1397812
+  },
+  {
+    "name": "sub_00571FAC",
+    "va": 5709740,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := PC3Field32_0020(A)^.Value;",
+      "field": {
+        "name": "C3Field32_0020",
+        "offset": 32,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "f08bd60f2cb7f0d2f33d8700ac080aa995e18d3dd7d12fa4fcecaa3133360afc",
+    "file_offset": 1512364
+  },
+  {
+    "name": "sub_00572B74",
+    "va": 5712756,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := PC3Field32_0004(A)^.Value;",
+      "field": {
+        "name": "C3Field32_0004",
+        "offset": 4,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "0c8ac313e7ca7a0625cd5bf5acef15732353176c9b3fb5902b78bb07726b6cd5",
+    "file_offset": 1515380
+  },
+  {
+    "name": "sub_00573AD8",
+    "va": 5716696,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := PC3Field32_0010(A)^.Value;",
+      "field": {
+        "name": "C3Field32_0010",
+        "offset": 16,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "4d61074dcbb11c0c40a26dd8b195f71f478a90dee6d467302358f3ed18e674c7",
+    "file_offset": 1519320
+  },
+  {
+    "name": "sub_00573DD8",
+    "va": 5717464,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := PC3Field32_001C(A)^.Value;",
+      "field": {
+        "name": "C3Field32_001C",
+        "offset": 28,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "112acba3938e62ddb188fe9e6565b3d2c32c2d70a46ec89161829de00daa1fbe",
+    "file_offset": 1520088
+  },
+  {
+    "name": "sub_005794B8",
+    "va": 5739704,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := PC3Field32_004C(A)^.Value;",
+      "field": {
+        "name": "C3Field32_004C",
+        "offset": 76,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "775fbcb038dfe8d50b55daf0d50e09bfa28ea56012119b6c2f4fd20b565c34f4",
+    "file_offset": 1542328
+  },
+  {
+    "name": "sub_0057C5A4",
+    "va": 5752228,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := PC3Field32_0048(A)^.Value;",
+      "field": {
+        "name": "C3Field32_0048",
+        "offset": 72,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "319cf4123ac6badae9fbcb16b3723c3749d8272def8f13e6817cb0328d7cba25",
+    "file_offset": 1554852
+  },
+  {
+    "name": "sub_0057C964",
+    "va": 5753188,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Byte;",
+      "body": "Result := PC3Field8_003C(A)^.Value;",
+      "field": {
+        "name": "C3Field8_003C",
+        "offset": 60,
+        "type": "Byte"
+      }
+    },
+    "native_sha256": "4141e661fc9838ea83be2932156515c773382bbd2f32abc316ffe6518e90c7fa",
+    "file_offset": 1555812
+  },
+  {
+    "name": "sub_0057C998",
+    "va": 5753240,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := PC3Field32_0040(A)^.Value;",
+      "field": {
+        "name": "C3Field32_0040",
+        "offset": 64,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "3e09b2be2828de5acf1b078b30c1d4a6c244d622e0457d1e1dd0fd455a2185bb",
+    "file_offset": 1555864
+  },
+  {
+    "name": "sub_00593D44",
+    "va": 5848388,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := PC3Field32_0030(A)^.Value;",
+      "field": {
+        "name": "C3Field32_0030",
+        "offset": 48,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "b1f78350364b7ae92562dc63780855a9489afb11af33f4f82a0cfec8d5e39459",
+    "file_offset": 1651012
+  },
+  {
+    "name": "sub_00593D48",
+    "va": 5848392,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := PC3Field32_002C(A)^.Value;",
+      "field": {
+        "name": "C3Field32_002C",
+        "offset": 44,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "230acf55c6b87c903b26f8fa5e4a3ce10122cd5c8c9d37b3138fb96eb17df33d",
+    "file_offset": 1651016
+  },
+  {
+    "name": "sub_00597E0C",
+    "va": 5864972,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := PC3Field32_001C(A)^.Value;",
+      "field": {
+        "name": "C3Field32_001C",
+        "offset": 28,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "112acba3938e62ddb188fe9e6565b3d2c32c2d70a46ec89161829de00daa1fbe",
+    "file_offset": 1667596
+  },
+  {
+    "name": "sub_00597F88",
+    "va": 5865352,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Byte;",
+      "body": "Result := PC3Field8_0010(A)^.Value;",
+      "field": {
+        "name": "C3Field8_0010",
+        "offset": 16,
+        "type": "Byte"
+      }
+    },
+    "native_sha256": "9c2f7e97640c03ee5b46585436fd1efc652e802ac9532dd5f253a42e2e96676d",
+    "file_offset": 1667976
+  },
+  {
+    "name": "sub_005A5784",
+    "va": 5920644,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := PC3Field32_0004(A)^.Value;",
+      "field": {
+        "name": "C3Field32_0004",
+        "offset": 4,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "0c8ac313e7ca7a0625cd5bf5acef15732353176c9b3fb5902b78bb07726b6cd5",
+    "file_offset": 1723268
+  },
+  {
+    "name": "sub_005B06A8",
+    "va": 5965480,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := PC3Field32_0004(A)^.Value;",
+      "field": {
+        "name": "C3Field32_0004",
+        "offset": 4,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "0c8ac313e7ca7a0625cd5bf5acef15732353176c9b3fb5902b78bb07726b6cd5",
+    "file_offset": 1768104
+  },
+  {
+    "name": "sub_00604B30",
+    "va": 6310704,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := PC3Field32_0018(A)^.Value;",
+      "field": {
+        "name": "C3Field32_0018",
+        "offset": 24,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "efb482a04b0cbb00f7af68a92c91125eaee3ee997e317a89888535156cee0fe4",
+    "file_offset": 2113328
+  },
+  {
+    "name": "sub_00605908",
+    "va": 6314248,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := PC3Field32_0018(A)^.Value;",
+      "field": {
+        "name": "C3Field32_0018",
+        "offset": 24,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "efb482a04b0cbb00f7af68a92c91125eaee3ee997e317a89888535156cee0fe4",
+    "file_offset": 2116872
+  },
+  {
+    "name": "sub_006D5A90",
+    "va": 7166608,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Byte;",
+      "body": "Result := PC3Field8_0010(A)^.Value;",
+      "field": {
+        "name": "C3Field8_0010",
+        "offset": 16,
+        "type": "Byte"
+      }
+    },
+    "native_sha256": "9c2f7e97640c03ee5b46585436fd1efc652e802ac9532dd5f253a42e2e96676d",
+    "file_offset": 2969232
+  },
+  {
+    "name": "sub_006ECC0C",
+    "va": 7261196,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Byte;",
+      "body": "Result := PC3Field8_0007(A)^.Value;",
+      "field": {
+        "name": "C3Field8_0007",
+        "offset": 7,
+        "type": "Byte"
+      }
+    },
+    "native_sha256": "b273775db720d14fe71dcddcd07f39643e44aa7bad7e6ec6bee318e935cb3aaa",
+    "file_offset": 3063820
+  },
+  {
+    "name": "sub_007101EC",
+    "va": 7406060,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := PC3Field32_0058(A)^.Value;",
+      "field": {
+        "name": "C3Field32_0058",
+        "offset": 88,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "b14342b8e6b77354d50351a54b5755f11a2dfc82fe65a24dea3bd433b9341dc4",
+    "file_offset": 3208684
+  },
+  {
+    "name": "sub_00736B08",
+    "va": 7564040,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := PC3Field32_0020(A)^.Value;",
+      "field": {
+        "name": "C3Field32_0020",
+        "offset": 32,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "f08bd60f2cb7f0d2f33d8700ac080aa995e18d3dd7d12fa4fcecaa3133360afc",
+    "file_offset": 3366664
+  },
+  {
+    "name": "sub_0073EA68",
+    "va": 7596648,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Byte;",
+      "body": "Result := PC3Field8_0050(A)^.Value;",
+      "field": {
+        "name": "C3Field8_0050",
+        "offset": 80,
+        "type": "Byte"
+      }
+    },
+    "native_sha256": "ef3df9e16a19f2f6cca8119ddaa9f3868babda822271a2521c611b1b662f5b43",
+    "file_offset": 3399272
+  },
+  {
+    "name": "sub_007413D0",
+    "va": 7607248,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Byte;",
+      "body": "Result := PC3Field8_004C(A)^.Value;",
+      "field": {
+        "name": "C3Field8_004C",
+        "offset": 76,
+        "type": "Byte"
+      }
+    },
+    "native_sha256": "e104cd740187dc76796e37ee3ea20d553e1a4d25c8725d2037dd0f4dd2f3471f",
+    "file_offset": 3409872
+  },
+  {
+    "name": "sub_007604F8",
+    "va": 7734520,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := PC3Field32_001C(A)^.Value;",
+      "field": {
+        "name": "C3Field32_001C",
+        "offset": 28,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "112acba3938e62ddb188fe9e6565b3d2c32c2d70a46ec89161829de00daa1fbe",
+    "file_offset": 3537144
+  },
+  {
+    "name": "sub_0083E724",
+    "va": 8644388,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := PC3Field32_0014(A)^.Value;",
+      "field": {
+        "name": "C3Field32_0014",
+        "offset": 20,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "92bc2fa9167fbdb4df8a980e8906e0461d5c4dc2c3265d40e372c644029554f3",
+    "file_offset": 4447012
+  },
+  {
+    "name": "sub_00849430",
+    "va": 8688688,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := PC3Field32_0018(A)^.Value;",
+      "field": {
+        "name": "C3Field32_0018",
+        "offset": 24,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "efb482a04b0cbb00f7af68a92c91125eaee3ee997e317a89888535156cee0fe4",
+    "file_offset": 4491312
+  },
+  {
+    "name": "sub_008647A0",
+    "va": 8800160,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := PC3Field32_0004(A)^.Value;",
+      "field": {
+        "name": "C3Field32_0004",
+        "offset": 4,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "0c8ac313e7ca7a0625cd5bf5acef15732353176c9b3fb5902b78bb07726b6cd5",
+    "file_offset": 4602784
+  },
+  {
+    "name": "sub_00871334",
+    "va": 8852276,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Byte;",
+      "body": "Result := PC3Field8_0018(A)^.Value;",
+      "field": {
+        "name": "C3Field8_0018",
+        "offset": 24,
+        "type": "Byte"
+      }
+    },
+    "native_sha256": "72016c1c48ff8aa1489f918f4e4ac727f04fff22a638c257d69852cbea89d5e2",
+    "file_offset": 4654900
+  },
+  {
+    "name": "sub_00890818",
+    "va": 8980504,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := PC3Field32_0004(A)^.Value;",
+      "field": {
+        "name": "C3Field32_0004",
+        "offset": 4,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "0c8ac313e7ca7a0625cd5bf5acef15732353176c9b3fb5902b78bb07726b6cd5",
+    "file_offset": 4783128
+  },
+  {
+    "name": "sub_0089C6FC",
+    "va": 9029372,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := PC3Field32_0018(A)^.Value;",
+      "field": {
+        "name": "C3Field32_0018",
+        "offset": 24,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "efb482a04b0cbb00f7af68a92c91125eaee3ee997e317a89888535156cee0fe4",
+    "file_offset": 4831996
+  },
+  {
+    "name": "sub_0089C720",
+    "va": 9029408,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := PC3Field32_000C(A)^.Value;",
+      "field": {
+        "name": "C3Field32_000C",
+        "offset": 12,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "fac35ad206ee058dc0598a1fe86ec8cc7813f05c69746c23648e4ef17f65c1cc",
+    "file_offset": 4832032
+  },
+  {
+    "name": "sub_008A0FFC",
+    "va": 9048060,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := PC3Field32_0018(A)^.Value;",
+      "field": {
+        "name": "C3Field32_0018",
+        "offset": 24,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "efb482a04b0cbb00f7af68a92c91125eaee3ee997e317a89888535156cee0fe4",
+    "file_offset": 4850684
+  },
+  {
+    "name": "sub_008A5EDC",
+    "va": 9068252,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := PC3Field32_0018(A)^.Value;",
+      "field": {
+        "name": "C3Field32_0018",
+        "offset": 24,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "efb482a04b0cbb00f7af68a92c91125eaee3ee997e317a89888535156cee0fe4",
+    "file_offset": 4870876
+  },
+  {
+    "name": "sub_008A5EE0",
+    "va": 9068256,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := PC3Field32_0014(A)^.Value;",
+      "field": {
+        "name": "C3Field32_0014",
+        "offset": 20,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "92bc2fa9167fbdb4df8a980e8906e0461d5c4dc2c3265d40e372c644029554f3",
+    "file_offset": 4870880
+  },
+  {
+    "name": "sub_008A7EAC",
+    "va": 9076396,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := PC3Field32_0018(A)^.Value;",
+      "field": {
+        "name": "C3Field32_0018",
+        "offset": 24,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "efb482a04b0cbb00f7af68a92c91125eaee3ee997e317a89888535156cee0fe4",
+    "file_offset": 4879020
+  },
+  {
+    "name": "sub_008AC1C8",
+    "va": 9093576,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := PC3Field32_0068(A)^.Value;",
+      "field": {
+        "name": "C3Field32_0068",
+        "offset": 104,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "7305350513c2277a3677e6514bdd3c08b8efa46357705e3554c973b4e10266e9",
+    "file_offset": 4896200
+  },
+  {
+    "name": "sub_008D61D4",
+    "va": 9265620,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := PC3Field32_0028(A)^.Value;",
+      "field": {
+        "name": "C3Field32_0028",
+        "offset": 40,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "7ad03bf6fb5db3a2b5f198fcdfd32c35f119d1fee7789cf73df80920a6307337",
+    "file_offset": 5068244
+  },
+  {
+    "name": "sub_008D61D8",
+    "va": 9265624,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := PC3Field32_0024(A)^.Value;",
+      "field": {
+        "name": "C3Field32_0024",
+        "offset": 36,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "9e2f8025369a4b8982fcdb2a57332c89510986262fe824adfca098a0f6ea8c00",
+    "file_offset": 5068248
+  },
+  {
+    "name": "sub_008DE824",
+    "va": 9300004,
+    "size": 4,
+    "template": {
+      "kind": "field_get",
+      "declaration": "function {name}(A: Pointer): Cardinal;",
+      "body": "Result := PC3Field32_001C(A)^.Value;",
+      "field": {
+        "name": "C3Field32_001C",
+        "offset": 28,
+        "type": "Cardinal"
+      }
+    },
+    "native_sha256": "112acba3938e62ddb188fe9e6565b3d2c32c2d70a46ec89161829de00daa1fbe",
+    "file_offset": 5102628
+  }
+]

@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "reference_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "worker_sha256": "33909941d9c945243de266bf1b0b8d556e472aed199b1fa75bf64d45760809c7",
+  "test_plan_sha256": "92fefe99825637317154f2ef1d4dcabd7fe8aeeb2984b8b4d5e712be5d12be8f",
+  "compiled_image_sha256": "916319ad09cac4cbb7a9ef481057eb3c04ac867c5c0569b54298b5db1ade38d3",
+  "candidate_bodies": 6,
+  "tested_bodies": 6,
+  "equal_in_tests": 0,
+  "unequal_in_tests": 6,
+  "excluded_reasons": {},
+  "cases_per_body": 64,
+  "executed_cases": 6,
+  "results": [
+    {
+      "va": 7610452,
+      "equal": false,
+      "completed_cases": 1,
+      "reason_code": 3,
+      "failed_case": 0,
+      "native_regs": [
+        7798784,
+        2147483648,
+        1266736665,
+        530
+      ],
+      "candidate_regs": [
+        7798784,
+        7798784,
+        1266736665,
+        530
+      ]
+    },
+    {
+      "va": 6102760,
+      "equal": false,
+      "completed_cases": 1,
+      "reason_code": 3,
+      "failed_case": 0,
+      "native_regs": [
+        7798784,
+        2147483648,
+        4118154967,
+        643
+      ],
+      "candidate_regs": [
+        7798784,
+        7798784,
+        4118154967,
+        643
+      ]
+    },
+    {
+      "va": 5354700,
+      "equal": false,
+      "completed_cases": 1,
+      "reason_code": 3,
+      "failed_case": 0,
+      "native_regs": [
+        7798784,
+        2147483648,
+        2003185491,
+        663
+      ],
+      "candidate_regs": [
+        7798784,
+        7798784,
+        2003185491,
+        663
+      ]
+    },
+    {
+      "va": 5378940,
+      "equal": false,
+      "completed_cases": 1,
+      "reason_code": 3,
+      "failed_case": 0,
+      "native_regs": [
+        7798784,
+        2147483648,
+        1529176497,
+        2578
+      ],
+      "candidate_regs": [
+        7798784,
+        7798784,
+        1529176497,
+        2578
+      ]
+    },
+    {
+      "va": 5429188,
+      "equal": false,
+      "completed_cases": 1,
+      "reason_code": 3,
+      "failed_case": 0,
+      "native_regs": [
+        7798784,
+        2147483648,
+        3371614683,
+        2583
+      ],
+      "candidate_regs": [
+        7798784,
+        7798784,
+        3371614683,
+        2583
+      ]
+    },
+    {
+      "va": 5354136,
+      "equal": false,
+      "completed_cases": 1,
+      "reason_code": 3,
+      "failed_case": 0,
+      "native_regs": [
+        7798784,
+        2147483648,
+        1979917684,
+        2626
+      ],
+      "candidate_regs": [
+        7798784,
+        7798784,
+        1979917684,
+        2626
+      ]
+    }
+  ],
+  "excluded": [],
+  "scope": "Real x86 CPU, registers EAX/EDX/ECX, condition flags, owned memory, fault detection; no x87/SEH/calls/replay tests and no all-input equivalence claim",
+  "auto_install": false
+}

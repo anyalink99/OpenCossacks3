@@ -1,0 +1,254 @@
+{
+  "schema": 1,
+  "job": "a78a679f784b40188ce11f27524b2620",
+  "input_key": "8b159029eb868932fa4ac8e9831eafe8cad46d6f24f57c39bfc3a39c5417d683",
+  "steps": {
+    "address-link": {
+      "status": "complete",
+      "attempts": 1,
+      "started_unix": 1791068036.482109,
+      "result": {
+        "candidates": 164,
+        "accepted_bodies": 161,
+        "accepted_native_bytes": 14273,
+        "literal_exact_bodies": 58,
+        "address_resolved_exact_bodies": 103,
+        "blocked_reasons": {
+          "matching_session_not_exact": 1,
+          "native_ownership_not_one_complete_span": 2
+        },
+        "scope": "Existing recovered source candidates, NOT all game functions"
+      },
+      "finished_unix": 1791068038.663518
+    },
+    "generate": {
+      "status": "complete",
+      "attempts": 1,
+      "started_unix": 1791068038.677517,
+      "result": {
+        "layer": "auto-a78a679f78-1",
+        "candidates": 6,
+        "accepted_bodies": 0,
+        "accepted_native_bytes": 0,
+        "blocked_reasons": {
+          "incomplete_decode": 6
+        }
+      },
+      "finished_unix": 1791068042.8421445
+    },
+    "stock-libraries": {
+      "status": "complete",
+      "attempts": 1,
+      "started_unix": 1791068042.8551443,
+      "result": {
+        "schema": 1,
+        "seconds": 2.391,
+        "status": "verified_candidates",
+        "linked_identity_bindings": 178,
+        "candidates": 147,
+        "stock_dcu_linked_bodies": 94,
+        "stock_dcu_linked_bytes": 4115,
+        "blocked_reasons": {
+          "unresolved_address_identity": 49,
+          "indirect_jump_requires_table_proof": 4
+        },
+        "runtime_tested": false,
+        "claim": "Stock DCUs freshly linked, not RTL/VCL rebuilt from recovered Pascal source"
+      },
+      "finished_unix": 1791068045.412919
+    },
+    "behavior-primitives": {
+      "status": "complete",
+      "attempts": 1,
+      "started_unix": 1791068045.4479187,
+      "result": {
+        "schema": 1,
+        "reference_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+        "worker_sha256": "33909941d9c945243de266bf1b0b8d556e472aed199b1fa75bf64d45760809c7",
+        "test_plan_sha256": "0e929b6545e0f8508065eb5ac772c0c104c587ddae2bb44d786a1b25b0144fba",
+        "compiled_image_sha256": "bbf1701b1bf087589d966ef989d39f032d9dfae2b308b04b210e4d580b61c6b6",
+        "candidate_bodies": 300,
+        "tested_bodies": 300,
+        "equal_in_tests": 200,
+        "unequal_in_tests": 100,
+        "excluded_reasons": {},
+        "cases_per_body": 64,
+        "executed_cases": 12902,
+        "scope": "Real x86 CPU, registers EAX/EDX/ECX, condition flags, owned memory, fault detection; no x87/SEH/calls/replay tests and no all-input equivalence claim",
+        "auto_install": false
+      },
+      "finished_unix": 1791068047.324855
+    },
+    "behavior-primitives-access": {
+      "status": "complete",
+      "attempts": 1,
+      "started_unix": 1791068047.3298564,
+      "result": {
+        "schema": 1,
+        "reference_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+        "worker_sha256": "33909941d9c945243de266bf1b0b8d556e472aed199b1fa75bf64d45760809c7",
+        "test_plan_sha256": "665bdb1095bc68eb323169b94decc84de4795a02d406af6f4cd165fd30961770",
+        "compiled_image_sha256": "2bc0a273912551eca31e8b1d0985673db1891acb945c052a3a5a1a575da11762",
+        "candidate_bodies": 213,
+        "tested_bodies": 213,
+        "equal_in_tests": 63,
+        "unequal_in_tests": 150,
+        "excluded_reasons": {},
+        "cases_per_body": 64,
+        "executed_cases": 4184,
+        "scope": "Real x86 CPU, registers EAX/EDX/ECX, condition flags, owned memory, fault detection; no x87/SEH/calls/replay tests and no all-input equivalence claim",
+        "auto_install": false
+      },
+      "finished_unix": 1791068048.9556067
+    },
+    "behavior-primitives-fields": {
+      "status": "complete",
+      "attempts": 1,
+      "started_unix": 1791068048.9606051,
+      "result": {
+        "schema": 1,
+        "reference_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+        "worker_sha256": "33909941d9c945243de266bf1b0b8d556e472aed199b1fa75bf64d45760809c7",
+        "test_plan_sha256": "2c26f6ca888f70251c34f297d1cb7270f652a0f1e8e5eb5df1483e7e7f237223",
+        "compiled_image_sha256": "c06d12d3d970ff041bf846c89d2de8cfadd719d31d8258f978058859984a2abf",
+        "candidate_bodies": 153,
+        "tested_bodies": 153,
+        "equal_in_tests": 153,
+        "unequal_in_tests": 0,
+        "excluded_reasons": {},
+        "cases_per_body": 64,
+        "executed_cases": 9792,
+        "scope": "Real x86 CPU, registers EAX/EDX/ECX, condition flags, owned memory, fault detection; no x87/SEH/calls/replay tests and no all-input equivalence claim",
+        "auto_install": false
+      },
+      "finished_unix": 1791068050.625136
+    },
+    "behavior-primitives-compound": {
+      "status": "complete",
+      "attempts": 1,
+      "started_unix": 1791068050.6305072,
+      "result": {
+        "schema": 1,
+        "reference_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+        "worker_sha256": "33909941d9c945243de266bf1b0b8d556e472aed199b1fa75bf64d45760809c7",
+        "test_plan_sha256": "6676488aff9281f65e1f77bc48e72c341d58e5f0160a18d06c07e2f01b005630",
+        "compiled_image_sha256": "416600ed485b97fec9d1037cc1589cefb236720d82f1a442766d190334717747",
+        "candidate_bodies": 225,
+        "tested_bodies": 225,
+        "equal_in_tests": 219,
+        "unequal_in_tests": 6,
+        "excluded_reasons": {},
+        "cases_per_body": 64,
+        "executed_cases": 14022,
+        "scope": "Real x86 CPU, registers EAX/EDX/ECX, condition flags, owned memory, fault detection; no x87/SEH/calls/replay tests and no all-input equivalence claim",
+        "auto_install": false
+      },
+      "finished_unix": 1791068052.303634
+    },
+    "behavior-auto-3caa985e20-1": {
+      "status": "complete",
+      "attempts": 1,
+      "started_unix": 1791068052.3086333,
+      "result": {
+        "schema": 1,
+        "reference_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+        "worker_sha256": "33909941d9c945243de266bf1b0b8d556e472aed199b1fa75bf64d45760809c7",
+        "test_plan_sha256": "92fefe99825637317154f2ef1d4dcabd7fe8aeeb2984b8b4d5e712be5d12be8f",
+        "compiled_image_sha256": "33817a2f8ad92b90efc38bdf6aee4d21a806cc9f57ceb810a8b07cacf7c549d2",
+        "candidate_bodies": 6,
+        "tested_bodies": 6,
+        "equal_in_tests": 0,
+        "unequal_in_tests": 6,
+        "excluded_reasons": {},
+        "cases_per_body": 64,
+        "executed_cases": 6,
+        "scope": "Real x86 CPU, registers EAX/EDX/ECX, condition flags, owned memory, fault detection; no x87/SEH/calls/replay tests and no all-input equivalence claim",
+        "auto_install": false
+      },
+      "finished_unix": 1791068053.8158593
+    },
+    "behavior-auto-3a3824ef02-1": {
+      "status": "complete",
+      "attempts": 1,
+      "started_unix": 1791068053.822859,
+      "result": {
+        "schema": 1,
+        "reference_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+        "worker_sha256": "33909941d9c945243de266bf1b0b8d556e472aed199b1fa75bf64d45760809c7",
+        "test_plan_sha256": "92fefe99825637317154f2ef1d4dcabd7fe8aeeb2984b8b4d5e712be5d12be8f",
+        "compiled_image_sha256": "916319ad09cac4cbb7a9ef481057eb3c04ac867c5c0569b54298b5db1ade38d3",
+        "candidate_bodies": 6,
+        "tested_bodies": 6,
+        "equal_in_tests": 0,
+        "unequal_in_tests": 6,
+        "excluded_reasons": {},
+        "cases_per_body": 64,
+        "executed_cases": 6,
+        "scope": "Real x86 CPU, registers EAX/EDX/ECX, condition flags, owned memory, fault detection; no x87/SEH/calls/replay tests and no all-input equivalence claim",
+        "auto_install": false
+      },
+      "finished_unix": 1791068055.434809
+    },
+    "behavior-auto-a78a679f78-1": {
+      "status": "complete",
+      "attempts": 1,
+      "started_unix": 1791068055.444018,
+      "result": {
+        "schema": 1,
+        "reference_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+        "worker_sha256": "33909941d9c945243de266bf1b0b8d556e472aed199b1fa75bf64d45760809c7",
+        "test_plan_sha256": "92fefe99825637317154f2ef1d4dcabd7fe8aeeb2984b8b4d5e712be5d12be8f",
+        "compiled_image_sha256": "916319ad09cac4cbb7a9ef481057eb3c04ac867c5c0569b54298b5db1ade38d3",
+        "candidate_bodies": 6,
+        "tested_bodies": 6,
+        "equal_in_tests": 0,
+        "unequal_in_tests": 6,
+        "excluded_reasons": {},
+        "cases_per_body": 64,
+        "executed_cases": 6,
+        "scope": "Real x86 CPU, registers EAX/EDX/ECX, condition flags, owned memory, fault detection; no x87/SEH/calls/replay tests and no all-input equivalence claim",
+        "auto_install": false
+      },
+      "finished_unix": 1791068057.1296759
+    },
+    "whole-image-build": {
+      "status": "complete",
+      "attempts": 1,
+      "started_unix": 1791068057.135673,
+      "result": {
+        "schema": 1,
+        "output": "C:\\projects\\other\\cossacks-deep\\decomp\\.local\\automation\\build\\cossacks.exe",
+        "sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+        "size": 5768048,
+        "whole_file_byte_exact": true,
+        "source_edits_allowed": false,
+        "assembly_chunks_built": 83,
+        "coverage": {
+          "nasm_reassembled_instructions": 977652,
+          "nasm_reassembled_bytes": 2961355,
+          "opaque_indexed_instruction_bytes": 14216,
+          "executable_section_raw_bytes": 5327728,
+          "unindexed_executable_section_bytes": 2330470,
+          "other_pe_bytes": 440320,
+          "warning": "Unindexed executable bytes include both embedded data and unknown code; none are counted as recovered source. ASM coverage is not Pascal recovery.",
+          "pascal_recompiled_bodies": 796,
+          "pascal_recompiled_bytes": 17572,
+          "stock_dcu_linked_bodies": 94,
+          "stock_dcu_linked_bytes": 4115
+        },
+        "runtime_tested": false,
+        "claim": "Mixed assembly/binary reconstruction; NOT recovered standalone Delphi sources",
+        "tool": {
+          "version": "NASM version 3.01 compiled on Oct 10 2025",
+          "sha256": "5f59c792cc3b92316a4e6d61cae192588a0d8f8fa30b33988a0f2230e5a9c22c"
+        }
+      },
+      "finished_unix": 1791068087.5546584
+    }
+  },
+  "started_unix": 1791068036.482109,
+  "expected_manifest_sha256": "cb3fd4ed096d4dff710ce0d0b706719d697ea3803ab94bc0294c6fc1f3acf042",
+  "status": "complete",
+  "finished_unix": 1791068173.4645283,
+  "claim": "Current supported template/DCU batches complete, NOT all game source recovered"
+}

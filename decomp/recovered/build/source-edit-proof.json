@@ -1,0 +1,17 @@
+{
+  "test": "Real Pascal source edit is installed in the full game image",
+  "routine": "TOSWCollectionItem.UniqueItem",
+  "routine_va": "0x004C461C",
+  "change": "Result := False -> Result := True",
+  "changed_bytes": 2,
+  "changed_file_offsets": [
+    801308,
+    801309
+  ],
+  "changed_virtual_addresses": [
+    "0x4c461c",
+    "0x4c461d"
+  ],
+  "same_file_size": true,
+  "runtime_executed": false
+}
