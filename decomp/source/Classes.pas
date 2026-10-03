@@ -3,8 +3,11 @@ unit Classes;
 interface
 type
   TStream = class // @partial @size $04
+    function GetPosition: Int64; // @addr $00427C64
+    function Read(var Buffer; Count: Longint): Longint; virtual; abstract; // @slot $0C
+    function Write(const Buffer; Count: Longint): Longint; virtual; abstract; // @slot $10
     procedure SetPosition(const Pos: Int64); // @addr $00427C84
-    property Position: Int64 write SetPosition;
+    property Position: Int64 read GetPosition write SetPosition;
   end;
   TStringStream = class(TStream) // @partial @size $0C
     FDataString: AnsiString; // @offset $04

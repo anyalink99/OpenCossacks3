@@ -93,7 +93,7 @@ impl Project {
                     .filter(|n| n.kind == "implementation")
                     .flat_map(|n| &n.children)
                     .filter_map(|n| n.declaration.clone())
-                    .filter(|d| d.kind == "global" && d.meta.contains_key("addr")),
+                    .filter(|d| (d.kind == "global" || d.data["resource_string"] == true) && d.meta.contains_key("addr")),
             );
             declarations.extend(document.nested_declarations());
             documents.push(document);

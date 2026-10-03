@@ -12,8 +12,11 @@ sys.path.insert(0, str(ROOT / 'toolchain' / 'c3'))
 def main():
     os.chdir(ROOT)
     if len(sys.argv) < 2:
-        sys.exit('Usage: python decomp.py setup|inventory|index|fingerprint|disasm|metadata|facts|supplement|seh|rtl|progress|check|build|match|verify')
+        sys.exit('Usage: python decomp.py setup|inventory|index|fingerprint|disasm|metadata|facts|supplement|seh|rtl|progress|check|build|match|verify|mixed')
     command, args = sys.argv[1], sys.argv[2:]
+    if command == 'mixed':
+        from fixed_image import main as mixed
+        return mixed(args)
     if command == 'reviewed':
         from reviewed import main as reviewed
         return reviewed()

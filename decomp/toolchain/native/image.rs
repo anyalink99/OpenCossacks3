@@ -40,6 +40,9 @@ pub struct Image {
 }
 
 impl Image {
+    pub fn string_resources(&self) -> Result<super::resources::StringResources> {
+        super::resources::strings(&super::resources::read(&self.data, self)?)
+    }
     #[cfg(test)]
     pub(crate) fn fixture(address: u32, data: Vec<u8>, relocations: Vec<u32>) -> Self {
         let size = data.len() as u32;

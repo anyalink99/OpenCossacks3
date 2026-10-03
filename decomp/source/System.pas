@@ -2,6 +2,11 @@ unit System;
 // Stock D7 ABI declarations. The imported DCU remains the implementation.
 interface
 type
+  TResStringRec = record // @size $08
+    Module: Pointer; // @offset 0
+    Identifier: Integer; // @offset 4
+  end;
+  PResStringRec = ^TResStringRec;
   TGUID = record // @size $10
     D1: Longword; // @offset 0
     D2: Word; // @offset 4
@@ -34,5 +39,8 @@ procedure LStrCat3(var Dest: AnsiString; S1, S2: AnsiString); // @addr 0x0040570
 // is a JMP to the identified InternalUniqueString implementation (4058CC).
 // ABI identity only: this declaration is not recovered RTL source/body proof.
 function UniqueStringA(var Value: AnsiString): Pointer; // @addr $00405918
+function LoadResString(ResStringRec: PResStringRec): AnsiString; // @addr $00407AE0
+var
+  HInstance: Longword; // @addr $008FD668
 implementation
 end.

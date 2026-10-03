@@ -361,6 +361,32 @@ checks indexed displacement, element stride, relocation and the complete constan
 contents. The rebuilt operand must refer to the same linked array. The annotation
 identifies storage; index bounds require separate evidence.
 
+Resource strings retain Delphi runtime semantics, not ordinary constant/string
+storage. Declare one untyped constant string per entry:
+
+```pascal
+resourcestring
+  InvalidSignature = 'Invalid file signature'; // @addr $0089D48C
+```
+
+Addressed private implementation entries remain private and are not duplicated
+in the generated interface. Import storage is a Win32 `TResStringRec` (8 bytes:
+module pointer and integer identifier), not an `AnsiString` pointer. Resource
+strings cannot be used as compile-time conditional constants. Typed/numeric
+initializers, unresolved expressions and metadata other than `@addr`/`@note`
+are rejected.
+
+Matching requires a declared `System.HInstance` identity, a relocated module
+pointer in a constant descriptor, an unrelocated 16-bit-range identifier and a
+decoded PE `RT_STRING` entry. The native neutral-language text must equal the
+source initializer. All language IDs and UTF-16 text are part of the identity;
+changing or dropping a translation invalidates it. Rebuilt descriptors are
+discovered through relocations because DCC32 MAP omits their names. Missing
+content proof cannot fall back to symbol-name equality. Normalization is only
+for descriptor-address references, not indexed/raw field reads. Intermediate
+resource IDs can move; this does not establish identical complete resource
+layout or waive the whole-file verification gate.
+
 Initialized variables use ordinary Delphi syntax, for example
 `var EncodedPlayer: Cardinal = $B1CD15D3; // @addr $87B050`. Source generation
 preserves their values, and matching checks them, including managed-string

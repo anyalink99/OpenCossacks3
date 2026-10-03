@@ -13,6 +13,7 @@ use std::collections::{BTreeMap, BTreeSet};
 #[path = "compare.rs"]
 mod comparison;
 mod interface_abi;
+mod resource_strings;
 pub use comparison::*;
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Reference {
@@ -672,6 +673,24 @@ mod proof_tests {
             short_copies: BTreeSet::new(),
             literal_calls: BTreeSet::new(),
         }
+    }
+    #[test]
+    fn resourcestring_reference_cannot_fall_back_to_a_symbol_name() {
+        let native = image(0x1000, 1, 0xb8, true);
+        let rebuilt = image(0x2000, 1, 0xb8, true);
+        let mut symbols = identities(&native, &rebuilt);
+        symbols.evidence.resource_strings.insert(0x1020, "Expected".into());
+        symbols.evidence.names.insert(0x1020, "SameName".into());
+        symbols.linked.insert(0x2020,0x1020);
+        assert!(symbols.identity(0,0x1020,0,false,0).is_none());
+        assert!(symbols.identity(1,0x2020,0,false,0).is_none());
+        symbols.states[0].resource_strings.insert(0x1020,"verified-text-and-languages".into());
+        symbols.states[1].resource_strings.insert(0x2020,"different-text-or-languages".into());
+        assert_ne!(symbols.identity(0,0x1020,0,false,0),symbols.identity(1,0x2020,0,false,0));
+        for width in [1,4,8] {
+            assert!(symbols.identity(0,0x1020,width,false,0).is_none());
+        }
+        assert!(symbols.identity(0,0x1020,0,false,1).is_none());
     }
     #[test]
     fn exact_proof_checks_storage_opcodes_and_relocations() -> Result<()> {

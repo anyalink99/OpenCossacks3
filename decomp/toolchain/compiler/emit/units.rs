@@ -251,6 +251,9 @@ impl Emitter<'_> {
             if library_units.contains(&own.to_lowercase()) {
                 continue;
             }
+            if d.data["implementation"] == true {
+                continue;
+            }
             let unit = unit(&mut units, &own);
             unit.constants.push(d.clone());
             if !d.data["type"].is_null() {
@@ -609,7 +612,7 @@ impl Emitter<'_> {
                     Ok(if d.kind == "global" {
                         (d.start, "var", self.global(d)?, None)
                     } else {
-                        (d.start, "const", self.constant(d)?, None)
+                        (d.start, if yes(&d.data,"resource_string") { "resourcestring" } else { "const" }, self.constant(d)?, None)
                     })
                 })
                 .collect::<Result<Vec<_>>>()?;

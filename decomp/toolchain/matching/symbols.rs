@@ -126,6 +126,8 @@ impl crate::native::flow::Resolver for FlowSymbols<'_, '_> {
 }
 #[derive(Default)]
 pub struct Evidence {
+    pub resource_strings: BTreeMap<u32, String>,
+    pub resource_module: Option<u32>,
     pub names: BTreeMap<u32, String>,
     pub aliases: BTreeMap<String, BTreeSet<u32>>,
     pub sizes: BTreeMap<u32, usize>,
@@ -174,6 +176,9 @@ impl Evidence {
                 continue;
             }
             e.names.insert(addr, d.name.clone());
+            if d.kind == "global" && d.name.eq_ignore_ascii_case("HInstance") && unit(&d.source).eq_ignore_ascii_case("System") {
+                ensure!(e.resource_module.replace(addr).is_none(), "duplicate System.HInstance identity");
+            }
             for alias in [
                 key(&d.name),
                 key(&format!("{}.{}", unit(&d.source), d.name)),
@@ -186,6 +191,10 @@ impl Evidence {
                     .entry(key(&format!("{}.{}", unit(&d.source), local_name)))
                     .or_default()
                     .insert(addr);
+            }
+            if d.data["resource_string"] == true {
+                e.resource_strings.insert(addr, d.data["resource_value"].as_str().context("resourcestring lacks checked initializer")?.to_owned());
+                continue;
             }
             if d.kind == "routine" {
                 let proto = project.compiler.prototype(&d)?.unwrap_or_default();
@@ -434,6 +443,7 @@ pub struct ArrayBase {
 }
 #[derive(Default)]
 pub struct ImageSymbols {
+    pub resource_strings: BTreeMap<u32, String>,
     pub constants: BTreeMap<u32, usize>,
     pub arrays: BTreeMap<u32, Vec<ArrayBase>>,
     pub globals: BTreeMap<u32, (u32, u32)>,
@@ -666,6 +676,7 @@ impl<'a> Symbols<'a> {
             }
         }
         s.refresh();
+        s.bind_resource_strings()?;
         Ok(s)
     }
     pub fn refresh(&mut self) {

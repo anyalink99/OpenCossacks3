@@ -162,8 +162,14 @@ impl Compiler {
                 common["decl"] = json!(prototype);
                 functions.push(common);
             } else if d.kind == "global" || d.kind == "constant" && d.meta.contains_key("addr") {
-                common["decl"] = json!(format!("{};", self.ctype(&d.data["type"], &d.name)?));
-                common["size"] = json!(self.size(&d.data["type"])?);
+                if yes(&d.data, "resource_string") {
+                    common["decl"] = json!(format!("struct {{ void *Module; int Identifier; }} {};",d.name));
+                    common["size"] = json!(8);
+                    common["resource_string"] = json!(true);
+                } else {
+                    common["decl"] = json!(format!("{};", self.ctype(&d.data["type"], &d.name)?));
+                    common["size"] = json!(self.size(&d.data["type"])?);
+                }
                 globals.push(common);
             }
         }

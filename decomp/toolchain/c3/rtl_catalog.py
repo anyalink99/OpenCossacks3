@@ -8,6 +8,7 @@ import hashlib
 import json
 import re
 import subprocess
+import struct
 from collections import defaultdict
 
 import capstone
@@ -169,9 +170,13 @@ def main():
             owners = {r['unit'] for r in matches if r['symbol'].split('.')[1:-1] == [candidate['name']]}
             if not owners:
                 native_slots = {r['address'] for r in original['virtual_methods']+original['dynamic_methods']}
+                # Destructors live in the negative VMT header, not in the
+                # positive virtual-method list. Bind only the concrete header
+                # address and a named method of this exact class family.
+                native_slots.add(struct.unpack('<I', native.get_data(original['vmt']-4-native.OPTIONAL_HEADER.ImageBase,4))[0])
                 owners = {s['unit'] for s in symbols if s['symbol'].split('.')[1:-1] == [candidate['name']]
                           and candidates.get(canonical(s['symbol']),set()) & native_slots}
-                unit_evidence = 'named method family bound to concrete native VMT/DTI slots'
+                unit_evidence = 'named method family bound to concrete native VMT header/virtual/DTI slots'
             if len(owners) == 1:
                 unit = next(iter(owners))
                 if unit_evidence == 'RTTI unit name':

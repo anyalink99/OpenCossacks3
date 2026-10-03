@@ -10,3 +10,10 @@ __pycache__/
 *.pyc
 # The parent repository ignores *.lock; this dependency pin is source data.
 !Cargo.lock
+# User-authorized private snapshot: the whole mixed project and dependencies.
+!mixed/build/cossacks.exe
+!mixed/build/cossacks.source-edit-test.exe
+!mixed/tools/nasm.exe
+!mixed/tools/Delphi7/bin/*.exe
+!mixed/tools/Delphi7/bin/*.dll
+!mixed/tools/Delphi7/lib/*.dcu

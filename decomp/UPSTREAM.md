@@ -41,3 +41,15 @@ at offset 4 (not an invented instance field), no GUID and five method adapters;
 reconstructed source and generated interface ABI are compared separately. Stock
 TStringStream is imported from the D7 DCU after a link-time probe establishes
 its native class layout identity; this does not recover its RTL source.
+# NASM для смешанной сборки
+
+`mixed setup` использует официальный portable NASM 3.01:
+https://www.nasm.us/pub/nasm/releasebuilds/3.01/win64/nasm-3.01-win64.zip
+
+Закреплён SHA-256 скачанного архива:
+`e0ba5157007abc7b1a65118a96657a961ddf55f7e3f632ee035366dfce039ca4`.
+Бинарники и поставляемая LICENSE остаются в ignored `.local/toolchains/nasm`.
+Генератор `toolchain/c3/fixed_image.py` написан в этом проекте; исходники
+DDisasm, GTIRB, petool, pcrecomp и rev.ng в него не импортированы. Они были
+исследованы как альтернативы. Первый реализованный путь использует уже
+проверенный native index и сохраняет адреса без зависимости от Linux/WSL.

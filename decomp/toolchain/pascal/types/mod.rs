@@ -125,6 +125,7 @@ impl Compiler {
                 ensure!(
                     d.kind != "constant"
                         || !d.meta.contains_key("addr")
+                        || yes(&d.data, "resource_string")
                         || !d.data["type"].is_null(),
                     "{}: an addressed constant needs an explicit storage type",
                     d.source

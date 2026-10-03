@@ -3,6 +3,39 @@ use super::image::Image;
 use anyhow::{Context, Result, ensure};
 use goblin::pe::PE;
 use serde::Serialize;
+use std::collections::BTreeMap;
+
+pub type StringResources = BTreeMap<u32, BTreeMap<u32, String>>;
+
+pub fn string_block(data: &[u8]) -> Result<Vec<String>> {
+    let mut offset = 0;
+    let mut result = Vec::new();
+    for _ in 0..16 {
+        let length = usize::from(word(data, offset)?);
+        offset += 2;
+        let text = bytes(data, offset, length * 2)?.as_chunks::<2>().0.iter()
+            .map(|w| u16::from_le_bytes(*w)).collect::<Vec<_>>();
+        result.push(String::from_utf16(&text)?);
+        offset += length * 2;
+    }
+    // Delphi leaves can contain zero-filled allocation padding after the 16
+    // Windows string entries. It is not a seventeenth string or text payload.
+    ensure!((data.len()-offset)%2 == 0 && data[offset..].iter().all(|b| *b == 0), "unexpected RT_STRING block suffix");
+    Ok(result)
+}
+
+pub fn strings(resources: &[Resource<'_>]) -> Result<StringResources> {
+    let mut result = StringResources::new();
+    for resource in resources.iter().filter(|r| r.kind == Key::Id(6)) {
+        let Key::Id(block) = resource.name else { anyhow::bail!("named RT_STRING block") };
+        ensure!((1..=4096).contains(&block), "RT_STRING block outside 16-bit ID range");
+        for (index, text) in string_block(resource.data)?.into_iter().enumerate() {
+            let languages = result.entry((block - 1)*16 + index as u32).or_default();
+            ensure!(languages.insert(resource.language,text).is_none(), "duplicate RT_STRING ID/language");
+        }
+    }
+    Ok(result)
+}
 
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize)]
 #[serde(untagged)]
@@ -178,6 +211,28 @@ impl PackageInfo {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn string_tables_preserve_utf16_languages_and_reject_bad_payloads() -> Result<()> {
+        let mut data = Vec::new();
+        for i in 0..16 {
+            let text = if i == 3 { "Строка 🌲" } else { "" };
+            let words = text.encode_utf16().collect::<Vec<_>>();
+            data.extend((words.len() as u16).to_le_bytes());
+            for word in words { data.extend(word.to_le_bytes()); }
+        }
+        data.extend([0;14]);
+        let resource = |language| Resource { kind:Key::Id(6), name:Key::Id(2),language,data:&data };
+        let tables = strings(&[resource(0),resource(1049)])?;
+        assert_eq!(tables[&19][&0],"Строка 🌲");
+        assert_eq!(tables[&19][&1049],"Строка 🌲");
+        assert!(strings(&[resource(0),resource(0)]).is_err());
+        assert!(string_block(&data[..10]).is_err());
+        let mut nonzero_suffix = data.clone();
+        *nonzero_suffix.last_mut().unwrap() = 1;
+        assert!(string_block(&nonzero_suffix).is_err());
+        assert!(string_block(&data[..data.len()-1]).is_err());
+        Ok(())
+    }
     #[test]
     fn package_records_keep_order_flags_and_require_hashes() {
         let data = b"\0\0\x10\xcc\x01\0\0\0\x20rtl\0\x02\0\0\0\x01\x20Root\0\x10\x21Implicit\0\0";

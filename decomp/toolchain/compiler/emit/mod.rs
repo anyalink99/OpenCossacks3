@@ -350,12 +350,14 @@ impl<'a> Emitter<'a> {
         }
         let unit = owner(&d);
         let qualified = format!("{unit}.{name}").to_lowercase();
-        // Intrinsic and stock D7 ABI types have no instance VMT to fingerprint.
-        // Import their original definitions rather than shadowing System/Classes
-        // with a generated unit containing only these headers. No body proof.
+        // Intrinsics and explicitly declared stock D7 ABI imports use their
+        // original definitions. This is not source/body or complete VMT proof.
+        // In particular, emitting an Exception stub would shadow SysUtils and
+        // break the runtime support unit and its exception constructors.
         let library_name = ["System.PChar", "System.PWideChar", "System.TextFile",
             "System.TClass", "System.ShortString", "System.TGUID", "System.IInterface",
-            "Classes.TNotifyEvent", "Classes.TValueType"]
+            "System.TResStringRec", "System.PResStringRec",
+            "Classes.TNotifyEvent", "Classes.TValueType", "SysUtils.Exception"]
             .into_iter()
             .map(String::from)
             .chain(

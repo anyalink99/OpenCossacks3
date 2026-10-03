@@ -12,6 +12,75 @@ use std::{fs, path::PathBuf};
 struct Fixture(PathBuf);
 
 #[test]
+fn resourcestrings_keep_public_and_private_runtime_storage() -> Result<()> {
+    let fixture = Fixture::new("resource-strings")?;
+    fs::write(fixture.0.join("source/Cossacks.dpr"), "program Cossacks; begin end.")?;
+    fs::write(fixture.0.join("source/Text.pas"), r#"unit Text;
+interface
+resourcestring PublicText = 'Public'; // @addr $2000
+function MessageText: AnsiString; // @addr $1000
+implementation
+resourcestring PrivateText = 'Private'; // @addr $2008
+{ @routine $1000 MessageText }
+function MessageText: AnsiString;
+begin Result := PublicText + PrivateText; end;
+{ @end $1000 }
+end.
+"#)?;
+    let mut project = Project::open(&fixture.0)?;
+    let manifest = project.compiler.build()?;
+    for address in [0x2000, 0x2008] {
+        let record = manifest["globals"].as_array().unwrap().iter()
+            .find(|g| g["addr"] == address).unwrap();
+        assert_eq!(record["size"], 8);
+        assert_eq!(record["resource_string"], true);
+        assert!(record["decl"].as_str().unwrap().contains("void *Module; int Identifier;"));
+    }
+    let output = fixture.0.join("generated");
+    Emitter::new(&mut project)?.write_units(&output,true)?;
+    let generated = fs::read_to_string(output.join("Text.pas"))?;
+    let (interface, implementation) = generated.split_once("implementation").unwrap();
+    assert!(interface.contains("resourcestring") && interface.contains("PublicText = 'Public'"));
+    assert!(!interface.contains("PrivateText"));
+    assert!(implementation.contains("resourcestring") && implementation.contains("PrivateText = 'Private'"));
+    assert_eq!(generated.matches("PrivateText =").count(), 1);
+    assert!(!generated.contains("PublicText: AnsiString"));
+    Ok(())
+}
+
+#[test]
+fn stock_exception_abi_does_not_shadow_sysutils_with_a_stub() -> Result<()> {
+    let fixture = Fixture::new("stock-exception-import")?;
+    fs::write(fixture.0.join("source/Cossacks.dpr"), "program Cossacks; begin end.")?;
+    fs::write(fixture.0.join("source/SysUtils.pas"), r#"unit SysUtils;
+interface type Exception = class // @size $0C
+constructor Create(const Msg: AnsiString); // @addr $1000
+end; implementation end."#)?;
+    fs::write(fixture.0.join("source/Consumer.pas"), r#"unit Consumer;
+interface uses SysUtils;
+type EFailure = class(Exception) // @size $0C
+end;
+function Failure: Exception; // @addr $1100
+implementation
+{ @routine $1100 Failure }
+function Failure: Exception;
+begin Result := EFailure.Create('Failed'); end;
+{ @end $1100 }
+end."#)?;
+    let mut project = Project::open(&fixture.0)?;
+    // Production identifies SysUtils as a stock unit through the library
+    // catalog. Reproduce unit ownership without inventing an Exception body.
+    project.library.data["matches"] = json!([{"unit":"SysUtils"}]);
+    let output = fixture.0.join("generated");
+    Emitter::new(&mut project)?.write_units(&output,true)?;
+    assert!(!output.join("SysUtils.pas").exists());
+    let text = fs::read_to_string(output.join("Consumer.pas"))?;
+    assert!(text.contains("SysUtils") && text.contains("EFailure = class(Exception)"));
+    assert!(!text.contains("Unrecovered native routine"));
+    Ok(())
+}
+
+#[test]
 fn implemented_interfaces_are_dependencies_not_explicit_padding() -> Result<()> {
     let fixture = Fixture::new("implemented-interfaces")?;
     fs::write(fixture.0.join("source/Cossacks.dpr"), "program Cossacks; uses {$I RecoveredUnits.inc}; {$I RecoveredExports.inc} begin end.\n")?;

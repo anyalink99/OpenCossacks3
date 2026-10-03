@@ -264,7 +264,7 @@ impl Parser<'_> {
                     vec![]
                 };
                 if !children.is_empty()
-                    && matches!(section.as_str(), "const" | "resourcestring")
+                    && section == "const"
                     && let Ok(value) = constant(&children[0], &self.constants, &Default::default())
                 {
                     for name in &names {
@@ -273,6 +273,7 @@ impl Parser<'_> {
                 }
                 self.hints()?;
                 self.expect(";")?;
+                let declaration_count = names.len();
                 for name in names {
                     let kind = if matches!(section.as_str(), "const" | "resourcestring") {
                         "constant"
@@ -280,7 +281,7 @@ impl Parser<'_> {
                         "global"
                     };
                     let annotated = self.annotated;
-                    if bodies && depth == 0 && kind == "global" {
+                    if bodies && depth == 0 && (kind == "global" || section == "resourcestring") {
                         self.annotated = self.native_annotations;
                     }
                     let meta =
@@ -291,6 +292,14 @@ impl Parser<'_> {
                         "global {name} needs @addr"
                     );
                     let mut data = json!({"type":typ});
+                    if section == "resourcestring" {
+                        ensure!(typ.is_null() && initialized && declaration_count == 1, "resourcestring needs one untyped string initializer");
+                        let value = constant(&children[0], &self.constants, &Default::default())?;
+                        ensure!(value.is_string(), "resourcestring initializer must be a string constant");
+                        ensure!(meta.keys().all(|k| k == "addr" || k == "note"), "resourcestring only supports @addr/@note");
+                        data["resource_string"] = json!(true);
+                        data["resource_value"] = value;
+                    }
                     if bodies && depth == 0 && !annotated && meta.contains_key("addr") {
                         data["implementation"] = json!(true);
                     }

@@ -156,6 +156,13 @@ impl Symbols<'_> {
     ) -> Option<String> {
         let img = self.images[image];
         let state = &self.states[image];
+        if let Some(identity) = state.resource_strings.get(&address) {
+            return (width == 0 && index_scale == 0).then(|| identity.clone());
+        }
+        let native_target = if image == 0 { Some(address) } else { self.linked.get(&address).copied() };
+        if native_target.is_some_and(|a| self.evidence.resource_strings.contains_key(&a)) {
+            return None; // Never fall back to an unchecked resourcestring name.
+        }
         if index_scale != 0
             && let Some(entries) = state.arrays.get(&address)
         {

@@ -611,6 +611,32 @@ pub(super) fn constant(
 mod tests {
     use super::*;
     #[test]
+    fn resource_strings_are_runtime_values_not_compile_time_constants() -> Result<()> {
+        let text = "unit X; interface const Prefix = 'Invalid '; resourcestring PublicText = Prefix + 'signature'; // @addr $2000\nimplementation resourcestring PrivateText = 'Private'; // @addr $2008\nend.";
+        let mut parser = Parser::new(text,"X.pas",true,None)?;
+        let tree = parser.document(false)?;
+        assert!(!parser.constants.contains_key("publictext"));
+        assert!(!parser.constants.contains_key("privatetext"));
+        let public = tree.children.iter().filter_map(|n| n.declaration.as_ref()).find(|d| d.name == "PublicText").unwrap();
+        assert_eq!(public.data["resource_value"], "Invalid signature");
+        let implementation = tree.children.iter().find(|n| n.kind == "implementation").unwrap();
+        let private = implementation.children[0].declaration.as_ref().unwrap();
+        assert_eq!(private.meta["addr"], 0x2008);
+        assert_eq!(private.data["implementation"], true);
+        for declaration in [
+            "RS: AnsiString = 'Wrong';",
+            "RS = 12;",
+            "RS, Other = 'Wrong';",
+            "RS = Unknown;",
+            "RS = 'Wrong'; // @addr $2000 @indirect $2004\n",
+            "RS = 'Wrong'; // @addr $2000\n{$IF RS = 'Wrong'}{$IFEND}",
+        ] {
+            let text = format!("unit X; interface resourcestring {declaration} implementation end.");
+            assert!(Parser::new(&text,"X.pas",true,None).and_then(|mut p| p.document(false)).is_err(), "accepted {text}");
+        }
+        Ok(())
+    }
+    #[test]
     fn private_global_annotations_do_not_annotate_stack_locals() -> Result<()> {
         let text = "unit X; interface implementation\nvar Hidden: Integer = 0; // @addr $2000\nUnmapped: Integer;\nprocedure Work; var Local: Integer; // @addr $3000\nbegin Local := Hidden; end; end.";
         let tree = Parser::new(text, "X.pas", true, None)?.document(false)?;

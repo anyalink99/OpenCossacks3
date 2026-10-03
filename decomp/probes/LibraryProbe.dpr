@@ -37,6 +37,7 @@ begin
     3: Result := TWriter;
     4: Result := TCollection;
     5: Result := TStringStream;
+    6: Result := Exception;
   else
     Result := TFiler;
   end;
@@ -47,7 +48,12 @@ begin
   Result := TStringStream.Create('');
 end;
 
-exports ProbeIndexOf, ProbeGetItem, ProbeAdd, ProbeMove, ProbeExchange, ProbeTypes, ProbeStringStream;
+function ProbeException: Exception;
+begin
+  Result := Exception.Create('');
+end;
+
+exports ProbeIndexOf, ProbeGetItem, ProbeAdd, ProbeMove, ProbeExchange, ProbeTypes, ProbeStringStream, ProbeException;
 
 begin
 end.
