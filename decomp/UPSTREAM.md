@@ -24,7 +24,13 @@ with its Cargo dependency checkout; its code is not copied into this project.
 Related GLScene code was inspected in a local ignored checkout of
 https://github.com/cutec-chris/GLScene at commit
 `9f4613144017cf2df2aaa6884adde2b948afccae` (`Source/base/xcollection.pas`,
-`Source/glscene.pas`). Names and collection/scene patterns are useful clues,
+`Source/glscene.pas`, `Source/base/geometrybb.pas`,
+`Source/base/glvectorgeometry.pas`). Names and collection/scene/vector patterns are useful clues,
 not proof of the game's exact revision. The inspected code differs from the
 game in parent classes, layouts and nil handling. No whole GLScene unit is
-vendored: the small Pascal implementations are checked against game bytes.
+vendored: reconstructed Pascal and per-instruction assembly implementations are
+checked against game bytes, including reference operands and constant contents.
+The geometry source records semantic names where exact original spellings or
+unit ownership are not proved. The native 3DNow instruction path is preserved
+along with the x87 fallback; DB directives encode individual instructions that
+Delphi 7 cannot spell, not copies of game sections or hard-coded native calls.
