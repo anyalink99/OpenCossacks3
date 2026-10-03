@@ -1,0 +1,12 @@
+{
+  "input_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "scope": "Independently reviewed native ownership, not source or callee-body proof",
+  "functions": [
+    {"start":"0x004C4670","end":"0x004C46BC","sha256":"3d887fee7fb0bb337ce4b385c77831824752f38f2ff9190ed82a1ce54c1dacdb","name":"TOSWCollection_Destroy","evidence":"Destructor pointer in TOSWCollection VMT[-4]; full branch graph through destructor epilogue RET at 4C46BB"},
+    {"start":"0x004C4780","end":"0x004C48A4","sha256":"24ffb35796705d6c8f3bc7d241ef921964d6fc460a76c0681cd8a057a555a72e","name":"TOSWCollection_WriteToFiler","evidence":"Nested registered handlers 4C487A/4C4897, normal continuations 4C4881/4C489E, cleanup back-jumps; terminal RET at 4C48A3"},
+    {"start":"0x004C48A4","end":"0x004C499D","sha256":"1d2ad9658fba374e98cf0eaf41ddf30bb4e49978b7c9f04416683743df783749","name":"TOSWCollection_ReadFromFiler","evidence":"Nested registered handlers 4C4963/4C498F, normal continuations 4C496A/4C4996, cleanup back-jumps; terminal RET at 4C499C"},
+    {"start":"0x004C4254","end":"0x004C4302","sha256":"16a9067609d9274850ec7b98b640cf608c3bcb112090d36694849a82c6eba151","name":"FindOSWCollectionItemClass","evidence":"Registered handler 4C42F1, normal continuation 4C42F8, string cleanup at 4C42E8; terminal RET at 4C4301; excludes alignment MOV"},
+    {"start":"0x004C44EC","end":"0x004C457B","sha256":"52e459533c625812ab963174aea29a908acda0b91db87dc8712ffe21a13558f5","name":"TOSWCollectionItem_GetNamePath","evidence":"Dynamic method -2 at DMT 4C40BE; registered handler 4C456D, continuation 4C4574; terminal RET at 4C457A"},
+    {"start":"0x004C49C0","end":"0x004C4A5C","sha256":"9709214027558812097849323c60bc957385feb79088c5221805a946fa2ea9bf","name":"TOSWCollection_GetNamePath","evidence":"Dynamic method -2 at TOSWCollection DMT; registered handler 4C4A4E, continuation 4C4A55; terminal RET at 4C4A5B"}
+  ]
+}

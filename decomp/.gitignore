@@ -1,0 +1,12 @@
+.local/
+target/
+game/
+*.dcu
+*.exe
+*.dll
+*.map
+*.res
+__pycache__/
+*.pyc
+# The parent repository ignores *.lock; this dependency pin is source data.
+!Cargo.lock

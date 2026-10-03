@@ -19,6 +19,7 @@ Cossacks 3 — закрытый коммерческий продукт комп
 README.md                этот файл — карта репо и поток работы
 .gitignore               исключает Ghidra-проекты, лог-файлы, snapshots/
 c3ai/                    платформа игровых агентов: native bridge, MCP, training
+decomp/                  проверяемое восстановление Delphi; undelphi, Ghidra, matcher
 decompiled/              сырые .c-выгрузки из Ghidra, по подсистемам
 findings/                рукописные заметки по конкретным механизмам
 native_mods/             общий injection/build/package слой нативных утилит

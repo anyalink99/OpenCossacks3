@@ -1,0 +1,18 @@
+[project]
+binary = "game/cossacks.exe"
+source = "source"
+cache = ".local"
+database = "C:/re/projects_ro/cossacks.gpr"
+
+[target]
+build = "2.0.0.1199-steam"
+sha256 = "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040"
+size = 5768048
+
+[compiler]
+library_sources = []
+library = ".local/toolchains/lib"
+executable = ".local/toolchains/original/DCC32.EXE"
+version = "Delphi 7 candidate"
+no_config = false
+flags = ["-$O+", "-$R-", "-$Q-", "-$B-"]
