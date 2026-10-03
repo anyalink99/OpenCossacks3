@@ -12,6 +12,46 @@ use std::{fs, path::PathBuf};
 struct Fixture(PathBuf);
 
 #[test]
+fn implemented_interfaces_are_dependencies_not_explicit_padding() -> Result<()> {
+    let fixture = Fixture::new("implemented-interfaces")?;
+    fs::write(fixture.0.join("source/Cossacks.dpr"), "program Cossacks; uses {$I RecoveredUnits.inc}; {$I RecoveredExports.inc} begin end.\n")?;
+    fs::write(fixture.0.join("source/Contracts.pas"), r#"unit Contracts; interface type
+IInterface = interface end;
+IFoo = interface(IInterface) procedure Echo; end;
+IBar = interface(IInterface) procedure Other; end;
+implementation end."#)?;
+    fs::write(fixture.0.join("source/Implementers.pas"), r#"unit Implementers; interface uses Contracts; type
+TBase = class end; // @size 4
+TImpl = class(TBase, IFoo, IBar) // @size 16 @interfaceoffsets "IFoo=$8,IBar=$C"
+private
+  Flag: Byte; // @offset 4
+public
+  procedure Echo; // @addr $1000
+  procedure Other; // @addr $1010
+  function ReadFlag: Byte; // @addr $1020
+end;
+implementation
+{ @routine $1020 TImpl_ReadFlag }
+function TImpl.ReadFlag: Byte; begin Result := Flag; end;
+{ @end $1020 }
+end."#)?;
+    let mut project = Project::open(&fixture.0)?;
+    let output = fixture.0.join("generated");
+    let sources = Emitter::new(&mut project)?.write_units(&output, true)?;
+    let text = fs::read_to_string(output.join("Implementers.pas"))?;
+    assert!(text.contains("uses Contracts"));
+    assert!(text.contains("class(TBase, IFoo, IBar)"));
+    // DCC aligns the first hidden pointer from 5 to 8 itself; an explicit
+    // padding field here would be redundant, and padding through size is wrong.
+    assert!(!text.contains("Gap") && !text.contains("_interface_"));
+    assert!(text.contains("procedure Echo;") && text.contains("procedure Other;"));
+    assert_eq!(sources.bindings.unimplemented.len(), 2);
+    let contracts = fs::read_to_string(output.join("Contracts.pas"))?;
+    assert!(contracts.find("IInterface = interface\n").unwrap() < contracts.find("IFoo = interface(IInterface)").unwrap());
+    Ok(())
+}
+
+#[test]
 fn class_visibility_and_dynamic_overrides_survive_generation() -> Result<()> {
     let fixture = Fixture::new("class-visibility")?;
     fs::write(fixture.0.join("source/Cossacks.dpr"), "program Cossacks; uses {$I RecoveredUnits.inc}; {$I RecoveredExports.inc} begin end.\n")?;

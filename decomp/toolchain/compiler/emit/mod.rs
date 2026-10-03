@@ -354,7 +354,8 @@ impl<'a> Emitter<'a> {
         // Import their original definitions rather than shadowing System/Classes
         // with a generated unit containing only these headers. No body proof.
         let library_name = ["System.PChar", "System.PWideChar", "System.TextFile",
-            "System.TClass", "System.ShortString", "Classes.TNotifyEvent", "Classes.TValueType"]
+            "System.TClass", "System.ShortString", "System.TGUID", "System.IInterface",
+            "Classes.TNotifyEvent", "Classes.TValueType"]
             .into_iter()
             .map(String::from)
             .chain(
@@ -445,6 +446,15 @@ impl<'a> Emitter<'a> {
         } else {
             0
         };
+        let interfaces = array(&d.data, "interfaces").to_vec();
+        let mut interface_names = Vec::new();
+        for interface in &interfaces {
+            let id = self.project.compiler.lookup(interface.as_str().context("invalid interface name")?)?;
+            for method in self.project.compiler.virtual_slots(&id)?.values() {
+                self.words.insert(string(&method.data, "method_name").to_lowercase());
+            }
+            interface_names.push(self.typ(interface)?);
+        }
         if !parent.is_empty() {
             self.typ(&json!(parent))?;
         }
@@ -491,9 +501,14 @@ impl<'a> Emitter<'a> {
             offset = (offset + alignment - 1) & -alignment;
         }
         let packed = yes(&d.data, "packed");
+        let mut implicit_offsets = Vec::new();
         for field in array(&layout, "fields") {
             let off = integer(field, "offset")?;
             if off < base_size {
+                continue;
+            }
+            if field.get("interface_storage").is_some() {
+                implicit_offsets.push(off);
                 continue;
             }
             let alignment = if packed {
@@ -534,15 +549,16 @@ impl<'a> Emitter<'a> {
             self.alignment(&json!(name))?
         };
         let aligned = (offset + alignment - 1) & -alignment;
+        let field_end = implicit_offsets.first().copied().unwrap_or(size);
         ensure!(
-            aligned <= size,
+            aligned <= field_end,
             "{name}: size precedes its Delphi alignment"
         );
-        if size > aligned {
+        if field_end > aligned {
             if d.kind == "class" { lines.push("private".into()); }
             lines.push(format!(
                 "Gap{offset:X}: array[0..{}] of Byte;",
-                size - offset - 1
+                field_end - offset - 1
             ));
         }
         let mut implemented = BTreeSet::new();
@@ -669,7 +685,8 @@ impl<'a> Emitter<'a> {
             }
         }
         let kind = if d.kind == "class" {
-            format!("class({parent_text})")
+            let suffix = if interface_names.is_empty() { String::new() } else { format!(", {}", interface_names.join(", ")) };
+            format!("class({parent_text}{suffix})")
         } else if yes(&d.data, "value_object") {
             "object".into()
         } else if yes(&d.data, "packed") {
@@ -792,6 +809,7 @@ impl<'a> Emitter<'a> {
                     specs.push(d.data["type"].clone());
                 }
                 specs.push(d.data["parent"].clone());
+                specs.extend(array(&d.data, "interfaces").iter().cloned());
                 let names: BTreeMap<_, _> = e
                     .definitions
                     .keys()
@@ -810,6 +828,7 @@ impl<'a> Emitter<'a> {
                     }
                     if !e.classes.contains(dep) && !e.interfaces.contains(dep)
                         || !parent.is_empty() && key == parent.to_lowercase()
+                        || array(&d.data, "interfaces").iter().any(|i| i.as_str().is_some_and(|i| i.eq_ignore_ascii_case(&key)))
                     {
                         emit(e, declarations, dep, emitted, visiting, ordered)?;
                     }

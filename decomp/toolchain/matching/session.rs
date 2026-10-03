@@ -112,6 +112,7 @@ pub struct SessionResult {
     pub linked: BTreeMap<u32, u32>,
     pub symbol_seconds: f64,
     pub compare_seconds: f64,
+    pub implemented_interfaces: Vec<serde_json::Value>,
 }
 pub fn compare(
     project: &mut Project,
@@ -122,7 +123,11 @@ pub fn compare(
     details: bool,
 ) -> Result<SessionResult> {
     let start = Instant::now();
-    let native = Image::open(&project.path("binary")?)?;
+    let native_data = fs::read(project.path("binary")?)?;
+    if let Some(expected) = project.settings["target"]["sha256"].as_str() {
+        ensure!(format!("{:x}",Sha256::digest(&native_data)) == expected, "Reference binary hash changed before matching");
+    }
+    let native = Image::parse(native_data)?;
     let rebuilt = Image::parse(build.compilation.image_data.clone())?;
     let linked = MapFile::parse(&build.compilation.map_data)?.symbols;
     let bindings = &build.bindings;
@@ -154,6 +159,7 @@ pub fn compare(
         )?;
     }
     symbols.resolve_overloads(&linked, &decoder)?;
+    let implemented_interfaces = super::interface_abi::verify(&mut project.compiler, &native, &rebuilt, &symbols.linked)?;
     let ranges = &index.ranges;
     let mut routines: BTreeMap<(String, String), Vec<&Symbol>> = BTreeMap::new();
     let mut code = Vec::new();
@@ -309,6 +315,7 @@ pub fn compare(
         linked: symbols.linked,
         symbol_seconds,
         compare_seconds: start.elapsed().as_secs_f64(),
+        implemented_interfaces,
     })
 }
 pub fn command(
@@ -372,6 +379,7 @@ pub fn command(
         "source_inputs":source_inputs,
         "settings_sha256":format!("{:x}",Sha256::digest(serde_json::to_vec(&project.settings)?)),
         "library_catalog_sha256":format!("{:x}",Sha256::digest(serde_json::to_vec(&project.library.data)?)),
+        "implemented_interfaces":results.implemented_interfaces,
         "linked_addresses":results.linked.iter().map(|(rebuilt,native)|json!({
             "rebuilt":rebuilt,"native":native
         })).collect::<Vec<_>>(),

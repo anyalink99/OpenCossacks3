@@ -131,6 +131,8 @@ impl Compiler {
             };
             json!({"size":4,"fields":fields,"decl":if slots.is_empty(){format!("struct {};",d.name)}else{format!("struct {} {{ {}_VMT *Vmt; }};",d.name,d.name)}})
         } else if yes(&d.data, "opaque") {
+            ensure!(array(&d.data, "interfaces").is_empty() && !d.meta.contains_key("interfaceoffsets"),
+                "opaque types cannot specify implemented interface storage");
             json!({"size":null,"fields":[],"decl":format!("struct {};",d.name)})
         } else {
             let (mut fields, mut minimum) = (Vec::new(), 0);
@@ -163,6 +165,48 @@ impl Compiler {
                     d.name
                 );
                 fields.push(field.clone());
+            }
+            // Delphi appends hidden interface-vtable pointers after instance
+            // fields. Require independently reviewed offsets rather than
+            // treating those bytes as explicit Pascal padding (which would
+            // cause DCC to allocate the interface storage a second time).
+            let interfaces = array(&d.data, "interfaces");
+            if !interfaces.is_empty() {
+                ensure!(d.kind == "class" && !yes(&d.data, "opaque"), "implemented interfaces require a defined class");
+                let offsets = d.meta.get("interfaceoffsets").and_then(Value::as_str)
+                    .context("implemented interfaces need @interfaceoffsets \"IFoo=$4,...\"")?;
+                let entries: Vec<_> = offsets.split(',').map(str::trim).collect();
+                ensure!(entries.len() == interfaces.len(), "{}: interface offset count disagrees with declaration", d.name);
+                let mut inherited = BTreeSet::new();
+                let mut ancestor = parent.to_owned();
+                while !ancestor.is_empty() {
+                    let pd = self.lookup(&ancestor)?;
+                    inherited.extend(array(&pd.data, "interfaces").iter().filter_map(Value::as_str).map(str::to_lowercase));
+                    ancestor = string(&pd.data, "parent").to_owned();
+                }
+                let mut seen = BTreeSet::new();
+                let mut previous = None;
+                for (index, (interface, entry)) in interfaces.iter().zip(entries).enumerate() {
+                    let interface = interface.as_str().context("invalid implemented interface")?;
+                    ensure!(seen.insert(interface.to_lowercase()), "{}: duplicate implemented interface {interface}", d.name);
+                    ensure!(!inherited.contains(&interface.to_lowercase()), "{}: interface reimplementation storage is not supported", d.name);
+                    let id = self.lookup(interface)?;
+                    ensure!(id.kind == "interface" && !yes(&id.data, "opaque"), "{interface}: implemented interface must be defined");
+                    let (label, offset) = entry.split_once('=').context("interface offset entry needs IFoo=$4")?;
+                    ensure!(label.trim().eq_ignore_ascii_case(interface), "{}: interface offset order/name disagrees with declaration", d.name);
+                    let offset = crate::pascal::annotations::integer(offset.trim())?;
+                    ensure!((4..=i64::from(u32::MAX)-4).contains(&offset) && offset >= minimum && offset % 4 == 0 && previous.is_none_or(|p| offset == p + 4), "{}: interface storage must be aligned and contiguous within Win32 storage", d.name);
+                    for field in &fields {
+                        ensure!(integer(field, "offset")? + self.size(&field["type"])? <= offset,
+                            "{}: interface storage must follow all instance fields", d.name);
+                    }
+                    fields.push(json!({"name":format!("_interface_{}_{index}", d.name),"type":"Pointer","offset":offset,"interface_storage":interface}));
+                    previous = Some(offset);
+                }
+                ensure!(d.meta.get("size").and_then(Value::as_i64) == previous.map(|p| p + 4),
+                    "{}: @size must end at the last hidden interface pointer", d.name);
+            } else {
+                ensure!(!d.meta.contains_key("interfaceoffsets"), "{}: @interfaceoffsets without implemented interfaces", d.name);
             }
             fields.sort_by_key(|f| f["offset"].as_i64().unwrap_or(-1));
             let names: BTreeSet<_> = fields

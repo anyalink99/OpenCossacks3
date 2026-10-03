@@ -649,6 +649,49 @@ mod tests {
         )
     }
     #[test]
+    fn implemented_interfaces_keep_reviewed_hidden_storage() -> Result<()> {
+        let text = r#"unit X; interface type
+IInterface = interface end;
+IFoo = interface(IInterface) procedure Echo; end;
+IBar = interface(IInterface) procedure Other; end;
+TBase = class end; // @size 4
+TImpl = class(TBase, IFoo, IBar) // @size 16 @interfaceoffsets "IFoo=$8,IBar=$C"
+    Flag: Byte; // @offset 4
+end;
+TChild = class(TImpl) // @size 20
+    Value: Integer; // @offset 16
+end;
+implementation end."#;
+        let mut c = compiler(text)?;
+        let implementation = c.lookup("TImpl")?;
+        assert_eq!(implementation.data["interfaces"], json!(["IFoo", "IBar"]));
+        let layout = c.layout(&implementation)?;
+        assert_eq!(layout["size"], 16);
+        assert_eq!(layout["fields"][2]["interface_storage"], "IFoo");
+        assert_eq!(layout["fields"][2]["offset"], 8);
+        assert_eq!(layout["fields"][3]["offset"], 12);
+        let child = c.lookup("TChild")?;
+        assert_eq!(c.layout(&child)?["fields"][4]["offset"], 16);
+        for invalid in [
+            text.replace(" @interfaceoffsets \"IFoo=$8,IBar=$C\"", ""),
+            text.replace("IFoo=$8,IBar=$C", "IFoo=$4,IBar=$8"),
+            text.replace("IFoo=$8,IBar=$C", "IBar=$8,IFoo=$C"),
+            text.replace("IFoo=$8,IBar=$C", "IFoo=$8,IBar=$10"),
+            text.replace("IFoo=$8,IBar=$C", "IFoo=$9,IBar=$D"),
+            text.replace("IFoo=$8,IBar=$C", "IFoo=$8"),
+            text.replace("@size 16", "@size 20"),
+            text.replace("TBase, IFoo, IBar", "TBase, IFoo, IFoo"),
+            text.replace("TBase, IFoo, IBar", "TBase, IFoo, TBase"),
+            text.replace("TChild = class(TImpl)", "TChild = class(TImpl, IFoo)"),
+            text.replace("IFoo = interface(IInterface) procedure Echo; end;", "IFoo = interface;"),
+        ] {
+            let result = compiler(&invalid).and_then(|mut c| c.build());
+            assert!(result.is_err(), "accepted invalid interface layout: {invalid}");
+        }
+        assert!(compiler("unit X; interface type IInterface = interface end; IFoo = interface(IInterface, IInterface) end; implementation end.").is_err());
+        Ok(())
+    }
+    #[test]
     fn numeric_subranges_keep_bounds_storage_and_register_abi() -> Result<()> {
         let mut c = compiler(
             "unit X; interface type TPercent = 0..100; TByte = 0..255; TWord = 0..256; TSigned = -128..127; TSmall = -129..127; TCardinal = 0..$FFFFFFFF; TWide = -1..$FFFFFFFF;\nfunction Percent(A: TPercent; B: TSigned; C: TWord): TPercent; // @addr $1000\nimplementation end.",

@@ -25,7 +25,8 @@ Related GLScene code was inspected in a local ignored checkout of
 https://github.com/cutec-chris/GLScene at commit
 `9f4613144017cf2df2aaa6884adde2b948afccae` (`Source/base/xcollection.pas`,
 `Source/glscene.pas`, `Source/base/geometrybb.pas`,
-`Source/base/glvectorgeometry.pas`). Names and collection/scene/vector patterns are useful clues,
+`Source/base/glvectorgeometry.pas`, `Source/base/glpersistentclasses.pas`).
+Names and collection/scene/vector/persistence patterns are useful clues,
 not proof of the game's exact revision. The inspected code differs from the
 game in parent classes, layouts and nil handling. No whole GLScene unit is
 vendored: reconstructed Pascal and per-instruction assembly implementations are
@@ -34,3 +35,9 @@ The geometry source records semantic names where exact original spellings or
 unit ownership are not proved. The native 3DNow instruction path is preserved
 along with the x87 fallback; DB directives encode individual instructions that
 Delphi 7 cannot spell, not copies of game sections or hard-coded native calls.
+For OSWPersistentClasses, original VMT slots require virtual rather than the
+upstream dynamic methods. The native interface table proves an implicit pointer
+at offset 4 (not an invented instance field), no GUID and five method adapters;
+reconstructed source and generated interface ABI are compared separately. Stock
+TStringStream is imported from the D7 DCU after a link-time probe establishes
+its native class layout identity; this does not recover its RTL source.

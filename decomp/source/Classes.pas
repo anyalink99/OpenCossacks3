@@ -2,6 +2,15 @@ unit Classes;
 // Library ABI declarations: imported D7 classes, not replacement stubs.
 interface
 type
+  TStream = class // @partial @size $04
+    procedure SetPosition(const Pos: Int64); // @addr $00427C84
+    property Position: Int64 write SetPosition;
+  end;
+  TStringStream = class(TStream) // @partial @size $0C
+    FDataString: AnsiString; // @offset $04
+    constructor Create(const AString: AnsiString); // @addr $0042861C
+    property DataString: AnsiString read FDataString;
+  end;
   TNotifyEvent = procedure(Sender: TObject) of object;
   TValueType = (vaNull, vaList, vaInt8, vaInt16, vaInt32, vaExtended,
     vaString, vaIdent, vaFalse, vaTrue, vaBinary, vaSet, vaLString,

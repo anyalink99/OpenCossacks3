@@ -36,12 +36,18 @@ begin
     2: Result := TReader;
     3: Result := TWriter;
     4: Result := TCollection;
+    5: Result := TStringStream;
   else
     Result := TFiler;
   end;
 end;
 
-exports ProbeIndexOf, ProbeGetItem, ProbeAdd, ProbeMove, ProbeExchange, ProbeTypes;
+function ProbeStringStream: TStringStream;
+begin
+  Result := TStringStream.Create('');
+end;
+
+exports ProbeIndexOf, ProbeGetItem, ProbeAdd, ProbeMove, ProbeExchange, ProbeTypes, ProbeStringStream;
 
 begin
 end.

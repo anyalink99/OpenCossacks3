@@ -48,6 +48,7 @@ pub fn parse(comment: &Token, source: &str, routine: bool) -> Result<Map<String,
                 | "stackpop"
                 | "countedstack"
                 | "partial"
+                | "interfaceoffsets"
                 | "nameonly"
                 | "ida"
                 | "note"

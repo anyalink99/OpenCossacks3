@@ -548,6 +548,7 @@ impl Parser<'_> {
         let head_start = self.current()?.start;
         let kind = self.take()?.value.to_lowercase();
         let mut parent = None;
+        let mut interfaces = Vec::new();
         if self.accept("helper")? {
             if self.accept("(")? {
                 self.qualified()?;
@@ -559,7 +560,8 @@ impl Parser<'_> {
         if matches!(kind.as_str(), "class" | "interface" | "object") && self.accept("(")? {
             parent = Some(self.qualified()?);
             while self.accept(",")? {
-                self.qualified()?;
+                ensure!(kind == "class", "only classes can implement multiple interfaces");
+                interfaces.push(self.qualified()?);
             }
             self.expect(")")?;
         }
@@ -582,7 +584,7 @@ impl Parser<'_> {
             }
         }
         let head_end = self.last().end;
-        let mut meta = self.meta(&start, &["size", "partial"], false)?;
+        let mut meta = self.meta(&start, &["size", "partial", "interfaceoffsets"], false)?;
         let (mut fields, mut methods, mut properties) = (Vec::new(), Vec::new(), Vec::new());
         let mut visibility = "public".to_owned();
         let opaque = self.peek(";")?;
@@ -635,6 +637,7 @@ impl Parser<'_> {
                             | "dispid"
                     ) {
                         let access = self.take()?.value.to_lowercase();
+                        ensure!(access != "implements", "property-delegated interfaces are not supported");
                         if access == "nodefault" {
                             continue;
                         }
@@ -679,11 +682,12 @@ impl Parser<'_> {
             self.hints()?;
             self.expect(";")?;
         }
-        for (key, value) in self.meta(&start, &["size", "partial"], false)? {
+        for (key, value) in self.meta(&start, &["size", "partial", "interfaceoffsets"], false)? {
             ensure!(!meta.contains_key(&key), "duplicate aggregate annotation");
             meta.insert(key, value);
         }
-        let mut data = json!({"fields":fields,"methods":methods,"properties":properties,"parent":parent,"opaque":opaque});
+        let mut data = json!({"fields":fields,"methods":methods,"properties":properties,"parent":parent,"interfaces":interfaces,"opaque":opaque});
+        ensure!(kind == "class" || !meta.contains_key("interfaceoffsets"), "@interfaceoffsets requires a class");
         if kind == "interface" && guid.is_some() {
             data["guid"] = json!(guid);
             data["guid_value"] = json!(guid_value);

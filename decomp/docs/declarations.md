@@ -94,6 +94,34 @@ Interface references occupy four bytes. Dispatch slots follow inherited methods;
 `IInterface` supplies the three COM base slots and is the default ancestor.
 Interface methods have no native implementation address.
 
+Implemented class interfaces must retain an explicit class ancestor and reviewed
+hidden-pointer offsets, for example:
+
+```pascal
+TImpl = class(TBase, IFoo, IBar) // @size $10 @interfaceoffsets "IFoo=$8,IBar=$C"
+  Flag: Byte; // @offset $4
+end;
+```
+
+The annotation order must match the interface list. Each interface must be
+defined; its hidden four-byte pointer follows all instance fields, and pointers
+are aligned and contiguous through the stated instance size. The layout model
+retains these pointers as `interface_storage` evidence. Generated Pascal retains
+the interfaces but does **not** emit their storage as fields/padding: DCC allocates
+it implicitly. Interface methods remain declarations even when no recovered body
+references them. Missing implementations remain unrecovered stubs, not matches.
+Inherited interface reimplementation and property delegation are not supported
+by this storage annotation; they require separately modelled native evidence.
+Instance layout alone does not prove the interface table, GUIDs or method thunks.
+For retained implementers, `match` now separately compares the native/rebuilt
+interface table counts, GUIDs, reviewed offsets, pointer relocations and adapter
+instructions/target identities. Evidence is under `implemented_interfaces` in
+the matching session. Unknown adapter encodings or getter delegation fail closed;
+this D7 adapter decoder currently supports four-byte-aligned adjustments up to
+128 bytes, stack-Self relative jumps and small-displacement register virtual
+dispatch. It does not count these tables as recovered function bodies or prove
+other class tables/the adapter targets' implementations.
+
 Register-convention interface results have an inferred hidden result pointer,
 including results using aliases. The compiler emits reference counting for defined
 interfaces and RTL bindings. Matching checks all 16 GUID bytes and the interface RTTI flags,
