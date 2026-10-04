@@ -12,8 +12,15 @@ sys.path.insert(0, str(ROOT / 'toolchain' / 'c3'))
 def main():
     os.chdir(ROOT)
     if len(sys.argv) < 2:
-        sys.exit('Usage: python decomp.py setup|inventory|index|fingerprint|disasm|metadata|facts|supplement|seh|rtl|progress|check|build|match|verify|mixed|batch|primitives|library-batch|behavior|pipeline|out-of-line|runtime')
+        sys.exit('Usage: python decomp.py setup|inventory|index|fingerprint|disasm|metadata|facts|supplement|seh|rtl|progress|check|build|match|verify|mixed|batch|primitives|library-batch|behavior|pipeline|out-of-line|graph-link|census|runtime')
     command, args = sys.argv[1], sys.argv[2:]
+    if command == 'census':
+        from recovery_census import main as census
+        return census(args)
+    if command == 'graph-link':
+        from graph_link import main as graph_link
+        graph_link(args)
+        return 0
     if command == 'pipeline':
         from pipeline import main as pipeline
         return pipeline(args)

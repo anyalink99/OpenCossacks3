@@ -48,8 +48,13 @@ int main(int argc,char **argv) {
     FILE *plan=NULL;
     if (fopen_s(&plan,argv[2],"rb") || !plan) return 2;
     uint32_t header[6]={}; // magic, entry RVA, code size, memory size, cases, pointer input
-    if (fread(header,4,6,plan)!=6 || header[0]!=0xc3450001 || !header[2] || header[2]>64 ||
+    if (fread(header,4,6,plan)!=6 || (header[0]!=0xc3450001 && header[0]!=0xc3450002) ||
+        !header[2] || header[2]>(header[0]==0xc3450001 ? 64u : 1024u*1024u) ||
         !header[3] || header[3]>131072 || header[4]<8 || header[4]>4096 || header[5]>1) {
+        fclose(plan); return 2;
+    }
+    uint32_t expected_offset=0;
+    if (header[0]==0xc3450002 && (fread(&expected_offset,4,1,plan)!=1 || expected_offset>=header[2])) {
         fclose(plan); return 2;
     }
     std::vector<unsigned char> code(header[2]),initial(header[3]),first_memory(header[3]);
@@ -83,7 +88,7 @@ int main(int argc,char **argv) {
             test<8 ? edges[(test+3)%8] : random_value(state),random_value(state),0x202|(random_value(state)&0x8d5)};
         Registers left={},right={};
         memcpy(buffer,initial.data(),header[3]);
-        uint32_t a=guarded(expected,&input,&left);
+        uint32_t a=guarded(expected+expected_offset,&input,&left);
         memcpy(first_memory.data(),buffer,header[3]);
         memcpy(buffer,initial.data(),header[3]);
         uint32_t b=guarded(image+header[1],&input,&right);
@@ -95,8 +100,9 @@ int main(int argc,char **argv) {
         if (!equal) break;
     }
     printf("{\"windows_sec_image_mapped\":true,\"entry_thunk_equal_to_compiled_body\":%s,"
+        "\"placed_graph_equal_to_relocated_compiler_graph\":%s,"
         "\"completed_cases\":%u,\"reason_code\":%u,\"game_initializers_executed\":false}\n",
-        equal?"true":"false",completed,reason);
+        equal?"true":"false",header[0]==0xc3450002 && equal?"true":"false",completed,reason);
     VirtualFree(expected,0,MEM_RELEASE); VirtualFree(buffer,0,MEM_RELEASE); UnmapViewOfFile(image);
     return equal ? 0 : 1;
 }

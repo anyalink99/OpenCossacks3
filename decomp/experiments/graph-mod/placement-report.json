@@ -1,0 +1,205 @@
+{
+  "schema": 2,
+  "status": "experimental_edited_image_built",
+  "baseline_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "layer": "primitives-fields",
+  "functions": [
+    "sub_00553934",
+    "sub_0058DE50"
+  ],
+  "runtime_tested": false,
+  "equivalence_proven": false,
+  "whole_file_byte_exact": false,
+  "scope": "Pinned generated root interface, NOT recovered original prototypes; optional instruction-derived pure-setter register/flags adapters; transitive private Pascal integer CFGs and direct calls only; no image data/imports/indirect control/SEH/x87; unknown indirect native entries remain a risk",
+  "sha256": "010a413fcc86e5e8712a616b91a13d4d6a698c2aaf31209bedfe07e8732c74c3",
+  "output": "C:\\projects\\other\\cossacks-deep\\decomp\\.local\\graph-repro-01\\build\\cossacks.graph-final.exe",
+  "section": {
+    "va": 10027008,
+    "rva": 5832704,
+    "raw_offset": 5768192,
+    "raw_size": 512,
+    "code_size": 126,
+    "size_of_image": 5836800
+  },
+  "placements": [
+    {
+      "name": "sub_00553934",
+      "entry_va": 5585204,
+      "old_size": 7,
+      "placed_va": 10027104,
+      "compiled_body_placed_va": 10027040,
+      "entry_thunk_hex": "e927c743009090",
+      "entry_checks": {
+        "indexed_spans_checked": 23290,
+        "relocated_pointers_checked": 118840,
+        "unknown_indirect_entries_proven_absent": false
+      },
+      "native_entry_bytes_hex": "8990e0000000c3",
+      "adapter": {
+        "kind": "preserve_pure_setter_volatile_and_flags",
+        "derived_from_native_instructions": true,
+        "preserved": [
+          "eax",
+          "edx",
+          "ecx",
+          "condition_flags"
+        ],
+        "stack_arguments": 0
+      }
+    },
+    {
+      "name": "sub_0058DE50",
+      "entry_va": 5824080,
+      "old_size": 7,
+      "placed_va": 10027120,
+      "compiled_body_placed_va": 10027072,
+      "entry_thunk_hex": "e91b2240009090",
+      "entry_checks": {
+        "indexed_spans_checked": 23290,
+        "relocated_pointers_checked": 118840,
+        "unknown_indirect_entries_proven_absent": false
+      },
+      "native_entry_bytes_hex": "8990c0000000c3",
+      "adapter": {
+        "kind": "preserve_pure_setter_volatile_and_flags",
+        "derived_from_native_instructions": true,
+        "preserved": [
+          "eax",
+          "edx",
+          "ecx",
+          "condition_flags"
+        ],
+        "stack_arguments": 0
+      }
+    }
+  ],
+  "bodies": [
+    {
+      "name": "C3KeepValue",
+      "compiled_va": 4207704,
+      "placed_va": 10027008,
+      "size": 19,
+      "compiled_sha256": "494e3db425d4de8373815eed7a0fa74c736b4834b8dd6c220e51bd4445d2ca9b",
+      "placed_sha256": "494e3db425d4de8373815eed7a0fa74c736b4834b8dd6c220e51bd4445d2ca9b",
+      "patches": [
+        {
+          "offset": 15,
+          "width": 1,
+          "compiled_target": 4207711,
+          "placed_target": 10027015
+        }
+      ]
+    },
+    {
+      "name": "sub_00553934",
+      "compiled_va": 4207724,
+      "placed_va": 10027040,
+      "size": 22,
+      "compiled_sha256": "0914b779d4b37a80ec644af671f36e5172c35384904f3bdd013c9b2b29ddee95",
+      "placed_sha256": "7d9ea75aa0fbf94b7e3ee223bd4be493da01dcb1e51d52f3008f9d50025e7cae",
+      "patches": [
+        {
+          "offset": 9,
+          "width": 4,
+          "compiled_target": 4207704,
+          "placed_target": 10027008
+        }
+      ]
+    },
+    {
+      "name": "sub_0058DE50",
+      "compiled_va": 4207748,
+      "placed_va": 10027072,
+      "size": 22,
+      "compiled_sha256": "516ba5a90fdf88761aa66f6fcb0be7ca0f45a3548e7d946ed05075bb80d0e52c",
+      "placed_sha256": "94c037d4720d4104b5563037defef1c5f417812491ac2260e30bf3ca12ba7862",
+      "patches": [
+        {
+          "offset": 9,
+          "width": 4,
+          "compiled_target": 4207704,
+          "placed_target": 10027008
+        }
+      ]
+    }
+  ],
+  "source_sha256": {
+    "pascal-primitives-fields/C3NativePrimitives.pas": "28782060a2b58374b1660dae98c54d97c596e1244cd9216bf66eb19573878cb7",
+    "pascal-primitives-fields/C3Primitives.dpr": "ec568b584484006cbfe1efb348699ace9522a40540ed14e4bb2947a0bd3c6931"
+  },
+  "compiled_image_sha256": "1dd1a33664ac09b222a7871acd2e8db0d0dc33e9ae6bed1414fb7e67708440cd",
+  "placed_graph_verification": {
+    "worker_sha256": "fd4cfa17b2a252d94596f9ac68775061ee5c45aed59c8efbc8a6aaa724bc7cce",
+    "results": [
+      {
+        "name": "sub_00553934",
+        "comparison": "declared_adapter_and_compiler_graph",
+        "fixture": {
+          "memory_size": 4096,
+          "pointer_input": true,
+          "cases": 64,
+          "compare_original": true
+        },
+        "plan_sha256": "5bc117617f7aca99bb628aed8baed5c0370a431f71f313a84a250fb453be12f9",
+        "windows_sec_image_mapped": true,
+        "entry_thunk_equal_to_compiled_body": true,
+        "placed_graph_equal_to_relocated_compiler_graph": true,
+        "completed_cases": 64,
+        "reason_code": 0,
+        "game_initializers_executed": false
+      },
+      {
+        "name": "sub_00553934",
+        "comparison": "original_native_setter_in_bounded_tests",
+        "fixture": {
+          "memory_size": 4096,
+          "pointer_input": true,
+          "cases": 64,
+          "compare_original": true
+        },
+        "plan_sha256": "8c359cd54ef05c8affebf415a19eaec55fa00b7f66bcf5df83ceca5790a07a02",
+        "windows_sec_image_mapped": true,
+        "entry_thunk_equal_to_compiled_body": true,
+        "placed_graph_equal_to_relocated_compiler_graph": false,
+        "completed_cases": 64,
+        "reason_code": 0,
+        "game_initializers_executed": false
+      },
+      {
+        "name": "sub_0058DE50",
+        "comparison": "declared_adapter_and_compiler_graph",
+        "fixture": {
+          "memory_size": 4096,
+          "pointer_input": true,
+          "cases": 64,
+          "compare_original": true
+        },
+        "plan_sha256": "b79d07821782b9c480aad89388086ee5e40c358d4acfa4df07e83aba7c22b103",
+        "windows_sec_image_mapped": true,
+        "entry_thunk_equal_to_compiled_body": true,
+        "placed_graph_equal_to_relocated_compiler_graph": true,
+        "completed_cases": 64,
+        "reason_code": 0,
+        "game_initializers_executed": false
+      },
+      {
+        "name": "sub_0058DE50",
+        "comparison": "original_native_setter_in_bounded_tests",
+        "fixture": {
+          "memory_size": 4096,
+          "pointer_input": true,
+          "cases": 64,
+          "compare_original": true
+        },
+        "plan_sha256": "15b592d75de060470d32005e9b49b1fd5519384f7cfe9c443f9d0235cca3c50c",
+        "windows_sec_image_mapped": true,
+        "entry_thunk_equal_to_compiled_body": true,
+        "placed_graph_equal_to_relocated_compiler_graph": false,
+        "completed_cases": 64,
+        "reason_code": 0,
+        "game_initializers_executed": false
+      }
+    ],
+    "scope": "Actual entry thunk versus declared adapter/compiler graph; optional original-setter comparison in explicitly reported bounded cases, never all-input equivalence; trusted source/fixtures only, process isolation is not a memory/security sandbox"
+  }
+}

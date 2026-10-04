@@ -1,0 +1,349 @@
+{
+  "schema": 1,
+  "exe_sha256": "977b370d477ab089d32f31ddef85fbb2c36f484ce694ebee3b0378d03993c302",
+  "image_kind": "out_of_line_edit",
+  "package": "C:\\projects\\other\\cossacks-deep\\decomp\\.local\\runtime-grown-01",
+  "started_unix": 1791070400.3350863,
+  "status": "failed",
+  "checks": {
+    "native_menu_state": true,
+    "map_loaded": true,
+    "simulation_progress": false
+  },
+  "replay_tested": false,
+  "determinism_tested": false,
+  "input_method": "native MCP injection only; no screenshots, keyboard, or focus changes",
+  "pid": 19440,
+  "initial_state": {
+    "ok": true,
+    "error_code": 0,
+    "message": "Live observation captured",
+    "process_id": 19440,
+    "controller_state": 1,
+    "project_mode": 2,
+    "in_live_match": true,
+    "game_time": 0,
+    "player_handle": 691426024,
+    "player_index": 0,
+    "simulation": {
+      "monotonic_time_ms": 38103218,
+      "engine_speed_multiplier": 1.4,
+      "requested_speed_multiplier": 1,
+      "achieved_speed_multiplier": 0,
+      "efficiency": 0,
+      "control_active": false,
+      "background_progress": false,
+      "paused": false,
+      "cadencer_active": false,
+      "cadencer_progress_depth": 0,
+      "window_minimized": false,
+      "background_progress_stalled": false,
+      "background_stall_duration_ms": 0,
+      "window_foreground": false
+    },
+    "game_mode": 1,
+    "match_result": "in_progress",
+    "victory_state": 0,
+    "resources": {
+      "food": 5000,
+      "wood": 5000,
+      "stone": 5000,
+      "gold": 5000,
+      "iron": 5000,
+      "coal": 5000
+    },
+    "population": {
+      "used": 18,
+      "capacity": 0,
+      "free": -18
+    },
+    "peasants": {
+      "total": 18,
+      "idle": 18,
+      "gathering_or_entering_mine": 0,
+      "building_or_repairing": 0,
+      "gather_orders_by_resource": {
+        "food": 0,
+        "wood": 0,
+        "stone": 0,
+        "gold": 0,
+        "iron": 0,
+        "coal": 0
+      }
+    },
+    "forces": {
+      "own_units": 18,
+      "own_buildings": 0,
+      "own_structures_total": 0,
+      "own_structures": {
+        "functional_buildings": 0,
+        "houses": 0,
+        "walls": 0,
+        "gates": 0,
+        "fields": 0
+      },
+      "visible_enemy_units": 0,
+      "visible_enemy_buildings": 0,
+      "visible_enemy_structures_total": 0,
+      "visible_enemy_structures": {
+        "functional_buildings": 0,
+        "houses": 0,
+        "walls": 0,
+        "gates": 0,
+        "fields": 0
+      }
+    },
+    "mines": {
+      "count": 0,
+      "workers_inside": 0,
+      "capacity": 0,
+      "free_slots": 0
+    },
+    "hazards": {
+      "famine": false,
+      "mercenary_rebellion": false,
+      "under_attack": false,
+      "asset_loss_or_capture": false
+    },
+    "recent_asset_loss": {
+      "peasants": 0,
+      "buildings": 0,
+      "mines": 0,
+      "cause": "capture_or_destruction_requires_observation"
+    },
+    "peace": {
+      "active": true,
+      "seconds_remaining": 900
+    },
+    "resource_flow": {
+      "food": {
+        "income": 0,
+        "consumption": 1008,
+        "net": -1008
+      },
+      "wood": {
+        "income": 0,
+        "consumption": 0,
+        "net": 0
+      },
+      "stone": {
+        "income": 0,
+        "consumption": 0,
+        "net": 0
+      },
+      "gold": {
+        "income": 0,
+        "consumption": 0,
+        "net": 0
+      },
+      "iron": {
+        "income": 0,
+        "consumption": 0,
+        "net": 0
+      },
+      "coal": {
+        "income": 0,
+        "consumption": 0,
+        "net": 0
+      }
+    },
+    "players": [
+      {
+        "handle": 691426024,
+        "index": 0,
+        "country_id": 4,
+        "team": 1,
+        "color": 0,
+        "human": true,
+        "enemy": false,
+        "ai": false,
+        "objects": 18,
+        "result": "in_progress"
+      },
+      {
+        "handle": 691426160,
+        "index": 1,
+        "country_id": 8,
+        "team": 2,
+        "color": 1,
+        "human": false,
+        "enemy": true,
+        "ai": true,
+        "objects": 18,
+        "result": "in_progress"
+      }
+    ],
+    "alerts": [
+      "peace_time_active_check_territory_before_crossing_or_attacking",
+      "reassign_idle_peasants"
+    ]
+  },
+  "final_state": {
+    "ok": true,
+    "error_code": 0,
+    "message": "Live observation captured",
+    "process_id": 19440,
+    "controller_state": 1,
+    "project_mode": 2,
+    "in_live_match": true,
+    "game_time": 0,
+    "player_handle": 691426024,
+    "player_index": 0,
+    "simulation": {
+      "monotonic_time_ms": 38115484,
+      "engine_speed_multiplier": 2,
+      "requested_speed_multiplier": 2,
+      "achieved_speed_multiplier": 0,
+      "efficiency": 0,
+      "control_active": true,
+      "background_progress": true,
+      "paused": false,
+      "cadencer_active": true,
+      "cadencer_progress_depth": 0,
+      "window_minimized": false,
+      "background_progress_stalled": true,
+      "background_stall_duration_ms": 12219,
+      "window_foreground": false
+    },
+    "game_mode": 1,
+    "match_result": "in_progress",
+    "victory_state": 0,
+    "resources": {
+      "food": 5000,
+      "wood": 5000,
+      "stone": 5000,
+      "gold": 5000,
+      "iron": 5000,
+      "coal": 5000
+    },
+    "population": {
+      "used": 18,
+      "capacity": 0,
+      "free": -18
+    },
+    "peasants": {
+      "total": 18,
+      "idle": 18,
+      "gathering_or_entering_mine": 0,
+      "building_or_repairing": 0,
+      "gather_orders_by_resource": {
+        "food": 0,
+        "wood": 0,
+        "stone": 0,
+        "gold": 0,
+        "iron": 0,
+        "coal": 0
+      }
+    },
+    "forces": {
+      "own_units": 18,
+      "own_buildings": 0,
+      "own_structures_total": 0,
+      "own_structures": {
+        "functional_buildings": 0,
+        "houses": 0,
+        "walls": 0,
+        "gates": 0,
+        "fields": 0
+      },
+      "visible_enemy_units": 0,
+      "visible_enemy_buildings": 0,
+      "visible_enemy_structures_total": 0,
+      "visible_enemy_structures": {
+        "functional_buildings": 0,
+        "houses": 0,
+        "walls": 0,
+        "gates": 0,
+        "fields": 0
+      }
+    },
+    "mines": {
+      "count": 0,
+      "workers_inside": 0,
+      "capacity": 0,
+      "free_slots": 0
+    },
+    "hazards": {
+      "famine": false,
+      "mercenary_rebellion": false,
+      "under_attack": false,
+      "asset_loss_or_capture": false
+    },
+    "recent_asset_loss": {
+      "peasants": 0,
+      "buildings": 0,
+      "mines": 0,
+      "cause": "capture_or_destruction_requires_observation"
+    },
+    "peace": {
+      "active": true,
+      "seconds_remaining": 900
+    },
+    "resource_flow": {
+      "food": {
+        "income": 0,
+        "consumption": 1008,
+        "net": -1008
+      },
+      "wood": {
+        "income": 0,
+        "consumption": 0,
+        "net": 0
+      },
+      "stone": {
+        "income": 0,
+        "consumption": 0,
+        "net": 0
+      },
+      "gold": {
+        "income": 0,
+        "consumption": 0,
+        "net": 0
+      },
+      "iron": {
+        "income": 0,
+        "consumption": 0,
+        "net": 0
+      },
+      "coal": {
+        "income": 0,
+        "consumption": 0,
+        "net": 0
+      }
+    },
+    "players": [
+      {
+        "handle": 691426024,
+        "index": 0,
+        "country_id": 4,
+        "team": 1,
+        "color": 0,
+        "human": true,
+        "enemy": false,
+        "ai": false,
+        "objects": 18,
+        "result": "in_progress"
+      },
+      {
+        "handle": 691426160,
+        "index": 1,
+        "country_id": 8,
+        "team": 2,
+        "color": 1,
+        "human": false,
+        "enemy": true,
+        "ai": true,
+        "objects": 18,
+        "result": "in_progress"
+      }
+    ],
+    "alerts": [
+      "peace_time_active_check_territory_before_crossing_or_attacking",
+      "reassign_idle_peasants",
+      "background_progress_stalled_focus_game_or_disable_control"
+    ]
+  },
+  "error": "Map loaded but simulation clock stalled",
+  "finished_unix": 1791070489.4332287,
+  "continued_unix": 1791070577.8059788
+}

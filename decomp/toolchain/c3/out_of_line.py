@@ -67,31 +67,42 @@ def append_code_section(data, code):
                    'raw_size':raw_size,'code_size':len(code),'size_of_image':size_image}
 
 
-def check_entry(pe,index,va,size):
+def incoming_references(pe,index):
+    """Scan indexed branches once, including references from sibling entries."""
+    pointers=[]
+    for at,kind in relocation_types(pe).items():
+        if kind==3:
+            pointers.append((int.from_bytes(image_bytes(pe,at,4),'little'),at))
+    md=capstone.Cs(capstone.CS_ARCH_X86,capstone.CS_MODE_32)
+    md.detail=True
+    spans={(part['start'],part['end']) for row in index['ranges'].values() for part in row['chunks']}
+    branches=[]
+    for lo,hi in sorted(spans):
+        for ins in md.disasm(image_bytes(pe,lo,hi-lo),lo):
+            if ins.group(capstone.CS_GRP_CALL) or ins.group(capstone.CS_GRP_JUMP):
+                branches.extend((op.imm & 0xffffffff,ins.address,lo,hi)
+                                for op in ins.operands if op.type==X86_OP_IMM)
+    return {'pointers':pointers,'branches':branches,'span_count':len(spans)}
+
+
+def check_entry(pe,index,va,size,references=None):
     if size<5:
         raise LinkFailure('entry_slot_shorter_than_rel32_jump')
     if index['ranges'].get(str(va),{}).get('chunks')!=[{'start':va,'end':va+size}]:
         raise LinkFailure('native_entry_ownership_not_complete')
     if any(va<=at<va+size for at in relocation_types(pe)):
         raise LinkFailure('entry_slot_contains_relocations')
+    references=references or incoming_references(pe,index)
     # Relocated data/code pointers cover VMTs, callbacks, literal image pointers.
-    for at,kind in relocation_types(pe).items():
-        if kind!=3:
-            continue
-        target=int.from_bytes(image_bytes(pe,at,4),'little')
+    for target,at in references['pointers']:
         if va<target<va+size:
             raise LinkFailure('relocated_pointer_enters_body_interior',hex(at))
-    md=capstone.Cs(capstone.CS_ARCH_X86,capstone.CS_MODE_32)
-    md.detail=True
-    spans={(part['start'],part['end']) for row in index['ranges'].values() for part in row['chunks']}
-    for lo,hi in sorted(spans):
+    for target,at,lo,hi in references['branches']:
         if lo==va and hi==va+size:
             continue
-        for ins in md.disasm(image_bytes(pe,lo,hi-lo),lo):
-            if ins.group(capstone.CS_GRP_CALL) or ins.group(capstone.CS_GRP_JUMP):
-                if any(op.type==X86_OP_IMM and va<op.imm<va+size for op in ins.operands):
-                    raise LinkFailure('known_branch_enters_body_interior',hex(ins.address))
-    return {'indexed_spans_checked':len(spans),'relocated_pointers_checked':len(relocation_types(pe)),
+        if va<target<va+size:
+            raise LinkFailure('known_branch_enters_body_interior',hex(at))
+    return {'indexed_spans_checked':references['span_count'],'relocated_pointers_checked':len(relocation_types(pe)),
             'unknown_indirect_entries_proven_absent':False}
 
 

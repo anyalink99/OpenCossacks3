@@ -1,8 +1,8 @@
 """Injection-only runtime smoke test of an isolated mixed EXE (Windows).
 
 Never overwrites the installed game, uses no screenshots/input/focus changes,
-and only stops the process this invocation created. A replay/determinism
-verdict is deliberately separate from a menu/map smoke result.
+and only stops the process this invocation created. An edited-image smoke
+result is not a full-game correctness or source-recovery verdict.
 """
 import argparse
 import json
@@ -70,11 +70,63 @@ class NativeClient:
                 self.process.wait(timeout=3)
 
 
-def prepare(executable, installed, destination):
+def verify_edited_image(data, evidence, baseline):
+    """Reconstruct the permitted edit, rejecting unrelated executable changes."""
+    import struct
+    from address_link import image_bytes, load_pe
+    from out_of_line import append_code_section
+    if digest(baseline) != TARGET or evidence.get('baseline_sha256') != TARGET:
+        raise ValueError('Edited runtime baseline is not pinned')
+    if evidence.get('sha256') != digest(data) or evidence.get('status') != 'experimental_edited_image_built':
+        raise ValueError('Edited image does not match its placement report')
+    pe = load_pe(data)
+    placements = evidence.get('placements') or [evidence['placement']]
+    section = evidence.get('section') or placements[0]['section']
+    code = image_bytes(pe, section['va'], section['code_size'])
+    rebuilt, actual_section = append_code_section(baseline, code)
+    if actual_section != section:
+        raise ValueError('Edited section layout does not match its report')
+    old = load_pe(baseline)
+    ranges = []
+    for entry in placements:
+        va, size = entry['entry_va'], entry['old_size']
+        if size < 5 or any(lo < va+size and va < hi for lo, hi in ranges):
+            raise ValueError('Invalid or overlapping edited entries')
+        ranges.append((va, va+size))
+        offset = old.get_offset_from_rva(va-old.OPTIONAL_HEADER.ImageBase)
+        target = entry.get('placed_va', section['va'])
+        if not section['va'] <= target < section['va']+section['code_size']:
+            raise ValueError('Entry target is outside the new section')
+        thunk = b'\xe9'+struct.pack('<i', target-(va+5))+b'\x90'*(size-5)
+        if thunk.hex() != entry['entry_thunk_hex']:
+            raise ValueError('Entry thunk does not match its report')
+        image_bytes(old, va, size)  # Require a complete backed original range.
+        rebuilt[offset:offset+size] = thunk
+    if bytes(rebuilt) != data:
+        raise ValueError('Edited image contains changes outside the declared placement')
+    return {'kind':'out_of_line_edit','baseline_sha256':TARGET,
+            'placement_report':evidence,'original_equivalence_proven':False}
+
+
+def deployment_image(package):
+    deployment=json.loads((package/'deployment.json').read_text(encoding='utf-8'))
+    actual=digest((package/'cossacks.exe').read_bytes())
+    if actual != deployment.get('exe_sha256'):
+        raise ValueError('Runtime package EXE changed after preparation')
+    if actual != TARGET and deployment.get('evidence',{}).get('kind') != 'out_of_line_edit':
+        raise ValueError('Runtime package has no validated edited-image provenance')
+    return deployment
+
+
+def prepare(executable, installed, destination, evidence_path=None, baseline=None):
     if os.name != 'nt':
         raise RuntimeError('Runtime probe is Windows-only')
-    if digest(executable.read_bytes()) != TARGET:
-        raise ValueError('The initial runtime baseline must be the pinned byte-exact image')
+    data=executable.read_bytes()
+    evidence={'kind':'byte_exact_baseline'}
+    if digest(data) != TARGET:
+        if evidence_path is None or baseline is None:
+            raise ValueError('Edited runtime image requires --evidence and --baseline')
+        evidence=verify_edited_image(data,json.loads(evidence_path.read_text(encoding='utf-8')),baseline.read_bytes())
     if not (installed/'data').is_dir() or not (installed/'steam_api.dll').is_file():
         raise ValueError('Installed game data/DLLs not found')
     if destination.exists():
@@ -96,7 +148,7 @@ def prepare(executable, installed, destination):
     # to Steam binaries or the installed EXE.
     (destination/'steam_appid.txt').write_text('333420\n',encoding='ascii')
     write_json(destination/'deployment.json',{'source':str(executable),'installed':str(installed),
-                                            'exe_sha256':TARGET,'created_unix':time.time()})
+                                            'exe_sha256':digest(data),'evidence':evidence,'created_unix':time.time()})
     print('Isolated runtime package: ' + str(destination),flush=True)
 
 
@@ -104,15 +156,15 @@ def run(package, agent, duration=15, startup=12, keep_game=False):
     if os.name != 'nt':
         raise RuntimeError('Runtime probe is Windows-only')
     executable = package/'cossacks.exe'
-    if digest(executable.read_bytes()) != TARGET:
-        raise ValueError('Runtime EXE differs from the pinned baseline')
+    deployment=deployment_image(package)
     # Existing user sessions are out of scope. Do not inject an arbitrary first
     # process selected by c3agent, and do not stop it to make room for a test.
     sys.path.insert(0, str(ROOT.parent/'native_mods/dev'))
     from attach import find_pid_by_name
     if find_pid_by_name(b'cossacks.exe') is not None:
         raise RuntimeError('Another game is running; no injection/termination performed')
-    report = {'schema':1,'exe_sha256':TARGET,'package':str(package),'started_unix':time.time(),
+    report = {'schema':1,'exe_sha256':deployment['exe_sha256'],'image_kind':deployment.get('evidence',{}).get('kind'),
+              'package':str(package),'started_unix':time.time(),
               'status':'starting','checks':{},'replay_tested':False,'determinism_tested':False,
               'input_method':'native MCP injection only; no screenshots, keyboard, or focus changes'}
     path, journal = package/'runtime-report.json', package/'runtime-events.jsonl'
@@ -121,7 +173,14 @@ def run(package, agent, duration=15, startup=12, keep_game=False):
     def record(stage, payload):
         with journal.open('a',encoding='utf-8') as stream:
             stream.write(json.dumps({'time_unix':time.time(),'stage':stage,'payload':payload},ensure_ascii=False)+'\n')
-        print(stage + ': ' + json.dumps(payload,ensure_ascii=False)[:1500],flush=True)
+        summary={k:payload[k] for k in ('ok','error','error_code','message','process_id','project_mode','game_mode','game_time') if k in payload}
+        if 'forces' in payload:
+            summary['own_units']=payload['forces'].get('own_units')
+        if 'simulation' in payload:
+            summary['simulation']={k:payload['simulation'].get(k) for k in
+                                   ('cadencer_active','window_foreground','background_progress_stalled')}
+        report['last_observation']={'stage':stage,**summary}
+        print(stage + ': ' + json.dumps(summary,ensure_ascii=False),flush=True)
     save()
     game, client = None, None
     try:
@@ -154,10 +213,9 @@ def run(package, agent, duration=15, startup=12, keep_game=False):
         save()
         tool('start_skirmish',{'player_country':'rus','opponent_country':'pru',
                               'ai_difficulty':'easy','map_size':'tiny','peace_time_minutes':15})
-        # The launch request sets game_mode before units appear. Request the
-        # existing opt-in background cadence for this owned offline test so
-        # an unfocused window does not indefinitely defer the transition.
-        tool('set_simulation_control',{'enabled':True,'speed_multiplier':2,'background_progress':True})
+        # Do not alter the pre-map cadencer: menu/loading progress is not a
+        # running match. Background control is applied only after actual units
+        # confirm readiness; an unfocused loading wait can fail explicitly.
         deadline=time.monotonic()+90
         initial=None
         while time.monotonic()<deadline:
@@ -173,14 +231,19 @@ def run(package, agent, duration=15, startup=12, keep_game=False):
         report['checks']['map_loaded']=True
         report['initial_state']=initial
         save()
+        # Loading initializes a new cadencer and resets pre-map control.
+        tool('set_simulation_control',{'enabled':True,'speed_multiplier':2,'background_progress':True})
         deadline=time.monotonic()+duration
+        samples=[]
         while time.monotonic()<deadline:
             time.sleep(2)
-            tool('simulation_status')
+            samples.append(tool('simulation_status'))
         final=tool('session_state')
         report['final_state']=final
         report['checks']['simulation_progress']=bool(
             final.get('game_time',0)>initial.get('game_time',0) and
+            not final.get('simulation',{}).get('background_progress_stalled') and
+            all(b.get('game_time',0)>a.get('game_time',0) for a,b in zip(samples,samples[1:])) and
             final.get('simulation',{}).get('monotonic_time_ms',0)>
             initial.get('simulation',{}).get('monotonic_time_ms',0))
         if not report['checks']['simulation_progress']:
@@ -202,6 +265,8 @@ def run(package, agent, duration=15, startup=12, keep_game=False):
                 game.kill()
                 game.wait(timeout=5)
             report['owned_test_process_stopped']=True
+        if game:
+            report['process_exit_code']=game.poll()
         report['finished_unix']=time.time()
         save()
     print('Runtime report: ' + str(path),flush=True)
@@ -232,8 +297,9 @@ def observe(package, agent, duration=12):
             raise RuntimeError('Recorded PID now belongs to another executable')
     finally:
         kernel.CloseHandle(handle)
-    if report.get('owned_test_process_stopped') or digest((package/'cossacks.exe').read_bytes())!=TARGET:
-        raise RuntimeError('Not a continuing owned baseline test')
+    deployment=deployment_image(package)
+    if report.get('owned_test_process_stopped') or report.get('exe_sha256')!=deployment['exe_sha256']:
+        raise RuntimeError('Not a continuing owned image test')
     client=NativeClient(agent)
     observations=[]
     try:
@@ -277,6 +343,8 @@ def main(args=None):
     commands=parser.add_subparsers(dest='command',required=True)
     prep=commands.add_parser('prepare')
     prep.add_argument('--executable',type=Path,default=ROOT/'.local/automation/build/cossacks.exe')
+    prep.add_argument('--evidence',type=Path)
+    prep.add_argument('--baseline',type=Path,default=ROOT/'recovered/build/cossacks.exe')
     prep.add_argument('--installed',type=Path,default=Path('C:/Program Files (x86)/Steam/steamapps/common/Cossacks 3'))
     prep.add_argument('--package',type=Path,default=ROOT/'.local'/('runtime-'+uuid.uuid4().hex))
     launch=commands.add_parser('run')
@@ -291,7 +359,8 @@ def main(args=None):
     resume.add_argument('--duration',type=int,default=12)
     opts=parser.parse_args(args)
     if opts.command=='prepare':
-        prepare(opts.executable.resolve(),opts.installed.resolve(),opts.package.resolve())
+        prepare(opts.executable.resolve(),opts.installed.resolve(),opts.package.resolve(),
+                opts.evidence.resolve() if opts.evidence else None,opts.baseline.resolve())
     elif opts.command=='observe':
         if not 1<=opts.duration<=120:
             parser.error('duration 1..120 seconds required')
