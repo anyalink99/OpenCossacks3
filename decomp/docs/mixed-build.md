@@ -1,5 +1,12 @@
 # Смешанная сборка всей игры
 
+**Исторический baseline:** числа и команды этого документа описывают
+предыдущую контрольную точку `decomp/mixed/`, а не текущий снимок.
+Актуальная сборка: [../recovered/README.md](../recovered/README.md),
+`python decomp/decomp.py mixed build --project recovered` из корня репозитория.
+Дальнейший конвейер: [batch-automation.md](batch-automation.md);
+общая [карта проекта](../../PROJECT_LAYOUT.md).
+
 Это отдельный путь к **собираемому EXE**, а не заявление о восстановлении
 всех Delphi-исходников. Поштучное именование функций для него не требуется.
 Обычный `decomp.py build` остаётся частичным matching-workbench; смешанная

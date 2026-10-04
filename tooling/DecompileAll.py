@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 # Bulk-decompile EVERY function in the binary — both named and anonymous —
 # aggregating into bucketed .c files for offline grep/browse.
+# Research pseudocode only, not compilable game source; see decompiled/README.md.
 #
 # Named functions (~5732 currently) go to per-semantic-bucket files:
 #   decompiled/game/object/track.c     (~145 such files)
@@ -18,8 +19,8 @@
 # Each function block has a banner with addr/body-size/caller-callee counts
 # + a TOC at the top of the file.
 #
-# Re-runnable. Wipes existing decompiled/ tree first (so removed/renamed
-# functions don't leave stale files).
+# Re-runnable. Replaces generated exports, preserving README.md and _scratch/
+# (so removed/renamed functions don't leave stale files).
 #
 # Takes ~15-25 minutes for ~21000 functions total.
 #
@@ -51,9 +52,8 @@ def main():
     print("Plan: decompile {} functions across {} buckets (aggregated output)".format(
         len(funcs_meta), data["total_buckets"]))
 
-    # Wipe decompiled/ tree EXCEPT _scratch/ — that subdir is the archive
-    # of DecompileByName.py ad-hoc outputs, independent from this script.
-    PRESERVE = {"_scratch"}
+    # Preserve the directory-role documentation and independent ad-hoc archive.
+    PRESERVE = {"_scratch", "README.md"}
     if os.path.exists(DECOMPILED_ROOT):
         for entry in os.listdir(DECOMPILED_ROOT):
             if entry in PRESERVE:

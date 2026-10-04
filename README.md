@@ -3,6 +3,29 @@
 Закрытое рабочее пространство для глубокого reverse-engineering движка
 Cossacks 3.
 
+## Начать здесь: сборка и роли каталогов
+
+Основной проект восстановления и сборки — **`decomp/`**. Текущий проверенный
+смешанный снимок — **`decomp/recovered/`**. **`decompiled/` — исследовательский
+C-подобный псевдокод Ghidra, не собираемые исходники игры.** Он сохраняется
+как справочник и не нужен обычной сборке.
+
+Из корня репозитория:
+
+```powershell
+python -m pip install -r decomp/requirements.txt
+python decomp/decomp.py mixed build --project recovered
+```
+
+Результат: `decomp/recovered/build/cossacks.exe`. Снимок содержит Pascal, ASM
+и бинарные остатки: пересборка всего EXE не означает восстановления всех
+Delphi-исходников. `decomp.py build` — частичный matching-workbench, не готовая игра.
+
+Карта и правила сохранения: **[PROJECT_LAYOUT.md](PROJECT_LAYOUT.md)**.
+Сборка/восстановление: [decomp/README.md](decomp/README.md).
+Псевдокод: [decompiled/README.md](decompiled/README.md).
+Патчи и AI остаются отдельными продуктами в `native_mods/` и `c3ai/`.
+
 ## Не для публикации
 
 Здесь лежат декомпиляции из `cossacks.exe` и производные от них заметки.
@@ -22,8 +45,9 @@ Cossacks 3 — закрытый коммерческий продукт комп
 README.md                этот файл — карта репо и поток работы
 .gitignore               исключает Ghidra-проекты, лог-файлы, snapshots/
 c3ai/                    платформа игровых агентов: native bridge, MCP, training
-decomp/                  проверяемое восстановление Delphi; undelphi, Ghidra, matcher
-decompiled/              сырые .c-выгрузки из Ghidra, по подсистемам
+PROJECT_LAYOUT.md        роли каталогов и разные пути работы
+decomp/                  основной центр восстановления и смешанной сборки игры
+decompiled/              исследовательский псевдокод Ghidra; не build inputs
 findings/                рукописные заметки по конкретным механизмам
 native_mods/             общий injection/build/package слой нативных утилит
 tooling/                 Ghidra-скрипты, headless-launcher'ы, шаблоны
@@ -44,6 +68,10 @@ DLL намеренно не принимает стратегических ре
 
 ### `decompiled/`
 
+**Вспомогательный исследовательский материал, не исходники для сборки.**
+Собираемый проект — `decomp/recovered/`; состав определяет его `project.json`.
+[Роль и сохранение выгрузок](decompiled/README.md).
+
 Декомпиляции из Ghidra, агрегированные по нескольким схемам — все
 машинно-генерёные `DecompileAll.py`. Каждая функция начинается баннером
 с адресом / размером / callers / callees.
@@ -54,7 +82,8 @@ DLL намеренно не принимает стратегических ре
 | `_anonymous/<addr_prefix>.c` (`0040.c`, `0050.c`, …) | **Анонимные** `FUN_xxxxxxxx`, бакетированные по высоким 16 битам адреса. ~10 файлов, ~15 K функций. Закрывает «где у нас хранятся анонимные?» — теперь они тут, можно грепать. | `DecompileAll.py` фаза 2 |
 | `_scratch/<name>.c` | Архив ad-hoc запросов, выполненных через `DecompileByName.py`. Когда я даю имя `FUN_xxx → _Something`, исходный анонимный snapshot сохраняется тут. Накапливается. | `DecompileByName.py` (зеркалит из `C:\re\out\decomp\`) |
 
-Источник истины — Ghidra-база; при заметных изменениях имён —
+Для состояния исследовательской выгрузки источник — соответствующая Ghidra-база,
+не байты/состав игровой сборки. При заметных изменениях имён —
 переэкспортировать через `DecompileAll.py`. Apply_all этого **не**
 делает (медленно), запускается отдельно.
 
@@ -71,7 +100,8 @@ findings/
 
 #### `findings/meta/` — справочники и методология
 
-Читать **первым** в новой сессии. Cross-subsystem-материал; служит
+Для исследования читать после [карты проекта](PROJECT_LAYOUT.md).
+Для сборки/восстановления начинать с `decomp/README.md`. Cross-subsystem-материал; служит
 навигационным фундаментом для всех тематических раскопок.
 
 | Документ | Назначение |
@@ -110,7 +140,8 @@ findings/
 
 ### `tooling/`
 
-Единый источник истины для Ghidra-скриптов. Копии в
+Ghidra-исследовательский контур, не сборщик игры. [Точка входа](tooling/README.md).
+Единый источник файлов Ghidra-скриптов. Копии в
 `~/ghidra_scripts/` и `C:/re/ghidra/Ghidra/Features/Base/ghidra_scripts/` —
 **мирроры**. При правке любого скрипта здесь — нужно
 синхронизировать копии (см. §«Поток работы» ниже).
@@ -136,7 +167,7 @@ findings/
 | `DecompileAll.py` | Bulk-декомпиляция всех именованных функций в `decompiled/<bucket>.c` (с TOC) |
 | `DecompileByName.py` | Batch-декомпиляция по списку имён из `C:\re\out\decompile_request.txt` → `C:\re\out\decomp\` |
 | **Утилиты + orchestration:** | |
-| `apply_all.bat` | **Единая точка входа.** Прогоняет в правильном порядке: NameKnown → TypeStructs → TypeRTLHelpers → все Export* → BuildFunctionIndex. Пишет в `derived/`. Если запустить с `sync` — сначала robocopy live → `_ro`. |
+| `apply_all.bat` | **Точка входа Ghidra-аннотации**, не сборки игры. Прогоняет NameKnown → TypeStructs → TypeRTLHelpers → все Export* → BuildFunctionIndex. Пишет в `derived/`. При `sync` сначала robocopy live → `_ro`. |
 | `run_decompile.bat` | Headless-launcher для DecompileByName.py против `_ro` мирора |
 | `snapshot_ghidra.bat` | Снимок живого Ghidra-проекта в `C:/re/snapshots/` (вне репо) |
 | `ResetRTLHelpers.py` | Откатывает типизацию RTL — для отладки TypeRTLHelpers |
@@ -167,6 +198,9 @@ findings/
 
 ## Внешние ресурсы (вне репо, но критичные)
 
+Критичны для соответствующих **исследовательских Ghidra-команд**, не для
+обычной пересборки `decomp/recovered/`. Снимку не нужна внешняя база.
+
 ```
 C:\re\ghidra\                     ← Ghidra 12.1 PUBLIC (инструмент, ~1.5 GB)
 C:\re\idr\                        ← IDR (инструмент, ~5 MB)
@@ -183,6 +217,11 @@ Ghidra-проекты не в git: 200 MB бинарного блоба, мен�
 не воспроизводит.
 
 ## Поток работы
+
+Ниже — **Ghidra-исследование**, не основной путь получения игрового EXE.
+Текущий сборочный/массовый контур:
+[decomp/docs/batch-automation.md](decomp/docs/batch-automation.md).
+Ручное именование всех функций не является условием сборки.
 
 ### Стандартный цикл: «понять подсистему X»
 
@@ -254,7 +293,11 @@ Export'ы + BuildFunctionIndex). ~2-3 минуты. Работает на `_ro` 
 `C:\re\snapshots\<datestamp>\` со всем содержимым `projects/`. Эти
 снапшоты вне репо.
 
-## Восстановление с нуля
+## Восстановление Ghidra-базы с нуля
+
+Это восстановление исследовательской базы, **не сборка игры из исходников**.
+Для сборки переносимого EXE использовать `decomp/recovered/` и инструкции
+в [карте проекта](PROJECT_LAYOUT.md).
 
 Если потерян живой Ghidra-проект (`C:\re\projects\`) и снапшота нет.
 Закрыть Ghidra GUI, затем:
@@ -279,6 +322,9 @@ Export'ы + BuildFunctionIndex). ~2-3 минуты. Работает на `_ro` 
 
 | Нужно | Куда |
 |---|---|
+| Собрать текущий игровой EXE | `decomp/recovered/`; `python decomp/decomp.py mixed build --project recovered` |
+| Разобраться в ролях каталогов | [PROJECT_LAYOUT.md](PROJECT_LAYOUT.md) |
+| Массово восстанавливать или модифицировать код | [decomp/docs/batch-automation.md](decomp/docs/batch-automation.md) |
 | Имя функции по адресу | `derived/named_functions.json` (jq/grep) |
 | Все функции в bucket'е | `derived/functions.md` (browsable) |
 | Кто зовёт X / что X зовёт | `derived/xrefs.json` (по имени → callers/callees) |
