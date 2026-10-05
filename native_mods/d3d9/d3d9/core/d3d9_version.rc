@@ -1,0 +1,30 @@
+#include <winver.h>
+
+1 VERSIONINFO
+FILEVERSION 0,0,2,0
+PRODUCTVERSION 0,0,2,0
+FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
+FILEFLAGS 0
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_DLL
+FILESUBTYPE VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "FileDescription", "Cossacks 3 Runtime Patch"
+            VALUE "FileVersion", "0.0.3"
+            VALUE "CompanyName", "c3patch"
+            VALUE "InternalName", "c3patch"
+            VALUE "LegalCopyright", "Copyright (C) 2026 cossacksmods"
+            VALUE "OriginalFilename", "d3d9.dll"
+            VALUE "ProductName", "Cossacks 3 Runtime Patches"
+            VALUE "ProductVersion", "0.0.3"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END
